@@ -1,0 +1,12 @@
+# New services (R2 · new-services) — progress
+
+## 2026-09-29
+- Scope: add 3 services (ai-video-production · brand, portal-development + it-support · build), wire every service enumeration, home bento tiles in v3 style.
+- Findings: header/footer/sitemap/llms/hub/[slug] are data-driven from services.ts. Exhaustive `Record<ServiceSlug, …>` outside my files will break tsc once the union grows: src/app/work/_components/project-meta.ts (SERVICE_FALLBACK) and src/components/sections/places/markets.ts (serviceArt) → patches in final report (REQUIRED for next build).
+- Hardcoded service enumerations outside my files (patches in report): services/page.tsx DESCRIPTION, service-meta.ts PILLAR_COPY/CATEGORY/RELATED, company.ts FAQ, about disciplines, case-studies.ts services arrays, looks.ts (new pages otherwise fall back to pillar looks).
+- numberWord (home/format.ts) stops at 12 → bento would fall back to "Every discipline."; local teen fallback in ServicesBento + optional format.ts patch.
+- Done: services.ts (+ai-video-production after video-production; +portal-development after crm; +it-support last), types.ts union, site.ts build blurb → "Systems that do the work" (Build now includes IT support).
+- Done: ServiceVisual (+file kind for real /public screenshots; ai video = sun block, it support = green block, portals = ReelsBuddy projects board "Our own product: ReelsBuddy"); ServicesBento (count word via teen fallback → "Fourteen disciplines."; brand block leads its band; new spans; AI video = 2:1 banner across both columns on phones); Header SERVICE_FEATURE + WORD_EM for the 3 new slugs (/ai-videos exists, 200).
+- Verified: 3 new pages 200 + one H1 each (titles 43/46/45ch, metas 159/159/153); /services hub "with 14 services" + ItemList 14; sitemap-services 14 URLs; llms.txt lists all; home "Fourteen disciplines. One team." with the 3 tiles; no overflow/errors at 390 + 1440. Shots: scratchpad/r2/new-services/{bento-1440,bento-390,ai-1440}.png.
+- tsc (once): only error from this change = places/markets.ts serviceArt (REQUIRED patch in report); project-meta.ts SERVICE_FALLBACK was already patched by another agent. Two stale .next/types validator errors (deleted cover-lab / dev/industry-art routes) are unrelated.
+- Pending elsewhere (patches in report): markets.ts (required), case-studies.ts services arrays (proof links), service-meta SHOWCASE + ServiceWork (/ai-videos link), looks.ts dedicated looks, hub DESCRIPTION / PILLAR_COPY / company FAQ copy, /ai-videos title cannibalisation.

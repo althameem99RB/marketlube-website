@@ -1,0 +1,368 @@
+# Cutover runbook: marketlube.in moves to the new site
+
+**Written 30 Sep 2026 (Phase B, docs group).** This is the step-by-step for pointing `marketlube.in` at the new build, checking it, and undoing it if needed. It closes audit blocker **L10** and the brief's **A14** cutover checks, and holds FOUNDER-CHECKLIST **G2** (old-URL map), **G3** (canonical host, NOINDEX off) and **G6** (domain move).
+
+Rules it applies: `SEO-PRACTICES.md` §5.2 (indexing), §5.3 (apex is canonical, `www` → apex checked with `curl`), §9 (measurement live at launch), §10 (access inventory, TTL a day before, both hosts attached, old project deployable for 14 days, a named person on call) and §13 (hosting). What must be green before starting: the go/no-go list in `SEO-BUILD-STATUS.md`.
+
+**Cutover date:** ______ (set once the go/no-go list is green). **Quiet slot:** a weekday morning, 07:00–09:00 IST. Avoid Fridays and any day a paid campaign sends traffic to the site.
+
+---
+
+## 1. Where things stand (checked 30 Sep 2026, 00:40 IST)
+
+| Thing | Today | Source |
+|---|---|---|
+| Registrar | **GoDaddy**, registered 27 Feb 2023, **expires 27 Feb 2028**, transfer lock on | `whois marketlube.in` |
+| DNS host | GoDaddy (`ns27.domaincontrol.com`, `ns28.domaincontrol.com`) | `dig NS` |
+| Apex record | `A 76.76.21.21` (Vercel), **TTL 600** | `dig @ns27.domaincontrol.com` |
+| `www` record | `CNAME cname.vercel-dns.com`, **TTL 3600** | same |
+| Mail | **Google Workspace** MX (`aspmx.l.google.com` + 4 alternates). SPF `include:_spf.google.com` through GoDaddy's `_spfm` record. DMARC `p=none` | `dig MX / TXT` |
+| Search Console hint | A `google-site-verification=…` TXT record already sits on the root. Someone has verified the domain (Search Console domain property or Workspace). Find out which Google account | `dig TXT` |
+| Old site | Vite + React single-page app on a **different Vercel account** (FOUNDER-CHECKLIST G6). `https://marketlube.in/` → 308 → `https://www.marketlube.in/`. Every path, including `/robots.txt` and `/about`, answers 200 with the same shell | `curl` (baseline in §13) |
+| New site | Vercel team `rb-fc40`, project **`marketlube-redesign`**. Production alias `https://marketlube-redesign.vercel.app` runs with `NOINDEX=1`: `X-Robots-Tag: noindex, nofollow` on every URL, `/dev/wall` 404, `/blog/page/1` 308 → `/blog` | `curl` |
+| Client subdomains | `lalsons`, `dsleep`, `hawksee`, `millstore`, `mill-store`, `skymark` on `marketlube.in` (see §10) | Wayback CDX + `dig` |
+
+Two consequences:
+1. Both sites sit on Vercel's shared addresses, so the cutover is mostly a **Vercel-side domain move**. GoDaddy DNS changes only if the new project asks for different record values, or for the ownership TXT record.
+2. **Mail runs on the same zone.** Nothing in this runbook touches MX, SPF, DKIM or DMARC for the root. If a step seems to need that, stop.
+
+---
+
+## 2. Access inventory (fill in before T-24 h)
+
+No passwords or recovery codes go in this file or in the repo. Record only *who* holds each login, and whether two-factor authentication is on.
+
+| # | System | Needed for | Login held by | 2FA on? | Backup person | Checked (date) |
+|---|---|---|---|---|---|---|
+| 1 | **GoDaddy** (registrar + DNS) | TTL change, TXT verification, rollback | | | | |
+| 2 | **Old Vercel account** (current site + the `marketlube.in` domain + client subdomains) | Releasing the domain; rollback | | | | |
+| 3 | **Vercel team `rb-fc40`**, project `marketlube-redesign` | Domains, env vars, redeploy, unpause, upgrade to Pro | | | *Hobby has no team seats: only this login can act* | |
+| 4 | **Google Workspace admin** (mail for `@marketlube.in`) | Making sure mail never breaks; the `hello@` mailbox | | | | |
+| 5 | **Resend** | Verified `@marketlube.in` sender for the contact form | | | | |
+| 6 | **Google Analytics 4** property | `NEXT_PUBLIC_GA4_ID`; key events | | | | |
+| 7 | **Microsoft Clarity** project | `NEXT_PUBLIC_CLARITY_ID` | | | | |
+| 8 | **Google Search Console** (domain property `marketlube.in`; URL-prefix property `https://www.marketlube.in/`) | Sitemaps, 15 URL requests, the 90-day `www` watch | | | | |
+| 9 | **Bing Webmaster Tools** | Sitemap, URL submission | | | | |
+| 10 | **Google Business Profile** (Maps place `/g/11vzs1jlmz`) | Website field → the new site with UTM tags | | | | |
+| 11 | **Cloudinary** (cloud `dihhxzfq3`) | Serves most reels and images on the new site, and every image on the old one | | | | |
+| 12 | **Uptime monitor** (new, §8.3) | Alerts on the founder's phone | | | | |
+| 13 | **Old site source** (repository or local folder) | Redeploying the old site if its project is lost | | | | |
+| 14 | **Lead register** (the sheet or endpoint behind `LEAD_WEBHOOK_URL`) | Durable record of every lead | | | | |
+
+Rules: every login above belongs to a company-controlled Google or email account, not a personal Gmail. 2FA is on for all of them. The Google Business Profile owner is the founder's own Google account with 2FA (PRACTICES §6.1).
+
+---
+
+## 3. Decisions this runbook applies
+
+| Decision | Rule |
+|---|---|
+| Canonical host is the apex: `https://marketlube.in`. `www` → apex with a **308**, same path. (The old site did the opposite.) | PRACTICES §5.3; EXECUTION-PLAN §0 |
+| `marketlube.in` is attached **to the same project as the review copy** (`marketlube-redesign`). No second project | PENDING-FROM-FOUNDER #3 |
+| Production env loses `NOINDEX`. The review alias stays noindex through a **host rule in code** (§4.1), not the env var | PRACTICES §5.2; brief A6 |
+| After cutover, the review alias serves the *live* build (concepts hidden). Concept content is reviewed on **preview deployments** (`VERCEL_ENV=preview` is never live) | PRACTICES §5.2: concept projects do not ship to production |
+| Hosting stays on **Vercel Hobby**: an accepted terms violation, with alerts and a 24-hour upgrade plan (§8) | Founder, 29 Sep 2026; PRACTICES §13 |
+| The old project stays deployable for **14 days** after cutover | PRACTICES §10 |
+| On call from T-0 to T+48 h: **Althameem Ali** (default: he holds the only Vercel login). Backup for everything else: **Fidal P** | PRACTICES §10. The founder can rename these |
+
+---
+
+## 4. Before the day
+
+### 4.1 Code prerequisites (go/no-go, owned by the build session)
+- [ ] **Host-based noindex** (in `next.config.ts` since 30 Sep: a `missing` host `marketlube.in` rule). With `NOINDEX` unset, any host other than `marketlube.in` still gets `X-Robots-Tag: noindex, nofollow`. This keeps `marketlube-redesign.vercel.app` out of the index once it serves the live build. Test it on a live-mode build: `curl -sI -H 'Host: marketlube-redesign.vercel.app' http://localhost:3290/` should show the header, and `-H 'Host: marketlube.in'` should not.
+- [ ] **`www` → apex in code too.** `next.config.ts` also 308s `www.marketlube.in/*` to `https://marketlube.in/*`, as a backstop in case the Vercel domain redirect is not set.
+- [ ] **Analytics only on the real host.** GA4 and Clarity load only when `IS_LIVE` *and* `location.hostname === "marketlube.in"`, so visits to the review alias are not counted.
+- [ ] `/api/contact` answers `HEAD` with 204 for the uptime monitor. Without that handler it answers 405: the function still ran, but some monitors count 405 as down.
+- [ ] Every item in `SEO-BUILD-STATUS.md` → "Cutover go/no-go" is green on a clean production build.
+- [ ] **The deploy upload includes `docs/SEO-KEYWORDS.md` and `docs/SEO-BLOG-PLAN.md`.** The build ends with the SEO lint, which reads them, and `deploy-review.sh` currently excludes all of `docs/`. Patch in `SEO-BUILD-STATUS.md` §7.
+- [ ] After cutover, `scripts/agent-tools/deploy-review.sh --prod` deploys straight to **marketlube.in**. From cutover day on, use it without `--prod` for reviews. Use `--prod` only for a release that has passed the gates.
+
+### 4.2 Accounts and data (founder, T-7 to T-2 days)
+- [ ] Access inventory (§2) filled in, with 2FA on everywhere.
+- [ ] **`hello@marketlube.in` receives mail.** Send it a test from an outside address. It is on every page and in the JSON-LD.
+- [ ] **Resend:** add the domain `marketlube.in`, paste *exactly* the records Resend shows into GoDaddy (typically a `resend._domainkey` TXT and records on a `send` subdomain), then verify. **Do not edit the root SPF or MX.**
+- [ ] **Production env vars** on `marketlube-redesign` (Settings → Environment Variables → Production): `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (e.g. `Marketlube Website <leads@marketlube.in>`), `CONTACT_TO_EMAIL` (default `hello@marketlube.in`), `LEAD_WEBHOOK_URL`, `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_CLARITY_ID`, plus `NEXT_PUBLIC_BING_VERIFICATION` / `NEXT_PUBLIC_GSC_VERIFICATION` if you verify by meta tag. Full table: `SEO-BUILD-STATUS.md` → "Environment variables". Leave `NOINDEX=1` in place until T-0.
+- [ ] **One real test lead** through the review alias: the email arrives at `CONTACT_TO_EMAIL`, a row appears in the lead register, and the sender shows as `@marketlube.in` (brief A7: "one real test lead received and logged before cutover").
+- [ ] **Old site:** write down the old project's name and account in the launch log (§13). Confirm it can still deploy. Keep a copy of its source or build output for 14 days.
+- [ ] **Search Console:** confirm who owns the domain property (the TXT record in §1). Add the URL-prefix property `https://www.marketlube.in/` if it is missing. Export Pages → Indexed for `www` into the launch log; this is the old-URL list for §9.
+- [ ] **Uptime monitor** account created (§8.3), not yet switched on.
+- [ ] **Vercel notifications:** make sure the email on the Vercel account is read daily, because usage and pause notices go there.
+
+### 4.3 T-24 hours: lower the TTL
+- [ ] GoDaddy → DNS → `www` CNAME: TTL **3600 → 600** (GoDaddy's lowest custom value). The apex `A` is already 600.
+- [ ] Log the old and new values in §13.
+- [ ] Content freeze: only fixes merge in the last 24 hours.
+
+Why: if the new project asks for different record values, or a rollback needs DNS, the change reaches everyone in about 10 minutes instead of an hour.
+
+---
+
+## 5. T-0: the cutover (about 45 minutes)
+
+Order matters: the live build goes out *before* the domain moves, so `marketlube.in` never serves a noindex page.
+
+1. **Gates.** Confirm the commit being shipped passed the gates (clean `npm run build` including the post validator and the SEO lint). Record the commit in the log. The 24 launch posts are dated 29 Sep 2026, their first public day on the review link. Only if the founder decided to count marketlube.in alone (PENDING-FROM-FOUNDER #26) does this commit move them to the cutover day.
+2. **Live build on the alias.** Vercel → `marketlube-redesign` → Settings → Environment Variables: **delete `NOINDEX` from Production only** (keeping it on Preview is harmless). Then Deployments → the latest production deployment → **Redeploy**, with *Use existing build cache* unticked. `IS_LIVE` is read at build time, so an env change needs a fresh build.
+3. **Check the alias.** `curl -sI https://marketlube-redesign.vercel.app/` must still show `X-Robots-Tag: noindex, nofollow` (the host rule). If the header is missing, **stop**: put `NOINDEX=1` back and redeploy.
+4. **Move the domains.**
+   - New project → Settings → Domains → **Add `marketlube.in`**. If Vercel says the domain is in use by another account, it shows a `_vercel` TXT record. Add that record in GoDaddy (TTL 600) and press Verify. Alternatively, first remove `marketlube.in` and `www.marketlube.in` from the old project in the old account. **Do not delete the old project.**
+   - Add **`www.marketlube.in`** and set it to **Redirect to `marketlube.in`** with **308 Permanent**. `marketlube.in` itself has no redirect.
+   - DNS: if both rows show **Valid Configuration**, change nothing. If Vercel asks for other values, set the `A` and `CNAME` records in GoDaddy exactly as shown and log the old values.
+5. **Certificates.** Wait for Vercel to issue the TLS certificates, usually a few minutes. `https://marketlube.in/` must load without warnings.
+6. **Checks.** Run §6.1–§6.3 and paste the output into §13.
+7. **Search engines.** §6.4.
+8. **Monitors on.** §8.3.
+9. **Announce** on LinkedIn and Instagram only after all checks pass.
+
+Stop rule: if the site is down or badly broken for more than 15 minutes and the cause is not obvious, roll back (§11) and fix the problem off the live path.
+
+---
+
+## 6. Checks (paste every result into §13)
+
+### 6.1 Hosts and redirects: the `curl` list
+Save this as a script and run it with `bash`. It prints one line per URL (status, `Location`, `X-Robots-Tag`) and then the full redirect chain.
+
+```bash
+#!/bin/bash
+# cutover-check.sh: HOST defaults to marketlube.in
+row() {
+  local h
+  h=$(curl -sI -m 20 "$1" | tr -d '\r')
+  printf '%-58s %s  loc=%s  x-robots=%s\n' "$1" \
+    "$(printf '%s\n' "$h" | awk 'NR==1{print $2}')" \
+    "$(printf '%s\n' "$h" | awk 'tolower($1)=="location:"{print $2}')" \
+    "$(printf '%s\n' "$h" | awk -F': ' 'tolower($1)=="x-robots-tag"{print $2}')"
+}
+chain() {
+  curl -sIL -m 30 --max-redirs 5 -o /dev/null \
+    -w "%{num_redirects} redirect(s) -> %{url_effective} %{http_code}\n" "$1"
+}
+HOST=${HOST:-marketlube.in}
+for u in "http://www.$HOST/" "https://www.$HOST/about" "http://$HOST/" "https://$HOST/"; do
+  row "$u"; printf '   chain: '; chain "$u"
+done
+for p in /robots.txt /sitemap.xml /llms.txt /dev/wall /blog/page/1 /portfolio \
+         /services/app-development /industries/healthcare /api/contact; do
+  row "https://$HOST$p"
+done
+row "https://marketlube-redesign.vercel.app/"
+```
+
+| # | URL | Pass when |
+|---|---|---|
+| 1 | `http://www.marketlube.in/` | Every hop is **308** (no 301/302/307). The chain ends at `https://marketlube.in/` with **200**, in at most 2 hops. Vercel may upgrade to https on `www` first; that is fine |
+| 2 | `https://www.marketlube.in/about` | **308**, `location: https://marketlube.in/about`: the path is kept |
+| 3 | `http://marketlube.in/` | **308** → `https://marketlube.in/` |
+| 4 | `https://marketlube.in/` | **200**, **no** `X-Robots-Tag` |
+| 5 | `/robots.txt` | 200 `text/plain`. Disallows only `/api/` and `/admin` (no `/dev/`). `Sitemap: https://marketlube.in/sitemap.xml` |
+| 6 | `/sitemap.xml` | 200 sitemap index. Every child sitemap answers 200, and every `<loc>` starts with `https://marketlube.in/` |
+| 7 | `/llms.txt` | 200. Lists no gated or concept URL |
+| 8 | `/dev/wall` | **404** |
+| 9 | `/blog/page/1` | 308 → `/blog` |
+| 10 | `/portfolio` | 308 → `/work` (existing code redirect) |
+| 11 | `/services/app-development` | 200, with `<meta name="robots" content="noindex…">` in the HTML (gated), and absent from the sitemaps |
+| 12 | `/industries/healthcare` (a gated page) | 200 + robots meta `noindex`, absent from the sitemaps |
+| 13 | `/api/contact` | 204 once the HEAD handler exists (405 before); the function answered either way |
+| 14 | `https://marketlube-redesign.vercel.app/` | 200 **with** `X-Robots-Tag: noindex, nofollow` |
+
+Extra spot checks:
+- Canonical tag: `curl -s https://marketlube.in/ | grep -o '<link rel="canonical"[^>]*>'` → `href="https://marketlube.in"` (or with a trailing slash). Try one service page as well.
+- No concept content: `curl -s https://marketlube.in/work | grep -c threadloom-ethnic-ecommerce` is 0, and `https://marketlube.in/work/threadloom-ethnic-ecommerce` gives 404 (a concept slug from `src/content/projects/concepts-b.ts`). `SEO-BUILD-STATUS.md` §6 has the rest.
+- An old asset URL such as `https://marketlube.in/assets/index-DL22DC1d.js` → 404 (intended, §9).
+
+### 6.2 Structured data
+Run Google's **Rich Results Test** (`https://search.google.com/test/rich-results?url=` plus the encoded URL) on:
+1. `https://marketlube.in/`
+2. `https://marketlube.in/services/web-development`
+3. `https://marketlube.in/blog/zoho-crm-vs-custom-crm`
+4. `https://marketlube.in/work/kursii-seating-brand-identity`
+5. `https://marketlube.in/people/althameem-ali`
+
+Pass: no errors. Log any warnings. Rich Results only lists the types Google shows as rich results, so also paste each URL into `https://validator.schema.org/` to see the whole `@graph`. Expect `/#organization`, `/#website`, `/#localbusiness` (ProfessionalService), `/#founder`, and page nodes that reference them. No rating or review about ourselves. `BlogPosting.author` must be a `Person`.
+
+### 6.3 Measurement
+- Open `https://marketlube.in/` in a private window, **accept** the consent banner, and check that GA4 Realtime shows the visit and Clarity records a session. **Reject** in another private window and check that nothing loads.
+- Submit one real lead on `/contact`. It must reach `CONTACT_TO_EMAIL`, land in the lead register with source, UTM, referrer and market, and fire the form-submit event in GA4.
+- Tap WhatsApp, call and email once each and look for the events in GA4 DebugView.
+
+### 6.4 Search engines (same day)
+- **Search Console, domain property `marketlube.in`:** Sitemaps → submit `https://marketlube.in/sitemap.xml`.
+- **URL Inspection → Request indexing** for these 15 URLs. There is a daily cap; if you hit it, finish the next day.
+  1. `/`
+  2. `/services/web-development`
+  3. `/services/branding`
+  4. `/services/video-production`
+  5. `/services/crm-development`
+  6. `/services/social-media-marketing`
+  7. `/services/packaging-design`
+  8. `/services/seo`
+  9. `/digital-marketing-agency-kerala`
+  10. `/digital-marketing-agency-dubai`
+  11. `/case-studies`
+  12. `/case-studies/xale`
+  13. `/case-studies/clarix`
+  14. `/people/althameem-ali`
+  15. `/work`
+
+  (P1 pages first, from SEO-KEYWORDS §1. `/about` and `/contact` are found through the sitemap.)
+- **Keep the `https://www.marketlube.in/` URL-prefix property for 90 days**, until T+90. It shows the old `www` URLs dropping out. The Change of Address tool does **not** apply: it is for moving to a new domain, not between `www` and the apex.
+- **Bing Webmaster Tools:** import the site from Search Console (or verify by meta tag), submit the same sitemap, and send the same 15 URLs through URL Submission. IndexNow comes later (brief section C).
+- **Google Business Profile** (once verified): set the website field to `https://marketlube.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp` (EXECUTION-PLAN §4.1).
+
+---
+
+## 7. First week after launch
+
+| When | Check |
+|---|---|
+| T+1 h | Uptime monitors green. Test lead received. GA4 Realtime has visits |
+| T+1 day | Search Console: sitemap read, no "Excluded by noindex" on any URL we want indexed. Vercel → Usage looks normal |
+| T+2 days | On-call window ends. Put `www` TTL back to 3600 once nothing needs changing |
+| T+7 | Search Console Pages report and the `www` property's indexed list, so any new old URL goes into §9. Lighthouse on 4 URLs recorded (PRACTICES §5.1). Rank tracker live (D9) |
+| T+14 | Decide on the old project (§11.3) |
+| T+90 | Remove the `www` URL-prefix property if it no longer shows indexed pages |
+
+---
+
+## 8. Hosting: Vercel Hobby in production
+
+### 8.1 The accepted risk (founder, 29 Sep 2026)
+**Hobby in production is an accepted terms violation.** Vercel's fair-use guidelines restrict Hobby to "non-commercial personal use only". They list "advertising the sale of a product or service" as commercial use, and a services website does exactly that. The penalty is a **paused deployment**. Visitors then get `503 DEPLOYMENT_PAUSED`, and a pause **never lifts by itself**: someone has to act. The audit recommended Pro (≈ $20/month, ≈ ₹1.7k in the EXECUTION-PLAN §10 budget). The founder chose to stay on Hobby with the two safeguards below. Sources: vercel.com/docs/limits/fair-use-guidelines and the Vercel help article "Why has my account or deployment been paused?", both read on 30 Sep 2026.
+
+### 8.2 Hobby limits that matter for this site (vercel.com/docs/limits, read 30 Sep 2026)
+
+| Limit (Hobby, per month unless stated) | This site | Risk |
+|---|---|---|
+| Fast Data Transfer **100 GB** | HTML, JS and CSS are small (≈ 290–310 KB gz of first-load JS per page, SEO-BUILD-STATUS §5). **The 15 AI-film previews in `public/ai-videos` (≈ 26 MB together) are served by Vercel**; most other reels and images come from Cloudinary, which Vercel does not count | **Medium.** `/ai-videos` is the one heavy page. If usage climbs, move those MP4s to Cloudinary |
+| Fast Origin Transfer 10 GB · Function invocations 1,000,000 · Active CPU 4 h · Provisioned memory 360 GB-h | Nearly every page is static. The contact route runs only on a lead (1–3 s, webhook timeout 3 s). A 5-minute monitor adds ≈ 8,600 calls a month | Low |
+| Function max duration **300 s** (Fluid compute) | Contact route ≈ 1–3 s | None |
+| Image Optimization: 5,000 transformations | **Not used.** `next.config.ts` sets `loader: "custom"`: Cloudinary and Unsplash resize at their own CDNs, and local images use build-time `/_img` variants | None, as long as the custom loader stays |
+| Runtime logs kept **1 hour** (1 day on Pro) | A failed lead's `[contact]` warning disappears after an hour | The lead register (`LEAD_WEBHOOK_URL`) is the durable record; check it weekly |
+| 1 concurrent build · 100 deployments a day · 100 MB CLI upload | The deploy snapshot is ≈ 40 MB of `public/` plus code | Watch the upload size as the video folder grows |
+| No team seats | Only the Hobby account holder can deploy, unpause or upgrade | The founder is a single point of failure: keep the 2FA recovery codes where the backup person can reach them in an emergency |
+| Git: a Hobby project cannot connect to a repository owned by a GitHub **organisation** | Matters for D10 pull-request previews | Keep the repository under a personal GitHub account while on Hobby |
+
+Hobby has no spend controls and no overage billing. Going over any allotment means a pause. Look at Vercel → Usage once a week (the weekly SEO slot, PRACTICES §9).
+
+### 8.3 Uptime alerts on the founder's phone
+- **Tool:** UptimeRobot's free plan (5-minute checks, alerts through its mobile app and email) or Better Stack's free plan. Install the app on the founder's phone and allow notifications. SMS is limited or paid on free plans, so rely on the app push.
+- **Monitors:**
+
+| # | Monitor | Type | Up when |
+|---|---|---|---|
+| 1 | `https://marketlube.in/` | HTTP(s) keyword, every 5 min | 200 and the page contains `Marketlube` |
+| 2 | `https://marketlube.in/api/contact` | HTTP(s) `HEAD`, every 5 min | 204 (after the §4.1 handler; until then set the expected code to 405 if the tool allows) |
+| 3 | `https://www.marketlube.in/` | HTTP(s), every 15 min | Final 200 at the apex after the redirect |
+
+- **Alert contacts:** the founder's phone (app push), `hello@marketlube.in`, and the on-call person during T-0 to T+48 h.
+- A `503` whose body contains `DEPLOYMENT_PAUSED` is the Hobby pause. Go straight to §8.4.
+
+### 8.4 24-hour Pro upgrade (target: back within 1 hour; hard limit 24 hours)
+**Triggers:** a Vercel email about fair use, usage or a pause · a monitor alert showing `503 DEPLOYMENT_PAUSED` · any Hobby allotment at 80% or more in Vercel → Usage · a planned campaign or press piece that will send a spike.
+
+1. **Confirm.** `curl -s https://marketlube.in/ | head -c 400` and `curl -sI https://marketlube.in/`. Screenshot the Vercel email or dashboard notice.
+2. **Upgrade.** Vercel → team `rb-fc40` → Settings → Billing → **Upgrade to Pro** (≈ $20 a month, billed to the company card).
+3. **Unpause.** Project `marketlube-redesign` → resume the project. Pauses do not lift on their own, even after upgrading.
+4. **Redeploy** the latest production deployment if the site is not serving within 5 minutes.
+5. **Check:** run §6.1, and confirm both monitors are green and a test lead arrives.
+6. **Guard:** on Pro, set Spend Management (for example, a notification at $30 and a pause at $60; the founder picks the numbers).
+7. **Log it:** add a row in §13 and update FOUNDER-CHECKLIST, then change PRACTICES §13 "Host" and EXECUTION-PLAN D12 to "Vercel Pro since <date>".
+
+---
+
+## 9. Old-site URL map (A14, G2)
+
+The old site was **one route**. Every path answered 200 with the same HTML shell, so there were soft 404s and no real pages. The in-page anchors (`#home`, `#service`, `#portfolio`, the filter hashes such as `#brand-identity`) never reach a server. The Wayback Machine index (checked 30 Sep 2026) holds only `/` and hashed `/assets/*` build files on `www`. EXECUTION-PLAN §0: everything Google has indexed today is on `www`.
+
+| Old URL | New URL | How |
+|---|---|---|
+| `https://www.marketlube.in/` | `https://marketlube.in/` | Vercel domain redirect, 308 |
+| `https://www.marketlube.in/<any path>` | `https://marketlube.in/<same path>` | Same redirect, path kept. The new site then answers 200, a code redirect or an honest 404 |
+| `http://` on either host | `https://marketlube.in/…` | Vercel's HTTPS upgrade (308) plus the host redirect |
+| `/#home`, `/#service`, `/#portfolio`, `/#brand-identity`, other hashes | `/` | Nothing to do: browsers and Google drop the fragment |
+| `/assets/index-*.js`, `/assets/index-*.css`, `/assets/LOGO-5spcy7Ow.png`, `/assets/react-spline-*.js`, `/fonts/Degular-*.otf` | 404 | Intended. These are old hashed build files, not pages |
+| `/portfolio`, `/portfolio/*`, `/works`, `/projects`, `/results` → `/work` · `/blogs` → `/blog` · `/digital-marketing-agency-calicut` → `/` · `/services/lead-management-software` → `/services/crm-development` | — | Already in `next.config.ts` (permanent) |
+
+**How the list stays complete:** at T-2 (§4.2) and T+7, export Search Console's indexed pages for the `www` property. Any URL other than `/` gets a row here. If it has a real equivalent, add a permanent redirect in `next.config.ts` (owned by seo-infra). Keep the `www` property for 90 days.
+
+---
+
+## 10. Subdomains on marketlube.in
+
+The cutover changes **only** the apex and `www` records. Leave every other record alone on the day. Tidy them up afterwards. A live client preview under our domain is an indexable preview (PRACTICES §5.2 and §12), and an old record still pointing at Vercel with nothing attached is a takeover risk.
+
+| Host | Found 30 Sep 2026 | After launch (founder decides) |
+|---|---|---|
+| `lalsons.marketlube.in` | Vercel, **200**, page title "Lalsons", no noindex | Add noindex on that project, or move it off our domain. After the apex moves to the new Vercel team, check it still loads if it matters |
+| `dsleep.`, `hawksee.`, `millstore.marketlube.in` | CNAME to Vercel, **certificate expired** (nothing serving) | Delete the DNS records, or re-attach them if still needed |
+| `mill-store.marketlube.in` | CNAME to Vercel, **404** | Delete the record |
+| `skymark.marketlube.in` | `A 13.202.189.176`, times out | Delete or fix |
+
+---
+
+## 11. Rollback
+
+### 11.1 A bad deploy of the new site
+Vercel → `marketlube-redesign` → Deployments → **Instant Rollback** to the previous production deployment. It takes seconds and needs no DNS change. On Hobby it goes back one deployment only. Then run §6.1.
+
+### 11.2 Back to the old site (the cutover itself failed)
+Use this when the new site cannot serve (certificates, a platform problem, a serious bug) and fixing forward would take more than about 15 minutes. A broken contact form alone is **not** a reason: the form already falls back to WhatsApp and email, so fix it forward.
+1. New project → Domains → remove `marketlube.in` and `www.marketlube.in`.
+2. Old account → old project → Domains → add them back as before (`marketlube.in` → 308 → `www`). If Vercel asks for the `_vercel` TXT record again, add it in GoDaddy. TTL is 600, so it is quick.
+3. If any DNS value changed at T-0, restore the old value logged in §13.
+4. `bash cutover-check.sh`: `https://www.marketlube.in/` gives 200 with the old shell, and the apex gives 308 → `www`.
+5. Log it. Search Console needs no action for a rollback within days.
+
+### 11.3 The 14-day rule
+The old project and account stay as they are, and deployable, until **T+14**: nothing deleted, no domain settings changed, login and billing kept. At T+14, if the launch log is clean, the founder decides whether to archive or delete it. Client projects in that account are not affected by this rule.
+
+---
+
+## 12. Public email and the profiles to correct (X-10)
+
+**The code is clean.** `site.email` is `hello@marketlube.in`, and the JSON-LD, footer and contact default use it. There is no Gmail address in `src/`, `scripts/` or `next.config.ts`. The only other addresses in the code are `leads@marketlube.in` (a documented example sender) and `onboarding@resend.dev` (Resend's test sender, used only while `CONTACT_FROM_EMAIL` is unset). The build lint's `@gmail` rule (brief B2) keeps it that way.
+
+**Off-site, the old Gmail address is still public.** The live-site audit found it on the Facebook listing. EXECUTION-PLAN §0 and §4.3 order it retired. This is a founder task: paste `hello@marketlube.in` and the master NAP from `src/content/site.ts` into each profile.
+
+| Profile | Fields | Replace with | Done (date) | Checked by |
+|---|---|---|---|---|
+| Google Business Profile | Contact email (if shown), website | `hello@marketlube.in` · `https://marketlube.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp` | | |
+| Clutch | Email, address, website | `hello@marketlube.in` · master NAP · `https://marketlube.in` | | |
+| Justdial | Email, business name "Marketlube", locality, phone | same; also fix the wrong name and locality (EXECUTION-PLAN §0) | | |
+| Facebook page | About → email, website | `hello@marketlube.in` · `https://marketlube.in` | | |
+| Instagram | Contact button email, bio link | same | | |
+| LinkedIn company page | Website, contact | `https://marketlube.in` · `hello@marketlube.in` | | |
+| WhatsApp Business | Profile email, website | same | | |
+| magicpin, Bing Places, Apple Business Connect (when claimed) | Email, website, NAP | same | | |
+
+Mail safety: MX stays with Google Workspace. Resend adds its own records on its own names. DMARC can move from `p=none` to `p=quarantine` later, once Workspace and Resend both pass DKIM; that is optional and not part of launch.
+
+---
+
+## 13. Launch log
+
+One row per action, newest at the bottom. Paste command output, not summaries.
+
+| When (IST) | Step | Command or tool | Result | By |
+|---|---|---|---|---|
+| 30 Sep 2026 00:40 | Baseline: DNS | `dig` (`@ns27.domaincontrol.com`) | Apex `A 76.76.21.21` TTL 600 · `www CNAME cname.vercel-dns.com` TTL 3600 · MX Google Workspace · DMARC `p=none` · google-site-verification TXT present | docs group |
+| 30 Sep 2026 00:45 | Baseline: old site | `bash cutover-check.sh` | `http://www…/` 308 → `https://www…/` (1 hop, 200) · `https://www…/about` 200 (SPA shell) · `http://marketlube.in/` 2 hops → `https://www…/` 200 · `https://marketlube.in/` 308 → `https://www…/` | docs group |
+| 30 Sep 2026 00:45 | Baseline: review alias | `curl -sI` | `/` 200 + `x-robots-tag: noindex, nofollow` · `/dev/wall` 404 · `/blog/page/1` 308 → `/blog` · robots still disallows `/dev/` (fixed in Phase B, A6) | docs group |
+| | Old project name and account recorded | Vercel | | |
+| | T-24 h: `www` TTL 3600 → 600 | GoDaddy | | |
+| | Test lead received and logged | `/contact` on the alias | | |
+| | Commit shipped | `git rev-parse HEAD` | | |
+| | `NOINDEX` removed (Production), rebuild | Vercel | | |
+| | Alias still noindex | `curl -sI https://marketlube-redesign.vercel.app/` | | |
+| | Domains attached, `www` → apex 308 | Vercel → Domains | | |
+| | Checks §6.1 | `bash cutover-check.sh` | | |
+| | Rich Results + schema validator (5 URLs) | §6.2 | | |
+| | Consent, GA4, Clarity, lead, events | §6.3 | | |
+| | Sitemap submitted, 15 URLs requested (GSC + Bing) | §6.4 | | |
+| | Monitors on | UptimeRobot / Better Stack | | |
+| | T+2: TTL back to 3600 | GoDaddy | | |
+| | T+7: `www` indexed export; Lighthouse ×4 | GSC, Lighthouse | | |
+| | T+14: old project decision | Founder | | |
+| | T+90: `www` property removed | GSC | | |

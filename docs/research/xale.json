@@ -1,0 +1,192 @@
+{
+ "site": "https://www.xale.in (the apex xale.in 307-redirects to www). Next.js on Vercel, prerendered and served from the Mumbai edge. App login is at app.xale.in. The xale.in domain was registered on 2025-11-05 (GoDaddy, per WHOIS). The site says Xale Private Limited was founded in 2024.",
+ "whatItIs": "Xale CRM is a web CRM with an Android counsellor app. It is built for study-abroad consultancies and education teams and made by Xale Private Limited, Kozhikode. It runs the whole student journey in one pipeline: enquiry, counselling, one deal per university application, offer/deposit, visa, enrolment. Meta Lead Ads, WhatsApp and counsellor call capture are built in. Hero line: \"Study abroad & education CRM: Turn Meta & WhatsApp enquiries into enrolled students.\" Title tag: \"Xale CRM: Best Study Abroad, Education & Academy CRM\". It ships six industry templates: Study Abroad, Education, Manpower, Video Production, Academy and Travel. Public pricing is per workspace, with every feature on every plan and 18% GST extra: Basic ₹499/mo (5 seats, 200 leads, 1 branch, 7-day trial). Pro lists at ₹999/mo and is shown at ₹949.05 (20 seats, 1K leads, 3 branches, 14-day trial). Custom starts at ₹9,999, billed annually (unlimited seats, leads and branches, dedicated success manager). Yearly billing saves up to 15%. No credit card for trials. Xale never bills WhatsApp messages: Meta or the provider does.",
+ "audience": "1) Study-abroad and overseas-education consultancies, from a single desk to multi-branch firms: owners, branch and country managers, telecalling heads, counsellors and visa officers. 2) Education institutes and university/college admissions teams. 3) Academies, training institutes and coaching centres (programme catalogue, EMI fee reminders). 4) Manpower/recruitment, video-production and travel agencies, through templates. It is India-first and rooted in Kerala: English and Malayalam UI and AI, in-person onboarding across Kerala, and an office in Kozhikode that welcomes visits. It has 26 location pages for Indian cities and states (Kochi, Kozhikode, Kannur, Malappuram, Thiruvananthapuram, Hyderabad, Bengaluru, Chennai, Mumbai, Delhi NCR, Pune, Punjab, Gujarat, Andhra Pradesh) and for markets abroad (UAE, Gulf, Saudi Arabia, UK, Canada, Australia, Nepal, Bangladesh, Nigeria, worldwide).",
+ "features": [
+  "Ready study-abroad pipeline (Inquiry → Qualify → Application → Deposit → Visa → Enrolled). Each university application is its own deal with its own stage, owner, payments and team chat. The student counts once in conversions.",
+  "Role-based follow-ups: telecaller, counsellor and visa officer each keep their own follow-up and reminder on the lead, on every application and on every track (web popup, Android push, in-app inbox). Overdue/Today/Later views by user, branch and role. 'Due in N days' and 'Maximum days allowed' dials on every stage.",
+  "Parallel pipelines ('tracks') such as Loan, Interview preparation, Visa filing, Scholarship and Accommodation. Each runs beside the main pipeline with its own steps, owner, access and follow-up.",
+  "Student documents: one file vault per student. Stage requirements block a move until named documents, fields, a course/university or an assigned role are in place.",
+  "Lead management: Meta Lead Ads sync (campaign/form tagging, daily ad-spend sync for cost per lead), website forms, Excel import, duplicate-phone detection, favourite views, call filters on every list.",
+  "WhatsApp CRM: Meta Cloud API through Embedded Signup, including Coexistence with the WhatsApp Business app, or an existing Wati, Gallabox or UrbanChat account. Shared inbox scoped by role, template approval tracking, broadcasts with delivered/read/replied counts, no per-message markup.",
+  "Call recording: the Xale Android app syncs the counsellor's own phone call log to the right lead with native recording and no per-minute charges. TeleCMI cloud telephony works on any phone, including iPhone.",
+  "Internal team chat on every lead and application (files, voice notes) to replace staff WhatsApp groups.",
+  "Reports: Custom Report Builder (9 sources; tables, heatmaps and charts; nested AND/OR/NOT filters), 11 report tabs and 18 dashboard widgets. Every number opens the exact leads behind it, scoped to the viewer's role. Saved and scheduled report views. Counsellor call rankboard.",
+  "Automations: 26 actions (Move deal, Sync deals, Assign track, Set/update follow-up, Auto-distribute, Shuffle). Each run is queued after save, retried automatically and logged in plain English. Xale AI drafts rules written in plain English or Malayalam.",
+  "Access control: 4 role templates and a 5-level lead-access dial (Admin/Manage/Edit/View/Deny) on every stage, enforced on the server. Branch and territory scope, per-field access, export limits.",
+  "Multi-branch: fair lead distribution (round-robin, least-loaded, fair-per-country) and a custom domain with your logo on the login page.",
+  "Xale AI assistant: chat or live voice in Malayalam (default) or English. It answers from your own CRM data, runs reports and draws charts, drafts automations and transcribes calls on demand (Gemini, with Whisper as fallback).",
+  "AI Telecaller: Xale AI takes the call in Malayalam or English, writes the note and the callback, and hands the student to their counsellor.",
+  "Student portal: students sign in with phone number and password to follow their application's stage and status.",
+  "Payments and fees, including EMI instalment reminders (academy case). Razorpay and Gmail integrations listed. Course Finder built from imported universities and courses.",
+  "Six industry templates: Study Abroad, Education, Manpower, Video Production, Academy, Travel.",
+  "Platform: hourly database backups, workspace isolation, web app plus Android app, English and Malayalam support, onboarding in person across Kerala and remote elsewhere."
+ ],
+ "whatMarketlubeDid": [
+  "NOT CREDITED ON XALE.IN (checked 2026-09-28). 'Marketlube' and 'from the house of' appear nowhere in the fetched HTML of: home, about, pricing, contact, features, platform, xale-facts, best-study-abroad-crm, best-academy-crm, case-studies, locations/kozhikode, industries/academy, one blog post, privacy, terms, llms.txt and llms-full.txt. The footer reads 'built by Xale Private Limited in Kozhikode, Kerala.'",
+  "SHARED FOUNDER (source: xale.in JSON-LD plus our own docs). xale.in's Organization schema names the founders as 'Althameem Ali, Co-founder & CEO' and 'Arjun CV, Co-founder & CTO'. Our docs (docs/FOUNDER-CHECKLIST.md, SEO keyword research) name Althameem Ali as Marketlube's founder. 'From the house of Marketlube' is supportable as 'built by the team behind Marketlube'. Xale is still a separate legal entity (Xale Private Limited).",
+  "SAME BUSINESS PARK (source: xale.in contact page and JSON-LD, plus src/content/site.ts). Xale: 'Door No 2/1149/I 100, Hilite Business Park, Tower 2, Second Floor, Olavanna, Kozhikode 673014'. Marketlube: 'P1, 4th Floor, HiLITE Business Park'. Same park, different units.",
+  "FOUNDER STATEMENT (B9 in docs/FOUNDER-CHECKLIST.md; founder-reported, not independently verified): Marketlube built the CRM and ranked it on ChatGPT and Google.",
+  "SEO and AI-search build visible on xale.in (who did it is founder-reported). A 161-URL sitemap: 38 core, solution and hub pages (including /best-study-abroad-crm, /best-education-crm, /best-academy-crm), 5 competitor-alternative pages (LeadSquared, Meritto, Zoho CRM, Salesforce, Erino), 26 location pages, 6 industry pages, 7 anonymised case studies, 59 blog posts plus 20 tag/category pages, and a CRM glossary. Key pages open with the same short 'Verdict' answer. A 9-tool comparison page discloses its method ('vendor pages only, checked Sept 2026, no vendor paid'). A /xale-facts fact sheet is 'written to be quoted'. llms.txt and llms-full.txt are published, and robots.txt explicitly allows 19 AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended and others). Structured data covers Organization, WebSite, SoftwareApplication, FAQPage (9–18 Q&As per page) and BreadcrumbList. Also hreflang en-IN, an RSS feed, and sitemap lastmods from 12 to 25 Sept 2026 (a recent refresh).",
+  "PRODUCT AND SITE BUILD visible on xale.in (who did it is founder-reported): the Next.js marketing site on Vercel, the web CRM at app.xale.in, the Android counsellor app, and the brand system (X-arc logo, forest-green palette, Helvetica Neue with Instrument Serif)."
+ ],
+ "rankings": [
+  {
+   "query": "xale crm",
+   "engine": "WebSearch research tool (US-only index; backend engine not disclosed)",
+   "result": "xale.in holds positions 2–6 of the 9 results returned: #2 /best-education-crm, #3 /locations/hyderabad, #4 /blog/sim-call-recording-vs-cloud-telephony, #5 /blog/meta-instant-form-questions-for-study-abroad-leads, #6 homepage. #1 is Arjun CV's LinkedIn ('Arjun Cv - Xale').",
+   "verified": true,
+   "evidence": "Checked 2026-09-28 around 22:25 IST. Text tool, so no screenshot. The tool still shows the homepage's old title ('Xale — The CRM operating system for WhatsApp, Meta Ads & automation'), so its index predates the Sept 2026 repositioning. This is a branded query and weak proof of SEO."
+  },
+  {
+   "query": "xale crm",
+   "engine": "Bing India (cc=IN, setlang=en-IN, en-IN locale, Asia/Kolkata; fresh Chrome profile via Playwright, no login, Indian connection)",
+   "result": "Page 1: #1 www.xale.in ('Xale CRM: Best Study Abroad, Education & Academy CRM'), #2 app.xale.in (login), #5 www.xale.in/locations/india (dated 16 Sept 2026).",
+   "verified": true,
+   "evidence": "Screenshot /private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/serp/bing-xale-crm.png. JSON in serp/bing-report.json. Checked 2026-09-28 around 22:46 IST. Caveat: in the same session Bing gave degraded results for another query (it answered only the word 'best'), so this page may really be the results for 'xale'. It does show that Bing has indexed the new Sept 2026 titles and pages, which matters for ChatGPT search."
+  },
+  {
+   "query": "study abroad crm software hyderabad",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "#2 of 9: www.xale.in/locations/hyderabad ('CRM Software in Hyderabad for Study Abroad Teams | Xale'). The tool's own AI summary listed Xale CRM first under 'Key Solutions Specific to Hyderabad'.",
+   "verified": true,
+   "evidence": "Checked 2026-09-28. Not a Google India result. The AI summary comes from the research tool's model, not ChatGPT. A screenshot of the ranked page is in public/case-studies/xale/xale-hyderabad-location-page.webp."
+  },
+  {
+   "query": "study abroad crm with whatsapp and call recording",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "#2 of 9: www.xale.in/best-education-crm ('Best Education CRM 2026: Xale CRM vs 6 Others | Xale'). The tool's summary names Xale CRM for call recording.",
+   "verified": true,
+   "evidence": "Checked 2026-09-28. Long-tail query. Not a Google India result."
+  },
+  {
+   "query": "education crm software malayalam",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "#5 of 9: www.xale.in/best-education-crm. The tool's summary led with Xale CRM as the option with Malayalam support.",
+   "verified": true,
+   "evidence": "Checked 2026-09-28. Long-tail query. Not a Google India result."
+  },
+  {
+   "query": "SIM call recording vs cloud telephony",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "#2 of 9: www.xale.in/blog/sim-call-recording-vs-cloud-telephony. This is an informational query, not a buying one.",
+   "verified": true,
+   "evidence": "Checked 2026-09-28."
+  },
+  {
+   "query": "best crm for study abroad",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "NOT FOUND in the 9 results returned (LeadSquared, EduMilestones, Kondesk, SmartX CRM ×3, SmartAgentic, Ticlick, EduCtrl)",
+   "verified": true,
+   "evidence": "Checked 2026-09-28. Caveat: the tool's index looks stale for xale.in, and this is not what an Indian user sees on Google."
+  },
+  {
+   "query": "best crm software for study abroad consultants",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "NOT FOUND in the 9 results returned (Meritto, SmartX CRM ×5, SmartAgentic, EduagentCRM, EduCtrl)",
+   "verified": true,
+   "evidence": "Checked 2026-09-28. Same caveats."
+  },
+  {
+   "query": "study abroad crm",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "NOT FOUND in the 9 results returned (Meritto, LeadSquared, EduMilestones, HEIapply, Kondesk, EduAbroadCRM, SmartX, SmartAgentic, StudyCRM)",
+   "verified": true,
+   "evidence": "Checked 2026-09-28."
+  },
+  {
+   "query": "best study abroad crm software | best study abroad crm 2026 | crm for study abroad consultants | which crm is best for a study abroad consultancy",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "NOT FOUND in the 9 results returned for any of these four queries (SmartX CRM dominates)",
+   "verified": true,
+   "evidence": "Checked 2026-09-28."
+  },
+  {
+   "query": "crm for education consultants india | crm for overseas education consultants | best crm for overseas education consultants india | student recruitment crm india",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "NOT FOUND in the 9 results returned for any of these four queries (SmartX, Telecrm, Meritto, LeadSquared, Trackbox, Ellucian and others)",
+   "verified": true,
+   "evidence": "Checked 2026-09-28."
+  },
+  {
+   "query": "crm for academies | best crm for academies india | best academy crm | best academy crm software india | best crm for training institutes and skill academies",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "NOT FOUND in the 9 results returned for any of these five queries (Telecrm, Groweon, Meritto, LeadSquared, HubSpot, Salesforce and others)",
+   "verified": true,
+   "evidence": "Checked 2026-09-28. xale.in does have a /best-academy-crm page and an /industries/academy page."
+  },
+  {
+   "query": "study abroad crm kerala | study abroad crm software kochi | study abroad crm kozhikode calicut | crm for study abroad consultants bengaluru | crm software for study abroad teams chennai | study abroad crm software punjab | crm for study abroad consultants nepal | best education crm software india 2026 | best education crm 2026 compared | meritto alternative for study abroad consultancy | telecrm alternatives for education consultancies | hubspot for study abroad consultants | free crm for study abroad consultants | best crm for small study abroad agency | university application tracking crm for consultancies | best crm for ielts and pte coaching centres | wati vs gallabox vs whatsapp cloud api for education | what is a study abroad crm",
+   "engine": "WebSearch research tool (US-only index)",
+   "result": "NOT FOUND in the ~9 results returned for any of these 18 queries",
+   "verified": true,
+   "evidence": "Checked 2026-09-28. The only Hyderabad location page ranked (see above). Kerala and Kochi results were Trackbox, Cerebron, Nestsoft and an IndiaMART listing."
+  },
+  {
+   "query": "best study abroad crm",
+   "engine": "Google India (gl=in, hl=en, pws=0; fresh Chrome via Playwright)",
+   "result": "NOT OBSERVABLE. Google returned its 'unusual traffic' reCAPTCHA page on the first request. I stopped there: no retries and no CAPTCHA solving.",
+   "verified": false,
+   "evidence": "Screenshot scratchpad/case-studies/xale/serp/google-blocked-best-study-abroad-crm.png. It shows the machine's public IP, so do not publish it. Checked 2026-09-28 at 22:59 IST."
+  },
+  {
+   "query": "best crm for study abroad (Playwright) | best study abroad crm (WebFetch)",
+   "engine": "Bing India (plus a DuckDuckGo HTML attempt)",
+   "result": "NOT OBSERVABLE. Bing gave automated clients degraded results (dictionary pages, Best Buy and BEST Undertaking for the word 'best' only). DuckDuckGo returned a CAPTCHA. I stopped.",
+   "verified": false,
+   "evidence": "Screenshot scratchpad/case-studies/xale/serp/bing-best-crm-for-study-abroad.png. Checked 2026-09-28."
+  },
+  {
+   "query": "best crm for study abroad / best study abroad crm / best crm for academies (founder's claim: 'ranked on Google by us')",
+   "engine": "Google (India, real users)",
+   "result": "FOUNDER-REPORTED, not verified. Show as 'reported by our team · proof screenshot pending'.",
+   "verified": false,
+   "evidence": "No independent check was possible (see the CAPTCHA above). To verify: a Search Console Performance export (country India, last 28 days, queries plus average position) or dated incognito screenshots from India with the query and URL visible."
+  },
+  {
+   "query": "best CRM for study abroad consultancies / academies (founder's claim: 'ranked on ChatGPT by us')",
+   "engine": "ChatGPT (search)",
+   "result": "FOUNDER-REPORTED, not verified. ChatGPT cannot be queried from here, and I found no direct evidence.",
+   "verified": false,
+   "evidence": "Indirect signals only: robots.txt allows GPTBot, OAI-SearchBot and ChatGPT-User. llms.txt, llms-full.txt and /xale-facts publish quotable 'Verdict' answers. Bing, one of ChatGPT search's sources, has the Sept 2026 pages indexed. The research tool's own LLM summaries named Xale for 3 long-tail queries, but that tool is not ChatGPT. To verify: a dated ChatGPT share link or screenshot showing the prompt and an answer that cites xale.in."
+  }
+ ],
+ "screenshots": [
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-home-hero-desktop.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-home-hero-mobile.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-feature-grid.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-whatsapp-crm-section.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-industry-templates.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-best-study-abroad-crm-page.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-best-study-abroad-crm-page-mobile.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-hyderabad-location-page.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-facts-page.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-llms-txt-excerpt.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-robots-ai-crawlers.webp",
+  "/Users/althameem/Marketlube website/public/case-studies/xale/xale-logo-mark.webp",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-home-hero-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-home-hero-m.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/home-full-d1440.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/home-full-m390.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-features2-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-whatsapp-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-whatsapp-m.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-meta-ads-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-followups-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-industries-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-clients-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-pricing-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-best-study-abroad-crm-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-locations-hyderabad-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/c-xale-facts-d.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/sec-reports-d1440.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/shots/sec-figures-d1440.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/serp/bing-xale-crm.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/serp/bing-best-crm-for-study-abroad.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/serp/google-blocked-best-study-abroad-crm.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/og.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/xale/logo-512.png"
+ ],
+ "brand": "Xale looks calm, dark and premium, in forest green. Colours: deep forest-green hero (~#0d2d21, gradient to near-black #051912), light sage sections (#f2f7f5, #eef3f1), dark green-black ink (#1e302a, #0e121b). Mint/emerald accents: logo arcs #0bd093 and #0db884, soft green #6fb99c and #48a682, success green #156548. Small cyan (#3bd8ff) and purple (#4b3ca5 / #e0ddff) touches appear in the UI mocks. Type: self-hosted Helvetica Neue for everything, with Instrument Serif italic for single accent words ('more deals', 'a CRM', 'mean something'), plus monospace micro-labels. Logo: a near-black circle (#1a1b1b) with two mint arcs meeting to form an 'X', next to a 'Xale' wordmark. The hero is a wireframe globe on deep green, with 'Chapter II/III/V' section eyebrows and phone and pipeline mocks. The OG card is dark green, reading 'The CRM for study abroad & education teams'. Tone: plain, precise and feature-specific, with 'numbers you can check' (every figure dated and sourced), friendly to Malayalam speakers, and a confident 'Verdict: Xale CRM is the best study abroad CRM' line repeated for AI answer engines. For our v3 art direction: pair the real screenshots with one flat block. Xale's mint is close to our signal green #3cd282, so use either a flat #3cd282 block with ink type or a flat deep-forest block with cream type. Don't reuse Xale's glows or globe.",
+ "notes": "1) Ranking truth for the story. What I verified: the branded query, plus four long-tail queries in the research tool's US index (#2 for 'study abroad crm software hyderabad' via /locations/hyderabad; #2 for 'study abroad crm with whatsapp and call recording'; #5 for 'education crm software malayalam'; #2 for 'SIM call recording vs cloud telephony'). xale.in did NOT appear for any founder head term in that index: best crm for study abroad, study abroad crm, the academy terms, crm for education consultants india, and others. That index shows the old homepage title, so it predates the Sept 2026 relaunch. Bing has the new titles and pages. I could not check Google India or Bing India for head terms: Google showed reCAPTCHA, Bing degraded the results and DuckDuckGo showed a CAPTCHA, and I stopped each time without retrying. So every 'ranked on Google' and 'ranked on ChatGPT' head-term claim must be rendered as founder-reported (verified:false, 'reported by our team · proof screenshot pending'). Label the verified entries 'seen in web search results, US index, 28 Sep 2026', never 'Google #2'. Only render entries whose result names a position. To close the gap, ask the founder for a Search Console Performance export (India, last 28 days) and dated ChatGPT share links or screenshots.\n\n2) Framing. Xale Private Limited is a separate company co-founded by our founder (per xale.in's JSON-LD) in the same business park. xale.in carries no Marketlube credit. Suggested copy: 'Xale CRM, built by the team behind Marketlube (Xale Private Limited, Kozhikode)'. The founder's 'from the house of Marketlube' can run as his own quote. 'Best study abroad CRM' is Xale's positioning, not a proven ranking. Call Marketlube a growth partner, never a studio. None of my files or copy use 'studio'.\n\n3) Numbers. Under 'Platform figures, September 2026', xale.in publishes: 60,000+ counsellor calls synced in a month, 25,000+ WhatsApp messages in a month, 10,000+ new leads a month, and 150+ seats in the largest workspace. These are Xale's own product-usage claims. I did not verify them and they are not SEO or marketing results. If you quote them, attribute them to xale.in (Sept 2026). I left out the published figures on purpose: the WhatsApp crop drops the 25,000+ line, and I did not export the figures, Meta-ads (10,000+) or reports sections. The reports section also shows 'SAMPLE DATA' (₹8.4M, leaderboard names), so don't use it.\n\n4) Client names. xale.in's client strip lists Skymark Education, Sterling Abroad, Jain University, Campusways, Clarix Education, Adi Institute and GrowLearn. Clarix Education overlaps with the Clarix case study (B10) and Skymark with our own work. Cross-link only after the founder confirms, and never list these as Marketlube clients.\n\n5) Public assets. 12 WebP files in public/case-studies/xale/, all 36–100 KB and at most 1440 px wide. Hero (desktop and mobile), feature grid, WhatsApp section, industry templates, best-study-abroad-crm page (desktop and mobile), Hyderabad location page (the page that ranked), facts page, llms.txt excerpt, robots.txt AI-crawler excerpt, and logo mark. Useful for the 'how we made AI assistants understand it' part of the story: the llms.txt, robots.txt, facts and comparison-page images.\n\n6) Routes. /case-studies returns 308 to /work (next.config.ts line 51) and the lead must remove that. /case-studies/xale and /case-studies/clarix currently return 404, and src/content/case-studies.ts, src/components/case-studies and ProofStory.tsx don't exist yet. Add both URLs to the sitemap and link them from the CRM service, the education industry page and /work (B9).\n\n7) The founder's request in this run: 'remove marketlube - studio, we are not studio'. The literal label 'Marketlube studio' still renders in src/components/home/HomeFaq.tsx:38 (the WhatsApp card name). About 38 src files still say 'studio', for example company.ts lines 38/70/98, about/_components/Studio.tsx, the careers pages, locations.ts, the llms.txt route, and 'From the studio' in services ServiceProof/ServiceWork. These are outside my ownership, so I left them for the A4 sweep owner. HomeFaq.tsx:38 is the exact phrase the founder named.\n\n8) Privacy. serp/google-blocked-*.png shows this machine's public IP. Keep it in the scratchpad and never publish it."
+}

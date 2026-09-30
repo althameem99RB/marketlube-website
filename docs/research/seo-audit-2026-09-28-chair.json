@@ -1,0 +1,496 @@
+{
+ "approach_verdict": "proceed-with-changes",
+ "verdict_summary": "ETA (answering the founder's question first): this consolidation is the last stage of the audit, so the audit itself is done with this output. Nothing in the four docs has been modified. For execution, my estimates (not promises) are: (1) doc corrections below: 1-2 working sessions; (2) launch-blocking work: about 2-3 weeks, and the pacing item is founder input (GBP ownership/verification, client cities and consents, author details, real testimonials), not build time; (3) first Calicut page-1 results: 3-6 months after launch, not 0-3; (4) Kerala head terms and 'best ... in Kerala': 6-12+ months and mostly decided off-site; (5) Dubai head terms: 12-18 months after a licensed, staffed Dubai address; before that only 'for Indian brands' and informational UAE queries are realistic.\n\nVerdict: the strategy layer is sound (Calicut first, one intent per URL, honest entity, no fake Gulf address, separate .ae instead of subdomains). All nine auditors returned sound-with-changes. The rejection of dubai./saudi.marketlube.in is correct and stands; only its wording and sourcing need fixing. What is not ready is the execution layer: the rules are written but neither the plan's checklists nor the code enforce them.\n\nI spot-checked the repo on 29 Sep 2026 and confirmed: 8 placeholder testimonials, 35 real:false concept projects (docs say 33), no public/logo.png, robots.ts disallows /dev/ (making the noindex invisible), author enum locked to 'team' in both src/lib/blog.ts and scripts/validate-posts.mjs, 24 posts in src/content/blog (docs say 18), contact route sending from onboarding@resend.dev, no .github CI, /services/app-development present, and almost all real projects tagged 'Kerala' rather than Calicut. One claim did not reproduce: I found no /case-studies redirect in next.config.ts, so that collision (founder-realism-2) should be re-checked rather than assumed. I did not re-run the build, so the reported type-check failure is unconfirmed by me.\n\nCaveats on evidence: only 12 findings were cross-examined; the other ~115 are unverified. I promoted unverified findings to must only where backed by an official policy page or a code path I or the auditor could point to. Six findings were refuted by skeptics and are treated as rejected, with residual cautions listed separately. One must-change (Vercel Pro) reverses a founder decision and needs his explicit approval.",
+ "changes": [
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a79 Phase 0, \u00a711, \u00a75.1; PRACTICES \u00a71.3, \u00a75.2, \u00a712",
+   "action": "add",
+   "change": "Add a blocking Phase-0 item 'Placeholder purge': (1) remove the 8 placeholder testimonials or hide the section until consented, named quotes exist; (2) remove or replace the placeholder job openings; (3) exclude real:false projects from every production route, related-project rail, industry/market proof block and llms.txt (keep on previews); (4) build-time lint that fails when placeholder:true or real:false content reaches an indexable page; (5) add 'placeholder content of any kind on a live page' to the never-do lists. Correct \u00a75.1 from '33 concept projects' to 35 and stop calling them a base.",
+   "rationale": "Confirmed in code. Fabricated quotes attributed to Dubai/Doha/Riyadh clients on the homepage directly contradict the honesty positioning and Google's fake-review/misleading-content policies; AI crawlers are allow-listed and will quote them.",
+   "finding_ids": [
+    "google-policy-1",
+    "technical-9",
+    "founder-realism-12"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-PRACTICES.md + SEO-EXECUTION-PLAN.md",
+   "section": "PRACTICES \u00a713 Host/Staging/Monitoring rows, \u00a79, \u00a710; EXEC \u00a73.4, \u00a79 Launch week, D9",
+   "action": "modify",
+   "change": "Replace the Host row with 'Vercel Pro from DNS cutover; Hobby only for noindexed review deployments' and delete the three-trigger list. Add 'Pro active' as the first cutover step. If the founder keeps Hobby, reword 'known risk' to 'accepted terms-of-service violation' with a 24-hour upgrade runbook. Also: add an X-Robots-Tag noindex header for all non-production environments; replace log-based 404 monitoring with GSC 'Not found' plus a not-found GA4 event; use GSC Core Web Vitals plus a web-vitals beacon instead of the free Speed Insights tier. FOUNDER DECISION REQUIRED: this reverses his Hobby choice.",
+   "rationale": "Vercel's fair-use guidelines define advertising services as commercial use, not allowed on Hobby; enforcement is a site pause during the indexing window. Hobby also lacks the logs and CWV detail the plan's rituals assume.",
+   "finding_ids": [
+    "technical-7",
+    "founder-realism-1",
+    "competitor-redteam-10",
+    "founder-realism-13"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a74.2, D6, \u00a79 Days 1-30, \u00a710 KPI row; PRACTICES \u00a76.2",
+   "action": "modify",
+   "change": "Rewrite the review pipeline: neutral ask only ('Would you share your experience of working with us?'), sent individually to the client's own device at project close; delete 'Ask for specifics (what we built, which service, city)'; delete the reception QR (put the link on the closing deck/invoice); replace 'keyword-natural replies' with 'conversational, not promotional'; one reviewer per client organisation unless different people ran different projects; no review gating. Drip 2-3 asks per week from a dated ask-log, starting only after the profile is verified and stable. Re-base KPIs to roughly 6-8 by day 90, 15-20 by day 180, 25-30 by day 365, with the primary KPI 'at least 2 new reviews every month'. Add Justdial as an optional review surface. State that competitors' 39-53 will not be matched inside 12 months.",
+   "rationale": "Google's Maps contribution policy prohibits requesting specific content and pressuring on-premises reviews. The 50-review target exceeds twice the 23-brand client base.",
+   "finding_ids": [
+    "google-policy-3",
+    "local-gbp-2",
+    "local-gbp-3",
+    "founder-realism-4",
+    "competitor-redteam-2"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a70 GBP row, \u00a74.1, \u00a79 Phase 0 and Launch week; PRACTICES \u00a76.1",
+   "action": "modify",
+   "change": "Rewrite the \u00a70 GBP row: 'A Maps place named Marketlube exists (the site's own Maps link resolves to it); ownership, verification status and review count unknown; possible second Marketlube Digital Solutions entity.' Move GBP into Phase 0 starting now: search all name/phone/address variants, list place IDs, claim the existing listing from the founder's own Google account with 2FA (budget 3-7 days for an ownership request), mark duplicates, never create a second profile. Prepare a permanent 'Marketlube' door plate plus LLP/GST/lease documents before video verification. Sequence: claim, verify, make name/category/address edits in one session, wait 7-10 days, then start review asks. Delete 'Q&A: seed 6 real questions' from both docs and move those questions into the on-site FAQ and GBP description. Change Services entries to name/price/description only (no link field); links go via Posts or Products if offered. Cut categories to primary Marketing agency plus at most four secondaries (Website designer, Advertising agency, Video production service, Branding agency) after checking what the HiLITE co-tenant agencies use. Posts: 2 per month, not weekly.",
+   "rationale": "Google removed Business Profile Q&A (API discontinued 3 Nov 2025). Verification requires signage; renames and address moves can trigger re-verification. The plan's 'week 1' ignores all of this, and map-pack strategy depends on it.",
+   "finding_ids": [
+    "local-gbp-1",
+    "local-gbp-4",
+    "local-gbp-5",
+    "local-gbp-6",
+    "local-gbp-15",
+    "local-gbp-13",
+    "google-policy-12",
+    "competitor-redteam-3"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md + SEO-BLOG-PLAN.md",
+   "section": "EXEC \u00a73.3, \u00a73.5, \u00a79 Phase 0, D5; PRACTICES \u00a74; BLOG-PLAN header",
+   "action": "modify",
+   "change": "Make the author entity a Phase-0 code task independent of photos: one PR adds an authors registry (althameem-ali, fidal-p: name, jobTitle, url, optional image/sameAs), replaces z.enum(['team']) in BOTH src/lib/blog.ts and scripts/validate-posts.mjs, switches blogPostingJsonLd author to Person, and re-bylines the 24 posts. Fallback written into Phase 0: 'If photos/LinkedIn are late, ship name + title only; never launch with the Strategy Team byline.' PRACTICES \u00a74: a post carries a person's name only after that person has read and approved it; note that Person-only is our stricter house rule. Add one editorial-policy paragraph (on /about or /editorial-policy) describing how posts are drafted with AI tools, sourced, edited and approved. Do not add reviewedBy schema or per-post AI boilerplate.",
+   "rationale": "Survived cross-examination 3-0. Code cannot currently emit a real author, so the site would launch with an invented persona the rulebook forbids.",
+   "finding_ids": [
+    "content-eeat-1",
+    "technical-4",
+    "founder-realism-9",
+    "google-policy-5"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-BLOG-PLAN.md + SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md + SEO-KEYWORDS.md",
+   "section": "BLOG-PLAN \u00a7A, \u00a7C (C12), \u00a7D, \u00a7E; EXEC \u00a75.1, \u00a75.2, \u00a79 Days 1-30; PRACTICES precedence line; KEYWORDS \u00a70",
+   "action": "modify",
+   "change": "BLOG-PLAN: retitle \u00a7A 'Existing posts (24 in the repo)' and add rows for the six live posts (shopify-vs-woocommerce-india, instagram-marketing-restaurants-kerala, jewellery-wedding-season-marketing, packaging-design-kerala-gulf, rebrand-vs-refresh, resort-direct-bookings-kerala); delete C12; remove the live slugs from \u00a7D; mark the jewellery row 'live 20 Sep 2026' with refresh dates. EXEC: \u00a75.1 to '24 posts'; replace the \u00a75.2 list with 'Queue and canonical slugs live only in SEO-BLOG-PLAN'; align \u00a79 Days 1-30 to B1-B4. Remove the stale 'approval of D4' dependency from guide rows (D4 is already decided). Add to KEYWORDS \u00a70: 'keyword-universe.csv is the raw harvest; where final_url disagrees with this file or the blog plan, the docs win.' Extend validate-posts.mjs to warn (not fail) on plan-vs-repo slug drift. Merge C5 into B4 or strip the questions from B4; not both.",
+   "rationale": "Survived 3-0 (severity lowered to high). In a content-as-code pipeline, slug drift between docs produces duplicate posts and later 301s.",
+   "finding_ids": [
+    "content-eeat-2",
+    "keyword-architecture-12",
+    "content-eeat-9",
+    "content-eeat-7"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-KEYWORDS.md + SEO-EXECUTION-PLAN.md",
+   "section": "KEYWORDS \u00a71.3, \u00a71.5, \u00a71.6, \u00a72; EXEC \u00a72 Tier 4, \u00a72.5 Now row, \u00a73.2",
+   "action": "modify",
+   "change": "One owner for the Dubai intent on .in: the existing hub /digital-marketing-agency-dubai, retitled 'Digital Marketing Agency in Dubai for Indian Brands' (51 chars, absoluteTitle) with H1 and capsule on that angle. Delete the child page /digital-marketing-agency-dubai-for-indian-brands from \u00a71.3 and move it to the \u00a71.6 gated backlog (spin out only if GSC shows over 100 impressions/month and the hub is not top-10 after 6 months). Remove 'Title stays Digital Marketing Agency in Dubai & the UAE' and 'hreflang partner of the .ae home' from \u00a71.5. Add the retitle to EXEC \u00a73.2 so locations.ts actually changes. Remove service-in-Dubai H2s from the .in hub (those intents belong to .ae). Reword the Vigyapan Waale precedent as 'a .in-hosted page ranks for this angle', not proof that a no-presence page ranks.",
+   "rationale": "Survived 3-0; two of three reviewers and three other auditors independently chose the hub. Two docs currently instruct different builds for the one Dubai intent a .in can win.",
+   "finding_ids": [
+    "keyword-architecture-1",
+    "google-policy-13",
+    "competitor-redteam-11",
+    "keyword-architecture-8"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-KEYWORDS.md",
+   "section": "EXEC \u00a72 Tier 2 CRM row, Tier 3, \u00a73.2 CRM bullet, \u00a79 Months 4-6; KEYWORDS \u00a71.2 CRM row",
+   "action": "modify",
+   "change": "Delete the instruction to broaden /services/crm-development to 'Custom CRM & Software Development Company in Kerala'. CRM stays CRM: keyword 'custom crm development kerala', title within 47 chars by actual count (the documented 'Custom CRM Development Company, Calicut & Kerala' is 48; use e.g. 'Custom CRM Development in Calicut, Kerala'). Software intent belongs only to /services/custom-software-development, status 'gated on 3 documented builds', not P1. State the interim: until the gate passes no page carries the software keyword in title/H1. Add 'custom software / web application development' to the CRM row's do-not-target list. Add at the top of EXEC \u00a72/\u00a73: 'where these sections conflict with \u00a71 decisions or SEO-KEYWORDS.md, those win.'",
+   "rationale": "Survived 3-0. The build brief still points the CRM page at the new software pillar's exact keyword, contradicting D3.",
+   "finding_ids": [
+    "keyword-architecture-2",
+    "keyword-architecture-3"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-KEYWORDS.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a72.5 'By day 90', \u00a79 Days 31-90, \u00a710 KPIs, D1; KEYWORDS \u00a72; PRACTICES \u00a76.4",
+   "action": "modify",
+   "change": "Replace the date gate with a proof gate. By day 90 ship only the .ae shell: home, about, contact, UAE/GCC work (real:true and permissioned only), with the honest 'HQ Calicut' line. Each Dubai service page ships indexable only when it passes PRACTICES \u00a72.3/\u00a72.4 with UAE/GCC proof; otherwise it stays unbuilt or noindexed. State plainly that on today's inventory only branding and social are close, web has no UAE build, video stays gated. Decide per page at the existing day-60 checkpoint. Add hard rules: all .ae conversions stay on .ae; no paragraph reused from the .in equivalent; no concept or mock project (including the planned Zajel mock page) ever counts as UAE proof; replace 'serving UAE brands since 2024' with a verified year or drop it. FAQ count 5-8, not 8-12. Add .ae rows to \u00a710 (indexed pages, UAE impressions/clicks, referring domains, UAE leads). Re-estimate hours to about 25-35 and say it displaces Kerala work if expanded. Register .qa defensively only; state 'no third site before month 12'. Run an archive/backlink history check on .ae/.qa.",
+   "rationale": "Survived 3-0 (framing corrected: the risk is thin-until-proven and opportunity cost, not doorway policy per se). Four auditors independently reached the same shrink-and-gate conclusion.",
+   "finding_ids": [
+    "international-uae-2",
+    "google-policy-6",
+    "founder-realism-5",
+    "competitor-redteam-5",
+    "keyword-architecture-15",
+    "international-uae-5",
+    "international-uae-10"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-PRACTICES.md + SEO-EXECUTION-PLAN.md",
+   "section": "PRACTICES \u00a75.2; EXEC \u00a73.4",
+   "action": "modify",
+   "change": "Remove /dev/ from the robots.txt disallow list (keep /api/). Rule becomes: 'internal previews = production 404 plus noindex; never robots-disallowed.' Add a dev layout that 404s in production; give /dev/wall the same guard; delete or move /blog/cover-lab. The sitemap lint must check resolved robots metadata, not path prefixes.",
+   "rationale": "Confirmed in robots.ts. Google documents that a robots-blocked page's noindex is never seen, so the URL can still be indexed. The rulebook states both rules for the same paths.",
+   "finding_ids": [
+    "technical-1"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a76 item 4, Appendix B, D7, \u00a76 item 1; PRACTICES \u00a77",
+   "action": "modify",
+   "change": "Replace 'decline paid placements on obvious PR farms, accept editorial ones' with: 'If money changes hands for inclusion, the link carries rel=sponsored/nofollow or we do not pay; paid inclusions count as visibility, never as links.' Keep a paid-placement ledger. Footer credits: brand anchor only, links to the homepage, never a contract term, client chooses rel (nofollow accepted); replace 'no nofollow games'; demote from priority 1 to 'quick win, low weight'. Off-page anchors: anything we place or request uses brand/URL anchors; the 30% exact-match rule applies to internal links only. Fix '\u00a76.4' references to '\u00a76 item 4'.",
+   "rationale": "Google's link-spam policy names buying links, contract-required links and widely distributed footer links. The current wording contradicts PRACTICES \u00a77.",
+   "finding_ids": [
+    "google-policy-8",
+    "google-policy-9",
+    "offpage-pr-4",
+    "offpage-pr-5",
+    "offpage-pr-6",
+    "offpage-pr-15"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-KEYWORDS.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a73.1, \u00a79 Phase 0, \u00a72 Tier 1, D3; KEYWORDS \u00a71.2, \u00a71.3, \u00a71.6; PRACTICES \u00a72.4",
+   "action": "modify",
+   "change": "Phase 0 builds only /web-design-company-calicut and /branding-agency-calicut, and only after the founder confirms client cities and the location field is corrected in real.ts so at least 3 real Calicut/Malabar projects per page are recorded. Move /software-development-company-calicut and /services/custom-software-development behind '3 builds documented with consent'; fix Tier 1's 'Proof today' claim to match. Concept projects never count toward any gate; the city-page type must enforce this in code. Add a row for /services/app-development: noindex and out of sitemap/nav (or removed) until 2 shipped apps are documented, per D3. Mark /services/ad-film-production 'gated' (3 public commercials), one slug only; delete /ad-film-production-company-kerala.",
+   "rationale": "Confirmed in code: real projects are almost all tagged 'Kerala'; one real software build; an app-development page exists that D3 forbids and no doc owns.",
+   "finding_ids": [
+    "google-policy-10",
+    "founder-realism-7",
+    "keyword-architecture-11",
+    "keyword-architecture-5",
+    "keyword-architecture-9",
+    "competitor-redteam-1"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md",
+   "section": "\u00a73.4, D9, \u00a710, \u00a79 Launch week",
+   "action": "modify",
+   "change": "Make measurement and lead capture launch-blocking with a named owner: GSC Domain property (identify who owns the existing verification TXT; keep the www URL-prefix property 90 days), Bing, GA4 with lead events, Clarity, verified Resend domain sending from a marketlube.in address with one real test lead before cutover, and a lead register with source/referrer. State the legal basis for the consent banner rather than adding it by default. Buy the geo-located rank tracker in launch week for Calicut/Kerala queries (not day 60) and correct the price after a live quote. Define a lead (a WhatsApp click is not a lead).",
+   "rationale": "Confirmed in code: contact route uses Resend's test sender; no analytics code. The 30/60-day KPIs cannot be read without these.",
+   "finding_ids": [
+    "founder-realism-6",
+    "international-uae-8",
+    "technical-12"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a73.3, \u00a74.1, Phase 0; PRACTICES \u00a71.3, \u00a75.4",
+   "action": "modify",
+   "change": "Resolve NAP in Phase 0, not 'before launch': one master NAP string in site.ts matching the claimed listing (locality as the listing shows it, postal code, pin to 6 decimals), legal name from the incorporation certificate, add hasMap. Add a real square /logo.png (the Organization node references a file that does not exist). Company stats (12Cr+ 'client revenue driven', 96% 'client retention'): founder evidences each number and its definition, or labels revert to countable facts and the figures leave llms.txt; add to \u00a71.3 'legacy numbers are re-verified before reuse; a changed label is a new claim'. Case-study schema must not emit invented YYYY-01-01 dates.",
+   "rationale": "Code paths cited; honesty rule is non-negotiable and these are cheap fixes.",
+   "finding_ids": [
+    "local-gbp-7",
+    "technical-3",
+    "technical-4",
+    "google-policy-2",
+    "founder-realism-12"
+   ]
+  },
+  {
+   "priority": "must",
+   "doc": "SEO-EXECUTION-PLAN.md",
+   "section": "\u00a79 roadmap, \u00a710 Ownership",
+   "action": "add",
+   "change": "Add one merged critical path with a launch date, reconciling \u00a79 with OVERNIGHT-RUNBOOK waves, split into 'launch-blocking' and 'post-launch'. Name a person per workstream with hours; add a 48-hour founder review SLA, a weekly founder-input hour, and a dated register of open founder inputs (asked-on/received-on). Keep a buffer of approved unpublished posts for session-limit outages. Add an access inventory (registrar, DNS, old and new Vercel, GSC, GBP, Clutch, Cloudinary, Resend) and a cutover runbook with rollback. Either add the three newly named services (AI video, IT support, portals) to SEO-KEYWORDS with gates or defer them. Re-check whether a /case-studies redirect exists before shipping a /case-studies hub (not found in next.config.ts on 29 Sep).",
+   "rationale": "Two unreconciled roadmaps, unnamed owners and a single-approver bottleneck are the most likely cause of slippage. Unverified by skeptics but based on repo documents.",
+   "finding_ids": [
+    "founder-realism-2",
+    "founder-realism-3",
+    "founder-realism-14"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-KEYWORDS.md + SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "KEYWORDS \u00a72; EXEC \u00a72.5; PRACTICES \u00a75.3, \u00a76.4, \u00a79",
+   "action": "add",
+   "change": "Add a single hreflang pair table: .in home, /about and /contact pair with their .ae equivalents (reciprocal, x-default to the .in home for the home pair). No market page on .in carries an alternate. Do not add en-SA/en-QA/en-OM/en-BH/en-KW codes. Service pages pair only if genuinely the same content localised (by default none). Add a monthly crawler hreflang check. Decide canonical ownership of UAE case studies (canonical on one domain, cards linking across on the other).",
+   "rationale": "Docs contradict each other on pairing; Google ignores non-reciprocal annotations. GCC region codes were rejected by skeptics. Unverified.",
+   "finding_ids": [
+    "international-uae-3",
+    "international-uae-4",
+    "technical-6",
+    "keyword-architecture-1"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "EXEC new \u00a73.6; PRACTICES \u00a75.4, \u00a76.4, \u00a713",
+   "action": "add",
+   "change": "Add a second-domain build brief: a SITE config selecting url, lang, og locale, currency, sitemap host and metadataBase; second Vercel project from the same repo; test that .ae-only paths 404 on .in. Reword the schema rule: one Organization node identical on both domains (same @id, Calicut address); on .ae no LocalBusiness and no UAE PostalAddress until a licensed address exists; each domain has its own WebSite node; .ae Service areaServed AE.",
+   "rationale": "Site URL and locale are hard-wired to one domain; 'no PostalAddress on .ae' as written would hide the HQ address. Unverified, code-cited.",
+   "finding_ids": [
+    "international-uae-7",
+    "international-uae-6",
+    "technical-6"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-EXECUTION-PLAN.md",
+   "section": "D8, \u00a72.5 gate rows, \u00a74.2",
+   "action": "modify",
+   "change": "Rewrite D8 as a business gate reviewed at day 180 (2+ UAE retainers or 8+ qualified UAE leads/month from all channels for two months, 3+ permissioned UAE case studies, a named Dubai-resident person) with search metrics as diagnostics only. Replace 'staffed desk' with 'private office with door signage' and re-cost the Dubai presence honestly (office, licence, visa and a full-time person; well above AED 21-30k); state that a flexi or dedicated desk never qualifies for GBP. Delete 'Clutch is our Dubai proxy'; say UAE reviews add credibility but do not place us in Clutch's Dubai lists. Correct D6: free Clutch profiles get online-form reviews, not phone interviews.",
+   "rationale": "Google's guidelines require signage, staff and customers on site for coworking addresses. Clutch mechanics were reported consistently by three auditors but could not be fetched; verify in the profile settings. Unverified.",
+   "finding_ids": [
+    "local-gbp-10",
+    "international-uae-9",
+    "local-gbp-11",
+    "offpage-pr-9",
+    "competitor-redteam-4"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-KEYWORDS.md + SEO-PRACTICES.md",
+   "section": "EXEC D8, \u00a72.5, Appendix C.1/C.3; KEYWORDS \u00a72; PRACTICES \u00a75.3",
+   "action": "modify",
+   "change": "Keep the subdomain rejection. State the reasoning once with sources: (1) a .in host carries an India signal and no override exists since Search Console country targeting was removed; (2) one subdomain per Gulf market with no local presence matches Google's doorway example; (3) each subdomain starts at zero authority. Add that the same tests bound .qa/.sa. Reconcile the Haris&Co statements ('fails organically' vs '#6') and label all ranks as US-index observations. Replace 'sourced in docs/research workflow output' with actual citations in a new docs/research/uae-track-sources.md.",
+   "rationale": "The conclusion is right; the evidence is self-contradictory and the cited source file does not exist. Skeptics rejected larger rewrites; this is the housekeeping they endorsed.",
+   "finding_ids": [
+    "google-policy-11",
+    "technical-13",
+    "keyword-architecture-15",
+    "competitor-redteam-6",
+    "founder-realism-11",
+    "international-uae-14",
+    "international-uae-1"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-KEYWORDS.md",
+   "section": "EXEC \u00a70, \u00a72 Tier 1, Appendix A, C.3; KEYWORDS \u00a74",
+   "action": "modify",
+   "change": "Add a gate before building Calicut pages: re-run the Appendix A queries from a Kozhikode location and re-grade difficulty. Rewrite C.3: Quadcubes and Haris&Co lack Calicut service pages; SpiderWorks, Do Studio and Mentegoz have them. Move Tier-1 web design expectation to 3-6 months. Change 'the map pack is where this is won' to acknowledge distance from the city core and the same-address, same-category filter at HiLITE. Add grid-based local tracking at day 60.",
+   "rationale": "The 'weak SERP' premise comes from a US-index pass and conflicts with the plan's own competitor table. Competitor sitemaps cited by the auditor; unverified by me.",
+   "finding_ids": [
+    "competitor-redteam-1",
+    "competitor-redteam-3",
+    "local-gbp-8",
+    "local-gbp-9"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-EXECUTION-PLAN.md",
+   "section": "\u00a710 KPI table, \u00a79 expectations",
+   "action": "modify",
+   "change": "Split referring domains into 'profiles/citations live' (about 15/25/30/35) and 'editorial followed referring domains' (about 3/8/15/25-30). Make the 30-day KPIs purely operational (indexed %, GBP verified, analytics live, reviews asked/received, pages shipped). State Tier-2 targets as ranges with a mandatory re-base at day 60. Add an off-page hours and budget table and a total monthly budget with pre-approved contingencies.",
+   "rationale": "The listed tactics mostly yield nofollow profiles; targets are unfunded and the plan shows a cost of zero.",
+   "finding_ids": [
+    "offpage-pr-3",
+    "offpage-pr-2",
+    "founder-realism-9",
+    "founder-realism-13",
+    "offpage-pr-15"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-BLOG-PLAN.md + SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "BLOG-PLAN header, \u00a7B, \u00a7C, \u00a7D, \u00a7F; EXEC \u00a75.3; PRACTICES \u00a72.5, \u00a74",
+   "action": "modify",
+   "change": "Pilot two buying guides in the first six months (web design Kerala; digital marketing Calicut) and gate the rest on the pilots earning list-query impressions. Every statement about a named agency is a public, sourced, dated fact; no negative verdicts; disclosure and method box; quarterly fact re-check (one cadence in all docs). Delete seo-experts-kerala-shortlist. Correct 'Google's late-2025 enforcement' to 'unconfirmed pattern reported Jan-Feb 2026; the rule rests on Google's helpful-content guidance'. Set cadence to 2 posts/month firm plus 1 optional, each with at least one first-party element; hold cost posts until the pricing decision (add D11: publish from-prices / typical band / market ranges, default the middle option); collapse India/Kerala/Dubai cost permutations into one URL per topic until GSC shows separate demand. Prune B5's targets to plural/top-10 forms; fix C3 so the singular 'best seo company in kerala' stays on /services/seo.",
+   "rationale": "The stronger 'cap and rebuild' finding was refuted 2-1, so this is the narrower version the dissenting reviewers accepted. Cadence and cost-post concerns are unverified but align with Google's scaled-content guidance.",
+   "finding_ids": [
+    "google-policy-4",
+    "content-eeat-3",
+    "content-eeat-8",
+    "content-eeat-9",
+    "google-policy-5",
+    "competitor-redteam-9",
+    "competitor-redteam-12",
+    "content-eeat-4",
+    "content-eeat-5"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-KEYWORDS.md + SEO-EXECUTION-PLAN.md",
+   "section": "KEYWORDS \u00a70 rule 3, \u00a71.1 person row, \u00a75; EXEC D5, \u00a73.1",
+   "action": "modify",
+   "change": "Delete the stale 'pending' phrases. Add /people/althameem-ali to the build brief with Person schema. State the gate explicitly: the page may carry 'SEO Expert' in its title only when the documented ranking case studies the row already requires exist and are linked; until then it launches as the founder's bio/author page. Make marketlube.in's own relaunch log the first documented result. Tell the founder plainly that 'best seo expert in kerala' is a 9-15 month personal-brand effort. Fix the stale CSV rows (brand consultant, freelance, /about/<founder-slug>).",
+   "rationale": "The broader person-page finding was refuted 2-1 because the docs already gate on proof; what survives is making that gate operative and removing contradictions.",
+   "finding_ids": [
+    "keyword-architecture-6",
+    "content-eeat-10",
+    "google-policy-15",
+    "competitor-redteam-8"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-PRACTICES.md + SEO-KEYWORDS.md",
+   "section": "PRACTICES \u00a72.1, \u00a72.2, \u00a72.4, \u00a73; KEYWORDS \u00a70 rule 2, \u00a71.2, \u00a71.4, \u00a71.5, \u00a71.6",
+   "action": "modify",
+   "change": "(a) PRACTICES \u00a72.1 Service row: 'city intent only when that service has no city page (KEYWORDS rule 2)'. (b) Every service H1 must contain the keyword and the same place as its title; add SMM/performance/e-commerce retitles to EXEC \u00a73.2. (c) Add 'no place-name lists or city sub-sections without local proof'; remove 'Areas we cover' chips and emirate/city H2s on no-presence Gulf pages; delete the Kochi 'landing pages for areas' FAQ. (d) Add a commercial-page ledger; define the cap as indexed pages and reconcile the two different caps to one number. (e) Add a gate-status column to industries and set P1 only where the page is indexable. (f) Add a proof-in-repo column; move the web pillar to P1 and performance to P2 until a case exists. (g) FAQPage markup only on genuinely informational Q&A.",
+   "rationale": "Rulebook contradictions and gaps between docs and code gates. keyword-architecture-4 survived 3-0 with the correction to keep rule 2; the rest are unverified but code-cited.",
+   "finding_ids": [
+    "keyword-architecture-4",
+    "google-policy-7",
+    "keyword-architecture-7",
+    "keyword-architecture-10",
+    "keyword-architecture-9",
+    "keyword-architecture-13",
+    "keyword-architecture-14",
+    "google-policy-15",
+    "local-gbp-14"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-PRACTICES.md + SEO-EXECUTION-PLAN.md",
+   "section": "PRACTICES \u00a75.1, \u00a75.2, \u00a75.4, \u00a73; EXEC \u00a73.2, \u00a73.3, \u00a73.4, \u00a78",
+   "action": "modify",
+   "change": "(a) Sitemap lastmod: add an updated field to services/projects/industries/locations and omit lastmod when unknown; one shared indexable-URL registry. (b) One linked JSON-LD graph with stable @ids. (c) Replace the 150 KB JS budget with measured per-route budgets and ratchet down; confirm the build passes type-check; run Lighthouse manually on four URLs at launch and move Lighthouse CI to month 2, while wiring validate-posts and the sitemap/noindex lint into the build now. (d) Scope VideoObject to full films prominently embedded, never 10-second loops. (e) Per-service/industry/market OG images and vendored fonts.",
+   "rationale": "The rulebook sets rules the code cannot honour. Auditor cited code paths and Google docs; unverified by skeptics and the build failure was not re-run.",
+   "finding_ids": [
+    "technical-2",
+    "technical-3",
+    "technical-5",
+    "technical-8",
+    "technical-11",
+    "founder-realism-12"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a74.3, \u00a76, \u00a79, Appendix B; PRACTICES \u00a76.3, \u00a77",
+   "action": "modify",
+   "change": "Strike 'all free' and add cost and rel columns to Appendix B; move Semrush Agency Partners to 'paid, evaluate at month 6'. Month 1 directories limited to GBP, TechBehemoths, Clutch, GoodFirms, Justdial fix, Bing Places and social corrections. Split NAP citations from B2B directories. Galleries: correct prices (Awwwards $65, CSSDA $50), remove Godly, submit 2-4 weeks after launch. Add an awards calendar (Pepper 2026 closes 30 Sep 2026, i.e. tomorrow: enter only if an eligible approved piece is ready, otherwise plan 2027). Guest posts and podcasts to 1 per quarter; Quora/Reddit answers disclose affiliation. Add a links sheet.",
+   "rationale": "Several named targets are wrong on facts per pages the auditor fetched; channel list exceeds available hours. Unverified.",
+   "finding_ids": [
+    "offpage-pr-1",
+    "offpage-pr-2",
+    "offpage-pr-7",
+    "offpage-pr-8",
+    "offpage-pr-13",
+    "offpage-pr-14",
+    "founder-realism-8",
+    "local-gbp-12",
+    "google-policy-14",
+    "competitor-redteam-13"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-EXECUTION-PLAN.md",
+   "section": "\u00a72.5 Now row",
+   "action": "add",
+   "change": "Move the UAE tax-adviser call and a written opinion from a UAE media lawyer (does a non-resident agency managing UAE social/creator activity need an Advertiser Permit or licensed partner) to 'Now', before AED prices or the .ae social page are published. Until answered: contract with TRN-holding UAE entities, label prices 'excl. UAE VAT where applicable', and date-stamp the permit claims on the live Dubai page with a primary citation.",
+   "rationale": "Legal/tax exposure arrives with the first invoice. Sources cited are secondary; treat as a prompt to get professional advice, not as settled fact. Unverified.",
+   "finding_ids": [
+    "international-uae-12",
+    "international-uae-13"
+   ]
+  },
+  {
+   "priority": "should",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a710 rituals, \u00a711; PRACTICES \u00a79",
+   "action": "add",
+   "change": "Add a monthly 20-minute competitor watch (sitemap diffs, competitor URLs in the tracker, review and award counts) and a written counter-move: respond to a matching incumbent page with a named case study and local links, not more copy. Add a manual-action response playbook and a negative-review protocol (no gating, no deletion requests).",
+   "rationale": "The plan has no competitor monitoring and its moat is copyable. Unverified.",
+   "finding_ids": [
+    "competitor-redteam-7",
+    "google-policy-1"
+   ]
+  },
+  {
+   "priority": "could",
+   "doc": "SEO-BLOG-PLAN.md + SEO-PRACTICES.md",
+   "section": "BLOG-PLAN header, \u00a7B/\u00a7C titles, \u00a7E; PRACTICES \u00a73, \u00a74",
+   "action": "modify",
+   "change": "Add a refresh policy (year-in-title posts re-verified by 15 Jan or the year removed; 'top-10' defined by GSC clicks; updated bumped only with a changelog entry). Add a 'Title (max 60)' column. Replace the seasonal calendar with section refreshes on existing posts. Define cluster completeness so P1 pillars get support posts before P2 pillars get a fourth.",
+   "rationale": "Hygiene; several working titles exceed the validator limit. Unverified.",
+   "finding_ids": [
+    "content-eeat-12",
+    "content-eeat-15",
+    "content-eeat-13",
+    "content-eeat-11"
+   ]
+  },
+  {
+   "priority": "could",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-BLOG-PLAN.md",
+   "section": "EXEC \u00a75, \u00a76, \u00a74.4, \u00a77",
+   "action": "add",
+   "change": "Add link-earning channels after launch stabilises: one original-data study per half-year, founder expert quotes, a named regional press list with hooks, talks at Calicut institutions, unlinked-mention reclamation. Count these as editorial referring domains.",
+   "rationale": "These produce followed editorial links the current tactics do not, but they are month 4+ work. Unverified.",
+   "finding_ids": [
+    "offpage-pr-10",
+    "offpage-pr-11",
+    "offpage-pr-12",
+    "content-eeat-14",
+    "competitor-redteam-9"
+   ]
+  },
+  {
+   "priority": "could",
+   "doc": "SEO-EXECUTION-PLAN.md + SEO-PRACTICES.md",
+   "section": "EXEC \u00a73.4, \u00a77, \u00a72.5, Phase 0; PRACTICES \u00a713, \u00a74",
+   "action": "add",
+   "change": "IndexNow key plus changed-URL submitter (Bing/Copilot only). Cloudinary usage alerts at 50/80% with a pre-approved fallback. Indian trademark filing for 'Marketlube'. Arabic roadmap and evidence for the 'native-speaker review' claim. A consent register for client names, logos, metrics and footer credits. Small brand-defence ads line as a founder decision.",
+   "rationale": "Useful but not launch-critical. Unverified.",
+   "finding_ids": [
+    "technical-10",
+    "founder-realism-10",
+    "international-uae-15",
+    "international-uae-11",
+    "google-policy-1"
+   ]
+  }
+ ],
+ "leaner_critical_path_90_days": [
+  "Now to launch (about 2-3 weeks, gated by founder inputs): founder approves Vercel Pro; start GBP claim/ownership/verification today with door plate and documents; placeholder purge (testimonials, job openings, concept projects off production); real authors in code; logo.png; NAP resolved; company stats evidenced or relabelled; robots /dev fix; non-production noindex header.",
+  "Same window, docs: apply the must-level doc corrections (24-post inventory and single slug registry, Dubai hub as sole owner, CRM stays CRM, .ae proof gate, review rules, paid-link wording) so build sessions stop reading contradictory instructions.",
+  "Same window, measurement: GSC and Bing properties, GA4 lead events, Clarity, verified Resend sender with a test lead, lead register, rank tracker bought for Calicut/Kerala queries, access inventory and cutover runbook with rollback.",
+  "Same window, pages: retitles plus H1 place alignment; build only /web-design-company-calicut and /branding-agency-calicut, and only after client cities are confirmed in real.ts; app-development noindexed; software pages and ad-film page stay gated.",
+  "Launch week: cutover on Pro with www-to-apex checks, sitemaps submitted, manual Lighthouse on four URLs recorded, Kozhikode-located SERP re-check to re-grade Tier 1.",
+  "Days 1-30: review drip of 2-3 asks per week once the profile is stable; six priority directories and NAP corrections; brand-anchor footer credits by consent; two posts from the zero-dependency list; register marketlube.ae with a noindex holding page; tax and media-law questions sent to advisers.",
+  "Days 31-60: two case studies with approved numbers; two posts per month; person page as bio; first monthly audit; day-60 checkpoint re-bases KPIs from tracker data and decides per page what the .ae shell may include.",
+  "Days 61-90: software page only if three builds are documented; .ae shell of 3-5 real-proof pages at most; gallery submissions only after enough real project pages are indexable; first quarterly audit and competitor watch.",
+  "Deferred past day 90: Dubai service pages without proof, .qa site, remaining buying guides, weekly GBP posts, guest posts and podcasts, Lighthouse CI, per-film VideoObject, data study, awards entries for 2027, Dubai licence decision (day 180)."
+ ],
+ "ongoing_audit_protocol": [
+  "Body and cadence: a standing review run as a fresh Claude session with the founder as decision-maker. Monthly operational audit (about 60 minutes), quarterly strategy audit (half day), plus an event-triggered audit within 72 hours of any trigger below. Each audit writes a dated entry to a change log in the docs folder; doc edits happen only after the founder approves.",
+  "Inputs each month: GSC (indexed pages, queries, clicks, 404s, manual actions, Core Web Vitals) for every property; GBP performance (calls, direction requests, website clicks, review count, asks sent vs reviews visible); geo-located rank tracker for the tracked query set, plus local grid from day 60; GA4 leads by source, surface and market from the lead register; a site crawl (titles, canonicals, noindex vs sitemap, hreflang reciprocity once .ae exists); links sheet (followed vs nofollow, anchors, paid-placement ledger); founder-input register; hosting and media usage.",
+  "Lenses scored every quarter, mirroring this audit: policy and honesty, technical, local/GBP, content and authorship, keyword ownership, UAE track, off-page, operating realism, competitor response. Each lens scores pass / watch / fail with one sentence of evidence.",
+  "Hard pass/fail checks (any fail blocks new page launches until fixed): zero placeholder or concept content on indexable routes; zero pages in a sitemap that resolve to noindex; zero manual actions; every indexable city, market and industry page meets its recorded proof gate; every post has a real named author who approved it; every paid placement carries a qualified link; NAP identical across site, GBP and top citations; no review ask that suggests content.",
+  "Performance thresholds (starting values, to be re-based at day 60 from real data): indexed share of submitted URLs at least 80% by day 30; at least 2 new Google reviews per month with no zero months; founder review latency under 5 days; Tier-1 Calicut queries showing upward movement by day 90; field Core Web Vitals in the 'good' band on key templates. These are planning estimates, not guarantees.",
+  "Triggers for a plan change: fewer than 5 reviews by day 60; no Tier-1 movement by day 90; a Calicut page not in the top 20 by month 4-6 (strengthen, merge into pillar, or redirect); an incumbent launches a matching Calicut page (counter-move within 30 days); GBP suspension or re-verification; any hosting pause or usage warning; two URLs on the site trading impressions for the same query; a confirmed Google policy or documentation change affecting reviews, links, hreflang or ccTLD handling; the day-180 UAE gate result.",
+  "Evidence discipline: every external fact the plan relies on is listed in a sources file with URL, sentence relied on and date checked, and re-checked quarterly. Rankings observed from a non-local index are labelled as such. Findings not backed by a primary source or a repo path are recorded as hypotheses and cannot become must-changes.",
+  "Reporting: a one-page monthly summary for the founder (what moved, what failed, decisions needed, inputs outstanding) and a quarterly scored table by lens with proposed doc edits and the finding behind each."
+ ],
+ "refuted_findings_worth_noting": [
+  "content-eeat-3 (buying guides, refuted 2-1): the 'cap at two and rebuild as a facts table' prescription was rejected; the reported listicle drops concerned sites mass-publishing self-ranked number-one lists, which the docs already forbid. Caution kept: there is no confirmed Google enforcement, so PRACTICES should not cite one; pilot two guides and gate the rest on data.",
+  "content-eeat-4 (Calicut listicle vs homepage, refuted 3-0): plural list queries and the singular head term show different result types, so B5 stays. Caution kept: prune B5's targets to plural/top-10 forms, keep the singular 'best' FAQ on the homepage only, and watch GSC for query overlap.",
+  "content-eeat-5 (singular/plural rule, refuted 2-1): the rule stays. Caution kept: fix the two places where the docs break their own rule (blog plan C3 and the CSV rows mapping one query to two URLs) and count a guide ranking for the singular as a win, not cannibalisation.",
+  "content-eeat-6 (local SEO/GBP overlap, refuted 2-1): three pages at different intents are not cannibalisation. Caution kept: remove the stray separate GBP post from EXEC \u00a75.2, and if GBP optimisation is sold as a service, follow Google's third-party policies (client retains ownership, disclose that the profile is free, no ranking guarantees).",
+  "keyword-architecture-6 (person page, refuted 2-1): the docs already narrow the page and require documented ranking case studies; no reslug or new project category is needed. Caution kept: that gate must actually be applied before the title says 'SEO Expert', and the stale 'pending' wording and CSV rows should be cleaned up.",
+  "international-uae-1 (subdomain verdict rewrite, refuted 2-1): the finding agreed the rejection is correct; its proposed additions were rejected, in particular tagging .ae pages with en-SA/en-QA/en-OM/en-BH/en-KW hreflang, which I have also excluded from the hreflang change. Caution kept: the UAE facts cite a source file that does not exist in the repo; add real citations.",
+  "Not refuted but not reproduced: founder-realism-2 cited a permanent /case-studies to /work redirect in next.config.ts; my check on 29 Sep found no such entry, so verify before acting. technical-8's build failure was not re-run by me."
+ ],
+ "go_no_go_for_execution": "Conditional GO. Start now on the work that is safe and blocking regardless of open decisions: GBP claim and verification, placeholder purge, author entity, NAP/logo fixes, measurement and lead capture, and the must-level doc corrections. NO-GO on DNS cutover until four conditions are met: (1) no placeholder or concept content on production routes; (2) hosting decision made by the founder (Pro recommended; Hobby only as an explicitly accepted terms violation); (3) analytics, verified email sender and lead register working with a test lead; (4) real named authors live. NO-GO on building Dubai service pages, the software pages, the ad-film page or further buying guides until their proof gates pass. Three items need the founder personally and cannot be delegated to me: approving the hosting change, confirming client cities and consents, and handling GBP ownership and verification. Note that most findings behind this list were not cross-examined, so treat should/could items as recommendations to confirm rather than settled facts."
+}

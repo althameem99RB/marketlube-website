@@ -1,0 +1,80 @@
+/**
+ * One pillar on /services (v3). A chapter opener — a flat colour block with
+ * the pillar word (lime "grow", tangerine "brand", cyan "build", as on the
+ * home page) beside the pillar's keyword line and copy — then its services
+ * as an editorial index: one hairline row per service with real work, the
+ * name, the one-liner and what's included. Copes with any number of
+ * services, so new ones in services.ts simply add a row.
+ * Phones (mobile plan §6): the pillar word is a 3.5:1 colour band and the
+ * services are list rows (96 px thumb · name · one-liner · includes) via
+ * ServiceCard variant="row"; the includes run shows its first three items
+ * and "+N more" (all in the HTML; the full list is on the service page).
+ * From md up nothing changes.
+ */
+import type { CSSProperties } from "react";
+import type { Service } from "@/content/types";
+import { pillars, type PillarKey } from "@/content/site";
+import { ServiceCard, SERVICE_ROW_SIZES } from "@/components/cards/ServiceCard";
+import { Reveal } from "@/components/motion/Reveal";
+import { PILLAR_COPY } from "./service-meta";
+import { INK, TONES, lookFor } from "./looks";
+import { PicFill, WordTile } from "./pic";
+import css from "./pillar.module.css";
+
+/** Pillar block colours — the same as the home services section */
+export const PILLAR_BLOCK: Record<PillarKey, string> = {
+  grow: "#c6f432",
+  brand: "#ff6b2c",
+  build: "#4cc9ff",
+};
+
+export function PillarSection({ pillar, items }: { pillar: PillarKey; items: Service[] }) {
+  if (!items.length) return null;
+  const copy = PILLAR_COPY[pillar];
+  const p = pillars[pillar];
+
+  return (
+    <section
+      id={pillar}
+      aria-labelledby={`${pillar}-title`}
+      className="container-x section-y-tight max-sm:scroll-mt-[calc(var(--nav-h)+3.5rem)] max-sm:pb-4 max-sm:pt-7"
+    >
+      <div className="grid gap-4 sm:gap-6 md:grid-cols-12 md:items-end md:gap-8">
+        <div className="relative aspect-[7/2] overflow-hidden rounded-[8px] sm:aspect-[16/9] sm:rounded-[10px] md:col-span-5 md:aspect-[4/3] lg:col-span-4 lg:aspect-[16/10]">
+          <WordTile word={p.label.toLowerCase()} bg={PILLAR_BLOCK[pillar]} fg={INK} />
+        </div>
+        <Reveal className="min-w-0 md:col-span-7 lg:col-span-8 lg:pl-4">
+          <p className="text-[0.9375rem] text-fg-3">{p.blurb}</p>
+          <h2 id={`${pillar}-title`} className="mt-3 max-w-[22ch] text-h2 text-fg">
+            <span className="sr-only">{p.label}: </span>
+            {copy.line}
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-lead text-fg-2 max-sm:mt-3 max-sm:text-[1rem] max-sm:leading-relaxed">{copy.body}</p>
+        </Reveal>
+      </div>
+
+      <ul className="mt-4 border-b border-line sm:mt-8 md:mt-12">
+        {items.map((service) => {
+          const look = lookFor(service);
+          const more = service.deliverables.length - 3;
+          return (
+            <li
+              key={service.slug}
+              className="border-t border-line"
+              style={more > 0 ? ({ "--more": `"· +${more} more"` } as CSSProperties) : undefined}
+            >
+              <ServiceCard
+                variant="row"
+                // phones: "includes" flows as one dot-separated run of text (items may wrap mid-item), first 3 + "+N more"
+                className={`${css.row} max-md:py-2.5 max-md:[&_li]:inline max-md:[&_li]:after:mr-1.5 max-md:[&_ul]:block max-md:[&_ul]:leading-[1.45]`}
+                service={service}
+                accent={TONES[look.tone]}
+                visual={<PicFill pic={look.cover} look={look} sizes={SERVICE_ROW_SIZES} decorative />}
+              />
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}

@@ -1,0 +1,34 @@
+/*
+ * Manifesto entrance (Manifesto.tsx): the same motion the GSAP timeline
+ * had — each word rises 38% of its height and fades in over 0.6 s, each
+ * picture opens from 55% over 0.55 s (+80 ms), 16 ms apart in reading
+ * order, power3.out (quartic ease-out) — as compositor keyframes.
+ * data-armed (set by JS, motion allowed) hides them until data-in starts
+ * the run. Fill backwards only: a finished word keeps no layer.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-armed]:not([data-in]) :is([data-w], [data-pill]) {
+    opacity: 0;
+  }
+  .root[data-in] [data-w] {
+    animation: mf-rise 0.6s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 16ms);
+  }
+  .root[data-in] [data-pill] {
+    animation: mf-open 0.55s cubic-bezier(0.25, 1, 0.5, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 16ms + 80ms);
+  }
+}
+
+@keyframes mf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(38%);
+  }
+}
+@keyframes mf-open {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}

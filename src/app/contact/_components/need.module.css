@@ -1,0 +1,219 @@
+/*
+ * Need blocks on /contact ("What do you need?"): four flat colour blocks,
+ * each a <label> around a native, visually hidden checkbox. A CSS module
+ * because the quiet state needs :has() across the grid.
+ *
+ * At rest all four are solid. Once anything is picked, the unpicked blocks
+ * go quiet (transparent, outlined, word in the quiet colour): solid means
+ * picked, outlined means not. The tick box carries the state too, so colour
+ * is never the only signal. The 2 px border is there in every state, so the
+ * size never changes. Rings are borders and outlines (not shadows), so
+ * forced-colours mode keeps them. Positions are inside the border: 10 px +
+ * 2 px of border reads as 12 px from the edge.
+ */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.block {
+  position: relative;
+  display: block;
+  height: 7rem;
+  border: 2px solid var(--fill);
+  border-radius: 8px;
+  background-color: var(--fill);
+  color: var(--ink);
+  container-type: size;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--hover-dur) var(--hover-ease),
+    border-color var(--hover-dur) var(--hover-ease),
+    color var(--hover-dur) var(--hover-ease),
+    scale 150ms var(--hover-ease);
+}
+.block:active {
+  scale: 0.98;
+}
+
+.blurb {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 40px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: 0.8;
+}
+
+.word {
+  position: absolute;
+  left: 10px;
+  bottom: 0.06em;
+  font-size: min(17cqw, 30cqh);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  transition: translate var(--hover-move-dur) var(--hover-ease);
+}
+/* Poppins descenders hang below the baseline ("grow"): lift the word */
+.word[data-descender] {
+  bottom: 0.16em;
+}
+
+.tick {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  opacity: 0.55;
+  transition:
+    opacity var(--hover-dur) var(--hover-ease),
+    background-color var(--hover-dur) var(--hover-ease);
+}
+.tick svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--fill);
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 150ms var(--hover-ease),
+    scale 150ms var(--hover-ease);
+}
+
+/* Picked: stays solid, the tick fills and the check is drawn in the fill */
+.block:has(input:checked) .tick {
+  opacity: 1;
+  background-color: currentColor;
+}
+.block:has(input:checked) .tick svg {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Quiet: something is picked, this one is not. The empty tick and the
+   blurb are stronger here than on a solid block, so the tick keeps 3:1 on
+   the page (brand 3.9:1, not sure 4.1:1) and the blurb 4.5:1 even over the
+   14% hover fill */
+.grid:has(input:checked) .block:not(:has(input:checked)) {
+  border-color: var(--quiet);
+  background-color: transparent;
+  color: var(--quiet);
+}
+.grid:has(input:checked) .block:not(:has(input:checked)) .tick {
+  opacity: 0.7;
+}
+.grid:has(input:checked) .block:not(:has(input:checked)) .blurb {
+  opacity: 0.9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* a solid block lightens a step under the pointer, so it reads as a
+     control before anything is picked (a quiet block fills at 14% instead) */
+  .block:hover {
+    background-color: color-mix(in srgb, var(--fill) 86%, #fff);
+    border-color: color-mix(in srgb, var(--fill) 86%, #fff);
+  }
+  .block:hover .tick {
+    opacity: 1;
+  }
+  .block:hover .word {
+    translate: 0 -2px;
+  }
+  .grid:has(input:checked) .block:not(:has(input:checked)):hover {
+    background-color: color-mix(in srgb, var(--quiet) 14%, transparent);
+  }
+  .grid:has(input:checked) .block:not(:has(input:checked)):hover .tick {
+    opacity: 1;
+  }
+}
+
+.block:has(input:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .block {
+    height: 8.25rem;
+    border-radius: 10px;
+  }
+  .word {
+    font-size: min(19cqw, 34cqh);
+  }
+}
+
+@media (min-width: 64rem) {
+  .block {
+    height: 8.5rem;
+  }
+  .blurb {
+    top: 14px;
+    left: 16px;
+    right: 46px;
+    font-size: 0.875rem;
+  }
+  .word {
+    left: 16px;
+    font-size: min(18cqw, 38cqh);
+  }
+  .tick {
+    top: 14px;
+    right: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block:active {
+    scale: none;
+  }
+  .block:hover .word {
+    translate: none;
+  }
+  .tick svg {
+    scale: 1;
+  }
+}
+
+/* Windows high contrast: fills drop out, borders stay; a picked block gets
+   a Highlight outline and a Highlight tick */
+@media (forced-colors: active) {
+  /* the text backplate would cover the bottom border */
+  .word,
+  .word[data-descender] {
+    bottom: 0.3em;
+  }
+  .block:has(input:checked) {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+  .block:has(input:checked) .tick {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+  .block:has(input:checked) .tick svg {
+    forced-color-adjust: none;
+    stroke: HighlightText;
+  }
+  .block:has(input:focus-visible) {
+    outline: 3px solid CanvasText;
+    outline-offset: 3px;
+  }
+}

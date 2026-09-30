@@ -1,0 +1,202 @@
+/**
+ * Services-page lookups that don't belong in content: service → portfolio
+ * filter, curated cross-links (seo-architecture.md §6), case studies, pillar
+ * copy for /services and the three engagement models. Every lookup has a
+ * fallback, so a service added to services.ts renders without edits here.
+ */
+import type { ProjectCategory, Project, Service } from "@/content/types";
+import type { PillarKey } from "@/content/site";
+import { projects, projectsByService } from "@/content/projects";
+import { services } from "@/content/services";
+import type { CaseStudy, CaseStudySlug } from "@/content/case-studies";
+import { linkableCaseStudies } from "@/components/case-studies/linkable";
+import { lookFor } from "./looks";
+
+type Slug = Service["slug"];
+
+/** /work?type=… filter that best matches each service */
+const CATEGORY: Partial<Record<Slug, ProjectCategory>> = {
+  "performance-marketing": "performance",
+  "social-media-marketing": "social",
+  seo: "seo",
+  branding: "branding",
+  "packaging-design": "packaging-print",
+  "video-production": "video",
+  "web-development": "websites",
+  "ecommerce-development": "ecommerce",
+  "ui-ux-design": "ui-ux",
+  "crm-development": "crm-software",
+  "app-development": "apps",
+};
+
+export function workHref(service: Service): string {
+  const cat = CATEGORY[service.slug];
+  return cat ? `/work?type=${cat}` : "/work";
+}
+
+/** 2–3 services that are genuinely bought together */
+const RELATED: Partial<Record<Slug, Slug[]>> = {
+  "performance-marketing": ["crm-development", "social-media-marketing", "web-development"],
+  "social-media-marketing": ["video-production", "performance-marketing", "branding"],
+  seo: ["web-development", "ecommerce-development", "performance-marketing"],
+  branding: ["packaging-design", "web-development", "social-media-marketing"],
+  "packaging-design": ["branding", "video-production", "ecommerce-development"],
+  "video-production": ["social-media-marketing", "performance-marketing", "branding"],
+  "web-development": ["seo", "ui-ux-design", "ecommerce-development"],
+  "ecommerce-development": ["performance-marketing", "seo", "web-development"],
+  "ui-ux-design": ["app-development", "web-development", "crm-development"],
+  "crm-development": ["performance-marketing", "app-development", "web-development"],
+  "app-development": ["ui-ux-design", "crm-development", "web-development"],
+};
+
+export function relatedServices(service: Service): Service[] {
+  const curated = (RELATED[service.slug] ?? [])
+    .map((slug) => services.find((s) => s.slug === slug))
+    .filter((s): s is Service => Boolean(s));
+  if (curated.length) return curated;
+  // New service: its pillar siblings
+  return services.filter((s) => s.pillar === service.pillar && s.slug !== service.slug).slice(0, 3);
+}
+
+/**
+ * Real client work tagged with this service (featured first). When none is
+ * tagged yet it falls back to featured real work — `tagged: false`, shown
+ * under an honest "more work from the team" heading. Concepts never show.
+ */
+export function workForService(
+  service: Service,
+  count = 3,
+  /** case studies already shown: a project that only points at one of them would repeat it */
+  shownCases: readonly string[] = [],
+): { items: Project[]; tagged: boolean } {
+  const byFeatured = (a: Project, b: Project) => Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+  const tagged = projectsByService(service.slug)
+    .filter((p) => p.real && !(p.caseStudy && shownCases.includes(p.caseStudy)))
+    .sort(byFeatured)
+    .slice(0, count);
+  if (tagged.length) return { items: tagged, tagged: true };
+  return {
+    items: projects.filter((p) => p.real && p.featured && !(p.caseStudy && shownCases.includes(p.caseStudy))).slice(0, count),
+    tagged: false,
+  };
+}
+
+/**
+ * Case studies that prove a service without listing it in case-studies.ts
+ * (the three newest services). The first one leads when the service has no
+ * look of its own; the rest join the case studies' own `services` listing.
+ */
+const PROOF: Partial<Record<Slug, CaseStudySlug[]>> = {
+  // AI video is part of ZAJEL's (founder-reported) scope; ReelsBuddy is our reels service.
+  // ZAJEL only where it may be linked (review copy, or live with written permission)
+  "ai-video-production": ["zajel", "reelsbuddy"],
+  // ReelsBuddy's internal platform and the Xale CRM (KEYWORDS §1.2 software proof). ZAJEL's customs
+  // portal joins only once it is public and the permission is in writing.
+  "custom-software-development": ["reelsbuddy", "xale"],
+  // IT support is part of the ZAJEL engagement; ReelsBuddy is the platform we run
+  "it-support": ["zajel", "reelsbuddy"],
+  // DiYES lists these services itself; naming it here puts it first in the links
+  "performance-marketing": ["diyes"],
+  // Instagram growth stories; TasHeel's account grew on reels (ReelsBuddy shot presenter reels for it)
+  "social-media-marketing": ["tasheel-moral-academy", "willmount"],
+  "video-production": ["diyes", "tasheel-moral-academy"],
+  "web-development": ["diyes"],
+};
+
+/**
+ * The case study to feature (the look's pick, else PROOF's first, else the
+ * first live one that lists the service) plus the others, for a line of links.
+ * Only stories the site may link to: on the live site ZAJEL drops out until
+ * its written permission is recorded (components/case-studies/linkable), and
+ * the next PROOF entry leads instead (ReelsBuddy on AI video and IT support).
+ */
+export function caseStudiesFor(service: Service): { lead?: CaseStudy; more: CaseStudy[] } {
+  const extra = (PROOF[service.slug] ?? [])
+    .map((slug) => linkableCaseStudies.find((c) => c.slug === slug))
+    .filter((c): c is CaseStudy => Boolean(c));
+  const listing = [...new Set([...extra, ...linkableCaseStudies.filter((c) => c.services.includes(service.slug))])];
+  const pick = lookFor(service).caseStudy;
+  const picked = pick ? linkableCaseStudies.find((c) => c.slug === pick) : undefined;
+  const lead =
+    pick === null
+      ? undefined
+      : (picked ?? extra[0] ?? listing.find((c) => c.status === "Live") ?? listing[0]);
+  return { lead, more: listing.filter((c) => c !== lead) };
+}
+
+export interface ProofLink {
+  href: string;
+  label: string;
+}
+
+/** Showcase pages that prove a service, listed with its other case studies */
+export const MORE_PROOF: Partial<Record<Slug, ProofLink[]>> = {
+  "video-production": [{ href: "/ai-videos", label: "AI videos" }],
+  "web-development": [{ href: "/services/ecommerce-development#stores", label: "Stores we've built" }],
+};
+
+/** The proof section's header link when a showcase beats the work archive */
+export const SEE_ALL: Partial<Record<Slug, ProofLink>> = {
+  "ai-video-production": { href: "/ai-videos", label: "See our AI videos" },
+};
+
+/** Pillar keyword line + short SEO copy per group on /services */
+export const PILLAR_COPY: Record<PillarKey, { line: string; body: string }> = {
+  grow: {
+    line: "Performance marketing, social media & SEO",
+    body: "Ads, content and search run as one demand engine and are tracked from the first click to the closed sale, whether you sell in rupees, dirhams or riyals.",
+  },
+  brand: {
+    line: "Branding, packaging design, video & AI video production",
+    body: "Strategy, identity, packs and films from one team in Calicut, so your logo, your shelf and your reels look like the same company in Kerala and the Gulf.",
+  },
+  build: {
+    line: "Websites, e-commerce, UI/UX, CRMs, portals, apps & IT support",
+    body: "Websites, stores, product design, CRMs, portals and apps engineered in-house to be fast, search-ready and wired into the way your team actually sells, plus the IT support that keeps them running.",
+  },
+};
+
+/** How clients buy — three engagement models (no invented prices) */
+export const ENGAGE: {
+  name: string;
+  cadence: string;
+  body: string;
+  bestFor: Slug[];
+}[] = [
+  {
+    name: "Retainer",
+    cadence: "Monthly",
+    body: "An ongoing, written monthly scope for work that compounds. A flat fee, never a percentage of ad spend, with numbers every week.",
+    bestFor: ["performance-marketing", "social-media-marketing", "seo"],
+  },
+  {
+    name: "Project",
+    cadence: "Fixed scope",
+    body: "A fixed scope, quote and milestones for things that ship once and last. Every source file, account and line of code is yours at handover.",
+    bestFor: ["branding", "web-development", "crm-development"],
+  },
+  {
+    name: "Sprint",
+    cadence: "Two weeks",
+    body: "A short, focused burst to prove something fast: an ad-account audit, a landing page, a UX fix list or a launch campaign.",
+    bestFor: ["ui-ux-design", "video-production", "packaging-design"],
+  },
+];
+
+/** Split "Hook sentence. Rest of paragraph…" for the overview statement */
+export function splitIntro(intro: string): { hook: string; paragraphs: string[] } {
+  const paras = intro
+    .split(/\n\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (!paras.length) return { hook: "", paragraphs: [] };
+  const [first, ...rest] = paras;
+  const m = /^(.+?[.?!])\s+(.+)$/s.exec(first);
+  // Only promote short hooks — a 40-word first sentence stays a paragraph
+  if (m && m[1].length <= 110) return { hook: m[1], paragraphs: [m[2], ...rest] };
+  return { hook: "", paragraphs: paras };
+}
+
+/** "Five", "Six"… for headings; digits past twelve */
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+export const numberWord = (n: number) => WORDS[n] ?? String(n);

@@ -1,0 +1,326 @@
+/**
+ * Industries part 1 — real-estate, healthcare, education, restaurants-cafes,
+ * hotels-tourism, retail-ecommerce (seo-architecture.md §2.3).
+ *
+ * Rules: titles ≤ 47 chars (suffix added by the page), meta descriptions
+ * 140–160, every solution maps to a live service slug. `benchmarks` are
+ * industry-typical planning targets, never client results. Compliance
+ * FAQs (RERA, medical ads, coaching ads, dark patterns) are written to be
+ * accurate as of 2026 — re-check them when the rules change.
+ *
+ * Phase B (SEO-KEYWORDS §1.4, PRACTICES §2.1 and §3): every `h1` kicker
+ * carries the page's primary keyword and Kerala, the same place as the
+ * title; industry pages target "[industry] marketing agency kerala", never
+ * national head terms. FAQ `informational: true` = FAQPage markup
+ * (regulations, ranges, timelines, neutral comparisons only).
+ */
+import type { Industry } from "@/content/types";
+
+export const industriesPart1: Industry[] = [
+  /* ———————————————————————— Real estate ———————————————————————— */
+  {
+    slug: "real-estate",
+    name: "Real Estate",
+    icon: "Building2",
+    short: "Qualified buyers and booked site visits for Kerala builders and Dubai developers.",
+    keyword: "real estate digital marketing agency Kerala",
+    title: "Real Estate Digital Marketing Agency in Kerala",
+    metaDescription:
+      "Real estate marketing for Kerala builders and Dubai developers: RERA-ready lead ads, WhatsApp funnels, CRM and films that turn leads into site visits.",
+    h1: "Real estate digital marketing agency in Kerala",
+    tagline: "Real estate.",
+    summary:
+      "Marketlube is a real estate digital marketing agency in Calicut that turns ad spend into booked site visits for Kerala builders and Dubai developers. We run RERA-compliant lead campaigns, route every enquiry to WhatsApp and a CRM within minutes, and shoot the walkthrough films that get Gulf NRI buyers to book a visit.",
+    challenges: [
+      { title: "Leads that go cold in an hour", body: "A lead form fills at 11pm, sales calls back at noon the next day, and the buyer has already spoken to two other builders. Speed to lead decides more bookings than the ad itself." },
+      { title: "Your best buyers live in another time zone", body: "Much of Kerala's apartment and villa demand comes from Malayalis working in Dubai, Doha, Riyadh and Muscat. They browse at 10pm Gulf time and decide during trips home. Neither fits a 10-to-6 sales desk." },
+      { title: "Portals, brokers and ads blur together", body: "When 99acres, MagicBricks, channel partners and paid ads all feed one sales team through different WhatsApp numbers, nobody can say which rupee sold the flat, so budget gets cut from what's working." },
+      { title: "Compliance on every creative", body: "Kerala projects must carry their K-RERA registration number on every ad, and Dubai adverts need a Trakheesi permit, plus a Madmoun QR code on print and video. Miss it and the launch becomes a liability." },
+    ],
+    solutions: [
+      { title: "Lead campaigns that qualify", body: "Meta and Google campaigns with budget, location and possession-timeline questions built into the form, so sales spends the day on buyers, not browsers.", service: "performance-marketing" },
+      { title: "Gulf-timed NRI campaigns", body: "Separate campaigns for Malayalis in all six GCC countries, scheduled for Gulf evenings and weekends, with creative that answers NRI questions: home loans, power of attorney, rental management.", service: "performance-marketing" },
+      { title: "WhatsApp + CRM speed to lead", body: "Click-to-WhatsApp and form leads land in one CRM, auto-assigned by project and language, with the brochure sent in seconds and a call reminder waiting for the rep.", service: "crm-development" },
+      { title: "Walkthrough films and reels", body: "Drone, sample-flat and neighbourhood films cut for Reels, YouTube and WhatsApp: the site visit a buyer in Dubai can take before booking the real one.", service: "video-production" },
+      { title: "Project microsites", body: "Fast project pages with floor plans, an EMI calculator, brochure capture, call tracking and the RERA details in place, built to convert paid traffic, not just look expensive.", service: "web-development" },
+      { title: "Offline conversions", body: "Site visits and bookings flow from the CRM back to Meta and Google, so the algorithms learn which enquiries become buyers and stop chasing cheap form fills.", service: "crm-development" },
+    ],
+    playbook: [
+      { title: "Position the project", body: "Buyer persona, price anchor and the one reason to visit this month, written separately for the Kerala buyer and the Gulf NRI." },
+      { title: "Launch the lead engine", body: "Qualifying forms, click-to-WhatsApp and RERA details on every creative, with Meta and Google live and tracked end to end." },
+      { title: "Nurture to the visit", body: "Instant brochure, a rep call within minutes, then walkthrough reels and reminders until the site visit and pickup are confirmed." },
+      { title: "Close the loop", body: "Visits and bookings sent back to the ad platforms each week, and budget moved to the channels that sell units, not leads." },
+    ],
+    benchmarks: [
+      { value: "< 5 minutes", label: "target first response to every new enquiry" },
+      { value: "5–10%", label: "lead-to-site-visit goal we plan paid campaigns around" },
+      { value: "24/7", label: "WhatsApp cover target across India and Gulf hours" },
+    ],
+    faqs: [
+      { question: "Do our property ads need RERA details?", answer: "Yes. In Kerala, a project that needs K-RERA registration can't be advertised before it's registered, and every ad and landing page must show the registration number and the K-RERA website. In Dubai, every property ad needs a Trakheesi permit from the Dubai Land Department, and print and video ads also carry a Madmoun QR code. We build both into our templates so no creative ships without them.", informational: true },
+      { question: "Can you reach NRI buyers in the Gulf?", answer: "It's the core of the playbook. We run separate campaigns for Malayalis in the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain, timed to Gulf evenings and weekends, and push hardest before the summer-vacation and December trips home, when families book visits. NRIs can buy residential and commercial property in India (not agricultural land), so creative answers the practical questions: NRI home loans, power of attorney and rental management." },
+      { question: "How much should a builder budget for a launch?", answer: "Most Kerala launches run ₹1.5–3 lakh a month in media for the first 60–90 days; a single-tower project in a smaller town can start nearer ₹75,000. Dubai off-plan campaigns usually start from AED 15,000 a month. Our management fee is a flat retainer, never a percentage of spend, and the ad accounts stay in your name.", informational: true },
+      { question: "Do you build the CRM, or work with ours?", answer: "Either. If you already run Zoho, LeadSquared, Salesforce or a property CRM, we connect every ad source and WhatsApp number to it. If leads live in phones and spreadsheets, we build a lightweight real estate CRM (typically ₹2–5 lakh) that assigns every enquiry, tracks the site visit and sends bookings back to the ad platforms." },
+      { question: "Should we rely on property portals or run our own ads?", answer: "Both, measured separately. Portals such as 99acres and MagicBricks in India, or Property Finder and Bayut in Dubai, catch active searchers; your own Meta and Google campaigns build demand and keep the data. With source tracking in the CRM, you'll see cost per site visit by channel within two months and can move budget on evidence.", informational: true },
+    ],
+    services: ["performance-marketing", "crm-development", "video-production", "web-development"],
+    art: { type: "media", key: "hilineLaptop" },
+  },
+
+  /* ———————————————————————— Healthcare ———————————————————————— */
+  {
+    slug: "healthcare",
+    name: "Healthcare",
+    icon: "Stethoscope",
+    short: "Ethical patient growth for hospitals, clinics and dental practices, Kerala to the Gulf.",
+    keyword: "healthcare digital marketing agency Kerala",
+    title: "Healthcare Digital Marketing Agency in Kerala",
+    metaDescription:
+      "Healthcare marketing for hospitals, clinics and dental practices in Kerala and the Gulf: local SEO, compliant ads, booking-ready websites and a patient CRM.",
+    h1: "Healthcare digital marketing agency in Kerala for clinics and hospitals",
+    tagline: "Healthcare.",
+    summary:
+      "Marketlube is a healthcare digital marketing agency in Calicut helping hospitals, clinics, dental practices and Ayurveda centres in Kerala and the GCC fill their appointment books. We combine local SEO, campaigns written within Indian and Gulf medical-advertising rules, booking-ready websites and a patient CRM that cuts no-shows.",
+    challenges: [
+      { title: "Patients choose on the map", body: "Many first appointments start in Google's map pack, from searches like 'dentist near me', 'ortho hospital Kozhikode' or 'skin clinic Karama'. That's where rating, review count and a complete profile beat a prettier website." },
+      { title: "Rules shape every claim", body: "Indian medical-ethics rules stop doctors soliciting patients, the Drugs and Magic Remedies Act bans advertising remedies for a list of conditions, and Gulf regulators pre-approve health ads. Generic agency copy breaks at least one of them." },
+      { title: "Enquiries that never become visits", body: "A WhatsApp message at 9pm asking what a knee replacement costs gets answered the next afternoon, and the consultation goes elsewhere. Booked slots that don't show cost the same empty chair." },
+      { title: "Ad platforms guard health data", body: "Meta has removed health-condition targeting and tightened what health advertisers can track, and Google restricts ads for many treatments and medicines. Campaigns have to run on services, locations and consented first-party data." },
+    ],
+    solutions: [
+      { title: "Local SEO and Google Maps", body: "Complete Business Profiles for every branch and senior doctor, treatment pages written the way patients search, and a review request sent at the right moment after each visit.", service: "seo" },
+      { title: "High-intent search campaigns", body: "Google Search for treatments people book now, such as implants, cataract, IVF consults and physiotherapy. Campaigns are built on services and locations, with every claim checked before it goes live.", service: "performance-marketing" },
+      { title: "Awareness within the rules", body: "Meta campaigns for health camps, screening drives, new departments and Gulf Malayalis planning treatment at home, kept informative, approved and free of outcome promises.", service: "performance-marketing" },
+      { title: "Booking-ready websites", body: "Doctor profiles, speciality pages, OPD timings and one-tap booking or WhatsApp on every page. Fast on a 4G phone and bilingual where the audience needs it.", service: "web-development" },
+      { title: "Patient CRM and reminders", body: "Calls, forms and WhatsApp in one inbox, routed by department, with appointment reminders that cut no-shows. Patient data stays minimal, consented and role-restricted.", service: "crm-development" },
+      { title: "Doctor-led explainers", body: "Short, factual videos where your specialists answer what patients actually ask: recovery time, cost ranges, when to worry. Education builds trust that promotion can't.", service: "video-production" },
+    ],
+    playbook: [
+      { title: "Compliance brief first", body: "What each speciality can and can't say under Indian rules and DHA, DoH or MoPH standards for Gulf branches, agreed before any copy." },
+      { title: "Fix the front door", body: "Google profiles, speciality pages and booking routes, so demand that already exists stops leaking to the clinic down the road." },
+      { title: "Switch on demand", body: "Search for high-intent treatments first, then Meta for camps, launches and GCC patients planning care in Kerala." },
+      { title: "Measure booked, not clicked", body: "The CRM tracks enquiry to consultation to procedure; monthly reviews move budget to departments with spare capacity." },
+    ],
+    benchmarks: [
+      { value: "< 15 minutes", label: "target reply to appointment enquiries in OPD hours" },
+      { value: "Top 3", label: "Google Maps goal for core treatments near each branch" },
+      { value: "80%+", label: "show-up goal for booked appointments, with reminders" },
+    ],
+    faqs: [
+      { question: "Can hospitals and doctors advertise in India?", answer: "Hospitals and clinics can promote their services, facilities and specialities, but medical-ethics rules restrict individual doctors from soliciting patients, and the Drugs and Magic Remedies Act bans advertising remedies for the conditions it lists. ASCI also expects every health claim to be substantiated. We build campaigns around access and education: specialists, timings, technology and camps. Testimonials and outcome claims stay out of ads.", informational: true },
+      { question: "What about clinics in Dubai, Abu Dhabi or Qatar?", answer: "Health advertising in the Gulf is approved before it runs. In Dubai, the DHA approves medical ads and sets standards for medical content on social media; Abu Dhabi's DoH and the federal MOHAP run their own approvals, and Qatar's Ministry of Public Health polices healthcare ads on social platforms. We build the approval step into the content calendar so campaigns don't stall.", informational: true },
+      { question: "Which works better for a clinic, Google or Instagram?", answer: "Google first for most specialities: someone searching 'ENT doctor Calicut' or 'dental implant cost Kozhikode' wants an appointment now. Instagram and Facebook suit dental aesthetics, dermatology, health camps and Ayurveda, and reach Gulf Malayalis who plan treatment for trips home. Plan from about ₹50,000 a month in media in Kerala and AED 5,000+ in the UAE.", informational: true },
+      { question: "Can you market Ayurveda treatments and wellness packages?", answer: "Yes, including the Karkidakam season from mid-July to mid-August, when Kerala's monsoon rejuvenation packages peak, and winter programmes for GCC and European guests. Ayurveda falls under the same remedy-advertising limits, so we sell the physicians, the programme and the experience, never cures." },
+      { question: "How do you handle patient data?", answer: "Minimally. Forms collect only what the front desk needs, data lives in a CRM you own with access by role, and we never upload patient lists to ad platforms without consent. India's DPDP Act and Gulf health-data rules make that the only safe default." },
+    ],
+    services: ["seo", "performance-marketing", "web-development", "crm-development", "video-production"],
+    art: {
+      type: "mock",
+      variant: "browser",
+      brand: "Tidewell Clinic",
+      palette: ["#061529", "#3cc4ff", "#eef7ff"],
+      headline: "Same-day appointments",
+      mark: "T",
+    },
+  },
+
+  /* ———————————————————————— Education ———————————————————————— */
+  {
+    slug: "education",
+    name: "Education",
+    icon: "GraduationCap",
+    short: "Admission leads and full batches for schools, academies and study-abroad firms.",
+    keyword: "education marketing agency Kerala",
+    title: "Education Marketing Agency in Kerala",
+    metaDescription:
+      "Education marketing for Kerala schools, coaching centres and study-abroad consultancies: admission ads, a counselling CRM and reels that fill every batch.",
+    h1: "Education marketing agency in Kerala for admissions and intakes",
+    tagline: "Education.",
+    summary:
+      "Marketlube is an education marketing agency in Calicut filling batches for schools, NEET and JEE coaching, IELTS, OET and German academies, and study-abroad consultancies across Kerala and the GCC. We time admission campaigns to results and intakes, follow up every enquiry in a counselling CRM, and make video that parents trust.",
+    challenges: [
+      { title: "Admissions happen in narrow windows", body: "Plus-two, NEET and KEAM results land between May and July, and study-abroad demand bunches months ahead of the September and January intakes. Miss the window and a year of leads goes to whoever was already running." },
+      { title: "Two buyers, one decision", body: "The student scrolls Reels. The parent, often working in the Gulf, pays the fee and asks about results, hostels and refunds. Creative that speaks to only one of them stalls at the counselling desk." },
+      { title: "Counsellors drown in weak enquiries", body: "Cheap lead forms bring in class-eight students asking about MBBS abroad, and wrong numbers. Without scoring and a CRM, counsellors call the easiest leads, not the best ones." },
+      { title: "Claims now carry legal risk", body: "The CCPA's 2024 coaching guidelines ban misleading claims about selections, ranks and job guarantees, and require written consent from toppers after they qualify. The old rank-banner playbook needs a rethink." },
+    ],
+    solutions: [
+      { title: "Result-timed admission campaigns", body: "Meta and Google campaigns that start before results day, with separate audiences for students, Kerala parents and Gulf parents, and forms that ask course, year and budget.", service: "performance-marketing" },
+      { title: "Webinar and seminar funnels", body: "Free counselling webinars and city seminars in Calicut, Kochi and Thrissur, plus Gulf sessions for NRI families. They turn cold audiences into booked counselling slots.", service: "performance-marketing" },
+      { title: "Counselling CRM", body: "Lead scoring, assignment by course and language, WhatsApp follow-ups and a pipeline from enquiry to fee paid, so no counsellor cherry-picks and no lead is forgotten.", service: "crm-development" },
+      { title: "Faculty-led reels", body: "Teachers and counsellors explain exam patterns, visa steps and OET scores in 45 seconds, in Malayalam and English. Video like this builds trust before the first call.", service: "social-media-marketing" },
+      { title: "Search for course and country", body: "Pages that answer 'study in Germany from Kerala', 'OET coaching Calicut' or 'NEET repeat batch fees', keeping enquiries coming between paid campaigns.", service: "seo" },
+      { title: "Admission-ready websites", body: "Course pages with fees, batch dates and an application flow that works on a parent's phone in Riyadh, tracked from first visit to fee paid.", service: "web-development" },
+    ],
+    playbook: [
+      { title: "Map the calendar", body: "Result dates, exam windows and intake deadlines for every course, so budget peaks when decisions are made, not after." },
+      { title: "Build the counselling path", body: "CRM stages, lead scoring, WhatsApp templates and a first-call script, ready before the first rupee goes live." },
+      { title: "Launch and learn", body: "Campaigns per course and audience, reported weekly as cost per counselling session and per enrolment, not just cost per lead." },
+      { title: "Keep the off-season warm", body: "Reels, consented alumni stories, SEO and retargeting between intakes, so the next season starts with an audience." },
+    ],
+    benchmarks: [
+      { value: "< 10 minutes", label: "first-call target for new enquiries in admission season" },
+      { value: "20–30%", label: "enquiry-to-counselling-session goal we plan around" },
+      { value: "6–9 months", label: "lead window we plan before each study-abroad intake" },
+    ],
+    faqs: [
+      { question: "When should we start admission campaigns?", answer: "Before the results, not after. For plus-two and entrance coaching, awareness starts in March and April and lead campaigns peak from results day through July. Study-abroad consultancies should start six to nine months before the September and January intakes, and language academies run all year with pushes before exam dates.", informational: true },
+      { question: "Can we advertise our toppers and results?", answer: "Carefully. Under the CCPA's 2024 guidelines on coaching ads, you need the student's written consent taken after they've qualified, and the ad must disclose their rank, the course they took, its duration and whether it was paid, in the same font size as the claim. 'Guaranteed selection' and 100% placement claims are out. We set up consent capture and disclosure templates before the first creative.", informational: true },
+      { question: "Do you target parents in the Gulf?", answer: "Yes. Many Kerala students' fees are paid by parents in the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain. We run parent-specific campaigns timed to Gulf evenings, with content on results, hostel safety and fees, and promote online or vacation batches to GCC-based students preparing for NEET and other entrance exams." },
+      { question: "What does a study-abroad consultancy spend on ads?", answer: "Most start between ₹60,000 and ₹1.5 lakh a month in media for two or three destination countries, plus a flat management fee. Cost per lead swings widely by country and course, so we report cost per counselling session and per file opened. Those are the numbers that actually drive revenue.", informational: true },
+      { question: "Can you promote OET, IELTS and German courses for nurses?", answer: "Yes. It's one of Kerala's busiest education niches. We plan around exam dates and overseas recruitment drives, target working nurses in Kerala and the Gulf, and keep claims about jobs and visas honest: no guarantees, clear fees and real batch dates." },
+    ],
+    services: ["performance-marketing", "crm-development", "social-media-marketing", "seo", "web-development"],
+    art: { type: "media", key: "skymarkLaptop" },
+  },
+
+  /* ———————————————————————— Restaurants & cafés ———————————————————————— */
+  {
+    slug: "restaurants-cafes",
+    name: "Restaurants & Cafés",
+    icon: "UtensilsCrossed",
+    short: "Fuller weeknight tables and direct orders for restaurants, cafés and cloud kitchens.",
+    keyword: "restaurant marketing agency Kerala",
+    title: "Restaurant Marketing Agency in Kerala",
+    metaDescription:
+      "Restaurant marketing for cafés, restaurants and cloud kitchens in Kerala and the Gulf: reels, Google Maps, branding and direct orders to fill weeknight tables.",
+    h1: "Restaurant marketing agency in Kerala that fills weeknight tables",
+    tagline: "Restaurants.",
+    summary:
+      "Marketlube is a restaurant marketing agency in Calicut for restaurants, cafés and cloud kitchens across Kerala and the GCC. We shoot reels that sell dishes, win Google Maps and reviews, design brands people photograph, and move regulars from delivery apps to direct WhatsApp orders, so weeknights fill, not just Fridays.",
+    challenges: [
+      { title: "Weekends full, weeknights empty", body: "Friday and Sunday look after themselves. Tuesday dinner, weekday lunch and the monsoon months are where margins are won or lost, and generic 'visit us' posts don't move them." },
+      { title: "Delivery apps own your customer", body: "Swiggy and Zomato in Kerala, Talabat and Deliveroo in the Gulf bring volume at commissions that typically run 20–30% of the bill, and the customer's number stays with the app." },
+      { title: "Discovery happens on the map and the reel", body: "Diners choose from Google Maps, food-blogger reels and 'near me' lists. A 4.1 rating with stale photos loses to a 4.6 with last week's dishes, whatever the food tastes like." },
+      { title: "Seasons swing the whole business", body: "Each season needs its own offer, creative and timing, from Ramadan iftars and late nights to Onam sadya pre-orders, Christmas cakes and the Gulf summer, when expat families fly home." },
+    ],
+    solutions: [
+      { title: "Reels that sell a dish", body: "Weekly reels built around one dish, one moment or one person on the team, hooked in the first three seconds and captioned for mute, in Malayalam, English or Arabic.", service: "social-media-marketing" },
+      { title: "Food shoot days", body: "Planned shoots for menu, delivery-app and ad imagery, so every platform shows the same dish at its best instead of a dim phone photo.", service: "video-production" },
+      { title: "Google Maps and reviews", body: "A complete, weekly-updated Business Profile with menu and photos, plus a review prompt at the table, so you rank for 'best biryani near me' and every review gets a reply.", service: "seo" },
+      { title: "Local campaigns that fill slots", body: "Radius-targeted Meta and Google campaigns for weekday lunch, iftar, catering and events, measured against bookings and orders, not likes.", service: "performance-marketing" },
+      { title: "Direct orders, not commissions", body: "Click-to-WhatsApp and search campaigns that send repeat customers to your own ordering link or WhatsApp catalogue, so the second order doesn't pay an app's cut.", service: "performance-marketing" },
+      { title: "A brand people photograph", body: "Name, logo, signage, menus, cups and takeaway packaging designed as one system. The bag in a customer's reel is advertising you've already paid for.", service: "branding" },
+    ],
+    playbook: [
+      { title: "Find the empty seats", body: "Covers by day, daypart and season from your POS and delivery data, to find the slots worth filling first." },
+      { title: "Shoot and set up", body: "One shoot day, a refreshed Google profile, menu links and review prompts: the base every campaign builds on." },
+      { title: "Run the calendar", body: "Weekly reels and slot-specific offers, with bigger pushes for Ramadan, Onam, Christmas and local festivals." },
+      { title: "Own the regulars", body: "WhatsApp opt-ins, direct ordering and simple loyalty, so repeat guests come back without an app in the middle." },
+    ],
+    benchmarks: [
+      { value: "4.5★+", label: "Google rating goal we build review flows toward" },
+      { value: "3–4", label: "reels a week, the posting cadence we plan for" },
+      { value: "< 24 hours", label: "target reply time to every Google review" },
+    ],
+    faqs: [
+      { question: "How much does restaurant social media management cost?", answer: "For a single outlet in Kerala, most plans fall between ₹25,000 and ₹60,000 a month for content and management, with shoot days and a small ad budget on top. Multi-outlet brands and Gulf restaurants typically start from AED 3,500 a month. You get a fixed monthly scope in writing before we start.", informational: true },
+      { question: "Should we work with food bloggers and influencers?", answer: "Yes, selectively. Kerala's food-creator scene can fill a new café in a weekend, but we pick creators by local audience and saves, not follower count, and brief them on one dish. In the UAE, anyone publishing paid or gifted promotions needs an Advertiser Permit from the UAE Media Council, so we check permits before booking.", informational: true },
+      { question: "How do we reduce our dependence on Swiggy and Zomato?", answer: "Don't leave. Shift the repeat orders. Keep the apps for discovery, then use dine-in and takeaway guests, WhatsApp opt-ins and a direct ordering link to bring regulars to your own channel, where there's no commission and you keep the relationship. The same playbook works alongside Talabat and Deliveroo in the Gulf." },
+      { question: "What's the busiest season to market a restaurant in Kerala?", answer: "For many Malabar restaurants it's Ramadan, which moves about 11 days earlier each year and brings iftar specials, late-night menus and catering. Then Onam, Christmas and New Year, and the summer and December weeks when Gulf families are home. The monsoon usually needs a delivery and comfort-food push instead.", informational: true },
+      { question: "Do you design menus, signage and packaging too?", answer: "Yes. Branding, menus, signage and takeaway packaging are done in-house, with bilingual English–Arabic layouts for GCC outlets. Chains in India also need menus that follow FSSAI display rules, such as calorie counts for brands with ten or more outlets." },
+    ],
+    services: ["social-media-marketing", "video-production", "branding", "seo", "performance-marketing"],
+    art: { type: "media", key: "teaSign" },
+  },
+
+  /* ———————————————————————— Hotels & tourism ———————————————————————— */
+  {
+    slug: "hotels-tourism",
+    name: "Hotels & Tourism",
+    icon: "Hotel",
+    short: "Direct bookings for resorts, homestays, houseboats and Ayurveda retreats.",
+    keyword: "hotel & resort digital marketing Kerala",
+    title: "Hotel & Resort Digital Marketing in Kerala",
+    metaDescription:
+      "Hotel and resort digital marketing in Kerala and the GCC: booking-engine websites, SEO, Instagram and resort films that win direct bookings back from the OTAs.",
+    h1: "Hotel & resort digital marketing in Kerala for direct bookings",
+    tagline: "Hospitality.",
+    summary:
+      "Marketlube is a hotel and resort digital marketing agency in Calicut for resorts, homestays, houseboats and Ayurveda retreats across Kerala, and for hotels in the GCC. We build booking-engine websites, rank them where trips are planned, and run Instagram, resort films and Gulf campaigns that win bookings back from the OTAs.",
+    challenges: [
+      { title: "OTAs take the margin", body: "Booking.com, MakeMyTrip, Agoda and Expedia fill rooms, then keep 15–25% of every stay and the guest's contact details. A property that sells mostly through OTAs is paying rent on its own guests." },
+      { title: "A website that can't take a booking", body: "Slow galleries, a 'contact us for rates' form and no live availability send guests straight back to the OTA, often after they found you on Instagram." },
+      { title: "Seasons pull in opposite directions", body: "October to March brings peak domestic and European demand; the monsoon brings Ayurveda guests and Gulf families escaping 45° summers. One generic campaign can't serve both." },
+      { title: "Guests decide on visuals", body: "Travellers compare a dozen properties on Instagram and Google in minutes. Dated photos, no reels and unanswered reviews lose the shortlist before price is even considered." },
+    ],
+    solutions: [
+      { title: "Direct-booking websites", body: "Fast, image-led sites with a live booking engine, book-direct perks and WhatsApp on every page, all connected to the channel manager you already use.", service: "web-development" },
+      { title: "Search and Google Hotels", body: "Destination pages for Wayanad, Munnar, Alleppey, Kumarakom or Varkala, a complete Business Profile and free booking links in Google Hotels, so you show up where trips start.", service: "seo" },
+      { title: "Instagram that sells the stay", body: "A feed and reels plan built around rooms, food, experiences and seasons, with creator stays chosen for reach and saves rather than vanity numbers.", service: "social-media-marketing" },
+      { title: "Resort films", body: "Drone, room and experience films cut for Reels, YouTube and the website hero: the walk-through that gets a guest to book without calling first.", service: "video-production" },
+      { title: "Domestic and Gulf demand", body: "Meta and Google campaigns for Bengaluru and Chennai weekenders, Kerala staycations and GCC families planning monsoon trips, in English and Arabic.", service: "performance-marketing" },
+      { title: "Retargeting that beats the OTA", body: "Remarketing to site visitors and past guests with a direct-only perk, such as an upgrade, breakfast or a spa session, so the last click lands on your own engine.", service: "performance-marketing" },
+    ],
+    playbook: [
+      { title: "Audit the booking path", body: "We look at channel mix, rate parity, site speed and the booking engine to find where direct bookings leak before spending on ads." },
+      { title: "Rebuild the shop window", body: "Website, Google profile, photography and a first set of reels that make the property look as good as it is." },
+      { title: "Season-by-season demand", body: "Peak, monsoon and festival campaigns planned six to eight weeks ahead, for domestic, NRI and Gulf audiences separately." },
+      { title: "Grow the direct share", body: "Direct versus OTA revenue tracked monthly, with remarketing and past-guest campaigns doing the heavy lifting." },
+    ],
+    benchmarks: [
+      { value: "15–25%", label: "typical OTA commission each direct booking saves" },
+      { value: "35%+", label: "direct-booking share of revenue we plan toward" },
+      { value: "6–8 weeks", label: "lead time we plan every seasonal campaign on" },
+    ],
+    faqs: [
+      { question: "How do we get more direct bookings and fewer OTA bookings?", answer: "Don't switch the OTAs off. Use them for discovery and win the returning guest. That means a website with a live booking engine, a clear book-direct perk, Google Hotels booking links, and remarketing to people who looked but didn't book. Offering perks rather than lower rates keeps you within OTA rate-parity terms." },
+      { question: "When should a Kerala resort start marketing each season?", answer: "Six to eight weeks before guests book: August and September for the October–March peak, April and May for monsoon and Ayurveda packages and for Gulf families planning July–August trips, and early October for Christmas and New Year, which sell out first.", informational: true },
+      { question: "Can you market our property to GCC travellers?", answer: "Yes. Gulf families come to Kerala for the monsoon and the green hills, and Malayali expats book staycations while they're home. We run Arabic and English campaigns across the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. We also market GCC hotels for summer staycations, Ramadan iftars and National Day weekends." },
+      { question: "Do you market Ayurveda resorts and wellness retreats?", answer: "Yes. We plan around the Karkidakam season in July and August and the winter season for European guests, lead with the physicians, programmes and Kerala Tourism Ayurveda classification, and keep treatment claims within Indian advertising rules." },
+      { question: "What does a hotel website with a booking engine cost?", answer: "Most resort websites land between ₹80,000 and ₹3 lakh, depending on pages, languages and integrations; the booking engine and channel manager are usually a separate subscription you keep. GCC hotel sites typically fall between AED 10,000 and AED 30,000.", informational: true },
+    ],
+    services: ["web-development", "seo", "social-media-marketing", "video-production", "performance-marketing"],
+    art: { type: "media", key: "socialKuruva" },
+  },
+
+  /* ———————————————————————— Retail & e-commerce ———————————————————————— */
+  {
+    slug: "retail-ecommerce",
+    name: "Retail & E-commerce",
+    icon: "ShoppingCart",
+    short: "Profitable online growth for D2C brands and retailers in India and the GCC.",
+    keyword: "ecommerce digital marketing agency Kerala",
+    title: "E-commerce Digital Marketing Agency in Kerala",
+    metaDescription:
+      "E-commerce digital marketing agency in Kerala for D2C brands in India and the GCC: Shopify stores, Meta and Google ads, WhatsApp retention. Let's talk.",
+    h1: "E-commerce digital marketing agency in Kerala for D2C brands",
+    tagline: "D2C.",
+    summary:
+      "Marketlube is an e-commerce digital marketing agency in Kerala, based in Calicut, growing D2C and online brands across India and the GCC. We build Shopify and WooCommerce stores that convert on mobile, run Meta and Google ads judged on margin and ROAS, and set up WhatsApp and email retention that turns first orders into repeat revenue.",
+    challenges: [
+      { title: "ROAS that doesn't survive the P&L", body: "A 4x ROAS on Meta means little after COD returns, discounts, shipping and payment fees. Brands scale spend on a number that was never profit." },
+      { title: "COD and RTO eat the margin", body: "Cash on delivery is still the default for much of India, and every refused parcel costs shipping both ways. Without order confirmation and pin-code rules, returns quietly cancel out growth." },
+      { title: "One-time buyers", body: "Most young brands pay to acquire a customer and never talk to them again. With acquisition costs climbing every festive season, the profit sits in the second and third order." },
+      { title: "Two markets, two checkouts", body: "Selling to the UAE and Saudi means AED and SAR pricing, Arabic storefronts, Tabby and Tamara instalments and a different sale calendar. White Friday, Ramadan and the Dubai Shopping Festival come on top of Onam and Diwali." },
+    ],
+    solutions: [
+      { title: "Stores built to convert", body: "Shopify and WooCommerce stores with fast mobile pages, UPI and COD via Razorpay, Shiprocket shipping and reviews, plus Arabic, AED and SAR for the Gulf.", service: "ecommerce-development" },
+      { title: "Margin-aware paid growth", body: "Meta Advantage+ and Google Performance Max on clean Merchant Center feeds and server-side tracking, judged on contribution margin, not platform-reported ROAS.", service: "performance-marketing" },
+      { title: "Marketplaces and quick commerce", body: "Amazon, Flipkart, Noon and quick-commerce listings with sponsored ads, run beside your own store so marketplaces add reach without eating the brand.", service: "performance-marketing" },
+      { title: "Creator and UGC content", body: "A steady pipeline of creator videos, unboxings and product reels, tested hook by hook. It's the creative volume paid social now needs.", service: "social-media-marketing" },
+      { title: "Retention on WhatsApp and email", body: "Abandoned-cart, COD-confirmation, reorder and win-back flows on the WhatsApp Business API and email, so the second order costs a fraction of the first.", service: "crm-development" },
+      { title: "Packaging that sells on a screen", body: "Packs that read at thumbnail size on a product grid and look good in an unboxing, with Legal Metrology details and bilingual labels for the GCC.", service: "packaging-design" },
+    ],
+    playbook: [
+      { title: "Unit economics first", body: "Contribution margin per order, break-even ROAS and RTO by pin code, so we know what a customer is worth before we buy one." },
+      { title: "Fix the store and tracking", body: "Speed, checkout, COD confirmation, Conversions API and product feeds: the leaks that make every ad more expensive." },
+      { title: "Scale what's profitable", body: "Creative testing at volume, then budget moved weekly to the products, audiences and markets that clear the margin target." },
+      { title: "Compound with retention", body: "Flows, loyalty and reorder reminders that grow repeat revenue, tracked as a share of monthly sales." },
+    ],
+    benchmarks: [
+      { value: "3x+", label: "blended ROAS target once prospecting is warm" },
+      { value: "< 15%", label: "COD return-to-origin target with confirmation flows" },
+      { value: "25%+", label: "repeat-customer share of revenue we plan toward" },
+    ],
+    faqs: [
+      { question: "What ROAS should a D2C brand expect?", answer: "It depends on margin, not a magic number. A brand with 70% gross margin can grow profitably at 2x; one at 35% needs 4x or more. We work out your break-even ROAS in week one, then plan to a blended target, reported after returns and COD losses. For Indian D2C that's typically 2.5–4x once prospecting and retargeting are warm.", informational: true },
+      { question: "How do you reduce COD returns?", answer: "With WhatsApp order confirmation before dispatch, pin-code rules that switch off COD where refusals run high, small prepaid incentives, and clear delivery dates at checkout. For most Indian D2C stores it's the fastest profit win available." },
+      { question: "Can you help us sell in the UAE and Saudi Arabia?", answer: "Yes. We set up AED and SAR pricing, Arabic storefronts, Tabby and Tamara, and cross-border or local fulfilment, then run campaigns around Ramadan, White Friday and the Dubai Shopping Festival. Kerala brands with a Gulf Malayali following often find their first overseas customers there." },
+      { question: "Are countdown timers and 'only 2 left' messages allowed?", answer: "Only if they're true. The CCPA's 2023 dark-pattern guidelines treat false urgency, basket sneaking and drip pricing as unfair practices, and India's e-commerce rules require clear seller details, return policies and country of origin. We design urgency that's real: genuine stock levels and real sale end dates.", informational: true },
+      { question: "How much should we budget to start?", answer: "Plan ₹50,000–₹1.5 lakh a month in media in India, or AED 5,000+ in the GCC, for the first 60–90 days of testing, plus a flat management retainer. If the store needs rebuilding first, Shopify builds usually run ₹1.2–3 lakh.", informational: true },
+    ],
+    services: ["ecommerce-development", "performance-marketing", "social-media-marketing", "crm-development", "packaging-design"],
+    art: { type: "media", key: "proteinTablet" },
+  },
+];

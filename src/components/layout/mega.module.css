@@ -1,0 +1,371 @@
+/*
+ * Desktop mega menu: one floating glass shell (Services + Industries).
+ * Glass is an approved exception to v3 for the navbar only (founder,
+ * 2026-09-29). One static backdrop-filter layer; the blur value is never
+ * animated. Only opacity/transform transition. Row highlights have no
+ * transition at all (they are written in the pointer event itself).
+ * Measured budget + recipe: docs/progress/navbar.md.
+ */
+
+/* ———————— Shell ———————— */
+.shell {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(58rem, 100% - 2 * var(--gutter));
+  display: grid;
+  padding: 8px;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.055) 0%, rgb(255 255 255 / 0.015) 38%, rgb(255 255 255 / 0) 100%),
+    rgb(11 14 26 / 0.66);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 24px 64px -16px rgb(0 0 0 / 0.6);
+  /* closed: a 100 ms fade, no slide (120 ms grace + 100 ms = gone inside the 250 ms budget, frame latency included) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -4px, 0);
+  transition:
+    opacity 100ms ease-out,
+    transform 0s linear 100ms,
+    visibility 0s linear 100ms;
+}
+.shell[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 180ms var(--ease-out-quint),
+    transform 180ms var(--ease-out-quint),
+    visibility 0s;
+}
+/* invisible bridge over the 8 px gap, so the pointer never "leaves" on the way down */
+.shell::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 8px;
+}
+/* faint grain, so the frost reads as a material rather than a flat tint */
+.shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: url("/noise.png") 0 0 / 192px 192px;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .shell {
+    background: rgb(11 14 26 / 0.96);
+  }
+}
+:global(html[data-perf="lite"]) .shell {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgb(11 14 26 / 0.97);
+}
+/* desktop only: phones and tablets use the full-screen sheet */
+@media (max-width: 1023.98px) {
+  .shell {
+    display: none;
+  }
+}
+
+/* Both panels share one grid cell, so both menus are the same height and
+   switching never resizes. Switching while open crossfades in 120 ms;
+   opening from closed swaps instantly under the shell's own fade. */
+.slot {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 120ms ease-out,
+    visibility 0s linear 120ms;
+}
+.shell[data-menu="services"] .slot[data-key="services"],
+.shell[data-menu="industries"] .slot[data-key="industries"] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 120ms ease-out,
+    visibility 0s;
+}
+.shell[data-fresh] .slot {
+  transition: none;
+}
+
+/* ———————— Panel ———————— */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  height: 100%;
+}
+.lists {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 12px 0;
+}
+.body {
+  flex: 1;
+  padding-bottom: 16px;
+}
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 12px;
+}
+.group + .group {
+  margin-top: 18px;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.label {
+  margin: 0;
+  padding: 0 12px 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-fg-2);
+}
+
+/* Rows: 40 px, no dividers. Highlight = hover, keyboard focus or the
+   pointed row (data-active, written in the event). No transition. */
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--color-fg-2);
+}
+.row[data-active],
+.row:focus-visible {
+  color: var(--color-fg);
+  background: rgb(255 255 255 / 0.075);
+}
+@media (hover: hover) {
+  .row:hover {
+    color: var(--color-fg);
+    background: rgb(255 255 255 / 0.075);
+  }
+}
+.row:focus-visible {
+  outline: 2px solid var(--color-blue-300);
+  outline-offset: -2px;
+  box-shadow: none;
+  border-radius: 10px;
+}
+
+/* Markets (Industries only): inline links under the rows */
+.markets {
+  margin-top: 18px;
+  padding: 0 12px;
+}
+.markets .label {
+  padding: 0 0 6px;
+}
+.marketList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.market {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 28px;
+  color: var(--color-fg-2);
+  transition: color 120ms ease-out;
+}
+.market[aria-current="page"] {
+  color: var(--color-fg);
+  text-decoration: underline 2px #c6f432;
+  text-underline-offset: 6px;
+}
+@media (hover: hover) {
+  .market:hover {
+    color: var(--color-fg);
+  }
+}
+
+/* Footer: one hairline, "All …" on the left, a quiet line on the right */
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-fg);
+  white-space: nowrap;
+}
+.note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-fg-2);
+  text-align: right;
+}
+.noteLink {
+  color: var(--color-fg-2);
+  transition: color 120ms ease-out;
+}
+@media (hover: hover) {
+  .noteLink:hover {
+    color: var(--color-fg);
+  }
+}
+
+.arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 220ms var(--ease-out-quint);
+}
+@media (hover: hover) {
+  .all:hover .arrow,
+  .preview:hover .arrow {
+    transform: translateX(2px);
+  }
+}
+
+/* ———————— Preview (kept from v1, refined) ———————— */
+.preview {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  border-radius: 12px;
+}
+.preview:focus-visible {
+  outline-offset: 2px;
+  box-shadow: none;
+  border-radius: 14px;
+}
+/* Static clip: radius + overflow live here once; at most two layers inside */
+.frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-surface-1);
+  contain: layout paint;
+  isolation: isolate;
+}
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  pointer-events: none;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+/* the incoming picture fades in over the old one (already decoded) */
+.layer[data-top] {
+  animation: previewIn 120ms var(--ease-out-quint) both;
+}
+@keyframes previewIn {
+  from {
+    opacity: 0;
+  }
+}
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cap {
+  display: block;
+  padding: 12px 4px 4px;
+}
+.capTitle {
+  display: block;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-fg);
+}
+.capCat {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-fg-2);
+}
+.capGo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--color-fg);
+}
+
+/* Reduced motion: everything at 0 ms, no transforms */
+@media (prefers-reduced-motion: reduce) {
+  .shell,
+  .shell[data-open],
+  .slot,
+  .market,
+  .noteLink,
+  .arrow {
+    transition: none !important;
+  }
+  .shell {
+    transform: none;
+  }
+  .layer[data-top] {
+    animation: none;
+  }
+  .all:hover .arrow,
+  .preview:hover .arrow {
+    transform: none;
+  }
+}
+
+/* Match the rows: no site-wide blue focus glow inside the menu (outline stays) */
+.all:focus-visible,
+.market:focus-visible,
+.noteLink:focus-visible {
+  box-shadow: none;
+}

@@ -1,0 +1,211 @@
+/**
+ * Real Marketlube work — every asset below is hosted on Marketlube's own
+ * Cloudinary account (cloud "dihhxzfq3") and was already public on the
+ * previous marketlube.in. Keys are stable ids referenced by projects.ts.
+ *
+ * `ratio` = width / height of the original (measured 2026-09-28).
+ * Render through <CldImage> / cldUrl() so Cloudinary does f_auto/q_auto/w_.
+ * Exception: stills added with local() (live-store screenshots) sit in
+ * /public — cldSrc()/cldUrl() hand their path through unchanged.
+ */
+import type { Film } from "@/content/types";
+
+export interface MediaItem {
+  /** Cloudinary path after /upload/, e.g. "v1738053037/kursii1_hae9o9.png" */
+  path: string;
+  kind: "image" | "video";
+  ratio: number;
+  alt: string;
+}
+
+const img = (path: string, ratio: number, alt: string): MediaItem => ({
+  path,
+  kind: "image",
+  ratio,
+  alt,
+});
+const vid = (path: string, ratio: number, alt: string): MediaItem => ({
+  path,
+  kind: "video",
+  ratio,
+  alt,
+});
+/** A still in /public (path starts with "/"): served as-is, never via Cloudinary */
+const local = (path: `/${string}`, ratio: number, alt: string): MediaItem => ({
+  path,
+  kind: "image",
+  ratio,
+  alt,
+});
+
+export const media = {
+  /* ——— Kursii — premium seating brand identity ——— */
+  kursiiHero: img("v1738053037/kursii1_hae9o9.png", 1.429, "Kursii logo lit on a dark stage beside a designer chair"),
+  kursiiLogoSheet: img("v1738053036/kursii2_qsamnn.png", 1.429, "Kursii wordmark and R-monogram construction sheet"),
+  kursiiMonogram: img("v1738053037/kursii3_cadqoq.png", 1.429, "Kursii R-monogram shown in outline and solid form"),
+  kursiiStorefront: img("v1738053038/kursii4_etfuu0.png", 0.909, "Kursii R-monogram on a phone screen and showroom signage, brand identity mockup"),
+  kursiiLockups: img("v1738053038/kursii5_pxvvwb.png", 1.429, "Kursii logo lockups on light and dark backgrounds"),
+  kursiiColor: img("v1738053039/kursii6_p9zq4q.png", 1.429, "Kursii colour palette and business-card system"),
+  kursiiBillboard: img("v1738053038/kursii7_kacagz.png", 1.085, "Kursii 'All about seatings' billboard beside an office chair"),
+  kursiiPattern: img("v1738053036/kursii8_nuaaov.png", 1.429, "Kursii R-monogram repeat pattern in black and white"),
+  kursiiFleet: img("v1738053038/kursii9_mtfibc.png", 1.247, "Kursii branded delivery truck and stationery set"),
+  kursiiDining: img("v1738042792/1-09_qu6dfa.png", 1, "Kursii logo on a dining-room feature wall"),
+  kursiiWebChair: img("v1738042796/1-10_h23rwp.png", 1, "Kursii website on a laptop resting on an executive chair"),
+  kursiiHighway: img("v1738042788/1-11_p2205l.png", 1, "Kursii 'All about seatings' highway billboard"),
+  kursiiStationery: img("v1738042790/1-12_u07nkn.png", 1, "Kursii stationery on a timber-slat backdrop"),
+  kursiiLogoWhite: img("v1738042783/1-07_hljlff.png", 1, "Kursii black wordmark on white"),
+  kursiiLogoStage: img("v1738042784/1-08_ekl2uz.png", 1, "Kursii white wordmark under a spotlight"),
+  kursiiReelRed: vid("v1738043306/v-11_lh5t06.mp4", 0.5625, "Kursii product reel of a red ergonomic office chair"),
+  kursiiReelStudio: vid("v1738043333/v-14_mce5dt.mp4", 0.5625, "Kursii product reel with a chair on a curved studio set"),
+  kursiiReelLime: vid("v1738043345/v-1_zqpsrn.mp4", 0.5625, "Kursii product reel of a lime mesh office chair"),
+
+  /* ——— Evergreen — identity, print, social ——— */
+  evergreenStationery: img("v1738042797/1-25_cxfjic.png", 1, "Evergreen letterhead and business cards on green"),
+  evergreenBrochure: img("v1738042797/1-26_dioxjj.png", 1, "Evergreen company profile brochure with India map cover"),
+  evergreenSpread: img("v1738042798/1-27_qr5ifw.png", 1, "Evergreen brochure spread with interior photography"),
+  evergreenSpreads: img("v1738042799/1-28_mxplud.png", 1, "Evergreen brochure interior spreads"),
+  evergreenCover: img("v1738042799/1-29_qeimc2.png", 1, "Evergreen square brochure cover with monogram"),
+  evergreenFeed: img("v1738053383/2a_oqo7fn.png", 1, "Evergreen Instagram grid for the 'cosy home' interiors campaign"),
+  evergreenProfile: img("v1738042822/evergreen_e5jdiq.png", 1, "Evergreen Instagram profile on iPhone"),
+
+  /* ——— Tea Today — café identity + packaging (bilingual EN/AR, GCC) ——— */
+  teaHero: img("v1738053227/tea1_iuzve3.png", 1.279, "Tea Today flame-drop logo glowing beside a cup of tea"),
+  teaLogoOrange: img("v1738053227/tea2_g58lw3.png", 1.279, "Tea Today white logo on brand orange"),
+  teaLogoDark: img("v1738053227/tea3_ecm0ah.png", 1.279, "Tea Today orange logo on dark background"),
+  teaLogoArabic: img("v1738053227/tea4_gshhfd.png", 1.279, "Tea Today Arabic wordmark on brand orange"),
+  teaLogoStudy: img("v1738053228/tea5_wtstse.png", 1.279, "Tea Today logo exploration and pack sketches"),
+  teaSnackBag: img("v1738053228/tea6_ep4cvl.png", 1.279, "Tea Today branded paper snack bag"),
+  teaBoxes: img("v1738053233/tea7_et5mtt.png", 1.279, "Tea Today orange takeaway boxes and burger packaging"),
+  teaWrap: img("v1738053228/tea8_cmw9yc.png", 1.279, "Tea Today patterned food wrapping paper"),
+  teaLogoSquare: img("v1738042793/1-19_dahdhu.png", 1, "Tea Today logo in white on orange"),
+  teaStages: img("v1738042794/1-20_qaoe8y.png", 1, "Tea Today logo development from sketch to final"),
+  teaSign: img("v1738042796/1-21_ebzva4.png", 1, "Tea Today round blade sign on a café facade"),
+  teaTakeaway: img("v1738042797/1-23_iu4vyb.png", 1, "Tea Today takeaway burger boxes"),
+  teaScooter: img("v1738042796/1-24_iugerj.png", 1, "Tea Today delivery scooter and flame-drop pattern"),
+  teaCup: img("v1738042795/1-22_yovydo.png", 1, "Tea Today orange takeaway cup floating on orange"),
+
+  /* ——— Moto Craze — automotive identity + merch ——— */
+  motoLogo: img("v1738042781/1-01_qqjkhh.png", 1, "Moto Craze winged logo on navy"),
+  motoIdCards: img("v1738042782/1-02_auarsn.png", 1, "Moto Craze staff ID cards with yellow lanyards"),
+  motoSignage: img("v1738042789/1-03_dz0qgq.png", 1, "Moto Craze 3D logo signage on a building facade"),
+  motoHoodies: img("v1738042783/1-04_zmmlcz.png", 1, "Moto Craze black and yellow hoodies"),
+  motoCap: img("v1738042783/1-05_plhy1q.png", 1, "Moto Craze yellow and black cap"),
+  motoPolo: img("v1738042783/1-06_klqng3.png", 1, "Moto Craze yellow team polo shirts"),
+  motoWeb: img("v1738043359/moto_sjmscf.jpg", 1, "Moto Craze website on a tablet in a dark studio"),
+
+  /* ——— Proteinuts — D2C peanut butter: identity, packaging, e-commerce ——— */
+  proteinLogo: img("v1738042786/1-13_ypbmi6.png", 1, "Proteinuts green logotype on mint"),
+  proteinPineapple: img("v1738042790/1-14_shsscr.png", 1, "Proteinuts pineapple crunchy peanut butter tub in a splash"),
+  proteinChoco: img("v1738042792/1-15_rloxjo.png", 1, "Proteinuts dark chocolate peanut butter tub with peanuts"),
+  proteinJar: img("v1738042793/1-16_izfoqj.png", 1, "Proteinuts peanut butter tub surrounded by floating peanuts"),
+  proteinTruck: img("v1738042792/1-17_otqx1h.png", 1, "Proteinuts branded green delivery truck"),
+  proteinBillboard: img("v1738042795/1-18_gimthd.png", 1, "Proteinuts 'Natural Peanut Butter' street billboard"),
+  proteinMobile: img("v1738040756/protienNutMob_tmqjih.jpg", 1, "Proteinuts e-commerce site on a phone standing on rock"),
+  proteinMobileAlt: img("v1738043361/protienNutMob_um4pf8.jpg", 1, "Proteinuts mobile storefront close-up"),
+  proteinTablet: img("v1738043362/protienNutTab_c4qgfs.jpg", 1, "Proteinuts storefront on a tablet over a tiled grid"),
+  proteinReel: vid("v1738043333/v-2_rip9h6.mp4", 1.778, "Proteinuts product film of peanuts in slow motion"),
+
+  /* ——— Websites ——— */
+  skymarkLaptop: img("v1738043363/skymarkLap_sigdsf.jpg", 1, "Skymark study-abroad website on a laptop"),
+  skymarkMobile: img("v1738043366/skymarkMob_totqdl.jpg", 1, "Skymark website on a phone"),
+  hilineLaptop: img("v1738043357/hilineLap_ricxmm.jpg", 1, "Hiline real-estate website on a laptop at dusk"),
+  hilineMobile: img("v1738043358/hilineMob_ytc9dj.jpg", 1, "Hiline real-estate website on a phone"),
+
+  /* ——— Software / dashboards ——— */
+  accoundingsDash: img("v1738043356/accoundings2_j5m31v.jpg", 1, "Branch accounts CRM dashboard on a MacBook"),
+  accoundingsDashAlt: img("v1738040757/accoundings2_sbi0vt.jpg", 1, "Accounts CRM finance dashboard with revenue charts"),
+  performanceDash: img("v1738041273/perphomance_hgrxxe.png", 1, "Campaign performance dashboard on a laptop in blue light"),
+
+  /* ——— Social media management ——— */
+  socialBigDeals: img("v1738042820/bigDeals_gl37l3.png", 1, "Big Deals Instagram profile on iPhone"),
+  socialBlazeemco: img("v1738042821/blazeemco_phwwpy.png", 1, "Blazeemco Instagram profile on iPhone"),
+  socialDefzen: img("v1738042822/defzen_ybrrtb.png", 1, "Defzen Instagram profile on iPhone"),
+  socialShine: img("v1738042824/shine_jmekdf.png", 1, "Shine Instagram profile on iPhone"),
+  socialWillmount: img("v1738042827/willmount_jfwehq.png", 1, "Willmount Instagram profile on iPhone"),
+  socialKuruva: img("v1738042823/kuruva_eygdl6.png", 1, "Kuruva Instagram profile on iPhone"),
+  socialTailor: img("v1738053388/2-012_nbrmz2.png", 1, "Yellow 'Tailor on Wheels' social campaign grid"),
+  socialDark: img("v1738053384/2-032_kzxmqu.png", 1, "Dark corporate social media post grid"),
+
+  /* ——— Service key visuals ——— */
+  brandingKV: img("v1738041281/Branding_Designing_2_ztzq1r.png", 1, "Branding key visual of a phone with a brand app on green louvres"),
+  videoKV: img("v1738040658/VideoProduction_2_zvlnlj.png", 1, "Video production key visual of phones showing brand films"),
+  woodux: img("v1738043285/vdo5_oxww5h.png", 1.596, "Woodux brand sign hanging in a factory"),
+
+  /* ——— Reels (vertical 9:16 unless noted) ——— */
+  reelSkymarkAustria: vid("v1738043330/v-10_fcsmpn.mp4", 0.5625, "Skymark reel on free education in Austria"),
+  reelSkymarkIreland: vid("v1738043316/v-3_cyx8bx.mp4", 0.5625, "Skymark reel about studying in Ireland"),
+  reelSkymarkScience: vid("v1738043323/v-13_q2lm0k.mp4", 0.5625, "Skymark reel on physics, chemistry and maths"),
+  reelSkymarkEdit: vid("v1738043274/v-7_penv2p.mp4", 0.5625, "Skymark reel with a before/after edit breakdown"),
+  reelFamily: vid("v1738043222/v-12_fo54pe.mp4", 0.5625, "Lifestyle reel of a father and daughter"),
+  reelStreet: vid("v1738043225/v-15_uqe0d4.mp4", 0.5625, "Fashion reel of a streetwear portrait"),
+  reelPortrait: vid("v1738043335/v-16_hxmlqc.mp4", 0.5625, "Brand reel with a portrait in a garden"),
+  reelVillage: vid("v1738043350/v-17_vnjpbl.mp4", 0.5625, "Story reel of a man seated in a village home"),
+  reelHills: vid("v1738043250/v-8_ebm9ju.mp4", 0.5625, "Travel reel of tea hills in the mist"),
+  reelDark: vid("v1738043340/v-4_abpbvo.mp4", 0.5625, "Moody product teaser reel"),
+  reelEvent: vid("v1738043335/v-6_tcib28.mp4", 1.778, "Corporate event film with a team on stage"),
+  reelFestival: vid("v1738043327/v-9_pyh67y.mp4", 1.778, "Festival film of chenda drummers and celebrations"),
+
+  /* ——— E-commerce: live client stores (screenshots 2026-09-28 → public/work/ecommerce) ——— */
+  hscHome: local("/work/ecommerce/site-the-healthy-sugar-company-desktop.webp", 1.6, "The Healthy Sugar Company store home page on desktop"),
+  hscHomeLong: local("/work/ecommerce/site-the-healthy-sugar-company-desktop-long.webp", 0.529, "The Healthy Sugar Company home page from hero to best sellers"),
+  hscHomeMobile: local("/work/ecommerce/site-the-healthy-sugar-company-mobile.webp", 0.462, "The Healthy Sugar Company store on a phone"),
+  hscProduct: local("/work/ecommerce/site-the-healthy-sugar-company-product-desktop.webp", 1.6, "Stevia sweetener product page with Add to cart, Buy Now and UPI payment badges"),
+  hscProductMobile: local("/work/ecommerce/site-the-healthy-sugar-company-product-mobile.webp", 0.462, "Stevia sweetener product page on a phone"),
+  hscCollection: local("/work/ecommerce/site-the-healthy-sugar-company-collection-desktop.webp", 1.6, "Stevia-based sweeteners category page with price and stock filters"),
+  furnixrHome: local("/work/ecommerce/site-furnixr-desktop.webp", 1.6, "Furnixr furniture store home page with a velvet and gold bar stool"),
+  furnixrHomeLong: local("/work/ecommerce/site-furnixr-desktop-long.webp", 0.562, "Furnixr home page from hero to best sellers"),
+  furnixrHomeMobile: local("/work/ecommerce/site-furnixr-mobile.webp", 0.462, "Furnixr store home page on a phone"),
+  furnixrProduct: local("/work/ecommerce/site-furnixr-product-desktop.webp", 1.6, "Arcelia swivel chair product page with a pincode delivery check"),
+  furnixrProductMobile: local("/work/ecommerce/site-furnixr-product-mobile.webp", 0.462, "Arcelia chair product page on a phone"),
+  furnixrCollection: local("/work/ecommerce/site-furnixr-collection-desktop.webp", 1.6, "Footstools and pouffes collection page with filters"),
+
+  /* ——— SEO results (B7): screenshots from the case studies (public/case-studies, 2026-09-28) ——— */
+  clarixSeoGuide: local("/case-studies/clarix/clarix-bca-trivandrum-desktop.webp", 1.6, "Clarix Education guide: best BCA colleges in Trivandrum, Kerala, on clarixeducation.com"),
+  xaleSeoPage: local("/case-studies/xale/xale-best-study-abroad-crm-page.webp", 1.6, "Xale CRM's best study abroad CRM page on xale.in, which opens with a short verdict"),
+} as const satisfies Record<string, MediaItem>;
+
+/**
+ * The showreel as a full, watchable film (BRIEF B5). VideoObject markup is
+ * emitted ONLY when `film` is set: the founder names the public YouTube
+ * upload, its duration and upload date. The Cloudinary reels above are
+ * muted previews and loops, never films (SEO-PRACTICES §3).
+ */
+export const showreel: { title: string; film?: Film } = {
+  title: "Marketlube showreel",
+};
+
+export type MediaKey = keyof typeof media;
+
+const CLOUD = "https://res.cloudinary.com/dihhxzfq3";
+
+/** Stills added with local() live in /public, not on Cloudinary */
+export const isLocal = (item: MediaItem) => item.path.startsWith("/");
+
+/**
+ * Raw image URL for <Image src> — the global loader (src/lib/image-loader.ts)
+ * injects f_auto/q_auto/w_ per requested width.
+ */
+export function cldSrc(item: MediaItem): string {
+  return isLocal(item) ? item.path : `${CLOUD}/image/upload/${item.path}`;
+}
+
+/** Cloudinary delivery URL with auto format/quality and a width cap */
+export function cldUrl(item: MediaItem, width = 1200): string {
+  if (isLocal(item)) return item.path;
+  const type = item.kind === "video" ? "video" : "image";
+  return `${CLOUD}/${type}/upload/f_auto,q_auto,w_${width}/${item.path}`;
+}
+
+/**
+ * Lightweight muted loop for in-page playback: 480–720w, eco quality,
+ * trimmed, audio stripped (originals are 7–96 MB).
+ */
+export function cldVideo(item: MediaItem, width = 540, seconds = 10): string {
+  return `${CLOUD}/video/upload/f_auto:video,q_auto:eco,w_${width},du_${seconds},ac_none/${item.path}`;
+}
+
+/** First-frame poster for a video asset (Cloudinary derives a JPG) */
+export function cldPoster(item: MediaItem, width = 800): string {
+  const path = item.path.replace(/\.mp4$/, ".jpg");
+  return `${CLOUD}/video/upload/so_1,f_auto,q_auto,w_${width}/${path}`;
+}

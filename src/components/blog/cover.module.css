@@ -1,0 +1,61 @@
+/*
+ * Blog covers — flat editorial tiles (see components/art/BlogCover.tsx).
+ * The root is a size container, so the big word scales with the cover
+ * (cqw / cqh) and is identical at every size; labels drop on thumbnails.
+ * Nothing here animates: the card around a cover owns the hover zoom.
+ */
+.root {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  overflow: hidden;
+  background: #0b0d12;
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.word {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: clamp(10px, 4.4cqmin, 34px);
+}
+
+.label {
+  font-size: clamp(10px, 1.55cqw, 14px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  opacity: 0.74;
+}
+
+.big {
+  display: block;
+  margin-top: auto;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  white-space: pre-line;
+  margin-left: -0.045em;
+  padding-bottom: 0.06em;
+}
+
+@container (max-width: 300px) {
+  .label {
+    display: none;
+  }
+}

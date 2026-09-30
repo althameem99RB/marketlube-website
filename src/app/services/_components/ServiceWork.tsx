@@ -1,0 +1,276 @@
+/**
+ * Proof — the case study for this discipline (a flat block in the case
+ * study's own colour with its headline figure, beside its real screenshot),
+ * real client work tagged with the service, other case studies that list
+ * it, and the industries we run it for as plain links. Concepts never show
+ * here. With no case study and no tagged work it falls back to featured
+ * real work under an honest "More work from the team" heading.
+ * Showcase pages (AI videos, the live stores) join the case-study links via
+ * service-meta. `linksOnly` renders just that closing row of links — for a
+ * page whose proof is a dedicated showcase (e-commerce → #stores).
+ * Service ↔ project links go both ways (PRACTICES §3): the closing row also
+ * names, as plain text links, every other real project tagged with the
+ * service ("More branding work"), with no count cap, except the ones already
+ * shown as a card here, filed under a case study on this page, or linked by
+ * the showcase above (`skipHrefs`).
+ * Phones (mobile plan §6): the case study and the projects share one
+ * SwipeRail (the case study first, its colour block beside its capture);
+ * from sm up the rail is the same grid as before — the case study across
+ * the full width, the projects two or three to a row.
+ */
+import Image from "next/image";
+import Link from "next/link";
+import type { Industry, Project, Service } from "@/content/types";
+import type { CaseStudy } from "@/content/case-studies";
+import { SwipeRail } from "@/components/ui/SwipeRail";
+import { ProjectCard } from "@/components/cards/ProjectCard";
+import { cn } from "@/lib/cn";
+import { getIndustry } from "@/content/industries";
+import { projectsByService } from "@/content/projects";
+import { projectHref } from "@/app/work/_components/project-meta";
+import { caseStudiesFor, MORE_PROOF, SEE_ALL, workForService, workHref, type ProofLink } from "./service-meta";
+
+const ARROW =
+  "inline-block transition-transform duration-hover-move ease-hover group-hover/cs:translate-x-1 group-hover/lk:translate-x-1";
+
+function caseLabel(cs: CaseStudy) {
+  const who = cs.kind === "Product" ? "Our own product" : "Client";
+  return `Case study · ${who}${cs.status === "In progress" ? " · In progress" : ""}`;
+}
+
+function CaseFeature({ cs }: { cs: CaseStudy }) {
+  return (
+    <Link
+      href={`/case-studies/${cs.slug}`}
+      className="group/cs grid gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 max-sm:grid-cols-2 max-sm:gap-2 md:grid-cols-12 md:gap-4"
+    >
+      <div
+        className="flex min-h-[15rem] flex-col justify-between gap-8 rounded-[10px] p-6 max-sm:min-h-[12.5rem] max-sm:gap-4 max-sm:rounded-[8px] max-sm:p-4 md:col-span-5 md:p-8 lg:col-span-4"
+        style={{ background: cs.color, color: cs.ink }}
+      >
+        <p className="text-[0.875rem] font-medium opacity-75 max-sm:text-[0.8125rem] max-sm:leading-snug">{caseLabel(cs)}</p>
+        <div>
+          <p className="text-[clamp(3rem,2.2rem+3.4vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.05em] max-sm:text-[2rem]">
+            {cs.word.big}
+          </p>
+          <p className="mt-3 max-w-[24ch] text-[1.0625rem] font-medium leading-snug max-sm:mt-2 max-sm:text-[0.8125rem]">
+            {cs.word.small}
+          </p>
+        </div>
+      </div>
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-surface-1 max-sm:aspect-auto max-sm:rounded-[8px] md:col-span-7 md:aspect-auto md:min-h-[22rem] lg:col-span-8">
+        <Image
+          src={cs.cover.src}
+          alt=""
+          fill
+          sizes="(min-width: 1360px) 880px, (min-width: 768px) 58vw, (min-width: 640px) 100vw, 42vw"
+          className="object-cover transition-transform duration-hover-move ease-hover group-hover/cs:scale-[1.03]"
+          style={{ objectPosition: cs.cover.position ?? "50% 0%" }}
+        />
+      </div>
+      <div className="mt-2 grid gap-2 max-sm:col-span-2 max-sm:mt-1 md:col-span-12 md:grid-cols-12 md:gap-4">
+        <h3 className="text-h3 text-fg transition-colors duration-hover ease-hover group-hover/cs:text-blue-300 md:col-span-5 lg:col-span-4">
+          {cs.name}
+          {" "}
+          <span aria-hidden className={ARROW}>
+            →
+          </span>
+        </h3>
+        <p className="max-w-[60ch] text-[1rem] leading-relaxed text-fg-2 max-sm:text-[0.9375rem] md:col-span-7 lg:col-span-8">
+          {cs.oneLiner}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
+const inline = "group/lk inline-flex min-h-11 items-center text-fg underline decoration-line-3 underline-offset-[5px] transition-colors duration-hover ease-hover hover:text-blue-300 hover:decoration-blue-300";
+
+/** "UI/UX Design" → "UI/UX design", "SEO & AI Search" → "SEO & AI search" (acronyms stay) */
+function lowerName(name: string) {
+  return name
+    .split(" ")
+    .map((w) => (/^[A-Z]{2,}(\/[A-Z]{2,})?$/.test(w) ? w : w.toLowerCase()))
+    .join(" ");
+}
+
+/** Closing row: every other real project for this service, more case studies + showcases, and the industries we serve */
+function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, className = "" }: {
+  work?: Project[];
+  workLabel?: string;
+  proof: CaseStudy[];
+  showcases: ProofLink[];
+  industries: Industry[];
+  className?: string;
+}) {
+  const links: ProofLink[] = [...proof.map((cs) => ({ href: `/case-studies/${cs.slug}`, label: cs.name })), ...showcases];
+  if (!work.length && !links.length && !industries.length) return null;
+  return (
+    <div className={`grid gap-8 border-t border-line pt-8 md:grid-cols-12 md:gap-10 ${className}`}>
+      {work.length > 0 && (
+        <div className="md:col-span-12">
+          <h3 className="text-[0.9375rem] text-fg-3">{workLabel}</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-6">
+            {work.map((p) => (
+              <li key={p.slug}>
+                <Link href={projectHref(p)} className={`${inline} gap-1.5 text-[1.0625rem]`}>
+                  {p.title}
+                  <span aria-hidden className={ARROW}>
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {links.length > 0 && (
+        <div className={industries.length > 0 ? "md:col-span-5" : "md:col-span-12"}>
+          <h3 className="text-[0.9375rem] text-fg-3">{showcases.length ? "More proof" : "More case studies"}</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-6">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={`${inline} gap-1.5 text-[1.0625rem]`}>
+                  {l.label}
+                  <span aria-hidden className={ARROW}>
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {industries.length > 0 && (
+        <div className={links.length > 0 ? "md:col-span-7" : "md:col-span-12"}>
+          <h3 className="text-[0.9375rem] text-fg-3">Industries we do this for</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-6">
+            {industries.map((ind) => (
+              <li key={ind.slug}>
+                <Link href={`/industries/${ind.slug}`} className={`${inline} gap-1.5 text-[1.0625rem]`}>
+                  {ind.name}
+                  <span aria-hidden className={ARROW}>
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ServiceWork({
+  service,
+  linksOnly = false,
+  person,
+  skipHrefs = [],
+}: {
+  service: Service;
+  linksOnly?: boolean;
+  /** One plain text link under the proof heading (SEO: the person page, BRIEF A3) */
+  person?: ProofLink;
+  /** Project pages the page already links elsewhere (the e-commerce showcase's store cards) */
+  skipHrefs?: readonly string[];
+}) {
+  const { lead, more } = caseStudiesFor(service);
+  // projects filed under a case study shown here (lead or "more") are that case study: don't repeat them
+  const work = workForService(service, 3, [...(lead ? [lead.slug] : []), ...more.map((c) => c.slug)]);
+  // Unrelated featured work only when there is nothing specific to show
+  const items = work.tagged || !lead ? work.items : [];
+  const specific = Boolean(lead) || work.tagged;
+  const industries = service.relatedIndustries
+    .map((slug) => getIndustry(slug))
+    .filter((i): i is Industry => Boolean(i));
+  const showcases = MORE_PROOF[service.slug] ?? [];
+  const seeAll = SEE_ALL[service.slug] ?? { href: work.tagged ? workHref(service) : "/work", label: "See all work" };
+
+  // Every other real project for this service, as text links (service ↔ project both ways, PRACTICES §3)
+  const onPageCases = new Set<string>([...(lead ? [lead.slug] : []), ...more.map((c) => c.slug)]);
+  const cards = new Set(linksOnly ? [] : items.map((p) => p.slug));
+  const moreWork = projectsByService(service.slug).filter(
+    (p) =>
+      p.real &&
+      !cards.has(p.slug) &&
+      !(p.caseStudy && onPageCases.has(p.caseStudy)) &&
+      !skipHrefs.includes(projectHref(p)),
+  );
+  const moreWorkLabel = `More ${lowerName(service.name)} work`;
+
+  if (linksOnly) {
+    // The showcase above carries the work; keep its case-study + industry links
+    const proof = lead ? [lead, ...more] : more;
+    if (!moreWork.length && !proof.length && !showcases.length && !industries.length) return null;
+    return (
+      <section aria-label={`More ${service.name.toLowerCase()} proof`} className="container-x">
+        <ProofLinks work={moreWork} workLabel={moreWorkLabel} proof={proof} showcases={showcases} industries={industries} />
+      </section>
+    );
+  }
+  if (!lead && !items.length && !moreWork.length && !industries.length) return null;
+
+  return (
+    <section id="work" aria-labelledby="work-title" className="container-x section-y">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+        <h2 id="work-title" className="max-w-[16ch] text-display-l text-fg">
+          {specific ? "Work that proves it." : "More work from the team."}
+        </h2>
+        <Link href={seeAll.href} className={`${inline} shrink-0 gap-2 text-[1rem] font-medium`}>
+          {seeAll.label}
+          <span aria-hidden className={ARROW}>
+            →
+          </span>
+        </Link>
+      </div>
+      {!specific && items.length > 0 && (
+        <p className="mt-4 max-w-[56ch] text-lead text-fg-2">
+          Recent brands, websites and systems from the same Calicut team that will run your project.
+        </p>
+      )}
+      {person && (
+        <p className="mt-3 md:mt-4">
+          <Link href={person.href} className={`${inline} gap-1.5 text-[1.0625rem] font-medium`}>
+            {person.label}
+            <span aria-hidden className={ARROW}>
+              →
+            </span>
+          </Link>
+        </p>
+      )}
+
+      {(lead || items.length > 0) && (
+        <SwipeRail
+          label={lead ? `${lead.name} and more ${service.name.toLowerCase()} work` : `${service.name} work`}
+          grid={{ from: "sm", cols: 2, lgCols: 3 }}
+          className={lead ? "mt-10 md:mt-14" : "mt-10 sm:mt-12 md:mt-16"}
+          listClassName={cn(
+            "sm:gap-x-5 sm:gap-y-10",
+            // the case study runs across the grid; the gap under it matches the old mt-12 / md:mt-16
+            lead && "sm:[&>li:first-child]:col-span-full sm:[&>li:first-child]:mb-2 md:[&>li:first-child]:mb-6",
+            // three projects: the third spans the sm row (as before)
+            items.length === 3 &&
+              (lead
+                ? "sm:[&>li:nth-child(4)]:col-span-2 lg:[&>li:nth-child(4)]:col-span-1"
+                : "sm:[&>li:nth-child(3)]:col-span-2 lg:[&>li:nth-child(3)]:col-span-1"),
+          )}
+        >
+          {[
+            ...(lead ? [<CaseFeature key={lead.slug} cs={lead} />] : []),
+            ...items.map((p) => <ProjectCard key={p.slug} project={p} priority={false} variant="rail" />),
+          ]}
+        </SwipeRail>
+      )}
+
+      <ProofLinks
+        work={moreWork}
+        workLabel={moreWorkLabel}
+        proof={more}
+        showcases={showcases}
+        industries={industries}
+        className="mt-10 sm:mt-14 md:mt-20"
+      />
+    </section>
+  );
+}

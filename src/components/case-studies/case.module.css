@@ -1,0 +1,135 @@
+/*
+ * Case-study pages — shared motion + hover rules.
+ * Entrances: transform/opacity only, 0.6s, armed by <InView> (never hides
+ * SSR / no-JS / reduced-motion content). Hovers: start instantly, settle in
+ * 150–250 ms (colour 150 ms, transforms 220 ms, ease-out-quint).
+ */
+
+.rise {
+  transition:
+    opacity 0.6s var(--ease-out-quint),
+    transform 0.6s var(--ease-out-quint);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal[data-armed]:not([data-in]) .rise {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+/* Image zoom inside a hoverable link/tile */
+.zoom {
+  transition: transform 220ms var(--ease-out-quint);
+  will-change: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover:hover .zoom {
+    transform: scale(1.03);
+  }
+  .hover:hover .name {
+    text-decoration-color: currentColor;
+  }
+  .hover:hover .nudge {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+.hover:focus-visible .zoom {
+  transform: scale(1.03);
+}
+.name {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 150ms linear;
+}
+.nudge {
+  display: inline-block;
+  transition: transform 200ms var(--ease-out-quint);
+}
+
+/* Internal tools: a flat colour tile with the real screen bleeding off its
+   bottom-right corner. Rows share one screen height so the tops line up. */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.shot {
+  position: relative;
+  display: block;
+  margin-top: auto;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  outline: none;
+}
+.bleed {
+  position: absolute;
+  top: 0;
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  width: 150%;
+  transition: transform 220ms var(--ease-out-quint);
+}
+@media (min-width: 1024px) {
+  .shot {
+    aspect-ratio: auto;
+    height: clamp(15rem, 24vw, 23rem);
+  }
+  .bleed {
+    width: 118%;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .bleed {
+    transform: translate3d(-6px, -6px, 0);
+  }
+}
+.shot:focus-visible .bleed {
+  transform: translate3d(-6px, -6px, 0);
+}
+.shot:focus-visible {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* Tabular figures for stats and positions */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phone-only fold summaries ("Read more", group rows): from md up the fold
+   is open (Disclosure openFrom="md") and its summary goes — but only where
+   ::details-content works, so older browsers keep a usable fold-out. */
+@supports selector(::details-content) {
+  @media (width >= 48rem) {
+    .phoneOnly {
+      display: none !important;
+    }
+  }
+}
+
+/* Hero intro fold (CaseHero): phones show the first sentence and fold the
+   rest behind "Read more"; from md up the global data-open-from rules open
+   it and drop the row, and these make the fold inline, so the intro reads
+   as one unbroken paragraph, exactly as before. */
+@supports selector(::details-content) {
+  @media (width >= 48rem) {
+    .inlineFold {
+      display: inline;
+    }
+    .inlineFold::details-content {
+      display: contents;
+    }
+  }
+}
+
+/* Phone rail of full chapters (CaseChapters): the first card rises in with
+   the vertical scroll; the cards after it start off to the right, where a
+   vertical-scroll entrance may never fire, so on phones they are never held
+   back. md up: every chapter keeps its own entrance. */
+@media (width < 48rem) {
+  .railCard + .railCard.reveal[data-armed]:not([data-in]) .rise {
+    opacity: 1;
+    transform: none;
+  }
+}

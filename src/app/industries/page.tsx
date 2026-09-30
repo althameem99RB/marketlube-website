@@ -1,0 +1,163 @@
+/**
+ * /industries — the industries hub. Poster "Industries." hero, then every
+ * industry playbook as one editorial grid of flat colour blocks and
+ * pictures (real Marketlube work where we have it; no project-count
+ * badges), a solid "don't see yours?" block, the how-it-works
+ * notes and the closing CTA.
+ * Phones (mobile plan §5.5/§6): the hero carries the button pair and a
+ * 3-tile strip of real work; the grid is a 2-column mini grid —
+ * IndustryCard variant="mini" with its tile cropped to 3:2 (caption
+ * underneath), so the 12 industries fit in under 2 screens; sm up is
+ * unchanged apart from the hero buttons.
+ * Schema: CollectionPage + ItemList + BreadcrumbList (seo-architecture §5.3).
+ */
+import { PageHero } from "@/components/sections/PageHero";
+import { Button } from "@/components/ui/Button";
+import { SocialIcon } from "@/components/ui/Icon";
+import { HeroStrip } from "@/app/services/_components/HeroStrip";
+import { CTABand } from "@/components/sections/CTABand";
+import { IndustryCard } from "@/components/cards/IndustryCard";
+import { Reveal } from "@/components/motion/Reveal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { NotListedStrip } from "@/app/industries/_components/NotListedStrip";
+import { HubApproach } from "@/app/industries/_components/HubApproach";
+import { industries } from "@/content/industries";
+import { site } from "@/content/site";
+import type { Industry, IndustrySlug } from "@/content/types";
+import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
+
+const TITLE = "Industries We Market For: Kerala & the Gulf";
+const DESCRIPTION =
+  "Marketing playbooks for real estate, healthcare, education, hospitality, retail and more, built for brands in Kerala, across India and throughout the GCC.";
+
+export const metadata = buildMetadata({
+  title: TITLE,
+  // " | Marketlube" template keeps it ≤ 60; fall back to absolute if edited longer
+  absoluteTitle: TITLE.length > 47,
+  description: DESCRIPTION,
+  path: "/industries",
+});
+
+/**
+ * lg mosaic: 12 columns, four rows, spans chosen so the colour blocks
+ * (healthcare, jewellery, fashion, beauty) never touch each other:
+ *   re 5 · hc 3 · ed 4 / rc 4 · ht 5 · jw 3 / rt 4 · ft 3 · ci 5 / au 5 · fm 4 · bw 3
+ */
+const LAYOUT: { slug: IndustrySlug; span: string }[] = [
+  { slug: "real-estate", span: "lg:col-span-5" },
+  { slug: "healthcare", span: "lg:col-span-3" },
+  { slug: "education", span: "lg:col-span-4" },
+  { slug: "restaurants-cafes", span: "lg:col-span-4" },
+  { slug: "hotels-tourism", span: "lg:col-span-5" },
+  { slug: "jewellery", span: "lg:col-span-3" },
+  { slug: "retail-ecommerce", span: "lg:col-span-4" },
+  { slug: "fashion-textiles", span: "lg:col-span-3" },
+  { slug: "construction-interiors", span: "lg:col-span-5" },
+  { slug: "automotive", span: "lg:col-span-5" },
+  { slug: "fmcg-food-brands", span: "lg:col-span-4" },
+  { slug: "beauty-wellness", span: "lg:col-span-3" },
+];
+
+function arranged(): { industry: Industry; span: string }[] {
+  const placed = LAYOUT.flatMap(({ slug, span }) => {
+    const industry = industries.find((i) => i.slug === slug);
+    return industry ? [{ industry, span }] : [];
+  });
+  const rest = industries
+    .filter((i) => !LAYOUT.some((l) => l.slug === i.slug))
+    .map((industry) => ({ industry, span: "lg:col-span-4" }));
+  return [...placed, ...rest];
+}
+
+export default function IndustriesPage() {
+  const list = arranged();
+
+  return (
+    <>
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: "Industries we market for",
+          description: DESCRIPTION,
+          path: "/industries",
+          items: industries.map((i) => ({ name: i.name, path: `/industries/${i.slug}` })),
+        })}
+      />
+
+      <PageHero
+        crumbs={[{ name: "Industries", path: "/industries" }]}
+        eyebrow="Industry playbooks"
+        title={["Industries."]}
+        size="poster"
+        kicker="Marketing playbooks for the industries that power Kerala & the Gulf"
+        summary="Builders sell to NRIs in Dubai, clinics fill OP slots, colleges fill batches and cafés fill weeknights. Every industry buys differently. Pick yours to see the problems we plan around, the services we use and the work behind it."
+        actions={
+          <>
+            <Button href="/contact" size="lg" arrow>
+              Start a project
+            </Button>
+            <Button href={site.whatsapp} variant="glass" size="lg">
+              <span className="flex items-center gap-2">
+                <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
+              </span>
+            </Button>
+          </>
+        }
+        // the strip (children) is phones/small tablets only; md+ keeps the type-only hero
+        className="pb-2 md:[&>div:last-child]:hidden"
+      >
+        {/* Phones (plan §5.5): real work from three industries — real estate, education, food */}
+        <HeroStrip
+          tiles={[
+            { kind: "media", id: "hilineLaptop" },
+            { kind: "media", id: "skymarkMobile" },
+            { kind: "media", id: "proteinJar" },
+          ]}
+        />
+      </PageHero>
+
+      {/* The grid is its own section; the "Don't see yours?" block follows it (same spacing at every width) */}
+      <section aria-labelledby="all-industries" className="container-x pt-8 sm:pt-12 md:pt-16">
+        <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-line pb-4">
+          <h2 id="all-industries" className="text-[1.0625rem] font-semibold tracking-[-0.01em] text-fg">
+            All industries <span className="tnum ml-1.5 font-normal text-fg-3">{list.length}</span>
+          </h2>
+          <p className="text-[0.8125rem] text-fg-3">Kerala · India · GCC</p>
+        </div>
+
+        {list.length > 0 && (
+          <Reveal y={16}>
+            <ul className="grid grid-cols-2 gap-x-2.5 gap-y-5 sm:gap-2 md:gap-2.5 lg:auto-rows-[clamp(15rem,19vw,19.5rem)] lg:grid-cols-12">
+              {list.map(({ industry, span }) => (
+                // phones: the mini card's square tile (colour block or picture) crops to 3:2
+                <li
+                  key={industry.slug}
+                  className={`sm:aspect-[5/4] lg:aspect-auto max-sm:[&_[class*=aspect-square]]:aspect-[3/2] ${span}`}
+                >
+                  {/* count={0}: no "N projects" badge (a v3 tell); the work sits on each playbook page */}
+                  <IndustryCard
+                    industry={industry}
+                    variant="mini"
+                    count={0}
+                    sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 46vw"
+                  />
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
+      </section>
+
+      <div className="container-x pb-[var(--space-section)]">
+        <NotListedStrip />
+      </div>
+
+      <HubApproach count={list.length} />
+
+      <CTABand
+        eyebrow="Start with your industry"
+        title="Your market. Our playbook."
+        lead="Tell us who you sell to and where. We'll come back within 48 hours with the channels, the budget and the first 90 days."
+      />
+    </>
+  );
+}

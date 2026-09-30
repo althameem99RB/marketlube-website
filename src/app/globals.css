@@ -1,0 +1,892 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ————————————————————————————————————————————————————————————
+   Marketlube — "Blue Hour" design tokens
+   Black glass, blue light. Near-black → navy → electric blue → cyan.
+   Budget: 70% near-black · 20% navy surfaces · 8% text · 2% blue.
+   ———————————————————————————————————————————————————————————— */
+
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+}
+
+@theme {
+  /* Surfaces (blue-tinted blacks; pure #000 never used in large areas) */
+  --color-void: #020309;
+  --color-bg: #04060e;
+  --color-bg-2: #070b18;
+  --color-surface-1: #0b1024;
+  --color-surface-2: #111833;
+  --color-surface-3: #18214a;
+
+  /* Lube Blue ramp. Brand logo blue #280CF2 sits between 600 and 700. */
+  --color-blue-50: #eef2ff;
+  --color-blue-100: #dce4ff;
+  --color-blue-200: #b9c8ff;
+  --color-blue-300: #8fa8ff; /* accent text, links, focus ring (8.9:1) */
+  --color-blue-400: #6285ff; /* icons, chart lines */
+  --color-blue-500: #3a63ff;
+  --color-blue-600: #1f48ff; /* PRIMARY fill — never small text on dark */
+  --color-blue-700: #1433d6;
+  --color-blue-800: #0e24a3;
+  --color-blue-900: #0a1873;
+  --color-blue-950: #030637; /* heritage navy */
+  --color-brand: #280cf2; /* logo blue */
+  --color-cyan-300: #8bddff;
+  --color-cyan-400: #4cc9ff;
+
+  /* Text */
+  --color-fg: #f5f7ff; /* headlines, primary */
+  --color-fg-2: #b4bcd6; /* body, leads */
+  --color-fg-3: #8189a6; /* meta, captions (not on blue-900) */
+  --color-fg-4: #5a6180; /* decorative only */
+  --color-prose: #c9d0e6; /* long-form article body */
+
+  /* Lines */
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.12);
+  --color-line-3: rgb(255 255 255 / 0.18);
+  --color-line-blue: rgb(98 133 255 / 0.32);
+
+  /* Type scale — Poppins is wide + unkerned: tight tracking on display */
+  --text-poster: clamp(4.5rem, 2rem + 11.11vw, 12rem);
+  --text-poster--line-height: 0.9;
+  --text-poster--letter-spacing: -0.055em;
+  --text-poster--font-weight: 600;
+  --text-display-xl: clamp(3.25rem, 1.75rem + 6.667vw, 8rem);
+  --text-display-xl--line-height: 0.96;
+  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-xl--font-weight: 600;
+  /* 36 px at 360–390, 38 at 430, 67 at 1024, 88 at 1440 (mobile plan §3.2):
+     phones get one heading size less, desktop is unchanged */
+  --text-display-l: clamp(2.25rem, 1.04rem + 4.95vw, 5.5rem);
+  --text-display-l--line-height: 1;
+  --text-display-l--letter-spacing: -0.04em;
+  --text-display-l--font-weight: 600;
+  --text-h2: clamp(2rem, 1.5rem + 2.222vw, 3.5rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h2--font-weight: 600;
+  --text-h3: clamp(1.375rem, 1.25rem + 0.741vw, 2rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h3--font-weight: 600;
+  --text-h4: clamp(1.0625rem, 1.03rem + 0.19vw, 1.25rem);
+  --text-h4--line-height: 1.3;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 500;
+  --text-lead: clamp(1.0625rem, 1rem + 0.37vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-lead--letter-spacing: -0.01em;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.16em;
+  --text-eyebrow--font-weight: 500;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 44px;
+  --radius-pill: 999px;
+  /* Image radii (v3, final-fix-list #20): TWO, both ≤ 12 px (v3 layout rule
+     3). rounded-media = every photo, reel, tile and thumbnail in a grid or
+     card; rounded-panel = the big frames — a hero visual, the CTA band, a
+     cover image, a solid colour panel. Full-bleed media stays square (0).
+     Labels on images are chips, not images (4 px). */
+  --radius-media: 8px;
+  --radius-panel: 12px;
+
+  /* Shadows & glows — one strong glow per viewport, max */
+  --shadow-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --shadow-float: 0 4px 40px 8px rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(0 0 0 / 0.8),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.3);
+  --shadow-glow: 0 0 0 1px rgb(98 133 255 / 0.45),
+    0 8px 32px -6px rgb(31 72 255 / 0.65);
+  --shadow-glow-soft: 0 40px 120px -30px rgb(31 72 255 / 0.45);
+  --shadow-deep: 0 24px 64px -24px rgb(0 0 0 / 0.7);
+
+  /* Easing */
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-apple-inout: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-wipe: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Hover = snappy (BUILD-GUIDE v3 rule 7): hover/focus responses start at
+     once (ease-out, no ease-in) and settle in 150–250 ms. Bare `transition`,
+     `transition-colors`, `transition-transform`… now default to 180 ms on
+     this curve (Tailwind's stock default was 150 ms ease-in-out). Name it
+     explicitly with `duration-hover` (colour/opacity/border, 150 ms),
+     `duration-hover-move` (lifts, zooms, arrow nudges, 220 ms) + `ease-hover`.
+     Values live in :root (--hover-dur, --hover-move-dur, --hover-ease). */
+  --default-transition-duration: var(--hover-default-dur);
+  --default-transition-timing-function: var(--hover-ease);
+  --transition-duration-hover: var(--hover-dur);
+  --transition-duration-hover-move: var(--hover-move-dur);
+  --ease-hover: var(--hover-ease);
+
+  /* Marquee */
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee-reverse var(--marquee-duration, 45s)
+    linear infinite;
+}
+
+:root {
+  color-scheme: dark;
+  --space-section: clamp(3.5rem, 2.333rem + 5.185vw, 7rem);
+  --space-section-tight: clamp(2.5rem, 1.75rem + 3.33vw, 4.5rem);
+  --space-head: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  /* Safe-area gutters (viewportFit: cover): the notch / rounded corners in
+     landscape and the installed web app never sit on content. Containers
+     pad with these; full-bleed rails bleed by them (SwipeRail). */
+  --pad-l: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --pad-r: max(var(--gutter), env(safe-area-inset-right, 0px));
+  /* ONE site edge (final-fix-list #12). container-x and container-wide share
+     the same box, so every text column, the header logo, the CTA band and
+     the footer start on the same x at every width:
+       ≤ 1360 px  the gutter (16 → 40 px), exactly as before
+       1440–1680  80 px from the viewport edge (5rem)
+       ≥ 1680     centred, 1520 max (x = 240 at 1920)
+     It grows with the screen between 1360 and 1520 instead of stopping
+     dead at 1360, so 1920 isn't all margin. Media that should run wider
+     than the text (galleries, cover images) opt in with `bleed-wide`,
+     which restores the old 1600 box around the same edge. */
+  --container: clamp(1360px, calc(100vw - 10rem), 1520px);
+  --container-wide: var(--container);
+  --container-bleed: 1600px;
+  --nav-h: 64px;
+  --localnav-h: 52px;
+  /* Where sticky in-flow bars stick: under the header while it shows, at the
+     top once it hides (header[data-hidden] is the one chrome signal — the
+     :has() rule below flips it on its consumers; JS consumers use
+     layout/useHeaderHidden). */
+  --chrome-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  /* SwipeRail item gap */
+  --rail-gap: 0.625rem;
+
+  /* Hover timing (see @theme above; usable in inline styles / CSS too) */
+  --hover-dur: 150ms;
+  --hover-move-dur: 220ms;
+  --hover-default-dur: 180ms;
+  --hover-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Gradients */
+  --grad-text-silver: linear-gradient(180deg, #ffffff 0%, #dce4ff 55%, #8fa8ff 100%);
+  --grad-text-blue: linear-gradient(90deg, #8bddff 0%, #6285ff 45%, #1f48ff 100%);
+  --grad-text-stat: linear-gradient(180deg, #f5f7ff 10%, #8fa8ff 100%);
+  --grad-brand: linear-gradient(180deg, #3a63ff 0%, #1f48ff 55%, #1433d6 100%);
+  --grad-bluehour: radial-gradient(
+    120% 80% at 50% 110%,
+    #1f48ff 0%,
+    #0e24a3 22%,
+    #0a1873 38%,
+    #030637 58%,
+    #04060e 80%
+  );
+  --grad-mesh: radial-gradient(55% 45% at 18% 12%, rgb(31 72 255 / 0.38), transparent 70%),
+    radial-gradient(35% 35% at 85% 18%, rgb(76 201 255 / 0.16), transparent 70%),
+    radial-gradient(45% 40% at 70% 85%, rgb(91 75 255 / 0.14), transparent 70%),
+    radial-gradient(80% 60% at 50% 115%, rgb(10 24 115 / 0.95), transparent 70%),
+    #04060e;
+}
+
+/* The header slid away → sticky bars move up to the top edge.
+   Set on the bars themselves, never on :root: a custom property flipped on
+   :root restyles every element on the page (~2,500 on home, 18–27 ms on an
+   M1 and ~100 ms on a slow phone, right as the client logos scroll in).
+   Consumers: the `top-[var(--chrome-top)]` utility (PillarIndex,
+   ChapterRail), or `data-chrome-top` on anything else that reads it. */
+:root:has(header[data-hidden]:not([data-open]))
+  :is(.top-\[var\(--chrome-top\)\], .top-\(--chrome-top\), [data-chrome-top]) {
+  --chrome-top: env(safe-area-inset-top, 0px);
+}
+
+/* ———————————————————————— Base ———————————————————————— */
+
+html {
+  /* Never "smooth" — Lenis owns smooth scrolling */
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+  /* No grey flash on tap — press feedback is the :active rule below */
+  -webkit-tap-highlight-color: transparent;
+  background: var(--color-void);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgb(31 72 255 / 0.55);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue-300);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgb(31 72 255 / 0.35);
+  border-radius: 6px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+[id] {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+/* Touch: iOS zooms the page when a field under 16 px takes focus. Unlayered
+   on purpose so it beats any text-[…] utility on a field; 1em keeps a field
+   that inherits a larger size from its parent. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"]),
+  select,
+  textarea {
+    font-size: max(1rem, 1em);
+  }
+}
+
+/* Touch press feedback (mobile plan §4.1): anything tappable dims the
+   moment a finger lands and comes back on release. In the base layer with
+   zero specificity, so a component's own active:… / opacity-… utilities
+   always win. Hover effects stay behind (hover:hover) and (pointer:fine). */
+@layer base {
+  @media (pointer: coarse) {
+    :where(a[href], button:not(:disabled), summary, label[for], [role="button"], [role="tab"]):active {
+      opacity: 0.72;
+    }
+  }
+}
+
+/* ———————————————————————— Layout utilities ———————————————————————— */
+
+@utility container-x {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--pad-l) var(--pad-r);
+}
+@utility container-wide {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: var(--pad-l) var(--pad-r);
+}
+/* Opt-in wide media inside container-x / container-wide: runs out to the
+   old 1600 box (x = 40 at 1440, 200 at 1920) while the text beside it keeps
+   the site edge. A no-op below 1360 px (no negative margin, no overflow). */
+@utility bleed-wide {
+  margin-inline: calc(
+    (min(100vw, var(--container-bleed)) - min(100vw, var(--container))) / -2
+  );
+}
+/* Hidden scrollbar for rails (the rail's progress bar is the cue) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility section-y {
+  padding-block: var(--space-section);
+}
+@utility section-y-tight {
+  padding-block: var(--space-section-tight);
+}
+
+/* ———————————————————————— Type utilities ———————————————————————— */
+
+@utility eyebrow {
+  font-size: var(--text-eyebrow);
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-blue-300);
+}
+
+/* Descender-safe gradient text (Poppins g/y/p overflow tight line boxes) */
+@utility text-gradient {
+  background: var(--grad-text-silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-block: 0.06em 0.2em;
+  margin-block: -0.06em -0.2em;
+}
+@utility text-gradient-blue {
+  background: var(--grad-text-blue);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-block: 0.06em 0.2em;
+  margin-block: -0.06em -0.2em;
+}
+@utility text-gradient-stat {
+  background: var(--grad-text-stat);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@utility line-mask {
+  overflow: clip;
+  padding-block: 0.06em 0.2em;
+  margin-block: -0.06em -0.2em;
+}
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ———————————————————————— Surfaces ———————————————————————— */
+
+/* Default raised card: top light + hairline + machined top edge */
+@utility card {
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgb(255 255 255 / 0.035), transparent 70%),
+    var(--color-surface-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-highlight);
+}
+
+/* Gradient hairline border (featured tiles, media frames) */
+@utility g-border {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.22),
+      rgb(255 255 255 / 0.04) 40%,
+      rgb(98 133 255 / 0.35)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+/* Backdrop blur cost grows with the radius and is paid again every frame the
+   content behind it moves (i.e. every scroll frame for the fixed header).
+   12px / 10px read the same over a dark page as the old 20px / 16px; the
+   fill is a touch more opaque to compensate. None at all under lite. */
+@utility glass {
+  background: rgb(4 6 14 / 0.78);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+}
+@utility glass-chip {
+  background: rgb(17 24 51 / 0.62);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: var(--shadow-float);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass,
+  .glass-chip {
+    background: rgb(11 16 36 / 0.94);
+  }
+}
+html[data-perf="lite"] .glass,
+html[data-perf="lite"] .glass-chip {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgb(11 16 36 / 0.94);
+}
+
+@utility bg-mesh {
+  background: var(--grad-mesh);
+}
+@utility bg-bluehour {
+  background: var(--grad-bluehour);
+}
+
+/* Pre-rendered grain, layered into gradient sections (no fixed overlay) */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("/noise.png");
+    background-size: 192px 192px;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+  }
+}
+
+html[data-perf="lite"] .grain::after {
+  display: none;
+}
+
+/* Section seam: bg → bg-2 fade instead of hard edges */
+@utility seam {
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-2) 100%);
+}
+
+/* Soft top edge-fade for marquees & rails */
+@utility fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ———————————————————————— Motion ———————————————————————— */
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+/* Blocks far off screen: freeze CSS loops (components/motion/OffscreenPause.tsx
+   marks only the elements that are animating; data-anim-always opts out).
+   CSS animations only — GSAP, Motion and transitions are untouched. */
+[data-anim-paused],
+[data-anim-paused]::before,
+[data-anim-paused]::after {
+  animation-play-state: paused !important;
+}
+
+.marquee-paused .animate-marquee,
+.marquee-paused .animate-marquee-reverse,
+.marquee-offscreen .animate-marquee,
+.marquee-offscreen .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* LCP-safe hero words: CSS starts at first paint, no hydration wait */
+@keyframes rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+/* Hero text that can be the LCP (the H1 kicker and the answer capsule):
+   transform only, never opacity 0, so it paints with the first frame.
+   A two-line keyword kicker outgrows the hero word on phones and becomes
+   the LCP element; a faded-in LCP is timed at the end of its delay. */
+@keyframes lift {
+  from {
+    transform: translate3d(0, 18px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word {
+    animation: rise 1.05s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+  .hero-fade {
+    animation: fade-up 0.9s var(--ease-out-expo) both;
+    animation-delay: var(--d, 0.35s);
+  }
+  .hero-lift {
+    animation: lift 0.9s var(--ease-out-expo) both;
+    animation-delay: var(--d, 0.35s);
+  }
+  /* GSAP-driven blocks start hidden only when motion is allowed */
+  [data-split] {
+    visibility: hidden;
+  }
+  [data-reveal] {
+    opacity: 0;
+  }
+}
+
+/* ———————————————— Brand: the living full stop ———————————————— */
+/* The gradient lives on a 5× oversized ::before that *translates* inside the
+   round clip — the same drift as the old background-position loop (−80% of
+   the layer = 100% background-position at 500% size) — so it runs on the
+   compositor instead of repainting the header on every frame, forever. */
+.logo-dot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 0.24em;
+  height: 0.24em;
+  margin-left: 0.05em;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #4cc9ff;
+  box-shadow: 0 0 0.18em rgb(31 72 255 / 0.55);
+}
+.logo-dot::before,
+.logo-dot::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.logo-dot::before {
+  top: 0;
+  left: 0;
+  width: 500%;
+  height: 500%;
+  background: linear-gradient(135deg, #4cc9ff, #1f48ff, #0a1873, #05081c, #280cf2, #3a63ff, #4cc9ff);
+}
+.logo-dot::after {
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.012em rgb(255 255 255 / 0.18);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-dot::before {
+    animation: logo-dot 7s ease-in-out infinite;
+  }
+}
+@keyframes logo-dot {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-44%, -44%, 0);
+  }
+  50% {
+    transform: translate3d(-80%, -80%, 0);
+  }
+  75% {
+    transform: translate3d(-36%, -56%, 0);
+  }
+}
+
+/*
+ * The full stop's light (header logo + footer wordmark): a soft blue halo
+ * that slowly breathes, and a sheen on the sphere that brightens with it.
+ * Opacity and transform only, so it runs on the compositor and never
+ * repaints the glass header. A wrapper carries the light because the dot
+ * clips its own layers (.logo-dot is overflow: hidden). The wrapper is
+ * inline-flex, so it is exactly the dot's size and keeps its baseline.
+ * Paint order (all positioned, z-index auto, tree order): halo → dot →
+ * sheen. The wrapper is deliberately NOT a stacking context, so the halo's
+ * `screen` blend sees the letters: where it spills over the "e" the white
+ * stays white, and only the dark ground around the dot lights up.
+ */
+.dot-lume {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  margin-left: 0.05em;
+}
+.dot-lume > * {
+  position: relative;
+  margin-left: 0 !important;
+}
+.dot-lume::before,
+.dot-lume::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+}
+/* halo: fades to nothing at its edge, so it never reads as a ring */
+.dot-lume::before {
+  inset: -70%;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    closest-side,
+    rgb(76 150 255 / 0.5),
+    rgb(40 80 255 / 0.16) 55%,
+    rgb(40 80 255 / 0) 100%
+  );
+  opacity: 0.25;
+  transform: scale(0.8);
+}
+/* sheen: the light catching the top-left of the sphere */
+.dot-lume::after {
+  inset: 0;
+  background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.65), rgb(255 255 255 / 0) 58%);
+  opacity: 0.1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dot-lume::before {
+    animation: dot-halo 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .dot-lume::after {
+    animation: dot-sheen 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+@keyframes dot-halo {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.04);
+  }
+}
+@keyframes dot-sheen {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* SplitText line masks (overflow: clip) sit on Poppins' tight display
+   line-height and would slice descenders (g, y, p). Pad the clip box,
+   cancel the layout shift with matching negative margins. */
+.split-line-mask {
+  padding-block: 0.08em 0.24em;
+  margin-block: -0.08em -0.24em;
+}
+
+/* ———————— Phone fold-outs: Disclosure · Segmented (components/ui) ————————
+   Fold, never delete: closed and inactive content stays in the HTML. */
+
+/* Disclosure body entrance — opacity + a 6 px drop, no height animation */
+@keyframes disclose {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Disclosure openFrom="sm|md|lg": closed on phones, always open from that
+   width up, the summary reading as a plain heading. Browsers without
+   ::details-content keep a working fold-out there instead. */
+@supports selector(::details-content) {
+  @media (width >= 40rem) {
+    details[data-open-from="sm"]::details-content {
+      content-visibility: visible;
+    }
+    details[data-open-from="sm"] > summary {
+      pointer-events: none;
+      cursor: default;
+    }
+    details[data-open-from="sm"] > summary [data-chevron] {
+      display: none;
+    }
+    /* variant="more": the whole "Read more" row goes (nothing to fold) */
+    details[data-open-from="sm"] > summary[data-more] {
+      display: none;
+    }
+  }
+  @media (width >= 48rem) {
+    details[data-open-from="md"]::details-content {
+      content-visibility: visible;
+    }
+    details[data-open-from="md"] > summary {
+      pointer-events: none;
+      cursor: default;
+    }
+    details[data-open-from="md"] > summary [data-chevron] {
+      display: none;
+    }
+    /* variant="more": the whole "Read more" row goes (nothing to fold) */
+    details[data-open-from="md"] > summary[data-more] {
+      display: none;
+    }
+  }
+  @media (width >= 64rem) {
+    details[data-open-from="lg"]::details-content {
+      content-visibility: visible;
+    }
+    details[data-open-from="lg"] > summary {
+      pointer-events: none;
+      cursor: default;
+    }
+    details[data-open-from="lg"] > summary [data-chevron] {
+      display: none;
+    }
+    /* variant="more": the whole "Read more" row goes (nothing to fold) */
+    details[data-open-from="lg"] > summary[data-more] {
+      display: none;
+    }
+  }
+}
+
+/* Segmented: below its breakpoint only the active panel shows. The client
+   swaps inactive panels to hidden="until-found" (find-in-page opens them);
+   until then, and where that's unsupported, data-state hides them. From
+   the breakpoint up every panel shows and the tablist goes (desktop as is). */
+[data-seg-from="none"] > [data-seg-panels] > [data-state="inactive"]:not([hidden]) {
+  display: none;
+}
+@media (width < 40rem) {
+  [data-seg-from="sm"] > [data-seg-panels] > [data-state="inactive"]:not([hidden]) {
+    display: none;
+  }
+}
+@media (width < 48rem) {
+  [data-seg-from="md"] > [data-seg-panels] > [data-state="inactive"]:not([hidden]) {
+    display: none;
+  }
+}
+@media (width < 64rem) {
+  [data-seg-from="lg"] > [data-seg-panels] > [data-state="inactive"]:not([hidden]) {
+    display: none;
+  }
+}
+@media (width >= 40rem) {
+  [data-seg-from="sm"] > [role="tablist"] {
+    display: none;
+  }
+  [data-seg-from="sm"] > [data-seg-panels] > [data-seg-panel] {
+    content-visibility: visible;
+  }
+}
+@media (width >= 48rem) {
+  [data-seg-from="md"] > [role="tablist"] {
+    display: none;
+  }
+  [data-seg-from="md"] > [data-seg-panels] > [data-seg-panel] {
+    content-visibility: visible;
+  }
+}
+@media (width >= 64rem) {
+  [data-seg-from="lg"] > [role="tablist"] {
+    display: none;
+  }
+  [data-seg-from="lg"] > [data-seg-panels] > [data-seg-panel] {
+    content-visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Lenis (mirrors lenis/dist/lenis.css 1.3 + the scroll-behavior guard).
+   Never set scroll-behavior: smooth globally — it fights Lenis. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+/* ———————————————————————— Long-form prose (blog) ———————————————————————— */
+
+.prose-ml {
+  --tw-prose-body: var(--color-prose);
+  --tw-prose-headings: var(--color-fg);
+  --tw-prose-lead: var(--color-fg-2);
+  --tw-prose-links: var(--color-blue-300);
+  --tw-prose-bold: var(--color-fg);
+  --tw-prose-counters: var(--color-fg-3);
+  --tw-prose-bullets: var(--color-blue-400);
+  --tw-prose-hr: var(--color-line-2);
+  --tw-prose-quotes: var(--color-fg);
+  --tw-prose-quote-borders: var(--color-blue-600);
+  --tw-prose-captions: var(--color-fg-3);
+  --tw-prose-code: var(--color-blue-100);
+  --tw-prose-pre-code: var(--color-fg-2);
+  --tw-prose-pre-bg: var(--color-surface-1);
+  --tw-prose-th-borders: var(--color-line-3);
+  --tw-prose-td-borders: var(--color-line);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.prose-ml :where(h2) {
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  font-weight: 600;
+  margin-top: 2.4em;
+}
+.prose-ml :where(h3) {
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.prose-ml :where(a) {
+  text-decoration-color: rgb(143 168 255 / 0.4);
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.prose-ml :where(a):hover {
+  text-decoration-color: var(--color-blue-300);
+}
+.prose-ml :where(blockquote) {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  border-left-width: 2px;
+}
+.prose-ml :where(table) {
+  font-size: 0.9375rem;
+}
+.prose-ml :where(thead th) {
+  color: var(--color-fg);
+}
+.prose-ml :where(code):not(:where(pre *)) {
+  background: var(--color-surface-2);
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.prose-ml :where(code)::before,
+.prose-ml :where(code)::after {
+  content: none;
+}
+

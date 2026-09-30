@@ -1,0 +1,182 @@
+/*
+ * Header bar states — written as data attributes straight from the Lenis
+ * scroll event (no React re-render while scrolling):
+ *   [data-scrolled]  past the first 8px → the feathered plate; a frosted
+ *                    blur on desktop mouse devices only, near-solid on touch
+ *   [data-hidden]    scrolling down past 240px → slides up out of view
+ *   [data-open]      a mega panel or the mobile sheet is open (never hides)
+ * Only transform and opacity transition. The blur is never animated: it is
+ * on or off, and off whenever a menu is open (one glass surface at a time)
+ * and on low-end devices (html[data-perf=lite]).
+ */
+.bar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  /* installed web app (viewport-fit: cover + standalone): clear the status
+     bar / Dynamic Island. 0 in a normal browser tab. Height = --chrome-top. */
+  padding-top: env(safe-area-inset-top, 0px);
+  transition: transform 0.42s var(--ease-apple);
+}
+/* the plate's feather hangs 28px below the bar: tuck that away too */
+.bar[data-hidden]:not([data-open]) {
+  transform: translate3d(0, calc(-100% - 32px), 0);
+}
+
+/*
+ * The "gradient blur": a plate that runs 28px past the bar and feathers out
+ * (mask), instead of a hard edge + hairline. Solid enough under the type,
+ * the frost fades with it.
+ */
+.plate {
+  --plate-h: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+  position: absolute;
+  inset: 0 0 -28px 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(4 6 14 / 0.8) 0, rgb(4 6 14 / 0.66) var(--plate-h), rgb(4 6 14 / 0));
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(var(--plate-h) - 6px), transparent);
+  mask-image: linear-gradient(180deg, #000 0, #000 calc(var(--plate-h) - 6px), transparent);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out-quint);
+}
+.bar[data-scrolled] .plate,
+.bar[data-open] .plate {
+  opacity: 1;
+}
+/* frost only where it is cheap: a mouse + hover device, no menu open */
+@media (hover: hover) and (pointer: fine) {
+  .bar[data-scrolled]:not([data-open]) .plate {
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+  }
+}
+/* phones and touch tablets: no blur re-sampled every scroll frame (plan §7 #2),
+   a near-solid plate instead. Sits before [data-open] so the open colour wins. */
+@media (hover: none), (pointer: coarse), (pointer: none) {
+  .bar[data-scrolled] .plate {
+    background: linear-gradient(180deg, rgb(4 6 14 / 0.96) 0, rgb(4 6 14 / 0.96) var(--plate-h), rgb(4 6 14 / 0));
+  }
+}
+/* a menu is open: the glass panel is the one frosted surface; the bar goes
+   near-solid (no second blur behind it) */
+.bar[data-open] .plate {
+  background: linear-gradient(180deg, rgb(4 6 14 / 0.94) 0, rgb(4 6 14 / 0.94) var(--plate-h), rgb(4 6 14 / 0));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:global(html[data-perf="lite"]) .plate {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: linear-gradient(180deg, rgb(4 6 14 / 0.97) 0, rgb(4 6 14 / 0.97) var(--plate-h), rgb(4 6 14 / 0));
+}
+
+/* ———————— Desktop nav: plain type on 36px pills ———————— */
+.navItem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-fg-2);
+  transition:
+    color 120ms ease-out,
+    background-color 120ms ease-out;
+}
+@media (hover: hover) {
+  .navItem:hover {
+    color: var(--color-fg);
+    background: rgb(255 255 255 / 0.07);
+  }
+}
+.navItem[aria-current="page"],
+.navItem[data-current] {
+  color: var(--color-fg);
+}
+.navItem[aria-expanded="true"] {
+  color: var(--color-fg);
+  background: rgb(255 255 255 / 0.09);
+}
+.navItem:focus-visible {
+  border-radius: 999px;
+}
+/* the current section: a lime bar under the label */
+.mark {
+  position: absolute;
+  inset-inline: 14px;
+  bottom: 4px;
+  height: 2px;
+  background: #c6f432;
+  pointer-events: none;
+}
+.chev {
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+  transition:
+    transform 180ms var(--ease-out-quint),
+    opacity 120ms ease-out;
+}
+.navItem[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+  opacity: 0.9;
+}
+
+/*
+ * Page scrim while a desktop menu is open: a sibling of <header>, dims the
+ * page top-down, no blur (a full-screen blur measured +62% GPU in a sweep).
+ */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: linear-gradient(180deg, rgb(4 6 14 / 0.58) 0%, rgb(4 6 14 / 0.4) 40%, rgb(4 6 14 / 0) 88%);
+  transition:
+    opacity 100ms ease-out,
+    visibility 0s linear 100ms;
+}
+.scrim[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 180ms var(--ease-out-quint),
+    visibility 0s;
+}
+@media (max-width: 1023.98px) {
+  .scrim {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem,
+  .chev,
+  .scrim,
+  .scrim[data-open] {
+    transition: none;
+  }
+}
+
+/*
+ * The logo's full stop, held still in its bright phase. The global
+ * .logo-dot drifts a 5x gradient layer (::before) through near-black navy,
+ * so on this dark bar the dot vanishes for part of every cycle, and it
+ * carries a soft glow. Here: no layer, no glow — a flat bright gradient.
+ */
+.logo :global(.logo-dot) {
+  background: linear-gradient(135deg, #8bddff 0%, #4cc9ff 22%, #1f48ff 58%, #280cf2 90%);
+  box-shadow: none;
+}
+.logo :global(.logo-dot)::before {
+  content: none;
+  animation: none;
+}

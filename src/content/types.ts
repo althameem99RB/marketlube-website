@@ -1,0 +1,364 @@
+/**
+ * Content contracts for the Midnight redesign. Every page reads typed
+ * local data from src/content/* (blog posts are markdown in
+ * src/content/blog/*.md). Shapes are CMS-ready: they map 1:1 onto
+ * collections if/when a CMS is added at /admin.
+ */
+import type { MediaKey } from "@/content/media";
+import type { CaseStudySlug } from "@/content/case-studies";
+
+/* ———————————————————————— Taxonomies ———————————————————————— */
+
+/** MUST match /services/[slug] routes (services.ts is the source) */
+export type ServiceSlug =
+  // Grow
+  | "performance-marketing"
+  | "social-media-marketing"
+  | "seo"
+  // Brand
+  | "branding"
+  | "packaging-design"
+  | "video-production"
+  | "ai-video-production"
+  // Build
+  | "web-development"
+  | "ecommerce-development"
+  | "ui-ux-design"
+  | "crm-development"
+  // A10: renamed from "portal-development" before launch (next.config 308s the old path)
+  | "custom-software-development"
+  | "app-development"
+  | "it-support";
+
+/** MUST match /industries/[slug] routes (industries.ts is the source) */
+export type IndustrySlug =
+  | "real-estate"
+  | "healthcare"
+  | "education"
+  | "restaurants-cafes"
+  | "hotels-tourism"
+  | "retail-ecommerce"
+  | "jewellery"
+  | "construction-interiors"
+  | "automotive"
+  | "fashion-textiles"
+  | "fmcg-food-brands"
+  | "beauty-wellness";
+
+/** Portfolio filter chips — order = display order on /work */
+export type ProjectCategory =
+  | "websites"
+  | "ecommerce"
+  | "crm-software"
+  | "apps"
+  | "ui-ux"
+  | "branding"
+  | "packaging-print"
+  | "social"
+  | "performance"
+  | "video"
+  // SEO results (B7). These projects link to their /case-studies page and get no /work page
+  | "seo";
+
+export type Market =
+  | "kerala"
+  | "india"
+  | "uae"
+  | "ksa"
+  | "qatar"
+  | "oman"
+  | "bahrain"
+  | "kuwait";
+
+/* ———————————————————————— Shared bits ———————————————————————— */
+
+export interface FAQ {
+  question: string;
+  answer: string;
+  /**
+   * Opt-in to FAQPage JSON-LD (SEO-PRACTICES §3). Tag ONLY answers that give
+   * ranges, timelines, regulations or a neutral comparison. Untagged items
+   * ("Do you…", "Why work with…", "Do we own…") stay visible in the page's
+   * <details> but get no markup, because a pitch is not an informational answer.
+   */
+  informational?: true;
+}
+
+/**
+ * A full film a visitor can watch (SEO-PRACTICES §3: VideoObject only for
+ * full films, never for texture loops or muted previews). Set only when the
+ * founder has named the film as public and it has a YouTube upload.
+ */
+export interface Film {
+  youtubeId: string;
+  /** ISO 8601 duration, e.g. "PT1M32S" */
+  duration: string;
+  /** ISO date of the public upload, e.g. "2026-10-02" */
+  uploadDate: string;
+}
+
+export interface Step {
+  title: string;
+  body: string;
+}
+
+export interface Stat {
+  value: string; // "4.2x" | "₹12Cr+" | "38%"
+  label: string;
+}
+
+/* ———————————————————————— Visuals ———————————————————————— */
+
+/**
+ * Code-rendered mockup art (no stock photos). <MockArt> draws each variant
+ * as crisp SVG/HTML using the palette + copy below.
+ */
+export type MockVariant =
+  | "browser" // website in a browser window
+  | "storefront" // e-commerce product grid in a browser
+  | "dashboard" // CRM / SaaS dashboard (sidebar, KPIs, chart, table)
+  | "phone" // single app screen in an iPhone frame
+  | "phones" // three staggered phone screens
+  | "brand" // identity board: monogram, wordmark, palette, type specimen
+  | "packaging" // box + pouch/label silhouettes
+  | "social" // 3x3 Instagram grid
+  | "ads" // ad-performance dashboard (ROAS, CPL, spend chart)
+  | "video"; // cinematic frame + timeline scrubber
+
+export interface MockArt {
+  type: "mock";
+  variant: MockVariant;
+  /** Brand/product name printed inside the mockup */
+  brand: string;
+  /** [background, accent, ink] — hex. Keep bg dark or rich; accent vivid */
+  palette: [string, string, string];
+  /** Hero line printed in the mockup (websites/social/ads) */
+  headline?: string;
+  /** 1–2 letters for brand monograms */
+  mark?: string;
+}
+
+export interface MediaArt {
+  type: "media";
+  key: MediaKey;
+}
+
+export type Art = MockArt | MediaArt;
+
+/* ———————————————————————— Services ———————————————————————— */
+
+export interface Service {
+  slug: ServiceSlug;
+  name: string; // "Performance Marketing"
+  /** Pillar used to group services on /services */
+  pillar: "grow" | "brand" | "build";
+  /** lucide-react icon name, PascalCase, e.g. "TrendingUp" */
+  icon: string;
+  tagline: string; // ≤ 9 words, the big display line on the service hero
+  short: string; // one sentence for cards / menus
+  /** SEO */
+  keyword: string;
+  title: string; // ≤ 60ch WITHOUT "| Marketlube"
+  metaDescription: string; // 140–160ch
+  h1: string;
+  /** Answer capsule under the H1 — 2–3 extraction-friendly sentences */
+  summary: string;
+  intro: string; // 2–3 paragraphs, \n\n separated
+  deliverables: Step[]; // 6
+  process: Step[]; // 4–5
+  outcomes: Stat[]; // 3 — service-level promises/benchmarks, not client claims
+  tools: string[]; // platforms/stack chips
+  faqs: FAQ[]; // 5–6
+  relatedIndustries: IndustrySlug[];
+  art: Art;
+  /**
+   * Proof gate (SEO-KEYWORDS §1.2). `false` = the page renders but is
+   * noindex and stays out of the sitemap, nav, footer and llms.txt until the
+   * gate in `gateNote` is met. Omit for indexable pillars.
+   */
+  indexable?: false;
+  /** What lifts the gate, in plain words (shown to editors, not visitors) */
+  gateNote?: string;
+  /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
+  updated?: string;
+}
+
+/* ———————————————————————— Portfolio ———————————————————————— */
+
+export interface Project {
+  slug: string; // /work/[slug]
+  title: string; // "Kursii" — card title (brand name)
+  client: string;
+  /** One-line result/positioning statement shown under the title */
+  tagline: string;
+  category: ProjectCategory; // primary filter
+  categories: ProjectCategory[]; // all filters it appears under (incl. primary)
+  deliverables: string[]; // "Logo system", "Brand guidelines"...
+  services: ServiceSlug[];
+  industry: IndustrySlug;
+  market: Market;
+  location: string; // "Calicut, Kerala" | "Dubai, UAE"
+  year: number;
+  /** "case-study" = metric-led deep page; "showcase" = visual-first page */
+  template: "case-study" | "showcase";
+  /**
+   * true  = real Marketlube work shown on the previous site (real media).
+   * false = placeholder concept project — swap for a real client later.
+   */
+  real: boolean;
+  cover: Art;
+  gallery: Art[]; // 2–6 extra visuals
+  summary: string; // 2 sentences
+  challenge: string; // paragraph(s), \n\n separated
+  approach: Step[]; // 3–4
+  outcome: string; // paragraph
+  /** Only on placeholder projects (real work never gets invented numbers) */
+  metrics?: Stat[];
+  stack?: string[]; // tech/tools for websites, software, apps — CONFIRMED only (rendered as "Built with")
+  /**
+   * Tools we believe were used but nobody has confirmed (PENDING-FROM-FOUNDER
+   * #23). Never rendered; move them to `stack` once the founder confirms.
+   */
+  stackUnverified?: string[];
+  /**
+   * true once the founder has confirmed `year`, or public evidence dates the
+   * work itself. The live site shows the year and emits CreativeWork
+   * `dateCreated` only when true (PRACTICES §3 "real dates only"); the review
+   * copy keeps showing the estimate. Read it through `projectYear()`
+   * (src/content/projects.ts).
+   */
+  yearVerified?: boolean;
+  /**
+   * true = `industry` is a closest-fit guess nobody has confirmed (e.g. a
+   * finance CRM filed under retail). Such a project never counts as industry
+   * proof (industry pages, their counts and gates, related-work scoring) and
+   * /work doesn't name its industry. Read it through `projectIndustry()`
+   * (src/content/projects.ts). Clear it, or fix `industry`, once confirmed.
+   */
+  industryUnconfirmed?: boolean;
+  featured?: boolean; // home page gallery
+  /** Glow colour for cards (hex) */
+  accent: string;
+  /**
+   * true only once the founder has confirmed the client's city in `location`.
+   * City pages count only verified local projects (PRACTICES §2.4, BRIEF A8/A13).
+   */
+  locationVerified?: boolean;
+  /**
+   * The project's proof lives on this case study. Such a project gets no
+   * /work page (one intent, one URL): cards link to /case-studies/{caseStudy}.
+   */
+  caseStudy?: CaseStudySlug;
+  /** A full, public film for a video project (VideoObject only for these) */
+  film?: Film;
+  /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
+  updated?: string;
+}
+
+/* ———————————————————————— Industries ———————————————————————— */
+
+export interface Industry {
+  slug: IndustrySlug;
+  name: string; // "Real Estate"
+  icon: string; // lucide-react name
+  short: string; // one sentence for cards
+  keyword: string;
+  title: string;
+  metaDescription: string;
+  h1: string;
+  tagline: string; // big display line
+  summary: string; // answer capsule
+  challenges: Step[]; // 3–4 pains specific to the vertical
+  solutions: (Step & { service: ServiceSlug })[]; // 4–6
+  playbook: Step[]; // 4 steps
+  benchmarks: Stat[]; // 3 industry-typical targets we plan against
+  faqs: FAQ[]; // 4–5
+  services: ServiceSlug[];
+  art: Art;
+  /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
+  updated?: string;
+}
+
+/* ———————————————————————— Locations ———————————————————————— */
+
+export interface Location {
+  /** Route segment, e.g. "digital-marketing-agency-calicut" */
+  slug: string;
+  city: string; // "Calicut"
+  region: string; // "Kerala"
+  country: string; // "India"
+  /** Markets this page covers (drives the project grid) */
+  markets: Market[];
+  keyword: string;
+  title: string;
+  metaDescription: string;
+  h1: string;
+  tagline: string;
+  summary: string;
+  intro: string; // \n\n separated
+  /** Local context blocks: seasons, pricing, channels — unique per city */
+  local: Step[]; // 3
+  whyUs: Step[]; // 4
+  areas: string[]; // neighbourhoods / cities served
+  services: ServiceSlug[]; // highlighted
+  industries: IndustrySlug[]; // highlighted
+  faqs: FAQ[];
+  hasOffice: boolean;
+  /**
+   * "local-proof" = a city page that needs ≥3 real projects with a verified
+   * client location there (PRACTICES §2.4). Below the gate it is noindex and
+   * out of every sitemap and llms.txt.
+   */
+  gate?: "local-proof";
+  /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
+  updated?: string;
+}
+
+/* ———————————————————————— Blog ———————————————————————— */
+
+export type BlogCategory =
+  | "performance-marketing"
+  | "social-and-video"
+  | "seo-and-ai-search"
+  | "branding-and-design"
+  | "websites-and-ecommerce"
+  | "crm-and-automation"
+  | "playbooks";
+
+export interface BlogFrontmatter {
+  title: string;
+  description: string; // 140–160ch meta description
+  date: string; // ISO yyyy-mm-dd
+  updated?: string;
+  category: BlogCategory;
+  tags: string[];
+  keyword: string;
+  author: string; // key into authors in site.ts
+  /** Cover art hue pair for the generated cover */
+  cover: { from: string; to: string; motif: CoverMotif };
+  services?: ServiceSlug[];
+  industries?: IndustrySlug[];
+  featured?: boolean;
+}
+
+export type CoverMotif = "rings" | "grid" | "bars" | "orbit" | "wave" | "prism";
+
+export interface BlogPost extends BlogFrontmatter {
+  slug: string;
+  content: string; // markdown body
+  readingMinutes: number;
+  headings: { id: string; text: string; level: 2 | 3 }[];
+}
+
+/* ———————————————————————— People & proof ———————————————————————— */
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  /** true = placeholder (never shown on the live site). A real quote is `false` AND has `consent` */
+  placeholder: boolean;
+  /** Written permission to publish: who gave it and when (ISO date). Required for a real quote */
+  consent?: { name: string; date: string };
+}

@@ -1,0 +1,29 @@
+# final: design audit (read-only)
+
+- 14:43: started. Plan: viewport-slice screenshots of 28 routes at 1440 (1440x900) and 768 (768x1024), light pass at 390; DOM checks per page (widows in big headlines, truncation/clipping, glass/backdrop-filter, gradient text, glows, numbering, type scale, button/image-radius variants, axe colour-contrast, naming/copy greps). Output: scratchpad/da/.
+- 14:48: dev server restarted mid-run (home DOM check lost; slices OK). Early findings (home/contact 1440):
+  - HIGH: home ProofStory prints "Proof screenshots coming." / "Proof coming." (src/content/case-studies.ts ~1781/1793/1809) — reads unfinished on the primary site.
+  - Home mixes two content edges: container-x (x=80) for most sections vs x=40 for AI teaser, ProofStory, ecommerce strip, footer.
+  - Stats tile "Brands partnered" label sits at the tile's bottom edge / counter arc artefacts (recheck after counters settle).
+  - Industries grid still has "N projects" badges (v3 tell #3); white overlay text on light photo (Construction).
+  - AI teaser meta wraps badly in narrow cards ("· For Selvi Furniture ·" leading dots, "Watch the full / film").
+  - "Zajel" (ai-videos.ts:110) vs "ZAJEL" everywhere else; "Jain University" in Xale blurb vs "JAIN (Deemed-to-be University)".
+  - Contact: office block duplicated by footer's office block; "Optional"/"Pick as many" labels 3.0:1 on cream.
+- 15:08: 1440 pass done (28 routes), 768 partial (10), 390 subset queued. More findings:
+  - Two content edges site-wide at >=1400px: container-x (1360 → x=80 @1440, x=320 @1920) vs container-wide (1600 → x=40/200) used by header, CTA band, footer, case/brand studies, work gallery, home AI/proof/ecom strips. globals.css tokens.
+  - Primary Button = blue gradient + hover:shadow-glow (v2 relic) vs lime header CTA vs ink CTA-band pill; glass variant has backdrop-blur. src/components/ui/Button.tsx.
+  - Home stats: "Brands partnered" label clipped at tile bottom at 1440 (StatsPresence em-width sizing makes "23" too big).
+  - /work filter bar clips "Sc…" at 1440 (tabs scroll while right side has room). /work hero has no breadcrumbs (all other inner pages do).
+  - DiYES case: "Films coming / Coming soon" cream block; home ProofStory "Proof coming" x3.
+  - Image radii: 0/4/6/8/10px mixed; H1 poster words mix "Work"/"AI videos" (no stop) with "Industries."/"Blog."/"Services." (stop).
+- 15:20: viewed 1440 slices for services hub + 4 service pages, industries, case-studies hub + 6 case/brand pages, ai-videos, blog, contact, careers, privacy, 404, dubai, home (parts). Confirmed:
+  - /services/ai-video-production shows NO AI video: hero wall + gallery fall back to PILLAR_LOOK.brand (Kursii identity, Tea Today logo, Proteinuts tub/billboard). looks.ts has no entry for ai-video-production, portal-development, it-support. Eyebrow "Brand · Identity people remember" also wrong for AI video (pillar blurb).
+  - Two left edges: services/industries/blog/careers/contact heroes at x=80 (container-x) vs case studies, ai-videos, brand studies, CTA band, footer, header, /services/branding "Brand identities we've built" strip at x=40 (container-wide).
+  - OwnNumbers (Dubai/Kerala): grey arc artefacts above "59+" and "96%"; "₹12Cr+" sits ~35px higher than the other three numbers.
+  - /ai-videos meta rows wrap with dangling " · " separators; "For Zajel" (ai-videos.ts:110) vs ZAJEL.
+  - /case-studies/diyes: cream "Coming soon / Films coming" placeholder + "What's next" section leaves right half empty.
+  - /case-studies hub: ZAJEL alone on last row, right half empty. Industries hub: "N projects" badges on every tile (v3 tell).
+  - Home video band CTA "Video production" = lime 6px-radius button (only non-pill button site-wide).
+  - ReelsBuddy facts: "Reelsbuddy Studios" vs "ReelsBuddy" everywhere else.
+  - Clarix CTA headline widow: "search?" alone on 4th line.
+- 15:30: home 1440 re-checked: StatsPresence "Brands partnered" label clipped by tile bottom (the "23" is sized by em-width and overflows); ₹12Cr+ top-aligned vs others; ProofStory "Proof screenshots coming." / "Proof coming." x3 visible; home industries tiles "N projects" + white text on light Construction photo; AI teaser meta wraps ("Watch the full / film", dangling "·"); placeholder testimonial quote attributed to "Sales Director — Residential developer, Kochi" (founder item).

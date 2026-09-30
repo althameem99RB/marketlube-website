@@ -1,0 +1,186 @@
+/*
+ * Client-logo row. No tiles, no borders, no glows: white marks at half
+ * strength on the page background, spaced by eye. Hover lifts one mark to
+ * full white and dims the rest (opacity only). The moving track is painted
+ * once and then only composited.
+ */
+.root {
+  --item-h: 56px;
+  --pad: 24px; /* half the gap between marks */
+  position: relative;
+}
+@media (min-width: 768px) {
+  .root {
+    --item-h: 64px;
+    --pad: 46px;
+  }
+}
+
+/* ——— Caption line + pause control ——— */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 14px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+@media (min-width: 768px) {
+  .head {
+    margin-bottom: 18px;
+  }
+}
+.caption {
+  color: var(--color-fg-3);
+}
+.caption strong {
+  font-weight: 500;
+  color: var(--color-fg-2);
+}
+
+/* WCAG 2.2.2 — small and quiet, but a full 44px target */
+.ctrl {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-block: -12px;
+  padding-inline: 2px;
+  color: var(--color-fg-3);
+  cursor: pointer;
+  transition: color 0.2s ease-out;
+}
+.ctrl:hover {
+  color: var(--color-fg);
+}
+
+/* ——— The row ——— */
+.viewport {
+  /* clip, not hidden: focus can't scroll it behind the engine's back */
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+/* Carries the engine's skewX lean (its own layer while the row runs); the
+   track inside only translates. Same height as the track, so the shear
+   pivots on the same line as it did on the track. */
+.lean {
+  position: relative;
+}
+
+.track {
+  position: relative; /* offsetParent for item measurements */
+  display: flex;
+  width: max-content;
+}
+
+.copy {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.li {
+  display: flex;
+  flex: none;
+}
+
+.item {
+  display: grid;
+  place-items: center;
+  height: var(--item-h);
+  padding-inline: var(--pad);
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+.item:focus-visible {
+  outline-offset: -6px;
+  border-radius: 8px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  opacity: 0.5;
+  transition: opacity 0.15s var(--ease-out-quint);
+}
+@media (max-width: 767px) {
+  .mark {
+    zoom: 0.84;
+  }
+}
+.item:focus-visible .mark {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .item:hover .mark {
+    opacity: 1;
+  }
+  /* data-hover: set on the first real pointer move (VelocityMarquee), so a
+     row scrolling under a resting cursor doesn't dim */
+  .viewport[data-hover]:has(.item:hover) .item:not(:hover) .mark {
+    opacity: 0.22;
+  }
+}
+
+/* ——— Reduced motion: a static, centred, wrapped list ——— */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: 16px;
+  }
+  .lean,
+  .track {
+    transform: none !important;
+  }
+  .track {
+    width: auto;
+    justify-content: center;
+  }
+  .track > :not(:first-child),
+  .ctrl {
+    display: none;
+  }
+  .copy {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1360px;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+  .root {
+    --item-h: 52px;
+    --pad: 14px;
+  }
+  .mark {
+    zoom: 0.74;
+  }
+}
+
+/* ——— Drawn wordmarks for clients without a supplied logo file ——— */
+.wm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  line-height: 1;
+}
+.wmSub {
+  margin-top: 4px;
+  /* 11 px is the floor for any text (mobile plan §3.2); tracking eased so
+     the lockup keeps roughly its old width */
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  /* optical centring: tracking adds trailing space */
+  margin-right: -0.14em;
+}

@@ -1,0 +1,153 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { NextConfig } from "next";
+// Relative import on purpose (no path aliases while the config loads)
+import { CANONICAL_HOST, computeIsLive } from "./src/lib/env";
+
+// Review / preview deployments must never be indexed. ONE switch for the
+// whole site (src/lib/env.ts): live = VERCEL_ENV "production" and no
+// NOINDEX=1. The public review copy (marketlube-redesign.vercel.app) runs
+// production with NOINDEX=1, so it stays noindex; previews and local builds
+// are never live. NB: a production deploy anywhere other than Vercel must
+// set VERCEL_ENV=production.
+const IS_LIVE = computeIsLive(process.env);
+const NOINDEX = !IS_LIVE;
+const PROD = process.env.NODE_ENV === "production";
+const NOINDEX_HEADER = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+
+// The software pillar's rename (BRIEF A10) redirects the old slug only once
+// the new slug exists in services.ts, so the pillar can never be redirected
+// into a 404 while the rename is in flight.
+const SOFTWARE_RENAMED = (() => {
+  try {
+    return fs.readFileSync(path.resolve("src/content/services.ts"), "utf8").includes('slug: "custom-software-development"');
+  } catch {
+    return false;
+  }
+})();
+
+/*
+ * Browser caching for /public media (Vercel's default is max-age=0,
+ * must-revalidate: every repeat view re-checked every screenshot, logo and
+ * MP4). These paths carry no content hash, so no `immutable`: a week fresh,
+ * then up to a month served stale while it revalidates in the background.
+ * A file replaced under the same name reaches returning visitors within a
+ * week; rename it (e.g. hero-v2.webp) when it must show at once.
+ * Hashed assets (/_next/static: JS, CSS, next/font files) are already
+ * `max-age=31536000, immutable` from Next and can't be overridden.
+ */
+const MEDIA_CACHE = "public, max-age=604800, stale-while-revalidate=2592000";
+const SMALL_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
+const MEDIA_DIRS = "case-studies|work|clients|ai-videos|_img";
+const MEDIA_EXT = "webp|png|jpg|jpeg|avif|gif|svg|mp4|webm|woff2";
+
+/*
+ * React Compiler: deliberately NOT enabled yet. ContactForm calls
+ * react-hook-form's watch(), which the compiler memoises into stale values
+ * (documented incompatibility). Once that form uses useWatch() or opts out
+ * with "use no memo", install babel-plugin-react-compiler and add
+ * `reactCompiler: PROD` (production-only keeps Babel out of the shared dev server).
+ */
+const nextConfig: NextConfig = {
+  // A stray lockfile in the home directory made Turbopack treat ~ as the
+  // workspace root (slow compiles, memory-threshold restarts). Pin it.
+  turbopack: {
+    root: path.resolve("."),
+    // motion/react's entry does `import * as fm from "framer-motion"` and reads
+    // fm.motion at module level, which drags the full-feature <motion>
+    // component (drag + layout projection ≈ 25 KB gz) into every page even
+    // though we only use m + async LazyMotion. framer-motion's own barrel is
+    // side-effect free and tree-shakes; same exports, same version (12.x).
+    resolveAlias: { "motion/react": "framer-motion" },
+  },
+  // Keep the review surface clean (no floating "N" / "Compiling…" badge)
+  devIndicators: false,
+  // Dev on an 8 GB machine: cap Turbopack's in-memory cache (it evicts to the
+  // filesystem cache instead of growing past ~4 GB and pushing the Mac into swap)
+  experimental: { turbopackMemoryLimit: 1536 * 1024 * 1024 },
+  poweredByHeader: false,
+  // Strip console.log/info/debug from production bundles (keep error + warn)
+  compiler: {
+    removeConsole: PROD ? { exclude: ["error", "warn"] } : false,
+  },
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    // Largest srcset candidate 2048w (drops 3840w): full-bleed images on a
+    // 2×/4K desktop no longer pull 4K-wide files nobody can see the difference in
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+  },
+  async headers() {
+    return [
+      // Not live: every response says noindex, on custom domains too
+      ...(NOINDEX ? [{ source: "/:path*", headers: NOINDEX_HEADER }] : []),
+      // Live: only the canonical host may be indexed. If the live deployment
+      // is also reachable on a *.vercel.app alias (the review project
+      // promoted to production), those hosts still say noindex (A6).
+      ...(IS_LIVE
+        ? [{ source: "/:path*", missing: [{ type: "host" as const, value: CANONICAL_HOST }], headers: NOINDEX_HEADER }]
+        : []),
+      // Media folders: files only (the extension), never the /work or
+      // /case-studies pages that share the folder names
+      {
+        source: `/:dir(${MEDIA_DIRS})/:path*\\.(${MEDIA_EXT})`,
+        headers: [{ key: "Cache-Control", value: MEDIA_CACHE }],
+      },
+      // Root files: brand icons, JSON-LD logo, grain texture
+      {
+        source: "/:file(logo|noise|icon-192|icon-512|icon-maskable-512)\\.png",
+        headers: [{ key: "Cache-Control", value: SMALL_CACHE }],
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      // Width variants (scripts/gen-image-variants.mjs + src/lib/image-loader.ts):
+      // a width with no generated file falls back to the original. afterFiles,
+      // so real variants in public/_img are served first.
+      { source: "/_img/:w(\\d+)/:path+", destination: "/:path+" },
+    ];
+  },
+  async redirects() {
+    return [
+      // Canonical host is the apex (SEO-PRACTICES §5.3). Vercel's domain
+      // redirect should catch www first; this 308 is the safety net so a
+      // missed setting can never serve duplicates on www (BRIEF A14).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: `www.${CANONICAL_HOST}` }],
+        destination: `https://${CANONICAL_HOST}/:path*`,
+        permanent: true,
+      },
+      // Page 1 of the blog is the /blog index itself (A14)
+      { source: "/blog/page/1", destination: "/blog", permanent: true },
+      // Software pillar renamed before launch (BRIEF A10). Never indexed, but
+      // the review link was shared, so the old slug still lands somewhere.
+      ...(SOFTWARE_RENAMED
+        ? [
+            {
+              source: "/services/portal-development",
+              destination: "/services/custom-software-development",
+              permanent: true,
+            },
+          ]
+        : []),
+      // The words clients use for the portfolio (docs/SEO-STRATEGY.md)
+      { source: "/portfolio", destination: "/work", permanent: true },
+      { source: "/portfolio/:path*", destination: "/work", permanent: true },
+      { source: "/works", destination: "/work", permanent: true },
+      { source: "/projects", destination: "/work", permanent: true },
+      { source: "/results", destination: "/work", permanent: true },
+      { source: "/blogs", destination: "/blog", permanent: true },
+      // Phase-1 URLs retired in the redesign
+      { source: "/digital-marketing-agency-calicut", destination: "/", permanent: true },
+      {
+        source: "/services/lead-management-software",
+        destination: "/services/crm-development",
+        permanent: true,
+      },
+    ];
+  },
+};
+
+export default nextConfig;

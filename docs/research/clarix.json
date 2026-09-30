@@ -1,0 +1,388 @@
+{
+ "site": "https://www.clarixeducation.com (Clarix Education). The founder named \"clarix.in\", but that domain does not host this site. On 2026-09-28, clarix.in and www.clarix.in both return a 301 redirect on every path to https://clarixai.com/. That is an unrelated Vue app, titled \"Home | Clarix\" with the H1 \"Your Dealership is Ready for Its AI Advantage\", selling AI for car dealerships and insurance renewals. The Wayback Machine shows clarix.in as a parked \"/lander\" page in Nov 2024. The college site that ranks is clarixeducation.com: domain registered 2026-01-12 at GoDaddy, hosted on Vercel's Mumbai edge (bom1). The case study must link to clarixeducation.com, never to clarix.in. The founder should confirm the domain.",
+ "whatItIs": "Clarix Education is a college discovery and admissions-guidance website for Indian students and parents. Its tagline is \"Find Your Perfect College, Course & Career in India\". It covers college profiles, courses, entrance exams, scholarships, jobs and internships, college comparison, student reviews and a large SEO blog of \"Best {course} colleges in {city/state} 2026\" guides. It lists offices in Kochi and Calicut, Kerala, and captures leads through an enquiry form (name, course, phone, preferred college, city), WhatsApp and a newsletter. Its About page calls it \"India's trusted education consultancy and discovery platform\". Built with Next.js App Router on Vercel, with content served from a separate API/CMS at api.clarixeducation.com (AWS ap-south-1).",
+ "audience": "Class 12 students and their parents in Kerala first, then across India, choosing UG and PG courses such as BCA, BBA, B.Com, B.Tech CSE, MBA, MBBS, law, B.Pharm, B.Ed and nursing. It also serves working professionals looking at MBA programmes. The content leans heavily on Kerala cities (Kochi, Calicut, Trivandrum, Thrissur, Kottayam, Kannur), with a second layer of Indian metros (Hyderabad, Bangalore, Mumbai, Delhi, Pune, Chennai, Chandigarh, Indore, Jaipur, Lucknow, Patna, Bhubaneswar, Guwahati, Kolkata). There are also many posts about Jain University Kochi's work-integrated BCA.",
+ "features": [
+  "College directory: 2,239 college profile URLs in the sitemap. Each profile (for example /colleges/69e11d6c83a9785f0a82ff97) has a hero with approvals, Apply Now, Add to Compare, Download Brochure and tabbed sections: Overview, Courses Offered, Admissions, Fees Structure, Placements, Top Recruiters, Campus Life, Gallery, Reviews, FAQ and Similar Colleges (about 1,950 rendered words).",
+  "Course pages (379 URLs), entrance exam tracker (16 URLs, with registration and exam dates), scholarship finder, and a Jobs & Internships 'Career Hub' (11 URLs).",
+  "Programmatic SEO blog: 1,364 posts in batches (mega1-mega5, seo, b2, kerala, real). The main template is 'Best {Course} Colleges in {City/State} 2026 — Top Picks, Fees & Rankings'. There are 62 BCA posts alone and a 42-post Kerala city series covering BCA, BBA, B.Com, B.Tech, MBA, MBBS, nursing, law, B.Pharm, B.Ed and design across Kochi, Calicut, Trivandrum, Thrissur, Kottayam and Kannur.",
+  "Explore by state ('Study Across India & Abroad' photo tiles) and by stream (Management, Education, Medical, Pharmacy, Commerce, Agriculture, Science, Law, Design, Engineering, with college counts).",
+  "Side-by-side college comparison cards with filters (By Reviews, By Placements, By Fees, Featured), a wishlist or saved list, and login with OTP.",
+  "Student reviews carousel ('What Students Say') and a 'Write a Review' flow.",
+  "Homepage FAQ ('Questions Students & Parents Ask Us'). Newer city posts also carry an FAQ block (for example the Hyderabad BCA page).",
+  "Lead capture: a 'Start Your Journey' enquiry form on every page, a floating WhatsApp button (wa.me/918590179090), a newsletter subscribe block and a notifications bell.",
+  "Site search across colleges, courses, exams and scholarships. It is exposed to Google through WebSite SearchAction schema pointing to /colleges?search=.",
+  "Headless architecture: a Next.js front end on Vercel with edge caching (x-vercel-cache HIT, about 0.3–0.6 s TTFB from India). A separate REST API/CMS at api.clarixeducation.com (/api/v1/college, /course, /exam, /scholarship, /blog, /cms/homepage, /cms/footer) serves the content, which implies an admin/CMS back end. admin.clarixeducation.com resolves in DNS but did not respond to my check.",
+  "SEO plumbing, observed in the HTML: a unique title and meta description per page, a self-referencing canonical, robots index/follow, Open Graph and Twitter cards with a dynamic /opengraph-image and og:locale en_IN, robots.txt that blocks /login, /sign-in, /saved and /review and points to the sitemap, and one sitemap.xml with 4,013 URLs.",
+  "Structured data: Organization and WebSite+SearchAction on every page, Article on blog posts (headline, datePublished, dateModified, timeRequired, articleSection, keywords), and EducationalOrganization + PostalAddress + BreadcrumbList on college profiles.",
+  "Internal linking: breadcrumbs (Home / Blog / post), 'Similar Articles' cards on every post, and a mega-footer linking colleges, courses, exams, scholarships and states (about 50–90 internal links per rendered page)."
+ ],
+ "whatMarketlubeDid": [
+  "FOUNDER STATEMENT (request relayed 2026-09-28, not independently verified): Marketlube built the website and ranked it for 'best bca colleges in kerala', 'best bca colleges in hyderabad' and many more keywords through its SEO strategy.",
+  "FOUNDER STATEMENT via docs/FOUNDER-CHECKLIST.md B10: the scope was 'Google + AI rankings, SEO, design, development, CMS, admin panel'. The site does run on a custom CMS/API (api.clarixeducation.com), which fits the CMS and admin panel claim, but nothing on the site names who built it.",
+  "SECONDARY SOURCE: docs/research/live-site-audit.md says Marketlube's LinkedIn posts mention 'Clarix Education (brand identity)'. That document itself marks this as unverified and not shown on marketlube.in.",
+  "NO ON-SITE CREDIT: on 2026-09-28 I searched the server and rendered HTML of the home page, /about, three BCA blog posts and a college profile for 'marketlube'. There is no footer credit or byline; the posts are authored as 'Clarix Education' (Organization).",
+  "OBSERVED TIMELINE (fact, not attribution): clarixeducation.com was registered 2026-01-12. The Article schema dates the first posts to 2026-04-14, and a later batch (Jain work-integrated BCA) to 2026-05-20. Sitemap lastmod values run from 2026-04-14 to 2026-05-20. By 2026-09-28 several of the Kerala city posts appear in the top results of our search tool (see rankings)."
+ ],
+ "rankings": [
+  {
+   "query": "best bca colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned. Top results: sunstone.in, collegedunia, collegedekho, careerindia, kollegeapply, shiksha, campusways, umeacademy, careers360.",
+   "verified": true,
+   "evidence": "Text results only, so no SERP screenshot. The tool is not Google India and has no location or personalisation, so Google.co.in may differ. clarixeducation.com does have target pages (/blog/clarix-seo-best-bca-colleges-kerala, /blog/best-bca-colleges-in-kerala-2026, /blog/clarix-kerala-best-bca-kerala-complete)."
+  },
+  {
+   "query": "best bca colleges in kerala (Google India)",
+   "engine": "Google (founder-reported)",
+   "result": "Founder says Clarix ranks for this. Not confirmed by our tool. Show as 'reported by our team' with proof screenshot pending.",
+   "verified": false,
+   "evidence": "Founder request 2026-09-28. Needs a Google Search Console Performance screenshot (query, average position, date range) or a dated incognito google.co.in SERP screenshot."
+  },
+  {
+   "query": "best bca colleges in hyderabad",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned. Top results: sunstone, woxsen, collegedekho, collegedunia, shiksha, mbaquery, promilo, collegesearch, careers360.",
+   "verified": true,
+   "evidence": "Text results only. The target pages exist: /blog/clarix-mega1-bca-hyderabad (titled 'Best BCA Colleges in Hyderabad 2026 — Top Picks, Fees & Rankings') and /blog/clarix-b2-bca-hyderabad. Screenshots: scratchpad/case-studies/clarix/bca-hyderabad-1440-top.png and -390-top.png."
+  },
+  {
+   "query": "best bca colleges in hyderabad (Google India)",
+   "engine": "Google (founder-reported)",
+   "result": "Founder says Clarix ranks for this. Not confirmed by our tool. Proof screenshot pending.",
+   "verified": false,
+   "evidence": "Founder request 2026-09-28. Needs a GSC or SERP screenshot."
+  },
+  {
+   "query": "best bca colleges in hyderabad 2026",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "top bca colleges in hyderabad",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "top bca colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bca colleges in trivandrum",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 1 of 9 results. clarixeducation.com/blog/clarix-kerala-best-bca-trivandrum, titled 'Best BCA Colleges in Trivandrum, Kerala 2026', ranked above collegedekho, whataftercollege, collegedunia and shiksha.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only, no SERP screenshot. Not Google, US index. Page screenshots: public/case-studies/clarix/clarix-bca-trivandrum-desktop.webp and clarix-bca-trivandrum-article.webp."
+  },
+  {
+   "query": "best bca colleges in calicut",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 3 of 10. /blog/clarix-kerala-best-bca-calicut ('Best BCA Colleges in Calicut (Kozhikode), Kerala 2026'), behind collegedekho and collegedunia, ahead of shiksha.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only. Not Google."
+  },
+  {
+   "query": "best bba colleges in trivandrum",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 3 of 9. /blog/clarix-kerala-best-bba-trivandrum, ahead of shiksha.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only. Not Google."
+  },
+  {
+   "query": "best bba colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 4 of 9. /blog/clarix-seo-best-bba-colleges-kerala ('Best BBA Colleges in Kerala 2026 — Top Picks & Rankings'), ahead of shiksha.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only. Not Google."
+  },
+  {
+   "query": "best bca colleges in kottayam",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 5 of 10. /blog/clarix-kerala-best-bca-kottayam, ahead of shiksha.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only. Not Google."
+  },
+  {
+   "query": "best bca colleges in thrissur",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 5 of 10. /blog/clarix-kerala-best-bca-thrissur.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only. Not Google."
+  },
+  {
+   "query": "best bca colleges in kerala 2026",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 5 of 9. /blog/clarix-kerala-best-bca-kerala-complete ('Best BCA Colleges in Kerala, Kerala 2026 — Rankings & ...'), ahead of kollegeapply and shiksha.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only. This is the nearest verified signal to the founder's 'best bca colleges in kerala' claim."
+  },
+  {
+   "query": "top bca colleges in kochi",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 5 of 10. /blog/clarix-kerala-best-bca-kochi.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only. Not Google."
+  },
+  {
+   "query": "best bpharm colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 5 of 9. /blog/clarix-kerala-best-bpharm-kerala, ahead of shiksha and careers360.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only. Not Google."
+  },
+  {
+   "query": "best bca colleges in kannur",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 6 of 10. /blog/clarix-kerala-best-bca-kannur, ahead of shiksha.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28. Text only. Not Google."
+  },
+  {
+   "query": "clarix education",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Position 3 of 9 (homepage), behind the unrelated US company Clarix Technologies. Brand query.",
+   "verified": true,
+   "evidence": "Seen in tool output on 2026-09-28."
+  },
+  {
+   "query": "clarix.in",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "No clarix.in or clarixeducation result. clarix.in 301-redirects to the unrelated clarixai.com.",
+   "verified": true,
+   "evidence": "curl -I on 2026-09-28. Screenshot of the redirect target: scratchpad/case-studies/clarix/clarix-in-redirect-1440-top.png"
+  },
+  {
+   "query": "best bca colleges in kochi",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned. The same page appears at #5 for 'top bca colleges in kochi'.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bca colleges in bangalore",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only. Target page exists: /blog/clarix-seo-best-bca-colleges-bangalore."
+  },
+  {
+   "query": "best bca colleges in chandigarh",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text only. A 'clarix best bca colleges' search does surface /blog/clarix-mega1-bca-chandigarh, so the page is indexed but does not rank on the plain query."
+  },
+  {
+   "query": "best bca colleges in indore",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text only. Page is indexed (/blog/clarix-mega1-bca-indore)."
+  },
+  {
+   "query": "best bca colleges in mumbai",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text only. Page is indexed (/blog/clarix-mega1-bca-mumbai)."
+  },
+  {
+   "query": "best bca colleges in chennai",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 10 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bca colleges in pune",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bba colleges in calicut",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 10 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bba colleges in kochi",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bba colleges in thrissur",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 10 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bcom colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text only. Page is indexed (/blog/clarix-kerala-best-bcom-kerala-complete shows for a 'clarix' brand search)."
+  },
+  {
+   "query": "best bcom colleges in calicut",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bcom colleges in trivandrum",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 10 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bcom colleges in kochi",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 10 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best mba colleges in calicut",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best mba colleges in kochi",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best mba colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best btech colleges in calicut",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best btech colleges in trivandrum",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best btech colleges in kochi",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best btech cse colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best law colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text only. Page is indexed (/blog/clarix-kerala-best-law-colleges-kerala shows for a 'clarix' brand search)."
+  },
+  {
+   "query": "best bed colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best bsc nursing colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best mbbs colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "best design colleges in kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "work integrated bca kerala",
+   "engine": "WebSearch tool (US-only index, not Google), 2026-09-28",
+   "result": "Not in the 9 results returned.",
+   "verified": true,
+   "evidence": "Text results only."
+  },
+  {
+   "query": "site:clarixeducation.com (indexed page count)",
+   "engine": "WebSearch tool, 2026-09-28",
+   "result": "The tool does not support site: counts. It returned 3 clarixeducation pages plus unrelated Wikipedia noise, so there is no usable indexed-page figure.",
+   "verified": true,
+   "evidence": "The only public size signal is the sitemap: 4,013 URLs (2,239 colleges, 1,364 blog, 379 courses, 16 exams, 11 jobs, plus hubs). Google Search Console is needed for real indexed counts."
+  }
+ ],
+ "screenshots": [
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-home-desktop.webp (1440x900, 67 KB, hero)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-home-mobile.webp (390x844, 35 KB)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-home-explore.webp (1440x1160, 87 KB, state tiles + streams)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-home-colleges.webp (1440x900, 86 KB, compare-colleges cards; Clarix's own '1,200+ colleges / 10,000+ students' stats band deliberately cropped out)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-bca-trivandrum-desktop.webp (1440x900, 38 KB, the #1 verified page)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-bca-trivandrum-article.webp (1440x1000, 73 KB, article H2 + numbered college list)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-bca-kerala-desktop.webp (1440x900, 37 KB)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-bca-kerala-mobile.webp (390x844, 31 KB)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-bca-hyderabad-desktop.webp (1440x900, 37 KB)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-bca-hyderabad-mobile.webp (390x844, 24 KB)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-college-profile.webp (1440x790, 79 KB, college profile hero + tabs only; see notes on data quality)",
+  "/Users/althameem/Marketlube website/public/case-studies/clarix/clarix-logo.png (519x200, purple wordmark, from clarixeducation.com/images/log.png)",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/home-1440-top.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/home-1440-full.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/home-390-top.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/bca-kerala-1440-top.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/bca-kerala-390-top.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/bca-hyderabad-1440-top.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/bca-hyderabad-1440-full.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/bca-hyderabad-390-top.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/bca-trivandrum-1440-full.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/college-1440-full.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/college-390-top.png",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/clarix-in-redirect-1440-top.png (evidence that clarix.in lands on an unrelated auto-dealer AI site)",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/rankings-2026-09-28.json (machine-readable ranking evidence log)",
+  "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/case-studies/clarix/lh-mobile-bca-kerala.json (local Lighthouse run, unreliable on a loaded machine)"
+ ],
+ "brand": "Clarix Education's look is clean edtech: photo-led, purple on white. Logo: a lowercase geometric wordmark \"clarix\" with a round dot on the i, and a small tracked \"EDUCATION\" underneath. It is purple #513392 on light backgrounds and inverted to white on the navy and purple header. Colours from its CSS: primary purple #513392 (49 uses), deep purple #3d2569, navy ink #162447 for headings and the article header bar, slate grey #767e92 for body text, lavender tints #f6f7ff and #e8e0f5 for section backgrounds, a violet accent scale (#8b5cf6, #7c3aed, #6d28d9), and a green WhatsApp button. Type is Poppins for headings and UI, Helvetica Neue for body. Layout: full-bleed photo hero (graduates throwing caps), white rounded cards, pill tabs and chips, purple pill CTAs with a round arrow, big purple gradient article headers, and a purple 'Stay Updated' band with a giant faint 'clarix' watermark. Tone is reassuring and parent-friendly (\"Find Your Perfect College, Course & Career in India\", \"Start Your Journey\"). For our case page under Art direction v3, use one flat solid block of Clarix purple #513392 with white type (or cream #f1ece2 with ink #0b0d12) next to the real screenshots above. Keep it editorial and left-aligned with hairline dividers, and don't use glows, glass or gradient text. Mixing the purple wordmark tile with the Trivandrum and Hyderabad article screenshots in a varied-size grid would match the work-wall style the founder likes. Always write Marketlube as a growth partner, never a studio.",
+ "notes": "1) DOMAIN. The founder's \"clarix.in\" is actually clarixeducation.com; clarix.in 301-redirects to clarixai.com, an unrelated automotive AI product. Case-study data should use siteUrl https://www.clarixeducation.com and the name \"Clarix Education\". Route slug /case-studies/clarix is fine. Ask the founder to confirm and never link clarix.in.\n\n2) HONEST CLAIMS THE PAGE CAN MAKE:\n- Verified on 2026-09-28 with our search tool (US index, not Google), 10 non-brand queries return a Clarix page in the top 10: #1 'best bca colleges in trivandrum'; #3 'best bca colleges in calicut'; #3 'best bba colleges in trivandrum'; #4 'best bba colleges in kerala'; #5 each for 'best bca colleges in kottayam', 'best bca colleges in thrissur', 'best bca colleges in kerala 2026', 'top bca colleges in kochi' and 'best bpharm colleges in kerala'; #6 'best bca colleges in kannur'.\n- In several of these results Clarix sits alongside or ahead of national portals such as Shiksha, CollegeDekho and Collegedunia.\n- Scale facts: a 4,013-URL sitemap, 1,364 guides, 2,239 college profiles and 62 BCA-focused guides.\n- Timeline: domain registered Jan 2026, first posts dated 14 Apr 2026.\nSuggested line: 'In our own check on 28 Sep 2026, Clarix pages ranked in the top 10 for 10 of 40+ course-by-city searches, including #1 for \"best BCA colleges in Trivandrum\". Rankings change daily; results were checked with a US-based search tool, not Google India.'\n\n3) FOUNDER-REPORTED, PROOF PENDING. The two headline terms, 'best bca colleges in kerala' and 'best bca colleges in hyderabad', did NOT appear in our tool's top 9–10. Mark them verified:false, 'reported by our team', with a pending proof screenshot. The best proof would be a Google Search Console Performance export (queries, avg position, clicks and impressions for a date range), or dated incognito google.co.in screenshots from Kerala and Hyderabad. The 'AI rankings' claim for Clarix is also unverified; we cannot query ChatGPT.\n\n4) DO NOT REUSE Clarix's own on-site numbers ('40,000+ colleges' in the hero vs '1,200+ Colleges Listed', '10,000+ Students Helped Monthly', college placement stats). These are the client's marketing claims, they are internally inconsistent, and they are not our results. The same applies to student names and reviews on their site. No traffic, lead or revenue figures exist; don't invent any.\n\n5) HOW THE SEO IS BUILT (usable as 'what we did' only once the founder confirms scope):\n- A course × city topic matrix: BCA, BBA, B.Com, B.Tech CSE, MBA, MBBS, law, B.Pharm, B.Ed, nursing and design, across 6 Kerala cities and about 14 Indian metros, plus comparison posts ('BCA vs BSc CS', 'BCA vs B.Tech'), salary, fees and exam guides.\n- Title pattern 'Best {Course} Colleges in {City} 2026 — Top Picks, Fees & Rankings'.\n- Article, EducationalOrganization, BreadcrumbList and WebSite SearchAction schema; unique meta and canonicals; a dynamic OG image with en_IN locale.\n- Related-article and footer hub linking; breadcrumbs; FAQ blocks.\n- One XML sitemap, clean robots rules, and Vercel edge caching with fast TTFB (about 60 ms in Lighthouse, 0.3–0.6 s by curl from India).\n\n6) INTERNAL RISKS TO FLAG TO THE FOUNDER (not for the public page). These are also good upsell and quality notes.\n- (a) Article H1 and body are client-rendered. Raw HTML for both browser and Googlebot user agents carries only the shell, title/meta (streamed into <body> by Next.js) and Article JSON-LD; the text loads from api.clarixeducation.com/api/v1/blog/<slug> after hydration. Google renders JS, but most AI crawlers (GPTBot, ClaudeBot, PerplexityBot) do not, which undercuts any 'AI rankings' goal. Recommend SSR/ISR of article bodies.\n- (b) The content API is rate-limited to 200 requests per 15 min per IP (RateLimit-Policy: 200;w=900), and each page render makes about 15 API calls. During this research I hit HTTP 429, and a sitemap course page then rendered 'Something went wrong'. The same thing could happen to Googlebot's renderer and cause soft-404s or deindexing.\n- (c) Entity URLs are Mongo ObjectIds (/colleges/69e11d6c…) rather than keyword slugs, and blog slugs carry batch prefixes (clarix-mega1-, clarix-seo-).\n- (d) Content is thin and templated: every college in the Kerala and Trivandrum BCA lists gets the same one-line blurb.\n- (e) Data errors: the IHM Kovalam profile shows 'Affiliated University: IIT Bombay' and MBA courses. That is why the college-profile image is cropped to the hero only.\n- (f) The homepage H1 is missing in the raw HTML (it exists after render), and college pages render a duplicate H1.\n- (g) Sitemap lastmod values are frozen at April–May 2026.\n- (h) Organization schema has an empty sameAs, and its logo points to favicon.ico.\n- (i) Some next/image remote URLs 404 (Wikimedia and Unsplash hosts not allowed).\n- (j) A local Lighthouse mobile run on the BCA Kerala page scored Perf 32, A11y 96, Best Practices 100, SEO 92, with CLS 0.90. The machine load average was 17–24, so treat performance as unreliable except CLS, which comes from client-rendered content shifting. The SEO deduction was meta-description, because of the streamed metadata. The PageSpeed Insights API quota was exhausted, so there is no Google lab or field data.\n\n7) NO MARKETLUBE CREDIT on clarixeducation.com. Attribution rests on the founder's statement. Consider asking the client to add a 'Built & grown by Marketlube' footer link, which would also be a backlink.\n\n8) PATCHES NEEDED OUTSIDE MY OWNERSHIP (for the lead):\n- (i) next.config.ts: remove the /case-studies → /work 308 so the hub renders.\n- (ii) Link /case-studies/clarix from the SEO and web-development service pages, the education industry page and /work (per B10).\n- (iii) Add /case-studies/clarix to the sitemap.\nI did not create src/content/case-studies.ts or any routes in this research pass. All image assets are in public/case-studies/clarix/ (12 files, each ≤ 89 KB, WebP ≤ 1440 px wide, plus the logo PNG).\n\n9) CAVEATS on all rankings: the WebSearch tool is US-only and not Google. It returns 9–10 results with no ads, AI Overview or featured-snippet flags visible, so no snippet or AI Overview presence could be checked. Positions are the order in the tool's list. There is no personalisation, and Google.co.in (especially location-based results in Kerala or Hyderabad) will differ. Rankings change daily. There are no SERP screenshots because the tool is text-only; DuckDuckGo India returned a bot challenge, and I did not scrape Google."
+}

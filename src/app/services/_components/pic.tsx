@@ -1,0 +1,178 @@
+/**
+ * Renders one `Pic` from looks.ts filling a sized, relative parent:
+ * real work (image, or a reel that only plays in view), a still frame of a
+ * reel, a real screenshot, a real AI film (poster, optionally its muted
+ * preview in view), the ZAJEL portal concept screen on a tone mat, an
+ * Unsplash placeholder or the flat colour tile with the service's craft
+ * word. `Caption` prints "Client · what" for real work only; placeholders
+ * never get a client caption.
+ */
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { media, cldSrc, type MediaKey } from "@/content/media";
+import { InViewVideo } from "@/components/ui/InViewVideo";
+import { CustomsConcept } from "@/components/case-studies/CustomsConcept";
+import { posterFor, previewSrc } from "@/components/ai-videos/media";
+import { aiVideos } from "@/content/ai-videos";
+import { TONES, type Look, type Pic } from "./looks";
+import { FilmVideo } from "./FilmVideo";
+import { cn } from "@/lib/cn";
+
+const CLOUD = "https://res.cloudinary.com/dihhxzfq3";
+
+/** First frame of a reel as an image; the global loader adds f_auto/q_auto/w_ */
+function stillSrc(id: MediaKey): string {
+  return `${CLOUD}/video/upload/so_1/${media[id].path.replace(/\.mp4$/, ".jpg")}`;
+}
+
+/* Poppins 600 advance widths (em), for sizing a word to its tile */
+const ADV: Record<string, number> = {
+  a: 0.59, b: 0.63, c: 0.55, d: 0.63, e: 0.58, f: 0.36, g: 0.63, h: 0.62, i: 0.27, j: 0.27, k: 0.56, l: 0.27, m: 0.94,
+  n: 0.62, o: 0.61, p: 0.63, q: 0.63, r: 0.39, s: 0.5, t: 0.38, u: 0.62, v: 0.55, w: 0.81, x: 0.54, y: 0.55, z: 0.5,
+  "/": 0.38, " ": 0.27,
+};
+const wordEm = (w: string) => [...w].reduce((sum, ch) => sum + (ADV[ch] ?? 0.62), 0);
+
+/** Flat colour block with one big lowercase word, bottom-left (hero-wall style) */
+export function WordTile({ word, bg, fg, className }: { word: string; bg: string; fg: string; className?: string }) {
+  const em = Math.max(wordEm(word), 1.2);
+  return (
+    <span
+      aria-hidden
+      className={cn("absolute inset-0 block overflow-hidden", className)}
+      style={{ background: bg, color: fg, containerType: "size" } as CSSProperties}
+    >
+      <span
+        className="absolute left-[6cqw] whitespace-nowrap font-semibold leading-none tracking-[-0.06em]"
+        style={{
+          fontSize: `min(56cqh, ${(86 / em).toFixed(2)}cqw)`,
+          bottom: /[gjpqy]/.test(word) ? "0.16em" : "0.06em",
+        }}
+      >
+        {word}
+      </span>
+    </span>
+  );
+}
+
+export function PicFill({
+  pic,
+  look,
+  sizes,
+  decorative = false,
+  videoWidth = 540,
+  className,
+}: {
+  pic: Pic;
+  look: Look;
+  sizes: string;
+  /** Inside a link whose text already names it: alt="" */
+  decorative?: boolean;
+  videoWidth?: number;
+  className?: string;
+}) {
+  const fill = cn("absolute inset-0 size-full object-cover", className);
+  switch (pic.kind) {
+    case "word": {
+      const t = TONES[look.tone];
+      return <WordTile word={look.word} bg={t.c} fg={t.ink} className={className} />;
+    }
+    case "media": {
+      const item = media[pic.id];
+      if (item.kind === "video") return <InViewVideo id={pic.id} width={videoWidth} className={fill} />;
+      return (
+        <Image
+          src={cldSrc(item)}
+          alt={decorative ? "" : item.alt}
+          fill
+          sizes={sizes}
+          className={fill}
+          style={pic.position ? { objectPosition: pic.position } : undefined}
+        />
+      );
+    }
+    case "still":
+      return (
+        <Image
+          src={stillSrc(pic.id)}
+          alt={decorative ? "" : `${media[pic.id].alt} (still)`}
+          fill
+          sizes={sizes}
+          className={fill}
+          style={pic.position ? { objectPosition: pic.position } : undefined}
+        />
+      );
+    case "film": {
+      const v = aiVideos.find((f) => f.id === pic.id);
+      const poster = v && posterFor(v);
+      const t = TONES[look.tone];
+      if (!v || !poster) return <WordTile word={look.word} bg={t.c} fg={t.ink} className={className} />;
+      const pos = pic.position ? { objectPosition: pic.position } : undefined;
+      const src = pic.play ? previewSrc(v) : undefined;
+      return (
+        <>
+          <Image
+            src={poster.src}
+            alt={decorative ? "" : `${v.title}, an AI film${v.client ? ` for ${v.client}` : ""} (still)`}
+            fill
+            sizes={sizes}
+            unoptimized={poster.raw}
+            className={fill}
+            style={pos}
+          />
+          {src && <FilmVideo src={src} className={fill} style={pos} />}
+        </>
+      );
+    }
+    case "concept": {
+      const t = TONES[look.tone];
+      return (
+        <>
+          {/* sm up: the concept screen on a mat, cropped at the tile's bottom edge like a screen capture */}
+          <div
+            className={cn("absolute inset-0 hidden overflow-hidden sm:block", className)}
+            style={{ background: t.c, color: t.ink }}
+          >
+            <div className="absolute inset-x-[5%] top-[6%] [&_ol]:grid-cols-4">
+              <p className="mb-2 text-[0.75rem] font-semibold">Concept screen · sample data</p>
+              <CustomsConcept />
+            </div>
+          </div>
+          {/* phone strip (~120 px tiles): a real screen stands in */}
+          <div className="sm:hidden">
+            <PicFill pic={pic.phone} look={look} sizes={sizes} decorative={decorative} className={className} />
+          </div>
+        </>
+      );
+    }
+    case "file":
+    case "photo":
+      return (
+        <Image
+          src={pic.src}
+          alt={decorative ? "" : pic.alt}
+          fill
+          sizes={sizes}
+          className={fill}
+          style={pic.position ? { objectPosition: pic.position } : undefined}
+        />
+      );
+  }
+}
+
+/** "Client · what" under real work; nothing under placeholders or colour tiles */
+export function Caption({ pic, className }: { pic: Pic; className?: string }) {
+  if (pic.kind === "word" || pic.kind === "photo") return null;
+  const { client, what } = pic;
+  return (
+    <p className={cn("text-[0.8125rem] leading-snug text-fg-3", className)}>
+      {client ? (
+        <>
+          <span className="text-fg-2">{client}</span> · {what}
+        </>
+      ) : (
+        what.charAt(0).toUpperCase() + what.slice(1)
+      )}
+    </p>
+  );
+}

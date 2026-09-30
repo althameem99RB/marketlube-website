@@ -1,0 +1,14 @@
+/*
+ * /services list rows on phones (< 768): the "includes" run shows the first
+ * three items, then "+N more" (N comes from the row's --more string). The
+ * full list stays in the HTML and is on the service page the row links to.
+ * md and up show every item, as before.
+ */
+@media (max-width: 767.98px) {
+  .row ul li:nth-child(n + 4) {
+    display: none;
+  }
+  .row ul li:nth-child(3):not(:last-child)::after {
+    content: var(--more, "·");
+  }
+}

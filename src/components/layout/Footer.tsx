@@ -1,0 +1,304 @@
+/**
+ * Footer — the site's contact directory, closed by the wordmark.
+ * A: a display-size email, WhatsApp + phone as plain lines with small
+ *    solid colour marks; beside it the Calicut head office, hours and the
+ *    live Calicut / Dubai desk times.
+ * B: the sitemap in plain columns (Grow · Brand · Build · Industries ·
+ *    Markets · Company) — page names as anchors, no keyword stuffing.
+ * C: the growth-partner line, then "marketlube." across the full width —
+ *    flat white type and the brand's gradient full stop. Static: no blend
+ *    modes, no marquees, no glows.
+ * D: legal bar.
+ * [data-site-footer] lets the WhatsApp button step aside over it.
+ *
+ * Phones (< 768, mobile plan §5.9) — same DOM, laid out shorter:
+ *   say hello (email as a 44 px row, WhatsApp + phone side by side) →
+ *   the sitemap as four tap-to-open rows (Services · Industries · Markets ·
+ *   Company; native <details name>, one open at a time — every link stays
+ *   in the HTML) → head office + clocks → promise → a smaller wordmark →
+ *   legal row. From md up the rows render open as the old plain columns
+ *   (Disclosure openFrom="md"; FooterFoldFallback covers browsers without
+ *   ::details-content).
+ */
+import Link from "next/link";
+import { ArrowRight, Phone } from "lucide-react";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { Disclosure } from "@/components/ui/Disclosure";
+import { OfficeClocks } from "@/app/contact/_components/OfficeStatus";
+import { site, pillars, type PillarKey } from "@/content/site";
+import { services } from "@/content/services";
+import { industries } from "@/content/industries";
+import { locations } from "@/content/locations";
+import { serviceIndexable } from "@/lib/gates";
+import { IS_LIVE } from "@/lib/env";
+import { FooterFoldFallback } from "./FooterFoldFallback";
+
+/** The logo's full stop as a flat gradient — same cut as the header's */
+const DOT = "linear-gradient(135deg, #8bddff 0%, #4cc9ff 20%, #1f48ff 55%, #280cf2 85%)";
+
+/** Pillar identity colours (header, home services) — a small square on phones */
+const PILLAR_TONE: Record<PillarKey, string> = { grow: "#c6f432", brand: "#ff6b2c", build: "#4cc9ff" };
+
+type FLink = { href: string; label: string };
+
+const LEGAL_LINK =
+  "flex min-h-11 min-w-11 items-center justify-center px-1.5 transition-colors hover:text-fg md:min-w-0 md:justify-start md:px-0";
+
+/**
+ * True when <Analytics> renders the consent banner: the live site with a
+ * GA4 or Clarity ID set (same checks as src/components/analytics/Analytics.tsx).
+ */
+function consentBannerOn(): boolean {
+  if (!IS_LIVE) return false;
+  const ga4 = /^G-[A-Z0-9]{4,20}$/i.test(process.env.NEXT_PUBLIC_GA4_ID?.trim() ?? "");
+  const clarity = /^[a-z0-9]{6,20}$/i.test(process.env.NEXT_PUBLIC_CLARITY_ID?.trim() ?? "");
+  return ga4 || clarity;
+}
+
+const GROUP = "footer-links";
+/** From md up a group's summary reads exactly like the old column title */
+const TITLE_MD =
+  "md:pointer-events-none md:mb-4 md:min-h-0 md:py-0 md:text-[0.8125rem] md:leading-normal md:tracking-normal md:[&>[data-chevron]]:hidden";
+
+export function Footer() {
+  const year = 2026;
+  const pillarKeys = Object.keys(pillars) as PillarKey[];
+
+  return (
+    <footer data-site-footer className="relative overflow-hidden border-t border-line bg-void">
+      <div className="container-wide pt-10 md:pt-24">
+        {/* Phones: say hello → sitemap → office. md: say hello → office →
+            sitemap. lg: say hello | office, then the sitemap full width. */}
+        <div className="grid lg:grid-cols-12 lg:gap-x-10">
+          {/* A — say hello */}
+          <div className="min-w-0 lg:col-span-7">
+            <p className="text-[0.8125rem] font-medium text-fg-3">Say hello</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-2 inline-flex min-h-11 max-w-full items-center break-all text-[clamp(1.75rem,0.85rem+3.7vw,4.25rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-fg transition-colors duration-150 hover:text-[#c6f432] sm:break-normal md:mt-4 md:inline-block md:min-h-0"
+            >
+              {site.email}
+            </a>
+            <p className="mt-3 max-w-[46ch] text-[0.9375rem] leading-relaxed text-fg-2 md:mt-6">
+              Send a brief, an RFP, a deck or a half-formed idea. A strategist replies within one working day, in
+              India and the GCC.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 md:mt-7">
+              <a
+                href={site.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/ln inline-flex min-h-11 items-center gap-3 text-[0.9375rem] font-medium text-fg"
+              >
+                <span className="grid size-8 place-items-center rounded-[6px] bg-[#3cd282] text-[#0b0d12]">
+                  <SocialIcon name="whatsapp" className="size-4" />
+                </span>
+                <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover/ln:decoration-fg-3">
+                  WhatsApp
+                </span>
+              </a>
+              <a href={site.phoneHref} className="group/ln inline-flex min-h-11 items-center gap-3 text-[0.9375rem] font-medium text-fg">
+                <span className="grid size-8 place-items-center rounded-[6px] bg-[#ffd23f] text-[#0b0d12]">
+                  <Phone aria-hidden className="size-4" strokeWidth={2} />
+                </span>
+                <span className="tnum underline decoration-transparent underline-offset-4 transition-colors group-hover/ln:decoration-fg-3">
+                  {site.phone}
+                </span>
+              </a>
+            </div>
+          </div>
+
+          {/* B — sitemap: tap-to-open rows on phones, plain columns from md */}
+          <nav
+            aria-label="Site"
+            className="mt-7 border-t border-line md:row-start-3 md:mt-14 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-12 md:py-14 lg:col-span-12 lg:row-start-2 lg:grid-cols-6"
+          >
+            <Disclosure
+              name={GROUP}
+              openFrom="md"
+              summary="Services"
+              className="md:col-span-3 md:border-b-0"
+              summaryClassName="md:hidden"
+              contentClassName="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-3 md:gap-x-6 md:gap-y-0 md:pb-0"
+            >
+              {pillarKeys.map((p) => (
+                <div key={p} className={p === "build" ? "col-span-2 md:col-span-1" : undefined}>
+                  <p className="mb-1 flex items-center gap-2 text-[0.75rem] font-medium text-fg-3 md:mb-4 md:block md:text-[0.8125rem] md:text-fg">
+                    <span aria-hidden className="size-2 shrink-0 md:hidden" style={{ backgroundColor: PILLAR_TONE[p] }} />
+                    {pillars[p].label}
+                  </p>
+                  <FooterList
+                    cols={p === "build" ? 2 : 1}
+                    links={services
+                      .filter((sv) => sv.pillar === p && serviceIndexable(sv))
+                      .map((sv) => ({ href: `/services/${sv.slug}`, label: sv.name }))}
+                  />
+                </div>
+              ))}
+            </Disclosure>
+            <FooterGroup
+              title="Industries"
+              links={industries.slice(0, 8).map((i) => ({ href: `/industries/${i.slug}`, label: i.name }))}
+              more={{ href: "/industries", label: "All industries" }}
+            />
+            <FooterGroup
+              title="Markets"
+              links={[
+                { href: "/", label: "Calicut (head office)" },
+                ...locations.map((l) => ({ href: `/${l.slug}`, label: l.city })),
+              ]}
+            />
+            <FooterGroup
+              title="Company"
+              links={[
+                { href: "/work", label: "Work" },
+                { href: "/case-studies", label: "Case studies" },
+                { href: "/ai-videos", label: "AI videos" },
+                { href: "/about", label: "About" },
+                { href: "/blog", label: "Blog" },
+                { href: "/careers", label: "Careers" },
+                { href: "/contact", label: "Contact" },
+              ]}
+            />
+          </nav>
+
+          {/* Head office */}
+          <div className="mt-7 min-w-0 md:row-start-2 md:mt-12 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-0 lg:pl-6 xl:pl-12">
+            <p className="text-[0.8125rem] font-medium text-fg-3">Head office</p>
+            <address className="mt-2 not-italic md:mt-4">
+              {/* NAP exactly as site.address / the JSON-LD / the Business Profile (SEO-PRACTICES §6) */}
+              <span className="block text-[1.0625rem] font-medium leading-snug text-fg">{site.address.street}</span>
+              <span className="mt-1 block text-[0.9375rem] text-fg-2">
+                {`${site.address.locality}, ${site.address.region} ${site.address.postalCode}`}
+              </span>
+            </address>
+            <p className="mt-1.5 text-[0.875rem] text-fg-3 md:mt-3">Mon–Sat · 9:30 am to 6:30 pm IST</p>
+            <a
+              href={site.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/dir mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.875rem] font-medium text-fg transition-colors hover:text-[#c6f432] md:mt-2"
+            >
+              Get directions
+              <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover/dir:translate-x-0.5" />
+            </a>
+            <OfficeClocks className="mt-4 md:mt-6" />
+          </div>
+        </div>
+
+        {/* C — the promise, then the wordmark */}
+        <div className="mt-8 border-t border-line pt-6 md:mt-0 md:pt-10">
+          <p className="max-w-[40ch] text-[clamp(1.125rem,0.95rem+0.8vw,1.625rem)] font-medium leading-snug tracking-[-0.02em] text-fg-2">
+            Your growth partner in Kerala, India and the GCC.{" "}
+            <span className="text-fg">Every rupee you spend with us has to earn its keep.</span>
+          </p>
+        </div>
+        {/* phones: ~56% of the width (the full-bleed poster wordmark is desktop's) */}
+        <div aria-hidden className="@container mt-5 w-[56%] select-none md:mt-10 md:w-auto">
+          <p
+            className="flex items-baseline whitespace-nowrap font-semibold leading-[0.8] tracking-[-0.06em] text-fg"
+            style={{ fontSize: "calc(100cqw / 5.72)" }}
+          >
+            marketlube
+            {/* .dot-lume: the same slow light loop as the header logo (globals.css) */}
+            <span className="dot-lume">
+              <span className="inline-block size-[0.24em] rounded-full" style={{ backgroundImage: DOT }} />
+            </span>
+          </p>
+        </div>
+      </div>
+
+      {/* D — legal bar */}
+      <div className="container-wide mt-7 flex flex-col gap-2 border-t border-line pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 text-[0.8125rem] text-fg-3 md:mt-10 md:flex-row md:items-center md:justify-between md:gap-4 md:py-6">
+        <p className="max-md:order-2">© {year} Marketlube · Made in Calicut, Kerala</p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:gap-x-6">
+          <div className="-ml-3 flex items-center md:ml-0">
+            {(["instagram", "linkedin", "facebook"] as const).map((sn) => (
+              <a
+                key={sn}
+                href={site.social[sn]}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Marketlube on ${sn[0].toUpperCase()}${sn.slice(1)}`}
+                className="grid size-11 place-items-center text-fg-3 transition-colors duration-150 hover:text-fg"
+              >
+                <SocialIcon name={sn} className="size-[18px]" />
+              </a>
+            ))}
+          </div>
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-1 md:gap-x-6">
+            {[
+              { href: "/privacy-policy", label: "Privacy" },
+              { href: "/terms", label: "Terms" },
+              { href: "/sitemap.xml", label: "Sitemap" },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} className={LEGAL_LINK}>
+                {l.label}
+              </Link>
+            ))}
+            {/* Re-opens the consent banner (AnalyticsClient's delegated [data-consent-open] listener).
+                Only where the banner exists: the live site with an analytics ID set. */}
+            {consentBannerOn() && (
+              <button type="button" data-consent-open="" className={`${LEGAL_LINK} cursor-pointer`}>
+                Cookie settings
+              </button>
+            )}
+          </nav>
+        </div>
+      </div>
+      <FooterFoldFallback />
+    </footer>
+  );
+}
+
+/** One sitemap group: a tap-to-open row on phones, a plain column from md */
+function FooterGroup({ title, links, more }: { title: string; links: FLink[]; more?: FLink }) {
+  return (
+    <Disclosure
+      name={GROUP}
+      openFrom="md"
+      summary={title}
+      className="md:border-b-0"
+      summaryClassName={TITLE_MD}
+      contentClassName="md:pb-0"
+    >
+      <FooterList links={links} more={more} cols={2} />
+    </Disclosure>
+  );
+}
+
+/**
+ * Links: 44 px full-width rows on phones (thumb targets), compact 32 px rows
+ * from md for mouse users; touch tablets (md+, coarse pointer) keep 44 px.
+ */
+function FooterList({ links, more, cols = 1 }: { links: FLink[]; more?: FLink; cols?: 1 | 2 }) {
+  const row =
+    "flex min-h-11 w-full items-center py-1 leading-snug md:inline-flex md:min-h-8 md:w-auto md:py-0.5 md:pointer-coarse:min-h-11";
+  return (
+    <ul
+      className={
+        (cols === 2 ? "grid grid-cols-2 gap-x-4" : "grid grid-cols-1") +
+        " text-[0.9375rem] text-fg-3 md:flex md:flex-col md:gap-1"
+      }
+    >
+      {links.map((l) => (
+        <li key={l.href + l.label} className="min-w-0">
+          <Link href={l.href} className={`${row} transition-colors duration-150 hover:text-fg`}>
+            {l.label}
+          </Link>
+        </li>
+      ))}
+      {more && (
+        <li className="min-w-0">
+          <Link
+            href={more.href}
+            className={`${row} group/more gap-1.5 font-medium text-fg-2 transition-colors duration-150 hover:text-fg`}
+          >
+            {more.label}
+            <ArrowRight aria-hidden className="size-3.5 shrink-0 transition-transform duration-200 group-hover/more:translate-x-0.5" />
+          </Link>
+        </li>
+      )}
+    </ul>
+  );
+}

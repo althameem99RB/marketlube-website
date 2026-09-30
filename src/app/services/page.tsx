@@ -1,0 +1,122 @@
+/**
+ * /services — the hub (art direction v3: natural, not AI). Poster
+ * "Services." hero with a plain pillar index, then Grow · Brand · Build —
+ * each opened by a flat colour block with the pillar word, followed by an
+ * editorial index of its services (real work, name, one-liner, what's
+ * included) — the three engagement models as colour blocks and the CTA.
+ * Phones: a 3-tile strip (grow word tile + real brand and build work) sits
+ * under the hero buttons (mobile plan §5.5); md and up are unchanged.
+ * CollectionPage + ItemList(Service) JSON-LD; BreadcrumbList via PageHero.
+ */
+import { PageHero } from "@/components/sections/PageHero";
+import { CTABand } from "@/components/sections/CTABand";
+import { Button } from "@/components/ui/Button";
+import { SocialIcon } from "@/components/ui/Icon";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PillarSection } from "@/app/services/_components/PillarSection";
+import { EngageStrip } from "@/app/services/_components/EngageStrip";
+import { PillarIndex, PillarJump } from "@/app/services/_components/PillarIndex";
+import { PILLAR_BLOCK } from "@/app/services/_components/PillarSection";
+import { HeroStrip } from "@/app/services/_components/HeroStrip";
+import { INK } from "@/app/services/_components/looks";
+import { services } from "@/content/services";
+import { pillars, site, type PillarKey } from "@/content/site";
+import { buildMetadata, collectionPageJsonLd, ORG_ID, SITE_URL } from "@/lib/seo";
+
+const TITLE = "Marketing Services for India & Gulf Brands";
+const DESCRIPTION =
+  "Ads, social, SEO, branding, packaging, video, websites, CRMs and custom software for India & Gulf brands, from one Calicut team since 2022. Start a project.";
+
+export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/services" });
+
+export default function ServicesPage() {
+  const groups = (Object.keys(pillars) as PillarKey[])
+    .map((key) => ({ key, items: services.filter((s) => s.pillar === key) }))
+    .filter((g) => g.items.length);
+
+  const base = collectionPageJsonLd({
+    name: TITLE,
+    description: DESCRIPTION,
+    path: "/services",
+    items: services.map((s) => ({ name: s.name, path: `/services/${s.slug}` })),
+  });
+  // ItemList of typed Services (seo-architecture §5.3)
+  const collection = {
+    ...base,
+    mainEntity: {
+      ...base.mainEntity,
+      itemListElement: services.map((s, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Service",
+          "@id": `${SITE_URL}/services/${s.slug}#service`,
+          name: s.name,
+          description: s.short,
+          url: `${SITE_URL}/services/${s.slug}`,
+          provider: { "@id": ORG_ID },
+        },
+      })),
+    },
+  };
+
+  return (
+    <>
+      <JsonLd data={collection} />
+
+      <PageHero
+        crumbs={[{ name: "Services", path: "/services" }]}
+        eyebrow="Grow · Brand · Build"
+        title={["Services."]}
+        kicker="Marketing, branding & technology services for India & Gulf brands"
+        size="poster"
+        // the phone strip (children) is phones/small tablets only: md+ keeps the pillar index hero
+        className="md:[&>div:last-child]:hidden"
+        summary={
+          <p>
+            Marketlube is a growth partner and digital marketing agency in Calicut, Kerala, with {services.length}{" "}
+            services across three pillars for businesses in Kerala, across India and in the UAE and wider GCC.
+            Strategy, creative and engineering sit in one team, and every rupee you spend has to earn its keep.
+          </p>
+        }
+        actions={
+          <>
+            <Button href="/contact" size="lg" arrow>
+              Start a project
+            </Button>
+            <Button href={site.whatsapp} variant="glass" size="lg">
+              <span className="flex items-center gap-2">
+                <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
+              </span>
+            </Button>
+          </>
+        }
+        aside={<PillarIndex groups={groups} />}
+      >
+        {/* Phones (plan §5.5): grow word tile · brand work · build work, under the buttons */}
+        <HeroStrip
+          tiles={[
+            { kind: "word", word: "grow", bg: PILLAR_BLOCK.grow, fg: INK },
+            { kind: "media", id: "kursiiStorefront" },
+            { kind: "media", id: "hilineLaptop" },
+          ]}
+        />
+      </PageHero>
+
+      {/* The phone jump row sticks while any pillar is on screen */}
+      <div className="relative">
+        <PillarJump groups={groups} />
+        {groups.map((g) => (
+          <PillarSection key={g.key} pillar={g.key} items={g.items} />
+        ))}
+      </div>
+
+      <EngageStrip />
+
+      <CTABand
+        title="Not sure where to start?"
+        lead="Tell us what you sell and where. We'll review your ads, website and funnel, then recommend the two or three services that move revenue first."
+      />
+    </>
+  );
+}

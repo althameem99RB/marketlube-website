@@ -1,0 +1,113 @@
+/*
+ * StatCounter's odometer: NumberFlow's own DOM and CSS (number-flow 0.6.2,
+ * MIT, the version <Counter> uses), rebuilt in the light DOM so the roll
+ * can run on the compositor. Same boxes, paddings and edge mask, so every
+ * frame lands where NumberFlow's would; only the drivers differ (see
+ * StatCounter.tsx). --number-flow-mask-height / -width are inherited from
+ * the counter, exactly as NumberFlow reads them.
+ */
+
+.host {
+  display: inline-block;
+  direction: ltr;
+  white-space: nowrap;
+  isolation: isolate;
+  line-height: 1;
+  --mw: var(--number-flow-mask-width, 0.5em);
+  --s: round(nearest, calc(var(--number-flow-mask-height, 0.25em) / 2), 1px);
+  --t: calc(var(--s) * 2);
+}
+
+/* the pre / post sections sit above the number, as in NumberFlow */
+.host > :not(.number) {
+  z-index: 5;
+}
+
+.number,
+.inner {
+  display: inline-block;
+  transform-origin: left top;
+}
+
+.number {
+  position: relative;
+  margin: 0 calc(-1 * var(--mw));
+}
+
+/* NumberFlow's edge mask (it only resolves once a roll has started) */
+.masked {
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 var(--mw), #000 calc(100% - var(--mw)), transparent),
+    linear-gradient(to bottom, transparent 0, #000 var(--t), #000 calc(100% - var(--t)), transparent 100%),
+    radial-gradient(at bottom right, #000 0, transparent 71%),
+    radial-gradient(at bottom left, #000 0, transparent 71%),
+    radial-gradient(at top left, #000 0, transparent 71%),
+    radial-gradient(at top right, #000 0, transparent 71%);
+  mask-size:
+    100% calc(100% - var(--t) * 2),
+    calc(100% - var(--mw) * 2) 100%,
+    var(--mw) var(--t),
+    var(--mw) var(--t),
+    var(--mw) var(--t),
+    var(--mw) var(--t);
+  mask-position: center, center, top left, top right, bottom right, bottom left;
+  mask-repeat: no-repeat;
+}
+
+.inner {
+  padding: var(--s) var(--mw);
+}
+
+.section {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+}
+
+.section::after {
+  content: "\200b";
+  display: inline-block;
+}
+
+.number .section::after,
+.num,
+.strip > span {
+  padding: var(--s) 0;
+}
+
+.right {
+  transform-origin: center right;
+}
+
+.left {
+  transform-origin: center left;
+}
+
+.digit {
+  display: inline-block;
+  position: relative;
+}
+
+.num {
+  display: inline-block;
+}
+
+/* mid-roll: the column keeps the final digit's width; the strip carries the
+   digits that pass through it, each centred on the column like NumberFlow's */
+.rolling > .num {
+  visibility: hidden;
+}
+
+.strip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.strip > span {
+  display: block;
+}
