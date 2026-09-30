@@ -1,7 +1,7 @@
 /**
  * /case-studies — the index. H1 with the keyword, then two editorial groups:
  * products from the house of Marketlube (Xale CRM, ReelsBuddy) and client
- * work (Clarix Education, DiYES, TasHeel, Willmount, and ZAJEL where it may
+ * work (Clarix Education, DiYES, VONA, Skymark Education, Hiline Developers, Bosq, Luxart Builders, Yesjay, Big Deals Realtors, TasHeel, Willmount, and ZAJEL where it may
  * be linked; an odd count opens with one full-width feature so the 2-up rows
  * close even). On the live site ZAJEL is left out until its written
  * permission is recorded (components/case-studies/linkable). CollectionPage
@@ -71,7 +71,7 @@ export default function CaseStudiesPage() {
           id="clients"
           label="Client work"
           title="What we've built and grown for clients."
-          lead={`Research, design, development, search, ads and social as one team: for a college guide and a Cambridge school in Kerala${ZAJEL_LINKABLE ? ", two Instagram accounts grown on story-led reels, and a courier in the UAE." : " and two Instagram accounts grown on story-led reels."}`}
+          lead={`Research, design, development, search, ads, social and film as one team: for a college guide, a Cambridge school, a new design school and a study abroad consultancy in Kerala, two home builders in Calicut, a firm of chartered accountants, location films and ads for a Calicut realtor, 3D product films for an office chair brand, marketing and Instagram growth for an online Quran academy${ZAJEL_LINKABLE ? ", story-led Instagram for a Kerala stays brand, and a courier in the UAE." : ", and story-led Instagram for a Kerala stays brand."}`}
           color="#c6f432"
           items={clients}
         />

@@ -3,11 +3,14 @@
  * Two products built by the team behind Marketlube (Xale CRM, ReelsBuddy)
  * as big pairs: the real screen beside a flat colour tile carrying the
  * big-type proof (a checked ranking or a dashboard count, with its source).
- * Then client proof in two compact rows: Clarix (built + ranked) and ZAJEL
- * (UAE, in progress). On the live site ZAJEL is left out until its written
- * permission is recorded (components/case-studies/linkable), and the next
- * live client story (TasHeel's checked follower count) takes its row so the
- * md+ grid stays even. Every entry links to its /case-studies page.
+ * Then client proof in two compact rows: Clarix (built + ranked), and a
+ * second live client story that rotates daily, newest first (ZAJEL only
+ * where linkable: components/case-studies/linkable). Every entry links to
+ * its /case-studies page. Websites we built move (docs/progress/
+ * work-slider-spec.md 4.5): Xale's home page scrolls in its house tile, the
+ * rotating client's site does too when it has a capture, and the stores'
+ * browser windows scroll by themselves; one of them at a time (one
+ * SiteScrollGroup), with one Pause under the list.
  * Last, the live stores we built (content/showcase/ecommerce realStores,
  * max 3), each linking to /services/ecommerce-development#stores. They were
  * a separate home strip (EcommerceStrip); merged in here so the home keeps
@@ -32,9 +35,13 @@ import { ArrowRight } from "lucide-react";
 import { InView } from "@/components/case-studies/InView";
 import { StoreStage } from "@/components/showcase/Frames";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
-import { getCaseStudy, homeProof, type CaseStudySlug, type HomeProofItem } from "@/content/case-studies";
+import { SiteScroll } from "@/components/work-slider/SiteScroll";
+import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
+import { MotionControl, MotionGroup } from "@/components/work-slider/MotionGroup";
+import { caseStudies, getCaseStudy, homeProof, type CaseStudySlug, type HomeProofItem } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { realStores, type RealStore } from "@/content/showcase/ecommerce";
+import { captureFor, orderSlides, siteProps, type ClientSite } from "@/lib/work-slides";
 import { cn } from "@/lib/cn";
 import s from "./ProofStory.module.css";
 import sc from "@/components/showcase/showcase.module.css";
@@ -55,8 +62,35 @@ const STORE_SIZES: [string, string, string] = [
 const ITEM = "flex w-[calc(100%-3.5rem)] shrink-0 snap-start sm:w-[calc(55%-1rem)] md:w-auto";
 const objectPosition = (p: HomeProofItem) => p.image.position ?? (p.image.kind === "photo" ? "center" : "left top");
 
-/** Live client stories that can fill an odd client row, in order (public, checked figures only) */
-const CLIENT_FILL: CaseStudySlug[] = ["tasheel-moral-academy", "willmount", "diyes"];
+/**
+ * Client row 2 (docs/progress/work-slider-spec.md 4.5): a different live
+ * client story each day, newest first with a fresh head (a seed from the
+ * date in India, src/lib/work-slides.ts), so every new client case study
+ * gets its turn with no change here. Row 1 stays Clarix (the checked #1).
+ * ZAJEL only where linkable.
+ */
+function rotatingClient(shown: HomeProofItem[]): HomeProofItem | undefined {
+  const pool = new Map<string, HomeProofItem>();
+  for (const p of shown) if (p.group === "client" && p.slug !== "clarix") pool.set(p.slug, p);
+  for (const cs of caseStudies) {
+    if (cs.slug === "clarix" || pool.has(cs.slug) || !isCaseStudyLinkable(cs.slug)) continue;
+    const row = fromCaseStudy(cs.slug);
+    if (row) pool.set(cs.slug, row);
+  }
+  const list = [...pool.values()].map((p, i) => ({
+    id: p.slug,
+    client: p.name,
+    craft: "website" as const,
+    added: getCaseStudy(p.slug)?.published ?? "2026-01-01",
+    source: "case" as const,
+    order: -i,
+    p,
+  }));
+  return orderSlides(list, { salt: "proof:client", head: 1, max: 1, perClient: 1 })[0]?.p;
+}
+
+/** A living capture for a case study or a store project, desktop, in the section's group */
+const live = (c: ReturnType<typeof captureFor>, alt = false): ClientSite | undefined => (c ? siteProps(c, "desktop", { alt }) : undefined);
 
 /** A home row built from the case study's own card fields: its word tile, one-liner and cover */
 function fromCaseStudy(slug: CaseStudySlug): HomeProofItem | undefined {
@@ -79,19 +113,21 @@ function fromCaseStudy(slug: CaseStudySlug): HomeProofItem | undefined {
 export function ProofStory() {
   const shown = homeProof.filter((p) => isCaseStudyLinkable(p.slug));
   const house = shown.filter((p) => p.group === "house");
-  const clients = shown.filter((p) => p.group === "client");
-  // the client rows sit two to a line from md: an odd count would leave a hole
-  if (clients.length % 2 === 1) {
-    const fill = CLIENT_FILL.filter((slug) => !shown.some((p) => p.slug === slug))
-      .map(fromCaseStudy)
-      .find((p): p is HomeProofItem => Boolean(p));
-    if (fill) clients.push(fill);
-  }
+  // two client rows from md: Clarix, then today's rotating client story
+  const first = shown.find((p) => p.group === "client" && p.slug === "clarix") ?? shown.find((p) => p.group === "client");
+  const second = rotatingClient(shown.filter((p) => p !== first));
+  const clients = [first, second].filter((p): p is HomeProofItem => Boolean(p));
   const stores = realStores.slice(0, 3);
   const count = house.length + clients.length + stores.length;
+  // living captures: Xale's home page, the rotating client's site, the stores (one scrolls at a time)
+  const houseLive = new Map(house.map((p) => [p.slug, p.slug === "xale" ? live(captureFor({ caseStudy: p.slug }), true) : undefined]));
+  const clientLive = new Map(clients.map((p, n) => [p.slug, n === 1 ? live(captureFor({ caseStudy: p.slug })) : undefined]));
+  const storeLive = new Map(stores.map((st) => [st.slug, live(captureFor({ project: st.href?.replace(/^\/work\//, "") }))]));
 
   return (
     <section aria-labelledby="proof-story-title" className="container-wide section-y">
+      {/* one group for the section: its Pause sits in the header's link row (no row of its own) */}
+      <MotionGroup>
       <InView className={cn(s.reveal, "grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12")}>
         <h2
           id="proof-story-title"
@@ -104,17 +140,21 @@ export function ProofStory() {
             Our team builds and grows products of its own, then does the same for clients. The proof is right
             here: real screens, and searches you can check.
           </p>
-          <Link
-            href="/case-studies"
-            className={cn(s.hover, "mt-3 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-fg")}
-          >
-            <span className={s.name}>All case studies</span>
-            <ArrowRight aria-hidden className={cn(s.nudge, "size-4")} />
-          </Link>
+          <div className="mt-3 flex items-center justify-between gap-4">
+            <Link
+              href="/case-studies"
+              className={cn(s.hover, "inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-fg")}
+            >
+              <span className={s.name}>All case studies</span>
+              <ArrowRight aria-hidden className={cn(s.nudge, "size-4")} />
+            </Link>
+            <MotionControl label="the websites scrolling in this section" />
+          </div>
         </div>
       </InView>
 
       <InView className={cn(s.reveal, "relative mt-8 md:mt-14")}>
+        <SiteScrollGroup mode="relay">
         <ul
           id={RAIL_ID}
           data-rail-track=""
@@ -131,7 +171,7 @@ export function ProofStory() {
         >
           {house.map((p, n) => (
             <li key={p.slug} className={cn(ITEM, "md:col-span-3")}>
-              <House p={p} n={n} />
+              <House p={p} n={n} site={houseLive.get(p.slug)} />
             </li>
           ))}
           <li className="border-t border-line pt-7 max-md:hidden md:col-span-6 md:mt-16">
@@ -142,7 +182,7 @@ export function ProofStory() {
           {clients.map((p, n) => (
             // 32 px between the client rows (the grid gap is 10 px, for the house pair)
             <li key={p.slug} className={cn(ITEM, "md:col-span-3 md:mt-5", n % 2 ? "md:pl-[11px]" : "md:pr-[11px]")}>
-              <Client p={p} n={n + 1} />
+              <Client p={p} n={n + 1} site={clientLive.get(p.slug)} />
             </li>
           ))}
           {stores.length > 0 && (
@@ -162,7 +202,7 @@ export function ProofStory() {
           )}
           {stores.map((store, n) => (
             <li key={store.slug} className={cn(ITEM, sc.root, "md:col-span-2 md:mt-5")}>
-              <Store store={store} n={n + 1} />
+              <Store store={store} n={n + 1} site={storeLive.get(store.slug)} />
             </li>
           ))}
         </ul>
@@ -176,24 +216,34 @@ export function ProofStory() {
           estimate={1.2 / Math.max(1, count)}
           className="md:hidden"
         />
+        </SiteScrollGroup>
       </InView>
+      </MotionGroup>
     </section>
   );
 }
 
-function House({ p, n }: { p: HomeProofItem; n: number }) {
+const HOUSE_SIZES = "(min-width: 1600px) 500px, (min-width: 768px) 31vw, (min-width: 640px) 32vw, 48vw";
+const CLIENT_SIZES = "(min-width: 1600px) 300px, (min-width: 768px) 22vw, (min-width: 640px) 32vw, 48vw";
+
+function House({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite }) {
   return (
     <Link href={`/case-studies/${p.slug}`} className={cn(s.rise, s.hover, "group block w-full")} style={i(n)}>
       <span className="grid h-[clamp(14rem,21vw,20rem)] grid-cols-[minmax(0,1fr)_38%] gap-2">
         <span className="relative overflow-hidden rounded-[10px] bg-bg-2">
-          <Image
-            src={p.image.src}
-            alt={p.image.alt}
-            fill
-            sizes="(min-width: 1600px) 500px, (min-width: 768px) 31vw, (min-width: 640px) 32vw, 48vw"
-            className={cn(s.zoom, "object-cover")}
-            style={{ objectPosition: objectPosition(p) }}
-          />
+          {site ? (
+            // the product's own home page, scrolling (a living capture; never zoomed on hover)
+            <SiteScroll site={site} sizes={HOUSE_SIZES} aspect="fill" frame="bare" alt />
+          ) : (
+            <Image
+              src={p.image.src}
+              alt={p.image.alt}
+              fill
+              sizes={HOUSE_SIZES}
+              className={cn(s.zoom, "object-cover")}
+              style={{ objectPosition: objectPosition(p) }}
+            />
+          )}
         </span>
         <span
           className="@container flex flex-col justify-between overflow-hidden rounded-[10px] p-3.5 sm:p-5"
@@ -226,7 +276,7 @@ function House({ p, n }: { p: HomeProofItem; n: number }) {
   );
 }
 
-function Client({ p, n }: { p: HomeProofItem; n: number }) {
+function Client({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite }) {
   return (
     <Link
       href={`/case-studies/${p.slug}`}
@@ -239,14 +289,18 @@ function Client({ p, n }: { p: HomeProofItem; n: number }) {
     >
       <span className="grid h-[clamp(14rem,21vw,20rem)] grid-cols-[minmax(0,1fr)_38%] gap-2 md:h-[clamp(9.5rem,13vw,12rem)] md:grid-cols-[minmax(0,1fr)_40%] md:gap-1.5">
         <span className="relative overflow-hidden rounded-[8px] bg-bg-2">
-          <Image
-            src={p.image.src}
-            alt=""
-            fill
-            sizes="(min-width: 1600px) 300px, (min-width: 768px) 22vw, (min-width: 640px) 32vw, 48vw"
-            className={cn(s.zoom, "object-cover")}
-            style={{ objectPosition: objectPosition(p) }}
-          />
+          {site ? (
+            <SiteScroll site={site} sizes={CLIENT_SIZES} aspect="fill" frame="bare" />
+          ) : (
+            <Image
+              src={p.image.src}
+              alt=""
+              fill
+              sizes={CLIENT_SIZES}
+              className={cn(s.zoom, "object-cover")}
+              style={{ objectPosition: objectPosition(p) }}
+            />
+          )}
         </span>
         <span
           className="@container flex items-end overflow-hidden rounded-[8px] p-3"
@@ -282,14 +336,14 @@ function Client({ p, n }: { p: HomeProofItem; n: number }) {
   );
 }
 
-function Store({ store, n }: { store: RealStore; n: number }) {
+function Store({ store, n, site }: { store: RealStore; n: number; site?: ClientSite }) {
   return (
     <Link
       href={STORES_HREF}
       className={cn(sc.card, s.rise, "w-full")}
       style={{ ...i(n), "--panel": store.palette.panel } as CSSProperties}
     >
-      <StoreStage store={store} compact decorative sizes={STORE_SIZES} />
+      <StoreStage store={store} compact decorative sizes={STORE_SIZES} live={site} />
       <span className={cn(sc.tileCaption, "block")}>
         {/* phones: the rail has no group rules, so the card says what it is */}
         <span className="mb-1 block text-[0.8125rem] text-fg-3 md:hidden">Store we built</span>

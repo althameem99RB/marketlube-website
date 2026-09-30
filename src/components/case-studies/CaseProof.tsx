@@ -8,7 +8,8 @@
  * Phones (< 768): the checked rankings become a swipe rail of small tiles
  * (rank on colour · engine and result · query · the ranked page as a 44 px
  * link); the reported rows fold behind their honest label (still in the
- * HTML, open from md up). The counts stay in view; a long method note
+ * HTML, open from md up). The first four counts stay in view (more fold
+ * behind one "more numbers" row, open from md up); a long method note
  * shows its first sentence with the rest behind "Read more" (LedeFold —
  * one paragraph from md up).
  */
@@ -23,6 +24,9 @@ import { LedeFold } from "./LedeFold";
 import s from "./case.module.css";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
+/** Counts shown before the phone fold, and their grid (the same above and below the fold) */
+const STATS_FIRST = 4;
+const STATS_GRID = "grid grid-cols-2 gap-x-6 gap-y-7 md:gap-y-10 lg:grid-cols-4 lg:gap-x-8";
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 
 /**
@@ -39,23 +43,37 @@ export function CaseProof({ cs }: { cs: CaseStudy }) {
   const stats = cs.stats ?? [];
   if (!found.length && !reported.length && !stats.length) return null;
 
+  const stat = (st: (typeof stats)[number], n: number) => (
+    <div key={st.label} className={cn(s.rise, "border-t border-line pt-5")} style={i(n)}>
+      <dt className="sr-only">{st.label}</dt>
+      <dd>
+        <span className={cn(s.tnum, "block text-display-l text-fg")}>{st.value}</span>
+        <span className="mt-3 block text-[0.9375rem] leading-snug text-fg-2">{st.label}</span>
+        <span className="mt-2 block text-[0.75rem] leading-snug text-fg-3">
+          {st.source} · {st.asOf}
+        </span>
+      </dd>
+    </div>
+  );
+  // phones show the first four counts; the rest (Clarix's channels, ReelsBuddy) fold behind one row
+  // (still in the HTML, open from md up, where the grid reads as one: four is a whole row at 2 and 4 columns)
+  const rest = stats.slice(STATS_FIRST);
   const statsBlock = stats.length ? (
     <InView className={cn(s.reveal, "mt-10 md:mt-20")}>
       {cs.statsTitle ? <p className={cn(s.rise, "text-[0.875rem] font-medium text-fg-3")}>{cs.statsTitle}</p> : null}
-      <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-7 md:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
-        {stats.map((st, n) => (
-          <div key={st.label} className={cn(s.rise, "border-t border-line pt-5")} style={i(n)}>
-            <dt className="sr-only">{st.label}</dt>
-            <dd>
-              <span className={cn(s.tnum, "block text-display-l text-fg")}>{st.value}</span>
-              <span className="mt-3 block text-[0.9375rem] leading-snug text-fg-2">{st.label}</span>
-              <span className="mt-2 block text-[0.75rem] leading-snug text-fg-3">
-                {st.source} · {st.asOf}
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <dl className={cn("mt-5", STATS_GRID)}>{stats.slice(0, STATS_FIRST).map(stat)}</dl>
+      {rest.length ? (
+        <Disclosure
+          variant="more"
+          openFrom="md"
+          className="mt-4 md:mt-10"
+          contentClassName="max-md:pt-4 md:pt-0"
+          summary={`${rest.length} more numbers`}
+          summaryOpen="Fewer numbers"
+        >
+          <dl className={STATS_GRID}>{rest.map((st, n) => stat(st, n + STATS_FIRST))}</dl>
+        </Disclosure>
+      ) : null}
     </InView>
   ) : null;
 

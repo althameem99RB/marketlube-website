@@ -152,7 +152,10 @@ export function CaseCredits({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
             </dd>
           </div>
           <div className="col-span-2 border-b border-line py-3 md:py-4">
-            <dt className="text-[0.8125rem] text-fg-3">{cs.status === "Live" ? "Live at" : "Current site"}</dt>
+            <dt className="text-[0.8125rem] text-fg-3">
+              {cs.urlTitle ??
+                (cs.status === "Live" ? "Live at" : cs.status === "Delivered" ? "Client's site" : "Current site")}
+            </dt>
             <dd className="mt-1.5 text-[1.0625rem] text-fg-2 max-md:mt-0.5">
               <a
                 href={cs.url}

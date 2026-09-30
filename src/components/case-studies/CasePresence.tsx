@@ -78,7 +78,8 @@ export function CasePresence({ cs, presence }: { cs: CaseStudy; presence: NonNul
             <span aria-hidden className="size-2.5 shrink-0" style={{ background: cs.color }} />
             {cs.status}
           </span>
-          <span className="max-w-[72ch] text-pretty">{cs.proofNote}</span>
+          {/* its own status line when the proof block already shows the proof note */}
+          <span className="max-w-[72ch] text-pretty">{presence.note ?? cs.proofNote}</span>
         </p>
       </InView>
     </section>

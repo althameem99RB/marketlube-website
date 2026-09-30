@@ -20,7 +20,7 @@ import { cn } from "@/lib/cn";
 const FILMS: { id: MediaKey; label: string; tag: string }[] = [
   { id: "reelFestival", label: "Festival", tag: "Festival film" },
   { id: "proteinReel", label: "Product", tag: "Proteinuts product film" },
-  { id: "reelEvent", label: "Event", tag: "Corporate event film" },
+  { id: "reelEvent", label: "Event", tag: "Skymark · Education conclave" },
 ];
 
 /** Sharper cut than the default eco loop: q:good, capped (never upscaled) */

@@ -1,15 +1,13 @@
 /**
  * Which case studies the site may link to. One switch for ZAJEL.
  *
- * ZAJEL is an engagement in progress. Its page is noindex, shows a concept
- * screen and captioned Unsplash photos, and its public proof is only the app
- * UI redesign (SEO-KEYWORDS §1.1). PENDING-FROM-FOUNDER #25 says the page
- * goes live only with ZAJEL's written permission, and until then the UAE
- * pages mention ZAJEL only as a deliverable. So on the live marketlube.in
- * (IS_LIVE) ZAJEL is dropped from every card, rail, hub, proof block and
- * "next story" link until `zajelPermission: true` sits on its entry in
- * src/content/case-studies.ts. The review copy and previews keep it, so the
- * design can still be judged.
+ * ZAJEL's page tells the real engagement (30 Sep 2026: the customs portal,
+ * the app, the new website, the AI film, SEO and IT support, with real
+ * screens). The founder approved publication on 30 Sep 2026, so its entry
+ * carries `zajelPermission: true` and ZAJEL is linked like every other
+ * study. Setting it back to false drops ZAJEL from every card, rail, hub,
+ * proof block and "next story" link on the live marketlube.in (IS_LIVE),
+ * while the review copy and previews keep it.
  *
  * Not covered here, on purpose: the AI film credit "For ZAJEL" on
  * /ai-videos and the AI video pillar. The brand is on screen in that film,

@@ -11,7 +11,7 @@
  */
 
 /** Keep in sync with WIDTHS in scripts/gen-image-variants.mjs */
-const VARIANT_WIDTHS = [320, 640, 960, 1280, 2048];
+const VARIANT_WIDTHS = [320, 480, 640, 828, 960, 1080, 1280, 2048];
 /** Local raster files inside a public sub-folder (root icons/noise excluded) */
 const LOCAL_VARIANT = /^\/(?!_img\/|_next\/)[^?#]+\/[^/?#]+\.(?:webp|png|jpe?g|avif)$/i;
 

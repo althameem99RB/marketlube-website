@@ -55,11 +55,22 @@ export const media = {
   kursiiStationery: img("v1738042790/1-12_u07nkn.png", 1, "Kursii stationery on a timber-slat backdrop"),
   kursiiLogoWhite: img("v1738042783/1-07_hljlff.png", 1, "Kursii black wordmark on white"),
   kursiiLogoStage: img("v1738042784/1-08_ekl2uz.png", 1, "Kursii white wordmark under a spotlight"),
-  kursiiReelRed: vid("v1738043306/v-11_lh5t06.mp4", 0.5625, "Kursii product reel of a red ergonomic office chair"),
-  kursiiReelStudio: vid("v1738043333/v-14_mce5dt.mp4", 0.5625, "Kursii product reel with a chair on a curved studio set"),
-  kursiiReelLime: vid("v1738043345/v-1_zqpsrn.mp4", 0.5625, "Kursii product reel of a lime mesh office chair"),
 
-  /* ——— Evergreen — identity, print, social ——— */
+  /*
+   * ——— Bosq: 3D chair films (docs/research/bosq.md) ———
+   * Each ends on the BOSQ "ergonomic living" logo card. 3D renders, never
+   * "AI", "shoot" or "on set". Until 30 Sep 2026 two were credited to Kursii
+   * and one to "mixed clients" (as kursiiReelRed / kursiiReelLime /
+   * reelDark); the keys were renamed so the wrong brand can't creep back.
+   * The grey film opens in darkness for ~7 s: prefer red or lime where a
+   * trimmed Cloudinary loop (cldVideo) or a first-frame poster is shown.
+   */
+  bosqFilmRed: vid("v1738043306/v-11_lh5t06.mp4", 0.5625, "Bosq 3D product film of a red mesh office chair on a white set"),
+  bosqFilmLime: vid("v1738043345/v-1_zqpsrn.mp4", 0.5625, "Bosq 3D product film of a lime mesh high-back chair in a sunlit room"),
+  bosqFilmGrey: vid("v1738043340/v-4_abpbvo.mp4", 0.5625, "Bosq 3D product film of a grey mesh high-back chair on a stone plinth"),
+
+  /* ——— Evergreen: print, social, video (the chair film ends on Evergreen's logo card) ——— */
+  evergreenFilmStudio: vid("v1738043333/v-14_mce5dt.mp4", 0.5625, "Evergreen 3D product film of a black mesh office chair on a curved grey set"),
   evergreenStationery: img("v1738042797/1-25_cxfjic.png", 1, "Evergreen letterhead and business cards on green"),
   evergreenBrochure: img("v1738042797/1-26_dioxjj.png", 1, "Evergreen company profile brochure with India map cover"),
   evergreenSpread: img("v1738042798/1-27_qr5ifw.png", 1, "Evergreen brochure spread with interior photography"),
@@ -138,11 +149,12 @@ export const media = {
   reelSkymarkEdit: vid("v1738043274/v-7_penv2p.mp4", 0.5625, "Skymark reel with a before/after edit breakdown"),
   reelFamily: vid("v1738043222/v-12_fo54pe.mp4", 0.5625, "Lifestyle reel of a father and daughter"),
   reelStreet: vid("v1738043225/v-15_uqe0d4.mp4", 0.5625, "Fashion reel of a streetwear portrait"),
-  reelPortrait: vid("v1738043335/v-16_hxmlqc.mp4", 0.5625, "Brand reel with a portrait in a garden"),
+  // Skymark's Abroad Edu Conclave 2024 promo (conclave logo, "14 December"), docs/research/skymark.md §2
+  reelPortrait: vid("v1738043335/v-16_hxmlqc.mp4", 0.5625, "Skymark Education Abroad Edu Conclave 2024 promo reel with a presenter"),
   reelVillage: vid("v1738043350/v-17_vnjpbl.mp4", 0.5625, "Story reel of a man seated in a village home"),
   reelHills: vid("v1738043250/v-8_ebm9ju.mp4", 0.5625, "Travel reel of tea hills in the mist"),
-  reelDark: vid("v1738043340/v-4_abpbvo.mp4", 0.5625, "Moody product teaser reel"),
-  reelEvent: vid("v1738043335/v-6_tcib28.mp4", 1.778, "Corporate event film with a team on stage"),
+  // A film from a Skymark Education study abroad conclave (skymark watermark and end card)
+  reelEvent: vid("v1738043335/v-6_tcib28.mp4", 1.778, "Film from a Skymark Education study abroad conclave, students in a hotel ballroom"),
   reelFestival: vid("v1738043327/v-9_pyh67y.mp4", 1.778, "Festival film of chenda drummers and celebrations"),
 
   /* ——— E-commerce: live client stores (screenshots 2026-09-28 → public/work/ecommerce) ——— */

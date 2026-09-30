@@ -101,6 +101,7 @@ export default async function BrandStudyPage({ params }: Params) {
         eyebrow="Your brand next"
         title={b.proposal ? "Want a direction like this for your brand?" : "Want a brand that works this hard?"}
         lead="Tell us what you sell and who has to trust it. We'll come back with the direction, the system and every place it has to work, from the sign to the social feed."
+        hideClients={[b.name]}
       />
       <Lightbox
         label={`${b.name}: book pages`}

@@ -20,3 +20,45 @@ export interface NavMarket {
 
 /** The two desktop menus */
 export type MenuKey = "services" | "industries";
+
+/**
+ * One piece of work in a menu preview, packed small (it rides in every
+ * page's layout props): [src, title, cat, href, ratio, focus]. `src` is the
+ * raw image src with its long prefix packed (work-slider/pack.ts); the menu
+ * turns it into the exact 640 px URL with the site loader, the one it
+ * decodes and shows. `ratio` (width / height) lets the 4:5 frame show a
+ * landscape piece whole on a mat instead of cropping its words; `focus` is
+ * its object-position when not centred.
+ */
+export type NavSlide = [src: string, title: string, cat: string, href: string, ratio?: number, focus?: string];
+
+/** An item with no real work: a flat colour word, as before */
+export interface NavWord {
+  word: string;
+  bg: string;
+  fg?: string;
+  title: string;
+  cat: string;
+  href: string;
+}
+
+/** Built on the server (src/lib/work-slides.ts navPreviews), passed layout → Header → MegaMenu */
+export interface NavPreviews {
+  /** one shared table, no duplicates */
+  slides: NavSlide[];
+  /** per item: up to 5 indexes into `slides` (the first shows at once), or a word block */
+  services: Record<string, number[] | NavWord>;
+  industries: Record<string, number[] | NavWord>;
+}
+
+/** The phone sheet's "Recent work" rail (recentWork() in work-slides.ts) */
+export interface NavRecent {
+  src: string;
+  alt: string;
+  title: string;
+  cat: string;
+  href: string;
+  focus?: string;
+  /** width / height: a landscape piece shows whole on a mat in the 4:5 card */
+  ratio?: number;
+}

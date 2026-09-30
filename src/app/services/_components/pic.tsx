@@ -2,16 +2,14 @@
  * Renders one `Pic` from looks.ts filling a sized, relative parent:
  * real work (image, or a reel that only plays in view), a still frame of a
  * reel, a real screenshot, a real AI film (poster, optionally its muted
- * preview in view), the ZAJEL portal concept screen on a tone mat, an
- * Unsplash placeholder or the flat colour tile with the service's craft
- * word. `Caption` prints "Client · what" for real work only; placeholders
- * never get a client caption.
+ * preview in view), an Unsplash placeholder or the flat colour tile with
+ * the service's craft word. `Caption` prints "Client · what" for real work
+ * only; placeholders never get a client caption.
  */
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { media, cldSrc, type MediaKey } from "@/content/media";
 import { InViewVideo } from "@/components/ui/InViewVideo";
-import { CustomsConcept } from "@/components/case-studies/CustomsConcept";
 import { posterFor, previewSrc } from "@/components/ai-videos/media";
 import { aiVideos } from "@/content/ai-videos";
 import { TONES, type Look, type Pic } from "./looks";
@@ -121,27 +119,6 @@ export function PicFill({
             style={pos}
           />
           {src && <FilmVideo src={src} className={fill} style={pos} />}
-        </>
-      );
-    }
-    case "concept": {
-      const t = TONES[look.tone];
-      return (
-        <>
-          {/* sm up: the concept screen on a mat, cropped at the tile's bottom edge like a screen capture */}
-          <div
-            className={cn("absolute inset-0 hidden overflow-hidden sm:block", className)}
-            style={{ background: t.c, color: t.ink }}
-          >
-            <div className="absolute inset-x-[5%] top-[6%] [&_ol]:grid-cols-4">
-              <p className="mb-2 text-[0.75rem] font-semibold">Concept screen · sample data</p>
-              <CustomsConcept />
-            </div>
-          </div>
-          {/* phone strip (~120 px tiles): a real screen stands in */}
-          <div className="sm:hidden">
-            <PicFill pic={pic.phone} look={look} sizes={sizes} decorative={decorative} className={className} />
-          </div>
         </>
       );
     }

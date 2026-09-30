@@ -95,12 +95,20 @@ const PROOF: Partial<Record<Slug, CaseStudySlug[]>> = {
   "custom-software-development": ["reelsbuddy", "xale"],
   // IT support is part of the ZAJEL engagement; ReelsBuddy is the platform we run
   "it-support": ["zajel", "reelsbuddy"],
-  // DiYES lists these services itself; naming it here puts it first in the links
-  "performance-marketing": ["diyes"],
-  // Instagram growth stories; TasHeel's account grew on reels (ReelsBuddy shot presenter reels for it)
-  "social-media-marketing": ["tasheel-moral-academy", "willmount"],
-  "video-production": ["diyes", "tasheel-moral-academy"],
-  "web-development": ["diyes"],
+  // DiYES and VONA list these services themselves; naming them here puts them first in the links.
+  // VONA leads on Meta ads: its sprint figures (reported by our team) are the clearest ads result we publish.
+  // Skymark next: over ₹15 lakh of Meta ad spend on a steady run of video creatives (reported by our team)
+  "performance-marketing": ["vona-school-of-design", "skymark-education", "diyes"],
+  // Instagram growth stories; TasHeel's account grew on reels (we shot its presenter reels; credit Marketlube, never ReelsBuddy)
+  // Skymark: 60+ video creatives a month plus social creatives (reported by our team)
+  // Hiline: 2 million+ organic Instagram views for a Calicut builder (reported by our team), beside the public counts
+  "social-media-marketing": ["tasheel-moral-academy", "willmount", "hiline-developers", "skymark-education"],
+  // Bosq first: the only story that is all video (three 3D product films); ReelsBuddy leads via the look
+  // Skymark second: the biggest run of reels we publish (60+ a month, reported), with its conclave film
+  // Big Deals third: the only location shoots we publish (at the Sobha and Prestige projects it sells, reported)
+  "video-production": ["bosq", "skymark-education", "big-deals-realtors", "diyes", "tasheel-moral-academy"],
+  // Luxart (designed and built) and Yesjay (built; design unconfirmed) next: whole websites, each with our footer credit
+  "web-development": ["diyes", "luxart-builders", "yesjay"],
 };
 
 /**

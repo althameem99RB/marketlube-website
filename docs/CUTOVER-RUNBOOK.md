@@ -1,12 +1,16 @@
 # Cutover runbook: marketlube.in moves to the new site
 
-**Written 30 Sep 2026 (Phase B, docs group).** This is the step-by-step for pointing `marketlube.in` at the new build, checking it, and undoing it if needed. It closes audit blocker **L10** and the brief's **A14** cutover checks, and holds FOUNDER-CHECKLIST **G2** (old-URL map), **G3** (canonical host, NOINDEX off) and **G6** (domain move).
+**Written 30 Sep 2026 (Phase B, docs group). Updated 30 Sep 2026, 16:50, for the GitHub deploy flow (FOUNDER-CHECKLIST H21) and the launch packs (H22):** §1, §3, §4.1, §5 step 2, §6.1 (now a script), §6.2, §6.4 (day-2 batch, IndexNow), §8.2 and §11.1. The launch-day packs live in `docs/launch/`. This is the step-by-step for pointing `marketlube.in` at the new build, checking it, and undoing it if needed. It closes audit blocker **L10** and the brief's **A14** cutover checks, and holds FOUNDER-CHECKLIST **G2** (old-URL map), **G3** (canonical host, NOINDEX off) and **G6** (domain move).
 
 Rules it applies: `SEO-PRACTICES.md` §5.2 (indexing), §5.3 (apex is canonical, `www` → apex checked with `curl`), §9 (measurement live at launch), §10 (access inventory, TTL a day before, both hosts attached, old project deployable for 14 days, a named person on call) and §13 (hosting). What must be green before starting: the go/no-go list in `SEO-BUILD-STATUS.md`.
 
 **Cutover date:** ______ (set once the go/no-go list is green). **Quiet slot:** a weekday morning, 07:00–09:00 IST. Avoid Fridays and any day a paid campaign sends traffic to the site.
 
 ---
+
+> **30 Sep 2026, 19:19: domain already added to the project (pending).** The founder added `marketlube.in` and `www.marketlube.in` to the `marketlube-redesign` project (Settings → Domains). Vercel shows **Verification Required** because the domain is linked to another Vercel account (the old site). Live DNS (checked 30 Sep, read-only): `A marketlube.in → 76.76.21.21` and `CNAME www → cname.vercel-dns.com`, nameservers `ns27/ns28.domaincontrol.com` (GoDaddy). **So the only cutover step is the verification TXT record**; adding it moves marketlube.in to this project immediately. Do **not** add it before the go/no-go below is green and `NOINDEX` has been removed from the Production environment.
+> - Record to add on cutover day (GoDaddy DNS): **TXT**, name **`_vercel`**, value **`vc-domain-verify=marketlube.in,7d39fd87494ddec040e5`** (keep the existing `_vercel` TXT for lalsons; add this as a second value).
+> - The A record can stay `76.76.21.21` (legacy, still supported); Vercel now recommends `216.198.79.1`, which can be switched calmly after launch.
 
 ## 1. Where things stand (checked 30 Sep 2026, 00:40 IST)
 
@@ -20,6 +24,7 @@ Rules it applies: `SEO-PRACTICES.md` §5.2 (indexing), §5.3 (apex is canonical,
 | Search Console hint | A `google-site-verification=…` TXT record already sits on the root. Someone has verified the domain (Search Console domain property or Workspace). Find out which Google account | `dig TXT` |
 | Old site | Vite + React single-page app on a **different Vercel account** (FOUNDER-CHECKLIST G6). `https://marketlube.in/` → 308 → `https://www.marketlube.in/`. Every path, including `/robots.txt` and `/about`, answers 200 with the same shell | `curl` (baseline in §13) |
 | New site | Vercel team `rb-fc40`, project **`marketlube-redesign`**. Production alias `https://marketlube-redesign.vercel.app` runs with `NOINDEX=1`: `X-Robots-Tag: noindex, nofollow` on every URL, `/dev/wall` 404, `/blog/page/1` 308 → `/blog` | `curl` |
+| Deploys | **Through GitHub since 30 Sep** (H21). The project is connected to `github.com/althameem99RB/marketlube-website` (private). `scripts/agent-tools/deploy-git.sh` pushes one snapshot commit per deploy: **`main` = the production deployment** (the review link today, **marketlube.in after the cutover**; refused without `CONFIRM_LIVE=1`); any other branch = a preview deployment with its own URL, behind a Vercel login and noindex. The CLI upload (`deploy-review.sh`) and its 100 MB cap are retired | `deploy-git.sh` header |
 | Client subdomains | `lalsons`, `dsleep`, `hawksee`, `millstore`, `mill-store`, `skymark` on `marketlube.in` (see §10) | Wayback CDX + `dig` |
 
 Two consequences:
@@ -60,7 +65,7 @@ Rules: every login above belongs to a company-controlled Google or email account
 | Canonical host is the apex: `https://marketlube.in`. `www` → apex with a **308**, same path. (The old site did the opposite.) | PRACTICES §5.3; EXECUTION-PLAN §0 |
 | `marketlube.in` is attached **to the same project as the review copy** (`marketlube-redesign`). No second project | PENDING-FROM-FOUNDER #3 |
 | Production env loses `NOINDEX`. The review alias stays noindex through a **host rule in code** (§4.1), not the env var | PRACTICES §5.2; brief A6 |
-| After cutover, the review alias serves the *live* build (concepts hidden). Concept content is reviewed on **preview deployments** (`VERCEL_ENV=preview` is never live) | PRACTICES §5.2: concept projects do not ship to production |
+| After cutover, the review alias serves the *live* build (concepts hidden). Concept content is reviewed on **preview deployments** (`VERCEL_ENV=preview` is never live): push a preview branch with `scripts/agent-tools/deploy-git.sh preview HEAD "…"`. Its URL (for example `marketlube-redesign-git-preview-rb-fc40.vercel.app`) needs a Vercel login, so concepts are seen only by people on the team | PRACTICES §5.2: concept projects do not ship to production |
 | Hosting stays on **Vercel Hobby**: an accepted terms violation, with alerts and a 24-hour upgrade plan (§8) | Founder, 29 Sep 2026; PRACTICES §13 |
 | The old project stays deployable for **14 days** after cutover | PRACTICES §10 |
 | On call from T-0 to T+48 h: **Althameem Ali** (default: he holds the only Vercel login). Backup for everything else: **Fidal P** | PRACTICES §10. The founder can rename these |
@@ -75,8 +80,9 @@ Rules: every login above belongs to a company-controlled Google or email account
 - [ ] **Analytics only on the real host.** GA4 and Clarity load only when `IS_LIVE` *and* `location.hostname === "marketlube.in"`, so visits to the review alias are not counted.
 - [ ] `/api/contact` answers `HEAD` with 204 for the uptime monitor. Without that handler it answers 405: the function still ran, but some monitors count 405 as down.
 - [ ] Every item in `SEO-BUILD-STATUS.md` → "Cutover go/no-go" is green on a clean production build.
-- [ ] **The deploy upload includes `docs/SEO-KEYWORDS.md` and `docs/SEO-BLOG-PLAN.md`.** The build ends with the SEO lint, which reads them, and `deploy-review.sh` currently excludes all of `docs/`. Patch in `SEO-BUILD-STATUS.md` §7.
-- [ ] After cutover, `scripts/agent-tools/deploy-review.sh --prod` deploys straight to **marketlube.in**. From cutover day on, use it without `--prod` for reviews. Use `--prod` only for a release that has passed the gates.
+- [x] **The lint's two docs reach every build.** Resolved by the GitHub flow (H21): Vercel builds from the repository, which holds `docs/`, so `docs/SEO-KEYWORDS.md` and `docs/SEO-BLOG-PLAN.md` are always present. (The old CLI upload excluded `docs/`; `SEO-BUILD-STATUS.md` §7 patch 6 is superseded.)
+- [ ] **After cutover, every push to `main` is a marketlube.in release.** `deploy-git.sh` already refuses `main` without `CONFIRM_LIVE=1`; set it only for a commit that passed the gates. Reviews and concepts go to a preview branch (`deploy-git.sh preview HEAD "…"`). The old `deploy-review.sh --prod` path is retired: don't use it.
+- [ ] **IndexNow key file** in `public/` (`docs/launch/indexnow.md` §1), shipped with the last release before the cutover.
 
 ### 4.2 Accounts and data (founder, T-7 to T-2 days)
 - [ ] Access inventory (§2) filled in, with 2FA on everywhere.
@@ -103,7 +109,7 @@ Why: if the new project asks for different record values, or a rollback needs DN
 Order matters: the live build goes out *before* the domain moves, so `marketlube.in` never serves a noindex page.
 
 1. **Gates.** Confirm the commit being shipped passed the gates (clean `npm run build` including the post validator and the SEO lint). Record the commit in the log. The 24 launch posts are dated 29 Sep 2026, their first public day on the review link. Only if the founder decided to count marketlube.in alone (PENDING-FROM-FOUNDER #26) does this commit move them to the cutover day.
-2. **Live build on the alias.** Vercel → `marketlube-redesign` → Settings → Environment Variables: **delete `NOINDEX` from Production only** (keeping it on Preview is harmless). Then Deployments → the latest production deployment → **Redeploy**, with *Use existing build cache* unticked. `IS_LIVE` is read at build time, so an env change needs a fresh build.
+2. **Live build on the alias.** Vercel → `marketlube-redesign` → Settings → Environment Variables: **delete `NOINDEX` from Production only** (keeping it on Preview is harmless). Then Deployments → the latest production deployment → **Redeploy**, with *Use existing build cache* unticked (it rebuilds the same `main` commit with the new env). From the command line, `FORCE=1 CONFIRM_LIVE=1 scripts/agent-tools/deploy-git.sh main github/main "Cutover: live build"` does the same by pushing an identical snapshot. `IS_LIVE` is read at build time, so an env change needs a fresh build.
 3. **Check the alias.** `curl -sI https://marketlube-redesign.vercel.app/` must still show `X-Robots-Tag: noindex, nofollow` (the host rule). If the header is missing, **stop**: put `NOINDEX=1` back and redeploy.
 4. **Move the domains.**
    - New project → Settings → Domains → **Add `marketlube.in`**. If Vercel says the domain is in use by another account, it shows a `_vercel` TXT record. Add that record in GoDaddy (TTL 600) and press Verify. Alternatively, first remove `marketlube.in` and `www.marketlube.in` from the old project in the old account. **Do not delete the old project.**
@@ -122,33 +128,13 @@ Stop rule: if the site is down or badly broken for more than 15 minutes and the 
 ## 6. Checks (paste every result into §13)
 
 ### 6.1 Hosts and redirects: the `curl` list
-Save this as a script and run it with `bash`. It prints one line per URL (status, `Location`, `X-Robots-Tag`) and then the full redirect chain.
+Saved as **`scripts/agent-tools/cutover-check.sh`** (30 Sep 2026). It runs every row of the table below plus the extra spot checks (canonical, concepts, old build files, the IndexNow key file), prints PASS / FAIL / INFO per check, and exits with the number of FAILs. Remote `curl` only, so it is safe to run any time.
 
 ```bash
-#!/bin/bash
-# cutover-check.sh: HOST defaults to marketlube.in
-row() {
-  local h
-  h=$(curl -sI -m 20 "$1" | tr -d '\r')
-  printf '%-58s %s  loc=%s  x-robots=%s\n' "$1" \
-    "$(printf '%s\n' "$h" | awk 'NR==1{print $2}')" \
-    "$(printf '%s\n' "$h" | awk 'tolower($1)=="location:"{print $2}')" \
-    "$(printf '%s\n' "$h" | awk -F': ' 'tolower($1)=="x-robots-tag"{print $2}')"
-}
-chain() {
-  curl -sIL -m 30 --max-redirs 5 -o /dev/null \
-    -w "%{num_redirects} redirect(s) -> %{url_effective} %{http_code}\n" "$1"
-}
-HOST=${HOST:-marketlube.in}
-for u in "http://www.$HOST/" "https://www.$HOST/about" "http://$HOST/" "https://$HOST/"; do
-  row "$u"; printf '   chain: '; chain "$u"
-done
-for p in /robots.txt /sitemap.xml /llms.txt /dev/wall /blog/page/1 /portfolio \
-         /services/app-development /industries/healthcare /api/contact; do
-  row "https://$HOST$p"
-done
-row "https://marketlube-redesign.vercel.app/"
+bash scripts/agent-tools/cutover-check.sh                  # HOST=marketlube.in, ALIAS=marketlube-redesign.vercel.app
 ```
+
+Tested 30 Sep 2026, 16:43: against today's marketlube.in (the old site) it reports 2 pass and 16 fail, as it should before the cutover; against the review alias the gated-page, `llms.txt`, `/dev/wall`, redirect and HEAD checks pass.
 
 | # | URL | Pass when |
 |---|---|---|
@@ -179,6 +165,8 @@ Run Google's **Rich Results Test** (`https://search.google.com/test/rich-results
 3. `https://marketlube.in/blog/zoho-crm-vs-custom-crm`
 4. `https://marketlube.in/work/kursii-seating-brand-identity`
 5. `https://marketlube.in/people/althameem-ali`
+6. `https://marketlube.in/case-studies/bosq`: the site's only `VideoObject`s (three films, `uploadDate` 2025-01-28). Expect three video items and no errors
+7. `https://marketlube.in/case-studies/vona-school-of-design`: `Article` with `about` = `EducationalOrganization`
 
 Pass: no errors. Log any warnings. Rich Results only lists the types Google shows as rich results, so also paste each URL into `https://validator.schema.org/` to see the whole `@graph`. Expect `/#organization`, `/#website`, `/#localbusiness` (ProfessionalService), `/#founder`, and page nodes that reference them. No rating or review about ourselves. `BlogPosting.author` must be a `Person`.
 
@@ -207,8 +195,10 @@ Pass: no errors. Log any warnings. Rich Results only lists the types Google show
   15. `/work`
 
   (P1 pages first, from SEO-KEYWORDS §1. `/about` and `/contact` are found through the sitemap.)
+- **T+1, second URL Inspection batch** (the daily cap usually stops the first day at 10 to 15): the seven case studies published on 30 Sep, the P1 brand pages first (`/case-studies/vona-school-of-design` leads: the founder wants it on page 1 for VONA's brand searches), `/case-studies/skymark-education`, `/case-studies/luxart-builders`, `/case-studies/big-deals-realtors`, `/case-studies/hiline-developers`, then `/case-studies/yesjay` (P2) and `/case-studies/bosq` (P3), then `/case-studies/diyes`, `/industries/education`, `/industries/real-estate`, `/industries/construction-interiors` and `/services/performance-marketing`.
 - **Keep the `https://www.marketlube.in/` URL-prefix property for 90 days**, until T+90. It shows the old `www` URLs dropping out. The Change of Address tool does **not** apply: it is for moving to a new domain, not between `www` and the apex.
-- **Bing Webmaster Tools:** import the site from Search Console (or verify by meta tag), submit the same sitemap, and send the same 15 URLs through URL Submission. IndexNow comes later (brief section C).
+- **Bing Webmaster Tools:** import the site from Search Console (or verify by meta tag), submit the same sitemap, and send the same 15 URLs through URL Submission, then the T+1 batch above (VONA first). Then **IndexNow**: `node scripts/agent-tools/indexnow-submit.mjs --all` (a dry run; it must say "guards: all pass") and the same with `--live` (`docs/launch/indexnow.md`). After each later release, submit only the changed URLs.
+- **Rank tracker live** with `docs/launch/rank-tracker.csv` (56 queries, Kozhikode, the 7×7 grid on six local queries).
 - **Google Business Profile** (once verified): set the website field to `https://marketlube.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp` (EXECUTION-PLAN §4.1).
 
 ---
@@ -235,14 +225,14 @@ Pass: no errors. Log any warnings. Rich Results only lists the types Google show
 
 | Limit (Hobby, per month unless stated) | This site | Risk |
 |---|---|---|
-| Fast Data Transfer **100 GB** | HTML, JS and CSS are small (≈ 290–310 KB gz of first-load JS per page, SEO-BUILD-STATUS §5). **The 15 AI-film previews in `public/ai-videos` (≈ 26 MB together) are served by Vercel**; most other reels and images come from Cloudinary, which Vercel does not count | **Medium.** `/ai-videos` is the one heavy page. If usage climbs, move those MP4s to Cloudinary |
+| Fast Data Transfer **100 GB** | HTML, JS and CSS are small (≈ 290–310 KB gz of first-load JS per page, SEO-BUILD-STATUS §5). **About 38 MB of MP4 in `public/` is served by Vercel** (measured 30 Sep, 16:45: `ai-videos` 14.9 MB, case studies 23.9 MB; `public/` is 65.7 MB in all); most other reels and images come from Cloudinary, which Vercel does not count | **Medium.** `/ai-videos` and the case studies with local films (Bosq, Big Deals, Luxart) are the heavy pages. If usage climbs, move those MP4s to Cloudinary (PENDING #37) |
 | Fast Origin Transfer 10 GB · Function invocations 1,000,000 · Active CPU 4 h · Provisioned memory 360 GB-h | Nearly every page is static. The contact route runs only on a lead (1–3 s, webhook timeout 3 s). A 5-minute monitor adds ≈ 8,600 calls a month | Low |
 | Function max duration **300 s** (Fluid compute) | Contact route ≈ 1–3 s | None |
 | Image Optimization: 5,000 transformations | **Not used.** `next.config.ts` sets `loader: "custom"`: Cloudinary and Unsplash resize at their own CDNs, and local images use build-time `/_img` variants | None, as long as the custom loader stays |
 | Runtime logs kept **1 hour** (1 day on Pro) | A failed lead's `[contact]` warning disappears after an hour | The lead register (`LEAD_WEBHOOK_URL`) is the durable record; check it weekly |
-| 1 concurrent build · 100 deployments a day · 100 MB CLI upload | The deploy snapshot is ≈ 40 MB of `public/` plus code | Watch the upload size as the video folder grows |
+| 1 concurrent build · 100 deployments a day | Deploys go through GitHub since 30 Sep (H21), so the 100 MB CLI upload cap no longer applies | Low. One snapshot commit per deploy (`deploy-git.sh`) |
 | No team seats | Only the Hobby account holder can deploy, unpause or upgrade | The founder is a single point of failure: keep the 2FA recovery codes where the backup person can reach them in an emergency |
-| Git: a Hobby project cannot connect to a repository owned by a GitHub **organisation** | Matters for D10 pull-request previews | Keep the repository under a personal GitHub account while on Hobby |
+| Git: a Hobby project cannot connect to a repository owned by a GitHub **organisation**, and builds only commits whose author is linked to the Vercel account | The repository is the founder's personal GitHub (`althameem99RB/marketlube-website`, private), connected on 30 Sep; `deploy-git.sh` authors deploy commits as the founder | Keep the repository under the personal account while on Hobby |
 
 Hobby has no spend controls and no overage billing. Going over any allotment means a pause. Look at Vercel → Usage once a week (the weekly SEO slot, PRACTICES §9).
 
@@ -305,14 +295,14 @@ The cutover changes **only** the apex and `www` records. Leave every other recor
 ## 11. Rollback
 
 ### 11.1 A bad deploy of the new site
-Vercel → `marketlube-redesign` → Deployments → **Instant Rollback** to the previous production deployment. It takes seconds and needs no DNS change. On Hobby it goes back one deployment only. Then run §6.1.
+Vercel → `marketlube-redesign` → Deployments → **Instant Rollback** to the previous production deployment. It takes seconds and needs no DNS change. On Hobby it goes back one deployment only. From the command line: `FORCE=1 CONFIRM_LIVE=1 scripts/agent-tools/deploy-git.sh main <previous main commit> "Rollback"` pushes the previous snapshot again. Then run §6.1.
 
 ### 11.2 Back to the old site (the cutover itself failed)
 Use this when the new site cannot serve (certificates, a platform problem, a serious bug) and fixing forward would take more than about 15 minutes. A broken contact form alone is **not** a reason: the form already falls back to WhatsApp and email, so fix it forward.
 1. New project → Domains → remove `marketlube.in` and `www.marketlube.in`.
 2. Old account → old project → Domains → add them back as before (`marketlube.in` → 308 → `www`). If Vercel asks for the `_vercel` TXT record again, add it in GoDaddy. TTL is 600, so it is quick.
 3. If any DNS value changed at T-0, restore the old value logged in §13.
-4. `bash cutover-check.sh`: `https://www.marketlube.in/` gives 200 with the old shell, and the apex gives 308 → `www`.
+4. `bash scripts/agent-tools/cutover-check.sh`: after a rollback most rows FAIL by design; what matters is that `https://www.marketlube.in/` gives 200 with the old shell and the apex gives 308 → `www`.
 5. Log it. Search Console needs no action for a rollback within days.
 
 ### 11.3 The 14-day rule
@@ -357,10 +347,12 @@ One row per action, newest at the bottom. Paste command output, not summaries.
 | | `NOINDEX` removed (Production), rebuild | Vercel | | |
 | | Alias still noindex | `curl -sI https://marketlube-redesign.vercel.app/` | | |
 | | Domains attached, `www` → apex 308 | Vercel → Domains | | |
-| | Checks §6.1 | `bash cutover-check.sh` | | |
+| | Checks §6.1 | `bash scripts/agent-tools/cutover-check.sh` | | |
 | | Rich Results + schema validator (5 URLs) | §6.2 | | |
 | | Consent, GA4, Clarity, lead, events | §6.3 | | |
 | | Sitemap submitted, 15 URLs requested (GSC + Bing) | §6.4 | | |
+| | IndexNow submitted | `node scripts/agent-tools/indexnow-submit.mjs --all --live` | | |
+| | T+1: second URL Inspection batch (12 URLs) | §6.4 | | |
 | | Monitors on | UptimeRobot / Better Stack | | |
 | | T+2: TTL back to 3600 | GoDaddy | | |
 | | T+7: `www` indexed export; Lighthouse ×4 | GSC, Lighthouse | | |

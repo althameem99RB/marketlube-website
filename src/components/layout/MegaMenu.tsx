@@ -21,6 +21,14 @@
  *   dwell, or on pointerdown, so opening the menu fires no requests.
  * - Glass: one static backdrop-filter layer (the shell). Its blur is never
  *   animated; only the shell's opacity/transform are.
+ * - The pictures are real work chosen on the server (navPreviews() in
+ *   src/lib/work-slides.ts: each item's newest work, up to five pieces). A
+ *   row change shows the item's first piece exactly as before; resting on
+ *   an item for 2.2 s starts a quiet relay through its other pieces (one
+ *   every 2.6 s, each loaded 1.4 s ahead, one image at a time, only for that
+ *   item). It holds under the pointer and on the preview's keyboard focus,
+ *   sleeps while the menu is closed or the other panel shows, and never runs
+ *   under reduced motion or on lite devices (docs/progress/work-slider-spec.md 6).
  */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -39,199 +47,93 @@ import {
   type Ref,
 } from "react";
 import { ArrowRight } from "lucide-react";
-import { media, cldPoster, cldUrl, type MediaKey } from "@/content/media";
 import { pillars, type PillarKey } from "@/content/site";
-import type { MenuKey, NavIndustry, NavMarket, NavService } from "./navTypes";
+import imageLoader from "@/lib/image-loader";
+import { unpackSrc } from "@/components/work-slider/pack";
+import type { MenuKey, NavIndustry, NavMarket, NavPreviews, NavService, NavSlide, NavWord } from "./navTypes";
 import s from "./mega.module.css";
 
-/* ———————————————— Featured pictures (real work or a colour word) ———————————————— */
+/* ———————————————— Previews (real work, or a colour word) ———————————————— */
 
 const INK = "#0b0d12";
 
-type Look = { kind: "media"; id: MediaKey } | { kind: "word"; word: string; bg: string; fg: string };
+/**
+ * One piece of work in a preview: the exact 640 px URL the registry decodes
+ * and the <img> shows; `whole`: a landscape piece (brand pages at 1.56, site
+ * stills at 1.6) that the 4:5 frame shows whole instead of cropping its words.
+ */
+type Pic = { src: string; title: string; cat: string; href: string; whole?: boolean; focus?: string };
 
 interface Feature {
   id: string;
-  look: Look;
-  href: string;
-  title: string;
-  cat: string;
+  /** newest first; the first shows on a row change, the rest relay on a dwell */
+  pics: Pic[];
+  /** an item with no real work: a flat colour word */
+  word?: NavWord;
 }
-
-const M = (id: MediaKey): Look => ({ kind: "media", id });
-const W = (word: string, bg: string, fg = INK): Look => ({ kind: "word", word, bg, fg });
-
-/** Service → the real project that shows it best (captions = real names only) */
-const SERVICE_FEATURE: Record<string, Omit<Feature, "id">> = {
-  "performance-marketing": {
-    look: M("performanceDash"),
-    href: "/services/performance-marketing",
-    title: "Performance Marketing",
-    cat: "Meta + Google ads, tracked to revenue",
-  },
-  "social-media-marketing": {
-    look: M("socialTailor"),
-    href: "/work/tailor-on-wheels-social",
-    title: "Tailor on Wheels",
-    cat: "Social media campaign",
-  },
-  seo: {
-    look: W("seo", "#4cc9ff"),
-    href: "/services/seo",
-    title: "SEO & AI Search",
-    cat: "Rank on Google, get cited in AI answers",
-  },
-  branding: {
-    look: M("kursiiStorefront"),
-    href: "/work/kursii-seating-brand-identity",
-    title: "Kursii",
-    cat: "Brand identity",
-  },
-  "packaging-design": { look: M("teaCup"), href: "/work/tea-today-packaging", title: "Tea Today", cat: "Packaging · UAE" },
-  // A still of the reel (poster), never a player: no video budget in the menu
-  "video-production": {
-    look: M("kursiiReelStudio"),
-    href: "/work/kursii-product-films",
-    title: "Kursii",
-    cat: "Product reels",
-  },
-  // No real AI film on file yet: a colour block that opens the showcase
-  "ai-video-production": {
-    look: W("ai video", "#ffd23f"),
-    href: "/ai-videos",
-    title: "AI video showcase",
-    cat: "Every film labelled as AI-made",
-  },
-  "web-development": { look: M("hilineLaptop"), href: "/work/hiline-website", title: "Hiline", cat: "Real-estate website" },
-  "ecommerce-development": {
-    look: M("proteinTablet"),
-    href: "/work/proteinuts-ecommerce",
-    title: "Proteinuts",
-    cat: "E-commerce store",
-  },
-  "ui-ux-design": {
-    look: M("skymarkMobile"),
-    href: "/work/skymark-education-website",
-    title: "Skymark Education",
-    cat: "UI/UX + website",
-  },
-  "crm-development": {
-    look: M("accoundingsDash"),
-    href: "/work/accounts-crm-dashboard",
-    title: "Branch Accounts CRM",
-    cat: "Custom CRM",
-  },
-  "custom-software-development": {
-    look: W("portals", "#4cc9ff"),
-    href: "/case-studies/reelsbuddy",
-    title: "ReelsBuddy",
-    cat: "Our own product · internal platform",
-  },
-  "app-development": {
-    look: M("proteinMobileAlt"),
-    href: "/work/proteinuts-ecommerce",
-    title: "Proteinuts",
-    cat: "Mobile storefront",
-  },
-  // The pillar itself, like SEO and performance: ZAJEL's page stays unlinked until its
-  // written permission (PENDING-FROM-FOUNDER #25), and this client menu can't read IS_LIVE
-  "it-support": {
-    look: W("it support", "#3cd282"),
-    href: "/services/it-support",
-    title: "IT Support",
-    cat: "Devices, email and backups for teams in Kerala and the UAE",
-  },
-};
-
-/** Industry → real project in that industry, or a word block + its playbook */
-const INDUSTRY_FEATURE: Record<string, { look: Look; href?: string; title?: string; cat?: string }> = {
-  "real-estate": { look: M("hilineLaptop"), href: "/work/hiline-website", title: "Hiline", cat: "Real-estate website" },
-  healthcare: { look: W("health", "#4cc9ff") },
-  education: {
-    look: M("skymarkLaptop"),
-    href: "/work/skymark-education-website",
-    title: "Skymark Education",
-    cat: "Study-abroad website",
-  },
-  "restaurants-cafes": {
-    look: M("teaSign"),
-    href: "/work/tea-today-brand-identity",
-    title: "Tea Today",
-    cat: "Café identity · UAE",
-  },
-  "hotels-tourism": {
-    look: M("socialKuruva"),
-    href: "/work/kuruva-island-resort-social",
-    title: "Kuruva Island Resort",
-    cat: "Social media",
-  },
-  "retail-ecommerce": {
-    look: M("proteinTablet"),
-    href: "/work/proteinuts-ecommerce",
-    title: "Proteinuts",
-    cat: "E-commerce store",
-  },
-  jewellery: { look: W("gold", "#ffd23f") },
-  "construction-interiors": {
-    look: M("evergreenSpreads"),
-    href: "/work/evergreen-brand-print",
-    title: "Evergreen",
-    cat: "Brand & print",
-  },
-  automotive: { look: M("motoSignage"), href: "/work/moto-craze-brand-identity", title: "Moto Craze", cat: "Brand identity" },
-  "fashion-textiles": {
-    look: M("socialTailor"),
-    href: "/work/tailor-on-wheels-social",
-    title: "Tailor on Wheels",
-    cat: "Social campaign",
-  },
-  "fmcg-food-brands": { look: M("proteinJar"), href: "/work/proteinuts-packaging", title: "Proteinuts", cat: "Packaging" },
-  "beauty-wellness": { look: W("beauty", "#ff5b4a") },
-};
 
 type FeatureMap = ReadonlyMap<string, Feature>;
 
-/** Built once per props array (the server layout hands the same arrays every render) */
+/** Displayed at 272 CSS px: w_640 covers dpr 2 (≈ 25–40 KB each) */
+const PREVIEW_W = 640;
+
+/** Wider than this, a piece shows whole in the 4:5 frame (on the frame's own colour) */
+const WHOLE_OVER = 1.25;
+
+const pic = ([src, title, cat, href, ratio, focus]: NavSlide): Pic => ({
+  src: imageLoader({ src: unpackSrc(src), width: PREVIEW_W }),
+  title,
+  cat,
+  href,
+  ...(ratio && ratio > WHOLE_OVER ? { whole: true } : {}),
+  ...(focus ? { focus } : {}),
+});
+
+/** Built once per props object (the server layout hands the same objects every render) */
 const mapCache = new WeakMap<object, FeatureMap>();
 
-function servicesMap(services: NavService[]): FeatureMap {
-  let map = mapCache.get(services);
+function featureMap(
+  ids: { slug: string; name: string }[],
+  items: NavPreviews["services"] | undefined,
+  table: NavSlide[] | undefined,
+  fallback: (slug: string, name: string) => NavWord,
+): FeatureMap {
+  const key = (items ?? ids) as object;
+  let map = mapCache.get(key);
   if (!map) {
     map = new Map(
-      services.flatMap((sv): [string, Feature][] => {
-        const f = SERVICE_FEATURE[sv.slug];
-        return f ? [[sv.slug, { ...f, id: sv.slug }]] : [];
+      ids.map(({ slug, name }): [string, Feature] => {
+        const entry = items?.[slug];
+        if (Array.isArray(entry) && table) {
+          const pics = entry.map((i) => table[i]).filter(Boolean).map(pic);
+          if (pics.length) return [slug, { id: slug, pics }];
+        }
+        return [slug, { id: slug, pics: [], word: entry && !Array.isArray(entry) ? entry : fallback(slug, name) }];
       }),
     );
-    mapCache.set(services, map);
+    mapCache.set(key, map);
   }
   return map;
 }
 
-function industriesMap(industries: NavIndustry[]): FeatureMap {
-  let map = mapCache.get(industries);
-  if (!map) {
-    map = new Map(
-      industries.flatMap((i): [string, Feature][] => {
-        const f = INDUSTRY_FEATURE[i.slug];
-        if (!f) return [];
-        return [
-          [
-            i.slug,
-            {
-              id: i.slug,
-              look: f.look,
-              href: f.href ?? `/industries/${i.slug}`,
-              title: f.title ?? `${i.name} playbook`,
-              cat: f.cat ?? "Channels, budget and the first 90 days",
-            },
-          ],
-        ];
-      }),
-    );
-    mapCache.set(industries, map);
-  }
-  return map;
+function servicesMap(services: NavService[], previews?: NavPreviews): FeatureMap {
+  return featureMap(services, previews?.services, previews?.slides, (slug, name) => ({
+    word: name.toLowerCase().split(/\s/)[0],
+    bg: "#4cc9ff",
+    title: name,
+    cat: "See the service",
+    href: `/services/${slug}`,
+  }));
+}
+
+function industriesMap(industries: NavIndustry[], previews?: NavPreviews): FeatureMap {
+  return featureMap(industries, previews?.industries, previews?.slides, (slug, name) => ({
+    word: name.toLowerCase().split(/\s/)[0],
+    bg: "#4cc9ff",
+    title: `${name} playbook`,
+    cat: "Channels, budget and the first 90 days",
+    href: `/industries/${slug}`,
+  }));
 }
 
 const DEFAULT_SERVICE = "branding";
@@ -248,15 +150,6 @@ function actionFor(href: string) {
 }
 
 /* ———————————————— Preload registry (survives close/reopen) ———————————————— */
-
-/** Displayed at 272 CSS px: w_640 covers dpr 2 (≈ 25–40 KB each) */
-const PREVIEW_W = 640;
-
-function lookSrc(look: Look): string | null {
-  if (look.kind === "word") return null;
-  const item = media[look.id];
-  return item.kind === "video" ? cldPoster(item, PREVIEW_W) : cldUrl(item, PREVIEW_W);
-}
 
 interface Entry {
   /** Held so the decoded bitmap stays in the image cache */
@@ -285,20 +178,18 @@ function load(src: string, high: boolean): Entry {
 }
 
 /**
- * Warm one menu's pictures: the default item first at high priority, the
- * rest low. Called on the first pointerenter / focus of a trigger (before
- * the open delay) and at idle for the other menu. Idempotent.
+ * Warm one menu's pictures: each item's FIRST piece only (the relay's later
+ * pieces load only while resting on an item), the default item first at
+ * high priority, the rest low. Called on the first pointerenter / focus of
+ * a trigger (before the open delay) and at idle for the other menu.
+ * Idempotent.
  */
-export function preloadMenu(key: MenuKey, services: NavService[], industries: NavIndustry[]) {
+export function preloadMenu(key: MenuKey, services: NavService[], industries: NavIndustry[], previews?: NavPreviews) {
   if (typeof window === "undefined") return;
-  const map = key === "services" ? servicesMap(services) : industriesMap(industries);
+  const map = key === "services" ? servicesMap(services, previews) : industriesMap(industries, previews);
   const first = map.get(key === "services" ? serviceDefault(services) : industryDefault(industries));
-  const firstSrc = first ? lookSrc(first.look) : null;
-  if (firstSrc) load(firstSrc, true);
-  for (const f of map.values()) {
-    const src = lookSrc(f.look);
-    if (src) load(src, false);
-  }
+  if (first?.pics[0]) load(first.pics[0].src, true);
+  for (const f of map.values()) if (f.pics[0]) load(f.pics[0].src, false);
 }
 
 /**
@@ -306,18 +197,31 @@ export function preloadMenu(key: MenuKey, services: NavService[], industries: Na
  * the nav, so a menu may be next. Gives the first open a head start of a
  * few hundred ms without fetching whole menus for every pass over the bar.
  */
-export function preloadDefaults(services: NavService[], industries: NavIndustry[]) {
+export function preloadDefaults(services: NavService[], industries: NavIndustry[], previews?: NavPreviews) {
   if (typeof window === "undefined") return;
   const pairs: [FeatureMap, string][] = [
-    [servicesMap(services), serviceDefault(services)],
-    [industriesMap(industries), industryDefault(industries)],
+    [servicesMap(services, previews), serviceDefault(services)],
+    [industriesMap(industries, previews), industryDefault(industries)],
   ];
   for (const [map, id] of pairs) {
-    const f = map.get(id);
-    const src = f ? lookSrc(f.look) : null;
+    const src = map.get(id)?.pics[0]?.src;
     if (src) load(src, true);
   }
 }
+
+/* ———————————————— Open state, for the previews' relay (no React re-render) ———————————————— */
+
+const menuSignal = {
+  open: false,
+  shown: "services" as MenuKey,
+  subs: new Set<() => void>(),
+  set(open: boolean, shown: MenuKey) {
+    if (open === this.open && shown === this.shown) return;
+    this.open = open;
+    this.shown = shown;
+    for (const fn of this.subs) fn();
+  },
+};
 
 /* ———————————————— Shell ———————————————— */
 
@@ -330,6 +234,8 @@ export interface MegaMenuProps {
   services: NavService[];
   industries: NavIndustry[];
   markets: NavMarket[];
+  /** Real work per item, built on the server (layout → Header) */
+  previews?: NavPreviews;
   pathname: string;
   /** Close now (a link was followed, or focus left the menu) */
   onNavigate: () => void;
@@ -348,12 +254,19 @@ export const MegaMenu = memo(function MegaMenu({
   services,
   industries,
   markets,
+  previews,
   pathname,
   onNavigate,
   onHold,
   onRelease,
   onTabOut,
 }: MegaMenuProps) {
+  // the previews' relay sleeps while closed or while the other panel shows (no panel re-render)
+  useEffect(() => {
+    menuSignal.set(open, shown);
+  }, [open, shown]);
+  useEffect(() => () => menuSignal.set(false, menuSignal.shown), []);
+
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== "Tab") return;
     const slot = e.currentTarget.querySelector<HTMLElement>(`[data-key="${shown}"]`);
@@ -388,10 +301,16 @@ export const MegaMenu = memo(function MegaMenu({
       onBlur={onBlur}
     >
       <div id="mega-services" data-key="services" className={s.slot} inert={shown !== "services"}>
-        <ServicesPanel services={services} pathname={pathname} onNavigate={onNavigate} />
+        <ServicesPanel services={services} previews={previews} pathname={pathname} onNavigate={onNavigate} />
       </div>
       <div id="mega-industries" data-key="industries" className={s.slot} inert={shown !== "industries"}>
-        <IndustriesPanel industries={industries} markets={markets} pathname={pathname} onNavigate={onNavigate} />
+        <IndustriesPanel
+          industries={industries}
+          markets={markets}
+          previews={previews}
+          pathname={pathname}
+          onNavigate={onNavigate}
+        />
       </div>
     </div>
   );
@@ -404,16 +323,19 @@ const SERVICE_COLUMNS: PillarKey[][] = [["grow", "brand"], ["build"]];
 
 const ServicesPanel = memo(function ServicesPanel({
   services,
+  previews,
   pathname,
   onNavigate,
 }: {
   services: NavService[];
+  previews?: NavPreviews;
   pathname: string;
   onNavigate: () => void;
 }) {
   return (
     <Panel
-      features={servicesMap(services)}
+      panel="services"
+      features={servicesMap(services, previews)}
       initial={serviceDefault(services)}
       onNavigate={onNavigate}
       foot={
@@ -475,11 +397,13 @@ const ServicesPanel = memo(function ServicesPanel({
 const IndustriesPanel = memo(function IndustriesPanel({
   industries,
   markets,
+  previews,
   pathname,
   onNavigate,
 }: {
   industries: NavIndustry[];
   markets: NavMarket[];
+  previews?: NavPreviews;
   pathname: string;
   onNavigate: () => void;
 }) {
@@ -487,7 +411,8 @@ const IndustriesPanel = memo(function IndustriesPanel({
   const columns = [industries.slice(0, half), industries.slice(half)];
   return (
     <Panel
-      features={industriesMap(industries)}
+      panel="industries"
+      features={industriesMap(industries, previews)}
       initial={industryDefault(industries)}
       onNavigate={onNavigate}
       foot={
@@ -579,12 +504,14 @@ function Row({
  * nothing here calls setState.
  */
 function Panel({
+  panel,
   features,
   initial,
   onNavigate,
   foot,
   children,
 }: {
+  panel: MenuKey;
   features: FeatureMap;
   initial: string;
   onNavigate: () => void;
@@ -674,7 +601,7 @@ function Panel({
         <div className={s.body}>{children}</div>
         <div className={s.foot}>{foot}</div>
       </div>
-      <Preview ref={preview} features={features} initial={initial} onNavigate={onNavigate} />
+      <Preview ref={preview} panel={panel} features={features} initial={initial} onNavigate={onNavigate} />
     </div>
   );
 }
@@ -685,24 +612,100 @@ interface PreviewHandle {
   show: (id: string) => void;
 }
 
-type Layer = { k: number; id: string };
+/** A picture layer: which item, which of its pieces, and how it arrived */
+type Layer = { k: number; id: string; j: number; relay?: boolean };
+
+/** Resting on one item: its second piece loads at 0.9 s and enters at 2.2 s, then one every 2.6 s */
+const DWELL_LOAD = 900;
+const DWELL_FIRST = 2200;
+const STEP = 2600;
+const STEP_LOAD = 1400;
+
+/** Reduced motion or a lite device: the first piece only, as before */
+let reduceMq: MediaQueryList | null = null;
+const still = () => {
+  reduceMq ??= window.matchMedia("(prefers-reduced-motion: reduce)");
+  return reduceMq.matches || document.documentElement.dataset.perf === "lite";
+};
 
 const Preview = memo(function Preview({
   ref,
+  panel,
   features,
   initial,
   onNavigate,
 }: {
   ref: Ref<PreviewHandle>;
+  panel: MenuKey;
   features: FeatureMap;
   initial: string;
   onNavigate: () => void;
 }) {
-  // `id` drives the caption + link, `layers` the picture: they change together
-  const [view, setView] = useState<{ id: string; layers: Layer[] }>({ id: initial, layers: [] });
+  // `id` + `j` drive the caption + link, `layers` the picture: they change together
+  const [view, setView] = useState<{ id: string; j: number; layers: Layer[] }>({ id: initial, j: 0, layers: [] });
   const want = useRef<string | null>(null);
   const token = useRef(0);
   const seq = useRef(0);
+  /** What shows now (read by the relay's timers) */
+  const cur = useRef({ id: initial, j: 0 });
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const held = useRef(false);
+
+  const clearRelay = useCallback(() => {
+    for (const t of timers.current) clearTimeout(t);
+    timers.current = [];
+  }, []);
+
+  /** Put piece `j` of item `id` on top: a row change fades in (120 ms), a relay step slides in (360 ms) */
+  const commit = useCallback((id: string, j: number, relay: boolean, t: number) => {
+    if (t !== token.current) return; // a newer hover won
+    const k = ++seq.current;
+    cur.current = { id, j };
+    setView((v) => {
+      const top = v.layers[v.layers.length - 1];
+      if (top?.id === id && top.j === j) return v.id === id && v.j === j ? v : { id, j, layers: v.layers };
+      // Front + back only: the new picture comes in over the old one
+      return { id, j, layers: top ? [top, { k, id, j, relay }] : [{ k, id, j, relay }] };
+    });
+  }, []);
+
+  // asleep in a hidden tab too (a menu left open while the visitor switched tabs)
+  const active = useCallback(
+    () => menuSignal.open && menuSignal.shown === panel && !held.current && !still() && !document.hidden,
+    [panel],
+  );
+
+  /** Rest on the item on show: its next piece, one at a time, only for this item */
+  const dwell = useCallback(
+    (first: boolean) => {
+      clearRelay();
+      const { id, j } = cur.current;
+      const f = features.get(id);
+      if (!f || f.pics.length < 2 || !active()) return;
+      const t = token.current;
+      const nj = (j + 1) % f.pics.length;
+      const next = f.pics[nj];
+      const wait = first ? DWELL_FIRST : STEP;
+      const loadAt = first ? DWELL_LOAD : STEP - STEP_LOAD;
+      timers.current.push(
+        setTimeout(() => {
+          if (t === token.current && active()) load(next.src, false);
+        }, loadAt),
+        setTimeout(() => {
+          if (t !== token.current || !active()) return;
+          const entry = load(next.src, false);
+          const go = () => {
+            if (t !== token.current || !active() || cur.current.id !== id) return;
+            commit(id, nj, true, t);
+            dwell(false);
+          };
+          if (entry.done) go();
+          else void entry.ready.then(go);
+        }, wait),
+      );
+    },
+    [features, active, clearRelay, commit],
+  );
 
   const show = useCallback(
     (id: string) => {
@@ -710,24 +713,19 @@ const Preview = memo(function Preview({
       const f = features.get(id);
       if (!f) return;
       want.current = id;
+      clearRelay(); // a relay step for the previous item is cancelled, never awaited
       const t = ++token.current;
-      const commit = () => {
-        if (t !== token.current) return; // a newer hover won
-        const k = ++seq.current;
-        setView((v) => {
-          const top = v.layers[v.layers.length - 1];
-          if (top?.id === id) return v.id === id ? v : { id, layers: v.layers };
-          // Front + back only: the new picture fades in over the old one
-          return { id, layers: top ? [top, { k, id }] : [{ k, id }] };
-        });
+      const go = () => {
+        commit(id, 0, false, t);
+        if (t === token.current) dwell(true);
       };
-      const src = lookSrc(f.look);
-      if (!src) return commit();
+      const src = f.pics[0]?.src;
+      if (!src) return go();
       const entry = load(src, false);
-      if (entry.done) commit();
-      else void entry.ready.then(commit);
+      if (entry.done) go();
+      else void entry.ready.then(go);
     },
-    [features],
+    [features, clearRelay, commit, dwell],
   );
 
   useImperativeHandle(ref, () => ({ show }), [show]);
@@ -738,29 +736,73 @@ const Preview = memo(function Preview({
     show(initial);
   }, [initial, show]);
 
+  // Asleep while closed or while the other panel shows; reopening restarts the dwell on the piece on show
+  useEffect(() => {
+    let was = active();
+    const onSignal = () => {
+      const now = active();
+      if (now === was) return;
+      was = now;
+      if (now) dwell(true);
+      else clearRelay();
+    };
+    menuSignal.subs.add(onSignal);
+    document.addEventListener("visibilitychange", onSignal);
+    return () => {
+      menuSignal.subs.delete(onSignal);
+      document.removeEventListener("visibilitychange", onSignal);
+      clearRelay();
+    };
+  }, [active, dwell, clearRelay]);
+
+  // Holds: the pointer over the preview (what you click is what you saw) and keyboard focus on it
+  const hold = (on: boolean) => {
+    held.current = on;
+    if (on) clearRelay();
+    else dwell(false);
+  };
+
   const f = features.get(view.id);
   if (!f) return null;
   const top = view.layers.length - 1;
+  const p = f.pics[view.j] ?? f.pics[0];
+  const title = p?.title ?? f.word?.title ?? "";
+  const cat = p?.cat ?? f.word?.cat ?? "";
+  const href = p?.href ?? f.word?.href ?? "/";
 
   return (
-    <Link href={f.href} prefetch={false} onClick={onNavigate} className={s.preview}>
+    <Link
+      href={href}
+      prefetch={false}
+      onClick={onNavigate}
+      className={s.preview}
+      onPointerEnter={(e) => e.pointerType === "mouse" && hold(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && hold(false)}
+      onFocus={() => hold(true)}
+      onBlur={() => hold(false)}
+    >
       <span aria-hidden className={s.frame}>
         {view.layers.map((l, i) => {
-          const look = features.get(l.id)?.look;
+          const lf = features.get(l.id);
           return (
-            look && (
-              <span key={l.k} className={s.layer} data-top={i === top ? "" : undefined}>
-                <LookFill look={look} />
+            lf && (
+              <span
+                key={l.k}
+                className={s.layer}
+                data-top={i === top && !l.relay ? "" : undefined}
+                data-relay={i === top && l.relay ? "" : undefined}
+              >
+                <LookFill f={lf} j={l.j} />
               </span>
             )
           );
         })}
       </span>
       <span className={s.cap}>
-        <span className={s.capTitle}>{f.title}</span>
-        <span className={s.capCat}>{f.cat}</span>
+        <span className={s.capTitle}>{title}</span>
+        <span className={s.capCat}>{cat}</span>
         <span className={s.capGo}>
-          {actionFor(f.href)}
+          {actionFor(href)}
           <ArrowRight aria-hidden className={s.arrow} />
         </span>
       </span>
@@ -774,34 +816,45 @@ const WORD_EM: Record<string, number> = {
   gold: 2.03,
   health: 2.92,
   beauty: 3.27,
+  apps: 2.35,
   "ai video": 3.52,
   portals: 3.19,
   "it support": 4.3,
 };
 
-function LookFill({ look }: { look: Look }) {
-  if (look.kind === "word") {
-    const em = WORD_EM[look.word] ?? look.word.length * 0.52;
+function LookFill({ f, j }: { f: Feature; j: number }) {
+  const p = f.pics[j] ?? f.pics[0];
+  if (!p) {
+    const w = f.word;
+    if (!w) return null;
+    const em = WORD_EM[w.word] ?? w.word.length * 0.52;
     return (
-      <span className="@container absolute inset-0 block" style={{ background: look.bg, color: look.fg }}>
+      <span className="@container absolute inset-0 block" style={{ background: w.bg, color: w.fg ?? INK }}>
         <span
           className="absolute left-[7cqw] whitespace-nowrap font-semibold leading-none tracking-[-0.06em]"
           style={{
             fontSize: `min(58cqw, ${(86 / em).toFixed(2)}cqw)`,
             // Poppins descenders hang 0.27em below the baseline
-            bottom: /[gjpqy]/.test(look.word) ? "0.14em" : "0.05em",
+            bottom: /[gjpqy]/.test(w.word) ? "0.14em" : "0.05em",
           }}
         >
-          {look.word}
+          {w.word}
         </span>
       </span>
     );
   }
-  const src = lookSrc(look);
-  if (!src) return null;
   // A plain <img> on purpose: the exact URL the registry decoded, so it
   // paints from memory the moment it mounts (next/image would pick its own
   // srcset candidate and miss the preload).
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" decoding="async" draggable={false} className={s.img} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={p.src}
+      alt=""
+      decoding="async"
+      draggable={false}
+      className={p.whole ? `${s.img} ${s.whole}` : s.img}
+      style={p.focus && !p.whole ? { objectPosition: p.focus } : undefined}
+    />
+  );
 }

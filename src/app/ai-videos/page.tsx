@@ -144,7 +144,11 @@ export default function AiVideosPage() {
                 <Link href="/services/video-production" className={link}>
                   video production team
                 </Link>{" "}
-                shoots the rest.
+                shoots the rest. And some products are best rendered in 3D, like the{" "}
+                <Link href="/case-studies/bosq" className={link}>
+                  chair films we made for Bosq
+                </Link>
+                .
               </p>
             </div>
           </div>

@@ -136,6 +136,23 @@
 .img {
   object-fit: cover;
 }
+/* a moving cell (relay or living site) fills its picture box */
+.mover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: scale(1);
+}
+@media (max-width: 1023.98px) {
+  .wideOnly {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .narrowOnly {
+    display: none;
+  }
+}
 
 /* ———————————————— Reveal (once, lg only) ————————————————
    Below lg the chapters sit side by side in a swipe rail, where a card
@@ -151,7 +168,8 @@
     transition-delay: calc(var(--i, 0) * 70ms);
   }
   .word,
-  .img {
+  .img,
+  .mover {
     transition: transform 0.7s var(--ease-out-quint);
     transition-delay: calc(var(--i, 0) * 70ms + 80ms);
   }
@@ -165,7 +183,8 @@
   [data-armed] .chapter:not([data-on]) .pic {
     opacity: 0;
   }
-  [data-armed] .chapter:not([data-on]) .img {
+  [data-armed] .chapter:not([data-on]) .img,
+  [data-armed] .chapter:not([data-on]) .mover {
     transform: scale(1.06);
   }
 }

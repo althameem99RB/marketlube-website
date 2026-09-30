@@ -2,11 +2,20 @@
  * The story: chapters as an editorial scroll. Full chapters alternate text
  * and a real capture set on a flat colour mat (the colour doubles as the
  * chapter marker — no numbering). Runs of text-only chapters collapse into
- * a three-up row; `compact` chapters (ZAJEL) sit two-up with a photo.
+ * a three-up row; `compact` chapters sit two-up with a photo.
  * Special visuals: a plain cream text block for a chapter whose visual is
- * not ready (`pending`: no "coming soon" label, never a mock), a
- * typographic tile, and the labelled customs concept screen. A lone
- * text-only chapter gets a full-width statement row (SoloChapter).
+ * not ready (`pending`: no "coming soon" label, never a mock) and a
+ * typographic tile. A lone
+ * text-only chapter gets a full-width statement row (SoloChapter). A
+ * chapter with `reels` (VONA's Meta ads) gets its own block: the copy beside
+ * the lead pair of muted 9:16 previews, then the other cuts (ReelsChapter,
+ * CaseReels + ReelPlayer). Bosq's chapters add three more: `films` (whole
+ * product films across the mat, each with its full film a tap away:
+ * FilmsChapter, FilmMat + FullFilm), `gallery` (a captioned row of stills,
+ * GalleryChapter) and `pair` (two tall frames side by side on the mat).
+ * Skymark adds `clip`: one muted landscape preview on the mat in place of
+ * an image (ClipMat, its own ReelPlayer). A chapter may carry one text
+ * `link` (an https one opens in a new tab).
  *
  * Phones (< 768): each chapter shows its first paragraph; the rest of the
  * copy and any bullet list fold behind one "Read more" row (native
@@ -22,23 +31,63 @@ import type { CaseChapter, CaseImage, CaseStudy, CaseStudySlug } from "@/content
 import { Disclosure } from "@/components/ui/Disclosure";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
-import { CustomsConcept } from "./CustomsConcept";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { MotionControl, MotionGroup } from "@/components/work-slider/MotionGroup";
+import { SiteScroll } from "@/components/work-slider/SiteScroll";
+import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
+import { captureFor, siteProps } from "@/lib/work-slides";
+import { ClipMat, FilmMat, ReelMat, ReelStrip } from "./CaseReels";
+import { ReelPlayer } from "./ReelPlayer";
 import { Frame } from "./Frame";
 import { InView } from "./InView";
 import s from "./case.module.css";
 
-const SECOND: Record<CaseStudySlug, string> = {
+/** Third mat colour per story (a new slug falls back to cyan) */
+const SECOND: Partial<Record<CaseStudySlug, string>> = {
   xale: "#4cc9ff",
-  clarix: "#280cf2",
+  // the yellow of the hooks on Clarix's video covers, beside Clarix Purple (not a second purple)
+  clarix: "#ffd23f",
   diyes: "#ffd23f",
   "tasheel-moral-academy": "#ffd23f",
   willmount: "#3cd282",
   reelsbuddy: "#ff5b4a",
-  zajel: "#4cc9ff",
+  // ZAJEL's own deep green beside its bright green (the story colour) and cream
+  zajel: "#0a4d26",
+  "vona-school-of-design": "#4cc9ff",
+  bosq: "#4cc9ff",
+  // the sun yellow of the labels in Big Deals' films, beside its blue (not a second blue)
+  "big-deals-realtors": "#ffd23f",
+  // Skymark's own green beside its blue (the story colour) and cream
+  "skymark-education": "#6cb640",
+  // laterite red beside Luxart's gold: the stone its reels explain
+  "luxart-builders": "#a0492d",
+  // the blue of Yesjay's own YJ monogram, beside its yellow
+  yesjay: "#00a2e3",
+  // sun yellow beside the teal of the first website we designed for it (Hiline's own navy was about
+  // 1.5:1 on the page and vanished as a marker; a mat has to read as a colour block)
+  "hiline-developers": "#ffd23f",
 };
 const CREAM = "#f1ece2";
 
-export const inkOn = (bg: string) => (bg.toLowerCase() === "#280cf2" ? "#ffffff" : "#0b0d12");
+/** sRGB relative luminance of "#rrggbb" (WCAG 2) */
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((n) => {
+    const c = parseInt(hex.slice(n, n + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/**
+ * Ink for type on a flat colour block: white or near-black, whichever
+ * contrasts more (the blue #280cf2 and VONA's red #a62b33 take white; every
+ * light accent keeps the dark ink).
+ */
+export const inkOn = (bg: string) => {
+  const l = luminance(bg.toLowerCase());
+  return 1.05 / (l + 0.05) > (l + 0.05) / (luminance("#0b0d12") + 0.05) ? "#ffffff" : "#0b0d12";
+};
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 const paras = (body: string) => body.split(/\n\n+/).filter(Boolean);
 
@@ -162,6 +211,9 @@ export function Marker({ color, children, className }: { color: string; children
 
 type Block =
   | { type: "full"; chapter: CaseChapter; n: number }
+  | { type: "reels"; chapter: CaseChapter; n: number }
+  | { type: "films"; chapter: CaseChapter; n: number }
+  | { type: "gallery"; chapter: CaseChapter; n: number }
   | { type: "fullRail"; chapters: CaseChapter[]; n: number }
   | { type: "text"; chapters: CaseChapter[]; n: number }
   | { type: "compact"; chapters: CaseChapter[]; n: number };
@@ -169,24 +221,35 @@ type Block =
 /** Phones keep this many full chapters in the flow; the ones after ride a rail */
 const FULL_IN_FLOW = 2;
 
-function group(chapters: CaseChapter[]): Block[] {
+function group(chapters: CaseChapter[], inFlow = FULL_IN_FLOW): Block[] {
   const blocks: Block[] = [];
   chapters.forEach((c, n) => {
-    const visual = c.image || c.tile || c.pending || c.concept;
-    const kind: Block["type"] = c.compact ? "compact" : visual ? "full" : "text";
+    const visual = c.image || c.tile || c.pending || c.pair || c.clip;
+    const kind: Block["type"] = c.reels
+      ? "reels"
+      : c.films
+        ? "films"
+        : c.gallery
+          ? "gallery"
+          : c.compact
+            ? "compact"
+            : visual
+              ? "full"
+              : "text";
     const last = blocks[blocks.length - 1];
-    if (kind === "full") blocks.push({ type: "full", chapter: c, n });
+    if (kind === "full" || kind === "reels" || kind === "films" || kind === "gallery")
+      blocks.push({ type: kind, chapter: c, n });
     else if (last && last.type === kind) last.chapters.push(c);
     else blocks.push({ type: kind, chapters: [c], n });
   });
-  return railFull(blocks);
+  return railFull(blocks, inFlow);
 }
 
 /**
  * Full chapters past FULL_IN_FLOW that follow one another share one phone
  * rail (a lone one stays a plain chapter: a rail of one is no rail).
  */
-function railFull(blocks: Block[]): Block[] {
+function railFull(blocks: Block[], inFlow: number): Block[] {
   const out: Block[] = [];
   let seen = 0;
   for (const b of blocks) {
@@ -196,7 +259,7 @@ function railFull(blocks: Block[]): Block[] {
     }
     seen += 1;
     const last = out[out.length - 1];
-    if (seen <= FULL_IN_FLOW) out.push(b);
+    if (seen <= inFlow) out.push(b);
     else if (last?.type === "fullRail") last.chapters.push(b.chapter);
     else out.push({ type: "fullRail", chapters: [b.chapter], n: b.n });
   }
@@ -206,8 +269,8 @@ function railFull(blocks: Block[]): Block[] {
 }
 
 export function CaseChapters({ cs }: { cs: CaseStudy }) {
-  const palette = [cs.color, CREAM, SECOND[cs.slug]];
-  const blocks = group(cs.chapters);
+  const palette = [cs.color, CREAM, SECOND[cs.slug] ?? "#4cc9ff"];
+  const blocks = group(cs.chapters, cs.phoneInFlow);
   let full = 0;
 
   return (
@@ -219,6 +282,22 @@ export function CaseChapters({ cs }: { cs: CaseStudy }) {
             const flip = full % 2 === 1;
             full += 1;
             return <FullChapter key={b.n} c={b.chapter} color={color} flip={flip} />;
+          }
+          if (b.type === "reels") {
+            // takes the next mat colour in the cycle, like a full chapter
+            const color = palette[full % palette.length];
+            const flip = full % 2 === 1;
+            full += 1;
+            return <ReelsChapter key={b.n} c={b.chapter} color={color} flip={flip} />;
+          }
+          if (b.type === "films") {
+            // the films sit on the next mat colour in the cycle, like a full chapter
+            const color = palette[full % palette.length];
+            full += 1;
+            return <FilmsChapter key={b.n} c={b.chapter} color={color} />;
+          }
+          if (b.type === "gallery") {
+            return <GalleryChapter key={b.n} c={b.chapter} color={palette[(b.n + 1) % palette.length]} />;
           }
           if (b.type === "fullRail") {
             return (
@@ -269,8 +348,11 @@ export function CaseChapters({ cs }: { cs: CaseStudy }) {
                     <h2 className="mt-4 max-w-[20ch] text-balance text-h3 text-fg">{c.title}</h2>
                     <ChapterBody
                       body={c.body}
+                      points={c.points}
+                      color={palette[(b.n + j) % palette.length]}
                       pClassName="mt-4 max-w-[52ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-2"
                     />
+                    <ChapterLink c={c} />
                   </div>
                 ))}
               </RailBlock>
@@ -308,7 +390,7 @@ export function CaseChapters({ cs }: { cs: CaseStudy }) {
 }
 
 /**
- * A lone text chapter (DiYES, TasHeel and Willmount close on "What's next"):
+ * A lone text chapter (DiYES closes on "What's next", TasHeel on "For the next academy"):
  * a full-width statement row, title left and copy right, instead of one
  * narrow column in a three-up grid with two empty slots beside it.
  */
@@ -330,8 +412,40 @@ function SoloChapter({ c, color }: { c: CaseChapter; color: string }) {
           color={color}
           pClassName="mt-4 max-w-[60ch] text-pretty text-[1rem] leading-relaxed text-fg-2 md:mt-5 md:text-[1.0625rem]"
         />
+        <ChapterLink c={c} />
       </div>
     </InView>
+  );
+}
+
+/** A chapter's one text link (e.g. VONA → the Xale case study), under its copy; an https link opens in a new tab */
+function ChapterLink({ c }: { c: CaseChapter }) {
+  if (!c.link) return null;
+  if (/^https?:/.test(c.link.href)) {
+    return (
+      <p className="mt-5 md:mt-6">
+        <a
+          href={c.link.href}
+          target="_blank"
+          rel="noopener"
+          className={cn(s.hover, "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-fg")}
+        >
+          <span className={s.name}>{c.link.label}</span>
+          <ArrowUpRight aria-hidden className={cn(s.nudge, "size-4 shrink-0")} />
+        </a>
+      </p>
+    );
+  }
+  return (
+    <p className="mt-5 md:mt-6">
+      <Link
+        href={c.link.href}
+        className={cn(s.hover, "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-fg")}
+      >
+        <span className={s.name}>{c.link.label}</span>
+        <ArrowRight aria-hidden className={cn(s.nudge, "size-4 shrink-0")} />
+      </Link>
+    </p>
   );
 }
 
@@ -373,6 +487,7 @@ function FullChapter({
           color={color}
           pClassName="mt-4 max-w-[56ch] text-pretty text-[1rem] leading-relaxed text-fg-2 md:mt-5 md:text-[1.0625rem]"
         />
+        <ChapterLink c={c} />
       </div>
       <div className={cn(s.rise, "lg:col-span-7", railed && "max-md:order-first")} style={i(1)}>
         <Visual c={c} color={color} />
@@ -381,24 +496,159 @@ function FullChapter({
   );
 }
 
+/**
+ * A chapter whose visual is a set of vertical ad creatives (VONA): the copy
+ * beside the lead pair on its colour mat, then the other cuts as a titled
+ * row. One ReelPlayer drives every preview in it (play in view, at most two
+ * at once; reduced motion and Save-Data wait for a tap). Phones: copy, the
+ * pair (two-up), then the other cuts as a swipe rail.
+ */
+function ReelsChapter({ c, color, flip }: { c: CaseChapter; color: string; flip: boolean }) {
+  const reels = c.reels;
+  if (!reels) return null;
+  const id = chapterId(c);
+  return (
+    <div id={id} className={JUMP}>
+      <ReelPlayer className="flex flex-col gap-10 md:gap-16">
+        <InView className={cn(s.reveal, "grid items-center gap-6 md:gap-9 lg:grid-cols-12 lg:gap-12")}>
+          <div className={cn(s.rise, "lg:col-span-5", flip && "lg:order-last")} style={i(0)}>
+            <Marker color={color}>{c.eyebrow}</Marker>
+            <h2 className="mt-4 max-w-[17ch] text-balance text-h2 text-fg md:mt-5">{c.title}</h2>
+            <ChapterBody
+              body={c.body}
+              points={c.points}
+              color={color}
+              pClassName="mt-4 max-w-[56ch] text-pretty text-[1rem] leading-relaxed text-fg-2 md:mt-5 md:text-[1.0625rem]"
+            />
+            <ChapterLink c={c} />
+          </div>
+          <div className={cn(s.rise, "lg:col-span-7")} style={i(1)}>
+            <ReelMat reels={reels} color={color} ink={inkOn(color)} />
+            {/* no strip of other cuts (Big Deals' two films): the note sits under the pair */}
+            {!reels.more?.length && reels.note ? (
+              <p className="mt-3 max-w-[70ch] text-pretty text-[0.8125rem] leading-snug text-fg-3">{reels.note}</p>
+            ) : null}
+          </div>
+        </InView>
+        {reels.more?.length ? (
+          <InView className={cn(s.reveal)}>
+            <div className={s.rise}>
+              <ReelStrip reels={reels} id={id} color={color} />
+            </div>
+          </InView>
+        ) : null}
+      </ReelPlayer>
+    </div>
+  );
+}
+
+/**
+ * The head of a wide block (films, gallery): title on the left, the copy on
+ * the right (lg), like a statement row; stacked below lg.
+ */
+function WideHead({ c, color }: { c: CaseChapter; color: string }) {
+  return (
+    <InView className={cn(s.reveal, "grid gap-x-12 lg:grid-cols-12")}>
+      <div className={cn(s.rise, "lg:col-span-5")} style={i(0)}>
+        <Marker color={color}>{c.eyebrow}</Marker>
+        <h2 className="mt-4 max-w-[17ch] text-balance text-h2 text-fg md:mt-5">{c.title}</h2>
+      </div>
+      <div className={cn(s.rise, "lg:col-span-7 lg:pt-5")} style={i(1)}>
+        <ChapterBody
+          body={c.body}
+          points={c.points}
+          color={color}
+          pClassName="mt-4 max-w-[60ch] text-pretty text-[1rem] leading-relaxed text-fg-2 md:mt-5 md:text-[1.0625rem]"
+        />
+        <ChapterLink c={c} />
+      </div>
+    </InView>
+  );
+}
+
+/**
+ * Whole films (Bosq): the head, then the films across the chapter's colour
+ * mat (FilmMat), each with its full film a tap away (FullFilm). One
+ * ReelPlayer drives the previews: all three together from 768 px (they are
+ * one set), one at a time on phones; reduced motion and Save-Data wait for
+ * a tap.
+ */
+function FilmsChapter({ c, color }: { c: CaseChapter; color: string }) {
+  const films = c.films;
+  if (!films) return null;
+  const id = chapterId(c);
+  return (
+    <div id={id} className={JUMP}>
+      <ReelPlayer maxWide={films.items.length} className="flex flex-col gap-8 md:gap-12">
+        <WideHead c={c} color={color} />
+        <InView className={s.reveal}>
+          <div className={s.rise}>
+            <FilmMat films={films} id={id} color={color} ink={inkOn(color)} />
+            {films.note ? (
+              <p className="mt-3 max-w-[70ch] text-pretty text-[0.8125rem] leading-snug text-fg-3">{films.note}</p>
+            ) : null}
+          </div>
+        </InView>
+      </ReelPlayer>
+    </div>
+  );
+}
+
+/**
+ * A captioned row of stills (Bosq: frames from our films). lg: one row of
+ * six; md: three to a row; phones: a snap rail, two and a peek, with
+ * progress. Plain frames on the page, no mat: the stills carry the colour.
+ */
+function GalleryChapter({ c, color }: { c: CaseChapter; color: string }) {
+  const gallery = c.gallery;
+  if (!gallery) return null;
+  const id = chapterId(c);
+  const listId = `${id}-stills`;
+  const label = `${c.eyebrow}: stills`;
+  const cols = gallery.items.length >= 6 ? "lg:grid-cols-6" : "lg:grid-cols-4";
+  return (
+    <div id={id} className={cn(JUMP, "flex flex-col gap-8 md:gap-12")}>
+      <WideHead c={c} color={color} />
+      <InView className={cn(s.reveal, "relative")}>
+        <ul
+          id={listId}
+          data-rail-track=""
+          aria-label={label}
+          className={cn(RAIL, "max-md:gap-2.5 md:grid md:grid-cols-3 md:gap-x-3 md:gap-y-8", cols)}
+        >
+          {gallery.items.map((img, n) => (
+            <li key={img.src} className={cn(s.rise, "max-md:w-[44%] max-md:shrink-0 max-md:snap-start")} style={i(n)}>
+              <Frame
+                img={img}
+                aspect="9/16"
+                sizes="(min-width: 1600px) 250px, (min-width: 1024px) 16vw, (min-width: 768px) 31vw, 44vw"
+                boxClassName="rounded-[8px]"
+              />
+            </li>
+          ))}
+        </ul>
+        <SwipeRailControls
+          count={gallery.items.length}
+          listId={listId}
+          label={label}
+          progress
+          counter
+          arrows={false}
+          estimate={0.44}
+          className="md:hidden"
+        />
+        {gallery.note ? (
+          <p className="mt-4 text-pretty text-[0.8125rem] leading-snug text-fg-3 md:mt-6">{gallery.note}</p>
+        ) : null}
+      </InView>
+    </div>
+  );
+}
+
 const MAT = "p-[clamp(0.75rem,2.6vw,2.25rem)]";
 
 function Visual({ c, color }: { c: CaseChapter; color: string }) {
   const ink = inkOn(color);
-
-  if (c.concept === "customs-portal") {
-    return (
-      <figure>
-        <div className={cn("rounded-[12px]", MAT)} style={{ background: color, color: ink }}>
-          <p className="mb-3 text-[0.8125rem] font-semibold sm:mb-4">Concept screen · sample data</p>
-          <CustomsConcept />
-        </div>
-        <figcaption className="mt-3 text-[0.8125rem] leading-snug text-fg-3">
-          An illustrative concept with sample data, not ZAJEL&apos;s live system.
-        </figcaption>
-      </figure>
-    );
-  }
 
   if (c.tile) {
     return (
@@ -428,52 +678,138 @@ function Visual({ c, color }: { c: CaseChapter; color: string }) {
     );
   }
 
+  if (c.clip) {
+    // one landscape preview on the mat (Skymark's conclave film); its own player: play in view, pause off screen
+    return (
+      <ReelPlayer>
+        <ClipMat clip={c.clip} color={color} ink={ink} />
+      </ReelPlayer>
+    );
+  }
+
+  if (c.pair) {
+    const [one, two] = c.pair;
+    return (
+      <figure>
+        <div
+          className={cn("grid grid-cols-2 gap-[clamp(0.5rem,1.6vw,1.25rem)] rounded-[12px]", MAT)}
+          style={{ background: color }}
+        >
+          {[one, two].map((img) => (
+            <Frame
+              key={img.src}
+              img={img}
+              caption={false}
+              aspect="3/4"
+              sizes="(min-width: 1600px) 400px, (min-width: 1024px) 26vw, 44vw"
+              boxClassName="rounded-[6px] ring-black/10"
+            />
+          ))}
+        </div>
+        <figcaption className="mt-3 text-[0.8125rem] leading-snug text-fg-3">
+          {one.caption} · {two.caption}
+          {one.kind === "frame" ? <span className="text-fg-4"> · Frames from the films</span> : null}
+        </figcaption>
+      </figure>
+    );
+  }
+
   if (!c.image) return null;
   const second = c.second;
   const phone = second ? isPortrait(second) : false;
+  // a still of a website we built (`live`, H19) becomes the site itself, scrolling (captureFor applies the ZAJEL gate)
+  const mainCap = liveCapture(c.image);
+  const secondCap = second ? liveCapture(second) : undefined;
+  const mainSizes = second
+    ? phone
+      ? "(min-width: 1600px) 640px, (min-width: 1024px) 41vw, 72vw"
+      : "(min-width: 1600px) 690px, (min-width: 1024px) 44vw, 77vw"
+    : "(min-width: 1600px) 820px, (min-width: 1024px) 52vw, 92vw";
+  const secondSizes = phone ? "(min-width: 1024px) 200px, 24vw" : "(min-width: 1024px) 420px, 46vw";
+  // one Pause for the figure, on its caption line (the phone inset would cover a browser bar's control)
+  const alive = Boolean(mainCap || secondCap);
 
-  return (
+  const figure = (
     <figure>
       <div
         className={cn("relative rounded-[12px]", MAT, second && !phone && "pb-[18%]")}
         style={{ background: color }}
       >
-        <Frame
-          img={c.image}
-          caption={false}
-          aspect={clampRatio(c.image)}
-          sizes="(min-width: 1600px) 820px, (min-width: 1024px) 52vw, 92vw"
-          className={second ? (phone ? "w-[78%]" : "w-[84%]") : undefined}
-          boxClassName="rounded-[6px] ring-black/10"
-        />
+        {mainCap ? (
+          <SiteScroll
+            site={siteProps(mainCap, deviceOf(c.image), { alt: true, domain: true })}
+            frame={isPortrait(c.image) ? "phone" : "browser"}
+            sizes={mainSizes}
+            className={second ? (phone ? "w-[78%]" : "w-[84%]") : undefined}
+          />
+        ) : (
+          <Frame
+            img={c.image}
+            caption={false}
+            aspect={clampRatio(c.image)}
+            sizes="(min-width: 1600px) 820px, (min-width: 1024px) 52vw, 92vw"
+            className={second ? (phone ? "w-[78%]" : "w-[84%]") : undefined}
+            boxClassName="rounded-[6px] ring-black/10"
+          />
+        )}
         {second ? (
           <div
             className={cn(
-              "absolute bottom-[clamp(0.5rem,2vw,1.75rem)] right-[clamp(0.5rem,2vw,1.75rem)] rounded-[9px] p-1 sm:p-1.5",
+              "absolute bottom-[clamp(0.5rem,2vw,1.75rem)] right-[clamp(0.5rem,2vw,1.75rem)]",
+              // a living phone brings its own black bezel; a still sits on a mat-coloured edge
+              secondCap && phone ? "" : "rounded-[9px] p-1 sm:p-1.5",
               phone ? "w-[26%]" : "w-[52%]",
             )}
-            style={{ background: color }}
+            style={secondCap && phone ? undefined : { background: color }}
           >
-            <Frame
-              img={second}
-              caption={false}
-              aspect={phone ? "9/17" : "16/10"}
-              sizes={phone ? "(min-width: 1024px) 200px, 24vw" : "(min-width: 1024px) 420px, 46vw"}
-              boxClassName="rounded-[6px] ring-black/10"
-            />
+            {secondCap ? (
+              <SiteScroll
+                site={siteProps(secondCap, deviceOf(second), { alt: true, domain: true })}
+                frame={phone ? "phone" : "browser"}
+                // the inset keeps the still's shape, so the mat never grows
+                aspect={phone ? 9 / 17 : "viewport"}
+                sizes={secondSizes}
+              />
+            ) : (
+              <Frame
+                img={second}
+                caption={false}
+                aspect={phone ? "9/17" : "16/10"}
+                sizes={secondSizes}
+                boxClassName="rounded-[6px] ring-black/10"
+              />
+            )}
           </div>
         ) : null}
       </div>
-      <figcaption className="mt-3 text-[0.8125rem] leading-snug text-fg-3">
-        {c.image.caption}
-        {second?.caption ? <span className="text-fg-4"> · Inset: </span> : null}
-        {second?.caption}
+      <figcaption
+        className={cn(
+          "mt-3 text-[0.8125rem] leading-snug text-fg-3",
+          alive && "flex items-start justify-between gap-4",
+        )}
+      >
+        <span>
+          {c.image.caption}
+          {second?.caption ? <span className="text-fg-4"> · Inset: </span> : null}
+          {second?.caption}
+        </span>
+        {alive ? <MotionControl label="the site preview" /> : null}
       </figcaption>
     </figure>
+  );
+
+  if (!alive) return figure;
+  // one Pause for the figure; a desktop and a phone frame of the same site scroll in step
+  return (
+    <MotionGroup>
+      {mainCap && secondCap ? <SiteScrollGroup mode="sync">{figure}</SiteScrollGroup> : figure}
+    </MotionGroup>
   );
 }
 
 const isPortrait = (img: CaseImage) => !!img.width && !!img.height && img.height > img.width;
+const deviceOf = (img: CaseImage): "desktop" | "mobile" => (isPortrait(img) ? "mobile" : "desktop");
+const liveCapture = (img: CaseImage) => (img.live ? captureFor({ caseStudy: img.live }) : undefined);
 
 /** Keep very tall captures from towering over their text column */
 function clampRatio(img: CaseImage): string | undefined {

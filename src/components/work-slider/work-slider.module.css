@@ -1,0 +1,391 @@
+/*
+ * Work sliders (docs/progress/work-slider-spec.md section 3): drift rows and
+ * columns, relay cells, caption chips, the Pause control. Art direction v3:
+ * real work, flat colour, small editorial captions; no glows, glass or
+ * gradients. Everything that moves is transform (or opacity) only, and
+ * carries a transform at rest, so starting or stopping an animation never
+ * costs a layout.
+ */
+
+/* ———————————————— Pause / Play control (WCAG 2.2.2) ———————————————— */
+.ctrl {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 44px;
+  margin-block: -12px;
+  padding-inline: 2px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-fg-3);
+  cursor: pointer;
+  transition: color 0.15s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.ctrl svg {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ctrl:hover {
+    color: var(--color-fg);
+  }
+}
+.ctrlCream {
+  color: rgb(11 13 18 / 0.6);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ctrlCream:hover {
+    color: #0b0d12;
+  }
+}
+/* the server-rendered control (./static.tsx): its word and glyph follow data-paused */
+.staticCtrl [data-g="play"] {
+  display: none;
+}
+.staticCtrl[data-paused] [data-g="pause"] {
+  display: none;
+}
+.staticCtrl[data-paused] [data-g="play"] {
+  display: block;
+}
+/* shown only from a width where something moves (module classes: Tailwind's layered
+   utilities can't override this unlayered file) */
+@media (max-width: 639.98px) {
+  .upSm {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  .upMd {
+    display: none;
+  }
+}
+@media (max-width: 1023.98px) {
+  .upLg {
+    display: none;
+  }
+}
+/* nothing moves: nothing to pause */
+@media (prefers-reduced-motion: reduce) {
+  .ctrl {
+    display: none;
+  }
+}
+:global(html[data-perf="lite"]) .ctrl {
+  display: none;
+}
+
+/* ———————————————— Caption chip (on a picture) ———————————————— */
+.chip {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: block;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgb(11 13 18 / 0.7);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .chip {
+    left: 10px;
+    bottom: 10px;
+  }
+}
+
+/* chips of a relay cell: stacked, one visible, cross-fading with the pictures */
+.chips {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  pointer-events: none;
+}
+.chips .chip {
+  transition: opacity 0.3s ease-out;
+}
+
+/* ———————————————— Relay cell ———————————————— */
+.relay {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  /* its size comes from the tile, never its content: a container for the chip rule below */
+  container-type: inline-size;
+}
+/* a cell under 140 px (a phone's 80 px list thumbnail, the process cards' small cells):
+   a chip would cover the picture and truncate to nothing; the caption line names the work */
+@container (max-width: 139.98px) {
+  .chips {
+    display: none;
+  }
+}
+.layers {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  color: transparent;
+  /* the box is fixed: a new source (a relay change) never re-lays out anything */
+  contain: size;
+}
+.contain .img {
+  object-fit: contain;
+}
+
+/* ———————————————— Drift ———————————————— */
+/* a column fills its tile (the closing card): the frame sets the height */
+.column,
+.column .viewport {
+  height: 100%;
+}
+.viewport {
+  position: relative;
+  overflow: clip;
+}
+.track {
+  position: relative; /* offsetParent for item measurements */
+  display: flex;
+  width: max-content;
+  transform: translate(0px, 0px);
+}
+/* sizes per breakpoint (WorkDrift writes --h-* and --g-* on the root) */
+.row {
+  --h: var(--h-base);
+  --gap: var(--g-base);
+}
+.column {
+  --gap: var(--g-base);
+}
+@media (min-width: 640px) {
+  .row {
+    --h: var(--h-sm);
+    --gap: var(--g-sm);
+  }
+  .column {
+    --gap: var(--g-sm);
+  }
+}
+@media (min-width: 1024px) {
+  .row {
+    --h: var(--h-lg);
+  }
+}
+.row .media {
+  height: var(--h);
+  width: calc(var(--h) * var(--r, 1));
+}
+.column .media {
+  width: 100%;
+  aspect-ratio: var(--r, 1);
+}
+.column .track {
+  flex-direction: column;
+  width: 100%;
+  height: max-content;
+}
+.copy {
+  display: flex;
+  flex: none;
+  gap: var(--gap, 12px);
+  margin: 0;
+  padding: 0 var(--gap, 12px) 0 0;
+  list-style: none;
+}
+.column .copy {
+  flex-direction: column;
+  padding: 0 0 var(--gap, 8px);
+}
+.item {
+  position: relative;
+  display: block;
+  flex: none;
+}
+.column .item {
+  width: 100%;
+}
+.media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius, 8px);
+  background: var(--tile-bg, #141925);
+}
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.link {
+  display: block;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.link:focus-visible {
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.zoomable {
+  transform: scale(1);
+  transition: transform 0.22s var(--ease-out-quint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .zoomable {
+    transform: scale(1.03);
+  }
+}
+.cap {
+  display: block;
+  margin-top: 8px;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-fg-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cap strong {
+  font-weight: 500;
+  color: var(--color-fg-2);
+}
+
+/* Still row (reduced motion, lite, and below the `from` breakpoint): one copy, a swipeable snap row
+   that starts and snaps at the site edge, like the site's SwipeRail */
+.still .viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.still.row .viewport {
+  padding-inline: var(--pad-l) var(--pad-r);
+  scroll-padding-inline: var(--pad-l) var(--pad-r);
+}
+.still .viewport::-webkit-scrollbar {
+  display: none;
+}
+.still .track {
+  transform: none !important;
+}
+.still .track > :not(:first-child) {
+  display: none;
+}
+.still .item {
+  scroll-snap-align: start;
+}
+.still.column .viewport {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift .viewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .drift.row .viewport {
+    padding-inline: var(--pad-l) var(--pad-r);
+    scroll-padding-inline: var(--pad-l) var(--pad-r);
+  }
+  .drift .track {
+    transform: none !important;
+  }
+  .drift .track > :not(:first-child) {
+    display: none;
+  }
+  .drift .item {
+    scroll-snap-align: start;
+  }
+  .drift.column .viewport {
+    overflow: hidden;
+  }
+}
+:global(html[data-perf="lite"]) .drift .viewport {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+:global(html[data-perf="lite"]) .drift.row .viewport {
+  padding-inline: var(--pad-l) var(--pad-r);
+  scroll-padding-inline: var(--pad-l) var(--pad-r);
+}
+:global(html[data-perf="lite"]) .drift .track {
+  transform: none !important;
+}
+:global(html[data-perf="lite"]) .drift .track > :not(:first-child) {
+  display: none;
+}
+:global(html[data-perf="lite"]) .drift.column .viewport {
+  overflow: hidden;
+}
+
+/* ———————————————— Word tiles in a row ———————————————— */
+.word {
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+@media (min-width: 640px) {
+  .word {
+    padding: 20px;
+  }
+}
+@media (min-width: 768px) {
+  .word {
+    padding: 24px;
+  }
+}
+.wordText {
+  font-size: clamp(1.875rem, 1.6rem + 2vw, 3.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+/* phones: square word tiles, 4:5 from sm */
+@media (max-width: 639.98px) {
+  .row .wordItem {
+    --r: 1 !important;
+  }
+}
+
+/* ———————————————— Caption line with the control (above a row) ———————————————— */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 14px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-fg-3);
+}

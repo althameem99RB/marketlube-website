@@ -8,7 +8,7 @@
  * the author key as its id, so old /about#{key} links still land on it.
  * Crafts: no invented names, head-counts
  * or team photos. Image-led and plain: each craft shows real Marketlube
- * work (Kursii identity, a Kursii product reel, the Hiline site, the
+ * work (Kursii identity, a Bosq 3D product film, the Hiline site, the
  * campaign dashboard) or, for Strategy, a natural placeholder photograph
  * captioned by subject + credit. Name, one line and what it owns sit
  * below as text. A flat lime band recruits for /careers.
@@ -47,7 +47,7 @@ const LOOK: Record<string, { media?: MediaKey; photo?: Photo; frame: string; siz
     sizes: "(min-width: 1360px) 880px, (min-width: 1024px) 66vw, (min-width: 640px) 100vw, 82vw",
   },
   Video: {
-    media: "kursiiReelLime",
+    media: "bosqFilmLime",
     frame: cn("aspect-[3/2] sm:aspect-[4/5] lg:aspect-auto", ROW1),
     sizes: "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 82vw",
   },

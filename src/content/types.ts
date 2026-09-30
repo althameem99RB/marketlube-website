@@ -249,10 +249,24 @@ export interface Project {
    * /work page (one intent, one URL): cards link to /case-studies/{caseStudy}.
    */
   caseStudy?: CaseStudySlug;
+  /**
+   * A case study this project is one part of (Skymark: the website and the
+   * reels). Unlike `caseStudy`, the project keeps its own /work page; the
+   * page links to the full story.
+   */
+  story?: CaseStudySlug;
   /** A full, public film for a video project (VideoObject only for these) */
   film?: Film;
   /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
   updated?: string;
+  /**
+   * ISO date the project went on the site. The work sliders show new work
+   * first by it (src/lib/work-slides.ts: the first slots of every slider,
+   * for FRESH_DAYS days), so a new real project needs it to surface; without
+   * it the project sorts by its estimated `year`. Never a content-edit date
+   * (that is `updated`).
+   */
+  added?: string;
 }
 
 /* ———————————————————————— Industries ———————————————————————— */

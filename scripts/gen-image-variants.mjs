@@ -9,15 +9,17 @@
  * Vercel's `npm run build` triggers) and writes, for each image under
  * public/<dir>/…:
  *
- *   public/_img/<w>/<same path>      w ∈ 320 · 640 · 960 · 1280 · 2048
+ *   public/_img/<w>/<same path>      w ∈ 320 · 480 · 640 · 828 · 960 · 1080 · 1280 · 2048
  *
  * only for widths SMALLER than the original, same format (webp → webp, png →
  * png), and only when the variant saves at least 15 % of the original's
  * bytes (a near-copy isn't worth the deploy space; the original is served).
  * The widths are the ones the loader can actually ask for: next/image
- * requests deviceSizes 640–2048 + imageSizes ≤ 384, mapped up to the next
- * variant (≤320 → 320, 384/640 → 640, 750/828 → 960, 1080/1200 → 1280,
- * 1920/2048 → 2048). A 1600 step would never be requested.
+ * requests deviceSizes 640–2048 + imageSizes ≤ 480, mapped up to the next
+ * variant (≤320 → 320, 384/480 → 480, 640 → 640, 750/828 → 828, 1080 →
+ * 1080, 1200 → 1280, 1920/2048 → 2048), so a 2x screen gets close to twice
+ * a picture's CSS width, never a coarse step above it (push-3 budget #10).
+ * A 1600 step would never be requested.
  * Originals are kept. Widths that were skipped are served by a rewrite in
  * next.config.ts (/_img/<w>/<path> → /<path>, the original), so the loader
  * can map widths without knowing each file's size.
@@ -35,7 +37,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Keep in sync with VARIANT_WIDTHS in src/lib/image-loader.ts */
-export const WIDTHS = [320, 640, 960, 1280, 2048];
+export const WIDTHS = [320, 480, 640, 828, 960, 1080, 1280, 2048];
 /** Keep a variant only when it is at most this share of the original bytes */
 const MAX_SHARE = 0.85;
 const QUALITY = 80;

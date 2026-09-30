@@ -46,14 +46,13 @@ import { Button } from "@/components/ui/Button";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ease } from "@/components/motion/MotionProvider";
 import { OfficeStatus } from "@/app/contact/_components/OfficeStatus";
-import { media, cldSrc, type MediaKey } from "@/content/media";
 import { mainNav, pillars, site, type PillarKey } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { MegaMenu, preloadDefaults, preloadMenu } from "./MegaMenu";
-import type { MenuKey, NavIndustry, NavMarket, NavService } from "./navTypes";
+import type { MenuKey, NavIndustry, NavMarket, NavPreviews, NavRecent, NavService } from "./navTypes";
 import s from "./header.module.css";
 
-export type { NavIndustry, NavMarket, NavService } from "./navTypes";
+export type { NavIndustry, NavMarket, NavPreviews, NavRecent, NavService } from "./navTypes";
 
 type SheetSub = "services" | "industries" | "markets";
 
@@ -98,15 +97,6 @@ const PILLAR_TONE: Record<PillarKey, string> = {
   build: "#4cc9ff",
 };
 
-/** Real work for the mobile sheet rail */
-const SHEET_WORK: { media: MediaKey; slug: string; title: string; cat: string }[] = [
-  { media: "kursiiHero", slug: "kursii-seating-brand-identity", title: "Kursii", cat: "Brand identity" },
-  { media: "teaLogoOrange", slug: "tea-today-brand-identity", title: "Tea Today", cat: "Café identity" },
-  { media: "proteinJar", slug: "proteinuts-packaging", title: "Proteinuts", cat: "Packaging" },
-  { media: "hilineLaptop", slug: "hiline-website", title: "Hiline", cat: "Website" },
-  { media: "motoLogo", slug: "moto-craze-brand-identity", title: "Moto Craze", cat: "Brand identity" },
-];
-
 /* ———————————————— Desktop menu timing ———————————————— */
 
 /** Hover on a closed trigger before its menu opens (cancelled if the pointer leaves) */
@@ -134,10 +124,16 @@ export function Header({
   services,
   industries,
   markets = MARKETS,
+  previews,
+  recent = [],
 }: {
   services: NavService[];
   industries: NavIndustry[];
   markets?: NavMarket[];
+  /** The mega menu's real-work previews (server-built: src/lib/work-slides.ts navPreviews) */
+  previews?: NavPreviews;
+  /** The phone sheet's "Recent work" rail (server-built: recentWork()) */
+  recent?: NavRecent[];
 }) {
   const pathname = usePathname();
   const [nav, setNav] = useState<MenuState>({ menu: null, shown: "services", fresh: true });
@@ -210,7 +206,7 @@ export function Header({
       armedRef.current = true;
       setArmed(true);
     }
-    preloadMenu(key, services, industries);
+    preloadMenu(key, services, industries, previews);
   };
 
   /** Scroll → data attributes. Called from Lenis' scroll event only. */
@@ -273,14 +269,14 @@ export function Header({
   useEffect(() => {
     if (!opened) return;
     const other: MenuKey = nav.shown === "services" ? "industries" : "services";
-    const run = () => preloadMenu(other, services, industries);
+    const run = () => preloadMenu(other, services, industries, previews);
     if (typeof window.requestIdleCallback === "function") {
       const id = window.requestIdleCallback(run, { timeout: 1500 });
       return () => window.cancelIdleCallback(id);
     }
     const id = setTimeout(run, 400);
     return () => clearTimeout(id);
-  }, [opened, nav.shown, services, industries]);
+  }, [opened, nav.shown, services, industries, previews]);
 
   // Keyboard-opened panels take focus so Tab walks the panel, not the nav
   useEffect(() => {
@@ -397,7 +393,7 @@ export function Header({
             ref={navRef}
             aria-label="Main"
             className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 lg:flex"
-            onPointerEnter={(e) => e.pointerType !== "touch" && preloadDefaults(services, industries)}
+            onPointerEnter={(e) => e.pointerType !== "touch" && preloadDefaults(services, industries, previews)}
           >
             {NAV.map((item) => {
               const active = isActive(item.href);
@@ -475,6 +471,7 @@ export function Header({
             services={services}
             industries={industries}
             markets={markets}
+            previews={previews}
             pathname={pathname}
             onNavigate={closeNow}
             onHold={hold}
@@ -498,6 +495,7 @@ export function Header({
             services={services}
             industries={industries}
             markets={markets}
+            recent={recent}
             isActive={isActive}
           />
         )}
@@ -513,6 +511,7 @@ function MobileSheet({
   services,
   industries,
   markets,
+  recent,
   isActive,
 }: {
   /** restore = hand focus back to the Menu button (not when a link navigates) */
@@ -520,6 +519,7 @@ function MobileSheet({
   services: NavService[];
   industries: NavIndustry[];
   markets: NavMarket[];
+  recent: NavRecent[];
   isActive: (href: string) => boolean;
 }) {
   const [expanded, setExpanded] = useState<SheetSub | null>(null);
@@ -730,7 +730,8 @@ function MobileSheet({
           })}
         </ul>
 
-        {/* Real work */}
+        {/* Real work, newest first (a still swipe row: a menu never auto-moves) */}
+        {recent.length > 0 && (
         <m.div {...rise(rows.length)} className="mt-9">
           <div className="mb-3 flex items-baseline justify-between">
             <p className="text-[0.8125rem] font-medium text-fg-2">Recent work</p>
@@ -739,11 +740,19 @@ function MobileSheet({
             </Link>
           </div>
           <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {SHEET_WORK.map((w) => (
-              <li key={w.slug} className="shrink-0 snap-start">
-                <Link href={`/work/${w.slug}`} onClick={go} className="block w-[9rem]">
+            {recent.map((w) => (
+              <li key={w.src} className="shrink-0 snap-start">
+                <Link href={w.href} onClick={go} className="block w-[9rem]">
                   <span className="relative block aspect-[4/5] overflow-hidden rounded-media bg-surface-1">
-                    <Image src={cldSrc(media[w.media])} alt={media[w.media].alt} fill sizes="144px" className="object-cover" />
+                    {/* a landscape piece shows whole on the card's own colour (a crop would cut its words) */}
+                    <Image
+                      src={w.src}
+                      alt={w.alt}
+                      fill
+                      sizes="144px"
+                      className={w.ratio && w.ratio > 1.25 ? "object-contain" : "object-cover"}
+                      style={w.focus && !(w.ratio && w.ratio > 1.25) ? { objectPosition: w.focus } : undefined}
+                    />
                   </span>
                   <span className="mt-2 block text-[0.875rem] font-medium leading-snug text-fg">{w.title}</span>
                   <span className="block text-[0.75rem] text-fg-3">{w.cat}</span>
@@ -752,6 +761,7 @@ function MobileSheet({
             ))}
           </ul>
         </m.div>
+        )}
 
         <m.div {...rise(rows.length + 1)} className="mt-7 grid gap-1 pb-2">
           <OfficeStatus />

@@ -25,6 +25,8 @@ import fold from "@/components/case-studies/case.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseHero, MetaLinks, type CoverMode } from "@/app/work/_components/CaseHero";
 import { CaseGallery } from "@/app/work/_components/CaseGallery";
+import { LivingSite } from "@/components/work-slider/LivingSite";
+import { captureFor } from "@/lib/work-slides";
 import { NextProject } from "@/app/work/_components/NextProject";
 import {
   artImageUrl,
@@ -45,6 +47,8 @@ import {
   serviceName,
 } from "@/app/work/_components/project-meta";
 import { getProject, projectIndustry, projects, projectYear, relatedProjects } from "@/content/projects";
+import { getCaseStudy } from "@/content/case-studies";
+import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { cn } from "@/lib/cn";
 import { media } from "@/content/media";
 import { buildMetadata, creativeWorkJsonLd } from "@/lib/seo";
@@ -102,6 +106,9 @@ export default async function ProjectPage({ params }: Params) {
     href: hasServicePage(s) ? `/services/${s}` : undefined,
   }));
   const industryHref = ind && hasIndustryPage(ind) ? `/industries/${ind}` : undefined;
+  // The case study this project is one part of (Skymark): linked from the credits and the closing links
+  const story = project.story && isCaseStudyLinkable(project.story) ? getCaseStudy(project.story) : undefined;
+  const storyHref = story ? `/case-studies/${story.slug}` : undefined;
 
   const ordered = orderProjects(withPage);
   const at = ordered.findIndex((p) => p.slug === project.slug);
@@ -158,8 +165,14 @@ export default async function ProjectPage({ params }: Params) {
             />
           ))
       : undefined;
+  // a site we built that the capture run recorded: its home page scrolls at the top of the gallery
+  // (a desktop frame and a phone), in place of the frozen captures of the same page (hscHomeLong and
+  // hscHomeMobile, furnixrHomeLong and furnixrHomeMobile)
+  const living = project.real ? captureFor({ project: project.slug }) : undefined;
   const gallery = project.gallery.filter(
-    (a) => !(mode === "reels" && a.type === "media" && projectReels(project).slice(0, 3).includes(a.key)),
+    (a) =>
+      !(mode === "reels" && a.type === "media" && projectReels(project).slice(0, 3).includes(a.key)) &&
+      !(living && a.type === "media" && (a.key.endsWith("HomeLong") || a.key.endsWith("HomeMobile"))),
   );
 
   // Every code-drawn mockup on the page (cover, gallery, related and next tiles):
@@ -189,6 +202,9 @@ export default async function ProjectPage({ params }: Params) {
     { label: "Market", value: <MetaLinks links={[{ name: project.location, href: market?.path }]} /> },
     ...(year ? [{ label: "Year", value: <span className="tnum">{year}</span> }] : []),
     { label: "Services", value: <MetaLinks links={services} />, wide: true },
+    ...(story && storyHref
+      ? [{ label: "Full story", value: <TextLink href={storyHref}>{`${story.name} case study`}</TextLink>, wide: true }]
+      : []),
   ];
 
   return (
@@ -287,7 +303,7 @@ export default async function ProjectPage({ params }: Params) {
       </section>
 
       {/* ——— Gallery ——— */}
-      {gallery.length > 0 && (
+      {(gallery.length > 0 || living) && (
         <section id="gallery" aria-labelledby="gallery-h" className="container-wide pb-[var(--space-section)]">
           <div className="mb-6 flex flex-col gap-1 border-t border-line pt-4 md:mb-9 md:flex-row md:items-baseline md:justify-between md:gap-8">
             <h2 id="gallery-h" className="text-[1.125rem] font-medium tracking-[-0.01em] text-fg md:text-[1.25rem]">
@@ -299,7 +315,8 @@ export default async function ProjectPage({ params }: Params) {
                 : `Code-drawn mockups for ${project.title}, an illustrative project, not client work.`}
             </p>
           </div>
-          <CaseGallery arts={gallery} title={project.title} concept={!project.real} />
+          {living && <LivingSite capture={living} className={gallery.length ? "mb-8 md:mb-12" : undefined} />}
+          {gallery.length > 0 && <CaseGallery arts={gallery} title={project.title} concept={!project.real} />}
         </section>
       )}
 
@@ -366,6 +383,11 @@ export default async function ProjectPage({ params }: Params) {
             <div className="mt-12 border-t border-line pt-5 md:mt-14">
               <p className="text-[0.875rem] text-fg-3">Explore what made it</p>
               <ul className="mt-3 flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:gap-x-8">
+                {story && storyHref && (
+                  <li>
+                    <TextLink href={storyHref}>{`The full ${story.name} story`}</TextLink>
+                  </li>
+                )}
                 {services
                   .filter((s) => s.href)
                   .map((s) => (
@@ -413,9 +435,11 @@ export default async function ProjectPage({ params }: Params) {
         />
       )}
 
+      {/* the project's own client never shows in its closing card (CTABand hideClients) */}
       <CTABand
         title="Want work like this?"
         lead="Tell us what you're building and we'll come back with a plan, a timeline and a quote within 48 hours."
+        hideClients={[...new Set([project.client, project.title])]}
       />
     </>
   );

@@ -1,0 +1,67 @@
+/**
+ * A website we built, alive: its home page scrolling in a browser window,
+ * the same page on a phone beside it scrolling in step (a sync pair: one
+ * mover), a caption line with the capture's date and a quiet Pause.
+ * Server component: pass a capture chosen with captureFor() (src/lib/
+ * work-slides.ts applies the ZAJEL and hold gates). Below md only the
+ * browser window shows. Used on /work/<slug>; the case-study pages can use
+ * it the same way (docs/progress/site-scroll-api.md 6).
+ *
+ * Crisp at 2x: the desktop capture is 1200 px wide, so on a 2x screen the
+ * browser window stops at 600 CSS px (the phone beside it at 185, the same
+ * height) until the capture run adds a 2x desktop file; 1x screens keep
+ * the full width. The page is described once (the browser window's alt);
+ * the phone beside it is the same page, decorative. The figure is named by
+ * its caption text alone (aria-labelledby), not by the Pause beside it.
+ */
+import type { ReactNode } from "react";
+import type { SiteCapture } from "@/lib/site-captures";
+import { siteProps } from "@/lib/work-slides";
+import { cn } from "@/lib/cn";
+import { MotionControl, MotionGroup } from "./MotionGroup";
+import { SiteScroll } from "./SiteScroll";
+import { SiteScrollGroup } from "./SiteScrollGroup";
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "furnixr.com, September 2026 · scrolling through the home page"; ZAJEL: brand only, never a domain */
+export function livingCaption(c: SiteCapture): string {
+  const [y, m] = c.captured.split("-").map(Number);
+  const when = `${MONTHS[(m || 1) - 1]} ${y}`;
+  if (c.gate === "zajel" || !c.domain) return `${c.brand} · new website (in progress), ${when}`;
+  return `${c.domain}, ${when} · scrolling through the home page`;
+}
+
+/** 2x screens: the 1200 px capture's own width, halved (Tailwind can't express a resolution query inline) */
+const CRISP = "[@media(min-width:768px)_and_(min-resolution:2dppx)]:grid-cols-[minmax(0,600px)_minmax(0,185px)] [@media(min-width:768px)_and_(min-resolution:2dppx)]:justify-start";
+
+export function LivingSite({ capture, caption, className }: { capture: SiteCapture; caption?: ReactNode; className?: string }) {
+  const desktop = siteProps(capture, "desktop", { alt: true, domain: true });
+  const mobile = siteProps(capture, "mobile");
+  const capId = `living-${capture.slug}-caption`;
+  return (
+    <MotionGroup>
+      {/* named by its caption alone (the Pause beside it is its own control) */}
+      <figure className={className} aria-labelledby={capId}>
+        <SiteScrollGroup mode="sync">
+          <div className={cn("grid items-end gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.3fr)] lg:gap-6", CRISP)}>
+            <SiteScroll
+              site={desktop}
+              frame="browser"
+              sizes="(min-width: 1360px) 940px, (min-width: 768px) 70vw, 100vw"
+              maxScreens={6}
+            />
+            {/* a plain wrapper: Tailwind's layered utilities can't hide the frame's own (module) display */}
+            <div className="max-md:hidden">
+              <SiteScroll site={mobile} frame="phone" sizes="(min-width: 1360px) 290px, (min-width: 768px) 22vw, 1px" maxScreens={6} />
+            </div>
+          </div>
+        </SiteScrollGroup>
+        <figcaption className="mt-3 flex items-center justify-between gap-4 text-[0.8125rem] leading-snug text-fg-3">
+          <span id={capId}>{caption ?? livingCaption(capture)}</span>
+          <MotionControl label="the site preview" />
+        </figcaption>
+      </figure>
+    </MotionGroup>
+  );
+}

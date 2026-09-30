@@ -14,6 +14,10 @@
 //                   lowered in proportion and the cut is encoded again (up to 4 tries)
 //   --crop x,y,w,h  crop rectangle in display pixels (after rotation) before scaling,
 //                   e.g. to cut a phone number off the bottom of a frame
+//   --source-timing keep the source's own frame times instead of a fixed rate. Use it for
+//                   variable-rate sources (screen or MediaRecorder recordings, e.g. the Luxart
+//                   reels): without it such a source is resampled to its nominal rate and
+//                   drops or doubles frames. Constant-rate sources come out the same either way.
 //
 //   Output: video track only (no audio), H.264 High, BT.709, keyframe every 2 s,
 //   fast-start (moov atom first, shouldOptimizeForNetworkUse), even dimensions.
@@ -25,6 +29,7 @@ import AVFoundation
 var inPath = "", outPath = ""
 var start = 0.0, durArg = -1.0, longSide = 960.0, fpsCap = 30.0, kbps = 1200.0, maxMB = 2.5
 var crop: CGRect? = nil
+var sourceTiming = false
 var pos: [String] = []
 var it = CommandLine.arguments.dropFirst().makeIterator()
 while let a = it.next() {
@@ -38,11 +43,12 @@ while let a = it.next() {
   case "--crop":
     let v = (it.next() ?? "").split(separator: ",").compactMap { Double($0) }
     if v.count == 4 { crop = CGRect(x: v[0], y: v[1], width: v[2], height: v[3]) }
+  case "--source-timing": sourceTiming = true
   default: pos.append(a)
   }
 }
 guard pos.count == 2 else {
-  FileHandle.standardError.write("usage: encode-preview <in> <out.mp4> [--start S] [--dur D] [--long PX] [--fps F] [--kbps K] [--max-mb M] [--crop x,y,w,h]\n".data(using: .utf8)!)
+  FileHandle.standardError.write("usage: encode-preview <in> <out.mp4> [--start S] [--dur D] [--long PX] [--fps F] [--kbps K] [--max-mb M] [--crop x,y,w,h] [--source-timing]\n".data(using: .utf8)!)
   exit(2)
 }
 inPath = pos[0]; outPath = pos[1]
@@ -85,6 +91,8 @@ func encode(bitrate: Double) async throws -> (Int, Int, Double, Double) {
   let comp = AVMutableVideoComposition()
   comp.renderSize = CGSize(width: outW, height: outH)
   comp.frameDuration = frameDur
+  // Frame times follow the source track (frameDuration then only fills empty edits).
+  if sourceTiming { comp.sourceTrackIDForFrameTiming = track.trackID }
   comp.instructions = [instr]
   comp.colorPrimaries = AVVideoColorPrimaries_ITU_R_709_2
   comp.colorTransferFunction = AVVideoTransferFunction_ITU_R_709_2

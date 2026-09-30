@@ -26,6 +26,13 @@
  * neither site credits us — so both stay un-featured until the founder
  * confirms scope and the QA fixes in docs/research/ecommerce.md §1e/§2e.
  *
+ * New work: set `added` (ISO, the day the project goes on the site) on
+ * every new entry. The work sliders show new work first by it, so a new
+ * project leads every slider it belongs to for its first weeks with no
+ * slider change; without it the project sorts by its estimated `year`.
+ * The older portfolio carries the day its pictures went up on Marketlube's
+ * Cloudinary (28 Jan 2025), the day it went on the old site.
+ *
  * Phase B fields (SEO-BUILD-BRIEF A8, A13, B5, B7):
  * - `locationVerified` stays UNSET on every project until the founder
  *   confirms the client's city. City pages (Kochi, the two Calicut pages)
@@ -59,6 +66,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "kursiiHero" },
@@ -68,7 +76,8 @@ export const realProjects: Project[] = [
       { type: "media", key: "kursiiBillboard" },
       { type: "media", key: "kursiiFleet" },
       { type: "media", key: "kursiiStationery" },
-      { type: "media", key: "kursiiReelLime" },
+      // the chair films once shown here are Bosq's 3D renders (docs/research/bosq.md), never Kursii's
+      { type: "media", key: "kursiiDining" },
     ],
     summary:
       "Kursii sells office and home seating. We built its identity around one idea, a chair drawn as the letter R, and carried it from a roadside billboard to the delivery truck.",
@@ -101,6 +110,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2024, // year: verify (dashboard shows 2024 data)
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "accoundingsDash" },
@@ -137,6 +147,7 @@ export const realProjects: Project[] = [
     market: "uae",
     location: "GCC",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "teaHero" },
@@ -176,9 +187,12 @@ export const realProjects: Project[] = [
     industry: "education",
     market: "kerala",
     location: "Kerala",
-    year: 2024, // year: verify
+    // skymark.in went live around 28 Feb 2025 (Wayback); the mockups reached our Cloudinary on 28 Jan 2025 (docs/research/skymark.md §2)
+    year: 2025,
+    added: "2025-01-28",
     template: "showcase",
     real: true,
+    story: "skymark-education",
     cover: { type: "media", key: "skymarkLaptop" },
     gallery: [
       { type: "media", key: "skymarkMobile" },
@@ -196,7 +210,8 @@ export const realProjects: Project[] = [
     ],
     outcome:
       "A responsive website with a clear promise, early proof and a simple enquiry path, built to be the digital front door for Skymark's students and their parents.",
-    stackUnverified: ["Figma", "Next.js", "Tailwind CSS"], // verify → move to `stack`
+    // the live skymark.in is a Vite + React app, so no Next.js (docs/research/skymark.md §7)
+    stackUnverified: ["Figma", "Tailwind CSS"], // verify → move to `stack`
     featured: true,
     accent: "#2f6fdb",
   },
@@ -215,6 +230,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "proteinJar" },
@@ -255,13 +271,17 @@ export const realProjects: Project[] = [
     industry: "real-estate",
     market: "kerala",
     location: "Kerala",
-    year: 2024, // year: verify
+    // hilinedevelopers.com was a parked domain on 9 and 11 Aug 2024 and our React app was live by 13 Dec 2024 (Wayback); the mockups reached our Cloudinary on 28 Jan 2025 (docs/research/hiline.md §2)
+    year: 2024,
+    added: "2025-01-28",
     template: "showcase",
     real: true,
+    // the whole engagement (first website, ads, Instagram, villa sales) is told in the case study; this page links to it
+    story: "hiline-developers",
     cover: { type: "media", key: "hilineLaptop" },
     gallery: [{ type: "media", key: "hilineMobile" }],
     summary:
-      "Hiline is a builder whose promise is 'Building Your Tomorrow'. We designed a website that leads with the home buyers imagine ('Your Dream Place' over a villa at dusk), then walks them through projects and services.",
+      "Hiline is a builder whose promise is 'Building Your Tomorrow'. We designed its first website, which leads with the home buyers imagine ('Your Dream Place' over a villa at dusk), then walks them through projects and services.",
     challenge:
       "Home buyers, often including families deciding from abroad, judge a builder by its website long before they visit a site. Hiline needed an online presence that felt aspirational and trustworthy, and presented both its projects and its property management service clearly.\n\nThe site had to showcase a growing portfolio without becoming cluttered, and work beautifully on a phone, where most property browsing now happens.",
     approach: [
@@ -271,10 +291,12 @@ export const realProjects: Project[] = [
       { title: "Services explained", body: "A dedicated property management section that explains how Hiline keeps owners' homes well maintained and managed." },
     ],
     outcome:
-      "A responsive website that serves as Hiline's first impression for buyers and owners, with an aspirational hero, a project gallery and a clear services story.",
-    stackUnverified: ["Figma", "Next.js", "Tailwind CSS"], // verify → move to `stack`
+      "A responsive first website for Hiline, live by December 2024, with an aspirational hero, a project gallery and a clear services story for buyers and owners. Hiline has since moved to a new website built by another team.",
+    // the archived site is a React + Vite app, not Next.js (Wayback, docs/research/hiline.md §1)
+    stackUnverified: ["Figma", "React", "Vite", "Tailwind CSS"], // verify → move to `stack`
     featured: true,
     accent: "#1fa2c7",
+    updated: "2026-09-30",
   },
 
   /* ——— Moto Craze — identity ——— */
@@ -291,6 +313,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2023, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "motoSignage" },
@@ -317,41 +340,68 @@ export const realProjects: Project[] = [
     accent: "#f7d117",
   },
 
-  /* ——— Evergreen — print ——— */
+  /* ——— Evergreen: videos, social, ads, Google Workspace and print (founder, 30 Sep 2026) ——— */
+  // Scope from the founder's answer of 30 Sep 2026: "we did, their videos, marketing, social media
+  // handles, ads, google workspace setup", alongside the print already shown. No metrics, dates,
+  // ad platforms or tools beyond that. Evergreen is a separate client from Bosq (docs/research/bosq.md).
+  // The social posts keep their own page (evergreen-social), so this entry doesn't repeat its
+  // pictures or take its card on /services/social-media-marketing: no social service or category here.
   {
     slug: "evergreen-brand-print",
     title: "Evergreen",
     client: "Evergreen",
-    tagline: "Brochures and stationery for a master craftsman in furniture.",
+    tagline: "Videos, ads, print and a Google Workspace setup for a furniture maker.",
     category: "branding",
-    categories: ["branding", "packaging-print"],
-    deliverables: ["Company profile brochure", "Square brochure", "Letterhead", "Business cards", "Print layouts"],
-    services: ["branding", "packaging-design"],
+    categories: ["branding", "packaging-print", "video", "performance"],
+    deliverables: [
+      "Videos, including a 3D chair film",
+      "Social media management",
+      "Marketing and ads",
+      "Google Workspace setup",
+      "Company profile brochure",
+      "Square brochure",
+      "Letterhead and business cards",
+    ],
+    services: ["video-production", "performance-marketing", "it-support", "branding", "packaging-design"],
     industry: "construction-interiors",
     market: "kerala",
     location: "Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "evergreenCover" },
     gallery: [
+      { type: "media", key: "evergreenFilmStudio" },
       { type: "media", key: "evergreenBrochure" },
       { type: "media", key: "evergreenSpread" },
       { type: "media", key: "evergreenSpreads" },
       { type: "media", key: "evergreenStationery" },
     ],
     summary:
-      "Evergreen makes chairs and furniture for homes, offices and institutions under the line 'The master craftsman forever'. We designed its print collateral, from company profile brochures to a stationery set, in a deep, confident green.",
+      "Evergreen makes chairs and furniture for homes, offices and institutions under the line 'The master craftsman forever'. We made its videos, including a 3D film of a mesh office chair, ran its marketing, social media handles and ads, set up its Google Workspace and designed its brochures and stationery.",
     challenge:
-      "Furniture makers who sell to offices, schools and institutions win much of their work in proposals and meetings, where the company profile does a lot of the talking. Evergreen needed collateral that looked as well made as its furniture.\n\nThe brief covered a profile that could introduce the business, its reach and its clientele in a few spreads, plus everyday stationery in the same visual language.",
+      "Furniture makers who sell to homes, offices and institutions meet their buyers in many places before a chair is ever tried: a video, a post, an ad, a proposal, an email. Each one has to look as well made as the furniture.\n\nFor Evergreen, one team covered most of those places: its videos, its marketing, its social media handles and ads, the Google Workspace its team works in, and the company profile brochure and stationery it takes into meetings.",
     approach: [
-      { title: "Green as a signature", body: "A deep forest green with a brighter leaf green for accents, anchored by the 'eg' monogram." },
-      { title: "A map to show reach", body: "A dotted map of India on the opening spread, with the southern states Evergreen serves called out in green." },
-      { title: "Let the work breathe", body: "Full-bleed interior photography, generous white space and a few headline figures per spread, so the brochure reads like a portfolio." },
-      { title: "Stationery in the same key", body: "Letterhead and business cards that reuse the monogram and greens, so every touchpoint matches the brochure." },
+      {
+        title: "Videos, including a 3D chair film",
+        body: "One of the videos we made for Evergreen is a 3D product film of a black mesh office chair on a curved grey set. The chair was rendered, not photographed, and the film closes on Evergreen's logo and its line, 'the master craftsman forever!'",
+      },
+      {
+        title: "Social media and ads",
+        body: "We ran Evergreen's social media handles and its ads as part of its marketing. The posts, such as the 'cosy home' interiors series, have a page of their own: Evergreen Social.",
+      },
+      {
+        title: "Google Workspace setup",
+        body: "We set up Evergreen's Google Workspace: the IT side of the same engagement, handled by the team that ran its marketing.",
+      },
+      {
+        title: "Print in the same green",
+        body: "A company profile that opens on a dotted map of India with the southern states Evergreen serves in green, a square brochure with full-bleed interior photography, and letterhead and business cards, all in a deep forest green with the 'eg' monogram.",
+      },
     ],
     outcome:
-      "A print suite made up of a company profile brochure, a square brochure, letterhead and business cards, giving Evergreen a consistent, premium presence in every pitch and proposal.",
+      "One partner across Evergreen's videos, marketing, social media, ads and print, plus the Google Workspace setup its team works in. The print suite covers a company profile brochure, a square brochure, letterhead and business cards.",
     featured: true,
     accent: "#1f7a4d",
   },
@@ -370,6 +420,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "proteinTablet" },
@@ -393,41 +444,48 @@ export const realProjects: Project[] = [
     accent: "#9ccc3c",
   },
 
-  /* ——— Kursii — product films ——— */
+  /* ——— Bosq: 3D product films (docs/research/bosq.md) ——— */
+  // Replaces "kursii-product-films": every chair film on it ends on the BOSQ logo card, and
+  // none was Kursii's (the black chair on the curved set is Evergreen's). The proof lives on
+  // /case-studies/bosq, so this entry has no /work page (one intent, one URL) and
+  // /work/kursii-product-films redirects there (next.config.ts).
   {
-    slug: "kursii-product-films",
-    title: "Kursii Films",
-    client: "Kursii",
-    tagline: "Vertical product films that make each chair the hero.",
+    slug: "bosq-3d-chair-films",
+    title: "Bosq",
+    client: "Bosq",
+    tagline: "Three 3D product films for an office chair brand.",
     category: "video",
-    categories: ["video", "social"],
-    deliverables: ["Vertical product reels", "Set & lighting design", "Edit & colour grade"],
+    categories: ["video"],
+    deliverables: ["3D product films", "Virtual sets and lighting", "4K vertical masters"],
     services: ["video-production"],
-    industry: "retail-ecommerce",
+    industry: "construction-interiors", // Bosq sells office chairs and workstations; closest fit, verify
+    industryUnconfirmed: true,
     market: "kerala",
-    location: "Kerala",
-    year: 2024, // year: verify
+    location: "Kozhikode, Kerala",
+    year: 2024,
+    added: "2026-09-30",
+    // the three delivered files were all exported on 28 Dec 2024 (file metadata, read 30 Sep 2026)
+    yearVerified: true,
     template: "showcase",
     real: true,
-    cover: { type: "media", key: "kursiiReelStudio" },
+    cover: { type: "media", key: "bosqFilmLime" },
     gallery: [
-      { type: "media", key: "kursiiReelRed" },
-      { type: "media", key: "kursiiReelLime" },
-      { type: "media", key: "kursiiLogoStage" },
+      { type: "media", key: "bosqFilmRed" },
+      { type: "media", key: "bosqFilmGrey" },
     ],
     summary:
-      "A series of vertical product films for Kursii's chair range. Each film isolates one chair on a clean set so its colour, form and mechanism read in seconds on a phone.",
+      "Three vertical 3D product films for Bosq, an ergonomic office chair brand from Kozhikode: a red mesh task chair, a lime high-back and a grey high-back, each on its own virtual set and closing on the Bosq logo.",
     challenge:
-      "Office chairs are hard to sell in a feed. Most look alike in a catalogue photo. The mesh, the lumbar curve and the adjustable arms are what justify the price, and they disappear at thumbnail size.\n\nKursii needed short, vertical content that fits Reels and Shorts, looks as premium as its new identity, and can be produced chair by chair as the range grows.",
+      "Office chairs look alike in a catalogue photo. The mesh, the lumbar support, the adjustable arms and the base are what justify the price, and they vanish at thumbnail size.",
     approach: [
-      { title: "One chair, one film", body: "Every film is built around a single model, so there is never a question about what's being sold." },
-      { title: "Sets that match the brand", body: "Seamless white, soft grey and a dark curved stage. These neutral backdrops echo Kursii's monochrome identity and let the upholstery colour pop." },
-      { title: "Framed for 9:16", body: "Composed for vertical from the start, with the chair filling the frame and the backrest, seat and base each given their moment." },
-      { title: "A repeatable format", body: "A consistent look and pace, so new models drop into the series without a fresh creative brief each time." },
+      { title: "One chair, one film", body: "Each film is built around a single chair, so there is never a question about what's being shown." },
+      { title: "Three virtual sets", body: "A seamless white set, a sunlit room with leaf shadows and a dark concrete room with a stone plinth." },
+      { title: "The parts that matter", body: "The camera turns each chair, then closes in on the armrests, the mesh, the headrest and the base." },
     ],
     outcome:
-      "A library of vertical product films in the same visual language as the Kursii identity, ready for Reels, Shorts and the website. Among them are a red ergonomic chair, a lime mesh chair and a studio-set hero.",
-    accent: "#9aa4bf",
+      "Three vertical films, 2160 × 3840 at 60 frames a second, from 22 to 39 seconds long, each ending on the Bosq logo card.",
+    caseStudy: "bosq",
+    accent: "#f37321",
   },
 
   /* ——— Tea Today — packaging ——— */
@@ -444,6 +502,7 @@ export const realProjects: Project[] = [
     market: "uae",
     location: "GCC",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "teaBoxes" },
@@ -482,6 +541,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "motoWeb" },
@@ -519,8 +579,10 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
+    story: "skymark-education",
     cover: { type: "media", key: "reelEvent" },
     // reelPortrait carries the Skymark logo (conclave promo), so it lives here
     gallery: [
@@ -559,12 +621,15 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Calicut, Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
+    // the videos and ads for Big Deals are told in the case study; this page keeps the feed
+    story: "big-deals-realtors",
     cover: { type: "media", key: "socialBigDeals" },
     gallery: [],
     summary:
-      "Big Deals is a RERA-registered real estate firm based in Calicut, with branches across Kerala and an overseas branch in Dubai. We run a feed that mixes listing posts, Malayalam hooks and the people behind the firm.",
+      "Big Deals is a RERA-registered real estate firm based in Calicut, with branches across Kerala and an overseas branch in Dubai. We ran a feed that mixed listing posts, Malayalam hooks and the people behind the firm.",
     challenge:
       "Property buyers scroll past dozens of listings a day, and most realtor feeds look the same: a photo, a price and a phone number. Big Deals needed a feed that made listings easy to scan, felt local, and built trust in the team as well as the properties.\n\nWith buyers in Kerala and in the Gulf, the content had to work in both Malayalam and English.",
     approach: [
@@ -590,6 +655,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "evergreenFeed" },
@@ -621,6 +687,7 @@ export const realProjects: Project[] = [
     market: "qatar",
     location: "Doha, Qatar",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "socialBlazeemco" },
@@ -652,6 +719,7 @@ export const realProjects: Project[] = [
     market: "uae",
     location: "UAE",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "socialTailor" },
@@ -683,6 +751,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kochi, Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "socialDefzen" },
@@ -714,6 +783,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Wayanad, Kerala", // location: verify
     year: 2023, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "socialKuruva" },
@@ -745,6 +815,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2023, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "socialWillmount" },
@@ -754,9 +825,9 @@ export const realProjects: Project[] = [
     challenge:
       "Experiential travel is bought on emotion, and a feed of room photos doesn't sell it. Willmount needed content that made people want to be there for the view, the walk and the company, while keeping bookings and offers in sight.\n\nIt also had to hold an engaged audience's attention with a regular rhythm of fresh posts.",
     approach: [
-      { title: "Places with a name", body: "Destination posts like 'Chasing the sunset in Anjuruli' and Vagamon getaways that make each place feel specific." },
-      { title: "People in the frame", body: "Travellers, families and cyclists in the landscape, so viewers picture themselves there." },
-      { title: "Questions that spark replies", body: "Prompts like 'How did travelling change your life?' that invite comments and shares." },
+      { title: "Places with a name", body: "Destination posts like 'Chasing the sunset in Anjuruli' and Vagamon getaways that made each place feel specific." },
+      { title: "People in the frame", body: "Travellers, families and cyclists in the landscape, so viewers could picture themselves there." },
+      { title: "Questions that sparked replies", body: "Prompts like 'How did travelling change your life?' that invited comments and shares." },
       { title: "Seasonal campaigns", body: "'Winter is here' and summer offers in a consistent forest-green template." },
     ],
     outcome:
@@ -777,6 +848,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kochi, Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "socialShine" },
@@ -811,6 +883,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kerala",
     year: 2024, // year: verify
+    added: "2025-01-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "reelFestival" },
@@ -819,20 +892,20 @@ export const realProjects: Project[] = [
       { type: "media", key: "reelStreet" },
       { type: "media", key: "reelVillage" },
       { type: "media", key: "reelHills" },
-      { type: "media", key: "reelDark" },
+      // the "moody product teaser" once here is Bosq's grey chair film (a 3D render): see bosq-3d-chair-films
     ],
     summary:
-      "A showreel of short films made for different brands: a father and daughter, a streetwear portrait, a village story, misty tea hills, chenda drummers at a celebration and a moody product teaser. Together they show the range of looks our video team produces for social.",
+      "A showreel of short films made for different brands: a father and daughter, a streetwear portrait, a village story, misty tea hills and chenda drummers at a celebration. Together they show the range of looks our video team produces for social.",
     challenge:
-      "Every brand wants video now, but a reel only works if it feels native to the feed and true to the brand. Clients came to us needing everything from warm human stories to cinematic travel moments and high-contrast product teasers.\n\nThe brief across these projects was the same: short, vertical-first films with a strong opening frame, a clear mood and an edit that holds attention to the end.",
+      "Every brand wants video now, but a reel only works if it feels native to the feed and true to the brand. Clients came to us needing everything from warm human stories to cinematic travel moments and festival films.\n\nThe brief across these projects was the same: short, vertical-first films with a strong opening frame, a clear mood and an edit that holds attention to the end.",
     approach: [
       { title: "Story before spec", body: "Each film starts from a single human moment, such as a father and his daughter, a man at home or a walk through the hills." },
-      { title: "Light as the look", body: "Natural light and mist for travel pieces, warm tones for family stories and deep shadow for product teasers." },
+      { title: "Light as the look", body: "Natural light and mist for travel pieces, warm tones for family stories and portraits." },
       { title: "Kerala as the set", body: "Village homes, tea-covered hills and chenda drummers give the work a strong sense of place." },
       { title: "Cut for the platform", body: "Vertical 9:16 edits for Reels and Shorts, with landscape versions for events and YouTube." },
     ],
     outcome:
-      "A collection of vertical and landscape films spanning lifestyle, fashion, travel, culture and product, which gives a snapshot of the range Marketlube's video team produces.",
+      "A collection of vertical and landscape films spanning lifestyle, fashion, travel and culture, which gives a snapshot of the range Marketlube's video team produces.",
     accent: "#d98e4a",
   },
 
@@ -850,6 +923,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Ernakulam, Kerala",
     year: 2026, // products created Aug–Sep 2026; store live Sept 2026
+    added: "2026-09-28",
     yearVerified: true, // dated by the live store itself (docs/research/ecommerce.md)
     template: "showcase",
     real: true,
@@ -893,6 +967,7 @@ export const realProjects: Project[] = [
     market: "india", // location unknown — no address on the site; confirm with founder
     location: "India", // location: verify
     year: 2026, // store rebuilt Jun–Jul 2026 (new catalogue + collections); store itself dates from Mar 2024
+    added: "2026-09-28",
     template: "showcase",
     real: true,
     cover: { type: "media", key: "furnixrHome" },
@@ -937,6 +1012,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kochi and Calicut, Kerala", // from the case study's client facts; locationVerified stays unset until the founder confirms
     year: 2026, // first guides April 2026
+    added: "2026-09-28",
     yearVerified: true, // the guides are dated on clarixeducation.com (case study: "First guides April 2026")
     template: "showcase",
     real: true,
@@ -971,6 +1047,7 @@ export const realProjects: Project[] = [
     market: "kerala",
     location: "Kozhikode, Kerala", // Xale Private Limited's base (case study)
     year: 2026, // pages checked September 2026
+    added: "2026-09-28",
     template: "showcase",
     real: true,
     caseStudy: "xale",

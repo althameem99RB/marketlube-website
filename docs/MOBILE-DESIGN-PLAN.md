@@ -52,7 +52,7 @@ The dev server runs unminified React, so JS weight and LCP timings are **not** r
 | `/blog` | 10.2 | ≤ 7.5 | Latest 5.03 | — | — |
 | `/blog/digital-marketing-cost-kerala` | 26.4 | body unchanged | long-form (allowed) · Keep reading 1.59 | TOC rows 32–39 px, heading anchors 15×21, category 32 px | tables scroll with a hint ✓ |
 | `/about` | 17.4 | ≤ 11 | Crafts 3.78 · Story 2.29 · Hero 1.79 · Calicut 1.53 · History 1.51 · Steps 1.48 · Principles 1.31 | marquee pause 32 px, "Start with a call" 26 px | CTA at 721 px |
-| `/contact` | 9.2 | ≤ 7.5 | Hero + form 4.44 | — | **inputs 15 px (iOS zoom)**; WhatsApp button covers the form chips |
+| `/contact` | 9.2 | ≤ 3.5 (was 7.5; redesign 30 Sep) | Hero + form 4.44 | — | **inputs 15 px (iOS zoom)**; WhatsApp button covers the form chips |
 | `/digital-marketing-agency-dubai` | 19.1 | ≤ 11.5 | What we run 3.50 · Work 3.21 · Decoded 3.04 · Why 1.74 · Hero 1.69 | "All services" / "All work" 26 px | CTA at 668 px; 11 px caption |
 | Footer (every page) | **2.71–2.76** | ≤ 1.4 | — | email 29 px | 6 link lists stacked |
 
@@ -158,7 +158,7 @@ Today's distribution at 390: body text is 16 px (35–40% of characters) or 15 p
 - **Up to 2.0 screens** is allowed for the core index/proof content only: the `/work` grid, the `/blog` list, the `/industries` grid, a case-study gallery, and the contact form block.
 - **Exempt:** the article body. It still has to follow the TOC and table rules.
 - **Footer:** ≤ 1.4 screens.
-- **Page totals:** home ≤ 14.5 · `/services` ≤ 9 · service detail ≤ 10.5 · location ≤ 11.5 · `/industries` ≤ 7 · `/work` ≤ 11.5 · project ≤ 10.5 · case study ≤ 11 · about ≤ 11 · `/blog` ≤ 7.5 · contact ≤ 7.5.
+- **Page totals:** home ≤ 14.5 · `/services` ≤ 9 · service detail ≤ 10.5 · location ≤ 11.5 · `/industries` ≤ 7 · `/work` ≤ 11.5 · project ≤ 10.5 · case study ≤ 11 · about ≤ 11 · `/blog` ≤ 7.5 · contact ≤ 3.5.
 
 ### 3.4 Tap targets and thumb reach
 
@@ -456,12 +456,14 @@ P0 = ship first: defects and the biggest length wins on money pages. P1 = this w
 | 6 | `HowWeWork` | 1.48 | ≤ 1.1: steps as fold-out rows; "Start with a call" ≥ 44 px | P1 |
 | 7 | `Studio` ("Built in Calicut.") | 1.53 | ≤ 1.2: 16:9 photo, then clock + markets in 2 columns; buttons ≥ 44 px | P2 |
 
-### `/contact`: 9.2 → ≤ 7.5 (M5)
+### `/contact`: 9.2 → ≤ 3.5 (M5, then the "Pick, then talk" redesign, 30 Sep 2026)
+
+The redesign (docs/progress/contact-redesign-spec.md) cut the page to about 3.3 screens at 390, footer included, so the budget moved from 7.5 to 3.5.
 
 | # | Section | Now | Target | P |
 |---|---|---|---|---|
-| 1 | Hero + methods + `ContactForm` | 4.44; **inputs 15 px**; WhatsApp button over the chips | Inputs **16 px**. WhatsApp/Call/Email rows stay in the first screen (✓ at 609 px). WhatsApp button hidden (M1). The Kozhikode photo moves below the form. Service chips ≥ 44 px, submit ≥ 52 px, `enterkeyhint="send"` | **P0** |
-| 2 | `NextSteps` · offices | 0.93 · 1.05 | keep | – |
+| 1 | Hero + direct-line pills + brief (need blocks and the cream tile) | about 1.5 screens | Inputs **16 px**. WhatsApp/Call/Email pills in the first screen. WhatsApp button hidden (M1). The first row of need blocks ends above 664 px. Blocks ≥ 112 px, fields 48 px, Send 52 px. Enter in Name and WhatsApp moves on, Enter in Email ("send") sends | **P0** |
+| 2 | `NextSteps` (compact strip) | about 0.4 | keep | – |
 
 ### `/blog`: 10.2 → ≤ 7.5 (M5)
 
@@ -592,7 +594,7 @@ Six agents with **disjoint file ownership**. Nobody touches `src/components/art/
   - The filter bar and chapter rail sit at 0 when the header hides.
   - Parity holds.
 - **M5:**
-  - Page lengths: `/about` ≤ 11; `/contact` ≤ 7.5; `/blog` ≤ 7.5.
+  - Page lengths: `/about` ≤ 11; `/contact` ≤ 3.5; `/blog` ≤ 7.5.
   - Contact: 16 px inputs, and the WhatsApp button never overlaps the form.
   - Article: TOC rows ≥ 44 px, heading anchors hidden on touch, tables with a sticky first column.
   - Parity holds.

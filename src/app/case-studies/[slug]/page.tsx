@@ -23,7 +23,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { caseStudies, getCaseStudy, type CaseStudy } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { getService } from "@/content/services";
-import { SITE_URL, articleJsonLd, buildMetadata } from "@/lib/seo";
+import { ORG_ID, SITE_URL, articleJsonLd, buildMetadata } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -33,8 +33,96 @@ export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
 
+/** A real capture or a frame from our own film, never a stock photo, may be the share image */
 const heroImage = (cs: CaseStudy) =>
-  cs.hero.kind === "screenshot" ? `${SITE_URL}${cs.hero.src}` : undefined;
+  cs.hero.kind === "photo" ? undefined : `${SITE_URL}${cs.hero.src}`;
+
+/**
+ * The share card: the same hero, cropped to 1200 × 630 as a JPEG
+ * (public/case-studies/og/<slug>.jpg, made with sharp from the hero at its
+ * own crop position). LinkedIn's and WhatsApp's scrapers are where WebP
+ * cards most often come out blank, and the founder shares these pages there.
+ * A new study with a real hero needs its JPEG made the same way.
+ */
+const shareImage = (cs: CaseStudy) =>
+  cs.hero.kind === "photo" ? undefined : `${SITE_URL}/case-studies/og/${cs.slug}.jpg`;
+
+/** seconds → ISO 8601 duration (22 → "PT22S", 75 → "PT1M15S") */
+const isoDuration = (sec: number) => {
+  const m = Math.floor(sec / 60);
+  const r = Math.round(sec % 60);
+  return `PT${m ? `${m}M` : ""}${r || !m ? `${r}S` : ""}`;
+};
+
+/**
+ * VideoObject for each whole film that plays on the page (chapter `films`
+ * with `full`: Bosq). Muted previews and ad cuts never get one (PRACTICES
+ * §3): only a film a visitor can watch in full, with its real length and
+ * first public upload date. The page's Article lists them as its `video`.
+ */
+function filmNodes(cs: CaseStudy, path: string): Record<string, unknown>[] {
+  return cs.chapters
+    .flatMap((c) => c.films?.items ?? [])
+    .flatMap((r, n) =>
+      r.full
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "VideoObject",
+              "@id": `${SITE_URL}${path}#film-${n + 1}`,
+              name: `${cs.name}: ${r.title}`,
+              description: r.caption,
+              thumbnailUrl: `${SITE_URL}${r.poster}`,
+              contentUrl: r.full.src,
+              uploadDate: r.full.uploadDate,
+              duration: isoDuration(r.full.seconds),
+              width: r.full.width,
+              height: r.full.height,
+              creator: { "@id": ORG_ID },
+              ...(cs.entity ? { about: { "@id": `${SITE_URL}${path}#client` } } : {}),
+              inLanguage: "en-IN",
+            },
+          ]
+        : [],
+    );
+}
+
+/**
+ * The client as a full JSON-LD node (VONA: EducationalOrganization) when the
+ * content gives one: only facts the client publishes, never ratings or
+ * offers. The @id sits on our page, so it never claims to be the client's
+ * own entity id.
+ */
+function clientNode(cs: CaseStudy, path: string): Record<string, unknown> | undefined {
+  const e = cs.entity;
+  if (!e) return undefined;
+  return {
+    "@type": e.type,
+    "@id": `${SITE_URL}${path}#client`,
+    name: cs.org,
+    ...(e.legalName ? { legalName: e.legalName } : {}),
+    ...(e.alternateName?.length ? { alternateName: e.alternateName } : {}),
+    // the client's own site (Big Deals: bigdeals.pro), even when the page links its Instagram
+    url: e.url ?? cs.url,
+    ...(e.slogan ? { slogan: e.slogan } : {}),
+    ...(e.sameAs?.length ? { sameAs: e.sameAs } : {}),
+    ...(e.address
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            ...(e.address.street ? { streetAddress: e.address.street } : {}),
+            addressLocality: e.address.locality,
+            addressRegion: e.address.region,
+            ...(e.address.postalCode ? { postalCode: e.address.postalCode } : {}),
+            addressCountry: e.address.country,
+          },
+        }
+      : {}),
+    ...(e.founders?.length ? { founder: e.founders.map((name) => ({ "@type": "Organization", name })) } : {}),
+    ...(e.foundingDate ? { foundingDate: e.foundingDate } : {}),
+    ...(e.parent ? { parentOrganization: { "@type": "Organization", name: e.parent } } : {}),
+  };
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -47,11 +135,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     noindex: cs.noindex,
     type: "article",
   });
-  const image = heroImage(cs);
+  const image = shareImage(cs);
   if (image) {
-    const img = { url: image, width: cs.hero.width, height: cs.hero.height, alt: cs.hero.alt };
+    const img = { url: image, width: 1200, height: 630, alt: cs.hero.alt, type: "image/jpeg" };
     meta.openGraph = { ...meta.openGraph, images: [img] };
-    meta.twitter = { ...meta.twitter, images: [image] };
+    meta.twitter = { ...meta.twitter, images: [img] };
   }
   return meta;
 }
@@ -77,6 +165,7 @@ export default async function CaseStudyPage({ params }: Params) {
     { id: "credits", label: cs.features ? (/inside/i.test(cs.features.title) ? "Inside" : "Delivered") : "Credits" },
   ];
 
+  const films = filmNodes(cs, path);
   const jsonLd: object[] = [
     {
       ...articleJsonLd({
@@ -86,12 +175,15 @@ export default async function CaseStudyPage({ params }: Params) {
         datePublished: cs.published,
         dateModified: cs.modified,
         aboutName: cs.org,
+        about: clientNode(cs, path),
         mentionServices: cs.services
           .map((s) => ({ name: getService(s)?.name ?? "", path: `/services/${s}` }))
           .filter((s) => s.name),
       }),
       ...(image ? { image } : {}),
+      ...(films.length ? { video: films.map((f) => ({ "@id": f["@id"] })) } : {}),
     },
+    ...films,
   ];
   if (cs.software) {
     // Describes the product as published on its own site — no offers or ratings
@@ -121,7 +213,13 @@ export default async function CaseStudyPage({ params }: Params) {
         {cs.presence ? <CasePresence cs={cs} presence={cs.presence} /> : null}
         <CaseCredits cs={cs} next={next} />
       </div>
-      <CTABand eyebrow={cs.cta.eyebrow} title={cs.cta.title} lead={cs.cta.lead} />
+      {/* the page's own client never shows in its closing card; ReelsBuddy never shows in any (CTABand, SITEWIDE_HIDDEN) */}
+      <CTABand
+        eyebrow={cs.cta.eyebrow}
+        title={cs.cta.title}
+        lead={cs.cta.lead}
+        hideClients={[...new Set([cs.name, cs.org])]}
+      />
     </>
   );
 }

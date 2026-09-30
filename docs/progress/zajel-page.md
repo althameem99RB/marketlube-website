@@ -1,0 +1,19 @@
+# ZAJEL case study: real engagement rebuild (30 Sep 2026)
+
+Builder: ZAJEL page agent. Brief: founder's 28 + 30 Sep notes (portal, app, website, AI video, creatives, IT support, SEO, branding; cover = real site scroll; Google reviews check; new site shown, preview URL never printed).
+
+## Log
+- 11:35 start: read case-studies.ts ZAJEL entry, CaseChapters/CaseHero/CaseList/CustomsConcept/linkable.ts, docs/research/zajel.md.
+- 11:40 crawled the new site (every nav/footer page; facts in docs/research/zajel.md §C). AR switch broken on the preview (TypeError changeLanguage), so no Arabic captures.
+- 11:45 recorded full-page scrolls (CDP screencast, desktop 1440×810 1x, phone 390×693 2x), built 60 fps masters, cut web previews with encode-preview (desktop 1280×720 2.48 MB, phone 540×960 2.50 MB, 14.3/14.8 s, seamless loop back to the hero).
+- 11:55 App Store (blue, old UI) vs Google Play (green, new UI) listings read; app screens blurred (names, shipment ids). Portal screenshot: sign-in screen, no data on it; the portal is live behind zajel.com's "Customs Submission" link.
+- 12:05 Google reviews: 183 Dubai courier listings compared; ZAJEL 60,965 reviews at 4.3 = most-reviewed, not highest-rated (§F).
+- 12:10 assets in public/case-studies/zajel/ (15 files).
+- 12:20 code: `CaseImage.loop` + new `CaseLoop` (client; mounts the <video> only after load + idle, joins InViewVideo's useVideoSlot budget, fades in when really playing; reduced motion / Save-Data keep the poster). Frame and the hub card (CaseList) render it; status "Ongoing" added to the union; `presence.note` (CasePresence status line, so the proof note isn't printed twice).
+- 12:25 ZAJEL entry rebuilt (portal, app, AI film, website, six phone pages, creatives, branding, SEO, IT support; stats = Google reviews + Google Play; entity Organization; ZAJEL green #36b936 + deep green #0a4d26 mats). `zajelPermission: false` and `noindex: true` kept. IS_LIVE import dropped from case-studies.ts (no longer used there).
+- 12:30 CustomsConcept removed everywhere: CaseChapters branch + `concept` field, the services look (custom software: review copy now shows the real portal sign-in, live keeps the Branch Accounts CRM) and pic.tsx case; component file deleted.
+- 12:35 UAE location pages (review copy only, ZAJEL_LINKABLE): ZajelCard copy updated ("Ongoing · Dubai", real scope), its Business Bay Unsplash tile replaced by the new ZAJEL site poster + loop, rail lead line "plus our ongoing work for a Dubai courier".
+- 12:40 docs: SEO-KEYWORDS row (title verbatim, noindex + unlinked until permission), PENDING #13 ✅ / #25 rewritten, research §A–§H.
+- 12:45 phone length 12.95 → 10.19 screens (budget ≤ 11): chapters reordered (portal, app, AI film, website, then the six phone pages) with `phoneInFlow: 0`, shorter first paragraphs. Hero/cover crop anchored "left top" so the site's logo and headline stay in frame.
+- Checks: tsc clean except the two stale .next/types errors (blog/cover-lab, dev/industry-art pages removed by others); check-dashes 363 files clean; validate-posts ✓; dev 200; rendered HTML 0 em dashes, 0 spaced en dashes, 0 "vercel.app", 0 "unsplash", 0 "studio"; title 56 chars, description 156; robots "noindex, follow". Screenshots 1440 + 390 (scratchpad zajel-page/check) looked at: hero loop plays, rail 01/04 on phones, no overflow. Video check: phone LCP = the poster IMG (240 ms); first MP4 request after the load event (781 ms vs 734 ms); reduced motion: no MP4 request, poster stays; desktop 1440×900: hero loop waits until the wall is ≥ 50% in view.
+- LIVE-mode reading (jiti, VERCEL_ENV=production, NOINDEX unset): IS_LIVE true, zajel noindex, not in sitemap-case-studies or llms, ZAJEL_LINKABLE false (hub, home proof, next story, service pages, UAE pages all drop it), custom software gallery = Branch Accounts CRM. Review mode: everything visible.

@@ -3,15 +3,30 @@
  * < 0.8 on phones) pointing to /ai-videos. At xl the intro is a narrow
  * column beside one justified row of tiles (as many as fill ≈ one row);
  * below xl the intro sits on top; phones get a swipeable rail of up to six.
- * Real films come first; sample slots stay labelled as samples. Renders
- * nothing when src/content/ai-videos.ts is empty.
+ * Real films newest first (a daily rotating fresh head, two per client at
+ * most); sample slots stay labelled as samples. Renders nothing when
+ * src/content/ai-videos.ts is empty.
  */
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AiVideoPlayer } from "@/components/ai-videos/AiVideoPlayer";
 import { AiVideoTile } from "@/components/ai-videos/AiVideoTile";
-import { AI_VIDEO_RATIO, aiVideos, aiVideosLive, sortAiVideos } from "@/content/ai-videos";
+import { AI_VIDEO_RATIO, aiVideos, aiVideosLive, sortAiVideos, type AiVideo } from "@/content/ai-videos";
+import { slides } from "@/lib/work-slides";
 import s from "@/components/ai-videos/ai-videos.module.css";
+
+/**
+ * The films on show: the real ones newest first, at most two per client, a
+ * fresh head rotating daily (src/lib/work-slides.ts), so a new film leads
+ * with no change here. Sample slots only while no real film is live.
+ */
+function teaserFilms(): AiVideo[] {
+  const byId = new Map(aiVideos.map((v) => [`f:${v.id}`, v]));
+  const picked = slides({ crafts: ["aifilm"] }, { salt: "home:ai", head: 3, max: RAIL_MAX, perClient: 2 })
+    .map((x) => byId.get(x.id))
+    .filter((v): v is AiVideo => Boolean(v));
+  return picked.length ? picked : sortAiVideos(aiVideos);
+}
 
 /** Desktop row: tiles until their aspect ratios add up to ≈ one row */
 const ROW_RATIO = 3.2;
@@ -24,7 +39,7 @@ const RAIL_MAX = 6;
  * bottom gap, so both panels share one rhythm. md+ is unchanged.
  */
 export function AiVideosTeaser({ tabbed = false }: { tabbed?: boolean }) {
-  const list = sortAiVideos(aiVideos);
+  const list = teaserFilms();
   if (!list.length) return null;
 
   let sum = 0;

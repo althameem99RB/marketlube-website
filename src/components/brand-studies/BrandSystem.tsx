@@ -3,10 +3,14 @@
  * direction and voice. A plain hairline list (a flat colour tick, no
  * numbering) beside the book's device pages as mixed-ratio rows.
  * Phones: the first three devices show; the rest fold behind one row.
+ * The book's own photography pages (role "photo", e.g. TBJ's live pages)
+ * close the section as one block: justified rows from md up, a snap rail
+ * with a progress bar on phones (like the applications gallery).
  */
 import type { CSSProperties } from "react";
 import type { BrandPage, BrandStudy } from "@/content/brand-studies";
 import { Disclosure } from "@/components/ui/Disclosure";
+import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
 import { BookPage } from "./BookPage";
 import { Marker, Rows } from "./bits";
@@ -24,8 +28,62 @@ function Item({ text, color }: { text: string; color: string }) {
   );
 }
 
+/** The book's photography pages, in book order: every page opens in the lightbox */
+function Photos({ b, pages, at }: { b: BrandStudy; pages: BrandPage[]; at: (p: BrandPage) => number }) {
+  const listId = `photos-${b.slug}`;
+  const label = `${b.name}: photography`;
+  return (
+    <div className="mt-12 border-t border-line pt-8 md:mt-24 md:pt-14">
+      <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <div className={cn(s.rise, "lg:col-span-7")}>
+          <Marker color={b.accent2}>Photography</Marker>
+          <h3 className="mt-4 text-balance text-h3 text-fg">{b.photography?.title ?? "From the book's photography"}</h3>
+        </div>
+        <p
+          className={cn(s.rise, "max-w-[48ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-3 lg:col-span-5")}
+          style={i(1)}
+        >
+          {b.photography?.note ? `${b.photography.note} ` : ""}Open any page to flip through the book.
+        </p>
+      </Reveal>
+
+      <div className="relative mt-6 md:mt-8">
+        <Rows
+          id={listId}
+          phone="rail"
+          label={label}
+          pattern={[4, 3]}
+          items={pages.map((p, n) => ({
+            key: p.src,
+            ar: p.width / p.height,
+            node: (
+              <BookPage
+                page={p}
+                index={at(p)}
+                style={i(n % 4)}
+                sizes="(min-width: 1600px) 520px, (min-width: 768px) 32vw, 86vw"
+              />
+            ),
+          }))}
+        />
+        <SwipeRailControls
+          count={pages.length}
+          listId={listId}
+          label={label}
+          progress
+          counter
+          arrows={false}
+          estimate={Math.min(1, 1.2 / pages.length)}
+          className="md:hidden"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function BrandSystem({ b, at }: { b: BrandStudy; at: (p: BrandPage) => number }) {
   const pages = b.pages.filter((p) => p.role === "devices" && !p.hide);
+  const photos = b.pages.filter((p) => p.role === "photo" && !p.hide);
   const first = b.devices.slice(0, 3);
   const rest = b.devices.slice(3);
   // only very wide strips (Welt's 2000×325): they run full width under the
@@ -86,6 +144,8 @@ export function BrandSystem({ b, at }: { b: BrandStudy; at: (p: BrandPage) => nu
           </div>
         ) : null}
       </div>
+
+      {photos.length ? <Photos b={b} pages={photos} at={at} /> : null}
     </section>
   );
 }

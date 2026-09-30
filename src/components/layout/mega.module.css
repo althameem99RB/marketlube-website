@@ -295,14 +295,30 @@
   position: absolute;
   inset: 0;
   display: block;
+  /* a (2D) transform at rest: starting the relay's slide never toggles one (a layout) */
+  transform: translate(0px, 0px);
 }
-/* the incoming picture fades in over the old one (already decoded) */
+/* a row change: the incoming picture fades in over the old one (already decoded) */
 .layer[data-top] {
   animation: previewIn 120ms var(--ease-out-quint) both;
 }
 @keyframes previewIn {
   from {
     opacity: 0;
+  }
+}
+/* a relay step (resting on one item): the next piece of its work eases in from the right */
+.layer[data-relay] {
+  animation: previewRelay 360ms var(--ease-out-quint) both;
+}
+@keyframes previewRelay {
+  from {
+    opacity: 0;
+    transform: translate(6%, 0px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0px, 0px);
   }
 }
 .img {
@@ -312,23 +328,37 @@
   height: 100%;
   object-fit: cover;
 }
+/* a landscape piece, whole: centred on the frame's own colour (opaque, so the layer under it never shows) */
+.whole {
+  object-fit: contain;
+  background: var(--color-surface-1);
+}
+/* fixed line heights, one line each: a caption change can never change the panel's height,
+   and re-lays out only this box */
 .cap {
   display: block;
   padding: 12px 4px 4px;
+  contain: layout paint;
 }
 .capTitle {
   display: block;
+  overflow: hidden;
   font-size: 15px;
   line-height: 20px;
   font-weight: 500;
   color: var(--color-fg);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .capCat {
   display: block;
+  overflow: hidden;
   margin-top: 2px;
   font-size: 13px;
   line-height: 18px;
   color: var(--color-fg-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .capGo {
   display: inline-flex;
@@ -354,7 +384,8 @@
   .shell {
     transform: none;
   }
-  .layer[data-top] {
+  .layer[data-top],
+  .layer[data-relay] {
     animation: none;
   }
   .all:hover .arrow,

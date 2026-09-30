@@ -84,7 +84,7 @@ const PAGE_BUDGET = [
   [/^\/case-studies\/[^/]+$/, 11],
   [/^\/about$/, 11],
   [/^\/blog$/, 7.5],
-  [/^\/contact$/, 7.5],
+  [/^\/contact$/, 3.5],
 ];
 // Sections allowed past 1.3 screens: [route, section-name, max]. Everything else ≤ 1.3.
 const SECTION_ALLOW = [

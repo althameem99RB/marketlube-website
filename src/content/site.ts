@@ -36,14 +36,16 @@ export const SHOW_LEGACY_STATS = false;
 /**
  * Countable, true numbers (founder default, 30 Sep 2026). Same shape and
  * order as legacyStats: [0] = projects, [1] = brands for every consumer.
- * - 24 = real projects with their own /work page (projects/real.ts
+ * - 23 = real projects with their own /work page (projects/real.ts
  *   `realProjects`); a literal on purpose (site.ts ships to client bundles),
- *   the SEO lint asserts it matches.
+ *   the SEO lint asserts it matches. (24 until 30 Sep 2026: the Kursii
+ *   "product films" page was retired, as those films are Bosq's, and the
+ *   Bosq entry's proof lives on /case-studies/bosq, so it has no /work page.)
  * - 23 = the all-time client base (SEO-AUDIT-REPORT §4).
  * - 2022 = founding year (site.founded). 14 = entries in services.ts.
  */
 export const countableStats: readonly SiteStat[] = [
-  { value: 24, suffix: "", label: "Published projects" },
+  { value: 23, suffix: "", label: "Published projects" },
   { value: 23, suffix: "", label: "Brands partnered" },
   { value: 2022, suffix: "", label: "Growth partner since" },
   { value: 14, suffix: "", label: "Services" },

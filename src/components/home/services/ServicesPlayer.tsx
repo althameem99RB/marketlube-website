@@ -5,12 +5,15 @@
  * - arms the section ([data-sb-armed]) only when motion is allowed, so
  *   reduced-motion and no-JS users see every tile immediately;
  * - one IntersectionObserver marks each tile [data-sb-seen] once (CSS runs
- *   the reveal) and tracks whether the reel tile is on screen;
- * - pauses the section's video while the tab is hidden and resumes it on
- *   return if it's still in view (InViewVideo handles scroll in/out).
+ *   the reveal);
+ * - hosts the section's relay (one tile changes at a time) and the living
+ *   sites' relay (one site scrolls at a time), with one Pause for both;
+ * - pauses a video tile, if one ever returns, while the tab is hidden.
  */
 import { useEffect, useRef, type ReactNode } from "react";
 import { afterPaint } from "@/lib/gsap";
+import { RelayGroup } from "@/components/work-slider/RelayGroup";
+import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
 
 export function ServicesPlayer({
   children,
@@ -37,9 +40,12 @@ export function ServicesPlayer({
     };
   }, []);
 
+  // One relay for the section (one tile changes at a time) and one living site at a time (Web, E-commerce)
   return (
     <section ref={ref} aria-labelledby={labelledBy} className={className}>
-      {children}
+      <RelayGroup>
+        <SiteScrollGroup mode="relay">{children}</SiteScrollGroup>
+      </RelayGroup>
     </section>
   );
 }

@@ -1,18 +1,36 @@
 /**
  * What fills each service tile in the home services bento (art direction
- * v3): real Marketlube work first, one reel (the section's only video), a
- * flat colour block with one big word where a picture wouldn't be honest,
- * a natural Unsplash placeholder where we have no real asset yet, and real
- * screenshots of software we built (`file`).
- * `credit` names the real client shown; a `file` carries its own caption
- * (e.g. our own product); stock photos and colour blocks never get one.
+ * v3). Since 30 Sep 2026 (docs/progress/work-slider-spec.md 4.4) a tile with
+ * two or more pieces of real work is a relay cell: its newest work first,
+ * one tile of the section changing at a time, a chip naming each client.
+ * Web and E-commerce show the sites we built scrolling (from md; stills
+ * below). What stays still: the seo, ui/ux and it support colour words
+ * (calm anchors), and the app placeholder (the service is gated until two
+ * shipped apps; a mobile website never stands in for an app).
+ * SERVICE_LOOK below is the still fallback for a tile whose feed is empty.
+ * `credit` names the real client shown; stock photos and colour blocks
+ * never get one.
  */
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { ServiceSlug } from "@/content/types";
+import type { ClientSite } from "@/lib/work-slides";
 import { media, cldSrc, type MediaKey } from "@/content/media";
 import { InViewVideo } from "@/components/ui/InViewVideo";
+import { RelayCell } from "@/components/work-slider/RelayCell";
+import { SiteScrollSequence } from "@/components/work-slider/SiteScrollSequence";
+import type { LayerSlide } from "@/components/work-slider/relay";
+import { cn } from "@/lib/cn";
 import s from "@/components/home/services/editorial.module.css";
+
+/** A tile's moving work, chosen on the server (ServicesBento) */
+export type TileFeed = {
+  /** relay slides (newest first) */
+  slides?: LayerSlide[];
+  /** living sites (md up) with their stills (below md) */
+  sites?: ClientSite[];
+  stills?: LayerSlide[];
+};
 
 export type ServiceLook =
   | { kind: "image"; media: MediaKey; credit?: string; position?: string }
@@ -39,8 +57,8 @@ export const SERVICE_LOOK: Record<ServiceSlug, ServiceLook> = {
   seo: { kind: "word", word: "seo", em: WORD_EM.seo, bg: "#0a1873", bg2: "#280cf2", fg: "#4cc9ff" },
   branding: { kind: "image", media: "kursiiHero", credit: "Kursii" },
   "packaging-design": { kind: "image", media: "proteinJar", credit: "Proteinuts" },
-  "video-production": { kind: "video", media: "kursiiReelRed", credit: "Kursii" },
-  // No real AI films on file yet: a colour block, never a stand-in shot
+  "video-production": { kind: "video", media: "bosqFilmRed", credit: "Bosq" },
+  // the still fallback only: the tile relays the real AI film posters (TileFeed)
   "ai-video-production": { kind: "word", word: "ai video", em: WORD_EM["ai video"], bg: "#ffd23f", bg2: "#ffe066", fg: "#0b0d12" },
   "web-development": { kind: "image", media: "hilineLaptop", credit: "Hiline" },
   "ecommerce-development": { kind: "image", media: "proteinTablet", credit: "Proteinuts" },
@@ -63,8 +81,9 @@ export const SERVICE_LOOK: Record<ServiceSlug, ServiceLook> = {
   "it-support": { kind: "word", word: "it support", em: WORD_EM["it support"], bg: "#3cd282", bg2: "#62dd9a", fg: "#0b0d12" },
 };
 
-/** The small line under a tile: "Client: …" for client work, a file's own caption */
-export function serviceCredit(slug: ServiceSlug): string | undefined {
+/** The small line under a still tile: "Client: …" for client work, a file's own caption. Moving tiles carry chips instead. */
+export function serviceCredit(slug: ServiceSlug, moving = false): string | undefined {
+  if (moving) return undefined;
   const look = SERVICE_LOOK[slug];
   if (look.kind === "file") return look.caption;
   return (look.kind === "image" || look.kind === "video") && look.credit ? `Client: ${look.credit}` : undefined;
@@ -93,7 +112,29 @@ export function WordBlock({
   );
 }
 
-export function ServiceVisual({ slug, sizes }: { slug: ServiceSlug; sizes: string }) {
+export function ServiceVisual({ slug, sizes, feed }: { slug: ServiceSlug; sizes: string; feed?: TileFeed }) {
+  if (feed?.sites?.length) {
+    return (
+      <>
+        {/* md up: the sites we built, one scrolling at a time in the section (no hover zoom on a scrolling page) */}
+        <span className={cn(s.fillAbs, s.fromMd)}>
+          <SiteScrollSequence sites={feed.sites} sizes={sizes} aspect="fill" frame="bare" />
+        </span>
+        {feed.stills?.length ? (
+          <span className={cn(s.zoom, s.belowMd)}>
+            <RelayCell slides={feed.stills} sizes={sizes} decorative />
+          </span>
+        ) : null}
+      </>
+    );
+  }
+  if (feed?.slides?.length) {
+    return (
+      <span className={s.zoom}>
+        <RelayCell slides={feed.slides} sizes={sizes} decorative />
+      </span>
+    );
+  }
   const look = SERVICE_LOOK[slug];
   switch (look.kind) {
     case "word":

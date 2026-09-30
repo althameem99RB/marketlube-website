@@ -127,6 +127,8 @@ const EVERGREEN = work("evergreen-brand-print");
 const SKYMARK = work("skymark-education-website");
 const HILINE = work("hiline-website");
 const ACCOUNTS = work("accounts-crm-dashboard");
+// Bosq's chair films live on its case study (the portfolio entry has no /work page)
+const BOSQ = "/case-studies/bosq";
 
 export const wallRows: WallTileData[][] = [
   // 0 — top edge (mostly off-screen until the wall drifts)
@@ -156,7 +158,7 @@ export const wallRows: WallTileData[][] = [
   [
     shot("skymarkLaptop", 1.1, SKYMARK, "Skymark", "Website", 0.64),
     word("websites", 1.9, C.cream, C.electric, svc("web-development"), "Websites", "Web development"),
-    shot("kursiiReelRed", 0.6, KURSII, "Kursii", "Product reel", 0.6),
+    shot("bosqFilmRed", 0.6, BOSQ, "Bosq", "3D product film", 0.6),
     word("hi", 0.95, C.electric, C.white, "/contact", "Say hi", "Start a project"),
     shot("kursiiHero", 1.43, KURSII, "Kursii", "Brand identity", 0.42),
     shot("teaBoxes", 1.28, TEA_PACK, "Tea Today", "Packaging", 0.55),
@@ -178,7 +180,7 @@ export const wallRows: WallTileData[][] = [
     shot("kursiiBillboard", 1.08, KURSII, "Kursii", "Outdoor", 0.64),
     word("marketing", 2.3, C.lime, C.ink, svc("performance-marketing"), "Marketing", "Performance marketing"),
     shot("accoundingsDash", 1.2, ACCOUNTS, "Accounts CRM", "CRM dashboard", 0.64), // client name unconfirmed: never "Accoundings"
-    shot("kursiiReelLime", 0.6, KURSII, "Kursii", "Product reel", 0.6),
+    shot("bosqFilmLime", 0.6, BOSQ, "Bosq", "3D product film", 0.6),
     shot("proteinJar", 1, PNUT_PACK, "Proteinuts", "Packaging", 0.64),
     word("videos", 1.6, C.ink, C.lime, svc("video-production"), "Videos", "Video production"),
     shot("evergreenSpread", 1, EVERGREEN, "Evergreen", "Brochure design", 0.66),

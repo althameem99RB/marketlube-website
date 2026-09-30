@@ -1,83 +1,58 @@
 /**
- * About hero film strip — a slow marquee of real Marketlube work (all
- * media from Marketlube's own Cloudinary library, src/content/media.ts)
- * interleaved with flat signal-colour "craft" tiles, the same language as
- * the home work wall. Every tile is a frame + a small caption under it
- * (client · craft), small radius, no glass, no shadows. Media keep their
- * true aspect at a fixed height; two product reels keep it moving
- * (InViewVideo plays one at a time). Marquee handles pause-on-hover, the
- * pause button and the aria-hidden duplicate track; reduced motion → a
- * swipeable static row.
+ * About hero film strip: our real work drifting slowly past, newest first
+ * (a fresh head rotating daily, src/lib/work-slides.ts), interleaved with
+ * flat signal-colour "craft" tiles, the language of the home work wall.
+ * Every tile is a frame + a small caption under it (client · craft), small
+ * radius, no glass, no shadows; each piece links to its work. Stills only.
+ *
+ * From lg it drifts at a fixed 32 px/s on the shared drift engine (adding
+ * work never speeds it up; the old CSS marquee's fixed 90 s did), pausing
+ * under the mouse, on keyboard focus and on its Pause control. Below lg it
+ * is a still, swipeable row: at 390 its first picture is the page's LCP,
+ * and a slider is never the LCP, so there it is plain hero media (the first
+ * two pictures load eagerly). Reduced motion and lite devices: the still row.
  */
-import { Marquee } from "@/components/ui/Marquee";
-import { Media } from "@/components/ui/Media";
+import { WorkDrift, type DriftItem, type DriftSlide } from "@/components/work-slider/WorkDrift";
 import { C, INK } from "@/components/sections/places/markets";
-import { media, type MediaKey } from "@/content/media";
+import { slides, toClient } from "@/lib/work-slides";
 
-type Tile =
-  | { kind: "media"; id: MediaKey; client: string; craft: string }
-  | { kind: "word"; word: string; note: string; bg: string };
-
-const TILES: Tile[] = [
-  { kind: "media", id: "kursiiHero", client: "Kursii", craft: "Brand identity" },
-  { kind: "word", word: "strategy.", note: "Positioning · media plans", bg: C.lime },
-  { kind: "media", id: "proteinJar", client: "Proteinuts", craft: "Packaging" },
-  { kind: "media", id: "hilineLaptop", client: "Hiline", craft: "Website" },
-  { kind: "word", word: "film.", note: "Reels · product films", bg: C.coral },
-  { kind: "media", id: "kursiiReelStudio", client: "Kursii", craft: "Product reel" },
-  { kind: "media", id: "teaHero", client: "Tea Today", craft: "Brand identity" },
-  { kind: "word", word: "code.", note: "Websites · CRMs · apps", bg: C.cyan },
-  { kind: "media", id: "accoundingsDash", client: "Branch Accounts CRM", craft: "Dashboard UI" },
-  { kind: "media", id: "motoSignage", client: "Moto Craze", craft: "Signage" },
-  { kind: "word", word: "design.", note: "Identity · packaging · UI", bg: C.sun },
-  { kind: "media", id: "evergreenFeed", client: "Evergreen", craft: "Social" },
-  { kind: "media", id: "kursiiReelLime", client: "Kursii", craft: "Product reel" },
-  { kind: "word", word: "growth.", note: "Meta · Google · SEO", bg: C.green },
-  { kind: "media", id: "skymarkLaptop", client: "Skymark", craft: "Website" },
+/** The five craft words, one after every fourth piece of work */
+const WORDS: DriftItem[] = [
+  { id: "w:strategy", word: "strategy.", note: "Positioning · media plans", bg: C.lime, fg: INK, ratio: 0.8 },
+  { id: "w:film", word: "film.", note: "Reels · product films", bg: C.coral, fg: INK, ratio: 0.8 },
+  { id: "w:code", word: "code.", note: "Websites · CRMs · apps", bg: C.cyan, fg: INK, ratio: 0.8 },
+  { id: "w:design", word: "design.", note: "Identity · packaging · UI", bg: C.sun, fg: INK, ratio: 0.8 },
+  { id: "w:growth", word: "growth.", note: "Meta · Google · SEO", bg: C.green, fg: INK, ratio: 0.8 },
 ];
 
-// phones: a ≤ 180 px strip (mobile plan §5.5), so the hero ends sooner
-const FRAME = "relative h-[176px] overflow-hidden rounded-[8px] sm:h-[280px] lg:h-[340px]";
-
 export function WorkStrip({ className }: { className?: string }) {
+  // with ratios (each slide's width is its height times its clamped ratio); no alt text: each
+  // piece is a link whose caption ("Client · craft") already names it (spec ground rule 4)
+  const work = slides({}, { salt: "about", head: 6, max: 24, perClient: 2 }).map((s) => toClient(s, { alt: false })) as DriftSlide[];
+  const items: DriftItem[] = [];
+  let w = 0;
+  work.forEach((s, i) => {
+    items.push(s);
+    if ((i + 1) % 4 === 0 && w < WORDS.length) items.push(WORDS[w++]);
+  });
+
   return (
-    <Marquee duration={90} label="Selected Marketlube work" className={className} itemClassName="items-start py-2">
-      {TILES.map((t) => {
-        if (t.kind === "word") {
-          return (
-            <figure key={t.word} aria-hidden className="mr-2 shrink-0 sm:mr-3">
-              <div
-                className={`${FRAME} flex aspect-square items-end p-4 sm:aspect-[4/5] sm:p-5 md:p-6`}
-                style={{ backgroundColor: t.bg, color: INK }}
-              >
-                <span className="text-[clamp(1.875rem,1.6rem+2vw,3.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
-                  {t.word}
-                </span>
-              </div>
-              <figcaption className="mt-2.5 w-0 min-w-full text-[0.8125rem] leading-snug text-fg-3">{t.note}</figcaption>
-            </figure>
-          );
-        }
-        const item = media[t.id];
-        return (
-          <figure key={t.id} className="group/tile mr-2 shrink-0 sm:mr-3">
-            <div
-              className={`${FRAME} bg-surface-1`}
-              style={{ aspectRatio: String(Math.min(Math.max(item.ratio, 0.62), 1.45)) }}
-            >
-              <Media
-                id={t.id}
-                sizes="(min-width: 1024px) 500px, 320px"
-                className="transition-transform duration-hover-move ease-hover group-hover/tile:scale-[1.03]"
-              />
-            </div>
-            <figcaption className="mt-2.5 w-0 min-w-full text-[0.8125rem] leading-snug">
-              <span className="font-medium text-fg">{t.client}</span>
-              <span className="text-fg-3"> · {t.craft}</span>
-            </figcaption>
-          </figure>
-        );
-      })}
-    </Marquee>
+    <WorkDrift
+      items={items}
+      variant="row"
+      speed={{ lg: 32, base: 24 }}
+      height={{ base: 176, sm: 280, lg: 340 }}
+      ratioClamp={[0.62, 1.45]}
+      gap={{ base: 8, sm: 12 }}
+      captions="below"
+      links
+      label="Selected Marketlube work"
+      control="inline"
+      caption="Our work, newest first"
+      headClassName="container-x"
+      from="lg"
+      eager={2}
+      className={className}
+    />
   );
 }

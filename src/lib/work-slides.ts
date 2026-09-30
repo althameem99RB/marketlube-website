@@ -1,0 +1,1185 @@
+/**
+ * Work slides: every piece of real Marketlube work a slider may show,
+ * chosen by rule from the content files, so a new real project, brand
+ * study, AI film, case-study still or site capture appears in every
+ * matching slider with no slider change (docs/progress/work-slider-spec.md
+ * section 2; reference run of 30 Sep 2026 in section 2.11).
+ *
+ * Rules, in one place:
+ *   - Real work only: projects with `real: true` (on review too, so review
+ *     shows what goes live), brand studies that are neither the proposal
+ *     nor noindex, live AI films that are neither concepts nor sample
+ *     slots, case-study stills a study opts in (CASE_SLIDES_INTERIM until
+ *     the `slides` field lands) and the site captures. Never a stock photo,
+ *     a mock or an excluded key.
+ *   - ZAJEL (publication approved 30 Sep 2026): like every other client,
+ *     keyed on the one switch (ZAJEL_LINKABLE / isCaseStudyLinkable): its
+ *     real screens and its site capture wherever it may be linked, never
+ *     its stock photos or its unreleased site's address; its AI film always
+ *     (credit approved, B18).
+ *   - Captions name the client as the data does, plus the craft
+ *     ("Damascas · brand guidelines"); brand-study application pages always
+ *     say "mockup"; an unnamed slide shows the craft alone ("Reel").
+ *   - Newest first, with a fair fresh head: the first visible slots of
+ *     every placement show work added in the last FRESH_DAYS days, and
+ *     which fresh work leads rotates daily (a seed from the date in India
+ *     plus the placement's salt). The rest rotates daily too.
+ *
+ * Server only: it reads IS_LIVE through the content helpers, so a "use
+ * client" module must never import it (scripts/seo-lint.mjs "client-env").
+ * Client components get plain props (ClientSlide, ClientSite) from it. No
+ * `import "server-only"` on purpose: scripts/work-slides.test.mjs imports
+ * this file directly under Node.
+ */
+import { media, cldSrc, type MediaKey } from "@/content/media";
+import { projects, projectIndustry } from "@/content/projects";
+import { brandStudies, brandStudyPath, coverOf, thumbOf } from "@/content/brand-studies";
+import { AI_VIDEO_RATIO, aiVideos, isLiveAiVideo } from "@/content/ai-videos";
+import { caseStudies, getCaseStudy } from "@/content/case-studies";
+import { services as allServices } from "@/content/services";
+import { industries as allIndustries } from "@/content/industries";
+import { marketLabels, projectCategories } from "@/content/site";
+import { isCaseStudyLinkable, ZAJEL_LINKABLE } from "@/components/case-studies/linkable";
+import { siteCaptures, visibleSiteCaptures, type SiteCapture, type SiteCaptureShot } from "@/lib/site-captures";
+import { IS_LIVE } from "@/lib/env";
+import { packSrc } from "@/components/work-slider/pack";
+import type { NavPreviews, NavRecent, NavSlide, NavWord } from "@/components/layout/navTypes";
+import type { IndustrySlug, Market, Project, ProjectCategory, ServiceSlug } from "@/content/types";
+
+/* ———————————————————————— Types ———————————————————————— */
+
+export type Craft =
+  | "identity"
+  | "packaging"
+  | "print"
+  | "social"
+  | "video"
+  | "film3d"
+  | "aifilm"
+  | "website"
+  | "store"
+  | "crm"
+  | "software"
+  | "seo"
+  | "ads"
+  | "ui"
+  | "app";
+
+type Source = "case" | "brand" | "film" | "project";
+
+/** One piece of real work, ready for any slider. Built on the server only. */
+export type WorkSlide = {
+  /** stable: "p:<mediaKey>", "b:<study>", "b:<study>:<n>", "f:<filmId>", "c:<study>:<n>" */
+  id: string;
+  /** raw src for next/image: a Cloudinary image URL, a Cloudinary video first-frame URL or a /public path */
+  src: string;
+  /** width / height of the original */
+  ratio: number;
+  /** the data's own text */
+  alt: string;
+  /** as the data names it; absent when unnamed */
+  client?: string;
+  craft: Craft;
+  /** chip / caption: "<client> · <craft label>", or the craft alone */
+  label: string;
+  /** only a target that is linkable on this build */
+  href?: string;
+  services: ServiceSlug[];
+  /** projectIndustry() for projects (unconfirmed industries drop out) */
+  industry?: IndustrySlug;
+  market: "india" | "gulf" | "any";
+  /** ISO date used for newest first */
+  added: string;
+  source: Source;
+  /** tiebreak inside a source (later in the content = newer) */
+  order: number;
+  /** CSS object-position */
+  focus?: string;
+  /** project media, so a reel strip can still play the film */
+  mediaKey?: MediaKey;
+  /** the piece's own name (a project's or a film's title): what a menu shows when there is no client */
+  title?: string;
+};
+
+/**
+ * What a client component receives (no services, industry or dates), kept
+ * small: these ride in the page's props. `src` has its long prefix packed
+ * (work-slider/pack.ts; the components unpack it); `ratio` only where the
+ * layout needs it (drifts, the rail), never for relay cells (the cell's box
+ * is fixed).
+ */
+export type ClientSlide = Pick<WorkSlide, "src" | "label"> & Partial<Pick<WorkSlide, "id" | "ratio" | "alt" | "href" | "focus">>;
+
+export type Feed = {
+  /** any of */
+  crafts?: Craft[];
+  /** any of */
+  services?: ServiceSlug[];
+  /** any of */
+  industries?: IndustrySlug[];
+  /** this market's work first, then the rest when fewer than `min` */
+  market?: "india" | "gulf";
+  /** default 3 */
+  min?: number;
+  /** ids already used in this section */
+  exclude?: Set<string>;
+  /** landscape or portrait only (e.g. the reels strip: `r < 1`) */
+  ratio?: (r: number) => boolean;
+  /** only slides that are a film's first frame and keep its media key (a strip that plays the film) */
+  video?: boolean;
+};
+
+export type OrderOpts = {
+  /** placement id (+ page key): different placements rotate differently */
+  salt: string;
+  /** how many slots are visible at once in this placement */
+  head: number;
+  /** list length */
+  max: number;
+  /** cap per client in the list */
+  perClient: number;
+};
+
+/* ———————————————————————— Rules ———————————————————————— */
+
+const CLOUD = "https://res.cloudinary.com/dihhxzfq3";
+const GULF: readonly Market[] = ["uae", "ksa", "qatar", "oman", "bahrain", "kuwait"];
+const GULF_LABEL = /saudi|uae|dubai|qatar|oman|bahrain|kuwait|gcc|riyadh/i;
+
+/**
+ * Never in a slider: no client to caption (key visuals, Woodux), byte
+ * duplicates real.ts says not to use, the tall store captures (site scroll
+ * territory), and a film whose first seconds are dark (Bosq's grey chair
+ * opens in darkness for about 7 s: its first frame would be a black tile).
+ */
+const EXCLUDE = new Set<MediaKey>([
+  "performanceDash",
+  "brandingKV",
+  "videoKV",
+  "woodux",
+  "accoundingsDashAlt",
+  "proteinMobileAlt",
+  "hscHomeLong",
+  "furnixrHomeLong",
+  "bosqFilmGrey",
+]);
+
+const CATEGORY_CRAFT: Record<ProjectCategory, Craft> = {
+  websites: "website",
+  ecommerce: "store",
+  "crm-software": "crm",
+  apps: "app",
+  "ui-ux": "ui",
+  branding: "identity",
+  "packaging-print": "packaging",
+  social: "social",
+  performance: "ads",
+  video: "video",
+  seo: "seo",
+};
+
+/** Pictures whose kind differs from their project's category */
+const CRAFT_OVERRIDE: Partial<Record<MediaKey, Craft>> = {
+  proteinLogo: "identity",
+  proteinTruck: "identity",
+  proteinBillboard: "identity",
+  motoLogo: "identity",
+  motoSignage: "identity",
+  motoIdCards: "identity",
+  motoHoodies: "identity",
+  motoCap: "identity",
+  motoPolo: "identity",
+  evergreenCover: "print",
+  evergreenBrochure: "print",
+  evergreenSpread: "print",
+  evergreenSpreads: "print",
+  evergreenStationery: "print",
+};
+
+/** A slide appears in a service's feed through its craft */
+export const CRAFT_SERVICES: Record<Craft, ServiceSlug[]> = {
+  identity: ["branding"],
+  packaging: ["packaging-design", "branding"],
+  print: ["branding", "packaging-design"],
+  social: ["social-media-marketing"],
+  video: ["video-production", "social-media-marketing"],
+  film3d: ["video-production"],
+  aifilm: ["ai-video-production"],
+  website: ["web-development", "ui-ux-design"],
+  store: ["ecommerce-development", "web-development"],
+  crm: ["crm-development", "ui-ux-design", "custom-software-development"],
+  software: ["custom-software-development", "ui-ux-design", "crm-development"],
+  seo: ["seo"],
+  ads: ["performance-marketing"],
+  ui: ["ui-ux-design"],
+  app: ["app-development"],
+};
+
+/** Caption words per craft */
+export const CRAFT_LABEL: Record<Craft, string> = {
+  identity: "brand identity",
+  packaging: "packaging",
+  print: "print",
+  social: "social media",
+  video: "reel",
+  film3d: "3D product film",
+  aifilm: "AI film",
+  website: "website",
+  store: "online store",
+  crm: "CRM",
+  software: "platform",
+  seo: "SEO page",
+  ads: "Meta ad",
+  ui: "UI",
+  app: "app",
+};
+
+/** For variety: never two of one family in a row when avoidable */
+const FAMILY: Record<Craft, string> = {
+  identity: "brand",
+  packaging: "brand",
+  print: "brand",
+  video: "film",
+  film3d: "film",
+  aifilm: "film",
+  website: "web",
+  store: "web",
+  ui: "web",
+  app: "web",
+  crm: "systems",
+  software: "systems",
+  seo: "growth",
+  ads: "growth",
+  social: "growth",
+};
+
+const SOURCE_RANK: Record<Source, number> = { case: 0, brand: 1, film: 2, project: 3 };
+
+/** A brand study without its own `added` date: the day the first five went up */
+const BRAND_STUDIES_ADDED = "2026-09-29";
+/** Work added within this many days is "fresh" and leads every placement */
+export const FRESH_DAYS = 60;
+/**
+ * Work added within this many days leads outright (ahead of the rest of the
+ * fresh tier) while it is a minority of it: a project added next week opens
+ * every placement it belongs to for its first days, while a launch day (30
+ * Sep 2026: five brand studies and a dozen case studies at once) still
+ * rotates fairly.
+ */
+export const NEW_DAYS = 3;
+/** With fewer fresh pieces than this, the newest ones stand in */
+const MIN_FRESH = 4;
+
+/**
+ * Case-study stills that are OUR work, until case-studies.ts carries an
+ * explicit `slides` list per study (spec 2.9; a study that defines it wins
+ * over this table). Looked up by file name inside the study, so alt text and
+ * size stay the data's. Never a client's own site, a stock photo or an
+ * account capture (VONA's site, bosq.in, ZAJEL's stock photos, TasHeel's account).
+ */
+const CASE_SLIDES_INTERIM: Record<string, [file: string, craft: Craft][]> = {
+  xale: [
+    ["xale-home-hero-desktop.webp", "website"],
+    ["xale-feature-grid.webp", "ui"],
+    ["xale-best-study-abroad-crm-page.webp", "seo"],
+    ["xale-hyderabad-location-page.webp", "seo"],
+  ],
+  clarix: [
+    ["clarix-bca-trivandrum-desktop.webp", "seo"],
+    ["clarix-home-desktop.webp", "website"],
+    ["clarix-college-profile.webp", "website"],
+    ["clarix-bca-kerala-mobile.webp", "seo"],
+  ],
+  diyes: [
+    ["diyes-hero-desktop.webp", "website"],
+    ["diyes-programs-desktop.webp", "website"],
+  ],
+  reelsbuddy: [
+    ["projects-board.webp", "software"],
+    ["reports.webp", "software"],
+    ["leads.webp", "crm"],
+    ["hiring.webp", "software"],
+  ],
+  "vona-school-of-design": [
+    ["vona-meta-ad-gcc-placements.webp", "ads"],
+    ["vona-meta-ad-opening-hook.webp", "ads"],
+    ["vona-meta-ad-admissions-open.webp", "ads"],
+    ["vona-meta-ad-mentors-real-projects.webp", "ads"],
+  ],
+  bosq: [
+    ["bosq-three-chairs.webp", "film3d"],
+    ["still-red-chair-front.webp", "film3d"],
+    ["still-lime-chair-profile.webp", "film3d"],
+  ],
+  "skymark-education": [
+    ["reel-frames.webp", "video"],
+    ["site-home-mobile.webp", "website"],
+  ],
+  willmount: [["willmount-our-grid-2025-01.webp", "social"]],
+  // ZAJEL (publication approved 30 Sep 2026): the screens we built, never its stock photos; the
+  // case-study pool skips it wherever isCaseStudyLinkable("zajel") is false
+  zajel: [
+    ["zajel-site-customs-1440.webp", "website"],
+    ["zajel-customs-portal-login.webp", "software"],
+    ["zajel-app-home.webp", "app"],
+    ["zajel-app-track.webp", "app"],
+  ],
+};
+
+/**
+ * Brand-study application pages: packaging or social by the caption, until
+ * pages carry `craft`. Uniforms are identity first ("Logistics uniform and
+ * cartons mockup" is a person in a branded polo, not a pack).
+ */
+const UNIFORM = /\buniforms?\b/i;
+const PACK = /\b(packaging|packs?|cartons?|tubs?|labels?|amenities|pouch(es)?|bottles?|bags?|jars?|boxes)\b/i;
+const SOCIAL = /\b(social|instagram|story|stories|post)\b/i;
+
+/**
+ * When a project went on the site. `Project` has no `added` field yet (the
+ * content patch in docs/progress/work-slider-spec.md 2.9 adds it); until
+ * then a project sorts by its year only. Never `updated`: that is a
+ * content-edit date (types.ts), and an old project edited today is not new
+ * work.
+ */
+const projectAdded = (p: Project) => iso(p.added, `${p.year}-07-01`);
+
+/**
+ * Projects whose site capture is on hold for the live site (the manifest's
+ * `hold`, e.g. Furnixr until the founder has the store fixed): on the live
+ * build their stills stay out of every slider too, not only the capture.
+ */
+const HELD_PROJECTS = new Set(siteCaptures.filter((c) => c.hold && c.project).map((c) => c.project as string));
+
+/**
+ * Clients kept out of every feed that rides on every page: the closing card,
+ * the mega menu's previews and the phone menu's Recent work. Founder, 30 Sep
+ * 2026: production is credited to Marketlube, and the VONA and Skymark case
+ * studies never mention ReelsBuddy; those feeds are on those pages too.
+ * ReelsBuddy's own work still shows on its case study and in the
+ * page-specific placements (home, the service pages).
+ */
+export const SITEWIDE_HIDDEN: readonly string[] = ["ReelsBuddy"];
+
+/* ———————————————————————— Helpers ———————————————————————— */
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+const nameKey = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/**
+ * One client, however a source names it: a case study says "Xale CRM" and
+ * "Yesjay Associates", the capture manifest "Xale" and "Yesjay", a brand
+ * study "Clarix Education (brand book)". Equal, or one is the other plus
+ * more words.
+ */
+export function sameClient(a: string | undefined, b: string | undefined): boolean {
+  if (!a || !b) return false;
+  const x = nameKey(a);
+  const y = nameKey(b);
+  if (!x || !y) return false;
+  return x === y || x.replace(/ /g, "") === y.replace(/ /g, "") || x.startsWith(`${y} `) || y.startsWith(`${x} `);
+}
+
+/** A test for "this client is one of these" (SITEWIDE_HIDDEN, a page's own client) */
+export const clientIn = (names: readonly string[]) => (client?: string) => names.some((n) => sameClient(client, n));
+
+/** A derived craft is narrowed to the source's own services; an explicit craft maps in full */
+function servicesFor(craft: Craft, own: readonly ServiceSlug[], explicit = false): ServiceSlug[] {
+  const all = CRAFT_SERVICES[craft];
+  if (explicit) return [...all];
+  const both = all.filter((s) => own.includes(s));
+  return both.length ? both : all.slice(0, 1);
+}
+
+/**
+ * The client as the data names it (the project-meta displayName rule; case
+ * studies by name). Exported for pages that hide their own client from the
+ * closing card (CTABand `hideClients`).
+ */
+export function projectClient(p: Project): string | undefined {
+  return clientOf(p);
+}
+
+function clientOf(p: Project): string | undefined {
+  if (p.caseStudy) return getCaseStudy(p.caseStudy)?.name;
+  if (/\b(various|mixed)\b/i.test(p.client)) return undefined;
+  return p.client.includes("(") || p.client.length > 28 ? p.title : p.client;
+}
+
+/** A video's first frame through the loader (the form pic.tsx stillSrc already ships) */
+const posterRaw = (path: string) => `${CLOUD}/video/upload/so_1/${path.replace(/\.mp4$/, ".jpg")}`;
+
+const marketOf = (m: Market): "india" | "gulf" => (GULF.includes(m) ? "gulf" : "india");
+
+type Found = { src?: string; poster?: string; alt: string; width?: number; height?: number; kind?: string; position?: string };
+
+/** Every image object inside a case study whose src (or poster) is this file */
+function findImage(obj: unknown, file: string, out: Found[] = [], seen = new Set<object>()): Found[] {
+  if (!obj || typeof obj !== "object" || seen.has(obj)) return out;
+  seen.add(obj);
+  if (Array.isArray(obj)) {
+    for (const o of obj) findImage(o, file, out, seen);
+    return out;
+  }
+  const o = obj as Record<string, unknown>;
+  const hit = [o.src, o.poster].some((s) => typeof s === "string" && s.endsWith("/" + file));
+  if (hit && typeof o.alt === "string") out.push(o as unknown as Found);
+  for (const k of Object.keys(o)) if (o[k] && typeof o[k] === "object") findImage(o[k], file, out, seen);
+  return out;
+}
+
+/** Only an ISO date: anything else sorts as very old */
+const iso = (d: string | undefined, fallback: string) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : fallback);
+
+/* ———————————————————————— The library ———————————————————————— */
+
+let memo: WorkSlide[] | undefined;
+
+/** Every slide this build may show, in no particular order. Memoised per build (never anything that uses the date). */
+export function library(): WorkSlide[] {
+  if (memo) return memo;
+  const lib: WorkSlide[] = [];
+  const bySrc = new Map<string, WorkSlide & { match?: boolean }>();
+  const push = (s: WorkSlide & { match?: boolean }) => {
+    const prev = bySrc.get(s.src);
+    if (prev) {
+      // one picture in two projects: keep the project whose own category matches the picture's craft
+      if (s.source === "project" && prev.source === "project" && s.match && !prev.match) Object.assign(prev, s);
+      return;
+    }
+    bySrc.set(s.src, s);
+    lib.push(s);
+  };
+
+  // 1. Real projects (projects.ts already drops concepts on the live build; `real` keeps review in parity)
+  projects.forEach((p, idx) => {
+    if (!p.real || (IS_LIVE && HELD_PROJECTS.has(p.slug))) return;
+    const client = clientOf(p);
+    const added = projectAdded(p);
+    const href = p.caseStudy ? (isCaseStudyLinkable(p.caseStudy) ? `/case-studies/${p.caseStudy}` : undefined) : `/work/${p.slug}`;
+    for (const art of [p.cover, ...p.gallery]) {
+      if (art.type !== "media" || EXCLUDE.has(art.key)) continue;
+      const item = media[art.key];
+      const video = item.kind === "video";
+      const craft: Craft =
+        CRAFT_OVERRIDE[art.key] ?? (video ? (/\b3D\b/.test(item.alt) ? "film3d" : "video") : CATEGORY_CRAFT[p.category]);
+      push({
+        id: `p:${art.key}`,
+        src: video ? posterRaw(item.path) : cldSrc(item),
+        ratio: item.ratio,
+        alt: item.alt,
+        client,
+        craft,
+        label: client ? `${client} · ${CRAFT_LABEL[craft]}` : cap(CRAFT_LABEL[craft]),
+        href,
+        services: servicesFor(craft, p.services, Boolean(CRAFT_OVERRIDE[art.key])),
+        industry: projectIndustry(p),
+        market: marketOf(p.market),
+        added,
+        source: "project",
+        order: idx,
+        mediaKey: art.key,
+        title: p.title,
+        match: CATEGORY_CRAFT[p.category] === craft,
+      });
+    }
+  });
+
+  // 2. Brand studies (never the proposal or a noindex study)
+  brandStudies.forEach((b, idx) => {
+    if (b.proposal || b.noindex) return;
+    const name = b.name.replace(/\s*\(.*\)$/, "");
+    const market = b.market && GULF_LABEL.test(b.market.label) ? "gulf" : "india";
+    const added = iso(b.added, BRAND_STUDIES_ADDED);
+    const href = brandStudyPath(b.slug);
+    const t = thumbOf(b);
+    push({
+      id: `b:${b.slug}`,
+      src: t.src,
+      ratio: t.width / t.height,
+      alt: coverOf(b).caption,
+      client: name,
+      craft: "identity",
+      label: `${name} · ${b.kind.toLowerCase()}`,
+      href,
+      services: servicesFor("identity", b.services),
+      industry: b.industry.slug,
+      market,
+      added,
+      source: "brand",
+      order: 100 - idx,
+      focus: t.position,
+    });
+    b.pages
+      .filter((pg) => !pg.hide && pg.role === "application")
+      .forEach((pg, i) => {
+        const own = (pg as typeof pg & { craft?: "identity" | "packaging" | "social" }).craft;
+        const craft: Craft =
+          own ??
+          (UNIFORM.test(pg.caption) ? "identity" : PACK.test(pg.caption) ? "packaging" : SOCIAL.test(pg.caption) ? "social" : "identity");
+        push({
+          id: `b:${b.slug}:${i}`,
+          src: pg.src,
+          ratio: pg.width / pg.height,
+          alt: pg.caption,
+          client: name,
+          craft,
+          label: `${name} · ${craft === "identity" ? "brand" : CRAFT_LABEL[craft]} mockup`,
+          href,
+          services: servicesFor(craft, b.services),
+          industry: b.industry.slug,
+          market,
+          added,
+          source: "brand",
+          order: 100 - idx - 0.01 * (i + 1),
+        });
+      });
+  });
+
+  // 3. AI films (live, never a concept or a sample slot)
+  aiVideos.forEach((v, idx) => {
+    if (!isLiveAiVideo(v) || v.concept || v.placeholder || !v.poster) return;
+    push({
+      id: `f:${v.id}`,
+      src: v.poster,
+      ratio: AI_VIDEO_RATIO[v.format],
+      alt: `${v.title}, an AI film${v.client ? ` for ${v.client}` : ""}`,
+      client: v.client,
+      craft: "aifilm",
+      label: v.client ? `${v.client} · AI film` : "AI product film",
+      href: "/ai-videos",
+      services: ["ai-video-production"],
+      industry: v.industry,
+      market: "any",
+      added: iso(v.date, "2025-01-01"),
+      source: "film",
+      order: -idx,
+      title: v.title,
+    });
+  });
+
+  // 4. Case-study stills a study opts in (its `slides` when present, else the interim table)
+  caseStudies.forEach((cs, idx) => {
+    if (!isCaseStudyLinkable(cs.slug)) return;
+    const own = (cs as typeof cs & { slides?: { image: Found; craft: Craft }[] }).slides;
+    const list: [Found | undefined, Craft][] = own
+      ? own.map((s) => [s.image, s.craft])
+      : (CASE_SLIDES_INTERIM[cs.slug] ?? []).map(([file, craft]) => [findImage(cs, file)[0], craft]);
+    const market = cs.markets.some((m) => GULF.includes(m)) ? "gulf" : "india";
+    list.forEach(([img, craft], i) => {
+      if (!img || img.kind === "photo") return; // stock never feeds a slider
+      const src = img.src && !img.src.endsWith(".mp4") ? img.src : img.poster;
+      if (!src || src.startsWith("https://images.unsplash.com/")) return;
+      const w = img.width || 16;
+      const h = img.height || 10;
+      push({
+        id: `c:${cs.slug}:${i}`,
+        src,
+        ratio: w / h,
+        alt: img.alt,
+        client: cs.name,
+        craft,
+        label: `${cs.name} · ${CRAFT_LABEL[craft]}`,
+        href: `/case-studies/${cs.slug}`,
+        services: servicesFor(craft, cs.services, true),
+        industry: cs.industry.slug,
+        market,
+        added: iso(cs.published, "2026-01-01"),
+        source: "case",
+        order: 50 - idx - 0.01 * i,
+        focus: img.position,
+      });
+    });
+  });
+
+  memo = lib.map(({ match: _m, ...s }: WorkSlide & { match?: boolean }) => s);
+  return memo;
+}
+
+/**
+ * The ids a feed must leave out: SITEWIDE_HIDDEN's work, plus any clients
+ * passed (a page's own). For the feeds on every page (`exclude` in a Feed).
+ */
+export function hiddenIds(clients: readonly string[] = []): Set<string> {
+  const hide = clientIn([...SITEWIDE_HIDDEN, ...clients]);
+  return new Set(library().filter((s) => hide(s.client)).map((s) => s.id));
+}
+
+/* ———————————————————————— Ordering ———————————————————————— */
+
+/** The rotation day: the date in India, read at render time */
+export function today(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+}
+
+/** FNV-1a, 32 bit */
+export function fnv(str: string): number {
+  let h = 0x811c9dc5;
+  for (const c of str) {
+    h ^= c.charCodeAt(0);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+
+export function rotate<T>(a: readonly T[], n: number): T[] {
+  if (!a.length) return [...a];
+  const k = n % a.length;
+  return [...a.slice(k), ...a.slice(0, k)];
+}
+
+type Orderable = { id: string; client?: string; craft: Craft; added: string; source: Source; order: number };
+
+/** Never the same client twice in a row; prefer a different craft family too. `prev` = the item before the list. */
+export function interleave<T extends Pick<Orderable, "client" | "craft">>(list: readonly T[], prev?: T): T[] {
+  const out: T[] = [];
+  const rest = [...list];
+  let p = prev;
+  while (rest.length) {
+    const last = p;
+    let i = rest.findIndex((s) => !last || (s.client !== last.client && FAMILY[s.craft] !== FAMILY[last.craft]));
+    if (i < 0) i = rest.findIndex((s) => !last || s.client !== last.client);
+    const [s] = rest.splice(i < 0 ? 0 : i, 1);
+    out.push(s);
+    p = s;
+  }
+  return out;
+}
+
+/** The first `n` of a list, one per client while it can (then the rest, in order) */
+function distinctFirst<T extends { id: string; client?: string }>(list: readonly T[], n: number): T[] {
+  const out: T[] = [];
+  const seen = new Set<string>();
+  for (const s of list) {
+    if (out.length >= n) break;
+    const k = s.client ?? s.id;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(s);
+  }
+  for (const s of list) {
+    if (out.length >= n) break;
+    if (!out.includes(s)) out.push(s);
+  }
+  return out;
+}
+
+const byNewest = (a: Orderable, b: Orderable) =>
+  a.added < b.added ? 1 : a.added > b.added ? -1 : SOURCE_RANK[a.source] - SOURCE_RANK[b.source] || b.order - a.order;
+
+export const daysBetween = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 864e5;
+
+/**
+ * The rotation offsets for a day and a placement. They move in turn, one
+ * place a day (the head) or seven (the tail), from a start that differs per
+ * placement: so every fresh piece leads once per cycle, fairly, instead of
+ * a hash landing on the same few pieces several days running.
+ */
+function seeds(day: string, salt: string) {
+  const n = Math.floor(Date.parse(day) / 864e5);
+  return {
+    head: (n + fnv(salt)) >>> 0,
+    fresh: (n * 3 + fnv(`${salt}:fresh`)) >>> 0,
+    tail: (n * 7 + fnv(`${salt}:tail`)) >>> 0,
+  };
+}
+
+/**
+ * Newest first, capped per client, a fresh head rotated daily, then the
+ * rest of the fresh tier and the older work, each rotated daily and
+ * interleaved (spec 2.5). With fewer fresh pieces than MIN_FRESH, the
+ * newest older ones top the fresh tier up, after it: they never lead while
+ * genuinely fresh work exists.
+ */
+export function orderSlides<T extends Orderable>(list: readonly T[], opts: OrderOpts, day = today()): T[] {
+  const { salt, head, max, perClient } = opts;
+  const seed = seeds(day, salt);
+  const sorted = [...list].sort(byNewest);
+  const counts = new Map<string, number>();
+  const capped = sorted.filter((s) => {
+    const k = s.client ?? s.id;
+    const n = counts.get(k) ?? 0;
+    if (n >= perClient) return false;
+    counts.set(k, n + 1);
+    return true;
+  });
+  const named = capped.filter((s) => s.client);
+  const fresh = named.filter((s) => daysBetween(s.added, day) <= FRESH_DAYS);
+  // too little fresh work: the newest older pieces stand in, after the fresh ones (never rotated ahead of them)
+  const topUp = fresh.length < MIN_FRESH ? named.filter((s) => !fresh.includes(s)).slice(0, MIN_FRESH - fresh.length) : [];
+  const freshIds = new Set([...fresh, ...topUp].map((s) => s.id));
+  const brandNew = fresh.filter((s) => daysBetween(s.added, day) <= NEW_DAYS);
+  const lead = brandNew.length * 2 <= fresh.length ? brandNew : [];
+  // the visible slots show as many different clients as the fresh tier allows
+  const headList = distinctFirst(
+    interleave([
+      ...rotate(lead, seed.head),
+      ...rotate(
+        fresh.filter((s) => !lead.includes(s)),
+        seed.head,
+      ),
+      ...topUp,
+    ]),
+    head,
+  );
+  const headIds = new Set(headList.map((s) => s.id));
+  const tail = interleave(
+    [
+      ...rotate(
+        fresh.filter((s) => !headIds.has(s.id)),
+        seed.fresh,
+      ),
+      ...topUp.filter((s) => !headIds.has(s.id)),
+      ...rotate(
+        capped.filter((s) => !freshIds.has(s.id)),
+        seed.tail,
+      ),
+    ],
+    headList[headList.length - 1],
+  );
+  return [...headList, ...tail].slice(0, max);
+}
+
+/* ———————————————————————— Feeds ———————————————————————— */
+
+function pool(feed: Feed): WorkSlide[] {
+  return library().filter(
+    (s) =>
+      (!feed.crafts || feed.crafts.includes(s.craft)) &&
+      (!feed.services || s.services.some((x) => feed.services!.includes(x))) &&
+      (!feed.industries || (s.industry != null && feed.industries.includes(s.industry))) &&
+      (!feed.ratio || feed.ratio(s.ratio)) &&
+      (!feed.video || (s.mediaKey != null && media[s.mediaKey].kind === "video")) &&
+      !feed.exclude?.has(s.id),
+  );
+}
+
+/** A placement's slides, in order (spec 2.6) */
+export function slides(feed: Feed, opts: OrderOpts, day = today()): WorkSlide[] {
+  const all = pool(feed);
+  if (!feed.market) return orderSlides(all, opts, day);
+  const mine = all.filter((s) => s.market === feed.market || s.market === "any");
+  const first = orderSlides(mine, opts, day);
+  if (mine.length >= (feed.min ?? 3)) return first;
+  const rest = orderSlides(
+    all.filter((s) => !mine.includes(s)),
+    { ...opts, salt: `${opts.salt}:fill`, head: 0 },
+    day,
+  );
+  return [...first, ...rest].slice(0, opts.max);
+}
+
+/**
+ * The slides of one service, as a section tile wants them: `exclude` first,
+ * reuse when fewer than 2 remain. The tile opens on a piece that is squarely
+ * this service's (Branding opens on an identity, not on packaging it also
+ * counts), taken from the first few so the fresh head still leads.
+ */
+export function serviceSlides(
+  slug: ServiceSlug,
+  opts: OrderOpts,
+  exclude?: Set<string>,
+  market?: "india" | "gulf",
+  day = today(),
+): WorkSlide[] {
+  let list = slides({ services: [slug], exclude, market }, opts, day);
+  if (list.length < 2 && exclude?.size) list = slides({ services: [slug], market }, opts, day);
+  // promote a piece that is squarely this service's, but never old work over a fresh lead
+  const fresh = (s: WorkSlide) => daysBetween(s.added, day) <= FRESH_DAYS;
+  const leadStale = list[0] ? !fresh(list[0]) : false;
+  const i = list.findIndex((s) => CRAFT_SERVICES[s.craft][0] === slug && (fresh(s) || leadStale));
+  if (i > 0 && i < 4) list = [list[i], ...list.slice(0, i), ...list.slice(i + 1)];
+  return list;
+}
+
+/**
+ * Tiles side by side (a bento band, a location grid) should not open on the
+ * same client: when a list's first piece is a client another tile already
+ * leads with, the first of its next three pieces with a new client leads
+ * instead, never old work over a fresh lead (spec 2.5: the first visible
+ * slot shows new work; with no fresh alternative the tile keeps its lead).
+ * `leads` collects the clients leading so far (mutated).
+ */
+export function freshLead<T extends { client?: string; added?: string }>(list: T[], leads: Set<string>, day = today()): T[] {
+  const first = list[0]?.client;
+  const fresh = (s: T) => !s.added || daysBetween(s.added, day) <= FRESH_DAYS;
+  if (first && leads.has(first)) {
+    const leadFresh = fresh(list[0]);
+    const k = list.slice(1, 4).findIndex((s) => (!s.client || !leads.has(s.client)) && (!leadFresh || fresh(s)));
+    if (k >= 0) list = [list[k + 1], ...list.slice(0, k + 1), ...list.slice(k + 2)];
+  }
+  if (list[0]?.client) leads.add(list[0].client);
+  return list;
+}
+
+export type CellShape = "wide" | "square" | "tall" | "any";
+
+const suits = (shape: CellShape, r: number) =>
+  shape === "wide" ? r >= 1.3 : shape === "tall" ? r <= 0.9 : shape === "square" ? r > 0.72 && r < 1.9 : true;
+
+/**
+ * Hands an ordered list to the cells of a mosaic in turn (cell 0 gets items
+ * 0, C, 2C...), but a cell with a shape takes the next item in the next
+ * few that suits it. Order is kept as far as the shapes allow, so each cell
+ * still leads with fresh work.
+ *
+ * - A shaped cell never takes a piece that doesn't suit it (a 0.56 portrait
+ *   in a 2.2:1 cell is a thin band): when nothing in the window suits, the
+ *   cell sits the round out and the piece waits for a cell it suits; a
+ *   piece no cell suits is dropped.
+ * - Cells change one at a time, so a cell's round r shows beside the other
+ *   cells' rounds r and r - 1: a cell skips a piece whose client those show
+ *   when the window has another (the relay also checks at run time).
+ */
+export function deal<T extends { ratio: number; client?: string }>(list: readonly T[], cells: readonly CellShape[]): T[][] {
+  const out: T[][] = cells.map(() => []);
+  const rest = [...list];
+  const window = Math.max(2, cells.length * 2);
+  while (rest.length) {
+    let placed = 0;
+    for (let c = 0; c < cells.length && rest.length; c++) {
+      const r = out[c].length;
+      // what can sit beside this piece: the other cells' rounds r - 1 and r, and this cell's own last piece
+      const near = new Set<string>();
+      const prev = out[c][r - 1]?.client;
+      if (prev) near.add(prev);
+      for (let o = 0; o < cells.length; o++) {
+        if (o === c) continue;
+        for (const x of [out[o][r - 1], out[o][r]]) if (x?.client) near.add(x.client);
+      }
+      const look = rest.slice(0, window);
+      let i = look.findIndex((s) => suits(cells[c], s.ratio) && !(s.client && near.has(s.client)));
+      if (i < 0) i = look.findIndex((s) => suits(cells[c], s.ratio));
+      if (i < 0) continue; // nothing here suits this cell: it sits this round out
+      out[c].push(rest.splice(i, 1)[0]);
+      placed++;
+    }
+    // the window holds only pieces no cell suits: drop the first and look again
+    if (!placed) rest.shift();
+  }
+  return out;
+}
+
+/** Plain props for a client component. `alt: false` drops the alt text (decorative placements). */
+export function toClient(
+  s: WorkSlide,
+  { alt = true, href = true, ratio = true, id = false }: { alt?: boolean; href?: boolean; ratio?: boolean; id?: boolean } = {},
+): ClientSlide {
+  const out: ClientSlide = { src: packSrc(s.src), label: s.label };
+  if (ratio) out.ratio = Math.round(s.ratio * 1000) / 1000;
+  if (id) out.id = s.id;
+  if (alt) out.alt = s.alt;
+  if (href && s.href) out.href = s.href;
+  if (s.focus && s.focus !== "50% 50%") out.focus = s.focus;
+  return out;
+}
+
+/* ———————————————————————— Site captures ———————————————————————— */
+
+export type SiteKind = "website" | "store";
+
+/**
+ * Captures whose manifest entry predates their case study (capture run, 30
+ * Sep 2026: "set it in SITES and run --from"). Only used when the manifest
+ * has no `caseStudy` and the study exists.
+ */
+const CAPTURE_STUDY: Record<string, string> = { luxart: "luxart-builders", yesjay: "yesjay" };
+
+function studyOf(c: SiteCapture): string | undefined {
+  const slug = c.caseStudy ?? CAPTURE_STUDY[c.slug];
+  return slug && getCaseStudy(slug) ? slug : undefined;
+}
+
+function kindOf(c: SiteCapture): SiteKind {
+  const p = c.project ? projects.find((x) => x.slug === c.project) : undefined;
+  return p?.category === "ecommerce" ? "store" : "website";
+}
+
+/** Captures this build may show (ZAJEL only where linkable, nothing on hold when live) */
+function visibleCaptures(): SiteCapture[] {
+  return visibleSiteCaptures({ zajelLinkable: ZAJEL_LINKABLE, live: IS_LIVE });
+}
+
+function captureOrderable(c: SiteCapture, i: number) {
+  const study = studyOf(c);
+  const cs = study ? getCaseStudy(study) : undefined;
+  const p = c.project ? projects.find((x) => x.slug === c.project) : undefined;
+  const added = iso(cs?.published ?? (p ? projectAdded(p) : undefined), c.captured);
+  return { id: c.slug, client: c.brand, craft: (kindOf(c) === "store" ? "store" : "website") as Craft, added, source: "case" as Source, order: -i, c };
+}
+
+/** Site captures for a site-scroll placement: newest first by their case study or project, the head rotating daily */
+export function sites({
+  kind,
+  salt,
+  max = 8,
+  head = 1,
+}: {
+  kind?: SiteKind;
+  /** "desktop" | "mobile": every capture has both today; kept for the API */
+  device?: "desktop" | "mobile";
+  salt: string;
+  max?: number;
+  head?: number;
+}): SiteCapture[] {
+  const list = visibleCaptures()
+    .filter((c) => !kind || kindOf(c) === kind)
+    .map(captureOrderable);
+  return orderSlides(list, { salt: `sites:${salt}`, head, max, perClient: 1 }).map((o) => o.c);
+}
+
+/** The one capture linked to a case study or a project (same gates). Never look captures up by hand. */
+export function captureFor({ caseStudy, project }: { caseStudy?: string; project?: string }): SiteCapture | undefined {
+  return visibleCaptures().find((c) => (caseStudy && studyOf(c) === caseStudy) || (project && c.project === project));
+}
+
+/** What a SiteScroll frame receives: one device's shot, slim */
+export type ClientSite = {
+  /** capture slug (only where a caller asks for it) */
+  id?: string;
+  /** chip text: "Xale · website" */
+  label: string;
+  /** browser-bar label; never for ZAJEL */
+  domain?: string;
+  src: string;
+  /** image px */
+  width: number;
+  height: number;
+  /** the CSS viewport it was captured in: one screen = vh x width / vw image px */
+  vw: number;
+  vh: number;
+  /** colour at the top of the page, for the frame while it loads */
+  bg: string;
+  /** image px of a solid header the frame may pin (0 = don't) */
+  pin: number;
+  /** the site's own bottom bar, pinned over the page (image px; see SiteCaptureShot.bar) */
+  bar?: { src: string; width: number; height: number; bottom: number };
+  alt?: string;
+};
+
+/** "Xale · website", "Furnixr · online store", Skymark's says design (the manifest's `work`) */
+export function siteLabel(c: SiteCapture): string {
+  if (/designed by/i.test(c.work) && !/built/i.test(c.work)) return `${c.brand} · website design`;
+  return `${c.brand} · ${kindOf(c) === "store" ? "online store" : "website"}`;
+}
+
+export function siteProps(
+  c: SiteCapture,
+  device: "desktop" | "mobile",
+  { alt = false, domain = false }: { alt?: boolean; domain?: boolean } = {},
+): ClientSite {
+  const shot: SiteCaptureShot = c[device];
+  const out: ClientSite = {
+    label: siteLabel(c),
+    src: shot.src,
+    width: shot.width,
+    height: shot.height,
+    vw: shot.viewport.width,
+    vh: shot.viewport.height,
+    bg: shot.bg,
+    pin: shot.pinHeader,
+    ...(shot.bar ? { bar: shot.bar } : {}),
+  };
+  // the browser bar's label only where a browser frame shows it; never ZAJEL's address
+  if (domain && c.domain && c.gate !== "zajel") out.domain = c.domain;
+  if (alt) out.alt = shot.alt;
+  return out;
+}
+
+/* ———————————————————————— Home rail cards ———————————————————————— */
+
+export type WorkCard = {
+  id: string;
+  href: string;
+  title: string;
+  line: string;
+  meta: string;
+  image: ClientSlide;
+  featured?: boolean;
+};
+
+const categoryLabel = (c: ProjectCategory) => projectCategories.find((x) => x.slug === c)?.label ?? c;
+
+/**
+ * The home "Proof, not promises" rail: real projects with a /work page and
+ * the brand studies (case studies have their own section), newest first,
+ * the first `head` fresh, the tail rotating daily; `featured` is a one
+ * place boost in the tail, not a filter.
+ */
+export function cards({ salt = "rail", max = 8, head = 3 }: { salt?: string; max?: number; head?: number } = {}, day = today()): WorkCard[] {
+  type C = Orderable & { card: WorkCard };
+  const list: C[] = [];
+  projects.forEach((p, idx) => {
+    if (!p.real || p.caseStudy || p.cover.type !== "media" || EXCLUDE.has(p.cover.key)) return;
+    const s = library().find((x) => x.id === `p:${(p.cover as { key: MediaKey }).key}`);
+    if (!s) return;
+    const client = clientOf(p);
+    list.push({
+      id: `card:${p.slug}`,
+      client,
+      craft: s.craft,
+      added: projectAdded(p),
+      source: "project",
+      order: idx,
+      card: {
+        id: `card:${p.slug}`,
+        href: `/work/${p.slug}`,
+        title: p.title,
+        line: p.tagline,
+        meta: `${categoryLabel(p.category)} · ${p.location || marketLabels[p.market]}`,
+        image: toClient(s, { href: false }),
+        featured: p.featured,
+      },
+    });
+  });
+  brandStudies.forEach((b, idx) => {
+    if (b.proposal || b.noindex) return;
+    const s = library().find((x) => x.id === `b:${b.slug}`);
+    if (!s) return;
+    list.push({
+      id: `card:b:${b.slug}`,
+      client: s.client,
+      craft: "identity",
+      added: s.added,
+      source: "brand",
+      order: 100 - idx,
+      card: {
+        id: `card:b:${b.slug}`,
+        href: brandStudyPath(b.slug),
+        title: b.name.replace(/\s*\(.*\)$/, ""),
+        line: b.teaser,
+        meta: [b.kind, b.location].filter(Boolean).join(" · "),
+        image: toClient(s, { href: false }),
+      },
+    });
+  });
+  const ordered = orderSlides(list, { salt, head, max: list.length, perClient: 1 }, day);
+  // featured: one place up in the tail (never into the fresh head)
+  for (let i = head + 1; i < ordered.length; i++) {
+    if (ordered[i].card.featured && !ordered[i - 1].card.featured) [ordered[i - 1], ordered[i]] = [ordered[i], ordered[i - 1]];
+  }
+  return ordered.slice(0, max).map((c) => c.card);
+}
+
+/* ———————————————————————— Navigation ———————————————————————— */
+
+/** Items with no real work keep a colour word and link to their own page */
+const NAV_WORDS: Record<string, Pick<NavWord, "word" | "bg"> & { cat?: string }> = {
+  "it-support": { word: "it support", bg: "#3cd282", cat: "Devices, email and backups for teams in Kerala and the UAE" },
+  "app-development": { word: "apps", bg: "#4cc9ff" },
+  seo: { word: "seo", bg: "#4cc9ff", cat: "Rank on Google, get cited in AI answers" },
+  healthcare: { word: "health", bg: "#4cc9ff" },
+  jewellery: { word: "gold", bg: "#ffd23f" },
+  "beauty-wellness": { word: "beauty", bg: "#ff5b4a" },
+};
+
+/** "Brand identity", "3D product film", brand studies their kind */
+function navCat(s: WorkSlide): string {
+  if (s.source === "brand" && !s.id.slice(2).includes(":")) {
+    const b = brandStudies.find((x) => `b:${x.slug}` === s.id);
+    if (b) return b.kind;
+  }
+  if (s.source === "brand") return cap(`${s.craft === "identity" ? "brand" : CRAFT_LABEL[s.craft]} mockup`);
+  const l = CRAFT_LABEL[s.craft];
+  return /^[A-Z0-9]/.test(l) ? l : cap(l);
+}
+
+/** A menu's title and category for a piece: the client and the craft, or (unnamed) its own name and the craft */
+function navTitle(s: WorkSlide): [title: string, cat: string] {
+  if (s.client) return [s.client, navCat(s)];
+  // an unnamed AI film: "Lounge chair in the round" · "AI product film", never "AI product film" twice
+  if (s.craft === "aifilm") return [s.title ?? s.label, "AI product film"];
+  return [s.title ?? s.label, navCat(s)];
+}
+
+/** Landscape work (brand pages at 1.56, site stills at 1.6) crops its words in a 4:5 frame */
+const PORTRAITISH = 1.25;
+
+/**
+ * A 4:5 frame's pick: the fresh head stays first; after it, portrait and
+ * square pieces (up to 1.3:1) in their order, and landscape pieces only to
+ * make up `min`. A landscape piece that stays shows whole on a mat
+ * (MegaMenu, the phone sheet's cards).
+ */
+export function frameFriendly<T extends { ratio: number }>(list: readonly T[], n: number, min = 3): T[] {
+  if (list.length < 2) return list.slice(0, n);
+  const [head, ...rest] = list;
+  const fit = rest.filter((s) => s.ratio <= 1.3);
+  const wide = rest.filter((s) => s.ratio > 1.3);
+  // landscape pieces only while the list would otherwise be shorter than `min`
+  return [head, ...fit, ...wide.slice(0, Math.max(0, min - 1 - fit.length))].slice(0, n);
+}
+
+/**
+ * The mega menu's previews: per service and industry, up to five pieces of
+ * the newest real work (the first one is today's default), or a word block.
+ * Called in the root layout; about 50 unique slides, a few KB of props.
+ */
+export function navPreviews(serviceSlugs: readonly string[], day = today()): NavPreviews {
+  // on every page: never SITEWIDE_HIDDEN's work
+  const exclude = hiddenIds();
+  const table: NavSlide[] = [];
+  const at = new Map<string, number>();
+  const idx = (s: WorkSlide, fallback: string) => {
+    let i = at.get(s.id);
+    if (i == null) {
+      i = table.length;
+      at.set(s.id, i);
+      const [title, cat] = navTitle(s);
+      const row: NavSlide = [packSrc(s.src), title, cat, s.href ?? fallback, Math.round(s.ratio * 100) / 100];
+      if (s.focus && s.focus !== "50% 50%") row.push(s.focus);
+      table.push(row);
+    }
+    return i;
+  };
+  const services: NavPreviews["services"] = {};
+  for (const slug of serviceSlugs) {
+    const sv = allServices.find((x) => x.slug === slug);
+    if (!sv) continue;
+    const href = `/services/${slug}`;
+    const list = frameFriendly(slides({ services: [sv.slug], exclude }, { salt: `menu:${slug}`, head: 1, max: 8, perClient: 2 }, day), 5);
+    const w = NAV_WORDS[slug];
+    services[slug] = list.length
+      ? list.map((s) => idx(s, href))
+      : { word: w?.word ?? sv.name.toLowerCase(), bg: w?.bg ?? "#4cc9ff", title: sv.name, cat: w?.cat ?? sv.short, href };
+  }
+  const industries: NavPreviews["industries"] = {};
+  for (const ind of allIndustries) {
+    const href = `/industries/${ind.slug}`;
+    const list = frameFriendly(slides({ industries: [ind.slug], exclude }, { salt: `menu:${ind.slug}`, head: 1, max: 8, perClient: 2 }, day), 5);
+    const w = NAV_WORDS[ind.slug];
+    industries[ind.slug] = list.length
+      ? list.map((s) => idx(s, href))
+      : {
+          word: w?.word ?? ind.name.toLowerCase().split(/\s/)[0],
+          bg: w?.bg ?? "#4cc9ff",
+          title: `${ind.name} playbook`,
+          cat: "Channels, budget and the first 90 days",
+          href,
+        };
+  }
+  return { slides: table, services, industries };
+}
+
+/**
+ * The phone menu's "Recent work": six pieces, one per client, newest first,
+ * the head rotating daily; portrait and square pieces preferred (4:5 cards),
+ * a landscape one shows whole on a mat.
+ */
+export function recentWork(day = today()): NavRecent[] {
+  // on every page: never SITEWIDE_HIDDEN's work
+  const pick = frameFriendly(slides({ exclude: hiddenIds() }, { salt: "recent", head: 6, max: 12, perClient: 1 }, day), 6, 6);
+  return pick.map((s) => {
+    const [title, cat] = navTitle(s);
+    return {
+      src: s.src,
+      alt: s.alt,
+      title,
+      cat,
+      href: s.href ?? "/work",
+      ratio: Math.round(s.ratio * 100) / 100,
+      ...(s.focus && s.focus !== "50% 50%" ? { focus: s.focus } : {}),
+    };
+  });
+}

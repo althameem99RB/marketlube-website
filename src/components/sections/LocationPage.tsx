@@ -60,9 +60,16 @@ import { buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 import { locationIndexable } from "@/lib/gates";
 import { projectHref } from "@/app/work/_components/project-meta";
 import { ZAJEL_LINKABLE } from "@/components/case-studies/linkable";
+import { CaseLoop } from "@/components/case-studies/CaseLoop";
+import { getCaseStudy } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
 import { Clock, OpenStatus } from "@/components/sections/places/LiveClock";
 import { OwnNumbers } from "@/components/sections/places/OwnNumbers";
+import { RelayGroup } from "@/components/work-slider/RelayGroup";
+import { RelayCell } from "@/components/work-slider/RelayCell";
+import { MotionControl } from "@/components/work-slider/MotionGroup";
+import type { LayerSlide } from "@/components/work-slider/relay";
+import { freshLead, serviceSlides, toClient } from "@/lib/work-slides";
 import { PhotoTile } from "@/components/sections/places/PhotoTile";
 import {
   C,
@@ -259,14 +266,8 @@ function locationServiceJsonLd(loc: Location) {
 
 const FALLBACK: MarketIdentity = identities["digital-marketing-agency-kerala"];
 
-// Unsplash: Big Dodzy — placeholder, replace with real photo (never captioned as ZAJEL's own)
-const BUSINESS_BAY: Photo = {
-  src: "https://images.unsplash.com/photo-1647702504702-6b3dc40eafe5",
-  alt: "A white van driving past tall buildings in Business Bay, Dubai",
-  place: "Business Bay, Dubai",
-  credit: "Big Dodzy",
-  pos: "50% 55%",
-};
+/** ZAJEL's case study: its colour and its cover (the new website we built, poster + scroll loop) for the UAE proof rail */
+const ZAJEL = getCaseStudy("zajel");
 
 const d = (delay: string) => ({ "--d": delay }) as CSSProperties;
 
@@ -286,9 +287,23 @@ export function LocationPage({ location: loc }: { location: Location }) {
   const gulfPage = loc.markets.some(isGulf);
   const uaePage = loc.markets.includes("uae");
   const services = loc.services.flatMap((s) => getService(s) ?? []);
+  // each service's real work, this market's first (the rest fills in), one picture never in two cards,
+  // and cards side by side never opening on the same client
+  const used = new Set<string>();
+  const leads = new Set<string>();
+  const serviceWork = new Map(
+    services.map((svc) => {
+      const list = freshLead(
+        serviceSlides(svc.slug, { salt: `loc:${loc.slug}:${svc.slug}`, head: 1, max: 6, perClient: 3 }, used, gulfPage ? "gulf" : "india"),
+        leads,
+      );
+      list.forEach((x) => used.add(x.id));
+      return [svc.slug, list.map((x) => toClient(x, { alt: false, href: false, ratio: false }))] as const;
+    }),
+  );
   const industries = loc.industries.flatMap((i) => getIndustry(i) ?? []);
   const proof = proofProjects(loc);
-  // ZAJEL (UAE, in progress): only where the site may link it (live: with written permission)
+  // ZAJEL (UAE, ongoing): only where the site may link it (live: with written permission)
   const zajel = uaePage && ZAJEL_LINKABLE;
   // "Work for Dubai brands." only when every project shown is from Dubai (a city page: from the city
   // itself); Gulf pages that borrow sibling-market work say "Gulf", other pages say what it is
@@ -482,9 +497,14 @@ export function LocationPage({ location: loc }: { location: Location }) {
             </p>
           </div>
           {services.length > 0 && (
-            // Phones: the first SERVICES_OPEN rows show; the rest fold behind an "All N services" row
-            // (CSS :has on the closed <details>; the links stay in the HTML, sm+ shows every card).
-            // Even one extra row folds: the 56 px row is shorter than a service row.
+            <RelayGroup>
+            <div className="mt-4 flex justify-end max-md:hidden">
+              <MotionControl label="the work in these services" />
+            </div>
+            {/* Phones: the first SERVICES_OPEN rows show; the rest fold behind an "All N services" row
+                (CSS :has on the closed <details>; the links stay in the HTML, sm+ shows every card).
+                Even one extra row folds: the 56 px row is shorter than a service row. From md each
+                picture relays that service's work, one card changing at a time (one Pause above). */}
             <div className="max-sm:[&:has(>details:not([open]))_[data-fold]]:hidden">
               <Reveal
                 as="ul"
@@ -499,6 +519,7 @@ export function LocationPage({ location: loc }: { location: Location }) {
                     short={svc.short}
                     gulf={gulfPage}
                     fold={i >= SERVICES_OPEN}
+                    work={serviceWork.get(svc.slug)}
                   />
                 ))}
               </Reveal>
@@ -513,6 +534,7 @@ export function LocationPage({ location: loc }: { location: Location }) {
                 </Disclosure>
               )}
             </div>
+            </RelayGroup>
           )}
           {industries.length > 0 && (
             <div className="mt-6 flex flex-col gap-2 border-t border-line pt-5 max-sm:gap-1 max-sm:border-t-0 max-sm:pt-0 sm:mt-12 md:mt-16 lg:flex-row lg:items-baseline lg:gap-10">
@@ -547,7 +569,7 @@ export function LocationPage({ location: loc }: { location: Location }) {
               <SplitHeading className="max-w-[13ch] text-display-l text-fg lg:col-span-7">{workTitle}</SplitHeading>
               <p className="max-w-[46ch] leading-relaxed text-fg-2 lg:col-span-5 lg:justify-self-end">
                 {gulfPage
-                  ? `Real Marketlube projects for Gulf brands, covering bilingual identities, packaging and social${zajel ? ", plus an engagement in progress in Dubai" : ""}.`
+                  ? `Real Marketlube projects for Gulf brands, covering bilingual identities, packaging and social${zajel ? ", plus our ongoing work for a Dubai courier" : ""}.`
                   : allHere
                     ? `Real Marketlube projects for brands selling in ${place}.`
                     : `Real Marketlube projects for brands across ${loc.region}, from the same Calicut team.`}{" "}
@@ -807,6 +829,7 @@ function ServiceItem({
   short,
   gulf,
   fold = false,
+  work = [],
 }: {
   slug: keyof typeof serviceArt;
   name: string;
@@ -814,9 +837,12 @@ function ServiceItem({
   gulf: boolean;
   /** phones: hidden while the "All N services" row is closed */
   fold?: boolean;
+  /** this service's real work (this market's first): relays from md, its first piece still on phones */
+  work?: LayerSlide[];
 }) {
   const art = serviceArt[slug];
   const key = gulf ? art.gulf : art.india;
+  const sizes = "(min-width: 1360px) 440px, (min-width: 1024px) 32vw, (min-width: 640px) 50vw, 88px";
   return (
     <li data-fold={fold ? "" : undefined} className="max-sm:border-t max-sm:border-line">
       <Link
@@ -824,10 +850,14 @@ function ServiceItem({
         className="group block max-sm:grid max-sm:grid-cols-[5rem_minmax(0,1fr)] max-sm:gap-x-4 max-sm:py-3"
       >
         <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[8px] bg-surface-1 max-sm:row-span-2 max-sm:aspect-square max-sm:self-start max-sm:rounded-[6px]">
-          {key ? (
+          {work.length ? (
+            <span className="absolute inset-0 block transition-transform duration-hover-move ease-hover group-hover:scale-[1.03]">
+              <RelayCell slides={work} sizes={sizes} from="md" chip decorative className="max-md:[&_[data-chip]]:hidden!" />
+            </span>
+          ) : key ? (
             <Media
               id={key}
-              sizes="(min-width: 1360px) 440px, (min-width: 1024px) 32vw, (min-width: 640px) 50vw, 88px"
+              sizes={sizes}
               className="transition-transform duration-hover-move ease-hover group-hover:scale-[1.03]"
             />
           ) : (
@@ -854,26 +884,25 @@ function ServiceItem({
   );
 }
 
-/** ZAJEL — the UAE engagement in progress (deliverables only, no results) */
+/** ZAJEL — the ongoing UAE engagement (scope reported by our team; ZAJEL's own green) */
 function ZajelCard() {
   return (
     <Link
       href="/case-studies/zajel"
       className="group flex w-full flex-col justify-between gap-10 rounded-[8px] p-6 max-sm:gap-6 max-sm:p-5 md:p-8"
-      style={{ backgroundColor: C.tangerine, color: INK }}
+      style={{ backgroundColor: ZAJEL?.color ?? C.tangerine, color: INK }}
     >
-      <p className="text-[0.8125rem] font-semibold">In progress · Dubai</p>
+      <p className="text-[0.8125rem] font-semibold">Ongoing · Dubai</p>
       <div>
         <h3 className="text-[clamp(1.75rem,1.3rem+1.5vw,2.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] max-sm:text-[1.5rem]">
           ZAJEL Courier Services
         </h3>
         <p className="mt-3 max-w-[46ch] text-[0.9375rem] leading-relaxed text-[#0b0d12]/80">
-          A Dubai courier since 2008. We&apos;re working on six things at once: a bilingual website, SEO, brand, AI
-          video, IT support and a customs clearance portal design. It&apos;s still in progress, so there are no
-          results to report yet.
+          A Dubai courier since 2008. We designed its Dubai Customs portal and its app, designed and built its new
+          website (launching soon) and made its AI brand film, and we look after its SEO and IT support.
         </p>
         <span className="mt-6 inline-flex items-center gap-1.5 font-medium underline decoration-[#0b0d12]/35 underline-offset-4 transition-colors duration-hover ease-hover group-hover:decoration-[#0b0d12] max-sm:mt-3">
-          Read about the engagement
+          Read the case study
           <ArrowUpRight
             aria-hidden
             strokeWidth={2}
@@ -912,10 +941,10 @@ const RAIL =
 const RAIL_ITEM = "w-[calc(100%-3.5rem)] shrink-0 snap-start sm:w-auto";
 
 /**
- * Proof — phones: one SwipeRail (the ZAJEL engagement first, still marked
- * in progress; then the real projects) with the shared progress bar.
- * sm: the ZAJEL block (card over photo) and a 2-column grid; lg: card 5 ·
- * photo 7, then the 12-column project rows — the same as before.
+ * Proof — phones: one SwipeRail (the ZAJEL engagement first, marked
+ * ongoing; then the real projects) with the shared progress bar.
+ * sm: the ZAJEL block (card over the new ZAJEL website's scroll) and a
+ * 2-column grid; lg: card 5 · site 7, then the 12-column project rows.
  */
 function ProofRail({ items, zajel, label }: { items: Project[]; zajel: boolean; label: string }) {
   const spans = proofSpans(items.length);
@@ -936,14 +965,32 @@ function ProofRail({ items, zajel, label }: { items: Project[]; zajel: boolean; 
             <li className={cn(RAIL_ITEM, "flex sm:col-span-2 lg:col-span-5 lg:mb-2")}>
               <ZajelCard />
             </li>
-            {/* placeholder photo of the city — never captioned as ZAJEL's own; folded away on phones */}
-            <li className="max-sm:hidden sm:col-span-2 sm:-mt-7 md:mb-2 lg:col-span-7 lg:mt-0">
-              <PhotoTile
-                photo={BUSINESS_BAY}
-                className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[400px]"
-                sizes="(min-width: 1360px) 760px, (min-width: 1024px) 56vw, 100vw"
-              />
-            </li>
+            {/* real ZAJEL work: the new website we built, its poster then its scroll loop in view; folded away on phones */}
+            {ZAJEL ? (
+              <li className="max-sm:hidden sm:col-span-2 sm:-mt-7 md:mb-2 lg:col-span-7 lg:mt-0">
+                <figure className="relative isolate aspect-[16/10] overflow-hidden rounded-[8px] bg-surface-1 lg:aspect-auto lg:h-full lg:min-h-[400px]">
+                  <Image
+                    src={ZAJEL.cover.src}
+                    alt={ZAJEL.cover.alt}
+                    fill
+                    sizes="(min-width: 1360px) 760px, (min-width: 1024px) 56vw, 100vw"
+                    className="object-cover"
+                    style={{ objectPosition: "top" }}
+                  />
+                  {ZAJEL.cover.loop ? (
+                    <CaseLoop
+                      src={ZAJEL.cover.loop}
+                      className="absolute inset-0 size-full object-cover"
+                      style={{ objectPosition: "top" }}
+                    />
+                  ) : null}
+                  <span aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
+                  <figcaption className="absolute inset-x-3 bottom-3 text-[0.75rem] font-medium leading-snug text-white sm:inset-x-4 sm:bottom-4 sm:text-[0.8125rem]">
+                    The new ZAJEL website we designed and built, launching soon
+                  </figcaption>
+                </figure>
+              </li>
+            ) : null}
           </>
         )}
         {items.map((p, i) => (

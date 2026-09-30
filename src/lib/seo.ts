@@ -309,6 +309,8 @@ export function articleJsonLd(args: {
   datePublished: string;
   dateModified: string;
   aboutName?: string; // client org name for case studies
+  /** a full node for "about" (wins over aboutName), e.g. a client's EducationalOrganization */
+  about?: Record<string, unknown>;
   mentionServices?: { name: string; path: string }[];
   image?: string;
 }) {
@@ -327,7 +329,11 @@ export function articleJsonLd(args: {
     isPartOf: { "@id": WEBSITE_ID },
     inLanguage: LANG,
     ...(args.image ? { image: args.image } : {}),
-    ...(args.aboutName ? { about: { "@type": "Organization", name: args.aboutName } } : {}),
+    ...(args.about
+      ? { about: args.about }
+      : args.aboutName
+        ? { about: { "@type": "Organization", name: args.aboutName } }
+        : {}),
     ...(args.mentionServices?.length
       ? {
           mentions: args.mentionServices.map((s) => ({

@@ -18,11 +18,10 @@
  * Marketlube's own products and carry a "Client · what" caption. `photo`
  * pictures are Unsplash placeholders: illustrative only, never captioned
  * as client work. `film` pictures are real AI films from
- * content/ai-videos.ts (captioned with the client the film was made for);
- * `concept` is the ZAJEL customs portal concept screen, always labelled
- * "concept · sample data" — review copy only: concepts never ship to the
- * live site (SEO-PRACTICES §5.2), and the customs portal counts as software
- * proof only once it is public (SEO-KEYWORDS §1.2).
+ * content/ai-videos.ts (captioned with the client the film was made for).
+ * ZAJEL's customs portal (its real sign-in screen) shows on the review copy
+ * only, until ZAJEL's written permission (PENDING-FROM-FOUNDER #25): the
+ * live site keeps the accounts CRM there.
  */
 import { IS_LIVE } from "@/lib/env";
 import type { MediaKey } from "@/content/media";
@@ -72,11 +71,6 @@ export type Pic =
    * its muted preview, which plays only in view from md up (shared budget)
    */
   | { kind: "film"; id: string; client?: string; what: string; play?: boolean; position?: string }
-  /**
-   * The ZAJEL customs portal concept screen (sample data) on a mat in the
-   * service tone, from sm up; `phone` stands in for it in the phone strip
-   */
-  | { kind: "concept"; client: string; what: string; phone: Pic }
   /** Flat colour tile in the service tone with its craft word */
   | { kind: "word" };
 
@@ -206,10 +200,22 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     wall: [
       md("performanceDash", "campaign reporting"),
       WORD,
-      md("kursiiReelRed", "product reel", "Kursii"),
+      // Evergreen: we ran its ads and made this film (founder, 30 Sep 2026). Not Bosq's films here:
+      // nobody has said they ran as ads.
+      md("evergreenFilmStudio", "3D product film", "Evergreen"),
       PHOTO_MESSAGE,
     ],
-    gallery: [md("proteinMobile", "mobile store", "Proteinuts"), PHOTO_CHAT, still("kursiiReelLime", "product reel", "Kursii")],
+    gallery: [
+      md("proteinMobile", "mobile store", "Proteinuts"),
+      PHOTO_CHAT,
+      file(
+        "/case-studies/vona/vona-meta-ad-gcc-placements.webp",
+        "A frame from a VONA School of Design Meta ad: a presenter under the word GCC in large white type",
+        "VONA School of Design",
+        "Meta ad",
+        "50% 20%",
+      ),
+    ],
     cover: md("performanceDash", "campaign reporting"),
     caseStudy: null,
   },
@@ -293,7 +299,7 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     word: "film",
     wall: [
       md("proteinReel", "product film", "Proteinuts"),
-      still("kursiiReelStudio", "studio shoot", "Kursii"),
+      still("bosqFilmLime", "3D product film", "Bosq"),
       still("reelSkymarkEdit", "reel", "Skymark"),
       WORD,
     ],
@@ -411,15 +417,17 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     word: "tools",
     wall: [RB_REPORTS, RB_BOARD, WORD, PHOTO_TEAM],
     gallery: [
-      // live: the real accounts CRM dashboard (software proof, KEYWORDS §1.2) instead of the concept screen
+      // live: the real accounts CRM dashboard (software proof, KEYWORDS §1.2); the review copy shows
+      // ZAJEL's customs portal (its real sign-in screen) until ZAJEL's written permission (PENDING #25)
       IS_LIVE
         ? md("accoundingsDash", "accounting dashboard", "Branch Accounts CRM")
-        : {
-            kind: "concept",
-            client: "ZAJEL",
-            what: "customs clearance portal concept, sample data",
-            phone: md("accoundingsDash", "accounting dashboard", "Branch Accounts CRM"),
-          },
+        : file(
+            "/case-studies/zajel/zajel-customs-portal-login.webp",
+            "Sign-in screen of ZAJEL's Dubai Customs Portal: username and password fields beside the line One Portal for All Customs Documents",
+            "ZAJEL",
+            "customs portal sign-in",
+            "0% 0%",
+          ),
       RB_HIRING,
       RB_LEADS,
     ],

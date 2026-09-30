@@ -1,6 +1,7 @@
 /**
  * Home intro, straight under the hero: the client row, then the manifesto
- * (big type with small pictures of real work set inline) and the answer
+ * (big type with small pictures of real work set inline, picked daily from
+ * the newest work) and the answer
  * block — a plain spec list (where · since · markets · published; a 2 × 2
  * grid on phones) beside the paragraph search engines and AI answers quote. All server-rendered
  * except the marquee engine and the manifesto's one-time entrance.
@@ -12,8 +13,8 @@ import { ArrowRight } from "lucide-react";
 import { ClientMarquee } from "@/components/home/ClientMarquee";
 import { Manifesto } from "@/components/home/Manifesto";
 import { Reveal } from "@/components/motion/Reveal";
-import { media, cldSrc, type MediaKey } from "@/content/media";
 import { SHOW_LEGACY_STATS, site } from "@/content/site";
+import { slides, type Craft } from "@/lib/work-slides";
 
 const MANIFESTO =
   "We’re the growth partner behind [brand] brands, [web] websites, [crm] CRMs and [rev] *revenue*. Every rupee you spend has to earn its keep.";
@@ -24,11 +25,11 @@ const inline =
 /* Inline picture: cap-height tall, sits on the baseline, small square corners */
 const pill = "relative block h-[0.76em] w-[1.5em] translate-y-[0.05em] overflow-hidden rounded-[0.14em]";
 
-function MediaPill({ id, pos = "center" }: { id: MediaKey; pos?: string }) {
+function MediaPill({ src, pos = "center" }: { src: string; pos?: string }) {
   return (
     <span className={pill}>
       <Image
-        src={cldSrc(media[id])}
+        src={src}
         alt=""
         fill
         sizes="(min-width: 768px) 120px, 64px"
@@ -39,25 +40,37 @@ function MediaPill({ id, pos = "center" }: { id: MediaKey; pos?: string }) {
   );
 }
 
-const PILLS: Record<string, ReactNode> = {
-  brand: <MediaPill id="teaLogoOrange" pos="50% 50%" />,
-  web: <MediaPill id="hilineLaptop" pos="50% 42%" />,
-  crm: <MediaPill id="accoundingsDash" pos="45% 40%" />,
-  // revenue: a flat lime block with the rupee, like the hero's word tiles
-  rev: (
-    <span className={`${pill} bg-[#c6f432]`}>
-      <span className="absolute inset-0 grid place-items-center text-[0.56em] font-semibold leading-none tracking-normal text-[#0b0d12]">
-        ₹
+/**
+ * The manifesto's pictures: today's pick of our real work for each word
+ * (newest first, rotating daily: src/lib/work-slides.ts). Still pills: too
+ * small to carry motion.
+ */
+function pickPill(salt: string, crafts: Craft[], fallback: string) {
+  const s = slides({ crafts }, { salt: `pill:${salt}`, head: 1, max: 1, perClient: 1 })[0];
+  return <MediaPill src={s?.src ?? fallback} pos={s?.focus ?? "50% 45%"} />;
+}
+
+function pills(): Record<string, ReactNode> {
+  return {
+    brand: pickPill("brand", ["identity"], "https://res.cloudinary.com/dihhxzfq3/image/upload/v1738053227/tea2_g58lw3.png"),
+    web: pickPill("web", ["website", "store"], "https://res.cloudinary.com/dihhxzfq3/image/upload/v1738043357/hilineLap_ricxmm.jpg"),
+    crm: pickPill("crm", ["crm", "software"], "https://res.cloudinary.com/dihhxzfq3/image/upload/v1738043356/accoundings2_j5m31v.jpg"),
+    // revenue: a flat lime block with the rupee, like the hero's word tiles
+    rev: (
+      <span className={`${pill} bg-[#c6f432]`}>
+        <span className="absolute inset-0 grid place-items-center text-[0.56em] font-semibold leading-none tracking-normal text-[#0b0d12]">
+          ₹
+        </span>
       </span>
-    </span>
-  ),
-};
+    ),
+  };
+}
 
 const FACTS = [
   { k: "Head office", v: "HiLITE Business Park, Calicut" },
   { k: "Since", v: String(site.founded) },
   { k: "Markets", v: "Kerala · India · GCC" },
-  // site.stats[0]: "24 published projects" (the legacy "59+ delivered" returns with SHOW_LEGACY_STATS)
+  // site.stats[0]: "23 published projects" (the legacy "59+ delivered" returns with SHOW_LEGACY_STATS)
   { k: SHOW_LEGACY_STATS ? "Delivered" : "Published", v: `${site.stats[0].value}${site.stats[0].suffix} projects` },
 ];
 
@@ -89,7 +102,7 @@ export function HomeIntro() {
 
         <Manifesto
           text={MANIFESTO}
-          pills={PILLS}
+          pills={pills()}
           className="max-w-[24ch] text-balance text-[clamp(2rem,1.1rem+3.7vw,4.75rem)] font-semibold leading-[1.08] tracking-[-0.04em] max-sm:text-[1.75rem] max-sm:leading-[1.1]"
         />
 

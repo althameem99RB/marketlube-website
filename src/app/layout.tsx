@@ -15,7 +15,18 @@ import { serviceIndexable } from "@/lib/gates";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
+import { navPreviews, recentWork } from "@/lib/work-slides";
 import "./globals.css";
+
+/**
+ * The work sliders rotate daily (a seed from the date in India, newest work
+ * first: src/lib/work-slides.ts). Every route is statically generated, then
+ * regenerated at most once a day in the background, so the rotation moves
+ * and fresh work ages out with no deploy; a deploy re-renders everything at
+ * once (docs/progress/work-slider-spec.md 4.1). Delete this line to rotate
+ * on deploys only.
+ */
+export const revalidate = 86400;
 
 // Poppins is static (not variable): each weight is its own file, and every
 // weight listed here is preloaded on every page. Only what the site uses:
@@ -75,6 +86,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     icon,
   }));
   const navIndustries: NavIndustry[] = industries.map(({ slug, name, icon }) => ({ slug, name, icon }));
+  // Real work for the menus, newest first (a few KB, sent once per hard load: layouts persist)
+  const previews = navPreviews(navServices.map((sv) => sv.slug));
+  const recent = recentWork();
 
   return (
     // suppressHydrationWarning: the inline script below may add data-perf to
@@ -102,7 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={siteGraph()} />
         <MotionProvider>
           <SmoothScroll>
-            <Header services={navServices} industries={navIndustries} />
+            <Header services={navServices} industries={navIndustries} previews={previews} recent={recent} />
             <main id="main">{children}</main>
             <Footer />
             <WhatsAppPill />

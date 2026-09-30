@@ -339,3 +339,96 @@ Suggested pairing: home section = Nick Fewings' Creek (or the portal mock); case
 - Customs context: https://u.ae/en/information-and-services/finance-and-investment/taxation/clearing-the-customs-and-paying-customs-duty · https://taxsummaries.pwc.com/united-arab-emirates/corporate/other-taxes · https://www.clarionshipping.com/blog/vat-and-customs-duty-calculation-for-uae-imports/ · https://www.atlp.ae/en/about-us · https://velmontcrest.ae/insights/e-mirsal-2-declaration-types-uae-complete-list/ · https://www.swftbox.com/swftblogger/dubai-customs-1000-aed-exemption-uae-ecommerce (third-party, unverified)
 - Repo: src/content/{locations,company,services,testimonials,projects}.ts, src/content/projects/{real,concepts-a,concepts-b}.ts, docs/SEO-EXECUTION-PLAN.md, docs/FOUNDER-CHECKLIST.md (B12), docs/BUILD-GUIDE.md (art direction v3)
 - Unsplash pages listed in §8.2
+
+## Founder notes, 30 Sep 2026 (read before building)
+
+- **Google reviews:** "zajel was most rated courier company in dubai in google reviews". Put it on the page. Check it first: search Google Maps / the Business Profile for ZAJEL's Dubai listing(s) and for the other big courier companies in Dubai (Aramex, DHL, Emirates Post, SMSA, Fetchr and similar), and record each one's star rating and review count with the date checked. If ZAJEL leads on rating and/or review count, say exactly that ("the highest-rated", "the most-reviewed", or both) with the numbers and the check date. If it can't be confirmed, keep the founder's words, labelled as reported by our team, and never inflate them.
+- **Upcoming website:** https://zajel-final.vercel.app/ is the new ZAJEL website we designed and built (bilingual). Show it; never link or print the preview URL publicly.
+- **Read the whole new site** (founder, 30 Sep: "for zajel, read this link okay?"): crawl every page of https://zajel-final.vercel.app/ (nav, footer, services, about, resources, contact, the Arabic version) and use it as the primary source for what ZAJEL does (express and international shipping, e-commerce logistics, air, land and sea freight, customs clearance, warehousing, secure government and institutional document services, and whatever else it lists). Record the page list and key facts in this doc before writing the case study. Still never print the preview URL publicly.
+
+---
+
+## 30 Sep: real scope (ZAJEL page builder, 30 Sep 2026)
+
+### A. Founder's brief (verbatim, 30 Sep 2026)
+> "we have designed and supported development for dubai customs portal for zajel as a project too, include this in the zajel page. Also, zajel mobile app UI design, mobile app development support, website design, ai videos, creatives, designs etc were also done by us, website design and development too."
+
+First brief (28 Sep, §0) adds: IT support, SEO, branding, and the customs clearance management portal design. Cover note (30 Sep): replace the Unsplash cover with real ZAJEL work, ideally a smooth full-page scroll of the new site. Google reviews note (30 Sep): "zajel was most rated courier company in dubai in google reviews" (checked below, §F). **All scope is founder-reported ("Reported by our team").** Permission: none recorded yet, so `zajelPermission: false` stays (noindex, dropped from every live-site link).
+
+### B. What the page had before today (read 30 Sep, 11:35)
+- Entry `zajel` in src/content/case-studies.ts: status "In progress", six chapters of "we're building" copy, five Unsplash photos (Dubai Creek, Deira wharf, Sheikh Zayed Road, Business Bay, Khor Fakkan, a server rack), and the labelled `CustomsConcept` screen on the review copy (a plain "Portal" tile when live).
+- `CustomsConcept.tsx` = an invented declaration screen (sample company, duty and VAT maths, a status timeline, a document checklist). None of it is known to be in ZAJEL's real portal, so it goes: the real sign-in screen now tells the story, and a mock beside it would suggest features we can't show.
+- The AI film "Every city has its rhythm" (src/content/ai-videos.ts): 16:9, 32 seconds, preview `/ai-videos/every-city-has-its-rhythm.mp4` + `.webp`, full film on Drive, export date 22 Sep 2026, credit "For ZAJEL" already approved (FOUNDER-CHECKLIST B18).
+
+### C. The new website (the one we designed and built; preview only, **never print its URL publicly**)
+Crawled every nav/footer page on 30 Sep 2026 (curl + Playwright). Live pages (200): home, about, business-solutions, individual-solutions, secure-solutions (+ secure-docs, secure-gov, secure-id, secure-mail), customs-clearance, domestic-courier, international-courier, ecommerce, air-freight, sea-freight, land-freight, warehouse, network, projects, industry, track, quotation (rate calculator), send-shipment, support, faq, contact, careers. 404 on the preview: alerts, ally, blog, claims, find-us, login, pdpl, policy, terms, /ar, /en.
+
+Key facts as the new site states them (ZAJEL's own words; attribute, never restate as ours):
+- Founded in Dubai in 2008, "starting with a specific and demanding mandate: delivering Emirates IDs and passports on behalf of UAE government entities"; partnered with GDRFA as "the official courier service for passport and Emirates ID deliveries" (about page).
+- Three lines of business: Individual Solutions (same-day and next-day domestic delivery, international shipping to 200+ countries), Business Solutions (e-commerce fulfilment, freight by air, sea and land, customs clearance, warehousing, packing, cargo insurance) and Secure Solutions (government and institutional documents, Secure ID, Secure Docs for courts, MOFA and customs filings, Secure Mail).
+- Customs clearance page: import, export, transit and re-export clearance "through Dubai Trade Portal and Mirsal 2", all UAE ports, airports and free zones, licensed customs brokers, 12-digit HS code compliance (2026).
+- Counters on the site disagree with each other and with zajel.com (home "60M+ shipments", about "45M+", individual-solutions "15+ years and 45M+"): never quoted.
+- Brand: new green identity (lowercase "zajel" + bird mark + "زاجل"; greens #36B936 / #0A4D26), tagline "Intelligent Movement". **Who designed the identity is not stated anywhere; the page never claims the logo.**
+- Arabic: the header has an "AR" switch, but on the preview it throws `TypeError: e.changeLanguage is not a function` (react-i18next has no i18next instance, `NO_I18NEXT_INSTANCE`), and no Arabic strings or locale files are served. **No Arabic capture was possible on 30 Sep**; the page says the site is designed for English and Arabic and that the screens are the English version. Founder question.
+- SEO on the new pages: most service pages carry their own title and description ("Customs Clearance UAE | Zajel", "Warehousing Services in Dubai | Zajel", "International Shipping | Zajel", "Shipping FAQ UAE | Freight & Logistics Questions | Zajel"); home, air freight, sea freight, rate calculator, support and contact still share the generic "Zajel" title (internal note for the launch).
+- zajel.com (live, checked 30 Sep): still the older site ("ZAJEL | Courier & Services"); its footer links "Customs Submission" to the customs portal (§E).
+
+Captures (viewport only, so no URL bar; Playwright, Chrome):
+- Full-page scroll, desktop 1440 × 810 at 1x, and phone 390 × 693 at 2x (`--force-device-scale-factor=2`, otherwise the screencast is 1x): CDP screencast frames with timestamps (≈ 52 fps), one steady pass down (velocity ramps over the first and last 12%), a short hold, a quick ease back to the top so the loop is seamless. Frames → 60 fps master (scratchpad `frames2mp4.swift`) → `scripts/agent-tools/encode-preview.swift`.
+- Hero entrance (text fade-up, quick-links card) finishes in about 1 second; the loop starts on the settled hero so the poster is frame one. Scroll reveals (CSS transitions) play in the recording.
+- Static: desktop 1440 × 900 and phone 390 × 693 at 2x of home, customs clearance, secure solutions, business solutions, about, track, domestic, international, rate calculator, e-commerce, warehouse, FAQ, send, air and sea freight, network. Secure solutions' hero image did not load on the preview (an empty green panel) and business solutions' phone header overlaps its label, so neither is used.
+
+### D. The app
+- App Store "Zajel Logistics Services" (id 6739629287), seller Zajel Courier Services, Business; version 3.0.0 about 24 Sep 2026: "A fresh new look. The same fast, reliable delivery. Update now and experience the new Zajel." Earlier 2.0.18/2.0.19 and 1.2.3: "International shipments, refreshed UI". Its listing screenshots still show the older blue UI.
+- Google Play `com.zajel.app`, "Zajel Courier Services": 50K+ downloads, 256 reviews, updated 21 Sep 2026; screenshots show the new green UI (home with Domestic / International booking, shipment details with Change Address, Confirm Address and "Pickup from Amer Center", live tracking on a map). Screenshot URLs: play-lh.googleusercontent.com/mFuPSBvVRj2pyEtVz3O1_wc8SYVD68vzrOg3_WI_wlQgPuR3jrJWydjEZ7PwOXF9W7rdbKEpksWmQL_lOdjZkg, …/kKOQJn1TzESMjKVCH9duxMWIyAF_meuM6c1PXUVvQjhx43pdjAS7EwmRhwR3qGS4QkCad9JNRPbG2kR0iDc1ePo, …/e6Kqej_H93uSOjWnMQyWbQPsoAHXXewdb1cduODoEaLsU6CCttch3G952wX7uXfFB2xsutkXzQ2LedgfW8gs5Qo.
+- The listing screens carry an account name with initials, a receiver's name and shipment ids: all blurred in our copies. (`com.zajelapp.zajel` is an unrelated events app.)
+- The page shows the green UI as the app we designed, based on the founder's brief; which version our design shipped in is a founder question.
+
+### E. The customs portal (founder's screenshot, docs/research/zajel-shots/founder-customs-portal-1.png, 3312 × 1862)
+- It is the sign-in screen: ZAJEL logo "in collaboration with Dubai customs", "Welcome to Dubai Customs Portal", username (placeholder "e.g. john.doe") and password (placeholder asterisks), "Keep me signed in", "Forgot password?", Login, "Dont have an account? Register now", an EN language menu, an isometric illustration of a ZAJEL counter, and "One Portal for All Customs Documents · Fast, secure clearance for your shipments via Dubai Customs".
+- Data check: no customer, shipment, declaration, company, person, number or email on it; the username is the form's own placeholder. Nothing needed blurring. Web copy: `public/case-studies/zajel/zajel-customs-portal-login.webp` (1600 × 900, 53 KB).
+- It is live: zajel.com's footer link "Customs Submission" opens a sign-in page whose public code contains "Welcome to" / "Dubai Customs Portal" (30 Sep 2026). Don't print that subdomain or its internal name.
+- Public context: Dubai Customs signed a cooperation agreement with ZAJEL on 10 Oct 2013 for express courier delivery of original customs documents (§2).
+
+### F. Google reviews check (founder: "most rated courier company in dubai")
+Method: Google Maps search results (the JSON the Maps web page loads), 29 queries on 30 Sep 2026 (ZAJEL, Aramex, DHL Express, Emirates Post, SMSA, FedEx, UPS, Jeebly, Quiqup, JMBR, iMile, EMX, First Flight, DTDC, SkyNet, Naqel, Shipa, 7X, and generic "courier services / courier company / delivery company / courier Dubai", "courier service near Dubai International Airport", "courier service Deira"). 183 listings, 134 with a readable review count. A logged-out browser shows ratings but hides counts, so counts come from the Maps data.
+
+| Listing (most-reviewed per brand) | Reviews | Stars |
+|---|---:|---:|
+| **ZAJEL Logistics Services, Al Ittihad Rd, Dubai** | **60,965** | **4.3** |
+| Quiqup Delivery, Al Quoz | 17,615 | 4.9 |
+| Jeebly, Al Quoz | 13,670 | 4.1 |
+| JMBR Courier Services, Al Ramool | 12,530 | 3.5 |
+| Team Express Services, Umm Ramool | 9,783 | 4.0 |
+| Aramex (Main Office/Outlet), Airport Rd | 3,062 | 3.0 |
+| Aramex Ibn Battuta Mall | 2,277 | 4.8 |
+| DHL Service Point, near Meydan | 929 | 4.2 |
+| UPS Customer Center Al Qouz | 884 | 2.5 |
+| NXN Dubai Central (formerly Emirates Post) | 863 | 3.8 |
+| FedEx Station, Al Garhoud | 489 | 3.8 |
+| SMSA Express Head Office | 281 | 2.3 |
+
+A second, small "Zajel - زاجل" listing in Al Karama shows 12 reviews at 1.8 (not used). **Conclusion:** ZAJEL's main Dubai listing is the most-reviewed courier listing we found in Dubai, with more than three times the next (Quiqup). It is **not** the highest-rated: Quiqup (4.9) and Aramex Ibn Battuta (4.8), among others, average higher on fewer reviews. The page says "most-reviewed", with 60,965 / 4.3 and the date, and says it isn't the highest-rated. These are ZAJEL's numbers, never our results. Raw data: scratchpad zajel-page/maps/compare*.txt.
+
+### G. Assets (public/case-studies/zajel/, all real ZAJEL work, 30 Sep 2026)
+- `zajel-site-scroll-desktop.mp4` (1280 × 720, 60 fps, 14.3 s, 2.48 MB) + `.webp` poster (1440 × 810): the new site's home, full-page scroll. Hero, hub cover.
+- `zajel-site-scroll-phone.mp4` (540 × 960, 60 fps, 14.8 s, 2.50 MB) + `.webp` poster: the same on a 390 px phone. Hero side.
+- `zajel-customs-portal-login.webp` (1600 × 900): the portal's sign-in screen.
+- `zajel-app-home.webp`, `zajel-app-track.webp` (768 × 1440): Google Play listing screens, names and shipment ids blurred.
+- `zajel-site-customs-1440.webp` (1440 × 900) and phone screens `zajel-site-{home,customs,same-day,international,rates,sea-freight,track}-390.webp` (780 × 1386).
+- No Unsplash photo remains on the page.
+
+### H. Open questions (founder)
+1. ZAJEL's written permission (unchanged, PENDING #25): the page is ready and waits only on it.
+2. The Arabic version: the preview's AR switch fails (see §C). Send Arabic screens, or tell us when the preview has them, and we'll add them.
+3. Which app version carries our UI: the green v3.0.0 of Sep 2026 (shown), the blue "refreshed UI" of v2.0.x, or both?
+4. The new ZAJEL identity (green bird mark): ours? Until you say so, the page only says we keep the brand consistent.
+5. Creatives: which pieces can we show (social posts, the site's imagery, the store graphics)?
+6. IT support scope in one line (helpdesk, devices, email, hosting?) and whether the portal build partner can be named.
+
+## Decision, 30 Sep 2026 ~18:50 (lead, reversible)
+Until ZAJEL's written permission (PENDING #25), /case-studies/zajel returns **404 on marketlube.in** (live site), not just noindex + unlinked: the page shows the customs portal (blurred) and the unreleased new website, so it must not be reachable by URL. The review copy keeps it. ZAJEL captures are also kept out of every slider/feed on the live site. To publish: set `zajelPermission: true` on the ZAJEL entry.
+
+## Update, 30 Sep 2026 ~19:10: PUBLISHED (founder)
+Founder: "for zajel, you can just proceed to add it to our website, its built by us." This supersedes the 404 decision above: `zajelPermission: true`, `noindex` removed, ZAJEL linked like every other study and allowed in live sliders. Still: customs-portal screens stay blurred, and the unreleased site's preview URL is never printed.
+

@@ -2,7 +2,7 @@
  * Careers hero wall — the home-wall language: a natural photograph of the
  * work (Unsplash placeholders captioned by subject + credit, never as
  * Marketlube's own team), a flat lime block, one real piece of Marketlube
- * work (a Kursii product reel, labelled as ours; InViewVideo, poster
+ * work (a Bosq 3D product film, labelled as ours; InViewVideo, poster
  * first) and a film-set photograph. Static grid; the only motion is the
  * hero's CSS fade, the reel and a quick hover zoom on the work tile.
  */
@@ -55,7 +55,7 @@ export function LifeWall() {
         </div>
 
         <Link
-          href="/work/kursii-product-films"
+          href="/case-studies/bosq"
           className={cn(
             "hero-fade group relative isolate block aspect-square overflow-hidden rounded-[8px] bg-surface-1",
             "lg:col-span-3 lg:row-span-2 lg:aspect-auto",
@@ -63,7 +63,7 @@ export function LifeWall() {
           style={d("0.28s")}
         >
           <Media
-            id="kursiiReelRed"
+            id="bosqFilmRed"
             sizes="(min-width: 1360px) 330px, (min-width: 1024px) 25vw, 50vw"
             className="transition-transform duration-hover-move ease-hover group-hover:scale-[1.03]"
           />
@@ -72,8 +72,8 @@ export function LifeWall() {
             Our work
           </span>
           <span className="absolute inset-x-3 bottom-3 text-[0.75rem] leading-snug text-white sm:inset-x-4 sm:bottom-4 sm:text-[0.8125rem]">
-            <span className="block font-medium">Kursii</span>
-            <span className="text-white/75">Product reel</span>
+            <span className="block font-medium">Bosq</span>
+            <span className="text-white/75">3D product film</span>
           </span>
         </Link>
 

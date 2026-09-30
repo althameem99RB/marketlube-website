@@ -1,0 +1,97 @@
+/*
+ * The closing card (CTABand): entrance, the asking tile. Cream #f1ece2
+ * with ink type, like before. Only transform and opacity animate; every
+ * animated layer and letter carries a transform at rest (toggling one costs
+ * a layout: 1.8 to 2.9 layouts a second on the first prototype, 0 after).
+ */
+
+/* ———————— The card ———————— */
+/* the site's focus ring is a light blue made for dark surfaces (about 1.9:1 on this cream):
+   on the card it is the tile's own ink blue, 7.3:1 (WCAG 1.4.11) */
+.card :focus-visible {
+  outline-color: #280cf2;
+  box-shadow: none;
+}
+
+/* ———————— Entrance (armed by CtaIsland while the card is still below the fold) ———————— */
+.in {
+  transition:
+    opacity 0.6s var(--ease-out-quint),
+    transform 0.6s var(--ease-out-quint);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+[data-cta][data-armed]:not([data-on]) .in {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+/* ———————— The asking tile ———————— */
+.ask {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #280cf2;
+  color: #fff;
+  container-type: size;
+  -webkit-tap-highlight-color: transparent;
+}
+.ask:focus-visible {
+  outline-offset: 3px;
+}
+.askStage {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.askLayer {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.askPhrase {
+  position: absolute;
+  left: 7cqw;
+  right: 5cqw;
+  bottom: 5cqw;
+  display: block;
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: #fff;
+}
+.askLine {
+  display: block;
+  overflow: clip;
+  white-space: nowrap;
+}
+.askCh {
+  display: inline-block;
+}
+/* the words always on the tile ("Tell us", also in its name) and the arrow, top right */
+.askTag {
+  position: absolute;
+  top: 5cqw;
+  right: 5cqw;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  color: rgb(255 255 255 / 0.75);
+  white-space: nowrap;
+}
+.askArrow {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  transform: translate(0px, 0px);
+  transition: transform 0.2s var(--ease-out-quint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ask:hover .askArrow {
+    transform: translate(2px, 0px);
+  }
+}

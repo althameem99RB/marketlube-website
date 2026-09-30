@@ -76,6 +76,9 @@ const nextConfig: NextConfig = {
     // Largest srcset candidate 2048w (drops 3840w): full-bleed images on a
     // 2×/4K desktop no longer pull 4K-wide files nobody can see the difference in
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    // Next's defaults plus 480: a 200 to 240 px tile on a 2x screen asks for 480, not 640
+    // (with the 480 variant in scripts/gen-image-variants.mjs, at most about 2x its CSS width)
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 480],
   },
   async headers() {
     return [
@@ -146,6 +149,9 @@ const nextConfig: NextConfig = {
         destination: "/services/crm-development",
         permanent: true,
       },
+      // Retired 30 Sep 2026: every chair film on the Kursii "product films" page is Bosq's
+      // (each ends on the BOSQ logo card), so its nearest equivalent is the Bosq case study
+      { source: "/work/kursii-product-films", destination: "/case-studies/bosq", permanent: true },
     ];
   },
 };

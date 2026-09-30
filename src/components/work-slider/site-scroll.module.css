@@ -1,0 +1,195 @@
+/*
+ * Living website captures (docs/progress/site-scroll-api.md): three plain
+ * frames (the showcase's browser bar, a black phone bezel, or bare inside a
+ * tile). No glass, no glow, no device photos. The frame never changes
+ * size: its aspect comes from CSS, the tall image inside is absolutely
+ * positioned at its own ratio (width and height attributes), and only the
+ * track's transform (and a layer's opacity at a restart) ever animates.
+ */
+.frame {
+  display: block;
+  container-type: inline-size;
+}
+.frame:not(.fill):not(.parent) {
+  position: relative;
+}
+/* fills its tile */
+.fill {
+  position: absolute;
+  inset: 0;
+}
+/* placed and sized by the caller's class (the store showcase); the screen takes the rest */
+.parent {
+  display: flex;
+  flex-direction: column;
+}
+.parent .screen {
+  flex: 1;
+  min-height: 0;
+}
+.screen {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fill .screen {
+  position: absolute;
+  inset: 0;
+}
+.layers {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+}
+.shot {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  color: transparent;
+}
+/* the site's own solid header, pinned while the page scrolls under it */
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* the site's own bottom bar (a phone's shortcut bar), pinned over the scrolling page */
+.siteBar {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.siteBar img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ———————— browser: the showcase's light window bar ———————— */
+.browser {
+  overflow: hidden;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 22px 44px -26px rgb(0 0 0 / 0.5);
+}
+.browser.fill {
+  display: flex;
+  flex-direction: column;
+}
+.browser.fill .screen {
+  position: relative;
+  inset: auto;
+  flex: 1;
+}
+.bleed {
+  border-radius: 7px 7px 0 0;
+}
+.bar {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: clamp(18px, 6.5cqw, 26px);
+  padding-inline: clamp(7px, 2.6cqw, 11px);
+  background: #eeeef0;
+  border-bottom: 1px solid #dcdce0;
+}
+.dots {
+  display: flex;
+  flex: none;
+  gap: clamp(3px, 1.2cqw, 5px);
+}
+.dots i {
+  display: block;
+  width: clamp(5px, 1.7cqw, 7px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c9cad0;
+}
+.url {
+  min-width: 0;
+  margin-inline: auto;
+  overflow: hidden;
+  padding: 1px clamp(8px, 3cqw, 14px);
+  border-radius: 4px;
+  background: #fff;
+  font-size: clamp(8px, 2.5cqw, 11px);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #5f636b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* the bar's pause glyph: small to see, 44 px to hit */
+.barCtrl {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  color: #5f636b;
+  cursor: pointer;
+}
+.barCtrl svg {
+  width: 10px;
+  height: 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .barCtrl:hover {
+    color: #0b0d12;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .barCtrl {
+    display: none;
+  }
+}
+:global(html[data-perf="lite"]) .barCtrl {
+  display: none;
+}
+
+/* ———————— phone: a plain black bezel ———————— */
+.phone {
+  padding: clamp(3px, 1.1cqw, 5px);
+  border-radius: clamp(14px, 4.4cqw, 22px);
+  background: #0d0e11;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.phone .screen {
+  border-radius: clamp(11px, 3.5cqw, 17px);
+}
+
+.below {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+}

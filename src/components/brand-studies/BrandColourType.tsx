@@ -3,8 +3,9 @@
  * values (core blocks wide, support blocks narrow, tints as a strip), each
  * one copies its hex. Where the book prescribes a split (60 / 30 / 10) it is
  * drawn as one proportional bar. Type: the families the book names, by role;
- * a live specimen only when next/font/google serves the family (Lora) —
- * everything else is shown through the book's own type page.
+ * a live specimen (the name + the face's sample line from the book) only
+ * when next/font/google serves the family (Lora, Raleway); everything else
+ * is shown through the book's own type page.
  */
 import type { CSSProperties } from "react";
 import type { BrandPage, BrandStudy } from "@/content/brand-studies";
@@ -118,15 +119,15 @@ export function BrandColourType({ b, at }: { b: BrandStudy; at: (p: BrandPage) =
                     className={cn(
                       "text-fg",
                       live
-                        ? cn(live.className, "text-[1.75rem] leading-[1.1] md:text-[2.125rem]")
+                        ? cn(live.font.className, "text-[1.75rem] leading-[1.1] md:text-[2.125rem]")
                         : "text-[1.25rem] font-medium leading-snug tracking-[-0.01em] md:text-h4",
                     )}
                   >
                     {f.family}
                   </p>
-                  {live ? (
-                    <p className={cn(live.className, "mt-2 text-[1.25rem] italic leading-snug text-fg-2")}>
-                      Crafting moments through taste.
+                  {live && f.sample ? (
+                    <p className={cn(live.font.className, live.sample, "mt-2 text-pretty text-[1.25rem] leading-snug text-fg-2")}>
+                      {f.sample}
                     </p>
                   ) : null}
                   <p className="mt-2 max-w-[48ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-2">{f.role}</p>
