@@ -1,0 +1,13 @@
+# Big Deals Realtors case study: build log
+
+Builder `bigdeals-page`, 30 Sep 2026. Research: docs/research/bigdeals.md (read in full).
+
+- Started: read the research doc (571 lines) and the founder's brief.
+- 11:51 Entry `bigDeals` added (7 chapters, 4 stats, entity); assets: hero triptych + 7 stills in public/case-studies/big-deals/; urlTitle + entity.url fields; CaseCredits label; page.tsx clientNode url; CaseChapters SECOND sun + reels note under a lone pair.
+- 11:52 Wiring: hub lead + comment, service-meta PROOF (video), home client strip → study, real.ts story on big-deals-social, routes.json, SEO-KEYWORDS row. Dev 200, 1 H1, title 59, description 155, 0 em dashes in HTML.
+- 11:58 1440 screenshots reviewed (scratchpad/bigdeals-page/shots/bd1440-*): hero triptych, IG on blue mat, reels pair on cream (both play), 6-frame gallery, sun tile, 4 stats; next story TasHeel.
+- Phone length: first pass 11.82 screens at 390×844 (budget ≤ 11). Fixed by shortening the capsule's first sentence, two fact values and the hero caption, and by giving every chapter a one-line first paragraph (the rest folds behind "Read more" on phones, unchanged on desktop): 10.90 screens.
+- Copy tightened for accuracy after a frame-by-frame check: the Prestige film opens with the presenter alone outside a café (so "talking to a second person" was dropped), only the Sobha film is said to close on its offer ("Just 20% now"), the terrace isn't placed at West Hill in the alt, and the Prestige Ocean Pearl ads carry their real dates (6 Sep to 2 Oct 2025).
+- Checks: tsc clean except the two stale .next/types validator errors (cover-lab, industry-art; not ours); check-dashes clean (363 files); validate-posts ✓; dev 200 on the study, hub, /industries/real-estate, /work/big-deals-social, video / performance / social pillars and home, each linking the study; 0 em dashes and 0 spaced en dashes in the rendered HTML; one H1; title 59 with suffix (matches the SEO-KEYWORDS row verbatim); description 155; JSON-LD Article + about Organization (#client: bigdeals.pro url, IG / FB / YouTube / LinkedIn sameAs, all four checked live) + BreadcrumbList, no developer nodes; og:image = the 2160×1280 triptych; sitemap-case-studies and llms.txt list the page. YouTube channel id resolves to "BiG Deals Property Consultants".
+- Screenshots: scratchpad/bigdeals-page/shots/ (bd1440-*, bd390b-*, card-*). 1440: both previews play; 390: one at a time; no overflow, no console errors (only aborted media range requests at close).
+- Held back (founder to confirm): the Dubai (DAMAC) preview, the "Invest in Dubai" and pre-launch stills, the Ad Library capture; no UAE market or Dubai-hub link.

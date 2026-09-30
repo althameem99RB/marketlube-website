@@ -1,0 +1,243 @@
+/*
+ * Brand identity case studies — shared motion + hover rules.
+ *
+ * Entrances play once, transform / opacity / clip-path only, armed by
+ * <Reveal> (never hides SSR, no-JS or reduced-motion content: the pre-states
+ * are written against [data-armed]:not([data-in])). The hero cover reveal and
+ * the gallery parallax are pure CSS, behind prefers-reduced-motion.
+ * Hovers start instantly and settle in 150–250 ms (colour 150 ms, transforms
+ * 220 ms, ease-out-quint) — BUILD-GUIDE v3 rule 7.
+ */
+
+/* ── Entrances ───────────────────────────────────────────── */
+
+.rise {
+  transition:
+    opacity 0.6s var(--ease-out-quint),
+    transform 0.6s var(--ease-out-quint);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal[data-armed]:not([data-in]) .rise {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+/* A page image uncovering from the bottom edge up, once */
+.unveil {
+  transition: clip-path 0.7s var(--ease-out-quint);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.reveal[data-armed]:not([data-in]) .unveil {
+  clip-path: inset(100% 0 0 0);
+}
+
+/* Logo: a hairline draws across, then the page wipes in left to right */
+.rule {
+  transform-origin: left center;
+  transition: transform 0.7s var(--ease-out-quint);
+}
+.wipe {
+  transition: clip-path 0.7s var(--ease-out-quint) 0.1s;
+}
+.reveal[data-armed]:not([data-in]) .rule {
+  transform: scaleX(0);
+}
+.reveal[data-armed]:not([data-in]) .wipe {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Hero cover: a clip-path reveal on load (CSS only — no JS gate on LCP) */
+@media (prefers-reduced-motion: no-preference) {
+  .heroClip {
+    animation: hero-clip 0.7s var(--ease-out-quint) 0.12s both;
+  }
+  .heroImg {
+    animation: hero-settle 0.9s var(--ease-out-quint) 0.12s both;
+  }
+  .heroWord {
+    animation: hero-rise 0.7s var(--ease-out-quint) both;
+  }
+}
+@keyframes hero-clip {
+  from {
+    clip-path: inset(0 0 100% 0 round 10px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 10px);
+  }
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.18em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Hovers ─────────────────────────────────────────────── */
+
+.zoom {
+  transition: transform 220ms var(--ease-out-quint);
+}
+.shift {
+  /* colours come from --c / --k (inline custom properties), so hover can swap them */
+  background-color: var(--c);
+  color: var(--k);
+  transition:
+    background-color 150ms linear,
+    color 150ms linear;
+}
+.name {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 150ms linear;
+}
+.nudge {
+  display: inline-block;
+  transition: transform 200ms var(--ease-out-quint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover:hover .zoom {
+    transform: scale(1.03);
+  }
+  .hover:hover .shift {
+    background-color: var(--c2);
+    color: var(--k2);
+  }
+  .hover:hover .name {
+    text-decoration-color: currentColor;
+  }
+  .hover:hover .nudge {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+.hover:focus-visible .zoom {
+  transform: scale(1.03);
+}
+.hover:focus-visible .shift {
+  background-color: var(--c2);
+  color: var(--k2);
+}
+
+/* Palette swatch: lift on hover, press on tap */
+.swatch {
+  transition: transform 200ms var(--ease-out-quint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .swatch:hover {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+.swatch:focus-visible {
+  transform: translate3d(0, -6px, 0);
+}
+.swatch:active {
+  transform: translate3d(0, -2px, 0) scale(0.99);
+}
+
+/* ── Gallery ────────────────────────────────────────────── */
+
+/*
+ * Justified rows from one flat list: the server sets each cell's width
+ * (--w, md up; --wsm, phones "wrap") so every row fills the width at one
+ * height. Phones "rail": the same list is a snap rail (one page + a peek).
+ */
+.rows {
+  --g: 0.625rem;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--g);
+}
+.cell {
+  flex: none;
+  min-width: 0;
+}
+@media (width >= 48rem) {
+  .cell {
+    width: var(--w);
+  }
+}
+@media (width < 48rem) {
+  .rows[data-phone="wrap"] > .cell {
+    width: var(--wsm);
+  }
+  .rows[data-phone="rail"] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(var(--pad-l) * -1) calc(var(--pad-r) * -1);
+    padding-inline: var(--pad-l) var(--pad-r);
+    scroll-padding-inline: var(--pad-l) var(--pad-r);
+    scrollbar-width: none;
+  }
+  .rows[data-phone="rail"]::-webkit-scrollbar {
+    display: none;
+  }
+  /* width follows the page's ratio (frames ≤ ~11.5rem tall): a portrait
+     page gets narrower, not taller, so the rail keeps one height */
+  .rows[data-phone="rail"] > .cell {
+    width: min(calc(var(--ar) * 11.5rem), calc(100% - 3.5rem));
+    scroll-snap-align: start;
+  }
+}
+
+/* Subtle parallax inside a frame (≤ 14 px each way), CSS scroll-driven,
+   desktop + motion-OK only; the 1.07 scale keeps the edges covered. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .par {
+      animation: par linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@keyframes par {
+  from {
+    transform: translate3d(0, var(--par, 14px), 0) scale(1.07);
+  }
+  to {
+    transform: translate3d(0, calc(var(--par, 14px) * -1), 0) scale(1.07);
+  }
+}
+
+/* Phone-only fold summaries: open (and hidden) from md up where
+   ::details-content works; older browsers keep a usable fold-out. */
+@supports selector(::details-content) {
+  @media (width >= 48rem) {
+    .phoneOnly {
+      display: none !important;
+    }
+  }
+}
+
+/* Lightbox: each page settles in (200 ms) */
+@media (prefers-reduced-motion: no-preference) {
+  .lbIn {
+    animation: lb-in 200ms var(--ease-out-quint) both;
+  }
+}
+@keyframes lb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

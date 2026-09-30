@@ -1,0 +1,219 @@
+/**
+ * What we delivered (a plain editorial list, no cards), then the credits:
+ * services used → /services/<slug>, industry → /industries/<slug>, markets
+ * → location pages, the live site, a related study when there is one
+ * (Clarix → its brand identity study) — and the next story, image-led.
+ *
+ * Phones (< 768): each feature group folds into a 56 px row (native
+ * <details>, still in the HTML, open from md up), and every credit link is
+ * a ≥ 44 px row (services and markets two to a row, separators hidden).
+ * md up: the editorial list and inline credits, unchanged.
+ */
+import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import type { CaseStudy } from "@/content/case-studies";
+import { getService } from "@/content/services";
+import type { Market } from "@/content/types";
+import { Disclosure } from "@/components/ui/Disclosure";
+import { cn } from "@/lib/cn";
+import { InView } from "./InView";
+import s from "./case.module.css";
+
+const MARKETS: Record<Market, { label: string; href?: string }> = {
+  kerala: { label: "Kerala", href: "/digital-marketing-agency-kerala" },
+  india: { label: "India" },
+  uae: { label: "UAE", href: "/digital-marketing-agency-dubai" },
+  ksa: { label: "Saudi Arabia", href: "/digital-marketing-agency-riyadh" },
+  qatar: { label: "Qatar", href: "/digital-marketing-agency-qatar" },
+  oman: { label: "Oman", href: "/digital-marketing-agency-gcc" },
+  bahrain: { label: "Bahrain", href: "/digital-marketing-agency-gcc" },
+  kuwait: { label: "Kuwait", href: "/digital-marketing-agency-gcc" },
+};
+
+const i = (n: number) => ({ "--i": n }) as CSSProperties;
+const LINK =
+  "underline decoration-white/25 underline-offset-[0.25em] transition-colors duration-150 hover:text-fg hover:decoration-white";
+/** Phones: a credit link (or plain value) is a 44 px row */
+const ROW = "max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center";
+
+/** "A, B and C" on md up; on phones each item is its own row (separators hidden, still in the HTML) */
+function joinNodes(nodes: ReactNode[]) {
+  return nodes.map((node, n) => (
+    <span key={n} className="min-w-0">
+      {n > 0 ? <span className="max-md:hidden">{n === nodes.length - 1 ? " and " : ", "}</span> : null}
+      {node}
+    </span>
+  ));
+}
+
+export function CaseCredits({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
+  const services = cs.services
+    .map((slug) => ({ slug, name: getService(slug)?.name }))
+    .filter((x): x is { slug: CaseStudy["services"][number]; name: string } => !!x.name);
+
+  return (
+    <section
+      id="credits"
+      aria-labelledby="credits-title"
+      className="container-wide section-y scroll-mt-[calc(var(--nav-h)+1rem)]"
+    >
+      {cs.features ? (
+        <InView className={cn(s.reveal, "grid gap-6 md:gap-10 lg:grid-cols-12 lg:gap-12")}>
+          <h2 id="credits-title" className={cn(s.rise, "max-w-[12ch] text-balance text-h2 text-fg lg:col-span-4")}>
+            {cs.features.title}
+          </h2>
+          <div className="grid border-t border-line md:grid-cols-3 md:gap-8 md:border-t-0 lg:col-span-8">
+            {cs.features.groups.map((g, n) => (
+              <Disclosure
+                key={g.title}
+                openFrom="md"
+                headingAs="h3"
+                className={cn(s.rise, "md:border-b-0")}
+                summaryClassName="md:min-h-0 md:py-0 md:text-[0.9375rem] md:font-semibold md:tracking-normal"
+                contentClassName="pb-3 md:pb-0"
+                summary={
+                  <>
+                    {g.title}
+                    <span className="tnum ml-2 font-normal text-fg-3 md:hidden">{g.items.length}</span>
+                  </>
+                }
+              >
+                <ul className="border-line md:mt-3 md:border-t">
+                  {g.items.map((item) => (
+                    <li
+                      key={item}
+                      className="border-b border-line py-3 text-[0.9375rem] leading-snug text-fg-2 max-md:border-b-0 max-md:py-1.5"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Disclosure>
+            ))}
+          </div>
+        </InView>
+      ) : (
+        <h2 id="credits-title" className="sr-only">
+          Credits
+        </h2>
+      )}
+
+      <InView
+        className={cn(
+          s.reveal,
+          "grid gap-8 md:gap-12 lg:grid-cols-12 lg:gap-12",
+          cs.features && "mt-10 border-t border-line pt-6 md:mt-24 md:pt-10",
+        )}
+      >
+        <dl className={cn(s.rise, "grid grid-cols-2 content-start gap-x-4 sm:gap-x-8 lg:col-span-7")}>
+          <div className="col-span-2 border-b border-line py-3 md:py-4">
+            <dt className="text-[0.8125rem] text-fg-3">Services on this project</dt>
+            <dd className="mt-1.5 text-pretty text-[1.0625rem] leading-relaxed text-fg-2 max-md:mt-0.5 max-md:grid max-md:grid-cols-2 max-md:gap-x-4">
+              {joinNodes(
+                services.map((sv) => (
+                  <Link key={sv.slug} href={`/services/${sv.slug}`} className={cn(LINK, ROW)}>
+                    {sv.name}
+                  </Link>
+                )),
+              )}
+            </dd>
+          </div>
+          <div className="min-w-0 border-b border-line py-3 md:py-4">
+            <dt className="text-[0.8125rem] text-fg-3">Industry</dt>
+            <dd className="mt-1.5 text-[1.0625rem] text-fg-2 max-md:mt-0.5">
+              {cs.industry.slug ? (
+                <Link href={`/industries/${cs.industry.slug}`} className={cn(LINK, ROW)}>
+                  {cs.industry.label}
+                </Link>
+              ) : (
+                <span className={ROW}>{cs.industry.label}</span>
+              )}
+            </dd>
+          </div>
+          <div className="min-w-0 border-b border-line py-3 md:py-4">
+            <dt className="text-[0.8125rem] text-fg-3">Markets</dt>
+            <dd className="mt-1.5 text-[1.0625rem] text-fg-2 max-md:mt-0.5 max-md:flex max-md:flex-wrap max-md:gap-x-4">
+              {joinNodes(
+                cs.markets.map((m) => {
+                  const mk = MARKETS[m];
+                  return mk.href ? (
+                    <Link key={m} href={mk.href} className={cn(LINK, ROW)}>
+                      {mk.label}
+                    </Link>
+                  ) : (
+                    <span key={m} className={ROW}>
+                      {mk.label}
+                    </span>
+                  );
+                }),
+              )}
+            </dd>
+          </div>
+          <div className="col-span-2 border-b border-line py-3 md:py-4">
+            <dt className="text-[0.8125rem] text-fg-3">
+              {cs.urlTitle ??
+                (cs.status === "Live" ? "Live at" : cs.status === "Delivered" ? "Client's site" : "Current site")}
+            </dt>
+            <dd className="mt-1.5 text-[1.0625rem] text-fg-2 max-md:mt-0.5">
+              <a
+                href={cs.url}
+                target="_blank"
+                rel="noopener"
+                className={cn(LINK, "inline-flex items-center gap-1 max-md:min-h-11")}
+              >
+                {cs.urlLabel}
+                <ArrowUpRight aria-hidden className="size-4" />
+              </a>
+              <span className="text-fg-3">
+                {" "}
+                · {cs.kind === "Product" ? `made by ${cs.org}` : `client: ${cs.org}`}
+              </span>
+            </dd>
+          </div>
+          {cs.related ? (
+            <div className="col-span-2 border-b border-line py-3 md:py-4">
+              <dt className="text-pretty text-[0.8125rem] text-fg-3">{cs.related.text}</dt>
+              <dd className="mt-1.5 text-[1.0625rem] text-fg-2 max-md:mt-0.5">
+                <Link href={cs.related.href} className={cn(LINK, "inline-flex items-center gap-1.5 max-md:min-h-11")}>
+                  {cs.related.label}
+                  <ArrowRight aria-hidden className="size-4 shrink-0" />
+                </Link>
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+
+        <Link
+          href={`/case-studies/${next.slug}`}
+          className={cn(s.rise, s.hover, "group grid grid-cols-[minmax(0,1fr)_40%] gap-2 lg:col-span-5")}
+          style={i(1)}
+        >
+          <span className="flex flex-col justify-between rounded-[10px] p-5 sm:p-6" style={{ background: next.color, color: next.ink }}>
+            <span className="text-[0.8125rem] font-medium opacity-70">Next story</span>
+            <span>
+              <span className="block text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+                <span className={s.name}>{next.name}</span>
+              </span>
+              <span className="mt-2 flex items-center gap-1.5 text-[0.875rem] font-medium">
+                Read the case study
+                <ArrowRight aria-hidden className={cn(s.nudge, "size-4")} />
+              </span>
+            </span>
+          </span>
+          <span className="relative aspect-[4/5] overflow-hidden rounded-[10px] bg-bg-2">
+            <Image
+              src={next.cover.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 18vw, 40vw"
+              className={cn(s.zoom, "object-cover")}
+              style={{ objectPosition: next.cover.position ?? (next.cover.kind === "photo" ? "center" : "left top") }}
+            />
+          </span>
+        </Link>
+      </InView>
+    </section>
+  );
+}

@@ -1,0 +1,119 @@
+/**
+ * The indexable-URL registry (SEO-PRACTICES §5.2, BRIEF B1): ONE list of
+ * every URL that may be indexed. It feeds the child sitemaps, llms.txt and
+ * the SEO lint, so a page that fails its gate (src/lib/gates.ts) is absent
+ * from all three at once.
+ *
+ * lastmod only from real dates (§5.2): a content `updated` field, a post's
+ * `updated ?? date`, a case study's `modified`. Unknown → omitted.
+ */
+import "server-only";
+import { services } from "@/content/services";
+import { industries } from "@/content/industries";
+import { locations } from "@/content/locations";
+import { realProjects } from "@/content/projects/real";
+import { caseStudies } from "@/content/case-studies";
+import { brandStudies, brandStudyPath } from "@/content/brand-studies";
+import { aiVideosLive } from "@/content/ai-videos";
+import { authors, blogCategories } from "@/content/site";
+import { getAllPosts } from "@/lib/blog";
+import {
+  brandStudyIndexable,
+  caseStudyIndexable,
+  industryIndexable,
+  locationIndexable,
+  projectIndexable,
+  serviceIndexable,
+} from "@/lib/gates";
+import { newest, type SitemapEntry } from "@/lib/sitemap";
+import { personPageIndexable } from "@/app/people/_lib/profile";
+
+export const SITEMAP_GROUPS = ["pages", "services", "industries", "locations", "work", "case-studies", "blog"] as const;
+export type SitemapGroup = (typeof SITEMAP_GROUPS)[number];
+
+export interface IndexableUrl extends SitemapEntry {
+  group: SitemapGroup;
+}
+
+/** A real `updated` date on a content entry, if it carries one */
+function updatedOf(entry: object): string | undefined {
+  const v = (entry as Record<string, unknown>).updated;
+  return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined;
+}
+
+/** Author keys whose /people page exists AND passes the ≥ 300-word showcase rule (else it is noindex) */
+export function peopleWithPages(): string[] {
+  return Object.entries(authors)
+    .filter(([key, a]) => a.page === true && personPageIndexable(key))
+    .map(([key]) => key);
+}
+
+export function indexableUrls(): IndexableUrl[] {
+  const posts = getAllPosts();
+  const postDate = (p: (typeof posts)[number]) => p.updated ?? p.date;
+  const stories = caseStudies.filter(caseStudyIndexable);
+  const brandBooks = brandStudies.filter(brandStudyIndexable);
+
+  const pages: IndexableUrl[] = [
+    { path: "/", group: "pages" },
+    { path: "/about", group: "pages" },
+    { path: "/contact", group: "pages" },
+    { path: "/careers", group: "pages" },
+    { path: "/work", group: "pages" },
+    { path: "/services", group: "pages" },
+    { path: "/industries", group: "pages" },
+    { path: "/blog", group: "pages", lastmod: newest(posts.map(postDate)) },
+    // indexable once at least one real film is up (content/ai-videos.ts)
+    ...(aiVideosLive ? [{ path: "/ai-videos", group: "pages" as const }] : []),
+    ...peopleWithPages().map((key) => ({ path: `/people/${key}`, group: "pages" as const })),
+    { path: "/editorial-policy", group: "pages" },
+    { path: "/privacy-policy", group: "pages" },
+    { path: "/terms", group: "pages" },
+  ];
+
+  const serviceUrls: IndexableUrl[] = services
+    .filter(serviceIndexable)
+    .map((s) => ({ path: `/services/${s.slug}`, group: "services", lastmod: updatedOf(s) }));
+
+  const industryUrls: IndexableUrl[] = industries
+    .filter((i) => industryIndexable(i.slug))
+    .map((i) => ({ path: `/industries/${i.slug}`, group: "industries", lastmod: updatedOf(i) }));
+
+  // Calicut is the homepage (listed under pages)
+  const locationUrls: IndexableUrl[] = locations
+    .filter(locationIndexable)
+    .map((l) => ({ path: `/${l.slug}`, group: "locations", lastmod: updatedOf(l) }));
+
+  const workUrls: IndexableUrl[] = realProjects
+    .filter(projectIndexable)
+    .map((p) => ({ path: `/work/${p.slug}`, group: "work", lastmod: updatedOf(p) }));
+
+  const caseUrls: IndexableUrl[] = [
+    { path: "/case-studies", group: "case-studies", lastmod: newest(stories.map((c) => c.modified)) },
+    ...stories.map((c) => ({ path: `/case-studies/${c.slug}`, group: "case-studies" as const, lastmod: c.modified })),
+    { path: "/case-studies/branding", group: "case-studies" },
+    ...brandBooks.map((b) => ({ path: brandStudyPath(b.slug), group: "case-studies" as const, lastmod: updatedOf(b) })),
+  ];
+
+  // Categories with posts only (empty ones are noindex); pagination pages are crawl paths, not landing pages
+  const blogUrls: IndexableUrl[] = [
+    ...posts.map((p) => ({ path: `/blog/${p.slug}`, group: "blog" as const, lastmod: postDate(p) })),
+    ...blogCategories.flatMap((c) => {
+      const inCat = posts.filter((p) => p.category === c.slug);
+      return inCat.length
+        ? [{ path: `/blog/category/${c.slug}`, group: "blog" as const, lastmod: newest(inCat.map(postDate)) }]
+        : [];
+    }),
+  ];
+
+  return [...pages, ...serviceUrls, ...industryUrls, ...locationUrls, ...workUrls, ...caseUrls, ...blogUrls];
+}
+
+export function indexableUrlsIn(group: SitemapGroup): IndexableUrl[] {
+  return indexableUrls().filter((u) => u.group === group);
+}
+
+/** Is this path in the registry? (llms.txt, cross-checks) */
+export function isIndexablePath(path: string): boolean {
+  return indexableUrls().some((u) => u.path === path);
+}

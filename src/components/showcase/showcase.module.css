@@ -1,0 +1,800 @@
+/*
+ * E-commerce showcase + home strip (art direction v3: natural, not AI).
+ *
+ * Each real store sits on a flat panel in its own colour. The desktop capture
+ * is in a plain browser window that bleeds off the panel's bottom edge, and
+ * the phone capture overlaps it on the left. No glass, glows or gradients.
+ *
+ * Hover (fine pointers) or keyboard focus scrolls the capture from the hero
+ * to the best sellers. Only transforms move, eased out so the page moves on
+ * the first frame. Two nested layers make it work: .shift moves down by the
+ * viewport height and .track moves up by the capture height, so the capture's
+ * bottom lands exactly at the viewport's bottom at any size. The window also
+ * zooms a touch (1.02, 220 ms). With reduced motion the page stays at its top.
+ */
+
+.root {
+  --ink: #0b0d12;
+  --scroll-dur: 2.2s;
+  --scroll-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --back-dur: 0.5s;
+  position: relative;
+}
+
+/* ———————————————— Header ———————————————— */
+.head {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+@media (min-width: 1024px) {
+  .head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: end;
+  }
+  .headTitle {
+    grid-column: span 7;
+  }
+  .headLead {
+    grid-column: span 5;
+  }
+}
+.kicker {
+  font-size: 0.875rem;
+  color: var(--color-fg-3);
+}
+.headLead {
+  max-width: 48ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-fg-2);
+  text-wrap: pretty;
+}
+.hint {
+  display: none;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-fg-3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hint {
+    display: block;
+  }
+}
+
+/* ———————————————— Real stores grid ———————————————— */
+.stores {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  display: grid;
+  gap: 2.75rem 1rem;
+}
+@media (min-width: 768px) {
+  .stores {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .span0 {
+    grid-column: span 6;
+  }
+  .span1,
+  .span2 {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 1280px) {
+  .stores {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .span0 {
+    grid-column: span 5;
+  }
+  .span1 {
+    grid-column: span 4;
+  }
+  .span2 {
+    grid-column: span 3;
+  }
+}
+
+/* Phones (mobile plan §3.3, M3): the three stores become a native swipe
+   row — one card plus a peek of the next, like the concept row below and
+   the home strip. Cards themselves are unchanged; ≥ 640 px is untouched. */
+@media (max-width: 639px) {
+  .stores {
+    display: flex;
+    gap: var(--rail-gap, 0.625rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(var(--pad-l) * -1) calc(var(--pad-r) * -1);
+    padding-inline: var(--pad-l) var(--pad-r);
+    scroll-padding-inline: var(--pad-l) var(--pad-r);
+  }
+  .stores::-webkit-scrollbar {
+    display: none;
+  }
+  .stores > li {
+    flex: 0 0 calc(100% - 3.5rem);
+    scroll-snap-align: start;
+  }
+}
+
+/* A card = stage + caption; one stretched link makes all of it clickable */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  color: var(--color-fg);
+  -webkit-tap-highlight-color: transparent;
+}
+.card:has(.link:focus-visible),
+a.card:focus-visible {
+  outline: 2px solid var(--color-blue-300);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+.link:focus-visible {
+  outline: none;
+}
+
+/* ———————————————— Stage: the flat colour panel ———————————————— */
+.stage {
+  --stage-h: 20rem;
+  /* the phone is capped by the panel height; the window tucks under it */
+  --phone-w: min(25%, calc(var(--stage-h) * 0.36));
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: var(--stage-h);
+  border-radius: 10px;
+  background: var(--panel, #11151f);
+  container-type: inline-size;
+}
+@media (min-width: 768px) {
+  .stage {
+    --stage-h: 24rem;
+  }
+}
+@media (min-width: 1280px) {
+  .stage {
+    --stage-h: 26rem;
+  }
+}
+/* compact stage (home strip) */
+.stage.sm {
+  --stage-h: 15rem;
+}
+@media (min-width: 768px) {
+  .stage.sm {
+    --stage-h: 16rem;
+  }
+}
+@media (min-width: 1280px) {
+  .stage.sm {
+    --stage-h: 17rem;
+  }
+}
+
+/* Real work photo filling the panel (stores without raw captures) */
+.photo {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--hover-move-dur) var(--hover-ease);
+}
+
+/* ———————————————— Browser window ———————————————— */
+.browser {
+  position: absolute;
+  top: 9%;
+  left: calc(5% + var(--phone-w) * 0.7);
+  right: 5%;
+  bottom: -1px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 7px 7px 0 0;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 22px 44px -26px rgb(0 0 0 / 0.5);
+  transform-origin: 30% 100%;
+  transition: transform var(--hover-move-dur) var(--hover-ease);
+  container-type: inline-size;
+}
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: clamp(18px, 6.5cqw, 26px);
+  padding-inline: clamp(7px, 2.6cqw, 11px);
+  background: #eeeef0;
+  border-bottom: 1px solid #dcdce0;
+}
+.dots {
+  display: flex;
+  flex: none;
+  gap: clamp(3px, 1.2cqw, 5px);
+}
+.dots i {
+  display: block;
+  width: clamp(5px, 1.7cqw, 7px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c9cad0;
+}
+.url {
+  min-width: 0;
+  margin-inline: auto;
+  padding: 1px clamp(8px, 3cqw, 14px);
+  border-radius: 4px;
+  background: #fff;
+  font-size: clamp(8px, 2.5cqw, 11px);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #5f636b;
+  white-space: nowrap;
+}
+.viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #fff;
+}
+.shift,
+.track {
+  transition: transform var(--back-dur) var(--ease-out-quint);
+}
+.shift {
+  position: absolute;
+  inset: 0;
+}
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.track img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ———————————————— Phone ———————————————— */
+.phone {
+  position: absolute;
+  left: 5%;
+  bottom: 7%;
+  z-index: 1;
+  width: var(--phone-w);
+  padding: clamp(3px, 1.1cqw, 5px);
+  border-radius: clamp(14px, 4.4cqw, 22px);
+  background: #0d0e11;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 20px 40px -20px rgb(0 0 0 / 0.6);
+  transition: transform var(--hover-move-dur) var(--hover-ease);
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1170 / 2532;
+  border-radius: clamp(11px, 3.5cqw, 17px);
+  background: #fff;
+}
+.screen img {
+  object-fit: cover;
+  object-position: top;
+}
+@media (max-width: 639px) {
+  .stage:not(.sm) {
+    --phone-w: min(30%, calc(var(--stage-h) * 0.36));
+  }
+}
+
+/* ———————————————— Hover / focus: scroll + zoom ———————————————— */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .shift {
+    transform: translate3d(0, 100%, 0);
+    transition: transform var(--scroll-dur) var(--scroll-ease);
+  }
+  .card:hover .track {
+    transform: translate3d(0, -100%, 0);
+    transition: transform var(--scroll-dur) var(--scroll-ease);
+  }
+  .card:hover .browser {
+    transform: scale(1.02);
+  }
+  .card:hover .phone {
+    transform: translate3d(0, -6px, 0);
+  }
+  .card:hover .photo {
+    transform: scale(1.03);
+  }
+  .card:hover .nudge {
+    transform: translate3d(3px, 0, 0);
+  }
+  .card:hover .nudgeUp {
+    transform: translate3d(2px, -2px, 0);
+  }
+  .card:hover .link,
+  .card:hover .tileName {
+    text-decoration-color: currentColor;
+  }
+}
+.card:has(.link:focus-visible) .shift,
+a.card:focus-visible .shift {
+  transform: translate3d(0, 100%, 0);
+  transition: transform var(--scroll-dur) var(--scroll-ease);
+}
+.card:has(.link:focus-visible) .track,
+a.card:focus-visible .track {
+  transform: translate3d(0, -100%, 0);
+  transition: transform var(--scroll-dur) var(--scroll-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shift,
+  .track {
+    transform: none !important;
+    transition: none !important;
+  }
+  .browser,
+  .phone,
+  .photo {
+    transition: none;
+  }
+}
+
+/* ———————————————— Caption ———————————————— */
+.caption {
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-fg-3);
+}
+.swatch {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  background: var(--panel);
+}
+.name {
+  margin-top: 0.5rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-fg);
+  text-wrap: balance;
+}
+.line {
+  margin-top: 0.45rem;
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-fg-2);
+  text-wrap: pretty;
+}
+.foot {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  font-size: 0.8125rem;
+  color: var(--color-fg-3);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-fg);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--hover-dur) linear;
+}
+/* the whole card is the link's hit area */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.nudge,
+.nudgeUp {
+  display: inline-block;
+  transition: transform var(--hover-move-dur) var(--hover-ease);
+}
+/* "Project page" beside "Visit store": an internal link that sits above the
+   card-wide hit area (.link::after), so it opens the project, not the store */
+.actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+}
+.pageLink {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-fg-2);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--color-line-3);
+  transition:
+    color var(--hover-dur) linear,
+    text-decoration-color var(--hover-dur) linear;
+}
+.pageLink:hover {
+  color: var(--color-fg);
+  text-decoration-color: currentColor;
+}
+.pageLink:focus-visible {
+  outline: 2px solid var(--color-blue-300);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ———————————————— Concept stores ———————————————— */
+.concepts {
+  margin-top: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+}
+.conceptHead {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+@media (min-width: 1024px) {
+  .conceptHead {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: baseline;
+  }
+  .conceptTitle {
+    grid-column: span 7;
+  }
+  .conceptNote {
+    grid-column: span 5;
+  }
+}
+.conceptTitle {
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-fg);
+}
+.conceptNote {
+  max-width: 52ch;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-fg-3);
+  text-wrap: pretty;
+}
+
+/* Phones + tablets: a swipe row; desktop: six across */
+.rail {
+  margin-top: 1.5rem;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail:focus-visible {
+  outline: 2px solid var(--color-blue-300);
+  outline-offset: 2px;
+}
+.railList {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(12.5rem, 60%);
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .railList {
+    grid-auto-columns: minmax(12.5rem, 38%);
+  }
+}
+@media (min-width: 900px) {
+  .railList {
+    grid-auto-columns: minmax(12.5rem, 27%);
+    gap: 1rem;
+  }
+}
+@media (min-width: 1280px) {
+  .rail {
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .railList {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.concept {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.cArt {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  background: var(--c);
+  color: var(--c-ink);
+  container-type: size;
+}
+.cArt img {
+  object-fit: cover;
+}
+.tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 3px 7px 4px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #f1ece2;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+/* flat colour composition: storefront line on top, wordmark at the bottom */
+.cTagline {
+  position: absolute;
+  top: calc(8px + 1.4rem + 7cqw);
+  left: 8cqw;
+  right: 8cqw;
+  font-size: max(0.75rem, 7cqw);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.cWord {
+  position: absolute;
+  left: 7cqw;
+  right: 5cqw;
+  bottom: 6cqw;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  padding-bottom: 0.08em;
+}
+.cName {
+  margin-top: 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-fg);
+}
+.cLine {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-fg-2);
+  text-wrap: pretty;
+}
+.cMeta {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-fg-3);
+}
+.cSwatch {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--c);
+  transform: translateY(-0.05em);
+}
+
+/* ———————————————— Home strip ———————————————— */
+.strip {
+  position: relative;
+}
+.stripGrid {
+  display: grid;
+  gap: 1.5rem 1rem;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.introBlock {
+  display: none;
+}
+.introCaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+.introTitle {
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-fg);
+}
+.introLead {
+  margin-top: 0.4rem;
+  max-width: 40ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-fg-2);
+}
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-fg);
+}
+.allLink svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--hover-move-dur) var(--hover-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .allLink:hover svg {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+.tiles {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.tiles::-webkit-scrollbar {
+  display: none;
+}
+.tilesList {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 78%);
+  gap: 0.75rem;
+}
+.tile {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.tileCaption {
+  padding-top: 0.8rem;
+}
+.tileName {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-fg);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--hover-dur) linear;
+}
+.tileMeta {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-fg-3);
+}
+@media (min-width: 768px) {
+  .tiles {
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .tilesList {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+@media (min-width: 1280px) {
+  .stripGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .intro {
+    grid-column: span 3;
+  }
+  .tiles {
+    grid-column: span 9;
+  }
+  .introBlock {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 17rem;
+    padding: 1rem 1.1rem;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f1ece2;
+    color: var(--ink);
+    container-type: inline-size;
+  }
+  .introCaption {
+    display: block;
+    border-top: 0;
+    padding-top: 0.8rem;
+  }
+  .introTitle {
+    font-size: 1rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .introLead {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-fg-3);
+  }
+  .allLink {
+    min-height: 0;
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+  }
+}
+.introSmall {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  opacity: 0.75;
+}
+.introWord {
+  font-size: 34cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  padding-bottom: 0.06em;
+}

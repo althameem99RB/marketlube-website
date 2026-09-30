@@ -1,0 +1,513 @@
+/**
+ * SEO helpers: metadata and JSON-LD (docs/SEO-PRACTICES.md §3, §5.4).
+ * Every route: unique title/description, self-referencing canonical,
+ * server-rendered JSON-LD (never lazy client scripts).
+ *
+ * Entity graph (PRACTICES §5.4): the root layout renders ONE site graph,
+ * siteGraph(), with fixed @ids — /#organization, /#website, /#localbusiness
+ * (the Calicut office, ProfessionalService) and a Person per author
+ * (/#founder is Althameem Ali). Page builders below emit only the page's own
+ * node (Service, Article, BlogPosting, CreativeWork, CollectionPage…) and
+ * point at those entities by @id; no page declares them again. Where Google
+ * needs a name on a reference (Article author/publisher, ProfilePage
+ * mainEntity), the reference carries @id plus the same name — one entity,
+ * identical facts.
+ *
+ * Forbidden (§5.4): ratings or reviews about ourselves, a LocalBusiness for
+ * a place we are not, invented dates, an invented author persona.
+ */
+import type { Metadata } from "next";
+import { AUTHOR_KEYS, authors, site, type Author } from "@/content/site";
+import type { Film } from "@/content/types";
+
+export const SITE_URL = site.url;
+
+/**
+ * The root share card (app/opengraph-image.tsx, 1200×630). A child segment's
+ * `openGraph` object REPLACES the parent's, so without this every page built
+ * with buildMetadata() lost og:image (46 of 104 URLs). Pages with their own
+ * picture overwrite `openGraph.images`. twitter:image follows openGraph.images
+ * (Next fills it when `twitter.images` is unset, so it's deliberately left
+ * out below).
+ */
+export const DEFAULT_OG_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Marketlube, growth partner and digital marketing agency in Calicut for brands across India & the Gulf",
+};
+
+/**
+ * Routes whose segment has its own opengraph-image.tsx (PRACTICES §3: a share
+ * card per page type; renderer src/components/og/pageCard.tsx; BRIEF B3).
+ * Next applies a segment's image file ONLY when the same level's metadata
+ * has no `openGraph.images` key (Next 16 lib/metadata/resolve-metadata.js,
+ * mergeStaticMetadata), so buildMetadata leaves the key out for these paths.
+ * Keep in step with the files: app/blog/[slug], app/services/[slug],
+ * app/industries/[slug], app/digital-marketing-agency-{kerala,kochi,dubai,
+ * gcc,riyadh,qatar}. A path matched here without a file would lose og:image;
+ * the SEO lint fails any page without one.
+ */
+const SEGMENT_OG =
+  /^\/(?:blog|services|industries)\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$/;
+
+export function hasSegmentOgImage(path: string) {
+  return SEGMENT_OG.test(path);
+}
+
+/**
+ * Canonical-bearing metadata builder — Next does NOT auto-inject canonicals.
+ * `absoluteTitle` skips the " | Marketlube" template (use when the keyword
+ * title would exceed 60 chars with the suffix). `noindex` for pages below
+ * their proof gate (src/lib/gates.ts) and utility pages. On non-live
+ * deployments the root layout already sets noindex, nofollow for every page.
+ */
+export function buildMetadata({
+  title,
+  description,
+  path,
+  ogTitle,
+  absoluteTitle = false,
+  noindex = false,
+  type = "website",
+}: {
+  title: string;
+  description: string;
+  /** route path starting with "/" */
+  path: string;
+  ogTitle?: string;
+  absoluteTitle?: boolean;
+  noindex?: boolean;
+  type?: "website" | "article" | "profile";
+}): Metadata {
+  const url = `${SITE_URL}${path === "/" ? "" : path}`;
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: url },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      title: ogTitle ?? title,
+      description,
+      url,
+      siteName: site.name,
+      locale: "en_IN",
+      type,
+      // a segment opengraph-image file wins only while this key is absent
+      ...(hasSegmentOgImage(path) ? {} : { images: [DEFAULT_OG_IMAGE] }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle ?? title,
+      description,
+    },
+  };
+}
+
+/* ———————————————— Fixed @ids (PRACTICES §5.4) ———————————————— */
+
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const LOCALBUSINESS_ID = `${SITE_URL}/#localbusiness`;
+export const FOUNDER_ID = `${SITE_URL}/#founder`;
+export const LOGO_ID = `${SITE_URL}/#logo`;
+
+/** Marketlube's Clutch profile (EXECUTION-PLAN §4.3, Appendix B) */
+export const CLUTCH_URL = "https://clutch.co/profile/marketlube";
+
+const LANG = "en-IN";
+const CONTEXT = "https://schema.org";
+
+/** Every @id the site graph declares (the SEO lint checks references against these) */
+export function siteGraphIds(): string[] {
+  return [ORG_ID, WEBSITE_ID, LOCALBUSINESS_ID, LOGO_ID, ...AUTHOR_KEYS.map((k) => authors[k].id)];
+}
+
+const abs = (path: string) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path === "/" ? "" : path}`);
+
+function postalAddress() {
+  return {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  };
+}
+
+const countries = () => site.areaServed.map((c) => ({ "@type": "Country", name: c }));
+
+/** Reference to the organisation, with its name (for fields where Google wants one) */
+const orgRef = () => ({ "@type": "Organization", "@id": ORG_ID, name: site.name, url: SITE_URL });
+
+/* ———————————————— People ———————————————— */
+
+export type PersonKey = (typeof AUTHOR_KEYS)[number];
+
+function authorOf(key: PersonKey): Author {
+  return authors[key];
+}
+
+/** Full Person node for an author (lives in the site graph) */
+export function personJsonLd(key: PersonKey) {
+  const a = authorOf(key);
+  return {
+    "@type": "Person",
+    "@id": a.id,
+    name: a.name,
+    ...(a.alternateName ? { alternateName: a.alternateName } : {}),
+    jobTitle: a.jobTitle,
+    url: abs(a.url),
+    worksFor: { "@id": ORG_ID },
+    ...(a.image ? { image: abs(a.image) } : {}),
+    ...(a.sameAs.length ? { sameAs: [...a.sameAs] } : {}),
+  };
+}
+
+/** Reference to a Person with the identifying facts (author, mainEntity) */
+function personRef(a: Pick<Author, "id" | "name" | "url" | "jobTitle"> & { alternateName?: string }) {
+  return {
+    "@type": "Person",
+    "@id": a.id,
+    name: a.name,
+    ...(a.alternateName ? { alternateName: a.alternateName } : {}),
+    url: abs(a.url),
+    jobTitle: a.jobTitle,
+  };
+}
+
+/**
+ * ProfilePage for /people/[slug] (BRIEF A3, PRACTICES §2.6). The Person
+ * itself is the site graph's node; mainEntity references it by @id with
+ * its name so the ProfilePage validates on its own. `dateCreated` must be
+ * a real date (the day the page shipped); `dateModified` only with a
+ * described change.
+ */
+export function profilePageJsonLd({
+  path,
+  authorKey,
+  dateCreated,
+  dateModified,
+}: {
+  path: string;
+  authorKey: PersonKey;
+  dateCreated: string;
+  dateModified?: string;
+}) {
+  const a = authorOf(authorKey);
+  const url = abs(path);
+  return {
+    "@context": CONTEXT,
+    "@type": "ProfilePage",
+    "@id": `${url}#profile`,
+    url,
+    name: `${a.name}, ${a.jobTitle}`,
+    inLanguage: LANG,
+    isPartOf: { "@id": WEBSITE_ID },
+    dateCreated,
+    ...(dateModified ? { dateModified } : {}),
+    mainEntity: personRef(a),
+  };
+}
+
+/* ———————————————— The site graph (root layout only) ———————————————— */
+
+export function siteGraph() {
+  const founders = AUTHOR_KEYS.map((k) => ({ "@id": authors[k].id }));
+  return {
+    "@context": CONTEXT,
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        name: site.name,
+        // Stays "Marketlube" until the founder confirms the registered name (EXECUTION-PLAN §4.1 mentions an LLP certificate)
+        legalName: site.legalName,
+        url: SITE_URL,
+        description: site.description,
+        logo: {
+          "@type": "ImageObject",
+          "@id": LOGO_ID,
+          url: `${SITE_URL}/logo.png`,
+          contentUrl: `${SITE_URL}/logo.png`,
+          width: 600,
+          height: 600,
+          caption: site.name,
+        },
+        image: { "@id": LOGO_ID },
+        foundingDate: String(site.founded),
+        founder: founders,
+        email: site.email,
+        telephone: site.phone,
+        address: postalAddress(),
+        areaServed: countries(),
+        sameAs: [site.social.instagram, site.social.linkedin, site.social.facebook, CLUTCH_URL, site.address.mapsUrl],
+      },
+      {
+        // No SearchAction: the sitelinks search box is retired
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: SITE_URL,
+        name: site.name,
+        publisher: { "@id": ORG_ID },
+        inLanguage: LANG,
+      },
+      {
+        // The one real office (Calicut). Never a LocalBusiness for a place we are not (§5.4, §6.4)
+        "@type": "ProfessionalService",
+        "@id": LOCALBUSINESS_ID,
+        name: site.name,
+        url: SITE_URL,
+        description: site.description,
+        image: `${SITE_URL}/logo.png`,
+        logo: { "@id": LOGO_ID },
+        telephone: site.phone,
+        email: site.email,
+        parentOrganization: { "@id": ORG_ID },
+        address: postalAddress(),
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: site.address.geo.lat,
+          longitude: site.address.geo.lng,
+        },
+        hasMap: site.address.mapsUrl,
+        openingHours: site.hours,
+        areaServed: countries(),
+      },
+      ...AUTHOR_KEYS.map((k) => personJsonLd(k)),
+    ],
+  };
+}
+
+/* ———————————————— Page nodes ———————————————— */
+
+export function serviceJsonLd(args: { name: string; description: string; path: string }) {
+  return {
+    "@context": CONTEXT,
+    "@type": "Service",
+    name: args.name,
+    serviceType: args.name,
+    description: args.description,
+    url: abs(args.path),
+    provider: { "@id": ORG_ID },
+    areaServed: countries(),
+  };
+}
+
+/**
+ * Article (case studies, case-study projects). Dates are REQUIRED and must
+ * be real (PRACTICES §3): the caller passes the story's own published and
+ * modified dates; there are no defaults. The author is Marketlube itself, a
+ * real organisation (not a persona), referenced by @id.
+ */
+export function articleJsonLd(args: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified: string;
+  aboutName?: string; // client org name for case studies
+  /** a full node for "about" (wins over aboutName), e.g. a client's EducationalOrganization */
+  about?: Record<string, unknown>;
+  mentionServices?: { name: string; path: string }[];
+  image?: string;
+}) {
+  const url = abs(args.path);
+  return {
+    "@context": CONTEXT,
+    "@type": "Article",
+    headline: args.headline,
+    description: args.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: args.datePublished,
+    dateModified: args.dateModified,
+    author: orgRef(),
+    publisher: orgRef(),
+    isPartOf: { "@id": WEBSITE_ID },
+    inLanguage: LANG,
+    ...(args.image ? { image: args.image } : {}),
+    ...(args.about
+      ? { about: args.about }
+      : args.aboutName
+        ? { about: { "@type": "Organization", name: args.aboutName } }
+        : {}),
+    ...(args.mentionServices?.length
+      ? {
+          mentions: args.mentionServices.map((s) => ({
+            "@type": "Service",
+            name: s.name,
+            url: abs(s.path),
+          })),
+        }
+      : {}),
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": CONTEXT,
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: abs(item.path),
+    })),
+  };
+}
+
+export function collectionPageJsonLd(args: {
+  name: string;
+  description: string;
+  path: string;
+  items: { name: string; path: string }[];
+}) {
+  const url = abs(args.path);
+  return {
+    "@context": CONTEXT,
+    "@type": "CollectionPage",
+    "@id": url,
+    name: args.name,
+    description: args.description,
+    url,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    inLanguage: LANG,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: args.items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        url: abs(item.path),
+      })),
+    },
+  };
+}
+
+/**
+ * FAQPage only for informational answers (PRACTICES §3): ranges, timelines,
+ * regulations, neutral comparisons — never pitch. Keeps items tagged
+ * `informational: true`; `{ all: true }` for blog posts, whose FAQs are
+ * informational by their nature (a post never targets a money query).
+ * Returns null (JsonLd renders nothing) when fewer than 2 items remain.
+ */
+export function faqJsonLd(
+  items: { question: string; answer: string; informational?: boolean }[],
+  { all = false }: { all?: boolean } = {},
+) {
+  const kept = all ? items : items.filter((f) => f.informational === true);
+  if (kept.length < 2) return null;
+  return {
+    "@context": CONTEXT,
+    "@type": "FAQPage",
+    mainEntity: kept.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+}
+
+/**
+ * CreativeWork: THE builder for every /work project page (B4). Dates: only
+ * `dateCreated` as the project's year — no invented datePublished or day
+ * precision (PRACTICES §3: a year is valid).
+ */
+export function creativeWorkJsonLd(args: {
+  name: string;
+  description: string;
+  path: string;
+  client: string;
+  genre: string;
+  image?: string;
+  /** the confirmed year (projectYear); dateCreated is omitted without one */
+  year?: number;
+}) {
+  const url = abs(args.path);
+  return {
+    "@context": CONTEXT,
+    "@type": "CreativeWork",
+    "@id": `${url}#project`,
+    name: args.name,
+    description: args.description,
+    url,
+    genre: args.genre,
+    ...(args.year ? { dateCreated: String(args.year) } : {}),
+    creator: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@type": "Organization", name: args.client },
+    ...(args.image ? { image: args.image } : {}),
+  };
+}
+
+/**
+ * VideoObject: ONLY for a full film a visitor can watch (PRACTICES §3,
+ * BRIEF B5): the video pillar's showreel and a video project's `film`.
+ * Never for muted previews or texture loops. Everything comes from the
+ * `film` record (YouTube ID, ISO duration, real upload date).
+ */
+export function videoObjectJsonLd(args: {
+  name: string;
+  description: string;
+  film: Film;
+  /** absolute or site-relative; defaults to YouTube's own frame */
+  thumbnailUrl?: string;
+  /** the page the film is shown on */
+  path?: string;
+}) {
+  const id = encodeURIComponent(args.film.youtubeId);
+  return {
+    "@context": CONTEXT,
+    "@type": "VideoObject",
+    ...(args.path ? { "@id": `${abs(args.path)}#film` } : {}),
+    name: args.name,
+    description: args.description,
+    thumbnailUrl: args.thumbnailUrl ? abs(args.thumbnailUrl) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    uploadDate: args.film.uploadDate,
+    duration: args.film.duration,
+    embedUrl: `https://www.youtube.com/embed/${id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${id}`,
+    publisher: { "@id": ORG_ID },
+    creator: { "@id": ORG_ID },
+    inLanguage: LANG,
+  };
+}
+
+/**
+ * BlogPosting. `author` is a real person from the authors registry
+ * (content/site.ts; PRACTICES §4, BRIEF A2), emitted as a Person with the
+ * registry's @id (the layout's site graph declares the full node). An entry
+ * whose @id is the organisation falls back to Marketlube itself, never an
+ * invented persona.
+ */
+export function blogPostingJsonLd(args: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified: string;
+  author: Pick<Author, "id" | "name" | "url" | "jobTitle"> & { alternateName?: string };
+  image?: string;
+}) {
+  const url = abs(args.path);
+  return {
+    "@context": CONTEXT,
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: args.headline,
+    description: args.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: args.datePublished,
+    dateModified: args.dateModified,
+    author: args.author.id !== ORG_ID ? personRef(args.author) : orgRef(),
+    publisher: orgRef(),
+    isPartOf: { "@id": WEBSITE_ID },
+    inLanguage: LANG,
+    ...(args.image ? { image: args.image } : {}),
+  };
+}

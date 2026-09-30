@@ -1,0 +1,47 @@
+/*
+ * /about hero on phones (< 768, mobile plan §3.3: a hero ≤ 1.3 screens).
+ * The summary sets in 2 lines and the rule card shows its headline only;
+ * one "Read more" row (a native <details>, zero JS) opens both: the
+ * summary un-clamps and the rule's supporting line appears. Every word is
+ * in the HTML at every width. md and up: no clamp, row hidden — desktop
+ * reads exactly as before. Browsers without :has() skip all of this and
+ * show everything with no row.
+ */
+.more {
+  display: none;
+}
+
+@supports selector(:has(*)) {
+  @media (width < 48rem) {
+    .more {
+      display: block;
+    }
+    .hero:has(.more:not([open])) .clamp {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+    .hero:has(.more:not([open])) .ruleMore {
+      display: none;
+    }
+    .hero:has(.more[open]) .ruleMore {
+      animation: rule-in 0.22s var(--ease-out-quint) both;
+    }
+  }
+}
+
+/* same drop as <Disclosure>'s body (opacity + transform only) */
+@keyframes rule-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .ruleMore {
+    animation: none !important;
+  }
+}

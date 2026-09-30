@@ -1,0 +1,244 @@
+"use client";
+
+/**
+ * Analytics runtime (live site only — mounted by <Analytics>, which checks
+ * IS_LIVE on the server; this file must never import @/lib/env).
+ *
+ *  1. First touch: on the first page view of a browser session, store
+ *     { utm_*, gclid, fbclid, referrer (external only), landing } in
+ *     sessionStorage "ml-attrib". The contact form sends it with a brief
+ *     (lead register: source, UTM, referrer, market). Not a cookie; never
+ *     sent anywhere else.
+ *  2. Tags, only after consent ("granted" in localStorage "ml-consent"):
+ *     gtag.js with Consent Mode v2 (analytics granted; ad_storage,
+ *     ad_user_data, ad_personalization denied) and Microsoft Clarity with
+ *     its consent signal. Nothing is injected before that. Withdrawing
+ *     (Decline via "Cookie settings") disables GA4, tells both tags, deletes
+ *     their cookies and reloads once, so no tag runs from then on.
+ *  3. Events (sent only while consent is "granted" and a tag is loaded): one
+ *     delegated click listener for our WhatsApp number (wa.me/<digits>) →
+ *     whatsapp_click, share-to-WhatsApp (wa.me/?text=) → share, tel: →
+ *     call_click, mailto: → email_click, each with link_location; window
+ *     "ml:lead" (fired by the contact form on success) → generate_lead
+ *     { market, services, budget } and a Clarity "lead" event (since the 30 Sep
+ *     2026 contact redesign: market is guessed from the phone code or email
+ *     ending, services are the need picks grow / brand / build / not-sure,
+ *     budget is "not-given"). Clicks are proxies: a lead is a submitted
+ *     form, a WhatsApp conversation or a call (SEO-PRACTICES §9).
+ *  4. window.mlConsent.open() — and any [data-consent-open] element — shows
+ *     the banner again so a visitor can change their mind.
+ * All of it runs only on the canonical host (`host`, from the server).
+ */
+import { useEffect } from "react";
+import { CONSENT_EVENT, openConsent, readConsent, type Consent } from "./consent";
+
+type Gtag = (...args: unknown[]) => void;
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: Gtag;
+    clarity?: ClarityFn;
+    mlConsent?: { open: () => void; get: () => Consent | null };
+  }
+}
+
+/** Same key the contact form reads (src/app/contact/_components/lead.ts) */
+const ATTRIB_KEY = "ml-attrib";
+const ATTRIB_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"] as const;
+const MAX = 500;
+
+function recordFirstTouch() {
+  try {
+    const store = window.sessionStorage;
+    if (store.getItem(ATTRIB_KEY)) return;
+    const url = new URL(window.location.href);
+    const touch: Record<string, string> = {};
+    for (const key of ATTRIB_PARAMS) {
+      const v = url.searchParams.get(key);
+      if (v) touch[key] = v.slice(0, MAX);
+    }
+    // External referrers only (internal navigation says nothing about the source)
+    const ref = document.referrer;
+    if (ref) {
+      try {
+        if (new URL(ref).host !== window.location.host) touch.referrer = ref.slice(0, MAX);
+      } catch {
+        // malformed referrer: skip it
+      }
+    }
+    touch.landing = (url.pathname + url.search).slice(0, MAX);
+    store.setItem(ATTRIB_KEY, JSON.stringify(touch));
+  } catch {
+    // storage blocked: the lead still goes, just without a source
+  }
+}
+
+function injectScript(src: string) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = src;
+  document.head.appendChild(s);
+}
+
+function loadGa4(id: string) {
+  if (window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  // gtag must push the real `arguments` object (gtag.js ignores plain arrays)
+  window.gtag = function () {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer!.push(arguments);
+  };
+  window.gtag("consent", "default", {
+    analytics_storage: "granted",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  window.gtag("js", new Date());
+  window.gtag("config", id, { anonymize_ip: true });
+  injectScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
+}
+
+function loadClarity(id: string) {
+  if (window.clarity) return;
+  // The official snippet's queue: calls made before the tag loads are replayed
+  const clarity: ClarityFn = function () {
+    // eslint-disable-next-line prefer-rest-params
+    (clarity.q = clarity.q || []).push(arguments);
+  };
+  window.clarity = clarity;
+  injectScript(`https://www.clarity.ms/tag/${encodeURIComponent(id)}`);
+  // Consent API v2: analytics yes, ads no
+  clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+}
+
+/** GA4's documented kill switch: gtag.js sends nothing for this ID while it is true */
+const gaDisableKey = (id: string) => `ga-disable-${id}`;
+const flags = () => window as unknown as Record<string, boolean | undefined>;
+
+/** First-party cookies GA4 (_ga, _ga_<ID>, _gid, _gat) and Clarity (_clck, _clsk) set on this site */
+function clearAnalyticsCookies() {
+  const h = window.location.hostname;
+  for (const part of document.cookie.split(";")) {
+    const name = part.split("=")[0].trim();
+    if (!/^(_ga|_gid|_gat|_clck|_clsk)/.test(name)) continue;
+    // A cookie is removed only with the same domain attribute it was set with
+    for (const d of ["", `;domain=${h}`, `;domain=.${h}`]) document.cookie = `${name}=;Max-Age=0;path=/${d}`;
+  }
+}
+
+/**
+ * Withdrawal (privacy policy: "withdrawing stops the analytics from then
+ * on"). A consent update alone leaves gtag.js and Clarity running in this
+ * document, and the site never reloads between pages, so: kill GA4's
+ * sending, tell both tags, delete their cookies, then reload once if a tag
+ * was loaded. The fresh document reads "denied" and never loads a tag.
+ */
+function revoke(ga4Id?: string) {
+  const loaded = Boolean(window.gtag || window.clarity);
+  if (loaded && ga4Id) flags()[gaDisableKey(ga4Id)] = true;
+  window.gtag?.("consent", "update", { analytics_storage: "denied" });
+  window.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+  clearAnalyticsCookies();
+  if (loaded) window.location.reload();
+}
+
+/**
+ * The choice made on this page view. Storage wins (a Decline in another tab
+ * counts here too); this only matters when storage is blocked, where the
+ * choice holds for the current page view (consent.ts).
+ */
+let pageChoice: Consent | null = null;
+const granted = () => (readConsent() ?? pageChoice) === "granted";
+
+/** Every sender checks consent first, not just whether a tag happens to exist */
+function track(name: string, params: Record<string, string>) {
+  if (!granted()) return;
+  window.gtag?.("event", name, params);
+}
+
+/** A contact link to our own WhatsApp number (the lead-intent proxy), not a share link */
+const WHATSAPP_CONTACT = [/^https:\/\/wa\.me\/\d/, /^https:\/\/api\.whatsapp\.com\/send\?phone=\d/];
+/** Share-to-WhatsApp (wa.me/?text=…, e.g. the blog's share row): a share, never a lead */
+const WHATSAPP_SHARE = /^https:\/\/wa\.me\/\?/;
+
+/** Where on the page a contact link sits: data-track-location, else header / footer / section / main */
+function linkLocation(a: Element): string {
+  const tagged = a.closest("[data-track-location]")?.getAttribute("data-track-location");
+  if (tagged) return tagged;
+  if (a.closest("header")) return "header";
+  if (a.closest("footer")) return "footer";
+  const section = a.closest("section[id]")?.id;
+  return section ? `section:${section}` : "main";
+}
+
+export function AnalyticsClient({ host, ga4Id, clarityId }: { host: string; ga4Id?: string; clarityId?: string }) {
+  useEffect(() => {
+    // Only the canonical host counts (the review alias may serve the same build)
+    if (window.location.hostname !== host) return;
+    recordFirstTouch();
+
+    const load = () => {
+      if (ga4Id) loadGa4(ga4Id);
+      if (clarityId) loadClarity(clarityId);
+    };
+    if (readConsent() === "granted") load();
+
+    const onConsent = (e: Event) => {
+      const value = (e as CustomEvent<Consent>).detail;
+      pageChoice = value;
+      if (value === "granted") {
+        if (ga4Id) flags()[gaDisableKey(ga4Id)] = false;
+        if (window.gtag) window.gtag("consent", "update", { analytics_storage: "granted" });
+        if (window.clarity) window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+        load();
+      } else {
+        revoke(ga4Id);
+      }
+    };
+
+    const onClick = (e: MouseEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (!target) return;
+      if (target.closest("[data-consent-open]")) {
+        e.preventDefault();
+        openConsent();
+        return;
+      }
+      const a = target.closest("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href") ?? "";
+      const where = { link_location: linkLocation(a), page_path: window.location.pathname };
+      if (WHATSAPP_CONTACT.some((re) => re.test(href))) track("whatsapp_click", where);
+      else if (WHATSAPP_SHARE.test(href))
+        track("share", { method: "whatsapp", content_type: "article", item_id: window.location.pathname });
+      else if (href.startsWith("tel:")) track("call_click", where);
+      else if (href.startsWith("mailto:")) track("email_click", where);
+    };
+
+    const onLead = (e: Event) => {
+      const d = ((e as CustomEvent).detail ?? {}) as { market?: unknown; services?: unknown; budget?: unknown };
+      const list = Array.isArray(d.services) ? d.services.join(",") : String(d.services ?? "");
+      track("generate_lead", {
+        market: String(d.market ?? ""),
+        services: list.slice(0, 100),
+        budget: String(d.budget ?? ""),
+      });
+      if (granted()) window.clarity?.("event", "lead");
+    };
+
+    window.mlConsent = { open: openConsent, get: readConsent };
+    window.addEventListener(CONSENT_EVENT, onConsent);
+    window.addEventListener("ml:lead", onLead);
+    document.addEventListener("click", onClick, { capture: true });
+    return () => {
+      window.removeEventListener(CONSENT_EVENT, onConsent);
+      window.removeEventListener("ml:lead", onLead);
+      document.removeEventListener("click", onClick, { capture: true });
+    };
+  }, [host, ga4Id, clarityId]);
+
+  return null;
+}

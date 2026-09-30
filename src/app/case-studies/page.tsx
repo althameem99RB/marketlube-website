@@ -1,0 +1,90 @@
+/**
+ * /case-studies — the index. H1 with the keyword, then two editorial groups:
+ * products from the house of Marketlube (Xale CRM, ReelsBuddy) and client
+ * work (Clarix Education, DiYES, VONA, Skymark Education, Hiline Developers, Bosq, Luxart Builders, Yesjay, Big Deals Realtors, TasHeel, Willmount, and ZAJEL where it may
+ * be linked; an odd count opens with one full-width feature so the 2-up rows
+ * close even). On the live site ZAJEL is left out until its written
+ * permission is recorded (components/case-studies/linkable). CollectionPage
+ * JSON-LD lists only the indexable stories (ZAJEL stays noindex until the
+ * client signs off). Closes with the brand identity studies band
+ * (→ /case-studies/branding).
+ */
+import { CaseList } from "@/components/case-studies/CaseList";
+import { BrandStudiesStrip } from "@/components/brand-studies/BrandStudiesStrip";
+import { CTABand } from "@/components/sections/CTABand";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { caseStudies } from "@/content/case-studies";
+import { ZAJEL_LINKABLE, linkableCaseStudies } from "@/components/case-studies/linkable";
+import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
+
+/** SEO-KEYWORDS §1.1, verbatim (52 with " | Marketlube") */
+const TITLE = "Case Studies: Work That Ranked and Sold";
+const DESCRIPTION =
+  "Marketlube case studies: Xale CRM and ReelsBuddy from our own house, plus client work for Clarix, DiYES International and more, with real screens and sources.";
+
+export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/case-studies" });
+
+export default function CaseStudiesPage() {
+  const house = linkableCaseStudies.filter((c) => c.kind === "Product");
+  const clients = linkableCaseStudies.filter((c) => c.kind === "Client");
+
+  return (
+    <>
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: "Marketlube case studies",
+          description: DESCRIPTION,
+          path: "/case-studies",
+          items: caseStudies.filter((c) => !c.noindex).map((c) => ({ name: c.name, path: `/case-studies/${c.slug}` })),
+        })}
+      />
+
+      <section className="pt-[calc(var(--nav-h)+1.75rem)] md:pt-[calc(var(--nav-h)+2.75rem)]">
+        <div className="container-wide">
+          <Breadcrumbs items={[{ name: "Case studies", path: "/case-studies" }]} />
+          <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <h1 className="lg:col-span-8">
+              <span className="block text-display-xl text-fg">Case studies.</span>
+              <span className="mt-4 block max-w-[28ch] text-balance text-h3 font-medium text-fg-2">
+                Work that ranked and sold: CRMs, websites and SEO in Kerala and the UAE
+              </span>
+            </h1>
+            <p className="max-w-[48ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-4">
+              Finished stories are told with the real screens; work in progress is marked as such. Rankings are
+              marked as checked by us or reported by our team, and every number carries its source and date.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div className="pt-[clamp(2.5rem,5vw,4.5rem)]">
+        <CaseList
+          id="house"
+          label="From the house of Marketlube"
+          title="Products our team built, then grew."
+          lead="Products built by the team behind Marketlube are where we test ideas before a client pays for them: the CRM, the search strategy and the operations software."
+          color="#3cd282"
+          items={house}
+        />
+        <CaseList
+          id="clients"
+          label="Client work"
+          title="What we've built and grown for clients."
+          lead={`Research, design, development, search, ads, social and film as one team: for a college guide, a Cambridge school, a new design school and a study abroad consultancy in Kerala, two home builders in Calicut, a firm of chartered accountants, location films and ads for a Calicut realtor, 3D product films for an office chair brand${ZAJEL_LINKABLE ? ", two Instagram accounts grown on story-led reels, and a courier in the UAE." : " and two Instagram accounts grown on story-led reels."}`}
+          color="#c6f432"
+          items={clients}
+        />
+      </div>
+
+      {/* Brand identity studies — the six brand books, linking to /case-studies/branding */}
+      <BrandStudiesStrip title="Identities and brand books we designed." />
+
+      <CTABand
+        eyebrow="Your story next"
+        title="Want results you can check like these?"
+        lead="Tell us what you're building and where you want to be found. We'll show you the plan, the numbers we'll track and the team."
+      />
+    </>
+  );
+}

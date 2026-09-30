@@ -1,0 +1,273 @@
+/*
+ * Work wall — the few rules Tailwind can't express inline: first-paint
+ * tile entrance, container-sized word type, shuffle transitions and the
+ * static-hover fallback. Colours/eases mirror the tokens in globals.css.
+ */
+
+/* ——— Hero + stage clip. `clip`, not `hidden`: an overflow:hidden box is a
+   scroll container, and Chrome's lazy loader widens a scroller's clip by
+   its whole lazy margin (1250–2500 px) — so every lazy tile of the
+   ~1200 px-wide phone wall downloaded before the first scroll (60 images,
+   ~15 of them on screen). overflow:clip is not a scroller: only tiles
+   inside the hero load; WallStage promotes the ones about to drift in.
+   (`hidden` first = the fallback for browsers without `clip`.) ——— */
+.hero,
+.stage {
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* ——— Drift: two stage-sized wrappers carrying the slow Lissajous drift as
+   WAAPI sine loops (WallStage) — compositor-only, zero main-thread work ——— */
+.drift {
+  position: absolute;
+  inset: 0;
+}
+
+/* ——— Pan: carries the plane's pointer pan + scroll parallax (one
+   transform written by WallStage). Not on the plane itself: the tiles are
+   links, and preflight's `a { color: inherit }` makes Blink restyle every
+   explicitly-inheriting child whenever their parent restyles — a transform
+   written on the plane restyled all ~55 tiles on every scroll / hover
+   frame (1.3 ms a frame on an M1). The plane itself only restyles on the
+   rare glide / shuffle toggles. */
+.pan {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* ——— Plane: the oversized sheet the tiles sit on ——— */
+.plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform;
+  contain: layout style;
+}
+
+/* Tile slot: position + width come from --x/--y/--w (row-height units).
+   A 2D translate on purpose: translate3d() gives every tile its own 3D
+   transform node, which stops Chrome merging the tiles into the plane's
+   layer (phone: 81 → 32 layers, same pixels). */
+.tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  height: var(--rh);
+  width: calc(var(--w) * var(--rh));
+  transform: translate(calc(var(--x) * var(--rh)), calc(var(--y) * var(--rh)));
+  outline: none;
+}
+.plane[data-shuffling] .tile {
+  transition:
+    transform 1.25s cubic-bezier(0.76, 0, 0.24, 1),
+    width 1.25s cubic-bezier(0.76, 0, 0.24, 1);
+  transition-delay: var(--sd, 0ms);
+}
+
+.lens {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+}
+/* No permanent will-change: WallStage promotes (inline will-change on the
+   lens + veil) only the tiles that are on stage, and drops them again as
+   they drift off — about half the wall at any moment. (No
+   backface-visibility either: it is a layer of its own in Chrome, and the
+   tilt never passes 25°.) */
+/* Idle "glide": the rAF loop sleeps and a 1s tick re-targets the lens;
+   these linear transitions (compositor) carry each tile between ticks */
+.plane[data-glide] .lens {
+  transition: transform 1s linear;
+}
+.plane[data-glide] .dim {
+  transition: opacity 1s linear;
+}
+
+.face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--rh) * 0.012);
+  background: #0b1024;
+  isolation: isolate;
+  /* cards cast onto the ones they overlap as the lens lifts them */
+  box-shadow: 0 calc(var(--rh) * 0.05) calc(var(--rh) * 0.12) calc(var(--rh) * -0.03) rgb(0 0 0 / 0.75);
+}
+
+/* Dim veil: brightness ≈ .45 + a navy wash. The engine drives opacity
+   per tile on fine pointers; CSS default covers SSR, touch and static. */
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgb(4 8 30);
+  opacity: var(--rest, 0.6);
+  pointer-events: none;
+}
+.plane[data-static] .tile .dim {
+  transition: opacity 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* touch: no hover to reveal colour → rest a touch brighter, and the
+   engine's auto-spotlight fades one tile up at a time */
+.plane[data-touch] .dim {
+  opacity: calc(var(--rest, 0.6) * 0.88);
+  transition: opacity 1.4s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+.plane[data-static] .tile:hover .dim {
+  opacity: 0;
+}
+
+/* Machined hairline over every tile (reads as printed cards, not boxes) */
+.rim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.04),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  pointer-events: none;
+}
+
+/* Fill BACKWARDS, not both: the end state is the face's own style, and a
+   finished animation that still fills forwards keeps its element on a
+   compositor layer for good (Chrome: "ActiveTransformAnimation") — that
+   was 40 permanent tile layers plus the hero copy's ~12. */
+@media (prefers-reduced-motion: no-preference) {
+  .face {
+    animation: tile-in 1.4s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .hero :global(.hero-word),
+  .hero :global(.hero-fade) {
+    animation-fill-mode: backwards;
+  }
+}
+/* Phones: the copy under the H1 is the page's LCP element. A fade from
+   opacity 0 kept it out of the LCP race until its delayed entrance ran
+   (Lighthouse mobile: LCP = this <p>, ~1.5 s of render delay after FCP,
+   on top of hydration). Here it paints with the first frame and only
+   rises the last few pixels — no opacity, so LCP = first paint. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .hero :global(.hero-fade) {
+    animation-name: copy-rise;
+    animation-duration: 0.7s;
+  }
+}
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+@keyframes copy-rise {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+/* Reel over its poster <img>: preload="none", so no video bytes until the
+   site-wide playback budget (≤2 at once) plays it; fades in on its first
+   "playing" and stays up when paused (a still).
+   Half a pixel of overscan, clipped by the face: flush with the clip, a
+   drifting reel's intersection ratio jitters 1 ↔ 0.9999998 and the
+   budget's IntersectionObserver re-ranked it every frame — two reels
+   swapped play/pause ~20×/s. Overscanned, the ratio sits clear of 1. */
+.reel {
+  position: absolute;
+  top: -0.5px;
+  left: -0.5px;
+  width: calc(100% + 1px);
+  height: calc(100% + 1px);
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.reel[data-on] {
+  opacity: 1;
+}
+
+/* ——— Word tiles: one huge lowercase word, sized to its own box ——— */
+.word {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+/* faint top light so solids read as printed card stock, not flat fills */
+.word::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.14), transparent 42%);
+  pointer-events: none;
+}
+.wordText {
+  position: absolute;
+  left: 6cqw;
+  /* line-height 1 → baseline sits .15em above the box bottom; +.05em
+     leaves room for g/p descenders */
+  bottom: 0.05em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  font-size: min(96cqh, calc(88cqw / var(--em)));
+}
+.wordCap {
+  /* hidden: the hover label names the service (reference: pure word cards) */
+  display: none;
+  position: absolute;
+  left: 6cqw;
+  right: 6cqw;
+  top: 7cqh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(10px, 5cqh, 13px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  opacity: 0.72;
+}
+@container (max-height: 170px) {
+  .wordCap {
+    display: none;
+  }
+}
+
+/* ——— HUD ——— */
+.cue {
+  display: block;
+  position: relative;
+  width: 1px;
+  height: 36px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.14);
+}
+.cue::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, #8fa8ff);
+  transform: translateY(-100%);
+  animation: cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes cue {
+  to {
+    transform: translateY(260%);
+  }
+}
+
+.spin {
+  transition: transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.spinning {
+  transform: rotate(180deg);
+}

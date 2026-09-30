@@ -1,0 +1,52 @@
+/*
+ * Home · "From the house of Marketlube" — entrance + hover rules.
+ * Entrance: transform/opacity only, 0.6s, armed by <InView> (SSR, no-JS and
+ * reduced-motion users get the finished section). Hovers start instantly and
+ * settle in 150–220 ms: image zoom 1.03, name underline, arrow nudge.
+ */
+.rise {
+  transition:
+    opacity 0.6s var(--ease-out-quint),
+    transform 0.6s var(--ease-out-quint);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal[data-armed]:not([data-in]) .rise {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.zoom {
+  transition: transform 220ms var(--ease-out-quint);
+}
+.name {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 150ms linear;
+}
+.nudge {
+  display: inline-block;
+  transition: transform 200ms var(--ease-out-quint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hover:hover .zoom {
+    transform: scale(1.03);
+  }
+  .hover:hover .name {
+    text-decoration-color: currentColor;
+  }
+  .hover:hover .nudge {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+.hover:focus-visible .zoom {
+  transform: scale(1.03);
+}
+.hover:focus-visible .name {
+  text-decoration-color: currentColor;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}

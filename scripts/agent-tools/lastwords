@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Summarise a previous agent's transcript: files it edited + its last N text messages.
+Usage: lastwords <transcript.jsonl> [N=8]"""
+import json, sys
+path = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 8
+texts, files = [], {}
+for line in open(path, errors="ignore"):
+    try: e = json.loads(line)
+    except Exception: continue
+    m = e.get("message") or {}
+    if m.get("role") != "assistant": continue
+    for c in m.get("content") or []:
+        if not isinstance(c, dict): continue
+        if c.get("type") == "text" and c.get("text", "").strip():
+            texts.append(c["text"].strip())
+        if c.get("type") == "tool_use" and c.get("name") in ("Edit", "Write", "MultiEdit"):
+            fp = (c.get("input") or {}).get("file_path")
+            if fp: files[fp] = files.get(fp, 0) + 1
+print("FILES EDITED (count):")
+for f, k in sorted(files.items(), key=lambda x: -x[1]): print(f"  {k:3d}  {f}")
+print(f"\nLAST {n} MESSAGES:")
+for t in texts[-n:]: print("---\n" + t[:2500])

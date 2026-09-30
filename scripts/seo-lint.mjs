@@ -1,0 +1,598 @@
+#!/usr/bin/env node
+/**
+ * SEO lint: runs after `next build` (package.json "build"), so a build that
+ * breaks an SEO rule fails and never deploys (SEO-PRACTICES §13, BRIEF B2).
+ *
+ *   node --experimental-strip-types scripts/seo-lint.mjs [--dir .next]
+ *
+ * It reads what the build actually produced, the prerendered HTML
+ * (.next/server/app/**\/*.html) and the sitemap / llms.txt bodies, so it
+ * checks resolved metadata, not path prefixes (§5.2). Mode comes from the
+ * same switch as the site (src/lib/env.ts): LIVE = the real marketlube.in
+ * build (VERCEL_ENV=production, no NOINDEX=1); anything else is REVIEW.
+ *
+ * Checks (each failure names the page and the rule):
+ *   titles ≤ 60 incl. " | Marketlube" · descriptions 140–160 on indexable
+ *   pages · exactly one <h1> · the SEO-KEYWORDS §1 title verbatim where one
+ *   is given (person page: founder-profile fallback while rankingProof is
+ *   false, and never the "SEO Expert" title without it) · no "best" in a
+ *   title or H1 (§2.5) · no "studio" for Marketlube (§1.11) · no "@gmail" ·
+ *   every ld+json parses and every pure @id reference resolves · no
+ *   hreflang (none until the .ae pairs, KEYWORDS §2) · sitemaps ⇄ robots
+ *   meta agree both ways, every sitemap URL has a page · llms.txt links
+ *   only indexable URLs · ≤ 12 indexed commercial city/market pages
+ *   (§2.2) · every services.ts slug, route and post has a row in
+ *   SEO-KEYWORDS.md / SEO-BLOG-PLAN.md (KEYWORDS §0.6; allowlist below) ·
+ *   site.stats "Published projects" = the /work pages in the sitemap ·
+ *   no "use client" module imports @/lib/env or a module that depends on it
+ *   · no em dash and no spaced en dash in a page's HTML (JSON-LD and meta
+ *   tags included; <style> and other <script> skipped), llms.txt or the
+ *   manifest (BUILD-GUIDE, Art direction v3; source: check-dashes.mjs)
+ *   · LIVE only (BRIEF A1): no concept project, placeholder testimonial,
+ *   placeholder opening or concept store in any HTML.
+ *
+ * Review mode: the root layout marks every page "noindex, nofollow"; a
+ * page's OWN noindex (below its proof gate) renders as "noindex, follow"
+ * (buildMetadata). The sitemap check reads that difference.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { computeIsLive } from "../src/lib/env.ts";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const argDir = process.argv.indexOf("--dir");
+const NEXT_DIR = path.resolve(ROOT, argDir > -1 ? process.argv[argDir + 1] : ".next");
+const APP = path.join(NEXT_DIR, "server", "app");
+const SITE = "https://marketlube.in";
+const SUFFIX = " | Marketlube";
+const LIVE = computeIsLive(process.env);
+
+const failures = [];
+const notes = [];
+const fail = (rule, where, msg) => failures.push({ rule, where, msg });
+
+/* ———————————————— helpers ———————————————— */
+
+const read = (p) => fs.readFileSync(p, "utf8");
+const exists = (p) => fs.existsSync(p);
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–" };
+function decode(s) {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] === "#") {
+      const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : m;
+    }
+    return ENTITIES[e.toLowerCase()] ?? m;
+  });
+}
+
+const attr = (tag, name) => {
+  const m = new RegExp(`\\s${name}="([^"]*)"`, "i").exec(tag);
+  return m ? decode(m[1]) : undefined;
+};
+
+function metaContent(html, name) {
+  const re = /<meta\s[^>]*>/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    if ((attr(m[0], "name") ?? "").toLowerCase() === name) return attr(m[0], "content");
+  }
+  return undefined;
+}
+
+const stripTags = (s) => decode(s.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+
+/** "/" ↔ index.html, "/about" ↔ about.html */
+const fileToPath = (file) => {
+  const rel = path.relative(APP, file).replace(/\\/g, "/").replace(/\.html$/, "");
+  return rel === "index" ? "/" : `/${rel}`;
+};
+
+function urlsIn(xml) {
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => {
+    const u = decode(m[1]).replace(SITE, "");
+    return u === "" ? "/" : u;
+  });
+}
+
+/* ———————————————— load the build ———————————————— */
+
+if (!exists(APP)) {
+  console.error(`seo-lint: no build output at ${APP}. Run next build first.`);
+  process.exit(1);
+}
+
+const pages = new Map(); // path → { html, title, description, robots, h1s, file }
+for (const file of walk(APP)) {
+  if (!file.endsWith(".html")) continue;
+  const p = fileToPath(file);
+  if (p === "/_not-found" || p === "/_global-error" || p.startsWith("/dev")) continue;
+  const metaFile = file.replace(/\.html$/, ".meta");
+  if (exists(metaFile)) {
+    try {
+      const status = JSON.parse(read(metaFile)).status;
+      if (status && status >= 400) continue;
+    } catch {
+      /* no status: a normal 200 page */
+    }
+  }
+  const html = read(file);
+  const titleM = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+  const h1s = [...html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/gi)].map((m) => stripTags(m[0]));
+  pages.set(p, {
+    file,
+    html,
+    title: titleM ? decode(titleM[1]).trim() : undefined,
+    description: metaContent(html, "description"),
+    robots: (metaContent(html, "robots") ?? "").toLowerCase(),
+    h1s,
+  });
+}
+
+const body = (name) => {
+  const f = path.join(APP, name);
+  return exists(f) ? read(f) : undefined;
+};
+
+const sitemapIndex = body("sitemap.xml.body");
+if (!sitemapIndex) fail("sitemap", "/sitemap.xml", "not prerendered");
+const childNames = sitemapIndex ? urlsIn(sitemapIndex).map((u) => u.replace(/^\//, "")) : [];
+const sitemap = new Map(); // path → child
+for (const child of childNames) {
+  const xml = body(`${child}.body`);
+  if (!xml) {
+    fail("sitemap", `/${child}`, "listed in the index but not prerendered");
+    continue;
+  }
+  for (const u of urlsIn(xml)) {
+    if (sitemap.has(u)) fail("sitemap", u, `listed twice (${sitemap.get(u)} and ${child})`);
+    sitemap.set(u, child);
+  }
+}
+const llms = body("llms.txt.body") ?? "";
+
+/** Page's own noindex (gate), in either mode */
+function pageNoindex(robots) {
+  if (!robots.includes("noindex")) return false;
+  if (LIVE) return true;
+  // review: the layout's blanket "noindex, nofollow" is not the page's own
+  return !/nofollow/.test(robots);
+}
+
+/* ———————————————— docs: rows, titles ———————————————— */
+
+for (const doc of ["docs/SEO-KEYWORDS.md", "docs/SEO-BLOG-PLAN.md"]) {
+  if (!exists(path.join(ROOT, doc))) {
+    console.error(
+      `seo-lint: ${doc} is missing from this build. The lint checks titles and keyword rows against it, so every build ` +
+        `(snapshots and Vercel uploads) must carry docs/SEO-KEYWORDS.md and docs/SEO-BLOG-PLAN.md: rsync with ` +
+        `--include 'docs/' --include 'docs/SEO-KEYWORDS.md' --include 'docs/SEO-BLOG-PLAN.md' --exclude 'docs/**' ` +
+        `instead of --exclude docs (SEO-BUILD-STATUS §7).`,
+    );
+    process.exit(1);
+  }
+}
+const KEYWORDS = read(path.join(ROOT, "docs/SEO-KEYWORDS.md"));
+const BLOGPLAN = read(path.join(ROOT, "docs/SEO-BLOG-PLAN.md"));
+
+/** Backticked paths in a doc, with {a,b} brace groups expanded */
+function docPaths(md) {
+  const out = new Set();
+  for (const m of md.matchAll(/`(\/[^`\s]*)`/g)) {
+    const raw = m[1];
+    const brace = /^(.*)\{([^}]+)\}(.*)$/.exec(raw);
+    if (brace) for (const part of brace[2].split(",")) out.add(`${brace[1]}${part.trim()}${brace[3]}`);
+    else out.add(raw);
+  }
+  return out;
+}
+const keywordPaths = docPaths(KEYWORDS);
+const blogSlugs = new Set([...BLOGPLAN.matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]));
+
+/** Routes that need no keyword row, and why */
+const ROW_ALLOW = [
+  [/^\/(privacy-policy|terms|editorial-policy)$/, "legal / policy page, no search intent"],
+  [/^\/blog\/category\/[^/]+$/, "blog category hub (crawl path)"],
+  [/^\/blog\/page\/\d+$/, "blog pagination (crawl path)"],
+  [/^\/case-studies(\/branding)?(\/[^/]+)?$/, "proof page: '[client] case study' long tail (KEYWORDS §1.1)"],
+  [/^\/industries$/, "industries hub (navigational)"],
+  [/^\/work\/[^/]+$/, "client + deliverable long tail via /work/{slug} (KEYWORDS §1.1)"],
+];
+const rowAllowed = (p) => ROW_ALLOW.find(([re]) => re.test(p));
+
+/** Split a markdown table row on unescaped pipes */
+function cells(line) {
+  return line
+    .trim()
+    .replace(/^\||\|$/g, "")
+    .split(/(?<!\\)\|/)
+    .map((c) => c.trim().replace(/\\\|/g, "|"));
+}
+
+/** path → expected rendered title, from KEYWORDS §1.1–§1.3 (+ the Dubai hub in §1.5) */
+function keywordTitles() {
+  const map = new Map();
+  const section = (from, to) => {
+    const a = KEYWORDS.indexOf(from);
+    const b = KEYWORDS.indexOf(to, a + 1);
+    return a < 0 ? "" : KEYWORDS.slice(a, b < 0 ? undefined : b);
+  };
+  for (const [from, to] of [
+    ["### 1.1", "### 1.2"],
+    ["### 1.2", "### 1.3"],
+    ["### 1.3", "### 1.4"],
+  ]) {
+    const lines = section(from, to).split("\n").filter((l) => l.trim().startsWith("|"));
+    if (lines.length < 3) continue;
+    const head = cells(lines[0]);
+    const ti = head.findIndex((h) => /^title/i.test(h));
+    if (ti < 0) continue;
+    for (const line of lines.slice(2)) {
+      const row = cells(line);
+      const raw = row[ti] ?? "";
+      if (!raw || raw === "—") continue;
+      let t = raw
+        .replace(/\*/g, "")
+        .replace(/\s*\((?:absolute,?\s*)?\d+\)\s*$/i, "")
+        .trim();
+      if (!t) continue;
+      const full = t.includes(SUFFIX.trim()) ? t : `${t}${SUFFIX}`;
+      // the title belongs to the row's own URLs, not to brace-expanded children
+      // ("`/case-studies` + `/case-studies/{xale,…}`": the hub title only)
+      for (const m of row[0].matchAll(/`(\/[^`\s{}]*)`/g)) map.set(m[1], full);
+    }
+  }
+  const dubai = /Title \*([^*]+)\* \(absolute/.exec(section("### 1.5", "### 1.6"));
+  if (dubai) map.set("/digital-marketing-agency-dubai", dubai[1].trim());
+  return map;
+}
+const expectedTitles = keywordTitles();
+
+/* ———————————————— source data (placeholders, flags) ———————————————— */
+
+const src = (p) => read(path.join(ROOT, p));
+const SITE_TS = src("src/content/site.ts");
+
+function authorBlock(key) {
+  const m = new RegExp(`"${key}":\\s*\\{([\\s\\S]*?)\\n\\s*\\},`).exec(SITE_TS);
+  return m ? m[1] : "";
+}
+const rankingProof = /rankingProof:\s*true/.test(authorBlock("althameem-ali"));
+const PERSON_FALLBACK = "Althameem Ali, Co-founder of Marketlube, Calicut";
+
+const between = (text, start, endRe = /\n\];/) => {
+  const a = text.indexOf(start);
+  if (a < 0) return "";
+  const rest = text.slice(a);
+  const b = rest.search(endRe);
+  return b < 0 ? rest : rest.slice(0, b);
+};
+
+function conceptProjects() {
+  const out = [];
+  for (const f of ["src/content/projects/concepts-a.ts", "src/content/projects/concepts-b.ts"]) {
+    if (!exists(path.join(ROOT, f))) continue;
+    for (const m of src(f).matchAll(/slug:\s*"([^"]+)",\s*\n\s*title:\s*"([^"]+)"/g)) out.push({ slug: m[1], title: m[2] });
+  }
+  return out;
+}
+
+function placeholderQuotes() {
+  const f = "src/content/testimonials.ts";
+  if (!exists(path.join(ROOT, f))) return [];
+  const text = src(f);
+  const out = [];
+  // each object literal that is a placeholder
+  for (const m of text.matchAll(/\{[^{}]*?quote:\s*"((?:[^"\\]|\\.)+)"[^{}]*?placeholder:\s*true[^{}]*?\}/g)) {
+    out.push(m[1].replace(/\\(.)/g, "$1"));
+  }
+  return out;
+}
+
+function placeholderOpenings() {
+  const f = "src/content/company.ts";
+  if (!exists(path.join(ROOT, f))) return [];
+  const block = between(src(f), "placeholderOpenings");
+  return [...block.matchAll(/slug:\s*"[^"]+",\s*\n\s*title:\s*"([^"]+)"/g)].map((m) => m[1]);
+}
+
+function conceptStores() {
+  const f = "src/content/showcase/ecommerce.ts";
+  if (!exists(path.join(ROOT, f))) return [];
+  return [...src(f).matchAll(/name:\s*"([^"]+)",\s*\n\s*concept:\s*true/g)].map((m) => m[1]);
+}
+
+function publishedProjectsStat() {
+  // the countable stats block (legacy values are "Projects delivered")
+  const m = /\{\s*value:\s*(\d+),[^}]*label:\s*"Published projects"\s*\}/.exec(SITE_TS);
+  const legacyOn = /SHOW_LEGACY_STATS\s*=\s*true/.test(SITE_TS);
+  return m && !legacyOn ? Number(m[1]) : undefined;
+}
+
+/* ———————————————— checks: per page ———————————————— */
+
+/**
+ * "Studio" is fine for other businesses (a photo or film set, "Looker
+ * Studio", ReelsBuddy's shoot floor, a client's interiors studio). It is
+ * never Marketlube (PRACTICES §1.11): flag first-person and Marketlube-named
+ * uses only.
+ */
+const STUDIO_BAD = [
+  /\bour\s+(?:own\s+)?(?:design\s+|creative\s+|digital\s+|video\s+|branding\s+|in-house\s+)?studio\b/i,
+  /\bmarketlube(?:['’]s)?\s+(?:is\s+an?\s+)?(?:[a-z-]+\s+)?studio\b/i,
+  /\bstudio\s*(?:[-–—|:]\s*)?marketlube\b/i,
+  /\bwe(?:['’]re|\s+are)\s+an?\s+(?:[a-z-]+\s+){0,2}studio\b/i,
+  /\b(?:join|visit|inside)\s+(?:the|our)\s+studio\b/i,
+];
+const STUDIO_OK_CONTEXT = /reels\s*buddy|looker\s+studio/i;
+
+function studioHits(text) {
+  const hits = [];
+  for (const m of text.matchAll(/.{0,50}\bstudios?\b.{0,50}/gi)) {
+    const ctx = m[0];
+    if (STUDIO_BAD.some((re) => re.test(ctx)) && !STUDIO_OK_CONTEXT.test(ctx)) hits.push(ctx.trim());
+  }
+  return hits;
+}
+
+/**
+ * Em dashes and spaced en dashes read as AI-written (founder, 30 Sep 2026;
+ * BUILD-GUIDE, Art direction v3). Checked in everything a visitor, screen
+ * reader, crawler or share card sees: the HTML with <style> and non-JSON-LD
+ * <script> removed, so attributes (alt, aria-label, title), meta tags and
+ * JSON-LD stay in scope. Unspaced ranges ("4–6 weeks", "Mon–Sat") are fine.
+ */
+const DASH = /—|\s–(?=\s)/g;
+function dashHits(text) {
+  const plain = decode(text).replace(/\\u2014/gi, "—").replace(/\\u2013/gi, "–");
+  return [...plain.matchAll(DASH)].map((m) =>
+    plain
+      .slice(Math.max(0, m.index - 45), m.index + m[0].length + 45)
+      .replace(/\s+/g, " ")
+      .trim(),
+  );
+}
+const visibleHtml = (html) =>
+  html
+    .replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, ""); // React's text-node separators ("am –<!-- --> 6:30")
+
+const siteGraphIds = new Set();
+const concepts = LIVE ? conceptProjects() : [];
+const quotes = LIVE ? placeholderQuotes() : [];
+const openings = LIVE ? placeholderOpenings() : [];
+const stores = LIVE ? conceptStores() : [];
+
+for (const [p, pg] of pages) {
+  const { html, title, description, robots, h1s } = pg;
+  const indexable = !pageNoindex(robots);
+
+  // title
+  if (!title) fail("title", p, "missing <title>");
+  else if (title.length > 60) fail("title", p, `${title.length} chars (max 60 incl. suffix): "${title}"`);
+  if (title && /\bbest\b/i.test(title)) fail("best", p, `"best" in the title: "${title}"`);
+
+  // expected title (KEYWORDS §1)
+  const want = expectedTitles.get(p);
+  if (want && title && title !== want) {
+    const personFallback = p === "/people/althameem-ali" && !rankingProof && title === PERSON_FALLBACK;
+    if (!personFallback) fail("keyword-title", p, `title "${title}" ≠ SEO-KEYWORDS "${want}"`);
+  }
+  if (p === "/people/althameem-ali" && !rankingProof && title && /seo expert/i.test(title))
+    fail("keyword-title", p, `"SEO Expert" in the title while rankingProof is false (PRACTICES §2.6)`);
+
+  // description (indexable pages)
+  if (indexable) {
+    if (!description) fail("description", p, "missing meta description");
+    else if (description.length < 140 || description.length > 160)
+      fail("description", p, `${description.length} chars (140–160): "${description}"`);
+  }
+
+  // H1
+  if (h1s.length !== 1) fail("h1", p, `${h1s.length} <h1> elements (exactly 1)`);
+  for (const h of h1s) if (/\bbest\b/i.test(h)) fail("best", p, `"best" in the H1: "${h}"`);
+
+  // share card (PRACTICES §3): every page carries og:image
+  if (!/<meta\s+property="og:image"\s+content="[^"]+"/i.test(html)) fail("og-image", p, "no og:image");
+
+  // hreflang
+  if (/<link[^>]+hreflang=/i.test(html)) fail("hreflang", p, "hreflang link present (KEYWORDS §2: none on .in until the .ae pairs)");
+
+  // gmail
+  if (/@gmail/i.test(html)) fail("gmail", p, "a Gmail address in the HTML (public email is hello@marketlube.in)");
+
+  // studio
+  const text = stripTags(html);
+  for (const hit of studioHits(`${text} ${description ?? ""}`)) fail("studio", p, `"studio" used for Marketlube? …${hit}…`);
+
+  // dashes
+  for (const hit of dashHits(visibleHtml(html))) fail("dashes", p, `em dash or spaced en dash in the HTML: …${hit}…`);
+
+  // JSON-LD
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  const declared = new Set();
+  const refs = [];
+  let graphSeen = false;
+  const visit = (node, top) => {
+    if (Array.isArray(node)) return node.forEach((n) => visit(n, false));
+    if (!node || typeof node !== "object") return;
+    const keys = Object.keys(node).filter((k) => k !== "@context");
+    if (typeof node["@id"] === "string") {
+      if (keys.length === 1) refs.push(node["@id"]);
+      else declared.add(node["@id"]);
+    }
+    for (const k of keys) if (k !== "@id") visit(node[k], false);
+  };
+  for (const [, raw] of blocks) {
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      fail("json-ld", p, `ld+json does not parse: ${e.message}`);
+      continue;
+    }
+    if (data && data["@graph"]) {
+      graphSeen = true;
+      for (const n of data["@graph"]) if (n && n["@id"]) siteGraphIds.add(n["@id"]);
+    }
+    visit(data, true);
+  }
+  if (!graphSeen) fail("json-ld", p, "site graph (@graph with /#organization) missing");
+  for (const r of refs) if (!declared.has(r)) fail("json-ld", p, `@id reference ${r} is not declared on the page`);
+
+  // A1: placeholders on the live site
+  if (LIVE) {
+    const plain = decode(html);
+    for (const c of concepts) {
+      if (plain.includes(`/work/${c.slug}`) || plain.includes(`"${c.slug}"`)) fail("placeholder", p, `concept project slug "${c.slug}"`);
+      if (plain.includes(c.title)) fail("placeholder", p, `concept project "${c.title}"`);
+    }
+    for (const q of quotes) if (plain.includes(q.slice(0, 60))) fail("placeholder", p, `placeholder testimonial "${q.slice(0, 50)}…"`);
+    for (const o of openings) if (plain.includes(o)) fail("placeholder", p, `placeholder opening "${o}"`);
+    for (const s of stores) if (plain.includes(s)) fail("placeholder", p, `concept store "${s}"`);
+  }
+}
+
+/* ———————————————— checks: sitemaps ⇄ pages ———————————————— */
+
+for (const [u, child] of sitemap) {
+  const pg = pages.get(u);
+  if (!pg) {
+    fail("sitemap", u, `in ${child} but no prerendered page`);
+    continue;
+  }
+  if (pageNoindex(pg.robots)) fail("sitemap", u, `in ${child} but the page says ${pg.robots}`);
+}
+for (const [p, pg] of pages) {
+  if (pageNoindex(pg.robots)) continue;
+  if (/^\/blog\/page\/\d+$/.test(p)) continue; // pagination: crawl paths, not landing pages
+  if (!sitemap.has(p)) fail("sitemap", p, "indexable page missing from every sitemap");
+}
+
+// a sitemap URL must answer 200 itself, never through a redirect
+const manifestFile = path.join(NEXT_DIR, "routes-manifest.json");
+if (exists(manifestFile)) {
+  const redirects = (JSON.parse(read(manifestFile)).redirects ?? []).filter((r) => !r.internal && !r.has?.length);
+  for (const u of sitemap.keys()) {
+    const r = redirects.find((x) => new RegExp(x.regex).test(u));
+    if (r) fail("sitemap", u, `listed, but redirects (${r.source} → ${r.destination})`);
+  }
+}
+
+// llms.txt lists only indexable URLs
+for (const m of llms.matchAll(/\]\((https:\/\/marketlube\.in[^)\s]*)\)/g)) {
+  const u = m[1].replace(SITE, "").split("#")[0] || "/";
+  if (u.endsWith(".xml")) continue;
+  if (!sitemap.has(u)) fail("llms", u, "linked from llms.txt but not in the sitemaps");
+}
+if (/@gmail/i.test(llms)) fail("gmail", "/llms.txt", "a Gmail address");
+for (const [where, text] of [
+  ["/llms.txt", llms],
+  ["/manifest.webmanifest", body("manifest.webmanifest.body") ?? ""],
+])
+  for (const hit of dashHits(text)) fail("dashes", where, `em dash or spaced en dash: …${hit}…`);
+for (const child of childNames) if (/@gmail/i.test(body(`${child}.body`) ?? "")) fail("gmail", `/${child}`, "a Gmail address");
+
+// ≤ 12 indexed commercial city / market pages (root-level /{service}-{company|agency}-{place})
+const geo = [...sitemap.keys()].filter((u) => /^\/[a-z0-9-]+-(company|agency)-[a-z0-9-]+$/.test(u));
+if (geo.length > 12) fail("geo-cap", "sitemaps", `${geo.length} indexed city/market pages (max 12): ${geo.join(", ")}`);
+notes.push(`geo pages indexed: ${geo.length}/12`);
+
+/* ———————————————— checks: keyword rows ———————————————— */
+
+const serviceSlugs = [...src("src/content/services.ts").matchAll(/^\s{4}slug:\s*"([^"]+)"/gm)].map((m) => m[1]);
+const routePaths = new Set([...pages.keys(), ...serviceSlugs.map((s) => `/services/${s}`)]);
+for (const p of routePaths) {
+  if (p.startsWith("/blog/") && !p.startsWith("/blog/category/") && !p.startsWith("/blog/page/")) continue; // posts: BLOG-PLAN
+  if (keywordPaths.has(p) || rowAllowed(p)) continue;
+  fail("keyword-row", p, "no row in docs/SEO-KEYWORDS.md (KEYWORDS §0.6)");
+}
+const postSlugs = fs
+  .readdirSync(path.join(ROOT, "src/content/blog"))
+  .filter((f) => f.endsWith(".md"))
+  .map((f) => f.replace(/\.md$/, ""));
+for (const slug of postSlugs) if (!blogSlugs.has(slug)) fail("keyword-row", `/blog/${slug}`, "no row in docs/SEO-BLOG-PLAN.md");
+
+/* ———————————————— checks: stats ———————————————— */
+
+const statValue = publishedProjectsStat();
+const workPages = [...sitemap.keys()].filter((u) => /^\/work\/[^/]+$/.test(u)).length;
+if (statValue !== undefined && statValue !== workPages)
+  fail("stats", "src/content/site.ts", `"Published projects" says ${statValue}, the sitemap has ${workPages} /work pages`);
+
+/* ———————————————— checks: client modules vs @/lib/env ———————————————— */
+
+const SRC = path.join(ROOT, "src");
+const files = walk(SRC).filter((f) => /\.(ts|tsx)$/.test(f));
+const resolve = (from, spec) => {
+  let base;
+  if (spec.startsWith("@/")) base = path.join(SRC, spec.slice(2));
+  else if (spec.startsWith(".")) base = path.resolve(path.dirname(from), spec);
+  else return undefined;
+  for (const cand of [base, `${base}.ts`, `${base}.tsx`, path.join(base, "index.ts"), path.join(base, "index.tsx")])
+    if (exists(cand) && fs.statSync(cand).isFile()) return cand;
+  return undefined;
+};
+const imports = new Map();
+const isClient = new Map();
+for (const f of files) {
+  const text = read(f);
+  isClient.set(f, /^\s*(?:\/\*[\s\S]*?\*\/\s*|\/\/[^\n]*\n\s*)*["']use client["']/.test(text));
+  const deps = [];
+  for (const m of text.matchAll(/^\s*(import|export)\s+(type\s+)?[^;]*?from\s+["']([^"']+)["']/gm)) {
+    if (m[2]) continue; // type-only
+    const r = resolve(f, m[3]);
+    if (r) deps.push(r);
+  }
+  imports.set(f, deps);
+}
+const ENV = path.join(SRC, "lib", "env.ts");
+const tainted = new Set([ENV]);
+let grew = true;
+while (grew) {
+  grew = false;
+  for (const [f, deps] of imports) {
+    if (tainted.has(f) || isClient.get(f)) continue;
+    if (deps.some((d) => tainted.has(d))) {
+      tainted.add(f);
+      grew = true;
+    }
+  }
+}
+for (const [f, deps] of imports) {
+  if (!isClient.get(f)) continue;
+  const bad = deps.filter((d) => tainted.has(d));
+  for (const d of bad)
+    fail("client-env", path.relative(ROOT, f), `"use client" module imports ${path.relative(ROOT, d)}, which depends on @/lib/env (IS_LIVE is server-only)`);
+}
+
+/* ———————————————— report ———————————————— */
+
+const mode = LIVE ? "LIVE (marketlube.in)" : "REVIEW (noindex deployment)";
+console.log(`seo-lint: ${pages.size} pages, ${sitemap.size} sitemap URLs, mode ${mode}${LIVE ? "" : " — placeholder checks run only in LIVE builds"}`);
+for (const n of notes) console.log(`  · ${n}`);
+if (!failures.length) {
+  console.log("seo-lint: all checks passed");
+  process.exit(0);
+}
+const byRule = new Map();
+for (const f of failures) byRule.set(f.rule, [...(byRule.get(f.rule) ?? []), f]);
+for (const [rule, list] of byRule) {
+  console.error(`\n✗ ${rule} (${list.length})`);
+  for (const f of list.slice(0, 60)) console.error(`  ${f.where}: ${f.msg}`);
+  if (list.length > 60) console.error(`  … and ${list.length - 60} more`);
+}
+console.error(`\nseo-lint: ${failures.length} failure(s). Fix them or the deploy stops here (SEO-PRACTICES §13).`);
+process.exit(1);

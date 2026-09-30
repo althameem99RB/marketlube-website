@@ -1,0 +1,18 @@
+#!/bin/bash
+# Machine-wide semaphore for heavy jobs (Playwright/Chrome, Lighthouse, tsc, next build).
+# Usage: heavy <command...>   — waits for one of N slots, runs the command, frees the slot.
+# This Mac has 8 cores / 8 GB RAM shared by the dev server and many agents.
+LOCKDIR=${TMPDIR:-/tmp}/marketlube-agent-locks; mkdir -p "$LOCKDIR"
+N=${HEAVY_SLOTS:-2}
+slot=""
+while [ -z "$slot" ]; do
+  for i in $(seq 1 $N); do
+    d="$LOCKDIR/slot$i"
+    if mkdir "$d" 2>/dev/null; then echo $$ > "$d/pid"; slot="$d"; break; fi
+    # reclaim slots whose owner died
+    p=$(cat "$d/pid" 2>/dev/null); if [ -n "$p" ] && ! kill -0 "$p" 2>/dev/null; then rm -rf "$d"; fi
+  done
+  [ -z "$slot" ] && sleep 3
+done
+trap 'rm -rf "$slot"' EXIT INT TERM
+"$@"

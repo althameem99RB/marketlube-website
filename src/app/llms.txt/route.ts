@@ -1,0 +1,155 @@
+/**
+ * /llms.txt — brand summary + key URLs for AI crawlers and answer engines
+ * (llmstxt.org format: H1, summary blockquote, H2 link lists). Every link
+ * comes from the indexable-URL registry (src/lib/indexable.ts), the same
+ * list behind the sitemaps and the SEO lint, so a page below its proof
+ * gate (noindexed industries and markets, app development, concept work,
+ * ZAJEL until sign-off, the Welt proposal) is never listed. Facts first
+ * (SEO-PRACTICES §8): who, where, since when, the founders, the one NAP
+ * string, and countable numbers only (site.stats).
+ */
+import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
+import { services } from "@/content/services";
+import { industries } from "@/content/industries";
+import { locations } from "@/content/locations";
+import { realProjects } from "@/content/projects/real";
+import { caseStudies } from "@/content/case-studies";
+import { brandStudies, brandStudyPath } from "@/content/brand-studies";
+import { getAllPosts } from "@/lib/blog";
+import { indexableUrls } from "@/lib/indexable";
+import { SITE_URL } from "@/lib/seo";
+
+export const dynamic = "force-static";
+
+const link = (name: string, path: string, note?: string) =>
+  `- [${name}](${SITE_URL}${path === "/" ? "" : path})${note ? `: ${note}` : ""}`;
+
+export function GET() {
+  const listed = new Set(indexableUrls().map((u) => u.path));
+  const ok = (path: string) => listed.has(path);
+
+  const stats = site.stats
+    .map((s) => `${s.label}: ${"prefix" in s ? s.prefix : ""}${s.value}${s.suffix}`)
+    .join(" · ");
+  const founders = AUTHOR_KEYS.map((k) => authors[k]);
+  const founderLine = founders
+    .map((a) => `${a.name}${"alternateName" in a && a.alternateName ? ` (${a.alternateName})` : ""}`)
+    .join(" and ");
+  const people = founders.filter((a) => ok(a.url));
+
+  const serviceLines = services
+    .filter((s) => ok(`/services/${s.slug}`))
+    .map((s) => link(s.name, `/services/${s.slug}`, `${pillars[s.pillar].label} · ${s.short}`));
+  const industryLines = industries
+    .filter((i) => ok(`/industries/${i.slug}`))
+    .map((i) => link(i.name, `/industries/${i.slug}`, i.short));
+  const marketLines = [
+    link(`${site.address.city} (${site.address.locality}) head office`, "/", "Digital marketing agency in Calicut; our office is at HiLITE Business Park."),
+    ...locations.filter((l) => ok(`/${l.slug}`)).map((l) => link(l.city, `/${l.slug}`, l.summary)),
+  ];
+  const workLines = realProjects
+    .filter((p) => ok(`/work/${p.slug}`))
+    .slice(0, 12)
+    .map((p) => link(p.title, `/work/${p.slug}`, p.tagline));
+  const caseLines = caseStudies
+    .filter((c) => ok(`/case-studies/${c.slug}`))
+    .map((c) => link(c.name, `/case-studies/${c.slug}`, c.oneLiner));
+  const brandLines = brandStudies
+    .filter((b) => ok(brandStudyPath(b.slug)))
+    .map((b) => link(`${b.name} (${b.kind.toLowerCase()})`, brandStudyPath(b.slug), b.oneLiner));
+  const showcaseLines = [
+    ...(ok("/services/ecommerce-development")
+      ? [
+          link(
+            "Stores we've built",
+            "/services/ecommerce-development#stores",
+            "Live client stores (The Healthy Sugar Company on WooCommerce, Furnixr on Shopify) and the Proteinuts storefront.",
+          ),
+        ]
+      : []),
+    ...(ok("/ai-videos")
+      ? [
+          link(
+            "AI videos",
+            "/ai-videos",
+            "AI films our team made for brands in India and the UAE: Onam, Diwali and Eid campaigns, product films and brand films, each labelled as AI.",
+          ),
+        ]
+      : []),
+  ];
+  const posts = getAllPosts().filter((p) => ok(`/blog/${p.slug}`));
+  const topPosts = [...posts.filter((p) => p.featured), ...posts.filter((p) => !p.featured)]
+    .slice(0, 8)
+    .map((p) => link(p.title, `/blog/${p.slug}`, p.description));
+  const company = (
+    [
+      ["About", "/about", "Who we are and how we work."],
+      ...people.map((a) => [a.name, a.url, `${a.jobTitle}.`]),
+      ["Contact", "/contact", "Send a brief, WhatsApp or call. We reply within one working day."],
+      ["Services overview", "/services", "Every service in one place, grouped as Grow, Brand and Build."],
+      ["Industries overview", "/industries", "The verticals we market for."],
+      ["Careers", "/careers", "How to apply to work with us."],
+      ["Editorial policy", "/editorial-policy", "Who writes our articles, how AI tools are used and how facts are checked."],
+    ] as [string, string, string][]
+  )
+    .filter(([, path]) => ok(path))
+    .map(([name, path, note]) => link(name, path, note));
+
+  const body = `# ${site.name}
+
+> ${site.description}
+
+- Office: ${site.nap} (our only office)
+- Founders: ${founderLine}, co-founders of ${site.name}${people.length ? ` (${people.map((a) => `${SITE_URL}${a.url}`).join(", ")})` : ""}
+- Founded: ${site.founded}
+- Serving: Kerala, India and the GCC (UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait), from Calicut
+- In numbers: ${stats}
+- Contact: ${site.email} · ${site.phone} · WhatsApp ${site.whatsapp}
+- Hours: Monday–Saturday, 9:30–18:30 IST
+- How we work: as a growth partner rather than a supplier. Strategy, design, video, web, CRM and media buying sit in one team, and every engagement is planned and reported against one agreed number (enquiries, sales or cost per lead). Forecasts are planning estimates, not guaranteed returns.
+
+## Services
+
+${serviceLines.join("\n")}
+
+## Industries
+
+${industryLines.join("\n")}
+
+## Markets
+
+${marketLines.join("\n")}
+
+## Case studies
+
+${link("Case studies", "/case-studies", "How we build and grow products and client platforms, with sourced and dated proof.")}
+${caseLines.join("\n")}
+
+## Brand identity studies
+
+${link("Brand identity case studies", "/case-studies/branding", "Brand books and identity systems we designed: logos, palettes, type and applications, shown with the real pages.")}
+${brandLines.join("\n")}
+
+## Work
+
+${link("Portfolio", "/work", "Websites, CRMs, brands, packaging, social and video work for clients in India and the Gulf.")}
+${[...showcaseLines, ...workLines].join("\n")}
+
+## Insights
+
+${link("Blog", "/blog", "Marketing guides and playbooks for India and Gulf brands.")}
+${topPosts.join("\n")}
+
+## Company
+
+${company.join("\n")}
+
+## Optional
+
+${link("Privacy policy", "/privacy-policy")}
+${link("Terms of use", "/terms")}
+${link("Sitemap", "/sitemap.xml")}
+`;
+
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

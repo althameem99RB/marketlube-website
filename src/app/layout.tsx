@@ -1,0 +1,115 @@
+import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { MotionProvider } from "@/components/motion/MotionProvider";
+import { PERF_LITE_SCRIPT } from "@/components/motion/perf";
+import { OffscreenPause } from "@/components/motion/OffscreenPause";
+import { Header, type NavIndustry, type NavService } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { WhatsAppPill } from "@/components/layout/WhatsAppPill";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Analytics } from "@/components/analytics/Analytics";
+import { siteGraph, SITE_URL } from "@/lib/seo";
+import { IS_LIVE } from "@/lib/env";
+import { serviceIndexable } from "@/lib/gates";
+import { site } from "@/content/site";
+import { services } from "@/content/services";
+import { industries } from "@/content/industries";
+import "./globals.css";
+
+// Poppins is static (not variable): each weight is its own file, and every
+// weight listed here is preloaded on every page. Only what the site uses:
+// 400 body · 500 UI · 600 display · 700 <strong>/<b> (bolder) + a few labels.
+// adjustFontFallback sizes the Arial fallback to Poppins' metrics, so the
+// swap doesn't shift layout (or ScrollTrigger positions).
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  adjustFontFallback: true, // system stack after it lives in globals.css (--font-sans)
+  variable: "--font-poppins",
+});
+
+/** Search Console / Bing ownership tags, only when their env values are set */
+const GSC = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
+const BING = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Digital Marketing Agency in Calicut (Kozhikode) | Marketlube",
+    template: "%s | Marketlube",
+  },
+  description: site.description,
+  applicationName: site.name,
+  openGraph: { siteName: site.name, locale: "en_IN", type: "website" },
+  // Live site only (src/lib/env.ts). Every other deployment is noindex,
+  // nofollow here AND in the X-Robots-Tag header (next.config.ts). Pages
+  // below their proof gate override this with noindex, follow.
+  robots: IS_LIVE ? { index: true, follow: true } : { index: false, follow: false },
+  formatDetection: { telephone: false },
+  ...(GSC || BING
+    ? {
+        verification: {
+          ...(GSC ? { google: GSC } : {}),
+          ...(BING ? { other: { "msvalidate.01": BING } } : {}),
+        },
+      }
+    : {}),
+};
+
+export const viewport: Viewport = {
+  themeColor: "#04060e",
+  colorScheme: "dark",
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Slim nav payloads — the client header never ships full content data.
+  // Gated services (app development until 2 shipped apps, BRIEF A11) stay out of the nav.
+  const navServices: NavService[] = services.filter(serviceIndexable).map(({ slug, name, short, pillar, icon }) => ({
+    slug,
+    name,
+    short,
+    pillar,
+    icon,
+  }));
+  const navIndustries: NavIndustry[] = industries.map(({ slug, name, icon }) => ({ slug, name, icon }));
+
+  return (
+    // suppressHydrationWarning: the inline script below may add data-perf to
+    // <html> before hydration (one level deep only — children still checked)
+    <html lang="en-IN" className={poppins.variable} suppressHydrationWarning>
+      <head>
+        {/* Flag low-end devices before first paint (see components/motion/perf.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: PERF_LITE_SCRIPT }} />
+        <noscript>
+          <style>{`[data-split],[data-reveal]{visibility:visible!important;opacity:1!important}`}</style>
+        </noscript>
+      </head>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-pill focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+        >
+          Skip to content
+        </a>
+        {/* Consent banner + analytics runtime (live site only). Straight after the skip link:
+            the banner is fixed, so its DOM spot only sets the Tab and reading order, and it
+            needs neither MotionProvider nor SmoothScroll */}
+        <Analytics />
+        {/* The one entity graph: organization, website, Calicut office, founders (fixed @ids) */}
+        <JsonLd data={siteGraph()} />
+        <MotionProvider>
+          <SmoothScroll>
+            <Header services={navServices} industries={navIndustries} />
+            <main id="main">{children}</main>
+            <Footer />
+            <WhatsAppPill />
+            <OffscreenPause />
+          </SmoothScroll>
+        </MotionProvider>
+      </body>
+    </html>
+  );
+}
