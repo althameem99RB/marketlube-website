@@ -17,7 +17,7 @@
  * time; the others wait at their top).
  */
 import { joinBudget } from "./motion-budget";
-import { afterLoad, esc, onFocusWithin, onHover, onPageHidden, watch } from "./motion-util";
+import { afterLoad, chipInner, onFocusWithin, onHover, onPageHidden, watch } from "./motion-util";
 import { RELAY_EASE, RELAY_MS, REST } from "./motion-constants";
 import { HOLD_BOTTOM, HOLD_TOP, barHtml, shotProps, type Shot, type StageClasses } from "./site-layer";
 
@@ -76,7 +76,7 @@ function buildLayer(shot: Shot, cls: StageClasses, sizes: string, chip: boolean,
     layer.append(p);
   }
   if (shot.bar) layer.insertAdjacentHTML("beforeend", barHtml(shot, cls, sizes));
-  if (chip) layer.insertAdjacentHTML("beforeend", `<span class="${cls.chip}" aria-hidden="true">${esc(shot.label)}</span>`);
+  if (chip) layer.insertAdjacentHTML("beforeend", `<span class="${cls.chip}" aria-hidden="true">${chipInner(shot.label, cls.kind)}</span>`);
   const ready = img.decode().then(
     () => true,
     () => img.complete && img.naturalWidth > 0,

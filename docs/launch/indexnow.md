@@ -7,6 +7,8 @@
 
 ## 1. One-time setup (the lead, in the first src batch after push 3)
 
+**Status, 30 Sep 2026, 21:55:** done. `public/07ad96a8e4dfed8de119c2c6bdb31895.txt` is in the working tree (added 21:28, in checkpoint 8cd0bc5) and ships with push 4; the review link still answers 404 for it until then. The steps below stay as the record.
+
 The key only proves we own the host: search engines fetch `https://marketlube.in/<key>.txt` and compare it with the key in each submission. It is public by design; it is not a secret.
 
 1. Copy the staged key file into the site: `cp docs/launch/indexnow/07ad96a8e4dfed8de119c2c6bdb31895.txt public/`. The file holds the key and nothing else (no newline needed).
@@ -20,7 +22,7 @@ The key only proves we own the host: search engines fetch `https://marketlube.in
 In CUTOVER-RUNBOOK §6.4, right after the Bing sitemap submission:
 
 ```bash
-# 1. dry run: must say "guards: all pass" and list about 110 URLs, every one on https://marketlube.in/
+# 1. dry run: must say "guards: all pass" and list about 113 URLs, every one on https://marketlube.in/
 node scripts/agent-tools/indexnow-submit.mjs --all
 # 2. submit
 node scripts/agent-tools/indexnow-submit.mjs --all --live
@@ -52,4 +54,4 @@ Bing Webmaster Tools → IndexNow shows the submitted URLs and any errors, from 
 
 ## 5. Tested (30 Sep 2026)
 
-Dry runs against today's hosts: the guards refuse on `marketlube.in` (it still 308s to the old `www` site and has no key file), a `--live` run exits with code 1 and sends nothing, and with `--from https://marketlube-redesign.vercel.app` the parser reads 106 URLs from the review link's sitemap index, all on `https://marketlube.in/`. Nothing has ever been submitted.
+Dry runs against today's hosts: the guards refuse on `marketlube.in` (it still 308s to the old `www` site and has no key file), a `--live` run exits with code 1 and sends nothing, and with `--from https://marketlube-redesign.vercel.app` the parser reads 106 URLs from the review link's sitemap index, all on `https://marketlube.in/`. Re-run at 21:55 after push 3: 113 URLs (7 sitemaps; ZAJEL and the new studies included), both guards still refusing on the old host, as they should. Nothing has ever been submitted.

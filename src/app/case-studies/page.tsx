@@ -3,11 +3,12 @@
  * products from the house of Marketlube (Xale CRM, ReelsBuddy) and client
  * work (Clarix Education, DiYES, VONA, Skymark Education, Hiline Developers, Bosq, Luxart Builders, Yesjay, Big Deals Realtors, TasHeel, Willmount, and ZAJEL where it may
  * be linked; an odd count opens with one full-width feature so the 2-up rows
- * close even). On the live site ZAJEL is left out until its written
- * permission is recorded (components/case-studies/linkable). CollectionPage
- * JSON-LD lists only the indexable stories (ZAJEL stays noindex until the
- * client signs off). Closes with the brand identity studies band
- * (→ /case-studies/branding).
+ * close even). ZAJEL is listed where it may be linked
+ * (components/case-studies/linkable); CollectionPage JSON-LD lists only the
+ * indexable stories. Closes with the brand identity studies band
+ * (→ /case-studies/branding). Phones: no note beside the H1; the stories
+ * come first and the note follows them, so real work reaches the first
+ * screen.
  */
 import { CaseList } from "@/components/case-studies/CaseList";
 import { BrandStudiesStrip } from "@/components/brand-studies/BrandStudiesStrip";
@@ -24,6 +25,10 @@ const DESCRIPTION =
   "Marketlube case studies: Xale CRM and ReelsBuddy from our own house, plus client work for Clarix, DiYES International and more, with real screens and sources.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/case-studies" });
+
+/** How to read the proof: beside the H1 from md up, under the stories on phones */
+const NOTE =
+  "Finished stories are told with the real screens; work in progress is marked as such. Rankings are marked as checked by us or reported by our team, and every number carries its source and date.";
 
 export default function CaseStudiesPage() {
   const house = linkableCaseStudies.filter((c) => c.kind === "Product");
@@ -50,15 +55,15 @@ export default function CaseStudiesPage() {
                 Work that ranked and sold: CRMs, websites and SEO in Kerala and the UAE
               </span>
             </h1>
-            <p className="max-w-[48ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-4">
-              Finished stories are told with the real screens; work in progress is marked as such. Rankings are
-              marked as checked by us or reported by our team, and every number carries its source and date.
+            {/* phones read this note under the stories (below), so the first card's picture makes the first screen */}
+            <p className="max-w-[48ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2 max-md:hidden lg:col-span-4">
+              {NOTE}
             </p>
           </div>
         </div>
       </section>
 
-      <div className="pt-[clamp(2.5rem,5vw,4.5rem)]">
+      <div className="md:pt-[clamp(2.5rem,5vw,4.5rem)]">
         <CaseList
           id="house"
           label="From the house of Marketlube"
@@ -75,6 +80,12 @@ export default function CaseStudiesPage() {
           color="#c6f432"
           items={clients}
         />
+        {/* phones: the hero's note, after the stories (md up it sits beside the H1) */}
+        <div className="container-wide md:hidden">
+          <p className="max-w-[48ch] border-t border-line pt-6 text-pretty text-[0.9375rem] leading-relaxed text-fg-3">
+            {NOTE}
+          </p>
+        </div>
       </div>
 
       {/* Brand identity studies — the six brand books, linking to /case-studies/branding */}

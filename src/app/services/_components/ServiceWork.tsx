@@ -28,6 +28,7 @@ import { cn } from "@/lib/cn";
 import { getIndustry } from "@/content/industries";
 import { projectsByService } from "@/content/projects";
 import { projectHref } from "@/app/work/_components/project-meta";
+import { industryIndexable } from "@/lib/gates";
 import { caseStudiesFor, MORE_PROOF, SEE_ALL, workForService, workHref, type ProofLink } from "./service-meta";
 
 const ARROW =
@@ -178,10 +179,14 @@ export function ServiceWork({
   const { lead, more } = caseStudiesFor(service);
   // projects filed under a case study shown here (lead or "more") are that case study: don't repeat them
   const work = workForService(service, 3, [...(lead ? [lead.slug] : []), ...more.map((c) => c.slug)]);
-  // Unrelated featured work only when there is nothing specific to show
-  const items = work.tagged || !lead ? work.items : [];
+  // Unrelated featured work only when there is nothing specific to show. A lone project under the case
+  // study would sit in one column of three (two empty ones): it joins the "More … work" links instead.
+  const picked = work.tagged || !lead ? work.items : [];
+  const items = lead && picked.length === 1 ? [] : picked;
   const specific = Boolean(lead) || work.tagged;
+  // industries with real proof for this service (services.ts); a gated (noindex) industry page isn't linked
   const industries = service.relatedIndustries
+    .filter((slug) => industryIndexable(slug))
     .map((slug) => getIndustry(slug))
     .filter((i): i is Industry => Boolean(i));
   const showcases = MORE_PROOF[service.slug] ?? [];

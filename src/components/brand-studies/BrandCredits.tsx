@@ -28,7 +28,7 @@ export function BrandCredits({ b, next }: { b: BrandStudy; next: BrandStudy }) {
   const hasPlace = !!(b.proposal || b.market || b.location);
 
   return (
-    <section aria-labelledby="credits-title" className="container-wide section-y border-t border-line">
+    <section aria-labelledby="credits-title" className={cn(s.sectionRule, "container-wide section-y")}>
       <h2 id="credits-title" className="sr-only">
         Credits
       </h2>
@@ -101,7 +101,13 @@ export function BrandCredits({ b, next }: { b: BrandStudy; next: BrandStudy }) {
           >
             <span className="text-[0.8125rem] font-medium opacity-75">Next brand study</span>
             <span>
-              <span className="block text-[clamp(1.75rem,1.2rem+1.8vw,2.75rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+              {/* sized to the tile too (cqw), so a long word ("Damascas", after Welt) stays inside it at every width */}
+              <span
+                className="block font-semibold leading-[0.95] tracking-[-0.045em]"
+                style={{
+                  fontSize: `min(clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem), ${Math.min(44, 150 / Math.max(next.word.length, 2))}cqw)`,
+                }}
+              >
                 <span className={s.name}>{next.word}</span>
               </span>
               <span className="mt-2 flex items-center gap-1.5 text-[0.875rem] font-medium">

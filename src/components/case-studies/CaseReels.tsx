@@ -127,9 +127,11 @@ export function ReelStrip({ reels, id, color }: { reels: Reels; id: string; colo
   if (!more.length) return null;
   const listId = `${id}-more`;
   const label = reels.moreTitle ?? "More cuts";
+  // grid-cols-1 = minmax(0, 1fr): below lg the one column may shrink under the edge-to-edge rail's
+  // min-content width (about 368 px), so a 344 or 360 px phone never scrolls sideways
   return (
-    <div className="grid gap-5 border-t border-line pt-6 md:gap-8 md:pt-10 lg:grid-cols-12 lg:gap-12">
-      <div className="lg:col-span-4">
+    <div className="grid grid-cols-1 gap-5 border-t border-line pt-6 md:gap-8 md:pt-10 lg:grid-cols-12 lg:gap-12">
+      <div className="min-w-0 lg:col-span-4">
         <p className="flex items-center gap-2.5 text-[0.875rem] font-medium text-fg-3">
           <span aria-hidden className="size-2.5 shrink-0" style={{ background: color }} />
           {reels.moreMarker ?? `${more.length} more cuts`}
@@ -144,7 +146,7 @@ export function ReelStrip({ reels, id, color }: { reels: Reels; id: string; colo
           </p>
         ) : null}
       </div>
-      <div className="relative lg:col-span-8">
+      <div className="relative min-w-0 lg:col-span-8">
         <div
           id={listId}
           data-rail-track=""

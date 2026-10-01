@@ -782,12 +782,13 @@ export function WallStage({
         </div>
       </div>
 
-      {/* Shuffle — right edge on desktop (like a contact-sheet tool), under the nav on phones */}
+      {/* Shuffle — right edge on desktop (like a contact-sheet tool), under the nav on phones; landscape
+          phones (≤ 500 px tall) centre it too, where the one-line kicker runs right under the nav */}
       <button
         type="button"
         onClick={shuffle}
         aria-label="Shuffle the work wall"
-        className="glass-chip hero-fade group/sh absolute right-[var(--gutter)] top-[calc(var(--nav-h)+1rem)] z-20 flex size-12 flex-col items-center justify-center gap-1 rounded-md text-fg transition-[background-color,transform] duration-200 ease-[var(--ease-out-quint)] hover:bg-white/[0.12] active:scale-95 md:top-1/2 md:h-16 md:w-16 md:-translate-y-1/2"
+        className="glass-chip hero-fade group/sh absolute right-[var(--gutter)] top-[calc(var(--nav-h)+1rem)] z-20 flex size-12 flex-col items-center justify-center gap-1 rounded-md text-fg transition-[background-color,transform] duration-200 ease-[var(--ease-out-quint)] hover:bg-white/[0.12] active:scale-95 md:top-1/2 md:h-16 md:w-16 md:-translate-y-1/2 [@media(orientation:landscape)_and_(max-height:500px)]:top-1/2 [@media(orientation:landscape)_and_(max-height:500px)]:-translate-y-1/2"
         style={{ "--d": "0.9s" } as CSSProperties}
       >
         <Shuffle
@@ -831,7 +832,8 @@ export function WallStage({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="absolute inset-x-0 bottom-0 text-[0.8125rem] text-fg-3"
+                // its own dark ground: the shuffle can deal a bright word tile ("videos") under it
+                className="absolute bottom-0 right-0 rounded-[4px] bg-[#04060e]/75 px-2 py-0.5 text-[0.8125rem] text-fg-3"
               >
                 Move across the wall · click any tile
               </m.p>

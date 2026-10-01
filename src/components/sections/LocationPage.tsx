@@ -6,19 +6,22 @@
  * blocks with ink type, and real Marketlube work — no line-art, glows,
  * glass cards, numbering or mock dashboards. 8 sections:
  *   1 hero: tagline + keyword H1, then a wall — the place, the local time,
- *     the languages we write in (in their own scripts), one real project
+ *     the languages its buyers read (in their own scripts), one real project
  *   2 the market: intro, a colour block + photo, the local notes
- *   3 why us: growth-partner reasons + Marketlube's own numbers
+ *   3 why us: growth-partner reasons (the company numbers stay on home
+ *     and /about: "2022" or "14 services" says nothing about a market)
  *   4 services (real creatives) + an industries index
- *   5 proof: real projects only (+ the ZAJEL engagement on UAE pages where
- *     it may be linked). The heading claims the place only when every
+ *   5 proof: real projects only (+ the ZAJEL engagement on UAE pages, and
+ *     published Gulf brand studies on Gulf pages, e.g. Tagus Global on
+ *     Riyadh). The heading claims the place only when every
  *     project shown is from it; otherwise "Work for Gulf brands." or
  *     "Recent work from the team." (PRACTICES §1.2, §1.3)
  *   6 FAQ + areas served
  *   7 sibling markets as photo tiles
  *   8 CTA
  * Phones (mobile plan §6, fold never delete — every word and link stays in
- * the server HTML): the wall is one swipeable strip ≤ 180 px; the market
+ * the server HTML): the wall is one swipeable strip of tiles at least
+ * 180 px tall (as tall as the tallest tile's copy); the market
  * copy shows two paragraphs and folds the rest into "Read the full … brief"
  * (the first local note stays visible, the others are title rows); the
  * reasons are title rows; services are list rows; the proof is one
@@ -37,7 +40,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Location, Market, Project } from "@/content/types";
 import { CTABand } from "@/components/sections/CTABand";
 import { PageHero } from "@/components/sections/PageHero";
@@ -57,14 +60,15 @@ import { getIndustry } from "@/content/industries";
 import { projects, projectYear } from "@/content/projects";
 import { site } from "@/content/site";
 import { buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
-import { locationIndexable } from "@/lib/gates";
+import { brandStudyIndexable, industryIndexable, locationIndexable } from "@/lib/gates";
+import { brandStudies, brandStudyPath, coverOf, type BrandStudy } from "@/content/brand-studies";
+import { media } from "@/content/media";
 import { projectHref } from "@/app/work/_components/project-meta";
 import { ZAJEL_LINKABLE } from "@/components/case-studies/linkable";
 import { CaseLoop } from "@/components/case-studies/CaseLoop";
 import { getCaseStudy } from "@/content/case-studies";
 import { cn } from "@/lib/cn";
 import { Clock, OpenStatus } from "@/components/sections/places/LiveClock";
-import { OwnNumbers } from "@/components/sections/places/OwnNumbers";
 import { RelayGroup } from "@/components/work-slider/RelayGroup";
 import { RelayCell } from "@/components/work-slider/RelayCell";
 import { MotionControl } from "@/components/work-slider/MotionGroup";
@@ -203,6 +207,22 @@ function proofProjects(loc: Location): Project[] {
 }
 
 /**
+ * Gulf brand work that isn't a /work project: published brand studies whose
+ * credits link to this market page (Tagus Global → Riyadh), and on the
+ * region page every study linked to a Gulf market page. They lead the proof
+ * rail (the page's own market first), before the borrowed Gulf projects.
+ */
+function marketStudies(loc: Location): BrandStudy[] {
+  if (!loc.markets.some(isGulf)) return [];
+  const own = `/${loc.slug}`;
+  const region = loc.markets.length > 1;
+  const gulfPages = new Set(locations.filter((l) => l.markets.some(isGulf)).map((l) => `/${l.slug}`));
+  return brandStudies.filter(
+    (b) => brandStudyIndexable(b) && b.market && (b.market.href === own || (region && gulfPages.has(b.market.href))),
+  );
+}
+
+/**
  * Robots follow the one proof gate (@/lib/gates, SEO-BUILD-BRIEF A8): a
  * page marked `gate: "local-proof"` stays noindex until ≥3 real projects
  * with a verified client location in that city or market exist. The
@@ -301,8 +321,10 @@ export function LocationPage({ location: loc }: { location: Location }) {
       return [svc.slug, list.map((x) => toClient(x, { alt: false, href: false, ratio: false }))] as const;
     }),
   );
-  const industries = loc.industries.flatMap((i) => getIndustry(i) ?? []);
-  const proof = proofProjects(loc);
+  // "Industries we know here" links only industry pages with proof (a gated industry is noindex)
+  const industries = loc.industries.filter((i) => industryIndexable(i)).flatMap((i) => getIndustry(i) ?? []);
+  const studies = marketStudies(loc);
+  const proof = proofProjects(loc).slice(0, Math.max(0, 6 - studies.length));
   // ZAJEL (UAE, ongoing): only where the site may link it (live: with written permission)
   const zajel = uaePage && ZAJEL_LINKABLE;
   // "Work for Dubai brands." only when every project shown is from Dubai (a city page: from the city
@@ -350,6 +372,10 @@ export function LocationPage({ location: loc }: { location: Location }) {
         title={heroLines(loc.tagline)}
         kicker={loc.h1}
         summary={<p>{loc.summary}</p>}
+        // lg+: the actions show right under the H1 and the answer capsule follows them (visual order only;
+        // phones already read H1 → actions → strip → summary), so the two-line tagline, kicker and buttons
+        // end above the fold on 1366 × 768 and 1280 × 800 laptops without narrowing the title column
+        className="lg:[&_div:has(>h1)]:flex lg:[&_div:has(>h1)]:flex-col lg:[&_h1+div+div]:order-2 lg:[&_h1+div]:order-3"
         actions={
           <>
             <Button href="/contact" size="lg" arrow>
@@ -441,7 +467,7 @@ export function LocationPage({ location: loc }: { location: Location }) {
         </section>
       )}
 
-      {/* 3 — Why us: growth-partner reasons + Marketlube's own numbers */}
+      {/* 3 — Why us: growth-partner reasons (the company-wide numbers live on home and /about, not on every market) */}
       {loc.whyUs.length > 0 && (
         <section className="bg-bg-2">
           <div className="container-x section-y">
@@ -478,9 +504,6 @@ export function LocationPage({ location: loc }: { location: Location }) {
                 ))}
               </Reveal>
             </div>
-            <Reveal className="mt-8 sm:mt-12 md:mt-16">
-              <OwnNumbers />
-            </Reveal>
           </div>
         </section>
       )}
@@ -509,7 +532,11 @@ export function LocationPage({ location: loc }: { location: Location }) {
               <Reveal
                 as="ul"
                 stagger={0.05}
-                className="mt-6 grid gap-x-3 max-sm:border-b max-sm:border-line sm:mt-10 sm:grid-cols-2 sm:gap-y-10 md:mt-12 lg:grid-cols-3"
+                className={cn(
+                  "mt-6 grid gap-x-3 max-sm:border-b max-sm:border-line sm:mt-10 sm:grid-cols-2 sm:gap-y-10 md:mt-12 lg:grid-cols-3",
+                  // three services (Dubai): one row of three from sm, no hole at 640–1023
+                  services.length === 3 && "sm:grid-cols-3",
+                )}
               >
                 {services.map((svc, i) => (
                   <ServiceItem
@@ -562,21 +589,21 @@ export function LocationPage({ location: loc }: { location: Location }) {
       )}
 
       {/* 5 — Proof: real work only (+ the ZAJEL engagement on UAE pages, where it may be linked) */}
-      {(proof.length > 0 || zajel) && (
+      {(proof.length > 0 || studies.length > 0 || zajel) && (
         <section id="work" className="border-t border-line">
           <div className="container-x section-y">
             <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
               <SplitHeading className="max-w-[13ch] text-display-l text-fg lg:col-span-7">{workTitle}</SplitHeading>
               <p className="max-w-[46ch] leading-relaxed text-fg-2 lg:col-span-5 lg:justify-self-end">
                 {gulfPage
-                  ? `Real Marketlube projects for Gulf brands, covering bilingual identities, packaging and social${zajel ? ", plus our ongoing work for a Dubai courier" : ""}.`
+                  ? `Real Marketlube projects for Gulf brands, covering ${studies.length ? "brand guidelines, " : ""}bilingual identities, packaging and social${zajel ? ", plus our ongoing work for ZAJEL, a Dubai courier" : ""}.`
                   : allHere
                     ? `Real Marketlube projects for brands selling in ${place}.`
                     : `Real Marketlube projects for brands across ${loc.region}, from the same Calicut team.`}{" "}
                 <TextLink href="/work">All work</TextLink>
               </p>
             </div>
-            <ProofRail items={proof} zajel={zajel} label={workTitle.replace(/\.$/, "")} />
+            <ProofRail items={proof} studies={studies} zajel={zajel} label={workTitle.replace(/\.$/, "")} />
           </div>
         </section>
       )}
@@ -648,13 +675,14 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link
       href={href}
-      className="group/tl inline-flex items-center gap-1 whitespace-nowrap font-medium text-fg underline decoration-white/25 underline-offset-4 transition-colors duration-hover ease-hover hover:text-[#c6f432] hover:decoration-[#c6f432] max-sm:mt-1 max-sm:flex max-sm:min-h-11 max-sm:w-fit"
+      // 44 px tall on phones and on every touch screen (tablets, Fold open, landscape phones)
+      className="group/tl inline-flex items-center gap-1 whitespace-nowrap font-medium text-fg underline decoration-white/25 underline-offset-4 transition-colors duration-hover ease-hover hover:text-[#c6f432] hover:decoration-[#c6f432] max-sm:mt-1 max-sm:flex max-sm:min-h-11 max-sm:w-fit pointer-coarse:min-h-11"
     >
       {children}
-      <ArrowUpRight
+      <ArrowRight
         aria-hidden
         strokeWidth={2}
-        className="size-3.5 transition-transform duration-hover-move ease-hover group-hover/tl:-translate-y-0.5 group-hover/tl:translate-x-0.5"
+        className="size-3.5 transition-transform duration-hover-move ease-hover group-hover/tl:translate-x-0.5"
       />
     </Link>
   );
@@ -662,10 +690,12 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 
 /**
  * Hero wall: the place | local time | real work (tall) | languages.
- * Phones: one swipeable strip of fixed-height tiles (≤ 180 px, the next
- * tile peeking in); sm: the 2-column wall; lg: the 12-column wall.
+ * Phones: one swipeable strip (the next tile peeking in), every tile at
+ * least 180 px and as tall as the tallest, so no tile cuts its own copy
+ * (the GCC clock tile needs ~205 px); sm: the 2-column wall; lg: the
+ * 12-column wall.
  */
-const STRIP_TILE = "max-sm:h-[180px] max-sm:shrink-0 max-sm:snap-start";
+const STRIP_TILE = "max-sm:min-h-[180px] max-sm:shrink-0 max-sm:snap-start";
 
 function HeroWall({ id }: { id: MarketIdentity }) {
   const multi = id.clocks.length > 1;
@@ -723,12 +753,20 @@ function TimeTile({ id, className }: { id: MarketIdentity; className?: string })
     return (
       <div className={cn("flex flex-col justify-between gap-4 rounded-[8px] p-4 max-sm:gap-2 max-sm:p-3.5 sm:p-5 lg:p-6", className)} style={{ ...d("0.2s"), backgroundColor: id.color, color: INK }}>
         <p className="text-[0.8125rem] font-medium">The Gulf, right now</p>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 max-sm:gap-y-1 sm:grid-cols-3 lg:grid-cols-2">
-          {/* 1024–1279: the tile is narrow, so each time sits under its city */}
-          {id.clocks.map((c) => (
-            <li key={c.city} className="flex items-baseline justify-between gap-2 border-b border-[#0b0d12]/15 pb-1.5 lg:flex-col lg:items-start lg:gap-0.5 xl:flex-row xl:items-baseline xl:gap-2">
+        <ul className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-3 sm:gap-y-1.5 lg:grid-cols-2">
+          {/* phones: the first three cities in one column (the other three share their two zones, named in
+              "Our day" below; all six from sm up). 1024–1279: the tile is narrow, so each time sits under its city */}
+          {id.clocks.map((c, i) => (
+            <li
+              key={c.city}
+              className={cn(
+                // phones: the time leads ("1:42 am  Dubai") so it shows in the tile's first peek, before a swipe
+                "flex items-baseline justify-between gap-2 border-b border-[#0b0d12]/15 pb-1.5 max-sm:flex-row-reverse max-sm:justify-end max-sm:gap-3 max-sm:pb-1 lg:flex-col lg:items-start lg:gap-0.5 xl:flex-row xl:items-baseline xl:gap-2",
+                i >= 3 && "max-sm:hidden",
+              )}
+            >
               <span className="text-[0.8125rem] leading-snug">{c.city}</span>
-              <Clock tz={c.tz} ampm className="text-[0.9375rem] font-semibold" suffixClassName="text-[0.75rem] font-medium sm:text-[0.6875rem]" />
+              <Clock tz={c.tz} ampm className="text-[0.9375rem] font-semibold max-sm:whitespace-nowrap" suffixClassName="text-[0.75rem] font-medium sm:text-[0.6875rem]" />
             </li>
           ))}
         </ul>
@@ -794,15 +832,16 @@ function WorkTile({ work, className }: { work: MarketIdentity["work"]; className
   );
 }
 
-/** The languages we write in, each set in its own script */
+/** The languages the market's buyers read, each set in its own script (not a claim that we write them: PENDING #22) */
 function ScriptsTile({ id, className }: { id: MarketIdentity; className?: string }) {
   return (
     <div
-      className={cn("flex flex-col justify-between gap-4 rounded-[8px] p-4 sm:p-5 lg:p-6", className)}
+      className={cn("flex min-h-0 flex-col justify-between gap-4 overflow-hidden rounded-[8px] p-4 sm:p-5 lg:p-6", className)}
       style={{ ...d("0.34s"), backgroundColor: id.color2, color: INK }}
     >
-      <p className="text-[0.8125rem] font-medium">We write in</p>
-      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(1.375rem,1.1rem+1.1vw,2.125rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
+      <p className="text-[0.8125rem] font-medium">Your buyers read</p>
+      {/* 1024–1279 the tile is 3 of 12 columns in a ~200 px row: four scripts (Dubai) set smaller and tighter fit it */}
+      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(1.375rem,1.1rem+1.1vw,2.125rem)] font-semibold leading-[1.15] tracking-[-0.02em] lg:max-xl:gap-y-0 lg:max-xl:text-[1.25rem] lg:max-xl:leading-[1.1]">
         {id.scripts.map((s, i) => (
           <span key={s.text} className="inline-flex items-baseline gap-x-3">
             <span lang={s.lang} dir={s.dir}>
@@ -870,10 +909,10 @@ function ServiceItem({
         </div>
         <h3 className="mt-4 flex items-center gap-1.5 text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-fg transition-colors duration-hover ease-hover group-hover:text-[#c6f432] max-sm:mt-0 max-sm:text-[1.0625rem]">
           {name}
-          <ArrowUpRight
+          <ArrowRight
             aria-hidden
             strokeWidth={2}
-            className="size-4 shrink-0 text-fg-3 transition-[color,transform] duration-hover-move ease-hover group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#c6f432]"
+            className="size-4 shrink-0 text-fg-3 transition-[color,transform] duration-hover-move ease-hover group-hover:translate-x-0.5 group-hover:text-[#c6f432]"
           />
         </h3>
         <p className="mt-1.5 max-w-[46ch] text-[0.9375rem] leading-relaxed text-fg-2 max-sm:col-start-2 max-sm:mt-1 max-sm:leading-normal">
@@ -903,10 +942,10 @@ function ZajelCard() {
         </p>
         <span className="mt-6 inline-flex items-center gap-1.5 font-medium underline decoration-[#0b0d12]/35 underline-offset-4 transition-colors duration-hover ease-hover group-hover:decoration-[#0b0d12] max-sm:mt-3">
           Read the case study
-          <ArrowUpRight
+          <ArrowRight
             aria-hidden
             strokeWidth={2}
-            className="size-4 transition-transform duration-hover-move ease-hover group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="size-4 transition-transform duration-hover-move ease-hover group-hover:translate-x-0.5"
           />
         </span>
       </div>
@@ -946,10 +985,83 @@ const RAIL_ITEM = "w-[calc(100%-3.5rem)] shrink-0 snap-start sm:w-auto";
  * sm: the ZAJEL block (card over the new ZAJEL website's scroll) and a
  * 2-column grid; lg: card 5 · site 7, then the 12-column project rows.
  */
-function ProofRail({ items, zajel, label }: { items: Project[]; zajel: boolean; label: string }) {
-  const spans = proofSpans(items.length);
+/** One card in the proof rail: a real project or a brand study */
+type ProofCard = {
+  key: string;
+  href: string;
+  title: string;
+  tagline: string;
+  meta: string;
+  /** the cover source is smaller than a wide card needs at 2x (see lowRes) */
+  lowRes: boolean;
+  art: (sizes: string) => ReactNode;
+};
+
+/**
+ * The old portfolio exports (the "1-NN" series at 660 px and Tea Today's
+ * tea1–tea8 at 808 px, Cloudinary, checked 1 Oct 2026) go soft in a card
+ * wider than ~5 of 12 columns on a 2x screen, so they never take a wide slot.
+ */
+function lowRes(art: Project["cover"]): boolean {
+  return art.type === "media" && /\/(?:1-\d\d|tea\d)_/.test(media[art.key].path);
+}
+
+function proofCards(items: Project[], studies: BrandStudy[]): ProofCard[] {
+  return [
+    ...studies.map((b) => {
+      const cover = coverOf(b);
+      return {
+        key: `study:${b.slug}`,
+        href: brandStudyPath(b.slug),
+        title: b.name,
+        tagline: b.teaser,
+        meta: [b.location, b.kind].filter(Boolean).join(" · "),
+        lowRes: false,
+        art: (sizes: string) => (
+          <Image
+            src={cover.src}
+            alt={`${b.name}: ${b.kind.toLowerCase()} we designed, cover page`}
+            fill
+            sizes={sizes}
+            className="object-cover"
+            style={{ objectPosition: b.thumbPosition ?? "50% 50%" }}
+          />
+        ),
+      };
+    }),
+    ...items.map((p) => ({
+      key: p.slug,
+      href: projectHref(p),
+      title: p.title,
+      tagline: p.tagline,
+      meta: [p.location, projectYear(p)].filter(Boolean).join(" · "),
+      lowRes: lowRes(p.cover),
+      art: (sizes: string) => <Art art={p.cover} sizes={sizes} />,
+    })),
+  ];
+}
+
+function ProofRail({
+  items,
+  studies = [],
+  zajel,
+  label,
+}: {
+  items: Project[];
+  studies?: BrandStudy[];
+  zajel: boolean;
+  label: string;
+}) {
+  const cards = proofCards(items, studies);
+  const spans = proofSpans(cards.length);
+  // a low-resolution cover never takes a wide slot: it swaps with the next sharp card in a narrower one
+  for (let i = 0; i < cards.length; i++) {
+    if (spans[i] < 7 || !cards[i].lowRes) continue;
+    const j = cards.findIndex((c, k) => k > i && !c.lowRes && spans[k] < 7);
+    if (j > i) [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
   const listId = "market-work-list";
-  const count = items.length + (zajel ? 1 : 0);
+  const count = cards.length + (zajel ? 1 : 0);
   if (!count) return null;
   return (
     <div className="relative mt-8 sm:mt-10 md:mt-12">
@@ -975,13 +1087,14 @@ function ProofRail({ items, zajel, label }: { items: Project[]; zajel: boolean; 
                     fill
                     sizes="(min-width: 1360px) 760px, (min-width: 1024px) 56vw, 100vw"
                     className="object-cover"
-                    style={{ objectPosition: "top" }}
+                    // left top: a narrower crop (768) keeps the site's logo, which sits top left
+                    style={{ objectPosition: "left top" }}
                   />
                   {ZAJEL.cover.loop ? (
                     <CaseLoop
                       src={ZAJEL.cover.loop}
                       className="absolute inset-0 size-full object-cover"
-                      style={{ objectPosition: "top" }}
+                      style={{ objectPosition: "left top" }}
                     />
                   ) : null}
                   <span aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
@@ -993,36 +1106,31 @@ function ProofRail({ items, zajel, label }: { items: Project[]; zajel: boolean; 
             ) : null}
           </>
         )}
-        {items.map((p, i) => (
+        {cards.map((c, i) => (
           <li
-            key={p.slug}
-            className={cn(RAIL_ITEM, SPAN[spans[i]] ?? "lg:col-span-4", items.length % 2 === 1 && i === 0 && "sm:col-span-2")}
+            key={c.key}
+            className={cn(RAIL_ITEM, SPAN[spans[i]] ?? "lg:col-span-4", cards.length % 2 === 1 && i === 0 && "sm:col-span-2")}
           >
-            <Link href={projectHref(p)} className="group block">
+            <Link href={c.href} className="group block">
               <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[8px] bg-surface-1 lg:aspect-auto lg:h-[clamp(240px,26vw,400px)]">
                 <div className="absolute inset-0 transition-transform duration-hover-move ease-hover group-hover:scale-[1.03]">
-                  <Art
-                    art={p.cover}
-                    sizes={
-                      spans[i] >= 7
-                        ? "(min-width: 1024px) 58vw, (min-width: 640px) 100vw, 82vw"
-                        : "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 82vw"
-                    }
-                  />
+                  {c.art(
+                    spans[i] >= 7
+                      ? "(min-width: 1024px) 58vw, (min-width: 640px) 100vw, 82vw"
+                      : "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 82vw",
+                  )}
                 </div>
               </div>
               <h3 className="mt-4 flex items-center gap-1.5 text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-fg transition-colors duration-hover ease-hover group-hover:text-[#c6f432] max-sm:mt-3 max-sm:text-[1.125rem]">
-                {p.title}
-                <ArrowUpRight
+                {c.title}
+                <ArrowRight
                   aria-hidden
                   strokeWidth={2}
-                  className="size-4 shrink-0 text-fg-3 transition-[color,transform] duration-hover-move ease-hover group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#c6f432]"
+                  className="size-4 shrink-0 text-fg-3 transition-[color,transform] duration-hover-move ease-hover group-hover:translate-x-0.5 group-hover:text-[#c6f432]"
                 />
               </h3>
-              <p className="mt-1.5 max-w-[52ch] text-[0.9375rem] leading-relaxed text-fg-2">{p.tagline}</p>
-              <p className="mt-2 text-[0.8125rem] text-fg-3">
-                {[p.location, projectYear(p)].filter(Boolean).join(" · ")}
-              </p>
+              <p className="mt-1.5 max-w-[52ch] text-[0.9375rem] leading-relaxed text-fg-2">{c.tagline}</p>
+              <p className="mt-2 text-[0.8125rem] text-fg-3">{c.meta}</p>
             </Link>
           </li>
         ))}
@@ -1056,10 +1164,10 @@ function SiblingTile({ s }: { s: Sibling }) {
         className="group flex aspect-[4/5] flex-col justify-between rounded-[8px] p-4 sm:aspect-[4/3] sm:p-5 lg:p-6"
         style={{ backgroundColor: s.color, color: light ? "#fff" : INK }}
       >
-        <ArrowUpRight
+        <ArrowRight
           aria-hidden
           strokeWidth={2}
-          className="size-5 self-end transition-transform duration-hover-move ease-hover group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          className="size-5 self-end transition-transform duration-hover-move ease-hover group-hover:translate-x-0.5"
         />
         <span>
           <span className="block text-[clamp(1.375rem,1.1rem+1.2vw,2.25rem)] font-semibold leading-[1.05] tracking-[-0.035em]">

@@ -1,6 +1,7 @@
 /**
  * Post layouts for the blog.
  *   <PostGrid posts />  — plain 3-up grid (2-up tablet); phones: list rows
+ *   <PostRows posts />  — hairline list rows at every width (1–2 posts)
  *   <PostFeed posts />  — the index's editorial rhythm: two large stories
  *                         side by side, then a 3-up grid of six, then the
  *                         rest as a hairline list with small covers.
@@ -69,6 +70,24 @@ export function PostGrid({ posts, headingAs = "h3", className }: { posts: BlogPo
       {posts.map((post) => (
         <li key={post.slug}>
           <PostCard post={post} headingAs={headingAs} className={PHONE_ROW} sizes={CARD_SIZES} />
+        </li>
+      ))}
+    </Rise>
+  );
+}
+
+/**
+ * One or two posts as hairline list rows (a category whose lead leaves only
+ * one or two: in the 3-up grid they left a row one or two thirds empty).
+ * Phones get the same compact row as every other list.
+ */
+export function PostRows({ posts, headingAs = "h3", className }: { posts: BlogPost[]; headingAs?: H; className?: string }) {
+  if (!posts.length) return null;
+  return (
+    <Rise as="ul" className={cn("border-t border-line max-sm:border-t-0", className)}>
+      {posts.map((post) => (
+        <li key={post.slug}>
+          <PostCard post={post} variant="row" headingAs={headingAs} className={ROW_COMPACT} />
         </li>
       ))}
     </Rise>

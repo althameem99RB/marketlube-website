@@ -50,9 +50,19 @@ const REST = "translate(0px, 0px)";
  */
 const ASK_LABEL = "Need videos, SEO, a website or a brand? Tell us.";
 
+/** The column's image sizes (server HTML and the pieces the runtime adds) */
+const COLUMN_SIZES = "(min-width: 1024px) 300px, (min-width: 640px) 31vw, 45vw";
+/**
+ * Pieces in the server HTML: a still column (no JS, reduced motion) shows about three, and the
+ * drift needs four. The rest ride to the runtime as slim data (cta-runtime appendMore), not as
+ * 11 more <img> with srcsets in every page's HTML and again in its RSC payload.
+ */
+const SERVER_PIECES = 5;
+
 export function CTABand({
   title = "Let's make it impossible to ignore.",
-  lead = "Tell us where you want to be in 12 months. We'll show you the plan, the numbers and the team within 48 hours.",
+  // the site's one reply promise (/contact's next steps): a reply within one working day, the written plan within 48 hours of the call
+  lead = "Tell us where you want to be in 12 months. A strategist replies within one working day, and after a short call the plan, the numbers and the team follow in writing within 48 hours.",
   eyebrow = "Start a project",
   hideClients,
 }: {
@@ -73,14 +83,16 @@ export function CTABand({
   // hidden clients leave the pool before ordering, so the column keeps its length
   const exclude = hiddenIds(hideClients);
   // decoration (the card's own copy is the content): no alt text, no links; the ratio sets each slide's height
-  const work = slides({ exclude }, { salt, head: 3, max: 16, perClient: 2 }).map((s) =>
-    toClient(s, { alt: false, href: false }),
-  ) as ColumnSlide[];
+  const pool = slides({ exclude }, { salt, head: 3, max: 16, perClient: 2 });
+  const work = pool.map((s) => toClient(s, { alt: false, href: false })) as ColumnSlide[];
+  // The site tile never shows a client the column opens on: both lead with the newest work, so a
+  // new website opened both tiles side by side (Furnixr twice on /industries). The card shows range.
+  const leading = clientIn(pool.slice(0, 4).flatMap((s) => (s.client ? [s.client] : [])));
   // max only truncates the ordered list, so asking for more and then trimming keeps the order
-  const phones = sites({ salt, max: 12 })
-    .filter((cap) => !hidden(cap.brand))
-    .slice(0, 6)
-    .map((cap) => siteProps(cap, "mobile"));
+  const allSites = sites({ salt, max: 12 }).filter((cap) => !hidden(cap.brand));
+  const fresh = allSites.filter((cap) => !leading(cap.brand));
+  const phones = (fresh.length ? fresh : allSites).slice(0, 6).map((cap) => siteProps(cap, "mobile"));
+  const more = work.slice(SERVER_PIECES).map(({ src, ratio, label, focus }) => ({ src, ratio, label, ...(focus ? { focus } : {}) }));
   const asks = ctaAsks(services);
   const hi = asks[0];
 
@@ -93,7 +105,7 @@ export function CTABand({
         data-gated=""
         className={cn(c.card, "grid overflow-hidden rounded-panel bg-[#f1ece2] text-[#0b0d12] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]")}
       >
-        <CtaIsland phones={phones} asks={asks} />
+        <CtaIsland phones={phones} asks={asks} more={more} sizes={COLUMN_SIZES} />
         {/* Copy */}
         <div className="flex flex-col px-6 pb-8 pt-9 sm:px-10 sm:pb-10 sm:pt-12 lg:px-14 lg:pb-12 lg:pt-16 xl:px-16">
           <p className={`${c.in} flex items-center gap-2.5 text-[0.8125rem] font-medium text-[#0b0d12]/65`} style={i(0)}>
@@ -147,8 +159,8 @@ export function CTABand({
         >
           <div className="relative aspect-square overflow-hidden rounded-media sm:aspect-[3/4] lg:row-span-2 lg:aspect-auto">
             <DriftColumn
-              items={work}
-              sizes="(min-width: 1024px) 300px, (min-width: 640px) 31vw, 45vw"
+              items={work.slice(0, SERVER_PIECES)}
+              sizes={COLUMN_SIZES}
               gap={8}
               radius={8}
               tileBg="#e4ddd0"

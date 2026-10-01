@@ -21,6 +21,12 @@
  * screen, the Pause); a tiny island (RelayIsland) loads the movers only
  * when the section is about a screen away, so the page's first load
  * carries none of their code. The Pause shows only where something moves.
+ *
+ * The gallery is rendered once (perf P4: a hidden second copy sent every
+ * cell's first frame twice in the markup and twice in the flight data).
+ * From lg it sits in the sticky column; below lg the column and its sticky
+ * wrapper turn into `contents` and the section grid orders the pieces:
+ * title, the list, then the pictures (same spacing as before, the grid gap).
  */
 import type { Service, ServiceSlug } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
@@ -48,77 +54,78 @@ function galleryFeed(service: Service): GalleryFeed | null {
   const pic = (x: (typeof list)[number]) => toClient(x, { href: false, ratio: false });
   const kind = service.slug === "web-development" ? "website" : service.slug === "ecommerce-development" ? "store" : null;
   const caps = kind ? sites({ kind, salt: `included:${service.slug}`, max: 6 }).map((c) => siteProps(c, "desktop")) : [];
+  // nothing suits the cells (all portrait reels, say): the curated gallery shows with its own captions,
+  // never under "Our work for …, newest first"
+  if (!a.length && !b.length && !c.length && !caps.length) return null;
   return { cells: [a.map(pic), b.map(pic), c.map(pic)], sites: caps.length ? caps : undefined };
 }
 
-const BIG = "(min-width: 1360px) 520px, (min-width: 1024px) 38vw, 100vw";
-const SMALL = "(min-width: 1360px) 255px, (min-width: 1024px) 19vw, 50vw";
-const STRIP_BIG = "(min-width: 640px) 100vw, 32vw";
-const STRIP_SMALL = "(min-width: 640px) 50vw, 32vw";
+// one set of sizes per cell for every width: the sticky column (lg up), two across (sm to lg), the strip of three (phones)
+const BIG = "(min-width: 1360px) 520px, (min-width: 1024px) 38vw, (min-width: 640px) 100vw, 32vw";
+const SMALL = "(min-width: 1360px) 255px, (min-width: 1024px) 19vw, (min-width: 640px) 50vw, 32vw";
+/** the living site shows from lg only */
+const BIG_LG = "(min-width: 1360px) 520px, 38vw";
 
 /**
- * One big picture over two small ones. `strip`: below sm the three sit in
- * one row of equal tiles (captions from sm up), the copy under the list.
+ * One big picture over two small ones; below sm the three sit in one row
+ * of equal tiles (captions from sm up). Web and e-commerce: the big cell
+ * shows the living sites from lg and its relay cell (or curated picture)
+ * below; the hidden one loads nothing (lazy images, the movers run only
+ * in view).
  */
 function Gallery({
   look,
   feed,
   service,
   className,
-  strip = false,
 }: {
   look: Look;
   feed: GalleryFeed | null;
   service: Service;
   className?: string;
-  strip?: boolean;
 }) {
   const [big, ...small] = look.gallery;
   const cell = (i: number, sizes: string) => {
     const list = feed?.cells[i] ?? [];
     return list.length ? <RelayFrame i={i} slides={list} sizes={sizes} direction="left" /> : null;
   };
-  const living = !strip && feed?.sites?.length ? feed.sites : null;
-  // a Pause only where something moves (a cell with two or more pieces, or a living site)
-  const moves = Boolean(living) || (feed?.cells.some((c, i) => c.length > 1 && !(living && i === 0)) ?? false);
+  const living = feed?.sites?.length ? feed.sites : null;
+  const first = cell(0, BIG) ?? <PicFill pic={big} look={look} sizes={BIG} />;
+  // a Pause only where something moves (a cell with two or more pieces, or a living site from lg)
+  const cellsMove = feed?.cells.some((c) => c.length > 1) ?? false;
   const name = inSentence(service.name);
   return (
-    <div className={cn("grid-cols-2 gap-x-3 gap-y-5", strip && "max-sm:grid-cols-3 max-sm:gap-x-2", className)}>
-      <div className={cn("col-span-2", strip && "max-sm:col-span-1")}>
-        <div
-          className={cn(
-            "relative aspect-[16/10] overflow-hidden rounded-[10px] bg-surface-1",
-            strip && "max-sm:aspect-[5/6] max-sm:rounded-[8px]",
-          )}
-        >
+    <div className={cn("grid-cols-2 gap-x-3 gap-y-5 max-sm:grid-cols-3 max-sm:gap-x-2", className)}>
+      <div className="col-span-2 max-sm:col-span-1">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-surface-1 max-sm:aspect-[5/6] max-sm:rounded-[8px]">
           {living ? (
-            <SiteTile i={0} sites={living} sizes={BIG} />
+            <>
+              <div className="hidden lg:contents">
+                <SiteTile i={0} sites={living} sizes={BIG_LG} />
+              </div>
+              <div className="contents lg:hidden">{first}</div>
+            </>
           ) : (
-            (cell(0, strip ? STRIP_BIG : BIG) ?? <PicFill pic={big} look={look} sizes={strip ? STRIP_BIG : BIG} />)
+            first
           )}
         </div>
-        {!feed?.cells[0].length && !living && <Caption pic={big} className={cn("mt-2.5", strip && "max-sm:hidden")} />}
+        {!feed?.cells[0].length && <Caption pic={big} className={cn("mt-2.5 max-sm:hidden", living && "lg:hidden")} />}
       </div>
       {small.map((pic, i) => {
-        const moving = cell(i + 1, strip ? STRIP_SMALL : SMALL);
+        const moving = cell(i + 1, SMALL);
         return (
           <div key={i} className="min-w-0">
-            <div
-              className={cn(
-                "relative aspect-[4/3] overflow-hidden rounded-[10px] bg-surface-1",
-                strip && "max-sm:aspect-[5/6] max-sm:rounded-[8px]",
-              )}
-            >
-              {moving ?? <PicFill pic={pic} look={look} sizes={strip ? STRIP_SMALL : SMALL} />}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-surface-1 max-sm:aspect-[5/6] max-sm:rounded-[8px]">
+              {moving ?? <PicFill pic={pic} look={look} sizes={SMALL} />}
             </div>
-            {!moving && <Caption pic={pic} className={cn("mt-2.5", strip && "max-sm:hidden")} />}
+            {!moving && <Caption pic={pic} className="mt-2.5 max-sm:hidden" />}
           </div>
         );
       })}
       {feed && (
-        <div className={cn("col-span-2 -mt-2 flex min-h-5 items-center justify-between gap-4", strip && "max-sm:col-span-3")}>
+        <div className="col-span-2 -mt-2 flex min-h-5 items-center justify-between gap-4 max-sm:col-span-3">
           <p className="text-[0.8125rem] leading-snug text-fg-3">Our work for {name}, newest first</p>
-          {moves && <StaticControl label={`the work for ${name}`} />}
+          {(living || cellsMove) && <StaticControl label={`the work for ${name}`} from={cellsMove ? undefined : "lg"} />}
         </div>
       )}
     </div>
@@ -134,19 +141,21 @@ export function Included({ service, look }: { service: Service; look: Look }) {
     <section aria-labelledby="included-title" className="container-x section-y" data-motion-group="">
       {feed && <RelayIsland cells={feed.cells} sites={feed.sites ? [feed.sites] : undefined} />}
         <div className="grid gap-8 md:gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="min-w-0 lg:col-span-5">
-            <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
-              <h2 id="included-title" className="text-display-l text-fg">
-                What&rsquo;s included
-              </h2>
-              <p className="mt-4 max-w-[40ch] text-lead text-fg-2">
-                {numberWord(items.length)} parts, scoped to what you need and quoted before anything starts.
-              </p>
-              <Gallery look={look} feed={feed} service={service} className="mt-10 hidden lg:grid" />
+          <div className="min-w-0 max-lg:contents lg:col-span-5">
+            <div className="max-lg:contents lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+              <div className="min-w-0 max-lg:order-1">
+                <h2 id="included-title" className="text-display-l text-fg">
+                  What&rsquo;s included
+                </h2>
+                <p className="mt-4 max-w-[40ch] text-lead text-fg-2">
+                  {numberWord(items.length)} parts, scoped to what you need and quoted before anything starts.
+                </p>
+              </div>
+              <Gallery look={look} feed={feed} service={service} className="grid min-w-0 max-lg:order-3 lg:mt-10" />
             </div>
           </div>
 
-          <div className="min-w-0 lg:col-span-7">
+          <div className="min-w-0 max-lg:order-2 lg:col-span-7">
             <Reveal as="ul" stagger={0.06} className="border-b border-line">
               {items.map((d) => (
                 <li key={d.title} className="border-t border-line">
@@ -164,7 +173,6 @@ export function Included({ service, look }: { service: Service; look: Look }) {
                 </li>
               ))}
             </Reveal>
-            <Gallery look={look} feed={feed} service={service} strip className="mt-8 grid md:mt-10 lg:hidden" />
           </div>
         </div>
     </section>

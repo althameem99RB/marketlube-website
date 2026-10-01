@@ -126,14 +126,16 @@ export default function ContactPage() {
 
           {/* Direct lines: pills on phones, hairline rows from md */}
           <div className="hero-fade min-w-0" style={delay("0.36s")} data-track-location="contact-hero">
-            <ul aria-label="Rather talk?" className="grid grid-cols-[1.3fr_1fr_1fr] gap-2 md:hidden">
+            {/* under 360 px (Slide Over, 320 px phones) the pills tighten (13 px label, 6 px gaps) so
+                "WhatsApp" and its icon fit the 109 px pill with room to spare */}
+            <ul aria-label="Rather talk?" className="grid grid-cols-[1.3fr_1fr_1fr] gap-2 max-[359px]:gap-1.5 md:hidden">
               {LINES.map((l) => (
                 <li key={l.label} className="min-w-0">
                   <a
                     href={l.href}
                     aria-label={l.aria}
                     {...(l.newTab ? newTabProps : {})}
-                    className="flex h-11 items-center justify-center gap-2 rounded-pill border border-white/28 px-2 text-[0.9375rem] font-medium text-fg transition-[background-color,scale] duration-hover ease-hover hover:bg-white/6 focus-visible:rounded-pill! active:scale-[0.97] active:bg-white/6"
+                    className="flex h-11 items-center justify-center gap-2 rounded-pill border border-white/28 px-2 text-[0.9375rem] font-medium text-fg transition-[background-color,scale] duration-hover ease-hover hover:bg-white/6 focus-visible:rounded-pill! active:scale-[0.97] active:bg-white/6 max-[359px]:gap-1.5 max-[359px]:px-1 max-[359px]:text-[0.8125rem]"
                   >
                     <span
                       aria-hidden

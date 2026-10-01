@@ -11,7 +11,7 @@
  * touch (see showcase.module.css). Server component; <Reveal> is the only
  * client piece.
  */
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";

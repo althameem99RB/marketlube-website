@@ -73,7 +73,7 @@ A useful planning heuristic: **once an account is past testing, media should be 
 | Hybrid | A base fee plus a percentage above an agreed spend | Check where the threshold sits and who decides to cross it |
 | Pay per lead | You pay for each lead delivered | Lead quality, and whether the ads run in the agency's accounts so you own nothing afterwards |
 
-Marketlube charges a flat retainer tiered to scope, not a percentage of spend, so there is no incentive to inflate your budget. Whatever model you choose, **ad spend should be billed to you directly** and the ad accounts, pixels and pages should sit in your own business portfolio.
+Marketlube charges a flat monthly retainer based on scope, never a percentage of spend, so there is no incentive to inflate your budget. Whatever model you choose, **ad spend should be billed to you directly** and the ad accounts, pixels and pages should sit in your own business portfolio.
 
 ## What does each service cost on its own?
 

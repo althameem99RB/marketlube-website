@@ -23,8 +23,11 @@ type WallProjectSlug =
   | "proteinuts-ecommerce"
   | "moto-craze-brand-identity"
   | "moto-craze-website"
-  | "evergreen-brand-print"
+  | "evergreen-video-ads-print"
+  | "evergreen-social"
   | "skymark-education-website"
+  | "skymark-reels"
+  | "tailor-on-wheels-social"
   | "hiline-website"
   | "accounts-crm-dashboard";
 
@@ -123,8 +126,10 @@ const PNUT_PACK = work("proteinuts-packaging");
 const PNUT_SHOP = work("proteinuts-ecommerce");
 const MOTO = work("moto-craze-brand-identity");
 const MOTO_WEB = work("moto-craze-website");
-const EVERGREEN = work("evergreen-brand-print");
+const EVERGREEN = work("evergreen-video-ads-print");
+const EVERGREEN_SOCIAL = work("evergreen-social");
 const SKYMARK = work("skymark-education-website");
+const SKYMARK_REELS = work("skymark-reels");
 const HILINE = work("hiline-website");
 const ACCOUNTS = work("accounts-crm-dashboard");
 // Bosq's chair films live on its case study (the portfolio entry has no /work page)
@@ -148,7 +153,7 @@ export const wallRows: WallTileData[][] = [
     shot("hilineMobile", 0.8, HILINE, "Hiline", "Website", 0.55),
     word("design", 1.6, C.white, C.ink, svc("branding"), "Design", "Brand & graphic design"),
     shot("motoIdCards", 1, MOTO, "Moto Craze", "Staff ID system", 0.6),
-    shot("reelSkymarkAustria", 0.6, SKYMARK, "Skymark", "Reels", 0.55),
+    shot("reelSkymarkAustria", 0.6, SKYMARK_REELS, "Skymark", "Reels", 0.55),
     word("seo", 1.4, C.cyan, C.navy, svc("seo"), "SEO", "Search engine optimisation"),
     shot("evergreenStationery", 1, EVERGREEN, "Evergreen", "Stationery", 0.64),
     shot("proteinLogo", 0.9, PNUT_PACK, "Proteinuts", "Brand identity", 0.64),
@@ -188,7 +193,7 @@ export const wallRows: WallTileData[][] = [
   ],
   // 5
   [
-    shot("socialTailor", 1, svc("social-media-marketing"), "Tailor on Wheels", "Social campaign", 0.66),
+    shot("socialTailor", 1, work("tailor-on-wheels-social"), "Tailor on Wheels", "Social campaign", 0.66),
     word("growth", 1.7, C.blue, C.lime, svc("performance-marketing"), "Growth", "Growth marketing"),
     shot("hilineLaptop", 1, HILINE, "Hiline", "Website", 0.55),
     shot("reelFestival", 1.6, svc("video-production"), "Festival film", "Video production", 0.55),
@@ -202,7 +207,7 @@ export const wallRows: WallTileData[][] = [
     shot("motoHoodies", 1, MOTO, "Moto Craze", "Merchandise", 0.55),
     shot("proteinTablet", 1, PNUT_SHOP, "Proteinuts", "E-commerce", 0.64),
     word("reels", 1.6, C.ink, C.tangerine, svc("social-media-marketing"), "Reels", "Short-form video"),
-    shot("evergreenFeed", 1, EVERGREEN, "Evergreen", "Social campaign", 0.6),
+    shot("evergreenFeed", 1, EVERGREEN_SOCIAL, "Evergreen", "Social campaign", 0.6),
     shot("proteinBillboard", 1, PNUT_PACK, "Proteinuts", "Outdoor", 0.6),
     word("ui/ux", 1.6, C.white, C.electric, svc("ui-ux-design"), "UI/UX", "UI/UX design"),
     shot("teaScooter", 1.3, TEA, "Tea Today", "Brand rollout", 0.62),

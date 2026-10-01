@@ -1,0 +1,289 @@
+{
+ "url": "https://www.marketlube.in/",
+ "tool": "Lighthouse 13.5.0 (node CLI, headless Chrome), local run on the office Mac under load; mobile = default simulated throttling (Moto G Power, slow 4G), desktop = --preset=desktop",
+ "capturedIST": "2026-09-30 21:33-21:35",
+ "runs": [
+  {
+   "run": "m1",
+   "formFactor": "mobile",
+   "fetchTimeUTC": "2026-09-30T16:02:56.438Z",
+   "performance": 54,
+   "accessibility": 87,
+   "bestPractices": 100,
+   "seo": 83,
+   "fcpMs": 2217,
+   "lcpMs": 2674,
+   "tbtMs": 5694,
+   "cls": 0,
+   "speedIndexMs": 18628,
+   "totalBytes": 50285626,
+   "requests": 97,
+   "resourceSummary": {
+    "total": {
+     "requests": 88,
+     "bytes": 50285626
+    },
+    "image": {
+     "requests": 76,
+     "bytes": 47920464
+    },
+    "other": {
+     "requests": 3,
+     "bytes": 1464833
+    },
+    "script": {
+     "requests": 3,
+     "bytes": 745805
+    },
+    "font": {
+     "requests": 3,
+     "bytes": 145619
+    },
+    "stylesheet": {
+     "requests": 2,
+     "bytes": 7708
+    },
+    "document": {
+     "requests": 1,
+     "bytes": 1197
+    },
+    "media": {
+     "requests": 0,
+     "bytes": 0
+    },
+    "third-party": {
+     "requests": 73,
+     "bytes": 49267102
+    }
+   }
+  },
+  {
+   "run": "m2",
+   "formFactor": "mobile",
+   "fetchTimeUTC": "2026-09-30T16:03:43.216Z",
+   "performance": 61,
+   "accessibility": 87,
+   "bestPractices": 100,
+   "seo": 83,
+   "fcpMs": 2648,
+   "lcpMs": 3395,
+   "tbtMs": 735,
+   "cls": 0,
+   "speedIndexMs": 10698,
+   "totalBytes": 50286618,
+   "requests": 97,
+   "resourceSummary": {
+    "total": {
+     "requests": 88,
+     "bytes": 50286618
+    },
+    "image": {
+     "requests": 76,
+     "bytes": 47920513
+    },
+    "other": {
+     "requests": 3,
+     "bytes": 1465782
+    },
+    "script": {
+     "requests": 3,
+     "bytes": 745806
+    },
+    "font": {
+     "requests": 3,
+     "bytes": 145612
+    },
+    "stylesheet": {
+     "requests": 2,
+     "bytes": 7707
+    },
+    "document": {
+     "requests": 1,
+     "bytes": 1198
+    },
+    "media": {
+     "requests": 0,
+     "bytes": 0
+    },
+    "third-party": {
+     "requests": 73,
+     "bytes": 49268095
+    }
+   }
+  },
+  {
+   "run": "m3",
+   "formFactor": "mobile",
+   "fetchTimeUTC": "2026-09-30T16:04:15.085Z",
+   "performance": 63,
+   "accessibility": 87,
+   "bestPractices": 100,
+   "seo": 83,
+   "fcpMs": 2722,
+   "lcpMs": 3653,
+   "tbtMs": 497,
+   "cls": 0,
+   "speedIndexMs": 13627,
+   "totalBytes": 50286604,
+   "requests": 97,
+   "resourceSummary": {
+    "total": {
+     "requests": 88,
+     "bytes": 50286604
+    },
+    "image": {
+     "requests": 76,
+     "bytes": 47920768
+    },
+    "other": {
+     "requests": 3,
+     "bytes": 1465532
+    },
+    "script": {
+     "requests": 3,
+     "bytes": 745783
+    },
+    "font": {
+     "requests": 3,
+     "bytes": 145618
+    },
+    "stylesheet": {
+     "requests": 2,
+     "bytes": 7708
+    },
+    "document": {
+     "requests": 1,
+     "bytes": 1195
+    },
+    "media": {
+     "requests": 0,
+     "bytes": 0
+    },
+    "third-party": {
+     "requests": 73,
+     "bytes": 49268087
+    }
+   }
+  },
+  {
+   "run": "d1",
+   "formFactor": "desktop",
+   "fetchTimeUTC": "2026-09-30T16:04:42.675Z",
+   "performance": 83,
+   "accessibility": 82,
+   "bestPractices": 100,
+   "seo": 83,
+   "fcpMs": 612,
+   "lcpMs": 668,
+   "tbtMs": 212,
+   "cls": 0,
+   "speedIndexMs": 6690,
+   "totalBytes": 50239109,
+   "requests": 96,
+   "resourceSummary": {
+    "total": {
+     "requests": 87,
+     "bytes": 50239109
+    },
+    "image": {
+     "requests": 76,
+     "bytes": 47920586
+    },
+    "other": {
+     "requests": 3,
+     "bytes": 1466931
+    },
+    "script": {
+     "requests": 3,
+     "bytes": 745787
+    },
+    "font": {
+     "requests": 2,
+     "bytes": 96901
+    },
+    "stylesheet": {
+     "requests": 2,
+     "bytes": 7708
+    },
+    "document": {
+     "requests": 1,
+     "bytes": 1196
+    },
+    "media": {
+     "requests": 0,
+     "bytes": 0
+    },
+    "third-party": {
+     "requests": 73,
+     "bytes": 49269324
+    }
+   }
+  },
+  {
+   "run": "d2",
+   "formFactor": "desktop",
+   "fetchTimeUTC": "2026-09-30T16:05:15.800Z",
+   "performance": 89,
+   "accessibility": 82,
+   "bestPractices": 100,
+   "seo": 83,
+   "fcpMs": 705,
+   "lcpMs": 807,
+   "tbtMs": 72,
+   "cls": 0,
+   "speedIndexMs": 5565,
+   "totalBytes": 50228834,
+   "requests": 96,
+   "resourceSummary": {
+    "total": {
+     "requests": 87,
+     "bytes": 50228834
+    },
+    "image": {
+     "requests": 76,
+     "bytes": 47910656
+    },
+    "other": {
+     "requests": 3,
+     "bytes": 1466557
+    },
+    "script": {
+     "requests": 3,
+     "bytes": 745781
+    },
+    "font": {
+     "requests": 2,
+     "bytes": 96908
+    },
+    "stylesheet": {
+     "requests": 2,
+     "bytes": 7735
+    },
+    "document": {
+     "requests": 1,
+     "bytes": 1197
+    },
+    "media": {
+     "requests": 0,
+     "bytes": 0
+    },
+    "third-party": {
+     "requests": 73,
+     "bytes": 49259014
+    }
+   }
+  }
+ ],
+ "failingAuditsMobile": {
+  "seo": [
+   "meta-description",
+   "robots-txt"
+  ],
+  "accessibility": [
+   "color-contrast",
+   "heading-order",
+   "link-name"
+  ],
+  "best-practices": []
+ }
+}

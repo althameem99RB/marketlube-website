@@ -48,10 +48,12 @@ export function DeepDives({ headingAs: Heading = "h3" }: { headingAs?: "h2" | "h
           <Link
             key={c.slug}
             href={caseStudyPath(c.slug)}
-            className="group/dd relative flex aspect-[3/2] flex-col justify-between overflow-hidden rounded-[4px] p-4 md:aspect-[5/6] md:p-6"
+            className="group/dd @container relative flex aspect-[3/2] flex-col justify-between overflow-clip rounded-[4px] p-4 md:aspect-[5/6] md:p-6"
             style={{ background: c.color, color: c.ink }}
           >
-            {/* 150 ms lift: a white veil, no filters */}
+            {/* 150 ms lift: a white veil, no filters. The big word is sized to the tile too (cqi), so a
+                two-word one ("On site") stays on one line in the narrow 4-up tiles at 1024-1150 px;
+                overflow-clip (not hidden) lets a tile grow to fit its text rather than cut its footer */}
             <span
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-hover ease-hover group-hover/dd:opacity-[0.14]"
@@ -60,7 +62,7 @@ export function DeepDives({ headingAs: Heading = "h3" }: { headingAs?: "h2" | "h
               {c.kind === "Product" ? "In-house" : "Client"} · {c.industry.label}
             </span>
             <span className="relative">
-              <span className="block text-[clamp(2.25rem,1.4rem+3.6vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+              <span className="block text-[clamp(2.25rem,min(1.4rem+3.6vw,28cqi),4.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
                 {c.word.big}
               </span>
               <span className="mt-2 block max-w-[18ch] text-[0.875rem] leading-snug md:text-[0.9375rem]">

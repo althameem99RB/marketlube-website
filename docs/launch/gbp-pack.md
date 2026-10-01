@@ -126,6 +126,12 @@ For Hiline Developers, a Calicut builder, we built its first website, then ran i
 ```
 Link: `https://marketlube.in/case-studies/hiline-developers?utm_source=google&utm_medium=organic&utm_campaign=gbp-post&utm_content=hiline` · Image: `public/case-studies/hiline/hiline-first-site-laptop.webp` (the first site, ours). Never Hiline's current website, and no reel still (none is confirmed as ours).
 
+### Post 7 (spare): ZAJEL, Dubai
+```
+For ZAJEL, a Dubai courier since 2008, we designed the portal its clients use for customs documents with Dubai Customs and supported its development, designed the ZAJEL app and supported its build, and designed and built a new website that launches soon. Around them run an AI brand film, creatives, SEO, branding and IT support.
+```
+Link: `https://marketlube.in/case-studies/zajel?utm_source=google&utm_medium=organic&utm_campaign=gbp-post&utm_content=zajel` · Image: `public/case-studies/zajel/zajel-customs-portal-login.webp` (the portal sign-in screen, as shown on the page) or `zajel-app-home.webp`, exported to JPG. Published on the founder's approval (30 Sep 2026, FOUNDER-CHECKLIST H9). Never the new website's preview address, and no unblurred portal data.
+
 **After these:** one post for each new case study, product update (Xale) or real event. Never a post without something real behind it.
 
 ## 7. Photo shot list (24; real photos only)

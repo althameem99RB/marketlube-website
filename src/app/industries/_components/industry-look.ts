@@ -48,6 +48,16 @@ const real = (key: MediaKey, from: string, focus?: string): IndustryPicture => (
   focus,
 });
 
+/** A real screenshot in /public (sharper than the 660 px portfolio exports in a 5-column tile or the hero) */
+const shot = (src: string, alt: string, from: string, focus?: string, light = false): IndustryPicture => ({
+  src,
+  alt,
+  stock: false,
+  from,
+  focus,
+  light,
+});
+
 const stock = (id: string, alt: string, focus?: string): IndustryPicture => ({
   src: `https://images.unsplash.com/photo-${id}`,
   alt,
@@ -106,15 +116,23 @@ const LOOKS: Record<IndustrySlug, IndustryLook> = {
     bg: "#f1ece2",
     fg: INK,
     tile: "picture",
-    // the brochure spreads fill the frame edge to edge, so even the small home tile
-    // shows interiors above its caption; white pages → flagged light for the scrim
-    picture: { ...real("evergreenSpreads", "Evergreen", "50% 50%"), light: true },
+    // Luxart's website (the case study that proves this industry): a project page's bedroom, 1440 px,
+    // where Evergreen's brochure spreads (660 px) went soft in the 5-column tile and the hero.
+    // Pale walls and bedding → flagged light for the scrim
+    picture: shot(
+      "/case-studies/luxart/luxart-site-project-1440.webp",
+      "A bedroom with a timber-beamed ceiling and wooden doors on a project page of the Luxart Builders website",
+      "Luxart Builders",
+      "50% 78%",
+      true,
+    ),
   },
   automotive: {
     bg: "#ffd23f",
     fg: INK,
     tile: "picture",
-    picture: real("motoHoodies", "Moto Craze", "50% 35%"),
+    // the website we built (1280 px) rather than the 660 px merch shot, which went soft at 5 columns
+    picture: real("motoWeb", "Moto Craze", "50% 50%"),
   },
   "fashion-textiles": {
     bg: "#ff5b4a",

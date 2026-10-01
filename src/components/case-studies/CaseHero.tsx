@@ -9,7 +9,8 @@
  * capture → the links → the intro's first sentence, a long rest folded
  * behind "Read more" (LedeFold: native <details>, still in the HTML) →
  * facts (two to a row) → the word tile + side view. md up: the layout
- * below, unchanged — the fold is open and inline, one paragraph.
+ * below, unchanged; tablets keep the intro's fold, and from lg up it is
+ * open and inline, one paragraph.
  *
  * A still of a website we built (`live`, H19) comes alive: the site's own
  * page scrolls over it (LiveLayer) once the page has loaded, the desktop
@@ -25,6 +26,7 @@ import { MotionGroup } from "@/components/work-slider/MotionGroup";
 import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
 import type { CaseImage, CaseStudy } from "@/content/case-studies";
 import type { ServiceSlug } from "@/content/types";
+import { cn } from "@/lib/cn";
 import { captureFor, siteProps } from "@/lib/work-slides";
 import { Frame } from "./Frame";
 import { LedeFold } from "./LedeFold";
@@ -54,6 +56,11 @@ function factValue(value: string, links?: [string, ServiceSlug][]): ReactNode {
     .map(([text, slug]) => ({ text, slug, at: value.indexOf(text) }))
     .filter((h) => h.at >= 0)
     .sort((a, b) => a.at - b.at);
+  // A value that ends in its one link ("Three 3D product films") is the link, near enough: on touch
+  // screens it gets a 44 px box, pulled in by negative margins so no line moves. Links inside a list
+  // ("Meta ads, video creatives, GCC offer") stay inline text (WCAG 2.5.8's inline exception): a
+  // taller box there would reach over the links on the next line.
+  const lone = hits.length === 1 && hits[0].at + hits[0].text.length === value.length;
   const out: ReactNode[] = [];
   let i = 0;
   for (const h of hits) {
@@ -63,7 +70,10 @@ function factValue(value: string, links?: [string, ServiceSlug][]): ReactNode {
       <Link
         key={`${h.slug}:${h.at}`}
         href={`/services/${h.slug}`}
-        className="underline decoration-white/25 underline-offset-[0.25em] transition-colors duration-150 hover:decoration-white"
+        className={cn(
+          "underline decoration-white/25 underline-offset-[0.25em] transition-colors duration-150 hover:decoration-white",
+          lone && "pointer-coarse:-my-3 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center",
+        )}
       >
         {h.text}
       </Link>,
@@ -72,6 +82,22 @@ function factValue(value: string, links?: [string, ServiceSlug][]): ReactNode {
   }
   if (i < value.length) out.push(value.slice(i));
   return out;
+}
+
+/**
+ * A kicker item with its separator dot. The row's 24 px gap less this
+ * item's -14 px margin leaves 10 px before the dot and 10 px after it; at
+ * the start of a wrapped line the dot lands left of the row and is clipped.
+ */
+function KickerItem({ children }: { children: ReactNode }) {
+  return (
+    <span className="-ml-3.5 flex items-center gap-x-2.5">
+      <span aria-hidden className="w-1 shrink-0 text-center">
+        ·
+      </span>
+      <span>{children}</span>
+    </span>
+  );
 }
 
 /** A desktop and a phone frame of the same page scroll in step, under one Pause */
@@ -104,13 +130,15 @@ export function CaseHero({ cs, hasProof }: { cs: CaseStudy; hasProof: boolean })
 
         <div className="mt-8 grid gap-10 max-md:contents lg:mt-10 lg:grid-cols-12 lg:gap-8">
           <div className="max-md:contents lg:col-span-8">
-            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.875rem] font-medium text-fg-3 max-md:order-1 max-md:mt-8">
-              <span aria-hidden className="size-2.5 shrink-0" style={{ background: cs.color }} />
-              <span className="text-fg-2">{cs.kind === "Product" ? "From the house of Marketlube" : "Client work"}</span>
-              <span aria-hidden>·</span>
-              <span>{cs.status}</span>
-              <span aria-hidden>·</span>
-              <span>{cs.industry.label}</span>
+            {/* a wrapped kicker never ends or starts a line on a dot: each dot rides with the item
+                after it, and a line-start dot sits in that item's negative margin, clipped */}
+            <p className="flex flex-wrap items-center gap-x-6 gap-y-1 overflow-x-clip text-[0.875rem] font-medium text-fg-3 max-md:order-1 max-md:mt-8">
+              <span className="flex items-center gap-x-2.5">
+                <span aria-hidden className="size-2.5 shrink-0" style={{ background: cs.color }} />
+                <span className="text-fg-2">{cs.kind === "Product" ? "From the house of Marketlube" : "Client work"}</span>
+              </span>
+              <KickerItem>{cs.status}</KickerItem>
+              <KickerItem>{cs.industry.label}</KickerItem>
             </p>
             <h1 className="mt-5 max-md:order-2">
               <span className="block text-display-xl text-fg">{cs.name}</span>
@@ -154,7 +182,7 @@ export function CaseHero({ cs, hasProof }: { cs: CaseStudy; hasProof: boolean })
             </div>
           </div>
 
-          <dl className="self-end border-t border-line max-md:order-6 max-md:mt-7 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 lg:col-span-4">
+          <dl className="border-t border-line max-md:order-6 max-md:self-stretch md:self-end max-md:mt-7 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 lg:col-span-4">
             {cs.facts.map((f) => (
               <div
                 key={f.label}

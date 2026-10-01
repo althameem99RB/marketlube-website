@@ -12,6 +12,9 @@
  * software and SEO (which get Calicut pages) stay Kerala-only. Only the
  * kicker's words changed: the poster word (`tagline`) and the capsule are
  * as before, so the hero design is unchanged.
+ * `relatedIndustries` = industries where we have real proof for the service
+ * (projects, case and brand studies, credited AI films; rechecked 1 Oct 2026);
+ * a gated (noindex) industry stays in the data but isn't linked (ServiceWork).
  * FAQ `informational: true` = FAQPage markup (ranges, timelines,
  * regulations, neutral comparisons only; never a pitch).
  * Price ranges in FAQs are planning ranges — confirm before launch.
@@ -60,13 +63,13 @@ export const services: Service[] = [
     tools: ["Meta Ads", "Google Ads", "YouTube Ads", "GA4", "Google Tag Manager", "Conversions API", "Looker Studio", "WhatsApp Business API"],
     faqs: [
       { question: "How much should I spend on ads?", answer: "In India, plan at least ₹50,000 a month in media so the algorithm has enough data to optimise; in the UAE and wider GCC, AED 5,000+. Below that, campaigns rarely leave the learning phase and every result is noise.", informational: true },
-      { question: "How do you charge?", answer: "A flat monthly retainer tiered to spend and scope. It's never a percentage of spend, so we have no incentive to inflate your budget. Ad spend is billed to you directly, and the ad accounts, pixels and data stay in your own business manager." },
+      { question: "How do you charge?", answer: "A flat monthly retainer based on scope. It's never a percentage of spend, so we have no incentive to inflate your budget. Ad spend is billed to you directly, and the ad accounts, pixels and data stay in your own business manager." },
       { question: "How fast will I see results?", answer: "Tracking and first tests go live in week one or two. Expect a clear read on cost per lead within 30 days and stable, scalable numbers by day 60–90.", informational: true },
       { question: "Are you a Google Ads agency or a Meta ads agency?", answer: "Both, and we don't pick the channel first. Google Ads captures people already searching; Meta creates demand among people who aren't yet. Most Kerala businesses need both, weighted by what the first 30 days of data say." },
-      { question: "Do you run performance marketing in Dubai and Saudi Arabia?", answer: "Yes. We run Gulf campaigns in English and Arabic from Calicut, with market-specific creative, AED and SAR budgets, and seasonal plans around Ramadan, Eid and the Dubai Shopping Festival." },
+      { question: "Do you run performance marketing in Dubai and Saudi Arabia?", answer: "Yes. We run Gulf campaigns from Calicut, with market-specific creative, AED and SAR budgets, and seasonal plans around Ramadan, Eid and the Dubai Shopping Festival." },
       { question: "What are click-to-WhatsApp ads?", answer: "Facebook and Instagram ads whose button opens a WhatsApp chat with your business instead of a form. They suit considered purchases such as property, education, clinics and cars, where buyers want to ask before they commit. We pair them with a CRM so no chat goes unanswered or untracked.", informational: true },
     ],
-    relatedIndustries: ["real-estate", "retail-ecommerce", "education", "automotive"],
+    relatedIndustries: ["education", "real-estate", "construction-interiors"],
     art: { type: "media", key: "performanceDash" },
   },
   {
@@ -84,12 +87,12 @@ export const services: Service[] = [
     summary:
       "Marketlube is a social media marketing agency in Calicut, Kerala, planning, producing and managing Instagram, Facebook, LinkedIn and YouTube content for brands across India and the Gulf. Strategy, reels, design, captions and community management come from one team, measured by saves, shares and enquiries rather than likes.",
     intro:
-      "Posting every day and still hearing nothing back? Most brand feeds fail the same way: content made to fill a calendar, not to make anyone stop, save or send a message. Followers creep up; enquiries don't.\n\nWe start with what your buyers actually search, save and share, then build a monthly calendar around a few repeatable formats: reels first, carousels for depth, stories for conversion. Every post is designed, written and edited in Calicut, captioned in English, Malayalam or Arabic as the audience needs, and published on a rhythm the algorithm rewards.\n\nSocial is where Kerala shops, Dubai restaurants and GCC service brands get judged before anyone calls. We run the community side too, from comments and DMs to creator and influencer collaborations. And we report on what moved enquiries, so the feed earns its budget.",
+      "Posting every day and still hearing nothing back? Most brand feeds fail the same way: content made to fill a calendar, not to make anyone stop, save or send a message. Followers creep up; enquiries don't.\n\nWe start with what your buyers actually search, save and share, then build a monthly calendar around a few repeatable formats: reels first, carousels for depth, stories for conversion. Every post is designed, written and edited in Calicut, captioned in English or Malayalam as the audience needs, and published on a rhythm the algorithm rewards.\n\nSocial is where Kerala shops, Dubai restaurants and GCC service brands get judged before anyone calls. We run the community side too, from comments and DMs to creator and influencer collaborations. And we report on what moved enquiries, so the feed earns its budget.",
     deliverables: [
       { title: "Social strategy", body: "Audience, content pillars, formats and tone of voice written down, so every post has a job before it's made." },
       { title: "Monthly content calendar", body: "Posts, reels and stories planned 30 days ahead and approved by you in one sitting." },
       { title: "Reels production", body: "Scripted, shot and edited short-form video built for the first three seconds, which decide reach." },
-      { title: "Design & copywriting", body: "Carousels, statics and captions in your brand system, in English, Malayalam or Arabic." },
+      { title: "Design & copywriting", body: "Carousels, statics and captions in your brand system, in English or Malayalam." },
       { title: "Community management", body: "Comments and DMs answered in business hours, with sales enquiries handed to your team or CRM." },
       { title: "Influencer & creator collabs", body: "Kerala and Gulf creators shortlisted by audience fit, briefed, contracted and tracked by code or link." },
     ],
@@ -103,7 +106,7 @@ export const services: Service[] = [
     outcomes: [
       { value: "30 days", label: "of content approved before the month starts" },
       { value: "< 4 hours", label: "reply target on comments and DMs, business hours" },
-      { value: "3", label: "caption languages: English, Malayalam and Arabic" },
+      { value: "2", label: "caption languages: English and Malayalam" },
     ],
     tools: ["Instagram", "Facebook", "LinkedIn", "YouTube Shorts", "Meta Business Suite", "Meta Ads", "Adobe Creative Cloud", "Figma"],
     faqs: [
@@ -112,9 +115,9 @@ export const services: Service[] = [
       { question: "Do you shoot the content, or do we?", answer: "Either works. We run planned shoot days in Calicut and across Kerala for reels and product content, and turn your own phone footage into edits when speed matters more than polish." },
       { question: "Are you an Instagram marketing company, or do you handle other platforms?", answer: "Instagram is usually the centre for consumer brands in Calicut and across Kerala, but we also run Facebook, LinkedIn for B2B and YouTube Shorts. We pick platforms by where your buyers are, not by habit." },
       { question: "Do you do influencer marketing in Kerala and the UAE?", answer: "Yes. We shortlist creators by audience fit and engagement quality rather than follower count, handle briefs and usage rights, and track each collaboration with codes or links so you can see what it returned." },
-      { question: "Can you manage social media for our Dubai brand?", answer: "Yes. We run Gulf accounts from Calicut with English and Arabic content, GCC posting hours and seasonal calendars for Ramadan, Eid, National Day and DSF. Approvals happen over WhatsApp or email, whichever you prefer." },
+      { question: "Can you manage social media for our Dubai brand?", answer: "Yes. We run Gulf accounts from Calicut, as for Tailor on Wheels in the UAE, with GCC posting hours and seasonal calendars for Ramadan, Eid, National Day and DSF. Approvals happen over WhatsApp or email, whichever you prefer." },
     ],
-    relatedIndustries: ["restaurants-cafes", "fashion-textiles", "beauty-wellness", "hotels-tourism"],
+    relatedIndustries: ["education", "construction-interiors", "real-estate", "hotels-tourism", "fashion-textiles"],
     art: { type: "media", key: "evergreenFeed" },
   },
   {
@@ -162,7 +165,7 @@ export const services: Service[] = [
       { question: "Can you do SEO for Dubai, the UAE and Saudi Arabia?", answer: "Yes. Gulf SEO needs its own research: English and Arabic queries, local directories and a Google Business Profile per location. We build market-specific pages rather than stretching one page across every country." },
       { question: "Do you guarantee rankings?", answer: "No, and nobody honestly can. Google doesn't sell positions. We commit to the work, the fixes and transparent monthly numbers, and agree target keywords and traffic goals with you up front." },
     ],
-    relatedIndustries: ["healthcare", "education", "hotels-tourism", "construction-interiors"],
+    relatedIndustries: ["education"],
     art: { type: "media", key: "skymarkLaptop" },
   },
 
@@ -211,7 +214,7 @@ export const services: Service[] = [
       { question: "Do we own the logo and files?", answer: "Yes. On final payment, full intellectual property and every source file (AI, PDF, SVG, PNG) transfer to you. We keep the right to show the work in our portfolio unless you ask us not to." },
       { question: "Can you design Arabic versions for the Gulf market?", answer: "Yes. We draw Arabic lockups that match the Latin logo in weight and rhythm, instead of typing the name in a default Arabic font." },
     ],
-    relatedIndustries: ["restaurants-cafes", "fmcg-food-brands", "retail-ecommerce", "jewellery"],
+    relatedIndustries: ["restaurants-cafes", "education", "hotels-tourism", "automotive"],
     art: { type: "media", key: "kursiiHero" },
   },
   {
@@ -224,7 +227,7 @@ export const services: Service[] = [
     keyword: "packaging design company Kerala",
     title: "Packaging Design Company in Kerala: Food & FMCG",
     metaDescription:
-      "Packaging design company in Kerala for food and FMCG brands: packs, labels and bilingual Arabic/English GCC packs, as for Proteinuts and Tea Today. Get a quote.",
+      "Packaging design company in Kerala for food and FMCG brands: tubs, labels, snack bags and takeaway packs, as for Proteinuts and Tea Today. Get a quote.",
     h1: "Packaging design company in Kerala for food & FMCG brands",
     summary:
       "Marketlube is a packaging design company in Calicut, Kerala, designing FMCG packs, labels, pouches, boxes and print collateral for food, spice, tea, beauty and D2C brands across India and the GCC. Structure, graphics, bilingual Arabic/English layouts and print-ready artwork are handled by one team.",
@@ -258,7 +261,7 @@ export const services: Service[] = [
       { question: "How long does packaging design take?", answer: "A single label can be print-ready in two to three weeks. A full range with structure and bilingual versions typically takes three to five weeks, plus printer proofing time.", informational: true },
       { question: "Do you also design catalogues and print collateral?", answer: "Yes. We design product catalogues, brochures, company profiles, shelf talkers and trade-show material in the same system as the packs, so a launch looks like one brand." },
     ],
-    relatedIndustries: ["fmcg-food-brands", "restaurants-cafes", "retail-ecommerce", "beauty-wellness"],
+    relatedIndustries: ["fmcg-food-brands", "restaurants-cafes", "hotels-tourism"],
     art: { type: "media", key: "teaBoxes" },
   },
   {
@@ -304,9 +307,9 @@ export const services: Service[] = [
       { question: "Can you shoot in our factory, store or in Dubai?", answer: "We shoot on location in factories, showrooms, restaurants and resorts across Kerala, and in studio for tabletop product work. Dubai and GCC brands can ship products to Calicut for studio shoots; on-location Gulf shoots are scoped per project." },
       { question: "How long does a video take?", answer: "Reel batches usually go from shoot to first cuts within a few days. An ad film typically takes 3–5 weeks from brief to final delivery, most of it in pre-production, which is where good films are really made.", informational: true },
       { question: "Who owns the footage?", answer: "You own the final videos outright. Raw footage is archived and available on request, and talent and music rights are cleared for the platforms and duration agreed in the brief." },
-      { question: "Do you add Arabic or Malayalam subtitles?", answer: "Yes. We subtitle and version edits in English, Malayalam and Arabic, and design captions to be legible on a phone with the sound off. That's how most social video is watched." },
+      { question: "Do you add Malayalam or English subtitles?", answer: "Yes. We subtitle and version edits in English and Malayalam, and design captions to be legible on a phone with the sound off. That's how most social video is watched." },
     ],
-    relatedIndustries: ["real-estate", "jewellery", "hotels-tourism", "fashion-textiles"],
+    relatedIndustries: ["education", "real-estate", "construction-interiors", "fmcg-food-brands"],
     art: { type: "media", key: "videoKV" },
   },
   {
@@ -330,7 +333,7 @@ export const services: Service[] = [
       { title: "Service explainers", body: "Short films that show how a service works, for your website, sales decks and WhatsApp, without a shoot." },
       { title: "AI reels", body: "Vertical films in monthly batches, with hooks and captions written for Instagram and YouTube Shorts." },
       { title: "Hybrid edits", body: "Your real product and brand footage combined with generated scenes, motion graphics and subtitles." },
-      { title: "Voice-over & dubbing", body: "English, Malayalam and Arabic voice-overs and dubbed versions." },
+      { title: "Voice-over & dubbing", body: "English and Malayalam voice-overs and dubbed versions." },
       { title: "Versions for testing", body: "Hook, language and format variants in 9:16, 1:1 and 16:9, ready for ad testing." },
     ],
     process: [
@@ -352,10 +355,10 @@ export const services: Service[] = [
       { question: "When is AI video a better choice than a shoot?", answer: "When the idea needs places, seasons or scale you can't easily film, when you need many versions quickly, or when explaining matters more than real footage. When buyers need to see your actual product, premises or team (a jewellery collection, a showroom, a doctor), film it. Many projects mix both.", informational: true },
       { question: "Can you use our real product, team or voice?", answer: "Your product, yes: we work from your real photos and footage and check every frame against the real thing, because AI can drift on logos, labels and shapes. Your team or your voice, only with each person's written consent. We never recreate anyone's face or voice without it." },
       { question: "Will people know the video is made with AI?", answer: "They should. We label AI-made footage as AI-made, including on our own showcase, and follow the disclosure rules of the platforms it runs on; YouTube and Meta both ask for realistic AI-generated content to be disclosed. Honest labelling protects your brand's credibility.", informational: true },
-      { question: "Can you make AI videos in Malayalam and Arabic?", answer: "Yes. Scripts, voice-overs, subtitles and on-screen text in English, Malayalam and Arabic. AI voices work well for drafts and some finals; for campaigns where tone matters most, we can cast a human voice artist instead." },
+      { question: "Can you make AI videos in Malayalam?", answer: "Yes. Scripts, voice-overs, subtitles and on-screen text in English and Malayalam. AI voices work well for drafts and some finals; for campaigns where tone matters most, we can cast a human voice artist instead." },
       { question: "Who owns the finished AI videos?", answer: "You own the final films we deliver. We use AI tools whose terms allow commercial use, and license music and fonts for the platforms and period agreed in the brief. Copyright law on AI-generated material is still evolving, so we keep scripts, prompts and project files on record." },
     ],
-    relatedIndustries: ["education", "real-estate", "hotels-tourism", "fmcg-food-brands"],
+    relatedIndustries: ["retail-ecommerce", "hotels-tourism", "fashion-textiles"],
     art: {
       type: "mock",
       variant: "video",
@@ -377,12 +380,12 @@ export const services: Service[] = [
     keyword: "web design company Kerala",
     title: "Web Design & Development Company in Kerala",
     metaDescription:
-      "Web design company in Kerala: fast Next.js and WordPress websites for India and Gulf brands, like Skymark and Hiline, built for search and leads. Get a quote.",
+      "Web design company in Kerala: fast Next.js and WordPress websites for India and Gulf brands, like Clarix and Yesjay, built for search and leads. Get a quote.",
     h1: "Web design and development company in Kerala",
     summary:
       "Marketlube is a web design and development company in Calicut, Kerala, designing and building fast, search-ready websites for businesses across India and the GCC. We work in Next.js and WordPress, handle design, content structure, SEO and analytics in-house, and hand you full ownership at launch.",
     intro:
-      "Your website is the one salesperson who works every hour, and right now it may be losing the deal. Slow on mobile, hard to update, invisible on Google, and asking visitors to fill in a form nobody answers.\n\nWe build websites around a single job: turning the right visitor into an enquiry. That means content structured around what buyers ask, pages that load in under two and a half seconds on a phone, technical SEO from day one, and call and WhatsApp buttons wired into analytics. As a web design company in Calicut, we design every page ourselves instead of stretching a bought theme to fit.\n\nWe build on Next.js when speed, scale and custom features matter, and on WordPress when your team needs to publish on its own. A website redesign keeps your hard-won rankings with proper redirects and content mapping. Kerala businesses, Dubai companies and Gulf-facing brands get the same thing: a site that's fast, findable and yours.",
+      "Your website is the one salesperson who works every hour, and right now it may be losing the deal. Slow on mobile, hard to update, invisible on Google, and asking visitors to fill in a form nobody answers.\n\nWe build websites around a single job: turning the right visitor into an enquiry. That means content structured around what buyers ask, pages that load in under two and a half seconds on a phone, technical SEO from day one, and call and WhatsApp buttons wired into analytics. As a web design company in Calicut, we design the pages around your buyers, on a custom build or a theme we customise properly.\n\nWe build on Next.js when speed, scale and custom features matter, and on WordPress when your team needs to publish on its own. A website redesign keeps your hard-won rankings with proper redirects and content mapping. Kerala businesses, Dubai companies and Gulf-facing brands get the same thing: a site that's fast, findable and yours.",
     deliverables: [
       { title: "UX & web design", body: "Sitemap, wireframes and custom visual design for desktop and mobile, not a stretched template." },
       { title: "Next.js websites", body: "React-based sites with static rendering, near-instant navigation and room to grow into custom features." },
@@ -412,7 +415,7 @@ export const services: Service[] = [
       { question: "Do we own the website?", answer: "Yes. The code, content, domain and hosting accounts are in your name. No lock-in and no proprietary builder, so any competent developer can take it over." },
       { question: "Do you build websites for Dubai and GCC companies?", answer: "Yes. We build English and Arabic (right-to-left) websites for Gulf businesses, with WhatsApp-first contact options and local SEO for the UAE, Saudi Arabia and Qatar." },
     ],
-    relatedIndustries: ["real-estate", "healthcare", "education", "construction-interiors"],
+    relatedIndustries: ["education", "real-estate", "construction-interiors", "automotive"],
     art: { type: "media", key: "hilineLaptop" },
   },
   {
@@ -425,14 +428,14 @@ export const services: Service[] = [
     keyword: "ecommerce website development company Kerala",
     title: "E-commerce Website Development, Calicut, Kerala",
     metaDescription:
-      "E-commerce website development company in Calicut, Kerala: Shopify and WooCommerce stores with UPI and COD, like Proteinuts and Furnixr. Get a quote.",
+      "E-commerce website development company in Calicut, Kerala: Shopify and WooCommerce stores with UPI checkout, like The Healthy Sugar Company. Get a quote.",
     h1: "E-commerce website development company in Calicut, Kerala",
     summary:
       "Marketlube builds e-commerce websites from Calicut, Kerala, for D2C and retail brands selling across India and the GCC. We design and develop Shopify, WooCommerce and headless Next.js stores with payments, shipping, tracking and product feeds set up, ready for ads on day one.",
     intro:
-      "A store that looks good but loses people at checkout is a leaking bucket, and every rupee you spend on ads pours into it. Slow product pages, surprise shipping costs, no COD, a five-step checkout: each one quietly kills conversion.\n\nWe design stores around the buying journey: product pages that answer the questions a shop assistant would, collections that make browsing easy, and a checkout with UPI, cards, COD and wallets, the payment options Indian buyers expect. As a Shopify development company in Kerala we build custom themes, not tweaked templates; for brands that need full control, we build on WooCommerce or headless Next.js.\n\nSelling to Dubai and the GCC adds its own layer: AED and SAR pricing, Arabic storefronts, Tabby and Tamara instalments, cross-border shipping and VAT-ready invoices. We plan for both markets from the start, and wire GA4 e-commerce events and Meta Conversions API before launch so your ads optimise to real purchases.",
+      "A store that looks good but loses people at checkout is a leaking bucket, and every rupee you spend on ads pours into it. Slow product pages, surprise shipping costs, no COD, a five-step checkout: each one quietly kills conversion.\n\nWe design stores around the buying journey: product pages that answer the questions a shop assistant would, collections that make browsing easy, and a checkout with UPI, cards, COD and wallets, the payment options Indian buyers expect. As a Shopify development company in Kerala we build custom or carefully customised themes, never a template left as it came; for brands that need full control, we build on WooCommerce or headless Next.js.\n\nSelling to Dubai and the GCC adds its own layer: AED and SAR pricing, Arabic storefronts, Tabby and Tamara instalments, cross-border shipping and VAT-ready invoices. We plan for both markets from the start, and wire GA4 e-commerce events and Meta Conversions API before launch so your ads optimise to real purchases.",
     deliverables: [
-      { title: "Shopify stores", body: "Custom Shopify themes, with apps configured for speed, merchandising and easy day-to-day running." },
+      { title: "Shopify stores", body: "Custom or carefully customised Shopify themes, with apps configured for speed, merchandising and easy day-to-day running." },
       { title: "WooCommerce stores", body: "WordPress-based stores when you need rich content, custom logic or no platform transaction fees." },
       { title: "Headless commerce", body: "Next.js storefronts on Shopify or custom back-ends, for brands that have outgrown themes." },
       { title: "Payments & shipping", body: "Razorpay, UPI, COD, Stripe, Tabby and Tamara, with Shiprocket and GCC couriers integrated." },
@@ -460,7 +463,7 @@ export const services: Service[] = [
       { question: "How long does it take to launch an online store?", answer: "Most stores launch 6–10 weeks after sign-off. Product data (photos, descriptions and variants) is usually the slowest part, so we start on it early.", informational: true },
       { question: "Can you run the marketing after launch?", answer: "Yes. The same team runs performance marketing, SEO and social, so the tracking set up at launch feeds straight into campaigns. Or we hand over cleanly, with training and documentation." },
     ],
-    relatedIndustries: ["retail-ecommerce", "fashion-textiles", "fmcg-food-brands", "jewellery"],
+    relatedIndustries: ["fmcg-food-brands", "retail-ecommerce"],
     art: { type: "media", key: "proteinMobile" },
   },
   {
@@ -508,7 +511,7 @@ export const services: Service[] = [
       { question: "Do you design Arabic (right-to-left) interfaces?", answer: "Yes. RTL is more than mirroring the layout. Icons, number formats, charts and mixed-language text all need care. We design and test both directions for Gulf products." },
       { question: "What do we receive at the end?", answer: "Figma files with every screen and state, a clickable prototype, a component library and handoff specs. You own all design files outright." },
     ],
-    relatedIndustries: ["healthcare", "education", "real-estate", "retail-ecommerce"],
+    relatedIndustries: ["education", "real-estate", "automotive"],
     art: { type: "media", key: "motoWeb" },
   },
   {
@@ -556,7 +559,7 @@ export const services: Service[] = [
       { question: "Do you build CRM software for Dubai companies?", answer: "Yes. We build CRMs for UAE and GCC teams with Arabic support, multi-currency pipelines, WhatsApp routing across time zones and hosting in the region where data rules require it." },
       { question: "How long does it take, and who owns it?", answer: "A first working version usually takes 6–12 weeks, depending on scope, and we iterate from there. You own the source code and all your data, hosted in your own cloud account." },
     ],
-    relatedIndustries: ["real-estate", "education", "healthcare", "automotive"],
+    relatedIndustries: ["education"],
     art: { type: "media", key: "accoundingsDash" },
   },
   {
@@ -574,9 +577,9 @@ export const services: Service[] = [
       "Custom software development company in Kerala building customer portals, internal tools and dashboards for India and UAE businesses, built around how you work.",
     h1: "Custom software development company in Kerala",
     summary:
-      "Marketlube is a custom software development company in Calicut, Kerala, designing and building customer and partner portals, internal tools and operations dashboards for businesses across India and the GCC. Current work includes a customs clearance portal for a Dubai courier, and ReelsBuddy, a Marketlube company, runs on an internal platform we built.",
+      "Marketlube is a custom software development company in Calicut, Kerala, designing and building customer and partner portals, internal tools and operations dashboards for businesses across India and the GCC. Current work includes the Dubai Customs portal we designed for ZAJEL, a Dubai courier, and ReelsBuddy, a Marketlube company, runs on an internal platform we built.",
     intro:
-      "If your team spends the day answering “what's the status?” on WhatsApp, you need a portal, not more staff. Documents arrive by email, approvals happen in chats, and the real process lives in a spreadsheet and one person's head.\n\nWe design and build the software that fixes it: customer and partner portals where people log in to submit requests, upload documents and follow progress; internal tools that replace spreadsheets for bookings, approvals, inventory and operations; and dashboards that show managers what's happening today. For a Dubai courier, we designed the portal its clients use to handle customs documents with Dubai Customs, and supported its development; it is live today. ReelsBuddy runs its leads, production, accounts, hiring and reports on a platform we built.\n\nWe start from your workflow, not a feature list, and ship a focused first version in two-week sprints. Roles and permissions, audit trails, English and Arabic interfaces and integrations with payments, WhatsApp, email and accounting are designed in from day one, and the code and data are yours.",
+      "If your team spends the day answering “what's the status?” on WhatsApp, you need a portal, not more staff. Documents arrive by email, approvals happen in chats, and the real process lives in a spreadsheet and one person's head.\n\nWe design and build the software that fixes it: customer and partner portals where people log in to submit requests, upload documents and follow progress; internal tools that replace spreadsheets for bookings, approvals, inventory and operations; and dashboards that show managers what's happening today. For ZAJEL, a Dubai courier, we designed the portal its clients use to handle customs documents with Dubai Customs, and supported its development; it is live today. ReelsBuddy runs its leads, production, accounts, hiring and reports on a platform we built.\n\nWe start from your workflow, not a feature list, and ship a focused first version in two-week sprints. Roles and permissions, audit trails, English and Arabic interfaces and integrations with payments, WhatsApp, email and accounting are designed in from day one, and the code and data are yours.",
     deliverables: [
       { title: "Customer & partner portals", body: "Secure logins where customers, dealers or agents submit requests, upload documents, pay and track status." },
       { title: "Internal tools", body: "Bookings, approvals, inventory and job boards built as software, so the process stops living in spreadsheets." },
@@ -601,12 +604,12 @@ export const services: Service[] = [
     faqs: [
       { question: "What is a customer portal?", answer: "A secure website where your customers, dealers or agents log in to do what they'd otherwise phone or WhatsApp you for: submit a request, upload documents, pay, download invoices and check status. It cuts routine calls and gives everyone the same up-to-date answer.", informational: true },
       { question: "Portal, CRM or app: what's the difference?", answer: "A CRM is where your team manages leads and customers. A portal is the outside-facing side, where customers and partners log in. An app is the same idea on a phone. Many projects are one back-end with a CRM for staff, a portal for customers and, if needed, an app, designed together so data is entered once.", informational: true },
-      { question: "Can you build a customs clearance or logistics portal?", answer: "Yes. For a Dubai courier, we designed the portal its clients use to register, sign in and handle their customs documents with Dubai Customs in one place, and supported its development; it is live today. The same patterns suit freight, courier and clearing businesses." },
+      { question: "Can you build a customs clearance or logistics portal?", answer: "Yes. For ZAJEL, a Dubai courier, we designed the portal its clients use to register, sign in and handle their customs documents with Dubai Customs in one place, and supported its development; it is live today. The same patterns suit freight, courier and clearing businesses." },
       { question: "Can you replace our spreadsheets with an internal tool?", answer: "Usually, yes. Bookings, approvals, job tracking, stock and reports are good candidates. ReelsBuddy, a Marketlube company, runs its leads, production board, accounts, hiring and reports on a platform we built. We start with the spreadsheet that causes the most pain and replace it first." },
       { question: "Will it work in Arabic and connect to our other systems?", answer: "Yes. We design English and Arabic interfaces together, with proper right-to-left layouts, and connect portals to payment gateways, WhatsApp Business API, email and SMS, accounting software and your existing CRM wherever those systems offer an API." },
       { question: "How long does it take, and who owns it?", answer: "It depends on the roles, workflows and integrations involved, so we scope a focused first version with you and put the timeline in writing before you commit; larger systems ship in phases. You own the source code and the data, hosted in your own cloud account." },
     ],
-    relatedIndustries: ["real-estate", "education", "healthcare", "retail-ecommerce"],
+    relatedIndustries: ["education"],
     art: {
       type: "mock",
       variant: "dashboard",
@@ -660,7 +663,7 @@ export const services: Service[] = [
       { question: "Who owns the app and the code?", answer: "You do. The source code, App Store and Play Store developer accounts, and cloud hosting are all set up in your company's name." },
       { question: "Do you maintain the app after launch?", answer: "Yes, through a monthly support plan covering OS updates, bug fixes, monitoring and small improvements. Or we hand documented code over to your in-house team." },
     ],
-    relatedIndustries: ["healthcare", "restaurants-cafes", "beauty-wellness", "education"],
+    relatedIndustries: ["education"],
     // Gated (SEO-KEYWORDS §1.2, BRIEF A11, EXECUTION-PLAN D3): noindex, out of
     // the sitemap, nav, footer and llms.txt until the gate below is met.
     indexable: false,
@@ -718,7 +721,7 @@ export const services: Service[] = [
       { question: "Can you move our email without losing messages?", answer: "Yes. We plan the move, copy existing mailboxes, switch DNS records on a quiet day and set up SPF, DKIM and DMARC so your mail doesn't land in spam. Staff keep their old email, and nobody has to rebuild their inbox by hand." },
       { question: "Who owns the accounts and licences?", answer: "Your company does. Domains, Workspace or 365 accounts, licences and admin access are registered in your name and bought directly from Google, Microsoft or your vendor, with our access documented and removable at any time. You're never locked in to us." },
     ],
-    relatedIndustries: ["healthcare", "education", "construction-interiors", "retail-ecommerce"],
+    relatedIndustries: ["construction-interiors"],
     art: {
       type: "mock",
       variant: "dashboard",

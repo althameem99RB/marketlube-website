@@ -23,7 +23,8 @@
  *   only indexable URLs · ≤ 12 indexed commercial city/market pages
  *   (§2.2) · every services.ts slug, route and post has a row in
  *   SEO-KEYWORDS.md / SEO-BLOG-PLAN.md (KEYWORDS §0.6; allowlist below) ·
- *   site.stats "Published projects" = the /work pages in the sitemap ·
+ *   site.stats "Published projects" = the /work pages in the sitemap, and
+ *   "Brands partnered" = the client brands the build shows (shownBrands) ·
  *   no "use client" module imports @/lib/env or a module that depends on it
  *   · no em dash and no spaced en dash in a page's HTML (JSON-LD and meta
  *   tags included; <style> and other <script> skipped), llms.txt or the
@@ -531,6 +532,66 @@ const statValue = publishedProjectsStat();
 const workPages = [...sitemap.keys()].filter((u) => /^\/work\/[^/]+$/.test(u)).length;
 if (statValue !== undefined && statValue !== workPages)
   fail("stats", "src/content/site.ts", `"Published projects" says ${statValue}, the sitemap has ${workPages} /work pages`);
+
+/**
+ * "Brands partnered" (both stat sets in site.ts) = the client brands this
+ * build shows as Marketlube's (Phase B N13a, 30 Sep 2026): the `about` name
+ * of the CreativeWork on every /work page and brand study, and of the
+ * Article on every case study, in the sitemaps (so gated pages and the Welt
+ * proposal never count), plus the "For <brand>" film credits on /ai-videos.
+ * Our own products (Xale, ReelsBuddy) and mixed collections are left out,
+ * and one brand named two ways ("Hiline" and "Hiline Developers") counts
+ * once: two names are one brand when one's words start the other's.
+ */
+function shownBrands() {
+  const names = [];
+  for (const u of sitemap.keys()) {
+    if (!/^\/(work|case-studies)\/.+/.test(u)) continue;
+    const pg = pages.get(u);
+    if (!pg) continue;
+    for (const [, raw] of pg.html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        continue; // reported by the JSON-LD check
+      }
+      for (const n of [data].flat()) {
+        if (!n || n["@graph"] || !["CreativeWork", "Article"].includes(n["@type"])) continue;
+        if (n.creativeWorkStatus === "Proposal" || typeof n.about?.name !== "string") continue;
+        names.push(n.about.name);
+      }
+    }
+  }
+  const ai = pages.get("/ai-videos");
+  if (ai && !pageNoindex(ai.robots))
+    for (const m of ai.html.matchAll(/metaStrong[^"]*">For ([^<]{2,60})<\/span>/g)) names.push(decode(m[1]).trim());
+  const words = (s) =>
+    s
+      .toLowerCase()
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+      .split(" ")
+      .filter(Boolean);
+  const startsWith = (a, b) => b.every((w, i) => a[i] === w);
+  const brands = []; // { name, w }
+  for (const name of names) {
+    if (/^(xale|reelsbuddy|marketlube)\b|\bvarious\b|\bmixed clients\b/i.test(name)) continue;
+    const w = words(name);
+    if (!w.length) continue;
+    const same = brands.find((b) => startsWith(w, b.w) || startsWith(b.w, w));
+    if (!same) brands.push({ name, w });
+    else if (w.length > same.w.length) Object.assign(same, { name, w }); // keep the fuller name
+  }
+  return brands.map((b) => b.name);
+}
+const brands = shownBrands();
+notes.push(`client brands shown: ${brands.length}`);
+for (const m of SITE_TS.matchAll(/\{\s*value:\s*(\d+),[^}]*label:\s*"Brands partnered"\s*\}/g))
+  if (Number(m[1]) !== brands.length)
+    fail("stats", "src/content/site.ts", `"Brands partnered" says ${m[1]}, the build shows ${brands.length} client brands: ${brands.join(", ")}`);
 
 /* ———————————————— checks: client modules vs @/lib/env ———————————————— */
 

@@ -9,8 +9,9 @@
  *
  * The header (Header.tsx) is the single source of truth: its Lenis scroll
  * handler toggles `data-hidden` (scrolled down past 240 px) and `data-open`
- * (a mega panel or the phone sheet is open — never hidden then). This module
- * watches those two attributes with ONE MutationObserver shared by every
+ * (a mega panel or the phone sheet is open — never hidden then); keyboard
+ * focus inside the bar also shows it. This module watches those two
+ * attributes (plus focus in and out of the bar) with ONE MutationObserver shared by every
  * consumer: no scroll listener, no rAF loop, no layout reads, and consumers
  * re-render only when the value flips. Sticky bars therefore move in step
  * with the header instead of re-deriving their own thresholds.
@@ -39,26 +40,39 @@ function findHeader(): HTMLElement | null {
   );
 }
 
-function read(el: HTMLElement) {
-  return el.hasAttribute("data-hidden") && !el.hasAttribute("data-open");
+/** Keyboard focus inside the bar shows it (header.module.css: :not(:focus-within)) */
+function read(el: HTMLElement, focusIn = el.matches(":focus-within")) {
+  return el.hasAttribute("data-hidden") && !el.hasAttribute("data-open") && !focusIn;
+}
+
+function flip(next: boolean) {
+  if (next === hidden) return;
+  hidden = next;
+  listeners.forEach((fn) => fn(hidden));
+}
+
+// focus entering or leaving the bar (a focusout's relatedTarget is where focus goes next)
+function onFocus(e: FocusEvent) {
+  if (!header) return;
+  const to = e.relatedTarget;
+  flip(read(header, e.type === "focusin" || (to instanceof Node && header.contains(to))));
 }
 
 function start() {
   header = findHeader();
   if (!header) return;
   hidden = read(header);
-  observer = new MutationObserver(() => {
-    const next = header ? read(header) : false;
-    if (next === hidden) return;
-    hidden = next;
-    listeners.forEach((fn) => fn(hidden));
-  });
+  observer = new MutationObserver(() => flip(header ? read(header) : false));
   observer.observe(header, { attributes: true, attributeFilter: ["data-hidden", "data-open"] });
+  header.addEventListener("focusin", onFocus);
+  header.addEventListener("focusout", onFocus);
 }
 
 function stop() {
   observer?.disconnect();
   observer = null;
+  header?.removeEventListener("focusin", onFocus);
+  header?.removeEventListener("focusout", onFocus);
   header = null;
 }
 

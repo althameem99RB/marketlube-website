@@ -132,9 +132,57 @@
   color: var(--k2);
 }
 
+/* Section hairline on the site edge. The sections are container-wide (the
+   gutter is their padding), so a border-top ran across the gutters, 40 px
+   past the text on each side at 1440. Drawn as a 1 px line over the content
+   box only, it lines up with the case studies' and hubs' rules; the rule
+   still sits at the section's top with --space-section below it. */
+.sectionRule {
+  background-image: linear-gradient(var(--color-line), var(--color-line));
+  background-repeat: no-repeat;
+  background-position: var(--pad-l) 0;
+  background-size: calc(100% - var(--pad-l) - var(--pad-r)) 1px;
+}
+
 /* Palette swatch: lift on hover, press on tap */
 .swatch {
+  /* its own width container: support colours are narrow on tablets and laptops, every swatch is on small phones */
+  container-type: inline-size;
   transition: transform 200ms var(--ease-out-quint);
+}
+/* too narrow for the hex, the gap and "Copy" (about 8.5rem): the icon stays, the word is read out only */
+@container (max-width: 9rem) {
+  .copyWord {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* tint chips under 3.75rem of room (72-79 px chips on 344-375 px phones, the
+   8-across row at 768): a 12 px hex like #CCDDDB is about 62 px wide, so its
+   "#" is read, not drawn */
+@container (max-width: 3.75rem) {
+  .hash {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* the narrowest (a support colour at 768 px): the icon wraps under a slightly smaller hex */
+@container (max-width: 6.5rem) {
+  .foot {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .hex {
+    font-size: 0.8125rem;
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .swatch:hover {

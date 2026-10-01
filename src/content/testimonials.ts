@@ -10,6 +10,7 @@
  * previews and `next dev` keep the placeholders so the design can be judged.
  * To add a real quote: `placeholder: false` plus `consent: { name, date }`
  * (the person who gave written permission, and when); it then shows live.
+ * No sample claims Arabic copy or voice-over work (PENDING #22).
  */
 import type { Testimonial } from "@/content/types";
 import { IS_LIVE } from "@/lib/env";
@@ -49,7 +50,7 @@ export const placeholderTestimonials: Testimonial[] = [
   },
   {
     quote:
-      "Working from Calicut was never an issue. Calls happen in our hours, the Arabic creative is properly localised, and our Ramadan campaign was briefed, shot and approved weeks early.",
+      "Working from Calicut was never an issue. Calls happen in our hours, the creative is made for our market, and our Ramadan campaign was briefed, shot and approved weeks early.",
     name: "Marketing Manager",
     role: "Marketing Manager",
     company: "Car rental company, Dubai",
@@ -65,7 +66,7 @@ export const placeholderTestimonials: Testimonial[] = [
   },
   {
     quote:
-      "They launched our Arabic storefront with SAR pricing and instalment payments without a single surprise invoice. Scope, cost and dates were agreed in writing before any work began.",
+      "They launched our online store with SAR pricing and instalment payments without a single surprise invoice. Scope, cost and dates were agreed in writing before any work began.",
     name: "Co-founder",
     role: "Co-founder",
     company: "Modest-fashion label, Riyadh",
@@ -85,3 +86,12 @@ export const placeholderTestimonials: Testimonial[] = [
 export const testimonials: Testimonial[] = IS_LIVE
   ? placeholderTestimonials.filter((t) => !t.placeholder && t.consent)
   : placeholderTestimonials;
+
+/**
+ * Review builds only (the live list never holds a placeholder): the quote block
+ * says in plain words that these are samples, since the review link is public
+ * and shared (30 Sep content audit). Pass it as the block's note.
+ */
+export const testimonialNote: string | undefined = testimonials.some((t) => t.placeholder)
+  ? "Sample quotes, not from real clients. Real client words replace them before launch."
+  : undefined;

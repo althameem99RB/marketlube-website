@@ -73,9 +73,14 @@ export function ProcessStory() {
           <p className="text-[0.8125rem] font-medium text-fg-3">How we work</p>
           <SplitHeading
             as="h2"
-            className="mt-4 max-w-[12ch] text-[clamp(2.5rem,1.5rem+2.5vw,3.75rem)] font-semibold leading-[1] tracking-[-0.045em] text-fg max-sm:text-[2.25rem]"
+            className="mt-4 max-w-[14ch] text-[clamp(2.5rem,1.5rem+2.5vw,3.75rem)] font-semibold leading-[1] tracking-[-0.045em] text-fg max-sm:text-[2.25rem]"
           >
-            <span id="process-title">Five steps. No black boxes.</span>
+            {/* one sentence a line, so "No" never dangles at the end of the first (14ch holds "No black boxes."
+                below lg; in the narrow lg column it wraps inside the second sentence) */}
+            <span id="process-title">
+              Five steps. <br />
+              No black boxes.
+            </span>
           </SplitHeading>
           <Reveal delay={0.12}>
             <p className="mt-6 max-w-[40ch] text-lead text-fg-2">
@@ -125,7 +130,8 @@ export function ProcessStory() {
               >
                 <StepVisual step={st} feeds={feeds} />
                 <div className={`${s.copy} mt-5 grid gap-2.5 lg:mt-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-10`}>
-                  <h3 id={`step-${st.id}`} className="text-h3 text-fg lg:text-h2">
+                  {/* h2 size from xl only: at 1024 to 1279 "Strategise" overran its 0.75fr column into the body copy */}
+                  <h3 id={`step-${st.id}`} className="text-h3 text-fg xl:text-h2">
                     {st.title}
                   </h3>
                   <div>
@@ -147,7 +153,8 @@ export function ProcessStory() {
               </article>
             ))}
           </SwipeRail>
-          <div className="mt-8 flex items-center justify-between gap-6 lg:hidden">
+          {/* wraps on the narrowest phones (Fold cover, 344 px): Pause drops under the button instead of off-screen */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:hidden">
             <Button href="/contact" arrow>
               Start with a discovery call
             </Button>

@@ -178,7 +178,11 @@ export default async function PersonPage({ params }: Props) {
               <li key={w.key} className="flex flex-col border-t pt-5" style={{ borderColor: WORK_TONES[i % WORK_TONES.length] }}>
                 <p className="text-[0.8125rem] text-fg-3">{w.label}</p>
                 <h3 className="mt-2 text-h3 font-semibold text-fg">
-                  <Link href={w.href} className="group/w inline-flex items-center gap-1.5 hover:text-[#c6f432]">
+                  {/* the ::before stretches the tap target to 44 px without moving the layout */}
+                  <Link
+                    href={w.href}
+                    className="group/w relative inline-flex items-center gap-1.5 before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-[''] hover:text-[#c6f432]"
+                  >
                     {w.name}
                     <ArrowUpRight
                       aria-hidden
@@ -233,7 +237,7 @@ export default async function PersonPage({ params }: Props) {
       <CTABand
         eyebrow="Work with Marketlube"
         title="Tell us what you're growing."
-        lead="Send a brief and a strategist replies within one working day with the channels, the budget and the first 90 days."
+        lead="Send a brief and a strategist replies within one working day. After a short call, your written plan (the channels, the budget and the first 90 days) follows within 48 hours."
       />
     </>
   );
@@ -290,7 +294,10 @@ function Facts({
             <dt className="text-[0.8125rem] text-[#0b0d12]/70">{f.label}</dt>
             <dd className="text-right text-[1rem] font-semibold leading-snug tracking-[-0.01em]">
               {f.href ? (
-                <Link href={f.href} className="underline decoration-[#0b0d12]/30 underline-offset-4 hover:decoration-[#0b0d12]">
+                <Link
+                  href={f.href}
+                  className="-my-3 inline-flex min-h-11 items-center underline decoration-[#0b0d12]/30 underline-offset-4 hover:decoration-[#0b0d12]"
+                >
                   {f.value}
                 </Link>
               ) : (

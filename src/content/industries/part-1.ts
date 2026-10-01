@@ -22,15 +22,15 @@ export const industriesPart1: Industry[] = [
     slug: "real-estate",
     name: "Real Estate",
     icon: "Building2",
-    short: "Qualified buyers and booked site visits for Kerala builders and Dubai developers.",
+    short: "Qualified buyers and booked site visits for Kerala builders and realtors.",
     keyword: "real estate digital marketing agency Kerala",
     title: "Real Estate Digital Marketing Agency in Kerala",
     metaDescription:
-      "Real estate marketing for Kerala builders and Dubai developers: RERA-ready lead ads, WhatsApp funnels, CRM and films that turn leads into site visits.",
+      "Real estate marketing for Kerala builders and realtors: RERA-ready lead ads, WhatsApp funnels, CRM and location films that turn leads into site visits.",
     h1: "Real estate digital marketing agency in Kerala",
     tagline: "Real estate.",
     summary:
-      "Marketlube is a real estate digital marketing agency in Calicut that turns ad spend into booked site visits for Kerala builders and Dubai developers. We run RERA-compliant lead campaigns, route every enquiry to WhatsApp and a CRM within minutes, and shoot the walkthrough films that get Gulf NRI buyers to book a visit.",
+      "Marketlube is a real estate digital marketing agency in Calicut that turns ad spend into booked site visits for Kerala builders and realtors, like Hiline Developers and Big Deals Realtors in Calicut. We run RERA-compliant lead campaigns, route every enquiry to WhatsApp and a CRM within minutes, and shoot the walkthrough films that get Gulf NRI buyers to book a visit.",
     challenges: [
       { title: "Leads that go cold in an hour", body: "A lead form fills at 11pm, sales calls back at noon the next day, and the buyer has already spoken to two other builders. Speed to lead decides more bookings than the ad itself." },
       { title: "Your best buyers live in another time zone", body: "Much of Kerala's apartment and villa demand comes from Malayalis working in Dubai, Doha, Riyadh and Muscat. They browse at 10pm Gulf time and decide during trips home. Neither fits a 10-to-6 sales desk." },
@@ -133,11 +133,11 @@ export const industriesPart1: Industry[] = [
     keyword: "education marketing agency Kerala",
     title: "Education Marketing Agency in Kerala",
     metaDescription:
-      "Education marketing for Kerala schools, coaching centres and study-abroad consultancies: admission ads, a counselling CRM and reels that fill every batch.",
+      "Education marketing for Kerala schools, design schools and study-abroad consultancies: admission ads, a counselling CRM and reels that fill every batch.",
     h1: "Education marketing agency in Kerala for admissions and intakes",
     tagline: "Education.",
     summary:
-      "Marketlube is an education marketing agency in Calicut filling batches for schools, NEET and JEE coaching, IELTS, OET and German academies, and study-abroad consultancies across Kerala and the GCC. We time admission campaigns to results and intakes, follow up every enquiry in a counselling CRM, and make video that parents trust.",
+      "Marketlube is an education marketing agency in Calicut filling admissions for schools, design schools, college-guidance brands, study-abroad consultancies and online academies across Kerala and India. We time admission campaigns to results and intakes, follow up every enquiry in a counselling CRM, and make video that parents trust.",
     challenges: [
       { title: "Admissions happen in narrow windows", body: "Plus-two, NEET and KEAM results land between May and July, and study-abroad demand bunches months ahead of the September and January intakes. Miss the window and a year of leads goes to whoever was already running." },
       { title: "Two buyers, one decision", body: "The student scrolls Reels. The parent, often working in the Gulf, pays the fee and asks about results, hostels and refunds. Creative that speaks to only one of them stalls at the counselling desk." },
@@ -195,7 +195,7 @@ export const industriesPart1: Industry[] = [
       { title: "Seasons swing the whole business", body: "Each season needs its own offer, creative and timing, from Ramadan iftars and late nights to Onam sadya pre-orders, Christmas cakes and the Gulf summer, when expat families fly home." },
     ],
     solutions: [
-      { title: "Reels that sell a dish", body: "Weekly reels built around one dish, one moment or one person on the team, hooked in the first three seconds and captioned for mute, in Malayalam, English or Arabic.", service: "social-media-marketing" },
+      { title: "Reels that sell a dish", body: "Weekly reels built around one dish, one moment or one person on the team, hooked in the first three seconds and captioned for mute, in Malayalam or English.", service: "social-media-marketing" },
       { title: "Food shoot days", body: "Planned shoots for menu, delivery-app and ad imagery, so every platform shows the same dish at its best instead of a dim phone photo.", service: "video-production" },
       { title: "Google Maps and reviews", body: "A complete, weekly-updated Business Profile with menu and photos, plus a review prompt at the table, so you rank for 'best biryani near me' and every review gets a reply.", service: "seo" },
       { title: "Local campaigns that fill slots", body: "Radius-targeted Meta and Google campaigns for weekday lunch, iftar, catering and events, measured against bookings and orders, not likes.", service: "performance-marketing" },
@@ -229,15 +229,15 @@ export const industriesPart1: Industry[] = [
     slug: "hotels-tourism",
     name: "Hotels & Tourism",
     icon: "Hotel",
-    short: "Direct bookings for resorts, homestays, houseboats and Ayurveda retreats.",
+    short: "Direct bookings for resorts and experiential stays across Kerala.",
     keyword: "hotel & resort digital marketing Kerala",
     title: "Hotel & Resort Digital Marketing in Kerala",
     metaDescription:
-      "Hotel and resort digital marketing in Kerala and the GCC: booking-engine websites, SEO, Instagram and resort films that win direct bookings back from the OTAs.",
+      "Hotel and resort digital marketing in Kerala: Instagram, resort films and brand identities that win direct bookings back from the OTAs. Plan your season.",
     h1: "Hotel & resort digital marketing in Kerala for direct bookings",
     tagline: "Hospitality.",
     summary:
-      "Marketlube is a hotel and resort digital marketing agency in Calicut for resorts, homestays, houseboats and Ayurveda retreats across Kerala, and for hotels in the GCC. We build booking-engine websites, rank them where trips are planned, and run Instagram, resort films and Gulf campaigns that win bookings back from the OTAs.",
+      "Marketlube is a hotel and resort digital marketing agency in Calicut for resorts and experiential stays across Kerala, from Instagram growth for hill and forest resorts to brand guidelines and an AI film for Ynad Mount Resort. We run the Instagram and resort films that win bookings back from the OTAs, and can build a direct-booking website and rank it where trips are planned.",
     challenges: [
       { title: "OTAs take the margin", body: "Booking.com, MakeMyTrip, Agoda and Expedia fill rooms, then keep 15–25% of every stay and the guest's contact details. A property that sells mostly through OTAs is paying rent on its own guests." },
       { title: "A website that can't take a booking", body: "Slow galleries, a 'contact us for rates' form and no live availability send guests straight back to the OTA, often after they found you on Instagram." },
@@ -249,7 +249,7 @@ export const industriesPart1: Industry[] = [
       { title: "Search and Google Hotels", body: "Destination pages for Wayanad, Munnar, Alleppey, Kumarakom or Varkala, a complete Business Profile and free booking links in Google Hotels, so you show up where trips start.", service: "seo" },
       { title: "Instagram that sells the stay", body: "A feed and reels plan built around rooms, food, experiences and seasons, with creator stays chosen for reach and saves rather than vanity numbers.", service: "social-media-marketing" },
       { title: "Resort films", body: "Drone, room and experience films cut for Reels, YouTube and the website hero: the walk-through that gets a guest to book without calling first.", service: "video-production" },
-      { title: "Domestic and Gulf demand", body: "Meta and Google campaigns for Bengaluru and Chennai weekenders, Kerala staycations and GCC families planning monsoon trips, in English and Arabic.", service: "performance-marketing" },
+      { title: "Domestic and Gulf demand", body: "Meta and Google campaigns for Bengaluru and Chennai weekenders, Kerala staycations and GCC families planning monsoon trips.", service: "performance-marketing" },
       { title: "Retargeting that beats the OTA", body: "Remarketing to site visitors and past guests with a direct-only perk, such as an upgrade, breakfast or a spa session, so the last click lands on your own engine.", service: "performance-marketing" },
     ],
     playbook: [
@@ -266,7 +266,7 @@ export const industriesPart1: Industry[] = [
     faqs: [
       { question: "How do we get more direct bookings and fewer OTA bookings?", answer: "Don't switch the OTAs off. Use them for discovery and win the returning guest. That means a website with a live booking engine, a clear book-direct perk, Google Hotels booking links, and remarketing to people who looked but didn't book. Offering perks rather than lower rates keeps you within OTA rate-parity terms." },
       { question: "When should a Kerala resort start marketing each season?", answer: "Six to eight weeks before guests book: August and September for the October–March peak, April and May for monsoon and Ayurveda packages and for Gulf families planning July–August trips, and early October for Christmas and New Year, which sell out first.", informational: true },
-      { question: "Can you market our property to GCC travellers?", answer: "Yes. Gulf families come to Kerala for the monsoon and the green hills, and Malayali expats book staycations while they're home. We run Arabic and English campaigns across the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain. We also market GCC hotels for summer staycations, Ramadan iftars and National Day weekends." },
+      { question: "Can you market our property to GCC travellers?", answer: "Yes. Gulf families come to Kerala for the monsoon and the green hills, and Malayali expats book staycations while they're home. We can run campaigns for both across the GCC, timed to Gulf school holidays and Eid breaks." },
       { question: "Do you market Ayurveda resorts and wellness retreats?", answer: "Yes. We plan around the Karkidakam season in July and August and the winter season for European guests, lead with the physicians, programmes and Kerala Tourism Ayurveda classification, and keep treatment claims within Indian advertising rules." },
       { question: "What does a hotel website with a booking engine cost?", answer: "Most resort websites land between ₹80,000 and ₹3 lakh, depending on pages, languages and integrations; the booking engine and channel manager are usually a separate subscription you keep. GCC hotel sites typically fall between AED 10,000 and AED 30,000.", informational: true },
     ],

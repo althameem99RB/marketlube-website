@@ -115,7 +115,8 @@
  *   2026): the website design and build are checked (footer credit
  *   "Powered by Marketlube", project photos in our S3 bucket, live since
  *   July 2025); video, Instagram management and Meta ads are founder-reported
- *   scope (DiYES precedent: "we run", no specific reel or ad named as ours).
+ *   scope, told in the past tense until the founder says the work is ongoing
+ *   (luxart.md §11 Q3), with no specific reel or ad named as ours.
  *   No results figures exist, so none are shown. Instagram and Ad Library
  *   counts are public reads of 30 Sep 2026; the Ad Library shows Luxart's
  *   ads, not who made them. Luxart's counters (100+ clients, 25+ architects,
@@ -132,7 +133,8 @@
  *   ads are never claimed and its follower counts never appear. "Kerala's
  *   Leading Consultancy" and 2012 are Yesjay's own words. Speed figures are
  *   our checks of 30 Sep 2026 (server response, desktop Lighthouse); no SEO
- *   or ranking claims ("What's next" is offered, not done). Venture-X
+ *   or ranking claims, and no public list of the site's gaps: it closes on
+ *   advice for the next firm, like the other studies. Venture-X
  *   (yesjayventurex.com) is not ours. No staff named, no testimonials, no
  *   blog dates, no fees.
  * - Big Deals Realtors (docs/research/bigdeals.md, founder's brief of 30 Sep
@@ -376,6 +378,15 @@ export interface CaseStudy {
   word: { big: string; small: string };
   hero: CaseImage;
   heroSide: CaseImage;
+  /**
+   * The share card (og:image) and the Article's JSON-LD image when the hero
+   * shows something that isn't ours (VONA: vonasod.com, VONA's own site;
+   * Hiline and Big Deals: the clients' own reels): a 1200 × 630 JPEG of our
+   * own work (scripts/agent-tools/share-cards.mjs), and then the `cover` shows
+   * our work too. Without it, both come from the hero
+   * (public/case-studies/og/<slug>.jpg).
+   */
+  share?: { src: string; alt: string };
   /** Card image for the hub + home */
   cover: CaseImage;
   chapters: CaseChapter[];
@@ -736,7 +747,8 @@ const xale: CaseStudy = {
     { name: "Adi Group of Institutions", kind: "Training institutes", place: "Kochi" },
     { name: "Grow Learn", kind: "Online academy", place: "Kozhikode" },
   ],
-  usedByNote: "Teams using Xale, as reported by Xale · Sep 2026",
+  // VONA's use of Xale comes from our founder's VONA brief (vona.md founder answers), not from Xale's list
+  usedByNote: "Teams using Xale, as reported by Xale; VONA School of Design, as reported by our team · Sep 2026",
   cta: {
     eyebrow: "Build something like Xale",
     title: "Need a CRM that fits how your team really sells?",
@@ -749,7 +761,7 @@ const xale: CaseStudy = {
     publisher: "Xale Private Limited",
   },
   published: "2026-09-29",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— Clarix Education ———————————————————————— */
@@ -1384,7 +1396,6 @@ const diyes: CaseStudy = {
     alt: "DiYES International School admissions page: the curriculum took 5 years to build, your child gets it from day one",
     caption: `${DIYES_PAGE}, September 2026`,
     position: "left top",
-    live: "diyes",
   },
   heroSide: {
     src: "/case-studies/diyes/diyes-hero-mobile.webp",
@@ -1393,7 +1404,6 @@ const diyes: CaseStudy = {
     kind: "screenshot",
     alt: "The DiYES admissions page on a phone, with a Call Now, WhatsApp and Enquire bar",
     caption: "The same page on a phone",
-    live: "diyes",
   },
   cover: {
     src: "/case-studies/diyes/diyes-hero-desktop.webp",
@@ -1402,7 +1412,6 @@ const diyes: CaseStudy = {
     kind: "screenshot",
     alt: "DiYES International School admissions landing page on desktop",
     position: "left top",
-    live: "diyes",
   },
   chapters: [
     {
@@ -1611,7 +1620,8 @@ const vona: CaseStudy = {
   // the credits name vonasod.com as VONA's own site, never "Live at" (we did not build or run it)
   urlTitle: "Client's site",
   kind: "Client",
-  status: "Live",
+  // a finished 45-day sprint, and the site we'd point to isn't ours: never "Live"
+  status: "Delivered",
   tagline: "A 45-day Meta ads sprint for a new design school in Calicut",
   oneLiner:
     "A 45-day Meta ads sprint, video creatives and offer advice for a new design school in Calicut: 50+ admissions on ₹1.5 lakh of ads, as reported by our team.",
@@ -1661,12 +1671,19 @@ const vona: CaseStudy = {
     caption: "Our Meta ad",
     position: "center 20%",
   },
+  // the hero is VONA's own site (not ours): shares, the Article image and every card show our ads
+  // instead, three frames with no claim on screen (never the "Guaranteed" internship frame)
+  share: {
+    src: "/case-studies/og/vona-school-of-design.jpg",
+    alt: "Three frames from our Meta ads for VONA School of Design, reading GCC, Admissions open and Real Projects, on VONA's red",
+  },
+  // made by scripts/agent-tools/share-cards.mjs: the share card's three frames, with GCC in the middle (cards crop the middle)
   cover: {
-    src: `${VONA_DIR}/site-home-desktop.webp`,
+    src: `${VONA_DIR}/vona-ad-frames.webp`,
     width: 2000,
     height: 1250,
-    kind: "screenshot",
-    alt: "VONA School of Design website on desktop",
+    kind: "frame",
+    alt: "Three frames from our Meta ads for VONA School of Design: Admissions open, GCC and Real Projects, on VONA's red",
     position: "center",
   },
   chapters: [
@@ -1738,9 +1755,9 @@ const vona: CaseStudy = {
       eyebrow: "The leads",
       title: "Every enquiry in Xale, the CRM from our own house.",
       body:
-        "Ads only pay off if someone follows up. VONA's team managed its leads in Xale, the CRM built by the team behind Marketlube for colleges, academies and study abroad teams, so enquiries from the ads sat in one shared place, not in personal phones and chat threads.\n\nOn a 45-day clock, a lead that waits goes cold, so the follow-up had to be as organised as the ads. Xale is built for exactly that: every enquiry gets an owner, a stage and a next follow-up, the same way it works for the consultancies and colleges that run on it.",
+        "Ads only pay off if someone follows up. VONA's leads were managed in Xale, the CRM built by the team behind Marketlube for colleges, academies and study abroad teams, so enquiries from the ads sat in one shared place, not in personal phones and chat threads.\n\nOn a 45-day clock, a lead that waits goes cold, so the follow-up had to be as organised as the ads. Xale is built for exactly that: every enquiry gets an owner, a stage and a next follow-up, the same way it works for the consultancies and colleges that run on it.",
       points: [
-        "Leads managed by VONA's own team, in Xale",
+        "Every lead managed in Xale",
         "Built by the team behind Marketlube, for education",
         "One shared list, not scattered phones and chats",
       ],
@@ -1751,7 +1768,7 @@ const vona: CaseStudy = {
         height: 900,
         kind: "screenshot",
         alt: "Xale CRM homepage: turn Meta and WhatsApp enquiries into enrolled students",
-        caption: "Xale, the CRM VONA's team used for its leads. xale.in, September 2026",
+        caption: "Xale, the CRM where VONA's leads were managed. xale.in, September 2026",
         live: "xale",
       },
       second: {
@@ -1858,7 +1875,7 @@ const vona: CaseStudy = {
       {
         title: "Leads & spend",
         items: [
-          "Leads managed by VONA's team in Xale",
+          "Leads managed in Xale",
           "₹1.5 lakh of media spend, all on Meta",
           "Our services billed separately from the media",
         ],
@@ -1890,7 +1907,7 @@ const vona: CaseStudy = {
   related: {
     href: "/case-studies/xale",
     label: "Xale CRM case study",
-    text: "VONA's team managed its leads in Xale, the CRM built by the team behind Marketlube.",
+    text: "VONA's leads were managed in Xale, the CRM built by the team behind Marketlube.",
   },
   entity: {
     type: "EducationalOrganization",
@@ -1909,7 +1926,7 @@ const vona: CaseStudy = {
     founders: ["Navex Design Studio", "Alayam Vector Onset", "Ozora Design Hub", "Design Vihara Atelier"],
   },
   published: "2026-09-30",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— Bosq (3D chair films) ———————————————————————— */
@@ -2414,9 +2431,9 @@ const skymark: CaseStudy = {
     },
     {
       eyebrow: "Events",
-      title: "How do you film a study abroad conclave?",
+      title: "Why does a study abroad conclave need video twice?",
       body:
-        "Skymark runs study abroad events it calls the Abroad Edu Conclave: a hotel ballroom full of students, universities at their own tables under their banners, and speakers on stage. An event like that needs video twice. Before, to fill the room. After, to show the room to everyone who wasn't in it.\n\nFor the 2024 edition we made a vertical promo reel with a presenter, the conclave logo, the venue and the date, 14\u00a0December. And we filmed a conclave itself: the rows of students, the banners, the talks, closing on the Skymark logo. The film is landscape, so it works on a big screen as well as a phone.",
+        "Skymark runs study abroad events it calls the Abroad Edu Conclave: a hotel ballroom full of students, universities at their own tables under their banners, and speakers on stage. An event like that needs video twice. Before, to fill the room. After, to show the room to everyone who wasn't in it.\n\nTwo pieces from those events have been in our portfolio since January 2025: a vertical promo reel for the 2024 edition, with a presenter, the conclave logo, the venue and the date, 14\u00a0December, and a film from a conclave itself: the rows of students, the banners, the talks, closing on the Skymark logo. The film is landscape, so it works on a big screen as well as a phone.",
       points: [
         "A vertical promo reel for the Abroad Edu Conclave 2024",
         "A landscape film from a conclave, closing on the Skymark logo",
@@ -2532,7 +2549,7 @@ const skymark: CaseStudy = {
           "60+ video creatives a month, reported by our team",
           "Presenter-led reels on countries, courses and intakes",
           "Social media creatives for Skymark's pages",
-          "Event promos and a conclave film",
+          "A conclave promo and film, in our portfolio since January 2025",
         ],
       },
       {
@@ -2596,7 +2613,7 @@ const skymark: CaseStudy = {
     address: { locality: "Manjeri", region: "Kerala", country: "IN" },
   },
   published: "2026-09-30",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— Luxart Builders ———————————————————————— */
@@ -2781,7 +2798,7 @@ const luxart: CaseStudy = {
       eyebrow: "Meta ads",
       title: "What do Luxart's live ads say?",
       body:
-        "Who they're for, in the first line: families planning a big house. Our team reports running Luxart's Meta ads. Meta's public Ad Library shows Luxart's live ads, though not who made them: on 30 Sep 2026 it listed four active video ads from the Luxart Builders page, all started on 28 Sep 2026, on Facebook, Instagram and Messenger. Two open with “Planning to build a home above 3,000 sq. ft.?” and the other two offer “design, planning, and construction under one roof” for homes of 3,000 square feet and more.\n\nEach one is a vertical video of about half a minute, with a presenter outside a finished villa or inside finished rooms, and each ends in a “Sign up” form that opens inside Facebook or Instagram. A homeowner planning something smaller scrolls on, and that's the point: the sales team's calls go to enquiries that fit.",
+        "Who they're for, in the first line: families planning a big house. Our team reports that we ran Luxart's Meta ads. Meta's public Ad Library shows Luxart's live ads, though not who made them: on 30 Sep 2026 it listed four active video ads from the Luxart Builders page, all started on 28 Sep 2026, on Facebook, Instagram and Messenger. Two open with “Planning to build a home above 3,000 sq. ft.?” and the other two offer “design, planning, and construction under one roof” for homes of 3,000 square feet and more.\n\nEach one is a vertical video of about half a minute, with a presenter outside a finished villa or inside finished rooms, and each ends in a “Sign up” form that opens inside Facebook or Instagram. A homeowner planning something smaller scrolls on, and that's the point: the sales team's calls go to enquiries that fit.",
       points: [
         "Homes of 3,000 square feet and more, named in the first line",
         "Vertical video, about half a minute each",
@@ -2800,7 +2817,7 @@ const luxart: CaseStudy = {
       eyebrow: "The reels",
       title: "What do the walkthrough reels show?",
       body:
-        "Finished homes, room by room, the way a visitor would walk through them. On the website we built, five vertical walkthroughs play in a gallery on the home page.\n\nVideo is part of our work for Luxart, as reported by our team, and the site gives it a section of its own, “Explore Our World of Design”. Some reels are pure walkthroughs, with nobody on screen: a staircase, a window seat, a lounge, a kitchen. Others have a presenter explaining one decision in Malayalam, like how big a bedroom should be, with the sizes on screen. The Luxart mark sits in the corner of each one, and the web address runs along the bottom.",
+        "Finished homes, room by room, the way a visitor would walk through them. On the website we built, five vertical walkthroughs play in a gallery on the home page.\n\nVideo was part of our work for Luxart, as reported by our team, and the site gives it a section of its own, “Explore Our World of Design”. Some reels are pure walkthroughs, with nobody on screen: a staircase, a window seat, a lounge, a kitchen. Others have a presenter explaining one decision in Malayalam, like how big a bedroom should be, with the sizes on screen. The Luxart mark sits in the corner of each one, and the web address runs along the bottom.",
       films: {
         items: [
           luxReel("interior-walkthrough", {
@@ -2829,7 +2846,7 @@ const luxart: CaseStudy = {
       eyebrow: "Instagram",
       title: "What does a month of Luxart's Instagram look like?",
       body:
-        "Instagram management is part of our scope, as reported by our team. In September 2026, @luxart_builders posted 12 reels between the 4th and the 29th, about one every two days.\n\nThey follow a clear pattern. Walkthroughs of finished homes, with the architect credited on screen. Reels from live sites under the line “the art of building”, from piling rigs to laterite walls. Short explainers on materials, like the kinds of laterite stone used in Kerala houses. And now and then the printed brochure, or the presenter at a hand-carved front door.\n\nEvery caption carries the same line, “Expert guidance to find your ideal designer”, and a way to reach Luxart on WhatsApp. On 30 Sep 2026 the account had 4,997 followers, and a sister account, @luxart_homes, shares many of the reels as collaborations.",
+        "Instagram management was part of our scope, as reported by our team. In September 2026, @luxart_builders posted 12 reels between the 4th and the 29th, about one every two days.\n\nThey follow a clear pattern. Walkthroughs of finished homes, with the architect credited on screen. Reels from live sites under the line “the art of building”, from piling rigs to laterite walls. Short explainers on materials, like the kinds of laterite stone used in Kerala houses. And now and then the printed brochure, or the presenter at a hand-carved front door.\n\nEvery caption carries the same line, “Expert guidance to find your ideal designer”, and a way to reach Luxart on WhatsApp. On 30 Sep 2026 the account had 4,997 followers, and a sister account, @luxart_homes, shares many of the reels as collaborations.",
       gallery: {
         items: [
           luxCover(
@@ -2948,7 +2965,7 @@ const luxart: CaseStudy = {
     address: { street: "HiLITE Business Park", locality: "Kozhikode", region: "Kerala", country: "IN" },
   },
   published: "2026-09-30",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— Yesjay Associates ———————————————————————— */
@@ -3000,12 +3017,15 @@ const yesjay: CaseStudy = {
     live: "yesjay",
   },
   heroSide: {
-    src: `${YJ_DIR}/yesjay-site-home-390.webp`,
+    // re-captured 1 Oct 2026 on the carousel's first slide, a second after load (the old still caught
+    // the third slide mid-fade: a washed-out handshake and "Your t..."); the crop keeps the headline
+    src: `${YJ_DIR}/yesjay-site-home-390-skyline.webp`,
     width: 780,
     height: 1688,
     kind: "screenshot",
-    alt: "The Yesjay Associates home page on a phone: Kerala's Leading Consultancy, Lead the Change. We'll Power It",
+    alt: "The Yesjay Associates home page on a phone: Kerala's Leading Consultancy, Lead the Change. We'll Power It, over a city skyline at dusk, with a Learn more button",
     caption: "On a phone",
+    position: "center 80%",
     // no `live` here until the phone capture is redone: it opens on a half-drawn headline and a blank screen
   },
   cover: {
@@ -3128,10 +3148,17 @@ const yesjay: CaseStudy = {
       tile: { big: "26 of 26", small: `pages prerendered and served ready-made (our count, ${YJ_CHECKED})` },
     },
     {
-      eyebrow: "What's next",
-      title: "What would make yesjay.in easier to find?",
+      // advice for the next client, like every other study; never a public list of the site's gaps (not approved by Yesjay)
+      eyebrow: "For the next firm",
+      title: "What we'd tell another professional firm.",
       body:
-        "Search basics, page by page: a title and description written for each of the 14 services, addresses that use words rather than numbers, a sitemap, and structured data with the firm's branches and services, so a search for NRI tax help in Kerala lands on the exact page.\n\nThen lighter films. The hero and client films are the heaviest part of the site, so on a phone they're the first thing to shrink, with a still frame first and the film only when it's needed. Both are jobs we'd take on next.",
+        "Build the site around the services, not the firm. People rarely search for a firm first; they search for the help they need, like an NRI tax return or a GST registration, so each service deserves a page of its own that explains it plainly and offers a consultation on the spot.\n\nThen make asking easy, and bring every enquiry in already sorted. And when a site is rebuilt, send every old address to its new page, so years of links still land somewhere useful.",
+      points: [
+        "A page for each service, in plain words",
+        "A consultation one tap away",
+        "Enquiries sorted before they arrive",
+        "Old addresses sent to their new pages",
+      ],
     },
   ],
   features: {
@@ -3201,7 +3228,7 @@ const yesjay: CaseStudy = {
     address: { locality: "Aluva", region: "Kerala", country: "IN" },
   },
   published: "2026-09-30",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— Big Deals Realtors ———————————————————————— */
@@ -3284,12 +3311,19 @@ const bigDeals: CaseStudy = {
     "A presenter on a balcony above the river in Feroke, with boats moored below, in Big Deals' Sobha Bellevue film",
     "The river at Feroke",
   ),
+  // the hero is Big Deals' own location films (none confirmed as ours): shares, the Article image and
+  // every card show the Instagram feed we made instead (our portfolio mockup; its bio's claim and
+  // address and the posts' phone numbers blurred, share-cards.mjs)
+  share: {
+    src: "/case-studies/og/big-deals-realtors.jpg",
+    alt: "The Instagram feed we made for Big Deals on a phone: blue and white listing posts with prices, and Malayalam question posts",
+  },
   cover: {
-    src: `${BD_DIR}/bigdeals-location-frames.webp`,
-    width: 2160,
-    height: 1280,
+    src: `${BD_DIR}/bigdeals-our-feed.webp`,
+    width: 1080,
+    height: 1080,
     kind: "screenshot",
-    alt: "Frames from Big Deals' location films at Prestige Ocean Pearl and Sobha Bellevue",
+    alt: "The Instagram feed we made for Big Deals, on a phone: blue and white listing posts and Malayalam question posts, from our portfolio",
     position: "center",
   },
   chapters: [
@@ -3506,7 +3540,7 @@ const bigDeals: CaseStudy = {
     address: { locality: "Kozhikode", region: "Kerala", country: "IN" },
   },
   published: "2026-09-30",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— Hiline Developers ———————————————————————— */
@@ -3574,7 +3608,7 @@ const hiline: CaseStudy = {
   services: ["social-media-marketing", "performance-marketing", "web-development", "ui-ux-design"],
   markets: ["kerala"],
   facts: [
-    { label: "Client", value: "Hiline Developers, Pantheerankavu, Kozhikode" },
+    { label: "Client", value: "Hiline Developers, Kozhikode (Calicut)" },
     { label: "Builds", value: "Homes, villas, commercial buildings and interiors" },
     {
       label: "Our work",
@@ -3605,12 +3639,18 @@ const hiline: CaseStudy = {
     "Inside a Hiline home: a double-height living room with a dining table, and a kitchen behind a wooden shelf wall",
     "a living room from Hiline's reel of 25 Jun 2024",
   ),
+  // the hero is Hiline's own reels (none confirmed as ours): shares, the Article image and every card
+  // show the first website we designed and built instead (our portfolio mockups, share-cards.mjs)
+  share: {
+    src: "/case-studies/og/hiline-developers.jpg",
+    alt: "Hiline's first website, which we designed and built, on a laptop and a phone: Your Dream Place over a villa at dusk, and a property management section",
+  },
   cover: {
-    src: `${HIL_DIR}/hiline-reel-homes-2024-2025.webp`,
-    width: 2160,
+    src: `${HIL_DIR}/hiline-first-site-laptop-square.webp`,
+    width: 1280,
     height: 1280,
     kind: "screenshot",
-    alt: "Frames from Hiline Developers' home-tour reels: a staircase, a white two-storey house and a bedroom",
+    alt: "Hiline's first website on a laptop, from our portfolio: Your Dream Place in light serif capitals over a white villa at dusk",
     position: "center",
   },
   chapters: [
@@ -3618,12 +3658,11 @@ const hiline: CaseStudy = {
       eyebrow: "The builder",
       title: "Who is Hiline Developers?",
       body:
-        "Hiline Developers is a construction company in Kozhikode (Calicut), Kerala. From its office on the NH Bypass at Pantheerankavu, it builds homes for families across the state, along with commercial buildings, interiors and villa projects of its own. Its Instagram bio sums up the business as “Residential | Commercial | Interiors”, and the line under its logo reads “Building Your Tomorrow”.\n\nOn its own website, Hiline counts more than 100 projects, and its project list runs from Olavanna, Thondayad and Palazhi in Calicut to Vadakara, Kannur, Thrissur, Kottayam and Varkala. The same company appears as Hiline Construction on Facebook and Google Maps, and as @hiline.developers on Instagram.",
+        "Hiline Developers is a construction company in Kozhikode (Calicut), Kerala. It builds homes for families across the state, along with commercial buildings, interiors and villa projects of its own. Its Instagram bio sums up the business as “Residential | Commercial | Interiors”, and the line under its logo reads “Building Your Tomorrow”.\n\nOn its own website, Hiline counts more than 100 projects, and its project list runs from Olavanna, Thondayad and Palazhi in Calicut to Vadakara, Kannur, Thrissur, Kottayam and Varkala. The same company appears as Hiline Construction on Facebook and Google Maps, and as @hiline.developers on Instagram.",
       points: [
         "Homes for families across Kerala",
         "Commercial buildings, interiors and property management",
         "Villa projects of its own in Kozhikode",
-        "An office on the NH Bypass at Pantheerankavu",
       ],
       image: {
         src: `${HIL_DIR}/hiline-reel-blueprint-to-reality-2025-10-24.webp`,
@@ -3820,7 +3859,7 @@ const hiline: CaseStudy = {
     address: { locality: "Kozhikode", region: "Kerala", country: "IN" },
   },
   published: "2026-09-30",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— ReelsBuddy ———————————————————————— */
@@ -4109,14 +4148,15 @@ const zajel: CaseStudy = {
   oneLiner:
     "A customs portal and an app we designed for ZAJEL, a Dubai courier since 2008, the new website we built, and its AI film, creatives, SEO and IT support.",
   summary:
-    "ZAJEL has moved documents and parcels across the UAE since 2008, from Emirates IDs and passports to express delivery, freight and customs clearance. For ZAJEL we designed the portal its clients use for customs documents with Dubai Customs and supported its development, designed the ZAJEL app and supported its build, and designed and built a new website that launches soon. Around them run an AI brand film, creatives, SEO, branding and day-to-day IT support.",
+    "ZAJEL has moved documents and parcels across the UAE since 2008, from Emirates IDs and passports to express delivery, freight and customs clearance. For ZAJEL we designed the portal its clients use for customs documents with Dubai Customs and supported its development, designed the ZAJEL app and supported its build, and designed and built a new website that launches soon. Around them run an AI brand film, creatives, SEO, branding and IT support.",
   seo: {
     title: "ZAJEL, Dubai: customs portal, app & website",
     description:
       "How Marketlube works with ZAJEL, a Dubai courier since 2008: the customs portal and app we designed, a new website we built, an AI film, SEO and IT support.",
   },
   industry: { label: "Logistics & courier" },
-  services: ["custom-software-development", "ui-ux-design", "web-development", "ai-video-production", "seo", "it-support", "branding"],
+  // no "branding": the page doesn't claim ZAJEL's identity, so it isn't proof on /services/branding (the chapter stays)
+  services: ["custom-software-development", "ui-ux-design", "web-development", "ai-video-production", "seo", "it-support"],
   markets: ["uae"],
   facts: [
     { label: "Client", value: "ZAJEL Courier Services, Dubai" },
@@ -4298,16 +4338,11 @@ const zajel: CaseStudy = {
       },
     },
     {
-      eyebrow: "Creatives and design",
-      title: "Creatives and design, from the same team.",
-      body:
-        "We make ZAJEL's creatives and design work too.",
-    },
-    {
-      eyebrow: "Branding",
+      // creatives fold in here until there are creatives to show (no one-line chapter)
+      eyebrow: "Creatives and branding",
       title: "One ZAJEL, wherever it shows up.",
       body:
-        "The portal, the app, the website, the film and the creatives should all read as one company. We look after how ZAJEL's brand shows up across every one of them.",
+        "We make ZAJEL's creatives and design work as well. The portal, the app, the website, the film and those creatives should all read as one company, so we look after how ZAJEL's brand shows up across every one of them.",
     },
     {
       eyebrow: "SEO",
@@ -4317,9 +4352,10 @@ const zajel: CaseStudy = {
     },
     {
       eyebrow: "IT support",
-      title: "Day-to-day IT, on UAE hours.",
+      // the founder said "IT support": no "day-to-day" and no hours promised until the scope is confirmed (zajel.md §H.6)
+      title: "IT support, from the same team.",
       body:
-        "We support ZAJEL's team with day-to-day IT from our Calicut office, which runs 90 minutes ahead of Dubai, so the portal, the app and the website have one team behind them.",
+        "We handle ZAJEL's IT support from our Calicut office, which runs 90 minutes ahead of Dubai, so the portal, the app and the website have one team behind them.",
     },
   ],
   rankings: [],
@@ -4351,10 +4387,10 @@ const zajel: CaseStudy = {
   presence: {
     title: "A Kerala team, on UAE time.",
     body:
-      "Calicut is 90 minutes ahead of Dubai, so our working day overlaps ZAJEL's almost completely. Design, development, IT support and marketing sit in one team, so the portal, the app, the website and search don't drift apart, and we fly in for kick-offs and launches.",
+      "Calicut is 90 minutes ahead of Dubai, so our working day overlaps ZAJEL's almost completely. Design, development, IT support and marketing sit in one team, so the portal, the app, the website and search don't drift apart, and we can travel for kick-offs and launches when the work needs it.",
     points: [
       "A 10 am call in Business Bay is 11:30 am in Calicut",
-      "No borrowed Dubai address: we travel for kick-offs and shoots",
+      "No borrowed Dubai address: we can travel for kick-offs and shoots",
       // the Gulf work itself is the two cards beside this list (Tea Today, Tailor on Wheels)
     ],
     work: [
@@ -4393,7 +4429,7 @@ const zajel: CaseStudy = {
     foundingDate: "2008",
   },
   published: "2026-09-29",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— TasHeel Moral Academy (marketing and Instagram growth) ———————————————————————— */
@@ -4408,6 +4444,8 @@ const tasheel: CaseStudy = {
   org: "TasHeel International Moral Academy",
   url: "https://www.instagram.com/tasheelmoralacademy/",
   urlLabel: "@tasheelmoralacademy",
+  // an Instagram account, not a website we run: never "Live at"
+  urlTitle: "On Instagram",
   kind: "Client",
   status: "Live",
   tagline: "Marketing and Instagram growth for an online madrasa",
@@ -4608,7 +4646,7 @@ const tasheel: CaseStudy = {
     lead: "We plan the content, make the videos and post on a rhythm people come back for, in Malayalam and English, with ads where they pay their way. Tell us about your brand and we'll show you the plan.",
   },
   published: "2026-09-29",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— Willmount (Instagram growth) ———————————————————————— */
@@ -4619,8 +4657,10 @@ const willmount: CaseStudy = {
   org: "Willmount Pvt. Ltd.",
   url: "https://www.instagram.com/willmount_/",
   urlLabel: "@willmount_",
+  // neutral, like Hiline and Big Deals: nothing implies the work is ongoing, and nothing says it ended
+  urlTitle: "On Instagram",
   kind: "Client",
-  status: "Live",
+  status: "Delivered",
   tagline: "Instagram growth for experiential stays in Kerala's hills",
   oneLiner:
     "Instagram growth for a Kerala stays brand, with story-led posts that sold the view first, and 119,416 followers on 29 Sep 2026.",
@@ -4744,7 +4784,7 @@ const willmount: CaseStudy = {
     lead: "We plan the feed around your place, design the posts and keep your offers and direct-booking links in view. Tell us about your property and we'll show you the plan.",
   },
   published: "2026-09-29",
-  modified: "2026-09-30",
+  modified: "2026-10-01",
 };
 
 /* ———————————————————————— Exports ———————————————————————— */

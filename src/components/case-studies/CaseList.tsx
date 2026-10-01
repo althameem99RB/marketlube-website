@@ -4,7 +4,8 @@
  * status, name, one-liner and the services in plain text. Whole entry is one
  * link; hover = 1.03 image zoom + name underline + arrow nudge (≤ 220 ms).
  * Phones (< 768): each group is a SwipeRail (one entry + the next peeking,
- * progress + counter); every entry stays in the list and in the HTML. md
+ * progress + counter) right under its title, the lead after it; every
+ * entry stays in the list and in the HTML. md
  * up: the 2-up grid. An odd-sized group opens with one feature entry
  * across the full width (lg: big capture left, text right), so the 2-up rows
  * below always close even (five client stories = 1 + 2 + 2, no orphan).
@@ -67,28 +68,36 @@ export function CaseList({
       ))}
     </SwipeRail>
   );
+  // Phones: the title, then the stories, then the lead (proof before prose: the first card's
+  // picture reaches the first screen). md up: title and lead, then the stories, as before. The
+  // DOM keeps title, lead, stories; only the phone order moves (grid `order`).
   const body = (
     <section aria-labelledby={id} className="container-wide section-y-tight">
-      <InView className={cn(s.reveal, "grid gap-4 border-t border-line pt-8 lg:grid-cols-12 lg:gap-12")}>
-        <div className={cn(s.rise, "lg:col-span-6")}>
-          <Marker color={color}>{label}</Marker>
-          <h2 id={id} className="mt-4 max-w-[18ch] text-balance text-h2 text-fg">
-            {title}
-          </h2>
-        </div>
-        <div className={cn(s.rise, "lg:col-span-6 lg:self-end")}>
-          <p className="max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2">{lead}</p>
-          {/* the living covers' Pause: its row is reserved, so nothing moves when it appears after load */}
-          {live.size ? (
-            <div className="mt-3 flex h-5 items-center">
-              <LiveControl />
-            </div>
-          ) : null}
-        </div>
-      </InView>
-      <InView className={cn(s.reveal, "mt-8 md:mt-10")}>
-        {live.size ? <SiteScrollGroup mode="relay">{rail}</SiteScrollGroup> : rail}
-      </InView>
+      <div className="grid grid-cols-1 border-t border-line pt-8 lg:grid-cols-12 lg:gap-x-12">
+        <InView className={cn(s.reveal, "min-w-0 lg:col-span-6")}>
+          <div className={s.rise}>
+            <Marker color={color}>{label}</Marker>
+            <h2 id={id} className="mt-4 max-w-[18ch] text-balance text-h2 text-fg">
+              {title}
+            </h2>
+          </div>
+        </InView>
+        <InView className={cn(s.reveal, "mt-4 min-w-0 max-md:order-last max-md:mt-6 lg:col-span-6 lg:mt-0 lg:self-end")}>
+          <div className={cn(s.rise, "flex flex-col")}>
+            <p className="max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2">{lead}</p>
+            {/* the living covers' Pause: its row is reserved, so nothing moves when it appears after
+                load (phones: right under the stories it pauses, above the lead) */}
+            {live.size ? (
+              <div className="mt-3 flex h-5 items-center max-md:order-first max-md:mb-4 max-md:mt-0">
+                <LiveControl />
+              </div>
+            ) : null}
+          </div>
+        </InView>
+        <InView className={cn(s.reveal, "mt-8 min-w-0 md:mt-10 lg:col-span-12")}>
+          {live.size ? <SiteScrollGroup mode="relay">{rail}</SiteScrollGroup> : rail}
+        </InView>
+      </div>
     </section>
   );
   return live.size ? <MotionGroup>{body}</MotionGroup> : body;
@@ -113,9 +122,10 @@ function Entry({ cs, n, feature = false, live }: { cs: CaseStudy; n: number; fea
       )}
       style={{ "--i": n } as CSSProperties}
     >
+      {/* phones: the word tile takes 40% so a caption's longest word ("admissions") fits at 344 px */}
       <span
         className={cn(
-          "grid h-[clamp(14rem,26vw,25rem)] grid-cols-[minmax(0,1fr)_34%] gap-2",
+          "grid h-[clamp(14rem,26vw,25rem)] grid-cols-[minmax(0,1fr)_40%] gap-2 sm:grid-cols-[minmax(0,1fr)_34%]",
           feature && "md:h-[clamp(18rem,30vw,28rem)] lg:col-span-8 lg:grid-cols-[minmax(0,1fr)_30%]",
         )}
       >
@@ -142,7 +152,7 @@ function Entry({ cs, n, feature = false, live }: { cs: CaseStudy; n: number; fea
           ) : null}
         </span>
         <span
-          className="@container flex flex-col justify-between overflow-hidden rounded-[10px] p-3.5 sm:p-4"
+          className="@container flex flex-col justify-between overflow-hidden rounded-[10px] p-3 sm:p-4"
           style={{ background: cs.color, color: cs.ink }}
         >
           <span className="text-[0.75rem] font-medium leading-snug opacity-75 sm:text-[0.8125rem]">{cs.word.small}</span>

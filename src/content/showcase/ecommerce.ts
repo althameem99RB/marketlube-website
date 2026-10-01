@@ -12,6 +12,15 @@
  *   clients' own claims, not ours.
  * - Screenshots were captured 2026-09-28 (public/work/ecommerce/). The long
  *   home captures deliberately end before demo copy and placeholder ratings.
+ * - A store whose site is on hold in the capture manifest (src/lib/site-captures.ts
+ *   `hold`: Furnixr, whose live store still shows hard-coded reviews, a 4.7/5
+ *   rating on every product and "Only 1 left" on every card) is left out of
+ *   `realStores` on the live site: no stills, no "Visit store", no card on the
+ *   home page or the service page. The review copy keeps it. The hold lifts
+ *   with the manifest's, once the founder has had the store fixed.
+ * - `platform` prints only what is confirmed: Proteinuts' Shopify is still
+ *   unverified (real.ts `stackUnverified`, PENDING #23), so it reads
+ *   "Online store" until the founder confirms the stack.
  *
  * CONCEPT stores (`concept: true`)
  * - Proposals that show how we'd approach a category. They are never client
@@ -22,6 +31,7 @@
  */
 import type { MediaKey } from "@/content/media";
 import { IS_LIVE } from "@/lib/env";
+import { siteCaptures } from "@/lib/site-captures";
 
 /** A capture in /public (known size, so next/image can lay it out) */
 export interface StoreShot {
@@ -102,7 +112,7 @@ const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
 
 /* ——————————————————————— Real stores (real first, live first) ——————————————————————— */
 
-export const realStores: RealStore[] = [
+const realStoreList: RealStore[] = [
   {
     slug: "the-healthy-sugar-company",
     name: "The Healthy Sugar Company",
@@ -152,7 +162,8 @@ export const realStores: RealStore[] = [
     slug: "proteinuts",
     name: "Proteinuts Store",
     // no public URL recorded: add `url` + `domain` once the founder confirms one
-    platform: "Shopify", // verify: listed in the project's stack, still marked "verify" in real.ts
+    // Shopify is unconfirmed (real.ts stackUnverified, PENDING #23): restore it only with the founder's word
+    platform: "Online store",
     category: "Peanut butter",
     market: "Kerala",
     scope: "Design + build", // founder-reported
@@ -162,6 +173,14 @@ export const realStores: RealStore[] = [
     palette: { panel: "#9ccc3c", ink: "#0b0d12" },
   },
 ];
+
+/** Stores whose site the capture manifest holds off the live site (its `hold`, by store slug or project) */
+const HELD = new Set(siteCaptures.filter((c) => c.hold).flatMap((c) => [c.slug, ...(c.project ? [`/work/${c.project}`] : [])]));
+
+/** What pages render: on the live site, no store that is on hold (Furnixr until its store is fixed) */
+export const realStores: RealStore[] = IS_LIVE
+  ? realStoreList.filter((st) => !HELD.has(st.slug) && !(st.href && HELD.has(st.href)))
+  : realStoreList;
 
 /* ——————————————————————— Concept stores (proposals, never client work) ——————————————————————— */
 

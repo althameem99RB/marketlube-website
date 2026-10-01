@@ -16,8 +16,21 @@ import { useRouter } from "next/navigation";
 import { setGate, wireControls } from "@/components/work-slider/motion-store";
 import type { ClientSite } from "@/lib/work-slides";
 import type { Ask } from "./cta-asks";
+import type { MoreSlide } from "./cta-runtime";
 
-export function CtaIsland({ phones, asks }: { phones: ClientSite[]; asks: Ask[] }) {
+export function CtaIsland({
+  phones,
+  asks,
+  more = [],
+  sizes = "",
+}: {
+  phones: ClientSite[];
+  asks: Ask[];
+  /** the column's pieces past the server HTML's first few (the runtime adds them) */
+  more?: MoreSlide[];
+  /** the column's image sizes */
+  sizes?: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const router = useRouter();
 
@@ -67,7 +80,7 @@ export function CtaIsland({ phones, asks }: { phones: ClientSite[]; asks: Ask[] 
         if (!entries.some((e) => e.isIntersecting)) return;
         near.disconnect();
         void import("./cta-runtime").then(({ bootCta }) => {
-          if (!dead) stop = bootCta(root, { phones, asks }, (href) => router.push(href));
+          if (!dead) stop = bootCta(root, { phones, asks, more, sizes }, (href) => router.push(href));
         });
       },
       { rootMargin: "100% 0px" },

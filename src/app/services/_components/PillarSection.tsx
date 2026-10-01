@@ -21,6 +21,22 @@ import { INK, TONES, lookFor } from "./looks";
 import { PicFill, WordTile } from "./pic";
 import css from "./pillar.module.css";
 
+/**
+ * The keyword line with its hyphenated words kept whole ("e-commerce" never
+ * breaks as "e- / commerce"); the text itself is unchanged for search.
+ */
+function keepWords(line: string) {
+  return line.split(/(\S*\w-\w\S*)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** Pillar block colours — the same as the home services section */
 export const PILLAR_BLOCK: Record<PillarKey, string> = {
   grow: "#c6f432",
@@ -40,14 +56,15 @@ export function PillarSection({ pillar, items }: { pillar: PillarKey; items: Ser
       className="container-x section-y-tight max-sm:scroll-mt-[calc(var(--nav-h)+3.5rem)] max-sm:pb-4 max-sm:pt-7"
     >
       <div className="grid gap-4 sm:gap-6 md:grid-cols-12 md:items-end md:gap-8">
-        <div className="relative aspect-[7/2] overflow-hidden rounded-[8px] sm:aspect-[16/9] sm:rounded-[10px] md:col-span-5 md:aspect-[4/3] lg:col-span-4 lg:aspect-[16/10]">
+        {/* 640–767 (Fold open, small tablets): a 3:1 band, not a 16:9 slab across the whole width */}
+        <div className="relative aspect-[7/2] overflow-hidden rounded-[8px] sm:aspect-[3/1] sm:rounded-[10px] md:col-span-5 md:aspect-[4/3] lg:col-span-4 lg:aspect-[16/10]">
           <WordTile word={p.label.toLowerCase()} bg={PILLAR_BLOCK[pillar]} fg={INK} />
         </div>
         <Reveal className="min-w-0 md:col-span-7 lg:col-span-8 lg:pl-4">
           <p className="text-[0.9375rem] text-fg-3">{p.blurb}</p>
           <h2 id={`${pillar}-title`} className="mt-3 max-w-[22ch] text-h2 text-fg">
             <span className="sr-only">{p.label}: </span>
-            {copy.line}
+            {keepWords(copy.line)}
           </h2>
           <p className="mt-4 max-w-[52ch] text-lead text-fg-2 max-sm:mt-3 max-sm:text-[1rem] max-sm:leading-relaxed">{copy.body}</p>
         </Reveal>
@@ -61,7 +78,8 @@ export function PillarSection({ pillar, items }: { pillar: PillarKey; items: Ser
             <li
               key={service.slug}
               className="border-t border-line"
-              style={more > 0 ? ({ "--more": `"· +${more} more"` } as CSSProperties) : undefined}
+              // no-break spaces: "· +3 more" stays one piece, glued to the item before it
+              style={more > 0 ? ({ "--more": `"·\\00a0+${more}\\00a0more"` } as CSSProperties) : undefined}
             >
               <ServiceCard
                 variant="row"

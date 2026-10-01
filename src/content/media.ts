@@ -5,7 +5,8 @@
  *
  * `ratio` = width / height of the original (measured 2026-09-28).
  * Render through <CldImage> / cldUrl() so Cloudinary does f_auto/q_auto/w_.
- * Exception: stills added with local() (live-store screenshots) sit in
+ * Exception: stills added with local() (live-store screenshots, and a
+ * portfolio mockup re-exported with private details blurred) sit in
  * /public — cldSrc()/cldUrl() hand their path through unchanged.
  */
 import type { Film } from "@/content/types";
@@ -50,7 +51,8 @@ export const media = {
   kursiiPattern: img("v1738053036/kursii8_nuaaov.png", 1.429, "Kursii R-monogram repeat pattern in black and white"),
   kursiiFleet: img("v1738053038/kursii9_mtfibc.png", 1.247, "Kursii branded delivery truck and stationery set"),
   kursiiDining: img("v1738042792/1-09_qu6dfa.png", 1, "Kursii logo on a dining-room feature wall"),
-  kursiiWebChair: img("v1738042796/1-10_h23rwp.png", 1, "Kursii website on a laptop resting on an executive chair"),
+  // an identity mockup, not a website we built (no Kursii site exists): never caption it as web work
+  kursiiWebChair: img("v1738042796/1-10_h23rwp.png", 1, "Kursii identity mockup: the logo over a dining scene on a laptop, resting on an executive chair"),
   kursiiHighway: img("v1738042788/1-11_p2205l.png", 1, "Kursii 'All about seatings' highway billboard"),
   kursiiStationery: img("v1738042790/1-12_u07nkn.png", 1, "Kursii stationery on a timber-slat backdrop"),
   kursiiLogoWhite: img("v1738042783/1-07_hljlff.png", 1, "Kursii black wordmark on white"),
@@ -119,8 +121,9 @@ export const media = {
   /* ——— Websites ——— */
   skymarkLaptop: img("v1738043363/skymarkLap_sigdsf.jpg", 1, "Skymark study-abroad website on a laptop"),
   skymarkMobile: img("v1738043366/skymarkMob_totqdl.jpg", 1, "Skymark website on a phone"),
-  hilineLaptop: img("v1738043357/hilineLap_ricxmm.jpg", 1, "Hiline real-estate website on a laptop at dusk"),
-  hilineMobile: img("v1738043358/hilineMob_ytc9dj.jpg", 1, "Hiline real-estate website on a phone"),
+  // Hiline's FIRST website (ours, since replaced); today's hilinedevelopers.com is another team's, so always "first website"
+  hilineLaptop: img("v1738043357/hilineLap_ricxmm.jpg", 1, "Hiline's first website, which we designed and built, on a laptop: Your Dream Place over a white villa at dusk"),
+  hilineMobile: img("v1738043358/hilineMob_ytc9dj.jpg", 1, "Hiline's first website on a phone: the property management section and rounded project cards"),
 
   /* ——— Software / dashboards ——— */
   accoundingsDash: img("v1738043356/accoundings2_j5m31v.jpg", 1, "Branch accounts CRM dashboard on a MacBook"),
@@ -128,7 +131,10 @@ export const media = {
   performanceDash: img("v1738041273/perphomance_hgrxxe.png", 1, "Campaign performance dashboard on a laptop in blue light"),
 
   /* ——— Social media management ——— */
-  socialBigDeals: img("v1738042820/bigDeals_gl37l3.png", 1, "Big Deals Instagram profile on iPhone"),
+  // Our Jan 2025 mockup (Cloudinary v1738042820/bigDeals_gl37l3.png) with the bio's "No 1 RERA" claim and street
+  // address and the posts' phone numbers blurred (privacy first; the same file as the case study's card), as a
+  // JPEG so the /work page's share image still shows on LinkedIn
+  socialBigDeals: local("/work/social/big-deals-instagram-feed.jpg", 1, "Big Deals Instagram profile on an iPhone: listing, question and team posts (bio and phone numbers blurred)"),
   socialBlazeemco: img("v1738042821/blazeemco_phwwpy.png", 1, "Blazeemco Instagram profile on iPhone"),
   socialDefzen: img("v1738042822/defzen_ybrrtb.png", 1, "Defzen Instagram profile on iPhone"),
   socialShine: img("v1738042824/shine_jmekdf.png", 1, "Shine Instagram profile on iPhone"),
@@ -139,6 +145,8 @@ export const media = {
 
   /* ——— Service key visuals ——— */
   brandingKV: img("v1738041281/Branding_Designing_2_ztzq1r.png", 1, "Branding key visual of a phone with a brand app on green louvres"),
+  // Its phones show Hiline, Skymark and @willmount_ reels, one with a baby's face unblurred (the reelFamily reel):
+  // keep it off the pages until an edit blurs the child (privacy) and the founder confirms those reels are ours.
   videoKV: img("v1738040658/VideoProduction_2_zvlnlj.png", 1, "Video production key visual of phones showing brand films"),
   woodux: img("v1738043285/vdo5_oxww5h.png", 1.596, "Woodux brand sign hanging in a factory"),
 
@@ -147,7 +155,10 @@ export const media = {
   reelSkymarkIreland: vid("v1738043316/v-3_cyx8bx.mp4", 0.5625, "Skymark reel about studying in Ireland"),
   reelSkymarkScience: vid("v1738043323/v-13_q2lm0k.mp4", 0.5625, "Skymark reel on physics, chemistry and maths"),
   reelSkymarkEdit: vid("v1738043274/v-7_penv2p.mp4", 0.5625, "Skymark reel with a before/after edit breakdown"),
-  reelFamily: vid("v1738043222/v-12_fo54pe.mp4", 0.5625, "Lifestyle reel of a father and daughter"),
+  // A Willmount reel (the same scene plays on @willmount_ in videoKV), not "a father and daughter". It shows a
+  // baby's face from its first frame, so no page uses it (privacy first, 30 Sep content audit) until an edit
+  // blurs the child and the founder confirms we made it (docs/research/ig-willmount.md).
+  reelFamily: vid("v1738043222/v-12_fo54pe.mp4", 0.5625, "A Willmount reel: a man in a cap and camouflage jacket shows a baby his phone, outdoors"),
   reelStreet: vid("v1738043225/v-15_uqe0d4.mp4", 0.5625, "Fashion reel of a streetwear portrait"),
   // Skymark's Abroad Edu Conclave 2024 promo (conclave logo, "14 December"), docs/research/skymark.md §2
   reelPortrait: vid("v1738043335/v-16_hxmlqc.mp4", 0.5625, "Skymark Education Abroad Edu Conclave 2024 promo reel with a presenter"),

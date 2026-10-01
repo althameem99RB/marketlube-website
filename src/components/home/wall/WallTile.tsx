@@ -95,10 +95,20 @@ function WordFace({ tile }: { tile: Extract<WallTileData, { kind: "word" }> }) {
           <span aria-hidden>↗</span>
         </span>
       )}
-      <span className={styles.wordText}>{tile.word}</span>
+      <span className={styles.wordText} style={{ bottom: wordBottom(tile.word) }}>
+        {tile.word}
+      </span>
     </div>
   );
 }
+
+/**
+ * Poppins descenders hang about 0.27em below the baseline, so words with
+ * one (packaging, design, branding, marketing, growth, apps, ui/ux) sit
+ * higher than the CSS default (0.05em) or the tile edge slices their tails.
+ * Same rule as PageHero's word tiles.
+ */
+const wordBottom = (w: string) => (/[gjpqy,/]/.test(w) ? "0.14em" : undefined);
 
 /** Poster / reel widths offered to the browser (and to WallReel) */
 const REEL_WIDTHS = [240, 360, 540, 720];

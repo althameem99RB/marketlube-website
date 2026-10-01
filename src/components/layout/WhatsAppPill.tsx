@@ -11,8 +11,15 @@
  *   - while a form field has focus (the keyboard is up),
  *   - on /contact (the page lists WhatsApp; the button sat on the form),
  *   - on articles (/blog/…) it follows the header: gone while you scroll
- *     down to read, back on scroll-up (shared useHeaderHidden signal).
- * Offsets clear the home indicator / notch (safe-area insets).
+ *     down to read, back on scroll-up (shared useHeaderHidden signal),
+ *   - below lg, while the header is back AND a sticky in-flow bar (the /work
+ *     tabs, a case study's chapter rail, the /services pillar row) is pinned
+ *     under it: two floating layers at most (mobile plan §3.6). Measured once
+ *     per header flip, never per scroll frame,
+ *   - while a keyboard stop sits under it (WCAG 2.4.11; html's
+ *     scroll-padding-bottom keeps most stops clear in the first place).
+ * Offsets clear the home indicator / notch (safe-area insets): inset + a gap,
+ * never max(gap, inset), which parks it on the home indicator (plan §3.5).
  *
  * Driven by the Lenis scroll event, two IntersectionObservers and focus
  * events: no scroll listener of its own, no layout reads while scrolling
@@ -26,12 +33,41 @@ import { useLenis } from "lenis/react";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ease } from "@/components/motion/MotionProvider";
 import { site } from "@/content/site";
-import { useHeaderHidden } from "./useHeaderHidden";
+import { subscribeHeaderHidden, useHeaderHidden } from "./useHeaderHidden";
 
 /** Text-entry controls — the ones that raise the on-screen keyboard */
 const FIELD =
   'input:not([type="checkbox"],[type="radio"],[type="range"],[type="color"],[type="file"],[type="submit"],[type="button"],[type="reset"],[type="image"],[type="hidden"]),textarea,select,[contenteditable=""],[contenteditable="true"]';
 const isField = (t: EventTarget | null) => t instanceof Element && t.matches(FIELD);
+
+/** Sticky in-flow bars that pin under the header (PillarIndex, ChapterRail, the /work tabs):
+ *  sticky at the chrome top, not the page scenes or the desktop contents rails */
+const STICKY =
+  'main [class~="sticky"]:is([class*="top-[var(--chrome-top)]"], [class*="top-[calc(var(--nav-h)+env("]), main [data-chrome-top]';
+
+/** Is a sticky bar pinned at its sticky top right now? (one read per header flip) */
+function barPinned(): boolean {
+  for (const el of document.querySelectorAll<HTMLElement>(STICKY)) {
+    if (!el.getClientRects().length) continue; // display: none at this width
+    const top = parseFloat(getComputedStyle(el).top);
+    if (!Number.isFinite(top)) continue;
+    const y = el.getBoundingClientRect().top;
+    if (y >= -1 && y <= top + 1) return true;
+  }
+  return false;
+}
+
+/** :focus-visible, false where a browser can't tell (a mouse click never counts) */
+const focusVisible = (el: Element) => {
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return false;
+  }
+};
+
+const overlaps = (a: DOMRect, b: DOMRect) =>
+  a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 
 export function WhatsAppPill() {
   const pathname = usePathname();
@@ -43,6 +79,11 @@ export function WhatsAppPill() {
   // Also route-tagged: a field removed while focused fires no focusout
   const [typing, setTyping] = useState<{ path: string; on: boolean }>({ path: "", on: false });
   const headerHidden = useHeaderHidden();
+  // header back with a sticky bar pinned under it (below lg): route-tagged like the others
+  const [pinned, setPinned] = useState<{ path: string; on: boolean }>({ path: "", on: false });
+  // a keyboard stop under the button (route-tagged)
+  const [under, setUnder] = useState<{ path: string; on: boolean }>({ path: "", on: false });
+  const pillRect = useRef<DOMRect | null>(null);
   const vh = useRef(800);
   const pastRef = useRef(false);
 
@@ -69,13 +110,38 @@ export function WhatsAppPill() {
     if (footer) io.observe(footer);
 
     // Keyboard up → out of the way. focusout into another field keeps it hidden.
-    const onIn = (e: FocusEvent) => setTyping({ path: location.pathname, on: isField(e.target) });
+    let raf = 0;
+    const onIn = (e: FocusEvent) => {
+      const t = e.target;
+      setTyping({ path: location.pathname, on: isField(t) });
+      // A keyboard stop (not a click) under the button: step aside. Measured a frame later,
+      // after the browser has scrolled the stop into view; the button's last rect is kept
+      // for while it is away.
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const pill = document.querySelector<HTMLElement>("[data-wa-pill]");
+        if (pill) pillRect.current = pill.getBoundingClientRect();
+        const r = pillRect.current;
+        const on =
+          !!r &&
+          t instanceof Element &&
+          t.isConnected &&
+          !t.closest("[data-wa-pill]") &&
+          focusVisible(t) &&
+          overlaps(t.getBoundingClientRect(), r);
+        const path = location.pathname;
+        setUnder((p) => (p.on === on && p.path === path ? p : { path, on }));
+      });
+    };
     const onOut = (e: FocusEvent) => {
       if (isField(e.target) && !isField(e.relatedTarget)) setTyping({ path: location.pathname, on: false });
+      // focus left for nothing (a click on plain page, another window): the button may come back
+      if (!e.relatedTarget) setUnder((p) => (p.on ? { path: location.pathname, on: false } : p));
     };
     document.addEventListener("focusin", onIn);
     document.addEventListener("focusout", onOut);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       io.disconnect();
       document.removeEventListener("focusin", onIn);
@@ -104,6 +170,18 @@ export function WhatsAppPill() {
     };
   }, [pathname]);
 
+  // Header back → is a sticky bar pinned under it? Phones and tablets only (the bars are
+  // phone rows there; a desktop has the room). Header away → the bar and the button, two layers.
+  useEffect(
+    () =>
+      subscribeHeaderHidden((hidden) => {
+        const path = location.pathname;
+        const on = !hidden && window.matchMedia("(max-width: 1023.98px)").matches && barPinned();
+        setPinned((p) => (p.on === on && p.path === path ? p : { path, on }));
+      }),
+    [],
+  );
+
   const onContact = pathname === "/contact" || pathname.startsWith("/contact/");
   // a single post only — not /blog/page/N or /blog/category/* list pages
   const article = /^\/blog\/(?!page\/|category\/)[^/]+$/.test(pathname);
@@ -111,7 +189,11 @@ export function WhatsAppPill() {
     past &&
     !overFooter &&
     !(typing.path === pathname && typing.on) &&
-    !onContact && !(cta.path === pathname && cta.on) && !(article && headerHidden);
+    !onContact &&
+    !(cta.path === pathname && cta.on) &&
+    !(article && headerHidden) &&
+    !(pinned.path === pathname && pinned.on) &&
+    !(under.path === pathname && under.on);
 
   return (
     <AnimatePresence>
@@ -126,7 +208,7 @@ export function WhatsAppPill() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16, transition: { duration: 0.18, ease: ease.out } }}
           transition={{ duration: 0.25, ease: ease.out }}
-          className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] right-[calc(env(safe-area-inset-right,0px)+1rem)] z-40 flex size-[3.25rem] items-center justify-center gap-2 rounded-pill bg-[#3cd282] text-[0.9375rem] font-semibold text-[#0b0d12] shadow-[0_12px_30px_-12px_rgb(0_0_0/0.7)] transition-[translate,scale,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#5ee29b] active:scale-[0.96] md:bottom-[max(1rem,env(safe-area-inset-bottom,0px))] md:right-[calc(env(safe-area-inset-right,0px)+1.5rem)] md:h-12 md:w-auto md:px-5"
+          className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] right-[calc(env(safe-area-inset-right,0px)+1rem)] z-40 flex size-[3.25rem] items-center justify-center gap-2 rounded-pill bg-[#3cd282] text-[0.9375rem] font-semibold text-[#0b0d12] shadow-[0_12px_30px_-12px_rgb(0_0_0/0.7)] transition-[translate,scale,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#5ee29b] active:scale-[0.96] md:bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] md:right-[calc(env(safe-area-inset-right,0px)+1.5rem)] md:h-12 md:w-auto md:px-5"
         >
           <SocialIcon name="whatsapp" className="size-5 md:size-[18px]" />
           <span className="hidden md:inline">WhatsApp us</span>

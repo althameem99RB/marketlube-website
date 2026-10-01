@@ -136,6 +136,8 @@ bash scripts/agent-tools/cutover-check.sh                  # HOST=marketlube.in,
 
 Tested 30 Sep 2026, 16:43: against today's marketlube.in (the old site) it reports 2 pass and 16 fail, as it should before the cutover; against the review alias the gated-page, `llms.txt`, `/dev/wall`, redirect and HEAD checks pass.
 
+**Updated 30 Sep 2026, 22:50 (H22):** the script was written while ZAJEL was still withheld and treated `/case-studies/zajel` as a gated page. It now checks that ZAJEL is published (200, indexable, in the sitemaps; `llms.txt` may list it), uses the Welt brand proposal as its third gated page, and adds two spot checks: a case study's `og:image` is a JPEG (LinkedIn shows no WebP card), and `/work/evergreen-brand-print` 308s to `/work/evergreen-video-ads-print`. `bash -n` passes; the full run happens on cutover day.
+
 | # | URL | Pass when |
 |---|---|---|
 | 1 | `http://www.marketlube.in/` | Every hop is **308** (no 301/302/307). The chain ends at `https://marketlube.in/` with **200**, in at most 2 hops. Vercel may upgrade to https on `www` first; that is fine |
@@ -195,10 +197,10 @@ Pass: no errors. Log any warnings. Rich Results only lists the types Google show
   15. `/work`
 
   (P1 pages first, from SEO-KEYWORDS §1. `/about` and `/contact` are found through the sitemap.)
-- **T+1, second URL Inspection batch** (the daily cap usually stops the first day at 10 to 15): the seven case studies published on 30 Sep, the P1 brand pages first (`/case-studies/vona-school-of-design` leads: the founder wants it on page 1 for VONA's brand searches), `/case-studies/skymark-education`, `/case-studies/luxart-builders`, `/case-studies/big-deals-realtors`, `/case-studies/hiline-developers`, then `/case-studies/yesjay` (P2) and `/case-studies/bosq` (P3), then `/case-studies/diyes`, `/industries/education`, `/industries/real-estate`, `/industries/construction-interiors` and `/services/performance-marketing`.
+- **T+1, second URL Inspection batch** (the daily cap usually stops the first day at 10 to 15): the case studies published on 30 Sep, the P1 brand pages first (`/case-studies/vona-school-of-design` leads: the founder wants it on page 1 for VONA's brand searches), `/case-studies/skymark-education`, `/case-studies/luxart-builders`, `/case-studies/big-deals-realtors`, `/case-studies/hiline-developers`, then `/case-studies/yesjay` (P2), `/case-studies/bosq` and `/case-studies/zajel` (both P3; ZAJEL published with the founder's approval on 30 Sep, H9, and it is the site's only UAE case study), then `/case-studies/diyes`, `/industries/education`, `/industries/real-estate`, `/industries/construction-interiors` and `/services/performance-marketing`.
 - **Keep the `https://www.marketlube.in/` URL-prefix property for 90 days**, until T+90. It shows the old `www` URLs dropping out. The Change of Address tool does **not** apply: it is for moving to a new domain, not between `www` and the apex.
 - **Bing Webmaster Tools:** import the site from Search Console (or verify by meta tag), submit the same sitemap, and send the same 15 URLs through URL Submission, then the T+1 batch above (VONA first). Then **IndexNow**: `node scripts/agent-tools/indexnow-submit.mjs --all` (a dry run; it must say "guards: all pass") and the same with `--live` (`docs/launch/indexnow.md`). After each later release, submit only the changed URLs.
-- **Rank tracker live** with `docs/launch/rank-tracker.csv` (56 queries, Kozhikode, the 7×7 grid on six local queries).
+- **Rank tracker live** with `docs/launch/rank-tracker.csv` (57 queries: Kozhikode for all but the ZAJEL brand watch, which runs from Dubai; the 7×7 grid on six local queries).
 - **Google Business Profile** (once verified): set the website field to `https://marketlube.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp` (EXECUTION-PLAN §4.1).
 
 ---
@@ -352,7 +354,7 @@ One row per action, newest at the bottom. Paste command output, not summaries.
 | | Consent, GA4, Clarity, lead, events | §6.3 | | |
 | | Sitemap submitted, 15 URLs requested (GSC + Bing) | §6.4 | | |
 | | IndexNow submitted | `node scripts/agent-tools/indexnow-submit.mjs --all --live` | | |
-| | T+1: second URL Inspection batch (12 URLs) | §6.4 | | |
+| | T+1: second URL Inspection batch (13 URLs) | §6.4 | | |
 | | Monitors on | UptimeRobot / Better Stack | | |
 | | T+2: TTL back to 3600 | GoDaddy | | |
 | | T+7: `www` indexed export; Lighthouse ×4 | GSC, Lighthouse | | |

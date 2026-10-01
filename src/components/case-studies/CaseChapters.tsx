@@ -19,7 +19,8 @@
  *
  * Phones (< 768): each chapter shows its first paragraph; the rest of the
  * copy and any bullet list fold behind one "Read more" row (native
- * <details>, still in the HTML, always open from md up). Runs of short
+ * <details>, still in the HTML; tablets keep the fold too, open from lg
+ * up). Runs of short
  * text chapters and the compact photo chapters become a swipe rail (peek +
  * progress) instead of a long stack, and so do the full chapters after the
  * first two (FULL_IN_FLOW): each rides the rail as a card, capture on top,
@@ -147,10 +148,12 @@ function RailBlock({
 }
 
 /**
- * A chapter's copy: the first paragraph always shows; on phones the rest
- * (and the bullet list) folds behind "Read more". From md up the fold is
- * open and its summary hidden (only where ::details-content works, so
- * older browsers keep a usable fold-out instead of losing the text).
+ * A chapter's copy: the first paragraph always shows; on phones and
+ * tablets (< 1024) the rest (and the bullet list) folds behind "Read
+ * more", so a long study stays about as long on an iPad as on a phone.
+ * From lg up the fold is open and its summary hidden (only where
+ * ::details-content works, so older browsers keep a usable fold-out
+ * instead of losing the text).
  */
 function ChapterBody({
   body,
@@ -181,12 +184,12 @@ function ChapterBody({
       {rest.length || list ? (
         <Disclosure
           variant="more"
-          openFrom="md"
+          openFrom="lg"
           summary="Read more"
           summaryOpen="Show less"
-          className="mt-2 md:mt-0"
+          className="mt-2 lg:mt-0"
           summaryClassName={s.phoneOnly}
-          contentClassName="md:pt-0"
+          contentClassName="lg:pt-0"
         >
           {rest.map((p) => (
             <p key={p.slice(0, 24)} className={pClassName}>

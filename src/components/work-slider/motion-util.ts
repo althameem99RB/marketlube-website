@@ -77,6 +77,54 @@ export function esc(v: string): string {
   return v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
+/**
+ * A caption chip's inner HTML: "Tagus Global · brand guidelines" becomes the client, then
+ * <span class="kindCls"> · brand guidelines</span>. The kind part hides in a narrow tile
+ * (work-slider.module.css .chipKind), so a chip names the client instead of wrapping to three
+ * lines over the picture or ending in an ellipsis. No " · " (or no class): the label as is.
+ */
+export function chipInner(label: string, kindCls?: string): string {
+  const k = label.indexOf(" · ");
+  if (k < 0 || !kindCls) return esc(label);
+  return `${esc(label.slice(0, k))}<span class="${kindCls}">${esc(label.slice(k))}</span>`;
+}
+
+/**
+ * Idle: no scroll, wheel, pointer, touch or key input anywhere for `ms`. Calls fn(true) then, and
+ * fn(false) on the next input. One timestamp per event (no timer churn while the pointer moves).
+ */
+export function onIdle(ms: number, fn: (idle: boolean) => void): () => void {
+  const EVENTS = ["scroll", "wheel", "pointermove", "pointerdown", "touchstart", "keydown"] as const;
+  let last = performance.now();
+  let idle = false;
+  let t: ReturnType<typeof setTimeout> | undefined;
+  const check = () => {
+    const left = last + ms - performance.now();
+    if (left > 16) {
+      t = setTimeout(check, left);
+      return;
+    }
+    t = undefined;
+    idle = true;
+    fn(true);
+  };
+  const onInput = () => {
+    last = performance.now();
+    if (idle) {
+      idle = false;
+      fn(false);
+    }
+    if (t === undefined) t = setTimeout(check, ms);
+  };
+  const opts = { passive: true, capture: true } as const;
+  for (const e of EVENTS) window.addEventListener(e, onInput, opts);
+  t = setTimeout(check, ms);
+  return () => {
+    clearTimeout(t);
+    for (const e of EVENTS) window.removeEventListener(e, onInput, opts);
+  };
+}
+
 /** An <img> tag string from next/image's getImageProps() output (same srcset as <Image>) */
 export function imgTag(props: Record<string, unknown>, extra: { className: string; style?: string }): string {
   const attrs: string[] = [];

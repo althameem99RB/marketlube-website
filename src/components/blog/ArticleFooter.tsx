@@ -43,7 +43,7 @@ export function ArticleFooter({ post }: { post: BlogPost }) {
         <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-white/70">Work with Marketlube</p>
         <p className="mt-4 max-w-[18ch] text-balance text-h3 font-semibold text-white">Want this running for your brand?</p>
         <p className="mt-4 max-w-[48ch] text-[1rem] leading-relaxed text-white/80">
-          {`${lead ? `Our ${lowerName(lead.name)} team works` : "We work"} with brands across Kerala, India and the GCC, and every rupee you spend with us has to earn its keep. Tell us where you are; we'll reply within 48 hours with a plan.`}
+          {`${lead ? `Our ${lowerName(lead.name)} team works` : "We work"} with brands across Kerala, India and the GCC, and every rupee you spend with us has to earn its keep. Tell us where you are, and a strategist replies within one working day.`}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
           <Button href="/contact" variant="light" arrow>
@@ -72,10 +72,11 @@ export function ArticleFooter({ post }: { post: BlogPost }) {
         <div className="min-w-0 flex-1">
           <p className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-fg-3">Written by</p>
           <p className="mt-2 text-h4 font-semibold text-fg">
+            {/* a 44 px tap target; the negative margin keeps the line where it was */}
             <Link
               href={author.url}
               rel="author"
-              className="underline decoration-transparent underline-offset-[6px] transition-[text-decoration-color] duration-150 hover:decoration-fg"
+              className="-my-2.5 inline-flex min-h-11 items-center underline decoration-transparent underline-offset-[6px] transition-[text-decoration-color] duration-150 hover:decoration-fg"
             >
               {author.name}
             </Link>

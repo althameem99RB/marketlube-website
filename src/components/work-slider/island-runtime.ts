@@ -15,7 +15,7 @@ import { Core, HOLD_BOTTOM, HOLD_TOP, Stage, type StageClasses } from "./scroll-
 import ss from "./site-scroll.module.css";
 import ws from "./work-slider.module.css";
 
-const SITE_CLS: StageClasses = { layer: ss.layer, track: ss.track, shot: ss.shot, pin: ss.pin, bar: ss.siteBar, chip: ws.chip };
+const SITE_CLS: StageClasses = { layer: ss.layer, track: ss.track, shot: ss.shot, pin: ss.pin, bar: ss.siteBar, chip: ws.chip, kind: ws.chipKind };
 
 /** Reduced motion flips at run time: `sync` runs now and on every change */
 function onMotionSetting(sync: () => void): () => void {

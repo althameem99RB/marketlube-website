@@ -4,7 +4,7 @@
 
 **Before posting anything**
 - [ ] The cutover checks passed (runbook §6) and `https://marketlube.in/` serves the new site.
-- [ ] Counts still true on the day (for example "13 case studies": count the cards on `/case-studies`).
+- [ ] Counts still true on the day (for example "14 case studies": count the case-study cards on `/case-studies`; 14 on 30 Sep 2026 once ZAJEL was published, not counting the brand studies).
 - [ ] **Attach the image natively** (JPG) instead of relying on the link preview. Until N5 lands, the case studies' share images are WebP, which LinkedIn doesn't show and WhatsApp may not ([gap G1](../progress/phaseb-gap.md)).
 - [ ] Tag a client's company page only once the client's written approval is in `docs/CONSENT-REGISTER.md`.
 - [ ] Links carry the UTM tags shown, so the lead register and GA4 can tell which post brought the visit.
@@ -19,7 +19,7 @@ Our new website is live: marketlube.in
 We rebuilt it around one idea: show the work, say exactly what we did, and let the numbers speak where a client has shared them.
 
 On it:
-· 13 case studies with real screens, from a 45-day Meta ads sprint for VONA School of Design to 3D product films for Bosq
+· 14 case studies with real screens, from a 45-day Meta ads sprint for VONA School of Design to a customs portal, an app and a new website for ZAJEL, a Dubai courier
 · the websites, CRMs, brand identities and films behind them
 · guides on website costs, Meta vs Google ads and click-to-WhatsApp campaigns
 
@@ -146,6 +146,18 @@ For Clarix Education, a college-guidance brand in Kerala, we've been more than a
 https://marketlube.in/case-studies/clarix?utm_source=linkedin&utm_medium=social&utm_campaign=case-study&utm_content=clarix
 ```
 
-## 5. After week 4
+### Week 5 · ZAJEL (Dubai)
+```
+A courier's customers don't want a website. They want their parcels delivered and their customs paperwork sorted.
+
+For ZAJEL, a Dubai courier since 2008, we designed the portal its clients use for customs documents with Dubai Customs and supported its development, designed the ZAJEL app and supported its build, and designed and built a new website that launches soon. Around them run an AI brand film, creatives, SEO, branding and IT support.
+
+It's our first published case study from the UAE.
+
+https://marketlube.in/case-studies/zajel?utm_source=linkedin&utm_medium=social&utm_campaign=case-study&utm_content=zajel
+```
+Published on the founder's approval (30 Sep 2026, H9). Never post or show the new website's preview address, and use only the blurred portal screens from the page. Tag ZAJEL's company page only once its own written approval is in `docs/CONSENT-REGISTER.md` (ask 12).
+
+## 5. After week 5
 
 One post for each new case study or first-party post (the relaunch log B2 each month is the natural one). Answer comments within a day. If a post names a client, send the client the link first: it is a courtesy, and they often reshare it.

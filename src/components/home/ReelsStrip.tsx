@@ -8,7 +8,7 @@
  * once. Posters everywhere else. Desktop: the row drifts with scroll;
  * phones: a swipeable snap rail.
  */
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { DriftRow } from "@/components/home/DriftRow";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -38,7 +38,7 @@ const CAPTION: Partial<Record<MediaKey, [brand: string, what: string]>> = {
   reelStreet: ["Fashion", "Streetwear edit"],
   reelHills: ["Travel", "Tea hills"],
   reelVillage: ["Story", "Village home"],
-  reelFamily: ["Lifestyle", "Father and daughter"],
+  // no reelFamily: it is a Willmount reel that shows a baby's face, off every page (media.ts, 30 Sep content audit)
 };
 
 const WORDS: Item[] = [

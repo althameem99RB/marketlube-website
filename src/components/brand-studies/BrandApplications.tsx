@@ -22,7 +22,7 @@ export function BrandApplications({ b, at }: { b: BrandStudy; at: (p: BrandPage)
   const listId = `apps-${b.slug}`;
 
   return (
-    <section aria-labelledby="apps-title" className="container-wide section-y border-t border-line">
+    <section aria-labelledby="apps-title" className={cn(s.sectionRule, "container-wide section-y")}>
       <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className={cn(s.rise, "lg:col-span-7")}>
           <Marker color={b.accent2}>Applications</Marker>

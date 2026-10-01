@@ -106,7 +106,7 @@ export function ConsentBanner({ host, tools }: { host: string; tools: string[] }
       className={cn(
         "fixed z-50 bg-[#f1ece2] p-4 text-[#0b0d12] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.75)] sm:p-5",
         "bottom-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] left-[calc(env(safe-area-inset-left,0px)+1rem)] right-[calc(env(safe-area-inset-right,0px)+4.75rem)]",
-        "md:bottom-[max(1rem,env(safe-area-inset-bottom,0px))] md:right-auto md:w-[22.5rem]",
+        "md:bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] md:right-auto md:w-[22.5rem]",
         "transition-[opacity,translate] duration-200 ease-[var(--ease-out-quint)] motion-reduce:transition-none",
         shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
       )}

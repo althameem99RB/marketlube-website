@@ -200,7 +200,9 @@ const CRAFT_OVERRIDE: Partial<Record<MediaKey, Craft>> = {
 export const CRAFT_SERVICES: Record<Craft, ServiceSlug[]> = {
   identity: ["branding"],
   packaging: ["packaging-design", "branding"],
-  print: ["branding", "packaging-design"],
+  // brochures and stationery (Evergreen's) are print, served by Packaging Design's print and
+  // catalogues; no brand identity is claimed for Evergreen (30 Sep content audit)
+  print: ["packaging-design"],
   social: ["social-media-marketing"],
   video: ["video-production", "social-media-marketing"],
   film3d: ["video-production"],
@@ -208,7 +210,10 @@ export const CRAFT_SERVICES: Record<Craft, ServiceSlug[]> = {
   website: ["web-development", "ui-ux-design"],
   store: ["ecommerce-development", "web-development"],
   crm: ["crm-development", "ui-ux-design", "custom-software-development"],
-  software: ["custom-software-development", "ui-ux-design", "crm-development"],
+  // a platform or portal is custom software, not a CRM: ZAJEL's customs-documents portal and
+  // ReelsBuddy's boards never stand for CRM work (content audit, 30 Sep 2026); the CRM feeds
+  // are the real CRMs (craft "crm": Xale, the Branch Accounts CRM, ReelsBuddy's leads screen)
+  software: ["custom-software-development", "ui-ux-design"],
   seo: ["seo"],
   ads: ["performance-marketing"],
   ui: ["ui-ux-design"],
@@ -280,7 +285,8 @@ const MIN_FRESH = 4;
 const CASE_SLIDES_INTERIM: Record<string, [file: string, craft: Craft][]> = {
   xale: [
     ["xale-home-hero-desktop.webp", "website"],
-    ["xale-feature-grid.webp", "ui"],
+    // the CRM's features: Xale is the CRM we built, so it feeds the CRM placements (chip "Xale CRM")
+    ["xale-feature-grid.webp", "crm"],
     ["xale-best-study-abroad-crm-page.webp", "seo"],
     ["xale-hyderabad-location-page.webp", "seo"],
   ],
@@ -384,6 +390,33 @@ export function sameClient(a: string | undefined, b: string | undefined): boolea
 /** A test for "this client is one of these" (SITEWIDE_HIDDEN, a page's own client) */
 export const clientIn = (names: readonly string[]) => (client?: string) => names.some((n) => sameClient(client, n));
 
+/**
+ * Clients whose website we designed but did not build: their website pieces
+ * say "website design", as their site capture does (siteLabel). Skymark:
+ * "We designed skymark.in; the build is not claimed" (docs/research/skymark.md
+ * §7, §14).
+ */
+const DESIGN_ONLY: readonly string[] = ["Skymark Education"];
+const designOnly = clientIn(DESIGN_ONLY);
+
+/** A piece's craft words: the craft's own, "website design" for a site we only designed */
+function craftWords(craft: Craft, client?: string): string {
+  return craft === "website" && designOnly(client) ? "website design" : CRAFT_LABEL[craft];
+}
+
+/**
+ * Chip / caption: "<client> · <craft words>"; the client alone when its name
+ * already says the craft ("Xale CRM", never "Xale CRM · CRM"); the craft alone
+ * when unnamed ("Reel").
+ */
+function labelOf(craft: Craft, client?: string): string {
+  const words = craftWords(craft, client);
+  if (!client) return cap(words);
+  const k = nameKey(client);
+  const w = nameKey(words);
+  return k === w || k.endsWith(` ${w}`) ? client : `${client} · ${words}`;
+}
+
 /** A derived craft is narrowed to the source's own services; an explicit craft maps in full */
 function servicesFor(craft: Craft, own: readonly ServiceSlug[], explicit = false): ServiceSlug[] {
   const all = CRAFT_SERVICES[craft];
@@ -471,7 +504,7 @@ export function library(): WorkSlide[] {
         alt: item.alt,
         client,
         craft,
-        label: client ? `${client} · ${CRAFT_LABEL[craft]}` : cap(CRAFT_LABEL[craft]),
+        label: labelOf(craft, client),
         href,
         services: servicesFor(craft, p.services, Boolean(CRAFT_OVERRIDE[art.key])),
         industry: projectIndustry(p),
@@ -580,7 +613,7 @@ export function library(): WorkSlide[] {
         alt: img.alt,
         client: cs.name,
         craft,
-        label: `${cs.name} · ${CRAFT_LABEL[craft]}`,
+        label: labelOf(craft, cs.name),
         href: `/case-studies/${cs.slug}`,
         services: servicesFor(craft, cs.services, true),
         industry: cs.industry.slug,
@@ -1066,7 +1099,8 @@ export function cards({ salt = "rail", max = 8, head = 3 }: { salt?: string; max
 
 /** Items with no real work keep a colour word and link to their own page */
 const NAV_WORDS: Record<string, Pick<NavWord, "word" | "bg"> & { cat?: string }> = {
-  "it-support": { word: "it support", bg: "#3cd282", cat: "Devices, email and backups for teams in Kerala and the UAE" },
+  // cat: one line in the mega preview's caption (13 px, about 264 px wide): 38 characters at most
+  "it-support": { word: "it support", bg: "#3cd282", cat: "Devices, email and backups for teams" },
   "app-development": { word: "apps", bg: "#4cc9ff" },
   seo: { word: "seo", bg: "#4cc9ff", cat: "Rank on Google, get cited in AI answers" },
   healthcare: { word: "health", bg: "#4cc9ff" },
@@ -1081,7 +1115,7 @@ function navCat(s: WorkSlide): string {
     if (b) return b.kind;
   }
   if (s.source === "brand") return cap(`${s.craft === "identity" ? "brand" : CRAFT_LABEL[s.craft]} mockup`);
-  const l = CRAFT_LABEL[s.craft];
+  const l = craftWords(s.craft, s.client);
   return /^[A-Z0-9]/.test(l) ? l : cap(l);
 }
 
@@ -1164,8 +1198,8 @@ export function navPreviews(serviceSlugs: readonly string[], day = today()): Nav
 
 /**
  * The phone menu's "Recent work": six pieces, one per client, newest first,
- * the head rotating daily; portrait and square pieces preferred (4:5 cards),
- * a landscape one shows whole on a mat.
+ * the head rotating daily; portrait and square pieces preferred. Each card
+ * takes its piece's shape at one height (ratio 0.8 to 1.6, Header.tsx).
  */
 export function recentWork(day = today()): NavRecent[] {
   // on every page: never SITEWIDE_HIDDEN's work

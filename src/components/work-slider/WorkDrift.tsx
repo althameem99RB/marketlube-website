@@ -337,7 +337,8 @@ function Slide({
       </span>
       {captions === "chip" && (
         <span className={s.chip} aria-hidden>
-          {it.label}
+          {client}
+          {craft ? <span className={s.chipKind}> · {craft}</span> : null}
         </span>
       )}
     </span>

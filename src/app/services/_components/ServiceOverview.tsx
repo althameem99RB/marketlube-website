@@ -16,9 +16,15 @@ import { Disclosure } from "@/components/ui/Disclosure";
 import { splitIntro } from "./service-meta";
 import { TONES, type Look } from "./looks";
 
-/** One target: stacked figure over label from md up, a figure-and-label row on phones */
+/**
+ * One target: stacked figure over label from md up. Below md each target is
+ * a row of the list's two-column subgrid (figure | label), so every label
+ * starts at the same x, however long the figure beside it ("2.5 seconds").
+ * 768–1023 the three columns are narrow: the figure steps down to 36 px so a
+ * long word ("1 codebase", "Role-based") stays inside its column.
+ */
 const STAT =
-  "flex flex-col-reverse justify-end gap-3 px-6 py-7 md:px-8 md:py-9 max-md:flex-row-reverse max-md:items-baseline max-md:justify-end max-md:gap-4 max-md:py-3.5 max-sm:py-3";
+  "flex flex-col-reverse justify-end gap-3 px-6 py-7 md:px-8 md:py-9 max-md:col-span-2 max-md:grid max-md:grid-cols-subgrid max-md:items-baseline max-md:gap-x-4 max-md:py-3.5 max-sm:py-3";
 
 /**
  * A short last word ("deal.") never sits alone: it's bound to the word
@@ -84,7 +90,7 @@ export function ServiceOverview({ service, look }: { service: Service; look: Loo
                 Service targets and planning benchmarks, not claims about any client&rsquo;s results.
               </p>
             </div>
-            <dl className="grid max-md:py-1 md:grid-cols-3">
+            <dl className="grid max-md:grid-cols-[max-content_minmax(0,1fr)] max-md:gap-x-4 max-md:py-1 md:grid-cols-3">
               {outcomes.map((stat, i) => (
                 <div
                   key={stat.label}
@@ -94,10 +100,10 @@ export function ServiceOverview({ service, look }: { service: Service; look: Loo
                       : STAT
                   }
                 >
-                  <dt className="max-w-[24ch] text-[1rem] leading-snug opacity-75 max-md:min-w-0 max-md:flex-1 max-md:text-[0.9375rem]">
+                  <dt className="max-w-[24ch] text-[1rem] leading-snug opacity-75 max-md:min-w-0 max-md:text-[0.9375rem]">
                     {stat.label}
                   </dt>
-                  <dd className="text-[clamp(2.5rem,1.9rem+2.2vw,4rem)] font-semibold leading-none tracking-[-0.045em] max-md:min-w-[40%] max-md:shrink-0 max-md:whitespace-nowrap max-md:text-[1.625rem] max-md:leading-[1.1]">
+                  <dd className="text-[clamp(2.5rem,1.9rem+2.2vw,4rem)] font-semibold leading-none tracking-[-0.045em] md:max-lg:text-[2.25rem] max-md:order-first max-md:whitespace-nowrap max-md:text-[1.625rem] max-md:leading-[1.1]">
                     {stat.value}
                   </dd>
                 </div>

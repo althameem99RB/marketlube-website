@@ -83,7 +83,7 @@ export function BlogIndex({ page }: { page: number }) {
       <CTABand
         eyebrow="Put it to work"
         title="Rather we just do it for you?"
-        lead="Tell us what you're trying to grow. We'll come back within 48 hours with the channels, the budget and the first 90 days."
+        lead="Tell us what you're trying to grow. A strategist replies within one working day, and after a short call your written plan (the channels, the budget and the first 90 days) follows within 48 hours."
       />
     </>
   );

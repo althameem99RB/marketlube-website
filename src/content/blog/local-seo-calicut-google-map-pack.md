@@ -42,7 +42,7 @@ Google's [guidelines for representing your business](https://support.google.com/
 | Field | Do | Don't |
 |---|---|---|
 | Business name | Use your real-world name exactly as it appears on your signage and stationery | Add keywords or places ("Best Dental Clinic Calicut") that are not part of your name |
-| Primary category | Choose the most specific category that completes "this business is a…" | Pick broad categories or pile on secondary ones that describe what you merely have |
+| Primary category | Choose the most specific category that completes the sentence "This business is a (category)" | Pick broad categories or pile on secondary ones that describe what you merely have |
 | Address | Use the precise address, including building name and floor | List a virtual office, or a co-working desk without signage and staff during business hours |
 | Service area | If you visit customers, hide your address and set areas within about two hours' drive | List towns you do not actually serve |
 | Phone | Use a local number that matches your website | Use a call-centre number or change numbers often |

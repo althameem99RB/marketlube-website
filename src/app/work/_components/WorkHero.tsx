@@ -21,9 +21,10 @@ export function WorkHero({
   /** markets the client work shipped in (read from real projects only) */
   marketCount: number;
 }) {
-  // Facts come from client work only: concept projects never count
+  // Facts come from real work only: concept projects never count. "Real projects" = the grid's
+  // "Real work" (our own Xale among them, so not "client projects")
   const facts = [
-    { label: "Client projects", value: String(realCount) },
+    { label: "Real projects", value: String(realCount) },
     { label: "Industries", value: String(industryCount) },
     { label: "Markets", value: String(marketCount) },
   ];
@@ -40,7 +41,7 @@ export function WorkHero({
             className="hero-fade mt-3 block max-w-[24ch] text-h3 font-normal tracking-[-0.02em] text-fg-2 md:mt-5"
             style={{ ["--d" as string]: "0.2s" }}
           >
-            Our portfolio of websites, CRMs, brands &amp; campaigns
+            Marketlube&rsquo;s portfolio of websites, CRMs, brands &amp; campaigns
           </span>
         </h1>
 

@@ -46,10 +46,12 @@ export const STEP_LOOKS: Record<ProcessStep["id"], StepLook> = {
     layout: s.lDiscover,
     pics: [
       {
-        // Unsplash: Amy Hirschi. Placeholder, replace with a real photo
-        src: "https://images.unsplash.com/photo-1551836022-8b2858c9c69b",
-        alt: "Two people going through notes and a laptop at a wooden table",
-        focus: "50% 45%",
+        // Unsplash photo-1454165804606-c3d57bc86b40 (photographer unverified). Placeholder, replace with a
+        // real photo. Not the Amy Hirschi desk photo: /services/it-support, ui-ux-design and
+        // app-development use that one, so the home never repeats a service page's stock photo.
+        src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40",
+        alt: "Hands going through printed notes and charts between two laptops",
+        focus: "60% 50%",
       },
     ],
     caption: "Illustrative photo",

@@ -11,9 +11,19 @@
  * real photo, natural Unsplash photography stands in (placeholders —
  * credited as stock, never captioned as client work or results).
  * Posts without an entry fall back to a type cover in their topic colour.
+ *
+ * Every photo is served from our own origin: public/blog/covers/<file>.webp
+ * (the post's slug; at most 2048 px wide, WebP q80), which the prebuild
+ * resizes into /_img/<w>/blog/covers/ (scripts/gen-image-variants.mjs).
+ * The cover is the post's LCP element, and loading it from a third-party
+ * origin (images.unsplash.com, res.cloudinary.com) held the post template
+ * at a 5.3 s mobile Lighthouse LCP against 3.5 to 3.9 s for every other
+ * template (1 Oct 2026). Stock files were downloaded once from the Unsplash
+ * id in each entry's comment (images.unsplash.com/<id>?w=2048), work files
+ * from the media item's original upload. A new photo goes in the same folder.
  */
 import type { BlogCategory } from "@/content/types";
-import { media, cldSrc, type MediaKey } from "@/content/media";
+import { media, type MediaKey } from "@/content/media";
 import { INK, TOPICS } from "@/components/blog/topics";
 
 /* Signal palette (docs/BUILD-GUIDE.md, art direction v3) */
@@ -52,17 +62,28 @@ export type CoverDef =
   | { kind: "pair"; a: Photo; b: Photo }
   | { kind: "type"; tile: Word };
 
-/** Real Marketlube work from the media library */
-const work = (key: MediaKey, text: string, pos?: string): Photo => ({
-  src: cldSrc(media[key]),
+/** Our same-origin copy of a cover photo (see the note at the top) */
+const coverSrc = (file: string) => `/blog/covers/${file}.webp`;
+
+/** Real Marketlube work from the media library (its alt text), served from our copy `file` */
+const work = (key: MediaKey, file: string, text: string, pos?: string): Photo => ({
+  src: coverSrc(file),
   alt: media[key].alt,
   pos,
   credit: { kind: "work", text },
 });
 
-/** Unsplash placeholder photo (replace with a real photo when we have one) */
-const stock = (id: string, name: string, alt: string, pos?: string): Photo => ({
-  src: `https://images.unsplash.com/${id}`,
+/** Real Marketlube work kept in /public (case-study assets outside the media library) */
+const localWork = (src: string, alt: string, text: string, pos?: string): Photo => ({
+  src,
+  alt,
+  pos,
+  credit: { kind: "work", text },
+});
+
+/** Unsplash placeholder photo, served from our copy `file` (replace with a real photo when we have one) */
+const stock = (file: string, name: string, alt: string, pos?: string): Photo => ({
+  src: coverSrc(file),
   alt,
   pos,
   credit: { kind: "stock", name },
@@ -73,51 +94,51 @@ const COVERS: Record<string, CoverDef> = {
     kind: "split",
     side: "left",
     tile: { word: "pricing", bg: LIME, label: "2026 price guide" },
-    // Unsplash: Saad Ahmad — placeholder, replace with real photo
-    photo: stock("photo-1753184863498-72e77c60888b", "Saad Ahmad", "A small neighbourhood shop stocked with snacks and drinks", "50% 45%"),
+    // Unsplash photo-1753184863498-72e77c60888b by Saad Ahmad (placeholder, replace with a real photo)
+    photo: stock("digital-marketing-cost-kerala", "Saad Ahmad", "A small neighbourhood shop stocked with snacks and drinks", "50% 45%"),
   },
   "whatsapp-crm-guide": {
     kind: "split",
     side: "right",
     tile: { word: "whatsapp", bg: GREEN, label: "CRM guide" },
-    // Unsplash: Sushmita Nag — placeholder, replace with real photo
-    photo: stock("photo-1645538165779-81d7f49baa6f", "Sushmita Nag", "A woman reading a message on her phone outdoors", "50% 35%"),
+    // Unsplash photo-1645538165779-81d7f49baa6f by Sushmita Nag (placeholder, replace with a real photo)
+    photo: stock("whatsapp-crm-guide", "Sushmita Nag", "A woman reading a message on her phone outdoors", "50% 35%"),
   },
   "website-development-cost-kerala": {
     kind: "split",
     side: "left",
     tile: { word: "websites", bg: CREAM, label: "Price guide" },
-    photo: work("hilineLaptop", "Marketlube work: the Hiline real-estate website"),
+    photo: work("hilineLaptop", "website-development-cost-kerala", "Marketlube work: the Hiline real-estate website"),
   },
   "jewellery-wedding-season-marketing": {
     kind: "photo",
-    // Unsplash: Zayed Ahmed Zadu — placeholder, replace with real photo
-    photo: stock("photo-1758995116383-f51775896add", "Zayed Ahmed Zadu", "A stack of ornate gold bangles on a dark surface"),
+    // Unsplash photo-1758995116383-f51775896add by Zayed Ahmed Zadu (placeholder, replace with a real photo)
+    photo: stock("jewellery-wedding-season-marketing", "Zayed Ahmed Zadu", "A stack of ornate gold bangles on a dark surface"),
   },
   "indian-brands-launch-uae": {
     kind: "split",
     side: "right",
     share: 0.36,
     tile: { word: "UAE", bg: TANGERINE, label: "Launch playbook" },
-    // Unsplash: Shreyas Gupta — placeholder, replace with real photo
-    photo: stock("photo-1583384542511-ce679f74592c", "Shreyas Gupta", "A palm-lined street of office buildings in the Gulf", "50% 60%"),
+    // Unsplash photo-1583384542511-ce679f74592c by Shreyas Gupta (placeholder, replace with a real photo)
+    photo: stock("indian-brands-launch-uae", "Shreyas Gupta", "A palm-lined street of office buildings in the Gulf", "50% 60%"),
   },
   "real-estate-crm-kerala": {
     kind: "photo",
-    // Unsplash: Jacob Vathikulam — placeholder, replace with real photo
-    photo: stock("photo-1663985139222-6af2f8646104", "Jacob Vathikulam", "A residential tower in Kerala against a pale sky", "50% 30%"),
+    // Unsplash photo-1663985139222-6af2f8646104 by Jacob Vathikulam (placeholder, replace with a real photo)
+    photo: stock("real-estate-crm-kerala", "Jacob Vathikulam", "A residential tower in Kerala against a pale sky", "50% 30%"),
   },
   "ramadan-marketing-strategy": {
     kind: "split",
     side: "left",
     tile: { word: "ramadan", bg: SUN, label: "2027 plan" },
-    // Unsplash: Craig Manners — placeholder, replace with real photo
-    photo: stock("photo-1776663158496-c98cbea8289f", "Craig Manners", "An ornate lantern glowing against a twilight sky", "88% 50%"),
+    // Unsplash photo-1776663158496-c98cbea8289f by Craig Manners (placeholder, replace with a real photo)
+    photo: stock("ramadan-marketing-strategy", "Craig Manners", "An ornate lantern glowing against a twilight sky", "88% 50%"),
   },
   "real-estate-lead-generation-dubai": {
     kind: "photo",
-    // Unsplash: Emma Harrisova — placeholder, replace with real photo
-    photo: stock("photo-1611577810610-642f8ac05c32", "Emma Harrisova", "Dubai Marina towers across the water at sunset", "50% 55%"),
+    // Unsplash photo-1611577810610-642f8ac05c32 by Emma Harrisova (placeholder, replace with a real photo)
+    photo: stock("real-estate-lead-generation-dubai", "Emma Harrisova", "Dubai Marina towers across the water at sunset", "50% 55%"),
   },
   "meta-ads-vs-google-ads-kerala": {
     kind: "versus",
@@ -126,7 +147,7 @@ const COVERS: Record<string, CoverDef> = {
   },
   "branding-cost-india": {
     kind: "photo",
-    photo: work("kursiiHero", "Marketlube work: the Kursii seating identity"),
+    photo: work("kursiiHero", "branding-cost-india", "Marketlube work: the Kursii seating identity"),
   },
   "shopify-vs-woocommerce-india": {
     kind: "versus",
@@ -137,26 +158,26 @@ const COVERS: Record<string, CoverDef> = {
     kind: "split",
     side: "right",
     tile: { word: "near me", bg: CYAN, label: "Local SEO · Calicut" },
-    // Unsplash: Faras VV — placeholder, replace with real photo
-    photo: stock("photo-1654673285799-272434e0ef00", "Faras VV", "Aerial view of Kozhikode beach road and the city", "50% 50%"),
+    // Unsplash photo-1654673285799-272434e0ef00 by Faras VV (placeholder, replace with a real photo)
+    photo: stock("local-seo-calicut-google-map-pack", "Faras VV", "Aerial view of Kozhikode beach road and the city", "50% 50%"),
   },
   "click-to-whatsapp-ads-guide": {
     kind: "photo",
-    // Unsplash: Kelli McClintock — placeholder, replace with real photo
-    photo: stock("photo-1593733925160-6f78dc0be8b6", "Kelli McClintock", "Hands holding a phone mid-conversation", "50% 45%"),
+    // Unsplash photo-1593733925160-6f78dc0be8b6 by Kelli McClintock (placeholder, replace with a real photo)
+    photo: stock("click-to-whatsapp-ads-guide", "Kelli McClintock", "Hands holding a phone mid-conversation", "50% 45%"),
   },
   "clinic-marketing-kerala": {
     kind: "split",
     side: "right",
     tile: { word: "bookings", bg: SUN, label: "Clinic playbook" },
-    // Unsplash: Atikah Akhtar — placeholder, replace with real photo
-    photo: stock("photo-1598256989800-fe5f95da9787", "Atikah Akhtar", "A bright dental clinic with an orange treatment chair", "40% 55%"),
+    // Unsplash photo-1598256989800-fe5f95da9787 by Atikah Akhtar (placeholder, replace with a real photo)
+    photo: stock("clinic-marketing-kerala", "Atikah Akhtar", "A bright dental clinic with an orange treatment chair", "40% 55%"),
   },
   "education-admission-marketing-kerala": {
     kind: "split",
     side: "left",
     tile: { word: "90 days", bg: INDIGO, fg: "#ffffff", label: "Admissions plan" },
-    photo: work("skymarkLaptop", "Marketlube work: the Skymark study-abroad website"),
+    photo: work("skymarkLaptop", "education-admission-marketing-kerala", "Marketlube work: the Skymark study-abroad website"),
   },
   "generative-engine-optimization-guide": {
     kind: "type",
@@ -167,7 +188,7 @@ const COVERS: Record<string, CoverDef> = {
     side: "left",
     share: 0.38,
     tile: { word: "refresh", bg: TANGERINE, label: "Or rebrand?" },
-    photo: work("teaStages", "Marketlube work: the Tea Today logo, from sketch to final", "50% 40%"),
+    photo: work("teaStages", "rebrand-vs-refresh", "Marketlube work: the Tea Today logo, from sketch to final", "50% 40%"),
   },
   "cost-per-lead-benchmarks-india-uae": {
     kind: "versus",
@@ -176,23 +197,31 @@ const COVERS: Record<string, CoverDef> = {
   },
   "how-to-choose-digital-marketing-agency": {
     kind: "photo",
-    // Unsplash: Sanket Mishra — placeholder, replace with real photo
-    photo: stock("photo-1682962232755-f1d051ddb638", "Sanket Mishra", "A group of colleagues talking around a table", "50% 40%"),
+    // Unsplash photo-1682962232755-f1d051ddb638 by Sanket Mishra (placeholder, replace with a real photo)
+    photo: stock("how-to-choose-digital-marketing-agency", "Sanket Mishra", "A group of colleagues talking around a table", "50% 40%"),
   },
   "instagram-marketing-restaurants-kerala": {
     kind: "photo",
-    photo: work("teaSign", "Marketlube work: Tea Today café signage", "60% 50%"),
+    photo: work("teaSign", "instagram-marketing-restaurants-kerala", "Marketlube work: Tea Today café signage", "60% 50%"),
   },
   "short-form-video-formats-gulf": {
     kind: "split",
     side: "right",
     tile: { word: "reels", bg: CORAL, label: "Short-form video" },
-    photo: work("videoKV", "Marketlube work: brand films on phone screens"),
+    // Our Meta video ads for VONA (the case study's cover frames, no claim on screen). Until 30 Sep
+    // this was videoKV, whose phones show Hiline and Willmount reels the site doesn't claim as ours
+    // (docs/research/hiline.md §9, ig-willmount.md): not captioned "Marketlube work" until confirmed.
+    photo: localWork(
+      "/case-studies/vona/vona-ad-frames.webp",
+      "Three frames from our Meta video ads for VONA School of Design: GCC, Admissions open and Real Projects",
+      "Marketlube work: Meta video ads for VONA School of Design",
+      "22% 50%",
+    ),
   },
   "packaging-design-kerala-gulf": {
     kind: "pair",
-    a: work("proteinPineapple", "Marketlube work: Proteinuts and Tea Today packaging"),
-    b: work("teaBoxes", "Marketlube work: Proteinuts and Tea Today packaging"),
+    a: work("proteinPineapple", "packaging-design-kerala-gulf-1", "Marketlube work: Proteinuts and Tea Today packaging"),
+    b: work("teaBoxes", "packaging-design-kerala-gulf-2", "Marketlube work: Proteinuts and Tea Today packaging"),
   },
   "zoho-crm-vs-custom-crm": {
     kind: "versus",
@@ -201,8 +230,8 @@ const COVERS: Record<string, CoverDef> = {
   },
   "resort-direct-bookings-kerala": {
     kind: "photo",
-    // Unsplash: Praswin Prakashan — placeholder, replace with real photo
-    photo: stock("photo-1662543713250-d734701de793", "Praswin Prakashan", "A lakeside Kerala cottage framed by coconut palms", "50% 55%"),
+    // Unsplash photo-1662543713250-d734701de793 by Praswin Prakashan (placeholder, replace with a real photo)
+    photo: stock("resort-direct-bookings-kerala", "Praswin Prakashan", "A lakeside Kerala cottage framed by coconut palms", "50% 55%"),
   },
 };
 

@@ -111,6 +111,6 @@ Hi <first name>, now that the site is live and handed over: would you be happy f
 
 EXECUTION-PLAN D6 needs the client list with contacts; it has no PENDING number yet, and it is the only input this kit waits on. Contacts stay in WhatsApp or the CRM, **never in this repo**. The log records the organisation and the contact's role only.
 
-Suggested order (clients the site already names, with finished or ongoing work): VONA School of Design, Skymark Education, Luxart Builders, Yesjay, Hiline Developers, Big Deals Realtors, Bosq, Clarix Education, DiYES International, Evergreen, TasHeel Moral Academy, Willmount, Tea Today, Proteinuts, The Healthy Sugar Company, Furnixr, Moto Craze, Kursii. ZAJEL waits until #25 settles what can be said publicly. ReelsBuddy and Xale are our own brands: no asks.
+Suggested order (clients the site already names, with finished or ongoing work): VONA School of Design, Skymark Education, Luxart Builders, Yesjay, Hiline Developers, Big Deals Realtors, Bosq, Clarix Education, DiYES International, Evergreen, TasHeel Moral Academy, Willmount, Tea Today, Proteinuts, The Healthy Sugar Company, Furnixr, Moto Craze, Kursii, ZAJEL (its study went live on 30 Sep 2026 with the founder's approval; send the review ask a week after the consent message in `docs/CONSENT-REGISTER.md` §5, not in the same message). ReelsBuddy and Xale are our own brands: no asks.
 
-At 2 to 3 asks a week, the first 18 take about 6 to 9 weeks, which fits the day-90 target.
+At 2 to 3 asks a week, the first 19 take about 6 to 10 weeks, which fits the day-90 target.

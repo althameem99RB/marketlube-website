@@ -25,7 +25,7 @@ type Client = (typeof clients)[number];
  * spacing. Trimming the file itself makes its entry unnecessary.
  */
 const INSET: Record<string, [number, number, number, number]> = {
-  "/clients/big-deals.png": [66, 78, 49, 98],
+  "/clients/big-deals.png": [33, 39, 24.5, 49],
 };
 
 /**
@@ -134,7 +134,8 @@ const WORDMARKS: Record<string, ReactNode> = {
     <span className={`${s.wm} ${CAPTIONED}`}>
       <span className="text-[1.45rem] font-semibold lowercase tracking-[-0.04em]">clarix</span>
       <span className={s.wmSub}>Education</span>
-      {caption("Website & SEO", "text-[#c6f432] pointer-coarse:text-[#e0f98f]")}
+      {/* the 360 engagement, as its case study and the link's name tell it (CLIENT_LOOK) */}
+      {caption(CLIENT_LOOK["Clarix Education"].kind, "text-[#c6f432] pointer-coarse:text-[#e0f98f]")}
     </span>
   ),
   /* Xale CRM customers: keyed by official name, drawn in the short form */

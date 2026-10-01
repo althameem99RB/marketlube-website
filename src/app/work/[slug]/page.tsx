@@ -33,6 +33,7 @@ import {
   categoryColor,
   categoryLabel,
   categoryType,
+  galleryCaption,
   hasIndustryPage,
   hasServicePage,
   hasWorkPage,
@@ -311,7 +312,7 @@ export default async function ProjectPage({ params }: Params) {
             </h2>
             <p className="max-w-[56ch] text-[0.875rem] text-fg-3">
               {project.real
-                ? `Frames from the ${project.title} project, as delivered.`
+                ? galleryCaption(project)
                 : `Code-drawn mockups for ${project.title}, an illustrative project, not client work.`}
             </p>
           </div>
@@ -438,7 +439,7 @@ export default async function ProjectPage({ params }: Params) {
       {/* the project's own client never shows in its closing card (CTABand hideClients) */}
       <CTABand
         title="Want work like this?"
-        lead="Tell us what you're building and we'll come back with a plan, a timeline and a quote within 48 hours."
+        lead="Tell us what you're building. A strategist replies within one working day, and after a short call the plan, the timeline and the quote follow in writing within 48 hours."
         hideClients={[...new Set([project.client, project.title])]}
       />
     </>

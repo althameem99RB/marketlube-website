@@ -5,7 +5,7 @@
  * Client only (it builds image props with next/image's getImageProps).
  */
 import { getImageProps } from "next/image";
-import { decodeImage, esc, imgTag } from "./motion-util";
+import { chipInner, decodeImage, imgTag } from "./motion-util";
 import { unpackSrc } from "./pack";
 import s from "./work-slider.module.css";
 
@@ -43,7 +43,7 @@ export function layerHtml(
 }
 
 export function chipHtml(label: string, on = false): string {
-  return `<span class="${s.chip}" data-chip=""${on ? "" : ' style="opacity:0"'}>${esc(label)}</span>`;
+  return `<span class="${s.chip}" data-chip=""${on ? "" : ' style="opacity:0"'}>${chipInner(label, s.chipKind)}</span>`;
 }
 
 /** Fetch and decode a slide off the DOM, with the srcset next/image would use */

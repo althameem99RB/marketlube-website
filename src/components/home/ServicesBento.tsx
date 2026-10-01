@@ -24,7 +24,7 @@
  * The brand block leads its band (not trailing) so the two colour words
  * "ai video" and "brand" never sit side by side and read as one phrase.
  */
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -114,7 +114,9 @@ function bentoFeeds(): Partial<Record<ServiceSlug, TileFeed>> {
   const out: Partial<Record<ServiceSlug, TileFeed>> = {};
   const day = today();
   const lists = RELAY.map((slug) => {
-    const list = serviceSlides(slug, { salt: `bento:${slug}`, head: 1, max: 8, perClient: 3 }, used, undefined, day);
+    const list = serviceSlides(slug, { salt: `bento:${slug}`, head: 1, max: 8, perClient: 3 }, used, undefined, day)
+      // an AI film with no client (the lounge chair) may be a 3D render (PENDING #18): not on the AI video tile
+      .filter((x) => x.craft !== "aifilm" || Boolean(x.client));
     list.forEach((x) => used.add(x.id));
     return { slug, list };
   });

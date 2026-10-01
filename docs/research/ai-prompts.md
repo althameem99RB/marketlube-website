@@ -66,3 +66,22 @@ Assistants change week to week, so one month's miss is noise. Look at three mont
 ## 6. Month 0 status
 
 **Not recorded yet** (30 Sep 2026). Do it before the cutover: 10 prompts × 5 assistants, about 40 minutes.
+
+### 6.1 Proxy check, 30 Sep 2026, about 21:45 IST (not month 0)
+
+The ten prompts, typed exactly, into the build session's search tool: a search-grounded summary over a **US web index**, not one of the five assistants, not located in Kerala. It shows which pages a search-grounded answer draws on today. It is **not** logged in `ai-prompts-log.csv`, so the real series stays clean.
+
+| # | Marketlube named? | What the answer drew on (first results) | Note |
+|---|---|---|---|
+| P1 | no | TechBehemoths list, Quadcubes, a "top 10" list (captica.in), LoudIMC, Do Studio, Bloombiz, Bluepin, IIDE's list, Viral Mafia, Influocial | lists and agencies' own "best" pages |
+| P2 | no | Mentegoz, Progbiz, two "top" lists, Kerala Web Design Company, Planet Logics, Crantia, Techsoft | |
+| P3 | no | TechBehemoths list, SpiderWorks, Quadcubes, Mantra, Vynzora, AUM Productions, BVR Promos | |
+| P4 | no | a "best agencies" list (Noir and Blanco), SpiderWorks, Quadcubes, Seeroo, Storycat, Brands n Codes, dExito, Impreza, Sortlist | |
+| P5 | no | SpiderWorks, Tekhive, Trackbox, UFS, Cloudhouse, CEARSLEG, Cerebron, WisdomCrafters, Altos | |
+| P6 | no | individual consultants' own sites and two "top 10" lists | |
+| P7 | **yes, with wrong facts** | our Facebook page (twice), Althameem's LinkedIn, a Glassdoor job listing, Creative Hut's "Market Lube" page | the answer gave HiLITE Business Park, 4th floor (right), but **marketlubein@gmail.com** and **+91 62821 94930** as the contacts: the old Gmail and the job-post number, exactly the listings `docs/launch/nap.md` §5 fixes. marketlube.in was not cited |
+| P8 | no (Xale not named) | SmartX CRM's own pages (8 results) and Erino | this index shows no Xale page for this wording; Xale's ranking claims on the site stay "reported" until PENDING #6 |
+| P9 | no | Semrush's and Clutch's Dubai lists, Flyingcolour, Vigyapan Waale, Global Media Insight's list, Haris&Co (twice), Brandstory, Sortlist | Haris&Co names BOSQ among its own clients: Bosq works with more than one agency, which our Bosq study doesn't contradict (we claim three 3D films only) |
+| P10 | no | Kerala agencies' and freelancers' cost pages (Oriben, Bitwissend, Ingenxt, Ornabyte, Halones, Sanawebs and others) | our A2 cost post is on the review link only (noindex) |
+
+**What to do with it:** P7 is the one to watch. Until the Facebook, Creative Hut, jobsbrij and Justdial entries are fixed (after #21), assistants will keep repeating the Gmail and the second number.

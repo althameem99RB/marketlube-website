@@ -28,11 +28,14 @@
 }
 
 .word {
+  /* read by the big word's font size too (BlogCover fontSize), so the word
+     is sized from the padding it really gets */
+  --word-pad: clamp(10px, 4.4cqmin, 34px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: clamp(10px, 4.4cqmin, 34px);
+  padding: var(--word-pad);
 }
 
 .label {
@@ -57,5 +60,10 @@
 @container (max-width: 300px) {
   .label {
     display: none;
+  }
+  /* thumbnails (phone list rows are 88 px wide): a 10 px floor would leave
+     the word a sliver of the tile, so the padding keeps scaling down */
+  .word {
+    --word-pad: clamp(4px, 4.4cqmin, 10px);
   }
 }

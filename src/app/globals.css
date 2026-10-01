@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* A phone in landscape (667 x 375 to 956 x 440): short and wide. `land-short:` utilities */
+@custom-variant land-short (@media (orientation: landscape) and (max-height: 30rem));
+
 /* ————————————————————————————————————————————————————————————
    Marketlube — "Blue Hour" design tokens
    Black glass, blue light. Near-black → navy → electric blue → cyan.
@@ -50,7 +53,8 @@
   --color-line-3: rgb(255 255 255 / 0.18);
   --color-line-blue: rgb(98 133 255 / 0.32);
 
-  /* Type scale — Poppins is wide + unkerned: tight tracking on display */
+  /* Type scale — Poppins is wide + unkerned: tight tracking on display.
+     Poster and display-xl stop at a share of the height on landscape phones (below :root) */
   --text-poster: clamp(4.5rem, 2rem + 11.11vw, 12rem);
   --text-poster--line-height: 0.9;
   --text-poster--letter-spacing: -0.055em;
@@ -197,13 +201,25 @@
     #04060e;
 }
 
+/* Phones in landscape (852 x 393): the display sizes scale with the width, so the hero came out
+   desktop-sized and filled the first screen (no work, no number, no action). On short landscape
+   screens they also stop at a share of the height: poster 86 px, display-xl 63 px at 852 x 393.
+   Portrait phones, tablets, laptops and desktops are untouched (none is 512 px tall or less).
+   vh, not svh: a font size that fails to parse would fall back to body size in an old browser. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  :root {
+    --text-poster: clamp(4.5rem, min(2rem + 11.11vw, 22vh), 12rem);
+    --text-display-xl: clamp(3.25rem, min(1.75rem + 6.667vw, 16vh), 8rem);
+  }
+}
+
 /* The header slid away → sticky bars move up to the top edge.
    Set on the bars themselves, never on :root: a custom property flipped on
    :root restyles every element on the page (~2,500 on home, 18–27 ms on an
    M1 and ~100 ms on a slow phone, right as the client logos scroll in).
    Consumers: the `top-[var(--chrome-top)]` utility (PillarIndex,
    ChapterRail), or `data-chrome-top` on anything else that reads it. */
-:root:has(header[data-hidden]:not([data-open]))
+:root:has(header[data-hidden]:not([data-open]):not(:focus-within))
   :is(.top-\[var\(--chrome-top\)\], .top-\(--chrome-top\), [data-chrome-top]) {
   --chrome-top: env(safe-area-inset-top, 0px);
 }
@@ -213,6 +229,10 @@
 html {
   /* Never "smooth" — Lenis owns smooth scrolling */
   scroll-behavior: auto;
+  /* A keyboard stop scrolled into view clears the floating WhatsApp button (48 px + its 16 px
+     offset + the focus ring; WCAG 2.4.11). No scroll-padding-top: headings and every [id]
+     carry scroll-margin-top, which would double it. */
+  scroll-padding-bottom: 5.5rem;
   -webkit-text-size-adjust: 100%;
   /* No grey flash on tap — press feedback is the :active rule below */
   -webkit-tap-highlight-color: transparent;
@@ -348,10 +368,14 @@ p {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+/* The word-rise mask: its padding (cancelled by the negative margins, so no
+   layout change) is the ink room outside the line box. Top 0.12em: Poppins'
+   tallest marks, "(" "[" "{" at 0.924em and "/" at 0.947em above the baseline,
+   rise past a 1.02 line box's top by up to 0.09em (a post title's "(2026"). */
 @utility line-mask {
   overflow: clip;
-  padding-block: 0.06em 0.2em;
-  margin-block: -0.06em -0.2em;
+  padding-block: 0.12em 0.2em;
+  margin-block: -0.12em -0.2em;
 }
 @utility tnum {
   font-variant-numeric: tabular-nums;
@@ -677,6 +701,14 @@ html[data-perf="lite"] .grain::after {
 .split-line-mask {
   padding-block: 0.08em 0.24em;
   margin-block: -0.08em -0.24em;
+}
+/* SplitText writes overflow: clip on each line mask. The mask only hides a
+   line rising from below, so a heading's masks clip the vertical axis only: a
+   line a few px wider than its box (a no-wrap phrase that ends it, like the
+   service overview's "is up.") keeps its last glyph. */
+[data-split] .split-line-mask {
+  overflow-x: visible !important;
+  overflow-y: clip !important;
 }
 
 /* ———————— Phone fold-outs: Disclosure · Segmented (components/ui) ————————

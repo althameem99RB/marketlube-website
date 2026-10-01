@@ -97,23 +97,26 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Phone-only fold summaries ("Read more", group rows): from md up the fold
-   is open (Disclosure openFrom="md") and its summary goes — but only where
-   ::details-content works, so older browsers keep a usable fold-out. */
+/* Chapter "Read more" summaries (CaseChapters): phones and tablets fold;
+   from lg up the fold is open (Disclosure openFrom="lg") and its summary
+   goes, but only where ::details-content works, so older browsers keep a
+   usable fold-out. The breakpoint must match openFrom. */
 @supports selector(::details-content) {
-  @media (width >= 48rem) {
+  @media (width >= 64rem) {
     .phoneOnly {
       display: none !important;
     }
   }
 }
 
-/* Hero intro fold (CaseHero): phones show the first sentence and fold the
-   rest behind "Read more"; from md up the global data-open-from rules open
-   it and drop the row, and these make the fold inline, so the intro reads
-   as one unbroken paragraph, exactly as before. */
+/* Hero intro fold (LedeFold): phones and tablets show the first sentence
+   and fold the rest behind "Read more"; from lg up the global
+   data-open-from rules open it and drop the row, and these make the fold
+   inline, so the intro reads as one unbroken paragraph, exactly as before.
+   The breakpoint must match LedeFold's openFrom ("lg"): below it, a
+   display: contents body would show while the fold is still closed. */
 @supports selector(::details-content) {
-  @media (width >= 48rem) {
+  @media (width >= 64rem) {
     .inlineFold {
       display: inline;
     }

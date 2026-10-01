@@ -22,7 +22,7 @@ import { siteLayerHtml, type StageClasses } from "./site-layer";
 import ss from "./site-scroll.module.css";
 import s from "./work-slider.module.css";
 
-const SITE_CLS: StageClasses = { layer: ss.layer, track: ss.track, shot: ss.shot, pin: ss.pin, bar: ss.siteBar, chip: s.chip };
+const SITE_CLS: StageClasses = { layer: ss.layer, track: ss.track, shot: ss.shot, pin: ss.pin, bar: ss.siteBar, chip: s.chip, kind: s.chipKind };
 
 /** A relay cell's first piece (the island's runtime relays the rest) */
 export function RelayFrame({
@@ -154,6 +154,18 @@ export type ColumnSlide = { id?: string; src: string; ratio: number; label: stri
  * decorative piece has no hover zoom), so the page's per-frame work never
  * counts them.
  */
+/** A chip's text: the client, then " · craft" in a span that hides in a narrow tile (.chipKind) */
+export function ChipText({ label }: { label: string }) {
+  const k = label.indexOf(" · ");
+  if (k < 0) return <>{label}</>;
+  return (
+    <>
+      {label.slice(0, k)}
+      <span className={s.chipKind}>{label.slice(k)}</span>
+    </>
+  );
+}
+
 export function DriftColumn({
   items,
   sizes,
@@ -205,7 +217,7 @@ export function DriftColumn({
                         />
                       </span>
                       <span className={s.chip} aria-hidden>
-                        {it.label}
+                        <ChipText label={it.label} />
                       </span>
                     </span>
                   </span>

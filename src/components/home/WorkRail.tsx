@@ -10,7 +10,7 @@
  * zoom 1.03 + title underline (about 200 ms).
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { RailScroller } from "@/components/home/RailScroller";
 import { SplitHeading } from "@/components/motion/SplitHeading";

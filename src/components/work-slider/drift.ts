@@ -52,7 +52,7 @@ const ease = (dt: number, tau: number) => 1 - Math.exp(-dt / tau);
  * focus: keyboard, set by focusItem (the focused piece eases to mid-frame on
  * the ticker). budget (phones): a hard stop.
  */
-export type DriftHold = "hover" | "focus" | "pause" | "budget" | "turn";
+export type DriftHold = "hover" | "focus" | "pause" | "budget" | "turn" | "idle";
 
 export interface Drift {
   hold(key: DriftHold, on: boolean): void;
@@ -118,7 +118,7 @@ export function createDrift({
   let rawV = 0;
   let sv = 0;
 
-  const holds: Record<DriftHold | "drag", boolean> = { hover: false, focus: false, pause: paused, budget: false, turn: false, drag: false };
+  const holds: Record<DriftHold | "drag", boolean> = { hover: false, focus: false, pause: paused, budget: false, turn: false, idle: false, drag: false };
   let visible = false;
   let hidden = document.hidden;
   let anim: Animation | null = null;

@@ -19,7 +19,8 @@
  * One list for every width (mobile plan §8: one DOM):
  *   md+     a 6-column grid: the house pair (3 + 3), an "And for clients"
  *           rule, the two client rows (3 + 3), a "Stores we've built" rule
- *           with its link, then three store tiles (2 + 2 + 2).
+ *           with its link, then three store tiles (2 + 2 + 2), or two (3 + 3)
+ *           while a store is on hold for the live site.
  *   phones  one swipe rail of every card (the rules fold away; each card
  *           says what it is: "Product", "A Marketlube company", "Client",
  *           "Store we built"), with the shared rail progress bar.
@@ -29,7 +30,7 @@
  * Honesty: checked vs reported rankings are labelled (content/case-studies).
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { InView } from "@/components/case-studies/InView";
@@ -52,11 +53,17 @@ const fit = (big: string) => `${Math.min(40, 120 / Math.max(big.length, 2))}cqw`
 const isRank = (p: HomeProofItem) => p.proof.big.startsWith("#");
 const RAIL_ID = "proof-rail";
 const STORES_HREF = "/services/ecommerce-development#stores";
-/** Store stage images: [browser capture, phone capture, photo] */
+/** Store stage images: [browser capture, phone capture, photo], for three stores (2 + 2 + 2) */
 const STORE_SIZES: [string, string, string] = [
   "(min-width: 1600px) 360px, (min-width: 768px) 24vw, 60vw",
   "90px",
   "(min-width: 1600px) 480px, (min-width: 768px) 31vw, 76vw",
+];
+/** …and for one or two stores (3 + 3: the live site while a store is on hold, content/showcase/ecommerce) */
+const STORE_SIZES_WIDE: [string, string, string] = [
+  "(min-width: 1600px) 540px, (min-width: 768px) 36vw, 60vw",
+  "90px",
+  "(min-width: 1600px) 740px, (min-width: 768px) 48vw, 76vw",
 ];
 /** A rail card on phones (one card + a peek of the next), a grid cell from md */
 const ITEM = "flex w-[calc(100%-3.5rem)] shrink-0 snap-start sm:w-[calc(55%-1rem)] md:w-auto";
@@ -95,11 +102,12 @@ const live = (c: ReturnType<typeof captureFor>, alt = false): ClientSite | undef
 /** A home row built from the case study's own card fields: its word tile, one-liner and cover */
 function fromCaseStudy(slug: CaseStudySlug): HomeProofItem | undefined {
   const cs = getCaseStudy(slug);
-  if (!cs || cs.kind !== "Client" || cs.status !== "Live" || cs.noindex) return undefined;
+  // "Delivered" studies (VONA's sprint, Willmount) rotate in too, labelled as such (fixer B, 30 Sep content audit)
+  if (!cs || cs.kind !== "Client" || (cs.status !== "Live" && cs.status !== "Delivered") || cs.noindex) return undefined;
   return {
     slug: cs.slug,
     group: "client",
-    label: "Client · Live",
+    label: `Client · ${cs.status}`,
     name: cs.name,
     line: cs.oneLiner,
     // not a ranking, so the row shows only the big figure in the tile (no source line)
@@ -201,8 +209,9 @@ export function ProofStory() {
             </li>
           )}
           {stores.map((store, n) => (
-            <li key={store.slug} className={cn(ITEM, sc.root, "md:col-span-2 md:mt-5")}>
-              <Store store={store} n={n + 1} site={storeLive.get(store.slug)} />
+            // three stores share the row (2 + 2 + 2); one or two take half each, so the row has no hole
+            <li key={store.slug} className={cn(ITEM, sc.root, "md:mt-5", stores.length > 2 ? "md:col-span-2" : "md:col-span-3")}>
+              <Store store={store} n={n + 1} site={storeLive.get(store.slug)} wide={stores.length < 3} />
             </li>
           ))}
         </ul>
@@ -229,7 +238,8 @@ const CLIENT_SIZES = "(min-width: 1600px) 300px, (min-width: 768px) 22vw, (min-w
 function House({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite }) {
   return (
     <Link href={`/case-studies/${p.slug}`} className={cn(s.rise, s.hover, "group block w-full")} style={i(n)}>
-      <span className="grid h-[clamp(14rem,21vw,20rem)] grid-cols-[minmax(0,1fr)_38%] gap-2">
+      {/* under 360 px (Fold cover) the colour tile takes 44%: "ReelsBuddy," in its source line was cut by 4 px at 38% */}
+      <span className="grid h-[clamp(14rem,21vw,20rem)] grid-cols-[minmax(0,1fr)_38%] gap-2 max-[359px]:grid-cols-[minmax(0,1fr)_44%]">
         <span className="relative overflow-hidden rounded-[10px] bg-bg-2">
           {site ? (
             // the product's own home page, scrolling (a living capture; never zoomed on hover)
@@ -336,14 +346,14 @@ function Client({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite
   );
 }
 
-function Store({ store, n, site }: { store: RealStore; n: number; site?: ClientSite }) {
+function Store({ store, n, site, wide }: { store: RealStore; n: number; site?: ClientSite; wide: boolean }) {
   return (
     <Link
       href={STORES_HREF}
       className={cn(sc.card, s.rise, "w-full")}
       style={{ ...i(n), "--panel": store.palette.panel } as CSSProperties}
     >
-      <StoreStage store={store} compact decorative sizes={STORE_SIZES} live={site} />
+      <StoreStage store={store} compact decorative sizes={wide ? STORE_SIZES_WIDE : STORE_SIZES} live={site} />
       <span className={cn(sc.tileCaption, "block")}>
         {/* phones: the rail has no group rules, so the card says what it is */}
         <span className="mb-1 block text-[0.8125rem] text-fg-3 md:hidden">Store we built</span>

@@ -36,7 +36,8 @@ export function WorkWall() {
 
   return (
     <section
-      className={`${styles.hero} relative isolate h-svh min-h-[35rem] bg-void`}
+      // landscape phones (≤ 500 px tall): no 35rem floor, so the copy and both buttons sit on the first screen
+      className={`${styles.hero} relative isolate h-svh min-h-[35rem] bg-void [@media(orientation:landscape)_and_(max-height:500px)]:min-h-0`}
       style={
         {
           "--rh": rh,
@@ -70,8 +71,8 @@ export function WorkWall() {
       <div aria-hidden className="pointer-events-none absolute inset-0 z-[1]">
         <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-void/85 via-void/35 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(135%_105%_at_55%_38%,transparent_48%,rgb(2_3_9/0.78)_100%)]" />
-        <div className="absolute inset-0 hidden bg-[radial-gradient(72%_78%_at_0%_100%,rgb(2_3_9/0.96)_0%,rgb(2_3_9/0.88)_38%,rgb(2_3_9/0.5)_60%,transparent_80%)] md:block" />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,#04060e_0%,rgb(4_6_14/0.95)_36%,rgb(4_6_14/0.6)_56%,transparent_74%)] md:hidden" />
+        <div className="absolute inset-0 hidden bg-[radial-gradient(100%_92%_at_0%_100%,rgb(2_3_9/0.96)_0%,rgb(2_3_9/0.9)_40%,rgb(2_3_9/0.58)_64%,transparent_84%)] md:block" />
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,#04060e_0%,rgb(4_6_14/0.95)_38%,rgb(4_6_14/0.65)_58%,transparent_76%)] md:hidden" />
         <div className="absolute inset-x-0 bottom-0 h-[18%] bg-gradient-to-t from-bg via-bg/50 to-transparent" />
         <div className="absolute bottom-0 right-0 hidden h-[34%] w-[38%] bg-[radial-gradient(90%_90%_at_100%_100%,rgb(2_3_9/0.9)_0%,rgb(2_3_9/0.55)_45%,transparent_80%)] xl:block" />
         <div className="absolute -bottom-[38%] -left-[18%] h-[85%] w-[70%] bg-[radial-gradient(closest-side,rgb(31_72_255/0.3),rgb(10_24_115/0.16)_55%,transparent)]" />
@@ -83,10 +84,22 @@ export function WorkWall() {
       {/* Copy — bottom-left, compact; the wall stays the star */}
       <div data-wall-copy className="pointer-events-none absolute inset-x-0 bottom-0 z-10 pb-[var(--space-wall-b)]">
         <div className="container-wide">
-          <div className="pointer-events-auto w-fit max-w-full">
+          <div className="pointer-events-auto relative isolate w-fit max-w-full">
+            {/* Local shade that travels with the copy: the shuffle can deal any word tile under the
+                kicker and the H1 ("We make brands" + a tile's "ing"), so the copy carries its own dark
+                ground instead of trusting the tile order. Phones: a band from just above the kicker
+                down; md+: a soft ellipse around the block. */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -inset-x-[100vw] -top-16 bottom-0 -z-10 bg-[linear-gradient(180deg,transparent,rgb(4_6_14/0.8)_4rem)] md:hidden"
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -inset-x-[12%] -inset-y-[28%] -z-10 hidden bg-[radial-gradient(closest-side,rgb(2_3_9/0.86)_50%,rgb(2_3_9/0.55)_76%,transparent)] md:block"
+            />
             <h1 className="text-fg">
               <span
-                className="hero-fade mb-4 flex max-w-[34ch] items-start gap-3 text-[0.8125rem] font-medium leading-snug tracking-[0.005em] text-fg-2 sm:max-w-none md:mb-5 md:text-[0.9375rem]"
+                className="hero-fade mb-4 flex max-w-[34ch] items-start gap-3 text-[0.8125rem] font-medium leading-snug tracking-[0.005em] text-fg-2 md:mb-5 md:text-[0.9375rem] lg:max-w-none [@media(orientation:landscape)_and_(max-height:500px)]:max-w-none"
                 style={{ "--d": "0.1s" } as CSSProperties}
               >
                 <span aria-hidden className="mt-[0.7em] h-px w-6 shrink-0 bg-blue-400 md:w-8" />
@@ -95,11 +108,13 @@ export function WorkWall() {
               <HeroTitle
                 as="span"
                 lines={["We make brands", "*impossible* to ignore."]}
-                className="block text-[clamp(2.25rem,1.05rem+3.6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.05em]"
+                // capped by height too (10.5svh): only short screens (landscape phones) ever hit the cap
+                className="block text-[min(clamp(2.25rem,1.05rem+3.6vw,5rem),10.5svh)] font-semibold leading-[0.95] tracking-[-0.05em]"
                 startIndex={2}
               />
             </h1>
-            <div className="mt-6 flex flex-col gap-6 md:mt-8 lg:flex-row lg:items-center lg:gap-10">
+            {/* landscape phones (≤ 500 px tall): the paragraph and the buttons side by side, as from lg */}
+            <div className="mt-6 flex flex-col gap-6 md:mt-8 lg:flex-row lg:items-center lg:gap-10 [@media(orientation:landscape)_and_(max-height:500px)]:mt-5 [@media(orientation:landscape)_and_(max-height:500px)]:flex-row [@media(orientation:landscape)_and_(max-height:500px)]:items-center">
               <p
                 className="hero-fade max-w-[40ch] text-[0.9375rem] leading-relaxed text-fg-2 md:text-[1.0625rem]"
                 style={{ "--d": "0.5s" } as CSSProperties}

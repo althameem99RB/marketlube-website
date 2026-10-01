@@ -56,6 +56,19 @@ Marketlube appears in **none** of them. Competitors from our watchlist (SEO-PRAC
 - **The person query is a field of individual consultants' own sites**, several titled "No.1" or "Best". Our person page won't join that race with self-ranking (PRACTICES §2.5); proof pages and the relaunch log are the route.
 - **Industry intent (education) has only a few specialists** (Graffiti9, Ormeon): VONA, Skymark, Clarix and DiYES give `/industries/education` more proof than any of them shows.
 
+### 2.1 Second check, 30 Sep 2026, about 21:40 IST (the pilot guides' candidate lists)
+
+Same tool and caveats. Run for the B4 and B5 drafts (`docs/drafts/`), whose candidate lists are the union of both checks that day.
+
+| Query | Results, in order |
+|---|---|
+| digital marketing agency calicut | TechBehemoths list · Quora thread · **Quadcubes** home · **Mentegoz** `/digital-marketing-company-kozhikode-kerala` · **Do Studio** home · **LoudIMC** home · Domaindotin home · Jiobix home · a Wikipedia page (noise) |
+| digital marketing agency kozhikode | Traffictail list · **Mentegoz** · **Quadcubes** · Jiobix · Orexis · **LoudIMC** · NJ Graphica list · Sortlist list · **Influocial** home |
+| web design company kerala | **Mentegoz** `/web-design-company-kerala` · Progbiz web design page · a "Top 10" list (seoexpertkiran.in) · Kerala Web Design Company · a "Top 5" list (aneizweb.in) · Planet Logics · Crantia `/best-web-design-company-in-kerala/` · Techsoft Web Solutions · a StackShare page |
+| best web design agency in kerala | TechBehemoths list · aneizweb "Top 5" · phitany "Top 5" · **WebCastle** blog "Top 10" · **WebCastle** home · Sortlist (web design) · Crantia's own list page · Sortlist (web development) · Techsoft Web Solutions |
+
+Marketlube is absent from all four, as in the first check. Lists and directories hold two to four of the ten places on every query.
+
 ---
 
 ## 3. Client-brand SERPs (US web index, 30 Sep 2026)
@@ -92,25 +105,31 @@ Checked 30 Sep 2026, 16:20 IST, from the office Mac (requests reached Vercel's M
 | Text after JavaScript runs | about **294 words**, including template text from another agency's case study ("Mannson Freight… engaged Phunk") and a "Branding & Designing" card carrying the performance-marketing paragraph | rendered remotely by Jina Reader (`r.jina.ai`), which runs a headless browser |
 | Images on the home page | 46 image tags (44 distinct Cloudinary files, plus the logo); the audit found 3–9 MB originals | rendered page; live-site audit |
 | Links | every "See full case study" goes to Instagram; navigation is `#home`, `#service`, `#portfolio` anchors | rendered page |
-| Lighthouse (mobile, desktop) | **pending**, see below | |
+| Lighthouse (mobile, desktop) | mobile performance **61**, desktop **86** (medians); page weight **about 48 MB**, see §4.1 | local Lighthouse 13.5 |
 
-**Lighthouse / PageSpeed:** the keyless PageSpeed Insights API refused both runs at 16:19 (HTTP 429, daily quota 0 for anonymous callers). A local Lighthouse 13.5 run (mobile and desktop) is queued behind the heavy-slot semaphore; its numbers go in §4.1 when it finishes. The machine was under heavy load (load average 14 to 20), so a local run is indicative only. **Before the cutover, one person runs it by hand** (2 minutes): open https://pagespeed.web.dev/, test `https://www.marketlube.in/`, and save the mobile and desktop reports as PDF into `docs/research/baseline/`. PageSpeed's lab data runs on Google's servers, so it is the number to quote in B1.
+**Lighthouse / PageSpeed:** the keyless PageSpeed Insights API refused both runs at 16:19 and again at 21:23 (HTTP 429, daily quota 0 for anonymous callers). A local Lighthouse 13.5 run (below) ran at 21:33 to 21:35 through the heavy slot, while the device audit was also running, so the timing metrics are indicative only; the byte and request counts don't depend on machine load. **Before the cutover, one person still runs PageSpeed by hand** (2 minutes): open https://pagespeed.web.dev/, test `https://www.marketlube.in/`, and save the mobile and desktop reports as PDF into `docs/research/baseline/`. PageSpeed's lab data runs on Google's servers, so it is the number to quote in B1; the local numbers stand in until then.
 
-### 4.1 Lighthouse results
+### 4.1 Lighthouse results (local, 30 Sep 2026, 21:33 to 21:35 IST)
 
-_To fill in (local run or the manual PageSpeed report)._
+Lighthouse 13.5.0 (node CLI, headless Chrome), all four categories. Mobile: the default simulated throttling (Moto G Power, slow 4G), 3 runs. Desktop: `--preset=desktop`, 2 runs. Summary of every run: `docs/research/baseline/old-site-lighthouse-2026-09-30.json` (the full reports stay in the scratchpad).
 
-| Mode | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS | Page weight | Requests |
-|---|---|---|---|---|---|---|---|---|---|
-| Mobile | | | | | | | | | |
-| Desktop | | | | | | | | | |
+| Mode | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS | Speed Index | Page weight | Requests |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mobile (median of 3) | **61** (54, 61, 63) | 87 | 100 | 83 | 2.6 s | 3.4 s | 735 ms | 0 | 13.6 s | **47.96 MB** | 97 |
+| Desktop (runs 1 and 2) | **83, 89** | 82 | 100 | 83 | 0.6 to 0.7 s | 0.7 to 0.8 s | 72 to 212 ms | 0 | 5.6 to 6.7 s | 47.9 MB | 96 |
+
+- **Where the weight comes from:** 76 image requests carry 46.8 MB, almost all from Cloudinary originals (the 3 to 9 MB files the live-site audit found). JavaScript is 728 KB over 3 requests, fonts 142 KB, the HTML document 1 KB.
+- **Failing audits (mobile):** SEO `meta-description` and `robots-txt` (the robots file is the HTML shell); accessibility `color-contrast`, `heading-order` and `link-name`.
+- **Why SEO still scores 83:** Lighthouse checks the page after JavaScript runs, so it sees the rendered title and links. A crawler that reads only the first HTML gets the 898-byte shell above.
+- Mobile TBT varied from 497 to 5,694 ms between runs (machine load); the median is the number to use. The PageSpeed report, when someone runs it, replaces these timings.
 
 ---
 
 ## 5. What else must be captured before DNS moves
 
 - [ ] **Search Console export** for the `www` property: Pages → Indexed, and Performance (queries and pages, last 16 months) as CSV into `docs/research/baseline/`. Needs #32. B2's month-0 entry uses it.
-- [ ] **PageSpeed report** of the old site (above).
+- [x] **Local Lighthouse** of the old site (§4.1, 30 Sep 2026, 21:35).
+- [ ] **PageSpeed report** of the old site (above): Google's servers, the number B1 quotes.
 - [ ] **AI answers month 0** (`docs/research/ai-prompts.md`), on the phone, before the new site is indexed.
 - [ ] **Business Profile insights** (views, calls, direction requests, last 6 months), once #4 gives access.
 

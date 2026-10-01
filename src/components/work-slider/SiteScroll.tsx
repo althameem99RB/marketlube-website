@@ -28,7 +28,7 @@ import { HOLD_BOTTOM, HOLD_TOP, siteLayerHtml, type StageClasses } from "./site-
 import ss from "./site-scroll.module.css";
 import ws from "./work-slider.module.css";
 
-const CLS: StageClasses = { layer: ss.layer, track: ss.track, shot: ss.shot, pin: ss.pin, bar: ss.siteBar, chip: ws.chip };
+const CLS: StageClasses = { layer: ss.layer, track: ss.track, shot: ss.shot, pin: ss.pin, bar: ss.siteBar, chip: ws.chip, kind: ws.chipKind };
 
 export type SiteFrameProps = {
   sites: ClientSite[];

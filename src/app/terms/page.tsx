@@ -20,7 +20,8 @@ const PATH = "/terms";
 const TITLE = "Terms of Use";
 const DESCRIPTION =
   "Terms of use for marketlube.in visitors in India, the UAE and the GCC, covering our content, portfolio and blog, contact-form enquiries, links and liability.";
-const UPDATED = { iso: "2026-09-30", label: "30 September 2026" };
+// 1 Oct 2026: the client-material clause no longer claims written permission (CONSENT-REGISTER)
+const UPDATED = { iso: "2026-10-01", label: "1 October 2026" };
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -65,9 +66,10 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          The text, design, code, graphics, video and case studies on this site belong to Marketlube or are used
-          with permission from our clients and licensors. Client names, logos and project media remain the property
-          of their owners and are shown with their permission.
+          The text, design, code, graphics, video and case studies on this site belong to Marketlube, our clients
+          or our licensors. Client names, logos and project media remain the property of their owners and are shown
+          to describe work we did for them. If you own something shown here and want it changed or removed, email{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
         <p>
           You may link to any page and quote short excerpts with credit to Marketlube. Please don&apos;t reproduce
@@ -264,12 +266,13 @@ export default function TermsPage() {
           <nav aria-label="On this page" className="hidden lg:block">
             <div className="sticky top-[calc(var(--nav-h)+2rem)]">
               <p className="mb-5 text-[0.8125rem] font-medium text-fg-2">On this page</p>
-              <ol className="grid gap-1 border-l border-line">
+              {/* touch screens that get the rail (iPads in landscape): 44 px rows, no gap */}
+              <ol className="grid gap-1 border-l border-line pointer-coarse:gap-0">
                 {SECTIONS.map((s) => (
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="-ml-px flex border-l border-transparent py-1.5 pl-4 text-[0.875rem] text-fg-3 transition-colors duration-150 hover:border-[#c6f432] hover:text-fg"
+                      className="-ml-px flex border-l border-transparent py-1.5 pl-4 text-[0.875rem] text-fg-3 transition-colors duration-150 hover:border-[#c6f432] hover:text-fg pointer-coarse:py-[0.8125rem]"
                     >
                       {s.title}
                     </a>

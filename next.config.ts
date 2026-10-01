@@ -152,6 +152,9 @@ const nextConfig: NextConfig = {
       // Retired 30 Sep 2026: every chair film on the Kursii "product films" page is Bosq's
       // (each ends on the BOSQ logo card), so its nearest equivalent is the Bosq case study
       { source: "/work/kursii-product-films", destination: "/case-studies/bosq", permanent: true },
+      // Renamed 30 Sep 2026 (Phase B N13b): Evergreen's engagement is videos, ads, print and a
+      // Google Workspace setup with no brand identity work, so the slug no longer says "brand"
+      { source: "/work/evergreen-brand-print", destination: "/work/evergreen-video-ads-print", permanent: true },
     ];
   },
 };

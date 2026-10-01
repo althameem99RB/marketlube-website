@@ -32,11 +32,20 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Media } from "@/components/ui/Media";
 import type { MediaKey } from "@/content/media";
 import { cn } from "@/lib/cn";
+import { fitFontSize } from "@/lib/type-fit";
 
 export type HeroVisual =
   | { kind: "color"; word: string; bg?: string; fg?: string; caption?: string }
   | { kind: "media"; id: MediaKey; caption?: string }
   | { kind: "photo"; src: string; alt: string; caption?: string; position?: string };
+
+/*
+ * Poster words are wider than a phone ("Industries." is 4.71em: 339 px at
+ * the 72 px floor on a 311 px column): a poster title sizes itself so its
+ * widest word fits the H1's column at every width (type-fit.ts; the H1 is
+ * the container). Desktop keeps the full poster size wherever it fits.
+ */
+const POSTER_FIT = { size: "var(--text-poster)", track: -0.055 };
 
 /*
  * Title → kicker spacing = the descender overhang + a real gap. Poppins'
@@ -46,9 +55,9 @@ export type HeroVisual =
  * kicker; the rem part is the visible breathing room under it.
  */
 const SIZE = {
-  poster: { type: "text-poster", gap: "mb-[calc(0.17em_+_1.25rem)]" },
-  xl: { type: "text-display-xl", gap: "mb-[calc(0.14em_+_1.125rem)]" },
-  l: { type: "text-display-l", gap: "mb-[calc(0.12em_+_1rem)]" },
+  poster: { type: "text-poster", gap: "mb-[calc(0.17em_+_1.25rem)]", fit: POSTER_FIT },
+  xl: { type: "text-display-xl", gap: "mb-[calc(0.14em_+_1.125rem)]", fit: undefined },
+  l: { type: "text-display-l", gap: "mb-[calc(0.12em_+_1rem)]", fit: undefined },
 } as const;
 
 const d = (delay: string) => ({ "--d": delay }) as CSSProperties;
@@ -123,8 +132,8 @@ export function PageHero({
                 {eyebrow}
               </p>
             )}
-            <h1 className={cn("text-fg", PAD)}>
-              <DisplayTitle lines={lines} className={cn(s.type, kicker && s.gap)} />
+            <h1 className={cn("text-fg", PAD, s.fit && "@container")}>
+              <DisplayTitle lines={lines} className={cn(s.type, kicker && s.gap)} fit={s.fit} />
               {kicker && (
                 <>
                   {" "}
@@ -182,10 +191,19 @@ export function PageHero({
  * spaces between words AND lines, so textContent reads as a sentence.
  * Also used by /contact and the legal pages.
  */
-export function DisplayTitle({ lines, className }: { lines: string[]; className?: string }) {
+export function DisplayTitle({
+  lines,
+  className,
+  fit,
+}: {
+  lines: string[];
+  className?: string;
+  /** size the type so its widest word fits the nearest inline-size container (the H1): its size token and tracking */
+  fit?: { size: string; track: number };
+}) {
   let n = 0;
   return (
-    <span className={cn("block", className)}>
+    <span className={cn("block", className)} style={fit ? { fontSize: fitFontSize(fit.size, lines, fit.track) } : undefined}>
       {lines.map((line, li) => (
         <Fragment key={li}>
           {li > 0 && " "}

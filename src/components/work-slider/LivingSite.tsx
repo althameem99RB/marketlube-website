@@ -34,6 +34,9 @@ export function livingCaption(c: SiteCapture): string {
 
 /** 2x screens: the 1200 px capture's own width, halved (Tailwind can't express a resolution query inline) */
 const CRISP = "[@media(min-width:768px)_and_(min-resolution:2dppx)]:grid-cols-[minmax(0,600px)_minmax(0,185px)] [@media(min-width:768px)_and_(min-resolution:2dppx)]:justify-start";
+/** ...and the figure as wide as the two frames (600 + 24 + 185), so the caption and its Pause end
+ *  under the phone instead of running the whole container beside 470 px of empty space */
+const CRISP_FIG = "[@media(min-width:768px)_and_(min-resolution:2dppx)]:max-w-[809px]";
 
 export function LivingSite({ capture, caption, className }: { capture: SiteCapture; caption?: ReactNode; className?: string }) {
   const desktop = siteProps(capture, "desktop", { alt: true, domain: true });
@@ -42,7 +45,7 @@ export function LivingSite({ capture, caption, className }: { capture: SiteCaptu
   return (
     <MotionGroup>
       {/* named by its caption alone (the Pause beside it is its own control) */}
-      <figure className={className} aria-labelledby={capId}>
+      <figure className={cn(CRISP_FIG, className)} aria-labelledby={capId}>
         <SiteScrollGroup mode="sync">
           <div className={cn("grid items-end gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.3fr)] lg:gap-6", CRISP)}>
             <SiteScroll

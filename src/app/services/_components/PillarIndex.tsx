@@ -6,6 +6,7 @@
  * 44 px three-segment jump row that sticks under the header
  * (`--chrome-top`, CSS only) while you're inside the pillars.
  */
+import { Fragment } from "react";
 import type { Service } from "@/content/types";
 import { pillars, type PillarKey } from "@/content/site";
 import { PILLAR_BLOCK } from "./PillarSection";
@@ -32,7 +33,16 @@ export function PillarIndex({ groups }: { groups: { key: PillarKey; items: Servi
                   </span>
                 </span>
                 <span className="mt-1 block text-[0.875rem] leading-relaxed text-fg-3 transition-colors duration-hover ease-hover group-hover/pi:text-fg-2">
-                  {items.map((s) => s.name).join(" · ")}
+                  {/* whole names only ("AI Video Production", "UI/UX Design"; one wraps inside only when wider than the line), each dot on the line of the name before it */}
+                  {items.map((s, i) => (
+                    <Fragment key={s.slug}>
+                      {i > 0 && " "}
+                      <span className="inline-block">
+                        {s.name}
+                        {i < items.length - 1 && " ·"}
+                      </span>
+                    </Fragment>
+                  ))}
                 </span>
               </span>
             </a>

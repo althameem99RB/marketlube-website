@@ -134,11 +134,11 @@ export const industriesPart2: Industry[] = [
     keyword: "car dealership marketing Kerala",
     title: "Car Dealership Marketing Agency in Kerala",
     metaDescription:
-      "Car and two-wheeler dealership marketing in Kerala and the UAE: test-drive lead ads, Onam and Eid launches, walkaround films and a CRM that stops leads leaking.",
+      "Car and two-wheeler dealership marketing in Kerala: test-drive lead ads, Onam and Vishu launches, walkaround films and a CRM that stops leads leaking.",
     h1: "Car dealership marketing agency in Kerala that books test drives",
     tagline: "Automotive.",
     summary:
-      "Marketlube is a car dealership marketing agency in Calicut for car, two-wheeler, EV and pre-owned dealers in Kerala and the UAE. We run test-drive and finance lead campaigns inside your manufacturer's brand rules, film walkarounds and delivery days, and connect every enquiry to a CRM so both bookings and service visits trace back to the ad that started them.",
+      "Marketlube is a car dealership marketing agency in Calicut for car and two-wheeler dealers and brands in Kerala. Our automotive work so far is the identity and website of Moto Craze, a Kerala motorbike brand. We can run test-drive and finance lead campaigns inside your manufacturer's brand rules, film walkarounds and delivery days, and connect every enquiry to a CRM so both bookings and service visits trace back to the ad that started them.",
     challenges: [
       { title: "Same model, same city, five dealers", body: "Buyers collect quotes from every dealer of the brand within driving distance, then check the used market too. If your ads look like the manufacturer's national creative, the only thing left to compete on is discount." },
       { title: "Leads go stale in hours", body: "A test-drive request that waits until tomorrow has usually been booked elsewhere. Showroom staff juggle walk-ins, deliveries and calls, while web, portal and WhatsApp leads sit in separate inboxes that nobody owns." },
@@ -148,7 +148,7 @@ export const industriesPart2: Industry[] = [
     solutions: [
       { title: "Test-drive and finance lead ads", body: "Model-level Meta and Google campaigns with test-drive, EMI and exchange-value forms, built to OEM guidelines and geo-fenced to your territory.", service: "performance-marketing" },
       { title: "One inbox for every lead", body: "Web, portal, call and WhatsApp enquiries land in one CRM with auto-assignment, response timers and follow-up tasks, so no test-drive request waits past lunch.", service: "crm-development" },
-      { title: "Walkaround and delivery films", body: "Walkaround reels, feature explainers in Malayalam, English and Arabic, and delivery-day moments that turn happy owners into your best creative.", service: "video-production" },
+      { title: "Walkaround and delivery films", body: "Walkaround reels, feature explainers in Malayalam and English, and delivery-day moments that turn happy owners into your best creative.", service: "video-production" },
       { title: "A local face for the showroom", body: "Launch countdowns, customer deliveries, service tips and team stories that give your dealership a personality the national brand page can't.", service: "social-media-marketing" },
       { title: "Identity for independent dealers", body: "For multi-brand, pre-owned, EV and bike showrooms without an OEM rulebook: naming, logo, facade signage and team merch that hold their own on the highway.", service: "branding" },
       { title: "Stock pages that convert", body: "Fast model and used-stock pages with on-road price enquiries, EMI calculators and test-drive booking, built to rank for local showroom searches.", service: "web-development" },
@@ -168,7 +168,7 @@ export const industriesPart2: Industry[] = [
       { question: "Can we run our own ads alongside the manufacturer's?", answer: "Usually yes, as long as you stay within your OEM's dealer marketing guidelines. We use approved logos, model imagery and offer wording, carry the ex-showroom or on-road price disclaimers your brand requires, and submit creative for co-op approval where funding depends on it. Local proof is where a dealer can genuinely stand out: your team, your deliveries, your service bay.", informational: true },
       { question: "When do vehicle dealers in Kerala sell the most?", answer: "Chingam and Onam are the biggest delivery season, followed by Vishu, Navaratri–Diwali and the December year-end. Many buyers want delivery on an auspicious day, so we start booking campaigns four to six weeks ahead and switch to delivery-date urgency in the final fortnight.", informational: true },
       { question: "Do you work with two-wheeler, used-car and EV dealers?", answer: "Yes. Bike, pre-owned and EV showrooms often have more creative freedom than franchised car dealers, which makes brand and content work go further. Our identity and website for Moto Craze, a motorbike business in Kerala, are on this page." },
-      { question: "Do you market dealerships in the UAE?", answer: "Yes. Ramadan and Eid offers, the Dubai Shopping Festival and model-year changeovers shape the UAE calendar. We run Arabic and English creative, target by emirate and language, and handle both franchised showrooms and used-car dealers competing on listing sites." },
+      { question: "Can you market dealerships in the UAE?", answer: "Yes. Ramadan and Eid offers, the Dubai Shopping Festival and model-year changeovers shape the UAE calendar. We plan creative and targeting by emirate and audience, for franchised showrooms and used-car dealers competing on listing sites alike." },
       { question: "How do you prove which ads sold vehicles?", answer: "Every lead carries its campaign source into the CRM. When a booking or delivery is logged, it's sent back to Meta and Google as an offline conversion, so bidding optimises for buyers rather than form-fillers, and you see cost per booking, not just cost per lead." },
     ],
     services: ["performance-marketing", "crm-development", "video-production", "branding"],
@@ -234,11 +234,11 @@ export const industriesPart2: Industry[] = [
     keyword: "FMCG branding agency Kerala",
     title: "FMCG Branding Agency in Kerala for Food Brands",
     metaDescription:
-      "FMCG branding agency in Kerala for food brands: shelf-winning packaging, launch films and Arabic–English packs for the GCC, as for Proteinuts. Let's talk.",
+      "FMCG branding agency in Kerala for food brands: shelf-winning packaging, product films and online stores, as for Proteinuts and The Healthy Sugar Company.",
     h1: "FMCG branding agency in Kerala for food brands",
     tagline: "FMCG.",
     summary:
-      "Marketlube is an FMCG branding agency in Kerala, based in Calicut, for food, spice, snack and household brands selling across India and into the GCC. We design packaging that wins the shelf, including Arabic–English packs ready for Gulf supermarkets. We also shoot the films that sell the product on the scroll and run launch, retail and quick-commerce campaigns.",
+      "Marketlube is an FMCG branding agency in Kerala, based in Calicut, for food, snack and household brands selling across India and into the GCC. We design packaging that wins the shelf, as for Proteinuts' peanut butter tubs, shoot the films that sell the product on the scroll and plan launch and retail campaigns.",
     challenges: [
       { title: "Three seconds on the shelf", body: "In a crowded aisle, or a quick-commerce grid of thumbnails, a pack has seconds to say what it is, why it's better and what it costs. Most regional brands design for the pack in hand, not the pack at two metres or at 200 pixels." },
       { title: "Distribution before demand", body: "Distributors and supermarket buyers want proof of pull before they give you shelf space, but shoppers can't pull what they can't find. A launch has to build consumer demand and trade confidence at the same time." },

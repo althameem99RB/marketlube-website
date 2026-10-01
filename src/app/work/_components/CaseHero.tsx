@@ -163,25 +163,21 @@ function Kicker({
   return (
     <p
       className={cn(
-        "hero-fade flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[0.875rem]",
+        "hero-fade flex flex-wrap items-center gap-x-6 gap-y-1.5 overflow-x-clip text-[0.875rem]",
         onColor ? "font-medium" : "text-fg-2",
       )}
       style={{ ["--d" as string]: "0.05s" }}
     >
-      {!onColor && <span aria-hidden className="size-2.5 shrink-0" style={{ background: color }} />}
-      <span className={onColor ? undefined : "font-medium text-fg"}>{category}</span>
-      <span aria-hidden className="opacity-50">·</span>
-      <span>{byline}</span>
-      {year !== undefined && (
-        <>
-          <span aria-hidden className="opacity-50">·</span>
-          <span className="tnum">{year}</span>
-        </>
-      )}
+      <span className="flex items-center gap-x-2.5">
+        {!onColor && <span aria-hidden className="size-2.5 shrink-0" style={{ background: color }} />}
+        <span className={onColor ? undefined : "font-medium text-fg"}>{category}</span>
+      </span>
+      <KickerItem>{byline}</KickerItem>
+      {year !== undefined && <KickerItem className="tnum">{year}</KickerItem>}
       {concept && (
         <span
           className={cn(
-            "ml-1 px-2 py-0.5 text-[0.75rem] font-semibold",
+            "-ml-2.5 px-2 py-0.5 text-[0.75rem] font-semibold",
             onColor ? "bg-[#0b0d12] text-white" : "bg-[#f1ece2] text-[#0b0d12]",
           )}
         >
@@ -189,6 +185,23 @@ function Kicker({
         </span>
       )}
     </p>
+  );
+}
+
+/**
+ * A kicker item with its separator dot. The row's 24 px gap less this
+ * item's -14 px margin leaves 10 px before the dot and 10 px after it; at
+ * the start of a wrapped line the dot lands left of the row and is clipped,
+ * so no line starts or ends on a dot.
+ */
+function KickerItem({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <span className="-ml-3.5 flex items-center gap-x-2.5">
+      <span aria-hidden className="w-1 shrink-0 text-center opacity-50">
+        ·
+      </span>
+      <span className={className}>{children}</span>
+    </span>
   );
 }
 
@@ -214,7 +227,7 @@ export function MetaLinks({ links }: { links: { name: string; href?: string }[] 
           {l.href ? (
             <Link
               href={l.href}
-              className="underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:decoration-fg max-md:inline-flex max-md:min-h-11 max-md:items-center"
+              className="underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:decoration-fg max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
             >
               {l.name}
             </Link>

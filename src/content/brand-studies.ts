@@ -89,6 +89,8 @@ export type BrandStudy = {
   idea: string[];
   logo: string[];
   palette: BrandSwatch[];
+  /** the book states no colour values, so the swatches are sampled from its artwork (the heading says so) */
+  paletteSampled?: boolean;
   paletteNote?: string;
   typography: BrandFace[];
   typeNote?: string;
@@ -206,7 +208,8 @@ const damascas: BrandStudy = {
   ink: "#ffffff",
   accent2: "#e9b47a",
   ink2: "#0b0d12",
-  services: ["branding", "social-media-marketing"],
+  // the book's social and story templates are part of the identity; we ran no feed for Damascas
+  services: ["branding"],
   seo: {
     title: "Damascas restaurant brand identity case study",
     description:
@@ -419,7 +422,9 @@ const clarix: BrandStudy = {
   word: "Clarix",
   kind: "Brand identity",
   industry: { label: "Education consultancy", slug: "education" },
-  location: "India",
+  // its offices, as the Clarix case study and the /work SEO entry give them (the book says it serves students across India)
+  location: "Kochi and Calicut, Kerala",
+  market: { label: "Kerala", href: "/digital-marketing-agency-kerala" },
   kicker: "Brand identity for an education consultancy",
   oneLiner:
     "A brand identity for a college-admissions and career-guidance consultancy: a purple wordmark that steps up like progress and opens like a book.",
@@ -508,7 +513,7 @@ const tbj: BrandStudy = {
   industry: { label: "Music & entertainment" },
   kicker: "Brand book for the rapper The Baby Jean",
   oneLiner:
-    "A brand book for the rapper Baby Jean: a slanted TBJ monogram with a bull cut into the B, a green, cream and charcoal palette and a star-grid pattern, run across gig posters, merch, tickets and streaming art.",
+    "A brand book for the rapper The Baby Jean: a slanted TBJ monogram with a bull cut into the B, a green, cream and charcoal palette and a star-grid pattern, run across gig posters, merch, tickets and streaming art.",
   teaser: "A slanted monogram with a bull cut into the B, for a rapper's stage, merch and streaming world.",
   line: "Misfits build their own space.",
   brief: [
@@ -587,7 +592,8 @@ const tbj: BrandStudy = {
   ink: "#ffffff",
   accent2: "#EEEBD9",
   ink2: "#045842",
-  services: ["branding", "social-media-marketing"],
+  // the book's story templates and thumbnails are part of the identity; we ran no feed for TBJ
+  services: ["branding"],
   seo: {
     title: "TBJ (The Baby Jean) rapper brand book",
     description:
@@ -634,6 +640,7 @@ const welt: BrandStudy = {
     { name: "Paper White", hex: "#F4F4F4", role: "The wordmark and descriptor on navy.", tier: "core" },
     { name: "Slate Grey", hex: "#AEB4C2", role: "The supporting symbol drawings: plane, book, figure.", tier: "support" },
   ],
+  paletteSampled: true,
   paletteNote: "The proposal states no colour values. These are sampled from flat areas of the artwork.",
   typography: [
     { family: "Custom lettering", role: "The WELT wordmark, drawn rather than typeset." },

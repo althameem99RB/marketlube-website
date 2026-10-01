@@ -29,7 +29,7 @@ import { site, pillars, type PillarKey } from "@/content/site";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
-import { serviceIndexable } from "@/lib/gates";
+import { industryIndexable, serviceIndexable } from "@/lib/gates";
 import { IS_LIVE } from "@/lib/env";
 import { FooterFoldFallback } from "./FooterFoldFallback";
 
@@ -41,8 +41,9 @@ const PILLAR_TONE: Record<PillarKey, string> = { grow: "#c6f432", brand: "#ff6b2
 
 type FLink = { href: string; label: string };
 
+/** 44 px targets on phones; from md mouse users get compact links, touch tablets keep 44 px */
 const LEGAL_LINK =
-  "flex min-h-11 min-w-11 items-center justify-center px-1.5 transition-colors hover:text-fg md:min-w-0 md:justify-start md:px-0";
+  "flex min-h-11 min-w-11 items-center justify-center px-1.5 transition-colors hover:text-fg md:min-w-0 md:justify-start md:px-0 md:pointer-coarse:min-w-11";
 
 /**
  * True when <Analytics> renders the consent banner: the live site with a
@@ -56,9 +57,11 @@ function consentBannerOn(): boolean {
 }
 
 const GROUP = "footer-links";
-/** From md up a group's summary reads exactly like the old column title */
-const TITLE_MD =
-  "md:pointer-events-none md:mb-4 md:min-h-0 md:py-0 md:text-[0.8125rem] md:leading-normal md:tracking-normal md:[&>[data-chevron]]:hidden";
+/**
+ * From md up a group's title is a plain column heading, not its <summary>: a summary forced open
+ * is still a Tab stop that toggles nothing and reads "collapsed" (the Services group's pattern).
+ */
+const TITLE_MD = "mb-4 hidden text-[0.8125rem] font-medium leading-normal text-fg md:block";
 
 export function Footer() {
   const year = 2026;
@@ -108,10 +111,13 @@ export function Footer() {
             </div>
           </div>
 
-          {/* B — sitemap: tap-to-open rows on phones, plain columns from md */}
+          {/* B — sitemap: tap-to-open rows on phones, plain columns from md (Services, then
+              Industries · Markets · Company); one row of six from 1440, where every label fits on
+              one line (at 1024 to 1439 six columns wrapped "Performance Marketing", "IT Support &
+              Managed Services" and the like) */}
           <nav
             aria-label="Site"
-            className="mt-7 border-t border-line md:row-start-3 md:mt-14 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-12 md:py-14 lg:col-span-12 lg:row-start-2 lg:grid-cols-6"
+            className="mt-7 border-t border-line md:row-start-3 md:mt-14 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-12 md:py-14 lg:col-span-12 lg:row-start-2 min-[90rem]:grid-cols-[1fr_1fr_1.35fr_1.2fr_1fr_0.8fr]"
           >
             <Disclosure
               name={GROUP}
@@ -119,7 +125,7 @@ export function Footer() {
               summary="Services"
               className="md:col-span-3 md:border-b-0"
               summaryClassName="md:hidden"
-              contentClassName="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-3 md:gap-x-6 md:gap-y-0 md:pb-0"
+              contentClassName="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-3 md:gap-x-6 md:gap-y-0 md:pb-0 min-[90rem]:grid-cols-[1fr_1fr_1.35fr]"
             >
               {pillarKeys.map((p) => (
                 <div key={p} className={p === "build" ? "col-span-2 md:col-span-1" : undefined}>
@@ -138,7 +144,11 @@ export function Footer() {
             </Disclosure>
             <FooterGroup
               title="Industries"
-              links={industries.slice(0, 8).map((i) => ({ href: `/industries/${i.slug}`, label: i.name }))}
+              // only industries whose page passes its proof gate (gates.ts): never a noindex page
+              links={industries
+                .filter((i) => industryIndexable(i.slug))
+                .slice(0, 8)
+                .map((i) => ({ href: `/industries/${i.slug}`, label: i.name }))}
               more={{ href: "/industries", label: "All industries" }}
             />
             <FooterGroup
@@ -209,10 +219,14 @@ export function Footer() {
       </div>
 
       {/* D — legal bar */}
-      <div className="container-wide mt-7 flex flex-col gap-2 border-t border-line pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 text-[0.8125rem] text-fg-3 md:mt-10 md:flex-row md:items-center md:justify-between md:gap-4 md:py-6">
-        <p className="max-md:order-2">© {year} Marketlube · Made in Calicut, Kerala</p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:gap-x-6">
-          <div className="-ml-3 flex items-center md:ml-0">
+      <div className="container-wide mt-7 flex flex-col gap-2 border-t border-line pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 text-[0.8125rem] text-fg-3 md:mt-10 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-4 md:gap-y-1 md:py-6">
+        {/* md: one line when it fits, else two clean rows (the © line, then icons + links) */}
+        <p className="max-md:order-2 md:shrink-0 md:whitespace-nowrap">© {year} Marketlube · Made in Calicut, Kerala</p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:flex-nowrap md:gap-x-6">
+          {/* -ml-3 at every width: the icons' 44 px hit boxes centre an 18 px glyph, so this lines
+              the glyph up with the © line when the bar wraps to two rows (768); one line, it
+              changes nothing (the group sits at the right end) */}
+          <div className="-ml-3 flex items-center">
             {(["instagram", "linkedin", "facebook"] as const).map((sn) => (
               <a
                 key={sn}
@@ -226,10 +240,12 @@ export function Footer() {
               </a>
             ))}
           </div>
-          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-1 md:gap-x-6">
+          <nav aria-label="Legal" className="-ml-1.5 flex flex-wrap items-center gap-x-1 md:ml-0 md:flex-nowrap md:gap-x-6">
             {[
               { href: "/privacy-policy", label: "Privacy" },
               { href: "/terms", label: "Terms" },
+              // how posts are written, sourced and corrected (E-E-A-T; PB-X-people)
+              { href: "/editorial-policy", label: "Editorial policy" },
               { href: "/sitemap.xml", label: "Sitemap" },
             ].map((l) => (
               <Link key={l.href} href={l.href} className={LEGAL_LINK}>
@@ -259,9 +275,10 @@ function FooterGroup({ title, links, more }: { title: string; links: FLink[]; mo
       openFrom="md"
       summary={title}
       className="md:border-b-0"
-      summaryClassName={TITLE_MD}
+      summaryClassName="md:hidden"
       contentClassName="md:pb-0"
     >
+      <p className={TITLE_MD}>{title}</p>
       <FooterList links={links} more={more} cols={2} />
     </Disclosure>
   );
@@ -273,7 +290,7 @@ function FooterGroup({ title, links, more }: { title: string; links: FLink[]; mo
  */
 function FooterList({ links, more, cols = 1 }: { links: FLink[]; more?: FLink; cols?: 1 | 2 }) {
   const row =
-    "flex min-h-11 w-full items-center py-1 leading-snug md:inline-flex md:min-h-8 md:w-auto md:py-0.5 md:pointer-coarse:min-h-11";
+    "flex min-h-11 w-full items-center py-1 leading-snug md:inline-flex md:min-h-8 md:w-auto md:py-0.5 md:pointer-coarse:min-h-11 md:pointer-coarse:min-w-11";
   return (
     <ul
       className={

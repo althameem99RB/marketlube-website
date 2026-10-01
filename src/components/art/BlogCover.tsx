@@ -88,8 +88,8 @@ function Tiles({ def, hero, img }: { def: CoverDef; hero: boolean; img: ImgOpts 
       return <WordTile tile={def.tile} share={1} />;
     case "versus": {
       // one size for both words so their baselines line up
-      const [a, b] = [wordSize(def.a.word, 0.5), wordSize(def.b.word, 0.5)];
-      const size = { w: Math.min(a.w, b.w), h: Math.min(a.h, b.h) };
+      const [a, b] = [wordSize(def.a.word), wordSize(def.b.word)];
+      const size = { widest: Math.max(a.widest, b.widest), lines: Math.max(a.lines, b.lines) };
       return (
         <>
           <WordTile tile={def.a} share={0.5} fit={size} />
@@ -131,22 +131,34 @@ function PhotoTile({ photo, share, img }: { photo: Photo; share: number; img: Im
   );
 }
 
-/**
- * Big-word size for a tile: fill ~92% of its inner width (≈3cqw padding a
- * side) → `w` in cqw, capped by the cover's height → `h` in cqh.
- */
-function wordSize(word: string, share: number) {
+/** A big word's widest line (em) and its line count */
+type WordFit = { widest: number; lines: number };
+
+function wordSize(word: string): WordFit {
   const lines = word.split("\n");
-  const widest = Math.max(...lines.map(emWidth));
-  return { w: (0.92 * (100 * share - 6.5)) / widest, h: 54 / lines.length };
+  return { widest: Math.max(...lines.map(emWidth)), lines: lines.length };
 }
 
-function WordTile({ tile, share, fit }: { tile: Word; share: number; /** shared size (versus) */ fit?: { w: number; h: number } }) {
-  const { w: byWidth, h: byHeight } = fit ?? wordSize(tile.word, share);
+/**
+ * Big-word size for a tile: the widest line fills ~92% of the tile's inner
+ * width, capped by the cover's height (54cqh shared by the lines). The tile
+ * is its share of the cover less its share of the 3 px gap; the side padding
+ * is the real one (--word-pad, .word in cover.module.css) or the 3.25cqw a
+ * side the covers were drawn with, whichever is larger: large covers keep
+ * today's size, and small ones (10 px padding on an 88 px phone thumbnail)
+ * no longer slice the last letter.
+ */
+function fontSize(share: number, { widest, lines }: WordFit) {
+  const tile = share >= 0.99 ? "100cqw" : `${(100 * share).toFixed(2)}cqw - ${(3 * share).toFixed(2)}px`;
+  const inner = `${tile} - max(6.5cqw, 2 * var(--word-pad))`;
+  return `min(calc((${inner}) * 0.92 / ${widest.toFixed(3)}), ${(54 / lines).toFixed(2)}cqh)`;
+}
+
+function WordTile({ tile, share, fit }: { tile: Word; share: number; /** shared size (versus) */ fit?: WordFit }) {
   return (
     <div aria-hidden className={cn(s.tile, s.word)} style={{ background: tile.bg, color: tile.fg ?? INK }}>
       <span className={s.label}>{tile.label}</span>
-      <span className={s.big} style={{ fontSize: `min(${byWidth.toFixed(2)}cqw, ${byHeight.toFixed(2)}cqh)` }}>
+      <span className={s.big} style={{ fontSize: fontSize(share, fit ?? wordSize(tile.word)) }}>
         {tile.word}
       </span>
     </div>

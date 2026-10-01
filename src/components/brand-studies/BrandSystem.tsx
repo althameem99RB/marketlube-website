@@ -92,7 +92,7 @@ export function BrandSystem({ b, at }: { b: BrandStudy; at: (p: BrandPage) => nu
   const side = pages.length > 0 && !strips;
 
   return (
-    <section aria-labelledby="system-title" className="container-wide section-y border-t border-line">
+    <section aria-labelledby="system-title" className={cn(s.sectionRule, "container-wide section-y")}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <Reveal className={side ? "lg:col-span-5" : "lg:col-span-8"}>
           <Marker color={b.accent2} className={s.rise}>

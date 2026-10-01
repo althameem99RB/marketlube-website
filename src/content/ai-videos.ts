@@ -96,9 +96,14 @@ const SELVI = "Selvi Furniture";
 /*
  * The films in the founder's "AI Videos by marketlube" Drive folder. Each
  * preview is a muted 8–15 s cut; `full` opens the whole film with sound.
- * ORDER IS THE DISPLAY ORDER, curated for the justified rows: at desktop
- * width every row reads wide · 3:4 · vertical · vertical · vertical, and
- * clients and kinds of film alternate. The home teaser shows the first few.
+ * ORDER IS THE DISPLAY ORDER, curated for the justified rows (row height
+ * follows the grid's width, ai-videos.module.css), so every row is full,
+ * the last one too: from 1280 px three rows of five (one wide, one 3:4 and
+ * three verticals each), at 1024-1279 four rows (WTV · VVTVV · WVVV · VWT),
+ * on tablets five (WT · VVVT · VVW · VVVV · WT). Kinds of film alternate
+ * down the list. Each group of five keeps one wide, one 3:4 and three
+ * verticals; check the other two row patterns when adding a film. The
+ * home teaser shows the first few.
  */
 export const aiVideos: AiVideo[] = [
   {
@@ -176,21 +181,6 @@ export const aiVideos: AiVideo[] = [
     placeholder: false,
   },
   {
-    id: "time-changes-comfort-remains",
-    title: "Time changes, comfort remains",
-    brief: "A couple's living room, from vintage cane to a modern sofa, in one cut.",
-    format: "16:9",
-    category: "brand-film",
-    client: SELVI,
-    industry: "retail-ecommerce",
-    src: "/ai-videos/time-changes-comfort-remains.mp4",
-    poster: "/ai-videos/time-changes-comfort-remains.webp",
-    full: drive("1KNN2vdbj403DP9PTsmEviTxwaBqrnpIL"),
-    length: 23,
-    date: "2026-09-10",
-    placeholder: false,
-  },
-  {
     id: "comfort-with-a-view",
     title: "Comfort with a view",
     brief: "Two armchairs on a terrace, open to the clouds.",
@@ -221,6 +211,36 @@ export const aiVideos: AiVideo[] = [
     placeholder: false,
   },
   {
+    id: "blank-to-beautiful",
+    title: "Blank to beautiful",
+    brief: "An empty white room furnishes itself, piece by piece.",
+    format: "9:16",
+    category: "product-film",
+    client: SELVI,
+    industry: "retail-ecommerce",
+    src: "/ai-videos/blank-to-beautiful.mp4",
+    poster: "/ai-videos/blank-to-beautiful.webp",
+    full: drive("1FdLM2atrhgy5FYa4Ptz-sMga2ZNm5kbd"),
+    length: 13,
+    date: "2026-07-21",
+    placeholder: false,
+  },
+  {
+    id: "time-changes-comfort-remains",
+    title: "Time changes, comfort remains",
+    brief: "A couple's living room, from vintage cane to a modern sofa, in one cut.",
+    format: "16:9",
+    category: "brand-film",
+    client: SELVI,
+    industry: "retail-ecommerce",
+    src: "/ai-videos/time-changes-comfort-remains.mp4",
+    poster: "/ai-videos/time-changes-comfort-remains.webp",
+    full: drive("1KNN2vdbj403DP9PTsmEviTxwaBqrnpIL"),
+    length: 23,
+    date: "2026-09-10",
+    placeholder: false,
+  },
+  {
     id: "every-long-stand",
     title: "Every long stand",
     brief: "A banner atop a city mast: every long stand deserves a comfortable end.",
@@ -236,6 +256,19 @@ export const aiVideos: AiVideo[] = [
     placeholder: false,
   },
   {
+    id: "lounge-chair-in-the-round",
+    title: "Lounge chair in the round",
+    brief: "A lounge chair, lamp and side table turning in a clean studio set.",
+    format: "9:16",
+    category: "product-film",
+    src: "/ai-videos/lounge-chair-in-the-round.mp4",
+    poster: "/ai-videos/lounge-chair-in-the-round.webp",
+    full: drive("1_eEFHnuodTrryOOidn5VQJZo52kpktqi"),
+    length: 14,
+    date: "2026-07-01",
+    placeholder: false,
+  },
+  {
     id: "once-she-stitched",
     title: "Once, she stitched",
     brief: "An Eid story of a mother, a son and the clothes she stitched.",
@@ -248,6 +281,21 @@ export const aiVideos: AiVideo[] = [
     full: drive("1JJCbCSGyrqgTOZJdvdS8uBxWCknlKFGF"),
     length: 34,
     date: "2025-06-02",
+    placeholder: false,
+  },
+  {
+    id: "land-on-luxury",
+    title: "Land on luxury",
+    brief: "A run, a leap and a soft landing on a deep, textured sofa.",
+    format: "9:16",
+    category: "product-film",
+    client: SELVI,
+    industry: "retail-ecommerce",
+    src: "/ai-videos/land-on-luxury.mp4",
+    poster: "/ai-videos/land-on-luxury.webp",
+    full: drive("1vGjVVqX67aOkW81K1g7btn73Ecq8ZTrK"),
+    length: 15,
+    date: "2026-06-30",
     placeholder: false,
   },
   {
@@ -278,49 +326,6 @@ export const aiVideos: AiVideo[] = [
     full: drive("1labplGYVCrtRMC8F37NdrT5gHEkZs_91"),
     length: 8,
     date: "2026-09-08",
-    placeholder: false,
-  },
-  {
-    id: "blank-to-beautiful",
-    title: "Blank to beautiful",
-    brief: "An empty white room furnishes itself, piece by piece.",
-    format: "9:16",
-    category: "product-film",
-    client: SELVI,
-    industry: "retail-ecommerce",
-    src: "/ai-videos/blank-to-beautiful.mp4",
-    poster: "/ai-videos/blank-to-beautiful.webp",
-    full: drive("1FdLM2atrhgy5FYa4Ptz-sMga2ZNm5kbd"),
-    length: 13,
-    date: "2026-07-21",
-    placeholder: false,
-  },
-  {
-    id: "land-on-luxury",
-    title: "Land on luxury",
-    brief: "A run, a leap and a soft landing on a deep, textured sofa.",
-    format: "9:16",
-    category: "product-film",
-    client: SELVI,
-    industry: "retail-ecommerce",
-    src: "/ai-videos/land-on-luxury.mp4",
-    poster: "/ai-videos/land-on-luxury.webp",
-    full: drive("1vGjVVqX67aOkW81K1g7btn73Ecq8ZTrK"),
-    length: 15,
-    date: "2026-06-30",
-    placeholder: false,
-  },
-  {
-    id: "lounge-chair-in-the-round",
-    title: "Lounge chair in the round",
-    brief: "A lounge chair, lamp and side table turning in a clean studio set.",
-    format: "9:16",
-    category: "product-film",
-    src: "/ai-videos/lounge-chair-in-the-round.mp4",
-    poster: "/ai-videos/lounge-chair-in-the-round.webp",
-    full: drive("1_eEFHnuodTrryOOidn5VQJZo52kpktqi"),
-    length: 14,
-    date: "2026-07-01",
     placeholder: false,
   },
 ];

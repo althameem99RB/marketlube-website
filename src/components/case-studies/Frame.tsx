@@ -59,6 +59,8 @@ export function Frame({
           fill
           sizes={sizes}
           preload={preload}
+          // Next 16's preload no longer raises the priority: the hero still (the LCP) asks for it
+          fetchPriority={preload ? "high" : undefined}
           className={cn("object-cover", zoom || undefined)}
           style={{ objectPosition: position }}
         />

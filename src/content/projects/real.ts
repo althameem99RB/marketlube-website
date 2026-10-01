@@ -79,8 +79,9 @@ export const realProjects: Project[] = [
       // the chair films once shown here are Bosq's 3D renders (docs/research/bosq.md), never Kursii's
       { type: "media", key: "kursiiDining" },
     ],
+    // the billboard, truck, stationery and wall frames are presentation mockups, not produced pieces (30 Sep content audit)
     summary:
-      "Kursii sells office and home seating. We built its identity around one idea, a chair drawn as the letter R, and carried it from a roadside billboard to the delivery truck.",
+      "Kursii sells office and home seating. We built its identity around one idea, a chair drawn as the letter R, and mocked it up everywhere the brand would appear, from a roadside billboard to a delivery truck.",
     challenge:
       "Kursii was entering a category crowded with furniture dealers whose names rarely become brands. The brief was an identity that reads as design-led from day one and says 'seating' before anyone reads a word.\n\nIt also had to hold up at every size, from a hoarding and a truck panel to a business card and an app icon, and stay simple and affordable to reproduce across showrooms and print runs.",
     approach: [
@@ -90,7 +91,7 @@ export const realProjects: Project[] = [
       { title: "Rules for every surface", body: "Lockups for light and dark grounds, usage guidelines and applications across stationery, signage, fleet and web." },
     ],
     outcome:
-      "A complete identity system that gives a new seating brand the presence of an established one: logo suite, monogram pattern, guidelines, billboard, signage, fleet livery and stationery.",
+      "A complete identity system that gives a new seating brand the presence of an established one: logo suite, monogram pattern, guidelines, and designs for a billboard, signage, fleet livery and stationery.",
     featured: true,
     accent: "#9aa4bf",
   },
@@ -144,6 +145,8 @@ export const realProjects: Project[] = [
     deliverables: ["Logo mark", "English & Arabic wordmarks", "Colour system", "Brand pattern", "Café signage", "Logo development"],
     services: ["branding"],
     industry: "restaurants-cafes",
+    // The café's country isn't confirmed (a Gulf brand with no public footprint: docs/research/uae-track-sources.md),
+    // so pages say "GCC", never "UAE"; the "uae" bucket only files it with the Gulf proof on the Dubai page.
     market: "uae",
     location: "GCC",
     year: 2024, // year: verify
@@ -182,7 +185,8 @@ export const realProjects: Project[] = [
     tagline: "A calm, trustworthy website for a study-abroad consultancy.",
     category: "websites",
     categories: ["websites", "ui-ux"],
-    deliverables: ["UX & UI design", "Responsive website", "Homepage storytelling", "Enquiry calls-to-action"],
+    // "the website we designed": the build isn't claimed (docs/research/skymark.md §7, §14)
+    deliverables: ["UX & UI design", "Responsive web design", "Homepage storytelling", "Enquiry calls-to-action"],
     services: ["web-development", "ui-ux-design"],
     industry: "education",
     market: "kerala",
@@ -194,10 +198,8 @@ export const realProjects: Project[] = [
     real: true,
     story: "skymark-education",
     cover: { type: "media", key: "skymarkLaptop" },
-    gallery: [
-      { type: "media", key: "skymarkMobile" },
-      { type: "media", key: "reelSkymarkAustria" },
-    ],
+    // the reels belong to skymark-reels, not the website
+    gallery: [{ type: "media", key: "skymarkMobile" }],
     summary:
       "Skymark Education helps students study abroad in countries like Austria, Germany and Ireland. We designed a website that opens with a simple promise, 'Your trusted study abroad partner', and makes the next step obvious.",
     challenge:
@@ -209,7 +211,7 @@ export const realProjects: Project[] = [
       { title: "Designed for phones", body: "A mobile layout designed alongside the desktop rather than squeezed down from it." },
     ],
     outcome:
-      "A responsive website with a clear promise, early proof and a simple enquiry path, built to be the digital front door for Skymark's students and their parents.",
+      "A responsive website design with a clear promise, early proof and a simple enquiry path: the digital front door for Skymark's students and their parents.",
     // the live skymark.in is a Vite + React app, so no Next.js (docs/research/skymark.md §7)
     stackUnverified: ["Figma", "Tailwind CSS"], // verify → move to `stack`
     featured: true,
@@ -346,13 +348,18 @@ export const realProjects: Project[] = [
   // ad platforms or tools beyond that. Evergreen is a separate client from Bosq (docs/research/bosq.md).
   // The social posts keep their own page (evergreen-social), so this entry doesn't repeat its
   // pictures or take its card on /services/social-media-marketing: no social service or category here.
+  // Primary category "video" and the slug renamed from evergreen-brand-print (308 in next.config.ts),
+  // 30 Sep 2026 (Phase B N13b): the title said "Brand Identity", and no identity work is claimed.
+  // So no "branding" category or service either (30 Sep content audit): the brochures and stationery
+  // are print ("packaging-print", served by Packaging Design's print and catalogues), and the cover is
+  // the film, so the "Video" tile shows a video.
   {
-    slug: "evergreen-brand-print",
+    slug: "evergreen-video-ads-print",
     title: "Evergreen",
     client: "Evergreen",
     tagline: "Videos, ads, print and a Google Workspace setup for a furniture maker.",
-    category: "branding",
-    categories: ["branding", "packaging-print", "video", "performance"],
+    category: "video",
+    categories: ["video", "packaging-print", "performance"],
     deliverables: [
       "Videos, including a 3D chair film",
       "Social media management",
@@ -362,7 +369,7 @@ export const realProjects: Project[] = [
       "Square brochure",
       "Letterhead and business cards",
     ],
-    services: ["video-production", "performance-marketing", "it-support", "branding", "packaging-design"],
+    services: ["video-production", "performance-marketing", "it-support", "packaging-design"],
     industry: "construction-interiors",
     market: "kerala",
     location: "Kerala",
@@ -370,9 +377,9 @@ export const realProjects: Project[] = [
     added: "2025-01-28",
     template: "showcase",
     real: true,
-    cover: { type: "media", key: "evergreenCover" },
+    cover: { type: "media", key: "evergreenFilmStudio" },
     gallery: [
-      { type: "media", key: "evergreenFilmStudio" },
+      { type: "media", key: "evergreenCover" },
       { type: "media", key: "evergreenBrochure" },
       { type: "media", key: "evergreenSpread" },
       { type: "media", key: "evergreenSpreads" },
@@ -499,7 +506,7 @@ export const realProjects: Project[] = [
     deliverables: ["Takeaway cups", "Burger & snack boxes", "Paper snack bags", "Food wrapping paper", "Delivery box"],
     services: ["packaging-design", "branding"],
     industry: "restaurants-cafes",
-    market: "uae",
+    market: "uae", // "GCC" on the page, never "UAE": see tea-today-brand-identity
     location: "GCC",
     year: 2024, // year: verify
     added: "2025-01-28",
@@ -545,10 +552,8 @@ export const realProjects: Project[] = [
     template: "showcase",
     real: true,
     cover: { type: "media", key: "motoWeb" },
-    gallery: [
-      { type: "media", key: "motoLogo" },
-      { type: "media", key: "motoSignage" },
-    ],
+    // the logo and facade frames are the identity's (moto-craze-brand-identity), not the website's
+    gallery: [],
     summary:
       "A website for Moto Craze that feels like a night ride: a dark stage, a single hero bike and the brand's racing yellow cutting through. The home page also shows off the manufacturers Moto Craze works with.",
     challenge:
@@ -612,7 +617,8 @@ export const realProjects: Project[] = [
     slug: "big-deals-social",
     title: "Big Deals",
     client: "Big Deals",
-    tagline: "Bilingual property content for a RERA-registered Kerala realtor.",
+    // "RERA-registered", "No 1" and the branch count are Big Deals' own claims: never in our voice (docs/research/bigdeals.md)
+    tagline: "Bilingual property content for a Calicut realtor.",
     category: "social",
     categories: ["social"],
     deliverables: ["Content strategy", "Listing post templates", "Malayalam & English copy", "Team & culture posts", "Event promotion"],
@@ -629,14 +635,14 @@ export const realProjects: Project[] = [
     cover: { type: "media", key: "socialBigDeals" },
     gallery: [],
     summary:
-      "Big Deals is a RERA-registered real estate firm based in Calicut, with branches across Kerala and an overseas branch in Dubai. We ran a feed that mixed listing posts, Malayalam hooks and the people behind the firm.",
+      "Big Deals is a property consultancy in Calicut that, in its own words, has branches across Kerala and one in Dubai. We ran a feed that mixed listing posts, Malayalam hooks and the people behind the firm.",
     challenge:
       "Property buyers scroll past dozens of listings a day, and most realtor feeds look the same: a photo, a price and a phone number. Big Deals needed a feed that made listings easy to scan, felt local, and built trust in the team as well as the properties.\n\nWith buyers in Kerala and in the Gulf, the content had to work in both Malayalam and English.",
     approach: [
       { title: "A listing template that scans", body: "Blue-and-white cards with the property, key details and a bold price tag, so every listing reads in a second." },
       { title: "Speak the buyer's language", body: "Malayalam hooks and questions in bold speech-bubble type, alongside English posts for NRI and Gulf audiences." },
       { title: "Faces of the firm", body: "Team introductions, birthdays and agent spotlights that put people in front of the properties." },
-      { title: "Moments that matter", body: "Promotion for events such as a Dubai property show, keeping the overseas branch visible to followers." },
+      { title: "Moments that matter", body: "Promotion for events such as a Dubai property show in Kannur, posted alongside the listings." },
     ],
     outcome:
       "An active, recognisable Instagram presence with a consistent blue brand frame, bilingual copy and a steady mix of listings, people and events.",
@@ -818,6 +824,8 @@ export const realProjects: Project[] = [
     added: "2025-01-28",
     template: "showcase",
     real: true,
+    // the Instagram growth story (checked follower counts) is the case study; this page keeps the designed posts
+    story: "willmount",
     cover: { type: "media", key: "socialWillmount" },
     gallery: [],
     summary:
@@ -873,7 +881,7 @@ export const realProjects: Project[] = [
     slug: "brand-reels-collection",
     title: "Brand Reels",
     client: "Various (mixed clients)", // the "(" makes /work titles use "Brand Reels" (project-meta displayName)
-    tagline: "Lifestyle, story and product reels made for the feed.",
+    tagline: "Fashion, story, travel and festival films made for the feed.",
     category: "video",
     categories: ["video", "social"],
     deliverables: ["Concept development", "Production", "Edit & colour grade", "Vertical & landscape formats"],
@@ -888,24 +896,25 @@ export const realProjects: Project[] = [
     real: true,
     cover: { type: "media", key: "reelFestival" },
     gallery: [
-      { type: "media", key: "reelFamily" },
       { type: "media", key: "reelStreet" },
       { type: "media", key: "reelVillage" },
       { type: "media", key: "reelHills" },
       // the "moody product teaser" once here is Bosq's grey chair film (a 3D render): see bosq-3d-chair-films
+      // reelFamily (once "a father and daughter") is a Willmount reel that shows a baby's face: off every page
+      // until an edit blurs the child and the founder confirms we made it (media.ts, 30 Sep content audit)
     ],
     summary:
-      "A showreel of short films made for different brands: a father and daughter, a streetwear portrait, a village story, misty tea hills and chenda drummers at a celebration. Together they show the range of looks our video team produces for social.",
+      "A showreel of short films made for different brands: a streetwear portrait, a village story, misty tea hills and chenda drummers at a celebration. Together they show the range of looks our video team produces for social.",
     challenge:
       "Every brand wants video now, but a reel only works if it feels native to the feed and true to the brand. Clients came to us needing everything from warm human stories to cinematic travel moments and festival films.\n\nThe brief across these projects was the same: short, vertical-first films with a strong opening frame, a clear mood and an edit that holds attention to the end.",
     approach: [
-      { title: "Story before spec", body: "Each film starts from a single human moment, such as a father and his daughter, a man at home or a walk through the hills." },
-      { title: "Light as the look", body: "Natural light and mist for travel pieces, warm tones for family stories and portraits." },
+      { title: "Story before spec", body: "Each film starts from a single human moment, such as a man at home or a walk through the hills." },
+      { title: "Light as the look", body: "Natural light and mist for travel pieces, warm tones for stories at home and portraits." },
       { title: "Kerala as the set", body: "Village homes, tea-covered hills and chenda drummers give the work a strong sense of place." },
       { title: "Cut for the platform", body: "Vertical 9:16 edits for Reels and Shorts, with landscape versions for events and YouTube." },
     ],
     outcome:
-      "A collection of vertical and landscape films spanning lifestyle, fashion, travel and culture, which gives a snapshot of the range Marketlube's video team produces.",
+      "A collection of vertical and landscape films spanning fashion, story, travel and culture, which gives a snapshot of the range Marketlube's video team produces.",
     accent: "#d98e4a",
   },
 

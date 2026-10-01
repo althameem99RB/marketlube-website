@@ -86,13 +86,13 @@ export function ChipRail({
               disabled={!active && o.count === 0}
               onClick={() => onChange(o.slug)}
               className={cn(
-                "flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-[4px] px-3 text-[0.875rem] font-medium transition-colors duration-hover ease-hover md:h-10 md:px-2.5",
+                "flex h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-[4px] px-3 text-[0.875rem] font-medium transition-colors duration-hover ease-hover md:px-2.5 md:pointer-fine:h-10",
                 active ? "" : "text-fg-2 hover:bg-white/[0.07] hover:text-fg disabled:opacity-30",
               )}
               style={active ? { background: o.color ?? "#f5f7ff", color: o.ink ?? "#0b0d12" } : undefined}
             >
               {o.label}
-              <span className={cn("tnum text-[0.75rem] md:text-[0.6875rem]", active ? "opacity-60" : "text-fg-4")}>{o.count}</span>
+              <span className={cn("tnum text-[0.75rem]", active ? "opacity-60" : "text-fg-3")}>{o.count}</span>
             </button>
           );
         })}
@@ -203,7 +203,7 @@ export function IndustryMenu({
         aria-controls={open ? id : undefined}
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "flex h-11 items-center gap-2 rounded-[4px] px-3.5 text-[0.875rem] font-medium transition-colors duration-hover ease-hover md:h-10",
+          "flex h-11 items-center gap-2 rounded-[4px] px-3.5 text-[0.875rem] font-medium transition-colors duration-hover ease-hover md:pointer-fine:h-10",
           current || open ? "bg-white text-[#0b0d12]" : "text-fg-2 hover:bg-white/[0.07] hover:text-fg",
         )}
       >
@@ -268,7 +268,7 @@ export function ViewToggle({ value, onChange }: { value: WorkView; onChange: (v:
             aria-pressed={active}
             onClick={() => onChange(v)}
             className={cn(
-              "flex h-11 items-center rounded-[4px] px-3 text-[0.875rem] font-medium transition-colors duration-hover ease-hover md:h-10",
+              "flex h-11 items-center rounded-[4px] px-3 text-[0.875rem] font-medium transition-colors duration-hover ease-hover md:pointer-fine:h-10",
               active ? "text-fg underline decoration-[#c6f432] decoration-2 underline-offset-[6px]" : "text-fg-3 hover:text-fg",
             )}
           >

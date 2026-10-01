@@ -29,13 +29,15 @@ export function BrandColourType({ b, at }: { b: BrandStudy; at: (p: BrandPage) =
   const odd = blocks.length % 2 === 1;
 
   return (
-    <section aria-labelledby="colour-title" className="container-wide section-y border-t border-line">
+    <section aria-labelledby="colour-title" className={cn(s.sectionRule, "container-wide section-y")}>
       <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className={cn(s.rise, palettePage ? "lg:col-span-7" : "lg:col-span-12 lg:flex lg:items-end lg:justify-between lg:gap-12")}>
           <div>
             <Marker color={b.accent2}>Colour</Marker>
             <h2 id="colour-title" className="mt-4 max-w-[18ch] text-balance text-h2 text-fg">
-              The palette, straight from the book
+              {b.paletteSampled
+                ? `The palette, sampled from the ${b.proposal ? "proposal" : "book"}`
+                : "The palette, straight from the book"}
             </h2>
           </div>
           <p className="mt-4 max-w-[46ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-3 lg:mt-5">

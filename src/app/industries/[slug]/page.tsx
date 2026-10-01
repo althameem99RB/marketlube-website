@@ -25,7 +25,7 @@ import { PlaybookTimeline } from "@/app/industries/_components/PlaybookTimeline"
 import { Benchmarks } from "@/app/industries/_components/Benchmarks";
 import { ReadingList } from "@/app/industries/_components/ReadingList";
 import { IndustryWork } from "@/app/industries/_components/IndustryWork";
-import { IndustryCases } from "@/app/industries/_components/IndustryCases";
+import { IndustryCases, brandEntry, caseEntry, filmEntry } from "@/app/industries/_components/IndustryCases";
 import { SectionIntro, TextLink } from "@/app/industries/_components/SectionIntro";
 import { industryLook } from "@/app/industries/_components/industry-look";
 import {
@@ -44,6 +44,9 @@ import {
 } from "@/app/industries/_components/industry-meta";
 import { getIndustry, industries } from "@/content/industries";
 import { caseStudies } from "@/content/case-studies";
+import { brandStudies } from "@/content/brand-studies";
+import { aiVideos, isLiveAiVideo } from "@/content/ai-videos";
+import { brandStudyIndexable } from "@/lib/gates";
 import { site } from "@/content/site";
 import { postsForIndustry } from "@/lib/blog";
 import { buildMetadata } from "@/lib/seo";
@@ -83,12 +86,32 @@ export default async function IndustryPage({ params }: Props) {
   const realCount = projects.filter((p) => p.real).length;
   const hasConcepts = realCount < projects.length;
   const cases = caseStudies.filter((c) => c.industry.slug === industry.slug);
-  const hasProof = realCount > 0 || cases.length > 0;
+  const look = industryLook(industry.slug);
+  // our brand work in the industry too: published brand studies (not one a case study here already
+  // tells) and real AI films credited to its brands, newest first, one per brand, two at most
+  const studies = brandStudies.filter(
+    (b) =>
+      brandStudyIndexable(b) &&
+      b.industry.slug === industry.slug &&
+      !cases.some((c) => b.name.toLowerCase().startsWith(c.name.toLowerCase())),
+  );
+  const filmBrands = new Set<string>();
+  const films = [...aiVideos]
+    .filter((v) => isLiveAiVideo(v) && v.industry === industry.slug && v.client && !v.concept)
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
+    .filter((v) => (filmBrands.has(v.client!) ? false : (filmBrands.add(v.client!), true)))
+    .slice(0, 2);
+  const entries = [
+    ...cases.map(caseEntry),
+    ...studies.map(brandEntry),
+    ...films.flatMap((v) => filmEntry(v, look.bg, look.fg) ?? []),
+  ];
+  const hasProof = realCount > 0 || entries.length > 0;
   const posts = postsForIndustry(industry.slug, 3);
-  const neighbours = neighbourIndustries(industry.slug);
+  // a gated (noindex) industry page isn't linked as a neighbour
+  const neighbours = neighbourIndustries(industry.slug).filter((n) => isIndexable(n.slug));
   const markets = marketLinks();
   const projectList = industryProjectsJsonLd(industry, projects);
-  const look = industryLook(industry.slug);
 
   return (
     <>
@@ -149,7 +172,7 @@ export default async function IndustryPage({ params }: Props) {
               title={
                 <>
                   {industry.playbook.length > 1 ? `${numberWord(industry.playbook.length)} steps.` : "One plan."}{" "}
-                  <span className="text-fg-3">No guesswork.</span>
+                  <span className="whitespace-nowrap text-fg-3">No guesswork.</span>
                 </>
               }
               lead={`How a ${lower} engagement runs, from the first brief to revenue you can trace back to a campaign.`}
@@ -166,7 +189,7 @@ export default async function IndustryPage({ params }: Props) {
       {/* 5 — Work in this industry (hidden when empty): case studies first,
           then projects. Only real work is called "Proof"; a vertical with
           concepts only says so plainly. */}
-      {(projects.length > 0 || cases.length > 0) && (
+      {(projects.length > 0 || entries.length > 0) && (
         <section id="work" className="container-x section-y">
           <SectionIntro
             label={hasProof ? "Proof" : "Concepts"}
@@ -184,7 +207,7 @@ export default async function IndustryPage({ params }: Props) {
             lead={
               !hasProof
                 ? `We haven't published ${lower} client work yet. These concept pieces, each marked "Concept", are ideas for the category, not client results.`
-                : cases.length > 0
+                : entries.length > 0
                   ? hasConcepts
                     ? `Case studies and real Marketlube projects come first; pieces marked "Concept" show the direction we'd take.`
                     : `Case studies and real Marketlube projects for ${brands}.`
@@ -197,7 +220,7 @@ export default async function IndustryPage({ params }: Props) {
               {realCount > 0 ? `All ${lower} work` : "See all our work"}
             </TextLink>
           </SectionIntro>
-          <IndustryCases cases={cases} />
+          <IndustryCases entries={entries} />
           <IndustryWork projects={projects} colour={look.bg} colourInk={look.fg} />
         </section>
       )}

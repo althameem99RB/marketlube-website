@@ -134,8 +134,10 @@ export function AiVideoTile({
         {live && v.full && (
           <a href={v.full} target="_blank" rel="noopener noreferrer" className={s.fullLink}>
             <span className={s.fullLabel}>Watch the full film</span>
-            {v.length ? <span className={s.fullLength}>{formatLength(v.length)}</span> : null}
-            <ArrowUpRight aria-hidden className={s.fullIcon} strokeWidth={2} />
+            <span className={s.fullTail}>
+              {v.length ? <span className={s.fullLength}>{formatLength(v.length)}</span> : null}
+              <ArrowUpRight aria-hidden className={s.fullIcon} strokeWidth={2} />
+            </span>
             <span className="sr-only">(with sound, opens in a new tab)</span>
           </a>
         )}

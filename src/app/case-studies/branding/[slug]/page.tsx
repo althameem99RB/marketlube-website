@@ -43,12 +43,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     noindex: b.noindex,
     type: "article",
   });
-  const image = `${SITE_URL}${cover.src}`;
-  meta.openGraph = {
-    ...meta.openGraph,
-    images: [{ url: image, width: cover.width, height: cover.height, alt: cover.caption }],
+  // The share card: the cover as a 1200 × 630 JPEG (scripts/agent-tools/share-cards.mjs).
+  // LinkedIn shows no WebP og:image and WhatsApp documents only JPEG and PNG.
+  const img = {
+    url: `${SITE_URL}/case-studies/og/branding/${b.slug}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: cover.caption,
+    type: "image/jpeg",
   };
-  meta.twitter = { ...meta.twitter, images: [image] };
+  meta.openGraph = { ...meta.openGraph, images: [img] };
+  meta.twitter = { ...meta.twitter, images: [img] };
   return meta;
 }
 

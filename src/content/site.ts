@@ -22,7 +22,8 @@ export interface SiteStat {
 
 export const legacyStats: readonly SiteStat[] = [
   { value: 59, suffix: "+", label: "Projects delivered" },
-  { value: 23, suffix: "", label: "Brands partnered" },
+  // the same recount as countableStats below (the lint checks both): never fewer than the clients the site names
+  { value: 30, suffix: "", label: "Brands partnered" },
   { value: 12, prefix: "₹", suffix: "Cr+", label: "Client revenue driven" },
   { value: 96, suffix: "%", label: "Client retention" },
 ];
@@ -41,12 +42,19 @@ export const SHOW_LEGACY_STATS = false;
  *   the SEO lint asserts it matches. (24 until 30 Sep 2026: the Kursii
  *   "product films" page was retired, as those films are Bosq's, and the
  *   Bosq entry's proof lives on /case-studies/bosq, so it has no /work page.)
- * - 23 = the all-time client base (SEO-AUDIT-REPORT §4).
+ * - 30 = the client brands the live site shows as ours, recounted 30 Sep
+ *   2026 (Phase B N13a): the client of every /work page, case study and brand
+ *   study in the sitemaps, plus the "For <brand>" credits on /ai-videos. 29
+ *   are named; the Branch Accounts CRM's client is withheld but has its own
+ *   page. Our own products (Xale, ReelsBuddy), the mixed Brand Reels and the
+ *   Welt proposal don't count. The SEO lint recounts it from the build and
+ *   fails when they differ. (23 until 30 Sep 2026: the old site's figure,
+ *   which the clients the site names had overtaken.)
  * - 2022 = founding year (site.founded). 14 = entries in services.ts.
  */
 export const countableStats: readonly SiteStat[] = [
   { value: 23, suffix: "", label: "Published projects" },
-  { value: 23, suffix: "", label: "Brands partnered" },
+  { value: 30, suffix: "", label: "Brands partnered" },
   { value: 2022, suffix: "", label: "Growth partner since" },
   { value: 14, suffix: "", label: "Services" },
 ];

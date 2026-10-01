@@ -125,9 +125,17 @@ test("every service feed holds only that service", () => {
     assert.ok(list.length > 0, `${slug} is empty`);
     for (const s of list) assert.ok(s.services.includes(slug), `${slug}: ${s.id}`);
   }
-  // print is branding + packaging only, never performance or IT support
+  // print is packaging design's print only: never branding (no identity claimed for Evergreen), performance or IT support
   const evergreen = lib.filter((s) => s.id === "p:evergreenBrochure")[0];
-  assert.deepEqual(evergreen?.services.sort(), ["branding", "packaging-design"]);
+  assert.deepEqual(evergreen?.services.sort(), ["packaging-design"]);
+  // a platform or portal never stands for a CRM (ZAJEL's customs portal, ReelsBuddy's boards)
+  for (const s of W.slides({ services: ["crm-development"] }, { salt: "svc:crm", head: 1, max: 24, perClient: 6 }, DAY)) {
+    assert.equal(s.craft, "crm", `crm-development: ${s.id} (${s.label})`);
+  }
+  // a site we only designed says so (Skymark: the build is not claimed)
+  for (const s of lib.filter((x) => x.client === "Skymark Education" && x.craft === "website")) {
+    assert.equal(s.label, "Skymark Education · website design", s.id);
+  }
 });
 
 test("deal: every piece suits its cell, none twice, and cells side by side show different clients", () => {
@@ -220,6 +228,11 @@ test("nav previews: word blocks where there is no work, at most 5 slides, no dup
   const full = W.navPreviews(services.filter((s) => s.indexable !== false).map((s) => s.slug), DAY);
   assert.ok(JSON.stringify(full).length < 8192, `full nav payload ${JSON.stringify(full).length} bytes`);
   for (const k of ["healthcare", "jewellery", "beauty-wellness"]) assert.ok(!Array.isArray(n.industries[k]), k);
+  // a word block's caption is one line in the mega preview (13 px type in a 264 px box, nowrap):
+  // 38 characters at most, or it ends in an ellipsis (it-support read "…for teams i…")
+  for (const block of [...Object.values(full.services), ...Object.values(full.industries)]) {
+    if (!Array.isArray(block)) assert.ok(block.cat.length <= 38, `menu caption "${block.cat}" (${block.cat.length} characters)`);
+  }
 });
 
 test("freshLead: tiles side by side open on different clients, never old work over a fresh lead", () => {

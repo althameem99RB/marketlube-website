@@ -35,8 +35,12 @@ const MARKETS: Record<Market, { label: string; href?: string }> = {
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 const LINK =
   "underline decoration-white/25 underline-offset-[0.25em] transition-colors duration-150 hover:text-fg hover:decoration-white";
-/** Phones: a credit link (or plain value) is a 44 px row */
-const ROW = "max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center";
+/**
+ * Phones: a credit link (or plain value) is a 44 px row. Touch tablets (md
+ * up, coarse pointer): the same links stay inline but get a 44 px box.
+ */
+const ROW =
+  "max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center md:pointer-coarse:inline-flex md:pointer-coarse:min-h-11 md:pointer-coarse:min-w-11 md:pointer-coarse:items-center";
 
 /** "A, B and C" on md up; on phones each item is its own row (separators hidden, still in the HTML) */
 function joinNodes(nodes: ReactNode[]) {
@@ -161,7 +165,7 @@ export function CaseCredits({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
                 href={cs.url}
                 target="_blank"
                 rel="noopener"
-                className={cn(LINK, "inline-flex items-center gap-1 max-md:min-h-11")}
+                className={cn(LINK, "inline-flex items-center gap-1 max-md:min-h-11 pointer-coarse:min-h-11")}
               >
                 {cs.urlLabel}
                 <ArrowUpRight aria-hidden className="size-4" />
@@ -176,7 +180,10 @@ export function CaseCredits({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
             <div className="col-span-2 border-b border-line py-3 md:py-4">
               <dt className="text-pretty text-[0.8125rem] text-fg-3">{cs.related.text}</dt>
               <dd className="mt-1.5 text-[1.0625rem] text-fg-2 max-md:mt-0.5">
-                <Link href={cs.related.href} className={cn(LINK, "inline-flex items-center gap-1.5 max-md:min-h-11")}>
+                <Link
+                  href={cs.related.href}
+                  className={cn(LINK, "inline-flex items-center gap-1.5 max-md:min-h-11 pointer-coarse:min-h-11")}
+                >
                   {cs.related.label}
                   <ArrowRight aria-hidden className="size-4 shrink-0" />
                 </Link>
@@ -190,10 +197,15 @@ export function CaseCredits({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
           className={cn(s.rise, s.hover, "group grid grid-cols-[minmax(0,1fr)_40%] gap-2 lg:col-span-5")}
           style={i(1)}
         >
-          <span className="flex flex-col justify-between rounded-[10px] p-5 sm:p-6" style={{ background: next.color, color: next.ink }}>
+          {/* the name never outgrows its card: the viewport size, capped at 15% of the card
+              ("International" is about 6.1 em), never under 20 px */}
+          <span
+            className="@container flex flex-col justify-between rounded-[10px] p-5 sm:p-6"
+            style={{ background: next.color, color: next.ink }}
+          >
             <span className="text-[0.8125rem] font-medium opacity-70">Next story</span>
             <span>
-              <span className="block text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+              <span className="block text-[length:max(1.25rem,min(clamp(1.5rem,1.1rem+1.4vw,2.25rem),15cqi))] font-semibold leading-[1.02] tracking-[-0.04em]">
                 <span className={s.name}>{next.name}</span>
               </span>
               <span className="mt-2 flex items-center gap-1.5 text-[0.875rem] font-medium">

@@ -133,7 +133,7 @@ WebP via sharp, q80, each ≤ 90 KB. No phone numbers, emails or street addresse
 | File | Size | What it is | Use |
 |---|---|---|---|
 | `yesjay-site-home-1440.webp` | 1440 × 900, 81 KB | Home, first screen: hero film frame (a stock skyline, not Kerala), "Kerala's Leading Consultancy / Lead the Change. We'll Power It", tabs, menu | Hero |
-| `yesjay-site-home-390.webp` | 780 × 1688, 31 KB | Same on a phone (390 px, 2x) | heroSide |
+| `yesjay-site-home-390-skyline.webp` | 780 × 1688, 58 KB | Same on a phone (390 px, 2x), re-captured 1 Oct 2026 on the carousel's first slide a second after load (the first phone still, `yesjay-site-home-390.webp`, caught the third slide mid-fade and was removed) | heroSide, crop `center 80%` |
 | `yesjay-site-services-1440.webp` | 1440 × 1500, 88 KB | `/services`: "Everything You Need, All in One Place" + the first service rows with Book Appointment / View Details | Services chapter |
 | `yesjay-site-services-390.webp` | 780 × 1688, 45 KB | `/services` on a phone | Services chapter (second frame) |
 | `yesjay-site-service-page-1440.webp` | 1440 × 1500, 73 KB | `/services/02` Tax advisory: summary, sub-service accordions, "Other Services" sidebar | Service-page chapter |

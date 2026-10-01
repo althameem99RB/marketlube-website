@@ -196,75 +196,34 @@ export const siteCaptures: readonly SiteCapture[] = [
     "desktop": {
       "src": "/work/scroll/reelsbuddy-desktop.webp",
       "width": 1200,
-      "height": 5238,
-      "bytes": 382748,
+      "height": 4266,
+      "bytes": 291516,
       "viewport": {
         "width": 1440,
         "height": 900
       },
-      "pageShown": 6285,
-      "pageTotal": 6285,
+      "pageShown": 5119,
+      "pageTotal": 5119,
       "cut": false,
       "pinHeader": 0,
       "bg": "#15130f",
-      "alt": "The reelsbuddy.co.in home page on a desktop: 'Best Reel Creation Agency in Kerala' above a row of client reels, then presenters and offers, the studio, the gear, packages, client videos, insights and the footer"
+      "alt": "The reelsbuddy.co.in home page on a desktop: 'Best Reel Creation Agency in Kerala' above a row of sample reels, then presenters and offers, the studio, the gear, packages, insights and the footer"
     },
     "mobile": {
       "src": "/work/scroll/reelsbuddy-mobile.webp",
       "width": 780,
-      "height": 6492,
-      "bytes": 266832,
+      "height": 5604,
+      "bytes": 217680,
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "pageShown": 3246,
-      "pageTotal": 5900,
+      "pageShown": 2802,
+      "pageTotal": 5079,
       "cut": true,
       "pinHeader": 0,
       "bg": "#151310",
-      "alt": "The reelsbuddy.co.in home page on a phone: 'Best Reel Creation Agency in Kerala', client reels, presenters and offers, and the studio"
-    }
-  },
-  {
-    "slug": "diyes",
-    "brand": "DiYES International",
-    "domain": "admission.diyesinternational.edu.in",
-    "href": "https://admission.diyesinternational.edu.in/",
-    "captured": "2026-09-30",
-    "work": "Admissions page designed and built by Marketlube",
-    "caseStudy": "diyes",
-    "desktop": {
-      "src": "/work/scroll/diyes-desktop.webp",
-      "width": 1200,
-      "height": 6013,
-      "bytes": 372400,
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "pageShown": 7216,
-      "pageTotal": 14793,
-      "cut": true,
-      "pinHeader": 0,
-      "bg": "#363434",
-      "alt": "The DiYES International admissions page on a desktop: 'The curriculum took 5 years to build. Your child gets it from day one.' over a pupil speaking at a podium, then accreditation, why parents choose DiYES, the campus film, programmes from toddlers to Grade 6 and the campus gallery"
-    },
-    "mobile": {
-      "src": "/work/scroll/diyes-mobile.webp",
-      "width": 780,
-      "height": 6408,
-      "bytes": 257462,
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "pageShown": 3204,
-      "pageTotal": 19002,
-      "cut": true,
-      "pinHeader": 0,
-      "bg": "#3c3437",
-      "alt": "The DiYES International admissions page on a phone: the hero, accreditation and why parents choose DiYES"
+      "alt": "The reelsbuddy.co.in home page on a phone: 'Best Reel Creation Agency in Kerala', sample reels, presenters and offers, and the studio"
     }
   },
   {
@@ -534,12 +493,7 @@ export const siteCaptureEvidence: Readonly<Record<string, SiteCaptureEvidence>> 
   "reelsbuddy": {
     "evidence": "Marketlube's own video production brand: the footer reads \"A Marketlube Company\" and links to marketlube.in (docs/research/reelsbuddy.md).",
     "seen": "2026-09-30: page text \"A Marketlube Company\"",
-    "edits": "Phone numbers, email addresses, chat bubbles and popups hidden"
-  },
-  "diyes": {
-    "evidence": "Founder: we designed and built the 2026–27 admissions landing page and run its ads and video (docs/research/diyes-landing.md). Only this page: the main school site diyesinternational.edu.in is another agency's (Intersmart).",
-    "seen": "2026-09-30: no Marketlube credit in the page text",
-    "edits": "Phone numbers, email addresses, chat bubbles and popups hidden. The timed enquiry popup, the seats ticker and the phone call bar are hidden"
+    "edits": "Phone numbers, email addresses, chat bubbles and popups hidden. Left out: the client testimonials carousel (private names, unverifiable quotes, docs/research/reelsbuddy.md) and the \"why us\" band with ReelsBuddy's own figures; its \"#1\" and \"1000+ brands\" claims and the names on its sample reels hidden in place"
   },
   "healthy-sugar": {
     "evidence": "Founder-reported: we built the WooCommerce store (docs/research/ecommerce.md; project healthy-sugar-company-ecommerce). No credit on the site.",

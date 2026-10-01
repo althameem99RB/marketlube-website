@@ -82,6 +82,10 @@
 }
 
 /* ———————————————— Caption chip (on a picture) ———————————————— */
+/* The whole caption, never an ellipsis (founder: zero truncated text). A tile under 230 px
+   names the client alone (.chipKind, the " · craft" part, hides: container rule below), so a
+   chip stays one or two short lines instead of three over the picture; a longer caption wraps.
+   Nearly opaque, so a living capture's own text never shows through beside the caption's. */
 .chip {
   position: absolute;
   left: 8px;
@@ -89,17 +93,17 @@
   z-index: 2;
   display: block;
   max-width: calc(100% - 20px);
-  overflow: hidden;
   padding: 4px 8px;
   border-radius: 4px;
-  background: rgb(11 13 18 / 0.7);
+  background: rgb(11 13 18 / 0.9);
   color: #fff;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
   pointer-events: none;
 }
 @media (min-width: 1024px) {
@@ -119,6 +123,13 @@
 }
 .chips .chip {
   transition: opacity 0.3s ease-out;
+}
+/* the tile is the container: .relay (below), a drift piece (.media) and a living site's layer
+   (its chip sits in the site tile's .layer: SiteTile, SiteScroll) */
+@container (max-width: 229.98px) {
+  .chipKind {
+    display: none;
+  }
 }
 
 /* ———————————————— Relay cell ———————————————— */
@@ -239,6 +250,9 @@
   overflow: hidden;
   border-radius: var(--radius, 8px);
   background: var(--tile-bg, #141925);
+  /* its width comes from the row height or the column, never its content: a container for the
+     chip's narrow-tile rule */
+  container-type: inline-size;
 }
 .media img {
   display: block;
@@ -264,15 +278,15 @@
     transform: scale(1.03);
   }
 }
+/* the caption under a still tile: the whole line, wrapping under a narrow tile (never an ellipsis) */
 .cap {
   display: block;
   margin-top: 8px;
-  overflow: hidden;
   font-size: 0.8125rem;
   line-height: 1.35;
   color: var(--color-fg-3);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 .cap strong {
   font-weight: 500;

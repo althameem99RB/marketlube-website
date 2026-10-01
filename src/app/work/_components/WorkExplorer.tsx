@@ -254,7 +254,8 @@ function ExplorerView({ items, categories, industries, interlude, state }: Explo
                 // not "Client work": the SEO results include Xale, our own product
                 title="Real work"
                 count={realItems.length}
-                note="Real Marketlube projects: the work as it shipped."
+                // not "as it shipped": identity and print tiles are presentation mockups (30 Sep content audit)
+                note="Real Marketlube projects. Identities are shown on mockups."
                 items={realItems}
               />
             )}

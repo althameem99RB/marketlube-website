@@ -14,14 +14,14 @@
  * < md: heading, a swipe rail (scroll-snap), then the quote.
  * Server Component — only Reveal and TestimonialFade hydrate.
  */
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { IndustryCard } from "@/components/cards/IndustryCard";
 import { TestimonialFade, type SlimTestimonial } from "@/components/home/TestimonialFade";
 import { industries } from "@/content/industries";
-import { testimonials } from "@/content/testimonials";
+import { testimonialNote, testimonials } from "@/content/testimonials";
 import type { Industry, IndustrySlug } from "@/content/types";
 
 /**
@@ -113,7 +113,7 @@ export function IndustriesProof() {
 
           {quotes.length > 0 ? (
             <div className="xl:col-span-2 xl:col-start-4 xl:row-span-2 xl:row-start-3 xl:pl-8 xl:pt-3">
-              <TestimonialFade items={quotes} />
+              <TestimonialFade items={quotes} note={testimonialNote} />
             </div>
           ) : (
             // xl only: fills the quote's 2 × 2 slot (below xl the tile grid is already full)

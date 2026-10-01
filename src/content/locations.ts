@@ -238,9 +238,9 @@ export const locations: Location[] = [
     h1: "Digital marketing agency in Dubai for Indian brands",
     tagline: "Loud city. Clear brand.",
     summary:
-      "Marketlube is a digital marketing agency for Indian and Kerala brands entering or selling in Dubai and the UAE, run from our office in Calicut, Kerala, which is about four hours' flight away and 90 minutes ahead. We have no Dubai office: we plan English and Arabic campaigns around Ramadan, Eid and the Dubai Shopping Festival, and fly in for kick-offs and shoots.",
+      "Marketlube is a digital marketing agency for Indian and Kerala brands entering or selling in Dubai and the UAE, run from our office in Calicut, Kerala, which is about four hours' flight away and 90 minutes ahead. We have no Dubai office: we plan campaigns around Ramadan, Eid and the Dubai Shopping Festival, and fly in for kick-offs and shoots.",
     intro:
-      "Few feeds anywhere are as crowded as Dubai's. Every brand is premium, every launch has a light show, and your customer scrolls past a dozen polished ads before breakfast. Budget alone doesn't cut through here. A clear idea does, made well and shown to the right slice of a very mixed city.\n\nAnd it is a mixed city. Emirati families, Arab expats, South Asian professionals, Western residents and millions of visitors share the same malls but not the same language, platforms or price sensitivity. Abu Dhabi leans more Emirati, more Arabic and closer to government; Sharjah is family-first and more conservative, with many residents commuting into Dubai. We plan audiences by emirate, language and nationality before we design a single ad.\n\nWe do this from Calicut, and we don't pretend otherwise. There's no Dubai address on this page because we don't have one. What we have is a full team for strategy, design, video, web and media buying. The team works on UAE hours a four-hour flight away, with travel built into every engagement for kick-offs, shoots and launches.\n\nOur UAE work includes a bilingual English–Arabic identity and packaging system for Tea Today, a Gulf tea café brand, and a social campaign for Tailor on Wheels, a doorstep tailoring service. We also help Indian and Kerala brands enter the UAE: restaurants, jewellers, textile and FMCG names whose first Gulf customers already know them from home.",
+      "Few feeds anywhere are as crowded as Dubai's. Every brand is premium, every launch has a light show, and your customer scrolls past a dozen polished ads before breakfast. Budget alone doesn't cut through here. A clear idea does, made well and shown to the right slice of a very mixed city.\n\nAnd it is a mixed city. Emirati families, Arab expats, South Asian professionals, Western residents and millions of visitors share the same malls but not the same language, platforms or price sensitivity. Abu Dhabi leans more Emirati, more Arabic and closer to government; Sharjah is family-first and more conservative, with many residents commuting into Dubai. We plan audiences by emirate, language and nationality before we design a single ad.\n\nWe do this from Calicut, and we don't pretend otherwise. There's no Dubai address on this page because we don't have one. What we have is a full team for strategy, design, video, web and media buying. The team works on UAE hours a four-hour flight away, with travel built into every engagement for kick-offs, shoots and launches.\n\nOur UAE work includes the customs portal and app we designed for ZAJEL, a Dubai courier, and the new website we built for it. For Tea Today, a Gulf tea café brand, we designed a bilingual English–Arabic identity and its packaging, and for Tailor on Wheels, a doorstep tailoring service, a social campaign. We can also help Indian and Kerala brands enter the UAE: restaurants, jewellers, textile and FMCG names whose first Gulf customers already know them from home.",
     // The engagement model: rendered as H2s on this page (LocationPage ENGAGEMENT_H2)
     local: [
       {
@@ -249,7 +249,7 @@ export const locations: Location[] = [
       },
       {
         title: "Which permits do UAE campaigns need?",
-        body: "Since 1 February 2026, anyone publishing paid or unpaid ads on social media from the UAE needs a UAE Media Council Advertiser Permit, and every Dubai property ad needs a Trakheesi permit number. We check permits before we brief a creator or ship a property creative. Creative runs in English and Arabic, plus Hindi or Malayalam when the buyer is South Asian, across Instagram, TikTok, Snapchat, LinkedIn and Google.",
+        body: "Since 1 February 2026, anyone publishing paid or unpaid ads on social media from the UAE needs a UAE Media Council Advertiser Permit, and every Dubai property ad needs a Trakheesi permit number. We check permits before we brief a creator or ship a property creative. Creative runs in English, with Malayalam versions when the buyer is from Kerala, across Instagram, TikTok, Snapchat, LinkedIn and Google.",
       },
       {
         title: "What does it cost in dirhams?",
@@ -267,7 +267,7 @@ export const locations: Location[] = [
       },
       {
         title: "Bilingual by design",
-        body: "English and Arabic versions are built side by side, not translated at the end.",
+        body: "Identities and layouts are designed for English and Arabic side by side, like Tea Today's, not mirrored at the end.",
       },
       {
         title: "The India–UAE bridge",
@@ -291,9 +291,9 @@ export const locations: Location[] = [
           "Three practical reasons: one team handles strategy, creative, video, web and ads without hand-offs; our retainers reflect Kerala costs rather than Dubai overheads; and we understand the Indian and Malayali customers who make up a large share of UAE buyers. What we don't offer is a local office. If daily face-to-face meetings matter most to you, we'll say so honestly.",
       },
       {
-        question: "Do you handle Arabic content and design?",
+        question: "Do you handle Arabic design?",
         answer:
-          "Yes. We write and design in English and Arabic side by side, including Arabic wordmarks like the one we designed for Tea Today. Right-to-left layouts are designed properly from the start, not mirrored at the last minute.",
+          "Yes. We design in English and Arabic side by side, including Arabic wordmarks like the one we designed for Tea Today. Right-to-left layouts are designed properly from the start, not mirrored at the last minute.",
       },
       {
         question: "Do influencers in the UAE need a licence?",
@@ -321,13 +321,13 @@ export const locations: Location[] = [
     keyword: "digital marketing agency GCC",
     title: "Digital Marketing Agency for GCC Brands",
     metaDescription:
-      "GCC digital marketing agency for brands in the UAE, Saudi Arabia, Qatar, Oman, Bahrain and Kuwait, with Arabic and English ads, social, branding and video.",
+      "GCC digital marketing agency for brands in the UAE, Saudi Arabia, Qatar, Oman, Bahrain and Kuwait: ads, social, branding and video, planned market by market.",
     h1: "Digital marketing agency for GCC & Middle East brands",
     tagline: "Six markets. One team.",
     summary:
       "Marketlube is a digital marketing agency for brands across the GCC (the UAE, Saudi Arabia, Qatar, Oman, Bahrain and Kuwait), run from our office in Calicut, Kerala. We build one strategy with market-by-market creative, budgets and calendars, and travel in for kick-offs and shoots.",
     intro:
-      "The GCC looks like one market on a slide and behaves like six on a media plan. The six countries share Ramadan, Eid, a love of video and a habit of closing deals on WhatsApp, but they differ in size, dialect, platforms, rules and what a customer will pay. A campaign that flies in Dubai can stall in Riyadh, and a Kuwaiti viewer can hear a Dubai voice-over from the first word.\n\nThe UAE is the region's most international market: English and Arabic, dozens of nationalities and the fiercest competition. Saudi Arabia, the largest, is Arabic-first, young, heavy on Snapchat and TikTok, and changing fast under Vision 2030. Qatar is small, affluent and dense, where reputation travels quickly. Oman is calmer and more traditional, with Muscat and Salalah's Khareef season as its peaks. Bahrain is compact and business-friendly, and Kuwait is a high-spending, Instagram- and Snapchat-literate market with a strong local voice of its own.\n\nWe serve all six from Calicut, and we're clear about it: no Gulf offices, one office in Kerala, and travel for the moments that need people in the room. The whole region runs 90 minutes to two and a half hours behind us, so our working day overlaps yours almost entirely.\n\nOur Gulf work so far includes Tea Today's English–Arabic identity and packaging, Tailor on Wheels' UAE social campaign, and a social launch for Blaze Electromechanical, an MEP contractor in Doha. We also run Gulf campaigns for Kerala brands whose customers live across the GCC. For some of them, that's a large share of their buyers.",
+      "The GCC looks like one market on a slide and behaves like six on a media plan. The six countries share Ramadan, Eid, a love of video and a habit of closing deals on WhatsApp, but they differ in size, dialect, platforms, rules and what a customer will pay. A campaign that flies in Dubai can stall in Riyadh, and a Kuwaiti viewer can hear a Dubai voice-over from the first word.\n\nThe UAE is the region's most international market: English and Arabic, dozens of nationalities and the fiercest competition. Saudi Arabia, the largest, is Arabic-first, young, heavy on Snapchat and TikTok, and changing fast under Vision 2030. Qatar is small, affluent and dense, where reputation travels quickly. Oman is calmer and more traditional, with Muscat and Salalah's Khareef season as its peaks. Bahrain is compact and business-friendly, and Kuwait is a high-spending, Instagram- and Snapchat-literate market with a strong local voice of its own.\n\nWe serve all six from Calicut, and we're clear about it: no Gulf offices, one office in Kerala, and travel for the moments that need people in the room. The whole region runs 90 minutes to two and a half hours behind us, so our working day overlaps yours almost entirely.\n\nOur Gulf work so far includes the customs portal and app we designed for ZAJEL, a Dubai courier, and its new website, plus master brand guidelines for Tagus Global, a Saudi group. There's also Tea Today's English–Arabic identity and packaging, Tailor on Wheels' UAE social campaign and a social launch for Blaze Electromechanical, an MEP contractor in Doha. We also run Gulf campaigns for Kerala brands whose customers live across the GCC. For some of them, that's a large share of their buyers.",
     local: [
       {
         title: "One region, six calendars",
@@ -345,7 +345,7 @@ export const locations: Location[] = [
     whyUs: [
       {
         title: "One idea, local cuts",
-        body: "A single strategy and brand system, then market-specific hooks, dialect, offers and budgets for each country, not one ad translated six ways.",
+        body: "A single strategy and brand system, then market-specific hooks, offers and budgets for each country, not one ad copied six ways.",
       },
       {
         title: "Straight about where we are",
@@ -396,7 +396,7 @@ export const locations: Location[] = [
       {
         question: "Do you produce Arabic content for Gulf audiences?",
         answer:
-          "Yes. We write Arabic for the specific market: conversational, dialect-aware hooks for social and cleaner Modern Standard Arabic for web and formal copy. For expat audiences we add English, Hindi and Malayalam versions.",
+          "Our Arabic work so far is design: bilingual identities and wordmarks like Tea Today's. For campaigns we plan the hooks and formats for each market and set your Arabic copy properly in the creative. For expat audiences we add English and Malayalam versions.",
       },
       {
         question: "What does GCC digital marketing cost?",
@@ -418,13 +418,13 @@ export const locations: Location[] = [
     keyword: "digital marketing agency Riyadh",
     title: "Digital Marketing Agency in Riyadh, KSA",
     metaDescription:
-      "Digital marketing agency for Riyadh and Saudi brands: Arabic-first Snapchat, TikTok and Google ads, branding and video, run from Kerala with local shoots.",
+      "Digital marketing agency for Riyadh and Saudi brands: Snapchat, TikTok and Google ads for Arabic-first audiences, branding and video, run from Kerala.",
     h1: "Digital marketing agency in Riyadh, Saudi Arabia",
     tagline: "Riyadh. Arabic first.",
     summary:
-      "Marketlube is a digital marketing agency for Riyadh and Saudi brands, run from our office in Calicut, Kerala, two and a half hours ahead of Riyadh. We build Arabic-first campaigns for Snapchat, TikTok, Instagram and Google, plan them around Ramadan, Founding Day and National Day, and fly in for kick-offs and shoots.",
+      "Marketlube is a digital marketing agency for Riyadh and Saudi brands, run from our office in Calicut, Kerala, two and a half hours ahead of Riyadh. We plan Snapchat, TikTok, Instagram and Google campaigns for Arabic-first audiences, time them around Ramadan, Founding Day and National Day, and fly in for kick-offs and shoots.",
     intro:
-      "Few capitals are changing as fast as Riyadh. Vision 2030 has pulled regional headquarters, entertainment, tourism and a wave of new retail and F&B brands into the city, and the audience they're all chasing is young, mobile-first and fluent in video. Marketing here rewards speed and a steady supply of good creative, and it punishes anything that feels translated.\n\nArabic comes first. Saudi audiences expect copy and voice-over in a natural Saudi register, not Egyptian or Levantine Arabic and not a stiff translation of an English ad. English still matters for B2B, for the expat workforce and for companies setting up regional headquarters, but the hook, the humour and the trust signals should be built in Arabic from the start.\n\nPlatform habits differ from India and even from the UAE. Snapchat is part of daily life for a huge share of Saudis, TikTok is where trends start, and X remains the place for news and debate. E-commerce runs through Salla and Zid storefronts, Noon and Amazon.sa, with mada cards and instalment options like Tabby and Tamara at checkout, so the path from a Snap ad to a paid order has to be short.\n\nWe serve Saudi clients from Calicut: no Riyadh office, and no pretending otherwise. The team works Riyadh hours for most of its day, travels in for kick-offs and shoots, and brings the same process behind our Gulf work so far, including Tea Today's bilingual identity for the UAE and Blaze Electromechanical's social launch in Doha.",
+      "Few capitals are changing as fast as Riyadh. Vision 2030 has pulled regional headquarters, entertainment, tourism and a wave of new retail and F&B brands into the city, and the audience they're all chasing is young, mobile-first and fluent in video. Marketing here rewards speed and a steady supply of good creative, and it punishes anything that feels translated.\n\nArabic comes first. Saudi audiences expect copy and voice-over in a natural Saudi register, not Egyptian or Levantine Arabic and not a stiff translation of an English ad. English still matters for B2B, for the expat workforce and for companies setting up regional headquarters, but the hook, the humour and the trust signals should be built in Arabic from the start.\n\nPlatform habits differ from India and even from the UAE. Snapchat is part of daily life for a huge share of Saudis, TikTok is where trends start, and X remains the place for news and debate. E-commerce runs through Salla and Zid storefronts, Noon and Amazon.sa, with mada cards and instalment options like Tabby and Tamara at checkout, so the path from a Snap ad to a paid order has to be short.\n\nWe serve Saudi clients from Calicut: no Riyadh office, and no pretending otherwise. The team works Riyadh hours for most of its day, travels in for kick-offs and shoots, and brings the same process behind our Gulf work so far, including master brand guidelines for Tagus Global, a Saudi group, Tea Today's bilingual identity for the Gulf and Blaze Electromechanical's social launch in Doha.",
     local: [
       {
         title: "A year of big moments",
@@ -441,8 +441,8 @@ export const locations: Location[] = [
     ],
     whyUs: [
       {
-        title: "Arabic from the brief",
-        body: "Hooks, scripts and on-screen text are written in Arabic first and adapted to English, never the other way round.",
+        title: "Planned for Arabic first",
+        body: "Hooks, formats and on-screen text are planned for an Arabic-first audience from the brief, not adapted from an English ad at the end.",
       },
       {
         title: "No rented address",
@@ -519,11 +519,11 @@ export const locations: Location[] = [
     keyword: "digital marketing agency Qatar",
     title: "Digital Marketing Agency in Qatar (Doha)",
     metaDescription:
-      "Digital marketing agency for Qatar and Doha brands. Social, ads, branding and video in Arabic and English, from the Kerala team behind Blaze Electromechanical.",
+      "Digital marketing agency for Qatar and Doha brands: social, ads, branding and video from the Kerala team behind Blaze Electromechanical's Instagram launch.",
     h1: "Digital marketing agency in Doha, Qatar",
     tagline: "Qatar. Word travels.",
     summary:
-      "Marketlube is a digital marketing agency for Qatar and Doha brands, run from our office in Calicut, Kerala, two and a half hours ahead of Doha. We handle social, paid media, branding and video in Arabic and English, and travel in for kick-offs and shoots. Our work in Doha includes the Instagram launch for Blaze Electromechanical.",
+      "Marketlube is a digital marketing agency for Qatar and Doha brands, run from our office in Calicut, Kerala, two and a half hours ahead of Doha. We handle social, paid media, branding and video, and travel in for kick-offs and shoots. Our work in Doha includes the Instagram launch for Blaze Electromechanical.",
     intro:
       "Qatar is a small market in the best and hardest sense. Around three million people, most of them in and around Doha, means a well-made campaign can reach nearly everyone who matters, and a careless one gets noticed by all of them too. First impressions travel fast in a city where contractors, clinics and cafés all know each other.\n\nThe audience is layered. Qatari nationals are a minority with outsized influence and high expectations of Arabic content. Alongside them live large South Asian, Arab, Filipino and Western communities, including a big Malayali one. Each is on slightly different platforms, in different languages, at different price points. Lusail and The Pearl, Al Sadd and Al Waab, the Industrial Area and Al Wakrah behave almost like separate markets.\n\nMuch of Qatar's economy runs business to business: MEP and facilities contractors, engineering firms, suppliers and consultants that grew with the World Cup build-out and now compete for a steadier pipeline. That's where our Qatar work started. We built Blaze Electromechanical's Instagram from its first post, explaining HVAC, fire-fighting and cabling services one clear post at a time.\n\nWe serve Qatar from Calicut, with no Doha office and no pretence of one. The team works Doha hours for most of its day, flies in for kick-offs and shoots, and pairs Arabic creative for Qatari and Arab audiences with Malayalam and English reach into the country's Keralite community.",
     local: [

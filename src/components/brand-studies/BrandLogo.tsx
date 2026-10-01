@@ -18,7 +18,7 @@ export function BrandLogo({ b, at }: { b: BrandStudy; at: (p: BrandPage) => numb
   const [main, ...rest] = pages;
 
   return (
-    <section aria-labelledby="logo-title" className="container-wide section-y border-t border-line">
+    <section aria-labelledby="logo-title" className={cn(s.sectionRule, "container-wide section-y")}>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <Reveal className="lg:col-span-4">
           <div className={cn(s.rise, "lg:sticky lg:top-[calc(var(--nav-h)+2rem)]")}>

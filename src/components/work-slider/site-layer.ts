@@ -5,7 +5,7 @@
  * the viewport, so a page's first load never carries it.
  */
 import { getImageProps } from "next/image";
-import { esc, imgTag } from "./motion-util";
+import { chipInner, esc, imgTag } from "./motion-util";
 import { REST } from "./motion-constants";
 
 export type Shot = {
@@ -27,7 +27,8 @@ export type Shot = {
 export const HOLD_TOP = 1600;
 export const HOLD_BOTTOM = 1200;
 
-export type StageClasses = { layer: string; track: string; shot: string; pin: string; bar: string; chip: string };
+/** kind: the chip's " · craft" part (work-slider.module.css chipKind), hidden in a narrow tile */
+export type StageClasses = { layer: string; track: string; shot: string; pin: string; bar: string; chip: string; kind?: string };
 
 /**
  * The site's own bottom bar over the page, where the phone shows it: as wide
@@ -78,7 +79,7 @@ export function siteLayerHtml(
     `<span class="${cls.track}" style="transform:${REST}">${imgTag(props, { className: cls.shot })}</span>` +
     pinned +
     barHtml(shot, cls, sizes) +
-    (chip ? `<span class="${cls.chip}" aria-hidden="true">${esc(shot.label)}</span>` : "") +
+    (chip ? `<span class="${cls.chip}" aria-hidden="true">${chipInner(shot.label, cls.kind)}</span>` : "") +
     `</span>`
   );
 }

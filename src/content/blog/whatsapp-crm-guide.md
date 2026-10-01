@@ -99,7 +99,7 @@ A tool that fails the first three questions is a chat inbox, not a CRM.
 
 Ready-made options are good. WhatsApp-first inboxes from Indian providers such as Interakt, WATI, AiSensy and Gallabox are quick to set up, and general CRMs like Zoho CRM include WhatsApp. For many small teams, one of these is the right answer.
 
-| An off-the-shelf tool is enough when… | A custom WhatsApp CRM pays off when… |
+| An off-the-shelf tool is enough if | A custom WhatsApp CRM pays off if |
 |---|---|
 | You have one or two numbers, one team and one product line | Several projects, branches or brands share numbers and teams |
 | Your stages are generic: new, contacted, won, lost | Your process has domain steps: site visits, unit holds, counselling sessions, doctor slots |

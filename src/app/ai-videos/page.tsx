@@ -2,9 +2,10 @@
  * /ai-videos — Marketlube's AI video showcase (SEO-KEYWORDS §1.1: no head
  * term; it must not compete with /services/ai-video-production and links
  * to it). H1 "AI videos" + "AI ad films, walkthroughs and reels by
- * Marketlube", a short honest intro
- * (what AI is good for, where a real shoot still wins), the filterable
- * films, how we make them, and the closing CTA.
+ * Marketlube", a short intro (what we've made, what AI is good for; on
+ * phones its first sentence, the rest behind "Read more"), the filterable
+ * films, how we make them (and where a real shoot still wins), and the
+ * closing CTA.
  *
  * Everything comes from src/content/ai-videos.ts: adding a film is one
  * entry there. The page is noindex only while every entry is a sample slot
@@ -18,9 +19,11 @@ import Link from "next/link";
 import { AiVideoGallery } from "@/components/ai-videos/AiVideoGallery";
 import { HowWeMake } from "@/components/ai-videos/HowWeMake";
 import { posterFor } from "@/components/ai-videos/media";
+import s from "@/components/ai-videos/ai-videos.module.css";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Disclosure } from "@/components/ui/Disclosure";
 import { aiVideos, aiVideosLive, isLiveAiVideo, type AiVideo } from "@/content/ai-videos";
 import { buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 
@@ -33,12 +36,16 @@ const DESCRIPTION =
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, noindex: !aiVideosLive });
 
-// a child openGraph object drops the root opengraph-image: share the first film's poster
-const OG_IMAGE = `${SITE_URL}/ai-videos/every-city-has-its-rhythm.webp`;
-metadata.openGraph = {
-  ...metadata.openGraph,
-  images: [{ url: OG_IMAGE, width: 1280, height: 720, alt: "Every city has its rhythm, an AI film by Marketlube" }],
+// a child openGraph object drops the root opengraph-image: share the first film's poster, as a
+// 1200 × 630 JPEG (scripts/agent-tools/share-cards.mjs; LinkedIn shows no WebP og:image)
+const OG_IMAGE = {
+  url: `${SITE_URL}/ai-videos/og.jpg`,
+  width: 1200,
+  height: 630,
+  alt: "Every city has its rhythm, an AI film by Marketlube",
+  type: "image/jpeg",
 };
+metadata.openGraph = { ...metadata.openGraph, images: [OG_IMAGE] };
 metadata.twitter = { ...metadata.twitter, images: [OG_IMAGE] };
 
 const abs = (url: string) => (url.startsWith("/") ? `${SITE_URL}${url}` : url);
@@ -120,11 +127,21 @@ export default function AiVideosPage() {
                 AI ad films, walkthroughs and reels by Marketlube
               </span>
             </h1>
-            <div className="max-w-[52ch] space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-5">
-              <p>
-                We&apos;ve made festive films for Onam, Diwali, Eid and Raksha Bandhan, product films for a furniture
-                retailer, a courier film on Dubai&apos;s roads and a resort film set in the hills. AI shows what a
-                shoot can&apos;t, like a sofa airlifted over a city. Our{" "}
+            {/* Phones: the first sentence, then "Read more" (the rest stays in the HTML), so the films
+                start a screen sooner (mobile plan rule 2: proof before prose). From md up it reads as one
+                paragraph. Where a real shoot still beats AI is in "How we make them", by the process. */}
+            <div className="max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-5">
+              We&apos;ve made festive films for Onam, Diwali, Eid and Raksha Bandhan, product films for a furniture
+              retailer, a courier film on Dubai&apos;s roads and a resort film set in the hills.{" "}
+              <Disclosure
+                variant="more"
+                openFrom="md"
+                summary="Read more"
+                summaryOpen="Show less"
+                className={s.inlineFold}
+                contentClassName="pt-1 md:inline md:pt-0"
+              >
+                AI shows what a shoot can&apos;t, like a sofa airlifted over a city. Our{" "}
                 <Link href="/services/ai-video-production" className={link}>
                   AI video production
                 </Link>{" "}
@@ -137,27 +154,14 @@ export default function AiVideosPage() {
                   UAE
                 </Link>
                 .
-              </p>
-              <p>
-                A real shoot still wins when people need to trust what they see: your team, real customers, food,
-                testimonials and finished spaces. We&apos;ll tell you which one your brief needs, and our{" "}
-                <Link href="/services/video-production" className={link}>
-                  video production team
-                </Link>{" "}
-                shoots the rest. And some products are best rendered in 3D, like the{" "}
-                <Link href="/case-studies/bosq" className={link}>
-                  chair films we made for Bosq
-                </Link>
-                .
-              </p>
+              </Disclosure>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="pt-[clamp(1.5rem,4vw,3.5rem)]">
-        <AiVideoGallery videos={aiVideos} samplesOnly={!aiVideosLive} />
-      </div>
+      {/* no spacer above the films: the gallery's own section padding is the gap, so they start sooner */}
+      <AiVideoGallery videos={aiVideos} samplesOnly={!aiVideosLive} />
 
       <HowWeMake />
 

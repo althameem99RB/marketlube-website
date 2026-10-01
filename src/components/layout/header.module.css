@@ -19,8 +19,10 @@
   padding-top: env(safe-area-inset-top, 0px);
   transition: transform 0.42s var(--ease-apple);
 }
-/* the plate's feather hangs 28px below the bar: tuck that away too */
-.bar[data-hidden]:not([data-open]) {
+/* the plate's feather hangs 28px below the bar: tuck that away too. Never while keyboard focus
+   is inside it (Tab wrapping back to the top, Shift+Tab from the page): the bar slides back in
+   and hides again once focus leaves (WCAG 2.4.11). useHeaderHidden reads the same rule. */
+.bar[data-hidden]:not([data-open]):not(:focus-within) {
   transform: translate3d(0, calc(-100% - 32px), 0);
 }
 
@@ -106,6 +108,12 @@
 .navItem:focus-visible {
   border-radius: 999px;
 }
+/* touch iPads get this nav from lg: 44 px targets (mobile plan §3.4); the 64 px bar has room */
+@media (pointer: coarse) {
+  .navItem {
+    height: 44px;
+  }
+}
 /* the current section: a lime bar under the label */
 .mark {
   position: absolute;
@@ -150,6 +158,14 @@
   transition:
     opacity 180ms var(--ease-out-quint),
     visibility 0s;
+}
+/* Touch (iPads and touch laptops get the desktop nav): a tap on the dimmed page closes the menu
+   and stops there. Without this the tap closed it AND followed the link under the finger.
+   The scrim's own click closes it (Header.tsx); a mouse closes it by leaving, as before. */
+@media (any-pointer: coarse) {
+  .scrim[data-open] {
+    pointer-events: auto;
+  }
 }
 @media (max-width: 1023.98px) {
   .scrim {

@@ -15,7 +15,6 @@ import { serviceIndexable } from "@/lib/gates";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
-import { navPreviews, recentWork } from "@/lib/work-slides";
 import "./globals.css";
 
 /**
@@ -86,9 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     icon,
   }));
   const navIndustries: NavIndustry[] = industries.map(({ slug, name, icon }) => ({ slug, name, icon }));
-  // Real work for the menus, newest first (a few KB, sent once per hard load: layouts persist)
-  const previews = navPreviews(navServices.map((sv) => sv.slug));
-  const recent = recentWork();
+  // The menus' real work is not in the page: the header fetches /nav-previews.json on the first
+  // menu intent (src/app/nav-previews.json/route.ts)
 
   return (
     // suppressHydrationWarning: the inline script below may add data-perf to
@@ -104,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
+          data-skip-link=""
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-pill focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
         >
           Skip to content
@@ -116,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={siteGraph()} />
         <MotionProvider>
           <SmoothScroll>
-            <Header services={navServices} industries={navIndustries} previews={previews} recent={recent} />
+            <Header services={navServices} industries={navIndustries} />
             <main id="main">{children}</main>
             <Footer />
             <WhatsAppPill />

@@ -131,6 +131,10 @@ const QUALITY_FLOOR = [66, 62, 58];
  * expectSelector: an element only our build has. caseStudy / project: the
  * pages on marketlube.in, only once they exist. gate: "zajel" keeps it behind
  * ZAJEL_LINKABLE. hold: a reason to keep it off the live site for now.
+ * withdrawn: a reason the capture may not exist at all (a privacy problem in
+ * the page itself): the site is never captured, the manifest never carries
+ * it, even from saved results (--from), and its files are deleted. Lift it
+ * only once the reason is solved in this file and checked by eye.
  * alt: what each capture shows, for the image's alt text.
  * Capture controls: css (extra rules), drop (sections to leave out, found by
  * their text), mask (small pieces hidden in place, found by their text),
@@ -193,10 +197,37 @@ const SITES = [
       "Marketlube's own video production brand: the footer reads \"A Marketlube Company\" and links to marketlube.in (docs/research/reelsbuddy.md).",
     caseStudy: "reelsbuddy",
     expect: [/Marketlube/i],
+    // The testimonials are private people's names with unverifiable quotes (docs/research/reelsbuddy.md:
+    // "do NOT reuse them on marketlube.in"); the "why us" band carries ReelsBuddy's own figures (₹20+ lakhs
+    // of kit, 1000+ projects). Its "#1" pill and "1000+ brands" line are its own claims, and its sample
+    // reels are labelled with client names whose work our case studies credit to Marketlube (TasHeel, Big
+    // Deals): never presented as ReelsBuddy's production here (content audit, 30 Sep 2026)
+    // (on a phone the "why us" band splits in two: its figures marquee goes on its own)
+    drop: ["What Our Clients Say", "₹20\\+ Lakhs invested", "1000\\+ Projects in Kerala"],
+    mask: [
+      "^Kerala.s #1 Reel Creation Agency$",
+      "1000\\+ brands trust us",
+      "1000\\+ Projects in Kerala",
+      "^(Tasheel Moral Academy|Big Deals|Catalyst|Graphbea|Reelsbuddy Dubai)$",
+    ],
+    // every sample reel's label goes, the brand's own "Reelsbuddy" sample included (so no reel keeps
+    // a name), never the logo: a label is a leaf beside a <video> in its card, outside header and footer
+    beforeShot: async (page) => {
+      await page.evaluate(() => {
+        for (const el of document.querySelectorAll("p, span")) {
+          if (el.children.length || !/^Reelsbuddy$/i.test((el.textContent || "").trim()) || el.closest("header, nav, footer")) continue;
+          let card = el.parentElement;
+          for (let i = 0; i < 2 && card && !card.querySelector("video"); i++) card = card.parentElement;
+          if (card && card.querySelector("video")) el.style.setProperty("visibility", "hidden", "important");
+        }
+      });
+    },
+    edits:
+      "Left out: the client testimonials carousel (private names, unverifiable quotes, docs/research/reelsbuddy.md) and the \"why us\" band with ReelsBuddy's own figures; its \"#1\" and \"1000+ brands\" claims and the names on its sample reels hidden in place",
     alt: {
       desktop:
-        "The reelsbuddy.co.in home page on a desktop: 'Best Reel Creation Agency in Kerala' above a row of client reels, then presenters and offers, the studio, the gear, packages, client videos, insights and the footer",
-      mobile: "The reelsbuddy.co.in home page on a phone: 'Best Reel Creation Agency in Kerala', client reels, presenters and offers, and the studio",
+        "The reelsbuddy.co.in home page on a desktop: 'Best Reel Creation Agency in Kerala' above a row of sample reels, then presenters and offers, the studio, the gear, packages, insights and the footer",
+      mobile: "The reelsbuddy.co.in home page on a phone: 'Best Reel Creation Agency in Kerala', sample reels, presenters and offers, and the studio",
     },
   },
   {
@@ -209,6 +240,14 @@ const SITES = [
     evidence:
       "Founder: we designed and built the 2026–27 admissions landing page and run its ads and video (docs/research/diyes-landing.md). Only this page: the main school site diyesinternational.edu.in is another agency's (Intersmart).",
     caseStudy: "diyes",
+    // Withdrawn 30 Sep 2026 (FOUNDER-CHECKLIST B16, H19): the capture showed pupils' faces
+    // unblurred. Children's faces are always blurred on marketlube.in, and nothing in this
+    // pipeline blurs faces, so a re-run would bring them back. To restore it: add a step that
+    // blurs every photo and video frame on the page in the pixels (logos and the map stay
+    // sharp, as in the case study's stills, docs/research/diyes-brand.md), capture, check every
+    // child's face by eye at 390 and 1440, then delete this line and restore the case study's
+    // three `live: "diyes"` keys (src/content/case-studies.ts).
+    withdrawn: "The admissions page shows pupils' faces, and this pipeline does not blur them (children's faces are always blurred on marketlube.in, FOUNDER-CHECKLIST B16)",
     expect: [/DiYES/i, /admission/i],
     // the enquiry popup opens 8 s after load (a timed modal, not the page)
     css: ".modal-scope { display: none !important; }",
@@ -1371,17 +1410,24 @@ const BEGIN = "/* capture-data:begin (scripts/capture-sites.mjs writes everythin
 const END = "/* capture-data:end */";
 
 function readManifest() {
+  let src;
   try {
-    const src = fs.readFileSync(MANIFEST, "utf8");
-    const a = src.indexOf(BEGIN);
-    const b = src.indexOf(END);
-    if (a < 0 || b < 0) return { captures: [], evidence: {} };
-    const block = src.slice(a + BEGIN.length, b);
-    const caps = block.match(/export const siteCaptures: readonly SiteCapture\[\] = (\[[\s\S]*?\n\]);/);
-    const ev = block.match(/export const siteCaptureEvidence: Readonly<Record<string, SiteCaptureEvidence>> = (\{[\s\S]*?\n\});/);
-    return { captures: caps ? JSON.parse(caps[1]) : [], evidence: ev ? JSON.parse(ev[1]) : {} };
+    src = fs.readFileSync(MANIFEST, "utf8");
   } catch {
     return { captures: [], evidence: {} };
+  }
+  const a = src.indexOf(BEGIN);
+  const b = src.indexOf(END);
+  if (a < 0 || b < 0) return { captures: [], evidence: {} };
+  // a note written into the data by hand (a "//" line) must never cost every other site its row
+  const block = src.slice(a + BEGIN.length, b).replace(/^[ \t]*\/\/.*$/gm, "");
+  const caps = block.match(/export const siteCaptures: readonly SiteCapture\[\] = (\[[\s\S]*?\n\]);/);
+  const ev = block.match(/export const siteCaptureEvidence: Readonly<Record<string, SiteCaptureEvidence>> = (\{[\s\S]*?\n\});/);
+  try {
+    return { captures: caps ? JSON.parse(caps[1]) : [], evidence: ev ? JSON.parse(ev[1]) : {} };
+  } catch (err) {
+    // never rewrite a manifest it cannot read: the sites not captured this run would vanish from it
+    throw new Error(`cannot read ${path.relative(ROOT, MANIFEST)} (${err.message}); fix its data block first`);
   }
 }
 
@@ -1507,6 +1553,14 @@ function writeManifest(results, date) {
   const bySlug = new Map(prev.captures.map((c) => [c.slug, c]));
   const evidence = { ...prev.evidence };
   for (const site of SITES) {
+    if (site.withdrawn) {
+      // no row, no evidence, no files: not from saved results (--from), not from the old manifest
+      bySlug.delete(site.slug);
+      delete evidence[site.slug];
+      const mine = new RegExp(`^${site.slug}-(desktop|mobile)(-bar)?(-[0-9a-f]{20})?\\.webp$`);
+      if (fs.existsSync(OUT_DIR)) for (const f of fs.readdirSync(OUT_DIR)) if (mine.test(f)) fs.rmSync(path.join(OUT_DIR, f));
+      continue;
+    }
     const got = results.filter((r) => r.site === site.slug && r.shot);
     const old = bySlug.get(site.slug);
     const shots = {};
@@ -1572,7 +1626,8 @@ async function main() {
   const slugs = args.filter((a) => !a.startsWith("--"));
   const unknown = slugs.filter((s) => !SITES.some((x) => x.slug === s));
   if (unknown.length) throw new Error(`unknown site(s): ${unknown.join(", ")}; known: ${SITES.map((s) => s.slug).join(", ")}`);
-  const sites = slugs.length ? SITES.filter((s) => slugs.includes(s.slug)) : SITES;
+  for (const s of SITES.filter((x) => x.withdrawn && (!slugs.length || slugs.includes(x.slug)))) say(`${s.slug}: withdrawn, never captured: ${s.withdrawn}`);
+  const sites = (slugs.length ? SITES.filter((s) => slugs.includes(s.slug)) : SITES).filter((s) => !s.withdrawn);
   const devices = flag("device") ? [flag("device")] : Object.keys(DEVICES);
   const opts = { check: !!flag("check"), review: flag("review"), raw: flag("raw") };
   DEBUG_CUTS = !!flag("debug-cuts");

@@ -35,7 +35,8 @@ function Tile({ stat, bg, rowEm }: { stat: Stat; bg: string; rowEm: number }) {
   const em = emWidth(figure(stat));
   return (
     <div
-      className="@container flex min-h-[9.5rem] flex-col justify-between gap-6 rounded-[8px] p-4 sm:min-h-[11rem] sm:p-5 lg:min-h-[12.5rem] lg:p-6"
+      // overflow-hidden: the rolling counter columns never widen the page mid-roll (a sideways pan on iOS)
+      className="@container flex min-h-[9.5rem] flex-col justify-between gap-6 overflow-hidden rounded-[8px] p-4 sm:min-h-[11rem] sm:p-5 lg:min-h-[12.5rem] lg:p-6"
       style={{ backgroundColor: bg, color: INK }}
     >
       <dt className="order-last text-[0.8125rem] font-medium leading-snug text-[#0b0d12]/80 sm:text-[0.9375rem]">

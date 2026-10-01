@@ -263,6 +263,14 @@
   text-underline-offset: 0.22em;
   transition: text-decoration-color var(--hover-dur) linear;
 }
+/* the length and the arrow wrap as one, so the arrow never sits alone on a
+   line under a narrow 9:16 tile */
+.fullTail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
 .fullLength {
   color: var(--color-fg-3);
   font-variant-numeric: tabular-nums;
@@ -321,12 +329,18 @@
     display: none;
   }
 }
+/* Row height is a share of the grid's width (a percentage flex-basis), not a
+   fixed rem, so the films break into the same rows at every width of a band
+   and every row, the last one too, comes out full: five rows on tablets,
+   four at 1024-1279, three rows of five from 1280 (the film order in
+   content/ai-videos.ts is set for these). The divisor sits between the
+   ratio sum of the band's widest row and the next film plus the spacer. */
 @media (min-width: 768px) {
   .fold {
     display: none;
   }
   .grid {
-    --row-h: 15.5rem;
+    --row-h: calc((100% - var(--col-gap)) / 3);
     --col-gap: 0.75rem;
     --row-gap: 2.25rem;
     flex-direction: row;
@@ -359,16 +373,34 @@
 }
 @media (min-width: 1024px) {
   .grid {
-    --row-h: 17.5rem;
+    --row-h: calc((100% - 2 * var(--col-gap)) / 3.55);
     --col-gap: 1rem;
     --row-gap: 2.5rem;
   }
 }
-/* 18.5rem lets the 15 films sit in three full rows of wide · 3:4 · three
-   vertical at 1440 (at 20rem the bases overflow into a fourth row) */
+/* three rows of wide · 3:4 · three verticals (ratio sum 4.22) at every
+   width from 1280 up, whatever the container (1200 at 1280, 1280 at 1440,
+   1440 at 1920) */
 @media (min-width: 1280px) {
   .grid {
-    --row-h: 18.5rem;
+    --row-h: calc((100% - 4 * var(--col-gap)) / 4.45);
+  }
+}
+
+/* ———————————————— Page intro fold ———————————————— */
+/* /ai-videos intro: phones read the first sentence and the rest sits behind
+   "Read more" (still in the HTML); from md up the global data-open-from
+   rules open it and drop the row, and these make the fold inline, so the
+   intro reads as one paragraph. The breakpoint must match the Disclosure's
+   openFrom ("md"). */
+@supports selector(::details-content) {
+  @media (width >= 48rem) {
+    .inlineFold {
+      display: inline;
+    }
+    .inlineFold::details-content {
+      display: contents;
+    }
   }
 }
 

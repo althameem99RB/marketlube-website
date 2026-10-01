@@ -107,7 +107,10 @@ export function WordBlock({
 }) {
   return (
     <span className={s.word} style={{ "--bg": bg, "--bg2": bg2, "--fg": fg, "--em": em } as CSSProperties}>
-      <Tag className={s.wordText}>{word}</Tag>
+      {/* words with a descender (grow, it support, ui/ux) sit higher, or the tile edge slices the tail */}
+      <Tag className={s.wordText} style={/[gjpqy,/]/.test(word) ? { bottom: "0.14em" } : undefined}>
+        {word}
+      </Tag>
     </span>
   );
 }

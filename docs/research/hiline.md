@@ -320,6 +320,7 @@ Article + BreadcrumbList as the other studies. `about` = Organization (`entity`)
 - No homeowner, staff, creator or founder names. No phone numbers, emails or street address.
 - No ReelsBuddy mention, no fees.
 - No em dashes or spaced en dashes in any visible string.
+- **30 Sep content audit (evidence, for the founder's answer to §10 Q2):** the video key visual `videoKV` (Cloudinary `v1738040658/VideoProduction_2_zvlnlj.png`, uploaded to Marketlube's own Cloudinary on 28 Jan 2025, Last-Modified checked 1 Oct 2026) shows Hiline's "Stunning 47 lakh house" reel on one of its phones, beside two @willmount_ reels and a Skymark reel. The old marketlube.in uses it in its video production section (its JS bundle, checked 1 Oct 2026). That suggests the reel was portfolio work, but it is not a confirmation, so the guardrail above stands. Default applied: the blog cover of /blog/short-form-video-formats-gulf no longer uses the visual under a "Marketlube work" caption (it shows our Meta video ads for VONA). `videoKV` still appears as the video production service art and in the work slides (area A/B: flagged in the fix report).
 
 ---
 

@@ -7,7 +7,7 @@
  * except the marquee engine and the manifesto's one-time entrance.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { ClientMarquee } from "@/components/home/ClientMarquee";
@@ -36,6 +36,8 @@ function MediaPill({ src, pos = "center" }: { src: string; pos?: string }) {
         className="object-cover"
         style={{ objectPosition: pos }}
       />
+      {/* a hairline edge over the picture: a dark dashboard on the dark page still reads as a picture, not a gap */}
+      <span aria-hidden className="absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/20" />
     </span>
   );
 }

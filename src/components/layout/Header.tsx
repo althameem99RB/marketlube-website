@@ -118,6 +118,30 @@ type MenuState = {
 const focusFirstRow = (key: MenuKey) =>
   document.querySelector<HTMLElement>(`#mega-${key} [data-row]`)?.focus({ preventScroll: true });
 
+/* ———————————————— The menus' real work, fetched on first intent ———————————————— */
+
+type NavData = { previews?: NavPreviews; recent: NavRecent[] };
+let navData: Promise<NavData | null> | null = null;
+
+/**
+ * /nav-previews.json (src/app/nav-previews.json/route.ts), once per page load: kept out of every
+ * page's HTML. Until it lands the panel shows its word blocks and the sheet has no work rail. A
+ * failed fetch is forgotten, so the next intent tries again.
+ */
+function loadNavData(): Promise<NavData | null> {
+  navData ??= fetch("/nav-previews.json")
+    .then((r) => (r.ok ? (r.json() as Promise<NavData>) : null))
+    .catch(() => null)
+    .then((d) => {
+      if (!d || !Array.isArray(d.recent)) {
+        navData = null;
+        return null;
+      }
+      return d;
+    });
+  return navData;
+}
+
 /* ———————————————— Header ———————————————— */
 
 export function Header({
@@ -130,12 +154,23 @@ export function Header({
   services: NavService[];
   industries: NavIndustry[];
   markets?: NavMarket[];
-  /** The mega menu's real-work previews (server-built: src/lib/work-slides.ts navPreviews) */
+  /** The mega menu's real-work previews; by default fetched on first intent (loadNavData) */
   previews?: NavPreviews;
-  /** The phone sheet's "Recent work" rail (server-built: recentWork()) */
+  /** The phone sheet's "Recent work" rail; by default fetched on first intent */
   recent?: NavRecent[];
 }) {
   const pathname = usePathname();
+  const [loaded, setLoaded] = useState<NavData | null>(null);
+  const previewsNow = loaded?.previews ?? previews;
+  const recentNow = loaded?.recent ?? recent;
+  /** Fetch the menus' work (once); `then` runs with it, e.g. to warm a menu's pictures */
+  const want = useCallback((then?: (d: NavData) => void) => {
+    void loadNavData().then((d) => {
+      if (!d) return;
+      setLoaded((cur) => cur ?? d);
+      then?.(d);
+    });
+  }, []);
   const [nav, setNav] = useState<MenuState>({ menu: null, shown: "services", fresh: true });
   const [armed, setArmed] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -143,6 +178,7 @@ export function Header({
   const barRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
   /** The open menu, readable synchronously from handlers and timers */
   const menuNow = useRef<MenuKey | null>(null);
   const armedRef = useRef(false);
@@ -206,7 +242,8 @@ export function Header({
       armedRef.current = true;
       setArmed(true);
     }
-    preloadMenu(key, services, industries, previews);
+    if (previewsNow) preloadMenu(key, services, industries, previewsNow);
+    else want((d) => preloadMenu(key, services, industries, d.previews));
   };
 
   /** Scroll → data attributes. Called from Lenis' scroll event only. */
@@ -246,11 +283,14 @@ export function Header({
     onScrollY(window.scrollY);
   }, [onScrollY]);
 
-  // An open panel closes after a long scroll or a press anywhere outside
+  // An open panel closes after a long scroll or a press anywhere outside. A press on the scrim
+  // (touch: it takes the tap) waits for the scrim's own click: closing on pointerdown would drop
+  // its pointer-events before the click, and the tap would still reach the link underneath.
   useEffect(() => {
     scroll.current.menuAt = nav.menu ? scroll.current.last : -1;
     if (!nav.menu) return;
     const onDown = (e: PointerEvent) => {
+      if (e.target === scrimRef.current) return;
       if (!barRef.current?.contains(e.target as Node)) setMenu(null);
     };
     document.addEventListener("pointerdown", onDown);
@@ -269,14 +309,14 @@ export function Header({
   useEffect(() => {
     if (!opened) return;
     const other: MenuKey = nav.shown === "services" ? "industries" : "services";
-    const run = () => preloadMenu(other, services, industries, previews);
+    const run = () => preloadMenu(other, services, industries, previewsNow);
     if (typeof window.requestIdleCallback === "function") {
       const id = window.requestIdleCallback(run, { timeout: 1500 });
       return () => window.cancelIdleCallback(id);
     }
     const id = setTimeout(run, 400);
     return () => clearTimeout(id);
-  }, [opened, nav.shown, services, industries, previews]);
+  }, [opened, nav.shown, services, industries, previewsNow]);
 
   // Keyboard-opened panels take focus so Tab walks the panel, not the nav
   useEffect(() => {
@@ -293,11 +333,15 @@ export function Header({
   }, [sheet, lenis]);
 
   // Sheet open → everything behind it is inert (no Tab / screen-reader
-  // escape into the page). On close the page comes back first, then focus
-  // returns to the Menu button (unless a link in the sheet navigated away).
+  // escape into the page): the skip link and the live site's consent banner
+  // too, both outside the page tree (layout.tsx). On close the page comes back
+  // first, then focus returns to the Menu button (unless a link in the sheet
+  // navigated away).
   useEffect(() => {
     if (!sheet) return;
     const behind = [
+      document.querySelector<HTMLElement>("[data-skip-link]"),
+      document.querySelector<HTMLElement>('section[aria-label="Cookie choice"]'),
       barRef.current,
       document.getElementById("main"),
       document.querySelector<HTMLElement>("[data-site-footer]"),
@@ -393,7 +437,11 @@ export function Header({
             ref={navRef}
             aria-label="Main"
             className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 lg:flex"
-            onPointerEnter={(e) => e.pointerType !== "touch" && preloadDefaults(services, industries, previews)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "touch") return;
+              if (previewsNow) preloadDefaults(services, industries, previewsNow);
+              else want((d) => preloadDefaults(services, industries, d.previews));
+            }}
           >
             {NAV.map((item) => {
               const active = isActive(item.href);
@@ -440,14 +488,19 @@ export function Header({
               variant="lime"
               size="sm"
               onClick={closeNow}
-              className="hidden sm:inline-flex max-lg:h-11 max-lg:px-5"
+              className="hidden sm:inline-flex max-lg:h-11 max-lg:px-5 pointer-coarse:h-11"
             >
               Start a project
             </Button>
             <button
               ref={menuBtnRef}
               type="button"
-              onClick={() => setSheet(true)}
+              onClick={() => {
+                want();
+                setSheet(true);
+              }}
+              onPointerDown={() => want()}
+              onFocus={() => want()}
               aria-label="Open menu"
               aria-expanded={sheet}
               aria-haspopup="dialog"
@@ -471,7 +524,7 @@ export function Header({
             services={services}
             industries={industries}
             markets={markets}
-            previews={previews}
+            previews={previewsNow}
             pathname={pathname}
             onNavigate={closeNow}
             onHold={hold}
@@ -481,8 +534,15 @@ export function Header({
         )}
       </header>
 
-      {/* Dims the page under an open desktop menu (no blur: GPU budget) */}
-      <div aria-hidden className={s.scrim} data-open={nav.menu ? "" : undefined} />
+      {/* Dims the page under an open desktop menu (no blur: GPU budget). On touch it takes the
+          tap that closes the menu, so the tap never lands on the page (header.module.css). */}
+      <div
+        ref={scrimRef}
+        aria-hidden
+        className={s.scrim}
+        data-open={nav.menu ? "" : undefined}
+        onClick={closeNow}
+      />
 
       <AnimatePresence>
         {sheet && (
@@ -495,7 +555,7 @@ export function Header({
             services={services}
             industries={industries}
             markets={markets}
-            recent={recent}
+            recent={recentNow}
             isActive={isActive}
           />
         )}
@@ -548,8 +608,10 @@ function MobileSheet({
   });
 
   const toggle = (sub: SheetSub) => setExpanded((cur) => (cur === sub ? null : sub));
+  // land-short (a phone in landscape): smaller rows in two columns, so all eight rows sit above
+  // the action bar on a 375 px tall screen (it showed three and cut "Markets" in half)
   const bigRow =
-    "flex min-h-16 flex-1 items-center gap-3 py-2 text-left text-[clamp(1.875rem,8.5vw,2.625rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-fg";
+    "flex min-h-16 flex-1 items-center gap-3 py-2 text-left text-[clamp(1.875rem,8.5vw,2.625rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-fg land-short:min-h-12 land-short:py-0 land-short:text-[1.375rem] land-short:tracking-[-0.03em]";
   const subLink = (on: boolean) =>
     cn(
       "flex min-h-11 items-center py-1 text-[0.9375rem] leading-snug transition-colors active:text-fg",
@@ -608,8 +670,8 @@ function MobileSheet({
         </button>
       </div>
 
-      <nav aria-label="Mobile" className="container-wide mt-2 flex-1">
-        <ul className="border-t border-line">
+      <nav aria-label="Mobile" className="container-wide mt-2 flex-1 land-short:mt-0">
+        <ul className="border-t border-line land-short:grid land-short:grid-cols-2 land-short:items-start land-short:gap-x-10">
           {rows.map((r, i) => {
             const isOpen = Boolean(r.sub) && expanded === r.sub;
             const active =
@@ -740,25 +802,30 @@ function MobileSheet({
             </Link>
           </div>
           <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {recent.map((w) => (
-              <li key={w.src} className="shrink-0 snap-start">
-                <Link href={w.href} onClick={go} className="block w-[9rem]">
-                  <span className="relative block aspect-[4/5] overflow-hidden rounded-media bg-surface-1">
-                    {/* a landscape piece shows whole on the card's own colour (a crop would cut its words) */}
-                    <Image
-                      src={w.src}
-                      alt={w.alt}
-                      fill
-                      sizes="144px"
-                      className={w.ratio && w.ratio > 1.25 ? "object-contain" : "object-cover"}
-                      style={w.focus && !(w.ratio && w.ratio > 1.25) ? { objectPosition: w.focus } : undefined}
-                    />
-                  </span>
-                  <span className="mt-2 block text-[0.875rem] font-medium leading-snug text-fg">{w.title}</span>
-                  <span className="block text-[0.75rem] text-fg-3">{w.cat}</span>
-                </Link>
-              </li>
-            ))}
+            {recent.map((w) => {
+              // One height, each card the piece's own shape (0.8 to 1.6): a landscape piece fills
+              // its card instead of floating between navy bands in a 4:5 box, and a 1.5 to 1.7
+              // piece loses at most a sliver at its sides (no words cut)
+              const r = Math.min(Math.max(w.ratio ?? 0.8, 0.8), 1.6);
+              return (
+                <li key={w.src} className="shrink-0 snap-start">
+                  <Link href={w.href} onClick={go} className="block" style={{ width: `${(11.25 * r).toFixed(3)}rem` }}>
+                    <span className="relative block h-[11.25rem] overflow-hidden rounded-media bg-surface-1">
+                      <Image
+                        src={w.src}
+                        alt={w.alt}
+                        fill
+                        sizes={`${Math.round(180 * r)}px`}
+                        className="object-cover"
+                        style={w.focus ? { objectPosition: w.focus } : undefined}
+                      />
+                    </span>
+                    <span className="mt-2 block text-[0.875rem] font-medium leading-snug text-fg">{w.title}</span>
+                    <span className="block text-[0.75rem] text-fg-3">{w.cat}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </m.div>
         )}
@@ -773,12 +840,12 @@ function MobileSheet({
 
       {/* Sticky action bar — the CTA never scrolls out of reach */}
       <div className="sticky bottom-0 z-10 mt-6 shrink-0 border-t border-line bg-bg">
-        <div className="container-wide flex items-center gap-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3.5">
+        <div className="container-wide flex items-center gap-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3.5 land-short:pb-[max(0.5rem,env(safe-area-inset-bottom))] land-short:pt-2">
           <Link
             href={isActive("/contact") ? "#brief" : "/contact"}
             aria-current={isActive("/contact") ? "page" : undefined}
             onClick={go}
-            className="flex h-13 flex-1 items-center justify-center gap-2 rounded-pill bg-[#c6f432] text-[1rem] font-semibold text-[#0b0d12] active:scale-[0.98]"
+            className="flex h-13 flex-1 items-center justify-center gap-2 rounded-pill bg-[#c6f432] text-[1rem] font-semibold text-[#0b0d12] active:scale-[0.98] land-short:h-11"
           >
             Start a project <ArrowRight aria-hidden className="size-4" />
           </Link>
@@ -787,7 +854,7 @@ function MobileSheet({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="grid size-13 shrink-0 place-items-center rounded-full bg-[#3cd282] text-[#0b0d12] active:scale-95"
+            className="grid size-13 shrink-0 place-items-center rounded-full bg-[#3cd282] text-[#0b0d12] active:scale-95 land-short:size-11"
           >
             <SocialIcon name="whatsapp" className="size-5" />
           </a>

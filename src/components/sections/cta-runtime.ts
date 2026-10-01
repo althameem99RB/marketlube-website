@@ -17,11 +17,14 @@
  * counts as one mover in the phone budget. The card's Pause (and its
  * entrance gate) holds all three.
  */
+import { getImageProps } from "next/image";
 import { afterPaint } from "@/lib/gsap";
 import { createDrift, type Drift } from "@/components/work-slider/drift";
 import { joinBudget } from "@/components/work-slider/motion-budget";
 import { bindStore, motionOff, onGroupHold } from "@/components/work-slider/motion-store";
-import { onHover, onPageHidden, watch } from "@/components/work-slider/motion-util";
+import { chipInner, onHover, onIdle, onPageHidden, watch } from "@/components/work-slider/motion-util";
+import { unpackSrc } from "@/components/work-slider/pack";
+import ws from "@/components/work-slider/work-slider.module.css";
 import { bootSites } from "@/components/work-slider/island-runtime";
 import type { ClientSite } from "@/lib/work-slides";
 import { runAsk } from "./ask-motion";
@@ -37,8 +40,47 @@ const RETRY = 2500;
 const SITE_HOLD_TOP = 800;
 /** Screens a site scrolls in the card's small tile */
 const SITE_SCREENS = 3;
+/**
+ * No input anywhere for this long: the column settles (a page left open on the card stops
+ * spending the compositor) and drifts again on the next scroll, pointer, touch or key. Long on
+ * purpose: someone reading the card still sees it move (founder: auto scroll, fluid).
+ */
+const IDLE_MS = 30000;
 
-export type CtaData = { phones: ClientSite[]; asks: Ask[] };
+/** A column piece past the server HTML's first few (CTABand SERVER_PIECES) */
+export type MoreSlide = { src: string; ratio: number; label: string; focus?: string };
+export type CtaData = { phones: ClientSite[]; asks: Ask[]; more?: MoreSlide[]; sizes?: string };
+
+/**
+ * The column's remaining pieces, once, before the drift measures it: each a copy of the first
+ * <li> with its own picture (the same srcset next/image gives the server's), ratio and chip.
+ */
+function appendMore(list: HTMLElement, more: readonly MoreSlide[], sizes: string) {
+  const tpl = list.firstElementChild as HTMLElement | null;
+  if (!tpl || !more.length || list.hasAttribute("data-more")) return;
+  list.setAttribute("data-more", "");
+  const frag = document.createDocumentFragment();
+  for (const it of more) {
+    const r = Math.min(1.5, Math.max(0.8, it.ratio));
+    const li = tpl.cloneNode(true) as HTMLElement;
+    li.style.setProperty("--r", r.toFixed(3));
+    const img = li.querySelector("img");
+    if (img) {
+      const { props } = getImageProps({ src: unpackSrc(it.src), alt: "", width: 300, height: Math.round(300 / r), sizes, loading: "lazy" });
+      img.width = Number(props.width);
+      img.height = Number(props.height);
+      if (props.sizes) img.sizes = props.sizes;
+      if (props.srcSet) img.srcset = props.srcSet;
+      else img.removeAttribute("srcset");
+      img.src = props.src;
+      img.style.objectPosition = it.focus ?? "";
+    }
+    const chip = li.querySelector<HTMLElement>(`.${ws.chip}`);
+    if (chip) chip.innerHTML = chipInner(it.label, ws.chipKind);
+    frag.append(li);
+  }
+  list.append(frag);
+}
 
 function speed() {
   if (window.matchMedia("(min-width: 1024px)").matches) return SPEED.lg;
@@ -64,6 +106,7 @@ function bootMovers(root: HTMLElement, data: CtaData, store: ReturnType<typeof b
   const view = col?.firstElementChild as HTMLElement | null;
   const track = view?.firstElementChild as HTMLElement | null;
   const first = track?.firstElementChild as HTMLElement | null;
+  if (first && data.more?.length) appendMore(first, data.more, data.sizes || "300px");
 
   const start = () => {
     if (dead) return;
@@ -91,6 +134,7 @@ function bootMovers(root: HTMLElement, data: CtaData, store: ReturnType<typeof b
         () => d.destroy(),
         onGroupHold(store, (h) => d.hold("pause", h)),
         onHover(view, (on) => d.hold("hover", on)),
+        onIdle(IDLE_MS, (on) => d.hold("idle", on)),
       );
     }
     // phones: the column and the site tile are one mover (they never run together)
@@ -126,6 +170,8 @@ function turns(
   let inView = false;
   let hidden = document.hidden;
   let held = store.held;
+  // idle (IDLE_MS without input): the site finishes its pass and the turns stop with the column
+  let idle = false;
 
   const clear = () => {
     clearTimeout(timer);
@@ -134,7 +180,7 @@ function turns(
   /** The column's turn runs only while someone can see it move */
   const arm = (ms = COLUMN_TURN) => {
     clear();
-    if (turn !== "column" || !wide.matches || !inView || hidden || held) return;
+    if (turn !== "column" || !wide.matches || !inView || hidden || held || idle) return;
     timer = setTimeout(toSite, ms);
   };
   const toSite = () => {
@@ -180,6 +226,11 @@ function turns(
     onGroupHold(store, (h) => {
       held = h;
       if (h) clear();
+      else arm();
+    }),
+    onIdle(IDLE_MS, (i) => {
+      idle = i;
+      if (i) clear();
       else arm();
     }),
   ];
