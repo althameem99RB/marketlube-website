@@ -72,7 +72,8 @@ export const homeFaqs: FAQ[] = [
   {
     question: "Do you work with brands in Dubai and the GCC?",
     answer:
-      "Yes. We run English and Arabic campaigns, branding, video and websites for businesses in the UAE, Saudi Arabia, Qatar and the wider GCC from our Calicut office, with AED, SAR and QAR budgets and calls in Gulf hours. We don't have a Gulf office, so we travel for kick-offs and shoots when a project needs it.",
+      // Named examples only (content audit, 30 Sep): no Arabic copy until PENDING #22 names a reviewer, no unevidenced SAR/QAR ad budgets
+      "Yes. From our Calicut office we've worked with Gulf businesses such as ZAJEL and Tailor on Wheels in the UAE, Blaze Electromechanical in Doha and Tagus Global in Saudi Arabia, on websites, branding, video and social media. Calls run in Gulf hours, and as we don't have a Gulf office, we travel for kick-offs and shoots when a project needs it.",
   },
   {
     question: "Who owns the ad accounts, website and code?",
@@ -85,7 +86,7 @@ export const homeFaqs: FAQ[] = [
 export const aboutStory: string[] = [
   "Marketlube started in Calicut in 2022 with one idea: a business shouldn't need five agencies to grow; it needs one growth partner. Marketing, design, technology and operations belong under one roof, planned together, built together and measured by the same number.",
   "Most growing businesses juggle a social media freelancer, an ad agency, a web developer and a spreadsheet of leads nobody owns. Everyone does their part; nobody owns the result. So we put strategists, designers, film-makers, engineers and media buyers on one team, in one office at HiLITE Business Park, and design the campaign, the website it lands on and the CRM that catches the enquiry as one system.",
-  "From Calicut we work with builders and realtors, furniture makers, education consultancies, food brands, resorts and Gulf service companies across Kerala, the rest of India and the GCC. Kerala's ties to the Gulf run deep, and so do ours: we plan in English and Arabic, schedule around Onam as easily as Ramadan, and keep our calls in Gulf hours.",
+  "From Calicut we work with builders and realtors, furniture makers, education consultancies, food brands, resorts and Gulf service companies across Kerala, the rest of India and the GCC. Kerala's ties to the Gulf run deep, and so do ours: we schedule around Onam as easily as Ramadan and keep our calls in Gulf hours.",
   "What hasn't changed since day one is how we keep score: every rupee you spend with us has to earn its keep. So before we design anything, we agree the number that matters, whether that's enquiries, sales or cost per lead, and every report answers to it. Likes and impressions are context, not results. That habit is still the most useful thing we sell.",
 ];
 
@@ -151,7 +152,7 @@ const draftTimeline: TimelineRow[] = [
   {
     year: "2023",
     title: "First GCC clients",
-    body: "Campaigns and brand work for Gulf businesses, run from Calicut in English and Arabic and scheduled around Gulf hours and seasons.",
+    body: "Campaigns and brand work for Gulf businesses, run from Calicut and scheduled around Gulf hours and seasons.",
   },
   {
     year: "2024",
@@ -326,8 +327,9 @@ const workPerks: Step[] = [
   },
   {
     title: "Gulf-market experience",
-    // Saudi dropped: no Saudi project exists (SEO-KEYWORDS §1.5, "Riyadh: no Saudi proof")
-    body: "Work on English and Arabic projects for brands in the UAE and Qatar. It's experience that travels with your career.",
+    // UAE: ZAJEL, Tailor on Wheels · Qatar: Blaze (Doha) · Saudi Arabia: the Tagus Global brand guidelines (brand study).
+    // No "Arabic projects" claim until PENDING #22 names an Arabic reviewer.
+    body: "Work on projects for Gulf brands in the UAE, Saudi Arabia and Qatar. It's experience that travels with your career.",
   },
 ];
 
@@ -389,7 +391,7 @@ This is the category closest to our CRM development service, where we build cust
 
   playbooks: `Good marketing advice changes with the industry and the market. A builder in Calicut, a clinic in Kochi, a jewellery showroom before wedding season and a D2C brand launching in Dubai all need different channels, calendars and budgets. This category collects our playbooks for those specific situations.
 
-Industry playbooks cover the sectors we work with most, including real estate, healthcare, education, restaurants and cafés, hotels and tourism, retail and e-commerce, and jewellery. Each one sets out the problems specific to that sector, the services that tend to move the needle and the benchmarks we plan against. Market playbooks cover the places our clients sell: Kerala and the rest of India, the UAE, Saudi Arabia, Qatar and the wider GCC. They look at language, buying habits, platform mix, regulation and seasons such as Onam, Ramadan, Eid, the Dubai Shopping Festival and national days.
+Industry playbooks cover sectors such as real estate, healthcare, education, restaurants and cafés, hotels and tourism, retail and e-commerce, and jewellery. Each one sets out the problems specific to that sector, the services that tend to move the needle and the benchmarks we plan against. Market playbooks cover the places our clients sell: Kerala and the rest of India, the UAE, Saudi Arabia, Qatar and the wider GCC. They look at language, buying habits, platform mix, regulation and seasons such as Onam, Ramadan, Eid, the Dubai Shopping Festival and national days.
 
 Each playbook links back to the matching industry or market page, where you'll find the services we recommend and the relevant work. Treat them as starting plans rather than rules: the first step in any engagement is checking the playbook against your own numbers.`,
 };

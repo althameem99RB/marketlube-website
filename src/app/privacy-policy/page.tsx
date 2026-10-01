@@ -391,12 +391,13 @@ export default function PrivacyPolicyPage() {
           <nav aria-label="On this page" className="hidden lg:block">
             <div className="sticky top-[calc(var(--nav-h)+2rem)]">
               <p className="mb-5 text-[0.8125rem] font-medium text-fg-2">On this page</p>
-              <ol className="grid gap-1 border-l border-line">
+              {/* touch screens that get the rail (iPads in landscape): 44 px rows, no gap */}
+              <ol className="grid gap-1 border-l border-line pointer-coarse:gap-0">
                 {SECTIONS.map((s) => (
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className="-ml-px flex border-l border-transparent py-1.5 pl-4 text-[0.875rem] text-fg-3 transition-colors duration-150 hover:border-[#c6f432] hover:text-fg"
+                      className="-ml-px flex border-l border-transparent py-1.5 pl-4 text-[0.875rem] text-fg-3 transition-colors duration-150 hover:border-[#c6f432] hover:text-fg pointer-coarse:py-[0.8125rem]"
                     >
                       {s.title}
                     </a>

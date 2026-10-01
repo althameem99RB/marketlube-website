@@ -6,6 +6,26 @@ Wherever the site shows a website Marketlube built, it shows the site's own page
 
 Owner of the files below: the work-slider run (`wf_ffac36cf-5b7`). The case-study run (`wf_ddf0b7d8-3dd`) retrofits its pages with it after this run lands (section 6 here).
 
+## As built (30 Sep 2026, work-slider run)
+
+The components exist and differ from the draft below in one way: frames take slim props, not the whole manifest entry. A server component picks the capture with `captureFor({ caseStudy })` / `captureFor({ project })` or `sites({ kind, salt })` (all in `src/lib/work-slides.ts`, which apply the ZAJEL and `hold` gates) and passes `siteProps(capture, "desktop" | "mobile", { alt })`:
+
+```tsx
+import { captureFor, siteProps } from "@/lib/work-slides";
+import { SiteScroll } from "@/components/work-slider/SiteScroll";
+import { LivingSite } from "@/components/work-slider/LivingSite";
+
+const cap = captureFor({ caseStudy: cs.slug });
+{cap && <SiteScroll site={siteProps(cap, "desktop", { alt: true, domain: true })} frame="browser" control="bar" sizes="(min-width: 1360px) 600px, (min-width: 768px) 44vw, 100vw" />}
+// or the ready-made pair (browser + phone in sync, caption line, Pause):
+{cap && <LivingSite capture={cap} />}
+```
+
+- `SiteScroll` (`site`), `SiteScrollSequence` and `SiteScrollMirror` (`sites`: a list of the same device's `siteProps`), `SiteScrollGroup mode="relay" | "sync"`: as sections 3 to 3.5 describe. `aspect` also takes `"fill"` (fill the parent tile) and `"parent"` (a class you pass places and sizes the frame; the screen fills the rest, used by the store showcase).
+- The Pause control: `control="bar"` / `"below"` bring their own; `"external"` (default) follows the nearest `MotionGroup` (`src/components/work-slider/MotionGroup.tsx`, with `<MotionControl />`).
+- `hero` and posters are not built (no posters in the manifest yet): heroes keep their stills (section 6).
+- Live on this run's pages: home (process Launch pair, bento Web and E-commerce, Xale's house tile, the rotating client row, the store frames), the closing card's site tile, "What's included" on web and e-commerce, the e-commerce showcase, `/work/<slug>` for projects with a capture.
+
 ## 1. Files
 
 | File | Kind | What |
@@ -35,6 +55,7 @@ export type SiteCaptureShot = {
   pageTotal: number;      // CSS px of the whole page on the capture date
   cut: boolean;           // the page goes on below the image
   pinHeader: number;      // image px of a solid top header a frame may pin (0 = don't pin)
+  bar?: { src: string; width: number; height: number; bottom: number }; // the site's own bottom bar (ZAJEL's phone shortcut bar), captured alone
   bg: string;             // colour at the top of the page, for the frame while the image loads
   alt: string;
 };
@@ -114,6 +135,7 @@ Speed: `auto` is a calm reader, about one frame-height every 6 to 7 s: 49 px/s i
 | Crisp at 2x | The desktop shot is 1200 px wide: sharp at 2x in frames up to 600 CSS px wide (every tile, cell and chapter frame on this site). The phone shot is 780 px wide: sharp at 2x up to 390 CSS px. A frame wider than that (a case-study hero at about 900 px on a large screen) renders at about 1.3x; if that ever looks soft, the pipeline can add a 1800 px desktop file for heroes only. |
 | Memory | A tall capture decodes to 25 to 35 MB. At most two captures are held per frame (the running one and the next, which starts loading only in the last 30% of the current pass), and a sequence drops the `src` of a capture two steps back. |
 | Pinned header | When `pin` and `shot.pinHeader > 0`: a second, clipped copy of the same image (same URL, decoded once) sits over the top `pinHeader x scale` px and does not move, like the site's own sticky header. `aria-hidden`. |
+| Pinned bottom bar | When the shot has `bar` (a capture with `bottomBar` in scripts/capture-sites.mjs): the bar's own transparent image sits over the page as wide as the frame, `bottom` px up from the screen's edge, and does not move, as the phone shows it. Always on (no prop), `aria-hidden`. |
 | Accessibility | The image carries the shot's alt unless the frame sits inside a link that names the site (then `alt=""`). The pinned copy is `aria-hidden`. Captions are the placement's job (see the spec). |
 | Never the LCP | Outside heroes it is lazy and below the fold by placement. In heroes see section 6. |
 
@@ -177,33 +199,58 @@ The mirror follows the sequence's current capture through the group context, cha
 
 Goal: the frozen screenshots of websites we built become living captures, starting with the founder's example, the Xale hero ("xale.in, September 2026 · The same page on a phone").
 
-**Which images.** Only captures in the manifest (`getSiteCapture(slug)`), only for sites the manifest says are ours: xale, clarix, reelsbuddy, diyes, healthy-sugar, furnixr, luxart, yesjay, skymark (design only), zajel (gated). Never VONA's, Big Deals', Hiline's current or Bosq's site: those case studies keep their stills (they are captioned as the client's own sites). Screens of software (ReelsBuddy boards, Xale app screens), ad frames, reels and brand pages are not websites and keep their existing treatment.
+The snippets below use the API as built (see "As built" at the top): frames take `site={siteProps(cap, device, ...)}` (or `sites={[...]}`), never the whole manifest entry, and there is no `capture`, `device`, `hero` or `group` prop. A frame joins the nearest `SiteScrollGroup` and follows the nearest `MotionGroup`'s Pause on its own.
 
-**Hero (desktop capture + phone side view), when the capture has posters (`shot.poster`).**
+**Which images.** Only captures `captureFor()` returns (it reads the manifest with the ZAJEL and `hold` gates applied), only for sites the manifest says are ours: xale, clarix, reelsbuddy, diyes, healthy-sugar, furnixr, luxart, yesjay, skymark (design only), zajel (gated). Never VONA's, Big Deals', Hiline's current or Bosq's site: those case studies keep their stills (they are captioned as the client's own sites). Screens of software (ReelsBuddy boards, Xale app screens), ad frames, reels and brand pages are not websites and keep their existing treatment. No ReelsBuddy capture on any page but ReelsBuddy's own.
+
+**Hero: not built.** Posters (`shot.poster`) and a `hero` mode do not exist. Leave every hero still as it is (it is the LCP). Put the living capture in the first chapter that shows the site instead (next item).
+
+**Chapter images of a captured page** (the captures are each site's home page, or DiYES' admissions landing page: for example Clarix's home page chapter, DiYES' landing page, Luxart's and Yesjay's home pages, ReelsBuddy's homepage; a chapter that shows another page, such as Clarix's BCA guide, keeps its still). In the page (a server component):
+
 ```tsx
-<SiteScrollGroup mode="sync">
-  <SiteScroll capture={cap} device="desktop" frame="bare" hero group
-    sizes="(min-width: 1600px) 900px, (min-width: 768px) 58vw, 100vw" aspect="viewport" control="external" />
-  <SiteScroll capture={cap} device="mobile" frame="bare" hero group
-    sizes="(min-width: 768px) 25vw, 50vw" aspect="viewport" control="external" />
-</SiteScrollGroup>
+import { captureFor, siteProps } from "@/lib/work-slides";
+import { SiteScroll } from "@/components/work-slider/SiteScroll";
+
+const cap = captureFor({ caseStudy: cs.slug });
+// the chapter's Frame becomes (the browser bar carries its own Pause):
+{cap && (
+  <SiteScroll
+    site={siteProps(cap, "desktop", { alt: true, domain: true })}
+    frame="browser"
+    control="bar"
+    sizes="(min-width: 1360px) 600px, (min-width: 768px) 44vw, 100vw"
+  />
+)}
 ```
-- `hero` renders `shot.poster` first with `preload` (it replaces today's `Frame img={cs.hero} preload`) and it is the LCP, exactly as the current still is. The tall image loads after `window` load with `fetchPriority="low"`, decodes off screen, then swaps in under the poster (pixel-identical, so nothing visibly changes), holds 2 s and only then scrolls.
-- Keep the hero boxes' current sizes (`md:h-[clamp(20rem,34vw,33rem)]`, the `md:col-span-7` desktop box, the `md:col-span-3` side box). `bare` frames inherit the `rounded-[10px]` box and its `ring-1 ring-white/10`.
-- The caption line under the wall stays and gains the control: "xale.in, September 2026 · The same page on a phone" then a quiet "Pause" button at the end of the line (13 px, 44 px target), which pauses both frames (the group).
-- Reduced motion, lite: the posters only (today's look).
-- Measure after the retrofit: LCP element and time unchanged at 390 and 1440 (3 Lighthouse runs each), CLS unchanged.
 
-**Hero, until posters exist.** Leave the hero still as it is (it is the LCP). Put the living capture in the first chapter that shows the site instead (next item).
+- `alt: true` puts the capture's alt text on the image (the frame reads it from the props); leave it out inside a link that already names the site. `domain: true` prints the address in the browser bar (never for ZAJEL, which siteProps enforces).
+- Keep the frame at 600 CSS px or less (`className="max-w-[600px]"` when the chapter's column is wider, and `sizes` to match, as above): the desktop capture is 1200 px wide, so a wider frame is upscaled on a 2x screen and the page's text goes soft. A 2x desktop file for wider frames is a pipeline job that is not done.
+- Where the chapter pairs a phone view, use the ready-made pair instead: a browser window and the same page on a phone scrolling in step, a caption line with the capture date and a quiet Pause (it already caps itself at 600 px on 2x screens):
 
-**Chapter images of a captured page** (the captures are each site's home page, or DiYES' admissions landing page: for example Clarix's home page chapter, DiYES' landing page, Luxart's and Yesjay's home pages, ReelsBuddy's homepage; a chapter that shows another page, such as Clarix's BCA guide, keeps its still): swap the `Frame` for
 ```tsx
-<SiteScroll capture={cap} device="desktop" frame="browser" sizes="(min-width: 1360px) 760px, (min-width: 768px) 56vw, 100vw" control="bar" />
+import { LivingSite } from "@/components/work-slider/LivingSite";
+
+{cap && <LivingSite capture={cap} caption="xale.in, September 2026 · the home page, scrolling" />}
 ```
-and, where the chapter already pairs a phone view, a `phone` frame beside it in a `SiteScrollGroup mode="sync"`. Chapter frames are below the fold, lazy, never LCP. One running capture per viewport: give a page with several capture chapters one `SiteScrollGroup mode="relay"` around the chapters.
 
-**Captions.** Keep the chapter captions; add what the frame shows when it is not obvious ("The home page, scrolling"). ZAJEL: brand only, no domain, and only where `ZAJEL_LINKABLE`.
+- Several capture chapters on one page: one running capture per viewport. Wrap the chapters in one relay group, and give it a single Pause:
 
-**Data.** Nothing new is needed in `case-studies.ts` for this. The page (a server component) calls `captureFor({ caseStudy: cs.slug })` from `src/lib/work-slides.ts`, which returns the manifest entry whose `caseStudy` is that slug, with the ZAJEL gate applied (never read the manifest's `gate` by hand in a page). Capture slugs and study slugs differ (`healthy-sugar` vs a project, `skymark` vs `skymark-education`), so never pass a study slug to `getSiteCapture()`. If a study should never show its capture, leave it out of the pipeline's `SITES`.
+```tsx
+import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
+import { MotionGroup, MotionControl } from "@/components/work-slider/MotionGroup";
 
-**Checks for each retrofitted page.** Reduced motion shows the top of the page still; hover and keyboard focus stop the scroll; the control pauses it; nothing moves while the tab is hidden or the frame is off screen; 0 layout shift; the LCP element and time unchanged; no em dashes or spaced en dashes in any new caption.
+<MotionGroup>
+  <SiteScrollGroup mode="relay">
+    {/* ...chapters, each with <SiteScroll site={...} frame="browser" control="external" sizes="..." /> */}
+  </SiteScrollGroup>
+  <MotionControl label="the site previews" />
+</MotionGroup>
+```
+
+Chapter frames are below the fold, lazy, never the LCP.
+
+**Captions.** Keep the chapter captions; add what the frame shows when it is not obvious ("The home page, scrolling"). A figure is named by its caption text alone: a Pause beside the caption goes outside `<figcaption>`, or the figure takes `aria-labelledby` pointing at the caption's own span (LivingSite does this). ZAJEL: brand only, no domain, and only where `ZAJEL_LINKABLE`.
+
+**Data.** Nothing new is needed in `case-studies.ts` for this. The page calls `captureFor({ caseStudy: cs.slug })` from `src/lib/work-slides.ts`, which returns the manifest entry whose `caseStudy` is that slug, with the ZAJEL and `hold` gates applied (never read the manifest's `gate` by hand in a page, and never import `src/lib/site-captures.ts` into a client module). Capture slugs and study slugs differ (`healthy-sugar` vs a project, `skymark` vs `skymark-education`), so never pass a study slug to `getSiteCapture()`. ZAJEL's files carry a content hash in their names (the pipeline writes them, so the unreleased site has no guessable address): always take `src` from the props, never build a path by hand. If a study should never show its capture, leave it out of the pipeline's `SITES`.
+
+**Checks for each retrofitted page.** Reduced motion shows the top of the page still; hover and keyboard focus stop the scroll; the control pauses it; nothing moves while the tab is hidden or the frame is off screen; 0 layout shift; the LCP element and time unchanged; the image has its alt text once (the phone beside a desktop frame is decorative); no em dashes or spaced en dashes in any new caption.

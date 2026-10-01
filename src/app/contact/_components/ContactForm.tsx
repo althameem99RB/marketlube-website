@@ -192,6 +192,7 @@ export function ContactForm() {
     handleSubmit,
     reset,
     getValues,
+    setValue,
     clearErrors,
     control,
     formState: { errors },
@@ -202,6 +203,15 @@ export function ContactForm() {
     shouldFocusError: false,
     defaultValues: { services: [], message: "", name: "", phone: "", email: "", website: "" },
   });
+
+  // Arriving from the closing card's asking tile (/contact?need=grow|brand|build, a pointer
+  // click on a question): pre-pick that need once, only while nothing is picked yet
+  useEffect(() => {
+    const need = new URLSearchParams(window.location.search).get("need");
+    if (need && (NEED_VALUES as readonly string[]).includes(need) && (getValues("services") ?? []).length === 0) {
+      setValue("services", [need]);
+    }
+  }, [getValues, setValue]);
 
   const picks = useWatch({ control, name: "services" }) ?? [];
   const submitting = status === "submitting";

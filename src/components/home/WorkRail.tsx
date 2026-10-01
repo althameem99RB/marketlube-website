@@ -1,23 +1,22 @@
 /**
- * Selected work — featured projects on the pinned horizontal rail.
- * Real client work only (concept studies are labelled if ever needed):
- * the real image big, a small radius, and a plain caption underneath —
- * title, one-line tagline, category and place. The run ends on a flat
- * lime "all work" tile. Cards are server-rendered links; <RailScroller>
- * only adds motion. Hover: image zoom 1.03 + title underline (~200 ms).
+ * Selected work on the pinned horizontal rail: real projects with a /work
+ * page and the brand studies (case studies have their own section), newest
+ * first, the first three always fresh, the rest rotating daily
+ * (src/lib/work-slides.ts cards(); `featured` is a small boost, not a
+ * filter), so new work surfaces with no change here. The real image big, a
+ * small radius, a plain caption underneath: title, one-line tagline,
+ * category and place. The run ends on a flat lime "all work" tile. Cards are
+ * server-rendered links; <RailScroller> only adds motion. Hover: image
+ * zoom 1.03 + title underline (about 200 ms).
  */
-import Link from "next/link";
+import Image from "next/image";
+import Link from "@/components/home/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { RailScroller } from "@/components/home/RailScroller";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { Art } from "@/components/art/Art";
-import { featuredProjects } from "@/content/projects";
-import { marketLabels, projectCategories, site } from "@/content/site";
-import type { Project } from "@/content/types";
-import { projectHref } from "@/app/work/_components/project-meta";
-
-const categoryLabel = (p: Project) =>
-  projectCategories.find((c) => c.slug === p.category)?.label ?? p.category;
+import { site } from "@/content/site";
+import { cards, type WorkCard } from "@/lib/work-slides";
+import { unpackSrc } from "@/components/work-slider/pack";
 
 /*
  * Card width. Desktop: the 4:3 image is as tall as the pinned viewport
@@ -28,29 +27,29 @@ const CARD_W = "w-[calc(100vw-5.5rem)] sm:w-[58vw] lg:w-[min(46vw,calc((100svh-4
 const END_W = "w-[calc((100vw-5.5rem)*0.6)] sm:w-[34.8vw] lg:w-[calc(min(46vw,calc((100svh-470px)*4/3))*0.6)]";
 const SIZES = "(min-width: 1024px) 46vw, (min-width: 640px) 58vw, 82vw";
 
-function RailCard({ project }: { project: Project }) {
+function RailCard({ card }: { card: WorkCard }) {
   return (
     <li className={`rail-card ${CARD_W} shrink-0 snap-start`}>
-      <Link href={projectHref(project)} className="group block [outline-offset:6px]">
+      <Link href={card.href} className="group block [outline-offset:6px]">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-surface-1">
           <div className="absolute inset-0 transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]">
-            <Art art={project.cover} priority={false} sizes={SIZES} />
+            <Image
+              src={unpackSrc(card.image.src)}
+              alt={card.image.alt ?? ""}
+              fill
+              sizes={SIZES}
+              className="object-cover"
+              style={card.image.focus ? { objectPosition: card.image.focus } : undefined}
+            />
           </div>
-          {!project.real && (
-            <span className="absolute left-3 top-3 rounded-[4px] bg-black/65 px-2 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-2">
-              Concept study
-            </span>
-          )}
         </div>
         <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h3 className="text-[clamp(1.25rem,1.1rem+0.55vw,1.625rem)] font-semibold tracking-[-0.025em] text-fg decoration-[1.5px] underline-offset-[5px] group-hover:underline group-focus-visible:underline">
-            {project.title}
+            {card.title}
           </h3>
-          <p className="text-[0.8125rem] text-fg-3">
-            {categoryLabel(project)} · {project.location || marketLabels[project.market]}
-          </p>
+          <p className="text-[0.8125rem] text-fg-3">{card.meta}</p>
         </div>
-        <p className="mt-1.5 max-w-[52ch] text-[0.9375rem] leading-relaxed text-fg-2">{project.tagline}</p>
+        <p className="mt-1.5 max-w-[52ch] text-[0.9375rem] leading-relaxed text-fg-2">{card.line}</p>
       </Link>
     </li>
   );
@@ -87,10 +86,7 @@ function EndTile() {
 }
 
 export function WorkRail() {
-  // Real client work only (real media, real deliverables); concept studies
-  // only top the rail up if there are ever fewer than four real features
-  const real = featuredProjects.filter((p) => p.real);
-  const list = (real.length >= 4 ? real : [...real, ...featuredProjects.filter((p) => !p.real)]).slice(0, 8);
+  const list = cards({ salt: "rail", max: 8, head: 3 });
   if (!list.length) return null;
 
   return (
@@ -105,8 +101,8 @@ export function WorkRail() {
         </div>
       }
     >
-      {list.map((p) => (
-        <RailCard key={p.slug} project={p} />
+      {list.map((c) => (
+        <RailCard key={c.id} card={c} />
       ))}
       <EndTile />
     </RailScroller>

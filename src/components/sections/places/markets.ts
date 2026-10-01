@@ -3,8 +3,8 @@
  * only (all copy lives in src/content/locations.ts). v3 "natural, not AI":
  * a real photograph of the place (Unsplash placeholders until Marketlube
  * shoots its own — captioned by PLACE, never as client work), two flat
- * signal colours for the solid blocks, the languages we write in (set in
- * their own scripts) and one piece of real Marketlube work to sit beside
+ * signal colours for the solid blocks, the languages the market's buyers
+ * read (set in their own scripts) and one piece of real Marketlube work to sit beside
  * the photo. Every fact restates something already in the page copy or
  * site.ts (office hours converted to local time, languages from the
  * page's own "local" notes).
@@ -46,7 +46,7 @@ export interface MarketIdentity {
   color2: string;
   /** Local clock(s) — India pages use IST; the GCC page lists six */
   clocks: Clock[];
-  /** Languages we write in, each in its own script */
+  /** Languages the market's buyers read, each in its own script (a fact about the place, not a copywriting claim: PENDING #22) */
   scripts: { text: string; lang: string; dir?: "rtl" }[];
   /** Hero photograph of the place */
   photo: Photo;
@@ -254,9 +254,11 @@ export const serviceArt: Record<ServiceSlug, ServiceArt> = {
   "video-production": { india: "reelFestival", gulf: "proteinReel", color: C.coral },
   "web-development": { india: "hilineLaptop", gulf: "skymarkLaptop", color: C.cyan },
   "ecommerce-development": { india: "proteinTablet", gulf: "proteinTablet", color: C.green },
-  "ui-ux-design": { india: "accoundingsDashAlt", gulf: "accoundingsDashAlt", color: C.cream },
+  // accoundingsDashAlt is a byte duplicate real.ts says not to use; the location grid relays real UI work anyway
+  "ui-ux-design": { india: "accoundingsDash", gulf: "accoundingsDash", color: C.cream },
   "crm-development": { india: "accoundingsDash", gulf: "accoundingsDash", color: C.green },
-  "app-development": { india: "hilineMobile", gulf: "hilineMobile", color: C.lime },
+  // gated until two shipped apps: a mobile website never stands in for an app
+  "app-development": { color: C.lime, word: "Apps." },
   "ai-video-production": { color: C.sun, word: "AI video." },
   "custom-software-development": { color: C.tangerine, word: "Portals." },
   "it-support": { color: C.cream, word: "IT support." },

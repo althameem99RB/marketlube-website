@@ -8,29 +8,64 @@
  * once. Posters everywhere else. Desktop: the row drifts with scroll;
  * phones: a swipeable snap rail.
  */
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { DriftRow } from "@/components/home/DriftRow";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { ReelsPlayer } from "@/components/home/extra/ReelsPlayer";
 import { media, cldPoster, cldVideo, type MediaKey } from "@/content/media";
+import { slides } from "@/lib/work-slides";
 
 type Item =
   | { kind: "reel"; id: MediaKey; brand: string; what: string }
   | { kind: "word"; word: string; note: string; bg: string };
 
-const ITEMS: Item[] = [
-  { kind: "reel", id: "reelSkymarkAustria", brand: "Skymark", what: "Study abroad" },
-  { kind: "reel", id: "bosqFilmRed", brand: "Bosq", what: "3D product film" },
+/**
+ * Short captions for the reels: the named client plus what the reel is,
+ * and the unnamed Brand Reels by their subject (never a client name we
+ * don't have). A reel missing here is captioned from the data ("Client · reel").
+ */
+const CAPTION: Partial<Record<MediaKey, [brand: string, what: string]>> = {
+  reelSkymarkAustria: ["Skymark", "Study abroad"],
+  reelSkymarkIreland: ["Skymark", "Study in Ireland"],
+  reelSkymarkScience: ["Skymark", "Science explainer"],
+  reelSkymarkEdit: ["Skymark", "Edit breakdown"],
+  reelPortrait: ["Skymark", "Conclave promo"],
+  bosqFilmRed: ["Bosq", "3D product film"],
+  bosqFilmLime: ["Bosq", "3D product film"],
+  bosqFilmGrey: ["Bosq", "3D product film"],
+  evergreenFilmStudio: ["Evergreen", "3D product film"],
+  reelStreet: ["Fashion", "Streetwear edit"],
+  reelHills: ["Travel", "Tea hills"],
+  reelVillage: ["Story", "Village home"],
+  // no reelFamily: it is a Willmount reel that shows a baby's face, off every page (media.ts, 30 Sep content audit)
+};
+
+const WORDS: Item[] = [
   { kind: "word", word: "reels", note: "Instagram & Facebook", bg: "#ff5b4a" },
-  { kind: "reel", id: "reelStreet", brand: "Fashion", what: "Streetwear edit" },
-  { kind: "reel", id: "reelHills", brand: "Travel", what: "Tea hills" },
-  { kind: "reel", id: "reelSkymarkEdit", brand: "Skymark", what: "Edit breakdown" },
   { kind: "word", word: "shorts", note: "YouTube & WhatsApp status", bg: "#ffd23f" },
-  { kind: "reel", id: "evergreenFilmStudio", brand: "Evergreen", what: "3D product film" },
-  { kind: "reel", id: "reelPortrait", brand: "Skymark", what: "Conclave promo" },
-  { kind: "reel", id: "reelVillage", brand: "Story", what: "Village home" },
 ];
+
+/**
+ * The run: up to eight vertical reels from the work library (real projects'
+ * reels and 3D product films, newest first, a fresh head rotating daily:
+ * src/lib/work-slides.ts), with the two word tiles at positions 3 and 7.
+ * The player still plays each reel's own film (the slide keeps its media key).
+ */
+function items(): Item[] {
+  const reels = slides(
+    { crafts: ["video", "film3d"], ratio: (r) => r < 1, video: true },
+    { salt: "home:reels", head: 3, max: 8, perClient: 3 },
+  ).map((x): Item => {
+      const key = x.mediaKey!;
+      const [brand, what] = CAPTION[key] ?? [x.client ?? "Reel", x.client ? "reel" : "short-form video"];
+      return { kind: "reel", id: key, brand, what };
+    });
+  const out = [...reels];
+  out.splice(Math.min(2, out.length), 0, WORDS[0]);
+  out.splice(Math.min(6, out.length), 0, WORDS[1]);
+  return out;
+}
 
 /** One reel's width; word tiles are 4/3 of it at 3:4, so every frame shares a height */
 const REEL_W = "w-[46vw] sm:w-[30vw] lg:w-[216px]";
@@ -75,7 +110,7 @@ export function ReelsStrip({ tabbed = false }: { tabbed?: boolean }) {
           className="scroll-pl-[max(var(--gutter),calc((100vw-var(--container))/2+var(--gutter)))] pb-[var(--space-section)] pt-8 md:pt-10"
           listClassName="items-start gap-2 px-[max(var(--gutter),calc((100vw-var(--container))/2+var(--gutter)))] sm:gap-3"
         >
-          {ITEMS.map((it) =>
+          {items().map((it) =>
             it.kind === "word" ? (
               <li key={it.word} aria-hidden className={`${WORD_W} shrink-0 snap-start`}>
                 <div

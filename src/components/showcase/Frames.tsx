@@ -3,7 +3,8 @@
  *
  * BrowserFrame: a light window bar (three grey dots, the domain) over a
  * viewport. The tall capture inside scrolls on hover or focus (CSS only, see
- * showcase.module.css). PhoneFrame: a black bezel around a phone capture.
+ * showcase.module.css); with a `live` capture the window is a SiteScroll
+ * instead, scrolling by itself. PhoneFrame: a black bezel around a phone capture.
  * StoreStage: a store's flat colour panel with the browser window bleeding
  * off its bottom edge and the phone overlapping on the left. A store without
  * raw captures shows its real-work photo instead. `decorative` empties the
@@ -12,8 +13,10 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Media } from "@/components/ui/Media";
+import { SiteScroll } from "@/components/work-slider/SiteScroll";
 import { cldSrc, media } from "@/content/media";
 import type { RealStore, StoreShot } from "@/content/showcase/ecommerce";
+import type { ClientSite } from "@/lib/work-slides";
 import { cn } from "@/lib/cn";
 import s from "./showcase.module.css";
 
@@ -77,17 +80,26 @@ export function PhoneFrame({
   );
 }
 
-/** `sizes` hints: [browser window, phone, full-panel photo] */
+/**
+ * `sizes` hints: [browser window, phone, full-panel photo].
+ * `live`: the store's own capture (captureFor({ project }) in
+ * src/lib/work-slides.ts, chosen on the server) scrolls by itself in the
+ * browser window, in the surrounding SiteScrollGroup (one at a time); the
+ * phone stays still. Without it, the window keeps today's tall shot that
+ * scrolls on hover.
+ */
 export function StoreStage({
   store,
   compact = false,
   decorative = false,
   sizes,
+  live,
 }: {
   store: RealStore;
   compact?: boolean;
   decorative?: boolean;
   sizes: [browser: string, phone: string, photo: string];
+  live?: ClientSite;
 }) {
   const style = { "--panel": store.palette.panel } as CSSProperties;
   const item = store.media ? media[store.media] : undefined;
@@ -96,7 +108,19 @@ export function StoreStage({
     <div className={cn(s.stage, compact && s.sm)} style={style}>
       {store.desktop ? (
         <>
-          <BrowserFrame shot={store.desktop} domain={store.domain} sizes={sizes[0]} decorative={decorative} />
+          {live ? (
+            <SiteScroll
+              site={{ ...live, domain: store.domain ?? live.domain }}
+              frame="browser"
+              aspect="parent"
+              bleed
+              sizes={sizes[0]}
+              alt={!decorative}
+              className={s.live}
+            />
+          ) : (
+            <BrowserFrame shot={store.desktop} domain={store.domain} sizes={sizes[0]} decorative={decorative} />
+          )}
           {store.mobile && <PhoneFrame shot={store.mobile} sizes={sizes[1]} decorative={decorative} />}
         </>
       ) : store.media && item ? (

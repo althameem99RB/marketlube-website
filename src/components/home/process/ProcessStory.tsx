@@ -17,23 +17,70 @@ import { Button } from "@/components/ui/Button";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { SwipeRail } from "@/components/ui/SwipeRail";
+import { RelayGroup } from "@/components/work-slider/RelayGroup";
+import { MotionControl } from "@/components/work-slider/MotionGroup";
+import { deal, sameClient, siteProps, sites, slides, toClient } from "@/lib/work-slides";
 import { ProcessTracker } from "./ProcessTracker";
-import { StepVisual, STEP_LOOKS } from "./visuals";
+import { StepVisual, STEP_LOOKS, type ProcessFeeds } from "./visuals";
 import { steps } from "./steps";
 import s from "./process.module.css";
 
+/**
+ * The moving steps' work, by rule (docs/progress/work-slider-spec.md 4.3):
+ * newest first with a fresh head, the rest rotating daily. Decorative in
+ * the frame (the static caption says what it is), so no alt text rides in
+ * the props.
+ */
+function processFeeds(): ProcessFeeds {
+  const pic = { alt: false, href: false, ratio: false } as const;
+  // two per client (not three): three cells side by side show many clients, not one
+  const create = slides(
+    { crafts: ["identity", "packaging", "print", "social", "video", "film3d"] },
+    { salt: "create", head: 3, max: 18, perClient: 2 },
+  );
+  const [wide, a, b] = deal(create, ["wide", "square", "square"]);
+  const scale = slides({ crafts: ["crm", "software", "seo", "ads"] }, { salt: "scale", head: 1, max: 10, perClient: 3 });
+  // "Launch": sites we built and launched (never a design-only site or one not yet launched), to match the caption
+  const launched = (c: { work: string }) => /\bbuilt\b|our own/i.test(c.work) && !/not yet launched/i.test(c.work);
+  const launch = sites({ kind: "website", salt: "launch", max: 12 }).filter(launched).slice(0, 8);
+  const designOnly = sites({ salt: "launch:all", max: 99 }).filter((c) => !launched(c));
+  const stills = slides({ services: ["web-development"] }, { salt: "launch", head: 1, max: 12, perClient: 3 })
+    .filter((x) => !designOnly.some((c) => sameClient(c.brand, x.client)))
+    .slice(0, 8);
+  const phone = launch[0] ? siteProps(launch[0], "mobile") : undefined;
+  return {
+    create: [wide.map((x) => toClient(x, pic)), a.map((x) => toClient(x, pic)), b.map((x) => toClient(x, pic))],
+    scale: scale.map((x) => toClient(x, pic)),
+    launch: {
+      desktop: launch.map((c) => siteProps(c, "desktop")),
+      mobile: launch.map((c) => siteProps(c, "mobile")),
+      stills: stills.map((x) => toClient(x, pic)),
+      phone: phone ? { src: phone.src, label: phone.label, focus: "50% 0%" } : undefined,
+    },
+  };
+}
+
 export function ProcessStory() {
+  const feeds = processFeeds();
   return (
     <section className={`${s.section} bg-bg`} aria-labelledby="process-title">
       <ProcessTracker className="container-x section-y grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 xl:gap-24">
+        {/* One relay for the story (no element of its own): one picture changes at a time, only in
+            chapters on screen, and one Pause holds it all (beside the button: sticky from lg) */}
+        <RelayGroup interval={3800}>
         {/* Left: sticky header + index */}
         <div className="lg:sticky lg:top-[calc(var(--nav-h)+2.5rem)] lg:self-start">
           <p className="text-[0.8125rem] font-medium text-fg-3">How we work</p>
           <SplitHeading
             as="h2"
-            className="mt-4 max-w-[12ch] text-[clamp(2.5rem,1.5rem+2.5vw,3.75rem)] font-semibold leading-[1] tracking-[-0.045em] text-fg max-sm:text-[2.25rem]"
+            className="mt-4 max-w-[14ch] text-[clamp(2.5rem,1.5rem+2.5vw,3.75rem)] font-semibold leading-[1] tracking-[-0.045em] text-fg max-sm:text-[2.25rem]"
           >
-            <span id="process-title">Five steps. No black boxes.</span>
+            {/* one sentence a line, so "No" never dangles at the end of the first (14ch holds "No black boxes."
+                below lg; in the narrow lg column it wraps inside the second sentence) */}
+            <span id="process-title">
+              Five steps. <br />
+              No black boxes.
+            </span>
           </SplitHeading>
           <Reveal delay={0.12}>
             <p className="mt-6 max-w-[40ch] text-lead text-fg-2">
@@ -56,10 +103,11 @@ export function ProcessStory() {
             ))}
           </ol>
 
-          <div className="mt-10 hidden lg:block">
+          <div className="mt-10 hidden items-center gap-6 lg:flex">
             <Button href="/contact" arrow>
               Start with a discovery call
             </Button>
+            <MotionControl label="the work in these steps" />
           </div>
         </div>
 
@@ -80,9 +128,10 @@ export function ProcessStory() {
                 aria-labelledby={`step-${st.id}`}
                 style={{ "--c": STEP_LOOKS[st.id].colour } as CSSProperties}
               >
-                <StepVisual step={st} />
+                <StepVisual step={st} feeds={feeds} />
                 <div className={`${s.copy} mt-5 grid gap-2.5 lg:mt-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-10`}>
-                  <h3 id={`step-${st.id}`} className="text-h3 text-fg lg:text-h2">
+                  {/* h2 size from xl only: at 1024 to 1279 "Strategise" overran its 0.75fr column into the body copy */}
+                  <h3 id={`step-${st.id}`} className="text-h3 text-fg xl:text-h2">
                     {st.title}
                   </h3>
                   <div>
@@ -104,12 +153,15 @@ export function ProcessStory() {
               </article>
             ))}
           </SwipeRail>
-          <div className="mt-8 lg:hidden">
+          {/* wraps on the narrowest phones (Fold cover, 344 px): Pause drops under the button instead of off-screen */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:hidden">
             <Button href="/contact" arrow>
               Start with a discovery call
             </Button>
+            <MotionControl label="the work in these steps" />
           </div>
         </div>
+        </RelayGroup>
       </ProcessTracker>
     </section>
   );

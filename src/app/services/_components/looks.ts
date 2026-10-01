@@ -14,14 +14,16 @@
  * Any service without an entry (new data in services.ts) falls back to its
  * pillar's look, so every slug renders. Server-only by convention.
  *
- * Honesty: `media`, `still` and `file` pictures are real client work or
+ * Honesty: Hiline's site is captioned "first website" (ours, since replaced;
+ * today's hilinedevelopers.com is another team's). `media`, `still` and `file` pictures are real client work or
  * Marketlube's own products and carry a "Client · what" caption. `photo`
  * pictures are Unsplash placeholders: illustrative only, never captioned
  * as client work. `film` pictures are real AI films from
  * content/ai-videos.ts (captioned with the client the film was made for).
- * ZAJEL's customs portal (its real sign-in screen) shows on the review copy
- * only, until ZAJEL's written permission (PENDING-FROM-FOUNDER #25): the
- * live site keeps the accounts CRM there.
+ * ZAJEL is published (PENDING-FROM-FOUNDER #25, resolved 30 Sep 2026): its
+ * customs portal sign-in and its app screens show on both copies. Furnixr's
+ * store pictures stay on the review copy only while its store is on hold
+ * (src/lib/site-captures.ts): the live site shows The Healthy Sugar Company.
  */
 import { IS_LIVE } from "@/lib/env";
 import type { MediaKey } from "@/content/media";
@@ -170,11 +172,13 @@ const PHOTO_APP: Pic = {
 };
 
 /* Real screenshots in /public */
+// left-top: a tall tile keeps the start of the guide's headline (a centred crop cut its first letters)
 const CLARIX_GUIDE = file(
   "/case-studies/clarix/clarix-bca-trivandrum-desktop.webp",
   "Clarix Education guide to the best BCA colleges in Trivandrum",
   "Clarix Education",
   "ranking guide page",
+  "0% 0%",
 );
 const XALE_HOME = file("/case-studies/xale/xale-home-hero-desktop.webp", "Xale CRM homepage on desktop", "Xale CRM", "our study-abroad CRM");
 const XALE_MOBILE = file("/case-studies/xale/xale-home-hero-mobile.webp", "Xale CRM homepage on a phone", "Xale CRM", "on a phone");
@@ -191,6 +195,60 @@ const THSC_HOME = file(
   "The Healthy Sugar Company",
   "online store",
 );
+/** Luxart Builders: the website we designed and built (its case study) */
+const LUXART_SITE = file(
+  "/case-studies/luxart/luxart-site-home-1440.webp",
+  "Luxart Builders website home page on desktop",
+  "Luxart Builders",
+  "website we designed and built",
+  "0% 0%",
+);
+/** Luxart's live Meta ads (our team reports running them; the Ad Library itself doesn't say who made them) */
+const LUXART_ADS = file(
+  "/case-studies/luxart/luxart-meta-ad-library-2026-09-30.webp",
+  "Meta Ad Library results for Luxart Builders: active video ads started on 28 Sep 2026, two asking Planning to build a home above 3,000 sq. ft.?",
+  "Luxart Builders",
+  "Meta ads",
+  "0% 0%",
+);
+/** Frames from our Meta ads for VONA School of Design (never the "Guaranteed" internship frame) */
+const VONA_AD_ADMISSIONS = file(
+  "/case-studies/vona/vona-meta-ad-admissions-open.webp",
+  "Presenter at a desk against a blue wall, raising a hand beside the words Admissions open, in a VONA School of Design Meta ad",
+  "VONA School of Design",
+  "Meta ad",
+  "50% 45%",
+);
+const VONA_AD_GCC = file(
+  "/case-studies/vona/vona-meta-ad-gcc-placements.webp",
+  "A frame from a VONA School of Design Meta ad: a presenter under the word GCC in large white type",
+  "VONA School of Design",
+  "Meta ad",
+  "50% 20%",
+);
+/** ZAJEL: the app whose interface we designed (development supported), from its Google Play listing */
+const ZAJEL_APP_HOME = file(
+  "/case-studies/zajel/zajel-app-home.webp",
+  "ZAJEL app home screen: a tracking search, then domestic or international booking from sender to receiver",
+  "ZAJEL",
+  "app we designed",
+  "50% 0%",
+);
+const ZAJEL_APP_TRACK = file(
+  "/case-studies/zajel/zajel-app-track.webp",
+  "ZAJEL app shipment details and live tracking on a map, with the receiver's name and the shipment number blurred",
+  "ZAJEL",
+  "app: live tracking",
+  "50% 0%",
+);
+/** ZAJEL's Dubai Customs portal: its sign-in screen (no client data) */
+const ZAJEL_PORTAL = file(
+  "/case-studies/zajel/zajel-customs-portal-login.webp",
+  "Sign-in screen of ZAJEL's Dubai Customs Portal: username and password fields beside the line One Portal for All Customs Documents",
+  "ZAJEL",
+  "customs portal sign-in",
+  "0% 0%",
+);
 
 export const LOOKS: Partial<Record<Service["slug"], Look>> = {
   /* ——— Grow ——— */
@@ -205,19 +263,11 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
       md("evergreenFilmStudio", "3D product film", "Evergreen"),
       PHOTO_MESSAGE,
     ],
-    gallery: [
-      md("proteinMobile", "mobile store", "Proteinuts"),
-      PHOTO_CHAT,
-      file(
-        "/case-studies/vona/vona-meta-ad-gcc-placements.webp",
-        "A frame from a VONA School of Design Meta ad: a presenter under the word GCC in large white type",
-        "VONA School of Design",
-        "Meta ad",
-        "50% 20%",
-      ),
-    ],
+    // real ad work only (the strip is captioned as our work): Luxart's live Meta ads and two of our VONA ads
+    gallery: [LUXART_ADS, VONA_AD_ADMISSIONS, VONA_AD_GCC],
     cover: md("performanceDash", "campaign reporting"),
-    caseStudy: null,
+    // VONA leads, as PROOF intends: its sprint figures (reported by our team) are the clearest ads result we publish
+    caseStudy: "vona-school-of-design",
   },
   "social-media-marketing": {
     tone: "coral",
@@ -231,7 +281,7 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     gallery: [
       md("socialTailor", "campaign grid", "Tailor on Wheels"),
       md("evergreenProfile", "Instagram profile", "Evergreen"),
-      md("socialShine", "Instagram profile", "Shine"),
+      md("socialShine", "Instagram profile", "Shine On Cleaning"),
     ],
     cover: md("evergreenFeed", "Instagram grid", "Evergreen"),
     caseStudy: null,
@@ -310,7 +360,8 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     ],
     cover: still("proteinReel", "product film", "Proteinuts"),
     blurb: "Films people remember",
-    caseStudy: "reelsbuddy",
+    // Bosq leads (the only story that is all video); production is credited to Marketlube, never ReelsBuddy
+    caseStudy: "bosq",
   },
   "ai-video-production": {
     tone: "indigo",
@@ -336,30 +387,46 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     tone: "cyan",
     word: "sites",
     wall: [
-      md("hilineLaptop", "real-estate website", "Hiline"),
+      md("hilineLaptop", "first website", "Hiline"),
       md("motoWeb", "website", "Moto Craze"),
       WORD,
       md("skymarkMobile", "website on a phone", "Skymark"),
     ],
+    // no Kursii website exists (its laptop picture is a brand mockup), so Luxart's site takes the big cell
     gallery: [
+      LUXART_SITE,
       md("skymarkLaptop", "study-abroad website", "Skymark"),
-      md("kursiiWebChair", "website", "Kursii"),
       file("/case-studies/clarix/clarix-home-mobile.webp", "Clarix Education homepage on a phone", "Clarix Education", "homepage on a phone"),
     ],
-    cover: md("hilineLaptop", "real-estate website", "Hiline"),
+    cover: md("hilineLaptop", "first website", "Hiline"),
     caseStudy: "clarix",
   },
   "ecommerce-development": {
     tone: "green",
     word: "cart",
+    // Furnixr is on hold for the live site (site-captures.ts): the live copy shows The Healthy Sugar Company instead
     wall: [
       THSC_HOME,
       md("proteinTablet", "store on a tablet", "Proteinuts"),
-      file("/work/ecommerce/site-furnixr-mobile.webp", "Furnixr online store on a phone", "Furnixr", "store on a phone"),
+      IS_LIVE
+        ? file(
+            "/work/ecommerce/site-the-healthy-sugar-company-mobile.webp",
+            "The Healthy Sugar Company online store on a phone",
+            "The Healthy Sugar Company",
+            "store on a phone",
+          )
+        : file("/work/ecommerce/site-furnixr-mobile.webp", "Furnixr online store on a phone", "Furnixr", "store on a phone"),
       WORD,
     ],
     gallery: [
-      file("/work/ecommerce/site-furnixr-desktop.webp", "Furnixr furniture store homepage", "Furnixr", "online store"),
+      IS_LIVE
+        ? file(
+            "/work/ecommerce/site-the-healthy-sugar-company-collection-desktop.webp",
+            "The Healthy Sugar Company collection page on desktop",
+            "The Healthy Sugar Company",
+            "collection page",
+          )
+        : file("/work/ecommerce/site-furnixr-desktop.webp", "Furnixr furniture store homepage", "Furnixr", "online store"),
       file(
         "/work/ecommerce/site-the-healthy-sugar-company-product-mobile.webp",
         "The Healthy Sugar Company product page on a phone",
@@ -400,37 +467,21 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     cover: XALE_HOME,
     caseStudy: "xale",
   },
+  // A mobile website never stands in for an app: the real app work is ZAJEL's (UI designed, development supported)
   "app-development": {
     tone: "coral",
     word: "mobile",
-    wall: [PHOTO_APP, md("skymarkMobile", "mobile site", "Skymark"), XALE_MOBILE, WORD],
-    gallery: [
-      md("proteinMobile", "mobile store", "Proteinuts"),
-      file("/case-studies/reelsbuddy/site-home-hero-mobile.webp", "ReelsBuddy homepage on a phone", "ReelsBuddy", "on a phone"),
-      md("kursiiStorefront", "app icon and signage", "Kursii"),
-    ],
-    cover: md("skymarkMobile", "mobile site", "Skymark"),
-    caseStudy: "xale",
+    wall: [PHOTO_APP, WORD, ZAJEL_APP_HOME, ZAJEL_APP_TRACK],
+    gallery: [PHOTO_NOTES, ZAJEL_APP_HOME, ZAJEL_APP_TRACK],
+    cover: ZAJEL_APP_HOME,
+    caseStudy: "zajel",
   },
   "custom-software-development": {
     tone: "sun",
     word: "tools",
     wall: [RB_REPORTS, RB_BOARD, WORD, PHOTO_TEAM],
-    gallery: [
-      // live: the real accounts CRM dashboard (software proof, KEYWORDS §1.2); the review copy shows
-      // ZAJEL's customs portal (its real sign-in screen) until ZAJEL's written permission (PENDING #25)
-      IS_LIVE
-        ? md("accoundingsDash", "accounting dashboard", "Branch Accounts CRM")
-        : file(
-            "/case-studies/zajel/zajel-customs-portal-login.webp",
-            "Sign-in screen of ZAJEL's Dubai Customs Portal: username and password fields beside the line One Portal for All Customs Documents",
-            "ZAJEL",
-            "customs portal sign-in",
-            "0% 0%",
-          ),
-      RB_HIRING,
-      RB_LEADS,
-    ],
+    // ZAJEL's customs portal (published with the founder's approval, PENDING #25) beside the platform we built for ReelsBuddy
+    gallery: [ZAJEL_PORTAL, RB_HIRING, RB_LEADS],
     cover: RB_BOARD,
   },
   "it-support": {
@@ -462,7 +513,7 @@ const PILLAR_LOOK: Record<Service["pillar"], Omit<Look, "word">> = {
   build: {
     tone: "cyan",
     wall: [XALE_HOME, WORD, XALE_MOBILE, PHOTO_TEAM],
-    gallery: [md("hilineLaptop", "real-estate website", "Hiline"), md("accoundingsDash", "accounting dashboard", "Branch Accounts CRM"), PHOTO_NOTES],
+    gallery: [md("hilineLaptop", "first website", "Hiline"), md("accoundingsDash", "accounting dashboard", "Branch Accounts CRM"), PHOTO_NOTES],
     cover: XALE_HOME,
   },
 };

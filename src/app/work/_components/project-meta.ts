@@ -122,8 +122,13 @@ export function hasWorkPage(p: Pick<Project, "caseStudy">): boolean {
   return !p.caseStudy;
 }
 
-/** Market → its landing page, when one covers it */
+/**
+ * Market → its landing page, when one covers it. "india" has no page of its
+ * own: the Kerala page lists it among its markets for proof, but "Market:
+ * India" linking to Kerala reads as a place the project isn't.
+ */
 export function marketPage(market: Project["market"]) {
+  if (market === "india") return null;
   const loc = locations.find((l) => l.markets.includes(market));
   return loc ? { path: `/${loc.slug}`, name: loc.city } : null;
 }
@@ -299,6 +304,20 @@ export function projectTitle(p: Project): { title: string; absolute: boolean } {
     : { title: short.slice(0, 60), absolute: true };
 }
 
+/**
+ * The line under a real project's gallery: whose work it is ("our work for
+ * Kursii", never "the The Healthy Sugar Company project"), and, where the
+ * frames carry an identity or print, that billboards, trucks and packs are
+ * presentation mockups, not produced pieces (as the brand studies say).
+ */
+export function galleryCaption(p: Project): string {
+  const who = /\b(various|mixed)\b/i.test(p.client)
+    ? `Frames from ${p.title}, made for several brands.`
+    : `Frames from our work for ${displayName(p)}.`;
+  const mockups = p.categories.some((c) => c === "branding" || c === "packaging-print");
+  return mockups ? `${who} Mockups show the designs in use.` : who;
+}
+
 /** Lower-case plain Title-case words; keep acronyms/brand caps (CRM, WhatsApp) */
 function sentenceCase(text: string, all = false) {
   return text
@@ -307,32 +326,39 @@ function sentenceCase(text: string, all = false) {
     .join(" ");
 }
 
-/** 140–160 chars: what we built → tagline → deliverables → soft CTA */
+/**
+ * 140–160 chars (the SEO lint's range): what we built → tagline →
+ * deliverables → soft CTA, then at most ONE sign-off. When the tagline
+ * doesn't fit beside the full lead (industry + place), the lead drops the
+ * industry, so the page's own line is never the part that goes missing.
+ */
 export function projectDescription(p: Project): string {
   const type = sentenceCase(categoryType(p.category));
   const ind = projectIndustry(p);
-  const where = ind ? `(${industryName(ind)}, ${p.location})` : `(${p.location})`;
-  const lead =
-    displayName(p) === p.client
-      ? `${type} for ${p.client} ${where}.`
-      : `${type}: ${p.title} ${where}.`;
-  const parts = [
-    p.tagline.trim(),
-    p.deliverables.length
-      ? `Deliverables: ${p.deliverables.slice(0, 3).map((d) => sentenceCase(d, true)).join(", ")}.`
-      : "",
-    "See the project.",
-  ].filter(Boolean);
+  const subject = displayName(p) === p.client ? `${type} for ${p.client}` : `${type}: ${p.title}`;
+  const full = `${subject} ${ind ? `(${industryName(ind)}, ${p.location})` : `(${p.location})`}.`;
+  const compact = `${subject}, ${p.location}.`;
+  const tagline = p.tagline.trim();
+  const deliverables = p.deliverables.length
+    ? `Deliverables: ${p.deliverables.slice(0, 3).map((d) => sentenceCase(d, true)).join(", ")}.`
+    : "";
+  const signOffs = ["Made by Marketlube, Calicut.", "Made by Marketlube.", "By Marketlube."];
+  const fits = (s: string) => s.length >= 140 && s.length <= 160;
 
-  let out = lead;
-  for (const part of parts) {
-    if ((out + " " + part).length <= 160) out += " " + part;
-  }
-  const fillers = ["Made by Marketlube, Calicut.", "By Marketlube.", "Made in Calicut."];
-  for (const f of fillers) {
-    if (out.length >= 140) break;
-    if ((out + " " + f).length <= 160) out += " " + f;
-  }
-  if (out.length > 160) out = out.slice(0, 157).replace(/\s+\S*$/, "") + "…";
-  return out;
+  const build = (lead: string, withTagline: boolean) => {
+    let out = lead;
+    for (const part of [withTagline ? tagline : "", deliverables, "See the project."]) {
+      if (part && (out + " " + part).length <= 160) out += " " + part;
+    }
+    if (out.length < 140) {
+      const sign =
+        signOffs.find((f) => fits(`${out} ${f}`)) ?? signOffs.find((f) => (out + " " + f).length <= 160);
+      if (sign) out += " " + sign;
+    }
+    return out;
+  };
+
+  const tries = [build(full, true), build(compact, true), build(full, false)];
+  const out = tries.find((d) => fits(d) && d.includes(tagline)) ?? tries.find(fits) ?? tries[0];
+  return out.length > 160 ? out.slice(0, 157).replace(/\s+\S*$/, "") + "…" : out;
 }

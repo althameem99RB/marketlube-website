@@ -208,8 +208,9 @@
 .wordText {
   position: absolute;
   left: 6cqw;
-  /* line-height 1 → baseline sits .15em above the box bottom; +.05em
-     leaves room for g/p descenders */
+  /* line-height 1 → baseline sits .15em above the box bottom (+.05em here).
+     Descenders hang ~.27em, so WordFace lifts words with g/p/y or a slash
+     to .14em inline (the tile edge sliced their tails at .05em) */
   bottom: 0.05em;
   font-weight: 600;
   line-height: 1;

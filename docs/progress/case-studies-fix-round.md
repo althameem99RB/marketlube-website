@@ -1,0 +1,14 @@
+# Case studies fix round (review of 30 Sep 2026, 16:2x)
+
+Label: case-studies-fix-round. Fixing the verified problems from the honesty-privacy, design-ux-perf, seo and retrofit lenses.
+
+## Log
+- 16:24 start. Load average 20 (other agents running), so work is sequential; heavy jobs through the `heavy` wrapper.
+- 16:35 CTABand: hideClients prop (ReelsBuddy slides leave the pool before ordering; sites filtered after a longer list). page.tsx passes ['ReelsBuddy'] except on /case-studies/reelsbuddy.
+- 16:40 Big Deals: films shown as Big Deals' own posts (no claim either is our shoot), reels note, re-cuts chapter retold as what Big Deals did, statsTitle, features video group, proofNote; bdFrame/hero kind frame -> screenshot (Hiline precedent).
+- 16:50 Luxart: past tense / reported scope (oneLiner, summary, description, job, Meta ads chapter retitled 'What do Luxart's live ads say?', reels, Instagram, features); units 'square feet' in our voice; reel meta lines reordered so the hyphen can't break; project capture painted out (name + address, sharp, original kept in scratchpad/fixr); brochure cover (em dash) swapped for 27 Sep kitchen cover.
+- 16:58 Hiline: video-production dropped from services, 'Planning and posting' feature, marketing chapter says the reels are Hiline's own posts, interiors offer attributed to Hiline, sums labelled ours (body, stat source, proofNote); third mat colour navy -> #ffd23f.
+- 17:08 Skymark: Ad Library line + point say the Library doesn't show who made each ad; 2,042 source 'Our sum of Google Maps counts'. Yesjay: 'built' everywhere (design unconfirmed), description from yesjay.md §9a (153), no speed claims (tile '26 of 26' pages prerendered, body + proofNote), heroSide live capture off (phone capture broken), related text. ZAJEL: website point, app pair captions (Google Play listing), creatives chapter trimmed to the brief.
+- 17:15 Next: CaseLoop phone branch, AiVideoPlayer Save-Data, LiveControl reserve, relay freeze. Bosq/VONA encodes: asset-budget.md kept Bosq at full size for mesh quality; weighing a phone-only lighter cut.
+- 16:45 AiVideoPlayer: Save-Data/reduced-data guard on scroll pick and hover start. CaseLoop: phones arm on first scroll/tap/key; minWidth prop; ZAJEL hero+cover loopMinWidth 768. ZAJEL phone loop re-encoded 30 fps 760 kbps: 1,460,529 bytes (was 2,496,056), view frames PSNR 35.6/36.7 dB, SSIM 0.98+. LiveControl rendered from first paint, invisible until on.
+- 16:58 VONA sameAs (Facebook canonical only), VONA reels note, Bosq 'Files dated'/'Exported', real.ts tense (Evergreen, Big Deals feed), Clarix videos group, Skymark conclave at 720 (Cloudinary 720 derivative 913 KB webm, warmed). CaseHero: sr-only ': ' between H1 spans; 'Our work' facts link the phrases they name to service pages (facts.links), 9 studies incl. DiYES.

@@ -425,3 +425,10 @@ A second, small "Zajel - زاجل" listing in Al Karama shows 12 reviews at 1.8 
 4. The new ZAJEL identity (green bird mark): ours? Until you say so, the page only says we keep the brand consistent.
 5. Creatives: which pieces can we show (social posts, the site's imagery, the store graphics)?
 6. IT support scope in one line (helpdesk, devices, email, hosting?) and whether the portal build partner can be named.
+
+## Decision, 30 Sep 2026 ~18:50 (lead, reversible)
+Until ZAJEL's written permission (PENDING #25), /case-studies/zajel returns **404 on marketlube.in** (live site), not just noindex + unlinked: the page shows the customs portal (blurred) and the unreleased new website, so it must not be reachable by URL. The review copy keeps it. ZAJEL captures are also kept out of every slider/feed on the live site. To publish: set `zajelPermission: true` on the ZAJEL entry.
+
+## Update, 30 Sep 2026 ~19:10: PUBLISHED (founder)
+Founder: "for zajel, you can just proceed to add it to our website, its built by us." This supersedes the 404 decision above: `zajelPermission: true`, `noindex` removed, ZAJEL linked like every other study and allowed in live sliders. Still: customs-portal screens stay blurred, and the unreleased site's preview URL is never printed.
+

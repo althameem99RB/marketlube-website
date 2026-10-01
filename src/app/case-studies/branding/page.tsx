@@ -14,7 +14,7 @@ import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
-import { brandStudies, brandStudyPath, coverOf } from "@/content/brand-studies";
+import { brandStudies, brandStudyPath } from "@/content/brand-studies";
 import { buildMetadata, collectionPageJsonLd, SITE_URL } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
@@ -24,13 +24,21 @@ const DESCRIPTION =
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/case-studies/branding" });
 
-// a child openGraph object drops the root opengraph-image: share the first study's cover
-const ogCover = coverOf(brandStudies[0]);
-const ogImage = `${SITE_URL}${ogCover.src}`;
-metadata.openGraph = {
-  ...metadata.openGraph,
-  images: [{ url: ogImage, width: ogCover.width, height: ogCover.height, alt: ogCover.caption }],
+// a child openGraph object drops the root opengraph-image: share four of the studies' covers,
+// 2 × 2 in one 1200 × 630 JPEG (scripts/agent-tools/share-cards.mjs; LinkedIn shows no WebP og:image)
+const ogImage = {
+  url: `${SITE_URL}/case-studies/og/branding.jpg`,
+  width: 1200,
+  height: 630,
+  alt: `Brand identity work by Marketlube for ${brandStudies
+    .filter((b) => !b.proposal)
+    .slice(0, 4)
+    .map((b) => b.name)
+    .join(", ")
+    .replace(/, ([^,]*)$/, " and $1")}`,
+  type: "image/jpeg",
 };
+metadata.openGraph = { ...metadata.openGraph, images: [ogImage] };
 metadata.twitter = { ...metadata.twitter, images: [ogImage] };
 
 export default function BrandingStudiesPage() {

@@ -259,6 +259,14 @@ export interface Project {
   film?: Film;
   /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
   updated?: string;
+  /**
+   * ISO date the project went on the site. The work sliders show new work
+   * first by it (src/lib/work-slides.ts: the first slots of every slider,
+   * for FRESH_DAYS days), so a new real project needs it to surface; without
+   * it the project sorts by its estimated `year`. Never a content-edit date
+   * (that is `updated`).
+   */
+  added?: string;
 }
 
 /* ———————————————————————— Industries ———————————————————————— */

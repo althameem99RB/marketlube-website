@@ -144,8 +144,9 @@ export function Caption({ pic, className }: { pic: Pic; className?: string }) {
   return (
     <p className={cn("text-[0.8125rem] leading-snug text-fg-3", className)}>
       {client ? (
+        // a no-break space before the dot: a wrapped caption never opens its second line on "·"
         <>
-          <span className="text-fg-2">{client}</span> · {what}
+          <span className="text-fg-2">{client}</span>{"\u00a0·"} {what}
         </>
       ) : (
         what.charAt(0).toUpperCase() + what.slice(1)

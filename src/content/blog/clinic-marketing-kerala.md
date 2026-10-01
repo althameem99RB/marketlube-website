@@ -102,7 +102,7 @@ If you are weighing the two platforms, our comparison of [Google Ads and Meta ad
 |---|---|---|---|
 | Dental | Google Search and Maps | Meta for new branches and family check-up drives | Before-and-after smiles without consent |
 | Dermatology and cosmetic | Google Search on treatment terms | Doctor-led Instagram education | Result claims, before-and-after images, "permanent" promises |
-| Physiotherapy | Google Maps and Search | Meta for sports injury workshops | Condition-implying copy ("Your back pain…") |
+| Physiotherapy | Google Maps and Search | Meta for sports injury workshops | Condition-implying copy ("Suffering from back pain?") |
 | Fertility and IVF | Google Search, very carefully | Educational seminars and videos | PC-PNDT Act; success-rate claims; health targeting limits |
 | Ayurveda and wellness | Google Search plus Instagram | Karkidakam packages; Gulf visitors in monsoon | Cure claims covered by the 1954 Act |
 | Multi-speciality hospital | Google Search per department | YouTube explainers; camp promotions | Superlatives, rankings and awards used without substantiation |

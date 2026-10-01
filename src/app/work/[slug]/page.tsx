@@ -25,12 +25,15 @@ import fold from "@/components/case-studies/case.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseHero, MetaLinks, type CoverMode } from "@/app/work/_components/CaseHero";
 import { CaseGallery } from "@/app/work/_components/CaseGallery";
+import { LivingSite } from "@/components/work-slider/LivingSite";
+import { captureFor } from "@/lib/work-slides";
 import { NextProject } from "@/app/work/_components/NextProject";
 import {
   artImageUrl,
   categoryColor,
   categoryLabel,
   categoryType,
+  galleryCaption,
   hasIndustryPage,
   hasServicePage,
   hasWorkPage,
@@ -163,8 +166,14 @@ export default async function ProjectPage({ params }: Params) {
             />
           ))
       : undefined;
+  // a site we built that the capture run recorded: its home page scrolls at the top of the gallery
+  // (a desktop frame and a phone), in place of the frozen captures of the same page (hscHomeLong and
+  // hscHomeMobile, furnixrHomeLong and furnixrHomeMobile)
+  const living = project.real ? captureFor({ project: project.slug }) : undefined;
   const gallery = project.gallery.filter(
-    (a) => !(mode === "reels" && a.type === "media" && projectReels(project).slice(0, 3).includes(a.key)),
+    (a) =>
+      !(mode === "reels" && a.type === "media" && projectReels(project).slice(0, 3).includes(a.key)) &&
+      !(living && a.type === "media" && (a.key.endsWith("HomeLong") || a.key.endsWith("HomeMobile"))),
   );
 
   // Every code-drawn mockup on the page (cover, gallery, related and next tiles):
@@ -295,7 +304,7 @@ export default async function ProjectPage({ params }: Params) {
       </section>
 
       {/* ——— Gallery ——— */}
-      {gallery.length > 0 && (
+      {(gallery.length > 0 || living) && (
         <section id="gallery" aria-labelledby="gallery-h" className="container-wide pb-[var(--space-section)]">
           <div className="mb-6 flex flex-col gap-1 border-t border-line pt-4 md:mb-9 md:flex-row md:items-baseline md:justify-between md:gap-8">
             <h2 id="gallery-h" className="text-[1.125rem] font-medium tracking-[-0.01em] text-fg md:text-[1.25rem]">
@@ -303,11 +312,12 @@ export default async function ProjectPage({ params }: Params) {
             </h2>
             <p className="max-w-[56ch] text-[0.875rem] text-fg-3">
               {project.real
-                ? `Frames from the ${project.title} project, as delivered.`
+                ? galleryCaption(project)
                 : `Code-drawn mockups for ${project.title}, an illustrative project, not client work.`}
             </p>
           </div>
-          <CaseGallery arts={gallery} title={project.title} concept={!project.real} />
+          {living && <LivingSite capture={living} className={gallery.length ? "mb-8 md:mb-12" : undefined} />}
+          {gallery.length > 0 && <CaseGallery arts={gallery} title={project.title} concept={!project.real} />}
         </section>
       )}
 
@@ -426,9 +436,11 @@ export default async function ProjectPage({ params }: Params) {
         />
       )}
 
+      {/* the project's own client never shows in its closing card (CTABand hideClients) */}
       <CTABand
         title="Want work like this?"
-        lead="Tell us what you're building and we'll come back with a plan, a timeline and a quote within 48 hours."
+        lead="Tell us what you're building. A strategist replies within one working day, and after a short call the plan, the timeline and the quote follow in writing within 48 hours."
+        hideClients={[...new Set([project.client, project.title])]}
       />
     </>
   );

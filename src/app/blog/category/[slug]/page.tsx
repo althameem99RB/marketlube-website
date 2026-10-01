@@ -1,10 +1,14 @@
 /**
  * /blog/category/[slug] — one blog topic (seo-architecture §3.1, §5.3):
  * a solid topic-colour masthead (H1 = category name + keyword kicker; on
- * desktop also the 150–250 word intro and the pillar page(s) this category
- * links up to, which sit under the block on phones) →
- * topic tabs → the lead post wide, the rest in a 3-up grid → CTA. Empty
- * categories render a short note and stay out of the index (noindex).
+ * desktop also the intro's first paragraph and the pillar page(s) this
+ * category links up to, which sit under the block on phones) →
+ * topic tabs → the lead post wide, the rest in a 3-up grid (one or two:
+ * hairline rows, so no row is left two-thirds empty) → the rest of the
+ * 150–250 word intro ("About these guides") → CTA. Proof before prose: the
+ * articles start within two phone screens and on a laptop's first screen,
+ * and every word of the intro stays visible in the HTML. Empty categories
+ * render a short note and stay out of the index (noindex).
  * Schema: CollectionPage + ItemList + BreadcrumbList (via the crumbs).
  */
 import Link from "next/link";
@@ -17,7 +21,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PostCard } from "@/components/cards/PostCard";
 import { CategoryChips } from "@/app/blog/_components/CategoryChips";
 import { Crumbs } from "@/app/blog/_components/Crumbs";
-import { PostGrid } from "@/app/blog/_components/PostGrid";
+import { PostGrid, PostRows } from "@/app/blog/_components/PostGrid";
 import { categoryIntro, categoryMeta, categoryPillars } from "@/app/blog/_components/category-meta";
 import { categoryHref } from "@/components/blog/meta";
 import { topicOf } from "@/components/blog/topics";
@@ -25,6 +29,7 @@ import { blogCategories } from "@/content/site";
 import type { BlogCategory } from "@/content/types";
 import { postsByCategory } from "@/lib/blog";
 import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
+import { cn } from "@/lib/cn";
 
 export const dynamicParams = false;
 
@@ -61,6 +66,10 @@ export default async function BlogCategoryPage({ params }: Props) {
 
   const topic = topicOf(slug);
   const [lead, ...others] = posts;
+  // the intro's first paragraph opens the page; the rest follows the articles
+  const [opening, ...more] = intro;
+  // list rows already end on a hairline, so the intro's rest needs no second rule after them
+  const afterRows = others.length > 0 && others.length <= 2;
 
   return (
     <>
@@ -105,14 +114,11 @@ export default async function BlogCategoryPage({ params }: Props) {
             </h1>
           </div>
           <div className="hero-fade mt-8 space-y-4 md:mt-10 lg:mt-0 lg:self-end lg:pb-1" style={{ ["--d" as string]: "0.35s" }}>
-            {intro.map((p, i) => (
-              <p
-                key={i}
-                className="max-w-[62ch] text-pretty text-[1rem] leading-relaxed text-fg-2 lg:max-w-[52ch] lg:text-[var(--ink)] lg:opacity-80"
-              >
-                {p}
+            {opening && (
+              <p className="max-w-[62ch] text-pretty text-[1rem] leading-relaxed text-fg-2 lg:max-w-[52ch] lg:text-[var(--ink)] lg:opacity-80">
+                {opening}
               </p>
-            ))}
+            )}
             {pillars.length > 0 && (
               <ul className="flex flex-wrap gap-x-6 gap-y-1 pt-2">
                 {pillars.map((l) => (
@@ -142,7 +148,11 @@ export default async function BlogCategoryPage({ params }: Props) {
         {lead ? (
           <div className="space-y-16 md:space-y-24">
             <PostCard post={lead} variant="wide" headingAs="h2" />
-            {others.length > 0 && <PostGrid posts={others} headingAs="h2" />}
+            {others.length > 2 ? (
+              <PostGrid posts={others} headingAs="h2" />
+            ) : (
+              <PostRows posts={others} headingAs="h2" />
+            )}
           </div>
         ) : (
           <div className="flex flex-col items-start gap-5 border-y border-line py-10 md:py-14">
@@ -157,12 +167,30 @@ export default async function BlogCategoryPage({ params }: Props) {
             </Link>
           </div>
         )}
+
+        {more.length > 0 && (
+          <div
+            className={cn(
+              "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:gap-x-16",
+              afterRows ? "mt-10 md:mt-14" : "mt-16 border-t border-line pt-8 md:mt-24 md:pt-10",
+            )}
+          >
+            <h2 className="text-[0.8125rem] font-medium text-fg-3">About these guides</h2>
+            <div className="mt-4 space-y-4 lg:mt-0">
+              {more.map((p, i) => (
+                <p key={i} className="max-w-[62ch] text-pretty text-[1rem] leading-relaxed text-fg-2">
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       <CTABand
         eyebrow="Put it to work"
         title="Rather we just do it for you?"
-        lead="Tell us what you're trying to grow. We'll come back within 48 hours with the channels, the budget and the first 90 days."
+        lead="Tell us what you're trying to grow. A strategist replies within one working day, and after a short call your written plan (the channels, the budget and the first 90 days) follows within 48 hours."
       />
     </>
   );

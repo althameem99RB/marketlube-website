@@ -3,10 +3,12 @@
  * spelled out from services.length, so adding a service updates the heading.
  * An editorial bento per pillar: a flat colour block carries the pillar word
  * (lime "grow", tangerine "brand", cyan "build", like the hero's word
- * tiles), followed by one tile per service — real Marketlube work, one reel,
- * a colour block where a picture wouldn't be honest — with a caption under
- * each (name, one line, the real client shown). Every service tile is a
- * link to /services/[slug]; captions wrap, never truncate.
+ * tiles), followed by one tile per service with a caption under each (name,
+ * one line). Tiles with real work relay it, newest first, one tile of the
+ * section changing at a time, a chip naming each client; Web and E-commerce
+ * show the sites we built scrolling; a colour block stays where a picture
+ * wouldn't be honest (docs/progress/work-slider-spec.md 4.4). Every service
+ * tile is a link to /services/[slug]; captions wrap, never truncate.
  *
  * xl (≥1280, 12 cols)  Grow   [grow 2][Performance 4][Social 3][SEO 3]
  *                      Brand  [brand 2][Branding 4][Packaging 2][Video 2][AI video 2]
@@ -22,13 +24,15 @@
  * The brand block leads its band (not trailing) so the two colour words
  * "ai video" and "brand" never sit side by side and read as one phrase.
  */
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
-import { ServiceVisual, WordBlock, WORD_EM, serviceCredit } from "@/components/home/ServiceVisual";
+import { ServiceVisual, WordBlock, WORD_EM, serviceCredit, type TileFeed } from "@/components/home/ServiceVisual";
 import { ServicesPlayer } from "@/components/home/services/ServicesPlayer";
+import { MotionControl } from "@/components/work-slider/MotionGroup";
+import { FRESH_DAYS, daysBetween, freshLead, serviceSlides, siteProps, sites, slides, toClient, today, type WorkSlide } from "@/lib/work-slides";
 import { Segmented } from "@/components/ui/Segmented";
 import { services } from "@/content/services";
 import { pillars, type PillarKey } from "@/content/site";
@@ -84,12 +88,65 @@ function sizesFor(slug: ServiceSlug) {
 
 const delay = (k: number) => ({ "--d": `${k * 60}ms` }) as CSSProperties;
 
+/** Tiles that relay their service's real work (the rest stay still: word anchors, the app placeholder) */
+const RELAY: ServiceSlug[] = [
+  "performance-marketing",
+  "social-media-marketing",
+  "branding",
+  "packaging-design",
+  "video-production",
+  "ai-video-production",
+  "crm-development",
+  "custom-software-development",
+];
+
+/**
+ * Each tile's work, newest first with a fresh head (docs/progress/work-slider-spec.md 4.4).
+ * One section-wide `used` set, so a picture never shows in two tiles (Branding before
+ * Packaging: they share brand mockups), and per band the tiles side by side open on
+ * different clients. Decorative in the tile (its link names the service), so no alt
+ * text in the props.
+ */
+function bentoFeeds(): Partial<Record<ServiceSlug, TileFeed>> {
+  const used = new Set<string>();
+  const leads = new Map<PillarKey, Set<string>>();
+  const pic = { alt: false, href: false, ratio: false } as const;
+  const out: Partial<Record<ServiceSlug, TileFeed>> = {};
+  const day = today();
+  const lists = RELAY.map((slug) => {
+    const list = serviceSlides(slug, { salt: `bento:${slug}`, head: 1, max: 8, perClient: 3 }, used, undefined, day)
+      // an AI film with no client (the lounge chair) may be a 3D render (PENDING #18): not on the AI video tile
+      .filter((x) => x.craft !== "aifilm" || Boolean(x.client));
+    list.forEach((x) => used.add(x.id));
+    return { slug, list };
+  });
+  // leads per band, never old work over a fresh lead: the tile with the fewest fresh clients chooses first
+  // (Packaging's only new piece is Ynad's, so Branding beside it opens on another new client)
+  const choice = (l: WorkSlide[]) => new Set(l.filter((x) => daysBetween(x.added, day) <= FRESH_DAYS).map((x) => x.client)).size;
+  for (const t of [...lists].sort((a, b) => choice(a.list) - choice(b.list))) {
+    const pillar = services.find((x) => x.slug === t.slug)?.pillar ?? "grow";
+    if (!leads.has(pillar)) leads.set(pillar, new Set());
+    t.list = freshLead(t.list, leads.get(pillar)!, day);
+  }
+  for (const { slug, list } of lists) if (list.length >= 2) out[slug] = { slides: list.map((x) => toClient(x, pic)) };
+  const living = (kind: "website" | "store", slug: ServiceSlug, craft: "website" | "store") => {
+    const caps = sites({ kind, salt: `bento:${slug}`, max: 6 });
+    const stills = slides({ crafts: [craft] }, { salt: `bento:${slug}`, head: 1, max: 8, perClient: 3 });
+    if (caps.length) out[slug] = { sites: caps.map((c) => siteProps(c, "desktop")), stills: stills.map((x) => toClient(x, pic)) };
+    else if (stills.length >= 2) out[slug] = { slides: stills.map((x) => toClient(x, pic)) };
+  };
+  living("website", "web-development", "website");
+  living("store", "ecommerce-development", "store");
+  return out;
+}
+
 export function ServicesBento() {
   const keys = Object.keys(pillars) as PillarKey[];
   const bands = keys
     .map((key) => ({ key, items: services.filter((sv) => sv.pillar === key) }))
     .filter((b) => b.items.length);
   const word = services.length > 3 ? countWord(services.length) : "";
+  const feeds = bentoFeeds();
 
   return (
     <ServicesPlayer
@@ -100,10 +157,13 @@ export function ServicesBento() {
         {/* ——— Header ——— */}
         <div className={s.headTop}>
           <p className={s.kicker}>What we do</p>
-          <Link href="/services" className={s.allLink}>
-            All services
-            <ArrowRight aria-hidden strokeWidth={1.75} />
-          </Link>
+          <div className="flex items-center gap-6">
+            <MotionControl label="the work in these services" />
+            <Link href="/services" className={s.allLink}>
+              All services
+              <ArrowRight aria-hidden strokeWidth={1.75} />
+            </Link>
+          </div>
         </div>
         <div className="mb-[var(--space-head)]">
           <SplitHeading as="h2" className="max-w-[20ch] text-display-l text-fg">
@@ -155,7 +215,8 @@ export function ServicesBento() {
                 </div>
 
                 {b.items.map((sv, k) => {
-                  const credit = serviceCredit(sv.slug);
+                  const feed = feeds[sv.slug];
+                  const credit = serviceCredit(sv.slug, Boolean(feed));
                   return (
                     <Link
                       key={sv.slug}
@@ -165,7 +226,7 @@ export function ServicesBento() {
                       style={delay(k + 1)}
                     >
                       <span aria-hidden className={cn(s.media, SPAN[sv.slug].media)}>
-                        <ServiceVisual slug={sv.slug} sizes={sizesFor(sv.slug)} />
+                        <ServiceVisual slug={sv.slug} sizes={sizesFor(sv.slug)} feed={feed} />
                       </span>
                       <div className={s.caption}>
                         <h4 className={s.title}>
@@ -206,11 +267,16 @@ export function ServicesBento() {
         })}
         </Segmented>
 
-        {/* Phones: the way on to every service, after the one band in view */}
-        <Link href="/services" className={cn(s.allLink, s.allLinkEnd)}>
-          All {services.length} services
-          <ArrowRight aria-hidden strokeWidth={1.75} />
-        </Link>
+        {/* After the bands: a second Pause beside the lowest moving tiles (the living sites),
+            on phones beside "All N services"; it shares the section's store with the one above */}
+        <div className={s.endRow}>
+          {/* Phones: the way on to every service, after the one band in view */}
+          <Link href="/services" className={cn(s.allLink, s.allLinkEnd)}>
+            All {services.length} services
+            <ArrowRight aria-hidden strokeWidth={1.75} />
+          </Link>
+          <MotionControl label="the work in these services" className={s.endCtrl} />
+        </div>
       </div>
     </ServicesPlayer>
   );

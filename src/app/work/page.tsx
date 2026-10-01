@@ -17,7 +17,6 @@ import {
   CATEGORY_SERVICE,
   categoryColor,
   hasServicePage,
-  hasWorkPage,
   industryName,
   inkOn,
   orderProjects,
@@ -123,8 +122,10 @@ export default function WorkPage() {
       />
 
       <WorkHero
-        // projects with their own page (= site.stats "published projects"); the SEO results live on case studies
-        realCount={real.filter(hasWorkPage).length}
+        // every real project in the grid below ("All" and "Real work" count the same list), including the
+        // three whose story lives on a case study (Bosq, Clarix, Xale). site.stats "Published projects"
+        // counts /work pages only (hasWorkPage), which is why it can be lower.
+        realCount={real.length}
         conceptCount={ordered.length - real.length}
         industryCount={industryCount}
         marketCount={marketCount}
@@ -171,7 +172,7 @@ export default function WorkPage() {
 
       <CTABand
         title="Your project could be next."
-        lead="Tell us what you're building: a brand, a website, a CRM or a campaign. We'll come back with a plan and a quote within 48 hours."
+        lead="Tell us what you're building: a brand, a website, a CRM or a campaign. A strategist replies within one working day, and after a short call the plan and the quote follow in writing within 48 hours."
       />
     </>
   );

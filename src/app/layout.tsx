@@ -17,6 +17,16 @@ import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import "./globals.css";
 
+/**
+ * The work sliders rotate daily (a seed from the date in India, newest work
+ * first: src/lib/work-slides.ts). Every route is statically generated, then
+ * regenerated at most once a day in the background, so the rotation moves
+ * and fresh work ages out with no deploy; a deploy re-renders everything at
+ * once (docs/progress/work-slider-spec.md 4.1). Delete this line to rotate
+ * on deploys only.
+ */
+export const revalidate = 86400;
+
 // Poppins is static (not variable): each weight is its own file, and every
 // weight listed here is preloaded on every page. Only what the site uses:
 // 400 body · 500 UI · 600 display · 700 <strong>/<b> (bolder) + a few labels.
@@ -75,6 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     icon,
   }));
   const navIndustries: NavIndustry[] = industries.map(({ slug, name, icon }) => ({ slug, name, icon }));
+  // The menus' real work is not in the page: the header fetches /nav-previews.json on the first
+  // menu intent (src/app/nav-previews.json/route.ts)
 
   return (
     // suppressHydrationWarning: the inline script below may add data-perf to
@@ -90,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#main"
+          data-skip-link=""
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-pill focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
         >
           Skip to content

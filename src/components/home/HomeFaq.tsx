@@ -4,7 +4,7 @@
  * JSON-LD, answers stay in the DOM for search) on the right. No chat
  * mock-ups, no glass — a flat colour block with ink type, like the hero.
  */
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { FAQ } from "@/components/ui/FAQ";
 import { SplitHeading } from "@/components/motion/SplitHeading";

@@ -1,28 +1,42 @@
 /**
- * Process step visuals — flat colour block + pictures, the same language
- * as the home work wall. Each step pairs one signal colour (its timing set
- * big in ink, like the wall's word tiles) with photos of that kind of work:
- * placeholder photography for the research and planning steps, real
- * Marketlube work for create / launch / scale. A caption under every frame
- * says which is which ("Illustrative photo" vs "Our work: …").
- * Server Component; the reveal is CSS, driven by ProcessTracker.
+ * Process step visuals: a flat colour block + pictures, the language of
+ * the home work wall. Each step pairs one signal colour (its timing set
+ * big in ink, like the wall's word tiles) with pictures of that kind of
+ * work. Research and planning have no real work to show, so they keep a
+ * placeholder photo captioned "Illustrative photo" (never faked). Create,
+ * Launch and Scale show our real work, chosen by rule and moving calmly
+ * (docs/progress/work-slider-spec.md 4.3):
+ *   Create  three relay cells: identities, packaging, social and films,
+ *           newest first (one cell changes at a time)
+ *   Launch  a website we built scrolling in the big cell, the same page on a
+ *           phone beside it, in step (lg); below lg a relay of website stills
+ *   Scale   one relay cell: dashboards, platforms, ads and search results
+ * The captions under the frames are static; the chips on the pictures name
+ * each client. The story's one Pause control is not in any figure (a
+ * figure is named by its caption alone): ProcessStory puts it beside the
+ * story's button, in the sticky column from lg. Server Component: the
+ * reveal is CSS (ProcessTracker), the movers are client leaves.
  */
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { media, cldSrc, type MediaKey } from "@/content/media";
+import type { ClientSite } from "@/lib/work-slides";
+import type { LayerSlide } from "@/components/work-slider/relay";
+import { RelayCell } from "@/components/work-slider/RelayCell";
+import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
+import { SiteScrollMirror, SiteScrollSequence } from "@/components/work-slider/SiteScrollSequence";
+import { cn } from "@/lib/cn";
 import type { ProcessStep } from "./steps";
 import s from "./process.module.css";
 
 type Pic = { src: string; alt: string; focus?: string };
-
-const real = (key: MediaKey, focus?: string): Pic => ({ src: cldSrc(media[key]), alt: media[key].alt, focus });
 
 interface StepLook {
   /** Signal colour for the block (ink type on it) */
   colour: string;
   /** Grid layout class (areas: b = block, p1…p3 = pictures) */
   layout: string;
-  pics: Pic[];
+  /** Placeholder photos (research and planning only) */
+  pics?: Pic[];
   caption: string;
 }
 
@@ -32,10 +46,12 @@ export const STEP_LOOKS: Record<ProcessStep["id"], StepLook> = {
     layout: s.lDiscover,
     pics: [
       {
-        // Unsplash: Amy Hirschi — placeholder, replace with real photo
-        src: "https://images.unsplash.com/photo-1551836022-8b2858c9c69b",
-        alt: "Two people going through notes and a laptop at a wooden table",
-        focus: "50% 45%",
+        // Unsplash photo-1454165804606-c3d57bc86b40 (photographer unverified). Placeholder, replace with a
+        // real photo. Not the Amy Hirschi desk photo: /services/it-support, ui-ux-design and
+        // app-development use that one, so the home never repeats a service page's stock photo.
+        src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40",
+        alt: "Hands going through printed notes and charts between two laptops",
+        focus: "60% 50%",
       },
     ],
     caption: "Illustrative photo",
@@ -45,7 +61,7 @@ export const STEP_LOOKS: Record<ProcessStep["id"], StepLook> = {
     layout: s.lStrategise,
     pics: [
       {
-        // Unsplash: airfocus — placeholder, replace with real photo
+        // Unsplash: airfocus. Placeholder, replace with a real photo
         src: "https://images.unsplash.com/photo-1590402494587-44b71d7772f6",
         alt: "Two people planning a project on a wall of sticky notes",
         focus: "50% 40%",
@@ -56,21 +72,33 @@ export const STEP_LOOKS: Record<ProcessStep["id"], StepLook> = {
   create: {
     colour: "#ff5b4a",
     layout: s.lCreate,
-    pics: [real("kursiiHero", "58% 50%"), real("motoSignage", "70% 50%"), real("teaCup", "50% 50%")],
-    caption: "Our work: Kursii, Moto Craze and Tea Today identities",
+    caption: "Our work: identities, packaging, social and films, newest first",
   },
   launch: {
     colour: "#c6f432",
     layout: s.lLaunch,
-    pics: [real("skymarkLaptop", "60% 50%"), real("hilineMobile", "50% 40%")],
-    caption: "Our work: the Skymark and Hiline websites",
+    caption: "Our work: websites we built, on a desktop and a phone",
   },
   scale: {
     colour: "#4cc9ff",
     layout: s.lScale,
-    pics: [real("accoundingsDash", "50% 50%")],
-    caption: "Our work: a branch accounts dashboard we built",
+    caption: "Our work: dashboards, platforms, ads and search results",
   },
+};
+
+/** What the moving steps show, chosen on the server (ProcessStory) */
+export type ProcessFeeds = {
+  /** the wide top cell, then the two small ones */
+  create: [LayerSlide[], LayerSlide[], LayerSlide[]];
+  scale: LayerSlide[];
+  launch: {
+    /** desktop captures for the big cell, and the same sites on a phone for the small one (lg) */
+    desktop: ClientSite[];
+    mobile: ClientSite[];
+    /** below lg: website stills for the big cell, one still for the small one */
+    stills: LayerSlide[];
+    phone?: LayerSlide;
+  };
 };
 
 /**
@@ -83,6 +111,8 @@ const SIZES = [
   "(min-width: 1024px) 18vw, (min-width: 640px) 17vw, 26vw",
   "(min-width: 1024px) 18vw, (min-width: 640px) 17vw, 26vw",
 ];
+/** Launch at lg: the desktop page fills the big cell, the phone page the small one */
+const LAUNCH_SIZES = ["(min-width: 1024px) 38vw, 1px", "(min-width: 1024px) 18vw, 1px"];
 
 /**
  * Generous Poppins SemiBold advance of the timing word, in em (sizes it to
@@ -95,7 +125,9 @@ const em = (word: string) =>
     0,
   );
 
-export function StepVisual({ step }: { step: ProcessStep }) {
+const cell = (i: number) => ({ gridArea: `p${i + 1}`, "--i": i + 1 }) as CSSProperties;
+
+export function StepVisual({ step, feeds }: { step: ProcessStep; feeds: ProcessFeeds }) {
   const look = STEP_LOOKS[step.id];
   return (
     <figure>
@@ -105,8 +137,8 @@ export function StepVisual({ step }: { step: ProcessStep }) {
             {step.time}
           </span>
         </div>
-        {look.pics.map((p, i) => (
-          <div key={p.src} className={s.pic} style={{ gridArea: `p${i + 1}`, "--i": i + 1 } as CSSProperties}>
+        {look.pics?.map((p, i) => (
+          <div key={p.src} className={s.pic} style={cell(i)}>
             <Image
               src={p.src}
               alt={p.alt}
@@ -117,8 +149,64 @@ export function StepVisual({ step }: { step: ProcessStep }) {
             />
           </div>
         ))}
+
+        {step.id === "create" &&
+          feeds.create.map(
+            (list, i) =>
+              list.length > 0 && (
+                <div key={i} className={s.pic} style={cell(i)}>
+                  <span className={s.mover}>
+                    <RelayCell slides={list} sizes={SIZES[i]} direction="left" narrow="up" decorative />
+                  </span>
+                </div>
+              ),
+          )}
+
+        {step.id === "launch" && (
+          <SiteScrollGroup mode="sync">
+            <div className={s.pic} style={cell(0)}>
+              {/* lg: the site we launched, scrolling */}
+              {feeds.launch.desktop.length > 0 && (
+                <span className={cn(s.mover, s.wideOnly)}>
+                  <SiteScrollSequence
+                    id="launch"
+                    sites={feeds.launch.desktop}
+                    sizes={LAUNCH_SIZES[0]}
+                    aspect="fill"
+                    frame="bare"
+                  />
+                </span>
+              )}
+              {/* below lg (a swipe-rail card): website stills, sliding up */}
+              <span className={cn(s.mover, s.narrowOnly)}>
+                <RelayCell slides={feeds.launch.stills} sizes={SIZES[0]} direction="up" decorative />
+              </span>
+            </div>
+            <div className={s.pic} style={cell(1)}>
+              {feeds.launch.mobile.length > 0 && (
+                <span className={cn(s.mover, s.wideOnly)}>
+                  <SiteScrollMirror of="launch" sites={feeds.launch.mobile} sizes={LAUNCH_SIZES[1]} aspect="fill" frame="bare" />
+                </span>
+              )}
+              {feeds.launch.phone && (
+                <span className={cn(s.mover, s.narrowOnly)}>
+                  <RelayCell slides={[feeds.launch.phone]} sizes={SIZES[1]} decorative chip={false} />
+                </span>
+              )}
+            </div>
+          </SiteScrollGroup>
+        )}
+
+        {step.id === "scale" && feeds.scale.length > 0 && (
+          <div className={s.pic} style={cell(0)}>
+            <span className={s.mover}>
+              <RelayCell slides={feeds.scale} sizes={SIZES[0]} direction="up" decorative />
+            </span>
+          </div>
+        )}
       </div>
-      <figcaption className="mt-3 text-[0.75rem] text-fg-3">{look.caption}</figcaption>
+      {/* the caption names the figure; the story's one Pause sits beside its button (ProcessStory) */}
+      <figcaption className="mt-3 flex min-h-5 items-center text-[0.75rem] text-fg-3">{look.caption}</figcaption>
     </figure>
   );
 }

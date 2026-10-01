@@ -91,7 +91,10 @@ function Table(props: ComponentProps<"table">) {
   return (
     <div className="not-prose my-10 md:my-12">
       <div className="group/tbl relative">
-        <TableScroll className="overflow-x-auto overscroll-x-contain border-y border-line-2 [scrollbar-width:thin]">
+        {/* relative: the scroller is the containing block, so an external
+            link's absolutely positioned sr-only "(opens in a new tab)" stays
+            inside it instead of widening the page on narrow phones */}
+        <TableScroll className="relative overflow-x-auto overscroll-x-contain border-y border-line-2 [scrollbar-width:thin]">
           <table
             {...props}
             className={`${STICKY_FIRST} w-full min-w-[36rem] border-collapse text-left text-[0.9375rem] leading-[1.55] text-prose [&_a]:font-medium [&_a]:text-fg [&_a]:underline [&_a]:decoration-[var(--acc)] [&_a]:underline-offset-[3px] [&_code]:rounded-[4px] [&_code]:bg-surface-2 [&_code]:px-1.5 [&_code]:py-0.5 [&_strong]:font-semibold [&_strong]:text-fg [&_tbody_tr+tr]:border-t [&_tbody_tr+tr]:border-line [&_td]:px-4 [&_td]:py-4 [&_td]:align-top [&_td:first-child]:pl-0 [&_td:first-child]:font-medium [&_td:first-child]:text-fg [&_td:last-child]:pr-0 [&_th]:px-4 [&_th]:pb-3 [&_th]:pt-4 [&_th]:align-bottom [&_th]:text-[0.75rem] [&_th]:font-medium [&_th]:uppercase [&_th]:leading-snug [&_th]:tracking-[0.1em] [&_th]:text-fg-3 [&_th:first-child]:pl-0 [&_th:last-child]:pr-0 [&_thead]:border-b [&_thead]:border-line-2`}

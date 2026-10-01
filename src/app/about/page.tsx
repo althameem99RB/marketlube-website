@@ -106,11 +106,14 @@ export default function AboutPage() {
         className={hero.hero}
         summary={
           <>
-            <p className={hero.clamp}>
-              Marketlube is a growth partner for brands in Kerala, across India and the GCC: strategists, designers,
-              film-makers, engineers and media buyers in one team at HiLITE Business Park, Calicut (Kozhikode).{" "}
-              {`Since ${site.founded} we've`} built brands, websites, CRMs and campaigns,{" "}
-              <span className="text-fg">planned together and measured by the same number.</span>
+            {/* phones: the first sentence, whole; "Read more" shows the rest (no mid-sentence clamp) */}
+            <p>
+              Marketlube is a growth partner for brands in Kerala, across India and the GCC.{" "}
+              <span className={hero.rest}>
+                Strategists, designers, film-makers, engineers and media buyers work as one team at HiLITE Business Park,
+                Calicut (Kozhikode). {`Since ${site.founded} we've`} built brands, websites, CRMs and campaigns,{" "}
+                <span className="text-fg">planned together and measured by the same number.</span>
+              </span>
             </p>
             {/* phones only: opens the summary + the rule's supporting line */}
             <Disclosure
@@ -171,7 +174,7 @@ export default function AboutPage() {
       <CTABand
         eyebrow="Work with Marketlube"
         title="Let's build what's next."
-        lead="Tell us where you want to be in 12 months. We'll come back with the plan, the numbers and the team within 48 hours."
+        lead="Tell us where you want to be in 12 months. A strategist replies within one working day, and after a short call the plan, the numbers and the team follow in writing within 48 hours."
       />
     </>
   );

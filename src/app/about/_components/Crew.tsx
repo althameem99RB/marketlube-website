@@ -48,7 +48,8 @@ const LOOK: Record<string, { media?: MediaKey; photo?: Photo; frame: string; siz
   },
   Video: {
     media: "bosqFilmLime",
-    frame: cn("aspect-[3/2] sm:aspect-[4/5] lg:aspect-auto", ROW1),
+    // sm–md: 4:3 like Engineering beside it in the 2-col grid (4:5 left ~180 px empty under it)
+    frame: cn("aspect-[3/2] sm:aspect-[4/3] lg:aspect-auto", ROW1),
     sizes: "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 82vw",
   },
   Engineering: {

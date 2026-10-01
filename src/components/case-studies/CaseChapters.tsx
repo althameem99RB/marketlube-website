@@ -19,7 +19,8 @@
  *
  * Phones (< 768): each chapter shows its first paragraph; the rest of the
  * copy and any bullet list fold behind one "Read more" row (native
- * <details>, still in the HTML, always open from md up). Runs of short
+ * <details>, still in the HTML; tablets keep the fold too, open from lg
+ * up). Runs of short
  * text chapters and the compact photo chapters become a swipe rail (peek +
  * progress) instead of a long stack, and so do the full chapters after the
  * first two (FULL_IN_FLOW): each rides the rail as a card, capture on top,
@@ -33,6 +34,10 @@ import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { MotionControl, MotionGroup } from "@/components/work-slider/MotionGroup";
+import { SiteScroll } from "@/components/work-slider/SiteScroll";
+import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
+import { captureFor, siteProps } from "@/lib/work-slides";
 import { ClipMat, FilmMat, ReelMat, ReelStrip } from "./CaseReels";
 import { ReelPlayer } from "./ReelPlayer";
 import { Frame } from "./Frame";
@@ -60,8 +65,9 @@ const SECOND: Partial<Record<CaseStudySlug, string>> = {
   "luxart-builders": "#a0492d",
   // the blue of Yesjay's own YJ monogram, beside its yellow
   yesjay: "#00a2e3",
-  // Hiline's own navy (its logo) beside the teal of the first website we designed for it
-  "hiline-developers": "#023052",
+  // sun yellow beside the teal of the first website we designed for it (Hiline's own navy was about
+  // 1.5:1 on the page and vanished as a marker; a mat has to read as a colour block)
+  "hiline-developers": "#ffd23f",
 };
 const CREAM = "#f1ece2";
 
@@ -142,10 +148,12 @@ function RailBlock({
 }
 
 /**
- * A chapter's copy: the first paragraph always shows; on phones the rest
- * (and the bullet list) folds behind "Read more". From md up the fold is
- * open and its summary hidden (only where ::details-content works, so
- * older browsers keep a usable fold-out instead of losing the text).
+ * A chapter's copy: the first paragraph always shows; on phones and
+ * tablets (< 1024) the rest (and the bullet list) folds behind "Read
+ * more", so a long study stays about as long on an iPad as on a phone.
+ * From lg up the fold is open and its summary hidden (only where
+ * ::details-content works, so older browsers keep a usable fold-out
+ * instead of losing the text).
  */
 function ChapterBody({
   body,
@@ -176,12 +184,12 @@ function ChapterBody({
       {rest.length || list ? (
         <Disclosure
           variant="more"
-          openFrom="md"
+          openFrom="lg"
           summary="Read more"
           summaryOpen="Show less"
-          className="mt-2 md:mt-0"
+          className="mt-2 lg:mt-0"
           summaryClassName={s.phoneOnly}
-          contentClassName="md:pt-0"
+          contentClassName="lg:pt-0"
         >
           {rest.map((p) => (
             <p key={p.slice(0, 24)} className={pClassName}>
@@ -385,7 +393,7 @@ export function CaseChapters({ cs }: { cs: CaseStudy }) {
 }
 
 /**
- * A lone text chapter (DiYES, TasHeel and Willmount close on "What's next"):
+ * A lone text chapter (DiYES closes on "What's next", TasHeel on "For the next academy"):
  * a full-width statement row, title left and copy right, instead of one
  * narrow column in a three-up grid with two empty slots beside it.
  */
@@ -712,49 +720,99 @@ function Visual({ c, color }: { c: CaseChapter; color: string }) {
   if (!c.image) return null;
   const second = c.second;
   const phone = second ? isPortrait(second) : false;
+  // a still of a website we built (`live`, H19) becomes the site itself, scrolling (captureFor applies the ZAJEL gate)
+  const mainCap = liveCapture(c.image);
+  const secondCap = second ? liveCapture(second) : undefined;
+  const mainSizes = second
+    ? phone
+      ? "(min-width: 1600px) 640px, (min-width: 1024px) 41vw, 72vw"
+      : "(min-width: 1600px) 690px, (min-width: 1024px) 44vw, 77vw"
+    : "(min-width: 1600px) 820px, (min-width: 1024px) 52vw, 92vw";
+  const secondSizes = phone ? "(min-width: 1024px) 200px, 24vw" : "(min-width: 1024px) 420px, 46vw";
+  // one Pause for the figure, on its caption line (the phone inset would cover a browser bar's control)
+  const alive = Boolean(mainCap || secondCap);
 
-  return (
+  const figure = (
     <figure>
       <div
         className={cn("relative rounded-[12px]", MAT, second && !phone && "pb-[18%]")}
         style={{ background: color }}
       >
-        <Frame
-          img={c.image}
-          caption={false}
-          aspect={clampRatio(c.image)}
-          sizes="(min-width: 1600px) 820px, (min-width: 1024px) 52vw, 92vw"
-          className={second ? (phone ? "w-[78%]" : "w-[84%]") : undefined}
-          boxClassName="rounded-[6px] ring-black/10"
-        />
+        {mainCap ? (
+          <SiteScroll
+            site={siteProps(mainCap, deviceOf(c.image), { alt: true, domain: true })}
+            frame={isPortrait(c.image) ? "phone" : "browser"}
+            sizes={mainSizes}
+            className={second ? (phone ? "w-[78%]" : "w-[84%]") : undefined}
+          />
+        ) : (
+          <Frame
+            img={c.image}
+            caption={false}
+            aspect={clampRatio(c.image)}
+            sizes="(min-width: 1600px) 820px, (min-width: 1024px) 52vw, 92vw"
+            className={second ? (phone ? "w-[78%]" : "w-[84%]") : undefined}
+            boxClassName="rounded-[6px] ring-black/10"
+          />
+        )}
         {second ? (
           <div
             className={cn(
-              "absolute bottom-[clamp(0.5rem,2vw,1.75rem)] right-[clamp(0.5rem,2vw,1.75rem)] rounded-[9px] p-1 sm:p-1.5",
+              "absolute bottom-[clamp(0.5rem,2vw,1.75rem)] right-[clamp(0.5rem,2vw,1.75rem)]",
+              // a living phone brings its own black bezel; a still sits on a mat-coloured edge
+              secondCap && phone ? "" : "rounded-[9px] p-1 sm:p-1.5",
               phone ? "w-[26%]" : "w-[52%]",
             )}
-            style={{ background: color }}
+            style={secondCap && phone ? undefined : { background: color }}
           >
-            <Frame
-              img={second}
-              caption={false}
-              aspect={phone ? "9/17" : "16/10"}
-              sizes={phone ? "(min-width: 1024px) 200px, 24vw" : "(min-width: 1024px) 420px, 46vw"}
-              boxClassName="rounded-[6px] ring-black/10"
-            />
+            {secondCap ? (
+              <SiteScroll
+                site={siteProps(secondCap, deviceOf(second), { alt: true, domain: true })}
+                frame={phone ? "phone" : "browser"}
+                // the inset keeps the still's shape, so the mat never grows
+                aspect={phone ? 9 / 17 : "viewport"}
+                sizes={secondSizes}
+              />
+            ) : (
+              <Frame
+                img={second}
+                caption={false}
+                aspect={phone ? "9/17" : "16/10"}
+                sizes={secondSizes}
+                boxClassName="rounded-[6px] ring-black/10"
+              />
+            )}
           </div>
         ) : null}
       </div>
-      <figcaption className="mt-3 text-[0.8125rem] leading-snug text-fg-3">
-        {c.image.caption}
-        {second?.caption ? <span className="text-fg-4"> · Inset: </span> : null}
-        {second?.caption}
+      <figcaption
+        className={cn(
+          "mt-3 text-[0.8125rem] leading-snug text-fg-3",
+          alive && "flex items-start justify-between gap-4",
+        )}
+      >
+        <span>
+          {c.image.caption}
+          {second?.caption ? <span className="text-fg-4"> · Inset: </span> : null}
+          {second?.caption}
+        </span>
+        {alive ? <MotionControl label="the site preview" /> : null}
       </figcaption>
     </figure>
+  );
+
+  if (!alive) return figure;
+  // one Pause for the figure; a desktop and a phone frame of the same site scroll in step
+  return (
+    <MotionGroup>
+      {mainCap && secondCap ? <SiteScrollGroup mode="sync">{figure}</SiteScrollGroup> : figure}
+    </MotionGroup>
   );
 }
 
 const isPortrait = (img: CaseImage) => !!img.width && !!img.height && img.height > img.width;
+const deviceOf = (img: CaseImage): "desktop" | "mobile" => (isPortrait(img) ? "mobile" : "desktop");
+const liveCapture = (img: CaseImage) => (img.live ? captureFor({ caseStudy: img.live }) : undefined);
 
 /** Keep very tall captures from towering over their text column */
 function clampRatio(img: CaseImage): string | undefined {

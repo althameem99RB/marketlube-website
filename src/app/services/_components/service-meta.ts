@@ -87,19 +87,23 @@ export function workForService(
  * look of its own; the rest join the case studies' own `services` listing.
  */
 const PROOF: Partial<Record<Slug, CaseStudySlug[]>> = {
-  // AI video is part of ZAJEL's (founder-reported) scope; ReelsBuddy is our reels service.
-  // ZAJEL only where it may be linked (review copy, or live with written permission)
-  "ai-video-production": ["zajel", "reelsbuddy"],
-  // ReelsBuddy's internal platform and the Xale CRM (KEYWORDS §1.2 software proof). ZAJEL's customs
-  // portal joins only once it is public and the permission is in writing.
-  "custom-software-development": ["reelsbuddy", "xale"],
-  // IT support is part of the ZAJEL engagement; ReelsBuddy is the platform we run
-  "it-support": ["zajel", "reelsbuddy"],
+  // AI video is part of ZAJEL's (founder-reported) scope; ZAJEL is published (PENDING #25, 30 Sep 2026).
+  // ReelsBuddy's story is about reels and its platform, not AI films, so it stays off this page.
+  "ai-video-production": ["zajel"],
+  // ZAJEL's Dubai Customs portal leads (client software we designed and supported in development), then
+  // ReelsBuddy's internal platform and the Xale CRM (KEYWORDS §1.2 software proof)
+  "custom-software-development": ["zajel", "reelsbuddy", "xale"],
+  // IT support is part of the ZAJEL engagement; Evergreen's Google Workspace setup proves it through its
+  // project (tagged it-support). ReelsBuddy's story doesn't cover IT support, so it stays off this page.
+  "it-support": ["zajel"],
+  // A mobile website never stands in for an app: ZAJEL's app (UI designed, development supported) leads,
+  // Xale (its Android counsellor app, listed in its own services) follows
+  "app-development": ["zajel", "xale"],
   // DiYES and VONA list these services themselves; naming them here puts them first in the links.
   // VONA leads on Meta ads: its sprint figures (reported by our team) are the clearest ads result we publish.
   // Skymark next: over ₹15 lakh of Meta ad spend on a steady run of video creatives (reported by our team)
   "performance-marketing": ["vona-school-of-design", "skymark-education", "diyes"],
-  // Instagram growth stories; TasHeel's account grew on reels (ReelsBuddy shot presenter reels for it)
+  // Instagram growth stories; TasHeel's account grew on reels (we shot its presenter reels; credit Marketlube, never ReelsBuddy)
   // Skymark: 60+ video creatives a month plus social creatives (reported by our team)
   // Hiline: 2 million+ organic Instagram views for a Calicut builder (reported by our team), beside the public counts
   "social-media-marketing": ["tasheel-moral-academy", "willmount", "hiline-developers", "skymark-education"],
@@ -107,16 +111,15 @@ const PROOF: Partial<Record<Slug, CaseStudySlug[]>> = {
   // Skymark second: the biggest run of reels we publish (60+ a month, reported), with its conclave film
   // Big Deals third: the only location shoots we publish (at the Sobha and Prestige projects it sells, reported)
   "video-production": ["bosq", "skymark-education", "big-deals-realtors", "diyes", "tasheel-moral-academy"],
-  // Luxart and Yesjay next: whole websites we designed and built, each with our footer credit
+  // Luxart (designed and built) and Yesjay (built; design unconfirmed) next: whole websites, each with our footer credit
   "web-development": ["diyes", "luxart-builders", "yesjay"],
 };
 
 /**
  * The case study to feature (the look's pick, else PROOF's first, else the
  * first live one that lists the service) plus the others, for a line of links.
- * Only stories the site may link to: on the live site ZAJEL drops out until
- * its written permission is recorded (components/case-studies/linkable), and
- * the next PROOF entry leads instead (ReelsBuddy on AI video and IT support).
+ * Only stories the site may link to (components/case-studies/linkable); ZAJEL
+ * is published, so it leads on AI video, custom software, IT support and apps.
  */
 export function caseStudiesFor(service: Service): { lead?: CaseStudy; more: CaseStudy[] } {
   const extra = (PROOF[service.slug] ?? [])

@@ -15,7 +15,7 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { createEngine, type Engine } from "./engine";
+import type { Engine } from "./engine";
 import s from "./marquee.module.css";
 
 export function VelocityMarquee({
@@ -49,11 +49,16 @@ export function VelocityMarquee({
     if (!root || !track || !lean) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let dead = false;
+    // the engine (the shared drift engine) loads on demand: the row paints still first, then drifts
     const boot = () => {
       eng.current?.destroy();
-      eng.current = reduce.matches
-        ? null
-        : createEngine({ root, track, lean, paused: pausedRef.current, onCopies: setCopies });
+      eng.current = null;
+      if (reduce.matches) return;
+      void import("./engine").then(({ createEngine }) => {
+        if (dead || reduce.matches || eng.current) return;
+        eng.current = createEngine({ root, track, lean, paused: pausedRef.current, onCopies: setCopies });
+      });
     };
     const onPointer = () => (fine.current = pointer.matches);
     boot();
@@ -61,6 +66,7 @@ export function VelocityMarquee({
     reduce.addEventListener("change", boot);
     pointer.addEventListener("change", onPointer);
     return () => {
+      dead = true;
       reduce.removeEventListener("change", boot);
       pointer.removeEventListener("change", onPointer);
       eng.current?.destroy();
@@ -79,7 +85,8 @@ export function VelocityMarquee({
     <div ref={rootRef} data-mq className={cn(s.root, className)}>
       <div className={cn("container-x", s.head)}>
         <p className={s.caption}>{caption}</p>
-        <button type="button" onClick={togglePause} className={s.ctrl} aria-pressed={paused}>
+        {/* no aria-pressed: the word itself says what a press does ("Pause" / "Play" client logos) */}
+        <button type="button" onClick={togglePause} className={s.ctrl}>
           {paused ? <Play aria-hidden className="size-2.5" fill="currentColor" strokeWidth={0} /> : <Pause aria-hidden className="size-2.5" fill="currentColor" strokeWidth={0} />}
           <span>
             {paused ? "Play" : "Pause"}

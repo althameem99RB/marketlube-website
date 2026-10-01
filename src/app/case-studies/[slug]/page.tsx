@@ -33,9 +33,29 @@ export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
 
-/** A real capture or a frame from our own film, never a stock photo, may be the share image */
+/**
+ * A real capture or a frame from our own film, never a stock photo, may be
+ * the share image. `share` replaces the hero when the hero isn't ours to
+ * show (VONA's hero is vonasod.com, VONA's own site; Hiline's and Big Deals'
+ * are the clients' own reels).
+ */
 const heroImage = (cs: CaseStudy) =>
-  cs.hero.kind === "photo" ? undefined : `${SITE_URL}${cs.hero.src}`;
+  cs.share ? `${SITE_URL}${cs.share.src}` : cs.hero.kind === "photo" ? undefined : `${SITE_URL}${cs.hero.src}`;
+
+/**
+ * The share card: the same hero, cropped to 1200 × 630 as a JPEG
+ * (public/case-studies/og/<slug>.jpg, made with sharp from the hero at its
+ * own crop position), or the study's own `share` card. LinkedIn's and
+ * WhatsApp's scrapers are where WebP cards most often come out blank, and
+ * the founder shares these pages there. A new study with a real hero needs
+ * its JPEG made the same way (scripts/agent-tools/share-cards.mjs --crop).
+ */
+const shareImage = (cs: CaseStudy) =>
+  cs.share
+    ? `${SITE_URL}${cs.share.src}`
+    : cs.hero.kind === "photo"
+      ? undefined
+      : `${SITE_URL}/case-studies/og/${cs.slug}.jpg`;
 
 /** seconds → ISO 8601 duration (22 → "PT22S", 75 → "PT1M15S") */
 const isoDuration = (sec: number) => {
@@ -125,11 +145,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     noindex: cs.noindex,
     type: "article",
   });
-  const image = heroImage(cs);
+  const image = shareImage(cs);
   if (image) {
-    const img = { url: image, width: cs.hero.width, height: cs.hero.height, alt: cs.hero.alt };
+    const img = { url: image, width: 1200, height: 630, alt: cs.share?.alt ?? cs.hero.alt, type: "image/jpeg" };
     meta.openGraph = { ...meta.openGraph, images: [img] };
-    meta.twitter = { ...meta.twitter, images: [image] };
+    meta.twitter = { ...meta.twitter, images: [img] };
   }
   return meta;
 }
@@ -203,7 +223,13 @@ export default async function CaseStudyPage({ params }: Params) {
         {cs.presence ? <CasePresence cs={cs} presence={cs.presence} /> : null}
         <CaseCredits cs={cs} next={next} />
       </div>
-      <CTABand eyebrow={cs.cta.eyebrow} title={cs.cta.title} lead={cs.cta.lead} />
+      {/* the page's own client never shows in its closing card; ReelsBuddy never shows in any (CTABand, SITEWIDE_HIDDEN) */}
+      <CTABand
+        eyebrow={cs.cta.eyebrow}
+        title={cs.cta.title}
+        lead={cs.cta.lead}
+        hideClients={[...new Set([cs.name, cs.org])]}
+      />
     </>
   );
 }

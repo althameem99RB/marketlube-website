@@ -8,11 +8,12 @@
  * Phones (< 768): the checked rankings become a swipe rail of small tiles
  * (rank on colour · engine and result · query · the ranked page as a 44 px
  * link); the reported rows fold behind their honest label (still in the
- * HTML, open from md up). The counts stay in view; a long method note
- * shows its first sentence with the rest behind "Read more" (LedeFold —
- * one paragraph from md up).
+ * HTML, open from md up). The first four counts stay in view (more fold
+ * behind one "more numbers" row, open from md up); a long method note
+ * shows its first sentence with the rest behind "Read more" (LedeFold:
+ * phones and tablets; one paragraph from lg up).
  */
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { CaseRanking, CaseStudy } from "@/content/case-studies";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
@@ -23,7 +24,33 @@ import { LedeFold } from "./LedeFold";
 import s from "./case.module.css";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
+/** Counts shown before the phone fold, and their grid (the same above and below the fold) */
+const STATS_FIRST = 4;
+const STATS_GRID = "grid grid-cols-2 gap-x-6 gap-y-7 md:gap-y-10 lg:grid-cols-4 lg:gap-x-8";
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
+
+/**
+ * An Instagram handle in a count's label ("@skymark.education") is one
+ * unbreakable word, wider than a half-width column on a 344 px phone: let
+ * it break after each dot (<wbr>), never mid-word.
+ */
+function handleBreaks(label: string): ReactNode {
+  if (!/@\w+\.\w/.test(label)) return label;
+  return label.split(/(@[\w.]*\w)/).map((part, n) =>
+    n % 2 === 0
+      ? part
+      : part.split(".").map((seg, k, all) => (
+          <Fragment key={`${n}.${k}`}>
+            {seg}
+            {k < all.length - 1 ? (
+              <>
+                .<wbr />
+              </>
+            ) : null}
+          </Fragment>
+        )),
+  );
+}
 
 /**
  * Below md the list is a native snap rail running edge to edge (SwipeRail's
@@ -39,23 +66,39 @@ export function CaseProof({ cs }: { cs: CaseStudy }) {
   const stats = cs.stats ?? [];
   if (!found.length && !reported.length && !stats.length) return null;
 
+  const stat = (st: (typeof stats)[number], n: number) => (
+    <div key={st.label} className={cn(s.rise, "border-t border-line pt-5")} style={i(n)}>
+      <dt className="sr-only">{st.label}</dt>
+      <dd>
+        <span className={cn(s.tnum, "block text-display-l text-fg")}>{st.value}</span>
+        <span className="mt-3 block text-[0.9375rem] leading-snug text-fg-2 [overflow-wrap:anywhere]">
+          {handleBreaks(st.label)}
+        </span>
+        <span className="mt-2 block text-[0.75rem] leading-snug text-fg-3">
+          {st.source} · {st.asOf}
+        </span>
+      </dd>
+    </div>
+  );
+  // phones show the first four counts; the rest (Clarix's channels, ReelsBuddy) fold behind one row
+  // (still in the HTML, open from md up, where the grid reads as one: four is a whole row at 2 and 4 columns)
+  const rest = stats.slice(STATS_FIRST);
   const statsBlock = stats.length ? (
     <InView className={cn(s.reveal, "mt-10 md:mt-20")}>
       {cs.statsTitle ? <p className={cn(s.rise, "text-[0.875rem] font-medium text-fg-3")}>{cs.statsTitle}</p> : null}
-      <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-7 md:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
-        {stats.map((st, n) => (
-          <div key={st.label} className={cn(s.rise, "border-t border-line pt-5")} style={i(n)}>
-            <dt className="sr-only">{st.label}</dt>
-            <dd>
-              <span className={cn(s.tnum, "block text-display-l text-fg")}>{st.value}</span>
-              <span className="mt-3 block text-[0.9375rem] leading-snug text-fg-2">{st.label}</span>
-              <span className="mt-2 block text-[0.75rem] leading-snug text-fg-3">
-                {st.source} · {st.asOf}
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <dl className={cn("mt-5", STATS_GRID)}>{stats.slice(0, STATS_FIRST).map(stat)}</dl>
+      {rest.length ? (
+        <Disclosure
+          variant="more"
+          openFrom="md"
+          className="mt-4 md:mt-10"
+          contentClassName="max-md:pt-4 md:pt-0"
+          summary={`${rest.length} more numbers`}
+          summaryOpen="Fewer numbers"
+        >
+          <dl className={STATS_GRID}>{rest.map((st, n) => stat(st, n + STATS_FIRST))}</dl>
+        </Disclosure>
+      ) : null}
     </InView>
   ) : null;
 
@@ -186,7 +229,8 @@ function Found({ r, site, color, ink, n }: { r: CaseRanking; site: string; color
             href={`${site}${r.page}`}
             target="_blank"
             rel="noopener"
-            className="mt-1.5 inline-block max-w-full break-words text-[0.8125rem] text-fg-3 underline decoration-white/0 underline-offset-[0.25em] transition-colors duration-150 hover:text-fg-2 hover:decoration-white/50 max-md:-mb-3 max-md:-mt-1.5 max-md:inline-flex max-md:min-h-11 max-md:items-center max-md:decoration-white/25"
+            // phones and touch tablets: a 44 px box, pulled up and in so the text sits where it did
+            className="mt-1.5 inline-block max-w-full break-words text-[0.8125rem] text-fg-3 underline decoration-white/0 underline-offset-[0.25em] transition-colors duration-150 hover:text-fg-2 hover:decoration-white/50 max-md:-mb-3 max-md:-mt-1.5 max-md:inline-flex max-md:min-h-11 max-md:items-center max-md:decoration-white/25 md:pointer-coarse:-mb-3 md:pointer-coarse:-mt-1.5 md:pointer-coarse:inline-flex md:pointer-coarse:min-h-11 md:pointer-coarse:items-center md:pointer-coarse:decoration-white/25"
           >
             {host(site)}
             {r.page}

@@ -104,7 +104,7 @@ Timelines slip for the same reasons almost every time:
 1. **Content.** Copy, photos and product data arrive late. Agree who writes what, and by when, before design starts.
 2. **Approvals.** Five people giving feedback in separate WhatsApp threads adds weeks. Nominate one decision-maker.
 3. **Integrations.** CRMs, booking engines and payment gateways each need accounts, credentials and testing.
-4. **Scope creep.** "Can we also add…" is fine, but price and schedule it as a change, not a favour.
+4. **Scope creep.** "Can we also add a booking form?" is a fair request, but price and schedule it as a change, not a favour.
 
 ## What should a website quote include?
 

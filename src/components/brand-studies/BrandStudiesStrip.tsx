@@ -23,7 +23,8 @@ import s from "./brand.module.css";
 
 export function BrandStudiesStrip({
   exclude,
-  title = "Brand identities we've built",
+  // "designed", not "built": the set includes the Welt International proposal (its tile says "Brand proposal")
+  title = "Brand identities we've designed",
   className,
 }: {
   /** slug of a study to leave out (e.g. the one on screen) */

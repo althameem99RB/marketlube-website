@@ -42,6 +42,18 @@ function officeOpen(now: Date) {
   return weekday !== "Sun" && minutes >= OPEN && minutes < CLOSE;
 }
 
+/**
+ * When the office opens next, in IST (Mon–Sat 9:30 am to 6:30 pm, as on
+ * /contact): later today, tomorrow, or on Monday after Saturday's close
+ * and all of Sunday.
+ */
+function nextOpening(now: Date) {
+  const { minutes, weekday } = parts(now, OFFICE_TZ);
+  if (weekday === "Sun" || (weekday === "Sat" && minutes >= CLOSE)) return "opens Monday 9:30 am IST";
+  if (minutes < OPEN) return "opens 9:30 am IST";
+  return "opens 9:30 am IST tomorrow";
+}
+
 /** "2:32" + a smaller "pm" in the given IANA zone ("––:––" before mount) */
 export function Clock({
   tz,
@@ -72,7 +84,7 @@ export function Clock({
   );
 }
 
-/** "Office open now" / "Office closed · opens 9:30 am IST" (static dot) */
+/** "Office open now" / "Office closed · opens 9:30 am IST" (… tomorrow, or Monday on weekends) (static dot) */
 export function OpenStatus({ className, dotClassName }: { className?: string; dotClassName?: string }) {
   const now = useNow();
   const open = now ? officeOpen(now) : null;
@@ -86,7 +98,7 @@ export function OpenStatus({ className, dotClassName }: { className?: string; do
           dotClassName,
         )}
       />
-      <span>{open === null ? "Office hours" : open ? "Office open now" : "Office closed · opens 9:30 am IST"}</span>
+      <span>{open === null ? "Office hours" : open ? "Office open now" : `Office closed · ${nextOpening(now as Date)}`}</span>
     </span>
   );
 }

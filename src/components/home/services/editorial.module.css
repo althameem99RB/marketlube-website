@@ -76,6 +76,27 @@
     display: none;
   }
 }
+/* After the bands: "All N services" (phones) and the section's second Pause, beside the
+   lowest moving tiles. From md it sits in the section's bottom padding (no added height). */
+.endRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.endRow .allLinkEnd {
+  margin-top: 0;
+}
+.endCtrl {
+  margin-left: auto;
+}
+@media (min-width: 768px) {
+  .endRow {
+    margin-top: 1rem;
+    margin-bottom: -2.25rem;
+  }
+}
 .grid {
   --media-h: auto;
   display: grid;
@@ -132,7 +153,25 @@ a.cell:focus-visible {
 .zoom {
   position: absolute;
   inset: 0;
+  transform: scale(1);
   transition: transform 0.25s var(--ease);
+}
+/* a living site fills the tile; it never zooms (it would rescale the page mid-scroll) */
+.fillAbs {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+/* md up: the living site; below md: the stills (module classes, so Tailwind's layered utilities don't lose to .fillAbs) */
+@media (max-width: 767.98px) {
+  .fromMd {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .belowMd {
+    display: none;
+  }
 }
 .zoom img,
 .zoom video {

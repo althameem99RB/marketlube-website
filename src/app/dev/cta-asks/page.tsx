@@ -1,6 +1,7 @@
 /**
  * Dev-only prototype of the closing card's asking tile (work-slider spec,
- * founder request H16). Two motion concepts on the real card layout, for
+ * founder request H16). Since the build (30 Sep 2026) the page opens on the
+ * shipped card (CTABand + AskTile); the prototypes stay below for comparison. Two motion concepts on the real card layout, for
  * side-by-side review and the 8 s recordings in the spec:
  *   ?c=roll  masked vertical roll (odometer): the whole phrase rolls up a cell
  *   ?c=rise  per-letter staggered rise through line masks (SplitHeading's language)
@@ -11,6 +12,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { media, cldSrc } from "@/content/media";
 import { AskProto, type AskPhrase } from "./AskProto";
+import { CTABand } from "@/components/sections/CTABand";
 
 export const metadata: Metadata = {
   title: "Asking tile prototype",
@@ -68,6 +70,13 @@ export default async function AsksPrototype({
 
   return (
     <main className="min-h-svh bg-bg pt-24 pb-24">
+      {/* The shipped card (src/components/sections/CTABand.tsx + AskTile.tsx), then the prototypes it was chosen from */}
+      <p className="container-wide mb-4 text-[0.8125rem] text-fg-3">Shipped · CTABand with the real AskTile</p>
+      <CTABand
+        eyebrow="Work with Marketlube"
+        title="Tell us what you're growing."
+        lead="Send a brief and a strategist replies within one working day with the channels, the budget and the first 90 days."
+      />
       <section className="container-wide">
         <p className="mb-4 text-[0.8125rem] text-fg-3">
           Prototype · asking tile · concept <strong className="text-fg">{concept}</strong>

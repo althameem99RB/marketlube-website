@@ -12,6 +12,9 @@
  * motion, Save-Data or in a hidden tab. preload="none", so no video bytes
  * load until it is granted a slot, and it stays invisible until it is
  * really playing, then fades in over the poster (same frame, same size).
+ * On phones it waits for the reader's first scroll, tap or key instead of
+ * the load event, and a frame can keep a desktop loop off phones entirely
+ * (`minWidth`, from the image's `loopMinWidth`).
  * Decorative: aria-hidden, the poster carries the alt text.
  */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -22,10 +25,37 @@ type Idle = Window & {
   cancelIdleCallback?: (id: number) => void;
 };
 
-export function CaseLoop({ src, className, style }: { src: string; className?: string; style?: CSSProperties }) {
+export function CaseLoop({
+  src,
+  className,
+  style,
+  minWidth,
+}: {
+  src: string;
+  className?: string;
+  style?: CSSProperties;
+  /** below this viewport width the loop never mounts (a 16:9 desktop loop on a phone) */
+  minWidth?: number;
+}) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    if (minWidth && !window.matchMedia(`(min-width: ${minWidth}px)`).matches) return;
+    // Phones: nothing before the reader's first scroll, tap or key. That input ends LCP recording,
+    // so the loop can never become the LCP element, and no video loads before the first scroll
+    // (mobile plan §7).
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      const go = () => setReady(true);
+      const o = { once: true, passive: true } as const;
+      window.addEventListener("scroll", go, o);
+      window.addEventListener("pointerdown", go, o);
+      window.addEventListener("keydown", go, o);
+      return () => {
+        window.removeEventListener("scroll", go);
+        window.removeEventListener("pointerdown", go);
+        window.removeEventListener("keydown", go);
+      };
+    }
     const w = window as Idle;
     let idle = 0;
     let timer = 0;
@@ -40,7 +70,7 @@ export function CaseLoop({ src, className, style }: { src: string; className?: s
       if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
       window.clearTimeout(timer);
     };
-  }, []);
+  }, [minWidth]);
 
   return ready ? <LoopVideo src={src} className={className} style={style} /> : null;
 }

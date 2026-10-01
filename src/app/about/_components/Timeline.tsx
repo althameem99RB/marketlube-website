@@ -1,15 +1,15 @@
 "use client";
 
 /**
- * About — timeline. A plain hairline draws itself as the section scrolls
- * (scrubbed, no pin): horizontal on desktop, vertical on phones. Each
- * milestone's marker fills and its copy brightens as the line reaches it.
- * Flat lime marker + line, no glow, no gradient type. All copy is SSR
- * text; only transform/opacity animate. Reduced motion / no JS: drawn and
- * lit.
- * Phones (< 640): the years become a swipe rail (snap, a peek of the next
- * year, the shared rail progress bar) on one static hairline, all lit —
- * no scrub. 640–1023 keeps the vertical drawn line; ≥ 1024 as before.
+ * About — timeline. On desktop (≥ 1024) a plain horizontal hairline draws
+ * itself as the section scrolls (scrubbed, no pin); each milestone's marker
+ * fills and its copy brightens as the line reaches it. Flat lime marker +
+ * line, no glow, no gradient type. All copy is SSR text; only
+ * transform/opacity animate. Reduced motion / no JS: drawn and lit.
+ * Below 1024 nothing is scroll-linked (MOBILE-DESIGN-PLAN §4.3: no scrub
+ * below lg): 640–1023 shows the vertical line drawn and every year lit;
+ * phones (< 640) get a swipe rail (snap, a peek of the next year, the
+ * shared rail progress bar) on one static hairline, all lit.
  */
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
@@ -32,33 +32,24 @@ export function Timeline({ items }: { items: Milestone[] }) {
       const el = ref.current;
       if (!el) return;
       const mm = gsap.matchMedia();
-      mm.add(
-        { desktop: `(min-width: 1024px) and ${MOTION_OK}`, mobile: `(min-width: 640px) and (max-width: 1023.98px) and ${MOTION_OK}` },
-        (ctx) => {
-          const desktop = ctx.conditions?.desktop;
-          const line = el.querySelector<HTMLElement>(desktop ? "[data-line-x]" : "[data-line-y]");
-          const steps = gsap.utils.toArray<HTMLElement>("[data-step]", el);
-          if (!line || !steps.length) return;
-          const n = steps.length;
-          const tl = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: el,
-              start: desktop ? "top 72%" : "top 80%",
-              end: desktop ? "bottom 55%" : "bottom 60%",
-              scrub: 0.6,
-            },
-          });
-          tl.fromTo(line, desktop ? { scaleX: 0 } : { scaleY: 0 }, { ...(desktop ? { scaleX: 1 } : { scaleY: 1 }), duration: 1 }, 0);
-          steps.forEach((step, i) => {
-            const at = n === 1 ? 0.2 : (i / (n - 1)) * 0.9;
-            const dot = step.querySelector("[data-dot]");
-            const copy = step.querySelector("[data-copy]");
-            if (dot) tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.06, ease: "power2.out" }, at);
-            if (copy) tl.fromTo(copy, { opacity: 0.3, y: 8 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out" }, at);
-          });
-        },
-      );
+      mm.add(`(min-width: 1024px) and ${MOTION_OK}`, () => {
+        const line = el.querySelector<HTMLElement>("[data-line-x]");
+        const steps = gsap.utils.toArray<HTMLElement>("[data-step]", el);
+        if (!line || !steps.length) return;
+        const n = steps.length;
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: el, start: "top 72%", end: "bottom 55%", scrub: 0.6 },
+        });
+        tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
+        steps.forEach((step, i) => {
+          const at = n === 1 ? 0.2 : (i / (n - 1)) * 0.9;
+          const dot = step.querySelector("[data-dot]");
+          const copy = step.querySelector("[data-copy]");
+          if (dot) tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.06, ease: "power2.out" }, at);
+          if (copy) tl.fromTo(copy, { opacity: 0.3, y: 8 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out" }, at);
+        });
+      });
     },
     { scope: ref },
   );
@@ -87,7 +78,7 @@ export function Timeline({ items }: { items: Milestone[] }) {
           "max-sm:-ml-[var(--pad-l)] max-sm:-mr-[var(--pad-r)] max-sm:scroll-pl-[var(--pad-l)] max-sm:pl-[var(--pad-l)] max-sm:pr-[var(--pad-r)]",
         )}
       >
-        {/* rails: static track + drawn progress (vertical 640–1023, horizontal ≥ lg; phones draw it per item) */}
+        {/* rails: static track + drawn progress (vertical 640–1023, drawn from the start; horizontal ≥ lg, scrubbed; phones draw it per item) */}
         <span aria-hidden className="absolute bottom-2 left-[5px] top-2 hidden w-px bg-line-2 sm:block lg:hidden" />
         <span aria-hidden data-line-y className="absolute bottom-2 left-[5px] top-2 hidden w-px origin-top bg-[#c6f432] sm:block lg:hidden" />
         <span aria-hidden className="absolute inset-x-0 top-[5px] hidden h-px bg-line-2 lg:block" />

@@ -139,7 +139,7 @@ Budget for legal protection too. In India, the official fee for filing a trade m
 1. **Audit every touchpoint first.** Signage, packaging, vehicles, uniforms, invoices, website, social profiles, your WhatsApp Business profile, Google Business Profile, directory listings and email signatures. The audit sets the rollout budget.
 2. **Clear the name and mark before launch.** Run trade mark searches and file early. Changing a name after the signboard is up costs far more.
 3. **Choose phased or overnight.** Digital channels and signage usually switch together on a launch date; packaging is often phased in as old stock runs down.
-4. **Tell customers why.** A short, honest story about what changed in the business. If you changed the name, use "formerly…" alongside the new one for a few months.
+4. **Tell customers why.** A short, honest story about what changed in the business. If you changed the name, show "formerly" and the old name next to the new one for a few months.
 5. **Protect your search visibility.** If your domain changes, redirect every old URL to its new equivalent with 301 redirects, following [Google's guidance on site moves](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). Update your Google Business Profile once the new signage is up, so the name matches what customers see.
 6. **Brief staff and partners before the public.** The people answering the phone need to use the new name from day one.
 7. **Measure what happens.** Watch branded searches, direct website visits and enquiry volume for three to six months after launch.

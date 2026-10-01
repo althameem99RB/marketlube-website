@@ -52,16 +52,21 @@
   color: var(--color-fg-2);
   text-wrap: pretty;
 }
+/* The store pages scroll by themselves on every device, so the line and its
+   Pause show everywhere (WCAG 2.2.2); hidden only where nothing moves */
 .hint {
-  display: none;
+  display: block;
   margin-top: 0.5rem;
   font-size: 0.875rem;
   color: var(--color-fg-3);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (prefers-reduced-motion: reduce) {
   .hint {
-    display: block;
+    display: none;
   }
+}
+:global(html[data-perf="lite"]) .hint {
+  display: none;
 }
 
 /* ———————————————— Real stores grid ———————————————— */
@@ -204,6 +209,15 @@ a.card:focus-visible {
   transform-origin: 30% 100%;
   transition: transform var(--hover-move-dur) var(--hover-ease);
   container-type: inline-size;
+}
+/* A living capture in the browser's place (work-slider SiteScroll): same box, no hover zoom
+   (it would rescale the page mid-scroll), the page scrolls by itself */
+.live {
+  position: absolute;
+  top: 9%;
+  left: calc(5% + var(--phone-w) * 0.7);
+  right: 5%;
+  bottom: -1px;
 }
 .bar {
   flex: none;

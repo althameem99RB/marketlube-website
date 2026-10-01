@@ -1,6 +1,9 @@
 /**
  * Case studies for one industry (e.g. Xale CRM + Clarix on education) —
- * shown first in the page's "work" section, before the project grid.
+ * shown first in the page's "work" section, before the project grid. Brand
+ * studies filed under the industry (Damascas on restaurants, Ynad Mount
+ * Resort on hotels) and the AI films credited to its brands join them as
+ * the same kind of entry (see caseEntry / brandEntry / filmEntry).
  * Same editorial language as IndustryWork: the real capture beside a flat
  * colour word tile in the case study's own colour, then a plain caption
  * (label, name, one line). Whole entry is one link. Hovers settle in
@@ -15,6 +18,9 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { CaseStudy } from "@/content/case-studies";
+import { brandStudyPath, coverOf, type BrandStudy } from "@/content/brand-studies";
+import type { AiVideo } from "@/content/ai-videos";
+import { posterFor } from "@/components/ai-videos/media";
 import { Reveal } from "@/components/motion/Reveal";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { cn } from "@/lib/cn";
@@ -22,12 +28,72 @@ import { cn } from "@/lib/cn";
 /** Fewer characters → bigger type, in container units of the word tile */
 const fit = (big: string) => `${Math.min(34, 96 / Math.max(big.length, 2))}cqw`;
 
-function label(cs: CaseStudy) {
+/** One entry: a case study, a brand study or a credited AI film */
+export type CaseEntry = {
+  key: string;
+  href: string;
+  name: string;
+  oneLiner: string;
+  label: string;
+  cover: { src: string; alt: string; position: string; unoptimized?: boolean };
+  color: string;
+  ink: string;
+  word: { big: string; small: string };
+};
+
+export function caseEntry(cs: CaseStudy): CaseEntry {
   const who = cs.kind === "Product" ? "Our own product" : "Client";
-  return `Case study · ${who}${cs.status === "In progress" ? " · In progress" : ""}`;
+  return {
+    key: `case:${cs.slug}`,
+    href: `/case-studies/${cs.slug}`,
+    name: cs.name,
+    oneLiner: cs.oneLiner,
+    label: `Case study · ${who}${cs.status === "In progress" ? " · In progress" : ""}`,
+    cover: {
+      src: cs.cover.src,
+      alt: cs.cover.alt,
+      position: cs.cover.position ?? (cs.cover.kind === "photo" ? "center" : "left top"),
+    },
+    color: cs.color,
+    ink: cs.ink,
+    word: cs.word,
+  };
 }
 
-export function IndustryCases({ cases }: { cases: CaseStudy[] }) {
+export function brandEntry(b: BrandStudy): CaseEntry {
+  const cover = coverOf(b);
+  return {
+    key: `brand:${b.slug}`,
+    href: brandStudyPath(b.slug),
+    name: b.name,
+    oneLiner: b.oneLiner,
+    label: `Brand study · ${b.kind}`,
+    cover: { src: cover.src, alt: `${b.name} ${b.kind.toLowerCase()}, cover page`, position: b.thumbPosition ?? "center" },
+    color: b.accent,
+    ink: b.ink,
+    word: { big: b.word, small: b.kind },
+  };
+}
+
+/** A real AI film credited to a brand in this industry (its poster; the film plays on /ai-videos) */
+export function filmEntry(v: AiVideo, color: string, ink: string): CaseEntry | null {
+  const poster = posterFor(v);
+  if (!poster || !v.client) return null;
+  return {
+    key: `film:${v.id}`,
+    href: "/ai-videos#ai-films",
+    name: v.title,
+    oneLiner: `${v.brief} An AI film we made for ${v.client}.`,
+    label: `AI film · ${v.client}`,
+    cover: { src: poster.src, alt: `${v.title}, an AI film for ${v.client} (still)`, position: "center", unoptimized: poster.raw },
+    color,
+    ink,
+    word: { big: "AI", small: `film for ${v.client}` },
+  };
+}
+
+export function IndustryCases({ entries }: { entries: CaseEntry[] }) {
+  const cases = entries;
   if (!cases.length) return null;
   const feature = cases.length > 2 && cases.length % 2 === 1;
 
@@ -41,20 +107,23 @@ export function IndustryCases({ cases }: { cases: CaseStudy[] }) {
       >
       {cases.map((cs, n) => (
           <Link
-            key={cs.slug}
-            href={`/case-studies/${cs.slug}`}
+            key={cs.key}
+            href={cs.href}
             className="group block rounded-[6px] outline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
           >
             <div
               className={cn(
-                "grid h-[clamp(13rem,24vw,22rem)] grid-cols-[minmax(0,1fr)_36%] gap-2 max-sm:h-[9rem]",
+                // phones: the picture (16:9) over a full-width strip of figure + label, so the label never
+                // runs to six lines beside a squeezed figure
+                "grid h-[clamp(13rem,24vw,22rem)] grid-cols-[minmax(0,1fr)_36%] gap-2 max-sm:h-auto max-sm:grid-cols-1",
                 feature && n === 0 && "md:grid-cols-[minmax(0,1fr)_calc(18%-0.25rem)]",
               )}
             >
-              <div className="relative overflow-hidden rounded-[6px] bg-[#141925]">
+              <div className="relative overflow-hidden rounded-[6px] bg-[#141925] max-sm:aspect-[16/9]">
                 <Image
                   src={cs.cover.src}
                   alt={cs.cover.alt}
+                  unoptimized={cs.cover.unoptimized}
                   fill
                   sizes={
                     feature && n === 0
@@ -63,21 +132,16 @@ export function IndustryCases({ cases }: { cases: CaseStudy[] }) {
                   }
                   className="object-cover transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
                   // the wide feature crop shows the middle of the capture (its headline), not a strip off the top
-                  style={{
-                    objectPosition:
-                      feature && n === 0
-                        ? "center"
-                        : (cs.cover.position ?? (cs.cover.kind === "photo" ? "center" : "left top")),
-                  }}
+                  style={{ objectPosition: feature && n === 0 ? "center" : cs.cover.position }}
                 />
               </div>
               <div
-                className="@container flex flex-col justify-between overflow-hidden rounded-[6px] p-3.5 sm:p-4"
+                className="@container flex flex-col justify-between overflow-hidden rounded-[6px] p-3.5 max-sm:flex-row-reverse max-sm:items-center max-sm:justify-end max-sm:gap-3.5 sm:p-4"
                 style={{ backgroundColor: cs.color, color: cs.ink }}
               >
-                <p className="text-[0.8125rem] font-medium leading-snug opacity-75">{cs.word.small}</p>
+                <p className="text-[0.8125rem] font-medium leading-snug opacity-75 max-sm:min-w-0">{cs.word.small}</p>
                 <p
-                  className="font-semibold leading-[0.9] tracking-[-0.05em]"
+                  className="font-semibold leading-[0.9] tracking-[-0.05em] max-sm:shrink-0 max-sm:text-[1.75rem]!"
                   style={{ fontSize: fit(cs.word.big) } as CSSProperties}
                 >
                   {cs.word.big}
@@ -85,7 +149,7 @@ export function IndustryCases({ cases }: { cases: CaseStudy[] }) {
               </div>
             </div>
 
-            <p className="mt-4 text-[0.8125rem] text-fg-3 max-sm:mt-3">{label(cs)}</p>
+            <p className="mt-4 text-[0.8125rem] text-fg-3 max-sm:mt-3">{cs.label}</p>
             <div className="mt-1 flex items-center gap-2">
               <h3 className="text-[1.125rem] font-semibold leading-snug tracking-[-0.015em] text-fg transition-colors duration-150 group-hover:text-blue-300">
                 {cs.name}

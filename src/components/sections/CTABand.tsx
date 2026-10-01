@@ -1,101 +1,127 @@
-"use client";
-
 /**
- * Closing CTA — one per page, directly above the footer. A flat cream
- * block with ink type: the headline, the lead, one solid ink button plus
- * WhatsApp and email as plain lines, and the promise — every rupee you
- * spend with us has to earn its keep. Beside it (below on phones) a small
- * wall of real work: a Bosq 3D film, the Tea Today cup and an indigo "hi"
- * tile, like the home hero's word tiles.
+ * Closing CTA: one per page, directly above the footer. A flat cream block
+ * with ink type: the headline, the lead, one solid ink button plus WhatsApp
+ * and email as plain lines, and the promise: every rupee you spend with us
+ * has to earn its keep. Beside it (below on phones) a small wall that moves
+ * calmly (docs/progress/work-slider-spec.md section 5):
+ *   - a column of our recent work drifting up (real work only, newest
+ *     first, each page's title salting the daily rotation);
+ *   - a site we built, its phone page scrolling, then the next (640 up);
+ *   - the asking tile: "hi." then one question per service, letters rising.
+ * The column and the site take turns (one continuous mover at a time). One
+ * quiet Pause at the end of the promise line holds all three; they wait
+ * until the card's entrance has played. No video on any page view.
  *
- * Motion is one short entrance (opacity/transform, 0.6s) armed by an
- * IntersectionObserver; the reel plays only while on screen. No-JS and
- * reduced-motion users get the finished block. Same props as before.
+ * Server component, and server HTML all through (same props as before, so
+ * no call site changes): the only first-load JavaScript is CtaIsland (the
+ * entrance, the Pause, and a lazy import of the movers, ./cta-runtime.ts,
+ * when the card is about a screen away). Without JavaScript, or under
+ * reduced motion, the card is complete and still: the column's first
+ * pieces, the site's first screen, "hi.".
  *
- * Phones (< 640): the wall is one row of three square tiles (≈ 3:1), the
- * reel shows its poster until it's ≥ 50% on screen and stays on the poster
- * under Save-Data (InViewVideo). WhatsApp and email are 44 px rows; while
- * the band is ≥ 20% on screen the floating WhatsApp button steps aside
- * ([data-cta-band], layout/WhatsAppPill).
+ * Widths: lg a 2 x 2 wall (column, site, asking tile); 640 to 1023 three
+ * tiles in a row, 3:4; phones two squares, the asking tile first (the site
+ * tile is not shown or loaded there). WhatsApp and email are 44 px rows;
+ * while the card is at least 20% on screen the floating WhatsApp button
+ * steps aside ([data-cta-band], layout/WhatsAppPill).
  */
-import Image from "next/image";
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SocialIcon } from "@/components/ui/SocialIcon";
-import { InViewVideo } from "@/components/ui/InViewVideo";
-import { media, cldSrc } from "@/content/media";
+import { DriftColumn, SiteTile, StaticControl, type ColumnSlide } from "@/components/work-slider/static";
+import { SITEWIDE_HIDDEN, clientIn, hiddenIds, siteProps, sites, slides, toClient } from "@/lib/work-slides";
+import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { cn } from "@/lib/cn";
+import { CtaIsland } from "./CtaIsland";
+import { ctaAsks } from "./cta-asks";
+import c from "./cta.module.css";
 
-const CSS = `
-.cta-in{transition:opacity .6s var(--ease-out-quint),transform .6s var(--ease-out-quint);transition-delay:calc(var(--i,0)*70ms)}
-[data-cta][data-armed]:not([data-on]) .cta-in{opacity:0;transform:translate3d(0,18px,0)}
-.cta-zoom{transition:transform .25s var(--ease-out-quint)}
-.cta-tile:hover .cta-zoom{transform:scale(1.03)}
-`;
+const i = (n: number) => ({ "--i": n }) as CSSProperties;
+
+/** A 2D transform at rest on every letter (./ask-motion.ts explains) */
+const REST = "translate(0px, 0px)";
+
+/**
+ * The asking tile's name never changes, and it holds the words that are
+ * always on the tile ("Tell us"), so speech input can name it (WCAG 2.5.3).
+ */
+const ASK_LABEL = "Need videos, SEO, a website or a brand? Tell us.";
+
+/** The column's image sizes (server HTML and the pieces the runtime adds) */
+const COLUMN_SIZES = "(min-width: 1024px) 300px, (min-width: 640px) 31vw, 45vw";
+/**
+ * Pieces in the server HTML: a still column (no JS, reduced motion) shows about three, and the
+ * drift needs four. The rest ride to the runtime as slim data (cta-runtime appendMore), not as
+ * 11 more <img> with srcsets in every page's HTML and again in its RSC payload.
+ */
+const SERVER_PIECES = 5;
 
 export function CTABand({
   title = "Let's make it impossible to ignore.",
-  lead = "Tell us where you want to be in 12 months. We'll show you the plan, the numbers and the team within 48 hours.",
+  // the site's one reply promise (/contact's next steps): a reply within one working day, the written plan within 48 hours of the call
+  lead = "Tell us where you want to be in 12 months. A strategist replies within one working day, and after a short call the plan, the numbers and the team follow in writing within 48 hours.",
   eyebrow = "Start a project",
+  hideClients,
 }: {
   title?: string;
   lead?: string;
   eyebrow?: string;
+  /**
+   * The page's own client(s), whose work its closing card never shows (a
+   * case study passes its client, a /work page its project's, a brand study
+   * its brand). Any name a source uses works ("Xale CRM" also hides the
+   * "Xale" capture: sameClient in src/lib/work-slides.ts). ReelsBuddy is
+   * never in any closing card (SITEWIDE_HIDDEN), with or without this.
+   */
+  hideClients?: string[];
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let first = true;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (first) {
-          first = false;
-          // Arm (hide) only while the band is still below the fold. If it is
-          // already on screen or scrolled past when this hydrates (slow
-          // phones, fast scrollers), it stays put — never blanked.
-          if (!e.isIntersecting && e.boundingClientRect.top > 0) el.setAttribute("data-armed", "");
-          else io.disconnect();
-          return;
-        }
-        if (!e.isIntersecting) return;
-        el.setAttribute("data-on", "");
-        io.disconnect();
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const i = (n: number) => ({ "--i": n }) as CSSProperties;
+  const salt = `cta:${title}`;
+  const hidden = clientIn([...SITEWIDE_HIDDEN, ...(hideClients ?? [])]);
+  // hidden clients leave the pool before ordering, so the column keeps its length
+  const exclude = hiddenIds(hideClients);
+  // decoration (the card's own copy is the content): no alt text, no links; the ratio sets each slide's height
+  const pool = slides({ exclude }, { salt, head: 3, max: 16, perClient: 2 });
+  const work = pool.map((s) => toClient(s, { alt: false, href: false })) as ColumnSlide[];
+  // The site tile never shows a client the column opens on: both lead with the newest work, so a
+  // new website opened both tiles side by side (Furnixr twice on /industries). The card shows range.
+  const leading = clientIn(pool.slice(0, 4).flatMap((s) => (s.client ? [s.client] : [])));
+  // max only truncates the ordered list, so asking for more and then trimming keeps the order
+  const allSites = sites({ salt, max: 12 }).filter((cap) => !hidden(cap.brand));
+  const fresh = allSites.filter((cap) => !leading(cap.brand));
+  const phones = (fresh.length ? fresh : allSites).slice(0, 6).map((cap) => siteProps(cap, "mobile"));
+  const more = work.slice(SERVER_PIECES).map(({ src, ratio, label, focus }) => ({ src, ratio, label, ...(focus ? { focus } : {}) }));
+  const asks = ctaAsks(services);
+  const hi = asks[0];
 
   return (
     <section className="container-wide section-y">
-      <style>{CSS}</style>
       <div
-        ref={ref}
-        data-cta
-        data-cta-band
-        className="grid overflow-hidden rounded-panel bg-[#f1ece2] text-[#0b0d12] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+        data-cta=""
+        data-cta-band=""
+        data-motion-group=""
+        data-gated=""
+        className={cn(c.card, "grid overflow-hidden rounded-panel bg-[#f1ece2] text-[#0b0d12] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]")}
       >
+        <CtaIsland phones={phones} asks={asks} more={more} sizes={COLUMN_SIZES} />
         {/* Copy */}
         <div className="flex flex-col px-6 pb-8 pt-9 sm:px-10 sm:pb-10 sm:pt-12 lg:px-14 lg:pb-12 lg:pt-16 xl:px-16">
-          <p className="cta-in flex items-center gap-2.5 text-[0.8125rem] font-medium text-[#0b0d12]/65" style={i(0)}>
+          <p className={`${c.in} flex items-center gap-2.5 text-[0.8125rem] font-medium text-[#0b0d12]/65`} style={i(0)}>
             <span aria-hidden className="size-2 bg-[#280cf2]" />
             {eyebrow}
           </p>
           <h2
-            className="cta-in mt-5 max-w-[14ch] text-balance text-[clamp(2.25rem,1.4rem+3.4vw,4.5rem)] font-semibold leading-[1] tracking-[-0.045em]"
+            className={`${c.in} mt-5 max-w-[14ch] text-balance text-[clamp(2.25rem,1.4rem+3.4vw,4.5rem)] font-semibold leading-[1] tracking-[-0.045em]`}
             style={i(1)}
           >
             {title}
           </h2>
-          <p className="cta-in mt-6 max-w-[46ch] text-pretty text-lead text-[#0b0d12]/72" style={i(2)}>
+          <p className={`${c.in} mt-6 max-w-[46ch] text-pretty text-lead text-[#0b0d12]/72`} style={i(2)}>
             {lead}
           </p>
-          <div className="cta-in mt-9 flex flex-wrap items-center gap-x-7 gap-y-3" style={i(3)}>
+          <div className={`${c.in} mt-9 flex flex-wrap items-center gap-x-7 gap-y-3`} style={i(3)}>
             <Button href="/contact" variant="ink" size="lg" arrow>
               Start a project
             </Button>
@@ -120,47 +146,64 @@ export function CTABand({
             </a>
           </div>
           <div aria-hidden className="min-h-10 flex-1" />
-          <p className="cta-in border-t border-[#0b0d12]/12 pt-5 text-[0.9375rem] font-medium leading-snug" style={i(4)}>
-            Every rupee you spend with us has to earn its keep.
-          </p>
+          <div className={`${c.in} flex items-center justify-between gap-4 border-t border-[#0b0d12]/12 pt-5`} style={i(4)}>
+            <p className="text-[0.9375rem] font-medium leading-snug">Every rupee you spend with us has to earn its keep.</p>
+            <StaticControl tone="cream" label="the moving work in this card" />
+          </div>
         </div>
 
-        {/* A small wall of real work */}
+        {/* A small wall that moves calmly: recent work, a site we built, the asking tile */}
         <div
-          aria-hidden
-          className="cta-in grid grid-cols-3 gap-2 p-2 pt-0 sm:gap-2.5 sm:p-2.5 sm:pt-0 lg:grid-cols-2 lg:grid-rows-2 lg:pt-2.5"
+          className={`${c.in} grid grid-cols-2 gap-2 p-2 pt-0 sm:grid-cols-3 sm:gap-2.5 sm:p-2.5 sm:pt-0 lg:grid-cols-2 lg:grid-rows-2 lg:pt-2.5`}
           style={i(2)}
         >
-          <div className="cta-tile relative aspect-square overflow-hidden rounded-media sm:aspect-[3/4] bg-[#e4ddd0] lg:row-span-2 lg:aspect-auto">
-            <div className="cta-zoom absolute inset-0">
-              <InViewVideo id="bosqFilmLime" className="absolute inset-0 size-full object-cover" width={360} />
+          <div className="relative aspect-square overflow-hidden rounded-media sm:aspect-[3/4] lg:row-span-2 lg:aspect-auto">
+            <DriftColumn
+              items={work.slice(0, SERVER_PIECES)}
+              sizes={COLUMN_SIZES}
+              gap={8}
+              radius={8}
+              tileBg="#e4ddd0"
+              className="absolute inset-0"
+            />
+          </div>
+          {phones.length > 0 && (
+            <div aria-hidden className="relative hidden overflow-hidden rounded-media bg-[#e4ddd0] sm:block sm:aspect-[3/4] lg:aspect-auto">
+              <SiteTile i={0} sites={phones} sizes="(min-width: 1024px) 300px, 31vw" />
             </div>
-            <span className="absolute bottom-2.5 left-2.5 rounded-[4px] bg-[#0b0d12]/70 px-2 py-1 text-[0.6875rem] font-medium leading-none text-white">
-              Bosq · 3D film
+          )}
+          <Link
+            href="/contact"
+            prefetch={false}
+            aria-label={ASK_LABEL}
+            data-ask=""
+            className={cn(c.ask, "rounded-media aspect-square max-sm:order-first sm:aspect-[3/4] lg:aspect-auto")}
+          >
+            {/* always on the tile, and in its name */}
+            <span aria-hidden className={c.askTag}>
+              Tell us
+              <ArrowRight strokeWidth={2} className={c.askArrow} />
             </span>
-          </div>
-          <div className="cta-tile relative aspect-square overflow-hidden rounded-media sm:aspect-[3/4] bg-[#ff6b2c] lg:aspect-auto">
-            <div className="cta-zoom absolute inset-0">
-              <Image
-                src={cldSrc(media.teaCup)}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 22vw, 33vw"
-                className="object-cover"
-              />
-            </div>
-            <span className="absolute bottom-2.5 left-2.5 rounded-[4px] bg-[#0b0d12]/70 px-2 py-1 text-[0.6875rem] font-medium leading-none text-white">
-              Tea Today
+            <span aria-hidden data-stage="" className={c.askStage}>
+              {hi && (
+                <span className={c.askLayer} style={{ transform: REST }}>
+                  <span className={c.askPhrase} style={{ fontSize: hi.size }}>
+                    {hi.lines.map((line, li) => (
+                      <span key={li} className={cn("split-line-mask", c.askLine)}>
+                        {[...line].map((ch, ci) => (
+                          <span key={ci} data-ch="" className={c.askCh} style={{ transform: REST }}>
+                            {ch === " " ? " " : ch}
+                          </span>
+                        ))}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              )}
             </span>
-          </div>
-          <div className="cta-tile @container relative aspect-square overflow-hidden rounded-media sm:aspect-[3/4] bg-[#280cf2] text-white lg:aspect-auto">
-            <span className="cta-zoom absolute bottom-[0.02em] left-[7cqw] block origin-bottom-left text-[70cqw] font-semibold leading-none tracking-[-0.06em]">
-              hi
-            </span>
-          </div>
+          </Link>
         </div>
       </div>
     </section>
   );
 }
-

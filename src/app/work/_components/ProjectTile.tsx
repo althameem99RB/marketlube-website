@@ -79,7 +79,7 @@ export function ProjectTile({
           {data.reel && <HoverReel src={data.reel.src} poster={data.reel.poster} active={over} />}
         </div>
         {data.reel && (
-          <span className="pointer-events-none absolute bottom-2.5 left-2.5 flex h-6 items-center gap-1 rounded-[3px] bg-[#0b0d12]/80 px-2 text-[0.75rem] font-medium text-white md:bottom-3 md:left-3 md:text-[0.6875rem]">
+          <span className="pointer-events-none absolute bottom-2.5 left-2.5 flex h-6 items-center gap-1 rounded-[3px] bg-[#0b0d12]/80 px-2 text-[0.75rem] font-medium text-white md:bottom-3 md:left-3">
             <Play aria-hidden className="size-2.5 fill-current" strokeWidth={0} />
             Reel
           </span>

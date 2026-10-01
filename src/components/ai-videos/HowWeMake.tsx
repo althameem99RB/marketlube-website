@@ -1,6 +1,7 @@
 /**
  * /ai-videos — "How we make them": an editorial strip, not a numbered
- * diagram. A hairline header (H2 + lead), then four columns split by
+ * diagram. A hairline header (H2 + lead: the process, then where a real
+ * shoot still wins over AI), then four columns split by
  * hairlines (2×2 on tablets, stacked on phones). The order is semantic
  * (<ol>), not decorative: no big numbers, no circles, no icons.
  *
@@ -10,6 +11,8 @@
  */
 import Link from "next/link";
 import { Disclosure } from "@/components/ui/Disclosure";
+
+const LINK = "text-fg underline decoration-fg-4 underline-offset-4 transition-colors duration-hover hover:decoration-fg";
 
 const STEPS = [
   {
@@ -37,17 +40,30 @@ export function HowWeMake() {
         <h2 id="ai-how" className="max-w-[14ch] text-h2 text-fg lg:col-span-6">
           How we make them
         </h2>
-        <p className="max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-6 lg:self-end">
-          Every film starts as a script and ends in an edit. AI renders the shots in between; our team decides what
-          goes in, what gets redone and what ships. Scope, consent and FAQs are on our{" "}
-          <Link
-            href="/services/ai-video-production"
-            className="text-fg underline decoration-fg-4 underline-offset-4 transition-colors duration-hover hover:decoration-fg"
-          >
-            AI video production
-          </Link>{" "}
-          service page.
-        </p>
+        {/* the second paragraph moved here from the page intro (where a real shoot still wins), so the
+            films start sooner on the page; it sits by the process it qualifies */}
+        <div className="max-w-[52ch] space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-6 lg:self-end">
+          <p>
+            Every film starts as a script and ends in an edit. AI renders the shots in between; our team decides
+            what goes in, what gets redone and what ships. Scope, consent and FAQs are on our{" "}
+            <Link href="/services/ai-video-production" className={LINK}>
+              AI video production
+            </Link>{" "}
+            service page.
+          </p>
+          <p>
+            A real shoot still wins when people need to trust what they see: your team, real customers, food,
+            testimonials and finished spaces. We&apos;ll tell you which one your brief needs, and our{" "}
+            <Link href="/services/video-production" className={LINK}>
+              video production team
+            </Link>{" "}
+            shoots the rest. And some products are best rendered in 3D, like the{" "}
+            <Link href="/case-studies/bosq" className={LINK}>
+              chair films we made for Bosq
+            </Link>
+            .
+          </p>
+        </div>
       </div>
 
       <ol className="mt-8 grid gap-x-10 max-md:border-b max-md:border-line md:mt-10 md:grid-cols-2 md:gap-y-8 lg:mt-14 lg:grid-cols-4 lg:gap-x-0">

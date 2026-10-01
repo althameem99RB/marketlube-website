@@ -11,7 +11,7 @@
  * posts as list rows with 72 px square covers — the lead post keeps its
  * description; nothing is hidden.
  */
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { SplitHeading } from "@/components/motion/SplitHeading";

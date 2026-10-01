@@ -4,10 +4,17 @@
  * status, name, one-liner and the services in plain text. Whole entry is one
  * link; hover = 1.03 image zoom + name underline + arrow nudge (≤ 220 ms).
  * Phones (< 768): each group is a SwipeRail (one entry + the next peeking,
- * progress + counter); every entry stays in the list and in the HTML. md
+ * progress + counter) right under its title, the lead after it; every
+ * entry stays in the list and in the HTML. md
  * up: the 2-up grid. An odd-sized group opens with one feature entry
  * across the full width (lg: big capture left, text right), so the 2-up rows
  * below always close even (five client stories = 1 + 2 + 2, no orphan).
+ *
+ * A cover that shows a website we built (`live`, H19) comes alive after
+ * load: the site's own page scrolls over the still (LiveLayer; the still
+ * stays the poster), one card at a time per list (a relay group), paused
+ * while the card is hovered or focused, with the list's quiet Pause under
+ * its lead. No hover zoom on a living cover (it would rescale the page).
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -15,11 +22,15 @@ import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { CaseStudy } from "@/content/case-studies";
 import { getService } from "@/content/services";
+import { MotionGroup } from "@/components/work-slider/MotionGroup";
+import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
+import { captureFor, siteProps, type ClientSite } from "@/lib/work-slides";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { cn } from "@/lib/cn";
 import { Marker } from "./CaseChapters";
 import { CaseLoop } from "./CaseLoop";
 import { InView } from "./InView";
+import { LiveControl, LiveLayer } from "./LiveLayer";
 import s from "./case.module.css";
 
 export function CaseList({
@@ -39,38 +50,65 @@ export function CaseList({
 }) {
   // odd count: the first story runs full width so the 2-up rows close even
   const feature = items.length > 2 && items.length % 2 === 1;
-  return (
+  // living covers (captureFor applies the ZAJEL gate)
+  const live = new Map<string, ClientSite>();
+  for (const cs of items) {
+    const cap = cs.cover.live ? captureFor({ caseStudy: cs.cover.live }) : undefined;
+    if (cap) live.set(cs.slug, siteProps(cap, "desktop"));
+  }
+  const rail = (
+    <SwipeRail
+      label={title}
+      counter
+      grid={{ from: "md", cols: 2 }}
+      listClassName={cn("md:gap-x-2.5 md:gap-y-14", feature && "md:[&>li:first-child]:col-span-2")}
+    >
+      {items.map((cs, n) => (
+        <Entry key={cs.slug} cs={cs} n={n} feature={feature && n === 0} live={live.get(cs.slug)} />
+      ))}
+    </SwipeRail>
+  );
+  // Phones: the title, then the stories, then the lead (proof before prose: the first card's
+  // picture reaches the first screen). md up: title and lead, then the stories, as before. The
+  // DOM keeps title, lead, stories; only the phone order moves (grid `order`).
+  const body = (
     <section aria-labelledby={id} className="container-wide section-y-tight">
-      <InView className={cn(s.reveal, "grid gap-4 border-t border-line pt-8 lg:grid-cols-12 lg:gap-12")}>
-        <div className={cn(s.rise, "lg:col-span-6")}>
-          <Marker color={color}>{label}</Marker>
-          <h2 id={id} className="mt-4 max-w-[18ch] text-balance text-h2 text-fg">
-            {title}
-          </h2>
-        </div>
-        <p className={cn(s.rise, "max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-6 lg:self-end")}>
-          {lead}
-        </p>
-      </InView>
-      <InView className={cn(s.reveal, "mt-8 md:mt-10")}>
-        <SwipeRail
-          label={title}
-          counter
-          grid={{ from: "md", cols: 2 }}
-          listClassName={cn("md:gap-x-2.5 md:gap-y-14", feature && "md:[&>li:first-child]:col-span-2")}
-        >
-          {items.map((cs, n) => (
-            <Entry key={cs.slug} cs={cs} n={n} feature={feature && n === 0} />
-          ))}
-        </SwipeRail>
-      </InView>
+      <div className="grid grid-cols-1 border-t border-line pt-8 lg:grid-cols-12 lg:gap-x-12">
+        <InView className={cn(s.reveal, "min-w-0 lg:col-span-6")}>
+          <div className={s.rise}>
+            <Marker color={color}>{label}</Marker>
+            <h2 id={id} className="mt-4 max-w-[18ch] text-balance text-h2 text-fg">
+              {title}
+            </h2>
+          </div>
+        </InView>
+        <InView className={cn(s.reveal, "mt-4 min-w-0 max-md:order-last max-md:mt-6 lg:col-span-6 lg:mt-0 lg:self-end")}>
+          <div className={cn(s.rise, "flex flex-col")}>
+            <p className="max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2">{lead}</p>
+            {/* the living covers' Pause: its row is reserved, so nothing moves when it appears after
+                load (phones: right under the stories it pauses, above the lead) */}
+            {live.size ? (
+              <div className="mt-3 flex h-5 items-center max-md:order-first max-md:mb-4 max-md:mt-0">
+                <LiveControl />
+              </div>
+            ) : null}
+          </div>
+        </InView>
+        <InView className={cn(s.reveal, "mt-8 min-w-0 md:mt-10 lg:col-span-12")}>
+          {live.size ? <SiteScrollGroup mode="relay">{rail}</SiteScrollGroup> : rail}
+        </InView>
+      </div>
     </section>
   );
+  return live.size ? <MotionGroup>{body}</MotionGroup> : body;
 }
 
-function Entry({ cs, n, feature = false }: { cs: CaseStudy; n: number; feature?: boolean }) {
+function Entry({ cs, n, feature = false, live }: { cs: CaseStudy; n: number; feature?: boolean; live?: ClientSite }) {
   const big = cs.word.big;
   const services = cs.services.map((sv) => getService(sv)?.name).filter(Boolean);
+  const sizes = feature
+    ? "(min-width: 1600px) 780px, (min-width: 1024px) 46vw, (min-width: 768px) 66vw, 64vw"
+    : "(min-width: 1600px) 520px, (min-width: 768px) 32vw, 64vw";
 
   return (
     <Link
@@ -84,9 +122,10 @@ function Entry({ cs, n, feature = false }: { cs: CaseStudy; n: number; feature?:
       )}
       style={{ "--i": n } as CSSProperties}
     >
+      {/* phones: the word tile takes 40% so a caption's longest word ("admissions") fits at 344 px */}
       <span
         className={cn(
-          "grid h-[clamp(14rem,26vw,25rem)] grid-cols-[minmax(0,1fr)_34%] gap-2",
+          "grid h-[clamp(14rem,26vw,25rem)] grid-cols-[minmax(0,1fr)_40%] gap-2 sm:grid-cols-[minmax(0,1fr)_34%]",
           feature && "md:h-[clamp(18rem,30vw,28rem)] lg:col-span-8 lg:grid-cols-[minmax(0,1fr)_30%]",
         )}
       >
@@ -95,25 +134,25 @@ function Entry({ cs, n, feature = false }: { cs: CaseStudy; n: number; feature?:
             src={cs.cover.src}
             alt={cs.cover.alt}
             fill
-            sizes={
-              feature
-                ? "(min-width: 1600px) 780px, (min-width: 1024px) 46vw, (min-width: 768px) 66vw, 64vw"
-                : "(min-width: 1600px) 520px, (min-width: 768px) 32vw, 64vw"
-            }
-            className={cn(s.zoom, "object-cover")}
+            sizes={sizes}
+            className={cn(!live && s.zoom, "object-cover")}
             style={{ objectPosition: cs.cover.position ?? (cs.cover.kind === "photo" ? "center" : "left top") }}
           />
-          {cs.cover.loop ? (
+          {live ? (
+            // a website we built, scrolling over its still after load (no zoom: it would rescale the page)
+            <LiveLayer site={live} sizes={sizes} />
+          ) : cs.cover.loop ? (
             // ZAJEL: the new website scrolling over its poster, after load and in view only (CaseLoop)
             <CaseLoop
               src={cs.cover.loop}
+              minWidth={cs.cover.loopMinWidth}
               className={cn(s.zoom, "absolute inset-0 size-full object-cover")}
               style={{ objectPosition: cs.cover.position ?? "left top" }}
             />
           ) : null}
         </span>
         <span
-          className="@container flex flex-col justify-between overflow-hidden rounded-[10px] p-3.5 sm:p-4"
+          className="@container flex flex-col justify-between overflow-hidden rounded-[10px] p-3 sm:p-4"
           style={{ background: cs.color, color: cs.ink }}
         >
           <span className="text-[0.75rem] font-medium leading-snug opacity-75 sm:text-[0.8125rem]">{cs.word.small}</span>

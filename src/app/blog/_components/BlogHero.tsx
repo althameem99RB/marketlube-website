@@ -45,8 +45,9 @@ export function BlogHero({
         <div className="hero-fade lg:pb-2" style={{ ["--d" as string]: "0.35s" }}>
           {first ? (
             <p className="max-w-[46ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2">
-              Price guides, honest comparisons and playbooks on ads, SEO, CRMs, websites and brand-building, written by
-              the team doing the work for brands across Kerala, India and the GCC.
+              Price guides, honest comparisons and playbooks on ads, SEO, CRMs, websites and brand-building. Drafted with
+              AI tools, then researched, edited and approved by Marketlube&rsquo;s co-founders, who do this work for
+              brands across Kerala, India and the GCC.
             </p>
           ) : (
             <p className="text-[1.0625rem] text-fg-2">

@@ -11,6 +11,13 @@
  *   public/work/scroll/<slug>-mobile.webp     780 px wide (390 at 2x), 300 KB or less
  *   src/lib/site-captures.ts                  the manifest (generated, see below)
  *
+ * A gated site (ZAJEL, unreleased) gets a content hash in its file names,
+ * <slug>-<device>-<hash>.webp: every file in /public is served by the live
+ * deployment too, so a plain /work/scroll/zajel-desktop.webp would be a
+ * guessable address for a site its owner has not released. Only builds that
+ * may show it (ZAJEL_LINKABLE) print the name, in their own HTML; the
+ * manifest is read on the server only. `--from` renames older files.
+ *
  * for the SiteScroll component (docs/progress/site-scroll-api.md), which
  * scrolls each capture slowly inside a browser or phone frame.
  *
@@ -70,6 +77,7 @@
  *     dashes or spaced en dashes in any string (scripts/check-dashes.mjs
  *     fails the build on them; the writer refuses them too).
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -123,11 +131,18 @@ const QUALITY_FLOOR = [66, 62, 58];
  * expectSelector: an element only our build has. caseStudy / project: the
  * pages on marketlube.in, only once they exist. gate: "zajel" keeps it behind
  * ZAJEL_LINKABLE. hold: a reason to keep it off the live site for now.
+ * withdrawn: a reason the capture may not exist at all (a privacy problem in
+ * the page itself): the site is never captured, the manifest never carries
+ * it, even from saved results (--from), and its files are deleted. Lift it
+ * only once the reason is solved in this file and checked by eye.
  * alt: what each capture shows, for the image's alt text.
  * Capture controls: css (extra rules), drop (sections to leave out, found by
  * their text), mask (small pieces hidden in place, found by their text),
  * edits (what those leave out and why, for the manifest), io: false (keep
- * the browser's own IntersectionObserver), prepare(page, device, phase) and
+ * the browser's own IntersectionObserver), bottomBar ({ mobile: selector }:
+ * a bar the site keeps fixed at the bottom of the screen, written alone as
+ * <slug>-<device>-bar.webp for the frame to pin over the scrolling page),
+ * prepare(page, device, phase) and
  * beforeShot(page, device) for steps no rule covers. Never let a hook click a
  * link: a capture that ends on another page is thrown away.
  */
@@ -182,10 +197,37 @@ const SITES = [
       "Marketlube's own video production brand: the footer reads \"A Marketlube Company\" and links to marketlube.in (docs/research/reelsbuddy.md).",
     caseStudy: "reelsbuddy",
     expect: [/Marketlube/i],
+    // The testimonials are private people's names with unverifiable quotes (docs/research/reelsbuddy.md:
+    // "do NOT reuse them on marketlube.in"); the "why us" band carries ReelsBuddy's own figures (₹20+ lakhs
+    // of kit, 1000+ projects). Its "#1" pill and "1000+ brands" line are its own claims, and its sample
+    // reels are labelled with client names whose work our case studies credit to Marketlube (TasHeel, Big
+    // Deals): never presented as ReelsBuddy's production here (content audit, 30 Sep 2026)
+    // (on a phone the "why us" band splits in two: its figures marquee goes on its own)
+    drop: ["What Our Clients Say", "₹20\\+ Lakhs invested", "1000\\+ Projects in Kerala"],
+    mask: [
+      "^Kerala.s #1 Reel Creation Agency$",
+      "1000\\+ brands trust us",
+      "1000\\+ Projects in Kerala",
+      "^(Tasheel Moral Academy|Big Deals|Catalyst|Graphbea|Reelsbuddy Dubai)$",
+    ],
+    // every sample reel's label goes, the brand's own "Reelsbuddy" sample included (so no reel keeps
+    // a name), never the logo: a label is a leaf beside a <video> in its card, outside header and footer
+    beforeShot: async (page) => {
+      await page.evaluate(() => {
+        for (const el of document.querySelectorAll("p, span")) {
+          if (el.children.length || !/^Reelsbuddy$/i.test((el.textContent || "").trim()) || el.closest("header, nav, footer")) continue;
+          let card = el.parentElement;
+          for (let i = 0; i < 2 && card && !card.querySelector("video"); i++) card = card.parentElement;
+          if (card && card.querySelector("video")) el.style.setProperty("visibility", "hidden", "important");
+        }
+      });
+    },
+    edits:
+      "Left out: the client testimonials carousel (private names, unverifiable quotes, docs/research/reelsbuddy.md) and the \"why us\" band with ReelsBuddy's own figures; its \"#1\" and \"1000+ brands\" claims and the names on its sample reels hidden in place",
     alt: {
       desktop:
-        "The reelsbuddy.co.in home page on a desktop: 'Best Reel Creation Agency in Kerala' above a row of client reels, then presenters and offers, the studio, the gear, packages, client videos, insights and the footer",
-      mobile: "The reelsbuddy.co.in home page on a phone: 'Best Reel Creation Agency in Kerala', client reels, presenters and offers, and the studio",
+        "The reelsbuddy.co.in home page on a desktop: 'Best Reel Creation Agency in Kerala' above a row of sample reels, then presenters and offers, the studio, the gear, packages, insights and the footer",
+      mobile: "The reelsbuddy.co.in home page on a phone: 'Best Reel Creation Agency in Kerala', sample reels, presenters and offers, and the studio",
     },
   },
   {
@@ -198,6 +240,14 @@ const SITES = [
     evidence:
       "Founder: we designed and built the 2026–27 admissions landing page and run its ads and video (docs/research/diyes-landing.md). Only this page: the main school site diyesinternational.edu.in is another agency's (Intersmart).",
     caseStudy: "diyes",
+    // Withdrawn 30 Sep 2026 (FOUNDER-CHECKLIST B16, H19): the capture showed pupils' faces
+    // unblurred. Children's faces are always blurred on marketlube.in, and nothing in this
+    // pipeline blurs faces, so a re-run would bring them back. To restore it: add a step that
+    // blurs every photo and video frame on the page in the pixels (logos and the map stay
+    // sharp, as in the case study's stills, docs/research/diyes-brand.md), capture, check every
+    // child's face by eye at 390 and 1440, then delete this line and restore the case study's
+    // three `live: "diyes"` keys (src/content/case-studies.ts).
+    withdrawn: "The admissions page shows pupils' faces, and this pipeline does not blur them (children's faces are always blurred on marketlube.in, FOUNDER-CHECKLIST B16)",
     expect: [/DiYES/i, /admission/i],
     // the enquiry popup opens 8 s after load (a timed modal, not the page)
     css: ".modal-scope { display: none !important; }",
@@ -292,19 +342,43 @@ const SITES = [
       "Footer credit \"Powered By Marketlube\" on every page, and the site's photos and films load from Marketlube's own S3 bucket (marketlube-website-assets/yesjay, uploads Nov to Dec 2025); founder: website only (docs/research/yesjay.md). Say \"designed\" only once the founder confirms design.",
     // planned case study: /case-studies/yesjay (docs/research/yesjay.md §7); set it when the page lands
     expect: [/Powered\s+By\s+Marketlube/i],
-    // The purpose line lights word by word over a 200vh sticky runway: show it lit, without the runway
-    css: ".wordcontainer .text-section { min-height: 0 !important; } .wordcontainer .text-hero-text { opacity: 1 !important; transition: none !important; }",
-    edits: "The purpose line is shown fully lit, without its scroll runway",
-    // The hero film rotates through four tabs (the tab labels are links to other pages, never click them):
-    // wait until the current film is playing past its first second
+    // The purpose line lights word by word over a 200vh sticky runway: show it lit (its highlighted
+    // words, "quality" and "change", carry their own class), without the runway and without the
+    // full-screen box that centres it (on a phone that left a screen of white above and below it)
+    css: ".wordcontainer .text-section, .wordcontainer .text-section_wrapper { min-height: 0 !important; } .wordcontainer .text-hero-text, .wordcontainer .text-hero-text-focused { opacity: 1 !important; transition: none !important; }",
+    edits: "The purpose line is shown fully lit, without its scroll runway; the hero film is held on a frame where its title word is fully drawn",
+    // The hero film rotates through four tabs (the tab labels are links to other pages, never click them)
+    // and draws its title word in over its first seconds: once it plays, hold it on a frame 4.5 s in
+    // (the word complete, before the tab changes), so neither device opens on a half-drawn word
     beforeShot: async (page) => {
       await page
         .waitForFunction(
-          () => [...document.querySelectorAll("video")].some((v) => v.getBoundingClientRect().top < 50 && v.getBoundingClientRect().height > 200 && !v.paused && v.readyState >= 3 && v.currentTime > 1.2),
+          () =>
+            [...document.querySelectorAll("video")].some(
+              (v) => v.getBoundingClientRect().top < 50 && v.getBoundingClientRect().height > 200 && v.readyState >= 3 && v.currentTime > 0.5,
+            ),
           null,
-          { timeout: 10000 },
+          { timeout: 15000 },
         )
         .catch(() => {});
+      await page
+        .evaluate(async () => {
+          const vids = [...document.querySelectorAll("video")].filter((v) => v.getBoundingClientRect().top < 50 && v.getBoundingClientRect().height > 200);
+          await Promise.all(
+            vids.map(
+              (v) =>
+                new Promise((done) => {
+                  v.pause();
+                  const t = Math.min(4.5, Math.max(0, (v.duration || 6) - 0.5));
+                  const timer = setTimeout(done, 5000);
+                  v.addEventListener("seeked", () => (clearTimeout(timer), done()), { once: true });
+                  v.currentTime = t;
+                }),
+            ),
+          );
+        })
+        .catch(() => {});
+      await page.waitForTimeout(400);
     },
     alt: {
       desktop:
@@ -348,6 +422,8 @@ const SITES = [
     caseStudy: "zajel",
     gate: "zajel",
     expect: [/Intelligent\s+Movement/i],
+    // its phone layout keeps a shortcut bar (Rates, Track, Business, Find Us, Send) over the page
+    bottomBar: { mobile: "nav.fixed.inset-x-0.pointer-events-none" },
     alt: {
       desktop:
         "ZAJEL's new website on a desktop: 'Intelligent Movement, Nationwide and Beyond' over a green ZAJEL parcel, then logistics services, security, the four steps, news, the app, certifications and projects",
@@ -1161,6 +1237,9 @@ async function captureOne(browser, sharp, site, devName, opts) {
     await page.evaluate(() => window.scrollTo(0, 0));
     await sleep(1200);
     if (site.prepare) await site.prepare(page, devName, "top");
+    // a bar the site keeps fixed at the bottom of a phone screen: taken alone (transparent round
+    // it), so a frame can pin it over the scrolling page the way the phone shows it
+    const bar = site.bottomBar?.[devName] ? await captureBar(page, site.bottomBar[devName], dev, log) : null;
     log.push(...(await page.evaluate(hideOverlays)));
     if (site.drop) log.push(...(await page.evaluate(dropBlocks, site.drop)));
     if (site.mask) log.push(...(await page.evaluate(maskText, site.mask)));
@@ -1208,9 +1287,8 @@ async function captureOne(browser, sharp, site, devName, opts) {
     }
     const enc = await encode(sharp, png, cuts, dev);
     const bg = await topColour(sharp, enc.raw);
-    const file = `${site.slug}-${devName}.webp`;
-    fs.mkdirSync(OUT_DIR, { recursive: true });
-    fs.writeFileSync(path.join(OUT_DIR, file), enc.buf);
+    const file = writeShot(site, devName, enc.buf);
+    const barShot = bar ? await writeBar(sharp, site, devName, bar, dev) : null;
     if (opts.review) await reviewCrops(sharp, enc.buf, opts.review, `${site.slug}-${devName}`, dev);
     return {
       site: site.slug,
@@ -1225,6 +1303,7 @@ async function captureOne(browser, sharp, site, devName, opts) {
         pageTotal: facts.total,
         cut: !enc.cut.end,
         pinHeader: Math.round(facts.header * scale),
+        ...(barShot ? { bar: barShot } : {}),
         bg,
       },
       quality: enc.q,
@@ -1239,23 +1318,116 @@ async function captureOne(browser, sharp, site, devName, opts) {
   }
 }
 
+/**
+ * The site's own bottom bar (a phone's shortcut bar), alone: everything else
+ * is hidden for one element screenshot with a transparent background.
+ * Returns its PNG and where it sits, in CSS px from the viewport's bottom.
+ */
+async function captureBar(page, selector, dev, log) {
+  const el = await page.$(selector);
+  const box = el && (await el.boundingBox());
+  if (!el || !box || box.height < 20 || box.width < dev.viewport.width * 0.6) {
+    log.push(`bottom bar ${selector} not found`);
+    return null;
+  }
+  // what the bar paints, children included (a raised centre button overflows its box)
+  const paint = await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    let top = Infinity;
+    let bottom = -Infinity;
+    for (const n of [el, ...el.querySelectorAll("*")]) {
+      const r = n.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      top = Math.min(top, r.top);
+      bottom = Math.max(bottom, r.bottom);
+    }
+    return { top: Math.max(0, Math.floor(top)), bottom: Math.min(innerHeight, Math.ceil(bottom)) };
+  }, selector);
+  const gap = Math.max(0, Math.round(dev.viewport.height - paint.bottom));
+  const tag = await page.addStyleTag({
+    content: `html, body { background: transparent !important; } body * { visibility: hidden !important; } ${selector}, ${selector} * { visibility: visible !important; }`,
+  });
+  const png = await page.screenshot({
+    type: "png",
+    omitBackground: true,
+    animations: "disabled",
+    clip: { x: 0, y: paint.top, width: dev.viewport.width, height: paint.bottom - paint.top },
+    timeout: 30000,
+  });
+  await tag.evaluate((n) => n.remove());
+  log.push(`bottom bar kept (${paint.bottom - paint.top} css px, ${gap} px up)`);
+  return { png, gap };
+}
+
+/** The bar as <slug>-<device>-bar.webp (a gated site: with a content hash), sized like its capture */
+async function writeBar(sharp, site, dev, bar, devCfg) {
+  const scale = devCfg.outWidth / devCfg.viewport.width;
+  const img = sharp(bar.png).resize({ width: devCfg.outWidth });
+  const buf = await img.webp({ quality: 90, alphaQuality: 100, effort: 6 }).toBuffer();
+  const meta = await sharp(buf).metadata();
+  const file = site.gate
+    ? `${site.slug}-${dev}-bar-${crypto.createHash("sha256").update(buf).digest("hex").slice(0, 20)}.webp`
+    : `${site.slug}-${dev}-bar.webp`;
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const mine = new RegExp(`^${site.slug}-${dev}-bar(-[0-9a-f]{20})?\\.webp$`);
+  for (const f of fs.readdirSync(OUT_DIR)) if (mine.test(f) && f !== file) fs.rmSync(path.join(OUT_DIR, f));
+  fs.writeFileSync(path.join(OUT_DIR, file), buf);
+  return { src: PUBLIC_PREFIX + file, width: meta.width, height: meta.height, bottom: Math.round(bar.gap * scale) };
+}
+
+/* ———————————————————————————— files ———————————————————————————— */
+
+/** <slug>-<device>.webp, or for a gated site <slug>-<device>-<content hash>.webp (see the header) */
+function shotFile(site, dev, buf) {
+  if (!site.gate) return `${site.slug}-${dev}.webp`;
+  return `${site.slug}-${dev}-${crypto.createHash("sha256").update(buf).digest("hex").slice(0, 20)}.webp`;
+}
+
+/** Write a capture; the site's previous file for that device (the plain name or another hash) goes */
+function writeShot(site, dev, buf) {
+  const file = shotFile(site, dev, buf);
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const mine = new RegExp(`^${site.slug}-${dev}(-[0-9a-f]{20})?\\.webp$`);
+  for (const f of fs.readdirSync(OUT_DIR)) if (mine.test(f) && f !== file) fs.rmSync(path.join(OUT_DIR, f));
+  fs.writeFileSync(path.join(OUT_DIR, file), buf);
+  return file;
+}
+
+/** A shot kept from the manifest: renamed when the site's gate changed since it was written */
+function keepShot(site, dev, shot) {
+  const file = shot.src.slice(PUBLIC_PREFIX.length);
+  const abs = path.join(OUT_DIR, file);
+  if (!fs.existsSync(abs)) return shot;
+  const buf = fs.readFileSync(abs);
+  const want = shotFile(site, dev, buf);
+  if (want === file) return shot;
+  return { ...shot, src: PUBLIC_PREFIX + writeShot(site, dev, buf) };
+}
+
 /* ———————————————————————————— manifest ———————————————————————————— */
 
 const BEGIN = "/* capture-data:begin (scripts/capture-sites.mjs writes everything down to capture-data:end) */";
 const END = "/* capture-data:end */";
 
 function readManifest() {
+  let src;
   try {
-    const src = fs.readFileSync(MANIFEST, "utf8");
-    const a = src.indexOf(BEGIN);
-    const b = src.indexOf(END);
-    if (a < 0 || b < 0) return { captures: [], evidence: {} };
-    const block = src.slice(a + BEGIN.length, b);
-    const caps = block.match(/export const siteCaptures: readonly SiteCapture\[\] = (\[[\s\S]*?\n\]);/);
-    const ev = block.match(/export const siteCaptureEvidence: Readonly<Record<string, SiteCaptureEvidence>> = (\{[\s\S]*?\n\});/);
-    return { captures: caps ? JSON.parse(caps[1]) : [], evidence: ev ? JSON.parse(ev[1]) : {} };
+    src = fs.readFileSync(MANIFEST, "utf8");
   } catch {
     return { captures: [], evidence: {} };
+  }
+  const a = src.indexOf(BEGIN);
+  const b = src.indexOf(END);
+  if (a < 0 || b < 0) return { captures: [], evidence: {} };
+  // a note written into the data by hand (a "//" line) must never cost every other site its row
+  const block = src.slice(a + BEGIN.length, b).replace(/^[ \t]*\/\/.*$/gm, "");
+  const caps = block.match(/export const siteCaptures: readonly SiteCapture\[\] = (\[[\s\S]*?\n\]);/);
+  const ev = block.match(/export const siteCaptureEvidence: Readonly<Record<string, SiteCaptureEvidence>> = (\{[\s\S]*?\n\});/);
+  try {
+    return { captures: caps ? JSON.parse(caps[1]) : [], evidence: ev ? JSON.parse(ev[1]) : {} };
+  } catch (err) {
+    // never rewrite a manifest it cannot read: the sites not captured this run would vanish from it
+    throw new Error(`cannot read ${path.relative(ROOT, MANIFEST)} (${err.message}); fix its data block first`);
   }
 }
 
@@ -1283,7 +1455,7 @@ const HEADER = `/**
  *     (siteCaptureEvidence[slug].edits says what).
  *   - domain is the label for a browser bar; href is the public site.
  *   - Images are tall WebPs in /public, so the site's loader serves width
- *     variants (320, 640, 960) in production: pass sizes, set width and
+ *     variants (320 to 1080 wide) in production: pass sizes, set width and
  *     height from here (no layout shift), load lazy, never priority (a
  *     capture is never the LCP).
  *   - desktop: a 1440 x 900 CSS px browser, image 1200 px wide.
@@ -1315,6 +1487,12 @@ export type SiteCaptureShot = {
   cut: boolean;
   /** Image px of a solid top header a frame may pin; 0 = don't pin */
   pinHeader: number;
+  /**
+   * The site's own bar fixed at the bottom of the screen (a phone's shortcut
+   * bar), captured alone with a transparent surround: a frame pins it over
+   * the scrolling page (bottom: image px up from the screen's bottom edge)
+   */
+  bar?: { src: string; width: number; height: number; bottom: number };
   /** Colour at the top of the page, for the frame while the image loads */
   bg: string;
   alt: string;
@@ -1375,12 +1553,20 @@ function writeManifest(results, date) {
   const bySlug = new Map(prev.captures.map((c) => [c.slug, c]));
   const evidence = { ...prev.evidence };
   for (const site of SITES) {
+    if (site.withdrawn) {
+      // no row, no evidence, no files: not from saved results (--from), not from the old manifest
+      bySlug.delete(site.slug);
+      delete evidence[site.slug];
+      const mine = new RegExp(`^${site.slug}-(desktop|mobile)(-bar)?(-[0-9a-f]{20})?\\.webp$`);
+      if (fs.existsSync(OUT_DIR)) for (const f of fs.readdirSync(OUT_DIR)) if (mine.test(f)) fs.rmSync(path.join(OUT_DIR, f));
+      continue;
+    }
     const got = results.filter((r) => r.site === site.slug && r.shot);
     const old = bySlug.get(site.slug);
     const shots = {};
     for (const dev of Object.keys(DEVICES)) {
       const r = got.find((g) => g.device === dev);
-      const shot = r ? r.shot : old && old[dev];
+      const shot = r ? r.shot : old && old[dev] && keepShot(site, dev, old[dev]);
       if (!shot) continue;
       shots[dev] = { ...shot, alt: site.alt[dev] || `${site.brand} website on ${dev === "mobile" ? "a phone" : "a desktop browser"}, scrolling from the top of the home page` };
     }
@@ -1440,7 +1626,8 @@ async function main() {
   const slugs = args.filter((a) => !a.startsWith("--"));
   const unknown = slugs.filter((s) => !SITES.some((x) => x.slug === s));
   if (unknown.length) throw new Error(`unknown site(s): ${unknown.join(", ")}; known: ${SITES.map((s) => s.slug).join(", ")}`);
-  const sites = slugs.length ? SITES.filter((s) => slugs.includes(s.slug)) : SITES;
+  for (const s of SITES.filter((x) => x.withdrawn && (!slugs.length || slugs.includes(x.slug)))) say(`${s.slug}: withdrawn, never captured: ${s.withdrawn}`);
+  const sites = (slugs.length ? SITES.filter((s) => slugs.includes(s.slug)) : SITES).filter((s) => !s.withdrawn);
   const devices = flag("device") ? [flag("device")] : Object.keys(DEVICES);
   const opts = { check: !!flag("check"), review: flag("review"), raw: flag("raw") };
   DEBUG_CUTS = !!flag("debug-cuts");

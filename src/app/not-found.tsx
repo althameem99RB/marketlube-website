@@ -6,7 +6,10 @@
  * solid colour word tiles for /services (lime), /blog (cream) and /contact
  * (indigo "hi") — seo-architecture.md §5.3: 404 links to /work, /services,
  * /contact (+ /blog). Server-rendered; CSS-only entrance (hero-fade) and a
- * 1.03 hover zoom. Next adds noindex to not-found responses on its own.
+ * 1.03 hover zoom. Next adds noindex to not-found responses on its own;
+ * the metadata says noindex too, so the live build's layout default
+ * ("index, follow") never reaches a 404 as a second, conflicting robots tag
+ * (follow on the live site, nofollow everywhere else, as in the layout).
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -16,10 +19,12 @@ import { ArrowRight } from "lucide-react";
 import { media, cldSrc, type MediaKey } from "@/content/media";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { IS_LIVE } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Page not found",
   description: "This page doesn't exist or has moved. Explore Marketlube's work, services, blog or contact the team.",
+  robots: { index: false, follow: IS_LIVE },
 };
 
 const COLLAGE: MediaKey[] = ["teaLogoOrange", "proteinPineapple", "motoCap", "kursiiLogoStage"];

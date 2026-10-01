@@ -1,6 +1,6 @@
 # SEO v2: where we are and what's next
 
-**As of:** 30 Sep 2026, 10:50 IST · **Owner:** the founder (decisions, facts, access) with Claude build sessions (code, content, checks)
+**As of:** 30 Sep 2026, 22:45 IST (after push 3 and the H22 Phase B catch-up) · **Owner:** the founder (decisions, facts, access) with Claude build sessions (code, content, checks)
 **What this is:** the one place to see how far the SEO work has come, everything still pending, and the course of action from here to marketlube.in and the first year after it. The detail lives in the specialist docs listed at the end; this file points to them and is updated at every milestone.
 
 ---
@@ -13,13 +13,15 @@
 | Phase A: the redesigned site | ✅ done, live on the review link 29–30 Sep | https://marketlube-redesign.vercel.app (noindex) |
 | Phase B: the SEO build (brief A1–A14, B1–B8) | ✅ code done 30 Sep 02:45; gates pass in live and review mode | `SEO-BUILD-STATUS.md` §2 and §8 |
 | Copy clean-up: no em dashes, units written out | ✅ live 30 Sep 09:05; the build now fails on a new em dash | `scripts/check-dashes.mjs`, rendered check in `scripts/seo-lint.mjs` |
-| New proof pages (VONA, Bosq, Evergreen, Skymark, Clarix 360, ZAJEL, Luxart, Yesjay, Hiline, Big Deals) | 🔄 building; preview link ~14:45, fully checked push ~20:00 | `FOUNDER-CHECKLIST.md` H4–H13, H18 |
+| New proof pages (VONA, Bosq, Evergreen, Skymark, Clarix 360, ZAJEL, Luxart, Yesjay, Hiline, Big Deals) | ✅ live on the review link 30 Sep 21:15 (push 3); ZAJEL published with the founder's approval | `FOUNDER-CHECKLIST.md` H4–H13 |
 | Contact page redesign (keeps the SEO rules) | ✅ live on the review link 30 Sep ~10:48 | `FOUNDER-CHECKLIST.md` H6 |
-| Work sliders, home rotation, navbar preview slider, closing CTA card | 🔄 building, ~15:00 | `FOUNDER-CHECKLIST.md` H14–H16 |
-| **Cutover: marketlube.in points at the new site** | ⏳ **blocked on founder items** (section 4A) | `CUTOVER-RUNBOOK.md` |
-| Post-launch programme (reviews, GBP, content waves, links, UAE track) | ⏳ starts on cutover day | section 5 |
+| Work sliders, home rotation, navbar preview slider, closing CTA card, living website captures | ✅ live 30 Sep 21:15 (push 3); open speed items go to the final audit | `FOUNDER-CHECKLIST.md` H14–H16, H19 |
+| Phase B catch-up (H22): launch packs, share cards, stats recount, keyword rows, runbook and status docs | ✅ done 30 Sep evening; its site changes ship with push 4 | `FOUNDER-CHECKLIST.md` H22; `docs/launch/`; `SEO-BUILD-STATUS.md` §3 (D-20 to D-25) |
+| Full re-audit on every device and resolution (H23) and the content audit (H25) | 🔄 running; fixes go out in push 4 | `FOUNDER-CHECKLIST.md` H23, H25 |
+| **Cutover: marketlube.in points at the new site** | ⏳ **blocked on founder items** (section 4A). Both domains are already added to the Vercel project; the switch itself is one `_vercel` TXT record, added only when 4A is done | `CUTOVER-RUNBOOK.md` (top note, §4–§6) |
+| Post-launch programme (reviews, GBP, content waves, links, UAE track) | ⏳ starts on cutover day; its packs are ready in `docs/launch/` | section 5 |
 
-Nothing ranks yet: the review link is deliberately hidden from Google. Rankings start after the cutover.
+Nothing ranks yet: the review link is deliberately hidden from Google. Rankings start after the cutover. The "before" numbers are saved: the old site's speed, page weight, rendered text and search results as of 30 Sep (`docs/research/serp-baseline-2026-10.md`, `docs/research/baseline/`), and the ten AI prompts with a monthly log (`docs/research/ai-prompts.md`).
 
 ---
 
@@ -30,70 +32,72 @@ Nothing ranks yet: the review link is deliberately hidden from Google. Rankings 
 - Noindex header on every non-live host, including the `*.vercel.app` alias after cutover; `/dev` is a 404 in production; robots blocks only `/api/` and `/admin`.
 - Proof gates in code: an industry needs 2 real projects or 1 case study, a city needs 3 verified local projects, app development needs 2 shipped apps. Gated pages are noindex and left out of sitemaps and `llms.txt`.
 - `www` → apex and old-URL redirects are in code (applied on cutover day).
+- IndexNow: the key file is in `public/`, and `scripts/agent-tools/indexnow-submit.mjs` refuses a live run until marketlube.in serves the new site without a noindex header (`docs/launch/indexnow.md`).
 
 **Entity and trust**
 - One site-wide `@graph`: Organization, LocalBusiness (Calicut office), WebSite, founders as Person, fixed `@id`s, logo, map, founding date.
 - Master NAP: Marketlube, HiLITE Business Park, Kozhikode 673014, with geo coordinates, used everywhere.
-- Real authors: Althameem Ali (21 posts) and Fidal P (3 posts), both "Co-founder, Marketlube", each with a person page; the "team" persona is gone; an editorial policy page explains how posts are made.
-- Public email is `hello@marketlube.in` everywhere on the site.
-- Company stats show countable facts (24 published projects, 23 brands, since 2022, 14 services); ₹12Cr+ and 96% are hidden until evidenced.
+- Real authors: Althameem Ali (21 posts) and Fidal P (3 posts), both "Co-founder, Marketlube", each with a person page; the "team" persona is gone; an editorial policy page explains how posts are made, and the footer links it on every page (H22).
+- Public email is `hello@marketlube.in` everywhere on the site (confirmed by the founder, #31).
+- Company stats show countable facts: 23 published projects, 30 brands partnered, since 2022, 14 services. "Brands partnered" was 23 (the old site's figure) until H22 recounted the client brands the site names; the build now fails if either count drifts from the pages. ₹12Cr+ and 96% stay hidden until evidenced.
+- A consent register lists every client name, number and likeness on the site with its label and approval status (`CONSENT-REGISTER.md`). All are founder-approved; written client approval is the next step (section 4B).
 
 **Pages and keywords**
-- Every pillar and industry title is verbatim from `SEO-KEYWORDS.md`; each page has one H1 carrying its keyword and place; descriptions are 140–160 characters.
+- Every pillar and industry title is verbatim from `SEO-KEYWORDS.md`; each page has one H1 carrying its keyword and place; descriptions are 140–160 characters. Since H22, every proof page has its own keyword row too (DiYES, TasHeel, Willmount, the brand studies hub and all six brand studies), so the lint checks their titles.
 - The software pillar is `/services/custom-software-development` (the old slug 308-redirects).
 - Dubai hub reframed for Indian brands going to Dubai (no fake Dubai office).
-- Case studies with checked or clearly reported ranking claims: Xale, Clarix, ReelsBuddy, DiYES, TasHeel, Willmount, plus six brand studies.
+- Case studies with checked or clearly reported claims: Xale, Clarix (rebuilt as the 360 story), ReelsBuddy, DiYES, TasHeel, Willmount, and since 30 Sep VONA School of Design, Skymark Education, Bosq, Luxart Builders, Yesjay, Hiline Developers, Big Deals Realtors and ZAJEL (14 in all), plus six brand studies.
+- Share cards: every page has one. Case studies, brand studies, the branding hub and `/ai-videos` use 1200 × 630 JPEGs, which LinkedIn and WhatsApp show (they drop WebP). VONA's card and Article image show our Meta ads, not VONA's own website.
+- Evergreen's project is titled for the work we did ("Video Production") at `/work/evergreen-video-ads-print`; the old `evergreen-brand-print` URL 308s to it (H22).
+- `/work` H1 names Marketlube ("Marketlube's portfolio of websites, CRMs, brands & campaigns"), closing the gates' advisory.
 
 **Measurement (wired, switched off until the IDs arrive)**
 - GA4 and Clarity after consent, consent banner, lead attribution (UTM, click IDs, landing page), a lead id on every enquiry, a lead register webhook, and a contact form that never fakes "sent" (it offers WhatsApp and email when mail can't go).
+- Ready to paste: the lead register as a Google Apps Script (`docs/launch/lead-register.gs` + `.md`, 5 steps) and the GA4, Clarity, Search Console and Bing set-up with key events, 14-month retention, an internal-traffic filter and an "AI assistants" channel group (`docs/launch/measurement-setup.md`).
 
 **Quality gates in every build**
-- `npm run build` runs: post validator → dash check → Next build → SEO lint (titles, descriptions, H1s, canonicals, sitemaps, noindex rules, one `@graph`, no dangling `@id`, no placeholders on live pages, no em dashes in the rendered HTML).
+- `npm run build` runs: post validator → dash check → Next build → SEO lint (titles, descriptions, H1s, canonicals, sitemaps, noindex rules, one `@graph`, no dangling `@id`, no placeholders on live pages, no em dashes in the rendered HTML, "Published projects" and "Brands partnered" counted from the build).
 - JavaScript budget per route type measured; Lighthouse mobile median 90+ on key templates.
 
 **Content**
 - 24 blog posts live on the review copy, real dates (29 Sep 2026), real bylines, first-party angle rules in `SEO-BLOG-PLAN.md`.
 - `llms.txt`, AI crawlers allowed, answer capsules and informational FAQ markup.
+- Waiting for the author's approval, none of it live: the Wave 1 drafts (B1 Next.js vs WordPress, B2 relaunch log skeleton, B3 freelancer vs agency, the B4 and B5 pilot guides) and the October refreshes (A21 Diwali, A13 Gulf season) in `docs/drafts/`, and contextual links from 8 posts to the new case studies (`docs/proposals/blog-proof-links.md`).
+
+**Launch packs (`docs/launch/`)**
+- Google Business Profile copy pack, NAP master and citations sheet (nothing is pushed until the Maps street format, #21), review kit and ask log, rank tracker (57 queries, Kozhikode, a 7×7 grid on six local queries, competitor URLs, the client brands), monthly scorecard, links and paid-placement ledgers, launch announcements, IndexNow steps. UAE adviser questions are in `docs/research/uae-questions.md`.
 
 ---
 
-## 3. In progress today (30 Sep)
+## 3. In progress (30 Sep, evening)
 
-| Work | SEO requirements it carries |
+| Work | What it carries |
 |---|---|
-| **VONA School of Design** case study (45-day Meta sprint, 50+ admissions, leads in Xale) | Brand slug `/case-studies/vona-school-of-design`, title and H1 carry "VONA School of Design", "VONA SoD" as an alternate name, EducationalOrganization node, SEO-KEYWORDS row. Goal: page 1 for VONA's brand searches once live (their own site and socials will hold the top spots) |
-| **Skymark Education** case study (60+ creatives a month, ₹15 lakh+ on Meta, custom CRM then 2 years on Xale) | Brand slug, SEO-KEYWORDS row, links with Xale and the Skymark website project |
-| **Bosq** case study (3D chair render films) + re-credit of every Bosq film | Brand slug; 3D renders never labelled as AI video |
-| **Evergreen** project update (videos, marketing, social, ads, Google Workspace) | Becomes proof on the IT support, video, social and ads pages |
-| **Clarix** rebuilt as the 360-degree story | Keeps its checked ranking claims and dates |
-| **ZAJEL** real scope (Dubai customs portal, app, new website, AI videos) | Stays **noindex and unlinked** on marketlube.in until ZAJEL's permission (pending #25) |
-| **Luxart Builders** (website, marketing, videos, ads, Instagram) and **Yesjay** (website only) | Brand slugs; Luxart is the first case study for Construction & Interiors |
-| **Hiline Developers** (first website, marketing, 2M+ organic Instagram views, villa sales) | Real-estate proof; the current Hiline site is never claimed |
-| **Big Deals Realtors** (location-shoot videos, ads, performance marketing) | Real-estate proof; developers named honestly, never as our clients |
-| **Work sliders, home rotation, navbar preview slider, closing CTA asking tile** | No LCP or layout-shift change; only real work on the live site; the navbar keeps its measured speed |
-| **/contact** redesign | Keeps title "Contact Marketlube: Calicut & the Gulf", one H1 with the same place, ContactPage schema, the lead pipeline |
-
-Each lands with a SEO-KEYWORDS row, sitemap entry, `llms.txt` line, OG card and a live-mode lint pass.
+| **H23 full re-audit**: phones from iPhone SE to Pro Max, Pixel, Galaxy, Fold, iPads, laptops to ultrawide, in Chromium and WebKit, plus Lighthouse | Its fixes go out in push 4, which must pass the live-mode lint |
+| **H25 content audit**, page by page and client by client | H22 closed three of its open items (Evergreen's "Brand Identity" title, the "23 brands" count, the home wall's Evergreen social tile opening the print page) and fixed VONA's share card; VONA's hub and home card image is still VONA's own site (open for the lead) |
+| **Push 4** | H23 and H25 fixes plus H22's site changes: JPEG share cards, the stats recount and its lint rule, Evergreen's rename, the footer's editorial-policy link, the `/work` H1, the IndexNow key file, the updated cutover check |
+| **Author approvals** (D10, 48 hours) | The drafts and refreshes in `docs/drafts/`, and the blog proof-links patch |
 
 ---
 
 ## 4. What is pending
 
 ### 4A. Blocks the cutover (founder)
-Numbers match `PENDING-FROM-FOUNDER.md`.
+Numbers match `PENDING-FROM-FOUNDER.md`. Each item now has a guide ready, so most are 5 to 15 minute tasks.
 
-| # | Item | Why it blocks |
-|---|---|---|
-| 1 | Resend API key, the lead inbox (`CONTACT_TO_EMAIL`), a sender on marketlube.in (`CONTACT_FROM_EMAIL`) | Leads must arrive by email from day one |
-| 30 | Lead register URL (`LEAD_WEBHOOK_URL`, e.g. a Google Sheet) | Hobby keeps server logs for 1 hour; the register is the durable record |
-| 2 | GA4 measurement ID and Clarity project ID (set GA4 retention to 14 months, #33) | No launch without measurement |
-| new | One real test lead received and logged | Proves the pipeline end to end |
-| 32 | Search Console (which Google account owns the existing verification record) and Bing Webmaster access | Sitemaps and indexing requests on launch day |
-| 3 | Move `marketlube.in` and `www` to the `marketlube-redesign` Vercel project | Only the founder's account can do it |
-| 29 | Uptime monitor on the founder's phone | The condition for staying on Vercel Hobby |
-| 27, 28 | Access inventory and the on-call person (default: Althameem, backup Fidal) | Runbook §2 |
-| 31 | Confirm `hello@marketlube.in` receives and is read | It is on every page |
-| runbook | Lower the DNS TTL 24 hours before | Runbook §4 |
+| # | Item | Why it blocks | Ready for it |
+|---|---|---|---|
+| 1 | Resend API key, the lead inbox (`CONTACT_TO_EMAIL`), a sender on marketlube.in (`CONTACT_FROM_EMAIL`) | Leads must arrive by email from day one | Runbook §4.2 |
+| 30 | Lead register URL (`LEAD_WEBHOOK_URL`) | Hobby keeps server logs for 1 hour; the register is the durable record | `docs/launch/lead-register.md`: paste, deploy, send the URL |
+| 2, 33 | GA4 measurement ID and Clarity project ID; GA4 retention set to 14 months | No launch without measurement | `docs/launch/measurement-setup.md` |
+| new | One real test lead received and logged | Proves the pipeline end to end | Runbook §6.3 |
+| 32 | Search Console and Bing Webmaster access | Sitemaps and indexing requests on launch day | Default: verify the domain property from the founder's own Google account with a second TXT record, so nobody has to find who owns the old one; Bing imports from Search Console (`measurement-setup.md`) |
+| 3 | Domain move | Only the founder's account can do it | Done 30 Sep 19:19: both domains are added to `marketlube-redesign` (pending verification). The switch is one `_vercel` TXT record in GoDaddy, added only after push 4, the IDs and email, and `NOINDEX` removed (runbook top note) |
+| 29 | Uptime monitor on the founder's phone | The condition for staying on Vercel Hobby | Runbook §8.3 |
+| 27, 28 | Access inventory and the on-call person (default: Althameem, backup Fidal) | Runbook §2 | Runbook §2 |
+| runbook | Lower the `www` TTL 24 hours before | Runbook §4.3 | |
+
+`hello@marketlube.in` was confirmed on 30 Sep (#31), so it no longer blocks.
 
 ### 4B. Unlocks more pages and stronger proof (founder, does not block DNS)
 
@@ -101,26 +105,33 @@ Numbers match `PENDING-FROM-FOUNDER.md`.
 |---|---|---|
 | 5, 23 | Client city for every Kerala project; project years | The two Calicut pages (`/web-design-company-calicut`, `/branding-agency-calicut`); real years on project pages |
 | 6 | Dated ranking screenshots (Clarix, Xale, ReelsBuddy) | "SEO Expert in Kerala" title on Althameem's page; "reported" claims become "checked" |
-| 4 | Claim and verify the Google Business Profile | Map pack, reviews programme |
+| 4 | Claim and verify the Google Business Profile | Map pack and the review programme; the copy pack is ready (`docs/launch/gbp-pack.md`), and review asks start 7–10 days after its edit session |
+| 21, 19 | The Maps listing's street format; the registered legal name | NAP matches GBP character for character, and citations start (`docs/launch/nap.md`, `citations.csv`); exact `legalName` |
+| none | Written client approval for the numbers on the case studies (`CONSENT-REGISTER.md` §1 asks, VONA first) | The Honesty lens goes green; VONA's approved cost per admission moves the performance pillar from P2 to P1 (SEO-KEYWORDS §1.2) |
+| 26 | Approve the blog byline split; it also covers signing off the drafts, the October refreshes and the proof-links patch | Keeps authorship honest; the D10 buffer of four approved posts |
 | 7, 20 | Author photos; confirm LinkedIn URLs | Stronger author entities |
 | 8 | Consented testimonials | The quote block on the live home page |
 | 9 | Evidence for ₹12Cr+ and 96% | The original headline stats |
 | 10, 36 | Real job openings; real careers benefits | Openings on `/careers` |
 | 11 | Price bands | Cost posts B6–B9 and "from" prices on GBP |
 | 12 | Work for healthcare, jewellery, beauty & wellness, fashion & textiles | Those industry pages go indexable |
-| 25 | ZAJEL's written permission | The ZAJEL case study goes live and indexable (UAE proof) |
-| 19, 21 | Registered legal name; the Maps listing's street format | Exact `legalName`; NAP matches GBP character for character |
-| 24 | Public YouTube IDs of films | VideoObject markup and video rich results |
-| 26 | Approve the blog byline split | Keeps authorship honest |
+| 24 | Public YouTube IDs of films | VideoObject markup on the video pillar |
 | 34 | Keep, noindex or delete the old client subdomains on marketlube.in | Clean domain before launch |
 | 22 | A native Arabic reviewer | Any Arabic content |
+| 18 | The "SIMLY ICONIC" lounge-chair film: whose it is | Its credit on `/ai-videos` |
+| none | Plan purchases: a geo-located rank tracker in launch week, `marketlube.ae` (holding page, noindex), a one-month backlink tool | Rank tracking from Kozhikode (EXECUTION-PLAN D9), the UAE track (D1, §2.5), the link gap pull (§10 budget) |
+| none | Client list with WhatsApp contacts | Review asks at every project close (`docs/launch/reviews-kit.md`) |
+
+ZAJEL's permission (#25) was resolved on 30 Sep: the founder approved publishing it, and the page is live and indexable. ZAJEL's own written approval is still worth asking for (consent register).
 
 ### 4C. Defaults already applied (reversible, no action needed unless the founder wants a change)
-Hosting stays on Vercel Hobby (accepted risk, uptime alerts, 24-hour Pro runbook) · Pepper Awards skipped for 2026 · testimonials hidden · no openings listed · countable stats · Calicut pages not built · analytics inert until IDs · contact form fallback to WhatsApp/email · ZAJEL noindex. Full log: `SEO-BUILD-STATUS.md` §3.
+Hosting stays on Vercel Hobby (accepted risk, uptime alerts, 24-hour Pro runbook) · Pepper Awards skipped for 2026 · testimonials hidden · no openings listed · countable stats, with "Brands partnered" recounted to 30 and linted · Calicut pages not built · analytics inert until IDs · contact form fallback to WhatsApp/email · Evergreen titled for its video work · JPEG share cards, VONA's from our own ads · no AI-referrer tag in the lead attribution (the register keeps the referrer host) · blog proof links held for the author's approval · Search Console verified from the founder's own account (#32). Full log: `SEO-BUILD-STATUS.md` §3 (D-1 to D-25).
 
 ### 4D. Code-side follow-ups
-- After today's case studies land: re-run the live-mode build and lint, and add their brand queries to the rank tracker at launch.
-- On cutover day: remove `NOINDEX` from Production, run the checks in `CUTOVER-RUNBOOK.md` §6, and switch `deploy-review.sh --prod` to need `CONFIRM_LIVE=1` for every live deploy (already in place).
+- Push 4: the H23 and H25 fixes plus H22's site changes, on a live-mode build whose SEO lint passes (H22's own live-mode check is in `SEO-BUILD-STATUS.md` §8.5).
+- Open for the lead from H25: VONA's hub and home card image is still vonasod.com (the share card and the Article image were fixed in H22).
+- On cutover day: delete `NOINDEX` from Production, run `scripts/agent-tools/cutover-check.sh` (it now expects ZAJEL published, JPEG share cards and the Evergreen redirect), submit the sitemaps, request the 15 URLs and the T+1 batch, then IndexNow (`--all`, then `--all --live`). From then on every push to `main` is a marketlube.in release: `deploy-git.sh` refuses `main` without `CONFIRM_LIVE=1`, and concepts are reviewed on preview branches.
+- After the author approves: apply `docs/proposals/blog-proof-links.patch`, and publish the approved drafts through the D10 flow.
 - Month 2: Lighthouse CI; ratchet the JavaScript budgets down.
 
 ---
@@ -166,7 +177,7 @@ UAE presence only if the day-180 gate passes (licence, office with signage, +971
 - **Wave 2 (months 4–6):** boost vs Ads Manager, a month of Instagram, corporate video ideas, ad film process, CRM cost, website redesign cost, packaging design cost and more.
 - **Cluster rule:** every P1 pillar gets ≥4 supporting posts by month 6.
 - **Link-earning assets:** first-party data studies (Kerala business website index, Calicut Business Profile audit, price survey, our own relaunch log).
-- **Case studies:** target six with client-approved numbers; VONA, Skymark, Bosq and the Clarix rebuild land today.
+- **Case studies:** 14 live on the review link since push 3 (seven new on 30 Sep, Clarix rebuilt, ZAJEL published), plus six brand studies. Target: six with client-approved numbers (the consent register's asks, VONA first).
 
 ---
 

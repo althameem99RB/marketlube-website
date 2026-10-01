@@ -1,0 +1,106 @@
+--- a/src/content/blog/click-to-whatsapp-ads-guide.md
++++ b/src/content/blog/click-to-whatsapp-ads-guide.md
+@@ -123,7 +123,7 @@
+ 
+ *Suggested service levels, not benchmarks. Set them against what your team can sustain.*
+ 
+-If your enquiries already scatter across staff phones, read our guide to [running sales through a WhatsApp CRM](/blog/whatsapp-crm-guide) before you scale spend.
++If your enquiries already scatter across staff phones, read our guide to [running sales through a WhatsApp CRM](/blog/whatsapp-crm-guide) before you scale spend. The same rule held in our 45-day Meta sprint for [VONA School of Design](/case-studies/vona-school-of-design): every enquiry from the ads went into one shared CRM with an owner, a stage and a next follow-up, and our team reports 50+ admissions from ₹1.5 lakh of ad spend.
+ 
+ ## How do you measure click-to-WhatsApp ads properly?
+ 
+--- a/src/content/blog/education-admission-marketing-kerala.md
++++ b/src/content/blog/education-admission-marketing-kerala.md
+@@ -48,6 +48,8 @@
+ 
+ **Fix the course pages.** Each course needs its own page, not a PDF brochure. Include eligibility, duration, fees (or a clear fee range), affiliation and approvals, scholarships, hostel and transport, and placement information you can substantiate. Add a section written for parents, and publish key pages in both Malayalam and English.
+ 
++Pages built around one course and one place are also what students find in search. In our dated check of 28 September 2026 (a US web index), a college guide on the site we built for Clarix Education was the first result for "best BCA colleges in Trivandrum"; [the Clarix Education case study](/case-studies/clarix) shows every ranking with its date and label.
++
+ **Design the lead forms.** Ask only what a counsellor needs for the first call:
+ 
+ - Course of interest
+@@ -71,6 +73,8 @@
+ 
+ Keep a small search budget on your brand name and core course terms such as "BCom colleges in Kozhikode", so early searchers find you rather than a competitor bidding on your name.
+ 
++A new institution with no name to search for yet can lean on Meta entirely. For [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut, we ran a 45-day Meta sprint on video ads we made, and our team reports 50+ admissions from ₹1.5 lakh of ad spend.
++
+ ### Days 61–90: convert
+ 
+ This is when results land and families decide in days, not weeks.
+@@ -104,7 +108,7 @@
+ 3. **Record lost reasons** in fixed categories: fees, distance, course not offered, chose a competitor, not eligible. These tell you what to fix next year.
+ 4. **Report cost per enrolment by source,** not cost per lead. A cheap lead source that never enrols is the most expensive one you have.
+ 
+-If your enquiries already arrive mostly on WhatsApp, our guide to [running a WhatsApp CRM](/blog/whatsapp-crm-guide) explains how to move chats out of personal phones into a shared, tracked inbox. For larger institutes with several campuses, [a custom admissions CRM](/services/crm-development) can link counsellors, the application form and fee payment in one place.
++If your enquiries already arrive mostly on WhatsApp, our guide to [running a WhatsApp CRM](/blog/whatsapp-crm-guide) explains how to move chats out of personal phones into a shared, tracked inbox. For larger institutes with several campuses, [a custom admissions CRM](/services/crm-development) can link counsellors, the application form and fee payment in one place. [Skymark Education](/case-studies/skymark-education), a Kerala study abroad brand, ran its leads on a custom CRM we built before moving to [Xale](/case-studies/xale), the CRM from our own house, where it has now worked for two years.
+ 
+ ## What follow-up rules stop leads going cold?
+ 
+--- a/src/content/blog/generative-engine-optimization-guide.md
++++ b/src/content/blog/generative-engine-optimization-guide.md
+@@ -78,7 +78,7 @@
+ - **An open door for crawlers.** A real XML sitemap, and a robots.txt that explicitly allows the main search and AI crawlers.
+ - **An llms.txt file.** A plain summary of who we are and our key pages. Google says it doesn't need one; it costs nothing to publish.
+ 
+-We won't claim results we haven't measured yet. We'll report what changes once there is enough data to say something honest.
++We won't claim results we haven't measured yet. We'll report what changes once there is enough data to say something honest. For a product we already have data on, see [the Xale CRM case study](/case-studies/xale): every ranking there is dated and labelled, from a checked first place on Bing India for its own name to a ChatGPT recommendation our team reports but hasn't yet checked.
+ 
+ ## Should you allow AI crawlers or block them?
+ 
+--- a/src/content/blog/how-to-choose-digital-marketing-agency.md
++++ b/src/content/blog/how-to-choose-digital-marketing-agency.md
+@@ -78,7 +78,7 @@
+ 5. **Judge their own marketing.** An agency selling SEO should have a fast, useful website. One selling reels should have reels worth watching.
+ 6. **Start with a paid audit or pilot.** A short, paid audit or a 90-day pilot with clear goals is a better test than any pitch deck.
+ 
+-Apply the same test to us. Our [portfolio of projects](/work) and [the team behind them](/about) are where to start.
++Apply the same test to us. Our [case studies](/case-studies), which say which results we checked and which our team reports, our [portfolio of projects](/work) and [the team behind them](/about) are where to start.
+ 
+ ## What should go into the contract?
+ 
+--- a/src/content/blog/meta-ads-vs-google-ads-kerala.md
++++ b/src/content/blog/meta-ads-vs-google-ads-kerala.md
+@@ -66,6 +66,8 @@
+ | D2C and e-commerce | Meta for prospecting | New products need discovery | Google Shopping or Performance Max for product searches |
+ | Home services and B2B | Google Search | Buyers search for a solution when they need it | Meta remarketing to past visitors |
+ 
++A new institution is the clearest case for starting on Meta, because nobody searches for its name yet. [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut, put its ₹1.5 lakh of ad spend on Meta in a 45-day sprint, and our team reports 50+ admissions.
++
+ For online stores, the split between discovery and search is the whole game. Our notes on [marketing for D2C and e-commerce brands](/industries/retail-ecommerce) go deeper on feeds, catalogue ads and return-on-ad-spend targets.
+ 
+ Two regulatory notes change the plan in some industries. Kerala real estate ads must carry the project's K-RERA registration number and the Authority's website under Section 11(2) of the RERA Act, which limits how "teaser" a launch campaign can be. Healthcare ads face both platform policies and Indian medical-advertising rules, so patient testimonials, cure claims and before-and-after images are best left out. Search, which answers a question the patient has already asked, tends to be the safer first channel for clinics.
+--- a/src/content/blog/real-estate-crm-kerala.md
++++ b/src/content/blog/real-estate-crm-kerala.md
+@@ -27,7 +27,7 @@
+ - **Families decide together.** The buyer paying from the Gulf, the parent who visits the site in Kerala and the sibling who checks the paperwork are one deal, not three leads.
+ - **Demand is seasonal.** Many launches and offers are timed around Onam and Vishu, NRI families tend to visit during Gulf school holidays and in December, and the monsoon slows site visits. Your CRM has to hold warm leads for months without losing context.
+ 
+-Portal and ad leads cost real money. When nobody can say which ones turned into site visits, the marketing budget is guesswork.
++Portal and ad leads cost real money. When nobody can say which ones turned into site visits, the marketing budget is guesswork. The same goes for enquiries from Instagram and video. For [Hiline Developers](/case-studies/hiline-developers), a Calicut builder, our team reports 2 million+ organic Instagram views and enquiries that mostly converted, and for [Big Deals Realtors](/case-studies/big-deals-realtors) we shot property videos on location and ran the ads behind them. Either way, the enquiries pay off only when each one is logged and followed up.
+ 
+ ## What should a real estate CRM track, stage by stage?
+ 
+--- a/src/content/blog/short-form-video-formats-gulf.md
++++ b/src/content/blog/short-form-video-formats-gulf.md
+@@ -72,7 +72,7 @@
+ - *"It's 45 degrees outside. Here's what's still cold in my bag at 4 pm."* (only if it is true of your product)
+ - *"Ten seconds, no mirror: the abaya pin that doesn't slip."*
+ 
+-Show the product in the first two seconds and end on the price or the offer.
++Show the product in the first two seconds and end on the price or the offer. When a product is easier to render than to film, 3D works too: the office chair films we made for [Bosq](/case-studies/bosq) are vertical 3D product films, each under 40 seconds.
+ 
+ ### 3. The creator review
+ 
+--- a/src/content/blog/website-development-cost-kerala.md
++++ b/src/content/blog/website-development-cost-kerala.md
+@@ -50,6 +50,8 @@
+ 
+ Design is where cheap and custom sites differ most. A template gives you someone else's layout decisions. Proper [UI/UX design](/services/ui-ux-design) starts from what your visitors need to find and do, which is why a well-designed page often converts better than a prettier one.
+ 
++To see what those line items become, look at the site we designed and built for [Luxart Builders](/case-studies/luxart-builders), a Calicut home builder, and the one we built for [Yesjay Associates](/case-studies/yesjay), a chartered accountancy firm, with a page for each of its 14 services and forms that sort every enquiry by service.
++
+ ## WordPress, Shopify or custom Next.js: how do the costs compare?
+ 
+ Build cost is only the first bill. Hosting, upkeep and platform fees continue for as long as the site is live.

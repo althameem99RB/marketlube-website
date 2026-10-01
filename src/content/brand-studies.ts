@@ -10,7 +10,9 @@
  *   property", "the restaurant" or "our staff".
  * - Welt International is a PROPOSAL: labelled as one, noindex, never "launched".
  * - Page images were redacted at export (phones, emails, names, QR codes, CR
- *   numbers). Don't re-crop from the source PDFs.
+ *   numbers). Don't re-crop from the source PDFs. Exception: TBJ, which the
+ *   founder cleared to show in full and unblurred (30 Sep 2026: "yes show it
+ *   all, need not blur it"), live photography and the artist's likeness included.
  * - `founderChecks` lists what the founder still has to confirm (not rendered).
  */
 import type { IndustrySlug, ServiceSlug } from "@/content/types";
@@ -22,6 +24,8 @@ export type BrandPageRole =
   | "palette"
   | "type"
   | "devices"
+  /** the book's own photography (TBJ's live pages): a block closing the System section */
+  | "photo"
   | "story"
   | "application";
 
@@ -54,7 +58,9 @@ export type BrandFace = {
   family: string;
   role: string;
   /** a live specimen, only for families served by next/font/google */
-  live?: "lora";
+  live?: "lora" | "raleway";
+  /** the specimen's sample line, set in the live face (copy from the book) */
+  sample?: string;
 };
 
 export type BrandStudy = {
@@ -66,6 +72,8 @@ export type BrandStudy = {
   kind: "Brand identity" | "Brand guidelines" | "Brand book" | "Brand proposal";
   proposal?: boolean;
   noindex?: boolean;
+  /** ISO date the study went on the site: the work sliders show new work first by it (set it on every new study) */
+  added?: string;
   industry: { label: string; slug?: IndustrySlug };
   location?: string;
   /** market page for the credits, when the book states a place */
@@ -81,12 +89,16 @@ export type BrandStudy = {
   idea: string[];
   logo: string[];
   palette: BrandSwatch[];
+  /** the book states no colour values, so the swatches are sampled from its artwork (the heading says so) */
+  paletteSampled?: boolean;
   paletteNote?: string;
   typography: BrandFace[];
   typeNote?: string;
   devices: string[];
   applications: string[];
   pages: BrandPage[];
+  /** heading and intro for the "photo" pages' block (System section) */
+  photography?: { title: string; note: string };
   /** CSS object-position for the thumb where a centred crop cuts the subject (default "50% 50%") */
   thumbPosition?: string;
   /** primary brand colour + the ink that reads on it */
@@ -108,6 +120,7 @@ const dir = (slug: string) => `/case-studies/branding/${slug}`;
 
 const damascas: BrandStudy = {
   slug: "damascas",
+  added: "2026-09-29",
   name: "Damascas",
   word: "Damascas",
   kind: "Brand guidelines",
@@ -149,7 +162,7 @@ const damascas: BrandStudy = {
   typography: [
     { family: "Vonca", role: "The hook: main titles, headlines, menu section titles, poster headlines." },
     { family: "Gotham", role: "Things to scan quickly: sub-categories, menu prices, navigation, signage, buttons." },
-    { family: "Lora", role: "Things to read and feel: menu descriptions, the brand story, captions, letterheads.", live: "lora" },
+    { family: "Lora", role: "Things to read and feel: menu descriptions, the brand story, captions, letterheads.", live: "lora", sample: "Crafting moments through taste." },
   ],
   devices: [
     "A wave-scroll pattern of fine line-art ocean swirls, teal on teal or gold on teal, used as border bands and full-bleed texture.",
@@ -195,7 +208,8 @@ const damascas: BrandStudy = {
   ink: "#ffffff",
   accent2: "#e9b47a",
   ink2: "#0b0d12",
-  services: ["branding", "social-media-marketing"],
+  // the book's social and story templates are part of the identity; we ran no feed for Damascas
+  services: ["branding"],
   seo: {
     title: "Damascas restaurant brand identity case study",
     description:
@@ -211,6 +225,7 @@ const damascas: BrandStudy = {
 
 const ynad: BrandStudy = {
   slug: "ynad-mount-resort",
+  added: "2026-09-29",
   name: "Ynad Mount Resort",
   word: "Ynad",
   kind: "Brand guidelines",
@@ -306,6 +321,7 @@ const ynad: BrandStudy = {
 
 const tagus: BrandStudy = {
   slug: "tagus-global",
+  added: "2026-09-29",
   name: "Tagus Global",
   // the collage's facade tile sits left: a centred crop on narrow tiles read "agus Global"
   thumbPosition: "20% 50%",
@@ -401,11 +417,14 @@ const tagus: BrandStudy = {
 
 const clarix: BrandStudy = {
   slug: "clarix-education",
+  added: "2026-09-29",
   name: "Clarix Education",
   word: "Clarix",
   kind: "Brand identity",
   industry: { label: "Education consultancy", slug: "education" },
-  location: "India",
+  // its offices, as the Clarix case study and the /work SEO entry give them (the book says it serves students across India)
+  location: "Kochi and Calicut, Kerala",
+  market: { label: "Kerala", href: "/digital-marketing-agency-kerala" },
   kicker: "Brand identity for an education consultancy",
   oneLiner:
     "A brand identity for a college-admissions and career-guidance consultancy: a purple wordmark that steps up like progress and opens like a book.",
@@ -431,7 +450,7 @@ const clarix: BrandStudy = {
   typography: [
     { family: "Ronta", role: "The primary logo font." },
     { family: "NewBlack", role: "Titles and headlines." },
-    { family: "Secondary sans", role: "The EDUCATION tagline and paragraph text, as set on the book's type page." },
+    { family: "Raleway", role: "The EDUCATION tagline and paragraph text.", live: "raleway", sample: "Our goal is to guide every student towards success." },
   ],
   devices: [
     "Flat, confident fields of Clarix Purple and white. No gradients, textures or patterns.",
@@ -456,7 +475,7 @@ const clarix: BrandStudy = {
     { src: `${dir("clarix-education")}/05-logo-concept.webp`, width: 1800, height: 1157, role: "logo", caption: "The concept: a step between the \"r\" and the \"i\" for progress, and an open book inside the \"x\"." },
     { src: `${dir("clarix-education")}/06-palette.webp`, width: 1800, height: 1157, role: "palette", caption: "Primary purple #513392 and secondary white #FFFFFF, plus a black-and-white pair for one-colour use." },
     { src: `${dir("clarix-education")}/07-logo-usage.webp`, width: 1800, height: 1157, role: "logo", caption: "Four approved colourways: purple on white, white on purple, black on white, white on black." },
-    { src: `${dir("clarix-education")}/08-type.webp`, width: 1800, height: 1157, role: "type", caption: "The type page: Ronta for the logo, NewBlack for headlines, a secondary sans for the tagline and paragraphs." },
+    { src: `${dir("clarix-education")}/08-type.webp`, width: 1800, height: 1157, role: "type", caption: "The type page: Ronta for the logo, NewBlack for headlines, Raleway for the tagline and paragraphs." },
     { src: `${dir("clarix-education")}/09-mascots.webp`, width: 1800, height: 1157, role: "devices", caption: "The mascot family under the line \"Guiding Students With Clarity\"." },
     { src: `${dir("clarix-education")}/10-app-icon.webp`, width: 1800, height: 1157, role: "application", caption: "The app icon as a solid purple tile and as a white outline on purple." },
     { src: `${dir("clarix-education")}/11-app-mockup.webp`, width: 1800, height: 1157, role: "application", caption: "Mockup: the icon at home-screen size on a phone." },
@@ -479,22 +498,22 @@ const clarix: BrandStudy = {
     description:
       "How we built the Clarix Education identity: a purple wordmark with a step for progress and a book in the x, plus an app icon, mascots and stationery.",
   },
-  founderChecks: [
-    "The book spells the secondary font 'Railway'; it looks like Raleway. Confirm before naming it (then a live Raleway specimen can be switched on).",
-  ],
+  // The book's type page spells the secondary face "Railway": a typo for Raleway (founder, 30 Sep 2026), named Raleway here, with a live specimen.
+  founderChecks: [],
 };
 
 /* ───────────────────────── TBJ — The Baby Jean ───────────────────────── */
 
 const tbj: BrandStudy = {
   slug: "tbj",
+  added: "2026-09-29",
   name: "TBJ (The Baby Jean)",
   word: "TBJ",
   kind: "Brand book",
   industry: { label: "Music & entertainment" },
   kicker: "Brand book for the rapper The Baby Jean",
   oneLiner:
-    "A brand book for the rapper Baby Jean: a slanted TBJ monogram with a bull cut into the B, a green, cream and charcoal palette and a star-grid pattern, run across gig posters, merch, tickets and streaming art.",
+    "A brand book for the rapper The Baby Jean: a slanted TBJ monogram with a bull cut into the B, a green, cream and charcoal palette and a star-grid pattern, run across gig posters, merch, tickets and streaming art.",
   teaser: "A slanted monogram with a bull cut into the B, for a rapper's stage, merch and streaming world.",
   line: "Misfits build their own space.",
   brief: [
@@ -550,27 +569,40 @@ const tbj: BrandStudy = {
     { src: `${dir("tbj")}/05-palette.webp`, width: 1800, height: 1168, role: "palette", caption: "Three colours: cream #EEEBD9, deep green #045842 and charcoal #282B2A." },
     { src: `${dir("tbj")}/06-typography.webp`, width: 1800, height: 1168, role: "type", caption: "TGS Perfect Condensed for headings, Helvetica for sub-heads and body." },
     { src: `${dir("tbj")}/07-pattern.webp`, width: 1800, height: 660, role: "devices", caption: "The star grid: circles on a grid whose gaps form four-point stars, run in cream, charcoal and green.", redacted: "Cropped to the pattern band (third-party watermark removed)" },
-    { src: `${dir("tbj")}/08-business-cards.webp`, width: 1800, height: 1168, role: "application", caption: "Business cards: cream monogram on green fronts, green monogram on cream backs.", redacted: "Phone, web, email and QR codes blurred" },
+    // the book's live pages (pp. 3, 8, 14, 19, 20, 31, 32), in book order; shown with the founder's clearance (30 Sep 2026)
+    { src: `${dir("tbj")}/14-live-stage.webp`, width: 1800, height: 1168, role: "photo", caption: "The artist in a white puffer under stage-light beams, phones raised in the crowd, with the three brand colours as a band along the foot." },
+    { src: `${dir("tbj")}/15-live-portrait.webp`, width: 1800, height: 1168, role: "photo", caption: "A black-and-white close-up on stage: mic in hand, a TBJ pendant on the chain." },
+    { src: `${dir("tbj")}/16-live-gold.webp`, width: 1800, height: 1168, role: "photo", caption: "A warm, gold-toned stage shot, framed across a split ground of charcoal and green." },
+    { src: `${dir("tbj")}/17-live-lasers.webp`, width: 1800, height: 1168, role: "photo", caption: "Laser beams over the stage and hands up in the crowd, the frame stamped with the white monogram." },
+    { src: `${dir("tbj")}/18-live-collage.webp`, width: 1800, height: 1168, role: "photo", caption: "A collage of show photography on flat green, two frames stamped with the white monogram." },
+    { src: `${dir("tbj")}/19-live-screen.webp`, width: 1800, height: 1168, role: "photo", caption: "The monogram on the stage screen behind the artist, over a crowd of raised phones." },
+    { src: `${dir("tbj")}/20-live-crowd.webp`, width: 1800, height: 1168, role: "photo", caption: "Fans reaching up to the stage, then a green-toned crowd photo with the artist at the front." },
+    { src: `${dir("tbj")}/08-business-cards.webp`, width: 1800, height: 1168, role: "application", caption: "Business cards: cream monogram on green fronts, green monogram on cream backs." },
     { src: `${dir("tbj")}/09-gig-poster.webp`, width: 1800, height: 1168, role: "application", caption: "A TBJ LIVE gig poster mockup: green-duotone portrait over the star grid, with the boxed LIVE tag." },
     { src: `${dir("tbj")}/10-billboard.webp`, width: 1800, height: 1168, role: "application", caption: "Billboard mockup: a condensed NEXT GEN CYPHER headline over a crew shot, the monogram in a solid green block." },
-    { src: `${dir("tbj")}/11-ticket.webp`, width: 1800, height: 1168, role: "application", caption: "A TBJ LIVE ticket mockup in the green duotone, with the monogram and LIVE tag.", redacted: "QR code blurred" },
+    { src: `${dir("tbj")}/11-ticket.webp`, width: 1800, height: 1168, role: "application", caption: "A TBJ LIVE ticket mockup in the green duotone, with the monogram and LIVE tag." },
     { src: `${dir("tbj")}/12-tote.webp`, width: 1800, height: 1168, role: "application", caption: "Tote mockup: a halftone green print on cream canvas, with loose four-point sparks." },
     { src: `${dir("tbj")}/13-streaming.webp`, width: 1800, height: 1168, role: "application", caption: "Streaming artwork mockup: an 'Audio Jukebox' cover in a desktop player." },
   ],
+  photography: {
+    title: "The live pages",
+    note: "Live photography from the book: stage-light beams, raised phones and a black-and-white close-up, with the monogram stamped on frames and lit up on the stage screen.",
+  },
   accent: "#045842",
   ink: "#ffffff",
   accent2: "#EEEBD9",
   ink2: "#045842",
-  services: ["branding", "social-media-marketing"],
+  // the book's story templates and thumbnails are part of the identity; we ran no feed for TBJ
+  services: ["branding"],
   seo: {
     title: "TBJ (The Baby Jean) rapper brand book",
     description:
       "The Baby Jean's brand book: a TBJ monogram with a bull cut into the B, a green, cream and charcoal palette and a star grid, on posters, merch and tickets.",
   },
+  // Cleared 30 Sep 2026 (founder: "yes show it all, need not blur it"): the artist's likeness, the live pages and the unblurred cards and ticket.
   founderChecks: [
-    "The pages carry the artist's likeness and live photography: confirm we're cleared to show them on marketlube.in.",
     "Mockup event copy (Vancouver, Beach · Calicut, ticket numbers) and titles (TBJ LIVE, NEXT GEN CYPHER) are not presented as real events or releases.",
-    "Third-party marks inside mockups (Spotify UI, Paytm/UPI, DIVINETHREADS): no partnership implied.",
+    "Third-party marks inside mockups and photos (Spotify UI, Paytm/UPI, DIVINETHREADS, a Corteiz tank top, Pakka Local watermarks and stage signs): no partnership implied, and the live captions name no event, venue or date.",
   ],
 };
 
@@ -578,6 +610,7 @@ const tbj: BrandStudy = {
 
 const welt: BrandStudy = {
   slug: "welt-international",
+  added: "2026-09-29",
   name: "Welt International",
   word: "Welt",
   kind: "Brand proposal",
@@ -607,6 +640,7 @@ const welt: BrandStudy = {
     { name: "Paper White", hex: "#F4F4F4", role: "The wordmark and descriptor on navy.", tier: "core" },
     { name: "Slate Grey", hex: "#AEB4C2", role: "The supporting symbol drawings: plane, book, figure.", tier: "support" },
   ],
+  paletteSampled: true,
   paletteNote: "The proposal states no colour values. These are sampled from flat areas of the artwork.",
   typography: [
     { family: "Custom lettering", role: "The WELT wordmark, drawn rather than typeset." },

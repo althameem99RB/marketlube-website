@@ -267,14 +267,22 @@ export function CaseUsedBy({ cs, orgs }: { cs: CaseStudy; orgs: NonNullable<Case
       {alsoClients.length > 0 && (
         <p className={cn("mt-3 flex flex-wrap items-center text-[0.875rem] text-fg-3", many ? "gap-x-5" : "gap-x-2")}>
           <span className={cn(many && "basis-full sm:basis-auto sm:pr-1")}>
-            Separately,{" "}
-            {alsoClients.map((o, k) => (
-              <Fragment key={o.name}>
-                {k > 0 ? (k === alsoClients.length - 1 ? " and " : ", ") : null}
-                <span className="text-fg-2">{o.name}</span>
-              </Fragment>
-            ))}{" "}
-            {many ? "are also Marketlube clients." : "is also a Marketlube client."}
+            {/* phones: the links below already name them, so the sentence shortens to a label (read out in full) */}
+            <span className={cn(many && "max-md:sr-only")}>
+              Separately,{" "}
+              {alsoClients.map((o, k) => (
+                <Fragment key={o.name}>
+                  {k > 0 ? (k === alsoClients.length - 1 ? " and " : ", ") : null}
+                  <span className="text-fg-2">{o.name}</span>
+                </Fragment>
+              ))}{" "}
+              {many ? "are also Marketlube clients." : "is also a Marketlube client."}
+            </span>
+            {many ? (
+              <span aria-hidden className="md:hidden">
+                Also Marketlube clients:
+              </span>
+            ) : null}
           </span>
           {alsoClients.map((o) => (
             <Link

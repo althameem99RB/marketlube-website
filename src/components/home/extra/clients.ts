@@ -15,7 +15,8 @@ export const CLIENT_LOOK: Record<string, { href: string; kind: string; label?: s
   "Skymark Education": { href: "/case-studies/skymark-education", kind: "Video, ads & CRM", label: "video, Meta ads and CRM case study" },
   // The case study carries the checked follower counts; /work/willmount-social stays in the /work archive
   Willmount: { href: "/case-studies/willmount", kind: "Social media" },
-  Evergreen: { href: "/work/evergreen-brand-print", kind: "Brand & print" },
+  // The whole engagement (founder, 30 Sep 2026): videos, marketing and ads, social media, Google Workspace and print
+  Evergreen: { href: "/work/evergreen-video-ads-print", kind: "Video, ads & print", label: "videos, ads and print case study" },
   "Moto Craze": { href: "/work/moto-craze-brand-identity", kind: "Brand identity" },
   "Tea Today": { href: "/work/tea-today-brand-identity", kind: "Brand identity" },
   // Our client, and on Xale CRM too: the strip captions it with what we made

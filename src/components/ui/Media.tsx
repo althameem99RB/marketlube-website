@@ -22,6 +22,9 @@ export function Media({
   fit?: "cover" | "contain";
 }) {
   const item = media[id];
+  // A still may name its own crop anchor (a website screenshot: "left top", so a hero line is
+  // never cut mid-word). Read loosely: media.ts adds the optional field.
+  const position = "position" in item && typeof item.position === "string" ? item.position : undefined;
   if (item.kind === "video") {
     return <InViewVideo id={id} className={cn("absolute inset-0 size-full", fit === "cover" ? "object-cover" : "object-contain", className)} />;
   }
@@ -33,6 +36,7 @@ export function Media({
       sizes={sizes}
       priority={priority}
       className={cn(fit === "cover" ? "object-cover" : "object-contain", className)}
+      style={position ? { objectPosition: position } : undefined}
     />
   );
 }

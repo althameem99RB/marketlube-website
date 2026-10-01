@@ -15,7 +15,7 @@ import { applyHref } from "./Openings";
 const STEPS = ["Send your work", "Meet the team", "Decide together"];
 
 const textLink =
-  "inline-flex min-h-11 items-center gap-2 font-medium underline decoration-[#0b0d12]/30 underline-offset-4 transition-colors duration-hover ease-hover hover:decoration-[#0b0d12]";
+  "relative inline-flex min-h-11 items-center gap-2 font-medium underline decoration-[#0b0d12]/30 underline-offset-4 transition-colors duration-hover ease-hover hover:decoration-[#0b0d12]";
 
 export function ApplyBand() {
   return (
@@ -53,11 +53,14 @@ export function ApplyBand() {
             />
           </a>
           <div className="flex flex-wrap gap-x-6 text-[0.9375rem]">
-            <a href={site.social.linkedin} className={textLink}>
+            {/* off-site: a new tab, as in the footer */}
+            <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className={textLink}>
               <SocialIcon name="linkedin" className="size-4" /> LinkedIn
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <a href={site.social.instagram} className={textLink}>
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className={textLink}>
               <SocialIcon name="instagram" className="size-4" /> Instagram
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
           <p className="text-[0.875rem] leading-relaxed text-[#0b0d12]/75 lg:text-right">

@@ -22,7 +22,7 @@
  *     (siteCaptureEvidence[slug].edits says what).
  *   - domain is the label for a browser bar; href is the public site.
  *   - Images are tall WebPs in /public, so the site's loader serves width
- *     variants (320, 640, 960) in production: pass sizes, set width and
+ *     variants (320 to 1080 wide) in production: pass sizes, set width and
  *     height from here (no layout shift), load lazy, never priority (a
  *     capture is never the LCP).
  *   - desktop: a 1440 x 900 CSS px browser, image 1200 px wide.
@@ -54,6 +54,12 @@ export type SiteCaptureShot = {
   cut: boolean;
   /** Image px of a solid top header a frame may pin; 0 = don't pin */
   pinHeader: number;
+  /**
+   * The site's own bar fixed at the bottom of the screen (a phone's shortcut
+   * bar), captured alone with a transparent surround: a frame pins it over
+   * the scrolling page (bottom: image px up from the screen's bottom edge)
+   */
+  bar?: { src: string; width: number; height: number; bottom: number };
   /** Colour at the top of the page, for the frame while the image loads */
   bg: string;
   alt: string;
@@ -190,75 +196,34 @@ export const siteCaptures: readonly SiteCapture[] = [
     "desktop": {
       "src": "/work/scroll/reelsbuddy-desktop.webp",
       "width": 1200,
-      "height": 5238,
-      "bytes": 382748,
+      "height": 4266,
+      "bytes": 291516,
       "viewport": {
         "width": 1440,
         "height": 900
       },
-      "pageShown": 6285,
-      "pageTotal": 6285,
+      "pageShown": 5119,
+      "pageTotal": 5119,
       "cut": false,
       "pinHeader": 0,
       "bg": "#15130f",
-      "alt": "The reelsbuddy.co.in home page on a desktop: 'Best Reel Creation Agency in Kerala' above a row of client reels, then presenters and offers, the studio, the gear, packages, client videos, insights and the footer"
+      "alt": "The reelsbuddy.co.in home page on a desktop: 'Best Reel Creation Agency in Kerala' above a row of sample reels, then presenters and offers, the studio, the gear, packages, insights and the footer"
     },
     "mobile": {
       "src": "/work/scroll/reelsbuddy-mobile.webp",
       "width": 780,
-      "height": 6492,
-      "bytes": 266832,
+      "height": 5604,
+      "bytes": 217680,
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "pageShown": 3246,
-      "pageTotal": 5900,
+      "pageShown": 2802,
+      "pageTotal": 5079,
       "cut": true,
       "pinHeader": 0,
       "bg": "#151310",
-      "alt": "The reelsbuddy.co.in home page on a phone: 'Best Reel Creation Agency in Kerala', client reels, presenters and offers, and the studio"
-    }
-  },
-  {
-    "slug": "diyes",
-    "brand": "DiYES International",
-    "domain": "admission.diyesinternational.edu.in",
-    "href": "https://admission.diyesinternational.edu.in/",
-    "captured": "2026-09-30",
-    "work": "Admissions page designed and built by Marketlube",
-    "caseStudy": "diyes",
-    "desktop": {
-      "src": "/work/scroll/diyes-desktop.webp",
-      "width": 1200,
-      "height": 6013,
-      "bytes": 372400,
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "pageShown": 7216,
-      "pageTotal": 14793,
-      "cut": true,
-      "pinHeader": 0,
-      "bg": "#363434",
-      "alt": "The DiYES International admissions page on a desktop: 'The curriculum took 5 years to build. Your child gets it from day one.' over a pupil speaking at a podium, then accreditation, why parents choose DiYES, the campus film, programmes from toddlers to Grade 6 and the campus gallery"
-    },
-    "mobile": {
-      "src": "/work/scroll/diyes-mobile.webp",
-      "width": 780,
-      "height": 6408,
-      "bytes": 257462,
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "pageShown": 3204,
-      "pageTotal": 19002,
-      "cut": true,
-      "pinHeader": 0,
-      "bg": "#3c3437",
-      "alt": "The DiYES International admissions page on a phone: the hero, accreditation and why parents choose DiYES"
+      "alt": "The reelsbuddy.co.in home page on a phone: 'Best Reel Creation Agency in Kerala', sample reels, presenters and offers, and the studio"
     }
   },
   {
@@ -394,30 +359,30 @@ export const siteCaptures: readonly SiteCapture[] = [
     "desktop": {
       "src": "/work/scroll/yesjay-desktop.webp",
       "width": 1200,
-      "height": 5471,
-      "bytes": 397392,
+      "height": 5076,
+      "bytes": 358730,
       "viewport": {
         "width": 1440,
         "height": 900
       },
-      "pageShown": 6565,
-      "pageTotal": 6565,
+      "pageShown": 6091,
+      "pageTotal": 6091,
       "cut": false,
       "pinHeader": 0,
-      "bg": "#8a8882",
+      "bg": "#737c86",
       "alt": "The yesjay.in home page on a desktop: a hero film under 'Kerala's Leading Consultancy', the purpose line, services, industries, life at Yesjay, a client film, insights, FAQs and the yellow consultation band"
     },
     "mobile": {
       "src": "/work/scroll/yesjay-mobile.webp",
       "width": 780,
-      "height": 6854,
-      "bytes": 139228,
+      "height": 7214,
+      "bytes": 198982,
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "pageShown": 3427,
-      "pageTotal": 9377,
+      "pageShown": 3607,
+      "pageTotal": 8754,
       "cut": true,
       "pinHeader": 0,
       "bg": "#000000",
@@ -474,7 +439,7 @@ export const siteCaptures: readonly SiteCapture[] = [
     "caseStudy": "zajel",
     "gate": "zajel",
     "desktop": {
-      "src": "/work/scroll/zajel-desktop.webp",
+      "src": "/work/scroll/zajel-desktop-871ab68ca18616302123.webp",
       "width": 1200,
       "height": 6574,
       "bytes": 437166,
@@ -490,7 +455,7 @@ export const siteCaptures: readonly SiteCapture[] = [
       "alt": "ZAJEL's new website on a desktop: 'Intelligent Movement, Nationwide and Beyond' over a green ZAJEL parcel, then logistics services, security, the four steps, news, the app, certifications and projects"
     },
     "mobile": {
-      "src": "/work/scroll/zajel-mobile.webp",
+      "src": "/work/scroll/zajel-mobile-d42ca4c3573eeaa6cf1d.webp",
       "width": 780,
       "height": 7164,
       "bytes": 263832,
@@ -502,6 +467,12 @@ export const siteCaptures: readonly SiteCapture[] = [
       "pageTotal": 11454,
       "cut": true,
       "pinHeader": 0,
+      "bar": {
+        "src": "/work/scroll/zajel-mobile-bar-ff64a07e11aca0cbb992.webp",
+        "width": 780,
+        "height": 208,
+        "bottom": 4
+      },
       "bg": "#fafcfa",
       "alt": "ZAJEL's new website on a phone: 'Intelligent Movement, Nationwide and Beyond', shipment tracking and the logistics services"
     }
@@ -522,12 +493,7 @@ export const siteCaptureEvidence: Readonly<Record<string, SiteCaptureEvidence>> 
   "reelsbuddy": {
     "evidence": "Marketlube's own video production brand: the footer reads \"A Marketlube Company\" and links to marketlube.in (docs/research/reelsbuddy.md).",
     "seen": "2026-09-30: page text \"A Marketlube Company\"",
-    "edits": "Phone numbers, email addresses, chat bubbles and popups hidden"
-  },
-  "diyes": {
-    "evidence": "Founder: we designed and built the 2026–27 admissions landing page and run its ads and video (docs/research/diyes-landing.md). Only this page: the main school site diyesinternational.edu.in is another agency's (Intersmart).",
-    "seen": "2026-09-30: no Marketlube credit in the page text",
-    "edits": "Phone numbers, email addresses, chat bubbles and popups hidden. The timed enquiry popup, the seats ticker and the phone call bar are hidden"
+    "edits": "Phone numbers, email addresses, chat bubbles and popups hidden. Left out: the client testimonials carousel (private names, unverifiable quotes, docs/research/reelsbuddy.md) and the \"why us\" band with ReelsBuddy's own figures; its \"#1\" and \"1000+ brands\" claims and the names on its sample reels hidden in place"
   },
   "healthy-sugar": {
     "evidence": "Founder-reported: we built the WooCommerce store (docs/research/ecommerce.md; project healthy-sugar-company-ecommerce). No credit on the site.",
@@ -547,7 +513,7 @@ export const siteCaptureEvidence: Readonly<Record<string, SiteCaptureEvidence>> 
   "yesjay": {
     "evidence": "Footer credit \"Powered By Marketlube\" on every page, and the site's photos and films load from Marketlube's own S3 bucket (marketlube-website-assets/yesjay, uploads Nov to Dec 2025); founder: website only (docs/research/yesjay.md). Say \"designed\" only once the founder confirms design.",
     "seen": "2026-09-30: page text \"Powered By Marketlube\"; 17 files from Marketlube's S3 bucket",
-    "edits": "Phone numbers, email addresses, chat bubbles and popups hidden. The purpose line is shown fully lit, without its scroll runway"
+    "edits": "Phone numbers, email addresses, chat bubbles and popups hidden. The purpose line is shown fully lit, without its scroll runway; the hero film is held on a frame where its title word is fully drawn"
   },
   "skymark": {
     "evidence": "The live skymark.in is the design in our own mockups (skymarkLaptop and skymarkMobile, uploaded to Marketlube's Cloudinary on 28 Jan 2025): same hero line, dotted globe and gradient, live since about 28 Feb 2025 (docs/research/skymark.md). Design only: the build is not claimed and nothing on the site credits Marketlube.",

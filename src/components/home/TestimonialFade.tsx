@@ -4,7 +4,8 @@
  * Client quotes, one at a time — set as type, nothing else: a hairline,
  * a small label with previous / next and a counter, the quote large, and
  * a role + business-type attribution (quotes are placeholders attributed
- * to roles only). No autoplay, so no pause control is needed.
+ * to roles only, and `note` says so on the review copy; the live site shows
+ * no placeholder). No autoplay, so no pause control is needed.
  * Every quote is server-rendered into the same grid cell, so the block is
  * as tall as the longest one and never jumps; switching is a short
  * opacity + 8px fade (transform/opacity only).
@@ -23,10 +24,13 @@ export function TestimonialFade({
   items,
   className,
   label = "In their words",
+  note,
 }: {
   items: SlimTestimonial[];
   className?: string;
   label?: string;
+  /** A plain line under the label (review builds: "Sample quotes, …") */
+  note?: string;
 }) {
   const [i, setI] = useState(0);
   if (!items.length) return null;
@@ -61,6 +65,9 @@ export function TestimonialFade({
           </div>
         )}
       </div>
+      {note ? (
+        <p className="mt-1 max-w-[46ch] text-pretty text-[0.8125rem] leading-snug text-fg-2">{note}</p>
+      ) : null}
 
       <div className="mt-3 grid flex-1 sm:mt-5 md:mt-6">
         {items.map((t, k) => {

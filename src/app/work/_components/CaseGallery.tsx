@@ -4,7 +4,9 @@
  * aspect ratio and a row's items share one height (flex-grow = ratio), so
  * a square brand board, a landscape site and three vertical reels can sit
  * together like prints on a wall. Rows of narrow pieces are capped in
- * height and centred; a single cinematic piece runs full width.
+ * height and centred (never by a sliver: a row the cap would leave within
+ * a tenth of the width runs full width); a single cinematic piece runs
+ * full width.
  * Phones (< 768): a 2-column grid per row — landscape pieces full width,
  * portrait and square pieces two-up (dense packing keeps pairs together; a
  * square with no partner runs full width, a lone portrait sits centred at
@@ -124,7 +126,14 @@ export function CaseGallery({ arts, title, concept }: { arts: ArtValue[]; title:
         const sum = row.reduce((n, p) => n + p.r, 0);
         const single = row.length === 1 && row[0].r >= 1.7;
         const gaps = (row.length - 1) * 1.25;
-        const style = single ? undefined : ({ maxWidth: `calc(${sum.toFixed(3)} * ${ROW_H}rem + ${gaps}rem)` } as CSSProperties);
+        // The height cap centres a row only when that leaves at least a tenth of the width free, so
+        // it reads as deliberate. A row it would inset by a sliver (two squares: 22 px a side at
+        // 1440) runs edge to edge like the rows above: min(100%, max(cap, cap + (cap - 90%) × 1000))
+        // is the cap while it is under 90% of the width, and 100% from there.
+        const cap = `${sum.toFixed(3)} * ${ROW_H}rem + ${gaps}rem`;
+        const style = single
+          ? undefined
+          : ({ maxWidth: `min(100%, max(calc(${cap}), calc(${cap} + (${cap} - 90%) * 1000)))` } as CSSProperties);
         const spans = phoneSpans(row);
         return (
           <div

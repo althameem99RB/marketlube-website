@@ -32,7 +32,14 @@ export function CategoryChips({ active, className }: { active?: string; classNam
 
   return (
     <nav aria-label="Blog topics" className={cn("-mx-[var(--gutter)] border-b border-line md:mx-0", className)}>
-      <ChipRail className="flex gap-x-7 overflow-x-auto px-[var(--gutter)] [mask-image:linear-gradient(90deg,#000_86%,transparent)] [scrollbar-width:none] md:gap-x-8 md:px-0 xl:[mask-image:none] [&::-webkit-scrollbar]:hidden">
+      {/* edge fades only where the row has more (ChipRail sets data-scrolled / data-end) */}
+      <ChipRail
+        className={cn(
+          "flex gap-x-7 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] md:gap-x-8 md:px-0 xl:[mask-image:none] [&::-webkit-scrollbar]:hidden",
+          "[mask-image:linear-gradient(90deg,#000_86%,transparent)] data-[end]:[mask-image:none]",
+          "data-[scrolled]:[mask-image:linear-gradient(90deg,transparent,#000_10%,#000_86%,transparent)] data-[scrolled]:data-[end]:[mask-image:linear-gradient(90deg,transparent,#000_10%)]",
+        )}
+      >
         {tabs.map((c) => {
           const current = (active ?? "") === c.slug;
           return (

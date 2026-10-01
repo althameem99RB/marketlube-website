@@ -43,12 +43,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     noindex: b.noindex,
     type: "article",
   });
-  const image = `${SITE_URL}${cover.src}`;
-  meta.openGraph = {
-    ...meta.openGraph,
-    images: [{ url: image, width: cover.width, height: cover.height, alt: cover.caption }],
+  // The share card: the cover as a 1200 × 630 JPEG (scripts/agent-tools/share-cards.mjs).
+  // LinkedIn shows no WebP og:image and WhatsApp documents only JPEG and PNG.
+  const img = {
+    url: `${SITE_URL}/case-studies/og/branding/${b.slug}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: cover.caption,
+    type: "image/jpeg",
   };
-  meta.twitter = { ...meta.twitter, images: [image] };
+  meta.openGraph = { ...meta.openGraph, images: [img] };
+  meta.twitter = { ...meta.twitter, images: [img] };
   return meta;
 }
 
@@ -101,6 +106,7 @@ export default async function BrandStudyPage({ params }: Params) {
         eyebrow="Your brand next"
         title={b.proposal ? "Want a direction like this for your brand?" : "Want a brand that works this hard?"}
         lead="Tell us what you sell and who has to trust it. We'll come back with the direction, the system and every place it has to work, from the sign to the social feed."
+        hideClients={[b.name]}
       />
       <Lightbox
         label={`${b.name}: book pages`}

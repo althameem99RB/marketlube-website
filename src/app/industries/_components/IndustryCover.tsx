@@ -10,7 +10,7 @@
  * there (the same links run under "What we do about it").
  */
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import type { Industry } from "@/content/types";
 import { industryLook, pictureCaption } from "@/app/industries/_components/industry-look";
 import { serviceChip } from "@/app/industries/_components/industry-meta";
@@ -50,7 +50,18 @@ export function IndustryCover({ industry }: { industry: Industry }) {
               {industry.name}
             </p>
             {services.length > 0 && (
-              <p className="mt-4 max-w-[32ch] text-[0.875rem] leading-snug opacity-80 max-sm:hidden">{services.join(" · ")}</p>
+              <p className="mt-4 max-w-[32ch] text-[0.875rem] leading-snug opacity-80 max-sm:hidden">
+                {/* whole names only (a name wraps inside only when wider than the line), each dot on the line of the name before it */}
+                {services.map((name, i) => (
+                  <Fragment key={name}>
+                    {i > 0 && " "}
+                    <span className="inline-block">
+                      {name}
+                      {i < services.length - 1 && " ·"}
+                    </span>
+                  </Fragment>
+                ))}
+              </p>
             )}
           </div>
         </div>

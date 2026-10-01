@@ -7,7 +7,9 @@
  *   md (6 cols)   [HSC 6] / [Furnixr 3][Proteinuts 3]
  *   phones        stacked
  * Live stores link out ("Visit store ↗", new tab) and the whole card is the
- * hit area; hover or focus scrolls the home-page capture. A live store with a
+ * hit area; each store's home page scrolls by itself in its browser window,
+ * one store at a time (work-slider SiteScroll, one group), holding under the
+ * pointer and on focus. A store without a capture keeps the hover scroll. A live store with a
  * project page also carries a small internal "Project page" link beside it
  * (service ↔ project both ways, PRACTICES §3). A store without a live link
  * points to its project page. Then, on the review copy only, a
@@ -26,6 +28,9 @@ import type { CSSProperties } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { conceptStores, realStores, type RealStore } from "@/content/showcase/ecommerce";
+import { captureFor, siteProps, type ClientSite } from "@/lib/work-slides";
+import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
+import { MotionControl, MotionGroup } from "@/components/work-slider/MotionGroup";
 import { cn } from "@/lib/cn";
 import { StoreStage } from "./Frames";
 import { ConceptRow } from "./ConceptRow";
@@ -40,13 +45,19 @@ const SIZES: [string, string, string][] = [
   ["(min-width: 1280px) 230px, (min-width: 768px) 36vw, 72vw", "(min-width: 768px) 110px, 100px", "(min-width: 1280px) 310px, (min-width: 768px) 45vw, 100vw"],
 ];
 
+/** The store's own living capture (captureFor applies the gates), when the manifest has one */
+function capture(store: RealStore): ClientSite | undefined {
+  const c = captureFor({ project: store.href?.replace(/^\/work\//, "") });
+  return c ? siteProps(c, "desktop", { alt: true }) : undefined;
+}
+
 function StoreCard({ store, n }: { store: RealStore; n: number }) {
   const live = Boolean(store.url);
   const style = { "--panel": store.palette.panel } as CSSProperties;
 
   return (
     <article className={s.card} style={style}>
-      <StoreStage store={store} sizes={SIZES[n] ?? SIZES[2]} />
+      <StoreStage store={store} sizes={SIZES[n] ?? SIZES[2]} live={capture(store)} />
       <div className={s.caption}>
         <p className={s.meta}>
           <span aria-hidden className={s.swatch} />
@@ -96,6 +107,7 @@ export function EcommerceShowcase({ id = "stores", className }: { id?: string; c
 
   return (
     <section id={id} aria-labelledby={titleId} className={cn(s.root, "container-x section-y", className)}>
+      <MotionGroup>
       <div className={s.head}>
         <div className={s.headTitle}>
           <p className={s.kicker}>E-commerce</p>
@@ -105,17 +117,23 @@ export function EcommerceShowcase({ id = "stores", className }: { id?: string; c
         </div>
         <div className={s.headLead}>
           <p>Shops we designed and built for D2C brands, on WooCommerce and Shopify.</p>
-          <p className={s.hint}>Hover a store to scroll through its home page.</p>
+          <p className={s.hint}>
+            Each store&rsquo;s home page scrolls by itself, one at a time.{" "}
+            <MotionControl label="the store pages" className="ml-2 align-middle" />
+          </p>
         </div>
       </div>
 
-      <Reveal as="ul" stagger={0.08} className={s.stores}>
-        {realStores.map((store, n) => (
-          <li key={store.slug} className={cn("min-w-0", SPANS[n] ?? s.span2)}>
-            <StoreCard store={store} n={n} />
-          </li>
-        ))}
-      </Reveal>
+      <SiteScrollGroup mode="relay">
+        <Reveal as="ul" stagger={0.08} className={s.stores}>
+          {realStores.map((store, n) => (
+            <li key={store.slug} className={cn("min-w-0", SPANS[n] ?? s.span2)}>
+              <StoreCard store={store} n={n} />
+            </li>
+          ))}
+        </Reveal>
+      </SiteScrollGroup>
+      </MotionGroup>
 
       {/* Concepts are review-only: conceptStores is empty on the live site (BRIEF A1), and so is this fold */}
       {conceptStores.length > 0 && (

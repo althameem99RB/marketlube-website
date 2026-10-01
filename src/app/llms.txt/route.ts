@@ -37,9 +37,16 @@ export function GET() {
     .join(" and ");
   const people = founders.filter((a) => ok(a.url));
 
-  const serviceLines = services
-    .filter((s) => ok(`/services/${s.slug}`))
-    .map((s) => link(s.name, `/services/${s.slug}`, `${pillars[s.pillar].label} · ${s.short}`));
+  const serviceLines = [
+    ...services
+      .filter((s) => ok(`/services/${s.slug}`))
+      .map((s) => link(s.name, `/services/${s.slug}`, `${pillars[s.pillar].label} · ${s.short}`)),
+    // "Services: N" in the stats counts every service, so one whose page is held back from
+    // search (App Development until two shipped apps) is still listed, without a link
+    ...services
+      .filter((s) => !ok(`/services/${s.slug}`))
+      .map((s) => `- ${s.name}: ${pillars[s.pillar].label} · ${s.short} Its page is not yet open to search.`),
+  ];
   const industryLines = industries
     .filter((i) => ok(`/industries/${i.slug}`))
     .map((i) => link(i.name, `/industries/${i.slug}`, i.short));

@@ -156,6 +156,8 @@
   color: var(--film-mat, #f1ece2);
 }
 .fullText {
+  /* three-up tiles at 768 to 1023 px wrap it: two even lines, never "sound" alone */
+  text-wrap: balance;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;

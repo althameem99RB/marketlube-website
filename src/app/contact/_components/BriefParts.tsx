@@ -93,7 +93,7 @@ export function NeedBlock({ need, input, ids = true }: { need: NeedValue; input?
 
 export function TileGrid({ children }: { children: ReactNode }) {
   return (
-    <div className="mt-2 grid gap-4 rounded-[8px] bg-[#f1ece2] p-4 text-[#0b0d12] md:mt-2.5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-x-5 md:gap-y-5 md:rounded-[10px] md:p-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)] xl:gap-x-6 xl:p-6">
+    <div className="mt-2 grid gap-4 rounded-[8px] bg-[#f1ece2] p-4 text-[#0b0d12] max-[359px]:p-3 md:mt-2.5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-x-5 md:gap-y-5 md:rounded-[10px] md:p-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)] xl:gap-x-6 xl:p-6">
       {children}
     </div>
   );
@@ -126,7 +126,10 @@ export function FieldBox({
   shell?: boolean;
   children: ReactNode;
 }) {
-  const labelCls = "flex w-[6.5rem] shrink-0 items-center self-stretch pl-3.5 text-[0.875rem] font-medium text-[#0b0d12]/70";
+  // under 360 px (Slide Over, 320 px phones) a slimmer label (13 px, so "WhatsApp" still fits its
+  // 72 px) leaves the placeholders room: "+91 or +971 number" and "you@company.com" end inside the box
+  const labelCls =
+    "flex w-[6.5rem] shrink-0 items-center self-stretch pl-3.5 text-[0.875rem] font-medium text-[#0b0d12]/70 max-[359px]:w-[5rem] max-[359px]:pl-2 max-[359px]:text-[0.8125rem]";
   return (
     <div
       className={cn(
@@ -148,11 +151,11 @@ export function FieldBox({
 
 /** One-line input inside a FieldBox; 16 px at every width, so iOS never zooms */
 export const fieldInputCls =
-  "h-full min-w-0 flex-1 bg-transparent pr-3.5 text-base text-[#0b0d12] placeholder:text-[#0b0d12]/60 focus-visible:rounded-none! focus-visible:shadow-none! focus-visible:outline-none!";
+  "h-full min-w-0 flex-1 bg-transparent pr-3.5 text-base text-[#0b0d12] placeholder:text-[#0b0d12]/60 focus-visible:rounded-none! focus-visible:shadow-none! focus-visible:outline-none! max-[359px]:pr-2.5";
 
 export function ReplyLegend({ as: Tag = "legend" }: { as?: "legend" | "p" }) {
   return (
-    <Tag className="mb-2 flex items-baseline gap-2 p-0 text-[0.8125rem] font-medium leading-5 text-[#0b0d12]/75">
+    <Tag className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 p-0 text-[0.8125rem] font-medium leading-5 text-[#0b0d12]/75">
       Where should we reply?
       <span className="font-normal text-[#0b0d12]/62">One is enough</span>
     </Tag>

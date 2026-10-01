@@ -9,7 +9,7 @@
  * roll as <Counter>, run on the compositor).
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/home/IntentLink";
 import type { CSSProperties } from "react";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
@@ -94,7 +94,8 @@ function PlaceTile({
     <Link
       href={href}
       aria-label={label}
-      className="group relative isolate aspect-[5/4] overflow-hidden rounded-[8px] bg-surface-1 sm:aspect-[4/3] lg:col-span-2 lg:aspect-auto"
+      // phones: off, so the four numbers sit as one 2 × 2 grid (mobile plan §6, home row 7: stats ≤ 1.0 screen)
+      className="group relative isolate aspect-[5/4] overflow-hidden rounded-[8px] bg-surface-1 max-sm:hidden sm:aspect-[4/3] lg:col-span-2 lg:aspect-auto"
     >
       <Image
         src={src}
@@ -137,12 +138,12 @@ export function StatsPresence() {
           </SplitHeading>
           <p className="max-w-[46ch] leading-relaxed text-fg-2 lg:col-span-5 lg:justify-self-end">
             Since {site.founded}, we&apos;ve been the growth partner behind brands selling in rupees, dirhams and
-            riyals. One team handles the brand, the website, the CRM and the ads, in English, Malayalam and Arabic.
+            riyals. One team handles the brand, the website, the CRM and the ads.
           </p>
         </div>
 
         {/* 4-col wall on desktop (colour | photo×2 | colour, then colour | colour | photo×2);
-            a 2-col checkerboard of colour and photo on phones */}
+            a 2-col checkerboard of colour and photo from sm; phones: the four numbers, 2 × 2 */}
         <Reveal
           stagger={0.05}
           className="mt-8 grid grid-cols-2 gap-2 sm:gap-3 md:mt-12 lg:grid-cols-4 lg:auto-rows-[clamp(13.5rem,27vh,16.5rem)]"

@@ -72,14 +72,13 @@ export function ArticleView({ post, related }: { post: BlogPost; related: BlogPo
               </div>
               {toc.length > 0 && (
                 <aside className="hidden lg:block">
-                  <div
-                    className="sticky top-[calc(var(--nav-h)+2.5rem)] max-h-[calc(100svh-var(--nav-h)-5rem)] overflow-y-auto pb-6 [scrollbar-width:none]"
-                    data-lenis-prevent
-                  >
-                    <ArticleToc items={toc} />
+                  {/* the list scrolls inside the rail (fading at the edge that has
+                      more) and "Back to top" stays whole below it */}
+                  <div className="sticky top-[calc(var(--nav-h)+2.5rem)] flex max-h-[calc(100svh-var(--nav-h)-5rem)] flex-col pb-6">
+                    <ArticleToc items={railItems(toc)} className="min-h-0" />
                     <a
                       href="#main"
-                      className="mt-6 inline-flex min-h-11 items-center gap-2 pl-4 text-[0.8125rem] text-fg-3 transition-colors hover:text-fg"
+                      className="mt-6 inline-flex min-h-11 shrink-0 items-center gap-2 self-start pl-4 text-[0.8125rem] text-fg-3 transition-colors hover:text-fg"
                     >
                       <span aria-hidden>↑</span>
                       Back to top
@@ -115,7 +114,7 @@ export function ArticleView({ post, related }: { post: BlogPost; related: BlogPo
       <CTABand
         eyebrow="Start a project"
         title="Want this working for your brand?"
-        lead="Tell us what you're growing and where. We'll come back within 48 hours with the channels, the budget and the first 90 days."
+        lead="Tell us what you're growing and where. A strategist replies within one working day, and after a short call your written plan (the channels, the budget and the first 90 days) follows within 48 hours."
       />
     </>
   );
@@ -132,4 +131,12 @@ function tocItems(headings: BlogPost["headings"]) {
     return h.level === 2 || !inFaq;
   });
   return items.filter((h) => h.level === 2).length >= 2 ? items : [];
+}
+
+/**
+ * The desktop rail is a sticky column on short laptop screens (1366×768),
+ * so past 10 entries it lists the H2s only; the phone ToC keeps the H3s.
+ */
+function railItems(items: ReturnType<typeof tocItems>) {
+  return items.length > 10 ? items.filter((h) => h.level === 2) : items;
 }

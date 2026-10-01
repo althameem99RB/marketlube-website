@@ -52,6 +52,10 @@ export function AiVideoPlayer({
     const root = ref.current;
     if (!root) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Save-Data (or reduced data): no preview starts by itself, on scroll or on hover; the tap toggle still plays one
+    const lessData =
+      Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) ||
+      window.matchMedia("(prefers-reduced-data: reduce)").matches;
     const cleanups: (() => void)[] = [];
 
     /* ——— one-time entrance, per row (one rect read per tile at mount) ——— */
@@ -111,7 +115,7 @@ export function AiVideoPlayer({
 
       const pick = () => {
         raf = 0;
-        if (mouse.matches || reduce || document.hidden) return;
+        if (mouse.matches || reduce || lessData || document.hidden) return;
         if (chosen) {
           const tile = chosen.closest<HTMLElement>("[data-aiv-film]");
           if (tile && visible.has(tile)) return;
@@ -184,7 +188,7 @@ export function AiVideoPlayer({
         tile.addEventListener(
           "pointerenter",
           (e) => {
-            if (e.pointerType === "mouse" && !reduce) start(v);
+            if (e.pointerType === "mouse" && !reduce && !lessData) start(v);
           },
           { signal },
         );
