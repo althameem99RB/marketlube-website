@@ -11,7 +11,7 @@
  * plays a short preview while hovered — one at a time, nothing autoplays
  * in the grid. Concepts say so in the caption. No text is clamped.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { useState, type ReactNode } from "react";
 import { Play } from "lucide-react";
 import type { TileShape } from "@/app/work/_components/archive-layout";

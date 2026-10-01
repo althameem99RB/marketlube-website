@@ -20,7 +20,7 @@
  *   (Disclosure openFrom="md"; FooterFoldFallback covers browsers without
  *   ::details-content).
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { ArrowRight, Phone } from "lucide-react";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { Disclosure } from "@/components/ui/Disclosure";
@@ -62,6 +62,9 @@ const GROUP = "footer-links";
  * is still a Tab stop that toggles nothing and reads "collapsed" (the Services group's pattern).
  */
 const TITLE_MD = "mb-4 hidden text-[0.8125rem] font-medium leading-normal text-fg md:block";
+
+/** Brand names as the networks write them (screen-reader labels) */
+const SOCIAL_LABEL = { instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook" } as const;
 
 export function Footer() {
   const year = 2026;
@@ -233,7 +236,7 @@ export function Footer() {
                 href={site.social[sn]}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Marketlube on ${sn[0].toUpperCase()}${sn.slice(1)}`}
+                aria-label={`Marketlube on ${SOCIAL_LABEL[sn]} (opens in a new tab)`}
                 className="grid size-11 place-items-center text-fg-3 transition-colors duration-150 hover:text-fg"
               >
                 <SocialIcon name={sn} className="size-[18px]" />

@@ -5,7 +5,7 @@
  * like every inner page (they also emit the BreadcrumbList JSON-LD).
  * CSS-only word rise (LCP-safe), no glows, no panels.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { HeroTitle } from "@/components/motion/HeroTitle";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 

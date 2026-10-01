@@ -8,7 +8,7 @@
  * most); sample slots stay labelled as samples. Renders nothing when
  * src/content/ai-videos.ts is empty.
  */
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { AiVideoPlayer } from "@/components/ai-videos/AiVideoPlayer";
 import { AiVideoTile } from "@/components/ai-videos/AiVideoTile";
@@ -34,7 +34,9 @@ function teaserFilms(): AiVideo[] {
  * Credited films only under "Made with AI. Directed by us.": the one film with
  * no client (the lounge chair) may be a 3D render, not an AI film (PENDING
  * #18, docs/research/bosq.md open question 2), so the home doesn't call it AI
- * until the founder says what it is. /ai-videos keeps it, uncredited.
+ * until the founder says what it is. The live build drops it everywhere
+ * (`hold` in src/content/ai-videos.ts); the review copy's /ai-videos keeps
+ * it, uncredited.
  */
 const credited = (v: AiVideo) => Boolean(v.client);
 

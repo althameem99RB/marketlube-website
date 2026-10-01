@@ -331,16 +331,20 @@
 }
 /* Row height is a share of the grid's width (a percentage flex-basis), not a
    fixed rem, so the films break into the same rows at every width of a band
-   and every row, the last one too, comes out full: five rows on tablets,
-   four at 1024-1279, three rows of five from 1280 (the film order in
-   content/ai-videos.ts is set for these). The divisor sits between the
-   ratio sum of the band's widest row and the next film plus the spacer. */
+   and every row, the last one too, comes out full: five rows from 768 to
+   1279 px, three from 1280. The film order in content/ai-videos.ts is set
+   for these divisors with all 15 films (review copy) and with the 14 the
+   live site shows while one is on hold; check both lists from 768 to 3440
+   px after changing either. The divisor sits between the ratio sum of the
+   band's widest row and the next film plus the spacer, at least 6 px clear
+   of each break at every width, and keeps every 9:16 tile wider than its
+   caption's longest line (134 px at 768). */
 @media (min-width: 768px) {
   .fold {
     display: none;
   }
   .grid {
-    --row-h: calc((100% - var(--col-gap)) / 3);
+    --row-h: calc((100% - 3 * var(--col-gap)) / 2.9);
     --col-gap: 0.75rem;
     --row-gap: 2.25rem;
     flex-direction: row;
@@ -371,19 +375,20 @@
     padding-top: 0.85rem;
   }
 }
+/* same divisor as from 768 (the same five rows), with the wider gaps */
 @media (min-width: 1024px) {
   .grid {
-    --row-h: calc((100% - 2 * var(--col-gap)) / 3.55);
+    --row-h: calc((100% - 3 * var(--col-gap)) / 2.9);
     --col-gap: 1rem;
     --row-gap: 2.5rem;
   }
 }
-/* three rows of wide · 3:4 · three verticals (ratio sum 4.22) at every
+/* three rows (two of wide · 3:4 · three verticals, ratio sum 4.22) at every
    width from 1280 up, whatever the container (1200 at 1280, 1280 at 1440,
-   1440 at 1920) */
+   1440 at 1920); the 14-film live list's middle row has four */
 @media (min-width: 1280px) {
   .grid {
-    --row-h: calc((100% - 4 * var(--col-gap)) / 4.45);
+    --row-h: calc(100% / 4.525);
   }
 }
 

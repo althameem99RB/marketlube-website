@@ -13,7 +13,7 @@ export const CLIENT_LOOK: Record<string, { href: string; kind: string; label?: s
   Hiline: { href: "/case-studies/hiline-developers", kind: "Website, ads & social", label: "website, ads and Instagram case study" },
   // The case study tells the whole engagement (reels, Meta ads, CRM, website); both /work pages link to it
   "Skymark Education": { href: "/case-studies/skymark-education", kind: "Video, ads & CRM", label: "video, Meta ads and CRM case study" },
-  // The case study carries the checked follower counts; /work/willmount-social stays in the /work archive
+  // The case study carries the checked follower counts; /work/willmount-social links to it as the full story
   Willmount: { href: "/case-studies/willmount", kind: "Social media" },
   // The whole engagement (founder, 30 Sep 2026): videos, marketing and ads, social media, Google Workspace and print
   Evergreen: { href: "/work/evergreen-video-ads-print", kind: "Video, ads & print", label: "videos, ads and print case study" },

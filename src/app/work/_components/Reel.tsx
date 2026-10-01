@@ -161,7 +161,7 @@ export function ReelPlayer({
       />
       {video(src, poster, fit === "contain" ? "object-contain" : undefined)}
       {children}
-      {/* white pill (ui/Button, hover → lime); 44 px tall on touch, 36 px from md */}
+      {/* white pill (ui/Button, hover → lime); 44 px tall on touch screens at any width, 36 px with a mouse from md */}
       <Button
         type="button"
         variant="white"
@@ -173,7 +173,7 @@ export function ReelPlayer({
           setPinned(next);
           if (!next) setHover(false);
         }}
-        className="absolute bottom-3 left-3 h-11 px-4 text-[0.8125rem] md:bottom-4 md:left-4 md:h-9 md:px-3.5"
+        className="absolute bottom-3 left-3 h-11 px-4 text-[0.8125rem] md:bottom-4 md:left-4 md:px-3.5 md:pointer-fine:h-9"
       >
         <span className="flex items-center gap-1.5">
           {playing ? (

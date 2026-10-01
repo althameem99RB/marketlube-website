@@ -23,7 +23,7 @@ export interface SiteStat {
 export const legacyStats: readonly SiteStat[] = [
   { value: 59, suffix: "+", label: "Projects delivered" },
   // the same recount as countableStats below (the lint checks both): never fewer than the clients the site names
-  { value: 30, suffix: "", label: "Brands partnered" },
+  { value: 29, suffix: "", label: "Brands partnered" },
   { value: 12, prefix: "₹", suffix: "Cr+", label: "Client revenue driven" },
   { value: 96, suffix: "%", label: "Client retention" },
 ];
@@ -37,24 +37,25 @@ export const SHOW_LEGACY_STATS = false;
 /**
  * Countable, true numbers (founder default, 30 Sep 2026). Same shape and
  * order as legacyStats: [0] = projects, [1] = brands for every consumer.
- * - 23 = real projects with their own /work page (projects/real.ts
- *   `realProjects`); a literal on purpose (site.ts ships to client bundles),
- *   the SEO lint asserts it matches. (24 until 30 Sep 2026: the Kursii
- *   "product films" page was retired, as those films are Bosq's, and the
- *   Bosq entry's proof lives on /case-studies/bosq, so it has no /work page.)
- * - 30 = the client brands the live site shows as ours, recounted 30 Sep
+ * - 22 = real projects with their own indexable /work page (projects/real.ts
+ *   `realProjects`, gates.ts projectIndexable); a literal on purpose (site.ts
+ *   ships to client bundles), the SEO lint asserts it matches. (24 until 30
+ *   Sep 2026: the Kursii "product films" page was retired, as those films are
+ *   Bosq's, and the Bosq entry's proof lives on /case-studies/bosq, so it has
+ *   no /work page. 23 until 1 Oct 2026: Furnixr is on hold, HELD_PROJECTS.)
+ * - 29 = the client brands the live site shows as ours, recounted 1 Oct
  *   2026 (Phase B N13a): the client of every /work page, case study and brand
- *   study in the sitemaps, plus the "For <brand>" credits on /ai-videos. 29
+ *   study in the sitemaps, plus the "For <brand>" credits on /ai-videos. 28
  *   are named; the Branch Accounts CRM's client is withheld but has its own
- *   page. Our own products (Xale, ReelsBuddy), the mixed Brand Reels and the
+ *   page. Furnixr (on hold) doesn't count until it is back. Our own products (Xale, ReelsBuddy), the mixed Brand Reels and the
  *   Welt proposal don't count. The SEO lint recounts it from the build and
  *   fails when they differ. (23 until 30 Sep 2026: the old site's figure,
  *   which the clients the site names had overtaken.)
  * - 2022 = founding year (site.founded). 14 = entries in services.ts.
  */
 export const countableStats: readonly SiteStat[] = [
-  { value: 23, suffix: "", label: "Published projects" },
-  { value: 30, suffix: "", label: "Brands partnered" },
+  { value: 22, suffix: "", label: "Published projects" },
+  { value: 29, suffix: "", label: "Brands partnered" },
   { value: 2022, suffix: "", label: "Growth partner since" },
   { value: 14, suffix: "", label: "Services" },
 ];

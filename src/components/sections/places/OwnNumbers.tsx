@@ -42,9 +42,11 @@ function Tile({ stat, bg, rowEm }: { stat: Stat; bg: string; rowEm: number }) {
       <dt className="order-last text-[0.8125rem] font-medium leading-snug text-[#0b0d12]/80 sm:text-[0.9375rem]">
         {stat.label}
       </dt>
-      {/* the line box of the row's biggest figure; this figure sits on its baseline */}
+      {/* the line box of the row's biggest figure; this figure sits on its baseline. The height is pinned to
+          that line box: the counter is 0.12em taller until it settles (its mask), which grew each tile row by
+          12 px and shifted the page when the roll ended (CLS on /about at 673 and 1366, 1 Oct) */}
       <dd
-        className="whitespace-nowrap font-semibold leading-none tracking-[-0.05em] [font-size:var(--row)]"
+        className="h-[var(--row)] whitespace-nowrap font-semibold leading-none tracking-[-0.05em] [font-size:var(--row)]"
         style={{ "--row": sizeFor(rowEm), "--fs": sizeFor(em) } as CSSProperties}
       >
         {stat.value >= 1000 ? (

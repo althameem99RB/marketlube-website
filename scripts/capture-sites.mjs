@@ -149,7 +149,7 @@ const QUALITY_FLOOR = [66, 62, 58];
 const SITES = [
   {
     slug: "xale",
-    brand: "Xale",
+    brand: "Xale CRM",
     url: "https://www.xale.in/",
     domain: "xale.in",
     href: "https://www.xale.in",
@@ -333,7 +333,7 @@ const SITES = [
   },
   {
     slug: "yesjay",
-    brand: "Yesjay",
+    brand: "Yesjay Associates",
     url: "https://www.yesjay.in/",
     domain: "yesjay.in",
     href: "https://www.yesjay.in",

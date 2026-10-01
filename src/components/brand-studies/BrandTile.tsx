@@ -6,7 +6,7 @@
  * second colour (150 ms), the cover zooms 1.03 (220 ms), the arrow nudges.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { brandStudyPath, thumbOf, type BrandStudy } from "@/content/brand-studies";

@@ -6,7 +6,7 @@
  * ?type=&industry=&view= states are UI only (service pages are the
  * indexable category pages).
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WorkExplorer, type ExplorerItem } from "@/app/work/_components/WorkExplorer";

@@ -30,7 +30,7 @@
  * Honesty: checked vs reported rankings are labelled (content/case-studies).
  */
 import Image from "next/image";
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { InView } from "@/components/case-studies/InView";

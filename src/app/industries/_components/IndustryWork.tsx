@@ -9,7 +9,7 @@
  * Captions under each frame: title, the one-line tagline, a quiet meta line.
  * Server Component; the entrance is the shared Reveal stagger.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Project } from "@/content/types";
@@ -63,7 +63,7 @@ export function IndustryWork({
     >
       {projects.map((p) => {
         const fill = p.real ? null : fills[concept++ % fills.length];
-        const market = marketLabels[p.market];
+        const market = p.location && !p.location.includes(",") ? p.location : marketLabels[p.market];
         const meta = p.real
           ? [categoryLabel(p.category), market, projectYear(p)].filter(Boolean).join(" · ")
           : `Concept · ${categoryLabel(p.category)} · ${market}`;

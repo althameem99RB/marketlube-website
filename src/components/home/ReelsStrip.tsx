@@ -8,7 +8,7 @@
  * once. Posters everywhere else. Desktop: the row drifts with scroll;
  * phones: a swipeable snap rail.
  */
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { DriftRow } from "@/components/home/DriftRow";
 import { SplitHeading } from "@/components/motion/SplitHeading";

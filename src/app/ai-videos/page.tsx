@@ -1,7 +1,7 @@
 /**
  * /ai-videos — Marketlube's AI video showcase (SEO-KEYWORDS §1.1: no head
  * term; it must not compete with /services/ai-video-production and links
- * to it). H1 "AI videos" + "AI ad films, walkthroughs and reels by
+ * to it). H1 "AI videos" + "AI brand, product and festive films by
  * Marketlube", a short intro (what we've made, what AI is good for; on
  * phones its first sentence, the rest behind "Read more"), the filterable
  * films, how we make them (and where a real shoot still wins), and the
@@ -30,7 +30,7 @@ import { buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 const PATH = "/ai-videos";
 /* SEO-KEYWORDS §1.1, verbatim (56 with " | Marketlube"). Never the "AI video
    production" head term: /services/ai-video-production owns it. */
-const TITLE = "AI Videos: Ad Films, Walkthroughs and Reels";
+const TITLE = "AI Videos: Brand, Product and Festive Films";
 const DESCRIPTION =
   "AI films by Marketlube for brands in India and the UAE: Onam, Diwali and Eid campaigns, furniture product films, a Dubai courier film and a hill resort film.";
 
@@ -124,7 +124,7 @@ export default function AiVideosPage() {
             <h1 className="lg:col-span-7">
               <span className="block text-display-xl text-fg">AI videos</span>
               <span className="mt-4 block max-w-[22ch] text-balance text-h3 font-medium text-fg-2">
-                AI ad films, walkthroughs and reels by Marketlube
+                AI brand, product and festive films by Marketlube
               </span>
             </h1>
             {/* Phones: the first sentence, then "Read more" (the rest stays in the HTML), so the films

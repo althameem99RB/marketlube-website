@@ -7,7 +7,7 @@
  * to their page, job title, one factual line (no invented bio) and a link
  * to their person page or the founders block on /about. No glass, no glows.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { BlogPost } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { ShareLinks } from "@/components/blog/ShareLinks";

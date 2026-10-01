@@ -33,7 +33,7 @@ export function HowWeWork({ steps }: { steps: Step[] }) {
           Every engagement runs the same way, so you always know what happens next, who owns it and what it costs.{" "}
           <Link
             href="/contact"
-            className="group/tl inline-flex items-center gap-1 whitespace-nowrap font-medium text-fg underline decoration-white/25 underline-offset-4 transition-colors duration-hover ease-hover hover:text-[#c6f432] hover:decoration-[#c6f432] max-sm:mt-1 max-sm:flex max-sm:min-h-11 max-sm:w-fit"
+            className="group/tl inline-flex items-center gap-1 whitespace-nowrap font-medium text-fg underline decoration-white/25 underline-offset-4 transition-colors duration-hover ease-hover hover:text-[#c6f432] hover:decoration-[#c6f432] max-sm:mt-1 max-sm:flex max-sm:min-h-11 max-sm:w-fit sm:pointer-coarse:-my-[9px] sm:pointer-coarse:min-h-11"
           >
             Start with a call
             <ArrowUpRight

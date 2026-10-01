@@ -561,6 +561,14 @@ html[data-perf="lite"] .grain::after {
     opacity: 0;
   }
 }
+/* GSAP is fetched after first paint (src/lib/gsap.ts); if that chunk fails
+   to load, what it would have revealed is shown as is */
+:root[data-motion-failed] [data-split] {
+  visibility: visible;
+}
+:root[data-motion-failed] [data-reveal] {
+  opacity: 1;
+}
 
 /* ———————————————— Brand: the living full stop ———————————————— */
 /* The gradient lives on a 5× oversized ::before that *translates* inside the

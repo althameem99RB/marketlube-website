@@ -14,7 +14,7 @@
  * < md: heading, a swipe rail (scroll-snap), then the quote.
  * Server Component — only Reveal and TestimonialFade hydrate.
  */
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
@@ -78,7 +78,7 @@ export function IndustriesProof() {
               Fluent in your industry. <span className="text-fg-3">And your buyers.</span>
             </h2>
             <p className="mt-5 max-w-[46ch] text-[0.9375rem] leading-relaxed text-fg-2 md:text-[1rem]">
-              Builders selling to NRIs in Dubai, clinics filling OP slots in Malappuram and cafés opening in Doha
+              A Calicut realtor selling to NRIs, a Trivandrum school filling admissions and a Dubai courier going digital
               each have their own seasons, rules and buying rhythm. We plan around them.
             </p>
             <Link

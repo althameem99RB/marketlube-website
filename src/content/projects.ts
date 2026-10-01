@@ -14,9 +14,10 @@ import { realProjects } from "@/content/projects/real";
 import { conceptProjectsA } from "@/content/projects/concepts-a";
 import { conceptProjectsB } from "@/content/projects/concepts-b";
 import { IS_LIVE } from "@/lib/env";
+import { HELD_PROJECTS } from "@/lib/gates";
 
 export const projects: Project[] = IS_LIVE
-  ? [...realProjects]
+  ? realProjects.filter((p) => !HELD_PROJECTS.has(p.slug)) // and nothing on hold (Furnixr until its store is fixed)
   : [...realProjects, ...conceptProjectsA, ...conceptProjectsB];
 
 export function getProject(slug: string) {

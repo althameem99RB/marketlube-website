@@ -6,7 +6,7 @@
  * seo-architecture §6). Nothing truncated.
  */
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { Service } from "@/content/types";
 import { FAQ } from "@/components/ui/FAQ";
 import { relatedServices } from "./service-meta";

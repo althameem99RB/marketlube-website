@@ -16,13 +16,16 @@
  * Phones (mobile plan §6): the case study and the projects share one
  * SwipeRail (the case study first, its colour block beside its capture);
  * from sm up the rail is the same grid as before — the case study across
- * the full width, the projects two or three to a row.
+ * the full width, the projects two or three to a row. A closing row of more
+ * than four links folds on phones behind one "More proof" row (Disclosure
+ * openFrom="sm": links in the HTML, always open from sm).
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { Industry, Project, Service } from "@/content/types";
 import type { CaseStudy } from "@/content/case-studies";
 import { SwipeRail } from "@/components/ui/SwipeRail";
+import { Disclosure } from "@/components/ui/Disclosure";
 import { ProjectCard } from "@/components/cards/ProjectCard";
 import { cn } from "@/lib/cn";
 import { getIndustry } from "@/content/industries";
@@ -95,6 +98,14 @@ function lowerName(name: string) {
     .join(" ");
 }
 
+/**
+ * Phones: a closing row with more links than this folds behind one "More proof"
+ * row (social media marketing had 18 links, 761 px at 390). Fold, never delete:
+ * the links stay in the HTML, and from sm the fold is always open with its row
+ * hidden, so tablets and desktops show the groups exactly as before.
+ */
+const FOLD_OVER = 4;
+
 /** Closing row: every other real project for this service, more case studies + showcases, and the industries we serve */
 function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, className = "" }: {
   work?: Project[];
@@ -105,9 +116,49 @@ function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, c
   className?: string;
 }) {
   const links: ProofLink[] = [...proof.map((cs) => ({ href: `/case-studies/${cs.slug}`, label: cs.name })), ...showcases];
-  if (!work.length && !links.length && !industries.length) return null;
+  const count = work.length + links.length + industries.length;
+  if (!count) return null;
+  if (count <= FOLD_OVER) {
+    return (
+      <ProofGroups
+        work={work}
+        workLabel={workLabel}
+        links={links}
+        showcases={showcases.length > 0}
+        industries={industries}
+        className={`border-t border-line pt-8 ${className}`}
+      />
+    );
+  }
   return (
-    <div className={`grid gap-8 border-t border-line pt-8 md:grid-cols-12 md:gap-10 ${className}`}>
+    <div className={cn("border-t border-line sm:pt-8", className)}>
+      <Disclosure
+        summary={
+          <>
+            More proof <span className="tnum ml-1 font-normal text-fg-3">{count}</span>
+          </>
+        }
+        openFrom="sm"
+        className="border-b-0"
+        summaryClassName="border-b border-line supports-[selector(::details-content)]:sm:hidden"
+        contentClassName="pb-0 max-sm:pt-6"
+      >
+        <ProofGroups work={work} workLabel={workLabel} links={links} showcases={showcases.length > 0} industries={industries} />
+      </Disclosure>
+    </div>
+  );
+}
+
+function ProofGroups({ work, workLabel, links, showcases, industries, className = "" }: {
+  work: Project[];
+  workLabel: string;
+  links: ProofLink[];
+  showcases: boolean;
+  industries: Industry[];
+  className?: string;
+}) {
+  return (
+    <div className={`grid gap-8 md:grid-cols-12 md:gap-10 ${className}`}>
       {work.length > 0 && (
         <div className="md:col-span-12">
           <h3 className="text-[0.9375rem] text-fg-3">{workLabel}</h3>
@@ -127,7 +178,8 @@ function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, c
       )}
       {links.length > 0 && (
         <div className={industries.length > 0 ? "md:col-span-5" : "md:col-span-12"}>
-          <h3 className="text-[0.9375rem] text-fg-3">{showcases.length ? "More proof" : "More case studies"}</h3>
+          {/* not "More proof": on phones that is the fold's own row just above */}
+          <h3 className="text-[0.9375rem] text-fg-3">{showcases ? "More case studies and showcases" : "More case studies"}</h3>
           <ul className="mt-2 flex flex-wrap gap-x-6">
             {links.map((l) => (
               <li key={l.href}>

@@ -22,7 +22,7 @@
  * never reads layout; images are lazy with slot-accurate `sizes`.
  */
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { useSearchParams } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { ArrowRight, ChevronDown, X } from "lucide-react";

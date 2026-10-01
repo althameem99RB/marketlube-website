@@ -37,7 +37,7 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { CtaIsland } from "./CtaIsland";
 import { ctaAsks } from "./cta-asks";
-import c from "./cta.module.css";
+import c from "./cta.classes";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 

@@ -3,7 +3,7 @@
  * clients, language, hours and travel, not an office. A flat time-zone tile
  * beside two real UAE/GCC projects, then the engagement's status line.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Media } from "@/components/ui/Media";

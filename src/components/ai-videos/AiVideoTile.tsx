@@ -12,7 +12,7 @@
  * Server component; the player and filter find tiles by data attributes.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import {

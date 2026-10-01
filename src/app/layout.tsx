@@ -16,6 +16,11 @@ import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import "./globals.css";
+// Global on purpose (r3-D-1): CSS that almost every route uses, kept out of CSS modules so
+// Turbopack does not merge every page's module CSS into one render-blocking file
+import "@/components/work-slider/work-slider.css";
+import "@/components/work-slider/site-scroll.css";
+import "@/components/sections/cta.css";
 
 /**
  * The work sliders rotate daily (a seed from the date in India, newest work

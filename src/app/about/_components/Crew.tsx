@@ -187,7 +187,7 @@ export function Crew({ founders = [] }: { founders?: Founder[] }) {
         </SplitHeading>
         <p className="max-w-[46ch] leading-relaxed text-fg-2 max-sm:text-[0.9375rem] lg:col-span-6 lg:justify-self-end">
           The people who plan your campaign sit beside the people who design, film, build and buy media for it, so
-          nothing gets lost between agencies. The pictures are real Marketlube work.
+          nothing gets lost between agencies. Four of the five pictures are real Marketlube work.
         </p>
       </div>
 

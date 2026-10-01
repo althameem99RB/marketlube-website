@@ -23,7 +23,7 @@
  * it is always open and the row is hidden, so tablets and desktop are as
  * they were.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";

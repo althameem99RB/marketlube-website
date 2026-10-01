@@ -156,7 +156,7 @@ export default function IndustriesPage() {
       <CTABand
         eyebrow="Start with your industry"
         title="Your market. Our playbook."
-        lead="Tell us who you sell to and where. We'll come back within 48 hours with the channels, the budget and the first 90 days."
+        lead="Tell us who you sell to and where. A strategist replies within one working day, and after a short call your written plan (the channels, the budget and the first 90 days) follows within 48 hours."
       />
     </>
   );

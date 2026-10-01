@@ -103,7 +103,7 @@ export type SiteCaptureEvidence = {
 export const siteCaptures: readonly SiteCapture[] = [
   {
     "slug": "xale",
-    "brand": "Xale",
+    "brand": "Xale CRM",
     "domain": "xale.in",
     "href": "https://www.xale.in",
     "captured": "2026-09-30",
@@ -351,7 +351,7 @@ export const siteCaptures: readonly SiteCapture[] = [
   },
   {
     "slug": "yesjay",
-    "brand": "Yesjay",
+    "brand": "Yesjay Associates",
     "domain": "yesjay.in",
     "href": "https://www.yesjay.in",
     "captured": "2026-09-30",

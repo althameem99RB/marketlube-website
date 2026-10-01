@@ -24,7 +24,7 @@ import { joinBudget } from "@/components/work-slider/motion-budget";
 import { bindStore, motionOff, onGroupHold } from "@/components/work-slider/motion-store";
 import { chipInner, onHover, onIdle, onPageHidden, watch } from "@/components/work-slider/motion-util";
 import { unpackSrc } from "@/components/work-slider/pack";
-import ws from "@/components/work-slider/work-slider.module.css";
+import ws from "@/components/work-slider/work-slider.classes";
 import { bootSites } from "@/components/work-slider/island-runtime";
 import type { ClientSite } from "@/lib/work-slides";
 import { runAsk } from "./ask-motion";

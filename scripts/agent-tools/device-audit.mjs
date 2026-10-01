@@ -67,6 +67,15 @@
  *   so split it (--family, --template, --shard i/n) and keep each process to one heavy slot.
  *   Refresh routes.json first when pages were added (--build-routes, no browser needed).
  *
+ * HANGS (a run never needs an outside watchdog)
+ *   Every Playwright call outside a job's own --job-timeout has a limit of its own (newPage 30 s,
+ *   page and context close 15 s, browser close 20 s); a context is dropped after any job error,
+ *   so a page that timed out mid-load or lost its context to a reload cannot wedge the next job.
+ *   A watchdog kills the browser when a worker stays silent for --stall seconds in one step (the
+ *   job is recorded as an error, the next job gets a fresh browser) and exits with code 3 if the
+ *   worker is still stuck a minute later. SIGTERM or SIGINT: stop after the current jobs; a
+ *   second signal, or 30 s, forces the exit (unfinished jobs have no record and rerun on resume).
+ *
  * CHOOSE THE WORK
  *   --routes <file>      route list (default $AUDIT_DIR/routes.json, see --build-routes)
  *   --urls /a,/b         explicit paths instead (metadata still read from routes.json)
@@ -99,6 +108,8 @@
  *   --shots [auto] auto | viewport | full | none · --full-max [16000] px cap for full shots
  *   --anchors [8] targets checked per page · --min-font [12] small-text threshold px
  *   --verify-ms [8000] time budget for the in-view verification per page
+ *   --stall [job-timeout + 60] seconds one step of a job may stay silent before the watchdog
+ *                        kills the browser (see HANGS)
  *   --min-free-gb [1.5] below this much free disk, screenshots are skipped (checks still run)
  *   --base [http://localhost:3111]
  *
@@ -118,7 +129,8 @@
  *   run.json             meta + device matrix used + every latest record + summary tables
  *   summary.md           by device, by route, and every job (issue counts, CLS, LCP, shot path)
  *   shots/<engine>_<device>/<route>.jpg and .full.jpg
- *   Exit code 0 unless the harness itself failed. Findings never change the exit code.
+ *   Exit code 0 unless the harness itself failed (1), the watchdog gave up on a stuck worker (3)
+ *   or a signal forced the exit (130 SIGINT, 143 SIGTERM). Findings never change the exit code.
  *
  * ENVIRONMENT
  *   AUDIT_DIR (default <scratchpad>/audit), PLAYWRIGHT_DIR (folder with
@@ -136,6 +148,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
@@ -207,7 +220,7 @@ const FLAGS = new Set(["reps", "no-review", "reduced", "dpr1", "fresh", "no-retr
 const opts = {
   base: "http://localhost:3111", devices: "core", engines: "default", concurrency: 2, idle: 4000,
   "nav-timeout": 60000, "job-timeout": 150000, dwell: 140, shots: "auto", "full-max": 16000,
-  anchors: 8, "min-font": 12, "max-jobs": 0, "verify-ms": 8000, "min-free-gb": 1.5,
+  anchors: 8, "min-font": 12, "max-jobs": 0, "verify-ms": 8000, "min-free-gb": 1.5, stall: 0,
 };
 {
   const a = process.argv.slice(2);
@@ -218,7 +231,9 @@ const opts = {
     else if (k.includes("=")) opts[k.slice(0, k.indexOf("="))] = k.slice(k.indexOf("=") + 1);
     else opts[k] = a[++i];
   }
-  for (const k of ["concurrency", "idle", "nav-timeout", "job-timeout", "dwell", "full-max", "anchors", "min-font", "max-jobs", "verify-ms", "min-free-gb"]) opts[k] = +opts[k];
+  for (const k of ["concurrency", "idle", "nav-timeout", "job-timeout", "dwell", "full-max", "anchors", "min-font", "max-jobs", "verify-ms", "min-free-gb", "stall"]) opts[k] = +opts[k];
+  // the watchdog's limit: one step of a job may not stay silent longer than this (seconds)
+  if (!(opts.stall > 0)) opts.stall = Math.round(opts["job-timeout"] / 1000) + 60;
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const stamp = () => new Date().toTimeString().slice(0, 8);
@@ -1063,9 +1078,10 @@ function clsOf(shifts) {
   return +max.toFixed(4);
 }
 
-async function waitForServer(base, maxMs = 90000) {
+async function waitForServer(base, maxMs = 90000, tick = () => {}) {
   const t0 = Date.now();
   while (Date.now() - t0 < maxMs) {
+    tick();
     try {
       const r = await fetch(base + "/robots.txt", { signal: AbortSignal.timeout(8000) });
       if (r.status < 500) return true;
@@ -1073,6 +1089,44 @@ async function waitForServer(base, maxMs = 90000) {
     await sleep(3000);
   }
   return false;
+}
+
+// ─── Hang protection ────────────────────────────────────────────────────────
+// A page that timed out mid-navigation, or lost its execution context to a reload, can wedge
+// Playwright: page.close(), context.close() or newPage() then never settle, and the chunk sat
+// idle until something killed it (1 Oct 2026: about 4 chunks of 25 in one re-verify run). So
+// every Playwright call outside the job's own time limit has a limit of its own, a context is
+// never reused after an error, and a watchdog (--stall) kills a wedged browser (see main()).
+/** Resolves true once `p` settles (either way), false if it is still pending after `ms`. */
+function settle(p, ms) {
+  return new Promise((resolve) => {
+    const t = setTimeout(() => resolve(false), ms);
+    Promise.resolve(p).then(() => { clearTimeout(t); resolve(true); }, () => { clearTimeout(t); resolve(true); });
+  });
+}
+/** `p`, or an error marked `wedged` when it is still pending after `ms`. */
+function withTimeout(p, ms, what) {
+  let t;
+  const limit = new Promise((_, reject) => {
+    t = setTimeout(() => reject(Object.assign(new Error(`${what} still pending after ${Math.round(ms / 1000)} s`), { wedged: true })), ms);
+  });
+  return Promise.race([p, limit]).finally(() => clearTimeout(t));
+}
+/** The browsers this process launched: Playwright spawns each as a direct child, as its own
+ * process group, so a SIGKILL to the group takes its renderers along (Playwright's own kill). */
+function browserPids() {
+  try {
+    const out = execFileSync("ps", ["-A", "-o", "pid=,ppid=,command="], { encoding: "utf8", timeout: 5000 });
+    return out.split("\n").map((l) => l.trim().match(/^(\d+)\s+(\d+)\s+(.*)$/))
+      .filter((m) => m && +m[2] === process.pid && /chrom|webkit|playwright|minibrowser|pw_run/i.test(m[3]))
+      .map((m) => +m[1]);
+  } catch { return []; }
+}
+function killBrowsers(why) {
+  const pids = browserPids();
+  for (const pid of pids) { try { process.kill(-pid, "SIGKILL"); } catch { try { process.kill(pid, "SIGKILL"); } catch {} } }
+  console.log(`${stamp()} harness: ${why}; killed browser ${pids.length ? "pid " + pids.join(", ") : "(no browser process found)"}`);
+  return pids.length;
 }
 const CONN_ERR = /ECONNREFUSED|CONNECTION_REFUSED|ECONNRESET|EMPTY_RESPONSE|CONNECTION_RESET|Could not connect|connection refused|NS_ERROR_CONNECTION|Connection closed/i;
 // The supervised dev server restarts itself under memory pressure ("approaching the used memory
@@ -1093,7 +1147,11 @@ async function runJob(ctx, job, run) {
     vp: { w: d.w, h: d.h, dpr: opts.dpr1 ? 1 : d.dpr }, touch: d.touch, reduced: !!opts.reduced, at: new Date().toISOString(),
   };
   const t0 = Date.now();
-  const page = await ctx.newPage();
+  // beats tell the watchdog which step is running; a job that already lost its race stays quiet
+  let live = true;
+  const beat = (step) => { if (live && run.beat) run.beat(step); };
+  beat("newPage");
+  const page = await withTimeout(ctx.newPage(), 30000, "newPage");
   const cons = new Map(), perr = new Map();
   let warnings = 0;
   const net = { bad: [], failed: [], aborted: 0 };
@@ -1122,11 +1180,12 @@ async function runJob(ctx, job, run) {
     let resp = null, tries = 0;
     for (;;) {
       try {
+        beat("goto");
         resp = await page.goto(url, { waitUntil: "load", timeout: opts["nav-timeout"] });
         if (resp && resp.status() >= 500 && tries < 1) { tries++; await sleep(3000); continue; }
         break;
       } catch (e) {
-        if (++tries <= 2 && CONN_ERR.test(String(e.message))) { await waitForServer(base); continue; }
+        if (++tries <= 2 && CONN_ERR.test(String(e.message))) { await waitForServer(base, 90000, () => beat("waitForServer")); continue; }
         throw e;
       }
     }
@@ -1135,6 +1194,7 @@ async function runJob(ctx, job, run) {
     rec.tries = tries;
     const tNav = Date.now();
     rec.ms = { nav: tNav - t0 };
+    beat("load metrics");
     await page.waitForLoadState("networkidle", { timeout: opts.idle }).catch(() => { rec.idleCapped = true; });
     const hasInit = await page.evaluate(() => !!window.__audit).catch(() => false);
     if (!hasInit) { await page.evaluate(auditInit); rec.lateInit = true; }
@@ -1142,6 +1202,7 @@ async function runJob(ctx, job, run) {
     const m0 = await page.evaluate(collectLoad);
     Object.assign(rec, { supported: m0.supported, timing: m0.timing, fcp: m0.fcp, lcp: m0.lcp, mq: m0.mq, floatingTop: m0.floatingTop });
     rec.env = { dpr: m0.dpr, iw: m0.iw, ih: m0.ih, cw: m0.cw };
+    beat("scroll pass");
     rec.scroll = await page.evaluate(scrollPass, { deviceW: d.w, step: 0.85, dwell: opts.dwell, maxSteps: 90, maxMs: 30000, bottomWait: 500, topWait: 600 });
     // lazy images that started during the pass get a short grace period
     await page.evaluate(async () => {
@@ -1152,6 +1213,7 @@ async function runJob(ctx, job, run) {
         await new Promise((r) => setTimeout(r, 200));
       }
     }).catch(() => {});
+    beat("page checks");
     rec.checks = await page.evaluate(pageChecks, { deviceW: d.w, touch: d.touch, minFont: opts["min-font"], verifyMs: opts["verify-ms"], settle: 350, topWait: 500 });
     const sh = await page.evaluate(() => {
       const A = window.__audit;
@@ -1180,6 +1242,7 @@ async function runJob(ctx, job, run) {
     const wantView = !lowDisk && opts.shots !== "none";
     if (lowDisk) rec.shots = { skipped: `low disk (${freeGB.toFixed(1)} GB free)` };
     if (wantView || wantFull) {
+      beat("screenshots");
       const dir = path.join(run.out, "shots", d.fileKey);
       fs.mkdirSync(dir, { recursive: true });
       rec.shots = {};
@@ -1195,6 +1258,7 @@ async function runJob(ctx, job, run) {
         await page.screenshot(o).then(() => { rec.shots.full = path.relative(run.out, f); }).catch((e) => { rec.shots.fullErr = String(e.message).slice(0, 120); });
       }
     }
+    beat("anchors");
     if (opts.anchors > 0) rec.anchors = await page.evaluate(anchorCheck, { max: opts.anchors, settle: 320 });
     rec.ms.total = Date.now() - t0;
   })();
@@ -1205,6 +1269,8 @@ async function runJob(ctx, job, run) {
     rec.error = String((e && e.message) || e).split("\n")[0].slice(0, 240);
   } finally {
     clearTimeout(tid);
+    live = false; // the step that lost the race may still be running: only the close beats now
+    if (run.beat) run.beat("page.close");
     rec.console = { errors: [...cons.entries()].map(([m, n]) => ({ m, n })).slice(0, 15), warnings };
     rec.pageErrors = [...perr.entries()].map(([m, n]) => ({ m, n })).slice(0, 10);
     rec.net = net;
@@ -1212,7 +1278,9 @@ async function runJob(ctx, job, run) {
     if (!rec.ms) rec.ms = {};
     rec.ms.total = rec.ms.total || Date.now() - t0;
     rec.flags = flagsOf(rec);
-    await page.close().catch(() => {});
+    // A page that lost its context to a navigation or timed out mid-load can hold close() for
+    // good (seen 1 Oct after "Execution context was destroyed"); the worker then drops the context
+    if (!(await settle(page.close(), 15000))) rec.wedged = "page.close";
   }
   return rec;
 }
@@ -1662,78 +1730,143 @@ async function main() {
   const resultsFile = path.join(out, "results", `${shardTag}.jsonl`);
   let done = 0, stopping = false;
   const total = jobs.length;
-  process.on("SIGINT", () => { stopping = true; console.log("stopping after the current jobs"); });
-  process.on("SIGTERM", () => { stopping = true; });
+  const errRec = (job, msg) => {
+    const r = { key: job.key, path: job.route.path, family: job.route.family, template: job.route.template, device: job.d.id, engine: job.d.engine, dkey: job.d.key, expect: job.route.expect || 200, at: new Date().toISOString(), error: msg.slice(0, 240) };
+    r.flags = flagsOf(r);
+    return r;
+  };
+  // Signals: the first stops after the current jobs; a second one, or 30 s without them ending
+  // (a wedged browser), kills the browser and exits. A job cut short has no record, so the next
+  // run with the same arguments picks it up. (Playwright's own SIGINT/SIGTERM/SIGHUP handlers
+  // are off: they closed the browser under the running jobs, and SIGHUP broke nohup runs.)
+  const forceExit = (why, code) => { killBrowsers(why); process.exit(code); };
+  const onSignal = (sig, code) => {
+    if (stopping) return forceExit(`${sig} again: forced exit`, code);
+    stopping = true;
+    console.log(`${stamp()} ${sig}: stopping after the current jobs (a second ${sig}, or 30 s, forces the exit)`);
+    setTimeout(() => forceExit(`${sig}: the current jobs still ran after 30 s`, code), 30000).unref();
+  };
+  process.on("SIGINT", () => onSignal("SIGINT", 130));
+  process.on("SIGTERM", () => onSignal("SIGTERM", 143));
+  // Watchdog: each worker beats at every step of a job (load, scroll pass, checks, shots, close).
+  // A worker silent for --stall seconds is stuck in a call nothing else bounds: kill the browser,
+  // so the pending calls fail, the job is recorded as an error and the worker goes on with a
+  // fresh browser. Still silent a minute later: record the job and exit (exit code 3), so a
+  // lane's next chunk can run. Without this a wedged chunk waited for an outside SIGKILL.
+  const beats = new Map();
+  const watchdog = setInterval(() => {
+    const now = Date.now();
+    for (const [w, b] of beats) {
+      const quiet = now - b.at;
+      if (!b.killed && quiet > opts.stall * 1000) {
+        b.killed = now;
+        killBrowsers(`watchdog: worker ${w} silent ${Math.round(quiet / 1000)} s in ${b.step} (${b.job ? b.job.key : "-"})`);
+      } else if (b.killed && now - b.killed > 60000) {
+        if (b.job) fs.appendFileSync(resultsFile, JSON.stringify(errRec(b.job, `harness: stuck in ${b.step} for ${Math.round(quiet / 1000)} s and still stuck after the browser was killed; the process exited (rerun to retry)`)) + "\n");
+        console.log(`${stamp()} harness: watchdog: worker ${w} still stuck 60 s after the browser kill; exiting (rerun the same command to continue)`);
+        process.exit(3);
+      }
+    }
+  }, 5000);
+  watchdog.unref();
   const t0 = Date.now();
   const base = opts.base.replace(/\/$/, "");
   for (const engine of ["chromium", "webkit"]) {
     const ej = jobs.filter((j) => j.d.engine === engine);
     if (!ej.length || stopping) continue;
     let browser = null, launching = null;
+    const quiet = { handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false };
     const getBrowser = async () => {
       if (browser && browser.isConnected()) return browser;
       if (!launching)
-        launching = (engine === "webkit" ? pw.webkit.launch({ headless: true }) : pw.chromium.launch({ headless: true, channel: process.env.PW_CHANNEL || "chrome", args: ["--mute-audio", "--disable-background-timer-throttling", "--disable-renderer-backgrounding"] }))
-          .then((b) => { browser = b; launching = null; return b; });
+        launching = (engine === "webkit" ? pw.webkit.launch({ headless: true, ...quiet }) : pw.chromium.launch({ headless: true, ...quiet, channel: process.env.PW_CHANNEL || "chrome", args: ["--mute-audio", "--disable-background-timer-throttling", "--disable-renderer-backgrounding"] }))
+          .then((b) => { browser = b; launching = null; return b; }, (e) => { launching = null; throw e; });
       return launching;
     };
     await getBrowser();
     const queue = ej.slice();
-    const worker = async () => {
+    const worker = async (_, id) => {
       let ctx = null, ctxKey = null, used = 0;
-      const closeCtx = async () => { if (ctx) await ctx.close().catch(() => {}); ctx = null; ctxKey = null; used = 0; };
+      const beat = (step, job) => {
+        const b = beats.get(id) || {};
+        Object.assign(b, { at: Date.now(), step, killed: 0 }, job ? { job } : {});
+        beats.set(id, b);
+      };
+      // A context is closed with a limit; one that will not close means a wedged browser, which
+      // is killed (getBrowser() launches a fresh one for the next job).
+      const closeCtx = async (why) => {
+        const c = ctx;
+        ctx = null; ctxKey = null; used = 0;
+        if (!c) return;
+        beat("context.close");
+        if (!(await settle(c.close(), 15000))) {
+          killBrowsers(`context.close still pending after 15 s${why ? " (" + why + ")" : ""}`);
+          await sleep(1500);
+        }
+      };
       while (queue.length && !stopping) {
         const job = queue.shift();
+        beat("job start", job);
         let rec;
         try {
+          beat("browser");
           const b = await getBrowser();
           if (!ctx || ctxKey !== job.d.key || used >= 15 || !b.isConnected()) {
             await closeCtx();
             const d = job.d;
-            ctx = await b.newContext({
+            beat("newContext");
+            ctx = await withTimeout(b.newContext({
               viewport: { width: d.w, height: d.h }, screen: { width: d.w, height: d.h },
               deviceScaleFactor: opts.dpr1 ? 1 : d.dpr, isMobile: d.mobile, hasTouch: d.touch, userAgent: d.ua,
               locale: "en-IN", timezoneId: "Asia/Kolkata", reducedMotion: opts.reduced ? "reduce" : "no-preference",
               serviceWorkers: "block", ignoreHTTPSErrors: true,
-            });
-            await ctx.addInitScript(auditInit);
+            }), 30000, "newContext");
             ctxKey = d.key;
+            await withTimeout(ctx.addInitScript(auditInit), 15000, "addInitScript");
           }
           used++;
-          await waitForServer(base, 120000); // health gate: never start a job while the dev server restarts
-          rec = await runJob(ctx, job, { out });
-          for (let k = 0; k < 2 && !rec.error && hiccupOf(rec); k++) {
+          await waitForServer(base, 120000, () => beat("waitForServer")); // health gate: never start a job while the dev server restarts
+          rec = await runJob(ctx, job, { out, beat });
+          for (let k = 0; k < 2 && !rec.error && !rec.wedged && hiccupOf(rec); k++) {
             console.log(`${stamp()} dev server hiccup on ${job.key}: ${hiccupOf(rec).slice(0, 80)}; waiting and re-running`);
-            await waitForServer(base, 120000);
+            await waitForServer(base, 120000, () => beat("waitForServer"));
             await sleep(4000);
-            rec = await runJob(ctx, job, { out });
+            rec = await runJob(ctx, job, { out, beat });
             rec.hiccupRetries = k + 1;
           }
           if (!rec.error && hiccupOf(rec)) { rec.error = "dev server restarted during the job (rerun to retry): " + hiccupOf(rec).slice(0, 100); rec.flags = flagsOf(rec); }
         } catch (e) {
-          rec = { key: job.key, path: job.route.path, family: job.route.family, template: job.route.template, device: job.d.id, engine: job.d.engine, dkey: job.d.key, expect: job.route.expect || 200, at: new Date().toISOString(), error: "harness: " + String(e.message).split("\n")[0].slice(0, 200) };
-          rec.flags = flagsOf(rec);
-          await closeCtx();
+          rec = errRec(job, "harness: " + String(e.message).split("\n")[0].slice(0, 200));
+          // newPage / newContext / addInitScript that never answer: the browser itself is stuck
+          if (e && e.wedged) { killBrowsers(String(e.message)); await sleep(1500); }
         }
-        if (rec.error && /Target .*closed|browser has been closed|has been closed/i.test(rec.error)) await closeCtx();
+        // Never reuse a context after an error: a page that timed out mid-load or lost its
+        // execution context to a navigation can leave the context wedged, and the next job's
+        // newPage() then waited forever (the end-of-chunk hangs of 1 Oct 2026)
+        if (rec.error || rec.wedged) await closeCtx(rec.wedged ? "after page.close timed out" : "after a job error");
         fs.appendFileSync(resultsFile, JSON.stringify(rec) + "\n");
         done++;
         const f = rec.flags || {};
         const flags = COLS.filter((c) => f[c] > 0).map((c) => `${c}=${f[c]}`).join(" ");
         if (!opts.quiet)
-          console.log(`${stamp()} [${done}/${total}] ${rec.dkey.padEnd(24)} ${rec.path.padEnd(44)} ${rec.error ? "ERR " + rec.error.slice(0, 80) : rec.status} ${((rec.ms && rec.ms.total) / 1000 || 0).toFixed(1)}s${flags ? "  " + flags : ""}${f.cls != null ? "  cls=" + f.cls : ""}${f.lcp != null ? " lcp=" + f.lcp : ""}`);
+          console.log(`${stamp()} [${done}/${total}] ${rec.dkey.padEnd(24)} ${rec.path.padEnd(44)} ${rec.error ? "ERR " + rec.error.slice(0, 80) : rec.status} ${((rec.ms && rec.ms.total) / 1000 || 0).toFixed(1)}s${flags ? "  " + flags : ""}${f.cls != null ? "  cls=" + f.cls : ""}${f.lcp != null ? " lcp=" + f.lcp : ""}${rec.wedged ? "  (" + rec.wedged + " timed out: context dropped)" : ""}`);
       }
       await closeCtx();
+      beats.delete(id);
     };
     await Promise.all(Array.from({ length: Math.max(1, Math.min(opts.concurrency, ej.length)) }, worker));
-    if (browser) await browser.close().catch(() => {});
+    if (browser && !(await settle(browser.close(), 20000))) killBrowsers("browser.close still pending after 20 s");
   }
+  clearInterval(watchdog);
   console.log(`${stamp()} ${done} jobs in ${((Date.now() - t0) / 60000).toFixed(1)} min`);
   summarize(out, { print: !opts["self-test"] });
   if (fixtureServer) {
     fixtureServer.close();
     if (checkSelfTest(out)) process.exitCode = 1;
   }
+  // everything is written; an open handle (a browser pipe that never closed) must not keep the
+  // process alive, which a lane would read as a hang
+  setTimeout(() => process.exit(process.exitCode || 0), 10000).unref();
 }
 
 main().catch((e) => {

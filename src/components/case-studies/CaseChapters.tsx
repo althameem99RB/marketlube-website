@@ -33,7 +33,7 @@ import { Disclosure } from "@/components/ui/Disclosure";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { MotionControl, MotionGroup } from "@/components/work-slider/MotionGroup";
 import { SiteScroll } from "@/components/work-slider/SiteScroll";
 import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
@@ -711,7 +711,7 @@ function Visual({ c, color }: { c: CaseChapter; color: string }) {
         </div>
         <figcaption className="mt-3 text-[0.8125rem] leading-snug text-fg-3">
           {one.caption} · {two.caption}
-          {one.kind === "frame" ? <span className="text-fg-4"> · Frames from the films</span> : null}
+          {one.kind === "frame" ? <span> · Frames from the films</span> : null}
         </figcaption>
       </figure>
     );
@@ -793,7 +793,7 @@ function Visual({ c, color }: { c: CaseChapter; color: string }) {
       >
         <span>
           {c.image.caption}
-          {second?.caption ? <span className="text-fg-4"> · Inset: </span> : null}
+          {second?.caption ? <span> · Inset: </span> : null}
           {second?.caption}
         </span>
         {alive ? <MotionControl label="the site preview" /> : null}

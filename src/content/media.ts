@@ -17,6 +17,8 @@ export interface MediaItem {
   kind: "image" | "video";
   ratio: number;
   alt: string;
+  /** Crop anchor for object-cover (CSS object-position), e.g. "left top" for a website screenshot */
+  position?: string;
 }
 
 const img = (path: string, ratio: number, alt: string): MediaItem => ({
@@ -32,11 +34,12 @@ const vid = (path: string, ratio: number, alt: string): MediaItem => ({
   alt,
 });
 /** A still in /public (path starts with "/"): served as-is, never via Cloudinary */
-const local = (path: `/${string}`, ratio: number, alt: string): MediaItem => ({
+const local = (path: `/${string}`, ratio: number, alt: string, opts?: { position?: string }): MediaItem => ({
   path,
   kind: "image",
   ratio,
   alt,
+  ...(opts?.position ? { position: opts.position } : {}),
 });
 
 export const media = {
@@ -135,9 +138,9 @@ export const media = {
   // address and the posts' phone numbers blurred (privacy first; the same file as the case study's card), as a
   // JPEG so the /work page's share image still shows on LinkedIn
   socialBigDeals: local("/work/social/big-deals-instagram-feed.jpg", 1, "Big Deals Instagram profile on an iPhone: listing, question and team posts (bio and phone numbers blurred)"),
-  socialBlazeemco: img("v1738042821/blazeemco_phwwpy.png", 1, "Blazeemco Instagram profile on iPhone"),
+  socialBlazeemco: img("v1738042821/blazeemco_phwwpy.png", 1, "Blaze Electromechanical Instagram profile on iPhone"),
   socialDefzen: img("v1738042822/defzen_ybrrtb.png", 1, "Defzen Instagram profile on iPhone"),
-  socialShine: img("v1738042824/shine_jmekdf.png", 1, "Shine Instagram profile on iPhone"),
+  socialShine: img("v1738042824/shine_jmekdf.png", 1, "Shine On Cleaning Instagram profile on iPhone"),
   socialWillmount: img("v1738042827/willmount_jfwehq.png", 1, "Willmount Instagram profile on iPhone"),
   socialKuruva: img("v1738042823/kuruva_eygdl6.png", 1, "Kuruva Instagram profile on iPhone"),
   socialTailor: img("v1738053388/2-012_nbrmz2.png", 1, "Yellow 'Tailor on Wheels' social campaign grid"),
@@ -169,18 +172,18 @@ export const media = {
   reelFestival: vid("v1738043327/v-9_pyh67y.mp4", 1.778, "Festival film of chenda drummers and celebrations"),
 
   /* ——— E-commerce: live client stores (screenshots 2026-09-28 → public/work/ecommerce) ——— */
-  hscHome: local("/work/ecommerce/site-the-healthy-sugar-company-desktop.webp", 1.6, "The Healthy Sugar Company store home page on desktop"),
+  hscHome: local("/work/ecommerce/site-the-healthy-sugar-company-desktop.webp", 1.6, "The Healthy Sugar Company store home page on desktop", { position: "left top" }),
   hscHomeLong: local("/work/ecommerce/site-the-healthy-sugar-company-desktop-long.webp", 0.529, "The Healthy Sugar Company home page from hero to best sellers"),
   hscHomeMobile: local("/work/ecommerce/site-the-healthy-sugar-company-mobile.webp", 0.462, "The Healthy Sugar Company store on a phone"),
-  hscProduct: local("/work/ecommerce/site-the-healthy-sugar-company-product-desktop.webp", 1.6, "Stevia sweetener product page with Add to cart, Buy Now and UPI payment badges"),
+  hscProduct: local("/work/ecommerce/site-the-healthy-sugar-company-product-desktop.webp", 1.6, "Stevia sweetener product page with Add to cart, Buy Now and UPI payment badges", { position: "left top" }),
   hscProductMobile: local("/work/ecommerce/site-the-healthy-sugar-company-product-mobile.webp", 0.462, "Stevia sweetener product page on a phone"),
-  hscCollection: local("/work/ecommerce/site-the-healthy-sugar-company-collection-desktop.webp", 1.6, "Stevia-based sweeteners category page with price and stock filters"),
-  furnixrHome: local("/work/ecommerce/site-furnixr-desktop.webp", 1.6, "Furnixr furniture store home page with a velvet and gold bar stool"),
+  hscCollection: local("/work/ecommerce/site-the-healthy-sugar-company-collection-desktop.webp", 1.6, "Stevia-based sweeteners category page with price and stock filters", { position: "left top" }),
+  furnixrHome: local("/work/ecommerce/site-furnixr-desktop.webp", 1.6, "Furnixr furniture store home page with a velvet and gold bar stool", { position: "left top" }),
   furnixrHomeLong: local("/work/ecommerce/site-furnixr-desktop-long.webp", 0.562, "Furnixr home page from hero to best sellers"),
   furnixrHomeMobile: local("/work/ecommerce/site-furnixr-mobile.webp", 0.462, "Furnixr store home page on a phone"),
-  furnixrProduct: local("/work/ecommerce/site-furnixr-product-desktop.webp", 1.6, "Arcelia swivel chair product page with a pincode delivery check"),
+  furnixrProduct: local("/work/ecommerce/site-furnixr-product-desktop.webp", 1.6, "Arcelia swivel chair product page with a pincode delivery check", { position: "left top" }),
   furnixrProductMobile: local("/work/ecommerce/site-furnixr-product-mobile.webp", 0.462, "Arcelia chair product page on a phone"),
-  furnixrCollection: local("/work/ecommerce/site-furnixr-collection-desktop.webp", 1.6, "Footstools and pouffes collection page with filters"),
+  furnixrCollection: local("/work/ecommerce/site-furnixr-collection-desktop.webp", 1.6, "Footstools and pouffes collection page with filters", { position: "left top" }),
 
   /* ——— SEO results (B7): screenshots from the case studies (public/case-studies, 2026-09-28) ——— */
   clarixSeoGuide: local("/case-studies/clarix/clarix-bca-trivandrum-desktop.webp", 1.6, "Clarix Education guide: best BCA colleges in Trivandrum, Kerala, on clarixeducation.com"),

@@ -26,7 +26,7 @@ import type { Drift } from "./drift";
 import { MotionControl, MotionGroup, motionOff, onGroupHold, useMotionStore } from "./MotionGroup";
 import { onHover, whenNear } from "./motion-util";
 import { unpackSrc } from "./pack";
-import s from "./work-slider.module.css";
+import s from "./work-slider.classes";
 
 export type DriftSlide = {
   id?: string;

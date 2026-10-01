@@ -27,7 +27,7 @@ export type Shot = {
 export const HOLD_TOP = 1600;
 export const HOLD_BOTTOM = 1200;
 
-/** kind: the chip's " · craft" part (work-slider.module.css chipKind), hidden in a narrow tile */
+/** kind: the chip's " · craft" part (work-slider.css .ws-chipKind), hidden in a narrow tile */
 export type StageClasses = { layer: string; track: string; shot: string; pin: string; bar: string; chip: string; kind?: string };
 
 /**

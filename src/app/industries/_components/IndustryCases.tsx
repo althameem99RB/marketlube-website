@@ -14,7 +14,7 @@
  * Server Component; the entrance is the shared Reveal stagger.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { CaseStudy } from "@/content/case-studies";

@@ -42,6 +42,16 @@ export function RelayIsland(props: RelayIslandData) {
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
+        // deferred first frames (RelayFrame `defer`) get their pictures now: sizes and srcset before src
+        for (const img of Array.from(root.querySelectorAll<HTMLImageElement>("img[data-src]"))) {
+          const { src = "", srcset, sizes } = img.dataset;
+          if (sizes) img.sizes = sizes;
+          if (srcset) img.srcset = srcset;
+          img.src = src;
+          img.removeAttribute("data-src");
+          img.removeAttribute("data-srcset");
+          img.removeAttribute("data-sizes");
+        }
         void import("./island-runtime").then(({ bootRelayIsland }) => {
           if (!dead) stop = bootRelayIsland(root, props);
         });

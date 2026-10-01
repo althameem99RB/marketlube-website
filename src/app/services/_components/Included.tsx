@@ -87,7 +87,7 @@ function Gallery({
   const [big, ...small] = look.gallery;
   const cell = (i: number, sizes: string) => {
     const list = feed?.cells[i] ?? [];
-    return list.length ? <RelayFrame i={i} slides={list} sizes={sizes} direction="left" /> : null;
+    return list.length ? <RelayFrame i={i} slides={list} sizes={sizes} direction="left" defer /> : null;
   };
   const living = feed?.sites?.length ? feed.sites : null;
   const first = cell(0, BIG) ?? <PicFill pic={big} look={look} sizes={BIG} />;

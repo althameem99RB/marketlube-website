@@ -19,7 +19,7 @@
  * motion, lite devices and Save-Data keep them as they are.
  */
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MotionGroup } from "@/components/work-slider/MotionGroup";

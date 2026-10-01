@@ -10,7 +10,7 @@
 import type { Metadata } from "next";
 import type { MockArt as MockArtValue } from "@/content/types";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { CTABand } from "@/components/sections/CTABand";
@@ -53,6 +53,7 @@ import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { cn } from "@/lib/cn";
 import { media } from "@/content/media";
 import { buildMetadata, creativeWorkJsonLd } from "@/lib/seo";
+import { projectIndexable } from "@/lib/gates";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -79,7 +80,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     absoluteTitle: absolute,
     description: projectDescription(project),
     path: `/work/${project.slug}`,
-    noindex: !project.real,
+    noindex: !projectIndexable(project), // concepts, and a real project on hold (review copy only)
     type: project.template === "case-study" ? "article" : "website",
   });
   const image = artImageUrl(project.cover);

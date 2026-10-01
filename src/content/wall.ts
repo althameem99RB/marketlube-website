@@ -150,7 +150,7 @@ export const wallRows: WallTileData[][] = [
   // 1
   [
     shot("teaLogoOrange", 1.28, TEA, "Tea Today", "Brand identity", 0.66),
-    shot("hilineMobile", 0.8, HILINE, "Hiline", "Website", 0.55),
+    shot("hilineMobile", 0.8, HILINE, "Hiline", "First website", 0.55),
     word("design", 1.6, C.white, C.ink, svc("branding"), "Design", "Brand & graphic design"),
     shot("motoIdCards", 1, MOTO, "Moto Craze", "Staff ID system", 0.6),
     shot("reelSkymarkAustria", 0.6, SKYMARK_REELS, "Skymark", "Reels", 0.55),
@@ -184,7 +184,7 @@ export const wallRows: WallTileData[][] = [
   [
     shot("kursiiBillboard", 1.08, KURSII, "Kursii", "Outdoor", 0.64),
     word("marketing", 2.3, C.lime, C.ink, svc("performance-marketing"), "Marketing", "Performance marketing"),
-    shot("accoundingsDash", 1.2, ACCOUNTS, "Accounts CRM", "CRM dashboard", 0.64), // client name unconfirmed: never "Accoundings"
+    shot("accoundingsDash", 1.2, ACCOUNTS, "Branch Accounts CRM", "CRM dashboard", 0.64), // client name unconfirmed: never "Accoundings"
     shot("bosqFilmLime", 0.6, BOSQ, "Bosq", "3D product film", 0.6),
     shot("proteinJar", 1, PNUT_PACK, "Proteinuts", "Packaging", 0.64),
     word("videos", 1.6, C.ink, C.lime, svc("video-production"), "Videos", "Video production"),
@@ -195,7 +195,7 @@ export const wallRows: WallTileData[][] = [
   [
     shot("socialTailor", 1, work("tailor-on-wheels-social"), "Tailor on Wheels", "Social campaign", 0.66),
     word("growth", 1.7, C.blue, C.lime, svc("performance-marketing"), "Growth", "Growth marketing"),
-    shot("hilineLaptop", 1, HILINE, "Hiline", "Website", 0.55),
+    shot("hilineLaptop", 1, HILINE, "Hiline", "First website", 0.55),
     shot("reelFestival", 1.6, svc("video-production"), "Festival film", "Video production", 0.55),
     shot("kursiiPattern", 1.43, KURSII, "Kursii", "Brand pattern", 0.5),
     // app development is gated (noindex until 2 shipped apps, KEYWORDS §1.2): the tile points at app UI design

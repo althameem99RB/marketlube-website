@@ -46,7 +46,7 @@ export function CtaIsland({
       t = setTimeout(() => setGate(root, false), ms);
     };
 
-    // the entrance (CSS in cta.module.css: [data-armed] hides, [data-on] shows)
+    // the entrance (CSS in cta.css: [data-armed] hides, [data-on] shows)
     let entrance: IntersectionObserver | undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setGate(root, false);
     else {

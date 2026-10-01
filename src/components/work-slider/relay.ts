@@ -7,7 +7,7 @@
 import { getImageProps } from "next/image";
 import { chipInner, decodeImage, imgTag } from "./motion-util";
 import { unpackSrc } from "./pack";
-import s from "./work-slider.module.css";
+import s from "./work-slider.classes";
 
 export { RELAY_EASE, RELAY_INTERVAL, RELAY_MS, RELAY_PRELOAD, RELAY_START, REST } from "./motion-constants";
 import { RELAY_EASE, RELAY_MS, REST } from "./motion-constants";
@@ -25,7 +25,13 @@ const focusStyle = (focus?: string) => (focus ? `object-position:${focus}` : und
  */
 export function layerHtml(
   slide: LayerSlide,
-  { sizes, chip, alt, eager = false }: { sizes: string; chip: boolean; alt: boolean; eager?: boolean },
+  {
+    sizes,
+    chip,
+    alt,
+    eager = false,
+    defer = false,
+  }: { sizes: string; chip: boolean; alt: boolean; eager?: boolean; defer?: boolean },
 ): string {
   const { props } = getImageProps({
     src: unpackSrc(slide.src),
@@ -34,12 +40,24 @@ export function layerHtml(
     sizes,
     loading: eager ? "eager" : "lazy",
   });
+  const img = imgTag(props as unknown as Record<string, unknown>, { className: s.img, style: focusStyle(slide.focus) });
   return (
     `<span class="${s.layer}" style="transform:${REST};z-index:1">` +
-    imgTag(props as unknown as Record<string, unknown>, { className: s.img, style: focusStyle(slide.focus) }) +
+    (defer && !eager ? deferredImg(img) : img) +
     `</span>` +
     (chip ? `<span class="${s.chips}" aria-hidden="true">${chipHtml(slide.label, true)}</span>` : "")
   );
+}
+
+/**
+ * A first frame whose picture waits for its island (RelayFrame `defer`): src, srcset and sizes
+ * move to data-* and RelayIsland puts them back when the section is about a screen away, so a
+ * strip far below the fold never loads with the page (perf P4: phones fetched it before the hero
+ * text painted, inside Chrome's lazy-load distance). The real <img> stays in <noscript>; `.img`
+ * keeps the alt text invisible (color: transparent) until then.
+ */
+function deferredImg(img: string): string {
+  return img.replace(/ (src|srcset|sizes)="/g, ' data-$1="') + `<noscript>${img}</noscript>`;
 }
 
 export function chipHtml(label: string, on = false): string {

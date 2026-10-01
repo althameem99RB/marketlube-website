@@ -7,7 +7,7 @@
  * the 12-column spans and the per-tile Reveal). CollectionPage JSON-LD lists the indexable studies (the Welt proposal is
  * noindex, so it's left out of the list but still shown and linked).
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { BrandTile } from "@/components/brand-studies/BrandTile";
 import { Reveal } from "@/components/brand-studies/Reveal";
 import { CTABand } from "@/components/sections/CTABand";

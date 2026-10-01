@@ -1,4 +1,11 @@
 /*
+ * Global CSS, not a CSS module (1 Oct 2026, r3-D-1). The closing card is on almost every route;
+ * as a module it tied every page's module CSS into one 94 KB render-blocking file, because
+ * Turbopack merges the module CSS of routes that share a module (docs/SEO-BUILD-STATUS.md §5,
+ * CSS note). src/app/layout.tsx loads it once, right after globals.css.
+ * Class names carry the cta- prefix; cta.classes.ts maps the module's old keys.
+ */
+/*
  * The closing card (CTABand): entrance, the asking tile. Cream #f1ece2
  * with ink type, like before. Only transform and opacity animate; every
  * animated layer and letter carries a transform at rest (toggling one costs
@@ -8,25 +15,25 @@
 /* ———————— The card ———————— */
 /* the site's focus ring is a light blue made for dark surfaces (about 1.9:1 on this cream):
    on the card it is the tile's own ink blue, 7.3:1 (WCAG 1.4.11) */
-.card :focus-visible {
+.cta-card :focus-visible {
   outline-color: #280cf2;
   box-shadow: none;
 }
 
 /* ———————— Entrance (armed by CtaIsland while the card is still below the fold) ———————— */
-.in {
+.cta-in {
   transition:
     opacity 0.6s var(--ease-out-quint),
     transform 0.6s var(--ease-out-quint);
   transition-delay: calc(var(--i, 0) * 70ms);
 }
-[data-cta][data-armed]:not([data-on]) .in {
+[data-cta][data-armed]:not([data-on]) .cta-in {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
 }
 
 /* ———————— The asking tile ———————— */
-.ask {
+.cta-ask {
   position: relative;
   display: block;
   overflow: hidden;
@@ -35,20 +42,20 @@
   container-type: size;
   -webkit-tap-highlight-color: transparent;
 }
-.ask:focus-visible {
+.cta-ask:focus-visible {
   outline-offset: 3px;
 }
-.askStage {
+.cta-askStage {
   position: absolute;
   inset: 0;
   display: block;
 }
-.askLayer {
+.cta-askLayer {
   position: absolute;
   inset: 0;
   display: block;
 }
-.askPhrase {
+.cta-askPhrase {
   position: absolute;
   left: 7cqw;
   right: 5cqw;
@@ -59,16 +66,16 @@
   letter-spacing: -0.05em;
   color: #fff;
 }
-.askLine {
+.cta-askLine {
   display: block;
   overflow: clip;
   white-space: nowrap;
 }
-.askCh {
+.cta-askCh {
   display: inline-block;
 }
 /* the words always on the tile ("Tell us", also in its name) and the arrow, top right */
-.askTag {
+.cta-askTag {
   position: absolute;
   top: 5cqw;
   right: 5cqw;
@@ -83,7 +90,7 @@
   color: rgb(255 255 255 / 0.75);
   white-space: nowrap;
 }
-.askArrow {
+.cta-askArrow {
   flex: none;
   width: 15px;
   height: 15px;
@@ -91,7 +98,7 @@
   transition: transform 0.2s var(--ease-out-quint);
 }
 @media (hover: hover) and (pointer: fine) {
-  .ask:hover .askArrow {
+  .cta-ask:hover .cta-askArrow {
     transform: translate(2px, 0px);
   }
 }

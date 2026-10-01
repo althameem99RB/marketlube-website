@@ -8,7 +8,8 @@
  * 4 process — full-bleed band in the service's colour
  * 5 proof — case study, tagged real work, industries (e-commerce: the
  *   "Stores we've built" showcase at #stores, then its industry links)
- * 6 related reading (only when posts exist; a SwipeRail on phones)
+ * 6 related reading (only when posts exist; the blog's PostGrid: list rows
+ *   on phones, the 2/3-column card grid from sm)
  * 7 FAQ + services that pair well
  * 8 CTA
  * Renders any service in services.ts (looks/meta fall back per pillar).
@@ -17,15 +18,13 @@
  */
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABand } from "@/components/sections/CTABand";
 import { Button } from "@/components/ui/Button";
 import { SocialIcon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/motion/Reveal";
-import { SwipeRail } from "@/components/ui/SwipeRail";
-import { PostCard } from "@/components/cards/PostCard";
+import { PostGrid } from "@/app/blog/_components/PostGrid";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroWall } from "@/app/services/_components/HeroWall";
 import { lookFor } from "@/app/services/_components/looks";
@@ -72,9 +71,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-/* Single long display words (e.g. "Performance.") must still fit 390px */
-const FIT_LONG_WORD = "[&_h1>span:first-child]:text-[min(var(--text-poster),15vw)]";
-
 const CTA: Record<Service["pillar"], string> = {
   grow: "Let's grow what works.",
   brand: "Let's build the brand.",
@@ -106,7 +102,6 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const pillar = pillars[service.pillar];
   const look = lookFor(service);
   const posts = postsForService(service.slug, 3);
-  const longWord = service.tagline.replace(/\*/g, "").length > 10;
 
   return (
     <>
@@ -122,7 +117,6 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         title={[service.tagline]}
         kicker={service.h1}
         size="poster"
-        className={cn(longWord && FIT_LONG_WORD)}
         summary={<p>{service.summary}</p>}
         actions={
           <>
@@ -189,24 +183,18 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               </span>
             </Link>
           </div>
-          {posts.length === 1 ? (
-            <Reveal className="mt-10 max-w-[640px]">
-              <PostCard post={posts[0]} />
-            </Reveal>
-          ) : (
-            // phones: a swipe rail (one card + a peek); from sm the same 2/3-column grid
-            <Reveal className="mt-8 md:mt-10">
-              <SwipeRail
-                label="Related reading"
-                grid={{ from: "sm", cols: 2, lgCols: posts.length > 2 ? 3 : undefined }}
-                listClassName="sm:gap-x-6 sm:gap-y-12"
-              >
-                {posts.map((p) => (
-                  <PostCard key={p.slug} post={p} />
-                ))}
-              </SwipeRail>
-            </Reveal>
-          )}
+          {/* One DOM, the blog's own list (as on an article's "Keep reading"): phones get
+              compact rows (copy left, an 88 px cover right, a hairline under each), so all
+              the titles show at once; from sm the same 2/3-column card grid as before
+              (one post: a single card, two: two columns at lg). */}
+          <PostGrid
+            posts={posts}
+            className={cn(
+              "mt-6 sm:mt-8 md:mt-10",
+              posts.length === 1 && "max-w-[640px] sm:grid-cols-1 lg:grid-cols-1",
+              posts.length === 2 && "lg:grid-cols-2",
+            )}
+          />
         </section>
       )}
 

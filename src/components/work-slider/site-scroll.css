@@ -1,4 +1,12 @@
 /*
+ * Global CSS, not a CSS module (1 Oct 2026, r3-D-1). The living site captures run on almost
+ * every route (the closing card's site tile);
+ * as a module it tied every page's module CSS into one 94 KB render-blocking file, because
+ * Turbopack merges the module CSS of routes that share a module (docs/SEO-BUILD-STATUS.md §5,
+ * CSS note). src/app/layout.tsx loads it once, right after globals.css.
+ * Class names carry the ss- prefix; site-scroll.classes.ts maps the module's old keys.
+ */
+/*
  * Living website captures (docs/progress/site-scroll-api.md): three plain
  * frames (the showcase's browser bar, a black phone bezel, or bare inside a
  * tile). No glass, no glow, no device photos. The frame never changes
@@ -6,56 +14,56 @@
  * positioned at its own ratio (width and height attributes), and only the
  * track's transform (and a layer's opacity at a restart) ever animates.
  */
-.frame {
+.ss-frame {
   display: block;
   container-type: inline-size;
 }
-.frame:not(.fill):not(.parent) {
+.ss-frame:not(.ss-fill):not(.ss-parent) {
   position: relative;
 }
 /* fills its tile */
-.fill {
+.ss-fill {
   position: absolute;
   inset: 0;
 }
 /* placed and sized by the caller's class (the store showcase); the screen takes the rest */
-.parent {
+.ss-parent {
   display: flex;
   flex-direction: column;
 }
-.parent .screen {
+.ss-parent .ss-screen {
   flex: 1;
   min-height: 0;
 }
-.screen {
+.ss-screen {
   position: relative;
   display: block;
   overflow: hidden;
   isolation: isolate;
 }
-.fill .screen {
+.ss-fill .ss-screen {
   position: absolute;
   inset: 0;
 }
-.layers {
+.ss-layers {
   position: absolute;
   inset: 0;
   display: block;
 }
-.layer {
+.ss-layer {
   position: absolute;
   inset: 0;
   display: block;
   overflow: hidden;
 }
-.track {
+.ss-track {
   position: absolute;
   top: 0;
   left: 0;
   display: block;
   width: 100%;
 }
-.shot {
+.ss-shot {
   display: block;
   width: 100%;
   max-width: none;
@@ -63,7 +71,7 @@
   color: transparent;
 }
 /* the site's own solid header, pinned while the page scrolls under it */
-.pin {
+.ss-pin {
   position: absolute;
   top: 0;
   left: 0;
@@ -74,7 +82,7 @@
 }
 
 /* the site's own bottom bar (a phone's shortcut bar), pinned over the scrolling page */
-.siteBar {
+.ss-siteBar {
   position: absolute;
   left: 0;
   z-index: 1;
@@ -82,14 +90,14 @@
   width: 100%;
   pointer-events: none;
 }
-.siteBar img {
+.ss-siteBar img {
   display: block;
   width: 100%;
   height: auto;
 }
 
 /* ———————— browser: the showcase's light window bar ———————— */
-.browser {
+.ss-browser {
   overflow: hidden;
   border-radius: 7px;
   background: #fff;
@@ -97,19 +105,19 @@
     0 0 0 1px rgb(0 0 0 / 0.08),
     0 22px 44px -26px rgb(0 0 0 / 0.5);
 }
-.browser.fill {
+.ss-browser.ss-fill {
   display: flex;
   flex-direction: column;
 }
-.browser.fill .screen {
+.ss-browser.ss-fill .ss-screen {
   position: relative;
   inset: auto;
   flex: 1;
 }
-.bleed {
+.ss-bleed {
   border-radius: 7px 7px 0 0;
 }
-.bar {
+.ss-bar {
   position: relative;
   display: flex;
   flex: none;
@@ -120,19 +128,19 @@
   background: #eeeef0;
   border-bottom: 1px solid #dcdce0;
 }
-.dots {
+.ss-dots {
   display: flex;
   flex: none;
   gap: clamp(3px, 1.2cqw, 5px);
 }
-.dots i {
+.ss-dots i {
   display: block;
   width: clamp(5px, 1.7cqw, 7px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #c9cad0;
 }
-.url {
+.ss-url {
   min-width: 0;
   margin-inline: auto;
   overflow: hidden;
@@ -147,7 +155,7 @@
   text-overflow: ellipsis;
 }
 /* the bar's pause glyph: small to see, 44 px to hit */
-.barCtrl {
+.ss-barCtrl {
   position: absolute;
   top: 50%;
   right: 0;
@@ -159,36 +167,36 @@
   color: #5f636b;
   cursor: pointer;
 }
-.barCtrl svg {
+.ss-barCtrl svg {
   width: 10px;
   height: 10px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .barCtrl:hover {
+  .ss-barCtrl:hover {
     color: #0b0d12;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .barCtrl {
+  .ss-barCtrl {
     display: none;
   }
 }
-:global(html[data-perf="lite"]) .barCtrl {
+html[data-perf="lite"] .ss-barCtrl {
   display: none;
 }
 
 /* ———————— phone: a plain black bezel ———————— */
-.phone {
+.ss-phone {
   padding: clamp(3px, 1.1cqw, 5px);
   border-radius: clamp(14px, 4.4cqw, 22px);
   background: #0d0e11;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
 }
-.phone .screen {
+.ss-phone .ss-screen {
   border-radius: clamp(11px, 3.5cqw, 17px);
 }
 
-.below {
+.ss-below {
   display: flex;
   justify-content: flex-end;
   padding-top: 10px;

@@ -10,7 +10,7 @@
  * md up: the editorial list and inline credits, unchanged.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/content/case-studies";

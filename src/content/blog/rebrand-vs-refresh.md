@@ -144,7 +144,7 @@ Budget for legal protection too. In India, the official fee for filing a trade m
 6. **Brief staff and partners before the public.** The people answering the phone need to use the new name from day one.
 7. **Measure what happens.** Watch branded searches, direct website visits and enquiry volume for three to six months after launch.
 
-For a sense of how far a complete system reaches, our [Kursii seating brand identity](/work/kursii-seating-brand-identity) carried one monogram from roadside billboards to delivery trucks and stationery.
+For a sense of how far a complete system reaches, our [Kursii seating brand identity](/work/kursii-seating-brand-identity) carried one monogram into billboard, fleet and stationery mockups.
 
 ## Frequently asked questions
 

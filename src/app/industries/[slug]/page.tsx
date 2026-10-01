@@ -7,7 +7,7 @@
  * Schema: Service (serviceType "<Industry> marketing", BusinessAudience)
  * + ItemList of real projects + BreadcrumbList + FAQPage.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
@@ -293,7 +293,7 @@ export default async function IndustryPage({ params }: Props) {
       <CTABand
         eyebrow={`${sentenceName(industry.name)} marketing`}
         title={`Let's talk ${lower}.`}
-        lead="Tell us about your project, your market and your numbers. We'll come back within 48 hours with a plan built on this playbook."
+        lead="Tell us about your project, your market and your numbers. A strategist replies within one working day, and after a short call your plan, built on this playbook, follows in writing within 48 hours."
       />
     </>
   );

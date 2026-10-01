@@ -11,7 +11,7 @@
  * The title size clamps to the longest word so "Electromechanical" never
  * overflows a phone.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties, ReactNode } from "react";
 import { HeroTitle } from "@/components/motion/HeroTitle";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -227,7 +227,7 @@ export function MetaLinks({ links }: { links: { name: string; href?: string }[] 
           {l.href ? (
             <Link
               href={l.href}
-              className="underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:decoration-fg max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+              className="underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:decoration-fg max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:items-center pointer-coarse:justify-center"
             >
               {l.name}
             </Link>

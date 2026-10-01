@@ -4,7 +4,7 @@
  * link so the portfolio reads as a loop. Hover (fine pointers): the cover
  * eases to 1.03 and the arrow nudges, both in ~200 ms.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
 import type { Project } from "@/content/types";
 import { TileArt } from "@/app/work/_components/TileArt";

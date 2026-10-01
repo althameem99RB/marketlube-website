@@ -24,7 +24,7 @@
  * The brand block leads its band (not trailing) so the two colour words
  * "ai video" and "brand" never sit side by side and read as one phrase.
  */
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { SplitHeading } from "@/components/motion/SplitHeading";

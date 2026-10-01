@@ -13,7 +13,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { MotionStore, motionOff } from "./motion-store";
-import s from "./work-slider.module.css";
+import s from "./work-slider.classes";
 
 // the store and its helpers are plain TS (./motion-store.ts), shared with the lazy islands
 export { MotionStore, onGroupHold, motionOff } from "./motion-store";

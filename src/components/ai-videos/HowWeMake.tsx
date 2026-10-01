@@ -9,7 +9,7 @@
  * still in the HTML) so the strip fits the 1.3-screen budget. From md up the
  * rows are always open and read exactly as before.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { Disclosure } from "@/components/ui/Disclosure";
 
 const LINK = "text-fg underline decoration-fg-4 underline-offset-4 transition-colors duration-hover hover:decoration-fg";

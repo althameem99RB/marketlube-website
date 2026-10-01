@@ -80,7 +80,7 @@ export function esc(v: string): string {
 /**
  * A caption chip's inner HTML: "Tagus Global · brand guidelines" becomes the client, then
  * <span class="kindCls"> · brand guidelines</span>. The kind part hides in a narrow tile
- * (work-slider.module.css .chipKind), so a chip names the client instead of wrapping to three
+ * (work-slider.css .ws-chipKind), so a chip names the client instead of wrapping to three
  * lines over the picture or ending in an ellipsis. No " · " (or no class): the label as is.
  */
 export function chipInner(label: string, kindCls?: string): string {

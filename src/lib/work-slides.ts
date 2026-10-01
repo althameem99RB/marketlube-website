@@ -515,6 +515,8 @@ export function library(): WorkSlide[] {
         mediaKey: art.key,
         title: p.title,
         match: CATEGORY_CRAFT[p.category] === craft,
+        // a desktop site screenshot keeps its logo corner when a card crops it (media.ts `position`)
+        ...(item.position ? { focus: item.position } : {}),
       });
     }
   });

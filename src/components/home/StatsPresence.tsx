@@ -9,7 +9,7 @@
  * roll as <Counter>, run on the compositor).
  */
 import Image from "next/image";
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";

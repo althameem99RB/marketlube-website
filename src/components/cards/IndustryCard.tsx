@@ -22,7 +22,7 @@
  * parent must drop its phone aspect ratio (e.g. `max-sm:aspect-auto`).
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Industry } from "@/content/types";

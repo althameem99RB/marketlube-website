@@ -311,5 +311,7 @@ test("a new real project appears first in its category and in `all` with no slid
 
 test("the pools are the size the 30 Sep 2026 reference run found", () => {
   const bySource = lib.reduce((a, s) => ((a[s.source] = (a[s.source] || 0) + 1), a), {});
-  assert.ok(bySource.brand >= 30 && bySource.film >= 15 && bySource.case >= 15 && bySource.project >= 70, JSON.stringify(bySource));
+  // films: 15 until the lounge-chair film went on hold on 1 Oct 2026 (ai-videos.ts `hold`,
+  // PENDING #18); the live build shows 14 of them, the review build all 15
+  assert.ok(bySource.brand >= 30 && bySource.film >= 14 && bySource.case >= 15 && bySource.project >= 70, JSON.stringify(bySource));
 });

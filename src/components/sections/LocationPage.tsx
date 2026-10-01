@@ -37,7 +37,7 @@
  * locations sitemap.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
@@ -657,7 +657,7 @@ export function LocationPage({ location: loc }: { location: Location }) {
       <CTABand
         eyebrow={`Marketing in ${place}`}
         title={`Let's grow in ${place}.`}
-        lead={`Tell us what you sell, who buys it and what a customer is worth. We'll come back within 48 hours with a plan for ${place}. Or just say hi on WhatsApp.`}
+        lead={`Tell us what you sell, who buys it and what a customer is worth. A strategist replies within one working day, and after a short call your plan for ${place} follows in writing within 48 hours. Or just say hi on WhatsApp.`}
       />
     </>
   );

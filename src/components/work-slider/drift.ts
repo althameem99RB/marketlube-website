@@ -12,10 +12,11 @@
  *   short compositor animations (glides): no main-thread frame at any
  *   point, so a hold that changes while the page scrolls (the card's gate
  *   opening as it comes into view) costs nothing per frame.
- * - Only direct input runs on a gsap.ticker callback (the RAF that already
- *   drives Lenis): a finger drag and its fling, keyboard focus easing a
- *   piece to mid-frame, the optional scroll boost (client strip only). Once
- *   settled it goes back to the compositor (or to sleep, when held).
+ * - Only direct input runs on a per-frame tick (addTick: the RAF that
+ *   already drives Lenis, gsap.ticker once GSAP is in): a finger drag and
+ *   its fling, keyboard focus easing a piece to mid-frame, the optional
+ *   scroll boost (client strip only). Once settled it goes back to the
+ *   compositor (or to sleep, when held).
  * - The phone budget's hold is a hard stop, like leaving the screen: the
  *   compositor animation pauses where it is, no ticker, no easing (it
  *   changes while the page scrolls, when nothing may run per frame).
@@ -29,7 +30,7 @@
  * and height on every image, or a fixed box): the copy is measured once and
  * then by a ResizeObserver, which restarts the drift when it changes.
  */
-import { gsap } from "@/lib/gsap";
+import { addTick, removeTick } from "@/lib/gsap";
 import { watch } from "./motion-util";
 
 const BOOST = 0.3;
@@ -279,12 +280,12 @@ export function createDrift({
   function startTick() {
     if (ticking || !running()) return;
     ticking = true;
-    gsap.ticker.add(tick);
+    addTick(tick);
   }
   function stopTick() {
     if (!ticking) return;
     ticking = false;
-    gsap.ticker.remove(tick);
+    removeTick(tick);
   }
 
   function tick(_t: number, deltaMs: number) {

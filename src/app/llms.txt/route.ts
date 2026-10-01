@@ -15,6 +15,7 @@ import { locations } from "@/content/locations";
 import { realProjects } from "@/content/projects/real";
 import { caseStudies } from "@/content/case-studies";
 import { brandStudies, brandStudyPath } from "@/content/brand-studies";
+import { realStores } from "@/content/showcase/ecommerce";
 import { getAllPosts } from "@/lib/blog";
 import { indexableUrls } from "@/lib/indexable";
 import { SITE_URL } from "@/lib/seo";
@@ -64,13 +65,15 @@ export function GET() {
   const brandLines = brandStudies
     .filter((b) => ok(brandStudyPath(b.slug)))
     .map((b) => link(`${b.name} (${b.kind.toLowerCase()})`, brandStudyPath(b.slug), b.oneLiner));
+  // from the store showcase, so a store on hold (Furnixr on the live site) drops out here too
+  const clientStores = realStores.filter((st) => st.url).map((st) => `${st.name} on ${st.platform}`);
   const showcaseLines = [
-    ...(ok("/services/ecommerce-development")
+    ...(ok("/services/ecommerce-development") && clientStores.length
       ? [
           link(
             "Stores we've built",
             "/services/ecommerce-development#stores",
-            "Live client stores (The Healthy Sugar Company on WooCommerce, Furnixr on Shopify) and the Proteinuts storefront.",
+            `${clientStores.length === 1 ? "A live client store" : "Live client stores"} (${clientStores.join(", ")}) and the Proteinuts storefront.`,
           ),
         ]
       : []),

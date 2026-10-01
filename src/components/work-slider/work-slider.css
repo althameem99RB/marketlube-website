@@ -1,4 +1,13 @@
 /*
+ * Global CSS, not a CSS module (1 Oct 2026, r3-D-1). The sliders and the closing card run on
+ * almost every route;
+ * as a module it tied every page's module CSS into one 94 KB render-blocking file, because
+ * Turbopack merges the module CSS of routes that share a module (docs/SEO-BUILD-STATUS.md §5,
+ * CSS note). src/app/layout.tsx loads it once, right after globals.css.
+ * Class names carry the ws- prefix; work-slider.classes.ts maps the module's old keys, so call
+ * sites still read s.chip.
+ */
+/*
  * Work sliders (docs/progress/work-slider-spec.md section 3): drift rows and
  * columns, relay cells, caption chips, the Pause control. Art direction v3:
  * real work, flat colour, small editorial captions; no glows, glass or
@@ -8,7 +17,7 @@
  */
 
 /* ———————————————— Pause / Play control (WCAG 2.2.2) ———————————————— */
-.ctrl {
+.ws-ctrl {
   position: relative;
   display: inline-flex;
   flex: none;
@@ -26,58 +35,58 @@
   transition: color 0.15s ease-out;
   -webkit-tap-highlight-color: transparent;
 }
-.ctrl svg {
+.ws-ctrl svg {
   width: 10px;
   height: 10px;
   flex: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  .ctrl:hover {
+  .ws-ctrl:hover {
     color: var(--color-fg);
   }
 }
-.ctrlCream {
+.ws-ctrlCream {
   color: rgb(11 13 18 / 0.6);
 }
 @media (hover: hover) and (pointer: fine) {
-  .ctrlCream:hover {
+  .ws-ctrlCream:hover {
     color: #0b0d12;
   }
 }
 /* the server-rendered control (./static.tsx): its word and glyph follow data-paused */
-.staticCtrl [data-g="play"] {
+.ws-staticCtrl [data-g="play"] {
   display: none;
 }
-.staticCtrl[data-paused] [data-g="pause"] {
+.ws-staticCtrl[data-paused] [data-g="pause"] {
   display: none;
 }
-.staticCtrl[data-paused] [data-g="play"] {
+.ws-staticCtrl[data-paused] [data-g="play"] {
   display: block;
 }
 /* shown only from a width where something moves (module classes: Tailwind's layered
    utilities can't override this unlayered file) */
 @media (max-width: 639.98px) {
-  .upSm {
+  .ws-upSm {
     display: none;
   }
 }
 @media (max-width: 767.98px) {
-  .upMd {
+  .ws-upMd {
     display: none;
   }
 }
 @media (max-width: 1023.98px) {
-  .upLg {
+  .ws-upLg {
     display: none;
   }
 }
 /* nothing moves: nothing to pause */
 @media (prefers-reduced-motion: reduce) {
-  .ctrl {
+  .ws-ctrl {
     display: none;
   }
 }
-:global(html[data-perf="lite"]) .ctrl {
+html[data-perf="lite"] .ws-ctrl {
   display: none;
 }
 
@@ -86,7 +95,7 @@
    names the client alone (.chipKind, the " · craft" part, hides: container rule below), so a
    chip stays one or two short lines instead of three over the picture; a longer caption wraps.
    Nearly opaque, so a living capture's own text never shows through beside the caption's. */
-.chip {
+.ws-chip {
   position: absolute;
   left: 8px;
   bottom: 8px;
@@ -107,33 +116,33 @@
   pointer-events: none;
 }
 @media (min-width: 1024px) {
-  .chip {
+  .ws-chip {
     left: 10px;
     bottom: 10px;
   }
 }
 
 /* chips of a relay cell: stacked, one visible, cross-fading with the pictures */
-.chips {
+.ws-chips {
   position: absolute;
   inset: 0;
   z-index: 3;
   display: block;
   pointer-events: none;
 }
-.chips .chip {
+.ws-chips .ws-chip {
   transition: opacity 0.3s ease-out;
 }
 /* the tile is the container: .relay (below), a drift piece (.media) and a living site's layer
    (its chip sits in the site tile's .layer: SiteTile, SiteScroll) */
 @container (max-width: 229.98px) {
-  .chipKind {
+  .ws-chipKind {
     display: none;
   }
 }
 
 /* ———————————————— Relay cell ———————————————— */
-.relay {
+.ws-relay {
   position: absolute;
   inset: 0;
   display: block;
@@ -144,22 +153,22 @@
 /* a cell under 140 px (a phone's 80 px list thumbnail, the process cards' small cells):
    a chip would cover the picture and truncate to nothing; the caption line names the work */
 @container (max-width: 139.98px) {
-  .chips {
+  .ws-chips {
     display: none;
   }
 }
-.layers {
+.ws-layers {
   position: absolute;
   inset: 0;
   display: block;
 }
-.layer {
+.ws-layer {
   position: absolute;
   inset: 0;
   display: block;
   overflow: hidden;
 }
-.img {
+.ws-img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -169,62 +178,62 @@
   /* the box is fixed: a new source (a relay change) never re-lays out anything */
   contain: size;
 }
-.contain .img {
+.ws-contain .ws-img {
   object-fit: contain;
 }
 
 /* ———————————————— Drift ———————————————— */
 /* a column fills its tile (the closing card): the frame sets the height */
-.column,
-.column .viewport {
+.ws-column,
+.ws-column .ws-viewport {
   height: 100%;
 }
-.viewport {
+.ws-viewport {
   position: relative;
   overflow: clip;
 }
-.track {
+.ws-track {
   position: relative; /* offsetParent for item measurements */
   display: flex;
   width: max-content;
   transform: translate(0px, 0px);
 }
 /* sizes per breakpoint (WorkDrift writes --h-* and --g-* on the root) */
-.row {
+.ws-row {
   --h: var(--h-base);
   --gap: var(--g-base);
 }
-.column {
+.ws-column {
   --gap: var(--g-base);
 }
 @media (min-width: 640px) {
-  .row {
+  .ws-row {
     --h: var(--h-sm);
     --gap: var(--g-sm);
   }
-  .column {
+  .ws-column {
     --gap: var(--g-sm);
   }
 }
 @media (min-width: 1024px) {
-  .row {
+  .ws-row {
     --h: var(--h-lg);
   }
 }
-.row .media {
+.ws-row .ws-media {
   height: var(--h);
   width: calc(var(--h) * var(--r, 1));
 }
-.column .media {
+.ws-column .ws-media {
   width: 100%;
   aspect-ratio: var(--r, 1);
 }
-.column .track {
+.ws-column .ws-track {
   flex-direction: column;
   width: 100%;
   height: max-content;
 }
-.copy {
+.ws-copy {
   display: flex;
   flex: none;
   gap: var(--gap, 12px);
@@ -232,19 +241,19 @@
   padding: 0 var(--gap, 12px) 0 0;
   list-style: none;
 }
-.column .copy {
+.ws-column .ws-copy {
   flex-direction: column;
   padding: 0 0 var(--gap, 8px);
 }
-.item {
+.ws-item {
   position: relative;
   display: block;
   flex: none;
 }
-.column .item {
+.ws-column .ws-item {
   width: 100%;
 }
-.media {
+.ws-media {
   position: relative;
   display: block;
   overflow: hidden;
@@ -254,32 +263,32 @@
      chip's narrow-tile rule */
   container-type: inline-size;
 }
-.media img {
+.ws-media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.link {
+.ws-link {
   display: block;
   color: inherit;
   -webkit-tap-highlight-color: transparent;
 }
-.link:focus-visible {
+.ws-link:focus-visible {
   outline-offset: 3px;
   border-radius: 10px;
 }
-.zoomable {
+.ws-zoomable {
   transform: scale(1);
   transition: transform 0.22s var(--ease-out-quint);
 }
 @media (hover: hover) and (pointer: fine) {
-  .link:hover .zoomable {
+  .ws-link:hover .ws-zoomable {
     transform: scale(1.03);
   }
 }
 /* the caption under a still tile: the whole line, wrapping under a narrow tile (never an ellipsis) */
-.cap {
+.ws-cap {
   display: block;
   margin-top: 8px;
   font-size: 0.8125rem;
@@ -288,97 +297,97 @@
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
-.cap strong {
+.ws-cap strong {
   font-weight: 500;
   color: var(--color-fg-2);
 }
 
 /* Still row (reduced motion, lite, and below the `from` breakpoint): one copy, a swipeable snap row
    that starts and snaps at the site edge, like the site's SwipeRail */
-.still .viewport {
+.ws-still .ws-viewport {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
-.still.row .viewport {
+.ws-still.ws-row .ws-viewport {
   padding-inline: var(--pad-l) var(--pad-r);
   scroll-padding-inline: var(--pad-l) var(--pad-r);
 }
-.still .viewport::-webkit-scrollbar {
+.ws-still .ws-viewport::-webkit-scrollbar {
   display: none;
 }
-.still .track {
+.ws-still .ws-track {
   transform: none !important;
 }
-.still .track > :not(:first-child) {
+.ws-still .ws-track > :not(:first-child) {
   display: none;
 }
-.still .item {
+.ws-still .ws-item {
   scroll-snap-align: start;
 }
-.still.column .viewport {
+.ws-still.ws-column .ws-viewport {
   overflow: hidden;
 }
 @media (prefers-reduced-motion: reduce) {
-  .drift .viewport {
+  .ws-drift .ws-viewport {
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
-  .drift.row .viewport {
+  .ws-drift.ws-row .ws-viewport {
     padding-inline: var(--pad-l) var(--pad-r);
     scroll-padding-inline: var(--pad-l) var(--pad-r);
   }
-  .drift .track {
+  .ws-drift .ws-track {
     transform: none !important;
   }
-  .drift .track > :not(:first-child) {
+  .ws-drift .ws-track > :not(:first-child) {
     display: none;
   }
-  .drift .item {
+  .ws-drift .ws-item {
     scroll-snap-align: start;
   }
-  .drift.column .viewport {
+  .ws-drift.ws-column .ws-viewport {
     overflow: hidden;
   }
 }
-:global(html[data-perf="lite"]) .drift .viewport {
+html[data-perf="lite"] .ws-drift .ws-viewport {
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
-:global(html[data-perf="lite"]) .drift.row .viewport {
+html[data-perf="lite"] .ws-drift.ws-row .ws-viewport {
   padding-inline: var(--pad-l) var(--pad-r);
   scroll-padding-inline: var(--pad-l) var(--pad-r);
 }
-:global(html[data-perf="lite"]) .drift .track {
+html[data-perf="lite"] .ws-drift .ws-track {
   transform: none !important;
 }
-:global(html[data-perf="lite"]) .drift .track > :not(:first-child) {
+html[data-perf="lite"] .ws-drift .ws-track > :not(:first-child) {
   display: none;
 }
-:global(html[data-perf="lite"]) .drift.column .viewport {
+html[data-perf="lite"] .ws-drift.ws-column .ws-viewport {
   overflow: hidden;
 }
 
 /* ———————————————— Word tiles in a row ———————————————— */
-.word {
+.ws-word {
   display: flex;
   align-items: flex-end;
   padding: 16px;
 }
 @media (min-width: 640px) {
-  .word {
+  .ws-word {
     padding: 20px;
   }
 }
 @media (min-width: 768px) {
-  .word {
+  .ws-word {
     padding: 24px;
   }
 }
-.wordText {
+.ws-wordText {
   font-size: clamp(1.875rem, 1.6rem + 2vw, 3.5rem);
   font-weight: 600;
   line-height: 0.95;
@@ -387,13 +396,13 @@
 }
 /* phones: square word tiles, 4:5 from sm */
 @media (max-width: 639.98px) {
-  .row .wordItem {
+  .ws-row .ws-wordItem {
     --r: 1 !important;
   }
 }
 
 /* ———————————————— Caption line with the control (above a row) ———————————————— */
-.head {
+.ws-head {
   display: flex;
   align-items: center;
   justify-content: space-between;

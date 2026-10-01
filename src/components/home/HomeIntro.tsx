@@ -7,7 +7,7 @@
  * except the marquee engine and the manifesto's one-time entrance.
  */
 import Image from "next/image";
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { ClientMarquee } from "@/components/home/ClientMarquee";
@@ -72,7 +72,7 @@ const FACTS = [
   { k: "Head office", v: "HiLITE Business Park, Calicut" },
   { k: "Since", v: String(site.founded) },
   { k: "Markets", v: "Kerala · India · GCC" },
-  // site.stats[0]: "23 published projects" (the legacy "59+ delivered" returns with SHOW_LEGACY_STATS)
+  // site.stats[0]: "22 published projects" (the legacy "59+ delivered" returns with SHOW_LEGACY_STATS)
   { k: SHOW_LEGACY_STATS ? "Delivered" : "Published", v: `${site.stats[0].value}${site.stats[0].suffix} projects` },
 ];
 

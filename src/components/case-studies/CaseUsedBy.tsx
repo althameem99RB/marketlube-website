@@ -18,7 +18,7 @@
  * <InView> arming a one-off CSS entrance and the rail's progress leaf.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/content/case-studies";

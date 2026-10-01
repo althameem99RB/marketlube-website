@@ -6,7 +6,7 @@
  * Phones: every link is a ≥ 44 px row.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { brandStudyPath, thumbOf, type BrandStudy } from "@/content/brand-studies";

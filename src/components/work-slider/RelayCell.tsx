@@ -20,7 +20,7 @@ import { cn } from "@/lib/cn";
 import { useRelay } from "./RelayGroup";
 import { layerHtml, type LayerSlide } from "./relay";
 import { attachCell } from "./relay-runtime";
-import s from "./work-slider.module.css";
+import s from "./work-slider.classes";
 
 type Direction = "left" | "up";
 

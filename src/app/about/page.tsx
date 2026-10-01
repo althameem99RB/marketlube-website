@@ -39,7 +39,7 @@ const FOUNDERS = AUTHOR_KEYS.map((k) => ({ key: k, ...authors[k] }));
 
 // Brand-first, no head term (X-13); already carries the brand, so no " | Marketlube" suffix
 const TITLE = "About Marketlube: Our Story, Team and Office";
-// "23 published projects" (or "59+ projects delivered" if the legacy stats come back)
+// "22 published projects" (or "59+ projects delivered" if the legacy stats come back)
 const PROJECTS = `${projectsStat.prefix ?? ""}${projectsStat.value}${projectsStat.suffix} ${projectsStat.label.toLowerCase()}`;
 const DESCRIPTION = `Marketlube is the growth partner ${FOUNDERS.map((f) => f.name).join(" and ")} founded in ${site.address.city}, Kerala in ${site.founded}. Read our story, meet the team and see ${PROJECTS}.`;
 

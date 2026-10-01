@@ -4,7 +4,7 @@
  * no right-hand button slot, so sections don't all share one formula.
  */
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/cn";

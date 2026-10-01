@@ -1,9 +1,12 @@
 "use client";
 
 /**
- * One RAF for everything: GSAP's ticker drives Lenis, Lenis feeds
- * ScrollTrigger. Lenis keeps native scroll, so position:sticky and
- * IntersectionObserver keep working.
+ * One RAF for everything: Lenis runs on addTick (@/lib/gsap), i.e. on a
+ * shared requestAnimationFrame loop until GSAP lands and on GSAP's ticker
+ * from then on, and Lenis feeds ScrollTrigger. GSAP is fetched after first
+ * paint by the first motion that needs it (never here: B6), so a route
+ * without GSAP motion keeps Lenis on the plain loop. Lenis keeps native
+ * scroll, so position:sticky and IntersectionObserver keep working.
  *
  * Feel: lerp 0.16 (was 0.1). Measured with real wheel bursts in Chrome
  * (scratchpad lenis-ab.js): settle after the last wheel event 570 → ~300 ms,
@@ -17,7 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { usePathname } from "next/navigation";
 import Lenis, { type LenisOptions, type ScrollCallback } from "lenis";
 import { LenisContext, useLenis } from "lenis/react";
-import { afterPaint, gsap, ScrollTrigger } from "@/lib/gsap";
+import { addTick, afterPaint, onGsap, removeTick, ScrollTrigger } from "@/lib/gsap";
 import { applyPerfLite } from "@/components/motion/perf";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
@@ -59,10 +62,13 @@ function LenisGsapBridge() {
     setClass("lenis-scrolling", false);
     setClass("lenis-smooth", false);
 
-    const offScroll = lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    // Lenis feeds ScrollTrigger once GSAP is in (its frame moves onto
+    // gsap.ticker by itself: addTick in SmoothScroll below)
+    let offScroll: (() => void) | undefined;
+    const offGsap = onGsap((c) => {
+      offScroll = lenis.on("scroll", c.ScrollTrigger.update);
+      c.gsap.ticker.lagSmoothing(0);
+    });
 
     // Reduced motion → native wheel scrolling; follows live OS changes
     const mq = window.matchMedia(REDUCE);
@@ -73,8 +79,8 @@ function LenisGsapBridge() {
     mq.addEventListener("change", syncMotionPref);
 
     return () => {
-      offScroll();
-      gsap.ticker.remove(tick);
+      offGsap();
+      offScroll?.();
       mq.removeEventListener("change", syncMotionPref);
       if (ownClassWriter) inst.updateClassName = ownClassWriter;
       else delete (inst as { updateClassName?: () => void }).updateClassName;
@@ -84,6 +90,7 @@ function LenisGsapBridge() {
   // Route change → jump to top and re-measure every trigger. Skips the first
   // page (keeps reload scroll restoration and #hash landings intact) and any
   // navigation that lands on a #hash (Next scrolls to it natively).
+  // (ScrollTrigger.refresh() is a no-op until GSAP is in: no trigger exists.)
   useEffect(() => {
     if (!lenis) return;
     if (lastPath.current === null || lastPath.current === pathname) {
@@ -129,7 +136,7 @@ function LenisGsapBridge() {
  * and consumers see `undefined`, exactly as on ReactLenis's first render.
  */
 const LENIS_OPTIONS: LenisOptions = {
-  autoRaf: false, // gsap.ticker drives it (one RAF)
+  autoRaf: false, // addTick drives it (one RAF: the shared loop, then gsap.ticker)
   lerp: 0.16,
   smoothWheel: true,
   syncTouch: false, // phones keep native momentum scrolling
@@ -152,12 +159,17 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let inst: Lenis | undefined;
+    // One clock across the switch from the shared loop to gsap.ticker
+    // (their `time` arguments differ): Lenis only needs its deltas
+    const tick = () => inst?.raf(performance.now());
     const cancel = afterPaint(() => {
       inst = new Lenis(LENIS_OPTIONS);
+      addTick(tick);
       setLenis(inst);
     });
     return () => {
       cancel();
+      removeTick(tick);
       inst?.destroy();
       setLenis(undefined);
     };
