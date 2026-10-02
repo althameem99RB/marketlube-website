@@ -92,6 +92,15 @@ insm=$(printf '%s\n' "$allurls" | grep -c "^$B/case-studies/zajel\$")
 if [ "$s" = 200 ] && [[ "$meta" != *noindex* ]] && [ "$insm" = 1 ]; then pass "published /case-studies/zajel → 200, indexable, in sitemaps"
 else fail "published /case-studies/zajel → $s ${meta:-no robots meta}, in sitemaps: $insm (want 200, index, 1)"; fi
 
+# No project is held back (founder, 1 Oct 2026: "dont hold from launch for furnix, no projects need hold back"):
+# Furnixr's page is 200, indexable and in the sitemaps, llms.txt lists the store, and the lounge-chair film is on /ai-videos
+s=$(curl -s -m 30 -A "$UA" -o /tmp/cutover-pg.$$ -w '%{http_code}' "$B/work/furnixr-ecommerce")
+meta=$(grep -o '<meta name="robots"[^>]*>' /tmp/cutover-pg.$$ | head -1); rm -f /tmp/cutover-pg.$$
+insm=$(printf '%s\n' "$allurls" | grep -c "^$B/work/furnixr-ecommerce\$"); c=$(body "$B/llms.txt" | grep -ci furnixr)
+if [ "$s" = 200 ] && [[ "$meta" != *noindex* ]] && [ "$insm" = 1 ] && [ "$c" -ge 1 ]; then pass "Furnixr live: /work/furnixr-ecommerce → 200, indexable, in sitemaps; llms.txt lists it"
+else fail "Furnixr: /work/furnixr-ecommerce → $s ${meta:-no robots meta}, in sitemaps: $insm, llms.txt mentions: $c (want 200, index, 1, at least 1)"; fi
+c=$(body "$B/ai-videos" | grep -c 'lounge-chair-in-the-round'); [ "$c" -ge 1 ] && pass "lounge-chair film on /ai-videos" || fail "/ai-videos has no lounge-chair film (no film is held back)"
+
 # 13. contact route for the uptime monitor
 s=$(curl -sI -m 20 -A "$UA" -o /dev/null -w '%{http_code}' "$B/api/contact")
 case "$s" in 204) pass "#13 HEAD /api/contact → 204";; 405) info "#13 HEAD /api/contact → 405 (the function ran; add the HEAD handler)";; *) fail "#13 HEAD /api/contact → $s (want 204)";; esac

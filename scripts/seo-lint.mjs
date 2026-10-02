@@ -23,10 +23,13 @@
  *   only indexable URLs · ≤ 12 indexed commercial city/market pages
  *   (§2.2) · every services.ts slug, route and post has a row in
  *   SEO-KEYWORDS.md / SEO-BLOG-PLAN.md (KEYWORDS §0.6; allowlist below) ·
- *   site.stats "Published projects" = the /work pages in the sitemap, and
- *   "Brands partnered" = the client brands the build shows (shownBrands) ·
- *   no "use client" module imports @/lib/env or a module that depends on it
- *   · no em dash and no spaced en dash in a page's HTML (JSON-LD and meta
+ *   one projects number (src/content/stats.ts: every real project in the
+ *   /work portfolio), recounted from the data and the build, in site.ts and
+ *   on every page, meta tag, JSON-LD block and llms.txt line that prints a
+ *   projects count · "Brands partnered" = the client brands the build shows
+ *   (shownBrands) · no "use client" module imports @/lib/env or a module
+ *   that depends on it, nor src/content/stats.ts (the project list) ·
+ *   no em dash and no spaced en dash in a page's HTML (JSON-LD and meta
  *   tags included; <style> and other <script> skipped), llms.txt or the
  *   manifest (BUILD-GUIDE, Art direction v3; source: check-dashes.mjs)
  *   · LIVE only (BRIEF A1): no concept project, placeholder testimonial,
@@ -38,7 +41,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { computeIsLive } from "../src/lib/env.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -314,13 +317,6 @@ function conceptStores() {
   return [...src(f).matchAll(/name:\s*"([^"]+)",\s*\n\s*concept:\s*true/g)].map((m) => m[1]);
 }
 
-function publishedProjectsStat() {
-  // the countable stats block (legacy values are "Projects delivered")
-  const m = /\{\s*value:\s*(\d+),[^}]*label:\s*"Published projects"\s*\}/.exec(SITE_TS);
-  const legacyOn = /SHOW_LEGACY_STATS\s*=\s*true/.test(SITE_TS);
-  return m && !legacyOn ? Number(m[1]) : undefined;
-}
-
 /* ———————————————— checks: per page ———————————————— */
 
 /**
@@ -528,10 +524,125 @@ for (const slug of postSlugs) if (!blogSlugs.has(slug)) fail("keyword-row", `/bl
 
 /* ———————————————— checks: stats ———————————————— */
 
-const statValue = publishedProjectsStat();
-const workPages = [...sitemap.keys()].filter((u) => /^\/work\/[^/]+$/.test(u)).length;
-if (statValue !== undefined && statValue !== workPages)
-  fail("stats", "src/content/site.ts", `"Published projects" says ${statValue}, the sitemap has ${workPages} /work pages`);
+/**
+ * One projects number (src/content/stats.ts; 1 Oct 2026): every real project
+ * in the /work portfolio, the tiles of its "Real work" grid, never a concept,
+ * the same in both builds. Recounted here from the data (projects/real.ts)
+ * and from the build (the /work grid's "Real work, N projects" section and
+ * its CollectionPage list; in a LIVE build also the grid's result line,
+ * which only holds real work there). site.ts's literal mirror and every
+ * projects count a page prints (text, aria-label, alt, meta tags, JSON-LD)
+ * or llms.txt prints must be that number: one different figure anywhere
+ * fails the build. Home, /about, /work and llms.txt must each print it, so a
+ * renamed label can't slip past unseen. Off while the legacy stats are on
+ * ("59+ projects delivered" is the old site's claim, not a count).
+ */
+/** site.ts and projects/real.ts load as plain data (their type-only imports are stripped), so they stay free of runtime imports */
+async function loadData(rel) {
+  try {
+    return await import(pathToFileURL(path.join(ROOT, rel)).href);
+  } catch (e) {
+    console.error(`seo-lint: could not load ${rel} as data (${String(e.message).split("\n")[0]}). The projects recount imports it with --experimental-strip-types: keep it free of runtime imports.`);
+    process.exit(1);
+  }
+}
+const siteData = await loadData("src/content/site.ts");
+const { realProjects } = await loadData("src/content/projects/real.ts");
+const [projectsMirror] = siteData.countableStats;
+const portfolioCount = realProjects.filter((p) => p.real === true).length;
+
+const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const LABEL_RE = reEscape(projectsMirror.label.toLowerCase()).replace(/\s+/g, "\\s+");
+/** <dt>/<dd> pairs that state it: "Portfolio projects | 26" (stat tiles, /work hero), "Published | 26 projects" (home facts) */
+const COUNT_LABELS = new Set([projectsMirror.label.toLowerCase(), "portfolio projects", "published projects", "real projects"]);
+const COUNT_KEYS = new Set(["portfolio", "published"]); // only with "N projects" as the value
+/** ...and in running text: "26 portfolio projects" (home rail, /about description and JSON-LD), "Portfolio projects: 26" (llms.txt) */
+const COUNT_PROSE = [
+  new RegExp(`\\b(\\d+)\\s+${LABEL_RE}\\b`, "gi"),
+  new RegExp(`\\b${LABEL_RE}\\s*:\\s*(\\d+)`, "gi"),
+  /\b(\d+)\s+(?:portfolio|published)\s+projects\b/gi,
+  /\b(?:portfolio|published|real)\s+projects\s*:\s*(\d+)/gi,
+];
+const DT_DD = /<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi;
+const ATTR_TEXT = /\s(?:content|alt|aria-label|title)="([^"]*)"/gi;
+
+/** Every projects count in a page's HTML (or a plain-text body), as { n, phrase } */
+function projectCounts(markup) {
+  const out = [];
+  const rest = visibleHtml(markup).replace(DT_DD, (pair, dt, dd) => {
+    const k = stripTags(dt).toLowerCase();
+    const v = /^(\d+)(\s+projects?)?$/i.exec(stripTags(dd));
+    if (!v || !(COUNT_LABELS.has(k) || (COUNT_KEYS.has(k) && v[2]))) return pair;
+    out.push({ n: Number(v[1]), phrase: `${stripTags(dt)} | ${stripTags(dd)}` });
+    return " ";
+  });
+  const attrs = [...rest.matchAll(ATTR_TEXT)].map((m) => decode(m[1]));
+  const text = `${decode(rest.replace(/<[^>]+>/g, " "))} ${attrs.join(" ")}`.replace(/\s+/g, " ");
+  const at = new Set();
+  for (const re of COUNT_PROSE)
+    for (const m of text.matchAll(re)) {
+      if (at.has(m.index)) continue; // two patterns, one phrase
+      at.add(m.index);
+      out.push({ n: Number(m[1]), phrase: m[0] });
+    }
+  return out;
+}
+
+if (siteData.SHOW_LEGACY_STATS !== true) {
+  const want = portfolioCount;
+  const recount = [`data ${portfolioCount}`, `site.ts ${projectsMirror.value}`];
+  if (projectsMirror.value !== want)
+    fail(
+      "stats",
+      "src/content/site.ts",
+      `countableStats[0] ("${projectsMirror.label}") says ${projectsMirror.value}, the portfolio has ${want} real projects (projects/real.ts, derived in src/content/stats.ts): update the mirror`,
+    );
+
+  // the build: what /work shows
+  const work = pages.get("/work");
+  if (!work) fail("stats", "/work", "not prerendered, so the portfolio can't be recounted from the build");
+  else {
+    const grid = /aria-label="Real work, (\d+) projects?"/.exec(work.html);
+    recount.push(`/work grid ${grid ? grid[1] : "?"}`);
+    if (!grid) fail("stats", "/work", `no "Real work, N projects" grid section to recount`);
+    else if (Number(grid[1]) !== want) fail("stats", "/work", `the "Real work" grid shows ${grid[1]} projects, the portfolio data has ${want}`);
+    let listed;
+    for (const [, raw] of work.html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        for (const n of [JSON.parse(raw)].flat()) if (n?.["@type"] === "CollectionPage") listed = n.mainEntity?.itemListElement?.length;
+      } catch {
+        /* reported by the JSON-LD check */
+      }
+    }
+    if (listed !== want) fail("stats", "/work", `the CollectionPage JSON-LD lists ${listed ?? "no"} projects, the portfolio has ${want}`);
+    if (LIVE) {
+      // the result line counts every tile shown; only real work is shown on the live site
+      const line = /aria-live="polite"[^>]*>\s*<span[^>]*>(\d+)<\/span>\s*(?:<!-- -->)?\s*projects?\b/.exec(work.html);
+      if (!line) fail("stats", "/work", `no "N projects" result line to recount`);
+      else if (Number(line[1]) !== want) fail("stats", "/work", `the result line says ${line[1]} projects, the portfolio has ${want}`);
+    }
+  }
+
+  // everywhere it is printed
+  const printed = new Map(); // path → counts
+  for (const [p, pg] of pages) {
+    const counts = projectCounts(pg.html);
+    if (counts.length) printed.set(p, counts);
+  }
+  const llmsCounts = projectCounts(llms.replace(/</g, "&lt;"));
+  if (llmsCounts.length) printed.set("/llms.txt", llmsCounts);
+  let times = 0;
+  for (const [where, counts] of printed)
+    for (const c of counts) {
+      times++;
+      if (c.n !== want)
+        fail("stats", where, `prints "${c.phrase}", but the portfolio has ${want} real projects (one number site-wide: src/content/stats.ts)`);
+    }
+  for (const p of ["/", "/about", "/work", "/llms.txt"])
+    if (!printed.has(p))
+      fail("stats", p, `prints no projects count the lint can find (label "${projectsMirror.label}"): if the label or markup changed, update COUNT_LABELS / COUNT_PROSE`);
+  notes.push(`projects: ${want} (${recount.join(", ")}); printed ${times} times on ${printed.size} pages and files`);
+}
 
 /**
  * "Brands partnered" (both stat sets in site.ts) = the client brands this
@@ -619,24 +730,33 @@ for (const f of files) {
   }
   imports.set(f, deps);
 }
-const ENV = path.join(SRC, "lib", "env.ts");
-const tainted = new Set([ENV]);
-let grew = true;
-while (grew) {
-  grew = false;
-  for (const [f, deps] of imports) {
-    if (tainted.has(f) || isClient.get(f)) continue;
-    if (deps.some((d) => tainted.has(d))) {
-      tainted.add(f);
-      grew = true;
+/** `root` and every server module that imports it, directly or through other server modules */
+function dependents(root) {
+  const tainted = new Set([root]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const [f, deps] of imports) {
+      if (tainted.has(f) || isClient.get(f)) continue;
+      if (deps.some((d) => tainted.has(d))) {
+        tainted.add(f);
+        grew = true;
+      }
     }
   }
+  return tainted;
 }
-for (const [f, deps] of imports) {
-  if (!isClient.get(f)) continue;
-  const bad = deps.filter((d) => tainted.has(d));
-  for (const d of bad)
-    fail("client-env", path.relative(ROOT, f), `"use client" module imports ${path.relative(ROOT, d)}, which depends on @/lib/env (IS_LIVE is server-only)`);
+for (const [root, rule, why] of [
+  [path.join(SRC, "lib", "env.ts"), "client-env", "depends on @/lib/env (IS_LIVE is server-only)"],
+  // the projects number's module imports the whole project list, which must never ship to the browser
+  [path.join(SRC, "content", "stats.ts"), "client-stats", "depends on src/content/stats.ts (it would ship the project list to the browser)"],
+]) {
+  const tainted = dependents(root);
+  for (const [f, deps] of imports) {
+    if (!isClient.get(f)) continue;
+    for (const d of deps.filter((x) => tainted.has(x)))
+      fail(rule, path.relative(ROOT, f), `"use client" module imports ${path.relative(ROOT, d)}, which ${why}`);
+  }
 }
 
 /* ———————————————— report ———————————————— */

@@ -42,8 +42,8 @@
  *   public. VideoObject is emitted only for projects that carry one.
  * - SEO results (category "seo") carry `caseStudy`: their proof lives on
  *   /case-studies/{slug}, so they get no /work page (one intent, one URL)
- *   and cards link to the case study. They are not counted in the
- *   "Published projects" stat (site.ts: realProjects without `caseStudy`).
+ *   and cards link to the case study. They count in the site-wide
+ *   "Portfolio projects" number like every real project (content/stats.ts).
  *   ReelsBuddy is not listed: its business has no industry in the taxonomy
  *   (its case study carries none) and `industry` is required, so it would
  *   land on an unrelated industry page. Our own relaunch log joins when B2

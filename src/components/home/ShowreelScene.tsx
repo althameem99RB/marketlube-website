@@ -9,6 +9,11 @@
  * the easing. < lg: no pin — the frame opens once through a clip-path mask.
  * Reduced motion: the final composition, static posters. No glow, no HUD,
  * no gradient type. SSR markup = final state (no JS, no hidden content).
+ * `tabbed`: the scene is the first panel of the home's phone tabs
+ * (<VideoPair>, "Showreel · Reels · AI films"). Below md it sits on the
+ * block's background, starts close to the tab bar and skips the clip-path
+ * entrance (opening the tab is the change; a folded panel has no layout to
+ * time an entrance against). md and up are unchanged.
  */
 import { useCallback, useRef, useState } from "react";
 import { gsap, useGSAPAfterPaint, MOTION_OK } from "@/lib/gsap";
@@ -34,7 +39,7 @@ const CLIPS: Clip[] = FILMS.map((f) => ({
   alt: media[f.id].alt,
 }));
 
-export function ShowreelScene({ title = "Made to perform." }: { title?: string }) {
+export function ShowreelScene({ title = "Made to perform.", tabbed = false }: { title?: string; tabbed?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
@@ -88,7 +93,8 @@ export function ShowreelScene({ title = "Made to perform." }: { title?: string }
           .fromTo(".sr-meta", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.25 }, 0.75);
       });
 
-      mm.add(`(max-width: 1023px) and ${MOTION_OK}`, () => {
+      // in the phone tabs (below md) the panel opens on a tap: no entrance there
+      mm.add(`${tabbed ? "(min-width: 768px) and " : ""}(max-width: 1023px) and ${MOTION_OK}`, () => {
         const st = { trigger: q(".sr-frame")[0], start: "top 82%", once: true };
         gsap.fromTo(
           ".sr-frame",
@@ -113,7 +119,11 @@ export function ShowreelScene({ title = "Made to perform." }: { title?: string }
       <section
         ref={root}
         aria-label="Showreel"
-        className="relative overflow-hidden bg-void section-y lg:h-svh lg:min-h-[640px] lg:py-0 motion-safe:lg:sticky motion-safe:lg:top-0"
+        className={cn(
+          "relative overflow-hidden section-y lg:h-svh lg:min-h-[640px] lg:py-0 motion-safe:lg:sticky motion-safe:lg:top-0",
+          // tabbed: below md the tab block's background shows and the heading starts near the tab bar (as the reels)
+          tabbed ? "max-md:pt-7 md:bg-void" : "bg-void",
+        )}
       >
         <div className="container-x lg:contents">
           {/* Statement */}
@@ -125,7 +135,13 @@ export function ShowreelScene({ title = "Made to perform." }: { title?: string }
 
           {/* Reel */}
           <div className="relative lg:absolute lg:inset-0">
-            <div className="sr-frame relative aspect-[4/5] overflow-hidden rounded-[8px] bg-bg-2 sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-none">
+            <div
+              className={cn(
+                "sr-frame relative aspect-[4/5] overflow-hidden rounded-[8px] sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-none",
+                // tabbed phones: the block is bg-2, so the empty frame takes the reels' frame tone
+                tabbed ? "bg-surface-1 md:bg-bg-2" : "bg-bg-2",
+              )}
+            >
               <ReelStack
                 clips={CLIPS}
                 active={active}

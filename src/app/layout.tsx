@@ -21,6 +21,8 @@ import "./globals.css";
 import "@/components/work-slider/work-slider.css";
 import "@/components/work-slider/site-scroll.css";
 import "@/components/sections/cta.css";
+import "@/components/blog/cover.css";
+import "@/components/blog/rise.css";
 
 /**
  * The work sliders rotate daily (a seed from the date in India, newest work

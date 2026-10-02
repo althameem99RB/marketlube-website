@@ -40,6 +40,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type FocusEvent,
   type KeyboardEvent,
   type PointerEvent,
@@ -50,7 +51,7 @@ import { ArrowRight } from "lucide-react";
 import { pillars, type PillarKey } from "@/content/site";
 import imageLoader from "@/lib/image-loader";
 import { unpackSrc } from "@/components/work-slider/pack";
-import type { MenuKey, NavIndustry, NavMarket, NavPreviews, NavService, NavSlide, NavWord } from "./navTypes";
+import { WHOLE_OVER, type MenuKey, type NavIndustry, type NavMarket, type NavPreviews, type NavService, type NavSlide, type NavWord } from "./navTypes";
 import s from "./mega.module.css";
 
 /* ———————————————— Previews (real work, or a colour word) ———————————————— */
@@ -60,9 +61,10 @@ const INK = "#0b0d12";
 /**
  * One piece of work in a preview: the exact 640 px URL the registry decodes
  * and the <img> shows; `whole`: a landscape piece (brand pages at 1.56, site
- * stills at 1.6) that the 4:5 frame shows whole instead of cropping its words.
+ * stills at 1.6) that the 4:5 frame shows whole instead of cropping its words;
+ * `style`: built once per piece, its mat colours when whole, else its focus.
  */
-type Pic = { src: string; title: string; cat: string; href: string; whole?: boolean; focus?: string };
+type Pic = { src: string; title: string; cat: string; href: string; whole?: boolean; style?: CSSProperties };
 
 interface Feature {
   id: string;
@@ -77,17 +79,26 @@ type FeatureMap = ReadonlyMap<string, Feature>;
 /** Displayed at 272 CSS px: w_640 covers dpr 2 (≈ 25–40 KB each) */
 const PREVIEW_W = 640;
 
-/** Wider than this, a piece shows whole in the 4:5 frame (on the frame's own colour) */
-const WHOLE_OVER = 1.25;
-
-const pic = ([src, title, cat, href, ratio, focus]: NavSlide): Pic => ({
-  src: imageLoader({ src: unpackSrc(src), width: PREVIEW_W }),
-  title,
-  cat,
-  href,
-  ...(ratio && ratio > WHOLE_OVER ? { whole: true } : {}),
-  ...(focus ? { focus } : {}),
-});
+const pic = ([src, title, cat, href, ratio, focus, mat]: NavSlide): Pic => {
+  // Wider than WHOLE_OVER, a piece shows whole on a mat: the bands above and below take its own
+  // top and bottom edge colours, sampled once on the server (route.ts), so they continue the
+  // picture; a cropped piece keeps its focus point
+  const whole = !!ratio && ratio > WHOLE_OVER;
+  const [top, bottom = top] = whole && mat ? mat.split(" ") : [];
+  const style = top
+    ? ({ "--mat-t": top, "--mat-b": bottom } as CSSProperties)
+    : !whole && focus
+      ? { objectPosition: focus }
+      : undefined;
+  return {
+    src: imageLoader({ src: unpackSrc(src), width: PREVIEW_W }),
+    title,
+    cat,
+    href,
+    ...(whole ? { whole } : {}),
+    ...(style ? { style } : {}),
+  };
+};
 
 /** Built once per props object (the server layout hands the same objects every render) */
 const mapCache = new WeakMap<object, FeatureMap>();
@@ -854,7 +865,7 @@ function LookFill({ f, j }: { f: Feature; j: number }) {
       decoding="async"
       draggable={false}
       className={p.whole ? `${s.img} ${s.whole}` : s.img}
-      style={p.focus && !p.whole ? { objectPosition: p.focus } : undefined}
+      style={p.style}
     />
   );
 }

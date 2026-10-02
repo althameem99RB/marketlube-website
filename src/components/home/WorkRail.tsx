@@ -14,7 +14,7 @@ import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { RailScroller } from "@/components/home/RailScroller";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { site } from "@/content/site";
+import { projectsStat } from "@/content/stats";
 import { cards, type WorkCard } from "@/lib/work-slides";
 import { unpackSrc } from "@/components/work-slider/pack";
 
@@ -56,14 +56,14 @@ function RailCard({ card }: { card: WorkCard }) {
 }
 
 function EndTile() {
-  const [projects] = site.stats;
+  const projects = projectsStat;
   return (
     <li className={`rail-card ${END_W} shrink-0 snap-start`}>
       <Link
         href="/work"
         className="group @container flex aspect-[4/5] flex-col justify-between rounded-[8px] bg-[#c6f432] p-4 text-[#0b0d12] transition-colors duration-150 [outline-offset:6px] hover:bg-[#d6ff5c] sm:p-5 lg:p-6"
       >
-        {/* "22 published projects" (or the legacy "59+ projects delivered") — the label from site.stats */}
+        {/* "26 portfolio projects", the site-wide number and label (content/stats.ts; the legacy "59+ projects delivered" with SHOW_LEGACY_STATS) */}
         <span className="text-[0.875rem] font-medium leading-snug text-[#0b0d12]/80">
           {projects.value}
           {projects.suffix} {projects.label.toLowerCase()}

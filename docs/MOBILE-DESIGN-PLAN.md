@@ -366,7 +366,7 @@ P0 = ship first: defects and the biggest length wins on money pages. P1 = this w
 | 1 | Hero `WorkWall` (`home/WorkWall.tsx`, `home/wall/*`) | 1.0; H1 + CTAs inside the 664 fold ✓; tile captions 8.5 px; 1.43 MB images + 0.72 MB video before the first scroll | Captions ≥ 11 px, or hide them below 640 (they're decorative; keep `alt`). Check that tile `sizes` match the real tile width (≈ 30vw on phones) to hit ≤ 900 KB. The hero reel starts after first idle, poster first (≤ 400 KB of video before the scroll) | P1 |
 | 2 | Intro (`HomeIntro.tsx`, `ClientMarquee.tsx`) | 1.65; 153 ms long task at 4× CPU | ≤ 1.3: logo marquee (44 px pause), manifesto H2, answer paragraph **visible**, facts (HQ/Since/Markets/Delivered) as a 2×2 mini grid, `section-y-tight` inside | P1 |
 | 3 | Services (`ServicesBento.tsx`, `home/services/*`) | 3.56 with 11 services; now 14 | ≤ 1.6: `Segmented` Grow · Brand · Build; each panel is the pillar colour word + today's 2-column square tiles; "All 14 services →". Desktop unchanged | **P0** |
-| 4 | Showreel (`ShowreelScene.tsx`) | 1.05 | keep (4:5 reel, poster) | – |
+| 4 | Showreel (`ShowreelScene.tsx`) | 1.05 | first tab of the video block on phones (`VideoPair.tsx`: Showreel · Reels · AI films, opens on Reels; 1 Oct follow-up), 0 screens until opened; 4:5 reel and poster kept | done |
 | 5 | Reels (`ReelsStrip.tsx`) | 0.87, peek 185 ✓ | keep; add SwipeRail progress | P2 |
 | 6 | Selected work (`WorkRail.tsx` below lg) | 0.85, peek 40 px, arrows visible on touch | peek ≥ 56 (`calc(100% - 3.5rem)`), progress bar, arrows `pointer-fine` only | P2 |
 | 7 | Stats (`StatsPresence.tsx`) | 1.33; 12% of frames > 33 ms | ≤ 1.0: 2×2 stat tiles + one photo; clocks and counters run once, only in view | P1 |

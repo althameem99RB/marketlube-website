@@ -1,10 +1,17 @@
 /*
+ * Global CSS, not a CSS module (1 Oct 2026, r3-D-1). Blog covers show on about 54 routes;
+ * as a module it tied the blog's module CSS to the home page's and other routes' (Turbopack merges
+ * the module CSS of routes that share a module; docs/SEO-BUILD-STATUS.md §5, CSS note).
+ * src/app/layout.tsx loads it once, right after globals.css.
+ * Class names carry the bc- prefix; cover.classes.ts maps the module's old keys.
+ */
+/*
  * Blog covers — flat editorial tiles (see components/art/BlogCover.tsx).
  * The root is a size container, so the big word scales with the cover
  * (cqw / cqh) and is identical at every size; labels drop on thumbnails.
  * Nothing here animates: the card around a cover owns the hover zoom.
  */
-.root {
+.bc-root {
   position: absolute;
   inset: 0;
   container-type: size;
@@ -16,18 +23,18 @@
   background: #0b0d12;
 }
 
-.tile {
+.bc-tile {
   position: relative;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
 }
 
-.photo {
+.bc-photo {
   object-fit: cover;
 }
 
-.word {
+.bc-word {
   /* read by the big word's font size too (BlogCover fontSize), so the word
      is sized from the padding it really gets */
   --word-pad: clamp(10px, 4.4cqmin, 34px);
@@ -38,7 +45,7 @@
   padding: var(--word-pad);
 }
 
-.label {
+.bc-label {
   font-size: clamp(10px, 1.55cqw, 14px);
   font-weight: 500;
   line-height: 1.25;
@@ -46,7 +53,7 @@
   opacity: 0.74;
 }
 
-.big {
+.bc-big {
   display: block;
   margin-top: auto;
   font-weight: 600;
@@ -58,12 +65,12 @@
 }
 
 @container (max-width: 300px) {
-  .label {
+  .bc-label {
     display: none;
   }
   /* thumbnails (phone list rows are 88 px wide): a 10 px floor would leave
      the word a sliver of the tile, so the padding keeps scaling down */
-  .word {
+  .bc-word {
     --word-pad: clamp(4px, 4.4cqmin, 10px);
   }
 }

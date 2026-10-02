@@ -22,15 +22,22 @@ export interface NavMarket {
 export type MenuKey = "services" | "industries";
 
 /**
- * One piece of work in a menu preview, packed small (it rides in every
- * page's layout props): [src, title, cat, href, ratio, focus]. `src` is the
- * raw image src with its long prefix packed (work-slider/pack.ts); the menu
- * turns it into the exact 640 px URL with the site loader, the one it
- * decodes and shows. `ratio` (width / height) lets the 4:5 frame show a
- * landscape piece whole on a mat instead of cropping its words; `focus` is
- * its object-position when not centred.
+ * One piece of work in a menu preview, packed small (/nav-previews.json):
+ * [src, title, cat, href, ratio, focus, mat]. `src` is the raw image src
+ * with its long prefix packed (work-slider/pack.ts); the menu turns it into
+ * the exact 640 px URL with the site loader, the one it decodes and shows.
+ * `ratio` (width / height) lets the 4:5 frame show a landscape piece whole
+ * on a mat instead of cropping its words; `focus` is its object-position
+ * when not centred ("" when only `mat` follows). `mat`, only on a piece
+ * shown whole: its own top and bottom edge colours ("#rrggbb", or
+ * "#rrggbb #rrggbb" when they differ), sampled once by
+ * scripts/agent-tools/nav-preview-colors.mjs and attached by
+ * src/app/nav-previews.json/route.ts, so the bands continue the picture.
  */
-export type NavSlide = [src: string, title: string, cat: string, href: string, ratio?: number, focus?: string];
+export type NavSlide = [src: string, title: string, cat: string, href: string, ratio?: number, focus?: string, mat?: string];
+
+/** Wider than this (width / height), a piece shows whole in the menu's 4:5 frame, on its mat */
+export const WHOLE_OVER = 1.25;
 
 /** An item with no real work: a flat colour word, as before */
 export interface NavWord {

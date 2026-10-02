@@ -61,7 +61,9 @@ export function CaseCredits({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
     <section
       id="credits"
       aria-labelledby="credits-title"
-      className="container-wide section-y scroll-mt-[calc(var(--nav-h)+1rem)]"
+      // phones: lays out and loads as it nears the screen on the first load (CvDefer)
+      className="cv-defer container-wide section-y scroll-mt-[calc(var(--nav-h)+1rem)]"
+      style={{ "--cv-h": "68rem" } as CSSProperties}
     >
       {cs.features ? (
         <InView className={cn(s.reveal, "grid gap-6 md:gap-10 lg:grid-cols-12 lg:gap-12")}>

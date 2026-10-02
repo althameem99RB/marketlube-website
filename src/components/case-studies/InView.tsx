@@ -31,7 +31,10 @@ export function InView({
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    // A block still waiting to render (CvDefer, phones) is off screen by definition: arm it
+    // without a rect read, which would force its skipped layout now
+    const waiting = typeof el.checkVisibility === "function" && !el.checkVisibility({ contentVisibilityAuto: true });
+    if (!waiting && el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
     el.setAttribute("data-armed", "");
     const io = new IntersectionObserver(
       ([e]) => {

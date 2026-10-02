@@ -1,6 +1,6 @@
 # SEO v2: where we are and what's next
 
-**As of:** 30 Sep 2026, 22:45 IST (after push 3 and the H22 Phase B catch-up) · **Owner:** the founder (decisions, facts, access) with Claude build sessions (code, content, checks)
+**As of:** 1 Oct 2026, 23:32 IST (push 4 live on the review link since 16:49; the evening follow-ups passed their gate and wait for the next push) · **Owner:** the founder (decisions, facts, access) with Claude build sessions (code, content, checks)
 **What this is:** the one place to see how far the SEO work has come, everything still pending, and the course of action from here to marketlube.in and the first year after it. The detail lives in the specialist docs listed at the end; this file points to them and is updated at every milestone.
 
 ---
@@ -16,8 +16,9 @@
 | New proof pages (VONA, Bosq, Evergreen, Skymark, Clarix 360, ZAJEL, Luxart, Yesjay, Hiline, Big Deals) | ✅ live on the review link 30 Sep 21:15 (push 3); ZAJEL published with the founder's approval | `FOUNDER-CHECKLIST.md` H4–H13 |
 | Contact page redesign (keeps the SEO rules) | ✅ live on the review link 30 Sep ~10:48 | `FOUNDER-CHECKLIST.md` H6 |
 | Work sliders, home rotation, navbar preview slider, closing CTA card, living website captures | ✅ live 30 Sep 21:15 (push 3); open speed items go to the final audit | `FOUNDER-CHECKLIST.md` H14–H16, H19 |
-| Phase B catch-up (H22): launch packs, share cards, stats recount, keyword rows, runbook and status docs | ✅ done 30 Sep evening; its site changes ship with push 4 | `FOUNDER-CHECKLIST.md` H22; `docs/launch/`; `SEO-BUILD-STATUS.md` §3 (D-20 to D-25) |
-| Full re-audit on every device and resolution (H23) and the content audit (H25) | 🔄 running; fixes go out in push 4 | `FOUNDER-CHECKLIST.md` H23, H25 |
+| Phase B catch-up (H22): launch packs, share cards, stats recount, keyword rows, runbook and status docs | ✅ done 30 Sep evening; its site changes are live in push 4 (1 Oct 16:49) | `FOUNDER-CHECKLIST.md` H22; `docs/launch/`; `SEO-BUILD-STATUS.md` §3 (D-20 to D-25) |
+| Full re-audit on every device and resolution (H23) and the content audit (H25) | ✅ done 1 Oct; every fix is live in push 4 (1 Oct 16:49, GitHub `main` `a81cff4`) | `docs/progress/final-audit-30sep.md`; `FOUNDER-CHECKLIST.md` H23, H25 |
+| Follow-ups after push 4: no project held back (founder, 1 Oct 20:04), one projects number, the DiYES capture with every face blurred, Retina captures, menu edge colours, a shorter home page on phones, faster `/work` and case studies | ✅ gate passed 1 Oct 23:32; not deployed yet: it ships with the next push, after the founder's OK | `docs/progress/followups-1oct.md`; `FOUNDER-CHECKLIST.md` H26 |
 | **Cutover: marketlube.in points at the new site** | ⏳ **blocked on founder items** (section 4A). Both domains are already added to the Vercel project; the switch itself is one `_vercel` TXT record, added only when 4A is done | `CUTOVER-RUNBOOK.md` (top note, §4–§6) |
 | Post-launch programme (reviews, GBP, content waves, links, UAE track) | ⏳ starts on cutover day; its packs are ready in `docs/launch/` | section 5 |
 
@@ -39,7 +40,7 @@ Nothing ranks yet: the review link is deliberately hidden from Google. Rankings 
 - Master NAP: Marketlube, HiLITE Business Park, Kozhikode 673014, with geo coordinates, used everywhere.
 - Real authors: Althameem Ali (21 posts) and Fidal P (3 posts), both "Co-founder, Marketlube", each with a person page; the "team" persona is gone; an editorial policy page explains how posts are made, and the footer links it on every page (H22).
 - Public email is `hello@marketlube.in` everywhere on the site (confirmed by the founder, #31).
-- Company stats show countable facts: 23 published projects, 30 brands partnered, since 2022, 14 services. "Brands partnered" was 23 (the old site's figure) until H22 recounted the client brands the site names; the build now fails if either count drifts from the pages. ₹12Cr+ and 96% stay hidden until evidenced.
+- Company stats show countable facts: 26 portfolio projects (every real project in the /work portfolio, one number site-wide since 1 Oct, derived in `src/content/stats.ts`), 30 brands partnered, since 2022, 14 services. "Brands partnered" was 23 (the old site's figure) until H22 recounted the client brands the site names; no project is held back (founder, 1 Oct 2026, 20:04), so Furnixr counts in both numbers. The counts come from the site's own data, and the build fails if either drifts from the pages. ₹12Cr+ and 96% stay hidden until evidenced.
 - A consent register lists every client name, number and likeness on the site with its label and approval status (`CONSENT-REGISTER.md`). All are founder-approved; written client approval is the next step (section 4B).
 
 **Pages and keywords**
@@ -47,7 +48,7 @@ Nothing ranks yet: the review link is deliberately hidden from Google. Rankings 
 - The software pillar is `/services/custom-software-development` (the old slug 308-redirects).
 - Dubai hub reframed for Indian brands going to Dubai (no fake Dubai office).
 - Case studies with checked or clearly reported claims: Xale, Clarix (rebuilt as the 360 story), ReelsBuddy, DiYES, TasHeel, Willmount, and since 30 Sep VONA School of Design, Skymark Education, Bosq, Luxart Builders, Yesjay, Hiline Developers, Big Deals Realtors and ZAJEL (14 in all), plus six brand studies.
-- Share cards: every page has one. Case studies, brand studies, the branding hub and `/ai-videos` use 1200 × 630 JPEGs, which LinkedIn and WhatsApp show (they drop WebP). VONA's card and Article image show our Meta ads, not VONA's own website.
+- Share cards: every page has one. Case studies, brand studies, the branding hub and `/ai-videos` use 1200 × 630 JPEGs, which LinkedIn and WhatsApp show (they drop WebP). VONA's share card, Article image and its card on the hub and home page show our Meta ads, not VONA's own website; Hiline's and Big Deals' cards show our own work too.
 - Evergreen's project is titled for the work we did ("Video Production") at `/work/evergreen-video-ads-print`; the old `evergreen-brand-print` URL 308s to it (H22).
 - `/work` H1 names Marketlube ("Marketlube's portfolio of websites, CRMs, brands & campaigns"), closing the gates' advisory.
 
@@ -56,8 +57,8 @@ Nothing ranks yet: the review link is deliberately hidden from Google. Rankings 
 - Ready to paste: the lead register as a Google Apps Script (`docs/launch/lead-register.gs` + `.md`, 5 steps) and the GA4, Clarity, Search Console and Bing set-up with key events, 14-month retention, an internal-traffic filter and an "AI assistants" channel group (`docs/launch/measurement-setup.md`).
 
 **Quality gates in every build**
-- `npm run build` runs: post validator → dash check → Next build → SEO lint (titles, descriptions, H1s, canonicals, sitemaps, noindex rules, one `@graph`, no dangling `@id`, no placeholders on live pages, no em dashes in the rendered HTML, "Published projects" and "Brands partnered" counted from the build).
-- JavaScript budget per route type measured; Lighthouse mobile median 90+ on key templates.
+- `npm run build` runs: post validator → dash check → Next build → SEO lint (titles, descriptions, H1s, canonicals, sitemaps, noindex rules, one `@graph`, no dangling `@id`, no placeholders on live pages, no em dashes in the rendered HTML, "Portfolio projects" and "Brands partnered" counted from the build).
+- JavaScript budget per route type measured; since 1 Oct GSAP loads after the first paint, so every route ships about 41 KB gz less up front (first-load JavaScript 246.5 to 277.9 KB gz per route type on the 1 Oct evening build, 30 to 45 KB under the `SEO-BUILD-STATUS.md` §5 ceilings). Lighthouse mobile medians on the LIVE build with the evening follow-ups (1 Oct): service pillar 90 (LCP 3546 ms, inside its 3598 ms budget), `/work` 92 (3317 ms, back at its Phase A number), case studies 89 (Xale, 3772 ms) and 88 (VONA, 3845 ms), home 85 (4005 ms; its wall tiles load from Cloudinary, so a slow network moves it), blog post 90 (3551 ms, 1 Oct afternoon); CLS 0 everywhere (`docs/progress/final-audit-30sep.md` §6, `docs/progress/followups-1oct.md` §3).
 
 **Content**
 - 24 blog posts live on the review copy, real dates (29 Sep 2026), real bylines, first-party angle rules in `SEO-BLOG-PLAN.md`.
@@ -69,14 +70,14 @@ Nothing ranks yet: the review link is deliberately hidden from Google. Rankings 
 
 ---
 
-## 3. In progress (30 Sep, evening)
+## 3. In progress (1 Oct, evening)
 
 | Work | What it carries |
 |---|---|
-| **H23 full re-audit**: phones from iPhone SE to Pro Max, Pixel, Galaxy, Fold, iPads, laptops to ultrawide, in Chromium and WebKit, plus Lighthouse | Its fixes go out in push 4, which must pass the live-mode lint |
-| **H25 content audit**, page by page and client by client | H22 closed three of its open items (Evergreen's "Brand Identity" title, the "23 brands" count, the home wall's Evergreen social tile opening the print page) and fixed VONA's share card; VONA's hub and home card image is still VONA's own site (open for the lead) |
-| **Push 4** | H23 and H25 fixes plus H22's site changes: JPEG share cards, the stats recount and its lint rule, Evergreen's rename, the footer's editorial-policy link, the `/work` H1, the IndexNow key file, the updated cutover check |
+| **Push 4: live on the review link since 1 Oct 16:49** (GitHub `main` `a81cff4`, the same site code as the gated `785dde7`) | The H23 and H25 fixes from fix rounds 1 to 4 (GSAP after the first paint, the CSS split, prefetch on intent, the lounge-chair film and Furnixr held on the live build, the Arabic and travel wording, VONA's cards from our ads) plus H22's site changes: JPEG share cards, the stats recount and its lint rule, Evergreen's rename, the footer's editorial-policy link, the `/work` H1, the IndexNow key file, the updated cutover check. The founder lifted both holds at 20:04; the lift ships with the next push |
+| **Follow-ups after push 4: gate passed 1 Oct 23:32, waiting for the next push** (HEAD `affa0c4`) | No project held back: Furnixr and the lounge-chair film show on marketlube.in exactly as on the review copy. One projects number, 26 "Portfolio projects", and 30 brands partnered, both linted on every build. The DiYES capture is back with every face blurred, and all 10 living captures have a sharp 1920 px file for Retina screens. Mega-menu edges take each picture's own colours, the home page is 14.1 phone screens at 390 px (15.1 before), `/work` lab LCP is 3317 ms and the blog cover CSS patch is in. Gate: LIVE "seo-lint: 123 pages, 113 sitemap URLs, client brands shown: 30, all checks passed", REVIEW 156 pages; all 157 routes 200 at 360 and 1440 px. Report: `docs/progress/followups-1oct.md` |
 | **Author approvals** (D10, 48 hours) | The drafts and refreshes in `docs/drafts/`, and the blog proof-links patch |
+| **Follow-ups that need no founder input** | Service pages from 5 to 3 render-blocking CSS files; the case-study template's lab LCP (shared JavaScript and the hero's phone image); optional: the transform-only hero lift on the `/work` intro line. Done on 1 Oct: Retina captures, the blurred DiYES capture, the blog cover and Rise CSS patch, the dev server's health check on a dynamic route |
 
 ---
 
@@ -125,12 +126,13 @@ Numbers match `PENDING-FROM-FOUNDER.md`. Each item now has a guide ready, so mos
 ZAJEL's permission (#25) was resolved on 30 Sep: the founder approved publishing it, and the page is live and indexable. ZAJEL's own written approval is still worth asking for (consent register).
 
 ### 4C. Defaults already applied (reversible, no action needed unless the founder wants a change)
-Hosting stays on Vercel Hobby (accepted risk, uptime alerts, 24-hour Pro runbook) · Pepper Awards skipped for 2026 · testimonials hidden · no openings listed · countable stats, with "Brands partnered" recounted to 30 and linted · Calicut pages not built · analytics inert until IDs · contact form fallback to WhatsApp/email · Evergreen titled for its video work · JPEG share cards, VONA's from our own ads · no AI-referrer tag in the lead attribution (the register keeps the referrer host) · blog proof links held for the author's approval · Search Console verified from the founder's own account (#32). Full log: `SEO-BUILD-STATUS.md` §3 (D-1 to D-25).
+Hosting stays on Vercel Hobby (accepted risk, uptime alerts, 24-hour Pro runbook) · Pepper Awards skipped for 2026 · testimonials hidden · no openings listed · countable stats, with "Portfolio projects" (26) and "Brands partnered" (30) recounted and linted (no project held back since 1 Oct) · Calicut pages not built · analytics inert until IDs · contact form fallback to WhatsApp/email · Evergreen titled for its video work · JPEG share cards, VONA's from our own ads · no AI-referrer tag in the lead attribution (the register keeps the referrer host) · blog proof links held for the author's approval · Search Console verified from the founder's own account (#32). Full log: `SEO-BUILD-STATUS.md` §3 (D-1 to D-25).
 
 ### 4D. Code-side follow-ups
-- Push 4: the H23 and H25 fixes plus H22's site changes, on a live-mode build whose SEO lint passes (H22's own live-mode check is in `SEO-BUILD-STATUS.md` §8.5).
-- Open for the lead from H25: VONA's hub and home card image is still vonasod.com (the share card and the Article image were fixed in H22).
-- On cutover day: delete `NOINDEX` from Production, run `scripts/agent-tools/cutover-check.sh` (it now expects ZAJEL published, JPEG share cards and the Evergreen redirect), submit the sitemaps, request the 15 URLs and the T+1 batch, then IndexNow (`--all`, then `--all --live`). From then on every push to `main` is a marketlube.in release: `deploy-git.sh` refuses `main` without `CONFIRM_LIVE=1`, and concepts are reviewed on preview branches.
+- Push 4: the H23 and H25 fixes plus H22's site changes. The final gate built `785dde7` in both modes on 1 Oct: LIVE "seo-lint: 122 pages, 112 sitemap URLs, client brands shown: 29, all checks passed", REVIEW 156 pages, all checks passed (`docs/progress/final-audit-30sep.md`).
+- Next push: the 1 Oct evening follow-ups (H26). Their gate built HEAD `affa0c4` in both modes: LIVE "seo-lint: 123 pages, 113 sitemap URLs, projects: 26, client brands shown: 30, all checks passed", REVIEW 156 pages, all checks passed; Furnixr's page is indexable and in the sitemap and `llms.txt` (`docs/progress/followups-1oct.md`).
+- H25's VONA item is closed: the hub and home cards show our ad frames (1 Oct).
+- On cutover day: delete `NOINDEX` from Production, run `scripts/agent-tools/cutover-check.sh` (it now expects ZAJEL published, JPEG share cards, the Evergreen redirect, Furnixr's page indexable and the lounge-chair film on `/ai-videos`), submit the sitemaps, request the 15 URLs and the T+1 batch, then IndexNow (`--all`, then `--all --live`). From then on every push to `main` is a marketlube.in release: `deploy-git.sh` refuses `main` without `CONFIRM_LIVE=1`, and concepts are reviewed on preview branches.
 - After the author approves: apply `docs/proposals/blog-proof-links.patch`, and publish the approved drafts through the D10 flow.
 - Month 2: Lighthouse CI; ratchet the JavaScript budgets down.
 

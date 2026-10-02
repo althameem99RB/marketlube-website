@@ -20,7 +20,7 @@
  *   md+     a 6-column grid: the house pair (3 + 3), an "And for clients"
  *           rule, the two client rows (3 + 3), a "Stores we've built" rule
  *           with its link, then three store tiles (2 + 2 + 2), or two (3 + 3)
- *           while a store is on hold for the live site.
+ *           when the showcase lists only two stores.
  *   phones  one swipe rail of every card (the rules fold away; each card
  *           says what it is: "Product", "A Marketlube company", "Client",
  *           "Store we built"), with the shared rail progress bar.
@@ -59,7 +59,7 @@ const STORE_SIZES: [string, string, string] = [
   "90px",
   "(min-width: 1600px) 480px, (min-width: 768px) 31vw, 76vw",
 ];
-/** …and for one or two stores (3 + 3: the live site while a store is on hold, content/showcase/ecommerce) */
+/** …and for one or two stores (3 + 3, when content/showcase/ecommerce lists fewer than three) */
 const STORE_SIZES_WIDE: [string, string, string] = [
   "(min-width: 1600px) 540px, (min-width: 768px) 36vw, 60vw",
   "90px",

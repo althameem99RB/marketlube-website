@@ -15,9 +15,11 @@
 # memory threshold"), without `next dev` exiting, so the step above doesn't run; those restarts
 # can leave a generated JSON file half-written (1 Oct 00:03: every route 500 for ten minutes).
 # A health check therefore watches /robots.txt and a real page (/about): three bad answers in a
-# row (/robots.txt 500 or 404, or /about 404; never a timeout during a compile) stop `next dev`,
-# and the loop restarts it from fresh generated state. /about was added on 1 Oct 11:24, when a
-# restart left the route table broken: every page but / answered 404 while /robots.txt was fine.
+# row (/robots.txt 500 or 404, or a 404 from /about or the dynamic /work/hiline-website; never a
+# timeout during a compile) stop `next dev`, and the loop restarts it from fresh generated state.
+# /about was added on 1 Oct 11:24, when a restart left the route table broken (every page but /
+# answered 404 while /robots.txt was fine); the dynamic route on 1 Oct 17:2x, when only /work/<slug>
+# pages answered 404 for minutes.
 cd "$(dirname "$0")/../.." || exit 1
 export NODE_OPTIONS="--max-old-space-size=${DEV_HEAP_MB:-3072}"
 export NEXT_TELEMETRY_DISABLED=1
@@ -49,9 +51,10 @@ health() {
   while kill -0 "$1" 2>/dev/null; do
     code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' http://localhost:3111/robots.txt)
     page=$(curl -s -o /dev/null -m 60 -w '%{http_code}' http://localhost:3111/about)
-    if [ "$code" = 500 ] || [ "$code" = 404 ] || [ "$page" = 404 ]; then fails=$((fails + 1)); else fails=0; fi
+    dyn=$(curl -s -o /dev/null -m 60 -w '%{http_code}' http://localhost:3111/work/hiline-website)
+    if [ "$code" = 500 ] || [ "$code" = 404 ] || [ "$page" = 404 ] || [ "$dyn" = 404 ]; then fails=$((fails + 1)); else fails=0; fi
     if [ "$fails" -ge 3 ]; then
-      echo "$(date '+%H:%M:%S') health: /robots.txt $code, /about $page, three times in a row; restarting from fresh dev state"
+      echo "$(date '+%H:%M:%S') health: /robots.txt $code, /about $page, /work/hiline-website $dyn, three times in a row; restarting from fresh dev state"
       pkill -f "next dev -p 3111" 2>/dev/null
       lsof -ti tcp:3111 -sTCP:LISTEN | xargs kill 2>/dev/null
       return

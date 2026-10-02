@@ -75,9 +75,10 @@ const link =
   "group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-fg transition-colors duration-150 hover:text-[#ff5b4a]";
 
 /**
- * `tabbed`: the strip is the first panel of the phone tabs (<VideoPair>),
- * which already sit a section's gap below the previous section, so the
- * heading starts closer to the tab bar below md. md+ is unchanged.
+ * `tabbed`: the strip is the panel the phone tabs open on (<VideoPair>,
+ * "Showreel · Reels · AI films"), which already sit a section's gap below
+ * the previous section, so the heading starts closer to the tab bar below
+ * md. md+ is unchanged.
  */
 export function ReelsStrip({ tabbed = false }: { tabbed?: boolean }) {
   return (

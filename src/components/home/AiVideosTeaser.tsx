@@ -19,26 +19,18 @@ import s from "@/components/ai-videos/ai-videos.module.css";
 /**
  * The films on show: the real ones newest first, at most two per client, a
  * fresh head rotating daily (src/lib/work-slides.ts), so a new film leads
- * with no change here. Sample slots only while no real film is live.
+ * with no change here. An uncredited film (the lounge chair) is picked like
+ * any other: no film is held back (founder, 1 Oct 2026). Sample slots only
+ * while no real film is live.
  */
 function teaserFilms(): AiVideo[] {
   const byId = new Map(aiVideos.map((v) => [`f:${v.id}`, v]));
   const picked = slides({ crafts: ["aifilm"] }, { salt: "home:ai", head: 3, max: RAIL_MAX + 1, perClient: 2 })
     .map((x) => byId.get(x.id))
-    .filter((v): v is AiVideo => v !== undefined && credited(v))
+    .filter((v): v is AiVideo => v !== undefined)
     .slice(0, RAIL_MAX);
   return picked.length ? picked : sortAiVideos(aiVideos);
 }
-
-/**
- * Credited films only under "Made with AI. Directed by us.": the one film with
- * no client (the lounge chair) may be a 3D render, not an AI film (PENDING
- * #18, docs/research/bosq.md open question 2), so the home doesn't call it AI
- * until the founder says what it is. The live build drops it everywhere
- * (`hold` in src/content/ai-videos.ts); the review copy's /ai-videos keeps
- * it, uncredited.
- */
-const credited = (v: AiVideo) => Boolean(v.client);
 
 /** Desktop row: tiles until their aspect ratios add up to ≈ one row */
 const ROW_RATIO = 3.2;
@@ -71,9 +63,9 @@ const NARROW_HIDE: Record<number, string> = {
 };
 
 /**
- * `tabbed`: the teaser is the second panel of the phone tabs (<VideoPair>):
+ * `tabbed`: the teaser is the last panel of the phone tabs (<VideoPair>):
  * below md it starts close to the tab bar and ends on the reels strip's
- * bottom gap, so both panels share one rhythm. md+ is unchanged.
+ * bottom gap, so the panels share one rhythm. md+ is unchanged.
  */
 export function AiVideosTeaser({ tabbed = false }: { tabbed?: boolean }) {
   const list = teaserFilms();

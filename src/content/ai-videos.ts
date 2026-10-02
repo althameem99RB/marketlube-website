@@ -20,16 +20,13 @@
  *   the export date stored in each MP4's own metadata, never made up.
  * - /ai-videos stays noindex until at least one real film has a `src`
  *   (see `aiVideosLive`).
- * - `hold` keeps a film off the live marketlube.in until the founder answers
- *   the question it names (the lounge-chair film: AI film or 3D render, and
- *   whose? PENDING-FROM-FOUNDER #18). `aiVideos` leaves held films out when
- *   IS_LIVE, so the gallery, the home teaser, the work sliders, industry
- *   proof and any VideoObject all follow; the review copy keeps them so the
- *   founder can still see them. Server only in practice (IS_LIVE): never
- *   import this file into a "use client" module.
+ * - No film is held back from the live site (founder, 1 Oct 2026: "dont
+ *   hold from launch for furnix, no projects need hold back"): the review
+ *   copy and marketlube.in show the same films. An open question about a
+ *   film (the lounge-chair film's export typo, which AI tools to credit:
+ *   PENDING-FROM-FOUNDER #18) is a note there, never a hold.
  */
 import type { IndustrySlug } from "@/content/types";
-import { IS_LIVE } from "@/lib/env";
 
 export type AiVideoFormat = "9:16" | "3:4" | "1:1" | "16:9";
 
@@ -71,8 +68,6 @@ export interface AiVideo {
   word?: string;
   /** true = sample slot with no film yet; never shown as real work */
   placeholder: boolean;
-  /** on hold for the live site: the open question, e.g. a PENDING-FROM-FOUNDER item (review copy only until answered) */
-  hold?: string;
 }
 
 /**
@@ -108,17 +103,16 @@ const SELVI = "Selvi Furniture";
  * preview is a muted 8–15 s cut; `full` opens the whole film with sound.
  * ORDER IS THE DISPLAY ORDER, curated for the justified rows (row height
  * follows the grid's width, ai-videos.module.css), so every row is full,
- * the last one too, in BOTH lists: all 15 films on the review copy and the
- * 14 the live site shows while the lounge-chair film is on hold (`hold`).
- * W = 16:9, T = 3:4, V = 9:16, L = the held film:
- *   from 1280 px   WTVVV · VWTVL · WTVVV        live: WTVVV · VWTV · WTVVV
- *   768-1279 px    WT · VVVV · WT · VLW · TVVV  live: the 4th row is VW
- * Kinds of film alternate down the list. Adding, removing or holding a film
- * moves every break after it: re-check both lists from 768 to 3440 px, and
- * keep each 9:16 tile at least as wide as its widest caption line ("For
- * Ynad Mount Resort" 134 px, "Retail & E-commerce" 128 px; the narrowest
- * is 134 px at 768). The phone list shows the first four (all three
- * formats); the home teaser picks its own films, newest first.
+ * the last one too, with all 15 films: the review copy and the live site
+ * show the same list. W = 16:9, T = 3:4, V = 9:16:
+ *   from 1280 px   WTVVV · VWTVV · WTVVV
+ *   768-1279 px    WT · VVVV · WT · VVW · TVVV
+ * Kinds of film alternate down the list. Adding or removing a film moves
+ * every break after it: re-check from 768 to 3440 px, and keep each 9:16
+ * tile at least as wide as its widest caption line ("For Ynad Mount
+ * Resort" 134 px, "Retail & E-commerce" 128 px; the narrowest is 134 px at
+ * 768). The phone list shows the first four (all three formats); the home
+ * teaser picks its own films, newest first.
  */
 const allFilms: AiVideo[] = [
   {
@@ -267,9 +261,9 @@ const allFilms: AiVideo[] = [
     length: 14,
     date: "2026-07-01",
     placeholder: false,
-    // no brand on screen, a CGI look that frames alone can't tell from a 3D render (H5: a 3D render is
-    // never called AI), Drive file "Selvi - b.mp4", and "SIMLY ICONIC" baked into the export
-    hold: "PENDING #18: is it an AI film or a 3D render, and whose is it? Re-export without the SIMLY ICONIC typo if it stays",
+    // no brand on screen, so no `client` (its Drive file is "Selvi - b.mp4"). Notes in PENDING #18, not a
+    // hold: the export has "SIMLY ICONIC" baked in (a re-export without the typo replaces this preview),
+    // and which AI tools to credit is open (no `tools` until the founder names them)
   },
   {
     id: "time-changes-comfort-remains",
@@ -349,11 +343,10 @@ const allFilms: AiVideo[] = [
 ];
 
 /**
- * The films this build shows, in display order: all of them on the review
- * copy, none on hold on the live site (`hold`). Every page and helper reads
- * this list, so a held film can't surface anywhere on marketlube.in.
+ * The films, in display order: the same list on the review copy and the
+ * live site (no film is held back). Every page and helper reads this list.
  */
-export const aiVideos: AiVideo[] = IS_LIVE ? allFilms.filter((v) => !v.hold) : allFilms;
+export const aiVideos: AiVideo[] = allFilms;
 
 /** A real, playable film (not a sample slot) */
 export function isLiveAiVideo(v: AiVideo): boolean {

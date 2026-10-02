@@ -28,6 +28,7 @@ import {
 import { isFiller, packArchive } from "@/app/work/_components/archive-layout";
 import { projectIndustry, projects } from "@/content/projects";
 import { projectCategories } from "@/content/site";
+import { projectsStat } from "@/content/stats";
 import type { IndustrySlug } from "@/content/types";
 import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
 
@@ -122,10 +123,10 @@ export default function WorkPage() {
       />
 
       <WorkHero
-        // every real project in the grid below ("All" and "Real work" count the same list), including the
-        // three whose story lives on a case study (Bosq, Clarix, Xale). site.stats "Published projects"
-        // counts /work pages only (hasWorkPage), which is why it can be lower.
-        realCount={real.length}
+        // the site-wide projects number (content/stats.ts): every real project in the grid below, the
+        // "Real work" count, including the three whose story lives on a case study (Bosq, Clarix, Xale).
+        // Home, /about and llms.txt print the same figure; the SEO lint fails the build if they drift.
+        projects={projectsStat}
         conceptCount={ordered.length - real.length}
         industryCount={industryCount}
         marketCount={marketCount}

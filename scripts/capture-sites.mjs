@@ -7,9 +7,14 @@
  * our design today, at 1440 CSS px on a desktop and 390 CSS px on a phone,
  * and writes
  *
- *   public/work/scroll/<slug>-desktop.webp   1200 px wide, 450 KB or less
- *   public/work/scroll/<slug>-mobile.webp     780 px wide (390 at 2x), 300 KB or less
- *   src/lib/site-captures.ts                  the manifest (generated, see below)
+ *   public/work/scroll/<slug>-desktop.webp     1200 px wide, 450 KB or less
+ *   public/work/scroll/<slug>-desktop-2x.webp  1920 px wide, 900 KB or less: the same
+ *                                              shot and cut, for wide frames on Retina
+ *                                              screens (the manifest's `hi`; a frame's
+ *                                              srcset offers it above 1200w only, so 1x
+ *                                              screens and small frames never load it)
+ *   public/work/scroll/<slug>-mobile.webp       780 px wide (390 at 2x), 300 KB or less
+ *   src/lib/site-captures.ts                    the manifest (generated, see below)
  *
  * A gated site (ZAJEL, unreleased) gets a content hash in its file names,
  * <slug>-<device>-<hash>.webp: every file in /public is served by the live
@@ -33,6 +38,9 @@
  *     --debug-cuts              print every cut line tried and why it was refused
  *     --results=<file.json>     save what each capture measured
  *     --no-manifest             leave src/lib/site-captures.ts alone
+ *     --trial=<dir>             write the images to <dir> only (never public/ or the
+ *                               manifest), withdrawn sites included: how a withdrawn
+ *                               capture is checked by eye before its withdrawal is lifted
  *   node scripts/capture-sites.mjs --from=a.json,b.json
  *                             no browser: write the manifest from saved results
  *                             (later files win) and the SITES text below
@@ -41,7 +49,7 @@
  *                             editing alt text or evidence in SITES
  *
  * Run it through the machine's heavy-job slot when other Chrome jobs share
- * the Mac; a full run takes about 10 minutes (20 captures).
+ * the Mac; a full run takes about 12 minutes (20 captures).
  *
  * What a run does, per site and device: loads the home page with trackers
  * and chat widgets blocked (our visits never reach the client's analytics or
@@ -51,12 +59,14 @@
  * cookie banners, chat bubbles, popups, off-canvas drawers and fixed bottom
  * bars, collapses scroll pins, hides phone numbers and email addresses,
  * applies the site's own `drop` / `mask` / `css`, waits out timed popups and
- * count-up figures, checks that the page still shows our design (`expect`),
- * cuts the page at a clean section end near 7,000 image px (no text, image
- * or button crosses the line and no section is cut just after its title)
- * and encodes a WebP inside the byte budget (quality first, then a shorter
- * clean cut). A site that fails its design check, or that navigates away,
- * is skipped and keeps its old files.
+ * count-up figures, blurs every picture on a page that shows children
+ * (`blur`, checked again right before the shot), checks that the page still
+ * shows our design (`expect`), cuts the page at a clean section end near
+ * 7,000 image px (no text, image or button crosses the line and no section
+ * is cut just after its title) and encodes a WebP inside the byte budget
+ * (quality first, then a shorter clean cut); the desktop 2x file is the same
+ * render at the same cut. A site that fails its design or privacy check, or
+ * that navigates away, is skipped and keeps its old files.
  *
  * Rules (docs/research/*.md, 30 Sep 2026):
  *   - Only sites we built or designed that are still our design. Never
@@ -94,14 +104,21 @@ const require = createRequire(import.meta.url);
 const DEVICES = {
   desktop: {
     viewport: { width: 1440, height: 900 },
-    // Rendered at 1.5x and scaled down to 1200 px: text stays crisp
-    dpr: 1.5,
+    // Rendered at 2x (2,880 px) and scaled down to 1200 px: text stays crisp
+    dpr: 2,
     outWidth: 1200,
     // Cut near 7,000 image px (at most 7,300 px = 8,760 CSS px; a page up to 6 % longer
     // is kept whole), never shorter than 4,200 px unless the page is
     maxOut: 7300,
     minOut: 4200,
     budget: 450_000,
+    // The sharper file for Retina screens (docs/progress/final-audit-30sep.md §5.3; PENDING-FROM-FOUNDER
+    // "Website captures on Retina laptops"): the same render
+    // and cut at 1920 px, enough for the widest capture frame on the site (the /work living site,
+    // 940 CSS px) at 2x. It keeps the 1200 px file's exact proportions, so a srcset can swap the two
+    // with no layout change. Lean: no file over 900 KB (no 2x file at all when none fits, and 2x
+    // screens keep the 1200 px one)
+    hi: { outWidth: 1920, budget: 900_000, qualities: [72, 68, 64, 60, 56] },
     mobile: false,
   },
   mobile: {
@@ -119,6 +136,12 @@ const DEVICES = {
 const TOTAL_BUDGET = 14_000_000;
 const QUALITIES = [82, 78, 74, 70];
 const QUALITY_FLOOR = [66, 62, 58];
+/**
+ * Chrome paints at most 16,384 device px in one screenshot (below that the page repeats from the
+ * top: tested 1 Oct 2026, Chrome 154), so a taller shot is taken in bands of at most 16,000 px
+ * that meet at a line no content crosses, and joined
+ */
+const MAX_BAND_PX = 16_000;
 
 /* —————————————————————————————— sites —————————————————————————————— */
 
@@ -142,6 +165,12 @@ const QUALITY_FLOOR = [66, 62, 58];
  * the browser's own IntersectionObserver), bottomBar ({ mobile: selector }:
  * a bar the site keeps fixed at the bottom of the screen, written alone as
  * <slug>-<device>-bar.webp for the frame to pin over the scrolling page),
+ * blur ({ keep: [patterns] }, a page that shows children: every picture on
+ * it, photos, films, embeds and CSS background pictures, is blurred in the
+ * browser before the shot, except those whose alt, address or class matches
+ * `keep` (logos, a map); right before the shot the run checks every visible
+ * picture above the cut again and writes nothing when one is not blurred or
+ * a background picture sits behind text),
  * prepare(page, device, phase) and
  * beforeShot(page, device) for steps no rule covers. Never let a hook click a
  * link: a capture that ends on another page is thrown away.
@@ -161,8 +190,8 @@ const SITES = [
     expect: [/enrolled\s+students/i, /Xale/],
     alt: {
       desktop:
-        "The xale.in home page on a desktop: 'Turn Meta & WhatsApp enquiries into enrolled students' over a dark green globe, a leads table, 'Your leads are leaking', 'Every channel. One stack.' and the feature cards on white",
-      mobile: "The xale.in home page on a phone: 'Turn Meta & WhatsApp enquiries into enrolled students', a leads table and 'Your leads are leaking'",
+        "The xale.in home page on a desktop: 'Turn Meta & WhatsApp enquiries into enrolled students' on a mint panel beside the Xale app on two phones, then 'Your leads are leaking', 'Every channel. One stack.', 'Everything you need to close more deals' and why counselling teams switch to Xale",
+      mobile: "The xale.in home page on a phone: 'Turn Meta & WhatsApp enquiries into enrolled students' on a mint panel above the Xale app, then 'Your leads are leaking' and the first-hour reply chart",
     },
   },
   {
@@ -240,22 +269,24 @@ const SITES = [
     evidence:
       "Founder: we designed and built the 2026–27 admissions landing page and run its ads and video (docs/research/diyes-landing.md). Only this page: the main school site diyesinternational.edu.in is another agency's (Intersmart).",
     caseStudy: "diyes",
-    // Withdrawn 30 Sep 2026 (FOUNDER-CHECKLIST B16, H19): the capture showed pupils' faces
-    // unblurred. Children's faces are always blurred on marketlube.in, and nothing in this
-    // pipeline blurs faces, so a re-run would bring them back. To restore it: add a step that
-    // blurs every photo and video frame on the page in the pixels (logos and the map stay
-    // sharp, as in the case study's stills, docs/research/diyes-brand.md), capture, check every
-    // child's face by eye at 390 and 1440, then delete this line and restore the case study's
-    // three `live: "diyes"` keys (src/content/case-studies.ts).
-    withdrawn: "The admissions page shows pupils' faces, and this pipeline does not blur them (children's faces are always blurred on marketlube.in, FOUNDER-CHECKLIST B16)",
+    // Withdrawn 30 Sep 2026 (FOUNDER-CHECKLIST B16, H19): the first capture showed pupils' faces
+    // unblurred. Back on 1 Oct 2026 with `blur` below: re-captured with every picture blurred in
+    // the browser, the privacy check passed on both devices, and every child's face checked by eye
+    // at 390 and 1440, on the 1200 px and 1920 px files (none recognisable). If the page ever shows
+    // a picture the check can't blur, the run writes nothing and the old files stay.
     expect: [/DiYES/i, /admission/i],
+    // Children's faces are always blurred on marketlube.in (FOUNDER-CHECKLIST B16): every photo
+    // and film frame on the page is blurred (the hero's classroom, the "happy learner" avatars, the
+    // four "why parents choose us" pupils, the campus film, the programme pupils, the campus
+    // gallery, the enquiry and closing banners), the school's logos and the transport map stay sharp
+    blur: { keep: ["logo", "leaflet-"] },
     // the enquiry popup opens 8 s after load (a timed modal, not the page)
     css: ".modal-scope { display: none !important; }",
-    edits: "The timed enquiry popup, the seats ticker and the phone call bar are hidden",
+    edits: "Every photo and film frame blurred (children's faces are never shown); the timed enquiry popup, the seats ticker and the phone call bar are hidden",
     alt: {
       desktop:
-        "The DiYES International admissions page on a desktop: 'The curriculum took 5 years to build. Your child gets it from day one.' over a pupil speaking at a podium, then accreditation, why parents choose DiYES, the campus film, programmes from toddlers to Grade 6 and the campus gallery",
-      mobile: "The DiYES International admissions page on a phone: the hero, accreditation and why parents choose DiYES",
+        "The DiYES International admissions page on a desktop, every photo blurred: 'The curriculum took 5 years to build. Your child gets it from day one.' over the hero photo, then accreditation, why parents choose DiYES, the campus film, programmes from toddlers to Grade 6, the campus gallery and the campus visit banner",
+      mobile: "The DiYES International admissions page on a phone, every photo blurred: the hero, accreditation and why parents choose DiYES",
     },
   },
   {
@@ -304,7 +335,9 @@ const SITES = [
     drop: ["Free Worldwide Shipping", "What our customers say", "Real stories", "Frequently asked questions"],
     mask: ["\\(\\d+\\s+reviews?\\)", "^only\\s+\\d+\\s+left$"],
     edits: "Left out: the claims marquee, the customer testimonial, the customer story and the FAQ; star ratings and \"Only 1 left\" badges hidden in place (docs/research/ecommerce.md §2e)",
-    hold: "The live store still shows hard-coded reviews, a 4.7/5 rating on every product and \"Only 1 left\" on every card (docs/research/ecommerce.md §2e). The capture leaves them out, but feature Furnixr on the live site only once the founder has had the store fixed.",
+    // No hold since 1 Oct 2026, 20:04 (founder: "dont hold from launch for furnix, no projects need hold
+    // back"): the capture shows on the live site like every other one. It still leaves the store's
+    // reviews, ratings and badges out (above)
     alt: {
       desktop:
         "The furnixr.com store on a desktop: 'Comfort' over a velvet and gold bar stool, then shop by category, best sellers, shop by room, curated spaces, the journal and the footer",
@@ -346,43 +379,54 @@ const SITES = [
     // words, "quality" and "change", carry their own class), without the runway and without the
     // full-screen box that centres it (on a phone that left a screen of white above and below it)
     css: ".wordcontainer .text-section, .wordcontainer .text-section_wrapper { min-height: 0 !important; } .wordcontainer .text-hero-text, .wordcontainer .text-hero-text-focused { opacity: 1 !important; transition: none !important; }",
-    edits: "The purpose line is shown fully lit, without its scroll runway; the hero film is held on a frame where its title word is fully drawn",
-    // The hero film rotates through four tabs (the tab labels are links to other pages, never click them)
-    // and draws its title word in over its first seconds: once it plays, hold it on a frame 4.5 s in
-    // (the word complete, before the tab changes), so neither device opens on a half-drawn word
+    // The client testimonial carries its giver's name, title and photo, which are never published
+    // (docs/research/yesjay.md, "Never publish"; found 1 Oct 2026, also in the 30 Sep capture)
+    drop: ["Hear\\s+What\\s+Our\\s+Clients\\s+Say"],
+    edits: "Left out: the client testimonial (its giver's name and photo are never published, docs/research/yesjay.md). The purpose line is shown fully lit, without its scroll runway; the hero film is held on a frame where its title word is fully drawn",
+    // The hero film rotates through four tabs on a timer, about 9 s each (the tab labels are links to
+    // other pages, never click them), and draws its title word in over its first seconds; one tab's
+    // film ("In Focus") can sit paused on a blank first frame until the timer moves on (1 Oct 2026: a
+    // capture opened on that empty tab). So wait for a hero film that is playing, hold it on its frame
+    // 4.5 s in (the word complete) and stop the cycle: films paused, the page's timers cleared, its
+    // animations paused. No film playing within two cycles: nothing is written
     beforeShot: async (page) => {
-      await page
-        .waitForFunction(
-          () =>
-            [...document.querySelectorAll("video")].some(
-              (v) => v.getBoundingClientRect().top < 50 && v.getBoundingClientRect().height > 200 && v.readyState >= 3 && v.currentTime > 0.5,
-            ),
-          null,
-          { timeout: 15000 },
-        )
-        .catch(() => {});
-      await page
-        .evaluate(async () => {
-          const vids = [...document.querySelectorAll("video")].filter((v) => v.getBoundingClientRect().top < 50 && v.getBoundingClientRect().height > 200);
-          await Promise.all(
-            vids.map(
-              (v) =>
-                new Promise((done) => {
-                  v.pause();
-                  const t = Math.min(4.5, Math.max(0, (v.duration || 6) - 0.5));
-                  const timer = setTimeout(done, 5000);
-                  v.addEventListener("seeked", () => (clearTimeout(timer), done()), { once: true });
-                  v.currentTime = t;
-                }),
-            ),
-          );
-        })
-        .catch(() => {});
+      const playing = () =>
+        [...document.querySelectorAll("video")].some((v) => {
+          const r = v.getBoundingClientRect();
+          return r.top < 50 && r.height > 200 && !v.paused && v.readyState >= 3 && v.currentTime > 0.5;
+        });
+      const held = await page
+        .waitForFunction(playing, null, { timeout: 75000 })
+        .then(() => true)
+        .catch(() => false);
+      if (!held) throw new Error("the hero film never played: not captured");
+      await page.evaluate(async () => {
+        // every timer the page has set so far (ids run up to a fresh one); later steps start their own
+        const last = setTimeout(() => {}, 0);
+        for (let i = 1; i <= last; i++) {
+          clearTimeout(i);
+          clearInterval(i);
+        }
+        for (const a of document.getAnimations()) a.pause();
+        const vids = [...document.querySelectorAll("video")];
+        for (const v of vids) v.pause();
+        const top = vids.filter((v) => v.getBoundingClientRect().top < 50 && v.getBoundingClientRect().height > 200);
+        await Promise.all(
+          top.map(
+            (v) =>
+              new Promise((done) => {
+                const timer = setTimeout(done, 5000);
+                v.addEventListener("seeked", () => (clearTimeout(timer), done()), { once: true });
+                v.currentTime = Math.min(4.5, Math.max(0, (v.duration || 6) - 0.5));
+              }),
+          ),
+        );
+      });
       await page.waitForTimeout(400);
     },
     alt: {
       desktop:
-        "The yesjay.in home page on a desktop: a hero film under 'Kerala's Leading Consultancy', the purpose line, services, industries, life at Yesjay, a client film, insights, FAQs and the yellow consultation band",
+        "The yesjay.in home page on a desktop: a hero film under 'Kerala's Leading Consultancy', the purpose line, services, industries, life at Yesjay, insights, FAQs and the yellow consultation band",
       mobile: "The yesjay.in home page on a phone: the hero film, the purpose line and the services",
     },
   },
@@ -612,6 +656,19 @@ function redactContacts() {
     const t = a.innerText || "";
     if (/@/.test(t) || isPhone(t)) hide(a);
   }
+  // a form field's example text or value ("+91 ...", "name@gmail.com" as a placeholder) is no text
+  // node: emptied in place, the field itself stays (found 1 Oct 2026 on Clarix's enquiry form)
+  const contact = (s) => (s.match(EMAIL) || []).length > 0 || [...s.matchAll(PHONE)].some((m) => isPhone(m[0]));
+  for (const f of document.querySelectorAll("input, textarea")) {
+    if (contact(f.getAttribute("placeholder") || "")) {
+      f.setAttribute("placeholder", "");
+      n++;
+    }
+    if (contact(f.value || "")) {
+      f.value = "";
+      n++;
+    }
+  }
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const found = [];
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -733,6 +790,132 @@ function maskText(patterns) {
     log.push(`masked ${n} x /${src}/`);
   }
   return log;
+}
+
+/**
+ * A page that shows children (a site's `blur`): every picture on it blurred in place, in the
+ * browser, before the shot (apply: true), or checked (apply: false: which visible pictures
+ * above `limit` CSS px are not blurred). Pictures: <img>, <video>, <iframe>, <canvas>,
+ * <embed>, <object>, an inline <svg> holding an <image>, and any element, ::before or ::after
+ * painted with a CSS background picture. Each gets a Gaussian blur of at least `sigma` CSS px
+ * (3 % of its longer side when that is more: a full-width photo gets about 43 px); one whose
+ * alt, address or class matches a `keep` pattern (a logo, a map tile) stays sharp. A picture
+ * that fills a clipping box no bigger than itself grows a little under the clip, so the blur's
+ * soft edge falls outside it; any other is clipped to its own box, so the blur never spreads
+ * over its neighbours. A stylesheet blurs every picture mounted later (a carousel's next
+ * slide) by `sigma`. An element's own background picture with text on it can't be blurred
+ * without blurring the text: it is reported (`refused`) and the run writes nothing.
+ */
+function pictureAudit({ keep, sigma, limit, apply }) {
+  const keepRe = keep.map((k) => new RegExp(k, "i"));
+  const vw = innerWidth;
+  const out = { blurred: 0, kept: [], refused: [], unblurred: [] };
+  // a CSS picture: any url() but a vector one (an SVG chevron or icon is never a photo)
+  const urls = (v) => [...(v || "").matchAll(/url\(\s*["']?([^"')]+)/g)].map((m) => m[1]);
+  const isPicture = (v) => urls(v).some((u) => !/^data:image\/svg/i.test(u) && !/\.svg([?#]|$)/i.test(u));
+  const bgUrl = (el, pseudo) => urls(getComputedStyle(el, pseudo || null).backgroundImage).find((u) => isPicture(`url(${u})`)) || "";
+  const name = (el, pseudo) => {
+    const src = el.currentSrc || el.src || el.poster || el.data || bgUrl(el, pseudo) || "";
+    let file = "";
+    try {
+      const u = new URL(src, location.href);
+      // an image proxy (/_next/image?url=%2Fhero.png) names the picture in its query
+      file = decodeURIComponent((u.searchParams.get("url") || u.pathname).split("/").pop() || "");
+    } catch {}
+    return `${el.tagName.toLowerCase()}${pseudo || ""} "${(el.getAttribute("alt") || "").slice(0, 30)}" ${file.slice(0, 40)}`;
+  };
+  const isKept = (el, pseudo) => {
+    const cls = typeof el.className === "string" ? el.className : el.getAttribute("class") || "";
+    const s = `${el.getAttribute("alt") || ""} ${el.currentSrc || el.src || ""} ${bgUrl(el, pseudo)} ${cls}`;
+    return keepRe.some((re) => re.test(s));
+  };
+  const blurOf = (cs) => {
+    const m = /blur\(([\d.]+)px\)/.exec(cs.filter || "");
+    return m ? parseFloat(m[1]) : 0;
+  };
+  // blurred enough by its own filter or an ancestor's
+  const blurred = (el, pseudo) => {
+    if (pseudo && blurOf(getComputedStyle(el, pseudo)) >= sigma) return true;
+    for (let a = el; a && a !== document.documentElement; a = a.parentElement) if (blurOf(getComputedStyle(a)) >= sigma) return true;
+    return false;
+  };
+
+  const found = [];
+  const own = new Set();
+  const pictures = [...document.body.querySelectorAll("img, video, iframe, canvas, embed, object")];
+  for (const svg of document.body.querySelectorAll("svg")) if (svg.querySelector("image, feImage")) pictures.push(svg);
+  for (const el of pictures) {
+    own.add(el);
+    found.push([el, "", false]);
+  }
+  for (const el of document.body.querySelectorAll("*")) {
+    for (const pseudo of ["", "::before", "::after"]) {
+      // a picture element painted over a placeholder background is one picture
+      if (!pseudo && own.has(el)) continue;
+      const cs = getComputedStyle(el, pseudo || null);
+      if (pseudo && (cs.content === "none" || cs.content === "normal")) continue;
+      if (isPicture(cs.backgroundImage) || (pseudo && isPicture(cs.content))) found.push([el, pseudo, true]);
+    }
+  }
+
+  let style = document.getElementById("ml-blur");
+  if (apply && !style) {
+    style = document.createElement("style");
+    style.id = "ml-blur";
+    style.textContent = `img, video, iframe, canvas, embed, object { filter: blur(${sigma}px) !important; }\n`;
+    document.head.append(style);
+  }
+  let rule = 0;
+  for (const [el, pseudo, bg] of found) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 12 || r.height < 12) continue;
+    if (isKept(el, pseudo)) {
+      if (apply && !pseudo) el.style.setProperty("filter", "none", "important");
+      out.kept.push(name(el, pseudo));
+      continue;
+    }
+    if (bg && !pseudo && (el.innerText || "").trim()) {
+      out.refused.push(name(el, pseudo));
+      continue;
+    }
+    if (!apply) {
+      const top = r.top + scrollY;
+      const bottom = r.bottom + scrollY;
+      if (bottom <= 0 || top >= limit || r.right <= 0 || r.left >= vw) continue;
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      if (!blurred(el, pseudo)) out.unblurred.push(name(el, pseudo));
+      continue;
+    }
+    const s = Math.round(Math.max(sigma, 0.03 * Math.max(r.width, r.height)));
+    out.blurred++;
+    if (pseudo) {
+      el.setAttribute("data-ml-pb", String(++rule));
+      style.append(`[data-ml-pb="${rule}"]${pseudo} { filter: blur(${s}px) !important; }\n`);
+      continue;
+    }
+    el.style.setProperty("filter", `blur(${s}px)`, "important");
+    el.style.setProperty("transition", "none", "important");
+    // a photo or film that fills its box (not a cut-out sitting in a bigger box)
+    const fit = getComputedStyle(el).objectFit;
+    const fills = bg || el.tagName === "SVG" || el.tagName === "svg" ? false : el.tagName === "IMG" || el.tagName === "VIDEO" ? fit === "cover" || fit === "fill" : true;
+    let clip = null;
+    for (let a = el.parentElement, d = 0; a && a !== document.body && d < 4; a = a.parentElement, d++) {
+      const acs = getComputedStyle(a);
+      if (acs.overflowX === "visible" && acs.overflowY === "visible" && acs.clipPath === "none") continue;
+      const ar = a.getBoundingClientRect();
+      if (ar.left >= r.left - 2 && ar.top >= r.top - 2 && ar.right <= r.right + 2 && ar.bottom <= r.bottom + 2) clip = a;
+      break;
+    }
+    if (fills && clip) {
+      const grow = 1 + (4 * s) / Math.min(r.width, r.height);
+      const t = getComputedStyle(el).transform;
+      el.style.setProperty("transform", `${t === "none" ? "" : t + " "}scale(${grow.toFixed(3)})`, "important");
+      el.style.setProperty("transform-origin", "50% 50%", "important");
+    } else {
+      el.style.setProperty("clip-path", "inset(0)", "important");
+    }
+  }
+  return out;
 }
 
 /** Page facts for the cut: height, header, clean section edges */
@@ -1136,6 +1319,69 @@ async function encode(sharp, png, cuts, dev) {
   return got;
 }
 
+/**
+ * The 2x file (dev.hi): the same render, cut where the 1x file was cut, resized to exactly the
+ * 1x file's proportions (at most a pixel of stretch over the whole height), so the two can share
+ * one <img> and swap in a srcset with no layout change. Quality steps down until it fits the
+ * budget; when nothing fits, no 2x file (`buf` absent: 2x screens keep the 1x file).
+ */
+async function encodeHi(sharp, png, got, dev) {
+  const hi = dev.hi;
+  const meta = await sharp(png, { limitInputPixels: false }).metadata();
+  const hDev = Math.min(meta.height, Math.round(got.cut.y * dev.dpr));
+  const height = Math.round((got.height * hi.outWidth) / got.width);
+  const raw = await sharp(png, { limitInputPixels: false })
+    .extract({ left: 0, top: 0, width: meta.width, height: hDev })
+    .resize({ width: hi.outWidth, height, fit: "fill", kernel: "lanczos3" })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const tried = [];
+  for (const q of hi.qualities) {
+    const buf = await sharp(raw.data, { raw: raw.info }).webp({ quality: q, effort: 6, smartSubsample: true }).toBuffer();
+    tried.push(`q${q} ${Math.round(buf.length / 1024)}KB`);
+    if (buf.length <= hi.budget) return { buf, q, width: hi.outWidth, height, tried };
+  }
+  return { tried };
+}
+
+/**
+ * The page from the top down to `height` CSS px as one PNG. Chrome paints at most 16,384 device
+ * px in one screenshot (MAX_BAND_PX), so a taller page is shot in bands that meet at a line no
+ * text, picture or button crosses (films paused first, so the bands agree), then joined.
+ */
+async function shoot(page, sharp, dev, height, log) {
+  const opts = { type: "png", fullPage: true, animations: "disabled", caret: "hide", timeout: 90000 };
+  const width = dev.viewport.width;
+  const band = Math.floor(MAX_BAND_PX / dev.dpr);
+  if (height <= band) return page.screenshot({ ...opts, clip: { x: 0, y: 0, width, height } });
+  await page.evaluate(() => document.querySelectorAll("video").forEach((v) => v.pause()));
+  const shots = [];
+  const seams = [];
+  for (let top = 0; top < height; ) {
+    let end = height;
+    if (height - top > band) {
+      // the lowest clean line in the band's last 40 %
+      const gaps = await page.evaluate(contentGaps, [top + Math.floor(band * 0.6), top + band]);
+      end = gaps[0] ?? top + band;
+      seams.push(end);
+    }
+    shots.push(await page.screenshot({ ...opts, clip: { x: 0, y: top, width, height: end - top } }));
+    top = end;
+  }
+  const metas = await Promise.all(shots.map((b) => sharp(b).metadata()));
+  let y = 0;
+  const parts = shots.map((input, i) => {
+    const part = { input, top: y, left: 0 };
+    y += metas[i].height;
+    return part;
+  });
+  log.push(`shot in ${shots.length} bands (seams at ${seams.join(", ")} css)`);
+  return sharp({ create: { width: metas[0].width, height: y, channels: 3, background: "#ffffff" }, limitInputPixels: false })
+    .composite(parts)
+    .png({ compressionLevel: 1 })
+    .toBuffer();
+}
+
 async function topColour(sharp, raw) {
   const { data, info } = raw;
   // median of the first 8 rows, per channel
@@ -1267,29 +1513,42 @@ async function captureOne(browser, sharp, site, devName, opts) {
     if (site.beforeShot) await site.beforeShot(page, devName);
     // never capture a page we were not asked for (a hook or a script navigated)
     if (new URL(page.url()).pathname !== new URL(site.url).pathname) throw new Error(`navigated away to ${new URL(page.url()).pathname}`);
+    // a page that shows children: every picture blurred in the browser, before the shot
+    const blur = site.blur ? { keep: site.blur.keep || [], sigma: site.blur.sigma || 18, limit: cuts[0].y } : null;
+    if (blur) {
+      const b = await page.evaluate(pictureAudit, { ...blur, apply: true });
+      log.push(`${b.blurred} picture(s) blurred, ${b.kept.length} kept sharp (${[...new Set(b.kept)].join("; ").slice(0, 200)})`);
+    }
     // again, for anything a carousel or a timer rendered since
     if (site.mask) await page.evaluate(maskText, site.mask);
     redacted += await page.evaluate(redactContacts);
     if (redacted) log.push(`${redacted} phone or email hidden`);
     await sleep(300);
+    // and checked again right before the shot: one picture left sharp and nothing is written
+    if (blur) {
+      const a = await page.evaluate(pictureAudit, { ...blur, apply: false });
+      const bad = [...a.unblurred.map((x) => `not blurred: ${x}`), ...a.refused.map((x) => `text over a background picture: ${x}`)];
+      if (bad.length) throw new Error(`privacy check failed, nothing written (${bad.join("; ").slice(0, 600)})`);
+      log.push("privacy check passed");
+    }
 
-    const png = await page.screenshot({
-      type: "png",
-      fullPage: true,
-      clip: { x: 0, y: 0, width: dev.viewport.width, height: cuts[0].y },
-      animations: "disabled",
-      caret: "hide",
-      timeout: 90000,
-    });
+    const png = await shoot(page, sharp, dev, cuts[0].y, log);
     if (opts.raw) {
       fs.mkdirSync(opts.raw, { recursive: true });
       fs.writeFileSync(path.join(opts.raw, `${site.slug}-${devName}.png`), png);
     }
     const enc = await encode(sharp, png, cuts, dev);
     const bg = await topColour(sharp, enc.raw);
-    const file = writeShot(site, devName, enc.buf);
-    const barShot = bar ? await writeBar(sharp, site, devName, bar, dev) : null;
-    if (opts.review) await reviewCrops(sharp, enc.buf, opts.review, `${site.slug}-${devName}`, dev);
+    const hiEnc = dev.hi ? await encodeHi(sharp, png, enc, dev) : null;
+    const file = writeShot(site, devName, enc.buf, opts.out);
+    // the 2x file goes with this 1x file only: when none fits its budget, an older one goes too
+    const hiFile = hiEnc?.buf ? writeShot(site, `${devName}-2x`, hiEnc.buf, opts.out) : dev.hi ? dropShot(site, `${devName}-2x`, opts.out) : null;
+    if (dev.hi) log.push(hiEnc?.buf ? `2x ${hiEnc.width}x${hiEnc.height} ${(hiEnc.buf.length / 1024).toFixed(0)} KB q${hiEnc.q}` : `no 2x file (${hiEnc.tried.join(", ")})`);
+    const barShot = bar ? await writeBar(sharp, site, devName, bar, dev, opts.out) : null;
+    if (opts.review) {
+      await reviewCrops(sharp, enc.buf, opts.review, `${site.slug}-${devName}`, dev);
+      if (hiEnc?.buf) await reviewCrops(sharp, hiEnc.buf, opts.review, `${site.slug}-${devName}-2x`, { ...dev, outWidth: dev.hi.outWidth });
+    }
     return {
       site: site.slug,
       device: devName,
@@ -1298,6 +1557,7 @@ async function captureOne(browser, sharp, site, devName, opts) {
         width: enc.width,
         height: enc.height,
         bytes: enc.buf.length,
+        ...(hiFile ? { hi: { src: PUBLIC_PREFIX + hiFile, width: hiEnc.width, height: hiEnc.height, bytes: hiEnc.buf.length } } : {}),
         viewport: { ...dev.viewport },
         pageShown: enc.cut.y,
         pageTotal: facts.total,
@@ -1307,6 +1567,7 @@ async function captureOne(browser, sharp, site, devName, opts) {
         bg,
       },
       quality: enc.q,
+      ...(hiEnc?.buf ? { qualityHi: hiEnc.q } : {}),
       seen,
       media,
       log,
@@ -1360,7 +1621,7 @@ async function captureBar(page, selector, dev, log) {
 }
 
 /** The bar as <slug>-<device>-bar.webp (a gated site: with a content hash), sized like its capture */
-async function writeBar(sharp, site, dev, bar, devCfg) {
+async function writeBar(sharp, site, dev, bar, devCfg, dir = OUT_DIR) {
   const scale = devCfg.outWidth / devCfg.viewport.width;
   const img = sharp(bar.png).resize({ width: devCfg.outWidth });
   const buf = await img.webp({ quality: 90, alphaQuality: 100, effort: 6 }).toBuffer();
@@ -1368,40 +1629,60 @@ async function writeBar(sharp, site, dev, bar, devCfg) {
   const file = site.gate
     ? `${site.slug}-${dev}-bar-${crypto.createHash("sha256").update(buf).digest("hex").slice(0, 20)}.webp`
     : `${site.slug}-${dev}-bar.webp`;
-  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(dir, { recursive: true });
   const mine = new RegExp(`^${site.slug}-${dev}-bar(-[0-9a-f]{20})?\\.webp$`);
-  for (const f of fs.readdirSync(OUT_DIR)) if (mine.test(f) && f !== file) fs.rmSync(path.join(OUT_DIR, f));
-  fs.writeFileSync(path.join(OUT_DIR, file), buf);
+  for (const f of fs.readdirSync(dir)) if (mine.test(f) && f !== file) fs.rmSync(path.join(dir, f));
+  fs.writeFileSync(path.join(dir, file), buf);
   return { src: PUBLIC_PREFIX + file, width: meta.width, height: meta.height, bottom: Math.round(bar.gap * scale) };
 }
 
 /* ———————————————————————————— files ———————————————————————————— */
 
-/** <slug>-<device>.webp, or for a gated site <slug>-<device>-<content hash>.webp (see the header) */
+/**
+ * <slug>-<device>.webp, or for a gated site <slug>-<device>-<content hash>.webp (see the header).
+ * The desktop 2x file is the device "desktop-2x": <slug>-desktop-2x.webp.
+ */
 function shotFile(site, dev, buf) {
   if (!site.gate) return `${site.slug}-${dev}.webp`;
   return `${site.slug}-${dev}-${crypto.createHash("sha256").update(buf).digest("hex").slice(0, 20)}.webp`;
 }
 
+/** The site's files for one device (the plain name or any hash), never another device's */
+const shotPattern = (site, dev) => new RegExp(`^${site.slug}-${dev}(-[0-9a-f]{20})?\\.webp$`);
+
 /** Write a capture; the site's previous file for that device (the plain name or another hash) goes */
-function writeShot(site, dev, buf) {
+function writeShot(site, dev, buf, dir = OUT_DIR) {
   const file = shotFile(site, dev, buf);
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  const mine = new RegExp(`^${site.slug}-${dev}(-[0-9a-f]{20})?\\.webp$`);
-  for (const f of fs.readdirSync(OUT_DIR)) if (mine.test(f) && f !== file) fs.rmSync(path.join(OUT_DIR, f));
-  fs.writeFileSync(path.join(OUT_DIR, file), buf);
+  fs.mkdirSync(dir, { recursive: true });
+  for (const f of fs.readdirSync(dir)) if (shotPattern(site, dev).test(f) && f !== file) fs.rmSync(path.join(dir, f));
+  fs.writeFileSync(path.join(dir, file), buf);
   return file;
 }
 
-/** A shot kept from the manifest: renamed when the site's gate changed since it was written */
+/** Delete the site's files for one device (a 2x file left from an older capture); returns null */
+function dropShot(site, dev, dir = OUT_DIR) {
+  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (shotPattern(site, dev).test(f)) fs.rmSync(path.join(dir, f));
+  return null;
+}
+
+/** A shot kept from the manifest: renamed when the site's gate changed since it was written (its 2x file too) */
 function keepShot(site, dev, shot) {
-  const file = shot.src.slice(PUBLIC_PREFIX.length);
-  const abs = path.join(OUT_DIR, file);
-  if (!fs.existsSync(abs)) return shot;
-  const buf = fs.readFileSync(abs);
-  const want = shotFile(site, dev, buf);
-  if (want === file) return shot;
-  return { ...shot, src: PUBLIC_PREFIX + writeShot(site, dev, buf) };
+  const keepOne = (s, d) => {
+    const file = s.src.slice(PUBLIC_PREFIX.length);
+    const abs = path.join(OUT_DIR, file);
+    if (!fs.existsSync(abs)) return s;
+    const buf = fs.readFileSync(abs);
+    const want = shotFile(site, d, buf);
+    if (want === file) return s;
+    return { ...s, src: PUBLIC_PREFIX + writeShot(site, d, buf) };
+  };
+  const out = { ...keepOne(shot, dev) };
+  // a 2x file whose image is gone is dropped from the row (2x screens then keep the 1x file)
+  if (shot.hi) {
+    if (fs.existsSync(path.join(OUT_DIR, shot.hi.src.slice(PUBLIC_PREFIX.length)))) out.hi = keepOne(shot.hi, `${dev}-2x`);
+    else delete out.hi;
+  }
+  return out;
 }
 
 /* ———————————————————————————— manifest ———————————————————————————— */
@@ -1442,23 +1723,29 @@ const HEADER = `/**
  * Do not edit the data block by hand; the next run rewrites it.
  *
  * For consumers:
- *   - gate "zajel": ZAJEL's new site is not launched. Show it only where
- *     ZAJEL_LINKABLE is true (src/components/case-studies/linkable.ts): the
- *     review copy and previews today, the live site after written
- *     permission. It has no domain or href on purpose: its preview address is
- *     never printed or linked.
+ *   - gate "zajel": ZAJEL's new site is not launched yet. Show it only where
+ *     ZAJEL_LINKABLE is true (src/components/case-studies/linkable.ts): since
+ *     the founder approved the case study (30 Sep 2026), every build, the
+ *     live site included. It has no domain or href on purpose: its preview
+ *     address is never printed or linked.
  *   - hold: a reason to keep the site off the live marketlube.in until the
- *     founder clears it (review builds may show it). visibleSiteCaptures()
- *     applies both switches.
+ *     founder clears it (review builds may show it). None today: the founder
+ *     lifted the holds on 1 Oct 2026. visibleSiteCaptures() applies both
+ *     switches.
  *   - Every capture leaves out phone numbers and email addresses, and some
- *     leave out a client's own claims, reviews or people's names
+ *     leave out a client's own claims, reviews or people's names; a page that
+ *     shows children has every photo and film frame blurred
  *     (siteCaptureEvidence[slug].edits says what).
  *   - domain is the label for a browser bar; href is the public site.
  *   - Images are tall WebPs in /public, so the site's loader serves width
  *     variants (320 to 1080 wide) in production: pass sizes, set width and
  *     height from here (no layout shift), load lazy, never priority (a
  *     capture is never the LCP).
- *   - desktop: a 1440 x 900 CSS px browser, image 1200 px wide.
+ *   - desktop: a 1440 x 900 CSS px browser rendered at 2x, image 1200 px
+ *     wide. hi: the same image at 1920 px, in exactly its proportions, for
+ *     wide frames on Retina screens: offer it in the srcset above the 1200 px
+ *     file's own width only (src/components/work-slider/site-layer.ts does),
+ *     so 1x screens and frames up to 600 CSS px keep the 1200 px file.
  *     mobile: a 390 x 844 CSS px phone at 2x, image 780 px wide.
  *     One screen of the page is viewport.height x (width / viewport.width)
  *     image px tall: use it for the frame's aspect ratio.
@@ -1477,6 +1764,11 @@ export type SiteCaptureShot = {
   height: number;
   /** File size in bytes */
   bytes: number;
+  /**
+   * Desktop only: the same shot at 1920 px (a 2x file for wide frames on
+   * Retina screens), in exactly the proportions of the image above
+   */
+  hi?: { src: string; width: number; height: number; bytes: number };
   /** The CSS viewport the page was captured in */
   viewport: { width: number; height: number };
   /** CSS px of the page the image shows, from the top to the cut */
@@ -1557,7 +1849,7 @@ function writeManifest(results, date) {
       // no row, no evidence, no files: not from saved results (--from), not from the old manifest
       bySlug.delete(site.slug);
       delete evidence[site.slug];
-      const mine = new RegExp(`^${site.slug}-(desktop|mobile)(-bar)?(-[0-9a-f]{20})?\\.webp$`);
+      const mine = new RegExp(`^${site.slug}-(desktop|mobile)(-bar|-2x)?(-[0-9a-f]{20})?\\.webp$`);
       if (fs.existsSync(OUT_DIR)) for (const f of fs.readdirSync(OUT_DIR)) if (mine.test(f)) fs.rmSync(path.join(OUT_DIR, f));
       continue;
     }
@@ -1626,12 +1918,22 @@ async function main() {
   const slugs = args.filter((a) => !a.startsWith("--"));
   const unknown = slugs.filter((s) => !SITES.some((x) => x.slug === s));
   if (unknown.length) throw new Error(`unknown site(s): ${unknown.join(", ")}; known: ${SITES.map((s) => s.slug).join(", ")}`);
-  for (const s of SITES.filter((x) => x.withdrawn && (!slugs.length || slugs.includes(x.slug)))) say(`${s.slug}: withdrawn, never captured: ${s.withdrawn}`);
-  const sites = (slugs.length ? SITES.filter((s) => slugs.includes(s.slug)) : SITES).filter((s) => !s.withdrawn);
+  // --trial=<dir>: images to <dir> only, never public/ or the manifest; a withdrawn site named on the
+  // command line is captured there, so its fix can be checked by eye before the withdrawal is lifted
+  const trial = flag("trial") ? path.resolve(String(flag("trial"))) : null;
+  const trialOf = (s) => trial && slugs.includes(s.slug);
+  for (const s of SITES.filter((x) => x.withdrawn && (!slugs.length || slugs.includes(x.slug)))) say(`${s.slug}: withdrawn, ${trialOf(s) ? "captured for the trial folder only" : "never captured"}: ${s.withdrawn}`);
+  const sites = (slugs.length ? SITES.filter((s) => slugs.includes(s.slug)) : SITES).filter((s) => !s.withdrawn || trialOf(s));
   const devices = flag("device") ? [flag("device")] : Object.keys(DEVICES);
-  const opts = { check: !!flag("check"), review: flag("review"), raw: flag("raw") };
+  const opts = { check: !!flag("check"), review: flag("review"), raw: flag("raw"), out: trial ?? OUT_DIR };
   DEBUG_CUTS = !!flag("debug-cuts");
   const date = new Date().toISOString().slice(0, 10);
+  // every image a manifest row serves: the 1x files, the 2x files and the bars
+  const sizeOf = (captures) => {
+    const hi = captures.reduce((n, c) => n + (c.desktop.hi?.bytes ?? 0), 0);
+    const all = captures.reduce((n, c) => n + c.desktop.bytes + c.mobile.bytes, 0) + hi;
+    return { all, hi, line: `${(all / 1e6).toFixed(2)} MB of captures (2x files ${(hi / 1e6).toFixed(2)} MB)${all > TOTAL_BUDGET ? ` (OVER the ${TOTAL_BUDGET / 1e6} MB budget)` : ""}` };
+  };
 
   if (opts.check) {
     say("Excluded, never captured:");
@@ -1646,8 +1948,7 @@ async function main() {
     const latest = new Map();
     for (const r of saved) if (r.shot) latest.set(`${r.site} ${r.device}`, r);
     const captures = writeManifest([...latest.values()], date);
-    const total = captures.reduce((n, c) => n + c.desktop.bytes + c.mobile.bytes, 0);
-    say(`manifest from saved results: ${captures.length} sites, ${(total / 1e6).toFixed(2)} MB of captures${total > TOTAL_BUDGET ? " (OVER the 14 MB budget)" : ""}`);
+    say(`manifest from saved results: ${captures.length} sites, ${sizeOf(captures).line}`);
     return;
   }
 
@@ -1672,7 +1973,8 @@ async function main() {
             say(`${site.slug} ${dev}: ${r.missing.length ? `DESIGN CHECK FAILED (missing ${r.missing.join(", ")}), files kept` : "checked"} | ${r.seen.join("; ")} | blocked ${r.blocked.join(" ") || "nothing"} (${secs} s)`);
           } else {
             const s = r.shot;
-            say(`${site.slug} ${dev}: ${s.width}x${s.height} ${(s.bytes / 1024).toFixed(0)} KB q${r.quality} | page ${s.pageShown}/${s.pageTotal} css${s.cut ? " (cut)" : ""} | header ${s.pinHeader} | bg ${s.bg} | media ${JSON.stringify(r.media)} | ${r.seen.join("; ")} | ${r.log.join(", ") || "no overlays"} (${secs} s)`);
+            const hi = s.hi ? ` + 2x ${s.hi.width}x${s.hi.height} ${(s.hi.bytes / 1024).toFixed(0)} KB q${r.qualityHi}` : "";
+            say(`${site.slug} ${dev}: ${s.width}x${s.height} ${(s.bytes / 1024).toFixed(0)} KB q${r.quality}${hi} | page ${s.pageShown}/${s.pageTotal} css${s.cut ? " (cut)" : ""} | header ${s.pinHeader} | bg ${s.bg} | media ${JSON.stringify(r.media)} | ${r.seen.join("; ")} | ${r.log.join(", ") || "no overlays"} (${secs} s)`);
           }
         } catch (err) {
           failed++;
@@ -1688,11 +1990,12 @@ async function main() {
     fs.writeFileSync(path.resolve(String(flag("results"))), JSON.stringify(results.map((r) => ({ ...r, date })), null, 1));
     say(`results saved to ${flag("results")}`);
   }
-  if (!opts.check && !flag("no-manifest")) {
+  if (trial) say(`trial: images in ${trial}, manifest untouched`);
+  else if (!opts.check && !flag("no-manifest")) {
     const captures = writeManifest(results, date);
-    const total = captures.reduce((n, c) => n + c.desktop.bytes + c.mobile.bytes, 0);
-    say(`manifest: ${captures.length} sites, ${(total / 1e6).toFixed(2)} MB of captures${total > TOTAL_BUDGET ? " (OVER the 14 MB budget)" : ""}`);
-    if (total > TOTAL_BUDGET) failed++;
+    const size = sizeOf(captures);
+    say(`manifest: ${captures.length} sites, ${size.line}`);
+    if (size.all > TOTAL_BUDGET) failed++;
   }
   say(failed ? `done with ${failed} problem(s)` : "done");
   process.exitCode = failed ? 1 : 0;

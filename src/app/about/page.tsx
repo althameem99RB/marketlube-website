@@ -9,7 +9,8 @@
  * SEO: brand-navigational (SEO-KEYWORDS §1.1). The homepage owns "digital
  * marketing agency calicut" (PRACTICES §2.1), so the title and kicker are
  * brand-first and never carry that head term (X-13). The description is
- * built from site.stats, so it follows the countable/legacy stats switch.
+ * built from the site-wide projects stat (content/stats.ts), so it follows
+ * the countable/legacy stats switch and the portfolio count.
  * Schema: AboutPage in the /#website node, about the Organization — the
  * organisation itself (founding date, founders, logo) is declared once in
  * the layout's site graph, never again here (A4) — + BreadcrumbList via
@@ -23,6 +24,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { C, INK } from "@/components/sections/places/markets";
 import { aboutStory, processSteps, timeline, values } from "@/content/company";
 import { AUTHOR_KEYS, authors, site } from "@/content/site";
+import { projectsStat } from "@/content/stats";
 import { ORG_ID, SITE_URL, WEBSITE_ID, buildMetadata } from "@/lib/seo";
 import { WorkStrip } from "./_components/WorkStrip";
 import { Story } from "./_components/Story";
@@ -34,12 +36,11 @@ import { Office } from "./_components/Studio";
 import { Disclosure } from "@/components/ui/Disclosure";
 import hero from "./_components/hero.module.css";
 
-const [projectsStat] = site.stats;
 const FOUNDERS = AUTHOR_KEYS.map((k) => ({ key: k, ...authors[k] }));
 
 // Brand-first, no head term (X-13); already carries the brand, so no " | Marketlube" suffix
 const TITLE = "About Marketlube: Our Story, Team and Office";
-// "22 published projects" (or "59+ projects delivered" if the legacy stats come back)
+// "26 portfolio projects", the site-wide number from content/stats.ts (or "59+ projects delivered" if the legacy stats come back)
 const PROJECTS = `${projectsStat.prefix ?? ""}${projectsStat.value}${projectsStat.suffix} ${projectsStat.label.toLowerCase()}`;
 const DESCRIPTION = `Marketlube is the growth partner ${FOUNDERS.map((f) => f.name).join(" and ")} founded in ${site.address.city}, Kerala in ${site.founded}. Read our story, meet the team and see ${PROJECTS}.`;
 

@@ -6,9 +6,11 @@
  * gate (noindexed industries and markets, app development, concept work,
  * ZAJEL until sign-off, the Welt proposal) is never listed. Facts first
  * (SEO-PRACTICES §8): who, where, since when, the founders, the one NAP
- * string, and countable numbers only (site.stats).
+ * string, and countable numbers only (ownStats: site.stats with the
+ * site-wide projects number derived from the portfolio, content/stats.ts).
  */
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
+import { ownStats } from "@/content/stats";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
@@ -29,8 +31,8 @@ export function GET() {
   const listed = new Set(indexableUrls().map((u) => u.path));
   const ok = (path: string) => listed.has(path);
 
-  const stats = site.stats
-    .map((s) => `${s.label}: ${"prefix" in s ? s.prefix : ""}${s.value}${s.suffix}`)
+  const stats = ownStats
+    .map((s) => `${s.label}: ${s.prefix ?? ""}${s.value}${s.suffix}`)
     .join(" · ");
   const founders = AUTHOR_KEYS.map((k) => authors[k]);
   const founderLine = founders
@@ -65,7 +67,7 @@ export function GET() {
   const brandLines = brandStudies
     .filter((b) => ok(brandStudyPath(b.slug)))
     .map((b) => link(`${b.name} (${b.kind.toLowerCase()})`, brandStudyPath(b.slug), b.oneLiner));
-  // from the store showcase, so a store on hold (Furnixr on the live site) drops out here too
+  // from the store showcase: the same stores on both copies (no store is held back, founder, 1 Oct 2026)
   const clientStores = realStores.filter((st) => st.url).map((st) => `${st.name} on ${st.platform}`);
   const showcaseLines = [
     ...(ok("/services/ecommerce-development") && clientStores.length

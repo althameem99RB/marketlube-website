@@ -2,7 +2,7 @@
  * Home intro, straight under the hero: the client row, then the manifesto
  * (big type with small pictures of real work set inline, picked daily from
  * the newest work) and the answer
- * block — a plain spec list (where · since · markets · published; a 2 × 2
+ * block — a plain spec list (where · since · markets · portfolio; a 2 × 2
  * grid on phones) beside the paragraph search engines and AI answers quote. All server-rendered
  * except the marquee engine and the manifesto's one-time entrance.
  */
@@ -14,6 +14,7 @@ import { ClientMarquee } from "@/components/home/ClientMarquee";
 import { Manifesto } from "@/components/home/Manifesto";
 import { Reveal } from "@/components/motion/Reveal";
 import { SHOW_LEGACY_STATS, site } from "@/content/site";
+import { ownStats, projectsStat } from "@/content/stats";
 import { slides, type Craft } from "@/lib/work-slides";
 
 const MANIFESTO =
@@ -72,12 +73,13 @@ const FACTS = [
   { k: "Head office", v: "HiLITE Business Park, Calicut" },
   { k: "Since", v: String(site.founded) },
   { k: "Markets", v: "Kerala · India · GCC" },
-  // site.stats[0]: "22 published projects" (the legacy "59+ delivered" returns with SHOW_LEGACY_STATS)
-  { k: SHOW_LEGACY_STATS ? "Delivered" : "Published", v: `${site.stats[0].value}${site.stats[0].suffix} projects` },
+  // the site-wide projects number (content/stats.ts): "Portfolio · 26 projects", the /work grid's real work
+  // (the legacy "Delivered · 59+ projects" returns with SHOW_LEGACY_STATS)
+  { k: SHOW_LEGACY_STATS ? "Delivered" : "Portfolio", v: `${projectsStat.value}${projectsStat.suffix} projects` },
 ];
 
 export function HomeIntro() {
-  const brands = site.stats[1];
+  const brands = ownStats[1];
   return (
     <section aria-labelledby="intro-title" className="relative">
       <div className="pt-6 sm:pt-[var(--space-section-tight)]">

@@ -1,30 +1,34 @@
 /**
  * /work hero — editorial and short, so the work itself shows above the
  * fold: one poster word with the keyword line inside the same H1, a plain
- * summary and three facts read straight from the archive. Crumbs on top
+ * summary and three facts: the site-wide projects number (the grid's real
+ * work) and the industries and markets read from the archive. Crumbs on top
  * like every inner page (they also emit the BreadcrumbList JSON-LD).
  * CSS-only word rise (LCP-safe), no glows, no panels.
  */
 import Link from "@/components/ui/IntentLink";
 import { HeroTitle } from "@/components/motion/HeroTitle";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import type { SiteStat } from "@/content/site";
 
 export function WorkHero({
-  realCount,
+  projects,
   conceptCount,
   industryCount,
   marketCount,
 }: {
-  realCount: number;
+  /** the site-wide projects number and label (content/stats.ts projectsStat): every real project in the grid below */
+  projects: SiteStat;
   conceptCount: number;
   industryCount: number;
   /** markets the client work shipped in (read from real projects only) */
   marketCount: number;
 }) {
-  // Facts come from real work only: concept projects never count. "Real projects" = the grid's
-  // "Real work" (our own Xale among them, so not "client projects")
+  // Facts come from real work only: concept projects never count. The projects figure is the one home,
+  // /about and llms.txt print ("Portfolio projects": the grid's "Real work", our own Xale among them,
+  // so not "client projects")
   const facts = [
-    { label: "Real projects", value: String(realCount) },
+    { label: projects.label, value: `${projects.prefix ?? ""}${projects.value}${projects.suffix}` },
     { label: "Industries", value: String(industryCount) },
     { label: "Markets", value: String(marketCount) },
   ];
@@ -52,7 +56,8 @@ export function WorkHero({
           </p>
           <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-4">
             {facts.map((f) => (
-              <div key={f.label}>
+              // a two-line label on phones ("Portfolio / projects") keeps the three figures on one line
+              <div key={f.label} className="flex flex-col justify-between">
                 <dt className="text-[0.8125rem] text-fg-3">{f.label}</dt>
                 <dd className="tnum mt-1 text-[1.375rem] font-medium tracking-[-0.02em] text-fg">{f.value}</dd>
               </div>

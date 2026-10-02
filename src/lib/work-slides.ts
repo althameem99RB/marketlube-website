@@ -40,7 +40,7 @@ import { services as allServices } from "@/content/services";
 import { industries as allIndustries } from "@/content/industries";
 import { marketLabels, projectCategories } from "@/content/site";
 import { isCaseStudyLinkable, ZAJEL_LINKABLE } from "@/components/case-studies/linkable";
-import { siteCaptures, visibleSiteCaptures, type SiteCapture, type SiteCaptureShot } from "@/lib/site-captures";
+import { visibleSiteCaptures, type SiteCapture, type SiteCaptureShot } from "@/lib/site-captures";
 import { IS_LIVE } from "@/lib/env";
 import { packSrc } from "@/components/work-slider/pack";
 import type { NavPreviews, NavRecent, NavSlide, NavWord } from "@/components/layout/navTypes";
@@ -351,13 +351,6 @@ const SOCIAL = /\b(social|instagram|story|stories|post)\b/i;
 const projectAdded = (p: Project) => iso(p.added, `${p.year}-07-01`);
 
 /**
- * Projects whose site capture is on hold for the live site (the manifest's
- * `hold`, e.g. Furnixr until the founder has the store fixed): on the live
- * build their stills stay out of every slider too, not only the capture.
- */
-const HELD_PROJECTS = new Set(siteCaptures.filter((c) => c.hold && c.project).map((c) => c.project as string));
-
-/**
  * Clients kept out of every feed that rides on every page: the closing card,
  * the mega menu's previews and the phone menu's Recent work. Founder, 30 Sep
  * 2026: production is credited to Marketlube, and the VONA and Skymark case
@@ -485,9 +478,10 @@ export function library(): WorkSlide[] {
     lib.push(s);
   };
 
-  // 1. Real projects (projects.ts already drops concepts on the live build; `real` keeps review in parity)
+  // 1. Real projects (projects.ts already drops concepts on the live build; `real` keeps review in parity).
+  //    Every real project, on both copies: no project is held back (founder, 1 Oct 2026)
   projects.forEach((p, idx) => {
-    if (!p.real || (IS_LIVE && HELD_PROJECTS.has(p.slug))) return;
+    if (!p.real) return;
     const client = clientOf(p);
     const added = projectAdded(p);
     const href = p.caseStudy ? (isCaseStudyLinkable(p.caseStudy) ? `/case-studies/${p.caseStudy}` : undefined) : `/work/${p.slug}`;
@@ -931,7 +925,7 @@ function kindOf(c: SiteCapture): SiteKind {
   return p?.category === "ecommerce" ? "store" : "website";
 }
 
-/** Captures this build may show (ZAJEL only where linkable, nothing on hold when live) */
+/** Captures this build may show, as the capture manifest's own switches say (site-captures.ts visibleSiteCaptures) */
 function visibleCaptures(): SiteCapture[] {
   return visibleSiteCaptures({ zajelLinkable: ZAJEL_LINKABLE, live: IS_LIVE });
 }
@@ -990,6 +984,8 @@ export type ClientSite = {
   pin: number;
   /** the site's own bottom bar, pinned over the page (image px; see SiteCaptureShot.bar) */
   bar?: { src: string; width: number; height: number; bottom: number };
+  /** desktop: the 2x file for wide frames on Retina screens (SiteCaptureShot.hi; site-layer.ts withHi) */
+  hi?: { src: string; width: number };
   alt?: string;
 };
 
@@ -1015,6 +1011,7 @@ export function siteProps(
     bg: shot.bg,
     pin: shot.pinHeader,
     ...(shot.bar ? { bar: shot.bar } : {}),
+    ...(shot.hi ? { hi: { src: shot.hi.src, width: shot.hi.width } } : {}),
   };
   // the browser bar's label only where a browser frame shows it; never ZAJEL's address
   if (domain && c.domain && c.gate !== "zajel") out.domain = c.domain;

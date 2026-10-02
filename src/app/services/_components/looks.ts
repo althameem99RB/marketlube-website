@@ -21,11 +21,10 @@
  * as client work. `film` pictures are real AI films from
  * content/ai-videos.ts (captioned with the client the film was made for).
  * ZAJEL is published (PENDING-FROM-FOUNDER #25, resolved 30 Sep 2026): its
- * customs portal sign-in and its app screens show on both copies. Furnixr's
- * store pictures stay on the review copy only while its store is on hold
- * (src/lib/site-captures.ts): the live site shows The Healthy Sugar Company.
+ * customs portal sign-in and its app screens show on both copies. Every
+ * look is the same on the review copy and the live site: no project is held
+ * back (founder, 1 Oct 2026), so Furnixr's store pictures show on both.
  */
-import { IS_LIVE } from "@/lib/env";
 import type { MediaKey } from "@/content/media";
 import type { CaseStudySlug } from "@/content/case-studies";
 import type { Service } from "@/content/types";
@@ -404,29 +403,14 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
   "ecommerce-development": {
     tone: "green",
     word: "cart",
-    // Furnixr is on hold for the live site (site-captures.ts): the live copy shows The Healthy Sugar Company instead
     wall: [
       THSC_HOME,
       md("proteinTablet", "store on a tablet", "Proteinuts"),
-      IS_LIVE
-        ? file(
-            "/work/ecommerce/site-the-healthy-sugar-company-mobile.webp",
-            "The Healthy Sugar Company online store on a phone",
-            "The Healthy Sugar Company",
-            "store on a phone",
-          )
-        : file("/work/ecommerce/site-furnixr-mobile.webp", "Furnixr online store on a phone", "Furnixr", "store on a phone"),
+      file("/work/ecommerce/site-furnixr-mobile.webp", "Furnixr online store on a phone", "Furnixr", "store on a phone"),
       WORD,
     ],
     gallery: [
-      IS_LIVE
-        ? file(
-            "/work/ecommerce/site-the-healthy-sugar-company-collection-desktop.webp",
-            "The Healthy Sugar Company collection page on desktop",
-            "The Healthy Sugar Company",
-            "collection page",
-          )
-        : file("/work/ecommerce/site-furnixr-desktop.webp", "Furnixr furniture store homepage", "Furnixr", "online store"),
+      file("/work/ecommerce/site-furnixr-desktop.webp", "Furnixr furniture store homepage", "Furnixr", "online store"),
       file(
         "/work/ecommerce/site-the-healthy-sugar-company-product-mobile.webp",
         "The Healthy Sugar Company product page on a phone",

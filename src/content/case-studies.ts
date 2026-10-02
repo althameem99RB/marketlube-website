@@ -1396,6 +1396,7 @@ const diyes: CaseStudy = {
     alt: "DiYES International School admissions page: the curriculum took 5 years to build, your child gets it from day one",
     caption: `${DIYES_PAGE}, September 2026`,
     position: "left top",
+    live: "diyes",
   },
   heroSide: {
     src: "/case-studies/diyes/diyes-hero-mobile.webp",
@@ -1404,6 +1405,7 @@ const diyes: CaseStudy = {
     kind: "screenshot",
     alt: "The DiYES admissions page on a phone, with a Call Now, WhatsApp and Enquire bar",
     caption: "The same page on a phone",
+    live: "diyes",
   },
   cover: {
     src: "/case-studies/diyes/diyes-hero-desktop.webp",
@@ -1412,6 +1414,7 @@ const diyes: CaseStudy = {
     kind: "screenshot",
     alt: "DiYES International School admissions landing page on desktop",
     position: "left top",
+    live: "diyes",
   },
   chapters: [
     {

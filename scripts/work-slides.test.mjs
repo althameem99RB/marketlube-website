@@ -6,6 +6,7 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { register } from "node:module";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
@@ -77,9 +78,10 @@ test("ZAJEL follows its one switch: real screens and capture only where linkable
   for (const c of caps) if (c.gate === "zajel") assert.ok(!W.siteProps(c, "desktop").domain, "ZAJEL domain printed");
 });
 
-test("live mode: no held capture (Furnixr) and no concept", { skip: !IS_LIVE }, () => {
-  assert.ok(!W.sites({ salt: "t", max: 20 }).some((c) => c.hold));
+test("live mode: no concept, and no real work held back (founder, 1 Oct 2026)", { skip: !IS_LIVE }, () => {
   assert.ok(!projects.some((p) => !p.real));
+  assert.ok(lib.some((s) => s.id === "p:furnixrHome"), "Furnixr's stills are missing from the live library");
+  assert.ok(lib.some((s) => s.id === "f:lounge-chair-in-the-round"), "the lounge-chair film is missing from the live library");
 });
 
 test("perClient holds and no client runs twice in a row when avoidable", () => {
@@ -311,7 +313,14 @@ test("a new real project appears first in its category and in `all` with no slid
 
 test("the pools are the size the 30 Sep 2026 reference run found", () => {
   const bySource = lib.reduce((a, s) => ((a[s.source] = (a[s.source] || 0) + 1), a), {});
-  // films: 15 until the lounge-chair film went on hold on 1 Oct 2026 (ai-videos.ts `hold`,
-  // PENDING #18); the live build shows 14 of them, the review build all 15
-  assert.ok(bySource.brand >= 30 && bySource.film >= 14 && bySource.case >= 15 && bySource.project >= 70, JSON.stringify(bySource));
+  // films: all 15 on both builds (no film is held back, founder, 1 Oct 2026)
+  assert.ok(bySource.brand >= 30 && bySource.film >= 15 && bySource.case >= 15 && bySource.project >= 70, JSON.stringify(bySource));
+});
+
+test("every piece the mega menu shows whole has its mat colour (scripts/agent-tools/nav-preview-colors.mjs)", async () => {
+  const { WHOLE_OVER } = await import(pathToFileURL(SRC + "components/layout/navTypes.ts").href);
+  const { packSrc } = await import(pathToFileURL(SRC + "components/work-slider/pack.ts").href);
+  const mats = JSON.parse(fs.readFileSync(SRC + "components/layout/nav-preview-colors.json", "utf8")).colors;
+  const missing = lib.filter((s) => Math.round(s.ratio * 100) / 100 > WHOLE_OVER && !(packSrc(s.src) in mats)).map((s) => s.id);
+  assert.deepEqual(missing, [], "run: node --experimental-strip-types scripts/agent-tools/nav-preview-colors.mjs");
 });

@@ -18,6 +18,7 @@ import { CasePresence } from "@/components/case-studies/CasePresence";
 import { CaseProof } from "@/components/case-studies/CaseProof";
 import { CaseTools } from "@/components/case-studies/CaseTools";
 import { CaseUsedBy } from "@/components/case-studies/CaseUsedBy";
+import { CvDefer } from "@/components/case-studies/CvDefer";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { caseStudies, getCaseStudy, type CaseStudy } from "@/content/case-studies";
@@ -213,6 +214,8 @@ export default async function CaseStudyPage({ params }: Params) {
   return (
     <>
       <JsonLd data={jsonLd} />
+      {/* phones, first load: the story blocks and the sections after it render as they near the screen */}
+      <CvDefer />
       <CaseHero cs={cs} hasProof={hasProof} />
       {cs.usedBy?.length ? <CaseUsedBy cs={cs} orgs={cs.usedBy} /> : null}
       <div className="relative">

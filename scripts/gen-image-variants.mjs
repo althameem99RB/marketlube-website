@@ -42,6 +42,12 @@ export const WIDTHS = [320, 480, 640, 828, 960, 1080, 1280, 2048];
 const MAX_SHARE = 0.85;
 const QUALITY = 80;
 const EXT = /\.(webp|png|jpe?g|avif)$/i;
+/**
+ * The capture run's 2x files (public/work/scroll/<slug>-desktop-2x.webp) are only ever served
+ * whole, from a srcset entry at their own width (src/components/work-slider/site-layer.ts
+ * withHi): a smaller variant of one would never be requested, so none is written
+ */
+const WHOLE_ONLY = /-2x(-[0-9a-f]{20})?\.webp$/i;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
 const OUT = join(PUBLIC, "_img");
@@ -53,7 +59,7 @@ async function* walk(dir) {
     if (entry.isDirectory()) {
       if (path === OUT) continue;
       yield* walk(path);
-    } else if (EXT.test(entry.name) && dir !== PUBLIC) {
+    } else if (EXT.test(entry.name) && dir !== PUBLIC && !WHOLE_ONLY.test(entry.name)) {
       yield path;
     }
   }

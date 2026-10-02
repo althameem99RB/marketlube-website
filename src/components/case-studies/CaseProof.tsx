@@ -106,7 +106,9 @@ export function CaseProof({ cs }: { cs: CaseStudy }) {
     <section
       id="proof"
       aria-labelledby="proof-title"
-      className="container-wide section-y scroll-mt-[calc(var(--nav-h)+1rem)]"
+      // phones: lays out and loads as it nears the screen on the first load (CvDefer)
+      className="cv-defer container-wide section-y scroll-mt-[calc(var(--nav-h)+1rem)]"
+      style={{ "--cv-h": "54rem" } as CSSProperties}
     >
       <InView className={cn(s.reveal, "grid gap-6 lg:grid-cols-12 lg:gap-12")}>
         <div className={cn(s.rise, "lg:col-span-8")}>

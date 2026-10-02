@@ -80,7 +80,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     absoluteTitle: absolute,
     description: projectDescription(project),
     path: `/work/${project.slug}`,
-    noindex: !projectIndexable(project), // concepts, and a real project on hold (review copy only)
+    noindex: !projectIndexable(project), // concepts (review copy only); no real project is held back (1 Oct 2026)
     type: project.template === "case-study" ? "article" : "website",
   });
   const image = artImageUrl(project.cover);

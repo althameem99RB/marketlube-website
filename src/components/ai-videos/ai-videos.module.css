@@ -333,9 +333,9 @@
    fixed rem, so the films break into the same rows at every width of a band
    and every row, the last one too, comes out full: five rows from 768 to
    1279 px, three from 1280. The film order in content/ai-videos.ts is set
-   for these divisors with all 15 films (review copy) and with the 14 the
-   live site shows while one is on hold; check both lists from 768 to 3440
-   px after changing either. The divisor sits between the ratio sum of the
+   for these divisors with all 15 films (the review copy and the live site
+   show the same list); check it from 768 to 3440 px after changing the list
+   or a divisor. The divisor sits between the ratio sum of the
    band's widest row and the next film plus the spacer, at least 6 px clear
    of each break at every width, and keeps every 9:16 tile wider than its
    caption's longest line (134 px at 768). */
@@ -385,7 +385,7 @@
 }
 /* three rows (two of wide · 3:4 · three verticals, ratio sum 4.22) at every
    width from 1280 up, whatever the container (1200 at 1280, 1280 at 1440,
-   1440 at 1920); the 14-film live list's middle row has four */
+   1440 at 1920) */
 @media (min-width: 1280px) {
   .grid {
     --row-h: calc(100% / 4.525);

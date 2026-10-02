@@ -328,10 +328,16 @@
   height: 100%;
   object-fit: cover;
 }
-/* a landscape piece, whole: centred on the frame's own colour (opaque, so the layer under it never shows) */
+/* a landscape piece, whole: centred on a mat (opaque, so the layer under it never shows). The band
+   above takes the piece's own top edge colour and the band below its bottom one (--mat-t / --mat-b,
+   sampled once per picture by scripts/agent-tools/nav-preview-colors.mjs, set inline), so the bands
+   read as more of the picture; the stop at 50% always sits behind the picture. A piece with no
+   sample yet keeps the frame's own colour. */
 .whole {
+  --mat-t: var(--color-surface-1);
+  --mat-b: var(--mat-t);
   object-fit: contain;
-  background: var(--color-surface-1);
+  background: linear-gradient(var(--mat-t) 50%, var(--mat-b) 50%);
 }
 /* fixed line heights, one line each: a caption change can never change the panel's height,
    and re-lays out only this box */

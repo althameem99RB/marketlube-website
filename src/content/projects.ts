@@ -8,17 +8,18 @@
  * drop the concepts in one place. The review copy, previews and `next dev`
  * keep them so the design can still be judged. Server-only in practice
  * (IS_LIVE): never import this into a "use client" module.
+ *
+ * Every real project is on both copies: no project is held back from the
+ * live site (founder, 1 Oct 2026: "dont hold from launch for furnix, no
+ * projects need hold back"), so never filter real work by a hold here.
  */
 import type { IndustrySlug, Market, Project, ProjectCategory, ServiceSlug } from "@/content/types";
 import { realProjects } from "@/content/projects/real";
 import { conceptProjectsA } from "@/content/projects/concepts-a";
 import { conceptProjectsB } from "@/content/projects/concepts-b";
 import { IS_LIVE } from "@/lib/env";
-import { HELD_PROJECTS } from "@/lib/gates";
 
-export const projects: Project[] = IS_LIVE
-  ? realProjects.filter((p) => !HELD_PROJECTS.has(p.slug)) // and nothing on hold (Furnixr until its store is fixed)
-  : [...realProjects, ...conceptProjectsA, ...conceptProjectsB];
+export const projects: Project[] = IS_LIVE ? realProjects : [...realProjects, ...conceptProjectsA, ...conceptProjectsB];
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

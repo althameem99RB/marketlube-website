@@ -24,7 +24,6 @@ import type { IndustrySlug, Location, Market, Project, Service } from "@/content
 import { realProjects } from "@/content/projects/real";
 import { caseStudies, type CaseStudy } from "@/content/case-studies";
 import { brandStudies, type BrandStudy } from "@/content/brand-studies";
-import { siteCaptures } from "@/lib/site-captures";
 
 /* ———————————————— thresholds ———————————————— */
 
@@ -65,22 +64,13 @@ export function locationMatches(location: string, city: string): boolean {
 /* ———————————————— gates ———————————————— */
 
 /**
- * Projects whose site is on hold (site-captures.ts `hold`: Furnixr until its
- * live store is fixed). The live site drops them (projects.ts); the review
- * copy keeps the page but never indexes it, so the sitemap and the stats in
- * site.ts are the same in both builds.
- */
-export const HELD_PROJECTS: ReadonlySet<string> = new Set(
-  siteCaptures.flatMap((c) => (c.hold && c.project ? [c.project] : [])),
-);
-
-/**
  * A /work page may be indexed: real work only, and not when the project's
  * proof lives on a case study (`caseStudy` set → that page owns the intent,
- * one intent → one URL), nor while its site is on hold.
+ * one intent → one URL). No project is held back (founder, 1 Oct 2026: "dont
+ * hold from launch for furnix, no projects need hold back").
  */
 export function projectIndexable(p: Project): boolean {
-  return p.real === true && !p.caseStudy && !HELD_PROJECTS.has(p.slug);
+  return p.real === true && !p.caseStudy;
 }
 
 export function caseStudyIndexable(c: CaseStudy): boolean {
@@ -98,7 +88,7 @@ export function serviceIndexable(s: Service): boolean {
 
 /** Real projects in an industry (concepts never count) */
 export function realIndustryProjects(slug: IndustrySlug): Project[] {
-  return realProjects.filter((p) => p.real === true && !p.industryUnconfirmed && p.industry === slug && !HELD_PROJECTS.has(p.slug));
+  return realProjects.filter((p) => p.real === true && !p.industryUnconfirmed && p.industry === slug);
 }
 
 /** Indexable case studies + brand studies filed under an industry */

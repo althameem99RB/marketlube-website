@@ -1,6 +1,7 @@
 /**
  * Numbers + where we work — a flat wall in the language of the hero:
- * Marketlube's own numbers (site.stats, nothing invented) set huge in
+ * Marketlube's own numbers (ownStats from content/stats.ts: site.stats with
+ * the projects number derived from the portfolio, nothing invented) set huge in
  * ink on solid signal colour, checkerboarded with two real places — the
  * Calicut HQ and Dubai — that carry their local time. Markets sit below
  * as a plain typographic index linking to each market page.
@@ -15,11 +16,12 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { LocalTime } from "@/components/home/extra/Clocks";
 import { StatCounter } from "@/components/home/extra/StatCounter";
-import { site } from "@/content/site";
+import { site, type SiteStat } from "@/content/site";
+import { ownStats } from "@/content/stats";
 
 const INK = "#0b0d12";
 
-type Stat = (typeof site.stats)[number];
+type Stat = SiteStat;
 
 /** Rough advance widths (em) of Poppins SemiBold glyphs, tracking included */
 const GLYPH: Record<string, number> = { "1": 0.45, "₹": 0.6, "+": 0.6, "%": 0.86, C: 0.7, r: 0.42 };
@@ -33,7 +35,7 @@ const figure = (stat: Stat) => `${"prefix" in stat ? stat.prefix : ""}${stat.val
  * with one size every number shares a cap height and a top line. All stat
  * tiles are one grid column wide at every breakpoint, so cqw agrees.
  */
-const FIGURE_SIZE = `min(calc(86cqw / ${Math.max(...site.stats.map((s) => emWidth(figure(s)))).toFixed(2)}), 7rem)`;
+const FIGURE_SIZE = `min(calc(86cqw / ${Math.max(...ownStats.map((s) => emWidth(figure(s)))).toFixed(2)}), 7rem)`;
 
 /** One number per tile, set in ink on solid colour like the hero's word tiles */
 function StatTile({ stat, bg }: { stat: Stat; bg: string }) {
@@ -126,8 +128,9 @@ const MARKETS = [
 ];
 
 export function StatsPresence() {
-  // site.stats order: [0] projects, [1] brands, then two more (since / services, or the legacy revenue / retention)
-  const [projects, brands, third, fourth] = site.stats;
+  // site.stats order: [0] projects (the portfolio count, derived), [1] brands, then two more (since / services,
+  // or the legacy revenue / retention)
+  const [projects, brands, third, fourth] = ownStats;
 
   return (
     <section aria-label="Marketlube in numbers" className="bg-bg-2">

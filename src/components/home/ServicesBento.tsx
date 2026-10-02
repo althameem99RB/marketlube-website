@@ -114,9 +114,8 @@ function bentoFeeds(): Partial<Record<ServiceSlug, TileFeed>> {
   const out: Partial<Record<ServiceSlug, TileFeed>> = {};
   const day = today();
   const lists = RELAY.map((slug) => {
-    const list = serviceSlides(slug, { salt: `bento:${slug}`, head: 1, max: 8, perClient: 3 }, used, undefined, day)
-      // an AI film with no client (the lounge chair) may be a 3D render (PENDING #18): not on the AI video tile
-      .filter((x) => x.craft !== "aifilm" || Boolean(x.client));
+    // every real film may show on the AI video tile, the uncredited lounge chair too (no film is held back, 1 Oct 2026)
+    const list = serviceSlides(slug, { salt: `bento:${slug}`, head: 1, max: 8, perClient: 3 }, used, undefined, day);
     list.forEach((x) => used.add(x.id));
     return { slug, list };
   });

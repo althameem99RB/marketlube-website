@@ -3,12 +3,12 @@
 /**
  * Once-only entrance for a list/grid: arms the host, then one shared
  * IntersectionObserver flips `data-in` the first time it is seen (CSS in
- * rise.module.css animates the children — transform/opacity only).
+ * rise.css animates the children — transform/opacity only).
  * Reduced motion never arms. Hosts already on screen skip the entrance.
  */
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import s from "./rise.module.css";
+import s from "./rise.classes";
 
 let io: IntersectionObserver | null = null;
 const seen = (entries: IntersectionObserverEntry[]) => {
