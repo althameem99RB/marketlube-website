@@ -8,8 +8,11 @@
  *   phones        stacked
  * Live stores link out ("Visit store ↗", new tab) and the whole card is the
  * hit area; each store's home page scrolls by itself in its browser window,
- * one store at a time (work-slider SiteScroll, one group), holding under the
- * pointer and on focus. A store without a capture keeps the hover scroll. A live store with a
+ * one store at a time (work-slider SiteScroll, one group), and the store
+ * under the pointer or keyboard focus scrolls at once while the others hold
+ * (the scroll engine; the whole card is the window's hover and focus area,
+ * data-relay-hold, since its link's hit area covers the window). A store
+ * without a capture keeps the hover scroll. A live store with a
  * project page also carries a small internal "Project page" link beside it
  * (service ↔ project both ways, PRACTICES §3). A store without a live link
  * points to its project page. Then, on the review copy only, a
@@ -56,7 +59,8 @@ function StoreCard({ store, n }: { store: RealStore; n: number }) {
   const style = { "--panel": store.palette.panel } as CSSProperties;
 
   return (
-    <article className={s.card} style={style}>
+    // the whole card is its window's hover and focus area (the link's hit area covers the frame)
+    <article className={s.card} style={style} data-relay-hold="">
       <StoreStage store={store} sizes={SIZES[n] ?? SIZES[2]} live={capture(store)} />
       <div className={s.caption}>
         <p className={s.meta}>

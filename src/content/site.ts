@@ -236,7 +236,8 @@ export const authors: Record<(typeof AUTHOR_KEYS)[number], Author> = {
     url: "/people/althameem-ali",
     id: "https://marketlube.in/#founder",
     page: true,
-    rankingProof: false,
+    // 2 Oct 2026: the dated "Seen on Google" screenshots are linked on all three studies
+    rankingProof: true,
     image: undefined,
     sameAs: [],
   },

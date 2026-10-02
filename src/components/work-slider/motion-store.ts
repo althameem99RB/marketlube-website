@@ -52,15 +52,43 @@ export function onGroupHold(store: MotionStore | null, fn: (held: boolean) => vo
   return store.subscribe(run);
 }
 
-/** Reduced motion, a lite device or ?motion=off (the verifiers' switch): nothing auto-moves */
+/**
+ * A device that keeps every mover still whatever its motion setting: Data
+ * Saver on, or 2 GB of memory or less (the mega menu's own test). Never the
+ * site-wide lite flag (html[data-perf=lite], motion/perf.ts: 4 cores or
+ * 4 GB): WebKit reports 4 cores on every iPhone and most iPads (it clamps
+ * hardwareConcurrency to 4 or 8), so lite would stop every slider on most
+ * phones. Lite still drops glass, grain, the WebGL glow and the extra
+ * videos; the movers are compositor transforms that phones run easily, and
+ * motion-budget.ts keeps one continuous mover in view on a phone.
+ */
+export function stillDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  try {
+    const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    return Boolean(n.connection?.saveData) || (n.deviceMemory ?? 8) <= 2;
+  } catch {
+    return false;
+  }
+}
+
+/** Reduced motion, a still device (above) or ?motion=off (the verifiers' switch): nothing auto-moves */
 export function motionOff(): boolean {
   if (typeof window === "undefined") return true;
   return (
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.documentElement.dataset.perf === "lite" ||
+    stillDevice() ||
     new URLSearchParams(window.location.search).get("motion") === "off"
   );
 }
+
+/*
+ * A still device shows no Pause controls (nothing there moves): CSS hides
+ * them under html[data-motion-still] (work-slider.css, site-scroll.css).
+ * Set as this module loads (it is in the first load of every page with a
+ * mover), so the controls go before any of them is wired.
+ */
+if (typeof document !== "undefined" && stillDevice()) document.documentElement.setAttribute("data-motion-still", "");
 
 /* ———————— Island groups: the store lives on the group's element ———————— */
 

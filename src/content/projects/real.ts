@@ -1038,7 +1038,7 @@ export const realProjects: Project[] = [
       { title: "Structured data", body: "Article schema on guides, EducationalOrganization on college profiles, breadcrumbs across the site." },
     ],
     outcome:
-      "Top-ten positions for ten course-and-city searches in our own check on 28 Sep 2026 (a US-based web index, not Google India), including #1 for \"best BCA colleges in Trivandrum\". The method and every checked query are in the case study.",
+      "Top-ten positions for ten course-and-city searches in our own check on 28 Sep 2026 (a US-based web index, not Google India), including #1 for \"best BCA colleges in Trivandrum\". On Google, searched from Kerala on 2 Oct 2026, a Clarix guide was #2 for \"best bca colleges in kerala\". The method, every checked query and the Google screenshots are in the case study.",
     accent: "#c6f432",
   },
 
@@ -1072,7 +1072,7 @@ export const realProjects: Project[] = [
       { title: "Open to AI crawlers", body: "robots.txt welcomes AI crawlers by name, from GPTBot to ClaudeBot and PerplexityBot." },
     ],
     outcome:
-      "In our own check on 28 Sep 2026 (a US-based web index, not Google India), xale.in ranked #2 for \"study abroad crm software hyderabad\". Every checked and reported ranking, with its engine and date, is in the case study.",
+      "In our own check on 28 Sep 2026 (a US-based web index, not Google India), xale.in ranked #2 for \"study abroad crm software hyderabad\". On Google, searched from Kerala on 2 Oct 2026, it was on the first page for \"best study abroad industry crm\". Every ranking, checked, seen on Google or reported, is in the case study with its engine and date.",
     accent: "#3cd282",
   },
 ];

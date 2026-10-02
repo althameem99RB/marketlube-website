@@ -19,6 +19,24 @@
  * the full width, the projects two or three to a row. A closing row of more
  * than four links folds on phones behind one "More proof" row (Disclosure
  * openFrom="sm": links in the HTML, always open from sm).
+ *
+ * The project cards come newest first, in the order the service's work feed
+ * gives (src/lib/work-slides.ts: a fresh head rotating daily, the older
+ * work rotating too), so a new project leads here with no change (founder,
+ * 30 Sep 2026: the sections showed our old work). A card whose project has
+ * more than one picture for this service relays them (its cover first, one
+ * card changing at a time every 3.4 s, the RelayIsland runtime loading only
+ * when the section nears the screen); the card's title always names what
+ * shows. A project with a living site capture keeps its still (its capture
+ * plays over it). The Pause sits beside "See all work", only when a card
+ * moves.
+ *
+ * A cover that shows a website we built (the case study's: Clarix's BCA
+ * guide, Xale's home page, ZAJEL's new site; a card's: the stores, the
+ * Skymark design; src/lib/live-stills.ts) comes alive: its own page
+ * scrolls over the still after load, one at a time (LiveSlot +
+ * LiveStillIsland), under the same Pause (its own beside "See all work"
+ * when no card relays).
  */
 import Image from "next/image";
 import Link from "@/components/ui/IntentLink";
@@ -26,13 +44,64 @@ import type { Industry, Project, Service } from "@/content/types";
 import type { CaseStudy } from "@/content/case-studies";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { Disclosure } from "@/components/ui/Disclosure";
-import { ProjectCard } from "@/components/cards/ProjectCard";
 import { cn } from "@/lib/cn";
 import { getIndustry } from "@/content/industries";
 import { projectsByService } from "@/content/projects";
-import { projectHref } from "@/app/work/_components/project-meta";
+import { projectHref, toTileData } from "@/app/work/_components/project-meta";
+import { ProjectTile } from "@/app/work/_components/ProjectTile";
+import { TileArt } from "@/app/work/_components/TileArt";
+import { LiveStillIsland, RelayIsland } from "@/components/work-slider/RelayIsland";
+import { RelayFrame, StaticControl } from "@/components/work-slider/static";
+import type { LayerSlide } from "@/components/work-slider/relay";
+import { LivePause, LiveSlot } from "@/components/work-slider/LiveStill";
+import { captureFor, library, serviceSlides, toClient } from "@/lib/work-slides";
+import { liveImage, liveProject, type LiveStill } from "@/lib/live-stills";
+import { inSentence } from "@/lib/lower";
 import { industryIndexable } from "@/lib/gates";
 import { caseStudiesFor, MORE_PROOF, SEE_ALL, workForService, workHref, type ProofLink } from "./service-meta";
+
+/** A project card's picture sizes (as ProjectCard's rail variant: a SwipeRail card on phones, the grid from sm) */
+const CARD_SIZES = "(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 82vw";
+/** At most this many pictures relay in one card (their slides ride in the page's HTML: perf budget, 2 Oct 2026) */
+const CARD_MAX = 3;
+
+/** A project's media keys, cover first */
+const keysOf = (p: Project) => [p.cover, ...p.gallery].flatMap((a) => (a.type === "media" ? [a.key] : []));
+
+/**
+ * The service's projects in the order its work feed gives them: each project where its first
+ * picture stands (fresh work leads and rotates daily; the older work's order rotates too), then
+ * projects with no picture in the feed, featured first.
+ */
+function byFeed(service: Service, list: Project[]): Project[] {
+  const feed = serviceSlides(service.slug, { salt: `work:${service.slug}`, head: 3, max: 999, perClient: 999 });
+  const rank = new Map<string, number>();
+  feed.forEach((s, i) => {
+    if (s.mediaKey && !rank.has(s.mediaKey)) rank.set(s.mediaKey, i);
+  });
+  const pos = (p: Project) => Math.min(Infinity, ...keysOf(p).map((k) => rank.get(k) ?? Infinity));
+  return [...list].sort((a, b) => pos(a) - pos(b) || Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+}
+
+/**
+ * A card's pictures: its cover, then the project's other pieces of this service's work, in the
+ * project's own order. Empty (the card stays a still) for a project with a living site capture
+ * or a single picture.
+ */
+function cardSlides(service: Service, p: Project): LayerSlide[] {
+  if (p.cover.type !== "media" || captureFor({ project: p.slug })) return [];
+  const keys = keysOf(p);
+  const lib = library();
+  const byKey = new Map(lib.flatMap((s) => (s.mediaKey && keys.includes(s.mediaKey) ? [[s.mediaKey, s] as const] : [])));
+  const cover = byKey.get(p.cover.key);
+  if (!cover) return [];
+  const rest = keys.slice(1).flatMap((k) => {
+    const s = byKey.get(k);
+    return s && s !== cover && s.services.includes(service.slug) ? [s] : [];
+  });
+  const list = [cover, ...rest].slice(0, CARD_MAX);
+  return list.length > 1 ? list.map((s, i) => toClient(s, { href: false, ratio: false, alt: i === 0 })) : [];
+}
 
 const ARROW =
   "inline-block transition-transform duration-hover-move ease-hover group-hover/cs:translate-x-1 group-hover/lk:translate-x-1";
@@ -42,7 +111,10 @@ function caseLabel(cs: CaseStudy) {
   return `Case study · ${who}${cs.status === "In progress" ? " · In progress" : ""}`;
 }
 
-function CaseFeature({ cs }: { cs: CaseStudy }) {
+/** The case study's capture sizes (its still's and its living layer's) */
+const FEATURE_SIZES = "(min-width: 1360px) 880px, (min-width: 768px) 58vw, (min-width: 640px) 100vw, 42vw";
+
+function CaseFeature({ cs, live }: { cs: CaseStudy; live?: LiveStill }) {
   return (
     <Link
       href={`/case-studies/${cs.slug}`}
@@ -67,10 +139,12 @@ function CaseFeature({ cs }: { cs: CaseStudy }) {
           src={cs.cover.src}
           alt=""
           fill
-          sizes="(min-width: 1360px) 880px, (min-width: 768px) 58vw, (min-width: 640px) 100vw, 42vw"
+          sizes={FEATURE_SIZES}
           className="object-cover transition-transform duration-hover-move ease-hover group-hover/cs:scale-[1.03]"
           style={{ objectPosition: cs.cover.position ?? "50% 0%" }}
         />
+        {/* a website we built: its own page scrolls over the still after load (no zoom: it would rescale the page) */}
+        {live && <LiveSlot live={live} sizes={FEATURE_SIZES} />}
       </div>
       <div className="mt-2 grid gap-2 max-sm:col-span-2 max-sm:mt-1 md:col-span-12 md:grid-cols-12 md:gap-4">
         <h3 className="text-h3 text-fg transition-colors duration-hover ease-hover group-hover/cs:text-blue-300 md:col-span-5 lg:col-span-4">
@@ -230,10 +304,12 @@ export function ServiceWork({
 }) {
   const { lead, more } = caseStudiesFor(service);
   // projects filed under a case study shown here (lead or "more") are that case study: don't repeat them
-  const work = workForService(service, 3, [...(lead ? [lead.slug] : []), ...more.map((c) => c.slug)]);
+  const work = workForService(service, 999, [...(lead ? [lead.slug] : []), ...more.map((c) => c.slug)]);
+  // the service's own projects newest first (its work feed's order); the featured fallback as it comes
+  const top = (work.tagged ? byFeed(service, work.items) : work.items).slice(0, 3);
   // Unrelated featured work only when there is nothing specific to show. A lone project under the case
   // study would sit in one column of three (two empty ones): it joins the "More … work" links instead.
-  const picked = work.tagged || !lead ? work.items : [];
+  const picked = work.tagged || !lead ? top : [];
   const items = lead && picked.length === 1 ? [] : picked;
   const specific = Boolean(lead) || work.tagged;
   // industries with real proof for this service (services.ts); a gated (noindex) industry page isn't linked
@@ -268,18 +344,47 @@ export function ServiceWork({
   }
   if (!lead && !items.length && !moreWork.length && !industries.length) return null;
 
+  // cards whose project has more than one picture for this service relay them (one group, one Pause)
+  const cells: LayerSlide[][] = [];
+  const relayAt = new Map<string, number>();
+  for (const p of items) {
+    const list = cardSlides(service, p);
+    if (!list.length) continue;
+    relayAt.set(p.slug, cells.length);
+    cells.push(list);
+  }
+  const moves = cells.length > 0;
+  // websites we built (the case study's cover, a card that doesn't relay): their own page scrolls over
+  // the still after load, one at a time (LiveStillIsland). With relaying cards they share the section's
+  // group and its Pause; without, the section is their own group with its own Pause in the same place.
+  const leadLive = lead ? liveImage(lead.cover) : undefined;
+  const cardLive = new Map(items.flatMap((p) => (relayAt.has(p.slug) ? [] : [[p.slug, liveProject(p)] as const])));
+  const living = Boolean(leadLive) || [...cardLive.values()].some(Boolean);
+
   return (
-    <section id="work" aria-labelledby="work-title" className="container-x section-y">
+    <section
+      id="work"
+      aria-labelledby="work-title"
+      className="container-x section-y"
+      data-motion-group={moves ? "" : undefined}
+      data-live-group={living && !moves ? "" : undefined}
+    >
+      {moves && <RelayIsland cells={cells} />}
+      {living && <LiveStillIsland />}
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
         <h2 id="work-title" className="max-w-[16ch] text-display-l text-fg">
           {specific ? "Work that proves it." : "More work from the team."}
         </h2>
-        <Link href={seeAll.href} className={`${inline} shrink-0 gap-2 text-[1rem] font-medium`}>
-          {seeAll.label}
-          <span aria-hidden className={ARROW}>
-            →
-          </span>
-        </Link>
+        <div className="flex shrink-0 items-center justify-between gap-6">
+          <Link href={seeAll.href} className={`${inline} shrink-0 gap-2 text-[1rem] font-medium`}>
+            {seeAll.label}
+            <span aria-hidden className={ARROW}>
+              →
+            </span>
+          </Link>
+          {moves && <StaticControl label={`the ${inSentence(service.name)} work in this section`} />}
+          {!moves && living && <LivePause label={`the ${inSentence(service.name)} site previews in this section`} />}
+        </div>
       </div>
       {!specific && items.length > 0 && (
         <p className="mt-4 max-w-[56ch] text-lead text-fg-2">
@@ -314,8 +419,25 @@ export function ServiceWork({
           )}
         >
           {[
-            ...(lead ? [<CaseFeature key={lead.slug} cs={lead} />] : []),
-            ...items.map((p) => <ProjectCard key={p.slug} project={p} priority={false} variant="rail" />),
+            ...(lead ? [<CaseFeature key={lead.slug} cs={lead} live={leadLive} />] : []),
+            ...items.map((p) => {
+              const k = relayAt.get(p.slug);
+              const live = cardLive.get(p.slug);
+              return (
+                <ProjectTile
+                  key={p.slug}
+                  data={toTileData(p)}
+                  art={
+                    k != null ? (
+                      <RelayFrame i={k} slides={cells[k]} sizes={CARD_SIZES} chip={false} />
+                    ) : (
+                      <TileArt project={p} sizes={CARD_SIZES} />
+                    )
+                  }
+                  live={live ? <LiveSlot live={live} sizes={CARD_SIZES} /> : undefined}
+                />
+              );
+            }),
           ]}
         </SwipeRail>
       )}

@@ -270,6 +270,22 @@ function resolveDevices(spec, engines) {
 }
 
 // ─── Page-side code (serialised into the page; no outer references) ──────────
+/**
+ * 2 Oct 2026: a test click on a mailto: link in real Chrome opened the founder's
+ * Mail app (tel:, sms: and whatsapp: open FaceTime, Messages and WhatsApp the same
+ * way). Every audited page blocks clicks on app-opening links, and WhatsApp's web
+ * hosts are aborted: tests read the href instead of following it.
+ */
+const APP_HOSTS = /^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//;
+function noAppLinks() {
+  const block = (e) => {
+    const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (a && /^(mailto|tel|sms|facetime|whatsapp):/i.test(a.getAttribute("href") || "")) e.preventDefault();
+  };
+  document.addEventListener("click", block, true);
+  document.addEventListener("auxclick", block, true);
+}
+
 function auditInit() {
   if (window.top !== window || window.__audit) return;
   const A = (window.__audit = { phase: "load", shifts: [], lcp: null, lcpEl: null, lcpLoad: null, lcpLoadEl: null, resErrors: [], supported: {} });
@@ -1823,6 +1839,8 @@ async function main() {
             }), 30000, "newContext");
             ctxKey = d.key;
             await withTimeout(ctx.addInitScript(auditInit), 15000, "addInitScript");
+            await withTimeout(ctx.addInitScript(noAppLinks), 15000, "addInitScript");
+            await withTimeout(ctx.route(APP_HOSTS, (r) => r.abort()), 15000, "route");
           }
           used++;
           await waitForServer(base, 120000, () => beat("waitForServer")); // health gate: never start a job while the dev server restarts

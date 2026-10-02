@@ -210,8 +210,9 @@ a.card:focus-visible {
   transition: transform var(--hover-move-dur) var(--hover-ease);
   container-type: inline-size;
 }
-/* A living capture in the browser's place (work-slider SiteScroll): same box, no hover zoom
-   (it would rescale the page mid-scroll), the page scrolls by itself */
+/* A living capture in the browser's place (work-slider SiteScroll): same box, no hover zoom (it
+   would rescale the page mid-scroll); the page scrolls by itself, one store at a time, and at once
+   while its card is hovered or keyboard focused (the scroll engine, not CSS) */
 .live {
   position: absolute;
   top: 9%;

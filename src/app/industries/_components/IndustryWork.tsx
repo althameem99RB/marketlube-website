@@ -7,6 +7,10 @@
  *     set big in ink, marked "Concept" on the block and in the meta line —
  *     never a fake mockup, never a photo that could pass for client work.
  * Captions under each frame: title, the one-line tagline, a quiet meta line.
+ * A real cover that shows a website we built (the stores, Xale's and
+ * Clarix's ranking pages, the Skymark design; src/lib/live-stills.ts)
+ * carries a LiveSlot beside its zooming picture: the site scrolls over the
+ * still after load, one at a time across the page's work section.
  * Server Component; the entrance is the shared Reveal stagger.
  */
 import Link from "@/components/ui/IntentLink";
@@ -16,6 +20,8 @@ import type { Project } from "@/content/types";
 import { Art } from "@/components/art/Art";
 import { Reveal } from "@/components/motion/Reveal";
 import { SwipeRail } from "@/components/ui/SwipeRail";
+import { LiveSlot } from "@/components/work-slider/LiveStill";
+import { liveProject } from "@/lib/live-stills";
 import { categoryLabel, projectHref } from "@/app/work/_components/project-meta";
 import { marketLabels } from "@/content/site";
 import { projectYear } from "@/content/projects";
@@ -67,6 +73,7 @@ export function IndustryWork({
         const meta = p.real
           ? [categoryLabel(p.category), market, projectYear(p)].filter(Boolean).join(" · ")
           : `Concept · ${categoryLabel(p.category)} · ${market}`;
+        const live = liveProject(p);
         return (
             <Link
               key={p.slug}
@@ -97,9 +104,13 @@ export function IndustryWork({
                     </p>
                   </div>
                 ) : (
-                  <div className="absolute inset-0 transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]">
-                    <Art art={p.cover} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-                  </div>
+                  <>
+                    <div className="absolute inset-0 transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]">
+                      <Art art={p.cover} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+                    </div>
+                    {/* the site itself, scrolling over its still after load (outside the zoom: it would rescale the page) */}
+                    {live && <LiveSlot live={live} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />}
+                  </>
                 )}
               </div>
 

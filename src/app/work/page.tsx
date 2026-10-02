@@ -13,6 +13,8 @@ import { WorkExplorer, type ExplorerItem } from "@/app/work/_components/WorkExpl
 import { WorkHero } from "@/app/work/_components/WorkHero";
 import { DeepDives } from "@/app/work/_components/DeepDives";
 import { TileArt } from "@/app/work/_components/TileArt";
+import { LiveSlot } from "@/components/work-slider/LiveStill";
+import { liveProject } from "@/lib/live-stills";
 import {
   CATEGORY_SERVICE,
   categoryColor,
@@ -77,12 +79,15 @@ export default function WorkPage() {
     const l = layout.get(p.slug);
     const cols = Math.max(l?.span ?? 4, 4);
     const sizes = `(min-width: 1400px) ${Math.round((cols / 12) * 1360)}px, (min-width: 1024px) ${Math.round((cols / 12) * 100)}vw, (min-width: 768px) 50vw, ${l?.half ? 50 : 100}vw`;
+    // a website we built (the stores, Xale's and Clarix's ranking pages, the Skymark design): alive over its cover
+    const live = liveProject(p);
     return {
       ...toTileData(p),
       categories: p.categories.length ? p.categories : [p.category],
       industry: projectIndustry(p) ?? "",
       industryLabel: projectIndustry(p) ? industryName(projectIndustry(p)!) : "",
       art: <TileArt project={p} priority={i < 2} sizes={sizes} />,
+      ...(live ? { live: <LiveSlot live={live} sizes={sizes} /> } : {}),
     };
   });
 

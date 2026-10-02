@@ -28,7 +28,7 @@ export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, 
 
 /** How to read the proof: beside the H1 from md up, under the stories on phones */
 const NOTE =
-  "Finished stories are told with the real screens; work in progress is marked as such. Rankings are marked as checked by us or reported by our team, and every number carries its source and date.";
+  "Finished stories are told with the real screens; work in progress is marked as such. Rankings are marked as checked by us, seen on Google or reported by our team, and every number carries its source and date.";
 
 export default function CaseStudiesPage() {
   const house = linkableCaseStudies.filter((c) => c.kind === "Product");

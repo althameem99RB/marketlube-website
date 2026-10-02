@@ -49,13 +49,18 @@ export interface NavWord {
   href: string;
 }
 
-/** Built on the server (src/lib/work-slides.ts navPreviews), passed layout → Header → MegaMenu */
+/**
+ * Built on the server (src/lib/work-slides.ts navPreviews) and served as /nav-previews.json
+ * (src/app/nav-previews.json/route.ts); the Header fetches it on the first menu intent.
+ */
 export interface NavPreviews {
   /** one shared table, no duplicates */
   slides: NavSlide[];
-  /** per item: up to 5 indexes into `slides` (the first shows at once), or a word block */
+  /** per item: its slider, up to 8 indexes into `slides` (the first shows at once), or a word block */
   services: Record<string, number[] | NavWord>;
   industries: Record<string, number[] | NavWord>;
+  /** each menu's idle slider (no row lit): recent work, one piece per client, up to 8 */
+  idle?: { services: number[]; industries: number[] };
 }
 
 /** The phone sheet's "Recent work" rail (recentWork() in work-slides.ts) */

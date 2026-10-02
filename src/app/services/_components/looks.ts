@@ -86,6 +86,10 @@ export interface Look {
   blurb?: string;
   /** Case study to feature first; `null` = none, even if one lists the service */
   caseStudy?: CaseStudySlug | null;
+  /** The service this look is for (set by lookFor): the hero wall reads its work feed by it */
+  slug?: Service["slug"];
+  /** The service's name (set by lookFor), for the wall's caption line */
+  name?: string;
 }
 
 const WORD: Pic = { kind: "word" };
@@ -510,5 +514,6 @@ function fallbackWord(service: Service): string {
 }
 
 export function lookFor(service: Service): Look {
-  return LOOKS[service.slug] ?? { ...PILLAR_LOOK[service.pillar], word: fallbackWord(service) };
+  const look = LOOKS[service.slug] ?? { ...PILLAR_LOOK[service.pillar], word: fallbackWord(service) };
+  return { ...look, slug: service.slug, name: service.name };
 }

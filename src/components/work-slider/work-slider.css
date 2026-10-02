@@ -80,14 +80,16 @@
     display: none;
   }
 }
-/* nothing moves: nothing to pause */
+/* nothing moves: nothing to pause (reduced motion; a still device, motion-store.ts stillDevice:
+   Data Saver or 2 GB of memory. Never the lite flag: every iPhone reports 4 cores and moves) */
 @media (prefers-reduced-motion: reduce) {
   .ws-ctrl {
     display: none;
   }
 }
-html[data-perf="lite"] .ws-ctrl {
-  display: none;
+/* set by script after the first paint (motion-store.ts): hidden in place, so nothing around it moves */
+html[data-motion-still] .ws-ctrl {
+  visibility: hidden;
 }
 
 /* ———————————————— Caption chip (on a picture) ———————————————— */
@@ -132,6 +134,16 @@ html[data-perf="lite"] .ws-ctrl {
 }
 .ws-chips .ws-chip {
   transition: opacity 0.3s ease-out;
+}
+/* chips at the top: a tile whose own type sits at its foot (the /industries hub's picture tiles) */
+.ws-chipTop .ws-chip {
+  top: 8px;
+  bottom: auto;
+}
+@media (min-width: 1024px) {
+  .ws-chipTop .ws-chip {
+    top: 10px;
+  }
 }
 /* the tile is the container: .relay (below), a drift piece (.media) and a living site's layer
    (its chip sits in the site tile's .layer: SiteTile, SiteScroll) */
@@ -302,7 +314,7 @@ html[data-perf="lite"] .ws-ctrl {
   color: var(--color-fg-2);
 }
 
-/* Still row (reduced motion, lite, and below the `from` breakpoint): one copy, a swipeable snap row
+/* Still row (reduced motion, a still device, and below the `from` breakpoint): one copy, a swipeable snap row
    that starts and snaps at the site edge, like the site's SwipeRail */
 .ws-still .ws-viewport {
   overflow-x: auto;
@@ -352,24 +364,8 @@ html[data-perf="lite"] .ws-ctrl {
     overflow: hidden;
   }
 }
-html[data-perf="lite"] .ws-drift .ws-viewport {
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-html[data-perf="lite"] .ws-drift.ws-row .ws-viewport {
-  padding-inline: var(--pad-l) var(--pad-r);
-  scroll-padding-inline: var(--pad-l) var(--pad-r);
-}
-html[data-perf="lite"] .ws-drift .ws-track {
-  transform: none !important;
-}
-html[data-perf="lite"] .ws-drift .ws-track > :not(:first-child) {
-  display: none;
-}
-html[data-perf="lite"] .ws-drift.ws-column .ws-viewport {
-  overflow: hidden;
-}
+/* A still device (Data Saver, 2 GB): WorkDrift keeps .ws-still (its JS reads motionOff) and the
+   closing card's column never boots, so no rule is needed here. */
 
 /* ———————————————— Word tiles in a row ———————————————— */
 .ws-word {

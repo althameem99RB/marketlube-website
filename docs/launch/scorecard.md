@@ -59,7 +59,7 @@ Score each lens green, amber or red against AUDIT §8. **Any red triggers a plan
 
 | Month | Indexing | Rankings | Local | Leads | Content | Authority | Technical | Competitors | Honesty | Actions agreed |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-10 | | | | | | | | | | |
+| 2026-10 | | | reviews not scored (asks start about 17 to 20 Oct); red if profile edits are rejected or the profile is suspended | | | | | | | |
 
 Also monthly: the ten AI prompts (`docs/research/ai-prompts.md`), a crawl, the links sheet, the competitor watch. Quarterly: the full nine-lens audit (AUDIT §8), and re-check the sources behind every external fact (PRACTICES §9).
 

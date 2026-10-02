@@ -30,6 +30,9 @@ yarn-error.log*
 
 # Raw screenshots from the founder may contain personal data (only redacted crops go in public/)
 Screenshot*.png
+# Raw ranking screenshots show his browser tabs, Google avatar, search URLs, menu bar and dock:
+# they stay on this Mac; the folder's README (claims + SHA-256) is tracked, the crops ship from public/
+docs/research/ranking-evidence/**/*.png
 
 # Founder source files (brand books, proposals) — large; only rendered, web-ready excerpts go in public/
 /*.pdf

@@ -181,8 +181,9 @@
     display: none;
   }
 }
-html[data-perf="lite"] .ss-barCtrl {
-  display: none;
+/* a still device (motion-store.ts stillDevice); never the lite flag, which every iPhone carries */
+html[data-motion-still] .ss-barCtrl {
+  visibility: hidden;
 }
 
 /* ———————— phone: a plain black bezel ———————— */

@@ -73,7 +73,12 @@ import { RelayGroup } from "@/components/work-slider/RelayGroup";
 import { RelayCell } from "@/components/work-slider/RelayCell";
 import { MotionControl } from "@/components/work-slider/MotionGroup";
 import type { LayerSlide } from "@/components/work-slider/relay";
-import { freshLead, serviceSlides, toClient } from "@/lib/work-slides";
+import { freshLead, library, serviceSlides, toClient } from "@/lib/work-slides";
+import { RelayIsland } from "@/components/work-slider/RelayIsland";
+import { RelayFrame, StaticControl } from "@/components/work-slider/static";
+import { LivePause, LiveSlot } from "@/components/work-slider/LiveStill";
+import { LiveStillIsland } from "@/components/work-slider/LiveStillIsland";
+import { liveImage, type LiveStill } from "@/lib/live-stills";
 import { PhotoTile } from "@/components/sections/places/PhotoTile";
 import {
   C,
@@ -188,22 +193,36 @@ function moneyWord(loc: Location) {
   return "rupee";
 }
 
+/** When a project went on the site (its `added` day, else its year): newest first */
+const addedOf = (p: Project) => p.added ?? `${p.year}-07-01`;
+const byNewest = (a: Project, b: Project) => addedOf(b).localeCompare(addedOf(a));
+
 /**
  * Proof for a market: REAL Marketlube projects only (concept tiles are
  * generated mock-ups — not shown here). Gulf pages also pull real Gulf
- * work from sibling markets. Projects from the page's own city lead; city
- * pages that share a pool rotate the rest so each page leads differently.
+ * work from sibling markets. Projects from the page's own city lead, then
+ * this market's, then the borrowed ones, each newest first (a sort that
+ * keeps the content order among equals), so new work shows up here on its
+ * own (founder, 30 Sep 2026); city pages that share a pool rotate the
+ * oldest work so each page leads differently.
  */
 function proofProjects(loc: Location): Project[] {
   const gulfPage = loc.markets.some(isGulf);
   const city = loc.city.toLowerCase();
   const pool = projects.filter((p) => p.real && (loc.markets.includes(p.market) || (gulfPage && isGulf(p.market))));
   const local = pool.filter((p) => loc.markets.includes(p.market));
-  const here = local.filter((p) => p.location.toLowerCase().includes(city));
-  const rest = [...local.filter((p) => !here.includes(p)), ...pool.filter((p) => !local.includes(p))];
+  const here = local.filter((p) => p.location.toLowerCase().includes(city)).sort(byNewest);
+  let rest = [...local.filter((p) => !here.includes(p)).sort(byNewest), ...pool.filter((p) => !local.includes(p)).sort(byNewest)];
   const cityPage = loc.city !== loc.region && !gulfPage;
-  const shift = cityPage ? 4 % Math.max(1, rest.length) : 0;
-  return [...here, ...rest.slice(shift), ...rest.slice(0, shift)].slice(0, 6);
+  if (cityPage && rest.length) {
+    // the rotation moves only the oldest work (all added on one day): newer work keeps its lead
+    const oldest = addedOf(rest[rest.length - 1]);
+    const newer = rest.filter((p) => addedOf(p) !== oldest);
+    const old = rest.filter((p) => addedOf(p) === oldest);
+    const shift = 4 % Math.max(1, old.length);
+    rest = [...newer, ...old.slice(shift), ...old.slice(0, shift)];
+  }
+  return [...here, ...rest].slice(0, 6);
 }
 
 /**
@@ -327,6 +346,10 @@ export function LocationPage({ location: loc }: { location: Location }) {
   const proof = proofProjects(loc).slice(0, Math.max(0, 6 - studies.length));
   // ZAJEL (UAE, ongoing): only where the site may link it (live: with written permission)
   const zajel = uaePage && ZAJEL_LINKABLE;
+  // the proof rail: cards relay their own pictures; ZAJEL's new website scrolls over its still
+  const rail = proofLayout(proof, studies);
+  const zLive = zajel && ZAJEL ? liveImage(ZAJEL.cover) : undefined;
+  const relays = rail.cells.length > 0;
   // "Work for Dubai brands." only when every project shown is from Dubai (a city page: from the city
   // itself); Gulf pages that borrow sibling-market work say "Gulf", other pages say what it is
   const cityPage = loc.city !== loc.region && !gulfPage;
@@ -590,7 +613,9 @@ export function LocationPage({ location: loc }: { location: Location }) {
 
       {/* 5 — Proof: real work only (+ the ZAJEL engagement on UAE pages, where it may be linked) */}
       {(proof.length > 0 || studies.length > 0 || zajel) && (
-        <section id="work" className="border-t border-line">
+        <section id="work" className="border-t border-line" data-motion-group={relays || zLive ? "" : undefined}>
+          {relays && <RelayIsland cells={rail.cells} />}
+          {zLive && <LiveStillIsland />}
           <div className="container-x section-y">
             <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
               <SplitHeading className="max-w-[13ch] text-display-l text-fg lg:col-span-7">{workTitle}</SplitHeading>
@@ -601,9 +626,20 @@ export function LocationPage({ location: loc }: { location: Location }) {
                     ? `Real Marketlube projects for brands selling in ${place}.`
                     : `Real Marketlube projects for brands across ${loc.region}, from the same Calicut team.`}{" "}
                 <TextLink href="/work">All work</TextLink>
+                {relays ? (
+                  <>
+                    {" "}
+                    <StaticControl label="the work in this section" className="ml-1 align-middle" />
+                  </>
+                ) : zLive ? (
+                  <>
+                    {" "}
+                    <LivePause label="the ZAJEL website" className="ml-1 align-middle" />
+                  </>
+                ) : null}
               </p>
             </div>
-            <ProofRail items={proof} studies={studies} zajel={zajel} label={workTitle.replace(/\.$/, "")} />
+            <ProofRail layout={rail} zajel={zajel} zLive={zLive} label={workTitle.replace(/\.$/, "")} />
           </div>
         </section>
       )}
@@ -995,7 +1031,43 @@ type ProofCard = {
   /** the cover source is smaller than a wide card needs at 2x (see lowRes) */
   lowRes: boolean;
   art: (sizes: string) => ReactNode;
+  /** the card's own pictures to relay, cover first (empty: the cover stays), for a wide slot or not */
+  pieces: (wide: boolean) => LayerSlide[];
 };
+
+/** At most this many pictures relay in one proof card */
+const CARD_MAX = 5;
+
+/** The old portfolio exports' paths (see lowRes): soft in a wide slot */
+const SOFT = /\/(?:1-\d\d|tea\d)_/;
+
+/**
+ * A project card's pictures: its cover, then its gallery, as the work library has them (real
+ * work only, never an excluded key); none in a wide slot that would show soft. A reel cover keeps
+ * playing (no relay); the card's title always names what shows.
+ */
+function projectPieces(p: Project, wide: boolean): LayerSlide[] {
+  if (p.cover.type !== "media" || media[p.cover.key].kind !== "image") return [];
+  const byKey = new Map(library().flatMap((x) => (x.mediaKey ? [[x.mediaKey, x] as const] : [])));
+  const list = [p.cover, ...p.gallery].flatMap((a) => {
+    if (a.type !== "media") return [];
+    const x = byKey.get(a.key);
+    return x && !(wide && SOFT.test(media[a.key].path)) ? [x] : [];
+  });
+  if (list[0]?.mediaKey !== p.cover.key || list.length < 2) return [];
+  return list.slice(0, CARD_MAX).map((x, i) => toClient(x, { href: false, ratio: false, alt: i === 0 }));
+}
+
+/** A brand study card's pictures: its cover page (as before), then its application pages */
+function studyPieces(b: BrandStudy): LayerSlide[] {
+  const pages = library().filter((x) => x.id.startsWith(`b:${b.slug}:`));
+  if (!pages.length) return [];
+  const cover = coverOf(b);
+  return [
+    { src: cover.src, label: b.name, alt: `${b.name}: ${b.kind.toLowerCase()} we designed, cover page`, focus: b.thumbPosition },
+    ...pages.slice(0, CARD_MAX - 1).map((x) => toClient(x, { href: false, ratio: false, alt: false })),
+  ];
+}
 
 /**
  * The old portfolio exports (the "1-NN" series at 660 px and Tea Today's
@@ -1027,6 +1099,7 @@ function proofCards(items: Project[], studies: BrandStudy[]): ProofCard[] {
             style={{ objectPosition: b.thumbPosition ?? "50% 50%" }}
           />
         ),
+        pieces: () => studyPieces(b),
       };
     }),
     ...items.map((p) => ({
@@ -1037,21 +1110,15 @@ function proofCards(items: Project[], studies: BrandStudy[]): ProofCard[] {
       meta: [p.location, projectYear(p)].filter(Boolean).join(" · "),
       lowRes: lowRes(p.cover),
       art: (sizes: string) => <Art art={p.cover} sizes={sizes} />,
+      pieces: (wide: boolean) => projectPieces(p, wide),
     })),
   ];
 }
 
-function ProofRail({
-  items,
-  studies = [],
-  zajel,
-  label,
-}: {
-  items: Project[];
-  studies?: BrandStudy[];
-  zajel: boolean;
-  label: string;
-}) {
+/** The proof rail's cards, their column spans and the relay cells (built once, for the section's island) */
+type ProofLayout = { cards: ProofCard[]; spans: number[]; cells: LayerSlide[][]; relayAt: Map<string, number> };
+
+function proofLayout(items: Project[], studies: BrandStudy[]): ProofLayout {
   const cards = proofCards(items, studies);
   const spans = proofSpans(cards.length);
   // a low-resolution cover never takes a wide slot: it swaps with the next sharp card in a narrower one
@@ -1060,6 +1127,31 @@ function ProofRail({
     const j = cards.findIndex((c, k) => k > i && !c.lowRes && spans[k] < 7);
     if (j > i) [cards[i], cards[j]] = [cards[j], cards[i]];
   }
+  // each card with more than one picture of its own relays them (one card changing at a time)
+  const cells: LayerSlide[][] = [];
+  const relayAt = new Map<string, number>();
+  cards.forEach((c, i) => {
+    const list = c.pieces(spans[i] >= 7);
+    if (list.length < 2) return;
+    relayAt.set(c.key, cells.length);
+    cells.push(list);
+  });
+  return { cards, spans, cells, relayAt };
+}
+
+function ProofRail({
+  layout,
+  zajel,
+  zLive,
+  label,
+}: {
+  layout: ProofLayout;
+  zajel: boolean;
+  /** the new ZAJEL website alive over its still (src/lib/live-stills.ts), where it may be linked */
+  zLive?: LiveStill;
+  label: string;
+}) {
+  const { cards, spans, cells, relayAt } = layout;
   const listId = "market-work-list";
   const count = cards.length + (zajel ? 1 : 0);
   if (!count) return null;
@@ -1090,7 +1182,10 @@ function ProofRail({
                     // left top: a narrower crop (768) keeps the site's logo, which sits top left
                     style={{ objectPosition: "left top" }}
                   />
-                  {ZAJEL.cover.loop ? (
+                  {zLive ? (
+                    // the site we built scrolling over its own still (one group with the rail's relays, one Pause)
+                    <LiveSlot live={zLive} sizes="(min-width: 1360px) 760px, (min-width: 1024px) 56vw, 100vw" />
+                  ) : ZAJEL.cover.loop ? (
                     <CaseLoop
                       src={ZAJEL.cover.loop}
                       className="absolute inset-0 size-full object-cover"
@@ -1114,11 +1209,15 @@ function ProofRail({
             <Link href={c.href} className="group block">
               <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[8px] bg-surface-1 lg:aspect-auto lg:h-[clamp(240px,26vw,400px)]">
                 <div className="absolute inset-0 transition-transform duration-hover-move ease-hover group-hover:scale-[1.03]">
-                  {c.art(
-                    spans[i] >= 7
-                      ? "(min-width: 1024px) 58vw, (min-width: 640px) 100vw, 82vw"
-                      : "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 82vw",
-                  )}
+                  {(() => {
+                    const sizes =
+                      spans[i] >= 7
+                        ? "(min-width: 1024px) 58vw, (min-width: 640px) 100vw, 82vw"
+                        : "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 82vw";
+                    const k = relayAt.get(c.key);
+                    // the title below names the work, so no chip; a card's pictures are all its own
+                    return k != null ? <RelayFrame i={k} slides={cells[k]} sizes={sizes} chip={false} /> : c.art(sizes);
+                  })()}
                 </div>
               </div>
               <h3 className="mt-4 flex items-center gap-1.5 text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-fg transition-colors duration-hover ease-hover group-hover:text-[#c6f432] max-sm:mt-3 max-sm:text-[1.125rem]">

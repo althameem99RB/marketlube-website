@@ -26,7 +26,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseHero, MetaLinks, type CoverMode } from "@/app/work/_components/CaseHero";
 import { CaseGallery } from "@/app/work/_components/CaseGallery";
 import { LivingSite } from "@/components/work-slider/LivingSite";
+import { LivePause } from "@/components/work-slider/LiveStill";
+import { LiveStillIsland } from "@/components/work-slider/LiveStillIsland";
 import { captureFor } from "@/lib/work-slides";
+import { liveProject } from "@/lib/live-stills";
 import { NextProject } from "@/app/work/_components/NextProject";
 import {
   artImageUrl,
@@ -119,6 +122,8 @@ export default async function ProjectPage({ params }: Params) {
   const related = relatedProjects(project, 4)
     .filter((p) => p.slug !== next?.slug)
     .slice(0, 3);
+  // a website we built among them comes alive over its card (ProjectCard's LiveSlot), under one Pause
+  const relatedLive = related.some((p) => liveProject(p));
   const color = categoryColor(project.category);
   const ink = inkOn(color);
 
@@ -415,16 +420,29 @@ export default async function ProjectPage({ params }: Params) {
 
       {/* ——— Related work ——— */}
       {related.length > 0 && (
-        <section id="related" aria-labelledby="related-h" className="border-t border-line">
+        <section
+          id="related"
+          aria-labelledby="related-h"
+          className="border-t border-line"
+          data-live-group={relatedLive ? "" : undefined}
+        >
           <div className="container-x section-y">
             <div className="mb-8 flex items-baseline justify-between gap-6 md:mb-10">
               <h2 id="related-h" className="text-h2 text-fg">
                 More work
               </h2>
-              <TextLink href="/work">All work</TextLink>
+              {relatedLive ? (
+                <div className="flex items-center gap-6">
+                  <LivePause label="the site previews in more work" />
+                  <TextLink href="/work">All work</TextLink>
+                </div>
+              ) : (
+                <TextLink href="/work">All work</TextLink>
+              )}
             </div>
             <ProjectGrid projects={related} rail="More work" />
           </div>
+          {relatedLive && <LiveStillIsland />}
         </section>
       )}
 

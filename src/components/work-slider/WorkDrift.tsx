@@ -13,7 +13,7 @@
  * before it loads (height and ratio from the data), so the engine never
  * re-measures mid-drift and nothing shifts.
  *
- * Reduced motion, lite devices and widths below `from`: no engine, one
+ * Reduced motion, still devices (motionOff) and widths below `from`: no engine, one
  * still copy you can swipe or scroll (a column shows its first pieces).
  * Phones: joins the one-mover budget (./motion-budget.ts).
  */

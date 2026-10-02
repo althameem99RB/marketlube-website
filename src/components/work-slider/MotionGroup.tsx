@@ -40,7 +40,8 @@ export function MotionGroup({ children, gated = false }: { children: ReactNode; 
 /**
  * The group's Pause / Play button: 13 px text with a 10 px glyph, a 44 px
  * target that adds no height, a hidden suffix naming what it pauses.
- * Hidden under reduced motion and on lite devices (nothing moves there).
+ * Hidden under reduced motion and on a still device (Data Saver, 2 GB:
+ * motion-store.ts stillDevice), where nothing moves.
  */
 const FROM = { sm: s.upSm, md: s.upMd, lg: s.upLg } as const;
 

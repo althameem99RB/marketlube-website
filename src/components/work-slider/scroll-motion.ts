@@ -8,7 +8,10 @@
  * slides in already at its top (a sequence), or the page fades to its own
  * colour, jumps back to the top unseen and fades in again (one site). It
  * never scrolls back up. Nothing runs per frame on the main thread except a
- * 280 ms playback-rate ramp when the pointer stops it.
+ * 280 ms playback-rate ramp when the Pause stops it.
+ *
+ * Under a fine pointer or keyboard focus a frame scrolls at once, whoever's
+ * turn it is, and rests at the end of its page until let go (Core: hotStage).
  *
  * Stage = one frame (its layers, sites and pass animation). Core = the
  * group that decides who runs: "solo" (one frame), "sync" (a desktop and a
@@ -38,6 +41,36 @@ const ty = (y: number) => `translate(0px, ${(-y).toFixed(1)}px)`;
 
 /** A calm reader: about one frame height every 6 to 7 s, 32 to 80 px/s */
 export const autoSpeed = (frameH: number) => clamp(0.16 * frameH, 32, 80);
+
+/** Up to this many px down, a frame that scrolled under the pointer glides back to its top (GLIDE ms); further, it fades */
+const GLIDE_PX = 40;
+const GLIDE = 240;
+
+/** How far up an element's transform has moved it right now (its animations included), px */
+function upOf(el: Element): number {
+  const t = getComputedStyle(el).transform;
+  return t && t !== "none" ? -new DOMMatrixReadOnly(t).m42 : 0;
+}
+
+/**
+ * Keyframes and length for `d` px on from `from` px at `v` px/ms, from rest: the pass's own
+ * soft start (ease-in), a linear middle and its soft landing (ease-out), speeds meeting at the joins
+ */
+function glideOn(from: number, d: number, v: number): { frames: Keyframe[]; ms: number } {
+  const ms = Math.max(600, d / v + 2 * SOFT * (1 - 1 / K));
+  const soft = Math.min(SOFT, ms / 4);
+  const vl = d / (2 * (soft / K) + (ms - 2 * soft));
+  const d1 = (vl * soft) / K;
+  return {
+    ms,
+    frames: [
+      { offset: 0, transform: ty(from), easing: EASE_IN },
+      { offset: soft / ms, transform: ty(from + d1), easing: "linear" },
+      { offset: (ms - soft) / ms, transform: ty(from + d - d1), easing: EASE_OUT },
+      { offset: 1, transform: ty(from + d) },
+    ],
+  };
+}
 
 
 /* ———————————————————————— Markup ———————————————————————— */
@@ -91,7 +124,7 @@ export type StageOptions = {
   screen: HTMLElement;
   /** the layers box (server innerHTML) */
   box: HTMLElement;
-  /** hover and focus hold here (the tile's link, or the frame) */
+  /** hover and keyboard focus here make the frame scroll now (the tile's link, or the frame) */
   host: HTMLElement;
   sites: Shot[];
   sizes: string;
@@ -120,12 +153,21 @@ export class Stage {
   hover = false;
   focus = false;
   anim: Animation | null = null;
+  /**
+   * A frame waiting its turn that is hot (Core.syncHot): its own scroll, from where its page is
+   * to the end of its travel at its pace, resting there while the pointer or focus stays
+   */
+  hoverAnim: Animation | null = null;
+  /** its way back to the top once let go (a glide, or a fade as after a pass), while it runs */
+  private ret: { h: Animation; anims: Animation[] } | null = null;
   /** this pass's length, ms (the next site starts loading at 70% of it) */
   private D = 0;
   private next: { k: number; layer: HTMLElement; track: HTMLElement; img: HTMLImageElement; ready: Promise<boolean>; done: boolean } | null = null;
   private preTimer: ReturnType<typeof setTimeout> | undefined;
   private offs: (() => void)[] = [];
   onChange: () => void = () => {};
+  /** the pointer or keyboard focus arrived or left (Core.noteHot: before onChange) */
+  onHot: () => void = () => {};
 
   constructor(o: StageOptions) {
     this.o = o;
@@ -140,7 +182,11 @@ export class Stage {
       const w = bs ? bs.inlineSize : e.contentRect.width;
       const h = bs ? bs.blockSize : e.contentRect.height;
       // a resize mid-pass: this pass's distance is stale, so start the page again from its top
-      if (this.anim && (Math.abs(w - this.w) > 2 || Math.abs(h - this.h) > 2)) this.anim.cancel();
+      // (a hover scroll too: the core starts it again while the frame is still hot)
+      if (Math.abs(w - this.w) > 2 || Math.abs(h - this.h) > 2) {
+        this.anim?.cancel();
+        if (this.hoverAnim || this.ret) this.resetHover();
+      }
       this.w = w;
       this.h = h;
       this.onChange();
@@ -160,10 +206,12 @@ export class Stage {
       unwatch,
       onHover(o.host, (on) => {
         this.hover = on;
+        this.onHot();
         this.onChange();
       }),
       onFocusWithin(o.host, (on) => {
         this.focus = on;
+        this.onHot();
         this.onChange();
       }),
     );
@@ -174,6 +222,83 @@ export class Stage {
   }
   get shot() {
     return this.o.sites[this.index];
+  }
+  /** Under a fine pointer (motion-util onHover: a real mouse move) or keyboard focus: it scrolls now (Core) */
+  get hot() {
+    return this.hover || this.focus;
+  }
+  /** Scrolling under the pointer or going back to its top after it: never handed a pass meanwhile */
+  get busy() {
+    return Boolean(this.hoverAnim || this.ret);
+  }
+
+  /**
+   * A frame waiting its turn, hot: its page scrolls on from where it is to the end of the
+   * travel a pass would cover, at the frame's own pace with the pass's soft start, and rests
+   * there (fill). One transform on the track, as a pass; the core pauses and plays it.
+   */
+  startHover(): void {
+    if (this.busy || !this.w || !this.h) return;
+    const { travel } = this.need();
+    if (travel < 2) return; // the whole page fits the frame: nothing to scroll
+    const from = upOf(this.track);
+    const d = travel - from;
+    if (d < 2) return; // nothing below the first screen: it stays where it is
+    const v = (this.o.speed === "auto" ? autoSpeed(this.h) : this.o.speed) / 1000;
+    const { frames, ms } = glideOn(from, d, v);
+    this.hoverAnim = this.track.animate(frames, { duration: ms, fill: "forwards" });
+  }
+
+  /**
+   * Let go: back to the top, as a frame does after a pass. A glide when the pointer only
+   * passed over (a few px down), else out of sight: fade, jump, fade in. The core leaves a
+   * busy frame alone until it is back (onChange then).
+   */
+  endHover(): void {
+    const h = this.hoverAnim;
+    if (!h) return;
+    this.hoverAnim = null;
+    const y = upOf(this.track);
+    const ret: { h: Animation; anims: Animation[] } = { h, anims: [] };
+    this.ret = ret;
+    const done = () => {
+      if (this.ret !== ret) return;
+      this.ret = null;
+      this.onChange();
+    };
+    if (y <= GLIDE_PX) {
+      const g = this.track.animate([{ transform: ty(y) }, { transform: ty(0) }], { duration: GLIDE, easing: EASE_OUT });
+      h.cancel();
+      ret.anims.push(g);
+      void g.finished.then(done, () => {});
+      return;
+    }
+    h.pause();
+    const out = this.layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_OUT, easing: "ease-out", fill: "forwards" });
+    ret.anims.push(out);
+    void out.finished.then(
+      () => {
+        if (this.ret !== ret) return;
+        h.cancel();
+        const inn = this.layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_IN, easing: "ease-out" });
+        out.cancel();
+        ret.anims.push(inn);
+        void inn.finished.then(done, () => {});
+      },
+      () => {},
+    );
+  }
+
+  /** At once (reduced motion, a resize, unmount): no hover scroll, no way back under way, the page at its top */
+  resetHover(): void {
+    const r = this.ret;
+    this.ret = null;
+    if (r) {
+      r.h.cancel();
+      for (const a of r.anims) a.cancel();
+    }
+    this.hoverAnim?.cancel();
+    this.hoverAnim = null;
   }
 
   /** The current image has loaded and decoded (never start on a blank frame) */
@@ -232,7 +357,7 @@ export class Stage {
   /**
    * The next site starts loading only in the last 30% of this pass, counted
    * in the pass's own time: armed only while it plays (Core.applyPlayState),
-   * with the time left, and cleared whenever it stops (hover, Pause,
+   * with the time left, and cleared whenever it stops (Pause, another frame hot,
    * offscreen, a hidden tab), so nothing loads for a frame nobody watches.
    */
   arm() {
@@ -311,6 +436,7 @@ export class Stage {
   destroy() {
     this.disarm();
     this.anim?.cancel();
+    this.resetHover();
     this.track.style.willChange = "";
     for (const off of this.offs) off();
   }
@@ -332,6 +458,11 @@ export class Core {
    * `onPass` fires after each pass and its site change.
    */
   onPass: (() => void) | null = null;
+  /**
+   * Fires when a frame of this group becomes hot or the last one lets go (the closing card
+   * holds its column meanwhile: one mover in the card)
+   */
+  onHot: ((hot: boolean) => void) | null = null;
   private loaded = false;
   private alive = true;
   private waiters: (() => void)[] = [];
@@ -340,6 +471,16 @@ export class Core {
   /** paused by a hard hold (offscreen, hidden tab, budget), not by the pointer or Pause */
   private pausedHard = false;
   private owner: Stage | null = null;
+  /**
+   * The frame under a fine pointer or keyboard focus (the last one to arrive): it scrolls now,
+   * whoever's turn it is (founder, 2 Oct 2026: "furnixr website when hovered is not scrolling
+   * on its own"). The pass under way, when it is that frame's, plays on (straight past its
+   * top hold) and rests at the end while the frame stays hot; a frame waiting its turn scrolls
+   * on its own (Stage.startHover) while the group's pass eases to a stop where it is, and on
+   * leave it goes back to its top and the pass carries on from that same spot. Never under
+   * the group's Pause, reduced motion, a still device or a hidden tab.
+   */
+  private hotStage: Stage | null = null;
   private offs: (() => void)[] = [];
   private budgetOff: (() => void) | null = null;
   private budgetEls = new Set<HTMLElement>();
@@ -365,7 +506,7 @@ export class Core {
 
   private gen = 0;
 
-  /** Boot: page visibility, window load. `off` (reduced motion, lite) keeps everything at the top. */
+  /** Boot: page visibility, window load. `off` (reduced motion, a still device: motionOff) keeps everything at the top. */
   start() {
     // a restart (React StrictMode mounts twice in dev) never leaves two loops running
     this.gen++;
@@ -410,6 +551,7 @@ export class Core {
     if (i < 0) this.stages.push(stage);
     else this.stages.splice(i, 0, stage);
     stage.onChange = () => this.poke();
+    stage.onHot = () => this.noteHot(stage);
     this.budgetEls.add(stage.o.screen);
     this.rebudget();
     this.poke();
@@ -418,11 +560,69 @@ export class Core {
       if (k >= 0) this.stages.splice(k, 1);
       this.budgetEls.delete(stage.o.screen);
       if (this.owner === stage) this.owner = null;
+      if (this.hotStage === stage) this.setHot(this.stages.find((s) => s.hot) ?? null);
       stage.destroy();
       this.rebudget();
       this.poke();
     };
   }
+
+  /** A frame's pointer or focus changed: the latest to arrive is the hot one (a poke follows) */
+  private noteHot(stage: Stage) {
+    if (stage.hot) this.setHot(stage);
+    else if (this.hotStage === stage) this.setHot(this.stages.find((s) => s.hot) ?? null);
+  }
+
+  private setHot(s: Stage | null) {
+    const was = this.hotStage !== null;
+    this.hotStage = s;
+    if (was !== (s !== null)) this.onHot?.(s !== null);
+  }
+
+  /** A hot frame may scroll now: motion allowed, the page loaded and shown, no Pause */
+  private hoverOk() {
+    const h = this.hold;
+    return !h.off && !h.hidden && !h.budget && !h.user && this.loaded;
+  }
+
+  /** The hot frame when it is not in the lane: a frame waiting its turn */
+  private foreignHot(lane: Stage[]): Stage | null {
+    const s = this.hotStage;
+    return s && !lane.includes(s) ? s : null;
+  }
+
+  /**
+   * Hover scrolls of frames waiting their turn (relay members): the hot one starts its own
+   * (once its page has decoded), any other lets go and goes back to its top; it plays only
+   * while a hot frame may scroll (paused under Pause, a hidden tab, the phone budget).
+   */
+  private syncHot(lane: Stage[]) {
+    const hot = this.foreignHot(lane);
+    for (const s of this.stages) {
+      if (s !== hot) {
+        s.endHover();
+        continue;
+      }
+      // a frame changing site after its pass (relay `pending`) starts once the new page is in
+      if (!s.hoverAnim && !s.busy && !this.pending.has(s) && this.hoverOk()) {
+        if (s.img.complete && s.img.naturalWidth > 0) s.startHover();
+        else if (!this.decoding.has(s)) {
+          // never on a blank frame: once it has decoded, look again (a page that won't load stays still)
+          this.decoding.add(s);
+          void s.decoded().then((ok) => {
+            this.decoding.delete(s);
+            if (ok) this.poke();
+          });
+        }
+      }
+      const a = s.hoverAnim;
+      if (!a) continue;
+      if (this.hoverOk() && s.ratio > 0) {
+        if (a.playState === "paused") a.play();
+      } else if (a.playState === "running") a.pause();
+    }
+  }
+  private decoding = new Set<Stage>();
 
   private rebudget() {
     if (!this.ownBudget) return;
@@ -447,6 +647,7 @@ export class Core {
     for (const s of this.stages) s.destroy();
     this.stages = [];
     this.owner = null;
+    this.setHot(null);
     this.pending.clear();
     this.poke();
   }
@@ -457,6 +658,7 @@ export class Core {
     for (const s of this.stages) {
       s.anim?.cancel();
       s.anim = null;
+      s.resetHover();
     }
   }
 
@@ -489,15 +691,24 @@ export class Core {
     return h.off || h.hidden || h.budget || !this.loaded;
   }
 
-  /** Paused (eased) by the pointer, keyboard focus or the Pause control; stopped offscreen */
+  /** The hot frame is in the lane (its pass is the one that runs) and may scroll now */
+  private laneHot(lane: Stage[]): boolean {
+    return this.hotStage !== null && lane.includes(this.hotStage) && this.hoverOk();
+  }
+
+  /**
+   * Paused (eased) by the Pause control, or while a frame waiting its turn scrolls under the
+   * pointer or focus; stopped offscreen. A lane frame under them plays on, past its top hold.
+   */
   private applyPlayState() {
     const lane = this.lane();
+    this.syncHot(lane);
     const anims = lane.map((s) => s.anim).filter((a): a is Animation => Boolean(a));
     if (!anims.length || !this.running) {
       for (const s of this.stages) s.disarm();
       return;
     }
-    const soft = this.hold.user || lane.some((s) => s.hover || s.focus);
+    const soft = this.hold.user || this.foreignHot(lane) !== null;
     // a hard stop only once the frame is fully off screen: at the edge (a frame grazing it while
     // the page scrolls) it keeps running, so it never flips between play and pause
     const hard = this.blocked() || !lane.some((s) => s.ratio > 0);
@@ -512,6 +723,17 @@ export class Core {
       }
       this.pausedHard = true;
       return;
+    }
+    // hot: no waiting at the top of the page, it scrolls now (the same spot: the hold shows the top)
+    if (!soft && this.laneHot(lane)) {
+      for (const s of lane) {
+        const a = s.anim;
+        if (a && (Number(a.currentTime) || 0) < s.o.holdTop) {
+          a.currentTime = s.o.holdTop;
+          // the next site's load time counts from here
+          s.disarm();
+        }
+      }
     }
     if (!soft) for (const s of lane) s.arm();
     if (this.pausedHard && !soft) {
@@ -554,26 +776,35 @@ export class Core {
   }
 
   private canStart(lane: Stage[]) {
+    // hot: whoever's turn it is, as soon as any of the frame shows
+    const hot = this.laneHot(lane);
     return (
       !this.blocked() &&
-      !this.hold.turn &&
+      (!this.hold.turn || hot) &&
       lane.length > 0 &&
       lane.every((s) => s.w > 0 && s.h > 0) &&
-      lane.some((s) => s.ratio >= 0.35) &&
+      lane.some((s) => s.ratio >= (hot ? 0.01 : 0.35)) &&
       !this.hold.user &&
-      !lane.some((s) => s.hover || s.focus)
+      // a frame waiting its turn is being read under the pointer or focus: nothing else starts
+      !this.foreignHot(lane) &&
+      !lane.some((s) => s.busy)
     );
   }
 
+  /** A relay member that may take the baton: in view, and not scrolling under the pointer or going back to its top */
+  private free(s: Stage) {
+    return s.ratio >= 0.35 && !s.busy;
+  }
+
   private pickOwner(): Stage | null {
-    const vis = this.stages.filter((s) => s.ratio >= 0.35);
+    const vis = this.stages.filter((s) => this.free(s));
     if (!vis.length) return null;
     if (!this.owner) return vis.reduce((a, b) => (b.area > a.area ? b : a));
     // the next visible member in page order after the last one
     const k = this.stages.indexOf(this.owner);
     for (let j = 1; j <= this.stages.length; j++) {
       const s = this.stages[(k + j) % this.stages.length];
-      if (s.ratio >= 0.35) return s;
+      if (this.free(s)) return s;
     }
     return this.owner;
   }
@@ -586,10 +817,16 @@ export class Core {
     const live = () => this.alive && gen === this.gen;
     while (live()) {
       if (this.mode === "relay") {
-        await this.wait(() => !live() || (!this.blocked() && this.stages.some((s) => s.ratio >= 0.35)));
+        await this.wait(() => !live() || (!this.blocked() && this.stages.some((s) => this.free(s))));
         if (!live()) return;
+        const was = this.owner;
         this.owner = this.pickOwner();
         if (!this.owner) continue;
+        // the turn moved on: a hot frame that just lost it (its pass cut short, a resize or the
+        // hand-over below as the page scrolls back) now waits its turn and must scroll on its own
+        // (syncHot); nothing else looks again until an input changes (2 Oct 2026: Tab back onto
+        // the home bento's E-commerce tile left its site still)
+        if (this.owner !== was) this.applyPlayState();
         await this.pending.get(this.owner);
       }
       const lane = this.lane();
@@ -628,6 +865,9 @@ export class Core {
       for (const s of lane) s.disarm();
       if (!live()) return;
       if (anims.some((a) => a.playState !== "finished")) continue; // cancelled (a resize, reduced motion)
+      // under the pointer or keyboard focus: the page rests at its end until it is let go
+      await this.wait(() => !live() || this.hold.off || this.hotStage === null || !lane.includes(this.hotStage));
+      if (!live()) return;
       // the next site must have decoded (it began loading at 70% of the pass)
       await Promise.all(lane.map((s) => s.nextReady()));
       const change = Promise.all(lane.map((s) => s.advance())).then(() => {});
@@ -635,7 +875,11 @@ export class Core {
         // the baton passes on while this frame changes site (or goes back to its top) and waits there
         const owner = lane[0];
         this.pending.set(owner, change);
-        void change.finally(() => this.pending.delete(owner));
+        void change.finally(() => {
+          this.pending.delete(owner);
+          // a frame hot meanwhile starts its own scroll now
+          if (this.hotStage === owner) this.poke();
+        });
         await new Promise((r) => setTimeout(r, 400));
       } else {
         await change;

@@ -15,6 +15,7 @@ import { aiVideos } from "@/content/ai-videos";
 import { TONES, type Look, type Pic } from "./looks";
 import { FilmVideo } from "./FilmVideo";
 import { cn } from "@/lib/cn";
+import type { WorkSlide } from "@/lib/work-slides";
 
 const CLOUD = "https://res.cloudinary.com/dihhxzfq3";
 
@@ -135,6 +136,34 @@ export function PicFill({
         />
       );
   }
+}
+
+/**
+ * One piece of this service's real work from the feed (src/lib/work-slides.ts), still, filling
+ * a sized, relative parent: the /services rows' thumbnails. Decorative by default (the row is a
+ * link that names the service).
+ */
+export function SlideFill({
+  slide,
+  sizes,
+  decorative = true,
+  className,
+}: {
+  slide: Pick<WorkSlide, "src" | "alt" | "focus">;
+  sizes: string;
+  decorative?: boolean;
+  className?: string;
+}) {
+  return (
+    <Image
+      src={slide.src}
+      alt={decorative ? "" : slide.alt}
+      fill
+      sizes={sizes}
+      className={cn("absolute inset-0 size-full object-cover", className)}
+      style={slide.focus ? { objectPosition: slide.focus } : undefined}
+    />
+  );
 }
 
 /** "Client · what" under real work; nothing under placeholders or colour tiles */

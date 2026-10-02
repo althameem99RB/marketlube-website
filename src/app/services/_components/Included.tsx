@@ -93,7 +93,8 @@ function Gallery({
   const first = cell(0, BIG) ?? <PicFill pic={big} look={look} sizes={BIG} />;
   // a Pause only where something moves (a cell with two or more pieces, or a living site from lg)
   const cellsMove = feed?.cells.some((c) => c.length > 1) ?? false;
-  const name = inSentence(service.name);
+  // mid-sentence: "e-commerce development" (inSentence keeps a capital before a hyphen)
+  const name = inSentence(service.name).replace(/^E-commerce\b/, "e-commerce");
   return (
     <div className={cn("grid-cols-2 gap-x-3 gap-y-5 max-sm:grid-cols-3 max-sm:gap-x-2", className)}>
       <div className="col-span-2 max-sm:col-span-1">

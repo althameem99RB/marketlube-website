@@ -10,6 +10,11 @@
  * ServiceCard variant="row"; the includes run shows its first three items
  * and "+N more" (all in the HTML; the full list is on the service page).
  * From md up nothing changes.
+ *
+ * Each row's picture is the service's newest real work (its work feed's
+ * first piece, src/lib/work-slides.ts: the fresh head rotates daily), a
+ * still: a new project or study shows up here with no change. A service
+ * with no real work (IT support) keeps looks.ts' cover.
  */
 import type { CSSProperties } from "react";
 import type { Service } from "@/content/types";
@@ -18,7 +23,8 @@ import { ServiceCard, SERVICE_ROW_SIZES } from "@/components/cards/ServiceCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { PILLAR_COPY } from "./service-meta";
 import { INK, TONES, lookFor } from "./looks";
-import { PicFill, WordTile } from "./pic";
+import { PicFill, SlideFill, WordTile } from "./pic";
+import { serviceSlides } from "@/lib/work-slides";
 import css from "./pillar.module.css";
 
 /**
@@ -74,6 +80,9 @@ export function PillarSection({ pillar, items }: { pillar: PillarKey; items: Ser
         {items.map((service) => {
           const look = lookFor(service);
           const more = service.deliverables.length - 3;
+          // the newest piece of this service's work (rotating daily) that suits a landscape thumbnail, else the look's cover
+          const feed = serviceSlides(service.slug, { salt: `pillar:${service.slug}`, head: 3, max: 3, perClient: 1 });
+          const lead = feed.find((x) => x.ratio >= 1) ?? feed[0];
           return (
             <li
               key={service.slug}
@@ -87,7 +96,13 @@ export function PillarSection({ pillar, items }: { pillar: PillarKey; items: Ser
                 className={`${css.row} max-md:py-2.5 max-md:[&_li]:inline max-md:[&_li]:after:mr-1.5 max-md:[&_ul]:block max-md:[&_ul]:leading-[1.45]`}
                 service={service}
                 accent={TONES[look.tone]}
-                visual={<PicFill pic={look.cover} look={look} sizes={SERVICE_ROW_SIZES} decorative />}
+                visual={
+                  lead ? (
+                    <SlideFill slide={lead} sizes={SERVICE_ROW_SIZES} />
+                  ) : (
+                    <PicFill pic={look.cover} look={look} sizes={SERVICE_ROW_SIZES} decorative />
+                  )
+                }
               />
             </li>
           );

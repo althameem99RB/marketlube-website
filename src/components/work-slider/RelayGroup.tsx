@@ -10,7 +10,7 @@
  * than one thing at a time, and nothing happens between changes.
  *
  * Asleep while the group's Pause is pressed, the tab is hidden, no cell is
- * in view, and always under reduced motion or on lite devices.
+ * in view, and always under reduced motion or on a still device (motionOff).
  */
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { MotionGroup, motionOff, onGroupHold, useMotionStore } from "./MotionGroup";

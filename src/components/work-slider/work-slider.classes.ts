@@ -14,6 +14,7 @@ const s: Readonly<Record<string, string>> = {
   cap: "ws-cap",
   chip: "ws-chip",
   chipKind: "ws-chipKind",
+  chipTop: "ws-chipTop",
   chips: "ws-chips",
   column: "ws-column",
   contain: "ws-contain",

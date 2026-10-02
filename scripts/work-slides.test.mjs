@@ -3,13 +3,25 @@
  *   node --experimental-strip-types --test scripts/work-slides.test.mjs
  * Live mode (what marketlube.in shows): VERCEL_ENV=production, NOINDEX unset.
  *   VERCEL_ENV=production node --experimental-strip-types --test scripts/work-slides.test.mjs
+ * Plain `node scripts/work-slides.test.mjs` works too: without type stripping (Node 22 has it
+ * behind the flag), the file runs itself again with the flag and exits with that run's code.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { register } from "node:module";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 import path from "node:path";
+
+if (!process.features.typescript) {
+  const run = spawnSync(
+    process.execPath,
+    ["--experimental-strip-types", "--no-warnings", ...process.execArgv, fileURLToPath(import.meta.url), ...process.argv.slice(2)],
+    { stdio: "inherit" },
+  );
+  process.exit(run.status ?? 1);
+}
 
 const SRC = path.resolve(import.meta.dirname, "../src") + "/";
 // The app resolves "@/..." to src/ and imports siblings without an extension (bundler resolution)
@@ -187,16 +199,121 @@ test("uniforms are identity, not packaging; menus give unnamed films their own n
   for (const r of W.recentWork(DAY)) assert.notEqual(r.title, r.cat);
 });
 
-test("4:5 frames: portrait and square work first, the head kept", () => {
-  const n = W.navPreviews(["branding", "web-development"], DAY);
-  for (const k of ["branding", "web-development"]) {
-    const rows = n.services[k].map((i) => n.slides[i]);
-    const later = rows.slice(1).map((r) => r[4]);
-    const firstWide = later.findIndex((r) => r > 1.3);
-    if (firstWide >= 0) assert.ok(later.slice(firstWide).every((r) => r > 1.3), `${k}: ${later.join(", ")}`);
-  }
+test("4:5 frames (the phone sheet's Recent work): portrait and square work first, the head kept", () => {
   const f = W.frameFriendly([{ ratio: 1.6 }, { ratio: 1.6 }, { ratio: 0.8 }, { ratio: 1 }, { ratio: 1.5 }], 5);
   assert.deepEqual(f.map((x) => x.ratio), [1.6, 0.8, 1]);
+});
+
+test("menu sliders: the feed's head first, fresh clients before any repeats, one client never fills it", async () => {
+  // navPick: every fresh client's first piece, then each one's second, then older clients and the rest by turns
+  const p = (id, client, added) => ({ id, client, added });
+  const old = "2024-01-01";
+  const list = [p("a1", "A", DAY), p("a2", "A", DAY), p("a3", "A", DAY), p("b1", "B", DAY), p("o1", "Old", old), p("o2", "Old", old), p("u1", undefined, old)];
+  assert.deepEqual(W.navPick(list, 8, DAY).map((s) => s.id), ["a1", "b1", "a2", "o1", "u1", "a3", "o2"]);
+  // three: a1, b1, a2 would loop a2 back onto a1, so the next piece with another client ends it
+  assert.deepEqual(W.navPick(list, 3, DAY).map((s) => s.id), ["a1", "b1", "o1"]);
+  const { services } = await import(pathToFileURL(SRC + "content/services.ts").href);
+  const n = W.navPreviews(services.filter((s) => s.indexable !== false).map((s) => s.slug), DAY);
+  const feed = (k, slug) => W.slides({ [k]: [slug], exclude: W.hiddenIds() }, { salt: `menu:${slug}`, head: 1, max: 99, perClient: W.NAV_MAX }, DAY);
+  for (const k of ["services", "industries"]) {
+    for (const [slug, v] of Object.entries(n[k])) {
+      if (!Array.isArray(v)) continue;
+      const rows = v.map((i) => n.slides[i]);
+      const pool = feed(k, slug);
+      const picked = rows.map((r) => pool.find((s) => W.toClient(s).src === r[0]));
+      assert.ok(picked.every(Boolean), `${slug}: a piece outside its feed`);
+      const same = (a, b) => (a.client && b.client ? W.sameClient(a.client, b.client) : a.id === b.id);
+      // the head stays first (a row change shows the feed's own lead); only when nothing in the feed is
+      // fresh and one client (as the menu names it) holds most of it, that client's first piece opens, so
+      // the others' pieces stand between its pieces (real estate opens on Hiline)
+      const who = (s) => s.client ?? s.title;
+      const sameWho = (a, b) => (who(a) && who(b) ? W.sameClient(who(a), who(b)) : a.id === b.id);
+      const top = pool.find((s) => 2 * pool.filter((x) => sameWho(x, s)).length > pool.length);
+      const lead = top && !pool.some((s) => W.daysBetween(s.added, DAY) <= W.FRESH_DAYS) ? top : pool[0];
+      assert.equal(rows[0][0], W.toClient(lead).src, `${slug} opens on ${rows[0][1]}`);
+      // as many pieces as the item has, up to 8; fewer only where all that is left is the last piece's
+      // client or the first piece's (the slider loops), which would show back to back (it ends instead)
+      if (v.length !== Math.min(W.NAV_MAX, pool.length)) {
+        const left = pool.filter((s) => !picked.includes(s));
+        const ok = left.every((s) => sameWho(s, picked.at(-1)) || sameWho(s, picked[0]));
+        assert.ok(v.length < W.NAV_MAX && ok, `${slug}: ${v.length} of ${pool.length}`);
+      }
+      // every fresh client shows before any client shows twice; with two clients or more, one never fills it
+      const distinct = (list) => list.filter((s, i) => !list.slice(0, i).some((x) => same(x, s)));
+      const firstRepeat = picked.findIndex((s, i) => picked.slice(0, i).some((x) => same(x, s)));
+      const head = firstRepeat < 0 ? picked : picked.slice(0, firstRepeat);
+      const freshClients = distinct(pool.filter((s) => W.daysBetween(s.added, DAY) <= W.FRESH_DAYS));
+      if (freshClients.length <= W.NAV_MAX) for (const c of freshClients) assert.ok(head.some((s) => same(s, c)), `${slug}: ${c.client ?? c.id} only after a repeat`);
+      if (distinct(pool).length >= 2) assert.ok(distinct(picked).length >= 2, `${slug}: one client fills it`);
+    }
+  }
+});
+
+test("menu sliders: never one client twice in a row while another client still has a piece", () => {
+  const p = (id, client, added) => ({ id, client, added });
+  const old = "2024-01-01";
+  const ids = (list, n = 8) => W.navPick(list, n, DAY).map((s) => s.id);
+  // a fresh client's second piece would follow its first: the older client comes between them
+  assert.deepEqual(ids([p("h1", "H", DAY), p("h2", "H", DAY), p("b1", "B", old), p("c1", "C", old)]), ["h1", "b1", "h2", "c1"]);
+  // the slider loops, so with one other piece the second would meet the first at the loop: two pieces
+  assert.deepEqual(ids([p("h1", "H", DAY), p("h2", "H", DAY), p("b1", "B", old)]), ["h1", "b1"]);
+  // nothing fresh, one client holding most of it: that client opens, so the others stand between its pieces
+  assert.deepEqual(ids([p("b1", "B", old), p("h1", "H", old), p("h2", "H", old), p("h3", "H", old), p("c1", "C", old)]), ["h1", "b1", "h2", "c1"]);
+  assert.deepEqual(ids([p("b1", "B", old), p("h1", "H", old), p("h2", "H", old)]), ["h1", "b1"]);
+  // only the last piece's client left: the slider ends rather than show it back to back, and a last
+  // piece of the first piece's client goes too (it would follow its own client at the loop)
+  const tail = [p("y1", "Y", DAY), p("w1", "W", DAY), p("y2", "Y", DAY), p("y3", "Y", DAY), p("y4", "Y", DAY)];
+  assert.deepEqual(ids(tail), ["y1", "w1"]);
+  // one client only: all its pieces (its work is all there is)
+  assert.deepEqual(ids([p("m1", "M", old), p("m2", "M", old), p("m3", "M", old)]), ["m1", "m2", "m3"]);
+  // a last piece of the first piece's client moves back between two other clients, after every
+  // fresh client's first piece; with no such place, the next piece with another client ends it
+  assert.deepEqual(ids([p("a1", "A", DAY), p("b1", "B", DAY), p("a2", "A", DAY), p("c1", "C", old), p("d1", "D", old), p("a3", "A", DAY)]), ["a1", "b1", "a2", "c1", "a3", "d1"]);
+  assert.deepEqual(ids([p("a1", "A", DAY), p("b1", "B", DAY), p("c1", "C", DAY), p("a2", "A", DAY), p("b2", "B", DAY)], 4), ["a1", "b1", "c1", "b2"]);
+  // one client holding most of the work: the others' three pieces stand between three of its pieces
+  const many = [p("y1", "Y", DAY), p("y2", "Y", DAY), p("y3", "Y", DAY), p("y4", "Y", DAY), p("w1", "W", DAY), p("w2", "W", DAY), p("k1", "K", old)];
+  assert.deepEqual(ids(many, 7), ["y1", "w1", "y2", "w2", "y3", "k1"]);
+});
+
+test("menu sliders loop: no two neighbours share a client, the last piece and the first included (92 days)", async () => {
+  // MegaMenu steps (j + 1) % n, so the first piece follows the last; every day's rotation, both menus
+  // and the idle sliders, from the reference day until all of today's fresh work has aged out
+  const { services } = await import(pathToFileURL(SRC + "content/services.ts").href);
+  const slugs = services.filter((s) => s.indexable !== false).map((s) => s.slug);
+  const same = (a, b) => a === b || W.sameClient(a, b);
+  let mixed = 0;
+  for (let d = 0; d < 92; d++) {
+    const day = new Date(Date.parse(`${DAY}T00:00:00Z`) + d * 864e5).toISOString().slice(0, 10);
+    const n = W.navPreviews(slugs, day);
+    const sliders = [
+      ...["services", "industries"].flatMap((k) => Object.entries(n[k]).map(([slug, v]) => [`${k} ${slug}`, v])),
+      ...["services", "industries"].map((k) => [`idle ${k}`, n.idle[k]]),
+    ];
+    for (const [name, v] of sliders) {
+      if (!Array.isArray(v)) continue;
+      // the client as the menu names it (an unnamed piece: its own name)
+      const who = v.map((i) => n.slides[i][1]);
+      if (!who.some((c) => !same(c, who[0]))) continue; // one client: its work is all there is
+      mixed++;
+      const at = who.findIndex((c, i) => same(c, who[(i + 1) % who.length]));
+      assert.equal(at, -1, `${day} ${name}: ${who.join(" | ")} (${at === who.length - 1 ? "the loop" : `at ${at + 1}`})`);
+    }
+  }
+  assert.ok(mixed > 92 * 15, `${mixed} sliders with two clients or more`);
+});
+
+test("Google results (ranking proof crops) feed SEO only, as the client's Google result", () => {
+  const serp = lib.filter((s) => /\/serp-[a-z0-9-]+\.webp$/.test(s.src));
+  assert.ok(serp.length >= 5, `${serp.length} Google results`);
+  for (const s of serp) {
+    assert.equal(s.craft, "seo", s.id);
+    assert.equal(s.words, "Google result", s.id);
+    assert.deepEqual(s.services, ["seo"], s.id);
+    assert.match(s.label, / · Google result$/, s.label);
+    assert.ok(/^Google results for/.test(s.alt), s.alt);
+  }
+  const feed = W.serviceSlides("seo", { salt: "t", head: 3, max: 99, perClient: 99 }, undefined, undefined, DAY);
+  assert.ok(feed.filter((s) => s.words === "Google result").length >= 5, "SEO feed carries the Google results");
 });
 
 test("new work needs an `added` date (the content patch in work-slider-spec.md 2.9)", (t) => {
@@ -220,15 +337,39 @@ test("sites and captures: newest first, one per site, labels", () => {
   assert.equal(W.captureFor({ project: "healthy-sugar-company-ecommerce" })?.slug, "healthy-sugar");
 });
 
-test("nav previews: word blocks where there is no work, at most 5 slides, no duplicates", async () => {
+test("a page capture (a ranking guide) is pageCapture()'s alone: never in sites() or captureFor()", () => {
+  const all = W.sites({ salt: "t", max: 99 });
+  assert.ok(all.every((c) => !c.page), "a page capture in sites()");
+  // Clarix's own home page stays the study's capture everywhere else
+  assert.equal(W.captureFor({ caseStudy: "clarix" })?.slug, "clarix");
+  const guide = W.pageCapture({ caseStudy: "clarix", page: "/blog/clarix-kerala-best-bca-trivandrum" });
+  assert.equal(guide?.slug, "clarix-bca-trivandrum");
+  assert.equal(W.pageCapture({ caseStudy: "xale", page: "/blog/clarix-kerala-best-bca-trivandrum" }), undefined);
+});
+
+test("nav previews: word blocks where there is no work, at most 8 slides an item, no piece twice", async () => {
   const n = W.navPreviews(["performance-marketing", "branding", "it-support", "ai-video-production"], DAY);
   assert.ok(!Array.isArray(n.services["it-support"]), "IT support should be a word block");
-  assert.ok(Array.isArray(n.services.branding) && n.services.branding.length <= 5);
+  assert.ok(Array.isArray(n.services.branding) && n.services.branding.length <= W.NAV_MAX);
   assert.equal(new Set(n.slides.map((s) => s[0])).size, n.slides.length);
-  assert.ok(JSON.stringify(n).length < 8000, `nav payload ${JSON.stringify(n).length} bytes`);
+  // four items plus both idle sliders
+  assert.ok(JSON.stringify(n).length < 12000, `nav payload ${JSON.stringify(n).length} bytes`);
   const { services } = await import(pathToFileURL(SRC + "content/services.ts").href);
   const full = W.navPreviews(services.filter((s) => s.indexable !== false).map((s) => s.slug), DAY);
-  assert.ok(JSON.stringify(full).length < 8192, `full nav payload ${JSON.stringify(full).length} bytes`);
+  // /nav-previews.json, fetched once on the first menu intent (never in a page's HTML): about 4 KB gzip
+  assert.ok(JSON.stringify(full).length < 16384, `full nav payload ${JSON.stringify(full).length} bytes`);
+  for (const block of [...Object.values(full.services), ...Object.values(full.industries)]) {
+    if (Array.isArray(block)) {
+      assert.ok(block.length <= W.NAV_MAX && new Set(block).size === block.length, `slider ${block.join(",")}`);
+      assert.equal(new Set(block.map((i) => full.slides[i][0])).size, block.length, "an image twice in one slider");
+    }
+  }
+  // each menu's idle slider (no row lit): recent work, one piece per client
+  for (const k of ["services", "industries"]) {
+    const idle = full.idle[k];
+    assert.ok(idle.length >= 4 && idle.length <= W.NAV_MAX, `idle ${k}: ${idle.length}`);
+    assert.equal(new Set(idle.map((i) => full.slides[i][1])).size, idle.length, `idle ${k}: a client twice`);
+  }
   for (const k of ["healthcare", "jewellery", "beauty-wellness"]) assert.ok(!Array.isArray(n.industries[k]), k);
   // a word block's caption is one line in the mega preview (13 px type in a 264 px box, nowrap):
   // 38 characters at most, or it ends in an ellipsis (it-support read "…for teams i…")

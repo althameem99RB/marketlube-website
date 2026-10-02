@@ -7,10 +7,13 @@
  * second live client story that rotates daily, newest first (ZAJEL only
  * where linkable: components/case-studies/linkable). Every entry links to
  * its /case-studies page. Websites we built move (docs/progress/
- * work-slider-spec.md 4.5): Xale's home page scrolls in its house tile, the
+ * work-slider-spec.md 4.5): Xale's home page scrolls in its house tile,
+ * Clarix's row scrolls the very guide its #1 is for (2 Oct 2026), the
  * rotating client's site does too when it has a capture, and the stores'
  * browser windows scroll by themselves; one of them at a time (one
- * SiteScrollGroup), with one Pause under the list.
+ * SiteScrollGroup), with one Pause under the list. A card under the pointer
+ * or keyboard focus scrolls its own site at once, whoever's turn it is,
+ * every store alike (scroll-motion.ts hotStage, 2 Oct 2026).
  * Last, the live stores we built (content/showcase/ecommerce realStores,
  * max 3), each linking to /services/ecommerce-development#stores. They were
  * a separate home strip (EcommerceStrip); merged in here so the home keeps
@@ -27,7 +30,8 @@
  *
  * Server component; the only JS is <InView> arming a one-off CSS entrance
  * and the rail's progress bar (SwipeRailControls, phones only).
- * Honesty: checked vs reported rankings are labelled (content/case-studies).
+ * Honesty: checked, verified (seen on Google, with a dated screenshot in the
+ * case study) and reported rankings are labelled (content/case-studies).
  */
 import Image from "next/image";
 import Link from "@/components/ui/IntentLink";
@@ -42,7 +46,7 @@ import { MotionControl, MotionGroup } from "@/components/work-slider/MotionGroup
 import { caseStudies, getCaseStudy, homeProof, type CaseStudySlug, type HomeProofItem } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { realStores, type RealStore } from "@/content/showcase/ecommerce";
-import { captureFor, orderSlides, siteProps, type ClientSite } from "@/lib/work-slides";
+import { captureFor, orderSlides, pageCapture, siteProps, type ClientSite } from "@/lib/work-slides";
 import { cn } from "@/lib/cn";
 import s from "./ProofStory.module.css";
 import sc from "@/components/showcase/showcase.module.css";
@@ -99,6 +103,27 @@ function rotatingClient(shown: HomeProofItem[]): HomeProofItem | undefined {
 /** A living capture for a case study or a store project, desktop, in the section's group */
 const live = (c: ReturnType<typeof captureFor>, alt = false): ClientSite | undefined => (c ? siteProps(c, "desktop", { alt }) : undefined);
 
+/**
+ * A client row's living capture: the page's phone view. The row's picture is
+ * a narrow cell (about 166 x 187 px at 1440, 200 x 224 on a phone): a desktop
+ * page shows at an eighth of its size there, the phone view at nearly half,
+ * so its words (a guide's title, its college list) stay readable.
+ */
+const rowLive = (c: ReturnType<typeof captureFor>): ClientSite | undefined => (c ? siteProps(c, "mobile") : undefined);
+
+/**
+ * The page a row's ranking is for, scrolling: Clarix's "#1 for best bca
+ * colleges in trivandrum" row shows that very guide (the ranking's `page` in
+ * content/case-studies.ts; scripts/capture-sites.mjs captures it), so the
+ * claim beside the row and the page that moves agree. None when the ranking
+ * names no page or the page has no capture: the row keeps its still.
+ */
+function rankPage(p: HomeProofItem): ClientSite | undefined {
+  if (!isRank(p)) return undefined;
+  const page = getCaseStudy(p.slug)?.rankings.find((r) => r.query === p.proof.what && r.page)?.page;
+  return rowLive(page ? pageCapture({ caseStudy: p.slug, page }) : undefined);
+}
+
 /** A home row built from the case study's own card fields: its word tile, one-liner and cover */
 function fromCaseStudy(slug: CaseStudySlug): HomeProofItem | undefined {
   const cs = getCaseStudy(slug);
@@ -127,9 +152,10 @@ export function ProofStory() {
   const clients = [first, second].filter((p): p is HomeProofItem => Boolean(p));
   const stores = realStores.slice(0, 3);
   const count = house.length + clients.length + stores.length;
-  // living captures: Xale's home page, the rotating client's site, the stores (one scrolls at a time)
+  // living captures: Xale's home page, the page Clarix's ranking is for, the rotating client's site,
+  // the stores (one scrolls at a time)
   const houseLive = new Map(house.map((p) => [p.slug, p.slug === "xale" ? live(captureFor({ caseStudy: p.slug }), true) : undefined]));
-  const clientLive = new Map(clients.map((p, n) => [p.slug, n === 1 ? live(captureFor({ caseStudy: p.slug })) : undefined]));
+  const clientLive = new Map(clients.map((p, n) => [p.slug, n === 1 ? rowLive(captureFor({ caseStudy: p.slug })) : rankPage(p)]));
   const storeLive = new Map(stores.map((st) => [st.slug, live(captureFor({ project: st.href?.replace(/^\/work\//, "") }))]));
 
   return (
@@ -233,7 +259,8 @@ export function ProofStory() {
 }
 
 const HOUSE_SIZES = "(min-width: 1600px) 500px, (min-width: 768px) 31vw, (min-width: 640px) 32vw, 48vw";
-const CLIENT_SIZES = "(min-width: 1600px) 300px, (min-width: 768px) 22vw, (min-width: 640px) 32vw, 48vw";
+/** The client row's picture cell: 166 px at 1440, 188 at 1680 and up, 85 at 768; 200 px on phones (sm 205) */
+const CLIENT_SIZES = "(min-width: 1680px) 188px, (min-width: 768px) 12vw, (min-width: 640px) 32vw, 52vw";
 
 function House({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite }) {
   return (
@@ -279,8 +306,13 @@ function House({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite 
         <ArrowRight aria-hidden className={cn(s.nudge, "size-5 shrink-0")} />
       </h3>
       <span className="mt-2 block max-w-[50ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-2">{p.line}</span>
-      {p.reported ? (
-        <span className="mt-2 block max-w-[58ch] text-pretty text-[0.8125rem] leading-snug text-fg-3">{p.reported}</span>
+      {p.verified || p.reported ? (
+        // one small paragraph: the verified ranking (brighter), then what is only reported
+        <span className="mt-2 block max-w-[58ch] text-pretty text-[0.8125rem] leading-snug text-fg-3">
+          {p.verified ? <span className="text-fg-2">{p.verified}</span> : null}
+          {p.verified && p.reported ? " " : null}
+          {p.reported}
+        </span>
       ) : null}
     </Link>
   );
@@ -338,8 +370,13 @@ function Client({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite
             <span className="text-fg-3"> · {p.proof.source}</span>
           </span>
         ) : null}
-        {p.reported ? (
-          <span className="mt-1.5 block text-pretty text-[0.8125rem] leading-snug text-fg-3">{p.reported}</span>
+        {p.verified || p.reported ? (
+          // one small paragraph: the verified ranking (brighter), then what is only reported
+          <span className="mt-1.5 block text-pretty text-[0.8125rem] leading-snug text-fg-3">
+            {p.verified ? <span className="text-fg-2">{p.verified}</span> : null}
+            {p.verified && p.reported ? " " : null}
+            {p.reported}
+          </span>
         ) : null}
       </span>
     </Link>

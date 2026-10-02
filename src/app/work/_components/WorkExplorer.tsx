@@ -20,6 +20,13 @@
  * filter change swaps the list and fades it in with one CSS keyframe;
  * tiles rise once on first sight via a single IntersectionObserver that
  * never reads layout; images are lazy with slot-accurate `sizes`.
+ *
+ * Websites we built (the stores, Xale's and Clarix's ranking pages, the
+ * Skymark design) come alive in the "Real work" grid: their page scrolls
+ * over the tile's still after load (`live`, a server-rendered LiveSlot),
+ * one tile at a time and only in view, with the grid's quiet Pause in the
+ * section's header line. The island loads its runtime only then
+ * (LiveStillIsland), and remounts with a filter change.
  */
 import { Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "@/components/ui/IntentLink";
@@ -27,6 +34,8 @@ import { useSearchParams } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { ArrowRight, ChevronDown, X } from "lucide-react";
 import { ScrollTrigger } from "@/lib/gsap";
+import { LivePause } from "@/components/work-slider/LiveStill";
+import { LiveStillIsland } from "@/components/work-slider/LiveStillIsland";
 import { ProjectTile, type ProjectTileData } from "@/app/work/_components/ProjectTile";
 import { IndexList } from "@/app/work/_components/IndexList";
 import { CvDefer } from "@/components/case-studies/CvDefer";
@@ -43,6 +52,8 @@ export interface ExplorerItem extends ProjectTileData {
   industryLabel: string;
   /** server-rendered cover (poster for reels) — reused by the grid tile and the index preview */
   art: ReactNode;
+  /** a website we built, alive over the grid tile's cover (server-rendered LiveSlot) */
+  live?: ReactNode;
 }
 
 export interface FilterOption {
@@ -379,12 +390,23 @@ function ArchiveSection({
     return () => io.disconnect();
   }, [key]);
 
+  // websites we built among the tiles: they scroll over their stills, one at a time, under one Pause
+  const living = kind === "real" && items.some((i) => i.live);
+  const noteLine = <p className="max-w-[60ch] text-[0.875rem] leading-snug text-fg-3">{note}</p>;
   const header = (
     <>
       <h3 className="text-[1.125rem] font-medium tracking-[-0.01em] text-fg md:text-[1.25rem]">
         {title} <span className="tnum ml-1 text-fg-3">{count}</span>
       </h3>
-      <p className="max-w-[60ch] text-[0.875rem] leading-snug text-fg-3">{note}</p>
+      {living ? (
+        // the Pause ends the note's line (its width reserved from the first paint, so nothing moves)
+        <div className="flex items-center justify-between gap-6">
+          {noteLine}
+          <LivePause label="the site previews in this grid" />
+        </div>
+      ) : (
+        noteLine
+      )}
     </>
   );
   const grid = (
@@ -409,12 +431,14 @@ function ArchiveSection({
 
   if (kind === "real") {
     return (
-      <section aria-label={label} className={className}>
+      <section aria-label={label} className={className} data-live-group={living ? "" : undefined}>
         <div className="mb-6 flex flex-col gap-1 border-t border-line pt-4 md:mb-9 md:flex-row md:items-baseline md:justify-between md:gap-8">
           {header}
         </div>
         {grid}
         {more}
+        {/* a new list (a filter change) is a new set of living tiles: the island starts over */}
+        {living && <LiveStillIsland key={key} />}
       </section>
     );
   }
@@ -454,6 +478,7 @@ function ArchiveCell({ p, defer }: { p: Placed<ExplorerItem>; defer: boolean }) 
       <ProjectTile
         data={p.item}
         art={p.item.art}
+        live={p.item.live}
         size={p.feature ? "lg" : p.height === "S" ? "sm" : "md"}
         headingAs="h4"
         mediaClassName={p.media}

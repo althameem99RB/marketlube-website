@@ -7,13 +7,15 @@
 
 | Event | When | Parameters | Counts as |
 |---|---|---|---|
-| `generate_lead` | the contact form was accepted by the server | `market` (guessed), `services` (grow / brand / build / not-sure), `budget` (`not-given`) | **a lead** |
-| `whatsapp_click` | a tap on our WhatsApp number | `link_location` | lead intent (a proxy) |
+| `generate_lead` | the contact form was accepted by the server (email mode only, see below) | `market` (guessed), `services` (grow / brand / build / not-sure), `budget` (`not-given`) | **a lead** |
+| `whatsapp_click` | a tap on our WhatsApp number, or a brief the contact form handed to WhatsApp (`link_location` = `contact-form`) | `link_location` | lead intent (a proxy) |
 | `call_click` | a tap on a `tel:` link | `link_location` | lead intent (a proxy) |
 | `email_click` | a tap on a `mailto:` link | `link_location` | lead intent (a proxy) |
 | `share` | the blog's share-to-WhatsApp | `method`, `content_type`, `item_id` | **not** a lead |
 
-Clarity also receives a `lead` event on each accepted form.
+Clarity also receives a `lead` event on each accepted form (email mode).
+
+**WhatsApp mode (now).** Since 2 Oct 2026 the contact form's Send hands the brief to WhatsApp (`site.contact.mode` = `"whatsapp"` in `src/content/site.ts`): nothing reaches our server, so the form never fires `generate_lead` and writes no register row. Each brief shows as one `whatsapp_click` with `link_location` = `contact-form` (already a key event): intent, because the visitor still has to press send in WhatsApp. The chats that arrive are the leads, logged by hand in the register (`form` = `whatsapp`, `docs/launch/lead-register.md`). `generate_lead`, the Clarity `lead` event and the automatic register row come back when the mode goes back to `"email"` (Resend set up).
 
 ---
 
@@ -21,9 +23,9 @@ Clarity also receives a `lead` event on each accepted form.
 
 1. **Property.** analytics.google.com → Admin → Create → Property. Name `Marketlube (marketlube.in)`, time zone **India (GMT+05:30)**, currency **Indian rupee**. Business details: honest size band; objective "Generate leads".
 2. **Web stream.** Data streams → Web → `https://marketlube.in`, name `marketlube.in`. Copy the **Measurement ID** (`G-…`): this is `NEXT_PUBLIC_GA4_ID`.
-3. **Enhanced measurement** (the stream's gear): keep page views, scrolls, outbound clicks and file downloads. **Turn off "Form interactions"**: the site sends its own `generate_lead` only when the server accepts the lead, and GA4's automatic `form_submit` would count failed and fallback submissions too. Site search off (the site has none).
+3. **Enhanced measurement** (the stream's gear): keep page views, scrolls, outbound clicks and file downloads. **Turn off "Form interactions"**: the site counts the form itself (`whatsapp_click` with `link_location` `contact-form` in WhatsApp mode, `generate_lead` only when the server accepts the lead in email mode), and GA4's automatic `form_submit` would count invalid, failed and fallback submissions too. Site search off (the site has none).
 4. **Retention (#33).** Admin → Data collection and modification → Data retention → Event data retention **14 months**. Save. The privacy policy promises "no more than 14 months", and the default is 2 months, so this step is not optional.
-5. **Key events.** Admin → Data display → Events → "Create key event" (or mark the event once it has fired): `generate_lead`, `whatsapp_click`, `call_click`, `email_click`. **Not** `share`. In reports, count leads from `generate_lead` plus the register (`docs/launch/lead-register.md`); the three click events are intent, reported beside it and never added into "leads".
+5. **Key events.** Admin → Data display → Events → "Create key event" (or mark the event once it has fired): `generate_lead`, `whatsapp_click`, `call_click`, `email_click`. **Not** `share`. In reports, count leads from the register (`docs/launch/lead-register.md`), with `generate_lead` as the cross-check in email mode; in WhatsApp mode the form fires no `generate_lead`, and its briefs show as `whatsapp_click` (`contact-form`). The three click events are intent, reported beside the register and never added into "leads".
 6. **Custom dimensions** (Admin → Custom definitions → Create, scope Event): `market`, `services`, `link_location`. Without them the event parameters can't be used in reports.
 7. **Internal traffic.** On the office Wi-Fi, search "what is my IP" and note the address. Stream → Configure tag settings → Define internal traffic → rule `office`, IP address equals that address. Then Admin → Data filters → "Internal traffic" → leave it in **Testing** for a day, check in DebugView that office visits carry the filter, then set it **Active**. Add the founders' home IPs the same way if they work from home often.
 8. **AI assistants channel** (PRACTICES §8). Admin → Data display → Channel groups → Create new channel group, name `Marketlube channels` (it starts as a copy of the default). Add channel `AI assistants` with the condition **Source matches regex**:
@@ -39,7 +41,7 @@ Clarity also receives a `lead` event on each accepted form.
 
 1. clarity.microsoft.com → New project → name `marketlube.in`, site `https://marketlube.in`. Settings → Overview → copy the **Project ID**: this is `NEXT_PUBLIC_CLARITY_ID`. Skip the install snippet; the site loads Clarity itself after consent.
 2. **Google Analytics integration:** Settings → Setup → Google Analytics → connect the GA4 property above (same Google account). Clarity then adds session links to GA4.
-3. **Masking:** keep **Balanced** (the default). The contact form is masked in the site's code as well.
+3. **Masking:** keep **Balanced** (the default). The contact form is masked in the site's code as well, and no link on the page ever carries what a visitor typed: Clarity's click events record a clicked link's address whatever the masking, so the form's WhatsApp and email links point at the bare number and address, and the brief opens only when they are clicked.
 4. **IP blocking:** Settings → IP blocking → add the office IP from §1 step 7.
 5. Recordings are kept 30 days by Clarity (favourites longer). Nothing to change.
 
@@ -78,12 +80,12 @@ Both IDs are public by nature (they appear in every page's scripts). Send them t
 
 1. Private window on `https://marketlube.in/` → Accept → GA4 Realtime shows the visit; Clarity shows a live session within a few minutes.
 2. Another private window → Decline → nothing loads (the browser's network panel shows no `googletagmanager` or `clarity.ms` request).
-3. One real lead through `/contact` → the email arrives, the register row appears with source and market, and GA4 DebugView shows `generate_lead`.
+3. One real brief through `/contact` → WhatsApp opens to +91 90616 63675 with every field (name, needs, WhatsApp, email, page, message); DebugView shows `whatsapp_click` (`link_location` `contact-form`) and no `generate_lead`; send it, and log the chat in the register. (Email mode instead: the email arrives, the register row appears with source and market, and DebugView shows `generate_lead`.)
 4. Tap WhatsApp, call and email once each → `whatsapp_click`, `call_click`, `email_click` in DebugView.
 5. After 24 to 48 hours: the key events show under Reports → Engagement → Key events, and the "AI assistants" channel exists (it stays empty until someone arrives from an assistant).
 
 ## 7. What gets reported (monthly scorecard, `docs/launch/scorecard.md`)
 
-- **Leads:** register rows by `source` and `market`, with `generate_lead` as the GA4 cross-check. WhatsApp conversations and calls are logged by hand in the register (`form` = `whatsapp` or `call`), because a click is not a conversation.
+- **Leads:** register rows by `source` and `market`, with `generate_lead` as the GA4 cross-check in email mode. WhatsApp conversations (in WhatsApp mode, every contact-form brief too) and calls are logged by hand in the register (`form` = `whatsapp` or `call`), because a click is not a conversation; `whatsapp_click` with `link_location` `contact-form` counts briefs handed to WhatsApp, not chats that arrived.
 - **Organic share:** leads whose source is google / bing / an AI assistant with medium organic or referral.
 - **AI assistants:** sessions and key events in the "AI assistants" channel, next to the monthly prompt check (`docs/research/ai-prompts.md`).

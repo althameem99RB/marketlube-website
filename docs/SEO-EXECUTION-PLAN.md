@@ -116,7 +116,7 @@ The complete, prioritised list with file paths is in **`SEO-BUILD-BRIEF.md`**. S
 One master NAP string, pasted everywhere. **NAP citations:** GBP, Bing Places, Apple Business Connect, Justdial, magicpin, Facebook, Instagram, LinkedIn, WhatsApp Business. **B2B directories:** see Appendix B. Retire the Gmail address. Run a free citation scan first to find listings we do not know about.
 
 ### 4.4 Knowledge panel
-Identical facts everywhere; `sameAs` to every profile; both official sites named on `/about`, LinkedIn and Clutch once `.ae` is live; a Wikidata item once three independent references exist. An Indian trademark filing for "Marketlube" (classes 35 and 42) protects the name across `.in`, `.ae` and the parked `.com`.
+Identical facts everywhere; `sameAs` to every profile; both official sites named on `/about`, LinkedIn and Clutch once `.ae` is live; a Wikidata item once three independent references exist. An Indian trademark filing for "Marketlube" (classes 35 and 42) protects the name in India. Trademarks are territorial: the UAE needs its own filing (decide it with the day-180 gate), and the filing gives no claim on marketlube.com, which someone else holds (`citations.csv` C26).
 
 ---
 

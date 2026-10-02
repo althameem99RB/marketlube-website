@@ -1,9 +1,10 @@
 /**
- * The menus' real work as one static JSON file (/nav-previews.json): the mega menu's previews
- * and the phone sheet's "Recent work". Kept out of every page's HTML and RSC payload (it was
- * about 3 KB gz on each first load); the header fetches it once, on the first menu intent
- * (pointer on the nav, focus on a trigger, the Menu button: Header.tsx loadNavData). Rotates
- * daily with the pages (layout.tsx revalidate).
+ * The menus' real work as one static JSON file (/nav-previews.json): the mega menu's sliders
+ * (up to 8 pieces per service and industry, plus each menu's idle slider of recent work) and
+ * the phone sheet's "Recent work". Kept out of every page's HTML and RSC payload (about 4 KB
+ * gz); the header fetches it once, on the first menu intent (pointer on the nav, focus on a
+ * trigger, the Menu button: Header.tsx loadNavData). Rotates daily with the pages (layout.tsx
+ * revalidate).
  *
  * A landscape piece the menu's 4:5 frame shows whole carries its mat: its own top and bottom
  * edge colours, sampled once per picture by scripts/agent-tools/nav-preview-colors.mjs (the

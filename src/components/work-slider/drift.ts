@@ -48,8 +48,9 @@ const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi 
 const ease = (dt: number, tau: number) => 1 - Math.exp(-dt / tau);
 
 /**
- * hover, pause, turn (a group that runs one continuous mover at a time):
- * eased out and back in by short compositor animations, never the ticker.
+ * hover, pause, turn (a group that runs one continuous mover at a time),
+ * idle (no input for a while: the closing card): eased out and back in by
+ * short compositor animations, never the ticker.
  * focus: keyboard, set by focusItem (the focused piece eases to mid-frame on
  * the ticker). budget (phones): a hard stop.
  */
@@ -129,7 +130,8 @@ export function createDrift({
   let written = "";
   let leaned = "";
 
-  const held = () => holds.hover || holds.focus || holds.pause || holds.budget || holds.turn || holds.drag;
+  // idle too: without it a turn let go during idle (the closing card) set the column drifting until the next input
+  const held = () => holds.hover || holds.focus || holds.pause || holds.budget || holds.turn || holds.idle || holds.drag;
   const running = () => visible && !hidden;
   const wrap = (v: number) => {
     v %= W;
@@ -527,7 +529,7 @@ export function createDrift({
       // a hard stop where it is: the compositor animation pauses, nothing ticks
       stopGlide();
       stopTick();
-      if (!anim && !(holds.hover || holds.focus || holds.pause || holds.turn || holds.drag)) toIdle();
+      if (!anim && !(holds.hover || holds.focus || holds.pause || holds.turn || holds.idle || holds.drag)) toIdle();
       anim?.pause();
     } else if (held()) {
       thaw(); // still held by hover, focus or Pause: asleep, as those holds leave it

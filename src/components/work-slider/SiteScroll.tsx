@@ -11,8 +11,9 @@
  * One Web Animations transform per pass (hold the first screen, a calm
  * reader's scroll, hold the end, fade back to the top). It starts only when
  * 35% in view, after window load and once its image has decoded; it pauses
- * offscreen, in hidden tabs, on hover (eased) and keyboard focus, and on its
- * Pause control. Reduced motion and lite devices see the top of the page,
+ * offscreen, in hidden tabs and on its Pause control (eased); under the
+ * pointer or keyboard focus it scrolls at once and rests at the end.
+ * Reduced motion and still devices see the top of the page,
  * still. Lazy, exact `sizes`, width and height from the manifest: never the
  * LCP, no layout shift.
  */

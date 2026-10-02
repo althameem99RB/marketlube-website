@@ -152,7 +152,10 @@ const MAX_BAND_PX = 16_000;
  * site is ours and still our design (sources in docs/research). expect:
  * text that only our design shows (a missing match skips the capture);
  * expectSelector: an element only our build has. caseStudy / project: the
- * pages on marketlube.in, only once they exist. gate: "zajel" keeps it behind
+ * pages on marketlube.in, only once they exist. page: the path of the one
+ * page captured when it is not the home page (a ranking guide); a page
+ * capture never feeds the site lists (src/lib/work-slides.ts sites() and
+ * captureFor()), only pageCapture({ caseStudy, page }). gate: "zajel" keeps it behind
  * ZAJEL_LINKABLE. hold: a reason to keep it off the live site for now.
  * withdrawn: a reason the capture may not exist at all (a privacy problem in
  * the page itself): the site is never captured, the manifest never carries
@@ -174,6 +177,11 @@ const MAX_BAND_PX = 16_000;
  * prepare(page, device, phase) and
  * beforeShot(page, device) for steps no rule covers. Never let a hook click a
  * link: a capture that ends on another page is thrown away.
+ * length ({ desktop: { minOut, maxOut, hi? }, mobile: ... }, image px): a
+ * shorter cut than the device's for a page that only plays in tiles (a tile
+ * scrolls at most four of its own heights), so its files stay small; hi:
+ * null drops the desktop 2x file (a page only ever shown in frames up to
+ * 600 CSS px wide never loads it).
  */
 const SITES = [
   {
@@ -213,6 +221,80 @@ const SITES = [
       desktop:
         "The clarixeducation.com home page on a desktop: 'Find Your Perfect College, Course & Career in India' over a library, then study destinations, streams, college comparison cards, exam dates, the career hub, guides, FAQs and the enquiry form",
       mobile: "The clarixeducation.com home page on a phone: the college search, study destinations, streams, college comparison cards, exam dates and the career hub",
+    },
+  },
+  {
+    // One page, not the home page (`page`): the guide that ranks #1 for "best bca colleges in
+    // trivandrum" in our search check (content/case-studies.ts, clarix.rankings). The home page's
+    // "From the house of" Clarix row scrolls it, so the claim beside the row is the page that moves
+    // (2 Oct 2026). A page capture never feeds sites() or captureFor(): pageCapture() finds it.
+    slug: "clarix-bca-trivandrum",
+    brand: "Clarix Education",
+    url: "https://www.clarixeducation.com/blog/clarix-kerala-best-bca-trivandrum",
+    page: "/blog/clarix-kerala-best-bca-trivandrum",
+    domain: "clarixeducation.com",
+    href: "https://www.clarixeducation.com/blog/clarix-kerala-best-bca-trivandrum",
+    work: "Designed, built and ranked by Marketlube",
+    evidence:
+      "A guide on the Clarix site we designed, built and rank (FOUNDER-CHECKLIST B10; see the clarix entry). Our search check of 28 Sep 2026 found it #1 of 9 results for \"best bca colleges in trivandrum\" (content/case-studies.ts, clarix.rankings). No credit on the site.",
+    caseStudy: "clarix",
+    expect: [/Clarix/i, /BCA/i, /Trivandrum/i],
+    // the same bands as the home page, wherever the guide repeats them (no match = nothing dropped)
+    drop: ["Students Helped Monthly", "What Students Say"],
+    edits: "Clarix's own figures band and its students' reviews would be left out as on the home page (docs/research/clarix.json, note 4); the guide showed neither on 2 Oct 2026",
+    alt: {
+      desktop:
+        "The Clarix guide 'Best BCA Colleges in Trivandrum, Kerala 2026' on a desktop: the title on a purple band, then the six colleges from University College TVM to the College of Applied Science TVM, the admission process, why study in Trivandrum, similar articles, the enquiry form and the footer",
+      mobile:
+        "The Clarix guide 'Best BCA Colleges in Trivandrum, Kerala 2026' on a phone: the title on a purple band, then the six colleges from University College TVM to the College of Applied Science TVM, the admission process and why study in Trivandrum",
+    },
+  },
+  {
+    // One page (`page`) of our own product's site: the comparison page that ranks on Google's first
+    // page for "best study abroad industry crm" (docs/research/ranking-evidence/2026-10-02, #5). Its
+    // stills show on /work (the Xale SEO project) and the SEO service page (founder R5, 2 Oct 2026).
+    // It plays only in tiles: a short cut (`length`)
+    slug: "xale-study-abroad-crm",
+    brand: "Xale CRM",
+    url: "https://www.xale.in/best-study-abroad-crm",
+    page: "/best-study-abroad-crm",
+    domain: "xale.in",
+    href: "https://www.xale.in/best-study-abroad-crm",
+    work: "Our own product, built by the team behind Marketlube",
+    evidence:
+      "A page of xale.in, our own product's site (see the xale entry): the best study abroad CRM page, on Google's first page for \"best study abroad industry crm\" in the founder's search of 2 Oct 2026 (docs/research/ranking-evidence/2026-10-02, #5).",
+    caseStudy: "xale",
+    expect: [/study\s+abroad/i, /Xale/],
+    length: { desktop: { minOut: 2400, maxOut: 3600 }, mobile: { minOut: 3600, maxOut: 5600 } },
+    alt: {
+      desktop:
+        "The best study abroad CRM page on xale.in on a desktop: 'Best study abroad CRM software in India for 2026: Xale CRM, with 10 tools compared' on a dark green panel, then the verdict, ten reasons from a follow-up for every role to built for volume, and who builds Xale CRM",
+      mobile:
+        "The best study abroad CRM page on xale.in on a phone: 'Best study abroad CRM software in India for 2026: Xale CRM, with 10 tools compared' on a dark green panel, then the verdict and the first reason, a follow-up for every role",
+    },
+  },
+  {
+    // One page (`page`) of our own product's site: the Hyderabad location page, #2 in our check for
+    // "study abroad crm software hyderabad" (docs/research/xale.json). Its still opens the SEO service
+    // page's hero wall on some days (the feed rotates). Only ever in tiles up to 540 px wide: a short
+    // cut and no 2x file (`length`, hi: null)
+    slug: "xale-hyderabad",
+    brand: "Xale CRM",
+    url: "https://www.xale.in/locations/hyderabad",
+    page: "/locations/hyderabad",
+    domain: "xale.in",
+    href: "https://www.xale.in/locations/hyderabad",
+    work: "Our own product, built by the team behind Marketlube",
+    evidence:
+      "A page of xale.in, our own product's site (see the xale entry): the Hyderabad location page, #2 of 9 for \"study abroad crm software hyderabad\" in our search check of 28 Sep 2026 (docs/research/xale.json).",
+    caseStudy: "xale",
+    expect: [/Hyderabad/i, /Xale/],
+    length: { desktop: { minOut: 2400, maxOut: 3600, hi: null }, mobile: { minOut: 3600, maxOut: 5600 } },
+    alt: {
+      desktop:
+        "The Hyderabad location page on xale.in on a desktop: 'CRM Software in Hyderabad for Study Abroad Consultants and US Admissions Teams', the key takeaways, the US consulate and the master's route, the dates and documents of a US student file, Telangana's overseas scholarships and what Hyderabad teams need from a CRM",
+      mobile:
+        "The Hyderabad location page on xale.in on a phone: 'CRM Software in Hyderabad for Study Abroad Consultants and US Admissions Teams', the key takeaways, then the US consulate and the master's route",
     },
   },
   {
@@ -1410,7 +1492,9 @@ async function reviewCrops(sharp, buf, dir, name, dev) {
 /* ———————————————————————————— one capture ———————————————————————————— */
 
 async function captureOne(browser, sharp, site, devName, opts) {
-  const dev = DEVICES[devName];
+  // a site's own `length` (image px) replaces the device's cut limits: a page that only ever plays
+  // in tiles is cut shorter, so its files stay small
+  const dev = { ...DEVICES[devName], ...(site.length?.[devName] ?? {}) };
   const chromeVersion = browser.version();
   const ua = dev.mobile
     ? `Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVersion} Mobile Safari/537.36`
@@ -1715,7 +1799,8 @@ function readManifest() {
 const HEADER = `/**
  * Living website captures: the home page of every website Marketlube built
  * that is still our design, captured whole for the SiteScroll component
- * (docs/progress/site-scroll-api.md, FOUNDER-CHECKLIST H19).
+ * (docs/progress/site-scroll-api.md, FOUNDER-CHECKLIST H19). A few rows
+ * capture one other page a placement needs (\`page\`: a ranking guide).
  *
  * GENERATED by scripts/capture-sites.mjs. Brand, work, evidence, edits and
  * alt text live in its SITES table: edit them there, then rewrite this file
@@ -1807,6 +1892,12 @@ export type SiteCapture = {
   caseStudy?: string;
   /** /work/<slug> when that project exists */
   project?: string;
+  /**
+   * The path of the one page captured when it is not the home page (a
+   * ranking guide). Never in the site lists (work-slides.ts sites() and
+   * captureFor()): pageCapture({ caseStudy, page }) finds it.
+   */
+  page?: string;
   /** Show only when the matching switch allows it (see above) */
   gate?: "zajel";
   /** Keep off the live site until the founder clears it; the reason */
@@ -1875,6 +1966,7 @@ function writeManifest(results, date) {
       work: site.work,
       ...(site.caseStudy ? { caseStudy: site.caseStudy } : {}),
       ...(site.project ? { project: site.project } : {}),
+      ...(site.page ? { page: site.page } : {}),
       ...(site.gate ? { gate: site.gate } : {}),
       ...(site.hold ? { hold: site.hold } : {}),
       desktop: shots.desktop,
