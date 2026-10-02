@@ -16,17 +16,21 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { NEEDS, type NeedValue } from "./needs";
 import s from "./need.module.css";
 
+/** Each block's line ("Ads, social, SEO"): one source with the brief's text (needs.ts) */
+const BLURB = Object.fromEntries(NEEDS.map((n) => [n.value, n.blurb])) as Record<NeedValue, string>;
+
 /** How each need looks: the word on the block, its blurb and its colours */
 export const NEED_LOOK: Record<NeedValue, { word: string; blurb: string; fill: string; ink: string; quiet: string }> = {
-  grow: { word: "grow", blurb: "Ads, social, SEO", fill: "#c6f432", ink: "#0b0d12", quiet: "#c6f432" },
-  brand: { word: "brand", blurb: "Identity, packaging, video", fill: "#ff6b2c", ink: "#0b0d12", quiet: "#ff6b2c" },
-  build: { word: "build", blurb: "Websites, CRMs, apps", fill: "#4cc9ff", ink: "#0b0d12", quiet: "#4cc9ff" },
+  grow: { word: "grow", blurb: BLURB.grow, fill: "#c6f432", ink: "#0b0d12", quiet: "#c6f432" },
+  brand: { word: "brand", blurb: BLURB.brand, fill: "#ff6b2c", ink: "#0b0d12", quiet: "#ff6b2c" },
+  build: { word: "build", blurb: BLURB.build, fill: "#4cc9ff", ink: "#0b0d12", quiet: "#4cc9ff" },
   // white on indigo 8.7:1; the quiet outline in #9d8fff (7.5:1 on the page)
-  "not-sure": { word: "not sure", blurb: "Help me choose", fill: "#280cf2", ink: "#ffffff", quiet: "#9d8fff" },
+  "not-sure": { word: "not sure", blurb: BLURB["not-sure"], fill: "#280cf2", ink: "#ffffff", quiet: "#9d8fff" },
 };
 
 export const NEED_VALUES = NEEDS.map((n) => n.value);
@@ -171,7 +175,13 @@ export const sendButtonCls =
 export const sendQuietCls =
   "border-[1.5px] border-[#0b0d12]/25 bg-transparent text-[#0b0d12] hover:border-[#0b0d12]/60 hover:bg-[#0b0d12]/[0.05]";
 
-export function SendLabel({ text = "Send brief" }: { text?: string }) {
+/**
+ * Send's words, the same in the form and the placeholder: in WhatsApp mode
+ * (site.contact.mode) Send opens WhatsApp with the brief typed in, so it says so
+ */
+export const SEND_TEXT = site.contact.mode === "whatsapp" ? "Send on WhatsApp" : "Send brief";
+
+export function SendLabel({ text = SEND_TEXT }: { text?: string }) {
   return (
     <span className="relative flex items-center gap-2">
       {text}

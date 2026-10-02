@@ -3,12 +3,20 @@
  * zero JS; no slab, no numbers, no badges. Phones: each step is a row with
  * its "when" on the left; md and lg: the heading, then three columns; xl:
  * the heading on the left and the three steps beside it (at lg the left
- * column is too narrow and "What" sat alone on its line).
+ * column is too narrow and "What" sat alone on its line). The first step
+ * follows site.contact.mode: in WhatsApp mode the brief reaches us as the
+ * WhatsApp message the visitor sends (the moment they send it; the row's
+ * "within one working day" is the reply).
  */
+import { site } from "@/content/site";
+
 const STEPS = [
   {
     when: "Within one working day",
-    what: "A strategist reads your brief and replies, on WhatsApp or by email.",
+    what:
+      site.contact.mode === "whatsapp"
+        ? "A strategist reads your brief on WhatsApp and replies there or by email."
+        : "A strategist reads your brief and replies, on WhatsApp or by email.",
   },
   {
     when: "When it suits you",

@@ -18,8 +18,15 @@
  *  3. Events (sent only while consent is "granted" and a tag is loaded): one
  *     delegated click listener for our WhatsApp number (wa.me/<digits>) →
  *     whatsapp_click, share-to-WhatsApp (wa.me/?text=) → share, tel: →
- *     call_click, mailto: → email_click, each with link_location; window
- *     "ml:lead" (fired by the contact form on success) → generate_lead
+ *     call_click, mailto: → email_click, each with link_location (a link
+ *     marked data-track-skip is not counted); window "ml:whatsapp" (fired by
+ *     the contact form when Send hands the brief to WhatsApp, the form's
+ *     WhatsApp mode) → whatsapp_click { link_location: "contact-form" }: intent,
+ *     not a lead, because nobody has pressed send yet. It counts once per
+ *     handoff: the submit button is no link, so the click listener never sees
+ *     it, and the handoff tile's "Open WhatsApp" link is data-track-skip.
+ *     Window "ml:lead" (fired by the contact form when the server accepted
+ *     the brief, the form's email mode) → generate_lead
  *     { market, services, budget } and a Clarity "lead" event (since the 30 Sep
  *     2026 contact redesign: market is guessed from the phone code or email
  *     ending, services are the need picks grow / brand / build / not-sure,
@@ -208,7 +215,7 @@ export function AnalyticsClient({ host, ga4Id, clarityId }: { host: string; ga4I
         return;
       }
       const a = target.closest("a[href]");
-      if (!a) return;
+      if (!a || a.hasAttribute("data-track-skip")) return;
       const href = a.getAttribute("href") ?? "";
       const where = { link_location: linkLocation(a), page_path: window.location.pathname };
       if (WHATSAPP_CONTACT.some((re) => re.test(href))) track("whatsapp_click", where);
@@ -229,13 +236,22 @@ export function AnalyticsClient({ host, ga4Id, clarityId }: { host: string; ga4I
       if (granted()) window.clarity?.("event", "lead");
     };
 
+    /** The contact form handed a brief to WhatsApp (WhatsApp mode): intent, never generate_lead */
+    const onHandoff = (e: Event) => {
+      const d = ((e as CustomEvent).detail ?? {}) as { location?: unknown };
+      const where = typeof d.location === "string" && d.location ? d.location.slice(0, 100) : "contact-form";
+      track("whatsapp_click", { link_location: where, page_path: window.location.pathname });
+    };
+
     window.mlConsent = { open: openConsent, get: readConsent };
     window.addEventListener(CONSENT_EVENT, onConsent);
     window.addEventListener("ml:lead", onLead);
+    window.addEventListener("ml:whatsapp", onHandoff);
     document.addEventListener("click", onClick, { capture: true });
     return () => {
       window.removeEventListener(CONSENT_EVENT, onConsent);
       window.removeEventListener("ml:lead", onLead);
+      window.removeEventListener("ml:whatsapp", onHandoff);
       document.removeEventListener("click", onClick, { capture: true });
     };
   }, [host, ga4Id, clarityId]);

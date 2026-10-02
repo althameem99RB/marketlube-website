@@ -66,6 +66,9 @@ export const countableStats: readonly SiteStat[] = [
   { value: 14, suffix: "", label: "Services" },
 ];
 
+/** Where the /contact form's Send goes: see `site.contact.mode` */
+export type ContactMode = "whatsapp" | "email";
+
 export const site = {
   name: "Marketlube",
   legalName: "Marketlube",
@@ -77,6 +80,23 @@ export const site = {
   phone: "+91 90616 63675",
   phoneHref: "tel:+919061663675",
   whatsapp: "https://wa.me/919061663675",
+  /**
+   * The /contact form's Send, one line to switch (founder, 2 Oct 2026: "for
+   * forms, instead of submit to mail, when clicked on submit, give that
+   * enquiry to whatsapp with all details and services from the form").
+   *  · "whatsapp" (now, while no mail line is set up): Send opens WhatsApp to
+   *    `whatsapp` above with the whole brief typed in, and the visitor presses
+   *    send there. Nothing goes to our server; the page shows "Open WhatsApp"
+   *    and "Prefer email?" (a pre-filled mailto) in case nothing opened.
+   *  · "email": Send posts the brief to /api/contact (Resend), and offers it
+   *    pre-filled on WhatsApp and email when the server can't send. Switch
+   *    back once RESEND_API_KEY and CONTACT_FROM_EMAIL are set in Production.
+   * The /contact copy (Send label, "What happens next") and the privacy
+   * policy's form passages (how a brief reaches us, what it carries, who
+   * handles it) follow this setting; bump the policy's UPDATED date when a
+   * switch ships.
+   */
+  contact: { mode: "whatsapp" as ContactMode },
   founded: 2022,
   /**
    * Master NAP (BRIEF A5, PRACTICES §1.6): matches the "Marketlube" Maps
