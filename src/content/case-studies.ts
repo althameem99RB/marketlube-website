@@ -4710,6 +4710,9 @@ const tasheel: CaseStudy = {
         kind: "screenshot",
         alt: "A frame from a presenter reel: an adult presenter on a dark studio set with a Malayalam caption",
         caption: "a presenter reel we shot for the academy",
+        // the caption sits at 11 to 19% of the frame's height: a crop from the top keeps both lines
+        // whole, under a tile's top chip, with the presenter below them (menu, wall and sliders crop it)
+        position: "center top",
       },
     },
     {

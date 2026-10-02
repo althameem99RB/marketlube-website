@@ -14,10 +14,12 @@
  *    `transform` (every card keeps its width, so a flight is compositor
  *    work only) from known coordinates (FLIP without measuring the DOM).
  *    Each shuffle also brings in the next pieces of the work queue: they
- *    are fetched and decoded in idle time beforehand, put on cards that are
- *    off screen at that moment, and dealt centre stage. The page carries
- *    the queue's first few pieces; the rest is /wall-deck.json, fetched
- *    once the page has settled.
+ *    are fetched and decoded in idle time beforehand, put on cards of their
+ *    own shape that are off screen at that moment, and dealt centre stage
+ *    (newest first). Beyond a phone the first two of every shape decode
+ *    ahead too, so every deal finds new work for whichever cards are off
+ *    screen (see preparePlan). The page carries the queue's first few
+ *    pieces; the rest is /wall-deck.json, fetched once the page has settled.
  *  - auto-shuffle: about every 7 s (8 s on phones) of time the wall is
  *    actually watched: only after the page has loaded and gone idle (never
  *    before the largest paint), while the hero is on screen and the tab
@@ -127,6 +129,8 @@ const AUTO_RUN = 12;
 /** Pieces a deal brings in (phones show about half the cards a laptop does) */
 const SWAP = 8;
 const SWAP_PHONE = 5;
+/** Beyond a phone, pieces of every shape decoded ahead besides the next in line (see preparePlan) */
+const SHAPE_AHEAD = 2;
 /** Distinct films the wall may load in one visit (see the header) */
 const FILM_CAP = 6;
 const FILM_CAP_PHONE = 3;
@@ -217,13 +221,29 @@ export function startWall(h: WallHost): WallEngine {
   const films = new Set<string>();
   let settled = false;
 
-  /** Decode the next pieces in idle time (the srcset and sizes their card will ask for) */
+  /**
+   * Decode the next pieces in idle time (the srcset and sizes their card will ask for): the next in
+   * line and, beyond a phone, the first SHAPE_AHEAD of every shape. A deal puts a piece only on a
+   * card of its own shape that is off screen. A laptop sees most of the wall: at its first deal the
+   * cards off screen are the outer ring of the first paint, which deals the newest work (mostly wide)
+   * centre stage, and the next in line are often all wide too (2 Oct: ten wide pieces and not one
+   * wide card off screen at 1440x900, so the first deal brought nothing new). A phone sees about a
+   * third of the wall, with cards of every shape off screen at each deal: the next in line are
+   * enough there. Never more than 3 x SHAPE_AHEAD beyond the next in line (they hold some shape
+   * twice at least).
+   */
   const preparePlan = () => {
-    const want = (phoneMq.matches ? SWAP_PHONE : SWAP) + 2;
+    const phone = phoneMq.matches;
+    const want = (phone ? SWAP_PHONE : SWAP) + 2;
+    const each = phone ? 0 : SHAPE_AHEAD;
+    const most = want + 3 * each;
     const have = new Set(plan.map((x) => x.p));
-    for (const p of queue) {
-      if (plan.length >= want) break;
-      if (have.has(p)) continue;
+    const shapes = [0, 0, 0, 0];
+    queue.forEach((p, k) => {
+      const q = pieces[p].q;
+      if (k >= want && shapes[q] >= each) return;
+      shapes[q]++;
+      if (have.has(p) || plan.length >= most) return;
       const item = { p, ready: false };
       plan.push(item);
       idle(() => {
@@ -237,7 +257,7 @@ export function startWall(h: WallHost): WallEngine {
           queue = [...queue.filter((x) => x !== p), p];
         });
       }, 4000);
-    }
+    });
   };
 
   /** The rest of the queue (/wall-deck.json): every piece the page does not carry, by id, in the file's order */
@@ -301,9 +321,11 @@ export function startWall(h: WallHost): WallEngine {
     };
     const room = mediaCards.filter(off).sort((a, b) => swappedAt[a] - swappedAt[b]);
     const max = phone ? SWAP_PHONE : SWAP;
-    for (const item of [...plan]) {
+    // the ready pieces newest first (the plan's top-ups join it behind pieces decoded ahead earlier)
+    const at = new Map(queue.map((p, k) => [p, k] as const));
+    const ready = plan.filter((x) => x.ready).sort((a, b) => (at.get(a.p) ?? 0) - (at.get(b.p) ?? 0));
+    for (const item of ready) {
       if (fresh.length >= max) break;
-      if (!item.ready) continue;
       const pc = pieces[item.p];
       const k = room.findIndex((i) => cards[i].q === pc.q);
       if (k < 0) continue;

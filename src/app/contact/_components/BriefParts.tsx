@@ -103,7 +103,14 @@ export function TileGrid({ children }: { children: ReactNode }) {
   );
 }
 
-export const messageLabelCls = "mb-2 block text-[0.8125rem] font-medium leading-5 text-[#0b0d12]/75";
+/**
+ * The message label: a 44 px tap target around its 20 px line (it was 20 px tall, under WCAG
+ * 2.5.8's 24). The negative margins keep the line and the box under it where they were: 12 px
+ * up into the tile's padding, 4 px under the box's top edge (the box comes later, so it keeps
+ * that strip). The shell's copy uses it too, so the swap to the form moves nothing.
+ */
+export const messageLabelCls =
+  "-mb-1 -mt-3 flex min-h-11 items-center text-[0.8125rem] font-medium leading-5 text-[#0b0d12]/75";
 
 /**
  * Field edges: ink at 45% on the field fill (3.1:1, WCAG 1.4.11), 70% on
