@@ -4,8 +4,8 @@
  * the open roles (or the crafts we take open applications for) on a flat
  * sun block, then a wall of natural photos (placeholders), a lime block
  * and real Marketlube work → life at Marketlube (perks, values as
- * fallback) → open roles (or the open-application index) → a flat coral
- * apply band.
+ * fallback) → meet the team (Onam 2026: the reel and two photos) → open
+ * roles (or the open-application index) → a flat coral apply band.
  * SEO-KEYWORDS §1.1: /careers lists no openings unless they are real. The
  * founder has confirmed none (29 Sep 2026), so `openings` is empty and
  * nothing on the page may say or imply a role is open: the copy switches
@@ -23,6 +23,7 @@ import { HiringCard } from "./_components/HiringCard";
 import { LifeWall } from "./_components/LifeWall";
 import { Culture } from "./_components/Culture";
 import { Openings, applyHref } from "./_components/Openings";
+import { MeetTheTeam } from "@/components/sections/MeetTheTeam";
 import { ApplyBand } from "./_components/ApplyBand";
 
 // Already carries the brand, so skip the " | Marketlube" suffix
@@ -110,6 +111,9 @@ export default function CareersPage() {
 
       {/* 2 — Life at Marketlube */}
       <Culture perks={perks} values={values} />
+
+      {/* 2b — Meet the team: Onam 2026 (a reel and two photos); its link goes to the openings below */}
+      <MeetTheTeam link={{ href: "#openings", label: "How to apply" }} />
 
       {/* 3 — Open roles (or the open-application index) */}
       <Openings openings={openings} />

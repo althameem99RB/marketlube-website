@@ -1,6 +1,6 @@
 /**
- * Home — Calicut is the homepage (no separate city page). Thirteen compact
- * sections, one job each: hero, intro, services, the video block (showreel,
+ * Home — Calicut is the homepage (no separate city page). Fourteen compact
+ * sections, one job each: hero, intro, the brand film, services, the video block (showreel,
  * reels, AI films), the proof run (selected work → case studies and the
  * live stores we built → numbers), how we work, industries, insights, FAQ
  * and the closing call to action. (The stores were their own strip; they
@@ -20,6 +20,7 @@
  */
 import { WorkWall } from "@/components/home/WorkWall";
 import { HomeIntro } from "@/components/home/HomeIntro";
+import { BrandFilm } from "@/components/home/BrandFilm";
 import { ServicesBento } from "@/components/home/ServicesBento";
 import { WorkRail } from "@/components/home/WorkRail";
 import { StatsPresence } from "@/components/home/StatsPresence";
@@ -47,6 +48,8 @@ export default function Home() {
       <WorkWall />
       {/* 2 · Clients + manifesto + answer capsule */}
       <HomeIntro />
+      {/* 2b · The brand film, "Get it sorted" (muted in view; sound one press away) */}
+      <BrandFilm />
       {/* 3 · Services bento, grouped Grow / Brand / Build (tabs on phones) */}
       <ServicesBento />
       {/* 4 · Pinned statement + showreel (desktop pin; three films, one plays at a time), then

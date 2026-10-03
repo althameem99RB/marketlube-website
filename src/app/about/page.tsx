@@ -3,9 +3,9 @@
  * Opens on the positioning: a growth partner, and the rule it works by —
  * every rupee a client spends has to earn its keep (a principle, never a
  * guaranteed-return claim). Hero (+ real-work film strip) → story + own
- * numbers → principles → timeline → the founders + the five crafts → how
- * we work → the head office (real NAP) → CTA. 8 sections, v3 "natural,
- * not AI".
+ * numbers → principles → timeline → the founders + the five crafts → meet
+ * the team (Onam 2026) → how we work → the head office (real NAP) → CTA.
+ * 9 sections, v3 "natural, not AI".
  * SEO: brand-navigational (SEO-KEYWORDS §1.1). The homepage owns "digital
  * marketing agency calicut" (PRACTICES §2.1), so the title and kicker are
  * brand-first and never carry that head term (X-13). The description is
@@ -31,6 +31,7 @@ import { Story } from "./_components/Story";
 import { Values } from "./_components/Values";
 import { Timeline } from "./_components/Timeline";
 import { Crew } from "./_components/Crew";
+import { MeetTheTeam } from "@/components/sections/MeetTheTeam";
 import { HowWeWork } from "./_components/HowWeWork";
 import { Office } from "./_components/Studio";
 import { Disclosure } from "@/components/ui/Disclosure";
@@ -164,6 +165,9 @@ export default function AboutPage() {
           href: page ? url : undefined,
         }))}
       />
+
+      {/* 5b — Meet the team: Onam 2026 (a reel and two photos in a deck you flick through) */}
+      <MeetTheTeam link={{ href: "/careers", label: "Careers at Marketlube" }} />
 
       {/* 6 — How we work */}
       <HowWeWork steps={processSteps} />
