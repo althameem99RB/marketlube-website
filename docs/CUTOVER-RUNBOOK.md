@@ -361,3 +361,4 @@ One row per action, newest at the bottom. Paste command output, not summaries.
 | | T+14: old project decision | Founder | | |
 | | T+90: `www` property removed | GSC | | |
 | 2 Oct 2026 23:05 | Push 6 live, IndexNow for its changed URLs | `node scripts/agent-tools/indexnow-submit.mjs --urls <push6 list> --live` | `batch 1: 10 URL(s) → 200 OK, submitted` · `done 2026-10-02T17:35:08.226Z` (/, /case-studies, /case-studies/xale, /case-studies/clarix, /case-studies/reelsbuddy, /people/althameem-ali, /work, /services, /industries, /about) · cutover-check `summary: 24 pass, 0 fail` | lead |
+| 3 Oct 2026 01:24 | Push 7 live (cb6fb8e), IndexNow | `node scripts/agent-tools/indexnow-submit.mjs --urls <push7 list> --live` | `batch 1: 3 URL(s) → 200 OK, submitted` · `done 2026-10-02T19:53:53.721Z` (/, /contact, /case-studies/tasheel-moral-academy) · cutover-check `summary: 24 pass, 0 fail` · push-6 markers 11/11 | lead |

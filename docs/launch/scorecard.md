@@ -41,6 +41,8 @@ Score each lens green, amber or red against AUDIT §8. **Any red triggers a plan
 | Competitors | `competitor-sitemaps.sh` diff, their new reviews and awards | nothing new that matches our pages | a competitor ships a matching Calicut page → respond within 30 days with a named case study and local links (PRACTICES §11) |
 | Honesty | `docs/CONSENT-REGISTER.md` against the site; the placeholder lint | clean | any unconsented name, number or quote live |
 
+**Reading PageSpeed numbers (3 Oct 2026):** PageSpeed Insights and Lighthouse **mobile** swing between about 91 to 99 and 73 to 81 on marketlube.in from run to run (6 of 14 home runs on 3 Oct). The low runs come from a headless Chrome bug under DevTools mobile emulation (a frame throttle adds 1 to 2 s before the first paint; Lighthouse issues #17148 and #17227, open), not from the site: plain Chrome paints the live home at 0.38 to 0.56 s, and PSI desktop scores about 99. So: quote PSI desktop, or the median of 3 to 5 PSI mobile runs, and judge real speed by the Search Console Core Web Vitals report (field data). Do not "fix" it by inlining all CSS or dropping the font preload: tested, it costs every real visitor (evidence: OVERNIGHT-RUNBOOK 3 Oct 02:4x).
+
 ### KPI row (SEO-V2 §7; ranking targets re-based at day 60)
 
 | Metric | Target 30 d | 90 d | 180 d | 365 d | This month |
