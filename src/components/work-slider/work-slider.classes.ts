@@ -11,6 +11,7 @@
  * the "ws-" prefix; a class added to the CSS needs its key here too.
  */
 const s: Readonly<Record<string, string>> = {
+  auto: "ws-auto",
   cap: "ws-cap",
   chip: "ws-chip",
   chipKind: "ws-chipKind",

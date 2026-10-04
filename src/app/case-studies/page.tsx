@@ -50,7 +50,8 @@ export default function CaseStudiesPage() {
           <Breadcrumbs items={[{ name: "Case studies", path: "/case-studies" }]} />
           <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
             <h1 className="lg:col-span-8">
-              <span className="block text-display-xl text-fg">Case studies.</span>
+              {/* the space between the two blocks never shows; it keeps the H1's text "studies. Work", not "studies.Work" */}
+              <span className="block text-display-xl text-fg">Case studies.</span>{" "}
               <span className="mt-4 block max-w-[28ch] text-balance text-h3 font-medium text-fg-2">
                 Work that ranked and sold: CRMs, websites and SEO in Kerala and the UAE
               </span>

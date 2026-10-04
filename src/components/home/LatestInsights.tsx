@@ -1,7 +1,9 @@
 /**
- * Latest insights — an editorial spread, not a card grid. The newest post
- * runs big on the left; the heading, the next two posts (hairline rows
- * with small covers) and the "All insights" link stack on the right.
+ * Latest insights — an editorial spread, not a card grid. The first of the
+ * home page's hand-picked posts (src/content/reading.ts; every post shares
+ * one date, so "newest" picked A to Z) runs big on the left; the heading,
+ * the next two posts (hairline rows with small covers) and the "All
+ * insights" link stack on the right.
  * Covers come from <BlogCover>: flat signal-colour word tiles against
  * real work or natural placeholder photography — no rendered art.
  * Each topic shows in its own colour as plain text. Hovers: cover zoom
@@ -19,7 +21,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { BlogCover } from "@/components/art/BlogCover";
 import { formatDate } from "@/components/blog/meta";
 import { topicOf } from "@/components/blog/topics";
-import { getAllPosts } from "@/lib/blog";
+import { postsForHome } from "@/lib/blog";
 import type { BlogPost } from "@/content/types";
 
 const tone = (post: BlogPost) => ({ "--t": topicOf(post.category).text }) as CSSProperties;
@@ -108,7 +110,7 @@ function RowPost({ post }: { post: BlogPost }) {
 }
 
 export function LatestInsights() {
-  const posts = getAllPosts().slice(0, 3);
+  const posts = postsForHome(3);
   if (!posts.length) return null;
   const [lead, ...rest] = posts;
 

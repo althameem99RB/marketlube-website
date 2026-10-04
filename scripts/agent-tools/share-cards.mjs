@@ -9,7 +9,7 @@
  *   node scripts/agent-tools/share-cards.mjs            (writes every card below)
  *   node scripts/agent-tools/share-cards.mjs --check    (sizes only, writes nothing)
  *   node scripts/agent-tools/share-cards.mjs --only vona,hiline
- *        (just those groups: branding, ai-videos, vona, hiline, big-deals)
+ *        (just those groups: branding, ai-videos, vona, hiline, big-deals, stores)
  *   node scripts/agent-tools/share-cards.mjs --crop <public path> <out path> [gravity]
  *        (one plain crop, e.g. for a new case study: --crop /case-studies/x/hero.webp
  *         /case-studies/og/x.jpg north)
@@ -31,6 +31,10 @@
  *   /case-studies/og/big-deals-realtors.jpg
  *        the Instagram feed we made for Big Deals (our portfolio mockup), for the
  *        same reason: the hero is Big Deals' own location films.
+ *   /work/og/furnixr-ecommerce.jpg, /work/og/healthy-sugar-company-ecommerce.jpg
+ *        the two stores' own home pages, which we built (the /work cover, a WebP
+ *        still in /public), cropped from the top like the cover (4 Oct 2026). The
+ *        still's `share` in src/content/media.ts points the page's og:image here.
  *
  * The portfolio mockups come from our Cloudinary (src/content/media.ts
  * hilineLaptop, hilineMobile, socialBigDeals) and are saved once into public/
@@ -276,6 +280,17 @@ async function bigDealsCards() {
   await save(card, "/case-studies/og/big-deals-realtors.jpg");
 }
 
+/** The live stores we built: their /work cover (a desktop home page still) as a JPEG share card */
+const STORES = [
+  ["/work/ecommerce/site-furnixr-desktop.webp", "/work/og/furnixr-ecommerce.jpg"],
+  ["/work/ecommerce/site-the-healthy-sugar-company-desktop.webp", "/work/og/healthy-sugar-company-ecommerce.jpg"],
+];
+
+async function storeCards() {
+  // the cover sits at "left top" on the page, so the card keeps the top of the home page (the hero)
+  for (const [src, out] of STORES) await save(await crop(src, W, H, "north"), out);
+}
+
 const cropAt = args.indexOf("--crop");
 if (cropAt > -1) {
   const [src, out, gravity] = args.slice(cropAt + 1);
@@ -290,4 +305,5 @@ if (cropAt > -1) {
   if (run("vona")) await vonaCards();
   if (run("hiline")) await hilineCards();
   if (run("big-deals")) await bigDealsCards();
+  if (run("stores")) await storeCards();
 }

@@ -100,6 +100,12 @@ export interface Film {
 export interface Step {
   title: string;
   body: string;
+  /**
+   * An in-body link: the first `text` in `body` links to `href` (rendered by
+   * <LinkedText>, so the plain body stays plain wherever else it is read).
+   * The build fails if `body` stops containing `text`.
+   */
+  link?: { text: string; href: string };
 }
 
 export interface Stat {

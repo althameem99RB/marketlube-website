@@ -24,7 +24,7 @@ import { Check } from "lucide-react";
 import { DisplayTitle } from "@/components/sections/PageHero";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ORG_ID, SITE_URL, WEBSITE_ID, buildMetadata } from "@/lib/seo";
+import { ORG_ID, SITE_URL, WEBSITE_ID, buildMetadata, isoDate } from "@/lib/seo";
 import { site } from "@/content/site";
 
 const PATH = "/privacy-policy";
@@ -382,7 +382,7 @@ function webPageJsonLd() {
     name: TITLE,
     description: DESCRIPTION,
     inLanguage: "en-IN",
-    dateModified: UPDATED.iso,
+    dateModified: isoDate(UPDATED.iso),
     isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORG_ID },
   };

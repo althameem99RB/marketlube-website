@@ -8,7 +8,7 @@
  * /contact (+ /blog). Server-rendered; CSS-only entrance (hero-fade) and a
  * 1.03 hover zoom. Next adds noindex to not-found responses on its own;
  * the metadata says noindex too, so the live build's layout default
- * ("index, follow") never reaches a 404 as a second, conflicting robots tag
+ * ("index, follow" and its preview limits) never reaches a 404 as a second, conflicting robots tag
  * (follow on the live site, nofollow everywhere else, as in the layout).
  */
 import Image from "next/image";

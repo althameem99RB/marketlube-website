@@ -63,8 +63,14 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, locale: "en_IN", type: "website" },
   // Live site only (src/lib/env.ts). Every other deployment is noindex,
   // nofollow here AND in the X-Robots-Tag header (next.config.ts). Pages
-  // below their proof gate override this with noindex, follow.
-  robots: IS_LIVE ? { index: true, follow: true } : { index: false, follow: false },
+  // below their proof gate override this with noindex, follow (a child's
+  // robots replaces this one whole). Indexable pages allow large image
+  // previews and full snippets and video previews (SEO-V2 §5.1 #8a): without
+  // max-image-preview:large Google may show only small thumbnails, and
+  // Discover needs it.
+  robots: IS_LIVE
+    ? { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 }
+    : { index: false, follow: false },
   formatDetection: { telephone: false },
   ...(GSC || BING
     ? {

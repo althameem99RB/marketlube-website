@@ -13,7 +13,9 @@
  *
  * Checks (each failure names the page and the rule):
  *   titles ≤ 60 incl. " | Marketlube" · descriptions 140–160 on indexable
- *   pages · exactly one <h1> · the SEO-KEYWORDS §1 title verbatim where one
+ *   pages · exactly one <h1>, whose text never runs two of its parts
+ *   together ("the GulfWe", h1-join) · each page's HTML ≤ 1.5 MB (a
+ *   warning past 1 MB) · the SEO-KEYWORDS §1 title verbatim where one
  *   is given (person page: founder-profile fallback while rankingProof is
  *   false, and never the "SEO Expert" title without it) · no "best" in a
  *   title or H1 (§2.5) · no "studio" for Marketlube (§1.11) · no "@gmail" ·
@@ -133,14 +135,15 @@ for (const file of walk(APP)) {
   }
   const html = read(file);
   const titleM = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
-  const h1s = [...html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/gi)].map((m) => stripTags(m[0]));
+  const h1Html = [...html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/gi)].map((m) => m[0]);
   pages.set(p, {
     file,
     html,
     title: titleM ? decode(titleM[1]).trim() : undefined,
     description: metaContent(html, "description"),
     robots: (metaContent(html, "robots") ?? "").toLowerCase(),
-    h1s,
+    h1s: h1Html.map(stripTags),
+    h1Html,
   });
 }
 
@@ -366,6 +369,99 @@ const visibleHtml = (html) =>
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, ""); // React's text-node separators ("am –<!-- --> 6:30")
 
+/**
+ * Words run together in an H1 (SEO-V2 §5.1 #8b, 4 Oct 2026). A heading built
+ * from separate elements ("…the Gulf" in one span, "We make brands…" in the
+ * next) shows as two lines, but with only a tag between them its text, the
+ * part Bing, AI crawlers and anything reading the raw HTML get, says
+ * "GulfWe". Only joins where the text crosses a tag or a comment count, so a
+ * word written in one piece ("HiLITE", "ReelsBuddy", "WooCommerce") never
+ * trips it. Two kinds:
+ *   - a lowercase letter, then an uppercase one ("Gulf|We"), unless the
+ *     joined word is written whole somewhere in the build (a camel-case
+ *     name styled in two spans);
+ *   - any character, then a letter, digit or opening quote across a line
+ *     break: a <br>, or the end or start of a block (a block-level tag, or
+ *     a class of "block", "flex" or "grid"): "studies.|Work", "TBJ|Brand",
+ *     "brands|impossible". Punctuation that closes the line before it
+ *     ("Bosq" + ": ") is fine.
+ */
+const BLOCK_TAGS = new Set(["br", "div", "p", "li", "ul", "ol", "section", "article", "header", "footer", "figure", "figcaption", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6"]);
+const VOID_TAGS = new Set(["br", "img", "wbr", "hr", "input", "source", "meta", "link"]);
+const isBlockTag = (tag, name) => BLOCK_TAGS.has(name) || /(?:^|\s)(?:block|flex|grid)(?:\s|$)/.test(attr(tag, "class") ?? "");
+let camelWords; // camel-case words written in one piece somewhere in the build (built on the first candidate)
+function wholeCamelWords() {
+  if (camelWords) return camelWords;
+  camelWords = new Set();
+  for (const { html } of pages.values())
+    for (const run of visibleHtml(html).split(/<[^>]+>/))
+      for (const m of decode(run).matchAll(/\p{L}*\p{Ll}\p{Lu}\p{L}*/gu)) camelWords.add(m[0]);
+  return camelWords;
+}
+function h1Joins(h1) {
+  const parts = h1.replace(/^<h1\b[^>]*>|<\/h1>$/gi, "").split(/(<!--[\s\S]*?-->|<[^>]+>)/);
+  const open = []; // { name, block }
+  const joins = [];
+  let text = "";
+  let crossed = false; // a tag or comment since the last text
+  let line = false; // ...and one of them breaks the line
+  for (const part of parts) {
+    if (!part) continue;
+    if (part.startsWith("<!--")) {
+      crossed = true;
+      continue;
+    }
+    if (part.startsWith("<")) {
+      crossed = true;
+      const name = (/^<\/?([a-z0-9-]+)/i.exec(part)?.[1] ?? "").toLowerCase();
+      if (part.startsWith("</")) {
+        // close up to the matching element; a block among them ends a line
+        let k = open.length - 1;
+        while (k >= 0 && open[k].name !== name) k--;
+        if (k >= 0) {
+          if (open.slice(k).some((e) => e.block)) line = true;
+          open.length = k;
+        }
+      } else {
+        const block = isBlockTag(part, name);
+        if (block) line = true;
+        if (!VOID_TAGS.has(name) && !part.endsWith("/>")) open.push({ name, block });
+      }
+      continue;
+    }
+    const t = decode(part);
+    if (!t) continue;
+    if (crossed && text) {
+      const a = text.at(-1);
+      const b = t[0];
+      const at = `${text.slice(-14)}|${t.slice(0, 14)}`.replace(/\s+/g, " ");
+      if (!/\s/.test(a) && !/\s/.test(b)) {
+        if (line && /[\p{L}\p{N}"'“‘(]/u.test(b)) joins.push(at);
+        else if (/\p{Ll}/u.test(a) && /\p{Lu}/u.test(b)) {
+          const word = `${/\p{L}*$/u.exec(text)[0]}${/^\p{L}*/u.exec(t)[0]}`;
+          if (!wholeCamelWords().has(word)) joins.push(at);
+        }
+      }
+    }
+    text += t;
+    crossed = false;
+    line = false;
+  }
+  return joins;
+}
+
+/**
+ * HTML weight per page, uncompressed as Googlebot counts it (SEO-V2 §5.2
+ * #13): Google reads only the first 2 MB of an HTML file, so a page warns
+ * past 1 MB and fails past 1.5 MB (the home page, the heaviest, was 855 KB
+ * at push 11).
+ */
+const HTML_WARN = 1_000_000;
+const HTML_FAIL = 1_500_000;
+const kb = (n) => `${Math.round(n / 1000)} KB`;
+const heavyPages = [];
+let heaviest = { p: "", bytes: 0 };
+
 const siteGraphIds = new Set();
 const concepts = LIVE ? conceptProjects() : [];
 const quotes = LIVE ? placeholderQuotes() : [];
@@ -400,6 +496,15 @@ for (const [p, pg] of pages) {
   // H1
   if (h1s.length !== 1) fail("h1", p, `${h1s.length} <h1> elements (exactly 1)`);
   for (const h of h1s) if (/\bbest\b/i.test(h)) fail("best", p, `"best" in the H1: "${h}"`);
+  for (const raw of pg.h1Html)
+    for (const j of h1Joins(raw))
+      fail("h1-join", p, `words run together in the H1's text: "…${j}…" (a tag but no space at "|": add {" "} between the elements)`);
+
+  // HTML weight
+  const bytes = Buffer.byteLength(html);
+  if (bytes > HTML_FAIL) fail("html-size", p, `${kb(bytes)} of HTML (max ${kb(HTML_FAIL)}: Googlebot reads only the first 2 MB)`);
+  else if (bytes > HTML_WARN) heavyPages.push(`${p} ${kb(bytes)}`);
+  if (bytes > heaviest.bytes) heaviest = { p, bytes };
 
   // share card (PRACTICES §3): every page carries og:image
   if (!/<meta\s+property="og:image"\s+content="[^"]+"/i.test(html)) fail("og-image", p, "no og:image");
@@ -461,6 +566,10 @@ for (const [p, pg] of pages) {
     for (const s of stores) if (plain.includes(s)) fail("placeholder", p, `concept store "${s}"`);
   }
 }
+
+notes.push(
+  `html: heaviest ${heaviest.p} ${kb(heaviest.bytes)}${heavyPages.length ? `; WARNING, over ${kb(HTML_WARN)}: ${heavyPages.join(", ")}` : ` (warn above ${kb(HTML_WARN)}, fail above ${kb(HTML_FAIL)})`}`,
+);
 
 /* ———————————————— checks: sitemaps ⇄ pages ———————————————— */
 

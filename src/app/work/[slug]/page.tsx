@@ -35,6 +35,7 @@ import { liveProject } from "@/lib/live-stills";
 import { NextProject } from "@/app/work/_components/NextProject";
 import {
   artImageUrl,
+  artShareImage,
   categoryColor,
   categoryLabel,
   categoryType,
@@ -88,11 +89,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     noindex: !projectIndexable(project), // concepts (review copy only); no real project is held back (1 Oct 2026)
     type: project.template === "case-study" ? "article" : "website",
   });
-  const image = artImageUrl(project.cover);
-  if (image) {
+  const share = artShareImage(project.cover);
+  if (share) {
     const alt = project.cover.type === "media" ? media[project.cover.key].alt : project.title;
-    meta.openGraph = { ...meta.openGraph, images: [{ url: image, width: 1200, alt }] };
-    meta.twitter = { ...meta.twitter, images: [image] };
+    meta.openGraph = { ...meta.openGraph, images: [{ ...share, alt }] };
+    meta.twitter = { ...meta.twitter, images: [share.url] };
   }
   return meta;
 }

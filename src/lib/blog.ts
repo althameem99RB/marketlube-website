@@ -13,6 +13,7 @@ import GithubSlugger from "github-slugger";
 import { getFrontmatter } from "next-mdx-remote-client/utils";
 import type { BlogPost, IndustrySlug, ServiceSlug } from "@/content/types";
 import { AUTHOR_KEYS } from "@/content/site";
+import { reading } from "@/content/reading";
 
 const DIR = path.join(process.cwd(), "src/content/blog");
 
@@ -112,14 +113,43 @@ export function relatedPosts(post: BlogPost, count = 3) {
     .slice(0, count);
 }
 
-export function postsForService(service: ServiceSlug, count = 3) {
+/**
+ * Related reading for a service page, an industry page and the home page:
+ * the hand-picked list in src/content/reading.ts, whole and in its order.
+ * A page with no list gets the posts whose frontmatter names it, the ones
+ * that name it first (their main subject) ahead, then newest, then A to Z,
+ * up to `count`.
+ */
+function picked(slugs: readonly string[], where: string): BlogPost[] {
+  return slugs.map((slug) => {
+    const post = getPost(slug);
+    if (!post) throw new Error(`src/content/reading.ts: ${where} lists "${slug}", which is not a post in src/content/blog`);
+    return post;
+  });
+}
+
+function tagged(slug: string, of: (p: BlogPost) => readonly string[] | undefined, count: number) {
   return getAllPosts()
-    .filter((p) => (p.services ?? []).includes(service))
-    .slice(0, count);
+    .filter((p) => (of(p) ?? []).includes(slug))
+    .map((p, i) => ({ p, i, rank: (of(p) ?? []).indexOf(slug) }))
+    .sort((a, b) => a.rank - b.rank || a.i - b.i)
+    .slice(0, count)
+    .map(({ p }) => p);
+}
+
+export function postsForService(service: ServiceSlug, count = 3) {
+  const list = reading.services[service];
+  return list ? picked(list, `services["${service}"]`) : tagged(service, (p) => p.services, count);
 }
 
 export function postsForIndustry(industry: IndustrySlug, count = 3) {
-  return getAllPosts()
-    .filter((p) => (p.industries ?? []).includes(industry))
-    .slice(0, count);
+  const list = reading.industries[industry];
+  return list ? picked(list, `industries["${industry}"]`) : tagged(industry, (p) => p.industries, count);
+}
+
+/** The home page's "Field notes" (featured posts first, then newest, without a list) */
+export function postsForHome(count = 3) {
+  if (reading.home.length) return picked(reading.home, "home");
+  const all = getAllPosts();
+  return [...all.filter((p) => p.featured), ...all.filter((p) => !p.featured)].slice(0, count);
 }

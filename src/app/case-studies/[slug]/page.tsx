@@ -24,7 +24,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { caseStudies, getCaseStudy, type CaseStudy } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { getService } from "@/content/services";
-import { ORG_ID, SITE_URL, articleJsonLd, buildMetadata } from "@/lib/seo";
+import { ORG_ID, SITE_URL, articleJsonLd, buildMetadata, isoDate } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -85,7 +85,7 @@ function filmNodes(cs: CaseStudy, path: string): Record<string, unknown>[] {
               description: r.caption,
               thumbnailUrl: `${SITE_URL}${r.poster}`,
               contentUrl: r.full.src,
-              uploadDate: r.full.uploadDate,
+              uploadDate: isoDate(r.full.uploadDate),
               duration: isoDuration(r.full.seconds),
               width: r.full.width,
               height: r.full.height,

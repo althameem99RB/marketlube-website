@@ -275,6 +275,19 @@ export function artImageUrl(art: Art, width = 1200): string | undefined {
     : `${base}/image/upload/f_jpg,q_auto,w_${width}/${item.path}`;
 }
 
+/**
+ * The page's share card (og:image): a WebP still's JPEG card when it has one
+ * (media.ts `share`; LinkedIn and WhatsApp show no WebP), else the cover as
+ * artImageUrl gives it (Cloudinary covers come as JPEG already)
+ */
+export function artShareImage(art: Art): { url: string; width: number; height?: number; type?: string } | undefined {
+  if (art.type !== "media") return undefined;
+  const share = media[art.key].share;
+  if (share) return { url: `${SITE_URL}${share}`, width: 1200, height: 630, type: "image/jpeg" };
+  const url = artImageUrl(art);
+  return url ? { url, width: 1200 } : undefined;
+}
+
 /* ———————————————— SEO copy ———————————————— */
 
 /** Anonymised or long client names ("… (name withheld)") read badly in titles */

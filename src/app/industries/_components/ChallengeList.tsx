@@ -1,10 +1,12 @@
 /**
  * Industry pains — plain editorial rows (title | body) under hairlines,
- * beside a sticky header on desktop. No numerals, no cards.
+ * beside a sticky header on desktop. No numerals, no cards. A body may
+ * carry one in-body link (the Step's `link`).
  */
 import type { Step } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";
+import { LinkedText } from "@/components/ui/LinkedText";
 import { SectionIntro } from "@/app/industries/_components/SectionIntro";
 
 export function ChallengeList({
@@ -37,7 +39,9 @@ export function ChallengeList({
                 summaryClassName="text-h4 font-semibold md:min-h-0 md:items-start md:py-0"
                 contentClassName="pb-5 md:pb-0"
               >
-                <p className="max-w-[52ch] leading-relaxed text-fg-2">{c.body}</p>
+                <p className="max-w-[52ch] leading-relaxed text-fg-2">
+                  <LinkedText text={c.body} link={c.link} />
+                </p>
               </Disclosure>
             </li>
           ))}

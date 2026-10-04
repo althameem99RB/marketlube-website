@@ -50,6 +50,7 @@ import { Media } from "@/components/ui/Media";
 import { SocialIcon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";
+import { LinkedText } from "@/components/ui/LinkedText";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Art } from "@/components/art/Art";
@@ -310,6 +311,9 @@ const ZAJEL = getCaseStudy("zajel");
 
 const d = (delay: string) => ({ "--d": delay }) as CSSProperties;
 
+/** An in-body link on the first note's colour block: ink, like the text around it */
+const INK_LINK = "font-medium text-[#0b0d12] underline decoration-[#0b0d12]/40 underline-offset-4 transition-colors duration-hover hover:decoration-[#0b0d12]";
+
 /**
  * Pages whose local blocks ARE the engagement model (working hours, permits,
  * AED bands) and so carry them as H2s, not H3s under "… decoded." — the
@@ -456,7 +460,9 @@ export function LocationPage({ location: loc }: { location: Location }) {
                   {/* last two words together: no lone "monsoon" */}
                   {firstNote.title.replace(/ (\S+)$/, "\u00a0$1")}
                 </NoteHeading>
-                <p className="mt-4 max-w-[52ch] text-[0.9375rem] leading-relaxed text-[#0b0d12]/80">{firstNote.body}</p>
+                <p className="mt-4 max-w-[52ch] text-[0.9375rem] leading-relaxed text-[#0b0d12]/80">
+                  <LinkedText text={firstNote.body} link={firstNote.link} className={INK_LINK} />
+                </p>
               </article>
               <PhotoTile
                 photo={id.photo2}
@@ -482,7 +488,9 @@ export function LocationPage({ location: loc }: { location: Location }) {
                   summaryClassName="text-[1.125rem] font-semibold tracking-[-0.02em] md:min-h-0 md:py-0 md:text-[1.375rem]"
                   contentClassName="md:pb-0 md:pt-2.5"
                 >
-                  <p className="max-w-[60ch] text-[0.9375rem] leading-relaxed text-fg-2">{l.body}</p>
+                  <p className="max-w-[60ch] text-[0.9375rem] leading-relaxed text-fg-2">
+                    <LinkedText text={l.body} link={l.link} />
+                  </p>
                 </Disclosure>
               ))}
             </Reveal>

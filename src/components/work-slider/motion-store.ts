@@ -85,8 +85,9 @@ export function motionOff(): boolean {
 /*
  * A still device shows no Pause controls (nothing there moves): CSS hides
  * them under html[data-motion-still] (work-slider.css, site-scroll.css).
- * Set as this module loads (it is in the first load of every page with a
- * mover), so the controls go before any of them is wired.
+ * The layout's inline script sets it before the first paint (motion/perf.ts,
+ * the same test); set again as this module loads (it is in the first load
+ * of every page with a mover), for a runtime that skipped that script.
  */
 if (typeof document !== "undefined" && stillDevice()) document.documentElement.setAttribute("data-motion-still", "");
 

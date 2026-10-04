@@ -87,7 +87,8 @@
     display: none;
   }
 }
-/* set by script after the first paint (motion-store.ts): hidden in place, so nothing around it moves */
+/* set before the first paint by the layout's inline script (motion/perf.ts) and again by motion-store.ts:
+   hidden in place, so nothing around it moves */
 html[data-motion-still] .ws-ctrl {
   visibility: hidden;
 }
@@ -340,6 +341,42 @@ html[data-motion-still] .ws-ctrl {
 }
 .ws-still.ws-column .ws-viewport {
   overflow: hidden;
+}
+/* Not decided yet (.ws-auto: the server render, until WorkDrift's first effect): a row that will
+   drift from its `from` width (data-from) lays out there as the drift does, without the still
+   row's edge padding, so hydration moves nothing (that padding dropping at hydration shifted the
+   /about strip at 1920 px: CLS 0.0017, 3 Oct 2026). Below `from`, with reduced motion, on a still
+   device (html[data-motion-still], set before the first paint) and without JavaScript it stays
+   the still row, which is what those get. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-still]) .ws-auto.ws-row[data-from="base"] .ws-viewport {
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+  html:not([data-motion-still]) .ws-auto.ws-row[data-from="sm"] .ws-viewport {
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  html:not([data-motion-still]) .ws-auto.ws-row[data-from="md"] .ws-viewport {
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  html:not([data-motion-still]) .ws-auto.ws-row[data-from="lg"] .ws-viewport {
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1280px) {
+  html:not([data-motion-still]) .ws-auto.ws-row[data-from="xl"] .ws-viewport {
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .ws-drift .ws-viewport {

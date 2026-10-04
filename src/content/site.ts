@@ -221,6 +221,10 @@ export interface Author {
   image?: string;
   /** Profiles that identify the person (LinkedIn…), once confirmed */
   sameAs: readonly string[];
+  /** Person markup `description`: one line from the person page's own copy (src/app/people/_lib/profile.ts) */
+  description: string;
+  /** Person markup `knowsAbout`: the subjects of the posts the person is bylined on (src/content/blog), never a credential */
+  knowsAbout: readonly string[];
 }
 
 /** Keys a post's `author:` frontmatter may use (the post validator mirrors this list) */
@@ -240,6 +244,10 @@ export const authors: Record<(typeof AUTHOR_KEYS)[number], Author> = {
     rankingProof: true,
     image: undefined,
     sameAs: [],
+    description: `Co-founder of Marketlube, the growth partner in Calicut (Kozhikode), Kerala, that he started with Fidal P in ${site.founded}. His posts cover SEO and AI search, performance marketing, CRMs and websites.`,
+    // one of his posts behind each: the map-pack and GEO guides, the ads and cost-per-lead guides, the
+    // restaurant and short-form video plans, the CRM guides, the website cost and store guides
+    knowsAbout: ["Search engine optimisation", "Generative engine optimisation", "Local SEO", "Performance marketing", "Social media marketing", "CRM", "Website development"],
   },
   "fidal-p": {
     name: "Fidal P",
@@ -250,6 +258,9 @@ export const authors: Record<(typeof AUTHOR_KEYS)[number], Author> = {
     id: "https://marketlube.in/people/fidal-p#person",
     page: true,
     sameAs: [],
+    // the second sentence is his person page's own (profile.ts)
+    description: `Co-founder of Marketlube, the growth partner in Calicut (Kozhikode), Kerala, that he started with Althameem Ali in ${site.founded}. His posts cover what branding costs, when to rebrand and how to take a pack to the Gulf.`,
+    knowsAbout: ["Branding", "Brand identity", "Rebranding", "Packaging design"],
   },
 };
 

@@ -250,6 +250,8 @@ export const locations: Location[] = [
       {
         title: "Which permits do UAE campaigns need?",
         body: "Since 1 February 2026, anyone publishing paid or unpaid ads on social media from the UAE needs a UAE Media Council Advertiser Permit, and every Dubai property ad needs a Trakheesi permit number. We check permits before we brief a creator or ship a property creative. Creative runs in English, with Malayalam versions when the buyer is from Kerala, across Instagram, TikTok, Snapchat, LinkedIn and Google.",
+        // the off-plan guide's "What must every Dubai property ad carry?" (SEO-V2 §5.1 #8d)
+        link: { text: "every Dubai property ad", href: "/blog/real-estate-lead-generation-dubai" },
       },
       {
         title: "What does it cost in dirhams?",

@@ -40,7 +40,8 @@ export function WorkHero({
       </div>
       <div className="container-x mt-6 grid gap-8 md:mt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
         <h1 className="text-fg lg:col-span-7">
-          <HeroTitle as="span" lines={["Work."]} className="block text-poster" />
+          <HeroTitle as="span" lines={["Work."]} className="block text-poster" />{" "}
+          {/* a real space between the blocks (never shown): the H1 reads "Work. Marketlube's…", not "Work.Marketlube's" */}
           <span
             className="hero-fade mt-3 block max-w-[24ch] text-h3 font-normal tracking-[-0.02em] text-fg-2 md:mt-5"
             style={{ ["--d" as string]: "0.2s" }}

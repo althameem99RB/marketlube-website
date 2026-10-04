@@ -66,7 +66,8 @@ export function BrandHero({ b, at }: { b: BrandStudy; at: (p: BrandPage) => numb
             style={{ fontSize: wordSize(b.word) }}
           >
             {b.word}
-          </span>
+          </span>{" "}
+          {/* a real space between the blocks (never shown): the H1 reads "Damascas Restaurant brand…", not "DamascasRestaurant" */}
           <span className="mt-4 block max-w-[26ch] text-balance text-h3 font-medium opacity-90 md:mt-5">
             {b.kicker}
           </span>

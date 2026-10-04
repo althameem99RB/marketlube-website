@@ -83,7 +83,9 @@ export function CaseHero(props: CaseHeroProps) {
             >
               <Kicker {...props} onColor />
               <h1>
-                <HeroTitle as="span" lines={[title]} className="wk-title block text-display-xl" />
+                {/* a real space between the title and the tagline (two blocks, never shown), so the H1's text
+                    doesn't run them together ("Kursii" + "A seating brand…" read "KursiiA seating…") */}
+                <HeroTitle as="span" lines={[title]} className="wk-title block text-display-xl" />{" "}
                 <span
                   className="hero-fade mt-4 block max-w-[26ch] text-[clamp(1.125rem,0.95rem+0.8vw,1.625rem)] font-normal leading-snug tracking-[-0.015em] md:mt-6"
                   style={{ ["--d" as string]: "0.25s" }}
@@ -104,7 +106,7 @@ export function CaseHero(props: CaseHeroProps) {
             <Breadcrumbs items={crumbs} className="hero-fade mb-8 md:mb-10" />
             <Kicker {...props} />
             <h1 className="mt-5 text-fg md:mt-6">
-              <HeroTitle as="span" lines={[title]} className="wk-title block text-display-xl" />
+              <HeroTitle as="span" lines={[title]} className="wk-title block text-display-xl" />{" "}
               <span
                 className="hero-fade mt-4 block max-w-[32ch] text-h3 font-normal tracking-[-0.02em] text-fg-2 md:mt-5"
                 style={{ ["--d" as string]: "0.25s" }}

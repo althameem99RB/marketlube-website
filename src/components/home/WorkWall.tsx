@@ -98,7 +98,8 @@ export function WorkWall() {
               >
                 <span aria-hidden className="mt-[0.7em] hidden h-px w-8 shrink-0 bg-blue-400 md:block" />
                 Digital marketing agency in Calicut (Kozhikode) for brands across India &amp; the Gulf
-              </span>
+              </span>{" "}
+              {/* the real space above (two blocks, so it never shows) keeps the H1's text "…the Gulf We make…", not "GulfWe" */}
               <HeroTitle
                 as="span"
                 lines={["We make brands", "*impossible* to ignore."]}

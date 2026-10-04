@@ -63,7 +63,8 @@ export default function BrandingStudiesPage() {
           />
           <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
             <h1 className="lg:col-span-8">
-              <span className="block max-w-[14ch] text-balance text-display-xl text-fg">Brand identity case studies.</span>
+              {/* the space between the two blocks never shows; it keeps the H1's text "studies. Logos", not "studies.Logos" */}
+              <span className="block max-w-[14ch] text-balance text-display-xl text-fg">Brand identity case studies.</span>{" "}
               <span className="mt-4 block max-w-[30ch] text-balance text-h3 font-medium text-fg-2">
                 Logos, colour, type and whole systems for brands in Kerala, India and the Gulf
               </span>
