@@ -316,6 +316,29 @@ test("Google results (ranking proof crops) feed SEO only, as the client's Google
   assert.ok(feed.filter((s) => s.words === "Google result").length >= 5, "SEO feed carries the Google results");
 });
 
+test("the process story's Discover and Strategise (3 Oct 2026): real pieces, labelled for what they are, outside the library", async () => {
+  const { brandStudies } = await import(pathToFileURL(SRC + "content/brand-studies.ts").href);
+  const ids = new Set(lib.map((s) => s.id));
+  const checks = W.checkSlides();
+  assert.ok(checks.filter((s) => s.words === "Google result").length >= 6, `${checks.length} checks`);
+  assert.ok(checks.some((s) => s.words === "Meta Ad Library"), "a Meta Ad Library lookup");
+  for (const s of checks) {
+    assert.ok(s.src.startsWith("/case-studies/") && !/unsplash/.test(s.src), s.src);
+    assert.match(s.label, / · (Google result|Meta Ad Library)$/, s.label);
+    assert.ok(s.alt && s.client && !ids.has(s.id), s.id);
+  }
+  const plans = W.planSlides();
+  assert.ok(plans.length >= 5, `${plans.length} plan pages`);
+  for (const s of plans) {
+    assert.match(s.label, / · (logo concept|logo construction|brand architecture)$/, s.label);
+    const study = brandStudies.find((b) => s.src.includes(`/branding/${b.slug}/`));
+    assert.ok(study && !study.proposal && !study.noindex, `${s.src}: never the proposal or a noindex book`);
+    const page = study.pages.find((p) => p.src === s.src);
+    assert.ok(page && !page.hide && page.role !== "application" && page.role !== "photo", `${s.src}: never a mockup or a photo`);
+    assert.ok(!ids.has(s.id), s.id);
+  }
+});
+
 test("new work needs an `added` date (the content patch in work-slider-spec.md 2.9)", (t) => {
   const real = projects.filter((p) => p.real);
   const dated = real.filter((p) => typeof p.added === "string");

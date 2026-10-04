@@ -1,0 +1,18 @@
+/*
+ * Home intro (HomeIntro.tsx), phones: the answer paragraph shows its first
+ * three lines until "More about us" opens (the <details> right after it) or
+ * a link inside it takes focus. The whole passage is always in the HTML and
+ * in the accessibility tree: the clamp is visual only. Browsers without
+ * :has() show the paragraph in full.
+ */
+@media (max-width: 767.98px) {
+  @supports selector(:has(*)) {
+    .about:not(:has(> details[open])) .answer:not(:focus-within) {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
+  }
+}

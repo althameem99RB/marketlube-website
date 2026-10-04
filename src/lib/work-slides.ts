@@ -500,6 +500,20 @@ function findImage(obj: unknown, file: string, out: Found[] = [], seen = new Set
   return out;
 }
 
+/** Every image object inside a case study whose own src passes the test, once per src */
+function imagesWhere(obj: unknown, test: (src: string) => boolean, out = new Map<string, Found>(), seen = new Set<object>()): Map<string, Found> {
+  if (!obj || typeof obj !== "object" || seen.has(obj)) return out;
+  seen.add(obj);
+  if (Array.isArray(obj)) {
+    for (const o of obj) imagesWhere(o, test, out, seen);
+    return out;
+  }
+  const o = obj as Record<string, unknown>;
+  if (typeof o.src === "string" && typeof o.alt === "string" && test(o.src) && !out.has(o.src)) out.set(o.src, o as unknown as Found);
+  for (const k of Object.keys(o)) if (o[k] && typeof o[k] === "object") imagesWhere(o[k], test, out, seen);
+  return out;
+}
+
 /** Only an ISO date: anything else sorts as very old */
 const iso = (d: string | undefined, fallback: string) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : fallback);
 
@@ -949,6 +963,133 @@ export function toClient(
   if (alt) out.alt = s.alt;
   if (href && s.href) out.href = s.href;
   if (s.focus && s.focus !== "50% 50%") out.focus = s.focus;
+  return out;
+}
+
+/* ———————————————————————— Research and planning (the home process story) ———————————————————————— */
+
+/** A case-study capture of Meta's public Ad Library (a dated lookup of a client's live ads) */
+const AD_LIBRARY = /-meta-ad-library-[^/]*$/;
+const AD_LIBRARY_WORDS = "Meta Ad Library";
+
+/**
+ * "Discover" (founder, 3 Oct 2026: real screens from our work, not a stock
+ * photo): the dated checks our case studies record. Each verified Google
+ * ranking's screenshot (rankings[].evidence, the founder's own searches:
+ * "Google result", cropped to the client's own result) and each capture of
+ * Meta's Ad Library in a study ("Meta Ad Library"). Linkable studies only;
+ * a stock photo never comes in. Not part of library(): these feed the
+ * process story alone, which takes them out of its Scale step.
+ */
+export function checkSlides(): WorkSlide[] {
+  const out: WorkSlide[] = [];
+  caseStudies.forEach((cs, idx) => {
+    if (!isCaseStudyLinkable(cs.slug)) return;
+    const shared = {
+      client: cs.name,
+      href: `/case-studies/${cs.slug}`,
+      industry: cs.industry.slug,
+      market: (cs.markets.some((m) => GULF.includes(m)) ? "gulf" : "india") as WorkSlide["market"],
+      added: iso(cs.published, "2026-01-01"),
+      source: "case" as const,
+    };
+    cs.rankings.forEach((r, i) => {
+      const e = r.evidence;
+      if (r.status !== "verified" || !e) return;
+      out.push({
+        ...shared,
+        id: `k:${cs.slug}:${i}`,
+        src: e.src,
+        ratio: e.width / e.height,
+        alt: e.alt,
+        craft: "seo",
+        label: labelOf("seo", cs.name, GOOGLE),
+        services: ["seo"],
+        order: 50 - idx - 0.01 * i,
+        // the crop ends on the client's own result, left aligned (as in the library)
+        focus: "0% 100%",
+        words: GOOGLE,
+      });
+    });
+    [...imagesWhere(cs, (src) => AD_LIBRARY.test(src)).values()].forEach((img, i) => {
+      if (!img.src || img.kind === "photo") return;
+      out.push({
+        ...shared,
+        id: `k:${cs.slug}:ads:${i}`,
+        src: img.src,
+        ratio: (img.width || 16) / (img.height || 10),
+        alt: img.alt,
+        craft: "ads",
+        label: labelOf("ads", cs.name, AD_LIBRARY_WORDS),
+        services: ["performance-marketing"],
+        order: 50 - idx - 0.5 - 0.01 * i,
+        focus: img.position ?? "0% 0%",
+        words: AD_LIBRARY_WORDS,
+      });
+    });
+  });
+  return out;
+}
+
+/** A brand-book page that shows the thinking: a logo's concept, or one master brand over its divisions */
+const PLAN_PAGE = /\bconcept\b|\bmaster brand\b/i;
+
+/**
+ * Where a plan page's crop sits in the process story's picture cell (about
+ * 1.18 : 1, so a 1.56 page loses a quarter of its width): past Tagus
+ * Global's grey title column, and past Clarix's page titles, so no word is
+ * cut at the edge. By file name inside /case-studies/branding/.
+ */
+const PLAN_FOCUS: Record<string, string> = {
+  "tagus-global/03-construction.webp": "70% 50%",
+  "tagus-global/04-sub-brands.webp": "70% 50%",
+  "clarix-education/04-construction.webp": "75% 50%",
+  "clarix-education/05-logo-concept.webp": "100% 50%",
+};
+
+/**
+ * "Strategise": the pages of our brand books where a brand is thought
+ * through before anything is applied. A logo's concept, how each mark is
+ * built (every book's construction page) and a brand's architecture (Tagus
+ * Global's one master brand over three divisions), labelled for what they
+ * are ("Damascas · logo concept"). Never a mockup, a photo, the proposal or
+ * a noindex book. Not part of library(): the process story's alone.
+ */
+export function planSlides(): WorkSlide[] {
+  const out: WorkSlide[] = [];
+  brandStudies.forEach((b, idx) => {
+    if (b.proposal || b.noindex) return;
+    const name = b.name.replace(/\s*\(.*\)$/, "");
+    const market = b.market && GULF_LABEL.test(b.market.label) ? "gulf" : "india";
+    b.pages.forEach((pg, i) => {
+      if (pg.hide || pg.role === "application" || pg.role === "photo") return;
+      if (pg.role !== "construction" && !PLAN_PAGE.test(pg.caption)) return;
+      const words = /\bconcept\b/i.test(pg.caption)
+        ? "logo concept"
+        : /\bmaster brand\b/i.test(pg.caption)
+          ? "brand architecture"
+          : "logo construction";
+      const focus = PLAN_FOCUS[pg.src.replace(/^.*\/branding\//, "")];
+      out.push({
+        id: `b:${b.slug}:plan:${i}`,
+        src: pg.src,
+        ratio: pg.width / pg.height,
+        alt: pg.caption,
+        client: name,
+        craft: "identity",
+        label: `${name} · ${words}`,
+        href: brandStudyPath(b.slug),
+        services: servicesFor("identity", b.services),
+        industry: b.industry.slug,
+        market,
+        added: iso(b.added, BRAND_STUDIES_ADDED),
+        source: "brand",
+        order: 100 - idx - 0.01 * (i + 1),
+        words,
+        ...(focus ? { focus } : {}),
+      });
+    });
+  });
   return out;
 }
 

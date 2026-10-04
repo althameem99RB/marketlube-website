@@ -50,3 +50,11 @@
 .tnum {
   font-variant-numeric: tabular-nums;
 }
+
+/* Phones: the store cards' colour stage (showcase StoreStage, the link's first child) matches the
+   compact cards' 12 rem picture, so every card in the rail shows its picture at one height */
+@media (max-width: 639.98px) {
+  .store > div:first-child {
+    --stage-h: 12rem;
+  }
+}

@@ -2,22 +2,29 @@
  * Process step visuals: a flat colour block + pictures, the language of
  * the home work wall. Each step pairs one signal colour (its timing set
  * big in ink, like the wall's word tiles) with pictures of that kind of
- * work. Research and planning have no real work to show, so they keep a
- * placeholder photo captioned "Illustrative photo" (never faked). Create,
- * Launch and Scale show our real work, chosen by rule and moving calmly
- * (docs/progress/work-slider-spec.md 4.3):
- *   Create  three relay cells: identities, packaging, social and films,
- *           newest first (one cell changes at a time)
- *   Launch  a website we built scrolling in the big cell, the same page on a
- *           phone beside it, in step (lg); below lg a relay of website stills
- *   Scale   one relay cell: dashboards, platforms, ads and search results
+ * work. Every step shows our real work, chosen by rule and moving calmly
+ * (docs/progress/work-slider-spec.md 4.3); no stock photo (Discover and
+ * Strategise had one each, captioned "Illustrative photo", until the
+ * founder asked for real screens, 3 Oct 2026):
+ *   Discover    one relay cell: the dated checks our case studies record,
+ *               our Google searches (each crop ends on the client's own
+ *               result) and Meta Ad Library lookups (work-slides checkSlides)
+ *   Strategise  one relay cell: the thinking pages of our brand books, a
+ *               logo's concept or construction, a brand's architecture
+ *               (work-slides planSlides), labelled for what they are
+ *   Create      three relay cells: identities, packaging, social and films,
+ *               newest first (one cell changes at a time)
+ *   Launch      a website we built scrolling in the big cell, the same page
+ *               on a phone beside it, in step (lg); below lg a relay of
+ *               website stills
+ *   Scale       one relay cell: dashboards, platforms, ads and SEO pages
+ *               (never a Google result Discover shows)
  * The captions under the frames are static; the chips on the pictures name
  * each client. The story's one Pause control is not in any figure (a
  * figure is named by its caption alone): ProcessStory puts it beside the
  * story's button, in the sticky column from lg. Server Component: the
  * reveal is CSS (ProcessTracker), the movers are client leaves.
  */
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { ClientSite } from "@/lib/work-slides";
 import type { LayerSlide } from "@/components/work-slider/relay";
@@ -28,15 +35,11 @@ import { cn } from "@/lib/cn";
 import type { ProcessStep } from "./steps";
 import s from "./process.module.css";
 
-type Pic = { src: string; alt: string; focus?: string };
-
 interface StepLook {
   /** Signal colour for the block (ink type on it) */
   colour: string;
   /** Grid layout class (areas: b = block, p1…p3 = pictures) */
   layout: string;
-  /** Placeholder photos (research and planning only) */
-  pics?: Pic[];
   caption: string;
 }
 
@@ -44,30 +47,12 @@ export const STEP_LOOKS: Record<ProcessStep["id"], StepLook> = {
   discover: {
     colour: "#f1ece2",
     layout: s.lDiscover,
-    pics: [
-      {
-        // Unsplash photo-1454165804606-c3d57bc86b40 (photographer unverified). Placeholder, replace with a
-        // real photo. Not the Amy Hirschi desk photo: /services/it-support, ui-ux-design and
-        // app-development use that one, so the home never repeats a service page's stock photo.
-        src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40",
-        alt: "Hands going through printed notes and charts between two laptops",
-        focus: "60% 50%",
-      },
-    ],
-    caption: "Illustrative photo",
+    caption: "Our work: dated Google search checks and Meta Ad Library lookups",
   },
   strategise: {
     colour: "#ffd23f",
     layout: s.lStrategise,
-    pics: [
-      {
-        // Unsplash: airfocus. Placeholder, replace with a real photo
-        src: "https://images.unsplash.com/photo-1590402494587-44b71d7772f6",
-        alt: "Two people planning a project on a wall of sticky notes",
-        focus: "50% 40%",
-      },
-    ],
-    caption: "Illustrative photo",
+    caption: "Our work: concept, construction and architecture pages from our brand books",
   },
   create: {
     colour: "#ff5b4a",
@@ -82,12 +67,16 @@ export const STEP_LOOKS: Record<ProcessStep["id"], StepLook> = {
   scale: {
     colour: "#4cc9ff",
     layout: s.lScale,
-    caption: "Our work: dashboards, platforms, ads and search results",
+    caption: "Our work: dashboards, platforms, ads and SEO pages",
   },
 };
 
 /** What the moving steps show, chosen on the server (ProcessStory) */
 export type ProcessFeeds = {
+  /** the dated checks (Google searches, Meta Ad Library lookups) */
+  discover: LayerSlide[];
+  /** brand-book pages: concepts, construction, architecture */
+  strategise: LayerSlide[];
   /** the wide top cell, then the two small ones */
   create: [LayerSlide[], LayerSlide[], LayerSlide[]];
   scale: LayerSlide[];
@@ -137,18 +126,21 @@ export function StepVisual({ step, feeds }: { step: ProcessStep; feeds: ProcessF
             {step.time}
           </span>
         </div>
-        {look.pics?.map((p, i) => (
-          <div key={p.src} className={s.pic} style={cell(i)}>
-            <Image
-              src={p.src}
-              alt={p.alt}
-              fill
-              sizes={SIZES[i] ?? SIZES[1]}
-              className={s.img}
-              style={{ objectPosition: p.focus }}
-            />
+        {/* Discover: in from the right (sliding up inside the phone rail); Strategise: up */}
+        {step.id === "discover" && feeds.discover.length > 0 && (
+          <div className={s.pic} style={cell(0)}>
+            <span className={s.mover}>
+              <RelayCell slides={feeds.discover} sizes={SIZES[0]} direction="left" narrow="up" decorative />
+            </span>
           </div>
-        ))}
+        )}
+        {step.id === "strategise" && feeds.strategise.length > 0 && (
+          <div className={s.pic} style={cell(0)}>
+            <span className={s.mover}>
+              <RelayCell slides={feeds.strategise} sizes={SIZES[0]} direction="up" decorative />
+            </span>
+          </div>
+        )}
 
         {step.id === "create" &&
           feeds.create.map(

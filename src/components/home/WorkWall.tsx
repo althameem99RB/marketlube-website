@@ -7,7 +7,10 @@
  * (WallStage and its engine; the pieces come from src/content/wall.ts, which draws on
  * every piece of real work on the site). The page's single H1 sits
  * bottom-left over a heavy scrim, server-rendered and visible at first
- * paint (CSS word-rise, no hydration wait).
+ * paint (CSS word-rise, no hydration wait). On phones its kicker (the SEO
+ * line) runs the full width on two lines with no rule before it, and the
+ * kicker and the line under the H1 are set a size smaller (founder, 3 Oct
+ * 2026); md+ is unchanged.
  *
  * Server Component: the deck is built here and the cards are SSR'd in
  * their first-paint positions; the client layer only transforms them (and
@@ -87,11 +90,13 @@ export function WorkWall() {
               className="pointer-events-none absolute -inset-x-[12%] -inset-y-[28%] -z-10 hidden bg-[radial-gradient(closest-side,rgb(2_3_9/0.86)_50%,rgb(2_3_9/0.55)_76%,transparent)] md:block"
             />
             <h1 className="text-fg">
+              {/* Phones: no rule before the kicker and no measure, so the SEO line sits on two lines from
+                  360 px (it took three beside the rule); md+ as before */}
               <span
-                className="hero-fade mb-4 flex max-w-[34ch] items-start gap-3 text-[0.8125rem] font-medium leading-snug tracking-[0.005em] text-fg-2 md:mb-5 md:text-[0.9375rem] lg:max-w-none [@media(orientation:landscape)_and_(max-height:500px)]:max-w-none"
+                className="hero-fade mb-4 flex items-start gap-3 text-[0.75rem] font-medium leading-snug tracking-[0.005em] text-fg-2 max-md:text-balance md:mb-5 md:max-w-[34ch] md:text-[0.9375rem] lg:max-w-none [@media(orientation:landscape)_and_(max-height:500px)]:max-w-none"
                 style={{ "--d": "0.1s" } as CSSProperties}
               >
-                <span aria-hidden className="mt-[0.7em] h-px w-6 shrink-0 bg-blue-400 md:w-8" />
+                <span aria-hidden className="mt-[0.7em] hidden h-px w-8 shrink-0 bg-blue-400 md:block" />
                 Digital marketing agency in Calicut (Kozhikode) for brands across India &amp; the Gulf
               </span>
               <HeroTitle
@@ -104,8 +109,9 @@ export function WorkWall() {
             </h1>
             {/* landscape phones (≤ 500 px tall): the paragraph and the buttons side by side, as from lg */}
             <div className="mt-6 flex flex-col gap-6 md:mt-8 lg:flex-row lg:items-center lg:gap-10 [@media(orientation:landscape)_and_(max-height:500px)]:mt-5 [@media(orientation:landscape)_and_(max-height:500px)]:flex-row [@media(orientation:landscape)_and_(max-height:500px)]:items-center">
+              {/* phones: a size smaller and tighter, the H1 and the buttons untouched */}
               <p
-                className="hero-fade max-w-[40ch] text-[0.9375rem] leading-relaxed text-fg-2 md:text-[1.0625rem]"
+                className="hero-fade max-w-[44ch] text-[0.875rem] leading-normal text-fg-2 md:max-w-[40ch] md:text-[1.0625rem] md:leading-relaxed"
                 style={{ "--d": "0.5s" } as CSSProperties}
               >
                 Websites, video, branding, custom software and performance marketing, built by one team in
