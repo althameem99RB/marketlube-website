@@ -40,7 +40,7 @@ A mark, a wordmark or both. It identifies you, but it cannot carry a brand alone
 
 ### A visual identity
 
-The full kit around the logo: colour palette, typography, graphic elements, photography and illustration style, layout rules, iconography and motion. It is documented in guidelines so anyone can apply it consistently. This is what makes a brand recognisable before anyone reads the name.
+The full kit around the logo: colour palette, typography, graphic elements, photography and illustration style, layout rules, iconography and motion. It is documented in guidelines so anyone can apply it consistently. This is what makes a brand recognisable before anyone reads the name. Our guide to [brand guidelines, with real examples](/blog/brand-guidelines-examples), shows what that document should contain.
 
 ### A brand strategy
 
@@ -83,7 +83,7 @@ Commercial typefaces are licensed by use: desktop, web, app and sometimes by the
 
 ### Packaging and labels
 
-Packaging is its own discipline: structure, dielines, print proofs and legally required label information. In India that includes the Legal Metrology declarations such as MRP, net quantity, manufacturer details and consumer-care contact; Gulf markets add Arabic labelling rules. Budget [packaging design](/services/packaging-design) separately from the identity, usually per product or per range.
+Packaging is its own discipline: structure, dielines, print proofs and legally required label information. In India that includes the Legal Metrology declarations such as MRP, net quantity, manufacturer details and consumer-care contact; Gulf markets add Arabic labelling rules. Food packs must also carry FSSAI's mandatory items, which our [FSSAI labelling checklist](/blog/fssai-labelling-requirements) lists. Budget [packaging design](/services/packaging-design) separately from the identity, usually per product or per range.
 
 ### Everything that makes the brand visible
 

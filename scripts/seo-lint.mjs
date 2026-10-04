@@ -638,8 +638,9 @@ for (const child of childNames) if (/@gmail/i.test(body(`${child}.body`) ?? ""))
 
 /* ———————————————— checks: scheduled posts ———————————————— */
 
-// A scheduled post exists nowhere in the build. A link to it from another post renders as plain
-// text until its day (components/blog/scheduled-links.ts); a link from anywhere else fails here.
+// A scheduled post exists nowhere in the build. A link to it from another post's body or from page
+// copy (LinkedText, CopyLink: isHeldPost in src/lib/blog.ts) renders as plain text until its day
+// (components/blog/scheduled-links.ts); a link from anywhere else fails here.
 if (scheduledPosts.length) {
   const when = new Map(scheduledPosts.map((p) => [p.slug, istLabel(p.at)]));
   const slugs = [...when.keys()].map((sl) => sl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");

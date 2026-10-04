@@ -82,6 +82,8 @@ In many Kerala families, the bride is in Kozhikode and the person paying is in R
 - **Put the numbers in writing.** A relative approving a purchase from Doha wants weight, karat, stone details, making charges and the day's rate in one message, not a phone call they can't forward.
 - **Time the push for the trips home.** The December holidays and the Gulf summer break are when families shop in person, so your Gulf campaigns should be running a few weeks before those flights.
 
+The Meta settings behind this, from location and language to timing, are in our guide to [reaching Gulf NRIs with Meta ads](/blog/how-to-target-nris-facebook-ads).
+
 For showrooms in the UAE the flow runs the other way: Indian expat families in Dubai, Sharjah and Abu Dhabi buying around the Dubai Shopping Festival (usually December to January), Diwali, Akshaya Tritiya and Eid. Our [marketing for brands in Dubai and the UAE](/digital-marketing-agency-dubai) covers AED budgets and the Gulf calendar in more detail.
 
 ## What should a jeweller budget for wedding season?

@@ -137,6 +137,8 @@ Many brands test demand through a marketplace or a distributor before building a
 | An existing WordPress site with real search traffic | WooCommerce, to keep the rankings you have |
 | Selling mainly to the GCC | Decide the entity and gateway first, then the platform |
 
+Launching a food brand? The store is one step of several; our [launch checklist for food brands in India](/blog/how-to-start-a-food-brand) puts FSSAI, GST, the pack and the store in order.
+
 ## Can you switch platforms later?
 
 Yes, and many brands do. Products, customers and order history can be exported and imported, with some clean-up. Three things need care:

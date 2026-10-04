@@ -15,7 +15,7 @@ industries: ["fmcg-food-brands", "beauty-wellness"]
 
 Kerala makes a lot of what Gulf shoppers put in their baskets: spices, tea, coconut oil, banana chips, pickles, ready mixes, Ayurvedic personal care. Many of these [FMCG and food brands](/industries/fmcg-food-brands) first reach the Gulf in a suitcase, then through a trader, and eventually try for a proper listing. That is usually when the pack becomes the problem. A label designed for Indian rules and an Indian shelf can be rejected at the border, stuck over with an awkward Arabic sticker, or simply lost in a hypermarket aisle.
 
-This guide covers what the Gulf's labelling rules ask of your pack, when a sticker is acceptable and when it isn't, and how to design a bilingual pack that still looks premium. It is written for brands planning their first GCC listing, and it reflects how we approach [packaging design for Kerala and Gulf shelves](/services/packaging-design). It summarises public rules; it is not legal advice, and your importer's label assessment has the final word.
+This guide covers what the Gulf's labelling rules ask of your pack, when a sticker is acceptable and when it isn't, and how to design a bilingual pack that still looks premium. It is written for brands planning their first GCC listing, and it reflects how we approach [packaging design for Kerala and Gulf shelves](/services/packaging-design). It summarises public rules; it is not legal advice, and your importer's label assessment has the final word. If your brand is still launching in India, our [checklist for starting a food brand](/blog/how-to-start-a-food-brand) comes first.
 
 ## What labelling rules apply to food packs in the GCC?
 
@@ -85,6 +85,8 @@ Compliance is the minimum. The harder part is making a pack that carries two scr
 6. **Build a front-of-pack hierarchy.** Brand, product name in both languages, variant and one reason to buy. Everything else moves to the back or side panels.
 7. **Plan for heat and distance.** Packs spend weeks in containers and warehouses before a Gulf summer shelf. Choose barrier films, closures and inks that survive heat and humidity, and test a sample shipment.
 
+The same discipline applies when your website goes bilingual; our [RTL checklist for Arabic-English websites](/blog/arabic-english-website-design) covers layout, type and forms.
+
 ## How do you stand out in Lulu and Carrefour aisles?
 
 Gulf hypermarkets are big, bright and crowded. Lulu, founded by Kerala-born entrepreneur M.A. Yusuff Ali, stocks a wide range of Indian brands, and Carrefour's Gulf stores are run by the Majid Al Futtaim group. Both offer a real opportunity, and a lot of competition.
@@ -132,7 +134,7 @@ Yes. Mandatory label information must be in Arabic. English can appear alongside
 
 ### Can we print one pack for India and the Gulf?
 
-You can, if the pack satisfies both the Indian rules and the Gulf rules at once. That works for simple products, but panels get crowded, so brands with serious Gulf volumes often run a separate GCC SKU.
+You can, if the pack satisfies both the Indian rules and the Gulf rules at once. That works for simple products, but panels get crowded, so brands with serious Gulf volumes often run a separate GCC SKU. For the Indian side, see [what FSSAI requires on a food pack](/blog/fssai-labelling-requirements).
 
 ### Can our distributor in Dubai add an Arabic sticker?
 

@@ -101,8 +101,10 @@ const PROOF: Partial<Record<Slug, CaseStudySlug[]>> = {
   "app-development": ["zajel", "xale"],
   // DiYES and VONA list these services themselves; naming them here puts them first in the links.
   // VONA leads on Meta ads: its sprint figures (reported by our team) are the clearest ads result we publish.
-  // Skymark next: over ₹15 lakh of Meta ad spend on a steady run of video creatives (reported by our team)
-  "performance-marketing": ["vona-school-of-design", "skymark-education", "diyes"],
+  // Clarix next (4 Oct 2026): the one ads result read from the ad account itself, Meta's counts in its Ads
+  // Manager export (lead-form enquiries in the 2026 admission season; case-studies.ts CLARIX_ADS).
+  // Skymark then: over ₹15 lakh of Meta ad spend on a steady run of video creatives (reported by our team)
+  "performance-marketing": ["vona-school-of-design", "clarix", "skymark-education", "diyes"],
   // Instagram growth stories; TasHeel's account grew on reels (we shot its presenter reels; credit Marketlube, never ReelsBuddy)
   // Skymark: 60+ video creatives a month plus social creatives (reported by our team)
   // Hiline: 2 million+ organic Instagram views for a Calicut builder (reported by our team), beside the public counts

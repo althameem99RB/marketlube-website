@@ -2,6 +2,7 @@
 title: "Digital Marketing Cost in Kerala (2026 Price Guide)"
 description: "What digital marketing costs in Kerala in 2026: retainer tiers, what each buys, how ad spend relates to agency fees, and the hidden costs to budget for."
 date: "2026-09-29"
+updated: "2026-10-04"
 category: "performance-marketing"
 tags: ["pricing", "digital-marketing", "kerala", "ad-spend", "agency-retainers"]
 keyword: "digital marketing cost in Kerala"
@@ -94,7 +95,7 @@ Social media is where scope varies most. A [social media management retainer](/s
 
 ### What about WhatsApp costs?
 
-Kerala and Gulf buyers reply on WhatsApp, so many campaigns now send people into a chat instead of a form. Budget for it properly. Since 1 July 2025, Meta has charged the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), not per conversation. Marketing templates are always billable. Utility templates are free inside an open customer-service window, and replies to customers are free. When someone messages you from a click-to-WhatsApp ad, a 72-hour free entry point window opens in which your messages to them are not charged. On top of Meta's charges, most WhatsApp software providers add a monthly platform fee.
+Kerala and Gulf buyers reply on WhatsApp, so many campaigns now send people into a chat instead of a form. Budget for it properly. Since 1 July 2025, Meta has charged the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), not per conversation. Marketing templates are always billable. Since 1 October 2026, utility templates sent inside an open customer-service window are billable too, and so are replies to customers once a business number has used its 1,000 free service messages for the month ([Meta's pricing notes](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages) and [FAQ](https://whatsappbusiness.com/resources/faq/), read 4 October 2026). When someone messages you from a click-to-WhatsApp ad, a 72-hour free entry point window opens in which your messages to them are not charged. On top of Meta's charges, most WhatsApp software providers add a monthly platform fee.
 
 ## Why do quotes for the same brief vary so much?
 
@@ -145,6 +146,8 @@ The first three months are about building tracking and learning what works, not 
 
 *Planning ranges, not quotes. Your market, offer and competition will change them.*
 
+What to do in those 90 days, business by business, is in our [digital marketing plan for small businesses in Kerala](/blog/digital-marketing-small-business-kerala).
+
 Choosing between Meta and Google depends on whether people already search for what you sell; our [comparison of Meta Ads and Google Ads for Kerala businesses](/blog/meta-ads-vs-google-ads-kerala) walks through that decision by industry.
 
 ## What should a proposal include before you sign?
@@ -158,7 +161,7 @@ A good proposal answers these without you having to ask:
 - **The team:** who actually works on your account, and who you call.
 - **Exit terms:** notice period, handover of creative files and account access.
 
-If a proposal is vague on ownership or scope, that tells you more than the price does. Our [checklist for choosing a digital marketing agency](/blog/how-to-choose-digital-marketing-agency) lists the questions to ask and the red flags to walk away from.
+If a proposal is vague on ownership or scope, that tells you more than the price does. Our [checklist for choosing a digital marketing agency](/blog/how-to-choose-digital-marketing-agency) lists the questions to ask and the red flags to walk away from. If you need names to compare, our [shortlist of eight Kerala agencies](/blog/digital-marketing-agencies-kerala) sets out their public facts, A to Z; we are one of the eight.
 
 ## Frequently asked questions
 
@@ -185,3 +188,7 @@ Usually, yes. Gulf work needs Arabic or bilingual creative, separate market rese
 ## Get a breakdown you can compare
 
 The simplest way to judge a digital marketing quote is to ask for it in four lines: fee, media, production and tools, each with its own number and scope. If you want one prepared that way for your business, [tell us what you are planning](/contact) and we will send a written breakdown. You can also see how our [performance marketing retainers](/services/performance-marketing) are structured before you talk to anyone.
+
+## Changelog
+
+- 2026-10-04: WhatsApp costs updated for Meta's 1 October 2026 change: replies inside the customer-service window are charged once a business number has used its 1,000 free service messages for the month, and utility templates sent inside it are charged too.

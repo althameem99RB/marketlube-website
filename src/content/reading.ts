@@ -7,59 +7,147 @@
  * of its three CRM posts, the SEO page neither the map-pack guide nor the
  * GEO guide.
  *
- * - Three posts per service page (its grid is three across) and on the home
- *   page (one lead post and two rows); three or four per industry page (a
- *   list). The most useful post for that buyer comes first.
+ * Each list has two parts:
+ * - `picks`: the end state, three or four posts, the most useful for that
+ *   buyer first. Wave 1 and wave 2 posts are listed ahead of their day, as
+ *   the wave 2 plan sets out (docs/research/content-wave-2-plan.md §8.2 and
+ *   §9.3; where only one new post joins a list of three, the older pick the
+ *   plan would drop stays fourth).
+ * - `fallbacks`: the posts the page listed before waves 1 and 2 (live posts
+ *   that cover its work), minus any already in `picks`. They fill the list
+ *   while its scheduled picks wait for their day.
+ * The picker (postsForService, postsForIndustry, postsForHome in
+ * src/lib/blog.ts) skips every post that is not public yet (src/lib/
+ * publish.ts: 09:00 IST on its date) and shows the public picks in order,
+ * then the public fallbacks, up to as many posts as the list has picks
+ * (four, or three on the home page and the lists of three). So no page
+ * drops below three while posts are scheduled, and on each pick's day it
+ * takes its place and the last fallback steps out; once every pick is live,
+ * each page shows exactly its picks.
+ *
  * - Each slug is a file in src/content/blog without ".md". A slug with no
- *   post fails the build (src/lib/blog.ts), so a renamed post can't
- *   silently drop out.
+ *   post, in `picks` or `fallbacks`, fails the build (src/lib/blog.ts), so a
+ *   renamed post can't silently drop out.
  * - A page with no entry (IT support and app development: no post covers
  *   them yet) shows the posts whose frontmatter names it, those that name
  *   it first ahead, or no reading section when none does.
- * - Only posts that really cover the page's work: no post is about AI video
- *   yet (SEO-V2 §5.4 #2 plans "AI video or a shoot?"), so that page reads
- *   the short-form, festive and UAE creative guides behind the films it
- *   makes.
+ * - Only posts that really cover the page's work. Until "AI video ads or a
+ *   real shoot?" goes live, the AI video page reads the short-form, festive
+ *   and UAE creative guides behind the films it makes.
  */
 import type { IndustrySlug, ServiceSlug } from "@/content/types";
 
 /** A post's slug: its file name in src/content/blog, without ".md" */
 type PostSlug = string;
 
+export type ReadingList = {
+  /** The end state, in order: the page shows at most this many posts */
+  picks: readonly PostSlug[];
+  /** Shown after the public picks while some picks are not public yet */
+  fallbacks?: readonly PostSlug[];
+};
+
 export const reading: {
-  services: Partial<Record<ServiceSlug, readonly PostSlug[]>>;
-  industries: Partial<Record<IndustrySlug, readonly PostSlug[]>>;
-  home: readonly PostSlug[];
+  services: Partial<Record<ServiceSlug, ReadingList>>;
+  industries: Partial<Record<IndustrySlug, ReadingList>>;
+  home: ReadingList;
 } = {
   services: {
-    "performance-marketing": ["meta-ads-vs-google-ads-kerala", "cost-per-lead-benchmarks-india-uae", "click-to-whatsapp-ads-guide"],
-    "social-media-marketing": ["instagram-marketing-restaurants-kerala", "short-form-video-formats-gulf", "ramadan-marketing-strategy"],
-    seo: ["local-seo-calicut-google-map-pack", "generative-engine-optimization-guide", "how-to-choose-digital-marketing-agency"],
-    branding: ["branding-cost-india", "rebrand-vs-refresh", "packaging-design-kerala-gulf"],
-    "packaging-design": ["packaging-design-kerala-gulf", "branding-cost-india", "rebrand-vs-refresh"],
-    "video-production": ["short-form-video-formats-gulf", "instagram-marketing-restaurants-kerala", "jewellery-wedding-season-marketing"],
-    "ai-video-production": ["short-form-video-formats-gulf", "ramadan-marketing-strategy", "indian-brands-launch-uae"],
-    "web-development": ["website-development-cost-kerala", "shopify-vs-woocommerce-india", "generative-engine-optimization-guide"],
-    "ecommerce-development": ["shopify-vs-woocommerce-india", "website-development-cost-kerala", "indian-brands-launch-uae"],
-    "ui-ux-design": ["website-development-cost-kerala", "zoho-crm-vs-custom-crm", "shopify-vs-woocommerce-india"],
-    "crm-development": ["whatsapp-crm-guide", "zoho-crm-vs-custom-crm", "real-estate-crm-kerala"],
-    "custom-software-development": ["zoho-crm-vs-custom-crm", "whatsapp-crm-guide", "real-estate-crm-kerala"],
+    "performance-marketing": {
+      picks: ["meta-ads-vs-google-ads-kerala", "meta-ads-updates", "offline-conversion-tracking", "cost-per-lead-benchmarks-india-uae"],
+      fallbacks: ["click-to-whatsapp-ads-guide"],
+    },
+    "social-media-marketing": {
+      picks: ["hotel-social-media-marketing", "instagram-marketing-restaurants-kerala", "short-form-video-formats-gulf", "ramadan-marketing-strategy"],
+    },
+    seo: {
+      picks: ["local-seo-calicut-google-map-pack", "generative-engine-optimization-guide", "seo-for-educational-institutions", "how-to-choose-digital-marketing-agency"],
+    },
+    branding: {
+      picks: ["branding-cost-india", "brand-guidelines-examples", "rebrand-vs-refresh", "packaging-design-kerala-gulf"],
+    },
+    "packaging-design": {
+      picks: ["fssai-labelling-requirements", "packaging-design-kerala-gulf", "how-to-start-a-food-brand", "branding-cost-india"],
+      fallbacks: ["rebrand-vs-refresh"],
+    },
+    "video-production": {
+      picks: ["corporate-video-ideas-kerala-businesses", "real-estate-video-marketing", "short-form-video-formats-gulf", "instagram-marketing-restaurants-kerala"],
+      fallbacks: ["jewellery-wedding-season-marketing"],
+    },
+    "ai-video-production": {
+      picks: ["ai-video-ads-vs-shoot", "short-form-video-formats-gulf", "corporate-video-ideas-kerala-businesses", "ramadan-marketing-strategy"],
+      fallbacks: ["indian-brands-launch-uae"],
+    },
+    "web-development": {
+      picks: ["website-development-cost-kerala", "landing-page-checklist", "arabic-english-website-design", "shopify-vs-woocommerce-india"],
+      fallbacks: ["generative-engine-optimization-guide"],
+    },
+    "ecommerce-development": {
+      picks: ["shopify-vs-woocommerce-india", "how-to-start-a-food-brand", "website-development-cost-kerala", "indian-brands-launch-uae"],
+    },
+    "ui-ux-design": {
+      picks: ["pwa-vs-native-app", "arabic-english-website-design", "website-development-cost-kerala", "zoho-crm-vs-custom-crm"],
+      fallbacks: ["shopify-vs-woocommerce-india"],
+    },
+    "crm-development": {
+      picks: ["scalable-crm-lessons-xale", "ai-in-crm", "whatsapp-ai-chatbot-business", "zoho-crm-vs-custom-crm"],
+      fallbacks: ["whatsapp-crm-guide", "real-estate-crm-kerala"],
+    },
+    "custom-software-development": {
+      picks: ["custom-software-development-cost-india", "how-to-choose-software-development-company", "custom-erp-vs-odoo-zoho", "ai-agents-for-business"],
+      fallbacks: ["zoho-crm-vs-custom-crm", "whatsapp-crm-guide", "real-estate-crm-kerala"],
+    },
   },
   industries: {
-    "real-estate": ["real-estate-crm-kerala", "real-estate-lead-generation-dubai", "click-to-whatsapp-ads-guide", "cost-per-lead-benchmarks-india-uae"],
-    healthcare: ["clinic-marketing-kerala", "local-seo-calicut-google-map-pack", "cost-per-lead-benchmarks-india-uae"],
-    education: ["education-admission-marketing-kerala", "whatsapp-crm-guide", "cost-per-lead-benchmarks-india-uae", "click-to-whatsapp-ads-guide"],
-    "restaurants-cafes": ["instagram-marketing-restaurants-kerala", "local-seo-calicut-google-map-pack", "short-form-video-formats-gulf", "ramadan-marketing-strategy"],
-    "hotels-tourism": ["resort-direct-bookings-kerala", "local-seo-calicut-google-map-pack", "meta-ads-vs-google-ads-kerala"],
-    "retail-ecommerce": ["shopify-vs-woocommerce-india", "meta-ads-vs-google-ads-kerala", "indian-brands-launch-uae", "ramadan-marketing-strategy"],
-    jewellery: ["jewellery-wedding-season-marketing", "meta-ads-vs-google-ads-kerala", "local-seo-calicut-google-map-pack"],
-    "construction-interiors": ["real-estate-crm-kerala", "real-estate-lead-generation-dubai", "click-to-whatsapp-ads-guide"],
+    "real-estate": {
+      picks: ["real-estate-video-marketing", "real-estate-crm-kerala", "how-to-target-nris-facebook-ads", "real-estate-lead-generation-dubai"],
+      fallbacks: ["click-to-whatsapp-ads-guide", "cost-per-lead-benchmarks-india-uae"],
+    },
+    healthcare: {
+      picks: ["clinic-marketing-kerala", "local-seo-calicut-google-map-pack", "cost-per-lead-benchmarks-india-uae"],
+    },
+    // E1, the education case studies, second (release 15 review, 4 Oct 2026): the founder's first post gets a
+    // link from its industry page on its day, not only from E2 to E4 a month later; the plan's fourth pick
+    // (§9.3), the click-to-WhatsApp guide, steps back to a fallback
+    education: {
+      picks: ["education-admission-marketing-kerala", "education-marketing-case-studies", "seo-for-educational-institutions", "whatsapp-crm-guide"],
+      fallbacks: ["click-to-whatsapp-ads-guide", "cost-per-lead-benchmarks-india-uae"],
+    },
+    "restaurants-cafes": {
+      picks: ["instagram-marketing-restaurants-kerala", "local-seo-calicut-google-map-pack", "short-form-video-formats-gulf", "ramadan-marketing-strategy"],
+    },
+    "hotels-tourism": {
+      picks: ["resort-direct-bookings-kerala", "hotel-social-media-marketing", "local-seo-calicut-google-map-pack", "meta-ads-vs-google-ads-kerala"],
+    },
+    "retail-ecommerce": {
+      picks: ["how-to-start-a-food-brand", "shopify-vs-woocommerce-india", "landing-page-checklist", "meta-ads-updates"],
+      fallbacks: ["meta-ads-vs-google-ads-kerala", "indian-brands-launch-uae", "ramadan-marketing-strategy"],
+    },
+    jewellery: {
+      picks: ["jewellery-wedding-season-marketing", "meta-ads-vs-google-ads-kerala", "local-seo-calicut-google-map-pack"],
+    },
+    "construction-interiors": {
+      picks: ["real-estate-video-marketing", "real-estate-crm-kerala", "click-to-whatsapp-ads-guide", "real-estate-lead-generation-dubai"],
+    },
     // car dealers: the seasonal table and the click-to-WhatsApp and cost guides name them
-    automotive: ["meta-ads-vs-google-ads-kerala", "click-to-whatsapp-ads-guide", "digital-marketing-cost-kerala"],
-    "fashion-textiles": ["meta-ads-vs-google-ads-kerala", "short-form-video-formats-gulf", "indian-brands-launch-uae"],
-    "fmcg-food-brands": ["packaging-design-kerala-gulf", "branding-cost-india", "indian-brands-launch-uae", "shopify-vs-woocommerce-india"],
-    "beauty-wellness": ["clinic-marketing-kerala", "short-form-video-formats-gulf", "packaging-design-kerala-gulf"],
+    automotive: {
+      picks: ["meta-ads-vs-google-ads-kerala", "click-to-whatsapp-ads-guide", "digital-marketing-cost-kerala"],
+    },
+    "fashion-textiles": {
+      picks: ["meta-ads-vs-google-ads-kerala", "short-form-video-formats-gulf", "indian-brands-launch-uae"],
+    },
+    "fmcg-food-brands": {
+      picks: ["how-to-start-a-food-brand", "fssai-labelling-requirements", "packaging-design-kerala-gulf", "brand-guidelines-examples"],
+      fallbacks: ["branding-cost-india", "indian-brands-launch-uae", "shopify-vs-woocommerce-india"],
+    },
+    "beauty-wellness": {
+      picks: ["clinic-marketing-kerala", "short-form-video-formats-gulf", "packaging-design-kerala-gulf"],
+    },
   },
-  // the two featured guides (what it costs, keeping every lead) and getting found in Calicut
-  home: ["digital-marketing-cost-kerala", "local-seo-calicut-google-map-pack", "whatsapp-crm-guide"],
+  // what it costs, getting found in Calicut, and the 90-day plan for small Kerala businesses,
+  // which takes the WhatsApp CRM guide's place on its day (plan §9.3)
+  home: {
+    picks: ["digital-marketing-cost-kerala", "local-seo-calicut-google-map-pack", "digital-marketing-small-business-kerala"],
+    fallbacks: ["whatsapp-crm-guide"],
+  },
 };

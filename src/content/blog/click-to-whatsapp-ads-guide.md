@@ -2,6 +2,7 @@
 title: "Click-to-WhatsApp Ads: The Complete 2026 Guide"
 description: "How click-to-WhatsApp ads work in 2026: set-up, creative, Meta's per-message pricing and free 72-hour window, and what must happen after the chat opens."
 date: "2026-09-29"
+updated: "2026-10-04"
 category: "performance-marketing"
 tags: ["whatsapp", "click-to-whatsapp", "meta-ads", "lead-generation", "kerala", "uae"]
 keyword: "click to whatsapp ads"
@@ -39,7 +40,7 @@ Each Meta lead format trades friction for quality in a different way.
 
 Click-to-WhatsApp fits when the buyer needs an answer before committing: a price list, availability, fees, EMI options or a date. That covers property, admissions, clinic bookings, travel packages, car dealers, interiors and jewellery. For [real estate marketing](/industries/real-estate) in particular, a chat that opens with "send me the floor plans" beats a form filled in by accident.
 
-It is a weaker fit for cheap impulse products, where a smooth checkout wins, and for any business that cannot staff the chat. An unanswered WhatsApp enquiry does more damage than an unread form, because the buyer can see you have not replied.
+It is a weaker fit for cheap impulse products, where a smooth checkout wins, and for any business that cannot staff the chat. An unanswered WhatsApp enquiry does more damage than an unread form, because the buyer can see you have not replied. Where a landing page is the better route, our [25-point landing page checklist](/blog/landing-page-checklist) covers what turns those clicks into leads.
 
 ## WhatsApp Business app or the API: which do you need?
 
@@ -77,17 +78,17 @@ According to [Meta's WhatsApp pricing documentation](https://developers.facebook
 - Since 1 July 2025, Meta has charged **per delivered template message**, with rates set by the template category (marketing, utility, authentication) and the recipient's country code. Indian businesses can now be billed in rupees.
 - When someone messages you from a click-to-WhatsApp ad and you **reply within 24 hours**, a **72-hour free entry point window** opens. Messages you send inside that window are free.
 
-Meta has also announced that from **1 October 2026** it will charge for service messages (free-form replies) and for utility templates sent inside the 24-hour customer service window. Its [pricing update notice](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages) confirms that the 72-hour free entry point window is unchanged for message delivery.
+Since **1 October 2026**, Meta has also charged for service messages (free-form replies), after the first 1,000 each month for each business number ([Meta's FAQ](https://whatsappbusiness.com/resources/faq/)), and for utility templates sent inside the 24-hour customer service window. Its [pricing update notice](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages) confirms that the 72-hour free entry point window is unchanged for message delivery; the exception is replies from Meta's own AI agent, Meta Business Agent, which have been billed by the token since 1 August 2026.
 
 | Message | How it is billed (API) | What it means for you |
 |---|---|---|
-| Anything inside a 72-hour free entry point window | Free | Only opens if you reply within 24 hours of the ad-driven chat |
-| Free-form replies inside the 24-hour service window | Free until 30 September 2026; charged per message from 1 October 2026 | Check Meta's rate card for your markets |
-| Utility templates (reminders, confirmations) | Charged when sent outside an open service window; also inside it from 1 October 2026 | Appointment and site-visit reminders |
+| Anything inside a 72-hour free entry point window | Free, except Meta Business Agent replies | Only opens if you reply within 24 hours of the ad-driven chat |
+| Free-form replies inside the 24-hour service window | Charged per message since 1 October 2026, after 1,000 free a month per business number | Check Meta's rate card for your markets |
+| Utility templates (reminders, confirmations) | Charged when sent outside an open service window; also inside it since 1 October 2026 | Appointment and site-visit reminders |
 | Marketing templates | Charged per delivered message | Offers and follow-ups; needs opt-in |
 | Authentication templates | Charged per delivered message | One-time passcodes |
 
-*Summary of Meta's published rules as of September 2026. Rates vary by country; confirm current prices with Meta or your provider.*
+*Summary of Meta's published rules, read on 4 October 2026. Rates vary by country; confirm current prices with Meta or your provider.*
 
 The lesson: **do the heavy lifting inside the first 72 hours**. Send the brochure, book the visit and collect permission for later updates while the conversation is free and the buyer is warm.
 
@@ -123,6 +124,8 @@ This is where most click-to-WhatsApp budgets are won or lost. A buyer who taps "
 
 *Suggested service levels, not benchmarks. Set them against what your team can sustain.*
 
+If an AI assistant will send the first replies, read [what Meta allows for AI chatbots on WhatsApp](/blog/whatsapp-ai-chatbot-business) before you switch it on.
+
 If your enquiries already scatter across staff phones, read our guide to [running sales through a WhatsApp CRM](/blog/whatsapp-crm-guide) before you scale spend.
 
 ## How do you measure click-to-WhatsApp ads properly?
@@ -135,7 +138,7 @@ Ads Manager reports "messaging conversations started". That is not a lead: many 
 - **Visits, appointments or trials:** they took the next real step.
 - **Sales:** revenue, with the ad that started the chat attached.
 
-Store the referral data from each API chat against the lead in your CRM, then send the outcomes back. Meta's [Conversions API for Business Messaging](https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging) accepts events such as a qualified lead or a purchase for chats that began with an ad, so the delivery system can optimise for buyers rather than for people who say "hi".
+Store the referral data from each API chat against the lead in your CRM, then send the outcomes back. Meta's [Conversions API for Business Messaging](https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging) accepts events such as a qualified lead or a purchase for chats that began with an ad, so the delivery system can optimise for buyers rather than for people who say "hi". Our guide to [feeding CRM stages back to Meta and Google](/blog/offline-conversion-tracking) covers the mapping and the upload windows.
 
 Judge creatives and audiences on cost per two-way conversation, qualification rate, cost per qualified lead and cost per sale, never on the cheapest chat.
 
@@ -154,7 +157,7 @@ Yes. Connect a WhatsApp Business app number to your Page and run the ads. Once s
 
 ### Are messages from click-to-WhatsApp ads free?
 
-On the API, if you reply within 24 hours of an ad-driven chat, a 72-hour free entry point window opens and messages inside it are free. Outside that window, Meta charges per message by category and country. On the WhatsApp Business app, messaging is free.
+On the API, if you reply within 24 hours of an ad-driven chat, a 72-hour free entry point window opens and messages inside it are free, apart from replies written by Meta's own AI agent. Outside that window, Meta charges per message by category and country. On the WhatsApp Business app, messaging is free.
 
 ### Can I send offers later to people who messaged from an ad?
 
@@ -171,3 +174,7 @@ Yes. Your ad account can target Gulf countries from India. Staff the chat for Gu
 ## Turn chats into a pipeline
 
 Click-to-WhatsApp ads work when the ad, the first reply and the CRM behind them are designed together. If you want help with any part of that chain, [talk to our team](/contact). We build the campaigns and the [custom CRM and WhatsApp routing](/services/crm-development) that keep every chat accounted for.
+
+## Changelog
+
+- 2026-10-04: Messaging costs updated for Meta's 1 October 2026 change (service replies charged after 1,000 free a month per business number, utility templates charged inside the service window) and for Meta Business Agent replies, billed by the token even inside the free entry point window.

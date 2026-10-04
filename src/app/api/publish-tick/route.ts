@@ -1,8 +1,9 @@
 import { timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { reading } from "@/content/reading";
+import { reading, type ReadingList } from "@/content/reading";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
+import { locations } from "@/content/locations";
 import { authors } from "@/content/site";
 import type { BlogPost } from "@/content/types";
 import { getAllPosts } from "@/lib/blog";
@@ -26,8 +27,9 @@ import { SITE_URL } from "@/lib/seo";
  * 2. Revalidates (revalidatePath) every page that shows them: all of /blog
  *    (the index and its pages, the topics, every post's related list and
  *    in-body links, the new post itself), home, the service, industry and
- *    person pages that list them, the sitemaps and llms.txt. Each page is
- *    regenerated on its next visit.
+ *    person pages that list them, the sitemaps and llms.txt, and the pages
+ *    whose copy can link a post (COPY_PATHS: until its day such a link is
+ *    plain text). Each page is regenerated on its next visit.
  * 3. Submits their URLs to IndexNow (Bing, plus Yandex, Seznam and Naver),
  *    the request scripts/agent-tools/indexnow-submit.mjs sends, with the key
  *    whose file is live at /<key>.txt (docs/launch/indexnow.md). Live site
@@ -71,9 +73,10 @@ function authorised(request: Request, secret: string) {
 
 /** Pages outside /blog that list a post: home, its person page, and the service and industry pages that show it */
 function listingPaths(post: BlogPost): string[] {
-  // a page with a hand-picked list shows exactly that list; one without shows the posts that name it
-  const lists = (picks: readonly string[] | undefined, named: readonly string[] | undefined, slug: string) =>
-    picks ? picks.includes(post.slug) : (named ?? []).includes(slug);
+  // a page with a hand-picked list shows posts from that list only (its picks, then its fallbacks
+  // while picks wait for their day); one without shows the posts that name it
+  const lists = (list: ReadingList | undefined, named: readonly string[] | undefined, slug: string) =>
+    list ? [...list.picks, ...(list.fallbacks ?? [])].includes(post.slug) : (named ?? []).includes(slug);
   return [
     "/",
     ...(authors[post.author as keyof typeof authors]?.page ? [`/people/${post.author}`] : []),
@@ -85,6 +88,19 @@ function listingPaths(post: BlogPost): string[] {
       .map((i) => `/industries/${i.slug}`),
   ];
 }
+
+/**
+ * Pages whose copy can link a post (isHeldPost in src/lib/blog.ts): the
+ * market pages' notes and the industry pages' challenges (LinkedText) and
+ * the /ai-videos intro (CopyLink). A link to a post that is not public yet
+ * is plain text there, so they re-render on every publish day, whichever
+ * post went live (a few pages, once a day; the industry pages are hourly
+ * anyway). Static routes and dynamicParams = true routes only (see
+ * services/[slug]/page.tsx): the case-study and work pages are
+ * dynamicParams = false, so a link row there that waits for a post shows on
+ * their own daily regeneration (the root layout's revalidate) instead.
+ */
+const COPY_PATHS = ["/ai-videos", ...locations.map((l) => `/${l.slug}`), ...industries.map((i) => `/industries/${i.slug}`)];
 
 async function indexNow(urls: string[]) {
   if (!computeIsLive(process.env)) return { skipped: "not the live site" };
@@ -136,6 +152,7 @@ export async function GET(request: Request) {
     ...new Set([
       ...fresh.map((p) => `/blog/${p.slug}`),
       ...fresh.flatMap(listingPaths),
+      ...COPY_PATHS,
       "/sitemap.xml",
       "/sitemap-blog.xml",
       "/sitemap-pages.xml",

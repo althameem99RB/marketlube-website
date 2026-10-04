@@ -26,7 +26,7 @@ Meta ads appear while someone is scrolling Instagram reels or their Facebook fee
 The two auctions reward different things:
 
 - **Google** ranks ads using your bid, the quality of your ad and landing page (expected click-through rate, ad relevance, landing page experience) and the context of the search, as set out in Google's own [explanation of Ad Rank](https://support.google.com/google-ads/answer/1722122?hl=en). Keywords and landing pages are your main levers.
-- **Meta** runs an auction for every impression and weighs your bid against the estimated chance that this person takes your chosen action and the quality of the ad, according to [Meta's guide to ad auctions](https://www.facebook.com/business/help/430291176997542). Creative and offer are your main levers; targeting is increasingly automatic.
+- **Meta** runs an auction for every impression and weighs your bid against the estimated chance that this person takes your chosen action and the quality of the ad, according to [Meta's guide to ad auctions](https://www.facebook.com/business/help/430291176997542). Creative and offer are your main levers; targeting is increasingly automatic. Our round-up of [what changed in Meta ads in 2026](/blog/meta-ads-updates) covers how far that automation now goes.
 
 | | Google Ads (Search) | Meta ads (Facebook and Instagram) |
 |---|---|---|
@@ -105,7 +105,7 @@ Three habits keep festive costs sane:
 
 ## Which platform is better for reaching Gulf NRIs?
 
-For most Kerala businesses selling to the Gulf, Meta does the prospecting. You can target people located in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, add Malayalam as a language, and send them straight into a WhatsApp chat. Our [guide to click-to-WhatsApp ads](/blog/click-to-whatsapp-ads-guide) covers that set-up and what should happen after the chat opens.
+For most Kerala businesses selling to the Gulf, Meta does the prospecting. You can target people located in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, add Malayalam as a language, and send them straight into a WhatsApp chat. Our [guide to click-to-WhatsApp ads](/blog/click-to-whatsapp-ads-guide) covers that set-up and what should happen after the chat opens. For the targeting itself, by country, language and time of day, see [how to target Gulf NRIs with Facebook and Instagram ads](/blog/how-to-target-nris-facebook-ads).
 
 Google plays a supporting role. NRIs who saw your villa project on Instagram will later search the project or builder name from Dubai or Doha. Keep a search campaign ready to catch them, with copy that answers NRI questions: video walkthroughs, NRI home loans and power of attorney.
 
@@ -123,7 +123,7 @@ Each platform reports its own conversions using its own attribution window, so t
 | Cost per visit or appointment | Whether the sales team can convert interest | CRM |
 | Cost per sale and payback | Whether the channel makes money | CRM plus accounts |
 
-Send those outcomes back to the platforms. Google Ads can import offline conversions, and Meta's Conversions API accepts CRM events, so both algorithms learn to find more buyers rather than more form-fillers. For planning targets, compare your numbers with our roundup of [cost per lead benchmarks for India and the UAE](/blog/cost-per-lead-benchmarks-india-uae).
+Send those outcomes back to the platforms. Google Ads can import offline conversions, and Meta's Conversions API accepts CRM events, so both algorithms learn to find more buyers rather than more form-fillers. Our [offline conversion tracking guide](/blog/offline-conversion-tracking) walks through the set-up on both. For planning targets, compare your numbers with our roundup of [cost per lead benchmarks for India and the UAE](/blog/cost-per-lead-benchmarks-india-uae).
 
 ## What mistakes waste money on each platform?
 

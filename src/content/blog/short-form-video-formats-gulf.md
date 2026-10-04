@@ -145,6 +145,8 @@ Treat national days with care. Pride-led creative works; putting flags, emblems 
 | Reply to a comment | Handling objections, retargeting | Instagram, TikTok | 15–30 seconds |
 | Seasonal countdown | Urgency around dates | All platforms | 10–20 seconds |
 
+For longer company films, such as a founder's story, a facility tour or a customer story, see our [corporate video ideas for Kerala businesses](/blog/corporate-video-ideas-kerala-businesses).
+
 ## How do you produce Gulf short-form efficiently?
 
 - **Shoot once, cut many.** Plan a shoot day to produce 15–30 finished cuts. Film three or four different openings for each body, so you can test hooks by swapping only the first two seconds.
@@ -153,6 +155,8 @@ Treat national days with care. Pride-led creative works; putting flags, emblems 
 - **Localise, don't translate.** Change the voice, the jokes, the currency and the locations, not just the words.
 - **Keep it native.** Phone-shot footage often beats polished footage in the feed, but sound and light still need to be clean.
 - **Use licensed music.** For ads, pick tracks from TikTok's Commercial Music Library or Meta's Sound Collection, not whatever is trending.
+
+Not every cut needs a camera. Our guide to [AI-generated video ads or a real shoot](/blog/ai-video-ads-vs-shoot) covers when each makes sense and how to label the AI ones.
 
 ## What rules and sensitivities should you check before posting?
 

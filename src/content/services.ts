@@ -354,7 +354,12 @@ export const services: Service[] = [
       { question: "What is AI video production?", answer: "Making video with generative AI tools (text-to-video, image-to-video, AI voice and upscaling) inside a normal production process. A person still writes the script, directs the look, picks every shot and edits the film; AI replaces the camera for scenes that would be slow, costly or impossible to film.", informational: true },
       { question: "When is AI video a better choice than a shoot?", answer: "When the idea needs places, seasons or scale you can't easily film, when you need many versions quickly, or when explaining matters more than real footage. When buyers need to see your actual product, premises or team (a jewellery collection, a showroom, a doctor), film it. Many projects mix both.", informational: true },
       { question: "Can you use our real product, team or voice?", answer: "Your product, yes: we work from your real photos and footage and check every frame against the real thing, because AI can drift on logos, labels and shapes. Your team or your voice, only with each person's written consent. We never recreate anyone's face or voice without it." },
-      { question: "Will people know the video is made with AI?", answer: "They should. We label AI-made footage as AI-made, including on our own showcase, and follow the disclosure rules of the platforms it runs on; YouTube and Meta both ask for realistic AI-generated content to be disclosed. Honest labelling protects your brand's credibility.", informational: true },
+      // IT (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026: G.S.R. 120(E) of
+      // 10 Feb 2026, in force 20 Feb 2026, rules 3(3) and 4(1A) (MeitY, read 4 Oct 2026):
+      // https://www.meity.gov.in/static/uploads/2026/02/f55fe52418b03f58b0669f6a8bc03b6d.pdf
+      // ASCI's labelling guidelines, released 29 Sep 2026, in effect three months after publication:
+      // https://www.ascionline.in/wp-content/uploads/2026/09/Press-Release_Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf
+      { question: "Will people know the video is made with AI?", answer: "They should. We label AI-made footage as AI-made, including on our own showcase, and follow the disclosure rules of the platforms it runs on; YouTube and Meta both ask for realistic AI-generated content to be disclosed. In India, the IT Rules amendment of 10 February 2026 (G.S.R. 120(E), in force since 20 February 2026) makes platforms label AI-made video, images and audio that look real, and the largest platforms must ask uploaders to declare it; ASCI's guideline on labelling AI content in ads applies from December 2026. Honest labelling protects your brand's credibility.", informational: true },
       { question: "Can you make AI videos in Malayalam?", answer: "Yes. Scripts, voice-overs, subtitles and on-screen text in English and Malayalam. AI voices work well for drafts and some finals; for campaigns where tone matters most, we can cast a human voice artist instead." },
       { question: "Who owns the finished AI videos?", answer: "You own the final films we deliver. We use AI tools whose terms allow commercial use, and license music and fonts for the platforms and period agreed in the brief. Copyright law on AI-generated material is still evolving, so we keep scripts, prompts and project files on record." },
     ],
@@ -586,6 +591,8 @@ export const services: Service[] = [
       { title: "Operations dashboards", body: "Live views of orders, jobs, payments and workload for managers, drawn from the same data your team uses." },
       { title: "Roles & audit trails", body: "Who can see and change what, for staff, customers and partners, with a record of every action." },
       { title: "Integrations", body: "Payment gateways, WhatsApp Business API, email and SMS, accounting software and your existing CRM, through clean APIs." },
+      // plan §6: lets the pillar answer "ai integration" searches; Xale AI's line as the repo words it
+      { title: "AI integrations", body: "Language models inside your CRM, ERP or portal that answer questions from your own data, as Xale AI does in Malayalam or English, or draft replies for a person to approve." },
       { title: "Support & releases", body: "Monitoring, backups, fixes and a roadmap of improvements after launch." },
     ],
     process: [

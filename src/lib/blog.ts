@@ -7,8 +7,10 @@
  * PUBLISHED posts only (`date` at 09:00 IST, or `publishAt`, has passed), so
  * the index, topics, related lists, reading lists, person pages, sitemaps,
  * llms.txt and markup never see a post before its time. Scheduled posts
- * still load and validate on every build; only scheduledSlugs() names them,
- * for the in-body link step (components/blog/scheduled-links.ts).
+ * still load and validate on every build. A link to a post that is not
+ * public yet (scheduled, or planned and not written) renders as plain text
+ * until its day: in a post's body (components/blog/scheduled-links.ts, with
+ * publicSlugs()) and in page copy (isHeldPost: LinkedText, CopyLink).
  */
 import "server-only";
 import fs from "node:fs";
@@ -20,8 +22,11 @@ import GithubSlugger from "github-slugger";
 import { getFrontmatter } from "next-mdx-remote-client/utils";
 import type { BlogPost, IndustrySlug, ServiceSlug } from "@/content/types";
 import { AUTHOR_KEYS } from "@/content/site";
-import { reading } from "@/content/reading";
+import { reading, type ReadingList } from "@/content/reading";
+import { postSlugOf } from "@/components/blog/scheduled-links";
 import { ISO_WITH_OFFSET, isPublished, istDay, publishNow } from "@/lib/publish";
+// the site's route list, planned posts included (relative: no alias reaches scripts/)
+import routes from "../../scripts/routes.json";
 
 const DIR = path.join(process.cwd(), "src/content/blog");
 
@@ -114,10 +119,46 @@ const now = cache(() => publishNow());
 /** The published posts, newest first: what every page, sitemap and feed reads */
 export const getAllPosts = cache((): BlogPost[] => loadAll().filter((p) => isPublished(p, now())));
 
-/** Slugs of posts merged but not public yet (they 404; in-body links to them render as plain text) */
-export const scheduledSlugs = cache(
-  (): ReadonlySet<string> => new Set(loadAll().filter((p) => !isPublished(p, now())).map((p) => p.slug)),
+/** Slugs of the public posts: a link to any other /blog/<slug> (scheduled, or not written yet) is held */
+export const publicSlugs = cache((): ReadonlySet<string> => new Set(getAllPosts().map((p) => p.slug)));
+
+/**
+ * Every /blog/<slug> page copy may link: a post on disk (published or
+ * scheduled), or a planned one with no file yet (a /blog/ route in
+ * scripts/routes.json, as scripts/validate-posts.mjs accepts in a post's
+ * body). Bundled with the server code, so it holds on Vercel too.
+ */
+const linkableSlugs = cache(
+  (): ReadonlySet<string> =>
+    new Set([
+      ...loadAll().map((p) => p.slug),
+      ...routes.flatMap((route) => {
+        const slug = postSlugOf(route);
+        return slug ? [slug] : [];
+      }),
+    ]),
 );
+
+/**
+ * Whether `href` is one of our /blog/<slug> URLs whose post is not public
+ * yet (scheduled, or not written yet). Page copy shows such a link as its
+ * plain text until the post's day, as a post's body does: LinkedText,
+ * CopyLink, and the case-study and brand-study link rows, which leave the
+ * row out. A slug that is neither a post nor a planned one (a typo in the
+ * copy) throws, so the build fails instead of the link silently never
+ * appearing, as LinkedText fails when its linked words are missing.
+ * Server components only.
+ */
+export function isHeldPost(href: string): boolean {
+  const slug = postSlugOf(href);
+  if (slug === undefined) return false;
+  if (!linkableSlugs().has(slug)) {
+    throw new Error(
+      `page copy links ${href}, but "${slug}" is not a post in src/content/blog or a planned one in scripts/routes.json`,
+    );
+  }
+  return !publicSlugs().has(slug);
+}
 
 /** A published post (a scheduled one is undefined until its time, so its route 404s) */
 export const getPost = cache((slug: string): BlogPost | undefined =>
@@ -141,19 +182,25 @@ export function relatedPosts(post: BlogPost, count = 3) {
 
 /**
  * Related reading for a service page, an industry page and the home page:
- * the hand-picked list in src/content/reading.ts, whole and in its order.
- * A scheduled post in a list joins it on its day (the list is shorter
- * until then). A page with no list gets the posts whose frontmatter names
- * it, the ones that name it first (their main subject) ahead, then newest,
- * then A to Z, up to `count`.
+ * the hand-picked list in src/content/reading.ts. Its picks (the end state)
+ * in their order, then its fallbacks, skipping every post that is not public
+ * yet (isPublished, src/lib/publish.ts), up to as many posts as it has picks:
+ * a scheduled pick takes its place on its day and the last fallback steps
+ * out. Every slug, picks and fallbacks alike, must be a post in
+ * src/content/blog, or the build fails. A page with no list gets the posts
+ * whose frontmatter names it, the ones that name it first (their main
+ * subject) ahead, then newest, then A to Z, up to `count`.
  */
-function picked(slugs: readonly string[], where: string): BlogPost[] {
-  return slugs.flatMap((slug) => {
-    const post = getPost(slug);
-    if (post) return [post];
-    if (scheduledSlugs().has(slug)) return [];
-    throw new Error(`src/content/reading.ts: ${where} lists "${slug}", which is not a post in src/content/blog`);
-  });
+function picked(list: ReadingList, where: string): BlogPost[] {
+  const max = list.picks.length;
+  const onDisk = new Map(loadAll().map((p) => [p.slug, p]));
+  const shown: BlogPost[] = [];
+  for (const slug of [...list.picks, ...(list.fallbacks ?? [])]) {
+    const post = onDisk.get(slug);
+    if (!post) throw new Error(`src/content/reading.ts: ${where} lists "${slug}", which is not a post in src/content/blog`);
+    if (shown.length < max && isPublished(post, now()) && !shown.includes(post)) shown.push(post);
+  }
+  return shown;
 }
 
 function tagged(slug: string, of: (p: BlogPost) => readonly string[] | undefined, count: number) {
@@ -177,7 +224,7 @@ export function postsForIndustry(industry: IndustrySlug, count = 3) {
 
 /** The home page's "Field notes" (featured posts first, then newest, without a list) */
 export function postsForHome(count = 3) {
-  if (reading.home.length) return picked(reading.home, "home");
+  if (reading.home.picks.length) return picked(reading.home, "home");
   const all = getAllPosts();
   return [...all.filter((p) => p.featured), ...all.filter((p) => !p.featured)].slice(0, count);
 }

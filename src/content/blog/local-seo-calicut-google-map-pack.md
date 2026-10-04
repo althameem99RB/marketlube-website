@@ -112,6 +112,8 @@ Your Business Profile and your website work as a pair. The website link in your 
 - **LocalBusiness structured data** using Google's [local business markup guidelines](https://developers.google.com/search/docs/appearance/structured-data/local-business), with the same name, address and phone as your profile.
 - **Fast mobile pages.** Most local searches happen on phones, often on patchy mobile data.
 
+Schools, colleges and institutes have more to cover, from a page for every course to their own structured data; see [SEO for educational institutions](/blog/seo-for-educational-institutions).
+
 AI search is now part of local discovery too. Google's AI Overviews and assistants such as ChatGPT draw on the same consistent business details, reviews and clear answers. Our [guide to generative engine optimisation](/blog/generative-engine-optimization-guide) covers how to become the business those answers recommend.
 
 ## How do clinics, restaurants and showrooms differ?
@@ -140,6 +142,8 @@ Checking your ranking from your own office phone is misleading, because Google s
 | Website visits from your profile | GA4, using a UTM-tagged website link in the profile | Separates map traffic from other search traffic |
 | Enquiries and sales | Call logs, WhatsApp and your CRM | The number that pays the bills |
 
+Visits from ChatGPT and other AI assistants can be measured too: our guide shows how to [track AI assistant visits in GA4](/blog/track-ai-traffic-ga4) as their own channel.
+
 ## Frequently asked questions
 
 ### How long does it take to rank in the Google map pack?
@@ -164,4 +168,4 @@ No. Google says rankings cannot be bought, and results vary by the searcher's lo
 
 ## Get found by customers near you
 
-Local SEO in Calicut comes down to accurate details, genuine reviews and useful pages, kept up month after month. If you want a local SEO audit of your Business Profile and website, [get in touch with our team](/contact). You can also see what our [SEO service for Google and AI search](/services/seo) includes.
+Local SEO in Calicut comes down to accurate details, genuine reviews and useful pages, kept up month after month. It is one part of a wider plan; our [90-day digital marketing plan for small businesses in Kerala](/blog/digital-marketing-small-business-kerala) shows where it sits beside ads and WhatsApp. If you want a local SEO audit of your Business Profile and website, [get in touch with our team](/contact). You can also see what our [SEO service for Google and AI search](/services/seo) includes.

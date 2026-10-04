@@ -84,6 +84,8 @@ Instagram is where many guests first see a resort, especially for weekend getawa
 - **Put the booking engine and WhatsApp in your bio link,** not just the OTA listing.
 - **Promote reels to drive-in markets** before long weekends and school holidays, and to Gulf audiences before the monsoon. Among foreign visitors in 2025, Oman was the third-largest source country after the UK and the USA, with Saudi Arabia and the UAE also in the top ten.
 
+For the fuller plan, from the content mix to creator rules and a season calendar, see our [social media playbook for Kerala resorts](/blog/hotel-social-media-marketing).
+
 WhatsApp then closes the booking. Guests ask about room sizes, extra beds, food for children and the road condition, and a fast, clear reply wins the booking. Moving those chats from the manager's phone to a shared, tracked inbox stops enquiries going cold; our guide to [running a WhatsApp CRM](/blog/whatsapp-crm-guide) explains how.
 
 ## Which Kerala seasons should you plan around?

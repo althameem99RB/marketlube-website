@@ -2,6 +2,7 @@
 title: "WhatsApp CRM: Stop Losing Leads in Staff Phones"
 description: "Why Indian and Gulf sales teams lose leads inside personal WhatsApp, and how a WhatsApp Business API CRM routes, tracks and follows up every enquiry."
 date: "2026-09-29"
+updated: "2026-10-04"
 category: "crm-and-automation"
 tags: ["whatsapp", "crm", "lead-management", "kerala", "uae"]
 keyword: "whatsapp crm"
@@ -57,22 +58,24 @@ The app is fine for a one-person business. Once two or more people answer the sa
 
 ## How does WhatsApp Business API pricing work in 2026?
 
-Meta switched from per-conversation to per-message pricing on 1 July 2025, and has adjusted the rules since. Here is the model as described in [Meta's WhatsApp pricing documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing):
+Meta switched from per-conversation to per-message pricing on 1 July 2025, and has adjusted the rules since. Here is the model as described in [Meta's WhatsApp pricing documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing), read on 4 October 2026:
 
 - **Marketing templates** (launches, offers, re-engagement) are charged every time one is delivered.
 - **Utility templates** (booking confirmations, visit reminders) and **authentication templates** (OTPs) cost much less than marketing messages, and the rate drops further at higher monthly volumes.
 - **The 24-hour customer service window** opens each time a customer messages you. Inside it you can reply with normal messages; outside it you can only restart the conversation with an approved template.
-- **Click-to-WhatsApp ads open a 72-hour free entry point window.** If you reply within 24 hours, every message for the next 72 hours, templates included, is free.
-- **From 1 October 2026, service replies are charged too.** Meta will bill normal replies inside the service window [per message, at the same rate as utility messages in that market](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages), and utility templates sent inside an open window stop being free. Meta's partners describe a monthly allowance of free service messages per business number, so check your provider's dashboard for what applies to you.
+- **Click-to-WhatsApp ads open a 72-hour free entry point window.** If you reply within 24 hours, every message for the next 72 hours, templates included, is free. The one exception is replies from Meta's own AI agent, below.
+- **Since 1 October 2026, service replies are charged too.** Meta bills normal replies inside the service window [per message, at the same rate as utility messages in that market](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages), with no volume discount, and utility templates sent inside an open window are no longer free. Each business phone number gets its first 1,000 service messages free every month, according to [Meta's WhatsApp Business FAQ](https://whatsappbusiness.com/resources/faq/).
+- **Meta's own AI agent is billed by the token.** Replies from Meta Business Agent, Meta's AI agent for businesses, have been charged since 1 August 2026 at US$2 per million tokens, which Meta puts at about 4 to 5 US cents a message, even inside the free entry point window. Replies from your team or a third-party chatbot count as service messages.
 - **Indian businesses move to rupee billing.** Meta requires eligible Indian accounts to switch to INR by 31 December 2026; from 1 January 2027 it stops delivering messages for accounts that haven't. GST applies on top.
 
-| Message type | Example | When Meta charges (from 1 October 2026) |
+| Message type | Example | When Meta charges (since 1 October 2026) |
 |---|---|---|
 | Marketing template | "Show villas open this Sunday in Kakkanad" | Every delivered message |
 | Utility template | "Your site visit is confirmed for 11 am Saturday" | Every delivered message, at the lower utility rate |
 | Authentication template | A login OTP | Every delivered message, at the authentication rate |
-| Service reply | Answering a buyer's question within 24 hours | Per message at the utility rate, after any free allowance |
-| Any message in an ad's entry window | Your replies to a Click-to-WhatsApp lead within 72 hours | Free |
+| Service reply | Answering a buyer's question within 24 hours | Per message at the utility rate, after 1,000 free a month per business number |
+| Meta Business Agent reply | Meta's AI agent answering a buyer for you | By the token, about 4 to 5 US cents a message |
+| Any message in an ad's entry window | Your replies to a Click-to-WhatsApp lead within 72 hours | Free, except Meta Business Agent replies |
 
 Message fees rarely make a WhatsApp CRM expensive. On Meta's 2026 rate cards for Indian numbers, utility and service messages cost a fraction of a rupee and marketing templates about a rupee with GST. The real costs are software, setup, and the enquiries you lose without it.
 
@@ -93,7 +96,7 @@ Use this as a checklist when you compare tools or brief a developer:
 | Opt-in and consent records | Required by WhatsApp policy and data protection law | Where is each contact's opt-in stored, and can we export it? |
 | Full data export | Protects you if you ever switch tools | Can we export every lead and chat, in bulk, at any time? |
 
-A tool that fails the first three questions is a chat inbox, not a CRM.
+A tool that fails the first three questions is a chat inbox, not a CRM. If an AI bot will answer the first messages, check [what Meta now allows for WhatsApp AI chatbots](/blog/whatsapp-ai-chatbot-business) before you choose a tool.
 
 ## Should you buy an off-the-shelf WhatsApp tool or build a custom CRM?
 
@@ -107,7 +110,7 @@ Ready-made options are good. WhatsApp-first inboxes from Indian providers such a
 | You don't need deep integrations | You want telephony, ERP, portal and payment data on one lead record |
 | You want to start this week | You want the business to own the code, the data model and the roadmap |
 
-We build custom CRMs, and we still tell teams with a standard process to use a standard tool. Our [Zoho CRM vs custom CRM comparison](/blog/zoho-crm-vs-custom-crm) walks through three-year costs and where each option wins.
+We build custom CRMs, and we still tell teams with a standard process to use a standard tool. Our [Zoho CRM vs custom CRM comparison](/blog/zoho-crm-vs-custom-crm) walks through three-year costs and where each option wins. If you do build, our [lessons from scaling Xale](/blog/scalable-crm-lessons-xale), the CRM built by the team behind Marketlube, cover the data model, roles and call sync that decide whether a CRM holds up.
 
 ## How do you stop Click-to-WhatsApp ad leads from going cold?
 
@@ -127,7 +130,7 @@ The ad side, from objectives to creative, is covered in our [Click-to-WhatsApp a
 This is not legal advice, but your CRM should make these obligations easy to meet:
 
 - **Opt-in.** WhatsApp's Business Messaging Policy only allows you to message people who have given you their number and agreed to hear from you on WhatsApp. Record when and where each contact opted in.
-- **India's data protection law.** The Digital Personal Data Protection Rules were [notified in November 2025 with an 18-month phased compliance period](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655). Consent, purpose limits and deletion on request apply to lead data whether or not you use a CRM; a CRM makes them provable.
+- **India's data protection law.** The Digital Personal Data Protection Rules were [notified in November 2025 with an 18-month phased compliance period](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655). Consent, purpose limits and deletion on request apply to lead data whether or not you use a CRM; a CRM makes them provable. Our [DPDP checklist for leads and CRM data](/blog/dpdp-compliance-checklist) turns the Rules into steps.
 - **UAE calling rules.** If your team follows up WhatsApp leads with marketing calls to UAE numbers, Cabinet Resolution No. 56 of 2024 [limits those calls to 9 am–6 pm](https://www.clydeco.com/en/insights/2024/07/uae-tightens-telemarketing-regulations-what-you-ne), caps repeat attempts and bars calls to numbers on the Do Not Call Register. A CRM can hide call tasks for UAE numbers outside permitted hours.
 - **Industry rules.** Real estate adverts in Kerala must carry the K-RERA registration number, and clinics must follow medical advertising rules. Templates are adverts too, so bake the required details in.
 
@@ -167,3 +170,7 @@ Numbers get restricted when people block or report them, not simply for volume. 
 ## Where to start
 
 If your leads live in staff phones today, begin with the week-one mapping exercise. It costs nothing and shows exactly where enquiries leak. If you would like a second opinion, [tell us how your team sells today](/contact) and we'll suggest whether an off-the-shelf tool or a [custom WhatsApp CRM](/services/crm-development) fits, including when the honest answer is that you don't need us.
+
+## Changelog
+
+- 2026-10-04: Pricing updated for Meta's changes, read on Meta's pages that day: since 1 October 2026 service replies are charged after 1,000 free a month per business number and utility templates inside the service window are charged; Meta Business Agent replies are billed by the token, even inside the free entry point window.

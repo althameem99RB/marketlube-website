@@ -2,6 +2,7 @@
 title: "Real Estate Lead Generation in Dubai: Off-Plan Guide"
 description: "How Dubai off-plan developers and brokers generate qualified leads: permitted ads, click-to-WhatsApp and instant forms, fast qualification and a proper CRM."
 date: "2026-09-29"
+updated: "2026-10-04"
 category: "playbooks"
 tags: ["real-estate", "dubai", "lead-generation", "off-plan", "whatsapp"]
 keyword: "real estate lead generation Dubai"
@@ -58,6 +59,8 @@ Meta describes the [instant form types](https://www.facebook.com/business/help/2
 
 Split campaigns by buyer type and country, not just by project. A Dubai resident and an investor in Kochi need different hooks, languages and call times, and mixing them hides what works.
 
+For the walkthroughs and reels themselves, our [real estate video marketing guide](/blog/real-estate-video-marketing) has a launch shot list. It is written for Kerala projects, so swap K-RERA's details for the Trakheesi permit number and the Madmoun QR code.
+
 ## How should you qualify leads before sales calls them?
 
 Qualification protects your best consultants' time. Ask the same few questions every time, whether in the form, in the first WhatsApp exchange or on the first call:
@@ -81,7 +84,7 @@ Fast enough that the buyer has not moved on to the next developer. Set an automa
 
 Time zones matter for overseas buyers. India is 90 minutes ahead of Dubai and the UK three to four hours behind, so a lead from Kochi at 9 pm local time arrives at 7:30 pm in Dubai, while a London lead sent after work lands in Dubai's late evening. Build shifts around where your buyers are, not only around office hours, and remember that the UAE weekend is Saturday and Sunday.
 
-Costs are predictable. Meta charges the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), but chats that start from a click-to-WhatsApp ad open a 72-hour free entry point window, and replies inside an open customer-service window are free. Marketing templates sent later, such as launch announcements, are billed per message, so send them only to people who opted in.
+Costs are predictable. Meta charges the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), but chats that start from a click-to-WhatsApp ad open a 72-hour free entry point window, and since 1 October 2026 each business number gets 1,000 free replies a month inside an open customer-service window before Meta charges for them ([Meta's FAQ](https://whatsappbusiness.com/resources/faq/)). Marketing templates sent later, such as launch announcements, are billed per message, so send them only to people who opted in.
 
 ## What should your CRM track for off-plan sales?
 
@@ -151,3 +154,7 @@ The developer or brokerage should. Ad accounts, pixels, pages, WhatsApp numbers 
 ## Build the whole funnel, not just the ads
 
 Off-plan lead generation works when permits, creative, qualification, response and CRM are planned together. If you want help setting up that chain for a Dubai project, [tell us about your launch](/contact), or see how we build [CRMs for property sales teams](/services/crm-development).
+
+## Changelog
+
+- 2026-10-04: WhatsApp costs updated for Meta's 1 October 2026 change: replies inside the customer-service window are charged once a business number has used its 1,000 free ones for the month.

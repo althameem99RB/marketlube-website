@@ -2,6 +2,7 @@
 title: "How Indian Brands Can Launch in the UAE: Playbook"
 description: "A 90-day UAE launch plan for Indian brands: legal basics, dirham pricing, selling on WhatsApp, reaching Indian expats first and keeping ad creative fresh."
 date: "2026-09-29"
+updated: "2026-10-04"
 category: "playbooks"
 tags: ["uae", "market-entry", "indian-brands", "dubai", "gcc"]
 keyword: "Indian brands expand to UAE"
@@ -43,6 +44,8 @@ Paid ads are the easy part. Launches usually stall on something unglamorous: a p
 
 Give labels their own budget line, because label errors are an avoidable cause of delayed registrations. Our guide to [packaging design for Kerala brands going to the Gulf](/blog/packaging-design-kerala-gulf) covers what the label has to carry.
 
+If you set up a UAE company that sells to other businesses, such as distributors or retailers, plan for e-invoicing too: our [UAE e-invoicing guide](/blog/uae-e-invoicing) has the timeline and who must join.
+
 ## Which entry route suits your brand?
 
 The right structure depends on your margins, how much stock you can commit and how quickly customers need their order.
@@ -70,7 +73,7 @@ Meta does not let you target by nationality or ethnicity, so build audiences fro
 | 3 | Other expats, including Filipino, Western and Arab residents | English | Product benefits rather than origin |
 | 4 | Emirati and Gulf Arab audiences | Arabic first, English second | Local relevance, copy written natively in Gulf Arabic |
 
-Most Indian brands should not start with ring 4, but should plan for it by month six, with Arabic copy written by a native Gulf-Arabic writer rather than translated from English.
+Most Indian brands should not start with ring 4, but should plan for it by month six, with Arabic copy written by a native Gulf-Arabic writer rather than translated from English. When your website adds Arabic, our [Arabic-English website checklist](/blog/arabic-english-website-design) covers separate URLs, right-to-left layouts and forms.
 
 ## How should you price in dirhams?
 
@@ -90,7 +93,7 @@ Many UAE shoppers prefer to ask before they buy from a brand they have not seen 
 
 1. **Evening cover.** People are home and browsing in the evening, and 8 pm to midnight in the UAE is 9:30 pm to 1:30 am in India. An India-based team needs a late shift, or at least an automated first reply that captures the question and promises a time.
 2. **The WhatsApp Business Platform, not the phone app.** Once volume grows, you need a shared inbox, several agents on one number and a CRM, not one staff member's phone.
-3. **Knowing the cost.** Since 1 July 2025, Meta has charged the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), at rates set by the recipient's country. Replies inside an open customer-service window are free, and chats that start from a click-to-WhatsApp ad open a 72-hour free entry point window. Marketing broadcasts are always billable, so send them only to opted-in customers.
+3. **Knowing the cost.** Since 1 July 2025, Meta has charged the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), at rates set by the recipient's country. Since 1 October 2026, replies inside an open customer-service window are free only for the first 1,000 a month on each business number ([Meta's FAQ](https://whatsappbusiness.com/resources/faq/)), and chats that start from a click-to-WhatsApp ad still open a 72-hour free entry point window. Marketing broadcasts are always billable, so send them only to opted-in customers.
 
 ## What does a 90-day UAE launch plan look like?
 
@@ -148,8 +151,12 @@ We suggest at least AED 5,000 a month in media for most UAE lead or sales campai
 
 ### Can our India-based team run UAE marketing?
 
-Yes, if the team covers UAE hours, understands local seasons and rules, and travels for shoots and launches when being there matters. The 90-minute time difference makes daily overlap easy; evening customer service is the hard part, not strategy.
+Yes, if the team covers UAE hours, understands local seasons and rules, and travels for shoots and launches when being there matters. The 90-minute time difference makes daily overlap easy; evening customer service is the hard part, not strategy. The contract, data and tax side of working with an Indian team from the UAE is in our guide to [outsourcing software work to India from the UAE](/blog/outsource-software-development-india-uae).
 
 ## Plan your UAE launch with a team that knows both markets
 
 The brands that do well in the UAE treat the first 90 days as a test with a clear question, not a big-bang launch. If you want help planning the audiences, pricing tests and creative calendar, [tell us about your brand and your UAE plans](/contact). You can also see how we structure [performance marketing across India and the GCC](/services/performance-marketing) before you talk to anyone.
+
+## Changelog
+
+- 2026-10-04: WhatsApp costs updated for Meta's 1 October 2026 change: replies inside the customer-service window are charged once a business number has used its 1,000 free ones for the month.

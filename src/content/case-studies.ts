@@ -19,7 +19,7 @@
  *   when a dated screenshot or Search Console export exists). "Not found"
  *   rows are never rendered.
  * - Stats carry a source and an as-of date. No traffic, lead, revenue or
- *   money figures are invented or published.
+ *   money figures are invented, and none is published without its source.
  * - Xale is made by Xale Private Limited (a separate company co-founded by
  *   Marketlube's founder): "from the house of / built by the team behind
  *   Marketlube", never "owned by Marketlube".
@@ -31,12 +31,22 @@
  *   The video covers come from Clarix's YouTube channel and no single video
  *   is named as ours until the founder confirms which ones are (the DiYES
  *   rule); covers with salary, percentage or "best" lines, stock footage or
- *   children are never used. No paid ads are claimed (none in Meta's Ad
- *   Library or Google's Ads Transparency Center on 30 Sep 2026), so Clarix
- *   stays off /services/performance-marketing. Its Xale use is "as reported
- *   by Xale". Clarix's own figures (40,000+ colleges, 10,000+ students a
- *   month) are never restated; phone numbers and emails are blurred. Never
- *   linked with Campusways.
+ *   children are never used. Paid ads: none showed in Meta's Ad Library or
+ *   Google's Ads Transparency Center on 30 Sep 2026 (stopped ads aren't kept
+ *   there), and the Meta Ads Manager export of Clarix's ad account, supplied
+ *   by the founder on 4 Oct 2026, now evidences them (CLARIX_ADS). Every ad
+ *   figure comes from that export, as Meta's counts; running the ads is
+ *   founder-reported, like the rest of the 360 scope; so Clarix joins
+ *   /services/performance-marketing. An enquiry is a lead-form submission,
+ *   never an admission; messaging conversations are a separate result; no
+ *   admission, revenue or ROAS figure exists, so none is given or estimated.
+ *   No university, college or programme an ad promoted is named, and no ad
+ *   account ID or Ads Manager screenshot is shown. Clarix's OK to publish
+ *   the ad figures, the spend above all, is pending
+ *   (docs/FOUNDER-CHECKLIST.md): the spend lives only in CLARIX_ADS.spend.
+ *   Its Xale use is "as reported by Xale". Clarix's own figures (40,000+
+ *   colleges, 10,000+ students a month) are never restated; phone numbers
+ *   and emails are blurred. Never linked with Campusways.
  * - ZAJEL (docs/research/zajel.md "30 Sep: real scope", founder's briefs of
  *   28 and 30 Sep 2026): the scope (customs portal design and development
  *   support, app UI and development support, website design and build, the
@@ -869,6 +879,60 @@ const CLARIX_READ = "30 Sep 2026";
 const CLARIX_DIR = "/case-studies/clarix";
 
 /**
+ * Clarix's Meta ads in the 2026 admission season: every figure the page prints about them comes from
+ * here. Source: the Meta Ads Manager export of Clarix's ad account, supplied by the founder on 4 Oct
+ * 2026 (report 5 Nov 2025 to 3 Oct 2026; the file records no attribution setting, and Ads Manager
+ * shows multiple attribution settings for the account, so the page states none; the file is
+ * git-ignored in source-media/clarix-ads-2026-10/ and never committed; docs/research/clarix-360.md §1a).
+ * All are Meta's own counts: 187 ads, dated in their names from November 2025 to June 2026; reach is
+ * Meta's estimate of the accounts reached, the export's de-duplicated total (never the per-ad column,
+ * summed). An enquiry is an instant-form submission inside Facebook or Instagram ("Leads (form)"), not
+ * Clarix's own site form, and never an admission. A cost per enquiry divides the spend on the ads
+ * whose result was an enquiry (87 ads, ₹3,83,715) by their enquiries, so the awareness, engagement,
+ * traffic and messaging ads and the 38 lead-form ads that brought none (₹22,344, by their names) are
+ * not in it: with those 38 it would be about ₹277, and the all-in figure is `spend.perEnquiry`. A cost
+ * per chat is counted the same way (about ₹127 with the 15 engagement and WhatsApp ads that started
+ * none); the chapter and the proof note say so. Months come from the date typed in each
+ * ad's name (copies keep the original's date), so they are approximate. Messaging conversations (chats
+ * started: WhatsApp, Messenger or Instagram) are a separate result, never added to the enquiries. No
+ * admission, revenue or ROAS figure exists, and none is estimated.
+ */
+const CLARIX_ADS = {
+  source: "Clarix's Meta Ads Manager export",
+  report: "5 Nov 2025 to 3 Oct 2026",
+  asOf: "3 Oct 2026",
+  ads: "187",
+  leadAds: "87",
+  enquiries: "1,466",
+  perEnquiry: "₹262",
+  chats: "152",
+  perChat: "₹117",
+  /** Accounts reached, in lakh: Meta's estimate (the export's de-duplicated total, 19,63,024) */
+  reachLakh: "19.6",
+  /** The creative idea behind half the enquiries: ad names containing "Build your car" */
+  idea: { name: "Build your career", ads: "eight", enquiries: "742", perEnquiry: "₹215" },
+  /** The idea's version for parents */
+  parents: { launched: "31 Mar 2026", enquiries: "145", perEnquiry: "₹185" },
+  /**
+   * Lead-form ads by the launch date in their names, on the ads that brought enquiries in: cost per
+   * enquiry, and February's cost per 1,000 impressions (May's, ₹185, is "more than twice" it: 2.18 times)
+   */
+  february: { perEnquiry: "₹120", perThousand: "₹85" },
+  may: { perEnquiry: "₹374" },
+  /**
+   * The season's whole Meta spend (media only, never our fee) and the all-in cost per enquiry it
+   * gives. Clarix's OK to publish its spend is pending (docs/FOUNDER-CHECKLIST.md): set this to
+   * undefined to drop both from the page in one edit.
+   */
+  spend: { total: "₹4.37 lakh", perEnquiry: "₹298" } as { total: string; perEnquiry: string } | undefined,
+};
+
+/** The one sentence that prints the spend: it goes when CLARIX_ADS.spend does */
+const clarixSpendLine = CLARIX_ADS.spend
+  ? ` In all, the season's ${CLARIX_ADS.ads} ads cost ${CLARIX_ADS.spend.total} in media: counting every rupee, from the awareness ads to the ads that brought no enquiries, that is ${CLARIX_ADS.spend.perEnquiry} an enquiry.`
+  : "";
+
+/**
  * The designed cover (first frame) of a Short on Clarix's YouTube channel,
  * 540 × 960 WebP. `hook` is the cover's question, translated from Malayalam;
  * `uploaded` is YouTube's upload date in IST. Shown as Clarix's channel,
@@ -893,27 +957,27 @@ const clarix: CaseStudy = {
   kind: "Client",
   status: "Live",
   tagline: "360-degree support for a Kerala college-guidance brand",
-  oneLiner:
-    "360-degree support for a Kerala college-guidance brand: marketing, brand, website, lead generation, sales support, videos and SEO, with ten guides in the top ten in our own check.",
-  summary:
-    "Clarix Education helps Class 12 students and their parents choose a college, a course and a career, from offices in Kochi and Calicut. We gave it 360-degree support: the marketing plan, the brand identity, the website with its own CMS and admin panel, lead generation, sales support, the videos and the SEO. In our own check on 28 Sep 2026, Clarix guides ranked in the top ten for ten course-and-city searches, including #1 for “best BCA colleges in Trivandrum”.",
+  oneLiner: `360-degree support for a Kerala college-guidance brand: marketing, brand, website, lead generation, Meta ads, sales support, videos and SEO, with ten guides in the top ten in our own check and ${CLARIX_ADS.enquiries} lead-form enquiries in Meta's count.`,
+  summary: `Clarix Education helps Class 12 students and their parents choose a college, a course and a career, from offices in Kochi and Calicut. We gave it 360-degree support: the marketing plan, the brand identity, the website with its own CMS and admin panel, lead generation, Meta ads, sales support, the videos and the SEO. Its Meta ads brought in ${CLARIX_ADS.enquiries} lead-form enquiries in the 2026 admission season, in Meta's count. In our own check on 28 Sep 2026, Clarix guides ranked in the top ten for ten course-and-city searches, including #1 for “best BCA colleges in Trivandrum”.`,
   seo: {
     title: "Clarix Education, Kerala: marketing, web & SEO",
     description:
       "Clarix Education, Kerala: the marketing, brand, website, leads, sales support, videos and SEO we gave a college guide, and the rankings it earned. See how.",
   },
   industry: { label: "Education", slug: "education" },
-  // performance marketing stays off: no paid ads are evidenced (docs/research/clarix-360.md §1)
-  services: ["seo", "web-development", "ui-ux-design", "social-media-marketing", "video-production", "branding"],
+  // performance marketing since 4 Oct 2026: the Meta Ads Manager export evidences the paid ads (CLARIX_ADS;
+  // docs/research/clarix-360.md §1), so Clarix is listed on /services/performance-marketing too
+  services: ["seo", "performance-marketing", "web-development", "ui-ux-design", "social-media-marketing", "video-production", "branding"],
   markets: ["kerala", "india"],
   facts: [
     { label: "Client", value: "Clarix Education, Kochi and Calicut" },
     { label: "Built for", value: "Students and parents choosing UG and PG courses" },
     {
       label: "Our work",
-      value: "Marketing, websites, sales, leads, videos and SEO",
+      value: "Marketing, websites, sales, leads, Meta ads, videos and SEO",
       links: [
         ["websites", "web-development"],
+        ["Meta ads", "performance-marketing"],
         ["videos", "video-production"],
         ["SEO", "seo"],
       ],
@@ -1130,6 +1194,27 @@ const clarix: CaseStudy = {
         caption: "WhatsApp on a guide, on a phone",
       },
     },
+    // the paid side of lead generation: Meta's counts from Clarix's Ads Manager export (CLARIX_ADS). A tile,
+    // not a screenshot (Ads Manager shows account IDs), so the chapter rides the phones' one rail with the rest
+    {
+      eyebrow: "Meta ads",
+      title: "Half the ad enquiries came from one idea.",
+      body: [
+        `For the 2026 admission season we ran Clarix's Meta ads on Facebook and Instagram, launched from November 2025 to June 2026. In Meta's count they brought in ${CLARIX_ADS.enquiries} lead-form enquiries: forms filled in inside Facebook or Instagram, not the one on Clarix's site. Counting the spend on the ${CLARIX_ADS.leadAds} ads that produced them, each cost ${CLARIX_ADS.perEnquiry}. The ads also started ${CLARIX_ADS.chats} messaging conversations, a separate result, at ${CLARIX_ADS.perChat} each on the same basis, and reached about ${CLARIX_ADS.reachLakh} lakh accounts.${clarixSpendLine}`,
+        `The idea behind half of those enquiries was “${CLARIX_ADS.idea.name}”: its ${CLARIX_ADS.idea.ads} ads brought in ${CLARIX_ADS.idea.enquiries}, at ${CLARIX_ADS.idea.perEnquiry} each, and took the largest share of the spend. One of the ${CLARIX_ADS.idea.ads}, a version for parents launched on ${CLARIX_ADS.parents.launched}, brought in ${CLARIX_ADS.parents.enquiries} of the ${CLARIX_ADS.idea.enquiries}, at ${CLARIX_ADS.parents.perEnquiry} each.`,
+        `Enquiries cost more from February to May. Counting, as above, only the ads that brought enquiries in, lead-form ads launched in February cost ${CLARIX_ADS.february.perEnquiry} an enquiry and those launched in May ${CLARIX_ADS.may.perEnquiry}, and showing those ads 1,000 times cost ${CLARIX_ADS.february.perThousand} for the February launches and more than twice that for the May ones. The months come from the date in each ad's name, so the split is approximate.`,
+      ].join("\n\n"),
+      points: [
+        `${CLARIX_ADS.enquiries} lead-form enquiries, at ${CLARIX_ADS.perEnquiry} each on the ads that brought them in`,
+        `“${CLARIX_ADS.idea.name}”: half the enquiries, at ${CLARIX_ADS.idea.perEnquiry} each`,
+        `Launched in February: ${CLARIX_ADS.february.perEnquiry} an enquiry, on the ads that brought them in. In May: ${CLARIX_ADS.may.perEnquiry}`,
+      ],
+      tile: { big: CLARIX_ADS.enquiries, small: "lead-form enquiries from Clarix's Meta ads in the 2026 admission season" },
+      link: {
+        href: "/blog/cost-per-lead-benchmarks-india-uae",
+        label: `How ${CLARIX_ADS.perEnquiry} an enquiry compares with published ranges`,
+      },
+    },
     {
       eyebrow: "Sales",
       title: "From enquiry to admission, nobody left waiting.",
@@ -1283,6 +1368,7 @@ const clarix: CaseStudy = {
       {
         title: "Leads & sales",
         items: [
+          "Meta lead-form and messaging ads for the 2026 admission season",
           "One enquiry form and WhatsApp on every page",
           "Apply Now and Download Brochure on college profiles",
           "Free webinars promoted in the videos",
@@ -1316,8 +1402,14 @@ const clarix: CaseStudy = {
     { value: "88", label: "videos on Clarix's YouTube channel", source: "YouTube, @ClarixEducation", asOf: CLARIX_READ },
     { value: "24", label: "Instagram reels from 28 May to 25 Jun 2026", source: "Instagram, @clarixeducation", asOf: CLARIX_READ },
     { value: "205", label: "posts on Clarix's Instagram", source: "Instagram, @clarixeducation", asOf: CLARIX_READ },
+    // Clarix's Meta ads: Meta's counts in its Ads Manager export (CLARIX_ADS), dated by the export's last day.
+    // A row of their own after the site and the channels; the spend is never a stat (it may be dropped)
+    { value: CLARIX_ADS.enquiries, label: "lead-form enquiries from Meta ads in the 2026 admission season", source: CLARIX_ADS.source, asOf: CLARIX_ADS.asOf },
+    { value: CLARIX_ADS.perEnquiry, label: `per enquiry, on the ${CLARIX_ADS.leadAds} ads that brought enquiries in`, source: CLARIX_ADS.source, asOf: CLARIX_ADS.asOf },
+    // the unit rides in the label, as on VONA's: "19.6 lakh" at display size would break over two lines in a stats column
+    { value: CLARIX_ADS.reachLakh, label: "lakh accounts reached by the ads, Meta's estimate", source: CLARIX_ADS.source, asOf: CLARIX_ADS.asOf },
   ],
-  statsTitle: "The site and the channels, by the numbers",
+  statsTitle: "The site, the channels and the ads, by the numbers",
   rankings: [
     {
       query: "best bca colleges in trivandrum",
@@ -1461,7 +1553,7 @@ const clarix: CaseStudy = {
   ],
   proofTitle: "#1 for “best BCA colleges in Trivandrum”, and top ten for nine more.",
   proofNote:
-    "Checked rows are our own search on 28 Sep 2026 across 40+ course-and-city queries, with a US-based web index, not Google India, which differs by city and device. Positions are the order the tool returned. The three Google rows are screenshots of our own searches from Kerala on 2 Oct 2026 (Chrome on a laptop, signed in): the first shows the top of the results, so it gives a position; the other two were scrolled, so they show the first page, not a position. Signed-in results can differ by person, place and day, and rankings move daily. The reported row is what our team has seen on Google, with no dated check or screenshot yet. The channel counts were read from Clarix's public YouTube and Instagram on 30 Sep 2026 (dates in IST): they count what Clarix published, not views or results. The 360-degree scope is as reported by our team. Clarix's own figures on its site aren't repeated here, and we don't publish its enquiry or admission numbers.",
+    `Checked rows are our own search on 28 Sep 2026 across 40+ course-and-city queries, with a US-based web index, not Google India, which differs by city and device. Positions are the order the tool returned. The three Google rows are screenshots of our own searches from Kerala on 2 Oct 2026 (Chrome on a laptop, signed in): the first shows the top of the results, so it gives a position; the other two were scrolled, so they show the first page, not a position. Signed-in results can differ by person, place and day, and rankings move daily. The reported row is what our team has seen on Google, with no dated check or screenshot yet. The channel counts were read from Clarix's public YouTube and Instagram on 30 Sep 2026 (dates in IST): they count what Clarix published, not views or results. The ad figures are Meta's own counts in ${CLARIX_ADS.source} (${CLARIX_ADS.report}): an enquiry is a form filled in inside Facebook or Instagram, not an admission, and a cost per enquiry or per conversation counts only the spend on the ads that brought one in, leaving out those that brought none. The 360-degree scope, the Meta ads included, is as reported by our team. Clarix's own figures on its site aren't repeated here, and we don't publish its admission numbers.`,
   cta: {
     eyebrow: "Education marketing",
     // short words, like the other CTA titles: a long bound pair ("admissions season?") ran under the band's images at 1440
@@ -1484,7 +1576,8 @@ const clarix: CaseStudy = {
     address: { locality: "Kochi", region: "Kerala", country: "IN" },
   },
   published: "2026-09-29",
-  modified: "2026-10-02",
+  // the Meta ads chapter, stats and summary (CLARIX_ADS)
+  modified: "2026-10-04",
 };
 
 /* ———————————————————————— DiYES International School ———————————————————————— */
@@ -4026,15 +4119,17 @@ const reelsbuddy: CaseStudy = {
   urlLabel: "reelsbuddy.co.in",
   kind: "Product",
   status: "Live",
-  tagline: "Self-described as Kerala's biggest video production agency by volume: 500+ videos a month, from ₹1,999",
+  // prices as the founder framed them on 4 Oct 2026 ("for a full video (including presentation, scripting,
+  // shooting and editing), prices starts at 1999"; "999 for shoot only package"), matching the public menu
+  tagline: "Self-described as Kerala's biggest video production agency by volume: 500+ videos a month, full videos from ₹1,999",
   oneLiner:
-    "ReelsBuddy, which calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure), from ₹1,999 a video. Our own brand, run end to end on the ERP we built.",
+    "ReelsBuddy, which calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure), full videos from ₹1,999. Our own brand, run end to end on the ERP we built.",
   summary:
-    "ReelsBuddy is Marketlube's own video production brand. It makes 500+ videos a month (its own figure) and keeps the price affordable: from ₹1,999 a video for shoot and edit, with 50+ presenters to choose from, Sony FX3 and Cinema Line cameras and lenses, and professional editors. We built its entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports.",
+    "ReelsBuddy is Marketlube's own video production brand, with 50+ presenters to choose from, Sony FX3 and Cinema Line cameras and lenses, and professional editors. It makes 500+ videos a month (its own figure) and keeps the price affordable: a full video, with presenter, script, shoot and edit, from ₹1,999, or a shoot only, with no editing, from ₹999. We built its entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports.",
   seo: {
     title: "ReelsBuddy: Kerala video production + ERP",
     description:
-      "ReelsBuddy, which calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure) from ₹1,999, on an ERP we built.",
+      "ReelsBuddy calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure), a full video from ₹1,999, on an ERP we built.",
   },
   industry: { label: "Video & content production" },
   services: ["video-production", "crm-development", "web-development", "seo"],
@@ -4042,14 +4137,14 @@ const reelsbuddy: CaseStudy = {
   facts: [
     { label: "Company", value: "ReelsBuddy, a Marketlube company" },
     { label: "Output", value: "500+ videos a month" },
-    { label: "Pricing", value: "From ₹1,999 a video, shoot + edit" },
+    { label: "Pricing", value: "Full video from ₹1,999, shoot only from ₹999" },
     { label: "Presenters", value: "50+, in Malayalam, English and Hindi" },
     { label: "Kit", value: "Sony FX3 and Cinema Line cameras and lenses" },
     { label: "Based at", value: "HiLITE Business Park, Calicut" },
   ],
   color: "#ffd23f",
   ink: "#0b0d12",
-  word: { big: "500+", small: "videos a month, from ₹1,999 each" },
+  word: { big: "500+", small: "videos a month, a full video from ₹1,999" },
   hero: {
     src: "/case-studies/reelsbuddy/site-home-hero-desktop.webp",
     width: 2000,
@@ -4080,7 +4175,7 @@ const reelsbuddy: CaseStudy = {
       eyebrow: "The volume",
       title: "Built for volume: 500+ videos a month.",
       body:
-        "ReelsBuddy makes 500+ videos a month for Kerala businesses (its own figure). The price stays affordable, on a fixed public menu instead of day rates and proposals.\n\nShoot and edit starts at ₹1,999 a video, a paid presenter at ₹2,999 and premium at ₹4,999, each card with sample reels and a WhatsApp button to book. Other agencies can buy raw footage from ₹999.",
+        "ReelsBuddy makes 500+ videos a month for Kerala businesses (its own figure). The price stays affordable, on a fixed public menu instead of day rates and proposals.\n\nA full video, with presenter, script, shoot and edit, starts at ₹1,999; a paid presenter from ₹2,999 and premium from ₹4,999 are the menu's upper tiers. A shoot only, with no editing, starts at ₹999. Every card on the menu has sample reels and a WhatsApp button to book.",
       image: {
         src: "/case-studies/reelsbuddy/site-pricing-desktop.webp",
         width: 2000,
@@ -4241,7 +4336,7 @@ const reelsbuddy: CaseStudy = {
   stats: [
     { value: "500+", label: "videos produced a month", source: "ReelsBuddy", asOf: "Sep 2026" },
     { value: "50+", label: "presenters to choose from", source: "ReelsBuddy", asOf: "Sep 2026" },
-    { value: "₹1,999", label: "starting price per video, shoot + edit", source: "reelsbuddy.co.in pricing", asOf: CHECKED },
+    { value: "₹1,999", label: "starting price of a full video, with presenter, script, shoot and edit", source: "reelsbuddy.co.in pricing", asOf: CHECKED },
     { value: "5,408", label: "leads handled, all time", source: "ReelsBuddy ERP · Leads", asOf: CHECKED },
     { value: "389", label: "videos sold, 1–28 Sep 2026", source: "ReelsBuddy ERP · Sales reports", asOf: CHECKED },
     { value: "3,775", label: "videos on sold deals, all time", source: "ReelsBuddy ERP · Leads", asOf: CHECKED },
@@ -4272,7 +4367,7 @@ const reelsbuddy: CaseStudy = {
   ],
   proofTitle: "Busy enough to need its own ERP.",
   proofNote:
-    "“500+ videos a month” (the only basis for ReelsBuddy's own “biggest by volume” description; we have not compared it with other agencies' output) and “50+ presenters” are ReelsBuddy's own figures; ₹1,999 is from its public menu. The other counts are read from the ERP's dashboards on 28 Sep 2026: “389” counts only videos on deals sold 1–28 Sep, and “3,775” every video on a sold deal, all time; “423” counts only the cards on the live production board that day. The Google row is a screenshot of our own search from Kerala on 2 Oct 2026, at 10:15 IST (Chrome on a laptop, signed in); signed-in results can differ by person, place and day, and rankings move daily.",
+    "“500+ videos a month” (the only basis for ReelsBuddy's own “biggest by volume” description; we have not compared it with other agencies' output) and “50+ presenters” are ReelsBuddy's own figures; ₹1,999, the starting price of a full video, is from its public menu. The other counts are read from the ERP's dashboards on 28 Sep 2026: “389” counts only videos on deals sold 1–28 Sep, and “3,775” every video on a sold deal, all time; “423” counts only the cards on the live production board that day. The Google row is a screenshot of our own search from Kerala on 2 Oct 2026, at 10:15 IST (Chrome on a laptop, signed in); signed-in results can differ by person, place and day, and rankings move daily.",
   cta: {
     eyebrow: "Outgrown spreadsheets?",
     title: "Want an ERP like this for your business?",
@@ -5019,7 +5114,7 @@ export const homeProof: HomeProofItem[] = [
     group: "house",
     label: "A Marketlube company · Live",
     name: "ReelsBuddy",
-    line: "Our own brand, which calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure) from ₹1,999, run on the ERP we built.",
+    line: "Our own brand, which calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure), full videos from ₹1,999, run on the ERP we built.",
     proof: { big: "500+", what: "videos produced a month", source: "ReelsBuddy, Sep 2026" },
     verified: "Seen on Google from Kerala, 2 Oct 2026: #1 for “best reel creation agency in kerala”, and named first in Google's AI Overview.",
     image: reelsbuddy.cover,

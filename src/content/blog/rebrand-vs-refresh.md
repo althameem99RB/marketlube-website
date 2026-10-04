@@ -61,7 +61,7 @@ A name that works in Malayalam may be hard to pronounce, or carry an unintended 
 
 The signboard shows one version of the logo, Instagram another, the delivery bag a third, and staff make posters with whatever fonts are on hand. Each inconsistency is small, but together they make a business look smaller and less organised than it is.
 
-**Usually needs:** a refresh, with guidelines and ready-made templates so the problem doesn't return.
+**Usually needs:** a refresh, with guidelines and ready-made templates so the problem doesn't return. Our [brand guidelines examples](/blog/brand-guidelines-examples) show what they should contain.
 
 ### 5. The logo breaks on a phone screen
 

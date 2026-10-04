@@ -32,7 +32,8 @@ const FILES = fs.readdirSync(DIR).filter((f) => f.endsWith(".md"));
  * Scheduled publishing, mirroring src/lib/publish.ts (this script runs on plain node and can't import
  * TypeScript): a post goes public at its `date` 09:00 IST, or at `publishAt`. "Now" is BLOG_NOW where
  * the site honours it (anywhere but the live Vercel deployment). Posts may link to a post scheduled
- * after them: the link renders as plain text until that day (components/blog/scheduled-links.ts).
+ * after them, or to a planned one with no file yet (a /blog/ route in scripts/routes.json): the link
+ * renders as plain text until that post is public (components/blog/scheduled-links.ts).
  */
 const IST_MS = 330 * 60_000;
 const istDay = (ms) => new Date(ms + IST_MS).toISOString().slice(0, 10);
@@ -103,6 +104,8 @@ for (const f of FILES) {
     const at = LIVE_AT.get(l.slice(6));
     if (at > Math.max(NOW, liveAt)) notes.push(`links to ${l}, which goes public later (${istLabel(at)}): plain text until then`);
   }
+  for (const l of new Set(links.filter((l) => /^\/blog\/[a-z0-9-]+$/.test(l) && !isPost(l) && ROUTES.has(l))))
+    notes.push(`links to ${l}, a planned post with no file yet: plain text until it is written and public`);
   if (words < 1200) issues.push(`only ${words} words`);
   if (/<[A-Za-z]/.test(strippedSource.replace(/```[\s\S]*?```/g, ""))) issues.push("contains HTML/JSX tags — use plain markdown");
   if (broken.length) issues.push("internal links to unknown routes: " + [...new Set(broken)].join(", "));

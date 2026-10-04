@@ -131,6 +131,8 @@ Build a calendar around the moments when Kerala eats out and orders in. Confirm 
 | Onam | August or September | Sadya booking countdown, a limited payasam menu, sold-out alerts |
 | Christmas and New Year | December | Plum cake pre-orders, Christmas lunch, New Year's Eve tables |
 
+If the restaurant belongs to a hotel or resort, the rooms need a plan of their own, which our [hotel social media guide](/blog/hotel-social-media-marketing) sets out season by season.
+
 ## What should a restaurant measure?
 
 Followers and likes are the least useful numbers. Track what shows whether Instagram is filling tables:

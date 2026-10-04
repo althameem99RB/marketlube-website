@@ -2,6 +2,7 @@
 title: "Real Estate CRM for Kerala Builders (2026 Guide)"
 description: "Custom CRM, Zoho, Sell.Do or spreadsheets? How Kerala builders should track site visits, channel partner leads and NRI buyers in the Gulf, with a checklist."
 date: "2026-09-29"
+updated: "2026-10-04"
 category: "crm-and-automation"
 tags: ["crm", "real-estate", "kerala", "nri-buyers", "lead-management"]
 keyword: "real estate crm kerala"
@@ -44,7 +45,7 @@ Start with the stages, not the software. This is the pipeline most Kerala builde
 | 7. Agreement for sale | Agreement date, payment schedule, registration status | Advances collected before the agreement |
 | 8. Handover and referrals | Possession date, snag list, referral requests | Happy owners never asked for referrals |
 
-Two ratios tell you most of what you need: **enquiry to site visit** (a marketing and follow-up question) and **site visit to booking** (a product, pricing and sales question). Report both by source and by executive every week.
+Two ratios tell you most of what you need: **enquiry to site visit** (a marketing and follow-up question) and **site visit to booking** (a product, pricing and sales question). Report both by source and by executive every week. Once a few months of stages are recorded, they can also feed [a lead score that tells callers who to ring first](/blog/ai-lead-scoring).
 
 ## How should site visits be tracked?
 
@@ -108,7 +109,7 @@ We compare the two most common options in more depth in [Zoho CRM vs a custom CR
 
 RERA does not require you to use a CRM, but a CRM is the easiest way to show you follow it:
 
-- **Registration details in every advert.** Section 11(2) of the [RERA Act, 2016](https://reraonline.kerala.gov.in/PDF/RERA%20Act,%202016.pdf) requires adverts and prospectuses to mention prominently the Authority's website address and the project's registration number. Build these into every WhatsApp template, brochure and landing page in your CRM's content library, and stop executives sending unapproved creatives.
+- **Registration details in every advert.** Section 11(2) of the [RERA Act, 2016](https://reraonline.kerala.gov.in/PDF/RERA%20Act,%202016.pdf) requires adverts and prospectuses to mention prominently the Authority's website address and the project's registration number, and since 1 September 2023 K-RERA has also required the project's QR code beside them ([Constro Facilitator, 25 August 2023](https://constrofacilitator.com/kerala-rera-makes-qr-code-mandatory-for-real-estate-projects-from-sep-1/)). Build all three into every WhatsApp template, brochure, landing page and video in your CRM's content library, and stop executives sending unapproved creatives. Our [real estate video guide](/blog/real-estate-video-marketing) shows where they go in a reel.
 - **Advances and agreements.** Section 13 bars a promoter from taking more than 10% of the cost as an advance or application fee without first entering into a registered written agreement for sale. A CRM can warn the accounts team before a receipt crosses that line.
 - **Registered agents only.** Keep partner registrations current, as above.
 - **Consent for lead data.** India's Digital Personal Data Protection Rules are being phased in through 2027. Record where each lead came from and what they agreed to, and avoid bought lead lists.
@@ -124,7 +125,7 @@ Typical ranges in 2026 for a single builder or developer (confirm with quotes, s
 | Real estate platform such as Sell.Do | Vendor-led onboarding | On request |
 | Custom real estate CRM | 8–16 weeks for a first version | ₹5–15 lakh one-time, plus hosting and a support plan |
 
-The hidden costs are the same for every option: cleaning and importing old leads, training the team, and connecting portals and ad accounts. Budget time for all three.
+The hidden costs are the same for every option: cleaning and importing old leads, training the team, and connecting portals and ad accounts. Budget time for all three. To see how a custom build's price is worked out, read our [guide to custom software costs in India](/blog/custom-software-development-cost-india).
 
 ## Frequently asked questions
 
@@ -151,3 +152,7 @@ It can be, if you have several projects, a large partner network, or integration
 ## Next step
 
 Before you pick software, write down your stages, your lead sources and who owns each hand-off. That one page makes any CRM decision easier. If you want help turning it into a system, [talk to us about your pipeline](/contact); we'll tell you honestly whether Zoho, a real estate platform or a [custom-built real estate CRM](/services/crm-development) suits your projects.
+
+## Changelog
+
+- 2026-10-04: Added K-RERA's rule, in force since 1 September 2023, that every advert carries the project's QR code beside the registration number and the K-RERA website.

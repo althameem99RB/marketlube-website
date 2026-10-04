@@ -18,6 +18,7 @@ import { getService } from "@/content/services";
 import type { Market } from "@/content/types";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { cn } from "@/lib/cn";
+import { isHeldPost } from "@/lib/blog";
 import { InView } from "./InView";
 import s from "./case.module.css";
 
@@ -178,7 +179,8 @@ export function CaseCredits({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
               </span>
             </dd>
           </div>
-          {cs.related ? (
+          {/* a related link to a blog post that is not public yet stays out until its day (isHeldPost) */}
+          {cs.related && !isHeldPost(cs.related.href) ? (
             <div className="col-span-2 border-b border-line py-3 md:py-4">
               <dt className="text-pretty text-[0.8125rem] text-fg-3">{cs.related.text}</dt>
               <dd className="mt-1.5 text-[1.0625rem] text-fg-2 max-md:mt-0.5">

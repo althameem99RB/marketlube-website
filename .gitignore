@@ -45,3 +45,7 @@ docs/research/slider-shots/
 
 # Founder source media (raw photos and films): only web-ready copies go in public/
 /source-media/
+# Founder-shared client data dropped in the repo root (ad exports, chat images): never committed
+WhatsApp Image*
+/*.xlsx
+/*.csv

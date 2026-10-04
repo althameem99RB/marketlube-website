@@ -2,6 +2,7 @@
 title: "Admission Marketing for Kerala Institutes: A 90-Day Plan"
 description: "A 90-day admission marketing plan for Kerala colleges, schools and coaching centres: lead forms, a counsellor CRM, WhatsApp follow-up and compliant ad claims."
 date: "2026-09-29"
+updated: "2026-10-04"
 category: "playbooks"
 tags: ["education", "admissions", "lead-generation", "crm", "kerala"]
 keyword: "admission lead generation"
@@ -32,6 +33,8 @@ There is no single season. Each type of institution follows a different exam and
 
 *Typical windows. Confirm each year's notifications on the official portals, since dates move.*
 
+When we ran the Meta ads for Clarix Education, a Kerala college-guidance brand, in the 2026 season, the lead-form ads launched in February cost ₹120 per enquiry against ₹374 for those launched in May, counting only the ads that brought enquiries in. Showing those ads 1,000 times cost ₹85 for the February launches and more than twice that for the May ones. These are Meta's counts from one account in one season, grouped by the date in each ad's name, so approximate; the [Clarix Education case study](/case-studies/clarix) has the full season.
+
 One detail changes the marketing job for affiliated colleges. Under the University of Calicut's centralised admission process, applicants register on the [university's admission portal](https://admission.uoc.ac.in/) and list colleges as options. The 2026 notification required every applicant, management and community quota included, to register through CAP. Your campaign's real goal is therefore to get your college and course high on the student's option list and to make sure they complete registration. A CAP help desk on campus or on WhatsApp is often the most useful "offer" a college can run.
 
 ## What should happen in each block of the 90 days?
@@ -46,7 +49,7 @@ One detail changes the marketing job for affiliated colleges. Under the Universi
 
 **Audit last year first.** Export every enquiry from spreadsheets, call logs and WhatsApp. Work out where leads came from, how long the first response took, and which courses converted. Most institutes find their biggest problem is response time, not lead volume.
 
-**Fix the course pages.** Each course needs its own page, not a PDF brochure. Include eligibility, duration, fees (or a clear fee range), affiliation and approvals, scholarships, hostel and transport, and placement information you can substantiate. Add a section written for parents, and publish key pages in both Malayalam and English.
+**Fix the course pages.** Each course needs its own page, not a PDF brochure. Include eligibility, duration, fees (or a clear fee range), affiliation and approvals, scholarships, hostel and transport, and placement information you can substantiate. Add a section written for parents, and publish key pages in both Malayalam and English. Built this way, they can also rank for course searches; see [how course pages win Google searches](/blog/seo-for-educational-institutions).
 
 **Design the lead forms.** Ask only what a counsellor needs for the first call:
 
@@ -172,3 +175,7 @@ A shared spreadsheet can work below a few hundred leads a season. Beyond that, d
 ## Get your admission system ready early
 
 Admission seasons are won in the quiet months, when forms, CRM stages, WhatsApp templates and creative are built calmly rather than on results day. If you want help building that system for your 2027 intake, [tell us about your institution](/contact), or see how we run [lead generation campaigns for education](/services/performance-marketing).
+
+## Changelog
+
+- 2026-10-04: Added a first-party example to the admission-season section: the cost per enquiry and per 1,000 impressions of the Meta ads we ran for Clarix Education in the 2026 season, by launch month.

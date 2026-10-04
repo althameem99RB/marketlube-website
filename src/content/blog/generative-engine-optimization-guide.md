@@ -2,6 +2,7 @@
 title: "GEO Guide: Get Recommended by ChatGPT & Google AI"
 description: "What generative engine optimisation really involves: answer-first pages, consistent brand facts and third-party mentions that get you cited by AI search."
 date: "2026-09-29"
+updated: "2026-10-04"
 category: "seo-and-ai-search"
 tags: ["geo", "ai-search", "seo", "chatgpt", "google-ai-overviews"]
 keyword: "generative engine optimization"
@@ -102,11 +103,11 @@ AI visibility is harder to measure than rankings, but it is no longer a black bo
 |---|---|---|
 | Visibility in AI Overviews and AI Mode | Google Search Console's generative AI performance reports, announced in June 2026 and rolling out | Monthly |
 | Copilot and Bing AI citations | Bing Webmaster Tools' [AI Performance report](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview), with citations, cited pages and grounding queries | Monthly |
-| Visits from AI assistants | Referral traffic in GA4 from chatgpt.com, perplexity.ai, gemini.google.com and copilot.microsoft.com | Monthly |
+| Visits from AI assistants | GA4's [AI Assistant channel](https://support.google.com/analytics/answer/9756891), added to the default channel group in May 2026, plus referrals from assistants it doesn't list | Monthly |
 | Share of answers | A fixed list of 20 buyer questions asked in ChatGPT, Gemini, Copilot and Perplexity, noting who is named and cited | Monthly or quarterly |
 | Brand demand | Branded searches in Search Console, plus an "AI assistant" option in your "How did you hear about us?" field | Monthly |
 
-AI answers vary between runs, users and locations, so treat the manual question panel as a trend line, not a score.
+AI answers vary between runs, users and locations, so treat the manual question panel as a trend line, not a score. For the GA4 side, our guide to [tracking ChatGPT and AI traffic in GA4](/blog/track-ai-traffic-ga4) has the channel group and regex we use.
 
 ## What should a Kerala or Gulf business do first?
 
@@ -127,7 +128,7 @@ No. AI answers are built from search indexes, so crawlability, indexing, relevan
 
 ### Do I need an llms.txt file?
 
-Not for Google, which says its AI features need no special files. Some AI tools may read it, and it takes an hour to write, so add one if your site is in good shape otherwise. It won't rescue pages that crawlers can't read.
+Not for Google, which says its AI features need no special files. Some AI tools may read it, and it takes an hour to write, so add one if your site is in good shape otherwise. It won't rescue pages that crawlers can't read. Our [llms.txt guide](/blog/llms-txt-guide) covers who reads it and has a template.
 
 ### Can I pay to be recommended by ChatGPT or Google's AI?
 
@@ -144,3 +145,7 @@ It helps machines understand facts such as your business type, address and servi
 ## Where to go from here
 
 Start with the 30-day plan. Most of it needs no budget, just care. If you'd like help auditing how your business appears in AI answers today, [tell us about your site](/contact) and we'll look at it with you, or read how our [SEO and AI search work](/services/seo) is put together.
+
+## Changelog
+
+- 2026-10-04: The measurement table now points to GA4's AI Assistant channel, which Google added to the default channel group in May 2026.

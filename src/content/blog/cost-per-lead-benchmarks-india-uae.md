@@ -2,6 +2,7 @@
 title: "Cost per Lead Benchmarks 2026: India vs UAE"
 description: "Cost per lead benchmarks for India and the UAE in 2026, from cited public sources: Meta and Google ranges by industry, why they differ and how to set a target."
 date: "2026-09-29"
+updated: "2026-10-04"
 category: "performance-marketing"
 tags: ["cost-per-lead", "benchmarks", "meta-ads", "google-ads", "india", "uae"]
 keyword: "cost per lead India"
@@ -15,7 +16,7 @@ industries: ["real-estate", "education", "healthcare"]
 
 "What should we be paying per lead?" comes up in almost every planning call, and it deserves a straight answer. The problem is that most "benchmarks" quoted online have no source, mix up different kinds of leads, or come from US accounts. This guide sticks to published numbers, names the source beside every figure, and explains what each one can and cannot tell you. It is how we frame targets before any [performance marketing engagement](/services/performance-marketing) starts.
 
-One note on honesty. We have not published Marketlube's own account data here. Every number below comes from a public source, most of them agency-published estimates rather than audited research. Costs vary by category, city, season and offer, and they change every year, so treat all of them as ranges to test against, not promises.
+One note on honesty. Apart from one labelled example from our own work, the Meta ads we ran for an education client, and some illustrative arithmetic, every number below comes from a public source, most of them agency-published estimates rather than audited research. Costs vary by category, city, season and offer, and they change every year, so treat all of them as ranges to test against, not promises.
 
 ## What is a good cost per lead in India and the UAE?
 
@@ -61,6 +62,22 @@ Public India data is thin. The two most complete sets of ranges we found come fr
 Two patterns hold across both sources. Google leads cost roughly one and a half to two times as much as Meta leads in the same industry, and real estate sits at or near the top in both. For [real estate campaigns](/industries/real-estate), the gap between a form fill and a buyer who turns up for a site visit is also the widest, so the raw CPL tells you least there.
 
 For colleges, coaching centres and study-abroad consultancies, the education ranges above are a reasonable starting point, but admission timing moves costs sharply. Our notes on [admission marketing for education brands](/industries/education) cover how enquiry costs shift as application deadlines approach.
+
+## What did one education account we ran pay per enquiry?
+
+One first-party example shows where a real account lands. For the 2026 admission season we ran the Meta ads for Clarix Education, a Kerala college-guidance brand, with ads launched from November 2025 to June 2026. Its Meta Ads Manager export (5 Nov 2025 to 3 Oct 2026) gives these results, all in Meta's count:
+
+| Result counted | Results | Cost per result |
+|---|---|---|
+| Lead-form enquiries, on the 87 ads that brought them in | 1,466 | ₹262 |
+| Lead-form enquiries from ads launched in February 2026 | 140 | ₹120 |
+| Messaging conversations started (chats, a different result) | 152 | ₹117 |
+
+*Source: Clarix Education's Meta Ads Manager export, read 4 Oct 2026. Each cost per result counts only the spend on the ads that brought that result in. The months come from the date in each ad's name, so the February row is approximate.*
+
+The ₹262 sits inside both published education ranges for Meta above, ₹150 to ₹400 (OwlClaw Technologies) and ₹200 to ₹600 (Morphiaas), and the lead-form ads launched in February, at ₹120 an enquiry, sit below both. Both figures count only the spend on the ads that brought enquiries in. Counting the season's whole Meta spend of ₹4.37 lakh, from the awareness and chat ads to the lead-form ads that brought no enquiries, each enquiry cost ₹298, still inside both ranges.
+
+Read it with the same care as the tables. These are instant-form submissions, the kind the list at the top of this guide calls cheap and often low-intent, and the 152 chats are a different result again, so they are not added to the 1,466. One account in one season is an example, not a benchmark, and even within the season its costs moved: counting only the ads that brought enquiries in, the lead-form ads launched in May cost ₹374 an enquiry, against ₹120 for February's. The full season is in the [Clarix Education case study](/case-studies/clarix).
 
 ## What do published benchmarks say about cost per lead in the UAE?
 
@@ -127,7 +144,7 @@ Then set your working target below that, to leave room for agency fees, producti
 
 *Illustrative arithmetic with invented inputs, not benchmarks. Replace every number with your own.*
 
-This is why a CRM matters more than any benchmark table. Until you know your real lead-to-sale rate, you are guessing at the one number that sets your target.
+This is why a CRM matters more than any benchmark table. Until you know your real lead-to-sale rate, you are guessing at the one number that sets your target. With a few months of outcomes recorded, the same data can [score each new lead by how likely it is to buy](/blog/ai-lead-scoring), so the team calls the best ones first.
 
 ## Why do benchmarks mislead, and what should you track instead?
 
@@ -138,7 +155,7 @@ Benchmarks are averages across businesses that are not yours. They mislead in pr
 - **Offers matter more than platforms.** A strong offer can halve your CPL; a weak one can double it on the same audience.
 - **Follow-up speed changes quality.** Leads answered in minutes convert better than leads called the next day, so a slow team makes any CPL look expensive.
 
-Track a short chain in your CRM instead: cost per lead, contact rate, cost per qualified lead, cost per visit or appointment, and cost per sale. The last one is the only number that tells you whether advertising is working.
+Track a short chain in your CRM instead: cost per lead, contact rate, cost per qualified lead, cost per visit or appointment, and cost per sale. The last one is the only number that tells you whether advertising is working. When you [send those stages back to Google and Meta](/blog/offline-conversion-tracking), the platforms can bid for buyers rather than form-fills.
 
 ## Frequently asked questions
 
@@ -165,3 +182,7 @@ Every year, and often within a year. Auction prices move with competition, seaso
 ## Set targets from your own numbers
 
 Benchmarks help you spot a campaign that is badly off track. Your own margin and close rate tell you what to aim for. If you want help working out a break-even cost per lead and a plan to hit it, [send us your numbers](/contact) and we will build the model with you. Or see how we run [lead generation across India and the Gulf](/services/performance-marketing).
+
+## Changelog
+
+- 2026-10-04: Added a first-party example beside the India tables: the cost per enquiry on the Meta ads we ran for Clarix Education in the 2026 admission season, from its Ads Manager export, and how it compares with the two published education ranges.

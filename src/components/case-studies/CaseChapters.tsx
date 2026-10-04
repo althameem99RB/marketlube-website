@@ -34,6 +34,7 @@ import type { CaseChapter, CaseImage, CaseStudy, CaseStudySlug } from "@/content
 import { Disclosure } from "@/components/ui/Disclosure";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
+import { isHeldPost } from "@/lib/blog";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "@/components/ui/IntentLink";
 import { MotionControl, MotionGroup } from "@/components/work-slider/MotionGroup";
@@ -448,9 +449,13 @@ function SoloChapter({ c, color }: { c: CaseChapter; color: string }) {
   );
 }
 
-/** A chapter's one text link (e.g. VONA → the Xale case study), under its copy; an https link opens in a new tab */
+/**
+ * A chapter's one text link (e.g. VONA → the Xale case study), under its copy; an https link opens
+ * in a new tab. A link to a blog post that is not public yet (isHeldPost) is left out until its day
+ * (the row is only its link): the page's daily regeneration brings it in.
+ */
 function ChapterLink({ c }: { c: CaseChapter }) {
-  if (!c.link) return null;
+  if (!c.link || isHeldPost(c.link.href)) return null;
   if (/^https?:/.test(c.link.href)) {
     return (
       <p className="mt-5 md:mt-6">

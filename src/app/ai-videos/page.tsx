@@ -2,7 +2,8 @@
  * /ai-videos — Marketlube's AI video showcase (SEO-KEYWORDS §1.1: no head
  * term; it must not compete with /services/ai-video-production and links
  * to it). H1 "AI videos" + "AI brand, product and festive films by
- * Marketlube", a short intro (what we've made, what AI is good for; on
+ * Marketlube", a short intro (what we've made, what AI is good for, and the
+ * AI-or-shoot guide, a plain-text mention until that post is public; on
  * phones its first sentence, the rest behind "Read more"), the filterable
  * films, how we make them (and where a real shoot still wins), and the
  * closing CTA.
@@ -24,6 +25,7 @@ import s from "@/components/ai-videos/ai-videos.module.css";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { CopyLink } from "@/components/ui/CopyLink";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { aiVideos, aiVideosLive, FILM_SIZE, isLiveAiVideo, type AiVideo, type AiVideoCategory } from "@/content/ai-videos";
 import { buildMetadata, isoDate, ORG_ID, SITE_URL } from "@/lib/seo";
@@ -171,7 +173,12 @@ export default function AiVideosPage() {
                 <Link href="/digital-marketing-agency-dubai" className={link}>
                   UAE
                 </Link>
-                .
+                . Deciding between{" "}
+                {/* C26, the AI-or-shoot guide (wave 2 plan §8.2): plain text until its day (CopyLink) */}
+                <CopyLink href="/blog/ai-video-ads-vs-shoot" className={link}>
+                  AI video ads and a real shoot
+                </CopyLink>
+                ? Start with what the viewer needs to trust.
               </Disclosure>
             </div>
           </div>

@@ -12,6 +12,7 @@ import { ArrowRight } from "lucide-react";
 import { brandStudyPath, thumbOf, type BrandStudy } from "@/content/brand-studies";
 import { getService } from "@/content/services";
 import { cn } from "@/lib/cn";
+import { isHeldPost } from "@/lib/blog";
 import { Reveal } from "./Reveal";
 import s from "./brand.module.css";
 
@@ -72,7 +73,8 @@ export function BrandCredits({ b, next }: { b: BrandStudy; next: BrandStudy }) {
               </dd>
             </div>
           ) : null}
-          {b.related ? (
+          {/* a related link to a blog post that is not public yet stays out until its day (isHeldPost) */}
+          {b.related && !isHeldPost(b.related.href) ? (
             <div className="col-span-2 border-b border-line py-3 md:py-4">
               <dt className="text-[0.8125rem] text-fg-3">{b.related.text}</dt>
               <dd className="mt-1 text-[1.0625rem] text-fg-2">

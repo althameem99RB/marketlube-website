@@ -52,7 +52,9 @@ export const locations: Location[] = [
     local: [
       {
         title: "Onam to Karkidakam",
-        body: "Onam in Chingam (August–September) is the state's biggest buying season for textiles, gold, furniture and electronics, with Vishu in April close behind. Karkidakam, the monsoon month before it, is traditionally quiet for weddings, housewarmings and big purchases, but it's peak season for Ayurveda packages. Christmas weighs most in central Kerala, Ramzan and Eid in Malabar. We book shoots weeks ahead of each.",
+        body: "Onam in Chingam (August–September) is the state's biggest buying season for textiles, gold, furniture and electronics, with Vishu in April close behind. Karkidakam, the monsoon month before it, is traditionally quiet for weddings, housewarmings and big purchases, but it's peak season for Ayurveda packages. Christmas weighs most in central Kerala, Ramzan and Eid in Malabar. We book shoots weeks ahead of each. Digital marketing for a small business in Kerala follows the same calendar: build an audience in the quiet months, then spend hardest just before your peak.",
+        // C12, the small-business plan (wave 2 plan §8.2, SEO-V2 §5.2 #12): plain text until its day (LinkedText)
+        link: { text: "Digital marketing for a small business in Kerala", href: "/blog/digital-marketing-small-business-kerala" },
       },
       {
         title: "Malayalam, English, Manglish",
@@ -60,7 +62,9 @@ export const locations: Location[] = [
       },
       {
         title: "Rupee budgets, WhatsApp endings",
-        body: "Kerala media usually costs less per impression than Mumbai or Bengaluru, but audiences are smaller and tire of an ad sooner, so creative refresh matters more than raw spend. Most lead campaigns start from ₹50,000 a month in media. Nearly every journey ends in a WhatsApp chat, so we route those chats into a CRM and report cost per real conversation, not per click.",
+        body: "Kerala media usually costs less per impression than Mumbai or Bengaluru, but audiences are smaller and tire of an ad sooner, so creative refresh matters more than raw spend. Most lead campaigns start from ₹50,000 a month in media. Nearly every journey ends in a WhatsApp chat, so we route those chats into a CRM and report cost per real conversation, not per click. Comparing digital marketing agencies in Kerala? Ask each one how it reports.",
+        // B5, the shortlist of Kerala agencies (wave 2 plan §8.2, SEO-V2 §5.2 #12): plain text until its day (LinkedText)
+        link: { text: "digital marketing agencies in Kerala", href: "/blog/digital-marketing-agencies-kerala" },
       },
     ],
     whyUs: [
@@ -245,7 +249,9 @@ export const locations: Location[] = [
     local: [
       {
         title: "How do we work on Dubai time?",
-        body: "Calicut runs 90 minutes ahead of Dubai, so our working day overlaps yours almost completely: a 10 am call in Business Bay is 11:30 am in Calicut. Weekly calls and WhatsApp carry the day-to-day, and we can fly in for kick-offs, shoots and launches when a project needs it.",
+        body: "Calicut runs 90 minutes ahead of Dubai, so our working day overlaps yours almost completely: a 10 am call in Business Bay is 11:30 am in Calicut. Weekly calls and WhatsApp carry the day-to-day, and we can fly in for kick-offs, shoots and launches when a project needs it. Outsourcing software work to India from the UAE runs on the same overlap: agree the hours in writing.",
+        // C24, the UAE outsourcing guide (wave 2 plan §8.2, SEO-V2 §5.2 #12): plain text until its day (LinkedText)
+        link: { text: "Outsourcing software work to India from the UAE", href: "/blog/outsource-software-development-india-uae" },
       },
       {
         title: "Which permits do UAE campaigns need?",
@@ -256,6 +262,9 @@ export const locations: Location[] = [
       {
         title: "What does it cost in dirhams?",
         body: "UAE media costs more per impression than India, so every dirham has to earn its place. As planning ranges: at least AED 5,000 a month in ad spend for most lead or sales campaigns, paid from your own ad account; brand identities typically AED 8,000–25,000; websites typically AED 8,000–30,000. Because our team is in Kerala, the management retainer reflects Calicut costs rather than Dubai rents.",
+        // the UAE launch playbook's 90-day budget (SEO-V2 §5.2 #12). A14 (Ramadan) waits: it belongs in
+        // the "Planned around UAE seasons" reason, and the whyUs notes don't render links (LocationPage)
+        link: { text: "at least AED 5,000 a month in ad spend", href: "/blog/indian-brands-launch-uae" },
       },
     ],
     whyUs: [

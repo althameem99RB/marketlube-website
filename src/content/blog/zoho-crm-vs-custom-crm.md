@@ -29,7 +29,7 @@ Zoho is a Chennai-headquartered software company, and its CRM is a familiar name
 | Enterprise | ₹2,400 | Custom functions, territory management, portals, AI assistant | Teams that need deep customisation |
 | Ultimate | ₹2,600 | Higher limits, data preparation, migration help | Larger or data-heavy teams |
 
-List prices are from [Zoho's pricing page for India](https://www.zoho.com/crm/zohocrm-pricing.html) in 2026. The billing cycle you choose changes the figure, GST is extra, and prices change, so check before you budget.
+List prices are from [Zoho's pricing page for India](https://www.zoho.com/crm/zohocrm-pricing.html) in 2026. The billing cycle you choose changes the figure, GST is extra, and prices change, so check before you budget. What those AI features are worth, and what Zoho, HubSpot, Salesforce and Freshworks charge for them, is in our guide to [AI in CRM for sales teams](/blog/ai-in-crm).
 
 Beyond the price list, Zoho brings things a custom build takes time to match:
 
@@ -49,6 +49,8 @@ Beyond the price list, Zoho brings things a custom build takes time to match:
 
 Whichever route you take, a real custom CRM should mean three things: it is designed around your stages and hand-offs, your business owns the code and data, and it can be changed without a vendor's permission.
 
+For what a from-scratch build has to get right as it grows, see [what we learned building Xale](/blog/scalable-crm-lessons-xale), the CRM built by the team behind Marketlube.
+
 ## How do the three-year costs compare?
 
 This is where most comparisons go vague. Here is a worked example with the assumptions spelled out. The Zoho figures use the Professional list price; everything else is a **typical planning range for 2026, not a quote**. GST is excluded throughout.
@@ -61,7 +63,7 @@ This is where most comparisons go vague. Here is a worked example with the assum
 | Support and changes | ₹0.5–2 lakh | ₹3–7.5 lakh | ₹1–3 lakh | ₹3–7.5 lakh |
 | **Indicative total** | **₹6–10 lakh** | **₹10–25 lakh** | **₹17–22 lakh** | **₹10–25 lakh** |
 
-The assumptions behind the custom columns: a build of ₹5–12 lakh for a first version, hosting and third-party services at ₹5,000–₹15,000 a month, and support at roughly 15–20% of the build cost per year, a common planning rule. Zoho setup assumes a partner configures fields, layouts, automations and imports.
+The assumptions behind the custom columns: a build of ₹5–12 lakh for a first version, hosting and third-party services at ₹5,000–₹15,000 a month, and support at roughly 15–20% of the build cost per year, a common planning rule. Zoho setup assumes a partner configures fields, layouts, automations and imports. Our [custom software cost guide](/blog/custom-software-development-cost-india) shows how build quotes like these are put together.
 
 What the table shows:
 

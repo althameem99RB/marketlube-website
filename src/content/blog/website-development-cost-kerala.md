@@ -93,7 +93,7 @@ A low quote is not a problem on its own. These are the costs it tends to hide:
 - **Plugin sprawl.** Every extra plugin is another thing to update. Neglected WordPress sites are a common target for malware, and a clean-up can easily cost more than a year of maintenance.
 - **Ownership gaps.** Domain registered in the developer's name, hosting on their account, no admin login for you. Moving away later can take weeks.
 - **Lost rankings on relaunch.** Changing URLs without 301 redirects throws away the search visibility the old site had built.
-- **Enquiries that go nowhere.** A form that emails one inbox, with no CRM, no auto-reply and no WhatsApp routing, leaks leads quietly.
+- **Enquiries that go nowhere.** A form that emails one inbox, with no CRM, no auto-reply and no WhatsApp routing, leaks leads quietly. If the site will take ad traffic, our [landing page checklist](/blog/landing-page-checklist) covers the forms, WhatsApp buttons and load times that decide whether a click becomes a lead.
 - **Privacy compliance added late.** India notified the [Digital Personal Data Protection Rules on 14 November 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014), with an 18-month phased compliance period. Lead forms that collect names and phone numbers need a clear notice and consent. Building that in now is cheaper than retrofitting it.
 - **Content that never arrives.** Many projects stall waiting for copy and photos. If the quote does not include them, budget time and money for them.
 

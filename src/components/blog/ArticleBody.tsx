@@ -2,8 +2,9 @@
  * Article markdown → React on the server (next-mdx-remote-client RSC).
  * Plain markdown (format "md": no JSX in posts), GFM tables/lists and
  * rehype-slug ids that match the loader's `post.headings` (both use
- * github-slugger). Links to posts that are not public yet render as plain
- * text until their day (scheduled-links.ts). Styled by .prose.prose-ml +
+ * github-slugger). Links to posts that are not public yet (scheduled, or not
+ * written yet) render as plain text until their day (scheduled-links.ts).
+ * Styled by .prose.prose-ml +
  * article.module.css + mdx-components; topic colour arrives as --acc from
  * the <article>.
  */
@@ -12,7 +13,7 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import { mdxComponents } from "@/components/blog/mdx-components";
 import { rehypeScheduledLinks } from "@/components/blog/scheduled-links";
-import { scheduledSlugs } from "@/lib/blog";
+import { publicSlugs } from "@/lib/blog";
 import { cn } from "@/lib/cn";
 import s from "./article.module.css";
 
@@ -25,7 +26,7 @@ export function ArticleBody({ source, className }: { source: string; className?:
           mdxOptions: {
             format: "md",
             remarkPlugins: [remarkGfm],
-            rehypePlugins: [rehypeSlug, [rehypeScheduledLinks, { scheduled: scheduledSlugs() }]],
+            rehypePlugins: [rehypeSlug, [rehypeScheduledLinks, { published: publicSlugs() }]],
           },
         }}
         components={mdxComponents}
