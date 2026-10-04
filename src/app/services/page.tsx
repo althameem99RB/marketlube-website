@@ -23,6 +23,7 @@ import { INK } from "@/app/services/_components/looks";
 import { services } from "@/content/services";
 import { pillars, site, type PillarKey } from "@/content/site";
 import { buildMetadata, collectionPageJsonLd, ORG_ID, SITE_URL } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const TITLE = "Marketing Services for India & Gulf Brands";
 const DESCRIPTION =
@@ -100,7 +101,7 @@ export default function ServicesPage() {
             <Button href="/contact" size="lg" arrow>
               Start a project
             </Button>
-            <Button href={site.whatsapp} variant="glass" size="lg">
+            <Button href={whatsappHref("your services")} variant="glass" size="lg">
               <span className="flex items-center gap-2">
                 <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
               </span>

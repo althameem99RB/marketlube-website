@@ -32,6 +32,7 @@ import { locations } from "@/content/locations";
 import { industryIndexable, serviceIndexable } from "@/lib/gates";
 import { IS_LIVE } from "@/lib/env";
 import { FooterFoldFallback } from "./FooterFoldFallback";
+import { whatsappHref } from "@/lib/whatsapp";
 
 /** The logo's full stop as a flat gradient — same cut as the header's */
 const DOT = "linear-gradient(135deg, #8bddff 0%, #4cc9ff 20%, #1f48ff 55%, #280cf2 85%)";
@@ -91,7 +92,7 @@ export function Footer() {
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 md:mt-7">
               <a
-                href={site.whatsapp}
+                href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group/ln inline-flex min-h-11 items-center gap-3 text-[0.9375rem] font-medium text-fg"

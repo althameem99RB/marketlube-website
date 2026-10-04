@@ -44,6 +44,8 @@ import { postsForService } from "@/lib/blog";
 import { buildMetadata, serviceJsonLd, SITE_URL } from "@/lib/seo";
 import { serviceIndexable } from "@/lib/gates";
 import { cn } from "@/lib/cn";
+import { whatsappHref } from "@/lib/whatsapp";
+import { inSentence } from "@/lib/lower";
 
 type Params = { slug: string };
 
@@ -123,7 +125,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             <Button href="/contact" size="lg" arrow>
               Start a project
             </Button>
-            <Button href={site.whatsapp} variant="glass" size="lg">
+            <Button href={whatsappHref(inSentence(service.name))} variant="glass" size="lg">
               <span className="flex items-center gap-2">
                 <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
               </span>

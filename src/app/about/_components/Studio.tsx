@@ -20,6 +20,7 @@ import { PhotoTile } from "@/components/sections/places/PhotoTile";
 import { C, INK, type Photo } from "@/components/sections/places/markets";
 import { locations } from "@/content/locations";
 import { site } from "@/content/site";
+import { whatsappHref } from "@/lib/whatsapp";
 
 // Unsplash: Faras VV — placeholder, replace with a real photo of the office
 const KOZHIKODE: Photo = {
@@ -76,7 +77,7 @@ export function Office() {
               <Button href={site.address.mapsUrl} arrow>
                 Get directions
               </Button>
-              <Button href={site.whatsapp} variant="glass">
+              <Button href={whatsappHref("visiting your office")} variant="glass">
                 <span className="flex items-center gap-2">
                   <SocialIcon name="whatsapp" className="size-4" /> WhatsApp
                 </span>

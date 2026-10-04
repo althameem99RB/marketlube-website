@@ -53,6 +53,8 @@ import { brandStudyIndexable } from "@/lib/gates";
 import { site } from "@/content/site";
 import { postsForIndustry } from "@/lib/blog";
 import { buildMetadata } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
+import { inSentence } from "@/lib/lower";
 
 export const dynamicParams = false;
 
@@ -143,7 +145,7 @@ export default async function IndustryPage({ params }: Props) {
                 See the work
               </Button>
             ) : (
-              <Button href={site.whatsapp} variant="glass" size="lg">
+              <Button href={whatsappHref(`marketing for ${inSentence(industry.name)}`)} variant="glass" size="lg">
                 <span className="flex items-center gap-2">
                   <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
                 </span>

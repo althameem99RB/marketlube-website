@@ -90,6 +90,7 @@ import {
   type MarketIdentity,
   type Photo,
 } from "@/components/sections/places/markets";
+import { whatsappHref } from "@/lib/whatsapp";
 
 /* ———————————————————————— Copy helpers ———————————————————————— */
 
@@ -365,7 +366,7 @@ export function LocationPage({ location: loc }: { location: Location }) {
   const shown = visibleParagraphs(paragraphs);
   const [firstNote, ...otherNotes] = loc.local;
   const NoteHeading = ENGAGEMENT_H2.has(loc.slug) ? "h2" : "h3";
-  const whatsapp = `${site.whatsapp}?text=${encodeURIComponent(`Hi Marketlube, I'd like to talk about marketing in ${place}.`)}`;
+  const whatsapp = whatsappHref(`marketing in ${place}`);
 
   const siblings: Sibling[] = [
     ...(loc.hasOffice ? [] : [{ kind: "color" as const, name: hqCard.name, line: hqCard.line, path: hqCard.path, color: hqCard.color }]),

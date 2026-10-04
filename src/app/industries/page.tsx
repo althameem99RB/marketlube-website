@@ -36,9 +36,9 @@ import { RelayFrame, StaticControl } from "@/components/work-slider/static";
 import type { LayerSlide } from "@/components/work-slider/relay";
 import ws from "@/components/work-slider/work-slider.classes";
 import { industries } from "@/content/industries";
-import { site } from "@/content/site";
 import type { Industry, IndustrySlug } from "@/content/types";
 import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const TITLE = "Industries We Market For: Kerala & the Gulf";
 const DESCRIPTION =
@@ -144,7 +144,7 @@ export default function IndustriesPage() {
             <Button href="/contact" size="lg" arrow>
               Start a project
             </Button>
-            <Button href={site.whatsapp} variant="glass" size="lg">
+            <Button href={whatsappHref("marketing for my industry")} variant="glass" size="lg">
               <span className="flex items-center gap-2">
                 <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
               </span>

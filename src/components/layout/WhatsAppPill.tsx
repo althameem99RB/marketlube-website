@@ -34,6 +34,7 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ease } from "@/components/motion/MotionProvider";
 import { site } from "@/content/site";
 import { subscribeHeaderHidden, useHeaderHidden } from "./useHeaderHidden";
+import { whatsappHrefForPath } from "@/lib/whatsapp";
 
 /** Text-entry controls — the ones that raise the on-screen keyboard */
 const FIELD =
@@ -199,7 +200,7 @@ export function WhatsAppPill() {
     <AnimatePresence>
       {show && (
         <m.a
-          href={site.whatsapp}
+          href={whatsappHrefForPath(pathname)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"

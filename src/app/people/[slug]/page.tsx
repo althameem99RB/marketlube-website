@@ -41,6 +41,7 @@ import { site } from "@/content/site";
 import type { BlogPost } from "@/content/types";
 import { buildMetadata, profilePageJsonLd, type PersonKey } from "@/lib/seo";
 import { personHead, personKeys, personOf, personPageIndexable, personPosts, personWork } from "../_lib/profile";
+import { whatsappHref } from "@/lib/whatsapp";
 
 /** Border accents for the work items, in order */
 const WORK_TONES = [C.lime, C.cyan, C.sun, C.coral];
@@ -226,7 +227,7 @@ export default async function PersonPage({ params }: Props) {
             <p className="mt-5 max-w-[46ch] leading-relaxed text-fg-2">{copy.contact}</p>
           </div>
           <ul className="border-t border-line lg:col-span-6 lg:col-start-7">
-            <ContactRow href={site.whatsapp} external label="WhatsApp" value={site.phone} tone="#3cd282" icon={<SocialIcon name="whatsapp" className="size-[18px]" />} />
+            <ContactRow href={whatsappHref()} external label="WhatsApp" value={site.phone} tone="#3cd282" icon={<SocialIcon name="whatsapp" className="size-[18px]" />} />
             <ContactRow href={`mailto:${site.email}`} label="Email" value={site.email} tone="#4cc9ff" icon={<Mail aria-hidden className="size-[18px]" strokeWidth={2} />} />
             <ContactRow href={site.phoneHref} label="Call" value={site.phone} tone="#ffd23f" icon={<Phone aria-hidden className="size-[18px]" strokeWidth={2} />} />
           </ul>
