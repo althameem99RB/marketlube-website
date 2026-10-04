@@ -9,6 +9,8 @@
  * articles start within two phone screens and on a laptop's first screen,
  * and every word of the intro stays visible in the HTML. Empty categories
  * render a short note and stay out of the index (noindex).
+ * Revalidated hourly: a scheduled post joins its topic on its day, and a
+ * topic's first post makes it indexable (src/lib/publish.ts).
  * Schema: CollectionPage + ItemList + BreadcrumbList (via the crumbs).
  */
 import Link from "next/link";
@@ -31,7 +33,12 @@ import { postsByCategory } from "@/lib/blog";
 import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
-export const dynamicParams = false;
+// true, not false: the publish tick revalidates this page (revalidatePath), and a self-hosted server
+// answers 404 for a revalidated path of a dynamicParams = false route (NoFallbackError). Unknown slugs
+// still 404 through notFound() below.
+export const dynamicParams = true;
+// hourly: scheduled posts go public at 09:00 IST with no deploy (src/lib/publish.ts)
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return blogCategories.map((c) => ({ slug: c.slug }));

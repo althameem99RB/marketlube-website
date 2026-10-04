@@ -5,9 +5,12 @@
  * right (wordmark, category, title in Poppins 600, date · read time).
  * Network-free: Poppins 400/600 TTFs are bundled in ../_fonts (OFL), so
  * the build never depends on Google Fonts being reachable.
+ * Published posts only (src/lib/publish.ts): a scheduled post's card 404s
+ * like its page, then renders on its day; hourly ISR as on the page.
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { authorOf, categoryName, formatDate } from "@/components/blog/meta";
 import { coverFor, coverWord } from "@/components/blog/covers/config";
@@ -16,6 +19,7 @@ import { getAllPosts, getPost } from "@/lib/blog";
 export const alt = "Marketlube blog article";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -34,12 +38,11 @@ async function font(file: string): Promise<ArrayBuffer | null> {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const post = getPost((await params).slug);
-  const title = post?.title ?? "Marketing insights for India & Gulf brands";
-  const eyebrow = post ? categoryName(post.category) : "Blog";
-  const meta = post
-    ? `${formatDate(post.date)}  ·  ${post.readingMinutes} min read  ·  ${authorOf(post.author).name}`
-    : "marketlube.in/blog";
-  const tile = coverWord(coverFor(post?.slug, post?.category), post?.category);
+  if (!post) notFound();
+  const title = post.title;
+  const eyebrow = categoryName(post.category);
+  const meta = `${formatDate(post.date)}  ·  ${post.readingMinutes} min read  ·  ${authorOf(post.author).name}`;
+  const tile = coverWord(coverFor(post.slug, post.category), post.category);
 
   const [semi, regular] = await Promise.all([font("Poppins-SemiBold.ttf"), font("Poppins-Regular.ttf")]);
   const fonts = [

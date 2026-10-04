@@ -2,6 +2,12 @@
  * /blog/[slug] — one article, statically generated from
  * src/content/blog/*.md. Layout + schema live in _components/ArticleView.
  * Title: the raw post title (≤ 60), with " | Marketlube" only when it fits.
+ *
+ * Scheduled publishing (src/lib/publish.ts): the build generates the posts
+ * already public. A scheduled post 404s (getPost knows only published
+ * posts), and once its time passes it renders on its first request
+ * (dynamicParams) and stays static. Hourly ISR keeps related posts and
+ * in-body links in step with the schedule, with no deploy.
  */
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -11,7 +17,9 @@ import { site } from "@/content/site";
 import { getAllPosts, getPost, relatedPosts } from "@/lib/blog";
 import { buildMetadata, isoDate, SITE_URL } from "@/lib/seo";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+// hourly, like every page that lists posts: a post goes public at 09:00 IST with no deploy
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));

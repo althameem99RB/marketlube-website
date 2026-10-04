@@ -49,7 +49,12 @@ import { inSentence } from "@/lib/lower";
 
 type Params = { slug: string };
 
-export const dynamicParams = false;
+// true, not false: the publish tick revalidates this page (revalidatePath), and a self-hosted server
+// answers 404 for a revalidated path of a dynamicParams = false route (NoFallbackError). Unknown slugs
+// still 404 through notFound() below.
+export const dynamicParams = true;
+// hourly: the related reading picks up a scheduled post on its day (src/lib/publish.ts)
+export const revalidate = 3600;
 
 export function generateStaticParams(): Params[] {
   return services.map((s) => ({ slug: s.slug }));

@@ -1,18 +1,22 @@
 /**
  * /blog/page/[n] — later pages of the blog index. Page 1 lives at /blog, so
  * only n = 2..total are generated (SEO-BUILD-BRIEF A14): /blog/page/1 is
- * never a static page. With dynamicParams = false it would 404, so the
- * permanent /blog/page/1 → /blog redirect lives in next.config (A14b); the
- * guard below stays as a second line of defence. Unknown pages 404. Each
- * page carries its own self-referencing canonical and a unique title and
- * description.
+ * never a static page. The permanent /blog/page/1 → /blog redirect lives in
+ * next.config (A14b); the guard below stays as a second line of defence.
+ * Unknown pages 404. Each page carries its own self-referencing canonical
+ * and a unique title and description.
+ * Scheduled publishing (src/lib/publish.ts): revalidated hourly, and a page
+ * the build did not have (the blog grew past it since) renders on its
+ * first request (dynamicParams) once the posts reach it.
  */
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { BlogIndex, BLOG_TITLE, blogPages } from "@/app/blog/_components/BlogIndex";
 import { buildMetadata } from "@/lib/seo";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+// hourly: scheduled posts go public at 09:00 IST with no deploy (src/lib/publish.ts)
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   const { total } = blogPages();

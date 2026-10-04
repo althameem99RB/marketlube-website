@@ -8,6 +8,7 @@
  * (SEO-PRACTICES §8): who, where, since when, the founders, the one NAP
  * string, and countable numbers only (ownStats: site.stats with the
  * site-wide projects number derived from the portfolio, content/stats.ts).
+ * Published posts only, regenerated hourly (src/lib/publish.ts).
  */
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
@@ -23,6 +24,7 @@ import { indexableUrls } from "@/lib/indexable";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
+export const revalidate = 3600;
 
 const link = (name: string, path: string, note?: string) =>
   `- [${name}](${SITE_URL}${path === "/" ? "" : path})${note ? `: ${note}` : ""}`;

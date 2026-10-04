@@ -34,6 +34,10 @@
  *   no em dash and no spaced en dash in a page's HTML (JSON-LD and meta
  *   tags included; <style> and other <script> skipped), llms.txt or the
  *   manifest (BUILD-GUIDE, Art direction v3; source: check-dashes.mjs)
+ *   · scheduled posts (src/lib/publish.ts): a post whose time has not come
+ *   has no page, and its URL is in no prerendered page (HTML or RSC
+ *   payload), sitemap or llms.txt (a post that went public while the build
+ *   ran may be listed before it has a page: it renders on first request)
  *   · LIVE only (BRIEF A1): no concept project, placeholder testimonial,
  *   placeholder opening or concept store in any HTML.
  *
@@ -44,7 +48,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { getFrontmatter } from "next-mdx-remote-client/utils";
 import { computeIsLive } from "../src/lib/env.ts";
+import { istLabel, publishNow, publishTime } from "../src/lib/publish.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const argDir = process.argv.indexOf("--dir");
@@ -168,6 +174,24 @@ for (const child of childNames) {
   }
 }
 const llms = body("llms.txt.body") ?? "";
+
+/**
+ * Every post and the instant it goes public (src/lib/publish.ts: `date` at
+ * 09:00 IST or `publishAt`, "now" = BLOG_NOW where the site honours it).
+ * The lint runs after the build, so a post still scheduled now was
+ * scheduled for the whole build. One that went public in the last
+ * BUILD_SLACK_MS may be in routes rendered after its time (the sitemap)
+ * and still have no prerendered page: it renders on its first request.
+ */
+const LINT_NOW = publishNow();
+const BUILD_SLACK_MS = 45 * 60_000;
+const POSTS_DIR = path.join(ROOT, "src/content/blog");
+const posts = fs
+  .readdirSync(POSTS_DIR)
+  .filter((f) => f.endsWith(".md"))
+  .map((f) => ({ slug: f.replace(/\.md$/, ""), at: publishTime(getFrontmatter(read(path.join(POSTS_DIR, f))).frontmatter) }));
+const scheduledPosts = posts.filter((p) => p.at > LINT_NOW).sort((a, b) => a.at - b.at);
+const wentLiveInBuild = (u) => posts.some((p) => u === `/blog/${p.slug}` && p.at <= LINT_NOW && p.at > LINT_NOW - BUILD_SLACK_MS);
 
 /** Page's own noindex (gate), in either mode */
 function pageNoindex(robots) {
@@ -576,7 +600,8 @@ notes.push(
 for (const [u, child] of sitemap) {
   const pg = pages.get(u);
   if (!pg) {
-    fail("sitemap", u, `in ${child} but no prerendered page`);
+    if (wentLiveInBuild(u)) notes.push(`${u}: went public during the build, in ${child} and rendered on its first request`);
+    else fail("sitemap", u, `in ${child} but no prerendered page`);
     continue;
   }
   if (pageNoindex(pg.robots)) fail("sitemap", u, `in ${child} but the page says ${pg.robots}`);
@@ -611,6 +636,30 @@ for (const [where, text] of [
   for (const hit of dashHits(text)) fail("dashes", where, `em dash or spaced en dash: …${hit}…`);
 for (const child of childNames) if (/@gmail/i.test(body(`${child}.body`) ?? "")) fail("gmail", `/${child}`, "a Gmail address");
 
+/* ———————————————— checks: scheduled posts ———————————————— */
+
+// A scheduled post exists nowhere in the build. A link to it from another post renders as plain
+// text until its day (components/blog/scheduled-links.ts); a link from anywhere else fails here.
+if (scheduledPosts.length) {
+  const when = new Map(scheduledPosts.map((p) => [p.slug, istLabel(p.at)]));
+  const slugs = [...when.keys()].map((sl) => sl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  // our own URLs only: relative, or on marketlube.in (another site's /blog/<same slug> is not ours)
+  const url = new RegExp(`(?<=^|[^a-z0-9.-]|marketlube\\.in)/blog/(${slugs})(?![a-z0-9-])`);
+  // a served snapshot also holds each requested post's own cached 404 (blog/<slug>.html, .rsc, .segments/): not a page
+  const ownFiles = new RegExp(`^blog/(${slugs})[./]`);
+  for (const [slug, at] of when) if (pages.has(`/blog/${slug}`)) fail("scheduled", `/blog/${slug}`, `prerendered, but scheduled for ${at}`);
+  for (const file of walk(APP)) {
+    const rel = path.relative(APP, file).replace(/\\/g, "/");
+    if (!/\.(html|rsc)$|\.(xml|txt|json|webmanifest)\.body$/.test(rel) || ownFiles.test(rel)) continue;
+    const m = url.exec(read(file));
+    if (m) fail("scheduled", rel, `carries /blog/${m[1]}, which is scheduled for ${when.get(m[1])}`);
+  }
+}
+notes.push(
+  `posts: ${posts.length - scheduledPosts.length} published, ${scheduledPosts.length} scheduled` +
+    (scheduledPosts.length ? ` (next: ${scheduledPosts[0].slug}, ${istLabel(scheduledPosts[0].at)})` : ""),
+);
+
 // ≤ 12 indexed commercial city / market pages (root-level /{service}-{company|agency}-{place})
 const geo = [...sitemap.keys()].filter((u) => /^\/[a-z0-9-]+-(company|agency)-[a-z0-9-]+$/.test(u));
 if (geo.length > 12) fail("geo-cap", "sitemaps", `${geo.length} indexed city/market pages (max 12): ${geo.join(", ")}`);
@@ -625,11 +674,8 @@ for (const p of routePaths) {
   if (keywordPaths.has(p) || rowAllowed(p)) continue;
   fail("keyword-row", p, "no row in docs/SEO-KEYWORDS.md (KEYWORDS §0.6)");
 }
-const postSlugs = fs
-  .readdirSync(path.join(ROOT, "src/content/blog"))
-  .filter((f) => f.endsWith(".md"))
-  .map((f) => f.replace(/\.md$/, ""));
-for (const slug of postSlugs) if (!blogSlugs.has(slug)) fail("keyword-row", `/blog/${slug}`, "no row in docs/SEO-BLOG-PLAN.md");
+// every post, scheduled ones too: a post needs its registry row before it is merged
+for (const { slug } of posts) if (!blogSlugs.has(slug)) fail("keyword-row", `/blog/${slug}`, "no row in docs/SEO-BLOG-PLAN.md");
 
 /* ———————————————— checks: stats ———————————————— */
 

@@ -33,6 +33,10 @@ import { HomeFaq } from "@/components/home/HomeFaq";
 import { CTABand } from "@/components/sections/CTABand";
 import { buildMetadata } from "@/lib/seo";
 
+// hourly (the layout's daily rotation still turns once a day): the hand-picked
+// insights pick up a scheduled post on its day (src/lib/publish.ts)
+export const revalidate = 3600;
+
 export const metadata = buildMetadata({
   title: "Digital Marketing Agency in Calicut (Kozhikode) | Marketlube",
   absoluteTitle: true,

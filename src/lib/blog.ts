@@ -2,6 +2,13 @@
  * Blog loader — markdown posts in src/content/blog/*.md with YAML
  * frontmatter. Validated with zod at build time (bad SEO fields fail the
  * build). Server-only: zero client bytes.
+ *
+ * Scheduled publishing (src/lib/publish.ts): every export below returns
+ * PUBLISHED posts only (`date` at 09:00 IST, or `publishAt`, has passed), so
+ * the index, topics, related lists, reading lists, person pages, sitemaps,
+ * llms.txt and markup never see a post before its time. Scheduled posts
+ * still load and validate on every build; only scheduledSlugs() names them,
+ * for the in-body link step (components/blog/scheduled-links.ts).
  */
 import "server-only";
 import fs from "node:fs";
@@ -14,6 +21,7 @@ import { getFrontmatter } from "next-mdx-remote-client/utils";
 import type { BlogPost, IndustrySlug, ServiceSlug } from "@/content/types";
 import { AUTHOR_KEYS } from "@/content/site";
 import { reading } from "@/content/reading";
+import { ISO_WITH_OFFSET, isPublished, istDay, publishNow } from "@/lib/publish";
 
 const DIR = path.join(process.cwd(), "src/content/blog");
 
@@ -38,6 +46,8 @@ const Frontmatter = z.object({
   title: z.string().min(10).max(70),
   description: z.string().min(110).max(170),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  /** Optional exact go-live time on `date` (src/lib/publish.ts); without it, 09:00 IST */
+  publishAt: z.string().regex(ISO_WITH_OFFSET).optional(),
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   category: CATEGORY,
   tags: z.array(z.string()).default([]),
@@ -51,6 +61,9 @@ const Frontmatter = z.object({
   services: z.array(z.string()).optional(),
   industries: z.array(z.string()).optional(),
   featured: z.boolean().optional(),
+}).refine((f) => !f.publishAt || istDay(Date.parse(f.publishAt) || 0) === f.date, {
+  message: "publishAt must be a real time on the post's date in India: it sets the hour, `date` sets the day",
+  path: ["publishAt"],
 });
 
 function extractHeadings(markdown: string) {
@@ -85,7 +98,8 @@ function load(file: string): BlogPost {
   };
 }
 
-export const getAllPosts = cache((): BlogPost[] => {
+/** Every post on disk, published or scheduled, newest first */
+const loadAll = cache((): BlogPost[] => {
   if (!fs.existsSync(DIR)) return [];
   return fs
     .readdirSync(DIR)
@@ -94,6 +108,18 @@ export const getAllPosts = cache((): BlogPost[] => {
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
 });
 
+/** One "now" per render, so a post can't be published in one list and scheduled in the next */
+const now = cache(() => publishNow());
+
+/** The published posts, newest first: what every page, sitemap and feed reads */
+export const getAllPosts = cache((): BlogPost[] => loadAll().filter((p) => isPublished(p, now())));
+
+/** Slugs of posts merged but not public yet (they 404; in-body links to them render as plain text) */
+export const scheduledSlugs = cache(
+  (): ReadonlySet<string> => new Set(loadAll().filter((p) => !isPublished(p, now())).map((p) => p.slug)),
+);
+
+/** A published post (a scheduled one is undefined until its time, so its route 404s) */
 export const getPost = cache((slug: string): BlogPost | undefined =>
   getAllPosts().find((p) => p.slug === slug),
 );
@@ -116,15 +142,17 @@ export function relatedPosts(post: BlogPost, count = 3) {
 /**
  * Related reading for a service page, an industry page and the home page:
  * the hand-picked list in src/content/reading.ts, whole and in its order.
- * A page with no list gets the posts whose frontmatter names it, the ones
- * that name it first (their main subject) ahead, then newest, then A to Z,
- * up to `count`.
+ * A scheduled post in a list joins it on its day (the list is shorter
+ * until then). A page with no list gets the posts whose frontmatter names
+ * it, the ones that name it first (their main subject) ahead, then newest,
+ * then A to Z, up to `count`.
  */
 function picked(slugs: readonly string[], where: string): BlogPost[] {
-  return slugs.map((slug) => {
+  return slugs.flatMap((slug) => {
     const post = getPost(slug);
-    if (!post) throw new Error(`src/content/reading.ts: ${where} lists "${slug}", which is not a post in src/content/blog`);
-    return post;
+    if (post) return [post];
+    if (scheduledSlugs().has(slug)) return [];
+    throw new Error(`src/content/reading.ts: ${where} lists "${slug}", which is not a post in src/content/blog`);
   });
 }
 

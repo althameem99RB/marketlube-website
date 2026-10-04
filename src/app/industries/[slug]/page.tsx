@@ -56,7 +56,12 @@ import { buildMetadata } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
 import { inSentence } from "@/lib/lower";
 
-export const dynamicParams = false;
+// true, not false: the publish tick revalidates this page (revalidatePath), and a self-hosted server
+// answers 404 for a revalidated path of a dynamicParams = false route (NoFallbackError). Unknown slugs
+// still 404 through notFound() below.
+export const dynamicParams = true;
+// hourly: the reading list picks up a scheduled post on its day (src/lib/publish.ts)
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));

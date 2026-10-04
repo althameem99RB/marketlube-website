@@ -10,7 +10,7 @@ The short version:
 4. Draft.
 5. Run the validator and the lint.
 6. Get a preview approved.
-7. Merge on the publish day.
+7. Give it its publish date and merge it, any day before: it goes live by itself at 09:00 IST on that date (§9).
 8. Share it.
 
 ---
@@ -68,7 +68,8 @@ The short version:
 ---
 title: "Zoho CRM vs Custom CRM: Which Should SMBs Pick?"
 description: "An honest three-year cost and adoption comparison of Zoho CRM and a custom-built CRM for Indian and Gulf SMBs, including where Zoho is the smarter choice."
-date: "2026-10-14"            # first day it is public on marketlube.in (§6)
+date: "2026-10-14"            # the day it goes public on marketlube.in, at 09:00 IST (§6, §9)
+# publishAt: "2026-10-14T18:30:00+05:30"   # optional: another time that same day (§9)
 # updated: "2027-01-15"       # only with a changelog line (§6)
 category: "crm-and-automation" # performance-marketing | social-and-video | seo-and-ai-search | branding-and-design | websites-and-ecommerce | crm-and-automation | playbooks
 tags: ["crm", "zoho", "custom-crm"]
@@ -104,7 +105,7 @@ industries: ["education"]           # slugs from src/content/industries.ts
 
 ## 6. Dates, updates and refreshes
 
-- **`date` = the first day the post is publicly visible on marketlube.in.** Not the day it was drafted, not a backdate. A post merged on 14 October gets `date: "2026-10-14"`. Real dates only (PRACTICES §3). The 24 launch posts are the one exception: they carry 29 Sep 2026, the day the public review link first showed them.
+- **`date` = the first day the post is publicly visible on marketlube.in.** Not the day it was drafted, not a backdate. Posts are scheduled (§9): a post with `date: "2026-10-14"` can be merged days earlier and stays hidden until 09:00 IST on 14 October, so its date is always the day it really went public. Real dates only (PRACTICES §3). The 24 launch posts are the one exception: they carry 29 Sep 2026, the day the public review link first showed them.
 - **`updated` changes only with a described change.** When you set it, add a changelog line at the end of the post under a `## Changelog` heading, dated and specific:
 
   ```md
@@ -158,7 +159,7 @@ node scripts/validate-posts.mjs <slug>   # frontmatter, author key, ≥ 1,200 wo
 
 On the 8 GB Mac, never build in the repo root. Build a snapshot in the background, as described in `SEO-BUILD-STATUS.md` §6, then run `npm run seo-lint -- --dir <snapshot>/.next` again after any fix. On Vercel, the deploy's own build runs it.
 
-Then read the post on the dev server at `http://localhost:3111/blog/<slug>` and check:
+Then read the post on the dev server at `http://localhost:3111/blog/<slug>` (a post dated ahead stays hidden there until its day: see "Preview scheduled posts" in §9) and check:
 - [ ] One H1 (the title); H2s are buyer questions
 - [ ] Quick answer and disclosure at the top; first money-page link within 150 words
 - [ ] Byline shows the right author; the provenance line links to `/editorial-policy`
@@ -180,8 +181,23 @@ Then read the post on the dev server at `http://localhost:3111/blog/<slug>` and 
    - Later (repository on GitHub, connected to Vercel): every pull request gets its preview URL automatically. On Vercel Hobby the repository must be under a personal GitHub account, not an organisation (CUTOVER-RUNBOOK §8.2).
    - Vercel may ask viewers of a preview to log in (Deployment Protection). The founder is logged in; anyone else needs a share link from the Vercel dashboard.
 3. **Ask for approval:** send the author the preview link and the brief. **The author approves in writing** (a WhatsApp or email reply "approved <slug>"). Paste that into the pull request. The SLA is 48 hours. With no reply, the post waits in the buffer: it is **never** published unapproved.
-4. **Publish:** on the chosen day, set `date` to that day, merge, and deploy production. The post appears in `sitemap-blog.xml` and `llms.txt` by itself.
-5. **After publishing:** request indexing for the URL in Search Console (and Bing URL Submission). The founder posts it on LinkedIn the same week, plus a YouTube companion where it fits (PRACTICES §4: distribution is part of publishing).
+4. **Schedule:** set `date` to the day it should go public, merge, and deploy production whenever convenient (the same deploy can carry many posts, each with its own day). The post goes live by itself at 09:00 IST on its date: see "Scheduled publishing" below. It appears in `sitemap-blog.xml` and `llms.txt` by itself on that day.
+5. **After publishing:** IndexNow (Bing) is pinged automatically on the day. Request indexing for the URL in Search Console. The founder posts it on LinkedIn the same week, plus a YouTube companion where it fits (PRACTICES §4: distribution is part of publishing).
+
+### Scheduled publishing
+
+The founder's rule (4 Oct 2026): prepare posts ahead, publish them one by one, daily. A batch of posts is merged and deployed once; each goes live on its own day with **no deploy on the day**.
+
+- **The rule** (`src/lib/publish.ts`, applied by the blog loader `src/lib/blog.ts`): a post is published once the time is past **its `date` at 09:00 IST**. For another time that same day, add `publishAt` with an offset, for example `publishAt: "2026-10-14T18:30:00+05:30"`. It must fall on the post's `date` in India time: `publishAt` sets the hour, `date` sets the day.
+- **Before its time a post exists nowhere:** its URL answers 404 (not indexable), and it is left out of `/blog` and its pages, the topic pages, related posts, the hand-picked reading lists (`src/content/reading.ts`; a list simply shows one post fewer until then), the person pages, the sitemaps, `llms.txt` and every page's markup. A published post that links to it shows the link text as plain text until its day, then as a link.
+- **On the day:** the blog pages and every page that lists posts revalidate hourly (ISR), so the post is on the lists within about an hour of 09:00 IST even with nothing else running. A daily Vercel cron (`vercel.json`, `/api/publish-tick`, `0 4 * * *` = 04:00 UTC; on the Hobby plan it fires between 09:30 and 10:29 IST) refreshes those pages at once and submits the new URL to IndexNow. It handles every post that went public in the previous 26 hours, so a missed run is caught the next morning. Set `CRON_SECRET` in the Vercel project (Production) so only Vercel's cron can run it; without it, the route still works and is safe, but anyone can trigger it.
+- **Check the schedule:** `node scripts/validate-posts.mjs` validates every post, published or scheduled, marks each scheduled one with its go-live time, prints the upcoming schedule and notes any day with two posts and any link to a post that goes live later. The build's SEO lint fails if a scheduled post's URL shows up in any built page, sitemap or `llms.txt`.
+- **Pause or move a post:** change its `date` (and `publishAt`, if it has one) to a later day and deploy. To hold it indefinitely, give it a date far ahead or take the file out of the branch. Only move posts that are **not yet public**: a published post's date is its real first day (§6).
+- **Preview scheduled posts:** set `BLOG_NOW`, the server's "now" for publishing, to an instant with an offset. Everything due by then shows; `2099-01-01T00:00:00+05:30` shows every post.
+  - Local production build: `BLOG_NOW=2026-10-20T10:00:00+05:30 npm run build`, then `BLOG_NOW=2026-10-20T10:00:00+05:30 npx next start`. The tick can be tried there too: add `INDEXNOW_DRY_RUN=1` and open `/api/publish-tick` (with `BLOG_NOW` set it never submits anything).
+  - Dev server: `BLOG_NOW=2099-01-01T00:00:00+05:30` in `.env.development.local` (git-ignored; `next dev` only).
+  - Vercel preview for an approval: set `BLOG_NOW` under Settings → Environment Variables for **Preview** only, then redeploy the preview.
+  - **Never set `BLOG_NOW` for Production.** The live site ignores it anyway (Vercel production without `NOINDEX=1`), so a stray value can't publish posts early.
 
 ---
 

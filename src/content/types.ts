@@ -348,7 +348,9 @@ export type BlogCategory =
 export interface BlogFrontmatter {
   title: string;
   description: string; // 140–160ch meta description
-  date: string; // ISO yyyy-mm-dd
+  date: string; // ISO yyyy-mm-dd: the day it goes public (09:00 IST, src/lib/publish.ts)
+  /** Optional go-live time on `date`, ISO 8601 with an offset ("2026-10-12T18:30:00+05:30") */
+  publishAt?: string;
   updated?: string;
   category: BlogCategory;
   tags: string[];

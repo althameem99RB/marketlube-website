@@ -1,4 +1,5 @@
-// Validates src/content/blog/*.md frontmatter + basic content rules.
+// Validates src/content/blog/*.md frontmatter + basic content rules, for every
+// post: published and scheduled alike (scheduled publishing, src/lib/publish.ts).
 // Usage: node scripts/validate-posts.mjs [slug...]
 import fs from "node:fs";
 import path from "node:path";
@@ -11,6 +12,8 @@ const Frontmatter = z.object({
   title: z.string().min(10).max(60),
   description: z.string().min(140).max(160),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  // optional exact go-live time on `date`, ISO 8601 with an offset (src/lib/publish.ts)
+  publishAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/).optional(),
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   category: z.enum(["performance-marketing", "social-and-video", "seo-and-ai-search", "branding-and-design", "websites-and-ecommerce", "crm-and-automation", "playbooks"]),
   tags: z.array(z.string()),
@@ -23,6 +26,32 @@ const Frontmatter = z.object({
   featured: z.boolean().optional(),
 });
 const ROUTES = new Set(JSON.parse(fs.readFileSync(path.join(process.cwd(), "scripts/routes.json"), "utf8")));
+const FILES = fs.readdirSync(DIR).filter((f) => f.endsWith(".md"));
+
+/*
+ * Scheduled publishing, mirroring src/lib/publish.ts (this script runs on plain node and can't import
+ * TypeScript): a post goes public at its `date` 09:00 IST, or at `publishAt`. "Now" is BLOG_NOW where
+ * the site honours it (anywhere but the live Vercel deployment). Posts may link to a post scheduled
+ * after them: the link renders as plain text until that day (components/blog/scheduled-links.ts).
+ */
+const IST_MS = 330 * 60_000;
+const istDay = (ms) => new Date(ms + IST_MS).toISOString().slice(0, 10);
+const istLabel = (ms) => `${new Date(ms + IST_MS).toISOString().slice(0, 16).replace("T", " ")} IST`;
+const publishTime = (fm) => Date.parse(fm.publishAt ?? `${fm.date}T09:00:00+05:30`);
+const onLiveSite = process.env.VERCEL === "1" && process.env.VERCEL_ENV === "production" && process.env.NOINDEX !== "1";
+const PINNED = onLiveSite ? "" : process.env.BLOG_NOW?.trim() ?? "";
+const NOW = PINNED ? Date.parse(PINNED) : Date.now();
+if (PINNED && (!/T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:\d{2})$/.test(PINNED) || Number.isNaN(NOW))) {
+  console.error(`BLOG_NOW="${PINNED}" is not an ISO date-time with an offset, e.g. 2026-10-20T10:00:00+05:30`);
+  process.exit(1);
+}
+/** slug → go-live instant, for every post that has a parseable date */
+const LIVE_AT = new Map(
+  FILES.map((f) => {
+    const { frontmatter } = getFrontmatter(fs.readFileSync(path.join(DIR, f), "utf8"));
+    return [f.replace(/\.md$/, ""), publishTime(frontmatter ?? {})];
+  }),
+);
 // SEO-PRACTICES §3: a post's first link to a money page (/services/*, /industries/*,
 // /digital-marketing-agency-*) comes within 150 body words — and it must be an
 // INDEXABLE one. GATED mirrors the noindex money pages on 30 Sep 2026
@@ -52,7 +81,7 @@ function firstMoneyLink(body) {
 }
 const only = process.argv.slice(2);
 let bad = 0;
-for (const f of fs.readdirSync(DIR).filter((f) => f.endsWith(".md"))) {
+for (const f of FILES) {
   const slug = f.replace(/\.md$/, "");
   if (only.length && !only.includes(slug)) continue;
   const raw = fs.readFileSync(path.join(DIR, f), "utf8");
@@ -60,9 +89,20 @@ for (const f of fs.readdirSync(DIR).filter((f) => f.endsWith(".md"))) {
   const r = Frontmatter.safeParse(frontmatter);
   const words = strippedSource.split(/\s+/).filter(Boolean).length;
   const links = [...strippedSource.matchAll(/\]\((\/[^)\s#]*)/g)].map((m) => m[1].replace(/\/$/, "") || "/");
-  const broken = links.filter((l) => !ROUTES.has(l));
+  // a post's own route counts from the file, so a post can link to one that is still scheduled
+  const isPost = (l) => l.startsWith("/blog/") && LIVE_AT.has(l.slice(6));
+  const broken = links.filter((l) => !ROUTES.has(l) && !isPost(l));
   const issues = [];
+  const notes = [];
   if (!r.success) issues.push("frontmatter: " + r.error.issues.map((i) => i.path.join(".") + " " + i.message).join("; "));
+  const liveAt = LIVE_AT.get(slug);
+  if (r.success && r.data.publishAt && (Number.isNaN(liveAt) || istDay(liveAt) !== r.data.date))
+    issues.push(`publishAt ${r.data.publishAt} is not a time on the post's date (${r.data.date}, India time): publishAt sets the hour, date sets the day`);
+  // a link to a post that goes public after this one does (or after now) shows as plain text until then
+  for (const l of new Set(links.filter(isPost))) {
+    const at = LIVE_AT.get(l.slice(6));
+    if (at > Math.max(NOW, liveAt)) notes.push(`links to ${l}, which goes public later (${istLabel(at)}): plain text until then`);
+  }
   if (words < 1200) issues.push(`only ${words} words`);
   if (/<[A-Za-z]/.test(strippedSource.replace(/```[\s\S]*?```/g, ""))) issues.push("contains HTML/JSX tags — use plain markdown");
   if (broken.length) issues.push("internal links to unknown routes: " + [...new Set(broken)].join(", "));
@@ -72,7 +112,18 @@ for (const f of fs.readdirSync(DIR).filter((f) => f.endsWith(".md"))) {
     issues.push(`first indexable money-page link (${money.href}) comes after ${money.words} words; max ${FIRST_MONEY_MAX}`);
   if (!/^## /m.test(strippedSource)) issues.push("no H2 sections");
   if (/^# /m.test(strippedSource)) issues.push("contains an H1 (#) — the title is the H1; start at ##");
-  console.log(`${issues.length ? "✗" : "✓"} ${slug} — ${words} words, ${links.length} internal links${money ? `, first money link at word ${money.words}` : ""}${issues.length ? "\n   " + issues.join("\n   ") : ""}`);
+  const when = liveAt > NOW ? ` (scheduled: ${istLabel(liveAt)})` : "";
+  console.log(`${issues.length ? "✗" : "✓"} ${slug}${when} — ${words} words, ${links.length} internal links${money ? `, first money link at word ${money.words}` : ""}${issues.length ? "\n   " + issues.join("\n   ") : ""}${notes.length ? "\n   note: " + notes.join("\n   note: ") : ""}`);
   if (issues.length) bad++;
 }
+
+// the schedule (information only: two posts may share a day)
+const ahead = [...LIVE_AT].filter(([, at]) => at > NOW).sort((a, b) => a[1] - b[1]);
+const days = new Map();
+for (const [slug, at] of ahead) days.set(istDay(at), [...(days.get(istDay(at)) ?? []), slug]);
+console.log(
+  `\n${LIVE_AT.size} posts: ${LIVE_AT.size - ahead.length} published, ${ahead.length} scheduled` +
+    (ahead.length ? `\n${ahead.map(([slug, at]) => `  ${istLabel(at)}  ${slug}`).join("\n")}` : ""),
+);
+for (const [day, slugs] of days) if (slugs.length > 1) console.log(`note: ${slugs.length} posts go public on ${day}: ${slugs.join(", ")}`);
 process.exit(bad ? 1 : 0);
