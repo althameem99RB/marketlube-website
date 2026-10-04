@@ -7,10 +7,13 @@
  * second live client story that rotates daily, newest first (ZAJEL only
  * where linkable: components/case-studies/linkable). Every entry links to
  * its /case-studies page. Websites we built move (docs/progress/
- * work-slider-spec.md 4.5): Xale's home page scrolls in its house tile, the
+ * work-slider-spec.md 4.5): Xale's home page scrolls in its house tile,
+ * Clarix's row scrolls the very guide its #1 is for (2 Oct 2026), the
  * rotating client's site does too when it has a capture, and the stores'
  * browser windows scroll by themselves; one of them at a time (one
- * SiteScrollGroup), with one Pause under the list.
+ * SiteScrollGroup), with one Pause under the list. A card under the pointer
+ * or keyboard focus scrolls its own site at once, whoever's turn it is,
+ * every store alike (scroll-motion.ts hotStage, 2 Oct 2026).
  * Last, the live stores we built (content/showcase/ecommerce realStores,
  * max 3), each linking to /services/ecommerce-development#stores. They were
  * a separate home strip (EcommerceStrip); merged in here so the home keeps
@@ -20,18 +23,27 @@
  *   md+     a 6-column grid: the house pair (3 + 3), an "And for clients"
  *           rule, the two client rows (3 + 3), a "Stores we've built" rule
  *           with its link, then three store tiles (2 + 2 + 2), or two (3 + 3)
- *           while a store is on hold for the live site.
+ *           when the showcase lists only two stores.
  *   phones  one swipe rail of every card (the rules fold away; each card
  *           says what it is: "Product", "A Marketlube company", "Client",
- *           "Store we built"), with the shared rail progress bar.
+ *           "Store we built"), with the shared rail progress bar. Compact
+ *           cards (founder, 3 Oct 2026: "slightly more compact ... without
+ *           affecting seo"): a 12 rem picture (the stores' colour stage
+ *           too), then kicker, name, the line on two lines and the proof as
+ *           one small chip on two lines, and more of the next card in view.
+ *           The clamps are visual only: every word stays in the card's HTML
+ *           (and its link's name).
+ * Every card's proof (a ranking, what is verified, what is only reported)
+ * sits in one small flat chip led by the card's colour, at every width.
  *
  * Server component; the only JS is <InView> arming a one-off CSS entrance
  * and the rail's progress bar (SwipeRailControls, phones only).
- * Honesty: checked vs reported rankings are labelled (content/case-studies).
+ * Honesty: checked, verified (seen on Google, with a dated screenshot in the
+ * case study) and reported rankings are labelled (content/case-studies).
  */
 import Image from "next/image";
-import Link from "@/components/home/IntentLink";
-import type { CSSProperties } from "react";
+import Link from "@/components/ui/IntentLink";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { InView } from "@/components/case-studies/InView";
 import { StoreStage } from "@/components/showcase/Frames";
@@ -42,7 +54,7 @@ import { MotionControl, MotionGroup } from "@/components/work-slider/MotionGroup
 import { caseStudies, getCaseStudy, homeProof, type CaseStudySlug, type HomeProofItem } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { realStores, type RealStore } from "@/content/showcase/ecommerce";
-import { captureFor, orderSlides, siteProps, type ClientSite } from "@/lib/work-slides";
+import { captureFor, orderSlides, pageCapture, siteProps, type ClientSite } from "@/lib/work-slides";
 import { cn } from "@/lib/cn";
 import s from "./ProofStory.module.css";
 import sc from "@/components/showcase/showcase.module.css";
@@ -59,14 +71,19 @@ const STORE_SIZES: [string, string, string] = [
   "90px",
   "(min-width: 1600px) 480px, (min-width: 768px) 31vw, 76vw",
 ];
-/** …and for one or two stores (3 + 3: the live site while a store is on hold, content/showcase/ecommerce) */
+/** …and for one or two stores (3 + 3, when content/showcase/ecommerce lists fewer than three) */
 const STORE_SIZES_WIDE: [string, string, string] = [
   "(min-width: 1600px) 540px, (min-width: 768px) 36vw, 60vw",
   "90px",
   "(min-width: 1600px) 740px, (min-width: 768px) 48vw, 76vw",
 ];
-/** A rail card on phones (one card + a peek of the next), a grid cell from md */
-const ITEM = "flex w-[calc(100%-3.5rem)] shrink-0 snap-start sm:w-[calc(55%-1rem)] md:w-auto";
+/** A rail card on phones (one card + a good peek of the next, about 80 px), a grid cell from md */
+const ITEM = "flex w-[calc(100%-4.75rem)] shrink-0 snap-start sm:w-[calc(55%-1rem)] md:w-auto";
+/** The picture row: 12 rem on phones (14 rem before the compact cards), then as before */
+const PIC_H = "h-48 sm:h-[clamp(14rem,21vw,20rem)]";
+/** The card's line: two lines on phones (the rest stays in the HTML), in full from sm */
+const LINE =
+  "block text-pretty text-[0.875rem] leading-normal text-fg-2 max-sm:line-clamp-2 sm:text-[0.9375rem] sm:leading-relaxed";
 const objectPosition = (p: HomeProofItem) => p.image.position ?? (p.image.kind === "photo" ? "center" : "left top");
 
 /**
@@ -99,6 +116,27 @@ function rotatingClient(shown: HomeProofItem[]): HomeProofItem | undefined {
 /** A living capture for a case study or a store project, desktop, in the section's group */
 const live = (c: ReturnType<typeof captureFor>, alt = false): ClientSite | undefined => (c ? siteProps(c, "desktop", { alt }) : undefined);
 
+/**
+ * A client row's living capture: the page's phone view. The row's picture is
+ * a narrow cell (about 166 x 187 px at 1440, 200 x 224 on a phone): a desktop
+ * page shows at an eighth of its size there, the phone view at nearly half,
+ * so its words (a guide's title, its college list) stay readable.
+ */
+const rowLive = (c: ReturnType<typeof captureFor>): ClientSite | undefined => (c ? siteProps(c, "mobile") : undefined);
+
+/**
+ * The page a row's ranking is for, scrolling: Clarix's "#1 for best bca
+ * colleges in trivandrum" row shows that very guide (the ranking's `page` in
+ * content/case-studies.ts; scripts/capture-sites.mjs captures it), so the
+ * claim beside the row and the page that moves agree. None when the ranking
+ * names no page or the page has no capture: the row keeps its still.
+ */
+function rankPage(p: HomeProofItem): ClientSite | undefined {
+  if (!isRank(p)) return undefined;
+  const page = getCaseStudy(p.slug)?.rankings.find((r) => r.query === p.proof.what && r.page)?.page;
+  return rowLive(page ? pageCapture({ caseStudy: p.slug, page }) : undefined);
+}
+
 /** A home row built from the case study's own card fields: its word tile, one-liner and cover */
 function fromCaseStudy(slug: CaseStudySlug): HomeProofItem | undefined {
   const cs = getCaseStudy(slug);
@@ -127,16 +165,17 @@ export function ProofStory() {
   const clients = [first, second].filter((p): p is HomeProofItem => Boolean(p));
   const stores = realStores.slice(0, 3);
   const count = house.length + clients.length + stores.length;
-  // living captures: Xale's home page, the rotating client's site, the stores (one scrolls at a time)
+  // living captures: Xale's home page, the page Clarix's ranking is for, the rotating client's site,
+  // the stores (one scrolls at a time)
   const houseLive = new Map(house.map((p) => [p.slug, p.slug === "xale" ? live(captureFor({ caseStudy: p.slug }), true) : undefined]));
-  const clientLive = new Map(clients.map((p, n) => [p.slug, n === 1 ? live(captureFor({ caseStudy: p.slug })) : undefined]));
+  const clientLive = new Map(clients.map((p, n) => [p.slug, n === 1 ? rowLive(captureFor({ caseStudy: p.slug })) : rankPage(p)]));
   const storeLive = new Map(stores.map((st) => [st.slug, live(captureFor({ project: st.href?.replace(/^\/work\//, "") }))]));
 
   return (
     <section aria-labelledby="proof-story-title" className="container-wide section-y">
       {/* one group for the section: its Pause sits in the header's link row (no row of its own) */}
       <MotionGroup>
-      <InView className={cn(s.reveal, "grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12")}>
+      <InView className={cn(s.reveal, "grid gap-5 sm:gap-6 lg:grid-cols-12 lg:items-end lg:gap-12")}>
         <h2
           id="proof-story-title"
           className={cn(s.rise, "max-w-[12ch] text-balance text-display-l text-fg lg:col-span-7")}
@@ -144,7 +183,7 @@ export function ProofStory() {
           From the house of Marketlube.
         </h2>
         <div className={cn(s.rise, "lg:col-span-5")} style={i(1)}>
-          <p className="max-w-[46ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2">
+          <p className="max-w-[46ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-2 sm:text-[1.0625rem]">
             Our team builds and grows products of its own, then does the same for clients. The proof is right
             here: real screens, and searches you can check.
           </p>
@@ -161,7 +200,7 @@ export function ProofStory() {
         </div>
       </InView>
 
-      <InView className={cn(s.reveal, "relative mt-8 md:mt-14")}>
+      <InView className={cn(s.reveal, "relative mt-6 sm:mt-8 md:mt-14")}>
         <SiteScrollGroup mode="relay">
         <ul
           id={RAIL_ID}
@@ -169,8 +208,9 @@ export function ProofStory() {
           aria-label="Case studies"
           tabIndex={0}
           className={cn(
-            // phones: one swipe rail, edge to edge
-            "no-scrollbar relative flex snap-x snap-mandatory gap-[var(--rail-gap)] overflow-x-auto overscroll-x-contain",
+            // phones: one swipe rail, edge to edge; sideways only (overflow-y-hidden: the cards' entrance
+            // rise gave the y axis room to scroll, so a vertical swipe on it stuck; ui/SwipeRail)
+            "no-scrollbar relative flex snap-x snap-mandatory gap-[var(--rail-gap)] overflow-x-auto overflow-y-hidden overscroll-x-contain",
             "-ml-[var(--pad-l)] -mr-[var(--pad-r)] pl-[var(--pad-l)] pr-[var(--pad-r)] scroll-pl-[var(--pad-l)] scroll-pr-[var(--pad-r)]",
             "focus-visible:rounded-[4px]! focus-visible:shadow-none! focus-visible:outline-offset-[-2px]!",
             // md+: the grid
@@ -232,14 +272,47 @@ export function ProofStory() {
   );
 }
 
-const HOUSE_SIZES = "(min-width: 1600px) 500px, (min-width: 768px) 31vw, (min-width: 640px) 32vw, 48vw";
-const CLIENT_SIZES = "(min-width: 1600px) 300px, (min-width: 768px) 22vw, (min-width: 640px) 32vw, 48vw";
+/** The house card's screen: about 150 px wide on a 390 phone (54% of the compact card) */
+const HOUSE_SIZES = "(min-width: 1600px) 500px, (min-width: 768px) 31vw, (min-width: 640px) 32vw, 40vw";
+/** The client row's picture cell: 166 px at 1440, 188 at 1680 and up, 85 at 768; about 175 px on a 390 phone (sm 205) */
+const CLIENT_SIZES = "(min-width: 1680px) 188px, (min-width: 768px) 12vw, (min-width: 640px) 32vw, 46vw";
+
+/**
+ * A card's proof as one small flat chip: the card's colour first (a square,
+ * like the tile above it), then the words. Two lines on phones, where the
+ * clamp is visual only (every word stays in the HTML); in full from sm.
+ */
+function ProofChip({ color, className, children }: { color: string; className?: string; children: ReactNode }) {
+  return (
+    <span
+      className={cn(
+        "mt-2.5 flex w-fit max-w-[58ch] items-start gap-2 rounded-[6px] bg-surface-1 px-2.5 py-2 text-[0.75rem] leading-[1.4] text-fg-3 sm:text-[0.8125rem]",
+        className,
+      )}
+    >
+      <span aria-hidden className="mt-[0.4em] size-1.5 shrink-0 rounded-[1px]" style={{ background: color }} />
+      <span className="block min-w-0 text-pretty max-sm:line-clamp-2">{children}</span>
+    </span>
+  );
+}
+
+/** What is verified (brighter), then what is only reported, as one run of text */
+function Claims({ p }: { p: HomeProofItem }) {
+  return (
+    <>
+      {p.verified ? <span className="text-fg-2">{p.verified}</span> : null}
+      {p.verified && p.reported ? " " : null}
+      {p.reported}
+    </>
+  );
+}
 
 function House({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite }) {
   return (
     <Link href={`/case-studies/${p.slug}`} className={cn(s.rise, s.hover, "group block w-full")} style={i(n)}>
-      {/* under 360 px (Fold cover) the colour tile takes 44%: "ReelsBuddy," in its source line was cut by 4 px at 38% */}
-      <span className="grid h-[clamp(14rem,21vw,20rem)] grid-cols-[minmax(0,1fr)_38%] gap-2 max-[359px]:grid-cols-[minmax(0,1fr)_44%]">
+      {/* phones: the colour tile takes 46% of the shorter row, so its source line and query keep their
+          words (under 360 px, the Fold cover, 38% had cut "ReelsBuddy," by 4 px) */}
+      <span className={cn(PIC_H, "grid grid-cols-[minmax(0,1fr)_46%] gap-1.5 sm:grid-cols-[minmax(0,1fr)_38%] sm:gap-2")}>
         <span className="relative overflow-hidden rounded-[10px] bg-bg-2">
           {site ? (
             // the product's own home page, scrolling (a living capture; never zoomed on hover)
@@ -256,10 +329,10 @@ function House({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite 
           )}
         </span>
         <span
-          className="@container flex flex-col justify-between overflow-hidden rounded-[10px] p-3.5 sm:p-5"
+          className="@container flex flex-col justify-between overflow-hidden rounded-[10px] p-3 sm:p-5"
           style={{ background: p.color, color: p.ink }}
         >
-          <span className="text-[0.75rem] font-medium leading-snug opacity-70">{p.proof.source}</span>
+          <span className="text-[0.6875rem] font-medium leading-snug opacity-70 sm:text-[0.75rem]">{p.proof.source}</span>
           <span>
             <span
               className={cn(s.tnum, "block whitespace-nowrap font-semibold leading-[0.88] tracking-[-0.05em]")}
@@ -267,20 +340,22 @@ function House({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite 
             >
               {p.proof.big}
             </span>
-            <span className="mt-2.5 block text-[0.8125rem] font-medium leading-snug sm:text-[0.875rem]">
+            <span className="mt-2 block text-[0.75rem] font-medium leading-snug sm:mt-2.5 sm:text-[0.875rem]">
               {isRank(p) ? <>&ldquo;{p.proof.what}&rdquo;</> : p.proof.what}
             </span>
           </span>
         </span>
       </span>
-      <span className="mt-5 block text-[0.8125rem] text-fg-3">{p.label}</span>
-      <h3 className="mt-1.5 flex items-center gap-2 text-h3 text-fg">
+      <span className="mt-3.5 block text-[0.75rem] text-fg-3 sm:mt-5 sm:text-[0.8125rem]">{p.label}</span>
+      <h3 className="mt-1 flex items-center gap-2 text-[1.25rem] font-semibold leading-tight tracking-[-0.02em] text-fg sm:mt-1.5 sm:text-h3">
         <span className={s.name}>{p.name}</span>
         <ArrowRight aria-hidden className={cn(s.nudge, "size-5 shrink-0")} />
       </h3>
-      <span className="mt-2 block max-w-[50ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-2">{p.line}</span>
-      {p.reported ? (
-        <span className="mt-2 block max-w-[58ch] text-pretty text-[0.8125rem] leading-snug text-fg-3">{p.reported}</span>
+      <span className={cn(LINE, "mt-1.5 max-w-[50ch] sm:mt-2")}>{p.line}</span>
+      {p.verified || p.reported ? (
+        <ProofChip color={p.color}>
+          <Claims p={p} />
+        </ProofChip>
       ) : null}
     </Link>
   );
@@ -293,11 +368,11 @@ function Client({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite
       className={cn(
         s.rise,
         s.hover,
-        "group grid w-full content-start gap-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] md:content-stretch",
+        "group grid w-full content-start gap-3.5 sm:gap-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] md:content-stretch",
       )}
       style={i(n)}
     >
-      <span className="grid h-[clamp(14rem,21vw,20rem)] grid-cols-[minmax(0,1fr)_38%] gap-2 md:h-[clamp(9.5rem,13vw,12rem)] md:grid-cols-[minmax(0,1fr)_40%] md:gap-1.5">
+      <span className={cn(PIC_H, "grid grid-cols-[minmax(0,1fr)_38%] gap-1.5 sm:gap-2 md:h-[clamp(9.5rem,13vw,12rem)] md:grid-cols-[minmax(0,1fr)_40%] md:gap-1.5")}>
         <span className="relative overflow-hidden rounded-[8px] bg-bg-2">
           {site ? (
             <SiteScroll site={site} sizes={CLIENT_SIZES} aspect="fill" frame="bare" />
@@ -326,22 +401,31 @@ function Client({ p, n, site }: { p: HomeProofItem; n: number; site?: ClientSite
         </span>
       </span>
       <span className="block">
-        <span className="block text-[0.8125rem] text-fg-3">{p.label}</span>
-        <h3 className="mt-1.5 flex items-center gap-2 text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] text-fg">
+        <span className="block text-[0.75rem] text-fg-3 sm:text-[0.8125rem]">{p.label}</span>
+        <h3 className="mt-1 flex items-center gap-2 text-[1.25rem] font-semibold leading-tight tracking-[-0.03em] text-fg sm:mt-1.5 sm:text-[1.375rem]">
           <span className={s.name}>{p.name}</span>
           <ArrowRight aria-hidden className={cn(s.nudge, "size-4 shrink-0")} />
         </h3>
-        <span className="mt-1.5 block text-pretty text-[0.9375rem] leading-relaxed text-fg-2">{p.line}</span>
-        {isRank(p) ? (
-          <span className="mt-2 block text-pretty text-[0.8125rem] leading-snug text-fg-2">
-            {p.proof.big} for &ldquo;{p.proof.what}&rdquo;
-            <span className="text-fg-3"> · {p.proof.source}</span>
-          </span>
-        ) : null}
-        {p.reported ? (
-          <span className="mt-1.5 block text-pretty text-[0.8125rem] leading-snug text-fg-3">{p.reported}</span>
-        ) : null}
+        <span className={cn(LINE, "mt-1.5")}>{p.line}</span>
       </span>
+      {isRank(p) || p.verified || p.reported ? (
+        // the checked ranking (with its source), then what is verified and what is only reported; md+:
+        // under the picture and the words together, so it stays two or three lines
+        <ProofChip color={p.color} className="-mt-1 sm:-mt-2.5 md:col-span-2 md:mt-0">
+          {isRank(p) ? (
+            <span className="text-fg-2 sm:block">
+              {p.proof.big} for &ldquo;{p.proof.what}&rdquo;
+              <span className="text-fg-3"> · {p.proof.source}</span>
+            </span>
+          ) : null}
+          {isRank(p) && (p.verified || p.reported) ? (
+            <span aria-hidden className="sm:hidden">
+              {" · "}
+            </span>
+          ) : null}
+          <Claims p={p} />
+        </ProofChip>
+      ) : null}
     </Link>
   );
 }
@@ -350,7 +434,7 @@ function Store({ store, n, site, wide }: { store: RealStore; n: number; site?: C
   return (
     <Link
       href={STORES_HREF}
-      className={cn(sc.card, s.rise, "w-full")}
+      className={cn(sc.card, s.rise, s.store, "w-full")}
       style={{ ...i(n), "--panel": store.palette.panel } as CSSProperties}
     >
       <StoreStage store={store} compact decorative sizes={wide ? STORE_SIZES_WIDE : STORE_SIZES} live={site} />

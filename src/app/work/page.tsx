@@ -6,13 +6,15 @@
  * ?type=&industry=&view= states are UI only (service pages are the
  * indexable category pages).
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WorkExplorer, type ExplorerItem } from "@/app/work/_components/WorkExplorer";
 import { WorkHero } from "@/app/work/_components/WorkHero";
 import { DeepDives } from "@/app/work/_components/DeepDives";
 import { TileArt } from "@/app/work/_components/TileArt";
+import { LiveSlot } from "@/components/work-slider/LiveStill";
+import { liveProject } from "@/lib/live-stills";
 import {
   CATEGORY_SERVICE,
   categoryColor,
@@ -28,6 +30,7 @@ import {
 import { isFiller, packArchive } from "@/app/work/_components/archive-layout";
 import { projectIndustry, projects } from "@/content/projects";
 import { projectCategories } from "@/content/site";
+import { projectsStat } from "@/content/stats";
 import type { IndustrySlug } from "@/content/types";
 import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
 
@@ -76,12 +79,15 @@ export default function WorkPage() {
     const l = layout.get(p.slug);
     const cols = Math.max(l?.span ?? 4, 4);
     const sizes = `(min-width: 1400px) ${Math.round((cols / 12) * 1360)}px, (min-width: 1024px) ${Math.round((cols / 12) * 100)}vw, (min-width: 768px) 50vw, ${l?.half ? 50 : 100}vw`;
+    // a website we built (the stores, Xale's and Clarix's ranking pages, the Skymark design): alive over its cover
+    const live = liveProject(p);
     return {
       ...toTileData(p),
       categories: p.categories.length ? p.categories : [p.category],
       industry: projectIndustry(p) ?? "",
       industryLabel: projectIndustry(p) ? industryName(projectIndustry(p)!) : "",
       art: <TileArt project={p} priority={i < 2} sizes={sizes} />,
+      ...(live ? { live: <LiveSlot live={live} sizes={sizes} /> } : {}),
     };
   });
 
@@ -122,10 +128,10 @@ export default function WorkPage() {
       />
 
       <WorkHero
-        // every real project in the grid below ("All" and "Real work" count the same list), including the
-        // three whose story lives on a case study (Bosq, Clarix, Xale). site.stats "Published projects"
-        // counts /work pages only (hasWorkPage), which is why it can be lower.
-        realCount={real.length}
+        // the site-wide projects number (content/stats.ts): every real project in the grid below, the
+        // "Real work" count, including the three whose story lives on a case study (Bosq, Clarix, Xale).
+        // Home, /about and llms.txt print the same figure; the SEO lint fails the build if they drift.
+        projects={projectsStat}
         conceptCount={ordered.length - real.length}
         industryCount={industryCount}
         marketCount={marketCount}

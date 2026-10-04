@@ -8,33 +8,66 @@
  * client-side visit shows no shift. Validation is the shared lead.ts schema
  * through a tiny resolver (no extra dependency); the server re-validates.
  *
- * States: idle, submitting (spinner and label roll), success (one solid
- * tile in the colour of the first pick, with a drawn check) or error. A
- * failed submit focuses the first problem and sets one polite live-region
- * line; each field's error is tied to it with aria-describedby (no burst of
- * role="alert"). When the server can't send (no mail key, provider down,
- * rate limit, offline) the alert offers the brief pre-filled on WhatsApp
- * and email (built from what the fields hold now, so an edit after the
- * failure goes out too), so a lead is never lost and never shown a fake
- * "sent". When a retry can't help (no mail key, rate limit, server error)
- * those two links are the main action and "Try again" goes quiet; after a
- * provider error or a dropped connection "Try again" stays the main button.
+ * Where Send goes is one setting, site.contact.mode:
  *
+ * WhatsApp mode (the default since 2 Oct 2026, while no mail line is set
+ * up). Send ("Send on WhatsApp") checks the brief right in the submit event
+ * (validateLead is synchronous) and, when it passes, opens WhatsApp to our
+ * number with everything typed in (fallback.ts: name, each need with its
+ * block's line, WhatsApp, email, the page they came from, the message).
+ * Nothing awaits before it opens, so it stays inside the tap, click or key
+ * press: phones and tablets (a coarse pointer, or an iOS or Android
+ * browser) go to wa.me in the same tab, which the WhatsApp app takes over
+ * (iOS universal link, Android app link);
+ * desktops get a new tab, and a blocked one is noticed (window.open answers
+ * null). Then the handoff tile, in the colour of the first pick: press send
+ * in WhatsApp, "Open WhatsApp" (a real link that opens the same text, in
+ * case nothing opened), "Prefer email?" (a mailto with the same brief) and
+ * "Edit your brief" (back to the form, every field kept). When the message
+ * was too long for a link (an email holds less than WhatsApp), the tile
+ * says which one has only the first part and offers to copy that one's
+ * rest. No server call. It fires `ml:whatsapp`
+ * ({ location: "contact-form" }) for the analytics layer: a whatsapp_click,
+ * intent rather than a lead, since nobody has pressed send yet; never
+ * `ml:lead`. An invalid brief opens nothing.
+ *
+ * Email mode (once Resend is set up). States: idle, submitting (spinner and
+ * label roll), success (one solid tile in the colour of the first pick, with
+ * a drawn check) or error. When the server can't send (no mail key,
+ * provider down, rate limit, offline) the alert offers the brief pre-filled
+ * on WhatsApp and email (built from what the fields hold now, so an edit
+ * after the failure goes out too), so a lead is never lost and never shown
+ * a fake "sent". When a retry can't help (no mail key, rate limit, server
+ * error) those two links are the main action and "Try again" goes quiet;
+ * after a provider error or a dropped connection "Try again" stays the main
+ * button.
+ *
+ * Both modes: the brief never sits in an href. Analytics tags record the
+ * href of a clicked link (Clarity's click events do, whatever the masking),
+ * so every link that opens the brief points at our bare number or address,
+ * and a click opens the full text (briefLink).
+ * A failed submit focuses the first problem and sets one polite
+ * live-region line; each field's error is tied to it with aria-describedby
+ * (no burst of role="alert"). The ending tile takes focus on its heading.
  * Before hydration Send is disabled (it looks the same), so a tap can never
  * submit the form natively and put a name or number in a URL. While a brief
  * is sending, Send stays focusable (aria-disabled, so keyboard focus is
- * never dropped to the page) and one guard lets only one request out,
- * whatever triggered it (a click, Enter, Cmd/Ctrl+Enter).
+ * never dropped to the page) and one guard lets only one request (or one
+ * WhatsApp handoff) out, whatever triggered it (a click, a double tap,
+ * Enter, Cmd/Ctrl+Enter).
  * Keyboard: Space or Enter toggles a block (Enter never submits);
  * Cmd/Ctrl+Enter sends from the message. Touch keyboards: Enter in Name and
  * WhatsApp moves on; Enter in Email ("send") submits.
  *
- * Attribution (A7): on submit the session's first-touch data (sessionStorage
- * "ml-attrib": UTM tags, click IDs, referrer, landing page) plus the current
- * path ride along as `attribution`. On success the form fires `ml:lead` on
- * window ({ market, services, budget }, no personal data; the market is
- * the guess, the budget "not-given") for the analytics layer to count; not
- * for a filled honeypot (the server's silent ok for bots is not a lead).
+ * Attribution (A7), email mode: on submit the session's first-touch data
+ * (sessionStorage "ml-attrib": UTM tags, click IDs, referrer, landing page)
+ * plus the current path ride along as `attribution`. On success the form
+ * fires `ml:lead` on window ({ market, services, budget }, no personal data;
+ * the market is the guess, the budget "not-given") for the analytics layer
+ * to count; not for a filled honeypot (the server's silent ok for bots is
+ * not a lead). WhatsApp mode keeps only the page they came from (a path, in
+ * the message), and a filled honeypot still hands off (a person has to press
+ * send in WhatsApp anyway) but isn't counted.
  */
 import Link from "next/link";
 import {
@@ -45,11 +78,13 @@ import {
   type CSSProperties,
   type FormEvent,
   type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
 } from "react";
 import { useForm, useWatch, type Control, type FieldErrors, type Resolver } from "react-hook-form";
 import { AnimatePresence, m, useAnimationControls, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { AlertCircle, ArrowRight, Loader2, Mail } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, Copy, Loader2, Mail } from "lucide-react";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ease } from "@/components/motion/MotionProvider";
 import { site } from "@/content/site";
@@ -72,6 +107,7 @@ import {
   NeedBlock,
   NeedLegend,
   ReplyLegend,
+  SEND_TEXT,
   SendArea,
   SendLabel,
   TileGrid,
@@ -84,9 +120,20 @@ import {
   sendButtonCls,
   sendQuietCls,
 } from "./BriefParts";
-import { MAIL_BODY_MAX, WHATSAPP_TEXT_MAX, briefText, encodeText } from "./fallback";
+import {
+  BRIEF_OPENING,
+  MAIL_BODY_MAX,
+  WHATSAPP_TEXT_MAX,
+  briefText,
+  encodeText,
+  handoffLinks,
+  type HandoffLinks,
+} from "./fallback";
 
 type FormValues = LeadInput & { reach?: string };
+
+/** Send opens WhatsApp with the brief (true) or posts it to /api/contact (false): site.ts */
+const WHATSAPP_MODE = site.contact.mode === "whatsapp";
 
 /** Session first-touch attribution + the page the brief is sent from */
 function readAttribution(): Attribution {
@@ -97,6 +144,42 @@ function readAttribution(): Attribution {
     // storage blocked or malformed: the lead still goes, just without a source
   }
   return cleanAttribution({ ...(stored && typeof stored === "object" ? stored : {}), page: window.location.pathname });
+}
+
+/** The Navigation API, where the browser has it (not in every TypeScript DOM lib yet) */
+type NavigationLike = { currentEntry?: { index: number } | null; entries?: () => { url: string | null }[] };
+
+/**
+ * The page the visitor came to /contact from, for the brief's "Page:" line:
+ * a path ("/services/seo-company-kerala", "home page" for /), or "" when the
+ * browser can't tell. First this tab's history (the Navigation API, where
+ * the browser has it), then a same-site referrer (a full page load from
+ * another of our pages), then the session's first page (the live site's
+ * first touch). Paths only: no query (UTM tags and click IDs stay out of
+ * the message) and no host (WhatsApp would turn a full URL into a preview).
+ */
+function cameFrom(): string {
+  const here = window.location.pathname;
+  const pathOf = (url: string | null | undefined) => {
+    if (!url) return "";
+    try {
+      const u = new URL(url, window.location.href);
+      return u.origin === window.location.origin && u.pathname !== here ? u.pathname : "";
+    } catch {
+      return "";
+    }
+  };
+  let path = "";
+  try {
+    const nav = (window as unknown as { navigation?: NavigationLike }).navigation;
+    const entries = nav?.entries?.() ?? [];
+    for (let i = (nav?.currentEntry?.index ?? 0) - 1; i >= 0 && !path; i--) path = pathOf(entries[i]?.url);
+  } catch {
+    // no history to read: the referrer or the first touch below
+  }
+  if (!path) path = pathOf(document.referrer);
+  if (!path) path = pathOf(readAttribution().landing);
+  return path === "/" ? "home page" : path.slice(0, 120);
 }
 
 /** zod → react-hook-form (first issue per field; "reach" = neither WhatsApp nor email) */
@@ -131,8 +214,20 @@ const FALLBACK_FIRST = new Set([429, 500, 503]);
 /** One-line fields in keyboard order (Enter walks through them on touch) */
 const TEXT_FIELDS = ["lead-name", "lead-phone", "lead-email"];
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "error" | "handoff";
 type Sent = { name: string; phone: string; email: string; services: string[] };
+/**
+ * A brief handed to WhatsApp: the two full links (kept here, never put in
+ * an href) with what each one's cap left out of a long message (WhatsApp's
+ * text and the email are cut on their own: fallback.ts handoffLinks), and
+ * whether the new tab opened (touch: assumed)
+ */
+type HandedOff = HandoffLinks & {
+  name: string;
+  services: string[];
+  opened: boolean;
+  newTab: boolean;
+};
 
 const subscribeNothing = () => () => {};
 
@@ -170,6 +265,8 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [sent, setSent] = useState<Sent | null>(null);
+  /** WhatsApp mode: the brief handed to WhatsApp (powers the handoff tile) */
+  const [handedOff, setHandedOff] = useState<HandedOff | null>(null);
   /** Set when the server couldn't take the brief: powers the fallback links */
   const [unsent, setUnsent] = useState<Lead | null>(null);
   /** HTTP status of the last failure (0 = no answer: offline or blocked) */
@@ -178,10 +275,13 @@ export function ContactForm() {
   const [doneHeight, setDoneHeight] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
-  const focusNeedOnMount = useRef(false);
+  /** The field to focus when the form comes back (another brief, or an edit) */
+  const focusOnMount = useRef<string | null>(null);
   const alertRef = useRef<HTMLDivElement>(null);
   /** One request at a time, whatever sends it (click, Enter, Cmd/Ctrl+Enter) */
   const inFlight = useRef(false);
+  /** One WhatsApp handoff per brief: a double tap (or a tap while the form fades out) opens one tab, not two */
+  const handing = useRef(false);
   const shake = useAnimationControls();
   const lenis = useLenis();
   // false in the server HTML and while hydrating: Send stays disabled until the form works
@@ -260,7 +360,65 @@ export function ContactForm() {
     nudge();
   };
 
+  /**
+   * WhatsApp mode's Send: WhatsApp opens to our number with the whole brief
+   * typed in. Called from the submit event itself, before anything is
+   * awaited, so it runs inside the tap, click or key press: a desktop browser
+   * lets the new tab through instead of blocking it as a popup.
+   *  · phones and tablets (a coarse pointer, or an iOS or Android browser):
+   *    this tab goes to wa.me, which the WhatsApp app takes over (iOS
+   *    universal link, Android app link) while this page stays as it is.
+   *    Without the app, WhatsApp's own page offers to continue, and Back
+   *    comes back here.
+   *  · desktop: a new tab (WhatsApp's page, then the desktop app or WhatsApp
+   *    Web). A blocked tab is noticed (window.open answers null) and the
+   *    handoff tile says so.
+   * Either way the tile then offers the same link and the same brief by email
+   * (both kept in state, never in an href: briefLink), each cut for its own
+   * channel when the message is long.
+   */
+  function handOff(lead: Lead) {
+    handing.current = true;
+    const links = handoffLinks({ ...lead, page: cameFrom() }, site.whatsapp, site.email);
+    // A phone or tablet: a touch screen first, or an iOS or Android browser,
+    // whatever it reports (a stylus can make a phone's pointer "fine")
+    const sameTab =
+      window.matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    // Intent, not a lead (nobody has pressed send yet): one whatsapp_click
+    // "contact-form" per handoff, sent before this tab may leave. The tile's
+    // own "Open WhatsApp" is skipped by the click listener, so a second try
+    // doesn't count twice. A filled honeypot still hands off, uncounted.
+    if (!lead.website) {
+      window.dispatchEvent(new CustomEvent("ml:whatsapp", { detail: { location: "contact-form" } }));
+    }
+    let opened = true;
+    if (sameTab) {
+      window.location.assign(links.wa);
+    } else {
+      const tab = window.open(links.wa, "_blank");
+      opened = Boolean(tab);
+      try {
+        if (tab) tab.opener = null;
+      } catch {
+        // the new tab already left about:blank: nothing to cut
+      }
+    }
+    // from md the handoff tile keeps the form's height, so nothing below jumps
+    setDoneHeight(formRef.current?.getBoundingClientRect().height ?? 0);
+    clearErrors();
+    setSummary("");
+    setHandedOff({ ...links, name: lead.name, services: lead.services, opened, newTab: !sameTab });
+    setStatus("handoff");
+    requestAnimationFrame(() => rootRef.current && bringIntoView(rootRef.current, 16));
+  }
+
   const onSubmit = async (lead: Lead) => {
+    // WhatsApp mode hands off from onFormSubmit; this only runs if the
+    // resolver passed what validateLead failed a moment earlier (it can't)
+    if (WHATSAPP_MODE) {
+      if (!handing.current) handOff(lead);
+      return;
+    }
     setStatus("submitting");
     setErrorMessage("");
     setUnsent(null);
@@ -314,11 +472,23 @@ export function ContactForm() {
     }
   };
 
-  /** One request at a time: a second submit while one is out does nothing */
+  /** One request (or handoff) at a time: a second submit while one is out does nothing */
   const onFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    if (inFlight.current) {
+    if (inFlight.current || handing.current) {
       e.preventDefault();
       return;
+    }
+    if (WHATSAPP_MODE) {
+      // Checked here, in the event itself (validateLead is synchronous):
+      // WhatsApp has to open before anything is awaited, or a desktop
+      // browser blocks the new tab as a popup
+      e.preventDefault();
+      const checked = validateLead(getValues());
+      if (checked.ok) {
+        handOff(checked.data);
+        return;
+      }
+      // not valid: the usual path below marks, focuses and announces every problem
     }
     inFlight.current = true;
     try {
@@ -337,8 +507,16 @@ export function ContactForm() {
   function sendAnother() {
     const { name, phone, email } = getValues();
     reset({ services: [], message: "", name, phone, email, website: "" });
-    focusNeedOnMount.current = true;
+    focusOnMount.current = "lead-need-grow";
     setSent(null);
+    setStatus("idle");
+  }
+
+  /** From the handoff tile back to the form, every field as it was (the form keeps its values) */
+  function editBrief() {
+    handing.current = false;
+    focusOnMount.current = "lead-need-grow";
+    setHandedOff(null);
     setStatus("idle");
   }
 
@@ -366,9 +544,10 @@ export function ContactForm() {
 
   const setFormRef = (el: HTMLFormElement | null) => {
     formRef.current = el;
-    if (el && focusNeedOnMount.current) {
-      focusNeedOnMount.current = false;
-      requestAnimationFrame(() => document.getElementById("lead-need-grow")?.focus({ preventScroll: true }));
+    const id = focusOnMount.current;
+    if (el && id) {
+      focusOnMount.current = null;
+      requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
     }
   };
 
@@ -387,6 +566,8 @@ export function ContactForm() {
       <AnimatePresence mode="wait" initial={false}>
         {status === "success" && sent ? (
           <Success key="success" sent={sent} minHeight={doneHeight} onAnother={sendAnother} />
+        ) : status === "handoff" && handedOff ? (
+          <Handoff key="handoff" handedOff={handedOff} minHeight={doneHeight} onEdit={editBrief} />
         ) : (
           <m.form
             key="form"
@@ -574,7 +755,7 @@ export function ContactForm() {
                               Sending
                             </span>
                           ) : (
-                            <SendLabel text={status === "error" ? "Try again" : "Send brief"} />
+                            <SendLabel text={status === "error" ? "Try again" : SEND_TEXT} />
                           )}
                         </m.span>
                       </AnimatePresence>
@@ -590,13 +771,79 @@ export function ContactForm() {
   );
 }
 
-/* ———————————————— Fallback (server couldn't take the brief) ———————————————— */
+/* ———————————————— Links that open the brief ———————————————— */
+
+/**
+ * For a link whose href stays bare (our number, our address) while a click
+ * opens `full`, the brief typed in. Analytics tags record the href of a
+ * clicked link: Clarity's click and context-menu events keep it whatever
+ * the masking (data-clarity-mask only blanks hrefs in its page snapshots),
+ * and GA4's outbound clicks keep it too. So the name, number, email and
+ * message never sit in an href; they live only in the navigation the click
+ * starts. `newTab`: a new tab (WhatsApp on a desktop), else this tab (a
+ * mailto, or WhatsApp on a phone, where the app takes the link over). A
+ * middle click opens the brief too, not the bare chat. Keyboard activation
+ * fires the same click.
+ */
+function briefLink(full: string, newTab: boolean) {
+  const go = () => {
+    if (newTab) window.open(full, "_blank", "noopener,noreferrer");
+    else window.location.assign(full);
+  };
+  return {
+    onClick: (e: MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      go();
+    },
+    onAuxClick: (e: MouseEvent<HTMLAnchorElement>) => {
+      if (e.button !== 1) return;
+      e.preventDefault();
+      go();
+    },
+  };
+}
+
+/**
+ * `text` on the clipboard: the Clipboard API, else (an older or locked-down
+ * browser, some in-app ones) a hidden, selected textarea inside `host`, so
+ * the text never leaves the form's Clarity-masked region. Focus comes back
+ * to where it was.
+ */
+async function copyText(text: string, host: HTMLElement): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const back = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.readOnly = true;
+    area.tabIndex = -1;
+    area.setAttribute("aria-hidden", "true");
+    area.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none";
+    host.append(area);
+    try {
+      area.select();
+      area.setSelectionRange(0, text.length);
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      area.remove();
+      back?.focus({ preventScroll: true });
+    }
+  }
+}
+
+/* ———————————————— Fallback (email mode: the server couldn't take the brief) ———————————————— */
 
 /**
  * The brief pre-filled on WhatsApp and email. Built from what the fields
  * hold now (an edit after the failure goes out too); while they don't
  * validate, from the brief as it was sent. `primary` when a retry can't
- * help: the two links become the main buttons (full width on phones).
+ * help: the two links become the main buttons (full width on phones). The
+ * only text that says the form couldn't send it (BRIEF_OPENING.fallback).
+ * The hrefs stay bare; a click opens the brief (briefLink).
  */
 function Fallback({
   control,
@@ -609,17 +856,18 @@ function Fallback({
 }) {
   const live = validateLead(useWatch({ control }));
   const lead = live.ok ? live.data : snapshot;
-  const wa = encodeText(briefText(lead, WHATSAPP_TEXT_MAX));
-  const body = encodeText(briefText(lead, MAIL_BODY_MAX));
+  const wa = encodeText(briefText(lead, WHATSAPP_TEXT_MAX, BRIEF_OPENING.fallback));
+  const body = encodeText(briefText(lead, MAIL_BODY_MAX, BRIEF_OPENING.fallback));
   const subject = encodeText(`Project brief from ${lead.name}`);
   const btn =
     "inline-flex items-center justify-center gap-2 rounded-pill px-5 font-medium text-[#0b0d12] transition-colors duration-hover ease-hover focus-visible:rounded-pill!";
   return (
     <div className="mt-3 grid gap-2 md:flex md:flex-wrap md:gap-2.5" data-track-location="contact-fallback">
       <a
-        href={`${site.whatsapp}?text=${wa}`}
+        href={site.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
+        {...briefLink(`${site.whatsapp}?text=${wa}`, true)}
         className={cn(
           btn,
           "bg-[#3cd282] hover:bg-[#5ee29b]",
@@ -631,7 +879,8 @@ function Fallback({
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
       <a
-        href={`mailto:${site.email}?subject=${subject}&body=${body}`}
+        href={`mailto:${site.email}`}
+        {...briefLink(`mailto:${site.email}?subject=${subject}&body=${body}`, false)}
         className={cn(
           btn,
           "bg-[#0b0d12]/[0.08] hover:bg-[#0b0d12]/[0.14]",
@@ -645,27 +894,49 @@ function Fallback({
   );
 }
 
-/* ———————————————— Success ———————————————— */
+/* ———————————————— Endings: sent (email mode) or handed to WhatsApp ———————————————— */
 
-function Success({ sent, minHeight, onAnother }: { sent: Sent; minHeight: number; onAnother: () => void }) {
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const reduce = useReducedMotion();
-  const first = sent.name.trim().split(/\s+/)[0];
-  const pick = NEED_VALUES.find((v) => sent.services.includes(v)) ?? "grow";
-  const look = NEED_LOOK[pick];
-  const onIndigo = pick === "not-sure";
-  const reply = replyOn(sent);
-  // the picked word, big, bottom right (as on its block): sized to its length
+/** The ending tile's colours: the first pick's block */
+function doneLook(services: readonly string[]) {
+  const pick = NEED_VALUES.find((v) => services.includes(v)) ?? "grow";
+  return { look: NEED_LOOK[pick], onIndigo: pick === "not-sure" };
+}
+
+const doneHeadingCls =
+  "relative mt-5 max-w-[18ch] text-h2 focus-visible:shadow-none! focus-visible:outline-none! md:mt-6";
+const doneLeadCls = "relative mt-3 max-w-[40ch] text-lead xl:max-w-[36rem]";
+const doneActionsCls = "relative mt-6 flex flex-wrap items-center gap-x-6 gap-y-2";
+const donePillCls = (onIndigo: boolean) =>
+  cn(
+    "inline-flex h-12 items-center gap-2 rounded-pill px-5 text-[0.9375rem] font-medium transition-opacity duration-hover ease-hover hover:opacity-85 focus-visible:rounded-pill! max-sm:basis-full max-sm:justify-center",
+    onIndigo ? "bg-white text-[#0b0d12]" : "bg-[#0b0d12] text-[#f1ece2]",
+  );
+const doneLinkCls =
+  "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium underline decoration-current/35 underline-offset-4 hover:decoration-current";
+const doneQuietCls =
+  "inline-flex min-h-11 items-center text-[0.9375rem] underline decoration-current/35 underline-offset-4 opacity-80 transition-opacity duration-hover ease-hover hover:opacity-100";
+
+/**
+ * One solid tile in the colour of the first pick: its mark, the words, and
+ * from 1280 the picked word, big, bottom right (as on its block). From md
+ * it keeps the form's height (`minHeight`), so nothing below jumps.
+ */
+function DoneTile({
+  services,
+  minHeight,
+  mark,
+  children,
+}: {
+  services: readonly string[];
+  minHeight: number;
+  mark: ReactNode;
+  children: ReactNode;
+}) {
+  const { look } = doneLook(services);
+  // the picked word, sized to its length
   const wordEm = look.word.length * 0.52;
-
-  // Move focus to the confirmation so screen readers announce it
-  useEffect(() => {
-    headingRef.current?.focus({ preventScroll: true });
-  }, []);
-
   return (
     <m.div
-      key="success"
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, transition: { duration: 0.2 } }}
@@ -673,29 +944,65 @@ function Success({ sent, minHeight, onAnother }: { sent: Sent; minHeight: number
       className="relative flex flex-col justify-center overflow-hidden rounded-[8px] px-5 py-7 [container-type:inline-size] md:min-h-[var(--done-h)] md:rounded-[10px] md:px-8 md:py-8 xl:px-10"
       style={{ backgroundColor: look.fill, color: look.ink, "--done-h": `${minHeight}px` } as CSSProperties}
     >
-      <svg viewBox="0 0 56 56" aria-hidden className="size-14 shrink-0">
-        <circle cx="28" cy="28" r="28" fill={onIndigo ? "#ffffff" : "#0b0d12"} />
-        <m.path
-          d="M17.5 29 24.5 36 38.5 21"
-          fill="none"
-          stroke={look.fill}
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: reduce ? 1 : 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : 0.15, ease: ease.out }}
-        />
-      </svg>
-
-      <h2
-        ref={headingRef}
-        tabIndex={-1}
-        className="relative mt-5 max-w-[18ch] text-h2 focus-visible:shadow-none! focus-visible:outline-none! md:mt-6"
+      {mark}
+      {children}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute right-10 hidden select-none whitespace-nowrap font-semibold leading-none tracking-[-0.06em] xl:block"
+        style={{
+          fontSize: `min(11rem, ${(40 / wordEm).toFixed(2)}cqw)`,
+          bottom: /[gjpqy]/.test(look.word) ? "0.16em" : "0.06em",
+        }}
       >
+        {look.word}
+      </span>
+    </m.div>
+  );
+}
+
+/** Focus on the ending's heading once it is there, so screen readers announce it */
+function useFocusOnMount<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+  }, []);
+  return ref;
+}
+
+/* ———————————————— Success (email mode: the server took it) ———————————————— */
+
+function Success({ sent, minHeight, onAnother }: { sent: Sent; minHeight: number; onAnother: () => void }) {
+  const headingRef = useFocusOnMount<HTMLHeadingElement>();
+  const reduce = useReducedMotion();
+  const first = sent.name.trim().split(/\s+/)[0];
+  const { look, onIndigo } = doneLook(sent.services);
+  const reply = replyOn(sent);
+
+  return (
+    <DoneTile
+      services={sent.services}
+      minHeight={minHeight}
+      mark={
+        <svg viewBox="0 0 56 56" aria-hidden className="size-14 shrink-0">
+          <circle cx="28" cy="28" r="28" fill={onIndigo ? "#ffffff" : "#0b0d12"} />
+          <m.path
+            d="M17.5 29 24.5 36 38.5 21"
+            fill="none"
+            stroke={look.fill}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: reduce ? 1 : 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : 0.15, ease: ease.out }}
+          />
+        </svg>
+      }
+    >
+      <h2 ref={headingRef} tabIndex={-1} className={doneHeadingCls}>
         Thanks, {first}. It’s with a strategist now.
       </h2>
-      <p className="relative mt-3 max-w-[40ch] text-lead xl:max-w-[36rem]">
+      <p className={doneLeadCls}>
         {reply === "whatsapp" ? (
           <>
             We’ll reply on WhatsApp at <span className="tnum whitespace-nowrap font-medium">{sent.phone}</span> within
@@ -710,49 +1017,183 @@ function Success({ sent, minHeight, onAnother }: { sent: Sent; minHeight: number
         )}
       </p>
 
-      <div className="relative mt-6 flex flex-wrap items-center gap-x-6 gap-y-2" data-track-location="contact-success">
+      <div className={doneActionsCls} data-track-location="contact-success">
         <a
           href={`${site.whatsapp}?text=${encodeURIComponent("Hi Marketlube, I just sent a brief on your website.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(
-            "inline-flex h-12 items-center gap-2 rounded-pill px-5 text-[0.9375rem] font-medium transition-opacity duration-hover ease-hover hover:opacity-85 focus-visible:rounded-pill! max-sm:basis-full max-sm:justify-center",
-            onIndigo ? "bg-white text-[#0b0d12]" : "bg-[#0b0d12] text-[#f1ece2]",
-          )}
+          className={donePillCls(onIndigo)}
         >
           <SocialIcon name="whatsapp" className="size-4" />
           Need it sooner? WhatsApp us
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
-        <Link
-          href="/work"
-          className="group/w inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium underline decoration-current/35 underline-offset-4 hover:decoration-current"
-        >
+        <Link href="/work" className={cn("group/w", doneLinkCls)}>
           See the work
           <ArrowRight
             aria-hidden
             className="size-4 transition-transform duration-hover-move ease-hover group-hover/w:translate-x-0.5"
           />
         </Link>
-        <button
-          type="button"
-          onClick={onAnother}
-          className="inline-flex min-h-11 items-center text-[0.9375rem] underline decoration-current/35 underline-offset-4 opacity-80 transition-opacity duration-hover ease-hover hover:opacity-100"
-        >
+        <button type="button" onClick={onAnother} className={doneQuietCls}>
           Send another brief
         </button>
       </div>
+    </DoneTile>
+  );
+}
 
-      <span
-        aria-hidden
-        className="pointer-events-none absolute right-10 hidden select-none whitespace-nowrap font-semibold leading-none tracking-[-0.06em] xl:block"
-        style={{
-          fontSize: `min(11rem, ${(40 / wordEm).toFixed(2)}cqw)`,
-          bottom: /[gjpqy]/.test(look.word) ? "0.16em" : "0.06em",
-        }}
-      >
-        {look.word}
-      </span>
-    </m.div>
+/* ———————————————— Handoff (WhatsApp mode: the brief is in WhatsApp) ———————————————— */
+
+/**
+ * One link's "your message was cut" line (`note`, which also describes the
+ * button) and a button that copies what that link left out (`rest`), to
+ * paste after the first part. The result is read out politely, right under
+ * the button.
+ */
+function CopyRest({
+  id,
+  note,
+  label,
+  rest,
+  done,
+  className,
+}: {
+  id: string;
+  note: string;
+  label: string;
+  rest: string;
+  /** What the status line says once it's copied */
+  done: string;
+  className?: string;
+}) {
+  const [copied, setCopied] = useState<"" | "yes" | "no">("");
+
+  async function copy(e: MouseEvent<HTMLButtonElement>) {
+    const host = e.currentTarget.parentElement ?? e.currentTarget;
+    setCopied((await copyText(rest, host)) ? "yes" : "no");
+  }
+
+  return (
+    <div className={cn("relative max-w-[48ch] text-[0.9375rem] leading-[1.5]", className)}>
+      <p id={id} className="opacity-80">
+        {note}
+      </p>
+      <button type="button" onClick={copy} aria-describedby={id} className={doneLinkCls}>
+        {copied === "yes" ? (
+          <Check aria-hidden className="size-4" strokeWidth={2} />
+        ) : (
+          <Copy aria-hidden className="size-4" strokeWidth={2} />
+        )}
+        {label}
+      </button>
+      <p role="status" className="opacity-80">
+        {copied === "yes"
+          ? done
+          : copied === "no"
+            ? "Couldn’t copy it here. Edit your brief to copy it from the message box."
+            : ""}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * After Send in WhatsApp mode. Never a check mark: nothing is sent until
+ * the visitor presses send in WhatsApp, so the tile says exactly that.
+ * "Open WhatsApp" is a real link that opens the same text (same tab on
+ * touch, so the app takes it; a new tab on desktop), marked
+ * data-track-skip: the handoff already counted once. "Prefer email?" is a
+ * mailto that opens the same brief, counted as an email_click. Both hrefs
+ * stay bare (our number, our address); a click opens the brief
+ * (briefLink). A long message is cut to fit each link on its own
+ * (handoffLinks), and the tile says so for each: above the buttons when
+ * WhatsApp has only the first part ("Copy the rest"), under them when the
+ * email has ("Copy the rest for email"; an email holds less, so this can
+ * show alone). Each button copies that link's own rest, so it follows that
+ * first part with no gap.
+ */
+function Handoff({ handedOff, minHeight, onEdit }: { handedOff: HandedOff; minHeight: number; onEdit: () => void }) {
+  const headingRef = useFocusOnMount<HTMLHeadingElement>();
+  const first = handedOff.name.trim().split(/\s+/)[0];
+  const { look, onIndigo } = doneLook(handedOff.services);
+
+  return (
+    <DoneTile
+      services={handedOff.services}
+      minHeight={minHeight}
+      mark={
+        <span
+          aria-hidden
+          className="grid size-14 shrink-0 place-items-center rounded-full"
+          style={{ backgroundColor: onIndigo ? "#ffffff" : "#0b0d12", color: look.fill }}
+        >
+          <SocialIcon name="whatsapp" className="size-7" />
+        </span>
+      }
+    >
+      <h2 ref={headingRef} tabIndex={-1} className={doneHeadingCls}>
+        Almost there, {first}. Press send in WhatsApp.
+      </h2>
+      <p className={doneLeadCls}>
+        Your brief is typed in, ready to go to Marketlube on{" "}
+        <span className="tnum whitespace-nowrap font-medium">{site.phone}</span>. Once you send it, a strategist replies
+        within one working day.
+      </p>
+      <p className="relative mt-2 max-w-[48ch] text-[0.9375rem] leading-[1.5] opacity-80">
+        {handedOff.opened
+          ? "WhatsApp didn’t open? The button below has the same brief."
+          : "Your browser blocked the new tab, so open WhatsApp with the button below."}
+      </p>
+      {handedOff.shortened && (
+        <CopyRest
+          id="handoff-shortened"
+          note="Your message was long, so WhatsApp has the first part."
+          label="Copy the rest"
+          rest={handedOff.rest}
+          done="Copied. Paste it into WhatsApp after the first part."
+          className="mt-1"
+        />
+      )}
+
+      <div className={doneActionsCls} data-track-location="contact-form">
+        <a
+          href={site.whatsapp}
+          {...(handedOff.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          {...briefLink(handedOff.wa, handedOff.newTab)}
+          data-track-skip=""
+          className={donePillCls(onIndigo)}
+        >
+          <SocialIcon name="whatsapp" className="size-4" />
+          Open WhatsApp
+          {handedOff.newTab && <span className="sr-only"> (opens in a new tab)</span>}
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          {...briefLink(handedOff.mail, false)}
+          aria-describedby={handedOff.mailShortened ? "handoff-mail-shortened" : undefined}
+          className={doneLinkCls}
+        >
+          <Mail aria-hidden className="size-4" strokeWidth={2} />
+          Prefer email?
+          <span className="sr-only">
+            {handedOff.mailShortened ? ` Send your brief to ${site.email}` : ` Send the same brief to ${site.email}`}
+          </span>
+        </a>
+        <button type="button" onClick={onEdit} className={doneQuietCls}>
+          Edit your brief
+        </button>
+      </div>
+      {handedOff.mailShortened && (
+        <CopyRest
+          id="handoff-mail-shortened"
+          note={handedOff.shortened ? "By email, your message is cut to fit too." : "By email, your message is cut to fit."}
+          label="Copy the rest for email"
+          rest={handedOff.mailRest}
+          done="Copied. Paste it into the email after the first part."
+          className="mt-3"
+        />
+      )}
+    </DoneTile>
   );
 }

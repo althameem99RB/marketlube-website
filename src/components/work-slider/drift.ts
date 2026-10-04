@@ -12,10 +12,11 @@
  *   short compositor animations (glides): no main-thread frame at any
  *   point, so a hold that changes while the page scrolls (the card's gate
  *   opening as it comes into view) costs nothing per frame.
- * - Only direct input runs on a gsap.ticker callback (the RAF that already
- *   drives Lenis): a finger drag and its fling, keyboard focus easing a
- *   piece to mid-frame, the optional scroll boost (client strip only). Once
- *   settled it goes back to the compositor (or to sleep, when held).
+ * - Only direct input runs on a per-frame tick (addTick: the RAF that
+ *   already drives Lenis, gsap.ticker once GSAP is in): a finger drag and
+ *   its fling, keyboard focus easing a piece to mid-frame, the optional
+ *   scroll boost (client strip only). Once settled it goes back to the
+ *   compositor (or to sleep, when held).
  * - The phone budget's hold is a hard stop, like leaving the screen: the
  *   compositor animation pauses where it is, no ticker, no easing (it
  *   changes while the page scrolls, when nothing may run per frame).
@@ -29,7 +30,7 @@
  * and height on every image, or a fixed box): the copy is measured once and
  * then by a ResizeObserver, which restarts the drift when it changes.
  */
-import { gsap } from "@/lib/gsap";
+import { addTick, removeTick } from "@/lib/gsap";
 import { watch } from "./motion-util";
 
 const BOOST = 0.3;
@@ -47,8 +48,9 @@ const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi 
 const ease = (dt: number, tau: number) => 1 - Math.exp(-dt / tau);
 
 /**
- * hover, pause, turn (a group that runs one continuous mover at a time):
- * eased out and back in by short compositor animations, never the ticker.
+ * hover, pause, turn (a group that runs one continuous mover at a time),
+ * idle (no input for a while: the closing card): eased out and back in by
+ * short compositor animations, never the ticker.
  * focus: keyboard, set by focusItem (the focused piece eases to mid-frame on
  * the ticker). budget (phones): a hard stop.
  */
@@ -75,7 +77,10 @@ export interface DriftOptions {
   boost?: boolean;
   /** Start held by the Pause control */
   paused?: boolean;
-  /** Touch and pen swipe along the axis (touch-action keeps the page scroll native) */
+  /**
+   * Rows only: a touch or pen swipe across moves the row (touch-action: pan-y keeps the page's
+   * vertical scroll native). Ignored on a column: a vertical swipe is always the page's scroll.
+   */
   drag?: boolean;
   /** How many copies of the list are needed to cover the root at any offset */
   onCopies?: (n: number) => void;
@@ -90,10 +95,13 @@ export function createDrift({
   speed,
   boost = false,
   paused = false,
-  drag: dragOn = false,
+  drag: dragWanted = false,
   onCopies,
 }: DriftOptions): Drift {
   const Y = axis === "y";
+  // Never on a column: it would need touch-action: pan-x, which hands every vertical swipe to the
+  // drift, so the page could not scroll from it (a vertical swipe is always the page's, 3 Oct 2026)
+  const dragOn = dragWanted && !Y;
   const first = track.firstElementChild as HTMLElement;
   // One read at boot (the server-rendered track is untransformed); ResizeObserver after.
   // Fractional on purpose: a rounded size drifts a pixel at every wrap.
@@ -128,7 +136,8 @@ export function createDrift({
   let written = "";
   let leaned = "";
 
-  const held = () => holds.hover || holds.focus || holds.pause || holds.budget || holds.turn || holds.drag;
+  // idle too: without it a turn let go during idle (the closing card) set the column drifting until the next input
+  const held = () => holds.hover || holds.focus || holds.pause || holds.budget || holds.turn || holds.idle || holds.drag;
   const running = () => visible && !hidden;
   const wrap = (v: number) => {
     v %= W;
@@ -279,12 +288,12 @@ export function createDrift({
   function startTick() {
     if (ticking || !running()) return;
     ticking = true;
-    gsap.ticker.add(tick);
+    addTick(tick);
   }
   function stopTick() {
     if (!ticking) return;
     ticking = false;
-    gsap.ticker.remove(tick);
+    removeTick(tick);
   }
 
   function tick(_t: number, deltaMs: number) {
@@ -459,7 +468,8 @@ export function createDrift({
     }
   };
   if (dragOn) {
-    root.style.touchAction = Y ? "pan-x" : "pan-y";
+    // a row: the browser keeps vertical pans (the page scrolls) and pinch zoom; a swipe across is the drift's
+    root.style.touchAction = "pan-y pinch-zoom";
     root.addEventListener("pointerdown", onDown);
     root.addEventListener("pointermove", onMove);
     root.addEventListener("pointerup", onUp);
@@ -526,7 +536,7 @@ export function createDrift({
       // a hard stop where it is: the compositor animation pauses, nothing ticks
       stopGlide();
       stopTick();
-      if (!anim && !(holds.hover || holds.focus || holds.pause || holds.turn || holds.drag)) toIdle();
+      if (!anim && !(holds.hover || holds.focus || holds.pause || holds.turn || holds.idle || holds.drag)) toIdle();
       anim?.pause();
     } else if (held()) {
       thaw(); // still held by hover, focus or Pause: asleep, as those holds leave it

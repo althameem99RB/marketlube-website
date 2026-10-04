@@ -10,13 +10,15 @@
 import type { Metadata } from "next";
 import type { MockArt as MockArtValue } from "@/content/types";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { CTABand } from "@/components/sections/CTABand";
 import { ProjectGrid } from "@/components/cards/ProjectCard";
 import { Media } from "@/components/ui/Media";
 import { InViewVideo } from "@/components/ui/InViewVideo";
+import { FilmWatch } from "@/components/film/FilmWatch";
+import { mediaFilm } from "@/components/film/film-items";
 import { MockArt } from "@/components/art/MockArt";
 import { MockSheet } from "@/components/art/mock/MockStyles";
 import { Reveal } from "@/components/motion/Reveal";
@@ -26,10 +28,14 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseHero, MetaLinks, type CoverMode } from "@/app/work/_components/CaseHero";
 import { CaseGallery } from "@/app/work/_components/CaseGallery";
 import { LivingSite } from "@/components/work-slider/LivingSite";
+import { LivePause } from "@/components/work-slider/LiveStill";
+import { LiveStillIsland } from "@/components/work-slider/LiveStillIsland";
 import { captureFor } from "@/lib/work-slides";
+import { liveProject } from "@/lib/live-stills";
 import { NextProject } from "@/app/work/_components/NextProject";
 import {
   artImageUrl,
+  artShareImage,
   categoryColor,
   categoryLabel,
   categoryType,
@@ -53,6 +59,7 @@ import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { cn } from "@/lib/cn";
 import { media } from "@/content/media";
 import { buildMetadata, creativeWorkJsonLd } from "@/lib/seo";
+import { projectIndexable } from "@/lib/gates";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -79,14 +86,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     absoluteTitle: absolute,
     description: projectDescription(project),
     path: `/work/${project.slug}`,
-    noindex: !project.real,
+    noindex: !projectIndexable(project), // concepts (review copy only); no real project is held back (1 Oct 2026)
     type: project.template === "case-study" ? "article" : "website",
   });
-  const image = artImageUrl(project.cover);
-  if (image) {
+  const share = artShareImage(project.cover);
+  if (share) {
     const alt = project.cover.type === "media" ? media[project.cover.key].alt : project.title;
-    meta.openGraph = { ...meta.openGraph, images: [{ url: image, width: 1200, alt }] };
-    meta.twitter = { ...meta.twitter, images: [image] };
+    meta.openGraph = { ...meta.openGraph, images: [{ ...share, alt }] };
+    meta.twitter = { ...meta.twitter, images: [share.url] };
   }
   return meta;
 }
@@ -118,6 +125,8 @@ export default async function ProjectPage({ params }: Params) {
   const related = relatedProjects(project, 4)
     .filter((p) => p.slug !== next?.slug)
     .slice(0, 3);
+  // a website we built among them comes alive over its card (ProjectCard's LiveSlot), under one Pause
+  const relatedLive = related.some((p) => liveProject(p));
   const color = categoryColor(project.category);
   const ink = inkOn(color);
 
@@ -138,9 +147,16 @@ export default async function ProjectPage({ params }: Params) {
         : "split";
 
   let coverNode: React.ReactNode;
+  // a film cover (and the reels beside it) opens whole, with its sound, in the film viewer: the page's films are one set
+  const coverFilm = cover.type === "media" && coverItem?.kind === "video" ? mediaFilm(cover.key) : undefined;
   if (cover.type === "mock") coverNode = <MockArt art={cover} sizes="(min-width: 1600px) 1600px, 100vw" priority />;
   else if (coverItem?.kind === "video")
-    coverNode = <InViewVideo id={cover.key} width={mode === "wide" ? 1080 : 540} className="absolute inset-0 size-full object-cover" />;
+    coverNode = (
+      <>
+        <InViewVideo id={cover.key} width={mode === "wide" ? 1080 : 540} className="absolute inset-0 size-full object-cover" />
+        {coverFilm && <FilmWatch film={coverFilm} set="work" label={coverItem.alt} text="Watch with sound" />}
+      </>
+    );
   else
     coverNode = (
       <Media
@@ -155,16 +171,15 @@ export default async function ProjectPage({ params }: Params) {
       ? projectReels(project)
           .filter((k) => !(cover.type === "media" && cover.key === k))
           .slice(0, 2)
-          .map((k) => (
-            <Image
-              key={k}
-              src={posterSrc(media[k])}
-              alt={media[k].alt}
-              fill
-              sizes="(min-width: 768px) 16vw, 40vw"
-              className="object-cover"
-            />
-          ))
+          .map((k) => {
+            const film = mediaFilm(k);
+            return (
+              <span key={k} className="contents">
+                <Image src={posterSrc(media[k])} alt={media[k].alt} fill sizes="(min-width: 768px) 16vw, 40vw" className="object-cover" />
+                {film && <FilmWatch film={film} set="work" label={media[k].alt} className="max-sm:bottom-2 max-sm:left-2 max-sm:px-3" />}
+              </span>
+            );
+          })
       : undefined;
   // a site we built that the capture run recorded: its home page scrolls at the top of the gallery
   // (a desktop frame and a phone), in place of the frozen captures of the same page (hscHomeLong and
@@ -414,16 +429,29 @@ export default async function ProjectPage({ params }: Params) {
 
       {/* ——— Related work ——— */}
       {related.length > 0 && (
-        <section id="related" aria-labelledby="related-h" className="border-t border-line">
+        <section
+          id="related"
+          aria-labelledby="related-h"
+          className="border-t border-line"
+          data-live-group={relatedLive ? "" : undefined}
+        >
           <div className="container-x section-y">
             <div className="mb-8 flex items-baseline justify-between gap-6 md:mb-10">
               <h2 id="related-h" className="text-h2 text-fg">
                 More work
               </h2>
-              <TextLink href="/work">All work</TextLink>
+              {relatedLive ? (
+                <div className="flex items-center gap-6">
+                  <LivePause label="the site previews in more work" />
+                  <TextLink href="/work">All work</TextLink>
+                </div>
+              ) : (
+                <TextLink href="/work">All work</TextLink>
+              )}
             </div>
             <ProjectGrid projects={related} rail="More work" />
           </div>
+          {relatedLive && <LiveStillIsland />}
         </section>
       )}
 

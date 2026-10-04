@@ -28,6 +28,7 @@ import { BriefShell } from "./_components/BriefParts";
 import { ContactFormLazy } from "./_components/ContactFormLazy";
 import { NextSteps } from "./_components/NextSteps";
 import { OfficeStatus } from "./_components/OfficeStatus";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const TITLE = "Contact Marketlube: Calicut & the Gulf";
 // Brand-navigational (SEO-KEYWORDS §1.1): the homepage owns "digital marketing agency calicut" (PRACTICES §2.1)
@@ -42,7 +43,7 @@ const LINES: Line[] = [
   {
     label: "WhatsApp",
     value: site.phone,
-    href: `${site.whatsapp}?text=${encodeURIComponent("Hi Marketlube, I'd like to start a project.")}`,
+    href: whatsappHref("starting a project"),
     aria: `WhatsApp ${site.phone} (opens in a new tab)`,
     icon: (cls) => <SocialIcon name="whatsapp" className={cls} />,
     tone: "#3cd282",

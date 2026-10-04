@@ -1,9 +1,9 @@
 /**
  * Related reading — compact editorial rows (cover thumb, category, title,
- * dek, read time; no line clamp on the title) so 1–3 posts sit comfortably beside the header instead
- * of a lonely card in a 3-column grid.
+ * dek, read time; no line clamp on the title) so 1–4 posts sit comfortably beside the header instead
+ * of a lonely card in a 3-column grid. The posts are hand-picked per industry (src/content/reading.ts).
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
 import type { BlogPost } from "@/content/types";
 import { BlogCover } from "@/components/art/BlogCover";

@@ -68,7 +68,7 @@ export function ChapterRail({ items, label }: { items: ChapterLink[]; label: str
       <nav aria-label={label} className="border-b border-line bg-bg">
         <div
           ref={rail}
-          className="no-scrollbar container-wide flex gap-1 overflow-x-auto overscroll-x-contain py-1.5"
+          className="no-scrollbar container-wide flex gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1.5"
         >
           {items.map((it) => {
             const on = active === it.id;

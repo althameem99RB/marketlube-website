@@ -9,7 +9,7 @@ import { ArticleView } from "@/app/blog/_components/ArticleView";
 import { authorOf, categoryName } from "@/components/blog/meta";
 import { site } from "@/content/site";
 import { getAllPosts, getPost, relatedPosts } from "@/lib/blog";
-import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { buildMetadata, isoDate, SITE_URL } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -39,8 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       ...meta.openGraph,
       type: "article",
-      publishedTime: post.date,
-      modifiedTime: post.updated ?? post.date,
+      // with India's time zone, as in the BlogPosting markup
+      publishedTime: isoDate(post.date),
+      modifiedTime: isoDate(post.updated ?? post.date),
       section: categoryName(post.category),
       tags: post.tags,
     },

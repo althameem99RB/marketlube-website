@@ -13,9 +13,16 @@
  * before it loads (height and ratio from the data), so the engine never
  * re-measures mid-drift and nothing shifts.
  *
- * Reduced motion, lite devices and widths below `from`: no engine, one
+ * Reduced motion, still devices (motionOff) and widths below `from`: no engine, one
  * still copy you can swipe or scroll (a column shows its first pieces).
  * Phones: joins the one-mover budget (./motion-budget.ts).
+ *
+ * The server can't know the width or the device, so until the first effect
+ * decides (`still` null) a row that will move is laid out per width by CSS
+ * (.ws-auto, work-slider.css): from `from` up as the drift, below it as the
+ * still row. Hydration then changes nothing on screen (the still row's edge
+ * padding dropping at hydration moved the /about strip at 1920 px: CLS
+ * 0.0017, 3 Oct 2026).
  */
 import Image from "next/image";
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -26,7 +33,7 @@ import type { Drift } from "./drift";
 import { MotionControl, MotionGroup, motionOff, onGroupHold, useMotionStore } from "./MotionGroup";
 import { onHover, whenNear } from "./motion-util";
 import { unpackSrc } from "./pack";
-import s from "./work-slider.module.css";
+import s from "./work-slider.classes";
 
 export type DriftSlide = {
   id?: string;
@@ -135,7 +142,8 @@ function DriftInner({
   const trackRef = useRef<HTMLDivElement>(null);
   const eng = useRef<Drift | null>(null);
   const [copies, setCopies] = useState(1);
-  const [still, setStill] = useState(true);
+  // null: not decided yet (the server render and hydration), laid out per width by .ws-auto
+  const [still, setStill] = useState<boolean | null>(null);
   const moving = items.length >= 4;
 
   useEffect(() => {
@@ -246,10 +254,18 @@ function DriftInner({
   return (
     <div
       ref={rootRef}
-      className={cn(s.drift, column ? s.column : s.row, (still || !moving) && s.still, "drift-vars", className)}
+      className={cn(
+        s.drift,
+        column ? s.column : s.row,
+        (still !== false || !moving) && s.still,
+        still === null && moving && s.auto,
+        "drift-vars",
+        className,
+      )}
       style={vars}
       aria-hidden={decorative || undefined}
       data-drift=""
+      data-from={moving ? (from ?? "base") : undefined}
     >
       {control === "inline" && (
         <div className={cn(s.head, headClassName)}>

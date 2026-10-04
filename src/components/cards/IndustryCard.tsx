@@ -20,10 +20,16 @@
  * caption underneath in page colours (name, short line, count as text).
  * From sm up it is the default tile, so tablet/desktop don't change. The
  * parent must drop its phone aspect ratio (e.g. `max-sm:aspect-auto`).
+ *
+ * `art` (picture tiles only): what fills the picture box instead of the
+ * look's one picture, e.g. a relay of the industry's newest real work
+ * (/industries hub: RelayFrame + RelayIsland). It zooms on hover like the
+ * picture, and the type keeps the scrim made for any picture (the `light`
+ * one, anchored to the caption), since what shows changes.
  */
 import Image from "next/image";
-import Link from "next/link";
-import type { CSSProperties } from "react";
+import Link from "@/components/ui/IntentLink";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Industry } from "@/content/types";
 import { projectsByIndustry } from "@/content/projects";
@@ -51,6 +57,7 @@ export function IndustryCard({
   variant = "tile",
   headingAs: Heading = "h3",
   sizes,
+  art,
   className,
 }: {
   industry: Industry;
@@ -61,6 +68,8 @@ export function IndustryCard({
   headingAs?: "h2" | "h3" | "h4";
   /** next/image sizes for the picture face */
   sizes?: string;
+  /** picture tiles: fills the picture box instead of the look's picture (a relay of real work) */
+  art?: ReactNode;
   className?: string;
 }) {
   const look = industryLook(industry.slug);
@@ -130,7 +139,8 @@ export function IndustryCard({
     );
   }
 
-  const p = look.picture;
+  // relaying art shows changing pictures: the scrim made for any picture
+  const p = art ? { ...look.picture, light: true } : look.picture;
   return (
     <Link href={href} className={cn(TILE, "justify-end text-white", mini && MINI, className)} style={vars}>
       {/* the picture box fills the tile; on a phone mini it is the square on top */}
@@ -141,14 +151,20 @@ export function IndustryCard({
             "max-sm:relative max-sm:inset-auto max-sm:z-auto max-sm:block max-sm:aspect-square max-sm:rounded-media max-sm:bg-[var(--tile-bg)]",
         )}
       >
-        <Image
-          src={p.src}
-          alt=""
-          fill
-          sizes={imgSizes}
-          className="object-cover transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
-          style={{ objectPosition: p.focus } as CSSProperties}
-        />
+        {art ? (
+          <span className="absolute inset-0 block transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]">
+            {art}
+          </span>
+        ) : (
+          <Image
+            src={p.src}
+            alt=""
+            fill
+            sizes={imgSizes}
+            className="object-cover transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
+            style={{ objectPosition: p.focus } as CSSProperties}
+          />
+        )}
       </span>
       {/* bottom scrim under the white type. A light picture (white paper, pale walls:
           `light` in industry-look) gets a denser, taller one, so the heading's upper

@@ -1,1 +1,2 @@
 date_found,linking_domain,linking_url,target_url,type,rel,anchor,paid,how_earned,status,last_checked,notes
+2026-10-02,luxartbuilders.com,https://www.luxartbuilders.com/,https://marketlube.in,footer-credit,follow,Marketlube,no,client credit on a site we built (D7),live,2026-10-02,"Site-wide footer that JavaScript renders (assets/footer-DLwyWQQi.js), not in the server HTML: ""© 2025 Luxart All rights reserved | Powered by Marketlube"". No rel attribute. A footer credit, so it does not count toward the editorial links KPI"

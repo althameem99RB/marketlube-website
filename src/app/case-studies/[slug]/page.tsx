@@ -18,12 +18,13 @@ import { CasePresence } from "@/components/case-studies/CasePresence";
 import { CaseProof } from "@/components/case-studies/CaseProof";
 import { CaseTools } from "@/components/case-studies/CaseTools";
 import { CaseUsedBy } from "@/components/case-studies/CaseUsedBy";
+import { CvDefer } from "@/components/case-studies/CvDefer";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { caseStudies, getCaseStudy, type CaseStudy } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { getService } from "@/content/services";
-import { ORG_ID, SITE_URL, articleJsonLd, buildMetadata } from "@/lib/seo";
+import { ORG_ID, SITE_URL, articleJsonLd, buildMetadata, isoDate } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -84,7 +85,7 @@ function filmNodes(cs: CaseStudy, path: string): Record<string, unknown>[] {
               description: r.caption,
               thumbnailUrl: `${SITE_URL}${r.poster}`,
               contentUrl: r.full.src,
-              uploadDate: r.full.uploadDate,
+              uploadDate: isoDate(r.full.uploadDate),
               duration: isoDuration(r.full.seconds),
               width: r.full.width,
               height: r.full.height,
@@ -213,6 +214,8 @@ export default async function CaseStudyPage({ params }: Params) {
   return (
     <>
       <JsonLd data={jsonLd} />
+      {/* phones, first load: the story blocks and the sections after it render as they near the screen */}
+      <CvDefer />
       <CaseHero cs={cs} hasProof={hasProof} />
       {cs.usedBy?.length ? <CaseUsedBy cs={cs} orgs={cs.usedBy} /> : null}
       <div className="relative">

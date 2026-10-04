@@ -11,7 +11,7 @@
  * The title size clamps to the longest word so "Electromechanical" never
  * overflows a phone.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties, ReactNode } from "react";
 import { HeroTitle } from "@/components/motion/HeroTitle";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -83,7 +83,9 @@ export function CaseHero(props: CaseHeroProps) {
             >
               <Kicker {...props} onColor />
               <h1>
-                <HeroTitle as="span" lines={[title]} className="wk-title block text-display-xl" />
+                {/* a real space between the title and the tagline (two blocks, never shown), so the H1's text
+                    doesn't run them together ("Kursii" + "A seating brand…" read "KursiiA seating…") */}
+                <HeroTitle as="span" lines={[title]} className="wk-title block text-display-xl" />{" "}
                 <span
                   className="hero-fade mt-4 block max-w-[26ch] text-[clamp(1.125rem,0.95rem+0.8vw,1.625rem)] font-normal leading-snug tracking-[-0.015em] md:mt-6"
                   style={{ ["--d" as string]: "0.25s" }}
@@ -104,7 +106,7 @@ export function CaseHero(props: CaseHeroProps) {
             <Breadcrumbs items={crumbs} className="hero-fade mb-8 md:mb-10" />
             <Kicker {...props} />
             <h1 className="mt-5 text-fg md:mt-6">
-              <HeroTitle as="span" lines={[title]} className="wk-title block text-display-xl" />
+              <HeroTitle as="span" lines={[title]} className="wk-title block text-display-xl" />{" "}
               <span
                 className="hero-fade mt-4 block max-w-[32ch] text-h3 font-normal tracking-[-0.02em] text-fg-2 md:mt-5"
                 style={{ ["--d" as string]: "0.25s" }}
@@ -227,7 +229,7 @@ export function MetaLinks({ links }: { links: { name: string; href?: string }[] 
           {l.href ? (
             <Link
               href={l.href}
-              className="underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:decoration-fg max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+              className="underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:decoration-fg max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:items-center pointer-coarse:justify-center"
             >
               {l.name}
             </Link>

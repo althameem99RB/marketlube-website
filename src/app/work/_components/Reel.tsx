@@ -2,17 +2,22 @@
 
 /**
  * On-demand reels for the portfolio. Nothing plays by itself: a reel rests
- * on its poster until someone hovers (fine pointers) or presses play, and
- * one shared slot means starting a reel pauses whichever one was playing —
- * never more than one moving picture from these tiles at a time. The
- * <video> only mounts on first request (zero video bytes before that),
- * pauses when it scrolls away or the tab hides, and reduced motion gets
- * no hover previews (the play button still works).
+ * on its poster until someone hovers (fine pointers), and one shared slot
+ * means starting a reel pauses whichever one was playing — never more than
+ * one moving picture from these tiles at a time. The <video> only mounts on
+ * first request (zero video bytes before that), pauses when it scrolls away,
+ * the tab hides or the film viewer opens, and reduced motion gets no hover
+ * previews. The gallery's "Watch" pill (and a press anywhere on the tile)
+ * opens the whole film, with its sound, in the film viewer (`film`); a reel
+ * without one keeps the old "Play reel" toggle for its muted loop.
  */
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import type { FilmItem } from "@/components/film/film-link";
+import { FilmWatch } from "@/components/film/FilmWatch";
+import { FILM_VIEWER_EVENT, filmViewerOpen } from "@/components/film/viewer-state";
 import { cn } from "@/lib/cn";
 
 /* ———————————————— one shared playback slot ———————————————— */
@@ -27,6 +32,9 @@ function claim(v: HTMLVideoElement) {
     hideBound = true;
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) current?.pause();
+    });
+    window.addEventListener(FILM_VIEWER_EVENT, () => {
+      if (filmViewerOpen()) current?.pause();
     });
   }
 }
@@ -49,7 +57,7 @@ function useReel(active: boolean) {
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (active) {
+    if (active && !filmViewerOpen()) {
       claim(v);
       v.play().catch(() => setPlaying(false));
     } else {
@@ -111,6 +119,8 @@ export function ReelPlayer({
   alt,
   sizes,
   fit = "cover",
+  film,
+  set = "work",
   className,
   children,
 }: {
@@ -120,6 +130,10 @@ export function ReelPlayer({
   alt: string;
   sizes: string;
   fit?: "cover" | "contain";
+  /** the whole film with its sound, for the film viewer */
+  film?: FilmItem;
+  /** the viewer's set (the page's films) */
+  set?: string;
   className?: string;
   /** optional overlay (caption) */
   children?: ReactNode;
@@ -161,29 +175,32 @@ export function ReelPlayer({
       />
       {video(src, poster, fit === "contain" ? "object-contain" : undefined)}
       {children}
-      {/* white pill (ui/Button, hover → lime); 44 px tall on touch, 36 px from md */}
-      <Button
-        type="button"
-        variant="white"
-        size="sm"
-        aria-pressed={playing}
-        aria-label={playing ? `Pause reel: ${alt}` : `Play reel: ${alt}`}
-        onClick={() => {
-          const next = !(playing || pinned);
-          setPinned(next);
-          if (!next) setHover(false);
-        }}
-        className="absolute bottom-3 left-3 h-11 px-4 text-[0.8125rem] md:bottom-4 md:left-4 md:h-9 md:px-3.5"
-      >
-        <span className="flex items-center gap-1.5">
-          {playing ? (
-            <Pause aria-hidden className="size-3.5 fill-current" strokeWidth={0} />
-          ) : (
-            <Play aria-hidden className="size-3.5 fill-current" strokeWidth={0} />
-          )}
-          {playing ? "Pause" : "Play reel"}
-        </span>
-      </Button>
+      {film ? (
+        <FilmWatch film={film} set={set} label={alt} />
+      ) : (
+        <Button
+          type="button"
+          variant="white"
+          size="sm"
+          aria-pressed={playing}
+          aria-label={playing ? `Pause reel: ${alt}` : `Play reel: ${alt}`}
+          onClick={() => {
+            const next = !(playing || pinned);
+            setPinned(next);
+            if (!next) setHover(false);
+          }}
+          className="absolute bottom-3 left-3 h-11 px-4 text-[0.8125rem] md:bottom-4 md:left-4 md:px-3.5 md:pointer-fine:h-9"
+        >
+          <span className="flex items-center gap-1.5">
+            {playing ? (
+              <Pause aria-hidden className="size-3.5 fill-current" strokeWidth={0} />
+            ) : (
+              <Play aria-hidden className="size-3.5 fill-current" strokeWidth={0} />
+            )}
+            {playing ? "Pause" : "Play reel"}
+          </span>
+        </Button>
+      )}
     </div>
   );
 }

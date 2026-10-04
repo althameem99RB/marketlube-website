@@ -110,6 +110,8 @@
     display: flex;
     gap: var(--rail-gap, 0.625rem);
     overflow-x: auto;
+    /* sideways only: a vertical swipe on the rail is the page's (ui/SwipeRail) */
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -210,8 +212,9 @@ a.card:focus-visible {
   transition: transform var(--hover-move-dur) var(--hover-ease);
   container-type: inline-size;
 }
-/* A living capture in the browser's place (work-slider SiteScroll): same box, no hover zoom
-   (it would rescale the page mid-scroll), the page scrolls by itself */
+/* A living capture in the browser's place (work-slider SiteScroll): same box, no hover zoom (it
+   would rescale the page mid-scroll); the page scrolls by itself, one store at a time, and at once
+   while its card is hovered or keyboard focused (the scroll engine, not CSS) */
 .live {
   position: absolute;
   top: 9%;
@@ -519,6 +522,7 @@ a.card:focus-visible .track {
   margin-inline: calc(-1 * var(--gutter));
   padding-inline: var(--gutter);
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--gutter);
@@ -704,6 +708,7 @@ a.card:focus-visible .track {
   margin-inline: calc(-1 * var(--gutter));
   padding-inline: var(--gutter);
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--gutter);

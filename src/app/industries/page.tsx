@@ -10,21 +10,35 @@
  * underneath), so the 12 industries fit in under 2 screens; sm up is
  * unchanged apart from the hero buttons.
  * Schema: CollectionPage + ItemList + BreadcrumbList (seo-architecture §5.3).
+ *
+ * Every picture tile shows its industry's real work, newest first with a
+ * fresh head rotating daily (industry-work.ts), and relays it: one tile
+ * changing at a time every 3.4 s, a chip naming the client, the runtime
+ * loading only when the grid nears the screen (RelayIsland). An industry
+ * with no real work keeps its placeholder photo (uncaptioned) or its colour
+ * block. The Pause sits at the end of the grid's header line.
  */
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { SocialIcon } from "@/components/ui/Icon";
-import { HeroStrip } from "@/app/services/_components/HeroStrip";
+import { HeroStrip, type StripTile } from "@/app/services/_components/HeroStrip";
+import { slides } from "@/lib/work-slides";
 import { CTABand } from "@/components/sections/CTABand";
 import { IndustryCard } from "@/components/cards/IndustryCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { NotListedStrip } from "@/app/industries/_components/NotListedStrip";
 import { HubApproach } from "@/app/industries/_components/HubApproach";
+import { industryWork } from "@/app/industries/_components/industry-work";
+import { industryLook } from "@/app/industries/_components/industry-look";
+import { RelayIsland } from "@/components/work-slider/RelayIsland";
+import { RelayFrame, StaticControl } from "@/components/work-slider/static";
+import type { LayerSlide } from "@/components/work-slider/relay";
+import ws from "@/components/work-slider/work-slider.classes";
 import { industries } from "@/content/industries";
-import { site } from "@/content/site";
 import type { Industry, IndustrySlug } from "@/content/types";
 import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const TITLE = "Industries We Market For: Kerala & the Gulf";
 const DESCRIPTION =
@@ -69,8 +83,43 @@ function arranged(): { industry: Industry; span: string }[] {
   return [...placed, ...rest];
 }
 
+/** The phone strip: the newest real work of real estate, education and food brands (the fresh head rotates daily) */
+const STRIP: [IndustrySlug, StripTile][] = [
+  ["real-estate", { kind: "media", id: "hilineLaptop" }],
+  ["education", { kind: "media", id: "skymarkMobile" }],
+  ["fmcg-food-brands", { kind: "media", id: "proteinJar" }],
+];
+function stripWork(): StripTile[] {
+  return STRIP.map(([slug, fallback]) => {
+    const [s] = slides({ industries: [slug] }, { salt: `hub-strip:${slug}`, head: 1, max: 1, perClient: 1 });
+    return s ? { kind: "slide", src: s.src, alt: s.alt, focus: s.focus } : fallback;
+  });
+}
+
+/** The grid's picture sizes (a tile's width at each layout) */
+const TILE_SIZES = "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 46vw";
+
+/** A picture tile's work: its relay (or its one still), chips at the top (the tile's name sits at its foot) */
+function tileArt(a?: { i: number; slides: LayerSlide[] }) {
+  if (!a) return undefined;
+  return <RelayFrame i={a.i} slides={a.slides} sizes={TILE_SIZES} decorative className={ws.chipTop} />;
+}
+
 export default function IndustriesPage() {
   const list = arranged();
+  // each picture tile's real work (tiles side by side never open on the same client); a relay
+  // when there are two pieces or more, a still for one, the look's own picture for none
+  const leads = new Set<string>();
+  const cells: LayerSlide[][] = [];
+  const art = new Map<string, { i: number; slides: LayerSlide[] }>();
+  for (const { industry } of list) {
+    if (industryLook(industry.slug).tile !== "picture") continue;
+    const slides = industryWork(industry.slug, { salt: "hub", leads });
+    if (!slides.length) continue;
+    const i = slides.length > 1 ? cells.push(slides) - 1 : -1;
+    art.set(industry.slug, { i, slides });
+  }
+  const moves = cells.length > 0;
 
   return (
     <>
@@ -95,7 +144,7 @@ export default function IndustriesPage() {
             <Button href="/contact" size="lg" arrow>
               Start a project
             </Button>
-            <Button href={site.whatsapp} variant="glass" size="lg">
+            <Button href={whatsappHref("marketing for my industry")} variant="glass" size="lg">
               <span className="flex items-center gap-2">
                 <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
               </span>
@@ -105,23 +154,25 @@ export default function IndustriesPage() {
         // the strip (children) is phones/small tablets only; md+ keeps the type-only hero
         className="pb-2 md:[&>div:last-child]:hidden"
       >
-        {/* Phones (plan §5.5): real work from three industries — real estate, education, food */}
-        <HeroStrip
-          tiles={[
-            { kind: "media", id: "hilineLaptop" },
-            { kind: "media", id: "skymarkMobile" },
-            { kind: "media", id: "proteinJar" },
-          ]}
-        />
+        {/* Phones (plan §5.5): real work from three industries (real estate, education, food), each its newest */}
+        <HeroStrip tiles={stripWork()} />
       </PageHero>
 
       {/* The grid is its own section; the "Don't see yours?" block follows it (same spacing at every width) */}
-      <section aria-labelledby="all-industries" className="container-x pt-8 sm:pt-12 md:pt-16">
+      <section
+        aria-labelledby="all-industries"
+        className="container-x pt-8 sm:pt-12 md:pt-16"
+        data-motion-group={moves ? "" : undefined}
+      >
+        {moves && <RelayIsland cells={cells} />}
         <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-line pb-4">
           <h2 id="all-industries" className="text-[1.0625rem] font-semibold tracking-[-0.01em] text-fg">
             All industries <span className="tnum ml-1.5 font-normal text-fg-3">{list.length}</span>
           </h2>
-          <p className="text-[0.8125rem] text-fg-3">Kerala · India · GCC</p>
+          <div className="flex items-center gap-5">
+            <p className="text-[0.8125rem] text-fg-3">Kerala · India · GCC</p>
+            {moves && <StaticControl label="the work in these industry tiles" />}
+          </div>
         </div>
 
         {list.length > 0 && (
@@ -138,7 +189,8 @@ export default function IndustriesPage() {
                     industry={industry}
                     variant="mini"
                     count={0}
-                    sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 46vw"
+                    sizes={TILE_SIZES}
+                    art={tileArt(art.get(industry.slug))}
                   />
                 </li>
               ))}
@@ -156,7 +208,7 @@ export default function IndustriesPage() {
       <CTABand
         eyebrow="Start with your industry"
         title="Your market. Our playbook."
-        lead="Tell us who you sell to and where. We'll come back within 48 hours with the channels, the budget and the first 90 days."
+        lead="Tell us who you sell to and where. A strategist replies within one working day, and after a short call your written plan (the channels, the budget and the first 90 days) follows within 48 hours."
       />
     </>
   );

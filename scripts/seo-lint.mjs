@@ -13,7 +13,9 @@
  *
  * Checks (each failure names the page and the rule):
  *   titles ≤ 60 incl. " | Marketlube" · descriptions 140–160 on indexable
- *   pages · exactly one <h1> · the SEO-KEYWORDS §1 title verbatim where one
+ *   pages · exactly one <h1>, whose text never runs two of its parts
+ *   together ("the GulfWe", h1-join) · each page's HTML ≤ 1.5 MB (a
+ *   warning past 1 MB) · the SEO-KEYWORDS §1 title verbatim where one
  *   is given (person page: founder-profile fallback while rankingProof is
  *   false, and never the "SEO Expert" title without it) · no "best" in a
  *   title or H1 (§2.5) · no "studio" for Marketlube (§1.11) · no "@gmail" ·
@@ -23,10 +25,13 @@
  *   only indexable URLs · ≤ 12 indexed commercial city/market pages
  *   (§2.2) · every services.ts slug, route and post has a row in
  *   SEO-KEYWORDS.md / SEO-BLOG-PLAN.md (KEYWORDS §0.6; allowlist below) ·
- *   site.stats "Published projects" = the /work pages in the sitemap, and
- *   "Brands partnered" = the client brands the build shows (shownBrands) ·
- *   no "use client" module imports @/lib/env or a module that depends on it
- *   · no em dash and no spaced en dash in a page's HTML (JSON-LD and meta
+ *   one projects number (src/content/stats.ts: every real project in the
+ *   /work portfolio), recounted from the data and the build, in site.ts and
+ *   on every page, meta tag, JSON-LD block and llms.txt line that prints a
+ *   projects count · "Brands partnered" = the client brands the build shows
+ *   (shownBrands) · no "use client" module imports @/lib/env or a module
+ *   that depends on it, nor src/content/stats.ts (the project list) ·
+ *   no em dash and no spaced en dash in a page's HTML (JSON-LD and meta
  *   tags included; <style> and other <script> skipped), llms.txt or the
  *   manifest (BUILD-GUIDE, Art direction v3; source: check-dashes.mjs)
  *   · LIVE only (BRIEF A1): no concept project, placeholder testimonial,
@@ -38,7 +43,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { computeIsLive } from "../src/lib/env.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -130,14 +135,15 @@ for (const file of walk(APP)) {
   }
   const html = read(file);
   const titleM = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
-  const h1s = [...html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/gi)].map((m) => stripTags(m[0]));
+  const h1Html = [...html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/gi)].map((m) => m[0]);
   pages.set(p, {
     file,
     html,
     title: titleM ? decode(titleM[1]).trim() : undefined,
     description: metaContent(html, "description"),
     robots: (metaContent(html, "robots") ?? "").toLowerCase(),
-    h1s,
+    h1s: h1Html.map(stripTags),
+    h1Html,
   });
 }
 
@@ -314,13 +320,6 @@ function conceptStores() {
   return [...src(f).matchAll(/name:\s*"([^"]+)",\s*\n\s*concept:\s*true/g)].map((m) => m[1]);
 }
 
-function publishedProjectsStat() {
-  // the countable stats block (legacy values are "Projects delivered")
-  const m = /\{\s*value:\s*(\d+),[^}]*label:\s*"Published projects"\s*\}/.exec(SITE_TS);
-  const legacyOn = /SHOW_LEGACY_STATS\s*=\s*true/.test(SITE_TS);
-  return m && !legacyOn ? Number(m[1]) : undefined;
-}
-
 /* ———————————————— checks: per page ———————————————— */
 
 /**
@@ -370,6 +369,99 @@ const visibleHtml = (html) =>
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, ""); // React's text-node separators ("am –<!-- --> 6:30")
 
+/**
+ * Words run together in an H1 (SEO-V2 §5.1 #8b, 4 Oct 2026). A heading built
+ * from separate elements ("…the Gulf" in one span, "We make brands…" in the
+ * next) shows as two lines, but with only a tag between them its text, the
+ * part Bing, AI crawlers and anything reading the raw HTML get, says
+ * "GulfWe". Only joins where the text crosses a tag or a comment count, so a
+ * word written in one piece ("HiLITE", "ReelsBuddy", "WooCommerce") never
+ * trips it. Two kinds:
+ *   - a lowercase letter, then an uppercase one ("Gulf|We"), unless the
+ *     joined word is written whole somewhere in the build (a camel-case
+ *     name styled in two spans);
+ *   - any character, then a letter, digit or opening quote across a line
+ *     break: a <br>, or the end or start of a block (a block-level tag, or
+ *     a class of "block", "flex" or "grid"): "studies.|Work", "TBJ|Brand",
+ *     "brands|impossible". Punctuation that closes the line before it
+ *     ("Bosq" + ": ") is fine.
+ */
+const BLOCK_TAGS = new Set(["br", "div", "p", "li", "ul", "ol", "section", "article", "header", "footer", "figure", "figcaption", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6"]);
+const VOID_TAGS = new Set(["br", "img", "wbr", "hr", "input", "source", "meta", "link"]);
+const isBlockTag = (tag, name) => BLOCK_TAGS.has(name) || /(?:^|\s)(?:block|flex|grid)(?:\s|$)/.test(attr(tag, "class") ?? "");
+let camelWords; // camel-case words written in one piece somewhere in the build (built on the first candidate)
+function wholeCamelWords() {
+  if (camelWords) return camelWords;
+  camelWords = new Set();
+  for (const { html } of pages.values())
+    for (const run of visibleHtml(html).split(/<[^>]+>/))
+      for (const m of decode(run).matchAll(/\p{L}*\p{Ll}\p{Lu}\p{L}*/gu)) camelWords.add(m[0]);
+  return camelWords;
+}
+function h1Joins(h1) {
+  const parts = h1.replace(/^<h1\b[^>]*>|<\/h1>$/gi, "").split(/(<!--[\s\S]*?-->|<[^>]+>)/);
+  const open = []; // { name, block }
+  const joins = [];
+  let text = "";
+  let crossed = false; // a tag or comment since the last text
+  let line = false; // ...and one of them breaks the line
+  for (const part of parts) {
+    if (!part) continue;
+    if (part.startsWith("<!--")) {
+      crossed = true;
+      continue;
+    }
+    if (part.startsWith("<")) {
+      crossed = true;
+      const name = (/^<\/?([a-z0-9-]+)/i.exec(part)?.[1] ?? "").toLowerCase();
+      if (part.startsWith("</")) {
+        // close up to the matching element; a block among them ends a line
+        let k = open.length - 1;
+        while (k >= 0 && open[k].name !== name) k--;
+        if (k >= 0) {
+          if (open.slice(k).some((e) => e.block)) line = true;
+          open.length = k;
+        }
+      } else {
+        const block = isBlockTag(part, name);
+        if (block) line = true;
+        if (!VOID_TAGS.has(name) && !part.endsWith("/>")) open.push({ name, block });
+      }
+      continue;
+    }
+    const t = decode(part);
+    if (!t) continue;
+    if (crossed && text) {
+      const a = text.at(-1);
+      const b = t[0];
+      const at = `${text.slice(-14)}|${t.slice(0, 14)}`.replace(/\s+/g, " ");
+      if (!/\s/.test(a) && !/\s/.test(b)) {
+        if (line && /[\p{L}\p{N}"'“‘(]/u.test(b)) joins.push(at);
+        else if (/\p{Ll}/u.test(a) && /\p{Lu}/u.test(b)) {
+          const word = `${/\p{L}*$/u.exec(text)[0]}${/^\p{L}*/u.exec(t)[0]}`;
+          if (!wholeCamelWords().has(word)) joins.push(at);
+        }
+      }
+    }
+    text += t;
+    crossed = false;
+    line = false;
+  }
+  return joins;
+}
+
+/**
+ * HTML weight per page, uncompressed as Googlebot counts it (SEO-V2 §5.2
+ * #13): Google reads only the first 2 MB of an HTML file, so a page warns
+ * past 1 MB and fails past 1.5 MB (the home page, the heaviest, was 855 KB
+ * at push 11).
+ */
+const HTML_WARN = 1_000_000;
+const HTML_FAIL = 1_500_000;
+const kb = (n) => `${Math.round(n / 1000)} KB`;
+const heavyPages = [];
+let heaviest = { p: "", bytes: 0 };
+
 const siteGraphIds = new Set();
 const concepts = LIVE ? conceptProjects() : [];
 const quotes = LIVE ? placeholderQuotes() : [];
@@ -404,6 +496,15 @@ for (const [p, pg] of pages) {
   // H1
   if (h1s.length !== 1) fail("h1", p, `${h1s.length} <h1> elements (exactly 1)`);
   for (const h of h1s) if (/\bbest\b/i.test(h)) fail("best", p, `"best" in the H1: "${h}"`);
+  for (const raw of pg.h1Html)
+    for (const j of h1Joins(raw))
+      fail("h1-join", p, `words run together in the H1's text: "…${j}…" (a tag but no space at "|": add {" "} between the elements)`);
+
+  // HTML weight
+  const bytes = Buffer.byteLength(html);
+  if (bytes > HTML_FAIL) fail("html-size", p, `${kb(bytes)} of HTML (max ${kb(HTML_FAIL)}: Googlebot reads only the first 2 MB)`);
+  else if (bytes > HTML_WARN) heavyPages.push(`${p} ${kb(bytes)}`);
+  if (bytes > heaviest.bytes) heaviest = { p, bytes };
 
   // share card (PRACTICES §3): every page carries og:image
   if (!/<meta\s+property="og:image"\s+content="[^"]+"/i.test(html)) fail("og-image", p, "no og:image");
@@ -465,6 +566,10 @@ for (const [p, pg] of pages) {
     for (const s of stores) if (plain.includes(s)) fail("placeholder", p, `concept store "${s}"`);
   }
 }
+
+notes.push(
+  `html: heaviest ${heaviest.p} ${kb(heaviest.bytes)}${heavyPages.length ? `; WARNING, over ${kb(HTML_WARN)}: ${heavyPages.join(", ")}` : ` (warn above ${kb(HTML_WARN)}, fail above ${kb(HTML_FAIL)})`}`,
+);
 
 /* ———————————————— checks: sitemaps ⇄ pages ———————————————— */
 
@@ -528,10 +633,125 @@ for (const slug of postSlugs) if (!blogSlugs.has(slug)) fail("keyword-row", `/bl
 
 /* ———————————————— checks: stats ———————————————— */
 
-const statValue = publishedProjectsStat();
-const workPages = [...sitemap.keys()].filter((u) => /^\/work\/[^/]+$/.test(u)).length;
-if (statValue !== undefined && statValue !== workPages)
-  fail("stats", "src/content/site.ts", `"Published projects" says ${statValue}, the sitemap has ${workPages} /work pages`);
+/**
+ * One projects number (src/content/stats.ts; 1 Oct 2026): every real project
+ * in the /work portfolio, the tiles of its "Real work" grid, never a concept,
+ * the same in both builds. Recounted here from the data (projects/real.ts)
+ * and from the build (the /work grid's "Real work, N projects" section and
+ * its CollectionPage list; in a LIVE build also the grid's result line,
+ * which only holds real work there). site.ts's literal mirror and every
+ * projects count a page prints (text, aria-label, alt, meta tags, JSON-LD)
+ * or llms.txt prints must be that number: one different figure anywhere
+ * fails the build. Home, /about, /work and llms.txt must each print it, so a
+ * renamed label can't slip past unseen. Off while the legacy stats are on
+ * ("59+ projects delivered" is the old site's claim, not a count).
+ */
+/** site.ts and projects/real.ts load as plain data (their type-only imports are stripped), so they stay free of runtime imports */
+async function loadData(rel) {
+  try {
+    return await import(pathToFileURL(path.join(ROOT, rel)).href);
+  } catch (e) {
+    console.error(`seo-lint: could not load ${rel} as data (${String(e.message).split("\n")[0]}). The projects recount imports it with --experimental-strip-types: keep it free of runtime imports.`);
+    process.exit(1);
+  }
+}
+const siteData = await loadData("src/content/site.ts");
+const { realProjects } = await loadData("src/content/projects/real.ts");
+const [projectsMirror] = siteData.countableStats;
+const portfolioCount = realProjects.filter((p) => p.real === true).length;
+
+const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const LABEL_RE = reEscape(projectsMirror.label.toLowerCase()).replace(/\s+/g, "\\s+");
+/** <dt>/<dd> pairs that state it: "Portfolio projects | 26" (stat tiles, /work hero), "Published | 26 projects" (home facts) */
+const COUNT_LABELS = new Set([projectsMirror.label.toLowerCase(), "portfolio projects", "published projects", "real projects"]);
+const COUNT_KEYS = new Set(["portfolio", "published"]); // only with "N projects" as the value
+/** ...and in running text: "26 portfolio projects" (home rail, /about description and JSON-LD), "Portfolio projects: 26" (llms.txt) */
+const COUNT_PROSE = [
+  new RegExp(`\\b(\\d+)\\s+${LABEL_RE}\\b`, "gi"),
+  new RegExp(`\\b${LABEL_RE}\\s*:\\s*(\\d+)`, "gi"),
+  /\b(\d+)\s+(?:portfolio|published)\s+projects\b/gi,
+  /\b(?:portfolio|published|real)\s+projects\s*:\s*(\d+)/gi,
+];
+const DT_DD = /<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi;
+const ATTR_TEXT = /\s(?:content|alt|aria-label|title)="([^"]*)"/gi;
+
+/** Every projects count in a page's HTML (or a plain-text body), as { n, phrase } */
+function projectCounts(markup) {
+  const out = [];
+  const rest = visibleHtml(markup).replace(DT_DD, (pair, dt, dd) => {
+    const k = stripTags(dt).toLowerCase();
+    const v = /^(\d+)(\s+projects?)?$/i.exec(stripTags(dd));
+    if (!v || !(COUNT_LABELS.has(k) || (COUNT_KEYS.has(k) && v[2]))) return pair;
+    out.push({ n: Number(v[1]), phrase: `${stripTags(dt)} | ${stripTags(dd)}` });
+    return " ";
+  });
+  const attrs = [...rest.matchAll(ATTR_TEXT)].map((m) => decode(m[1]));
+  const text = `${decode(rest.replace(/<[^>]+>/g, " "))} ${attrs.join(" ")}`.replace(/\s+/g, " ");
+  const at = new Set();
+  for (const re of COUNT_PROSE)
+    for (const m of text.matchAll(re)) {
+      if (at.has(m.index)) continue; // two patterns, one phrase
+      at.add(m.index);
+      out.push({ n: Number(m[1]), phrase: m[0] });
+    }
+  return out;
+}
+
+if (siteData.SHOW_LEGACY_STATS !== true) {
+  const want = portfolioCount;
+  const recount = [`data ${portfolioCount}`, `site.ts ${projectsMirror.value}`];
+  if (projectsMirror.value !== want)
+    fail(
+      "stats",
+      "src/content/site.ts",
+      `countableStats[0] ("${projectsMirror.label}") says ${projectsMirror.value}, the portfolio has ${want} real projects (projects/real.ts, derived in src/content/stats.ts): update the mirror`,
+    );
+
+  // the build: what /work shows
+  const work = pages.get("/work");
+  if (!work) fail("stats", "/work", "not prerendered, so the portfolio can't be recounted from the build");
+  else {
+    const grid = /aria-label="Real work, (\d+) projects?"/.exec(work.html);
+    recount.push(`/work grid ${grid ? grid[1] : "?"}`);
+    if (!grid) fail("stats", "/work", `no "Real work, N projects" grid section to recount`);
+    else if (Number(grid[1]) !== want) fail("stats", "/work", `the "Real work" grid shows ${grid[1]} projects, the portfolio data has ${want}`);
+    let listed;
+    for (const [, raw] of work.html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        for (const n of [JSON.parse(raw)].flat()) if (n?.["@type"] === "CollectionPage") listed = n.mainEntity?.itemListElement?.length;
+      } catch {
+        /* reported by the JSON-LD check */
+      }
+    }
+    if (listed !== want) fail("stats", "/work", `the CollectionPage JSON-LD lists ${listed ?? "no"} projects, the portfolio has ${want}`);
+    if (LIVE) {
+      // the result line counts every tile shown; only real work is shown on the live site
+      const line = /aria-live="polite"[^>]*>\s*<span[^>]*>(\d+)<\/span>\s*(?:<!-- -->)?\s*projects?\b/.exec(work.html);
+      if (!line) fail("stats", "/work", `no "N projects" result line to recount`);
+      else if (Number(line[1]) !== want) fail("stats", "/work", `the result line says ${line[1]} projects, the portfolio has ${want}`);
+    }
+  }
+
+  // everywhere it is printed
+  const printed = new Map(); // path → counts
+  for (const [p, pg] of pages) {
+    const counts = projectCounts(pg.html);
+    if (counts.length) printed.set(p, counts);
+  }
+  const llmsCounts = projectCounts(llms.replace(/</g, "&lt;"));
+  if (llmsCounts.length) printed.set("/llms.txt", llmsCounts);
+  let times = 0;
+  for (const [where, counts] of printed)
+    for (const c of counts) {
+      times++;
+      if (c.n !== want)
+        fail("stats", where, `prints "${c.phrase}", but the portfolio has ${want} real projects (one number site-wide: src/content/stats.ts)`);
+    }
+  for (const p of ["/", "/about", "/work", "/llms.txt"])
+    if (!printed.has(p))
+      fail("stats", p, `prints no projects count the lint can find (label "${projectsMirror.label}"): if the label or markup changed, update COUNT_LABELS / COUNT_PROSE`);
+  notes.push(`projects: ${want} (${recount.join(", ")}); printed ${times} times on ${printed.size} pages and files`);
+}
 
 /**
  * "Brands partnered" (both stat sets in site.ts) = the client brands this
@@ -619,24 +839,33 @@ for (const f of files) {
   }
   imports.set(f, deps);
 }
-const ENV = path.join(SRC, "lib", "env.ts");
-const tainted = new Set([ENV]);
-let grew = true;
-while (grew) {
-  grew = false;
-  for (const [f, deps] of imports) {
-    if (tainted.has(f) || isClient.get(f)) continue;
-    if (deps.some((d) => tainted.has(d))) {
-      tainted.add(f);
-      grew = true;
+/** `root` and every server module that imports it, directly or through other server modules */
+function dependents(root) {
+  const tainted = new Set([root]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const [f, deps] of imports) {
+      if (tainted.has(f) || isClient.get(f)) continue;
+      if (deps.some((d) => tainted.has(d))) {
+        tainted.add(f);
+        grew = true;
+      }
     }
   }
+  return tainted;
 }
-for (const [f, deps] of imports) {
-  if (!isClient.get(f)) continue;
-  const bad = deps.filter((d) => tainted.has(d));
-  for (const d of bad)
-    fail("client-env", path.relative(ROOT, f), `"use client" module imports ${path.relative(ROOT, d)}, which depends on @/lib/env (IS_LIVE is server-only)`);
+for (const [root, rule, why] of [
+  [path.join(SRC, "lib", "env.ts"), "client-env", "depends on @/lib/env (IS_LIVE is server-only)"],
+  // the projects number's module imports the whole project list, which must never ship to the browser
+  [path.join(SRC, "content", "stats.ts"), "client-stats", "depends on src/content/stats.ts (it would ship the project list to the browser)"],
+]) {
+  const tainted = dependents(root);
+  for (const [f, deps] of imports) {
+    if (!isClient.get(f)) continue;
+    for (const d of deps.filter((x) => tainted.has(x)))
+      fail(rule, path.relative(ROOT, f), `"use client" module imports ${path.relative(ROOT, d)}, which ${why}`);
+  }
 }
 
 /* ———————————————— report ———————————————— */

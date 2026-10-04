@@ -17,17 +17,34 @@ import { PillarSection } from "@/app/services/_components/PillarSection";
 import { EngageStrip } from "@/app/services/_components/EngageStrip";
 import { PillarIndex, PillarJump } from "@/app/services/_components/PillarIndex";
 import { PILLAR_BLOCK } from "@/app/services/_components/PillarSection";
-import { HeroStrip } from "@/app/services/_components/HeroStrip";
+import { HeroStrip, type StripTile } from "@/app/services/_components/HeroStrip";
+import { serviceSlides } from "@/lib/work-slides";
 import { INK } from "@/app/services/_components/looks";
 import { services } from "@/content/services";
 import { pillars, site, type PillarKey } from "@/content/site";
 import { buildMetadata, collectionPageJsonLd, ORG_ID, SITE_URL } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const TITLE = "Marketing Services for India & Gulf Brands";
 const DESCRIPTION =
   "Ads, social, SEO, branding, packaging, video, websites, CRMs and custom software for India & Gulf brands, from one Calicut team since 2022. Start a project.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/services" });
+
+/**
+ * The phone strip's two pictures: the newest brand work and the newest website (each feed's fresh
+ * head rotates daily), never one client twice; the old picks stand in only if a feed is empty
+ */
+function hubWork(): StripTile[] {
+  const brand = serviceSlides("branding", { salt: "hub-strip:brand", head: 1, max: 3, perClient: 1 });
+  const build = serviceSlides("web-development", { salt: "hub-strip:build", head: 1, max: 3, perClient: 1 });
+  const a = brand[0];
+  const b = build.find((x) => x.client !== a?.client) ?? build[0];
+  return [
+    a ? { kind: "slide", src: a.src, alt: a.alt, focus: a.focus } : { kind: "media", id: "kursiiStorefront" },
+    b ? { kind: "slide", src: b.src, alt: b.alt, focus: b.focus } : { kind: "media", id: "hilineLaptop" },
+  ];
+}
 
 export default function ServicesPage() {
   const groups = (Object.keys(pillars) as PillarKey[])
@@ -84,7 +101,7 @@ export default function ServicesPage() {
             <Button href="/contact" size="lg" arrow>
               Start a project
             </Button>
-            <Button href={site.whatsapp} variant="glass" size="lg">
+            <Button href={whatsappHref("your services")} variant="glass" size="lg">
               <span className="flex items-center gap-2">
                 <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
               </span>
@@ -94,13 +111,7 @@ export default function ServicesPage() {
         aside={<PillarIndex groups={groups} />}
       >
         {/* Phones (plan §5.5): grow word tile · brand work · build work, under the buttons */}
-        <HeroStrip
-          tiles={[
-            { kind: "word", word: "grow", bg: PILLAR_BLOCK.grow, fg: INK },
-            { kind: "media", id: "kursiiStorefront" },
-            { kind: "media", id: "hilineLaptop" },
-          ]}
-        />
+        <HeroStrip tiles={[{ kind: "word", word: "grow", bg: PILLAR_BLOCK.grow, fg: INK }, ...hubWork()]} />
       </PageHero>
 
       {/* The phone jump row sticks while any pillar is on screen */}

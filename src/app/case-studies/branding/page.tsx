@@ -7,7 +7,7 @@
  * the 12-column spans and the per-tile Reveal). CollectionPage JSON-LD lists the indexable studies (the Welt proposal is
  * noindex, so it's left out of the list but still shown and linked).
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { BrandTile } from "@/components/brand-studies/BrandTile";
 import { Reveal } from "@/components/brand-studies/Reveal";
 import { CTABand } from "@/components/sections/CTABand";
@@ -63,7 +63,8 @@ export default function BrandingStudiesPage() {
           />
           <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
             <h1 className="lg:col-span-8">
-              <span className="block max-w-[14ch] text-balance text-display-xl text-fg">Brand identity case studies.</span>
+              {/* the space between the two blocks never shows; it keeps the H1's text "studies. Logos", not "studies.Logos" */}
+              <span className="block max-w-[14ch] text-balance text-display-xl text-fg">Brand identity case studies.</span>{" "}
               <span className="mt-4 block max-w-[30ch] text-balance text-h3 font-medium text-fg-2">
                 Logos, colour, type and whole systems for brands in Kerala, India and the Gulf
               </span>
@@ -94,8 +95,8 @@ export default function BrandingStudiesPage() {
             tabIndex={0}
             className={cn(
               "relative gap-x-2.5 md:grid md:grid-cols-12 md:gap-y-16",
-              // phones: a snap rail running through the page gutter
-              "no-scrollbar max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:flex max-md:items-start max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]",
+              // phones: a snap rail running through the page gutter, sideways only (ui/SwipeRail)
+              "no-scrollbar max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:flex max-md:items-start max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]",
               "focus-visible:rounded-[4px]! focus-visible:shadow-none! focus-visible:outline-offset-[-2px]!",
             )}
           >

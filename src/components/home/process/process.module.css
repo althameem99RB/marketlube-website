@@ -133,10 +133,7 @@
   border-radius: 6px;
   background: #141925;
 }
-.img {
-  object-fit: cover;
-}
-/* a moving cell (relay or living site) fills its picture box */
+/* a moving cell (relay or living site) fills its picture box: every step's pictures are movers */
 .mover {
   position: absolute;
   inset: 0;
@@ -168,7 +165,6 @@
     transition-delay: calc(var(--i, 0) * 70ms);
   }
   .word,
-  .img,
   .mover {
     transition: transform 0.7s var(--ease-out-quint);
     transition-delay: calc(var(--i, 0) * 70ms + 80ms);
@@ -183,7 +179,6 @@
   [data-armed] .chapter:not([data-on]) .pic {
     opacity: 0;
   }
-  [data-armed] .chapter:not([data-on]) .img,
   [data-armed] .chapter:not([data-on]) .mover {
     transform: scale(1.06);
   }

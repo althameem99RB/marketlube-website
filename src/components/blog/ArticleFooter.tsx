@@ -7,7 +7,7 @@
  * to their page, job title, one factual line (no invented bio) and a link
  * to their person page or the founders block on /about. No glass, no glows.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { BlogPost } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { ShareLinks } from "@/components/blog/ShareLinks";
@@ -17,6 +17,7 @@ import { getService } from "@/content/services";
 import { getIndustry } from "@/content/industries";
 import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
 
 export function ArticleFooter({ post }: { post: BlogPost }) {
   const services = (post.services ?? []).map((s) => getService(s)).filter((s) => s !== undefined);
@@ -50,7 +51,7 @@ export function ArticleFooter({ post }: { post: BlogPost }) {
             Start a project
           </Button>
           <a
-            href={site.whatsapp}
+            href={whatsappHref(`your article "${post.title}"`)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-white underline decoration-white/40 underline-offset-[6px] transition-[text-decoration-color] duration-200 hover:decoration-white"

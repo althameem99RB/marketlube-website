@@ -1,26 +1,27 @@
 /**
- * Home — Calicut is the homepage (no separate city page). Thirteen compact
- * sections, one job each: hero, intro, services, the video pair, the proof
- * run (selected work → case studies and the live stores we built →
- * numbers), how we work, industries, insights, FAQ and the closing call to
- * action. (The stores were their own strip; they now close the case-study
- * section, so the home has one proof run and fits its phone budget.)
+ * Home — Calicut is the homepage (no separate city page). Fourteen compact
+ * sections, one job each: hero, intro, the brand film, services, the video block (showreel,
+ * reels, AI films), the proof run (selected work → case studies and the
+ * live stores we built → numbers), how we work, industries, insights, FAQ
+ * and the closing call to action. (The stores were their own strip; they
+ * now close the case-study section, so the home has one proof run and fits
+ * its phone budget.)
  * The two pinned scenes (showreel, work rail; desktop only) are split by
  * the reels strip so the page never scroll-jacks twice in a row. The AI
  * video teaser joins after the reels strip once the first real AI film is
- * in (VideoPair).
+ * in (VideoPair, which also renders the showreel).
  * Phones (mobile plan §6): services fold into Grow · Brand · Build tabs,
- * reels and AI films share one block with two tabs, the process and the
- * case studies become swipe rails — every word and
- * link stays in the server HTML. 500+ words of server-rendered copy sit
- * under the motion layers.
+ * the showreel, reels and AI films share one block with three tabs (it
+ * opens on the reels), the process and the case studies become swipe
+ * rails — every word and link stays in the server HTML. 500+ words of
+ * server-rendered copy sit under the motion layers.
  * JSON-LD: none of its own — the layout's @graph already carries
  * /#organization, /#website and /#localbusiness (SEO-PRACTICES §5.4).
  */
 import { WorkWall } from "@/components/home/WorkWall";
 import { HomeIntro } from "@/components/home/HomeIntro";
+import { BrandFilm } from "@/components/home/BrandFilm";
 import { ServicesBento } from "@/components/home/ServicesBento";
-import { ShowreelScene } from "@/components/home/ShowreelScene";
 import { WorkRail } from "@/components/home/WorkRail";
 import { StatsPresence } from "@/components/home/StatsPresence";
 import { VideoPair } from "@/components/home/VideoPair";
@@ -47,12 +48,13 @@ export default function Home() {
       <WorkWall />
       {/* 2 · Clients + manifesto + answer capsule */}
       <HomeIntro />
+      {/* 2b · The brand film, "Get it sorted" (muted in view; sound one press away) */}
+      <BrandFilm />
       {/* 3 · Services bento, grouped Grow / Brand / Build (tabs on phones) */}
       <ServicesBento />
-      {/* 4 · Pinned statement + showreel (desktop pin; three films, one plays at a time) */}
-      <ShowreelScene />
-      {/* 5 · Reels strip, then the AI video teaser once a real film exists (one video plays at a time;
-             phones: one block with "Reels · AI films" tabs) */}
+      {/* 4 · Pinned statement + showreel (desktop pin; three films, one plays at a time), then
+             5 · the reels strip and the AI video teaser once a real film exists (one video plays at a
+             time; phones: one block with "Showreel · Reels · AI films" tabs, opening on the reels) */}
       <VideoPair />
       {/* 6 · Pinned selected-work rail (real client work, lime "all work" end tile) */}
       <WorkRail />

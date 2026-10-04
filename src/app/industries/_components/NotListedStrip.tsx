@@ -2,7 +2,7 @@
  * "Don't see yours?" — one flat lime block under the industries grid, ink
  * type, a plain arrow link to /contact. The whole block is the link.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 

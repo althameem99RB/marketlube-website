@@ -6,8 +6,9 @@
  * related links, the ask, author note → three related posts → CTABand.
  * The post's topic colour rides down the page as --acc / --acc-text.
  * Schema: BlogPosting (author = the registry Person by @id, name, url and
- * jobTitle) + BreadcrumbList (+ FAQPage when the post has an FAQ section
- * with 2+ questions).
+ * jobTitle; image = the cover photos, the first also the WebPage's
+ * primaryImageOfPage) + BreadcrumbList (+ FAQPage when the post has an FAQ
+ * section with 2+ questions).
  */
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -19,6 +20,7 @@ import { ArticleToc } from "@/components/blog/ArticleToc";
 import { MobileToc } from "@/components/blog/MobileToc";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { extractFaqs } from "@/components/blog/faq";
+import { coverFor, coverPhotos } from "@/components/blog/covers/config";
 import { authorOf, categoryHref, categoryName } from "@/components/blog/meta";
 import { topicOf } from "@/components/blog/topics";
 import { CTABand } from "@/components/sections/CTABand";
@@ -33,6 +35,8 @@ export function ArticleView({ post, related }: { post: BlogPost; related: BlogPo
   const faqs = extractFaqs(post.content);
   const toc = tocItems(post.headings);
   const tone = { "--acc": topic.accent, "--acc-text": topic.text } as CSSProperties;
+  // the cover's photos (real work or captioned stock) for the markup; a cover of words only keeps the share card
+  const photos = coverPhotos(coverFor(post.slug, post.category)).map((p) => `${SITE_URL}${p.src}`);
 
   return (
     <>
@@ -46,7 +50,10 @@ export function ArticleView({ post, related }: { post: BlogPost; related: BlogPo
             dateModified: post.updated ?? post.date,
             // the real author: Person with the registry's @id (the layout's site graph declares it)
             author: (({ id, name, url, jobTitle }) => ({ id, name, url, jobTitle }))(authorOf(post.author)),
-            image: `${SITE_URL}${path}/opengraph-image`,
+            // Google prefers a real picture to an image of text (SEO-V2 §5.2 #13): the cover photos where the
+            // post has them; the text card stays the og:image either way (opengraph-image.tsx)
+            image: photos.length ? photos : `${SITE_URL}${path}/opengraph-image`,
+            primaryImage: photos[0],
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

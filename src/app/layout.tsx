@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PERF_LITE_SCRIPT } from "@/components/motion/perf";
 import { OffscreenPause } from "@/components/motion/OffscreenPause";
+import { FilmViewerHost } from "@/components/film/FilmViewerHost";
 import { Header, type NavIndustry, type NavService } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppPill } from "@/components/layout/WhatsAppPill";
@@ -16,6 +17,13 @@ import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import "./globals.css";
+// Global on purpose (r3-D-1): CSS that almost every route uses, kept out of CSS modules so
+// Turbopack does not merge every page's module CSS into one render-blocking file
+import "@/components/work-slider/work-slider.css";
+import "@/components/work-slider/site-scroll.css";
+import "@/components/sections/cta.css";
+import "@/components/blog/cover.css";
+import "@/components/blog/rise.css";
 
 /**
  * The work sliders rotate daily (a seed from the date in India, newest work
@@ -55,8 +63,14 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, locale: "en_IN", type: "website" },
   // Live site only (src/lib/env.ts). Every other deployment is noindex,
   // nofollow here AND in the X-Robots-Tag header (next.config.ts). Pages
-  // below their proof gate override this with noindex, follow.
-  robots: IS_LIVE ? { index: true, follow: true } : { index: false, follow: false },
+  // below their proof gate override this with noindex, follow (a child's
+  // robots replaces this one whole). Indexable pages allow large image
+  // previews and full snippets and video previews (SEO-V2 §5.1 #8a): without
+  // max-image-preview:large Google may show only small thumbnails, and
+  // Discover needs it.
+  robots: IS_LIVE
+    ? { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 }
+    : { index: false, follow: false },
   formatDetection: { telephone: false },
   ...(GSC || BING
     ? {
@@ -120,6 +134,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
             <WhatsAppPill />
             <OffscreenPause />
+            {/* every film on the site opens here (its chunk loads on the first press of a film) */}
+            <FilmViewerHost />
           </SmoothScroll>
         </MotionProvider>
       </body>

@@ -13,9 +13,11 @@ import { brandStudyPath, coverOf, type BrandPage, type BrandStudy } from "@/cont
 import { cn } from "@/lib/cn";
 import s from "./brand.module.css";
 
-/** Fit the name to the width: fewer letters → bigger type, capped at 12rem */
+/** Fit the name to the width: fewer letters → bigger type, capped at 12rem, and at 26% of the
+ *  screen's height, so a phone in landscape (852 x 393) gets about 102 px, not 146 px that fill
+ *  the first screen (r2-D-3; laptops and portrait phones are unchanged: 26vh is over 12rem there) */
 export const wordSize = (word: string, max = 30) =>
-  `min(${Math.min(max, 88 / (0.64 * Math.max(word.length, 2))).toFixed(2)}vw, 12rem)`;
+  `min(${Math.min(max, 88 / (0.64 * Math.max(word.length, 2))).toFixed(2)}vw, 12rem, 26vh)`;
 
 export function BrandHero({ b, at }: { b: BrandStudy; at: (p: BrandPage) => number }) {
   const cover = coverOf(b);
@@ -64,7 +66,8 @@ export function BrandHero({ b, at }: { b: BrandStudy; at: (p: BrandPage) => numb
             style={{ fontSize: wordSize(b.word) }}
           >
             {b.word}
-          </span>
+          </span>{" "}
+          {/* a real space between the blocks (never shown): the H1 reads "Damascas Restaurant brand…", not "DamascasRestaurant" */}
           <span className="mt-4 block max-w-[26ch] text-balance text-h3 font-medium opacity-90 md:mt-5">
             {b.kicker}
           </span>

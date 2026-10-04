@@ -6,7 +6,7 @@
  * brightens, the rest of the list steps back, and on fine pointers a small
  * print of the cover follows the cursor. Touch gets a plain list.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { m, useSpring } from "motion/react";

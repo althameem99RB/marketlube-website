@@ -254,19 +254,24 @@
 }
 @media (hover: hover) {
   .all:hover .arrow,
-  .preview:hover .arrow {
+  .link:hover .arrow {
     transform: translateX(2px);
   }
 }
 
-/* ———————— Preview (kept from v1, refined) ———————— */
+/* ———————— Preview: a slider of real work ———————— */
 .preview {
-  display: block;
+  /* the slide's ease: a quick start that settles slowly (fluid on an auto step, prompt on an arrow) */
+  --ease-slide: cubic-bezier(0.22, 0.8, 0.2, 1);
+  position: relative;
   min-width: 0;
+}
+.link {
+  display: block;
   color: inherit;
   border-radius: 12px;
 }
-.preview:focus-visible {
+.link:focus-visible {
   outline-offset: 2px;
   box-shadow: none;
   border-radius: 14px;
@@ -295,11 +300,13 @@
   position: absolute;
   inset: 0;
   display: block;
-  /* a (2D) transform at rest: starting the relay's slide never toggles one (a layout) */
+  /* opaque: a picture with clear parts never shows the piece under it */
+  background: var(--color-surface-1);
+  /* a (2D) transform at rest: starting a slide never toggles one (a layout) */
   transform: translate(0px, 0px);
 }
-/* a row change: the incoming picture fades in over the old one (already decoded) */
-.layer[data-top] {
+/* a row change: the item's first piece fades in over the old one (already decoded) */
+.layer[data-in="swap"] {
   animation: previewIn 120ms var(--ease-out-quint) both;
 }
 @keyframes previewIn {
@@ -307,18 +314,54 @@
     opacity: 0;
   }
 }
-/* a relay step (resting on one item): the next piece of its work eases in from the right */
-.layer[data-relay] {
-  animation: previewRelay 360ms var(--ease-out-quint) both;
+/* a step: the next piece pushes in from the right (an arrow back: from the left) over the one on
+   show, which eases out the other way and dims; transform and opacity only (compositor) */
+.layer[data-in="next"] {
+  animation: slideInNext 600ms var(--ease-slide) both;
 }
-@keyframes previewRelay {
+.layer[data-in="prev"] {
+  animation: slideInPrev 600ms var(--ease-slide) both;
+}
+.layer[data-out="next"] {
+  animation: slideOutNext 600ms var(--ease-slide) both;
+}
+.layer[data-out="prev"] {
+  animation: slideOutPrev 600ms var(--ease-slide) both;
+}
+@keyframes slideInNext {
   from {
-    opacity: 0;
-    transform: translate(6%, 0px);
+    transform: translate(100%, 0px);
   }
   to {
-    opacity: 1;
     transform: translate(0px, 0px);
+  }
+}
+@keyframes slideInPrev {
+  from {
+    transform: translate(-100%, 0px);
+  }
+  to {
+    transform: translate(0px, 0px);
+  }
+}
+@keyframes slideOutNext {
+  from {
+    transform: translate(0px, 0px);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-30%, 0px);
+    opacity: 0.35;
+  }
+}
+@keyframes slideOutPrev {
+  from {
+    transform: translate(0px, 0px);
+    opacity: 1;
+  }
+  to {
+    transform: translate(30%, 0px);
+    opacity: 0.35;
   }
 }
 .img {
@@ -328,16 +371,160 @@
   height: 100%;
   object-fit: cover;
 }
-/* a landscape piece, whole: centred on the frame's own colour (opaque, so the layer under it never shows) */
+/* a landscape piece, whole: centred on a mat (opaque, so the layer under it never shows). The band
+   above takes the piece's own top edge colour and the band below its bottom one (--mat-t / --mat-b,
+   sampled once per picture by scripts/agent-tools/nav-preview-colors.mjs, set inline), so the bands
+   read as more of the picture; the stop at 50% always sits behind the picture. A piece with no
+   sample yet keeps the frame's own colour. */
 .whole {
+  --mat-t: var(--color-surface-1);
+  --mat-b: var(--mat-t);
   object-fit: contain;
-  background: var(--color-surface-1);
+  background: linear-gradient(var(--mat-t) 50%, var(--mat-b) 50%);
+}
+
+/* Where the slider is: one bar per piece, the pieces shown dimmer, the one on show filling. The
+   fill is the slider's clock: its end steps to the next piece (MegaMenu.tsx onBarEnd), so it runs
+   only on the panel on show with the menu open, and holds under the pointer or the keyboard. */
+.bars {
+  display: flex;
+  gap: 4px;
+  height: 2px;
+  margin: 10px 4px 0;
+  contain: layout paint;
+}
+.bar {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.16);
+}
+.bar[data-past] {
+  background: rgb(255 255 255 / 0.42);
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-fg);
+  transform-origin: 0 50%;
+  animation: barFill 2000ms linear both paused;
+}
+/* a row change's first piece (and the idle slider's, on open) moves on sooner: 0.8 s */
+.fill[data-first] {
+  animation-duration: 800ms;
+}
+@keyframes barFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.shell[data-open][data-menu="services"] .slot[data-key="services"] .preview:not([data-held], [data-asleep]) .fill,
+.shell[data-open][data-menu="industries"] .slot[data-key="industries"] .preview:not([data-held], [data-asleep]) .fill {
+  animation-play-state: running;
+}
+/* no auto-advance here (Data Saver, 2 GB or less, ?motion=off): the bar on show is full, still */
+.preview[data-still] .fill {
+  animation: none;
+}
+
+/* Previous / next: on the frame's sides while the preview holds (pointer on it, keyboard in it),
+   always on touch screens. Solid ink, as the site's work chips (no blur, no glow). Each button is a
+   44 px target (the site's rule for every slider control) around its 28 px chip, so the chip sits
+   8 px in from the frame's side as before and a tap just off the chip still steps the slider
+   (it used to open the piece's page). The targets stay on the frame, far above the caption. */
+.ctrls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  /* the frame's own box: an explicit width, so WebKit sizes it from the aspect ratio too */
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.ctrl {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity 150ms ease-out;
+}
+/* the chip: drawn in the button's one cell, under the chevron (which comes later in the tree) */
+.ctrl::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgb(11 13 18 / 0.86);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  transition: background-color 150ms ease-out;
+}
+.preview:hover .ctrl {
+  opacity: 1;
+}
+/* Keyboard focus in the preview shows both; a mouse click on one does not pin them (Chromium keeps
+   focus on a clicked button). Its own rule: a browser without :has() drops only this one. */
+.preview:has(:focus-visible) .ctrl {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .ctrl:hover::before {
+    background: rgb(11 13 18);
+  }
+}
+@media (hover: none) {
+  .ctrl {
+    opacity: 1;
+  }
+}
+/* the focus ring hugs the chip, as before, not the clear target around it */
+.ctrl:focus-visible {
+  opacity: 1;
+  outline: none;
+  box-shadow: none;
+}
+.ctrl:focus-visible::before {
+  outline: 2px solid var(--color-blue-300);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.chev {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+}
+/* the idle slider's label (no row lit): one ink chip, as the site's work chips */
+.tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgb(11 13 18 / 0.9);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  pointer-events: none;
 }
 /* fixed line heights, one line each: a caption change can never change the panel's height,
-   and re-lays out only this box */
+   and re-lays out only this box (10 px under the bars, as the bars sit under the frame) */
 .cap {
   display: block;
-  padding: 12px 4px 4px;
+  padding: 10px 4px 4px;
   contain: layout paint;
 }
 .capTitle {
@@ -384,12 +571,17 @@
   .shell {
     transform: none;
   }
-  .layer[data-top],
-  .layer[data-relay] {
+  .layer[data-in],
+  .layer[data-out],
+  .fill {
     animation: none;
   }
+  .ctrl,
+  .ctrl::before {
+    transition: none;
+  }
   .all:hover .arrow,
-  .preview:hover .arrow {
+  .link:hover .arrow {
     transform: none;
   }
 }

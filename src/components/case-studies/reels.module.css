@@ -1,7 +1,8 @@
 /*
  * CaseReels: muted 9:16 previews. Poster first; the video fades in only
- * once it is really playing (ReelPlayer sets [data-playing]). Hovers start
- * at once and settle in 150–220 ms. No glows, no glass: a flat chip.
+ * once it is really playing (ReelPlayer sets [data-playing]). The whole
+ * tile is a link that opens the film in the film viewer. Hovers start at
+ * once and settle in 150–220 ms. No glows, no glass: a flat chip.
  */
 
 .reel {
@@ -31,7 +32,7 @@
   opacity: 1;
 }
 
-/* The whole tile is the play/pause button (touch, keyboard, reduced motion) */
+/* The whole tile opens the film in the viewer (mouse, touch, keyboard) */
 .toggle {
   position: absolute;
   inset: 0;
@@ -64,14 +65,6 @@
   width: 0.75rem;
   height: 0.75rem;
 }
-.iconPause,
-.reel[data-playing] .iconPlay {
-  display: none;
-}
-.reel[data-playing] .iconPause {
-  display: block;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .reel:hover .chip {
     background: #c6f432;
@@ -121,10 +114,9 @@
 }
 
 /*
- * FullFilm (Bosq): "Watch the full film" under a film tile, and the modal
- * player it opens. The link takes the caption's ink (on the mat) and is a
- * 44 px target; the dialog is a dark backdrop with the film at the height
- * of the screen, its title and a cream close chip.
+ * FullFilm (Bosq): "Watch the full film" under a film tile; it opens the
+ * film in the site-wide film viewer. The link takes the caption's ink (on
+ * the mat) and is a 44 px target.
  */
 .full {
   display: inline-flex;
@@ -178,82 +170,3 @@
   border-radius: 4px;
 }
 
-.dialog {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: clamp(0.75rem, 3vw, 2rem);
-  border: 0;
-  background: transparent;
-  color: var(--color-fg);
-  overscroll-behavior: contain;
-}
-.dialog[open] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.dialog::backdrop {
-  background: rgb(5 7 12 / 0.94);
-}
-.dialogInner {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  /* the film at the height of the screen (minus the bar), never wider than it */
-  width: min(100%, calc((100dvh - 8rem) * 0.5625));
-}
-.dialogBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.dialogTitle {
-  min-width: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.dialogMeta {
-  font-weight: 400;
-  color: var(--color-fg-3);
-}
-.close {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 6px;
-  background: #f1ece2;
-  color: #0b0d12;
-  cursor: pointer;
-  transition: background-color 150ms linear;
-}
-.close svg {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-@media (hover: hover) and (pointer: fine) {
-  .close:hover {
-    background: #c6f432;
-  }
-}
-.close:focus-visible {
-  outline: 2px solid var(--color-blue-300);
-  outline-offset: 2px;
-}
-.dialogVideo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 9 / 16;
-  border-radius: 8px;
-  background: #000;
-}

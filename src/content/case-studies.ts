@@ -7,10 +7,17 @@
  * docs/research/diyes-brand.md. Honesty rules (docs/BUILD-GUIDE.md):
  * - Rankings: "checked-found" = seen in OUR search check on 28 Sep 2026
  *   (a US-based web index unless the engine says otherwise — not Google
- *   India). "reported" = the founder's claim, always labelled "Reported by
- *   our team" (never promise proof on the page; swap the row to
- *   "checked-found" when a dated screenshot or Search Console export
- *   exists). "Not found" rows are never rendered.
+ *   India). "verified" = a dated screenshot of a real Google search shows
+ *   it (`evidence`: a privacy-safe crop on the page; the originals and the
+ *   claim each supports are in docs/research/ranking-evidence/<date>/).
+ *   A verified row states an exact position only when its screenshot shows
+ *   the top of the results; a scrolled one says "On Google's first page".
+ *   Every verified row says where and when ("Seen on Google from Kerala ·
+ *   2 Oct 2026"): signed-in results differ by person, place and day.
+ *   "reported" = the founder's claim, always labelled "Reported by our
+ *   team" (never promise proof on the page; swap the row to "verified"
+ *   when a dated screenshot or Search Console export exists). "Not found"
+ *   rows are never rendered.
  * - Stats carry a source and an as-of date. No traffic, lead, revenue or
  *   money figures are invented or published.
  * - Xale is made by Xale Private Limited (a separate company co-founded by
@@ -169,7 +176,8 @@
  *   client work.
  */
 import type { IndustrySlug, Market, ServiceSlug } from "@/content/types";
-import { cldVideo, media, type MediaKey } from "@/content/media";
+import { cldFilm, cldVideo, media, type MediaKey } from "@/content/media";
+import { aiVideos, FILM_SIZE } from "@/content/ai-videos";
 
 export type CaseStudySlug =
   | "xale"
@@ -305,6 +313,19 @@ export interface CaseReel {
    * VideoObject. `uploadDate` = its first public upload (a real date).
    */
   full?: { src: string; seconds: number; width: number; height: number; uploadDate: string };
+  /**
+   * The whole film this preview was cut from, with its sound, for the film
+   * viewer only (never a VideoObject): a Skymark reel's original upload, the
+   * ZAJEL AI film (`ai`: labelled AI-made). `line` replaces `meta` in the
+   * viewer when the meta describes the preview ("muted preview").
+   */
+  watch?: { src: string; width: number; height: number; seconds?: number; ai?: boolean; line?: string };
+  /**
+   * This preview's own running time, when it is a muted cut and its meta
+   * doesn't say so (Big Deals' cuts carry the whole post's date and plays):
+   * the film viewer then names it "10-second cut".
+   */
+  seconds?: number;
 }
 
 export interface CaseStat {
@@ -317,14 +338,43 @@ export interface CaseStat {
 export interface CaseRanking {
   query: string;
   engine: string;
-  /** "#1 of 9 results" · or the reported label */
+  /** "#1 of 9 results" (checked) · "#1 on Google" or "On Google's first page" (verified) · or the reported label */
   result: string;
-  status: "checked-found" | "reported";
+  /**
+   * "checked-found" = our dated search check · "verified" = a dated
+   * screenshot of a real search shows it (`evidence`, required) ·
+   * "reported" = our team's claim, not evidenced yet
+   */
+  status: "checked-found" | "verified" | "reported";
+  /** Exact position; a verified row has one only when its screenshot shows the top of the results */
   position?: number;
   /** Path of the page that ranked (on the client's site) */
   page?: string;
   checked?: string;
   note?: string;
+  /** Verified rows: the screenshot that shows the ranking */
+  evidence?: RankingEvidence;
+}
+
+/**
+ * A privacy-safe crop of a real search: the search box with the query, then
+ * the results down to and including the brand's (no browser tabs, address
+ * bar, account avatar, menu bar or dock). The originals, and the claim each
+ * one supports, are in docs/research/ranking-evidence/<date>/README.md.
+ */
+export interface RankingEvidence {
+  /** /case-studies/<slug>/serp-<query>-<date>.webp, about 1500 px wide */
+  src: string;
+  width: number;
+  height: number;
+  /** What the image shows; Google's own titles are paraphrased, never with dashes */
+  alt: string;
+  /** When the screenshot was taken, e.g. "2 Oct 2026, 10:16 IST" */
+  captured: string;
+  /** Where it was searched, e.g. "Google, searched from Kerala" */
+  where: string;
+  /** The row's where-and-when label, e.g. "Seen on Google from Kerala · 2 Oct 2026" */
+  seen: string;
 }
 
 export interface CaseTool {
@@ -472,6 +522,25 @@ const CHECKED = "28 Sep 2026";
 const US_INDEX = "Web search · US index";
 const REPORTED = "Reported by our team";
 
+/**
+ * Verified rankings of 2 Oct 2026: screenshots of the founder's own Google
+ * searches (Chrome on a laptop, signed in, location Kerala; times from the
+ * menu bar, IST). docs/research/ranking-evidence/2026-10-02/README.md has
+ * the originals, the pages matched and the claim each one supports. Only
+ * the two that show the top of the results carry a position.
+ */
+const FIRST_PAGE = "On Google's first page";
+const SERP_W = 1500;
+const serp = (dir: string, query: string, time: string, height: number, alt: string): RankingEvidence => ({
+  src: `/case-studies/${dir}/serp-${query.replaceAll(" ", "-")}-2026-10-02.webp`,
+  width: SERP_W,
+  height,
+  alt,
+  captured: `2 Oct 2026, ${time} IST`,
+  where: "Google, searched from Kerala",
+  seen: "Seen on Google from Kerala · 2 Oct 2026",
+});
+
 /* ———————————————————————— Xale CRM ———————————————————————— */
 
 const xale: CaseStudy = {
@@ -509,8 +578,8 @@ const xale: CaseStudy = {
     width: 1440,
     height: 900,
     kind: "screenshot",
-    alt: "Xale CRM homepage: study abroad and education CRM that turns Meta and WhatsApp enquiries into enrolled students",
-    caption: "xale.in, September 2026",
+    alt: "Xale CRM homepage: 'Turn Meta & WhatsApp enquiries into enrolled students' on a mint panel, beside two phones showing the Xale app's follow-ups and call analytics",
+    caption: "xale.in, October 2026",
     live: "xale",
   },
   heroSide: {
@@ -528,7 +597,7 @@ const xale: CaseStudy = {
     height: 900,
     kind: "screenshot",
     alt: "Xale CRM homepage on desktop",
-    position: "top",
+    position: "left top", // Oct 2026 hero is left-aligned: a centred crop cut the headline's first letters
     live: "xale",
   },
   chapters: [
@@ -545,9 +614,9 @@ const xale: CaseStudy = {
       image: {
         src: "/case-studies/xale/xale-feature-grid.webp",
         width: 1240,
-        height: 1300,
+        height: 1625,
         kind: "screenshot",
-        alt: "Grid of Xale CRM features: pipeline, follow-ups, tracks, documents, reports and automations",
+        alt: "Xale CRM feature grid, 'Everything you need to close more deals': follow-ups for every role, parallel pipelines, stage-by-stage access, automations, one deal per application, reports and every channel in one pipeline",
         caption: "Feature overview on xale.in",
         position: "top",
       },
@@ -597,7 +666,7 @@ const xale: CaseStudy = {
       eyebrow: "AI answers",
       title: "Written to be quoted by ChatGPT, Gemini and Perplexity.",
       body:
-        "AI assistants recommend what they can read and trust. So xale.in publishes llms.txt and llms-full.txt summaries, a fact sheet written to be quoted, and a comparison page that discloses its method: vendor pages only, checked September 2026, no vendor paid.\n\nIts robots.txt welcomes 19 AI crawlers by name, from GPTBot and OAI-SearchBot to ClaudeBot and PerplexityBot, and Bing, one of the sources behind ChatGPT search, already has the September 2026 pages indexed.",
+        "AI assistants recommend what they can read and trust. So xale.in publishes llms.txt and llms-full.txt summaries, a fact sheet written to be quoted, and a comparison page that discloses its method: vendor pages only, checked September and October 2026, no vendor paid.\n\nIts robots.txt welcomes 19 AI crawlers by name, from GPTBot and OAI-SearchBot to ClaudeBot and PerplexityBot, and Bing, one of the sources behind ChatGPT search, already has the September 2026 pages indexed.",
       image: {
         src: "/case-studies/xale/xale-llms-txt-excerpt.webp",
         width: 1400,
@@ -709,6 +778,35 @@ const xale: CaseStudy = {
       checked: CHECKED,
       note: "Brand search: Bing has the new pages",
     },
+    // Screenshots 5 and 6 of 2 Oct 2026, both scrolled a little: first page, no position
+    {
+      query: "best study abroad industry crm",
+      engine: "Google",
+      result: FIRST_PAGE,
+      status: "verified",
+      page: "/best-study-abroad-crm",
+      evidence: serp(
+        "xale",
+        "best study abroad industry crm",
+        "10:18",
+        804,
+        "Google results for “best study abroad industry crm”: a sponsored result and an Erino CRM comparison, then Xale CRM's page on the best study abroad CRM of 2026, comparing Xale with eight others",
+      ),
+    },
+    {
+      query: "best edtech industry crm",
+      engine: "Google",
+      result: FIRST_PAGE,
+      status: "verified",
+      page: "/blog/best-crm-for-edtech-and-online-course-businesses",
+      evidence: serp(
+        "xale",
+        "best edtech industry crm",
+        "10:18",
+        975,
+        "Google results for “best edtech industry crm”: Edtech Innovate, Gushwork and Kylas, then Xale CRM's blog post on the best CRM for EdTech and online course businesses",
+      ),
+    },
     { query: "best crm for study abroad", engine: "Google India", result: REPORTED, status: "reported" },
     {
       query: "best crm for study abroad consultancies",
@@ -720,7 +818,7 @@ const xale: CaseStudy = {
   ],
   proofTitle: "Found for the exact searches study abroad teams type.",
   proofNote:
-    "Checked rows are our own search on 28 Sep 2026, with a US-based web index (Bing India for the brand search), not Google India, which differs by city and device. Rankings move daily. Reported rows are what our team has seen on Google and ChatGPT, not part of our dated check. Xale CRM is made by Xale Private Limited; the build and search work was done by the team behind Marketlube.",
+    "Checked rows are our own search on 28 Sep 2026, with a US-based web index (Bing India for the brand search), not Google India, which differs by city and device. The two Google rows are screenshots of our own searches from Kerala on 2 Oct 2026 (Chrome on a laptop, signed in), scrolled a little, so they show the first page, not a position; signed-in results can differ by person, place and day. Rankings move daily. Reported rows are what our team has seen on Google and ChatGPT, with no dated check or screenshot yet. Xale CRM is made by Xale Private Limited; the build and search work was done by the team behind Marketlube.",
   // Source: Xale's co-founder (Marketlube's founder), 29 Sep 2026; the same
   // names are listed on xale.in. Users of the product, not Marketlube
   // clients (Skymark and Clarix are both, so their work links are shown
@@ -761,7 +859,7 @@ const xale: CaseStudy = {
     publisher: "Xale Private Limited",
   },
   published: "2026-09-29",
-  modified: "2026-10-01",
+  modified: "2026-10-02",
 };
 
 /* ———————————————————————— Clarix Education ———————————————————————— */
@@ -1048,8 +1146,8 @@ const clarix: CaseStudy = {
         width: 1440,
         height: 900,
         kind: "screenshot",
-        alt: "Xale CRM homepage: turn Meta and WhatsApp enquiries into enrolled students",
-        caption: "Xale, where Clarix's team works its leads. xale.in, September 2026",
+        alt: "Xale CRM homepage: 'Turn Meta & WhatsApp enquiries into enrolled students' on a mint panel, beside two phones showing the Xale app's follow-ups and call analytics",
+        caption: "Xale, where Clarix's team works its leads. xale.in, October 2026",
         live: "xale",
       },
       second: {
@@ -1311,12 +1409,59 @@ const clarix: CaseStudy = {
       page: "/blog/clarix-kerala-best-bca-kannur",
       checked: CHECKED,
     },
-    { query: "best bca colleges in kerala", engine: "Google India", result: REPORTED, status: "reported" },
+    // Screenshot 2 of 2 Oct 2026 shows the top of the results: a position
+    {
+      query: "best bca colleges in kerala",
+      engine: "Google",
+      result: "#2 on Google",
+      status: "verified",
+      position: 2,
+      page: "/blog/clarix-kerala-best-bca-kerala-complete",
+      evidence: serp(
+        "clarix",
+        "best bca colleges in kerala",
+        "10:16",
+        615,
+        "Google results for “best bca colleges in kerala”: a CollegeBatch list of top BCA colleges in Kerala first, then Clarix Education's guide to the best BCA colleges in Kerala for 2026, with rankings, second",
+      ),
+    },
+    // Screenshots 3 and 4 were scrolled: first page, no position. In 3, the result above Clarix's
+    // that the crop blurs is a Campusways page (never connected with Clarix here)
+    {
+      query: "best bba colleges in kerala",
+      engine: "Google",
+      result: FIRST_PAGE,
+      status: "verified",
+      page: "/blog/clarix-seo-best-bba-colleges-kerala",
+      note: "One other result above Clarix's is blurred in the screenshot.",
+      evidence: serp(
+        "clarix",
+        "best bba colleges in kerala",
+        "10:17",
+        826,
+        "Google results for “best bba colleges in kerala”: the end of an ad, a blurred result and a Dcsmat page, then Clarix Education's guide to the best BBA colleges in Kerala for 2026, with its top picks and rankings",
+      ),
+    },
+    {
+      query: "best college for work integrated bca",
+      engine: "Google",
+      result: FIRST_PAGE,
+      status: "verified",
+      page: "/blog/clarix-seo-best-bca-colleges-calicut",
+      note: "The page that ranked is Clarix's Calicut BCA guide.",
+      evidence: serp(
+        "clarix",
+        "best college for work integrated bca",
+        "10:17",
+        1109,
+        "Google results for “best college for work integrated bca”: the end of an AI Overview, a BGU Bhubaneswar page and four People also ask questions, then Clarix Education's guide to the best BCA colleges in Calicut for 2026",
+      ),
+    },
     { query: "best bca colleges in hyderabad", engine: "Google India", result: REPORTED, status: "reported" },
   ],
   proofTitle: "#1 for “best BCA colleges in Trivandrum”, and top ten for nine more.",
   proofNote:
-    "Checked rows are our own search on 28 Sep 2026 across 40+ course-and-city queries, with a US-based web index, not Google India, which differs by city and device. Positions are the order the tool returned. Rankings move daily. Reported rows are what our team has seen on Google, not part of our dated check. The channel counts were read from Clarix's public YouTube and Instagram on 30 Sep 2026 (dates in IST): they count what Clarix published, not views or results. The 360-degree scope is as reported by our team. Clarix's own figures on its site aren't repeated here, and we don't publish its enquiry or admission numbers.",
+    "Checked rows are our own search on 28 Sep 2026 across 40+ course-and-city queries, with a US-based web index, not Google India, which differs by city and device. Positions are the order the tool returned. The three Google rows are screenshots of our own searches from Kerala on 2 Oct 2026 (Chrome on a laptop, signed in): the first shows the top of the results, so it gives a position; the other two were scrolled, so they show the first page, not a position. Signed-in results can differ by person, place and day, and rankings move daily. The reported row is what our team has seen on Google, with no dated check or screenshot yet. The channel counts were read from Clarix's public YouTube and Instagram on 30 Sep 2026 (dates in IST): they count what Clarix published, not views or results. The 360-degree scope is as reported by our team. Clarix's own figures on its site aren't repeated here, and we don't publish its enquiry or admission numbers.",
   cta: {
     eyebrow: "Education marketing",
     // short words, like the other CTA titles: a long bound pair ("admissions season?") ran under the band's images at 1440
@@ -1339,7 +1484,7 @@ const clarix: CaseStudy = {
     address: { locality: "Kochi", region: "Kerala", country: "IN" },
   },
   published: "2026-09-29",
-  modified: "2026-09-30",
+  modified: "2026-10-02",
 };
 
 /* ———————————————————————— DiYES International School ———————————————————————— */
@@ -1396,6 +1541,7 @@ const diyes: CaseStudy = {
     alt: "DiYES International School admissions page: the curriculum took 5 years to build, your child gets it from day one",
     caption: `${DIYES_PAGE}, September 2026`,
     position: "left top",
+    live: "diyes",
   },
   heroSide: {
     src: "/case-studies/diyes/diyes-hero-mobile.webp",
@@ -1404,6 +1550,7 @@ const diyes: CaseStudy = {
     kind: "screenshot",
     alt: "The DiYES admissions page on a phone, with a Call Now, WhatsApp and Enquire bar",
     caption: "The same page on a phone",
+    live: "diyes",
   },
   cover: {
     src: "/case-studies/diyes/diyes-hero-desktop.webp",
@@ -1412,6 +1559,7 @@ const diyes: CaseStudy = {
     kind: "screenshot",
     alt: "DiYES International School admissions landing page on desktop",
     position: "left top",
+    live: "diyes",
   },
   chapters: [
     {
@@ -1767,8 +1915,8 @@ const vona: CaseStudy = {
         width: 1440,
         height: 900,
         kind: "screenshot",
-        alt: "Xale CRM homepage: turn Meta and WhatsApp enquiries into enrolled students",
-        caption: "Xale, the CRM where VONA's leads were managed. xale.in, September 2026",
+        alt: "Xale CRM homepage: 'Turn Meta & WhatsApp enquiries into enrolled students' on a mint panel, beside two phones showing the Xale app's follow-ups and call analytics",
+        caption: "Xale, the CRM where VONA's leads were managed. xale.in, October 2026",
         live: "xale",
       },
       second: {
@@ -2265,7 +2413,8 @@ const CLD_VIDEO = "https://res.cloudinary.com/dihhxzfq3/video/upload";
  * image loader adds format and width). Width 540 for the 9:16 reels.
  * Phones get the first 5 seconds at no more than 540 wide (`phone`), so a
  * full scroll stays within 1.5 MB of video (MOBILE-DESIGN-PLAN §7) in the
- * MP4 Safari gets as well as the WebM Chrome gets.
+ * MP4 Safari gets as well as the WebM Chrome gets. Opened, the film viewer
+ * plays the whole reel with its sound (`watch`: the original upload).
  */
 const skyReel = (
   key: MediaKey,
@@ -2279,6 +2428,7 @@ const skyReel = (
     poster: `${CLD_VIDEO}/so_1/${item.path.replace(/\.mp4$/, ".jpg")}`,
     width,
     height: Math.round(width / item.ratio),
+    watch: cldFilm(item),
     ...r,
   };
 };
@@ -2444,6 +2594,7 @@ const skymark: CaseStudy = {
           title: "The conclave film",
           caption: "Students in a hotel ballroom, university banners along the walls and a speaker on stage.",
           meta: "Event film · muted preview",
+          watch: { ...cldFilm(media.reelEvent), line: "Event film" },
           alt: "A study abroad conclave in a hotel ballroom: rows of students facing a speaker on stage, with university banners along the walls and a Skymark watermark",
         },
         // 720, not 960: it never shows wider than about 750 CSS px, and phones keep inner pages at 1.5 MB of video or less
@@ -2478,8 +2629,8 @@ const skymark: CaseStudy = {
         width: 1440,
         height: 900,
         kind: "screenshot",
-        alt: "Xale CRM homepage: turn Meta and WhatsApp enquiries into enrolled students",
-        caption: "Xale, the CRM Skymark runs on today. xale.in, September 2026",
+        alt: "Xale CRM homepage: 'Turn Meta & WhatsApp enquiries into enrolled students' on a mint panel, beside two phones showing the Xale app's follow-ups and call analytics",
+        caption: "Xale, the CRM Skymark runs on today. xale.in, October 2026",
         live: "xale",
       },
       second: {
@@ -3376,12 +3527,14 @@ const bigDeals: CaseStudy = {
             title: "Prestige Ocean Pearl, West Hill",
             caption: "The experience centre and its scale model, with “530 Apartments” on screen.",
             meta: "Big Deals' reel · 11 Apr 2026 · 70,116 plays",
+            seconds: 10,
             alt: "A presenter shows a visitor the scale model of Prestige Ocean Pearl's towers in its experience centre in Kozhikode, under the label 530 Apartments",
           }),
           bdReel("sobha-bellevue-2026-09-22", {
             title: "Sobha Bellevue, Feroke",
             caption: "The plot above the Chaliyar, with the Feroke bridge behind.",
             meta: "Big Deals' reel · 22 Sep 2026 · 7,091 plays",
+            seconds: 7,
             alt: "Two presenters on the Sobha Bellevue site in Feroke, with the Chaliyar river and the Feroke bridge behind them",
           }),
         ],
@@ -3957,7 +4110,7 @@ const reelsbuddy: CaseStudy = {
       eyebrow: "Search",
       title: "Built to be found for “best reel creation agency in Kerala”.",
       body:
-        "The homepage is built around one search. Its title, H1, meta description and local-business schema all target “best reel creation agency in Kerala”, with Calicut and Kochi variants, opening hours and the HiLITE Business Park address. Our team reports it ranking for that search on Google.",
+        "The homepage is built around one search. Its title, H1, meta description and local-business schema all target “best reel creation agency in Kerala”, with Calicut and Kochi variants, opening hours and the HiLITE Business Park address.\n\nOn 2 Oct 2026, a Google search from Kerala showed reelsbuddy.co.in as the first result, and the AI Overview under it named ReelsBuddy first. The screenshot is in the proof below.",
       image: {
         src: "/case-studies/reelsbuddy/site-offers-presenters-desktop.webp",
         width: 2000,
@@ -4097,24 +4250,36 @@ const reelsbuddy: CaseStudy = {
   ],
   statsTitle: "ReelsBuddy's own figures, then counts read from the ERP's dashboards",
   rankings: [
+    // Screenshot 1 of 2 Oct 2026 shows the top of the results: a position
     {
       query: "best reel creation agency in kerala",
-      engine: "Google India",
-      result: REPORTED,
-      status: "reported",
-      note: "The homepage title, H1, description and schema all target this search (checked 28 Sep 2026).",
+      engine: "Google",
+      result: "#1 on Google",
+      status: "verified",
+      position: 1,
+      page: "/",
+      // the snippet's "with 1000+ projects" is ReelsBuddy's own, unconfirmed figure (reelsbuddy.md §5 Q3), hidden
+      // here as on the capture and share card (PENDING #6 has the decision; the evidence README has the blur box)
+      note: "Also named first in Google's AI Overview. Part of ReelsBuddy's own snippet, a figure we have not confirmed, is blurred.",
+      evidence: serp(
+        "reelsbuddy",
+        "best reel creation agency in kerala",
+        "10:15",
+        871,
+        "Google results for “best reel creation agency in kerala”, searched from Kerala: reelsbuddy.co.in is the first result, with part of its snippet blurred, and the AI Overview under it names ReelsBuddy, in Calicut, first among the top reel creation and video agencies in Kerala",
+      ),
     },
   ],
   proofTitle: "Busy enough to need its own ERP.",
   proofNote:
-    "“500+ videos a month” (the only basis for ReelsBuddy's own “biggest by volume” description; we have not compared it with other agencies' output) and “50+ presenters” are ReelsBuddy's own figures; ₹1,999 is from its public menu. The other counts are read from the ERP's dashboards on 28 Sep 2026: “389” counts only videos on deals sold 1–28 Sep, and “3,775” every video on a sold deal, all time; “423” counts only the cards on the live production board that day. The ranking is reported by our team, not part of our dated check. Rankings move daily.",
+    "“500+ videos a month” (the only basis for ReelsBuddy's own “biggest by volume” description; we have not compared it with other agencies' output) and “50+ presenters” are ReelsBuddy's own figures; ₹1,999 is from its public menu. The other counts are read from the ERP's dashboards on 28 Sep 2026: “389” counts only videos on deals sold 1–28 Sep, and “3,775” every video on a sold deal, all time; “423” counts only the cards on the live production board that day. The Google row is a screenshot of our own search from Kerala on 2 Oct 2026, at 10:15 IST (Chrome on a laptop, signed in); signed-in results can differ by person, place and day, and rankings move daily.",
   cta: {
     eyebrow: "Outgrown spreadsheets?",
     title: "Want an ERP like this for your business?",
     lead: "We build ERPs, CRMs and internal tools for teams that have outgrown spreadsheets, designed for phones and built around how you already work.",
   },
   published: "2026-09-29",
-  modified: "2026-09-30",
+  modified: "2026-10-02",
 };
 
 /* ———————————————————————— ZAJEL (UAE, ongoing) ———————————————————————— */
@@ -4122,6 +4287,12 @@ const reelsbuddy: CaseStudy = {
 /** Date of our captures and public reads: the new website's preview, the app stores, Google Maps (docs/research/zajel.md) */
 const ZJ_CHECKED = "30 Sep 2026";
 const ZJ_DIR = "/case-studies/zajel";
+
+/** The film viewer's copy of one of our AI films (ai-videos.ts `film`), for a preview cut from it */
+const aiWatch = (id: string, line: string): CaseReel["watch"] => {
+  const v = aiVideos.find((x) => x.id === id);
+  return v?.film ? { src: v.film, ...FILM_SIZE[v.format], seconds: v.length, ai: true, line } : undefined;
+};
 
 /** A page of the new ZAJEL website at phone width (390 × 693 at 2x, 9:16), captured from its preview */
 const zjPhone = (file: string, alt: string, caption: string): CaseImage => ({
@@ -4268,6 +4439,7 @@ const zajel: CaseStudy = {
         caption: "A brand film for ZAJEL, made with AI",
         meta: "Muted preview · the whole film runs 32 seconds",
         alt: "A green ZAJEL van on a Dubai highway at sunset, with the city skyline and Burj Khalifa behind: the opening of the AI film",
+        watch: aiWatch("every-city-has-its-rhythm", "Brand film"),
       },
       link: { href: "/ai-videos", label: "Watch it on our AI videos page" },
     },
@@ -4564,6 +4736,9 @@ const tasheel: CaseStudy = {
         kind: "screenshot",
         alt: "A frame from a presenter reel: an adult presenter on a dark studio set with a Malayalam caption",
         caption: "a presenter reel we shot for the academy",
+        // the caption sits at 11 to 19% of the frame's height: a crop from the top keeps both lines
+        // whole, under a tile's top chip, with the presenter below them (menu, wall and sliders crop it)
+        position: "center top",
       },
     },
     {
@@ -4798,6 +4973,12 @@ export function getCaseStudy(slug: string): CaseStudy | undefined {
 
 export const caseStudyPath = (slug: CaseStudySlug) => `/case-studies/${slug}`;
 
+// A "verified" row without its screenshot would print a claim with no proof: fail the build instead
+for (const c of caseStudies)
+  for (const r of c.rankings)
+    if (r.status === "verified" && !r.evidence)
+      throw new Error(`case-studies.ts: ${c.slug}, "${r.query}" is "verified" but has no evidence screenshot`);
+
 /** Short blurbs for the home "From the house of Marketlube" section */
 export interface HomeProofItem {
   slug: CaseStudySlug;
@@ -4807,6 +4988,8 @@ export interface HomeProofItem {
   line: string;
   /** Big-type proof: the number/word + what it refers to + its source */
   proof: { big: string; what: string; source: string };
+  /** A ranking a dated screenshot shows (a "verified" row of the case study), with where and when: rendered small */
+  verified?: string;
   /** Founder's claim, labelled — rendered small */
   reported?: string;
   image: CaseImage;
@@ -4838,7 +5021,7 @@ export const homeProof: HomeProofItem[] = [
     name: "ReelsBuddy",
     line: "Our own brand, which calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure) from ₹1,999, run on the ERP we built.",
     proof: { big: "500+", what: "videos produced a month", source: "ReelsBuddy, Sep 2026" },
-    reported: "Reported by our team: “best reel creation agency in kerala” on Google.",
+    verified: "Seen on Google from Kerala, 2 Oct 2026: #1 for “best reel creation agency in kerala”, and named first in Google's AI Overview.",
     image: reelsbuddy.cover,
     color: reelsbuddy.color,
     ink: reelsbuddy.ink,
@@ -4854,7 +5037,10 @@ export const homeProof: HomeProofItem[] = [
       what: "best bca colleges in trivandrum",
       source: "Our search check, 28 Sep 2026 · US web index",
     },
-    reported: "Also reported by our team: “best bca colleges in kerala” and “in hyderabad” on Google.",
+    verified: "Seen on Google from Kerala, 2 Oct 2026: #2 for “best bca colleges in kerala”.",
+    // runs on from the verified line (ProofStory), so the card keeps its height on phones
+    // no position: the team reported only that it ranks there (no screenshot yet, PENDING #6)
+    reported: "Reported by our team: it ranks “in hyderabad” too.",
     image: clarix.cover,
     color: clarix.color,
     ink: clarix.ink,

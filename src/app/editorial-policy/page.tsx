@@ -23,7 +23,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { provenanceLine } from "@/components/blog/meta";
 import { AUTHOR_KEYS, authors, site } from "@/content/site";
-import { ORG_ID, SITE_URL, WEBSITE_ID, buildMetadata } from "@/lib/seo";
+import { ORG_ID, SITE_URL, WEBSITE_ID, buildMetadata, isoDate } from "@/lib/seo";
 
 const PATH = "/editorial-policy";
 const TITLE = "Editorial Policy: How We Write and Check Posts";
@@ -190,7 +190,7 @@ function webPageJsonLd() {
     name: TITLE,
     description: DESCRIPTION,
     inLanguage: "en-IN",
-    dateModified: UPDATED.iso,
+    dateModified: isoDate(UPDATED.iso),
     isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORG_ID },
   };

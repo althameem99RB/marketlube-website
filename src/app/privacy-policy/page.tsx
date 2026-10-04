@@ -1,12 +1,19 @@
 /**
  * /privacy-policy — plain-English privacy notice. Readable 68ch prose with
  * a sticky contents rail on desktop and a "short version" block up top (flat cream, ink type).
- * Covers the contact form (incl. the source/UTM data it carries), Resend
- * email delivery, the optional lead register, Google Analytics 4 and
- * Microsoft Clarity behind the consent banner (withdrawal via "Cookie
+ * Covers the contact form, the optional lead register, Google Analytics 4
+ * and Microsoft Clarity behind the consent banner (withdrawal via "Cookie
  * settings"), the legal basis (consent under India's DPDP Act 2023 and the
  * UAE PDPL) and retention (SEO-BUILD-BRIEF A7). Address from site.address,
  * the master NAP. Schema: WebPage in the /#website node (+ BreadcrumbList).
+ * How the form's brief reaches us follows site.contact.mode (`WA` below):
+ *  · "whatsapp" (since 2 Oct 2026): nothing goes to our server; the
+ *    visitor's WhatsApp (Meta) carries the brief, with a "Page:" path, and
+ *    "Prefer email?" opens their own email app;
+ *  · "email": our server forwards it through Resend, with the session's
+ *    source data (UTM tags, click IDs, referrer, landing page) and a
+ *    register row; the in-memory IP rate limit applies.
+ * Switching the mode switches those passages; bump UPDATED when it ships.
  * UPDATED is the real date of the last change — bump it with every edit.
  * JSX drops a leading space on multi-line text after an inline tag in this
  * toolchain — hence the explicit {" "}.
@@ -17,14 +24,16 @@ import { Check } from "lucide-react";
 import { DisplayTitle } from "@/components/sections/PageHero";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ORG_ID, SITE_URL, WEBSITE_ID, buildMetadata } from "@/lib/seo";
+import { ORG_ID, SITE_URL, WEBSITE_ID, buildMetadata, isoDate } from "@/lib/seo";
 import { site } from "@/content/site";
 
 const PATH = "/privacy-policy";
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
   "How Marketlube collects, uses and protects personal data from our website and contact form under India's DPDP Act 2023 and the UAE PDPL, in plain English.";
-const UPDATED = { iso: "2026-09-30", label: "30 September 2026" };
+const UPDATED = { iso: "2026-10-02", label: "2 October 2026" };
+/** The contact form hands the brief to WhatsApp (site.contact.mode): see the header */
+const WA = site.contact.mode === "whatsapp";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -66,18 +75,32 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
           so the right strategist replies. If you email or WhatsApp us, we receive whatever you include in those
           messages.
         </p>
+        {WA ? (
+          <p>
+            <strong>Where your visit came from.</strong>{" "}Your brief also names a page of this site you visited
+            before the contact page (its address only), so we know what you were reading. Your browser keeps where
+            your visit started (the campaign tags in the link you arrived on, such as UTM parameters and ad click IDs,
+            the website that referred you and the first page you landed on) in session storage only until you close
+            the tab. Of that, only the first page&apos;s address, without any tags, can go into your brief; the
+            campaign tags and the referring website never do. We never use it to profile you.
+          </p>
+        ) : (
+          <p>
+            <strong>Where your visit came from.</strong>{" "}When you send the form, it also carries where your visit
+            started: the campaign tags in the link you arrived on (UTM parameters and ad click IDs such as gclid or
+            fbclid), the website that referred you, the first page you landed on and the page you sent the form from.
+            Your browser holds this in session storage only until you close the tab. We keep it with your enquiry so
+            we can see which channels bring real enquiries and spend our own marketing budget where it works. We
+            never use it to profile you.
+          </p>
+        )}
         <p>
-          <strong>Where your visit came from.</strong>{" "}When you send the form, it also carries where your visit
-          started: the campaign tags in the link you arrived on (UTM parameters and ad click IDs such as gclid or
-          fbclid), the website that referred you, the first page you landed on and the page you sent the form from.
-          Your browser holds this in session storage only until you close the tab. We keep it with your enquiry so
-          we can see which channels bring real enquiries and spend our own marketing budget where it works. We never
-          use it to profile you.
-        </p>
-        <p>
-          <strong>Technical data.</strong>{" "}To stop spam, the IP address behind each form submission is held briefly
-          in server memory and is never written to a database. Like every website, our hosting provider keeps
-          standard server logs (IP address, browser type, pages requested, time) for security and troubleshooting.
+          <strong>Technical data.</strong>{" "}
+          {WA
+            ? null
+            : "To stop spam, the IP address behind each form submission is held briefly in server memory and is never written to a database. "}
+          Like every website, our hosting provider keeps standard server logs (IP address, browser type, pages
+          requested, time) for security and troubleshooting.
         </p>
         <p>
           <strong>Analytics data.</strong>{" "}Only if you accept analytics cookies: how the site is used, and
@@ -119,7 +142,31 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
   {
     id: "email-delivery",
     title: "How form submissions reach us",
-    body: (
+    body: WA ? (
+      <>
+        <p>
+          When you send the contact form, nothing you typed goes to our server. Your browser opens WhatsApp with your
+          brief typed in, and it reaches us only when you press send there. WhatsApp (Meta) delivers that message under
+          its own{" "}
+          <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+            privacy policy
+          </a>
+          , and shows us the number and profile name of the WhatsApp account you send it from. If you choose
+          &ldquo;Prefer email?&rdquo; instead, your own email app opens with the same brief, addressed to{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a>, and it reaches us when you send it.
+        </p>
+        <p>
+          Once it arrives, your brief sits in our business WhatsApp or our inbox, which only the people handling new
+          enquiries can access.
+        </p>
+        <p>
+          <strong>Lead register.</strong>{" "}We may also log each enquiry as one row in a lead register, with the
+          details of your brief, so no enquiry slips through. The register is a spreadsheet in our own business
+          account (for example Google Sheets) and follows the same access limits and retention as our WhatsApp and
+          inbox.
+        </p>
+      </>
+    ) : (
       <>
         <p>
           When you submit the contact form, our server checks it and forwards it to our team inbox as an email
@@ -162,8 +209,10 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
         <ul>
           <li>
             <strong>Google Analytics 4</strong>{" "}(Google LLC) counts visits, shows which pages are read and where
-            visitors come from, and records when a brief is sent or a WhatsApp, call or email link is clicked. It
-            sets cookies that don&apos;t identify you by name, and we don&apos;t use it for advertising profiles.
+            visitors come from, and records when{" "}
+            {WA ? "the contact form opens WhatsApp" : "a brief is sent"}
+            {" "}or a WhatsApp, call or email link is clicked. It sets cookies that don&apos;t identify you by name,
+            and we don&apos;t use it for advertising profiles.
           </li>
           <li>
             <strong>Microsoft Clarity</strong>{" "}(Microsoft Corporation) shows heatmaps and session replays so we
@@ -197,7 +246,11 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
         <p>We share personal data only with service providers who help us run the site and reply to you:</p>
         <ul>
           <li>our website hosting provider;</li>
-          <li>Resend, for delivering form submissions by email;</li>
+          <li>
+            {WA
+              ? "WhatsApp (Meta), which carries the brief you send from the contact form;"
+              : "Resend, for delivering form submissions by email;"}
+          </li>
           <li>our business email provider, and our spreadsheet provider if the lead register is switched on;</li>
           <li>Google (Analytics 4) and Microsoft (Clarity), only if you accept analytics cookies;</li>
           <li>Cloudinary and Unsplash, which deliver the site&apos;s images, video and photographs.</li>
@@ -268,8 +321,9 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
     title: "Keeping it safe",
     body: (
       <p>
-        The site runs over HTTPS, every submission is validated on our server, and access to enquiries is limited
-        to the people who need it. No system is perfectly secure, so if you think something is wrong, tell us at{" "}
+        The site runs over HTTPS,{WA ? "" : " every submission is validated on our server,"} and access to enquiries
+        is limited to the people who need it. No system is perfectly secure, so if you think something is wrong, tell
+        us at{" "}
         <a href={`mailto:${site.email}`}>{site.email}</a>{" "}and we&apos;ll look into it straight away.
       </p>
     ),
@@ -328,7 +382,7 @@ function webPageJsonLd() {
     name: TITLE,
     description: DESCRIPTION,
     inLanguage: "en-IN",
-    dateModified: UPDATED.iso,
+    dateModified: isoDate(UPDATED.iso),
     isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORG_ID },
   };

@@ -561,6 +561,14 @@ html[data-perf="lite"] .grain::after {
     opacity: 0;
   }
 }
+/* GSAP is fetched after first paint (src/lib/gsap.ts); if that chunk fails
+   to load, what it would have revealed is shown as is */
+:root[data-motion-failed] [data-split] {
+  visibility: visible;
+}
+:root[data-motion-failed] [data-reveal] {
+  opacity: 1;
+}
 
 /* ———————————————— Brand: the living full stop ———————————————— */
 /* The gradient lives on a 5× oversized ::before that *translates* inside the
@@ -823,6 +831,30 @@ html[data-perf="lite"] .grain::after {
   }
 }
 
+/* ———————— First-load deferral on phones (components/case-studies/CvDefer) ————————
+   Blocks below the first screens of the long templates (case-study chapters
+   and the sections after them, /work tiles past the first rows) skip their
+   layout, paint and image loads until they near the screen, on the first
+   load only: CvDefer releases them one by one from the first touch, click,
+   wheel or page scroll (data-cv-on), and all at once on any link click, key
+   press, history step or print (data-cv-done on <html>). --cv-h is a block's
+   placeholder height until it has rendered once; after that the browser
+   keeps its real size. */
+@media (width < 48rem) {
+  :root:not([data-cv-done]) .cv-defer:not([data-cv-on]) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--cv-h, 40rem);
+  }
+  /* content-visibility clips paint at the box's padding edge. A wrapper whose
+     content runs out to the screen edge (the phone rails) or rises into view
+     (the 18 px entrance) gets that room as padding, cancelled by equal
+     negative margins: nothing moves, nothing is clipped. */
+  .cv-bleed {
+    margin: -1.5rem calc(var(--pad-r) * -1) -1.5rem calc(var(--pad-l) * -1);
+    padding: 1.5rem var(--pad-r) 1.5rem var(--pad-l);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -854,6 +886,18 @@ html.lenis body {
 .lenis [data-lenis-prevent-vertical],
 .lenis [data-lenis-prevent-horizontal] {
   overscroll-behavior: contain;
+}
+
+/* The film viewer is open (viewer-state.ts): the page under it holds still, its scrollbar
+   gutter kept so nothing shifts. An attribute and !important, not an inline style, so no
+   other script's write to html's overflow (the header's menu sheet) can undo it. */
+html[data-film-viewer] {
+  overflow: hidden !important;
+  scrollbar-gutter: stable;
+}
+/* a film link whose viewer is on its way (FilmViewerHost: aria-busy until the viewer is up) */
+a[data-film-open][aria-busy="true"] {
+  cursor: progress;
 }
 
 /* ———————————————————————— Long-form prose (blog) ———————————————————————— */

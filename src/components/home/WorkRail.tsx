@@ -8,15 +8,32 @@
  * category and place. The run ends on a flat lime "all work" tile. Cards are
  * server-rendered links; <RailScroller> only adds motion. Hover: image
  * zoom 1.03 + title underline (about 200 ms).
+ *
+ * A website we built comes alive on its card (founder, 30 Sep 2026: "make
+ * these creatives move animated, like website scrolling"): a card whose
+ * project has a site capture (the stores today: Furnixr, The Healthy Sugar
+ * Company) scrolls that site's own page over its still once the page has
+ * loaded (LiveLayer; the still stays the poster and the alt text). One
+ * SiteScrollGroup relay for the rail: one site scrolls at a time, the card
+ * most in view (the one the rail has brought to the middle); the card under
+ * the pointer or keyboard focus scrolls its site at once, whoever's turn it
+ * is, and rests at the end of the page until let go (founder, 2 Oct 2026:
+ * "furnixr website when hovered is not scrolling on its own"); still under
+ * reduced motion; its Pause sits beside the rail's arrows. No hover zoom on
+ * a living card (it would rescale the page).
  */
 import Image from "next/image";
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { RailScroller } from "@/components/home/RailScroller";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { site } from "@/content/site";
-import { cards, type WorkCard } from "@/lib/work-slides";
+import { LiveControl, LiveLayer } from "@/components/case-studies/LiveLayer";
+import { MotionGroup } from "@/components/work-slider/MotionGroup";
+import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
+import { projectsStat } from "@/content/stats";
+import { captureFor, cards, siteProps, type ClientSite, type WorkCard } from "@/lib/work-slides";
 import { unpackSrc } from "@/components/work-slider/pack";
+import { cn } from "@/lib/cn";
 
 /*
  * Card width. Desktop: the 4:3 image is as tall as the pinned viewport
@@ -26,13 +43,24 @@ import { unpackSrc } from "@/components/work-slider/pack";
 const CARD_W = "w-[calc(100vw-5.5rem)] sm:w-[58vw] lg:w-[min(46vw,calc((100svh-470px)*4/3))]";
 const END_W = "w-[calc((100vw-5.5rem)*0.6)] sm:w-[34.8vw] lg:w-[calc(min(46vw,calc((100svh-470px)*4/3))*0.6)]";
 const SIZES = "(min-width: 1024px) 46vw, (min-width: 640px) 58vw, 82vw";
+/**
+ * The living page's width: on a 16:10 desktop the card is held to the
+ * viewport's height (573 px at 1440 x 900, about 40vw), so a Retina screen
+ * takes the 1200 px capture rather than its 1920 px file
+ */
+const LIVE_SIZES = "(min-width: 1024px) 40vw, (min-width: 640px) 58vw, 82vw";
 
-function RailCard({ card }: { card: WorkCard }) {
+function RailCard({ card, live }: { card: WorkCard; live?: ClientSite }) {
   return (
     <li className={`rail-card ${CARD_W} shrink-0 snap-start`}>
       <Link href={card.href} className="group block [outline-offset:6px]">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-surface-1">
-          <div className="absolute inset-0 transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]">
+          <div
+            className={cn(
+              "absolute inset-0",
+              !live && "transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]",
+            )}
+          >
             <Image
               src={unpackSrc(card.image.src)}
               alt={card.image.alt ?? ""}
@@ -42,6 +70,8 @@ function RailCard({ card }: { card: WorkCard }) {
               style={card.image.focus ? { objectPosition: card.image.focus } : undefined}
             />
           </div>
+          {/* the site's own page scrolling over its still, after load (decorative: the still keeps the alt) */}
+          {live && <LiveLayer site={live} sizes={LIVE_SIZES} />}
         </div>
         <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h3 className="text-[clamp(1.25rem,1.1rem+0.55vw,1.625rem)] font-semibold tracking-[-0.025em] text-fg decoration-[1.5px] underline-offset-[5px] group-hover:underline group-focus-visible:underline">
@@ -56,14 +86,14 @@ function RailCard({ card }: { card: WorkCard }) {
 }
 
 function EndTile() {
-  const [projects] = site.stats;
+  const projects = projectsStat;
   return (
     <li className={`rail-card ${END_W} shrink-0 snap-start`}>
       <Link
         href="/work"
         className="group @container flex aspect-[4/5] flex-col justify-between rounded-[8px] bg-[#c6f432] p-4 text-[#0b0d12] transition-colors duration-150 [outline-offset:6px] hover:bg-[#d6ff5c] sm:p-5 lg:p-6"
       >
-        {/* "23 published projects" (or the legacy "59+ projects delivered") — the label from site.stats */}
+        {/* "26 portfolio projects", the site-wide number and label (content/stats.ts; the legacy "59+ projects delivered" with SHOW_LEGACY_STATS) */}
         <span className="text-[0.875rem] font-medium leading-snug text-[#0b0d12]/80">
           {projects.value}
           {projects.suffix} {projects.label.toLowerCase()}
@@ -85,11 +115,20 @@ function EndTile() {
   );
 }
 
+/** A card's living page: its project's site capture (captureFor applies the ZAJEL and hold gates) */
+function liveFor(card: WorkCard): ClientSite | undefined {
+  if (!card.href.startsWith("/work/")) return undefined;
+  const cap = captureFor({ project: card.href.slice("/work/".length) });
+  return cap ? siteProps(cap, "desktop") : undefined;
+}
+
 export function WorkRail() {
   const list = cards({ salt: "rail", max: 8, head: 3 });
   if (!list.length) return null;
+  const live = new Map(list.map((c) => [c.id, liveFor(c)]));
+  const anyLive = list.some((c) => live.get(c.id));
 
-  return (
+  const rail = (
     <RailScroller
       count={list.length + 1}
       header={
@@ -100,11 +139,20 @@ export function WorkRail() {
           </p>
         </div>
       }
+      control={anyLive ? <LiveControl /> : undefined}
     >
       {list.map((c) => (
-        <RailCard key={c.id} card={c} />
+        <RailCard key={c.id} card={c} live={live.get(c.id)} />
       ))}
       <EndTile />
     </RailScroller>
+  );
+  // one group: the Pause holds every living card, and one site scrolls at a time
+  return anyLive ? (
+    <MotionGroup>
+      <SiteScrollGroup mode="relay">{rail}</SiteScrollGroup>
+    </MotionGroup>
+  ) : (
+    rail
   );
 }

@@ -1,9 +1,10 @@
 /**
  * Process — "Five steps. No black boxes." A scroll story: sticky header +
  * a plain step index on the left; on the right each step is a chapter —
- * a flat colour block with the step's timing set big, next to pictures of
- * that kind of work (placeholder photos for research and planning, real
- * Marketlube work for create / launch / scale), then the copy.
+ * a flat colour block with the step's timing set big, next to real
+ * Marketlube work of that kind (our dated search and ad checks for
+ * discover, brand-book thinking pages for strategise, then create /
+ * launch / scale), then the copy.
  * ProcessTracker reveals each chapter once and marks the current one
  * (IntersectionObserver only).
  * Below lg (mobile plan §6, home row 8): the same five chapters become a
@@ -19,7 +20,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { RelayGroup } from "@/components/work-slider/RelayGroup";
 import { MotionControl } from "@/components/work-slider/MotionGroup";
-import { deal, sameClient, siteProps, sites, slides, toClient } from "@/lib/work-slides";
+import { checkSlides, deal, library, orderSlides, planSlides, sameClient, siteProps, sites, slides, toClient } from "@/lib/work-slides";
 import { ProcessTracker } from "./ProcessTracker";
 import { StepVisual, STEP_LOOKS, type ProcessFeeds } from "./visuals";
 import { steps } from "./steps";
@@ -39,7 +40,16 @@ function processFeeds(): ProcessFeeds {
     { salt: "create", head: 3, max: 18, perClient: 2 },
   );
   const [wide, a, b] = deal(create, ["wide", "square", "square"]);
-  const scale = slides({ crafts: ["crm", "software", "seo", "ads"] }, { salt: "scale", head: 1, max: 10, perClient: 3 });
+  // research and planning (3 Oct 2026): our dated checks, and the thinking pages of our brand books
+  const discover = orderSlides(checkSlides(), { salt: "discover", head: 1, max: 8, perClient: 3 });
+  const strategise = orderSlides(planSlides(), { salt: "strategise", head: 1, max: 8, perClient: 2 });
+  // a Google result Discover shows never shows again in Scale (the library holds the same screenshots)
+  const checked = new Set(discover.map((x) => x.src));
+  const shown = new Set(library().filter((x) => checked.has(x.src)).map((x) => x.id));
+  const scale = slides(
+    { crafts: ["crm", "software", "seo", "ads"], exclude: shown },
+    { salt: "scale", head: 1, max: 10, perClient: 3 },
+  );
   // "Launch": sites we built and launched (never a design-only site or one not yet launched), to match the caption
   const launched = (c: { work: string }) => /\bbuilt\b|our own/i.test(c.work) && !/not yet launched/i.test(c.work);
   const launch = sites({ kind: "website", salt: "launch", max: 12 }).filter(launched).slice(0, 8);
@@ -49,6 +59,8 @@ function processFeeds(): ProcessFeeds {
     .slice(0, 8);
   const phone = launch[0] ? siteProps(launch[0], "mobile") : undefined;
   return {
+    discover: discover.map((x) => toClient(x, pic)),
+    strategise: strategise.map((x) => toClient(x, pic)),
     create: [wide.map((x) => toClient(x, pic)), a.map((x) => toClient(x, pic)), b.map((x) => toClient(x, pic))],
     scale: scale.map((x) => toClient(x, pic)),
     launch: {

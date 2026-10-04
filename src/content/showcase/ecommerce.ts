@@ -12,12 +12,9 @@
  *   clients' own claims, not ours.
  * - Screenshots were captured 2026-09-28 (public/work/ecommerce/). The long
  *   home captures deliberately end before demo copy and placeholder ratings.
- * - A store whose site is on hold in the capture manifest (src/lib/site-captures.ts
- *   `hold`: Furnixr, whose live store still shows hard-coded reviews, a 4.7/5
- *   rating on every product and "Only 1 left" on every card) is left out of
- *   `realStores` on the live site: no stills, no "Visit store", no card on the
- *   home page or the service page. The review copy keeps it. The hold lifts
- *   with the manifest's, once the founder has had the store fixed.
+ * - Every real store shows on both copies, the home page and the service
+ *   page alike: no store is held back from the live site (founder, 1 Oct
+ *   2026: "dont hold from launch for furnix, no projects need hold back").
  * - `platform` prints only what is confirmed: Proteinuts' Shopify is still
  *   unverified (real.ts `stackUnverified`, PENDING #23), so it reads
  *   "Online store" until the founder confirms the stack.
@@ -31,7 +28,6 @@
  */
 import type { MediaKey } from "@/content/media";
 import { IS_LIVE } from "@/lib/env";
-import { siteCaptures } from "@/lib/site-captures";
 
 /** A capture in /public (known size, so next/image can lay it out) */
 export interface StoreShot {
@@ -174,13 +170,8 @@ const realStoreList: RealStore[] = [
   },
 ];
 
-/** Stores whose site the capture manifest holds off the live site (its `hold`, by store slug or project) */
-const HELD = new Set(siteCaptures.filter((c) => c.hold).flatMap((c) => [c.slug, ...(c.project ? [`/work/${c.project}`] : [])]));
-
-/** What pages render: on the live site, no store that is on hold (Furnixr until its store is fixed) */
-export const realStores: RealStore[] = IS_LIVE
-  ? realStoreList.filter((st) => !HELD.has(st.slug) && !(st.href && HELD.has(st.href)))
-  : realStoreList;
+/** What pages render: every real store, the same on the review copy and the live site */
+export const realStores: RealStore[] = realStoreList;
 
 /* ——————————————————————— Concept stores (proposals, never client work) ——————————————————————— */
 

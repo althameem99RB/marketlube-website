@@ -1,0 +1,27 @@
+/*
+ * Global CSS, not a CSS module (1 Oct 2026, r3-D-1). Rise runs on about 43 routes;
+ * as a module it tied the blog's module CSS to the home page's and other routes' (Turbopack merges
+ * the module CSS of routes that share a module; docs/SEO-BUILD-STATUS.md §5, CSS note).
+ * src/app/layout.tsx loads it once, right after globals.css.
+ * Class names carry the rise- prefix; rise.classes.ts maps the module's old keys.
+ */
+/*
+ * Blog entrance: direct children rise 16px + fade once, 0.55s, a light
+ * 60ms stagger across a row. Only armed hosts hide anything (no JS,
+ * reduced motion and already-on-screen content never blink).
+ */
+.rise-host > * {
+  transition:
+    opacity 0.55s var(--ease-out-quint),
+    transform 0.55s var(--ease-out-quint);
+}
+.rise-host > *:nth-child(3n + 2) {
+  transition-delay: 60ms;
+}
+.rise-host > *:nth-child(3n + 3) {
+  transition-delay: 120ms;
+}
+.rise-host[data-armed]:not([data-in]) > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}

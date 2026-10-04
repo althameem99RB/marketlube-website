@@ -51,6 +51,7 @@ import { cn } from "@/lib/cn";
 import { MegaMenu, preloadDefaults, preloadMenu } from "./MegaMenu";
 import type { MenuKey, NavIndustry, NavMarket, NavPreviews, NavRecent, NavService } from "./navTypes";
 import s from "./header.module.css";
+import { whatsappHrefForPath } from "@/lib/whatsapp";
 
 export type { NavIndustry, NavMarket, NavPreviews, NavRecent, NavService } from "./navTypes";
 
@@ -582,6 +583,8 @@ function MobileSheet({
   recent: NavRecent[];
   isActive: (href: string) => boolean;
 }) {
+  // the WhatsApp button names the page the visitor opened the menu on
+  const pathname = usePathname();
   const [expanded, setExpanded] = useState<SheetSub | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const go = () => onClose(false);
@@ -801,7 +804,7 @@ function MobileSheet({
               All work <ArrowRight aria-hidden className="size-3.5" />
             </Link>
           </div>
-          <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto overflow-y-hidden px-[var(--gutter)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {recent.map((w) => {
               // One height, each card the piece's own shape (0.8 to 1.6): a landscape piece fills
               // its card instead of floating between navy bands in a 4:5 box, and a 1.5 to 1.7
@@ -850,7 +853,7 @@ function MobileSheet({
             Start a project <ArrowRight aria-hidden className="size-4" />
           </Link>
           <a
-            href={site.whatsapp}
+            href={whatsappHrefForPath(pathname)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"

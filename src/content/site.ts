@@ -37,27 +37,37 @@ export const SHOW_LEGACY_STATS = false;
 /**
  * Countable, true numbers (founder default, 30 Sep 2026). Same shape and
  * order as legacyStats: [0] = projects, [1] = brands for every consumer.
- * - 23 = real projects with their own /work page (projects/real.ts
- *   `realProjects`); a literal on purpose (site.ts ships to client bundles),
- *   the SEO lint asserts it matches. (24 until 30 Sep 2026: the Kursii
- *   "product films" page was retired, as those films are Bosq's, and the
- *   Bosq entry's proof lives on /case-studies/bosq, so it has no /work page.)
- * - 30 = the client brands the live site shows as ours, recounted 30 Sep
+ * - 26 "Portfolio projects" = every real project in the /work portfolio
+ *   (its "Real work" grid; never a concept), DERIVED in src/content/stats.ts
+ *   from projects/real.ts. Pages, llms.txt and JSON-LD read that; this
+ *   literal only mirrors it for the modules that still read site.stats,
+ *   because site.ts ships to client bundles and must not import the project
+ *   list. The SEO lint recounts the portfolio from the data and the build
+ *   and fails when this mirror or any page differs. One number site-wide
+ *   since 1 Oct 2026: before, this said "Published projects" and counted
+ *   /work pages only (22: no Bosq, Clarix or Xale, which open their case
+ *   studies, and Furnixr on hold) while the /work hero counted the grid
+ *   (25). No project is held back now (founder, 1 Oct 2026).
+ * - 30 = the client brands the live site shows as ours, recounted 1 Oct
  *   2026 (Phase B N13a): the client of every /work page, case study and brand
  *   study in the sitemaps, plus the "For <brand>" credits on /ai-videos. 29
  *   are named; the Branch Accounts CRM's client is withheld but has its own
- *   page. Our own products (Xale, ReelsBuddy), the mixed Brand Reels and the
- *   Welt proposal don't count. The SEO lint recounts it from the build and
- *   fails when they differ. (23 until 30 Sep 2026: the old site's figure,
- *   which the clients the site names had overtaken.)
+ *   page. Furnixr counts again since its hold was lifted (1 Oct 2026, 20:04;
+ *   29 while it was held). Our own products (Xale, ReelsBuddy), the mixed
+ *   Brand Reels and the Welt proposal don't count. The SEO lint recounts it
+ *   from the build and fails when they differ. (23 until 30 Sep 2026: the
+ *   old site's figure, which the clients the site names had overtaken.)
  * - 2022 = founding year (site.founded). 14 = entries in services.ts.
  */
 export const countableStats: readonly SiteStat[] = [
-  { value: 23, suffix: "", label: "Published projects" },
+  { value: 26, suffix: "", label: "Portfolio projects" },
   { value: 30, suffix: "", label: "Brands partnered" },
   { value: 2022, suffix: "", label: "Growth partner since" },
   { value: 14, suffix: "", label: "Services" },
 ];
+
+/** Where the /contact form's Send goes: see `site.contact.mode` */
+export type ContactMode = "whatsapp" | "email";
 
 export const site = {
   name: "Marketlube",
@@ -70,6 +80,23 @@ export const site = {
   phone: "+91 90616 63675",
   phoneHref: "tel:+919061663675",
   whatsapp: "https://wa.me/919061663675",
+  /**
+   * The /contact form's Send, one line to switch (founder, 2 Oct 2026: "for
+   * forms, instead of submit to mail, when clicked on submit, give that
+   * enquiry to whatsapp with all details and services from the form").
+   *  · "whatsapp" (now, while no mail line is set up): Send opens WhatsApp to
+   *    `whatsapp` above with the whole brief typed in, and the visitor presses
+   *    send there. Nothing goes to our server; the page shows "Open WhatsApp"
+   *    and "Prefer email?" (a pre-filled mailto) in case nothing opened.
+   *  · "email": Send posts the brief to /api/contact (Resend), and offers it
+   *    pre-filled on WhatsApp and email when the server can't send. Switch
+   *    back once RESEND_API_KEY and CONTACT_FROM_EMAIL are set in Production.
+   * The /contact copy (Send label, "What happens next") and the privacy
+   * policy's form passages (how a brief reaches us, what it carries, who
+   * handles it) follow this setting; bump the policy's UPDATED date when a
+   * switch ships.
+   */
+  contact: { mode: "whatsapp" as ContactMode },
   founded: 2022,
   /**
    * Master NAP (BRIEF A5, PRACTICES §1.6): matches the "Marketlube" Maps
@@ -194,6 +221,10 @@ export interface Author {
   image?: string;
   /** Profiles that identify the person (LinkedIn…), once confirmed */
   sameAs: readonly string[];
+  /** Person markup `description`: one line from the person page's own copy (src/app/people/_lib/profile.ts) */
+  description: string;
+  /** Person markup `knowsAbout`: the subjects of the posts the person is bylined on (src/content/blog), never a credential */
+  knowsAbout: readonly string[];
 }
 
 /** Keys a post's `author:` frontmatter may use (the post validator mirrors this list) */
@@ -209,9 +240,14 @@ export const authors: Record<(typeof AUTHOR_KEYS)[number], Author> = {
     url: "/people/althameem-ali",
     id: "https://marketlube.in/#founder",
     page: true,
-    rankingProof: false,
+    // 2 Oct 2026: the dated "Seen on Google" screenshots are linked on all three studies
+    rankingProof: true,
     image: undefined,
     sameAs: [],
+    description: `Co-founder of Marketlube, the growth partner in Calicut (Kozhikode), Kerala, that he started with Fidal P in ${site.founded}. His posts cover SEO and AI search, performance marketing, CRMs and websites.`,
+    // one of his posts behind each: the map-pack and GEO guides, the ads and cost-per-lead guides, the
+    // restaurant and short-form video plans, the CRM guides, the website cost and store guides
+    knowsAbout: ["Search engine optimisation", "Generative engine optimisation", "Local SEO", "Performance marketing", "Social media marketing", "CRM", "Website development"],
   },
   "fidal-p": {
     name: "Fidal P",
@@ -222,6 +258,9 @@ export const authors: Record<(typeof AUTHOR_KEYS)[number], Author> = {
     id: "https://marketlube.in/people/fidal-p#person",
     page: true,
     sameAs: [],
+    // the second sentence is his person page's own (profile.ts)
+    description: `Co-founder of Marketlube, the growth partner in Calicut (Kozhikode), Kerala, that he started with Althameem Ali in ${site.founded}. His posts cover what branding costs, when to rebrand and how to take a pack to the Gulf.`,
+    knowsAbout: ["Branding", "Brand identity", "Rebranding", "Packaging design"],
   },
 };
 

@@ -20,15 +20,25 @@
  * filter change swaps the list and fades it in with one CSS keyframe;
  * tiles rise once on first sight via a single IntersectionObserver that
  * never reads layout; images are lazy with slot-accurate `sizes`.
+ *
+ * Websites we built (the stores, Xale's and Clarix's ranking pages, the
+ * Skymark design) come alive in the "Real work" grid: their page scrolls
+ * over the tile's still after load (`live`, a server-rendered LiveSlot),
+ * one tile at a time and only in view, with the grid's quiet Pause in the
+ * section's header line. The island loads its runtime only then
+ * (LiveStillIsland), and remounts with a filter change.
  */
-import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
+import { Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Link from "@/components/ui/IntentLink";
 import { useSearchParams } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { ArrowRight, ChevronDown, X } from "lucide-react";
 import { ScrollTrigger } from "@/lib/gsap";
+import { LivePause } from "@/components/work-slider/LiveStill";
+import { LiveStillIsland } from "@/components/work-slider/LiveStillIsland";
 import { ProjectTile, type ProjectTileData } from "@/app/work/_components/ProjectTile";
 import { IndexList } from "@/app/work/_components/IndexList";
+import { CvDefer } from "@/components/case-studies/CvDefer";
 import { ChipRail, IndustryMenu, ViewToggle, type CountedOption, type WorkView } from "@/app/work/_components/FilterBar";
 import { Button } from "@/components/ui/Button";
 import { useHeaderHidden } from "@/components/layout/useHeaderHidden";
@@ -42,6 +52,8 @@ export interface ExplorerItem extends ProjectTileData {
   industryLabel: string;
   /** server-rendered cover (poster for reels) — reused by the grid tile and the index preview */
   art: ReactNode;
+  /** a website we built, alive over the grid tile's cover (server-rendered LiveSlot) */
+  live?: ReactNode;
 }
 
 export interface FilterOption {
@@ -71,11 +83,19 @@ const DEFAULTS: FilterState = { type: "", industry: "", view: "grid" };
 /** Index view pages in bigger batches; the grid shows all client work + one concept cycle */
 const PAGE = 30;
 
+/** Phones, first load: tiles from this one on lay out and load as they near the screen (CvDefer) */
+const DEFER_FROM = 5;
+const TILE_H = { "--cv-h": "18rem" } as CSSProperties;
+const DIVES_H = { "--cv-h": "40rem" } as CSSProperties;
+
 export function WorkExplorer(props: ExplorerProps) {
   return (
-    <Suspense fallback={<ExplorerView {...props} state={DEFAULTS} />}>
-      <ExplorerFromUrl {...props} />
-    </Suspense>
+    <>
+      <CvDefer />
+      <Suspense fallback={<ExplorerView {...props} state={DEFAULTS} />}>
+        <ExplorerFromUrl {...props} />
+      </Suspense>
+    </>
   );
 }
 
@@ -259,7 +279,14 @@ function ExplorerView({ items, categories, industries, interlude, state }: Explo
                 items={realItems}
               />
             )}
-            {interlude && <div className={cn(realItems.length > 0 && "mt-14 md:mt-28")}>{interlude}</div>}
+            {interlude && (
+              <div className={cn(realItems.length > 0 && "mt-14 md:mt-28")}>
+                {/* phones, first load: lays out and loads as it nears the screen (CvDefer); its rail bleeds, so the box does */}
+                <div className="cv-defer cv-bleed" style={DIVES_H}>
+                  {interlude}
+                </div>
+              </div>
+            )}
             {conceptShown.length > 0 && (
               <ArchiveSection
                 kind="concept"
@@ -363,23 +390,39 @@ function ArchiveSection({
     return () => io.disconnect();
   }, [key]);
 
+  // websites we built among the tiles: they scroll over their stills, one at a time, under one Pause
+  const living = kind === "real" && items.some((i) => i.live);
+  const noteLine = <p className="max-w-[60ch] text-[0.875rem] leading-snug text-fg-3">{note}</p>;
   const header = (
     <>
       <h3 className="text-[1.125rem] font-medium tracking-[-0.01em] text-fg md:text-[1.25rem]">
         {title} <span className="tnum ml-1 text-fg-3">{count}</span>
       </h3>
-      <p className="max-w-[60ch] text-[0.875rem] leading-snug text-fg-3">{note}</p>
+      {living ? (
+        // the Pause ends the note's line (its width reserved from the first paint, so nothing moves)
+        <div className="flex items-center justify-between gap-6">
+          {noteLine}
+          <LivePause label="the site previews in this grid" />
+        </div>
+      ) : (
+        noteLine
+      )}
     </>
   );
   const grid = (
     <ul ref={ref} className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-12 md:gap-x-5 md:gap-y-12 lg:gap-x-6">
-      {placed.map((p) =>
+      {placed.map((p, n) =>
         isFiller(p) ? (
-          <li key={`filler-${kind}`} data-tile className={p.cell}>
+          <li
+            key={`filler-${kind}`}
+            data-tile
+            className={cn(p.cell, n >= DEFER_FROM && "cv-defer")}
+            style={n >= DEFER_FROM ? TILE_H : undefined}
+          >
             <FillerTile p={p} kind={kind} />
           </li>
         ) : (
-          <ArchiveCell key={p.item.slug} p={p} />
+          <ArchiveCell key={p.item.slug} p={p} defer={n >= DEFER_FROM} />
         ),
       )}
     </ul>
@@ -388,12 +431,14 @@ function ArchiveSection({
 
   if (kind === "real") {
     return (
-      <section aria-label={label} className={className}>
+      <section aria-label={label} className={className} data-live-group={living ? "" : undefined}>
         <div className="mb-6 flex flex-col gap-1 border-t border-line pt-4 md:mb-9 md:flex-row md:items-baseline md:justify-between md:gap-8">
           {header}
         </div>
         {grid}
         {more}
+        {/* a new list (a filter change) is a new set of living tiles: the island starts over */}
+        {living && <LiveStillIsland key={key} />}
       </section>
     );
   }
@@ -427,12 +472,13 @@ function ArchiveSection({
   );
 }
 
-function ArchiveCell({ p }: { p: Placed<ExplorerItem> }) {
+function ArchiveCell({ p, defer }: { p: Placed<ExplorerItem>; defer: boolean }) {
   return (
-    <li data-tile className={p.cell}>
+    <li data-tile className={cn(p.cell, defer && "cv-defer")} style={defer ? TILE_H : undefined}>
       <ProjectTile
         data={p.item}
         art={p.item.art}
+        live={p.item.live}
         size={p.feature ? "lg" : p.height === "S" ? "sm" : "md"}
         headingAs="h4"
         mediaClassName={p.media}

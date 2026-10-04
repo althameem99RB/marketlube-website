@@ -66,7 +66,8 @@ export function locationMatches(location: string, city: string): boolean {
 /**
  * A /work page may be indexed: real work only, and not when the project's
  * proof lives on a case study (`caseStudy` set → that page owns the intent,
- * one intent → one URL).
+ * one intent → one URL). No project is held back (founder, 1 Oct 2026: "dont
+ * hold from launch for furnix, no projects need hold back").
  */
 export function projectIndexable(p: Project): boolean {
   return p.real === true && !p.caseStudy;

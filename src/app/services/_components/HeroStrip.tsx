@@ -10,13 +10,24 @@
  * page hides PageHero's `children` slot from md up:
  *   <PageHero className="md:[&>div:last-child]:hidden" …><HeroStrip … /></PageHero>
  * The images are lazy, so a hidden strip never downloads on desktop.
+ *
+ * A `slide` tile is a piece from the work feed (src/lib/work-slides.ts):
+ * the hubs pass their newest real work (the fresh head rotates daily), so
+ * the strip never stays on the same old pictures (founder, 30 Sep 2026).
  */
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { Media } from "@/components/ui/Media";
 import type { MediaKey } from "@/content/media";
 import { WordTile } from "./pic";
 
-export type StripTile = { kind: "word"; word: string; bg: string; fg: string } | { kind: "media"; id: MediaKey };
+export type StripTile =
+  | { kind: "word"; word: string; bg: string; fg: string }
+  | { kind: "media"; id: MediaKey }
+  /** a piece of real work from the feed (its own alt text and crop) */
+  | { kind: "slide"; src: string; alt: string; focus?: string };
+
+const SIZES = "(min-width: 640px) 32vw, 31vw";
 
 export function HeroStrip({ tiles }: { tiles: StripTile[] }) {
   return (
@@ -30,8 +41,17 @@ export function HeroStrip({ tiles }: { tiles: StripTile[] }) {
           >
             {t.kind === "word" ? (
               <WordTile word={t.word} bg={t.bg} fg={t.fg} />
+            ) : t.kind === "slide" ? (
+              <Image
+                src={t.src}
+                alt={t.alt}
+                fill
+                sizes={SIZES}
+                className="absolute inset-0 size-full object-cover"
+                style={t.focus ? { objectPosition: t.focus } : undefined}
+              />
             ) : (
-              <Media id={t.id} sizes="(min-width: 640px) 32vw, 31vw" />
+              <Media id={t.id} sizes={SIZES} />
             )}
           </li>
         ))}

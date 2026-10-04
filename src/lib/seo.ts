@@ -119,6 +119,17 @@ export const CLUTCH_URL = "https://clutch.co/profile/marketlube";
 const LANG = "en-IN";
 const CONTEXT = "https://schema.org";
 
+/**
+ * A day as an ISO 8601 date-time in India's time zone ("2026-09-29" →
+ * "2026-09-29T00:00:00+05:30"): Google asks for a time zone on article,
+ * profile and video dates, and assumes Googlebot's own without one. A value
+ * that already carries a time, or only a year, passes through. Real dates
+ * only (PRACTICES §3): this adds a zone, never a date.
+ */
+export function isoDate(day: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(day) ? `${day}T00:00:00+05:30` : day;
+}
+
 /** Every @id the site graph declares (the SEO lint checks references against these) */
 export function siteGraphIds(): string[] {
   return [ORG_ID, WEBSITE_ID, LOCALBUSINESS_ID, LOGO_ID, ...AUTHOR_KEYS.map((k) => authors[k].id)];
@@ -159,8 +170,10 @@ export function personJsonLd(key: PersonKey) {
     name: a.name,
     ...(a.alternateName ? { alternateName: a.alternateName } : {}),
     jobTitle: a.jobTitle,
+    description: a.description,
     url: abs(a.url),
     worksFor: { "@id": ORG_ID },
+    knowsAbout: [...a.knowsAbout],
     ...(a.image ? { image: abs(a.image) } : {}),
     ...(a.sameAs.length ? { sameAs: [...a.sameAs] } : {}),
   };
@@ -206,8 +219,8 @@ export function profilePageJsonLd({
     name: `${a.name}, ${a.jobTitle}`,
     inLanguage: LANG,
     isPartOf: { "@id": WEBSITE_ID },
-    dateCreated,
-    ...(dateModified ? { dateModified } : {}),
+    dateCreated: isoDate(dateCreated),
+    ...(dateModified ? { dateModified: isoDate(dateModified) } : {}),
     mainEntity: personRef(a),
   };
 }
@@ -322,8 +335,8 @@ export function articleJsonLd(args: {
     description: args.description,
     url,
     mainEntityOfPage: url,
-    datePublished: args.datePublished,
-    dateModified: args.dateModified,
+    datePublished: isoDate(args.datePublished),
+    dateModified: isoDate(args.dateModified),
     author: orgRef(),
     publisher: orgRef(),
     isPartOf: { "@id": WEBSITE_ID },
@@ -467,7 +480,7 @@ export function videoObjectJsonLd(args: {
     name: args.name,
     description: args.description,
     thumbnailUrl: args.thumbnailUrl ? abs(args.thumbnailUrl) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-    uploadDate: args.film.uploadDate,
+    uploadDate: isoDate(args.film.uploadDate),
     duration: args.film.duration,
     embedUrl: `https://www.youtube.com/embed/${id}`,
     contentUrl: `https://www.youtube.com/watch?v=${id}`,
@@ -482,7 +495,10 @@ export function videoObjectJsonLd(args: {
  * (content/site.ts; PRACTICES §4, BRIEF A2), emitted as a Person with the
  * registry's @id (the layout's site graph declares the full node). An entry
  * whose @id is the organisation falls back to Marketlube itself, never an
- * invented persona.
+ * invented persona. `image`: the post's cover photos when it has any (Google
+ * prefers a picture to an image of text), else its share card;
+ * `primaryImage` (the first photo) becomes the page's primaryImageOfPage,
+ * on the WebPage the post is the main entity of. Dates carry India's zone.
  */
 export function blogPostingJsonLd(args: {
   headline: string;
@@ -491,7 +507,8 @@ export function blogPostingJsonLd(args: {
   datePublished: string;
   dateModified: string;
   author: Pick<Author, "id" | "name" | "url" | "jobTitle"> & { alternateName?: string };
-  image?: string;
+  image?: string | string[];
+  primaryImage?: string;
 }) {
   const url = abs(args.path);
   return {
@@ -501,13 +518,15 @@ export function blogPostingJsonLd(args: {
     headline: args.headline,
     description: args.description,
     url,
-    mainEntityOfPage: url,
-    datePublished: args.datePublished,
-    dateModified: args.dateModified,
+    mainEntityOfPage: args.primaryImage
+      ? { "@type": "WebPage", "@id": url, url, primaryImageOfPage: { "@type": "ImageObject", url: args.primaryImage } }
+      : url,
+    datePublished: isoDate(args.datePublished),
+    dateModified: isoDate(args.dateModified),
     author: args.author.id !== ORG_ID ? personRef(args.author) : orgRef(),
     publisher: orgRef(),
     isPartOf: { "@id": WEBSITE_ID },
     inLanguage: LANG,
-    ...(args.image ? { image: args.image } : {}),
+    ...(args.image?.length ? { image: args.image } : {}),
   };
 }

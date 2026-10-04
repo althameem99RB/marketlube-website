@@ -4,7 +4,7 @@
  * links to that service page; a plain line of service links closes it.
  */
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { Industry } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { SwipeRail } from "@/components/ui/SwipeRail";

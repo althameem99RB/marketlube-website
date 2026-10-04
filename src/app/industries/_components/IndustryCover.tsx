@@ -46,7 +46,7 @@ export function IndustryCover({ industry }: { industry: Industry }) {
         >
           <p className="text-[0.8125rem] font-medium opacity-75">Playbook · Kerala, India &amp; the GCC</p>
           <div>
-            <p className="text-[clamp(2rem,12cqw,4rem)] font-semibold leading-[0.95] tracking-[-0.05em] max-sm:text-[13cqw] max-sm:tracking-[-0.04em]">
+            <p className="text-[clamp(1.75rem,12cqw,4rem)] font-semibold leading-[0.95] tracking-[-0.05em] max-sm:text-[13cqw] max-sm:tracking-[-0.04em]">
               {industry.name}
             </p>
             {services.length > 0 && (

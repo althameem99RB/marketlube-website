@@ -57,6 +57,23 @@ function InkLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
+/**
+ * A meta item with its separator dot. The row's 20 px gap less this item's
+ * -12 px margin leaves 8 px either side of the dot; at the start of a
+ * wrapped line the dot lands left of the row and is clipped, so no line
+ * starts or ends on a dot.
+ */
+function MetaItem({ children }: { children: ReactNode }) {
+  return (
+    <span className="-ml-3 flex items-center gap-x-2">
+      <span aria-hidden className="w-1 shrink-0 text-center">
+        ·
+      </span>
+      <span>{children}</span>
+    </span>
+  );
+}
+
 function List({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null;
   return (
@@ -65,9 +82,7 @@ function List({ title, items }: { title: string; items: string[] }) {
       <ul className="mt-3 flex flex-col gap-2.5">
         {items.map((r) => (
           <li key={r} className="flex gap-3 text-[0.9375rem] leading-relaxed text-fg-2">
-            <span aria-hidden className="text-fg-4">
-              –
-            </span>
+            <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 bg-fg-4" />
             {r}
           </li>
         ))}
@@ -109,17 +124,17 @@ export function Openings({ openings }: { openings: Opening[] }) {
                   <h3 className="text-[clamp(1.5rem,1.15rem+1.2vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-fg transition-colors duration-hover ease-hover group-hover/role:text-[#c6f432]">
                     {o.title}
                   </h3>
-                  <p className="flex flex-wrap items-center gap-x-2 text-[0.9375rem] text-fg-3">
-                    <span
-                      aria-hidden
-                      className="size-2.5 shrink-0"
-                      style={{ backgroundColor: TEAM_COLOR[o.team] ?? C.cream }}
-                    />
-                    <span className="text-fg-2">{o.team}</span>
-                    <span aria-hidden>·</span>
-                    {o.type}
-                    <span aria-hidden>·</span>
-                    {o.location}
+                  <p className="flex flex-wrap items-center gap-x-5 overflow-x-clip text-[0.9375rem] text-fg-3">
+                    <span className="flex items-center gap-x-2">
+                      <span
+                        aria-hidden
+                        className="size-2.5 shrink-0"
+                        style={{ backgroundColor: TEAM_COLOR[o.team] ?? C.cream }}
+                      />
+                      <span className="text-fg-2">{o.team}</span>
+                    </span>
+                    <MetaItem>{o.type}</MetaItem>
+                    <MetaItem>{o.location}</MetaItem>
                   </p>
                 </div>
                 <Plus

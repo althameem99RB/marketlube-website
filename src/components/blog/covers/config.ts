@@ -108,7 +108,7 @@ const COVERS: Record<string, CoverDef> = {
     kind: "split",
     side: "left",
     tile: { word: "websites", bg: CREAM, label: "Price guide" },
-    photo: work("hilineLaptop", "website-development-cost-kerala", "Marketlube work: the Hiline real-estate website"),
+    photo: work("hilineLaptop", "website-development-cost-kerala", "Marketlube work: Hiline's first website"),
   },
   "jewellery-wedding-season-marketing": {
     kind: "photo",

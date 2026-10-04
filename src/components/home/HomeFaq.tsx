@@ -4,13 +4,14 @@
  * JSON-LD, answers stay in the DOM for search) on the right. No chat
  * mock-ups, no glass — a flat colour block with ink type, like the hero.
  */
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { FAQ } from "@/components/ui/FAQ";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { SocialIcon } from "@/components/ui/Icon";
 import { homeFaqs } from "@/content/company";
 import { site } from "@/content/site";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const line =
   "inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] text-fg-2 transition-colors duration-150 hover:text-fg";
@@ -28,7 +29,7 @@ export function HomeFaq() {
 
           {/* phones: one compact green row (mobile plan §6, home row 11); sm+: the block */}
           <a
-            href={site.whatsapp}
+            href={whatsappHref("a question")}
             target="_blank"
             rel="noopener noreferrer"
             className="group mt-5 grid max-w-[28rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 rounded-[8px] bg-[#3cd282] px-4 py-3 text-[#0b0d12] transition-colors duration-150 hover:bg-[#5ee39a] sm:mt-8 sm:block sm:p-6"

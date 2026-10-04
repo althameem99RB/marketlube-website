@@ -12,12 +12,17 @@
  * mockup, or a reel's poster) and hands it to the client <ProjectTile>
  * with slim props only: picture, then a small caption (title · discipline ·
  * year). Reels never autoplay in a grid — they preview on hover.
+ * A cover that shows a website we built carries a LiveSlot
+ * (src/lib/live-stills.ts): inert on its own, it comes alive where the
+ * section hosts a LiveStillIsland ("More work" on /work/<slug>).
  */
 import type { Project } from "@/content/types";
 import { ProjectTile } from "@/app/work/_components/ProjectTile";
 import { TileArt } from "@/app/work/_components/TileArt";
 import { toTileData } from "@/app/work/_components/project-meta";
 import { SwipeRail } from "@/components/ui/SwipeRail";
+import { LiveSlot } from "@/components/work-slider/LiveStill";
+import { liveProject } from "@/lib/live-stills";
 import { cn } from "@/lib/cn";
 
 const SIZES = {
@@ -44,10 +49,12 @@ export function ProjectCard({
   className?: string;
 }) {
   const sizes = variant === "rail" && size === "md" ? SIZES.rail : SIZES[size];
+  const live = liveProject(project);
   return (
     <ProjectTile
       data={toTileData(project)}
       art={<TileArt project={project} priority={priority} sizes={sizes} />}
+      live={live ? <LiveSlot live={live} sizes={sizes} /> : undefined}
       size={size}
       headingAs={headingAs}
       className={className}

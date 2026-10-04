@@ -2,8 +2,9 @@
 
 /**
  * Segmented (client leaf) — phone tabs where "one group at a time" is the
- * point (only adopter: the home services, Grow · Brand · Build). Mobile
- * plan §5.3. Every panel is server-rendered and stays in the DOM.
+ * point (the home services' Grow · Brand · Build, and the home video
+ * block's Showreel · Reels · AI films). Mobile plan §5.3. Every panel is
+ * server-rendered and stays in the DOM.
  *
  *   <Segmented
  *     label="Services by pillar"
@@ -21,7 +22,8 @@
  *
  * Props
  *   label            accessible name of the tablist (required)
- *   tabs             { id, label, tone? }[] — tone = optional colour square
+ *   tabs             { id, label, tone? }[] — tone = the tab's colour: its
+ *                    square, and the selected block's fill (lime without one)
  *   children         the panels: one child per tab, same order
  *   from             "sm" | "md" | "lg" (default "lg") — from this width up
  *                    the tablist hides and every panel shows (desktop layout
@@ -32,15 +34,37 @@
  *   defaultIndex     initially active tab (default 0)
  *   className · tablistClassName · panelsClassName · panelClassName
  *
- * Behaviour: role="tablist" of 44 px segments, lime underline on the active
- * one (as the header's active link); ← → Home End move and activate
- * (roving tabIndex). Inactive panels: data-state="inactive" hides them from
- * the first paint (globals.css), then hidden="until-found" takes over where
- * supported, so find-in-page (and its beforematch event) opens the right
- * tab. Nothing is fetched or mounted on tap.
+ * Look (founder, 3 Oct 2026: "so I'll know which tab I'm in"): one flat
+ * track of equal 44 px segments in 16 px type. The selected tab is a solid
+ * block in its tone (lime when it has none) with ink type, and the block
+ * slides to the tab you pick (transform only, 220 ms; instant with reduced
+ * motion); the others stay muted, each with its colour square. No glass,
+ * no glow.
+ *
+ * Behaviour: role="tablist", aria-selected on the tabs; ← → Home End move
+ * and activate (roving tabIndex). Inactive panels: data-state="inactive"
+ * hides them from the first paint (globals.css), then hidden="until-found"
+ * takes over where supported, so find-in-page (and its beforematch event)
+ * opens the right tab. Nothing is fetched or mounted on tap.
  */
-import { Children, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  Children,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "@/lib/cn";
+
+/** Ink on the selected block, and the block's colour when a tab has no tone */
+const INK = "#0b0d12";
+const LIME = "#c6f432";
+/** The track's inner padding and the gap between segments (Tailwind p-1 / gap-1) */
+const PAD = "0.25rem";
+const GAP = "0.25rem";
 
 type From = "sm" | "md" | "lg" | "none";
 
@@ -54,7 +78,7 @@ const PANEL_DESKTOP: Record<From, Record<"block" | "contents", string>> = {
 export interface SegmentedTab {
   id: string;
   label: ReactNode;
-  /** Optional colour square before the label */
+  /** The tab's colour: the square before its label, and the selected block's fill (ink type on it) */
   tone?: string;
 }
 
@@ -131,14 +155,33 @@ export function Segmented({
     select(keys[e.key], true);
   };
 
+  const n = Math.max(1, tabs.length);
+  /** The selected block: one segment wide, moved along by whole segments (its own width + the gap) */
+  const block: CSSProperties = {
+    top: PAD,
+    bottom: PAD,
+    left: PAD,
+    width: `calc((100% - 2 * ${PAD} - ${n - 1} * ${GAP}) / ${n})`,
+    transform: `translateX(calc(${active} * (100% + ${GAP})))`,
+    backgroundColor: tabs[active]?.tone ?? LIME,
+  };
+
   return (
     <div data-seg-from={from} className={className}>
       <div
         role="tablist"
         aria-label={label}
         onKeyDown={onKey}
-        className={cn("flex border-b border-line", tablistClassName)}
+        className={cn(
+          "relative grid auto-cols-fr grid-flow-col gap-1 rounded-[10px] border border-line-2 p-1",
+          tablistClassName,
+        )}
       >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute rounded-[7px] transition-[transform,background-color] duration-hover-move ease-hover motion-reduce:transition-none"
+          style={block}
+        />
         {tabs.map((t, i) => {
           const on = i === active;
           return (
@@ -155,19 +198,18 @@ export function Segmented({
               tabIndex={on ? 0 : -1}
               onClick={() => select(i, false)}
               className={cn(
-                "relative flex min-h-11 flex-1 items-center justify-center gap-2 px-3 text-[0.9375rem] font-medium transition-colors duration-hover ease-hover",
-                on ? "text-fg" : "text-fg-3 hover:text-fg-2",
+                "relative flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-[7px] px-2 text-[1rem] font-semibold leading-tight tracking-[-0.01em] transition-colors duration-hover ease-hover motion-reduce:transition-none",
+                on ? "text-[#0b0d12]" : "text-fg-2 hover:text-fg",
               )}
             >
-              {t.tone && <span aria-hidden className="size-2 shrink-0" style={{ backgroundColor: t.tone }} />}
+              {t.tone && (
+                <span
+                  aria-hidden
+                  className="size-2 shrink-0 rounded-[1px] transition-colors duration-hover ease-hover motion-reduce:transition-none"
+                  style={{ backgroundColor: on ? INK : t.tone }}
+                />
+              )}
               {t.label}
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute inset-x-3 -bottom-px h-[2px] origin-center bg-[#c6f432] transition-transform duration-hover-move ease-hover",
-                  on ? "scale-x-100" : "scale-x-0",
-                )}
-              />
             </button>
           );
         })}

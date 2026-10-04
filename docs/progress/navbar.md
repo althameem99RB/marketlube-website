@@ -464,3 +464,24 @@ Problems (fix, then re-run `navclose.js` + `navcontrast.js`):
    - `.all`, `.market` and `.noteLink` still take the global 6 px blue focus glow. Add
      `.all:focus-visible, .market:focus-visible, .noteLink:focus-visible { box-shadow: none; }`.
    - Note, no fix needed: a cold first open can show the caption over an empty frame for 15–30 ms while the default picture decodes.
+
+## 2026-10-02 22:30 · lead: current behaviour (menu slider rebuild, run wf_da6d0166-0f0)
+
+This supersedes the keyboard and preview notes above where they differ. Source of truth: the header comment in
+`src/components/layout/MegaMenu.tsx`; the slider spec is `docs/progress/work-slider-spec.md` §6.3.
+
+- **Keyboard:** Enter, Space or ↓ on a trigger opens the menu and focuses the first row. The rows are **one tab
+  stop** (roving `tabIndex`): ↓↑←→ Home End walk them, and focusing a row is pointing at it (highlight + preview).
+  Tab leaves the rows for the lit row's preview link (its bar pauses) and then its Previous/Next arrows; ←/→ on the
+  preview step it, and a step by hand is announced ("2 of 8: TBJ, Brand mockup"). Shift+Tab from the rows returns to
+  the trigger with the menu still open. Esc closes and returns focus to the trigger.
+- **Preview:** a slider. Opening lights no row and slides through recent work ("Recent work" chip); a row shows its
+  first piece at once, the next pushes in after 0.8 s, then every 2 s, one bar per piece. Holds on the pointer over
+  the preview, keyboard focus in it, reduced motion, Data Saver, 2 GB of memory or less and `?motion=off`; arrows
+  are 28 px chips inside 44 x 44 px buttons.
+- **Requests:** the menus' pieces are one static file, `/nav-previews.json`, fetched once on the first menu intent
+  (not in the page HTML). Reopening fires 0 requests.
+- **Re-check, 2 Oct 2026 (reverify-1 on prod snapshots, /about 1440 dpr 2; axe from the menu fixer's 21:24 run):** hover to first paint Chromium median
+  16.0/16.2 ms vs the old menu's 16.2/16.3; WebKit 6/6 vs 6/6; lit on the next frame 68/68; open 115 ms; close 208
+  to 228 ms; first step 803 to 831 ms, then every 2.03 s; 0 layout shifts over full sweeps; axe 0 violations in
+  Chromium and WebKit with the preview held.

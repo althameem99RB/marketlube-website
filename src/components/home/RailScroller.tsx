@@ -21,6 +21,7 @@ export function RailScroller({
   header,
   children,
   label = "Selected work",
+  control,
 }: {
   /** number of .rail-card items (including any end tile) */
   count: number;
@@ -28,6 +29,8 @@ export function RailScroller({
   /** <li className="rail-card"> items */
   children: ReactNode;
   label?: string;
+  /** a Pause for what moves inside the cards (the stores' living pages), beside the arrows */
+  control?: ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
   const trackBox = useRef<HTMLDivElement>(null);
@@ -187,7 +190,8 @@ export function RailScroller({
 
         <div
           ref={viewport}
-          className="mt-[clamp(1.5rem,3.5vh,2.5rem)] snap-x snap-mandatory scroll-pl-[max(var(--gutter),calc((100vw-var(--container))/2+var(--gutter)))] overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          // sideways only (overflow-y-hidden): a vertical swipe on the rail is the page's (ui/SwipeRail)
+          className="mt-[clamp(1.5rem,3.5vh,2.5rem)] snap-x snap-mandatory scroll-pl-[max(var(--gutter),calc((100vw-var(--container))/2+var(--gutter)))] overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <ul
             ref={track}
@@ -204,6 +208,7 @@ export function RailScroller({
             {/* transform set inline (Tailwind's scale-* uses the separate `scale` property) */}
             <span ref={bar} style={{ transform: "scaleX(0.04)" }} className="absolute inset-0 origin-left bg-fg" />
           </span>
+          {control}
           <div className="-mr-2.5 hidden pointer-fine:flex">
             <button type="button" className={btn} onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous project">
               <ArrowLeft className="size-5" strokeWidth={1.75} />

@@ -9,7 +9,7 @@
    its whole lazy margin (1250–2500 px) — so every lazy tile of the
    ~1200 px-wide phone wall downloaded before the first scroll (60 images,
    ~15 of them on screen). overflow:clip is not a scroller: only tiles
-   inside the hero load; WallStage promotes the ones about to drift in.
+   inside the hero load; the engine promotes the ones about to drift in.
    (`hidden` first = the fallback for browsers without `clip`.) ——— */
 .hero,
 .stage {
@@ -18,14 +18,14 @@
 }
 
 /* ——— Drift: two stage-sized wrappers carrying the slow Lissajous drift as
-   WAAPI sine loops (WallStage) — compositor-only, zero main-thread work ——— */
+   WAAPI sine loops (engine.ts) — compositor-only, zero main-thread work ——— */
 .drift {
   position: absolute;
   inset: 0;
 }
 
 /* ——— Pan: carries the plane's pointer pan + scroll parallax (one
-   transform written by WallStage). Not on the plane itself: the tiles are
+   transform written by the engine). Not on the plane itself: the tiles are
    links, and preflight's `a { color: inherit }` makes Blink restyle every
    explicitly-inheriting child whenever their parent restyles — a transform
    written on the plane restyled all ~55 tiles on every scroll / hover
@@ -46,7 +46,11 @@
   contain: layout style;
 }
 
-/* Tile slot: position + width come from --x/--y/--w (row-height units).
+/* Tile slot: position comes from --x/--y, width from --w (row-height units).
+   A card keeps its width for life, so a shuffle only ever moves it: the
+   flight is a transform transition (compositor), never a width one (layout
+   and repaint of every tile on every frame, and every few seconds now that
+   the wall deals itself).
    A 2D translate on purpose: translate3d() gives every tile its own 3D
    transform node, which stops Chrome merging the tiles into the plane's
    layer (phone: 81 → 32 layers, same pixels). */
@@ -61,10 +65,12 @@
   outline: none;
 }
 .plane[data-shuffling] .tile {
-  transition:
-    transform 1.25s cubic-bezier(0.76, 0, 0.24, 1),
-    width 1.25s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 1.25s cubic-bezier(0.76, 0, 0.24, 1);
   transition-delay: var(--sd, 0ms);
+}
+/* off screen before and after the deal: it just jumps (no layer, no work) */
+.plane[data-shuffling] .tile[data-jump] {
+  transition: none;
 }
 
 .lens {
@@ -72,7 +78,7 @@
   height: 100%;
   transform-origin: 50% 50%;
 }
-/* No permanent will-change: WallStage promotes (inline will-change on the
+/* No permanent will-change: the engine promotes (inline will-change on the
    lens + veil) only the tiles that are on stage, and drops them again as
    they drift off — about half the wall at any moment. (No
    backface-visibility either: it is a layer of its own in Chrome, and the
@@ -98,6 +104,16 @@
   box-shadow: 0 calc(var(--rh) * 0.05) calc(var(--rh) * 0.12) calc(var(--rh) * -0.03) rgb(0 0 0 / 0.75);
 }
 
+/* The picture (an <img> from getImageProps: next/image's files, without its inline style) */
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  color: transparent;
+}
+
 /* Dim veil: brightness ≈ .45 + a navy wash. The engine drives opacity
    per tile on fine pointers; CSS default covers SSR, touch and static. */
 .dim {
@@ -119,6 +135,28 @@
 }
 .plane[data-static] .tile:hover .dim {
   opacity: 0;
+}
+
+/* A site we built: the engine paints its living capture (the home page, a
+   tall canvas) here on hover and scrolls it; the still stays under it.
+   Above the picture, under the veil and the hairline. */
+.site {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.site[data-on] {
+  opacity: 1;
+}
+.site canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
 }
 
 /* Machined hairline over every tile (reads as printed cards, not boxes) */
@@ -162,6 +200,48 @@
   from {
     opacity: 0;
     transform: scale(0.82);
+  }
+}
+/* Laptops and up: the first card dealt (top centre, a wide still) only
+   settles: a picture painted while still transparent never counts as the
+   largest paint, and the site's own files arrive before a fade-in has begun.
+   So the first view's largest picture stays the page's largest paint, as it
+   was. (Phones keep the fade: there the copy is the largest paint, and a
+   picture that took that over would only paint later.) */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .face[data-lead] {
+    animation-name: tile-lead;
+    animation-duration: 0.9s;
+  }
+}
+@keyframes tile-lead {
+  from {
+    transform: scale(0.96);
+  }
+}
+
+/* Phones: a lazy picture that isn't displayed is never fetched. The first
+   frame is the copy's (the page's largest paint there), so the wall's
+   pictures, the first card's too (lazy, with a preload for laptops only),
+   start once it has painted (WorkWall's inline script sets
+   data-wall-painted); the rows under the copy and the top row under the
+   nav, barely seen, wait for the first scroll, tap or key, or for the
+   moment just before the wall first deals itself (data-ready).
+   The site's own pictures share the page's connection: loading with the
+   first frame, they were holding up its styles and fonts. The faces fade in
+   over 1.4 s anyway, so nobody sees them arrive a moment later. */
+@media (max-width: 767px) {
+  :root:not([data-wall-painted]) .plane .face img,
+  .plane:not([data-ready]) .tile[data-defer] img {
+    display: none;
+  }
+}
+/* Phones: a card holds its entrance (transparent, its delay not yet running)
+   until its picture is in, so the picture's first paint is an invisible one:
+   it never takes the largest paint over from the copy, however late it comes */
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .face[data-wait] {
+    animation-play-state: paused;
   }
 }
 @keyframes copy-rise {

@@ -6,7 +6,7 @@
  * Phones: a SwipeRail (one block + a peek of the next, progress bar); from
  * md up the same three-column grid as before.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { services } from "@/content/services";

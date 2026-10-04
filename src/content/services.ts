@@ -327,7 +327,7 @@ export const services: Service[] = [
     summary:
       "Marketlube is an AI video production company in Calicut, Kerala, making ad films, service explainers and reels with generative AI for brands across India, the UAE and the wider GCC. Our video team writes, directs and edits every film, uses AI for the scenes that would be slow or costly to shoot, and labels AI-made footage as AI-made.",
     intro:
-      "Some films are too expensive to shoot and too important to skip. A service explainer that needs ten locations, a launch ad set in the monsoon, a story about a place you can't fly a crew to: that's where AI video earns its place.\n\nWe treat AI as a production tool, not a shortcut. Every film starts with a script and style frames you approve. Scenes are generated, reviewed and regenerated until they hold together, then our editors add voice, music, captions and your real brand assets. When your actual product, premises or people need to be on screen, we film them, or mix that footage with generated scenes.\n\nWe're open about how it's made. AI footage is labelled as AI-made, nobody's face or voice is recreated without their written consent, and we follow each platform's rules on AI disclosure. You get the speed of generative video with the judgement of the same team that makes our ad films and reels for Kerala and Gulf brands.",
+      "Some films are too expensive to shoot and too important to skip. A service explainer that needs ten locations, a launch ad set in the monsoon, a story about a place you can't fly a crew to: that's where AI video earns its place.\n\nWe treat AI as a production tool, not a shortcut. Every film starts with a script and style frames you approve. Scenes are generated, reviewed and regenerated until they hold together, then our editors add voice, music, captions and your real brand assets. When your actual product, premises or people need to be on screen, we film them, or mix that footage with generated scenes.\n\nWe're open about how it's made: AI footage is labelled as AI-made, and we follow each platform's rules on AI disclosure. You get the speed of generative video with the judgement of the same team that makes our ad films and reels for Kerala and Gulf brands.",
     deliverables: [
       { title: "AI ad films", body: "15–60 second ads built scene by scene from an approved script, cut for every placement they'll run in." },
       { title: "Service explainers", body: "Short films that show how a service works, for your website, sales decks and WhatsApp, without a shoot." },
@@ -345,7 +345,7 @@ export const services: Service[] = [
     ],
     outcomes: [
       { value: "100%", label: "of AI-made footage labelled as AI-made" },
-      { value: "0", label: "faces or voices recreated without written consent" },
+      { value: "24 hours", label: "to your AI video, polished for your brand" },
       { value: "3 formats", label: "vertical, square and wide from every film" },
     ],
     // Tool categories, not brands — swap in the exact AI tools the team uses

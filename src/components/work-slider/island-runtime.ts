@@ -12,8 +12,8 @@ import { onPageHidden } from "./motion-util";
 import type { RelayIslandData } from "./RelayIsland";
 import { attachCell, RelayConductor, type CellOptions } from "./relay-runtime";
 import { Core, HOLD_BOTTOM, HOLD_TOP, Stage, type StageClasses } from "./scroll-motion";
-import ss from "./site-scroll.module.css";
-import ws from "./work-slider.module.css";
+import ss from "./site-scroll.classes";
+import ws from "./work-slider.classes";
 
 const SITE_CLS: StageClasses = { layer: ss.layer, track: ss.track, shot: ss.shot, pin: ss.pin, bar: ss.siteBar, chip: ws.chip, kind: ws.chipKind };
 

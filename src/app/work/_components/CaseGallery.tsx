@@ -11,7 +11,9 @@
  * portrait and square pieces two-up (dense packing keeps pairs together; a
  * square with no partner runs full width, a lone portrait sits centred at
  * half width). md up: the justified rows above, unchanged.
- * Films rest on a poster and play on request (<ReelPlayer>), one at a time.
+ * Films rest on a poster and play on request (<ReelPlayer>), one at a time;
+ * "Watch" (or a press on the frame) opens the whole film, with its sound,
+ * in the film viewer, the page's films one set.
  */
 import type { CSSProperties } from "react";
 import type { Art as ArtValue, MockVariant } from "@/content/types";
@@ -20,6 +22,7 @@ import { Media } from "@/components/ui/Media";
 import { MockArt } from "@/components/art/MockArt";
 import { ReelPlayer } from "@/app/work/_components/Reel";
 import { posterSrc } from "@/app/work/_components/project-meta";
+import { mediaFilm } from "@/components/film/film-items";
 import { cn } from "@/lib/cn";
 
 /** Width ÷ height a code-drawn mockup is framed at in the gallery */
@@ -176,7 +179,7 @@ function Frame({
     <figure className={cn("min-w-0 md:basis-0 md:[flex-grow:var(--r)]", PHONE_SPAN[span])} style={{ "--r": r } as CSSProperties}>
       <div className="group/g relative overflow-hidden rounded-[4px] bg-[#11141c]" style={{ aspectRatio: r }}>
         {item?.kind === "video" && art.type === "media" ? (
-          <ReelPlayer src={cldVideo(item, 720, 12)} poster={posterSrc(item)} alt={item.alt} sizes={sizes} />
+          <ReelPlayer src={cldVideo(item, 720, 12)} poster={posterSrc(item)} alt={item.alt} sizes={sizes} film={mediaFilm(art.key)} />
         ) : art.type === "media" ? (
           <div className="absolute inset-0 transition-transform duration-hover-move ease-hover group-hover/g:scale-[1.02]">
             <Media id={art.key} sizes={sizes} />

@@ -1,26 +1,38 @@
 /**
  * The proof moment. Checked rankings as a big-type list (position on a flat
- * colour tile · query · the page that ranked · engine · date), the team's
- * reported rankings grouped under their honest label, and counts with their
- * source and as-of date. "Not found" rows never render (they aren't in the
+ * colour tile · query · the page that ranked · engine · date), rankings seen
+ * on Google with their dated screenshot (verified), the team's reported
+ * rankings grouped under their honest label, and counts with their source
+ * and as-of date. "Not found" rows never render (they aren't in the
  * content). ReelsBuddy has no checked rows, so its counts lead.
  *
- * Phones (< 768): the checked rankings become a swipe rail of small tiles
- * (rank on colour · engine and result · query · the ranked page as a 44 px
- * link); the reported rows fold behind their honest label (still in the
- * HTML, open from md up). The first four counts stay in view (more fold
- * behind one "more numbers" row, open from md up); a long method note
- * shows its first sentence with the rest behind "Read more" (LedeFold:
- * phones and tablets; one paragraph from lg up).
+ * Verified rows (a "Seen on Google" block after the checked list, or after
+ * the counts when there is none): each is the privacy-safe crop of a real
+ * search as a figure (lazy, sized, so nothing shifts), captioned with the
+ * result in big type, the query as typed, the page that ranked and where
+ * and when it was seen. The screenshot links to its full-size file; below
+ * lg a tap opens it full screen to pan and pinch (ZoomShot). Grid: one
+ * row of two or three from lg, two from md; one alone sits beside its
+ * caption.
+ *
+ * Phones (< 768): the checked rankings and the verified screenshots become
+ * swipe rails (the checked ones small tiles: rank on colour · engine and
+ * result · query · the ranked page as a 44 px link); the reported rows fold
+ * behind their honest label (still in the HTML, open from md up). The first
+ * four counts stay in view (more fold behind one "more numbers" row, open
+ * from md up); a long method note shows its first sentence with the rest
+ * behind "Read more" (LedeFold: phones and tablets; one paragraph from lg up).
  */
+import Image from "next/image";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import type { CaseRanking, CaseStudy } from "@/content/case-studies";
+import type { CaseRanking, CaseStudy, RankingEvidence } from "@/content/case-studies";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
 import { Marker } from "./CaseChapters";
 import { InView } from "./InView";
 import { LedeFold } from "./LedeFold";
+import { ZoomShot } from "./ZoomShot";
 import s from "./case.module.css";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
@@ -28,6 +40,8 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 const STATS_FIRST = 4;
 const STATS_GRID = "grid grid-cols-2 gap-x-6 gap-y-7 md:gap-y-10 lg:grid-cols-4 lg:gap-x-8";
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
+/** The ranked page as printed: host + path (a home page is just the host) */
+const pageLabel = (site: string, page: string) => `${host(site)}${page === "/" ? "" : page}`;
 
 /**
  * An Instagram handle in a count's label ("@skymark.education") is one
@@ -58,13 +72,38 @@ function handleBreaks(label: string): ReactNode {
  * stay inside the scroller instead of widening the page.
  */
 const RAIL =
-  "no-scrollbar max-md:flex max-md:gap-2.5 max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:border-t-0 max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]";
+  "no-scrollbar max-md:flex max-md:gap-2.5 max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:border-t-0 max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]";
+/** A rail item on phones: one card plus a peek of the next */
+const RAIL_ITEM = "max-md:w-[calc(100%-3.5rem)] max-md:shrink-0 max-md:snap-start";
+
+/** The ranked page as a quiet link; phones and touch tablets get a 44 px box, pulled up and in so the text sits where it did */
+const PAGE_LINK =
+  "mt-1.5 inline-block max-w-full break-words text-[0.8125rem] text-fg-3 underline decoration-white/0 underline-offset-[0.25em] transition-colors duration-150 hover:text-fg-2 hover:decoration-white/50 max-md:-mb-3 max-md:-mt-1.5 max-md:inline-flex max-md:min-h-11 max-md:items-center max-md:decoration-white/25 md:pointer-coarse:-mb-3 md:pointer-coarse:-mt-1.5 md:pointer-coarse:inline-flex md:pointer-coarse:min-h-11 md:pointer-coarse:items-center md:pointer-coarse:decoration-white/25";
+
+/** "2 Oct 2026, 10:16 IST" → "10:16 IST" (the date is already in the row's label) */
+const clock = (captured: string) => captured.match(/\d{1,2}:\d{2}(?:\s?[AP]M)?(?:\s?IST)?/)?.[0];
+
+/**
+ * Phones: the section's placeholder height while it waits to render on the
+ * first load (CvDefer, globals.css .cv-defer), added up from what it holds
+ * (one flat 54 rem was half of Xale's real height). It sizes the content
+ * box; the section's padding comes on top. Parts measured at 360 to 412 px
+ * (2 Oct 2026), gaps included: heading and note about 18 rem, the counts
+ * 28.5, the checked rail 15, "Seen on Google" 37.5, the reported row 5.5.
+ * Content in all: Xale 102, Clarix 112, ReelsBuddy 85, counts alone 40 to 51.
+ */
+const deferHeight = (n: { stats: number; found: number; verified: number; reported: number }) =>
+  ({
+    "--cv-h": `${18 + (n.stats ? 28.5 : 0) + (n.found ? 15 : 0) + (n.verified ? 37.5 : 0) + (n.reported ? 5.5 : 0)}rem`,
+  }) as CSSProperties;
 
 export function CaseProof({ cs }: { cs: CaseStudy }) {
   const found = cs.rankings.filter((r) => r.status === "checked-found");
+  // a verified row always has its screenshot (case-studies.ts fails the build otherwise)
+  const verified = cs.rankings.filter((r) => r.status === "verified" && r.evidence);
   const reported = cs.rankings.filter((r) => r.status === "reported");
   const stats = cs.stats ?? [];
-  if (!found.length && !reported.length && !stats.length) return null;
+  if (!found.length && !verified.length && !reported.length && !stats.length) return null;
 
   const stat = (st: (typeof stats)[number], n: number) => (
     <div key={st.label} className={cn(s.rise, "border-t border-line pt-5")} style={i(n)}>
@@ -106,12 +145,24 @@ export function CaseProof({ cs }: { cs: CaseStudy }) {
     <section
       id="proof"
       aria-labelledby="proof-title"
-      className="container-wide section-y scroll-mt-[calc(var(--nav-h)+1rem)]"
+      // phones: lays out and loads as it nears the screen on the first load (CvDefer)
+      className="cv-defer container-wide section-y scroll-mt-[calc(var(--nav-h)+1rem)]"
+      style={deferHeight({
+        stats: stats.length,
+        found: found.length,
+        verified: verified.length,
+        reported: reported.length,
+      })}
     >
       <InView className={cn(s.reveal, "grid gap-6 lg:grid-cols-12 lg:gap-12")}>
         <div className={cn(s.rise, "lg:col-span-8")}>
           <Marker color={cs.color}>
-            {found.length ? `Search proof · checked ${found[0].checked ?? ""}` : "Proof"}
+            {found.length
+              ? // two kinds of search proof, each with its own date on every row
+                verified.length
+                ? "Search proof"
+                : `Search proof · checked ${found[0].checked ?? ""}`
+              : "Proof"}
           </Marker>
           <h2 id="proof-title" className="mt-5 max-w-[19ch] text-balance text-display-l text-fg">
             {cs.proofTitle ?? "The proof"}
@@ -151,6 +202,8 @@ export function CaseProof({ cs }: { cs: CaseStudy }) {
       ) : null}
 
       {found.length ? null : statsBlock}
+
+      {verified.length ? <SeenOnGoogle rows={verified} cs={cs} /> : null}
 
       {reported.length ? (
         <InView className={cn(s.reveal, "mt-8 md:mt-16")}>
@@ -225,15 +278,8 @@ function Found({ r, site, color, ink, n }: { r: CaseRanking; site: string; color
           {r.query}
         </p>
         {r.page ? (
-          <a
-            href={`${site}${r.page}`}
-            target="_blank"
-            rel="noopener"
-            // phones and touch tablets: a 44 px box, pulled up and in so the text sits where it did
-            className="mt-1.5 inline-block max-w-full break-words text-[0.8125rem] text-fg-3 underline decoration-white/0 underline-offset-[0.25em] transition-colors duration-150 hover:text-fg-2 hover:decoration-white/50 max-md:-mb-3 max-md:-mt-1.5 max-md:inline-flex max-md:min-h-11 max-md:items-center max-md:decoration-white/25 md:pointer-coarse:-mb-3 md:pointer-coarse:-mt-1.5 md:pointer-coarse:inline-flex md:pointer-coarse:min-h-11 md:pointer-coarse:items-center md:pointer-coarse:decoration-white/25"
-          >
-            {host(site)}
-            {r.page}
+          <a href={`${site}${r.page}`} target="_blank" rel="noopener" className={PAGE_LINK}>
+            {pageLabel(site, r.page)}
           </a>
         ) : r.note ? (
           <p className="mt-1.5 text-[0.8125rem] text-fg-3">{r.note}</p>
@@ -246,6 +292,149 @@ function Found({ r, site, color, ink, n }: { r: CaseRanking; site: string; color
           {r.checked ? ` · checked ${r.checked}` : ""}
         </span>
       </p>
+    </li>
+  );
+}
+
+/**
+ * Screenshot sizes. "wide": a row with an exact position (or the only one),
+ * its screenshot on 7 of 12 columns from lg, full width on tablets · "cell":
+ * a first-page row, two to a row from md · both a rail card on phones.
+ */
+const SHOT_SIZES = {
+  wide: "(min-width: 1600px) 880px, (min-width: 1024px) 56vw, (min-width: 768px) 92vw, 84vw",
+  cell: "(min-width: 1600px) 760px, (min-width: 768px) 46vw, 84vw",
+} as const;
+
+/**
+ * Rankings seen on a real Google search, each with its dated screenshot.
+ * The heading names the evidence; every row repeats where and when, since
+ * signed-in results differ by person, place and day. A row with an exact
+ * position (its screenshot shows the top of the results) gets the wide
+ * layout; first-page rows (scrolled screenshots) sit two to a row. Each
+ * row reads claim first, then the screenshot.
+ */
+function SeenOnGoogle({ rows, cs }: { rows: CaseRanking[]; cs: CaseStudy }) {
+  const one = rows.length === 1;
+  // one string: JSX text that runs over several lines after an {expression} loses its leading space
+  const intro = `${one ? "A screenshot of our own search" : "Screenshots of our own searches"} from Kerala, in Chrome on a laptop signed in to Google, cropped from the search box down to the brand's result. Signed-in results can differ by person, place and day.`;
+  const which = one ? "the" : "a";
+  return (
+    <InView className={cn(s.reveal, "mt-10 md:mt-16")}>
+      <div className={cn(s.rise, "max-w-[68ch]")}>
+        <h3 className="flex items-center gap-2.5 text-[0.9375rem] font-medium text-fg-2 md:text-[0.875rem]">
+          <span aria-hidden className="size-2.5 shrink-0" style={{ background: cs.color }} />
+          Seen on Google
+        </h3>
+        <p className="mt-2 text-pretty text-[0.8125rem] leading-snug text-fg-3">
+          {intro}
+          <span className="lg:hidden"> Tap {which} screenshot to read it full size.</span>
+          <span className="max-lg:hidden"> Click {which} screenshot to open it full size.</span>
+        </p>
+      </div>
+      <div className="relative mt-6 md:mt-8">
+        <ol
+          id="seen-list"
+          // one screenshot needs no rail: it sits in the flow at full width
+          data-rail-track={one ? undefined : ""}
+          aria-label="Rankings seen on Google, with screenshots"
+          className={cn("relative grid gap-x-6 gap-y-12 md:grid-cols-2", one ? null : cn(RAIL, "max-md:items-start"))}
+        >
+          {rows.map((r, n) => (
+            <Verified
+              key={r.query + r.engine}
+              r={r}
+              e={r.evidence as RankingEvidence}
+              site={cs.url}
+              color={cs.color}
+              n={n}
+              wide={one || r.position != null}
+              rail={!one}
+            />
+          ))}
+        </ol>
+        {one ? null : (
+          <SwipeRailControls
+            count={rows.length}
+            listId="seen-list"
+            label="Rankings seen on Google"
+            progress
+            counter
+            arrows={false}
+            estimate={Math.min(1, 1.2 / rows.length)}
+            className="md:hidden"
+          />
+        )}
+      </div>
+    </InView>
+  );
+}
+
+function Verified({
+  r,
+  e,
+  site,
+  color,
+  n,
+  wide,
+  rail,
+}: {
+  r: CaseRanking;
+  e: RankingEvidence;
+  site: string;
+  color: string;
+  n: number;
+  /** a whole row: screenshot on 7 columns from lg with the claim beside it */
+  wide: boolean;
+  rail: boolean;
+}) {
+  const time = clock(e.captured);
+  return (
+    <li className={cn(s.rise, rail && RAIL_ITEM, wide && "md:col-span-2")} style={i(Math.min(n, 6))}>
+      <figure className={cn(wide && "lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-12")}>
+        <figcaption className={cn(wide && "lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:pt-1")}>
+          <p
+            className={cn(
+              "font-semibold leading-[1.1] tracking-[-0.03em] text-fg",
+              wide ? "text-[clamp(1.5rem,1.1rem+1.4vw,2.5rem)]" : "text-[clamp(1.375rem,1.1rem+0.8vw,1.875rem)]",
+            )}
+          >
+            {r.result}
+          </p>
+          <p className="mt-2 text-pretty text-[1.0625rem] font-medium leading-snug text-fg-2">&ldquo;{r.query}&rdquo;</p>
+          {r.page ? (
+            <a href={`${site}${r.page}`} target="_blank" rel="noopener" className={PAGE_LINK}>
+              {pageLabel(site, r.page)}
+            </a>
+          ) : null}
+          <p className="mt-3 flex items-start gap-2 text-[0.8125rem] leading-snug text-fg-2">
+            <span aria-hidden className="mt-[0.4em] size-2 shrink-0" style={{ background: color }} />
+            <span>
+              {e.seen}
+              {time ? <span className="text-fg-3"> · {time}</span> : null}
+            </span>
+          </p>
+          {r.note ? <p className="mt-1.5 text-pretty text-[0.8125rem] leading-snug text-fg-3">{r.note}</p> : null}
+        </figcaption>
+        <ZoomShot
+          image={e}
+          label={`Open the screenshot of Google's results for “${r.query}”`}
+          className={cn(
+            s.hover,
+            "mt-5 block overflow-hidden rounded-[10px] bg-bg-2 ring-1 ring-white/10",
+            wide && "lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:mt-0",
+          )}
+        >
+          <Image
+            src={e.src}
+            alt={e.alt}
+            width={e.width}
+            height={e.height}
+            sizes={wide ? SHOT_SIZES.wide : SHOT_SIZES.cell}
+            className={cn(s.zoom, "block h-auto w-full")}
+          />
+        </ZoomShot>
+      </figure>
     </li>
   );
 }

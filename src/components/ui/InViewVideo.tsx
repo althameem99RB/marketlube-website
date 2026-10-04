@@ -26,11 +26,13 @@
  * rather than stopping autoplay.)
  *
  * Other <video> owners can join the same budget with useVideoSlot(ref).
+ * Nothing in the budget plays while the film viewer is open (viewer-state).
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { Pause, Play } from "lucide-react";
 import { media, cldPoster, cldVideo, type MediaKey } from "@/content/media";
 import { isPerfLite } from "@/components/motion/perf";
+import { FILM_VIEWER_EVENT, filmViewerOpen } from "@/components/film/viewer-state";
 
 const MAX_PLAYING = 2;
 const START = 0.5;
@@ -66,10 +68,10 @@ let seq = 0;
 
 function arbitrate() {
   queued = false;
-  const allowed = !document.hidden && !reduce?.matches && !saveData();
+  const allowed = !document.hidden && !reduce?.matches && !saveData() && !filmViewerOpen();
   for (const s of slots.values()) {
-    // a visitor-started video stops once it's fully off screen or the tab hides
-    if (s.manual && (s.score === 0 || document.hidden)) {
+    // a visitor-started video stops once it's fully off screen, the tab hides or a film opens over it
+    if (s.manual && (s.score === 0 || document.hidden || filmViewerOpen())) {
       s.manual = false;
       s.el.pause();
     }
@@ -128,6 +130,7 @@ function observer(): IntersectionObserver {
   lessData = window.matchMedia("(prefers-reduced-data: reduce)");
   // sync, not rAF: hidden tabs don't run rAF, and this must pause right away
   document.addEventListener("visibilitychange", arbitrate);
+  window.addEventListener(FILM_VIEWER_EVENT, arbitrate);
   return io;
 }
 

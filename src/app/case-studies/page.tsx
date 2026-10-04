@@ -28,7 +28,7 @@ export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, 
 
 /** How to read the proof: beside the H1 from md up, under the stories on phones */
 const NOTE =
-  "Finished stories are told with the real screens; work in progress is marked as such. Rankings are marked as checked by us or reported by our team, and every number carries its source and date.";
+  "Finished stories are told with the real screens; work in progress is marked as such. Rankings are marked as checked by us, seen on Google or reported by our team, and every number carries its source and date.";
 
 export default function CaseStudiesPage() {
   const house = linkableCaseStudies.filter((c) => c.kind === "Product");
@@ -50,7 +50,8 @@ export default function CaseStudiesPage() {
           <Breadcrumbs items={[{ name: "Case studies", path: "/case-studies" }]} />
           <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end lg:gap-12">
             <h1 className="lg:col-span-8">
-              <span className="block text-display-xl text-fg">Case studies.</span>
+              {/* the space between the two blocks never shows; it keeps the H1's text "studies. Work", not "studies.Work" */}
+              <span className="block text-display-xl text-fg">Case studies.</span>{" "}
               <span className="mt-4 block max-w-[28ch] text-balance text-h3 font-medium text-fg-2">
                 Work that ranked and sold: CRMs, websites and SEO in Kerala and the UAE
               </span>

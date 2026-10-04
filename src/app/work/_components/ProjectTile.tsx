@@ -10,8 +10,11 @@
  * the title underlines in 150 ms. A reel cover rests on its poster and
  * plays a short preview while hovered — one at a time, nothing autoplays
  * in the grid. Concepts say so in the caption. No text is clamped.
+ * `live`: a website we built, alive over its cover (a server-rendered
+ * LiveSlot, src/components/work-slider/LiveStill.tsx), outside the hover
+ * zoom (a zoom would rescale the scrolling page); the grid's island runs it.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { useState, type ReactNode } from "react";
 import { Play } from "lucide-react";
 import type { TileShape } from "@/app/work/_components/archive-layout";
@@ -46,6 +49,7 @@ const TITLE = {
 export function ProjectTile({
   data,
   art,
+  live,
   size = "md",
   headingAs: Heading = "h3",
   mediaClassName,
@@ -53,6 +57,8 @@ export function ProjectTile({
 }: {
   data: ProjectTileData;
   art: ReactNode;
+  /** A living site layer over the cover (server-rendered LiveSlot), outside the hover zoom */
+  live?: ReactNode;
   size?: "sm" | "md" | "lg";
   headingAs?: "h2" | "h3" | "h4";
   /** replaces the default 4:3 media box (the archive grid sizes per slot) */
@@ -78,6 +84,7 @@ export function ProjectTile({
           {art}
           {data.reel && <HoverReel src={data.reel.src} poster={data.reel.poster} active={over} />}
         </div>
+        {live}
         {data.reel && (
           <span className="pointer-events-none absolute bottom-2.5 left-2.5 flex h-6 items-center gap-1 rounded-[3px] bg-[#0b0d12]/80 px-2 text-[0.75rem] font-medium text-white md:bottom-3 md:left-3">
             <Play aria-hidden className="size-2.5 fill-current" strokeWidth={0} />

@@ -9,7 +9,7 @@
 import { motionOff, onGroupHold, type MotionStore } from "@/components/work-slider/motion-store";
 import { onFocusWithin, onHover, onPageHidden, watch } from "@/components/work-slider/motion-util";
 import type { Ask } from "./cta-asks";
-import s from "./cta.module.css";
+import s from "./cta.classes";
 
 const EASE_OUT = "cubic-bezier(0.19, 1, 0.22, 1)";
 const EASE_IN = "cubic-bezier(0.5, 0, 0.75, 0)";

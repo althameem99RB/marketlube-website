@@ -1,8 +1,20 @@
 /**
  * Industries + a client quote — one editorial grid in the language of the
  * hero's work wall: flat signal-colour blocks (industry name set big in
- * ink) mixed with pictures (real Marketlube work where the vertical has
- * it, natural placeholder photos where it doesn't — see industry-look.ts).
+ * ink) mixed with pictures of real Marketlube work.
+ *
+ * The picture tiles relay their industry's real work, newest first (the
+ * founder, 30 Sep 2026: "automatically slider type", "newer and lot more
+ * contents"; docs/progress/work-slider-spec.md 2.5 and 3.3): each tile is fed
+ * from src/lib/work-slides.ts (its industry's pieces, the fresh head rotating
+ * daily, every client before any repeats, as the mega menu's industry
+ * sliders), so a new real project, brand study or case study joins its
+ * industry's tile with no change here. One RelayIsland group for the section:
+ * one tile changes at a time (3.4 s apart), only tiles in view, held on
+ * hover and focus, still under reduced motion, a Pause in the header. A
+ * picture tile whose industry has no real work yet keeps its look
+ * (industry-look.ts: the only place a placeholder photo may show, never
+ * captioned as ours); the colour blocks stay colour blocks.
  *
  * xl: a 5 × 4 grid — the heading sits in the grid (top-left, 2 × 2), the
  *     twelve tiles fill the middle, the quote closes it (bottom-right,
@@ -11,17 +23,25 @@
  *     lime block to the case studies takes that slot, so the grid has no hole.
  * md–xl: heading, a 3 / 4-column grid, then the quote (nothing without one:
  *     the grid is already full).
- * < md: heading, a swipe rail (scroll-snap), then the quote.
- * Server Component — only Reveal and TestimonialFade hydrate.
+ * < md: heading, a swipe rail (scroll-snap), then the quote; the relay
+ *     slides up there, so it never competes with the swipe.
+ * Server Component — Reveal, TestimonialFade and the relay's tiny island
+ * hydrate (the relay runtime loads only when the section is a screen away).
  */
-import Link from "@/components/home/IntentLink";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { IndustryCard } from "@/components/cards/IndustryCard";
 import { TestimonialFade, type SlimTestimonial } from "@/components/home/TestimonialFade";
+import { RelayIsland } from "@/components/work-slider/RelayIsland";
+import { RelayFrame, StaticControl } from "@/components/work-slider/static";
+import type { LayerSlide } from "@/components/work-slider/relay";
+import ws from "@/components/work-slider/work-slider.classes";
+import { industryLook } from "@/app/industries/_components/industry-look";
 import { industries } from "@/content/industries";
 import { testimonialNote, testimonials } from "@/content/testimonials";
+import { freshLead, navPick, slides, toClient, today } from "@/lib/work-slides";
 import type { Industry, IndustrySlug } from "@/content/types";
 
 /**
@@ -52,10 +72,54 @@ function ordered(list: Industry[]): Industry[] {
   return [...list].sort((a, b) => rank(a.slug) - rank(b.slug));
 }
 
+/** Pieces a tile relays, at most */
+const PER_TILE = 6;
+/** As IndustryCard's tile (xl 5 columns, lg 4, md 3, the phones' 74vw rail card) */
+const TILE_SIZES = "(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 80vw";
+/**
+ * Shapes a tile (4:5 on tablets to about 5:4) crops well: portrait films and
+ * ads up to wide website shots; never a phone-page screenshot (a stripe of
+ * small text) or a banner. Only when that leaves fewer than two pieces does a
+ * tile take every shape its industry has.
+ */
+const fits = (r: number) => r >= 0.5 && r <= 1.9;
+
+/**
+ * Each picture tile's work, as plain relay props: its industry's real pieces
+ * newest first with the fresh head rotating daily (salt `ind:<slug>`), at
+ * most three per client, then every client before any repeats (navPick, the
+ * rule of the mega menu's industry sliders) up to PER_TILE. Tiles never open
+ * on the same client (freshLead). Decorative pictures: the tile's link names
+ * the industry and the chip names the client, so no alt text in the props.
+ */
+function tileFeeds(list: Industry[]): Map<IndustrySlug, LayerSlide[]> {
+  const day = today();
+  const leads = new Set<string>();
+  const out = new Map<IndustrySlug, LayerSlide[]>();
+  for (const ind of list) {
+    if (industryLook(ind.slug).tile !== "picture") continue;
+    const opts = { salt: `ind:${ind.slug}`, head: 1, max: 99, perClient: 3 };
+    let feed = slides({ industries: [ind.slug], ratio: fits }, opts, day);
+    if (feed.length < 2) feed = slides({ industries: [ind.slug] }, opts, day);
+    const pick = freshLead(navPick(feed, PER_TILE, day), leads, day);
+    if (pick.length) out.set(ind.slug, pick.map((x) => toClient(x, { alt: false, href: false, ratio: false })));
+  }
+  return out;
+}
+
 export function IndustriesProof() {
   const quotes: SlimTestimonial[] = testimonials.map(({ quote, role, company }) => ({ quote, role, company }));
   if (!industries.length) return null;
   const list = ordered(industries);
+  const feeds = tileFeeds(list);
+  // the island's cells, in the order the tiles take their index (data-relay-i)
+  const cells: LayerSlide[][] = [];
+  const index = new Map<IndustrySlug, number>();
+  for (const ind of list) {
+    const pieces = feeds.get(ind.slug);
+    if (pieces) index.set(ind.slug, cells.push(pieces) - 1);
+  }
+  const moving = cells.some((c) => c.length > 1);
 
   return (
     <section
@@ -63,7 +127,11 @@ export function IndustriesProof() {
       aria-labelledby="industries-title"
       className="bg-bg-2"
       style={{ "--row": "clamp(11rem, 14.4vw, 15.5rem)" } as CSSProperties}
+      data-motion-group=""
     >
+      {/* whenever a tile relays its work: the island also loads every tile's first picture (deferred
+          until the section is a screen away), so it renders even when no tile has a second piece */}
+      {cells.length > 0 && <RelayIsland cells={cells} />}
       <div className="container-x section-y xl:py-[clamp(4rem,6vw,6rem)]">
         <Reveal
           y={16}
@@ -78,37 +146,65 @@ export function IndustriesProof() {
               Fluent in your industry. <span className="text-fg-3">And your buyers.</span>
             </h2>
             <p className="mt-5 max-w-[46ch] text-[0.9375rem] leading-relaxed text-fg-2 md:text-[1rem]">
-              Builders selling to NRIs in Dubai, clinics filling OP slots in Malappuram and cafés opening in Doha
+              A Calicut realtor selling to NRIs, a Trivandrum school filling admissions and a Dubai courier going digital
               each have their own seasons, rules and buying rhythm. We plan around them.
             </p>
-            <Link
-              href="/industries"
-              className="group mt-5 inline-flex min-h-11 w-fit items-center gap-2 text-[0.9375rem] font-medium text-fg xl:mt-auto"
-            >
-              <span className="border-b border-white/25 pb-0.5 transition-colors duration-150 group-hover:border-white">
-                All {industries.length} industries
-              </span>
-              <ArrowRight
-                aria-hidden
-                strokeWidth={2}
-                className="size-4 transition-transform duration-200 ease-[var(--ease-out-quint)] group-hover:translate-x-1"
-              />
-            </Link>
+            {/* the way on, and the Pause for the tiles' moving work beside it (WCAG 2.2.2) */}
+            <div className="mt-5 flex items-center justify-between gap-6 xl:mt-auto">
+              <Link
+                href="/industries"
+                className="group inline-flex min-h-11 w-fit items-center gap-2 text-[0.9375rem] font-medium text-fg"
+              >
+                <span className="border-b border-white/25 pb-0.5 transition-colors duration-150 group-hover:border-white">
+                  All {industries.length} industries
+                </span>
+                <ArrowRight
+                  aria-hidden
+                  strokeWidth={2}
+                  className="size-4 transition-transform duration-200 ease-[var(--ease-out-quint)] group-hover:translate-x-1"
+                />
+              </Link>
+              {moving && <StaticControl label="the work in the industry tiles" />}
+            </div>
           </header>
 
           <ul
             aria-label="Industries we work in"
-            className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2.5 overflow-x-auto overscroll-x-contain px-[var(--gutter)] [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-3 md:overflow-visible md:px-0 lg:grid-cols-4 xl:contents [&::-webkit-scrollbar]:hidden"
+            className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2.5 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[var(--gutter)] [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-3 md:overflow-visible md:px-0 lg:grid-cols-4 xl:contents [&::-webkit-scrollbar]:hidden"
           >
-            {list.map((industry) => (
-              <li
-                key={industry.slug}
-                className="aspect-[5/4] w-[74vw] max-w-[20rem] shrink-0 snap-start sm:aspect-[4/5] md:w-auto md:max-w-none lg:aspect-square xl:aspect-auto"
-              >
-                {/* count={0}: no "N projects" badge (a v3 tell); the tile is the name, the line and the picture */}
-                <IndustryCard industry={industry} count={0} />
-              </li>
-            ))}
+            {list.map((industry) => {
+              const pieces = feeds.get(industry.slug);
+              const i = index.get(industry.slug);
+              return (
+                <li
+                  key={industry.slug}
+                  className="aspect-[5/4] w-[74vw] max-w-[20rem] shrink-0 snap-start sm:aspect-[4/5] md:w-auto md:max-w-none lg:aspect-square xl:aspect-auto"
+                >
+                  {/* count={0}: no "N projects" badge (a v3 tell); the tile is the name, the line and the picture.
+                      A picture tile with real work relays it (`art`: IndustryCard keeps the scrim made for any
+                      picture and zooms whichever piece shows); the chips sit at the top, the name at the foot.
+                      Below lg the pieces slide up: the phones' tiles are a sideways swipe rail. */}
+                  <IndustryCard
+                    industry={industry}
+                    count={0}
+                    art={
+                      pieces && i != null ? (
+                        <RelayFrame
+                          i={i}
+                          slides={pieces}
+                          sizes={TILE_SIZES}
+                          direction="left"
+                          narrow="up"
+                          decorative
+                          defer
+                          className={ws.chipTop}
+                        />
+                      ) : undefined
+                    }
+                  />
+                </li>
+              );
+            })}
           </ul>
 
           {quotes.length > 0 ? (

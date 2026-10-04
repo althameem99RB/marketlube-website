@@ -12,7 +12,7 @@
  *   "featured" — the cover story: big cover beside a display title
  * `featured` (boolean) is kept as an alias of variant="featured".
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import type { BlogPost } from "@/content/types";
 import { BlogCover } from "@/components/art/BlogCover";

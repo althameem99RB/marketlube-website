@@ -9,19 +9,27 @@
  *   and a peek, progress bar).
  * Every tile: an aspect-true 9:16 box, the poster through next/image
  * (lazy), a muted <video preload="none"> that fades in only once it is
- * really playing, a full-tile play/pause button (44 px+, keyboard and
- * touch) and a caption in real text. Nothing here is ever the LCP element,
- * and there is no VideoObject: these are muted cuts, not full films
- * (SEO-PRACTICES §3).
+ * really playing, and a full-tile link (44 px+, keyboard and touch) that
+ * opens the film in the film viewer: the whole film with its sound when we
+ * have it (Bosq's `full`, a Skymark reel's original, the ZAJEL AI film),
+ * else the cut itself, which the viewer says has no sound. Every film on
+ * the page is one set (FILM_SET), a swipe apart. Then a caption in real
+ * text. Nothing here is ever the LCP element, and there is no VideoObject
+ * for a cut (SEO-PRACTICES §3; Bosq's whole films carry theirs, page.tsx).
  */
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { Pause, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import type { CaseChapter, CaseReel } from "@/content/case-studies";
+import { filmLink } from "@/components/film/film-link";
+import { caseReelFilm } from "@/components/film/film-items";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
 import { FullFilm } from "./FullFilm";
 import s from "./reels.module.css";
+
+/** Every film on a case study is one set in the viewer */
+const FILM_SET = "case-study";
 
 type Reels = NonNullable<CaseChapter["reels"]>;
 type Films = NonNullable<CaseChapter["films"]>;
@@ -33,10 +41,11 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /** Phones: edge-to-edge snap rail (SwipeRail's recipe); md up: a plain grid */
 const RAIL =
-  "no-scrollbar max-md:flex max-md:gap-3 max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]";
+  "no-scrollbar max-md:flex max-md:gap-3 max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]";
 
 function ReelTile({
   r,
+  who,
   sizes,
   heading,
   onMat = false,
@@ -44,6 +53,8 @@ function ReelTile({
   style,
 }: {
   r: CaseReel;
+  /** the case study's client, first in the viewer's line */
+  who: string;
   sizes: string;
   heading: "h3" | "h4";
   /** captions sit on the colour mat and take its ink */
@@ -52,6 +63,8 @@ function ReelTile({
   style?: CSSProperties;
 }) {
   const H = heading;
+  const film = caseReelFilm(r, who);
+  const link = filmLink(film, FILM_SET);
   return (
     <figure data-reel className={cn(s.reel, className)} style={style}>
       <div className={s.media} style={{ aspectRatio: `${r.width} / ${r.height}` }}>
@@ -76,34 +89,24 @@ function ReelTile({
             </>
           ) : null}
         </video>
-        <button type="button" className={s.toggle} aria-pressed="false" aria-label={`Play muted preview: ${r.title}`}>
+        <a {...link} className={s.toggle} aria-label={`Watch ${r.title}${film.sound === false ? "" : ", with sound"}`}>
           <span aria-hidden className={s.chip}>
-            <Play className={s.iconPlay} fill="currentColor" strokeWidth={0} />
-            <Pause className={s.iconPause} fill="currentColor" strokeWidth={0} />
+            <Play fill="currentColor" strokeWidth={0} />
           </span>
-        </button>
+        </a>
       </div>
       <figcaption className={cn(s.caption, onMat && s.onMat)}>
         <H className={s.title}>{r.title}</H>
         <p className={s.line}>{r.caption}</p>
         <p className={s.meta}>{r.meta}</p>
-        {r.full ? (
-          <FullFilm
-            src={r.full.src}
-            title={r.title}
-            length={clock(r.full.seconds)}
-            poster={r.poster}
-            width={r.full.width}
-            height={r.full.height}
-          />
-        ) : null}
+        {r.full ? <FullFilm link={link} title={r.title} length={clock(r.full.seconds)} /> : null}
       </figcaption>
     </figure>
   );
 }
 
 /** The lead pair on the chapter's colour mat */
-export function ReelMat({ reels, color, ink }: { reels: Reels; color: string; ink: string }) {
+export function ReelMat({ reels, who, color, ink }: { reels: Reels; who: string; color: string; ink: string }) {
   return (
     <div className="rounded-[12px] p-[clamp(0.75rem,2.6vw,2.25rem)]" style={{ background: color, color: ink }}>
       <div className="grid grid-cols-2 gap-x-[clamp(0.625rem,1.8vw,1.5rem)] gap-y-6">
@@ -111,6 +114,7 @@ export function ReelMat({ reels, color, ink }: { reels: Reels; color: string; in
           <ReelTile
             key={r.src}
             r={r}
+            who={who}
             heading="h3"
             onMat
             sizes="(min-width: 1600px) 360px, (min-width: 1024px) 26vw, 44vw"
@@ -122,7 +126,7 @@ export function ReelMat({ reels, color, ink }: { reels: Reels; color: string; in
 }
 
 /** The other cuts: a titled four-up row (phones: a swipe rail) */
-export function ReelStrip({ reels, id, color }: { reels: Reels; id: string; color: string }) {
+export function ReelStrip({ reels, who, id, color }: { reels: Reels; who: string; id: string; color: string }) {
   const more = reels.more ?? [];
   if (!more.length) return null;
   const listId = `${id}-more`;
@@ -157,6 +161,7 @@ export function ReelStrip({ reels, id, color }: { reels: Reels; id: string; colo
             <ReelTile
               key={r.src}
               r={r}
+              who={who}
               heading="h4"
               sizes="(min-width: 1600px) 220px, (min-width: 1024px) 15vw, (min-width: 768px) 22vw, 42vw"
               className="max-md:w-[42%] max-md:shrink-0 max-md:snap-start"
@@ -184,14 +189,15 @@ export function ReelStrip({ reels, id, color }: { reels: Reels; id: string; colo
 
 /**
  * One muted landscape preview on the chapter's colour mat (Skymark's conclave
- * film), its caption in the mat's ink. The chapter wraps it in its own
- * ReelPlayer: plays in view, pauses off screen, waits for a tap under
- * reduced motion or Save-Data. A preview, never a full film: no VideoObject.
+ * film, the ZAJEL AI film), its caption in the mat's ink. The chapter wraps
+ * it in its own ReelPlayer: plays in view, pauses off screen, never on its
+ * own under reduced motion or Save-Data. A press opens the whole film in the
+ * viewer. A preview on the page: no VideoObject.
  */
-export function ClipMat({ clip, color, ink }: { clip: CaseReel; color: string; ink: string }) {
+export function ClipMat({ clip, who, color, ink }: { clip: CaseReel; who: string; color: string; ink: string }) {
   return (
     <div className="rounded-[12px] p-[clamp(0.75rem,2.6vw,2.25rem)]" style={{ background: color, color: ink }}>
-      <ReelTile r={clip} heading="h3" onMat sizes="(min-width: 1600px) 820px, (min-width: 1024px) 52vw, 92vw" />
+      <ReelTile r={clip} who={who} heading="h3" onMat sizes="(min-width: 1600px) 820px, (min-width: 1024px) 52vw, 92vw" />
     </div>
   );
 }
@@ -202,7 +208,7 @@ export function ClipMat({ clip, color, ink }: { clip: CaseReel; color: string; i
  * mat runs edge to edge and the films ride a snap rail, one and a peek, with
  * progress and a counter under it (ReelPlayer plays one at a time there).
  */
-export function FilmMat({ films, id, color, ink }: { films: Films; id: string; color: string; ink: string }) {
+export function FilmMat({ films, who, id, color, ink }: { films: Films; who: string; id: string; color: string; ink: string }) {
   const listId = `${id}-films`;
   const label = "The films";
   return (
@@ -216,7 +222,7 @@ export function FilmMat({ films, id, color, ink }: { films: Films; id: string; c
           data-rail-track=""
           aria-label={label}
           className={cn(
-            "no-scrollbar relative max-md:flex max-md:gap-3 max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-[var(--pad-l)] max-md:scroll-pl-[var(--pad-l)]",
+            "no-scrollbar relative max-md:flex max-md:gap-3 max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:px-[var(--pad-l)] max-md:scroll-pl-[var(--pad-l)]",
             "md:mx-auto md:grid md:max-w-[72rem] md:grid-cols-3 md:gap-x-[clamp(0.75rem,2vw,2rem)]",
           )}
         >
@@ -224,6 +230,7 @@ export function FilmMat({ films, id, color, ink }: { films: Films; id: string; c
             <ReelTile
               key={r.src}
               r={r}
+              who={who}
               heading="h3"
               onMat
               sizes="(min-width: 1280px) 360px, (min-width: 768px) 30vw, 76vw"

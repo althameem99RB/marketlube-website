@@ -12,7 +12,7 @@
  * client-side. Pass prefetch (true / "auto" / null) to get Next's own
  * viewport prefetch back. Save-Data visitors get no early fetch at all.
  *
- * Drop-in: `import Link from "@/components/home/IntentLink"`. Section and
+ * Drop-in: `import Link from "@/components/ui/IntentLink"`. Section and
  * card links only; the header and mega menu keep next/link (the menu already
  * prefetches a row after a 150 ms dwell).
  */

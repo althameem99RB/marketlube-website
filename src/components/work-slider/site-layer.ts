@@ -8,6 +8,12 @@ import { getImageProps } from "next/image";
 import { chipInner, esc, imgTag } from "./motion-util";
 import { REST } from "./motion-constants";
 
+/**
+ * The 2x desktop file (the manifest's `hi`): the same shot at 1920 px, in exactly the
+ * proportions of `src`, so the two share one <img>
+ */
+export type HiRes = { src: string; width: number };
+
 export type Shot = {
   id?: string;
   label: string;
@@ -21,13 +27,15 @@ export type Shot = {
   pin: number;
   /** the site's own bottom bar, pinned over the page (image px) */
   bar?: { src: string; width: number; height: number; bottom: number };
+  /** the sharper file for wide frames on Retina screens (see withHi) */
+  hi?: HiRes;
   alt?: string;
 };
 
 export const HOLD_TOP = 1600;
 export const HOLD_BOTTOM = 1200;
 
-/** kind: the chip's " · craft" part (work-slider.module.css chipKind), hidden in a narrow tile */
+/** kind: the chip's " · craft" part (work-slider.css .ws-chipKind), hidden in a narrow tile */
 export type StageClasses = { layer: string; track: string; shot: string; pin: string; bar: string; chip: string; kind?: string };
 
 /**
@@ -51,8 +59,24 @@ export function barHtml(shot: Shot, cls: StageClasses, sizes: string): string {
   return `<span class="${cls.bar}" aria-hidden="true" style="${barStyle(shot)}">${imgTag(props, { className: "" })}</span>`;
 }
 
+/**
+ * The srcset with the 2x file for wide frames on Retina screens. next/image lists widths up to
+ * 2048 for every capture, and each width above the capture's own (1200) fetches that same
+ * 1200 px file, since nothing larger exists. Those make way for the 2x file at its true width:
+ * a frame that needs more than 1200 image px (wider than 600 CSS px on a 2x screen) gets it,
+ * and every candidate up to 1200 is unchanged, so 1x screens and smaller frames load exactly
+ * what they loaded before.
+ */
+export function withHi(srcSet: string, width: number, hi: HiRes): string {
+  const keep = srcSet.split(", ").filter((c) => {
+    const w = /\s(\d+)w$/.exec(c);
+    return !w || Number(w[1]) <= width;
+  });
+  return [...keep, `${hi.src} ${hi.width}w`].join(", ");
+}
+
 export function shotProps(shot: Shot, sizes: string, alt: boolean) {
-  return getImageProps({
+  const props = getImageProps({
     src: shot.src,
     alt: alt ? (shot.alt ?? "") : "",
     width: shot.width,
@@ -61,6 +85,8 @@ export function shotProps(shot: Shot, sizes: string, alt: boolean) {
     loading: "lazy",
     fetchPriority: "low",
   }).props as unknown as Record<string, unknown>;
+  if (shot.hi && typeof props.srcSet === "string") props.srcSet = withHi(props.srcSet, shot.width, shot.hi);
+  return props;
 }
 
 /** The first layer's HTML (server and client render the same string) */

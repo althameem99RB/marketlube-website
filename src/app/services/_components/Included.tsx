@@ -22,12 +22,19 @@
  * when the section is about a screen away, so the page's first load
  * carries none of their code. The Pause shows only where something moves.
  *
+ * A cell that shows a film (an AI film, a reel or a reel's still) is a link
+ * that opens the whole film, with its sound, in the film viewer, named after
+ * the film. A cell that relays is a film link only while a film is on show
+ * and no link while another piece is (filmListLink, kept in step by
+ * FilmViewerHost); the page's films are one set.
+ *
  * The gallery is rendered once (perf P4: a hidden second copy sent every
  * cell's first frame twice in the markup and twice in the flight data).
  * From lg it sits in the sticky column; below lg the column and its sticky
  * wrapper turn into `contents` and the section grid orders the pieces:
  * title, the list, then the pictures (same spacing as before, the grid gap).
  */
+import type { ReactNode } from "react";
 import type { Service, ServiceSlug } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";
@@ -38,13 +45,20 @@ import { deal, siteProps, sites, slides, toClient, type ClientSite } from "@/lib
 import { inSentence } from "@/lib/lower";
 import { cn } from "@/lib/cn";
 import { numberWord } from "./service-meta";
-import type { Look } from "./looks";
-import { Caption, PicFill } from "./pic";
+import type { Look, Pic } from "./looks";
+import { Caption, PicFill, picFilm, SERVICE_FILMS } from "./pic";
+import { filmLink, filmListLink, watchName, type FilmItem } from "@/components/film/film-link";
+import { slideFilm } from "@/components/film/film-items";
 
 /** No real work to show (IT support) or a gated service (no mobile website stands in for an app): curated, still */
 const CURATED: ServiceSlug[] = ["it-support", "app-development"];
 
-type GalleryFeed = { cells: [LayerSlide[], LayerSlide[], LayerSlide[]]; sites?: ClientSite[] };
+type GalleryFeed = {
+  cells: [LayerSlide[], LayerSlide[], LayerSlide[]];
+  /** each cell's films, in step with its slides (null: not a film) */
+  films: (FilmItem | null)[][];
+  sites?: ClientSite[];
+};
 
 function galleryFeed(service: Service): GalleryFeed | null {
   if (CURATED.includes(service.slug)) return null;
@@ -57,7 +71,8 @@ function galleryFeed(service: Service): GalleryFeed | null {
   // nothing suits the cells (all portrait reels, say): the curated gallery shows with its own captions,
   // never under "Our work for …, newest first"
   if (!a.length && !b.length && !c.length && !caps.length) return null;
-  return { cells: [a.map(pic), b.map(pic), c.map(pic)], sites: caps.length ? caps : undefined };
+  const films = [a, b, c].map((cell) => cell.map((x) => slideFilm(x) ?? null));
+  return { cells: [a.map(pic), b.map(pic), c.map(pic)], films, sites: caps.length ? caps : undefined };
 }
 
 // one set of sizes per cell for every width: the sticky column (lg up), two across (sm to lg), the strip of three (phones)
@@ -87,37 +102,58 @@ function Gallery({
   const [big, ...small] = look.gallery;
   const cell = (i: number, sizes: string) => {
     const list = feed?.cells[i] ?? [];
-    return list.length ? <RelayFrame i={i} slides={list} sizes={sizes} direction="left" /> : null;
+    return list.length ? <RelayFrame i={i} slides={list} sizes={sizes} direction="left" defer /> : null;
+  };
+  /** A cell's frame: a film link when the cell shows a film (its relay's piece on show, or the curated picture's) */
+  const frame = (i: number, pic: Pic, className: string, children: ReactNode) => {
+    const films = feed?.cells[i].length ? feed.films[i] : null;
+    const one = films ? undefined : picFilm(pic);
+    const props = films
+      ? filmListLink(films, SERVICE_FILMS)
+      : one && { ...filmLink(one, SERVICE_FILMS), "aria-label": watchName(one) };
+    if (!props) return <div className={className}>{children}</div>;
+    return (
+      <a {...props} className={cn(className, "block")}>
+        {children}
+      </a>
+    );
   };
   const living = feed?.sites?.length ? feed.sites : null;
   const first = cell(0, BIG) ?? <PicFill pic={big} look={look} sizes={BIG} />;
   // a Pause only where something moves (a cell with two or more pieces, or a living site from lg)
   const cellsMove = feed?.cells.some((c) => c.length > 1) ?? false;
-  const name = inSentence(service.name);
+  // mid-sentence: "e-commerce development" (inSentence keeps a capital before a hyphen)
+  const name = inSentence(service.name).replace(/^E-commerce\b/, "e-commerce");
   return (
     <div className={cn("grid-cols-2 gap-x-3 gap-y-5 max-sm:grid-cols-3 max-sm:gap-x-2", className)}>
       <div className="col-span-2 max-sm:col-span-1">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-surface-1 max-sm:aspect-[5/6] max-sm:rounded-[8px]">
-          {living ? (
-            <>
-              <div className="hidden lg:contents">
-                <SiteTile i={0} sites={living} sizes={BIG_LG} />
-              </div>
-              <div className="contents lg:hidden">{first}</div>
-            </>
-          ) : (
-            first
-          )}
-        </div>
+        {living ? (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-surface-1 max-sm:aspect-[5/6] max-sm:rounded-[8px]">
+            <div className="hidden lg:contents">
+              <SiteTile i={0} sites={living} sizes={BIG_LG} />
+            </div>
+            <div className="contents lg:hidden">{first}</div>
+          </div>
+        ) : (
+          frame(
+            0,
+            big,
+            "relative aspect-[16/10] overflow-hidden rounded-[10px] bg-surface-1 max-sm:aspect-[5/6] max-sm:rounded-[8px]",
+            first,
+          )
+        )}
         {!feed?.cells[0].length && <Caption pic={big} className={cn("mt-2.5 max-sm:hidden", living && "lg:hidden")} />}
       </div>
       {small.map((pic, i) => {
         const moving = cell(i + 1, SMALL);
         return (
           <div key={i} className="min-w-0">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] bg-surface-1 max-sm:aspect-[5/6] max-sm:rounded-[8px]">
-              {moving ?? <PicFill pic={pic} look={look} sizes={SMALL} />}
-            </div>
+            {frame(
+              i + 1,
+              pic,
+              "relative aspect-[4/3] overflow-hidden rounded-[10px] bg-surface-1 max-sm:aspect-[5/6] max-sm:rounded-[8px]",
+              moving ?? <PicFill pic={pic} look={look} sizes={SMALL} />,
+            )}
             {!moving && <Caption pic={pic} className="mt-2.5 max-sm:hidden" />}
           </div>
         );

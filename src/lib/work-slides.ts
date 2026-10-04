@@ -40,7 +40,7 @@ import { services as allServices } from "@/content/services";
 import { industries as allIndustries } from "@/content/industries";
 import { marketLabels, projectCategories } from "@/content/site";
 import { isCaseStudyLinkable, ZAJEL_LINKABLE } from "@/components/case-studies/linkable";
-import { siteCaptures, visibleSiteCaptures, type SiteCapture, type SiteCaptureShot } from "@/lib/site-captures";
+import { visibleSiteCaptures, type SiteCapture, type SiteCaptureShot } from "@/lib/site-captures";
 import { IS_LIVE } from "@/lib/env";
 import { packSrc } from "@/components/work-slider/pack";
 import type { NavPreviews, NavRecent, NavSlide, NavWord } from "@/components/layout/navTypes";
@@ -99,6 +99,8 @@ export type WorkSlide = {
   mediaKey?: MediaKey;
   /** the piece's own name (a project's or a film's title): what a menu shows when there is no client */
   title?: string;
+  /** what the piece is, when it says more than its craft's words ("Google result": a ranking proof's crop) */
+  words?: string;
 };
 
 /**
@@ -194,6 +196,9 @@ const CRAFT_OVERRIDE: Partial<Record<MediaKey, Craft>> = {
   evergreenSpread: "print",
   evergreenSpreads: "print",
   evergreenStationery: "print",
+  // the Branch Accounts CRM's dashboard: a CRM we built, and an operations dashboard (Portals &
+  // Custom Software's own deliverable), so it maps in full like any explicit craft
+  accoundingsDash: "crm",
 };
 
 /** A slide appears in a service's feed through its craft */
@@ -281,20 +286,31 @@ const MIN_FRESH = 4;
  * over this table). Looked up by file name inside the study, so alt text and
  * size stay the data's. Never a client's own site, a stock photo or an
  * account capture (VONA's site, bosq.in, ZAJEL's stock photos, TasHeel's account).
+ * Flags: "own" maps the craft to the study's own services only; "google" is a
+ * verified Google result (rankings[].evidence): "Google result" words, cropped
+ * to the client's own result in a tile.
  */
-const CASE_SLIDES_INTERIM: Record<string, [file: string, craft: Craft][]> = {
+const CASE_SLIDES_INTERIM: Record<string, [file: string, craft: Craft, flag?: "own" | "google"][]> = {
   xale: [
     ["xale-home-hero-desktop.webp", "website"],
     // the CRM's features: Xale is the CRM we built, so it feeds the CRM placements (chip "Xale CRM")
     ["xale-feature-grid.webp", "crm"],
     ["xale-best-study-abroad-crm-page.webp", "seo"],
     ["xale-hyderabad-location-page.webp", "seo"],
+    ["xale-whatsapp-crm-section.webp", "crm"],
+    // "google": a verified Google result (rankings[].evidence, 2 Oct 2026), SEO proof: chip
+    // "Xale CRM · Google result", cropped to the client's own result (bottom left) in a tile
+    ["serp-best-study-abroad-industry-crm-2026-10-02.webp", "seo", "google"],
+    ["serp-best-edtech-industry-crm-2026-10-02.webp", "seo", "google"],
   ],
   clarix: [
     ["clarix-bca-trivandrum-desktop.webp", "seo"],
     ["clarix-home-desktop.webp", "website"],
     ["clarix-college-profile.webp", "website"],
     ["clarix-bca-kerala-mobile.webp", "seo"],
+    ["serp-best-bca-colleges-in-kerala-2026-10-02.webp", "seo", "google"],
+    ["serp-best-bba-colleges-in-kerala-2026-10-02.webp", "seo", "google"],
+    ["serp-best-college-for-work-integrated-bca-2026-10-02.webp", "seo", "google"],
   ],
   diyes: [
     ["diyes-hero-desktop.webp", "website"],
@@ -330,7 +346,26 @@ const CASE_SLIDES_INTERIM: Record<string, [file: string, craft: Craft][]> = {
     ["zajel-app-home.webp", "app"],
     ["zajel-app-track.webp", "app"],
   ],
+  // Luxart Builders (30 Sep 2026): the website we designed and built, its pages only (its reels and
+  // Instagram covers are the account's own posts, never confirmed as films we shot). "own": the
+  // pages feed the study's own services (web development), never a service it doesn't list
+  "luxart-builders": [
+    ["luxart-site-home-1440.webp", "website", "own"],
+    ["luxart-site-project-1440.webp", "website", "own"],
+    ["luxart-site-home-390.webp", "website", "own"],
+  ],
+  // Yesjay Associates (30 Sep 2026): the website we built (its design is not claimed, so never UI/UX)
+  yesjay: [
+    ["yesjay-site-home-1440.webp", "website", "own"],
+    ["yesjay-site-home-390-skyline.webp", "website", "own"],
+  ],
+  // TasHeel Moral Academy (30 Sep 2026): a frame from the presenter reels we shot and edited on a studio
+  // set (founder: videos, organic content creation); never the account's own profile or grid captures
+  "tasheel-moral-academy": [["presenter-reel-frame.webp", "video", "own"]],
 };
+
+/** A "google" piece's words: a crop of a real Google search showing the client's page (SEO proof) */
+const GOOGLE = "Google result";
 
 /**
  * Brand-study application pages: packaging or social by the caption, until
@@ -349,13 +384,6 @@ const SOCIAL = /\b(social|instagram|story|stories|post)\b/i;
  * work.
  */
 const projectAdded = (p: Project) => iso(p.added, `${p.year}-07-01`);
-
-/**
- * Projects whose site capture is on hold for the live site (the manifest's
- * `hold`, e.g. Furnixr until the founder has the store fixed): on the live
- * build their stills stay out of every slider too, not only the capture.
- */
-const HELD_PROJECTS = new Set(siteCaptures.filter((c) => c.hold && c.project).map((c) => c.project as string));
 
 /**
  * Clients kept out of every feed that rides on every page: the closing card,
@@ -399,9 +427,19 @@ export const clientIn = (names: readonly string[]) => (client?: string) => names
 const DESIGN_ONLY: readonly string[] = ["Skymark Education"];
 const designOnly = clientIn(DESIGN_ONLY);
 
-/** A piece's craft words: the craft's own, "website design" for a site we only designed */
+/**
+ * Clients whose website we built has since been replaced by another team's: their website pieces
+ * say "first website" (Hiline: "Hiline has since moved to a new website built by another team",
+ * its case study; content rule "Hiline = its first website").
+ */
+const FIRST_SITE: readonly string[] = ["Hiline Developers"];
+const firstSite = clientIn(FIRST_SITE);
+
+/** A piece's craft words: the craft's own, "website design" for a site we only designed, "first website" for one since replaced */
 function craftWords(craft: Craft, client?: string): string {
-  return craft === "website" && designOnly(client) ? "website design" : CRAFT_LABEL[craft];
+  if (craft !== "website") return CRAFT_LABEL[craft];
+  if (designOnly(client)) return "website design";
+  return firstSite(client) ? "first website" : CRAFT_LABEL[craft];
 }
 
 /**
@@ -409,8 +447,8 @@ function craftWords(craft: Craft, client?: string): string {
  * already says the craft ("Xale CRM", never "Xale CRM · CRM"); the craft alone
  * when unnamed ("Reel").
  */
-function labelOf(craft: Craft, client?: string): string {
-  const words = craftWords(craft, client);
+function labelOf(craft: Craft, client?: string, exact?: string): string {
+  const words = exact ?? craftWords(craft, client);
   if (!client) return cap(words);
   const k = nameKey(client);
   const w = nameKey(words);
@@ -462,6 +500,20 @@ function findImage(obj: unknown, file: string, out: Found[] = [], seen = new Set
   return out;
 }
 
+/** Every image object inside a case study whose own src passes the test, once per src */
+function imagesWhere(obj: unknown, test: (src: string) => boolean, out = new Map<string, Found>(), seen = new Set<object>()): Map<string, Found> {
+  if (!obj || typeof obj !== "object" || seen.has(obj)) return out;
+  seen.add(obj);
+  if (Array.isArray(obj)) {
+    for (const o of obj) imagesWhere(o, test, out, seen);
+    return out;
+  }
+  const o = obj as Record<string, unknown>;
+  if (typeof o.src === "string" && typeof o.alt === "string" && test(o.src) && !out.has(o.src)) out.set(o.src, o as unknown as Found);
+  for (const k of Object.keys(o)) if (o[k] && typeof o[k] === "object") imagesWhere(o[k], test, out, seen);
+  return out;
+}
+
 /** Only an ISO date: anything else sorts as very old */
 const iso = (d: string | undefined, fallback: string) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : fallback);
 
@@ -485,9 +537,10 @@ export function library(): WorkSlide[] {
     lib.push(s);
   };
 
-  // 1. Real projects (projects.ts already drops concepts on the live build; `real` keeps review in parity)
+  // 1. Real projects (projects.ts already drops concepts on the live build; `real` keeps review in parity).
+  //    Every real project, on both copies: no project is held back (founder, 1 Oct 2026)
   projects.forEach((p, idx) => {
-    if (!p.real || (IS_LIVE && HELD_PROJECTS.has(p.slug))) return;
+    if (!p.real) return;
     const client = clientOf(p);
     const added = projectAdded(p);
     const href = p.caseStudy ? (isCaseStudyLinkable(p.caseStudy) ? `/case-studies/${p.caseStudy}` : undefined) : `/work/${p.slug}`;
@@ -515,6 +568,8 @@ export function library(): WorkSlide[] {
         mediaKey: art.key,
         title: p.title,
         match: CATEGORY_CRAFT[p.category] === craft,
+        // a desktop site screenshot keeps its logo corner when a card crops it (media.ts `position`)
+        ...(item.position ? { focus: item.position } : {}),
       });
     }
   });
@@ -596,11 +651,11 @@ export function library(): WorkSlide[] {
   caseStudies.forEach((cs, idx) => {
     if (!isCaseStudyLinkable(cs.slug)) return;
     const own = (cs as typeof cs & { slides?: { image: Found; craft: Craft }[] }).slides;
-    const list: [Found | undefined, Craft][] = own
+    const list: [Found | undefined, Craft, ("own" | "google")?][] = own
       ? own.map((s) => [s.image, s.craft])
-      : (CASE_SLIDES_INTERIM[cs.slug] ?? []).map(([file, craft]) => [findImage(cs, file)[0], craft]);
+      : (CASE_SLIDES_INTERIM[cs.slug] ?? []).map(([file, craft, flag]) => [findImage(cs, file)[0], craft, flag]);
     const market = cs.markets.some((m) => GULF.includes(m)) ? "gulf" : "india";
-    list.forEach(([img, craft], i) => {
+    list.forEach(([img, craft, flag], i) => {
       if (!img || img.kind === "photo") return; // stock never feeds a slider
       const src = img.src && !img.src.endsWith(".mp4") ? img.src : img.poster;
       if (!src || src.startsWith("https://images.unsplash.com/")) return;
@@ -613,15 +668,18 @@ export function library(): WorkSlide[] {
         alt: img.alt,
         client: cs.name,
         craft,
-        label: labelOf(craft, cs.name),
+        label: labelOf(craft, cs.name, flag === "google" ? GOOGLE : undefined),
         href: `/case-studies/${cs.slug}`,
-        services: servicesFor(craft, cs.services, true),
+        services: servicesFor(craft, cs.services, flag !== "own"),
         industry: cs.industry.slug,
         market,
         added: iso(cs.published, "2026-01-01"),
         source: "case",
         order: 50 - idx - 0.01 * i,
-        focus: img.position,
+        // a Google result's crop ends on the client's own result (left aligned): a tile that
+        // crops it keeps that result in view
+        focus: img.position ?? (flag === "google" ? "0% 100%" : undefined),
+        ...(flag === "google" ? { words: GOOGLE } : {}),
       });
     });
   });
@@ -908,6 +966,133 @@ export function toClient(
   return out;
 }
 
+/* ———————————————————————— Research and planning (the home process story) ———————————————————————— */
+
+/** A case-study capture of Meta's public Ad Library (a dated lookup of a client's live ads) */
+const AD_LIBRARY = /-meta-ad-library-[^/]*$/;
+const AD_LIBRARY_WORDS = "Meta Ad Library";
+
+/**
+ * "Discover" (founder, 3 Oct 2026: real screens from our work, not a stock
+ * photo): the dated checks our case studies record. Each verified Google
+ * ranking's screenshot (rankings[].evidence, the founder's own searches:
+ * "Google result", cropped to the client's own result) and each capture of
+ * Meta's Ad Library in a study ("Meta Ad Library"). Linkable studies only;
+ * a stock photo never comes in. Not part of library(): these feed the
+ * process story alone, which takes them out of its Scale step.
+ */
+export function checkSlides(): WorkSlide[] {
+  const out: WorkSlide[] = [];
+  caseStudies.forEach((cs, idx) => {
+    if (!isCaseStudyLinkable(cs.slug)) return;
+    const shared = {
+      client: cs.name,
+      href: `/case-studies/${cs.slug}`,
+      industry: cs.industry.slug,
+      market: (cs.markets.some((m) => GULF.includes(m)) ? "gulf" : "india") as WorkSlide["market"],
+      added: iso(cs.published, "2026-01-01"),
+      source: "case" as const,
+    };
+    cs.rankings.forEach((r, i) => {
+      const e = r.evidence;
+      if (r.status !== "verified" || !e) return;
+      out.push({
+        ...shared,
+        id: `k:${cs.slug}:${i}`,
+        src: e.src,
+        ratio: e.width / e.height,
+        alt: e.alt,
+        craft: "seo",
+        label: labelOf("seo", cs.name, GOOGLE),
+        services: ["seo"],
+        order: 50 - idx - 0.01 * i,
+        // the crop ends on the client's own result, left aligned (as in the library)
+        focus: "0% 100%",
+        words: GOOGLE,
+      });
+    });
+    [...imagesWhere(cs, (src) => AD_LIBRARY.test(src)).values()].forEach((img, i) => {
+      if (!img.src || img.kind === "photo") return;
+      out.push({
+        ...shared,
+        id: `k:${cs.slug}:ads:${i}`,
+        src: img.src,
+        ratio: (img.width || 16) / (img.height || 10),
+        alt: img.alt,
+        craft: "ads",
+        label: labelOf("ads", cs.name, AD_LIBRARY_WORDS),
+        services: ["performance-marketing"],
+        order: 50 - idx - 0.5 - 0.01 * i,
+        focus: img.position ?? "0% 0%",
+        words: AD_LIBRARY_WORDS,
+      });
+    });
+  });
+  return out;
+}
+
+/** A brand-book page that shows the thinking: a logo's concept, or one master brand over its divisions */
+const PLAN_PAGE = /\bconcept\b|\bmaster brand\b/i;
+
+/**
+ * Where a plan page's crop sits in the process story's picture cell (about
+ * 1.18 : 1, so a 1.56 page loses a quarter of its width): past Tagus
+ * Global's grey title column, and past Clarix's page titles, so no word is
+ * cut at the edge. By file name inside /case-studies/branding/.
+ */
+const PLAN_FOCUS: Record<string, string> = {
+  "tagus-global/03-construction.webp": "70% 50%",
+  "tagus-global/04-sub-brands.webp": "70% 50%",
+  "clarix-education/04-construction.webp": "75% 50%",
+  "clarix-education/05-logo-concept.webp": "100% 50%",
+};
+
+/**
+ * "Strategise": the pages of our brand books where a brand is thought
+ * through before anything is applied. A logo's concept, how each mark is
+ * built (every book's construction page) and a brand's architecture (Tagus
+ * Global's one master brand over three divisions), labelled for what they
+ * are ("Damascas · logo concept"). Never a mockup, a photo, the proposal or
+ * a noindex book. Not part of library(): the process story's alone.
+ */
+export function planSlides(): WorkSlide[] {
+  const out: WorkSlide[] = [];
+  brandStudies.forEach((b, idx) => {
+    if (b.proposal || b.noindex) return;
+    const name = b.name.replace(/\s*\(.*\)$/, "");
+    const market = b.market && GULF_LABEL.test(b.market.label) ? "gulf" : "india";
+    b.pages.forEach((pg, i) => {
+      if (pg.hide || pg.role === "application" || pg.role === "photo") return;
+      if (pg.role !== "construction" && !PLAN_PAGE.test(pg.caption)) return;
+      const words = /\bconcept\b/i.test(pg.caption)
+        ? "logo concept"
+        : /\bmaster brand\b/i.test(pg.caption)
+          ? "brand architecture"
+          : "logo construction";
+      const focus = PLAN_FOCUS[pg.src.replace(/^.*\/branding\//, "")];
+      out.push({
+        id: `b:${b.slug}:plan:${i}`,
+        src: pg.src,
+        ratio: pg.width / pg.height,
+        alt: pg.caption,
+        client: name,
+        craft: "identity",
+        label: `${name} · ${words}`,
+        href: brandStudyPath(b.slug),
+        services: servicesFor("identity", b.services),
+        industry: b.industry.slug,
+        market,
+        added: iso(b.added, BRAND_STUDIES_ADDED),
+        source: "brand",
+        order: 100 - idx - 0.01 * (i + 1),
+        words,
+        ...(focus ? { focus } : {}),
+      });
+    });
+  });
+  return out;
+}
+
 /* ———————————————————————— Site captures ———————————————————————— */
 
 export type SiteKind = "website" | "store";
@@ -929,9 +1114,10 @@ function kindOf(c: SiteCapture): SiteKind {
   return p?.category === "ecommerce" ? "store" : "website";
 }
 
-/** Captures this build may show (ZAJEL only where linkable, nothing on hold when live) */
+/** Captures this build may show, as the capture manifest's own switches say (site-captures.ts visibleSiteCaptures) */
 function visibleCaptures(): SiteCapture[] {
-  return visibleSiteCaptures({ zajelLinkable: ZAJEL_LINKABLE, live: IS_LIVE });
+  // home pages only: a capture of one other page (`page`, a ranking guide) is pageCapture()'s alone
+  return visibleSiteCaptures({ zajelLinkable: ZAJEL_LINKABLE, live: IS_LIVE }).filter((c) => !c.page);
 }
 
 function captureOrderable(c: SiteCapture, i: number) {
@@ -967,6 +1153,16 @@ export function captureFor({ caseStudy, project }: { caseStudy?: string; project
   return visibleCaptures().find((c) => (caseStudy && studyOf(c) === caseStudy) || (project && c.project === project));
 }
 
+/**
+ * The capture of one page of a case study's site that is not its home page,
+ * by the page's path: the guide a ranking names (case-studies.ts
+ * `rankings[].page`), so a proof can scroll the very page its claim is about.
+ * Same gates as captureFor(); never in sites() or captureFor().
+ */
+export function pageCapture({ caseStudy, page }: { caseStudy: string; page: string }): SiteCapture | undefined {
+  return visibleSiteCaptures({ zajelLinkable: ZAJEL_LINKABLE, live: IS_LIVE }).find((c) => c.page === page && studyOf(c) === caseStudy);
+}
+
 /** What a SiteScroll frame receives: one device's shot, slim */
 export type ClientSite = {
   /** capture slug (only where a caller asks for it) */
@@ -988,6 +1184,8 @@ export type ClientSite = {
   pin: number;
   /** the site's own bottom bar, pinned over the page (image px; see SiteCaptureShot.bar) */
   bar?: { src: string; width: number; height: number; bottom: number };
+  /** desktop: the 2x file for wide frames on Retina screens (SiteCaptureShot.hi; site-layer.ts withHi) */
+  hi?: { src: string; width: number };
   alt?: string;
 };
 
@@ -1013,6 +1211,7 @@ export function siteProps(
     bg: shot.bg,
     pin: shot.pinHeader,
     ...(shot.bar ? { bar: shot.bar } : {}),
+    ...(shot.hi ? { hi: { src: shot.hi.src, width: shot.hi.width } } : {}),
   };
   // the browser bar's label only where a browser frame shows it; never ZAJEL's address
   if (domain && c.domain && c.gate !== "zajel") out.domain = c.domain;
@@ -1115,7 +1314,7 @@ function navCat(s: WorkSlide): string {
     if (b) return b.kind;
   }
   if (s.source === "brand") return cap(`${s.craft === "identity" ? "brand" : CRAFT_LABEL[s.craft]} mockup`);
-  const l = craftWords(s.craft, s.client);
+  const l = s.words ?? craftWords(s.craft, s.client);
   return /^[A-Z0-9]/.test(l) ? l : cap(l);
 }
 
@@ -1145,10 +1344,110 @@ export function frameFriendly<T extends { ratio: number }>(list: readonly T[], n
   return [head, ...fit, ...wide.slice(0, Math.max(0, min - 1 - fit.length))].slice(0, n);
 }
 
+/** The mega menu's sliders: up to this many pieces per item */
+export const NAV_MAX = 8;
+
 /**
- * The mega menu's previews: per service and industry, up to five pieces of
- * the newest real work (the first one is today's default), or a word block.
- * Called in the root layout; about 50 unique slides, a few KB of props.
+ * A menu slider's pick from a feed already in order (newest first, the fresh
+ * head rotating daily), up to `n`, no piece twice: every fresh client's first
+ * piece, then each one's second, then the older work's clients and the rest of
+ * the fresh work by turns (a round is each client's next piece, in feed order).
+ * So new work leads and repeats first, but one client never fills the slider
+ * while others have work, and never shows twice in a row in a slider that
+ * shows another client, its last piece and its first included (the slider
+ * loops; it ends sooner rather than repeat). An unnamed piece counts as the
+ * name the menu shows for it (its project's or its film's own).
+ */
+export function navPick<T extends { id: string; client?: string; added: string; title?: string }>(
+  list: readonly T[],
+  n = NAV_MAX,
+  day = today(),
+): T[] {
+  // who a piece is in the menu: its client, or (unnamed) the name the menu shows for it, so the
+  // unnamed reels of "Brand Reels" count as one, and two unnamed films with their own names as two
+  const who = (s: T) => s.client ?? s.title;
+  const rounds = (tier: readonly T[]): T[][] => {
+    const queues: { client?: string; q: T[] }[] = [];
+    for (const s of tier) {
+      const hit = who(s) ? queues.find((x) => sameClient(x.client, who(s))) : undefined;
+      if (hit) hit.q.push(s);
+      else queues.push({ client: who(s), q: [s] });
+    }
+    const out: T[][] = [];
+    for (let r = 0; queues.some((x) => x.q[r]); r++) out.push(queues.flatMap((x) => (x.q[r] ? [x.q[r]] : [])));
+    return out;
+  };
+  const isFresh = (s: T) => daysBetween(s.added, day) <= FRESH_DAYS;
+  const fresh = rounds(list.filter(isFresh));
+  const older = rounds(list.filter((s) => !isFresh(s)));
+  const order: T[] = [...(fresh[0] ?? []), ...(fresh[1] ?? [])];
+  for (let r = 0; r < Math.max(older.length, fresh.length - 2); r++) order.push(...(older[r] ?? []), ...(fresh[r + 2] ?? []));
+  const seen = new Set<string>();
+  const rest = order.filter((s) => !seen.has(s.id) && Boolean(seen.add(s.id)));
+  // one group per client (sameClient: "Xale CRM" is "Xale"); an unnamed piece is its own name's
+  const names: (string | undefined)[] = [];
+  const groupOf = new Map<string, number>();
+  for (const s of list) {
+    const c = who(s);
+    let k = c ? names.findIndex((x) => x !== undefined && sameClient(x, c)) : -1;
+    if (k < 0) k = names.push(c) - 1;
+    groupOf.set(s.id, k);
+  }
+  const g = (s: T) => groupOf.get(s.id) ?? -1;
+  // never one client twice in a row while another client still has a piece to show: the next
+  // piece in that order with another client comes forward (a round's first piece could follow
+  // the same client's last, or one client could be all that is left of a round). Once every
+  // fresh client has shown (at once, when nothing is fresh), the client holding most of what
+  // is left goes whenever it may, so the others' last pieces still stand between its pieces
+  // instead of running out first and leaving its pieces back to back. When only the last
+  // client's pieces are left in a slider that has shown another client, it ends there (a
+  // one-client slider keeps all its pieces: its client's work is all there is).
+  const freshGroups = new Set(list.filter(isFresh).map(g));
+  const out: T[] = [];
+  const shown = new Set<number>();
+  while (out.length < n && rest.length) {
+    const prev = out.length ? g(out[out.length - 1]) : undefined;
+    let i = prev === undefined ? 0 : rest.findIndex((s) => g(s) !== prev);
+    if (i < 0 && out.some((s) => g(s) !== prev)) break;
+    if ([...freshGroups].every((k) => shown.has(k))) {
+      const count = new Map<number, number>();
+      for (const s of rest) count.set(g(s), (count.get(g(s)) ?? 0) + 1);
+      const [top, c] = [...count].reduce((a, b) => (b[1] > a[1] ? b : a));
+      if (top !== prev && c > rest.length - c) i = rest.findIndex((s) => g(s) === top);
+    }
+    const s = rest.splice(Math.max(0, i), 1)[0];
+    shown.add(g(s));
+    out.push(s);
+  }
+  // The slider loops (the menu steps from its last piece back to its first), so the last piece
+  // and the head are neighbours too. When they share a client in a slider that shows another,
+  // the last piece moves back to the latest place between two other clients after every fresh
+  // client's first piece (new clients still lead); else the next piece in the order whose client
+  // is neither neighbour's takes its place (web development: DiYES ... Clarix, then Luxart's
+  // second page, not DiYES again); else the slider ends a piece sooner (real estate: Hiline, Big
+  // Deals; hotels: six pieces, as Ynad's three need the others' three between them).
+  const head = out.length ? g(out[0]) : undefined;
+  if (out.length > 2 && g(out[out.length - 1]) === head && out.some((s) => g(s) !== head)) {
+    const s = out.pop()!;
+    const lead = Math.max(0, ...[...freshGroups].map((k) => out.findIndex((x) => g(x) === k)));
+    let at = -1;
+    for (let i = out.length - 1; i > lead && at < 0; i--) if (g(out[i - 1]) !== head && g(out[i]) !== head) at = i;
+    if (at > 0) out.splice(at, 0, s);
+    else {
+      const next = rest.find((x) => g(x) !== head && g(x) !== g(out[out.length - 1]));
+      if (next) out.push(next);
+    }
+  }
+  return out;
+}
+
+/**
+ * The mega menu's sliders: per service and industry, up to NAV_MAX pieces of
+ * its real work (navPick: newest first, every client before any repeats; the
+ * first one shows on a row change), or a word block where there is none; and
+ * each menu's idle slider (no row lit): recent work, one piece per client.
+ * Served as /nav-previews.json, which the header fetches on the first menu
+ * intent (about 100 unique slides).
  */
 export function navPreviews(serviceSlugs: readonly string[], day = today()): NavPreviews {
   // on every page: never SITEWIDE_HIDDEN's work
@@ -1167,12 +1466,15 @@ export function navPreviews(serviceSlugs: readonly string[], day = today()): Nav
     }
     return i;
   };
+  /** an item's slider: its whole feed in order (the fresh head rotating daily), then navPick */
+  const pick = (feed: Feed, salt: string) =>
+    navPick(slides({ ...feed, exclude }, { salt, head: 1, max: 99, perClient: NAV_MAX }, day), NAV_MAX, day);
   const services: NavPreviews["services"] = {};
   for (const slug of serviceSlugs) {
     const sv = allServices.find((x) => x.slug === slug);
     if (!sv) continue;
     const href = `/services/${slug}`;
-    const list = frameFriendly(slides({ services: [sv.slug], exclude }, { salt: `menu:${slug}`, head: 1, max: 8, perClient: 2 }, day), 5);
+    const list = pick({ services: [sv.slug] }, `menu:${slug}`);
     const w = NAV_WORDS[slug];
     services[slug] = list.length
       ? list.map((s) => idx(s, href))
@@ -1181,7 +1483,7 @@ export function navPreviews(serviceSlugs: readonly string[], day = today()): Nav
   const industries: NavPreviews["industries"] = {};
   for (const ind of allIndustries) {
     const href = `/industries/${ind.slug}`;
-    const list = frameFriendly(slides({ industries: [ind.slug], exclude }, { salt: `menu:${ind.slug}`, head: 1, max: 8, perClient: 2 }, day), 5);
+    const list = pick({ industries: [ind.slug] }, `menu:${ind.slug}`);
     const w = NAV_WORDS[ind.slug];
     industries[ind.slug] = list.length
       ? list.map((s) => idx(s, href))
@@ -1193,7 +1495,14 @@ export function navPreviews(serviceSlugs: readonly string[], day = today()): Nav
           href,
         };
   }
-  return { slides: table, services, industries };
+  // the idle sliders: recent work, one piece per client, the fresh head rotating daily (each menu its own)
+  const recent = (feed: Feed, salt: string) =>
+    slides({ ...feed, exclude }, { salt, head: NAV_MAX, max: NAV_MAX, perClient: 1 }, day).map((s) => idx(s, "/work"));
+  const idle = {
+    services: recent({ services: serviceSlugs.filter((x): x is ServiceSlug => allServices.some((sv) => sv.slug === x)) }, "menu:recent"),
+    industries: recent({ industries: allIndustries.map((i) => i.slug) }, "menu:recent:industries"),
+  };
+  return { slides: table, services, industries, idle };
 }
 
 /**

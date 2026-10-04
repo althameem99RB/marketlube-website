@@ -35,7 +35,8 @@ export const industriesPart1: Industry[] = [
       { title: "Leads that go cold in an hour", body: "A lead form fills at 11pm, sales calls back at noon the next day, and the buyer has already spoken to two other builders. Speed to lead decides more bookings than the ad itself." },
       { title: "Your best buyers live in another time zone", body: "Much of Kerala's apartment and villa demand comes from Malayalis working in Dubai, Doha, Riyadh and Muscat. They browse at 10pm Gulf time and decide during trips home. Neither fits a 10-to-6 sales desk." },
       { title: "Portals, brokers and ads blur together", body: "When 99acres, MagicBricks, channel partners and paid ads all feed one sales team through different WhatsApp numbers, nobody can say which rupee sold the flat, so budget gets cut from what's working." },
-      { title: "Compliance on every creative", body: "Kerala projects must carry their K-RERA registration number on every ad, and Dubai adverts need a Trakheesi permit, plus a Madmoun QR code on print and video. Miss it and the launch becomes a liability." },
+      // the Dubai off-plan guide covers both (SEO-V2 §5.1 #8d)
+      { title: "Compliance on every creative", body: "Kerala projects must carry their K-RERA registration number on every ad, and Dubai adverts need a Trakheesi permit, plus a Madmoun QR code on print and video. Miss it and the launch becomes a liability.", link: { text: "Dubai adverts need a Trakheesi permit", href: "/blog/real-estate-lead-generation-dubai" } },
     ],
     solutions: [
       { title: "Lead campaigns that qualify", body: "Meta and Google campaigns with budget, location and possession-timeline questions built into the form, so sales spends the day on buyers, not browsers.", service: "performance-marketing" },

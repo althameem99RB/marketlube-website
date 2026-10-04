@@ -1,5 +1,6 @@
 /**
- * Marketlube's own numbers (site.stats only — never invented) as four
+ * Marketlube's own numbers (ownStats, content/stats.ts: site.stats with the
+ * projects number derived from the portfolio; never invented) as four
  * flat colour tiles in the language of the home hero wall: the figure set
  * big in ink, sized to its own tile (container query), the label under it.
  * No ornaments; the only motion is the counter settling once.
@@ -14,11 +15,12 @@
  */
 import type { CSSProperties } from "react";
 import { Counter } from "@/components/ui/Counter";
-import { site } from "@/content/site";
+import type { SiteStat } from "@/content/site";
+import { ownStats } from "@/content/stats";
 import { cn } from "@/lib/cn";
 import { C, INK } from "./markets";
 
-type Stat = (typeof site.stats)[number];
+type Stat = SiteStat;
 
 const COLORS = [C.lime, C.cream, C.tangerine, C.cyan];
 
@@ -42,9 +44,11 @@ function Tile({ stat, bg, rowEm }: { stat: Stat; bg: string; rowEm: number }) {
       <dt className="order-last text-[0.8125rem] font-medium leading-snug text-[#0b0d12]/80 sm:text-[0.9375rem]">
         {stat.label}
       </dt>
-      {/* the line box of the row's biggest figure; this figure sits on its baseline */}
+      {/* the line box of the row's biggest figure; this figure sits on its baseline. The height is pinned to
+          that line box: the counter is 0.12em taller until it settles (its mask), which grew each tile row by
+          12 px and shifted the page when the roll ended (CLS on /about at 673 and 1366, 1 Oct) */}
       <dd
-        className="whitespace-nowrap font-semibold leading-none tracking-[-0.05em] [font-size:var(--row)]"
+        className="h-[var(--row)] whitespace-nowrap font-semibold leading-none tracking-[-0.05em] [font-size:var(--row)]"
         style={{ "--row": sizeFor(rowEm), "--fs": sizeFor(em) } as CSSProperties}
       >
         {stat.value >= 1000 ? (
@@ -68,7 +72,7 @@ function Tile({ stat, bg, rowEm }: { stat: Stat; bg: string; rowEm: number }) {
 }
 
 export function OwnNumbers({ className }: { className?: string }) {
-  const stats: readonly Stat[] = site.stats;
+  const stats: readonly Stat[] = ownStats;
   if (!stats.length) return null;
   // the narrowest figure is set biggest: its size is the shared line box
   const rowEm = Math.min(...stats.map((s) => emWidth(figure(s))));

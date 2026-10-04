@@ -1,12 +1,20 @@
 #!/bin/bash
 # Machine-wide semaphore for heavy jobs (Playwright/Chrome, Lighthouse, tsc, next build).
-# Usage: heavy <command...>   — waits for one of N slots, runs the command, frees the slot.
+# Usage: heavy <command...>   — waits for a slot, runs the command, frees the slot.
 # This Mac has 8 cores / 8 GB RAM shared by the dev server and many agents.
+# Two slots always; a third opens only while memory is comfortable (memory_pressure
+# free >= HEAVY_EXTRA_MIN_FREE, default 30%), added 2 Oct 2026 when ~19 jobs queued on
+# two slots with the Mac at load 6 and 35% free. Never more than three: 30 Sep's crash
+# came from too many browsers and builds at once.
 LOCKDIR=${TMPDIR:-/tmp}/marketlube-agent-locks; mkdir -p "$LOCKDIR"
 N=${HEAVY_SLOTS:-2}
+MIN_FREE=${HEAVY_EXTRA_MIN_FREE:-30}
 slot=""
 while [ -z "$slot" ]; do
-  for i in $(seq 1 $N); do
+  n=$N
+  free=$(memory_pressure 2>/dev/null | awk -F': ' '/free percentage/ {gsub("%","",$2); print int($2)}')
+  if [ -n "$free" ] && [ "$free" -ge "$MIN_FREE" ]; then n=$((N + 1)); fi
+  for i in $(seq 1 $n); do
     d="$LOCKDIR/slot$i"
     if mkdir "$d" 2>/dev/null; then echo $$ > "$d/pid"; slot="$d"; break; fi
     # reclaim slots whose owner died

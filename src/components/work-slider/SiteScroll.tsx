@@ -11,8 +11,9 @@
  * One Web Animations transform per pass (hold the first screen, a calm
  * reader's scroll, hold the end, fade back to the top). It starts only when
  * 35% in view, after window load and once its image has decoded; it pauses
- * offscreen, in hidden tabs, on hover (eased) and keyboard focus, and on its
- * Pause control. Reduced motion and lite devices see the top of the page,
+ * offscreen, in hidden tabs and on its Pause control (eased); under the
+ * pointer or keyboard focus it scrolls at once and rests at the end.
+ * Reduced motion and still devices see the top of the page,
  * still. Lazy, exact `sizes`, width and height from the manifest: never the
  * LCP, no layout shift.
  */
@@ -24,14 +25,21 @@ import { cn } from "@/lib/cn";
 import { MotionControl, MotionGroup, useMotionStore } from "./MotionGroup";
 import { runCore, useScrollGroup } from "./SiteScrollGroup";
 import { whenNear } from "./motion-util";
-import { HOLD_BOTTOM, HOLD_TOP, siteLayerHtml, type StageClasses } from "./site-layer";
-import ss from "./site-scroll.module.css";
-import ws from "./work-slider.module.css";
+import { HOLD_BOTTOM, HOLD_TOP, siteLayerHtml, type HiRes, type StageClasses } from "./site-layer";
+import ss from "./site-scroll.classes";
+import ws from "./work-slider.classes";
 
 const CLS: StageClasses = { layer: ss.layer, track: ss.track, shot: ss.shot, pin: ss.pin, bar: ss.siteBar, chip: ws.chip, kind: ws.chipKind };
 
+/**
+ * One site for a frame: siteProps() output, plus the desktop shot's 2x file (`hi`, the
+ * manifest's) when the caller passes it. Frames wider than 600 CSS px on a Retina screen then
+ * load the 1920 px file; every other screen and frame keeps the 1200 px one (site-layer.ts withHi).
+ */
+export type FrameSite = ClientSite & { hi?: HiRes };
+
 export type SiteFrameProps = {
-  sites: ClientSite[];
+  sites: FrameSite[];
   frame?: "browser" | "phone" | "bare";
   /** the frame's CSS width, exactly */
   sizes: string;
@@ -227,7 +235,7 @@ function BarControl() {
 }
 
 /** One site in one frame */
-export function SiteScroll({ site, ...rest }: Omit<SiteFrameProps, "sites"> & { site: ClientSite }) {
+export function SiteScroll({ site, ...rest }: Omit<SiteFrameProps, "sites"> & { site: FrameSite }) {
   const sites = useMemo(() => [site], [site]);
   return <SiteFrame sites={sites} {...rest} />;
 }

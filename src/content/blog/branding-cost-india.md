@@ -65,7 +65,7 @@ Use this as a checklist when comparing proposals.
 | Motion or animated logo | No | Sometimes | Often |
 | Arabic or bilingual version | No | If needed | If needed |
 
-For a sense of what a complete system covers in practice, our [Kursii seating brand identity](/work/kursii-seating-brand-identity) went from a monogram and guidelines to billboards, signage, fleet livery and stationery.
+For a sense of what a complete system covers in practice, our [Kursii seating brand identity](/work/kursii-seating-brand-identity) went from a monogram and guidelines to billboard, signage, fleet and stationery mockups.
 
 ## What costs are usually not in a branding quote?
 

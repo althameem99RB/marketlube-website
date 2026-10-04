@@ -10,9 +10,12 @@
  *     that pre-picks a need on /contact.
  *
  * One continuous mover at a time: the column and the site tile take turns
- * (the column drifts for COLUMN_TURN, eases to a stop on the compositor,
- * the site scrolls one pass and changes site, the column picks back up), so
- * the card never runs two continuous animations at once and reads calm.
+ * (the column drifts, eases to a stop on the compositor, the site scrolls
+ * one pass and changes site, the column picks back up), so the card never
+ * runs two continuous animations at once and reads calm. Every look opens
+ * with a short column turn (OPEN_TURN), so whoever looks at the card sees
+ * both tiles move within seconds; between the site's passes the column
+ * drifts for COLUMN_TURN.
  * Phones (the site tile is not shown there): the column alone. The pair
  * counts as one mover in the phone budget. The card's Pause (and its
  * entrance gate) holds all three.
@@ -24,7 +27,7 @@ import { joinBudget } from "@/components/work-slider/motion-budget";
 import { bindStore, motionOff, onGroupHold } from "@/components/work-slider/motion-store";
 import { chipInner, onHover, onIdle, onPageHidden, watch } from "@/components/work-slider/motion-util";
 import { unpackSrc } from "@/components/work-slider/pack";
-import ws from "@/components/work-slider/work-slider.module.css";
+import ws from "@/components/work-slider/work-slider.classes";
 import { bootSites } from "@/components/work-slider/island-runtime";
 import type { ClientSite } from "@/lib/work-slides";
 import { runAsk } from "./ask-motion";
@@ -32,10 +35,19 @@ import type { Ask } from "./cta-asks";
 
 /** px/s: lg, from 640, phones */
 const SPEED = { lg: 22, sm: 18, base: 16 };
-/** How long the column drifts before the site takes its turn */
+/**
+ * The column's turn when a look begins (the card's work comes into view, the tab comes back,
+ * Play, the first input after idle, the site tile appearing on a resize): short, so the site's
+ * page moves within seconds. A 16 s opening left the phone page still for anyone who looked for
+ * less (the 2 Oct audit: 0 px in every 9 s sample on 18 route types).
+ */
+const OPEN_TURN = 6000;
+/** How long the column drifts between the site's passes */
 const COLUMN_TURN = 16000;
-/** The site isn't ready (not decoded, not 35% in view): the column keeps going, look again after */
+/** The site isn't ready (its page not loaded, not 35% in view): the column keeps going, look again after */
 const RETRY = 2500;
+/** The column's share on screen for its turn to count (the bar the site's own pass uses) */
+const SEEN = 0.35;
 /** The site's top was on show all through the column's turn: a short hold before it scrolls */
 const SITE_HOLD_TOP = 800;
 /** Screens a site scrolls in the card's small tile */
@@ -101,6 +113,9 @@ function bootMovers(root: HTMLElement, data: CtaData, store: ReturnType<typeof b
   });
   offs.push(living.stop);
   const core = living.core;
+  // the column goes first: no site pass may start before the turns are set up (start() runs
+  // after paint in idle time, and the site's own conditions can all be met a frame from now)
+  core?.setTurn(true);
 
   const col = root.querySelector<HTMLElement>("[data-drift]");
   const view = col?.firstElementChild as HTMLElement | null;
@@ -147,7 +162,9 @@ function bootMovers(root: HTMLElement, data: CtaData, store: ReturnType<typeof b
         }),
       );
     }
-    if (drift && core) offs.push(turns(root, drift, core, store));
+    if (drift && core && view) offs.push(turns(view, drift, core, store));
+    // no column to take turns with (fewer than four pieces): the site tile moves on its own
+    else core?.setTurn(false);
   };
   // the drift measures its column once at boot: after the next paint, never inside a task that just laid out
   offs.push(afterPaint(start));
@@ -157,9 +174,12 @@ function bootMovers(root: HTMLElement, data: CtaData, store: ReturnType<typeof b
   };
 }
 
-/** The column and the site tile take turns; returns the stop */
+/**
+ * The column and the site tile take turns; returns the stop. `column`: the
+ * column's frame (its turn counts only while it is on screen).
+ */
 function turns(
-  root: HTMLElement,
+  column: HTMLElement,
   drift: Drift,
   core: NonNullable<ReturnType<typeof bootSites>["core"]>,
   store: ReturnType<typeof bindStore>["store"],
@@ -172,26 +192,40 @@ function turns(
   let held = store.held;
   // idle (IDLE_MS without input): the site finishes its pass and the turns stop with the column
   let idle = false;
+  // the next column turn opens a look (OPEN_TURN): at boot and after anything that stopped the turns
+  let opening = true;
 
+  /** Someone can see the turns run: the site tile shown, the column on screen, nothing holding them */
+  const watching = () => wide.matches && inView && !hidden && !held && !idle;
   const clear = () => {
     clearTimeout(timer);
     timer = undefined;
   };
-  /** The column's turn runs only while someone can see it move */
-  const arm = (ms = COLUMN_TURN) => {
+  /** The turns stopped (off screen, a hidden tab, Pause, idle): the next look opens short */
+  const stop = () => {
     clear();
-    if (turn !== "column" || !wide.matches || !inView || hidden || held || idle) return;
+    opening = true;
+  };
+  /** The site's page has loaded: a pass waits for it, so the turn never goes to a still tile */
+  const loaded = () => core.stages.every((s) => s.img.complete && s.img.naturalWidth > 0);
+  /** The column's turn runs only while someone can see it move */
+  const arm = (ms = opening ? OPEN_TURN : COLUMN_TURN) => {
+    clear();
+    if (turn !== "column" || !watching()) return;
     timer = setTimeout(toSite, ms);
   };
   const toSite = () => {
     timer = undefined;
-    if (!core.ready()) return arm(RETRY);
+    if (!core.ready() || !loaded()) return arm(RETRY);
     turn = "site";
     drift.hold("turn", true);
     core.setTurn(false);
   };
   const toColumn = () => {
     turn = "column";
+    // the site's pass ended in front of someone: the column's full turn (a look that begins
+    // later, after the turns stopped, opens short again)
+    if (watching()) opening = false;
     core.setTurn(true);
     drift.hold("turn", false);
     arm();
@@ -199,44 +233,56 @@ function turns(
   core.onPass = () => {
     if (turn === "site") toColumn();
   };
+  // the site tile under the pointer or keyboard focus scrolls at once (scroll-motion: hot): that
+  // is the site's turn, so the column holds and takes the next one after this pass, as ever
+  core.onHot = (hot) => {
+    if (!hot || turn === "site") return;
+    clear();
+    turn = "site";
+    drift.hold("turn", true);
+    core.setTurn(false);
+  };
   // the column goes first
   core.setTurn(true);
 
   const onWide = () => {
+    // the site tile just appeared (a tablet turned, a window widened): its turn comes soon
+    if (wide.matches) opening = true;
     if (!wide.matches && turn === "site") toColumn();
     else arm();
   };
   wide.addEventListener("change", onWide);
   const offs = [
     watch(
-      root,
+      column,
       (e) => {
-        inView = e.isIntersecting;
-        if (inView) {
-          if (!timer) arm();
-        } else clear();
+        inView = e.isIntersecting && e.intersectionRatio >= SEEN;
+        if (!inView) stop();
+        else if (!timer) arm();
       },
-      { threshold: [0] },
+      // the living captures' thresholds (scroll-motion Stage): one shared observer, not another
+      { threshold: [0, 0.1, SEEN] },
     ),
     onPageHidden((h) => {
       hidden = h;
-      if (h) clear();
+      if (h) stop();
       else arm();
     }),
     onGroupHold(store, (h) => {
       held = h;
-      if (h) clear();
+      if (h) stop();
       else arm();
     }),
     onIdle(IDLE_MS, (i) => {
       idle = i;
-      if (i) clear();
+      if (i) stop();
       else arm();
     }),
   ];
   return () => {
     clear();
     core.onPass = null;
+    core.onHot = null;
     wide.removeEventListener("change", onWide);
     for (const o of offs) o();
   };

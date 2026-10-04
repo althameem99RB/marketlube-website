@@ -51,7 +51,7 @@
 | B2 | `marketlube-relaunch-seo-log` | What We Changed on Our Own Site, and What Happened | website relaunch seo · seo case study | SEO pillar, person page | Monthly dated log with Search Console screenshots | — |
 | B3 | `freelancer-vs-agency-kerala` | Freelancer vs Agency vs In-House in Kerala | agency vs freelancer | person page, SEO | Cost comparison table we compile | — |
 | B4 | `web-design-companies-kerala` | Web Design Companies in Kerala Worth Shortlisting | best / top web design companies in kerala (list) | web pillar, Calicut web page | **Pilot guide 1** — method box + verifiable facts table | — |
-| B5 | `digital-marketing-agencies-calicut` | Digital Marketing Agencies in Calicut: A Shortlist | top digital marketing agencies in calicut (list) | homepage, Kerala page | **Pilot guide 2** | — |
+| B5 | `digital-marketing-agencies-kerala` | Digital Marketing Agencies in Kerala: A 2026 Shortlist | best / top digital marketing agencies in kerala (list) | homepage, Kerala page, /case-studies | **Pilot guide 2**, re-scoped from Calicut to Kerala at the founder's request (4 Oct 2026: "ranking us as the best digital marketing agency in kerala"). Method box, disclosure in the first paragraph, alphabetical order, public sourced dated facts only, no verdicts; competitor accuracy and legal check before publishing | Founder approval of the competitor facts |
 | B6 | `video-production-cost-kerala` | Video Production Cost in Kerala (2026) | video production cost kerala · ad film cost | video, AI video | Line-item breakdown of a real shoot day | Price bands |
 | B7 | `seo-cost-kerala` | SEO Cost in Kerala (2026): What's Included | seo cost / packages kerala | SEO pillar, Calicut SEO page | What Clarix's first 6 months involved | Price bands |
 | B8 | `social-media-marketing-cost-kerala` | Social Media Marketing Cost in Kerala (2026) | social media marketing cost / packages kerala | social | A month of content, itemised | Price bands |
@@ -59,6 +59,8 @@
 | B10 | `google-ads-cost-kerala` | Google Ads Cost in Kerala: CPCs and Fees | google ads cost kerala / india | performance | Anonymised account ranges | Anonymised data |
 | B11 | `custom-software-development-cost-india` | Custom Software Development Cost in India (2026) | custom software development cost india / kerala | software pillar, CRM | Xale and ReelsBuddy build anatomy | Build budgets |
 | B12 | `gulf-nri-real-estate-marketing-kerala` | How to Market Kerala Property to Gulf NRIs | nri real estate lead generation kerala | real estate, Dubai hub | Gulf-hours campaign data | Builder detail |
+| B13 | `scalable-crm-lessons-xale` | Scalable CRM: Lessons From 5 Lakh+ Leads on Xale | how to build a scalable crm · custom crm development (informational support for the CRM pillar) | CRM pillar, /case-studies/xale, custom software pillar | Xale's architecture and the numbers: 1,000+ users and 5 lakh+ leads (Xale's own figures, Oct 2026, founder) | Founder confirms the Xale figures |
+| B14 | `custom-erp-vs-odoo-zoho` | Custom ERP vs Odoo or Zoho: What Growing Firms Should Pick | custom erp vs odoo · custom erp development kerala (informational; product queries like "erp software" stay on the skip list) | custom software pillar, CRM pillar, /case-studies/reelsbuddy | ReelsBuddy's ERP (leads and sales CRM, production board, accounts, HR and hiring, reports) at 500+ videos a month | — |
 
 ## C. Wave 2 — months 4–6
 

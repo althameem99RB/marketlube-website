@@ -47,7 +47,7 @@
 | `/case-studies/branding/tbj` | existing | the baby jean | tbj rapper · the baby jean brand book (all unvalidated) | TBJ (The Baby Jean) rapper brand book (37) | P3 (brand) | Brand study. The artist's photos and likeness are shown unblurred with the founder's approval (30 Sep 2026, PENDING #16); the artist's own written permission is not on file (CONSENT-REGISTER.md §4) |
 | `/case-studies/branding/welt-international` | **gated (noindex): a proposal** | — | — | Welt International brand proposal (33) | — | A creative direction, not a launched brand (`proposal: true`, CreativeWork `creativeWorkStatus` Proposal): noindex, out of the sitemaps and `llms.txt`, and never counted as a client ("Brands partnered", seo-lint) |
 | `/work` | existing | marketlube portfolio | marketlube work / clients · client + deliverable long tail via `/work/{slug}` | Portfolio: Websites, CRMs, Branding & Campaigns | P1 | Real projects only in production |
-| `/ai-videos` | existing | (showcase, no head term) | ai video examples · ai ad film samples | AI Videos: Ad Films, Walkthroughs and Reels | P3 | Must not compete with `/services/ai-video-production`; links to it |
+| `/ai-videos` | existing | (showcase, no head term) | ai video examples · ai ad film samples | AI Videos: Brand, Product and Festive Films | P3 | Must not compete with `/services/ai-video-production`; links to it |
 | `/about` · `/contact` · `/services` · `/blog` · `/careers` | existing | brand navigational | marketlube team / address / services / blog / careers | — | P2 | `/careers`: no openings listed unless real |
 | `/reviews` | NEW (post-launch) | marketlube reviews | client reviews / testimonials | Client Reviews & Testimonials | P2 | Only once real, consented quotes exist. No self-rating schema |
 

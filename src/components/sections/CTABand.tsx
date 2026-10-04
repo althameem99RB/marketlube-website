@@ -37,7 +37,8 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { CtaIsland } from "./CtaIsland";
 import { ctaAsks } from "./cta-asks";
-import c from "./cta.module.css";
+import c from "./cta.classes";
+import { whatsappHref } from "@/lib/whatsapp";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
@@ -126,7 +127,7 @@ export function CTABand({
               Start a project
             </Button>
             <a
-              href={site.whatsapp}
+              href={whatsappHref("a project")}
               target="_blank"
               rel="noopener noreferrer"
               className="group/wa inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] font-medium"

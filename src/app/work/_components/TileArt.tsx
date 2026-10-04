@@ -1,20 +1,28 @@
 /**
- * A project's cover for grid tiles (Server Component). Real media and
- * concept mockups render through <Art>/<MockArt>; a film cover rests on its
+ * A project's cover for grid tiles (Server Component). Real stills render
+ * exactly as <Art> draws them (the flat ink ground, the image filling it);
+ * concept mockups render through <MockArt>; a film cover rests on its
  * first-frame poster so no grid ever autoplays — the client tile plays
  * the reel on hover (see Reel.tsx).
+ *
+ * Stills are drawn here rather than through <Art>/<Media> (speed follow-up,
+ * 1 Oct 2026): <Media> imports InViewVideo, a client component that looks
+ * every video up in the whole media table, so any route that rendered a
+ * tile shipped that table in its first-load JavaScript. A tile never plays
+ * a video in place, so it needs neither.
  */
 import Image from "next/image";
 import type { Project } from "@/content/types";
-import { media } from "@/content/media";
-import { Art } from "@/components/art/Art";
+import { cldSrc, media } from "@/content/media";
 import { MockArt } from "@/components/art/MockArt";
 import { posterSrc } from "@/app/work/_components/project-meta";
 
 export function TileArt({ project, sizes, priority }: { project: Project; sizes: string; priority?: boolean }) {
   const cover = project.cover;
-  if (cover.type === "media" && media[cover.key].kind === "video") {
-    const item = media[cover.key];
+  // concept mockups get the tile's real `sizes` so the photos inside stay sharp but small
+  if (cover.type === "mock") return <MockArt art={cover} sizes={sizes} priority={priority} />;
+  const item = media[cover.key];
+  if (item.kind === "video") {
     return (
       <Image
         src={posterSrc(item)}
@@ -26,7 +34,19 @@ export function TileArt({ project, sizes, priority }: { project: Project; sizes:
       />
     );
   }
-  // concept mockups get the tile's real `sizes` so the photos inside stay sharp but small
-  if (cover.type === "mock") return <MockArt art={cover} sizes={sizes} priority={priority} />;
-  return <Art art={cover} sizes={sizes} priority={priority} />;
+  // A still names its own crop anchor where it needs one (as in <Media>)
+  const position = "position" in item && typeof item.position === "string" ? item.position : undefined;
+  return (
+    <div className="absolute inset-0 overflow-hidden bg-[#11141c]">
+      <Image
+        src={cldSrc(item)}
+        alt={item.alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className="object-cover"
+        style={position ? { objectPosition: position } : undefined}
+      />
+    </div>
+  );
 }

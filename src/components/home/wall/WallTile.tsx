@@ -1,18 +1,24 @@
 /**
- * One tile of the home work wall (Server Component). Three nested layers
- * so nothing fights over `transform`:
- *   slot  — position/width from the layout (CSS vars; shuffle transitions)
- *   lens  — pointer lens scale/tilt (written by WallStage, on-stage tiles only)
+ * One card of the home work wall, rendered by WallStage (server-rendered
+ * with the page, then re-rendered only when a shuffle deals it a new piece).
+ * Three nested layers so nothing fights over `transform`:
+ *   slot  — position from the layout (CSS vars; shuffle transitions), a
+ *           width fixed for the card's life
+ *   lens  — pointer lens scale/tilt (written by the engine, on-stage tiles only)
  *   face  — first-paint entrance keyframes, clip + radius, content, veil
  * The veil (`dim`) is a pre-rendered overlay: dimming is its opacity only.
+ * A site we built carries an empty `[data-site]` layer: the engine puts the
+ * site's living capture in it on hover and scrolls the page.
  * Links stay out of the tab order: the wall is a visual index of work that
- * is linked properly (and accessibly) further down the page.
+ * is linked properly (and accessibly) further down the page. The hover
+ * label's words come from the deck (engine.ts), not from the markup.
  */
-import Image from "next/image";
+import { memo, type CSSProperties } from "react";
+import { preload } from "react-dom";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { media, cldPoster, cldSrc, cldVideo } from "@/content/media";
-import type { WallTileData } from "@/content/wall";
+import type { WallCard, WallPiece, WallWord } from "@/content/wall";
+import { reelSources } from "./cld";
+import { faceImg, shapeWidth } from "./face";
 import type { WallBox } from "./layout";
 import { WallReel } from "./WallReel";
 import styles from "./wall.module.css";
@@ -28,75 +34,104 @@ function luminance(hex: string): number {
 
 /**
  * Resting veil opacity: bright grounds (cream, lime, sun) sink further
- * than navy/ink ones so the wall rests at an even, low glow — and flares
+ * than navy/ink ones so the wall rests at an even, low glow, and flares
  * to true colour under the pointer.
  */
-function restDim(tile: WallTileData): number {
-  if (tile.kind === "media") return +((tile.dim ?? 0.6) * 0.82).toFixed(2);
-  return +(0.34 + 0.3 * Math.sqrt(luminance(tile.bg))).toFixed(2);
+export function restDim(word: WallWord | undefined, piece: WallPiece | undefined): number {
+  if (piece) return +(piece.d * 0.82).toFixed(2);
+  return word ? +(0.34 + 0.3 * Math.sqrt(luminance(word.bg))).toFixed(2) : 0.5;
 }
 
-export function WallTile({
-  tile,
+/** Laptops and up: the first card's picture is the first view's largest paint (phones: the copy is) */
+const LEAD_MEDIA = "(min-width: 768px)";
+
+export const WallTile = memo(function WallTile({
+  card,
+  piece,
   box,
   delay,
   eager,
+  defer = false,
+  lead = false,
+  live,
 }: {
-  tile: WallTileData;
+  card: WallCard;
+  /** media cards: the piece dealt to it */
+  piece?: WallPiece;
+  /** first-paint place (shuffles then move the card through its CSS vars) */
   box: WallBox;
   /** entrance delay, ms */
   delay: number;
-  /** in the first view → load immediately */
+  /** load at once: a piece a shuffle decoded ahead; the first view loads as the page lays it out (lazy, in view) */
   eager: boolean;
+  /** first paint on a phone: the picture waits for the first scroll or the first deal (layout.ts isDeferred) */
+  defer?: boolean;
+  /**
+   * the first card dealt: on laptops no fade in its entrance and its picture preloaded from the
+   * head, so it is the first view's largest paint; on phones it waits for the first frame like the
+   * rest of the wall (lazy: a hidden lazy picture is never fetched)
+   */
+  lead?: boolean;
+  /** this card's film may play (the engine keeps it to the playback and data budget) */
+  live: boolean;
 }) {
-  const kind = tile.kind === "word" ? (tile.href === "/contact" ? "contact" : "service") : "work";
+  const word = card.word;
+  const href = word ? word.href : piece!.href;
   return (
     <Link
-      href={tile.href}
+      href={href}
       prefetch={false}
       tabIndex={-1}
       draggable={false}
-      data-tile
-      data-title={tile.title}
-      data-cat={tile.cat}
-      data-kind={kind}
+      data-tile=""
+      data-defer={defer ? "" : undefined}
       className={styles.tile}
       style={
         {
           "--x": box.x.toFixed(4),
           "--y": box.y.toFixed(4),
-          "--w": box.w.toFixed(4),
-          "--rest": restDim(tile),
+          "--w": card.a.toFixed(4),
+          "--rest": restDim(word, piece),
         } as CSSProperties
       }
     >
-      <div data-lens className={styles.lens}>
-        <div data-face className={styles.face} style={{ "--d": `${delay}ms` } as CSSProperties}>
-          {tile.kind === "word" ? <WordFace tile={tile} /> : <MediaFace tile={tile} w={box.w} eager={eager} />}
-          <span data-dim aria-hidden className={styles.dim} />
+      <div data-lens="" className={styles.lens}>
+        <div
+          data-face=""
+          data-lead={lead ? "" : undefined}
+          // phones: the card fades in once its picture is in (WorkWall's boot script lifts it)
+          data-wait={word ? undefined : ""}
+          suppressHydrationWarning // the boot script lifts data-wait before hydration on purpose (dev: no mismatch error)
+          className={styles.face}
+          style={{ "--d": `${delay}ms` } as CSSProperties}
+        >
+          {word ? (
+            <WordFace word={word} a={card.a} />
+          ) : (
+            <MediaFace key={piece!.id} piece={piece!} w={shapeWidth(card.q)} eager={eager} lead={lead} live={live} />
+          )}
+          {piece?.l && <span key={`site:${piece.id}`} data-site="" aria-hidden className={styles.site} />}
+          <span data-dim="" aria-hidden className={styles.dim} />
           <span aria-hidden className={styles.rim} />
         </div>
       </div>
     </Link>
   );
-}
+});
 
-function WordFace({ tile }: { tile: Extract<WallTileData, { kind: "word" }> }) {
-  // Short words fill the tile top to bottom — no room for the caption
-  const fill = Math.min(0.96, (0.88 * tile.a) / tile.em);
+function WordFace({ word, a }: { word: WallWord; a: number }) {
+  // Short words fill the tile top to bottom: no room for the caption
+  const fill = Math.min(0.96, (0.88 * a) / word.em);
   return (
-    <div
-      className={styles.word}
-      style={{ background: tile.bg, color: tile.fg, "--em": tile.em } as CSSProperties}
-    >
+    <div className={styles.word} style={{ background: word.bg, color: word.fg, "--em": word.em } as CSSProperties}>
       {fill < 0.62 && (
         <span className={styles.wordCap}>
-          <span>{tile.cat}</span>
+          <span>{word.c}</span>
           <span aria-hidden>↗</span>
         </span>
       )}
-      <span className={styles.wordText} style={{ bottom: wordBottom(tile.word) }}>
-        {tile.word}
+      <span className={styles.wordText} style={{ bottom: wordBottom(word.word) }}>
+        {word.word}
       </span>
     </div>
   );
@@ -110,71 +145,23 @@ function WordFace({ tile }: { tile: Extract<WallTileData, { kind: "word" }> }) {
  */
 const wordBottom = (w: string) => (/[gjpqy,/]/.test(w) ? "0.14em" : undefined);
 
-/** Poster / reel widths offered to the browser (and to WallReel) */
-const REEL_WIDTHS = [240, 360, 540, 720];
-
-/**
- * Rendered width of an object-cover face, as a `sizes` list. Row height
- * (--rh) runs ~130px on phones, ~200px on small laptops, ~225px at
- * 1440×900 and caps at 290px; a landscape asset in a narrow tile renders
- * wider than its slot (it's height-bound), hence max(w, ratio).
- * Phones get 2/3 of the real width (row ≈ 94 instead of 140): a 3× phone
- * then takes about a 2×-density file, a difference nobody sees on a
- * dimmed, drifting wall, and the hero's images before the first scroll
- * drop from about 1.4 MB to well under the 900 KB budget (mobile plan §7).
- */
-const PHONE_DENSITY = 0.67;
-function faceSizes(w: number, ratio: number): string {
-  const k = Math.max(w, ratio);
-  const px = (rh: number) => `${Math.ceil(k * rh)}px`;
-  return `(max-width: 767px) ${px(140 * PHONE_DENSITY)}, (max-width: 1439px) ${px(200)}, (max-width: 1919px) ${px(240)}, ${px(290)}`;
-}
-
-function MediaFace({
-  tile,
-  w,
-  eager,
-}: {
-  tile: Extract<WallTileData, { kind: "media" }>;
-  w: number;
-  eager: boolean;
-}) {
-  const item = media[tile.media];
-  const sizes = faceSizes(w, item.ratio);
-  if (item.kind === "video") {
-    // Reels rest on their first frame: a lazy poster at ≈ rendered width ×
-    // DPR. WallReel joins the site-wide playback budget (≤2 play at once);
-    // the rest never download a byte of video.
-    return (
-      <>
-        {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary poster srcset; next/image can't take a loader fn from a Server Component */}
-        <img
-          src={cldPoster(item, 360)}
-          srcSet={REEL_WIDTHS.map((px) => `${cldPoster(item, px)} ${px}w`).join(", ")}
-          sizes={sizes}
-          alt={item.alt}
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-          draggable={false}
-          className="absolute inset-0 size-full object-cover"
-        />
-        <WallReel
-          sources={REEL_WIDTHS.map((px) => ({ w: px, url: cldVideo(item, px) }))}
-          ratio={item.ratio}
-          label={item.alt}
-        />
-      </>
-    );
-  }
+function MediaFace({ piece, w, eager, lead, live }: { piece: WallPiece; w: number; eager: boolean; lead: boolean; live: boolean }) {
+  const img = faceImg(piece, w, eager ? "eager" : "lazy");
+  // laptops: the first card's picture starts from the page's head (a media-scoped preload, so a
+  // phone never fetches it early). Server render only: by the time the page runs, it is loading.
+  if (lead && typeof window === "undefined") preload(img.src, { as: "image", imageSrcSet: img.srcSet, imageSizes: img.sizes, media: LEAD_MEDIA });
   return (
-    <Image
-      src={cldSrc(item)}
-      alt={item.alt}
-      fill
-      sizes={sizes}
-      loading={eager ? "eager" : "lazy"}
-      draggable={false}
-      className="object-cover"
-    />
+    <>
+      {/* a film rests on its first frame (the reel takes this picture's own file as its poster) */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- getImageProps: next/image's files, one srcset entry per file (face.ts) */}
+      <img
+        {...img}
+        alt={piece.alt}
+        draggable={false}
+        className={styles.img}
+        style={piece.f ? { objectPosition: piece.f } : undefined}
+      />
+      {piece.v && <WallReel sources={reelSources(piece.v)} ratio={piece.r} label={piece.alt} live={live} />}
+    </>
   );
 }

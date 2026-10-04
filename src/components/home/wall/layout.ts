@@ -1,11 +1,22 @@
 /**
- * Justified contact-sheet layout for the home work wall. Pure math, shared
- * by the server (first-paint positions) and the client (shuffle), so tiles
+ * Contact-sheet layout for the home work wall. Pure math, shared by the
+ * server (first-paint positions) and the client (every shuffle), so tiles
  * never pop on hydration.
  *
- * Everything is measured in ROW HEIGHTS: a tile with aspect 1.4 is 1.4
- * row-heights wide before its row is justified. CSS multiplies by `--rh`,
- * so one number rescales the whole wall per breakpoint.
+ * Everything is measured in ROW HEIGHTS: a card with aspect 1.6 is 1.6
+ * row heights wide. CSS multiplies by `--rh`, so one number rescales the
+ * whole wall per breakpoint.
+ *
+ * Every card keeps ONE width for its whole life (its aspect), so a shuffle
+ * only ever moves cards: a translate, which runs on the compositor, never a
+ * width animation (layout and repaint on every frame of every flight).
+ * Rows are not justified; each row is filled until it is at least as wide
+ * as the plane and is centred on it, so its ends overhang the plane's edges
+ * by a little, where the drift and the pointer pan never reach.
+ *
+ * Which card goes in which row (centre-out, the newest work first) is
+ * deal.ts: the server's first deal and the engine's later ones need it,
+ * the page's first download (WallStage) only places the first deal.
  */
 
 export interface WallBox {
@@ -13,124 +24,70 @@ export interface WallBox {
   x: number;
   /** top edge, in row heights */
   y: number;
-  /** justified width, in row heights (height is always 1) */
+  /** width, in row heights (height is always 1) */
   w: number;
 }
 
-export interface WallLayout {
-  boxes: WallBox[];
-  width: number;
-  height: number;
-}
-
-/** Gap between tiles, in row heights (≈2px at a 240px row) — printed cards butted together */
+/** Gap between tiles, in row heights (≈2px at a 240px row): printed cards butted together */
 export const WALL_GAP = 0.008;
 
-/** Wall width that lets `rowCount` balanced rows justify with ~no stretch */
-export function wallWidth(aspects: number[], rowCount: number, gap = WALL_GAP): number {
-  if (!aspects.length || rowCount < 1) return 1;
-  const sum = aspects.reduce((s, a) => s + a, 0);
-  return sum / rowCount + Math.max(0, aspects.length / rowCount - 1) * gap;
-}
+/**
+ * Media card shapes: tall (reels, phones, 3:4 films), square, 4:3-ish, wide
+ * (screens, brand pages, 16:9). A piece only ever swaps into a card of its
+ * own shape (object-cover crops the difference).
+ */
+export const CLASS_ASPECT = [0.6, 1, 1.3, 1.6] as const;
+export const classOf = (r: number) => (r < 0.85 ? 0 : r < 1.18 ? 1 : r < 1.47 ? 2 : 3);
+/** A card's width varies a little around its shape's (organic rhythm); sizes lists use the widest */
+export const CLASS_JITTER = 0.035;
 
 /** Height of `rowCount` rows plus the gaps between them */
 export function wallHeight(rowCount: number, gap = WALL_GAP): number {
   return Math.max(1, rowCount) * (1 + gap) - gap;
 }
 
-/**
- * Justify explicit rows (arrays of tile indices) to `width`. Every row
- * keeps height 1; widths stretch or shrink by the row's own factor —
- * media is object-cover and word type is container-sized, so small
- * aspect changes are invisible.
- */
-export function layoutRows(
-  aspects: number[],
-  rows: number[][],
-  width: number,
-  gap = WALL_GAP,
-): WallLayout {
-  const boxes: WallBox[] = aspects.map(() => ({ x: 0, y: 0, w: 1 }));
-  let r = 0;
-  for (const row of rows) {
-    if (!row.length) continue;
-    const sum = row.reduce((s, i) => s + aspects[i], 0) || 1;
-    const k = (width - (row.length - 1) * gap) / sum;
-    let x = 0;
+/** Lay rows of card indices out at their own widths, each row centred on a plane `width` wide */
+export function placeRows(aspects: readonly number[], rows: readonly number[][], width: number, gap = WALL_GAP): WallBox[] {
+  const boxes: WallBox[] = aspects.map((a) => ({ x: 0, y: 0, w: a }));
+  rows.forEach((row, r) => {
+    const total = row.reduce((s, i) => s + aspects[i], 0) + Math.max(0, row.length - 1) * gap;
+    let x = (width - total) / 2;
     for (const i of row) {
-      const w = aspects[i] * k;
-      boxes[i] = { x, y: r * (1 + gap), w };
-      x += w + gap;
+      boxes[i] = { x, y: r * (1 + gap), w: aspects[i] };
+      x += aspects[i] + gap;
     }
-    r++;
-  }
-  return { boxes, width, height: wallHeight(r, gap) };
-}
-
-/**
- * Split an ordering into `rowCount` rows of near-equal total aspect: each
- * tile lands in the row where its centre falls along the running sum.
- */
-export function partition(order: number[], aspects: number[], rowCount: number): number[][] {
-  const count = Math.max(1, Math.min(rowCount, order.length));
-  const rows: number[][] = Array.from({ length: count }, () => []);
-  const total = order.reduce((s, i) => s + aspects[i], 0);
-  const target = total / count || 1;
-  let run = 0;
-  for (const i of order) {
-    const r = Math.min(count - 1, Math.floor((run + aspects[i] / 2) / target));
-    rows[r].push(i);
-    run += aspects[i];
-  }
-  return rows.filter((row) => row.length);
-}
-
-function shuffleInPlace<T>(arr: T[], rng: () => number): T[] {
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
-
-/**
- * A new deal for the shuffle button. Pure random clumps big word tiles
- * together, so words are spread through the sequence by error diffusion
- * (never two in a row), and the `anchor` tile ("hi") lands between two
- * media tiles inside the band the first view shows.
- */
-export function deal(isWord: boolean[], anchor = -1, rng: () => number = Math.random): number[] {
-  const n = isWord.length;
-  const words: number[] = [];
-  const media: number[] = [];
-  isWord.forEach((w, i) => {
-    if (i !== anchor) (w ? words : media).push(i);
   });
-  shuffleInPlace(words, rng);
-  shuffleInPlace(media, rng);
+  return boxes;
+}
 
-  const total = words.length + media.length;
-  const ratio = total ? words.length / total : 0;
-  const out: number[] = [];
-  let placed = 0;
-  let prevWord = false;
-  for (let p = 0; p < total; p++) {
-    const behind = (p + 1) * ratio - placed + (rng() - 0.5) * 0.6;
-    const takeWord: boolean = words.length > 0 && (media.length === 0 || (!prevWord && behind > 0.5));
-    out.push(takeWord ? words.pop()! : media.pop()!);
-    if (takeWord) placed++;
-    prevWord = takeWord;
-  }
+/** Centre of a box relative to the plane's centre, in row heights */
+export function offCentre(b: WallBox, width: number, height: number): { cx: number; cy: number } {
+  return { cx: b.x + b.w / 2 - width / 2, cy: b.y + 0.5 - height / 2 };
+}
 
-  if (anchor >= 0 && anchor < n) {
-    const lo = Math.floor(out.length * 0.3);
-    const hi = Math.max(lo + 1, Math.floor(out.length * 0.5));
-    const calm: number[] = [];
-    for (let p = lo; p <= Math.min(hi, out.length); p++) {
-      if (!isWord[out[p - 1]] && !isWord[out[p]]) calm.push(p);
-    }
-    const at = calm.length ? calm[Math.floor(rng() * calm.length)] : Math.min(lo, out.length);
-    out.splice(at, 0, anchor);
-  }
-  return out;
+/**
+ * The first view's core: the three rows above the copy on a phone (rows 1
+ * to 3; a phone's copy covers the bottom half) and the middle of a laptop's
+ * first look, ±1.9 row heights across (a phone shows ±1.5).
+ */
+export function inCore(b: WallBox, width: number, height: number): boolean {
+  const { cx, cy } = offCentre(b, width, height);
+  return Math.abs(cx) < 1.9 && cy > -2.6 && cy < 0.6;
+}
+
+/**
+ * On a phone, the rows under the copy and the top row under the nav wait for
+ * the first scroll, tap or key, or the wall's first deal (wall.module.css
+ * [data-defer], WallStage data-ready): they are on screen but barely seen,
+ * so a visitor who reads the copy and moves on never downloads them.
+ */
+export function isDeferred(b: WallBox, width: number, height: number): boolean {
+  const { cy } = offCentre(b, width, height);
+  return !inCore(b, width, height) && (cy >= 0.6 || cy <= -2.6);
+}
+
+/** First-paint entrance delay (ms): the wall deals itself out from the centre */
+export function entranceDelay(b: WallBox, width: number, height: number): number {
+  const { cx, cy } = offCentre(b, width, height);
+  return Math.round(80 + Math.hypot(cx, cy * 1.25) * 95);
 }

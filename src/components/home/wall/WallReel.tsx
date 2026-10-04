@@ -18,17 +18,24 @@
  * ~50 ms task on a mid-range phone, right as the page started to move.
  * The <video> takes the poster <img>'s own URL as its poster (no extra
  * download), so no reel ever shows a blank frame.
+ *
+ * `live`: the wall's engine decides which of its films may play at all (the
+ * few nearest the middle, within a per-visit download allowance, never
+ * while the wall is paused). A reel that is not live is its first frame
+ * only: no <video>, no slot in the budget, no bytes.
  */
 import { useEffect, useRef, useState } from "react";
 import { useVideoSlot } from "@/components/ui/InViewVideo";
 import styles from "./wall.module.css";
 
 type Props = {
-  /** candidate widths → Cloudinary loop URL, ascending */
+  /** candidate widths → loop URL, ascending (one entry for a file that plays as it is) */
   sources: { w: number; url: string }[];
   /** the video's own aspect (object-cover: landscape reels are height-bound) */
   ratio: number;
   label: string;
+  /** may play now (the wall's engine); false unmounts the video and frees its slot */
+  live: boolean;
 };
 
 const PHONE = "(max-width: 767px)";
@@ -72,7 +79,7 @@ export function WallReel(props: Props) {
     return stop;
   }, []);
 
-  return go ? <Reel {...props} /> : null;
+  return go && props.live ? <Reel {...props} /> : null;
 }
 
 function Reel({ sources, ratio, label }: Props) {

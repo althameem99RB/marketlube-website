@@ -174,7 +174,7 @@ Upload the logo, the cover and at least 10 others in the staged session; add 2 t
 **Before touching anything**
 - [ ] Screenshot every field as it is now (name, categories, description, phone, website, hours, address, services, photos). These are the "before" of the evidence pack.
 - [ ] Fill in the neighbours table (§2).
-- [ ] Note the current review count and rating here: ______ (magicpin mirrors 4.9 from 59 ratings; if Google shows reviews already, the reviews KPI becomes "new reviews").
+- [ ] Note the current review count and rating here: ______ (magicpin shows 4.9 from 59 ratings (source unknown); if Google shows reviews already, the reviews KPI becomes "new reviews").
 
 **In the session, in this order**
 - [ ] Name: `Marketlube` (§1).

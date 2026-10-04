@@ -5,7 +5,7 @@
  * happens. Order is carried by the list itself, not decorative numbers.
  * Phones: the same list with tighter gaps (≈ 1.3 screens for five steps).
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { Step } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/cn";

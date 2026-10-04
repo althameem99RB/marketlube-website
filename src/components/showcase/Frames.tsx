@@ -4,7 +4,8 @@
  * BrowserFrame: a light window bar (three grey dots, the domain) over a
  * viewport. The tall capture inside scrolls on hover or focus (CSS only, see
  * showcase.module.css); with a `live` capture the window is a SiteScroll
- * instead, scrolling by itself. PhoneFrame: a black bezel around a phone capture.
+ * instead: scrolling by itself, one store at a time, and at once under the
+ * pointer or keyboard focus. PhoneFrame: a black bezel around a phone capture.
  * StoreStage: a store's flat colour panel with the browser window bleeding
  * off its bottom edge and the phone overlapping on the left. A store without
  * raw captures shows its real-work photo instead. `decorative` empties the
@@ -84,9 +85,11 @@ export function PhoneFrame({
  * `sizes` hints: [browser window, phone, full-panel photo].
  * `live`: the store's own capture (captureFor({ project }) in
  * src/lib/work-slides.ts, chosen on the server) scrolls by itself in the
- * browser window, in the surrounding SiteScrollGroup (one at a time); the
- * phone stays still. Without it, the window keeps today's tall shot that
- * scrolls on hover.
+ * browser window, in the surrounding SiteScrollGroup (one at a time), and
+ * scrolls at once while the card is hovered or keyboard focused, whoever's
+ * turn it is (the engine's rule for every living frame, scroll-motion.ts
+ * hotStage; founder, 2 Oct 2026); the phone stays still. Without it, the
+ * window keeps today's tall shot that scrolls on hover.
  */
 export function StoreStage({
   store,

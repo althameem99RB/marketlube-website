@@ -8,6 +8,7 @@
  *
  * Markers the island runtimes read:
  *   [data-relay-i]   a relay cell: index into the island's `cells`
+ *   img[data-src]    a deferred first frame (RelayFrame `defer`): RelayIsland sets its src
  *   [data-site-i]    a living capture frame: index into the island's `sites`
  *   [data-motion-ctrl][data-static]   the group's Pause button(s)
  */
@@ -19,8 +20,8 @@ import { cn } from "@/lib/cn";
 import { unpackSrc } from "./pack";
 import { layerHtml, type LayerSlide } from "./relay";
 import { siteLayerHtml, type StageClasses } from "./site-layer";
-import ss from "./site-scroll.module.css";
-import s from "./work-slider.module.css";
+import ss from "./site-scroll.classes";
+import s from "./work-slider.classes";
 
 const SITE_CLS: StageClasses = { layer: ss.layer, track: ss.track, shot: ss.shot, pin: ss.pin, bar: ss.siteBar, chip: s.chip, kind: s.chipKind };
 
@@ -35,6 +36,7 @@ export function RelayFrame({
   decorative = false,
   fit = "cover",
   eager = false,
+  defer = false,
   from,
   className,
 }: {
@@ -48,6 +50,8 @@ export function RelayFrame({
   decorative?: boolean;
   fit?: "cover" | "contain";
   eager?: boolean;
+  /** the picture loads when the island wakes (the section about a screen away), never with the page; RelayIsland sections only */
+  defer?: boolean;
   from?: "sm" | "md" | "lg";
   className?: string;
 }) {
@@ -67,7 +71,7 @@ export function RelayFrame({
         className={s.layers}
         aria-hidden={decorative || undefined}
         // eslint-disable-next-line react/no-danger -- server-built <img> layer the relay replaces
-        dangerouslySetInnerHTML={{ __html: layerHtml(first, { sizes, chip, alt: !decorative, eager }) }}
+        dangerouslySetInnerHTML={{ __html: layerHtml(first, { sizes, chip, alt: !decorative, eager, defer }) }}
       />
     </span>
   );

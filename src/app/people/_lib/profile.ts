@@ -3,9 +3,11 @@
  * SEO-KEYWORDS §1.1). Verifiable facts only: the registry in site.ts (name,
  * alternate name, job title), the founding year and office from site.ts,
  * the posts the person is bylined on, and Marketlube's own work with the
- * labels it already carries ("checked" = our dated search check, "Reported
- * by our team" = not part of it). No invented bio, credentials, photo or
- * personal claims: the work is always framed as company work.
+ * labels it already carries ("checked" = our dated search check, "Seen on
+ * Google from Kerala · <date>" = a verified row with a dated screenshot in
+ * the case study, "Reported by our team" = neither). Verified rows count as
+ * evidence, never as muted reported rows. No invented bio, credentials,
+ * photo or personal claims: the work is always framed as company work.
  *
  * Every author with `page: true` in the registry needs a COPY entry here
  * (personOf throws otherwise, so a missing one fails the build).
@@ -101,6 +103,10 @@ function searchWork(): WorkItem[] {
       label: c.kind === "Client" ? "Client work" : "From the house of Marketlube",
       line: c.oneLiner,
       rows: [
+        // verified first: a dated screenshot of a real Google search, with where and when
+        ...c.rankings
+          .filter((r) => r.status === "verified" && r.evidence)
+          .map((r) => ({ text: `“${r.query}” · ${r.result} · ${r.evidence?.seen}` })),
         ...c.rankings
           .filter((r) => r.status === "checked-found")
           .sort((a, b) => (a.position ?? 99) - (b.position ?? 99))
@@ -178,7 +184,7 @@ const COPY: Partial<Record<AuthorKey, PersonCopy>> = {
       heading: "Search work at Marketlube.",
       button: "See the search work",
       intro:
-        "These are Marketlube projects, delivered by the team he co-founded, and the results belong to the work, not to one person. Rankings carry the labels our case studies use: a checked row is our own dated search check, and a row reported by our team is not part of that check. Rankings move daily.",
+        "These are Marketlube projects, delivered by the team he co-founded, and the results belong to the work, not to one person. Rankings carry the labels our case studies use: a row seen on Google has a dated screenshot of our own search from Kerala in its case study, a checked row is our own dated search check, and a row reported by our team is neither. Rankings move daily.",
       items: searchWork,
     },
     contact: contactLine("Thameem"),

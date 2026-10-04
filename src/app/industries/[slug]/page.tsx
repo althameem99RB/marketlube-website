@@ -7,7 +7,7 @@
  * Schema: Service (serviceType "<Industry> marketing", BusinessAudience)
  * + ItemList of real projects + BreadcrumbList + FAQPage.
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
@@ -27,6 +27,9 @@ import { ReadingList } from "@/app/industries/_components/ReadingList";
 import { IndustryWork } from "@/app/industries/_components/IndustryWork";
 import { IndustryCases, brandEntry, caseEntry, filmEntry } from "@/app/industries/_components/IndustryCases";
 import { SectionIntro, TextLink } from "@/app/industries/_components/SectionIntro";
+import { LivePause } from "@/components/work-slider/LiveStill";
+import { LiveStillIsland } from "@/components/work-slider/LiveStillIsland";
+import { liveProject } from "@/lib/live-stills";
 import { industryLook } from "@/app/industries/_components/industry-look";
 import {
   brandsLabel,
@@ -50,6 +53,8 @@ import { brandStudyIndexable } from "@/lib/gates";
 import { site } from "@/content/site";
 import { postsForIndustry } from "@/lib/blog";
 import { buildMetadata } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
+import { inSentence } from "@/lib/lower";
 
 export const dynamicParams = false;
 
@@ -107,6 +112,8 @@ export default async function IndustryPage({ params }: Props) {
     ...films.flatMap((v) => filmEntry(v, look.bg, look.fg) ?? []),
   ];
   const hasProof = realCount > 0 || entries.length > 0;
+  // websites we built among the covers: they scroll over their stills, one at a time, under one Pause
+  const living = entries.some((e) => e.live) || projects.some((p) => liveProject(p));
   const posts = postsForIndustry(industry.slug, 3);
   // a gated (noindex) industry page isn't linked as a neighbour
   const neighbours = neighbourIndustries(industry.slug).filter((n) => isIndexable(n.slug));
@@ -138,7 +145,7 @@ export default async function IndustryPage({ params }: Props) {
                 See the work
               </Button>
             ) : (
-              <Button href={site.whatsapp} variant="glass" size="lg">
+              <Button href={whatsappHref(`marketing for ${inSentence(industry.name)}`)} variant="glass" size="lg">
                 <span className="flex items-center gap-2">
                   <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
                 </span>
@@ -190,7 +197,7 @@ export default async function IndustryPage({ params }: Props) {
           then projects. Only real work is called "Proof"; a vertical with
           concepts only says so plainly. */}
       {(projects.length > 0 || entries.length > 0) && (
-        <section id="work" className="container-x section-y">
+        <section id="work" className="container-x section-y" data-live-group={living ? "" : undefined}>
           <SectionIntro
             label={hasProof ? "Proof" : "Concepts"}
             title={
@@ -216,12 +223,17 @@ export default async function IndustryPage({ params }: Props) {
                     : `Real Marketlube projects for ${brands}.`
             }
           >
-            <TextLink href={`/work?industry=${industry.slug}`} className="mt-4">
-              {realCount > 0 ? `All ${lower} work` : "See all our work"}
-            </TextLink>
+            {/* the living sites' Pause sits on the link's row, at its end (its width reserved from the first paint) */}
+            <div className="mt-4 flex items-center justify-between gap-6">
+              <TextLink href={`/work?industry=${industry.slug}`}>
+                {realCount > 0 ? `All ${lower} work` : "See all our work"}
+              </TextLink>
+              {living && <LivePause label={`the ${lower} site previews`} />}
+            </div>
           </SectionIntro>
           <IndustryCases entries={entries} />
           <IndustryWork projects={projects} colour={look.bg} colourInk={look.fg} />
+          {living && <LiveStillIsland />}
         </section>
       )}
 
@@ -293,7 +305,7 @@ export default async function IndustryPage({ params }: Props) {
       <CTABand
         eyebrow={`${sentenceName(industry.name)} marketing`}
         title={`Let's talk ${lower}.`}
-        lead="Tell us about your project, your market and your numbers. We'll come back within 48 hours with a plan built on this playbook."
+        lead="Tell us about your project, your market and your numbers. A strategist replies within one working day, and after a short call your plan, built on this playbook, follows in writing within 48 hours."
       />
     </>
   );

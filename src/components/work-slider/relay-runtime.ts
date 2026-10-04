@@ -15,7 +15,7 @@
  * Never one client twice at once in a group: a cell's next piece is the
  * first one after its current whose client no other cell shows.
  */
-import { RELAY_PRELOAD } from "./motion-constants";
+import { RELAY_MS, RELAY_PRELOAD } from "./motion-constants";
 import { bootLayers, parked, prepareSlide, setLayerImage, showChip, slideIn, type LayerSlide, type RelayAxis } from "./relay";
 import { onFocusWithin, onHover, watch } from "./motion-util";
 
@@ -197,6 +197,7 @@ export function attachCell(el: HTMLElement, slides: LayerSlide[], o: CellOptions
   let alive = true;
   let wakeLater: ReturnType<typeof setTimeout> | undefined;
   let chipTimer: ReturnType<typeof setTimeout> | undefined;
+  let atTimer: ReturnType<typeof setTimeout> | undefined;
   let cancelIdle: (() => void) | undefined;
   // built once, in idle time, the first time the cell is in view
   let parts: { layers: [HTMLElement, HTMLElement]; chips: HTMLElement[] } | null = null;
@@ -258,14 +259,21 @@ export function attachCell(el: HTMLElement, slides: LayerSlide[], o: CellOptions
       setLayerImage(inc, n.props, slides[n.k].focus);
       const chips = p.chips;
       clearTimeout(chipTimer);
+      clearTimeout(atTimer);
       // the old chip fades out first, the new one in once the picture is most of the way across
       showChip(chips, -1);
       chipTimer = setTimeout(() => showChip(chips, n.k), 380);
+      // the piece on show, for a film link around the cell (the film viewer opens that film and the link's
+      // name follows it): the incoming one from the slide's midpoint, where it covers more of the cell than
+      // the outgoing one (the ease is symmetric)
+      atTimer = setTimeout(() => el.setAttribute("data-relay-at", String(n.k)), RELAY_MS / 2);
       void slideIn(out, inc, axis).then(() => {
         front = 1 - front;
         i = n.k;
         incoming = -1;
         busy = false;
+        // the same piece, in case the timer above was held up (a busy main thread)
+        el.setAttribute("data-relay-at", String(i));
       });
     },
   };
@@ -299,6 +307,7 @@ export function attachCell(el: HTMLElement, slides: LayerSlide[], o: CellOptions
     cancelIdle?.();
     clearTimeout(wakeLater);
     clearTimeout(chipTimer);
+    clearTimeout(atTimer);
     unwatch();
     offHover();
     offFocus();

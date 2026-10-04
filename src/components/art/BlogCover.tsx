@@ -16,7 +16,7 @@ import { getAllPosts } from "@/lib/blog";
 import { cn } from "@/lib/cn";
 import { INK } from "@/components/blog/topics";
 import { coverFor, type CoverDef, type Photo, type Word } from "@/components/blog/covers/config";
-import s from "@/components/blog/cover.module.css";
+import s from "@/components/blog/cover.classes";
 
 type Cover = BlogFrontmatter["cover"];
 
@@ -143,7 +143,7 @@ function wordSize(word: string): WordFit {
  * Big-word size for a tile: the widest line fills ~92% of the tile's inner
  * width, capped by the cover's height (54cqh shared by the lines). The tile
  * is its share of the cover less its share of the 3 px gap; the side padding
- * is the real one (--word-pad, .word in cover.module.css) or the 3.25cqw a
+ * is the real one (--word-pad, .bc-word in cover.css) or the 3.25cqw a
  * side the covers were drawn with, whichever is larger: large covers keep
  * today's size, and small ones (10 px padding on an 88 px phone thumbnail)
  * no longer slice the last letter.

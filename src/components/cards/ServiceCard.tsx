@@ -23,7 +23,7 @@
  * glued to its last word nudges right. Nothing is clamped or truncated.
  */
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { Service } from "@/content/types";
 import { cn } from "@/lib/cn";
 

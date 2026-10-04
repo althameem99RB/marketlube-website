@@ -7,7 +7,7 @@
  * Only stories the site may link to: on the live site ZAJEL is left out until
  * its written permission is recorded (components/case-studies/linkable).
  */
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { caseStudyPath } from "@/content/case-studies";

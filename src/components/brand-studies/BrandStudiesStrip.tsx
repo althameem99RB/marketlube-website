@@ -12,7 +12,7 @@
  * zooms 1.03 (220 ms). Server component; no client JS beyond SwipeRail's.
  */
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { SwipeRail } from "@/components/ui/SwipeRail";

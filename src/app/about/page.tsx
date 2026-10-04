@@ -3,13 +3,14 @@
  * Opens on the positioning: a growth partner, and the rule it works by —
  * every rupee a client spends has to earn its keep (a principle, never a
  * guaranteed-return claim). Hero (+ real-work film strip) → story + own
- * numbers → principles → timeline → the founders + the five crafts → how
- * we work → the head office (real NAP) → CTA. 8 sections, v3 "natural,
- * not AI".
+ * numbers → principles → timeline → the founders + the five crafts → meet
+ * the team (Onam 2026) → how we work → the head office (real NAP) → CTA.
+ * 9 sections, v3 "natural, not AI".
  * SEO: brand-navigational (SEO-KEYWORDS §1.1). The homepage owns "digital
  * marketing agency calicut" (PRACTICES §2.1), so the title and kicker are
  * brand-first and never carry that head term (X-13). The description is
- * built from site.stats, so it follows the countable/legacy stats switch.
+ * built from the site-wide projects stat (content/stats.ts), so it follows
+ * the countable/legacy stats switch and the portfolio count.
  * Schema: AboutPage in the /#website node, about the Organization — the
  * organisation itself (founding date, founders, logo) is declared once in
  * the layout's site graph, never again here (A4) — + BreadcrumbList via
@@ -23,23 +24,24 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { C, INK } from "@/components/sections/places/markets";
 import { aboutStory, processSteps, timeline, values } from "@/content/company";
 import { AUTHOR_KEYS, authors, site } from "@/content/site";
+import { projectsStat } from "@/content/stats";
 import { ORG_ID, SITE_URL, WEBSITE_ID, buildMetadata } from "@/lib/seo";
 import { WorkStrip } from "./_components/WorkStrip";
 import { Story } from "./_components/Story";
 import { Values } from "./_components/Values";
 import { Timeline } from "./_components/Timeline";
 import { Crew } from "./_components/Crew";
+import { MeetTheTeam } from "@/components/sections/MeetTheTeam";
 import { HowWeWork } from "./_components/HowWeWork";
 import { Office } from "./_components/Studio";
 import { Disclosure } from "@/components/ui/Disclosure";
 import hero from "./_components/hero.module.css";
 
-const [projectsStat] = site.stats;
 const FOUNDERS = AUTHOR_KEYS.map((k) => ({ key: k, ...authors[k] }));
 
 // Brand-first, no head term (X-13); already carries the brand, so no " | Marketlube" suffix
 const TITLE = "About Marketlube: Our Story, Team and Office";
-// "23 published projects" (or "59+ projects delivered" if the legacy stats come back)
+// "26 portfolio projects", the site-wide number from content/stats.ts (or "59+ projects delivered" if the legacy stats come back)
 const PROJECTS = `${projectsStat.prefix ?? ""}${projectsStat.value}${projectsStat.suffix} ${projectsStat.label.toLowerCase()}`;
 const DESCRIPTION = `Marketlube is the growth partner ${FOUNDERS.map((f) => f.name).join(" and ")} founded in ${site.address.city}, Kerala in ${site.founded}. Read our story, meet the team and see ${PROJECTS}.`;
 
@@ -163,6 +165,10 @@ export default function AboutPage() {
           href: page ? url : undefined,
         }))}
       />
+
+      {/* 5b — Meet the team: Onam 2026 (a reel and two photos in a deck you flick through) */}
+      {/* its link goes to how to apply, not /careers again: the Crew band just above already says "Careers at Marketlube" */}
+      <MeetTheTeam link={{ href: "/careers#openings", label: "How to apply" }} />
 
       {/* 6 — How we work */}
       <HowWeWork steps={processSteps} />

@@ -9,14 +9,14 @@
  * Vercel's `npm run build` triggers) and writes, for each image under
  * public/<dir>/…:
  *
- *   public/_img/<w>/<same path>      w ∈ 320 · 480 · 640 · 828 · 960 · 1080 · 1280 · 2048
+ *   public/_img/<w>/<same path>      w ∈ 256 · 480 · 640 · 828 · 960 · 1080 · 1280 · 2048
  *
  * only for widths SMALLER than the original, same format (webp → webp, png →
  * png), and only when the variant saves at least 15 % of the original's
  * bytes (a near-copy isn't worth the deploy space; the original is served).
  * The widths are the ones the loader can actually ask for: next/image
  * requests deviceSizes 640–2048 + imageSizes ≤ 480, mapped up to the next
- * variant (≤320 → 320, 384/480 → 480, 640 → 640, 750/828 → 828, 1080 →
+ * variant (≤256 → 256, 384/480 → 480, 640 → 640, 750/828 → 828, 1080 →
  * 1080, 1200 → 1280, 1920/2048 → 2048), so a 2x screen gets close to twice
  * a picture's CSS width, never a coarse step above it (push-3 budget #10).
  * A 1600 step would never be requested.
@@ -37,11 +37,19 @@ import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Keep in sync with VARIANT_WIDTHS in src/lib/image-loader.ts */
-export const WIDTHS = [320, 480, 640, 828, 960, 1080, 1280, 2048];
+// 256, not 320 (2 Oct 2026): next/image never asks for 320, so a 256 request (a phone tile)
+// fetched a file with 1.56x the pixels it needed
+export const WIDTHS = [256, 480, 640, 828, 960, 1080, 1280, 2048];
 /** Keep a variant only when it is at most this share of the original bytes */
 const MAX_SHARE = 0.85;
 const QUALITY = 80;
 const EXT = /\.(webp|png|jpe?g|avif)$/i;
+/**
+ * The capture run's 2x files (public/work/scroll/<slug>-desktop-2x.webp) are only ever served
+ * whole, from a srcset entry at their own width (src/components/work-slider/site-layer.ts
+ * withHi): a smaller variant of one would never be requested, so none is written
+ */
+const WHOLE_ONLY = /-2x(-[0-9a-f]{20})?\.webp$/i;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
 const OUT = join(PUBLIC, "_img");
@@ -53,7 +61,7 @@ async function* walk(dir) {
     if (entry.isDirectory()) {
       if (path === OUT) continue;
       yield* walk(path);
-    } else if (EXT.test(entry.name) && dir !== PUBLIC) {
+    } else if (EXT.test(entry.name) && dir !== PUBLIC && !WHOLE_ONLY.test(entry.name)) {
       yield path;
     }
   }

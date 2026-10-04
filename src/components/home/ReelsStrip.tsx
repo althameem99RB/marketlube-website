@@ -6,15 +6,19 @@
  * app UI, no glow. Only ONE reel decodes at a time (<ReelsPlayer>): it
  * plays through the visible reels in turn and hovering one plays it at
  * once. Posters everywhere else. Desktop: the row drifts with scroll;
- * phones: a swipeable snap rail.
+ * phones: a swipeable snap rail. A press on a reel opens it whole, with its
+ * sound, in the film viewer (a cream chip marks it; the strip's reels are
+ * one set).
  */
-import Link from "@/components/home/IntentLink";
-import { ArrowRight } from "lucide-react";
+import Link from "@/components/ui/IntentLink";
+import { ArrowRight, Play } from "lucide-react";
 import { DriftRow } from "@/components/home/DriftRow";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { ReelsPlayer } from "@/components/home/extra/ReelsPlayer";
 import { media, cldPoster, cldVideo, type MediaKey } from "@/content/media";
 import { slides } from "@/lib/work-slides";
+import { filmLink } from "@/components/film/film-link";
+import { mediaFilm } from "@/components/film/film-items";
 
 type Item =
   | { kind: "reel"; id: MediaKey; brand: string; what: string }
@@ -67,6 +71,26 @@ function items(): Item[] {
   return out;
 }
 
+/** The reel's link into the film viewer: the whole frame, a cream chip in its corner */
+function ReelLink({ id, brand, what }: { id: MediaKey; brand: string; what: string }) {
+  const film = mediaFilm(id);
+  if (!film) return null;
+  return (
+    <a
+      {...filmLink(film, "home-reels")}
+      aria-label={`Watch ${brand}, ${what}${film.sound === false ? "" : ", with sound"}`}
+      className="absolute inset-0 z-[1] p-2.5 [-webkit-tap-highlight-color:transparent]"
+    >
+      <span
+        aria-hidden
+        className="grid size-7 place-items-center rounded-[4px] bg-[#f1ece2] text-[#0b0d12] transition-colors duration-hover group-hover:bg-[#c6f432]"
+      >
+        <Play className="size-3 translate-x-px" fill="currentColor" strokeWidth={0} />
+      </span>
+    </a>
+  );
+}
+
 /** One reel's width; word tiles are 4/3 of it at 3:4, so every frame shares a height */
 const REEL_W = "w-[46vw] sm:w-[30vw] lg:w-[216px]";
 const WORD_W = "w-[61.33vw] sm:w-[40vw] lg:w-[288px]";
@@ -75,9 +99,10 @@ const link =
   "group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-fg transition-colors duration-150 hover:text-[#ff5b4a]";
 
 /**
- * `tabbed`: the strip is the first panel of the phone tabs (<VideoPair>),
- * which already sit a section's gap below the previous section, so the
- * heading starts closer to the tab bar below md. md+ is unchanged.
+ * `tabbed`: the strip is the panel the phone tabs open on (<VideoPair>,
+ * "Showreel · Reels · AI films"), which already sit a section's gap below
+ * the previous section, so the heading starts closer to the tab bar below
+ * md. md+ is unchanged.
  */
 export function ReelsStrip({ tabbed = false }: { tabbed?: boolean }) {
   return (
@@ -125,6 +150,7 @@ export function ReelsStrip({ tabbed = false }: { tabbed?: boolean }) {
               <li key={it.id} className={`group ${REEL_W} shrink-0 snap-start`}>
                 <figure>
                   <div className="relative aspect-[9/16] overflow-hidden rounded-[8px] bg-surface-1">
+                    <ReelLink id={it.id} brand={it.brand} what={it.what} />
                     {/* The poster is a lazy <img> under the video, not the video's
                         poster attribute: a <video poster> is fetched at page load
                         wherever it sits (9 reels, ~185 KB on a phone before any

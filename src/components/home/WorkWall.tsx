@@ -2,33 +2,43 @@
  * Home hero — the "work wall". A full-viewport contact sheet of real
  * Marketlube work mixed with solid-colour word tiles ("hi", "websites",
  * "branding"…), dimmed like a lightbox at night. The wall drifts, leans
- * toward the pointer and lights whatever you hover (WallStage); the page's
- * single H1 sits bottom-left over a heavy scrim, server-rendered and
- * visible at first paint (CSS word-rise, no hydration wait).
+ * toward the pointer, lights whatever you hover and deals itself again
+ * every few seconds, bringing in more of the work, newest first
+ * (WallStage and its engine; the pieces come from src/content/wall.ts, which draws on
+ * every piece of real work on the site). The page's single H1 sits
+ * bottom-left over a heavy scrim, server-rendered and visible at first
+ * paint (CSS word-rise, no hydration wait). On phones its kicker (the SEO
+ * line) runs the full width on two lines with no rule before it, and the
+ * kicker and the line under the H1 are set a size smaller (founder, 3 Oct
+ * 2026); md+ is unchanged.
  *
- * Server Component: tiles are SSR'd in their final positions — the client
- * layer only transforms them.
+ * Server Component: the deck is built here and the cards are SSR'd in
+ * their first-paint positions; the client layer only transforms them (and
+ * deals new pieces onto cards while they are off screen).
  */
 import type { CSSProperties } from "react";
-import { wallRows } from "@/content/wall";
+import { wallDeck } from "@/content/wall";
 import { site } from "@/content/site";
 import { HeroTitle } from "@/components/motion/HeroTitle";
 import { Button } from "@/components/ui/Button";
 import { WallStage } from "./wall/WallStage";
-import { WallTile } from "./wall/WallTile";
-import { layoutRows, wallWidth } from "./wall/layout";
 import styles from "./wall/wall.module.css";
 
+/**
+ * Phones (wall.module.css): the wall's pictures start loading a quarter second after the first
+ * frame (the copy's: the page's largest paint there), and each card waits for its picture before
+ * it fades in, so a picture is always first painted while its card is still transparent and never
+ * takes the largest paint over from the copy, however late it arrives (a picture that only loads
+ * when the wall first deals itself, say). A card whose picture fails comes in empty. Runs as the
+ * HTML is parsed, before the page's scripts; the listener stays for the page's life (a card that
+ * takes a new piece before its first one arrived waits for that one). WallStage sets the same
+ * flags on a client-side visit.
+ */
+const WALL_BOOT = `(function(){var d=document;window.__wallPlane=d.querySelector("[data-wall-plane]");function go(i){var f=i.closest&&i.closest("[data-face][data-wait]");f&&f.removeAttribute("data-wait")}function on(e){var t=e.target;t&&t.tagName==="IMG"&&go(t)}d.addEventListener("load",on,true);d.addEventListener("error",on,true);var l=d.querySelectorAll("[data-face][data-wait] img");for(var k=0;k<l.length;k++)l[k].complete&&go(l[k]);requestAnimationFrame(function(){setTimeout(function(){d.documentElement.setAttribute("data-wall-painted","")},250)})})()`;
+
 export function WorkWall() {
-  const rowData = wallRows.filter((row) => row.length);
-  const tiles = rowData.flat();
-  const aspects = tiles.map((t) => t.a);
-  let n = 0;
-  const rows = rowData.map((row) => row.map(() => n++));
-  const width = wallWidth(aspects, rows.length);
-  const { boxes, height } = layoutRows(aspects, rows, width);
-  const words = tiles.map((t) => t.kind === "word");
-  const anchor = tiles.findIndex((t) => t.href === "/contact");
+  const deck = wallDeck();
+  const { width, height } = deck;
 
   // Row height drives the whole wall: ~126px phone → 225px laptop → 290px
   // cap, but never so small that the wall stops overflowing the viewport.
@@ -45,27 +55,9 @@ export function WorkWall() {
         } as CSSProperties
       }
     >
-      <WallStage aspects={aspects} words={words} anchor={anchor} rows={rows} width={width} height={height}>
-        {tiles.map((tile, i) => {
-          const b = boxes[i];
-          const cx = b.x + b.w / 2 - width / 2;
-          const cy = b.y + 0.5 - height / 2;
-          const dist = Math.hypot(cx, cy * 1.25);
-          return (
-            <WallTile
-              key={tile.id}
-              tile={tile}
-              box={b}
-              delay={Math.round(80 + dist * 95)}
-              // First view's core only (rows 2–4, ±2 row heights from the
-              // centre): on a phone that is what's on screen; on wider
-              // screens the outer tiles in view load lazily at first layout.
-              // (±3.1 fetched ~6 off-screen tiles up front on phones.)
-              eager={Math.abs(cx) < 2 && Math.abs(cy) < 1.9}
-            />
-          );
-        })}
-      </WallStage>
+      <WallStage deck={deck} />
+      {/* Phones: the wall's pictures wait for the first frame and the cards for their pictures (WALL_BOOT) */}
+      <script dangerouslySetInnerHTML={{ __html: WALL_BOOT }} />
 
       {/* Lightbox-at-night: nav scrim, vignette, heavy bottom-left scrim, one blue floor glow, grain */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-[1]">
@@ -78,7 +70,7 @@ export function WorkWall() {
         <div className="absolute -bottom-[38%] -left-[18%] h-[85%] w-[70%] bg-[radial-gradient(closest-side,rgb(31_72_255/0.3),rgb(10_24_115/0.16)_55%,transparent)]" />
         <div className="absolute inset-0 bg-[url(/noise.png)] bg-[length:192px_192px] opacity-[0.03]" />
       </div>
-      {/* scroll hand-off (opacity driven by WallStage) */}
+      {/* scroll hand-off (opacity driven by the wall's engine) */}
       <div data-wall-fade aria-hidden className="pointer-events-none absolute inset-0 z-[2] bg-bg opacity-0 will-change-[opacity]" />
 
       {/* Copy — bottom-left, compact; the wall stays the star */}
@@ -98,13 +90,16 @@ export function WorkWall() {
               className="pointer-events-none absolute -inset-x-[12%] -inset-y-[28%] -z-10 hidden bg-[radial-gradient(closest-side,rgb(2_3_9/0.86)_50%,rgb(2_3_9/0.55)_76%,transparent)] md:block"
             />
             <h1 className="text-fg">
+              {/* Phones: no rule before the kicker and no measure, so the SEO line sits on two lines from
+                  360 px (it took three beside the rule); md+ as before */}
               <span
-                className="hero-fade mb-4 flex max-w-[34ch] items-start gap-3 text-[0.8125rem] font-medium leading-snug tracking-[0.005em] text-fg-2 md:mb-5 md:text-[0.9375rem] lg:max-w-none [@media(orientation:landscape)_and_(max-height:500px)]:max-w-none"
+                className="hero-fade mb-4 flex items-start gap-3 text-[0.75rem] font-medium leading-snug tracking-[0.005em] text-fg-2 max-md:text-balance md:mb-5 md:max-w-[34ch] md:text-[0.9375rem] lg:max-w-none [@media(orientation:landscape)_and_(max-height:500px)]:max-w-none"
                 style={{ "--d": "0.1s" } as CSSProperties}
               >
-                <span aria-hidden className="mt-[0.7em] h-px w-6 shrink-0 bg-blue-400 md:w-8" />
+                <span aria-hidden className="mt-[0.7em] hidden h-px w-8 shrink-0 bg-blue-400 md:block" />
                 Digital marketing agency in Calicut (Kozhikode) for brands across India &amp; the Gulf
-              </span>
+              </span>{" "}
+              {/* the real space above (two blocks, so it never shows) keeps the H1's text "…the Gulf We make…", not "GulfWe" */}
               <HeroTitle
                 as="span"
                 lines={["We make brands", "*impossible* to ignore."]}
@@ -115,8 +110,9 @@ export function WorkWall() {
             </h1>
             {/* landscape phones (≤ 500 px tall): the paragraph and the buttons side by side, as from lg */}
             <div className="mt-6 flex flex-col gap-6 md:mt-8 lg:flex-row lg:items-center lg:gap-10 [@media(orientation:landscape)_and_(max-height:500px)]:mt-5 [@media(orientation:landscape)_and_(max-height:500px)]:flex-row [@media(orientation:landscape)_and_(max-height:500px)]:items-center">
+              {/* phones: a size smaller and tighter, the H1 and the buttons untouched */}
               <p
-                className="hero-fade max-w-[40ch] text-[0.9375rem] leading-relaxed text-fg-2 md:text-[1.0625rem]"
+                className="hero-fade max-w-[44ch] text-[0.875rem] leading-normal text-fg-2 md:max-w-[40ch] md:text-[1.0625rem] md:leading-relaxed"
                 style={{ "--d": "0.5s" } as CSSProperties}
               >
                 Websites, video, branding, custom software and performance marketing, built by one team in

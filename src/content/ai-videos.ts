@@ -6,9 +6,14 @@
  *      poster in /public/ai-videos/, or paste a Cloudinary URL as `src`
  *      (Cloudinary sources get a trimmed, muted, width-capped preview and a
  *      first-frame poster automatically).
- *   2. Link the whole film with sound as `full` (e.g. its Google Drive view
- *      link) and set `length` to its real running time.
- *   3. Set `client` only when the brand is plainly in the film and it's
+ *   2. Link the original as `full` (e.g. its Google Drive view link) and
+ *      set `length` to its real running time.
+ *   3. Put the whole film with sound, encoded for the web, at
+ *      /public/ai-videos/full/<id>.mp4 and set `film` to that path: the film
+ *      viewer plays it (H.264 + AAC 128 kbit/s, fast-start, 720 px on the
+ *      short side, CRF 25 capped at 2 Mbit/s; recipe in
+ *      docs/research/ai-videos.md).
+ *   4. Set `client` only when the brand is plainly in the film and it's
  *      that client's own ad.
  *
  * Honesty rules:
@@ -20,6 +25,11 @@
  *   the export date stored in each MP4's own metadata, never made up.
  * - /ai-videos stays noindex until at least one real film has a `src`
  *   (see `aiVideosLive`).
+ * - No film is held back from the live site (founder, 1 Oct 2026: "dont
+ *   hold from launch for furnix, no projects need hold back"): the review
+ *   copy and marketlube.in show the same films. An open question about a
+ *   film (the lounge-chair film's export typo, which AI tools to credit:
+ *   PENDING-FROM-FOUNDER #18) is a note there, never a hold.
  */
 import type { IndustrySlug } from "@/content/types";
 
@@ -53,8 +63,13 @@ export interface AiVideo {
   src?: string;
   /** poster image URL; optional for Cloudinary sources (first frame is derived) */
   poster?: string;
-  /** the whole film with sound (opens in a new tab), e.g. a Drive view link */
+  /** the original with sound, e.g. its Drive view link (the source of `film`) */
   full?: string;
+  /**
+   * The whole film with sound, self-hosted: what the film viewer plays when a
+   * tile is opened (/public/ai-videos/full/<id>.mp4, sized as FILM_SIZE)
+   */
+  film?: string;
   /** running time of the whole film, in seconds */
   length?: number;
   /** "YYYY-MM-DD", the VideoObject uploadDate */
@@ -82,6 +97,14 @@ export const aiVideoCategories: Record<
   explainer: { label: "Explainer", word: "how", bg: "#4cc9ff", fg: "#0b0d12" },
 };
 
+/** Pixel size of the viewer's copy (`film`) per format: 720 on the short side */
+export const FILM_SIZE: Record<AiVideoFormat, { width: number; height: number }> = {
+  "9:16": { width: 720, height: 1280 },
+  "3:4": { width: 720, height: 960 },
+  "1:1": { width: 720, height: 720 },
+  "16:9": { width: 1280, height: 720 },
+};
+
 /** width ÷ height */
 export const AI_VIDEO_RATIO: Record<AiVideoFormat, number> = {
   "9:16": 9 / 16,
@@ -91,21 +114,28 @@ export const AI_VIDEO_RATIO: Record<AiVideoFormat, number> = {
 };
 
 const drive = (id: string) => `https://drive.google.com/file/d/${id}/view`;
+/** The film viewer's copy of a film (see `film`) */
+const hosted = (id: string) => `/ai-videos/full/${id}.mp4`;
 const SELVI = "Selvi Furniture";
 
 /*
  * The films in the founder's "AI Videos by marketlube" Drive folder. Each
- * preview is a muted 8–15 s cut; `full` opens the whole film with sound.
+ * preview is a muted 8–15 s cut; `film` is the whole film with sound, which
+ * the film viewer plays (`full` is the Drive original it was made from).
  * ORDER IS THE DISPLAY ORDER, curated for the justified rows (row height
  * follows the grid's width, ai-videos.module.css), so every row is full,
- * the last one too: from 1280 px three rows of five (one wide, one 3:4 and
- * three verticals each), at 1024-1279 four rows (WTV · VVTVV · WVVV · VWT),
- * on tablets five (WT · VVVT · VVW · VVVV · WT). Kinds of film alternate
- * down the list. Each group of five keeps one wide, one 3:4 and three
- * verticals; check the other two row patterns when adding a film. The
- * home teaser shows the first few.
+ * the last one too, with all 15 films: the review copy and the live site
+ * show the same list. W = 16:9, T = 3:4, V = 9:16:
+ *   from 1280 px   WTVVV · VWTVV · WTVVV
+ *   768-1279 px    WT · VVVV · WT · VVW · TVVV
+ * Kinds of film alternate down the list. Adding or removing a film moves
+ * every break after it: re-check from 768 to 3440 px, and keep each 9:16
+ * tile at least as wide as its widest caption line ("For Ynad Mount
+ * Resort" 134 px, "Retail & E-commerce" 128 px; the narrowest is 134 px at
+ * 768). The phone list shows the first four (all three formats); the home
+ * teaser picks its own films, newest first.
  */
-export const aiVideos: AiVideo[] = [
+const allFilms: AiVideo[] = [
   {
     id: "every-city-has-its-rhythm",
     title: "Every city has its rhythm",
@@ -116,6 +146,7 @@ export const aiVideos: AiVideo[] = [
     src: "/ai-videos/every-city-has-its-rhythm.mp4",
     poster: "/ai-videos/every-city-has-its-rhythm.webp",
     full: drive("1PhVd07KBbSdoXsQ9OsKRcJW_nUd0vemb"),
+    film: hosted("every-city-has-its-rhythm"),
     length: 32,
     date: "2026-09-22",
     placeholder: false,
@@ -131,6 +162,7 @@ export const aiVideos: AiVideo[] = [
     src: "/ai-videos/a-divine-visit.mp4",
     poster: "/ai-videos/a-divine-visit.webp",
     full: drive("1f0CJ3am1pDhrM5CyxhXmj483sFjVZNR6"),
+    film: hosted("a-divine-visit"),
     length: 31,
     date: "2026-09-11",
     placeholder: false,
@@ -146,6 +178,7 @@ export const aiVideos: AiVideo[] = [
     src: "/ai-videos/maveli-comes-home.mp4",
     poster: "/ai-videos/maveli-comes-home.webp",
     full: drive("1wBPh8QQ1S1hjnTMM5DUPjWWKVt5j7QvN"),
+    film: hosted("maveli-comes-home"),
     length: 12,
     date: "2026-08-13",
     placeholder: false,
@@ -161,6 +194,7 @@ export const aiVideos: AiVideo[] = [
     src: "/ai-videos/aadi-offer-airlift.mp4",
     poster: "/ai-videos/aadi-offer-airlift.webp",
     full: drive("1s8lwfsI3xSTOiuMKsq0umc1DMgq4sgeO"),
+    film: hosted("aadi-offer-airlift"),
     length: 12,
     date: "2026-07-28",
     placeholder: false,
@@ -176,38 +210,9 @@ export const aiVideos: AiVideo[] = [
     src: "/ai-videos/escape-to-the-hills.mp4",
     poster: "/ai-videos/escape-to-the-hills.webp",
     full: drive("1zzIrtl7SAmExEgZ3CAK68plYvM-aHSHW"),
+    film: hosted("escape-to-the-hills"),
     length: 39,
     date: "2026-03-09",
-    placeholder: false,
-  },
-  {
-    id: "comfort-with-a-view",
-    title: "Comfort with a view",
-    brief: "Two armchairs on a terrace, open to the clouds.",
-    format: "3:4",
-    category: "product-film",
-    client: SELVI,
-    industry: "retail-ecommerce",
-    src: "/ai-videos/comfort-with-a-view.mp4",
-    poster: "/ai-videos/comfort-with-a-view.webp",
-    full: drive("1hWt5AmCPjTHaSw6wKylDjsWeK7oYwkoT"),
-    length: 10,
-    date: "2026-09-08",
-    placeholder: false,
-  },
-  {
-    id: "the-best-bonds",
-    title: "The best bonds feel like home",
-    brief: "A sister ties a rakhi on the living-room sofa, for Raksha Bandhan.",
-    format: "9:16",
-    category: "festive",
-    client: SELVI,
-    industry: "retail-ecommerce",
-    src: "/ai-videos/the-best-bonds.mp4",
-    poster: "/ai-videos/the-best-bonds.webp",
-    full: drive("1xw16mON9rKeL0fn6Ji5Jv5Y-s1V8G02m"),
-    length: 15,
-    date: "2026-08-13",
     placeholder: false,
   },
   {
@@ -221,81 +226,9 @@ export const aiVideos: AiVideo[] = [
     src: "/ai-videos/blank-to-beautiful.mp4",
     poster: "/ai-videos/blank-to-beautiful.webp",
     full: drive("1FdLM2atrhgy5FYa4Ptz-sMga2ZNm5kbd"),
+    film: hosted("blank-to-beautiful"),
     length: 13,
     date: "2026-07-21",
-    placeholder: false,
-  },
-  {
-    id: "time-changes-comfort-remains",
-    title: "Time changes, comfort remains",
-    brief: "A couple's living room, from vintage cane to a modern sofa, in one cut.",
-    format: "16:9",
-    category: "brand-film",
-    client: SELVI,
-    industry: "retail-ecommerce",
-    src: "/ai-videos/time-changes-comfort-remains.mp4",
-    poster: "/ai-videos/time-changes-comfort-remains.webp",
-    full: drive("1KNN2vdbj403DP9PTsmEviTxwaBqrnpIL"),
-    length: 23,
-    date: "2026-09-10",
-    placeholder: false,
-  },
-  {
-    id: "every-long-stand",
-    title: "Every long stand",
-    brief: "A banner atop a city mast: every long stand deserves a comfortable end.",
-    format: "9:16",
-    category: "scroll-stopper",
-    client: SELVI,
-    industry: "retail-ecommerce",
-    src: "/ai-videos/every-long-stand.mp4",
-    poster: "/ai-videos/every-long-stand.webp",
-    full: drive("1pEwSQIETFJrFdfCVguEUco5zbM-iZMV1"),
-    length: 9,
-    date: "2026-07-04",
-    placeholder: false,
-  },
-  {
-    id: "lounge-chair-in-the-round",
-    title: "Lounge chair in the round",
-    brief: "A lounge chair, lamp and side table turning in a clean studio set.",
-    format: "9:16",
-    category: "product-film",
-    src: "/ai-videos/lounge-chair-in-the-round.mp4",
-    poster: "/ai-videos/lounge-chair-in-the-round.webp",
-    full: drive("1_eEFHnuodTrryOOidn5VQJZo52kpktqi"),
-    length: 14,
-    date: "2026-07-01",
-    placeholder: false,
-  },
-  {
-    id: "once-she-stitched",
-    title: "Once, she stitched",
-    brief: "An Eid story of a mother, a son and the clothes she stitched.",
-    format: "9:16",
-    category: "festive",
-    client: "Tailor on Wheels",
-    industry: "fashion-textiles",
-    src: "/ai-videos/once-she-stitched.mp4",
-    poster: "/ai-videos/once-she-stitched.webp",
-    full: drive("1JJCbCSGyrqgTOZJdvdS8uBxWCknlKFGF"),
-    length: 34,
-    date: "2025-06-02",
-    placeholder: false,
-  },
-  {
-    id: "land-on-luxury",
-    title: "Land on luxury",
-    brief: "A run, a leap and a soft landing on a deep, textured sofa.",
-    format: "9:16",
-    category: "product-film",
-    client: SELVI,
-    industry: "retail-ecommerce",
-    src: "/ai-videos/land-on-luxury.mp4",
-    poster: "/ai-videos/land-on-luxury.webp",
-    full: drive("1vGjVVqX67aOkW81K1g7btn73Ecq8ZTrK"),
-    length: 15,
-    date: "2026-06-30",
     placeholder: false,
   },
   {
@@ -309,8 +242,74 @@ export const aiVideos: AiVideo[] = [
     src: "/ai-videos/diwali-at-home.mp4",
     poster: "/ai-videos/diwali-at-home.webp",
     full: drive("1-7EFPNG4-TIKyqHDmBmexFpaLkYrMME_"),
+    film: hosted("diwali-at-home"),
     length: 24,
     date: "2025-10-16",
+    placeholder: false,
+  },
+  {
+    id: "comfort-with-a-view",
+    title: "Comfort with a view",
+    brief: "Two armchairs on a terrace, open to the clouds.",
+    format: "3:4",
+    category: "product-film",
+    client: SELVI,
+    industry: "retail-ecommerce",
+    src: "/ai-videos/comfort-with-a-view.mp4",
+    poster: "/ai-videos/comfort-with-a-view.webp",
+    full: drive("1hWt5AmCPjTHaSw6wKylDjsWeK7oYwkoT"),
+    film: hosted("comfort-with-a-view"),
+    length: 10,
+    date: "2026-09-08",
+    placeholder: false,
+  },
+  {
+    id: "once-she-stitched",
+    title: "Once, she stitched",
+    brief: "An Eid story of a mother, a son and the clothes she stitched.",
+    format: "9:16",
+    category: "festive",
+    client: "Tailor on Wheels",
+    industry: "fashion-textiles",
+    src: "/ai-videos/once-she-stitched.mp4",
+    poster: "/ai-videos/once-she-stitched.webp",
+    full: drive("1JJCbCSGyrqgTOZJdvdS8uBxWCknlKFGF"),
+    film: hosted("once-she-stitched"),
+    length: 34,
+    date: "2025-06-02",
+    placeholder: false,
+  },
+  {
+    id: "lounge-chair-in-the-round",
+    title: "Lounge chair in the round",
+    brief: "A lounge chair, lamp and side table turning in a clean studio set.",
+    format: "9:16",
+    category: "product-film",
+    src: "/ai-videos/lounge-chair-in-the-round.mp4",
+    poster: "/ai-videos/lounge-chair-in-the-round.webp",
+    full: drive("1_eEFHnuodTrryOOidn5VQJZo52kpktqi"),
+    film: hosted("lounge-chair-in-the-round"),
+    length: 14,
+    date: "2026-07-01",
+    placeholder: false,
+    // no brand on screen, so no `client` (its Drive file is "Selvi - b.mp4"). Notes in PENDING #18, not a
+    // hold: the export has "SIMLY ICONIC" baked in (a re-export without the typo replaces this preview),
+    // and which AI tools to credit is open (no `tools` until the founder names them)
+  },
+  {
+    id: "time-changes-comfort-remains",
+    title: "Time changes, comfort remains",
+    brief: "A couple's living room, from vintage cane to a modern sofa, in one cut.",
+    format: "16:9",
+    category: "brand-film",
+    client: SELVI,
+    industry: "retail-ecommerce",
+    src: "/ai-videos/time-changes-comfort-remains.mp4",
+    poster: "/ai-videos/time-changes-comfort-remains.webp",
+    full: drive("1KNN2vdbj403DP9PTsmEviTxwaBqrnpIL"),
+    film: hosted("time-changes-comfort-remains"),
+    length: 23,
+    date: "2026-09-10",
     placeholder: false,
   },
   {
@@ -324,11 +323,66 @@ export const aiVideos: AiVideo[] = [
     src: "/ai-videos/made-for-your-moments.mp4",
     poster: "/ai-videos/made-for-your-moments.webp",
     full: drive("1labplGYVCrtRMC8F37NdrT5gHEkZs_91"),
+    film: hosted("made-for-your-moments"),
     length: 8,
     date: "2026-09-08",
     placeholder: false,
   },
+  {
+    id: "every-long-stand",
+    title: "Every long stand",
+    brief: "A banner atop a city mast: every long stand deserves a comfortable end.",
+    format: "9:16",
+    category: "scroll-stopper",
+    client: SELVI,
+    industry: "retail-ecommerce",
+    src: "/ai-videos/every-long-stand.mp4",
+    poster: "/ai-videos/every-long-stand.webp",
+    full: drive("1pEwSQIETFJrFdfCVguEUco5zbM-iZMV1"),
+    film: hosted("every-long-stand"),
+    length: 9,
+    date: "2026-07-04",
+    placeholder: false,
+  },
+  {
+    id: "the-best-bonds",
+    title: "The best bonds feel like home",
+    brief: "A sister ties a rakhi on the living-room sofa, for Raksha Bandhan.",
+    format: "9:16",
+    category: "festive",
+    client: SELVI,
+    industry: "retail-ecommerce",
+    src: "/ai-videos/the-best-bonds.mp4",
+    poster: "/ai-videos/the-best-bonds.webp",
+    full: drive("1xw16mON9rKeL0fn6Ji5Jv5Y-s1V8G02m"),
+    film: hosted("the-best-bonds"),
+    length: 15,
+    date: "2026-08-13",
+    placeholder: false,
+  },
+  {
+    id: "land-on-luxury",
+    title: "Land on luxury",
+    brief: "A run, a leap and a soft landing on a deep, textured sofa.",
+    format: "9:16",
+    category: "product-film",
+    client: SELVI,
+    industry: "retail-ecommerce",
+    src: "/ai-videos/land-on-luxury.mp4",
+    poster: "/ai-videos/land-on-luxury.webp",
+    full: drive("1vGjVVqX67aOkW81K1g7btn73Ecq8ZTrK"),
+    film: hosted("land-on-luxury"),
+    length: 15,
+    date: "2026-06-30",
+    placeholder: false,
+  },
 ];
+
+/**
+ * The films, in display order: the same list on the review copy and the
+ * live site (no film is held back). Every page and helper reads this list.
+ */
+export const aiVideos: AiVideo[] = allFilms;
 
 /** A real, playable film (not a sample slot) */
 export function isLiveAiVideo(v: AiVideo): boolean {

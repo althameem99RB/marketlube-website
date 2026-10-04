@@ -10,6 +10,10 @@
     opacity 0.6s var(--ease-out-quint),
     transform 0.6s var(--ease-out-quint);
   transition-delay: calc(var(--i, 0) * 70ms);
+  /* Never a scroll anchor: its entrance changes transform, which cancels the browser's
+     anchoring for that frame, so a block rendering above (CvDefer) pushed the page
+     (Clarix at 390 px, 0.136 CLS after a jump down). The section anchors instead. */
+  overflow-anchor: none;
 }
 .reveal[data-armed]:not([data-in]) .rise {
   opacity: 0;

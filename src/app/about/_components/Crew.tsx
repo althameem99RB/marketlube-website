@@ -15,6 +15,14 @@
  * Phones (< 640): the crafts become a swipe rail (SwipeRail: snap, a peek
  * of the next craft, progress bar) with 3:2 frames; from sm up the rail is
  * the same 2-col / 12-col grid as before (slots set by position, SLOTS).
+ *
+ * Design, Engineering and Performance show that craft's real work, newest
+ * first with a fresh head rotating daily (src/lib/work-slides.ts, by
+ * craft), and relay it: one tile changing at a time every 3.4 s, a chip
+ * naming the client, the runtime loading only when the section nears the
+ * screen (RelayIsland). Video keeps its playing film (Bosq, already
+ * moving); Strategy keeps its placeholder photo (no real work to show). A
+ * craft with no feed keeps its one picture. The Pause ends the intro line.
  */
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -26,7 +34,38 @@ import { PhotoTile } from "@/components/sections/places/PhotoTile";
 import { C, INK, type Photo } from "@/components/sections/places/markets";
 import type { MediaKey } from "@/content/media";
 import { cn } from "@/lib/cn";
+import { RelayIsland } from "@/components/work-slider/RelayIsland";
+import { RelayFrame, StaticControl } from "@/components/work-slider/static";
+import type { LayerSlide } from "@/components/work-slider/relay";
+import { freshLead, hiddenIds, slides, toClient, type Craft as WorkCraft } from "@/lib/work-slides";
 import { disciplines, type Discipline } from "./disciplines";
+
+/** The crafts each discipline's tile shows (its own work, by the work library's crafts) */
+const FEED: Record<string, { crafts: WorkCraft[]; wide?: boolean }> = {
+  Design: { crafts: ["identity", "packaging", "ui"], wide: true },
+  Engineering: { crafts: ["website", "store", "crm", "software", "app"] },
+  Performance: { crafts: ["ads", "seo"] },
+};
+
+/**
+ * Each fed tile's pieces, newest first (tiles side by side never open on the same client); the
+ * opening piece suits the frame where one of the first three does. Never SITEWIDE_HIDDEN's work.
+ */
+function crewWork(): Map<string, LayerSlide[]> {
+  const exclude = hiddenIds();
+  const leads = new Set<string>();
+  const out = new Map<string, LayerSlide[]>();
+  for (const name of ORDER) {
+    const f = FEED[name];
+    if (!f) continue;
+    let list = freshLead(slides({ crafts: f.crafts, exclude }, { salt: `crew:${name}`, head: 1, max: 6, perClient: 2 }), leads);
+    const min = f.wide ? 1.3 : 0.95;
+    const k = list.slice(0, 3).findIndex((x) => x.ratio >= min);
+    if (k > 0) list = [list[k], ...list.slice(0, k), ...list.slice(k + 1)];
+    if (list.length) out.set(name, list.map((x) => toClient(x, { href: false, ratio: false, alt: false })));
+  }
+  return out;
+}
 
 // Unsplash: airfocus — placeholder, replace with a real photo of a planning session
 const PLANNING: Photo = {
@@ -78,11 +117,18 @@ const FALLBACK = {
   sizes: "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 82vw",
 };
 
-function Craft({ d }: { d: Discipline }) {
+function Craft({ d, work }: { d: Discipline; work?: { i: number; slides: LayerSlide[] } }) {
   const look = LOOK[d.name] ?? FALLBACK;
   return (
     <Link href={d.service ? `/services/${d.service}` : "/services"} className="group block">
-        {look.photo ? (
+        {work ? (
+          // the craft's real work: the link names the craft, so the pictures are decorative and a chip names the client
+          <div className={cn("relative isolate overflow-hidden rounded-[8px] bg-surface-1", look.frame)}>
+            <span className="absolute inset-0 block transition-transform duration-hover-move ease-hover group-hover:scale-[1.03]">
+              <RelayFrame i={work.i} slides={work.slides} sizes={look.sizes} decorative />
+            </span>
+          </div>
+        ) : look.photo ? (
           <PhotoTile photo={look.photo} zoom className={look.frame} sizes={look.sizes} />
         ) : (
           <div className={cn("relative isolate overflow-hidden rounded-[8px] bg-surface-1", look.frame)}>
@@ -179,15 +225,28 @@ function Founders({ founders }: { founders: Founder[] }) {
 
 export function Crew({ founders = [] }: { founders?: Founder[] }) {
   const list = [...disciplines].sort((x, y) => ORDER.indexOf(x.name) - ORDER.indexOf(y.name));
+  // the fed tiles: a relay for two pieces or more, a still for one
+  const feeds = crewWork();
+  const cells: LayerSlide[][] = [];
+  const work = new Map<string, { i: number; slides: LayerSlide[] }>();
+  for (const [name, slides] of feeds) work.set(name, { i: slides.length > 1 ? cells.push(slides) - 1 : -1, slides });
+  const moves = cells.length > 0;
   return (
-    <section className="container-x section-y border-t border-line">
+    <section className="container-x section-y border-t border-line" data-motion-group={moves ? "" : undefined}>
+      {moves && <RelayIsland cells={cells} />}
       <div className="grid gap-4 sm:gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
         <SplitHeading className="max-w-[12ch] text-display-l text-fg lg:col-span-6">
           Five crafts. <span className="text-fg-3">One team.</span>
         </SplitHeading>
         <p className="max-w-[46ch] leading-relaxed text-fg-2 max-sm:text-[0.9375rem] lg:col-span-6 lg:justify-self-end">
           The people who plan your campaign sit beside the people who design, film, build and buy media for it, so
-          nothing gets lost between agencies. The pictures are real Marketlube work.
+          nothing gets lost between agencies. Four of the five pictures are real Marketlube work.
+          {moves && (
+            <>
+              {" "}
+              <StaticControl label="the work in these crafts" className="ml-1 align-middle" />
+            </>
+          )}
         </p>
       </div>
 
@@ -200,7 +259,7 @@ export function Crew({ founders = [] }: { founders?: Founder[] }) {
           listClassName={cn("sm:gap-x-3 sm:gap-y-10 lg:grid-cols-12", SLOTS)}
         >
           {list.map((d) => (
-            <Craft key={d.name} d={d} />
+            <Craft key={d.name} d={d} work={work.get(d.name)} />
           ))}
         </SwipeRail>
       </Reveal>

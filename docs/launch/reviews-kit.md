@@ -1,7 +1,7 @@
 # Review kit (N10)
 
 **Written:** 30 Sep 2026 (Phase B launch packs). **Starts:** 7 to 10 days after the Business Profile's staged edit session (`gbp-pack.md` §8), so the profile has settled. Until #4 is done, asks carry only the Justdial and Clutch links.
-**Rules:** PRACTICES §6.2 and §12, EXECUTION-PLAN §4.2, D6 and D7. **Targets:** 8 Google reviews by day 90, 18 to 20 by day 180, 30 by month 12, and at least 2 new reviews every calendar month (SEO-V2 §7). If the profile already holds reviews (magicpin mirrors 4.9 from 59 ratings, `docs/research/serp-baseline-2026-10.md` §1), the targets count **new** reviews from the first ask.
+**Rules:** PRACTICES §6.2 and §12, EXECUTION-PLAN §4.2, D6 and D7. **Targets:** 8 Google reviews by day 90, 18 to 20 by day 180, 30 by month 12, and at least 2 new reviews every calendar month from November (SEO-V2 §7). If the profile already holds reviews (magicpin shows 4.9 from 59 ratings (source unknown), `docs/research/serp-baseline-2026-10.md` §1), the targets count **new** reviews from the first ask.
 
 ---
 

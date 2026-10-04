@@ -4,7 +4,9 @@
  * reel, a real screenshot, a real AI film (poster, optionally its muted
  * preview in view), an Unsplash placeholder or the flat colour tile with
  * the service's craft word. `Caption` prints "Client · what" for real work
- * only; placeholders never get a client caption.
+ * only; placeholders never get a client caption. `picFilm` is the whole
+ * film a picture opens in the film viewer (a film, a reel or a reel's
+ * still), for the tile that wraps it (HeroWall, Included).
  */
 import Image from "next/image";
 import type { CSSProperties } from "react";
@@ -15,6 +17,19 @@ import { aiVideos } from "@/content/ai-videos";
 import { TONES, type Look, type Pic } from "./looks";
 import { FilmVideo } from "./FilmVideo";
 import { cn } from "@/lib/cn";
+import type { WorkSlide } from "@/lib/work-slides";
+import type { FilmItem } from "@/components/film/film-link";
+import { aiFilmById, mediaFilm } from "@/components/film/film-items";
+
+/** The film viewer's set on a service page: every film tile on it, in page order */
+export const SERVICE_FILMS = "service";
+
+/** The whole film a picture opens in the film viewer: an AI film, or one of our films (a reel or its still) */
+export function picFilm(pic: Pic): FilmItem | undefined {
+  if (pic.kind === "film") return aiFilmById(pic.id);
+  if (pic.kind === "media" || pic.kind === "still") return mediaFilm(pic.id);
+  return undefined;
+}
 
 const CLOUD = "https://res.cloudinary.com/dihhxzfq3";
 
@@ -135,6 +150,34 @@ export function PicFill({
         />
       );
   }
+}
+
+/**
+ * One piece of this service's real work from the feed (src/lib/work-slides.ts), still, filling
+ * a sized, relative parent: the /services rows' thumbnails. Decorative by default (the row is a
+ * link that names the service).
+ */
+export function SlideFill({
+  slide,
+  sizes,
+  decorative = true,
+  className,
+}: {
+  slide: Pick<WorkSlide, "src" | "alt" | "focus">;
+  sizes: string;
+  decorative?: boolean;
+  className?: string;
+}) {
+  return (
+    <Image
+      src={slide.src}
+      alt={decorative ? "" : slide.alt}
+      fill
+      sizes={sizes}
+      className={cn("absolute inset-0 size-full object-cover", className)}
+      style={slide.focus ? { objectPosition: slide.focus } : undefined}
+    />
+  );
 }
 
 /** "Client · what" under real work; nothing under placeholders or colour tiles */
