@@ -18,7 +18,7 @@
  */
 import type { Metadata } from "next";
 import { AUTHOR_KEYS, authors, site, type Author } from "@/content/site";
-import type { Film } from "@/content/types";
+import type { Film, ServicePricing } from "@/content/types";
 
 export const SITE_URL = site.url;
 
@@ -306,6 +306,81 @@ export function serviceJsonLd(args: { name: string; description: string; path: s
     url: abs(args.path),
     provider: { "@id": ORG_ID },
     areaServed: countries(),
+  };
+}
+
+/**
+ * A service's published "from" price as Offers (release 16, the SaaS
+ * explainer videos' three-video pack; founder, 4 Oct 2026): one in rupees
+ * for India, one in dirhams for the UAE and the GCC (site.areaServed minus
+ * India), each the founder's own fixed figure, never a conversion. Both
+ * point at the visible #pricing block, whose text prints the same numbers
+ * (src/lib/price.ts). No tax flag: GST and VAT are agreed in each brief
+ * until the founder says otherwise. There is no rich result for Service
+ * offers; this is for entity clarity and AI answers, and it must equal the
+ * visible text. Never Product, AggregateRating or Review (PRACTICES §5.4).
+ */
+export function serviceOffersJsonLd(args: { path: string; offerName: string; pricing: ServicePricing }) {
+  const page = abs(args.path);
+  const offer = (currency: "INR" | "AED", price: number, regions: readonly string[]) => ({
+    "@type": "Offer",
+    "@id": `${page}#offer-${currency.toLowerCase()}`,
+    name: args.offerName,
+    url: `${page}#pricing`,
+    price: String(price),
+    priceCurrency: currency,
+    priceSpecification: { "@type": "PriceSpecification", minPrice: price, priceCurrency: currency },
+    eligibleRegion: regions.map((c) => ({ "@type": "Country", name: c })),
+    seller: { "@id": ORG_ID },
+  });
+  return [
+    offer("INR", args.pricing.from.inr, ["IN"]),
+    offer("AED", args.pricing.from.aed, site.areaServed.filter((c) => c !== "IN")),
+  ];
+}
+
+/** seconds → ISO 8601 duration, rounded to the second (32.6 → "PT33S", 75 → "PT1M15S") */
+export function isoDuration(sec: number): string {
+  const whole = Math.round(sec);
+  const m = Math.floor(whole / 60);
+  const s = whole % 60;
+  return `PT${m ? `${m}M` : ""}${s || !m ? `${s}S` : ""}`;
+}
+
+/**
+ * VideoObject for a self-hosted whole film that plays in full, with sound,
+ * on the page it is marked up on (PRACTICES §3: never a muted preview): the
+ * Xale product films on /services/saas-explainer-videos. contentUrl is the
+ * file the film viewer plays; no embedUrl (the ?film= link opens the page
+ * itself, never a player). `uploadDate` is a real day: the day the files
+ * first went public.
+ */
+export function hostedVideoJsonLd(args: {
+  path: string;
+  id: string;
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  contentUrl: string;
+  uploadDate: string;
+  seconds: number;
+  width: number;
+  height: number;
+}) {
+  return {
+    "@context": CONTEXT,
+    "@type": "VideoObject",
+    "@id": `${abs(args.path)}#film-${args.id}`,
+    name: args.name,
+    description: args.description,
+    thumbnailUrl: abs(args.thumbnailUrl),
+    contentUrl: abs(args.contentUrl),
+    uploadDate: isoDate(args.uploadDate),
+    duration: isoDuration(args.seconds),
+    width: args.width,
+    height: args.height,
+    inLanguage: "en",
+    creator: { "@id": ORG_ID },
   };
 }
 

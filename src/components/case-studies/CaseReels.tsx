@@ -43,12 +43,24 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 const RAIL =
   "no-scrollbar max-md:flex max-md:gap-3 max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]";
 
-function ReelTile({
+/**
+ * One tile. Exported for the SaaS explainer videos showcase (components/
+ * showcase/SaasVideoShowcase.tsx), which plays the Xale product films with
+ * the same tile: its films join the service page's viewer set (`set`), its
+ * phones keep the poster (`phonePreview={false}`: the preview's only source
+ * is for 768 px and up, so a phone loads no video until a press opens the
+ * whole film) and its tiles carry no "Watch the full film" line (`fullLink`),
+ * the whole tile being that link.
+ */
+export function ReelTile({
   r,
   who,
   sizes,
   heading,
   onMat = false,
+  set = FILM_SET,
+  phonePreview = true,
+  fullLink = true,
   className,
   style,
 }: {
@@ -59,19 +71,27 @@ function ReelTile({
   heading: "h3" | "h4";
   /** captions sit on the colour mat and take its ink */
   onMat?: boolean;
+  /** the film viewer set the tile's film joins (default: the case study's one set) */
+  set?: string;
+  /** false: no preview below 768 px (the poster stays; a press opens the whole film) */
+  phonePreview?: boolean;
+  /** false: no "Watch the full film" line under the caption */
+  fullLink?: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
   const H = heading;
   const film = caseReelFilm(r, who);
-  const link = filmLink(film, FILM_SET);
+  const link = filmLink(film, set);
+  // phones: the lighter cut when there is one; none at all when phonePreview is off; else the preview itself
+  const wideOnly = !phonePreview && !r.phone;
   return (
     <figure data-reel className={cn(s.reel, className)} style={style}>
       <div className={s.media} style={{ aspectRatio: `${r.width} / ${r.height}` }}>
         <Image src={r.poster} alt={r.alt} fill sizes={sizes} className={s.cover} />
         <video
           className={cn(s.cover, s.video)}
-          src={r.phone ? undefined : r.src}
+          src={r.phone || wideOnly ? undefined : r.src}
           muted
           loop
           playsInline
@@ -87,6 +107,8 @@ function ReelTile({
               <source src={r.src} type="video/mp4" media="(min-width: 48rem)" />
               <source src={r.phone} type="video/mp4" />
             </>
+          ) : wideOnly ? (
+            <source src={r.src} type="video/mp4" media="(min-width: 48rem)" />
           ) : null}
         </video>
         <a {...link} className={s.toggle} aria-label={`Watch ${r.title}${film.sound === false ? "" : ", with sound"}`}>
@@ -99,7 +121,7 @@ function ReelTile({
         <H className={s.title}>{r.title}</H>
         <p className={s.line}>{r.caption}</p>
         <p className={s.meta}>{r.meta}</p>
-        {r.full ? <FullFilm link={link} title={r.title} length={clock(r.full.seconds)} /> : null}
+        {r.full && fullLink ? <FullFilm link={link} title={r.title} length={clock(r.full.seconds)} /> : null}
       </figcaption>
     </figure>
   );

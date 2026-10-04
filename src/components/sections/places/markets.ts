@@ -260,6 +260,8 @@ export const serviceArt: Record<ServiceSlug, ServiceArt> = {
   // gated until two shipped apps: a mobile website never stands in for an app
   "app-development": { color: C.lime, word: "Apps." },
   "ai-video-production": { color: C.sun, word: "AI video." },
+  "saas-explainer-videos": { color: C.green, word: "Explained." },
   "custom-software-development": { color: C.tangerine, word: "Portals." },
+  "ai-automation": { color: C.coral, word: "Workflows." },
   "it-support": { color: C.cream, word: "IT support." },
 };

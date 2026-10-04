@@ -57,13 +57,15 @@ export const SHOW_LEGACY_STATS = false;
  *   Brand Reels and the Welt proposal don't count. The SEO lint recounts it
  *   from the build and fails when they differ. (23 until 30 Sep 2026: the
  *   old site's figure, which the clients the site names had overtaken.)
- * - 2022 = founding year (site.founded). 14 = entries in services.ts.
+ * - 2022 = founding year (site.founded). 16 = entries in services.ts
+ *   (14 until release 16 added SaaS explainer videos and AI automation,
+ *   4 Oct 2026). Nothing recounts it: change it with services.ts.
  */
 export const countableStats: readonly SiteStat[] = [
   { value: 26, suffix: "", label: "Portfolio projects" },
   { value: 30, suffix: "", label: "Brands partnered" },
   { value: 2022, suffix: "", label: "Growth partner since" },
-  { value: 14, suffix: "", label: "Services" },
+  { value: 16, suffix: "", label: "Services" },
 ];
 
 /** Where the /contact form's Send goes: see `site.contact.mode` */

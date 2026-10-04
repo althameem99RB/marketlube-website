@@ -66,10 +66,21 @@ export function CTABand({
   lead = "Tell us where you want to be in 12 months. A strategist replies within one working day, and after a short call the plan, the numbers and the team follow in writing within 48 hours.",
   eyebrow = "Start a project",
   hideClients,
+  whatsappTopic = "a project",
+  contactHref = "/contact",
 }: {
   title?: string;
   lead?: string;
   eyebrow?: string;
+  /**
+   * What the prefilled WhatsApp message is about ("… messaging from
+   * marketlube.in about <topic>."): a page with a published price passes its
+   * pack (the hero's and #pricing's message), so the last call to action
+   * asks about the same thing
+   */
+  whatsappTopic?: string;
+  /** The ink button's brief form: /contact, or /contact?need=<pillar> to pre-pick that need block */
+  contactHref?: string;
   /**
    * The page's own client(s), whose work its closing card never shows (a
    * case study passes its client, a /work page its project's, a brand study
@@ -123,11 +134,11 @@ export function CTABand({
             {lead}
           </p>
           <div className={`${c.in} mt-9 flex flex-wrap items-center gap-x-7 gap-y-3`} style={i(3)}>
-            <Button href="/contact" variant="ink" size="lg" arrow>
+            <Button href={contactHref} variant="ink" size="lg" arrow>
               Start a project
             </Button>
             <a
-              href={whatsappHref("a project")}
+              href={whatsappHref(whatsappTopic)}
               target="_blank"
               rel="noopener noreferrer"
               className="group/wa inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] font-medium"

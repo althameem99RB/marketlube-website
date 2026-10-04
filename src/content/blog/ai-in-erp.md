@@ -7,13 +7,13 @@ tags: ["ai", "erp", "ai-in-erp", "odoo", "tally", "zoho-books", "custom-erp"]
 keyword: "ai in erp"
 author: "althameem-ali"
 cover: { from: "#280cf2", to: "#4cc9ff", motif: "grid" }
-services: ["custom-software-development"]
+services: ["custom-software-development", "ai-automation"]
 industries: ["retail-ecommerce", "fmcg-food-brands"]
 ---
 
 > **Quick answer:** In 2026, AI in an ERP does three useful jobs: it reads invoices and receipts into draft entries, answers questions about your data in plain language, and, in the newest releases, acts as an agent that creates or updates records with a person approving. Odoo 20, Zoho Books, Tally (through its new Docs by Ira service) and Business Central all ship some of this; ERPNext relies on add-ons. Start with document capture and plain-language reports, keep GST and e-invoicing logic in certified tools, and clean your master data first.
 
-Full disclosure: we build [custom software, including ERPs, for growing firms in Kerala and the GCC](/services/custom-software-development), and ReelsBuddy, a Marketlube company, runs on an ERP we built. So we are not neutral on build versus buy. Every vendor fact below comes from the vendor's own pages, read on 4 October 2026.
+Full disclosure: we build [custom software](/services/custom-software-development), including the ERP that ReelsBuddy, a Marketlube company, runs on. So we are not neutral on build versus buy. Every vendor fact below comes from the vendor's own pages, read on 4 October 2026.
 
 This guide is for owners and finance heads in India and the Gulf who run on Tally, Zoho, Odoo or a custom system and want to know which AI features are real, which pay back, and what has to be true before switching them on.
 
@@ -121,7 +121,7 @@ Buy when your ERP already ships what you need. If you run Odoo, Zoho Books, Tall
 Build when one of these is true:
 
 - **Your ERP is custom.** A system like ReelsBuddy's has no vendor shipping AI into it, so the AI is designed in, module by module, where the table above says it pays.
-- **The AI must work across systems.** A quote drafted from a WhatsApp chat, checked against stock in the ERP and logged in the CRM needs one design, not three vendors' assistants.
+- **The AI must work across systems.** A quote drafted from a WhatsApp chat, checked against stock in the ERP and logged in the CRM needs one [automated workflow](/services/ai-automation) designed across all three, not three vendors' assistants.
 - **Language matters.** Malayalam or Arabic documents and questions, tested on your own data.
 - **You want to choose the model and where data is processed.** Your own build can pick a model provider, and in some cases an Indian data region, and change it later.
 

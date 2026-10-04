@@ -5,8 +5,11 @@
  * one tile of the section changing at a time, a chip naming each client.
  * Web and E-commerce show the sites we built scrolling (from md; stills
  * below). What stays still: the seo, ui/ux and it support colour words
- * (calm anchors), and the app placeholder (the service is gated until two
- * shipped apps; a mobile website never stands in for an app).
+ * (calm anchors), the app placeholder (the service is gated until two
+ * shipped apps; a mobile website never stands in for an app), and the SaaS
+ * videos and AI automation tiles: a poster each from the product films we
+ * made for Xale CRM (their work lives outside the feed, in
+ * content/showcase/saas-videos.ts).
  * SERVICE_LOOK below is the still fallback for a tile whose feed is empty.
  * `credit` names the real client shown; stock photos and colour blocks
  * never get one.
@@ -60,6 +63,14 @@ export const SERVICE_LOOK: Record<ServiceSlug, ServiceLook> = {
   "video-production": { kind: "video", media: "bosqFilmRed", credit: "Bosq" },
   // the still fallback only: the tile relays the real AI film posters (TileFeed)
   "ai-video-production": { kind: "word", word: "ai video", em: WORD_EM["ai video"], bg: "#ffd23f", bg2: "#ffe066", fg: "#0b0d12" },
+  // a poster of one of the ten product films we made for Xale CRM (content/showcase/saas-videos.ts)
+  "saas-explainer-videos": {
+    kind: "file",
+    src: "/saas-videos/xale-call-audit-ai.webp",
+    alt: "Xale AI answering who made the most calls this week, in a product film Marketlube made for Xale CRM",
+    caption: "Made for Xale CRM",
+    position: "50% 45%",
+  },
   "web-development": { kind: "image", media: "hilineLaptop", credit: "Hiline" },
   "ecommerce-development": { kind: "image", media: "proteinTablet", credit: "Proteinuts" },
   "ui-ux-design": { kind: "word", word: "ui/ux", em: WORD_EM["ui/ux"], bg: "#f1ece2", bg2: "#f5f7ff", fg: "#0b0d12" },
@@ -70,6 +81,14 @@ export const SERVICE_LOOK: Record<ServiceSlug, ServiceLook> = {
     alt: "ReelsBuddy projects board on the internal platform Marketlube built",
     caption: "Our own product: ReelsBuddy",
     position: "0% 0%",
+  },
+  // Xale AI, which our team built (the founder, 4 Oct 2026: "make that the proof"), in its own product film
+  "ai-automation": {
+    kind: "file",
+    src: "/saas-videos/xale-numbers-you-can-open.webp",
+    alt: "Xale AI answering a question asked by voice, with a Malayalam and English switch",
+    caption: "Built by our team: Xale AI",
+    position: "50% 30%",
   },
   "app-development": {
     kind: "photo",

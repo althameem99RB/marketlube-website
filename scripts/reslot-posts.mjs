@@ -19,8 +19,10 @@
  * then the other posts to re-slot by their current date (then publishAt, then
  * their row's order in docs/SEO-BLOG-PLAN.md, then slug), then the E-wave posts
  * after E1 (rows E2, E3, ... of the registry) in E order, so an E post that
- * appears later always lands after the last post already scheduled. They get
- * start, start + 1, ...: one a day, never two on a day.
+ * appears later always lands after the last post already scheduled, then the
+ * posts whose registry rows sit below the E-wave's last row (waves planned after
+ * it, such as release 16's V1 and N3), by their current date, so they stay after
+ * the E-wave too. They get start, start + 1, ...: one a day, never two on a day.
  *
  * What it writes:
  * - Each post's `date` line, keeping its quotes and any trailing comment; a
@@ -161,6 +163,10 @@ planLines.forEach((line, i) => {
   const m = ROW.exec(line);
   if (m && !rows.has(m[2])) rows.set(m[2], { id: m[1], line: i });
 });
+/** The registry line of the E-wave's last row: rows below it belong to waves planned after it */
+const lastERow = Math.max(-1, ...[...rows.values()].filter((r) => /^E\d+$/.test(r.id)).map((r) => r.line));
+/** A post from a wave registered after the E-wave (its row sits below the E-wave's last row): it stays after the E-wave */
+const afterEWave = (slug) => lastERow > -1 && (rows.get(slug)?.line ?? -1) > lastERow && !/^E\d+$/.test(rows.get(slug)?.id ?? "") && !FIRSTS.includes(slug);
 const eNumber = (slug) => {
   const id = rows.get(slug)?.id ?? "";
   return /^E\d+$/.test(id) && !FIRSTS.includes(slug) ? Number(id.slice(1)) : 0;
@@ -182,11 +188,14 @@ const byRow = (p) => rows.get(p.slug)?.line ?? Infinity;
 const order = [
   ...FIRSTS.map((f) => scheduled.find((p) => p.slug === f)).filter(Boolean),
   ...scheduled
-    .filter((p) => !FIRSTS.includes(p.slug) && !eNumber(p.slug))
+    .filter((p) => !FIRSTS.includes(p.slug) && !eNumber(p.slug) && !afterEWave(p.slug))
     .sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at || byRow(a) - byRow(b) || a.slug.localeCompare(b.slug)),
   ...scheduled
     .filter((p) => eNumber(p.slug))
     .sort((a, b) => eNumber(a.slug) - eNumber(b.slug) || a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug)),
+  ...scheduled
+    .filter((p) => afterEWave(p.slug))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at || byRow(a) - byRow(b) || a.slug.localeCompare(b.slug)),
 ];
 const plan = order.map((p, i) => ({ ...p, day: i + 1, next: addDays(start, i) }));
 const last = plan[plan.length - 1].next;

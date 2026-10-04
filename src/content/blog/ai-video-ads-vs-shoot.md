@@ -1,6 +1,6 @@
 ---
 title: "AI-Generated Video Ads or a Real Shoot? How to Choose"
-description: "AI-generated video ads or a real shoot? A decision table, Veo's per-second prices, India's 2026 labelling rules and the label we put on our 15 AI films."
+description: "AI-generated video ads or a real shoot? A decision table, Veo's per-second prices, India's 2026 labelling rules and how we label the AI films we make."
 date: "2026-11-05"
 category: "social-and-video"
 tags: ["ai-video", "ai-generated-video", "video-ads", "video-production", "ai-labelling", "india"]
@@ -15,7 +15,7 @@ industries: ["hotels-tourism", "retail-ecommerce"]
 
 Full disclosure: we sell both routes. Our [AI video production](/services/ai-video-production) team makes AI films for brands in Kerala, across India and in the UAE, and the same people plan real shoots and 3D product films. So this guide isn't a pitch for one method. It's the test we run on a brief before deciding what to generate, what to render and what to film.
 
-You can hold our work to it. Our [AI videos page](/ai-videos) plays 15 AI films in full, each labelled AI-made, among them a courier film for ZAJEL in Dubai and a resort film for Ynad Mount Resort in Wayanad. Prices and rules below were read on 4 October 2026 and carry their own dates.
+You can hold our work to it. Our [AI videos page](/ai-videos) plays our AI films in full, each labelled AI-made, among them a courier film for ZAJEL in Dubai and a resort film for Ynad Mount Resort in Wayanad. Prices and rules below were read on 4 October 2026 and carry their own dates.
 
 ## What can AI video do well in 2026, and what can it not?
 
@@ -77,7 +77,7 @@ The catch is that you pay for every take you generate, not only the ones you kee
 
 Tools also disappear. OpenAI told developers on 24 March 2026 that its Sora 2 models and Videos API would be removed from its API, and [they were shut down on 24 September 2026](https://developers.openai.com/api/docs/deprecations). Anything built on them had to move to another model. Keep the script, style frames, prompts and edit files of every film, so the look can be remade on another tool.
 
-A real shoot has no per-second fee, but it pays for crew, kit, talent, locations and editing, and its price follows the scope. One Kerala reference point: ReelsBuddy, the video production brand Marketlube runs, charges from ₹999 for a shoot-only package and from ₹1,999 for a full video (presenter, script, shoot and edit), ReelsBuddy's own prices, with 50+ presenters to choose from (its own figure; more on [the ReelsBuddy case study](/case-studies/reelsbuddy)). For a straightforward presenter video, that is why filming often wins on price as well as trust. We don't publish Marketlube's own fees, because a quote depends on what the film has to show.
+A real shoot has no per-second fee, but it pays for crew, kit, talent, locations and editing, and its price follows the scope. One Kerala reference point: ReelsBuddy, the video production brand Marketlube runs, charges from ₹999 for a shoot-only package and from ₹1,999 for a full video (presenter, script, shoot and edit), ReelsBuddy's own prices, with 50+ presenters to choose from (its own figure; more on [the ReelsBuddy case study](/case-studies/reelsbuddy)). For a straightforward presenter video, that is why filming often wins on price as well as trust. We quote AI films and shoots per brief, because the price follows what the film has to show. For motion videos made from a software product's own screens, we publish a starting price on our [SaaS explainer videos](/services/saas-explainer-videos) page.
 
 ## Which labels and disclosures are required?
 
@@ -91,11 +91,11 @@ Four sets of rules apply to a brand running AI video in India, and they overlap.
 
 **Meta.** Since 2024, Meta has required people to [disclose organic posts](https://about.fb.com/news/2024/02/labeling-ai-generated-images-on-facebook-instagram-and-threads/) with photorealistic video or realistic-sounding audio that was digitally created or altered, and it shows ["AI info" labels](https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/) on AI content. On ads, it labels creative made or significantly edited with its own generative tools, and [an update on 1 June 2026](https://about.fb.com/news/2025/02/gen-ai-transparency-metas-ads-products/) said it would begin detecting ads made with third-party AI tools through industry-standard signals and label them in "About this ad". Social issue, election and political ads carry a separate disclosure duty for the advertiser.
 
-**Our rule is simpler.** Every film on our AI videos page is labelled AI-made, and our service page promises the same for client work: AI-made footage is labelled as AI-made, and each platform's disclosure rules are followed. We never recreate anyone's face or voice without their written consent. Our advice to any brand is one line: if a viewer could mistake a frame for a real person, place, event or product result, label it, whatever the minimum is.
+**Our rule is simpler.** Every film on our AI videos page is labelled AI-made, and we follow each platform's disclosure rules wherever a film runs. We never recreate anyone's face or voice without their written consent. Our advice to any brand is one line: if a viewer could mistake a frame for a real person, place, event or product result, label it, whatever the minimum is.
 
 ## Who owns an AI-made video?
 
-Contractually, the answer should be in writing before work starts. When we make a film, the client owns the final film we deliver, and we use AI tools whose terms allow commercial use; that is what our service page promises. Legally, the picture is less settled.
+Contractually, the answer should be in writing before work starts. When we make a film, the client owns the final film we deliver; that is what our service page promises. Legally, the picture is less settled.
 
 - **India.** The Copyright Act names "the person who causes the work to be created" as the author of a computer-generated literary, dramatic, musical or artistic work, and the producer as the author of a film ([Copyright Act, 1957, section 2(d)](https://copyright.gov.in/Documents/Copyright_Act_1957.pdf)). DPIIT's [working paper on generative AI and copyright](https://www.dpiit.gov.in/static/uploads/2025/12/ff266bbeed10c48e3479c941484f3525.pdf) (December 2025) dealt with training data and left the copyright status and authorship of AI outputs to a second part.
 - **The United States.** The US Copyright Office concluded on [29 January 2025](https://www.copyright.gov/newsnet/2025/1060.html) that prompts alone don't make an output protectable, while human creative arrangement or modification can be, and that using AI as an aid doesn't bar protection.
@@ -107,7 +107,7 @@ The practical answer: put the assignment in the contract, keep the scripts, prom
 
 Yes, and for most brands the mix is the answer. Shoot what carries the claim, generate what carries the mood, and label the generated parts when they could pass for real.
 
-The [TasHeel Moral Academy](/case-studies/tasheel-moral-academy) account, where our team reports handling the content and videos, shows both halves. Its Malayalam story reels retell Islamic history over AI-generated painterly scenes, and Instagram shows its AI label on the most-liked of them; its presenter reels were filmed for real on a studio set. The stories travel, and the real presenter earns the trust.
+The [TasHeel Moral Academy](/case-studies/tasheel-moral-academy) account shows both halves. Its Malayalam story reels retell Islamic history over AI-generated painterly scenes, and Instagram shows its AI label on the most-liked of them; its presenter reels, which our team shot and edited, were filmed for real on a studio set. The stories travel, and the real presenter earns the trust.
 
 A few rules keep a hybrid honest and watchable:
 

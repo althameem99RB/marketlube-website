@@ -28,6 +28,12 @@
  * and no link while another piece is (filmListLink, kept in step by
  * FilmViewerHost); the page's films are one set.
  *
+ * A deliverable's body may carry one in-body link (Step.link, rendered by
+ * LinkedText: a post that isn't public yet stays plain text until its day).
+ * A link with a `film` (one of the Xale product films) opens that film in
+ * place, in this page's film set, rather than taking the visitor to the page
+ * the film lives on (the viewer reads ?film= only when a page loads).
+ *
  * The gallery is rendered once (perf P4: a hidden second copy sent every
  * cell's first frame twice in the markup and twice in the flight data).
  * From lg it sits in the sticky column; below lg the column and its sticky
@@ -35,9 +41,10 @@
  * title, the list, then the pictures (same spacing as before, the grid gap).
  */
 import type { ReactNode } from "react";
-import type { Service, ServiceSlug } from "@/content/types";
+import type { Service, ServiceSlug, Step } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";
+import { LinkedText, type LinkedFilm } from "@/components/ui/LinkedText";
 import { RelayIsland } from "@/components/work-slider/RelayIsland";
 import { RelayFrame, SiteTile, StaticControl } from "@/components/work-slider/static";
 import type { LayerSlide } from "@/components/work-slider/relay";
@@ -48,10 +55,21 @@ import { numberWord } from "./service-meta";
 import type { Look, Pic } from "./looks";
 import { Caption, PicFill, picFilm, SERVICE_FILMS } from "./pic";
 import { filmLink, filmListLink, watchName, type FilmItem } from "@/components/film/film-link";
-import { slideFilm } from "@/components/film/film-items";
+import { saasFilm, slideFilm } from "@/components/film/film-items";
+import { saasVideo } from "@/content/showcase/saas-videos";
 
-/** No real work to show (IT support) or a gated service (no mobile website stands in for an app): curated, still */
-const CURATED: ServiceSlug[] = ["it-support", "app-development"];
+/** A deliverable link that opens one of the Xale product films in place, in this page's set (Step.link.film) */
+function linkFilm(link: Step["link"]): LinkedFilm | undefined {
+  if (!link?.film) return undefined;
+  const props = filmLink(saasFilm(saasVideo(link.film)), SERVICE_FILMS);
+  return { "data-film-open": props["data-film-open"], "data-film-set": props["data-film-set"] };
+}
+
+/**
+ * No real work to show (IT support), a gated service (no mobile website stands in for an app), or work
+ * that lives outside the feed (the Xale product films, which open in full): curated, still
+ */
+const CURATED: ServiceSlug[] = ["it-support", "app-development", "saas-explainer-videos", "ai-automation"];
 
 type GalleryFeed = {
   cells: [LayerSlide[], LayerSlide[], LayerSlide[]];
@@ -204,7 +222,9 @@ export function Included({ service, look }: { service: Service; look: Look }) {
                     summaryClassName="text-h4 font-semibold md:min-h-0 md:items-start md:py-0"
                     contentClassName="pb-5 md:pb-0"
                   >
-                    <p className="text-[1rem] leading-relaxed text-fg-2">{d.body}</p>
+                    <p className="text-[1rem] leading-relaxed text-fg-2">
+                      <LinkedText text={d.body} link={d.link} film={linkFilm(d.link)} />
+                    </p>
                   </Disclosure>
                 </li>
               ))}

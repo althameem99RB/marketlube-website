@@ -91,8 +91,9 @@ function listingPaths(post: BlogPost): string[] {
 
 /**
  * Pages whose copy can link a post (isHeldPost in src/lib/blog.ts): the
- * market pages' notes and the industry pages' challenges (LinkedText) and
- * the /ai-videos intro (CopyLink). A link to a post that is not public yet
+ * market pages' notes, the industry pages' challenges and, since release 16,
+ * the service pages' deliverables and FAQ answers (LinkedText), and the
+ * /ai-videos intro (CopyLink). A link to a post that is not public yet
  * is plain text there, so they re-render on every publish day, whichever
  * post went live (a few pages, once a day; the industry pages are hourly
  * anyway). Static routes and dynamicParams = true routes only (see
@@ -100,7 +101,12 @@ function listingPaths(post: BlogPost): string[] {
  * dynamicParams = false, so a link row there that waits for a post shows on
  * their own daily regeneration (the root layout's revalidate) instead.
  */
-const COPY_PATHS = ["/ai-videos", ...locations.map((l) => `/${l.slug}`), ...industries.map((i) => `/industries/${i.slug}`)];
+const COPY_PATHS = [
+  "/ai-videos",
+  ...locations.map((l) => `/${l.slug}`),
+  ...industries.map((i) => `/industries/${i.slug}`),
+  ...services.map((s) => `/services/${s.slug}`),
+];
 
 async function indexNow(urls: string[]) {
   if (!computeIsLive(process.env)) return { skipped: "not the live site" };

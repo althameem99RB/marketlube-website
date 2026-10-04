@@ -131,6 +131,8 @@ For diaspora audiences in the Gulf, provenance is often the whole appeal, and ou
 
 **Brief:** Answer the three questions every lead asks, so the sales team can send it after the first call.
 
+For a software product, the same explainer can be [made from the app's own screens](/services/saas-explainer-videos), with no shoot.
+
 ### 14. The festive film
 
 **Format:** a short story film, shot or made with AI · **Length:** 10–30 seconds · **Runs on:** Instagram, WhatsApp status, YouTube Shorts

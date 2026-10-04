@@ -34,6 +34,9 @@ export const ASK_BY_SERVICE: Partial<Record<ServiceSlug, string>> = {
   "social-media-marketing": "social\nmedia?",
   "crm-development": "a crm?",
   "ai-video-production": "ai\nvideos?",
+  // "saas videos?" alone reads like the soap opera (research, 4 Oct 2026): what the films are
+  "saas-explainer-videos": "explainer\nvideos?",
+  "ai-automation": "ai\nautomation?",
   "app-development": "an app?",
   "ui-ux-design": "ui/ux\ndesign?",
   "custom-software-development": "custom\nsoftware?",
@@ -52,6 +55,8 @@ export const ASK_ORDER: ServiceSlug[] = [
   "social-media-marketing",
   "crm-development",
   "ai-video-production",
+  "ai-automation",
+  "saas-explainer-videos",
   "app-development",
   "ui-ux-design",
   "custom-software-development",

@@ -58,7 +58,9 @@ export const locations: Location[] = [
       },
       {
         title: "Malayalam, English, Manglish",
-        body: "Language changes cost per lead here. We test Malayalam, English and mixed-language hooks side by side on the same audience, write captions the way people actually text, and cast voices that fit the region you sell in. An ad for Malabar and an ad for Travancore shouldn't sound the same.",
+        body: "Language changes cost per lead here. We test Malayalam, English and mixed-language hooks side by side on the same audience, write captions the way people actually text, and cast voices that fit the region you sell in. An ad for Malabar and an ad for Travancore shouldn't sound the same. Software is no different: an AI assistant your customers or staff talk to should answer in Malayalam as well as English, as Xale AI, built by the team behind Marketlube, does.",
+        // the AI automation page (release 16), whose proof is Xale AI in Malayalam or English (CONSENT-REGISTER §2)
+        link: { text: "AI assistant", href: "/services/ai-automation" },
       },
       {
         title: "Rupee budgets, WhatsApp endings",
@@ -87,6 +89,10 @@ export const locations: Location[] = [
     ],
     // Places with a named real project only (Big Deals, Calicut · Defzen and Shine On, Kochi · Kuruva, Wayanad)
     areas: ["Calicut", "Kochi", "Wayanad"],
+    // AI video: Ynad Mount Resort's labelled AI film (Wayanad) is the Kerala proof (AI SEO plan §4, release 16;
+    // whether the resort it shows is the real property is FOUNDER-CHECKLIST R16-18). SEO, the eighth card (release
+    // 16 review: eight cards fill two rows of four, where seven left one alone): Clarix's and ReelsBuddy's Kerala
+    // rankings, seen on Google (their case studies)
     services: [
       "performance-marketing",
       "social-media-marketing",
@@ -94,6 +100,8 @@ export const locations: Location[] = [
       "web-development",
       "crm-development",
       "video-production",
+      "ai-video-production",
+      "seo",
     ],
     industries: ["real-estate", "healthcare", "education", "jewellery", "restaurants-cafes", "retail-ecommerce"],
     faqs: [
@@ -287,8 +295,9 @@ export const locations: Location[] = [
     ],
     areas: [],
     // Only services and industries with a named UAE project: Tea Today (branding,
-    // packaging; café brand) and Tailor on Wheels (social; tailoring service)
-    services: ["branding", "packaging-design", "social-media-marketing"],
+    // packaging; café brand), Tailor on Wheels (social; tailoring service) and the
+    // labelled AI films for ZAJEL and Tailor on Wheels (AI video, release 16)
+    services: ["branding", "packaging-design", "social-media-marketing", "ai-video-production"],
     industries: ["restaurants-cafes", "fashion-textiles"],
     faqs: [
       {

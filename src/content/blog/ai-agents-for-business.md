@@ -7,13 +7,13 @@ tags: ["ai", "ai-agents", "automation", "small-business", "mcp", "custom-softwar
 keyword: "ai agents for business"
 author: "althameem-ali"
 cover: { from: "#1f48ff", to: "#8fa8ff", motif: "wave" }
-services: ["custom-software-development", "crm-development"]
+services: ["ai-automation", "custom-software-development", "crm-development"]
 industries: []
 ---
 
 > **Quick answer:** An AI agent is software that uses a language model to work towards a goal in several steps, choosing which tools to use, where a normal automation follows rules you wrote in advance. Automate first with plain rules: tasks that happen often, follow a clear rule and are cheap to get wrong. Bring in an agent where the input is messy (emails, chats, documents) and a person can approve the result. Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, so start with one narrow pilot you can measure.
 
-Full disclosure: we build [custom software, CRMs and the automations inside them for businesses in Kerala and the GCC](/services/custom-software-development), and Xale CRM, built by the team behind Marketlube, runs both rule-based automations and an AI assistant. This guide is our playbook for deciding what deserves an agent. Every study and rule in it is linked and was read on 4 October 2026.
+Full disclosure: we are an [AI automation company in Calicut](/services/ai-automation), and the builds this guide draws on are our own: Xale CRM, built by the team behind Marketlube, runs both rule-based automations and an AI assistant, and ReelsBuddy, a Marketlube company, runs on an ERP we built. This guide is our playbook for deciding what deserves an agent. Every study and rule in it is linked and was read on 4 October 2026.
 
 It is written for owners and operations heads in India and the Gulf who are hearing "agentic AI" in every vendor pitch and want to know where it actually helps, what it costs and how to try it without betting the business.
 
@@ -79,7 +79,7 @@ The studies agree on the reasons:
 - **Data.** In NASSCOM's [State of Responsible AI in India 2025](https://www.nasscom.in/ai/pdf/rai_survey_report_2026_compressed.pdf), a survey of 574 senior executives in October and November 2025, about 43% named lack of access to high-quality data as the biggest barrier to responsible AI, ahead of regulatory uncertainty (about 20%) and a shortage of skilled people (about 15%).
 - **Maturity.** In the same survey, about 30% of businesses reported mature responsible AI practices: about 46% of large enterprises, but only about 20% of SMEs and 16% of startups.
 
-Behind those numbers sit five mistakes we see again and again:
+Behind those numbers sit five mistakes the studies and our own builds point to:
 
 1. **No single job.** "Use AI in sales" is not a project. "Draft the follow-up for every lead that hasn't replied in two days" is.
 2. **Messy data.** An agent can't find the right customer if the CRM holds three copies of them.

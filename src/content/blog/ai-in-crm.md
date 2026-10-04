@@ -7,13 +7,13 @@ tags: ["ai", "crm", "ai-in-crm", "agentic-ai", "lead-management", "xale"]
 keyword: "ai in crm"
 author: "althameem-ali"
 cover: { from: "#0e24a3", to: "#4cc9ff", motif: "orbit" }
-services: ["crm-development", "custom-software-development"]
+services: ["crm-development", "custom-software-development", "ai-automation"]
 industries: ["education", "real-estate"]
 ---
 
 > **Quick answer:** AI in a CRM pays off first where your team already has clean, connected data: call and chat summaries, follow-up nudges, plain-language reports, lead scoring and first replies to routine enquiries. It goes wrong where the data is messy or a mistake reaches a customer unchecked. In 2026 Zoho bundles AI into its editions, HubSpot charges $0.50 per resolved conversation and Salesforce prices an agent action at $0.10, so fix the data before you pay for the AI.
 
-Full disclosure: we build [CRMs around how sales teams in Kerala and the GCC actually work](/services/crm-development), and Xale, the CRM built by the team behind Marketlube, has its own AI assistant. So we are not neutral. This guide still treats the packaged options fairly, because for many teams the AI inside the CRM they already pay for is the right first step.
+Full disclosure: we build [CRMs around how a sales team actually works](/services/crm-development), and Xale, the CRM built by the team behind Marketlube, has its own AI assistant. So we are not neutral. This guide still treats the packaged options fairly, because for many teams the AI inside the CRM they already pay for is the right first step.
 
 It is written for owners and sales heads in India and the Gulf who keep hearing "AI CRM" and want three answers: which features actually earn their keep, what they cost in rupees, and what has to be true before switching them on.
 
@@ -97,7 +97,7 @@ The adoption numbers are rising. McKinsey's 2026 survey found 40% of respondents
 
 The warnings are just as clear. Gartner [predicts over 40% of agentic AI projects will be cancelled by the end of 2027](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) "due to escalating costs, unclear business value or inadequate risk controls" (25 June 2025). It also warns of "agent washing", existing chatbots, assistants and automation tools rebranded without real agentic capabilities, and estimates that only about 130 of the thousands of agentic AI vendors are real. The same release expects 33% of enterprise software applications to include agentic AI by 2028, up from less than 1% in 2024.
 
-Our reading: agents are ready for narrow, reversible jobs with a person approving, such as drafting the follow-up, proposing the next step or preparing a site-visit booking for a salesperson to confirm. They are not ready to make promises to customers unsupervised. Xale's automations show the pattern we trust: AI drafts the rule, a person approves it, and every run is logged, so a mistake can be found and undone.
+Our reading: agents are ready for narrow, reversible jobs with a person approving, such as drafting the follow-up, proposing the next step or preparing a site-visit booking for a salesperson to confirm. They are not ready to make promises to customers unsupervised. Xale's automations show the pattern we trust: AI drafts the rule, a person approves it, and every run is logged, so a mistake can be found and undone. We build [workflow automation](/services/ai-automation) in the same order: rules first, AI where it pays, and a person approving anything that reaches a customer.
 
 ## What does your CRM need before AI is worth switching on?
 

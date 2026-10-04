@@ -18,9 +18,38 @@
  * FAQ `informational: true` = FAQPage markup (ranges, timelines,
  * regulations, neutral comparisons only; never a pitch).
  * Price ranges in FAQs are planning ranges — confirm before launch.
- * AI video, portals and IT support carry no prices (quoted per brief).
+ * AI video, portals, AI automation and IT support carry no prices (quoted
+ * per brief). SaaS explainer videos carry the first fixed pack price on a
+ * service page (founder, 4 Oct 2026), held in `pricing`: the home FAQ's
+ * typical starting points and the cost FAQs here are ranges, this is a
+ * pack price. Every sentence that names it is built from those numbers
+ * (src/lib/price.ts), so a price change is one edit. Terms the founder
+ * hasn't set (length, formats, rounds of changes, delivery dates, tax,
+ * music licences, file handover) are "agreed in your brief", never invented.
+ * Release 16 (4 Oct 2026) added SaaS explainer videos (Brand) and AI
+ * automation (Build): 16 services.
  */
-import type { Service } from "@/content/types";
+import type { Service, ServicePricing } from "@/content/types";
+import { aed, inr } from "@/lib/price";
+
+/**
+ * The three-video pack (founder, 4 Oct 2026: "prices for 3 video packages
+ * starts at just 10K inr, equivalent round figure aed as well"). AED 400 is
+ * the round figure for ₹10,000 at Wise's mid-market rate on 4 Oct 2026
+ * (1 AED = ₹26.18, so ₹10,000 ≈ AED 382): a fixed figure, never a live
+ * conversion. Read as one pack of three videos until the founder says
+ * otherwise (FOUNDER-CHECKLIST, Release 16).
+ */
+const SAAS_PACK: ServicePricing = {
+  name: "The three-video pack",
+  units: 3,
+  unitName: "videos",
+  from: { inr: 10000, aed: 400 },
+  source: "Founder, 4 Oct 2026; AED at Wise mid-market 26.18, rounded up to AED 400",
+};
+/** "₹10,000" and "AED 400", from the pack itself */
+const PACK_INR = inr(SAAS_PACK.from.inr);
+const PACK_AED = aed(SAAS_PACK.from.aed);
 
 export const services: Service[] = [
   /* ———————————————————————— Grow ———————————————————————— */
@@ -285,7 +314,12 @@ export const services: Service[] = [
       { title: "Reels production", body: "Short-form video scripted, shot and edited in batches for Instagram, YouTube Shorts and Stories." },
       { title: "Product shoots", body: "Studio video and stills that show texture, scale and use, made for ads, marketplaces and your website." },
       { title: "Brand & corporate films", body: "Founder stories, facility tours, event coverage and testimonials that build trust before the sales call." },
-      { title: "Motion graphics", body: "Animated logos, explainers, kinetic type and subtitles that make video work on mute." },
+      // release 16: software and app explainers have their own page (no shared intent)
+      {
+        title: "Motion graphics",
+        body: "Animated logos, kinetic type and subtitles that make video work on mute. Explainer videos for software and apps have their own page.",
+        link: { text: "Explainer videos for software and apps", href: "/services/saas-explainer-videos" },
+      },
       { title: "Ad-ready cutdowns", body: "Every shoot delivered in 9:16, 1:1 and 16:9, with hook variants ready for testing." },
     ],
     process: [
@@ -318,22 +352,33 @@ export const services: Service[] = [
     pillar: "brand",
     icon: "Film",
     tagline: "Imagined.",
-    short: "AI films for ads and explainers, directed by people.",
+    // release 16 (plan §1.1 with the critique): no count of films while the lounge-chair film's status is open,
+    // no "explainers" (none on file), no GCC beyond the UAE, and the films this page plays named once. Labels:
+    // only our own showcase is checked (every film labelled AI-made); clients' own posts are not (FOUNDER-CHECKLIST
+    // R16-19), so the copy speaks for the showcase. Ynad Mount Resort's film plays in the gallery and its name is
+    // in the meta description, but the intro doesn't use it until R16-18 (is the resort shown the real property?)
+    short: "AI ad, festive and product films, directed by people.",
     keyword: "AI video production company Kerala",
     title: "AI Video Production Company in Kerala & UAE",
     metaDescription:
-      "AI video production company in Kerala making AI ad films, explainers and reels for India and UAE brands. Scripted, directed and labelled by people. Let's talk.",
+      "AI video production company in Kerala: AI films for ZAJEL in Dubai, Selvi Furniture and Ynad Mount Resort, scripted and edited in Calicut. Let's talk.",
     h1: "AI video production company in Kerala & UAE",
     summary:
-      "Marketlube is an AI video production company in Calicut, Kerala, making ad films, service explainers and reels with generative AI for brands across India, the UAE and the wider GCC. Our video team writes, directs and edits every film, uses AI for the scenes that would be slow or costly to shoot, and labels AI-made footage as AI-made.",
+      "Marketlube is an AI video production company in Calicut, Kerala, making ad films, festive and product films and reels with generative AI for brands across India and the UAE. Our video team writes, directs and edits every film, using AI for the scenes that would be slow or costly to shoot, and every film on our showcase is labelled AI-made.",
     intro:
-      "Some films are too expensive to shoot and too important to skip. A service explainer that needs ten locations, a launch ad set in the monsoon, a story about a place you can't fly a crew to: that's where AI video earns its place.\n\nWe treat AI as a production tool, not a shortcut. Every film starts with a script and style frames you approve. Scenes are generated, reviewed and regenerated until they hold together, then our editors add voice, music, captions and your real brand assets. When your actual product, premises or people need to be on screen, we film them, or mix that footage with generated scenes.\n\nWe're open about how it's made: AI footage is labelled as AI-made, and we follow each platform's rules on AI disclosure. You get the speed of generative video with the judgement of the same team that makes our ad films and reels for Kerala and Gulf brands.",
+      "Some films are too expensive to shoot and too important to skip. A sofa flown over the city by helicopter, a launch ad set in the monsoon, a story about a place you can't fly a crew to: that's where AI video earns its place.\n\nWe treat AI as a production tool, not a shortcut. Every film starts with a script and style frames you approve. Scenes are generated, reviewed and regenerated until they hold together, then our editors add voice, music, captions and your real brand assets. When your actual product, premises or people need to be on screen, we film them, or mix that footage with generated scenes.\n\nAmong the films on this page are ZAJEL's Dubai courier film “Every city has its rhythm”, Tailor on Wheels' Eid film “Once, she stitched” for the UAE, and festive and product films for Selvi Furniture. We're open about how they're made: every film on our showcase is labelled AI-made, and we follow each platform's rules on AI disclosure. You get the speed of AI video creation with the judgement of the team that makes our ad films and reels.",
     deliverables: [
       { title: "AI ad films", body: "15–60 second ads built scene by scene from an approved script, cut for every placement they'll run in." },
-      { title: "Service explainers", body: "Short films that show how a service works, for your website, sales decks and WhatsApp, without a shoot." },
+      // release 16: designed motion from a product's own screens is the SaaS videos page's, not this one's
+      {
+        title: "Service explainers",
+        body: "Short films that show how a service works, for your website, sales decks and WhatsApp, without a shoot. For software, we animate your real screens instead: see SaaS explainer videos.",
+        link: { text: "SaaS explainer videos", href: "/services/saas-explainer-videos" },
+      },
       { title: "AI reels", body: "Vertical films in monthly batches, with hooks and captions written for Instagram and YouTube Shorts." },
       { title: "Hybrid edits", body: "Your real product and brand footage combined with generated scenes, motion graphics and subtitles." },
-      { title: "Voice-over & dubbing", body: "English and Malayalam voice-overs and dubbed versions." },
+      // no Malayalam voice-over or dub on file yet (R16-10): a capability "on request", never a delivered one
+      { title: "Voice-over & dubbing", body: "English voice-overs, with Malayalam and other languages on request." },
       { title: "Versions for testing", body: "Hook, language and format variants in 9:16, 1:1 and 16:9, ready for ad testing." },
     ],
     process: [
@@ -341,27 +386,42 @@ export const services: Service[] = [
       { title: "Style frames", body: "Key frames generated to lock the look, characters and colour before anything moves." },
       { title: "Generate", body: "Scenes generated, reviewed and regenerated until they're consistent, accurate and on brand." },
       { title: "Edit & finish", body: "Edit, voice, music, sound design and captions, with one structured round of feedback." },
-      { title: "Label & deliver", body: "Final cuts in every format you need, with AI-made footage clearly labelled." },
+      { title: "Label & deliver", body: "Final cuts in every format you need, each AI film labelled as AI-made." },
     ],
+    // targets (critique §3): whole films are labelled, never a promise about every shot (no hybrid film is on file)
     outcomes: [
-      { value: "100%", label: "of AI-made footage labelled as AI-made" },
+      { value: "Every AI film", label: "we deliver, labelled as AI-made" },
       { value: "24 hours", label: "to your AI video, polished for your brand" },
       { value: "3 formats", label: "vertical, square and wide from every film" },
     ],
     // Tool categories, not brands — swap in the exact AI tools the team uses
     tools: ["Text-to-video", "Image-to-video", "AI voice & dubbing", "AI upscaling", "Adobe Premiere Pro", "After Effects", "DaVinci Resolve", "Frame.io"],
+    // Release 16 (critique §2): the FAQs answer questions about hiring us. The informational intents (AI or a
+    // shoot, labelling rules, AI video costs) are C26's (ai-video-ads-vs-shoot), so the answers here are short
+    // and link down to it; only the definition keeps FAQPage markup (one item: no FAQPage block is emitted).
+    // "Can you make AI videos in Malayalam?" is off until the founder confirms a Malayalam voice-over or dub
+    // exists (AI video Q7, FOUNDER-CHECKLIST Release 16), and the commercial-use line on tools waits for Q5.
     faqs: [
       { question: "What is AI video production?", answer: "Making video with generative AI tools (text-to-video, image-to-video, AI voice and upscaling) inside a normal production process. A person still writes the script, directs the look, picks every shot and edits the film; AI replaces the camera for scenes that would be slow, costly or impossible to film.", informational: true },
-      { question: "When is AI video a better choice than a shoot?", answer: "When the idea needs places, seasons or scale you can't easily film, when you need many versions quickly, or when explaining matters more than real footage. When buyers need to see your actual product, premises or team (a jewellery collection, a showroom, a doctor), film it. Many projects mix both.", informational: true },
+      {
+        question: "When is AI the better choice than a shoot?",
+        answer: "When the idea needs places, seasons or scale you can't easily film, or many versions fast. When buyers need to see your actual product, premises or team, film it, and many projects mix both. Our guide to AI video ads and a real shoot walks through the choice.",
+        link: { text: "Our guide to AI video ads and a real shoot", href: "/blog/ai-video-ads-vs-shoot" },
+      },
       { question: "Can you use our real product, team or voice?", answer: "Your product, yes: we work from your real photos and footage and check every frame against the real thing, because AI can drift on logos, labels and shapes. Your team or your voice, only with each person's written consent. We never recreate anyone's face or voice without it." },
-      // IT (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026: G.S.R. 120(E) of
-      // 10 Feb 2026, in force 20 Feb 2026, rules 3(3) and 4(1A) (MeitY, read 4 Oct 2026):
-      // https://www.meity.gov.in/static/uploads/2026/02/f55fe52418b03f58b0669f6a8bc03b6d.pdf
-      // ASCI's labelling guidelines, released 29 Sep 2026, in effect three months after publication:
-      // https://www.ascionline.in/wp-content/uploads/2026/09/Press-Release_Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf
-      { question: "Will people know the video is made with AI?", answer: "They should. We label AI-made footage as AI-made, including on our own showcase, and follow the disclosure rules of the platforms it runs on; YouTube and Meta both ask for realistic AI-generated content to be disclosed. In India, the IT Rules amendment of 10 February 2026 (G.S.R. 120(E), in force since 20 February 2026) makes platforms label AI-made video, images and audio that look real, and the largest platforms must ask uploaders to declare it; ASCI's guideline on labelling AI content in ads applies from December 2026. Honest labelling protects your brand's credibility.", informational: true },
-      { question: "Can you make AI videos in Malayalam?", answer: "Yes. Scripts, voice-overs, subtitles and on-screen text in English and Malayalam. AI voices work well for drafts and some finals; for campaigns where tone matters most, we can cast a human voice artist instead." },
-      { question: "Who owns the finished AI videos?", answer: "You own the final films we deliver. We use AI tools whose terms allow commercial use, and license music and fonts for the platforms and period agreed in the brief. Copyright law on AI-generated material is still evolving, so we keep scripts, prompts and project files on record." },
+      // India's labelling rules (the IT Rules amendment, G.S.R. 120(E), and ASCI's guideline) are C26's to set
+      // out (critique §2): this answer says what we do and points down to the post (plain text until 5 Nov).
+      // Only our own showcase is checked for labels; clients' own posts are not yet (FOUNDER-CHECKLIST R16-19)
+      {
+        question: "How do you label AI films?",
+        answer: "Every film on our showcase is labelled AI-made, and we follow each platform's disclosure rules wherever a film runs; YouTube and Meta both ask for realistic AI-generated content to be disclosed. India's labelling rules, and when a label is required, are in our guide to AI-generated video ads.",
+        link: { text: "our guide to AI-generated video ads", href: "/blog/ai-video-ads-vs-shoot" },
+      },
+      // The buyer's "best" phrase (critique §11) in a neutral checklist that ranks nobody: FAQ questions render as
+      // summary text, never as a title or heading. "AI video agency" once, in the answer (no tool claim until Q5)
+      { question: "How do you choose the best AI video production company in Kerala?", answer: "Whichever AI video agency you talk to, us included, ask to watch whole films with sound, not a reel of highlights; whether AI footage is labelled; whether faces and voices are used only with written consent; who owns the files and prompts; and which scenes are filmed and which are generated. Our answers: every film on this page plays in full and is labelled AI-made, we never recreate a face or voice without written consent, you own the films we deliver, and the scene list you approve says what is generated." },
+      { question: "How do you price an AI video?", answer: "Per brief. The price follows the film's length, the number of scenes, how many versions and formats you need, and whether real footage or a voice-over goes in. You get a written quote before anything starts." },
+      { question: "Who owns the finished AI videos?", answer: "You own the final films we deliver. Music and fonts are licensed for the platforms and period agreed in the brief. Copyright law on AI-generated material is still evolving, so we keep scripts, prompts and project files on record." },
     ],
     relatedIndustries: ["retail-ecommerce", "hotels-tourism", "fashion-textiles"],
     art: {
@@ -371,6 +431,91 @@ export const services: Service[] = [
       palette: ["#0b0d12", "#ffd23f", "#f1ece2"],
       headline: "Labelled as AI-made",
     },
+  },
+  {
+    // Release 16 (founder, 4 Oct 2026: "make this a page too ... prices for 3 video packages starts at just
+    // 10K inr"): motion videos made from a software product's own screens, proven by the ten we made for Xale
+    // CRM (content/showcase/saas-videos.ts, the only VideoObjects for them). Software, apps and AI products
+    // only: shoots and physical products stay with video production, generated scenes with AI video.
+    slug: "saas-explainer-videos",
+    name: "SaaS Explainer Videos",
+    pillar: "brand",
+    icon: "Video",
+    tagline: "Explained.",
+    short: "Short motion videos that show your software doing its job.",
+    keyword: "SaaS explainer video company",
+    title: "SaaS Explainer Video Company in Calicut, Kerala",
+    metaDescription: `SaaS explainer videos, three from ${PACK_INR}: short motion videos made in Calicut, Kerala from your product's own screens. Watch the ten we made for Xale CRM.`,
+    h1: "SaaS explainer video company in Calicut, Kerala",
+    summary: `Marketlube is a SaaS explainer video company in Calicut, Kerala, making short motion videos from your software's own screens for ads, websites, sales decks and WhatsApp. A pack of three videos starts at ${PACK_INR}, or from ${PACK_AED} for companies in the UAE and GCC. The ten videos we made for Xale CRM, built by the team behind Marketlube, play in full on this page.`,
+    intro:
+      "People don't buy software from a feature list. They buy it when they see it working, and a feed gives you a few seconds to show them.\n\nWe make short motion graphics videos from your product's own screens: animated explainer videos, product demo videos and launch videos for SaaS products, apps and AI tools. Each one takes a problem your buyer has, shows the feature that fixes it in your real interface, and ends on one step, such as booking a demo, starting a trial or messaging you on WhatsApp. Scripts, motion, voice-over and music are handled by one team in Calicut, and every video is cut for the place it will run, from a Meta feed to a sales follow-up.\n\nWe learned this on a product our own team built. Xale CRM, made for study abroad consultancies by the team behind Marketlube, needed videos a busy owner would watch to the end, so we made the ten on this page: hook ads, feature explainers, two films on Xale AI and a one-minute product tour. As a growth partner, we judge a video by what happens after it's posted, which is why each one gets a single job and a single call to action. Software companies anywhere in India or the Gulf can run the whole job with us on calls and WhatsApp.",
+    deliverables: [
+      { title: "Hook ads", body: "Short ads that open on your buyer's problem and show the fix inside your product, cut for Meta, YouTube and LinkedIn." },
+      { title: "Feature explainers", body: "One feature per video, shown working in your real interface, so a buyer gets it in a single watch." },
+      { title: "AI feature demos", body: "A question asked and the answer on screen: what your AI does, shown on demo data, as in our two films on Xale AI." },
+      { title: "Product tours", body: "A walk through your app for your website, sales decks and demo follow-ups, like Xale's one-minute tour." },
+      // shoots stay with video production ("motion graphics company kerala" too: SEO-KEYWORDS §1.2)
+      {
+        title: "Launch videos",
+        body: "Short films for a new product, feature or price, ready for the day you announce it. When a launch needs people or a physical product on camera, our video production team films it.",
+        link: { text: "video production", href: "/services/video-production" },
+      },
+      { title: "Captions & versions", body: "On-screen text that works on mute, other formats such as 9:16, 1:1 and 16:9, and hook variants for ad testing." },
+    ],
+    process: [
+      { title: "Brief", body: "A short call or a WhatsApp voice note: who buys, what slows them down and which features to show. You send screenshots or a demo login, and the brief puts lengths, formats and dates in writing." },
+      { title: "Scripts & style frame", body: "A script for each video, timed to the second, and one style frame in your brand. You approve both before anything moves." },
+      { title: "Motion & sound", body: "We animate your real screens, add the voice-over, music, sound and on-screen text, and share the first cuts." },
+      { title: "Changes & delivery", body: "The rounds of changes agreed in your brief, then the final MP4 files, handed over as the brief sets out." },
+    ],
+    // targets, never client results; no pack terms the founder hasn't set (length, rounds, days)
+    outcomes: [
+      { value: "< 3 seconds", label: "to the hook in every video" },
+      { value: "1 job", label: "per video: one feature, one call to action" },
+      { value: "Demo data", label: "on screen, never a real customer's records" },
+    ],
+    // none listed until the founder names the tools behind the films (FOUNDER-CHECKLIST, Release 16)
+    tools: [],
+    // Hiring questions only, unmarked (critique §2), so no FAQPage block is emitted, as on the AI video page.
+    // V1 (saas-explainer-video-examples, 11 Nov) owns the length and format guidance: the length answer says
+    // what the brief fixes and links down to it (plain text until its day). No question repeats a post's.
+    faqs: [
+      { question: `What does the ${PACK_INR} pack include?`, answer: `Three short motion videos made from your product's own screens, like the ten on this page, from ${PACK_INR} (from ${PACK_AED} in the UAE and GCC). Each video's length, format, voice-over and rounds of changes, the delivery date and the tax are agreed in your brief, in writing, before we start.` },
+      // every price read 4 Oct 2026 (scratchpad product-video/research.md §4): dir.indiamart.com/impcat/explainer-videos.html
+      // (per-minute listings from ₹1,000 to ₹78,999, the top one a 3D "AI Animated Video Creator Explainer"; still
+      // listed on 5 Oct 2026), motioncube.agency/blog/exploring-2024-costs-of-animated-explainer-videos-in-india/
+      // (guide, March 2026), dubaiceberg.com/price-video-production-dubai.html,
+      // skimbox.co/en/resources/blogs/explainer-video-production-dubai
+      { question: "How does the pack compare with market prices?", answer: `Published prices vary widely. On IndiaMART, sellers list explainer and motion videos at ₹1,000 to ₹78,999 a minute; MotionCube's India guide (March 2026) puts a 30-second 2D motion graphics video at ₹25,000 to ₹50,000; in Dubai, published packages start around AED 1,500 (Dubaiceberg), and a simple 60-second explainer from about AED 4,000 (Skimbox). All were read on 4 October 2026. Our pack is three videos from ${PACK_INR}, or from ${PACK_AED} in the UAE and GCC.` },
+      {
+        question: "How long will our videos be?",
+        answer: "Each video's length is agreed in your brief before we start. For feeds and ads, 15 to 30 seconds usually works, and nine of the ten Xale videos on this page run 15 to 33 seconds. Our SaaS explainer video examples show which length suits which placement.",
+        link: { text: "SaaS explainer video examples", href: "/blog/saas-explainer-video-examples" },
+      },
+      { question: "Who writes the scripts?", answer: "We can write them from a short call and a look at your product, or tighten yours to time; your brief says which. Either way, you approve every script before anything is animated." },
+      { question: "What do you need from us, and will our customer data show?", answer: "Your logo, colours and fonts, and screenshots or a demo login. If your product holds customer data, we record in a demo account or swap names, numbers and emails for sample data, so no real customer appears in a video, as in the Xale videos on this page." },
+      { question: "When will the videos be ready?", answer: "On the date agreed in your brief, before any work starts. For comparison, published turnarounds for motion explainers we checked in October 2026 ran from a few days to six weeks." },
+      // usage and music licences are the founder's to set (FOUNDER-CHECKLIST R16-2): no "run them anywhere" promise
+      { question: "Who owns the videos, and can we run them as ads?", answer: "You own the finished videos. Where they can run, as ads or anywhere else, the music licences and which files are handed over are set out in your brief before we start." },
+      // the voice (human or AI) is open (R16-3), so the answer never opens with a "No" that reads as "no AI"
+      {
+        question: "Is any of it made with AI?",
+        answer: "The motion is designed from your product's real screens, with no generated footage. Whether the voice-over is a human or an AI voice is agreed in your brief. For films with generated scenes, see our AI video production.",
+        link: { text: "AI video production", href: "/services/ai-video-production" },
+      },
+      { question: "Do you work with companies in the UAE and GCC?", answer: `Yes. The pack starts from ${PACK_AED} for companies in the UAE and the wider GCC, and briefs, reviews and changes run on video calls and WhatsApp from our office in Calicut.` },
+    ],
+    // none: the buyers are software companies, and education is only Xale's market (as on the AI automation page)
+    relatedIndustries: [],
+    art: {
+      type: "mock",
+      variant: "video",
+      brand: "Product videos",
+      palette: ["#0b0d12", "#3cd282", "#f1ece2"],
+      headline: "Software, shown working",
+    },
+    pricing: SAAS_PACK,
   },
 
   /* ———————————————————————— Build ———————————————————————— */
@@ -529,19 +674,32 @@ export const services: Service[] = [
     keyword: "custom CRM development Kerala",
     title: "Custom CRM Development in Calicut, Kerala",
     metaDescription:
-      "Custom CRM development in Calicut, Kerala: lead management and WhatsApp CRMs built around how your team sells, from the team behind Xale CRM. Let's talk.",
+      "Custom CRM development in Calicut, Kerala: lead, WhatsApp and AI-assisted CRMs built around how your team sells, from the team behind Xale CRM. Let's talk.",
     h1: "Custom CRM development in Calicut, Kerala",
+    // release 16 (critique §3): what is on file, Xale and the CRMs on this page, never a GCC track record; Xale's
+    // niche (study abroad, academies) stays on xale.in, which owns education "ai crm" (plan §1.4)
     summary:
-      "Marketlube builds custom CRMs and lead management software in Calicut, Kerala, for sales teams across India and the GCC. Every lead from Meta, Google, your website, portals and WhatsApp lands in one place, is assigned instantly and is followed up until it closes.",
+      "Marketlube builds custom CRMs and lead management software in Calicut, Kerala, from the team behind Xale CRM. Every lead from Meta, Google, your website, portals and WhatsApp lands in one place, is assigned instantly and is followed up until it closes.",
     intro:
-      "Leads come in from Meta forms, Google, your website, property portals and half a dozen WhatsApp numbers. Some get called, some get forgotten, and when a salesperson leaves, their leads leave with their phone. You're paying for enquiries you never convert.\n\nWe build CRMs around how your team actually sells. Every lead lands in one pipeline with its source attached, is assigned by rules you set, and triggers follow-up reminders until it's won or lost. A WhatsApp CRM on the official WhatsApp Business API puts chats in a shared inbox with templates, broadcasts and full history, all owned by the business, not a phone.\n\nWe design for industries where speed to lead decides the sale: real estate CRMs for Kerala builders and Dubai brokerages, admissions pipelines for education, appointment flows for clinics. And we close the loop, sending won deals back to Meta and Google so your ad budget learns which leads become customers. Sometimes Zoho or HubSpot is the better answer, and we'll tell you when.",
+      "Leads come in from Meta forms, Google, your website, property portals and half a dozen WhatsApp numbers. Some get called, some get forgotten, and when a salesperson leaves, their leads leave with their phone. You're paying for enquiries you never convert.\n\nWe build CRMs around how your team actually sells. Every lead lands in one pipeline with its source attached, is assigned by rules you set, and triggers follow-up reminders until it's won or lost. A WhatsApp CRM on the official WhatsApp Business API puts chats in a shared inbox with templates, broadcasts and full history, all owned by the business, not a phone. AI goes in where it pays: it drafts, your team approves.\n\nWe design for industries where speed to lead decides the sale: real estate CRMs for Kerala builders and Dubai brokerages, admissions pipelines for education, appointment flows for clinics. And we close the loop, sending won deals back to Meta and Google so your ad budget learns which leads become customers. Sometimes Zoho or HubSpot is the better answer, and we'll tell you when.",
     deliverables: [
       { title: "Lead management software", body: "Leads from ads, your website, portals, calls and walk-ins land in one pipeline, de-duplicated and assigned by rule." },
       { title: "WhatsApp CRM", body: "A WhatsApp Business API inbox with routing, templates, broadcasts and full chat history per lead." },
       { title: "Real estate CRM", body: "Projects, units, site visits, bookings and broker tracking, built for how builders and brokers sell." },
-      { title: "Automations & reminders", body: "Instant assignment, response-time alerts, follow-up tasks and drip messages, so no lead goes cold." },
+      {
+        title: "Automations & reminders",
+        body: "Instant assignment, response-time alerts, follow-up tasks and drip messages, so no lead goes cold. For automations beyond the CRM, see AI automation.",
+        link: { text: "automations beyond the CRM", href: "/services/ai-automation" },
+      },
       { title: "Dashboards & reports", body: "Pipeline, source ROI and team performance, readable on a phone in under a minute." },
       { title: "Integrations", body: "Meta and Google lead ads, web forms, portals, telephony, accounting and offline conversions back to ad platforms." },
+      // release 16: Xale AI as the proof (founder, 4 Oct 2026), as xale.in/ai-crm describes it, linked there (the
+      // page that owns education "ai crm"). "AI writes": Xale's telecaller speaks to students, disclosed as an AI
+      {
+        title: "AI features",
+        body: "Assistants that answer questions from your own CRM data by voice or chat, as Xale AI does in Malayalam or English, with anything AI writes for a customer approved by a person.",
+        link: { text: "Xale AI", href: "https://www.xale.in/ai-crm" },
+      },
     ],
     process: [
       { title: "Map", body: "We sit with your sales team and map every lead source, stage, hand-off and report you need." },
@@ -561,7 +719,14 @@ export const services: Service[] = [
       { question: "How much does custom CRM development cost?", answer: "A focused lead management CRM typically costs ₹2–5 lakh to build; larger systems with WhatsApp API, portals and complex automation usually run ₹5–12 lakh. For GCC businesses, most builds fall between AED 10,000 and AED 50,000. WhatsApp messaging and hosting are billed at cost.", informational: true },
       { question: "What is a WhatsApp CRM?", answer: "A CRM connected to the official WhatsApp Business API, so every chat from every number lands in a shared inbox, is assigned to a salesperson and stays with the business when staff change. It's the fastest way to stop leads leaking into personal phones.", informational: true },
       { question: "Do you build real estate CRMs in Kerala?", answer: "Yes. A real estate CRM needs project and unit inventory, site-visit scheduling, booking stages, broker attribution and portal integrations, which is exactly where generic CRMs get awkward. We design them around how Kerala builders and Dubai brokerages actually sell." },
-      { question: "Do you build CRM software for Dubai companies?", answer: "Yes. We build CRMs for UAE and GCC teams with Arabic support, multi-currency pipelines, WhatsApp routing across time zones and hosting in the region where data rules require it." },
+      // release 16 (critique §3): a capability, said as one, beside what is on file
+      { question: "Do you build CRM software for Dubai companies?", answer: "Yes, we take on Gulf CRM builds: a UAE or GCC team gets Arabic support, multi-currency pipelines, WhatsApp routing across time zones and hosting in the region where data rules require it. The CRMs on this page so far were built for teams in India." },
+      // the one pillar that answers "add AI to what we already run" for CRMs (the software page does ERPs); C1 owns the informational intent
+      {
+        question: "Can you add AI to our CRM, or to Zoho or HubSpot?",
+        answer: "Often, yes. If the AI built into Zoho or HubSpot covers what you need, we'll tell you; a custom layer pays when you need Malayalam, data kept in your own cloud or lower costs at volume. For study abroad teams and academies, Xale CRM already does this with Xale AI. Our guide to AI in CRM compares what each includes, what pays off and what to fix first.",
+        link: { text: "Our guide to AI in CRM", href: "/blog/ai-in-crm" },
+      },
       { question: "How long does it take, and who owns it?", answer: "A first working version usually takes 6–12 weeks, depending on scope, and we iterate from there. You own the source code and all your data, hosted in your own cloud account." },
     ],
     relatedIndustries: ["education"],
@@ -577,22 +742,38 @@ export const services: Service[] = [
     tagline: "Portals.",
     short: "Customer portals and internal tools built around your workflow.",
     keyword: "custom software development company Kerala",
-    title: "Custom Software & Portal Development in Kerala",
+    // release 16 (plan §1.3): retitled for ERP searches ("erp software development company in kerala" is typed);
+    // "Portals" stays in the poster word, the nav name and the copy. SEO-KEYWORDS §1.2 carries the same title
+    title: "Custom Software & ERP Development in Kerala",
     metaDescription:
-      "Custom software development company in Kerala building customer portals, internal tools and dashboards for India and UAE businesses, built around how you work.",
+      "Custom software development company in Kerala building portals, internal tools and ERPs, like the one ReelsBuddy runs on, for India and UAE businesses.",
     h1: "Custom software development company in Kerala",
+    // release 16 review: no region clause beside "ERPs" (the one ERP on file is ReelsBuddy's, in India); the
+    // places come from the work named in the next sentence, ZAJEL's Dubai portal and ReelsBuddy's ERP
     summary:
-      "Marketlube is a custom software development company in Calicut, Kerala, designing and building customer and partner portals, internal tools and operations dashboards for businesses across India and the GCC. Current work includes the Dubai Customs portal we designed for ZAJEL, a Dubai courier, and ReelsBuddy, a Marketlube company, runs on an internal platform we built.",
+      "Marketlube is a custom software development company in Calicut, Kerala, designing and building customer and partner portals, internal tools, ERPs and operations dashboards. Current work includes the Dubai Customs portal we designed for ZAJEL, a Dubai courier, and ReelsBuddy, a Marketlube company, runs on an ERP we built.",
     intro:
-      "If your team spends the day answering “what's the status?” on WhatsApp, you need a portal, not more staff. Documents arrive by email, approvals happen in chats, and the real process lives in a spreadsheet and one person's head.\n\nWe design and build the software that fixes it: customer and partner portals where people log in to submit requests, upload documents and follow progress; internal tools that replace spreadsheets for bookings, approvals, inventory and operations; and dashboards that show managers what's happening today. For ZAJEL, a Dubai courier, we designed the portal its clients use to handle customs documents with Dubai Customs, and supported its development; it is live today. ReelsBuddy runs its leads, production, accounts, hiring and reports on a platform we built.\n\nWe start from your workflow, not a feature list, and ship a focused first version in two-week sprints. Roles and permissions, audit trails, English and Arabic interfaces and integrations with payments, WhatsApp, email and accounting are designed in from day one, and the code and data are yours.",
+      "If your team spends the day answering “what's the status?” on WhatsApp, you need a portal, not more staff. Documents arrive by email, approvals happen in chats, and the real process lives in a spreadsheet and one person's head.\n\nWe design and build the software that fixes it, from customer portals to AI-based ERP and CRM solutions: portals where customers and partners log in to submit requests, upload documents and follow progress; internal tools that replace spreadsheets for bookings, approvals and inventory; ERPs that run sales, production, accounts and hiring in one place; and dashboards that show managers what's happening today. For ZAJEL, a Dubai courier, we designed the portal its clients use to handle customs documents with Dubai Customs, and supported its development; it is live today. ReelsBuddy runs its leads, production, accounts, hiring and reports on an ERP we built.\n\nWe start from your workflow, not a feature list, and ship a focused first version in two-week sprints. Roles and permissions, audit trails, English and Arabic interfaces and integrations with payments, WhatsApp, email and accounting are designed in from day one, and the code and data are yours.",
     deliverables: [
       { title: "Customer & partner portals", body: "Secure logins where customers, dealers or agents submit requests, upload documents, pay and track status." },
-      { title: "Internal tools", body: "Bookings, approvals, inventory and job boards built as software, so the process stops living in spreadsheets." },
+      // release 16 (plan §1.3): ReelsBuddy's is the ERP on file; never a claim that AI runs in it (C7)
+      {
+        title: "ERP systems",
+        body: "Leads and sales, production or job boards, accounts, HR and hiring, and reports in one system, like the ERP ReelsBuddy runs on.",
+        link: { text: "the ERP ReelsBuddy runs on", href: "/case-studies/reelsbuddy" },
+      },
+      { title: "Internal tools", body: "Bookings, approvals and inventory built as software, so the process stops living in spreadsheets." },
       { title: "Operations dashboards", body: "Live views of orders, jobs, payments and workload for managers, drawn from the same data your team uses." },
       { title: "Roles & audit trails", body: "Who can see and change what, for staff, customers and partners, with a record of every action." },
       { title: "Integrations", body: "Payment gateways, WhatsApp Business API, email and SMS, accounting software and your existing CRM, through clean APIs." },
-      // plan §6: lets the pillar answer "ai integration" searches; Xale AI's line as the repo words it
-      { title: "AI integrations", body: "Language models inside your CRM, ERP or portal that answer questions from your own data, as Xale AI does in Malayalam or English, or draft replies for a person to approve." },
+      // plan §6: lets the pillar answer "ai integration" searches; Xale AI's line as the repo words it. Release 16:
+      // "draft replies" dropped (no example on file) and the work around it handed to the AI automation page. The
+      // title stays "AI integrations": "ai in erp" and "ai in crm" are C7's and C1's (plan §1.4)
+      {
+        title: "AI integrations",
+        body: "Language models inside your ERP, CRM or portal that answer questions from your own data, as Xale AI does in Malayalam or English, and we can automate the work around it.",
+        link: { text: "automate the work around it", href: "/services/ai-automation" },
+      },
       { title: "Support & releases", body: "Monitoring, backups, fixes and a roadmap of improvements after launch." },
     ],
     process: [
@@ -611,8 +792,13 @@ export const services: Service[] = [
     faqs: [
       { question: "What is a customer portal?", answer: "A secure website where your customers, dealers or agents log in to do what they'd otherwise phone or WhatsApp you for: submit a request, upload documents, pay, download invoices and check status. It cuts routine calls and gives everyone the same up-to-date answer.", informational: true },
       { question: "Portal, CRM or app: what's the difference?", answer: "A CRM is where your team manages leads and customers. A portal is the outside-facing side, where customers and partners log in. An app is the same idea on a phone. Many projects are one back-end with a CRM for staff, a portal for customers and, if needed, an app, designed together so data is entered once.", informational: true },
-      { question: "Can you build a customs clearance or logistics portal?", answer: "Yes. For ZAJEL, a Dubai courier, we designed the portal its clients use to register, sign in and handle their customs documents with Dubai Customs in one place, and supported its development; it is live today. The same patterns suit freight, courier and clearing businesses." },
-      { question: "Can you replace our spreadsheets with an internal tool?", answer: "Usually, yes. Bookings, approvals, job tracking, stock and reports are good candidates. ReelsBuddy, a Marketlube company, runs its leads, production board, accounts, hiring and reports on a platform we built. We start with the spreadsheet that causes the most pain and replace it first." },
+      { question: "Can you replace our spreadsheets with an internal tool?", answer: "Usually, yes. Bookings, approvals, job tracking, stock and reports are good candidates. ReelsBuddy, a Marketlube company, runs its leads, production board, accounts, hiring and reports on an ERP we built. We start with the spreadsheet that causes the most pain and replace it first." },
+      // release 16: a hiring question for ERPs only (the CRM page answers it for CRMs); C7 owns "what does AI do inside an ERP"
+      {
+        question: "Can you add AI to the ERP we already run?",
+        answer: "Often, yes, if it has an API or an export we can read: an assistant that answers questions from its data, reports you can ask for in plain words, or rules drafted from plain language that a person checks and saves. Xale AI, which our team built, already does this inside a CRM, in Malayalam or English. Our guide to AI in ERP covers what Odoo, Zoho Books, Tally and Business Central now ship themselves.",
+        link: { text: "Our guide to AI in ERP", href: "/blog/ai-in-erp" },
+      },
       { question: "Will it work in Arabic and connect to our other systems?", answer: "Yes. We design English and Arabic interfaces together, with proper right-to-left layouts, and connect portals to payment gateways, WhatsApp Business API, email and SMS, accounting software and your existing CRM wherever those systems offer an API." },
       { question: "How long does it take, and who owns it?", answer: "It depends on the roles, workflows and integrations involved, so we scope a focused first version with you and put the timeline in writing before you commit; larger systems ship in phases. You own the source code and the data, hosted in your own cloud account." },
     ],
@@ -623,6 +809,103 @@ export const services: Service[] = [
       brand: "Client Portal",
       palette: ["#0b1024", "#4cc9ff", "#f5f7ff"],
       headline: "Declaration status",
+    },
+  },
+  {
+    // Release 16 (founder, 4 Oct 2026: "for ai workflow, we dont have any proof, but our xale is ai powered ...
+    // So make that the proof"): workflow automation, with AI where it pays. The proof is software our own team
+    // built (Xale CRM, made by Xale Private Limited; ReelsBuddy's ERP) and one published client lead flow
+    // (DiYES); no client AI build is claimed, no tools are listed until the founder names them, and the FAQs
+    // answer questions about hiring us (C6, C3 and C8 own the informational ones). Xale AI's features as
+    // xale.in/ai-crm (updated 25 Sep 2026) and xale.in/ai-telecaller (September 2026) describe them, read
+    // 4 Oct 2026; quoting them is approved (FOUNDER-CHECKLIST R15-21).
+    slug: "ai-automation",
+    name: "AI Automation",
+    pillar: "build",
+    icon: "Workflow",
+    tagline: "Automated.",
+    short: "Workflows that do the routine work, with AI where it pays.",
+    keyword: "AI automation company Kerala",
+    title: "AI Automation Company in Calicut, Kerala",
+    metaDescription:
+      "AI automation company in Calicut, Kerala: lead, WhatsApp and back-office workflows, and AI on your own data, from the team that built Xale CRM. Let's talk.",
+    h1: "AI automation company in Calicut, Kerala",
+    // "AI workflows" and "agency" once each in plain copy for the founder's "ai workflow building agency in
+    // calicut" (no autocomplete demand; the title and H1 keep the Kerala phrasing people type)
+    summary:
+      "Marketlube is an AI automation company in Calicut, Kerala, and a growth partner since 2022. We build AI workflows: lead, WhatsApp and back-office automations, with AI where it pays and a person approving anything AI writes for your customers. The proof is software our own team built: Xale CRM, whose 26 automation actions are retried and logged in plain English, and whose Xale AI answers questions about a team's reports by voice, in Malayalam or English.",
+    // Xale AI as xale.in/ai-crm and xale.in/ai-telecaller describe it (re-read 5 Oct 2026): the voice call speaks
+    // Malayalam by default with English a click away; the telecaller runs a call once a person opens it on one
+    // student and hands the phone over (it never dials a list), says it is an AI (on by default) and hands the
+    // student to their own counsellor
+    intro:
+      "Your team copies the same lead into three apps, and the follow-up still slips. Someone exports the day's report by hand, types the same WhatsApp update again and again, and chases the same overdue list every morning.\n\nWe build the automations that take that work off your team: enquiries moved from your ads, forms and sheets into your CRM with their campaign attached, WhatsApp updates sent on the official API with a person ready to take over, back-office queues that flag what's overdue, and reports you can simply ask. It's workflow automation first, with AI where it pays: rules do what rules can, AI goes in where reading, writing or answering in plain language saves real time, a person approves anything AI writes for a customer before it goes out, and an AI that talks to customers says up front that it is one and hands over to a person when asked.\n\nThe proof is software our own team built and runs. Xale CRM, made by Xale Private Limited and built by the team behind Marketlube, retries and logs every automated action in plain English. Its Xale AI takes questions about a team's reports by voice, in Malayalam or English, runs reports with charts and drafts automation rules from plain words for a person to save, and its telecaller mode takes a first call once a counsellor hands over the phone, says up front that it is an AI and hands the student to their own counsellor, as xale.in describes them (September 2026). ReelsBuddy, a Marketlube company, runs on an ERP we built, and the admissions page we built for DiYES International sends every enquiry to the school's CRM with the campaign it came from.",
+    // AI, back-office and logging first (critique §7, release 16 review): what the CRM pillar doesn't sell. Leads
+    // move between the tools a business already runs (DiYES, a published client flow); assigning and following
+    // them up inside a CRM is the CRM page's (its "Lead management software"), linked from that deliverable
+    deliverables: [
+      {
+        title: "AI assistants on your own data",
+        body: "Ask your own records in plain words, by voice or chat, and get the number, the list or the chart, with the filters it used shown so any figure can be checked. Xale AI does this inside the CRM in Malayalam or English, answering lead and follow-up questions only from what the person asking may see: watch Xale AI answer by voice.",
+        // opens the film in place (it plays on this page's hero wall too); the SaaS page is the no-JS fallback
+        link: { text: "watch Xale AI answer by voice", href: "/services/saas-explainer-videos?film=xale-call-audit-ai", film: "xale-call-audit-ai" },
+      },
+      {
+        title: "Reports that answer back",
+        body: "Reports and day summaries from your own data, every number one tap from the records behind it, and an assistant that runs a report and draws the chart when you ask. Xale's reports open the exact leads behind every figure, and Xale AI reads them back on request.",
+        link: { text: "Xale AI", href: "https://www.xale.in/ai-crm" },
+      },
+      {
+        title: "Back-office workflows",
+        body: "Queues, flags, job numbers and summaries that move work along without a spreadsheet. The ERP we built for ReelsBuddy gives every sold video a job ID and a deadline, flags what's overdue and shares WhatsApp-ready summaries.",
+        link: { text: "The ERP we built for ReelsBuddy", href: "/case-studies/reelsbuddy" },
+      },
+      { title: "Logs, retries and approvals", body: "Every automated action logged in plain English and retried when it fails, as Xale's 26 automation actions are, and a person approving anything AI drafts before it runs or reaches a customer." },
+      { title: "WhatsApp automations, with a person taking over", body: "Updates, reminders and replies sent on the official WhatsApp Business API, with a person stepping in from a shared inbox whenever a chat needs one. When a counsellor marks an offer letter received, Xale messages the student on WhatsApp and email by itself." },
+      {
+        title: "Leads between your tools",
+        body: "Enquiries from ads, forms, sheets and WhatsApp moved into the CRM you already use, with their campaign attached, so nobody copies a lead from one app to another. The admissions page we built for DiYES International sends each enquiry to the school's CRM tagged with its campaign and grade. Assigning and following up those leads inside the CRM is part of our custom CRM development.",
+        link: { text: "custom CRM development", href: "/services/crm-development" },
+      },
+    ],
+    process: [
+      { title: "Map the work", body: "We sit with the people who do the work and list every step, hand-off, copy-paste and report in the process you want automated." },
+      { title: "Rules first", body: "Each step gets the simplest thing that works: a rule where a rule will do, AI only where reading, writing or answering in plain language saves real time." },
+      { title: "Pilot one workflow", body: "One workflow goes live on real work first, with every run logged, so you can see what it did before anything else is automated." },
+      { title: "Build and hand over", body: "The rest is built in short steps, each with its logs, its approvals and a plain-English note on what it does." },
+      { title: "Improve", body: "We read the logs with you, fix what fails and add the next workflow once the last one has earned it." },
+    ],
+    // targets we hold ourselves to, never client results (critique §3: no pilot length or ownership percentage)
+    outcomes: [
+      { value: "Every run", label: "logged in plain English, as Xale's automations are" },
+      { value: "1 workflow", label: "proved on real work before the next one starts" },
+      { value: "A person", label: "approves anything AI writes for a customer before it goes out" },
+    ],
+    // none listed until the founder names what we build automations on (FOUNDER-CHECKLIST, Release 16)
+    tools: [],
+    faqs: [
+      // the agency twin of the AI video page's choosing question: our answers are the page's own promises
+      { question: "What should you ask an AI automation agency before you hire one?", answer: "Ask to see a workflow running with its logs, not a demo; who approves what the AI writes for your customers; whose name the WhatsApp Business account, the CRM and the other tools are in; whether Malayalam is tested on your own messages and calls; and whether one workflow is piloted on real work before the rest are built. Our answers: every run is logged in plain English, a person approves anything AI writes for a customer, what we build runs in accounts in your company's name, every Malayalam workflow is tested on your own messages and calls, and one workflow goes live first." },
+      { question: "Who owns the automations and the data?", answer: "You do. What we build for you runs in accounts in your company's name, from your WhatsApp Business account to your CRM and cloud, and you get the logs and a written note on how each workflow works. If you run Xale CRM, its automations and Xale AI come with Xale's own subscription, from Xale Private Limited." },
+      // an AI that talks to customers (Xale's telecaller) can't wait for approval line by line: it discloses and hands over
+      { question: "How does a person stay in control?", answer: "Rules run on their own and every run is logged in plain English, so anyone can see what ran and why. Anything AI writes for a customer, a reply, a message or a status change, waits for a person to approve it. An AI that speaks to customers, like Xale's telecaller, says up front that it is an AI and hands over to a person when asked, and an assistant answers only from data the person asking is allowed to see." },
+      { question: "Can the automations and the AI work in Malayalam?", answer: "Yes. Xale AI, which our team built, speaks Malayalam by default on a voice call, with English a click away, answers in either by chat, and drafts automation rules from Malayalam as well as English. We test every Malayalam workflow on your own messages and calls before it goes live." },
+      { question: "How do we start?", answer: "With one workflow that costs your team time every day. We map it with the people who run it, build the simplest version that works and run it on real work, logged, before anything else is automated. A call or a WhatsApp voice note is enough to begin." },
+      { question: "What do you need from us?", answer: "An hour with the people who do the work today, admin access to the tools involved (your WhatsApp Business account, CRM, sheets or ERP) and a few real examples of the messages, forms and reports the workflow handles. If your data is sensitive, we build on a test copy first." },
+      {
+        question: "Do you build AI agents and chatbots?",
+        answer: "Yes, where a rule can't do the job: an assistant that answers from your own data, drafts automation rules for a person to save, or takes a call once someone on your team hands over the phone and then passes the caller to a person, as Xale AI does. Most businesses get more from reliable rules first; our guide to AI agents for business explains when an agent is worth it.",
+        link: { text: "our guide to AI agents for business", href: "/blog/ai-agents-for-business" },
+      },
+    ],
+    // none: every proof point is our own product's or a client lead flow, so no industry is claimed for it
+    relatedIndustries: [],
+    art: {
+      type: "mock",
+      variant: "dashboard",
+      brand: "Automations",
+      palette: ["#0b0d12", "#ff5b4a", "#f1ece2"],
+      headline: "Every run logged",
     },
   },
   {

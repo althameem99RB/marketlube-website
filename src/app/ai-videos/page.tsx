@@ -34,8 +34,9 @@ const PATH = "/ai-videos";
 /* SEO-KEYWORDS §1.1, verbatim (56 with " | Marketlube"). Never the "AI video
    production" head term: /services/ai-video-production owns it. */
 const TITLE = "AI Videos: Brand, Product and Festive Films";
+/* Release 16 (AI plan §1.1): the showcase owns "ai video ads examples" (the pillar owns the hiring query) */
 const DESCRIPTION =
-  "AI films by Marketlube for brands in India and the UAE: Onam, Diwali and Eid campaigns, furniture product films, a Dubai courier film and a hill resort film.";
+  "AI video ad examples for brands in India and the UAE: Onam, Diwali and Eid campaigns, furniture product films, a Dubai courier film and a hill resort film.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, noindex: !aiVideosLive });
 
@@ -151,8 +152,9 @@ export default function AiVideosPage() {
                 start a screen sooner (mobile plan rule 2: proof before prose). From md up it reads as one
                 paragraph. Where a real shoot still beats AI is in "How we make them", by the process. */}
             <div className="max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-5">
-              We&apos;ve made festive films for Onam, Diwali, Eid and Raksha Bandhan, product films for a furniture
-              retailer, a courier film on Dubai&apos;s roads and a resort film set in the hills.{" "}
+              Every AI video example on this page is our own work: festive films for Onam, Diwali, Eid and Raksha
+              Bandhan, product films for a furniture retailer, a courier film on Dubai&apos;s roads and a resort film set
+              in the hills.{" "}
               <Disclosure
                 variant="more"
                 openFrom="md"

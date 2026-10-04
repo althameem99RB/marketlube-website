@@ -7,13 +7,13 @@ tags: ["ai", "llm", "llm-integration", "rag", "ai-costs", "custom-software", "dp
 keyword: "llm integration"
 author: "althameem-ali"
 cover: { from: "#0a1873", to: "#4cc9ff", motif: "orbit" }
-services: ["custom-software-development", "crm-development"]
+services: ["custom-software-development", "crm-development", "ai-automation"]
 industries: []
 ---
 
 > **Quick answer:** LLM integration means your own software calls a large language model through an API to read, write or decide something inside a workflow, using one of three patterns: a single prompt, retrieval over your own data, or tools the model can call. Running costs are usually modest: 10,000 call summaries a month cost about ₹430 to ₹43,200 depending on the model, at list prices read on 4 October 2026. The harder parts are keeping answers inside each user's permissions, choosing where the data is processed, and defending against prompt injection.
 
-Full disclosure: we build [custom software with AI features for businesses in Kerala and the GCC](/services/custom-software-development), and Xale CRM, built by the team behind Marketlube, has its own AI assistant. Every price and rule below links to its source, read on 4 October 2026, and every assumption in the cost model is stated so you can change it.
+Full disclosure: we build [custom software](/services/custom-software-development), and the team behind Marketlube built Xale CRM and its AI assistant, the worked example in this guide. Every price and rule below links to its source, read on 4 October 2026, and every assumption in the cost model is stated so you can change it.
 
 This guide is for owners who want AI inside their CRM, ERP or portal, and for the developers who will build it. It covers the patterns, the models and their prices in rupees, where the data goes and what Indian law expects, running costs, accuracy, security and a build checklist.
 
@@ -37,7 +37,7 @@ Almost every business AI feature is one of three patterns, or a combination:
 
 Start with the simplest pattern that works. A prompt is cheap, predictable and easy to test. Retrieval adds a search step and a store of documents to keep current. Tools give the most power and the most risk, because the model now chooses actions; every tool should do one narrow thing, check the user's permissions itself, and leave anything irreversible for a person to approve. The Model Context Protocol (MCP), an open standard for connecting AI models to tools and data, is becoming the common way to expose those tools, and ERPs such as Odoo 20 now ship MCP connections, as our ERP guide notes.
 
-Xale is our worked example. Its case study describes Xale AI as answering questions from a team's own CRM data, in Malayalam or English ([Xale case study](/case-studies/xale)). Xale's own [AI CRM page](https://www.xale.in/ai-crm) (updated 25 September 2026, read 4 October 2026) adds three details that matter to anyone building the same thing: lead, deal and follow-up answers "follow the asking user's visibility", while call counts and the top-caller ranking cover the whole workspace; "each answer shows what it looked up, with the filters it used, so a number can be checked"; and "models come from Anthropic, Google Gemini or OpenRouter, managed by Xale". From the outside, that is the tools pattern done carefully: the model asks the CRM for data through lookups the CRM controls, and the person asking can check the working.
+Xale is our worked example. Its case study describes Xale AI as answering questions from a team's own CRM data, in Malayalam or English ([Xale case study](/case-studies/xale)). Xale's own [AI CRM page](https://www.xale.in/ai-crm) (updated 25 September 2026, read 4 October 2026) adds three details that matter to anyone building the same thing: lead, deal and follow-up answers "follow the asking user's visibility", while call counts and the top-caller ranking cover the whole workspace; "each answer shows what it looked up, with the filters it used, so a number can be checked"; and "models come from Anthropic, Google Gemini or OpenRouter, managed by Xale". From the outside, that is the tools pattern done carefully: the model asks the CRM for data through lookups the CRM controls, and the person asking can check the working. It is the pattern we start from for [AI assistants on a business's own data](/services/ai-automation).
 
 ## Which model: OpenAI, Claude, Gemini or Sarvam?
 

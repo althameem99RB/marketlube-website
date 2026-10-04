@@ -20,6 +20,8 @@
  * pictures are Unsplash placeholders: illustrative only, never captioned
  * as client work. `film` pictures are real AI films from
  * content/ai-videos.ts (captioned with the client the film was made for).
+ * `motion` pictures are the Xale product films we made (content/showcase/
+ * saas-videos.ts): their posters, opening the whole film with sound.
  * ZAJEL is published (PENDING-FROM-FOUNDER #25, resolved 30 Sep 2026): its
  * customs portal sign-in and its app screens show on both copies. Every
  * look is the same on the review copy and the live site: no project is held
@@ -72,6 +74,12 @@ export type Pic =
    * its muted preview, which plays only in view from md up (shared budget)
    */
   | { kind: "film"; id: string; client?: string; what: string; play?: boolean; position?: string }
+  /**
+   * One of the Xale product films (id in content/showcase/saas-videos.ts):
+   * its poster, and a press opens the whole film with sound in the viewer.
+   * Designed motion graphics, never labelled AI-made.
+   */
+  | { kind: "motion"; id: string; client: string; what: string; position?: string }
   /** Flat colour tile in the service tone with its craft word */
   | { kind: "word" };
 
@@ -111,6 +119,8 @@ const file = (src: string, alt: string, client: string, what: string, position =
   what,
   position,
 });
+/** A Xale product film's poster that opens the whole film (content/showcase/saas-videos.ts) */
+const motion = (id: string, what: string, position = "50% 40%"): Pic => ({ kind: "motion", id, client: "Xale CRM", what, position });
 
 /* Unsplash placeholders (each verified 200, 2026-09-29) */
 // Unsplash: Sushmita Nag — placeholder, replace with real photo
@@ -384,6 +394,26 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     ],
     cover: film("every-city-has-its-rhythm", "AI courier film", "ZAJEL", "35% 60%"),
   },
+  // The ten Xale product films (founder, 4 Oct 2026: the portfolio). The word tile takes the wide slot,
+  // so no 4:5 poster is cropped to a band; every picture opens its whole film with sound
+  "saas-explainer-videos": {
+    tone: "green",
+    word: "saas",
+    blurb: "Software, shown working",
+    wall: [
+      WORD,
+      motion("xale-product-tour", "product tour", "50% 30%"),
+      motion("xale-call-audit-ai", "AI feature demo"),
+      motion("xale-whatsapp-automation", "feature explainer", "50% 55%"),
+    ],
+    gallery: [
+      motion("xale-numbers-you-can-open", "AI feature demo", "50% 52%"),
+      motion("xale-three-universities", "feature explainer", "50% 45%"),
+      motion("xale-ads-never-the-problem", "hook ad", "50% 38%"),
+    ],
+    cover: motion("xale-call-audit-ai", "AI feature demo", "50% 45%"),
+    caseStudy: "xale",
+  },
 
   /* ——— Build ——— */
   "web-development": {
@@ -471,6 +501,33 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     // ZAJEL's customs portal (published with the founder's approval, PENDING #25) beside the platform we built for ReelsBuddy
     gallery: [ZAJEL_PORTAL, RB_HIRING, RB_LEADS],
     cover: RB_BOARD,
+  },
+  // Release 16 (founder, 4 Oct 2026: "our xale is ai powered ... So make that the proof"): Xale AI's films
+  // (they open in full, with sound), ReelsBuddy's ERP board and the campaign-tagged enquiry form we built for
+  // DiYES. No client AI build is claimed: every picture is our own product's or a published client page's
+  "ai-automation": {
+    tone: "coral",
+    word: "workflows",
+    blurb: "Workflows, with AI where it pays",
+    wall: [
+      WORD,
+      rb("projects-board", "ReelsBuddy production board on the ERP we built: job cards by stage, each with its deadline", "ERP production board"),
+      motion("xale-numbers-you-can-open", "Xale AI, asked by voice", "50% 45%"),
+      motion("xale-call-audit-ai", "call reports and Xale AI", "50% 45%"),
+    ],
+    gallery: [
+      file(
+        "/case-studies/diyes/diyes-popup-form-desktop.webp",
+        "DiYES admissions enquiry form with grade buttons, parent name, email and a phone field: each enquiry reaches the school's CRM tagged with its campaign",
+        "DiYES International",
+        "campaign-tagged enquiry form",
+        "50% 40%",
+      ),
+      motion("xale-whatsapp-automation", "WhatsApp automation", "50% 55%"),
+      rb("reports", "ReelsBuddy sales report on the ERP we built: period comparisons, balances and a day-by-day chart", "ERP sales reports"),
+    ],
+    cover: motion("xale-numbers-you-can-open", "Xale AI, asked by voice", "50% 45%"),
+    caseStudy: "xale",
   },
   "it-support": {
     tone: "cream",

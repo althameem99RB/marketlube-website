@@ -922,14 +922,14 @@ Hubs: `/services/video-production`, `/services/ai-video-production` and `/servic
   - OpenAI, "Sora 2" model page (opened): https://developers.openai.com/api/docs/models/sora-2 · "The Sora 2 models and Videos API were shut down on September 24, 2026."
   - US Copyright Office, "Copyright and Artificial Intelligence, Part 2: Copyrightability" (29 Jan 2025; opened): https://www.copyright.gov/newsnet/2025/1060.html · prompts alone don't make output protectable; human selection, arrangement and edits can be.
   - MediaNama on ANI v OpenAI (15 Sep 2026; secondary): https://www.medianama.com/2026/09/223-delhi-hc-openai-ani-case/ · the Delhi High Court refused ANI an interim injunction on 24 Jul 2026; the appeal is next heard on 5 Dec 2026.
-  - **Flags:** four 2026 changes (India's labelling rule in February, Sora's API shutdown in September, the ANI ruling in July, ASCI's guideline in force from about mid-December). The "AI disclosure on all Meta ads" claim appears only on agency blogs: don't use it.
+  - **Flags:** four 2026 changes (India's labelling rule in February, Sora's API shutdown in September, the ANI ruling in July, ASCI's guideline in force from late December 2026, three months after its 29 September publication). The "AI disclosure on all Meta ads" claim appears only on agency blogs: don't use it.
 - **Who ranks today:** AI video tool pages (VEED, InVideo, Zeely, Nextify, Admove) and one agency; for "ai video vs real", deepfake quizzes and news (Android Authority, NPR). Nothing covers India's rules or what each route really costs.
 - **H2 outline:**
   1. What can AI video do well in 2026, and what can it not?
   2. When should you film for real? (products, people, premises)
   3. When do AI or 3D beat a shoot? (Bosq's renders, explainers)
   4. What do they cost? (Veo's per-second prices, dated; Sora's API closed in September 2026; ReelsBuddy's menu; time)
-  5. Which labels and disclosures are required? (India's IT Rules since February 2026, ASCI's guideline from about mid-December 2026, YouTube, Meta)
+  5. Which labels and disclosures are required? (India's IT Rules since February 2026, ASCI's guideline from late December 2026, YouTube, Meta)
   6. Who owns an AI-made video?
   7. Can you mix real footage and generated scenes?
   8. Frequently asked questions
@@ -1017,7 +1017,7 @@ Topics where an existing page should grow instead of a new post appearing. None 
 | B14 `custom-erp-vs-odoo-zoho` | Its e-invoicing H2 links C23 (Day 12), its middle-path H2 links C9 (Day 9), a line links C7 (Day 15); re-check its UAE date line against C23's sources (§5, C23 flags); Odoo 20 shipped in September 2026 (C7's sources), so check that its Odoo links and plan names still hold | A second ERP comparison |
 | B11 `custom-software-development-cost-india` | Briefing H2 links C11 (Day 6); build-or-buy links C9 (Day 9); the usage-fees bullet links C8 (Day 18); the platforms row links C10 (Day 20) | An "AI development cost" post |
 | `/industries/real-estate` (money page, the lead's call) | Its FAQ "Do our property ads need RERA details?" names the registration number but not the QR code; one clause fixes it | Nothing new |
-| `/services/ai-video-production` (money page, the lead's call) | Its disclosure FAQ names YouTube and Meta; India's IT Rules have required labels on synthetic content since February 2026, and ASCI's labelling guideline applies from about mid-December 2026 (C26's sources) | Nothing new |
+| `/services/ai-video-production` (money page, the lead's call) | Its disclosure FAQ names YouTube and Meta; India's IT Rules have required labels on synthetic content since February 2026, and ASCI's labelling guideline applies from late December 2026 (C26's sources) | Nothing new |
 | `docs/launch/measurement-setup.md` (internal) | GA4 added a default "AI Assistant" channel in May 2026; note it beside our custom group when C15 is written | Nothing new |
 | `/services/custom-software-development` (money page, the lead's call) | An "AI features and integrations" deliverable or H2 naming Xale AI, so the pillar can answer "ai automation company in kerala" and "ai integration" searches (seen in autocomplete on 4 Oct 2026) | An AI-automation post aimed at a service query, which posts must not target |
 | `/digital-marketing-agency-kerala` and `/digital-marketing-agency-dubai` (money pages) | SEO-V2 §5.2 #12 already asks the Kerala page to link 2 posts and the Dubai page to link A13, A14 and A15: add B5 and C12 to the first, C24 to the second, on their days | Nothing new; it is the existing plan |

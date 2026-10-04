@@ -22,6 +22,9 @@ import { realStores } from "@/content/showcase/ecommerce";
 import { getAllPosts } from "@/lib/blog";
 import { indexableUrls } from "@/lib/indexable";
 import { SITE_URL } from "@/lib/seo";
+import { aed, countWord, inr } from "@/lib/price";
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -42,10 +45,15 @@ export function GET() {
     .join(" and ");
   const people = founders.filter((a) => ok(a.url));
 
+  // a published price (release 16: the SaaS videos' pack) rides on its line, from the same numbers as the page
+  const priceNote = (s: (typeof services)[number]) =>
+    s.pricing
+      ? ` ${cap(countWord(s.pricing.units))} ${s.pricing.unitName} from ${inr(s.pricing.from.inr)} (from ${aed(s.pricing.from.aed)} in the UAE and GCC).`
+      : "";
   const serviceLines = [
     ...services
       .filter((s) => ok(`/services/${s.slug}`))
-      .map((s) => link(s.name, `/services/${s.slug}`, `${pillars[s.pillar].label} · ${s.short}`)),
+      .map((s) => link(s.name, `/services/${s.slug}`, `${pillars[s.pillar].label} · ${s.short}${priceNote(s)}`)),
     // "Services: N" in the stats counts every service, so one whose page is held back from
     // search (App Development until two shipped apps) is still listed, without a link
     ...services

@@ -188,6 +188,7 @@
 import type { IndustrySlug, Market, ServiceSlug } from "@/content/types";
 import { cldFilm, cldVideo, media, type MediaKey } from "@/content/media";
 import { aiVideos, FILM_SIZE } from "@/content/ai-videos";
+import { GO_LIVE as SAAS_VIDEOS_LIVE, saasVideo } from "@/content/showcase/saas-videos";
 
 export type CaseStudySlug =
   | "xale"
@@ -321,8 +322,15 @@ export interface CaseReel {
   /**
    * The whole film with sound (Bosq), for the on-page player and its
    * VideoObject. `uploadDate` = its first public upload (a real date).
+   * `captions`: a WebVTT file the film viewer offers (the Xale product films).
    */
-  full?: { src: string; seconds: number; width: number; height: number; uploadDate: string };
+  full?: { src: string; seconds: number; width: number; height: number; uploadDate: string; captions?: string };
+  /**
+   * The film's stable id in the viewer (the ?film= value). Without it the
+   * viewer derives one from the title; the Xale product films set theirs so
+   * the same film keeps one id on every page (content/showcase/saas-videos.ts).
+   */
+  id?: string;
   /**
    * The whole film this preview was cut from, with its sound, for the film
    * viewer only (never a VideoObject): a Skymark reel's original upload, the
@@ -572,7 +580,8 @@ const xale: CaseStudy = {
       "How the team behind Marketlube built Xale CRM for study abroad consultancies and academies, then grew it with SEO, location pages and AI-search groundwork.",
   },
   industry: { label: "Education", slug: "education" },
-  services: ["crm-development", "app-development", "ui-ux-design", "web-development", "seo"],
+  // release 16: the product films we made (SaaS explainer videos) and its AI and automations (AI automation)
+  services: ["crm-development", "app-development", "ui-ux-design", "web-development", "seo", "saas-explainer-videos", "ai-automation"],
   markets: ["kerala", "india"],
   facts: [
     { label: "Made by", value: "Xale Private Limited, Kozhikode" },
@@ -649,6 +658,23 @@ const xale: CaseStudy = {
         alt: "Xale CRM WhatsApp section: shared inbox, templates and broadcasts for education teams",
         caption: "The WhatsApp CRM section on xale.in",
       },
+    },
+    // Release 16 (founder, 4 Oct 2026: the ten Xale videos are the portfolio; the data on screen is demo data).
+    // Reels, never `films`: the VideoObjects live on /services/saas-explainer-videos only. Five previews keep the
+    // phone video budget (about 1.4 MB over a full scroll, under 1.5 MB)
+    {
+      eyebrow: "Product videos",
+      title: "Ten short motion videos that show Xale at work.",
+      body:
+        "To show Xale to busy consultancy owners, we made ten short motion videos from its own interface: hook ads about missed leads and slow replies, feature explainers for role follow-ups, team chat, applications and WhatsApp updates, two films on Xale AI answering report questions by voice, and a one-minute tour of the app on demo data.\n\nEvery video ends on one step, booking a demo on xale.in, and all ten play in full, with sound, on our SaaS explainer videos page.",
+      reels: {
+        lead: [saasVideo("xale-product-tour"), saasVideo("xale-call-audit-ai")],
+        more: [saasVideo("xale-whatsapp-automation"), saasVideo("xale-numbers-you-can-open"), saasVideo("xale-ads-never-the-problem")],
+        moreTitle: "More of the ten",
+        moreMarker: "3 more of the ten",
+        note: "Made by Marketlube for Xale CRM. Names and numbers on screen are demo data, and figures inside the videos are Xale's own.",
+      },
+      link: { href: "/services/saas-explainer-videos", label: "Watch all ten, and see the three-video pack" },
     },
     {
       eyebrow: "Search",
@@ -869,7 +895,8 @@ const xale: CaseStudy = {
     publisher: "Xale Private Limited",
   },
   published: "2026-09-29",
-  modified: "2026-10-02",
+  // the "Product videos" chapter goes public with the films
+  modified: SAAS_VIDEOS_LIVE,
 };
 
 /* ———————————————————————— Clarix Education ———————————————————————— */

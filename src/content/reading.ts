@@ -29,8 +29,10 @@
  *   post, in `picks` or `fallbacks`, fails the build (src/lib/blog.ts), so a
  *   renamed post can't silently drop out.
  * - A page with no entry (IT support and app development: no post covers
- *   them yet) shows the posts whose frontmatter names it, those that name
- *   it first ahead, or no reading section when none does.
+ *   them yet; SaaS explainer videos, whose one post so far, V1
+ *   saas-explainer-video-examples, names it in its frontmatter and shows
+ *   there from its day, 11 Nov 2026) shows the posts whose frontmatter names
+ *   it, those that name it first ahead, or no reading section when none does.
  * - Only posts that really cover the page's work. Until "AI video ads or a
  *   real shoot?" goes live, the AI video page reads the short-form, festive
  *   and UAE creative guides behind the films it makes.
@@ -93,9 +95,18 @@ export const reading: {
       picks: ["scalable-crm-lessons-xale", "ai-in-crm", "whatsapp-ai-chatbot-business", "zoho-crm-vs-custom-crm"],
       fallbacks: ["whatsapp-crm-guide", "real-estate-crm-kerala"],
     },
+    // release 16 (AI plan §1.3): the AI-in-ERP guide takes the agents guide's place, which moves to the AI
+    // automation page now that it is live (critique §15 kept it here only until then)
     "custom-software-development": {
-      picks: ["custom-software-development-cost-india", "how-to-choose-software-development-company", "custom-erp-vs-odoo-zoho", "ai-agents-for-business"],
+      picks: ["custom-software-development-cost-india", "ai-in-erp", "custom-erp-vs-odoo-zoho", "how-to-choose-software-development-company"],
       fallbacks: ["zoho-crm-vs-custom-crm", "whatsapp-crm-guide", "real-estate-crm-kerala"],
+    },
+    // release 16: agents (C6), LLM integration (C8), AI in CRM (C1) and this page's own cost guide (N3, 12 Nov
+    // 2026); AI in ERP (C7, the software page's pick) and the live WhatsApp guides fill the list while those
+    // wait for their day (10 Oct to 12 Nov 2026)
+    "ai-automation": {
+      picks: ["ai-agents-for-business", "llm-integration-guide", "ai-in-crm", "ai-automation-cost-india"],
+      fallbacks: ["ai-in-erp", "whatsapp-crm-guide", "click-to-whatsapp-ads-guide", "whatsapp-ai-chatbot-business"],
     },
   },
   industries: {

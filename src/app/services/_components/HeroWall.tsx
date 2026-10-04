@@ -81,8 +81,12 @@ type Shape = "wide" | "square" | "tall";
 const SHAPE: Shape[] = ["wide", "square", "tall", "tall"];
 const suits = (shape: Shape, r: number) => (shape === "tall" ? r <= 1.35 : r >= 0.95);
 
-/** No real work to show (IT support) or a gated service (no mobile website stands in for an app): the curated wall */
-const CURATED: ServiceSlug[] = ["it-support", "app-development"];
+/**
+ * No real work to show (IT support), a gated service (no mobile website stands in for an app), or work
+ * that lives outside the feed (the Xale product films on the SaaS videos and AI automation pages, each
+ * tile a film that opens in full): the curated wall
+ */
+const CURATED: ServiceSlug[] = ["it-support", "app-development", "saas-explainer-videos", "ai-automation"];
 
 /** The look's own reel or film that plays in place: it keeps its tile (the wall's one video) */
 function plays(pic: Pic): boolean {

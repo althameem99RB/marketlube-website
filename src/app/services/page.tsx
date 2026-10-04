@@ -26,8 +26,9 @@ import { buildMetadata, collectionPageJsonLd, ORG_ID, SITE_URL } from "@/lib/seo
 import { whatsappHref } from "@/lib/whatsapp";
 
 const TITLE = "Marketing Services for India & Gulf Brands";
+// release 16: AI films and AI automation named (16 services); 157 characters
 const DESCRIPTION =
-  "Ads, social, SEO, branding, packaging, video, websites, CRMs and custom software for India & Gulf brands, from one Calicut team since 2022. Start a project.";
+  "Ads, social, SEO, branding, packaging, video, AI films, websites, CRMs, software and AI automation for India & Gulf brands, from one Calicut team since 2022.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/services" });
 

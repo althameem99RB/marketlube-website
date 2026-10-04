@@ -72,7 +72,7 @@ Problem, product in use, result. It works for food, beauty, gadgets and anything
 - *"It's 45 degrees outside. Here's what's still cold in my bag at 4 pm."* (only if it is true of your product)
 - *"Ten seconds, no mirror: the abaya pin that doesn't slip."*
 
-Show the product in the first two seconds and end on the price or the offer.
+Show the product in the first two seconds and end on the price or the offer. For software, the product in use is the screen itself: [a short motion video built from your app's own screens](/services/saas-explainer-videos) runs the same three beats.
 
 ### 3. The creator review
 
@@ -156,7 +156,7 @@ For longer company films, such as a founder's story, a facility tour or a custom
 - **Keep it native.** Phone-shot footage often beats polished footage in the feed, but sound and light still need to be clean.
 - **Use licensed music.** For ads, pick tracks from TikTok's Commercial Music Library or Meta's Sound Collection, not whatever is trending.
 
-Not every cut needs a camera. Our guide to [AI-generated video ads or a real shoot](/blog/ai-video-ads-vs-shoot) covers when each makes sense and how to label the AI ones.
+Not every cut needs a camera, as the [AI films we've made for UAE brands](/services/ai-video-production) show. Our guide to [AI-generated video ads or a real shoot](/blog/ai-video-ads-vs-shoot) covers when each makes sense and how to label the AI ones.
 
 ## What rules and sensitivities should you check before posting?
 

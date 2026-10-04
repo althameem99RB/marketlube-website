@@ -71,7 +71,7 @@ The lesson is to decide feature by feature. Often the native part is small: a co
 
 Two of those rows deserve a note. Google Play's help page says developers with personal accounts created after 13 November 2023 must meet testing requirements before they can publish: one more reason to publish a business app from an organisation account in your company's name. And Apple's [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) say under guideline 4.2 that "your app should include features, content, and UI that elevate it beyond a repackaged website", so a website in an app wrapper risks rejection.
 
-The cost difference comes mostly from the first and fifth rows: more codebases and more device-specific work mean more effort to build and to keep current. Our [custom software cost guide](/blog/custom-software-development-cost-india) lists platforms among the main cost drivers, with one phone-friendly web app at the cheaper end and web plus separate Android and iOS apps at the costlier end. We don't publish our own fees; the direction holds whoever builds it.
+The cost difference comes mostly from the first and fifth rows: more codebases and more device-specific work mean more effort to build and to keep current. Our [custom software cost guide](/blog/custom-software-development-cost-india) lists platforms among the main cost drivers, with one phone-friendly web app at the cheaper end and web plus separate Android and iOS apps at the costlier end. We quote app builds per brief; the direction holds whoever builds it.
 
 Time follows cost. A PWA ships the moment it is deployed. A store app adds store set-up, review and, on Android personal accounts, the testing requirement before the first public release.
 

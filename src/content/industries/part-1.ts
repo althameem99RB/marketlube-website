@@ -274,7 +274,8 @@ export const industriesPart1: Industry[] = [
       { question: "Do you market Ayurveda resorts and wellness retreats?", answer: "Yes. We plan around the Karkidakam season in July and August and the winter season for European guests, lead with the physicians, programmes and Kerala Tourism Ayurveda classification, and keep treatment claims within Indian advertising rules." },
       { question: "What does a hotel website with a booking engine cost?", answer: "Most resort websites land between ₹80,000 and ₹3 lakh, depending on pages, languages and integrations; the booking engine and channel manager are usually a separate subscription you keep. GCC hotel sites typically fall between AED 10,000 and AED 30,000.", informational: true },
     ],
-    services: ["web-development", "seo", "social-media-marketing", "video-production", "performance-marketing"],
+    // AI video: the summary names Ynad Mount Resort's AI film (AI SEO plan §4, release 16)
+    services: ["web-development", "seo", "social-media-marketing", "video-production", "performance-marketing", "ai-video-production"],
     art: { type: "media", key: "socialKuruva" },
   },
 
@@ -324,7 +325,8 @@ export const industriesPart1: Industry[] = [
       { question: "Are countdown timers and 'only 2 left' messages allowed?", answer: "Only if they're true. The CCPA's 2023 dark-pattern guidelines treat false urgency, basket sneaking and drip pricing as unfair practices, and India's e-commerce rules require clear seller details, return policies and country of origin. We design urgency that's real: genuine stock levels and real sale end dates.", informational: true },
       { question: "How much should we budget to start?", answer: "Plan ₹50,000–₹1.5 lakh a month in media in India, or AED 5,000+ in the GCC, for the first 60–90 days of testing, plus a flat management retainer. If the store needs rebuilding first, Shopify builds usually run ₹1.2–3 lakh.", informational: true },
     ],
-    services: ["ecommerce-development", "performance-marketing", "social-media-marketing", "crm-development", "packaging-design"],
+    // AI video: festive and product AI films for a furniture retailer (Selvi Furniture on /ai-videos; release 16)
+    services: ["ecommerce-development", "performance-marketing", "social-media-marketing", "crm-development", "packaging-design", "ai-video-production"],
     art: { type: "media", key: "proteinTablet" },
   },
 ];

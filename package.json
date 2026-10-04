@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "seo-lint": "node --experimental-strip-types scripts/seo-lint.mjs",
-    "check:dashes": "node scripts/check-dashes.mjs"
+    "check:dashes": "node scripts/check-dashes.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test scripts/work-slides.test.mjs scripts/lead.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

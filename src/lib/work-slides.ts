@@ -1300,6 +1300,9 @@ export function cards({ salt = "rail", max = 8, head = 3 }: { salt?: string; max
 const NAV_WORDS: Record<string, Pick<NavWord, "word" | "bg"> & { cat?: string }> = {
   // cat: one line in the mega preview's caption (13 px, about 264 px wide): 38 characters at most
   "it-support": { word: "it support", bg: "#3cd282", cat: "Devices, email and backups for teams" },
+  // the Xale product films and Xale AI live outside the feed (content/showcase/saas-videos.ts): a word each
+  "saas-explainer-videos": { word: "saas", bg: "#3cd282", cat: "Ten films we made for Xale CRM" },
+  "ai-automation": { word: "workflows", bg: "#ff5b4a", cat: "Workflows, with AI where it pays" },
   "app-development": { word: "apps", bg: "#4cc9ff" },
   seo: { word: "seo", bg: "#4cc9ff", cat: "Rank on Google, get cited in AI answers" },
   healthcare: { word: "health", bg: "#4cc9ff" },

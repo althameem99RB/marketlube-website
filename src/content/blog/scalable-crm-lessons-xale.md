@@ -13,7 +13,7 @@ industries: ["education"]
 
 > **Quick answer:** A CRM scales when its data model matches how you really sell, every lead source writes into it automatically and only once, roles and reports are designed in from day one, and the phone app logs calls without anyone typing them. Xale, the CRM built by the team behind Marketlube, runs on those rules with 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026).
 
-Full disclosure: Xale is from the house of Marketlube, so we are not neutral about it, and we build [custom CRMs for sales teams in Kerala and the GCC](/services/crm-development). This post is about build lessons, not a pitch: what we would tell anyone planning a CRM that has to keep working as the leads, users and branches multiply.
+Full disclosure: Xale is from the house of Marketlube, so we are not neutral about it, and we build [custom CRMs](/services/crm-development) as well. This post is about build lessons, not a pitch: what we would tell anyone planning a CRM that has to keep working as the leads, users and branches multiply.
 
 Xale is a CRM for study abroad consultancies, colleges and academies, made by Xale Private Limited in Kozhikode. It runs a student's journey from enquiry to enrolment in one pipeline, with Meta lead ads, WhatsApp and counsellor calls built in; the [Xale case study](/case-studies/xale) has the detail. Each lesson below starts with what Xale does, from its published feature list, and then what to copy for your own CRM, bought or built.
 

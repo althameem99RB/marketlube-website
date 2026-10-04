@@ -25,6 +25,12 @@
  * and the section a flex column, so `order` can interleave them; each
  * flattened item carries the gutter itself. Nothing is removed or cloned;
  * md and up is unchanged.
+ *
+ * `actionsFirst` (a service with a published price): from md the actions
+ * (the price line and the buttons) come before the summary as well, so a
+ * laptop's first screen carries the price and the call to action rather
+ * than the capsule alone. Phones are unchanged: `order` already puts the
+ * actions first there.
  */
 import Image from "next/image";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
@@ -77,6 +83,7 @@ export function PageHero({
   children,
   size = "xl",
   className,
+  actionsFirst = false,
 }: {
   crumbs?: { name: string; path: string }[];
   eyebrow?: string;
@@ -94,6 +101,8 @@ export function PageHero({
   children?: ReactNode;
   size?: "poster" | "xl" | "l";
   className?: string;
+  /** From md, the actions before the summary too (phones always show them first) */
+  actionsFirst?: boolean;
 }) {
   const s = SIZE[size];
   const lines = title.map((line) => line.replace(/\*/g, ""));
@@ -101,6 +110,29 @@ export function PageHero({
   // Phones: a `visual` is the strip right under the actions; an `aside`
   // (stats, links, a card) follows the summary.
   const sideIsStrip = !aside && Boolean(visual);
+  // the summary and the actions (phones: `order` puts the actions first either way; from md, DOM order decides)
+  const summaryEl = summary && (
+    <div
+      className={cn(
+        "hero-lift mt-7 max-w-[62ch] text-pretty text-lead text-fg-2 max-md:order-2 max-md:mt-8 max-md:[--d:0.5s]",
+        actionsFirst ? "md:mt-9 [--d:0.48s]" : "[--d:0.4s]",
+        PAD,
+      )}
+    >
+      {summary}
+    </div>
+  );
+  const actionsEl = actions && (
+    <div
+      className={cn(
+        "hero-fade mt-9 flex flex-wrap items-center gap-3 max-md:order-1 max-md:mt-6 max-md:[--d:0.36s]",
+        actionsFirst ? "[--d:0.4s]" : "[--d:0.48s]",
+        PAD,
+      )}
+    >
+      {actions}
+    </div>
+  );
 
   return (
     <section
@@ -146,25 +178,16 @@ export function PageHero({
                 </>
               )}
             </h1>
-            {summary && (
-              <div
-                className={cn(
-                  "hero-lift mt-7 max-w-[62ch] text-pretty text-lead text-fg-2 [--d:0.4s] max-md:order-2 max-md:mt-8 max-md:[--d:0.5s]",
-                  PAD,
-                )}
-              >
-                {summary}
-              </div>
-            )}
-            {actions && (
-              <div
-                className={cn(
-                  "hero-fade mt-9 flex flex-wrap items-center gap-3 [--d:0.48s] max-md:order-1 max-md:mt-6 max-md:[--d:0.36s]",
-                  PAD,
-                )}
-              >
-                {actions}
-              </div>
+            {actionsFirst ? (
+              <>
+                {actionsEl}
+                {summaryEl}
+              </>
+            ) : (
+              <>
+                {summaryEl}
+                {actionsEl}
+              </>
             )}
           </div>
           {side && (

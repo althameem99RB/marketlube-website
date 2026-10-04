@@ -164,11 +164,11 @@ function CaseFeature({ cs, live }: { cs: CaseStudy; live?: LiveStill }) {
 
 const inline = "group/lk inline-flex min-h-11 items-center text-fg underline decoration-line-3 underline-offset-[5px] transition-colors duration-hover ease-hover hover:text-blue-300 hover:decoration-blue-300";
 
-/** "UI/UX Design" → "UI/UX design", "SEO & AI Search" → "SEO & AI search" (acronyms stay) */
+/** "UI/UX Design" → "UI/UX design", "SEO & AI Search" → "SEO & AI search" (acronyms and "SaaS" stay) */
 function lowerName(name: string) {
   return name
     .split(" ")
-    .map((w) => (/^[A-Z]{2,}(\/[A-Z]{2,})?$/.test(w) ? w : w.toLowerCase()))
+    .map((w) => (/^[A-Z]{2,}(\/[A-Z]{2,})?$/.test(w) || w === "SaaS" ? w : w.toLowerCase()))
     .join(" ");
 }
 
@@ -337,7 +337,7 @@ export function ServiceWork({
     const proof = lead ? [lead, ...more] : more;
     if (!moreWork.length && !proof.length && !showcases.length && !industries.length) return null;
     return (
-      <section aria-label={`More ${service.name.toLowerCase()} proof`} className="container-x">
+      <section aria-label={`More ${inSentence(service.name)} proof`} className="container-x">
         <ProofLinks work={moreWork} workLabel={moreWorkLabel} proof={proof} showcases={showcases} industries={industries} />
       </section>
     );

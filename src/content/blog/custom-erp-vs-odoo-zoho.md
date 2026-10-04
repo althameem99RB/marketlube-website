@@ -13,7 +13,7 @@ industries: ["retail-ecommerce", "fmcg-food-brands"]
 
 > **Quick answer:** Pick Odoo or Zoho when your processes look like most companies' (sales, purchase, stock, accounts, HR) and you want to be live in weeks; for the books alone, TallyPrime or Zoho Books is often enough. A custom ERP earns its price when your core workflow is unusual, many staff need a small slice of it, or per-user fees across a growing team outrun a one-time build. Many firms do best with both: custom software for the operational core and a packaged tool for accounts and tax.
 
-Full disclosure: we build [custom software, including ERPs, for businesses in Kerala and the GCC](/services/custom-software-development), and ReelsBuddy, a Marketlube company, runs on an ERP we built. We still point plenty of growing firms to Odoo, Zoho or Tally first, and the numbers below show why.
+Full disclosure: we build [custom software](/services/custom-software-development), including the ERP that ReelsBuddy, a Marketlube company, runs on. We still point plenty of growing firms to Odoo, Zoho or Tally first, and the numbers below show why.
 
 It's written for owners in Kerala, the rest of India and the Gulf whose spreadsheets and WhatsApp groups no longer add up to one picture, with three-year costs at list prices read on 4 October 2026 and every assumption shown.
 

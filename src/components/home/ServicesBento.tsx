@@ -11,16 +11,21 @@
  * tile is a link to /services/[slug]; captions wrap, never truncate.
  *
  * xl (≥1280, 12 cols)  Grow   [grow 2][Performance 4][Social 3][SEO 3]
- *                      Brand  [brand 2][Branding 4][Packaging 2][Video 2][AI video 2]
+ *                      Brand  [brand 2][Branding 2][Packaging 2][Video 2][AI video 2][SaaS videos 2]
  *                      Build  [build 2][Web 5][E-commerce 5]
  *                             [UI/UX 3][CRM 4][Portals 5]
- *                             [App 4][IT support 5][Strategy call 3]
- * md–lg (6 cols)       [word 2][feature 4] then pairs of 3 (brand: three 2s)
+ *                             [AI automation 3][App 3][IT support 3][Strategy call 3]
+ * md–lg (6 cols)       [word 2][feature 4] then pairs of 3 (build: CRM,
+ *                      Portals and AI automation as three 2s)
  * phones (2 cols)      Grow · Brand · Build tabs (<Segmented from="md">), one
- *                      band at a time: pairs of square tiles; AI video
- *                      (brand's odd one out) and the call-to-action span
- *                      both columns; "All N services" closes the section.
- *                      Inactive bands stay in the HTML (hidden="until-found").
+ *                      band at a time: pairs of square tiles; AI automation
+ *                      (build's odd one out, a 2:1 banner) and the
+ *                      call-to-action span both columns; "All N services"
+ *                      closes the section. Inactive bands stay in the HTML
+ *                      (hidden="until-found").
+ * Release 16 (4 Oct 2026) added SaaS explainer videos to Brand (six 2-column
+ * tiles at xl, pairs of 3 from md, AI video no longer a phone banner) and AI
+ * automation to Build.
  * The brand block leads its band (not trailing) so the two colour words
  * "ai video" and "brand" never sit side by side and read as one phrase.
  */
@@ -60,23 +65,25 @@ const SPAN: Record<ServiceSlug, { cls: string; md: number; xl: number; media?: s
   "performance-marketing": { cls: "md:col-span-4 xl:col-span-4", md: 4, xl: 4 },
   "social-media-marketing": { cls: "md:col-span-3 xl:col-span-3", md: 3, xl: 3 },
   seo: { cls: "md:col-span-3 xl:col-span-3", md: 3, xl: 3 },
-  branding: { cls: "md:col-span-4 xl:col-span-4", md: 4, xl: 4 },
-  "packaging-design": { cls: "md:col-span-2 xl:col-span-2", md: 2, xl: 2 },
-  "video-production": { cls: "md:col-span-2 xl:col-span-2", md: 2, xl: 2 },
-  "ai-video-production": {
-    cls: "col-span-2 md:col-span-2 xl:col-span-2",
-    md: 2,
-    xl: 2,
-    // a 2:1 banner on phones instead of a full-width square (beats the module's aspect-ratio: 1)
-    media: "max-md:aspect-[2/1]!",
-  },
+  branding: { cls: "md:col-span-4 xl:col-span-2", md: 4, xl: 2 },
+  "packaging-design": { cls: "md:col-span-3 xl:col-span-2", md: 3, xl: 2 },
+  "video-production": { cls: "md:col-span-3 xl:col-span-2", md: 3, xl: 2 },
+  "ai-video-production": { cls: "md:col-span-3 xl:col-span-2", md: 3, xl: 2 },
+  "saas-explainer-videos": { cls: "md:col-span-3 xl:col-span-2", md: 3, xl: 2 },
   "web-development": { cls: "md:col-span-4 xl:col-span-5", md: 4, xl: 5 },
   "ecommerce-development": { cls: "md:col-span-3 xl:col-span-5", md: 3, xl: 5 },
   "ui-ux-design": { cls: "md:col-span-3 xl:col-span-3", md: 3, xl: 3 },
-  "crm-development": { cls: "md:col-span-3 xl:col-span-4", md: 3, xl: 4 },
-  "custom-software-development": { cls: "md:col-span-3 xl:col-span-5", md: 3, xl: 5 },
-  "app-development": { cls: "md:col-span-3 xl:col-span-4", md: 3, xl: 4 },
-  "it-support": { cls: "md:col-span-3 xl:col-span-5", md: 3, xl: 5 },
+  "crm-development": { cls: "md:col-span-2 xl:col-span-4", md: 2, xl: 4 },
+  "custom-software-development": { cls: "md:col-span-2 xl:col-span-5", md: 2, xl: 5 },
+  "ai-automation": {
+    cls: "col-span-2 md:col-span-2 xl:col-span-3",
+    md: 2,
+    xl: 3,
+    // build's odd one out on phones: a 2:1 banner instead of a full-width square (beats the module's aspect-ratio: 1)
+    media: "max-md:aspect-[2/1]!",
+  },
+  "app-development": { cls: "md:col-span-3 xl:col-span-3", md: 3, xl: 3 },
+  "it-support": { cls: "md:col-span-3 xl:col-span-3", md: 3, xl: 3 },
 };
 const XL_COL = 92; // (1280 − 11 × 16) / 12
 

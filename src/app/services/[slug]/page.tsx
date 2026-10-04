@@ -15,6 +15,12 @@
  * Renders any service in services.ts (looks/meta fall back per pillar).
  * JSON-LD: Service (+ OfferCatalog of the deliverables), BreadcrumbList
  * (PageHero), FAQPage (FAQ).
+ * A service with a published price (`pricing`: release 16, SaaS explainer
+ * videos) gets the price line and a WhatsApp-first pair of buttons in the
+ * hero, the #pricing block and two Offers (INR, AED) on its Service. SaaS
+ * explainer videos also show their films first: the #videos showcase, then
+ * #pricing, the usual sections and the proof as a row of links (as
+ * e-commerce's #stores), with one VideoObject per film that plays in full.
  */
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
@@ -34,14 +40,18 @@ import { ProcessBand } from "@/app/services/_components/ProcessBand";
 import { ServiceWork } from "@/app/services/_components/ServiceWork";
 import { ServiceFaq } from "@/app/services/_components/ServiceFaq";
 import { EcommerceShowcase } from "@/components/showcase/EcommerceShowcase";
+import { SaasVideoShowcase } from "@/components/showcase/SaasVideoShowcase";
+import { PriceBlock, packTopic } from "@/app/services/_components/PriceBlock";
 import { realStores } from "@/content/showcase/ecommerce";
+import { saasVideos } from "@/content/showcase/saas-videos";
 import { BrandStudiesStrip } from "@/components/brand-studies/BrandStudiesStrip";
 import { brandStudies } from "@/content/brand-studies";
 import { getService, services } from "@/content/services";
 import { pillars, site } from "@/content/site";
 import type { Service } from "@/content/types";
 import { postsForService } from "@/lib/blog";
-import { buildMetadata, serviceJsonLd, SITE_URL } from "@/lib/seo";
+import { buildMetadata, hostedVideoJsonLd, serviceJsonLd, serviceOffersJsonLd, SITE_URL } from "@/lib/seo";
+import { aed, countWord, inr } from "@/lib/price";
 import { serviceIndexable } from "@/lib/gates";
 import { cn } from "@/lib/cn";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -86,6 +96,7 @@ const CTA: Record<Service["pillar"], string> = {
 
 function serviceSchema(service: Service) {
   const path = `/services/${service.slug}`;
+  const pricing = service.pricing;
   return {
     ...serviceJsonLd({ name: service.name, description: service.summary, path }),
     "@id": `${SITE_URL}${path}#service`,
@@ -98,8 +109,40 @@ function serviceSchema(service: Service) {
         itemOffered: { "@type": "Service", name: d.title, description: d.body },
       })),
     },
+    // the published "from" price, the same numbers the #pricing block prints
+    ...(pricing
+      ? {
+          offers: serviceOffersJsonLd({
+            path,
+            offerName: `${pricing.name}: ${countWord(pricing.units)} ${inSentence(service.name)}`,
+            pricing,
+          }),
+        }
+      : {}),
   };
 }
+
+/** The Xale product films that play in full on the SaaS explainer videos page (VideoObject on that page only) */
+function filmSchema(service: Service) {
+  if (service.slug !== "saas-explainer-videos") return [];
+  const path = `/services/${service.slug}`;
+  return saasVideos.map((v) =>
+    hostedVideoJsonLd({
+      path,
+      id: v.id,
+      name: v.title,
+      description: v.description,
+      thumbnailUrl: v.thumb,
+      contentUrl: v.full.src,
+      uploadDate: v.full.uploadDate,
+      seconds: v.full.seconds,
+      width: v.full.width,
+      height: v.full.height,
+    }),
+  );
+}
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default async function ServicePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
@@ -109,10 +152,13 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const pillar = pillars[service.pillar];
   const look = lookFor(service);
   const posts = postsForService(service.slug, 3);
+  const pricing = service.pricing;
+  const saas = service.slug === "saas-explainer-videos";
+  const films = filmSchema(service);
 
   return (
     <>
-      <JsonLd data={serviceSchema(service)} />
+      <JsonLd data={films.length ? [serviceSchema(service), ...films] : serviceSchema(service)} />
 
       {/* 1 — Hero + work wall */}
       <PageHero
@@ -125,23 +171,62 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         kicker={service.h1}
         size="poster"
         summary={<p>{service.summary}</p>}
+        // a published price: from md too, the price line and the buttons come before the capsule (first laptop screen)
+        actionsFirst={Boolean(pricing)}
         actions={
-          <>
-            <Button href="/contact" size="lg" arrow>
-              Start a project
-            </Button>
-            <Button href={whatsappHref(inSentence(service.name))} variant="glass" size="lg">
-              <span className="flex items-center gap-2">
-                <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
-              </span>
-            </Button>
-          </>
+          pricing ? (
+            // a published price: the price line in the first phone screen, then WhatsApp first with the pack message
+            <>
+              <p className="w-full text-pretty">
+                <span className="block text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] font-semibold leading-tight tracking-[-0.02em] text-fg">
+                  {cap(countWord(pricing.units))} {pricing.unitName} from {inr(pricing.from.inr)}
+                </span>
+                <span className="mt-1.5 block text-[0.9375rem] leading-snug text-fg-2">
+                  From {aed(pricing.from.aed)} in the UAE and GCC. Lengths, formats and dates are agreed in your brief.
+                </span>
+              </p>
+              <Button href={whatsappHref(packTopic(service, pricing))} size="lg" data-track-location="hero">
+                <span className="flex items-center gap-2">
+                  <SocialIcon name="whatsapp" className="size-4" /> Book the {pricing.units}-video pack
+                </span>
+              </Button>
+              {saas ? (
+                <Button href="#videos" variant="glass" size="lg">
+                  Watch the {saasVideos.length} videos
+                </Button>
+              ) : (
+                <Button href="/contact" variant="glass" size="lg" arrow>
+                  Start a project
+                </Button>
+              )}
+            </>
+          ) : (
+            <>
+              <Button href="/contact" size="lg" arrow>
+                Start a project
+              </Button>
+              <Button href={whatsappHref(inSentence(service.name))} variant="glass" size="lg">
+                <span className="flex items-center gap-2">
+                  <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
+                </span>
+              </Button>
+            </>
+          )
         }
       >
         <div className="container-x hero-fade" style={{ "--d": "0.55s" } as CSSProperties}>
           <HeroWall look={look} />
         </div>
       </PageHero>
+
+      {/* SaaS explainer videos: the films first (proof before prose), then the price */}
+      {saas && (
+        <SaasVideoShowcase
+          id="videos"
+          priceLine={pricing ? `${cap(countWord(pricing.units))} like these start at ${inr(pricing.from.inr)}.` : undefined}
+        />
+      )}
+      {pricing && <PriceBlock service={service} pricing={pricing} look={look} />}
 
       {/* 2 — Overview + targets + tools */}
       <ServiceOverview service={service} look={look} />
@@ -152,13 +237,15 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       {/* 4 — Process */}
       <ProcessBand steps={service.process} look={look} />
 
-      {/* 5 — Proof + industries (e-commerce: the live stores showcase) */}
+      {/* 5 — Proof + industries (e-commerce: the live stores showcase; SaaS videos: the showcase above) */}
       {service.slug === "ecommerce-development" ? (
         <>
           <EcommerceShowcase id="stores" />
           {/* every store card links its own project page (showcase patch); the row names the rest */}
           <ServiceWork service={service} linksOnly skipHrefs={realStores.flatMap((st) => (st.href ? [st.href] : []))} />
         </>
+      ) : saas ? (
+        <ServiceWork service={service} linksOnly />
       ) : (
         <ServiceWork
           service={service}
@@ -208,8 +295,17 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       {/* 7 — FAQ + related services */}
       <ServiceFaq service={service} />
 
-      {/* 8 — CTA */}
-      <CTABand title={CTA[service.pillar]} />
+      {/* 8 — CTA (a published price: the pack's own WhatsApp message, line and brief form, as in the hero and #pricing) */}
+      <CTABand
+        title={saas ? "Let's show your product working." : CTA[service.pillar]}
+        {...(pricing
+          ? {
+              lead: `${cap(countWord(pricing.units))} ${pricing.unitName} from ${inr(pricing.from.inr)}, or from ${aed(pricing.from.aed)} in the UAE and GCC, with lengths, formats and dates agreed in your brief. Tell us about your product and a strategist replies within one working day.`,
+              whatsappTopic: packTopic(service, pricing),
+              contactHref: `/contact?need=${service.pillar}`,
+            }
+          : {})}
+      />
     </>
   );
 }

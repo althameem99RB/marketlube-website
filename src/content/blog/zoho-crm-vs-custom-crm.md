@@ -13,7 +13,7 @@ industries: ["education", "real-estate"]
 
 > **Quick answer:** Pick Zoho CRM if your sales process is fairly standard, your team is small to mid-sized and you want to be live within weeks; for most small teams it is cheaper over three years. Pick a custom CRM when your workflow is distinctive, integrations are heavy, or per-seat fees across many users outgrow a one-time build.
 
-Full disclosure: we build [custom CRMs for businesses in Kerala and the GCC](/services/crm-development), and we still point some teams to Zoho. A CRM only pays for itself if your team uses it every day, and sometimes the product that already exists is the one they will use.
+Full disclosure: we build [custom CRMs](/services/crm-development), and we still point some teams to Zoho. A CRM only pays for itself if your team uses it every day, and sometimes the product that already exists is the one they will use.
 
 This comparison is meant to help you decide without a sales pitch. It covers what Zoho CRM includes, what "custom" really means in 2026, a three-year cost model with the assumptions shown, where Zoho clearly wins, and where a custom build earns its price.
 

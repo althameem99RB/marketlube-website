@@ -45,11 +45,13 @@ const SERVICE_FALLBACK: Record<ServiceSlug, string> = {
   "packaging-design": "Packaging Design",
   "video-production": "Video Production",
   "ai-video-production": "AI Video Production",
+  "saas-explainer-videos": "SaaS Explainer Videos",
   "web-development": "Web Development",
   "ecommerce-development": "E-commerce Development",
   "ui-ux-design": "UI/UX Design",
   "crm-development": "CRM Development",
   "custom-software-development": "Portals & Custom Software",
+  "ai-automation": "AI Automation",
   "app-development": "App Development",
   "it-support": "IT Support & Managed Services",
 };

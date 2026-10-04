@@ -19,15 +19,17 @@ import { FilmVideo } from "./FilmVideo";
 import { cn } from "@/lib/cn";
 import type { WorkSlide } from "@/lib/work-slides";
 import type { FilmItem } from "@/components/film/film-link";
-import { aiFilmById, mediaFilm } from "@/components/film/film-items";
+import { aiFilmById, mediaFilm, saasFilm } from "@/components/film/film-items";
+import { saasVideo } from "@/content/showcase/saas-videos";
 
 /** The film viewer's set on a service page: every film tile on it, in page order */
 export const SERVICE_FILMS = "service";
 
-/** The whole film a picture opens in the film viewer: an AI film, or one of our films (a reel or its still) */
+/** The whole film a picture opens in the film viewer: an AI film, one of our films (a reel or its still) or a Xale product film */
 export function picFilm(pic: Pic): FilmItem | undefined {
   if (pic.kind === "film") return aiFilmById(pic.id);
   if (pic.kind === "media" || pic.kind === "still") return mediaFilm(pic.id);
+  if (pic.kind === "motion") return saasFilm(saasVideo(pic.id));
   return undefined;
 }
 
@@ -135,6 +137,19 @@ export function PicFill({
           />
           {src && <FilmVideo src={src} className={fill} style={pos} />}
         </>
+      );
+    }
+    case "motion": {
+      const v = saasVideo(pic.id);
+      return (
+        <Image
+          src={v.poster}
+          alt={decorative ? "" : `${v.alt} (still from ${v.title}, a product film for Xale CRM)`}
+          fill
+          sizes={sizes}
+          className={fill}
+          style={pic.position ? { objectPosition: pic.position } : undefined}
+        />
       );
     }
     case "file":

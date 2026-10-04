@@ -13,7 +13,7 @@ industries: []
 
 > **Quick answer:** Choose a software development company on proof you can check: software it built that real people use today, the named people who will build yours, a written first version you can log in to within weeks, and a contract that assigns the code to you in writing. Walk away from vendors who show only mock-ups, won't name the team, quote a fixed price for a vague scope, or keep the code and cloud accounts in their own name.
 
-Full disclosure: we [build custom software, portals and CRMs for businesses in Kerala and the GCC](/services/custom-software-development), so we may be one of the companies on your shortlist. This guide ranks nobody, us included. It is the checklist we would want a buyer to use on any software vendor, and we are happy to be judged by it.
+Full disclosure: we [build custom software, portals and CRMs](/services/custom-software-development), so we may be one of the companies on your shortlist. This guide ranks nobody, us included. It is the checklist we would want a buyer to use on any software vendor, and we are happy to be judged by it.
 
 It is written for owners and managers in Kerala, the rest of India and the Gulf who are about to commission a CRM, an ERP, a portal or an internal tool. Indian law decides more of this than most buyers realise: who owns code that an outside firm writes, and who answers for the customer data a vendor handles. Every law, rule and figure below links to its source, read on 4 October 2026.
 

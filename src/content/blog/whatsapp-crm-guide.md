@@ -123,7 +123,7 @@ Click-to-WhatsApp ads skip the form, which is why they produce so many short, un
 5. **Prepare templates in advance.** Once the window closes, follow-ups need approved templates, so get them approved before the campaign launches.
 6. **Close the loop.** Mark leads as qualified, visited, won or lost, and send those outcomes back to Meta so the campaign learns which chats become customers.
 
-The ad side, from objectives to creative, is covered in our [Click-to-WhatsApp ads guide](/blog/click-to-whatsapp-ads-guide).
+Steps 1 and 2 are [WhatsApp automations](/services/ai-automation) that run on rules alone, so they are the first to set up. The ad side, from objectives to creative, is covered in our [Click-to-WhatsApp ads guide](/blog/click-to-whatsapp-ads-guide).
 
 ## What rules apply to WhatsApp marketing in India and the UAE?
 

@@ -72,7 +72,7 @@ For a course business, the same approach means a page for every course with its 
 Selling to institutions is a different job from selling to learners: fewer buyers, longer decisions, and a committee instead of a click. "How to sell edtech to schools" is one of the phrases Google suggests for edtech marketing, and the answer looks more like software sales than course marketing:
 
 - **Know the calendar.** Kerala's school year starts in June, so pitch new tools in the months before it, when schools and colleges plan the year ahead. Our [education marketing calendar for 2027](/blog/education-marketing-calendar-kerala) maps the season.
-- **Answer the buying questions in public.** Principals, managers and admissions heads search for comparisons, prices and "is this right for a school like ours" before they take a demo. A page for each of those questions, with a plain answer at the top, does more than a brochure.
+- **Answer the buying questions in public.** Principals, managers and admissions heads search for comparisons, prices and "is this right for a school like ours" before they take a demo. A page for each of those questions, with a plain answer at the top, does more than a brochure, and [a short product video of your platform](/services/saas-explainer-videos) does the same before the demo.
 - **Offer a pilot, then show its result.** One department or one batch for a term, with an agreed measure, is easier to approve than a full roll-out.
 - **Build trust signals institutions check:** named customers who agreed to be named, a data protection page, and who to call when something breaks.
 

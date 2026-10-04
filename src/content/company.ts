@@ -55,7 +55,16 @@ export const homeFaqs: FAQ[] = [
   {
     question: "What services does Marketlube offer?",
     answer:
-      "Everything a brand needs to grow, under one roof: performance marketing, social media, SEO, branding, packaging, video production, websites, e-commerce, UI/UX, custom CRMs and software. Most clients start with one service and add more as the numbers justify it.",
+      "Everything a brand needs to grow, under one roof: performance marketing, social media, SEO, branding, packaging, video production, AI films, SaaS explainer videos, websites, e-commerce, UI/UX, custom CRMs, software and AI automation. Most clients start with one service and add more as the numbers justify it.",
+  },
+  // Release 16 (critique §5: "ai digital marketing agency in calicut" is typed; the home page owns the Calicut
+  // agency query, so one hiring answer here, no title change). Each claim is on its service page; labels: only
+  // our own showcase is checked (FOUNDER-CHECKLIST R16-19), and "writes": an AI that talks to customers, like
+  // Xale's telecaller, says it is an AI and hands over (the AI automation page)
+  {
+    question: "How do you use AI in your marketing?",
+    answer:
+      "Where it pays, with a person in charge: AI films, each labelled AI-made on our showcase, SEO for AI search so ChatGPT and Google's AI Overviews can find and quote you, and AI automation on your own data, like the Xale AI our team built, which answers in Malayalam or English. A person approves anything AI writes for a customer before it goes out.",
   },
   {
     question: "How much does it cost to work with you?",

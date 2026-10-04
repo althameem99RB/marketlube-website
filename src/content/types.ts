@@ -20,6 +20,8 @@ export type ServiceSlug =
   | "packaging-design"
   | "video-production"
   | "ai-video-production"
+  // Release 16 (founder, 4 Oct 2026): short motion videos made from a software product's own screens
+  | "saas-explainer-videos"
   // Build
   | "web-development"
   | "ecommerce-development"
@@ -27,6 +29,8 @@ export type ServiceSlug =
   | "crm-development"
   // A10: renamed from "portal-development" before launch (next.config 308s the old path)
   | "custom-software-development"
+  // Release 16 (founder, 4 Oct 2026): workflow automation, with AI where it pays; Xale's AI is the proof
+  | "ai-automation"
   | "app-development"
   | "it-support";
 
@@ -82,6 +86,13 @@ export interface FAQ {
    * <details> but get no markup, because a pitch is not an informational answer.
    */
   informational?: true;
+  /**
+   * An in-answer link, as a Step's: the first `text` in `answer` links to
+   * `href` (<LinkedText>; a post that isn't public yet stays plain text
+   * until its day). FAQPage markup keeps the plain answer. The build fails
+   * if `answer` stops containing `text`.
+   */
+  link?: { text: string; href: string };
 }
 
 /**
@@ -105,7 +116,19 @@ export interface Step {
    * <LinkedText>, so the plain body stays plain wherever else it is read).
    * The build fails if `body` stops containing `text`.
    */
-  link?: { text: string; href: string };
+  link?: {
+    text: string;
+    href: string;
+    /**
+     * Deliverables only: the id of one of the Xale product films
+     * (content/showcase/saas-videos.ts) that already plays on the page. The
+     * link then opens that film in place, in the page's film viewer with its
+     * sound; `href` (the page the film lives on, with ?film=) is followed
+     * only without JS or with a modifier key, as a full page load. The build
+     * fails on an unknown id.
+     */
+    film?: string;
+  };
 }
 
 export interface Stat {
@@ -187,6 +210,33 @@ export interface Service {
   gateNote?: string;
   /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
   updated?: string;
+  /**
+   * A published "from" price (SaaS explainer videos only, founder, 4 Oct
+   * 2026: the first fixed pack price on a service page; the home FAQ's
+   * typical starting points are ranges). One source for the hero's price
+   * line, the #pricing block, the llms.txt line and the JSON-LD Offers;
+   * copy that names the price builds it from the same numbers
+   * (src/lib/price.ts), so a price change can't leave a stale figure.
+   */
+  pricing?: ServicePricing;
+}
+
+/**
+ * A fixed "from" price for a pack of work. Only the founder's own terms:
+ * whatever he hasn't set (length, formats, rounds of changes, delivery
+ * dates, tax) is agreed in the client's brief and never invented here.
+ */
+export interface ServicePricing {
+  /** "The three-video pack" */
+  name: string;
+  /** How many pieces the pack holds (3 videos) */
+  units: number;
+  /** The noun for one piece, plural ("videos") */
+  unitName: string;
+  /** Starting prices: rupees for India, dirhams for the UAE and GCC (a fixed round figure, never a live conversion) */
+  from: { inr: number; aed: number };
+  /** The founder's words and the date, for editors (never rendered) */
+  source: string;
 }
 
 /* ———————————————————————— Portfolio ———————————————————————— */

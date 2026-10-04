@@ -13,13 +13,13 @@ industries: ["education"]
 
 > **Quick answer:** Marketlube, a growth partner in Calicut, has published six education case studies. The headline results: 1,466 lead-form enquiries from Meta ads for Clarix Education, at ₹262 each on the ads that brought them in (Meta's count), plus a #2 Google ranking for "best bca colleges in kerala"; 50+ admissions from a 45-day Meta sprint for VONA School of Design, as our team reports; and 60+ videos a month for Skymark Education, also as our team reports. A Cambridge school, an online academy and Xale, our own education CRM, complete the six.
 
-A disclosure before anything else: these are our clients and our own product, and we sell [marketing for schools, colleges and consultancies](/industries/education). So every figure on this page carries a label saying who measured it, such as Meta's own count, our dated check, a public count anyone can repeat, or what our team reports. Where we don't have a number, we say so.
+A disclosure before anything else: these are our clients and a product built by the team behind Marketlube, and we sell [marketing for schools, colleges and consultancies](/industries/education). So every figure on this page carries a label saying who measured it, such as Meta's own count, our dated check, a public count anyone can repeat, or what our team reports. Where we don't have a number, we say so.
 
 Institutions ask us two things first. Who else have you done this for? And what actually happened? This page answers both for education, one client at a time: what we did, what changed and what we can't claim. Every section links to the full case study, with its screenshots, sources and dates.
 
 ## Which education brands has Marketlube worked with?
 
-Six, each with a published case study. Five are clients; one is a product from our own house.
+Six, each with a published case study. Five are clients; one is a product built by the team behind Marketlube.
 
 | Client | What it is | What we did | Result so far | Label |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ Six, each with a published case study. Five are clients; one is a product from o
 | [Skymark Education](/case-studies/skymark-education) | Study abroad consultancy, six offices in Kerala | Video and social creatives, Meta ads, a custom CRM, website design | 60+ video creatives a month; over ₹15 lakh of Meta ad spend | Reported by our team |
 | [DiYES International](/case-studies/diyes) | Cambridge school, Parassala, Trivandrum | The 2026-27 admissions landing page, ads and video | One page, three campaign-matched headlines, four places to enquire | Our check of the live page |
 | [TasHeel Moral Academy](/case-studies/tasheel-moral-academy) | Online Quran and Arabic academy | Strategy, social media, videos, ads | 39,064 Instagram followers on 29 Sep 2026, from about 300 | Public count; the start is reported |
-| [Xale CRM](/case-studies/xale) | Education CRM, our own product | Built by the team behind Marketlube, then grown through search | 1,000+ users and 5 lakh+ leads | Xale's own figures, October 2026 |
+| [Xale CRM](/case-studies/xale) | Education CRM made by Xale Private Limited | Built by the team behind Marketlube, then grown through search | 1,000+ users and 5 lakh+ leads | Xale's own figures, October 2026 |
 
 A note on that last row. Xale's website lists the institutions that use it, such as Adi Group of Institutions, Sterling Study Abroad and Grow Learn. They are customers of the CRM, not clients of Marketlube's marketing, and we never present them as ours. Skymark and Clarix are both: they use Xale, and we market them.
 

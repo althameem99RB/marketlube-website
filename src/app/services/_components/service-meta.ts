@@ -42,10 +42,18 @@ const RELATED: Partial<Record<Slug, Slug[]>> = {
   branding: ["packaging-design", "web-development", "social-media-marketing"],
   "packaging-design": ["branding", "video-production", "ecommerce-development"],
   "video-production": ["social-media-marketing", "performance-marketing", "branding"],
+  // the films run as ads; software teams that want their own screens animated go to the SaaS videos page
+  "ai-video-production": ["video-production", "saas-explainer-videos", "performance-marketing"],
+  // the videos run as ads and reels; AI automation links here three times (a deliverable, its proof row and its
+  // hero films), so this page links back (product video plan §2.9), in place of UI/UX design
+  "saas-explainer-videos": ["performance-marketing", "social-media-marketing", "ai-automation"],
   "web-development": ["seo", "ui-ux-design", "ecommerce-development"],
   "ecommerce-development": ["performance-marketing", "seo", "web-development"],
   "ui-ux-design": ["app-development", "web-development", "crm-development"],
-  "crm-development": ["performance-marketing", "app-development", "web-development"],
+  // AI automation in place of app development (gated): the work around a CRM
+  "crm-development": ["performance-marketing", "ai-automation", "web-development"],
+  "custom-software-development": ["ai-automation", "ui-ux-design", "saas-explainer-videos"],
+  "ai-automation": ["crm-development", "custom-software-development", "performance-marketing"],
   "app-development": ["ui-ux-design", "crm-development", "web-development"],
 };
 
@@ -99,6 +107,12 @@ const PROOF: Partial<Record<Slug, CaseStudySlug[]>> = {
   // A mobile website never stands in for an app: ZAJEL's app (UI designed, development supported) leads,
   // Xale (its Android counsellor app, listed in its own services) follows
   "app-development": ["zajel", "xale"],
+  // Release 16: the ten product films we made for Xale CRM (the case study's "Product videos" chapter)
+  "saas-explainer-videos": ["xale"],
+  // Release 16 (founder, 4 Oct 2026: Xale's AI is the proof): Xale (its AI and its 26 logged automation
+  // actions) leads; ReelsBuddy's ERP (workflows, never AI: C7) and DiYES's campaign-tagged enquiries (a
+  // published client lead flow, not AI) prove the workflow side without listing the service themselves
+  "ai-automation": ["xale", "reelsbuddy", "diyes"],
   // DiYES and VONA list these services themselves; naming them here puts them first in the links.
   // VONA leads on Meta ads: its sprint figures (reported by our team) are the clearest ads result we publish.
   // Clarix next (4 Oct 2026): the one ads result read from the ad account itself, Meta's counts in its Ads
@@ -144,7 +158,13 @@ export interface ProofLink {
 
 /** Showcase pages that prove a service, listed with its other case studies */
 export const MORE_PROOF: Partial<Record<Slug, ProofLink[]>> = {
-  "video-production": [{ href: "/ai-videos", label: "AI videos" }],
+  "video-production": [
+    { href: "/ai-videos", label: "AI videos" },
+    // motion videos made from a software product's own screens have their own page (release 16)
+    { href: "/services/saas-explainer-videos#videos", label: "SaaS product videos" },
+  ],
+  // Xale AI and the WhatsApp automation, shown working in the films we made for Xale CRM
+  "ai-automation": [{ href: "/services/saas-explainer-videos#videos", label: "Xale's product films" }],
   "web-development": [{ href: "/services/ecommerce-development#stores", label: "Stores we've built" }],
 };
 
@@ -160,12 +180,12 @@ export const PILLAR_COPY: Record<PillarKey, { line: string; body: string }> = {
     body: "Ads, content and search run as one demand engine and are tracked from the first click to the closed sale, whether you sell in rupees, dirhams or riyals.",
   },
   brand: {
-    line: "Branding, packaging design, video & AI video production",
+    line: "Branding, packaging design, video, AI video & SaaS explainer videos",
     body: "Strategy, identity, packs and films from one team in Calicut, so your logo, your shelf and your reels look like the same company in Kerala and the Gulf.",
   },
   build: {
-    line: "Websites, e-commerce, UI/UX, CRMs, portals, apps & IT support",
-    body: "Websites, stores, product design, CRMs, portals and apps engineered in-house to be fast, search-ready and wired into the way your team actually sells, plus the IT support that keeps them running.",
+    line: "Websites, e-commerce, UI/UX, CRMs, portals, AI automation, apps & IT support",
+    body: "Websites, stores, product design, CRMs, portals, automations and apps engineered in-house to be fast, search-ready and wired into the way your team actually sells, plus the IT support that keeps them running.",
   },
 };
 

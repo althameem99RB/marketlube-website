@@ -35,7 +35,7 @@ export const categoryMeta: Record<BlogCategory, CategoryMeta> = {
       "Social media and video guides for India and Gulf brands: reels formats, content calendars, creators and short-form video that turns views into sales.",
     fallback:
       "Formats, hooks, content calendars and production notes for social media and short-form video that earns attention in Kerala and across the GCC.",
-    services: ["social-media-marketing", "video-production"],
+    services: ["social-media-marketing", "video-production", "saas-explainer-videos"],
   },
   "seo-and-ai-search": {
     kicker: "Rank on Google, the map pack and AI answers",
@@ -67,7 +67,7 @@ export const categoryMeta: Record<BlogCategory, CategoryMeta> = {
       "CRM and automation guides for sales teams in India and the Gulf: WhatsApp CRM, lead routing, follow-up rules and when a custom CRM beats off-the-shelf.",
     fallback:
       "How sales teams in Kerala and the Gulf stop losing enquiries after the ad click, with WhatsApp CRMs, lead routing, follow-up rules and custom software.",
-    services: ["crm-development"],
+    services: ["crm-development", "ai-automation"],
   },
   playbooks: {
     kicker: "Marketing playbooks by industry, season and market",

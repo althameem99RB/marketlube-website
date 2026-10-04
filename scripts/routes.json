@@ -73,6 +73,8 @@
   "/services/ai-video-production",
   "/services/it-support",
   "/services/custom-software-development",
+  "/services/saas-explainer-videos",
+  "/services/ai-automation",
   "/ai-videos",
   "/case-studies",
   "/case-studies/xale",
@@ -155,5 +157,7 @@
   "/blog/education-consultancy-marketing-strategy",
   "/blog/edtech-marketing-strategy-india",
   "/blog/education-marketing-calendar-kerala",
-  "/blog/convert-enquiries-into-admissions"
+  "/blog/convert-enquiries-into-admissions",
+  "/blog/saas-explainer-video-examples",
+  "/blog/ai-automation-cost-india"
 ]

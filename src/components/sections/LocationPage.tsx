@@ -566,8 +566,10 @@ export function LocationPage({ location: loc }: { location: Location }) {
                 stagger={0.05}
                 className={cn(
                   "mt-6 grid gap-x-3 max-sm:border-b max-sm:border-line sm:mt-10 sm:grid-cols-2 sm:gap-y-10 md:mt-12 lg:grid-cols-3",
-                  // three services (Dubai): one row of three from sm, no hole at 640–1023
+                  // three services: one row of three from sm, no hole at 640–1023
                   services.length === 3 && "sm:grid-cols-3",
+                  // four (Dubai) or eight (Kerala): rows of four from lg, so no card sits alone on the last row
+                  services.length % 4 === 0 && "lg:grid-cols-4",
                 )}
               >
                 {services.map((svc, i) => (

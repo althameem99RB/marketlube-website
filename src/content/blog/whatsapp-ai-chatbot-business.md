@@ -7,13 +7,13 @@ tags: ["whatsapp", "ai-chatbot", "whatsapp-business-api", "meta", "crm", "kerala
 keyword: "whatsapp ai chatbot for business"
 author: "althameem-ali"
 cover: { from: "#1f48ff", to: "#4cc9ff", motif: "wave" }
-services: ["crm-development", "performance-marketing"]
+services: ["crm-development", "performance-marketing", "ai-automation"]
 industries: ["real-estate", "education"]
 ---
 
 > **Quick answer:** Yes, a business can run its own AI assistant on WhatsApp in 2026, answering its own customers about its own products, bookings and orders. What Meta banned from 15 January 2026 is general-purpose AI assistants offered as the product itself, except where the law forces Meta to allow them, and India is not one of those places. Whatever you build must message only people who opted in, offer a quick route to a person, and keep chat data out of anyone else's model training.
 
-Full disclosure: we build [WhatsApp CRMs and the AI features around them](/services/crm-development) for sales teams in Kerala and the GCC, so we sell part of what this guide discusses. We also tell small businesses when Meta's own tools in the WhatsApp Business app will do the job without us.
+Full disclosure: we build [WhatsApp CRMs](/services/crm-development), and the team behind Marketlube built Xale, whose WhatsApp inbox this guide uses as an example, so we sell part of what this guide discusses. We also tell small businesses when Meta's own tools in the WhatsApp Business app will do the job without us.
 
 This guide covers what Meta's 2026 rules say, the three ways to put AI on a WhatsApp number, which enquiries belong with a bot or a person, the cost since 1 October 2026, and the data rules in India and the Gulf. It is our reading of public documents, checked on 4 October 2026, not legal advice.
 
@@ -53,7 +53,7 @@ There are three practical routes to AI on a WhatsApp number.
 
 **2. A bot from your WhatsApp provider or Meta's agent platform.** On the API, many WhatsApp providers sell chatbot builders, and Meta's [Business Agent Platform](https://about.fb.com/news/2026/06/meta-business-agent/) "works alongside" the Business Platform for larger businesses (3 June 2026). Quick to set up, but the bot knows only what you load into it.
 
-**3. A custom assistant connected to your CRM.** It answers from your live data (unit availability, intake dates, application status), follows your qualification rules and hands off into your own pipeline. It takes a build, which our [guide to adding LLMs to business software](/blog/llm-integration-guide) explains.
+**3. A custom assistant connected to your CRM.** It answers from your live data (unit availability, intake dates, application status), follows your qualification rules and hands off into your own pipeline. It takes a build, which our [guide to adding LLMs to business software](/blog/llm-integration-guide) explains, and it is the kind of build our [AI automation](/services/ai-automation) service covers, with a person taking over whenever a chat needs judgement.
 
 | | Meta's agent in the app | Provider or platform bot | Custom assistant on your CRM |
 |---|---|---|---|

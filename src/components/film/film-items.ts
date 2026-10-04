@@ -13,6 +13,7 @@ import { aiVideoCategories, aiVideos, FILM_SIZE, isLiveAiVideo, type AiVideo } f
 import { cldFilm, cldPoster, media, type MediaKey } from "@/content/media";
 import type { CaseReel } from "@/content/case-studies";
 import type { Film } from "@/content/films";
+import { SAAS_VIDEO_CLIENT, type SaasVideo } from "@/content/showcase/saas-videos";
 import type { WorkSlide } from "@/lib/work-slides";
 import type { FilmItem } from "./film-link";
 
@@ -110,6 +111,16 @@ export function siteFilm(f: Film, name: { title: string; line?: string; ai?: str
   };
 }
 
+/**
+ * One of the Xale product films (content/showcase/saas-videos.ts), whole and
+ * with its sound and captions: the same item on every page that plays it
+ * (the SaaS explainer videos showcase, the hero walls, the Xale case study),
+ * so its ?film= id never changes. No AI label: designed motion graphics.
+ */
+export function saasFilm(v: SaasVideo): FilmItem {
+  return caseReelFilm(v, SAAS_VIDEO_CLIENT);
+}
+
 /** The film a piece of the work feed opens (src/lib/work-slides.ts): an AI film, or one of our Cloudinary films */
 export function slideFilm(s: Pick<WorkSlide, "id" | "mediaKey">): FilmItem | undefined {
   if (s.id.startsWith("f:")) return aiFilmById(s.id.slice(2));
@@ -132,9 +143,17 @@ export const filmSlug = (s: string) =>
  * is the case study's client, first in the viewer's line.
  */
 export function caseReelFilm(r: CaseReel, who: string): FilmItem {
-  const base = { id: filmSlug(r.title), title: r.title, poster: r.poster };
+  const base = { id: r.id ?? filmSlug(r.title), title: r.title, poster: r.poster };
   if (r.full) {
-    return { ...base, line: `${who} · ${r.meta}`, src: r.full.src, width: r.full.width, height: r.full.height, seconds: r.full.seconds };
+    return {
+      ...base,
+      line: `${who} · ${r.meta}`,
+      src: r.full.src,
+      width: r.full.width,
+      height: r.full.height,
+      seconds: r.full.seconds,
+      ...(r.full.captions ? { captions: r.full.captions } : {}),
+    };
   }
   const w = r.watch;
   if (w) {

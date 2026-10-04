@@ -13,7 +13,7 @@ industries: ["real-estate", "education"]
 
 > **Quick answer:** Lead scoring gives every enquiry a number so your team calls the likeliest buyers first. AI, or predictive, scoring learns those numbers from your own won and lost deals, but only once you have enough of them: Microsoft's model needs 40 qualified and 40 disqualified leads, Salesforce's 1,000 leads with 120 converted, and Meta's bidding on CRM stages 200 leads a month. Below those volumes, a simple rules-based score in a spreadsheet works better.
 
-Full disclosure: we build [CRMs with scoring, routing and follow-up rules](/services/crm-development) for sales teams in Kerala and the GCC, so we have a stake in this. Our position is still the cautious one: start with rules, and switch to a predictive model only when your volume clears the vendors' own minimums.
+Full disclosure: we build [CRMs with routing and follow-up rules](/services/crm-development), so we have a stake in this. Our position is still the cautious one: start with rules, and switch to a predictive model only when your volume clears the vendors' own minimums.
 
 This guide explains what scoring is, how much data each AI option needs, which signals matter for Kerala and Gulf leads, how to build and test a first model in a spreadsheet, and how scores can feed your Meta and Google bidding.
 
@@ -110,7 +110,7 @@ The practical version: send one stage that happens often enough (qualified, or s
 
 - **Bias you didn't intend.** A model that learns "leads from this district rarely buy" will deprioritise everyone from that district, including the ones who would have. Review which signals drive the score, and keep sensitive traits out of it entirely.
 - **Stale models.** A score built on last year's launch will misjudge this year's buyers. Retrain or re-weight on a schedule, and after any big change in product, price or campaign mix.
-- **Ignoring low scores.** Low means "later", not "never". Put low-scoring leads into an automated nurture sequence and let a reply bring them back up the list.
+- **Ignoring low scores.** Low means "later", not "never". Put low-scoring leads into an [automated nurture sequence](/services/ai-automation) and let a reply bring them back up the list.
 - **Garbage outcomes.** If salespeople close leads as "lost" to clear their queue, the model learns that good leads are bad. Make the loss reason a required choice from a short list.
 - **Purpose and accuracy under DPDP.** India's [Digital Personal Data Protection Act](https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf) requires a business to ensure the "completeness, accuracy and consistency" of personal data likely to be used to make a decision that affects the person, or shared with another business (section 8(3)). From May 2027 the Rules also require consent notices that spell out each purpose. Make sure your notice covers using enquiry data to prioritise follow-up and, if you send it to ad platforms, to improve advertising.
 

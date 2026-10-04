@@ -1100,6 +1100,8 @@ const WORD_EM: Record<string, number> = {
   "ai video": 3.52,
   portals: 3.19,
   "it support": 4.3,
+  saas: 2.21,
+  workflows: 4.58,
 };
 
 function LookFill({ f, j }: { f: Feature; j: number }) {
