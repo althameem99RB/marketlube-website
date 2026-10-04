@@ -8,7 +8,9 @@
  * InViewVideo budget, so it plays only while it's really on screen, never
  * under reduced motion / Save-Data, and never beside more than one other
  * video. No poster attribute: until the first frame paints the element is
- * transparent and the poster image shows through.
+ * transparent and the poster image shows through. At any width a press on
+ * the tile opens the whole film, with its sound, in the film viewer (the
+ * tile's link, HeroWall); this preview waits while the viewer is open.
  */
 import { useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { useVideoSlot } from "@/components/ui/InViewVideo";

@@ -73,7 +73,7 @@ export function ChipRail({
         onScroll={measure}
         role="group"
         aria-label="Filter by discipline"
-        className="flex gap-0.5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-0.5 overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ maskImage: fade, WebkitMaskImage: fade }}
       >
         {options.map((o) => {

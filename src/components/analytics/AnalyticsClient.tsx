@@ -32,6 +32,10 @@
  *     ending, services are the need picks grow / brand / build / not-sure,
  *     budget is "not-given"). Clicks are proxies: a lead is a submitted
  *     form, a WhatsApp conversation or a call (SEO-PRACTICES §9).
+ *     Window "ml:film" (fired by the film viewer, FilmViewerHost, for every
+ *     film it shows) → film_open { film_id, film_set, method: click | link |
+ *     next | previous | swipe | key, page_path }: "link" is a shared
+ *     ?film= link opening its film.
  *  4. window.mlConsent.open() — and any [data-consent-open] element — shows
  *     the banner again so a visitor can change their mind.
  * All of it runs only on the canonical host (`host`, from the server).
@@ -236,6 +240,17 @@ export function AnalyticsClient({ host, ga4Id, clarityId }: { host: string; ga4I
       if (granted()) window.clarity?.("event", "lead");
     };
 
+    /** The film viewer showed a film (opened from a tile or a shared link, or moved to) */
+    const onFilm = (e: Event) => {
+      const d = ((e as CustomEvent).detail ?? {}) as { id?: unknown; set?: unknown; how?: unknown };
+      track("film_open", {
+        film_id: String(d.id ?? "").slice(0, 100),
+        film_set: String(d.set ?? "").slice(0, 100),
+        method: String(d.how ?? ""),
+        page_path: window.location.pathname,
+      });
+    };
+
     /** The contact form handed a brief to WhatsApp (WhatsApp mode): intent, never generate_lead */
     const onHandoff = (e: Event) => {
       const d = ((e as CustomEvent).detail ?? {}) as { location?: unknown };
@@ -247,11 +262,13 @@ export function AnalyticsClient({ host, ga4Id, clarityId }: { host: string; ga4I
     window.addEventListener(CONSENT_EVENT, onConsent);
     window.addEventListener("ml:lead", onLead);
     window.addEventListener("ml:whatsapp", onHandoff);
+    window.addEventListener("ml:film", onFilm);
     document.addEventListener("click", onClick, { capture: true });
     return () => {
       window.removeEventListener(CONSENT_EVENT, onConsent);
       window.removeEventListener("ml:lead", onLead);
       window.removeEventListener("ml:whatsapp", onHandoff);
+      window.removeEventListener("ml:film", onFilm);
       document.removeEventListener("click", onClick, { capture: true });
     };
   }, [host, ga4Id, clarityId]);

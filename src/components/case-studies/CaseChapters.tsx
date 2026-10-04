@@ -14,8 +14,10 @@
  * FilmsChapter, FilmMat + FullFilm), `gallery` (a captioned row of stills,
  * GalleryChapter) and `pair` (two tall frames side by side on the mat).
  * Skymark adds `clip`: one muted landscape preview on the mat in place of
- * an image (ClipMat, its own ReelPlayer). A chapter may carry one text
- * `link` (an https one opens in a new tab).
+ * an image (ClipMat, its own ReelPlayer). Every reel, film and clip opens
+ * in the site-wide film viewer, the case study's films as one set (the
+ * client's name, `who`, leads the viewer's line). A chapter may carry one
+ * text `link` (an https one opens in a new tab).
  *
  * Phones (< 768): each chapter shows its first paragraph; the rest of the
  * copy and any bullet list fold behind one "Read more" row (native
@@ -109,7 +111,7 @@ const JUMP = "scroll-mt-[calc(var(--nav-h)+4.5rem)]";
  * (sr-only) inside the scroller.
  */
 const RAIL =
-  "relative no-scrollbar max-md:flex max-md:items-start max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]";
+  "relative no-scrollbar max-md:flex max-md:items-start max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]";
 const RAIL_ITEM = "max-md:w-[calc(100%-3.5rem)] max-md:shrink-0 max-md:snap-start";
 
 function RailBlock({
@@ -299,20 +301,20 @@ export function CaseChapters({ cs }: { cs: CaseStudy }) {
       const color = palette[full % palette.length];
       const flip = full % 2 === 1;
       full += 1;
-      return <FullChapter key={b.n} c={b.chapter} color={color} flip={flip} />;
+      return <FullChapter key={b.n} c={b.chapter} who={cs.name} color={color} flip={flip} />;
     }
     if (b.type === "reels") {
       // takes the next mat colour in the cycle, like a full chapter
       const color = palette[full % palette.length];
       const flip = full % 2 === 1;
       full += 1;
-      return <ReelsChapter key={b.n} c={b.chapter} color={color} flip={flip} />;
+      return <ReelsChapter key={b.n} c={b.chapter} who={cs.name} color={color} flip={flip} />;
     }
     if (b.type === "films") {
       // the films sit on the next mat colour in the cycle, like a full chapter
       const color = palette[full % palette.length];
       full += 1;
-      return <FilmsChapter key={b.n} c={b.chapter} color={color} />;
+      return <FilmsChapter key={b.n} c={b.chapter} who={cs.name} color={color} />;
     }
     if (b.type === "gallery") {
       return <GalleryChapter key={b.n} c={b.chapter} color={palette[(b.n + 1) % palette.length]} />;
@@ -332,7 +334,7 @@ export function CaseChapters({ cs }: { cs: CaseStudy }) {
             const color = palette[full % palette.length];
             const flip = full % 2 === 1;
             full += 1;
-            return <FullChapter key={c.title} c={c} color={color} flip={flip} railed />;
+            return <FullChapter key={c.title} c={c} who={cs.name} color={color} flip={flip} railed />;
           })}
         </RailBlock>
       );
@@ -479,11 +481,14 @@ function ChapterLink({ c }: { c: CaseChapter }) {
 
 function FullChapter({
   c,
+  who,
   color,
   flip,
   railed = false,
 }: {
   c: CaseChapter;
+  /** the case study's client (the film viewer's line) */
+  who: string;
   color: string;
   flip: boolean;
   /** a card in the phone rail: capture first, h3-size title (md up: unchanged) */
@@ -518,7 +523,7 @@ function FullChapter({
         <ChapterLink c={c} />
       </div>
       <div className={cn(s.rise, "lg:col-span-7", railed && "max-md:order-first")} style={i(1)}>
-        <Visual c={c} color={color} />
+        <Visual c={c} who={who} color={color} />
       </div>
     </InView>
   );
@@ -528,10 +533,11 @@ function FullChapter({
  * A chapter whose visual is a set of vertical ad creatives (VONA): the copy
  * beside the lead pair on its colour mat, then the other cuts as a titled
  * row. One ReelPlayer drives every preview in it (play in view, at most two
- * at once; reduced motion and Save-Data wait for a tap). Phones: copy, the
- * pair (two-up), then the other cuts as a swipe rail.
+ * at once; under reduced motion and Save-Data nothing plays on its own). A
+ * press opens the film in the film viewer. Phones: copy, the pair (two-up),
+ * then the other cuts as a swipe rail.
  */
-function ReelsChapter({ c, color, flip }: { c: CaseChapter; color: string; flip: boolean }) {
+function ReelsChapter({ c, who, color, flip }: { c: CaseChapter; who: string; color: string; flip: boolean }) {
   const reels = c.reels;
   if (!reels) return null;
   const id = chapterId(c);
@@ -551,7 +557,7 @@ function ReelsChapter({ c, color, flip }: { c: CaseChapter; color: string; flip:
             <ChapterLink c={c} />
           </div>
           <div className={cn(s.rise, "lg:col-span-7")} style={i(1)}>
-            <ReelMat reels={reels} color={color} ink={inkOn(color)} />
+            <ReelMat reels={reels} who={who} color={color} ink={inkOn(color)} />
             {/* no strip of other cuts (Big Deals' two films): the note sits under the pair */}
             {!reels.more?.length && reels.note ? (
               <p className="mt-3 max-w-[70ch] text-pretty text-[0.8125rem] leading-snug text-fg-3">{reels.note}</p>
@@ -561,7 +567,7 @@ function ReelsChapter({ c, color, flip }: { c: CaseChapter; color: string; flip:
         {reels.more?.length ? (
           <InView className={cn(s.reveal)}>
             <div className={s.rise}>
-              <ReelStrip reels={reels} id={id} color={color} />
+              <ReelStrip reels={reels} who={who} id={id} color={color} />
             </div>
           </InView>
         ) : null}
@@ -598,10 +604,10 @@ function WideHead({ c, color }: { c: CaseChapter; color: string }) {
  * Whole films (Bosq): the head, then the films across the chapter's colour
  * mat (FilmMat), each with its full film a tap away (FullFilm). One
  * ReelPlayer drives the previews: all three together from 768 px (they are
- * one set), one at a time on phones; reduced motion and Save-Data wait for
- * a tap.
+ * one set), one at a time on phones; under reduced motion and Save-Data
+ * nothing plays on its own. A press opens the film in the film viewer.
  */
-function FilmsChapter({ c, color }: { c: CaseChapter; color: string }) {
+function FilmsChapter({ c, who, color }: { c: CaseChapter; who: string; color: string }) {
   const films = c.films;
   if (!films) return null;
   const id = chapterId(c);
@@ -611,7 +617,7 @@ function FilmsChapter({ c, color }: { c: CaseChapter; color: string }) {
         <WideHead c={c} color={color} />
         <InView className={s.reveal}>
           <div className={s.rise}>
-            <FilmMat films={films} id={id} color={color} ink={inkOn(color)} />
+            <FilmMat films={films} who={who} id={id} color={color} ink={inkOn(color)} />
             {films.note ? (
               <p className="mt-3 max-w-[70ch] text-pretty text-[0.8125rem] leading-snug text-fg-3">{films.note}</p>
             ) : null}
@@ -675,7 +681,7 @@ function GalleryChapter({ c, color }: { c: CaseChapter; color: string }) {
 
 const MAT = "p-[clamp(0.75rem,2.6vw,2.25rem)]";
 
-function Visual({ c, color }: { c: CaseChapter; color: string }) {
+function Visual({ c, who, color }: { c: CaseChapter; who: string; color: string }) {
   const ink = inkOn(color);
 
   if (c.tile) {
@@ -710,7 +716,7 @@ function Visual({ c, color }: { c: CaseChapter; color: string }) {
     // one landscape preview on the mat (Skymark's conclave film); its own player: play in view, pause off screen
     return (
       <ReelPlayer>
-        <ClipMat clip={c.clip} color={color} ink={ink} />
+        <ClipMat clip={c.clip} who={who} color={color} ink={ink} />
       </ReelPlayer>
     );
   }

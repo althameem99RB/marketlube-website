@@ -2,12 +2,14 @@
 
 /**
  * Driver for a block of AI video tiles (the /ai-videos grid, the home rail).
- * Only tiles with a real film ([data-aiv-film]) have a <video>:
- * - mouse: a film plays muted while the pointer is on it;
- * - touch: the film nearest the middle of the screen plays;
- * - the full-tile toggle (tap / click / Enter) plays or pauses by hand, and
- *   is the only way anything plays under reduced motion;
- * - one film at a time across the page; paused in hidden tabs; the poster
+ * Only tiles with a real film ([data-aiv-film]) have a <video>, a short
+ * muted preview:
+ * - mouse: a preview plays while the pointer is on it;
+ * - touch: the preview nearest the middle of the screen plays;
+ * - a press on a tile opens the whole film, with sound, in the film viewer
+ *   (the tile's link, FilmViewerHost); nothing plays here while it is open;
+ * - reduced motion or Save-Data: no preview plays at all;
+ * - one preview at a time across the page; paused in hidden tabs; the poster
  *   shows until the video is really "playing" (preload="none" = no video
  *   bytes until then).
  * Also arms a one-time entrance per row of tiles (tiles sharing a top): only
@@ -16,6 +18,7 @@
  * content; a grid whose top is on screen still gets its lower rows).
  */
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+import { FILM_VIEWER_EVENT, filmViewerOpen } from "@/components/film/viewer-state";
 
 let current: HTMLVideoElement | null = null;
 
@@ -52,7 +55,7 @@ export function AiVideoPlayer({
     const root = ref.current;
     if (!root) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Save-Data (or reduced data): no preview starts by itself, on scroll or on hover; the tap toggle still plays one
+    // Save-Data (or reduced data): no preview starts by itself, on scroll or on hover
     const lessData =
       Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) ||
       window.matchMedia("(prefers-reduced-data: reduce)").matches;
@@ -109,18 +112,11 @@ export function AiVideoPlayer({
       const mouse = window.matchMedia("(hover: hover) and (pointer: fine)");
       const videoOf = new Map<HTMLElement, HTMLVideoElement>();
       const visible = new Set<HTMLElement>();
-      const heldPaused = new WeakSet<HTMLVideoElement>(); // paused by hand: no auto-restart until it leaves
-      let chosen: HTMLVideoElement | null = null; // started by hand: keeps playing while on screen
       let raf = 0;
 
       const pick = () => {
         raf = 0;
-        if (mouse.matches || reduce || lessData || document.hidden) return;
-        if (chosen) {
-          const tile = chosen.closest<HTMLElement>("[data-aiv-film]");
-          if (tile && visible.has(tile)) return;
-          chosen = null;
-        }
+        if (mouse.matches || reduce || lessData || document.hidden || filmViewerOpen()) return;
         const vw = window.innerWidth;
         const vh = window.innerHeight;
         let best: HTMLVideoElement | null = null;
@@ -137,7 +133,7 @@ export function AiVideoPlayer({
             best = videoOf.get(tile) ?? null;
           }
         }
-        if (best && !heldPaused.has(best)) {
+        if (best) {
           if (best !== current || best.paused) start(best);
         } else if (current && root.contains(current)) {
           halt(current);
@@ -152,11 +148,7 @@ export function AiVideoPlayer({
           for (const e of entries) {
             const tile = e.target as HTMLElement;
             if (e.isIntersecting) visible.add(tile);
-            else {
-              visible.delete(tile);
-              const v = videoOf.get(tile);
-              if (v) heldPaused.delete(v);
-            }
+            else visible.delete(tile);
           }
           schedule();
         },
@@ -165,57 +157,37 @@ export function AiVideoPlayer({
 
       for (const tile of films) {
         const v = tile.querySelector("video");
-        const btn = tile.querySelector("button");
         if (!v) continue;
         videoOf.set(tile, v);
         io.observe(tile);
-        v.addEventListener(
-          "playing",
-          () => {
-            tile.setAttribute("data-playing", "");
-            btn?.setAttribute("aria-pressed", "true");
-          },
-          { signal },
-        );
-        v.addEventListener(
-          "pause",
-          () => {
-            tile.removeAttribute("data-playing");
-            btn?.setAttribute("aria-pressed", "false");
-          },
-          { signal },
-        );
+        v.addEventListener("playing", () => tile.setAttribute("data-playing", ""), { signal });
+        v.addEventListener("pause", () => tile.removeAttribute("data-playing"), { signal });
         tile.addEventListener(
           "pointerenter",
           (e) => {
-            if (e.pointerType === "mouse" && !reduce && !lessData) start(v);
+            if (e.pointerType === "mouse" && !reduce && !lessData && !filmViewerOpen()) start(v);
           },
           { signal },
         );
         tile.addEventListener(
           "pointerleave",
           (e) => {
-            if (e.pointerType === "mouse" && chosen !== v) halt(v);
-          },
-          { signal },
-        );
-        btn?.addEventListener(
-          "click",
-          () => {
-            if (v.paused) {
-              heldPaused.delete(v);
-              chosen = v;
-              start(v);
-            } else {
-              heldPaused.add(v);
-              if (chosen === v) chosen = null;
-              halt(v);
-            }
+            if (e.pointerType === "mouse") halt(v);
           },
           { signal },
         );
       }
 
+      // the film viewer opening stops the preview; closing lets the middle one play again
+      window.addEventListener(
+        FILM_VIEWER_EVENT,
+        () => {
+          if (filmViewerOpen()) {
+            if (current && root.contains(current)) halt(current);
+          } else schedule();
+        },
+        { signal },
+      );
       window.addEventListener("scroll", schedule, { passive: true, capture: true, signal });
       window.addEventListener("resize", schedule, { passive: true, signal });
       document.addEventListener(

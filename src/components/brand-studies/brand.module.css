@@ -225,6 +225,8 @@
   .rows[data-phone="rail"] {
     flex-wrap: nowrap;
     overflow-x: auto;
+    /* sideways only: a vertical swipe on the rail is the page's (ui/SwipeRail) */
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     margin-inline: calc(var(--pad-l) * -1) calc(var(--pad-r) * -1);

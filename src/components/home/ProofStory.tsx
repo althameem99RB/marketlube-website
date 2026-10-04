@@ -195,8 +195,9 @@ export function ProofStory() {
           aria-label="Case studies"
           tabIndex={0}
           className={cn(
-            // phones: one swipe rail, edge to edge
-            "no-scrollbar relative flex snap-x snap-mandatory gap-[var(--rail-gap)] overflow-x-auto overscroll-x-contain",
+            // phones: one swipe rail, edge to edge; sideways only (overflow-y-hidden: the cards' entrance
+            // rise gave the y axis room to scroll, so a vertical swipe on it stuck; ui/SwipeRail)
+            "no-scrollbar relative flex snap-x snap-mandatory gap-[var(--rail-gap)] overflow-x-auto overflow-y-hidden overscroll-x-contain",
             "-ml-[var(--pad-l)] -mr-[var(--pad-r)] pl-[var(--pad-l)] pr-[var(--pad-r)] scroll-pl-[var(--pad-l)] scroll-pr-[var(--pad-r)]",
             "focus-visible:rounded-[4px]! focus-visible:shadow-none! focus-visible:outline-offset-[-2px]!",
             // md+: the grid

@@ -12,7 +12,9 @@
  * (scratchpad lenis-ab.js): settle after the last wheel event 570 → ~300 ms,
  * the page trails the wheel by ~40% less, and mouse-notch steps are still
  * smoothed ~7× vs native. 0.18+ starts to show the notches again.
- * Touch devices keep native scrolling (syncTouch off). Reduced motion turns
+ * Touch devices keep native scrolling (syncTouch off), and Lenis's touch
+ * listeners are passive (passiveTouch below), so a swipe never waits on
+ * script before the page moves. Reduced motion turns
  * wheel smoothing off entirely (Lenis only makes *programmatic* scrolls
  * instant on its own).
  */
@@ -146,6 +148,50 @@ const LENIS_OPTIONS: LenisOptions = {
 
 type Entry = { callback: ScrollCallback; priority: number };
 
+/** Lenis's touch input (its VirtualScroll: private in the types, a plain field at runtime) */
+type TouchInput = {
+  element: EventTarget;
+  onTouchStart: (e: TouchEvent) => void;
+  onTouchMove: (e: TouchEvent) => void;
+  onTouchEnd: (e: TouchEvent) => void;
+};
+
+/**
+ * A vertical swipe scrolls the page at once, wherever it starts (founder, 3 Oct 2026: the home
+ * case-study rail and the closing card "sticking" on an iPhone). Lenis listens to touchstart and
+ * touchmove on window with { passive: false }, only so it can cancel them (syncTouch, off here,
+ * or while it is stopped). A non-passive touch listener on window makes every touch wait for the
+ * main thread before the page may scroll (WebKit asks the page first, Chrome blocks too), so a
+ * swipe that lands while a section boots its movers or decodes a capture stuck under the finger.
+ * The same handlers go back on as passive listeners: Lenis still learns that a touch took over
+ * (it stops a running scrollTo), and a touch never waits on script. While Lenis is stopped (the
+ * menu sheet, a lightbox) a touch skips it, so it never tries to cancel a passive event: those
+ * layers scroll themselves (data-lenis-prevent) and html.lenis-stopped holds the page.
+ * Returns the undo (run it before lenis.destroy()).
+ */
+function passiveTouch(lenis: Lenis): () => void {
+  const vs = (lenis as unknown as { virtualScroll?: Partial<TouchInput> }).virtualScroll;
+  const el = vs?.element;
+  if (!el || !vs.onTouchStart || !vs.onTouchMove || !vs.onTouchEnd) return () => {};
+  const handlers: [string, (e: TouchEvent) => void][] = [
+    ["touchstart", vs.onTouchStart],
+    ["touchmove", vs.onTouchMove],
+    ["touchend", vs.onTouchEnd],
+  ];
+  const added: [string, EventListener][] = [];
+  for (const [type, fn] of handlers) {
+    el.removeEventListener(type, fn as EventListener, false);
+    const passive = ((e: TouchEvent) => {
+      if (!lenis.isStopped && !lenis.isLocked) fn(e);
+    }) as EventListener;
+    el.addEventListener(type, passive, { passive: true });
+    added.push([type, passive]);
+  }
+  return () => {
+    for (const [type, fn] of added) el.removeEventListener(type, fn, false);
+  };
+}
+
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis>();
   const callbacks = useRef<Entry[]>([]);
@@ -159,17 +205,20 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let inst: Lenis | undefined;
+    let undoTouch = () => {};
     // One clock across the switch from the shared loop to gsap.ticker
     // (their `time` arguments differ): Lenis only needs its deltas
     const tick = () => inst?.raf(performance.now());
     const cancel = afterPaint(() => {
       inst = new Lenis(LENIS_OPTIONS);
+      undoTouch = passiveTouch(inst);
       addTick(tick);
       setLenis(inst);
     });
     return () => {
       cancel();
       removeTick(tick);
+      undoTouch();
       inst?.destroy();
       setLenis(undefined);
     };

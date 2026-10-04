@@ -17,6 +17,8 @@ import { CTABand } from "@/components/sections/CTABand";
 import { ProjectGrid } from "@/components/cards/ProjectCard";
 import { Media } from "@/components/ui/Media";
 import { InViewVideo } from "@/components/ui/InViewVideo";
+import { FilmWatch } from "@/components/film/FilmWatch";
+import { mediaFilm } from "@/components/film/film-items";
 import { MockArt } from "@/components/art/MockArt";
 import { MockSheet } from "@/components/art/mock/MockStyles";
 import { Reveal } from "@/components/motion/Reveal";
@@ -144,9 +146,16 @@ export default async function ProjectPage({ params }: Params) {
         : "split";
 
   let coverNode: React.ReactNode;
+  // a film cover (and the reels beside it) opens whole, with its sound, in the film viewer: the page's films are one set
+  const coverFilm = cover.type === "media" && coverItem?.kind === "video" ? mediaFilm(cover.key) : undefined;
   if (cover.type === "mock") coverNode = <MockArt art={cover} sizes="(min-width: 1600px) 1600px, 100vw" priority />;
   else if (coverItem?.kind === "video")
-    coverNode = <InViewVideo id={cover.key} width={mode === "wide" ? 1080 : 540} className="absolute inset-0 size-full object-cover" />;
+    coverNode = (
+      <>
+        <InViewVideo id={cover.key} width={mode === "wide" ? 1080 : 540} className="absolute inset-0 size-full object-cover" />
+        {coverFilm && <FilmWatch film={coverFilm} set="work" label={coverItem.alt} text="Watch with sound" />}
+      </>
+    );
   else
     coverNode = (
       <Media
@@ -161,16 +170,15 @@ export default async function ProjectPage({ params }: Params) {
       ? projectReels(project)
           .filter((k) => !(cover.type === "media" && cover.key === k))
           .slice(0, 2)
-          .map((k) => (
-            <Image
-              key={k}
-              src={posterSrc(media[k])}
-              alt={media[k].alt}
-              fill
-              sizes="(min-width: 768px) 16vw, 40vw"
-              className="object-cover"
-            />
-          ))
+          .map((k) => {
+            const film = mediaFilm(k);
+            return (
+              <span key={k} className="contents">
+                <Image src={posterSrc(media[k])} alt={media[k].alt} fill sizes="(min-width: 768px) 16vw, 40vw" className="object-cover" />
+                {film && <FilmWatch film={film} set="work" label={media[k].alt} className="max-sm:bottom-2 max-sm:left-2 max-sm:px-3" />}
+              </span>
+            );
+          })
       : undefined;
   // a site we built that the capture run recorded: its home page scrolls at the top of the gallery
   // (a desktop frame and a phone), in place of the frozen captures of the same page (hscHomeLong and

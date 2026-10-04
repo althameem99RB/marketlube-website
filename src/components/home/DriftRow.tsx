@@ -59,7 +59,8 @@ export function DriftRow({
       aria-label={label}
       role={label ? "region" : undefined}
       className={cn(
-        "snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        // sideways only (overflow-y-hidden): a vertical swipe on the rail is the page's (ui/SwipeRail)
+        "snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         className,
       )}
     >

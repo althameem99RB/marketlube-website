@@ -5,8 +5,9 @@
  * while no caption column drops under 150 px, see TILE_MIN); below xl the
  * intro sits on top; phones get a swipeable rail of up to six.
  * Real films newest first (a daily rotating fresh head, two per client at
- * most); sample slots stay labelled as samples. Renders nothing when
- * src/content/ai-videos.ts is empty.
+ * most); sample slots stay labelled as samples. A tile opens its whole
+ * film, with sound, in the film viewer (the rail's films are one set).
+ * Renders nothing when src/content/ai-videos.ts is empty.
  */
 import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
@@ -107,7 +108,7 @@ export function AiVideosTeaser({ tabbed = false }: { tabbed?: boolean }) {
 
         <AiVideoPlayer className={narrow < row ? `${s.rail} md:@container ${NARROW_HIDE[narrow]}` : s.rail}>
           {items.map((v, i) => (
-            <AiVideoTile key={v.id} v={v} layout="rail" brief={false} extra={i >= row} index={i} />
+            <AiVideoTile key={v.id} v={v} set="home-ai-films" layout="rail" brief={false} extra={i >= row} index={i} />
           ))}
         </AiVideoPlayer>
       </div>

@@ -5,16 +5,18 @@
  *   a small "Sample · AI film coming soon" label and one big lowercase word,
  *   like the hero's word tiles. Not interactive.
  * - Film (`src`): poster first (next/image), a muted preload="none" <video>
- *   that <AiVideoPlayer> plays on hover / when centred, and a full-tile
- *   toggle button for touch, keyboard and reduced-motion users. With `full`,
- *   the caption links the whole film with sound (new tab).
+ *   that <AiVideoPlayer> plays on hover / when centred (a short preview, no
+ *   sound), and a full-tile link that opens the whole film, with its sound,
+ *   in the site-wide film viewer (`film`, film-link.ts; the films of the
+ *   block are one set, `set`, a swipe apart). "Watch the full film" in the
+ *   caption opens it too. Without JS either link opens the MP4 in a tab.
  *
  * Server component; the player and filter find tiles by data attributes.
  */
 import Image from "next/image";
 import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import {
   AI_VIDEO_RATIO,
   aiVideoCategories,
@@ -24,6 +26,8 @@ import {
   type AiVideoFormat,
 } from "@/content/ai-videos";
 import { getIndustry } from "@/content/industries";
+import { filmLink, type FilmLinkProps } from "@/components/film/film-link";
+import { aiFilm } from "@/components/film/film-items";
 import { cn } from "@/lib/cn";
 import { posterFor, previewSrc } from "./media";
 import s from "./ai-videos.module.css";
@@ -77,12 +81,15 @@ const SIZES: Record<"grid" | "rail", Record<AiVideoFormat, string>> = {
 
 export function AiVideoTile({
   v,
+  set,
   layout = "grid",
   extra = false,
   brief = true,
   index = 0,
 }: {
   v: AiVideo;
+  /** the film viewer's set: every tile of the block, a swipe apart */
+  set: string;
   /** position in its block (entrance stagger) */
   index?: number;
   layout?: "grid" | "rail";
@@ -94,6 +101,9 @@ export function AiVideoTile({
   const cat = aiVideoCategories[v.category];
   const live = isLiveAiVideo(v);
   const industry = live && v.industry ? getIndustry(v.industry) : undefined;
+  const film = live ? aiFilm(v) : undefined;
+  const link = film ? filmLink(film, set) : undefined;
+  const length = v.length ? formatLength(v.length) : undefined;
 
   return (
     <figure
@@ -103,7 +113,7 @@ export function AiVideoTile({
       data-extra={extra || undefined}
       style={{ "--r": AI_VIDEO_RATIO[v.format], "--bg": cat.bg, "--fg": cat.fg, "--i": index } as CSSProperties}
     >
-      {v.src ? <Film v={v} sizes={SIZES[layout][v.format]} /> : <Slot v={v} />}
+      {v.src ? <Film v={v} sizes={SIZES[layout][v.format]} link={link} length={length} /> : <Slot v={v} />}
 
       <figcaption className={s.caption}>
         <h3 className={s.title}>{v.title}</h3>
@@ -131,14 +141,14 @@ export function AiVideoTile({
           </span>
         </p>
         {live && v.tools?.length ? <p className={s.tools}>Made with {v.tools.join(", ")}</p> : null}
-        {live && v.full && (
-          <a href={v.full} target="_blank" rel="noopener noreferrer" className={s.fullLink}>
+        {link && (
+          <a {...link} className={s.fullLink}>
             <span className={s.fullLabel}>Watch the full film</span>
             <span className={s.fullTail}>
-              {v.length ? <span className={s.fullLength}>{formatLength(v.length)}</span> : null}
-              <ArrowUpRight aria-hidden className={s.fullIcon} strokeWidth={2} />
+              {length ? <span className={s.fullLength}>{length}</span> : null}
+              <Play aria-hidden className={s.fullIcon} fill="currentColor" strokeWidth={0} />
             </span>
-            <span className="sr-only">(with sound, opens in a new tab)</span>
+            <span className="sr-only">(with sound)</span>
           </a>
         )}
       </figcaption>
@@ -159,8 +169,8 @@ function Slot({ v }: { v: AiVideo }) {
   );
 }
 
-/** Poster + muted preview, driven by <AiVideoPlayer> */
-function Film({ v, sizes }: { v: AiVideo; sizes: string }) {
+/** Poster + muted preview, driven by <AiVideoPlayer>; the whole tile opens the film (`link`) */
+function Film({ v, sizes, link, length }: { v: AiVideo; sizes: string; link?: FilmLinkProps; length?: string }) {
   const poster = posterFor(v);
   const word = (v.word ?? aiVideoCategories[v.category].word).toLowerCase();
   return (
@@ -186,12 +196,13 @@ function Film({ v, sizes }: { v: AiVideo; sizes: string }) {
           tabIndex={-1}
         />
       </span>
-      <button type="button" className={s.toggle} aria-pressed="false" aria-label={`Play preview: ${v.title}`}>
-        <span aria-hidden className={s.chip}>
-          <Play className={s.iconPlay} fill="currentColor" strokeWidth={0} />
-          <Pause className={s.iconPause} fill="currentColor" strokeWidth={0} />
-        </span>
-      </button>
+      {link && (
+        <a {...link} className={s.toggle} aria-label={`Watch ${v.title}${length ? `, ${length}` : ""}, with sound`}>
+          <span aria-hidden className={s.chip}>
+            <Play fill="currentColor" strokeWidth={0} />
+          </span>
+        </a>
+      )}
     </div>
   );
 }

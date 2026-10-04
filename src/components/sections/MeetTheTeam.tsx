@@ -1,8 +1,9 @@
 /**
  * Meet the team: the people behind the work, at Onam 2026. Used on /about
- * (after the crafts) and on /careers (before the openings). Text on the
- * left (kicker, heading, one line, a quiet link the page passes in: /careers
- * from /about, the open-application index from /careers); on the right a
+ * (after the crafts; the home's "Meet the team" link lands here, #team) and
+ * on /careers (before the openings). Text on the left (kicker, heading, one
+ * line, a quiet link the page passes in: "How to apply", the openings'
+ * open-application index, from both pages); on the right a
  * pile of three tilted prints on a flat sun block that you drag, flick or
  * "Next" through (<TeamDeck>): the Onam reel (muted in view, its own sound
  * toggle), the group around the pookalam and the candid with Maveli.
@@ -18,6 +19,7 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { C } from "@/components/sections/places/markets";
 import { TeamDeck, type DeckCard } from "@/components/sections/TeamDeck";
+import { siteFilm } from "@/components/film/film-items";
 import { onamPhotos, onamReel } from "@/content/films";
 
 const CARDS: DeckCard[] = [
@@ -26,6 +28,8 @@ const CARDS: DeckCard[] = [
     id: onamReel.id,
     caption: `${onamReel.seconds} seconds of Onam: Maveli, the dancing, the games`,
     film: { id: onamReel.id, title: onamReel.title, wide: onamReel.wide },
+    // "Watch full screen": the reel in the film viewer, with its music
+    viewer: siteFilm(onamReel, { title: "Onam 2026 with the team", line: "Maveli, the sadya, the dancing and the games" }),
   },
   { kind: "photo", id: "pookalam", caption: onamPhotos.pookalam.caption, photo: onamPhotos.pookalam },
   { kind: "photo", id: "maveli", caption: onamPhotos.maveli.caption, photo: onamPhotos.maveli },
@@ -33,7 +37,7 @@ const CARDS: DeckCard[] = [
 
 export function MeetTheTeam({ link }: { link: { href: string; label: string } }) {
   return (
-    <section aria-label="Meet the team" className="container-x section-y overflow-x-clip border-t border-line">
+    <section id="team" aria-label="Meet the team" className="container-x section-y overflow-x-clip border-t border-line">
       <div className="grid gap-8 sm:gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
         <div className="lg:col-span-5">
           <p className="text-[0.875rem] font-medium text-fg-3">Meet the team</p>

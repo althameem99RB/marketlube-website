@@ -9,9 +9,11 @@
  * under reduced motion (posters only), and everything pauses while the
  * tab is hidden. The playing <li> gets [data-playing]; its scrub bar
  * follows `timeupdate` (≈4 Hz, no rAF). No per-frame layout reads —
- * visibility comes from IntersectionObserver.
+ * visibility comes from IntersectionObserver. Nothing plays while the film
+ * viewer is open (viewer-state.ts).
  */
 import { useEffect, useRef, type ReactNode } from "react";
+import { FILM_VIEWER_EVENT, filmViewerOpen } from "@/components/film/viewer-state";
 
 export function ReelsPlayer({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -81,7 +83,7 @@ export function ReelsPlayer({ children, className }: { children: ReactNode; clas
 
     let onScreen = false;
     const sync = () => {
-      inView = onScreen && !document.hidden;
+      inView = onScreen && !document.hidden && !filmViewerOpen();
       root.toggleAttribute("data-live", inView);
       update();
     };
@@ -91,6 +93,7 @@ export function ReelsPlayer({ children, className }: { children: ReactNode; clas
     });
     rootIO.observe(root);
     document.addEventListener("visibilitychange", sync);
+    window.addEventListener(FILM_VIEWER_EVENT, sync);
 
     const cleanups: (() => void)[] = [];
     vids.forEach((v, i) => {
@@ -135,6 +138,7 @@ export function ReelsPlayer({ children, className }: { children: ReactNode; clas
       itemIO.disconnect();
       rootIO.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener(FILM_VIEWER_EVENT, sync);
       cleanups.forEach((c) => c());
       vids.forEach((v) => v.pause());
     };

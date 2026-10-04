@@ -176,7 +176,8 @@
  *   client work.
  */
 import type { IndustrySlug, Market, ServiceSlug } from "@/content/types";
-import { cldVideo, media, type MediaKey } from "@/content/media";
+import { cldFilm, cldVideo, media, type MediaKey } from "@/content/media";
+import { aiVideos, FILM_SIZE } from "@/content/ai-videos";
 
 export type CaseStudySlug =
   | "xale"
@@ -312,6 +313,19 @@ export interface CaseReel {
    * VideoObject. `uploadDate` = its first public upload (a real date).
    */
   full?: { src: string; seconds: number; width: number; height: number; uploadDate: string };
+  /**
+   * The whole film this preview was cut from, with its sound, for the film
+   * viewer only (never a VideoObject): a Skymark reel's original upload, the
+   * ZAJEL AI film (`ai`: labelled AI-made). `line` replaces `meta` in the
+   * viewer when the meta describes the preview ("muted preview").
+   */
+  watch?: { src: string; width: number; height: number; seconds?: number; ai?: boolean; line?: string };
+  /**
+   * This preview's own running time, when it is a muted cut and its meta
+   * doesn't say so (Big Deals' cuts carry the whole post's date and plays):
+   * the film viewer then names it "10-second cut".
+   */
+  seconds?: number;
 }
 
 export interface CaseStat {
@@ -2399,7 +2413,8 @@ const CLD_VIDEO = "https://res.cloudinary.com/dihhxzfq3/video/upload";
  * image loader adds format and width). Width 540 for the 9:16 reels.
  * Phones get the first 5 seconds at no more than 540 wide (`phone`), so a
  * full scroll stays within 1.5 MB of video (MOBILE-DESIGN-PLAN §7) in the
- * MP4 Safari gets as well as the WebM Chrome gets.
+ * MP4 Safari gets as well as the WebM Chrome gets. Opened, the film viewer
+ * plays the whole reel with its sound (`watch`: the original upload).
  */
 const skyReel = (
   key: MediaKey,
@@ -2413,6 +2428,7 @@ const skyReel = (
     poster: `${CLD_VIDEO}/so_1/${item.path.replace(/\.mp4$/, ".jpg")}`,
     width,
     height: Math.round(width / item.ratio),
+    watch: cldFilm(item),
     ...r,
   };
 };
@@ -2578,6 +2594,7 @@ const skymark: CaseStudy = {
           title: "The conclave film",
           caption: "Students in a hotel ballroom, university banners along the walls and a speaker on stage.",
           meta: "Event film · muted preview",
+          watch: { ...cldFilm(media.reelEvent), line: "Event film" },
           alt: "A study abroad conclave in a hotel ballroom: rows of students facing a speaker on stage, with university banners along the walls and a Skymark watermark",
         },
         // 720, not 960: it never shows wider than about 750 CSS px, and phones keep inner pages at 1.5 MB of video or less
@@ -3510,12 +3527,14 @@ const bigDeals: CaseStudy = {
             title: "Prestige Ocean Pearl, West Hill",
             caption: "The experience centre and its scale model, with “530 Apartments” on screen.",
             meta: "Big Deals' reel · 11 Apr 2026 · 70,116 plays",
+            seconds: 10,
             alt: "A presenter shows a visitor the scale model of Prestige Ocean Pearl's towers in its experience centre in Kozhikode, under the label 530 Apartments",
           }),
           bdReel("sobha-bellevue-2026-09-22", {
             title: "Sobha Bellevue, Feroke",
             caption: "The plot above the Chaliyar, with the Feroke bridge behind.",
             meta: "Big Deals' reel · 22 Sep 2026 · 7,091 plays",
+            seconds: 7,
             alt: "Two presenters on the Sobha Bellevue site in Feroke, with the Chaliyar river and the Feroke bridge behind them",
           }),
         ],
@@ -4269,6 +4288,12 @@ const reelsbuddy: CaseStudy = {
 const ZJ_CHECKED = "30 Sep 2026";
 const ZJ_DIR = "/case-studies/zajel";
 
+/** The film viewer's copy of one of our AI films (ai-videos.ts `film`), for a preview cut from it */
+const aiWatch = (id: string, line: string): CaseReel["watch"] => {
+  const v = aiVideos.find((x) => x.id === id);
+  return v?.film ? { src: v.film, ...FILM_SIZE[v.format], seconds: v.length, ai: true, line } : undefined;
+};
+
 /** A page of the new ZAJEL website at phone width (390 × 693 at 2x, 9:16), captured from its preview */
 const zjPhone = (file: string, alt: string, caption: string): CaseImage => ({
   src: `${ZJ_DIR}/zajel-site-${file}-390.webp`,
@@ -4414,6 +4439,7 @@ const zajel: CaseStudy = {
         caption: "A brand film for ZAJEL, made with AI",
         meta: "Muted preview · the whole film runs 32 seconds",
         alt: "A green ZAJEL van on a Dubai highway at sunset, with the city skyline and Burj Khalifa behind: the opening of the AI film",
+        watch: aiWatch("every-city-has-its-rhythm", "Brand film"),
       },
       link: { href: "/ai-videos", label: "Watch it on our AI videos page" },
     },

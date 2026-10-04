@@ -801,7 +801,7 @@ function MobileSheet({
               All work <ArrowRight aria-hidden className="size-3.5" />
             </Link>
           </div>
-          <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto overflow-y-hidden px-[var(--gutter)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {recent.map((w) => {
               // One height, each card the piece's own shape (0.8 to 1.6): a landscape piece fills
               // its card instead of floating between navy bands in a 4:5 box, and a 1.5 to 1.7

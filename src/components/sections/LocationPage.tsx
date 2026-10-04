@@ -740,7 +740,7 @@ function HeroWall({ id }: { id: MarketIdentity }) {
       <div
         aria-label="The market at a glance"
         role="group"
-        className="no-scrollbar -ml-[var(--pad-l)] -mr-[var(--pad-r)] flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pl-[var(--pad-l)] pr-[var(--pad-r)] scroll-pl-[var(--pad-l)] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-0 lg:grid-cols-12 lg:grid-rows-[repeat(2,clamp(12.5rem,19vw,17rem))]"
+        className="no-scrollbar -ml-[var(--pad-l)] -mr-[var(--pad-r)] flex snap-x snap-mandatory gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain pl-[var(--pad-l)] pr-[var(--pad-r)] scroll-pl-[var(--pad-l)] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-0 lg:grid-cols-12 lg:grid-rows-[repeat(2,clamp(12.5rem,19vw,17rem))]"
       >
         <PhotoTile
           photo={id.photo}
@@ -1012,7 +1012,7 @@ const SPAN: Record<number, string> = {
 /* SwipeRail's list classes (components/ui/SwipeRail), hand-rolled here
    because the desktop grid gives each item its own column span */
 const RAIL =
-  "no-scrollbar flex snap-x snap-mandatory gap-[var(--rail-gap)] overflow-x-auto overscroll-x-contain -ml-[var(--pad-l)] -mr-[var(--pad-r)] pl-[var(--pad-l)] pr-[var(--pad-r)] scroll-pl-[var(--pad-l)] scroll-pr-[var(--pad-r)] focus-visible:rounded-[4px]! focus-visible:shadow-none! focus-visible:outline-offset-[-2px]! sm:mx-0 sm:grid sm:overflow-visible sm:px-0";
+  "no-scrollbar flex snap-x snap-mandatory gap-[var(--rail-gap)] overflow-x-auto overflow-y-hidden overscroll-x-contain -ml-[var(--pad-l)] -mr-[var(--pad-r)] pl-[var(--pad-l)] pr-[var(--pad-r)] scroll-pl-[var(--pad-l)] scroll-pr-[var(--pad-r)] focus-visible:rounded-[4px]! focus-visible:shadow-none! focus-visible:outline-offset-[-2px]! sm:mx-0 sm:grid sm:overflow-visible sm:px-0";
 const RAIL_ITEM = "w-[calc(100%-3.5rem)] shrink-0 snap-start sm:w-auto";
 
 /**

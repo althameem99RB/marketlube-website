@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PERF_LITE_SCRIPT } from "@/components/motion/perf";
 import { OffscreenPause } from "@/components/motion/OffscreenPause";
+import { FilmViewerHost } from "@/components/film/FilmViewerHost";
 import { Header, type NavIndustry, type NavService } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppPill } from "@/components/layout/WhatsAppPill";
@@ -127,6 +128,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
             <WhatsAppPill />
             <OffscreenPause />
+            {/* every film on the site opens here (its chunk loads on the first press of a film) */}
+            <FilmViewerHost />
           </SmoothScroll>
         </MotionProvider>
       </body>

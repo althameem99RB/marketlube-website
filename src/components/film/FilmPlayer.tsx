@@ -20,26 +20,44 @@
  *   starts from a press, never on its own;
  * - Pause / Play: a film paused by hand stays paused until it leaves the
  *   screen; "CC" shows the captions (films with a WebVTT file) as a plain
- *   ink line, loading the file only on that press;
+ *   ink line. The <track> is only added on the first CC press, so nothing
+ *   fetches the file before it and WebKit can't pick the track by itself
+ *   and draw its own caption line over the controls; the player alone sets
+ *   the track's mode, and a track the browser switches to "showing" goes
+ *   straight back to what the CC toggle says;
  * - reduced motion, Data Saver, a still device or ?motion=off (motionOff(),
  *   work-slider/motion-store.ts) and prefers-reduced-data: no autoplay, the
  *   poster with a labelled Play button; the sound toggle still plays it.
+ * - "Watch full screen" (`viewer`, the last chip): a link that opens the
+ *   film in the site-wide film viewer (FilmViewer.tsx: the browser's own
+ *   controls, Copy link, ?film=<id>); this player goes quiet and pauses
+ *   while the viewer is open, then carries on as before (muted in view).
  * Which file: the phone cut below 768 px; from 768 px the full-size encode
  * when the frame needs more than 1440 device pixels across (its CSS width x
  * the pixel ratio, capped at 2x) and the device isn't flagged lite, else the
  * lighter one (`wideLite`, 1280 px). A breakpoint crossed later swaps the
  * file at the same moment of the film.
- * Controls: solid white pills with ink type (lime once the sound is on),
- * 44 px targets, no glass, blur or glow; they read on the film's black and
- * on its cream frames alike.
+ * Controls: small icon chips tucked into the bottom-right corner, a thin ink
+ * fill (45%) under white icons, no blur or glow, so they sit on the film
+ * without covering it. Each chip is centred in an invisible 44 px hit area
+ * (the button itself), and the focus ring is drawn on the chip. Pressed
+ * (sound on, captions on) a chip turns solid ink with a lime icon and a
+ * white edge, which reads on every frame colour of the film (lime, yellow,
+ * orange, blue, black, cream); the sound toggle also swaps its speaker icon
+ * (crossed out when muted, sound waves when on). With autoplay off (above) a
+ * larger chip in the middle of the poster plays it too (pointer only: the
+ * row's Play button is the one keyboards and screen readers use). While the
+ * caller covers the film (`active` false) the row fades out with it.
  */
 import { useEffect, useRef, useState } from "react";
 import { getImageProps } from "next/image";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import type { Film } from "@/content/films";
 import { motionOff } from "@/components/work-slider/motion-store";
 import { isPerfLite } from "@/components/motion/perf";
 import { claimSound, releaseSound, type SoundOwner } from "@/components/film/film-audio";
+import { filmLink, type FilmItem } from "@/components/film/film-link";
+import { FILM_VIEWER_EVENT, filmViewerOpen } from "@/components/film/viewer-state";
 import { cn } from "@/lib/cn";
 
 export type FilmData = Pick<Film, "id" | "title" | "wide" | "wideLite" | "narrow" | "captions">;
@@ -51,10 +69,16 @@ const MD = "(min-width: 768px)";
 /** Device pixels across the frame up to which the lighter encode is enough */
 const LITE_MAX = 1440;
 
-const pill =
-  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-pill text-[0.875rem] font-medium ring-1 ring-[#0b0d12]/10 transition-[background-color,color,scale] duration-hover ease-hover active:scale-[0.97] [&_svg]:size-[1.05rem] [&_svg]:shrink-0";
-const white = "bg-white text-[#0b0d12] hover:bg-[#f1ece2]";
-const lime = "bg-[#c6f432] text-[#0b0d12] hover:bg-white";
+/** The invisible 44 px hit area (a button or link); the site's ring moves to the chip */
+const hit =
+  "group/c relative grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-none! focus-visible:shadow-none!";
+/** The visible chip inside it */
+const chip =
+  "grid size-8 place-items-center rounded-full transition-[background-color,color,scale] duration-hover ease-hover group-active/c:scale-[0.92] group-focus-visible/c:outline-2 group-focus-visible/c:outline-offset-2 group-focus-visible/c:outline-blue-300 sm:size-9 [&_svg]:size-4 [&_svg]:shrink-0 sm:[&_svg]:size-[1.125rem]";
+/** Off: a thin ink fill (45%: white icons keep 3.5:1 on the film's cream end card, 3.8:1 on its lime frame), white icon */
+const off = "bg-[#0b0d12]/45 text-white group-hover/c:bg-[#0b0d12]/60";
+/** Pressed: solid ink, lime icon, white edge (a lime chip would vanish on the film's lime frame at 16 to 18 s) */
+const on = "bg-[#0b0d12] text-[#c6f432] ring-1 ring-white/80 group-hover/c:bg-[#1a1f2b]";
 
 function Poster({ film, sizes }: { film: FilmData; sizes: { wide: string; narrow?: string } }) {
   const cls = "pointer-events-none absolute inset-0 size-full select-none object-cover";
@@ -90,19 +114,22 @@ export function FilmPlayer({
   name,
   sizes,
   active = true,
+  viewer,
   className,
   controlsClassName,
 }: {
   film: FilmData;
   /** How the controls name it: "the film" → "Turn sound on for the film" */
   name: string;
+  /** The film as the film viewer shows it: adds "Watch full screen" */
+  viewer?: FilmItem;
   /** Poster sizes (next/image), for the wide cut and the phone cut */
   sizes: { wide: string; narrow?: string };
-  /** False while another card covers it (TeamDeck): paused and quiet */
+  /** False while another card covers it (TeamDeck): paused, quiet, controls hidden */
   active?: boolean;
   /** The frame: give it its aspect ratio (and radius) here */
   className?: string;
-  /** Where the controls sit (default: bottom left) */
+  /** Where the controls sit (default: the bottom-right corner) */
   controlsClassName?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -117,6 +144,10 @@ export function FilmPlayer({
   const [shown, setShown] = useState(false);
   const [sound, setSound] = useState(false);
   const [cc, setCc] = useState(false);
+  /** Set by the first CC press: only then is there a <track> (see the header) */
+  const [ccWanted, setCcWanted] = useState(false);
+  const ccRef = useRef(cc);
+  ccRef.current = cc;
   const [cue, setCue] = useState("");
 
   /* The file for this screen (see the header) */
@@ -151,7 +182,7 @@ export function FilmPlayer({
     const v = vid.current;
     if (!v) return;
     const s = st.current;
-    const go = !document.hidden && s.active && !s.held && (s.user ? s.ratio > 0 : s.auto && s.seen);
+    const go = !document.hidden && !filmViewerOpen() && s.active && !s.held && (s.user ? s.ratio > 0 : s.auto && s.seen);
     if (go) {
       ensureSrc();
       if (v.paused) {
@@ -243,6 +274,22 @@ export function FilmPlayer({
     const onWide = () => {
       if (v.getAttribute("src")) ensureSrc();
     };
+    // The CC toggle alone decides the captions: a track the browser picks or
+    // switches by itself (WebKit's automatic choice, drawn natively over the
+    // controls) goes back to "hidden" (our own line) or "disabled"
+    const tracks = v.textTracks;
+    const ownTracks = () => {
+      const want = ccRef.current ? "hidden" : "disabled";
+      for (const t of Array.from(tracks)) if (t.mode !== want) t.mode = want;
+    };
+    tracks.addEventListener("addtrack", ownTracks);
+    tracks.addEventListener("change", ownTracks);
+    // the film viewer opening: quiet and paused; closing: back to what it was doing
+    const onViewer = () => {
+      if (filmViewerOpen()) quiet();
+      sync();
+    };
+    window.addEventListener(FILM_VIEWER_EVENT, onViewer);
     document.addEventListener("visibilitychange", onVis);
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
@@ -255,6 +302,9 @@ export function FilmPlayer({
     return () => {
       nearIo.disconnect();
       io.disconnect();
+      tracks.removeEventListener("addtrack", ownTracks);
+      tracks.removeEventListener("change", ownTracks);
+      window.removeEventListener(FILM_VIEWER_EVENT, onViewer);
       document.removeEventListener("visibilitychange", onVis);
       v.removeEventListener("play", onPlay);
       v.removeEventListener("pause", onPause);
@@ -278,6 +328,20 @@ export function FilmPlayer({
     sync();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- sync/leave read refs only
   }, [active]);
+
+  // CC drives the track (once the first press has added it): "hidden" sends
+  // the cues to our own line, "disabled" stops them
+  useEffect(() => {
+    const t = vid.current?.textTracks[0];
+    if (!t) return;
+    t.mode = cc ? "hidden" : "disabled";
+    t.oncuechange = cc
+      ? () => {
+          const c = t.activeCues?.[0] as (TextTrackCue & { text?: string }) | undefined;
+          setCue(c?.text ?? "");
+        }
+      : null;
+  }, [cc, ccWanted]);
 
   const toggleSound = () => {
     const v = vid.current;
@@ -315,18 +379,9 @@ export function FilmPlayer({
   };
 
   const toggleCc = () => {
-    const track = vid.current?.textTracks[0];
-    if (!track) return;
-    const on = !cc;
-    track.oncuechange = on
-      ? () => {
-          const c = track.activeCues?.[0] as (TextTrackCue & { text?: string }) | undefined;
-          setCue(c?.text ?? "");
-        }
-      : null;
-    track.mode = on ? "hidden" : "disabled";
-    setCc(on);
-    if (!on) setCue("");
+    setCcWanted(true);
+    setCue("");
+    setCc((on) => !on);
   };
 
   const bigPlay = !auto && !started;
@@ -353,40 +408,59 @@ export function FilmPlayer({
         disableRemotePlayback
         aria-label={film.title}
       >
-        {film.captions && <track kind="captions" srcLang="en" label="English" src={film.captions} />}
+        {film.captions && ccWanted && <track kind="captions" srcLang="en" label="English" src={film.captions} />}
       </video>
 
       {cc && cue && (
-        <p className="pointer-events-none absolute inset-x-3 bottom-[4.25rem] z-[1] flex justify-center sm:bottom-[4.75rem]">
+        <p className="pointer-events-none absolute inset-x-3 bottom-14 z-[1] flex justify-center sm:bottom-16">
           <span className="max-w-[36ch] rounded-[4px] bg-[#0b0d12] px-3 py-1.5 text-center text-[0.9375rem] font-medium leading-snug text-white">
             {cue}
           </span>
         </p>
       )}
 
-      <div className={cn("absolute bottom-3 left-3 z-[2] flex items-center gap-2 sm:bottom-4 sm:left-4", controlsClassName)}>
+      {/* Autoplay off: a larger Play on the poster, for pointers (the row's Play is the named one) */}
+      {bigPlay && (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden
+          onClick={togglePlay}
+          className={cn(hit, "absolute left-1/2 top-1/2 z-[1] size-16 -translate-x-1/2 -translate-y-1/2")}
+        >
+          <span className={cn(chip, off, "size-14 sm:size-14 [&_svg]:size-6 sm:[&_svg]:size-6")}>
+            <Play aria-hidden fill="currentColor" strokeWidth={0} className="translate-x-0.5" />
+          </span>
+        </button>
+      )}
+
+      {/* Icon chips in the bottom-right corner; covered, they fade out with the film */}
+      <div
+        className={cn(
+          "absolute bottom-1 right-1 z-[2] flex items-center transition-[opacity,visibility] duration-200 ease-[var(--ease-out-quint)] motion-reduce:transition-none sm:bottom-2 sm:right-2",
+          !active && "invisible opacity-0",
+          controlsClassName,
+        )}
+      >
         <button
           type="button"
           aria-pressed={sound}
           aria-label={`Turn sound on for ${name}`}
           onClick={toggleSound}
-          className={cn(pill, "px-4", sound ? lime : white)}
+          className={hit}
         >
-          {sound ? <Volume2 aria-hidden strokeWidth={2} /> : <VolumeX aria-hidden strokeWidth={2} />}
-          <span>Sound on</span>
+          <span className={cn(chip, sound ? on : off)}>
+            {sound ? <Volume2 aria-hidden strokeWidth={2} /> : <VolumeX aria-hidden strokeWidth={2} />}
+          </span>
         </button>
-        <button
-          type="button"
-          aria-label={`${playing ? "Pause" : "Play"} ${name}`}
-          onClick={togglePlay}
-          className={cn(pill, white, bigPlay ? "px-4" : "w-11")}
-        >
-          {playing ? (
-            <Pause aria-hidden fill="currentColor" strokeWidth={0} />
-          ) : (
-            <Play aria-hidden fill="currentColor" strokeWidth={0} className="translate-x-px" />
-          )}
-          {bigPlay && <span aria-hidden>Play</span>}
+        <button type="button" aria-label={`${playing ? "Pause" : "Play"} ${name}`} onClick={togglePlay} className={hit}>
+          <span className={cn(chip, off)}>
+            {playing ? (
+              <Pause aria-hidden fill="currentColor" strokeWidth={0} />
+            ) : (
+              <Play aria-hidden fill="currentColor" strokeWidth={0} className="translate-x-px" />
+            )}
+          </span>
         </button>
         {film.captions && (
           <button
@@ -394,10 +468,23 @@ export function FilmPlayer({
             aria-pressed={cc}
             aria-label={`CC: captions for ${name}`}
             onClick={toggleCc}
-            className={cn(pill, "w-11 text-[0.8125rem] font-semibold tracking-[0.02em]", cc ? lime : white)}
+            className={hit}
           >
-            CC
+            <span className={cn(chip, cc ? on : off, "text-[0.6875rem] font-semibold tracking-[0.02em] sm:text-[0.75rem]")}>
+              CC
+            </span>
           </button>
+        )}
+        {viewer && (
+          <a
+            {...filmLink(viewer, `film:${viewer.id}`)}
+            aria-label={`Watch ${name} full screen, with sound`}
+            className={hit}
+          >
+            <span className={cn(chip, off)}>
+              <Maximize2 aria-hidden strokeWidth={2} />
+            </span>
+          </a>
         )}
       </div>
     </div>

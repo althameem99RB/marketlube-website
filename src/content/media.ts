@@ -230,6 +230,19 @@ export function cldVideo(item: MediaItem, width = 540, seconds = 10): string {
   return `${CLOUD}/video/upload/f_auto:video,q_auto:eco,w_${width},du_${seconds},ac_none/${item.path}`;
 }
 
+/**
+ * The whole film with its sound, for the film viewer: the original upload,
+ * never muted (the loops above are), 1080 wide when vertical and 1280 when
+ * landscape, quality auto (Bosq's full films use the same cut). `seconds`
+ * keeps only the film's opening (a film whose later footage may not be
+ * shown yet).
+ */
+export function cldFilm(item: MediaItem, seconds?: number): { src: string; width: number; height: number } {
+  const width = item.ratio < 1 ? 1080 : 1280;
+  const cut = seconds ? `,du_${seconds}` : "";
+  return { src: `${CLOUD}/video/upload/w_${width},q_auto${cut}/${item.path}`, width, height: Math.round(width / item.ratio) };
+}
+
 /** First-frame poster for a video asset (Cloudinary derives a JPG) */
 export function cldPoster(item: MediaItem, width = 800): string {
   const path = item.path.replace(/\.mp4$/, ".jpg");

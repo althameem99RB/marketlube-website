@@ -14,19 +14,23 @@
  * block's background, starts close to the tab bar and skips the clip-path
  * entrance (opening the tab is the change; a folded panel has no layout to
  * time an entrance against). md and up are unchanged.
+ * "Watch with sound" (beside the film tabs) and a press on the frame open
+ * the film on show, whole and with its sound, in the film viewer, the films
+ * one set (`films`, from the server: VideoPair). A film the viewer may not
+ * show (null: the festival film, whose later footage shows children) has
+ * neither: the pill keeps its place, unseen, so the tabs never move.
  */
 import { useCallback, useRef, useState } from "react";
+import { Play } from "lucide-react";
 import { gsap, useGSAPAfterPaint, MOTION_OK } from "@/lib/gsap";
 import { media, cldPoster, cldVideo, type MediaKey } from "@/content/media";
 import { ReelStack, type Clip } from "@/components/home/extra/ReelStack";
+import { SHOWREEL } from "@/components/home/showreel-films";
+import { filmListLink, type FilmItem } from "@/components/film/film-link";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
-const FILMS: { id: MediaKey; label: string; tag: string }[] = [
-  { id: "reelFestival", label: "Festival", tag: "Festival film" },
-  { id: "proteinReel", label: "Product", tag: "Proteinuts product film" },
-  { id: "reelEvent", label: "Event", tag: "Skymark · Education conclave" },
-];
+const FILMS = SHOWREEL;
 
 /** Sharper cut than the default eco loop: q:good, capped (never upscaled) */
 const sharp = (id: MediaKey, w: number) =>
@@ -39,7 +43,16 @@ const CLIPS: Clip[] = FILMS.map((f) => ({
   alt: media[f.id].alt,
 }));
 
-export function ShowreelScene({ title = "Made to perform.", tabbed = false }: { title?: string; tabbed?: boolean }) {
+export function ShowreelScene({
+  title = "Made to perform.",
+  tabbed = false,
+  films,
+}: {
+  title?: string;
+  tabbed?: boolean;
+  /** The three films for the film viewer, in tab order */
+  films?: (FilmItem | null)[];
+}) {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
@@ -55,6 +68,9 @@ export function ShowreelScene({ title = "Made to perform.", tabbed = false }: { 
     });
   }, []);
   const next = useCallback(() => setActive((a) => (a + 1) % FILMS.length), []);
+  // the film on show opens in the film viewer (data-film-at says which); a piece that is not a film opens nothing
+  const link = films ? filmListLink(films, "showreel", active) : undefined;
+  const watchable = Boolean(link?.href);
 
   useGSAPAfterPaint(
     () => {
@@ -154,6 +170,10 @@ export function ShowreelScene({ title = "Made to perform.", tabbed = false }: { 
                 aria-hidden
                 className="sr-shade absolute inset-0 bg-[linear-gradient(180deg,rgb(2_3_9/0.45)_0%,transparent_22%,transparent_52%,rgb(2_3_9/0.88)_100%)]"
               />
+              {/* a press on the frame opens the film on show (the labelled link sits by the tabs) */}
+              {link && watchable && (
+                <a {...link} aria-label={undefined} tabIndex={-1} aria-hidden className="absolute inset-0 z-[1]" />
+              )}
             </div>
           </div>
 
@@ -170,35 +190,50 @@ export function ShowreelScene({ title = "Made to perform.", tabbed = false }: { 
               </Button>
             </div>
 
-            <div role="group" aria-label="Choose a film" className="flex gap-6 sm:gap-8">
-              {FILMS.map((f, i) => {
-                const on = i === active;
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    aria-pressed={on}
-                    aria-label={f.tag}
-                    onClick={() => setActive(i)}
-                    className={cn(
-                      "relative flex min-h-11 min-w-16 items-center pb-2 text-[0.9375rem] font-medium transition-colors duration-150",
-                      on ? "text-fg" : "text-fg-3 hover:text-fg",
-                    )}
-                  >
-                    {f.label}
-                    <span aria-hidden className="absolute inset-x-0 bottom-1 h-[2px] overflow-hidden bg-white/15">
-                      {/* transform set inline (Tailwind's scale-* uses the separate `scale` property) */}
-                      <span
-                        ref={(el) => {
-                          bars.current[i] = el;
-                        }}
-                        className="block h-full origin-left bg-[#c6f432]"
-                        style={{ transform: "scaleX(0)" }}
-                      />
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:gap-x-8">
+              {link && (
+                <a
+                  {...link}
+                  aria-label={watchable ? `Watch with sound: ${FILMS[active].tag}` : undefined}
+                  className={cn(
+                    "inline-flex h-11 shrink-0 items-center gap-2 rounded-pill bg-white px-4 text-[0.875rem] font-medium text-[#0b0d12] transition-[background-color,scale] duration-hover ease-hover hover:bg-[#f1ece2] active:scale-[0.97]",
+                    !watchable && "invisible",
+                  )}
+                >
+                  <Play aria-hidden className="size-3.5 translate-x-px" fill="currentColor" strokeWidth={0} />
+                  Watch with sound
+                </a>
+              )}
+              <div role="group" aria-label="Choose a film" className="flex gap-6 sm:gap-8">
+                {FILMS.map((f, i) => {
+                  const on = i === active;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      aria-pressed={on}
+                      aria-label={f.tag}
+                      onClick={() => setActive(i)}
+                      className={cn(
+                        "relative flex min-h-11 min-w-16 items-center pb-2 text-[0.9375rem] font-medium transition-colors duration-150",
+                        on ? "text-fg" : "text-fg-3 hover:text-fg",
+                      )}
+                    >
+                      {f.label}
+                      <span aria-hidden className="absolute inset-x-0 bottom-1 h-[2px] overflow-hidden bg-white/15">
+                        {/* transform set inline (Tailwind's scale-* uses the separate `scale` property) */}
+                        <span
+                          ref={(el) => {
+                            bars.current[i] = el;
+                          }}
+                          className="block h-full origin-left bg-[#c6f432]"
+                          style={{ transform: "scaleX(0)" }}
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

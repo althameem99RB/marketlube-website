@@ -73,8 +73,8 @@ export function Timeline({ items }: { items: Milestone[] }) {
         aria-label="Marketlube milestones by year"
         className={cn(
           "relative grid gap-10 sm:pl-8 lg:grid-flow-col lg:auto-cols-fr lg:gap-8 lg:pl-0 lg:pt-10",
-          // phones: a native swipe rail that runs to the screen edge
-          "max-sm:no-scrollbar max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-0 max-sm:overflow-x-auto max-sm:overscroll-x-contain",
+          // phones: a native swipe rail that runs to the screen edge, sideways only (ui/SwipeRail)
+          "max-sm:no-scrollbar max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-0 max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain",
           "max-sm:-ml-[var(--pad-l)] max-sm:-mr-[var(--pad-r)] max-sm:scroll-pl-[var(--pad-l)] max-sm:pl-[var(--pad-l)] max-sm:pr-[var(--pad-r)]",
         )}
       >

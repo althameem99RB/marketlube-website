@@ -168,7 +168,7 @@ export function CaseUsedBy({ cs, orgs }: { cs: CaseStudy; orgs: NonNullable<Case
           className={cn(
             "relative md:grid md:grid-cols-2 lg:grid-cols-4",
             // phones: a native snap rail through the block's side padding
-            "no-scrollbar max-md:-mx-[var(--bx)] max-md:flex max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:px-[var(--bx)] max-md:scroll-px-[var(--bx)]",
+            "no-scrollbar max-md:-mx-[var(--bx)] max-md:flex max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:px-[var(--bx)] max-md:scroll-px-[var(--bx)]",
             "focus-visible:rounded-[4px]! focus-visible:shadow-none! focus-visible:outline-offset-[-2px]!",
           )}
         >

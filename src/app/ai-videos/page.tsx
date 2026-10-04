@@ -9,11 +9,13 @@
  *
  * Everything comes from src/content/ai-videos.ts: adding a film is one
  * entry there. The page is noindex only while every entry is a sample slot
- * (no real film with a `src`). No VideoObject JSON-LD yet: the page plays
- * muted previews of up to 15 s and "Watch the full film" opens Drive, so the
- * marked-up film is not watchable here (PRACTICES §3, PENDING-FROM-FOUNDER
- * #24, BRIEF B5). Flip FULL_FILMS_ON_PAGE once each film plays in full on
- * this page (an on-page player or YouTube `film` data).
+ * (no real film with a `src`). Since 3 Oct 2026 every film plays in full,
+ * with sound, on this page: a tile opens its self-hosted copy (`film`) in
+ * the site-wide film viewer, and ?film=<id> links straight to it (the
+ * canonical stays the clean path). No VideoObject JSON-LD yet
+ * (PRACTICES §3, PENDING-FROM-FOUNDER #24, BRIEF B5): flipping
+ * FULL_FILMS_ON_PAGE is an SEO decision, and the markup it emits already
+ * points at the on-page file (contentUrl).
  */
 import Link from "next/link";
 import { AiVideoGallery } from "@/components/ai-videos/AiVideoGallery";
@@ -62,10 +64,9 @@ const embedOf = (url: string) =>
   url.includes("drive.google.com/file/d/") ? url.replace(/\/view(\?.*)?$/, "/preview") : url;
 
 /**
- * VideoObject for each real film with a poster (Google needs a thumbnail).
- * The whole film is the Drive player (embedUrl) with its real running time;
- * the on-page MP4 is only a 15 s muted preview, so it's the contentUrl only
- * when a film has no full link.
+ * VideoObject for each real film with a poster (Google needs a thumbnail):
+ * the whole film that plays on this page (`film`, contentUrl) with its real
+ * running time; else the Drive player (embedUrl), else the preview.
  */
 function videoJsonLd(list: AiVideo[]) {
   return list.filter(isLiveAiVideo).flatMap((v) => {
@@ -78,7 +79,7 @@ function videoJsonLd(list: AiVideo[]) {
         name: v.title,
         description: v.brief,
         thumbnailUrl: abs(poster.src),
-        ...(v.full ? { embedUrl: embedOf(v.full) } : { contentUrl: abs(v.src) }),
+        ...(v.film ? { contentUrl: abs(v.film) } : v.full ? { embedUrl: embedOf(v.full) } : { contentUrl: abs(v.src) }),
         ...(v.length ? { duration: isoDuration(v.length) } : {}),
         ...(v.date ? { uploadDate: v.date } : {}),
         creator: { "@id": ORG_ID },
@@ -87,7 +88,7 @@ function videoJsonLd(list: AiVideo[]) {
   });
 }
 
-/** true once every marked-up film plays in full on this page (see the header note) */
+/** VideoObject markup on or off (see the header note: the films play in full here now) */
 const FULL_FILMS_ON_PAGE = false;
 
 const link = "text-fg underline decoration-fg-4 underline-offset-4 transition-colors duration-hover hover:decoration-fg";

@@ -148,7 +148,7 @@ export function HomeIntro() {
               number you can take to your board: cost per lead, revenue, retention.
             </p>
             <Link
-              href="/about"
+              href="/about#team"
               className="group mt-3 inline-flex min-h-11 items-center gap-2 md:mt-7 text-[0.9375rem] font-medium text-fg transition-colors hover:text-[#c6f432]"
             >
               Meet the team

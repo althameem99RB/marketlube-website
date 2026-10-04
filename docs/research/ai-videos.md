@@ -25,6 +25,55 @@ against the poster on the site. All 15 driveId → entry mappings match.
   or on-screen name) and the film is clearly that brand's ad.
 - **Total** `public/ai-videos/`: 30 files, 27.2 MB (the budget is 35 MB).
 
+## The whole films for the film viewer (3 Oct 2026)
+
+The founder: clients opening the portfolio link could not watch the films
+with sound (the previews are silent cuts and `full` opened Drive). Every
+film now plays whole, with sound, on the site: a tile opens its copy in the
+site-wide film viewer (src/components/film/FilmViewer.tsx).
+
+- **Source:** the Drive originals again (all 15 still public), downloaded
+  with `drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`
+  (kept out of git). All 15 carry an AAC stereo track with real sound
+  (mean volume -11.8 to -27 dB).
+- **Encode:** `/public/ai-videos/full/<id>.mp4`, the entry's `film`:
+
+      ffmpeg -i <original>.mp4 -vf "scale=<1280:720 | 720:-2>:flags=lanczos[,fps=30]" \
+        -c:v libx264 -preset slow -crf 25 -maxrate 2000k -bufsize 4000k \
+        -profile:v high -level 4.0 -pix_fmt yuv420p -g <2 s> -keyint_min <2 s> -sc_threshold 0 \
+        -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+        -c:a aac_at -b:a 128k -ac 2 -ar 48000 -movflags +faststart -map_metadata -1 <id>.mp4
+
+  720 px on the short side (16:9 1280 × 720, 9:16 720 × 1280, 3:4 720 × 960:
+  FILM_SIZE in ai-videos.ts), 60 fps sources halved to 30, a keyframe every
+  2 s (quick scrubbing), fast-start (`moov` before `mdat`, checked).
+  0.6 to 7.8 MB each, 50 MB for the 15. Nothing loads them before a tile is
+  pressed.
+
+## Films the viewer must not play whole (privacy, 3 Oct 2026)
+
+The viewer also plays our Cloudinary films whole (src/components/film/film-items.ts,
+MEDIA_FILMS), where the pages only ever showed their first 10 to 12 s as muted
+loops. Every one of those whole films was checked frame by frame (1 fps) for
+children: the Skymark reels, the conclave film, the village story, the
+streetwear and tea-hills reels and the Proteinuts film show adults only (the
+Bosq and Evergreen films are 3D renders with nobody in them).
+
+- **reelFestival ("Chenda drummers and celebrations", v1738043327/v-9_pyh67y) is
+  off the viewer.** The whole 99 s film shows children's faces unblurred (a
+  toddler at 18.8 to 19.6 s, a boy at 52.5 s) and ends on Klaan Fitness's card
+  with two phone numbers. Its first 12 s, the cut the pages show as a muted
+  loop, also show a small girl at the Klaan Fitness flag (3.6 to 4.1 s: from
+  behind, then in profile), so the short cut stays out of the viewer too. Its
+  links fall away by themselves (no Watch pill on the /work cover, no film link
+  in the /services/video-production cell, the home showreel's Festival tab has
+  no "Watch with sound"). **Later task:** an edit of the whole film with every
+  child blurred (and the founder's word that it is our work for Klaan
+  Fitness); then add it back with one line in MEDIA_FILMS (`cut: 12` shows only
+  an opening, named "12-second cut"). The pages' own first-12-s loop shows the
+  same girl at 3.6 to 4.1 s: a decision for the founder (blur, or start the loop
+  later).
+
 ## The 15 films (in display order)
 
 | # | id | Drive id | Source | Length | Format | Category | Client (in film) | Industry | Preview | Poster |

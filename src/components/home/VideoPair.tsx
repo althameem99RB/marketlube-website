@@ -14,9 +14,14 @@
  * fetched on tap. A folded panel has no layout, so its player sees it as
  * off screen and never plays: the page keeps to one playing video.
  * Until a real AI film is live the tabs are Showreel · Reels.
+ * Every film in the block opens whole, with its sound, in the film viewer:
+ * the showreel's three (built here, on the server, from SHOWREEL), each
+ * reel, each AI film.
  */
 import { Segmented } from "@/components/ui/Segmented";
 import { ShowreelScene } from "@/components/home/ShowreelScene";
+import { SHOWREEL } from "@/components/home/showreel-films";
+import { mediaFilm } from "@/components/film/film-items";
 import { ReelsStrip } from "@/components/home/ReelsStrip";
 import { AiVideosTeaser } from "@/components/home/AiVideosTeaser";
 import { aiVideosLive } from "@/content/ai-videos";
@@ -38,7 +43,7 @@ export function VideoPair() {
       className="max-md:bg-bg-2 max-md:pt-[var(--space-section-tight)]"
       tablistClassName="ml-[var(--pad-l)] mr-[var(--pad-r)]"
     >
-      <ShowreelScene tabbed />
+      <ShowreelScene tabbed films={SHOWREEL.map((f) => mediaFilm(f.id) ?? null)} />
       <ReelsStrip tabbed />
       {aiVideosLive && <AiVideosTeaser tabbed />}
     </Segmented>

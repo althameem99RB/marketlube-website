@@ -94,8 +94,8 @@ export default function BrandingStudiesPage() {
             tabIndex={0}
             className={cn(
               "relative gap-x-2.5 md:grid md:grid-cols-12 md:gap-y-16",
-              // phones: a snap rail running through the page gutter
-              "no-scrollbar max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:flex max-md:items-start max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]",
+              // phones: a snap rail running through the page gutter, sideways only (ui/SwipeRail)
+              "no-scrollbar max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:flex max-md:items-start max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]",
               "focus-visible:rounded-[4px]! focus-visible:shadow-none! focus-visible:outline-offset-[-2px]!",
             )}
           >

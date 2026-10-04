@@ -16,6 +16,9 @@
  * LiveSlot: the site's own page scrolls over the still after load, one at a
  * time across the page's work section (its group and Pause: the industry
  * page). The still stays the poster.
+ * An AI film entry opens its film, whole and with its sound, in the film
+ * viewer right here (its link carries the film; without JS it goes to the
+ * film on /ai-videos, ?film=<id>).
  * Server Component; the entrance is the shared Reveal stagger.
  */
 import Image from "next/image";
@@ -26,6 +29,8 @@ import type { CaseStudy } from "@/content/case-studies";
 import { brandStudyPath, coverOf, type BrandStudy } from "@/content/brand-studies";
 import type { AiVideo } from "@/content/ai-videos";
 import { posterFor } from "@/components/ai-videos/media";
+import { filmLink, type FilmItem } from "@/components/film/film-link";
+import { aiFilm } from "@/components/film/film-items";
 import { Reveal } from "@/components/motion/Reveal";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { LiveSlot } from "@/components/work-slider/LiveStill";
@@ -48,6 +53,8 @@ export type CaseEntry = {
   word: { big: string; small: string };
   /** The website on the cover, alive over it (a case study's site; live-stills.ts applies the gates) */
   live?: LiveStill;
+  /** An AI film entry: the film it opens in the film viewer, and the link's accessible name */
+  film?: { item: FilmItem; label: string };
 };
 
 export function caseEntry(cs: CaseStudy): CaseEntry {
@@ -86,13 +93,15 @@ export function brandEntry(b: BrandStudy): CaseEntry {
   };
 }
 
-/** A real AI film credited to a brand in this industry (its poster; the film plays on /ai-videos) */
+/** A real AI film credited to a brand in this industry (its poster; the film opens in the viewer, or on /ai-videos without JS) */
 export function filmEntry(v: AiVideo, color: string, ink: string): CaseEntry | null {
   const poster = posterFor(v);
   if (!poster || !v.client) return null;
+  const film = aiFilm(v);
   return {
+    ...(film ? { film: { item: film, label: `Watch ${v.title}, an AI film for ${v.client}, with sound` } } : {}),
     key: `film:${v.id}`,
-    href: "/ai-videos#ai-films",
+    href: film ? `/ai-videos?film=${v.id}` : "/ai-videos#ai-films",
     name: v.title,
     oneLiner: `${v.brief} An AI film we made for ${v.client}.`,
     label: `AI film · ${v.client}`,
@@ -121,12 +130,9 @@ export function IndustryCases({ entries }: { entries: CaseEntry[] }) {
           feature && n === 0
             ? "(min-width: 1360px) 1000px, (min-width: 768px) 78vw, 52vw"
             : "(min-width: 1360px) 420px, (min-width: 768px) 30vw, 52vw";
-        return (
-          <Link
-            key={cs.key}
-            href={cs.href}
-            className="group block rounded-[6px] outline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
-          >
+        const card = "group block rounded-[6px] outline-offset-4 focus-visible:outline-2 focus-visible:outline-white";
+        const body = (
+          <>
             <div
               className={cn(
                 // phones: the picture (16:9) over a full-width strip of figure + label, so the label never
@@ -175,6 +181,27 @@ export function IndustryCases({ entries }: { entries: CaseEntry[] }) {
               />
             </div>
             <p className="mt-1 max-w-[52ch] text-[0.9375rem] leading-relaxed text-fg-2">{cs.oneLiner}</p>
+          </>
+        );
+        // an AI film: the film opens here, in the viewer (its page on /ai-videos without JS)
+        if (cs.film) {
+          const film = filmLink(cs.film.item, "industry-films");
+          return (
+            <a
+              key={cs.key}
+              href={cs.href}
+              data-film-open={film["data-film-open"]}
+              data-film-set={film["data-film-set"]}
+              aria-label={cs.film.label}
+              className={card}
+            >
+              {body}
+            </a>
+          );
+        }
+        return (
+          <Link key={cs.key} href={cs.href} className={card}>
+            {body}
           </Link>
         );
       })}

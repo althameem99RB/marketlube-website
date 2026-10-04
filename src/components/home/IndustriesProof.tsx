@@ -170,7 +170,7 @@ export function IndustriesProof() {
 
           <ul
             aria-label="Industries we work in"
-            className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2.5 overflow-x-auto overscroll-x-contain px-[var(--gutter)] [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-3 md:overflow-visible md:px-0 lg:grid-cols-4 xl:contents [&::-webkit-scrollbar]:hidden"
+            className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2.5 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[var(--gutter)] [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-3 md:overflow-visible md:px-0 lg:grid-cols-4 xl:contents [&::-webkit-scrollbar]:hidden"
           >
             {list.map((industry) => {
               const pieces = feeds.get(industry.slug);

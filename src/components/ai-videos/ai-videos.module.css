@@ -128,13 +128,6 @@
   width: 0.75rem;
   height: 0.75rem;
 }
-.iconPause,
-.film[data-playing] .iconPlay {
-  display: none;
-}
-.film[data-playing] .iconPause {
-  display: block;
-}
 @media (hover: hover) and (pointer: fine) {
   .film:hover .zoom {
     transform: scale(1.03);
@@ -238,8 +231,8 @@
   color: var(--color-fg-3);
 }
 
-/* "Watch the full film": the whole film with sound, in a new tab. The
-   padding + negative margins give it a ≥ 44px tap height (16.9px line +
+/* "Watch the full film": the whole film with sound, in the film viewer.
+   The padding + negative margins give it a ≥ 44px tap height (16.9px line +
    2 × 14px) while the text sits where it always did (0.65rem below the
    line above) and the caption gains no visual space. */
 .fullLink {
@@ -263,8 +256,8 @@
   text-underline-offset: 0.22em;
   transition: text-decoration-color var(--hover-dur) linear;
 }
-/* the length and the arrow wrap as one, so the arrow never sits alone on a
-   line under a narrow 9:16 tile */
+/* the length and the play mark wrap as one, so the mark never sits alone on
+   a line under a narrow 9:16 tile */
 .fullTail {
   display: inline-flex;
   align-items: center;
@@ -276,8 +269,8 @@
   font-variant-numeric: tabular-nums;
 }
 .fullIcon {
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 0.6875rem;
+  height: 0.6875rem;
   flex-shrink: 0;
   transition: transform var(--hover-move-dur) var(--hover-ease);
 }
@@ -287,7 +280,7 @@
 }
 .fullLink:hover .fullIcon,
 .fullLink:focus-visible .fullIcon {
-  transform: translate(2px, -2px);
+  transform: translate(2px, 0);
 }
 .fullLink:focus-visible {
   outline: 2px solid var(--color-blue-300);
@@ -463,6 +456,7 @@
   display: flex;
   gap: 0.25rem;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
   margin-inline: calc(-1 * var(--gutter));
   padding-inline: calc(var(--gutter) - 0.625rem);

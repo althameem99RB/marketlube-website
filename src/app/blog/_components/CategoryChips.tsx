@@ -35,7 +35,7 @@ export function CategoryChips({ active, className }: { active?: string; classNam
       {/* edge fades only where the row has more (ChipRail sets data-scrolled / data-end) */}
       <ChipRail
         className={cn(
-          "flex gap-x-7 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] md:gap-x-8 md:px-0 xl:[mask-image:none] [&::-webkit-scrollbar]:hidden",
+          "flex gap-x-7 overflow-x-auto overflow-y-hidden px-[var(--gutter)] [scrollbar-width:none] md:gap-x-8 md:px-0 xl:[mask-image:none] [&::-webkit-scrollbar]:hidden",
           "[mask-image:linear-gradient(90deg,#000_86%,transparent)] data-[end]:[mask-image:none]",
           "data-[scrolled]:[mask-image:linear-gradient(90deg,transparent,#000_10%,#000_86%,transparent)] data-[scrolled]:data-[end]:[mask-image:linear-gradient(90deg,transparent,#000_10%)]",
         )}

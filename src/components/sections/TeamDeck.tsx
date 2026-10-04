@@ -10,25 +10,30 @@
  *   the back of the pile; short of that it springs back. "Next" (a real
  *   button for the keyboard and screen readers) does the same.
  * - Under the pile: the counter ("1 / 3") and the top print's caption, a
- *   polite live region. The covered prints are inert and hidden from
- *   assistive tech, so focus and reading stay on the one on show; the reel
- *   plays only while it is on top.
+ *   polite live region (read as "1 of 3: …"). The covered prints are inert
+ *   and hidden from assistive tech, so focus and reading stay on the one on
+ *   show; the reel plays, and shows its controls, only while it is on top.
  * - A mouse over the pile fans it out a little (220 ms).
- * - Transform only: the fly-out 240 ms on --ease-out-quint, the settle
- *   600 ms on --ease-out-expo (quick start, soft landing); a press during the
- *   settle retargets from wherever the prints are.
+ * - Transform only: the fly-out 240 ms on --ease-out-quint (after a drag it
+ *   carries on from where the print was let go), the settle 600 ms on
+ *   --ease-out-expo (quick start, soft landing); a press during the settle
+ *   retargets from wherever the prints are.
  * - Reduced motion: no fly-out, settle or fan, the order changes at once;
  *   the reel never starts on its own (FilmPlayer).
+ * - The reel's controls are small icon chips in its bottom-right corner
+ *   (FilmPlayer); the last, "Watch full screen", opens it in the site-wide
+ *   film viewer (a link, so a press on it never drags the print).
  * The server markup is the resting pile, so nothing moves at hydration.
  */
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { FilmPlayer, type FilmData } from "@/components/film/FilmPlayer";
+import type { FilmItem } from "@/components/film/film-link";
 import { cn } from "@/lib/cn";
 
 export type DeckCard =
-  | { kind: "film"; id: string; caption: string; film: FilmData }
+  | { kind: "film"; id: string; caption: string; film: FilmData; viewer?: FilmItem }
   | {
       kind: "photo";
       id: string;
@@ -107,8 +112,12 @@ export function TeamDeck({
     };
   }, []);
 
-  /** The top print flies off `dir` (−1 left, 1 right) and tucks in at the back */
-  const next = (dir = -1) => {
+  /**
+   * The top print flies off `dir` (−1 left, 1 right) and tucks in at the back.
+   * `from`: how far a drag already took it (px); the fly-out carries on past
+   * that, never back toward the pile.
+   */
+  const next = (dir = -1, from = 0) => {
     if (busy.current) return;
     const ord = orderRef.current;
     const top = ord[0];
@@ -123,7 +132,8 @@ export function TeamDeck({
     const p = pose(0, fanRef.current);
     el.style.transitionDuration = "240ms";
     el.style.transitionTimingFunction = "var(--ease-out-quint)";
-    el.style.transform = tf(p, dir * el.offsetWidth * 0.8, -0.04 * el.offsetHeight, dir * 10);
+    const far = Math.max(el.offsetWidth * 0.8, Math.abs(from) + el.offsetWidth * 0.3);
+    el.style.transform = tf(p, dir * far, -0.04 * el.offsetHeight, dir * Math.max(10, Math.abs(from) * 0.04));
     timer.current = window.setTimeout(() => {
       // back to the settle transition (CSS), then the new order moves every print to its slot
       el.style.transitionDuration = "";
@@ -181,7 +191,7 @@ export function TeamDeck({
       e.type !== "pointercancel" &&
       (Math.abs(d.dx) > d.el.offsetWidth * THROW || (Math.abs(vx) > FLICK && Math.abs(d.dx) > 16));
     if (thrown) {
-      next(Math.sign(d.dx || vx) || -1);
+      next(Math.sign(d.dx || vx) || -1, d.dx);
     } else {
       // springs back (at once under reduced motion: motion-reduce:transition-none)
       d.el.style.transform = tf(pose(0, fanRef.current));
@@ -245,11 +255,11 @@ export function TeamDeck({
                   <FilmPlayer
                     film={c.film}
                     name="the Onam reel"
+                    viewer={c.viewer}
                     sizes={{ wide: "(min-width: 1024px) 300px, 220px" }}
+                    // covered, it pauses, goes quiet and hides its controls (they peeked out below the top print)
                     active={onTop}
                     className="absolute inset-0"
-                    // a card under the pile shows no controls (they peeked out below the top card on phones)
-                    controlsClassName={cn("bottom-2.5 left-2.5 sm:bottom-3 sm:left-3", !onTop && "invisible")}
                   />
                 ) : (
                   <Image
@@ -269,10 +279,12 @@ export function TeamDeck({
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-4 sm:mt-5">
+        {/* read as "1 of 3: caption" (the visible "1 / 3 · " is hidden from screen readers) */}
         <p aria-live="polite" aria-atomic="true" className="min-w-0 text-[0.875rem] leading-snug text-fg-2">
-          <span className="tnum font-medium text-fg">
+          <span aria-hidden className="tnum font-medium text-fg">
             {top + 1} / {n}
           </span>
+          <span className="sr-only">{`${top + 1} of ${n}: `}</span>
           <span aria-hidden className="text-fg-3">
             {" · "}
           </span>

@@ -190,7 +190,8 @@ export function RailScroller({
 
         <div
           ref={viewport}
-          className="mt-[clamp(1.5rem,3.5vh,2.5rem)] snap-x snap-mandatory scroll-pl-[max(var(--gutter),calc((100vw-var(--container))/2+var(--gutter)))] overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          // sideways only (overflow-y-hidden): a vertical swipe on the rail is the page's (ui/SwipeRail)
+          className="mt-[clamp(1.5rem,3.5vh,2.5rem)] snap-x snap-mandatory scroll-pl-[max(var(--gutter),calc((100vw-var(--container))/2+var(--gutter)))] overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <ul
             ref={track}

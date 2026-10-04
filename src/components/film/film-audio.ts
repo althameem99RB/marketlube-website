@@ -5,9 +5,11 @@
  * so is any other <video> on the page that is not muted, whoever owns it.
  * Every other player on the site is muted for good (the showreel, the reels
  * strip, the AI film tiles, the case-study previews: muted in their markup
- * and again on every play), so in practice only FilmPlayer.tsx takes part;
- * the sweep is the backstop. No React: a module-level slot shared by every
- * player on the page. Nothing here ever unmutes anything.
+ * and again on every play), so in practice only FilmPlayer.tsx and the film
+ * viewer (FilmViewer.tsx, which also pauses everything behind it:
+ * viewer-state.ts) take part; the sweep is the backstop. No React: a
+ * module-level slot shared by every player on the page. Nothing here ever
+ * unmutes anything.
  */
 
 export type SoundOwner = { video: HTMLVideoElement; mute: () => void };

@@ -73,8 +73,9 @@ export const onamPhotos: { pookalam: TeamPhoto; maveli: TeamPhoto } = {
   maveli: {
     src: "/team/onam-2026/maveli-arrives.jpg",
     width: 2400,
-    height: 1603,
-    alt: "Maveli in his crown sits by the flower pookalam under a palm-leaf umbrella while the team crowds round",
+    // re-cropped to 3:2 (the cable corner out): 2400 x 1600
+    height: 1600,
+    alt: "Maveli, crown in his hands, crouches by the flower pookalam under a palm-leaf umbrella while the team crowds round",
     caption: "Maveli at the pookalam, umbrella and all",
     pos: "50% 55%",
   },

@@ -9,9 +9,11 @@
  * The progress rAF runs only while the active clip is actually playing
  * and in view; it hands time to the parent (which writes straight to
  * the DOM — no re-render per frame). Inactive layers are visibility-
- * hidden after their fade so they drop out of compositing.
+ * hidden after their fade so they drop out of compositing. Nothing plays
+ * while the film viewer is open (viewer-state.ts).
  */
 import { useEffect, useRef, useState } from "react";
+import { FILM_VIEWER_EVENT, filmViewerOpen } from "@/components/film/viewer-state";
 import { cn } from "@/lib/cn";
 
 export type Clip = { src: string; srcLg: string; poster: string; alt: string };
@@ -84,7 +86,7 @@ export function ReelStack({
     // next section's reel) and the tab is visible
     let half = false;
     const apply = () => {
-      const live = half && !document.hidden;
+      const live = half && !document.hidden && !filmViewerOpen();
       if (live === s.inView) return;
       s.inView = live;
       cb.current.onInView?.(live);
@@ -109,10 +111,12 @@ export function ReelStack({
     );
     nearIo.observe(el);
     document.addEventListener("visibilitychange", apply);
+    window.addEventListener(FILM_VIEWER_EVENT, apply);
     return () => {
       io.disconnect();
       nearIo.disconnect();
       document.removeEventListener("visibilitychange", apply);
+      window.removeEventListener(FILM_VIEWER_EVENT, apply);
       stopLoop();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

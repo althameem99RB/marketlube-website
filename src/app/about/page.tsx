@@ -167,7 +167,8 @@ export default function AboutPage() {
       />
 
       {/* 5b — Meet the team: Onam 2026 (a reel and two photos in a deck you flick through) */}
-      <MeetTheTeam link={{ href: "/careers", label: "Careers at Marketlube" }} />
+      {/* its link goes to how to apply, not /careers again: the Crew band just above already says "Careers at Marketlube" */}
+      <MeetTheTeam link={{ href: "/careers#openings", label: "How to apply" }} />
 
       {/* 6 — How we work */}
       <HowWeWork steps={processSteps} />

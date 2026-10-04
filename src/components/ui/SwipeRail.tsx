@@ -30,6 +30,11 @@
  *   className · listClassName · itemClassName · controlsClassName
  *
  * Behaviour: scroll-snap (x mandatory) with scroll-padding = the gutter,
+ * overflow-y: hidden (3 Oct 2026: overflow-x: auto makes the y axis a
+ * scroller too, and with any room there, the cards' 18 px entrance rise or a
+ * fraction of a pixel, a phone gives a vertical swipe that starts on the
+ * rail to the rail instead of the page, which then sticks; the clip is the
+ * same, and grid mode's overflow-visible still wins from its breakpoint),
  * overscroll-behavior-x: contain (the page never scrolls sideways), hidden
  * scrollbar. The list is focusable (tabIndex 0, arrow keys scroll it) while
  * it actually overflows; every item's links stay in the Tab order. The
@@ -128,7 +133,8 @@ export function SwipeRail({
         aria-label={label}
         tabIndex={0}
         className={cn(
-          "no-scrollbar relative flex snap-x snap-mandatory gap-[var(--rail-gap)] overflow-x-auto overscroll-x-contain",
+          // overflow-y-hidden: sideways only, so a vertical swipe on the rail is the page's (Behaviour above)
+          "no-scrollbar relative flex snap-x snap-mandatory gap-[var(--rail-gap)] overflow-x-auto overflow-y-hidden overscroll-x-contain",
           // the list's own focus ring sits inside it (it runs edge to edge)
           "focus-visible:rounded-[4px]! focus-visible:shadow-none! focus-visible:outline-offset-[-2px]!",
           bleed &&

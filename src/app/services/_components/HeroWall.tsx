@@ -40,6 +40,14 @@
  * still stays the poster and the LCP), its chip drawn again over the page.
  * It shares the wall's Pause, or holds its own in the same place when no
  * tile relays.
+ *
+ * A tile that shows a film (an AI film, a reel or a reel's still) is a link
+ * that opens the whole film, with its sound, in the film viewer: on phones
+ * these tiles are small thumbnails and the press is the way to watch. A
+ * relay cell with films among its pieces is a film link only while a film
+ * is on show, named after that film (a hovered or focused cell holds
+ * still), and no link while another piece is; every film on the page is
+ * one set (SERVICE_FILMS).
  */
 import { media } from "@/content/media";
 import type { ServiceSlug } from "@/content/types";
@@ -53,7 +61,9 @@ import { liveMedia, liveStill, type LiveStill } from "@/lib/live-stills";
 import { inSentence } from "@/lib/lower";
 import { cn } from "@/lib/cn";
 import type { Look, Pic } from "./looks";
-import { Caption, PicFill } from "./pic";
+import { Caption, PicFill, picFilm, SERVICE_FILMS } from "./pic";
+import { filmLink, filmListLink, watchName, type FilmItem, type FilmListLinkProps } from "@/components/film/film-link";
+import { slideFilm } from "@/components/film/film-items";
 
 const SLOT = [
   { cls: "lg:col-span-5", sizes: "(min-width: 1360px) 540px, (min-width: 1024px) 40vw, (min-width: 640px) 24vw, 32vw", video: 720 },
@@ -95,8 +105,19 @@ function picLabel(pic: Pic): string | undefined {
 
 type Tile =
   | { kind: "pic"; pic: Pic; label?: string }
-  | { kind: "still"; slide: LayerSlide }
-  | { kind: "relay"; i: number; slides: LayerSlide[] };
+  | { kind: "still"; slide: LayerSlide; film?: FilmItem }
+  | { kind: "relay"; i: number; slides: LayerSlide[]; films: (FilmItem | null)[] };
+
+/**
+ * A tile's film link, named after its film (undefined when it shows no film). A relay cell's
+ * link follows the piece on show: a film link while a film is on show, no link while another
+ * piece is (filmListLink; FilmViewerHost keeps it in step as the cell changes).
+ */
+function tileLink(t: Tile): FilmListLinkProps | undefined {
+  if (t.kind === "relay") return filmListLink(t.films, SERVICE_FILMS);
+  const film = t.kind === "still" ? t.film : picFilm(t.pic);
+  return film && { ...filmLink(film, SERVICE_FILMS), "aria-label": watchName(film) };
+}
 
 const layer = (s: WorkSlide, alt: boolean): LayerSlide => toClient(s, { href: false, ratio: false, alt });
 
@@ -130,7 +151,7 @@ function buildWall(look: Look, feed: WorkSlide[]): { tiles: Tile[]; cells: Layer
       pool = pool.filter((s) => s.id !== feedId(own) && s.src !== ownSrc);
     } else if (pool.length) {
       [still] = pool.splice(Math.max(0, k), 1);
-      tiles[first] = { kind: "still", slide: layer(still, true) };
+      tiles[first] = { kind: "still", slide: layer(still, true), film: slideFilm(still) };
     }
   }
 
@@ -173,11 +194,11 @@ function buildWall(look: Look, feed: WorkSlide[]): { tiles: Tile[]; cells: Layer
     const list = lists[c];
     if (!list.length) return; // the feed can't fill it: the curated picture stays
     if (list.length === 1) {
-      tiles[slot] = { kind: "still", slide: layer(list[0], true) };
+      tiles[slot] = { kind: "still", slide: layer(list[0], true), film: slideFilm(list[0]) };
       return;
     }
     const slides = list.map((s, k) => layer(s, k === 0));
-    tiles[slot] = { kind: "relay", i: cells.length, slides };
+    tiles[slot] = { kind: "relay", i: cells.length, slides, films: list.map((s) => slideFilm(s) ?? null) };
     cells.push(slides);
   });
   return { tiles, cells, first };
@@ -213,14 +234,22 @@ function CuratedWall({ look }: { look: Look }) {
   return (
     // four across from sm (Fold open, small tablets): a 2 × 2 of 4:5 tiles was ~800 px of pictures there
     <ul className={GRID}>
-      {look.wall.map((pic, i) => (
-        <li key={i} className={cn("min-w-0", SLOT[i].cls, i === hide && "max-sm:hidden")}>
-          <div className={BOX}>
-            <PicFill pic={pic} look={look} sizes={SLOT[i].sizes} videoWidth={SLOT[i].video} />
-          </div>
-          <Caption pic={pic} className="mt-2.5 max-sm:hidden" />
-        </li>
-      ))}
+      {look.wall.map((pic, i) => {
+        const fill = <PicFill pic={pic} look={look} sizes={SLOT[i].sizes} videoWidth={SLOT[i].video} />;
+        const link = tileLink({ kind: "pic", pic });
+        return (
+          <li key={i} className={cn("min-w-0", SLOT[i].cls, i === hide && "max-sm:hidden")}>
+            {link ? (
+              <a {...link} className={cn(BOX, "block")}>
+                {fill}
+              </a>
+            ) : (
+              <div className={BOX}>{fill}</div>
+            )}
+            <Caption pic={pic} className="mt-2.5 max-sm:hidden" />
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -275,9 +304,9 @@ export function HeroWall({ look }: { look: Look }) {
       {firstLive && <LiveStillIsland />}
       {/* four across from sm (Fold open, small tablets): a 2 × 2 of 4:5 tiles was ~800 px of pictures there */}
       <ul className={GRID}>
-        {tiles.map((t, i) => (
-          <li key={i} className={cn("min-w-0", SLOT[i].cls, i === hide && "max-sm:hidden")}>
-            <div className={BOX} data-wall-static={i === first && t.kind !== "relay" ? "" : undefined}>
+        {tiles.map((t, i) => {
+          const fill = (
+            <>
               {t.kind === "relay" ? (
                 <RelayFrame i={t.i} slides={t.slides} sizes={SLOT[i].sizes} direction="left" defer />
               ) : t.kind === "still" ? (
@@ -291,9 +320,25 @@ export function HeroWall({ look }: { look: Look }) {
               {i === first && firstLive && (
                 <LiveSlot live={firstLive.live} sizes={SLOT[i].sizes} chip={firstLive.chip} className="max-lg:hidden" />
               )}
-            </div>
-          </li>
-        ))}
+            </>
+          );
+          const still = i === first && t.kind !== "relay" ? "" : undefined;
+          // a living website never shares a tile with a film: the film link only wraps a tile without one
+          const link = i === first && firstLive ? undefined : tileLink(t);
+          return (
+            <li key={i} className={cn("min-w-0", SLOT[i].cls, i === hide && "max-sm:hidden")}>
+              {link ? (
+                <a {...link} className={cn(BOX, "block")} data-wall-static={still}>
+                  {fill}
+                </a>
+              ) : (
+                <div className={BOX} data-wall-static={still}>
+                  {fill}
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
       {/* production only: in development an attribute changed before hydration reads as a mismatch */}
       {moves && process.env.NODE_ENV === "production" && <script dangerouslySetInnerHTML={{ __html: AFTER_PAINT }} />}

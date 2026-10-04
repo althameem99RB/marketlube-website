@@ -4,22 +4,22 @@
  * Driver for a set of muted previews (CaseReels: VONA's Meta ads, Bosq's
  * chair films, Skymark's reels and its landscape conclave film).
  * Server-rendered tiles ([data-reel]) each hold a poster (next/image), a
- * <video preload="none"> and a full-tile toggle button; this only plays and
- * pauses them.
+ * <video preload="none"> and a full-tile link that opens the film in the
+ * film viewer (FilmViewer.tsx, with its sound); this only plays and pauses
+ * the previews.
  * - In view: tiles that are at least 60% on screen play, the most visible
  *   first (ties in page order): one at a time on phones (the mobile video
  *   budget, shared by every player on the page), two from 768 px so the
  *   lead pair runs side by side. Anything
  *   that leaves the screen, or a hidden tab, pauses.
- * - Mouse: hovering a tile plays it. Touch, keyboard and click: the toggle
- *   plays or pauses by hand; a tile paused by hand stays paused until it
- *   leaves the screen.
+ * - Mouse: hovering a tile plays it.
  * - prefers-reduced-motion or Save-Data: nothing plays on its own and no
- *   video bytes load until someone presses play (preload="none").
+ *   preview bytes load (preload="none"); a press opens the film itself.
  * - The poster stays until the video is really "playing" (CSS fades it in).
- * - A full film open in its dialog (FullFilm, Bosq) pauses every preview.
+ * - While the film viewer is open, every preview waits (viewer-state.ts).
  */
 import { useEffect, useRef, type ReactNode } from "react";
+import { FILM_VIEWER_EVENT, filmViewerOpen } from "@/components/film/viewer-state";
 
 /** Phones play one at a time (MOBILE-DESIGN-PLAN video budget); wider screens show the lead pair together */
 const MAX_PHONE = 1;
@@ -29,14 +29,12 @@ const THRESHOLDS = [0, 0.25, 0.5, 0.6, 0.75, 0.9, 1];
 
 type Conn = { saveData?: boolean };
 
-/** Fired (bubbling) by a child that changes what may play, e.g. FullFilm opening or closing its dialog */
-export const REEL_SYNC = "reelplayer:sync";
-
 /**
  * Phones: one preview at a time across every ReelPlayer on the page, not
  * just inside one (Skymark has two: the reels chapter and the conclave
  * film). `phoneSlot` is the tile that holds it; a player that takes or frees
- * it asks the others to re-sync. A tap takes it from whoever holds it.
+ * it asks the others to re-sync. The most visible tile takes it (a press
+ * opens the film viewer, which pauses every preview).
  */
 let phoneSlot: HTMLElement | null = null;
 const players = new Set<() => void>();
@@ -72,8 +70,6 @@ export function ReelPlayer({
     const auto = () => !reduce.matches && !conn?.saveData;
 
     const ratio = new Map<HTMLElement, number>();
-    const chosen = new Set<HTMLElement>(); // started by hand
-    const held = new Set<HTMLElement>(); // paused by hand, until it leaves the screen
     let hovered: HTMLElement | null = null;
     let raf = 0;
 
@@ -98,13 +94,12 @@ export function ReelPlayer({
     const sync = () => {
       raf = 0;
       const want = new Set<HTMLElement>();
-      // a full film open in its dialog (FullFilm) pauses every preview behind it
-      if (!document.hidden && !root.querySelector("dialog[open]")) {
-        for (const t of chosen) want.add(t);
-        if (hovered && !held.has(hovered)) want.add(hovered);
+      // a film open in the viewer pauses every preview behind it
+      if (!document.hidden && !filmViewerOpen()) {
+        if (hovered) want.add(hovered);
         if (auto()) {
           const seen = tiles
-            .filter((t) => video.has(t) && (ratio.get(t) ?? 0) >= IN_VIEW && !held.has(t))
+            .filter((t) => video.has(t) && (ratio.get(t) ?? 0) >= IN_VIEW)
             .sort((a, b) => rank(b) - rank(a)); // stable: ties keep page order
           for (const t of seen) {
             if (want.size >= cap()) break;
@@ -114,10 +109,7 @@ export function ReelPlayer({
       }
       if (phone.matches) {
         // another player's tile holds the page's one phone slot: this player waits
-        if (phoneSlot && !root.contains(phoneSlot)) {
-          want.clear();
-          chosen.clear();
-        }
+        if (phoneSlot && !root.contains(phoneSlot)) want.clear();
         const mine = want.values().next().value ?? null;
         if (mine !== phoneSlot && (mine || (phoneSlot && root.contains(phoneSlot)))) {
           phoneSlot = mine;
@@ -144,11 +136,7 @@ export function ReelPlayer({
         for (const e of entries) {
           const t = e.target as HTMLElement;
           ratio.set(t, e.isIntersecting ? e.intersectionRatio : 0);
-          if (!e.isIntersecting) {
-            chosen.delete(t);
-            held.delete(t);
-            if (hovered === t) hovered = null;
-          }
+          if (!e.isIntersecting && hovered === t) hovered = null;
         }
         schedule();
       },
@@ -159,23 +147,8 @@ export function ReelPlayer({
     const { signal } = ac;
     for (const [t, v] of video) {
       io.observe(t);
-      const btn = t.querySelector("button");
-      v.addEventListener(
-        "playing",
-        () => {
-          t.setAttribute("data-playing", "");
-          btn?.setAttribute("aria-pressed", "true");
-        },
-        { signal },
-      );
-      v.addEventListener(
-        "pause",
-        () => {
-          t.removeAttribute("data-playing");
-          btn?.setAttribute("aria-pressed", "false");
-        },
-        { signal },
-      );
+      v.addEventListener("playing", () => t.setAttribute("data-playing", ""), { signal });
+      v.addEventListener("pause", () => t.removeAttribute("data-playing"), { signal });
       t.addEventListener(
         "pointerenter",
         (e) => {
@@ -194,31 +167,9 @@ export function ReelPlayer({
         },
         { signal },
       );
-      btn?.addEventListener(
-        "click",
-        () => {
-          if (v.paused) {
-            held.delete(t);
-            if (phone.matches) {
-              chosen.clear(); // phones: the tapped one replaces any other, in this player and the rest
-              if (phoneSlot !== t) {
-                phoneSlot = t;
-                others();
-              }
-            }
-            chosen.add(t);
-          } else {
-            chosen.delete(t);
-            held.add(t);
-            if (hovered === t) hovered = null;
-          }
-          schedule();
-        },
-        { signal },
-      );
     }
     document.addEventListener("visibilitychange", schedule, { signal });
-    root.addEventListener(REEL_SYNC, schedule, { signal });
+    window.addEventListener(FILM_VIEWER_EVENT, schedule, { signal });
     reduce.addEventListener("change", schedule, { signal });
     phone.addEventListener("change", schedule, { signal });
 

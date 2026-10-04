@@ -4,6 +4,9 @@
  * the category filter, then every entry as an aspect-true tile (playlist on
  * phones, justified rows from md up).
  *
+ * Each film opens whole, with its sound, in the film viewer, the grid's
+ * films one set (a film the filter hides drops out of it; the phone fold
+ * does not hide any from the viewer).
  * Phones (< md) show the first PHONE_SHOWN films; a "Show all N films"
  * fold-out row (native <details>, zero JS) sits after them and the tiles
  * that follow it stay hidden until it opens. Every tile is still in the
@@ -69,7 +72,7 @@ export function AiVideoGallery({ videos, samplesOnly }: { videos: AiVideo[]; sam
                     {null}
                   </Disclosure>
                 )}
-                <AiVideoTile v={v} index={i} />
+                <AiVideoTile v={v} set="ai-videos" index={i} />
               </Fragment>
             ))}
           </AiVideoPlayer>

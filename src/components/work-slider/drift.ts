@@ -77,7 +77,10 @@ export interface DriftOptions {
   boost?: boolean;
   /** Start held by the Pause control */
   paused?: boolean;
-  /** Touch and pen swipe along the axis (touch-action keeps the page scroll native) */
+  /**
+   * Rows only: a touch or pen swipe across moves the row (touch-action: pan-y keeps the page's
+   * vertical scroll native). Ignored on a column: a vertical swipe is always the page's scroll.
+   */
   drag?: boolean;
   /** How many copies of the list are needed to cover the root at any offset */
   onCopies?: (n: number) => void;
@@ -92,10 +95,13 @@ export function createDrift({
   speed,
   boost = false,
   paused = false,
-  drag: dragOn = false,
+  drag: dragWanted = false,
   onCopies,
 }: DriftOptions): Drift {
   const Y = axis === "y";
+  // Never on a column: it would need touch-action: pan-x, which hands every vertical swipe to the
+  // drift, so the page could not scroll from it (a vertical swipe is always the page's, 3 Oct 2026)
+  const dragOn = dragWanted && !Y;
   const first = track.firstElementChild as HTMLElement;
   // One read at boot (the server-rendered track is untransformed); ResizeObserver after.
   // Fractional on purpose: a rounded size drifts a pixel at every wrap.
@@ -462,7 +468,8 @@ export function createDrift({
     }
   };
   if (dragOn) {
-    root.style.touchAction = Y ? "pan-x" : "pan-y";
+    // a row: the browser keeps vertical pans (the page scrolls) and pinch zoom; a swipe across is the drift's
+    root.style.touchAction = "pan-y pinch-zoom";
     root.addEventListener("pointerdown", onDown);
     root.addEventListener("pointermove", onMove);
     root.addEventListener("pointerup", onUp);
