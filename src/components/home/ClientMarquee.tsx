@@ -81,10 +81,12 @@ const onXale = (gap = "") => caption("on Xale CRM", "text-[#3cd282] pointer-coar
 /**
  * A captioned mark rises half the caption's line box (11px) as the caption
  * appears (touch: always), so the pair sits centred in the row, clear of the
- * inset focus ring above and below.
+ * inset focus ring above and below. The mark's resting opacity sits on this
+ * same element, and marquee.module.css times both (.mark > *): with the
+ * opacity on the parent, Safari cut the caption in half.
  */
 const CAPTIONED =
-  "relative transition-transform duration-200 ease-out-quint pointer-coarse:-translate-y-[5.5px] [a:focus-visible_&]:-translate-y-[5.5px] pointer-fine:[a:hover_&]:-translate-y-[5.5px]";
+  "relative pointer-coarse:-translate-y-[5.5px] [a:focus-visible_&]:-translate-y-[5.5px] pointer-fine:[a:hover_&]:-translate-y-[5.5px]";
 
 /* Drawn wordmarks — each in a voice that suits the brand */
 const WORDMARKS: Record<string, ReactNode> = {

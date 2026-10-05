@@ -49,3 +49,14 @@ docs/research/slider-shots/
 WhatsApp Image*
 /*.xlsx
 /*.csv
+# Screenshots dropped in the repo root (analytics, ads, chats): never committed
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.heic
+# Video files dropped in the repo root: never committed (web versions go through the media pipeline)
+/*.mp4
+/*.mov
+/*.webm
+/*.m4v

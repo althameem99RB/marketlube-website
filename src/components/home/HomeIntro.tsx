@@ -92,7 +92,10 @@ export function HomeIntro() {
   const brands = ownStats[1];
   return (
     <section aria-labelledby="intro-title" className="relative">
-      <div className="pt-6 sm:pt-[var(--space-section-tight)]">
+      {/* Below md, the same token over the strip as under it (the next block's top padding), and the
+          strip hands back the row's room under its lowest caption (marquee.module.css), so its ink
+          sits midway between the hero and the rule (founder, 5 Oct 2026). md+ keeps its wider gap under */}
+      <div className="pt-[var(--space-section-tight)]">
         <ClientMarquee
           caption={
             <>
