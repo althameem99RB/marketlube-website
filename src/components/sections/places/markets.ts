@@ -31,8 +31,8 @@ export type Photo = {
   alt: string;
   /** Caption: the place, never a client */
   place: string;
-  /** Unsplash photographer, shown as a small credit */
-  credit: string;
+  /** Unsplash photographer, shown as a small credit; omit for Marketlube's own photos */
+  credit?: string;
   /** object-position */
   pos?: string;
 };

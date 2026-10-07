@@ -1,7 +1,8 @@
 /**
- * A placeholder photograph (Unsplash, via next/image + the global loader)
- * captioned by PLACE or subject plus a small credit — never as client
- * work or as Marketlube's own team. Flat, small radius, no glass; the
+ * A photograph (via next/image + the global loader) captioned by place or
+ * subject. Unsplash placeholders carry a small credit and are never shown as
+ * client work or as Marketlube's own team; Marketlube's own photos (no
+ * credit) can say what they are. Flat, small radius, no glass; the
  * parent sets the size (aspect or grid row).
  */
 import Image from "next/image";
@@ -42,7 +43,7 @@ export function PhotoTile({
       <span aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
       <figcaption className="absolute inset-x-3 bottom-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[0.75rem] leading-snug text-white sm:inset-x-4 sm:bottom-4 sm:text-[0.8125rem]">
         <span className="font-medium">{photo.place}</span>
-        <span className="text-white/70">Photo: {photo.credit} / Unsplash</span>
+        {photo.credit && <span className="text-white/70">Photo: {photo.credit} / Unsplash</span>}
       </figcaption>
     </figure>
   );

@@ -1,10 +1,8 @@
 /**
  * About — the story. The first paragraph of `aboutStory` is set large as
- * a plain editorial statement; the rest sits beside a natural photograph
- * (an Unsplash placeholder until Marketlube shoots its own team — the
- * caption describes the scene and credits the photographer, never "our
- * team"). Marketlube's own numbers (site.stats, never invented) close it
- * as a flat colour wall.
+ * a plain editorial statement; the rest sits beside the whole team at Onam
+ * 2026 (our own photo, so no credit line). Marketlube's own numbers
+ * (site.stats, never invented) close it as a flat colour wall.
  * Phones: the lead statement and the numbers stay; the photo and the rest
  * of the story fold under one "Read the full story" row (native <details>,
  * still in the HTML). From sm up the fold is always open and its row is
@@ -15,16 +13,16 @@ import { Disclosure } from "@/components/ui/Disclosure";
 import { OwnNumbers } from "@/components/sections/places/OwnNumbers";
 import { PhotoTile } from "@/components/sections/places/PhotoTile";
 import type { Photo } from "@/components/sections/places/markets";
+import { onamPhotos } from "@/content/films";
 import { site } from "@/content/site";
 import { HIDE_ROW_FROM_SM } from "./fold";
 
-// Unsplash: Smartworks Coworking — placeholder, replace with a real photo of the team
-const MEETING: Photo = {
-  src: "https://images.unsplash.com/photo-1577962917302-cd874c4e31d2",
-  alt: "Colleagues in a bright office listening to a teammate present at a table",
-  place: "A planning session",
-  credit: "Smartworks Coworking",
-  pos: "50% 45%",
+// The whole team at Onam 2026 (founder's photos, 7 Oct 2026: "use real image there")
+const TEAM: Photo = {
+  src: onamPhotos.pookalam.src,
+  alt: onamPhotos.pookalam.alt,
+  place: "The Marketlube team at Onam 2026",
+  pos: "50% 55%",
 };
 
 export function Story({ paragraphs }: { paragraphs: string[] }) {
@@ -56,7 +54,7 @@ export function Story({ paragraphs }: { paragraphs: string[] }) {
             <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-6">
                 <PhotoTile
-                  photo={MEETING}
+                  photo={TEAM}
                   className="aspect-[3/2]"
                   sizes="(min-width: 1360px) 640px, (min-width: 1024px) 48vw, 100vw"
                 />
