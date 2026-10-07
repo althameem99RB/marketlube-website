@@ -1,7 +1,7 @@
 ---
 title: "Low-Code vs Custom Software: Which Should You Build?"
 description: "Low-code vs custom software for Indian firms: Power Apps, Zoho Creator and AppSheet prices in rupees, three-year costs against a custom build and lock-in risks."
-date: "2026-10-15"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["low-code", "no-code", "custom-software", "power-apps", "zoho-creator", "appsheet", "software-costs"]
 keyword: "low code vs custom development"

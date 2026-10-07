@@ -1,7 +1,7 @@
 ---
 title: "AI in CRM: Use Cases That Pay Off for Sales Teams"
 description: "AI in CRM for Indian and Gulf sales teams: the uses that pay off, what Zoho, HubSpot, Salesforce and Freshworks charge in 2026, and the data to fix first."
-date: "2026-10-10"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["ai", "crm", "ai-in-crm", "agentic-ai", "lead-management", "xale"]
 keyword: "ai in crm"

@@ -1,7 +1,7 @@
 ---
 title: "AI Lead Scoring: How It Works and When It Pays Off"
 description: "How AI lead scoring works, the data Dynamics, Salesforce, HubSpot, Zoho and Meta need before it pays off, and a scoring worksheet for Kerala and Gulf teams."
-date: "2026-10-16"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["lead-scoring", "ai", "crm", "predictive-lead-scoring", "lead-management", "real-estate"]
 keyword: "ai lead scoring"

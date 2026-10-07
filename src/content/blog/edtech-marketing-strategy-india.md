@@ -1,7 +1,7 @@
 ---
 title: "EdTech Marketing Strategy in India: Channels, Costs, Rules"
 description: "An edtech marketing strategy for India: channels that earn learners, what a lead costs, how search and AI answers help, and the rules on urgency and degrees."
-date: "2026-11-09"
+date: "2026-10-07"
 category: "performance-marketing"
 tags: ["edtech", "online-courses", "education", "lead-generation", "india"]
 keyword: "edtech marketing strategy india"

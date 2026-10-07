@@ -1,7 +1,7 @@
 ---
 title: "UAE E-Invoicing 2026–27: Timeline and What Software Needs"
 description: "UAE e-invoicing timeline for 2026–27: when to appoint an Accredited Service Provider, the penalties, what your invoicing software must change, and a checklist."
-date: "2026-10-18"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["uae", "e-invoicing", "vat", "peppol", "erp", "custom-software"]
 keyword: "uae e invoicing timeline"

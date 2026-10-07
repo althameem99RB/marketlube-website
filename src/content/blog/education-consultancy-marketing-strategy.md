@@ -1,7 +1,7 @@
 ---
 title: "Education Consultancy Marketing Strategy for 2027 Intakes"
 description: "Education consultancy marketing strategy for the 2027 intakes: Kerala's destination shift, a video engine, Meta and Google ads, events and the rules on claims."
-date: "2026-11-08"
+date: "2026-10-07"
 category: "playbooks"
 tags: ["education", "study-abroad", "consultancy", "meta-ads", "kerala"]
 keyword: "education consultancy marketing strategy"

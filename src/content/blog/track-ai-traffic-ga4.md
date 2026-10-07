@@ -1,7 +1,7 @@
 ---
 title: "How to Track ChatGPT and AI Traffic in GA4"
 description: "How to track AI traffic in GA4: the AI Assistant channel, the custom channel group and regex we run, Search Console and Bing AI reports, and a monthly template."
-date: "2026-10-31"
+date: "2026-10-07"
 category: "seo-and-ai-search"
 tags: ["ga4", "ai-search", "chatgpt", "analytics", "search-console", "geo"]
 keyword: "track ai traffic in ga4"
@@ -13,7 +13,7 @@ industries: []
 
 > **Quick answer:** GA4 now files visits from assistants such as ChatGPT, Gemini, Claude, Copilot and DeepSeek under a default "AI Assistant" channel, added in May 2026. For a list you control, create a custom channel group with an "AI assistants" channel that matches the assistants' hostnames by regex, plus GA4's own ai-assistant medium, placed above Referral. Clicks from Google's AI Overviews and AI Mode stay inside Organic Search, so use Search Console's generative AI report for those and Bing's AI Performance report for Copilot.
 
-We set up analytics as part of our [SEO and AI search work](/services/seo), and the channel group and reports below are the ones we run on marketlube.in. Our GA4 property went live on 2 October 2026 with an "AI assistants" channel from day one; the regex below is the corrected version of our first pattern, for a reason explained further down.
+We set up analytics as part of our [SEO and AI search work](/services/seo), and the channel group and reports below are the ones we set up on marketlube.in. Our GA4 property went live on 2 October 2026 with an "AI assistants" channel from day one; the regex below is the corrected version of our first pattern, the one our own group is moving to, for a reason explained further down.
 
 People ask ChatGPT and Gemini for recommendations now, so business owners want to know whether those answers send anyone to their site. GA4 can show part of that picture, Search Console and Bing show another part, and some of it you will only learn by asking customers. Here is how to set up each piece and read them together in one monthly report.
 

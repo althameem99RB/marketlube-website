@@ -1,7 +1,7 @@
 ---
 title: "AI Automation Cost in India: Building and Running It"
 description: "AI automation cost in India in 2026: published prices from ₹20,000 a workflow to ₹10 lakh an agent, a person-month model for builds and the monthly bills."
-date: "2026-11-12"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["ai-automation", "automation", "ai-agents", "whatsapp-automation", "software-costs", "xale"]
 keyword: "ai automation cost in india"

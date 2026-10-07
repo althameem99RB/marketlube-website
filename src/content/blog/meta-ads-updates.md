@@ -1,7 +1,7 @@
 ---
 title: "Meta Ads in 2026: What Changed and What Still Works"
 description: "Meta ads 2026 updates: Andromeda, Advantage+ on by default, link-click attribution from March and WhatsApp Status ads, dated from Meta, plus what to do now."
-date: "2026-10-14"
+date: "2026-10-07"
 category: "performance-marketing"
 tags: ["meta-ads", "advantage-plus", "attribution", "lead-ads", "whatsapp", "kerala"]
 keyword: "meta ads 2026 updates"

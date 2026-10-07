@@ -1,7 +1,7 @@
 ---
 title: "Education Marketing Calendar for Kerala's 2027 Admissions"
 description: "An education marketing calendar for Kerala's 2027 admissions: the official exam and result dates, what to run each month, and why early enquiries cost less."
-date: "2026-11-10"
+date: "2026-10-07"
 category: "playbooks"
 tags: ["education", "admissions", "calendar", "kerala", "meta-ads"]
 keyword: "education marketing calendar"

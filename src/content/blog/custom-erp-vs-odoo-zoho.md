@@ -1,7 +1,7 @@
 ---
 title: "Custom ERP vs Odoo or Zoho: What Growing Firms Should Pick"
 description: "Custom ERP vs Odoo, Zoho and Tally for growing Indian and Gulf firms: three-year costs from 2026 list prices, when each fits, and the migration risks to plan."
-date: "2026-10-09"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["erp", "custom-erp", "odoo", "zoho", "tally", "software-costs"]
 keyword: "custom erp vs odoo"

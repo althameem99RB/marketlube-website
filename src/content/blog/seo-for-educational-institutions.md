@@ -1,7 +1,7 @@
 ---
 title: "SEO for Educational Institutions: Lessons From Clarix"
 description: "SEO for educational institutions: the pages, structured data and local listings that win course searches, and how Clarix reached #2 on Google in Kerala."
-date: "2026-10-23"
+date: "2026-10-07"
 category: "seo-and-ai-search"
 tags: ["seo", "education", "colleges", "schools", "structured-data", "kerala"]
 keyword: "seo for educational institutions"

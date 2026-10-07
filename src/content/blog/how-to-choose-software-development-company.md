@@ -1,7 +1,7 @@
 ---
 title: "How to Choose a Software Development Company in Kerala"
 description: "How to choose a software development company in Kerala: 15 questions to ask, the proof to check, red flags, and contract clauses that keep your code yours."
-date: "2026-10-12"
+date: "2026-10-07"
 category: "playbooks"
 tags: ["vendor-selection", "custom-software", "kerala", "checklist", "contracts"]
 keyword: "how to choose a software development company"

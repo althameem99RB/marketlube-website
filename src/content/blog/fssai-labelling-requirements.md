@@ -1,7 +1,7 @@
 ---
 title: "FSSAI Labelling Rules 2026: A Checklist for Food Packs"
 description: "FSSAI labelling rules in 2026: what every Indian food pack must show, minimum text sizes, the 2025 and 2026 changes, and where front-of-pack warnings stand."
-date: "2026-10-30"
+date: "2026-10-07"
 category: "branding-and-design"
 tags: ["fssai", "labelling", "packaging", "food", "front-of-pack", "india"]
 keyword: "fssai labelling regulations"

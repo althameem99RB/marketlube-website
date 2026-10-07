@@ -1,7 +1,7 @@
 ---
 title: "Real Estate Video Marketing: Reels and Walkthroughs"
 description: "Real estate video marketing for Kerala builders: which reels and walkthroughs sell, a launch shot list, drone rules, K-RERA's QR code and labels for renders."
-date: "2026-10-25"
+date: "2026-10-07"
 category: "social-and-video"
 tags: ["real-estate", "video", "reels", "walkthroughs", "rera", "kerala"]
 keyword: "real estate video marketing"

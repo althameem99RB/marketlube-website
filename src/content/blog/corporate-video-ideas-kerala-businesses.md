@@ -1,7 +1,7 @@
 ---
 title: "Corporate Video Ideas for Kerala Businesses"
 description: "Corporate video ideas for Kerala businesses: 15 formats with length, platform and a one-line brief, plus how to film founder, facility and customer stories."
-date: "2026-11-07"
+date: "2026-10-07"
 category: "social-and-video"
 tags: ["corporate-video", "video-production", "video-marketing", "company-video", "reels", "kerala"]
 keyword: "corporate video ideas"

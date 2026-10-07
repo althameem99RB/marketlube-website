@@ -1,7 +1,7 @@
 ---
 title: "How to Start a Food Brand in India: Launch Checklist"
 description: "How to start a food brand in India in 2026: FSSAI's new licence bands, GST and Udyam, the pack, your store or quick commerce, and a launch checklist in order."
-date: "2026-11-01"
+date: "2026-10-07"
 category: "playbooks"
 tags: ["food-brand", "d2c", "fssai", "packaging", "ecommerce", "india"]
 keyword: "how to start a food brand in india"

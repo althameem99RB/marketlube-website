@@ -1,7 +1,7 @@
 ---
 title: "Hotel Social Media Marketing: A Kerala Resort Playbook"
 description: "Hotel social media marketing strategy for Kerala resorts and homestays: what to post, a content mix, creator rules, DMs to direct bookings and a season plan."
-date: "2026-11-03"
+date: "2026-10-07"
 category: "social-and-video"
 tags: ["hotels", "resorts", "homestays", "instagram", "social-media", "kerala"]
 keyword: "hotel social media marketing strategy"

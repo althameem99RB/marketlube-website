@@ -1,7 +1,7 @@
 ---
 title: "Arabic-English Website Design: An RTL Checklist"
 description: "Arabic website design for Gulf businesses: separate URLs and hreflang, RTL markup, Arabic type, forms and numbers, plus a dated check of 22 UAE company sites."
-date: "2026-11-06"
+date: "2026-10-07"
 category: "websites-and-ecommerce"
 tags: ["arabic", "rtl", "bilingual-website", "web-design", "uae", "gcc"]
 keyword: "arabic website design"

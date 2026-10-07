@@ -1,7 +1,7 @@
 ---
 title: "Custom Software Development Cost in India (2026)"
 description: "Custom software development cost in India for 2026, modelled from public salary and rate data: ₹2–8 lakh for a small tool, crores for a platform. See the maths."
-date: "2026-10-08"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["pricing", "custom-software", "software-costs", "crm", "erp", "india", "kerala"]
 keyword: "custom software development cost in India"

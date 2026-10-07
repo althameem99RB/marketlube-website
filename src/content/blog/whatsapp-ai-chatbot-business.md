@@ -1,7 +1,7 @@
 ---
 title: "WhatsApp AI Chatbots for Business: What Meta Allows"
 description: "What Meta allows for WhatsApp AI chatbots in 2026: the AI Providers rule, Meta's own agent, costs since 1 October, hand-offs and the India and Gulf data rules."
-date: "2026-10-13"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["whatsapp", "ai-chatbot", "whatsapp-business-api", "meta", "crm", "kerala", "uae"]
 keyword: "whatsapp ai chatbot for business"

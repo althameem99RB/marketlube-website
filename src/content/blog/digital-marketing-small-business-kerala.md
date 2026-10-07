@@ -1,7 +1,7 @@
 ---
 title: "Digital Marketing for Small Businesses in Kerala (2026)"
 description: "Digital marketing for small business in Kerala: a 90-day plan for shops, clinics, institutes, builders, cafés and D2C brands, with WhatsApp and 2026 data."
-date: "2026-10-20"
+date: "2026-10-07"
 category: "playbooks"
 tags: ["small-business", "kerala", "google-business-profile", "whatsapp", "instagram", "malayalam"]
 keyword: "digital marketing for small business"

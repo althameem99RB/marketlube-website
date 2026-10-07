@@ -1,7 +1,7 @@
 ---
 title: "AI Agents for Business: What to Automate First"
 description: "AI agents for business in 2026: what an agent is, which tasks are ready, a what-to-automate-first matrix, running costs, India's rules and a 30-day pilot plan."
-date: "2026-10-28"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["ai", "ai-agents", "automation", "small-business", "mcp", "custom-software"]
 keyword: "ai agents for business"

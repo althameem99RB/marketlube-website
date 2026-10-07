@@ -1,7 +1,7 @@
 ---
 title: "How to Target Gulf NRIs With Facebook and Instagram Ads"
 description: "How to target Gulf NRIs with Facebook and Instagram ads in 2026: where Keralites live by country, Meta's location and language settings, timing and creative."
-date: "2026-10-27"
+date: "2026-10-07"
 category: "performance-marketing"
 tags: ["nri-marketing", "meta-ads", "facebook-ads", "instagram-ads", "gulf", "kerala"]
 keyword: "how to target nri on facebook ads"

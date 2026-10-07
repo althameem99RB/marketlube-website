@@ -1,7 +1,7 @@
 ---
 title: "Brand Guidelines: What to Include, With Real Examples"
 description: "Brand guidelines examples from five real brand books: a section-by-section template, contrast checks on real palettes, font licences and IP India's fees."
-date: "2026-11-04"
+date: "2026-10-07"
 category: "branding-and-design"
 tags: ["brand-guidelines", "brand-book", "branding", "logo-design", "trade-mark", "kerala"]
 keyword: "brand guidelines examples"

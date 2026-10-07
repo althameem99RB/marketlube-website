@@ -1,7 +1,7 @@
 ---
 title: "AI in ERP: Practical Uses for Growing Firms"
 description: "AI in ERP for growing Indian firms: what Odoo, Zoho Books, Tally and Business Central ship in 2026, the tasks that pay back first and the data to fix first."
-date: "2026-10-21"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["ai", "erp", "ai-in-erp", "odoo", "tally", "zoho-books", "custom-erp"]
 keyword: "ai in erp"

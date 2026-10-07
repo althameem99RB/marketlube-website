@@ -1,7 +1,7 @@
 ---
 title: "Landing Page Checklist: Turn Ad Clicks Into Leads"
 description: "A 25-point landing page optimisation checklist for lead ads: message match, a 2.5-second load, WhatsApp and forms, K-RERA rules and India's dark pattern rules."
-date: "2026-10-17"
+date: "2026-10-07"
 category: "performance-marketing"
 tags: ["landing-pages", "conversion-rate", "lead-generation", "core-web-vitals", "kerala"]
 keyword: "landing page optimization checklist"

@@ -1,7 +1,7 @@
 ---
 title: "Digital Marketing Agencies in Kerala: A 2026 Shortlist"
 description: "Eight digital marketing agencies in Kerala, listed A to Z with public facts checked on 4 October 2026: offices, founding years, services and Clutch reviews."
-date: "2026-10-11" # Day 7 of the publishing schedule (scripts/reslot-posts.mjs); it goes live by itself at 09:00 IST that day, so move this date if the competitor accuracy and legal check (CONTENT-AUTHORING §6) is not done by then
+date: "2026-10-07"
 category: "playbooks"
 tags: ["agency-selection", "digital-marketing", "kerala", "shortlist"]
 keyword: "best digital marketing agencies in kerala"

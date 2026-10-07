@@ -1,7 +1,7 @@
 ---
 title: "SaaS Explainer Video Examples: 10 We Made for Xale"
 description: "SaaS explainer video examples: ten short motion videos we made for Xale CRM, broken down by hook, length, format and the one job each video does."
-date: "2026-11-11"
+date: "2026-10-07"
 category: "social-and-video"
 tags: ["saas-explainer-video", "explainer-video", "product-video", "motion-graphics", "product-tour", "xale"]
 keyword: "saas explainer video examples"

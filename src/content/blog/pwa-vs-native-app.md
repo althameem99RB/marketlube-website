@@ -1,7 +1,7 @@
 ---
 title: "PWA vs Native App in 2026: What Should You Build?"
 description: "PWA vs native app in 2026 for Indian and Gulf businesses: what each can do, Google Play's call log rule, store fees, iPhone limits and two builds of ours."
-date: "2026-10-26"
+date: "2026-10-07"
 category: "websites-and-ecommerce"
 tags: ["pwa", "native-app", "mobile-apps", "android", "ios", "custom-software"]
 keyword: "pwa vs native app"

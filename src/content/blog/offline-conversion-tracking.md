@@ -1,7 +1,7 @@
 ---
 title: "Offline Conversion Tracking: Feed CRM Sales Back to Ads"
 description: "Offline conversion tracking for lead businesses: send CRM stages and sales back to Google Ads and Meta, with 2026's Data Manager change and the upload windows."
-date: "2026-10-19"
+date: "2026-10-07"
 category: "performance-marketing"
 tags: ["offline-conversions", "google-ads", "meta-ads", "conversions-api", "crm", "lead-generation"]
 keyword: "offline conversion tracking"

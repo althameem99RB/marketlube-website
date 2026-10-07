@@ -1,7 +1,7 @@
 ---
 title: "DPDP Compliance Checklist for Leads and CRM Data"
 description: "A DPDP compliance checklist for leads and CRM data: what the Act and Rules require by May 2027, notices, requests, calls, WhatsApp, ad uploads and penalties."
-date: "2026-10-22"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["dpdp", "data-protection", "crm", "consent", "compliance", "india"]
 keyword: "dpdp compliance checklist"

@@ -1,7 +1,7 @@
 ---
 title: "LLM Integration: How to Add AI to Business Software"
 description: "LLM integration for Indian businesses: three patterns, 2026 OpenAI, Claude, Gemini and Sarvam prices in rupees, India data rules and a build checklist."
-date: "2026-10-24"
+date: "2026-10-07"
 category: "crm-and-automation"
 tags: ["ai", "llm", "llm-integration", "rag", "ai-costs", "custom-software", "dpdp"]
 keyword: "llm integration"

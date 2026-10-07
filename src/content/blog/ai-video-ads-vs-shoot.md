@@ -1,7 +1,7 @@
 ---
 title: "AI-Generated Video Ads or a Real Shoot? How to Choose"
 description: "AI-generated video ads or a real shoot? A decision table, Veo's per-second prices, India's 2026 labelling rules and how we label the AI films we make."
-date: "2026-11-05"
+date: "2026-10-07"
 category: "social-and-video"
 tags: ["ai-video", "ai-generated-video", "video-ads", "video-production", "ai-labelling", "india"]
 keyword: "ai generated video ads"
