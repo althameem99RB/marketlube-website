@@ -1,9 +1,12 @@
 /**
  * /industries/[slug] — one industry playbook (≤ 8 sections):
  * hero + colour block / picture cover → challenges → solutions (+ service
- * links) → playbook steps + targets band (industry colour) → work in this
- * industry (its case studies first, e.g. Xale + Clarix on education) →
- * related reading → FAQ (+ neighbouring industries, markets) → CTA.
+ * links) → the buyer blocks, where the industry has them (push 23:
+ * education's "Which kinds of institutions do you market?", with the card
+ * to its study abroad page) → playbook steps + targets band (industry
+ * colour) → work in this industry (its case studies first, e.g. Xale +
+ * Clarix on education) → related reading → FAQ (+ neighbouring industries,
+ * markets) → CTA.
  * Schema: Service (serviceType "<Industry> marketing", BusinessAudience)
  * + ItemList of real projects + BreadcrumbList + FAQPage.
  */
@@ -21,6 +24,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { IndustryCover } from "@/app/industries/_components/IndustryCover";
 import { ChallengeList } from "@/app/industries/_components/ChallengeList";
 import { SolutionGrid } from "@/app/industries/_components/SolutionGrid";
+import { BuyerSections } from "@/app/industries/_components/BuyerSections";
 import { PlaybookTimeline } from "@/app/industries/_components/PlaybookTimeline";
 import { Benchmarks } from "@/app/industries/_components/Benchmarks";
 import { ReadingList } from "@/app/industries/_components/ReadingList";
@@ -192,6 +196,9 @@ export default async function IndustryPage({ params }: Props) {
         industry={industry}
         lead={`Each fix maps to a service we run in-house in Calicut for ${brands} in Kerala, across India and in the GCC.`}
       />
+
+      {/* 3a — The kinds of buyer, one block each (only industries that have them) */}
+      {industry.buyerSections && <BuyerSections sections={industry.buyerSections} colour={{ bg: look.bg, fg: look.fg }} />}
 
       {/* 4 — Playbook + benchmark targets */}
       {(industry.playbook.length > 0 || industry.benchmarks.length > 0) && (

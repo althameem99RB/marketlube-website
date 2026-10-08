@@ -109,7 +109,8 @@ export function CTABand({
   const hi = asks[0];
 
   return (
-    <section className="container-wide section-y">
+    // template for the SEO lint's overlap and h2-family checks (the work wall's labels and the asks repeat on every page)
+    <section data-lint-template="" className="container-wide section-y">
       <div
         data-cta=""
         data-cta-band=""
@@ -125,6 +126,7 @@ export function CTABand({
             {eyebrow}
           </p>
           <h2
+            data-lint-h2="skip"
             className={`${c.in} mt-5 max-w-[14ch] text-balance text-[clamp(2.25rem,1.4rem+3.4vw,4.5rem)] font-semibold leading-[1] tracking-[-0.045em]`}
             style={i(1)}
           >

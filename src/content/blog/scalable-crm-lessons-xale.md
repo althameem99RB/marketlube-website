@@ -2,6 +2,7 @@
 title: "Scalable CRM: Lessons From 5 Lakh+ Leads on Xale"
 description: "How to build a scalable CRM: lessons on data model, lead capture, roles, reports and call sync from Xale's 5 lakh+ leads (its own count), plus a checklist."
 date: "2026-10-07"
+updated: "2026-10-09" # RELEASE_DAY (push 23): Skymark's CRM history, EQ-2
 category: "crm-and-automation"
 tags: ["crm", "custom-crm", "lead-management", "scalability", "xale"]
 keyword: "how to build a scalable crm"
@@ -118,7 +119,7 @@ None of this is specific to Xale. It is what we insist on in any CRM we build:
 
 ## How do you move to a new CRM without losing history?
 
-The move we know best is Skymark Education's. Skymark, a study abroad consultancy with six offices across Kerala, first ran on a custom CRM Marketlube built for its lead management, then moved to Xale and has run its leads on it for two years, as reported by our team. The [Skymark Education case study](/case-studies/skymark-education) tells that story.
+The move we know best is Skymark Education's. Skymark, a study abroad consultancy with six offices across Kerala, first ran on a CRM Marketlube built for its lead management, which then evolved into Xale, as reported by our team. The [Skymark Education case study](/case-studies/skymark-education) tells that story.
 
 Whatever you are leaving, the same steps protect your history:
 
@@ -179,3 +180,7 @@ There is no fixed limit; it depends on the design. A well-built CRM holds hundre
 ## What to do next
 
 Write down your lead sources, your stages and how many deals one customer can have. That single page tells you whether a standard CRM fits or whether your data model needs a build. If you would like a second opinion from the team behind Xale, [tell us how your leads move today](/contact) and we will say honestly whether to buy, build or keep what you have. You can see the product itself in the [Xale case study](/case-studies/xale).
+
+## Changelog
+
+- 2026-10-09: Skymark's CRM history as the founder confirmed it on 8 Oct 2026: a CRM our team built for it, which then evolved into Xale.

@@ -27,6 +27,7 @@ import { getService } from "@/content/services";
 import { getIndustry } from "@/content/industries";
 import { getLocation } from "@/content/locations";
 import { getCityPage } from "@/content/city-pages";
+import { getSegment, segmentPath } from "@/content/industries/segments";
 import { pillars, site } from "@/content/site";
 import type { IndustrySlug } from "@/content/types";
 
@@ -161,11 +162,23 @@ function Logo({ size: fs }: { size: number }) {
   );
 }
 
+/**
+ * The address line at 21 px, or smaller when it is wider than the text
+ * column (a buyer page's path: marketlube.in/industries/education/
+ * study-abroad-consultancies), never under 15 px. One unbroken word, so it
+ * can't wrap. Measured with the SemiBold widths, a little wider than the
+ * Regular the line is set in.
+ */
+function fitUrl(url: string) {
+  return Math.max(15, Math.min(21, Math.floor((TEXT_W * 0.95) / widthEm(url, 0))));
+}
+
 export async function renderPageCard(card: PageCard) {
   const fonts = await ogFonts([400, 600]);
   const titleSize = fitTitle(card.title);
   const word = fitWord(card.word);
   const host = new URL(site.url).host;
+  const urlSize = fitUrl(`${host}${card.path}`);
 
   return new ImageResponse(
     (
@@ -203,7 +216,7 @@ export async function renderPageCard(card: PageCard) {
               {card.title}
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 21, lineHeight: 1.2, color: "#8189a6" }}>
+          <div style={{ display: "flex", fontSize: urlSize, lineHeight: 1.2, color: "#8189a6" }}>
             {`${host}${card.path}`}
           </div>
         </div>
@@ -293,6 +306,31 @@ export function industryCard(slug: string) {
     tile: { bg: look.bg, fg: look.fg },
     path: `/industries/${industry.slug}`,
   });
+}
+
+/**
+ * Buyer pages under an industry (/industries/education/study-abroad-consultancies,
+ * push 23 spec §1.8): the page's title on the industry's own colour, the
+ * buyer as the tile's word, from its tagline ("Study abroad." → "study abroad")
+ */
+export function segmentCard(industrySlug: string, segmentSlug: string) {
+  const seg = getSegment(industrySlug, segmentSlug);
+  const industry = seg ? getIndustry(seg.industry) : undefined;
+  if (!seg || !industry) return notFound();
+  const look = industryLook(industry.slug);
+  return renderPageCard({
+    title: seg.title,
+    label: `Industries · ${industry.name}`,
+    word: seg.tagline.replace(/[.!?]+$/, "").trim().toLowerCase(),
+    tile: { bg: look.bg, fg: look.fg },
+    path: segmentPath(seg),
+  });
+}
+
+/** og:image:alt for a buyer page's card: "Study abroad marketing for consultancies in Kerala, by Marketlube" */
+export function segmentAlt(industrySlug: string, segmentSlug: string) {
+  const seg = getSegment(industrySlug, segmentSlug);
+  return seg ? `${seg.linkName}, by ${site.name}` : "A Marketlube industry page";
 }
 
 /** Market pages (/digital-marketing-agency-*): the market's colour from places/markets */

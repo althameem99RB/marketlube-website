@@ -16,7 +16,7 @@ industries: ["education"]
 
 **Disclosure:** we sell this. Marketlube runs [marketing for academies and coaching centres](/industries/education) in Kerala as one team: the creatives and videos, the website and landing pages, Meta and Google ads, SEO, and the CRM the enquiries land in, Xale, built by the team behind Marketlube. Our one tuition case study so far is [Zealous Learning](/case-studies/zealous-learning), one-to-one tuition for classes 5 to 12 marketed to parents; we haven't published a coaching centre case study yet, so most examples below come from the academies and schools we have published.
 
-In Kerala, almost every ambition has an academy: entrance and PSC coaching, OET and German for nurses heading abroad, ACCA, aviation and logistics courses. Each sells a batch with a start date, and most buy their marketing in pieces: a designer for posters, a videographer for reels, an agency for Meta, a website built years ago, and enquiries in a spreadsheet. Every piece can be good and the batch can still start half empty, because nobody owns the hand-offs. This is the plan we use to close them.
+In Kerala, almost every ambition has an academy: entrance and PSC coaching, OET and German for nurses heading abroad, [ACCA, aviation and logistics courses](/blog/how-to-market-a-training-institute). Each sells a batch with a start date, and most buy their marketing in pieces: a designer for posters, a videographer for reels, an agency for Meta, a website built years ago, and enquiries in a spreadsheet. Every piece can be good and the batch can still start half empty, because nobody owns the hand-offs. This is the plan we use to close them.
 
 ## What do students and parents type when they look for a coaching centre?
 

@@ -41,9 +41,9 @@
  *   never an admission; messaging conversations are a separate result; no
  *   admission, revenue or ROAS figure exists, so none is given or estimated.
  *   No university, college or programme an ad promoted is named, and no ad
- *   account ID or Ads Manager screenshot is shown. Clarix's OK to publish
- *   the ad figures, the spend above all, is pending
- *   (docs/FOUNDER-CHECKLIST.md): the spend lives only in CLARIX_ADS.spend.
+ *   account ID or Ads Manager screenshot is shown. The founder approved
+ *   publishing the ad figures, spend included, on 4 Oct 2026 (CONSENT-REGISTER §8);
+ *   Clarix's own written OK is not on file. The spend lives only in CLARIX_ADS.spend.
  *   Its Xale use is "as reported by Xale". Clarix's own figures (40,000+
  *   colleges, 10,000+ students a month) are never restated; phone numbers
  *   and emails are blurred. Never linked with Campusways.
@@ -138,8 +138,9 @@
  *   bosq.in captures are captioned as Bosq's own site, not our work.
  * - Skymark Education (docs/research/skymark.md, founder's brief of 30 Sep
  *   2026): 60+ video creatives a month, over ₹15 lakh of Meta ad spend (no
- *   period: the founder gave none; media only, never our fee), the custom
- *   CRM and two years on Xale are founder-reported ("Reported by our team").
+ *   period: the founder gave none; media only, never our fee) and the CRM
+ *   history (a CRM our team built for Skymark, which then evolved into Xale;
+ *   founder, 8 Oct 2026, EQ-2) are founder-reported ("Reported by our team").
  *   "One of the most recognised study abroad names in Kerala and South
  *   India" is our team's account, shown beside checked counts (Google
  *   reviews, Instagram, Facebook, YouTube, Meta Ad Library; 30 Sep 2026).
@@ -245,11 +246,11 @@
  * - Stock photos (Unsplash) are captioned by place + photographer, never as
  *   client work.
  */
-import type { IndustrySlug, Market, ProjectCategory, ServiceSlug } from "@/content/types";
+import type { IndustrySlug, Market, ProjectCategory, SegmentSlug, ServiceSlug } from "@/content/types";
 import type { Keep } from "@/lib/fit";
 import { cldFilm, cldVideo, media, type MediaKey } from "@/content/media";
 import { aiVideos, FILM_SIZE } from "@/content/ai-videos";
-import { GO_LIVE as SAAS_VIDEOS_LIVE, saasVideo } from "@/content/showcase/saas-videos";
+import { saasVideo } from "@/content/showcase/saas-videos";
 
 export type CaseStudySlug =
   | "xale"
@@ -508,6 +509,13 @@ export interface CaseStudy {
   summary: string;
   seo: { title: string; description: string };
   industry: { label: string; slug?: IndustrySlug };
+  /**
+   * The buyer pages under its industry this client counts toward (push 23,
+   * spec §4.6): a published client case study tagged here is one of the two
+   * a buyer page needs (src/lib/gates.ts segmentProof), and its credits link
+   * that page while it is indexable. Products (Xale) are never tagged.
+   */
+  segments?: SegmentSlug[];
   services: ServiceSlug[];
   markets: Market[];
   /**
@@ -819,9 +827,9 @@ const xale: CaseStudy = {
     },
     {
       eyebrow: "Customers",
-      title: "Two years in, Skymark Education still runs on Xale.",
+      title: "Skymark Education first ran on the CRM that became Xale.",
       body:
-        "Skymark Education, a study abroad consultancy with six offices across Kerala, has run its leads on Xale for two years, as reported by our team. Before Xale, Marketlube built Skymark a custom CRM for its internal lead management; Skymark moved across and has stayed. In our founder's words, it is “Xale's most loyal client”.\n\nThe Skymark case study tells the rest of that story: the reels and Meta ads we make and run for it, the CRM we built first and the website we designed.",
+        "Skymark Education, a study abroad consultancy with six offices across Kerala, first ran on a CRM our team built for it, which then evolved into Xale, and Skymark runs on Xale today, as reported by our team. In our founder's words, it is “Xale's most loyal client”.\n\nThe Skymark case study tells the rest of that story: the reels and Meta ads we make and run for it, the CRM we built first and the website we designed.",
       link: { href: "/case-studies/skymark-education", label: "Read the Skymark Education case study" },
     },
   ],
@@ -1009,8 +1017,10 @@ const xale: CaseStudy = {
     publisher: "Xale Private Limited",
   },
   published: "2026-09-29",
-  // the "Product videos" chapter goes public with the films
-  modified: SAAS_VIDEOS_LIVE,
+  // the "Product videos" chapter went public with the films (GO_LIVE in showcase/saas-videos, 5 Oct 2026). RELEASE_DAY (push 23):
+  // the Customers chapter tells Skymark's CRM history in the founder's EQ-2 wording of 8 Oct 2026 (it first ran on
+  // a CRM our team built for it, which then evolved into Xale), replacing the old two-year title
+  modified: "2026-10-09",
 };
 
 /* ———————————————————————— Clarix Education ———————————————————————— */
@@ -1062,8 +1072,8 @@ const CLARIX_ADS = {
   may: { perEnquiry: "₹374" },
   /**
    * The season's whole Meta spend (media only, never our fee) and the all-in cost per enquiry it
-   * gives. Clarix's OK to publish its spend is pending (docs/FOUNDER-CHECKLIST.md): set this to
-   * undefined to drop both from the page in one edit.
+   * gives. Founder-approved on 4 Oct 2026 (CONSENT-REGISTER §8); Clarix's own written OK is not on file.
+   * Set this to undefined to drop both from the page in one edit.
    */
   spend: { total: "₹4.37 lakh", perEnquiry: "₹298" } as { total: string; perEnquiry: string } | undefined,
 };
@@ -1106,6 +1116,8 @@ const clarix: CaseStudy = {
       "Clarix Education, Kerala: the marketing, brand, website, leads, sales support, videos and SEO we gave a college guide, and the rankings it earned. See how.",
   },
   industry: { label: "Education", slug: "education" },
+  // buyer page (push 23, spec §4.6): /industries/education/study-abroad-consultancies counts it toward its gate
+  segments: ["study-abroad-consultancies"],
   // performance marketing since 4 Oct 2026: the Meta Ads Manager export evidences the paid ads (CLARIX_ADS;
   // docs/research/clarix-360.md §1), so Clarix is listed on /services/performance-marketing too
   services: ["seo", "performance-marketing", "web-development", "ui-ux-design", "social-media-marketing", "video-production", "branding"],
@@ -1754,6 +1766,8 @@ const diyes: CaseStudy = {
       "How Marketlube designed and built DiYES International School's admissions landing page in Trivandrum, and runs the ads and short films around it.",
   },
   industry: { label: "Education", slug: "education" },
+  // buyer page (push 23, spec §4.6): the schools page, gated and unbuilt (SEO-KEYWORDS §1.4a)
+  segments: ["schools"],
   services: ["web-development", "performance-marketing", "video-production"],
   markets: ["kerala", "india"],
   facts: [
@@ -2025,6 +2039,8 @@ const vona: CaseStudy = {
       "VONA School of Design (VONA SoD), Calicut, Kerala: our 45-day Meta ads sprint, the video ads and GCC offer behind 50+ admissions, as our team reports. See how.",
   },
   industry: { label: "Education", slug: "education" },
+  // buyer page (push 23, spec §4.6): the training institutes page, gated and unbuilt (SEO-KEYWORDS §1.4a)
+  segments: ["training-institutes"],
   services: ["performance-marketing", "social-media-marketing", "video-production"],
   markets: ["kerala", "india"],
   facts: [
@@ -2452,6 +2468,8 @@ const drillshore: CaseStudy = {
     description: `Drillshore Academy, Kochi: the Malayalam reels and Meta ads behind ${DRILLSHORE_ADS.enquiries} course enquiries at ${DRILLSHORE_ADS.perEnquiry} each for an oil and gas training institute. See how.`,
   },
   industry: { label: "Education", slug: "education" },
+  // buyer page (push 23, spec §4.6): the training institutes page, gated and unbuilt (SEO-KEYWORDS §1.4a)
+  segments: ["training-institutes"],
   services: ["video-production", "performance-marketing", "social-media-marketing"],
   markets: ["kerala", "india"],
   facts: [
@@ -2822,6 +2840,8 @@ const zealous: CaseStudy = {
     description: `Zealous Learning case study: Malayalam presenter reels and Meta lead ads for a tuition brand. One opening brought ${ZEALOUS_ADS.hooks.one.enquiries} enquiries at ${ZEALOUS_ADS.hooks.one.perEnquiry} each. See how.`,
   },
   industry: { label: "Education", slug: "education" },
+  // buyer page (push 23, spec §4.6): the coaching and tuition page, gated and unbuilt (SEO-KEYWORDS §1.4a)
+  segments: ["coaching-and-tuition"],
   services: ["performance-marketing", "video-production", "social-media-marketing"],
   // the Gulf families are an audience, not a market: no Gulf market page lists this study
   markets: ["kerala", "india"],
@@ -3520,13 +3540,15 @@ const skymark: CaseStudy = {
   oneLiner:
     "Video and social creatives, Meta ads, a custom CRM and a website design for a Kerala study abroad consultancy: 60+ videos a month and over ₹15 lakh of Meta ad spend, as reported by our team.",
   summary:
-    "Skymark Education is a study abroad consultancy with six offices across Kerala, from Trivandrum to Kannur. It helps students choose a country, a course and a budget that fit, then works on scholarships, loans and the visa. We make its video and social media creatives, more than 60 videos a month, and run its Meta ads, with over ₹15 lakh of Meta ad spend behind them. We designed skymark.in and built Skymark a custom CRM for its leads; Skymark has since moved to Xale and has run on it for two years. The figures are as reported by our team.",
+    "Skymark Education is a study abroad consultancy with six offices across Kerala, from Trivandrum to Kannur. It helps students choose a country, a course and a budget that fit, then works on scholarships, loans and the visa. We make its video and social media creatives, more than 60 videos a month, and run its Meta ads, with over ₹15 lakh of Meta ad spend behind them. We designed skymark.in, and Skymark first ran on a CRM our team built for it, which then evolved into Xale. The figures are as reported by our team.",
   seo: {
     title: "Skymark Education, Kerala: study abroad growth",
     description:
       "Skymark Education case study: the reels and social creatives we make and the Meta ads we run for a Kerala study abroad consultancy, plus its website and CRM.",
   },
   industry: { label: "Education", slug: "education" },
+  // buyer page (push 23, spec §4.6): /industries/education/study-abroad-consultancies counts it toward its gate
+  segments: ["study-abroad-consultancies"],
   services: [
     "video-production",
     "social-media-marketing",
@@ -3550,7 +3572,7 @@ const skymark: CaseStudy = {
         ["website design", "ui-ux-design"],
       ],
     },
-    { label: "CRM today", value: "Xale, for two years (reported by our team)" },
+    { label: "CRM today", value: "Xale, which evolved from the CRM our team built for it (reported by our team)" },
   ],
   color: "#244ea2",
   ink: "#ffffff",
@@ -3696,10 +3718,10 @@ const skymark: CaseStudy = {
       eyebrow: "Leads",
       title: "What happens to every enquiry?",
       body:
-        "Reels and ads only pay off if every enquiry gets a reply, and a study abroad enquiry can take weeks of calls before a student applies. At Skymark's volume that can't live in counsellors' phones and personal chats, so we built Skymark a custom CRM for its internal lead management.\n\nSkymark later moved to Xale, the CRM built by the team behind Marketlube for study abroad consultancies, colleges and academies, and has run on it for two years. Xale is built around how a consultancy actually sells: one student with several university applications, deposits, visas and loans, and Meta lead ads and WhatsApp coming straight in. In our founder's words, Skymark is “Xale's most loyal client”.",
+        "Reels and ads only pay off if every enquiry gets a reply, and a study abroad enquiry can take weeks of calls before a student applies. At Skymark's volume that can't live in counsellors' phones and personal chats, so our team built Skymark a CRM for its internal lead management.\n\nThat CRM then evolved into Xale, the CRM built by the team behind Marketlube for study abroad consultancies, colleges and academies, and Skymark runs on Xale today, as our team reports. Xale is built around how a consultancy actually sells: one student with several university applications, deposits, visas and loans, and Meta lead ads and WhatsApp coming straight in. In our founder's words, Skymark is “Xale's most loyal client”.",
       points: [
         "A custom CRM for Skymark's lead management, built by Marketlube",
-        "Then Xale: two years on it, as reported by our team",
+        "Then it evolved into Xale, as reported by our team",
         "“Xale's most loyal client”, in our founder's words",
       ],
       link: { href: "/case-studies/xale", label: "Read the Xale CRM case study" },
@@ -3806,7 +3828,7 @@ const skymark: CaseStudy = {
     { value: "60+", label: "video creatives a month", source: REPORTED, asOf: SKY_REPORTED },
     // the unit rides in the label: "₹15 lakh+" at display size would break over two lines in a stats column
     { value: "₹15+", label: "lakh of Meta ad spend, media only", source: REPORTED, asOf: SKY_REPORTED },
-    // one row of four (phones: two rows); the two years on Xale, the Facebook, YouTube and Ad Library counts live in the chapters
+    // one row of four (phones: two rows); the CRM history, the Facebook, YouTube and Ad Library counts live in the chapters
     {
       value: "2,042",
       label: "Google reviews across Skymark's six offices, rated 4.6 to 4.9",
@@ -3819,7 +3841,7 @@ const skymark: CaseStudy = {
   rankings: [],
   proofTitle: "60+ videos a month, as our team reports it.",
   proofNote:
-    "The 60+ video creatives a month, the over ₹15 lakh of Meta ad spend and the two years on Xale are reported by our team (Sep 2026). The ₹15 lakh is media spend on Meta only, with no period attached; our fees are billed separately and not published. The review, follower, video and ad counts on this page were read from Skymark's public pages on 30 Sep 2026. They are Skymark's numbers, not results we claim, and the Ad Library shows Skymark's ads, not who made each one. “One of the most recognised study abroad names in Kerala and South India” is our team's account. The counters on skymark.in in our captures are Skymark's own figures. We don't publish Skymark's lead, enquiry or admission numbers.",
+    "The 60+ video creatives a month, the over ₹15 lakh of Meta ad spend and the CRM history (a CRM our team built for Skymark, which then evolved into Xale) are reported by our team (Sep 2026; the CRM history as the founder confirmed it on 8 Oct 2026). The ₹15 lakh is media spend on Meta only, with no period attached; our fees are billed separately and not published. The review, follower, video and ad counts on this page were read from Skymark's public pages on 30 Sep 2026. They are Skymark's numbers, not results we claim, and the Ad Library shows Skymark's ads, not who made each one. “One of the most recognised study abroad names in Kerala and South India” is our team's account. The counters on skymark.in in our captures are Skymark's own figures. We don't publish Skymark's lead, enquiry or admission numbers.",
   cta: {
     eyebrow: "Study abroad marketing",
     title: "Running a study abroad consultancy?",
@@ -3843,7 +3865,9 @@ const skymark: CaseStudy = {
     address: { locality: "Manjeri", region: "Kerala", country: "IN" },
   },
   published: "2026-09-30",
-  modified: "2026-10-01",
+  // RELEASE_DAY (push 23): the CRM history in the founder's EQ-2 wording of 8 Oct 2026 (a CRM our team built for
+  // Skymark, which then evolved into Xale), in the summary, the facts, the Leads chapter and the proof note
+  modified: "2026-10-09",
 };
 
 /* ———————————————————————— Luxart Builders ———————————————————————— */

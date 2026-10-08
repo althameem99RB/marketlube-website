@@ -150,11 +150,14 @@ export const industriesPart1: Industry[] = [
     h1: "Education marketing agency in Kerala for schools, colleges and academies",
     tagline: "Education.",
     summary:
-      "Marketlube is an education and academy marketing agency in Calicut for schools, colleges, academies, coaching centres and study-abroad consultancies across Kerala and India. One team makes the creatives and videos, builds the website and landing pages, runs Meta and Google ads and SEO, and puts every enquiry in Xale, the AI-powered CRM built by the team behind Marketlube, or in the CRM you already use. We time campaigns to results and intakes, and judge them by admissions, not clicks.",
+      "Marketlube is an education and academy marketing agency in Calicut for schools, colleges, academies, training institutes, coaching centres and study-abroad consultancies across Kerala and India. One team makes the creatives and videos, builds the website and landing pages, runs Meta and Google ads and SEO, and puts every enquiry in Xale, the AI-powered CRM built by the team behind Marketlube, or in the CRM you already use. We time campaigns to results and intakes, and judge them by admissions, not clicks.",
+    // RELEASE_DAY (push 23): six buyer sections ('Which kinds of institutions do you market?'), 'training
+    // institutes' in the capsule, the study-abroad spend FAQ and the 6–9 months benchmark moved to
+    // /industries/education/study-abroad-consultancies, and links from the academies and timing FAQs.
     // 8 Oct 2026: an oil and gas training institute (Drillshore Academy) and our first tuition client
     // (Zealous Learning) join the academies FAQ (their case studies, push 21).
     // 7 Oct 2026: the academy rewrite above (title, H1, capsule, the fifth challenge, two FAQs, video production)
-    updated: "2026-10-08",
+    updated: "2026-10-09", // RELEASE_DAY
     challenges: [
       { title: "Admissions happen in narrow windows", body: "Plus-two, NEET and KEAM results land between May and July, and study-abroad demand bunches months ahead of the September and January intakes. Miss the window and a year of leads goes to whoever was already running." },
       { title: "Two buyers, one decision", body: "The student scrolls Reels. The parent, often working in the Gulf, pays the fee and asks about results, hostels and refunds. Creative that speaks to only one of them stalls at the counselling desk." },
@@ -174,6 +177,56 @@ export const industriesPart1: Industry[] = [
       { title: "Search for course and country", body: "Pages that answer 'study in Germany from Kerala', 'OET coaching Calicut' or 'NEET repeat batch fees', keeping enquiries coming between paid campaigns.", service: "seo" },
       { title: "Admission-ready websites", body: "Course pages with fees, batch dates and an application flow that works on a parent's phone in Riyadh, plus a landing page for each course or batch that says what its ad promised, tracked from first visit to fee paid.", service: "web-development" },
     ],
+    // push 23 (spec §2.2): "Which kinds of institutions do you market?", six blocks with shareable ids, drawn by
+    // <BuyerSections> after "What we do about it.". Copy: docs/research/education-segments-2026-10-08/build/pages/
+    // education-buyer-sections.md, final after two fact checks (8 Oct 2026), word for word. Figures exactly as the
+    // case studies print them, each with its label (CONSENT-REGISTER §1, §3, §10); the #consultancies card names
+    // its clients only and shows while the study abroad page is indexable. Zealous is one-to-one tuition, never a
+    // coaching centre; children are never shown (no images in the blocks).
+    buyerSections: {
+      label: "Who we market",
+      h2: "Which kinds of institutions do you market?",
+      lead: "We market six kinds of education business, and each one decides, pays and enrols differently. Across the education sector the tools are the same; the order, the timing and the proof are not. Each block below has its own link, so you can send the one that fits.",
+      blocks: [
+        {
+          id: "consultancies",
+          h3: "Study abroad and education consultancies",
+          card: true,
+          paragraphs: ["Students and their families choose a consultancy over months, and a parent working in the Gulf often pays. For study abroad and admission consultancies we run the reels, ads, destination pages and counselling CRM, and Skymark Education and Clarix Education are two of the consultancies we work for. Our page for them covers timing, budgets and the ad rules."],
+          button: { label: "Marketing for study abroad consultancies", href: "/industries/education/study-abroad-consultancies" },
+        },
+        {
+          id: "training-institutes",
+          h3: "Academies and training institutes",
+          paragraphs: ["We market institutes. We don't teach marketing courses. For owners of training institutes and career academies selling job-oriented courses, diplomas and short skill programmes to learners after Plus Two or a degree: the learner chooses, a parent often pays, and many have a Gulf job in mind, so batches fill all year, with a push after the results.", "Our training institute marketing leads with the job the course leads to, stated honestly: ASCI's education guidelines rule out “100%” job claims, and a placement figure needs the batch size beside it. We make Malayalam presenter reels, run course campaigns and the institute's own placement drives separately, and report cost per enquiry by course.", "Drillshore Academy, an oil and gas training institute in Kochi: its course campaigns brought in 5,761 lead-form enquiries at ₹47 each, one rig-training campaign 2,877 at ₹33 each, and its placement drives 9,602 job applications at ₹5.67 each, counted apart (Meta's count, to 4 Oct 2026). VONA School of Design: 50+ admissions in 45 days from ₹1.5 lakh of Meta ad spend, as our team reports."],
+          readNext: [{ label: "How to market a training institute", href: "/blog/how-to-market-a-training-institute" }, { label: "What admission ads can claim", href: "/blog/education-admission-marketing-kerala" }, { label: "Drillshore Academy case study", href: "/case-studies/drillshore-academy" }, { label: "VONA School of Design case study", href: "/case-studies/vona-school-of-design" }, { label: "Xale's CRM for academies", href: "https://www.xale.in/best-academy-crm" }],
+        },
+        {
+          id: "coaching-and-tuition",
+          h3: "Coaching centres and tuition",
+          paragraphs: ["Parents choose for school-age students, including families in the Gulf who buy online tuition; students choose for themselves for entrance and PSC coaching. Coaching institute marketing, as we run it, follows the exam calendar and the school term: batch pages with fees and dates, parent-facing reels, demo-class offers and lead forms, and a topper's written consent taken only after the result, as the consumer authority's 2024 coaching guidelines require (they count tuition as coaching). Campaigns for younger students speak to their parents, never to the children.", "Zealous Learning, one-to-one tuition for classes 5 to 12: on 5 Sep 2026 three hook videos went live for its centres on almost the same budget, and by 4 Oct they had brought 227, 198 and 38 enquiries, at ₹36.74, ₹42.65 and ₹215.23 each (Meta's count). Our team reports scaling the winner up afterwards.", "Language academies for OET, IELTS and German run on the same batch logic, timed to test dates and overseas recruitment drives. Sports and activity academies, where parents pay and a demo class fills the batch, work the same way."],
+          readNext: [{ label: "Coaching centre marketing strategy", href: "/blog/coaching-centre-marketing-strategy" }, { label: "Zealous Learning case study", href: "/case-studies/zealous-learning" }],
+        },
+        {
+          id: "schools",
+          h3: "Schools and preschools",
+          paragraphs: ["Parents decide, months before the school year starts; our 2027 admissions calendar has the months for each board. We build admission pages that open on the right grade for each campaign, run parent campaigns that reach Gulf-based parents in their evenings and count campus visits as well as enquiries: lead generation for schools judged by visits and admissions, not form fills. CBSE schools also have to show their fees on their website and the Appendix IX mandatory public disclosure in a prominent place, so we build those as proper pages. Preschool marketing works the same way, for parents of toddlers, with more weight on safety, the daily routine and a visit.", "DiYES International School, a Cambridge school in Trivandrum taking children from 18 months to Grade 6: the admissions page we built for it has three campaign-matched headlines, four places to enquire and 11 transport routes on a map, and its Google Search ads point to that page, as Google's Ads Transparency Center showed on 29 Sep 2026."],
+          readNext: [{ label: "Digital marketing for schools", href: "/blog/digital-marketing-for-schools" }, { label: "Our 2027 admissions calendar", href: "/blog/education-marketing-calendar-kerala" }, { label: "Landing page checklist", href: "/blog/landing-page-checklist" }, { label: "SEO for schools and colleges", href: "/blog/seo-for-educational-institutions" }, { label: "DiYES International case study", href: "/case-studies/diyes" }],
+        },
+        {
+          id: "colleges",
+          h3: "Colleges and universities",
+          paragraphs: ["Students and parents decide together, from the Plus Two results through university registration. Our higher education marketing builds a page for each programme, runs campaigns from results day, offers help with the university's online application as the reason to enquire, and works higher education lead generation through a counselling CRM. Nursing and paramedical colleges get campaigns that name every approval exactly. Parents in the Gulf weigh NRI-quota seats too, so we reach them in their own evenings.", "We haven't published a college case study yet. The nearest proof is Clarix Education, a college-guidance brand: its guides reached #2 on Google for “best bca colleges in kerala” (our screenshot from Kerala, 2 Oct 2026), which shows what students search before they choose."],
+          readNext: [{ label: "Digital marketing for colleges and universities", href: "/blog/digital-marketing-for-colleges" }, { label: "SEO for colleges and schools", href: "/blog/seo-for-educational-institutions" }, { label: "Our 90-day admission plan", href: "/blog/education-admission-marketing-kerala" }, { label: "Targeting Gulf NRIs on Facebook and Instagram", href: "/blog/how-to-target-nris-facebook-ads" }, { label: "Clarix Education case study", href: "/case-studies/clarix" }],
+        },
+        {
+          id: "edtech",
+          h3: "Edtech and online academies",
+          paragraphs: ["Learners and families buy from anywhere, in Kerala and abroad. As an edtech marketing agency we run Malayalam reels, organic growth and paid campaigns split by market, because an enquiry from a Gulf family costs more and has to be judged on its own.", "TasHeel Moral Academy, an online Quran and Arabic academy: 39,064 Instagram followers on 29 Sep 2026 (a public count), from about 300 at the start, as our team reports. Zealous Learning's online tuition: 124 enquiries from Kerala families at ₹249.63 each and 18 from Gulf families at ₹810.37 each (Meta's count, 13 Jun 2024 to 4 Oct 2026). And Xale, the CRM built by the team behind Marketlube, was on Google's first page for “best edtech industry crm”, searched from Kerala on 2 Oct 2026 (our screenshot)."],
+          readNext: [{ label: "EdTech marketing strategy", href: "/blog/edtech-marketing-strategy-india" }, { label: "Social media marketing for educational institutions", href: "/blog/social-media-marketing-for-educational-institutions" }, { label: "TasHeel Moral Academy case study", href: "/case-studies/tasheel-moral-academy" }, { label: "Zealous Learning case study", href: "/case-studies/zealous-learning" }, { label: "Xale CRM case study", href: "/case-studies/xale" }],
+        },
+      ],
+    },
     playbook: [
       { title: "Map the calendar", body: "Result dates, exam windows and intake deadlines for every course, so budget peaks when decisions are made, not after." },
       { title: "Build the counselling path", body: "CRM stages, lead scoring, WhatsApp templates and a first-call script, ready before the first rupee goes live." },
@@ -183,14 +236,19 @@ export const industriesPart1: Industry[] = [
     benchmarks: [
       { value: "< 10 minutes", label: "first-call target for new enquiries in admission season" },
       { value: "20–30%", label: "enquiry-to-counselling-session goal we plan around" },
-      { value: "6–9 months", label: "lead window we plan before each study-abroad intake" },
+      // push 23: "6–9 months", the study-abroad lead window, moved to /industries/education/study-abroad-consultancies (its FAQ 2)
     ],
     faqs: [
       // hiring questions (no FAQPage markup): the academy scope and the one-team offer, 7 Oct 2026
       {
+        // push 23: the closing clause points to the buyer sections above (#training-institutes, #coaching-and-tuition)
         question: "Do you market academies and coaching centres too?",
-        answer: "Yes. Our published education work covers an online academy (TasHeel Moral Academy), a new design school (VONA School of Design), an oil and gas training institute (Drillshore Academy), a college-guidance brand (Clarix Education), a study-abroad consultancy (Skymark Education), a Cambridge school (DiYES International) and a tuition brand for classes 5 to 12 (Zealous Learning). For coaching centres and skill academies, from entrance and PSC coaching to OET, IELTS, German, ACCA and aviation courses, the plan runs to each exam's calendar and each batch's start date.",
+        answer: "Yes. Our published education work covers an online academy (TasHeel Moral Academy), a new design school (VONA School of Design), an oil and gas training institute (Drillshore Academy), a college-guidance brand (Clarix Education), a study-abroad consultancy (Skymark Education), a Cambridge school (DiYES International) and a tuition brand for classes 5 to 12 (Zealous Learning). For coaching centres and skill academies, from entrance and PSC coaching to OET, IELTS, German, ACCA and aviation courses, the plan runs to each exam's calendar and each batch's start date; the sections on training institutes and on coaching and tuition above show how.",
         link: { text: "coaching centres and skill academies", href: "/blog/coaching-centre-marketing-strategy" },
+        links: [
+          { text: "training institutes", href: "#training-institutes" },
+          { text: "coaching and tuition", href: "#coaching-and-tuition" },
+        ],
       },
       {
         // Xale's figures in the fixed wording (FOUNDER-CHECKLIST R15-28); its Google result as the 7 Oct
@@ -199,10 +257,16 @@ export const industriesPart1: Industry[] = [
         answer: "Creatives and short videos, the website and a landing page for each course or batch, Meta and Google ads, SEO, and the CRM the enquiries land in. That CRM is usually Xale, built by the team behind Marketlube: 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), and VONA's leads were managed in it. In our founder's own Google search on 7 Oct 2026, Xale's academy CRM page was on the first page for “best academy crm”, the first result after the sponsored one. Already on another CRM? We connect your ads and forms to it.",
         link: { text: "on the first page for “best academy crm”", href: "/case-studies/xale" },
       },
-      { question: "When should we start admission campaigns?", answer: "Before the results, not after. For plus-two and entrance coaching, awareness starts in March and April and lead campaigns peak from results day through July. Study-abroad consultancies should start six to nine months before the September and January intakes, and language academies run all year with pushes before exam dates.", informational: true },
+      {
+        question: "When should we start admission campaigns?",
+        answer: "Before the results, not after. For plus-two and entrance coaching, awareness starts in March and April and lead campaigns peak from results day through July. Study-abroad consultancies should start six to nine months before the September and January intakes, and language academies run all year with pushes before exam dates.",
+        informational: true,
+        // push 23: the study abroad page's link from the hub's own copy (beside the #consultancies card)
+        link: { text: "Study-abroad consultancies should start six to nine months", href: "/industries/education/study-abroad-consultancies" },
+      },
       { question: "Can we advertise our toppers and results?", answer: "Carefully. Under the CCPA's 2024 guidelines on coaching ads, you need the student's written consent taken after they've qualified, and the ad must disclose their rank, the course they took, its duration and whether it was paid, in the same font size as the claim. 'Guaranteed selection' and 100% placement claims are out. We set up consent capture and disclosure templates before the first creative.", informational: true },
       { question: "Do you target parents in the Gulf?", answer: "Yes. Many Kerala students' fees are paid by parents in the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain. We run parent-specific campaigns timed to Gulf evenings, with content on results, hostel safety and fees, and promote online or vacation batches to GCC-based students preparing for NEET and other entrance exams." },
-      { question: "What does a study-abroad consultancy spend on ads?", answer: "Most start between ₹60,000 and ₹1.5 lakh a month in media for two or three destination countries, plus a flat management fee. Cost per lead swings widely by country and course, so we report cost per counselling session and per file opened. Those are the numbers that actually drive revenue.", informational: true },
+      // push 23: "What does a study-abroad consultancy spend on ads?" moved word for word to /industries/education/study-abroad-consultancies (its FAQ 1)
       { question: "Can you promote OET, IELTS and German courses for nurses?", answer: "Yes. It's one of Kerala's busiest education niches. We plan around exam dates and overseas recruitment drives, target working nurses in Kerala and the Gulf, and keep claims about jobs and visas honest: no guarantees, clear fees and real batch dates." },
     ],
     services: ["performance-marketing", "video-production", "crm-development", "social-media-marketing", "seo", "web-development"],

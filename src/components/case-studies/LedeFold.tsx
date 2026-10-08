@@ -11,12 +11,13 @@
 import { Disclosure } from "@/components/ui/Disclosure";
 import s from "./case.module.css";
 
-const MIN_REST = 160;
+/** A rest this short (about three lines at 390) stays in view: folding it saves less than the fold costs */
+export const LEDE_MIN_REST = 160;
 
 /** The text's first sentence and the rest ("" when there's nothing worth folding) */
 export function splitLede(text: string): [string, string] {
   const m = /^(.+?[.!?]["”’)]*)\s+(\S[\s\S]*)$/.exec(text);
-  return m && m[2].length > MIN_REST ? [m[1], m[2]] : [text, ""];
+  return m && m[2].length > LEDE_MIN_REST ? [m[1], m[2]] : [text, ""];
 }
 
 export function LedeFold({ text }: { text: string }) {

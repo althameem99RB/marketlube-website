@@ -2,6 +2,7 @@
 title: "Landing Page Checklist: Turn Ad Clicks Into Leads"
 description: "A 25-point landing page optimisation checklist for lead ads: message match, a 2.5-second load, WhatsApp and forms, K-RERA rules and India's dark pattern rules."
 date: "2026-10-07"
+updated: "2026-10-09" # RELEASE_DAY (push 23): the coaching guidelines' reach corrected
 category: "performance-marketing"
 tags: ["landing-pages", "conversion-rate", "lead-generation", "core-web-vitals", "kerala"]
 keyword: "landing page optimization checklist"
@@ -93,7 +94,7 @@ Three sectors we work in carry extra rules. These are summaries, not legal advic
 
 **Property.** Section 11(2) of the [Real Estate (Regulation and Development) Act, 2016](https://reraonline.kerala.gov.in/PDF/RERA%20Act,%202016.pdf) requires every advertisement to mention prominently the Authority's website address and the project's registration number. In Kerala, K-RERA added a third item: since 1 September 2023 promoters must show the project's QR code beside the registration number and website on every promotion and advertisement (K-RERA public notice K-RERA/T3/2127/2023 of 19 August 2023, [as Constro Facilitator reported on 25 August 2023](https://constrofacilitator.com/kerala-rera-makes-qr-code-mandatory-for-real-estate-projects-from-sep-1/)). A landing page is an advertisement, so all three belong on it, above or near the form.
 
-**Coaching and education.** The Central Consumer Protection Authority's [Guidelines for Prevention of Misleading Advertisement in Coaching Sector, 2024](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2073013) (PIB, 13 November 2024) apply to coaching centres with more than 50 students. They bar false claims about selections, ranks, success rates and guaranteed results. A successful student's name, photo or testimonial can be used only with written consent taken after the result, with the rank, course and whether the course was paid shown alongside, and disclaimers in the same font size as other important details. They also target false urgency, such as invented "limited seats". Schools and colleges outside the guidelines are wise to follow the same discipline.
+**Coaching and education.** The Central Consumer Protection Authority's [Guidelines for Prevention of Misleading Advertisement in Coaching Sector, 2024](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2073013) (PIB, 13 November 2024) apply to anyone engaged in coaching, tuition included, not only to coaching centres with more than 50 students, which is how they define a coaching centre. They bar false claims about selections, ranks, success rates and guaranteed results. A successful student's name, photo or testimonial can be used only with written consent taken after the result, with the rank, course and whether the course was paid shown alongside, and disclaimers in the same font size as other important details. They also target false urgency, such as invented "limited seats". Schools and colleges outside the guidelines are wise to follow the same discipline.
 
 **Clinics.** The Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 say that "soliciting of patients directly or indirectly, by a physician, by a group of physicians or by institutions or organisations is unethical" ([regulation 6.1.1](https://indiankanoon.org/doc/100527417/)). Clinic pages should inform rather than boast: services, doctors' qualifications, timings and how to book, with no cure claims or before-and-after images. Our [guide to clinic marketing in Kerala](/blog/clinic-marketing-kerala) covers the rules in detail, including Kerala's requirement to display rates.
 
@@ -172,3 +173,7 @@ Only if the deadline is real. The Central Consumer Protection Authority's 2023 g
 ## Get a second opinion on your page
 
 Most pages fail on two or three of these points, not twenty. If you want us to run your landing page through the checklist with your ad account open beside it, [send us the link](/contact), or see how our [landing page and ads work](/services/performance-marketing) fits together.
+
+## Changelog
+
+- 2026-10-09: Corrected the reach of the consumer authority's 2024 coaching guidelines: they apply to anyone engaged in coaching, tuition included, not only to coaching centres with more than 50 students (that number only defines a "coaching centre"), as its press release says.

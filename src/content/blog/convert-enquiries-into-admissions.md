@@ -105,11 +105,11 @@ The steps stay the same; who you talk to and what you answer first change. This 
 
 | Institution | Who decides | Plan around | Answer first | Go deeper |
 |---|---|---|---|---|
-| Schools | Parents | Working hours; Gulf time for parents abroad | Admission dates, the fee range, a visit slot | [Our 90-day admission plan](/blog/education-admission-marketing-kerala) |
-| Colleges | Student and parent together | Class hours; results and allotment dates | Eligibility and help with the application | [The 2027 admission calendar](/blog/education-marketing-calendar-kerala) |
+| [Schools](/blog/digital-marketing-for-schools) | Parents | Working hours; Gulf time for parents abroad | Admission dates, the fee range, a visit slot | [Our 90-day admission plan](/blog/education-admission-marketing-kerala) |
+| [Colleges](/blog/digital-marketing-for-colleges) | Student and parent together | Class hours; results and allotment dates | Eligibility and help with the application | [The 2027 admission calendar](/blog/education-marketing-calendar-kerala) |
 | Coaching and entrance prep | The student chooses, a parent pays | School and tuition hours | Batch dates and a demo class | The claim rules in our admission plan |
 | Edtech and online courses | The learner, often working | Work hours | The price, the trial and the refund terms | [Our edtech marketing strategy](/blog/edtech-marketing-strategy-india) |
-| Study abroad | Student and family, over months | A long decision | One named counsellor, and the country or course question answered | [Our consultancy marketing strategy](/blog/education-consultancy-marketing-strategy) |
+| [Study abroad](/industries/education/study-abroad-consultancies) | Student and family, over months | A long decision | One named counsellor, and the country or course question answered | [Our consultancy marketing strategy](/blog/education-consultancy-marketing-strategy) |
 
 ## Which numbers show whether follow-up is working?
 

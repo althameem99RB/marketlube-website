@@ -22,14 +22,22 @@
  *     client's own site or listing, is the city or its region (Calicut
  *     counts Malabar, SEO-KEYWORDS §1.3). The founder's confirmation of
  *     those cities is tracked in FOUNDER-CHECKLIST W3P-1.
+ *   - Buyer pages under an industry (src/content/industries/segments.ts,
+ *     push 23; PRACTICES §2.4, KEYWORDS §1.4a): an indexable industry, a
+ *     recorded intent check, ≥2 published CLIENT case studies in the
+ *     industry tagged with the buyer, and ≥3 proof points in all: those case
+ *     studies, the real projects that are part of them and their published
+ *     brand studies. Concepts, proposals, products (Xale) and Xale's
+ *     customers never count.
  *
  * Pure: imports content only (no React, no Next, no env), so every server
  * module can use it. Never import it into a "use client" file.
  */
-import type { CityPage, CityProof, IndustrySlug, Location, Market, Project, Service } from "@/content/types";
+import type { CityPage, CityProof, IndustrySegment, IndustrySlug, Location, Market, Project, Service } from "@/content/types";
 import { realProjects } from "@/content/projects/real";
 import { caseStudies, type CaseStudy } from "@/content/case-studies";
-import { brandStudies, type BrandStudy } from "@/content/brand-studies";
+import { brandStudies, brandStudyPath, type BrandStudy } from "@/content/brand-studies";
+import { getSegment, segmentOfPath } from "@/content/industries/segments";
 
 /* ———————————————— thresholds ———————————————— */
 
@@ -39,6 +47,10 @@ export const INDUSTRY_MIN_REAL = 2;
 export const LOCAL_MIN_REAL = 3;
 /** SEO-PRACTICES §2.2 / KEYWORDS §1.5: cap on indexed commercial city/market pages on .in */
 export const MAX_INDEXED_GEO_PAGES = 12;
+/** PRACTICES §2.4 / KEYWORDS §1.4a: published client case studies a buyer page needs, tagged with its buyer */
+export const SEGMENT_MIN_CLIENTS = 2;
+/** ...and proof points in all (those case studies, their real projects and their published brand studies) */
+export const SEGMENT_MIN_PROOF = 3;
 
 /** A real project whose client location the founder has confirmed */
 export function hasVerifiedLocation(p: Project): boolean {
@@ -166,4 +178,76 @@ export function cityPageProof(page: CityPage): CityProof[] {
 /** Below ≥ 3 counted proofs the page renders noindex and leaves the sitemap, llms.txt and the footer */
 export function cityPageIndexable(page: CityPage): boolean {
   return cityPageProof(page).length >= LOCAL_MIN_REAL;
+}
+
+/* ———————————————— buyer pages under an industry (push 23) ———————————————— */
+
+/** Two names for one client: one's words start the other's ("Clarix Education" and "Clarix Education") */
+const sameClient = (a: string, b: string) => {
+  const [x, y] = [a, b].map((s) => s.toLowerCase().trim());
+  return x.startsWith(y) || y.startsWith(x);
+};
+
+/**
+ * What counts toward a buyer page's gate: `clients`, the published client
+ * case studies in its industry tagged with its buyer (CaseStudy.segments),
+ * and `points`, the paths of every proof point: those case studies, the
+ * real projects that are part of them (`caseStudy` or `story`) and the
+ * published brand studies of the same clients. Concepts (real: false),
+ * proposals and products never count, and neither do Xale's customers
+ * (Xale is a product: its "Used by" list is never a client of ours).
+ */
+export function segmentProof(seg: Pick<IndustrySegment, "industry" | "slug">): { clients: CaseStudy[]; points: string[] } {
+  const clients = caseStudies.filter(
+    (c) => caseStudyIndexable(c) && c.kind === "Client" && c.industry.slug === seg.industry && (c.segments ?? []).includes(seg.slug),
+  );
+  const ids = new Set<string>(clients.map((c) => c.slug));
+  const projects = realProjects.filter(
+    (p) => p.real === true && ((p.caseStudy !== undefined && ids.has(p.caseStudy)) || (p.story !== undefined && ids.has(p.story))),
+  );
+  const books = brandStudies.filter(
+    (b) => brandStudyIndexable(b) && !b.proposal && clients.some((c) => sameClient(b.name, c.name)),
+  );
+  return {
+    clients,
+    points: [
+      ...clients.map((c) => `/case-studies/${c.slug}`),
+      ...projects.map((p) => `/work/${p.slug}`),
+      ...books.map((b) => brandStudyPath(b.slug)),
+    ],
+  };
+}
+
+/**
+ * A buyer page may be indexed: its industry is, its intent check is
+ * recorded, and its proof holds (≥ 2 tagged client case studies, ≥ 3 proof
+ * points). Below it the page renders noindex and leaves the sitemaps,
+ * llms.txt, the hub's card, /industries and every case study's credits.
+ */
+export function segmentIndexable(seg: IndustrySegment): boolean {
+  const { clients, points } = segmentProof(seg);
+  return (
+    industryIndexable(seg.industry) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(seg.intentCheck.date) &&
+    clients.length >= SEGMENT_MIN_CLIENTS &&
+    points.length >= SEGMENT_MIN_PROOF
+  );
+}
+
+/**
+ * Whether copy that links `href` must show it as plain text because it is a
+ * buyer page below its gate (LinkedText, MultiLinkedText, CopyLink, the
+ * hub's buyer blocks), as a post that isn't public yet is held. A buyer
+ * page's address with no entry in src/content/industries/segments.ts (a typo,
+ * or a page not built) throws, so the build fails instead of linking a 404.
+ */
+export function isHeldSegmentPath(href: string): boolean {
+  const at = segmentOfPath(href);
+  if (!at) return false;
+  const seg = getSegment(at.industry, at.slug);
+  if (!seg)
+    throw new Error(
+      `page copy links ${href}, but /industries/${at.industry}/${at.slug} is not a buyer page in src/content/industries/segments.ts`,
+    );
+  return !segmentIndexable(seg);
 }

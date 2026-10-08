@@ -38,7 +38,7 @@ Each rule comes from Google's documentation, from what our research showed in th
 | Blog post | one informational or comparison intent | any "[service] agency/company [place]" head term |
 
 ### 2.2 URL rules
-Lowercase, hyphenated, keyword first, no dates. City pages: `/{service}-{company|agency}-{city}` at the root. **At most 12 indexed commercial city/market pages on `.in`** (gated noindex pages do not count); `SEO-KEYWORDS.md` §1.5 keeps the ledger. Never rename a live URL without a redirect. Pre-launch renames are free — do them before cutover.
+Lowercase, hyphenated, keyword first, no dates. City pages: `/{service}-{company|agency}-{city}` at the root. **At most 12 indexed commercial city/market pages on `.in`** (gated noindex pages do not count); `SEO-KEYWORDS.md` §1.5 keeps the ledger. Never rename a live URL without a redirect. Pre-launch renames are free — do them before cutover. Buyer pages under an industry live at `/industries/{industry}/{buyer}` (for example `/industries/education/study-abroad-consultancies`): never at the root, never as new sibling industries, never one per city. They don't count toward the 12-page cap.
 
 ### 2.3 When a new page is justified
 All four: (1) a distinct intent, (2) dedicated pages rank for it, (3) **≥3 real proof points recorded in the content files**, (4) ≥700 words that do not repeat the parent. Otherwise an H2 or a post.
@@ -47,6 +47,7 @@ All four: (1) a distinct intent, (2) dedicated pages rank for it, (3) **≥3 rea
 - 700–1,000+ unique words, local buyers' questions, local price bands labelled as ranges, ≥3 local projects with a verified client location, 5–7 local FAQs, a local contact path. A real address only where we have one.
 - Industry pages: indexable at ≥2 real projects or one published case study at launch, ≥3 by day 90.
 - **Concept projects never count toward any gate**, and the gate lives in code: a page below its gate is `noindex` and absent from every sitemap and from `llms.txt`.
+- **Buyer pages** are indexable only with ≥2 published client case studies tagged with that buyer, ≥3 proof points in all (concepts, proposals and Xale's customers never count), a recorded intent check (Google's own first page showing that buyer's agency or guide pages, dated, in KEYWORDS §1.4a) and ≥700 words not on the hub or a sibling. Below the gate the entry stays out of production; the code gate (`src/lib/gates.ts`) is the safety net. Day 90: a third client case study for that buyer, or a 301 back to the hub; one logged 90-day extension if Search Console shows the page earning clicks for its own queries.
 - Calicut = Kozhikode; Kochi = Cochin = Ernakulam.
 
 ### 2.5 "Best" queries and buying guides
@@ -76,6 +77,8 @@ One page per named person (both co-founders), with `Person` and `ProfilePage` sc
 | OG image | Generated per page type — services, industries and market pages too, not only the home and posts |
 | Dates | Real dates only. `updated` changes only with a described change. No invented precision (a year is valid) |
 | Text, not images | Awards, stats, client lists and addresses are HTML text |
+| Wording (education) | The institution goes after "for" ("marketing for training institutes"); no course-seeker words (course, certification, training on its own, placement, near me, fees, syllabus) in titles, H1s, meta descriptions or anchors; "consultancy" stays beside "study abroad"; where course seekers are likely, the first lines say who the page is for |
+| H2s across education pages and posts | No two education pages or posts share more than two H2s once buyer nouns are stripped (seo-lint `h2-family`). A post that needs ground another owns gives one line and a link |
 
 ---
 

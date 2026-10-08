@@ -6,15 +6,16 @@
  * the page's HTML or RSC payload (scripts/seo-lint.mjs fails the build if a
  * scheduled post's URL does). On the day, the publish tick re-renders the
  * page (COPY_PATHS in src/app/api/publish-tick/route.ts: add the page there
- * if it isn't a market, industry or the AI videos page). Any other href is
- * a plain IntentLink. Server Component.
+ * if it isn't a market, industry or the AI videos page). A buyer page under
+ * an industry below its gate is held the same way (isHeldHref). Any other
+ * href is a plain IntentLink. Server Component.
  */
 import type { ComponentProps } from "react";
 import Link from "@/components/ui/IntentLink";
-import { isHeldPost } from "@/lib/blog";
+import { isHeldHref } from "@/components/ui/LinkedText";
 
 export function CopyLink({ href, children, ...props }: ComponentProps<typeof Link> & { href: string }) {
-  if (isHeldPost(href)) return <>{children}</>;
+  if (isHeldHref(href)) return <>{children}</>;
   return (
     <Link href={href} {...props}>
       {children}

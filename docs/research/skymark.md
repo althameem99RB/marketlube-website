@@ -155,6 +155,7 @@ Query: India, active ads, exact phrase "skymark education", logged out.
 ## 8. The CRM and Xale
 
 - **Reported:** a custom CRM we built for Skymark's internal lead management; Skymark then moved to Xale; it has used Xale for **two years**; the founder calls it "Xale's most loyal client".
+- **8 Oct 2026 (EQ-2):** the founder's wording now is 'first ran on crm we built for skymark, then evolved to xale'; pages say Skymark first ran on a CRM our team built for it, which then evolved into Xale.
 - **Public clue [checked]:** `skybook.co.in` is registered (GoDaddy, 10 Apr 2025) to "SKYMARK EDUCATION", resolves to an AWS Mumbai address different from Xale's (`app.xale.in` / `api.xale.in`), and refused connections from here. Xale sells "a custom domain with your logo on the login page" (docs/research/xale.json), so Skybook could be the CRM we built, Skymark's Xale workspace on its own domain, or neither.
 - **Timeline:** "two years" puts the move around autumn 2024. Xale Private Limited says it was founded in 2024; xale.in was registered in Nov 2025, so the product predates its current domain. No contradiction, but the page should say "for two years" and never a start month.
 - **Page default:** "We built Skymark a custom CRM for its internal lead management. Skymark has since moved to Xale, the CRM built by the team behind Marketlube, and has run on it for two years (reported by our team)." No system name, screenshots, lead counts or conversion rates.

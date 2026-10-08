@@ -2,6 +2,9 @@
  * Minimal section opener for the industry pages: a small plain label, the
  * headline (masked-line reveal) and an optional lead — no blue eyebrow,
  * no right-hand button slot, so sections don't all share one formula.
+ * Its heading is a template heading (data-lint-h2="skip": the SEO lint's
+ * h2-family check reads content H2s only) unless `content` is set, as on
+ * the buyer sections' "Which kinds of institutions do you market?".
  */
 import type { ReactNode } from "react";
 import Link from "@/components/ui/IntentLink";
@@ -15,6 +18,7 @@ export function SectionIntro({
   lead,
   children,
   className,
+  content = false,
 }: {
   label: string;
   title: ReactNode;
@@ -22,11 +26,15 @@ export function SectionIntro({
   /** Extra content under the lead (a text link, a note) */
   children?: ReactNode;
   className?: string;
+  /** A content H2 (the page's own question), counted by the h2-family lint; template headings leave it unset */
+  content?: boolean;
 }) {
   return (
     <div className={cn("mb-8 sm:mb-10 md:mb-14", className)}>
       <p className="text-[0.8125rem] font-medium text-fg-3">{label}</p>
-      <SplitHeading className="mt-4 max-w-[16ch] text-h2 text-fg">{title}</SplitHeading>
+      <SplitHeading lintSkip={!content} className="mt-4 max-w-[16ch] text-h2 text-fg">
+        {title}
+      </SplitHeading>
       {lead && (
         <Reveal delay={0.1}>
           <p className="mt-4 max-w-[52ch] text-[1rem] leading-relaxed text-fg-2 md:text-[1.0625rem]">{lead}</p>

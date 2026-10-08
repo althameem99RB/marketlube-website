@@ -15,10 +15,11 @@
  *                of the next · "half": two cards + a peek (reels, minis) ·
  *                "auto": the item's own width (chips, logos). Wider screens
  *                show more per view (wide ≈ 1.8 at sm, 2.7 at lg).
- *   grid         { from: "sm" | "md" | "lg", cols: 2 | 3 | 4, lgCols? } —
+ *   grid         { from: "sm" | "md" | "lg", cols: 1 | 2 | 3 | 4, lgCols? } —
  *                from that width the list becomes a plain CSS grid and the
- *                controls go, so desktop layouts stay as they are. Add grid
- *                gaps with listClassName (e.g. "md:gap-x-5 md:gap-y-12").
+ *                controls go, so desktop layouts stay as they are (cols 1:
+ *                stacked, e.g. a rail on phones only). Add grid gaps with
+ *                listClassName (e.g. "md:gap-x-5 md:gap-y-12").
  *   progress     2 px progress bar under the rail (default true)
  *   counter      "03 / 08" next to it, tabular numbers (default false)
  *   arrows       44 px prev/next buttons, fine pointers only (default true);
@@ -48,7 +49,7 @@ import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
 
 type From = "sm" | "md" | "lg";
-type Cols = 2 | 3 | 4;
+type Cols = 1 | 2 | 3 | 4;
 
 /** Item widths per breakpoint. The peek of the next card is ≥ 48 px at 360–430. */
 const WIDTH = {
@@ -65,22 +66,22 @@ const GRID: Record<From, { list: string; item: string; hide: string; cols: Recor
     list: "sm:grid sm:overflow-visible sm:ml-0 sm:mr-0 sm:pl-0 sm:pr-0",
     item: "sm:w-auto",
     hide: "sm:hidden",
-    cols: { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" },
+    cols: { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" },
   },
   md: {
     list: "md:grid md:overflow-visible md:ml-0 md:mr-0 md:pl-0 md:pr-0",
     item: "md:w-auto",
     hide: "md:hidden",
-    cols: { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" },
+    cols: { 1: "md:grid-cols-1", 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" },
   },
   lg: {
     list: "lg:grid lg:overflow-visible lg:ml-0 lg:mr-0 lg:pl-0 lg:pr-0",
     item: "lg:w-auto",
     hide: "lg:hidden",
-    cols: { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" },
+    cols: { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" },
   },
 };
-const LG_COLS: Record<Cols, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
+const LG_COLS: Record<Cols, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 
 export function SwipeRail({
   label,

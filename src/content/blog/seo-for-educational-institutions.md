@@ -2,6 +2,7 @@
 title: "SEO for Educational Institutions: Lessons From Clarix"
 description: "SEO for educational institutions: the pages, structured data and local listings that win course searches, and how Clarix reached #2 on Google in Kerala."
 date: "2026-10-07"
+updated: "2026-10-09" # RELEASE_DAY (push 23): the coaching guidelines' reach corrected
 category: "seo-and-ai-search"
 tags: ["seo", "education", "colleges", "schools", "structured-data", "kerala"]
 keyword: "seo for educational institutions"
@@ -46,14 +47,14 @@ One page for each decision a family makes, with the facts in text rather than in
 
 | Page type | The family's question | What it must include |
 |---|---|---|
-| Course page, one per programme | Is this course right, and can we get in? | Eligibility, duration, fees or a fee range, affiliation and approvals, the admission route, careers |
+| [Course page, one per programme](/blog/digital-marketing-for-colleges) | Is this course right, and can we get in? | Eligibility, duration, fees or a fee range, affiliation and approvals, the admission route, careers |
 | Campus or place page | Where is it, and how do we get there? | Address, map, bus routes, hostel, distance from the nearest town |
 | Fees and scholarships | What will it cost in total? | Tuition, hostel, transport and exam fees, scholarships and how to apply |
 | Admissions calendar | When do we apply, and what happens next? | This year's dates, allotment or CAP steps, documents, a named contact |
 | Comparison and question guides | Which course, which stream? | A fair comparison with facts, not a pitch for your own course |
 | Results and placements | What happened to last year's students? | The latest completed year only, with the batch size beside any placement figure |
 | Faculty and departments | Who will teach my child? | Names, qualifications and subjects |
-| Mandatory disclosure (CBSE schools) | Is the school affiliated, and is it compliant? | The Appendix IX disclosure, placed prominently |
+| Mandatory disclosure ([CBSE schools](/blog/digital-marketing-for-schools)) | Is the school affiliated, and is it compliant? | The Appendix IX disclosure, placed prominently |
 
 Fees deserve a special mention. They turn up again and again in what families type, yet many institutions keep them off their websites. A fee range answers the search; "contact us for fees" sends the family back to Google, where a college that publishes its fees is waiting.
 
@@ -144,7 +145,7 @@ For an institution, non-commodity content is what only you know: this year's fee
 - A ranking claim must name the publication that released it and its date.
 - Toppers' testimonials only from students who completed that programme at your institution, and campus visuals that exist today.
 
-Coaching centres with more than fifty students also fall under the Central Consumer Protection Authority's coaching guidelines, [announced on 13 November 2024](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2073013): no false claims about selections or ranks, written consent from a successful student taken only after their success, the course they actually took disclosed beside their photo, disclaimers in the same font size as other important details, and no invented urgency. Our admission plan has a [table of risky claims and safer versions](/blog/education-admission-marketing-kerala) for ads. For legal questions about your own claims, ask a lawyer.
+Coaching centres and tuition also fall under the Central Consumer Protection Authority's coaching guidelines, [announced on 13 November 2024](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2073013), which apply to anyone engaged in coaching, not only to centres with more than fifty students: no false claims about selections or ranks, written consent from a successful student taken only after their success, the course they actually took disclosed beside their photo, disclaimers in the same font size as other important details, and no invented urgency. Our admission plan has a [table of risky claims and safer versions](/blog/education-admission-marketing-kerala) for ads. For legal questions about your own claims, ask a lawyer.
 
 ## Frequently asked questions
 
@@ -167,3 +168,7 @@ If families search in Malayalam for your courses, yes, written by a Malayalam sp
 ## Build the pages before the season
 
 The colleges that rank in May built their pages in the quiet months: a course page for every programme, fees in plain text, a calendar that is updated every year, a verified profile for every campus and claims that would survive an ASCI complaint. If you want help mapping your courses to the searches families actually type, [tell us about your institution](/contact), or see [how we ran SEO, the website and lead generation for Clarix](/case-studies/clarix).
+
+## Changelog
+
+- 2026-10-09: Corrected the reach of the consumer authority's 2024 coaching guidelines: they apply to anyone engaged in coaching, tuition included, not only to centres with more than fifty students (that number only defines a "coaching centre"), as its press release says.

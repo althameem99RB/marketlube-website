@@ -64,10 +64,12 @@ const LIVE_AT = new Map(
   }),
 );
 // SEO-PRACTICES §3: a post's first link to a money page (/services/*, /industries/*,
-// /digital-marketing-agency-*) comes within 150 body words — and it must be an
+// a buyer page under an industry such as /industries/education/study-abroad-consultancies
+// (push 23), /digital-marketing-agency-*) comes within 150 body words — and it must be an
 // INDEXABLE one. GATED mirrors the noindex money pages on 30 Sep 2026
 // (services.ts `indexable: false`, industry and city gates in src/lib/gates.ts);
-// update it when a gate flips. scripts/seo-lint.mjs checks the built truth.
+// update it when a gate flips. It gains any buyer page below its gate (gates.ts
+// segmentIndexable; none in push 23). scripts/seo-lint.mjs checks the built truth.
 const GATED = new Set([
   "/services/app-development",
   "/industries/healthcare",
@@ -105,7 +107,7 @@ const CONSULT_FRAGMENTS = new Set([
   "book",
 ]);
 const CONSULT_LINK = /\]\((\/people\/[a-z0-9-]+|\/business-consultation)#([^)\s"]*)/g;
-const MONEY = /^\/(services\/[^/]+|industries\/[^/]+|digital-marketing-agency-[a-z-]+)$/;
+const MONEY = /^\/(services\/[^/]+|industries\/[^/]+(?:\/[^/]+)?|digital-marketing-agency-[a-z-]+)$/;
 const FIRST_MONEY_MAX = 150;
 /** Words before the first indexable money-page link (markdown tokens without letters/digits don't count) */
 function firstMoneyLink(body) {
@@ -156,7 +158,7 @@ for (const f of FILES) {
     else if (!fs.existsSync(path.join(process.cwd(), "public", im.src))) issues.push(`image ${im.src} is not in public/`);
   }
   const money = firstMoneyLink(linkSource);
-  if (!money) issues.push("no link to an indexable money page (/services/, /industries/, /digital-marketing-agency-)");
+  if (!money) issues.push("no link to an indexable money page (/services/, /industries/ and the buyer pages under them, /digital-marketing-agency-)");
   else if (money.words > FIRST_MONEY_MAX)
     issues.push(`first indexable money-page link (${money.href}) comes after ${money.words} words; max ${FIRST_MONEY_MAX}`);
   if (!/^## /m.test(strippedSource)) issues.push("no H2 sections");

@@ -3,11 +3,13 @@ import { revalidatePath } from "next/cache";
 import { reading, type ReadingList } from "@/content/reading";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
+import { segmentPath, segments } from "@/content/industries/segments";
 import { locations } from "@/content/locations";
 import { cityPages } from "@/content/city-pages";
 import { authors } from "@/content/site";
 import type { BlogPost } from "@/content/types";
 import { getAllPosts } from "@/lib/blog";
+import { segmentIndexable } from "@/lib/gates";
 import { computeIsLive } from "@/lib/env";
 import { clockPinned, istLabel, publishNow, publishTime } from "@/lib/publish";
 import { SITE_URL } from "@/lib/seo";
@@ -72,7 +74,7 @@ function authorised(request: Request, secret: string) {
   return got.length === want.length && timingSafeEqual(got, want);
 }
 
-/** Pages outside /blog that list a post: home, its person page, and the service and industry pages that show it */
+/** Pages outside /blog that list a post: home, its person page, and the service, industry and buyer pages that show it */
 function listingPaths(post: BlogPost): string[] {
   // a page with a hand-picked list shows posts from that list only (its picks, then its fallbacks
   // while picks wait for their day); one without shows the posts that name it
@@ -87,12 +89,24 @@ function listingPaths(post: BlogPost): string[] {
     ...industries
       .filter((i) => lists(reading.industries[i.slug], post.industries, i.slug))
       .map((i) => `/industries/${i.slug}`),
+    // a buyer page without its own list shows its industry's (postsForSegment, src/lib/blog.ts)
+    ...openSegments()
+      .filter((g) =>
+        lists(reading.segments[`${g.industry}/${g.slug}`] ?? reading.industries[g.industry], post.industries, g.industry),
+      )
+      .map(segmentPath),
   ];
+}
+
+/** The buyer pages that are open (indexable): a gated one is noindex and out of every list (push 23) */
+function openSegments() {
+  return segments.filter(segmentIndexable);
 }
 
 /**
  * Pages whose copy can link a post (isHeldPost in src/lib/blog.ts): the
- * market pages' notes, the industry pages' challenges and, since release 16,
+ * market pages' notes, the industry pages' challenges and buyer blocks, the
+ * buyer pages under an industry (push 23) and, since release 16,
  * the service pages' deliverables and FAQ answers (LinkedText), and the
  * /ai-videos intro (CopyLink). A link to a post that is not public yet
  * is plain text there, so they re-render on every publish day, whichever
@@ -108,6 +122,8 @@ const COPY_PATHS = [
   // the city-service pages' notes, reasons and FAQ answers (LinkedText), as the market pages'
   ...cityPages.map((c) => `/${c.slug}`),
   ...industries.map((i) => `/industries/${i.slug}`),
+  // the buyer pages' sections and FAQ answers link posts ahead of their days (MultiLinkedText, LinkedText; push 23)
+  ...openSegments().map(segmentPath),
   ...services.map((s) => `/services/${s.slug}`),
   // its topic blocks link the consultant posts (CopyLink) ahead of their days
   "/business-consultation",

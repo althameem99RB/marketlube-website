@@ -93,6 +93,24 @@ export interface FAQ {
    * if `answer` stops containing `text`.
    */
   link?: { text: string; href: string };
+  /**
+   * More in-answer links (push 23, the education hub's academies answer):
+   * each `text` links its first occurrence in `answer`, beside `link` if
+   * that is set too (<MultiLinkedText>, the same rules: a post that isn't
+   * public yet, or a buyer page below its gate, stays plain text, and the
+   * build fails if `answer` stops containing a `text` or two overlap).
+   */
+  links?: InlineLink[];
+}
+
+/**
+ * A link written into a content string: `text` must occur in the string
+ * (the build fails if it stops doing so), and its first occurrence links
+ * to `href` (src/lib/linked-text.ts, <MultiLinkedText>).
+ */
+export interface InlineLink {
+  text: string;
+  href: string;
 }
 
 /**
@@ -371,8 +389,155 @@ export interface Industry {
   faqs: FAQ[]; // 4–5
   services: ServiceSlug[];
   art: Art;
+  /**
+   * The kinds of buyer the industry markets to, one block each (push 23:
+   * education's six, spec §2.2), drawn by <BuyerSections> after "What we
+   * do about it.". Content only: moving a block to its own buyer page later
+   * is a content move.
+   */
+  buyerSections?: BuyerSections;
   /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
   updated?: string;
+}
+
+/**
+ * An industry page's section of buyer blocks: one H2 with its label and
+ * lead, then an <article> per kind of buyer with a shareable id
+ * (/industries/education#schools lands on the block, under the fixed nav).
+ */
+export interface BuyerSections {
+  /** The small plain label over the H2 ("Who we market") */
+  label: string;
+  /** A content H2 (the h2-family lint counts it) */
+  h2: string;
+  lead: string;
+  blocks: BuyerBlock[];
+}
+
+export interface BuyerBlock {
+  /** The block's anchor, unique on the page ("schools" → #schools) */
+  id: string;
+  h3: string;
+  /**
+   * A short card that points to the buyer's own page (`button`) instead of
+   * a full block. A card whose button links a buyer page below its gate is
+   * left out (src/lib/gates.ts segmentIndexable), so it never links a
+   * noindex page.
+   */
+  card?: true;
+  paragraphs: string[];
+  /** In-paragraph links: each `text` links its first occurrence in the first paragraph that holds it */
+  links?: InlineLink[];
+  /** "Read next": a short link list under the block (a post that isn't public yet shows as plain text) */
+  readNext?: { label: string; href: string }[];
+  /** The card's one button */
+  button?: { label: string; href: string };
+}
+
+/* ———————————————————————— Buyer pages under an industry ———————————————————————— */
+
+/**
+ * The buyer pages an industry may have, at /industries/{industry}/{buyer}
+ * (SEO-PRACTICES §2.2 and §2.4, SEO-KEYWORDS §1.4a; push 23). Only an entry
+ * in src/content/industries/segments.ts makes a page, and only an entry
+ * above its gate (src/lib/gates.ts segmentIndexable) is indexed. Case
+ * studies carry the tags the gate counts (CaseStudy.segments).
+ */
+export type SegmentSlug = "study-abroad-consultancies" | "training-institutes" | "coaching-and-tuition" | "schools" | "colleges";
+
+/** A figure on a proof card, as its case study prints it: the value, its label and who measured it */
+export interface SegmentStat {
+  value: string;
+  label: string;
+  /** "Reported by our team, Sep 2026" · "Meta's count" · "Our screenshot from Kerala, 2 Oct 2026" */
+  source: string;
+}
+
+/**
+ * One client's proof on a buyer page. Facts and figures exactly as the
+ * client's case study prints them, each figure with its label
+ * (CONSENT-REGISTER rows first). Rendered as a card: the client's own
+ * colour block, the body, the stats and the links under it.
+ */
+export interface SegmentProof {
+  caseStudy: CaseStudySlug;
+  /** The kind of buyer the client is ("Study abroad") */
+  eyebrow: string;
+  body: string;
+  stats: SegmentStat[];
+  /** Rendered as a link list under the card ("Read the … case study"): `text` is the link's label */
+  links: { text: string; href: string }[];
+}
+
+/**
+ * A buyer page's sections, in page order, each with its own content H2
+ * (the h2-family lint reads them): prose, the services grid (each item
+ * names the service page it links), or the proof cards (the entry's
+ * `proof` and `xale`, drawn where this section stands).
+ */
+export type SegmentSection =
+  | { kind: "text"; id: string; h2: string; body: string[]; links?: InlineLink[] }
+  | { kind: "services"; id: string; h2: string; lead: string; items: (Step & { service: ServiceSlug })[] }
+  | { kind: "proof"; id: string; h2: string; intro: string };
+
+/**
+ * A buyer page under an industry (push 23 spec §1.12): its own title, H1
+ * and H2s, its own proof, and a recorded intent check, so it is never the
+ * hub with a new noun (SEO-PRACTICES §2.3). Rendered by
+ * src/app/industries/_components/SegmentPage.tsx.
+ */
+export interface IndustrySegment {
+  industry: IndustrySlug;
+  slug: SegmentSlug;
+  /** The buyer in a few words: the breadcrumb ("Study abroad consultancies") */
+  name: string;
+  /** The line a tagged case study's credits show under its industry, linking this page */
+  creditLabel: string;
+  keyword: string;
+  /** SEO-KEYWORDS §1.4a's title, verbatim (absolute when " | Marketlube" would pass 60) */
+  title: string;
+  /** The title as a sentence, for llms.txt and the share card's alt */
+  linkName: string;
+  /** llms.txt's note after the link */
+  short: string;
+  /** 140–160 characters */
+  metaDescription: string;
+  /** The display line inside the H1 ("Study abroad.") */
+  tagline: string;
+  /** The keyword line inside the same H1 */
+  h1: string;
+  /** Answer capsule under the H1 */
+  summary: string;
+  /** One short paragraph under the capsule: who the page is for, with the first link to the hub */
+  audience: { text: string; link: InlineLink };
+  /** The hero still: real work, adults only, at its own ratio (never cropped) */
+  hero: { src: string; width: number; height: number; alt: string; caption: string; position?: string };
+  /** The hero's buttons: the primary one, then WhatsApp with this topic */
+  primaryCta: { text: string; href: string; whatsapp: string };
+  sections: SegmentSection[];
+  proof: SegmentProof[];
+  /** The line under the proof cards about Xale, the CRM built by the team behind Marketlube; `links` render as a list under it */
+  xale?: { text: string; links: { text: string; href: string }[] };
+  /** The FAQ's heading (a template heading for the h2-family lint) */
+  faqTitle: string;
+  faqs: FAQ[];
+  cta: { eyebrow: string; title: string; lead: string };
+  /** The line just above the CTA, back to the hub */
+  closing: { text: string; link: InlineLink };
+  /** The reading list's heading; its posts are src/content/reading.ts `segments` */
+  reading: { title: string };
+  services: ServiceSlug[];
+  /** JSON-LD: the Service's serviceType, its BusinessAudience and the state it serves (in India) */
+  schema: { serviceType: string; audienceType: string; state: string };
+  /**
+   * The recorded intent check (KEYWORDS §1.4a): the day, what was read, and
+   * Google's own first page for the keyword once it is read
+   */
+  intentCheck: { date: string; source: string; googleRead?: string };
+  /** Day 90: a third client case study or a 301 back to the hub (one logged extension) */
+  gate: { day90: string; extension?: string };
+  /** ISO date of the last described content change (PRACTICES §3) */
+  updated: string;
 }
 
 /* ———————————————————————— Locations ———————————————————————— */

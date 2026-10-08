@@ -46,13 +46,14 @@ export const DEFAULT_OG_IMAGE = {
  * has no `openGraph.images` key (Next 16 lib/metadata/resolve-metadata.js,
  * mergeStaticMetadata), so buildMetadata leaves the key out for these paths.
  * Keep in step with the files: app/blog/[slug], app/services/[slug],
- * app/industries/[slug], app/digital-marketing-agency-{kerala,kochi,dubai,
- * gcc,riyadh,qatar}, app/web-design-company-calicut (the city-service page,
- * 7 Oct 2026). A path matched here without a file would lose og:image; the
- * SEO lint fails any page without one.
+ * app/industries/[slug], app/industries/[slug]/[segment] (the buyer pages,
+ * push 23), app/digital-marketing-agency-{kerala,kochi,dubai,gcc,riyadh,
+ * qatar}, app/web-design-company-calicut (the city-service page, 7 Oct
+ * 2026). A path matched here without a file would lose og:image; the SEO
+ * lint fails any page without one.
  */
 const SEGMENT_OG =
-  /^\/(?:blog|services|industries)\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$|^\/web-design-company-calicut$/;
+  /^\/(?:blog|services|industries)\/[^/]+$|^\/industries\/[^/]+\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$|^\/web-design-company-calicut$/;
 
 export function hasSegmentOgImage(path: string) {
   return SEGMENT_OG.test(path);

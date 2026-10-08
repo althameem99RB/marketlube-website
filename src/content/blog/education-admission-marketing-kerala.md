@@ -5,7 +5,7 @@ date: "2026-09-29"
 updated: "2026-10-04"
 category: "playbooks"
 tags: ["education", "admissions", "lead-generation", "crm", "kerala"]
-keyword: "admission lead generation"
+keyword: "admission marketing"
 author: "althameem-ali"
 cover: { from: "#1f48ff", to: "#8fa8ff", motif: "bars" }
 services: ["performance-marketing", "crm-development", "social-media-marketing", "web-development"]
@@ -24,12 +24,12 @@ There is no single season. Each type of institution follows a different exam and
 
 | Institution type | When families decide | Start the 90-day countdown |
 |---|---|---|
-| CBSE, ICSE and international schools | December to March, for a June start | September or October |
+| [CBSE, ICSE and international schools](/blog/digital-marketing-for-schools) | December to March, for a June start | September or October |
 | Entrance coaching (NEET, JEE, KEAM) | Around Class 10 results for two-year batches; after NEET and KEAM results for repeat batches | January, and again in March |
-| Arts and science colleges (four-year UG) | After Plus Two results, during university allotment | February or March |
+| [Arts and science colleges (four-year UG)](/blog/digital-marketing-for-colleges) | After Plus Two results, during university allotment | February or March |
 | Engineering, pharmacy and allied health (management quota) | From the Plus Two exams through the allotment rounds | December for entrance awareness; February for management seats |
 | Study-abroad consultancies | Six to nine months before the September and January intakes | Rolling, with two peaks |
-| Skill and professional courses (ACCA, CMA, logistics, aviation) | May to July, after results | February or March |
+| [Skill and professional courses (ACCA, CMA, logistics, aviation)](/blog/how-to-market-a-training-institute) | May to July, after results | February or March |
 
 *Typical windows. Confirm each year's notifications on the official portals, since dates move.*
 

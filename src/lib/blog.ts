@@ -20,7 +20,7 @@ import { z } from "zod";
 import readingTime from "reading-time";
 import GithubSlugger from "github-slugger";
 import { getFrontmatter } from "next-mdx-remote-client/utils";
-import type { BlogPost, IndustrySlug, ServiceSlug } from "@/content/types";
+import type { BlogPost, IndustrySlug, SegmentSlug, ServiceSlug } from "@/content/types";
 import { AUTHOR_KEYS } from "@/content/site";
 import { reading, type ReadingList } from "@/content/reading";
 import { postSlugOf } from "@/components/blog/scheduled-links";
@@ -220,6 +220,18 @@ export function postsForService(service: ServiceSlug, count = 3) {
 export function postsForIndustry(industry: IndustrySlug, count = 3) {
   const list = reading.industries[industry];
   return list ? picked(list, `industries["${industry}"]`) : tagged(industry, (p) => p.industries, count);
+}
+
+/**
+ * A buyer page's reading (push 23): its hand-picked list in
+ * src/content/reading.ts `segments` ("education/study-abroad-consultancies"),
+ * by the same rules as the others; a buyer page without one shows its
+ * industry's list.
+ */
+export function postsForSegment(industry: IndustrySlug, segment: SegmentSlug, count = 3) {
+  const key = `${industry}/${segment}` as const;
+  const list = reading.segments[key];
+  return list ? picked(list, `segments["${key}"]`) : postsForIndustry(industry, count);
 }
 
 /** The home page's "Field notes" (featured posts first, then newest, without a list) */

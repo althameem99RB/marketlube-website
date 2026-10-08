@@ -36,8 +36,11 @@
  * - Only posts that really cover the page's work. Until "AI video ads or a
  *   real shoot?" goes live, the AI video page reads the short-form, festive
  *   and UAE creative guides behind the films it makes.
+ * - Buyer pages under an industry (push 23: /industries/education/
+ *   study-abroad-consultancies) read `segments`, keyed "industry/buyer"
+ *   (postsForSegment); one without a list shows its industry's.
  */
-import type { IndustrySlug, ServiceSlug } from "@/content/types";
+import type { IndustrySlug, SegmentSlug, ServiceSlug } from "@/content/types";
 
 /** A post's slug: its file name in src/content/blog, without ".md" */
 type PostSlug = string;
@@ -49,9 +52,13 @@ export type ReadingList = {
   fallbacks?: readonly PostSlug[];
 };
 
+/** A buyer page's key in `segments`: "education/study-abroad-consultancies" */
+export type SegmentKey = `${IndustrySlug}/${SegmentSlug}`;
+
 export const reading: {
   services: Partial<Record<ServiceSlug, ReadingList>>;
   industries: Partial<Record<IndustrySlug, ReadingList>>;
+  segments: Partial<Record<SegmentKey, ReadingList>>;
   home: ReadingList;
 } = {
   services: {
@@ -129,10 +136,12 @@ export const reading: {
     // link from its industry page on its day, not only from E2 to E4 a month later; the plan's fourth pick
     // (§9.3), the click-to-WhatsApp guide, steps back to a fallback. 7 Oct 2026: E6, the coaching centre and
     // academy strategy, second (the page now names academies and coaching centres; academy-marketing-plan.md
-    // §6), and the WhatsApp CRM guide steps back to a fallback
+    // §6), and the WhatsApp CRM guide steps back to a fallback. Push 23 (spec §2.1): E7, the guide for every kind
+    // of institution, leads from its day (10 Oct 2026); E6, E1 and A18 follow, and C17 steps back to the first
+    // fallback, so the list stays at four while E7 waits for its day
     education: {
-      picks: ["education-admission-marketing-kerala", "coaching-centre-marketing-strategy", "education-marketing-case-studies", "seo-for-educational-institutions"],
-      fallbacks: ["whatsapp-crm-guide", "click-to-whatsapp-ads-guide", "cost-per-lead-benchmarks-india-uae"],
+      picks: ["digital-marketing-for-educational-institutions", "coaching-centre-marketing-strategy", "education-marketing-case-studies", "education-admission-marketing-kerala"],
+      fallbacks: ["seo-for-educational-institutions", "whatsapp-crm-guide", "click-to-whatsapp-ads-guide", "cost-per-lead-benchmarks-india-uae"],
     },
     "restaurants-cafes": {
       picks: ["instagram-marketing-restaurants-kerala", "local-seo-calicut-google-map-pack", "short-form-video-formats-gulf", "ramadan-marketing-strategy"],
@@ -166,6 +175,13 @@ export const reading: {
     },
     "beauty-wellness": {
       picks: ["clinic-marketing-kerala", "short-form-video-formats-gulf", "packaging-design-kerala-gulf"],
+    },
+  },
+  // push 23 (spec §1.6): "Reading for consultancy teams." E2's strategy guide, E4's calendar and E5's
+  // enquiry-to-admission routine, then A9's cost-per-lead ranges
+  segments: {
+    "education/study-abroad-consultancies": {
+      picks: ["education-consultancy-marketing-strategy", "education-marketing-calendar-kerala", "convert-enquiries-into-admissions", "cost-per-lead-benchmarks-india-uae"],
     },
   },
   // what it costs, getting found in Calicut, and the 90-day plan for small Kerala businesses,

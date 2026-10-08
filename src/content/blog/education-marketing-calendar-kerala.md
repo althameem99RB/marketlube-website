@@ -128,13 +128,13 @@ The months above are the state's rhythm; each kind of institution sits on a diff
 
 | Institution | When families decide | When to start | The job in the peak |
 |---|---|---|---|
-| CBSE and international schools | December to March, for a June start | September or October | Open days and campus visits for parents, with Gulf-based parents reached in their evenings |
+| [CBSE and international schools](/blog/digital-marketing-for-schools) | December to March, for a June start | September or October | Open days and campus visits for parents, with Gulf-based parents reached in their evenings |
 | State-syllabus and aided schools, Plus One | After the SSLC results, through the single-window allotment | March | Help families fill the options correctly; unaided schools market directly |
-| Arts and science colleges | After the Plus Two results, during university registration | January or February | Get on the student's option list and see registration through |
+| [Arts and science colleges](/blog/digital-marketing-for-colleges) | After the Plus Two results, during university registration | January or February | Get on the student's option list and see registration through |
 | Engineering, medical and allied health | Around KEAM and NEET, then the allotment rounds | December | Entrance awareness first, management-quota seats after the rank lists |
 | Entrance coaching | After Class 10 results for two-year batches; after NEET and KEAM results for repeaters | January, and again in March | Batch dates, fees and results claims that meet the coaching guidelines |
-| Skill and professional courses | May to July, after results | February or March | Career outcomes, stated honestly, and flexible batches |
-| Study abroad consultancies | Six to nine months before each intake | Rolling | Destination and course content; see our [consultancy marketing strategy](/blog/education-consultancy-marketing-strategy) |
+| [Skill and professional courses](/blog/how-to-market-a-training-institute) | May to July, after results | February or March | Career outcomes, stated honestly, and flexible batches |
+| [Study abroad consultancies](/industries/education/study-abroad-consultancies) | Six to nine months before each intake | Rolling | Destination and course content; see our [consultancy marketing strategy](/blog/education-consultancy-marketing-strategy) |
 | Online academies | All year, with peaks around exams and new batches | Always on | Free teaching that builds an audience before each batch opens |
 
 Two of our clients show how the school side keeps moving after the main season. [DiYES International School](/case-studies/diyes), a Cambridge school in Trivandrum, was still filling its last 2026-27 seats in September 2026, with a new wave of ads that month, including Malayalam versions, and its search ads point to the admissions page we built for it. And [TasHeel Moral Academy](/case-studies/tasheel-moral-academy), an online academy with one-to-one, group and weekend batches, builds its audience all year: its Instagram grew on Malayalam reels from about 300 followers to 39,064 on 29 September 2026 (the start as our team reports it, the end a public count). For consultancies, Xale's guide to [planning the January, May and September intakes on one calendar](https://www.xale.in/blog/intake-season-planning-for-consultancies) covers the operations side.

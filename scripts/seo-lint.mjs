@@ -56,6 +56,19 @@
  *   ran may be listed before it has a page: it renders on first request)
  *   · LIVE only (BRIEF A1): no concept project, placeholder testimonial,
  *   placeholder opening or concept store in any HTML.
+ *   · buyer pages under an industry (push 23, spec §4.7; the logic in
+ *   scripts/lib/buyer-lint.mjs, proven by scripts/segments.test.mjs):
+ *   their titles from SEO-KEYWORDS §1.4a (keyword-title, as §1.1 to §1.3);
+ *   island: each indexable /industries/<i>/<s> and /industries/<i> link
+ *   each other from <main>, outside the breadcrumb; overlap: 8-word
+ *   sequences of visible main text (data-lint-template elements, the
+ *   breadcrumb, nav and footer left out) shared by the hub and each buyer
+ *   page, by buyer pages with each other, by a buyer page and the post that
+ *   owns its ground (Page 1 and E2), and by the hub's buyer sections and E7,
+ *   at most 20% of the smaller side; h2-family: no two pages or posts in an
+ *   industry's family (education: the hub, its buyer pages and every post
+ *   whose front matter names it, scheduled ones too) share more than two
+ *   H2s once buyer nouns are stripped (data-lint-h2="skip" headings left out).
  *   · root-url (src/lib/page-url.ts): every page's canonical and og:url is
  *   its own URL in the one form, the homepage as "https://marketlube.in/"
  *   with its slash and every other path without one; no JSON-LD value, no
@@ -77,6 +90,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { getFrontmatter } from "next-mdx-remote-client/utils";
 import { computeIsLive } from "../src/lib/env.ts";
+import * as BL from "./lib/buyer-lint.mjs";
 import { istLabel, publishNow, publishTime } from "../src/lib/publish.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -285,7 +299,7 @@ function cells(line) {
     .map((c) => c.trim().replace(/\\\|/g, "|"));
 }
 
-/** path → expected rendered title, from KEYWORDS §1.1–§1.3 (+ the Dubai hub in §1.5) */
+/** path → expected rendered title, from KEYWORDS §1.1–§1.3 and §1.4a, the buyer pages (+ the Dubai hub in §1.5) */
 function keywordTitles() {
   const map = new Map();
   const section = (from, to) => {
@@ -293,10 +307,13 @@ function keywordTitles() {
     const b = KEYWORDS.indexOf(to, a + 1);
     return a < 0 ? "" : KEYWORDS.slice(a, b < 0 ? undefined : b);
   };
+  // "### 1.3" stops at "### 1.4" (the industries' gate table, which has no Title column): its heading comes
+  // before "### 1.4a", so indexOf finds it first
   for (const [from, to] of [
     ["### 1.1", "### 1.2"],
     ["### 1.2", "### 1.3"],
     ["### 1.3", "### 1.4"],
+    ["### 1.4a", "### 1.5"],
   ]) {
     const lines = section(from, to).split("\n").filter((l) => l.trim().startsWith("|"));
     if (lines.length < 3) continue;
@@ -953,6 +970,77 @@ notes.push(
 const geo = [...sitemap.keys()].filter((u) => /^\/[a-z0-9-]+-(company|agency)-[a-z0-9-]+$/.test(u));
 if (geo.length > 12) fail("geo-cap", "sitemaps", `${geo.length} indexed city/market pages (max 12): ${geo.join(", ")}`);
 notes.push(`geo pages indexed: ${geo.length}/12`);
+
+/* ———————————————— checks: buyer pages and their family (push 23, spec §4.7) ———————————————— */
+
+const BUYER_PATH = /^\/industries\/([^/]+)\/([^/]+)$/;
+const hubOf = (p) => `/industries/${BUYER_PATH.exec(p)[1]}`;
+const buyerPages = [...pages.keys()].filter((p) => BUYER_PATH.test(p));
+const openBuyers = buyerPages.filter((p) => sitemap.has(p) && !pageNoindex(pages.get(p).robots));
+/** A post's body (front matter off), or undefined while it has no file */
+const postBody = (slug) => {
+  const f = path.join(POSTS_DIR, `${slug}.md`);
+  return exists(f) ? getFrontmatter(read(f)).strippedSource : undefined;
+};
+
+// island: an indexable buyer page and its hub link each other from <main>, outside the breadcrumb
+for (const p of openBuyers)
+  for (const gap of BL.islandGaps(p, pages.get(p).html, hubOf(p), pages.get(hubOf(p))?.html)) fail("island", p, gap);
+
+// overlap: 8-word sequences of visible main text, at most 20% of the smaller side's
+/** The post that owns a buyer page's ground (its first money link points there), and the hub sections' post */
+const OVERLAP_POSTS = new Map([["/industries/education/study-abroad-consultancies", ["education-consultancy-marketing-strategy"]]]);
+const SECTION_POSTS = new Map([["/industries/education", ["digital-marketing-for-educational-institutions"]]]);
+const overlapPairs = []; // [name a, text a, name b, text b]
+const mainText = (p) => BL.visibleMainText(pages.get(p).html);
+for (const [i, p] of openBuyers.entries()) {
+  if (pages.has(hubOf(p))) overlapPairs.push([hubOf(p), mainText(hubOf(p)), p, mainText(p)]);
+  for (const q of openBuyers.slice(i + 1)) overlapPairs.push([p, mainText(p), q, mainText(q)]);
+  for (const slug of OVERLAP_POSTS.get(p) ?? []) {
+    const md = postBody(slug);
+    if (md) overlapPairs.push([p, mainText(p), `/blog/${slug}`, BL.markdownText(md)]);
+    else notes.push(`overlap: /blog/${slug} has no file yet (${p} is checked against it once it does)`);
+  }
+}
+for (const [hub, slugs] of SECTION_POSTS) {
+  const sections = pages.has(hub) ? BL.markedText(pages.get(hub).html, "data-lint-buyer-sections") : undefined;
+  if (!sections) continue;
+  for (const slug of slugs) {
+    const md = postBody(slug);
+    if (md) overlapPairs.push([`${hub} (buyer sections)`, sections, `/blog/${slug}`, BL.markdownText(md)]);
+    else notes.push(`overlap: /blog/${slug} has no file yet (${hub}'s buyer sections are checked against it once it does)`);
+  }
+}
+const overlapLines = [];
+for (const [a, ta, b, tb] of overlapPairs) {
+  const r = BL.overlap(ta, tb);
+  const pct = `${(100 * r.share).toFixed(1)}%`;
+  overlapLines.push(`${a} ~ ${b} ${pct}`);
+  if (r.share > BL.OVERLAP_MAX)
+    fail("overlap", `${a} ~ ${b}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${pct}, max ${100 * BL.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
+}
+if (overlapLines.length) notes.push(`overlap: ${overlapLines.join("; ")}`);
+
+// h2-family: the hub, its buyer pages and every post that names the industry (scheduled ones too)
+const H2_FAMILIES = ["education"];
+const postFiles = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith(".md"));
+for (const ind of H2_FAMILIES) {
+  const members = [];
+  for (const p of [`/industries/${ind}`, ...buyerPages.filter((q) => hubOf(q) === `/industries/${ind}`)])
+    if (pages.has(p)) members.push({ name: p, h2s: BL.htmlH2s(pages.get(p).html) });
+  for (const f of postFiles) {
+    const { frontmatter, strippedSource } = getFrontmatter(read(path.join(POSTS_DIR, f)));
+    if ((frontmatter?.industries ?? []).includes(ind)) members.push({ name: `/blog/${f.replace(/\.md$/, "")}`, h2s: BL.markdownH2s(strippedSource) });
+  }
+  const fam = BL.h2Family(members);
+  const pairs = (r) => r.pairs.map(([x, y, sc]) => `"${x}" ~ "${y}" (${sc})`).join("; ");
+  for (const r of fam.fails) fail("h2-family", `${r.a} ~ ${r.b}`, `${r.shared} H2s alike once buyer nouns are stripped (max ${BL.H2_LIMIT}): ${pairs(r)}`);
+  notes.push(
+    `h2-family (${ind}): ${members.length} pages and posts, worst pair shares ${fam.worst}` +
+      (fam.notes.length ? `; at the limit of ${BL.H2_LIMIT}: ${fam.notes.map((r) => `${r.a} ~ ${r.b}: ${pairs(r)}`).join(" | ")}` : ""),
+  );
+}
+notes.push(`buyer pages: ${buyerPages.length} built, ${openBuyers.length} indexable${openBuyers.length ? ` (${openBuyers.join(", ")})` : ""}`);
 
 /* ———————————————— checks: keyword rows ———————————————— */
 

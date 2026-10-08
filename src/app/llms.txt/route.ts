@@ -14,6 +14,7 @@ import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
+import { segmentPath, segments } from "@/content/industries/segments";
 import { locations } from "@/content/locations";
 import { cityPages } from "@/content/city-pages";
 import { realProjects } from "@/content/projects/real";
@@ -64,9 +65,15 @@ export function GET() {
       .filter((s) => !ok(`/services/${s.slug}`))
       .map((s) => `- ${s.name}: ${pillars[s.pillar].label} · ${s.short} Its page is not yet open to search.`),
   ];
+  // each industry, then a line per buyer page under it while that page is indexable (push 23 spec §1.8)
   const industryLines = industries
     .filter((i) => ok(`/industries/${i.slug}`))
-    .map((i) => link(i.name, `/industries/${i.slug}`, i.short));
+    .flatMap((i) => [
+      link(i.name, `/industries/${i.slug}`, i.short),
+      ...segments
+        .filter((s) => s.industry === i.slug && ok(segmentPath(s)))
+        .map((s) => link(s.linkName, segmentPath(s), s.short)),
+    ]);
   const marketLines = [
     link(`${site.address.city} (${site.address.locality}) head office`, "/", "Digital marketing agency in Calicut; our office is at HiLITE Business Park."),
     ...locations.filter((l) => ok(`/${l.slug}`)).map((l) => link(l.city, `/${l.slug}`, l.summary)),

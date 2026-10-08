@@ -82,6 +82,8 @@ Add them as custom services under the matching category (Google also offers pred
 
 Every line is a shortened version of the service's own summary in `src/content/services.ts`, so the profile and the site say the same thing. If a service summary changes on the site, change it here too.
 
+**Industry services (push 23, plan `docs/research/education-segments-2026-10-08/plan.md` §5.5):** besides the services above, the profile may carry one custom service per industry page that is indexable and has published case studies, named after the industry and shortened from that page's own summary, never one per buyer type or city (that would be stuffing). The first is "Education Marketing" (`/industries/education`), added after the edit pause: "Admission campaigns for schools, colleges, academies, training institutes, coaching centres and study abroad consultancies: reels, Meta and Google ads, admission pages and a counselling CRM, timed to results and intakes and judged by admissions." (245 characters). Another industry follows only by this rule, not by example.
+
 ---
 
 ## 6. First posts (two a month, each tied to a real launch)
@@ -104,7 +106,7 @@ Link: `https://marketlube.in/case-studies/vona-school-of-design?utm_source=googl
 
 ### Post 3: Skymark Education (week 4)
 ```
-Skymark Education helps Kerala students choose a country, a course and a budget for study abroad. For Skymark we make video and social creatives, 60+ videos a month as our team reports, run its Meta ads, built a custom CRM for its leads and designed its website. For the last two years Skymark has run on Xale, the CRM we built for study abroad teams.
+Skymark Education helps Kerala students choose a country, a course and a budget for study abroad. For Skymark we make video and social creatives, 60+ videos a month as our team reports, run its Meta ads and designed its website. Skymark first ran on a CRM our team built for it, which then evolved into Xale, the CRM we built for study abroad teams.
 ```
 Link: `https://marketlube.in/case-studies/skymark-education?utm_source=google&utm_medium=organic&utm_campaign=gbp-post&utm_content=skymark` · Image: `public/case-studies/skymark/reel-frames.webp` (frames from our Skymark reels), exported to JPG.
 

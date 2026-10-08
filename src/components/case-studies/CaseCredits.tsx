@@ -1,8 +1,11 @@
 /**
  * What we delivered (a plain editorial list, no cards), then the credits:
- * services used → /services/<slug>, industry → /industries/<slug>, markets
- * → location pages, the live site, a related study when there is one
- * (Clarix → its brand identity study) — and the next story, image-led.
+ * services used → /services/<slug>, industry → /industries/<slug> (and,
+ * under it, the buyer page the study is tagged for while that page is
+ * indexable: "Study abroad and admission consultancies" on Skymark and
+ * Clarix, push 23), markets → location pages, the live site, a related
+ * study when there is one (Clarix → its brand identity study) — and the
+ * next story, image-led.
  *
  * Phones (< 768): each feature group folds into a 56 px row (native
  * <details>, still in the HTML, open from md up), and every credit link is
@@ -19,6 +22,8 @@ import type { Market } from "@/content/types";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { cn } from "@/lib/cn";
 import { isHeldPost } from "@/lib/blog";
+import { segmentIndexable } from "@/lib/gates";
+import { getSegment, segmentPath } from "@/content/industries/segments";
 import { InView } from "./InView";
 import s from "./case.module.css";
 
@@ -57,6 +62,13 @@ export function CaseCredits({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
   const services = cs.services
     .map((slug) => ({ slug, name: getService(slug)?.name }))
     .filter((x): x is { slug: CaseStudy["services"][number]; name: string } => !!x.name);
+  // the buyer pages this study counts toward, linked under its industry while each is indexable (gates.ts)
+  const buyers = cs.industry.slug
+    ? (cs.segments ?? []).flatMap((slug) => {
+        const seg = getSegment(cs.industry.slug!, slug);
+        return seg && segmentIndexable(seg) ? [seg] : [];
+      })
+    : [];
 
   return (
     <section
@@ -137,6 +149,13 @@ export function CaseCredits({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
               ) : (
                 <span className={ROW}>{cs.industry.label}</span>
               )}
+              {buyers.map((seg) => (
+                <span key={seg.slug} className="mt-1 block text-[0.9375rem] max-md:mt-0">
+                  <Link href={segmentPath(seg)} className={cn(LINK, ROW)}>
+                    {seg.creditLabel}
+                  </Link>
+                </span>
+              ))}
             </dd>
           </div>
           <div className="min-w-0 border-b border-line py-3 md:py-4">

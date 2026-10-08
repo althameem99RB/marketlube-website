@@ -10,6 +10,7 @@
 import "server-only";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
+import { segmentPath, segments } from "@/content/industries/segments";
 import { locations } from "@/content/locations";
 import { cityPages } from "@/content/city-pages";
 import { realProjects } from "@/content/projects/real";
@@ -25,6 +26,7 @@ import {
   industryIndexable,
   locationIndexable,
   projectIndexable,
+  segmentIndexable,
   serviceIndexable,
 } from "@/lib/gates";
 import { newest, type SitemapEntry } from "@/lib/sitemap";
@@ -79,9 +81,15 @@ export function indexableUrls(): IndexableUrl[] {
     .filter(serviceIndexable)
     .map((s) => ({ path: `/services/${s.slug}`, group: "services", lastmod: updatedOf(s) }));
 
+  // each industry, then its buyer pages that pass their gate (gates.ts segmentIndexable; push 23)
   const industryUrls: IndexableUrl[] = industries
     .filter((i) => industryIndexable(i.slug))
-    .map((i) => ({ path: `/industries/${i.slug}`, group: "industries", lastmod: updatedOf(i) }));
+    .flatMap((i) => [
+      { path: `/industries/${i.slug}`, group: "industries" as const, lastmod: updatedOf(i) },
+      ...segments
+        .filter((s) => s.industry === i.slug && segmentIndexable(s))
+        .map((s) => ({ path: segmentPath(s), group: "industries" as const, lastmod: updatedOf(s) })),
+    ]);
 
   // Calicut is the homepage (listed under pages); the city-service pages (the Calicut web page) join the
   // market pages here, each behind its own proof gate (gates.ts cityPageIndexable)

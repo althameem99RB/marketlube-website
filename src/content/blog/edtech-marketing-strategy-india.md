@@ -2,9 +2,10 @@
 title: "EdTech Marketing Strategy in India: Channels, Costs, Rules"
 description: "An edtech marketing strategy for India: channels that earn learners, what a lead costs, how search and AI answers help, and the rules on urgency and degrees."
 date: "2026-10-07"
+updated: "2026-10-09" # RELEASE_DAY (push 23): the coaching guidelines' reach corrected
 category: "performance-marketing"
 tags: ["edtech", "online-courses", "education", "lead-generation", "india"]
-keyword: "edtech marketing strategy india"
+keyword: "edtech marketing strategy"
 author: "althameem-ali"
 cover: { from: "#1f48ff", to: "#8fa8ff", motif: "prism" }
 services: ["performance-marketing", "social-media-marketing", "video-production", "seo", "crm-development"]
@@ -72,7 +73,7 @@ For a course business, the same approach means a page for every course with its 
 Selling to institutions is a different job from selling to learners: fewer buyers, longer decisions, and a committee instead of a click. "How to sell edtech to schools" is one of the phrases Google suggests for edtech marketing, and the answer looks more like software sales than course marketing:
 
 - **Know the calendar.** Kerala's school year starts in June, so pitch new tools in the months before it, when schools and colleges plan the year ahead. Our [education marketing calendar for 2027](/blog/education-marketing-calendar-kerala) maps the season.
-- **Answer the buying questions in public.** Principals, managers and admissions heads search for comparisons, prices and "is this right for a school like ours" before they take a demo. A page for each of those questions, with a plain answer at the top, does more than a brochure, and [a short product video of your platform](/services/saas-explainer-videos) does the same before the demo.
+- **Answer the buying questions in public.** Principals, managers and admissions heads search for comparisons, prices and "is this right for a school like ours" before they take a demo. A page for each of those questions, with a plain answer at the top, does more than a brochure, and [a short product video of your platform](/services/saas-explainer-videos) does the same before the demo; here are [ten examples we made for Xale](/blog/saas-explainer-video-examples).
 - **Offer a pilot, then show its result.** One department or one batch for a term, with an agreed measure, is easier to approve than a full roll-out.
 - **Build trust signals institutions check:** named customers who agreed to be named, a data protection page, and who to call when something breaks.
 
@@ -101,7 +102,7 @@ More than many edtech teams realise, and they apply to marketing pages as much a
 
 - **[ASCI's education guidelines](https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf)** cover "universities, colleges, schools, coaching classes, Edtech platforms etc.". No implied guarantee of a rank, marks, a job, admission or a salary increase unless you can substantiate it, and then the disclaimer "past record is no guarantee of future prospects" in a font no smaller than the claim. No "100%" claims for abstract things such as job assistance. Result and topper claims only from the latest completed academic year, and no false sense of urgency aimed at students or their parents.
 - **The CCPA's [dark-pattern guidelines](https://pib.gov.in/PressReleasePage.aspx?PRID=1983994)** (30 November 2023) list 13 practices, several of which describe common course funnels: false urgency (stating that seats or quantities are more limited than they are), a subscription trap (making cancellation hard, or demanding auto-debit authorisation for a free trial), drip pricing (charges revealed late) and "SaaS billing", whose own example is giving no notice when a free trial converts to paid. In June 2026 the CCPA fined an edtech company over a ₹10 donation pre-selected at checkout and courses advertised as "free" that opened only after people shared a phone number and email, [per PIB on 3 June 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2268302). A free lesson behind a sign-up form is fine; calling it free without saying what it asks for is not.
-- **The CCPA's [coaching guidelines](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2073013)** (13 November 2024) apply to coaching for more than fifty students, online included on a plain reading: no "guaranteed selection" or similar claims, a successful candidate's written consent taken after their selection, and disclaimers in the same font as the claim.
+- **The CCPA's [coaching guidelines](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2073013)** (13 November 2024) apply to anyone engaged in coaching, online included on a plain reading; "more than fifty students" only defines a coaching centre. They rule out "guaranteed selection" or similar claims, and ask for a successful candidate's written consent, taken after their selection, and disclaimers in the same font as the claim.
 - **UGC on degrees.** UGC's [public notice of 16 January 2022](https://www.ugc.gov.in/pdfnews/5156905_UGC-Public-Notice-DEB.pdf) says edtech companies offering degrees "in association with" universities under a franchise arrangement is "not permissible", and the Ministry of Education [told Parliament on 5 August 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295054) that such a degree "does not have recognition of UGC". An online degree comes only from a university entitled to offer it, listed on UGC's DEB portal, and it should be advertised as that university's programme.
 - **The industry's own code.** The [code of conduct](https://web.archive.org/web/20220704143125/https://www.indiaedtech.in/images/India%20Edtech%20Consortium_Memorandum_Logos_27.06.2022.pdf) of the India EdTech Consortium, which IAMAI set up in 2022, starts from "What is told is what is sold", asks for discounts shown "not in small fonts" and refund and cancellation policies displayed "in a manner that cannot be missed", and allows degree names such as MBA or BBA in ads only when they comply with UGC and AICTE rules.
 - **India's data protection law** applies in full from 13 May 2027. From then, processing a learner's data when they are under 18 needs verifiable consent from a parent, and the Act bars "targeted advertising directed at children". An edtech brand selling to school students should design its forms, consent records and ad audiences for that now; our [DPDP checklist for leads and CRM data](/blog/dpdp-compliance-checklist) covers the details.
@@ -133,3 +134,7 @@ It depends on the price and the audience, but the pattern holds: free teaching o
 ## Build the engine before the launch
 
 The edtech brands that grow steadily teach in public, price honestly and follow up fast. If you want help building that engine for your course or academy, [tell us about it](/contact), or see how this works across our [education marketing case studies](/blog/education-marketing-case-studies).
+
+## Changelog
+
+- 2026-10-09: Corrected the reach of the consumer authority's 2024 coaching guidelines: they apply to anyone engaged in coaching, not only to coaching for more than fifty students (that number only defines a "coaching centre"), as its press release says.

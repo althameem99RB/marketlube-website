@@ -39,7 +39,7 @@ Until now our work mostly lived on Instagram, and our website said very little. 
 
 A few pieces of work I'm proud of:
 · VONA School of Design: a 45-day Meta ads sprint for a new design school in Calicut. Our team reports 50+ admissions from ₹1.5 lakh of ad spend.
-· Skymark Education: 60+ video creatives a month (our team's count), Meta ads and a custom CRM, then two years on Xale.
+· Skymark Education: 60+ video creatives a month (our team's count), Meta ads, and a CRM we built for it that evolved into Xale.
 · Xale: the CRM we built for study abroad teams.
 · Bosq: 3D product films for an office chair brand from Kozhikode.
 
@@ -85,7 +85,7 @@ Image: a frame from one of our VONA ads. Never a screenshot of vonasod.com (not 
 ```
 Some clients stay. Skymark Education is one of them.
 
-Skymark helps Kerala students choose a country, a course and a budget for study abroad. For Skymark we make video and social creatives (60+ a month, as our team reports), run its Meta ads (over ₹15 lakh of spend, also our team's figure), built a custom CRM for its leads, and designed skymark.in. For the last two years Skymark has run on Xale, the CRM we built for study abroad teams.
+Skymark helps Kerala students choose a country, a course and a budget for study abroad. For Skymark we make video and social creatives (60+ a month, as our team reports), run its Meta ads (over ₹15 lakh of spend, also our team's figure), and designed skymark.in. Skymark first ran on a CRM we built for it, which then evolved into Xale, the CRM we built for study abroad teams.
 
 https://marketlube.in/case-studies/skymark-education?utm_source=linkedin&utm_medium=social&utm_campaign=case-study&utm_content=skymark
 ```

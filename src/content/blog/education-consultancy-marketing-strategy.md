@@ -2,6 +2,7 @@
 title: "Education Consultancy Marketing Strategy for 2027 Intakes"
 description: "Education consultancy marketing strategy for the 2027 intakes: Kerala's destination shift, a video engine, Meta and Google ads, events and the rules on claims."
 date: "2026-10-07"
+updated: "2026-10-09" # RELEASE_DAY (push 23): EQ-2, the spend range now on the study abroad page, the coaching guidelines' reach corrected
 category: "playbooks"
 tags: ["education", "study-abroad", "consultancy", "meta-ads", "kerala"]
 keyword: "education consultancy marketing strategy"
@@ -13,7 +14,7 @@ industries: ["education"]
 
 > **Quick answer:** An education consultancy's marketing works as one system: a steady run of short videos that each answer one student question, Meta and Google ads that put those answers in front of students and parents separately, and a counsellor who calls every enquiry within minutes. For the 2027 intakes, re-weight your destinations first. In Kerala, Google searches for "study in canada" fell about 98% between 2022 and 2025 while Germany held up best, and every claim in your ads has to survive India's advertising rules.
 
-A disclosure: we market study abroad and college-guidance consultancies, including [Skymark Education](/case-studies/skymark-education) and Clarix Education, as part of our [marketing for education businesses](/industries/education), and the team behind Marketlube built Xale, a CRM for consultancies. So this is a playbook from inside that work. Every client figure carries a label saying who measured it.
+A disclosure: we market study abroad and college-guidance consultancies, including [Skymark Education](/case-studies/skymark-education) and Clarix Education, as part of our [marketing for study abroad and admission consultancies](/industries/education/study-abroad-consultancies), and the team behind Marketlube built Xale, a CRM for consultancies. So this is a playbook from inside that work. Every client figure carries a label saying who measured it.
 
 Kerala is one of the busiest study abroad markets in the country. The state's student emigrants roughly doubled, from 1,29,763 in 2018 to about 2.5 lakh in 2023, and one in four went to the UK while one in five chose Canada, according to the [Kerala Migration Survey 2023](https://www.gift.res.in/wp-content/uploads/2024/07/GIFT-IIMAD-Report-to-CM.pdf) by GIFT and IIMAD. And over the last five years, of the Indian states where Google Trends had enough searches for "study abroad marketing" to report at all, Kerala had the highest share, by a distance. The national flow is large but no longer climbing: [Bureau of Immigration figures given to the Rajya Sabha](https://www.mea.gov.in/rajya-sabha.htm?dtl/39206/QUESTION+NO+2313+INDIAN+STUDENTS+PURSUING+HIGHER+EDUCATION+ABROAD) on 20 March 2025 show 7,52,111 Indians declaring study as their purpose of travel in 2022, 8,94,783 in 2023 and 7,60,073 in 2024. A consultancy planning for 2027 is competing harder for a flatter market, which is why the plan below starts with where students now want to go.
 
@@ -64,7 +65,7 @@ Build your own topic grid from the questions your counsellors hear every week:
 | Intake | What to do this month for September 2027 |
 | Proof | A student's journey, filmed with their written consent |
 
-Volume has a cost, so price it per video. One Kerala reference point: ReelsBuddy, the video production brand Marketlube runs, charges from ₹999 for a shoot-only package and from ₹1,999 for a full video (presenter, script, shoot and edit), ReelsBuddy's own prices.
+Volume has a cost, so [price it per video](/services/video-production). One Kerala reference point: ReelsBuddy, the video production brand Marketlube runs, charges from ₹999 for a shoot-only package and from ₹1,999 for a full video (presenter, script, shoot and edit), ReelsBuddy's own prices.
 
 ## How should Meta and Google ads work for a consultancy?
 
@@ -99,14 +100,14 @@ A family that sees your reel will check you before they call. Two things answer 
 
 ## What should happen after someone enquires?
 
-Everything above only pays off if the enquiry gets a fast, organised reply. Every enquiry needs an owner, a stage and a dated next step, and a student applying to four universities needs four applications tracked under one record. Skymark ran on a custom CRM we built, then moved to Xale, where it has run for two years, as our team reports. Xale's guides on [follow-up cadence for study abroad leads](https://www.xale.in/blog/follow-up-cadence-for-study-abroad-leads) and [re-engaging old leads](https://www.xale.in/blog/re-engage-old-study-abroad-leads) cover the follow-up in depth, so we won't repeat them here.
+Everything above only pays off if the enquiry gets a fast, organised reply. Every enquiry needs an owner, a stage and a dated next step, and a student applying to four universities needs four applications tracked under one record. Skymark first ran on a CRM our team built for it, which then evolved into Xale, as our team reports. Xale's guides on [follow-up cadence for study abroad leads](https://www.xale.in/blog/follow-up-cadence-for-study-abroad-leads) and [re-engaging old leads](https://www.xale.in/blog/re-engage-old-study-abroad-leads) cover the follow-up in depth, so we won't repeat them here.
 
 ## What can a consultancy's ads promise?
 
 Less than many do. India has two rulebooks on advertising claims, and a third on manipulative design.
 
 - **[ASCI's education guidelines](https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf)** apply to "universities, colleges, schools, coaching classes, Edtech platforms etc.": no implied guarantee of admission, a job or a salary without substantiation, and then a "past record is no guarantee of future prospects" disclaimer in a font no smaller than the claim; no "100%" promises for abstract things; result claims only from the latest completed academic year. A consultancy's own ads still sit under ASCI's general code and the Consumer Protection Act, 2019.
-- **The CCPA's [coaching guidelines](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2073013)** (13 November 2024) bar promises of "guaranteed selection, job security ... admission to any institution" and require a successful candidate's written consent, taken after their selection, before their name or photo appears. They define a coaching centre as one coaching more than fifty students and exclude counselling, so on a plain reading they reach a consultancy's IELTS or language classes rather than its counselling desk.
+- **The CCPA's [coaching guidelines](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2073013)** (13 November 2024) bar promises of "guaranteed selection, job security ... admission to any institution" and require a successful candidate's written consent, taken after their selection, before their name or photo appears. They apply to anyone engaged in coaching, tuition included (the fifty-student figure only defines a "coaching centre"), and exclude counselling, so they reach a consultancy's IELTS or language classes, whatever their size, rather than its counselling desk.
 - **The CCPA's [dark patterns guidelines](https://pib.gov.in/PressReleasePage.aspx?PRID=1983994)** (30 November 2023) list false urgency, such as stating that seats are more limited than they are, and drip pricing, where charges appear only at the end.
 
 | Risky claim | Safer version |
@@ -123,9 +124,9 @@ Regulation is tightening around agents too. In October 2024, the Kerala governme
 
 ## How should a consultancy budget and measure?
 
-Budget per destination and intake, not per month. As a planning range, most consultancies start between ₹60,000 and ₹1.5 lakh a month in media for two or three destination countries (the range on our education page, before any agency fee). Hold back a share for the weeks before each deadline and a share for testing new creatives.
+Budget per destination and intake, not per month. As a planning range, most consultancies start between ₹60,000 and ₹1.5 lakh a month in media for two or three destination countries (the range on our [page for study abroad consultancies](/industries/education/study-abroad-consultancies), before any agency fee). Hold back a share for the weeks before each deadline and a share for testing new creatives.
 
-Then measure what pays the bills. Cost per lead tells you where to look; cost per counselling session, per file opened and per enrolment tell you what worked. Xale's piece on [cost per lead versus cost per enrolment](https://www.xale.in/blog/cost-per-lead-vs-cost-per-enrolment) sets out the arithmetic, and our [education marketing calendar for 2027](/blog/education-marketing-calendar-kerala) maps which months to spend in. For how this looks across our six education clients, see our [education marketing case studies](/blog/education-marketing-case-studies).
+Then measure what pays the bills. Cost per lead tells you where to look; cost per counselling session, per file opened and per enrolment tell you what worked. Xale's piece on [cost per lead versus cost per enrolment](https://www.xale.in/blog/cost-per-lead-vs-cost-per-enrolment) sets out the arithmetic, and our [education marketing calendar for 2027](/blog/education-marketing-calendar-kerala) maps which months to spend in. For how this looks across our education clients, see our [education marketing case studies](/blog/education-marketing-case-studies).
 
 ## Frequently asked questions
 
@@ -148,3 +149,7 @@ Both, for different jobs. Meta and Instagram reach students and parents with vid
 ## Plan the 2027 intakes now
 
 The consultancies that fill their 2027 intakes will have chosen their destinations, built their video bank and set up their follow-up before the expensive weeks begin. If you want help with yours, [tell us about your consultancy](/contact).
+
+## Changelog
+
+- 2026-10-09: Skymark's CRM history as the founder confirmed it on 8 Oct 2026; the ad-spend range now points to our page for study abroad consultancies, where it moved; the closing note no longer gives a count of our education clients, since it changes as case studies are added; the coaching guidelines' reach corrected: they apply to anyone engaged in coaching, not only to centres with more than fifty students.

@@ -6,11 +6,12 @@
  * Opening is instant; the answer fades up (opacity + transform only — no
  * height animation, so nothing re-lays out frame by frame).
  * An answer may carry one in-body link (FAQ.link, LinkedText: a post that
- * isn't public yet stays plain text until its day); the markup keeps the
- * plain answer. Server Component (LinkedText reads the post schedule).
+ * isn't public yet stays plain text until its day), or several (FAQ.links,
+ * beside `link`: MultiLinkedText, push 23); the markup keeps the plain
+ * answer. Server Component (LinkedText reads the post schedule).
  */
 import { JsonLd } from "@/components/seo/JsonLd";
-import { LinkedText } from "@/components/ui/LinkedText";
+import { LinkedText, MultiLinkedText } from "@/components/ui/LinkedText";
 import { faqJsonLd } from "@/lib/seo";
 import type { FAQ as FAQItem } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -42,7 +43,11 @@ export function FAQ({
             </span>
           </summary>
           <p className="max-w-[66ch] pb-7 pr-10 leading-relaxed text-fg-2 group-open/faq:animate-[fade-up_0.3s_var(--ease-out-quint)_both]">
-            <LinkedText text={f.answer} link={f.link} />
+            {f.links?.length ? (
+              <MultiLinkedText text={f.answer} links={f.link ? [f.link, ...f.links] : f.links} />
+            ) : (
+              <LinkedText text={f.answer} link={f.link} />
+            )}
           </p>
         </details>
       ))}

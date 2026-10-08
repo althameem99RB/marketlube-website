@@ -16,7 +16,8 @@ export function ReadingList({ title, posts }: { title: string; posts: BlogPost[]
   const category = (slug: string) => blogCategories.find((c) => c.slug === slug)?.name ?? slug;
 
   return (
-    <section className="container-x section-y border-t border-line">
+    // template for the SEO lint's overlap check: post titles and descriptions, the same on every page that lists them
+    <section data-lint-template="" className="container-x section-y border-t border-line">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <SectionIntro label="Playbooks & guides" title={title} className="mb-4 md:mb-6" />

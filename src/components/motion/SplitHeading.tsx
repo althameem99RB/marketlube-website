@@ -30,12 +30,15 @@ export function SplitHeading({
   className,
   delay = 0,
   onScroll = true,
+  lintSkip = false,
 }: {
   as?: Tag;
   children: ReactNode;
   className?: string;
   delay?: number;
   onScroll?: boolean;
+  /** A template heading (data-lint-h2="skip"): the SEO lint's h2-family check leaves it out (push 23) */
+  lintSkip?: boolean;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -97,7 +100,7 @@ export function SplitHeading({
   );
 
   return (
-    <Tag ref={ref} data-split className={cn(className)}>
+    <Tag ref={ref} data-split data-lint-h2={lintSkip ? "skip" : undefined} className={cn(className)}>
       {children}
     </Tag>
   );
