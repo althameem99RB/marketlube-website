@@ -1,0 +1,608 @@
+{
+  "post": "how-to-use-ai-in-business-operations",
+  "spec_id": "CP1",
+  "title": "How to Use AI in Business Operations",
+  "byline": "althameem-ali",
+  "written": "2026-10-07",
+  "research_note": "Google autocomplete (gl=in, hl=en, client=firefox) read 19:35 IST: 'how to use ai in business operations' suggested as typed, with 'how to use ai in business processes', 'how to use ai to improve business operations', 'how to use ai to automate business processes'; 'how to use ai in business' completes with 'whatsapp'. Results page (the session's web search, a US index, ~19:36 IST; not Google India positions): Gusto, Sista AI, Bookipi, Cal Poly, InboundAV, NextMSC: generic lists with no worked system, no Indian tools and no 'what stays with a person'.",
+  "not_used": "Meta's Business AI testimonials (conversion/sales claims); xale.in's platform figures beyond the fixed pair (spec §1 rule 6); any client AI build (none exists).",
+  "claims": [
+    {
+      "id": "CP1-01",
+      "section": "disclosure",
+      "label": "public (xale.in)",
+      "claim": "Our co-founders are two of Xale's three founders.",
+      "source_url": "https://www.xale.in/authors/althameem-ali ; https://www.xale.in/authors/fidal-p ; https://www.xale.in/authors/arjun-cv",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_author_althameem.txt",
+      "quote": "Althameem Ali is Founder, Sales Head and Director of Xale Private Limited, the company behind Xale CRM, based in Kozhikode, Kerala, India.",
+      "read": "2026-10-07 20:07 IST",
+      "notes": "Fidal P's page says the same; Arjun CV is 'Founder, CTO and Director' (xale_author_fidal.txt, xale_author_arjun.txt). Spec §1 rule 6 wording.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "xale.in author pages today: Althameem Ali and Fidal P 'Founder, Sales Head & Director', Arjun CV 'Founder, CTO & Director' of Xale Private Limited."
+      }
+    },
+    {
+      "id": "CP1-02",
+      "section": "disclosure",
+      "label": "ours",
+      "claim": "We sell AI automation (workflows with AI where it pays).",
+      "source_url": "https://marketlube.in/services/ai-automation",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/services.ts",
+      "quote": "We build AI workflows: lead, WhatsApp and back-office automations, with AI where it pays",
+      "read": "2026-10-07 (repo, release-20 worktree)",
+      "notes": "Money page; spec §8.3 CP1 disclosure wording used verbatim.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "services.ts: 'We build AI workflows ... with AI where it pays'."
+      }
+    },
+    {
+      "id": "CP1-03",
+      "section": "real system",
+      "label": "public (xale.in), ours",
+      "claim": "Xale CRM is made by Xale Private Limited in Kozhikode and built by the team behind Marketlube.",
+      "source_url": "https://www.xale.in/ai-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": "built by Xale Private Limited in Kozhikode, Kerala",
+      "read": "2026-10-07 19:38 IST",
+      "notes": "'Built by the team behind Marketlube' is the approved wording (spec §1 rule 6; CONSENT-REGISTER §2).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "ai-crm footer today: 'built by Xale Private Limited in Kozhikode, Kerala'."
+      }
+    },
+    {
+      "id": "CP1-04",
+      "section": "real system",
+      "label": "public (xale.in)",
+      "claim": "xale.in's AI CRM page was updated 25 September 2026; the AI telecaller page was updated September 2026.",
+      "source_url": "https://www.xale.in/ai-crm ; https://www.xale.in/ai-telecaller",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": "Updated 25 September 2026 · By Arjun CV , Founder, CTO & Director",
+      "read": "2026-10-07 19:38 IST",
+      "notes": "Telecaller page: 'Updated September 2026 · By Arjun CV , Founder, CTO & Director' (xale_ai-telecaller.txt).",
+      "fact_check": {
+        "status": "corrected",
+        "read": "2026-10-08 12:03 IST",
+        "note": "The AI CRM page now reads 'Updated 8 October 2026 · By Arjun CV, Founder, CTO & Director' (JSON-LD dateModified 2026-10-08); the telecaller page reads 'Updated October 2026'.",
+        "post_now_says": "(updated 8 October 2026) ... (updated October 2026)"
+      }
+    },
+    {
+      "id": "CP1-05",
+      "section": "real system, step 1",
+      "label": "public (xale.in)",
+      "claim": "An admin switches Xale AI on per workspace in Settings; ask by chat (Ask AI in the header or Ctrl+K) or by a live voice call: Malayalam by default, English on a click, interruptible, with a live transcript.",
+      "source_url": "https://www.xale.in/ai-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": [
+        "An admin switches Xale AI on in Settings, AI Assistant",
+        "Ask AI in the header, or ⌘K / Ctrl+K on any screen",
+        "A live voice call in the web CRM. Malayalam by default, English on a click. Interrupt it mid-sentence, read the live transcript"
+      ],
+      "read": "2026-10-07 19:38 IST",
+      "fact_check": {
+        "status": "confirmed, wording narrowed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "All quotes still on the page. xale.in never says every user can use Xale AI once it is on ('Switched on per workspace ... Ask it by chat'), so 'Anyone can then ask it' became 'You then ask it'.",
+        "post_now_says": "An admin turns Xale AI on for the workspace in Settings. You then ask it by chat, ..."
+      }
+    },
+    {
+      "id": "CP1-06",
+      "section": "real system, step 2",
+      "label": "public (xale.in, illustrative example)",
+      "claim": "xale.in's example: a branch head in a Kozhikode counselling office starts a voice call at 9.30 am and asks in Malayalam about overdue visa-team follow-ups, then one counsellor's, then who is working now.",
+      "source_url": "https://www.xale.in/ai-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": [
+        "A branch head in a Kozhikode counselling office starts a voice call at 9.30 am and asks, in Malayalam, how many visa-team follow-ups are overdue and due today.",
+        "She interrupts the answer to ask which of those belong to one counsellor, then asks who is working right now."
+      ],
+      "read": "2026-10-07 19:38 IST",
+      "notes": "Presented as xale.in's own example, not a customer story.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "Example unchanged; the page adds 'Every answer on that call comes from the same role-based follow-ups, calls and reports the team already works in'."
+      }
+    },
+    {
+      "id": "CP1-07",
+      "section": "real system, step 3",
+      "label": "public (xale.in)",
+      "claim": "Each answer shows what it looked up, with the filters it used; lead, deal and follow-up answers follow the asker's visibility; call counts and the user list cover the whole workspace.",
+      "source_url": "https://www.xale.in/ai-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": [
+        "Each answer shows what it looked up, with the filters it used, so a number can be checked.",
+        "Lead, deal and follow-up answers follow the asking user's visibility; call counts, the top-caller ranking, the user list and workspace setup cover the whole workspace."
+      ],
+      "read": "2026-10-07 19:38 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "Both quotes unchanged."
+      }
+    },
+    {
+      "id": "CP1-08",
+      "section": "real system, step 4",
+      "label": "public (xale.in)",
+      "claim": "It runs reports with the report builder's own measures, draws the chart and gives per-person day reports ('What did Priya do today?').",
+      "source_url": "https://www.xale.in/ai-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": [
+        "runs reports with the Custom Report Builder's own measures and draws the chart",
+        "What did Priya do today?"
+      ],
+      "read": "2026-10-07 19:38 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "'runs reports with the Custom Report Builder's own measures and draws the chart'; 'What did Priya do today?' unchanged."
+      }
+    },
+    {
+      "id": "CP1-09",
+      "section": "real system, step 5",
+      "label": "public (xale.in)",
+      "claim": "A rule described in plain English or Malayalam is drafted into the automation builder for a person to preview, change and save; saved rules are queued, retried and logged.",
+      "source_url": "https://www.xale.in/ai-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": [
+        "Describe the rule you want in plain English or Malayalam and Xale AI drafts it in the automation builder on your screen",
+        "Every run is then queued after save, retried and logged like any other automation."
+      ],
+      "read": "2026-10-07 19:38 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "'Every run is then queued after save, retried and logged like any other automation.' unchanged."
+      }
+    },
+    {
+      "id": "CP1-10",
+      "section": "real system, step 6",
+      "label": "public (xale.in)",
+      "claim": "Recorded calls are transcribed on demand, tuned for calls that mix Malayalam and English; the transcript is saved on the call.",
+      "source_url": "https://www.xale.in/ai-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": [
+        "Transcription is tuned for calls that mix Malayalam and English",
+        "The transcript is saved on the call, so reopening it shows the text straight away."
+      ],
+      "read": "2026-10-07 19:38 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "Both quotes unchanged."
+      }
+    },
+    {
+      "id": "CP1-11",
+      "section": "real system, step 7",
+      "label": "public (xale.in)",
+      "claim": "Telecaller mode: opened on one student, purpose chosen, phone handed over; it says it is an AI, writes the note and callback, suggests a status for a counsellor to decide; 'It is a call with that person, not a list being dialled.'",
+      "source_url": "https://www.xale.in/ai-telecaller",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-telecaller.txt",
+      "quote": [
+        "The telecaller opens on one student from their record, or from a picker. It is a call with that person, not a list being dialled.",
+        "Disclosure is on by default, so the student is told up front who they are speaking to.",
+        "The AI suggests a status from what it heard and leaves it there. A counsellor decides what the student's status becomes."
+      ],
+      "read": "2026-10-07 19:38 IST",
+      "notes": "Spec §8.3 CP1 must-not: never 'an AI agent that calls your leads'.",
+      "fact_check": {
+        "status": "confirmed, wording made exact",
+        "read": "2026-10-08 12:03 IST",
+        "note": "Telecaller page today: 'Disclosure is on by default, so the student is told up front who they are speaking to.' The post now says 'By default'.",
+        "post_now_says": "By default it says up front that it is an AI; it writes the note and the agreed callback, and suggests a status for a counsellor to decide."
+      }
+    },
+    {
+      "id": "CP1-12",
+      "section": "real system, step 8",
+      "label": "public (xale.in)",
+      "claim": "Xale works as an MCP server for Claude, ChatGPT, Gemini, Cursor, VS Code or Codex 'with the same access rules as inside Xale'; changes only when switched on; connections revocable.",
+      "source_url": "https://www.xale.in/ai-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": [
+        "Xale CRM works as an MCP server. Connect it once and ask Claude, ChatGPT, Gemini, Cursor, VS Code or Codex about your students, follow-ups and reports in the AI app your team already uses, with the same access rules as inside Xale.",
+        "Switch on changes for a connection and the AI app can add a note, schedule a follow-up or update a status",
+        "A connection's token is shown once, carries the expiry you choose and can be revoked at any time."
+      ],
+      "read": "2026-10-07 19:38 IST",
+      "fact_check": {
+        "status": "corrected",
+        "read": "2026-10-08 12:03 IST",
+        "note": "The page now lists 'Claude (Code, Desktop or the web), ChatGPT in Developer mode, Gemini CLI, Cursor, VS Code or Codex' (FAQ: 'Claude Code, Claude Desktop, claude.ai, ChatGPT, Gemini CLI, Cursor, VS Code or Codex'). 'with the same access rules as inside Xale', 'Allow changes' and 'can be revoked at any time' still on the page.",
+        "post_now_says": "so Claude, ChatGPT, Gemini CLI, Cursor, VS Code or Codex can answer from the CRM \"with the same access rules as inside Xale\""
+      }
+    },
+    {
+      "id": "CP1-13",
+      "section": "real system, step 8",
+      "label": "public",
+      "claim": "MCP is an open-source standard for connecting AI applications to external systems.",
+      "source_url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/mcp_intro.txt",
+      "quote": "MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.",
+      "read": "2026-10-07 20:05 IST",
+      "notes": "The URL redirected to /docs/2026-07-28/getting-started/intro.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Same sentence; the URL still redirects to /docs/2026-07-28/getting-started/intro."
+      }
+    },
+    {
+      "id": "CP1-14",
+      "section": "our own site",
+      "label": "ours (code)",
+      "claim": "Every WhatsApp link on marketlube.in opens a chat whose first message says it came from our site and, where the page knows it, what the visitor was reading.",
+      "source_url": "https://marketlube.in (src/lib/whatsapp.ts)",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/lib/whatsapp.ts",
+      "quote": [
+        "Hi Marketlube, I'm messaging from marketlube.in about ${about}.",
+        "Hi Marketlube, I'm messaging from marketlube.in${path}."
+      ],
+      "read": "2026-10-07 (repo, release-20 worktree)",
+      "notes": "Live since 4 Oct 2026 per ai-agents-for-business.md.",
+      "fact_check": {
+        "status": "confirmed, wording made exact",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "src/lib/whatsapp.ts unchanged; the contact form's hand-off text also names the site. The blog's share-to-WhatsApp link is not a link to us, so the post now says 'Every WhatsApp link to us'.",
+        "post_now_says": "Every WhatsApp link to us on marketlube.in opens a chat ..."
+      }
+    },
+    {
+      "id": "CP1-15",
+      "section": "our own site",
+      "label": "ours (code and docs)",
+      "claim": "Posts go live by themselves at 09:00 IST on their day; a daily job refreshes the pages that list them and submits the new URLs to IndexNow (Bing and others).",
+      "source_url": "docs/CONTENT-AUTHORING.md §9; src/app/api/publish-tick/route.ts",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/app/api/publish-tick/route.ts",
+      "quote": [
+        "Posts are merged ahead of their day and go public at",
+        "Submits their URLs to IndexNow (Bing, plus Yandex, Seznam and Naver)"
+      ],
+      "read": "2026-10-07 (repo, release-20 worktree)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "publish-tick route: posts that went public in the last 26 hours, revalidatePath, IndexNow (Bing, plus Yandex, Seznam and Naver)."
+      }
+    },
+    {
+      "id": "CP1-16",
+      "section": "our own site",
+      "label": "ours (docs)",
+      "claim": "Every post is drafted with AI tools and researched, edited and approved by its named author, as the editorial policy explains.",
+      "source_url": "https://marketlube.in/editorial-policy; docs/CONTENT-AUTHORING.md §4",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/CONTENT-AUTHORING.md",
+      "quote": "every post prints \"Drafted with AI tools; researched, edited and approved by <author>.\" under the byline, linked to",
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "CONTENT-AUTHORING §4 provenance line."
+      }
+    },
+    {
+      "id": "CP1-17",
+      "section": "tools table: WhatsApp",
+      "label": "public (Meta)",
+      "claim": "Meta's Business AI in the WhatsApp Business app answers customer questions, captures leads and books appointments from the business's own information; 'available in all native languages in India'; the owner can step in, adjust it or turn it off; eligibility criteria apply; set up from the Tools tab.",
+      "source_url": "https://about.fb.com/news/2026/05/introducing-business-ai-on-whatsapp-for-small-businesses-in-india/",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/meta_business_ai_india.txt",
+      "quote": [
+        "Available in all native languages in India, this feature enables eligible businesses to respond to customer queries 24/7, capture leads, book appointments, and drive sales",
+        "Business AI on WhatsApp can be customized based on the business's own information",
+        "they can step in to respond to customers directly whenever needed, adjust how Business AI on WhatsApp works, or turn the feature off entirely.",
+        "Indian small and medium-sized businesses must meet certain criteria to be eligible for Business AI",
+        "going to the Tools tab and selecting 'Your Business AI'"
+      ],
+      "read": "2026-10-07 19:42 IST",
+      "notes": "Published 14 May 2026, updated 26 May 2026. Meta's own testimonials (conversion and sales claims) deliberately not used.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "All five quotes unchanged; dated 'May 14, 2026', updated 'May 26, 2026'."
+      }
+    },
+    {
+      "id": "CP1-18",
+      "section": "tools table: CRM",
+      "label": "public (Zoho)",
+      "claim": "Zoho lists 'AI agents' in its Standard edition, ₹800 a user a month billed yearly, local taxes on top.",
+      "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/www_zoho_com_crm_zohocrm_pricing_html.txt",
+      "quote": [
+        "Standard Beginner-friendly ₹ 800 /user/month",
+        "AI agents Build and deploy AI agents to automate sales activities.",
+        "Annually Save up to 34 % with yearly plans"
+      ],
+      "read": "2026-10-07 19:39 IST",
+      "notes": "'Local taxes (VAT, GST, etc.) will be charged in addition to the prices mentioned' is in the page HTML. The page's default toggle is the yearly plan; Skynetiks (19 Aug 2026) also lists ₹800 as 'annual billing, ex-GST'.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Standard ₹800/user/month with 'AI agents' in its feature list; the page's toggle defaults to Annually (aria-pressed=true), so 'billed yearly' holds; 'Local taxes (VAT, GST, etc.) will be charged in addition'."
+      }
+    },
+    {
+      "id": "CP1-19",
+      "section": "tools table: Tally",
+      "label": "public (Tally)",
+      "claim": "Docs by Ira reads scanned or uploaded invoices into draft vouchers in TallyPrime; 'Nothing gets posted automatically. Every entry is reviewed and approved by you'; TallyPrime 7.0 or later, Indian licences with active TSS; up to 100 pages free for two months.",
+      "source_url": "https://tallysolutions.com/tally/docs-by-ira-ai-invoice-processing/ ; https://help.tallysolutions.com/docs-by-ira-faq/",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/tally_docs_by_ira.txt",
+      "quote": [
+        "Simply scan or upload invoices, let AI extract key details, and review draft vouchers before posting",
+        "Nothing gets posted automatically. Every entry is reviewed and approved by you before it becomes part of your accounting records.",
+        "Updated on Jul 13, 2026"
+      ],
+      "read": "2026-10-07 19:42 IST",
+      "notes": "FAQ (tally_docs_by_ira_faq.txt, 'Last updated on: September 24, 2026'): 'You can use Docs by Ira if you are using TallyPrime Release 7.0 or later with a valid license and active TSS'; 'available only for Indian licenses with an active TSS subscription'; 'up to 100 pages for two months'.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "'Nothing gets posted automatically. Every entry is reviewed and approved by you'; 'Updated on Jul 13, 2026'."
+      }
+    },
+    {
+      "id": "CP1-19b",
+      "section": "tools table: Tally (FAQ)",
+      "label": "public (Tally)",
+      "claim": "Eligibility and free allowance of Docs by Ira.",
+      "source_url": "https://help.tallysolutions.com/docs-by-ira-faq/",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/tally_docs_by_ira_faq.txt",
+      "quote": [
+        "you can import transaction documents of up to 100 pages for two months.",
+        "You can use Docs by Ira if you are using TallyPrime Release 7.0 or later with a valid license and active TSS",
+        "Currently, Docs by Ira is available only for Indian licenses with an active TSS subscription.",
+        "Last updated on: September 24, 2026"
+      ],
+      "read": "2026-10-07 19:42 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "FAQ 'Last updated on: September 24, 2026'; 'as a part of the freemium subscription, you can import transaction documents of up to 100 pages for two months'; Release 7.0 or later with active TSS; Indian licences only."
+      }
+    },
+    {
+      "id": "CP1-20",
+      "section": "tools table: Google Sheets",
+      "label": "public (Google)",
+      "claim": "The =AI() function generates, summarises and categorises text from a range; needs an eligible Workspace or Google AI plan; generates for up to 350 selected cells; Gemini may suggest inaccurate information; can be unavailable because of the language setting.",
+      "source_url": "https://support.google.com/docs/answer/15877199?hl=en",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/gsheets_ai_fn.txt",
+      "quote": [
+        "This feature requires an eligible Google Workspace or Google AI plan.",
+        "In a cell, enter an AI function. You can use either \"=AI()\" or \"=Gemini()\".",
+        "only the first 350 selected cells with AI functions will be generated",
+        "Gemini features may suggest inaccurate or inappropriate information.",
+        "because of your Admin settings or your language setting",
+        "=AI(\"Categorize the customer inquiry as a compliment, exchange request, or return request.\",C2)"
+      ],
+      "read": "2026-10-07 19:43 IST",
+      "notes": "The enquiry-tagging example in the post is ours, modelled on Google's categorising example.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Eligible plan, =AI() or =Gemini(), first 350 selected cells, 'may suggest inaccurate or inappropriate information', 'because of your Admin settings or your language setting'."
+      }
+    },
+    {
+      "id": "CP1-21",
+      "section": "what stays with a person",
+      "label": "public (xale.in)",
+      "claim": "'A counsellor decides what the student's status becomes'; 'do not call' is recorded and honoured on the next call.",
+      "source_url": "https://www.xale.in/ai-telecaller ; https://www.xale.in/ai-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_ai-crm.txt",
+      "quote": "\"do not call\" is recorded and honoured on the next call",
+      "read": "2026-10-07 19:38 IST",
+      "notes": "Status quote from xale_ai-telecaller.txt (see CP1-11).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "ai-crm: '\"do not call\" is recorded and honoured on the next call'; telecaller: 'A counsellor decides what the student's status becomes.'"
+      }
+    },
+    {
+      "id": "CP1-22",
+      "section": "cost",
+      "label": "public (seller)",
+      "claim": "Innovatrix Infotech, an automation firm in Kolkata, publishes n8n market ranges: ₹20,000 to ₹45,000 for a single simple workflow, ₹3 lakh to ₹10 lakh for a production AI agent, retainers ₹20,000 to ₹1.5 lakh a month (updated 6 October 2026).",
+      "source_url": "https://www.innovatrixinfotech.com/blog/top-n8n-agencies-india-2026",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/innovatrix_n8n.txt",
+      "quote": [
+        "Single workflow, low complexity (3 to 7 nodes, 1 to 2 integrations) : ₹20,000 to ₹45,000 one-time",
+        "Production AI agent (LangChain, RAG, multi-tool, persistent memory) : ₹3,00,000 to ₹10,00,000 one-time",
+        "Managed retainer for an existing n8n stack : ₹20,000 to ₹1,50,000 per month",
+        "a 12-person engineering shop in Kolkata",
+        "Updated 6 October 2026"
+      ],
+      "read": "2026-10-07 19:50 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Three ranges unchanged; 'Updated 6 October 2026' (dateModified 2026-10-06T05:55Z); '12-person engineering shop in Kolkata'."
+      }
+    },
+    {
+      "id": "CP1-23",
+      "section": "rules",
+      "label": "public (Government of India)",
+      "claim": "DPDP Rules notified 14 November 2025 with an eighteen-month period for phased compliance; highest penalty up to ₹250 crore for failing to keep reasonable security safeguards.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/pib_dpdp.txt",
+      "quote": [
+        "The Government of India notified the Digital Personal Data Protection (DPDP) Rules, 2025 on 14 November 2025.",
+        "The Rules introduce an eighteen-month period for phased compliance.",
+        "The highest penalty up to ₹ 250 crore applies to failure of a Data Fiduciary to maintain reasonable security safeguards."
+      ],
+      "read": "2026-10-07 19:50 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "PIB backgrounder 'Posted On: 17 NOV 2025'; Rules notified 14 November 2025; eighteen-month period; '₹250 crore'."
+      }
+    },
+    {
+      "id": "CP1-24",
+      "section": "FAQ: data safety",
+      "label": "public (statute)",
+      "claim": "Under section 8(1) of the DPDP Act, 2023, the business stays responsible for personal data a Data Processor processes on its behalf.",
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/dpdp_act_2023.txt",
+      "quote": "A Data Fiduciary shall, irrespective of any agreement to the contrary or failure of a Data Principal to carry out the duties provided under this Act, be responsible for complying with the provisions of this Act and the rules made thereunder in respect of any processing undertaken by it or on its behalf by a Data Processor.",
+      "read": "2026-10-07 19:52 IST",
+      "notes": "'such as an AI vendor' is our reading: a vendor processing customers' personal data for the business acts on its behalf.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Section 8(1) text unchanged in the MeitY PDF."
+      }
+    },
+    {
+      "id": "CP1-25",
+      "section": "closing",
+      "label": "founder (7 Oct 2026)",
+      "claim": "One-hour consultation, with a written action plan within 24 hours.",
+      "source_url": "docs/research/consultant-founder-answers-2026-10-07.md (round 2, item 6)",
+      "source_file": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+      "quote": "After the session they will get an action plan with steps to implement in their business within 24 hours after completing the session.",
+      "read": "2026-10-07 (repo)",
+      "notes": "Never 'free consultation' (spec §1 rule 3); link /people/althameem-ali#topic-ai per spec §8.1.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "Founder answers, round 2, item 6."
+      }
+    },
+    {
+      "id": "CP1-26",
+      "section": "what AI does in tools",
+      "label": "internal links",
+      "claim": "AI in CRM and AI in ERP guides compare vendors' AI features and prices; LLM guide covers patterns, costs and data location; N3 covers costs; C6 covers the matrix and 30-day pilot.",
+      "source_url": "/blog/ai-in-crm, /blog/ai-in-erp, /blog/llm-integration-guide, /blog/ai-automation-cost-india, /blog/ai-agents-for-business",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/ai-agents-for-business.md",
+      "quote": [
+        "## What should you automate first?",
+        "## A 30-day pilot plan"
+      ],
+      "read": "2026-10-07 (repo)",
+      "notes": "Heading anchors computed with github-slugger (rehype-slug), e.g. #what-should-you-automate-first, #a-30-day-pilot-plan.",
+      "fact_check": {
+        "status": "confirmed, one paraphrase corrected",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "Both anchors resolve (github-slugger). C6's own words are 'That is our strongest advice: rules before agents', so 'its first advice holds here too: rules before AI' became 'its strongest advice holds here too: rules before agents'.",
+        "post_now_says": "and its strongest advice holds here too: rules before agents."
+      }
+    }
+  ],
+  "fact_check": {
+    "checker": "independent fact-checker, consultant workflow (posts B3, CP2, CP1, CP8)",
+    "runs": [
+      "2026-10-07 20:39 to 20:48 IST: first pass (posts/fc/raw, posts/fc/study, posts/fc/kv; log posts/fc/fetchlog.txt). It fetched the sources and re-read the 37 consultant pages, then stopped before any edit, so nothing was lost: its captures are kept and this pass built on them.",
+      "2026-10-08 12:00 to 12:45 IST: resumed. Drafts and evidence backed up first (posts/fc/backup-20261008-120046, SHA256SUMS). Every external source re-opened (posts/fc/raw-1008, log posts/fc/fetchlog-1008.txt; facebook.com pages through a crawler user agent and the r.jina.ai reader; HubSpot through a crawler user agent, since its page renders client-side). The 37 consultant pages re-fetched (posts/fc/study-1008) and every B3 count recomputed on both the writer's 7 Oct HTML and today's (posts/fc/study_audit.py, study-1008/audit-both.json). Client facts checked against the repo and the live site (posts/fc/live-1008). Fixes applied, then the validator, dash check, anchor check and lint emulation re-run."
+    ],
+    "repo_checked": "release-20 worktree at 86ee5e9 (includes f09caac, the fix/accuracy-21 merge), read only: src/content/case-studies.ts, src/content/projects/real.ts, docs/CONSENT-REGISTER.md, src/content/services.ts, src/content/industries/part-1.ts, src/lib/whatsapp.ts, src/app/api/publish-tick/route.ts and every post the draft links",
+    "writer_version": "posts/fc/backup-20261008-120046/how-to-use-ai-in-business-operations.md (and .evidence.json), untouched",
+    "sources_reread": "every external link in the post, plus the unlinked sources in this file; times per claim; raw files in posts/fc/raw-1008",
+    "claims_summary": {
+      "confirmed, post unchanged": 21,
+      "source confirmed, post wording tightened or range fixed": 4,
+      "post wrong or out of date, corrected": 2
+    },
+    "changes": [
+      {
+        "where": "front matter, date",
+        "old": "\"2026-10-09\" # placeholder ...",
+        "new": "\"2026-10-15\" # spec §8.1: Thu 15 Oct 2026 (R+6), R = Fri 9 Oct 2026; if R moves, move this by the same number of days",
+        "why": "the placeholder would publish CP1 on 9 Oct alongside three other posts; spec §8.1 day set (the other fact-checker set CP6, CP3, CP7, CP4 the same way)"
+      },
+      {
+        "where": "disclosure paragraph",
+        "old": "read on 7 October 2026",
+        "new": "read on 8 October 2026",
+        "why": "every source re-read today"
+      },
+      {
+        "where": "Where does AI help operations first?",
+        "old": "its first advice holds here too: rules before AI.",
+        "new": "its strongest advice holds here too: rules before agents.",
+        "why": "C6 says 'our strongest advice: rules before agents'"
+      },
+      {
+        "where": "real system intro",
+        "old": "(updated 25 September 2026) ... (updated September 2026)",
+        "new": "(updated 8 October 2026) ... (updated October 2026)",
+        "why": "both xale.in pages were updated since the writer's read"
+      },
+      {
+        "where": "step 1",
+        "old": "Anyone can then ask it by chat,",
+        "new": "You then ask it by chat,",
+        "why": "xale.in does not say every user has access"
+      },
+      {
+        "where": "step 7",
+        "old": "It says up front that it is an AI, writes the note ...",
+        "new": "By default it says up front that it is an AI; it writes the note ...",
+        "why": "xale.in: 'Disclosure is on by default'"
+      },
+      {
+        "where": "step 8",
+        "old": "Claude, ChatGPT, Gemini, Cursor, VS Code or Codex",
+        "new": "Claude, ChatGPT, Gemini CLI, Cursor, VS Code or Codex",
+        "why": "today's page names Gemini CLI"
+      },
+      {
+        "where": "our own site",
+        "old": "Every WhatsApp link on marketlube.in",
+        "new": "Every WhatsApp link to us on marketlube.in",
+        "why": "the share-to-WhatsApp button is not a link to us"
+      },
+      {
+        "where": "tools table, CRM row, 'Who keeps control'",
+        "old": "A person previews and saves anything that changes the CRM",
+        "new": "In Xale, an admin switches it on and a person saves any rule it drafts",
+        "why": "with 'Allow changes' on, an MCP connection can add a note or update a status without a per-change preview, and the Zoho cell makes no such promise"
+      },
+      {
+        "where": "after the table",
+        "old": "and a person decides what goes into the books, the CRM or a customer's chat.",
+        "new": "and a person keeps control of what goes into the books, the CRM or a customer's chat.",
+        "why": "Meta's Business AI answers customers by itself; Meta's own words are 'Businesses remain in control at all times'"
+      },
+      {
+        "where": "closing",
+        "old": "List the three tasks your team repeats most,",
+        "new": "Write down the three jobs your team repeats most,",
+        "why": "N3's 'What to do next' opens with the same sentence; varied so the two posts don't read alike"
+      }
+    ],
+    "checks": {
+      "validator": "node scripts/validate-posts.mjs in posts/fc/val (copy of release-20 86ee5e9 with the spec §6.3 routes and the §6.2 consultation-fragment check added): pass",
+      "dashes": "node scripts/check-dashes.mjs: no em dash or spaced en dash",
+      "anchors": "posts/fc/val/check-anchors.mjs (github-slugger, as rehype-slug): every /blog/...#fragment link resolves",
+      "lint_emulation": "posts/fc/lint_fc.py (spec §6.1 rules 4 to 6, §1 never-lists, 'studio', 'free consultation', '500+ videos', Clarix per-day, Xale wording, superlative titles): pass",
+      "overlap": "posts/fc/val/overlap.py: shared 8-word sequences with every live post and the other seven consultant drafts"
+    },
+    "client_facts": "No client named. Xale: 'built by the team behind Marketlube', 'two of Xale's three founders' (xale.in author pages, today), Xale AI only as xale.in/ai-crm and /ai-telecaller describe it today. No client AI build claimed. 'an AI agent that calls your leads' and 'Thameem built Xale AI' absent.",
+    "overlap": "Highest shared 8-word sequences: B13 1.3% and C6 1.0% (fixed DPDP and xale.in wordings), C8 0.6%, N3 0.5% (two stock phrases; the closing was varied). No near-copy of A12, B13, C6, C8, N3 or the CRM posts.",
+    "word_count": "2,431 (validator count, tables included); first money link at word 123",
+    "not_verified": [
+      "The live behaviour of every WhatsApp link on marketlube.in (checked in code: src/lib/whatsapp.ts and the contact form's hand-off text), not by clicking (the founder's rule: tests never open WhatsApp).",
+      "Whether Xale AI is available to every user role once switched on (xale.in doesn't say; the post no longer implies it)."
+    ],
+    "ready": "Ready. Before merge: the CP1 row of spec §6.10 §7 in CONSENT-REGISTER (Xale, ours) and the routes.json additions of §6.3. The closing link /people/althameem-ali#topic-ai ticks a topic only once the consultation form ships (spec §5); until then it lands on the person page."
+  }
+}

@@ -2,6 +2,7 @@
 title: "Meta Ads in 2026: What Changed and What Still Works"
 description: "Meta ads 2026 updates: Andromeda, Advantage+ on by default, link-click attribution from March and WhatsApp Status ads, dated from Meta, plus what to do now."
 date: "2026-10-07"
+updated: "2026-10-08"
 category: "performance-marketing"
 tags: ["meta-ads", "advantage-plus", "attribution", "lead-ads", "whatsapp", "kerala"]
 keyword: "meta ads 2026 updates"
@@ -46,7 +47,7 @@ What does distinct look like for a Kerala business? For a builder, it might be f
 
 We see the volume side of this every day. Kerala advertisers need a steady stream of new creatives: ReelsBuddy, our own video brand, has made 3,000+ videos so far (reported by our team), and its ERP counted 389 videos sold from 1 to 28 September 2026 alone. For [Skymark Education](/case-studies/skymark-education), a study abroad consultancy, our team reports 60+ video creatives a month behind over ₹15 lakh of Meta ad spend. On 30 Sep 2026, Meta's public Ad Library listed 66 active ads from Skymark's page, 43 of them started that month. The Library shows Skymark's ads, not who made each one. What makes that volume work is that each video answers one different question: a country, a course or an intake.
 
-Our own planning rule, published on our performance page, is three to five angles per audience, with kill and scale thresholds agreed before launch. The number matters less than the spread: different buyers, different hooks and different formats.
+Our own planning rule, published on our performance page, is three to five angles per audience, with kill and scale thresholds agreed before launch. The number matters less than the spread: different buyers, different hooks and different formats. For how a new brand tests 10 to 20 creatives on a small budget, see [how to sell FMCG products online](/blog/how-to-sell-fmcg-products-online).
 
 ## Advantage+ or manual campaigns: what should a Kerala advertiser run?
 
@@ -143,3 +144,7 @@ It can. Meta's help article says an Apple service fee of 30% of the ad payment m
 ## Make the 2026 rules work for your account
 
 The changes reward the same habits they always did, only more sharply: one clear offer, several genuinely different creatives, honest measurement and quick replies. If you want a second pair of eyes on your account, [send us a brief](/contact) and we will tell you what we would change first, or see how our [Meta and Google ads work](/services/performance-marketing) is set up.
+
+## Changelog
+
+- 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).

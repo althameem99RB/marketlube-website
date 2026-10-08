@@ -1,7 +1,9 @@
 /**
  * /privacy-policy — plain-English privacy notice. Readable 68ch prose with
  * a sticky contents rail on desktop and a "short version" block up top (flat cream, ink type).
- * Covers the contact form, the optional lead register, Google Analytics 4
+ * Covers the contact form, the consultation form (consultant release: it
+ * always hands off to WhatsApp, so its passages print in both modes below),
+ * the optional lead register, Google Analytics 4
  * and Microsoft Clarity behind the consent banner (withdrawal via "Cookie
  * settings"), the legal basis (consent under India's DPDP Act 2023 and the
  * UAE PDPL) and retention (SEO-BUILD-BRIEF A7). Address from site.address,
@@ -31,9 +33,20 @@ const PATH = "/privacy-policy";
 const TITLE = "Privacy Policy";
 const DESCRIPTION =
   "How Marketlube collects, uses and protects personal data from our website and contact form under India's DPDP Act 2023 and the UAE PDPL, in plain English.";
-const UPDATED = { iso: "2026-10-02", label: "2 October 2026" };
+const UPDATED = { iso: "2026-10-09", label: "9 October 2026" };
 /** The contact form hands the brief to WhatsApp (site.contact.mode): see the header */
 const WA = site.contact.mode === "whatsapp";
+
+/**
+ * How a consultation request reaches us. The consultation form always hands
+ * off to WhatsApp, whatever the contact form does, so this prints in both
+ * modes; only its opening follows the contact form's (the same way, or not).
+ */
+const CONSULT_DELIVERY = (() => {
+  const rest =
+    "nothing you type goes to our server. Your browser opens WhatsApp with your answers typed in, and they reach us only when you press send there; “Prefer email?” opens your own email app instead. Marketlube's team reads them to arrange the session.";
+  return { same: `The consultation form works the same way: ${rest}`, different: `The consultation form is different: ${rest}` };
+})();
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -94,6 +107,15 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
             never use it to profile you.
           </p>
         )}
+        {/* After both contact-form paragraphs, so "Your brief" and "the form" above stay the contact form's */}
+        <p>
+          <strong>Consultation requests.</strong>{" "}When you use the consultation form on a co-founder&apos;s page
+          or on <Link href="/business-consultation">our consultation page</Link>, we receive what you choose to send:
+          the topics you tick, your brand or business name, how old the business is, your website or Instagram
+          (optional), whether you use a CRM or ERP and which, your team size, whether you&apos;d like to meet online
+          or at our office, whether you&apos;re a Marketlube client, your name and your note, with the address of the
+          page you send it from.
+        </p>
         <p>
           <strong>Technical data.</strong>{" "}
           {WA
@@ -120,6 +142,7 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
       <>
         <ul>
           <li>To reply to your enquiry, set up a discovery call and prepare a proposal.</li>
+          <li>To arrange and prepare your consultation, and to send you the written action plan afterwards.</li>
           <li>If we work together, to run the engagement: agreements, invoices and project communication.</li>
           <li>To keep the site secure and filter out spam and abuse.</li>
           <li>To understand, in aggregate, which pages are useful so we can improve them.</li>
@@ -159,6 +182,7 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
           Once it arrives, your brief sits in our business WhatsApp or our inbox, which only the people handling new
           enquiries can access.
         </p>
+        <p>{CONSULT_DELIVERY.same}</p>
         <p>
           <strong>Lead register.</strong>{" "}We may also log each enquiry as one row in a lead register, with the
           details of your brief, so no enquiry slips through. The register is a spreadsheet in our own business
@@ -182,6 +206,7 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
           the UAE for delivery. Once delivered, the email sits in our business inbox, which only the people
           handling new enquiries can access.
         </p>
+        <p>{CONSULT_DELIVERY.different}</p>
         <p>
           <strong>Lead register.</strong>{" "}We may also log each enquiry as one row in a lead register, with
           the same details as the email, so no enquiry slips through. The register is a spreadsheet in our own
@@ -211,7 +236,9 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
             <strong>Google Analytics 4</strong>{" "}(Google LLC) counts visits, shows which pages are read and where
             visitors come from, and records when{" "}
             {WA ? "the contact form opens WhatsApp" : "a brief is sent"}
-            {" "}or a WhatsApp, call or email link is clicked. It sets cookies that don&apos;t identify you by name,
+            {" "}or a WhatsApp, call or email link is clicked, and when the consultation form opens WhatsApp, with the
+            topics, business age, team size and other choices ticked (never your name, brand, website or note). It
+            sets cookies that don&apos;t identify you by name,
             and we don&apos;t use it for advertising profiles.
           </li>
           <li>
@@ -248,8 +275,8 @@ const SECTIONS: { id: string; title: string; body: ReactNode }[] = [
           <li>our website hosting provider;</li>
           <li>
             {WA
-              ? "WhatsApp (Meta), which carries the brief you send from the contact form;"
-              : "Resend, for delivering form submissions by email;"}
+              ? "WhatsApp (Meta), which carries the brief you send from the contact form and the requests from the consultation form;"
+              : "Resend, for delivering form submissions by email, and WhatsApp (Meta), which carries the requests from the consultation form;"}
           </li>
           <li>our business email provider, and our spreadsheet provider if the lead register is switched on;</li>
           <li>Google (Analytics 4) and Microsoft (Clarity), only if you accept analytics cookies;</li>

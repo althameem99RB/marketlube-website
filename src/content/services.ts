@@ -960,6 +960,12 @@ export const services: Service[] = [
       { question: "How does a person stay in control?", answer: "Rules run on their own and every run is logged in plain English, so anyone can see what ran and why. Anything AI writes for a customer, a reply, a message or a status change, waits for a person to approve it. An AI that speaks to customers, like Xale's telecaller, says up front that it is an AI and hands over to a person when asked, and an assistant answers only from data the person asking is allowed to see." },
       { question: "Can the automations and the AI work in Malayalam?", answer: "Yes. Xale AI, which our team built, speaks Malayalam by default on a voice call, with English a click away, answers in either by chat, and drafts automation rules from Malayalam as well as English. We test every Malayalam workflow on your own messages and calls before it goes live." },
       { question: "How do we start?", answer: "With one workflow that costs your team time every day. We map it with the people who run it, build the simplest version that works and run it on real work, logged, before anything else is automated. A call or a WhatsApp voice note is enough to begin." },
+      // consultant release (spec §7.6): the hiring FAQ for "ai consulting services / company"; pitch, so no informational flag
+      {
+        question: "Do you offer AI consulting before a build?",
+        answer: "Yes. Althameem Ali (Thameem), our co-founder, takes a paid one-hour consultation on AI in your business, free for Marketlube clients, and you get a written action plan within 24 hours. Book it on his page.",
+        link: { text: "Book it on his page", href: "/people/althameem-ali#topic-ai" },
+      },
       { question: "What do you need from us?", answer: "An hour with the people who do the work today, admin access to the tools involved (your WhatsApp Business account, CRM, sheets or ERP) and a few real examples of the messages, forms and reports the workflow handles. If your data is sensitive, we build on a test copy first." },
       {
         question: "Do you build AI agents and chatbots?",

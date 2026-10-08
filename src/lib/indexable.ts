@@ -60,6 +60,8 @@ export function indexableUrls(): IndexableUrl[] {
     { path: "/", group: "pages" },
     { path: "/about", group: "pages" },
     { path: "/contact", group: "pages" },
+    // the consultant release: the one booking URL for the paid hour with either co-founder or both
+    { path: "/business-consultation", group: "pages" },
     { path: "/careers", group: "pages" },
     { path: "/work", group: "pages" },
     { path: "/services", group: "pages" },

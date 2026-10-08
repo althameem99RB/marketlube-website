@@ -128,4 +128,4 @@ Under India's [Copyright Act, 1957](https://www.copyright.gov.in/Documents/Copyr
 
 ## Get a quote you can compare
 
-Put every packaging quote into the same shape: the scope, the number of SKUs, what's excluded and who owns the files. If you'd like one written that way, [tell us about your product and your launch date](/contact), or see how we approach [packaging design for food and FMCG brands](/services/packaging-design).
+Put every packaging quote into the same shape: the scope, the number of SKUs, what's excluded and who owns the files. If you'd like one written that way, [tell us about your product and your launch date](/contact), or see how we approach [packaging design for food and FMCG brands](/services/packaging-design). If you'd like to talk through your brand or your packs, [book an hour with Fidal P](/people/fidal-p#topic-branding), our co-founder.

@@ -6,6 +6,9 @@
  * "known as" when the registry has it; no invented bios. A founder with a
  * person page (`page: true`) links to it (/people/{key}); each row keeps
  * the author key as its id, so old /about#{key} links still land on it.
+ * Since the consultant release, a founder's consulting title follows the
+ * job title (site.ts `consultTitle`, without its place), and a separate
+ * "Book a consultation" link goes to the person page's #consult.
  * Crafts: no invented names, head-counts
  * or team photos. Image-led and plain: each craft shows real Marketlube
  * work (Kursii identity, a Bosq 3D product film, the Hiline site, the
@@ -25,7 +28,7 @@
  * craft with no feed keeps its one picture. The Pause ends the intro line.
  */
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Media } from "@/components/ui/Media";
@@ -155,7 +158,17 @@ function Craft({ d, work }: { d: Discipline; work?: { i: number; slides: LayerSl
   );
 }
 
-export type Founder = { key: string; name: string; alternateName?: string; jobTitle: string; href?: string };
+export type Founder = {
+  key: string;
+  name: string;
+  alternateName?: string;
+  jobTitle: string;
+  href?: string;
+  /** The consulting title, without the place ("Digital marketing consultant"), under the job title */
+  consultTitle?: string;
+  /** "Book a consultation": the person page's consult section (/people/<key>#consult) */
+  consultHref?: string;
+};
 
 /** Flat squares for the founders' initials (white on indigo, ink on sun) */
 const FOUNDER_TONES = [
@@ -203,17 +216,30 @@ function Founders({ founders }: { founders: Founder[] }) {
                   {f.jobTitle}
                   {f.alternateName ? ` · known as ${f.alternateName}` : ""}
                 </span>
+                {f.consultTitle && <span className="mt-0.5 block text-[0.9375rem] text-fg-2">{f.consultTitle}</span>}
               </span>
             </>
           );
           return (
             <li key={f.key} id={f.key} className="scroll-mt-28 border-b border-line-2">
               {f.href ? (
-                <Link href={f.href} className="group flex min-h-20 items-center gap-4 py-5">
+                <Link href={f.href} className={cn("group flex min-h-20 items-center gap-4 pt-5", f.consultHref ? "pb-1" : "pb-5")}>
                   {inner}
                 </Link>
               ) : (
-                <div className="flex min-h-20 items-center gap-4 py-5">{inner}</div>
+                <div className={cn("flex min-h-20 items-center gap-4 pt-5", f.consultHref ? "pb-1" : "pb-5")}>{inner}</div>
+              )}
+              {/* its own link beside the row's (a link can't hold another), lined up with the text column */}
+              {f.consultHref && (
+                <Link
+                  href={f.consultHref}
+                  className="group/bk mb-3 ml-16 inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-fg"
+                >
+                  <span className="underline decoration-line-3 underline-offset-[6px] transition-[text-decoration-color] duration-200 group-hover/bk:decoration-fg">
+                    Book a consultation
+                  </span>
+                  <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover/bk:translate-x-0.5" />
+                </Link>
               )}
             </li>
           );

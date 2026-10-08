@@ -50,11 +50,25 @@ import { caseStudies } from "@/content/case-studies";
 import { brandStudies } from "@/content/brand-studies";
 import { aiVideos, isLiveAiVideo } from "@/content/ai-videos";
 import { brandStudyIndexable } from "@/lib/gates";
-import { site } from "@/content/site";
+import { authors, site, type AuthorKey } from "@/content/site";
+import type { IndustrySlug } from "@/content/types";
 import { postsForIndustry } from "@/lib/blog";
 import { buildMetadata } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
 import { inSentence } from "@/lib/lower";
+
+/**
+ * The co-founder an industry page introduces under its work links (consultant
+ * spec §7.5): Fidal P for real estate, education and FMCG (its primary is
+ * "fmcg branding agency kerala", and branding and packaging are his),
+ * Althameem Ali for retail and e-commerce.
+ */
+const INDUSTRY_PERSON: Partial<Record<IndustrySlug, AuthorKey>> = {
+  "real-estate": "fidal-p",
+  education: "fidal-p",
+  "fmcg-food-brands": "fidal-p",
+  "retail-ecommerce": "althameem-ali",
+};
 
 // true, not false: the publish tick revalidates this page (revalidatePath), and a self-hosted server
 // answers 404 for a revalidated path of a dynamicParams = false route (NoFallbackError). Unknown slugs
@@ -120,6 +134,10 @@ export default async function IndustryPage({ params }: Props) {
   // websites we built among the covers: they scroll over their stills, one at a time, under one Pause
   const living = entries.some((e) => e.live) || projects.some((p) => liveProject(p));
   const posts = postsForIndustry(industry.slug, 3);
+  const personKey = INDUSTRY_PERSON[industry.slug];
+  const person = personKey && authors[personKey].page
+    ? { href: authors[personKey].url, label: `Meet ${authors[personKey].name}, co-founder` }
+    : undefined;
   // a gated (noindex) industry page isn't linked as a neighbour
   const neighbours = neighbourIndustries(industry.slug).filter((n) => isIndexable(n.slug));
   const markets = marketLinks();
@@ -235,6 +253,7 @@ export default async function IndustryPage({ params }: Props) {
               </TextLink>
               {living && <LivePause label={`the ${lower} site previews`} />}
             </div>
+            {person && <TextLink href={person.href}>{person.label}</TextLink>}
           </SectionIntro>
           <IndustryCases entries={entries} />
           <IndustryWork projects={projects} colour={look.bg} colourInk={look.fg} />

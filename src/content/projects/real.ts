@@ -1045,7 +1045,7 @@ export const realProjects: Project[] = [
     category: "ecommerce",
     categories: ["ecommerce", "websites"],
     // founder-reported scope; never the WooCommerce store or its features (checkout, FAQ, comparison table, WhatsApp chat)
-    deliverables: ["First online store, on Shopify", "Launch creatives", "Packaging design", "Inputs on its WooCommerce store"],
+    deliverables: ["First online store, on Shopify", "Creatives", "Packaging design", "Inputs on its WooCommerce store"],
     // packaging-design stays off: no packaging picture of ours is on file, so the project would show a store under packaging
     services: ["ecommerce-development"],
     industry: "fmcg-food-brands",
@@ -1075,19 +1075,31 @@ export const realProjects: Project[] = [
       label: "First store, on Shopify",
     },
     summary:
-      "The Healthy Sugar Company makes a stevia-based, zero-calorie sugar replacer in Kerala for everyday Indian cooking. As our team reports, we built its first online store, on Shopify, and made its launch creatives and packaging design. We also gave inputs on its WooCommerce store, which we did not build.",
+      "The Healthy Sugar Company makes a stevia-based, zero-calorie sugar replacer in Kerala for everyday Indian cooking. As our team reports, we built its first online store, on Shopify, and made the creatives and packaging design it started with. We also gave inputs on its WooCommerce store, which we did not build.",
     challenge:
-      "Switching from sugar is a trust purchase. Shoppers, including people managing diabetes, want to know it's safe, how much to use and whether it still tastes right in chai before they pay.\n\nThe brand needed its first online store, with the creatives and the packaging to launch it.",
+      "Switching from sugar is a trust purchase. Shoppers, including people managing diabetes, want to know it's safe, how much to use and whether it still tastes right in chai before they pay.\n\nThe brand needed its first online store, and the creatives and packaging to go with it.",
     approach: [
       { title: "A first store, on Shopify", body: "We built the brand's first online store, on Shopify." },
-      { title: "Launch creatives and packaging", body: "We made the creatives and the packaging design the brand launched with." },
+      { title: "Creatives and packaging", body: "We made the creatives and the packaging design the brand started with." },
       { title: "Inputs on its WooCommerce store", body: "We gave inputs on its WooCommerce store, which we did not build. The pictures on this page show that store." },
     ],
+    // "the creatives … it started with", never "launch" anywhere in this entry (consultant check, 8 Oct 2026): the 30 days
+    // below are never told as a launch
+    // (spec §1 rule 7); the founder's word was "initially"
     outcome:
-      "The Healthy Sugar Company's first online store, built by Marketlube on Shopify, its launch creatives and packaging design, and our inputs on its WooCommerce store.",
+      "The Healthy Sugar Company's first online store, built by Marketlube on Shopify, the creatives and packaging design it started with, and our inputs on its WooCommerce store.",
+    // consultant release (spec §7.1; CONSENT-REGISTER §1, the founder, 7 Oct 2026: "HSC is okay with publishing"):
+    // the two figures as two things in the same 30 days, never divided, and the partner disclosure beside them
+    // (seo-lint hsc-disclosure, hsc-wording). Never in the tagline, the summary or a card
+    outcomeNotes: [
+      "As our team reports, The Healthy Sugar Company sold 1,000+ units of its 100 g Healthy Sugar powder in 30 days on its first store, the one we built on Shopify, while spending about ₹3,000 a day on ads. We don't divide one by the other: both figures are approximate, and we can't say how many of the units came from the ads.",
+      "Althameem Ali, Marketlube's co-founder, is a small partner in The Healthy Sugar Company.",
+    ],
     stack: ["Shopify"], // founder, 7 Oct 2026: "it was originally done in shopify"; the WooCommerce store's stack is not ours
     accent: "#de3844",
-    updated: "2026-10-07", // corrected: our part is the first store (Shopify), not the WooCommerce store
+    // 7 Oct 2026: corrected (our part is the first store, on Shopify, not the WooCommerce store); the consultant
+    // release's day (R, 9 Oct 2026): its 30 days and the partner disclosure (outcomeNotes). If R moves, move this
+    updated: "2026-10-09",
   },
 
   /* ——— Furnixr — Shopify store with WhatsApp ordering (founder-reported: built by Marketlube) ——— */
@@ -1174,7 +1186,7 @@ export const realProjects: Project[] = [
   {
     slug: "xale-crm-seo",
     title: "Xale CRM",
-    client: "Xale Private Limited", // a product from the house of Marketlube, co-founded by Marketlube's founder
+    client: "Xale Private Limited", // a product from the house of Marketlube, co-founded by Marketlube's two co-founders with Arjun CV
     tagline: "A study abroad CRM built to be found in search and quoted in AI answers.",
     category: "seo",
     categories: ["seo"],

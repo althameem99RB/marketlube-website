@@ -123,7 +123,7 @@ A good contract makes the relationship boring in the best way. Check that it cov
 
 ## Should you hire an agency, a freelancer or an in-house team?
 
-It depends on your budget, how many channels you need and how steady the workload is. A freelancer usually suits a single channel on a small budget, though one person rarely covers strategy, design, video and ads. An agency suits multi-channel growth, launches and several markets, and quality depends on who is assigned to you. An in-house team suits large, steady workloads. Many growing businesses run a hybrid: an in-house marketing lead managing an agency or freelancers. If you run a small business and will do part of the work yourself, our [digital marketing plan for small Kerala businesses](/blog/digital-marketing-small-business-kerala) sets out the first 90 days by business type.
+It depends on your budget, how many channels you need and how steady the workload is. A freelancer usually suits a single channel on a small budget, though one person rarely covers strategy, design, video and ads. An agency suits multi-channel growth, launches and several markets, and quality depends on who is assigned to you. An in-house team suits large, steady workloads. Many growing businesses run a hybrid: an in-house marketing lead managing an agency or freelancers. If you run a small business and will do part of the work yourself, our [digital marketing plan for small Kerala businesses](/blog/digital-marketing-small-business-kerala) sets out the first 90 days by business type. Our guide to [hiring a consultant, a freelancer, an agency or an in-house team](/blog/freelancer-vs-agency-kerala) compares the four with Calicut salary data.
 
 ## How do you run a fair comparison?
 

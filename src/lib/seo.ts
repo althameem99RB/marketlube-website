@@ -166,9 +166,20 @@ function authorOf(key: PersonKey): Author {
   return authors[key];
 }
 
-/** Full Person node for an author (lives in the site graph) */
+/**
+ * Full Person node for an author (lives in the site graph). `worksFor` is
+ * Marketlube by @id, then any other company the person co-founded (Xale)
+ * as its own node with its own @id; `hasOccupation` is what the person
+ * page's title claims (site.ts `occupations`, consultant spec §2.9, §3.9),
+ * each located in Kerala: one Occupation as an object, more as a list.
+ */
 export function personJsonLd(key: PersonKey) {
   const a = authorOf(key);
+  const occupations = (a.occupations ?? []).map((name) => ({
+    "@type": "Occupation",
+    name,
+    occupationLocation: { "@type": "State", name: site.address.region },
+  }));
   return {
     "@type": "Person",
     "@id": a.id,
@@ -177,7 +188,10 @@ export function personJsonLd(key: PersonKey) {
     jobTitle: a.jobTitle,
     description: a.description,
     url: abs(a.url),
-    worksFor: { "@id": ORG_ID },
+    worksFor: a.alsoWorksFor?.length
+      ? [{ "@id": ORG_ID }, ...a.alsoWorksFor.map((o) => ({ "@type": "Organization", "@id": o.id, name: o.name, url: o.url }))]
+      : { "@id": ORG_ID },
+    ...(occupations.length ? { hasOccupation: occupations.length === 1 ? occupations[0] : occupations } : {}),
     knowsAbout: [...a.knowsAbout],
     ...(a.image ? { image: abs(a.image) } : {}),
     ...(a.sameAs.length ? { sameAs: [...a.sameAs] } : {}),
@@ -311,6 +325,28 @@ export function serviceJsonLd(args: { name: string; description: string; path: s
     url: abs(args.path),
     provider: { "@id": ORG_ID },
     areaServed: countries(),
+  };
+}
+
+/**
+ * /business-consultation (consultant release, spec §4.3): the paid hour
+ * with one or both co-founders, as a Service from the Organization.
+ * `description` is the page capsule's first sentence. No Offer (no
+ * published price), and never a rating or review.
+ */
+export function consultationServiceJsonLd(description: string) {
+  const url = abs("/business-consultation");
+  return {
+    "@context": CONTEXT,
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: "Business consultation",
+    serviceType: "Business consulting",
+    description,
+    url,
+    provider: { "@id": ORG_ID },
+    areaServed: countries(),
+    audience: { "@type": "BusinessAudience", audienceType: "Business owners" },
   };
 }
 

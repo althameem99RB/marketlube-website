@@ -145,4 +145,4 @@ Something has to cover upkeep, because APIs, templates and models change under a
 
 ## What to do next
 
-List the three tasks your team repeats most and put each through the five scopes above. If a task is a rule, it belongs at the cheap end; if it needs AI, price the approval step and the review time with it. For a second opinion on a quote or a scope, [tell us what the automation has to do](/contact), and we will say which scope it is and what a fair build looks like, including when the answer is a setting in software you already pay for.
+List the three tasks your team repeats most and put each through the five scopes above. If a task is a rule, it belongs at the cheap end; if it needs AI, price the approval step and the review time with it. For a second opinion on a quote or a scope, [tell us what the automation has to do](/contact), and we will say which scope it is and what a fair build looks like, including when the answer is a setting in software you already pay for. Or [talk it through with Althameem Ali](/people/althameem-ali#topic-ai), our co-founder, in a one-hour consultation.

@@ -200,19 +200,33 @@ export const blogCategories = [
 
 /**
  * Blog authors: real people (SEO-PRACTICES §4, BRIEF A2; founder decision
- * 29 Sep 2026). Photos and LinkedIn are pending, so posts ship with name and
- * title (EXECUTION-PLAN D5); add `image` and `sameAs` when they arrive.
- * Candidate LinkedIn URLs in docs/research are NOT used until confirmed.
+ * 29 Sep 2026). Photos are pending, so pages show the initials until one is
+ * supplied (add `image` then). LinkedIn: the founder gave both profiles on
+ * 7 Oct 2026 (consultant answers, round 1; PENDING #20), written in `sameAs`
+ * in xale.in's URL form, with each person's xale.in author page.
  *
  * - `url`: site-relative. Both founders have a person page (/people/{key},
- *   BRIEF A3: linked from every author box). Althameem's owns the expert
- *   and founder queries (SEO-KEYWORDS §1.1); Fidal's is his name-first
- *   founder profile and the author URL of his posts.
+ *   BRIEF A3: linked from every author box), one person per page with the
+ *   expertise split between the two (SEO-KEYWORDS §0 rule 3, consultant
+ *   release): Althameem's is the AI consultant and SEO expert page,
+ *   Fidal's the digital marketing consultant page. Each is also the author
+ *   URL of the person's posts.
  * - `id`: the JSON-LD @id. Althameem is the site-wide /#founder node;
  *   Fidal is /people/fidal-p#person.
- * - `rankingProof`: false until the Clarix, Xale and ReelsBuddy ranking
- *   screenshots are linked. While false the person page is a founder
- *   profile and must not carry "SEO Expert" in its title (PRACTICES §2.6).
+ * - Proof flags (PRACTICES §2.6, consultant spec §3.8): a person page's
+ *   title carries an expertise only while its flags are all true, each set
+ *   with a dated comment, and the SEO lint checks the linked proof on the
+ *   built page (seo-lint person-proof). Otherwise the page falls back
+ *   (src/app/people/_lib/profile.ts variants): Althameem to the SEO-only
+ *   title, then the founder profile; Fidal to the founder profile.
+ *   · `rankingProof`: "SEO Expert" (a linked case study with a verified
+ *     "Seen on Google" row).
+ *   · `aiProof`: "AI Consultant" (links to xale.in/ai-crm,
+ *     /services/ai-automation and two or more of the person's AI posts;
+ *     never a claim that he built Xale or Xale AI).
+ *   · `campaignProof` + `bioApproved`: "Marketing Consultant", with or
+ *     without "Digital" (three or more campaign case studies linked as
+ *     Marketlube's work, and the bio approved).
  */
 export interface Author {
   name: string;
@@ -226,6 +240,23 @@ export interface Author {
   /** Has its own /people/{key} page */
   page: boolean;
   rankingProof?: boolean;
+  aiProof?: boolean;
+  campaignProof?: boolean;
+  bioApproved?: boolean;
+  /**
+   * The consulting title in words ("Digital marketing consultant in
+   * Kerala"): the same claim as the person page's title, so change it with
+   * the flags above. llms.txt, the /about founder rows and
+   * /business-consultation's cards print it.
+   */
+  consultTitle?: string;
+  /**
+   * Person markup `hasOccupation`, each an Occupation in Kerala: only what
+   * the person page's title claims, so change it with the flags above.
+   */
+  occupations?: readonly string[];
+  /** Person markup `worksFor` beside Marketlube: another company the person co-founded, by its own @id */
+  alsoWorksFor?: readonly { id: string; name: string; url: string }[];
   /** Square photo path in /public, when supplied */
   image?: string;
   /** Profiles that identify the person (LinkedIn…), once confirmed */
@@ -235,6 +266,14 @@ export interface Author {
   /** Person markup `knowsAbout`: the subjects of the posts the person is bylined on (src/content/blog), never a credential */
   knowsAbout: readonly string[];
 }
+
+/**
+ * Xale Private Limited, the company behind Xale CRM, which both co-founders
+ * also co-founded (xale.in/authors: each "Founder, Sales Head and Director";
+ * xale.in names three founders, so on our pages each is "a co-founder of
+ * Xale"). The @id is the one xale.in's own markup declares.
+ */
+const XALE_ORG = { id: "https://www.xale.in/#organization", name: "Xale Private Limited", url: "https://www.xale.in/" } as const;
 
 /** Keys a post's `author:` frontmatter may use (the post validator mirrors this list) */
 export const AUTHOR_KEYS = ["althameem-ali", "fidal-p"] as const;
@@ -251,12 +290,34 @@ export const authors: Record<(typeof AUTHOR_KEYS)[number], Author> = {
     page: true,
     // 2 Oct 2026: the dated "Seen on Google" screenshots are linked on all three studies
     rankingProof: true,
+    // consultant release (R, 9 Oct 2026): his page links xale.in/ai-crm, /services/ai-automation and his AI
+    // posts (ai-agents-for-business, llm-integration-guide, ai-automation-cost-india live since 7 Oct 2026);
+    // the founder chose the title, 7 Oct 2026 (round 2: "Althameem is ai consultant, seo expert etc is good")
+    aiProof: true,
+    consultTitle: "AI consultant and SEO expert in Kerala",
+    occupations: ["AI consultant", "SEO expert"],
+    alsoWorksFor: [XALE_ORG],
     image: undefined,
-    sameAs: [],
-    description: `Co-founder of Marketlube, the growth partner in Calicut (Kozhikode), Kerala, that he started with Fidal P in ${site.founded}. His posts cover SEO and AI search, performance marketing, CRMs and websites.`,
+    // the founder, 7 Oct 2026 (in.linkedin.com/in/althameem), in the form xale.in's author page uses
+    sameAs: ["https://www.linkedin.com/in/althameem/", "https://www.xale.in/authors/althameem-ali"],
+    description:
+      "Althameem Ali, known as Thameem, is an AI consultant and SEO expert in Calicut, Kerala, who helps owners make their business systematic, and a co-founder of Marketlube and Xale.",
     // one of his posts behind each: the map-pack and GEO guides, the ads and cost-per-lead guides, the
-    // restaurant and short-form video plans, the CRM guides, the website cost and store guides
-    knowsAbout: ["Search engine optimisation", "Generative engine optimisation", "Local SEO", "Performance marketing", "Social media marketing", "CRM", "Website development"],
+    // restaurant and short-form video plans, the CRM guides, the website cost and store guides; AI in
+    // business, process automation and ERP: the AI agents, AI in ERP, LLM integration, AI automation cost
+    // and custom ERP posts (C6, C7, C8, N3, B14)
+    knowsAbout: [
+      "Search engine optimisation",
+      "Generative engine optimisation",
+      "Local SEO",
+      "Performance marketing",
+      "Social media marketing",
+      "CRM",
+      "Website development",
+      "AI in business",
+      "Business process automation",
+      "ERP",
+    ],
   },
   "fidal-p": {
     name: "Fidal P",
@@ -266,10 +327,24 @@ export const authors: Record<(typeof AUTHOR_KEYS)[number], Author> = {
     url: "/people/fidal-p",
     id: "https://marketlube.in/people/fidal-p#person",
     page: true,
-    sameAs: [],
-    // the second sentence is his person page's own (profile.ts)
-    description: `Co-founder of Marketlube, the growth partner in Calicut (Kozhikode), Kerala, that he started with Althameem Ali in ${site.founded}. His posts cover what branding costs, when to rebrand and how to take a pack to the Gulf.`,
-    knowsAbout: ["Branding", "Brand identity", "Rebranding", "Packaging design"],
+    // consultant release (R, 9 Oct 2026): his page links the Clarix, VONA and Hiline case studies as
+    // Marketlube's work, with their labels; the founder chose the title, 7 Oct 2026 (round 2: "Digital
+    // marketing consultanct in kerala, would be right")
+    campaignProof: true,
+    // founder, 7 Oct 2026 ~18:40 IST: "Add his name, you do the guessing, and execution" (his bylines and
+    // bio; bio facts only from public first-party pages: no years, no campaign named as his)
+    bioApproved: true,
+    consultTitle: "Digital marketing consultant in Kerala",
+    occupations: ["Digital marketing consultant"],
+    alsoWorksFor: [XALE_ORG],
+    // the founder, 7 Oct 2026; the same URL as xale.in's author page gives
+    sameAs: ["https://www.linkedin.com/in/fidal-p-915761175/", "https://www.xale.in/authors/fidal-p"],
+    // his person page's capsule, first sentence (profile.ts)
+    description: `Fidal P is a digital marketing consultant in Calicut, Kerala, and a co-founder of Marketlube, the growth partner he started with Althameem Ali in ${site.founded}.`,
+    // his bylined posts: branding cost, rebrand or refresh, the packaging guides, the label and food packaging
+    // posts (wave 3). Add "Meta ads" and "Performance marketing" in the first deploy after CP7
+    // (meta-ads-audit-checklist, 12 Oct 2026) is public: subjects of public bylined posts only
+    knowsAbout: ["Branding", "Brand identity", "Rebranding", "Packaging design", "Label design", "Food packaging"],
   },
 };
 

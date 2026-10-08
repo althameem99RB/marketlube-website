@@ -170,4 +170,4 @@ As a planning guide, a refresh takes three to six weeks, a complete identity six
 
 ## Start with the diagnosis
 
-Score your brand against the seven signs before you brief anyone. If they point to a refresh, you'll save money and keep your recognition. If they point to a rebrand, you'll go in knowing why. If you'd like a second opinion, [tell us what's changed in your business](/contact) and we'll say honestly which one you need. You can also see how we approach [brand strategy and identity](/services/branding).
+Score your brand against the seven signs before you brief anyone. If they point to a refresh, you'll save money and keep your recognition. If they point to a rebrand, you'll go in knowing why. If you'd like a second opinion, [tell us what's changed in your business](/contact) and we'll say honestly which one you need. You can also see how we approach [brand strategy and identity](/services/branding). If you'd like to talk through your brand or your packs, [book an hour with Fidal P](/people/fidal-p#topic-branding), our co-founder.

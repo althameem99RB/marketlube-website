@@ -40,6 +40,15 @@
  *     film it shows) → film_open { film_id, film_set, method: click | link |
  *     next | previous | swipe | key, page_path }: "link" is a shared
  *     ?film= link opening its film.
+ *     Window "ml:consult" (fired by the consultation form when it hands a
+ *     request to WhatsApp, beside its ml:whatsapp "consult-form"; never for
+ *     a filled honeypot) → consult_request { consult_with, topic_count,
+ *     topics, business_age, team_size, crm, crm_tools, session, client,
+ *     page_path } and a Clarity "consult" event. The choices ticked only,
+ *     never the name, brand, website, the other tool's name or the note
+ *     (src/components/consult/consult.ts consultEvent; known keys only,
+ *     each value cut to 100 characters). Intent, like whatsapp_click:
+ *     nobody has pressed send yet.
  *  4. window.mlConsent.open() — and any [data-consent-open] element — shows
  *     the banner again so a visitor can change their mind.
  * All of it runs only on the canonical host (`host`, from the server).
@@ -179,10 +188,13 @@ let pageChoice: Consent | null = null;
 const granted = () => (readConsent() ?? pageChoice) === "granted";
 
 /** Every sender checks consent first, not just whether a tag happens to exist */
-function track(name: string, params: Record<string, string>) {
+function track(name: string, params: Record<string, string | number>) {
   if (!granted()) return;
   window.gtag?.("event", name, params);
 }
+
+/** The consult_request parameters the consultation form may send (consult.ts consultEvent): choices, never personal data */
+const CONSULT_PARAMS = ["consult_with", "topic_count", "topics", "business_age", "team_size", "crm", "crm_tools", "session", "client"] as const;
 
 /** A contact link to our own WhatsApp number (the lead-intent proxy), not a share link */
 const WHATSAPP_CONTACT = [/^https:\/\/wa\.me\/\d/, /^https:\/\/api\.whatsapp\.com\/send\?phone=\d/];
@@ -272,16 +284,31 @@ export function AnalyticsClient({ host, ga4Id, clarityId }: { host: string; ga4I
       track("whatsapp_click", { link_location: where, page_path: window.location.pathname });
     };
 
+    /** The consultation form handed a request to WhatsApp: its choices, never personal data */
+    const onConsult = (e: Event) => {
+      const d = ((e as CustomEvent).detail ?? {}) as Record<string, unknown>;
+      const params: Record<string, string | number> = {};
+      for (const key of CONSULT_PARAMS) {
+        const v = d[key];
+        if (typeof v === "number" && Number.isFinite(v)) params[key] = v;
+        else if (typeof v === "string" && v) params[key] = v.slice(0, 100);
+      }
+      track("consult_request", { ...params, page_path: window.location.pathname });
+      if (granted()) window.clarity?.("event", "consult");
+    };
+
     window.mlConsent = { open: openConsent, get: readConsent };
     window.addEventListener(CONSENT_EVENT, onConsent);
     window.addEventListener("ml:lead", onLead);
     window.addEventListener("ml:whatsapp", onHandoff);
+    window.addEventListener("ml:consult", onConsult);
     window.addEventListener("ml:film", onFilm);
     document.addEventListener("click", onClick, { capture: true });
     return () => {
       window.removeEventListener(CONSENT_EVENT, onConsent);
       window.removeEventListener("ml:lead", onLead);
       window.removeEventListener("ml:whatsapp", onHandoff);
+      window.removeEventListener("ml:consult", onConsult);
       window.removeEventListener("ml:film", onFilm);
       document.removeEventListener("click", onClick, { capture: true });
     };

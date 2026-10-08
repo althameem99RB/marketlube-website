@@ -132,7 +132,7 @@ When the basics work but you can't keep up with them. The usual signs:
 - Your season is coming and you need a month of content made in two weeks.
 - You are adding a channel (video, a website, a CRM) that needs skills you don't have.
 
-Hire for the gap, not for everything. A good photographer, a freelance editor or a part-time social media helper may be all a small shop needs. A clinic or an institute running ads in admission season usually needs someone who handles ads, landing pages and lead follow-up together. Our guide on [how to choose a digital marketing agency in Kerala](/blog/how-to-choose-digital-marketing-agency) covers the questions to ask, the red flags and when a freelancer is the better choice.
+Hire for the gap, not for everything. A good photographer, a freelance editor or a part-time social media helper may be all a small shop needs. A clinic or an institute running ads in admission season usually needs someone who handles ads, landing pages and lead follow-up together. Our guide on [how to choose a digital marketing agency in Kerala](/blog/how-to-choose-digital-marketing-agency) covers the questions to ask, the red flags and when a freelancer is the better choice. If you want advice before you hire anyone, [book a one-hour consultation](/business-consultation) with our co-founders; our guide to [consultants, freelancers, agencies and in-house teams](/blog/freelancer-vs-agency-kerala) compares the options.
 
 ## Frequently asked questions
 

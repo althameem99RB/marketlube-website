@@ -97,6 +97,34 @@ export type FittedBrief = {
   rest: string;
 };
 
+/**
+ * `head`, a blank line, then `message`, the message shortened (to at most
+ * `maxChars` characters, cut back to a space when one is near, ending
+ * " (shortened to fit)") until encodeURIComponent of the whole text fits
+ * `maxEncoded`. Only the message is ever cut. Both texts must already be
+ * well-formed (wellFormed). Shared by the brief (fitBrief) and the
+ * consultation request (src/components/consult/consult.ts, its note).
+ */
+export function fitMessage(head: string, message: string, maxEncoded: number, maxChars: number = MESSAGE_MAX): FittedBrief {
+  const chars = Array.from(message);
+  const fits = (t: string) => encodeURIComponent(t).length <= maxEncoded;
+
+  const full = `${head}\n\n${message}`;
+  if (chars.length <= maxChars && fits(full)) return { text: full, shortened: false, rest: "" };
+
+  // the longest cut (at most maxChars characters) whose text still fits
+  const withCut = (n: number) => `${head}\n\n${marked(keptPart(chars, n))}`;
+  let lo = 0;
+  let hi = Math.min(chars.length, maxChars);
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (fits(withCut(mid))) lo = mid;
+    else hi = mid - 1;
+  }
+  const kept = keptPart(chars, lo);
+  return { text: `${head}\n\n${marked(kept)}`, shortened: true, rest: message.slice(kept.length).trim() };
+}
+
 /** The brief, its message shortened until encodeURIComponent(text) fits `maxEncoded` */
 export function fitBrief(
   lead: BriefLead,
@@ -112,26 +140,8 @@ export function fitBrief(
     ...(lead.phone ? [`WhatsApp: ${wellFormed(lead.phone)}`] : []),
     ...(lead.email ? [`Email: ${wellFormed(lead.email)}`] : []),
     ...(lead.page ? [`Page: ${wellFormed(lead.page)}`] : []),
-    "",
   ].join("\n");
-  const message = wellFormed(lead.message);
-  const chars = Array.from(message);
-  const fits = (t: string) => encodeURIComponent(t).length <= maxEncoded;
-
-  const full = `${head}\n${message}`;
-  if (chars.length <= MESSAGE_MAX && fits(full)) return { text: full, shortened: false, rest: "" };
-
-  // the longest cut (at most 5,000 characters) whose text still fits
-  const withCut = (n: number) => `${head}\n${marked(keptPart(chars, n))}`;
-  let lo = 0;
-  let hi = Math.min(chars.length, MESSAGE_MAX);
-  while (lo < hi) {
-    const mid = Math.ceil((lo + hi) / 2);
-    if (fits(withCut(mid))) lo = mid;
-    else hi = mid - 1;
-  }
-  const kept = keptPart(chars, lo);
-  return { text: `${head}\n${marked(kept)}`, shortened: true, rest: message.slice(kept.length).trim() };
+  return fitMessage(head, wellFormed(lead.message), maxEncoded);
 }
 
 /** Just the text (fitBrief) */

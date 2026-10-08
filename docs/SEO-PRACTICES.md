@@ -32,7 +32,8 @@ Each rule comes from Google's documentation, from what our research showed in th
 | City-service page | "[service] company calicut" | Kerala-wide intent |
 | Industry page | "[industry] marketing agency kerala" | generic service terms |
 | Market page on `.in` | the market's honest angle (Dubai = "for Indian brands") | Dubai *service* intents (those belong to `.ae`) |
-| Person page | expert, consultant and founder queries | company terms |
+| Person page | expert, consultant and founder queries, one person per page | company terms |
+| Consultation page | firm-intent 'business consultant / consultation [place]' and the booking of paid consultations | person-intent expert or consultant terms; '[service] company/agency' terms |
 | Case study | "[client] case study" and the proof behind a pillar | service head terms |
 | Blog post | one informational or comparison intent | any "[service] agency/company [place]" head term |
 
@@ -54,7 +55,7 @@ All four: (1) a distinct intent, (2) dedicated pages rank for it, (3) **≥3 rea
 - No confirmed Google action against such guides exists; the rule rests on Google's helpful-content guidance and on the reported drops for sites mass-publishing self-ranked lists.
 
 ### 2.6 Person pages
-One page per named expert with `Person` and `ProfilePage` schema, a real photo when available, linkable credentials, talks and authored posts. **The title carries "SEO Expert" only when documented ranking results exist and are linked** (Clarix, Xale, ReelsBuddy, our own relaunch log). Until then it is a founder profile.
+One page per named person (both co-founders), with `Person` and `ProfilePage` schema, a real photo when available, linkable credentials, talks and authored posts. The two pages never share an expertise phrase in their titles (both may say "Consultant" and "Kerala"; only one says "SEO Expert", only one "Digital Marketing"). A title carries an expertise only with linked proof, checked by the lint per title word: **"SEO Expert"** needs a linked case study with a verified "Seen on Google" row (`rankingProof`); **"AI Consultant"** needs links to xale.in/ai-crm, `/services/ai-automation` and at least two of the person's AI posts (`aiProof`), and never a claim that he built Xale or Xale AI; **"Marketing Consultant"**, with or without "Digital", needs at least three linked campaign case studies shown as Marketlube's work with their labels (`campaignProof`) and the bio approved (`bioApproved`). Until the proof holds, the page is a founder profile. Bio facts come from public first-party pages or the founder's recorded word; no years, campaigns or clients are named as a person's own without one.
 
 ---
 

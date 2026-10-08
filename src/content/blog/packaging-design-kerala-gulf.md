@@ -162,7 +162,7 @@ As a planning guide, adapting an existing pack takes two to four weeks, and a ne
 
 ## Get the pack right before the first container
 
-Relabelling stock in a warehouse costs far more than getting the artwork right on paper. Start with your importer's checklist and a copy deck, then design. If you'd like help taking a Kerala pack to Gulf shelves, [share your products and target market with us](/contact). You can also see how we handle [bilingual Arabic and English packaging](/services/packaging-design) and the brand systems behind it.
+Relabelling stock in a warehouse costs far more than getting the artwork right on paper. Start with your importer's checklist and a copy deck, then design. If you'd like help taking a Kerala pack to Gulf shelves, [share your products and target market with us](/contact). You can also see how we handle [bilingual Arabic and English packaging](/services/packaging-design) and the brand systems behind it. If you'd like to talk through your brand or your packs, [book an hour with Fidal P](/people/fidal-p#topic-branding), our co-founder.
 
 ## Changelog
 

@@ -1,0 +1,551 @@
+{
+ "post": "meta-ads-budget-per-day",
+ "id": "CP6",
+ "title": "How Much to Spend on Meta Ads per Day in India",
+ "byline": "fidal-p",
+ "written": "2026-10-07, 19:30 to 20:25 IST",
+ "date_field": "2026-10-10 (set at the fact-check, 8 Oct 2026: spec §8.1's Sat 10 Oct, provisional on the pages deploying Fri 9 Oct; move it if R moves)",
+ "search_research": {
+  "google_autocomplete": {
+   "read": "2026-10-07 19:37 IST",
+   "endpoint": "suggestqueries.google.com client=firefox, gl=in, hl=en",
+   "file": "scratchpad/consult/meta-research/ac-in.json",
+   "findings": [
+    "'how much to spend on meta ads' completes to '... per day' (2nd), '... per month', 'how much should a small business spend on meta ads'",
+    "'minimum budget for facebook ads in india' and '... per day' suggested as typed",
+    "'meta ads minimum daily budget' completes first to '... in india'; 'meta ads budget per day' to 'meta ads cost per day', 'meta ads minimum budget per day', 'meta ads cost in india per day'"
+   ]
+  },
+  "google_india_results": "Not readable from this session: google.com/search returns a JavaScript wall to curl (19:37 IST). No Google India positions are claimed.",
+  "brave_india_results": {
+   "read": "2026-10-07 about 20:13 IST (two earlier tries at 19:40 and 19:50 got HTTP 429)",
+   "file": "scratchpad/consult/meta-research/brave-serp-2013.json",
+   "top_results": [
+    "zeely.ai",
+    "stackmatix.com (4 pages)",
+    "facebook.com/business/ads/pricing (Meta)",
+    "peretz.agency ('Meta's $1/Day Minimum Won't Work')",
+    "webfx.com",
+    "get-ryze.ai (3 pages)",
+    "amirgomez.com",
+    "newframedigital.com",
+    "kabirdigitalmedia.in"
+   ],
+   "reading": "Mostly global cost guides in US dollars; one Indian agency page. None prints a named account's real daily spend."
+  },
+  "session_web_search_us_index": {
+   "read": "2026-10-07 19:40 to 19:54 IST",
+   "results_read_in_full": [
+    {
+     "url": "https://upgrowth.in/facebook-advertising-pricing/",
+     "note": "strongest Indian guide: cites Meta's minimum budget and learning pages, gives tiers by month; no real account's spend"
+    },
+    {
+     "url": "https://echai.ventures/d2c/d2c-meta-ads-fundamentals/budget-to-start-india",
+     "note": "Rs 500 to 2,000 a day advice; quotes Meta pages"
+    },
+    {
+     "url": "https://echai.ventures/d2c/d2c-meta-campaign-structure/budget-needed-per-adset-to-exit-learning",
+     "note": "Rs 50,000 a month account spend advice"
+    },
+    {
+     "url": "https://pwskills.com/blog/digital-marketing/facebook-ads-cost-digital-marketing",
+     "note": "unsourced CPC/CPM ranges"
+    },
+    {
+     "url": "https://megadigital.ai/en/blog/facebook-ad-cost-in-india/",
+     "note": "checked for a rupee minimum: none found"
+    }
+   ],
+   "note": "A '₹40 a day' Meta minimum appeared only in the search tool's summaries, not on any page read and not on Meta's pages, so the post doesn't repeat it."
+  },
+  "gap_used": "First-party spend from named accounts (Clarix, VONA, HSC), a formula from Meta's own learning rule, and our own published planning ranges by industry, all consistent with the site."
+ },
+ "claims": [
+  {
+   "n": 1,
+   "claim": "Meta's help pages give no fixed minimum daily budget in rupees; the minimum budget page uses US dollars and says minimums vary by country and objective",
+   "where": "Quick answer; H2 'What is Meta's minimum daily budget in India?'",
+   "source_url": "https://www.facebook.com/business/help/203183363050448",
+   "quote": "This article uses US dollars when referencing minimum budget requirements. Minimum budgets may vary by country and objective.",
+   "read": "2026-10-07 19:38 IST",
+   "file": "scratchpad/consult/meta-research/meta-minbudget.jina.md",
+   "also_checked": [
+    "https://www.facebook.com/business/help/214319341922580",
+    "https://www.facebook.com/business/help/190490051321426",
+    "https://www.facebook.com/business/help/201828586525529",
+    "https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/ad-account/minimum_budgets (per-account API, no published table)",
+    "https://www.facebook.com/business/ads/pricing"
+   ]
+  },
+  {
+   "n": 2,
+   "claim": "Meta weighs vertical, budget type, buying type, bid strategy, optimisation, currency and schedule; Ads Manager shows an alert below the minimum",
+   "source_url": "https://www.facebook.com/business/help/203183363050448",
+   "quote": "we consider your business vertical, budget type, buying type, bid strategy, optimization, currency and schedule in order to avoid under-delivery ... You should see an alert in Meta Ads Manager if your budget doesn't meet our minimum requirements.",
+   "read": "2026-10-07 19:38 IST"
+  },
+  {
+   "n": 3,
+   "claim": "With a cost per result goal, the daily budget should be at least 5 times the goal (₹300 goal → ₹1,500, our arithmetic)",
+   "source_url": "https://www.facebook.com/business/help/203183363050448",
+   "quote": "If you use the cost per result goal bid strategy, your daily budget should be at least 5 times the amount of your cost per result goal.",
+   "read": "2026-10-07 19:38 IST"
+  },
+  {
+   "n": 4,
+   "claim": "Optimising for purchases may need more budget than landing page views",
+   "source_url": "https://www.facebook.com/business/help/203183363050448",
+   "quote": "if you optimize for purchases, you may need to allocate more budget than if you optimize for landing page views",
+   "read": "2026-10-07 19:38 IST"
+  },
+  {
+   "n": 5,
+   "claim": "An ad set leaves learning after about 50 results in the week after its last significant edit; costs higher meanwhile; a very small or inflated budget is an inaccurate indicator; avoid high ad volumes",
+   "where": "Quick answer; formula section; creatives section",
+   "source_url": "https://www.facebook.com/business/help/112167992830700",
+   "quote": "This usually occurs after about 50 results in the week after the ad set's last significant edit. ... If you set a very small or inflated budget, the delivery system has an inaccurate indicator of the people for whom the delivery system should optimize. ... When you create many ads and ad sets, the delivery system learns less about each ad and ad set",
+   "read": "2026-10-07 19:39 IST",
+   "file": "scratchpad/consult/meta-research/help-112167992830700.md",
+   "also_quote": "During the learning phase, ad sets are less stable and usually have a higher CPA."
+  },
+  {
+   "n": 6,
+   "claim": "Meta's pricing page asks for a sufficient budget over at least seven days",
+   "source_url": "https://www.facebook.com/business/ads/pricing",
+   "quote": "Set a sufficient budget to use over the course of at least seven days so Meta can learn from its performance and determine how to better allocate your budget.",
+   "read": "2026-10-07 20:15 IST (page as served to crawlers; the reader hit a login wall at 19:40)",
+   "file": "scratchpad/consult/meta-research/meta-pricing-gb.html"
+  },
+  {
+   "n": 7,
+   "claim": "Learning limited fixes: combine ad sets, expand audience, raise budget or bid, change to a more frequent event (add to cart instead of purchases)",
+   "source_url": "https://www.facebook.com/business/help/269269737396981",
+   "quote": "Combine ads sets and campaigns ... Expand your audience ... Raise your budget ... Raise your bid or cost control ... Change your optimization event. Consider choosing an optimization event that occurs more frequently. For example, move from purchases to add to cart.",
+   "read": "2026-10-07 19:42 IST"
+  },
+  {
+   "n": 8,
+   "claim": "Clarix Education: 187 Meta ads for its 2026 admission season cost ₹4.37 lakh in media; ₹298 an enquiry counting every rupee; ads went live between November 2025 and June 2026; a college-guidance brand in Kochi and Calicut",
+   "label": "Meta's count",
+   "source_url": "/case-studies/clarix (src/content/case-studies.ts CLARIX_ADS and clarixSpendLine; release-20 worktree (c2c3f58), read only)",
+   "quote": "In all, the season's 187 ads cost ₹4.37 lakh in media: counting every rupee, from the awareness ads to the ads that brought no enquiries, that is ₹298 an enquiry. / For the 2026 admission season we ran Clarix's Meta ads on Facebook and Instagram, launched from November 2025 to June 2026. / from offices in Kochi and Calicut",
+   "read": "2026-10-07 19:30 IST",
+   "consent": "CONSENT-REGISTER §8 (founder, 4 Oct 2026: 'Publish all, incl. spend'); spec §6.10 §8 CP6 row lists exactly these three figures. No per-day Clarix figure is printed (spec §8.3 must-not; critique 3.5)."
+  },
+  {
+   "n": 9,
+   "claim": "VONA School of Design: a new design school in Calicut; a 45-day Meta ads sprint, mid-July to the end of August 2026; ₹1.5 lakh of Meta ad spend; 50+ admissions",
+   "label": "reported by our team",
+   "source_url": "/case-studies/vona-school-of-design (src/content/case-studies.ts; release-20 worktree (c2c3f58), read only)",
+   "quote": "In a 45-day sprint, from mid-July to the end of August 2026, we ran its Meta ads on video creatives we made ... Our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend.",
+   "read": "2026-10-07 19:30 IST",
+   "consent": "CONSENT-REGISTER §1 VONA row (founder). Spec §6.10 §7 CP6 row lists the ₹1.5 lakh and the derived ₹3,300 a day; the 50+ admissions is a published case-study fact (also in C13, E5, E6) and should be added to that row's 'Uses'."
+  },
+  {
+   "n": 10,
+   "claim": "VONA: about ₹3,300 a day",
+   "label": "derived (our arithmetic)",
+   "derivation": "₹1,50,000 ÷ 45 days = ₹3,333",
+   "source_url": "claim 9",
+   "read": "2026-10-07"
+  },
+  {
+   "n": 11,
+   "claim": "The Healthy Sugar Company: about ₹3,000 a day on ads over 30 days; the platform isn't on record; a Kerala sweetener brand",
+   "label": "reported by our team",
+   "source_url": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md (founder, round 1) and /work/healthy-sugar-company-ecommerce (src/content/projects/real.ts summary)",
+   "quote": "Ad spent was around 3K per day, we crossed 1000 unit sales, in 30 days. / The Healthy Sugar Company makes a stevia-based, zero-calorie sugar replacer in Kerala",
+   "read": "2026-10-07 19:30 IST",
+   "consent": "Spec §6.10 §1 HSC row (CP6: the ₹3,000 a day only). No units, no total, no platform, no operator, no month or year, no 'first' or 'launch' near the name. Disclosure printed in the row: 'Althameem Ali, Marketlube's co-founder, is a small partner in The Healthy Sugar Company.'",
+   "claim_before_fc": "The Healthy Sugar Company: about ₹3,000 a day on ads over 30 days, no split by platform; a Kerala sweetener brand"
+  },
+  {
+   "n": 12,
+   "claim": "FMCG brands selling online start at about ₹2,000 to ₹3,000 a day in ad spend, before GST; method: make 10 to 20 creatives, test, scale what sells",
+   "label": "in our experience (the founder's)",
+   "source_url": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+   "quote": "create 10-20 creatives, run and test ads, scale whats working, approximate budget based on industry, for fmcg fast moving products, it will be average 2-3K per day",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 13,
+   "claim": "₹2,000 to ₹3,000 a day = ₹60,000 to ₹90,000 a month",
+   "label": "derived",
+   "derivation": "× 30 days",
+   "read": "2026-10-07"
+  },
+  {
+   "n": 14,
+   "claim": "Our planning ranges by goal and industry, as published on our pages, with per-day equivalents (÷ 30)",
+   "label": "our planning ranges (published) and derived per-day figures",
+   "sources": [
+    {
+     "page": "/blog/meta-ads-vs-google-ads-kerala (FAQ)",
+     "quote": "For many local service businesses that means ₹20,000 to ₹40,000 a month in ad spend before GST"
+    },
+    {
+     "page": "/digital-marketing-agency-kerala (FAQ, src/content/locations.ts)",
+     "quote": "Most lead-generation campaigns in Kerala need at least ₹50,000 a month in ad spend to give Meta and Google enough data to optimise."
+    },
+    {
+     "page": "/services/performance-marketing (FAQ, src/content/services.ts)",
+     "quote": "In India, plan at least ₹50,000 a month in media so the algorithm has enough data to optimise"
+    },
+    {
+     "page": "/industries/retail-ecommerce (FAQ, src/content/industries/part-1.ts)",
+     "quote": "Plan ₹50,000–₹1.5 lakh a month in media in India, or AED 5,000+ in the GCC, for the first 60–90 days of testing"
+    },
+    {
+     "page": "/industries/education (FAQ)",
+     "quote": "Most start between ₹60,000 and ₹1.5 lakh a month in media for two or three destination countries"
+    },
+    {
+     "page": "/industries/real-estate (FAQ)",
+     "quote": "Most Kerala launches run ₹1.5–3 lakh a month in media for the first 60–90 days; a single-tower project in a smaller town can start nearer ₹75,000."
+    },
+    {
+     "page": "/digital-marketing-agency-dubai (src/content/locations.ts)",
+     "quote": "at least AED 5,000 a month in ad spend for most lead or sales campaigns"
+    },
+    {
+     "page": "/blog/digital-marketing-cost-kerala (quick answer)",
+     "quote": "a separate ad budget, commonly ₹30,000–₹3 lakh a month, paid straight to Meta and Google"
+    }
+   ],
+   "derivations": "₹20,000/30 = ₹667; ₹40,000/30 = ₹1,333; ₹50,000/30 = ₹1,667; ₹1.5 lakh/30 = ₹5,000; ₹60,000/30 = ₹2,000; ₹75,000/30 = ₹2,500; ₹3 lakh/30 = ₹10,000; AED 5,000/30 = AED 167",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 15,
+   "claim": "Daily budget is an average: Meta may spend up to 75% over it on a day; no more than 175% in a day; no more than 7 times in a week (Sunday to Saturday); ad set budget sharing up to 20%; a daily budget can't be used for an ad set running less than a day",
+   "source_url": "https://www.facebook.com/business/help/190490051321426",
+   "quote": "On days when better advertising opportunities are available, Meta may spend up to 75% over your daily budget. ... For every day ending at midnight, spending won't be more than 175% of your daily budget. For every week ending Saturday at midnight, spending won't be more than 7 times your daily budget. ... share up to 20% of your ad set's daily budget ... Can I use a daily budget for an ad set or campaign scheduled to run for less than a day? No.",
+   "read": "2026-10-07 19:39 IST",
+   "file": "scratchpad/consult/meta-research/help-190490051321426.md"
+  },
+  {
+   "n": 16,
+   "claim": "Lifetime budgets are a hard cap, not an average; campaign budgets use Advantage+ campaign budget",
+   "source_url": "https://www.facebook.com/business/help/214319341922580",
+   "quote": "Daily budgets are not a hard cap. ... Lifetime budgets are a hard cap, not an average.",
+   "read": "2026-10-07 19:39 IST"
+  },
+  {
+   "n": 17,
+   "claim": "Advantage+ campaign budget is best suited for campaigns with at least 2 ad sets, may spend most of the budget on one ad set; analyse at campaign level",
+   "source_url": "https://www.facebook.com/business/help/153514848493595",
+   "quote": "Advantage+ campaign budget is best suited for campaigns with at least 2 ad sets. ... we might spend most of your budget on one ad set if that's how we can get the overall best results. Therefore ... it's important to analyze results at the campaign level",
+   "read": "2026-10-07 19:39 IST"
+  },
+  {
+   "n": 18,
+   "claim": "Budget changes may or may not be significant depending on magnitude ($100 to $101 unlikely; $100 to $1,000 may); significant edits listed; pausing 7 days or longer",
+   "source_url": "https://www.facebook.com/business/help/316478108955072",
+   "quote": "A change to any of the following areas may or may not be significant, depending on the magnitude of the change ... if you increase your budget from $100 to $101, that isn't likely ... if you change your budget from $100 to $1000, one or more ad sets may reenter the learning phase. / Any change to targeting / Any change to ad creative / Any change to optimization event / Adding a new ad to your ad set / Pausing your ad set for 7 days or longer / Changing bid strategy",
+   "read": "2026-10-07 19:42 IST"
+  },
+  {
+   "n": 19,
+   "claim": "A new ad set learning in Onam week is the most expensive way to learn",
+   "source_url": "/blog/meta-ads-vs-google-ads-kerala (release-20 worktree (c2c3f58), read only)",
+   "quote": "A fresh ad set in its learning phase during Onam week is the most expensive way to learn.",
+   "label": "our published advice",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 20,
+   "claim": "Meta groups ads sharing key visual and thematic attributes as variations of the same creative (16 Dec 2025)",
+   "source_url": "https://www.facebook.com/business/news/demystifying-creative-diversification",
+   "quote": "Our ads system also analyzes creatives and groups together ads that share key visual and thematic attributes. When multiple ads look or feel alike, these are seen as variations of the same creative",
+   "read": "2026-10-07 19:57 IST (date 'December 16, 2025' on the page)"
+  },
+  {
+   "n": 21,
+   "claim": "Our performance page plans three to five angles per audience, with kill and scale thresholds agreed in advance",
+   "source_url": "/services/performance-marketing (src/content/services.ts, process 'Test')",
+   "quote": "Three to five angles per audience, with kill and scale thresholds agreed in advance.",
+   "label": "ours (published)",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 22,
+   "claim": "Since October 2018 Meta ads for accounts with business country India are sold by Meta India, billed in rupees, subject to GST and TDS added whenever charged; GSTIN optional, needed for input tax credit; TDS included in the charge, paid by the advertiser to the government, refunded as ad credit on certificate",
+   "source_url": "https://www.facebook.com/business/help/1273346946097087",
+   "quote": "Beginning October 2018, Meta ads ... in India will be sold by Meta India, billed and paid for in Indian rupees and subject to a goods and services tax (GST) and tax deducted at source (TDS). This update affects all ad accounts that have their business country set to India. ... Entering a GSTIN isn't mandatory, however, if you're registered for GST and would like to take input tax credit ..., enter the GSTIN of your main state of operations or where your business is headquartered. ... GST and TDS are added whenever you're charged for your ads. The amount charged includes TDS, but you're still required to pay TDS to the government per local law. Once you provide Meta with a TDS certificate ..., a TDS refund in the form of a Meta ad credit will be granted.",
+   "read": "2026-10-07 19:42 IST",
+   "file": "scratchpad/consult/meta-research/help-1273346946097087.md"
+  },
+  {
+   "n": 23,
+   "claim": "Online advertising space is SAC 998365, 'Sale of Internet advertising space'",
+   "source_url": "https://www.gstcouncil.gov.in/sites/default/files/2024-02/explanatory_notes_01oct19.pdf",
+   "quote": "998365 Sale of Internet advertising space (except on commission) This service code includes sale of Internet advertising space",
+   "page": 64,
+   "read": "2026-10-07 19:43 IST",
+   "file": "scratchpad/consult/meta-research/gst-explanatory.txt"
+  },
+  {
+   "n": 24,
+   "claim": "Heading 9983 (other than print-media space) is taxed at 9% central tax under entry 21 of Notification 11/2017-Central Tax (Rate), so 18% GST in all (9% + 9%, or 18% IGST)",
+   "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1000997/ENG/Notifications",
+   "quote": "21 Heading 9983 (Other professional, technical and business services) (i) Selling of space for advertisement in print media. 2.5 ... (ii) Other professional, technical and business services other than (i) above. 9",
+   "read": "2026-10-07 19:45 IST (PDF from the portal's API, api/cbic-notification-msts/download/1000997/ENG)",
+   "file": "scratchpad/consult/meta-research/cbic-11-2017.txt",
+   "note": "The state and integrated rates come from the matching SGST and IGST notifications, not read today; the 9% + 9% / 18% IGST wording matches the live post packaging-design-cost-india. Fact-check 8 Oct: the 18% IGST is now sourced and linked (8/2017-IT(R)); the post says 'heading 9983, other than space in print media', since print-media space is 2.5% CGST / 5% IGST. State GST (9%) mirrors the central rate; no state notification was read.",
+   "also_source": {
+    "url": "https://taxinformation.cbic.gov.in/view-pdf/1001191/ENG/Notifications",
+    "what": "Notification 8/2017-Integrated Tax (Rate), entry 21: (i) print-media space 5, (ii) other professional, technical and business services 18",
+    "read": "2026-10-08 12:09 IST (PDF from api/cbic-notification-msts/download/1001191/ENG)",
+    "file": "scratchpad/consult/factcheck/src-1008/igst-1001191.pdf"
+   }
+  },
+  {
+   "n": 25,
+   "claim": "The September 2025 rate changes (Notification 15/2025-Central Tax (Rate), 17 Sep 2025, in force 22 Sep 2025) reworded entry 21's item (ii) without changing its rate; item (ia) was omitted",
+   "source_url": "https://taxinformation.cbic.gov.in/view-pdf/1010453/ENG/Notifications",
+   "quote": "(viii) against serial number 21, in column (3),- (A) item (ia), and the corresponding entries relating thereto in columns (4) and (5) shall be omitted; (B) for item (ii), the following item shall be substituted:- \"(ii) Other professional, technical and business services other than (i) above and serial number 38 below\";",
+   "read": "2026-10-08 12:09 IST (CBIC's own copy, from api/cbic-notification-msts/download/1010453/ENG; 15/2025-Integrated Tax (Rate), id 1010456, makes the same change at its (vii))",
+   "file": "scratchpad/consult/factcheck/src-1008/n15-2025-cbic.pdf",
+   "note": "CBIC's list of Central Tax (Rate) notifications (read 8 Oct 12:0x IST) shows no later notification amending 11/2017: 18/2025 amends 26/2018, and 19/2025 and 01/2026 amend 9/2025 (goods).",
+   "source_url_before_fc": "Notification 15/2025-Central Tax (Rate), 17 Sep 2025 (copy read at https://accounts.iith.ac.in/pdf/GST/15-2025-CTR-eng1758171762.pdf)"
+  },
+  {
+   "n": 26,
+   "claim": "₹2,000 a day of ad spend costs ₹2,360 a day with 18% GST",
+   "label": "derived",
+   "derivation": "2,000 × 1.18",
+   "read": "2026-10-07"
+  },
+  {
+   "n": 27,
+   "claim": "Payment in India: cards, netbanking, UPI; netbanking and UPI only on accounts set to India and INR, and only if chosen at set-up",
+   "source_url": "https://www.facebook.com/business/help/1410784518969094",
+   "quote": "Credit cards or co-branded debit cards ... Local manual payment methods, including: Netbanking, UPI ... The manual payment method will only be available if the country of your ad account is set to India and your currency is set to the Indian rupee (INR). Also, you'll only be able to add a manual payment method if you choose one when you first set up your ad account.",
+   "read": "2026-10-07 19:42 IST"
+  },
+  {
+   "n": 28,
+   "claim": "Agency-published ranges for Indian Meta leads start around ₹80",
+   "source_url": "/blog/cost-per-lead-benchmarks-india-uae (quick answer; release-20 worktree (c2c3f58), read only)",
+   "quote": "Agency-published 2025–26 ranges put Indian Meta leads at roughly ₹80 to ₹1,500",
+   "label": "our published guide (its sources read 29 Sep and 4 Oct 2026)",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 29,
+   "claim": "Worked examples: ₹80 × 50 ÷ 7 ≈ ₹570; ₹200 → ≈ ₹1,430; ₹600 → ≈ ₹4,300; ₹900 → ≈ ₹6,400; three ad sets at ₹500 a day get about 17 enquiries each at ₹200; ₹500 a day = ₹3,500 a week = ₹70 a result for 50",
+   "label": "illustrative inputs, our arithmetic",
+   "read": "2026-10-07"
+  }
+ ],
+ "consent_rows_needed": [
+  "CONSENT-REGISTER §7 CP6 row (spec §6.10) as written, plus '50+ admissions (reported)' under VONA's uses",
+  "CONSENT-REGISTER §8 CP6 row (spec §6.10): 187 ads, ₹4.37 lakh in media, ₹298 an enquiry all in; no other Clarix figure is used",
+  "CONSENT-REGISTER §1 HSC row (spec §6.10): CP6 uses the ₹3,000 a day and the 30 days only"
+ ],
+ "fact_check": {
+  "checker": "independent fact-checker, consultant workflow (posts CP6, CP7, CP3, CP4)",
+  "runs": [
+   "2026-10-07 20:41 to 20:49 IST: first pass. Sources saved in scratchpad/consult/factcheck/src (log factcheck/fetch-log.tsv) and a validator copy built (factcheck/val-fc); the run stopped before any edit, so nothing was lost: its copies are kept and this pass builds on them.",
+   "2026-10-08 12:00 to 12:45 IST: resumed. Every external source re-opened (scratchpad/consult/factcheck/src-1008, log factcheck/fetch-log-1008.tsv; Meta pages with a crawler user agent, two of them re-read with ?locale=en_US because they were served in Malayalam), client facts checked against the release-20 worktree, fixes applied, all checks re-run."
+  ],
+  "repo_checked": "release-20 worktree at 86ee5e9 (8 Oct 2026 11:50 IST; includes f09caac, the fix/accuracy-21 merge with 4950305 'HSC: we built its first store, on Shopify' and 1e22483 'ReelsBuddy: 3,000+ videos so far'), read only: src/content/case-studies.ts, src/content/projects/real.ts, docs/CONSENT-REGISTER.md, src/content/services.ts, src/content/locations.ts, src/content/industries/part-1.ts, docs/research/reelsbuddy.md and the posts the draft cites.",
+  "writer_version": "scratchpad/consult/factcheck/pre-fc-backup/meta-ads-budget-per-day.md (and .evidence.json), untouched",
+  "sources_reread": [
+   {
+    "url": "https://www.facebook.com/business/help/203183363050448",
+    "title": "Best Practices for Minimum Budgets",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "file": "scratchpad/consult/factcheck/src-1008/fb-203183363050448.html",
+    "result": "confirmed: examples in US dollars; 'Minimum budgets may vary by country and objective'; the seven factors; the Ads Manager alert; 'at least 5 times the amount of your cost per result goal'; purchases vs landing page views. No rupee or dollar minimum is printed, as the post says."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/112167992830700",
+    "title": "About the Learning Phase",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: 'after about 50 results in the week after the ad set's last significant edit'; 'less stable and usually have a higher CPA'; 'a very small or inflated budget ... an inaccurate indicator'; 'learns less about each ad and ad set'."
+   },
+   {
+    "url": "https://www.facebook.com/business/ads/pricing",
+    "title": "Facebook and Instagram Ads Pricing & Cost: An Overview",
+    "read": "2026-10-08 12:04 IST (crawler user agent)",
+    "status": 200,
+    "result": "confirmed: 'Set a sufficient budget to use over the course of at least seven days so Meta can learn from its performance'."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/269269737396981",
+    "title": "About Learning Limited",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: combine, expand audience, raise budget, raise bid or cost control, change the optimisation event ('move from purchases to add to cart')."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/214319341922580",
+    "title": "About budgets",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: 'Daily budgets are not a hard cap'; 'Lifetime budgets are a hard cap, not an average'."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/190490051321426",
+    "title": "About Daily Budgets",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: up to 75% over on a day; no more than 175% a day; no more than 7 times a week, 'the week starting Sunday and ending Saturday'; budget sharing 'up to 20% of your ad set's daily budget'; a daily budget can't be used for less than a day ('You'll need to use a lifetime budget instead')."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/153514848493595",
+    "title": "About Advantage+ campaign budget",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: 'best suited for campaigns with at least 2 ad sets'; 'distributes in real time'; 'might spend most of your budget on one ad set'; 'analyze results at the campaign level'."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/316478108955072",
+    "title": "Significant Edits and Learning Phase",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: 'may or may not be significant, depending on the magnitude'; $100 to $101 vs $100 to $1000; the six significant edits incl. a pause of 7 days or longer; no percentage is given, as the post says."
+   },
+   {
+    "url": "https://www.facebook.com/business/news/demystifying-creative-diversification",
+    "title": "Demystifying Creative Diversification",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: dated 'December 16, 2025'; 'share key visual and thematic attributes'; 'variations of the same creative'."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/1273346946097087",
+    "title": "About India's Goods and Services Tax",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: 'Beginning October 2018'; sold by Meta India; Indian rupees; GST and TDS; business country set to India; 'GST and TDS are added whenever you're charged for your ads'; GSTIN not mandatory; input tax credit; 'main state of operations or where your business is headquartered'; Payment settings; TDS paid to the government and refunded as Meta ad credit on a TDS certificate."
+   },
+   {
+    "url": "https://www.gstcouncil.gov.in/sites/default/files/2024-02/explanatory_notes_01oct19.pdf",
+    "title": "Explanatory Notes to the Scheme of Classification of Services",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: '998365 Sale of Internet advertising space (except on commission)'."
+   },
+   {
+    "url": "https://taxinformation.cbic.gov.in/view-pdf/1000997/ENG/Notifications",
+    "title": "Notification No. 11/2017-Central Tax (Rate), 28 June 2017",
+    "read": "2026-10-08 12:04 IST (the view page is CBIC's app shell; the PDF came from api/cbic-notification-msts/download/1000997/ENG, the call the page makes)",
+    "status": 200,
+    "file": "scratchpad/consult/factcheck/src-1008/cbic-11-2017.real.pdf",
+    "result": "confirmed: entry 21, Heading 9983: (i) print-media space 2.5, (ii) other professional, technical and business services 9."
+   },
+   {
+    "url": "https://taxinformation.cbic.gov.in/view-pdf/1001191/ENG/Notifications",
+    "title": "Notification No. 8/2017-Integrated Tax (Rate), 28 June 2017",
+    "read": "2026-10-08 12:09 IST",
+    "status": 200,
+    "file": "scratchpad/consult/factcheck/src-1008/igst-1001191.pdf",
+    "result": "new link: entry 21 (ii) 18 (IGST); (i) print-media space 5."
+   },
+   {
+    "url": "https://taxinformation.cbic.gov.in/view-pdf/1010453/ENG/Notifications",
+    "title": "Notification No. 15/2025-Central Tax (Rate), 17 September 2025",
+    "read": "2026-10-08 12:09 IST",
+    "status": 200,
+    "file": "scratchpad/consult/factcheck/src-1008/n15-2025-cbic.pdf",
+    "result": "new link, replacing the university-hosted copy the writer read: (viii) against serial number 21, item (ia) omitted and item (ii) reworded '... other than (i) above and serial number 38 below'; the rate column of (ii) is not touched; in force from 22 Sep 2025."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/1410784518969094",
+    "title": "India (payment methods)",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: credit or co-branded debit cards; netbanking and UPI as manual methods, only for an ad account set to India and INR, and only if chosen when the account was set up."
+   }
+  ],
+  "client_and_own_facts": [
+   {
+    "fact": "Clarix Education: 187 Meta ads, ₹4.37 lakh in media, ₹298 an enquiry all in; ads launched November 2025 to June 2026; a college-guidance brand in Kochi and Calicut",
+    "checked_against": "case-studies.ts CLARIX_ADS (ads '187', spend.total '₹4.37 lakh', spend.perEnquiry '₹298'), the chapter text 'launched from November 2025 to June 2026', the summary 'from offices in Kochi and Calicut'; CONSENT-REGISTER §8 (founder, 4 Oct 2026: 'Publish all, incl. spend')",
+    "result": "matches; no per-day Clarix figure anywhere in the post; never linked with Campusways"
+   },
+   {
+    "fact": "VONA: a new design school in Calicut; 45-day Meta ads sprint, mid-July to the end of August 2026; ₹1.5 lakh; 50+ admissions; about ₹3,300 a day (derived)",
+    "checked_against": "case-studies.ts vona (summary and tagline); CONSENT-REGISTER §1 VONA row; ₹1,50,000 ÷ 45 = ₹3,333",
+    "result": "matches, labels as published ('reported by our team'; 'derived')"
+   },
+   {
+    "fact": "The Healthy Sugar Company: about ₹3,000 a day on ads over 30 days (reported by our team); a Kerala sweetener brand; partner disclosure",
+    "checked_against": "docs/research/consultant-founder-answers-2026-10-07.md (round 1: 'Ad spent was around 3K per day ... in 30 days'); projects/real.ts (a stevia-based, zero-calorie sugar replacer in Kerala; location Ernakulam); spec §1 rule 7",
+    "result": "matches; the post prints the ₹3,000 a day only (no units, total, price, month, platform or operator, no 'first' or 'launch' near the name); disclosure verbatim in the row"
+   },
+   {
+    "fact": "Our planning ranges and the per-day arithmetic in 'How much should you spend by goal and by industry?'",
+    "checked_against": "meta-ads-vs-google-ads-kerala.md:156 (₹20,000 to ₹40,000 before GST); locations.ts:121 (Kerala, at least ₹50,000); industries/part-1.ts:355 (retail, ₹50,000–₹1.5 lakh, first 60–90 days), :203 (education, ₹60,000 and ₹1.5 lakh, two or three countries), :66 (real estate, ₹1.5–3 lakh, nearer ₹75,000); locations.ts:272 and :327 (UAE, AED 5,000); digital-marketing-cost-kerala.md:16 (₹30,000–₹3 lakh)",
+    "result": "all match; ÷30 arithmetic correct (₹667, ₹1,333, ₹1,667, ₹2,000 to ₹3,000, ₹5,000, ₹2,500, ₹10,000, AED 167)"
+   },
+   {
+    "fact": "'Three to five angles per audience, with kill and scale thresholds agreed in advance'",
+    "checked_against": "services.ts:83",
+    "result": "verbatim"
+   },
+   {
+    "fact": "Agency-published ranges for Indian Meta leads start around ₹80; Onam week line",
+    "checked_against": "cost-per-lead-benchmarks-india-uae.md:15 (₹80 to ₹1,500); meta-ads-vs-google-ads-kerala.md:102",
+    "result": "match"
+   },
+   {
+    "fact": "The formula table, the ₹500-a-day FAQ and the GST sum",
+    "checked_against": "arithmetic",
+    "result": "correct: ₹80×50÷7=₹571, ₹200→₹1,429, ₹600→₹4,286, ₹900→₹6,429; ₹500×7=₹3,500, ÷50=₹70; 3 ad sets at ₹500 get 17.5 enquiries each at ₹200; ₹2,000×1.18=₹2,360; ₹300×5=₹1,500"
+   }
+  ],
+  "changes": [
+   {
+    "where": "front matter",
+    "old": "date: \"2026-10-09\"",
+    "new": "date: \"2026-10-10\"",
+    "why": "spec §8.1: CP6 is R+1, Sat 10 Oct, provisional on the pages deploying Fri 9 Oct; the placeholder would have put all four posts out with the pages"
+   },
+   {
+    "where": "'What did three real accounts spend?', HSC row",
+    "old": "Ads over 30 days; we don't have the split by platform",
+    "new": "Ads over 30 days; the platform isn't on record",
+    "why": "'the split by platform' implies the ads ran on more than one platform, which isn't known; spec §1 rule 7 and §11 item 2: no platform or operator for HSC's ads"
+   },
+   {
+    "where": "'How many creatives can a budget test?', last sentence",
+    "old": "The formula still applies: a test only tells you something once its ad set gets close to 50 results a week.",
+    "new": "The formula still applies: Meta says ad sets are less stable while they learn, so a test's results stay unsteady until its ad set gets close to 50 results a week.",
+    "why": "the old line overstated what Meta says; the new one rests on the learning-phase page ('less stable and usually have a higher CPA')"
+   },
+   {
+    "where": "'Does Meta charge GST on ads in India?', first paragraph",
+    "old": "and heading 9983 is taxed at 18%: 9% central and 9% state GST, or 18% integrated GST between states, under entry 21 of [Notification 11/2017-Central Tax (Rate)](…/1000997/…) (both read on 7 October 2026). The September 2025 rate changes reworded that entry without changing its rate.",
+    "new": "and heading 9983, other than space in print media, is taxed at 18%: 9% central and 9% state GST, or 18% integrated GST between states, under entry 21 of [Notification 11/2017-Central Tax (Rate)](…/1000997/…) and of [Notification 8/2017-Integrated Tax (Rate)](…/1001191/…). The [September 2025 rate changes](…/1010453/…) reworded that item without changing its rate (all four read on 8 October 2026).",
+    "why": "print-media space under 9983 is taxed at 5%, so '9983 is taxed at 18%' was too broad; the 18% IGST had no source; the 2025 change rested on a university-hosted copy and is now linked to CBIC's own; 15/2025 also omitted item (ia) of entry 21, so 'item', not 'entry'"
+   }
+  ],
+  "unverified": [
+   "State GST at 9%: no state notification was read; it follows from CGST 9% (11/2017-CT(R)) and IGST 18% (8/2017-IT(R)), and the post states it as the standard split.",
+   "HSC's ₹3,000 a day and the 30 days: the founder's report (7 Oct 2026); no screenshot exists, and HSC's OK to publish is founder-reported.",
+   "VONA's ₹1.5 lakh and 50+ admissions: reported by our team; Clarix's figures: checked against the case study's constants, not against the git-ignored Ads Manager export.",
+   "The FMCG starting range of ₹2,000 to ₹3,000 a day is the founder's experience (round 1), labelled 'in our experience'."
+  ],
+  "checks": {
+   "validator": "✓ 2,554 validator words, 19 internal links, first money link (/services/performance-marketing) at word 93; scheduled 2026-10-10 09:00 IST; links to CP7 and CP2 show as plain text until they go public (12 and 13 Oct). node scripts/validate-posts.mjs in scratchpad/consult/factcheck/val-fc: release-20's scripts and its 72 posts (refreshed 8 Oct 12:2x), plus spec §6.3's 10 routes and §6.2's consultation-fragment check, BLOG_NOW=2026-10-08T12:30+05:30; node scripts/check-dashes.mjs on the four files.",
+   "dashes": "check-dashes: no em dash or spaced en dash",
+   "lint_emulation": "hsc-disclosure: a figure is near the name and the disclosure is present; hsc-wording: nothing; free-consultation: nothing; no 'studio', no '500+', no HSC figure in the title or description (title 46, description 149 characters)",
+   "overlap": "no near-copy: the longest runs shared with a live post are the fixed GST wording (packaging-design-cost-india) and one 12-word quote of our own performance page (meta-ads-updates); none with A12, B13, C6, C8, N3 or the CRM posts; no duplicate H2",
+   "words": "2,450 readable words (2,429 before)",
+   "tools": "scratchpad/consult/factcheck/tools: qcheck.py (quote search on the saved text), lint_fc.py (spec §6.1 rules 4 to 6 plus the never-lists), overlap.py (shared 8-word runs with the 72 live posts and the other drafts); checks-cp6.json, checks-cp7.json, checks-cp7b.json, checks-cp34.json hold every phrase searched."
+  },
+  "consent_rows_before_merge": [
+   "CONSENT-REGISTER §7, CP6 row as spec §6.10 writes it, adding '50+ admissions (reported)' to VONA's uses (published in the case study, so allowed, but list it)",
+   "CONSENT-REGISTER §8, CP6 row: 187 ads, ₹4.37 lakh in media, ₹298 an enquiry all in (ads launched November 2025 to June 2026); exactly these are used",
+   "CONSENT-REGISTER §1, the new HSC row (spec §6.10): CP6 uses the ₹3,000 a day only"
+  ],
+  "verdict": "Ready. Merge once the three consent rows are in the register and the routes of spec §6.3 (/people/fidal-p for the closing link) ship with the pages; send Fidal the preview link the day before (spec §8.2). The HSC work page it links already says 'first store, on Shopify' in release-20 (86ee5e9)."
+ },
+ "date_field_before_fc": "2026-10-09 (placeholder; spec §8.1 puts it on Sat 10 Oct 2026 if the pages deploy Fri 9 Oct)"
+}

@@ -109,6 +109,13 @@ const COPY_PATHS = [
   ...cityPages.map((c) => `/${c.slug}`),
   ...industries.map((i) => `/industries/${i.slug}`),
   ...services.map((s) => `/services/${s.slug}`),
+  // its topic blocks link the consultant posts (CopyLink) ahead of their days
+  "/business-consultation",
+  // the person pages' consulting topics and FAQ link posts by either co-founder (CopyLink, LinkedText), so
+  // each re-renders whoever wrote the day's post (listingPaths adds only the author's own page)
+  ...Object.entries(authors)
+    .filter(([, a]) => a.page)
+    .map(([key]) => `/people/${key}`),
 ];
 
 async function indexNow(urls: string[]) {

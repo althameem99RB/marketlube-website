@@ -1,0 +1,386 @@
+{
+  "post": "how-to-scale-a-service-business",
+  "spec_id": "CP3",
+  "title": "How to Scale a Service Business in India",
+  "byline": "althameem-ali",
+  "written": "2026-10-07",
+  "research_note": "Results for the target query, read 7 Oct 2026: Brave Search with India selected, 20:24 IST (postwork/serp-brave-in.json): Reddit r/smallbusiness, Forbes Council (2020), SBO Financial, Karl Hughes (productized service), Runn, an SEO blog's Singapore guide, Scaling With Systems, Jason Yormark, Growth Institute, Jobber. The session's web search (a US index, about 19:58 IST, types only): Housecall Pro (home services, updated 7 Aug 2026; read), Inc42 (an opinion piece of 13 Jun 2017 with no statistics; read), B12, My AI Front Desk, Million Women, Tia Castagno; for the India form: Suvit and Vyapar TaxOne (accounting practices), BCG (SaaS), SMFG and Poonawalla (lenders' blogs). None shows a real operating model with dated counts, and none is written for Indian service businesses; CP3's first-party element is ReelsBuddy's operating model with its dashboard counts. Google India itself was not read (no founder Chrome run for this post).",
+  "not_used": "Any ReelsBuddy money figure (deal values, received, average deal: founder hasn't cleared them; spec §1 rule 8); '500+ videos a month'; '50+ presenters' and '48-hour delivery' (ReelsBuddy's own site figures, which the founder says are out of date); the 4,541 payment receipts and the 246 September leads (not in spec §1 rule 8's list); '121 overdue' and hiring 'still to review' counts (do-not-headline list in reelsbuddy.md); ReelsBuddy's site testimonials (unverifiable); the claim that each menu tier shows sample reels and a WhatsApp button (in our 29 Sep case study, but not visible in today's reader text of reelsbuddy.co.in, so dropped); any client or staff name from the dashboards.",
+  "claims": [
+    {
+      "id": "CP3-01",
+      "section": "quick answer, description",
+      "label": "reported by our team (the founder's report)",
+      "claim": "ReelsBuddy, our video brand in Calicut: 3,000+ videos so far (reported by our team, October 2026).",
+      "source_url": "docs/research/consultant-founder-answers-2026-10-07.md (round 2, about 18:40 IST)",
+      "source_file": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+      "quote": "Reelsbuddy did over 3000 videos so far. Website is not updated, thats the reality.",
+      "read": "2026-10-07 (founder, round 2, about 18:40 IST)",
+      "notes": "Spec §1 rule 8 fixes the wording '3,000+ videos so far (our count, October 2026)'. Consent register §2 row to be updated per spec §6.10.",
+      "claim_before_fc": "ReelsBuddy, our video brand in Calicut: 3,000+ videos so far (our count, October 2026)."
+    },
+    {
+      "id": "CP3-02",
+      "section": "quick answer; Should you productise",
+      "label": "public menu (ours)",
+      "claim": "A public menu that starts at ₹999; a full video (presenter, script, shoot and edit) from ₹1,999; a shoot only, with no editing, from ₹999; a paid presenter from ₹2,999 and a premium tier from ₹4,999.",
+      "source_url": "https://reelsbuddy.co.in/pricing (read through the r.jina.ai reader; the site renders in the browser)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/reelsbuddy-jina2.txt",
+      "quote": "Shoot Starter ₹999+ Shoot Only Plan. ... Shoot & Edit ₹1,999+ Free Models + Essential Shooting & Editing. ... Standard Shoot & Edit ₹2,999+ Paid Model + Standard Shooting and Editing. ... Premium Shoot & Edit ₹4999+ Premium Shooting & Editing.",
+      "read": "2026-10-07 20:2x IST",
+      "notes": "The 'full video, with presenter, script, shoot and edit, from ₹1,999' framing is the founder's (4 Oct 2026), as the case study prints it: 'A full video, with presenter, script, shoot and edit, starts at ₹1,999; a paid presenter from ₹2,999 and premium from ₹4,999 are the menu's upper tiers. A shoot only, with no editing, starts at ₹999.'"
+    },
+    {
+      "id": "CP3-03",
+      "section": "disclosure",
+      "label": "ours; public (xale.in)",
+      "claim": "ReelsBuddy is a Marketlube company, our co-founders are two of Xale's three founders, and we build custom software like the system ReelsBuddy runs on.",
+      "source_url": "https://www.xale.in/authors/fidal-p ; https://www.xale.in/authors/althameem-ali",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consultant/crit-https___www_xale_in_authors_fidal-p.html",
+      "quote": "Fidal P is Founder, Sales Head and Director of Xale Private Limited, the company behind Xale CRM, based in Kozhikode, Kerala, India.",
+      "read": "2026-10-07 17:31 IST (critique's saved copy; spec re-read 18:42 IST)",
+      "notes": "Case study: 'ReelsBuddy is a Marketlube company.' and 'We built ReelsBuddy its entire ERP'. Spec §1 rule 6: 'Our co-founders are \"two of Xale's three founders\" where that matters.'"
+    },
+    {
+      "id": "CP3-04",
+      "section": "Should you productise",
+      "label": "ours (system)",
+      "claim": "Deals in ReelsBuddy's sales system are tagged with the package sold.",
+      "source_url": "docs/research/reelsbuddy.md (our ERP dashboards, screenshots of 28 Sep 2026)",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/research/reelsbuddy.md",
+      "quote": "Package, named by price point: \"999 / 1999 / 2599 / 2999 / 3999 / 5599 Production\"",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "From the Leads CRM table columns (§2a), screenshot of 28 Sep 2026."
+    },
+    {
+      "id": "CP3-05",
+      "section": "Should you productise",
+      "label": "ours (our published price)",
+      "claim": "A pack of three SaaS explainer videos starts at ₹10,000, the only fixed price we publish.",
+      "source_url": "https://marketlube.in/services/saas-explainer-videos",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/services.ts (SAAS_PACK, line 43; summary, line 496)",
+      "quote": "A pack of three videos starts at ${PACK_INR} (₹10,000) ... No other fixed price is published. (CONSENT-REGISTER §6)",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "Spec §8.3 CP3 'Marketlube's own productised offer (three SaaS explainer videos from ₹10,000, the only fixed price we publish)'. Register §6 notes C26 must not call it 'the only price we publish'; CP3 says 'the only fixed price', which matches §6."
+    },
+    {
+      "id": "CP3-06",
+      "section": "How do you deliver",
+      "label": "ours (dashboards, 28 Sep 2026)",
+      "claim": "Every sold deal gets a job ID numbered within its month; on 28 September 2026 a card on the board carried SEP26-288, and the sales report counted 288 deals sold from 1 to 28 September: one ID for every deal.",
+      "source_url": "docs/research/reelsbuddy.md (our ERP dashboards, screenshots of 28 Sep 2026)",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/research/reelsbuddy.md",
+      "quote": "Job IDs are auto-numbered per month (AUG26-053, SEP26-288…). ... Cross-check: the highest job ID visible on the board is SEP26-288, and the September report shows 288 deals sold. The numbers are internally consistent: one job ID per sold deal per month.",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "Spec §1 rule 8 allows '1 to 28 Sep 2026: 288 deals'; spec §8.3 CP3: 'one job ID per sold deal per month, as SEP26-288'."
+    },
+    {
+      "id": "CP3-07",
+      "section": "How do you deliver",
+      "label": "ours (dashboards)",
+      "claim": "Every video in a deal gets its own card, marked 'Video 2/8'.",
+      "source_url": "docs/research/reelsbuddy.md (our ERP dashboards, screenshots of 28 Sep 2026)",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/research/reelsbuddy.md",
+      "quote": "\"Video 2/8\": multi-video deals are split into one card per video.",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP3-08",
+      "section": "How do you deliver",
+      "label": "ours (dashboards)",
+      "claim": "Cards move through scripting, shooting and editing lanes; the scripting lane runs pending, writing, script done.",
+      "source_url": "docs/research/reelsbuddy.md (our ERP dashboards, screenshots of 28 Sep 2026)",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/research/reelsbuddy.md",
+      "quote": "Team lanes (filter chips): All teams · Scripting (blue) · Shooting (orange) · Editing (purple) ... Scripting lane (66 cards): columns Pending (12) → Writing (31) → Script done (17).",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP3-09",
+      "section": "How do you deliver",
+      "label": "ours (case study)",
+      "claim": "Each card carries its deadline, an overdue flag, the presenter, the person assigned and the payment still due.",
+      "source_url": "https://marketlube.in/case-studies/reelsbuddy",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts (const reelsbuddy, about lines 4177 to 4470)",
+      "quote": "Every sold video becomes a card with an auto job ID, its deadline, the presenter and the payment still due, so production and collections never drift apart.",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "Overdue flag and assignee from reelsbuddy.md §2b: 'A due date, or a \"Overdue 16d\" / \"1d left\" badge' and 'the assignee's avatar'."
+    },
+    {
+      "id": "CP3-10",
+      "section": "How do you deliver",
+      "label": "ours (dashboards, 28 Sep 2026)",
+      "claim": "Reports compare the first 28 days of September with the same 28 days of August; 389 videos were sold from 1 to 28 September 2026, up 28%.",
+      "source_url": "docs/research/reelsbuddy.md (our ERP dashboards, screenshots of 28 Sep 2026)",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/research/reelsbuddy.md",
+      "quote": "\"Sep 2026 · so far · 01 Sep [en dash] 28 Sep 2026 compared with 01 Aug [en dash] 28 Aug 2026, the same number of days before\" ... Sept 2026 (1–28 Sep): 246 leads · 288 deals sold · 389 videos ... \"~390 videos sold in September alone (+28% vs Aug)\"",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "Spec §1 rule 8: '389 videos sold, up 28% on the same days of August'. The case study's stat: '389 · videos sold, 1–28 Sep 2026'."
+    },
+    {
+      "id": "CP3-11",
+      "section": "How do you deliver",
+      "label": "ours (dashboards)",
+      "claim": "On 28 September the live board held 423 cards.",
+      "source_url": "https://marketlube.in/case-studies/reelsbuddy",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts (const reelsbuddy, about lines 4177 to 4470)",
+      "quote": "{ value: \"423\", label: \"cards on the live production board\", source: \"ReelsBuddy ERP · Projects\", asOf: CHECKED }",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP3-12",
+      "section": "How do you deliver",
+      "label": "ours",
+      "claim": "We built ReelsBuddy's ERP; the case study shows it module by module.",
+      "source_url": "https://marketlube.in/case-studies/reelsbuddy",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts (const reelsbuddy, about lines 4177 to 4470)",
+      "quote": "Marketlube built ReelsBuddy's entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports, in one phone-first web app.",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP3-13",
+      "section": "How do you hire for volume",
+      "label": "ours (dashboards)",
+      "claim": "ReelsBuddy hires salespeople, scriptwriters, videographers, video editors and project coordinators, and each role maps to a lane on the board or to the sales list.",
+      "source_url": "docs/research/reelsbuddy.md (our ERP dashboards, screenshots of 28 Sep 2026)",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/research/reelsbuddy.md",
+      "quote": "Applying for. Roles seen: Sales, Video Editor, Scriptwriter, Videographer, Project Coordinator",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "claim_before_fc": "ReelsBuddy hires for five roles: sales, scriptwriter, videographer, video editor and project coordinator.",
+      "notes": "Fact-check 8 Oct: the five are the roles seen in the hiring screenshot (50 of 706 applications shown), so the post no longer says ReelsBuddy hires for exactly five roles."
+    },
+    {
+      "id": "CP3-14",
+      "section": "How do you hire for volume",
+      "label": "ours (case study)",
+      "claim": "Public application links for each role feed one pipeline with experience, availability, expected pay and portfolio, and a one-tap call or WhatsApp; 706 applications on 28 September 2026.",
+      "source_url": "https://marketlube.in/case-studies/reelsbuddy",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts (const reelsbuddy, about lines 4177 to 4470)",
+      "quote": "Public application links per role feed one pipeline with experience, availability, expected pay, portfolio and one-tap call or WhatsApp. ... { value: \"706\", label: \"job applications\" ... }",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP3-15",
+      "section": "How do you hire for volume",
+      "label": "public (Indeed)",
+      "claim": "Indeed's average for a video editor in Calicut: ₹17,973 a month, 77 salaries reported, last updated March 2024.",
+      "source_url": "https://in.indeed.com/career/video-editor/salaries/Calicut--Kerala",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/indeed-video-editor.html",
+      "quote": "The average salary for a video editor is ₹17,973 per month in Calicut, Kerala. 77 salaries reported, updated at 28 March 2024",
+      "read": "2026-10-07 19:37 IST",
+      "source_url_before_fc": "https://in.indeed.com/career/video-editor/salaries/Kozhikode--Kerala",
+      "recheck": "2026-10-08 12:04 IST: unchanged (Indeed 301-redirects the Kozhikode URL to Calicut--Kerala; the post now links the Calicut URL)",
+      "recheck_file": "scratchpad/consult/factcheck/src-1008/indeed-video-editor.html"
+    },
+    {
+      "id": "CP3-16",
+      "section": "How do you hire for volume",
+      "label": "public (Indeed)",
+      "claim": "Indeed's average for a graphic designer in Calicut: ₹18,605 a month, 232 salaries, April 2024.",
+      "source_url": "https://in.indeed.com/career/graphic-designer/salaries/Calicut--Kerala",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/indeed-graphic-designer.html",
+      "quote": "The average salary for a graphic designer is ₹18,605 per month in Calicut, Kerala. 232 salaries reported, updated at 3 April 2024",
+      "read": "2026-10-07 19:37 IST",
+      "source_url_before_fc": "https://in.indeed.com/career/graphic-designer/salaries/Kozhikode--Kerala",
+      "recheck": "2026-10-08 12:04 IST: unchanged (Indeed 301-redirects the Kozhikode URL to Calicut--Kerala; the post now links the Calicut URL)",
+      "recheck_file": "scratchpad/consult/factcheck/src-1008/indeed-graphic-designer.html"
+    },
+    {
+      "id": "CP3-17",
+      "section": "How do you hire for volume",
+      "label": "public (law)",
+      "claim": "Under the Code on Social Security, 2020, ESI applies once an establishment employs 10 or more people and provident fund once it employs 20 or more.",
+      "source_url": "https://prsindia.org/files/bills_acts/acts_parliament/2020/Code%20On%20Social%20Security,%202020.pdf",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/code-ss-2020.pdf (text: code-ss-2020.txt)",
+      "quote": "THE FIRST SCHEDULE ... III Employees' Provident Fund: Every establishment in which twenty or more employees are employed. IV Employees' State Insurance Corporation: Every establishment in which ten or more persons are employed other than a seasonal factory",
+      "read": "2026-10-07 19:42 IST",
+      "notes": "The Code is in force: EPFO's FAQ of Sep 2026 and S.O. 5109(E) both cite Chapter III of the Code."
+    },
+    {
+      "id": "CP3-18",
+      "section": "How do you keep every lead",
+      "label": "ours (case study; dashboards)",
+      "claim": "ReelsBuddy's list held 5,408 leads by 28 September 2026; leads from 1 to 28 September were up 32% on the same days of August.",
+      "source_url": "https://marketlube.in/case-studies/reelsbuddy",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts (const reelsbuddy, about lines 4177 to 4470)",
+      "quote": "{ value: \"5,408\", label: \"leads handled, all time\", source: \"ReelsBuddy ERP · Leads\" } ; reelsbuddy.md: \"Leads +32% and deals +11% vs the same days of August\"",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "Spec §1 rule 8 lists 'leads up 32%'."
+    },
+    {
+      "id": "CP3-19",
+      "section": "How do you keep every payment",
+      "label": "ours (dashboards)",
+      "claim": "At ReelsBuddy, advances and balances are logged as receipts against each deal, and the payment still due shows on the job's card.",
+      "source_url": "docs/research/reelsbuddy.md (our ERP dashboards, screenshots of 28 Sep 2026)",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/research/reelsbuddy.md",
+      "quote": "4,541 payment receipts (2,787 advance + 1,754 balance) ... A payment chip (\"₹999 due\", \"₹12K due\"), so production and collections live on the same card.",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "The receipt count itself is not printed (not in spec §1 rule 8's list)."
+    },
+    {
+      "id": "CP3-20",
+      "section": "Where does AI save hours",
+      "label": "ours (xale.in's description)",
+      "claim": "Xale CRM, built by the team behind Marketlube, has an assistant that works this way: Xale AI answers from a team's own leads, deals and follow-ups by chat or in a live voice call in Malayalam or English, and drafts automations from plain words for a person to preview and save, as xale.in describes it (read on 8 October 2026).",
+      "source_url": "https://www.xale.in/ai-crm",
+      "source_file": "scratchpad/consult/factcheck/src-1008/xale-ai-crm.html",
+      "quote": "talk to Xale AI in a live voice call in Malayalam or English or ask it by chat, have it run your reports and draft automations from plain words ... It answers from the workspace's own leads, deals, follow-ups, pipeline, calls, recordings and team ... and drafts an automation into the builder from a plain-words description for you to preview and save.",
+      "read": "2026-10-08 12:04 IST (page now 'Updated 8 October 2026 · By Arjun CV, Founder, CTO & Director'; every quoted phrase still on it)",
+      "notes": "Page 'Updated 25 September 2026 · By Arjun CV, Founder, CTO & Director'. 'Built by the team behind Marketlube': spec §1 rule 6 and the Xale case study.",
+      "claim_before_fc": "Xale AI, the assistant in Xale CRM, built by the team behind Marketlube, answers from a team's own leads, deals and follow-ups by chat or in a live voice call in Malayalam or English, and drafts automations from plain words for a person to preview and save, as xale.in describes it (read on 7 October 2026)."
+    },
+    {
+      "id": "CP3-21",
+      "section": "Where does AI save hours",
+      "label": "ours (our post)",
+      "claim": "Our guides go further, with a 30-day pilot plan.",
+      "source_url": "https://marketlube.in/blog/ai-agents-for-business",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/ai-agents-for-business.md",
+      "quote": "## A 30-day pilot plan",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP3-22",
+      "section": "clinics, institutes and agencies",
+      "label": "ours (our posts); worked examples",
+      "claim": "Healthcare advertising rules limit what a clinic package can promise (our clinic marketing guide covers them); our education calendar shows when Kerala's peaks come. The table is worked examples, not client results.",
+      "source_url": "https://marketlube.in/blog/clinic-marketing-kerala ; https://marketlube.in/blog/education-marketing-calendar-kerala",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/clinic-marketing-kerala.md ; education-marketing-calendar-kerala.md",
+      "quote": "## What rules limit how clinics can market in Kerala? ... ## When do Kerala families search for admissions?",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP3-23",
+      "section": "closing",
+      "label": "ours (offer)",
+      "claim": "One paid hour, online or at our Calicut office, free for Marketlube clients, with a written action plan within 24 hours.",
+      "source_url": "docs/research/consultant-founder-answers-2026-10-07.md (round 2, about 18:40 IST)",
+      "source_file": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+      "quote": "consultation is not free. its paid. However for clients, its free. Also, it can be 1 hour session. online and offline will work. ... After the session they will get an action plan with steps to implement in their business within 24 hours after completing the session.",
+      "read": "2026-10-07 (founder, rounds 1 and 2)",
+      "notes": "Spec §0 'The paid hour'. The fragment #topic-scaling routes to Althameem (spec §5.3)."
+    }
+  ],
+  "fact_check": {
+    "checker": "independent fact-checker, consultant workflow (posts CP6, CP7, CP3, CP4)",
+    "runs": [
+      "2026-10-07 20:41 to 20:49 IST: first pass. Sources saved in scratchpad/consult/factcheck/src (log factcheck/fetch-log.tsv) and a validator copy built (factcheck/val-fc); the run stopped before any edit, so nothing was lost: its copies are kept and this pass builds on them.",
+      "2026-10-08 12:00 to 12:45 IST: resumed. Every external source re-opened (scratchpad/consult/factcheck/src-1008, log factcheck/fetch-log-1008.tsv; Meta pages with a crawler user agent, two of them re-read with ?locale=en_US because they were served in Malayalam), client facts checked against the release-20 worktree, fixes applied, all checks re-run."
+    ],
+    "repo_checked": "release-20 worktree at 86ee5e9 (8 Oct 2026 11:50 IST; includes f09caac, the fix/accuracy-21 merge with 4950305 'HSC: we built its first store, on Shopify' and 1e22483 'ReelsBuddy: 3,000+ videos so far'), read only: src/content/case-studies.ts, src/content/projects/real.ts, docs/CONSENT-REGISTER.md, src/content/services.ts, src/content/locations.ts, src/content/industries/part-1.ts, docs/research/reelsbuddy.md and the posts the draft cites.",
+    "writer_version": "scratchpad/consult/factcheck/pre-fc-backup/how-to-scale-a-service-business.md (and .evidence.json), untouched",
+    "sources_reread": [
+      {
+        "url": "https://in.indeed.com/career/video-editor/salaries/Kozhikode--Kerala",
+        "final_url": "https://in.indeed.com/career/video-editor/salaries/Calicut--Kerala",
+        "read": "2026-10-08 12:04 IST",
+        "status": "301, then 200",
+        "result": "confirmed: ₹17,973 per month in Calicut, Kerala; 77 salaries reported, updated at 28 March 2024 (same as 7 Oct)."
+      },
+      {
+        "url": "https://in.indeed.com/career/graphic-designer/salaries/Kozhikode--Kerala",
+        "final_url": "https://in.indeed.com/career/graphic-designer/salaries/Calicut--Kerala",
+        "read": "2026-10-08 12:04 IST",
+        "status": "301, then 200",
+        "result": "confirmed: ₹18,605 per month; 232 salaries reported, updated at 3 April 2024 (same as 7 Oct)."
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_parliament/2020/Code%20On%20Social%20Security,%202020.pdf",
+        "title": "The Code on Social Security, 2020 (PRS copy)",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "file": "scratchpad/consult/factcheck/src-1008/code-ss-2020.pdf",
+        "result": "confirmed, First Schedule: provident fund, every establishment with twenty or more employees; ESI, every establishment with ten or more persons other than a seasonal factory; gratuity and maternity benefit, every shop or establishment with ten or more employees. The Code is in force: S.O. 5109(E) of 17 Sep 2026 is issued under it."
+      },
+      {
+        "url": "https://www.xale.in/ai-crm",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "file": "scratchpad/consult/factcheck/src-1008/xale-ai-crm.html",
+        "result": "confirmed: a live voice call in Malayalam or English, or chat; answers from the workspace's own leads, deals and follow-ups; drafts an automation from plain words for you to preview and save. The page is now 'Updated 8 October 2026 · By Arjun CV'."
+      },
+      {
+        "url": "https://www.xale.in/authors/fidal-p, /authors/althameem-ali, /authors/arjun-cv",
+        "read": "2026-10-08 12:21 IST",
+        "status": 200,
+        "result": "confirmed: all three are 'Founder' of Xale Private Limited, so 'two of Xale's three founders' holds."
+      },
+      {
+        "url": "https://reelsbuddy.co.in/pricing (through r.jina.ai; not linked in the post)",
+        "read": "2026-10-08 12:15 IST",
+        "status": 200,
+        "file": "scratchpad/consult/factcheck/src-1008/reelsbuddy-pricing.jina.md",
+        "result": "confirmed: Shoot Starter ₹999+ (shoot only); Shoot & Edit ₹1,999+ (free models); Standard ₹2,999+ (paid model); Premium ₹4999+. 'A full video, with presenter, script, shoot and edit' is the founder's framing of the ₹1,999 tier, as the case study prints it."
+      }
+    ],
+    "client_and_own_facts": [
+      {
+        "fact": "ReelsBuddy: a Marketlube company, based in Calicut; 3,000+ videos so far; the public menu; cards with job ID, deadline, presenter and payment due; 423 cards, 706 applications, 5,408 leads (28 Sep 2026); 1 to 28 Sep 2026: 288 deals, 389 videos (+28%), leads +32%; the ERP we built",
+        "checked_against": "case-studies.ts reelsbuddy (facts 'ReelsBuddy, a Marketlube company', 'Based at HiLITE Business Park, Calicut'; summary, chapters, stats, honesty note); docs/research/reelsbuddy.md (lines 22, 349 to 365, 369 to 380, 421 to 431, 649 to 659); CONSENT-REGISTER §2; spec §1 rule 8",
+        "result": "matches; no money figure; no client or staff name; never '500+ videos a month'"
+      },
+      {
+        "fact": "A pack of three SaaS explainer videos from ₹10,000, the only fixed price we publish",
+        "checked_against": "services.ts (SAAS_PACK, line 496 'A pack of three videos starts at ₹10,000'); CONSENT-REGISTER §6 ('No other fixed price is published')",
+        "result": "matches"
+      },
+      {
+        "fact": "Our posts cited (clinic rules, education calendar, 30-day pilot, ERP comparison, CRM lessons, WhatsApp CRM, enquiries to admissions)",
+        "checked_against": "the files in release-20",
+        "result": "all exist and say what the post says"
+      }
+    ],
+    "changes": [
+      {
+        "where": "front matter",
+        "old": "date: \"2026-10-09\"",
+        "new": "date: \"2026-10-11\"",
+        "why": "spec §8.1: CP3 is R+2, Sun 11 Oct, provisional on the pages deploying Fri 9 Oct"
+      },
+      {
+        "where": "quick answer",
+        "old": "3,000+ videos so far (our count, October 2026)",
+        "new": "3,000+ videos so far (reported by our team, October 2026)",
+        "why": "the site's label since 7 Oct 2026: the ReelsBuddy case study (release-20, 1e22483), CONSENT-REGISTER §2 and five live posts all print '3,000+ videos so far (reported by our team)', one with ', October 2026'; the figure is the founder's report, not a count, so 'our count' was the wrong label"
+      },
+      {
+        "where": "'How do you hire for volume?'",
+        "old": "ReelsBuddy hires for five roles: sales, scriptwriter, videographer, video editor and project coordinator. Each maps to a lane on the board or the sales list, so a new hire knows exactly which cards are theirs.",
+        "new": "ReelsBuddy hires salespeople, scriptwriters, videographers, video editors and project coordinators, and each role maps to a lane on the board or to the sales list, so a new hire knows exactly which cards are theirs.",
+        "why": "the five come from one screenshot of the hiring list ('Roles seen', 50 of 706 shown), so 'five roles' claimed more than the record shows"
+      },
+      {
+        "where": "'How do you hire for volume?', Indeed links",
+        "old": "https://in.indeed.com/career/{video-editor,graphic-designer}/salaries/Kozhikode--Kerala",
+        "new": "https://in.indeed.com/career/{video-editor,graphic-designer}/salaries/Calicut--Kerala",
+        "why": "Indeed 301-redirects the Kozhikode URLs to these; figures unchanged"
+      },
+      {
+        "where": "'Where does AI save hours?'",
+        "old": "Xale AI, the assistant in Xale CRM, built by the team behind Marketlube, works this way: it answers … (read on 7 October 2026).",
+        "new": "Xale CRM, built by the team behind Marketlube, has an assistant that works this way: Xale AI answers … (read on 8 October 2026).",
+        "why": "'built by the team behind Marketlube' could be read as describing Xale AI, which xale.in credits to Arjun CV (spec §1 rules 5 and 6); xale.in/ai-crm was updated on 8 Oct, so it is dated by today's read"
+      }
+    ],
+    "unverified": [
+      "The ReelsBuddy dashboard counts are internal (screenshots of 28 Sep 2026, recorded in docs/research/reelsbuddy.md and the case study); they weren't re-read live.",
+      "'One ID for every deal' is an inference: the highest September job ID (SEP26-288) equals the 288 deals sold (reelsbuddy.md calls it 'internally consistent'); spec §8.3 states it as fact, and our team, which built the ERP, can confirm it.",
+      "'3,000+ videos so far' is the founder's report of 7 Oct 2026 (the ERP showed 3,775 videos on sold deals on 28 Sep); reelsbuddy.co.in still shows older figures, which the post doesn't use."
+    ],
+    "checks": {
+      "validator": "✓ 2,304 validator words, 17 internal links, first money link (/services/custom-software-development) at word 107, /business-consultation at about word 161 (under spec's 200); scheduled 2026-10-11 09:00 IST; links to CP4 (17 Oct), B3 (14 Oct) and CP1 (15 Oct) show as plain text until those go public. node scripts/validate-posts.mjs in scratchpad/consult/factcheck/val-fc: release-20's scripts and its 72 posts (refreshed 8 Oct 12:2x), plus spec §6.3's 10 routes and §6.2's consultation-fragment check, BLOG_NOW=2026-10-08T12:30+05:30; node scripts/check-dashes.mjs on the four files.",
+      "dashes": "check-dashes: no em dash or spaced en dash",
+      "lint_emulation": "no HSC mention; free-consultation: nothing; no 'studio', no '500+', no 'ERP' or 'CRM' in the title or keyword (title 40, description 157 characters)",
+      "overlap": "no near-copy: the longest runs shared with live posts are short fixed phrases (12 words with coaching-centre-marketing-strategy, 11 with low-code-vs-custom-software); none with A12, B13, C6, C8, N3 or the CRM posts; no duplicate H2. The 89 words shared with CP4 are the fixed closing and disclosure.",
+      "words": "2,241 readable words",
+      "tools": "scratchpad/consult/factcheck/tools: qcheck.py (quote search on the saved text), lint_fc.py (spec §6.1 rules 4 to 6 plus the never-lists), overlap.py (shared 8-word runs with the 72 live posts and the other drafts); checks-cp6.json, checks-cp7.json, checks-cp7b.json, checks-cp34.json hold every phrase searched."
+    },
+    "consent_rows_before_merge": [
+      "CONSENT-REGISTER §7, CP3 row (spec §6.10), listing Xale (ours) as well, since the post describes Xale AI",
+      "CONSENT-REGISTER §6: add CP3 to 'Posts that print the price' (it prints the ₹10,000 pack, as 'the only fixed price we publish')",
+      "Don't apply spec §6.10's rewording of the §2 ReelsBuddy row to '(our count; …)': the row already reads '3,000+ videos so far (reported by our team …)', which the post now matches"
+    ],
+    "verdict": "Ready. The writer's blocker is cleared: the ReelsBuddy case study in release-20 already says '3,000+ videos so far' (1e22483). Merge once the consent rows are in and /business-consultation ships (closing link #topic-scaling passes the §6.2 check)."
+  },
+  "date_field_fc": "2026-10-11 set at the fact-check, 8 Oct 2026 (spec §8.1's Sun 11 Oct, provisional on the pages deploying Fri 9 Oct; move it if R moves)"
+}

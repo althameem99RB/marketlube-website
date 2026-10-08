@@ -157,12 +157,16 @@ export default function AboutPage() {
 
       {/* 5 — The founders (real names + titles, no photos or invented bios) + the five crafts */}
       <Crew
-        founders={FOUNDERS.map(({ key, name, alternateName, jobTitle, url, page }) => ({
+        founders={FOUNDERS.map(({ key, name, alternateName, jobTitle, url, page, consultTitle }) => ({
           key,
           name,
           alternateName,
           jobTitle,
           href: page ? url : undefined,
+          // consultant spec §7.7: "AI consultant and SEO expert" / "Digital marketing consultant" (the registry's
+          // consulting title without its place), and the booking link to the person page's consult section
+          consultTitle: consultTitle?.replace(/ in Kerala$/, ""),
+          consultHref: page && consultTitle ? `${url}#consult` : undefined,
         }))}
       />
 

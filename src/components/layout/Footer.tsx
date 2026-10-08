@@ -172,6 +172,8 @@ export function Footer() {
                 { href: "/case-studies", label: "Case studies" },
                 { href: "/ai-videos", label: "AI videos" },
                 { href: "/about", label: "About" },
+                // the paid hour with either co-founder or both (consultant release)
+                { href: "/business-consultation", label: "Consultations" },
                 { href: "/blog", label: "Blog" },
                 { href: "/careers", label: "Careers" },
                 { href: "/contact", label: "Contact" },

@@ -1,0 +1,380 @@
+{
+  "post": "how-to-scale-a-small-business",
+  "spec_id": "CP4",
+  "title": "How to Scale a Small Business in India",
+  "byline": "althameem-ali",
+  "written": "2026-10-07",
+  "research_note": "Results for the target query, read 7 Oct 2026: Brave Search with India selected, 20:25 IST (postwork/serp-brave-in.json): ValueSelling, Reddit r/smallbusiness, The Small Business Expo, Rippling, OnePageCRM, Tony Robbins, Concord Leadership Group, Upwork, Pursuit Lending, Shopify: all US-led, none with Indian thresholds or rules. The session's web search (US index, about 19:58 IST, types only) gave the same family (Upwork, Skynova, OnePageCRM, Pursuit Lending, LinkedIn's guide, a US SBDC); LinkedIn's guide was read (no date, no statistics). For the India form: an exam-prep site, YourStory (2020), Credlix and Godrej Capital lenders' blogs. CP4's first-party and India-specific element: the 10- and 20-employee lines of the Code on Social Security, the new EPF ceiling, the MSMED Act's 45-day rule with MSME Samadhaan's dashboard count, TReDS and CGTMSE, plus our labelled client and own-brand evidence.",
+  "not_used": "Udyam registration totals (only news reports and secondary pages were readable today; the official dashboard and the Lok Sabha PDF timed out); Section 43B(h) of the Income-tax Act (the Income-tax Act, 2025 now applies and its section number was not verified); GST e-invoicing thresholds (not needed); Marketlube's own project or brand counts (spec: the lint recounts them site-wide); any HSC price, revenue, cost per unit or platform; any per-day Clarix figure.",
+  "claims": [
+    {
+      "id": "CP4-01",
+      "section": "disclosure",
+      "label": "ours; public (xale.in)",
+      "claim": "ReelsBuddy is a Marketlube company, our co-founders are two of Xale's three founders, and one brand below is part-owned by the author.",
+      "source_url": "https://www.xale.in/authors/fidal-p ; https://www.xale.in/authors/althameem-ali",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consultant/crit-https___www_xale_in_authors_fidal-p.html",
+      "quote": "Fidal P is Founder, Sales Head and Director of Xale Private Limited, the company behind Xale CRM, based in Kozhikode, Kerala, India.",
+      "read": "2026-10-07 17:31 IST (saved copy; spec re-read 18:42 IST)",
+      "notes": "HSC part-ownership: founder answers round 1, 'im a small partner in the company'."
+    },
+    {
+      "id": "CP4-02",
+      "section": "Demand",
+      "label": "Meta's count (CONSENT-REGISTER §8)",
+      "claim": "Clarix Education, a Kerala college-guidance brand, 2026 season: lead-form ads launched in February brought enquiries at ₹120 each; those launched in May, as the results season approached, cost ₹374 an enquiry (Meta's count, on the ads that brought enquiries in). One account's season isn't a rule.",
+      "source_url": "https://marketlube.in/case-studies/clarix ; docs/CONSENT-REGISTER.md §8",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts (CLARIX_ADS, lines 984 to 985; chapter text line 1269)",
+      "quote": "Counting, as above, only the ads that brought enquiries in, lead-form ads launched in February cost ₹120 an enquiry and those launched in May ₹374",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "Spec §6.10 §8 row for CP4: 'February ₹120 against May ₹374 an enquiry'. 'Kerala college-guidance brand' is the case study's tagline. No per-day figure. The word 'launched' is about Clarix's ads and sits more than 400 characters from the HSC paragraph.",
+      "claim_before_fc": "Clarix Education, a Kerala college-guidance brand, 2026 season: lead-form ads launched in February brought enquiries at ₹120 each, against ₹374 for those launched in May, counting only the ads that brought enquiries in (Meta's count).",
+      "also_source": "/blog/edtech-marketing-strategy-india (live): '... with ads launched in February at ₹120 and in May at ₹374, as the results season approached.'; /blog/education-consultancy-marketing-strategy: 'Costs can climb as decisions approach.'; /blog/education-marketing-case-studies: 'this is one account's season, not a rule'"
+    },
+    {
+      "id": "CP4-03",
+      "section": "Demand",
+      "label": "reported by our team",
+      "claim": "VONA School of Design, a new design school in Calicut: we helped make the offer stronger with GCC placements and ran its Meta ads on video creatives we made; our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend in a 45-day sprint.",
+      "source_url": "https://marketlube.in/case-studies/vona-school-of-design",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts (const vona, line 1919)",
+      "quote": "In a 45-day sprint, from mid-July to the end of August 2026, we ran its Meta ads on video creatives we made, and helped the VONA team make its offer stronger with GCC placements for students who enrol. Our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend.",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP4-04",
+      "section": "Delivery",
+      "label": "reported by our team; dashboards (28 Sep 2026)",
+      "claim": "ReelsBuddy has made 3,000+ videos so far (reported by our team, October 2026); from 1 to 28 September 2026 it sold 389 videos, up 28% on the same days of August, on a menu that starts at ₹999.",
+      "source_url": "docs/research/consultant-founder-answers-2026-10-07.md (round 2, about 18:40 IST)",
+      "source_file": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+      "quote": "Reelsbuddy did over 3000 videos so far. ... (reelsbuddy.md: \"~390 videos sold in September alone (+28% vs Aug)\"; reelsbuddy.co.in/pricing: \"Shoot Starter ₹999+\")",
+      "read": "2026-10-07 (founder); repo read 19:30 to 20:30 IST; reelsbuddy.co.in read 20:2x IST",
+      "notes": "Spec §1 rule 8 wording and counts.",
+      "claim_before_fc": "ReelsBuddy has made 3,000+ videos so far (our count, October 2026); from 1 to 28 September 2026 it sold 389 videos, up 28% on the same days of August, on a menu that starts at ₹999."
+    },
+    {
+      "id": "CP4-05",
+      "section": "People",
+      "label": "public (law)",
+      "claim": "Under the Code on Social Security, 2020, ESI, gratuity and maternity benefit apply to a shop or establishment once it employs 10 or more people, and provident fund once it employs 20 or more.",
+      "source_url": "https://prsindia.org/files/bills_acts/acts_parliament/2020/Code%20On%20Social%20Security,%202020.pdf",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/code-ss-2020.pdf (text: code-ss-2020.txt)",
+      "quote": "III Employees' Provident Fund: Every establishment in which twenty or more employees are employed. IV Employees' State Insurance Corporation: Every establishment in which ten or more persons are employed other than a seasonal factory ... V Gratuity ... (b) every shop or establishment in which ten or more employees are employed, or were employed, on any day of the preceding twelve months ... VI Maternity Benefit ... (b) to every shop or establishment in which ten or more employees are employed, or were employed, on any day of the preceding twelve months",
+      "read": "2026-10-07 19:42 IST"
+    },
+    {
+      "id": "CP4-06",
+      "section": "People",
+      "label": "public (ESIC)",
+      "claim": "ESI costs the employer 3.25% of wages for staff earning up to ₹21,000 a month.",
+      "source_url": "https://esic.gov.in/contribution",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/esic-contribution.html",
+      "quote": "Currently, the employee's contribution rate (w.e.f. 01.07.2019) is 0.75% of the wages and that of employer's is 3.25% of the wages paid/payable ... (coverage page:) The existing wage limit for coverage under the Act, effective from 01.01.2017, is Rs.21,000/- per month (Rs.25,000/- per month in the case of Persons with Disability).",
+      "read": "2026-10-07 19:39 and 19:40 IST"
+    },
+    {
+      "id": "CP4-07",
+      "section": "People",
+      "label": "public (Gazette; EPFO)",
+      "claim": "For provident fund, the employer pays 12% of PF wages plus 1% for insurance and charges, on wages up to ₹25,000 a month since 17 September 2026.",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/276299.pdf",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/egazette-276299.pdf",
+      "quote": "S.O. 5109(E).[em dash] ... the Central Government hereby notifies rupees twenty-five thousand (₹25,000) per month as the wage ceiling for the purposes of Chapter III of the said Code, with effect from the date of publication of this notification in the Official Gazette. [Gazette of India Extraordinary No. 4918, 17 September 2026] ; EPFO FAQ Q13: Employer Share EPS (8.33%) · EPF (3.67%) · EDLI Contribution (0.5%) · EPF Admin Charges (0.5%)",
+      "read": "2026-10-07 19:39 and 19:41 IST",
+      "notes": "EPFO's FAQ also notes a minimum administrative charge of ₹500 a month per establishment with a contributing member (not printed)."
+    },
+    {
+      "id": "CP4-08",
+      "section": "Cash",
+      "label": "ours (dashboards)",
+      "claim": "ReelsBuddy logs advances and balances as receipts against each deal.",
+      "source_url": "docs/research/reelsbuddy.md (our ERP dashboards, screenshots of 28 Sep 2026)",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/research/reelsbuddy.md",
+      "quote": "4,541 payment receipts (2,787 advance + 1,754 balance)",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "Count not printed."
+    },
+    {
+      "id": "CP4-09",
+      "section": "Cash",
+      "label": "public (MSME Samadhaan)",
+      "claim": "Under the MSMED Act, a buyer who doesn't pay a micro or small supplier within 45 days of accepting the goods or services owes compound interest at three times the RBI's bank rate, and a supplier with Udyam registration can file a claim.",
+      "source_url": "https://samadhaan.msme.gov.in/MyMsme/MSEFC/MSEFC_Welcome.aspx",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/samadhaan.html",
+      "quote": "The buyer is liable to pay compound interest with the monthly rests to the supplier on the amount at the three times of the bank rate notified by RBI in case he does not make payment to the supplier for his supplies of goods or services within 45 days of the acceptance of the goods/service rendered. (Section 16) ... Any Micro or small enterprise having valid Udyam Registration can apply.",
+      "read": "2026-10-07 19:48 IST"
+    },
+    {
+      "id": "CP4-10",
+      "section": "Cash",
+      "label": "public count (MSME Samadhaan dashboard)",
+      "claim": "Its dashboard showed 2,56,892 applications from micro and small enterprises when we read it on 7 October 2026; new claims now go to the MSME ODR portal.",
+      "source_url": "https://samadhaan.msme.gov.in/MyMsme/MSEFC/MSEFC_Welcome.aspx",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/samadhaan.html",
+      "quote": "\"You are requested to file your delayed payment application at the MSME ODR Portal. All new delayed payment applications will now be filed at the MSME ODR Portal which can be accessed at: https://odr.msme.gov.in/ ... 2,56,892 Applications filed by MSEs",
+      "read": "2026-10-07 19:48 IST",
+      "notes": "odr.msme.gov.in answered 200 at 19:49 IST (title 'MSME - ODR').",
+      "recheck": "2026-10-08 12:04 IST: the dashboard still reads '2,56,892 Applications filed by MSEs'; the post's 'when we read it on 7 October 2026' stays accurate"
+    },
+    {
+      "id": "CP4-11",
+      "section": "Cash",
+      "label": "public (Gazette)",
+      "claim": "Since 1 April 2025, micro means up to ₹2.5 crore of investment and ₹10 crore of turnover, and small up to ₹25 crore and ₹100 crore.",
+      "source_url": "https://egazette.gov.in/WriteReadData/2025/261838.pdf",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/egazette-261838.pdf",
+      "quote": "S.O. 1364(E).[em dash] ... (i) in clause (i),- (a) for the words \"one crore\", the words \"two crore and fifty lakh\" shall be substituted; (b) for the words \"five crore\", the words \"ten crore\" shall be substituted; (ii) in clause (ii),- (a) for the words \"ten crore\", the words \"twenty five crore\" ...; (b) for the words \"fifty crore\", the words \"one hundred crore\" ... 2. This notification shall come into force with effect from the 1st day of April, 2025.",
+      "read": "2026-10-07 19:48 IST",
+      "notes": "Amends S.O. 2119(E) of 26 June 2020 (investment in plant and machinery or equipment; turnover). No later amendment was found in today's search."
+    },
+    {
+      "id": "CP4-12",
+      "section": "Cash",
+      "label": "public (RBI)",
+      "claim": "On TReDS, an MSME can have an accepted invoice from a corporate, a government department or a PSU financed before the due date, and the financing is without recourse to the MSME.",
+      "source_url": "https://rbi.org.in/Scripts/FAQView.aspx?Id=132",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/rbi-treds-faq.html",
+      "quote": "TReDS is an electronic platform for facilitating the financing / discounting of trade receivables of Micro, Small and Medium Enterprises (MSMEs) through multiple financiers. These receivables can be due from corporates and other buyers, including Government Departments and Public Sector Undertakings (PSUs). ... Acceptance of the FU by the counterparty ... Payment by the buyer to the financier on the due date. ... The transactions processed under TReDS are \"without recourse\" to the MSMEs.",
+      "read": "2026-10-07 19:49 IST",
+      "notes": "FAQ dated 1 Jan 2020; RBI site 'last updated' 7 Oct 2026."
+    },
+    {
+      "id": "CP4-13",
+      "section": "Cash",
+      "label": "public (CGTMSE)",
+      "claim": "CGTMSE doesn't lend; it guarantees loans that its member banks and lenders give micro and small enterprises without collateral or a third-party guarantee, and its site says the ceiling of guarantee cover is now ₹10 crore.",
+      "source_url": "https://www.cgtmse.in/",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/cgtmse.html",
+      "quote": "Ceiling of guarantee coverage increased to ₹10 crore ... CGTMSE has been instrumental in providing guarantee cover to collateral and/or third party guarantee free credit facilities extended by eligible Member Lending Institution [MLIs] to MSEs. ... Important Note: CGTMSE does not provide any financial assistance. It only gives guarantees for the collateral/ third party guarantee free assistance provided by its Member Lending Institutions viz. Banks/ RRBs/ select financial institutions.",
+      "read": "2026-10-07 19:49 IST",
+      "recheck": "2026-10-08 12:04 IST: unchanged ('Ceiling of guarantee coverage increased to ₹10 crore'; 'CGTMSE does not provide any financial assistance')"
+    },
+    {
+      "id": "CP4-14",
+      "section": "How do you make the business systematic",
+      "label": "Xale's own figures (fixed wording)",
+      "claim": "Xale, the CRM built by the team behind Marketlube, has 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026).",
+      "source_url": "scratchpad/consult/spec.md (final build spec, 7 Oct 2026)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/spec.md",
+      "quote": "Xale's figures only in the fixed wording: \"1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026)\". Xale is \"built by the team behind Marketlube\", never \"owned by Marketlube\".",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "Spec §1 rule 6; CONSENT-REGISTER §2 (V1 row)."
+    },
+    {
+      "id": "CP4-15",
+      "section": "How do you make the business systematic",
+      "label": "ours (case study)",
+      "claim": "The ReelsBuddy case study shows the ERP we built for our own brand.",
+      "source_url": "https://marketlube.in/case-studies/reelsbuddy",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts (const reelsbuddy, about lines 4177 to 4470)",
+      "quote": "Marketlube built ReelsBuddy's entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports, in one phone-first web app.",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP4-16",
+      "section": "How does it differ by business type",
+      "label": "reported by our team",
+      "claim": "In 30 days on its first store, which our team built on Shopify, The Healthy Sugar Company sold 1,000+ units of its 100 g Healthy Sugar powder, while spending about ₹3,000 a day on ads (both reported by our team). We don't divide one by the other: both figures are approximate, and we can't say how many of the units came from the ads.",
+      "source_url": "scratchpad/consult/spec.md (final build spec, 7 Oct 2026)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/spec.md",
+      "quote": "The 30 days, in this wording or a sentence that keeps its shape: \"In 30 days on its first store, which our team built on Shopify, The Healthy Sugar Company sold 1,000+ units of its 100 g Healthy Sugar powder, while spending about ₹3,000 a day on ads (both reported by our team). We don't divide one by the other: both figures are approximate, and we can't say how many of the units came from the ads.\"",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "Founder, 7 Oct 2026 (round 1): 'it was originally done in shopify ... Ad spent was around 3K per day, we crossed 1000 unit sales, in 30 days. For their healthysugar powder, 100g variant ... HSC is okay with publishing'; round 2: 'we only made the shopify version'. Consent register row (spec §6.10 §1) must be in place before CP4 goes live. Lint rules hsc-disclosure and hsc-wording checked with lint_emul.py: OK."
+    },
+    {
+      "id": "CP4-17",
+      "section": "How does it differ by business type",
+      "label": "disclosure (verbatim)",
+      "claim": "Althameem Ali, who wrote this, is a small partner in The Healthy Sugar Company.",
+      "source_url": "scratchpad/consult/spec.md (final build spec, 7 Oct 2026)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/spec.md",
+      "quote": "In a post bylined Althameem: \"Althameem Ali, who wrote this, is a small partner in The Healthy Sugar Company.\"",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP4-18",
+      "section": "How does it differ by business type",
+      "label": "reported; public count",
+      "claim": "For TasHeel Moral Academy, an online academy, our team reports handling the strategy and business setup, and its Instagram grew on Malayalam reels from about 300 followers when we started (reported) to 39,064 on 29 September 2026 (public count).",
+      "source_url": "https://marketlube.in/case-studies/tasheel-moral-academy",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts (const tasheel, line 4783)",
+      "quote": "Our team reports the whole engagement: the strategy behind the academy's marketing, social media management, organic content creation and follower growth, videos, ads and business setup. The academy's Instagram grew on Malayalam reels, from about 300 followers when we started, as our team reports it, to 39,064 in Instagram's public profile data on 29 Sep 2026.",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)"
+    },
+    {
+      "id": "CP4-19",
+      "section": "FAQ: How long does scaling take?",
+      "label": "our experience (a range)",
+      "claim": "FAQ 'How long does scaling take?' now gives no duration: it depends on the limit being fixed; cash sets the pace; groundwork first; each step once the last has settled.",
+      "source_url": "none (our experience, labelled as such)",
+      "source_file": "",
+      "quote": "",
+      "read": "2026-10-07",
+      "notes": "Fact-check 8 Oct: 'about three to six months' had no source and wasn't the founder's word, so it was removed rather than printed as our experience.",
+      "claim_before_fc": "In our experience, the groundwork takes about three to six months, and each later step up needs a few months to settle."
+    },
+    {
+      "id": "CP4-20",
+      "section": "closing",
+      "label": "ours (offer)",
+      "claim": "One paid hour, online or at our Calicut office, free for Marketlube clients, with a written action plan within 24 hours.",
+      "source_url": "docs/research/consultant-founder-answers-2026-10-07.md (round 2, about 18:40 IST)",
+      "source_file": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+      "quote": "After the session they will get an action plan with steps to implement in their business within 24 hours after completing the session.",
+      "read": "2026-10-07 (founder, round 2)"
+    }
+  ],
+  "fact_check": {
+    "checker": "independent fact-checker, consultant workflow (posts CP6, CP7, CP3, CP4)",
+    "runs": [
+      "2026-10-07 20:41 to 20:49 IST: first pass. Sources saved in scratchpad/consult/factcheck/src (log factcheck/fetch-log.tsv) and a validator copy built (factcheck/val-fc); the run stopped before any edit, so nothing was lost: its copies are kept and this pass builds on them.",
+      "2026-10-08 12:00 to 12:45 IST: resumed. Every external source re-opened (scratchpad/consult/factcheck/src-1008, log factcheck/fetch-log-1008.tsv; Meta pages with a crawler user agent, two of them re-read with ?locale=en_US because they were served in Malayalam), client facts checked against the release-20 worktree, fixes applied, all checks re-run."
+    ],
+    "repo_checked": "release-20 worktree at 86ee5e9 (8 Oct 2026 11:50 IST; includes f09caac, the fix/accuracy-21 merge with 4950305 'HSC: we built its first store, on Shopify' and 1e22483 'ReelsBuddy: 3,000+ videos so far'), read only: src/content/case-studies.ts, src/content/projects/real.ts, docs/CONSENT-REGISTER.md, src/content/services.ts, src/content/locations.ts, src/content/industries/part-1.ts, docs/research/reelsbuddy.md and the posts the draft cites.",
+    "writer_version": "scratchpad/consult/factcheck/pre-fc-backup/how-to-scale-a-small-business.md (and .evidence.json), untouched",
+    "sources_reread": [
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_parliament/2020/Code%20On%20Social%20Security,%202020.pdf",
+        "title": "The Code on Social Security, 2020 (PRS copy)",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "file": "scratchpad/consult/factcheck/src-1008/code-ss-2020.pdf",
+        "result": "confirmed, First Schedule: provident fund, every establishment with twenty or more employees; ESI, every establishment with ten or more persons other than a seasonal factory; gratuity and maternity benefit, every shop or establishment with ten or more employees. The Code is in force: S.O. 5109(E) of 17 Sep 2026 is issued under it."
+      },
+      {
+        "url": "https://esic.gov.in/contribution",
+        "read": "2026-10-08 12:05 IST",
+        "status": 200,
+        "result": "confirmed: employer 3.25% of wages (w.e.f. 01.07.2019), employee 0.75%."
+      },
+      {
+        "url": "https://esic.gov.in/coverage",
+        "read": "2026-10-08 12:05 IST",
+        "status": 200,
+        "result": "confirmed: wage limit Rs.21,000 a month from 01.01.2017 (Rs.25,000 for persons with disability); factories with 10 or more persons."
+      },
+      {
+        "url": "https://egazette.gov.in/WriteReadData/2026/276299.pdf",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "result": "confirmed: S.O. 5109(E), 17 September 2026 (Gazette No. 4918), ₹25,000 a month as the wage ceiling for Chapter III of the Code, from publication."
+      },
+      {
+        "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2026/09/EPFO_Wage_Ceiling_FAQs.pdf",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "result": "confirmed: ceiling ₹15,000 to ₹25,000 under S.O. 5109(E); employer EPS 8.33% + EPF 3.67% (12%), EDLI 0.50% + admin charges 0.50% (1%)."
+      },
+      {
+        "url": "https://samadhaan.msme.gov.in/MyMsme/MSEFC/MSEFC_Welcome.aspx",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "result": "confirmed: compound interest at three times the RBI bank rate after 45 days of acceptance (Section 16); valid Udyam Registration; new applications go to the MSME ODR Portal; '2,56,892 Applications filed by MSEs' (same as 7 Oct)."
+      },
+      {
+        "url": "https://odr.msme.gov.in/",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "result": "loads ('MSME - ODR')."
+      },
+      {
+        "url": "https://egazette.gov.in/WriteReadData/2025/261838.pdf",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "result": "confirmed: S.O. 1364(E), 21 March 2025, in force from 1 April 2025: micro one crore to two crore fifty lakh and five crore to ten crore; small ten crore to twenty five crore and fifty crore to one hundred crore."
+      },
+      {
+        "url": "https://rbi.org.in/Scripts/FAQView.aspx?Id=132",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "result": "confirmed: receivables due from corporates and other buyers including Government Departments and PSUs; the buyer's acceptance; payment to the financier on the due date; 'without recourse' to the MSMEs."
+      },
+      {
+        "url": "https://www.cgtmse.in/",
+        "read": "2026-10-08 12:04 IST",
+        "status": 200,
+        "result": "confirmed: ceiling of guarantee coverage ₹10 crore; guarantees collateral- and third-party-guarantee-free credit from Member Lending Institutions; 'does not provide any financial assistance'."
+      }
+    ],
+    "client_and_own_facts": [
+      {
+        "fact": "Clarix: February ₹120 against May ₹374 an enquiry; 'when we ran Meta ads for Clarix'",
+        "checked_against": "case-studies.ts CLARIX_ADS and chapter text; CONSENT-REGISTER §8; spec §6.10 §8 CP4 row",
+        "result": "matches; no per-day figure; 'launched' sits more than 400 characters from 'Healthy Sugar'"
+      },
+      {
+        "fact": "VONA: a new design school in Calicut; offer made stronger with GCC placements; Meta ads on video creatives we made; 50+ admissions from ₹1.5 lakh in a 45-day sprint (reported)",
+        "checked_against": "case-studies.ts vona summary; CONSENT-REGISTER §1",
+        "result": "matches"
+      },
+      {
+        "fact": "ReelsBuddy: 3,000+ videos so far; 389 videos sold 1 to 28 Sep 2026, up 28%; menu from ₹999; advances and balances logged as receipts",
+        "checked_against": "case-studies.ts reelsbuddy; docs/research/reelsbuddy.md; reelsbuddy.co.in/pricing read 8 Oct 12:15 IST; spec §1 rule 8",
+        "result": "matches (label fixed, see changes)"
+      },
+      {
+        "fact": "Xale: 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), built by the team behind Marketlube; the Xale case study shows how it was built",
+        "checked_against": "spec §1 rule 6; CONSENT-REGISTER §2 and V1 row; FOUNDER-CHECKLIST R15-28 (the founder's figures, 4 Oct 2026); case-studies.ts xale (seo.description 'How the team behind Marketlube built Xale CRM')",
+        "result": "fixed wording verbatim"
+      },
+      {
+        "fact": "TasHeel: an online academy; our team reports strategy and business setup; about 300 followers at the start (reported) to 39,064 on 29 Sep 2026 (public count)",
+        "checked_against": "case-studies.ts tasheel summary and oneLiner; CONSENT-REGISTER §1",
+        "result": "matches"
+      },
+      {
+        "fact": "HSC: first store, our build on Shopify; 1,000+ units of the 100 g Healthy Sugar powder in 30 days while spending about ₹3,000 a day on ads (both reported); not divided; the 'who wrote this' disclosure",
+        "checked_against": "spec §1 rule 7 (wording kept verbatim); founder answers, both rounds; projects/real.ts (release-20 now says 'we built its first online store, on Shopify')",
+        "result": "matches; no cost per unit, revenue, price, month, platform or operator; units, not orders; no 'first 1,000' or 'launch'; nothing about a rebuild"
+      }
+    ],
+    "changes": [
+      {
+        "where": "front matter",
+        "old": "date: \"2026-10-09\"",
+        "new": "date: \"2026-10-17\"",
+        "why": "spec §8.1: CP4 is R+8, Sat 17 Oct, provisional on the pages deploying Fri 9 Oct"
+      },
+      {
+        "where": "'Demand: can you win more customers at the same cost?'",
+        "old": "lead-form ads launched in February brought enquiries at ₹120 each, against ₹374 for those launched in May, counting only the ads that brought enquiries in (Meta's count). Scaling into warm demand is cheap; scaling into a cold month is how budgets disappear.",
+        "new": "lead-form ads launched in February brought enquiries at ₹120 each; those launched in May, as the results season approached, cost ₹374 an enquiry (Meta's count, on the ads that brought enquiries in). One account's season isn't a rule, but it shows the pattern: scale while demand is warming up, not at the peak, when costs climb as decisions approach.",
+        "why": "the old line implied May was a 'cold month'; our live posts read it the other way (May launches came as the results season approached and costs climbed: E2, E3, E4), and E1 warns it is one account's season, not a rule"
+      },
+      {
+        "where": "'Delivery: can the work run without you?'",
+        "old": "3,000+ videos so far (our count, October 2026)",
+        "new": "3,000+ videos so far (reported by our team, October 2026)",
+        "why": "the site's label since 7 Oct 2026: the ReelsBuddy case study (release-20, 1e22483), CONSENT-REGISTER §2 and five live posts all print '3,000+ videos so far (reported by our team)', one with ', October 2026'; the figure is the founder's report, not a count, so 'our count' was the wrong label"
+      },
+      {
+        "where": "FAQ 'How long does scaling take?'",
+        "old": "In our experience, the groundwork (a repeatable sale, one system for leads and jobs, and the first key hire) takes about three to six months, and each later step up in volume needs a few months to settle before the next. Cash usually sets the pace more than ambition does.",
+        "new": "It depends on the limit you're fixing, and cash usually sets the pace more than ambition does. The groundwork comes first: a repeatable sale, one system for leads and jobs, and the first key hire. After that, take each step up in volume only once the last one has settled, with costs and delivery holding steady.",
+        "why": "'about three to six months' had no source and isn't the founder's word (the writer flagged it for approval, but the founder's rule for Althameem's posts is fact-check and ship, so an unsourced number comes out)"
+      }
+    ],
+    "unverified": [
+      "The words 'investment' and 'turnover' in the micro and small definitions come from the principal notification S.O. 2119(E) of 26 June 2020, which wasn't read; S.O. 1364(E) only substitutes the amounts. Press reports of 24 Mar 2025 (e.g. The Week) give the same reading.",
+      "HSC's 1,000+ units and ₹3,000 a day: the founder's report; no screenshot exists; HSC's OK is founder-reported. TasHeel's 'about 300' start: reported.",
+      "Two experience claims stay, without numbers: the quick answer's 'In our experience, most small businesses stall on delivery or cash long before they run out of customers' and 'the most common leak we see'.",
+      "The Samadhaan count is live; it is dated in the text ('when we read it on 7 October 2026') and was the same on 8 Oct."
+    ],
+    "checks": {
+      "validator": "✓ 2,066 validator words, 17 internal links, first money link (/services/crm-development) at word 74, /business-consultation at about word 183; scheduled 2026-10-17 09:00 IST, after every post it links. node scripts/validate-posts.mjs in scratchpad/consult/factcheck/val-fc: release-20's scripts and its 72 posts (refreshed 8 Oct 12:2x), plus spec §6.3's 10 routes and §6.2's consultation-fragment check, BLOG_NOW=2026-10-08T12:30+05:30; node scripts/check-dashes.mjs on the four files.",
+      "dashes": "check-dashes: no em dash or spaced en dash",
+      "lint_emulation": "hsc-disclosure: figures near the name and the 'who wrote this' disclosure present; hsc-wording: nothing; free-consultation: nothing; no 'studio', no '500+'; no month, year, platform, 'launch', 'orders' or 'customers' within 400 characters of 'Healthy Sugar'; no HSC figure in the title or description (title 38, description 150 characters)",
+      "overlap": "no near-copy: runs shared with live posts are the fixed Xale and VONA wordings (13 words at most); none with A12 beyond the 20-word Xale formula, nothing from B13, C6, C8, N3 or the CRM posts; no duplicate H2. The 83 words shared with CP2 are the spec's fixed HSC sentence and disclosure.",
+      "words": "2,020 readable words",
+      "tools": "scratchpad/consult/factcheck/tools: qcheck.py (quote search on the saved text), lint_fc.py (spec §6.1 rules 4 to 6 plus the never-lists), overlap.py (shared 8-word runs with the 72 live posts and the other drafts); checks-cp6.json, checks-cp7.json, checks-cp7b.json, checks-cp34.json hold every phrase searched."
+    },
+    "consent_rows_before_merge": [
+      "CONSENT-REGISTER §1, the new HSC row (spec §6.10), first",
+      "CONSENT-REGISTER §7, CP4 row (spec §6.10)",
+      "CONSENT-REGISTER §8, CP4 row: February ₹120 against May ₹374 an enquiry"
+    ],
+    "verdict": "Ready. The writer's blocker is cleared: release-20 (86ee5e9) includes fix/accuracy-21, so /work/healthy-sugar-company-ecommerce now says we built HSC's first store, on Shopify, and gave inputs on its WooCommerce store. Merge once the three consent rows are in (HSC first) and /business-consultation ships."
+  },
+  "date_field_fc": "2026-10-17 set at the fact-check, 8 Oct 2026 (spec §8.1's Sat 17 Oct, provisional on the pages deploying Fri 9 Oct; move it if R moves)"
+}

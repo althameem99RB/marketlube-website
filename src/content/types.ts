@@ -287,6 +287,13 @@ export interface Project {
   challenge: string; // paragraph(s), \n\n separated
   approach: Step[]; // 3–4
   outcome: string; // paragraph
+  /**
+   * Plain paragraphs under the outcome, in body size: a reported result
+   * with its label, and any disclosure that must sit beside it (The Healthy
+   * Sugar Company: its 30 days and the partner disclosure, CONSENT-REGISTER
+   * §1). Never in `tagline`, `summary` or a card.
+   */
+  outcomeNotes?: string[];
   /** Only on placeholder projects (real work never gets invented numbers) */
   metrics?: Stat[];
   stack?: string[]; // tech/tools for websites, software, apps — CONFIRMED only (rendered as "Built with")

@@ -2,6 +2,7 @@
 title: "Corporate Video Ideas for Kerala Businesses"
 description: "Corporate video ideas for Kerala businesses: 15 formats with length, platform and a one-line brief, plus how to film founder, facility and customer stories."
 date: "2026-10-07"
+updated: "2026-10-08"
 category: "social-and-video"
 tags: ["corporate-video", "video-production", "video-marketing", "company-video", "reels", "kerala"]
 keyword: "corporate video ideas"
@@ -231,3 +232,7 @@ Parts of it can: festive films, explainers and imagined scenes. Anything that as
 ## Plan one shoot around three jobs
 
 Pick three ideas from the list for the next six months: one that sells, one that hires and one that proves you're real. Then plan a single shoot that covers all three and the cuts each platform needs. [Tell us which three you've picked](/contact) and we'll come back with a shoot plan, or see how our [corporate and brand film team](/services/video-production) works from brief to final cut.
+
+## Changelog
+
+- 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).

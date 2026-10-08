@@ -2,6 +2,7 @@
 title: "Custom Software Development Cost in India (2026)"
 description: "Custom software development cost in India for 2026, modelled from public salary and rate data: ₹2–8 lakh for a small tool, crores for a platform. See the maths."
 date: "2026-10-07"
+updated: "2026-10-08"
 category: "crm-and-automation"
 tags: ["pricing", "custom-software", "software-costs", "crm", "erp", "india", "kerala"]
 keyword: "custom software development cost in India"
@@ -83,7 +84,7 @@ Each row on the right adds screens, rules and testing, which is why "it just nee
 
 ## What is inside a real build? Xale and ReelsBuddy
 
-We don't publish what our builds cost, but we can show what two of them contain, and contents drive cost. Both are ours: [Xale CRM](/case-studies/xale) is made by Xale Private Limited in Kozhikode, co-founded by Marketlube's founder and built by the team behind Marketlube, and [ReelsBuddy](/case-studies/reelsbuddy) is a Marketlube company that runs on an ERP we built.
+We don't publish what our builds cost, but we can show what two of them contain, and contents drive cost. Both are ours: [Xale CRM](/case-studies/xale) is made by Xale Private Limited in Kozhikode, co-founded by Marketlube's two co-founders with Arjun CV and built by the team behind Marketlube, and [ReelsBuddy](/case-studies/reelsbuddy) is a Marketlube company that runs on an ERP we built.
 
 | | Xale CRM | ReelsBuddy ERP |
 |---|---|---|
@@ -177,3 +178,7 @@ Somewhat. In GoodFirms' 2026 survey, 90.6% of software companies used AI-powered
 ## Get quotes you can compare
 
 The cheapest way to buy custom software is to know what you are buying before anyone writes code. For a second opinion on a brief or a quote, or a proposal written in the shape above, [tell us what the software needs to do](/contact). You can also see how we build [CRMs around the way a sales team works](/services/crm-development), and read the full [Xale](/case-studies/xale) and [ReelsBuddy](/case-studies/reelsbuddy) case studies.
+
+## Changelog
+
+- 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).

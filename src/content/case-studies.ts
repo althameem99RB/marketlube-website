@@ -21,8 +21,8 @@
  * - Stats carry a source and an as-of date. No traffic, lead, revenue or
  *   money figures are invented, and none is published without its source.
  * - Xale is made by Xale Private Limited (a separate company co-founded by
- *   Marketlube's founder): "from the house of / built by the team behind
- *   Marketlube", never "owned by Marketlube".
+ *   Marketlube's two co-founders with Arjun CV): "from the house of / built
+ *   by the team behind Marketlube", never "owned by Marketlube".
  * - Clarix Education (docs/research/clarix.json + clarix-360.md, founder's
  *   brief of 30 Sep 2026): the 360 scope (marketing, websites, sales, lead
  *   generation, videos, SEO rankings) is founder-reported; the brand identity
@@ -666,7 +666,7 @@ const xale: CaseStudy = {
   oneLiner:
     "A CRM for study abroad consultancies and academies, built by the team behind Marketlube and grown through search and AI answers.",
   summary:
-    "Xale CRM runs a study abroad consultancy's whole student journey in one pipeline: enquiry, counselling, one deal per university application, deposit, visa and enrolment, with Meta lead ads, WhatsApp and counsellor calls built in. It's made by Xale Private Limited in Kozhikode, co-founded by Marketlube's founder, and it's where we practise the SEO and AI-search work we sell.",
+    "Xale CRM runs a study abroad consultancy's whole student journey in one pipeline: enquiry, counselling, one deal per university application, deposit, visa and enrolment, with Meta lead ads, WhatsApp and counsellor calls built in. It's made by Xale Private Limited in Kozhikode, co-founded by Marketlube's two co-founders with Arjun CV, and it's where we practise the SEO and AI-search work we sell.",
   seo: {
     title: "Xale CRM case study: study abroad CRM & SEO",
     description:

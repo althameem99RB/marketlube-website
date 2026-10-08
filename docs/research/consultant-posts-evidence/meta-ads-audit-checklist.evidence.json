@@ -1,0 +1,648 @@
+{
+ "post": "meta-ads-audit-checklist",
+ "id": "CP7",
+ "title": "Meta Ads Audit Checklist for Indian Advertisers",
+ "byline": "fidal-p",
+ "written": "2026-10-07, 19:45 to 20:25 IST",
+ "date_field": "2026-10-12 (set at the fact-check, 8 Oct 2026: spec §8.1's Mon 12 Oct, provisional on the pages deploying Fri 9 Oct; move it if R moves)",
+ "search_research": {
+  "google_autocomplete": {
+   "read": "2026-10-07 19:37 IST",
+   "endpoint": "suggestqueries.google.com client=firefox, gl=in, hl=en",
+   "file": "scratchpad/consult/meta-research/ac-in.json",
+   "findings": [
+    "'meta ads audit checklist' → 'meta ads audit template', 'meta ads account audit checklist', 'meta ad account audit template'",
+    "'meta ads audit' → '... claude skill', '... template', '... checklist', '... tool', '... report', 'free meta ads audit'",
+    "'facebook ads audit checklist' → '... template', 'facebook ad account audit template'",
+    "'how to audit meta ads account' → 'how to check meta ads account quality / health / status'"
+   ]
+  },
+  "google_india_results": "Not readable from this session (JavaScript wall, 19:37 IST). No Google India positions are claimed.",
+  "brave_india_results": {
+   "read": "2026-10-07 about 20:13 IST",
+   "file": "scratchpad/consult/meta-research/brave-serp-2013.json",
+   "top_results": [
+    "markifact.com template",
+    "leadsbridge.com",
+    "reddit r/AskMarketing ('Free Meta Ads Audit Checklist')",
+    "nofluff.in (Indian)",
+    "withbaker.com",
+    "thebrandamp.com",
+    "adspirer.com",
+    "admanage.ai (25 points)",
+    "flighted.co",
+    "YouTube (100+ checks)",
+    "thesnowmedia.com (38 points)",
+    "savemyleads.com",
+    "techbullion.com",
+    "wittelsbach.ai (47 checks)"
+   ],
+   "reading": "Tool vendors' and agencies' checklists, mostly global. Common ground: tracking, structure, audiences, creative, landing pages. Rarely covered: who owns the ad account and pixel, access security, lead follow-up and the 90-day lead window, Indian billing (GSTIN). None shows a named account's figures."
+  },
+  "session_web_search_us_index": {
+   "read": "2026-10-07 19:44 to 19:51 IST",
+   "headings_read": [
+    "https://www.flighted.co/blog/the-complete-meta-ads-audit-checklist-for-marketers",
+    "https://agrowth.io/blogs/facebook-ads/meta-ads-audit-checklist",
+    "https://www.markifact.com/blog/facebook-ads-audit-checklist",
+    "https://savemyleads.com/blog/other/meta-ads-audit-checklist"
+   ]
+  },
+  "secondaries_covered": "meta ads audit template (the table, 'copy it into a sheet'); meta ads account audit checklist; facebook ads audit checklist (same checks); free meta ads audit (FAQ 'Can you audit your own account?': this checklist plus Meta's opportunity score and Meta AI; our own audit is a paid consultation, free for Marketlube clients, in the closing only); how to check meta ads account quality (Business Support Home)"
+ },
+ "claims": [
+  {
+   "n": 1,
+   "claim": "Our performance marketing engagements open with an audit: 'We tear down your ad accounts, tracking and last 90 days of spend, then hand you a written verdict.'",
+   "source_url": "/services/performance-marketing (src/content/services.ts, process 'Audit'; release-20 worktree (c2c3f58), read only)",
+   "quote": "We tear down your ad accounts, tracking and last 90 days of spend, then hand you a written verdict.",
+   "label": "ours (published)",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 2,
+   "claim": "Our rule: ad spend billed to the client directly; ad accounts, pixels and data stay in the client's own business manager",
+   "source_url": "/services/performance-marketing (FAQ 'How do you charge?')",
+   "quote": "Ad spend is billed to you directly, and the ad accounts, pixels and data stay in your own business manager.",
+   "label": "ours (published)",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 3,
+   "claim": "An ad account created in a business portfolio is permanently part of it and can't be deleted or transferred; the agency set-up is a shared account that remains in the client's portfolio",
+   "source_url": "https://www.facebook.com/business/help/915885887059947",
+   "quote": "If you create a new ad account in a business portfolio, it will permanently be a part of that portfolio. This means the ad account can't be deleted or transferred from the portfolio. ... Request to share an ad account: ... For example, you work for an agency, and the ad account belongs to a client. The account will remain in their portfolio, but access will be shared with your portfolio.",
+   "read": "2026-10-07 19:47 IST",
+   "file": "scratchpad/consult/meta-research/help-910137316041095.md",
+   "source_url_before_fc": "https://www.facebook.com/business/help/910137316041095"
+  },
+  {
+   "n": 4,
+   "claim": "Datasets and pixels are business portfolio assets with partial or full access",
+   "source_url": "https://www.facebook.com/business/help/1242256693745272",
+   "quote": "Datasets & pixels | Partial access | Full access | Use events dataset | Manage events dataset",
+   "read": "2026-10-07 19:49 IST"
+  },
+  {
+   "n": 5,
+   "claim": "Security audit: remove people inactive 90 days; remove users without passkeys or two-factor authentication; limit full control; two active people with full control recommended but not required",
+   "source_url": "https://www.facebook.com/business/help/608572510632070",
+   "quote": "Remove people who haven't logged into the portfolio within the past 90 days ... Remove users without passkeys or two-factor authentication ... Limit full control to only those who need it, ideally 10 or fewer people. ... It's recommended (but not required) that 2 active people have full control of a business portfolio. ... Bad actors often target inactive accounts",
+   "read": "2026-10-07 19:49 IST",
+   "file": "scratchpad/consult/meta-research/help-608572510632070.md"
+  },
+  {
+   "n": 6,
+   "claim": "Full control and partial access levels for portfolios and assets",
+   "source_url": "https://www.facebook.com/business/help/442345745885606",
+   "quote": "In Meta Business Suite, there are 2 levels of access: full control and partial access.",
+   "read": "2026-10-07 19:47 IST"
+  },
+  {
+   "n": 7,
+   "claim": "Business Support Home shows whether accounts or portfolios are disabled or have advertising restrictions",
+   "source_url": "https://www.facebook.com/business/help/254088759757736",
+   "quote": "In the account overview of Business Support Home, you can see whether your accounts or business portfolios are disabled or have any advertising restrictions.",
+   "read": "2026-10-07 19:48 IST"
+  },
+  {
+   "n": 8,
+   "claim": "Events should be visible in Events Manager within 20 minutes; Event Freshness tab; deduplication tab; Meta typically recommends event match quality of 6.0 or higher",
+   "source_url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/verifying-setup",
+   "quote": "You should be able to verify them within 20 minutes after they were sent. ... navigate to the Event Freshness tab ... Where possible, we typically recommend that you aim for an Event Match Quality score of 6.0 or higher.",
+   "read": "2026-10-07 19:55 IST (page updated Nov 24, 2025)",
+   "source_url_before_fc": "https://developers.facebook.com/docs/marketing-api/conversions-api/verifying-setup"
+  },
+  {
+   "n": 9,
+   "claim": "Pixel and Conversions API events are deduplicated by matching event ID and event name",
+   "source_url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events",
+   "quote": "a Meta Pixel's eventID must match the Conversion API's event_id ... a Meta Pixel's event must match the Conversion API's event_name.",
+   "read": "2026-10-07 19:50 IST (page updated Jun 28, 2026)",
+   "source_url_before_fc": "https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events"
+  },
+  {
+   "n": 10,
+   "claim": "Event match quality is a 0 to 10 score for server events; email and click ID have high priority",
+   "source_url": "https://www.facebook.com/business/help/765081237991954",
+   "quote": "Meta calculates a score from 0 to 10 ... | Email | High | Click ID | High |",
+   "read": "2026-10-07 19:47 IST",
+   "note": "The developer page says 1 to 10; the post says 'out of 10'."
+  },
+  {
+   "n": 11,
+   "claim": "Domain verification is free, has three methods and lets you assign which Pages can edit your ads and link previews",
+   "source_url": "https://www.facebook.com/business/help/286768115176155",
+   "quote": "It's free to verify your domains. There are 3 domain verification methods ... Once you have verified your domain, you can assign specific Pages editing permissions for your ads.",
+   "read": "2026-10-07 19:47 IST"
+  },
+  {
+   "n": 12,
+   "claim": "Meta finds people likely to do what you optimise for",
+   "source_url": "/blog/meta-ads-updates (release-20 worktree (c2c3f58), read only)",
+   "quote": "Meta's system now finds people who are likely to do what you optimise for. If you optimise for form fills, you get form fills.",
+   "label": "our published view",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 13,
+   "claim": "About 50 results in the week after the last significant edit; 'Learning limited' means unlikely to receive about 50 optimization events that week",
+   "source_url": "https://www.facebook.com/business/help/112167992830700 and https://www.facebook.com/business/help/269269737396981",
+   "quote": "This usually occurs after about 50 results in the week after the ad set's last significant edit. / An ad set becomes learning limited when it is unlikely to receive about 50 optimization events in the week after your last significant edit.",
+   "read": "2026-10-07 19:39 to 19:42 IST"
+  },
+  {
+   "n": 14,
+   "claim": "Auction overlap: Meta enters the highest-value ad; overlap can stop an ad set spending or leaving learning; separate ad accounts may not avoid it",
+   "source_url": "https://www.facebook.com/business/help/537699989762051",
+   "quote": "we choose the ad with the highest total value to compete in the auction ... Running ads from separate ad accounts may not help you avoid overlap. ... auction overlap can prevent an ad set from spending its full budget or achieving enough results to exit the learning phase.",
+   "read": "2026-10-07 19:48 IST"
+  },
+  {
+   "n": 15,
+   "claim": "Combine similar ad sets; use breakdowns rather than fragmented audiences for reporting",
+   "source_url": "https://www.facebook.com/business/help/2419480091640105",
+   "quote": "Instead of fragmenting audiences for reporting purposes, consider using breakdowns in ads reporting.",
+   "read": "2026-10-07 19:48 IST"
+  },
+  {
+   "n": 16,
+   "claim": "Significant edits that restart learning",
+   "source_url": "https://www.facebook.com/business/help/316478108955072",
+   "quote": "Any change to targeting / Any change to ad creative / Any change to optimization event / Adding a new ad to your ad set / Pausing your ad set for 7 days or longer / Changing bid strategy",
+   "read": "2026-10-07 19:42 IST"
+  },
+  {
+   "n": 17,
+   "claim": "Ad sets with an audience of at least 2 million often see better performance",
+   "source_url": "https://www.facebook.com/business/ads/pricing",
+   "quote": "Ad sets with an audience size of at least 2 million often see better performance.",
+   "read": "2026-10-07 20:15 IST (page as served to crawlers)",
+   "file": "scratchpad/consult/meta-research/meta-pricing-gb.html"
+  },
+  {
+   "n": 18,
+   "claim": "Meta removed detailed targeting exclusions (announced 21 Jan 2025); custom audience exclusions continue",
+   "source_url": "https://developers.facebook.com/blog/post/2025/01/21/removal-of-detailed-targeting-exclusions/",
+   "quote": "we are removing Detailed Targeting exclusions ... You can still continue using custom audience exclusions by using the excluded_custom_audiences field instead.",
+   "read": "2026-10-07 20:03 IST",
+   "note": "Employer exclusions stay available at account level, so the post says 'mainly through custom audiences'."
+  },
+  {
+   "n": 19,
+   "claim": "Higher-intent instant forms add a review screen, and run only in Facebook and Instagram feeds on mobile",
+   "source_url": "https://www.facebook.com/business/help/252352181957512",
+   "quote": "An additional review screen that gives people a chance to confirm their information. These features help you receive more intentional submissions and prevent receiving submissions from those people who are only marginally interested ... A higher intent instant form will only be delivered to Facebook Feed and Instagram feed on mobile devices.",
+   "read": "2026-10-07 19:47 IST"
+  },
+  {
+   "n": 20,
+   "claim": "Creative limited (cost per result above past ads but under twice) and Creative fatigue (twice or more); feature only for ad sets with one creative; fix with a materially different creative",
+   "source_url": "https://www.facebook.com/business/help/1346816142327858",
+   "quote": "This feature is only available for ad sets with one creative ... When cost per result is more than ads you ran in the past but less than twice as much, you will see a Creative limited status. When cost per result is more than or equal to twice as much as ads you ran in the past, you will see a Creative fatigue status. ... Create a new ad with a new image or video that is materially different",
+   "read": "2026-10-07 19:42 IST"
+  },
+  {
+   "n": 21,
+   "claim": "Ad relevance diagnostics: quality, engagement rate and conversion rate rankings; not for ads under 500 impressions; not auction inputs",
+   "source_url": "https://www.facebook.com/business/help/403110480493160",
+   "quote": "ad relevance diagnostics aren't available for ads with fewer than 500 impressions. Ad relevance diagnostics aren't inputs into the ad auction.",
+   "read": "2026-10-07 19:47 IST"
+  },
+  {
+   "n": 22,
+   "claim": "Meta groups look-alike ads as variations of one creative (16 Dec 2025)",
+   "source_url": "https://www.facebook.com/business/news/demystifying-creative-diversification",
+   "quote": "groups together ads that share key visual and thematic attributes. When multiple ads look or feel alike, these are seen as variations of the same creative",
+   "read": "2026-10-07 19:57 IST"
+  },
+  {
+   "n": 23,
+   "claim": "Clarix Education, 2026 admission season, Meta ads our team ran: 'Build your career' ran as eight ads and brought in 742 of 1,466 lead-form enquiries at ₹215 each, against ₹262 across the 87 ads that brought enquiries in",
+   "label": "Meta's count",
+   "source_url": "/case-studies/clarix (src/content/case-studies.ts CLARIX_ADS) and /blog/cost-per-lead-benchmarks-india-uae ('we ran the Meta ads for Clarix Education')",
+   "quote": "In Meta's count they brought in 1,466 lead-form enquiries ... Counting the spend on the 87 ads that produced them, each cost ₹262. ... The idea behind half of those enquiries was “Build your career”: its eight ads brought in 742, at ₹215 each",
+   "read": "2026-10-07 19:30 IST",
+   "consent": "CONSENT-REGISTER §8; spec §6.10 §8 CP7 row lists exactly: 1,466 at ₹262 (87 ads); February ₹120 against May ₹374; 'Build your career': eight ads, 742 at ₹215. Clarix never linked with Campusways; no admissions or revenue.",
+   "where": "H2 'Are the creatives tired?' and checklist row 23"
+  },
+  {
+   "n": 24,
+   "claim": "Clarix: lead-form ads launched in February cost ₹120 an enquiry, May's ₹374, on the ads that brought enquiries in; months from each ad's name, approximate; the season's ₹262",
+   "label": "Meta's count",
+   "source_url": "/case-studies/clarix",
+   "quote": "lead-form ads launched in February cost ₹120 an enquiry and those launched in May ₹374 ... The months come from the date in each ad's name, so the split is approximate.",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 25,
+   "claim": "Our landing page checklist has 25 points; 2.5 seconds for the largest element to load is the maximum we target on our own money pages",
+   "source_url": "/blog/landing-page-checklist",
+   "quote": "ending with a 25-point checklist ... The 2.5-second LCP is the maximum we target on every money page of our own site.",
+   "label": "ours (published)",
+   "read": "2026-10-07 19:30 IST",
+   "claim_before_fc": "Our landing page checklist has 25 points; 2.5 seconds for the largest element is the most we allow on our own money pages"
+  },
+  {
+   "n": 26,
+   "claim": "'Messaging conversations started' includes single 'Hi' chats; count two-way conversations",
+   "source_url": "/blog/click-to-whatsapp-ads-guide",
+   "quote": "Ads Manager reports \"messaging conversations started\". That is not a lead: many chats are a single \"Hi\" that never answers your reply.",
+   "label": "ours (published)",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 27,
+   "claim": "Instant-form leads can be downloaded for up to 90 days; download often or use a CRM",
+   "source_url": "https://www.facebook.com/business/help/1526849577619206",
+   "quote": "Leads data will be available for download for up to 90 days from the time the Instant Forms is submitted by a user. ... We recommend downloading your leads data often or using a CRM system to prevent losing access to your leads data.",
+   "read": "2026-10-07 19:48 IST"
+  },
+  {
+   "n": 28,
+   "claim": "Capture leads immediately through an integrated CRM or Leads Center; run lead ads during business hours when follow-up must be quick",
+   "source_url": "https://www.facebook.com/business/help/2246428158756947",
+   "quote": "We recommend that you use an integrated CRM system or leads center to collect your leads data. ... If your business requires immediate follow-up, you can schedule your lead ad campaigns ... We recommend that you run your lead ads during your business hours",
+   "read": "2026-10-07 19:48 IST"
+  },
+  {
+   "n": 29,
+   "claim": "An enquiry left overnight has usually spoken to a competitor by morning",
+   "source_url": "/blog/meta-ads-vs-google-ads-kerala",
+   "quote": "Letting WhatsApp enquiries wait overnight, by which time they have usually spoken to a competitor.",
+   "label": "in our experience (our published view)",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 30,
+   "claim": "WhatsApp-first follow-up routine and the connect rate",
+   "source_url": "/blog/convert-enquiries-into-admissions",
+   "label": "ours (published)",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 31,
+   "claim": "Tracking parameters on instant forms pass to the CRM",
+   "source_url": "https://www.facebook.com/business/help/357992214682464",
+   "quote": "Tracking parameters show in the file you download ... and are passed directly to your integrated CRM system.",
+   "read": "2026-10-07 19:48 IST"
+  },
+  {
+   "n": 32,
+   "claim": "With a cost per result goal, the daily budget should be at least 5 times the goal",
+   "source_url": "https://www.facebook.com/business/help/203183363050448",
+   "quote": "your daily budget should be at least 5 times the amount of your cost per result goal",
+   "read": "2026-10-07 19:38 IST"
+  },
+  {
+   "n": 33,
+   "claim": "Break-even cost per lead from margin and close rate",
+   "source_url": "/blog/cost-per-lead-benchmarks-india-uae",
+   "quote": "Break-even CPL = gross profit per sale × lead-to-sale rate",
+   "label": "ours (published)",
+   "read": "2026-10-07 19:30 IST"
+  },
+  {
+   "n": 34,
+   "claim": "Standard attribution for website conversions: link click within 1 or 7 days, view within 1 day, engage-through within 1 day; results can't be compared across attribution models",
+   "source_url": "https://www.facebook.com/business/help/460276478298895",
+   "quote": "Click-through: Counts events that occurred within 1-day or 7-day after a link click on your ad. View-through: Counts events that occurred within 1-day after an impression of your ad. Engage-through: Counts events that occurred within 1-day after a non-link click action on your ad. ... Results cannot be compared in the Campaign Overview table across ad sets with different attribution models.",
+   "read": "2026-10-07 19:48 IST"
+  },
+  {
+   "n": 35,
+   "claim": "Opportunity score reflects recommendations applied; Meta says judge performance on business goals",
+   "source_url": "https://www.facebook.com/business/help/804913634782260",
+   "quote": "Your score is based on how many Meta Ads Manager recommendations you apply ... You should not turn off campaigns with a low opportunity score since your score represents how well-optimized your campaign is, not whether it's performing poorly. You should judge performance based on your business goals.",
+   "read": "2026-10-07 19:47 IST"
+  },
+  {
+   "n": 36,
+   "claim": "Meta said on 19 August 2026 that Meta AI can work with Meta Ads to audit and optimise campaigns",
+   "source_url": "https://www.facebook.com/business/news/meta-ai-for-small-businesses",
+   "quote": "Meta AI can now work with Facebook and Instagram analytics, Meta Ads, and Google Workspace to pull insights, audit and optimize campaigns",
+   "read": "2026-10-07 19:49 IST (date 'August 19, 2026' in the page HTML)"
+  },
+  {
+   "n": 37,
+   "claim": "CRM stages uploaded daily for offline conversions",
+   "source_url": "/blog/offline-conversion-tracking",
+   "quote": "You need a click ID or lead ID saved on every lead, hashed email or phone as a backup, one conversion per CRM stage and daily uploads.",
+   "label": "ours (published); Meta's Conversion Leads guide re-read today: https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration ('Can upload data regularly at least once per day')",
+   "read": "2026-10-07 19:50 IST"
+  },
+  {
+   "n": 38,
+   "claim": "Business billing carries the business name and GSTIN (row 5)",
+   "source_url": "https://www.facebook.com/business/help/1273346946097087",
+   "quote": "Your business name, address and goods and services tax identification number (GSTIN) are updated.",
+   "read": "2026-10-07 19:42 IST"
+  },
+  {
+   "n": 39,
+   "claim": "Ads reporting breakdowns include Placement (checklist row 19's 'More' link: read the placement breakdown before cutting placements)",
+   "source_url": "https://www.facebook.com/business/help/264160060861852",
+   "quote": "Delivery (e.g. Placement, Platform, Time of day (ad account time zone), Time of day (viewer's time zone, Impression device, Platform and device, Placement and device, Media type, product ID)",
+   "read": "2026-10-08 12:12 IST (?locale=en_US)",
+   "file": "scratchpad/consult/factcheck/src-1008/fb-264160060861852.html",
+   "added_by": "fact-check, 8 Oct 2026"
+  }
+ ],
+ "consent_rows_needed": [
+  "CONSENT-REGISTER §7 CP7 row (spec §6.10): Clarix (§8), published figures only",
+  "CONSENT-REGISTER §8 CP7 row (spec §6.10): 1,466 at ₹262 (87 ads); February ₹120 against May ₹374; 'Build your career': eight ads, 742 at ₹215. Exactly these are used."
+ ],
+ "fact_check": {
+  "checker": "independent fact-checker, consultant workflow (posts CP6, CP7, CP3, CP4)",
+  "runs": [
+   "2026-10-07 20:41 to 20:49 IST: first pass. Sources saved in scratchpad/consult/factcheck/src (log factcheck/fetch-log.tsv) and a validator copy built (factcheck/val-fc); the run stopped before any edit, so nothing was lost: its copies are kept and this pass builds on them.",
+   "2026-10-08 12:00 to 12:45 IST: resumed. Every external source re-opened (scratchpad/consult/factcheck/src-1008, log factcheck/fetch-log-1008.tsv; Meta pages with a crawler user agent, two of them re-read with ?locale=en_US because they were served in Malayalam), client facts checked against the release-20 worktree, fixes applied, all checks re-run."
+  ],
+  "repo_checked": "release-20 worktree at 86ee5e9 (8 Oct 2026 11:50 IST; includes f09caac, the fix/accuracy-21 merge with 4950305 'HSC: we built its first store, on Shopify' and 1e22483 'ReelsBuddy: 3,000+ videos so far'), read only: src/content/case-studies.ts, src/content/projects/real.ts, docs/CONSENT-REGISTER.md, src/content/services.ts, src/content/locations.ts, src/content/industries/part-1.ts, docs/research/reelsbuddy.md and the posts the draft cites.",
+  "writer_version": "scratchpad/consult/factcheck/pre-fc-backup/meta-ads-audit-checklist.md (and .evidence.json), untouched",
+  "sources_reread": [
+   {
+    "url": "https://www.facebook.com/business/help/910137316041095",
+    "final_url": "https://www.facebook.com/business/help/915885887059947",
+    "title": "Add an Ad Account to Your Business Portfolio in Meta Business Suite",
+    "read": "2026-10-08 12:04 IST",
+    "status": "302 to the new ID, then 200 (also 302 in the first pass, 7 Oct 20:45)",
+    "result": "confirmed on the new page: 'will permanently be a part of that portfolio'; 'can't be deleted or transferred'; 'The account will remain in their portfolio, but access will be shared with your portfolio'. Link changed to the new ID."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/608572510632070",
+    "title": "Best Practices for Making a Business Portfolio More Secure",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: remove people not logged in within 90 days; remove users without passkeys or two-factor authentication; limit full control; 'recommended (but not required) that 2 active people have full control'; 'Bad actors often target inactive accounts'."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/254088759757736",
+    "title": "About Meta Business Support Home",
+    "read": "2026-10-08 12:10 IST (?locale=en_US; the first fetch was served in Malayalam)",
+    "status": 200,
+    "result": "confirmed: 'In the account overview of Business Support Home, you can see whether your accounts or business portfolios are disabled or have any advertising restrictions'."
+   },
+   {
+    "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/verifying-setup",
+    "final_url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/verifying-setup",
+    "read": "2026-10-08 12:04 IST",
+    "status": "301 to the new path, then 200",
+    "result": "confirmed: 'within 20 minutes after they were sent'; the Event Freshness tab; 'aim for an Event Match Quality score of 6.0 or higher'. Links changed to the new path."
+   },
+   {
+    "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events",
+    "final_url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events",
+    "read": "2026-10-08 12:04 IST",
+    "status": "301, then 200",
+    "result": "confirmed: eventID must match event_id and event must match event_name. Links changed to the new path."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/765081237991954",
+    "title": "About Event Match Quality",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: 'a score from 0 to 10' for a server event (the developer page says 1 to 10; 'out of 10' holds for both); Email and Click ID are the only two parameters ranked High."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/286768115176155",
+    "title": "About Domain Verification in Meta Business Suite",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: free; 3 methods (meta tag, HTML file, DNS); Pages editing permissions for your ads; link previews."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/112167992830700",
+    "title": "About the Learning Phase",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed (about 50 results in the week after the last significant edit)."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/269269737396981",
+    "title": "About Learning Limited",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: 'unlikely to receive about 50 optimization events in the week after your last significant edit'."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/537699989762051",
+    "title": "Understand auction overlap",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: the ad with the highest total value enters; separate ad accounts may not avoid overlap; overlap can stop an ad set spending its budget or exiting learning."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/2419480091640105",
+    "title": "Combine ad sets and campaigns to reduce audience fragmentation",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed for the body text (breakdowns by age, gender, country, region instead of fragmented audiences); it lists no placement breakdown, so checklist row 19 now links 264160060861852 instead."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/264160060861852",
+    "title": "About breakdowns, metrics and filtering in Meta Ads Reporting",
+    "read": "2026-10-08 12:12 IST (?locale=en_US)",
+    "status": 200,
+    "result": "new link (row 19): Delivery breakdowns include Placement."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/316478108955072",
+    "title": "Significant Edits and Learning Phase",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed (the six significant edits)."
+   },
+   {
+    "url": "https://www.facebook.com/business/ads/pricing",
+    "read": "2026-10-08 12:04 IST (crawler user agent)",
+    "status": 200,
+    "result": "confirmed: 'Ad sets with an audience size of at least 2 million often see better performance'."
+   },
+   {
+    "url": "https://developers.facebook.com/blog/post/2025/01/21/removal-of-detailed-targeting-exclusions/",
+    "title": "Removal of Detailed Targeting Exclusions (21 January 2025)",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: detailed targeting exclusions removed (code changes due by 21 April 2025, API v22); custom audience exclusions continue through excluded_custom_audiences; employer exclusions stay at account level, hence 'mainly through custom audiences'."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/252352181957512",
+    "title": "About Instant Form Types",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: the review screen; 'prevent receiving submissions from those people who are only marginally interested'; delivered only to Facebook Feed and Instagram feed on mobile devices."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/1346816142327858",
+    "title": "Creative Fatigue Recommendations in Meta Ads Manager",
+    "read": "2026-10-08 12:10 IST (?locale=en_US; the first fetch was served in Malayalam)",
+    "status": 200,
+    "result": "confirmed: only for ad sets with one creative; Creative limited above past ads but under twice; Creative fatigue at twice or more; 'materially different' new creative."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/403110480493160",
+    "title": "About Ad Relevance Diagnostics",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: quality, engagement rate and conversion rate rankings; not for ads with fewer than 500 impressions."
+   },
+   {
+    "url": "https://www.facebook.com/business/news/demystifying-creative-diversification",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed (16 Dec 2025; look-alike ads grouped as variations of one creative)."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/1526849577619206",
+    "title": "About Expired Leads",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: download for up to 90 days; download often or use a CRM."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/2246428158756947",
+    "title": "Best Practices to Respond to Leads",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: 'Capture your leads immediately' with an integrated CRM or leads center; run lead ads 'during your business hours'."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/357992214682464",
+    "title": "About Tracking Parameters for Lead Ads with Instant Form",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: passed directly to your integrated CRM system."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/203183363050448",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed (5 times the cost per result goal)."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/460276478298895",
+    "title": "About Attribution Models and Attribution Settings",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: click-through 1 or 7 days, view-through 1 day, engage-through 1 day; results can't be compared across different attribution models."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/804913634782260",
+    "title": "About Opportunity Score in Meta Ads Manager",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: based on recommendations applied, ranked by estimated impact; 'judge performance based on your business goals'."
+   },
+   {
+    "url": "https://www.facebook.com/business/news/meta-ai-for-small-businesses",
+    "title": "New Meta AI Features for Small Businesses (August 19, 2026)",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: 'Meta AI can now work with ... Meta Ads ... to pull insights, audit and optimize campaigns'. The page names no countries."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/1242256693745272",
+    "title": "Business Portfolio Assets and Their Task-Based Access Settings",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: datasets & pixels as portfolio assets with partial or full access."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/442345745885606",
+    "title": "About Business Portfolio and Business Asset Permissions",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed: '2 levels of access: full control and partial access'."
+   },
+   {
+    "url": "https://www.facebook.com/business/help/1273346946097087",
+    "read": "2026-10-08 12:04 IST",
+    "status": 200,
+    "result": "confirmed (business name, address and GSTIN in payment settings; row 5)."
+   },
+   {
+    "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/conversion-leads-integration",
+    "final_url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration",
+    "read": "2026-10-08 12:04 IST",
+    "status": "301, then 200",
+    "result": "confirmed (evidence only, not linked): 'Can upload data regularly at least once per day'."
+   }
+  ],
+  "client_and_own_facts": [
+   {
+    "fact": "Clarix, the season's 'Build your career' idea: eight ads, 742 of 1,466 lead-form enquiries at ₹215 against ₹262 on the 87 ads that brought enquiries in; February ₹120 against May ₹374, months from the ads' names, approximate; 'our team ran' the ads",
+    "checked_against": "case-studies.ts CLARIX_ADS (idea, enquiries, leadAds, perEnquiry, february, may) and the chapter text ('For the 2026 admission season we ran Clarix's Meta ads'); CONSENT-REGISTER §8",
+    "result": "matches the spec's CP7 list word for word; no per-day figure; not linked with Campusways; the campaign is 'our team's', not Fidal's"
+   },
+   {
+    "fact": "The audit that opens every engagement; spend billed to the client, accounts and pixels in the client's business manager",
+    "checked_against": "services.ts:81 and :95 (performance marketing)",
+    "result": "verbatim"
+   },
+   {
+    "fact": "Our own posts cited: 25-point landing checklist and the 2.5-second LCP; single 'Hi' chats; 'likely to do what you optimise for'; enquiries left overnight; a late shift for Gulf NRIs; break-even CPL; daily uploads; connect rate",
+    "checked_against": "landing-page-checklist.md:3 and :42; click-to-whatsapp-ads-guide.md:133; meta-ads-updates.md:111; meta-ads-vs-google-ads-kerala.md:142; how-to-target-nris-facebook-ads.md:74; cost-per-lead-benchmarks-india-uae.md:134; offline-conversion-tracking.md:14; convert-enquiries-into-admissions.md:118",
+    "result": "match; one wording fixed (C14 says 'the maximum we target', not 'the most we allow')"
+   }
+  ],
+  "changes": [
+   {
+    "where": "front matter",
+    "old": "date: \"2026-10-09\"",
+    "new": "date: \"2026-10-12\"",
+    "why": "spec §8.1: CP7 is R+3, Mon 12 Oct, provisional on the pages deploying Fri 9 Oct"
+   },
+   {
+    "where": "intro paragraph and the note under the table",
+    "old": "read on 7 October 2026",
+    "new": "read on 8 October 2026",
+    "why": "every Meta page was re-read today, and one link (row 19) is new today"
+   },
+   {
+    "where": "'Who owns the account...' and checklist row 1 (2 links)",
+    "old": "https://www.facebook.com/business/help/910137316041095",
+    "new": "https://www.facebook.com/business/help/915885887059947",
+    "why": "Meta now redirects the old ID to this page; the quotes were verified on it"
+   },
+   {
+    "where": "'Is your tracking telling the truth?' items 1 and 2, checklist rows 6 and 7 (4 links)",
+    "old": "https://developers.facebook.com/docs/marketing-api/conversions-api/verifying-setup and …/deduplicate-pixel-and-server-events",
+    "new": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/verifying-setup and …/deduplicate-pixel-and-server-events",
+    "why": "permanent (301) moves of Meta's developer docs"
+   },
+   {
+    "where": "checklist row 19, 'More'",
+    "old": "[Meta](https://www.facebook.com/business/help/2419480091640105)",
+    "new": "[Meta](https://www.facebook.com/business/help/264160060861852)",
+    "why": "the old page lists age, gender and region breakdowns but not placement; the new one lists Placement among its Delivery breakdowns"
+   },
+   {
+    "where": "'Do clicks land somewhere that converts?'",
+    "old": "and 2.5 seconds for the largest element to load is the most we allow on our own money pages.",
+    "new": "and 2.5 seconds for the largest element to load is the maximum we target on our own money pages.",
+    "why": "C14's own wording is 'the maximum we target'; 'the most we allow' overstated it"
+   }
+  ],
+  "unverified": [
+   "Meta AI's business features (19 Aug 2026): the page names no countries, so whether Indian advertisers have them yet isn't confirmed; the post only reports what Meta said, dated.",
+   "Clarix's figures: checked against the case study's constants, not against the git-ignored Ads Manager export.",
+   "'An enquiry left overnight has usually spoken to a competitor by morning': our published view (A8), labelled 'in our experience', not data.",
+   "The checklist being 'our checklist for' the audit that opens our engagements: the writer's framing (spec §8.3: the table is 'ours'); Fidal hasn't seen it yet (spec §8.2: preview the day before)."
+  ],
+  "checks": {
+   "validator": "✓ 2,710 validator words (table pipes and URLs included), 24 internal links, first money link (/services/performance-marketing) at word 64; scheduled 2026-10-12 09:00 IST; the CP2 link shows as plain text until 13 Oct. node scripts/validate-posts.mjs in scratchpad/consult/factcheck/val-fc: release-20's scripts and its 72 posts (refreshed 8 Oct 12:2x), plus spec §6.3's 10 routes and §6.2's consultation-fragment check, BLOG_NOW=2026-10-08T12:30+05:30; node scripts/check-dashes.mjs on the four files.",
+   "dashes": "check-dashes: no em dash or spaced en dash",
+   "lint_emulation": "no HSC mention; free-consultation: nothing; no 'studio', no '500+' (title 47, description 157 characters)",
+   "overlap": "no near-copy: the longest run shared with a live post is an 11-word Meta quote also in meta-ads-updates; none with A12, B13, C6, C8, N3 or the CRM posts; no duplicate H2",
+   "words": "2,496 readable words (unchanged; the 2,500 cap leaves no room for additions)",
+   "tools": "scratchpad/consult/factcheck/tools: qcheck.py (quote search on the saved text), lint_fc.py (spec §6.1 rules 4 to 6 plus the never-lists), overlap.py (shared 8-word runs with the 72 live posts and the other drafts); checks-cp6.json, checks-cp7.json, checks-cp7b.json, checks-cp34.json hold every phrase searched."
+  },
+  "consent_rows_before_merge": [
+   "CONSENT-REGISTER §7, CP7 row (spec §6.10): Clarix (§8), published figures only",
+   "CONSENT-REGISTER §8, CP7 row: 1,466 at ₹262 (87 ads); February ₹120 against May ₹374; 'Build your career': eight ads, 742 at ₹215; exactly these are used"
+  ],
+  "verdict": "Ready. Merge once the two consent rows are in and /people/fidal-p ships (closing link #topic-ads-audit passes the §6.2 fragment check); send Fidal the preview link the day before (spec §8.2)."
+ },
+ "date_field_before_fc": "2026-10-09 (placeholder; spec §8.1 puts it on Mon 12 Oct 2026 if the pages deploy Fri 9 Oct)"
+}

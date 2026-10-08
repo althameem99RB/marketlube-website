@@ -289,6 +289,20 @@ function ProofGroups({ work, workLabel, links, showcases, industries, className 
   );
 }
 
+/** "Meet <name>, co-founder": one plain text link to the person page who consults on this service */
+function PersonLine({ person, className }: { person: ProofLink; className?: string }) {
+  return (
+    <p className={className}>
+      <Link href={person.href} className={`${inline} gap-1.5 text-[1.0625rem] font-medium`}>
+        {person.label}
+        <span aria-hidden className={ARROW}>
+          →
+        </span>
+      </Link>
+    </p>
+  );
+}
+
 export function ServiceWork({
   service,
   linksOnly = false,
@@ -297,7 +311,10 @@ export function ServiceWork({
 }: {
   service: Service;
   linksOnly?: boolean;
-  /** One plain text link under the proof heading (SEO: the person page, BRIEF A3) */
+  /**
+   * One plain text link under the proof heading (in the links-only branch, above the links): the
+   * co-founder who consults on this service, to the person page (BRIEF A3; consultant spec §7.4)
+   */
   person?: ProofLink;
   /** Project pages the page already links elsewhere (the e-commerce showcase's store cards) */
   skipHrefs?: readonly string[];
@@ -333,11 +350,12 @@ export function ServiceWork({
   const moreWorkLabel = `More ${lowerName(service.name)} work`;
 
   if (linksOnly) {
-    // The showcase above carries the work; keep its case-study + industry links
+    // The showcase above carries the work; keep its case-study + industry links, and the co-founder line above them
     const proof = lead ? [lead, ...more] : more;
-    if (!moreWork.length && !proof.length && !showcases.length && !industries.length) return null;
+    if (!person && !moreWork.length && !proof.length && !showcases.length && !industries.length) return null;
     return (
       <section aria-label={`More ${inSentence(service.name)} proof`} className="container-x">
+        {person && <PersonLine person={person} className="mb-6 md:mb-8" />}
         <ProofLinks work={moreWork} workLabel={moreWorkLabel} proof={proof} showcases={showcases} industries={industries} />
       </section>
     );
@@ -391,16 +409,7 @@ export function ServiceWork({
           Recent brands, websites and systems from the same Calicut team that will run your project.
         </p>
       )}
-      {person && (
-        <p className="mt-3 md:mt-4">
-          <Link href={person.href} className={`${inline} gap-1.5 text-[1.0625rem] font-medium`}>
-            {person.label}
-            <span aria-hidden className={ARROW}>
-              →
-            </span>
-          </Link>
-        </p>
-      )}
+      {person && <PersonLine person={person} className="mt-3 md:mt-4" />}
 
       {(lead || items.length > 0) && (
         <SwipeRail

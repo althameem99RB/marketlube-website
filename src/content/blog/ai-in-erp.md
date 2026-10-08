@@ -2,6 +2,7 @@
 title: "AI in ERP: Practical Uses for Growing Firms"
 description: "AI in ERP for growing Indian firms: what Odoo, Zoho Books, Tally and Business Central ship in 2026, the tasks that pay back first and the data to fix first."
 date: "2026-10-07"
+updated: "2026-10-08"
 category: "crm-and-automation"
 tags: ["ai", "erp", "ai-in-erp", "odoo", "tally", "zoho-books", "custom-erp"]
 keyword: "ai in erp"
@@ -148,3 +149,7 @@ Some tools can be configured to act on their own, but the safer products are bui
 ## What to do next
 
 Pick one job from the payback list, usually supplier invoice capture, and run it for a month on real documents. Count the entries drafted, the corrections and the hours saved. If the AI in your current ERP covers it, you're done. If your ERP is custom, or the job spans your CRM, WhatsApp and accounts, [tell us how your operations run today](/contact) and we will sketch where AI would pay, and where it wouldn't.
+
+## Changelog
+
+- 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).

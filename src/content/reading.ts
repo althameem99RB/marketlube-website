@@ -55,9 +55,10 @@ export const reading: {
   home: ReadingList;
 } = {
   services: {
+    // consultant release (spec §7.11): CP6 and CP7 lead from their days (10 and 12 Oct 2026)
     "performance-marketing": {
-      picks: ["meta-ads-vs-google-ads-kerala", "meta-ads-updates", "offline-conversion-tracking", "cost-per-lead-benchmarks-india-uae"],
-      fallbacks: ["click-to-whatsapp-ads-guide"],
+      picks: ["meta-ads-budget-per-day", "meta-ads-audit-checklist", "meta-ads-vs-google-ads-kerala", "meta-ads-updates"],
+      fallbacks: ["offline-conversion-tracking", "cost-per-lead-benchmarks-india-uae", "click-to-whatsapp-ads-guide"],
     },
     "social-media-marketing": {
       picks: ["hotel-social-media-marketing", "instagram-marketing-restaurants-kerala", "short-form-video-formats-gulf", "ramadan-marketing-strategy"],
@@ -96,9 +97,10 @@ export const reading: {
       picks: ["pwa-vs-native-app", "arabic-english-website-design", "website-development-cost-kerala", "zoho-crm-vs-custom-crm"],
       fallbacks: ["shopify-vs-woocommerce-india"],
     },
+    // consultant release (spec §7.11): CP8 leads from its day (16 Oct 2026)
     "crm-development": {
-      picks: ["scalable-crm-lessons-xale", "ai-in-crm", "whatsapp-ai-chatbot-business", "zoho-crm-vs-custom-crm"],
-      fallbacks: ["whatsapp-crm-guide", "real-estate-crm-kerala"],
+      picks: ["crm-implementation", "scalable-crm-lessons-xale", "ai-in-crm", "zoho-crm-vs-custom-crm"],
+      fallbacks: ["whatsapp-ai-chatbot-business", "whatsapp-crm-guide", "real-estate-crm-kerala"],
     },
     // release 16 (AI plan §1.3): the AI-in-ERP guide takes the agents guide's place, which moves to the AI
     // automation page now that it is live (critique §15 kept it here only until then)
@@ -109,9 +111,10 @@ export const reading: {
     // release 16: agents (C6), LLM integration (C8), AI in CRM (C1) and this page's own cost guide (N3, 12 Nov
     // 2026); AI in ERP (C7, the software page's pick) and the live WhatsApp guides fill the list while those
     // wait for their day (10 Oct to 12 Nov 2026)
+    // consultant release (spec §7.11): CP1 leads from its day (15 Oct 2026)
     "ai-automation": {
-      picks: ["ai-agents-for-business", "llm-integration-guide", "ai-in-crm", "ai-automation-cost-india"],
-      fallbacks: ["ai-in-erp", "whatsapp-crm-guide", "click-to-whatsapp-ads-guide", "whatsapp-ai-chatbot-business"],
+      picks: ["how-to-use-ai-in-business-operations", "ai-agents-for-business", "llm-integration-guide", "ai-automation-cost-india"],
+      fallbacks: ["ai-in-crm", "ai-in-erp", "whatsapp-crm-guide", "click-to-whatsapp-ads-guide", "whatsapp-ai-chatbot-business"],
     },
   },
   industries: {
@@ -138,9 +141,10 @@ export const reading: {
       picks: ["resort-direct-bookings-kerala", "hotel-social-media-marketing", "local-seo-calicut-google-map-pack", "meta-ads-vs-google-ads-kerala"],
     },
     // wave 3: the e-commerce packaging guide takes the Meta updates post's place
+    // consultant release (spec §7.11): CP2 leads from its day (13 Oct 2026)
     "retail-ecommerce": {
-      picks: ["how-to-start-a-food-brand", "shopify-vs-woocommerce-india", "landing-page-checklist", "ecommerce-packaging-design"],
-      fallbacks: ["meta-ads-updates", "meta-ads-vs-google-ads-kerala", "indian-brands-launch-uae", "ramadan-marketing-strategy"],
+      picks: ["how-to-sell-fmcg-products-online", "how-to-start-a-food-brand", "shopify-vs-woocommerce-india", "ecommerce-packaging-design"],
+      fallbacks: ["landing-page-checklist", "meta-ads-updates", "meta-ads-vs-google-ads-kerala", "indian-brands-launch-uae", "ramadan-marketing-strategy"],
     },
     jewellery: {
       picks: ["jewellery-wedding-season-marketing", "meta-ads-vs-google-ads-kerala", "local-seo-calicut-google-map-pack"],

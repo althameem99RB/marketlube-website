@@ -153,7 +153,7 @@ Yes. Google Ads supports Malayalam as a language setting, and many Kerala users 
 
 ### How much should a small Kerala business spend to test ads?
 
-Enough to get a readable result in about 30 days on one platform. For many local service businesses that means ₹20,000 to ₹40,000 a month in ad spend before GST, but a high-ticket category like real estate needs more. Treat these as planning ranges and confirm them against your own cost per lead.
+Enough to get a readable result in about 30 days on one platform. For many local service businesses that means ₹20,000 to ₹40,000 a month in ad spend before GST, but a high-ticket category like real estate needs more. Treat these as planning ranges and confirm them against your own cost per lead. Our guide to [Meta ads budgets per day](/blog/meta-ads-budget-per-day) works it out from your cost per result.
 
 ### Should I boost Instagram posts or use Ads Manager?
 

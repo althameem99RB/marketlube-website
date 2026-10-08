@@ -47,8 +47,8 @@ import { saasVideos } from "@/content/showcase/saas-videos";
 import { BrandStudiesStrip } from "@/components/brand-studies/BrandStudiesStrip";
 import { brandStudies } from "@/content/brand-studies";
 import { getService, services } from "@/content/services";
-import { pillars, site } from "@/content/site";
-import type { Service } from "@/content/types";
+import { authors, pillars, site, type AuthorKey } from "@/content/site";
+import type { Service, ServiceSlug } from "@/content/types";
 import { postsForService } from "@/lib/blog";
 import { buildMetadata, serviceJsonLd, serviceOffersJsonLd, SITE_URL } from "@/lib/seo";
 import { serviceVideoObjects } from "@/lib/video-objects";
@@ -59,6 +59,37 @@ import { whatsappHref } from "@/lib/whatsapp";
 import { inSentence } from "@/lib/lower";
 
 type Params = { slug: string };
+
+/**
+ * The co-founder each service page introduces under its proof heading
+ * (consultant spec §7.4: "Meet <name>, co-founder", to the person page):
+ * Althameem Ali for search, AI, systems, software and the web; Fidal P for
+ * marketing, social, brand, packaging and video.
+ */
+const SERVICE_PERSON: Partial<Record<ServiceSlug, AuthorKey>> = {
+  seo: "althameem-ali",
+  "ai-automation": "althameem-ali",
+  "crm-development": "althameem-ali",
+  "custom-software-development": "althameem-ali",
+  "ecommerce-development": "althameem-ali",
+  "web-development": "althameem-ali",
+  "ui-ux-design": "althameem-ali",
+  "it-support": "althameem-ali",
+  "app-development": "althameem-ali",
+  "performance-marketing": "fidal-p",
+  "social-media-marketing": "fidal-p",
+  branding: "fidal-p",
+  "packaging-design": "fidal-p",
+  "video-production": "fidal-p",
+  "ai-video-production": "fidal-p",
+  "saas-explainer-videos": "fidal-p",
+};
+
+function servicePerson(slug: string) {
+  const key = SERVICE_PERSON[slug as ServiceSlug];
+  const a = key ? authors[key] : undefined;
+  return a?.page ? { href: a.url, label: `Meet ${a.name}, co-founder` } : undefined;
+}
 
 // true, not false: the publish tick revalidates this page (revalidatePath), and a self-hosted server
 // answers 404 for a revalidated path of a dynamicParams = false route (NoFallbackError). Unknown slugs
@@ -224,16 +255,17 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         <>
           <EcommerceShowcase id="stores" />
           {/* every store card links its own project page (showcase patch); the row names the rest */}
-          <ServiceWork service={service} linksOnly skipHrefs={realStores.flatMap((st) => (st.href ? [st.href] : []))} />
+          <ServiceWork
+            service={service}
+            linksOnly
+            skipHrefs={realStores.flatMap((st) => (st.href ? [st.href] : []))}
+            person={servicePerson(service.slug)}
+          />
         </>
       ) : saas ? (
-        <ServiceWork service={service} linksOnly />
+        <ServiceWork service={service} linksOnly person={servicePerson(service.slug)} />
       ) : (
-        <ServiceWork
-          service={service}
-          // the person page is linked from /services/seo (BRIEF A3); no expertise claim until rankingProof
-          person={service.slug === "seo" ? { href: "/people/althameem-ali", label: "Meet Althameem Ali, co-founder" } : undefined}
-        />
+        <ServiceWork service={service} person={servicePerson(service.slug)} />
       )}
 
       {/* 5b — Brand identity studies (branding, and packaging when a study features it) */}

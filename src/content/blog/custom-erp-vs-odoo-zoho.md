@@ -2,6 +2,7 @@
 title: "Custom ERP vs Odoo or Zoho: What Growing Firms Should Pick"
 description: "Custom ERP vs Odoo, Zoho and Tally for growing Indian and Gulf firms: three-year costs from 2026 list prices, when each fits, and the migration risks to plan."
 date: "2026-10-07"
+updated: "2026-10-08"
 category: "crm-and-automation"
 tags: ["erp", "custom-erp", "odoo", "zoho", "tally", "software-costs"]
 keyword: "custom erp vs odoo"
@@ -177,4 +178,8 @@ You should, but only if the contract says so. Ask for the source code, the datab
 
 ## What to do next
 
-List your departments, your daily and occasional users and the one spreadsheet that hurts most, then run them through the tables above. If a packaged ERP fits, start there. If it's close, or your core workflow is the business, [tell us how your operations run today](/contact) and we'll sketch a phased custom build, or tell you honestly that Odoo, Zoho or Tally fits better. You can also see how we approach [custom software and portals](/services/custom-software-development).
+List your departments, your daily and occasional users and the one spreadsheet that hurts most, then run them through the tables above. If a packaged ERP fits, start there. If it's close, or your core workflow is the business, [tell us how your operations run today](/contact) and we'll sketch a phased custom build, or tell you honestly that Odoo, Zoho or Tally fits better. You can also see how we approach [custom software and portals](/services/custom-software-development). [Talk through your ERP choice with Althameem Ali](/people/althameem-ali#topic-crm-erp) in a one-hour consultation.
+
+## Changelog
+
+- 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).

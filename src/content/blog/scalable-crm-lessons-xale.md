@@ -148,6 +148,8 @@ Buy when your process is standard; build when it isn't.
 - **A hard data model:** several deals per person, parallel tracks, branch-level rules, or a CRM that must work alongside portals and internal tools. That is where [a CRM built around your own process](/services/crm-development) and wider [custom software development](/services/custom-software-development) earn their price.
 - **More than sales:** when accounts, production and HR need the same data, the choice becomes an ERP one: see [custom ERP vs Odoo or Zoho](/blog/custom-erp-vs-odoo-zoho), and [what custom software costs in India](/blog/custom-software-development-cost-india) for the budget side.
 
+Whichever you choose, [CRM implementation](/blog/crm-implementation) sets out the weeks, the roles and the cost.
+
 ## A checklist before you build or buy
 
 | Question | Why it matters at scale |

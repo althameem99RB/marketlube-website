@@ -1,0 +1,453 @@
+{
+  "post": "how-to-sell-fmcg-products-online",
+  "spec_id": "CP2 (re-keyed from how-to-market-fmcg-products, spec §8.3)",
+  "title": "How to Sell FMCG Products Online in India",
+  "byline": "althameem-ali",
+  "written": "2026-10-07",
+  "research_note": "Google autocomplete (gl=in, hl=en, client=firefox) read 19:35 IST: 'how to sell fmcg' -> 'how to sell fmcg products', 'how to sell fmcg products online' (2nd), '... on amazon', '... in india'; 'how to market fmcg products' -> 'how to market fmcg products in india', 'how to promote fmcg products', 'how to market a new fmcg product'. Results pages (the session's web search, a US index, ~19:33 IST; types only, not Google India positions): 'how to sell fmcg products online in india' -> Amazon smartcommerce blog, Mystore (ONDC), Wikipedia, Zopping, IndiaMART, TradeIndia, Quora, MarketplaceAMP, QuickeSelling; 'how to sell fmcg products online' -> StoreHippo x3, Smashbrand, echovme, cpgconnect: seller guides with no brand's own numbers and no creative-testing method. The spec's own read (19:0x) found the academic results for the 'market fmcg' phrasings; this post follows the spec's re-key.",
+  "not_used": "₹399 and ₹499 HSC prices; HSC's WooCommerce store (left out: a 'today' statement about HSC's store can go stale; the first-store fact is enough here); Tea Today (no fit for an online FMCG post); Razorpay's fee (its page showed a 90-day waiver offer on 7 Oct 2026, so 'the gateway's own fee' is left general); Meta's ROAS claims in the diversification article.",
+  "claims": [
+    {
+      "id": "CP2-01",
+      "section": "quick answer, testing, budget, FAQ",
+      "label": "founder (7 Oct 2026), 'in our founder's experience'",
+      "claim": "Make 10 to 20 creatives, run and test them, scale what works; FMCG brands start at about ₹2,000 to ₹3,000 a day in ad spend.",
+      "source_url": "docs/research/consultant-founder-answers-2026-10-07.md (E-commerce method)",
+      "source_file": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+      "quote": "create 10-20 creatives, run and test ads, scale whats working, approximate budget based on industry, for fmcg fast moving products, it will be average 2-3K per day",
+      "read": "2026-10-07 (repo)",
+      "notes": "Spec §8.3 CP2 'must say'; ad spend only.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "Founder answers, 'E-commerce method'."
+      }
+    },
+    {
+      "id": "CP2-02",
+      "section": "where to sell",
+      "label": "public (NielsenIQ)",
+      "claim": "Quick commerce brings in over three-fourths of e-commerce FMCG sales (NIQ snapshot for October to December 2025, published 5 March 2026).",
+      "source_url": "https://nielseniq.com/global/en/news-center/2026/niq-gst-2-0-transition-reshapes-indias-fmcg-growth-landscape/",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/niq_gst2.txt",
+      "quote": [
+        "contributing over three-fourths of E-commerce FMCG sales",
+        "in its Quarterly Snapshot for Q4 2025"
+      ],
+      "read": "2026-10-07 19:45 IST",
+      "notes": "The same release: e-commerce 18% of FMCG sales in the top 8 metros and 6% of urban India in OND 2025.",
+      "fact_check": {
+        "status": "corrected",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Quote unchanged. The page is dated '13 March 2026' (datePublished 2026-03-13) with the dateline 'Mumbai [em dash] March 5, 2026', so 'published 5 March 2026' became 'released 5 March 2026'. NIQ says quick commerce 'remains the key growth engine' of e-commerce, not that FMCG moves fastest there, so the lead sentence was rewritten.",
+        "post_now_says": "Quick commerce drives FMCG's growth online. It brings in over three-fourths of e-commerce FMCG sales, according to NielsenIQ's snapshot for October to December 2025 (released 5 March 2026)."
+      }
+    },
+    {
+      "id": "CP2-03",
+      "section": "where to sell",
+      "label": "public (news report of NielsenIQ)",
+      "claim": "In April to June 2026, e-commerce reached 21% of FMCG sales in the top eight metros and 25% in the southern metros (The Pioneer, 28 September 2026, reporting NielsenIQ's AMJ '26 snapshot).",
+      "source_url": "https://dailypioneer.com/news/fmcg-growth-moderates-in-june-quarter-nielseniq",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/pioneer_niq_june.txt",
+      "quote": [
+        "Now, e-commerce share reaches 21 per cent in the top eight metros and 25 per cent in southern metros, said the NielsenIQ report.",
+        "NielsenIQ FMCG Quarterly Snapshot for April-June 2026 (AMJ ‘26)",
+        "September 28, 2026"
+      ],
+      "read": "2026-10-07 19:46 IST",
+      "notes": "Corroborated by a TradingView News item (tv_niq_june.txt, timestamp 27 Sep 2026 20:31 IST): 'nearly 21 per cent in the June quarter'; 'Southern metros ... 25 per cent'. NIQ's own AMJ'26 page was not found (404).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "The Pioneer, September 28, 2026: 'e-commerce share reaches 21 per cent in the top eight metros and 25 per cent in southern metros'; AMJ '26 snapshot. NIQ's own AMJ '26 page still not located."
+      }
+    },
+    {
+      "id": "CP2-04",
+      "section": "product page",
+      "label": "published project page (ours)",
+      "claim": "Proteinuts' store project page: 'Most visits arrive on a phone from social media'; we designed its store for phones first.",
+      "source_url": "https://marketlube.in/work/proteinuts-ecommerce",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/projects/real.ts",
+      "quote": [
+        "Most visits arrive on a phone from social media, so the mobile experience had to come first rather than being squeezed down from a desktop layout.",
+        "Storefront UI design"
+      ],
+      "read": "2026-10-07 (repo)",
+      "notes": "Only facts the work page publishes (spec §8.3 CP2; CONSENT-REGISTER §3). Platform not named (unverified).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9); live page 200 at 2026-10-08 12:26 IST (marketlube.in)",
+        "note": "projects/real.ts: 'Most visits arrive on a phone from social media ...'; approach 'Mobile first'."
+      }
+    },
+    {
+      "id": "CP2-05",
+      "section": "product page",
+      "label": "ours (published service page)",
+      "claim": "Pixel with Conversions API and GA4 purchase events should count orders before ads run.",
+      "source_url": "https://marketlube.in/services/ecommerce-development",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/services.ts",
+      "quote": "wire GA4 e-commerce events and Meta Conversions API before launch so your ads optimise to real purchases",
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "services.ts e-commerce copy unchanged."
+      }
+    },
+    {
+      "id": "CP2-06",
+      "section": "testing",
+      "label": "public (Meta)",
+      "claim": "Meta groups ads that share key visual and thematic attributes as variations of one creative; it asks for ads distinct 'in their visuals, messaging, and formats' (16 December 2025).",
+      "source_url": "https://www.facebook.com/business/news/demystifying-creative-diversification",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/meta_creative_div_jina.md",
+      "quote": [
+        "groups together ads that share key visual and thematic attributes",
+        "By uploading ads that are truly distinct in their visuals, messaging, and formats",
+        "December 16, 2025"
+      ],
+      "read": "2026-10-07 19:44 IST (via the r.jina.ai reader; facebook.com answers curl with HTTP 400)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:04 IST",
+        "note": "Reader and crawler copies: both quotes, 'December 16, 2025'."
+      }
+    },
+    {
+      "id": "CP2-07",
+      "section": "testing",
+      "label": "ours (published service page)",
+      "claim": "Our performance team plans three to five angles per audience, sets kill and scale thresholds in advance and kills losers inside a week.",
+      "source_url": "https://marketlube.in/services/performance-marketing",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/services.ts",
+      "quote": [
+        "Three to five angles per audience, with kill and scale thresholds agreed in advance.",
+        "kill losers inside a week"
+      ],
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed, arithmetic made exact",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "services.ts: 'Three to five angles per audience'. Three to five angles times three or four executions is 9 to 20, so 'make 10 to 20' became 'make roughly 10 to 20'.",
+        "post_now_says": "and three or four executions of each angle make roughly 10 to 20."
+      }
+    },
+    {
+      "id": "CP2-08",
+      "section": "testing",
+      "label": "public (Meta)",
+      "claim": "Adding a new ad to an ad set is a significant edit that sends it back into the learning phase.",
+      "source_url": "https://www.facebook.com/business/help/316478108955072",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/meta_significant_edits_jina.md",
+      "quote": [
+        "The following are considered significant edits:",
+        "Adding a new ad to your ad set"
+      ],
+      "read": "2026-10-07 19:48 IST (reader)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:04 IST",
+        "note": "'Adding a new ad to your ad set' still listed as a significant edit."
+      }
+    },
+    {
+      "id": "CP2-09",
+      "section": "testing, budget",
+      "label": "public (Meta)",
+      "claim": "Meta advises against high ad volumes ('learns less about each ad and ad set'); ad sets usually leave learning after about 50 results in the week after the last significant edit.",
+      "source_url": "https://www.facebook.com/business/help/112167992830700",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/meta_learning_phase_jina.md",
+      "quote": [
+        "When you create many ads and ad sets, the delivery system learns less about each ad and ad set than when you create fewer ads and ad sets.",
+        "This usually occurs after about 50 [results](https://www.facebook.com/business/help/611432918970668) in the week after the ad set’s last significant edit."
+      ],
+      "read": "2026-10-07 19:44 IST (reader)",
+      "fact_check": {
+        "status": "confirmed; consequence corrected",
+        "read": "2026-10-08 12:04 IST",
+        "note": "Both quotes unchanged. Meta's page: 'If your ad set isn't getting enough results to exit the learning phase, the Delivery column status reads \"Learning limited.\"' The draft's 'the ad set will stay in learning longer' became that.",
+        "post_now_says": "If yours cost more, expect the ad set's Delivery column in Ads Manager to read \"Learning limited\"."
+      }
+    },
+    {
+      "id": "CP2-10",
+      "section": "testing, FAQ",
+      "label": "public (Meta)",
+      "claim": "Meta's creative test runs 2 to 7 test ads in an existing campaign, suggests no more than 20% of budget, needs the Highest volume bid strategy, retains learnings, and gives no confidence level.",
+      "source_url": "https://www.facebook.com/business/help/1423851372208214",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/meta_creative_test_help_jina.md",
+      "quote": [
+        "You can create 2 to 7 copies.",
+        "We suggest using no more than 20% of your existing budget",
+        "Creative testing is supported in campaigns using the **Highest volume** bid strategy only.",
+        "with delivery system learnings retained",
+        "A confidence level is not included."
+      ],
+      "read": "2026-10-07 19:45 IST (reader)",
+      "notes": "Jon Loomer's 13 Oct 2025 write-up said 2 to 5; Meta's page now says 2 to 7, so the post follows Meta.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:04 IST",
+        "note": "'You can create 2 to 7 copies.'; 'no more than 20%'; Highest volume only; 'learnings retained'; 'A confidence level is not included.'"
+      }
+    },
+    {
+      "id": "CP2-11",
+      "section": "budget",
+      "label": "derived (our arithmetic)",
+      "claim": "₹2,000 to ₹3,000 a day = ₹60,000 to ₹90,000 a month; ₹14,000 to ₹21,000 a week; 50 purchases a week needs ₹280 to ₹420 or less a purchase.",
+      "source_url": "n/a",
+      "source_file": null,
+      "quote": null,
+      "read": "2026-10-07",
+      "method": "30 days × ₹2,000 to ₹3,000; 7 days × ₹2,000 to ₹3,000; ₹14,000 ÷ 50 = ₹280, ₹21,000 ÷ 50 = ₹420.",
+      "fact_check": {
+        "status": "confirmed, assumption stated",
+        "read": "2026-10-08",
+        "note": "₹14,000 ÷ 50 = ₹280; ₹21,000 ÷ 50 = ₹420. The arithmetic assumes one ad set takes the whole budget, which the post now says.",
+        "post_now_says": "so a single ad set optimised for purchases, spending the whole budget, gets there only if a purchase costs no more than ₹280 to ₹420 (our arithmetic)"
+      }
+    },
+    {
+      "id": "CP2-12",
+      "section": "budget",
+      "label": "ours (published industry page)",
+      "claim": "Our retail and e-commerce page plans ₹50,000 to ₹1.5 lakh a month in media for the first 60 to 90 days of testing.",
+      "source_url": "https://marketlube.in/industries/retail-ecommerce",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/industries/part-1.ts",
+      "quote": "Plan ₹50,000–₹1.5 lakh a month in media in India, or AED 5,000+ in the GCC, for the first 60–90 days of testing",
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "industries/part-1.ts retail FAQ unchanged."
+      }
+    },
+    {
+      "id": "CP2-13",
+      "section": "HSC",
+      "label": "reported (founder, 7 Oct 2026); disclosure required",
+      "claim": "In 30 days on its first store, which our team built on Shopify, The Healthy Sugar Company sold 1,000+ units of its 100 g Healthy Sugar powder, while spending about ₹3,000 a day on ads (both reported by our team). Not divided; no claim on how many units came from the ads.",
+      "source_url": "docs/research/consultant-founder-answers-2026-10-07.md; spec §1 rule 7",
+      "source_file": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+      "quote": [
+        "it was originally done in shopify not woocommerce. Ad spent was around 3K per day, we crossed 1000 unit sales, in 30 days. For their healthysugar powder, 100g variant",
+        "we only made the shopify version"
+      ],
+      "read": "2026-10-07 (repo)",
+      "notes": "Wording follows spec §1 rule 7 (name replaced by 'it' after the product sentence). Never-list respected: no cost per unit, revenue, ROAS, 'first 1,000', 'launch', month or year, ₹399/₹499, total spend, ad platform or operator; nothing else about HSC's stores. Consent row: spec §6.10 §1 'The Healthy Sugar Company (consultant release)' must be in CONSENT-REGISTER before merge.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9); 2026-10-08 12:26 IST (marketlube.in)",
+        "note": "Wording keeps the shape of spec §1 rule 7; lint emulation (rules 4 and 5) passes; no never-list term within 400 characters; no platform or operator for the ads. The writer's dependency is resolved: the live /work/healthy-sugar-company-ecommerce now says 'We built its first store, on Shopify, and gave inputs on its WooCommerce store' (fix/accuracy-21 merged in f09caac and deployed)."
+      }
+    },
+    {
+      "id": "CP2-14",
+      "section": "HSC",
+      "label": "reported (founder, 7 Oct 2026)",
+      "claim": "Our scope at the start: production, that first store, the creatives and the packaging design.",
+      "source_url": "docs/research/consultant-founder-answers-2026-10-07.md",
+      "source_file": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+      "quote": "marketlube handled production, site development, creatives, packaging design, everything literally for that brand intiially.",
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "Founder answers, round 1."
+      }
+    },
+    {
+      "id": "CP2-15",
+      "section": "HSC",
+      "label": "public (our work page; HSC's own site)",
+      "claim": "The Healthy Sugar Company makes a stevia-based sugar replacer in Kerala.",
+      "source_url": "https://marketlube.in/work/healthy-sugar-company-ecommerce",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/projects/real.ts",
+      "quote": "The Healthy Sugar Company makes a stevia-based, zero-calorie sugar replacer in Kerala for everyday Indian cooking.",
+      "read": "2026-10-07 (repo)",
+      "notes": "'zero-calorie' (a product claim) deliberately left out.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "projects/real.ts HSC summary ('zero-calorie' still left out)."
+      }
+    },
+    {
+      "id": "CP2-16",
+      "section": "HSC",
+      "label": "founder; spec §1 rule 7 verbatim",
+      "claim": "Althameem Ali, who wrote this, is a small partner in The Healthy Sugar Company.",
+      "source_url": "spec.md §1 rule 7; founder answers ('im a small partner in the company')",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/spec.md",
+      "quote": "In a post bylined Althameem: \"Althameem Ali, who wrote this, is a small partner in The Healthy Sugar Company.\"",
+      "read": "2026-10-07",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "Verbatim spec §1 rule 7 disclosure for a post bylined Althameem."
+      }
+    },
+    {
+      "id": "CP2-17",
+      "section": "scale",
+      "label": "public (Meta)",
+      "claim": "Meta's example: $100 to $101 is unlikely to restart learning; $100 to $1,000 may.",
+      "source_url": "https://www.facebook.com/business/help/316478108955072",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/meta_significant_edits_jina.md",
+      "quote": "For example, if you increase your budget from $100 to $101, that isn't likely to cause one or more ad sets to reenter the learning phase. However, if you change your budget from $100 to $1000, one or more ad sets may reenter the learning phase.",
+      "read": "2026-10-07 19:48 IST (reader)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:04 IST",
+        "note": "Example unchanged."
+      }
+    },
+    {
+      "id": "CP2-18",
+      "section": "scale",
+      "label": "public (Meta)",
+      "claim": "Creative fatigue: an audience 'overexposed to the same creative', with falling engagement and a higher cost per result.",
+      "source_url": "https://www.facebook.com/business/news/demystifying-creative-diversification",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/meta_creative_div_jina.md",
+      "quote": "Creative fatigue occurs when your target audience is overexposed to the same creative (image or video), leading to declining engagement and higher cost per result.",
+      "read": "2026-10-07 19:44 IST (reader)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:04 IST",
+        "note": "Definition unchanged."
+      }
+    },
+    {
+      "id": "CP2-19",
+      "section": "scale, measure",
+      "label": "ours (published industry page)",
+      "claim": "Retail page: 'the second order costs a fraction of the first'; playbook (unit economics, store and tracking, creative testing at volume, retention); targets: COD RTO under 15% with confirmation flows; 25%+ of revenue from repeat customers.",
+      "source_url": "https://marketlube.in/industries/retail-ecommerce",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/industries/part-1.ts",
+      "quote": [
+        "so the second order costs a fraction of the first",
+        "Unit economics first",
+        "Creative testing at volume",
+        "COD return-to-origin target with confirmation flows",
+        "repeat-customer share of revenue we plan toward"
+      ],
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "Benchmarks '< 15%' and '25%+' and the playbook unchanged."
+      }
+    },
+    {
+      "id": "CP2-20",
+      "section": "FAQ: cost",
+      "label": "public (Shopify)",
+      "claim": "Shopify India Basic: ₹1,499 a month billed yearly, plus 2% on orders paid through third-party payment providers.",
+      "source_url": "https://www.shopify.com/in/pricing",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/shopify_in_pricing.txt",
+      "quote": [
+        "Pay yearly ₹1,499 INR/mo",
+        "2% 3rd-party payment providers"
+      ],
+      "read": "2026-10-07 19:46 IST",
+      "notes": "Monthly billing ₹1,994 a month on the same page.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "'Pay yearly ₹1,499 INR/mo' (monthly ₹1,994); '2% 3rd-party payment providers'."
+      }
+    },
+    {
+      "id": "CP2-21",
+      "section": "internal links",
+      "label": "internal",
+      "claim": "Links: C20 (channels, FSSAI e-commerce rules, creator labelling), A19, W5, W6, C14, C13 (creative volume), CP6 (planned), labelling checklist (claims).",
+      "source_url": "/blog/how-to-start-a-food-brand, /blog/shopify-vs-woocommerce-india, /blog/food-packaging-design, /blog/ecommerce-packaging-design, /blog/landing-page-checklist, /blog/meta-ads-updates, /blog/meta-ads-budget-per-day, /blog/fssai-labelling-requirements",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/how-to-start-a-food-brand.md",
+      "quote": [
+        "## Your own store, marketplaces or quick commerce?",
+        "## Which first marketing moves work?"
+      ],
+      "read": "2026-10-07 (repo)",
+      "notes": "Anchors computed with github-slugger: #your-own-store-marketplaces-or-quick-commerce, #which-first-marketing-moves-work, #which-claims-get-brands-into-trouble, #why-does-creative-volume-matter-more-now.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "All four anchors resolve (github-slugger); C20's channel section covers FSSAI's e-commerce advisory and its marketing section ASCI's creator labels, as the post says."
+      }
+    }
+  ],
+  "fact_check": {
+    "checker": "independent fact-checker, consultant workflow (posts B3, CP2, CP1, CP8)",
+    "runs": [
+      "2026-10-07 20:39 to 20:48 IST: first pass (posts/fc/raw, posts/fc/study, posts/fc/kv; log posts/fc/fetchlog.txt). It fetched the sources and re-read the 37 consultant pages, then stopped before any edit, so nothing was lost: its captures are kept and this pass built on them.",
+      "2026-10-08 12:00 to 12:45 IST: resumed. Drafts and evidence backed up first (posts/fc/backup-20261008-120046, SHA256SUMS). Every external source re-opened (posts/fc/raw-1008, log posts/fc/fetchlog-1008.txt; facebook.com pages through a crawler user agent and the r.jina.ai reader; HubSpot through a crawler user agent, since its page renders client-side). The 37 consultant pages re-fetched (posts/fc/study-1008) and every B3 count recomputed on both the writer's 7 Oct HTML and today's (posts/fc/study_audit.py, study-1008/audit-both.json). Client facts checked against the repo and the live site (posts/fc/live-1008). Fixes applied, then the validator, dash check, anchor check and lint emulation re-run."
+    ],
+    "repo_checked": "release-20 worktree at 86ee5e9 (includes f09caac, the fix/accuracy-21 merge), read only: src/content/case-studies.ts, src/content/projects/real.ts, docs/CONSENT-REGISTER.md, src/content/services.ts, src/content/industries/part-1.ts, src/lib/whatsapp.ts, src/app/api/publish-tick/route.ts and every post the draft links",
+    "writer_version": "posts/fc/backup-20261008-120046/how-to-sell-fmcg-products-online.md (and .evidence.json), untouched",
+    "sources_reread": "every external link in the post, plus the unlinked sources in this file; times per claim; raw files in posts/fc/raw-1008",
+    "claims_summary": {
+      "confirmed, post unchanged": 17,
+      "source confirmed, post wording tightened or range fixed": 3,
+      "post wrong or out of date, corrected": 1
+    },
+    "changes": [
+      {
+        "where": "front matter, date",
+        "old": "\"2026-10-09\" # placeholder ...",
+        "new": "\"2026-10-13\" # spec §8.1: Tue 13 Oct 2026 (R+4), R = Fri 9 Oct 2026; if R moves, move this by the same number of days",
+        "why": "spec §8.1 day; the placeholder put four posts on 9 Oct"
+      },
+      {
+        "where": "disclosure paragraph",
+        "old": "read on 7 October 2026",
+        "new": "read on 8 October 2026",
+        "why": "every source re-read today"
+      },
+      {
+        "where": "Where should a new FMCG brand sell online first?",
+        "old": "Quick commerce is where FMCG is moving fastest. ... (published 5 March 2026).",
+        "new": "Quick commerce drives FMCG's growth online. ... (released 5 March 2026).",
+        "why": "NIQ calls quick commerce e-commerce's 'key growth engine'; its page is dated 13 March with a 5 March dateline"
+      },
+      {
+        "where": "creative test section",
+        "old": "make 10 to 20.",
+        "new": "make roughly 10 to 20.",
+        "why": "3 to 5 angles × 3 to 4 executions = 9 to 20"
+      },
+      {
+        "where": "learning-phase arithmetic",
+        "old": "so an ad set optimised for purchases gets there only if a purchase costs ₹280 to ₹420 or less (our arithmetic). If yours cost more, the ad set will stay in learning longer.",
+        "new": "so a single ad set optimised for purchases, spending the whole budget, gets there only if a purchase costs no more than ₹280 to ₹420 (our arithmetic). If yours cost more, expect the ad set's Delivery column in Ads Manager to read \"Learning limited\".",
+        "why": "states the one-ad-set assumption; Meta's own term for an ad set that can't exit learning"
+      },
+      {
+        "where": "FAQ, cost",
+        "old": "read 7 October 2026",
+        "new": "read 8 October 2026",
+        "why": "Shopify re-read today, unchanged"
+      }
+    ],
+    "checks": {
+      "validator": "node scripts/validate-posts.mjs in posts/fc/val (copy of release-20 86ee5e9 with the spec §6.3 routes and the §6.2 consultation-fragment check added): pass",
+      "dashes": "node scripts/check-dashes.mjs: no em dash or spaced en dash",
+      "anchors": "posts/fc/val/check-anchors.mjs (github-slugger, as rehype-slug): every /blog/...#fragment link resolves",
+      "lint_emulation": "posts/fc/lint_fc.py (spec §6.1 rules 4 to 6, §1 never-lists, 'studio', 'free consultation', '500+ videos', Clarix per-day, Xale wording, superlative titles): pass",
+      "overlap": "posts/fc/val/overlap.py: shared 8-word sequences with every live post and the other seven consultant drafts"
+    },
+    "client_facts": "HSC: first store, on Shopify (our build), matches projects/real.ts and the live work page; nothing about the WooCommerce store or any rebuild; units, not orders; no 'first', 'launch', month, year, ₹399, ₹499, total, cost per unit, platform or operator; the 'who wrote this' disclosure verbatim. Proteinuts: only what /work/proteinuts-ecommerce publishes. Tea Today: not used.",
+    "overlap": "Highest: CP4 2.4% (the shared fixed HSC wording), C20 0.6%, C13 0.2%. No near-copy of C20's channel or pack sections.",
+    "word_count": "2,372 (validator count); first money link at word 98",
+    "not_verified": [
+      "HSC's 1,000+ units, 30 days and about ₹3,000 a day are the founder's report (no screenshot exists); HSC's OK to publish is founder-reported.",
+      "Which platform HSC's ads ran on, and who ran them (not confirmed; the post says neither, the spec §11 item 2 default). A reader may assume Meta, since the post is mostly about Meta ads.",
+      "NielsenIQ's own April to June 2026 release (not located); the 21% and 25% rest on The Pioneer's report and are labelled so."
+    ],
+    "ready": "Ready, once the HSC row of spec §6.10 §1 and the CP2 row of §7 are in CONSENT-REGISTER (HSC row first), and /business-consultation is live (the consultant release, R), since the closing link goes there."
+  }
+}

@@ -152,4 +152,4 @@ Not always. CRMs and ERPs such as Zoho, HubSpot, Salesforce, Odoo and Business C
 
 ## What to do next
 
-Write down the three tasks your team repeats most, and put each through the matrix above. If the answer is a rule, automate it this month. If it is an agent, run the 30-day pilot on one of them. If you want help with either, [tell us which task eats your team's day](/contact) and we will tell you honestly whether it needs an agent, a rule or neither.
+Write down the three tasks your team repeats most, and put each through the matrix above. If the answer is a rule, automate it this month. If it is an agent, run the 30-day pilot on one of them. If you want help with either, [tell us which task eats your team's day](/contact) and we will tell you honestly whether it needs an agent, a rule or neither. Or [talk it through with Althameem Ali](/people/althameem-ali#topic-ai), our co-founder, in a one-hour consultation.

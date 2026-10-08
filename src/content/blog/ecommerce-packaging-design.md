@@ -131,4 +131,4 @@ A simple one often is, if it does a job: how to use the product, how to store it
 
 ## Design for the screen and the doorstep
 
-A D2C pack has to win twice: once as a picture, and once in the hand. If you're planning a range that will sell online, [tell us about your products and where they'll sell](/contact), or see how we approach [packaging design](/services/packaging-design) and [the stores behind it](/services/ecommerce-development).
+A D2C pack has to win twice: once as a picture, and once in the hand. If you're planning a range that will sell online, [tell us about your products and where they'll sell](/contact), or see how we approach [packaging design](/services/packaging-design) and [the stores behind it](/services/ecommerce-development). If you'd like to talk through your brand or your packs, [book an hour with Fidal P](/people/fidal-p#topic-branding), our co-founder.

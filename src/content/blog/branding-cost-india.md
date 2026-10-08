@@ -162,4 +162,4 @@ Search first, then file as early as you can. A search tells you whether the name
 
 ## Get a branding quote you can compare
 
-Put every branding proposal into the same shape: price band, deliverables, what is excluded and who owns the files. If you would like one written that way for your business, [tell us about the brand you are building](/contact). You can also see how we approach [brand strategy and identity](/services/branding) before you get in touch.
+Put every branding proposal into the same shape: price band, deliverables, what is excluded and who owns the files. If you would like one written that way for your business, [tell us about the brand you are building](/contact). You can also see how we approach [brand strategy and identity](/services/branding) before you get in touch. If you'd like to talk through your brand or your packs, [book an hour with Fidal P](/people/fidal-p#topic-branding), our co-founder.

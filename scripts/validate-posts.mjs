@@ -78,6 +78,33 @@ const GATED = new Set([
   "/digital-marketing-agency-qatar",
   "/digital-marketing-agency-riyadh",
 ]);
+/*
+ * Consultation links (CONTENT-AUTHORING §4): a post's closing paragraph may link a co-founder's
+ * consultation with a fragment that ticks a topic in the form, /people/<key>#topic-<slug> or
+ * /business-consultation#topic-<slug>, or the form's own section (#consult, #book). The route check
+ * reads a link up to its "#", so this list catches a mistyped topic. It mirrors TOPICS in
+ * src/components/consult/consult.ts; scripts/consult.test.mjs checks it.
+ */
+const CONSULT_FRAGMENTS = new Set([
+  "topic-marketing",
+  "topic-ads-audit",
+  "topic-social",
+  "topic-branding",
+  "topic-systems",
+  "topic-leads",
+  "topic-crm-erp",
+  "topic-ai",
+  "topic-projects",
+  "topic-tech",
+  "topic-seo",
+  "topic-scaling",
+  "topic-sales",
+  "topic-ecommerce",
+  "topic-not-sure",
+  "consult",
+  "book",
+]);
+const CONSULT_LINK = /\]\((\/people\/[a-z0-9-]+|\/business-consultation)#([^)\s"]*)/g;
 const MONEY = /^\/(services\/[^/]+|industries\/[^/]+|digital-marketing-agency-[a-z-]+)$/;
 const FIRST_MONEY_MAX = 150;
 /** Words before the first indexable money-page link (markdown tokens without letters/digits don't count) */
@@ -121,6 +148,8 @@ for (const f of FILES) {
   if (words < 1200) issues.push(`only ${words} words`);
   if (/<[A-Za-z]/.test(strippedSource.replace(/```[\s\S]*?```/g, ""))) issues.push("contains HTML/JSX tags — use plain markdown");
   if (broken.length) issues.push("internal links to unknown routes: " + [...new Set(broken)].join(", "));
+  for (const frag of new Set([...linkSource.matchAll(CONSULT_LINK)].map((m) => m[2])))
+    if (!CONSULT_FRAGMENTS.has(frag)) issues.push(`unknown consultation fragment #${frag}`);
   for (const im of images) {
     if (!im.alt) issues.push(`image ${im.src} has no alt text`);
     if (!FIGURES.has(im.src)) issues.push(`image ${im.src} is not registered with its size in src/content/blog-figures.ts`);

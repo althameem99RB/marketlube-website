@@ -144,4 +144,4 @@ Agree it in writing before you start. Ask for print-ready files for every SKU to
 
 ## Start with the brief
 
-A packaging project rarely fails at the drawing board. It fails in the gaps between the brand, the designer and the printer. Fill in the brief, name who signs off, and get the dieline before day one. If you'd like a team to run the whole process, [send us your brief](/contact), or see how we approach [packaging design for food and FMCG brands](/services/packaging-design).
+A packaging project rarely fails at the drawing board. It fails in the gaps between the brand, the designer and the printer. Fill in the brief, name who signs off, and get the dieline before day one. If you'd like a team to run the whole process, [send us your brief](/contact), or see how we approach [packaging design for food and FMCG brands](/services/packaging-design). If you'd like to talk through your brand or your packs, [book an hour with Fidal P](/people/fidal-p#topic-branding), our co-founder.

@@ -168,7 +168,20 @@ export function HomeIntro() {
             >
               <p className="max-w-[58ch] text-fg-3">
                 Whether you sell in rupees or dirhams, every engagement starts with measurement and ends with a
-                number you can take to your board: cost per lead, revenue, retention.
+                number you can take to your board: cost per lead, revenue, retention. Our co-founders,{" "}
+                {/* the consultant release (critique §5.1): the homepage's links to both person pages */}
+                <Link href="/people/althameem-ali" className={inline}>
+                  Althameem Ali
+                </Link>
+                , an AI consultant and SEO expert, and{" "}
+                <Link href="/people/fidal-p" className={inline}>
+                  Fidal P
+                </Link>
+                , a digital marketing consultant, also advise owners in{" "}
+                <Link href="/business-consultation" className={inline}>
+                  one-hour consultations
+                </Link>
+                .
               </p>
             </Disclosure>
           </div>

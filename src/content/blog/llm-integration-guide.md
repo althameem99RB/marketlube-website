@@ -176,4 +176,4 @@ Partly. AWS routes Claude Opus 5, Claude Sonnet 5 and Claude Haiku 4.5 only betw
 
 ## What to do next
 
-Pick one workflow where your team retypes, summarises or searches every day, and write down the data it needs and who may see it. That one page decides the pattern, the model and the cost. If you want help building it into your CRM, ERP or portal, [tell us about the workflow](/contact) and we will sketch the pattern, the model shortlist and a monthly running cost before anyone writes code.
+Pick one workflow where your team retypes, summarises or searches every day, and write down the data it needs and who may see it. That one page decides the pattern, the model and the cost. If you want help building it into your CRM, ERP or portal, [tell us about the workflow](/contact) and we will sketch the pattern, the model shortlist and a monthly running cost before anyone writes code. Or [talk it through with Althameem Ali](/people/althameem-ali#topic-ai), our co-founder, in a one-hour consultation.

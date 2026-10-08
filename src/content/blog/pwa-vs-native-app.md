@@ -2,6 +2,7 @@
 title: "PWA vs Native App in 2026: What Should You Build?"
 description: "PWA vs native app in 2026 for Indian and Gulf businesses: what each can do, Google Play's call log rule, store fees, iPhone limits and two builds of ours."
 date: "2026-10-07"
+updated: "2026-10-08"
 category: "websites-and-ecommerce"
 tags: ["pwa", "native-app", "mobile-apps", "android", "ios", "custom-software"]
 keyword: "pwa vs native app"
@@ -128,3 +129,7 @@ No. Reading call history needs a native Android app, and Google Play allows the 
 ## What to do next
 
 List the jobs your app must do on a phone, and mark any that need the call log, background work, Bluetooth or NFC on iPhones, or a store listing. If none are marked, build a PWA. If one is, consider a small native companion beside a web app. [Tell us what your users need to do on their phones](/contact) and we will say which route fits, and which parts, if any, need to be native.
+
+## Changelog
+
+- 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).

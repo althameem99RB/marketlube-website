@@ -1,0 +1,521 @@
+{
+  "post": "crm-implementation",
+  "spec_id": "CP8",
+  "title": "CRM Implementation: Steps, Timeline and Cost",
+  "byline": "althameem-ali",
+  "written": "2026-10-07",
+  "research_note": "Google autocomplete (gl=in, hl=en, client=firefox) read 19:35 IST: 'crm implementation' -> meaning, steps, jobs, process, challenges, roadmap, specialist, services, companies; 'crm implementation cost' -> breakdown, zoho crm implementation cost (in india), salesforce; 'crm implementation steps' -> process, process pdf, phases. Results pages (the session's web search, a US index, ~19:37 IST; types only): ActiveCampaign (8 steps), Interakt (timeline), Datix, Close, SolGuruz; Indian Zoho partners' cost pages for the cost query. None combines an Indian cost table by route, named roles, a go-live checklist and a 30-day usage review.",
+  "not_used": "Generic 'CRM failure rate' statistics (no primary source); Aaxonix's '40 percent of DIY implementations'; Freshsales prices (USD only from our read); Xale platform figures beyond the fixed pair; any Marketlube fee (our CRM page's ₹2 to 5 lakh range is deliberately not repeated); any 'we implement Zoho' claim.",
+  "claims": [
+    {
+      "id": "CP8-01",
+      "section": "disclosure",
+      "label": "ours; public (xale.in)",
+      "claim": "We build custom CRMs, and our co-founders are two of Xale's three founders.",
+      "source_url": "https://marketlube.in/services/crm-development ; https://www.xale.in/authors/althameem-ali ; https://www.xale.in/authors/fidal-p ; https://www.xale.in/authors/arjun-cv",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_author_fidal.txt",
+      "quote": "Fidal P is Founder, Sales Head and Director of Xale Private Limited, the company behind Xale CRM, based in Kozhikode, Kerala, India.",
+      "read": "2026-10-07 20:07 IST",
+      "notes": "Spec §8.3 CP8 disclosure, verbatim. Arjun CV: 'Founder, CTO and Director' (xale_author_arjun.txt).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "xale.in author pages today (three founders)."
+      }
+    },
+    {
+      "id": "CP8-02",
+      "section": "intro",
+      "label": "Xale's own figures (fixed wording)",
+      "claim": "Xale runs with 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026).",
+      "source_url": "docs/CONSENT-REGISTER.md §2; spec §1 rule 6",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/docs/CONSENT-REGISTER.md",
+      "quote": "Xale's public pair of figures, 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026; FOUNDER-CHECKLIST R15-28)",
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "CONSENT-REGISTER fixed wording."
+      }
+    },
+    {
+      "id": "CP8-03",
+      "section": "week-by-week, cost, roles",
+      "label": "public (seller)",
+      "claim": "Skynetiks, an authorised Zoho partner in Noida: two to four weeks for a focused single-pipeline rollout, six to twelve for a multi-team one with migration and integrations; implementation 'typically between ₹45,000 and ₹5,00,000'; 'every implementation that survived had one person inside the business who cared whether reps updated records' (updated 19 August 2026).",
+      "source_url": "https://skynetiks.com/services/zoho-partner/zoho-crm-implementation",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/skynetiks_com_services_zoho_partner_zoho_crm_implementation.txt",
+      "quote": [
+        "A focused single-pipeline rollout for a small sales team typically takes two to four weeks. A multi-team implementation with custom modules, data migration from an existing CRM and third-party integrations usually runs six to twelve weeks.",
+        "typically between ₹45,000 and ₹5,00,000 depending on user count, how much workflow automation is involved, and how many other systems have to be integrated",
+        "Every implementation that survived had one person inside the business who cared whether reps updated records.",
+        "Authorised Zoho partner Noida, Uttar Pradesh"
+      ],
+      "read": "2026-10-07 19:39 IST",
+      "notes": "dateModified 2026-08-19 in the page's JSON-LD.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Timelines, fee range and quote unchanged; 'Authorised Zoho partner Noida'; dateModified 2026-08-19."
+      }
+    },
+    {
+      "id": "CP8-04",
+      "section": "week-by-week, failure, checklist, review, closing",
+      "label": "public (xale.in)",
+      "claim": "xale.in's migration plan (updated 15 September 2026): single-branch team with tidy data in two to three weeks; multi-branch longer, 'almost entirely on cleaning'; 'Migrations rarely fail because of the software; they fail because of the data and habits you carry across.'; 'one champion per branch for the first two weeks'; stale follow-ups mean 'hundreds of overdue tasks'; adoption signals table; a named owner per step.",
+      "source_url": "https://www.xale.in/blog/move-consultancy-from-excel-to-crm",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/xale_move-excel.txt",
+      "quote": [
+        "A single-branch consultancy with tidy data can finish in two to three weeks: a week to audit and clean, a few days to import, one week in parallel. Multi-branch teams with years of history take longer, almost entirely on cleaning.",
+        "Migrations rarely fail because of the software; they fail because of the data and habits you carry across.",
+        "Name one champion per branch for the first two weeks",
+        "or counsellors open the CRM to hundreds of overdue tasks",
+        "Nearly all, same day",
+        "Entered days late, or in bulk",
+        "Falling week on week",
+        "Cleared in bulk without notes",
+        "Leads idle 7+ days",
+        "Whole portfolios untouched",
+        "By Arjun CV , Founder, CTO & Director · 12 September 2026 · Updated 15 September 2026"
+      ],
+      "read": "2026-10-07 19:39 IST",
+      "notes": "Found through xale.in's sitemap (spec §8.3 CP8: 'find its URL in xale.in's sitemap on the day'). The sitemap also lists /blog/excel-vs-crm-for-education-consultancy.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "All quotes unchanged; 'Updated 15 September 2026'; its plan table gives each step an owner (Operations lead; Owner and branch heads; Operations; Admin; Branch heads; Admin and managers)."
+      }
+    },
+    {
+      "id": "CP8-05",
+      "section": "week-by-week, cost",
+      "label": "ours (published post, planning model)",
+      "claim": "Our planning model: a CRM is 4 to 8 person-months, ₹4 lakh to ₹16 lakh at a lean Kerala team's rate, three to four months to build.",
+      "source_url": "https://marketlube.in/blog/custom-software-development-cost-india",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/custom-software-development-cost-india.md",
+      "quote": "| CRM or customer portal | Leads from ads and forms, pipeline, WhatsApp inbox and reports; or customer logins, uploads and status | 4–8 | ₹4–16 lakh | ₹15–60 lakh | 3–4 months |",
+      "read": "2026-10-07 (repo)",
+      "notes": "A planning model from public salary data and Clutch's rate band, not a Marketlube fee.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "custom-software-development-cost-india.md: CRM 4 to 8 person-months, ₹4 to 16 lakh (lean Kerala team, ₹1 to 2 lakh a person-month), 3 to 4 months."
+      }
+    },
+    {
+      "id": "CP8-06",
+      "section": "cost",
+      "label": "public (Zoho)",
+      "claim": "Zoho CRM licences from ₹800 a user a month (Standard) to ₹2,600 (Ultimate), billed yearly; local taxes extra.",
+      "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/www_zoho_com_crm_zohocrm_pricing_html.txt",
+      "quote": [
+        "Standard Beginner-friendly ₹ 800 /user/month",
+        "Ultimate Bespoke solutions ₹ 2,600 /user/month",
+        "Annually Save up to 34 % with yearly plans"
+      ],
+      "read": "2026-10-07 19:39 IST",
+      "notes": "GST: 'Local taxes (VAT, GST, etc.) will be charged in addition to the prices mentioned' (page HTML). Annual-billing basis corroborated by Skynetiks ('annual billing, ex-GST') and Tech Magify ('published India rates on annual billing, before 18% GST').",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "₹800 Standard to ₹2,600 Ultimate; annual toggle default; local taxes extra."
+      }
+    },
+    {
+      "id": "CP8-07",
+      "section": "cost",
+      "label": "public (seller)",
+      "claim": "Aaxonix, a Zoho partner: DIY 'typically takes 3 to 6 months to reach a functional, consistently-used CRM'; boutique partner ₹75,000 to ₹3.5 lakh over 4 to 10 weeks (updated July 2026).",
+      "source_url": "https://aaxonix.com/resources/zoho-crm-implementation-cost-india/",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/aaxonix_com_resources_zoho_crm_implementation_cost_india_.txt",
+      "quote": [
+        "It typically takes 3 to 6 months to reach a functional, consistently-used CRM.",
+        "In India, this typically costs between Rs. 75,000 and Rs. 3,50,000 depending on scope.",
+        "The timeline is 4 to 10 weeks.",
+        "Last updated: July 12, 2026",
+        "Zoho Authorized Partner"
+      ],
+      "read": "2026-10-07 19:39 IST",
+      "notes": "Aaxonix's unsourced '40 percent of DIY implementations' figure deliberately not used.",
+      "fact_check": {
+        "status": "confirmed; table range corrected",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Figures unchanged ('Last updated: July 12, 2026'). Aaxonix's 4 to 10 weeks is a full partner implementation 'discovery, configuration, data migration, integrations, training', so the table's '6 to 14 weeks with migration and integrations' (and the FAQ's 'six to fourteen') didn't cover a source the post cites; now 4 to 14.",
+        "post_now_says": "1 to 4 weeks for a simple or focused set-up; 4 to 14 weeks with migration and integrations"
+      }
+    },
+    {
+      "id": "CP8-08",
+      "section": "cost",
+      "label": "public (seller)",
+      "claim": "Cloud House Technologies: ₹3 lakh to ₹8 lakh for a basic custom CRM in 8 to 12 weeks; ₹3 lakh to ₹5 lakh a year for hosting, maintenance and enhancements (4 October 2026).",
+      "source_url": "https://cloudhousetechnologies.com/blog/custom-crm-development-cost-india-2026",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/cloudhouse_crm_cost.txt",
+      "quote": [
+        "Contact management, lead pipeline, basic reporting",
+        "₹3,00,000",
+        "₹8,00,000",
+        "A basic CRM typically takes 8-12 weeks to build",
+        "budget ₹3,00,000-₹5,00,000/year for hosting, maintenance, and feature enhancements",
+        "Last Updated: 4 October 2026"
+      ],
+      "read": "2026-10-07 19:41 IST",
+      "notes": "The basic-tier cell reads ₹3,00,000 to ₹8,00,000 (written with a spaced en dash on the page). Its 'mid-level ₹2.5 to 7 lakh' row (lower than its basic row) not used.",
+      "fact_check": {
+        "status": "confirmed; name corrected",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Figures unchanged ('Last Updated: 4 October 2026'). The firm writes its name 'CloudHouse Technologies' (page and JSON-LD).",
+        "post_now_says": "CloudHouse Technologies ... [CloudHouse]"
+      }
+    },
+    {
+      "id": "CP8-09",
+      "section": "cost",
+      "label": "public (seller)",
+      "claim": "Codingclave: ₹3 lakh to ₹7 lakh for a basic custom CRM in 8 to 10 weeks; ₹8 lakh to ₹16 lakh in 12 to 16 weeks with WhatsApp, automation and a mobile app (9 June 2026).",
+      "source_url": "https://codingclave.com/guides/crm-software-development-cost-india-2026",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/codingclave_crm_cost.txt",
+      "quote": [
+        "Basic CRM (lead capture + pipeline + reports)",
+        "8-10 weeks",
+        "Mid-complexity CRM (+ WhatsApp + automation + mobile app)",
+        "12-16 weeks",
+        "Published June 9, 2026"
+      ],
+      "read": "2026-10-07 19:41 IST",
+      "notes": "Its 'Zoho CRM Professional ₹2,100/user/month' reference conflicts with Zoho's ₹1,400 list price, so it is not used.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "'Published June 9, 2026'; ₹3L to ₹7L in 8 to 10 weeks; ₹8L to ₹16L in 12 to 16 weeks."
+      }
+    },
+    {
+      "id": "CP8-10",
+      "section": "cost",
+      "label": "public (seller)",
+      "claim": "Codroid IT Labs, a Zoho partner: ₹15,000 to ₹50,000 for a small business, live in one to two weeks; up to ₹10 lakh or more for enterprise rollouts of 8 to 14 weeks (15 July 2026).",
+      "source_url": "https://codroiditlabs.com/how-much-does-zoho-crm-implementation-cost-in-india/",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/codroiditlabs_com_how_much_does_zoho_crm_implementation_cost_in_india_.txt",
+      "quote": [
+        "Small Business (Rs.15,000-50,000)",
+        "1-2 weeks from contract signing to go-live.",
+        "implementation timeline is 8-14 weeks",
+        "Rs.10,00,000+ for complex multi-location",
+        "Certified Zoho partner."
+      ],
+      "read": "2026-10-07 19:39 IST",
+      "notes": "datePublished/dateModified 2026-07-15.",
+      "fact_check": {
+        "status": "confirmed; name corrected",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Figures unchanged (dateModified 2026-07-15). The firm calls itself 'Codroid Labs' ('Codroid Labs - Authorized Zoho Partner'), not 'Codroid IT Labs'.",
+        "post_now_says": "Codroid Labs, a Zoho partner"
+      }
+    },
+    {
+      "id": "CP8-11",
+      "section": "cost",
+      "label": "public (HubSpot)",
+      "claim": "HubSpot Sales Hub Professional: $90 a seat a month billed yearly, plus a required one-time Professional Onboarding fee of $1,500.",
+      "source_url": "https://www.hubspot.com/pricing/sales",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/hubspot_sales_pricing_jina.md",
+      "quote": [
+        "$90/mo/seat",
+        "Pay Annually",
+        "*Cost shown does not include the required, one-time Professional Onboarding for a fee of $1,500."
+      ],
+      "read": "2026-10-07 ~19:40 IST (WebFetch) and 20:10 IST (r.jina.ai reader copy)",
+      "notes": "Monthly billing shows $100/mo/seat. curl alone returned an empty shell, so the reader copy is the saved source.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:10 IST",
+        "note": "Crawler copy of hubspot.com/pricing/sales: 'Starts at $90 /mo/seat $100 /mo/seat Billing period Pay Monthly Commit annually Pay Annually' and '*Cost shown does not include the required, one-time Professional Onboarding for a fee of $1,500.' (the reader copy today showed the $90 but not the note)."
+      }
+    },
+    {
+      "id": "CP8-11b",
+      "section": "cost",
+      "label": "public (RBI/FBIL); derived conversion",
+      "claim": "$1,500 is about ₹1.45 lakh at ₹96.62 to the dollar, the FBIL reference rate on RBI's website on 7 October 2026.",
+      "source_url": "https://www.rbi.org.in/",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/rbi_home.txt",
+      "quote": [
+        "INR / 1 USD",
+        "96.6230",
+        "(As at 1.00pm of October 07, 2026)",
+        "(Source : FBIL)"
+      ],
+      "read": "2026-10-07 19:40 IST",
+      "method": "1,500 × 96.623 = ₹1,44,934.5, rounded to ₹1.45 lakh.",
+      "fact_check": {
+        "status": "confirmed; wording made exact",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "rbi.org.in at 12:03 IST today still showed 'INR / 1 USD : 96.6230 (As at 1.00pm of October 07, 2026) (Source : FBIL)'. 1,500 × 96.623 = ₹1,44,934.50, about ₹1.45 lakh. Reworded to the house form used in custom-software-development-cost-india.",
+        "post_now_says": "about ₹1.45 lakh at ₹96.62 to the dollar, the FBIL reference rate for 7 October 2026 shown on the Reserve Bank of India's website"
+      }
+    },
+    {
+      "id": "CP8-12",
+      "section": "cost",
+      "label": "public (seller)",
+      "claim": "Tech Magify, which implements Zoho: ₹40,000 for a lean five-user rollout to ₹3 lakh or more; support retainers ₹10,000 to ₹50,000 a month; worked first-year budget ₹88,000 to ₹1.18 lakh (₹48,000 licences + ₹40,000 to ₹70,000 implementation) (15 September 2026).",
+      "source_url": "https://www.techmagify.com/blog/zoho-crm-implementation-cost/",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/www_techmagify_com_blog_zoho_crm_implementation_cost_.txt",
+      "quote": [
+        "lands between ₹40,000 for a lean five-user rollout and ₹3,00,000 or more for a mid-sized company with integrations and custom modules",
+        "commonly ₹10,000 to ₹50,000 a month",
+        "₹48,000",
+        "₹40,000 to ₹70,000",
+        "₹88,000 to ₹1.18 lakh"
+      ],
+      "read": "2026-10-07 19:39 IST",
+      "notes": "datePublished 2026-09-14, dateModified 2026-09-15.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Figures and table unchanged; 'published India rates on annual billing, before 18% GST'."
+      }
+    },
+    {
+      "id": "CP8-13",
+      "section": "failure",
+      "label": "ours (published post; founder's account, not a statistic)",
+      "claim": "In our experience running ads across industries, most leads that go cold were never properly followed up.",
+      "source_url": "https://marketlube.in/blog/convert-enquiries-into-admissions",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/convert-enquiries-into-admissions.md",
+      "quote": [
+        "Most of them were not able to convert the leads, because of not properly following up on the leads.",
+        "Since we cater to different clients in different industries, we know this"
+      ],
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "E5 quote and 'not a measured statistic' framing unchanged; anchor resolves."
+      }
+    },
+    {
+      "id": "CP8-14",
+      "section": "failure",
+      "label": "reported (published case study)",
+      "claim": "Skymark Education first ran on a CRM our team built for it, which then evolved into Xale, as our team reports.",
+      "eq2": "8 Oct 2026, the consultant release build: the founder's EQ-2 answer (docs/research/education-segments-2026-10-08/plan.md: \"First ran on crm we built for skymark, then evolved to xale\") replaced \"then moved to Xale and has run on it for two years\": xale.in says Skymark is on Xale since March 2026. Never \"two years on Xale\".",
+      "source_url": "https://marketlube.in/case-studies/skymark-education",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts",
+      "quote": "Before Xale, Marketlube built Skymark a custom CRM for its internal lead management; Skymark moved across and has stayed.",
+      "read": "2026-10-07 (repo)",
+      "notes": "No Skymark CRM figures (CONSENT-REGISTER §9).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "case-studies.ts and CONSENT-REGISTER §1: a custom CRM, then two years on Xale (reported). No Skymark CRM figures (§9)."
+      }
+    },
+    {
+      "id": "CP8-15",
+      "section": "go-live checklist",
+      "label": "checked (published case study)",
+      "claim": "The admissions page we built for DiYES International sends every enquiry to the school's CRM tagged with its grade and the campaign it came from.",
+      "source_url": "https://marketlube.in/case-studies/diyes",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts",
+      "quote": "each enquiry is recorded as a lead with its grade and campaign, the same tags the admissions CRM receives with it",
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "case-studies.ts DiYES: 'each enquiry is recorded as a lead with its grade and campaign, the same tags the admissions CRM receives with it' (label checked)."
+      }
+    },
+    {
+      "id": "CP8-16",
+      "section": "go-live checklist",
+      "label": "public (Government of India)",
+      "claim": "India's DPDP Rules require a clear consent notice.",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/posts/research/pib_dpdp.txt",
+      "quote": "Every Data Fiduciary must issue a separate consent notice that is clear and easy to understand.",
+      "read": "2026-10-07 19:50 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "PIB: 'Every Data Fiduciary must issue a separate consent notice that is clear and easy to understand.'"
+      }
+    },
+    {
+      "id": "CP8-17",
+      "section": "30-day review",
+      "label": "ours (published case study; dashboard read 28 Sep 2026)",
+      "claim": "ReelsBuddy's ERP leads CRM has a needs-attention queue and tooltips explaining how each figure is counted; it held 5,408 leads on 28 September 2026.",
+      "source_url": "https://marketlube.in/case-studies/reelsbuddy",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/case-studies.ts",
+      "quote": [
+        "tooltips explain how each figure is counted",
+        "Needs-attention queue",
+        "stat: { value: \"5,408\", label: \"leads handled\" }"
+      ],
+      "read": "2026-10-07 (repo)",
+      "notes": "Spec §1 rule 8 allows these dashboard counts; no money figure.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "ReelsBuddy case study: 'Needs-attention queue', 'tooltips explain how each figure is counted', 5,408 leads (CHECKED = 28 Sep 2026). No video count used; no money figure."
+      }
+    },
+    {
+      "id": "CP8-18",
+      "section": "week-by-week",
+      "label": "ours (published service page)",
+      "claim": "Ask for a working version every two weeks (our CRM page's own process).",
+      "source_url": "https://marketlube.in/services/crm-development",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/services.ts",
+      "quote": "Development in short sprints, with a working version to try every two weeks.",
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "services.ts CRM process: 'a working version to try every two weeks'."
+      }
+    },
+    {
+      "id": "CP8-19",
+      "section": "cost",
+      "label": "ours (published post)",
+      "claim": "WhatsApp messages carry Meta's charges whichever CRM sends them.",
+      "source_url": "https://marketlube.in/blog/zoho-crm-vs-custom-crm",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/zoho-crm-vs-custom-crm.md",
+      "quote": "Meta charges per message whichever software sends it.",
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "zoho-crm-vs-custom-crm.md; the WhatsApp pricing anchor resolves."
+      }
+    },
+    {
+      "id": "CP8-20",
+      "section": "what it involves",
+      "label": "internal links (B13 H2 anchors)",
+      "claim": "One line per technical step, each linking B13's matching H2 (data model, lead flow, roles, migration, adoption).",
+      "source_url": "/blog/scalable-crm-lessons-xale",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/scalable-crm-lessons-xale.md",
+      "quote": [
+        "## Why does the data model decide whether a CRM scales?",
+        "## How should leads flow in from Meta, web forms and WhatsApp?",
+        "## Who should see what once the team grows?",
+        "## How do you move to a new CRM without losing history?",
+        "## What makes a sales team actually use a CRM?"
+      ],
+      "read": "2026-10-07 (repo)",
+      "notes": "Fragments computed with github-slugger, matching rehype-slug ids.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "All five B13 anchors resolve (github-slugger)."
+      }
+    },
+    {
+      "id": "CP8-21",
+      "section": "closing",
+      "label": "founder (7 Oct 2026)",
+      "claim": "One-hour consultation with a written action plan within 24 hours.",
+      "source_url": "docs/research/consultant-founder-answers-2026-10-07.md",
+      "source_file": "/Users/althameem/Marketlube website/docs/research/consultant-founder-answers-2026-10-07.md",
+      "quote": "After the session they will get an action plan with steps to implement in their business within 24 hours after completing the session.",
+      "read": "2026-10-07 (repo)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "Founder answers, round 2, item 6."
+      }
+    }
+  ],
+  "fact_check": {
+    "checker": "independent fact-checker, consultant workflow (posts B3, CP2, CP1, CP8)",
+    "runs": [
+      "2026-10-07 20:39 to 20:48 IST: first pass (posts/fc/raw, posts/fc/study, posts/fc/kv; log posts/fc/fetchlog.txt). It fetched the sources and re-read the 37 consultant pages, then stopped before any edit, so nothing was lost: its captures are kept and this pass built on them.",
+      "2026-10-08 12:00 to 12:45 IST: resumed. Drafts and evidence backed up first (posts/fc/backup-20261008-120046, SHA256SUMS). Every external source re-opened (posts/fc/raw-1008, log posts/fc/fetchlog-1008.txt; facebook.com pages through a crawler user agent and the r.jina.ai reader; HubSpot through a crawler user agent, since its page renders client-side). The 37 consultant pages re-fetched (posts/fc/study-1008) and every B3 count recomputed on both the writer's 7 Oct HTML and today's (posts/fc/study_audit.py, study-1008/audit-both.json). Client facts checked against the repo and the live site (posts/fc/live-1008). Fixes applied, then the validator, dash check, anchor check and lint emulation re-run."
+    ],
+    "repo_checked": "release-20 worktree at 86ee5e9 (includes f09caac, the fix/accuracy-21 merge), read only: src/content/case-studies.ts, src/content/projects/real.ts, docs/CONSENT-REGISTER.md, src/content/services.ts, src/content/industries/part-1.ts, src/lib/whatsapp.ts, src/app/api/publish-tick/route.ts and every post the draft links",
+    "writer_version": "posts/fc/backup-20261008-120046/crm-implementation.md (and .evidence.json), untouched",
+    "sources_reread": "every external link in the post, plus the unlinked sources in this file; times per claim; raw files in posts/fc/raw-1008",
+    "claims_summary": {
+      "confirmed, post unchanged": 18,
+      "source confirmed, post wording tightened or range fixed": 4,
+      "post wrong or out of date, corrected": 0
+    },
+    "changes": [
+      {
+        "where": "front matter, date",
+        "old": "\"2026-10-09\" # placeholder ...",
+        "new": "\"2026-10-16\" # spec §8.1: Fri 16 Oct 2026 (R+7), R = Fri 9 Oct 2026; if R moves, move this by the same number of days",
+        "why": "spec §8.1 day"
+      },
+      {
+        "where": "quick answer",
+        "old": "(read 7 October 2026)",
+        "new": "(read 8 October 2026)",
+        "why": "re-read today, unchanged"
+      },
+      {
+        "where": "cost section intro",
+        "old": "read on 7 October 2026, before GST.",
+        "new": "read on 8 October 2026. Licence prices are before GST; ask whether a partner's fee includes it.",
+        "why": "only the licence prices are stated before GST (Zoho, Tech Magify, Codroid); CloudHouse, Codingclave and Aaxonix don't say for their fees"
+      },
+      {
+        "where": "cost table, partner row",
+        "old": "6 to 14 weeks with migration and integrations",
+        "new": "4 to 14 weeks with migration and integrations",
+        "why": "Aaxonix's cited 4 to 10 weeks covers migration and integrations"
+      },
+      {
+        "where": "sources list",
+        "old": "Cloud House Technologies ... [Cloud House]",
+        "new": "CloudHouse Technologies ... [CloudHouse]",
+        "why": "the firm's own spelling"
+      },
+      {
+        "where": "sources list",
+        "old": "Codroid IT Labs",
+        "new": "Codroid Labs",
+        "why": "the firm's own name"
+      },
+      {
+        "where": "sources list, HubSpot",
+        "old": "at the FBIL reference rate of ₹96.62 on the Reserve Bank of India's website on 7 October 2026",
+        "new": "at ₹96.62 to the dollar, the FBIL reference rate for 7 October 2026 shown on the Reserve Bank of India's website",
+        "why": "dates the rate rather than the read; the house form in custom-software-development-cost-india"
+      },
+      {
+        "where": "FAQ, timeline",
+        "old": "to six to fourteen weeks with migration and integrations",
+        "new": "to four to fourteen weeks with migration and integrations",
+        "why": "as the table"
+      },
+      {
+        "where": "FAQ, cost",
+        "old": "All read on 7 October 2026.",
+        "new": "All read on 8 October 2026.",
+        "why": "re-read today"
+      }
+    ],
+    "checks": {
+      "validator": "node scripts/validate-posts.mjs in posts/fc/val (copy of release-20 86ee5e9 with the spec §6.3 routes and the §6.2 consultation-fragment check added): pass",
+      "dashes": "node scripts/check-dashes.mjs: no em dash or spaced en dash",
+      "anchors": "posts/fc/val/check-anchors.mjs (github-slugger, as rehype-slug): every /blog/...#fragment link resolves",
+      "lint_emulation": "posts/fc/lint_fc.py (spec §6.1 rules 4 to 6, §1 never-lists, 'studio', 'free consultation', '500+ videos', Clarix per-day, Xale wording, superlative titles): pass",
+      "overlap": "posts/fc/val/overlap.py: shared 8-word sequences with every live post and the other seven consultant drafts"
+    },
+    "client_facts": "Skymark (a CRM our team built for it, which then evolved into Xale: the EQ-2 wording of 8 Oct 2026, reported; no CRM figures), DiYES (enquiries tagged with grade and campaign, checked), Xale and ReelsBuddy (ours) as published. No Marketlube fee printed. Never 'we implement Zoho'. Note for the founder, not a CP8 change: the live /services/crm-development FAQ still says of Zoho and HubSpot 'we can set them up', while spec §3.7 says we don't implement Zoho, Odoo or Tally.",
+    "overlap": "Highest: CP1 0.7% (the shared consultation line), E1 0.6%, CP4, C1 and N3 0.4% (Xale's fixed figures, DiYES's published fact), B13 0.4%. The five technical steps are one line each linking B13, as the spec asks. No near-copy.",
+    "word_count": "2,592 by the validator, which counts table cells; about 2,420 words of prose. First money link at word 96",
+    "not_verified": [
+      "Whether each partner's implementation fee includes GST (the pages don't say; the post now tells the reader to ask).",
+      "Xale's 1,000+ users and 5 lakh+ leads are Xale's own figures; Skymark's first CRM (built by our team, which then evolved into Xale) is reported by our team; ReelsBuddy's 5,408 leads is the 28 Sep 2026 dashboard read (not re-read)."
+    ],
+    "ready": "Ready, once the CP8 row of spec §6.10 §7 (Skymark, DiYES, Xale and ReelsBuddy) and the §1 page additions for Skymark and DiYES are in CONSENT-REGISTER, and the routes.json additions of §6.3."
+  }
+}

@@ -144,7 +144,7 @@ Then set your working target below that, to leave room for agency fees, producti
 
 *Illustrative arithmetic with invented inputs, not benchmarks. Replace every number with your own.*
 
-This is why a CRM matters more than any benchmark table. Until you know your real lead-to-sale rate, you are guessing at the one number that sets your target. With a few months of outcomes recorded, the same data can [score each new lead by how likely it is to buy](/blog/ai-lead-scoring), so the team calls the best ones first.
+This is why a CRM matters more than any benchmark table. Until you know your real lead-to-sale rate, you are guessing at the one number that sets your target. With a few months of outcomes recorded, the same data can [score each new lead by how likely it is to buy](/blog/ai-lead-scoring), so the team calls the best ones first. To turn the target into a daily budget, see [how much to spend on Meta ads per day](/blog/meta-ads-budget-per-day).
 
 ## Why do benchmarks mislead, and what should you track instead?
 

@@ -27,6 +27,8 @@ import { pageUrl } from "@/lib/page-url";
 import { aed, countWord, inr } from "@/lib/price";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** "Digital marketing …" → "digital marketing …" mid-sentence; an acronym ("AI consultant …") keeps its capitals */
+const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -110,7 +112,13 @@ export function GET() {
   const company = (
     [
       ["About", "/about", "Who we are and how we work."],
-      ...people.map((a) => [a.name, a.url, `${a.jobTitle}.`]),
+      // "Fidal P, Marketlube: digital marketing consultant in Kerala; co-founder, Marketlube." (consultant spec
+      // §6.4): the bare name "Fidal P" completes to an unrelated federation on Google, so it pairs with Marketlube
+      ...people.map((a) => [
+        `${a.name}, ${site.name}`,
+        a.url,
+        `${a.consultTitle ? `${lowerFirst(a.consultTitle)}; ` : ""}${lowerFirst(a.jobTitle)}.`,
+      ]),
       ["Contact", "/contact", "Send a brief, WhatsApp or call. We reply within one working day."],
       ["Services overview", "/services", "Every service in one place, grouped as Grow, Brand and Build."],
       ["Industries overview", "/industries", "The verticals we market for."],
@@ -132,7 +140,11 @@ export function GET() {
 - In numbers: ${stats}
 - Contact: ${site.email} · ${site.phone} · WhatsApp ${site.whatsapp}
 - Hours: Monday–Saturday, 9:30–18:30 IST
-- How we work: as a growth partner rather than a supplier. Strategy, design, video, web, CRM and media buying sit in one team, and every engagement is planned and reported against one agreed number (enquiries, sales or cost per lead). Forecasts are planning estimates, not guaranteed returns.
+- How we work: as a growth partner rather than a supplier. Strategy, design, video, web, CRM and media buying sit in one team, and every engagement is planned and reported against one agreed number (enquiries, sales or cost per lead). Forecasts are planning estimates, not guaranteed returns.${
+    ok("/business-consultation")
+      ? `\n- Consultations: a paid one-hour session with one or both co-founders, online or at our ${site.address.city} office, with a written action plan within 24 hours; free for Marketlube clients: ${pageUrl("/business-consultation")}`
+      : ""
+  }
 
 ## Services
 

@@ -132,4 +132,4 @@ Fewer than you think. As our page for FMCG and food brands puts it, new brands u
 
 ## Design the range, not just the pack
 
-A food pack has to protect, inform and sell, on a shelf and on a screen, and the brands that do it well decide the system once. If you're planning a new range or reworking an old one, [tell us about your products](/contact), or see how we approach [packaging design for food brands](/services/packaging-design). For what selling online adds, read our guide to [e-commerce packaging design](/blog/ecommerce-packaging-design).
+A food pack has to protect, inform and sell, on a shelf and on a screen, and the brands that do it well decide the system once. If you're planning a new range or reworking an old one, [tell us about your products](/contact), or see how we approach [packaging design for food brands](/services/packaging-design). For what selling online adds, read our guide to [e-commerce packaging design](/blog/ecommerce-packaging-design). If you'd like to talk through your brand or your packs, [book an hour with Fidal P](/people/fidal-p#topic-branding), our co-founder.

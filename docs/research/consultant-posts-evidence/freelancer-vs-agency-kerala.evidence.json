@@ -1,0 +1,462 @@
+{
+  "post": "freelancer-vs-agency-kerala",
+  "spec_id": "B3 (with CP5 folded in)",
+  "title": "Consultant, Freelancer, Agency or In-House in Kerala?",
+  "byline": "althameem-ali",
+  "written": "2026-10-07",
+  "research_note": "Rewrite of docs/drafts/freelancer-vs-agency-kerala.md (30 Sep 2026) per spec §8.3 B3. The consultant study was run today: six searches on Brave Search with India selected (19:36 for the first, 20:00 to 20:02 for the other five; WebFetch read the results page, because curl met Brave's captcha), top ten each, saved in postwork/serp-brave-in.json; then each of the 37 consultant URLs fetched once as raw server HTML (19:54 to 20:04 IST, postwork/page_audit.py, results in pages-audit.json, HTML in pages-html/). Counts are on the page that ranked, not the rest of the site. Photos were checked by opening the candidate images (postwork/photos/, two contact sheets). The pilot read of 7 Oct (22 pages, 8 sites, competitors.md) was the baseline: 12 of 22 superlative titles then, 18 of 34 now. Google India was not read (no founder Chrome run). The draft's two flags were closed: Indeed re-read today (all five figures changed slightly; new figures used and the two-person table recomputed), and the EPF notification confirmed on the official eGazette and EPFO's own FAQ. Upwork's cost page could not be re-opened (Cloudflare 403 to curl, to the fetch tool and to the reader proxy; the newest archived copy, 12 Dec 2025, shows '$15–$45/hr' without the draft's '$25 median'), so the Upwork line was removed and replaced by the published prices found in today's study.",
+  "not_used": "Upwork's '$15 to $45 an hour, median $25' (not re-readable today); any consultant, firm or site name, and any quote distinctive enough to identify one (for example the placeholder testimonial's name); KV-style keyword-named Business Profiles were not recounted today, so the red flag cites Google's rule without a count; colleague testimonials were not recounted today (pilot observation only), so no count is printed; the pilot's numbers (22 pages, 8 sites) are not printed.",
+  "claims": [
+    {
+      "id": "B3-01",
+      "section": "quick answer; in-house table",
+      "label": "public (Indeed), our arithmetic",
+      "claim": "Two average Calicut salaries (digital marketing executive and graphic designer) come to about ₹36,300 a month.",
+      "source_url": "https://in.indeed.com/career/digital-marketing-executive/salaries/Kozhikode--Kerala",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/indeed-digital-marketing-executive.html",
+      "quote": "The average salary for a digital marketing executive is ₹2,12,508 per year in Calicut, Kerala. 121 salaries reported, updated at 4 April 2024 ; (graphic designer) ₹18,605 per month in Calicut, Kerala. 232 salaries reported, updated at 3 April 2024",
+      "read": "2026-10-07 19:37 IST",
+      "notes": "₹2,12,508 / 12 = ₹17,709 → ₹17,700; + ₹18,605 → ₹18,600; total ₹36,300 (rounded). The draft's 30 Sep figures were ₹2,12,030 (123), ₹18,647 (243).",
+      "fact_check": {
+        "status": "confirmed; basis corrected",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Indeed today: ₹2,12,508 a year (121) and ₹18,605 a month (232), unchanged. Each page says 'This figure is based on N salaries taken from job postings on Indeed in the past 36 months', so the sum is two average advertised salaries; the quick answer now says so.",
+        "post_now_says": "two average advertised Calicut salaries come to about ₹36,300 a month"
+      }
+    },
+    {
+      "id": "B3-02",
+      "section": "disclosure",
+      "label": "ours",
+      "claim": "Fidal P, our co-founder, is a digital marketing consultant, and we sell consultations, so we kept our own pages out of the findings.",
+      "source_url": "scratchpad/consult/spec.md (final build spec, 7 Oct 2026)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/spec.md",
+      "quote": "Disclosure, added at the end of the draft's second paragraph ... \"Fidal P, our co-founder, is a digital marketing consultant, and we sell consultations, so we kept our own pages out of the findings.\"",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "None of marketlube.in's pages appeared in the six Brave top tens, so nothing had to be removed.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "Spec §8.3 B3 disclosure, verbatim; no marketlube.in URL in the six top tens."
+      }
+    },
+    {
+      "id": "B3-03",
+      "section": "salary table",
+      "label": "public (Indeed)",
+      "claim": "Digital marketing executive ₹2,12,508 a year (121, 4 Apr 2024); graphic designer ₹18,605 a month (232, 3 Apr 2024); video editor ₹17,973 (77, 28 Mar 2024); web developer ₹20,500 (27, 28 Mar 2024); SEO executive ₹23,169 (10, 26 Mar 2024).",
+      "source_url": "https://in.indeed.com/career/digital-marketing-executive/salaries/Kozhikode--Kerala",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/indeed-digital-marketing-executive.html",
+      "quote": "digital marketing executive ₹2,12,508 per year ... 121 salaries reported, updated at 4 April 2024 | graphic designer ₹18,605 per month ... 232 ... 3 April 2024 | video editor ₹17,973 per month ... 77 ... 28 March 2024 | web developer ₹20,500 per month ... 27 ... 28 March 2024 | seo executive ₹23,169 per month ... 10 ... 26 March 2024",
+      "read": "2026-10-07 19:37 IST",
+      "notes": "Five pages, one per role: see indeed-*.html in postwork (URLs in S['indeed_*']).",
+      "fact_check": {
+        "status": "confirmed values; description corrected",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "All five figures, counts and update dates identical today. The draft said 'Salaries are averages people report on job sites, not offers', but Indeed's averages come from salaries in job postings, which are what employers advertised.",
+        "post_now_says": "Salaries are averages of the pay in Indeed's job postings, not what people earn. (Table header 'Average base pay, Calicut'; in-house rows 'average advertised pay'; FAQ 'from 121 job postings'.)"
+      }
+    },
+    {
+      "id": "B3-04",
+      "section": "employer costs",
+      "label": "public (Gazette; EPFO)",
+      "claim": "Provident fund, pension and insurance, once you have 20 or more employees: 12% of PF wages, plus 0.5% for EDLI insurance and 0.5% in charges, on wages up to ₹25,000 a month, the ceiling since 17 September 2026 (S.O. 5109(E)).",
+      "source_url": "https://egazette.gov.in/WriteReadData/2026/276299.pdf",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/egazette-276299.pdf",
+      "quote": "S.O. 5109(E).[em dash] In exercise of the powers conferred by clause (89) of section 2 of the Code on Social Security, 2020 ... the Central Government hereby notifies rupees twenty-five thousand (₹25,000) per month as the wage ceiling for the purposes of Chapter III of the said Code, with effect from the date of publication ... [No. 4918, New Delhi, Thursday, September 17, 2026] ; EPFO FAQ: 'S.O. 5109(E) dated 17 September 2026 | Effective Date 17 September 2026 | ₹25,000 per month | ₹15,000 per month' and Q13's table: Employee EPF (12%), Employer EPS (8.33%), Employer EPF (3.67%), EDLI (0.5%), EPF Admin Charges (0.5%)",
+      "read": "2026-10-07 19:39 (eGazette) and 19:41 IST (EPFO FAQ)",
+      "notes": "Closes the draft README's flag ('confirm them on the EPFO or Gazette of India site'). Note: the ceiling is now under the Code on Social Security, 2020, not the EPF Act; the 20-employee line is from the Code's First Schedule (B3-06).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "eGazette 276299: S.O. 5109(E), 17 September 2026, ₹25,000 for Chapter III of the Code on Social Security, 2020; EPFO FAQ: EPS 8.33% + EPF 3.67% employer, EDLI 0.5%, admin 0.5%."
+      }
+    },
+    {
+      "id": "B3-05",
+      "section": "employer costs",
+      "label": "public (law)",
+      "claim": "PF wages are basic pay and dearness allowance, at least half of total pay under the Code on Social Security, 2020.",
+      "source_url": "https://prsindia.org/files/bills_acts/acts_parliament/2020/Code%20On%20Social%20Security,%202020.pdf",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/code-ss-2020.pdf (text: code-ss-2020.txt)",
+      "quote": "(88) \"wages\" means all remuneration ... and includes,[em dash] (a) basic pay; (b) dearness allowance; and (c) retaining allowance, if any, but does not include[em dash] ... Provided that for calculating the wages under this clause, if payments made by the employer to the employee under sub-clauses (a) to (i) exceeds one-half ... of the all remuneration calculated under this clause, the amount which exceeds such one-half ... shall be deemed as remuneration and shall be accordingly added in wages",
+      "read": "2026-10-07 19:42 IST",
+      "notes": "EPFO's FAQ Q26 uses 'EPF wages (Basic + DA + Retaining Allowance)'. 'At least half' simplifies the proviso; review with a payroll adviser if a reader asks.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 to 12:04 IST",
+        "note": "Code s. 2(88): basic pay, dearness allowance, retaining allowance; the one-half proviso."
+      }
+    },
+    {
+      "id": "B3-06",
+      "section": "employer costs; in-house table; FAQ",
+      "label": "public (law; ESIC)",
+      "claim": "PF applies from 20 employees and ESI from 10; ESI is 3.25% of wages for employees earning up to ₹21,000 a month.",
+      "source_url": "https://prsindia.org/files/bills_acts/acts_parliament/2020/Code%20On%20Social%20Security,%202020.pdf",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/code-ss-2020.pdf (text: code-ss-2020.txt)",
+      "quote": "III Employees' Provident Fund: Every establishment in which twenty or more employees are employed. IV Employees' State Insurance Corporation: Every establishment in which ten or more persons are employed other than a seasonal factory ; ESIC: 'that of employer's is 3.25% of the wages' ; 'The existing wage limit for coverage under the Act, effective from 01.01.2017, is Rs.21,000/- per month'",
+      "read": "2026-10-07 19:39 to 19:42 IST",
+      "notes": "The draft applied PF and ESI to any two-person team; corrected to 'once your business is covered', with ₹0 below 10 employees.",
+      "fact_check": {
+        "status": "confirmed; FAQ wording corrected",
+        "read": "2026-10-08 12:04 IST",
+        "note": "Code First Schedule: EPF 'twenty or more employees', ESI 'ten or more persons'; ESIC: employer 3.25%, coverage wage limit ₹21,000 a month. ₹21,000 is a coverage limit, not a wage ceiling, so the FAQ's 'on pay up to ₹21,000' became 'for staff paid up to ₹21,000'.",
+        "post_now_says": "from 10, it adds 3.25% for ESI for staff paid up to ₹21,000 a month."
+      }
+    },
+    {
+      "id": "B3-07",
+      "section": "in-house table",
+      "label": "derived (our arithmetic)",
+      "claim": "Employer PF, pension, insurance and ESI with both schemes: about 10% to 16% of pay, ₹0 to ₹5,900 a month; salary and statutory cost about ₹36,300 to ₹42,200.",
+      "source_url": "our arithmetic from B3-01, B3-04 to B3-06",
+      "source_file": "",
+      "quote": "",
+      "read": "2026-10-07",
+      "notes": "High: PF 13% on all pay + ESI 3.25% = 16.25% of ₹36,300 = ₹5,899. Low with both schemes: PF 13% on half of pay (6.5%) + ESI 3.25% = 9.75% = ₹3,539. Below 10 employees: ₹0. EPFO's ₹500 minimum admin charge per establishment is ignored (it applies to the whole establishment, not per hire).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08",
+        "note": "16.25% of ₹36,300 = ₹5,899; 9.75% = ₹3,539; ₹0 below 10 employees. The range assumes ESI on gross pay, as ESIC's page states the rate."
+      }
+    },
+    {
+      "id": "B3-08",
+      "section": "freelancer prices",
+      "label": "public (study, anonymised)",
+      "claim": "Two consultant or freelancer pages published their own prices: SEO from ₹10,000 a month, and a marketing retainer from ₹25,000 a month before ad spend.",
+      "source_url": "the 37 consultant URLs in postwork/urls-all.txt (raw server HTML, no JavaScript)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/pages-audit.json (HTML in postwork/pages-html/, photos in postwork/photos/)",
+      "quote": "\"Business websites start at ₹14,000, e-commerce stores at ₹25,000 and SEO at ₹10,000 per month (see pricing)\" ; \"Marketing retainers start at ₹25,000/month, before ad spend.\"",
+      "read": "2026-10-07 19:54 to 20:04 IST",
+      "notes": "Two personal consultant sites in the study (names withheld; see pages-audit.json).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:14 IST (re-fetch) and the writer's 7 Oct HTML",
+        "note": "nikhilsoman.in: 'SEO at ₹10,000 per month'; rajeshrnair.com: 'Marketing retainers start at ₹25,000/month, before ad spend.' (both reads)."
+      }
+    },
+    {
+      "id": "B3-09",
+      "section": "freelancer prices",
+      "label": "public (study, anonymised)",
+      "claim": "Two more quoted Calicut market ranges: ₹5,000 to ₹30,000 a month for a digital marketing specialist, and ₹15,000 to ₹60,000+ for a consulting retainer.",
+      "source_url": "the 37 consultant URLs in postwork/urls-all.txt (raw server HTML, no JavaScript)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/pages-audit.json (HTML in postwork/pages-html/, photos in postwork/photos/)",
+      "quote": "\"In Calicut, a digital marketing specialist, typically charges anywhere between ₹5,000 to ₹30,000 per month\" ; \"A comprehensive consulting retainer in Calicut ranges from ₹15,000 to ₹60,000+ per month\"",
+      "read": "2026-10-07 20:03 to 20:04 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:14 IST (re-fetch) and the writer's 7 Oct HTML",
+        "note": "rizwanmk.com: '₹5,000 to ₹30,000 per month'; shahimali.com: '₹15,000 to ₹60,000+ per month' (both reads)."
+      }
+    },
+    {
+      "id": "B3-10",
+      "section": "agency retainer",
+      "label": "ours (our cost guide)",
+      "claim": "A typical 'growth' retainer runs ₹35,000 to ₹80,000 a month (social media management plus Meta ads, 4 to 8 reels, tracking and fortnightly reporting).",
+      "source_url": "https://marketlube.in/blog/digital-marketing-cost-kerala",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/digital-marketing-cost-kerala.md (line 36)",
+      "quote": "| Growth | ₹35,000–₹80,000 | Social management plus Meta ads, 4–8 reels, tracking set-up, fortnightly reporting |",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "digital-marketing-cost-kerala.md Growth row."
+      }
+    },
+    {
+      "id": "B3-11",
+      "section": "consultant study: method",
+      "label": "ours (study)",
+      "claim": "Six searches on Brave Search with India selected, 7 October 2026, 19:36 to 20:03 IST; 60 results: 38 personal sites, 7 firms' consulting pages, 8 directories or lists, 6 job boards, 1 blog post; 37 consultant pages, 3 not working, 34 read (27 personal, 7 firms); none of our pages in the top tens.",
+      "source_url": "https://search.brave.com/search?q=<query>&country=in&source=web (six queries)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/serp-brave-in.json",
+      "quote": "Brave India top tens (positions 1 to 10, 60 results): personal sites 38, firms' consulting pages 7, directories or lists 8, job boards 6, blog post 1. Unique consultant URLs 37 (30 personal, 7 firm); not working: an expired domain ('Your domain is expired'), a domain that did not resolve (DNS), a 'We're getting things ready' page; readable 34 (27 personal, 7 firm).",
+      "read": "2026-10-07 19:36 to 20:04 IST",
+      "notes": "Classification per URL is in pages-audit.json and this file's study table (postwork). Brave's page showed 'India' / 'Kerala, IN' / 'Kozhikode, IN' as the region for each query. One transcription repeated two URLs at positions 10 and 11 for 'brand consultant in kerala'; unique results were used (a personal site either way, so the slot counts don't change).",
+      "fact_check": {
+        "status": "confirmed by recount",
+        "read": "2026-10-08 12:14 IST (re-fetch) and the writer's 7 Oct HTML",
+        "note": "Reclassified the 60 results in postwork/serp-brave-in.json independently: personal 38, firm 7 (brandlabz, dinerotechlabs, capitaire, atbc, addonez, brammaglobal, EY), directories or lists 8 (sortlist ×2, bringseo, quickerala, exportersindia, justdial, startupclubindia, topdevelopers), job boards 6, blog post 1 (venadglobal); 37 unique consultant URLs (30 personal, 7 firm); dead on both days: najlaaa.com (expired domain), mohammedkaleelkk.com (DNS), iamsejad.com (empty page, then TLS error); 34 readable (27 personal, 7 firm). The Brave searches were not re-run: the study is dated 7 Oct."
+      }
+    },
+    {
+      "id": "B3-12",
+      "section": "consultant study: findings",
+      "label": "ours (study)",
+      "claim": "18 of 34 put 'best', 'top', 'No. 1' or 'leading' in the title or main heading.",
+      "source_url": "the 37 consultant URLs in postwork/urls-all.txt (raw server HTML, no JavaScript)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/pages-audit.json (HTML in postwork/pages-html/, photos in postwork/photos/)",
+      "quote": "regex \\b(best|top|no\\.?\\s?1|number one|#1|leading)\\b on <title> and <h1> of the raw HTML",
+      "read": "2026-10-07 20:04 IST",
+      "notes": "Pilot baseline (7 Oct, 22 pages): 12.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:14 IST (re-fetch) and the writer's 7 Oct HTML",
+        "note": "18 on both reads."
+      }
+    },
+    {
+      "id": "B3-13",
+      "section": "consultant study: findings",
+      "label": "ours (study)",
+      "claim": "None showed a dated client result (a named client, a figure and a date); on 7 pages a counter for projects, clients or years read '0' to a crawler.",
+      "source_url": "the 37 consultant URLs in postwork/urls-all.txt (raw server HTML, no JavaScript)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/pages-audit.json (HTML in postwork/pages-html/, photos in postwork/photos/)",
+      "quote": "Examples of raw-HTML text: 'Project Completed 0 + Happy Clients 0 + Positive Feedback 0 %' ; 'Consultations 0 + Live Projects 0 + Site Audits 0 + Paid Campaigns 0 +' ; 'Years of Leadership 0 + Sessions 0 + Workshops 0 +' ; 'Experience 0 + Clients 0 + Happy clients 0 %' ; 'Successful Campaigns 0 +' ; 'Projects Completed 0 + Brands Collaborated 0 + Years in Marketing 0 +' ; '0 + Years in Practice'",
+      "read": "2026-10-07 20:04 to 20:10 IST",
+      "notes": "Dated-result check: automated scan for sentences with a figure and a date, then reading of every flagged sentence; the only figures with periods were an undated testimonial ('Organic traffic increased 200% in 6 months', unnamed company) and a firm's '+290% increase in organic traffic for a B2B client' (unnamed, undated).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:14 IST (re-fetch) and the writer's 7 Oct HTML",
+        "note": "No dated client result (scan for sentences with a figure and a date, then read: only an unnamed, undated '200% in 6 months' and EY survey figures). Zero counters on 7 pages: jijojosephseo (strategist page), dmirsha, rupeshmenon, sreyasoj, fahispadikkoth, fizanoureen, rajeshrnair; jabirb's '0 %' bars are skill bars, not counters."
+      }
+    },
+    {
+      "id": "B3-14",
+      "section": "consultant study: findings",
+      "label": "ours (study)",
+      "claim": "10 offered a consultation, strategy call, audit or assessment at no charge.",
+      "source_url": "the 37 consultant URLs in postwork/urls-all.txt (raw server HTML, no JavaScript)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/pages-audit.json (HTML in postwork/pages-html/, photos in postwork/photos/)",
+      "quote": "regex free\\s+(consultation|consulting|strategy call|strategy session|audit|visibility audit|assessments?|session|discovery call|call) on the visible text",
+      "read": "2026-10-07 20:10 IST",
+      "notes": "The post avoids the phrase 'free consultation' (spec §8.2).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:14 IST (re-fetch) and the writer's 7 Oct HTML",
+        "note": "10: dmirsha, mujeebtrazi, dinerotechlabs, sreyasoj, jeevanuthaman, jaisonchristopher, fizanoureen, abdurahman, addonez, rajeshrnair ('Free Quote' on nikhilsoman.in not counted)."
+      }
+    },
+    {
+      "id": "B3-15",
+      "section": "consultant study: findings",
+      "label": "ours (study)",
+      "claim": "1 asked about the business (company, website, need and budget) before a call.",
+      "source_url": "the 37 consultant URLs in postwork/urls-all.txt (raw server HTML, no JavaScript)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/pages-audit.json (HTML in postwork/pages-html/, photos in postwork/photos/)",
+      "quote": "form fields: name, company, website, need, budget, notes",
+      "read": "2026-10-07 20:04 IST",
+      "notes": "Other forms: name, email, phone, message (some with a service menu or a company name only).",
+      "fact_check": {
+        "status": "confirmed count; wording corrected",
+        "read": "2026-10-08 12:14 IST (re-fetch) and the writer's 7 Oct HTML",
+        "note": "Only rajeshrnair.com asks name, company, website, need and budget. Others ask a company name (jijojosephseo, brandlabz, brammaglobal) or a service or requirement (sivanispradeep, brandlabz, brammaglobal), so 'The rest asked for a name, a number and a message' overstated it.",
+        "post_now_says": "The rest asked for little more than contact details and a message, or just opened WhatsApp."
+      }
+    },
+    {
+      "id": "B3-16",
+      "section": "consultant study: findings",
+      "label": "ours (study)",
+      "claim": "23 of the 27 personal sites showed a portrait of the consultant.",
+      "source_url": "the 37 consultant URLs in postwork/urls-all.txt (raw server HTML, no JavaScript)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/pages-audit.json (HTML in postwork/pages-html/, photos in postwork/photos/)",
+      "quote": "Checked by opening the candidate images (photos/sheet.jpg, photos/sheet2.jpg and single views); no portrait on 4: one shows only team group photos, one only illustrations and logos, one only a signature image, one (a blog post) only post graphics.",
+      "read": "2026-10-07 20:09 to 20:13 IST",
+      "notes": "Pilot baseline: 6 of 8.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "writer's saved images (postwork/photos) and both reads' image lists",
+        "note": "23 of 27. No portrait: kvhudaif.com (group photos and graphics only), brandswamy.com (logos and illustrations), jaisonchristopher.in (a signature image), shahimali.com (blog post graphics). jijojosephseo's brand page shows a stock portrait and also Jijo's own photo, so it counts."
+      }
+    },
+    {
+      "id": "B3-17",
+      "section": "consultant study: findings",
+      "label": "ours (study)",
+      "claim": "25 carried Person markup; 5 had FAQ markup; 2 marked up a star rating on their own page.",
+      "source_url": "the 37 consultant URLs in postwork/urls-all.txt (raw server HTML, no JavaScript)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/pages-audit.json (HTML in postwork/pages-html/, photos in postwork/photos/)",
+      "quote": "JSON-LD @type Person on 25 pages, FAQPage on 5; microdata itemtype schema.org/Rating with ratingValue 'Rated 4.5 out of 5' and 'Rated 4.8 out of 5' on 2 pages; no JSON-LD AggregateRating on any consultant page",
+      "read": "2026-10-07 20:04 to 20:06 IST",
+      "notes": "Many Person nodes are the website software's default author entry (Yoast or Rank Math).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:14 IST (re-fetch) and the writer's 7 Oct HTML",
+        "note": "Person JSON-LD 25, FAQPage 5, microdata Rating 2 (jijojosephseo brand page, rinshaaa.in), no JSON-LD rating on any consultant page."
+      }
+    },
+    {
+      "id": "B3-18",
+      "section": "consultant study: findings",
+      "label": "ours (study)",
+      "claim": "2 still had a template's placeholder text, one of them as a client testimonial.",
+      "source_url": "the 37 consultant URLs in postwork/urls-all.txt (raw server HTML, no JavaScript)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/pages-audit.json (HTML in postwork/pages-html/, photos in postwork/photos/)",
+      "quote": "'Add another testimonial or a result summary here. ... You can replace these with logo cards, reviews, or case study highlights.' ; a testimonial reading 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' under a placeholder name and image",
+      "read": "2026-10-07 20:06 IST",
+      "notes": "Not quoted in the post, to keep the sites anonymous.",
+      "fact_check": {
+        "status": "corrected",
+        "read": "2026-10-08 12:14 IST (re-fetch) and the writer's 7 Oct HTML",
+        "note": "3 pages, not 2, carried template placeholder text, all in the testimonial slot, on both reads: mujeebtrazi.com ('Lorem ipsum dolor sit amet consectetur' under 'Amelie Clarcs' and 'Nick Peterson, Professional Dentist'; missed by the writer), fizanoureen.com ('Bob Smith, Doctor Creative, Lorem ipsum dolor sit amet, consectetur adipiscing elit') and sreyasoj.com ('Testimonial 1 Add a client quote here ...').",
+        "post_now_says": "3 still had a template's placeholder text where client testimonials should be."
+      }
+    },
+    {
+      "id": "B3-19",
+      "section": "red flags",
+      "label": "public (Google)",
+      "claim": "A Google Business Profile name stuffed with keywords is against Google's guidelines.",
+      "source_url": "https://support.google.com/business/answer/3038177",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/postwork/gbp-guidelines.html",
+      "quote": "Your name should reflect your business's real-world name, as used consistently on your storefront, website, stationery, and as known to customers. ... Including unnecessary information in your business name isn't permitted, and could result in the suspension of your Business Profile. ... Your name must not include: ... Service or product information ... Location information",
+      "read": "2026-10-07 20:15 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:03 IST",
+        "note": "Business name rule unchanged."
+      }
+    },
+    {
+      "id": "B3-20",
+      "section": "red flags",
+      "label": "ours",
+      "claim": "A12 has 12 questions and red flags for agencies.",
+      "source_url": "https://marketlube.in/blog/how-to-choose-digital-marketing-agency",
+      "source_file": "/Users/althameem/Marketlube website/.claude/worktrees/release-20/src/content/blog/how-to-choose-digital-marketing-agency.md",
+      "quote": "## What 12 questions should you ask a digital marketing agency? ... ## What are the red flags when choosing an agency?",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 (repo, release-20 86ee5e9)",
+        "note": "A12 H2s: '12 questions' and red flags."
+      }
+    },
+    {
+      "id": "B3-21",
+      "section": "agency section",
+      "label": "ours",
+      "claim": "Our own founders have public profile pages (Althameem Ali, Fidal P).",
+      "source_url": "scratchpad/consult/spec.md (final build spec, 7 Oct 2026)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/spec.md",
+      "quote": "Update \"Our own founders have [public profile pages](/people/althameem-ali)\" to \"Our own founders have public profile pages ([Althameem Ali](/people/althameem-ali), [Fidal P](/people/fidal-p))\".",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "notes": "/people/fidal-p must be live (or in routes.json) when B3 publishes; the build adds it (spec §6.3).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:26 IST (marketlube.in)",
+        "note": "/people/althameem-ali and /people/fidal-p both answer 200 today."
+      }
+    },
+    {
+      "id": "B3-22",
+      "section": "closing",
+      "label": "ours (offer)",
+      "claim": "Book an hour with Fidal P or with both co-founders.",
+      "source_url": "scratchpad/consult/spec.md (final build spec, 7 Oct 2026)",
+      "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/consult/spec.md",
+      "quote": "Add to the closing: \"If you'd rather talk it through first, book an hour with [Fidal P](/people/fidal-p#topic-marketing) or with [both co-founders](/business-consultation).\"",
+      "read": "2026-10-07 19:30 to 20:30 IST (repo files, read only)",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-08 12:26 IST (marketlube.in)",
+        "note": "Spec wording. /business-consultation answers 404 today, as expected: the consultant release builds it."
+      }
+    }
+  ],
+  "fact_check": {
+    "checker": "independent fact-checker, consultant workflow (posts B3, CP2, CP1, CP8)",
+    "runs": [
+      "2026-10-07 20:39 to 20:48 IST: first pass (posts/fc/raw, posts/fc/study, posts/fc/kv; log posts/fc/fetchlog.txt). It fetched the sources and re-read the 37 consultant pages, then stopped before any edit, so nothing was lost: its captures are kept and this pass built on them.",
+      "2026-10-08 12:00 to 12:45 IST: resumed. Drafts and evidence backed up first (posts/fc/backup-20261008-120046, SHA256SUMS). Every external source re-opened (posts/fc/raw-1008, log posts/fc/fetchlog-1008.txt; facebook.com pages through a crawler user agent and the r.jina.ai reader; HubSpot through a crawler user agent, since its page renders client-side). The 37 consultant pages re-fetched (posts/fc/study-1008) and every B3 count recomputed on both the writer's 7 Oct HTML and today's (posts/fc/study_audit.py, study-1008/audit-both.json). Client facts checked against the repo and the live site (posts/fc/live-1008). Fixes applied, then the validator, dash check, anchor check and lint emulation re-run."
+    ],
+    "repo_checked": "release-20 worktree at 86ee5e9 (includes f09caac, the fix/accuracy-21 merge), read only: src/content/case-studies.ts, src/content/projects/real.ts, docs/CONSENT-REGISTER.md, src/content/services.ts, src/content/industries/part-1.ts, src/lib/whatsapp.ts, src/app/api/publish-tick/route.ts and every post the draft links",
+    "writer_version": "posts/fc/backup-20261008-120046/freelancer-vs-agency-kerala.md (and .evidence.json), untouched",
+    "sources_reread": "every external link in the post, plus the unlinked sources in this file; times per claim; raw files in posts/fc/raw-1008",
+    "claims_summary": {
+      "confirmed, post unchanged": 17,
+      "source confirmed, post wording tightened or range fixed": 4,
+      "post wrong or out of date, corrected": 1
+    },
+    "changes": [
+      {
+        "where": "front matter, date",
+        "old": "\"2026-10-09\"",
+        "new": "\"2026-10-14\" # spec §8.1: Wed 14 Oct 2026 (R+5), R = Fri 9 Oct 2026; if R moves, move this by the same number of days",
+        "why": "spec §8.1 day"
+      },
+      {
+        "where": "quick answer",
+        "old": "two average Calicut salaries",
+        "new": "two average advertised Calicut salaries",
+        "why": "Indeed's averages come from job postings"
+      },
+      {
+        "where": "third paragraph",
+        "old": "our own count of the consultant pages that rank in Kerala. Salaries are averages people report on job sites, not offers.",
+        "new": "our own count of ranking consultant pages. Salaries are averages of the pay in Indeed's job postings, not what people earn.",
+        "why": "Indeed: 'based on N salaries taken from job postings on Indeed in the past 36 months'; four words trimmed to stay at the 2,500 cap"
+      },
+      {
+        "where": "salary table header",
+        "old": "Average reported base pay, Calicut",
+        "new": "Average base pay, Calicut",
+        "why": "the pay is advertised, not reported by employees"
+      },
+      {
+        "where": "salary table caption",
+        "old": "read 7 Oct 2026",
+        "new": "read 8 Oct 2026",
+        "why": "re-read today, identical"
+      },
+      {
+        "where": "in-house table",
+        "old": "average reported pay (two rows)",
+        "new": "average advertised pay (two rows)",
+        "why": "as above"
+      },
+      {
+        "where": "after the comparison table",
+        "old": "None of these rows is a verdict, just a trade-off to price in.",
+        "new": "No row is a verdict, just a trade-off to price in.",
+        "why": "trim for the word cap, same meaning"
+      },
+      {
+        "where": "study, questions before a call",
+        "old": "The rest asked for a name, a number and a message, or just opened WhatsApp.",
+        "new": "The rest asked for little more than contact details and a message, or just opened WhatsApp.",
+        "why": "several forms also ask a company name or a service"
+      },
+      {
+        "where": "study, care",
+        "old": "2 still had a template's placeholder text, one of them as a client testimonial.",
+        "new": "3 still had a template's placeholder text where client testimonials should be.",
+        "why": "recount on both reads found three, all in testimonial slots"
+      },
+      {
+        "where": "FAQ, executive's cost",
+        "old": "Indeed's Calicut page reported an average of ₹2,12,508 a year (121 salaries, last updated April 2024).",
+        "new": "Indeed's Calicut page gave an average of ₹2,12,508 a year from 121 job postings (last updated April 2024).",
+        "why": "as above"
+      },
+      {
+        "where": "FAQ, executive's cost",
+        "old": "3.25% for ESI on pay up to ₹21,000 a month",
+        "new": "3.25% for ESI for staff paid up to ₹21,000 a month",
+        "why": "₹21,000 is ESI's coverage limit, not a wage ceiling"
+      }
+    ],
+    "checks": {
+      "validator": "node scripts/validate-posts.mjs in posts/fc/val (copy of release-20 86ee5e9 with the spec §6.3 routes and the §6.2 consultation-fragment check added): pass",
+      "dashes": "node scripts/check-dashes.mjs: no em dash or spaced en dash",
+      "anchors": "posts/fc/val/check-anchors.mjs (github-slugger, as rehype-slug): every /blog/...#fragment link resolves",
+      "lint_emulation": "posts/fc/lint_fc.py (spec §6.1 rules 4 to 6, §1 never-lists, 'studio', 'free consultation', '500+ videos', Clarix per-day, Xale wording, superlative titles): pass",
+      "overlap": "posts/fc/val/overlap.py: shared 8-word sequences with every live post and the other seven consultant drafts"
+    },
+    "client_facts": "No client, consultant, firm or site named (the method box says so; none of our pages was in the results). No 'free consultation' (the red flag reads 'a free session that turns out to be a sales pitch').",
+    "overlap": "Highest: CP4 0.6% (the shared PF and ESI facts); A12 one shared phrase. The questions and red flags are six items plus one line linking A12's 12 questions, not a repeat.",
+    "word_count": "2,498 (validator count), at the spec's 2,500 cap; first money link (/services/seo) at word 134",
+    "not_verified": [
+      "The six Brave searches were not re-run today (results move daily; the post dates its study to 7 Oct 2026). The counts were recomputed on the writer's saved HTML and on today's re-fetch, with the same results apart from the placeholder count the writer missed. Google India was never read.",
+      "Portraits were judged from the writer's saved candidate images and both reads' image lists, not by re-downloading every image today.",
+      "Legal nuance, unchanged: the 10% to 16% employer range assumes ESI on gross pay and PF on half to all of pay; ESI also applies only where ESIC has notified the area ('once your business is covered' covers it)."
+    ],
+    "ready": "Ready, once the B3 row of spec §6.10 §7 ('none') is in CONSENT-REGISTER, routes.json has /people/fidal-p and /business-consultation (§6.3), and the consultant release is live before 14 Oct, since the closing links /business-consultation and /people/fidal-p#topic-marketing."
+  }
+}

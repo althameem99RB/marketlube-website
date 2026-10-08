@@ -16,8 +16,24 @@
  *   pages · exactly one <h1>, whose text never runs two of its parts
  *   together ("the GulfWe", h1-join) · each page's HTML ≤ 1.5 MB (a
  *   warning past 1 MB) · the SEO-KEYWORDS §1 title verbatim where one
- *   is given (person page: founder-profile fallback while rankingProof is
- *   false, and never the "SEO Expert" title without it) · no "best" in a
+ *   is given (a cell ending "(absolute, N)" without " | Marketlube"; a
+ *   person page may show one of its PERSON_FALLBACK titles only while the
+ *   site.ts flags behind its registry title are not all true) ·
+ *   person-proof (PRACTICES §2.6): in a /people/* title, "SEO Expert"
+ *   needs rankingProof, a linked /case-studies/ page and a "Seen on Google"
+ *   row; "AI Consultant" needs aiProof and links to xale.in/ai-crm,
+ *   /services/ai-automation and two of the AI posts; "Marketing
+ *   Consultant" (with or without "Digital") needs campaignProof,
+ *   bioApproved and links to three campaign case studies ·
+ *   hsc-disclosure and hsc-wording (CONSENT-REGISTER §1): within 400
+ *   characters of "Healthy Sugar" in a page's visible text or llms.txt, a
+ *   figure (1,000+ units, ₹3,000 a day, ₹399, 30 days) needs the partner
+ *   disclosure on that page, and the never-list (a cost per unit,
+ *   revenue, ROAS, "first 1,000", "launch month", ₹399, store wording
+ *   beyond the two published store facts) fails ·
+ *   free-consultation: never on /people/* or
+ *   /business-consultation, nor in src/components/consult/** (the hour is
+ *   paid, and free for clients) · no "best" in a
  *   title or H1 (§2.5) · no "studio" for Marketlube (§1.11) · no "@gmail" ·
  *   every ld+json parses and every pure @id reference resolves · no
  *   hreflang (none until the .ae pairs, KEYWORDS §2) · sitemaps ⇄ robots
@@ -289,14 +305,15 @@ function keywordTitles() {
     if (ti < 0) continue;
     for (const line of lines.slice(2)) {
       const row = cells(line);
-      const raw = row[ti] ?? "";
+      const raw = (row[ti] ?? "").replace(/\*/g, "");
       if (!raw || raw === "—") continue;
-      let t = raw
-        .replace(/\*/g, "")
-        .replace(/\s*\((?:absolute,?\s*)?\d+\)\s*$/i, "")
-        .trim();
+      // "(absolute, 51)": the page renders the title as written, without " | Marketlube". A note may follow the
+      // count after a semicolon, "(absolute, 60; the city kept for …)" (push 22's 00741cd wrote one, which read
+      // as part of the title until 9 Oct 2026)
+      const absolute = /\(absolute,?\s*\d+(?:;[^)]*)?\)\s*$/i.test(raw);
+      const t = raw.replace(/\s*\((?:absolute,?\s*)?\d+(?:;[^)]*)?\)\s*$/i, "").trim();
       if (!t) continue;
-      const full = t.includes(SUFFIX.trim()) ? t : `${t}${SUFFIX}`;
+      const full = absolute || t.includes(SUFFIX.trim()) ? t : `${t}${SUFFIX}`;
       // the title belongs to the row's own URLs, not to brace-expanded children
       // ("`/case-studies` + `/case-studies/{xale,…}`": the hub title only)
       for (const m of row[0].matchAll(/`(\/[^`\s{}]*)`/g)) map.set(m[1], full);
@@ -312,13 +329,137 @@ const expectedTitles = keywordTitles();
 
 const src = (p) => read(path.join(ROOT, p));
 const SITE_TS = src("src/content/site.ts");
+/** site.ts as data (plain data, no runtime imports): the authors' proof flags here, the stats mirror below */
+const siteData = await loadData("src/content/site.ts");
 
-function authorBlock(key) {
-  const m = new RegExp(`"${key}":\\s*\\{([\\s\\S]*?)\\n\\s*\\},`).exec(SITE_TS);
-  return m ? m[1] : "";
+/**
+ * Person pages (PRACTICES §2.6, consultant release): a title word claims an
+ * expertise, and each one needs its flags in the site.ts author registry
+ * (each set with a dated comment) and its proof linked on the built page.
+ * `flags` are the booleans on authors[key]; `proof` checks the page's links
+ * and visible text and says what is missing.
+ */
+const authorFlags = (key) => siteData.authors?.[key] ?? {};
+/** Posts that back "AI Consultant": at least two linked */
+const AI_POSTS = [
+  "ai-agents-for-business",
+  "ai-automation-cost-india",
+  "ai-in-crm",
+  "ai-in-erp",
+  "ai-lead-scoring",
+  "llm-integration-guide",
+  "whatsapp-ai-chatbot-business",
+  "how-to-use-ai-in-business-operations",
+].map((s) => `/blog/${s}`);
+/** Campaign case studies that back "Marketing Consultant": at least three linked */
+const CAMPAIGN_STUDIES = [
+  "clarix",
+  "vona-school-of-design",
+  "skymark-education",
+  "hiline-developers",
+  "big-deals-realtors",
+  "luxart-builders",
+  "diyes",
+  "tasheel-moral-academy",
+  "willmount",
+].map((s) => `/case-studies/${s}`);
+const PROOF_WORDS = [
+  {
+    word: "SEO Expert",
+    re: /\bseo expert\b/i,
+    flags: ["rankingProof"],
+    proof: (links, text) => [
+      ...([...links].some((l) => /^\/case-studies\/./.test(l)) ? [] : ["a link to a /case-studies/ page"]),
+      ...(/seen on google/i.test(text) ? [] : ['a "Seen on Google" row']),
+    ],
+  },
+  {
+    word: "AI Consultant",
+    re: /\bai consultant\b/i,
+    flags: ["aiProof"],
+    proof: (links) => {
+      const n = AI_POSTS.filter((l) => links.has(l)).length;
+      return [
+        ...["https://www.xale.in/ai-crm", "/services/ai-automation"].filter((l) => !links.has(l)).map((l) => `a link to ${l}`),
+        ...(n >= 2 ? [] : [`links to two of the AI posts (${n} found: ${AI_POSTS.map((l) => l.slice(6)).join(", ")})`]),
+      ];
+    },
+  },
+  {
+    word: "Marketing Consultant",
+    re: /\b(?:digital\s+)?marketing\s+consultant\b/i,
+    flags: ["campaignProof", "bioApproved"],
+    proof: (links) => {
+      const n = CAMPAIGN_STUDIES.filter((l) => links.has(l)).length;
+      return n >= 3 ? [] : [`links to three campaign case studies (${n} found)`];
+    },
+  },
+];
+/** The flags a title's expertise words need */
+const flagsBehind = (title) => [...new Set(PROOF_WORDS.filter((w) => w.re.test(title)).flatMap((w) => w.flags))];
+/**
+ * What a person page may show instead of its registry title, and only while
+ * the flags behind the registry title are not all true: the SEO-only title
+ * (it needs rankingProof itself, person-proof checks that), then the
+ * founder profile.
+ */
+const PERSON_FALLBACK = new Map([
+  ["/people/althameem-ali", ["SEO Expert in Kerala: Althameem Ali, Calicut | Marketlube", "Althameem Ali, Co-founder of Marketlube, Calicut"]],
+  ["/people/fidal-p", ["Fidal P, Co-founder of Marketlube, Calicut"]],
+]);
+
+/** Every <a href> on a page, in one comparable form: our own as a path, others as written, no #hash, ?query or trailing slash */
+function pageLinks(html) {
+  const out = new Set();
+  for (const m of html.matchAll(/<a\s[^>]*?\bhref="([^"]*)"/gi)) {
+    let href = decode(m[1]).split("#")[0].split("?")[0];
+    if (href.startsWith(SITE)) href = href.slice(SITE.length) || "/";
+    if (href.length > 1) href = href.replace(/\/$/, "");
+    if (href) out.add(href);
+  }
+  return out;
 }
-const rankingProof = /rankingProof:\s*true/.test(authorBlock("althameem-ali"));
-const PERSON_FALLBACK = "Althameem Ali, Co-founder of Marketlube, Calicut";
+
+/**
+ * The Healthy Sugar Company (CONSENT-REGISTER §1, consultant spec §1 rule
+ * 7). Its figures are two things in the same 30 days, never divided, and
+ * every page that prints one carries the partner disclosure. Checked in a
+ * window around each "Healthy Sugar" in a page's visible text (and in
+ * llms.txt), so a page that names the brand and an unrelated "30 days"
+ * elsewhere doesn't trip it. If a neighbouring card trips a rule on a built
+ * page, narrow the window (250); never add a page exception.
+ */
+const HSC_NAME = /Healthy Sugar/g;
+const HSC_WINDOW = 400;
+const HSC_DISCLOSURE = "is a small partner in The Healthy Sugar Company";
+const HSC_FIGURES = /1,000\+?\s*units|₹\s?3,000 a day|₹\s?399|\b30 days\b/gi;
+const HSC_NEVER = [
+  /\bper unit\b|₹\s?[\d,]+ a unit|\bROAS\b|return on ad spend|\bfirst 1,000\b|\blaunch month\b|\brevenue\b|₹\s?399/gi,
+  // only the two published store facts ever appear: its first store (Shopify, our build) and our inputs on today's
+  /\b(?:re-?buil[dt]\w*|revamp\w*|re-?platform\w*|migrat\w*|new store|next store)\b/gi,
+];
+/** Each match of `re` within HSC_WINDOW characters of a "Healthy Sugar", with its context */
+function nearHsc(text, re) {
+  const names = [...text.matchAll(HSC_NAME)].map((m) => [m.index, m.index + m[0].length]);
+  if (!names.length) return [];
+  const hits = [];
+  for (const m of text.matchAll(re)) {
+    const [a, b] = [m.index, m.index + m[0].length];
+    if (names.some(([s, e]) => Math.max(0, a - e, s - b) <= HSC_WINDOW))
+      hits.push(`"${m[0]}" in …${text.slice(Math.max(0, a - 60), b + 40).replace(/\s+/g, " ").trim()}…`);
+  }
+  return hits;
+}
+function hscChecks(where, text) {
+  const figures = nearHsc(text, HSC_FIGURES);
+  if (figures.length && !text.includes(HSC_DISCLOSURE))
+    fail("hsc-disclosure", where, `an HSC figure without the partner disclosure ("Althameem Ali, Marketlube's co-founder, is a small partner in The Healthy Sugar Company."): ${figures[0]}`);
+  for (const re of HSC_NEVER) for (const hit of nearHsc(text, re)) fail("hsc-wording", where, `never near The Healthy Sugar Company: ${hit}`);
+}
+
+/** "free consultation": the hour is paid, and free for Marketlube clients (critique 1.4a). The live clinic post uses the phrase correctly, so only these */
+const FREE_CONSULT = /free\s+consultation/i;
+const FREE_CONSULT_PAGES = (p) => p.startsWith("/people/") || p === "/business-consultation";
 
 const between = (text, start, endRe = /\n\];/) => {
   const a = text.indexOf(start);
@@ -519,14 +660,28 @@ for (const [p, pg] of pages) {
   else if (title.length > 60) fail("title", p, `${title.length} chars (max 60 incl. suffix): "${title}"`);
   if (title && /\bbest\b/i.test(title)) fail("best", p, `"best" in the title: "${title}"`);
 
-  // expected title (KEYWORDS §1)
+  // expected title (KEYWORDS §1); a person page may fall back while its registry title's flags are not all true
   const want = expectedTitles.get(p);
+  const personKey = p.startsWith("/people/") ? p.slice("/people/".length) : undefined;
   if (want && title && title !== want) {
-    const personFallback = p === "/people/althameem-ali" && !rankingProof && title === PERSON_FALLBACK;
+    const held = personKey !== undefined && !flagsBehind(want).every((f) => authorFlags(personKey)[f] === true);
+    const personFallback = held && (PERSON_FALLBACK.get(p) ?? []).includes(title);
     if (!personFallback) fail("keyword-title", p, `title "${title}" ≠ SEO-KEYWORDS "${want}"`);
   }
-  if (p === "/people/althameem-ali" && !rankingProof && title && /seo expert/i.test(title))
-    fail("keyword-title", p, `"SEO Expert" in the title while rankingProof is false (PRACTICES §2.6)`);
+
+  // person-proof: each expertise word in a person page's title needs its flags and its linked proof (PRACTICES §2.6)
+  if (personKey !== undefined && title) {
+    const flags = authorFlags(personKey);
+    let links;
+    for (const w of PROOF_WORDS) {
+      if (!w.re.test(title)) continue;
+      const off = w.flags.filter((f) => flags[f] !== true);
+      if (off.length) fail("person-proof", p, `"${w.word}" in the title, but ${off.join(" and ")} ${off.length > 1 ? "are" : "is"} not true for "${personKey}" in src/content/site.ts`);
+      links ??= pageLinks(html);
+      const missing = w.proof(links, stripTags(html));
+      if (missing.length) fail("person-proof", p, `"${w.word}" in the title, but the page lacks ${missing.join("; ")}`);
+    }
+  }
 
   // description (indexable pages)
   if (indexable) {
@@ -568,6 +723,13 @@ for (const [p, pg] of pages) {
   // studio
   const text = stripTags(html);
   for (const hit of studioHits(`${text} ${description ?? ""}`)) fail("studio", p, `"studio" used for Marketlube? …${hit}…`);
+
+  // The Healthy Sugar Company: the partner disclosure beside any figure, and the never-list
+  hscChecks(p, text);
+
+  // "free consultation" on the consultation pages (anywhere in the HTML: text, attributes, JSON-LD)
+  if (FREE_CONSULT_PAGES(p) && FREE_CONSULT.test(decode(html)))
+    fail("free-consultation", p, `"free consultation" (the hour is paid, and free for Marketlube clients)`);
 
   // dashes
   for (const hit of dashHits(visibleHtml(html))) fail("dashes", p, `em dash or spaced en dash in the HTML: …${hit}…`);
@@ -745,6 +907,13 @@ for (const m of llms.matchAll(/\]\((https:\/\/marketlube\.in[^)\s]*)\)/g)) {
   if (!sitemap.has(u)) fail("llms", u, "linked from llms.txt but not in the sitemaps");
 }
 if (/@gmail/i.test(llms)) fail("gmail", "/llms.txt", "a Gmail address");
+hscChecks("/llms.txt", llms.replace(/\s+/g, " "));
+
+// the consultation form's own source (src/components/consult/**): never "free consultation" in its copy or comments
+const CONSULT_SRC = path.join(ROOT, "src/components/consult");
+if (exists(CONSULT_SRC))
+  for (const f of walk(CONSULT_SRC))
+    if (FREE_CONSULT.test(read(f))) fail("free-consultation", path.relative(ROOT, f), `"free consultation" in the source (the hour is paid, and free for Marketlube clients)`);
 if (llms.includes(`](${SITE})`)) fail("root-url", "/llms.txt", `links the homepage as the bare "${SITE}" (want "${SITE}/")`);
 for (const child of childNames)
   if ((body(`${child}.body`) ?? "").includes(`<loc>${SITE}</loc>`)) fail("root-url", `/${child}`, `<loc>${SITE}</loc> (want ${SITE}/)`);
@@ -827,7 +996,7 @@ async function loadData(rel) {
     process.exit(1);
   }
 }
-const siteData = await loadData("src/content/site.ts");
+// siteData (src/content/site.ts) is loaded with the source data above: the person-proof flags read it too
 await import("./lib/ts-hooks.mjs");
 const { countedEntries } = await loadData("src/lib/portfolio.ts");
 // [0] carries the label only: the number is derived, never typed

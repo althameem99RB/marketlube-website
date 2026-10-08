@@ -384,6 +384,11 @@ export default async function ProjectPage({ params }: Params) {
             <p className="max-w-[40ch] text-[clamp(1.25rem,1.05rem+0.8vw,1.75rem)] font-medium leading-[1.35] tracking-[-0.02em] text-fg">
               {project.outcome}
             </p>
+            {project.outcomeNotes?.map((note) => (
+              <p key={note} className="mt-5 max-w-[56ch] leading-relaxed text-fg-2">
+                {note}
+              </p>
+            ))}
 
             {metrics && (
               <>

@@ -109,7 +109,7 @@ In our founder's own Google search on 7 October 2026, Xale's [academy CRM page](
 
 ![Google results for “best academy crm”: one sponsored result, then Xale CRM's page “Best Academy CRM 2026: Xale CRM for Institutes” at xale.in/best-academy-crm](/case-studies/xale/serp-best-academy-crm-2026-10-07.webp "Our founder's own Google search for “best academy crm”, 7 October 2026, 15:34 IST, cropped from the search box to Xale's result. Scrolled a little, and signed-in results differ by person, place and day: it shows the first page, not a position.")
 
-Xale is made by Xale Private Limited, co-founded by Marketlube's founder, so read this as our recommendation, not a neutral review; the [Xale case study](/case-studies/xale) lists its other rankings, each with its label. If you already run Zoho, HubSpot or another CRM, the same rules apply, and our [CRM development](/services/crm-development) team can connect your ads and forms to it.
+Xale is made by Xale Private Limited, co-founded by Marketlube's two co-founders with Arjun CV, so read this as our recommendation, not a neutral review; the [Xale case study](/case-studies/xale) lists its other rankings, each with its label. If you already run Zoho, HubSpot or another CRM, the same rules apply, and our [CRM development](/services/crm-development) team can connect your ads and forms to it.
 
 ## How do you know the plan is working?
 
