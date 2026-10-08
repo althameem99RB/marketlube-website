@@ -108,11 +108,13 @@ export const site = {
    * as the listing writes it ("Kozhikode") and feeds JSON-LD and NAP blocks;
    * `city` ("Calicut") is for prose. Print a NAP block as `site.nap`, or as
    * `${street}, ${locality}, …`; never "{locality} (Kozhikode)".
-   * The street wording stays until the founder confirms how the Business
-   * Profile writes it.
+   * Street confirmed by the founder on 8 Oct 2026 ("1414, Phase 1, Hilite
+   * Business Park, Calicut, 673014"); the Business Profile writes "1414, 4th
+   * floor, HiLITE Business Park", so the line carries both. Main phone:
+   * +91 90616 63675 (founder, 8 Oct 2026).
    */
   address: {
-    street: "P1, 4th Floor, HiLITE Business Park",
+    street: "1414, 4th Floor, Phase 1, HiLITE Business Park",
     locality: "Kozhikode",
     city: "Calicut",
     region: "Kerala",
@@ -122,7 +124,7 @@ export const site = {
     mapsUrl: "https://maps.app.goo.gl/difZZMt53BvzCKUG8",
   },
   /** The one NAP string, pasted verbatim on the site and every citation (EXECUTION-PLAN §4.3) */
-  nap: "Marketlube, P1, 4th Floor, HiLITE Business Park, Kozhikode, Kerala 673014, India",
+  nap: "Marketlube, 1414, 4th Floor, Phase 1, HiLITE Business Park, Kozhikode, Kerala 673014, India",
   hours: "Mo-Sa 09:30-18:30",
   social: {
     instagram: "https://www.instagram.com/marketlube/",

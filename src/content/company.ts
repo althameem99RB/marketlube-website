@@ -50,7 +50,7 @@ export const homeFaqs: FAQ[] = [
   {
     question: "Where is Marketlube based, and who do you work with?",
     answer:
-      "Our office is at P1, 4th Floor, HiLITE Business Park, Calicut (Kozhikode), Kerala. We're a growth partner to businesses across Kerala, the rest of India and the GCC: builders and realtors, education consultancies, food and furniture brands, resorts and Gulf service companies.",
+      "Our office is at 1414, 4th Floor, Phase 1, HiLITE Business Park, Calicut (Kozhikode), Kerala. We're a growth partner to businesses across Kerala, the rest of India and the GCC: builders and realtors, education consultancies, food and furniture brands, resorts and Gulf service companies.",
   },
   {
     question: "What services does Marketlube offer?",

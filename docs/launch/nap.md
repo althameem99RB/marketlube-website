@@ -1,6 +1,8 @@
 # NAP master and citation plan (N9)
 
 **Written:** 30 Sep 2026 (Phase B launch packs). **Status: HOLD.** Nothing in this file is pasted anywhere until **PENDING #21** (how the verified Business Profile writes the street) and **#19** (the registered legal name) are answered. A citation created with the wrong street has to be found and fixed again later, which is the work this file exists to avoid.
+
+**Update 8 Oct 2026 (founder):** the office is "1414, Phase 1, Hilite Business Park, Calicut, 673014" and the main phone is +91 90616 63675 (D1, D2 in docs/TASKS.md). PENDING #21 is closed: the site's street is `1414, 4th Floor, Phase 1, HiLITE Business Park` (the Business Profile writes "1414, 4th floor, HiLITE Business Park", so both are named). The Business Profile keeps its address (an address edit risks re-verification); its main phone becomes +91 90616 63675 with 085903 45332 as an additional number, after the edit pause (from about 9 to 12 Oct). Directory profiles use `site.nap` exactly.
 **Rules:** EXECUTION-PLAN §4.3 and Appendix B, PRACTICES §1.6 (one master NAP, identical everywhere) and §6.3 (citations and B2B directories are different lists; most directory links are nofollow and count as citations, not links), CUTOVER-RUNBOOK §12 (retire the Gmail). The sheet of every listing, found or planned, is `docs/launch/citations.csv`.
 
 ---
@@ -11,8 +13,8 @@
 |---|---|---|
 | Business name | `Marketlube` | `site.name`. Never "Market Lube", "Marketlube \| Digital Solutions" or "Marketlube Softwares" |
 | Legal name | `Marketlube` until #19 names the registered entity | `site.legalName` |
-| **NAP string** | `Marketlube, P1, 4th Floor, HiLITE Business Park, Kozhikode, Kerala 673014, India` | `site.nap` |
-| Address line 1 | `P1, 4th Floor, HiLITE Business Park` | `site.address.street` |
+| **NAP string** | `Marketlube, 1414, 4th Floor, Phase 1, HiLITE Business Park, Kozhikode, Kerala 673014, India` | `site.nap` |
+| Address line 1 | `1414, 4th Floor, Phase 1, HiLITE Business Park` | `site.address.street` |
 | Address line 2 | leave empty | |
 | City | `Kozhikode` (write "Calicut" only in prose) | `site.address.locality` |
 | State | `Kerala` | |

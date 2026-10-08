@@ -108,7 +108,7 @@ export const locations: Location[] = [
       {
         question: "Where is Marketlube based in Kerala?",
         answer:
-          "Our office is at P1, 4th Floor, HiLITE Business Park, Calicut (Kozhikode). We serve brands across Kerala: clients in Malabar usually visit us, and we travel to Kochi, Thrissur and Trivandrum for kick-offs, shoots and quarterly reviews.",
+          "Our office is at 1414, 4th Floor, Phase 1, HiLITE Business Park, Calicut (Kozhikode). We serve brands across Kerala: clients in Malabar usually visit us, and we travel to Kochi, Thrissur and Trivandrum for kick-offs, shoots and quarterly reviews.",
       },
       {
         question: "Do you create Malayalam content?",

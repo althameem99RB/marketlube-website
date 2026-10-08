@@ -1,5 +1,7 @@
 # Pending from the founder (consolidated, 29 Sep 2026, 23:10)
 
+Open items from this file are tracked in docs/TASKS.md (7 Oct 2026); this file stays as the detailed history.
+
 Everything the build is still waiting on, from the redesign (Phase A) and the SEO plan (Phase B). Items the SEO session's "What I need from you" list already covered, and that you've since answered, are marked ✅.
 
 ## Tomorrow, 3 Oct 2026: the agenda (from the 2 Oct Chrome setup reports)
