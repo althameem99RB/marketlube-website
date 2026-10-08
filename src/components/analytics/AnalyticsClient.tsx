@@ -15,6 +15,10 @@
  *     its consent signal. Nothing is injected before that. Withdrawing
  *     (Decline via "Cookie settings") disables GA4, tells both tags, deletes
  *     their cookies and reloads once, so no tag runs from then on.
+ *     Every GA4 session starts with a page_view, so no landing page reads
+ *     "(not set)": the config call's own when GA4 starts (at load, or the
+ *     moment the visitor accepts mid-page), then, after 30 minutes without a
+ *     hit, one sent by the session guard before any other hit (ga-session.ts).
  *  3. Events (sent only while consent is "granted" and a tag is loaded): one
  *     delegated click listener for our WhatsApp number (wa.me/<digits>) →
  *     whatsapp_click, share-to-WhatsApp (wa.me/?text=) → share, tel: →
@@ -42,6 +46,7 @@
  */
 import { useEffect } from "react";
 import { CONSENT_EVENT, openConsent, readConsent, type Consent } from "./consent";
+import { guardedGtag, lastHitFromCookies, sessionGuard, watchSessionEdges } from "./ga-session";
 
 type Gtag = (...args: unknown[]) => void;
 type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
@@ -96,11 +101,16 @@ function injectScript(src: string) {
 function loadGa4(id: string) {
   if (window.gtag) return;
   window.dataLayer = window.dataLayer || [];
-  // gtag must push the real `arguments` object (gtag.js ignores plain arrays)
-  window.gtag = function () {
-    // eslint-disable-next-line prefer-rest-params
-    window.dataLayer!.push(arguments);
-  };
+  // Every GA4 session opens with a page_view (ga-session.ts): config's, below, for the page in view;
+  // after 30 minutes without a hit, the guard's, before anything else goes out. Consent only.
+  const guard = sessionGuard({
+    now: () => Date.now(),
+    lastHit: () => lastHitFromCookies(document.cookie, id),
+    allowed: () => granted(),
+    pageView: () => window.gtag?.("event", "page_view", { page_location: window.location.href, page_title: document.title }),
+  });
+  // gtag must push the real `arguments` object (gtag.js ignores plain arrays); our events pass the guard first
+  window.gtag = guardedGtag((args) => window.dataLayer!.push(args), guard);
   window.gtag("consent", "default", {
     analytics_storage: "granted",
     ad_storage: "denied",
@@ -108,8 +118,12 @@ function loadGa4(id: string) {
     ad_personalization: "denied",
   });
   window.gtag("js", new Date());
+  // send_page_view stays on: the page_view for the page in view, the session's first hit, whether the
+  // visitor said yes on an earlier visit (this load) or just now, mid-page (Accept, onConsent → load)
   window.gtag("config", id, { anonymize_ip: true });
   injectScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
+  // ahead of gtag.js's own listeners: a tab back after the timeout, or hidden (user_engagement), a restore, a tap
+  watchSessionEdges(window, () => guard.check());
 }
 
 function loadClarity(id: string) {

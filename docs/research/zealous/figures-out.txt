@@ -1,0 +1,131 @@
+ROWS 41
+TOTAL spend Rs 1,20,466.00 | impressions 16,19,947
+  Leads (form): 27 campaigns, 911 results, Rs 1,02,540.63, Rs 112.56 each
+  Messaging conversations started: 9 campaigns, 138 results, Rs 13,928.49, Rs 100.93 each
+  (no result): 2 campaigns, 0 results, Rs 1,695.51
+  Link clicks: 2 campaigns, 655 results, Rs 1,806.36, Rs 2.76 each
+  Reach: 1 campaigns, 1,19,559 results, Rs 495.01, Rs 0.00 each
+
+GROUPS
+## 1a Offline centres: hook-video test: 6 campaigns | Rs 28,205.79 | 4,97,895 impressions | CPM Rs 56.65 | 500 Leads (form)
+   | ITP 15 | OFFLINE | LEAD| HOOK 2 VIDEO |VE |05/09/2026                    | Leads (form)                     |     198 |   8,445.43 |    42.65 |  1,49,743 |    64,149 |
+   | ITP 14 | OFFLINE | LEAD| HOOK 1 VIDEO |VE |05/09/2026                    | Leads (form)                     |     227 |   8,339.53 |    36.74 |  1,76,070 |    76,123 |
+   | ITP 16 | OFFLINE | LEAD| HOOK 3 VIDEO |VE |05/09/2026                    | Leads (form)                     |      38 |   8,178.63 |   215.23 |  1,17,921 |    55,932 |
+   | ITP 25 | OFFLINE | LEAD| HOOK 1 VIDEO |VE |24/09/2026                    | Leads (form)                     |      16 |   1,387.96 |    86.75 |    25,988 |    20,807 |
+   | ITP 24 | OFFLINE | LEAD| HOOK 2 VIDEO | SUMI |24/09/2026                 | Leads (form)                     |      18 |   1,376.72 |    76.48 |    22,991 |    17,152 |
+   | ITP 27  | OFFLINE | LEAD| HOOK 3 VIDEO |SUMI  03/10/2026                 | Leads (form)                     |       3 |     477.52 |   159.17 |     5,182 |     3,815 |
+## 1b Offline centres: other lead forms: 7 campaigns | Rs 21,728.34 | 3,24,488 impressions | CPM Rs 66.96 | 83 Leads (form)
+   | ITP 20 | 5-12 OFFLINE | LEADS | PIN | SUMI | 14/09/2026                  | Leads (form)                     |      34 |   5,809.64 |   170.87 |    85,500 |    28,937 |
+   | ITP 04 | 5-12 OFFLINE | LEADS | CALICUT | SUMI | 25/08/2026              | Leads (form)                     |      13 |   5,082.47 |   390.96 |    64,795 |    42,100 |
+   | ITP 03 | 5-12 OFFLINE | LEADS | LOCATIONS | SUMI | 25/08/2026            | Leads (form)                     |      21 |   4,722.84 |   224.90 |  1,08,367 |    61,047 |
+   | ITP 17 | OFFLINE | LEAD| LOCATIONS SAYING VIDEO  | SUMI | 11/09/2026     | Leads (form)                     |       9 |   2,055.88 |   228.43 |    23,290 |    16,952 |
+   | ITP 02 | 5-12 OFFLINE | LEAD | CALICUT |VE | 25/08/2026                  | Leads (form)                     |       2 |   1,504.27 |   752.13 |    20,573 |    16,120 |
+   | ITP 09 | 5-12 OFFLINE | LEADS | PIN | SUMI | 29/08/2026                  | Leads (form)                     |       2 |   1,483.61 |   741.80 |     9,490 |     6,176 |
+   | ITP 01 | 5-12 OFFLINE | LEAD | LOCATIONS |VE | 25/08/2026                | Leads (form)                     |       2 |   1,069.63 |   534.82 |    12,473 |    10,617 |
+## 2 Online tuition: Kerala: 5 campaigns | Rs 30,954.30 | 2,47,353 impressions | CPM Rs 125.14 | 124 Leads (form)
+   | ITP 19 | ONLINE  | LEAD| NEW VIDEO ONE ON ONE | SUMI | 12/09/2026        | Leads (form)                     |      51 |  10,829.32 |   212.34 |  1,83,980 |  1,11,604 |
+   | ITP 22 | ONLINE  | LEAD| KERALA | SUMI | 14/09/2026                      | Leads (form)                     |      44 |   9,723.94 |   221.00 |    26,696 |    15,972 |
+   | ITP 05 | 5-12 ONLINE | LEADS | KERELA | SUMI | 25/08/2026                | Leads (form)                     |      16 |   5,038.92 |   314.93 |    19,654 |    12,902 |
+   | ITP 07 | 5-12 | ONLINE | LEADS | KERALA | SUMI | 28/08/2026              | Leads (form)                     |      11 |   4,227.04 |   384.28 |    12,029 |     8,083 |
+   | ITP 06 | 5-12 ONLINE | SINGLE TEXTS | LEADS | KERELA | SUMI | 25/08/2026 | Leads (form)                     |       2 |   1,135.08 |   567.54 |     4,994 |     4,025 |
+## 3 Online tuition: GCC: 6 campaigns | Rs 14,586.62 | 28,166 impressions | CPM Rs 517.88 | 18 Leads (form); 0 (no result)
+   | ITP 10 | 5-12 ONLINE | LEADS | GCC | VE | 30/08/2026                     | Leads (form)                     |       5 |   3,898.21 |   779.64 |     6,014 |     3,499 |
+   | ITP 18 | ONLINE  | LEAD| GCC | SUMI | 11/09/2026                         | Leads (form)                     |       8 |   3,402.56 |   425.32 |     7,860 |     4,417 |
+   | ITP 08 | 5-12 ONLINE | LEADS | GCC | SUMI | 28/08/2026                   | Leads (form)                     |       2 |   2,829.55 |  1414.78 |     4,750 |     2,753 |
+   | ITP 21 | ONLINE  | LEAD| GCC | SUMI | 14/09/2026                         | Leads (form)                     |       2 |   1,996.24 |   998.12 |     4,579 |     3,145 |
+   | ITP 13 | 5-12 ONLINE | LEADS | GCC | VE | 04/09/2026                     | -                                |       0 |   1,310.14 |        - |     2,219 |     1,487 |
+   | ITP 23 | ONLINE  | LEAD| GCC | SUMI | 16/09/2026                         | Leads (form)                     |       1 |   1,149.92 |  1149.92 |     2,744 |     1,977 |
+## 4 WhatsApp click-to-chat (ITP): 2 campaigns | Rs 8,562.69 | 51,281 impressions | CPM Rs 166.98 | 58 Messaging conversations started
+   | ITP 12 | 5-12 ONLINE | WA LEADS | KERELA | SUMI | 31/08/2026             | Messaging conversations started  |      42 |   5,389.31 |   128.32 |    26,077 |    16,700 |
+   | ITP 11 | 5-12 OFFLINE | WA LEADS | KERELA | SUMI | 31/08/2026            | Messaging conversations started  |      16 |   3,173.38 |   198.34 |    25,204 |    17,612 |
+## 5 August 2026 campaigns (tilde names): 5 campaigns | Rs 8,230.36 | 1,33,082 impressions | CPM Rs 61.84 | 47 Leads (form); 0 (no result); 3 Messaging conversations started
+   | ONLINE / OFFLINE ~ LEADS ~ AUG 15                                        | Leads (form)                     |      11 |   3,907.19 |   355.20 |    32,755 |    21,935 |
+   | 5 - 12TH ~ LEADS ~ AUG 22                                                | Leads (form)                     |      10 |   2,483.46 |   248.35 |    39,531 |    30,366 |
+   | 7,8,9 ~ LEADS ~ AUG 11                                                   | Leads (form)                     |      26 |   1,223.58 |    47.06 |    53,061 |    36,908 |
+   | 5-12TH POSTER ~ LEADS ~ AUG 24                                           | -                                |       0 |     385.37 |        - |     3,434 |     2,929 |
+   | CALICUT ~ WP ~ AUG 8                                                     | Messaging conversations started  |       3 |     230.76 |    76.92 |     4,301 |     3,871 |
+## 6a ACDZ messaging campaigns (undated): 3 campaigns | Rs 3,146.32 | 10,659 impressions | CPM Rs 295.18 | 29 Messaging conversations started
+   | ACDZ | Parents | Online | Calicut                                        | Messaging conversations started  |      25 |   1,197.05 |    47.88 |     4,567 |     2,781 |
+   | ACDZ |Personalized| Malabar | Online                                     | Messaging conversations started  |       2 |   1,177.28 |   588.64 |     3,910 |     2,612 |
+   | ACDZ |Personalized| GCC                                                  | Messaging conversations started  |       2 |     771.99 |   386.00 |     2,182 |     1,673 |
+## 6b Boosted posts and Page promotions: 6 campaigns | Rs 4,290.09 | 3,16,599 impressions | CPM Rs 13.55 | 48 Messaging conversations started; 655 Link clicks; 1,19,559 Reach
+   | Instagram post: Introducing Our First Online...                          | Messaging conversations started  |      13 |   1,013.68 |    77.98 |    14,927 |    13,499 |
+   | Instagram post: ✨നിങ്ങൾക്ക് വേണ്ടി രാപ്പകലില്ലാതെ...                     | Link clicks                      |     348 |     987.63 |     2.84 |    98,809 |    76,727 |
+   | Instagram post: We are thrilled to start our 2025...                     | Link clicks                      |     307 |     818.73 |     2.67 |    67,250 |    46,265 |
+   | [12/6/2025] Promoting https://api.whatsapp.com/send?phone=[number remove | Messaging conversations started  |       7 |     542.51 |    77.50 |     6,114 |     4,090 |
+   | [6/3/2026] Promoting local business Zealous Learning                     | Reach                            |  119559 |     495.01 |     0.00 |  1,25,021 |  1,19,559 |
+   | Instagram post: No fancy ads🚫 No made up stories🚫...                     | Messaging conversations started  |      28 |     432.53 |    15.45 |     4,478 |     2,950 |
+## 7 Hiring (Zealous's own office-staff drive): 1 campaigns | Rs 761.49 | 10,424 impressions | CPM Rs 73.05 | 139 Leads (form)
+   | ITP 26 | HIRING  | LEAD| OFFICE STAFF | SUMI | 28/09/2026                | Leads (form)                     |     139 |     761.49 |     5.48 |    10,424 |     4,969 |
+
+HOOK TEST
+Hook 1 first run (ITP 14): 1 campaigns, 227 form leads, Rs 8,339.53, Rs 36.74 a lead, 1,76,070 impressions, CPM Rs 47.36, reach sum 76,123
+Hook 2 first run (ITP 15): 1 campaigns, 198 form leads, Rs 8,445.43, Rs 42.65 a lead, 1,49,743 impressions, CPM Rs 56.40, reach sum 64,149
+Hook 3 first run (ITP 16): 1 campaigns, 38 form leads, Rs 8,178.63, Rs 215.23 a lead, 1,17,921 impressions, CPM Rs 69.36, reach sum 55,932
+First run, all three (ITP 14 to 16, 5 Sep 2026): 3 campaigns, 463 form leads, Rs 24,963.59, Rs 53.92 a lead, 4,43,734 impressions, CPM Rs 56.26, reach sum 1,96,204
+Hooks 1 and 2 first run: 2 campaigns, 425 form leads, Rs 16,784.96, Rs 39.49 a lead, 3,25,813 impressions, CPM Rs 51.52, reach sum 1,40,272
+Reruns (ITP 24, 25 on 24 Sep; ITP 27 on 3 Oct): 3 campaigns, 37 form leads, Rs 3,242.20, Rs 87.63 a lead, 54,161 impressions, CPM Rs 59.86, reach sum 41,774
+Hook 1 all (ITP 14 + 25): 2 campaigns, 243 form leads, Rs 9,727.49, Rs 40.03 a lead, 2,02,058 impressions, CPM Rs 48.14, reach sum 96,930
+Hook 2 all (ITP 15 + 24): 2 campaigns, 216 form leads, Rs 9,822.15, Rs 45.47 a lead, 1,72,734 impressions, CPM Rs 56.86, reach sum 81,301
+Hook 3 all (ITP 16 + 27): 2 campaigns, 41 form leads, Rs 8,656.15, Rs 211.13 a lead, 1,23,103 impressions, CPM Rs 70.32, reach sum 59,747
+All six hook campaigns: 6 campaigns, 500 form leads, Rs 28,205.79, Rs 56.41 a lead, 4,97,895 impressions, CPM Rs 56.65, reach sum 2,37,978
+Hook 3 cost a lead / Hook 1 cost a lead (first run): 5.86x; leads Hook 1 / Hook 3: 5.97x; spend Hook 1 / Hook 3: 1.020
+ITP 14: leads per 1,000 reached 2.98; per 1,000 impressions 1.29; frequency 2.31
+ITP 15: leads per 1,000 reached 3.09; per 1,000 impressions 1.32; frequency 2.33
+ITP 16: leads per 1,000 reached 0.68; per 1,000 impressions 0.32; frequency 2.11
+
+STUDENT FORM LEADS (all form-lead campaigns except hiring)
+Student form-lead campaigns: 26 campaigns, 772 form leads, Rs 1,01,779.14, Rs 131.84 a lead, 12,21,030 impressions, CPM Rs 83.36, reach sum 6,77,513
+Student form-lead campaigns without the hook test: 20 campaigns, 272 form leads, Rs 73,573.35, Rs 270.49 a lead, 7,23,135 impressions, CPM Rs 101.74, reach sum 4,39,535
+Hook share of student form leads: 64.8% of leads for 27.7% of that spend
+
+BY SERIES
+ITP series: 27 campaigns, Rs 1,04,799.23, 11,59,607 impressions, 864 form leads, 58 messaging conversations
+ITP without hiring: 26 campaigns, Rs 1,04,037.74, 11,49,183 impressions, 725 form leads, 58 messaging conversations
+Tilde (Aug 2026): 5 campaigns, Rs 8,230.36, 1,33,082 impressions, 47 form leads, 3 messaging conversations
+ITP + tilde: 32 campaigns, Rs 1,13,029.59, 12,92,689 impressions, 911 form leads, 61 messaging conversations
+ACDZ: 3 campaigns, Rs 3,146.32, 10,659 impressions, 0 form leads, 29 messaging conversations
+Boosts and promotions: 6 campaigns, Rs 4,290.09, 3,16,599 impressions, 0 form leads, 48 messaging conversations
+
+DATES IN NAMES
+   ITP 19 | ONLINE  | LEAD| NEW VIDEO ONE ON ONE | SUMI | 12/09 -> 12/09/2026
+   ITP 22 | ONLINE  | LEAD| KERALA | SUMI | 14/09/2026          -> 14/09/2026
+   ITP 15 | OFFLINE | LEAD| HOOK 2 VIDEO |VE |05/09/2026        -> 05/09/2026
+   ITP 14 | OFFLINE | LEAD| HOOK 1 VIDEO |VE |05/09/2026        -> 05/09/2026
+   ITP 16 | OFFLINE | LEAD| HOOK 3 VIDEO |VE |05/09/2026        -> 05/09/2026
+   ITP 20 | 5-12 OFFLINE | LEADS | PIN | SUMI | 14/09/2026      -> 14/09/2026
+   ITP 12 | 5-12 ONLINE | WA LEADS | KERELA | SUMI | 31/08/2026 -> 31/08/2026
+   ITP 04 | 5-12 OFFLINE | LEADS | CALICUT | SUMI | 25/08/2026  -> 25/08/2026
+   ITP 05 | 5-12 ONLINE | LEADS | KERELA | SUMI | 25/08/2026    -> 25/08/2026
+   ITP 03 | 5-12 OFFLINE | LEADS | LOCATIONS | SUMI | 25/08/202 -> 25/08/2026
+   ITP 07 | 5-12 | ONLINE | LEADS | KERALA | SUMI | 28/08/2026  -> 28/08/2026
+   ONLINE / OFFLINE ~ LEADS ~ AUG 15                            -> AUG 15
+   ITP 10 | 5-12 ONLINE | LEADS | GCC | VE | 30/08/2026         -> 30/08/2026
+   ITP 18 | ONLINE  | LEAD| GCC | SUMI | 11/09/2026             -> 11/09/2026
+   ITP 11 | 5-12 OFFLINE | WA LEADS | KERELA | SUMI | 31/08/202 -> 31/08/2026
+   ITP 08 | 5-12 ONLINE | LEADS | GCC | SUMI | 28/08/2026       -> 28/08/2026
+   5 - 12TH ~ LEADS ~ AUG 22                                    -> AUG 22
+   ITP 17 | OFFLINE | LEAD| LOCATIONS SAYING VIDEO  | SUMI | 11 -> 11/09/2026
+   ITP 21 | ONLINE  | LEAD| GCC | SUMI | 14/09/2026             -> 14/09/2026
+   ITP 02 | 5-12 OFFLINE | LEAD | CALICUT |VE | 25/08/2026      -> 25/08/2026
+   ITP 09 | 5-12 OFFLINE | LEADS | PIN | SUMI | 29/08/2026      -> 29/08/2026
+   ITP 25 | OFFLINE | LEAD| HOOK 1 VIDEO |VE |24/09/2026        -> 24/09/2026
+   ITP 24 | OFFLINE | LEAD| HOOK 2 VIDEO | SUMI |24/09/2026     -> 24/09/2026
+   ITP 13 | 5-12 ONLINE | LEADS | GCC | VE | 04/09/2026         -> 04/09/2026
+   7,8,9 ~ LEADS ~ AUG 11                                       -> AUG 11
+   ACDZ | Parents | Online | Calicut                            -> (no date)
+   ACDZ |Personalized| Malabar | Online                         -> (no date)
+   ITP 23 | ONLINE  | LEAD| GCC | SUMI | 16/09/2026             -> 16/09/2026
+   ITP 06 | 5-12 ONLINE | SINGLE TEXTS | LEADS | KERELA | SUMI  -> 25/08/2026
+   ITP 01 | 5-12 OFFLINE | LEAD | LOCATIONS |VE | 25/08/2026    -> 25/08/2026
+   Instagram post: Introducing Our First Online...              -> (no date)
+   Instagram post: ✨നിങ്ങൾക്ക് വേണ്ടി രാപ്പകലില്ലാതെ...         -> (no date)
+   Instagram post: We are thrilled to start our 2025...         -> 2025
+   ACDZ |Personalized| GCC                                      -> (no date)
+   ITP 26 | HIRING  | LEAD| OFFICE STAFF | SUMI | 28/09/2026    -> 28/09/2026
+   [12/6/2025] Promoting https://api.whatsapp.com/send?phone=[n -> [12/6/2025]
+   [6/3/2026] Promoting local business Zealous Learning         -> [6/3/2026]
+   ITP 27  | OFFLINE | LEAD| HOOK 3 VIDEO |SUMI  03/10/2026     -> 03/10/2026
+   Instagram post: No fancy ads🚫 No made up stories🚫...         -> (no date)
+   5-12TH POSTER ~ LEADS ~ AUG 24                               -> AUG 24
+   CALICUT ~ WP ~ AUG 8                                         -> AUG 8

@@ -13,10 +13,16 @@
  * every video up in the whole media table, so any route that rendered a
  * tile shipped that table in its first-load JavaScript. A tile never plays
  * a video in place, so it needs neither.
+ *
+ * A still is drawn from its anchor (media-fit.ts anchorFor: media.ts
+ * `position`, else its kind's, a site screenshot from the left top), on no
+ * ground of its own: the tile's box behind it is the ink, or the mat where
+ * the box draws the picture whole (src/lib/fit.ts drawFor).
  */
 import Image from "next/image";
 import type { Project } from "@/content/types";
 import { cldSrc, media } from "@/content/media";
+import { anchorFor } from "@/content/media-fit";
 import { MockArt } from "@/components/art/MockArt";
 import { NameBlock } from "@/components/art/NameBlock";
 import { posterSrc } from "@/app/work/_components/project-meta";
@@ -40,10 +46,10 @@ export function TileArt({ project, sizes, priority }: { project: Project; sizes:
       />
     );
   }
-  // A still names its own crop anchor where it needs one (as in <Media>)
-  const position = "position" in item && typeof item.position === "string" ? item.position : undefined;
+  // A still names its own crop anchor where it needs one (as in <Media>), else its kind's
+  const position = anchorFor(cover.key);
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#11141c]">
+    <div className="absolute inset-0 overflow-hidden">
       <Image
         src={cldSrc(item)}
         alt={item.alt}

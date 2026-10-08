@@ -108,6 +108,25 @@
  *   not build or run vonasod.com. Production is credited to Marketlube
  *   alone. Only the two ads in the founder's Drive folder are shown, and no
  *   "winner" is named.
+ * - Zealous Learning (docs/research/zealous/, founder's answers of 7 and 8
+ *   Oct 2026, docs/research/zealous-founder-answers-2026-10-07.md): one-to-one
+ *   tuition for classes 5 to 12, always "tuition", never a coaching centre.
+ *   The scope (marketing, reels, creatives, Meta ads) and every campaign in
+ *   its Meta Ads Manager export (report period 13 Jun 2024 to 4 Oct 2026) are
+ *   ours as our team reports; every ad figure is Meta's count in that export
+ *   (ZEALOUS_ADS), with its dates. The scale-up of the winning hook video is
+ *   our team's report, with no figures (they aren't in the export). The
+ *   office-staff hiring drive's 139 applications are Zealous's own, never in
+ *   a student figure. No reel is named Hook 1, 2 or 3 (not on file), and reel
+ *   02's set is never called a Zealous centre. Muted cuts only: none reaches
+ *   the two stock shots with teenagers (reel 02, 21.45 to 27.40 s; reel 03,
+ *   9.64 to 13.52 s) or a contact card, and the Instagram mockup blurs the
+ *   children's tiles, a phone number and two guests on a poster.
+ *   zealouslearning.com is Zealous's own site: linked, never shown or
+ *   claimed. Zealous's claims (success rates, student counts, the "60%
+ *   IMPROVEMENT TARGET", A+ promises) are never restated, and its parents'
+ *   search phrases and its towns stay out of the title, H1 and headings (the
+ *   brand belongs to its own site).
  * - Bosq (docs/research/bosq.md, founder's brief of 30 Sep 2026): three 3D
  *   product films (renders, never "AI", "shoot" or "on set"), identified by
  *   the BOSQ logo card each ends on. Scope is founder-reported; lengths,
@@ -186,10 +205,48 @@
  *   stills only, captioned "Hiline's reel" (none is confirmed as ours), with
  *   faces and nameplates blurred. No homeowners, creators, staff or founder
  *   named; never "HiLITE". No fees.
+ * - Drillshore Academy (docs/research/drillshore.md, the founder's answers
+ *   of 7 Oct 2026 in docs/research/drillshore-founder-answers-2026-10-07.md,
+ *   plan T14): named, with every Meta figure published, spend included
+ *   ("publish it, its okay by them", "Publish their data"); the whole report
+ *   period, 20 Nov 2024 to 4 Oct 2026, was ours ("2024 to 26 was ours"), and
+ *   the page dates only what the files show (campaigns launched from March
+ *   2026, reels from December 2025; no start date). The hiring campaigns are
+ *   "drillshores own placement drive": shown as Drillshore's own drives,
+ *   never as placements we made. Every ad figure is Meta's own count in
+ *   Drillshore's Ads Manager on 4 Oct 2026 and lives in DRILLSHORE_ADS, on
+ *   the basis Ads Manager prints (43 campaigns; the export's two extra rows,
+ *   campaigns since deleted, carry no form leads, chats or calls). A cost per
+ *   result counts only the spend on the campaigns that brought one in; form
+ *   leads are never added to chats or calls, and students' enquiries are
+ *   never blended with job seekers' applications. Course or placement drive
+ *   comes from each campaign's name (the five job-title campaigns of 23 May
+ *   and 3 Jun 2026 count as placement drives: DS-1). The spend lives only in
+ *   DRILLSHORE_ADS.spend (undefined drops its one sentence). Never shown: an
+ *   Ads Manager screenshot, the ad account or business ID, lead names or
+ *   numbers, an employer from a campaign name (ADNOC above all), daily
+ *   budgets, the weak campaigns one by one, admissions or placements (none on
+ *   file), Drillshore's placement, guarantee, salary or course claims in our
+ *   voice, and "Kerala's finest" (the founder's aim for the client). The reels:
+ *   muted cuts of the ten reels the founder sent (DS-4: only those ten are
+ *   called ours), each from a clean frame to before the contact card, with no
+ *   stock or AI-looking cutaway, third-party name, typo, person's name or
+ *   phone number (reel 04's planned cut held a stock-style photo, so the
+ *   reserve, 07, took its place); no whole films (DS-7), so no VideoObject;
+ *   no presenter or trainer named; production credited to Marketlube alone.
+ *   Who shot the classroom footage is not on file, so no line says we filmed
+ *   it. The Instagram capture is Drillshore's own Reels tab, captioned so,
+ *   with its bio's placement figure and one cover's guarantee line and
+ *   students' faces blurred (DS-3); it stays out of the work feeds
+ *   (work-slides.ts EXCLUDE). Its websites, drillshoreacademy.com and
+ *   drillshore.com, were built by another firm (not named): linked as its
+ *   own, never shown. Kochi is printed, not counted toward the Kochi page
+ *   (DS-10). No person is credited with leading the work (DS-12). No fees.
  * - Stock photos (Unsplash) are captioned by place + photographer, never as
  *   client work.
  */
-import type { IndustrySlug, Market, ServiceSlug } from "@/content/types";
+import type { IndustrySlug, Market, ProjectCategory, ServiceSlug } from "@/content/types";
+import type { Keep } from "@/lib/fit";
 import { cldFilm, cldVideo, media, type MediaKey } from "@/content/media";
 import { aiVideos, FILM_SIZE } from "@/content/ai-videos";
 import { GO_LIVE as SAAS_VIDEOS_LIVE, saasVideo } from "@/content/showcase/saas-videos";
@@ -203,6 +260,8 @@ export type CaseStudySlug =
   | "reelsbuddy"
   | "zajel"
   | "vona-school-of-design"
+  | "drillshore-academy"
+  | "zealous-learning"
   | "bosq"
   | "big-deals-realtors"
   | "skymark-education"
@@ -223,8 +282,22 @@ export interface CaseImage {
    * "frame" = a still from a film we made (Bosq), never called a photo or a shoot
    */
   kind: "screenshot" | "photo" | "frame";
+  /**
+   * A cover's discipline, the /work chip whose work it pictures (a website, an ad, a reel, a feed): a case
+   * study's card captions it in All ("Case study · Websites"), so the words match the picture
+   * (src/lib/portfolio.ts caseEntry). Set on every cover; a chip the study doesn't carry falls back to its
+   * first service's.
+   */
+  shows?: ProjectCategory;
   /** Where the crop should anchor (CSS object-position) */
   position?: string;
+  /**
+   * The part that must stay whole, as fractions of the image [x0, y0, x1, y1] (crop fix, work plan 2.5):
+   * with the ratio and the anchor it gives the boxes a tile may crop it to (src/lib/fit.ts fitRange);
+   * outside them the tile draws it whole on its mat. Set on every cover; a screenshot without one keeps
+   * its logo and headline corner, a film frame keeps the whole frame (src/lib/portfolio-art.ts).
+   */
+  keep?: Keep;
   /**
    * A muted MP4 loop over this image, which is its poster (ZAJEL: the new
    * website scrolling). Frame and the hub card add it after load, in view
@@ -631,6 +704,8 @@ const xale: CaseStudy = {
     live: "xale",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (the product's home page: the CRM)
+    shows: "crm-software",
     src: "/case-studies/xale/xale-home-hero-desktop.webp",
     width: 1440,
     height: 900,
@@ -638,6 +713,8 @@ const xale: CaseStudy = {
     alt: "Xale CRM homepage on desktop",
     position: "left top", // Oct 2026 hero is left-aligned: a centred crop cut the headline's first letters
     live: "xale",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the logo and the headline, from the left top
+    keep: [0, 0, 0.62, 0.55],
   },
   chapters: [
     {
@@ -1072,11 +1149,17 @@ const clarix: CaseStudy = {
     caption: "a Short on Clarix's YouTube channel, 4 Jun 2026",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (the BCA guide that ranks)
+    shows: "seo",
     src: "/case-studies/clarix/clarix-bca-trivandrum-desktop.webp",
     width: 1440,
     height: 900,
     kind: "screenshot",
     alt: "Clarix guide: best BCA colleges in Trivandrum, Kerala 2026",
+    // a crop keeps the guide's logo and headline (left aligned), as the SEO page still does in media.ts
+    position: "left top",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the logo and the guide's headline
+    keep: [0, 0, 0.66, 0.55],
   },
   chapters: [
     {
@@ -1710,6 +1793,8 @@ const diyes: CaseStudy = {
     live: "diyes",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (the admissions site)
+    shows: "websites",
     src: "/case-studies/diyes/diyes-hero-desktop.webp",
     width: 2000,
     height: 1250,
@@ -1717,6 +1802,8 @@ const diyes: CaseStudy = {
     alt: "DiYES International School admissions landing page on desktop",
     position: "left top",
     live: "diyes",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the logo and the headline, which runs low
+    keep: [0, 0, 0.6, 0.68],
   },
   chapters: [
     {
@@ -1984,12 +2071,16 @@ const vona: CaseStudy = {
   },
   // made by scripts/agent-tools/share-cards.mjs: the share card's three frames, with GCC in the middle (cards crop the middle)
   cover: {
+    // the discipline it shows, which a /work card captions in All (three Meta ad frames)
+    shows: "performance",
     src: `${VONA_DIR}/vona-ad-frames.webp`,
     width: 2000,
     height: 1250,
     kind: "frame",
     alt: "Three frames from our Meta ads for VONA School of Design: Admissions open, GCC and Real Projects, on VONA's red",
     position: "center",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): three ad frames: whole, at most 6% off an edge
+    keep: [0.06, 0.06, 0.94, 0.94],
   },
   chapters: [
     {
@@ -2234,6 +2325,829 @@ const vona: CaseStudy = {
   modified: "2026-10-01",
 };
 
+/* ———————————————————————— Drillshore Academy ———————————————————————— */
+
+const DS_DIR = "/case-studies/drillshore";
+/** Public reads: Instagram, Meta's Ad Library and the two websites (7 Oct 2026, logged out) */
+const DS_READ = "7 Oct 2026";
+
+/**
+ * Drillshore's Meta ads: every figure the page prints about them comes from here (plan T14 §1.6; the
+ * ledger, with every campaign, is docs/research/drillshore.md §7, re-run over the export on 8 Oct 2026).
+ * Sources: the founder's two Ads Manager screenshots of 4 Oct 2026 ("Results from 43 campaigns",
+ * "₹370,972.90 Total Spent", 6,225,943 impressions, 716,578 accounts reached) and the export of those
+ * campaigns' results (report 20 Nov 2024 to 4 Oct 2026), both git-ignored in source-media/drillshore/ and
+ * never committed; the screenshots are never shown (they carry the account ID). The basis is Ads Manager's
+ * 43 campaigns: the export's two extra rows (campaigns since deleted) carry no form leads, chats or calls,
+ * so every result count is the same on both. Split by the campaign names: 16 sell the courses and 27 fill
+ * Drillshore's own placement drives, the five job-title campaigns of 23 May and 3 Jun 2026 among them
+ * (DS-1; read as courses instead, the page would print 6,389 enquiries at ₹43 on 17 campaigns, the rig
+ * campaign as "Nearly half" (top.share), 8,974 applications at ₹5.61 on 18, and a spend split of
+ * ₹3.18 lakh and ₹52,917: swap these values, the copy reads from them). An enquiry or an application is
+ * a "Leads (form)" result, a form filled in inside Facebook or Instagram, never an admission or a placement. A
+ * cost per result divides the spend on the campaigns that brought one in by their results (₹2,72,041.68
+ * over 5,761 is ₹47.22; ₹54,473.98 over 9,602 is ₹5.67). Chats ("Messaging conversations started") and
+ * calls are separate results, never added to the forms. Rig against fire and safety (₹39, ₹92) is our
+ * arithmetic on the course campaigns by their names (₹1,93,120.89 over 4,900; ₹78,920.79 over 861); "more
+ * than half for jobs in Abu Dhabi" is 5,207 of 9,602 (the four drives with Abu Dhabi in the name). Reach
+ * is Meta's de-duplicated estimate from the screenshot's footer (the export's per-campaign reach is never
+ * summed).
+ */
+const DRILLSHORE_ADS = {
+  source: "Drillshore Academy's Meta Ads Manager",
+  asOf: "4 Oct 2026",
+  report: "20 Nov 2024 to 4 Oct 2026",
+  campaigns: "43",
+  running: "six",
+  courseCampaigns: "Sixteen",
+  driveCampaigns: "27",
+  enquiries: "5,761",
+  enquiryCampaigns: "12",
+  perEnquiry: "₹47",
+  chats: "1,721",
+  perChat: "₹23",
+  /**
+   * "Leads 19/MAR/26 - Rig - 1 - LOGIC": 2,877 of the 5,761 (49.9%), still running on 4 Oct 2026. `share` is
+   * that part in words, as the chapter's title, its paragraph and the advice print it ("Nearly half" on the
+   * DS-1 courses reading, where it is 2,877 of 6,389, 45%)
+   */
+  top: { launched: "19 March 2026", enquiries: "2,877", perEnquiry: "₹33", share: "Half" },
+  rig: "₹39",
+  safety: "₹92",
+  applications: "9,602",
+  applicationCampaigns: "23",
+  perApplication: "₹5.67",
+  driveChats: "238",
+  driveCalls: "21",
+  /** "HIRING Leads-Abu Dhabi Oil Rig - 15/JUN/26" (a place from a campaign name; never an employer) */
+  drive: { launched: "June 2026", applications: "1,861", perApplication: "₹3.12" },
+  /** Accounts reached, in lakh: Meta's estimate (716,578) */
+  reachLakh: "7.2",
+  /** Impressions, in lakh (6,225,943): kept for the posts that may cite the study, not printed on the page */
+  impressionsLakh: "62.3",
+  /**
+   * The account's whole Meta spend (₹3,70,972.90) and its split by the campaign names (₹3,13,920.64 on the
+   * courses, ₹57,052.26 on the placement drives): media only, never our fee. Set to undefined to drop the
+   * one sentence that prints it (the costs per result stay, as on Clarix's page)
+   */
+  spend: { total: "₹3.71 lakh", courses: "₹3.14 lakh", drives: "₹57,052" } as
+    | { total: string; courses: string; drives: string }
+    | undefined,
+};
+
+/** The one sentence that prints the spend: it goes when DRILLSHORE_ADS.spend does */
+const dsSpendLine = DRILLSHORE_ADS.spend
+  ? ` In all, the account's ${DRILLSHORE_ADS.campaigns} campaigns cost ${DRILLSHORE_ADS.spend.total} in media to ${DRILLSHORE_ADS.asOf}: ${DRILLSHORE_ADS.spend.courses} on the courses and ${DRILLSHORE_ADS.spend.drives} on the placement drives below.`
+  : "";
+
+/**
+ * A muted 540 × 960 cut from one of the reels we made for Drillshore, with its poster and, for phones,
+ * the cut's first five seconds at a lower bitrate (plan T14 §1.4; the cut points and the recipe are in
+ * docs/research/drillshore.md §5)
+ */
+const dsReel = (file: string, r: Omit<CaseReel, "src" | "phone" | "poster" | "width" | "height">): CaseReel => ({
+  src: `${DS_DIR}/drillshore-reel-${file}.mp4`,
+  phone: `${DS_DIR}/drillshore-reel-${file}-phone.mp4`,
+  poster: `${DS_DIR}/drillshore-reel-${file}.webp`,
+  width: 540,
+  height: 960,
+  ...r,
+});
+
+/** Drillshore's own Reels tab in a phone, 7 Oct 2026, blurred (the capture, blur box and render: docs/research/drillshore.md §6) */
+const dsInstagram: CaseImage = {
+  src: `${DS_DIR}/drillshore-ig-reels-2026-10-07.webp`,
+  width: 3200,
+  height: 1600,
+  kind: "screenshot",
+  alt: "Drillshore Academy's Instagram Reels tab on a phone, on a flat orange ground: presenter reels in Malayalam about offshore rig careers",
+  // the 2:1 canvas keeps the whole phone in every tile from about 0.44:1 to 2.3:1
+  position: "center",
+  // what must stay whole in a tile (crop fix: src/lib/fit.ts): the phone and its shadow, measured on the master
+  keep: [0.39, 0.07, 0.61, 0.94],
+  // the discipline it shows, which a /work card captions in All (its Reels tab: the reels)
+  shows: "video",
+};
+
+const DS_LEAD_ALT =
+  "A presenter in a red top at a desk with a laptop and a green mug, under the large Drill Shore Academy logo, in a reel we made for Drillshore Academy";
+
+const drillshore: CaseStudy = {
+  slug: "drillshore-academy",
+  name: "Drillshore Academy",
+  org: "Drillshore Academy",
+  // the reels live on its Instagram; its websites were built by another firm (entity.url links the academy's)
+  url: "https://www.instagram.com/drillshore_academy/",
+  urlLabel: "@drillshore_academy",
+  urlTitle: "On Instagram",
+  kind: "Client",
+  // ongoing work (six campaigns running on 4 Oct 2026), "Live" as Clarix and Skymark are: only Live and
+  // Delivered client studies rotate into the home proof row (ProofStory.tsx fromCaseStudy)
+  status: "Live",
+  tagline: "Reels and Meta ads for an oil and gas training institute in Kochi",
+  oneLiner: `Malayalam reels and Meta ads for an oil and gas training institute in Kochi: ${DRILLSHORE_ADS.enquiries} course enquiries at ${DRILLSHORE_ADS.perEnquiry} each and ${DRILLSHORE_ADS.applications} placement-drive applications, in Meta's count.`,
+  summary: `Drillshore Academy in Kochi trains young people for oil and gas careers, from rig and offshore work to fire and safety, and runs its own placement drives. We make its Malayalam reels, from the script to the shoot and the edit, and run its Meta ads, with the strategy, sales coordination and audits around them, as our team reports it. In Meta's count, its course campaigns brought in ${DRILLSHORE_ADS.enquiries} lead-form enquiries at ${DRILLSHORE_ADS.perEnquiry} each, and its placement drives ${DRILLSHORE_ADS.applications} job applications at ${DRILLSHORE_ADS.perApplication} each, to ${DRILLSHORE_ADS.asOf}.`,
+  seo: {
+    title: "Drillshore Academy, Kochi: reels and Meta ads",
+    description: `Drillshore Academy, Kochi: the Malayalam reels and Meta ads behind ${DRILLSHORE_ADS.enquiries} course enquiries at ${DRILLSHORE_ADS.perEnquiry} each for an oil and gas training institute. See how.`,
+  },
+  industry: { label: "Education", slug: "education" },
+  services: ["video-production", "performance-marketing", "social-media-marketing"],
+  markets: ["kerala", "india"],
+  facts: [
+    { label: "Client", value: "Drillshore Academy, Kochi" },
+    { label: "Trains for", value: "Oil and gas careers: rig, offshore, safety and trades" },
+    {
+      label: "Our work",
+      value: "Reels, scripts and shoots, creatives, Meta ads, strategy, sales coordination and audits",
+      links: [
+        ["Reels", "video-production"],
+        ["creatives", "social-media-marketing"],
+        ["Meta ads", "performance-marketing"],
+      ],
+    },
+    // not the bare hostname: "drillshoreacademy.com," has no break point and ran 13 to 27 px past its column on
+    // phones (a 10 px sideways scroll at 360), as DiYES's stat source did; the hostname is in the "Not ours" list
+    { label: "Website", value: "Its own, built by another firm" },
+  ],
+  // the orange of Drillshore's logo; white on it is 3.4:1, so the dark ink (5.7:1), as Bosq's orange has
+  color: "#f05a1e",
+  ink: "#0b0d12",
+  // course enquiries only: students' forms and job seekers' applications are never added together
+  word: { big: DRILLSHORE_ADS.enquiries, small: "course enquiries from Meta lead forms, in Meta's count" },
+  // phones: the two results chapters (Meta ads, placement drives) share one swipe rail, as Clarix's and Skymark's
+  // full chapters do, so the page stays near the inner-page budget (11.9 screens at 390 with both in the flow, 8 Oct)
+  phoneInFlow: 0,
+  hero: {
+    ...dsInstagram,
+    caption: `Drillshore's own Instagram, the Reels tab, ${DS_READ}, with a bio line and one reel cover blurred`,
+  },
+  heroSide: {
+    src: `${DS_DIR}/drillshore-reel-offshore-programme.webp`,
+    width: 540,
+    height: 960,
+    kind: "frame",
+    alt: DS_LEAD_ALT,
+    caption: "Our reel for Drillshore, 21 Sep 2026",
+    position: "center 30%",
+  },
+  // the hero is Drillshore's own Instagram profile, so shares and the Article image show our reels instead:
+  // three presenters on three sets, no words on screen but the logo (scripts/agent-tools/share-cards.mjs)
+  share: {
+    src: "/case-studies/og/drillshore-academy.jpg",
+    alt: "Frames from three reels we made for Drillshore Academy: three presenters on three sets, on Drillshore's orange",
+  },
+  // the same capture on every card (the hub, the home proof row, the next-story link), captioned on the page
+  cover: dsInstagram,
+  chapters: [
+    // text only, so the two open the story side by side and the reels below take the story's own orange mat
+    {
+      eyebrow: "The academy",
+      title: "What is Drillshore Academy?",
+      body:
+        "Drillshore Academy trains young people in Kochi for careers in oil and gas. It calls itself a training and recruitment firm, established in March 2017, and its courses run from rig and offshore work to fire and safety: roustabout training and its one-month Offshore Pro Job Training Program, fire and safety watcher courses and a three-month Safety Officer program, trades such as rigging, scaffolding and pipe fitting, and a six-month diploma, in its own words.\n\nIts reels and ads speak to young people who have just finished Plus Two or a degree, and to their families, in Kerala first. Its recruitment side, Drill Shore HRC, which has an office in Abu Dhabi, runs Drillshore's own placement drives.",
+      points: [
+        "Rig and offshore training, from roustabout work to the one-month Offshore Pro program",
+        "Fire and safety courses, up to a three-month Safety Officer program",
+        "Its own placement drives, through Drill Shore HRC",
+        "Based in Kochi",
+      ],
+      link: { href: "https://drillshoreacademy.com/", label: "Drillshore's own site (built by another firm)" },
+    },
+    {
+      eyebrow: "The brief",
+      title: "What does an oil and gas institute need from its marketing?",
+      body:
+        "Drillshore sells a career, not a certificate. A student who joins wants a job on a rig or a site at the end of it, and a parent wants to believe that before paying the fee. Much of that decision is made on Instagram, in Malayalam, before anyone calls the academy.\n\nSo our work, as our team reports it, covers the whole road from the first reel to the sales team's call: the videos, from the script to the shoot and the edit; the Meta campaigns for the courses and for Drillshore's own placement drives; the creatives; the strategy behind them; coordination with Drillshore's sales team; and audits along the way. In our founder's words, Drillshore is a “very loyal client”.",
+      points: [
+        "Reels: scripts, shoots and edits",
+        "Meta campaigns for the courses and the placement drives",
+        "Strategy, sales coordination and audits",
+        "The scope as reported by our team",
+      ],
+    },
+    {
+      eyebrow: "The reels",
+      title: "The job, on screen in the first second.",
+      body: `Most reels put their hook on screen in big type within about a second: do you want to work on an offshore rig? Plus Two results out, low marks? Then a presenter talks it through straight to camera, with captions in Malayalam and the English words the industry uses, so a reel still lands with the sound off.\n\nThe sets change from reel to reel: armchairs on teal and grey sets, an office with glass walls, a backdrop lit in purple and teal, a shoot outdoors, two people in conversation. Most of the reels cut to the academy's own classroom, the best proof an institute has, and the Drillshore logo stays on screen throughout. They went up on Drillshore's Instagram, @drillshore_academy, which had 15,630 followers on ${DS_READ}, and that day two of them were running as Meta ads: the offshore programme reel since 22 Sep and the reel on rotation work since 28 Sep, in Meta's public Ad Library.`,
+      points: [
+        "The hook on screen by the first second",
+        "Captions in Malayalam, with the industry's English words",
+        "The academy's own classroom in the frame",
+        `Two running as Meta ads on ${DS_READ} (Meta Ad Library)`,
+      ],
+      link: { href: "https://www.instagram.com/drillshore_academy/reels/", label: "See the reels on Drillshore's Instagram" },
+      // muted cuts only (DS-7): no whole film, so no `full` or `watch` and no VideoObject. Each cut starts on
+      // a clean frame and ends before the contact card. Reel 04's planned cut held a stock-style photo
+      // behind its presenter (3.70 to 4.75 s), so the plan's reserve, 07, stands in for it
+      reels: {
+        lead: [
+          dsReel("offshore-programme", {
+            title: "The one-month offshore programme",
+            caption: "The office, the logo, then the academy's own classroom.",
+            meta: "Reel, 21 Sep 2026 · 11-second cut",
+            alt: DS_LEAD_ALT,
+          }),
+          dsReel("plus-two-results", {
+            title: "Plus Two results",
+            caption: "Three lines in English, all on screen inside four seconds.",
+            meta: "Reel, 30 May 2026 · 5-second cut",
+            alt: "A presenter in a teal shirt in an armchair on a teal set, with the words Plus Two Results out, Low marks? and Feeling stuck? on screen, in a reel we made for Drillshore Academy",
+          }),
+        ],
+        moreTitle: "More from the year",
+        moreLead: "The classroom, a presenter on set and a conversation.",
+        more: [
+          dsReel("classroom", {
+            title: "Inside the academy's classroom",
+            caption: "Trainers and students in the academy, then the presenter in the corridor.",
+            meta: "Reel, 18 Apr 2026 · 12-second cut",
+            alt: "A presenter in a striped T-shirt in a corridor, smiling with her hands together, in a reel we made for Drillshore Academy",
+          }),
+          dsReel("after-plus-two", {
+            title: "After Plus Two or a degree",
+            caption: "One presenter, straight to camera, against purple and teal light.",
+            meta: "Reel, 28 Apr 2026 · 15-second cut",
+            alt: "A presenter in a grey striped blouse, smiling with her hands together, against a purple and teal backdrop, in a reel we made for Drillshore Academy",
+          }),
+          dsReel("offline-classes", {
+            title: "Offline classes, in conversation",
+            caption: "Two people in conversation, closing on technical, offline classes.",
+            meta: "Reel, 24 Dec 2025 · 11-second cut",
+            alt: "A man in glasses and a blue-grey shirt in an armchair against teal acoustic panels, with the words Technical based Offline Classes on screen, in a reel we made for Drillshore Academy",
+          }),
+        ],
+        note: "Muted cuts of reels we made for Drillshore Academy, posted on its Instagram between 24 Dec 2025 and 21 Sep 2026 (dates in IST). The words on screen, from course lengths to free interview training, are Drillshore's own messages to students, not claims we make.",
+      },
+    },
+    // a tile, as Clarix's: no Ads Manager screenshot is ever shown (it carries the account ID). No link to
+    // the cost-per-lead post yet: ₹47 sits far below its published education ranges, context for its own update
+    {
+      eyebrow: "Meta ads",
+      title: `${DRILLSHORE_ADS.top.share} the course enquiries came from one campaign.`,
+      body: [
+        `We run Drillshore's Meta ads on Facebook and Instagram. Its ad account holds ${DRILLSHORE_ADS.campaigns} campaigns, launched from March 2026, and ${DRILLSHORE_ADS.running} were still running on ${DRILLSHORE_ADS.asOf}. ${DRILLSHORE_ADS.courseCampaigns} of them sell the courses. Most ask for a lead form, a short form filled in inside Facebook or Instagram, and one asks for a chat on WhatsApp, Messenger or Instagram instead.`,
+        `In Meta's count, the course campaigns brought in ${DRILLSHORE_ADS.enquiries} lead-form enquiries. Counting the spend on the ${DRILLSHORE_ADS.enquiryCampaigns} campaigns that produced them, each cost ${DRILLSHORE_ADS.perEnquiry}. The chat campaign for the safety courses started ${DRILLSHORE_ADS.chats} conversations, a separate result, at ${DRILLSHORE_ADS.perChat} each.${dsSpendLine}`,
+        `${DRILLSHORE_ADS.top.share} of those enquiries came from one campaign: a rig-training campaign launched on ${DRILLSHORE_ADS.top.launched} and still running in October brought in ${DRILLSHORE_ADS.top.enquiries}, at ${DRILLSHORE_ADS.top.perEnquiry} each. Across the courses, on the same basis, an enquiry from the rig, offshore and oil and gas campaigns cost ${DRILLSHORE_ADS.rig}, and one from the fire and safety campaigns ${DRILLSHORE_ADS.safety}.`,
+      ].join("\n\n"),
+      points: [
+        `${DRILLSHORE_ADS.enquiries} course enquiries through lead forms, at ${DRILLSHORE_ADS.perEnquiry} each on the campaigns that brought them in`,
+        `One rig-training campaign: ${DRILLSHORE_ADS.top.enquiries} enquiries at ${DRILLSHORE_ADS.top.perEnquiry} each, from March to October 2026`,
+        `${DRILLSHORE_ADS.chats} chats started for the safety courses, at ${DRILLSHORE_ADS.perChat} each`,
+      ],
+      tile: { big: DRILLSHORE_ADS.enquiries, small: "course enquiries from Drillshore's Meta lead forms, in Meta's count" },
+    },
+    // places from the campaign names, yes (Abu Dhabi); employers, pay and rotation terms, never
+    {
+      eyebrow: "Placement drives",
+      title: "Filling Drillshore's own placement drives.",
+      body: [
+        `Drillshore also recruits, and the other ${DRILLSHORE_ADS.driveCampaigns} campaigns are its own placement drives: hiring for roles from rig jobs and safety officers to electricians, drivers and office staff. They use the same lead forms, plus chats and one campaign that asked for phone calls.`,
+        `In Meta's count they brought in ${DRILLSHORE_ADS.applications} lead-form applications, at ${DRILLSHORE_ADS.perApplication} each on the ${DRILLSHORE_ADS.applicationCampaigns} campaigns that produced them, plus ${DRILLSHORE_ADS.driveChats} chats and ${DRILLSHORE_ADS.driveCalls} calls. More than half the applications came from drives for jobs in Abu Dhabi, and one Abu Dhabi oil rig drive, launched in ${DRILLSHORE_ADS.drive.launched}, brought in ${DRILLSHORE_ADS.drive.applications} at ${DRILLSHORE_ADS.drive.perApplication} each. An application is a job seeker's form, not a placement: Drillshore's team takes it from there.`,
+      ].join("\n\n"),
+      points: [
+        `${DRILLSHORE_ADS.applications} applications through lead forms, at ${DRILLSHORE_ADS.perApplication} each on the campaigns that brought them in`,
+        "More than half for jobs in Abu Dhabi",
+        `${DRILLSHORE_ADS.driveChats} chats and ${DRILLSHORE_ADS.driveCalls} calls from job seekers`,
+      ],
+      tile: { big: DRILLSHORE_ADS.applications, small: "job applications through lead forms for Drillshore's own placement drives" },
+    },
+    // the weak "+2" and "Placed" campaigns (0 to 5 enquiries each) are never singled out with their numbers
+    {
+      eyebrow: "Strategy and sales",
+      title: "Who to reach, and what happens after the form.",
+      body:
+        "Around the reels and the ads sits the work our team reports and no ad account shows: the strategy behind what each campaign sells and to whom, coordination with Drillshore's sales team on the enquiries the ads bring in, and audits.\n\nThe campaign names show the strategy at work. The courses go to students who have just finished Plus Two or a degree, with separate audiences for South Kerala and the whole state. One Abu Dhabi drive went to job seekers in Tamil Nadu. And on 5 May 2026 five course campaigns went live together, each on a different angle, from rotation leave to Plus Two marks, to find the one that worked; the rotation-leave campaign was still running in October.",
+      points: [
+        "What each campaign sells, and to whom",
+        "Sales coordination on the enquiries",
+        "Audits",
+        "All three as reported by our team",
+      ],
+    },
+    // advice, not a list of the account's gaps. "Never promise placement" is left out on purpose: three of
+    // the ten reels carry Drillshore's own "100%" lines, so it would read badly beside them
+    {
+      eyebrow: "For the next institute",
+      title: "What we'd tell another training institute.",
+      body: `Put the job in the first second. Families buy a course for the career at the end of it, so open on that career, in the language they speak at home, and show the classroom where it starts.\n\nThen keep what works running. One rig campaign brought in ${DRILLSHORE_ADS.top.share.toLowerCase()} the course enquiries over six months while new angles were tested beside it. Keep course ads and recruitment ads apart: a job seeker's form costs a fraction of a student's enquiry, and mixing them hides both. And a cheap enquiry is only worth the call that follows it, so make sure the sales team hears about every one the same day.`,
+      points: [
+        "Open on the job, in the family's language",
+        "Show the real classroom",
+        "Let the campaign that works keep running",
+        "Keep course and recruitment ads apart",
+        "Call every enquiry the same day",
+      ],
+    },
+  ],
+  features: {
+    title: "What we did for Drillshore",
+    groups: [
+      {
+        title: "Video",
+        items: [
+          "Scripts in Malayalam, with the industry's English words",
+          "Presenter-led reels on sets, in offices and outdoors",
+          "Edits with on-screen hooks and keyword captions",
+          "As reported by our team",
+        ],
+      },
+      {
+        title: "Ads, strategy & sales",
+        items: [
+          `${DRILLSHORE_ADS.campaigns} Meta campaigns since March 2026, ${DRILLSHORE_ADS.running} still running in October`,
+          "Course enquiries and Drillshore's own placement drives",
+          "Lead forms, chats and calls",
+          "Strategy, sales coordination and audits, as reported by our team",
+        ],
+      },
+      {
+        title: "Not ours",
+        items: [
+          "The websites, drillshoreacademy.com and drillshore.com, built by another firm",
+          "Drillshore's own placement, salary and course claims",
+        ],
+      },
+    ],
+  },
+  // Meta's counts, dated by the export's last day; the spend is never a stat (it may be dropped), as on Clarix's
+  stats: [
+    { value: DRILLSHORE_ADS.enquiries, label: "course enquiries through Meta lead forms", source: DRILLSHORE_ADS.source, asOf: DRILLSHORE_ADS.asOf },
+    {
+      value: DRILLSHORE_ADS.perEnquiry,
+      label: `per course enquiry, on the ${DRILLSHORE_ADS.enquiryCampaigns} campaigns that brought them in`,
+      source: DRILLSHORE_ADS.source,
+      asOf: DRILLSHORE_ADS.asOf,
+    },
+    {
+      value: DRILLSHORE_ADS.applications,
+      label: "job applications through lead forms for its placement drives",
+      source: DRILLSHORE_ADS.source,
+      asOf: DRILLSHORE_ADS.asOf,
+    },
+    // the unit rides in the label, as on Clarix's: "7.2 lakh" at display size would break in a stats column
+    { value: DRILLSHORE_ADS.reachLakh, label: "lakh accounts reached by the ads, Meta's estimate", source: DRILLSHORE_ADS.source, asOf: DRILLSHORE_ADS.asOf },
+  ],
+  statsTitle: `Meta's counts from Drillshore's ad account, to ${DRILLSHORE_ADS.asOf}`,
+  rankings: [],
+  proofTitle: `${DRILLSHORE_ADS.enquiries} course enquiries at ${DRILLSHORE_ADS.perEnquiry} each, in Meta's count.`,
+  proofNote: `The ad figures are Meta's own counts in ${DRILLSHORE_ADS.source} on ${DRILLSHORE_ADS.asOf}: the account's ${DRILLSHORE_ADS.campaigns} campaigns, dated in their names from March 2026, and the export of their results, whose report runs from ${DRILLSHORE_ADS.report}. An enquiry or an application is a form filled in inside Facebook or Instagram, not an admission and not a placement, and a cost per enquiry or per application counts only the spend on the campaigns that brought one in. Chats started on WhatsApp, Messenger or Instagram, and phone calls, are separate results, never added to the forms. Reach is Meta's estimate. Every cost here is Meta's media spend: our fees are not in it, and we don't publish them. Which campaigns sell courses and which fill placement drives comes from their names. The scope of our work, from the scripts to the audits, is as reported by our team. The follower and Ad Library counts are public reads of ${DS_READ}, and they are Drillshore's numbers, not results we claim. The placement, salary and course claims in Drillshore's own reels and profile are its own, and we don't publish its admissions or placements.`,
+  cta: {
+    eyebrow: "Training institute marketing",
+    title: "Running a training institute?",
+    lead: "We script and shoot the reels, run the Meta ads and work with your team on every enquiry, as one team in Calicut, so every rupee you spend has to earn its keep. Tell us about your next batch and we'll show you the plan.",
+  },
+  related: {
+    href: "/case-studies/vona-school-of-design",
+    label: "VONA School of Design case study",
+    text: "Another job-led course story: a 45-day Meta ads sprint for a new design school in Calicut, built on GCC placements.",
+  },
+  // Only what Drillshore publishes itself: its site, its Instagram, its city and the year it gives ("Since its
+  // establishment in March 2017"). No parent: the legal link to Drill Shore HRC Private Limited is not on file
+  entity: {
+    type: "EducationalOrganization",
+    url: "https://drillshoreacademy.com/",
+    alternateName: ["Drill Shore Academy", "DrillShore Academy"],
+    sameAs: ["https://www.instagram.com/drillshore_academy/"],
+    address: { locality: "Kochi", region: "Kerala", country: "IN" },
+    foundingDate: "2017",
+  },
+  // the build day; the release that ships it can move both to its deploy day (real dates only)
+  published: "2026-10-08",
+  modified: "2026-10-08",
+};
+
+/* ———————————————————————— Zealous Learning ———————————————————————— */
+
+/** Date of the public reads: Instagram (logged out), zealouslearning.com and YouTube (docs/research/zealous/web.md) */
+const ZL_CHECKED = "7 Oct 2026";
+const ZL_DIR = "/case-studies/zealous-learning";
+
+/**
+ * Zealous Learning's Meta ads: every ad figure the page prints comes from here. Source: the Meta Ads
+ * Manager export of Zealous's ad account, supplied by the founder on 7 Oct 2026 (report period 13 Jun 2024
+ * to 4 Oct 2026, 41 campaigns, campaign level only; git-ignored in source-media/zealous/ and never
+ * committed; docs/research/zealous/media.md §7). Founder, 8 Oct 2026: "everything in all period was done by
+ * us", so the account's totals are ours, each labelled with the report's dates. All are Meta's counts. An
+ * enquiry is an instant-form submission inside Facebook or Instagram ("Leads (form)"), never an admission;
+ * messaging conversations (chats started) are a separate result; the office-staff hiring campaign's 139 job
+ * applications are Zealous's own hiring drive ("Staff hiring too, we did, you can publish that as well"),
+ * never inside a student figure. A cost per enquiry is a campaign's spend over its enquiries, or a group's,
+ * counting every campaign in the group: the 28 student lead campaigns include two that brought none
+ * (₹1,695.51, an online Gulf campaign and an August poster campaign), so the student, "other" and Gulf
+ * figures are all-in. Shares, group sums and the costs per 1,000 impressions are our arithmetic. The test's
+ * audience settings aren't in the export, so the page never says they were identical. The scale-up after
+ * the test is the founder's report with no figures ("we scaled the winner, probably in different ad
+ * acounts, which data i dont have"), so the page says only that the figures aren't in this export. Never on
+ * the page: reach added up across campaigns (Meta estimates it), the Ads Manager screenshots (account IDs),
+ * the name tags in the campaign names, and "admissions" for these enquiries. Recomputed from the export by
+ * docs/research/zealous/page_figures.py (output beside it).
+ */
+const ZEALOUS_ADS = {
+  source: "Zealous's Meta Ads Manager export",
+  report: "13 Jun 2024 to 4 Oct 2026",
+  asOf: "4 Oct 2026",
+  campaigns: "41",
+  /** Three lead campaigns for the centres, launched together, named alike except for the hook video (₹300 a day each) */
+  hooks: {
+    launched: "5 Sep 2026",
+    one: { enquiries: "227", perEnquiry: "₹36.74" },
+    two: { enquiries: "198", perEnquiry: "₹42.65" },
+    three: { enquiries: "38", perEnquiry: "₹215.23" },
+    firstTwo: { enquiries: "425", perEnquiry: "₹39.49" },
+    /** 5.97 times the enquiries for 1.02 times the spend; Hook 3's enquiries cost 5.86 times Hook 1's */
+    times: "about six times",
+    /** Shorter re-runs, still live at the export: Hook 2 (18 at ₹76.48) and Hook 1 (16 at ₹86.75) from 24 Sep, Hook 3 (3) from 3 Oct */
+    reruns: { launched: "24 Sep and 3 Oct", enquiries: "37", one: "₹86.75", two: "₹76.48", three: "₹159.17" },
+  },
+  /** The six hook campaigns against every student lead campaign (28, ₹1,03,474.65 of spend, all in) */
+  sixHooks: { enquiries: "500", share: "64.8%", spendShare: "27.3%" },
+  students: { enquiries: "772", perEnquiry: "₹134.03", campaigns: "28", others: { campaigns: "22", perEnquiry: "₹276.72" } },
+  online: {
+    kerala: { campaigns: "five", enquiries: "124", perEnquiry: "₹249.63" },
+    /** All six Gulf campaigns, one of which brought none */
+    gulf: { campaigns: "six", enquiries: "18", perEnquiry: "₹810.37" },
+  },
+  /** Showing the ads 1,000 times: the 13 centre lead campaigns, the Kerala online ones, the Gulf ones */
+  perThousand: { centres: "₹61", kerala: "₹125", gulf: "₹518" },
+  chats: { all: "138", whatsapp: "58", perWhatsapp: "₹147.63", launched: "31 Aug 2026" },
+  hiring: { applications: "139", perApplication: "₹5.48", launched: "28 Sep 2026" },
+  /**
+   * Rupee totals: the account's whole Meta spend in the report period (media only, never our fee) and
+   * the hook campaigns' spend. Zealous's own written OK isn't on file (CONSENT-REGISTER §1): set this
+   * to undefined to drop every rupee total in one edit; the costs per enquiry stay, as Clarix's do.
+   */
+  spend: { total: "₹1,20,466", lakh: "1.2", hookRange: "₹8,178.63 to ₹8,445.43" } as
+    | { total: string; lakh: string; hookRange: string }
+    | undefined,
+};
+
+/** The phrases that print rupee totals: they go when ZEALOUS_ADS.spend does */
+const zealousHookSpend = ZEALOUS_ADS.spend ? `, ${ZEALOUS_ADS.spend.hookRange}` : "";
+const zealousAccountSpend = ZEALOUS_ADS.spend
+  ? ` In that time its ${ZEALOUS_ADS.campaigns} campaigns spent ${ZEALOUS_ADS.spend.total} on media, never our fee.`
+  : "";
+
+/**
+ * A muted 540 × 960 cut from one of the three reels (docs/research/zealous/media.md §5, §6), with a 4-second
+ * phone cut and its poster. No cut reaches a stock shot with a teenager (reel 02, 21.45 to 27.40 s; reel 03,
+ * 9.64 to 13.52 s) or a contact card with Zealous's phone number, so nothing needs a blur.
+ */
+const zealousReel = (file: string, r: Omit<CaseReel, "src" | "phone" | "poster" | "width" | "height">): CaseReel => ({
+  src: `${ZL_DIR}/zealous-reel-${file}.mp4`,
+  phone: `${ZL_DIR}/zealous-reel-${file}-phone.mp4`,
+  poster: `${ZL_DIR}/zealous-reel-${file}.webp`,
+  width: 540,
+  height: 960,
+  ...r,
+});
+
+const zealous: CaseStudy = {
+  slug: "zealous-learning",
+  name: "Zealous Learning",
+  org: "Zealous Learning",
+  url: "https://zealouslearning.com/",
+  urlLabel: "zealouslearning.com",
+  // Zealous's own site, never "Live at" or "Current site" (we did not build it)
+  urlTitle: "Client's site",
+  kind: "Client",
+  // nine campaigns were live at the export on 4 Oct 2026, and the work goes on
+  status: "Ongoing",
+  // the buyer type, with no town or parent-side search phrase in the H1 (the brand belongs to zealouslearning.com)
+  tagline: "Malayalam reels and a Meta ads hook test for a tuition brand",
+  oneLiner: `Malayalam presenter reels, creatives and Meta lead ads for a Kerala tuition brand: in a three-video hook test, one opening brought ${ZEALOUS_ADS.hooks.one.enquiries} enquiries at ${ZEALOUS_ADS.hooks.one.perEnquiry} each, in Meta's count.`,
+  summary: `Zealous Learning gives one-to-one tuition to students in classes 5 to 12, at three centres in Kozhikode (Calicut) district and online for families in Kerala and the Gulf. We make its reels and creatives and run its Meta ads, as our team reports. On ${ZEALOUS_ADS.hooks.launched} three hook videos went live for its centres on almost the same budget, and by 4 Oct they had brought ${ZEALOUS_ADS.hooks.one.enquiries}, ${ZEALOUS_ADS.hooks.two.enquiries} and ${ZEALOUS_ADS.hooks.three.enquiries} enquiries, at ${ZEALOUS_ADS.hooks.one.perEnquiry}, ${ZEALOUS_ADS.hooks.two.perEnquiry} and ${ZEALOUS_ADS.hooks.three.perEnquiry} each (Meta's count). Our team reports scaling the winner up afterwards.`,
+  seo: {
+    title: "Zealous Learning case study: reels and Meta ads",
+    description: `Zealous Learning case study: Malayalam presenter reels and Meta lead ads for a tuition brand. One opening brought ${ZEALOUS_ADS.hooks.one.enquiries} enquiries at ${ZEALOUS_ADS.hooks.one.perEnquiry} each. See how.`,
+  },
+  industry: { label: "Education", slug: "education" },
+  services: ["performance-marketing", "video-production", "social-media-marketing"],
+  // the Gulf families are an audience, not a market: no Gulf market page lists this study
+  markets: ["kerala", "india"],
+  facts: [
+    { label: "Client", value: "Zealous Learning, Kozhikode (Calicut)" },
+    { label: "Teaches", value: "One-to-one tuition, classes 5 to 12, at three centres and online" },
+    {
+      label: "Our work",
+      value: "Marketing, reels, creatives and Meta ads",
+      links: [
+        ["reels", "video-production"],
+        ["creatives", "social-media-marketing"],
+        ["Meta ads", "performance-marketing"],
+      ],
+    },
+    { label: "Website", value: "zealouslearning.com, not our work" },
+  ],
+  // Zealous red: the accent of zealouslearning.com and the ribbon on its Grand Opening poster (white on it,
+  // about 5.2:1). Its logo navy would vanish on the dark site
+  color: "#d32626",
+  ink: "#ffffff",
+  word: { big: ZEALOUS_ADS.hooks.one.enquiries, small: "enquiries from one hook video in its first month, Meta's count" },
+  hero: {
+    src: `${ZL_DIR}/zealous-ig-profile-2026-10-07.webp`,
+    width: 3200,
+    height: 1600,
+    kind: "screenshot",
+    alt: "Zealous Learning's Instagram profile on a phone, on a flat red ground: presenter reels for parents in Malayalam and English, with children's faces blurred",
+    // a 2:1 master: the phone survives every crop from about 0.44:1 to 2.33:1 (docs/research/zealous/mockup)
+    caption: `Zealous's Instagram, ${ZL_CHECKED}, with children, guests and a phone number blurred`,
+    position: "center",
+  },
+  heroSide: {
+    src: `${ZL_DIR}/zealous-reel-cover.webp`,
+    width: 540,
+    height: 960,
+    kind: "frame",
+    alt: "Presenter in a white shirt under pendant lights with the zealous Learning logo and the words Offline Learning Centers, in a Zealous Learning reel",
+    caption: "Our reel, 22 Aug 2026",
+    position: "center",
+  },
+  // the hero is Zealous's own Instagram: shares, the Article image and every card show our reels instead
+  share: {
+    src: "/case-studies/og/zealous-learning.jpg",
+    alt: "Three frames from our reels for Zealous Learning: a Malayalam line about marks, the zealous Learning logo with the words Offline Learning Centers, and a question to parents of classes 5 to Plus Two, on Zealous red",
+  },
+  // made by scripts/agent-tools/share-cards.mjs: the share card's three frames, the logo in the middle (cards crop the middle)
+  cover: {
+    // the discipline it shows, which a /work card captions in All (three reel frames)
+    shows: "video",
+    src: `${ZL_DIR}/zealous-reel-frames.webp`,
+    width: 2000,
+    height: 1250,
+    kind: "frame",
+    alt: "Three frames from our reels for Zealous Learning: a Malayalam line about marks, the zealous Learning logo with the words Offline Learning Centers, and a question to parents of classes 5 to Plus Two, on Zealous red",
+    position: "center",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the three frames, which run to 2% of each side
+    keep: [0.02, 0.06, 0.98, 0.94],
+  },
+  // phones: as VONA, the reels and the test stay in the flow
+  phoneInFlow: 1,
+  chapters: [
+    {
+      eyebrow: "The client",
+      title: "Who is Zealous Learning?",
+      // the only place the centres' towns appear (the brand and its local searches belong to Zealous's own site)
+      body:
+        "Zealous Learning gives one-to-one tuition to students in classes 5 to 12, “5th to Plus Two” as its posts put it. Its website lists Maths, Science, English and Social Studies up to class 10, and Physics, Chemistry, Biology and Commerce in classes 11 and 12.\n\nIt teaches at three centres in Kozhikode district, at Karikkamkulam near Karaparamba, at Mavoor and at Ramanattukara, which opened on 27 Jun 2026, and online for students “in GCC & India”, in its own words. Parents choose the tuition and pay for it, including families in the Gulf, so its reels and ads speak to the parent first.",
+      points: [
+        "One-to-one tuition, classes 5 to 12",
+        "Three centres in Kozhikode district, and online",
+        "Parents in Kerala and the Gulf choose and pay",
+      ],
+      tile: { big: "5 to 12", small: "classes, taught one-to-one at three centres and online" },
+    },
+    {
+      eyebrow: "Our part",
+      title: "What do we do for Zealous Learning?",
+      body:
+        "As our team reports, we run Zealous's marketing: reels and creatives for its Instagram, and the Meta ads that put them in front of parents, including every campaign in its Meta Ads Manager export, which covers 13 Jun 2024 to 4 Oct 2026. The three reels on this page were made by our team.\n\nThe ads run as separate lead campaigns: for the three centres, for online tuition in Kerala and for families in the Gulf. Enquiries come in through Meta's own forms and chats inside Facebook and Instagram.\n\nzealouslearning.com is Zealous's own one-page site. We didn't build it, so this page links it but doesn't show it.",
+      link: { href: "https://www.instagram.com/zealous_learning/", label: "See Zealous's Instagram" },
+      points: [
+        "Reels and creatives, made by our team",
+        "Lead campaigns for the centres, online Kerala and the Gulf",
+        "Every campaign in the export, 13 Jun 2024 to 4 Oct 2026, as our team reports",
+      ],
+    },
+    {
+      eyebrow: "The reels",
+      title: "What do parents hear in the first three seconds?",
+      body:
+        "Each reel opens on a worry every school parent knows, asked in Malayalam with the key words in English, before Zealous is named: “When the report card comes, isn't the mark you expected there?”, “But the marks just didn't go up, did they?” and “Are you the parent of a student in class 5 to Plus Two?” (our translations).\n\nThen comes the offer, in Zealous's own words, with its logo on screen: one-to-one guidance, personal attention, and classes online or at a centre. Big keyword captions carry it for anyone scrolling with the sound off. The three reels went up on Zealous's Instagram on 15, 22 and 24 Aug 2026.",
+      points: [
+        "A parent's worry inside three seconds",
+        "Malayalam voice, English keyword captions",
+        "Made to work with the sound off",
+      ],
+      reels: {
+        // no reel is named Hook 1, 2 or 3: which video was which isn't on file (docs/research/zealous/media.md §2.4)
+        lead: [
+          zealousReel("report-card", {
+            title: "The report card",
+            caption: "A worry every parent knows, in Malayalam, inside three seconds.",
+            meta: "Reel of 22 Aug 2026 · 11-second cut",
+            alt: "Presenter in a white shirt with red hearts at a laptop, under a caption asking in Malayalam and English whether the report card showed the mark you expected, in a Zealous Learning reel",
+          }),
+          zealousReel("gcc-and-india", {
+            title: "The Gulf and India, first",
+            caption: "One reel for families in the Gulf and India: “GCC” and “INDIA” are on screen inside two seconds.",
+            meta: "Reel of 24 Aug 2026 · 10-second cut",
+            alt: "Presenter in a black embroidered kurta in a garden, with a caption asking in Malayalam whether you are the parent of a student in class 5 to Plus Two, in a Zealous Learning reel",
+          }),
+        ],
+        moreTitle: "Beat by beat",
+        moreLead: "Three more cuts from the same reels.",
+        more: [
+          zealousReel("marks-not-rising", {
+            title: "Marks that didn't move",
+            caption: "The one-to-one pitch opens on the problem, not the product.",
+            meta: "Reel of 15 Aug 2026 · 8-second cut",
+            alt: "Presenter in a magenta printed kurta in a café courtyard, with a Malayalam caption saying the marks just didn't go up, in a Zealous Learning reel",
+          }),
+          // reel 02's set is an office (the same set as VONA's ads): never captioned as a Zealous centre
+          zealousReel("offline-centres", {
+            title: "The offline offer",
+            caption: "Personal attention and a classroom setting, in Zealous's own words.",
+            meta: "Reel of 22 Aug 2026 · 8-second cut",
+            alt: "Presenter in a white shirt under pendant lights, with the words Personal attention and Direct classroom environment, in a Zealous Learning reel",
+          }),
+          zealousReel("online-classes", {
+            title: "The online offer",
+            caption: "Keywords on screen for parents watching without sound.",
+            meta: "Reel of 24 Aug 2026 · 13-second cut",
+            alt: "Presenter by a pink wall with the words Interactive online classes, Dedicated mentors and DPPs plus previous year questions, in a Zealous Learning reel",
+          }),
+        ],
+        note: "Muted cuts of three reels made by our team and posted on 15, 22 and 24 Aug 2026. The offer lines on screen are Zealous's own.",
+      },
+    },
+    {
+      eyebrow: "The test",
+      title: "What happens when three openings get the same budget?",
+      body: [
+        `A hook is the first few seconds of a video ad, the part that decides whether anyone keeps watching. On ${ZEALOUS_ADS.hooks.launched} we put three hooks to the test: three lead campaigns for Zealous's centres, named alike except for the video (Hook 1, Hook 2 and Hook 3), each on the same daily budget.`,
+        `By 4 Oct 2026 each had spent almost the same${zealousHookSpend}. In Meta's count, Hook 1 brought ${ZEALOUS_ADS.hooks.one.enquiries} enquiries at ${ZEALOUS_ADS.hooks.one.perEnquiry} each, Hook 2 brought ${ZEALOUS_ADS.hooks.two.enquiries} at ${ZEALOUS_ADS.hooks.two.perEnquiry} and Hook 3 brought ${ZEALOUS_ADS.hooks.three.enquiries} at ${ZEALOUS_ADS.hooks.three.perEnquiry}. For about the same money, the strongest opening brought ${ZEALOUS_ADS.hooks.times} the enquiries of the weakest.`,
+      ].join("\n\n"),
+      points: [
+        `Hook 1: ${ZEALOUS_ADS.hooks.one.enquiries} enquiries at ${ZEALOUS_ADS.hooks.one.perEnquiry} each`,
+        `Hook 2: ${ZEALOUS_ADS.hooks.two.enquiries} at ${ZEALOUS_ADS.hooks.two.perEnquiry}`,
+        `Hook 3: ${ZEALOUS_ADS.hooks.three.enquiries} at ${ZEALOUS_ADS.hooks.three.perEnquiry}`,
+      ],
+      tile: {
+        big: ZEALOUS_ADS.hooks.one.perEnquiry,
+        small: `per enquiry for the best of three openings, against ${ZEALOUS_ADS.hooks.three.perEnquiry} for the weakest`,
+      },
+      link: { href: "/blog/cost-per-lead-benchmarks-india-uae", label: "How these costs compare with published ranges" },
+    },
+    {
+      eyebrow: "What it showed",
+      title: "What did the test change?",
+      body: [
+        `Hooks 1 and 2 together brought ${ZEALOUS_ADS.hooks.firstTwo.enquiries} enquiries at ${ZEALOUS_ADS.hooks.firstTwo.perEnquiry} each. Shorter re-runs, launched on ${ZEALOUS_ADS.hooks.reruns.launched}, had added ${ZEALOUS_ADS.hooks.reruns.enquiries} more by 4 Oct, at ${ZEALOUS_ADS.hooks.reruns.two} an enquiry for Hook 2, ${ZEALOUS_ADS.hooks.reruns.one} for Hook 1 and ${ZEALOUS_ADS.hooks.reruns.three} for Hook 3. In all, the six hook campaigns brought ${ZEALOUS_ADS.sixHooks.enquiries} of the account's ${ZEALOUS_ADS.students.enquiries} student enquiries (${ZEALOUS_ADS.report}), ${ZEALOUS_ADS.sixHooks.share} of them, for ${ZEALOUS_ADS.sixHooks.spendShare} of the spend on student lead campaigns. The other ${ZEALOUS_ADS.students.others.campaigns} lead campaigns averaged ${ZEALOUS_ADS.students.others.perEnquiry} an enquiry.`,
+        "After the test, our team reports, we scaled the winning video up. Those figures aren't in this export, so this page shows none.",
+      ].join("\n\n"),
+      points: [
+        `Hooks 1 and 2: ${ZEALOUS_ADS.hooks.firstTwo.enquiries} enquiries at ${ZEALOUS_ADS.hooks.firstTwo.perEnquiry} each`,
+        `Six hook campaigns: ${ZEALOUS_ADS.sixHooks.enquiries} of ${ZEALOUS_ADS.students.enquiries} student enquiries, for ${ZEALOUS_ADS.sixHooks.spendShare} of the spend`,
+        `The other ${ZEALOUS_ADS.students.others.campaigns} lead campaigns: ${ZEALOUS_ADS.students.others.perEnquiry} an enquiry`,
+        "The winner then scaled up, as our team reports",
+      ],
+    },
+    {
+      eyebrow: "Two audiences",
+      title: "Kerala parents and Gulf parents: what did each cost?",
+      body: [
+        `Online tuition ran as two sets of campaigns, one for families in Kerala and one for families in the Gulf. In Meta's count, the ${ZEALOUS_ADS.online.kerala.campaigns} Kerala campaigns brought ${ZEALOUS_ADS.online.kerala.enquiries} enquiries at ${ZEALOUS_ADS.online.kerala.perEnquiry} each, and the ${ZEALOUS_ADS.online.gulf.campaigns} Gulf campaigns ${ZEALOUS_ADS.online.gulf.enquiries} at ${ZEALOUS_ADS.online.gulf.perEnquiry} (one of the six brought none).`,
+        `Much of the gap is the cost of being seen. Showing the ads 1,000 times cost about ${ZEALOUS_ADS.perThousand.kerala} in Kerala and ${ZEALOUS_ADS.perThousand.gulf} in the Gulf, against about ${ZEALOUS_ADS.perThousand.centres} for the centres' campaigns. So each audience is judged on its own cost, and a Gulf enquiry is never assumed to be worth more: there's no fee or enrolment data to say so. Chats are a separate result: two WhatsApp campaigns launched on ${ZEALOUS_ADS.chats.launched} started ${ZEALOUS_ADS.chats.whatsapp} conversations at ${ZEALOUS_ADS.chats.perWhatsapp} each.`,
+      ].join("\n\n"),
+      link: { href: "/blog/how-to-target-nris-facebook-ads", label: "How to reach parents in the Gulf with Facebook and Instagram ads" },
+    },
+    {
+      eyebrow: "The whole account",
+      title: "What did the whole account bring in?",
+      body: [
+        `The hook test is one month in a longer run. Zealous's Meta Ads Manager export covers ${ZEALOUS_ADS.report}, and every campaign in it was ours, as our team reports.${zealousAccountSpend}`,
+        `In Meta's count, the account brought ${ZEALOUS_ADS.students.enquiries} student enquiries through lead forms, at ${ZEALOUS_ADS.students.perEnquiry} each across its ${ZEALOUS_ADS.students.campaigns} student lead campaigns, and started ${ZEALOUS_ADS.chats.all} messaging conversations, a separate result. Its other campaigns, messaging ads and boosted posts, were for chats, clicks and reach, not forms.`,
+        `One campaign was for Zealous itself: an office-staff hiring drive, launched on ${ZEALOUS_ADS.hiring.launched}, which brought ${ZEALOUS_ADS.hiring.applications} job applications at ${ZEALOUS_ADS.hiring.perApplication} each by 4 Oct. They are applications, not enquiries, so they stay out of every student figure on this page.`,
+      ].join("\n\n"),
+      points: [
+        `${ZEALOUS_ADS.students.enquiries} student enquiries at ${ZEALOUS_ADS.students.perEnquiry} each`,
+        `${ZEALOUS_ADS.chats.all} messaging conversations, counted apart`,
+        `${ZEALOUS_ADS.hiring.applications} job applications for Zealous's own staff, at ${ZEALOUS_ADS.hiring.perApplication} each`,
+      ],
+      link: { href: "/blog/convert-enquiries-into-admissions", label: "How to turn enquiries into admissions" },
+    },
+    {
+      eyebrow: "For the next tuition centre",
+      title: "What would we tell another tuition centre?",
+      body:
+        "Test the opening before you raise the budget. Three videos on the same daily budget showed within a month which one parents answered, and the weakest cost almost six times as much per enquiry as the best.\n\nSpeak to the parent, in the language they think in, with the key words on screen for the sound-off scroll. Keep the centres, online Kerala and the Gulf in separate campaigns, and price each on its own. And remember that an enquiry is not an admission: count the demo classes booked and the students who enrol, not just the forms.",
+      points: [
+        "Test openings on equal budgets, then scale the winner",
+        "Speak to the parent, in Malayalam, with keyword captions",
+        "Run and price each audience apart",
+        "Count demo classes and enrolments, not just forms",
+      ],
+      link: { href: "/blog/coaching-centre-marketing-strategy", label: "The full plan for a coaching or tuition centre" },
+    },
+  ],
+  features: {
+    title: "What we do for Zealous Learning",
+    groups: [
+      {
+        title: "Strategy & ads",
+        items: [
+          "Meta lead campaigns for three centres and for online tuition",
+          "Kerala and Gulf audiences run and priced apart",
+          "A three-way hook test on near-equal budgets",
+          "The winning opening scaled up, as our team reports",
+        ],
+      },
+      {
+        title: "Reels & creatives",
+        items: [
+          "Malayalam presenter reels with English keyword captions",
+          "Cut for viewers with the sound off",
+          "Creatives for Zealous's Instagram",
+        ],
+      },
+      {
+        title: "Enquiries & hiring",
+        items: [
+          "Instant forms inside Facebook and Instagram",
+          "WhatsApp chats, counted as a separate result",
+          "A lead campaign for Zealous's own staff hiring",
+        ],
+      },
+    ],
+  },
+  // Meta's counts in Zealous's export (ZEALOUS_ADS), dated by its last day; every account total (772, the spend, 138,
+  // ₹134) also names the report's dates in its own label, the condition on showing them in the founder's second-round
+  // answers (docs/research/zealous-founder-answers-2026-10-07.md); the spend is a stat only while ZEALOUS_ADS.spend is set
+  stats: [
+    {
+      value: ZEALOUS_ADS.hooks.one.enquiries,
+      label: `enquiries from the best of three hook videos, ${ZEALOUS_ADS.hooks.one.perEnquiry} each, ${ZEALOUS_ADS.hooks.launched.replace(" 2026", "")} to 4 Oct 2026`,
+      source: ZEALOUS_ADS.source,
+      asOf: ZEALOUS_ADS.asOf,
+    },
+    {
+      value: ZEALOUS_ADS.hooks.two.enquiries,
+      label: `from the second, ${ZEALOUS_ADS.hooks.two.perEnquiry} each, on almost the same spend`,
+      source: ZEALOUS_ADS.source,
+      asOf: ZEALOUS_ADS.asOf,
+    },
+    {
+      value: ZEALOUS_ADS.hooks.three.enquiries,
+      label: `from the third, ${ZEALOUS_ADS.hooks.three.perEnquiry} each, on almost the same spend`,
+      source: ZEALOUS_ADS.source,
+      asOf: ZEALOUS_ADS.asOf,
+    },
+    {
+      value: ZEALOUS_ADS.students.enquiries,
+      label: `student enquiries from Meta lead forms, ${ZEALOUS_ADS.report}`,
+      source: ZEALOUS_ADS.source,
+      asOf: ZEALOUS_ADS.asOf,
+    },
+    // the unit rides in the label, as on VONA's: "₹1.2 lakh" at display size would break over two lines in a stats column
+    ...(ZEALOUS_ADS.spend
+      ? [
+          {
+            value: `₹${ZEALOUS_ADS.spend.lakh}`,
+            label: `lakh of Meta ad spend across ${ZEALOUS_ADS.campaigns} campaigns, media only (${ZEALOUS_ADS.spend.total}), ${ZEALOUS_ADS.report}`,
+            source: ZEALOUS_ADS.source,
+            asOf: ZEALOUS_ADS.asOf,
+          },
+        ]
+      : []),
+    {
+      value: ZEALOUS_ADS.chats.all,
+      label: `messaging conversations started, ${ZEALOUS_ADS.report}, a separate result`,
+      source: ZEALOUS_ADS.source,
+      asOf: ZEALOUS_ADS.asOf,
+    },
+    {
+      value: ZEALOUS_ADS.hiring.applications,
+      label: `job applications to Zealous's own hiring drive, ${ZEALOUS_ADS.hiring.perApplication} each, ${ZEALOUS_ADS.hiring.launched.replace(" 2026", "")} to 4 Oct 2026`,
+      source: ZEALOUS_ADS.source,
+      asOf: ZEALOUS_ADS.asOf,
+    },
+    // whole rupees at display size ("₹134.03" overflowed its column at 1440 and on phones); the exact figure rides in the label
+    {
+      value: ZEALOUS_ADS.students.perEnquiry.replace(/\.\d+$/, ""),
+      label: `per student enquiry (${ZEALOUS_ADS.students.perEnquiry}), across all ${ZEALOUS_ADS.students.campaigns} student lead campaigns, ${ZEALOUS_ADS.report}`,
+      source: ZEALOUS_ADS.source,
+      asOf: ZEALOUS_ADS.asOf,
+    },
+  ],
+  statsTitle: "Meta's counts, from Zealous's Ads Manager export",
+  rankings: [],
+  proofTitle: `Same budget, three openings: ${ZEALOUS_ADS.hooks.one.enquiries}, ${ZEALOUS_ADS.hooks.two.enquiries} and ${ZEALOUS_ADS.hooks.three.enquiries} enquiries.`,
+  proofNote: `The ad figures are Meta's own counts in ${ZEALOUS_ADS.source} (report period ${ZEALOUS_ADS.report}). Every campaign in it was ours, as our team reports, and so is the scope: marketing, reels, creatives and ads. The hook test ran from ${ZEALOUS_ADS.hooks.launched} to the export on 4 Oct, while still live; the audience settings aren't in the export. An enquiry is a form filled in inside Facebook or Instagram, not an admission. Chats are a separate result, and the ${ZEALOUS_ADS.hiring.applications} job applications to Zealous's own hiring drive are counted apart from both. A cost per enquiry is a campaign's spend divided by its enquiries, or a group's, counting every campaign in the group, including the two student lead campaigns that brought none; group figures, shares and costs per 1,000 impressions are our sums. The scale-up after the test is our team's report, and its figures aren't in this export. No admission, enrolment or fee figure exists, and none is estimated. Zealous's own claims in its posts and on its site aren't repeated here.`,
+  cta: {
+    eyebrow: "Running a tuition centre?",
+    // short words, like the other CTA titles; the last pair is bound so it never strands
+    title: "Want more parents asking about your next batch?",
+    lead: "We make the reels, run the Meta ads and test which opening parents answer, in Kerala and in the Gulf, so every rupee you spend has to earn its keep. One team, in Calicut. Tell us about your centre and we'll show you the plan.",
+  },
+  related: {
+    href: "/case-studies/clarix",
+    label: "Clarix Education case study",
+    text: "Writing for the parent works there too: a version of Clarix's Meta ads made for parents brought enquiries at ₹185 against ₹262.",
+  },
+  // Only what Zealous publishes itself: its site, its profiles and its district (no street, phone, rating or offer:
+  // a parent who lands here should reach Zealous's own pages, and the page stays off its local searches)
+  entity: {
+    type: "EducationalOrganization",
+    alternateName: ["Zealous"],
+    sameAs: ["https://www.instagram.com/zealous_learning/", "https://www.youtube.com/@ZealousLearning"],
+    address: { locality: "Kozhikode", region: "Kerala", country: "IN" },
+  },
+  // the deploy day (push 21): set both to the real day if it goes out later
+  published: "2026-10-08",
+  modified: "2026-10-08",
+};
+
 /* ———————————————————————— Bosq (3D chair films) ———————————————————————— */
 
 /** Date of the bosq.in reads and captures, and of the checks on the delivered files */
@@ -2319,12 +3233,16 @@ const bosq: CaseStudy = {
     "center 60%",
   ),
   cover: {
+    // the discipline it shows, which a /work card captions in All (three chair films)
+    shows: "video",
     src: `${BOSQ_DIR}/bosq-three-chairs.webp`,
     width: 2160,
     height: 1280,
     kind: "frame",
     alt: "Frames from Bosq's three 3D chair films: red, lime and grey mesh office chairs",
     position: "center",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): three chair frames: whole
+    keep: [0.06, 0.06, 0.94, 0.94],
   },
   chapters: [
     {
@@ -2658,12 +3576,16 @@ const skymark: CaseStudy = {
     live: "skymark-education",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (three reel frames)
+    shows: "video",
     src: `${SKY_DIR}/reel-frames.webp`,
     width: 2160,
     height: 1280,
     kind: "frame",
     alt: "Frames from three Skymark Education reels made by Marketlube",
     position: "center",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): three reel frames with their captions: whole
+    keep: [0.06, 0.06, 0.94, 0.94],
   },
   chapters: [
     {
@@ -3015,13 +3937,18 @@ const luxart: CaseStudy = {
     live: "luxart-builders",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (the website)
+    shows: "websites",
     src: `${LUX_DIR}/luxart-site-home-1440.webp`,
     width: 1440,
     height: 900,
     kind: "screenshot",
     alt: "Luxart Builders website on desktop",
-    position: "center",
+    // the headline and logo sit left: a crop keeps them (crop audit, 7 Oct 2026: centred, a phone cell lost both)
+    position: "left top",
     live: "luxart-builders",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the logo and the centred headline
+    keep: [0, 0, 0.78, 0.5],
   },
   chapters: [
     {
@@ -3322,7 +4249,9 @@ const yesjay: CaseStudy = {
     kind: "screenshot",
     alt: "Yesjay Associates website home page: Kerala's Leading Consultancy, Lead the Change. We'll Power It, over a city skyline at dusk, with a Book a Consultation button",
     caption: `yesjay.in, the site we built (${YJ_CHECKED})`,
-    live: "yesjay",
+    // no `live`: the home page opens on a carousel, and the scroll capture caught its second slide (the field,
+    // "Client Success Through Expert Solutions") under this still's first (the skyline), so the living page
+    // swapped pictures instead of moving this one (/work verify, 8 Oct 2026). Live again with a capture on slide one
   },
   heroSide: {
     // re-captured 1 Oct 2026 on the carousel's first slide, a second after load (the old still caught
@@ -3337,13 +4266,18 @@ const yesjay: CaseStudy = {
     // no `live` here until the phone capture is redone: it opens on a half-drawn headline and a blank screen
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (the website)
+    shows: "websites",
     src: `${YJ_DIR}/yesjay-site-home-1440.webp`,
     width: 1440,
     height: 900,
     kind: "screenshot",
     alt: "Yesjay Associates website on desktop",
-    position: "center",
-    live: "yesjay",
+    // the headline and logo sit left: a crop keeps them (crop audit, 7 Oct 2026: centred, the headline left the cell at 390)
+    position: "left top",
+    // no `live`, as the hero above: the scroll capture opens on another slide of the carousel
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the logo and the headline at the foot of the hero
+    keep: [0, 0, 0.62, 0.75],
   },
   chapters: [
     {
@@ -3627,12 +4561,16 @@ const bigDeals: CaseStudy = {
     alt: "The Instagram feed we made for Big Deals on a phone: blue and white listing posts with prices, and Malayalam question posts",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (the Instagram feed we made)
+    shows: "social",
     src: `${BD_DIR}/bigdeals-our-feed.webp`,
     width: 1080,
     height: 1080,
     kind: "screenshot",
     alt: "The Instagram feed we made for Big Deals, on a phone: blue and white listing posts and Malayalam question posts, from our portfolio",
     position: "center",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the phone on its purple canvas
+    keep: [0.29, 0.07, 0.71, 0.92],
   },
   chapters: [
     {
@@ -3956,12 +4894,17 @@ const hiline: CaseStudy = {
     alt: "Hiline's first website, which we designed and built, on a laptop and a phone: Your Dream Place over a villa at dusk, and a property management section",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (its first website, on a laptop)
+    shows: "websites",
     src: `${HIL_DIR}/hiline-first-site-laptop-square.webp`,
     width: 1280,
     height: 1280,
     kind: "screenshot",
     alt: "Hiline's first website on a laptop, from our portfolio: Your Dream Place in light serif capitals over a white villa at dusk",
     position: "center",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the laptop on its rock, from the screen's top to the
+    // front corner of its base (0.80; re-measured 8 Oct 2026: 0.72 cut that corner in a 16:9 tile)
+    keep: [0.22, 0.25, 0.78, 0.83],
   },
   chapters: [
     {
@@ -4231,11 +5174,15 @@ const reelsbuddy: CaseStudy = {
     live: "reelsbuddy",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (the production board we built)
+    shows: "crm-software",
     src: "/case-studies/reelsbuddy/projects-board.webp",
     width: 2288,
     height: 1806,
     kind: "screenshot",
     alt: "ReelsBuddy production board with scripting, shooting and editing lanes",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the sidebar and the board's head, from the left top
+    keep: [0, 0, 0.62, 0.55],
   },
   chapters: [
     {
@@ -4536,6 +5483,8 @@ const zajel: CaseStudy = {
     live: "zajel",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (the new website)
+    shows: "websites",
     src: `${ZJ_DIR}/zajel-site-scroll-desktop.webp`,
     loop: `${ZJ_DIR}/zajel-site-scroll-desktop.mp4`,
     loopMinWidth: 768,
@@ -4545,6 +5494,8 @@ const zajel: CaseStudy = {
     alt: "The new ZAJEL website's home page",
     position: "left top",
     live: "zajel",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the logo and the headline
+    keep: [0, 0, 0.62, 0.55],
   },
   chapters: [
     {
@@ -4843,12 +5794,16 @@ const tasheel: CaseStudy = {
     position: "bottom",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (its Instagram profile)
+    shows: "social",
     src: "/case-studies/tasheel-moral-academy/ig-profile-header-mobile-card-wide.webp",
     width: 1320,
     height: 1200,
     kind: "screenshot",
     alt: "TasHeel Moral Academy's Instagram profile with 39K followers",
     position: "center",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the profile header: picture, name, followers, bio
+    keep: [0.08, 0.25, 0.92, 0.75],
   },
   chapters: [
     {
@@ -5050,12 +6005,16 @@ const willmount: CaseStudy = {
     position: "center",
   },
   cover: {
+    // the discipline it shows, which a /work card captions in All (the Instagram grid we designed)
+    shows: "social",
     src: "/case-studies/willmount/willmount-our-grid-2025-01.webp",
     width: 1080,
     height: 1080,
     kind: "screenshot",
     alt: "Willmount's Instagram grid designed by Marketlube, on a phone",
     position: "center",
+    // what must stay whole in a tile (crop fix: src/lib/fit.ts): the phone on its purple canvas
+    keep: [0.29, 0.07, 0.71, 0.92],
   },
   chapters: [
     {
@@ -5137,8 +6096,12 @@ const willmount: CaseStudy = {
 
 /* ———————————————————————— Exports ———————————————————————— */
 
-/** Display order (hub and home group them by kind; this is the "next story" order) */
-export const caseStudies: CaseStudy[] = [xale, clarix, diyes, vona, skymark, hiline, bosq, luxart, yesjay, bigDeals, tasheel, willmount, reelsbuddy, zajel];
+/**
+ * Display order (hub and home group them by kind; this is the "next story" order). Drillshore follows
+ * VONA; Zealous follows Skymark, so its red never sits beside VONA's darker red in a 2-up row (the
+ * education page pairs VONA with Skymark and Zealous with TasHeel)
+ */
+export const caseStudies: CaseStudy[] = [xale, clarix, diyes, vona, drillshore, skymark, zealous, hiline, bosq, luxart, yesjay, bigDeals, tasheel, willmount, reelsbuddy, zajel];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((c) => c.slug === slug);

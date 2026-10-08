@@ -226,6 +226,8 @@ const DIM: Partial<Record<MediaKey, number>> = {
   tejoriFace: 0.56,
   tejoriHairline: 0.55,
   tejoriScalpStandard: 0.48,
+  // its profile on the phone mockup: a light teal ground (mean 0.6) around a dark phone
+  tejoriProfile: 0.62,
 };
 
 /** Everything else by craft: screens are mostly white (a heavier veil, so they rest as low as the rest), films darker */

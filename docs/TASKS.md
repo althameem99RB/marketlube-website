@@ -1,35 +1,36 @@
-# Marketlube: everything pending (updated 8 Oct 2026, 12:15 IST)
+# Marketlube: everything pending (updated 8 Oct 2026, 15:45 IST)
 
 One list of everything still open for marketlube.in. IDs never change and are never reused, so answer by ID, for example "D1: P1" or "D7: go". Every decision has a default that runs until you answer ("Now:" marks it where it differs from what we recommend), so the site never waits on you.
 
 ## At a glance
 
 - **Live now:** push 20 (commit 86c1069, 8 Oct 2026, 12:01 IST): 9 new posts (W1 to W6, W8, W9 and E6), the packaging and web development pages retitled, the new Calicut web design page, the education page retitled for academies, the ZAJEL corrections, Tejori's Instagram work, the footer and Clarix card fix, the Cowork code fixes (homepage URL with its slash, a video sitemap, taps that now work), and the HSC and ReelsBuddy corrections. Live audit: 25 of 25 deploy checks, 28 of 28 muted browser loads clean, IndexNow 48 URLs accepted. It slipped from 7 Oct night because the Mac slept on battery from about 03:30 and every background job stalled.
+- **8 Oct 15:25: the Mac rebooted.** Nothing in git was lost; the temporary research files were restored from backups and the agents' logs; all seven running jobs resumed where they stopped (T9, T10 drafts, T11/T12, T14, T15, T16, T17). Safeguards now on: keep-awake, the 20-minute git checkpoint and a 20-minute backup of the research files.
 - **Next releases:** push 21: the /work fixes with Tejori's profile grid (T9), the Drillshore case study (T14) and the Zealous case study (T15), 8 to 9 Oct (plans resumed 12:00 after the night's stall); push 22: the consultant pages (T11), then their 8 posts one a day. Being planned: the education pages (T10, nothing built until you say go). Next for you: Cowork check-up 2 (G3), prompt in docs/prompts/cowork-checkup-2-2026-10-08.md.
-- **Open:** 49 decisions for you (5 to answer first), 21 things only you can do, 7 waiting on others. Our side: 7 in progress, 26 next up, 19 known issues.
+- **Open:** 47 decisions for you (3 to answer first), 21 things only you can do, 7 waiting on others. Our side: 7 in progress, 26 next up, 19 known issues.
 
 ## 1. In progress (us)
 
 | ID | What | Status | ETA |
 |---|---|---|---|
+| T16 | Cowork check-up 2 code fixes: IndexNow URL joining and validation (and K15), sitemap index dates, a latest-posts row on the home page, GA4 page_view on consent · [Cowork 8 Oct](research/cowork-report-2026-10-08.md) | Building (branch fix/cw2-22) | push 21 |
+| T17 | Spiderworks competitor study: how spiderworks.in ranks everywhere without proof, and what we copy or avoid · chat 8 Oct 13:20 | Research running | report today |
 | T9 | /work: phone screenshots cut off on wide cards (Kuruva, Shine On); brand studies and case studies missing from the filters (Branding shows 5); Tejori's profile grid as a phone mockup · chat 7 Oct 18:37 (your /work screenshots) | Audit running since 18:39 (still at 20:11), then a plan, a review and the build | push 21: about 22:30 tonight, or tomorrow morning (to confirm) |
-| T10 | Education plan: separate pages to rank for academies, institutes, coaching centres, study-abroad consultancies, upskilling and language academies, schools and colleges, diploma and job-oriented courses · chat 7 Oct 19:04, [Keyword Planner volumes](research/keyword-planner/2026-10-07/README.md) | Your Keyword Planner volumes came in at 20:13: 96 of 129 education phrases have no measurable searches (every "best ... marketing agency" one among them), so the plan is being revised around the few real intents; Drillshore (T14) and Zealous (T15) join as proof. Nothing is built until you say go | plan to you after the research (to confirm) |
+| T10 | Education niches plan: one new page now (/industries/education/study-abroad-consultancies), six buyer sections on the education page, five how-to posts, further buyer pages only when Google shows owners searching and we have proof · [plan](research/education-segments-2026-10-08/plan.md) | **Approved 14:10** (EQ-1 go; EQ-2 Skymark: first ran on a CRM we built for it, which evolved into Xale; EQ-12 study abroad and education consultants; EQ-13 the five posts publish together). Drafts and fact-checks running; the build starts after push 21 merges | push 23, about 1 to 1.5 working days after go (after pushes 21 and 22) |
 | T11 | Consultant release: Fidal's page ("Digital Marketing Consultant in Kerala: Fidal P, Calicut"), your page ("AI Consultant & SEO Expert in Kerala: Althameem Ali", with "make your business systematic"), new /business-consultation, one consultation form (WhatsApp hand-off), both LinkedIn profiles in the markup, a home-page line linking both founders' pages, consent rows for the new pages (HSC's with your partner disclosure) · [answers](research/consultant-founder-answers-2026-10-07.md), [TASKS-2026-10-07 #7](TASKS-2026-10-07.md) | Spec written (19:40); the build starts once T1 is live (push 22, after push 21) | tomorrow (the spec pencils in Fri 9 Oct) |
 | T12 | Consultant posts: CP6, CP3, CP7, CP2 ("how to sell fmcg products online"), B3 with CP5 folded in, CP1, CP8, CP4; Fidal's byline where he fits · [TASKS-2026-10-07 #7](TASKS-2026-10-07.md), consultant spec §8 (scratchpad, see N1) | Drafting and fact-checking now (5 of 8 drafted at 20:12) | one a day at 09:00 IST from the day after T11 |
-| T13 | VONA case-study video: an energetic remix (new music, voices including the Xale films' voice), then your listen; a 16:9 cut after · chat 7 Oct 18:38 (video session) | Remix still running at 20:03 (comparing mixes with the Puck, Zephyr, Fenrir and Kokoro voices); its 19:00 ETA slipped | tonight (to confirm) |
-| T14 | Drillshore Academy case study (a course provider: oil and gas, logistics and more): our campaigns, reels, scripts, shoots, creatives and strategy; its Meta results with spend (20 Nov 2024 to 4 Oct 2026); its hiring campaigns shown as its own placement drives; its Instagram in a phone mockup; not its website · [Drillshore answers](research/drillshore-founder-answers-2026-10-07.md) | Your OK at 19:58 (named, all data, spend; 2024 to 2026 ours). Being planned: 10 reels, the report and 2 screenshots read, frames cut (20:11); a consent row first | push 21 (to confirm) |
-| T15 | Zealous Learning case study (tuition for classes 5 to 12, online and offline, Kerala and GCC families): our marketing, videos, creatives and ads; its Meta results with spend (report 13 Jun 2024 to 4 Oct 2026); keywords from a crawl of zealouslearning.com; children's faces blurred or left out · [Zealous answers](research/zealous-founder-answers-2026-10-07.md) | Your OK at 20:08 (named, data, spend). Planning started (3 reels, 2 screenshots, the report); which months were ours is D26r | after T14 (to confirm) |
+| T13 | VONA case-study video: an energetic remix (new music, voices including the Xale films' voice), then your listen; a 16:9 cut after · chat 7 Oct 18:38 (video session) | The video session (a separate Claude window, 8197e4e3) stopped at 7 Oct 20:44, before the night's sleep and the 8 Oct reboot; its project files in ~/marketlube-video/vona-case are intact. Reopen that session to continue the remix | when you reopen it |
+| T14 | Drillshore Academy case study (a course provider: oil and gas, logistics and more): our campaigns, reels, scripts, shoots, creatives and strategy; its Meta results with spend (20 Nov 2024 to 4 Oct 2026); its hiring campaigns shown as its own placement drives; its Instagram in a phone mockup; not its website · [Drillshore answers](research/drillshore-founder-answers-2026-10-07.md), [research record](research/drillshore.md) | Built 8 Oct on branch `content/drillshore` (worktree drillshore-21): /case-studies/drillshore-academy with Meta's counts (5,761 course enquiries at ₹47, 9,602 placement-drive applications at ₹5.67, the spend in one sentence you can drop), five muted reel cuts (reel 07 stands in for 04, whose cut showed a stock-style photo), its Instagram in a phone mockup (the bio's placement figure, one cover's guarantee line and the students' faces blurred), a share card, its /work card, the video and performance service pages and the education FAQ; consent rows §1 (ask 13), §4 and §10. Your open questions are D51a to D51l, each on its default | push 21, merged first (then T15, then T9) |
+| T15 | Zealous Learning case study (tuition for classes 5 to 12, online and offline, Kerala and GCC families): our marketing, videos, creatives and ads; its Meta results with spend (report 13 Jun 2024 to 4 Oct 2026); keywords from a crawl of zealouslearning.com; children's faces blurred or left out · [Zealous answers](research/zealous-founder-answers-2026-10-07.md) | Built 8 Oct on branch `content/zealous` (local commits, not pushed): `/case-studies/zealous-learning` with your second-round answers (the whole account ours, the hiring drive shown apart, the scale-up as our team reports), 5 muted cuts, the Instagram mockup, and the education FAQ, E6 and E1 naming it; checks and a LIVE snapshot build pass. Six questions with defaults: FOUNDER-CHECKLIST ZL-1 to ZL-6 | push 21, after T14 |
 
 ## 2. Your decisions
 
 Each row shows the default that runs until you answer ("Now:" where it differs from our recommendation). Answer by ID; parts take a letter ("D5a: yes").
 
-**Top 5 to answer first**
-1. **D1** Office unit, 1414 or P1 (it holds up every citation and directory profile).
-2. **D2** Main phone number (same reason).
-3. **D14** Who deploys zajel.com (a client's live site still tells Google it lives at localhost; O1, posts W7 and W10 wait on it).
-4. **D4** Directory profiles: go, then sign in (G5).
-5. **D7** The Festival film loop that shows a small girl on the home page (privacy).
+**Top 3 to answer first**
+1. **D14** Who deploys zajel.com (a client's live site still tells Google it lives at localhost; O1, posts W7 and W10 wait on it).
+2. **D4** Directory profiles: go, then sign in (G5). The Cowork prompt is ready: docs/prompts/cowork-directories-2026-10-08.md.
+3. **D7** The Festival film loop that shows a small girl on the home page (privacy).
 
 Next: **D3** (profile categories), before profile edits reopen about 9 to 12 Oct.
 
@@ -37,8 +38,6 @@ Next: **D3** (profile categories), before profile edits reopen about 9 to 12 Oct
 
 | ID | Question | Our recommendation or default | Blocks | Source |
 |---|---|---|---|---|
-| D1 | Office unit: the profile says "1414, 4th floor", the site says "P1, 4th Floor". Which is right? | Now: both stay as they are. Recommended: whatever the lease or GST certificate says, letter for letter, everywhere; if it's 1414 we change the site (one code change, no re-verification risk) | Citations, directory profiles, the consultant pages' address | [PENDING #21 and 3 Oct item 3](PENDING-FROM-FOUNDER.md), [Cowork decision 3](research/cowork-report-2026-10-07.md), [SEO-V2 §4A item 3](SEO-V2.md) |
-| D2 | Main phone: 085903 45332 (profile) or +91 90616 63675 (site, WhatsApp, every citation)? | Now: unchanged. Recommended: +91 90616 63675 as the profile's main number, 085903 45332 kept as an extra one; edit after the pause (9 to 12 Oct) | Citations, directory profiles, review asks | [PENDING 3 Oct item 2](PENDING-FROM-FOUNDER.md), [Cowork decision 2](research/cowork-report-2026-10-07.md), [SEO-V2 §4A item 2](SEO-V2.md) |
 | D3 | Profile categories: which to add? Today: Marketing agency (main), Branding agency, Web Designer, Video production service | Now: no change. Recommended: add Software company, Graphic designer and Design agency; not Packaging company (it reads as a box maker). Three more would pass our own cap of 4 extras (one slot is free; Google allows 9); the consultant spec would spend that slot on Marketing consultant | Nothing (no change until you pick) | [gbp-pack §2](launch/gbp-pack.md), [Cowork decision 4](research/cowork-report-2026-10-07.md), [TASKS-2026-10-07 waiting list](TASKS-2026-10-07.md) |
 | D4 | Directory profiles: update Clutch (0 reviews, an old "team of techies" description) and create TechBehemoths, GoodFirms, DesignRush and Sortlist? | Now: nothing created or edited. Recommended: yes, after D1 and D2. You sign in or sign up (G5), Cowork fills them in; TechBehemoths first (its lists rank first for Calicut agency searches) | Citations, Clutch reviews | [Cowork decision 6](research/cowork-report-2026-10-07.md), [citations.csv C10 to C14](launch/citations.csv), [SEO-V2 §5.2 #5](SEO-V2.md) |
 | D5 | Small profile questions, D5a to D5d below | As listed below | Nothing | [Cowork decision 5](research/cowork-report-2026-10-07.md), [gbp-pack §4](launch/gbp-pack.md), [PENDING 3 Oct item 4](PENDING-FROM-FOUNDER.md) |
@@ -48,6 +47,12 @@ Next: **D3** (profile categories), before profile edits reopen about 9 to 12 Oct
 - **D5b** Are the profile's attributes true (wheelchair-accessible seating and toilet, gender-neutral toilets, LGBTQ+ friendly, parking)? Now: as shown. Recommended: keep only what someone has checked at HiLITE.
 - **D5c** Which month in 2022 did Marketlube open (the profile's opening date)? Default: blank.
 - **D5d** "CORE THE BRANDED CLOTHING" (Kothamangalam, unverified) sits in the same profile account: keep, hand over or remove? Default: left alone.
+
+### SEO structure
+
+| ID | Question | Our recommendation or default | Blocks | Source |
+|---|---|---|---|---|
+| D50 | Google found 9 videos and indexed none: "Video isn't on a watch page" (each film sits inside a bigger page). Give the 15 AI films and the 10 Xale films their own watch pages (the film as the main content, with its description and markup), or keep them inside their pages? | Now: inside their pages (the video sitemap stays). Recommended: watch pages for the films, which can show in Google's video results for AI video and explainer searches; we plan them with the education pages | Video results in Google | [Cowork 8 Oct](research/cowork-report-2026-10-08.md) |
 
 ### Privacy and security
 
@@ -122,6 +127,7 @@ Next: **D3** (profile categories), before profile edits reopen about 9 to 12 Oct
 | D26 | Case-study details, D26a to D26r below | Each runs on the default shown | Nothing | [PENDING, 30 Sep content-audit defaults](PENDING-FROM-FOUNDER.md), [SEO-KEYWORDS §1.1](SEO-KEYWORDS.md), [CONSENT-REGISTER §9](CONSENT-REGISTER.md), [Zealous answers](research/zealous-founder-answers-2026-10-07.md) |
 | D27 | ReelsBuddy: (a) is "1000+ projects" in its own Google snippet true (its hero says "1000+ brands")? (b) blur the totals (leads, revenue, videos) in its screenshots too? | (a) Blurred, with a note; (b) totals stay visible (names and phone numbers are blurred) | Nothing | [PENDING #6](PENDING-FROM-FOUNDER.md), [CHECKLIST waiting list](FOUNDER-CHECKLIST.md) |
 | D28 | Tejori: what else did we do (strategy, captions, ads, results), when, its city, whose photos are inside the posts, and is Tejori happy to be named? | Designs and reels credited, nothing else claimed; market India, no year | A Tejori case study | [CHECKLIST waiting list, Tejori](FOUNDER-CHECKLIST.md), [CONSENT-REGISTER §3](CONSENT-REGISTER.md) |
+| D51 | Drillshore Academy details, D51a to D51l below (the plan's DS-1 to DS-12) | Each runs on the default shown; the page ships with them (T14) | Nothing | [research/drillshore.md §8](research/drillshore.md), [CONSENT-REGISTER §10](CONSENT-REGISTER.md) |
 
 - **D26a** VONA: who followed up its leads in Xale? Default: "managed in Xale".
 - **D26b** VONA's Instagram handle (for its profile links)? Default: none, so no profile link.
@@ -140,7 +146,19 @@ Next: **D3** (profile categories), before profile edits reopen about 9 to 12 Oct
 - **D26o** Yesjay: did we design the site as well as build it? Default: "built", never "designed".
 - **D26p** Any three clients in Malappuram district (for a Malappuram page)? Default: no page.
 - **D26q** Skymark's own CRM figures from Xale: pursue (needs Skymark's OK) or drop? Default: dropped.
-- **D26r** Zealous Learning: which months were ours (its report runs 13 Jun 2024 to 4 Oct 2026)? Default: each figure carries the report's own dates; the lead story is the September 2026 hook-video campaigns (T15).
+- **D26r** Answered 8 Oct, about 13:15: "everything in all period was done by us", so the Zealous Learning case study shows the account's totals for 13 Jun 2024 to 4 Oct 2026 beside the September 2026 hook test (T15).
+- **D51a** (DS-1) Five Drillshore campaigns of 23 May and 3 Jun 2026 are named only by job title (Electrical Technician twice, Office admin, Civil Engineer, Automation engineer). Placement drives or course ads? Default: placement drives (the same titles run as hiring ads, ₹3 to ₹17 a form). If courses, the page would say 6,389 course enquiries at ₹43 and 8,974 applications at ₹5.61 (one edit).
+- **D51b** (DS-2) Its name on our page: "Drillshore Academy" (its site, Meta page and Instagram handle) or "Drill Shore Academy" (its logo and Google)? Default: Drillshore Academy, with the other spellings in the markup.
+- **D51c** (DS-3) In the phone mockup of its Instagram, blur the bio's "5000+ jobs placed" (its site says 1,500+) and the reel cover that says "We Guarantee Placement Assistance"? Default: both blurred (the students on that cover too).
+- **D51d** (DS-4) Are all the reels on @drillshore_academy ours (the podcast episodes too), or only the 10 you sent? Default: only the 10; the Instagram capture stays out of the work sliders.
+- **D51e** (DS-5) When did we start? You said "past one year" and "2024 to 26". Default: no start date, only dated facts (reels from Dec 2025, campaigns from Mar 2026).
+- **D51f** (DS-6) "Logistics": a course they sell, or only the drivers' placement drives? Default: no logistics course on the page.
+- **D51g** (DS-7) Full reels with sound on the page? Then: where did the rig cutaways come from (stock, AI or Drillshore's own)? Default: muted cuts only. Reel 04's planned cut showed a stock-style photo, so reel 07 took its place.
+- **D51h** (DS-8) Were all the students in the classroom shots 18 or over? Default: yes (no child seen in any frame).
+- **D51i** (DS-9) One line each: what did "sales coordination" and "auditing" cover? Default: named as our scope, no detail.
+- **D51j** (DS-10) Mark Kochi verified (one of three the gated Kochi page needs)? Default: printed, not counted.
+- **D51k** (DS-11) The phone mockup's ground: Drillshore orange or charcoal? Default: orange.
+- **D51l** (DS-12) Who led Drillshore, you or Fidal (for his consultant page)? Default: no person named.
 
 ### Video
 
@@ -210,6 +228,7 @@ Next: **D3** (profile categories), before profile edits reopen about 9 to 12 Oct
 
 ### Settled (we won't ask again)
 
+- **Answered 8 Oct, 12:20:** the office is 1414, Phase 1, HiLITE Business Park, Calicut 673014 (the site now prints "1414, 4th Floor, Phase 1, HiLITE Business Park, Kozhikode, Kerala 673014", live in push 20b), and the main phone is +91 90616 63675 (D1, D2). The Business Profile keeps its address (an edit risks re-verification); its main phone switches to +91 90616 63675, with 085903 45332 kept as an extra number, after the edit pause (G6).
 - **Answered today, 18:27:** HSC's first store was ours, on Shopify, with our inputs for today's WooCommerce store, and its new store is never mentioned (T8). Fidal's byline stands on his 3 live posts, the 5 wave 3 packaging posts and the consultant posts he fits (you approved it for him). ReelsBuddy has made 3,000+ videos so far (T8). Fidal's page is "Digital Marketing Consultant in Kerala"; yours is "AI Consultant & SEO Expert in Kerala" with a "make your business systematic" line; the paid hour includes a written action plan within 24 hours (T11).
 - **Answered today, 19:58 and 20:08:** Drillshore Academy may be named and its Meta data published, spend included; 20 Nov 2024 to 4 Oct 2026 was ours; its hiring campaigns are its own placement drives (T14). Zealous Learning may be named and its data published, spend included (T15).
 - **Earlier:** posts need no approval (fact-check, schedule, ship; since 4 Oct); every scheduled post is published (7 Oct); Vercel Pro with a $5 budget that only notifies; the Business Profile keeps its name (Marketlube | Digital Solutions); the GitHub collaborator is added; Clarix's figures are approved, spend included; the Xale films are product demos with dummy data; Tejori's designs and reels are our work; consultations are paid, 1 hour, online or offline, free for clients; HSC agrees to publishing and your small partnership is disclosed; both LinkedIn URLs are given.
@@ -220,6 +239,7 @@ Next: **D3** (profile categories), before profile edits reopen about 9 to 12 Oct
 |---|---|---|---|
 | G2 | Before 16 Oct: edit the scheduled ReelsBuddy post on the Business Profile; it says "500+ videos a month" | You corrected the figure to 3,000+ videos so far today | Business Profile, Posts (or Cowork). The Clarix (10 Oct), ZAJEL (13 Oct) and VONA (19 Oct) posts are fine · [Cowork, Business Profile](research/cowork-report-2026-10-07.md) |
 | G3 | Run Cowork check-up 2 once release 20 is live (we write the prompt: N3) | Indexing requests for the new pages, plus checks only your signed-in browser can do | Cowork in your Chrome · [last check-up prompt](prompts/cowork-checkup-2026-10-07.md) |
+| G23 | Run Cowork check-up 3 on 9 Oct (prompt ready) and remove GA4's duplicate "AI Assistant" channel | The 7 new pages Google hasn't seen yet need indexing requests; Bing's new site scan; the Business Profile phone switch after the edit pause | Cowork in your Chrome · [prompt](prompts/cowork-checkup-3-2026-10-09.md) |
 | G4 | Send the proof we can publish, G4a to G4g below | New pages and posts rank on real, nameable proof | WhatsApp or the source-media folder; say which clients may be named · [CHECKLIST AC-3, AC-4, R16-6](FOUNDER-CHECKLIST.md), [PENDING #12](PENDING-FROM-FOUNDER.md), chat 7 Oct 19:04 |
 | G5 | Sign in or sign up on Clutch, TechBehemoths, GoodFirms, DesignRush and Sortlist (after D1, D2 and D4) | Cowork can't create accounts | Your browser, then Cowork fills each profile in · [Cowork, directories](research/cowork-report-2026-10-07.md) |
 | G6 | Business Profile after the edit pause (from about 9 to 12 Oct): apply D1, D2, D3 and D5; check the two new services passed review; add "Label design" and, after T11, "Business consultation (paid, one hour)"; special hours a week before any closure (Diwali is 8 Nov); after 19 Oct one case-study post every two weeks with our own image and tagged links | Edits during the pause can send the profile back to review | Cowork in your Chrome · [gbp-pack](launch/gbp-pack.md), [PENDING 3 Oct items](PENDING-FROM-FOUNDER.md) |
@@ -253,6 +273,7 @@ Next: **D3** (profile categories), before profile edits reopen about 9 to 12 Oct
 - **G15d** Proteinuts: photos of the printed tubs, where it sells, the year, and whether its store is live.
 - **G15e** Larger originals of the Tea Today (808 px) and "1-NN" (660 px) exports; Skymark creatives (optional).
 - **G15f** The Willmount reel with a baby, blurred (only if Willmount's reels are ours, D26j).
+- **G15g** Drillshore (optional): the 1080 × 1920 masters of reels 04 and 05 in our Drive, and an export of reel 08 without the "Dont" typo (sharper posters, a longer 08 cut).
 
 ## 4. Waiting on others
 
@@ -323,6 +344,8 @@ Next: **D3** (profile categories), before profile edits reopen about 9 to 12 Oct
 
 ## 7. Done recently (newest first)
 
+- 8 Oct 13:31 · Cowork check-up 2: **#1 on Google for "education marketing agency kerala"** (/industries/education, also first in the AI Overview); packaging #6 (Kerala) and #19 (Calicut); 3 pages sent for indexing; Bing sitemap resubmitted · [report](research/cowork-report-2026-10-08.md).
+- 8 Oct 12:30 · Push 20b live: the address "1414, 4th Floor, Phase 1, HiLITE Business Park" and main phone +91 90616 63675 everywhere on the site (D1, D2).
 - 8 Oct 12:01 · **Push 20 live** (86c1069): T1 to T8 closed (wave 3 posts and E6, packaging, web, Calicut and education pages, ZAJEL corrections, Tejori, footer and Clarix fix, Cowork code fixes, HSC and ReelsBuddy corrections); 25 of 25 deploy checks, 28 of 28 live browser loads clean, IndexNow 48 URLs.
 - 7 Oct 20:13 · Your Cowork Keyword Planner run (G1): India and Kerala search ranges for 173 phrases, saved in [research/keyword-planner/2026-10-07](research/keyword-planner/2026-10-07/README.md).
 - 7 Oct 19:18 · The Keyword Planner prompt for Cowork is ready (G1).

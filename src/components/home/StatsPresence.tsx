@@ -1,6 +1,6 @@
 /**
  * Numbers + where we work — a flat wall in the language of the hero:
- * Marketlube's own numbers (ownStats from content/stats.ts: site.stats with
+ * Marketlube's own numbers (ownStats from content/stats.ts: site.ts's countable stats with
  * the projects number derived from the portfolio, nothing invented) set huge in
  * ink on solid signal colour, checkerboarded with two real places — the
  * Calicut HQ and Dubai — that carry their local time. Markets sit below
@@ -128,7 +128,7 @@ const MARKETS = [
 ];
 
 export function StatsPresence() {
-  // site.stats order: [0] projects (the portfolio count, derived), [1] brands, then two more (since / services,
+  // ownStats order: [0] projects (the portfolio count, derived), [1] brands, then two more (since / services,
   // or the legacy revenue / retention)
   const [projects, brands, third, fourth] = ownStats;
 

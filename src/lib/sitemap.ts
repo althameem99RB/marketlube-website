@@ -85,10 +85,33 @@ export function newest(dates: (string | undefined)[]): string | undefined {
   return dates.filter((d): d is string => Boolean(d)).sort().at(-1);
 }
 
-/** <sitemapindex> document; each child's lastmod = its newest entry, or omitted */
-export function sitemapIndex(children: { name: string; entries: SitemapEntry[] }[]): string {
+/**
+ * The newest publication date in the video sitemap (each film's uploadDate,
+ * its <video:publication_date>), as that value's own calendar day
+ * ("2026-10-05T00:00:00+05:30" → "2026-10-05", India's day for our dates);
+ * compared as instants, so a mix of offsets can't reorder them. Undefined
+ * when no film states a readable date.
+ */
+export function newestVideoDay(pages: VideoPage[]): string | undefined {
+  let best: { at: number; day: string } | undefined;
+  for (const v of pages.flatMap((p) => p.videos)) {
+    const day = /^\d{4}-\d{2}-\d{2}/.exec(v.uploadDate)?.[0];
+    const at = Date.parse(v.uploadDate);
+    if (day && !Number.isNaN(at) && (!best || at > best.at)) best = { at, day };
+  }
+  return best?.day;
+}
+
+/**
+ * <sitemapindex> document. Each child's lastmod is its own `lastmod` when
+ * given (the video sitemap: newestVideoDay), else the newest lastmod among
+ * its entries, else omitted: never the build date or a guess.
+ */
+export function sitemapIndex(children: { name: string; entries?: SitemapEntry[]; lastmod?: string }[]): string {
   const body = children
-    .map((c) => node("sitemap", `${SITE_URL}/sitemap-${c.name}.xml`, newest(c.entries.map((e) => e.lastmod))))
+    .map((c) =>
+      node("sitemap", `${SITE_URL}/sitemap-${c.name}.xml`, c.lastmod ?? newest((c.entries ?? []).map((e) => e.lastmod))),
+    )
     .join("\n");
   return `${XML_HEAD}\n<sitemapindex ${NS}>\n${body}\n</sitemapindex>\n`;
 }

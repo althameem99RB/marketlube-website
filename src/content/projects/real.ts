@@ -32,7 +32,8 @@
  * of every slider (work-slides.ts EXCLUDE). Its cards and its hero are a
  * flat block in its accent with its name (components/art/NameBlock.tsx).
  * Tejori's nine Instagram posts are files the founder sent on 7 Oct 2026,
- * saved as WebP in /public/work/social; the scope is his report.
+ * saved as WebP in /public/work/social; the scope is his report. Its cover
+ * is its profile on our phone mockup (scripts/agent-tools/phone-mockup).
  *
  * New work: set `added` (ISO, the day the project goes on the site) on
  * every new entry. The work sliders show new work first by it, so a new
@@ -149,7 +150,8 @@ export const realProjects: Project[] = [
     client: "Tea Today",
     tagline: "A bilingual English–Arabic identity for a Gulf tea café.",
     category: "branding",
-    categories: ["branding", "packaging-print"],
+    // its signage, cups and boxes are identity applications (as work-slides.ts classes them); the packaging is its own project (D4, 8 Oct 2026)
+    categories: ["branding"],
     deliverables: ["Logo mark", "English & Arabic wordmarks", "Colour system", "Brand pattern", "Café signage", "Logo development"],
     services: ["branding"],
     industry: "restaurants-cafes",
@@ -233,7 +235,8 @@ export const realProjects: Project[] = [
     client: "Proteinuts",
     tagline: "Peanut butter tubs that make every flavour unmistakable.",
     category: "packaging-print",
-    categories: ["packaging-print", "branding"],
+    // the product film is part of it, as its services say: the Video filter shows it too (D4, 8 Oct 2026)
+    categories: ["packaging-print", "branding", "video"],
     deliverables: ["Logotype", "Tub label system", "Flavour colour coding", "Product renders", "Truck livery", "Billboard", "Product film"],
     services: ["packaging-design", "branding", "video-production"],
     industry: "fmcg-food-brands",
@@ -316,7 +319,8 @@ export const realProjects: Project[] = [
     client: "Moto Craze",
     tagline: "A winged identity for a motorbike brand, made to be worn.",
     category: "branding",
-    categories: ["branding", "packaging-print"],
+    // its signage, ID cards and apparel are identity applications, not packaging or print work (D4, 8 Oct 2026)
+    categories: ["branding"],
     deliverables: ["Winged logo", "Colour system", "3D facade signage", "Staff ID cards", "Team apparel", "Merchandise"],
     services: ["branding"],
     industry: "automotive",
@@ -631,7 +635,9 @@ export const realProjects: Project[] = [
   // (media.ts). Consent register §3 and §4. Its account, @tejori.in (verified), showed six of the nine
   // (01 to 06; 03, 02 and 01 pinned) in phone screenshots of its profile taken at 17:13 on 7 Oct 2026
   // (git-ignored source-media/tejori-instagram: they show other accounts' names); 07, 08 and 09 were not
-  // on its grid, so no copy says all nine ran.
+  // on its grid, so no copy says all nine ran. The cover is that profile, from the founder's clean screenshot
+  // of it (header and grid, no other account named), on our phone mockup with the stat post's figures
+  // blurred (founder, 8 Oct 2026: media.ts tejoriProfile).
   {
     slug: "tejori-social",
     title: "Tejori",
@@ -649,17 +655,20 @@ export const realProjects: Project[] = [
     added: "2026-10-07",
     template: "showcase",
     real: true,
-    cover: { type: "media", key: "tejoriGoodbye" },
-    // the other eight in light and dark turns, so the gallery's rows of three alternate like a profile grid
+    // its profile on our phone mockup (media.ts tejoriProfile: the stat post's figures blurred), whole in any tile
+    cover: { type: "media", key: "tejoriProfile" },
+    // the nine posts in light and dark turns, so the gallery's three rows of three alternate like a profile
+    // grid; the stat posts here show unblurred, captioned as Tejori's claims
     gallery: [
-      { type: "media", key: "tejoriHidingScalp" },
+      { type: "media", key: "tejoriGoodbye" },
       { type: "media", key: "tejoriScalpStandard" },
-      { type: "media", key: "tejoriFlakeStat" },
+      { type: "media", key: "tejoriHidingScalp" },
       { type: "media", key: "tejoriHairline" },
-      { type: "media", key: "tejoriSearchSolution" },
+      { type: "media", key: "tejoriFlakeStat" },
       { type: "media", key: "tejoriFace" },
-      { type: "media", key: "tejoriGuys" },
+      { type: "media", key: "tejoriSearchSolution" },
       { type: "media", key: "tejoriOilStats" },
+      { type: "media", key: "tejoriGuys" },
     ],
     summary:
       "Tejori is a hair-care brand with a Neelayamari anti-dandruff shampoo and a Neelayamari hair oil. We designed posts for its Instagram profile, from close-ups of the scalp to a search box that asks how to control dandruff and hair fall, and made its reels.",
@@ -674,6 +683,46 @@ export const realProjects: Project[] = [
     outcome:
       "The nine posts shown here, designed for Tejori's Instagram profile: a light look and a dark one meant to sit together on its grid, with one or both bottles in most frames. The scope, Instagram profile designs and reels, is as our team reports it; the reels play on Tejori's own profile.",
     accent: "#284445",
+  },
+
+  /* ——— Drillshore Academy: reels and Meta ads (case study, 8 Oct 2026) ——— */
+  // The proof lives on /case-studies/drillshore-academy, so this entry has no /work page (one intent, one URL, as
+  // Bosq): its cards link to the case study and it shows in the Video, Performance and Social filters. The cover
+  // is Drillshore's own Instagram in a phone (media.ts drillshoreIgReels), kept out of every slider. Kochi is its
+  // own published city; locationVerified stays unset until the founder confirms it (DS-10), so it doesn't count
+  // toward the Kochi page yet. The year is dated by the files: reels from 24 Dec 2025, campaigns from March 2026
+  {
+    slug: "drillshore-academy-reels",
+    title: "Drillshore Academy",
+    client: "Drillshore Academy",
+    tagline: "Malayalam reels and Meta ads for an oil and gas training institute in Kochi.",
+    category: "video",
+    categories: ["video", "performance", "social"],
+    deliverables: ["Presenter-led reels", "Scripts, shoots and edits", "Meta lead and messaging campaigns", "Placement-drive campaigns", "Creatives"],
+    services: ["video-production", "performance-marketing", "social-media-marketing"],
+    industry: "education",
+    market: "kerala",
+    location: "Kochi, Kerala",
+    year: 2026,
+    added: "2026-10-08",
+    yearVerified: true,
+    template: "showcase",
+    real: true,
+    caseStudy: "drillshore-academy",
+    cover: { type: "media", key: "drillshoreIgReels" },
+    gallery: [],
+    summary:
+      "Drillshore Academy trains young people in Kochi for oil and gas careers, from rig and offshore work to fire and safety, and runs its own placement drives. We make its Malayalam reels and run its Meta ads, with the strategy, sales coordination and audits around them, as our team reports it.",
+    challenge:
+      "Drillshore sells a career, not a certificate. A student who joins wants a job on a rig or a site at the end of it, and a parent wants to believe that before paying the fee.\n\nMuch of that decision is made on Instagram, in Malayalam, before anyone calls the academy.",
+    approach: [
+      { title: "The hook in the first second", body: "Most reels put their hook on screen in big type within about a second, then a presenter talks it through straight to camera, with captions in Malayalam and the English words the industry uses." },
+      { title: "Meta ads for the courses", body: "Lead-form and chat campaigns for the rig, offshore and fire and safety courses, for students who have just finished Plus Two or a degree, in Kerala first." },
+      { title: "Drillshore's own placement drives", body: "Separate campaigns fill the drives its recruitment side runs, for roles from rig jobs and safety officers to drivers and office staff." },
+    ],
+    outcome:
+      "Course enquiries and placement-drive applications through Meta's lead forms, counted apart and dated by Meta's own counts, with the reels behind them: the case study tells the whole story.",
+    accent: "#f05a1e",
   },
 
   {
@@ -948,7 +997,8 @@ export const realProjects: Project[] = [
     category: "video",
     categories: ["video", "social"],
     deliverables: ["Concept development", "Production", "Edit & colour grade", "Vertical & landscape formats"],
-    services: ["video-production"],
+    // reels made for brands' social feeds: it carried the Social chip without the service (D4, 8 Oct 2026)
+    services: ["video-production", "social-media-marketing"],
     industry: "retail-ecommerce", // mixed clients — closest fit, verify
     industryUnconfirmed: true, // mixed clients are not retail proof (PENDING #23)
     market: "kerala",

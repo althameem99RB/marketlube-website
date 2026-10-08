@@ -1,5 +1,5 @@
 /**
- * Marketlube's own numbers (ownStats, content/stats.ts: site.stats with the
+ * Marketlube's own numbers (ownStats, content/stats.ts: site.ts's countable stats with the
  * projects number derived from the portfolio; never invented) as four
  * flat colour tiles in the language of the home hero wall: the figure set
  * big in ink, sized to its own tile (container query), the label under it.

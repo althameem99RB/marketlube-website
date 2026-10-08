@@ -120,15 +120,19 @@ const PROOF: Partial<Record<Slug, CaseStudySlug[]>> = {
   // Clarix next (4 Oct 2026): the one ads result read from the ad account itself, Meta's counts in its Ads
   // Manager export (lead-form enquiries in the 2026 admission season; case-studies.ts CLARIX_ADS).
   // Skymark then: over ₹15 lakh of Meta ad spend on a steady run of video creatives (reported by our team)
-  "performance-marketing": ["vona-school-of-design", "clarix", "skymark-education", "diyes"],
+  // Drillshore after Clarix (8 Oct 2026): the second ads result read from the ad account itself, Meta's counts
+  // for 43 campaigns with the spend (case-studies.ts DRILLSHORE_ADS). VONA stays the lead (the look's pick);
+  // making Drillshore the lead is a one-line looks.ts change, for the lead to decide
+  "performance-marketing": ["vona-school-of-design", "clarix", "drillshore-academy", "skymark-education", "diyes"],
   // Instagram growth stories; TasHeel's account grew on reels (we shot its presenter reels; credit Marketlube, never ReelsBuddy)
   // Skymark: 60+ video creatives a month plus social creatives (reported by our team)
   // Hiline: 2 million+ organic Instagram views for a Calicut builder (reported by our team), beside the public counts
   "social-media-marketing": ["tasheel-moral-academy", "willmount", "hiline-developers", "skymark-education"],
   // Bosq first: the only story that is all video (three 3D product films); ReelsBuddy leads via the look
   // Skymark second: the biggest run of reels we publish (60+ a month, reported), with its conclave film
-  // Big Deals third: the only location shoots we publish (at the Sobha and Prestige projects it sells, reported)
-  "video-production": ["bosq", "skymark-education", "big-deals-realtors", "diyes", "tasheel-moral-academy"],
+  // Drillshore third (8 Oct 2026): presenter reels we scripted and shot, beside Meta's counts for its campaigns
+  // Big Deals then: the only location shoots we publish (at the Sobha and Prestige projects it sells, reported)
+  "video-production": ["bosq", "skymark-education", "drillshore-academy", "big-deals-realtors", "diyes", "tasheel-moral-academy"],
   // ZAJEL first (wave 3, 7 Oct 2026): the new zajel.com we designed and built went live (read 7 Oct 2026, English only);
   // Clarix stays the lead (the look's pick: it carries published rankings) until zajel.com has been indexed for a
   // month (content-wave-3-plan §6.4 item 3). Then DiYES, Luxart (designed and built) and Yesjay (built; design

@@ -12,6 +12,14 @@
  * Phones (< sm, mobile plan §6 home row 10): the heading, then all three
  * posts as list rows with 72 px square covers — the lead post keeps its
  * description; nothing is hidden.
+ * Under the picks, a compact "Latest" row (Cowork check-up 2, 8 Oct 2026):
+ * the three newest public posts the picks don't already show (latestPosts,
+ * src/lib/blog.ts), so the most-crawled page links each new post on its day
+ * (the page revalidates hourly, and the publish tick refreshes it). Text
+ * links only, no covers: topic and date, then the title; three columns from
+ * sm, a swipe rail on phones (the home's 14.5-screen budget at 390 px has
+ * no room for three more rows). Server-rendered like the rest, so nothing
+ * shifts. Scheduled and held posts are never public, so never here.
  */
 import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
@@ -19,9 +27,10 @@ import { ArrowRight } from "lucide-react";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { BlogCover } from "@/components/art/BlogCover";
+import { SwipeRail } from "@/components/ui/SwipeRail";
 import { formatDate } from "@/components/blog/meta";
 import { topicOf } from "@/components/blog/topics";
-import { postsForHome } from "@/lib/blog";
+import { latestPosts, postsForHome } from "@/lib/blog";
 import type { BlogPost } from "@/content/types";
 
 const tone = (post: BlogPost) => ({ "--t": topicOf(post.category).text }) as CSSProperties;
@@ -109,10 +118,25 @@ function RowPost({ post }: { post: BlogPost }) {
   );
 }
 
+/** A "Latest" entry: topic and date, then the title, as one text link */
+function LatestPost({ post }: { post: BlogPost }) {
+  return (
+    <Link href={`/blog/${post.slug}`} style={tone(post)} className="group/post block [outline-offset:4px]">
+      <Kicker post={post} readTime={false} />
+      <span
+        className={`mt-1 block text-[0.9375rem] font-medium leading-[1.35] tracking-[-0.01em] text-fg sm:mt-1.5 sm:text-base ${titleHover}`}
+      >
+        {post.title}
+      </span>
+    </Link>
+  );
+}
+
 export function LatestInsights() {
   const posts = postsForHome(3);
   if (!posts.length) return null;
   const [lead, ...rest] = posts;
+  const latest = latestPosts(3, posts.map((p) => p.slug));
 
   return (
     <section aria-label="Latest insights" className="bg-bg">
@@ -151,6 +175,27 @@ export function LatestInsights() {
             />
           </Link>
         </div>
+
+        {/* The newest posts, under the picks: a hairline row like "Where we work" (label left from lg).
+            Phones: a swipe rail (one post and a peek of the next), so the row costs one line of posts,
+            not three, and the home stays inside its 14.5-screen budget at 390 px (tight phone spacing: 24 px trimmed, 8 Oct) */}
+        {latest.length > 0 && (
+          <div className="mt-2 border-t border-line pt-2 sm:mt-0 sm:pt-4 md:pt-5 lg:col-span-12 lg:row-start-3 lg:grid lg:grid-cols-12 lg:gap-x-12">
+            <h3 className="text-[0.875rem] font-medium text-fg-3 lg:col-span-2">Latest</h3>
+            <SwipeRail
+              label="Latest posts"
+              grid={{ from: "sm", cols: 3 }}
+              arrows={false}
+              className="mt-1 sm:mt-4 lg:col-span-10 lg:mt-0"
+              listClassName="sm:gap-x-8 lg:gap-x-12"
+              controlsClassName="mt-2"
+            >
+              {latest.map((p) => (
+                <LatestPost key={p.slug} post={p} />
+              ))}
+            </SwipeRail>
+          </div>
+        )}
       </div>
     </section>
   );

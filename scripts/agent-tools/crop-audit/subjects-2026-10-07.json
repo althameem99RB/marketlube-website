@@ -1,0 +1,1839 @@
+{
+ "local:/case-studies/branding/thumbs/damascas.webp": {
+  "x0": 0.3719,
+  "x1": 0.625,
+  "y0": 0.3268,
+  "y1": 0.6683,
+  "borderBusy": 0.14,
+  "W": 320,
+  "H": 205,
+  "ratio": 1.5584
+ },
+ "local:/case-studies/branding/thumbs/ynad-mount-resort.webp": {
+  "x0": 0.1969,
+  "x1": 0.7937,
+  "y0": 0,
+  "y1": 0.86,
+  "borderBusy": 1.81,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/branding/thumbs/tagus-global.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 19.55,
+  "W": 320,
+  "H": 205,
+  "ratio": 1.5584
+ },
+ "local:/case-studies/branding/thumbs/clarix-education.webp": {
+  "x0": 0.0813,
+  "x1": 0.9156,
+  "y0": 0.278,
+  "y1": 1,
+  "borderBusy": 0.38,
+  "W": 320,
+  "H": 205,
+  "ratio": 1.5584
+ },
+ "local:/case-studies/branding/thumbs/tbj.webp": {
+  "x0": 0.0594,
+  "x1": 0.8781,
+  "y0": 0.0817,
+  "y1": 1,
+  "borderBusy": 2.36,
+  "W": 320,
+  "H": 208,
+  "ratio": 1.5385
+ },
+ "local:/case-studies/branding/thumbs/welt-international.webp": {
+  "x0": 0.3156,
+  "x1": 0.6813,
+  "y0": 0.4389,
+  "y1": 0.5944,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/work/ecommerce/site-furnixr-product-desktop.webp": {
+  "x0": 0.0531,
+  "x1": 0.9781,
+  "y0": 0.03,
+  "y1": 1,
+  "borderBusy": 1,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/ai-videos/a-divine-visit.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 16.33,
+  "W": 240,
+  "H": 320,
+  "ratio": 0.75
+ },
+ "local:/work/ecommerce/site-the-healthy-sugar-company-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.94,
+  "borderBusy": 6.24,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/ai-videos/time-changes-comfort-remains.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 16.42,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/work/ecommerce/site-the-healthy-sugar-company-product-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 7.02,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/work/scroll/skymark-mobile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 11.64,
+  "W": 40,
+  "H": 320,
+  "ratio": 0.1259
+ },
+ "local:/case-studies/xale/xale-home-hero-desktop.webp": {
+  "x0": 0.0688,
+  "x1": 0.9313,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 3.44,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/reelsbuddy/projects-board.webp": {
+  "x0": 0.0094,
+  "x1": 1,
+  "y0": 0.0119,
+  "y1": 1,
+  "borderBusy": 3.81,
+  "W": 320,
+  "H": 253,
+  "ratio": 1.2665
+ },
+ "local:/case-studies/clarix/clarix-bca-trivandrum-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.015,
+  "y1": 1,
+  "borderBusy": 9.98,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/diyes/diyes-hero-desktop.webp": {
+  "x0": 0.0219,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 6.59,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/vona/vona-ad-frames.webp": {
+  "x0": 0.0187,
+  "x1": 0.9812,
+  "y0": 0.055,
+  "y1": 0.94,
+  "borderBusy": 0.03,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/skymark/reel-frames.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 11.96,
+  "W": 320,
+  "H": 189,
+  "ratio": 1.6901
+ },
+ "local:/case-studies/hiline/hiline-first-site-laptop-square.webp": {
+  "x0": 0.1844,
+  "x1": 0.8219,
+  "y0": 0.2562,
+  "y1": 1,
+  "borderBusy": 1.27,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/bosq/bosq-three-chairs.webp": {
+  "x0": 0.0563,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 3.89,
+  "W": 320,
+  "H": 189,
+  "ratio": 1.6901
+ },
+ "local:/case-studies/luxart/luxart-site-home-1440.webp": {
+  "x0": 0.025,
+  "x1": 0.9563,
+  "y0": 0.035,
+  "y1": 1,
+  "borderBusy": 4.08,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/yesjay/yesjay-site-home-1440.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.015,
+  "y1": 0.85,
+  "borderBusy": 5.1,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/big-deals/bigdeals-our-feed.webp": {
+  "x0": 0.2875,
+  "x1": 0.7094,
+  "y0": 0.075,
+  "y1": 0.9187,
+  "borderBusy": 0.24,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/tasheel-moral-academy/ig-profile-header-mobile-card-wide.webp": {
+  "x0": 0.0969,
+  "x1": 0.9063,
+  "y0": 0.2646,
+  "y1": 0.7354,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 291,
+  "ratio": 1.1009
+ },
+ "local:/case-studies/willmount/willmount-our-grid-2025-01.webp": {
+  "x0": 0.2875,
+  "x1": 0.7094,
+  "y0": 0.075,
+  "y1": 0.9187,
+  "borderBusy": 0.2,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/zajel/zajel-site-scroll-desktop.webp": {
+  "x0": 0.0344,
+  "x1": 0.9625,
+  "y0": 0.0167,
+  "y1": 0.9056,
+  "borderBusy": 2.91,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/work/ecommerce/site-furnixr-desktop.webp": {
+  "x0": 0.0563,
+  "x1": 0.9781,
+  "y0": 0.03,
+  "y1": 1,
+  "borderBusy": 2.11,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/zajel/zajel-site-customs-1440.webp": {
+  "x0": 0.0344,
+  "x1": 0.9625,
+  "y0": 0.015,
+  "y1": 0.92,
+  "borderBusy": 2.28,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/branding/damascas/09-signage-facade.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 11.77,
+  "W": 320,
+  "H": 175,
+  "ratio": 1.8251
+ },
+ "local:/work/ecommerce/site-the-healthy-sugar-company-mobile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0094,
+  "y1": 1,
+  "borderBusy": 9.75,
+  "W": 148,
+  "H": 320,
+  "ratio": 0.462
+ },
+ "local:/case-studies/vona/vona-meta-ad-gcc-placements.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0437,
+  "y1": 1,
+  "borderBusy": 5.56,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "local:/work/social/big-deals-instagram-feed.jpg": {
+  "x0": 0.2875,
+  "x1": 0.7094,
+  "y0": 0.075,
+  "y1": 0.9219,
+  "borderBusy": 0.89,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738043357/hilineLap_ricxmm.jpg": {
+  "x0": 0.1781,
+  "x1": 0.8219,
+  "y0": 0.2562,
+  "y1": 1,
+  "borderBusy": 2.18,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/clarix/clarix-home-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.02,
+  "y1": 0.97,
+  "borderBusy": 4.26,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/tasheel-moral-academy/presenter-reel-frame.webp": {
+  "x0": 0.0222,
+  "x1": 0.9722,
+  "y0": 0.1062,
+  "y1": 0.9656,
+  "borderBusy": 1.01,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "image:v1738043362/protienNutTab_c4qgfs.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 23.32,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738043356/accoundings2_j5m31v.jpg": {
+  "x0": 0,
+  "x1": 0.9594,
+  "y0": 0.2469,
+  "y1": 0.9437,
+  "borderBusy": 1.42,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/ai-videos/once-she-stitched.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.9844,
+  "borderBusy": 6.69,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "video:v1738043225/v-15_uqe0d4.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.1906,
+  "y1": 1,
+  "borderBusy": 2.55,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5626
+ },
+ "video:v1738043350/v-17_vnjpbl.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 5.7,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5626
+ },
+ "video:v1738043250/v-8_ebm9ju.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.3438,
+  "y1": 1,
+  "borderBusy": 4.2,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5626
+ },
+ "image:v1738042824/shine_jmekdf.png": {
+  "x0": 0.2875,
+  "x1": 0.7094,
+  "y0": 0.075,
+  "y1": 0.9219,
+  "borderBusy": 0.12,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738042823/kuruva_eygdl6.png": {
+  "x0": 0.2875,
+  "x1": 0.7094,
+  "y0": 0.075,
+  "y1": 0.9219,
+  "borderBusy": 0.12,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738042822/defzen_ybrrtb.png": {
+  "x0": 0.2875,
+  "x1": 0.7094,
+  "y0": 0.075,
+  "y1": 0.9219,
+  "borderBusy": 0.12,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738042821/blazeemco_phwwpy.png": {
+  "x0": 0.2875,
+  "x1": 0.7094,
+  "y0": 0.075,
+  "y1": 0.9219,
+  "borderBusy": 0.12,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738042781/1-01_qqjkhh.png": {
+  "x0": 0.1719,
+  "x1": 0.825,
+  "y0": 0.4313,
+  "y1": 0.5656,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738053383/2a_oqo7fn.png": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 10.39,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738053227/tea1_iuzve3.png": {
+  "x0": 0.0125,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.908,
+  "borderBusy": 2.53,
+  "W": 320,
+  "H": 250,
+  "ratio": 1.278
+ },
+ "image:v1738053037/kursii1_hae9o9.png": {
+  "x0": 0.2437,
+  "x1": 0.9781,
+  "y0": 0.4063,
+  "y1": 1,
+  "borderBusy": 1.87,
+  "W": 320,
+  "H": 224,
+  "ratio": 1.4286
+ },
+ "local:/work/ecommerce/site-the-healthy-sugar-company-product-mobile.webp": {
+  "x0": 0.0338,
+  "x1": 1,
+  "y0": 0.0094,
+  "y1": 1,
+  "borderBusy": 8.33,
+  "W": 148,
+  "H": 320,
+  "ratio": 0.462
+ },
+ "image:v1738042827/willmount_jfwehq.png": {
+  "x0": 0.2875,
+  "x1": 0.7094,
+  "y0": 0.075,
+  "y1": 0.9219,
+  "borderBusy": 0.12,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/ai-videos/comfort-with-a-view.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.8531,
+  "borderBusy": 3.56,
+  "W": 240,
+  "H": 320,
+  "ratio": 0.75
+ },
+ "local:/work/ecommerce/site-furnixr-mobile.webp": {
+  "x0": 0.0608,
+  "x1": 1,
+  "y0": 0.0219,
+  "y1": 1,
+  "borderBusy": 4.52,
+  "W": 148,
+  "H": 320,
+  "ratio": 0.462
+ },
+ "image:v1738043358/hilineMob_ytc9dj.jpg": {
+  "x0": 0.0094,
+  "x1": 0.9875,
+  "y0": 0.1969,
+  "y1": 0.9844,
+  "borderBusy": 2.08,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738043363/skymarkLap_sigdsf.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.1812,
+  "y1": 0.9344,
+  "borderBusy": 5.79,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/clarix/serp-best-college-for-work-integrated-bca-2026-10-02.webp": {
+  "x0": 0.0156,
+  "x1": 0.9812,
+  "y0": 0,
+  "y1": 0.9831,
+  "borderBusy": 1.24,
+  "W": 320,
+  "H": 237,
+  "ratio": 1.3521
+ },
+ "image:v1738053227/tea2_g58lw3.png": {
+  "x0": 0.3375,
+  "x1": 0.6625,
+  "y0": 0.328,
+  "y1": 0.672,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 250,
+  "ratio": 1.278
+ },
+ "image:v1738053227/tea4_gshhfd.png": {
+  "x0": 0.2313,
+  "x1": 0.7719,
+  "y0": 0.472,
+  "y1": 0.676,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 250,
+  "ratio": 1.278
+ },
+ "local:/clients/big-deals.png": {
+  "x0": 0.1031,
+  "x1": 0.925,
+  "y0": 0.199,
+  "y1": 0.7413,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 201,
+  "ratio": 1.5955
+ },
+ "local:/case-studies/xale/xale-feature-grid.webp": {
+  "x0": 0.0533,
+  "x1": 0.9385,
+  "y0": 0.0156,
+  "y1": 0.9688,
+  "borderBusy": 0.85,
+  "W": 244,
+  "H": 320,
+  "ratio": 0.7631
+ },
+ "local:/film/get-it-sorted-16x9.jpg": {
+  "x0": 0.0437,
+  "x1": 0.85,
+  "y0": 0.1667,
+  "y1": 0.8278,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/case-studies/vona/vona-meta-ad-opening-hook.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.9812,
+  "borderBusy": 5.96,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "local:/case-studies/branding/ynad-mount-resort/12-amenities.webp": {
+  "x0": 0.0313,
+  "x1": 0.7969,
+  "y0": 0.05,
+  "y1": 0.83,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/bosq/still-lime-chair-profile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 5.26,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "local:/saas-videos/xale-call-audit-ai.webp": {
+  "x0": 0.0547,
+  "x1": 0.9492,
+  "y0": 0.0406,
+  "y1": 1,
+  "borderBusy": 2.65,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/work/scroll/diyes-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 34.48,
+  "W": 64,
+  "H": 320,
+  "ratio": 0.1996
+ },
+ "local:/work/scroll/healthy-sugar-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 8.44,
+  "W": 113,
+  "H": 320,
+  "ratio": 0.3522
+ },
+ "local:/case-studies/reelsbuddy/leads.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 10.28,
+  "W": 320,
+  "H": 175,
+  "ratio": 1.8251
+ },
+ "local:/case-studies/zajel/zajel-customs-portal-login.webp": {
+  "x0": 0.0313,
+  "x1": 0.9063,
+  "y0": 0.0278,
+  "y1": 0.9,
+  "borderBusy": 0.17,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/saas-videos/xale-numbers-you-can-open.webp": {
+  "x0": 0.0547,
+  "x1": 0.9453,
+  "y0": 0.0406,
+  "y1": 1,
+  "borderBusy": 2.37,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "unsplash:https://images.unsplash.com/photo-1522125670776-3c7abb882bc2": {
+  "x0": 0,
+  "x1": 0.9437,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 5.67,
+  "W": 320,
+  "H": 214,
+  "ratio": 1.4981
+ },
+ "video:v1738043345/v-1_zqpsrn.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0875,
+  "y1": 0.9656,
+  "borderBusy": 0.84,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5626
+ },
+ "video:v1738043330/v-10_fcsmpn.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 14.47,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5626
+ },
+ "video:v1738043306/v-11_lh5t06.jpg": {
+  "x0": 0.1611,
+  "x1": 0.8722,
+  "y0": 0.1812,
+  "y1": 0.8031,
+  "borderBusy": 0.1,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5626
+ },
+ "video:v1738043316/v-3_cyx8bx.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 21.28,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5626
+ },
+ "video:v1738043323/v-13_q2lm0k.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 17.83,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5626
+ },
+ "video:v1738043333/v-14_mce5dt.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0437,
+  "y1": 0.8875,
+  "borderBusy": 2.7,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5626
+ },
+ "local:/ai-videos/every-city-has-its-rhythm.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 8.13,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/ai-videos/escape-to-the-hills.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 15.33,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "local:/work/scroll/xale-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 7.87,
+  "W": 54,
+  "H": 320,
+  "ratio": 0.1695
+ },
+ "local:/work/scroll/clarix-bca-trivandrum-mobile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.9688,
+  "borderBusy": 24.96,
+  "W": 35,
+  "H": 320,
+  "ratio": 0.1082
+ },
+ "local:/work/scroll/zajel-mobile-d42ca4c3573eeaa6cf1d.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 19.06,
+  "W": 35,
+  "H": 320,
+  "ratio": 0.1089
+ },
+ "local:/work/scroll/zajel-mobile-bar-ff64a07e11aca0cbb992.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 12.1,
+  "W": 320,
+  "H": 85,
+  "ratio": 3.75
+ },
+ "local:/work/scroll/furnixr-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.9625,
+  "borderBusy": 13.34,
+  "W": 73,
+  "H": 320,
+  "ratio": 0.2268
+ },
+ "image:v1738040756/protienNutMob_tmqjih.jpg": {
+  "x0": 0.0531,
+  "x1": 0.8594,
+  "y0": 0.1625,
+  "y1": 1,
+  "borderBusy": 2.72,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "unsplash:https://images.unsplash.com/photo-1654673285799-272434e0ef00": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0708,
+  "y1": 1,
+  "borderBusy": 14.39,
+  "W": 320,
+  "H": 240,
+  "ratio": 1.3333
+ },
+ "unsplash:https://images.unsplash.com/photo-1611577810610-642f8ac05c32": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.1121,
+  "y1": 1,
+  "borderBusy": 10.17,
+  "W": 320,
+  "H": 214,
+  "ratio": 1.4981
+ },
+ "local:/case-studies/xale/serp-best-academy-crm-2026-10-07.webp": {
+  "x0": 0,
+  "x1": 0.9875,
+  "y0": 0.0152,
+  "y1": 0.9746,
+  "borderBusy": 1.56,
+  "W": 320,
+  "H": 197,
+  "ratio": 1.6271
+ },
+ "local:/case-studies/branding/tbj/04-clear-space.webp": {
+  "x0": 0,
+  "x1": 0.9812,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 7.74,
+  "W": 320,
+  "H": 207,
+  "ratio": 1.5434
+ },
+ "local:/work/scroll/reelsbuddy-desktop-2x.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.9875,
+  "borderBusy": 2.86,
+  "W": 90,
+  "H": 320,
+  "ratio": 0.2813
+ },
+ "local:/work/scroll/reelsbuddy-mobile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.9719,
+  "borderBusy": 16.53,
+  "W": 45,
+  "H": 320,
+  "ratio": 0.1392
+ },
+ "local:/case-studies/xale/xale-hyderabad-location-page.webp": {
+  "x0": 0.0813,
+  "x1": 0.9156,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 8,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/branding/damascas/10-uniform.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 13.05,
+  "W": 320,
+  "H": 205,
+  "ratio": 1.5584
+ },
+ "image:v1738043359/moto_sjmscf.jpg": {
+  "x0": 0.1469,
+  "x1": 0.8531,
+  "y0": 0.1906,
+  "y1": 0.8562,
+  "borderBusy": 0.91,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/blog/covers/digital-marketing-cost-kerala.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 29.34,
+  "W": 320,
+  "H": 213,
+  "ratio": 1.5
+ },
+ "local:/blog/covers/local-seo-calicut-google-map-pack.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0708,
+  "y1": 1,
+  "borderBusy": 11.86,
+  "W": 320,
+  "H": 240,
+  "ratio": 1.3333
+ },
+ "local:/work/scroll/healthy-sugar-mobile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.975,
+  "borderBusy": 15.05,
+  "W": 40,
+  "H": 320,
+  "ratio": 0.1264
+ },
+ "local:/film/get-it-sorted-16x9.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "video:v1738043327/v-9_pyh67y.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 10.76,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/ai-videos/every-city-has-its-rhythm.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/ai-videos/a-divine-visit.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/ai-videos/escape-to-the-hills.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/film/get-it-sorted-4x5.jpg": {
+  "x0": 0.0547,
+  "x1": 0.9414,
+  "y0": 0.15,
+  "y1": 0.8469,
+  "borderBusy": 0,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/ai-videos/lounge-chair-in-the-round.webp": {
+  "x0": 0.1556,
+  "x1": 0.8444,
+  "y0": 0.3156,
+  "y1": 0.6625,
+  "borderBusy": 0.04,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "local:/film/get-it-sorted-4x5.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/ai-videos/time-changes-comfort-remains.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/ai-videos/once-she-stitched.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/ai-videos/lounge-chair-in-the-round.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/case-studies/diyes/diyes-popup-form-desktop.webp": {
+  "x0": 0.1406,
+  "x1": 0.9844,
+  "y0": 0.185,
+  "y1": 0.975,
+  "borderBusy": 0.54,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/saas-videos/xale-whatsapp-automation.webp": {
+  "x0": 0.0508,
+  "x1": 0.9414,
+  "y0": 0.0406,
+  "y1": 1,
+  "borderBusy": 2.51,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/case-studies/reelsbuddy/reports.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 11.23,
+  "W": 320,
+  "H": 145,
+  "ratio": 2.212
+ },
+ "image:v1738041273/perphomance_hgrxxe.png": {
+  "x0": 0,
+  "x1": 0.9281,
+  "y0": 0,
+  "y1": 0.8125,
+  "borderBusy": 3.88,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/work/scroll/clarix-mobile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 34.03,
+  "W": 34,
+  "H": 320,
+  "ratio": 0.1073
+ },
+ "local:/blog/covers/ramadan-marketing-strategy.webp": {
+  "x0": 0.6156,
+  "x1": 0.9375,
+  "y0": 0.1717,
+  "y1": 0.9141,
+  "borderBusy": 0.52,
+  "W": 320,
+  "H": 198,
+  "ratio": 1.6162
+ },
+ "video:v1738043333/v-2_rip9h6.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 11.53,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/work/scroll/yesjay-mobile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 13.17,
+  "W": 35,
+  "H": 320,
+  "ratio": 0.1081
+ },
+ "local:/case-studies/zajel/zajel-app-home.webp": {
+  "x0": 0.0468,
+  "x1": 1,
+  "y0": 0.0281,
+  "y1": 0.9625,
+  "borderBusy": 4.24,
+  "W": 171,
+  "H": 320,
+  "ratio": 0.5333
+ },
+ "local:/case-studies/zajel/zajel-app-track.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 7.94,
+  "W": 171,
+  "H": 320,
+  "ratio": 0.5333
+ },
+ "unsplash:https://images.unsplash.com/photo-1551836022-8b2858c9c69b": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.9299,
+  "borderBusy": 7.32,
+  "W": 320,
+  "H": 214,
+  "ratio": 1.4981
+ },
+ "local:/case-studies/branding/clarix-education/11-app-mockup.webp": {
+  "x0": 0.0625,
+  "x1": 0.8313,
+  "y0": 0.0777,
+  "y1": 1,
+  "borderBusy": 0.63,
+  "W": 320,
+  "H": 206,
+  "ratio": 1.5534
+ },
+ "image:v1738042793/1-16_izfoqj.png": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 3.97,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/blog/covers/branding-cost-india.webp": {
+  "x0": 0.2437,
+  "x1": 1,
+  "y0": 0.4063,
+  "y1": 0.9286,
+  "borderBusy": 1.31,
+  "W": 320,
+  "H": 224,
+  "ratio": 1.4286
+ },
+ "local:/blog/covers/rebrand-vs-refresh.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.2469,
+  "y1": 1,
+  "borderBusy": 23.37,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/blog/covers/packaging-design-kerala-gulf-1.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0813,
+  "y1": 0.9,
+  "borderBusy": 1.85,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/blog/covers/packaging-design-kerala-gulf-2.webp": {
+  "x0": 0.0563,
+  "x1": 0.9031,
+  "y0": 0.076,
+  "y1": 1,
+  "borderBusy": 1.15,
+  "W": 320,
+  "H": 250,
+  "ratio": 1.28
+ },
+ "image:v1738053233/tea7_et5mtt.png": {
+  "x0": 0.0563,
+  "x1": 0.9031,
+  "y0": 0.076,
+  "y1": 1,
+  "borderBusy": 1.62,
+  "W": 320,
+  "H": 250,
+  "ratio": 1.278
+ },
+ "local:/blog/covers/website-development-cost-kerala.webp": {
+  "x0": 0.1844,
+  "x1": 0.8219,
+  "y0": 0.2562,
+  "y1": 1,
+  "borderBusy": 1.27,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "unsplash:https://images.unsplash.com/photo-1682962232755-f1d051ddb638": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 7.67,
+  "W": 320,
+  "H": 214,
+  "ratio": 1.4981
+ },
+ "unsplash:https://images.unsplash.com/photo-1785682117346-4b114502e9b8": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 21.59,
+  "W": 213,
+  "H": 320,
+  "ratio": 0.6667
+ },
+ "unsplash:https://images.unsplash.com/photo-1593733925160-6f78dc0be8b6": {
+  "x0": 0,
+  "x1": 0.8781,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 4.13,
+  "W": 320,
+  "H": 214,
+  "ratio": 1.4981
+ },
+ "unsplash:https://images.unsplash.com/photo-1572721546624-05bf65ad7679": {
+  "x0": 0.2406,
+  "x1": 0.8313,
+  "y0": 0.2,
+  "y1": 1,
+  "borderBusy": 1.38,
+  "W": 320,
+  "H": 240,
+  "ratio": 1.3333
+ },
+ "unsplash:https://images.unsplash.com/photo-1645538165779-81d7f49baa6f": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 10.13,
+  "W": 320,
+  "H": 210,
+  "ratio": 1.5209
+ },
+ "image:v1738042799/1-29_qeimc2.png": {
+  "x0": 0.0437,
+  "x1": 0.9156,
+  "y0": 0.1938,
+  "y1": 0.8781,
+  "borderBusy": 0.3,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738042798/1-27_qr5ifw.png": {
+  "x0": 0.1219,
+  "x1": 0.8906,
+  "y0": 0.3312,
+  "y1": 0.7781,
+  "borderBusy": 0.15,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/vona/vona-meta-ad-admissions-open.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.05,
+  "y1": 1,
+  "borderBusy": 3.16,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "local:/case-studies/luxart/luxart-meta-ad-library-2026-09-30.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0151,
+  "y1": 1,
+  "borderBusy": 7.5,
+  "W": 320,
+  "H": 199,
+  "ratio": 1.6054
+ },
+ "local:/work/scroll/luxart-mobile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.9875,
+  "borderBusy": 22.32,
+  "W": 37,
+  "H": 320,
+  "ratio": 0.116
+ },
+ "local:/saas-videos/xale-product-tour.webp": {
+  "x0": 0.0352,
+  "x1": 0.9727,
+  "y0": 0.0406,
+  "y1": 1,
+  "borderBusy": 1.31,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/saas-videos/xale-ads-never-the-problem.webp": {
+  "x0": 0.0195,
+  "x1": 0.9336,
+  "y0": 0.0437,
+  "y1": 1,
+  "borderBusy": 1.59,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/saas-videos/xale-42-hours.webp": {
+  "x0": 0.0547,
+  "x1": 0.9141,
+  "y0": 0.0406,
+  "y1": 1,
+  "borderBusy": 1.05,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/saas-videos/xale-one-student-three-people.webp": {
+  "x0": 0.0391,
+  "x1": 0.9414,
+  "y0": 0.05,
+  "y1": 1,
+  "borderBusy": 0.57,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/saas-videos/xale-staff-whatsapp-group.webp": {
+  "x0": 0.0547,
+  "x1": 0.9414,
+  "y0": 0.0406,
+  "y1": 1,
+  "borderBusy": 1.62,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/saas-videos/xale-three-universities.webp": {
+  "x0": 0.0391,
+  "x1": 0.9414,
+  "y0": 0.0437,
+  "y1": 1,
+  "borderBusy": 0.58,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/saas-videos/xale-why-niche.webp": {
+  "x0": 0.0469,
+  "x1": 0.9414,
+  "y0": 0.0437,
+  "y1": 1,
+  "borderBusy": 0.72,
+  "W": 256,
+  "H": 320,
+  "ratio": 0.8
+ },
+ "local:/work/scroll/xale-mobile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 18.22,
+  "W": 43,
+  "H": 320,
+  "ratio": 0.1355
+ },
+ "local:/saas-videos/xale-call-audit-ai.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/saas-videos/xale-ads-never-the-problem.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/saas-videos/xale-whatsapp-automation.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/saas-videos/xale-numbers-you-can-open.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/saas-videos/xale-42-hours.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/saas-videos/xale-one-student-three-people.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/saas-videos/xale-staff-whatsapp-group.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/saas-videos/xale-three-universities.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/saas-videos/xale-why-niche.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/saas-videos/xale-product-tour.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/case-studies/xale/serp-best-study-abroad-industry-crm-2026-10-02.webp": {
+  "x0": 0.0156,
+  "x1": 0.9812,
+  "y0": 0.0292,
+  "y1": 0.9766,
+  "borderBusy": 0.78,
+  "W": 320,
+  "H": 171,
+  "ratio": 1.8677
+ },
+ "local:/case-studies/clarix/serp-best-bca-colleges-in-kerala-2026-10-02.webp": {
+  "x0": 0.0156,
+  "x1": 0.9812,
+  "y0": 0,
+  "y1": 0.9695,
+  "borderBusy": 3,
+  "W": 320,
+  "H": 131,
+  "ratio": 2.4365
+ },
+ "local:/case-studies/xale/serp-best-edtech-industry-crm-2026-10-02.webp": {
+  "x0": 0.0156,
+  "x1": 0.9812,
+  "y0": 0,
+  "y1": 0.9808,
+  "borderBusy": 0.89,
+  "W": 320,
+  "H": 208,
+  "ratio": 1.5385
+ },
+ "local:/case-studies/clarix/serp-best-bba-colleges-in-kerala-2026-10-02.webp": {
+  "x0": 0.0156,
+  "x1": 0.9812,
+  "y0": 0,
+  "y1": 0.9773,
+  "borderBusy": 0.96,
+  "W": 320,
+  "H": 176,
+  "ratio": 1.8182
+ },
+ "local:/blog/covers/how-to-choose-digital-marketing-agency.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 5.93,
+  "W": 320,
+  "H": 213,
+  "ratio": 1.5
+ },
+ "local:/case-studies/branding/damascas/14-social.webp": {
+  "x0": 0.0906,
+  "x1": 0.825,
+  "y0": 0.1902,
+  "y1": 0.8341,
+  "borderBusy": 0.51,
+  "W": 320,
+  "H": 205,
+  "ratio": 1.5584
+ },
+ "video:v1738043335/v-6_tcib28.jpg": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 15.73,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/blog/covers/instagram-marketing-restaurants-kerala.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 4,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/xale/xale-whatsapp-crm-section.webp": {
+  "x0": 0.0969,
+  "x1": 0.825,
+  "y0": 0.038,
+  "y1": 1,
+  "borderBusy": 3.92,
+  "W": 320,
+  "H": 158,
+  "ratio": 2.0253
+ },
+ "video:v1738043333/v-2_rip9h6.mp4": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 11.53,
+  "W": 320,
+  "H": 180,
+  "ratio": 1.7778
+ },
+ "local:/case-studies/yesjay/yesjay-site-home-390-skyline.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0156,
+  "y1": 0.9656,
+  "borderBusy": 3.57,
+  "W": 148,
+  "H": 320,
+  "ratio": 0.462
+ },
+ "local:/work/scroll/luxart-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 4.53,
+  "W": 98,
+  "H": 320,
+  "ratio": 0.3055
+ },
+ "local:/case-studies/luxart/luxart-site-project-1440.webp": {
+  "x0": 0.0656,
+  "x1": 0.9313,
+  "y0": 0.0329,
+  "y1": 0.9812,
+  "borderBusy": 5.23,
+  "W": 320,
+  "H": 213,
+  "ratio": 1.5
+ },
+ "image:v1738042789/1-03_dz0qgq.png": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 15.27,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/xale/xale-best-study-abroad-crm-page.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.965,
+  "borderBusy": 2.57,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "image:v1738053388/2-012_nbrmz2.png": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.025,
+  "y1": 1,
+  "borderBusy": 8.69,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/work/scroll/reelsbuddy-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 0.9875,
+  "borderBusy": 2.73,
+  "W": 90,
+  "H": 320,
+  "ratio": 0.2814
+ },
+ "local:/film/get-it-sorted-16x9-720.mp4": {
+  "error": "Error: Input buffer contains unsupported image format"
+ },
+ "local:/case-studies/vona/vona-meta-ad-mentors-real-projects.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 5.23,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "local:/case-studies/skymark/site-home-mobile.webp": {
+  "x0": 0.027,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 3.58,
+  "W": 148,
+  "H": 320,
+  "ratio": 0.462
+ },
+ "local:/case-studies/bosq/still-red-chair-front.webp": {
+  "x0": 0.1,
+  "x1": 0.8944,
+  "y0": 0.2531,
+  "y1": 0.9281,
+  "borderBusy": 0.08,
+  "W": 180,
+  "H": 320,
+  "ratio": 0.5627
+ },
+ "local:/blog/covers/indian-brands-launch-uae.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 11.56,
+  "W": 320,
+  "H": 240,
+  "ratio": 1.3333
+ },
+ "local:/case-studies/branding/ynad-mount-resort/09-business-card.webp": {
+  "x0": 0.0313,
+  "x1": 0.925,
+  "y0": 0.075,
+  "y1": 0.85,
+  "borderBusy": 0.06,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "local:/case-studies/branding/ynad-mount-resort/10-signage.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 18.73,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "image:v1738042795/1-22_yovydo.png": {
+  "x0": 0.3375,
+  "x1": 0.7969,
+  "y0": 0.1344,
+  "y1": 0.85,
+  "borderBusy": 0.68,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738053228/tea6_ep4cvl.png": {
+  "x0": 0.35,
+  "x1": 0.6438,
+  "y0": 0.128,
+  "y1": 0.856,
+  "borderBusy": 0.18,
+  "W": 320,
+  "H": 250,
+  "ratio": 1.278
+ },
+ "image:v1738053037/kursii3_cadqoq.png": {
+  "x0": 0.0563,
+  "x1": 0.725,
+  "y0": 0.2054,
+  "y1": 0.8125,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 224,
+  "ratio": 1.4286
+ },
+ "image:v1738042786/1-13_ypbmi6.png": {
+  "x0": 0.2125,
+  "x1": 0.7844,
+  "y0": 0.4219,
+  "y1": 0.575,
+  "borderBusy": 0,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/work/ecommerce/site-the-healthy-sugar-company-collection-desktop.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 7.75,
+  "W": 320,
+  "H": 200,
+  "ratio": 1.6
+ },
+ "image:v1738042790/1-14_shsscr.png": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0813,
+  "y1": 0.9,
+  "borderBusy": 2,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738042822/evergreen_e5jdiq.png": {
+  "x0": 0.2875,
+  "x1": 0.7094,
+  "y0": 0.075,
+  "y1": 0.9219,
+  "borderBusy": 0.12,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/branding/tagus-global/11-fleet.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 20.42,
+  "W": 320,
+  "H": 206,
+  "ratio": 1.5534
+ },
+ "local:/case-studies/branding/tbj/08-business-cards.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 7.27,
+  "W": 320,
+  "H": 207,
+  "ratio": 1.5434
+ },
+ "local:/case-studies/branding/tagus-global/10-facade-signage.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 8.05,
+  "W": 320,
+  "H": 206,
+  "ratio": 1.5534
+ },
+ "local:/case-studies/branding/tbj/09-gig-poster.webp": {
+  "x0": 0.0187,
+  "x1": 0.9531,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 7.68,
+  "W": 320,
+  "H": 207,
+  "ratio": 1.5434
+ },
+ "image:v1738053036/kursii8_nuaaov.png": {
+  "x0": 0.0563,
+  "x1": 0.7937,
+  "y0": 0.058,
+  "y1": 0.8259,
+  "borderBusy": 0.16,
+  "W": 320,
+  "H": 224,
+  "ratio": 1.4286
+ },
+ "image:v1738042797/1-26_dioxjj.png": {
+  "x0": 0.1437,
+  "x1": 0.8438,
+  "y0": 0.3312,
+  "y1": 0.7781,
+  "borderBusy": 0.14,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "image:v1738042792/1-15_rloxjo.png": {
+  "x0": 0,
+  "x1": 0.7969,
+  "y0": 0.1375,
+  "y1": 1,
+  "borderBusy": 5.23,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ },
+ "local:/case-studies/branding/damascas/13-teaser-poster.webp": {
+  "x0": 0.1375,
+  "x1": 0.8531,
+  "y0": 0.039,
+  "y1": 1,
+  "borderBusy": 1.07,
+  "W": 320,
+  "H": 205,
+  "ratio": 1.5584
+ },
+ "local:/case-studies/diyes/diyes-programs-desktop.webp": {
+  "x0": 0.0489,
+  "x1": 0.9457,
+  "y0": 0.05,
+  "y1": 0.95,
+  "borderBusy": 0,
+  "W": 184,
+  "H": 320,
+  "ratio": 0.5742
+ },
+ "local:/case-studies/clarix/clarix-college-profile.webp": {
+  "x0": 0,
+  "x1": 1,
+  "y0": 0.0171,
+  "y1": 0.96,
+  "borderBusy": 13.78,
+  "W": 320,
+  "H": 175,
+  "ratio": 1.8251
+ },
+ "image:v1738043366/skymarkMob_totqdl.jpg": {
+  "x0": 0.0094,
+  "x1": 1,
+  "y0": 0,
+  "y1": 1,
+  "borderBusy": 4.93,
+  "W": 320,
+  "H": 320,
+  "ratio": 1
+ }
+}

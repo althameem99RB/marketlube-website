@@ -16,6 +16,7 @@
  * - `founderChecks` lists what the founder still has to confirm (not rendered).
  */
 import type { IndustrySlug, ServiceSlug } from "@/content/types";
+import type { Keep } from "@/lib/fit";
 
 export type BrandPageRole =
   | "cover"
@@ -40,6 +41,11 @@ export type BrandPage = {
   redacted?: string;
   /** exported but kept off the page (e.g. a typo'd label) */
   hide?: boolean;
+  /**
+   * The cover's part that must stay whole in a tile, as fractions [x0, y0, x1, y1]: its wordmark and title,
+   * not the whole page (crop fix, work plan 2.5; src/lib/fit.ts). Set on every cover page.
+   */
+  keep?: Keep;
 };
 
 export type BrandSwatch = {
@@ -189,7 +195,7 @@ const damascas: BrandStudy = {
     "Social posts and stories",
   ],
   pages: [
-    { src: `${dir("damascas")}/01-cover.webp`, width: 2000, height: 1285, role: "cover", caption: "The Damascas emblem, embossed in gold on Deep Teal." },
+    { src: `${dir("damascas")}/01-cover.webp`, width: 2000, height: 1285, role: "cover", keep: [0.33, 0.27, 0.67, 0.68] /* the emblem */, caption: "The Damascas emblem, embossed in gold on Deep Teal." },
     { src: `${dir("damascas")}/02-logo-primary.webp`, width: 2000, height: 1285, role: "logo", caption: "Primary logo: the emblem over the wordmark and 'The Art of Worldly Dining', Champagne Gold on Deep Teal." },
     { src: `${dir("damascas")}/03-logo-concept.webp`, width: 1500, height: 1680, role: "construction", caption: "Logo concept: the Wave of the Arabian Sea rises into the Fire of Malabar kitchens and settles into a Chef's Cap." },
     { src: `${dir("damascas")}/04-logo-secondary.webp`, width: 2000, height: 1285, role: "logo", caption: "The horizontal lockup in both brand colourways." },
@@ -285,7 +291,7 @@ const ynad: BrandStudy = {
     "Restaurant napkins",
   ],
   pages: [
-    { src: `${dir("ynad-mount-resort")}/01-cover.webp`, width: 1800, height: 1125, role: "cover", caption: "The guidelines cover: an oversized outline of the mark over the pattern, on Forest Green." },
+    { src: `${dir("ynad-mount-resort")}/01-cover.webp`, width: 1800, height: 1125, role: "cover", keep: [0.25, 0.58, 0.75, 0.88] /* the title block under the outline mark */, caption: "The guidelines cover: an oversized outline of the mark over the pattern, on Forest Green." },
     { src: `${dir("ynad-mount-resort")}/02-logo.webp`, width: 1800, height: 1125, role: "logo", caption: "The primary lockup: six interlocking Ys above a hand-drawn \"ynad\" with a Burnt Orange Y." },
     { src: `${dir("ynad-mount-resort")}/03-construction.webp`, width: 1800, height: 1125, role: "construction", caption: "How the mark is built: the Y, the ring of connected forms, and strokes drawn from the Edakkal cave carvings." },
     { src: `${dir("ynad-mount-resort")}/04-logo-lockups.webp`, width: 1800, height: 1125, role: "logo", caption: "Horizontal lockups: primary in green and silver, secondary in burnt orange and sand." },
@@ -382,7 +388,7 @@ const tagus: BrandStudy = {
     "Company seal and stamp",
   ],
   pages: [
-    { src: `${dir("tagus-global")}/01-cover.webp`, width: 1800, height: 1157, role: "cover", caption: "The system at full scale: façade lettering, trailer livery, cards, an embossed gold mark, a billboard and a container (mockups).", redacted: "Business card contact line blurred" },
+    { src: `${dir("tagus-global")}/01-cover.webp`, width: 1800, height: 1157, role: "cover", keep: [0.1, 0.1, 0.9, 0.9] /* a collage: its middle 80% */, caption: "The system at full scale: façade lettering, trailer livery, cards, an embossed gold mark, a billboard and a container (mockups).", redacted: "Business card contact line blurred" },
     { src: `${dir("tagus-global")}/02-logo.webp`, width: 1800, height: 1157, role: "logo", caption: "Primary lockup: the mark and the Tagus Global wordmark in At-Turaif Gold on Najd Forest." },
     { src: `${dir("tagus-global")}/03-construction.webp`, width: 1800, height: 1157, role: "construction", caption: "The mark is drawn from concentric circles, a globe carved with a T, and the lockup sits on a measured grid." },
     { src: `${dir("tagus-global")}/04-sub-brands.webp`, width: 1800, height: 1157, role: "logo", caption: "One master brand for three divisions: Freight & Logistics, Travel & Holidays and Facility Management share the mark with a spaced descriptor." },
@@ -468,7 +474,7 @@ const clarix: BrandStudy = {
     "DL envelopes",
   ],
   pages: [
-    { src: `${dir("clarix-education")}/01-cover.webp`, width: 1800, height: 1157, role: "cover", caption: "The stepped \"r\" icon in its rounded frame, with the Clarix mascot on brand purple." },
+    { src: `${dir("clarix-education")}/01-cover.webp`, width: 1800, height: 1157, role: "cover", keep: [0.05, 0.25, 0.95, 0.94] /* the icon, the mascot and both title lines (0.09 to 0.91 across, to 0.90 down), with the 3% a fit may give to spare */, caption: "The stepped \"r\" icon in its rounded frame, with the Clarix mascot on brand purple." },
     { src: `${dir("clarix-education")}/02-logo.webp`, width: 1800, height: 1157, role: "logo", caption: "The primary lockup: \"clarix\" in Clarix Purple, EDUCATION spaced beneath, on white." },
     { src: `${dir("clarix-education")}/03-logo-reversed.webp`, width: 1800, height: 1157, role: "logo", caption: "The same lockup reversed to white on Clarix Purple." },
     { src: `${dir("clarix-education")}/04-construction.webp`, width: 1800, height: 1157, role: "construction", caption: "Logo grid: the word boxed on its x-height, with square corner modules setting the clear space." },
@@ -562,7 +568,7 @@ const tbj: BrandStudy = {
     "Stage LED screen",
   ],
   pages: [
-    { src: `${dir("tbj")}/01-cover.webp`, width: 1800, height: 1168, role: "cover", caption: "The cover: the full name in the heavy condensed headline face over the star grid, beside a green-duotone stage shot." },
+    { src: `${dir("tbj")}/01-cover.webp`, width: 1800, height: 1168, role: "cover", keep: [0.03, 0.05, 0.9, 0.9] /* the small cover label at the top left (from 0.065 across, 0.089 down), the headline name and the stage shot */, caption: "The cover: the full name in the heavy condensed headline face over the star grid, beside a green-duotone stage shot." },
     { src: `${dir("tbj")}/02-logo.webp`, width: 1800, height: 1168, role: "logo", caption: "Primary logo: a forward-slanted TBJ monogram, the B's bowl cut into a bull's head and a four-point spark between B and J." },
     { src: `${dir("tbj")}/03-logo-variants.webp`, width: 1800, height: 1168, role: "logo", caption: "Secondary usage: cream on charcoal and green on cream, above black-and-white stage photography." },
     { src: `${dir("tbj")}/04-clear-space.webp`, width: 1800, height: 1168, role: "construction", caption: "The clear-space grid around the monogram, beside black-and-white live photography." },
@@ -659,7 +665,7 @@ const welt: BrandStudy = {
   ],
   applications: ["Campaign key visual", "Business card", "Entrance signage"],
   pages: [
-    { src: `${dir("welt-international")}/01-cover.webp`, width: 2000, height: 1125, role: "cover", caption: "The proposed lockup: a custom WELT wordmark on deep navy, with a single gold wing for the T." },
+    { src: `${dir("welt-international")}/01-cover.webp`, width: 2000, height: 1125, role: "cover", keep: [0.33, 0.4, 0.67, 0.62] /* the wordmark */, caption: "The proposed lockup: a custom WELT wordmark on deep navy, with a single gold wing for the T." },
     { src: `${dir("welt-international")}/02-logo-mark.webp`, width: 1600, height: 1600, role: "logo", caption: "The symbol on its own: a gold wing on a white stem makes the T." },
     { src: `${dir("welt-international")}/03-construction.webp`, width: 2000, height: 1125, role: "construction", caption: "How the mark reads: a plane facing forward, an open book and a graduate with arms raised in a V." },
     { src: `${dir("welt-international")}/04-symbolism.webp`, width: 2000, height: 325, role: "devices", caption: "The three ideas behind the mark, in the proposal's own words: global journeys, learning, and a confident career ahead." },

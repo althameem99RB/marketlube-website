@@ -2,7 +2,7 @@
  * About — the story. The first paragraph of `aboutStory` is set large as
  * a plain editorial statement; the rest sits beside the whole team at Onam
  * 2026 (our own photo, so no credit line). Marketlube's own numbers
- * (site.stats, never invented) close it as a flat colour wall.
+ * (ownStats, content/stats.ts, never invented) close it as a flat colour wall.
  * Phones: the lead statement and the numbers stay; the photo and the rest
  * of the story fold under one "Read the full story" row (native <details>,
  * still in the HTML). From sm up the fold is always open and its row is

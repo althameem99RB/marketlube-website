@@ -151,8 +151,10 @@ export const industriesPart1: Industry[] = [
     tagline: "Education.",
     summary:
       "Marketlube is an education and academy marketing agency in Calicut for schools, colleges, academies, coaching centres and study-abroad consultancies across Kerala and India. One team makes the creatives and videos, builds the website and landing pages, runs Meta and Google ads and SEO, and puts every enquiry in Xale, the AI-powered CRM built by the team behind Marketlube, or in the CRM you already use. We time campaigns to results and intakes, and judge them by admissions, not clicks.",
-    // the academy rewrite above (title, H1, capsule, the fifth challenge, two FAQs, video production)
-    updated: "2026-10-07",
+    // 8 Oct 2026: an oil and gas training institute (Drillshore Academy) and our first tuition client
+    // (Zealous Learning) join the academies FAQ (their case studies, push 21).
+    // 7 Oct 2026: the academy rewrite above (title, H1, capsule, the fifth challenge, two FAQs, video production)
+    updated: "2026-10-08",
     challenges: [
       { title: "Admissions happen in narrow windows", body: "Plus-two, NEET and KEAM results land between May and July, and study-abroad demand bunches months ahead of the September and January intakes. Miss the window and a year of leads goes to whoever was already running." },
       { title: "Two buyers, one decision", body: "The student scrolls Reels. The parent, often working in the Gulf, pays the fee and asks about results, hostels and refunds. Creative that speaks to only one of them stalls at the counselling desk." },
@@ -187,7 +189,7 @@ export const industriesPart1: Industry[] = [
       // hiring questions (no FAQPage markup): the academy scope and the one-team offer, 7 Oct 2026
       {
         question: "Do you market academies and coaching centres too?",
-        answer: "Yes. Our published education work covers an online academy (TasHeel Moral Academy), a new design school (VONA School of Design), a college-guidance brand (Clarix Education), a study-abroad consultancy (Skymark Education) and a Cambridge school (DiYES International). For coaching centres and skill academies, from entrance and PSC coaching to OET, IELTS, German, ACCA and aviation courses, the plan runs to each exam's calendar and each batch's start date.",
+        answer: "Yes. Our published education work covers an online academy (TasHeel Moral Academy), a new design school (VONA School of Design), an oil and gas training institute (Drillshore Academy), a college-guidance brand (Clarix Education), a study-abroad consultancy (Skymark Education), a Cambridge school (DiYES International) and a tuition brand for classes 5 to 12 (Zealous Learning). For coaching centres and skill academies, from entrance and PSC coaching to OET, IELTS, German, ACCA and aviation courses, the plan runs to each exam's calendar and each batch's start date.",
         link: { text: "coaching centres and skill academies", href: "/blog/coaching-centre-marketing-strategy" },
       },
       {

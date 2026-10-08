@@ -182,6 +182,10 @@ const EXCLUDE = new Set<MediaKey>([
   "bosqFilmGrey",
   "tejoriFlakeStat",
   "tejoriOilStats",
+  // Drillshore Academy's own Instagram profile in a phone (the case study's cover and its /work card): only two of
+  // the twelve reels on it are among the ten the founder sent, so it never rides a feed as our work until he says
+  // every reel there is ours (DS-4; TasHeel's rule). The study's slides below are frames of the reels we made
+  "drillshoreIgReels",
 ]);
 
 const CATEGORY_CRAFT: Record<ProjectCategory, Craft> = {
@@ -380,6 +384,14 @@ const CASE_SLIDES_INTERIM: Record<string, [file: string, craft: Craft, flag?: "o
   // TasHeel Moral Academy (30 Sep 2026): a frame from the presenter reels we shot and edited on a studio
   // set (founder: videos, organic content creation); never the account's own profile or grid captures
   "tasheel-moral-academy": [["presenter-reel-frame.webp", "video", "own"]],
+  // Drillshore Academy (8 Oct 2026): the posters of the reels we made, never its Instagram capture (EXCLUDE).
+  // "ads" for reels 10 and 06, which ran as Meta ads (Meta's Ad Library, 7 Oct 2026); "video" for 08 and 03
+  "drillshore-academy": [
+    ["drillshore-reel-offshore-programme.webp", "ads"],
+    ["drillshore-reel-plus-two-results.webp", "video"],
+    ["drillshore-reel-classroom.webp", "ads"],
+    ["drillshore-reel-offline-classes.webp", "video"],
+  ],
 };
 
 /** A "google" piece's words: a crop of a real Google search showing the client's page (SEO proof) */
@@ -532,6 +544,14 @@ function imagesWhere(obj: unknown, test: (src: string) => boolean, out = new Map
   return out;
 }
 
+/**
+ * A phone capture of a page (a screen craft under 0.6:1: the stores', Skymark's, Luxart's, Clarix's, DiYES's
+ * and ReelsBuddy's mobile captures) keeps its header and logo when a card crops it: drawn from the top
+ * (crop audit, 7 Oct 2026). Reels and ads of the same shape keep their own focus.
+ */
+const SCREEN_CRAFTS: ReadonlySet<Craft> = new Set(["website", "store", "seo", "ui", "app", "software", "crm"]);
+const captureFocus = (craft: Craft, ratio: number) => (SCREEN_CRAFTS.has(craft) && ratio < 0.6 ? "50% 0%" : undefined);
+
 /** Only an ISO date: anything else sorts as very old */
 const iso = (d: string | undefined, fallback: string) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : fallback);
 
@@ -586,8 +606,8 @@ export function library(): WorkSlide[] {
         mediaKey: art.key,
         title: p.title,
         match: CATEGORY_CRAFT[p.category] === craft,
-        // a desktop site screenshot keeps its logo corner when a card crops it (media.ts `position`)
-        ...(item.position ? { focus: item.position } : {}),
+        // a desktop site screenshot keeps its logo corner when a card crops it (media.ts `position`), a phone capture its top
+        ...(item.position ? { focus: item.position } : video || !captureFocus(craft, item.ratio) ? {} : { focus: captureFocus(craft, item.ratio) }),
       });
     }
   });
@@ -696,7 +716,7 @@ export function library(): WorkSlide[] {
         order: 50 - idx - 0.01 * i,
         // a Google result's crop ends on the client's own result (left aligned): a tile that
         // crops it keeps that result in view
-        focus: img.position ?? (flag === "google" ? "0% 100%" : undefined),
+        focus: img.position ?? (flag === "google" ? "0% 100%" : captureFocus(craft, w / h)),
         ...(flag === "google" ? { words: GOOGLE } : {}),
       });
     });
@@ -940,10 +960,14 @@ const suits = (shape: CellShape, r: number) =>
  * - Cells change one at a time, so a cell's round r shows beside the other
  *   cells' rounds r and r - 1: a cell skips a piece whose client those show
  *   when the window has another (the relay also checks at run time).
+ * - A piece no cell suits never enters the window (8 Oct 2026): it would only
+ *   be dropped later, and while it waited it took a window slot from a piece
+ *   that could avoid a repeat (two 9:16 reel frames in the home process
+ *   story's list pushed its side-by-side repeats over the limit).
  */
 export function deal<T extends { ratio: number; client?: string }>(list: readonly T[], cells: readonly CellShape[]): T[][] {
   const out: T[][] = cells.map(() => []);
-  const rest = [...list];
+  const rest = list.filter((s) => cells.some((shape) => suits(shape, s.ratio)));
   const window = Math.max(2, cells.length * 2);
   while (rest.length) {
     let placed = 0;

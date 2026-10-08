@@ -2,19 +2,26 @@
 
 /**
  * Index view — the whole archive as one plain table: Project · Discipline ·
- * Industry · Year. Rows answer the pointer at once (150 ms): the title
+ * Industry · Year. The "Real work" cards first, then the brand proposal
+ * (tagged, never counted), then the concepts on the review copy. The
+ * Discipline column is the grid's caption (a case study names the chosen
+ * chip: "Case study · Social Media"). Rows answer the pointer at once (150 ms): the title
  * brightens, the rest of the list steps back, and on fine pointers a small
- * print of the cover follows the cursor. Touch gets a plain list.
+ * print of the cover follows the cursor. Touch gets a plain list. The print's
+ * 4:3 box takes the grid's safety net: a cover it would cut is drawn whole on
+ * its mat (src/lib/fit.ts).
  */
 import Link from "@/components/ui/IntentLink";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { m, useSpring } from "motion/react";
 import type { ExplorerItem } from "@/app/work/_components/WorkExplorer";
+import { drawFor, matStyle, sameBox } from "@/lib/fit";
 import { cn } from "@/lib/cn";
 
 const follow = { stiffness: 520, damping: 40, mass: 0.5 };
 const PREVIEW = { w: 300, h: 225, gap: 28 };
+const PREVIEW_BOX = sameBox(PREVIEW.w / PREVIEW.h);
 const COLS = "grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,1.2fr)_4rem]";
 
 export function IndexList({ items }: { items: ExplorerItem[] }) {
@@ -78,6 +85,7 @@ export function IndexList({ items }: { items: ExplorerItem[] }) {
                     {it.title}
                   </span>
                   {!it.real && <span className="text-[0.75rem] text-fg-3">Concept</span>}
+                  {it.proposal && <span className="text-[0.75rem] text-fg-3">Proposal, not counted</span>}
                 </span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[0.8125rem] text-fg-3 md:hidden">
                   <span aria-hidden className="size-2 shrink-0" style={{ background: it.color }} />
@@ -118,11 +126,12 @@ export function IndexList({ items }: { items: ExplorerItem[] }) {
               {seen.map((slug) => {
                 const it = bySlug.get(slug);
                 if (!it) return null;
+                const draw = it.fit ? drawFor(it.fit, PREVIEW_BOX).className : "";
                 return (
                   <div
                     key={slug}
-                    className="absolute inset-0 transition-opacity duration-hover ease-hover"
-                    style={{ opacity: slug === active ? 1 : 0 }}
+                    className={cn("absolute inset-0 transition-opacity duration-hover ease-hover", draw)}
+                    style={{ opacity: slug === active ? 1 : 0, ...(draw ? matStyle(it.mat) : undefined) }}
                   >
                     {it.art}
                   </div>

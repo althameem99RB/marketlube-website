@@ -800,31 +800,40 @@ for (const { slug } of posts) if (!blogSlugs.has(slug)) fail("keyword-row", `/bl
 /* ———————————————— checks: stats ———————————————— */
 
 /**
- * One projects number (src/content/stats.ts; 1 Oct 2026): every real project
- * in the /work portfolio, the tiles of its "Real work" grid, never a concept,
- * the same in both builds. Recounted here from the data (projects/real.ts)
- * and from the build (the /work grid's "Real work, N projects" section and
- * its CollectionPage list; in a LIVE build also the grid's result line,
- * which only holds real work there). site.ts's literal mirror and every
- * projects count a page prints (text, aria-label, alt, meta tags, JSON-LD)
- * or llms.txt prints must be that number: one different figure anywhere
- * fails the build. Home, /about, /work and llms.txt must each print it, so a
- * renamed label can't slip past unseen. Off while the legacy stats are on
- * ("59+ projects delivered" is the old site's claim, not a count).
+ * One projects number (src/content/stats.ts; 1 Oct 2026, recounted 8 Oct
+ * 2026, work plan 2.3): every card in /work's "Real work" grid, each a page
+ * of real work (projects with a page of their own, case studies, brand books
+ * and the AI films page), never a concept or the brand proposal, the same in
+ * both builds. Recounted here from the data (src/lib/portfolio.ts
+ * countedEntries) and from the build (the /work grid's "Real work, N
+ * projects" section, its CollectionPage list, which must name those cards in
+ * grid order, and in a LIVE build the grid's result line). Every projects
+ * count a page prints (text, aria-label, alt, meta tags, JSON-LD) or llms.txt
+ * prints must be that number: one different figure anywhere fails the build.
+ * Home, /about, /work and llms.txt must each print it, so a renamed label
+ * can't slip past unseen. The number is never typed (founder, 8 Oct 2026):
+ * site.ts carries only its label, and a value typed back in there fails.
+ * /work's grid must link every counted card (its static HTML carries the
+ * "All" state), never a noindex page (the proposal sits in its own row), and
+ * its body must link the three hubs. Off while the legacy stats are on ("59+
+ * projects delivered" is the old site's claim, not a count).
  */
-/** site.ts and projects/real.ts load as plain data (their type-only imports are stripped), so they stay free of runtime imports */
+/** site.ts loads as plain data; the portfolio through the TypeScript hooks (scripts/lib/ts-hooks.mjs) */
 async function loadData(rel) {
   try {
     return await import(pathToFileURL(path.join(ROOT, rel)).href);
   } catch (e) {
-    console.error(`seo-lint: could not load ${rel} as data (${String(e.message).split("\n")[0]}). The projects recount imports it with --experimental-strip-types: keep it free of runtime imports.`);
+    console.error(`seo-lint: could not load ${rel} (${String(e.message).split("\n")[0]}). The projects recount imports it with --experimental-strip-types and scripts/lib/ts-hooks.mjs.`);
     process.exit(1);
   }
 }
 const siteData = await loadData("src/content/site.ts");
-const { realProjects } = await loadData("src/content/projects/real.ts");
+await import("./lib/ts-hooks.mjs");
+const { countedEntries } = await loadData("src/lib/portfolio.ts");
+// [0] carries the label only: the number is derived, never typed
 const [projectsMirror] = siteData.countableStats;
-const portfolioCount = realProjects.filter((p) => p.real === true).length;
+const portfolioCards = countedEntries();
+const portfolioCount = portfolioCards.length;
 
 const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const LABEL_RE = reEscape(projectsMirror.label.toLowerCase()).replace(/\s+/g, "\\s+");
@@ -865,12 +874,12 @@ function projectCounts(markup) {
 
 if (siteData.SHOW_LEGACY_STATS !== true) {
   const want = portfolioCount;
-  const recount = [`data ${portfolioCount}`, `site.ts ${projectsMirror.value}`];
-  if (projectsMirror.value !== want)
+  const recount = [`data ${portfolioCount}`];
+  if ("value" in projectsMirror)
     fail(
       "stats",
       "src/content/site.ts",
-      `countableStats[0] ("${projectsMirror.label}") says ${projectsMirror.value}, the portfolio has ${want} real projects (projects/real.ts, derived in src/content/stats.ts): update the mirror`,
+      `countableStats[0] ("${projectsMirror.label}") types a number (${projectsMirror.value}): the projects number is derived from the portfolio data in src/content/stats.ts and never typed (founder, 8 Oct 2026)`,
     );
 
   // the build: what /work shows
@@ -881,15 +890,43 @@ if (siteData.SHOW_LEGACY_STATS !== true) {
     recount.push(`/work grid ${grid ? grid[1] : "?"}`);
     if (!grid) fail("stats", "/work", `no "Real work, N projects" grid section to recount`);
     else if (Number(grid[1]) !== want) fail("stats", "/work", `the "Real work" grid shows ${grid[1]} projects, the portfolio data has ${want}`);
-    let listed;
+    let listedUrls;
     for (const [, raw] of work.html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
       try {
-        for (const n of [JSON.parse(raw)].flat()) if (n?.["@type"] === "CollectionPage") listed = n.mainEntity?.itemListElement?.length;
+        for (const n of [JSON.parse(raw)].flat())
+          if (n?.["@type"] === "CollectionPage") listedUrls = (n.mainEntity?.itemListElement ?? []).map((it) => it.url);
       } catch {
         /* reported by the JSON-LD check */
       }
     }
+    const listed = listedUrls?.length;
     if (listed !== want) fail("stats", "/work", `the CollectionPage JSON-LD lists ${listed ?? "no"} projects, the portfolio has ${want}`);
+    // the list names the grid's cards, in grid order
+    const wantUrls = portfolioCards.map((e) => `${SITE}${e.href}`);
+    const at = (listedUrls ?? []).findIndex((u, i) => u !== wantUrls[i]);
+    if (listedUrls && listed === want && at >= 0)
+      fail("stats", "/work", `the CollectionPage list's item ${at + 1} is ${listedUrls[at]}, the grid's card ${at + 1} is ${wantUrls[at]}`);
+
+    // the static HTML carries the "All" grid (the Suspense fallback): every counted card is a link in it, and
+    // the "Real work" section links no noindex page (the proposal sits in its own row)
+    const gridStart = work.html.indexOf('aria-label="Real work, ');
+    const gridEnd = (() => {
+      const ends = ['aria-label="Proposals, ', 'aria-label="Case studies, brand studies and AI films"', 'aria-label="Concept lab, ']
+        .map((m) => work.html.indexOf(m, gridStart + 1))
+        .filter((i) => i > gridStart);
+      return ends.length ? Math.min(...ends) : work.html.length;
+    })();
+    const gridHtml = gridStart >= 0 ? work.html.slice(gridStart, gridEnd) : "";
+    const gridHrefs = new Set([...gridHtml.matchAll(/href="([^"#?]+)"/g)].map((m) => m[1]));
+    for (const e of portfolioCards) if (!gridHrefs.has(e.href)) fail("stats", "/work", `the "Real work" grid doesn't link ${e.href} (${e.id}), a counted card`);
+    for (const h of gridHrefs) {
+      const pg = pages.get(h);
+      if (pg && pageNoindex(pg.robots)) fail("stats", "/work", `the "Real work" grid links ${h}, a noindex page (a proposal or a gated page belongs outside it)`);
+    }
+    // the three hubs, linked from the page's body (the line under the grid), not only the header and footer
+    const mainHtml = /<main[\s\S]*?<\/main>/i.exec(work.html)?.[0] ?? "";
+    for (const hub of ["/case-studies", "/case-studies/branding", "/ai-videos"])
+      if (!mainHtml.includes(`href="${hub}"`)) fail("stats", "/work", `the page body doesn't link ${hub} (the hubs line under the grid)`);
     if (LIVE) {
       // the result line counts every tile shown; only real work is shown on the live site
       const line = /aria-live="polite"[^>]*>\s*<span[^>]*>(\d+)<\/span>\s*(?:<!-- -->)?\s*projects?\b/.exec(work.html);

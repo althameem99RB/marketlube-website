@@ -209,13 +209,7 @@ export const media = {
     "/work/social/tejori-instagram-06.webp",
     0.8,
     "Tejori Instagram post 'Say goodbye to the struggle.': icons for flakes, itching, breakage and sebum beside a hand pumping the anti-dandruff shampoo into a palm",
-    {
-      position: "left 30%",
-      share: "/work/og/tejori-social.jpg",
-      // the card shows three posts (share-cards.mjs TEJORI_SHARE: 04, 03, 06), not this one alone
-      shareAlt:
-        "Three Tejori Instagram posts side by side on dark teal: the search-box post, 'Your new scalp standard.' and 'Say goodbye to the struggle.'",
-    },
+    { position: "left 30%" },
   ),
   tejoriFace: local(
     "/work/social/tejori-instagram-07.webp",
@@ -233,6 +227,28 @@ export const media = {
     "/work/social/tejori-instagram-09.webp",
     0.8,
     "Tejori hair oil post: a hand holds the Neelayamari hair oil against long black hair, beside Tejori's own asterisked claims, 'Clears 90% visible scalp flaking' and '85% reduced hair breakage'",
+  ),
+  /*
+   * Tejori's profile as it stood on 7 Oct 2026 (the founder's phone screenshot, dark mode, git-ignored in
+   * source-media/tejori-instagram) on our phone mockup (scripts/agent-tools/phone-mockup, preset "tejori"):
+   * a 2:1 master on a light tint of Tejori's teal, so the dark phone reads at 7.8:1 (its own #284445 is
+   * under 2:1). The project's cover (founder, 8 Oct 2026; work plan 2.5a): the screen shows the profile's
+   * header and the top of its grid, three pinned posts, "Say goodbye to the struggle." and two of its reels.
+   * Its pinned stat post's figure and claim lines are blurred in the copy the renderer took (Tejori's own
+   * claim, which no uncaptioned picture of ours may carry); the post itself shows unblurred, captioned as
+   * Tejori's, in the page's gallery. Any box from about 0.44:1 to 2.38:1 only trims ground (media-fit.ts).
+   * The page keeps its reviewed share card (three posts, no stat post: share-cards.mjs TEJORI_SHARE).
+   */
+  tejoriProfile: local(
+    "/work/social/tejori-instagram-profile.webp",
+    2,
+    "Tejori's Instagram profile, tejori.in, on a phone on 7 Oct 2026: its header, then the posts we designed and two of its reels on its grid, the figures on its pinned stat post blurred",
+    {
+      share: "/work/og/tejori-social.jpg",
+      // the card shows three posts (share-cards.mjs TEJORI_SHARE: 04, 03, 06), not the profile
+      shareAlt:
+        "Three Tejori Instagram posts side by side on dark teal: the search-box post, 'Your new scalp standard.' and 'Say goodbye to the struggle.'",
+    },
   ),
 
   /* ——— Service key visuals ——— */
@@ -277,9 +293,26 @@ export const media = {
   furnixrProductMobile: local("/work/ecommerce/site-furnixr-product-mobile.webp", 0.462, "Arcelia chair product page on a phone"),
   furnixrCollection: local("/work/ecommerce/site-furnixr-collection-desktop.webp", 1.6, "Footstools and pouffes collection page with filters", { position: "left top" }),
 
-  /* ——— SEO results (B7): screenshots from the case studies (public/case-studies, 2026-09-28) ——— */
-  clarixSeoGuide: local("/case-studies/clarix/clarix-bca-trivandrum-desktop.webp", 1.6, "Clarix Education guide: best BCA colleges in Trivandrum, Kerala, on clarixeducation.com"),
-  xaleSeoPage: local("/case-studies/xale/xale-best-study-abroad-crm-page.webp", 1.6, "Xale CRM's best study abroad CRM page on xale.in, which opens with a short verdict"),
+  /* ——— SEO results (B7): screenshots from the case studies (public/case-studies, 2026-09-28) ———
+   * Anchored left top like every desktop page still, so a crop keeps the logo and the headline's first
+   * letters (crop audit, 7 Oct 2026: centred, the Xale page read "est study abroad CRM") */
+  clarixSeoGuide: local("/case-studies/clarix/clarix-bca-trivandrum-desktop.webp", 1.6, "Clarix Education guide: best BCA colleges in Trivandrum, Kerala, on clarixeducation.com", { position: "left top" }),
+  xaleSeoPage: local("/case-studies/xale/xale-best-study-abroad-crm-page.webp", 1.6, "Xale CRM's best study abroad CRM page on xale.in, which opens with a short verdict", { position: "left top" }),
+
+  /* ——— Drillshore Academy (case study, 8 Oct 2026): the /work card's picture ——— */
+  // Drillshore's own Instagram Reels tab (7 Oct 2026) in a 2:1 phone mockup on its orange, with its bio's placement
+  // figure and one cover's guarantee line and students' faces blurred. Its own profile, not a feed we made: it
+  // never feeds a slider (work-slides.ts EXCLUDE) and any tile keeps the phone whole (media-fit.ts KEEP)
+  drillshoreIgReels: local(
+    "/case-studies/drillshore/drillshore-ig-reels-2026-10-07.webp",
+    2,
+    "Drillshore Academy's Instagram Reels tab on a phone, on a flat orange ground, with a bio line, one reel cover's line and students' faces blurred",
+    {
+      // its case study's reviewed share card (three presenters from the reels we made), never the profile
+      share: "/case-studies/og/drillshore-academy.jpg",
+      shareAlt: "Frames from three reels we made for Drillshore Academy: three presenters on three sets, on Drillshore's orange",
+    },
+  ),
 } as const satisfies Record<string, MediaItem>;
 
 /**

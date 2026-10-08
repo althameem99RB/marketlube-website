@@ -2,7 +2,7 @@
  * Company content — clients, home FAQs, about story, values, timeline,
  * process, careers, blog category intros. PLACEHOLDER items are flagged.
  * Prices and timelines match the service FAQs in services.ts; company
- * numbers come from site.stats only (honesty rules, docs/BUILD-GUIDE.md).
+ * numbers come from ownStats (content/stats.ts) only (honesty rules, docs/BUILD-GUIDE.md).
  */
 import type { FAQ, Step } from "@/content/types";
 import { legacyStats, SHOW_LEGACY_STATS } from "@/content/site";

@@ -6,7 +6,7 @@
  * gate (noindexed industries and markets, app development, concept work,
  * ZAJEL until sign-off, the Welt proposal) is never listed. Facts first
  * (SEO-PRACTICES §8): who, where, since when, the founders, the one NAP
- * string, and countable numbers only (ownStats: site.stats with the
+ * string, and countable numbers only (ownStats: site.ts's countable stats with the
  * site-wide projects number derived from the portfolio, content/stats.ts).
  * Published posts only, regenerated hourly (src/lib/publish.ts).
  */

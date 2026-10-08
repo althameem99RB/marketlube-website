@@ -1,7 +1,8 @@
 ---
 title: "Education Marketing Case Studies: Our Clients and Results"
-description: "Education marketing case studies from Marketlube: a college guide, a design school, a study abroad firm, a school and an online academy, with dated results."
+description: "Education marketing case studies from Marketlube: a college guide, design school, tuition brand, study abroad firm, school and academy, with dated results."
 date: "2026-10-05"
+updated: "2026-10-08"
 category: "playbooks"
 tags: ["education", "case-studies", "admissions", "meta-ads", "kerala"]
 keyword: "education marketing case studies"
@@ -11,7 +12,7 @@ services: ["performance-marketing", "video-production", "social-media-marketing"
 industries: ["education"]
 ---
 
-> **Quick answer:** Marketlube, a growth partner in Calicut, has published six education case studies. The headline results: 1,466 lead-form enquiries from Meta ads for Clarix Education, at ₹262 each on the ads that brought them in (Meta's count), plus a #2 Google ranking for "best bca colleges in kerala"; 50+ admissions from a 45-day Meta sprint for VONA School of Design, as our team reports; and 60+ videos a month for Skymark Education, also as our team reports. A Cambridge school, an online academy and Xale, our own education CRM, complete the six.
+> **Quick answer:** Marketlube, a growth partner in Calicut, has published seven education case studies. The headline results: 1,466 lead-form enquiries from Meta ads for Clarix Education, at ₹262 each on the ads that brought them in (Meta's count), plus a #2 Google ranking for "best bca colleges in kerala"; 50+ admissions from a 45-day Meta sprint for VONA School of Design, as our team reports; 60+ videos a month for Skymark Education, also as our team reports; and 227 enquiries at ₹36.74 each from the best of three hook videos for Zealous Learning, a tuition brand (Meta's count). A Cambridge school, an online academy and Xale, the education CRM built by the team behind Marketlube, complete the seven.
 
 A disclosure before anything else: these are our clients and a product built by the team behind Marketlube, and we sell [marketing for schools, colleges and consultancies](/industries/education). So every figure on this page carries a label saying who measured it, such as Meta's own count, our dated check, a public count anyone can repeat, or what our team reports. Where we don't have a number, we say so.
 
@@ -19,12 +20,13 @@ Institutions ask us two things first. Who else have you done this for? And what 
 
 ## Which education brands has Marketlube worked with?
 
-Six, each with a published case study. Five are clients; one is a product built by the team behind Marketlube.
+Seven, each with a published case study. Six are clients; one is a product built by the team behind Marketlube.
 
 | Client | What it is | What we did | Result so far | Label |
 |---|---|---|---|---|
 | [Clarix Education](/case-studies/clarix) | College guidance, Kochi and Calicut | Brand, website and CMS, SEO, videos, Meta ads, sales support | 1,466 lead-form enquiries, ₹262 each on the ads that brought them in; #2 on Google for "best bca colleges in kerala" | Meta's count; our screenshot of 2 Oct 2026 |
 | [VONA School of Design](/case-studies/vona-school-of-design) | New design school, Kozhikode | A 45-day Meta ads sprint, video ads, advice on the offer | 50+ admissions on ₹1.5 lakh of ad spend | Reported by our team |
+| [Zealous Learning](/case-studies/zealous-learning) | One-to-one tuition, classes 5 to 12, three centres and online | Malayalam reels, creatives, Meta ads | 227 enquiries at ₹36.74 each from the best of three hook videos (5 Sep to 4 Oct 2026); 772 student enquiries in all (13 Jun 2024 to 4 Oct 2026) | Meta's count, Zealous's export |
 | [Skymark Education](/case-studies/skymark-education) | Study abroad consultancy, six offices in Kerala | Video and social creatives, Meta ads, a custom CRM, website design | 60+ video creatives a month; over ₹15 lakh of Meta ad spend | Reported by our team |
 | [DiYES International](/case-studies/diyes) | Cambridge school, Parassala, Trivandrum | The 2026-27 admissions landing page, ads and video | One page, three campaign-matched headlines, four places to enquire | Our check of the live page |
 | [TasHeel Moral Academy](/case-studies/tasheel-moral-academy) | Online Quran and Arabic academy | Strategy, social media, videos, ads | 39,064 Instagram followers on 29 Sep 2026, from about 300 | Public count; the start is reported |
@@ -68,6 +70,14 @@ We started with the offer, not the ads. A new school can't compete on reputation
 
 The ads were presenter-led vertical videos made by our team, with keyword captions that work with the sound off, and every enquiry went into Xale. Our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend, which works out at ₹3,000 or less of ad spend per admission (our arithmetic on those two reported figures). Our own fees were billed separately.
 
+## How did a tuition brand find its best video opening?
+
+[Zealous Learning](/case-studies/zealous-learning) gives one-to-one tuition to students in classes 5 to 12, at three centres in Kozhikode district and online, and sells to their parents. We make its Malayalam presenter reels and run its Meta ads, as our team reports.
+
+On 5 September 2026 we launched three lead campaigns for its centres, named alike except for the hook video, each on the same daily budget. By 4 October, in Meta's count, they had brought 227, 198 and 38 enquiries, at ₹36.74, ₹42.65 and ₹215.23 each: about six times the enquiries for about the same money. With their re-runs, the six hook campaigns brought 500 of the 772 student enquiries in Zealous's export, which covers 13 June 2024 to 4 October 2026. Our team reports scaling the winning video up afterwards; those figures aren't in the export.
+
+The audience changes the price as well. Online, enquiries from Kerala families cost ₹249.63 each and from Gulf families ₹810.37, partly because showing the ads 1,000 times cost about four times as much in the Gulf. Those enquiries are not admissions, and we have no admission figures for Zealous, so we quote none.
+
 ## How does a study abroad consultancy keep 60+ videos a month going?
 
 [Skymark Education](/case-studies/skymark-education) is a study abroad consultancy with six offices across Kerala, from Trivandrum to Kannur, with its head office in Manjeri. A student and their parents can spend months deciding, much of it watching reels about countries, courses, costs and visas, and every consultancy in Kerala is in that feed. What sets one apart is how well, and how often, it answers the real questions.
@@ -94,7 +104,7 @@ Because ads only pay off if someone follows up, and education enquiries come in 
 
 Xale is also where we practise the search work we sell. On Google, searched from Kerala on 2 October 2026, xale.in was on the first page for "best study abroad industry crm" and for "best edtech industry crm" (our screenshots). In our check on 28 September 2026, on a US-based web index, it was second for "study abroad crm software hyderabad". The site publishes llms.txt files and a fact sheet written to be quoted by AI assistants, and its robots.txt welcomes 19 AI crawlers by name. If you want help with [a CRM built around admissions](/services/crm-development), that build is the model.
 
-## What do the six have in common?
+## What do the seven have in common?
 
 Different institutions, the same handful of habits:
 
@@ -111,7 +121,7 @@ For consultancies, our [education consultancy marketing strategy](/blog/educatio
 ## What don't these case studies claim?
 
 - **No guarantees.** Rankings move daily, signed-in results differ by person, place and device, and a US-based web index is not Google India. Each ranking above names its engine and date for that reason.
-- **No numbers we don't have.** We don't publish admission or enrolment figures for Clarix, enquiry figures for DiYES, or leads and costs per lead for Skymark. VONA's admissions and both ad-spend figures for VONA and Skymark are our team's reports; the clients' own records aren't public.
+- **No numbers we don't have.** We don't publish admission or enrolment figures for Clarix or Zealous Learning, enquiry figures for DiYES, or leads and costs per lead for Skymark. VONA's admissions and both ad-spend figures for VONA and Skymark are our team's reports; the clients' own records aren't public.
 - **No borrowed credit.** Skymark's reviews and followers, and the counters on clients' own sites, are theirs. Xale's customers are Xale's.
 - **No fees.** Our fees are billed separately from media spend and aren't published here.
 
@@ -136,3 +146,7 @@ Both, in separate ads. Students scroll and shortlist; parents, many of them work
 ## Where to start for your next intake
 
 Pick the one number that matters to you, admissions per rupee, and work back from it: the offer, the months that are cheapest to buy, the creative, the page and the follow-up. If you want that built for your school, college, academy or consultancy, [tell us about your next intake](/contact), or browse [all our case studies](/case-studies).
+
+## Changelog
+
+- 2026-10-08: Added Zealous Learning, our first tuition client: a section on its three-video hook test (227, 198 and 38 enquiries at ₹36.74, ₹42.65 and ₹215.23 each, Meta's count), a row in the table, and the count, quick answer and description moved from six case studies to seven.

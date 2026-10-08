@@ -9,7 +9,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { register } from "node:module";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -23,33 +22,14 @@ if (!process.features.typescript) {
   process.exit(run.status ?? 1);
 }
 
-const SRC = path.resolve(import.meta.dirname, "../src") + "/";
-// The app resolves "@/..." to src/ and imports siblings without an extension (bundler resolution)
-register(
-  "data:text/javascript," +
-    encodeURIComponent(`
-      import fs from "node:fs";
-      import { pathToFileURL, fileURLToPath } from "node:url";
-      const SRC = ${JSON.stringify(SRC)};
-      const find = (base) => [base + ".ts", base + ".tsx", base + "/index.ts", base].find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
-      export async function resolve(s, c, next) {
-        if (s.startsWith("@/")) {
-          const hit = find(SRC + s.slice(2));
-          if (hit) return { url: pathToFileURL(hit).href, shortCircuit: true };
-        }
-        if (s.startsWith(".") && !/\\.[cm]?[jt]sx?$/.test(s) && c.parentURL?.startsWith("file:")) {
-          const hit = find(fileURLToPath(new URL(s, c.parentURL)));
-          if (hit) return { url: pathToFileURL(hit).href, shortCircuit: true };
-        }
-        return next(s, c);
-      }
-    `),
-);
+// The app's module resolution ("@/..." to src/, extensionless siblings) and JSON imports: scripts/lib/ts-hooks.mjs
+const { SRC } = await import("./lib/ts-hooks.mjs");
 
 const W = await import(pathToFileURL(SRC + "lib/work-slides.ts").href);
 const { projects } = await import(pathToFileURL(SRC + "content/projects.ts").href);
-// HSC's six screens show its WooCommerce store, not our build (founder, 7 Oct 2026), and Tejori's two stat posts carry its own claims: never in a slider
-const { EXCLUDED_KEYS } = { EXCLUDED_KEYS: ["performanceDash", "brandingKV", "videoKV", "woodux", "accoundingsDashAlt", "proteinMobileAlt", "hscHome", "hscHomeLong", "hscHomeMobile", "hscProduct", "hscProductMobile", "hscCollection", "furnixrHomeLong", "bosqFilmGrey", "tejoriFlakeStat", "tejoriOilStats"] };
+// HSC's six screens show its WooCommerce store, not our build (founder, 7 Oct 2026), Tejori's two stat posts carry its own claims, and
+// Drillshore's Instagram capture is its own profile (DS-4, 8 Oct 2026): never in a slider
+const { EXCLUDED_KEYS } = { EXCLUDED_KEYS: ["performanceDash", "brandingKV", "videoKV", "woodux", "accoundingsDashAlt", "proteinMobileAlt", "hscHome", "hscHomeLong", "hscHomeMobile", "hscProduct", "hscProductMobile", "hscCollection", "furnixrHomeLong", "bosqFilmGrey", "tejoriFlakeStat", "tejoriOilStats", "drillshoreIgReels"] };
 const { ZAJEL_LINKABLE } = await import(pathToFileURL(SRC + "components/case-studies/linkable.ts").href);
 const { IS_LIVE } = await import(pathToFileURL(SRC + "lib/env.ts").href);
 

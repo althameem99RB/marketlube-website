@@ -3,6 +3,21 @@
 Every request from the redesign conversation, in the order it came in. Status: ✅ done · 🔄 in progress · ⏳ queued · 🟡 needs founder.
 The lead agent works top to bottom and updates this file as items land.
 
+## Zealous Learning case study (8 Oct 2026, branch `content/zealous`, for push 21; not pushed or deployed)
+
+`/case-studies/zealous-learning`, "Zealous Learning case study: reels and Meta ads": our first tuition proof (classes 5 to 12, three centres in Kozhikode district and online), led by the hook test of 5 Sep 2026 (227, 198 and 38 enquiries at ₹36.74, ₹42.65 and ₹215.23 each, Meta's count). Your answers of 8 Oct are in: the whole account as ours (13 Jun 2024 to 4 Oct 2026: 41 campaigns, ₹1,20,466 of media, 772 student enquiries, 138 chats), Zealous's own office-staff hiring drive shown apart (139 applications at ₹5.48 each), and "we scaled the winner" as our team's report, with no figures. Five muted cuts of the three reels, Zealous's Instagram in a phone on its red (children, a phone number and the two guests on the opening poster blurred), and the education page's academies FAQ, E6 and E1 now name it. Research and the figures script: `docs/research/zealous/`.
+
+- ⏳ **Deploy notes for the lead:** (1) the study's `published` and `modified`, E6's and E1's `updated` with their changelog lines, and the education page's `updated` say 8 Oct 2026: if push 21 goes out later, move them to the deploy day. (2) Merged after Drillshore, "Brands partnered" in `src/content/site.ts` must read 33 (32 here; the lint fails the build if it differs), E1's count must read eight, and the education FAQ's list and the consent register's ask numbers must take both studies.
+
+| # | Question (one line) | Default the page ships with |
+|---|---|---|
+| ZL-1 | Zealous's own written OK (the consent register §5 message, with the figures as the page prints them): who at Zealous should get it? | Ships on your OK of 7 and 8 Oct (register status `founder`). If Zealous objects to the money only, one edit drops the rupee totals (`ZEALOUS_ADS.spend`) and the costs per enquiry stay |
+| ZL-2 | Which reel was Hook 1, 2 and 3, or were the hooks three openings on one video? | No reel is labelled as a hook. With the answer (or the hook edits), the test chapter can show each opening beside its numbers |
+| ZL-3 | Reel 02 was shot on the same set as VONA's ads: is it our office? | "Made by our team", and the set is never called a Zealous centre |
+| ZL-4 | Whole reels with sound (02 and 03 only as our blurred copies)? | Muted cuts only |
+| ZL-5 | The two local leaders on Zealous's Grand Opening poster, in the mockup: show them? | Blurred |
+| ZL-6 | One cost basis on the page: a group's cost per enquiry counts every campaign in it, including two lead campaigns that brought none, so the account reads 772 at ₹134.03 and the hook campaigns 64.8% of the enquiries for 27.3% of the spend (the plan's ₹131.84 and 27.7% left those two out) | As built |
+
 ## Wave 3 pages: packaging, web development, the Calicut web page and ZAJEL (7 Oct 2026)
 
 Branch `pages/wave3` (from `posts/wave3` 88915e1, not pushed, not deployed), the page half of `docs/research/content-wave-3-plan.md`: `/services/packaging-design` retitled "Packaging & Label Design Company in Kerala" (H1 "Product packaging and label design company in Kerala"; FAQs on FSSAI approval, product design and selling online; the label deliverable renamed "Label design to FSSAI rules"; Proteinuts' store in the proof row; prices unchanged), `/services/web-development` retitled "Website Design & Development Company in Kerala" (zajel.com in the meta and proof, the Gulf FAQ without an Arabic promise, a maintenance (AMC) deliverable and FAQ with no fee), the new `/web-design-company-calicut` ("Web Design Company in Calicut (Kozhikode)", proof from Luxart, Hiline, Skymark and Clarix), A23 re-keyed to "uae food labelling requirements" with a Dubai Municipality label assessment section, and the ZAJEL corrections now that zajel.com is live (case study, Dubai and GCC cards, posts C25 and C11). The wave 3 posts (W1 to W10) are written on another branch; their links and reading-list picks are added at merge. Every open point ships with its default; an answer is a one-line change.

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zealous phone mockup</title>
+<style>
+  /* 2:1 master: a flat ground, one phone at 84% of the height, centred.
+     ?ground=#d32626&shot=../instagram/ig-clean-nobar-light-a1-mockup-v3.png&theme=light&under=1
+     under=1: the capture runs under the status bar (a "nobar" capture keeps a blank band there) */
+  :root { --ground: #d32626; --ink: #0b0d12; }
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  .master { position: relative; width: 2400px; height: 1200px; background: var(--ground); overflow: hidden; }
+  .phone {
+    position: absolute; left: 50%; top: 50%;
+    width: 486px; height: 1008px; transform: translate(-50%, -50%);
+    border-radius: 78px; background: #1c1d20;
+    box-shadow: 0 28px 60px -18px rgba(20, 10, 0, 0.38), 0 6px 14px rgba(20, 10, 0, 0.18);
+  }
+  /* thin metal edge, then the black bezel */
+  .phone::before { content: ""; position: absolute; inset: 5px; border-radius: 73px; background: #050506; }
+  .btn { position: absolute; width: 7px; background: #1c1d20; border-radius: 3px; }
+  .btn.action { left: -6px; top: 170px; height: 52px; }
+  .btn.volup { left: -6px; top: 262px; height: 92px; }
+  .btn.voldn { left: -6px; top: 372px; height: 92px; }
+  .btn.power { right: -6px; top: 300px; height: 140px; }
+  .screen {
+    position: absolute; left: 18px; top: 18px; right: 18px; bottom: 18px;
+    border-radius: 60px; overflow: hidden; background: #ffffff;
+  }
+  .theme-dark .screen { background: #000000; }
+  .status {
+    position: absolute; left: 0; right: 0; top: 0; height: 62px; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between; padding: 6px 40px 0 52px;
+    font: 600 20px/1 -apple-system, "SF Pro Text", system-ui, sans-serif; color: #000; box-sizing: border-box;
+    background: #ffffff;
+  }
+  .theme-dark .status { color: #fff; background: #0c1014; }
+  .icons { display: flex; gap: 8px; align-items: center; }
+  .bars { display: flex; gap: 2.5px; align-items: flex-end; height: 14px; }
+  .bars i { display: block; width: 4px; background: currentColor; border-radius: 1px; }
+  .bars i:nth-child(1) { height: 5px; } .bars i:nth-child(2) { height: 8px; } .bars i:nth-child(3) { height: 11px; } .bars i:nth-child(4) { height: 14px; }
+  .batt { position: relative; width: 30px; height: 14px; border: 1.6px solid currentColor; border-radius: 4.5px; opacity: 0.95; box-sizing: border-box; }
+  .batt::before { content: ""; position: absolute; left: 1.6px; top: 1.6px; bottom: 1.6px; width: 70%; background: currentColor; border-radius: 2px; }
+  .batt::after { content: ""; position: absolute; right: -4.5px; top: 4px; width: 2.5px; height: 4px; background: currentColor; border-radius: 0 2px 2px 0; opacity: 0.6; }
+  .island { position: absolute; left: 50%; top: 13px; width: 144px; height: 42px; transform: translateX(-50%); background: #000; border-radius: 22px; z-index: 3; }
+  .shot { position: absolute; left: 0; right: 0; top: 62px; bottom: 0; }
+  .under .shot { top: 0; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .home { position: absolute; left: 50%; bottom: 9px; width: 154px; height: 6px; transform: translateX(-50%); border-radius: 3px; background: rgba(0,0,0,0.85); z-index: 3; }
+  .theme-dark .home { background: rgba(255,255,255,0.85); }
+</style>
+</head>
+<body>
+  <div class="master" id="master">
+    <div class="phone" id="phone">
+      <span class="btn action"></span><span class="btn volup"></span><span class="btn voldn"></span><span class="btn power"></span>
+      <div class="screen">
+        <div class="status"><span>9:41</span><span class="icons"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+        <div class="island"></div>
+        <div class="shot"><img id="shot" alt=""></div>
+        <div class="home"></div>
+      </div>
+    </div>
+  </div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.style.setProperty("--ground", q.get("ground") || "#d32626");
+  if (q.get("under") === "1") document.body.classList.add("under");
+  // bar=: the status bar and screen colour, matched to the capture's own background (Instagram light: #fbfbfb)
+  if (q.get("bar")) { document.querySelector(".status").style.background = q.get("bar"); document.querySelector(".screen").style.background = q.get("bar"); }
+  if ((q.get("theme") || "light") === "dark") document.body.classList.add("theme-dark");
+  document.getElementById("shot").src = q.get("shot") || "../instagram/ig-clean-nobar-light-a1-mockup-v3.png";
+</script>
+</body>
+</html>

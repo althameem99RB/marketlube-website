@@ -27,6 +27,14 @@
  * one tile at a time and only in view, with the grid's quiet Pause in the
  * section's header line. The island loads its runtime only then
  * (LiveStillIsland), and remounts with a filter change.
+ *
+ * The grid holds every portfolio entry (src/lib/portfolio.ts): projects,
+ * case studies, brand books and the AI films page, one card per page. Counts
+ * count the "Real work" cards only; the brand proposal sits in its own
+ * "Proposals" row under them, never counted; under the grid, one quiet line
+ * links the three hubs. In a chip, a case study shows its own picture of
+ * that discipline, or its word tile (`artFor`, with that picture's living
+ * layer, fit and mat), and its caption names the chip.
  */
 import { Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "@/components/ui/IntentLink";
@@ -42,18 +50,55 @@ import { CvDefer } from "@/components/case-studies/CvDefer";
 import { ChipRail, IndustryMenu, ViewToggle, type CountedOption, type WorkView } from "@/app/work/_components/FilterBar";
 import { Button } from "@/components/ui/Button";
 import { useHeaderHidden } from "@/components/layout/useHeaderHidden";
-import { CONCEPT_BATCH, isFiller, packArchive, type Filler, type Placed } from "@/app/work/_components/archive-layout";
+import { CONCEPT_BATCH, isFiller, packArchive, type Filler, type Placed, type TileShape } from "@/app/work/_components/archive-layout";
+import { matStyle, type Fit, type Mat } from "@/lib/fit";
 import { cn } from "@/lib/cn";
 
 export interface ExplorerItem extends ProjectTileData {
-  /** every category slug the project appears under */
+  /** what the card is: a project, a case study, a brand book or the AI films page */
+  kind: "project" | "case" | "brand" | "films";
+  /** every chip (category slug) the card appears under */
   categories: string[];
   industry: string;
   industryLabel: string;
+  /** in the "Real work" grid and its counts (never a concept or the brand proposal) */
+  counted: boolean;
+  /** the brand proposal: its own row under the grid */
+  proposal?: boolean;
   /** server-rendered cover (poster for reels) — reused by the grid tile and the index preview */
   art: ReactNode;
   /** a website we built, alive over the grid tile's cover (server-rendered LiveSlot) */
   live?: ReactNode;
+  /** the box aspects the cover survives under cover (src/lib/fit.ts): the grid draws it whole outside them */
+  fit?: Fit;
+  /** the cover's edge colours, the mat it is drawn whole on */
+  mat?: Mat;
+  /** the cover's source width in px, where known (a 7- or 8-column feature prefers 1,800 and up) */
+  width?: number;
+  /** per chip, where a case study's picture differs from its cover: the picture, its living layer, fit, mat and shape */
+  artFor?: Record<string, ReactNode>;
+  liveFor?: Record<string, ReactNode>;
+  fitFor?: Record<string, Fit>;
+  matFor?: Record<string, Mat>;
+  shapeFor?: Record<string, TileShape>;
+  widthFor?: Record<string, number>;
+}
+
+/** A card as a chip shows it: a case study's own picture of that discipline (or its word tile), else as it is */
+function chipView(item: ExplorerItem, type: string): ExplorerItem {
+  const art = type ? item.artFor?.[type] : undefined;
+  if (!art) return item;
+  return {
+    ...item,
+    art,
+    // that picture's own living layer, never the cover's over another picture
+    live: item.liveFor?.[type],
+    fit: item.fitFor?.[type] ?? item.fit,
+    mat: item.matFor?.[type],
+    shape: item.shapeFor?.[type] ?? item.shape,
+    width: item.widthFor?.[type],
+    reel: undefined,
+  };
 }
 
 export interface FilterOption {
@@ -69,8 +114,6 @@ interface ExplorerProps {
   items: ExplorerItem[];
   categories: FilterOption[];
   industries: FilterOption[];
-  /** server-rendered band shown between client work and the concept lab (grid view) */
-  interlude?: ReactNode;
 }
 
 interface FilterState {
@@ -86,7 +129,6 @@ const PAGE = 30;
 /** Phones, first load: tiles from this one on lay out and load as they near the screen (CvDefer) */
 const DEFER_FROM = 5;
 const TILE_H = { "--cv-h": "18rem" } as CSSProperties;
-const DIVES_H = { "--cv-h": "40rem" } as CSSProperties;
 
 export function WorkExplorer(props: ExplorerProps) {
   return (
@@ -103,34 +145,37 @@ function ExplorerFromUrl(props: ExplorerProps) {
   const params = useSearchParams();
   const type = params.get("type") ?? "";
   const industry = params.get("industry") ?? "";
+  // a filter with no real work behind it (a hidden chip such as ?type=apps) opens All, never an empty grid
   const state: FilterState = {
-    type: props.categories.some((c) => c.slug === type) ? type : "",
-    industry: props.industries.some((i) => i.slug === industry) ? industry : "",
+    type: props.items.some((i) => i.counted && i.categories.includes(type)) ? type : "",
+    industry: props.items.some((i) => i.counted && i.industry === industry) ? industry : "",
     view: params.get("view") === "index" ? "index" : "grid",
   };
   return <ExplorerView {...props} state={state} />;
 }
 
-function ExplorerView({ items, categories, industries, interlude, state }: ExplorerProps & { state: FilterState }) {
+function ExplorerView({ items, categories, industries, state }: ExplorerProps & { state: FilterState }) {
   const { type, industry, view } = state;
   const lenis = useLenis();
   const headerHidden = useHeaderHidden();
   const topRef = useRef<HTMLDivElement>(null);
 
-  // Faceted counts: tabs count within the chosen industry and vice versa
+  // Faceted counts: tabs count within the chosen industry and vice versa; only the "Real work" cards count
+  // (the brand proposal and the concepts show, but never in a number)
   const inIndustry = industry ? items.filter((i) => i.industry === industry) : items;
   const inType = type ? items.filter((i) => i.categories.includes(type)) : items;
   const filtered = type ? inIndustry.filter((i) => i.categories.includes(type)) : inIndustry;
+  const countIn = (list: ExplorerItem[]) => list.filter((i) => i.counted).length;
 
   const tabs: CountedOption[] = [
-    { slug: "", label: "All", count: inIndustry.length },
+    { slug: "", label: "All", count: countIn(inIndustry) },
     ...categories
-      .filter((c) => items.some((i) => i.categories.includes(c.slug)))
-      .map((c) => ({ ...c, count: inIndustry.filter((i) => i.categories.includes(c.slug)).length })),
+      .filter((c) => items.some((i) => i.counted && i.categories.includes(c.slug)))
+      .map((c) => ({ ...c, count: countIn(inIndustry.filter((i) => i.categories.includes(c.slug))) })),
   ];
   const industryOptions: CountedOption[] = industries
-    .filter((o) => items.some((i) => i.industry === o.slug))
-    .map((o) => ({ ...o, count: inType.filter((i) => i.industry === o.slug).length }));
+    .filter((o) => items.some((i) => i.counted && i.industry === o.slug))
+    .map((o) => ({ ...o, count: countIn(inType.filter((i) => i.industry === o.slug)) }));
 
   // "More" in batches; any filter change starts from the first batch.
   // Grid: every piece of client work, then the concept lab one cycle at a time.
@@ -143,11 +188,14 @@ function ExplorerView({ items, categories, industries, interlude, state }: Explo
     setLimit(PAGE);
     setConceptLimit(CONCEPT_BATCH);
   }
-  const shown = filtered.slice(0, limit);
-  const realItems = filtered.filter((i) => i.real);
+  // the "Real work" cards, then the proposals row, then the concept lab (review copy), each as the chip shows it
+  const realItems = filtered.filter((i) => i.counted).map((i) => chipView(i, type));
+  const proposalItems = filtered.filter((i) => i.proposal).map((i) => chipView(i, type));
   const conceptItems = filtered.filter((i) => !i.real);
+  const listed = [...realItems, ...proposalItems, ...conceptItems];
+  const shown = listed.slice(0, limit);
   const conceptShown = conceptItems.slice(0, conceptLimit);
-  const moreCount = view === "grid" ? conceptItems.length - conceptShown.length : filtered.length - shown.length;
+  const moreCount = view === "grid" ? conceptItems.length - conceptShown.length : listed.length - shown.length;
   const loadMore = () => (view === "grid" ? setConceptLimit((l) => l + CONCEPT_BATCH) : setLimit((l) => l + PAGE));
 
   function update(next: Partial<FilterState>) {
@@ -184,7 +232,7 @@ function ExplorerView({ items, categories, industries, interlude, state }: Explo
       <IndustryMenu
         options={industryOptions}
         value={industry}
-        total={inType.length}
+        total={countIn(inType)}
         onChange={(slug) => update({ industry: slug })}
       />
       <span aria-hidden className="h-5 w-px bg-line-2" />
@@ -219,7 +267,7 @@ function ExplorerView({ items, categories, industries, interlude, state }: Explo
         <div className="mb-7 mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 md:mb-10 md:mt-7">
           <div className="flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1">
             <p aria-live="polite" className="text-[0.9375rem] text-fg-3">
-              <span className="tnum text-fg">{filtered.length}</span> {filtered.length === 1 ? "project" : "projects"}
+              <span className="tnum text-fg">{realItems.length}</span> {realItems.length === 1 ? "project" : "projects"}
               {typeLabel && (
                 <>
                   {" "}
@@ -230,6 +278,13 @@ function ExplorerView({ items, categories, industries, interlude, state }: Explo
                 <>
                   {" "}
                   for <span className="text-fg">{industryLabel}</span>
+                </>
+              )}
+              {/* the proposals row under the grid is named too, so the live region matches the screen */}
+              {proposalItems.length > 0 && (
+                <>
+                  , and <span className="tnum text-fg">{proposalItems.length}</span>{" "}
+                  {proposalItems.length === 1 ? "proposal" : "proposals"}
                 </>
               )}
             </p>
@@ -247,7 +302,7 @@ function ExplorerView({ items, categories, industries, interlude, state }: Explo
           <div className="-mr-3 hidden items-center gap-2 md:flex">{controls}</div>
         </div>
 
-        {filtered.length === 0 ? (
+        {listed.length === 0 ? (
           <div className="wk-swap flex flex-col items-start gap-5 border-t border-line py-16 md:py-24">
             <p className="max-w-[20ch] text-h2 text-fg">Nothing here yet.</p>
             <p className="max-w-[46ch] text-fg-2">
@@ -271,22 +326,29 @@ function ExplorerView({ items, categories, industries, interlude, state }: Explo
             {realItems.length > 0 && (
               <ArchiveSection
                 kind="real"
-                // not "Client work": the SEO results include Xale, our own product
+                // not "Client work": the results include Xale and ReelsBuddy, our own products
                 title="Real work"
                 count={realItems.length}
                 // not "as it shipped": identity and print tiles are presentation mockups (30 Sep content audit)
-                note="Real Marketlube projects. Identities are shown on mockups."
+                note="Projects, case studies and brand books from real Marketlube work, our own Xale and ReelsBuddy among them. Identities are shown on mockups."
                 items={realItems}
+                chip={type}
+                categories={categories}
               />
             )}
-            {interlude && (
-              <div className={cn(realItems.length > 0 && "mt-14 md:mt-28")}>
-                {/* phones, first load: lays out and loads as it nears the screen (CvDefer); its rail bleeds, so the box does */}
-                <div className="cv-defer cv-bleed" style={DIVES_H}>
-                  {interlude}
-                </div>
-              </div>
+            {proposalItems.length > 0 && (
+              <ArchiveSection
+                kind="proposal"
+                title="Proposals"
+                count={proposalItems.length}
+                note="Brand directions we pitched. Not launched brands."
+                items={proposalItems}
+                chip={type}
+                categories={categories}
+                className={realItems.length > 0 ? "mt-14 md:mt-20" : undefined}
+              />
             )}
+            <HubsLine className={realItems.length + proposalItems.length > 0 ? "mt-12 md:mt-16" : undefined} />
             {conceptShown.length > 0 && (
               <ArchiveSection
                 kind="concept"
@@ -294,22 +356,56 @@ function ExplorerView({ items, categories, industries, interlude, state }: Explo
                 count={conceptItems.length}
                 note="Illustrative projects that show how we'd answer a brief. Not client work, and not client results."
                 items={conceptShown}
-                className={realItems.length > 0 || interlude ? "mt-14 md:mt-28" : undefined}
+                chip={type}
+                categories={categories}
+                className="mt-14 md:mt-28"
                 more={moreCount > 0 ? <MoreButton label="More concepts" count={moreCount} onClick={loadMore} /> : null}
               />
             )}
           </div>
         ) : (
           <div key={`index-${filterKey}`} className="wk-swap">
-            <IndexList items={shown} />
+            {/* the Discipline column reads as the grid's caption ("Case study · Social Media") */}
+            <IndexList items={shown.map((i) => captioned(i, type, categories))} />
           </div>
         )}
 
-        {view === "index" && moreCount > 0 && filtered.length > 0 && (
+        {view === "index" && moreCount > 0 && listed.length > 0 && (
           <MoreButton label="Load more" count={moreCount} onClick={loadMore} />
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * The three hubs, one quiet line under the grid (work plan D10, in place of the Deep dives band): the long
+ * stories, the brand books and the films each have a page of their own
+ */
+const HUBS = [
+  { href: "/case-studies", label: "All case studies" },
+  { href: "/case-studies/branding", label: "Brand studies" },
+  { href: "/ai-videos", label: "AI films" },
+];
+function HubsLine({ className }: { className?: string }) {
+  return (
+    <nav aria-label="Case studies, brand studies and AI films" className={cn("border-t border-line pt-4", className)}>
+      <p className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-[0.9375rem] text-fg-3">
+        <span>The stories behind the work, in full:</span>
+        {HUBS.map((h) => (
+          <Link
+            key={h.href}
+            href={h.href}
+            className="group/hub -my-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-fg md:min-h-0"
+          >
+            <span className="underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover group-hover/hub:decoration-fg">
+              {h.label}
+            </span>
+            <ArrowRight aria-hidden className="size-3.5 transition-transform duration-hover-move ease-hover group-hover/hub:translate-x-1" />
+          </Link>
+        ))}
+      </p>
+    </nav>
   );
 }
 
@@ -346,20 +442,26 @@ function ArchiveSection({
   count,
   note,
   items,
+  chip,
+  categories,
   className,
   more,
 }: {
-  kind: "real" | "concept";
+  kind: "real" | "proposal" | "concept";
   title: string;
   count: number;
   note: string;
   items: ExplorerItem[];
+  /** the chosen discipline ("" in All): a case study's caption names it */
+  chip: string;
+  categories: FilterOption[];
   className?: string;
   /** "More concepts" — sits inside the fold with the tiles it adds to */
   more?: ReactNode;
 }) {
   const ref = useRef<HTMLUListElement>(null);
-  const placed = packArchive(items, kind, true);
+  // the proposals row closes short, with no "start a project" card under a pitch
+  const placed = packArchive(items, kind, true).filter((p) => kind !== "proposal" || !isFiller(p));
   const key = items.map((i) => i.slug).join(",");
 
   // First-sight rise. Tiles already on screen when this runs are marked
@@ -391,7 +493,7 @@ function ArchiveSection({
   }, [key]);
 
   // websites we built among the tiles: they scroll over their stills, one at a time, under one Pause
-  const living = kind === "real" && items.some((i) => i.live);
+  const living = kind !== "concept" && items.some((i) => i.live);
   const noteLine = <p className="max-w-[60ch] text-[0.875rem] leading-snug text-fg-3">{note}</p>;
   const header = (
     <>
@@ -422,14 +524,15 @@ function ArchiveSection({
             <FillerTile p={p} kind={kind} />
           </li>
         ) : (
-          <ArchiveCell key={p.item.slug} p={p} defer={n >= DEFER_FROM} />
+          <ArchiveCell key={p.item.slug} p={p} defer={n >= DEFER_FROM} chip={chip} categories={categories} />
         ),
       )}
     </ul>
   );
-  const label = `${title}, ${count} ${count === 1 ? "project" : "projects"}`;
+  const noun = kind === "proposal" ? ["proposal", "proposals"] : ["project", "projects"];
+  const label = `${title}, ${count} ${count === 1 ? noun[0] : noun[1]}`;
 
-  if (kind === "real") {
+  if (kind !== "concept") {
     return (
       <section aria-label={label} className={className} data-live-group={living ? "" : undefined}>
         <div className="mb-6 flex flex-col gap-1 border-t border-line pt-4 md:mb-9 md:flex-row md:items-baseline md:justify-between md:gap-8">
@@ -472,24 +575,36 @@ function ArchiveSection({
   );
 }
 
-function ArchiveCell({ p, defer }: { p: Placed<ExplorerItem>; defer: boolean }) {
+/**
+ * The caption's discipline: a case study names the chosen chip (or its primary one in All), with that
+ * chip's colour; a project its own discipline; a brand book its kind; the films card its count
+ */
+function captioned(item: ExplorerItem, chip: string, categories: FilterOption[]): ExplorerItem {
+  if (item.kind !== "case") return item;
+  const c = categories.find((o) => o.slug === (chip || item.categorySlug));
+  return c ? { ...item, category: `Case study · ${c.label}`, color: c.color ?? item.color } : item;
+}
+
+function ArchiveCell({ p, defer, chip, categories }: { p: Placed<ExplorerItem>; defer: boolean; chip: string; categories: FilterOption[] }) {
   return (
     <li data-tile className={cn(p.cell, defer && "cv-defer")} style={defer ? TILE_H : undefined}>
       <ProjectTile
-        data={p.item}
+        data={captioned(p.item, chip, categories)}
         art={p.item.art}
         live={p.item.live}
         size={p.feature ? "lg" : p.height === "S" ? "sm" : "md"}
         headingAs="h4"
-        mediaClassName={p.media}
+        mediaClassName={p.draw.className ? `${p.media} ${p.draw.className}` : p.media}
+        mediaStyle={p.draw.className ? (matStyle(p.item.mat) as CSSProperties | undefined) : undefined}
+        liveClassName={p.draw.liveClassName || undefined}
       />
     </li>
   );
 }
 
 /** Fills a short last row: a flat block of colour that starts a project */
-function FillerTile({ p, kind }: { p: Filler; kind: "real" | "concept" }) {
-  const real = kind === "real";
+function FillerTile({ p, kind }: { p: Filler; kind: "real" | "proposal" | "concept" }) {
+  const real = kind !== "concept";
   return (
     <Link
       href="/contact"

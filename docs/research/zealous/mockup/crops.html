@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tile crop check</title>
+<style>
+  /* Every tile shape the site gives a cover (object-fit: cover, centred), for two images side by side */
+  html, body { margin: 0; background: #0b0d12; color: #f1ece2; font: 500 15px/1.3 -apple-system, system-ui, sans-serif; }
+  .wrap { padding: 28px; }
+  h2 { font-size: 17px; margin: 0 0 12px; font-weight: 600; }
+  .row { display: flex; gap: 18px; align-items: flex-end; margin-bottom: 34px; flex-wrap: nowrap; }
+  figure { margin: 0; }
+  .box { height: 230px; background: #11141c; border-radius: 4px; overflow: hidden; position: relative; }
+  .box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  figcaption { margin-top: 6px; font-size: 13px; color: #b9b4aa; }
+</style>
+</head>
+<body>
+<div class="wrap" id="sheet"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const sets = [
+    { label: q.get("aLabel") || "New 2:1 master", src: q.get("a") },
+    { label: q.get("bLabel") || "Current square cover (Kuruva)", src: q.get("b") },
+  ].filter((s) => s.src);
+  const shapes = [
+    ["3:4 phone pair", 3 / 4], ["4:5 phone tile", 4 / 5], ["1:1", 1], ["~1.05 lg tall slot", 1.05],
+    ["4:3 default tile", 4 / 3], ["16:10 large tile", 16 / 10], ["16:9 tablet feature", 16 / 9], ["1.9:1 share card, lg tail", 1.9],
+  ];
+  const sheet = document.getElementById("sheet");
+  for (const s of sets) {
+    const h = document.createElement("h2"); h.textContent = s.label; sheet.appendChild(h);
+    const row = document.createElement("div"); row.className = "row";
+    for (const [name, r] of shapes) {
+      const f = document.createElement("figure");
+      const b = document.createElement("div"); b.className = "box"; b.style.width = Math.round(230 * r) + "px";
+      const i = document.createElement("img"); i.src = s.src; b.appendChild(i);
+      const c = document.createElement("figcaption"); c.textContent = name;
+      f.appendChild(b); f.appendChild(c); row.appendChild(f);
+    }
+    sheet.appendChild(row);
+  }
+</script>
+</body>
+</html>

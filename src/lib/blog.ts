@@ -24,7 +24,7 @@ import type { BlogPost, IndustrySlug, ServiceSlug } from "@/content/types";
 import { AUTHOR_KEYS } from "@/content/site";
 import { reading, type ReadingList } from "@/content/reading";
 import { postSlugOf } from "@/components/blog/scheduled-links";
-import { ISO_WITH_OFFSET, isPublished, istDay, publishNow } from "@/lib/publish";
+import { ISO_WITH_OFFSET, isPublished, istDay, publishNow, publishTime } from "@/lib/publish";
 // the site's route list, planned posts included (relative: no alias reaches scripts/)
 import routes from "../../scripts/routes.json";
 
@@ -227,4 +227,20 @@ export function postsForHome(count = 3) {
   if (reading.home.picks.length) return picked(reading.home, "home");
   const all = getAllPosts();
   return [...all.filter((p) => p.featured), ...all.filter((p) => !p.featured)].slice(0, count);
+}
+
+/**
+ * The newest public posts, for the home page's "Latest" row beside the
+ * hand-picked "Field notes": latest go-live time first (`publishAt`, else
+ * `date` at 09:00 IST), the blog index's own order (A to Z) within the same
+ * time, skipping `exclude` (the picks already on the page). Published posts
+ * only, as everywhere: a scheduled or held post never shows before its time.
+ */
+export function latestPosts(count = 3, exclude: readonly string[] = []) {
+  return getAllPosts()
+    .filter((p) => !exclude.includes(p.slug))
+    .map((p, i) => ({ p, i, at: publishTime(p) }))
+    .sort((a, b) => b.at - a.at || a.i - b.i)
+    .slice(0, count)
+    .map(({ p }) => p);
 }

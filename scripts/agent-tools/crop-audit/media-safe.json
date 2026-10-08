@@ -1,0 +1,1438 @@
+{
+ "kursiiHero": {
+  "path": "v1738053037/kursii1_hae9o9.png",
+  "kind": "img",
+  "ratioTs": 1.429,
+  "ratio": 1.429,
+  "subject": [
+   0.2437,
+   0.4063,
+   0.9781,
+   1
+  ],
+  "safeMin": 1.05,
+  "safeMax": 2.41
+ },
+ "kursiiLogoSheet": {
+  "path": "v1738053036/kursii2_qsamnn.png",
+  "kind": "img",
+  "ratioTs": 1.429,
+  "ratio": 1.429,
+  "subject": [
+   0.0563,
+   0.1116,
+   0.7594,
+   0.5759
+  ],
+  "safeMin": 1,
+  "safeMax": 3.08
+ },
+ "kursiiMonogram": {
+  "path": "v1738053037/kursii3_cadqoq.png",
+  "kind": "img",
+  "ratioTs": 1.429,
+  "ratio": 1.429,
+  "subject": [
+   0.0563,
+   0.2054,
+   0.725,
+   0.8125
+  ],
+  "safeMin": 0.96,
+  "safeMax": 2.35
+ },
+ "kursiiStorefront": {
+  "path": "v1738053038/kursii4_etfuu0.png",
+  "kind": "img",
+  "ratioTs": 0.909,
+  "ratio": 0.909,
+  "subject": [
+   0.1821,
+   0.0375,
+   0.8247,
+   1
+  ],
+  "safeMin": 0.58,
+  "safeMax": 0.94
+ },
+ "kursiiLockups": {
+  "path": "v1738053038/kursii5_pxvvwb.png",
+  "kind": "img",
+  "ratioTs": 1.429,
+  "ratio": 1.429,
+  "subject": [
+   0.0563,
+   0.0536,
+   0.7781,
+   0.6786
+  ],
+  "safeMin": 1.03,
+  "safeMax": 2.29
+ },
+ "kursiiColor": {
+  "path": "v1738053039/kursii6_p9zq4q.png",
+  "kind": "img",
+  "ratioTs": 1.429,
+  "ratio": 1.429,
+  "subject": [
+   0.0563,
+   0.0536,
+   0.7875,
+   0.7232
+  ],
+  "safeMin": 1.04,
+  "safeMax": 2.13
+ },
+ "kursiiBillboard": {
+  "path": "v1738053038/kursii7_kacagz.png",
+  "kind": "img",
+  "ratioTs": 1.085,
+  "ratio": 1.087,
+  "subject": [
+   0.175,
+   0.017,
+   0.8219,
+   0.9694
+  ],
+  "safeMin": 0.7,
+  "safeMax": 1.14
+ },
+ "kursiiPattern": {
+  "path": "v1738053036/kursii8_nuaaov.png",
+  "kind": "img",
+  "ratioTs": 1.429,
+  "ratio": 1.429,
+  "subject": [
+   0.0563,
+   0.058,
+   0.7937,
+   0.8259
+  ],
+  "safeMin": 1.05,
+  "safeMax": 1.86
+ },
+ "kursiiFleet": {
+  "path": "v1738053038/kursii9_mtfibc.png",
+  "kind": "img",
+  "ratioTs": 1.247,
+  "ratio": 1.246,
+  "subject": [
+   0.125,
+   0.0973,
+   0.85,
+   0.8949
+  ],
+  "safeMin": 0.9,
+  "safeMax": 1.56
+ },
+ "kursiiDining": {
+  "path": "v1738042792/1-09_qu6dfa.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0.0406,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1.04
+ },
+ "kursiiWebChair": {
+  "path": "v1738042796/1-10_h23rwp.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "kursiiHighway": {
+  "path": "v1738042788/1-11_p2205l.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0.0094,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1.01
+ },
+ "kursiiStationery": {
+  "path": "v1738042790/1-12_u07nkn.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "kursiiLogoWhite": {
+  "path": "v1738042783/1-07_hljlff.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2156,
+   0.4375,
+   0.7813,
+   0.5594
+  ],
+  "safeMin": 0.57,
+  "safeMax": 8.2
+ },
+ "kursiiLogoStage": {
+  "path": "v1738042784/1-08_ekl2uz.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1375,
+   0.4063,
+   1,
+   0.9719
+  ],
+  "safeMin": 0.86,
+  "safeMax": 1.77
+ },
+ "bosqFilmRed": {
+  "path": "v1738043306/v-11_lh5t06.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0.1611,
+   0.1812,
+   0.8722,
+   0.8031
+  ],
+  "safeMin": 0.4,
+  "safeMax": 0.9
+ },
+ "bosqFilmLime": {
+  "path": "v1738043345/v-1_zqpsrn.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0.0875,
+   1,
+   0.9656
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.64
+ },
+ "bosqFilmGrey": {
+  "path": "v1738043340/v-4_abpbvo.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0.4813,
+   0.4,
+   0.75
+  ],
+  "safeMin": 0.23,
+  "safeMax": 2.09
+ },
+ "evergreenFilmStudio": {
+  "path": "v1738043333/v-14_mce5dt.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0.0437,
+   1,
+   0.8875
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.67
+ },
+ "evergreenStationery": {
+  "path": "v1738042797/1-25_cxfjic.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2625,
+   0.175,
+   0.8063,
+   0.8219
+  ],
+  "safeMin": 0.54,
+  "safeMax": 1.55
+ },
+ "evergreenBrochure": {
+  "path": "v1738042797/1-26_dioxjj.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1437,
+   0.3312,
+   0.8438,
+   0.7781
+  ],
+  "safeMin": 0.7,
+  "safeMax": 2.24
+ },
+ "evergreenSpread": {
+  "path": "v1738042798/1-27_qr5ifw.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1219,
+   0.3312,
+   0.8906,
+   0.7781
+  ],
+  "safeMin": 0.77,
+  "safeMax": 2.24
+ },
+ "evergreenSpreads": {
+  "path": "v1738042799/1-28_mxplud.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "evergreenCover": {
+  "path": "v1738042799/1-29_qeimc2.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.0437,
+   0.1938,
+   0.9156,
+   0.8781
+  ],
+  "safeMin": 0.87,
+  "safeMax": 1.46
+ },
+ "evergreenFeed": {
+  "path": "v1738053383/2a_oqo7fn.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "evergreenProfile": {
+  "path": "v1738042822/evergreen_e5jdiq.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2875,
+   0.075,
+   0.7094,
+   0.9219
+  ],
+  "safeMin": 0.42,
+  "safeMax": 1.18
+ },
+ "teaHero": {
+  "path": "v1738053227/tea1_iuzve3.png",
+  "kind": "img",
+  "ratioTs": 1.279,
+  "ratio": 1.278,
+  "subject": [
+   0.0125,
+   0,
+   1,
+   0.908
+  ],
+  "safeMin": 1.26,
+  "safeMax": 1.41
+ },
+ "teaLogoOrange": {
+  "path": "v1738053227/tea2_g58lw3.png",
+  "kind": "img",
+  "ratioTs": 1.279,
+  "ratio": 1.278,
+  "subject": [
+   0.3375,
+   0.328,
+   0.6625,
+   0.672
+  ],
+  "safeMin": 0.42,
+  "safeMax": 3.71
+ },
+ "teaLogoDark": {
+  "path": "v1738053227/tea3_ecm0ah.png",
+  "kind": "img",
+  "ratioTs": 1.279,
+  "ratio": 1.278,
+  "subject": [
+   0.2156,
+   0.396,
+   0.7906,
+   0.616
+  ],
+  "safeMin": 0.73,
+  "safeMax": 5.81
+ },
+ "teaLogoArabic": {
+  "path": "v1738053227/tea4_gshhfd.png",
+  "kind": "img",
+  "ratioTs": 1.279,
+  "ratio": 1.278,
+  "subject": [
+   0.2313,
+   0.472,
+   0.7719,
+   0.676
+  ],
+  "safeMin": 0.69,
+  "safeMax": 6.26
+ },
+ "teaLogoStudy": {
+  "path": "v1738053228/tea5_wtstse.png",
+  "kind": "img",
+  "ratioTs": 1.279,
+  "ratio": 1.278,
+  "subject": [
+   0.1844,
+   0.204,
+   0.8156,
+   0.78
+  ],
+  "safeMin": 0.81,
+  "safeMax": 2.22
+ },
+ "teaSnackBag": {
+  "path": "v1738053228/tea6_ep4cvl.png",
+  "kind": "img",
+  "ratioTs": 1.279,
+  "ratio": 1.278,
+  "subject": [
+   0.35,
+   0.128,
+   0.6438,
+   0.856
+  ],
+  "safeMin": 0.38,
+  "safeMax": 1.76
+ },
+ "teaBoxes": {
+  "path": "v1738053233/tea7_et5mtt.png",
+  "kind": "img",
+  "ratioTs": 1.279,
+  "ratio": 1.278,
+  "subject": [
+   0.0563,
+   0.076,
+   0.9031,
+   1
+  ],
+  "safeMin": 1.08,
+  "safeMax": 1.38
+ },
+ "teaWrap": {
+  "path": "v1738053228/tea8_cmw9yc.png",
+  "kind": "img",
+  "ratioTs": 1.279,
+  "ratio": 1.278,
+  "subject": [
+   0.0437,
+   0.068,
+   0.9812,
+   1
+  ],
+  "safeMin": 1.2,
+  "safeMax": 1.37
+ },
+ "teaLogoSquare": {
+  "path": "v1738042793/1-19_dahdhu.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.3031,
+   0.3344,
+   0.6969,
+   0.6656
+  ],
+  "safeMin": 0.39,
+  "safeMax": 3.02
+ },
+ "teaStages": {
+  "path": "v1738042794/1-20_qaoe8y.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0.2469,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1.33
+ },
+ "teaSign": {
+  "path": "v1738042796/1-21_ebzva4.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "teaTakeaway": {
+  "path": "v1738042797/1-23_iu4vyb.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.0625,
+   0.0719,
+   1,
+   1
+  ],
+  "safeMin": 0.94,
+  "safeMax": 1.08
+ },
+ "teaScooter": {
+  "path": "v1738042796/1-24_iugerj.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.0563,
+   0.2813,
+   0.9375,
+   0.7219
+  ],
+  "safeMin": 0.88,
+  "safeMax": 2.27
+ },
+ "teaCup": {
+  "path": "v1738042795/1-22_yovydo.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.3375,
+   0.1344,
+   0.7969,
+   0.85
+  ],
+  "safeMin": 0.46,
+  "safeMax": 1.4
+ },
+ "motoLogo": {
+  "path": "v1738042781/1-01_qqjkhh.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1719,
+   0.4313,
+   0.825,
+   0.5656
+  ],
+  "safeMin": 0.65,
+  "safeMax": 7.45
+ },
+ "motoIdCards": {
+  "path": "v1738042782/1-02_auarsn.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1625,
+   0,
+   0.9594,
+   0.8125
+  ],
+  "safeMin": 0.8,
+  "safeMax": 1.23
+ },
+ "motoSignage": {
+  "path": "v1738042789/1-03_dz0qgq.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "motoHoodies": {
+  "path": "v1738042783/1-04_zmmlcz.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.0531,
+   0.0625,
+   0.9594,
+   0.8719
+  ],
+  "safeMin": 0.91,
+  "safeMax": 1.24
+ },
+ "motoCap": {
+  "path": "v1738042783/1-05_plhy1q.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1812,
+   0.2219,
+   0.8156,
+   0.8187
+  ],
+  "safeMin": 0.63,
+  "safeMax": 1.68
+ },
+ "motoPolo": {
+  "path": "v1738042783/1-06_klqng3.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1094,
+   0.2719,
+   0.9094,
+   0.75
+  ],
+  "safeMin": 0.8,
+  "safeMax": 2.09
+ },
+ "motoWeb": {
+  "path": "v1738043359/moto_sjmscf.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1469,
+   0.1906,
+   0.8531,
+   0.8562
+  ],
+  "safeMin": 0.71,
+  "safeMax": 1.5
+ },
+ "proteinLogo": {
+  "path": "v1738042786/1-13_ypbmi6.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2125,
+   0.4219,
+   0.7844,
+   0.575
+  ],
+  "safeMin": 0.57,
+  "safeMax": 6.53
+ },
+ "proteinPineapple": {
+  "path": "v1738042790/1-14_shsscr.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0.0813,
+   1,
+   0.9
+  ],
+  "safeMin": 1,
+  "safeMax": 1.22
+ },
+ "proteinChoco": {
+  "path": "v1738042792/1-15_rloxjo.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0.1375,
+   0.7969,
+   1
+  ],
+  "safeMin": 0.8,
+  "safeMax": 1.16
+ },
+ "proteinJar": {
+  "path": "v1738042793/1-16_izfoqj.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "proteinTruck": {
+  "path": "v1738042792/1-17_otqx1h.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1219,
+   0.3375,
+   0.8469,
+   0.8
+  ],
+  "safeMin": 0.72,
+  "safeMax": 2.16
+ },
+ "proteinBillboard": {
+  "path": "v1738042795/1-18_gimthd.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "proteinMobile": {
+  "path": "v1738040756/protienNutMob_tmqjih.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.0531,
+   0.1625,
+   0.8594,
+   1
+  ],
+  "safeMin": 0.81,
+  "safeMax": 1.19
+ },
+ "proteinMobileAlt": {
+  "path": "v1738043361/protienNutMob_um4pf8.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.0531,
+   0.1625,
+   0.8594,
+   1
+  ],
+  "safeMin": 0.81,
+  "safeMax": 1.19
+ },
+ "proteinTablet": {
+  "path": "v1738043362/protienNutTab_c4qgfs.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "proteinReel": {
+  "path": "v1738043333/v-2_rip9h6.mp4",
+  "kind": "vid",
+  "ratioTs": 1.778,
+  "ratio": 1.778,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1.78,
+  "safeMax": 1.78
+ },
+ "skymarkLaptop": {
+  "path": "v1738043363/skymarkLap_sigdsf.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0.1812,
+   1,
+   0.9344
+  ],
+  "safeMin": 1,
+  "safeMax": 1.33
+ },
+ "skymarkMobile": {
+  "path": "v1738043366/skymarkMob_totqdl.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.0094,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 0.99,
+  "safeMax": 1
+ },
+ "hilineLaptop": {
+  "path": "v1738043357/hilineLap_ricxmm.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.1781,
+   0.2562,
+   0.8219,
+   1
+  ],
+  "safeMin": 0.64,
+  "safeMax": 1.34
+ },
+ "hilineMobile": {
+  "path": "v1738043358/hilineMob_ytc9dj.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.0094,
+   0.1969,
+   0.9875,
+   0.9844
+  ],
+  "safeMin": 0.98,
+  "safeMax": 1.27
+ },
+ "accoundingsDash": {
+  "path": "v1738043356/accoundings2_j5m31v.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0.2469,
+   0.9594,
+   0.9437
+  ],
+  "safeMin": 0.96,
+  "safeMax": 1.44
+ },
+ "accoundingsDashAlt": {
+  "path": "v1738040757/accoundings2_sbi0vt.jpg",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0.2469,
+   0.9594,
+   0.9437
+  ],
+  "safeMin": 0.96,
+  "safeMax": 1.44
+ },
+ "performanceDash": {
+  "path": "v1738041273/perphomance_hgrxxe.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   0.9281,
+   0.8125
+  ],
+  "safeMin": 0.93,
+  "safeMax": 1.23
+ },
+ "socialBigDeals": {
+  "path": "/work/social/big-deals-instagram-feed.jpg",
+  "kind": "local",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2875,
+   0.075,
+   0.7094,
+   0.9219
+  ],
+  "safeMin": 0.42,
+  "safeMax": 1.18
+ },
+ "socialBlazeemco": {
+  "path": "v1738042821/blazeemco_phwwpy.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2875,
+   0.075,
+   0.7094,
+   0.9219
+  ],
+  "safeMin": 0.42,
+  "safeMax": 1.18
+ },
+ "socialDefzen": {
+  "path": "v1738042822/defzen_ybrrtb.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2875,
+   0.075,
+   0.7094,
+   0.9219
+  ],
+  "safeMin": 0.42,
+  "safeMax": 1.18
+ },
+ "socialShine": {
+  "path": "v1738042824/shine_jmekdf.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2875,
+   0.075,
+   0.7094,
+   0.9219
+  ],
+  "safeMin": 0.42,
+  "safeMax": 1.18
+ },
+ "socialWillmount": {
+  "path": "v1738042827/willmount_jfwehq.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2875,
+   0.075,
+   0.7094,
+   0.9219
+  ],
+  "safeMin": 0.42,
+  "safeMax": 1.18
+ },
+ "socialKuruva": {
+  "path": "v1738042823/kuruva_eygdl6.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0.2875,
+   0.075,
+   0.7094,
+   0.9219
+  ],
+  "safeMin": 0.42,
+  "safeMax": 1.18
+ },
+ "socialTailor": {
+  "path": "v1738053388/2-012_nbrmz2.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0.025,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1.03
+ },
+ "socialDark": {
+  "path": "v1738053384/2-032_kzxmqu.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "tejoriHidingScalp": {
+  "path": "/work/social/tejori-instagram-01.webp",
+  "error": "Error: 404"
+ },
+ "tejoriFlakeStat": {
+  "path": "/work/social/tejori-instagram-02.webp",
+  "error": "Error: 404"
+ },
+ "tejoriScalpStandard": {
+  "path": "/work/social/tejori-instagram-03.webp",
+  "error": "Error: 404"
+ },
+ "tejoriSearchSolution": {
+  "path": "/work/social/tejori-instagram-04.webp",
+  "error": "Error: 404"
+ },
+ "tejoriHairline": {
+  "path": "/work/social/tejori-instagram-05.webp",
+  "error": "Error: 404"
+ },
+ "tejoriGoodbye": {
+  "path": "/work/social/tejori-instagram-06.webp",
+  "error": "Error: 404"
+ },
+ "tejoriFace": {
+  "path": "/work/social/tejori-instagram-07.webp",
+  "error": "Error: 404"
+ },
+ "tejoriGuys": {
+  "path": "/work/social/tejori-instagram-08.webp",
+  "error": "Error: 404"
+ },
+ "tejoriOilStats": {
+  "path": "/work/social/tejori-instagram-09.webp",
+  "error": "Error: 404"
+ },
+ "brandingKV": {
+  "path": "v1738041281/Branding_Designing_2_ztzq1r.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   0.8
+  ],
+  "safeMin": 1,
+  "safeMax": 1.25
+ },
+ "videoKV": {
+  "path": "v1738040658/VideoProduction_2_zvlnlj.png",
+  "kind": "img",
+  "ratioTs": 1,
+  "ratio": 1,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1,
+  "safeMax": 1
+ },
+ "woodux": {
+  "path": "v1738043285/vdo5_oxww5h.png",
+  "kind": "img",
+  "ratioTs": 1.596,
+  "ratio": 1.594,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1.59,
+  "safeMax": 1.59
+ },
+ "reelSkymarkAustria": {
+  "path": "v1738043330/v-10_fcsmpn.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.56
+ },
+ "reelSkymarkIreland": {
+  "path": "v1738043316/v-3_cyx8bx.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.56
+ },
+ "reelSkymarkScience": {
+  "path": "v1738043323/v-13_q2lm0k.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.56
+ },
+ "reelSkymarkEdit": {
+  "path": "v1738043274/v-7_penv2p.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0.0219,
+   1,
+   1
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.58
+ },
+ "reelFamily": {
+  "path": "v1738043222/v-12_fo54pe.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.56
+ },
+ "reelStreet": {
+  "path": "v1738043225/v-15_uqe0d4.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0.1906,
+   1,
+   1
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.7
+ },
+ "reelPortrait": {
+  "path": "v1738043335/v-16_hxmlqc.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.56
+ },
+ "reelVillage": {
+  "path": "v1738043350/v-17_vnjpbl.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.56
+ },
+ "reelHills": {
+  "path": "v1738043250/v-8_ebm9ju.mp4",
+  "kind": "vid",
+  "ratioTs": 0.5625,
+  "ratio": 0.563,
+  "subject": [
+   0,
+   0.3438,
+   1,
+   1
+  ],
+  "safeMin": 0.56,
+  "safeMax": 0.86
+ },
+ "reelEvent": {
+  "path": "v1738043335/v-6_tcib28.mp4",
+  "kind": "vid",
+  "ratioTs": 1.778,
+  "ratio": 1.778,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1.78,
+  "safeMax": 1.78
+ },
+ "reelFestival": {
+  "path": "v1738043327/v-9_pyh67y.mp4",
+  "kind": "vid",
+  "ratioTs": 1.778,
+  "ratio": 1.778,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1.78,
+  "safeMax": 1.78
+ },
+ "hscHome": {
+  "path": "/work/ecommerce/site-the-healthy-sugar-company-desktop.webp",
+  "kind": "local",
+  "ratioTs": 1.6,
+  "ratio": 1.6,
+  "subject": [
+   0,
+   0,
+   1,
+   0.94
+  ],
+  "safeMin": 1.6,
+  "safeMax": 1.7
+ },
+ "hscHomeLong": {
+  "path": "/work/ecommerce/site-the-healthy-sugar-company-desktop-long.webp",
+  "kind": "local",
+  "ratioTs": 0.529,
+  "ratio": 0.529,
+  "subject": [
+   0.0296,
+   0,
+   1,
+   0.9812
+  ],
+  "safeMin": 0.51,
+  "safeMax": 0.54
+ },
+ "hscHomeMobile": {
+  "path": "/work/ecommerce/site-the-healthy-sugar-company-mobile.webp",
+  "kind": "local",
+  "ratioTs": 0.462,
+  "ratio": 0.462,
+  "subject": [
+   0,
+   0.0094,
+   1,
+   1
+  ],
+  "safeMin": 0.46,
+  "safeMax": 0.47
+ },
+ "hscProduct": {
+  "path": "/work/ecommerce/site-the-healthy-sugar-company-product-desktop.webp",
+  "kind": "local",
+  "ratioTs": 1.6,
+  "ratio": 1.6,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1.6,
+  "safeMax": 1.6
+ },
+ "hscProductMobile": {
+  "path": "/work/ecommerce/site-the-healthy-sugar-company-product-mobile.webp",
+  "kind": "local",
+  "ratioTs": 0.462,
+  "ratio": 0.462,
+  "subject": [
+   0.0338,
+   0.0094,
+   1,
+   1
+  ],
+  "safeMin": 0.45,
+  "safeMax": 0.47
+ },
+ "hscCollection": {
+  "path": "/work/ecommerce/site-the-healthy-sugar-company-collection-desktop.webp",
+  "kind": "local",
+  "ratioTs": 1.6,
+  "ratio": 1.6,
+  "subject": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "safeMin": 1.6,
+  "safeMax": 1.6
+ },
+ "furnixrHome": {
+  "path": "/work/ecommerce/site-furnixr-desktop.webp",
+  "kind": "local",
+  "ratioTs": 1.6,
+  "ratio": 1.6,
+  "subject": [
+   0.0563,
+   0.03,
+   0.9781,
+   1
+  ],
+  "safeMin": 1.47,
+  "safeMax": 1.65
+ },
+ "furnixrHomeLong": {
+  "path": "/work/ecommerce/site-furnixr-desktop-long.webp",
+  "kind": "local",
+  "ratioTs": 0.562,
+  "ratio": 0.563,
+  "subject": [
+   0.0278,
+   0.0094,
+   1,
+   0.9594
+  ],
+  "safeMin": 0.55,
+  "safeMax": 0.59
+ },
+ "furnixrHomeMobile": {
+  "path": "/work/ecommerce/site-furnixr-mobile.webp",
+  "kind": "local",
+  "ratioTs": 0.462,
+  "ratio": 0.462,
+  "subject": [
+   0.0608,
+   0.0219,
+   1,
+   1
+  ],
+  "safeMin": 0.43,
+  "safeMax": 0.47
+ },
+ "furnixrProduct": {
+  "path": "/work/ecommerce/site-furnixr-product-desktop.webp",
+  "kind": "local",
+  "ratioTs": 1.6,
+  "ratio": 1.6,
+  "subject": [
+   0.0531,
+   0.03,
+   0.9781,
+   1
+  ],
+  "safeMin": 1.48,
+  "safeMax": 1.65
+ },
+ "furnixrProductMobile": {
+  "path": "/work/ecommerce/site-furnixr-product-mobile.webp",
+  "kind": "local",
+  "ratioTs": 0.462,
+  "ratio": 0.462,
+  "subject": [
+   0.0338,
+   0.0219,
+   1,
+   0.9719
+  ],
+  "safeMin": 0.45,
+  "safeMax": 0.49
+ },
+ "furnixrCollection": {
+  "path": "/work/ecommerce/site-furnixr-collection-desktop.webp",
+  "kind": "local",
+  "ratioTs": 1.6,
+  "ratio": 1.6,
+  "subject": [
+   0.0563,
+   0.03,
+   0.9781,
+   1
+  ],
+  "safeMin": 1.47,
+  "safeMax": 1.65
+ },
+ "clarixSeoGuide": {
+  "path": "/case-studies/clarix/clarix-bca-trivandrum-desktop.webp",
+  "kind": "local",
+  "ratioTs": 1.6,
+  "ratio": 1.6,
+  "subject": [
+   0,
+   0.015,
+   1,
+   1
+  ],
+  "safeMin": 1.6,
+  "safeMax": 1.62
+ },
+ "xaleSeoPage": {
+  "path": "/case-studies/xale/xale-best-study-abroad-crm-page.webp",
+  "kind": "local",
+  "ratioTs": 1.6,
+  "ratio": 1.6,
+  "subject": [
+   0,
+   0,
+   1,
+   0.965
+  ],
+  "safeMin": 1.6,
+  "safeMax": 1.66
+ }
+}

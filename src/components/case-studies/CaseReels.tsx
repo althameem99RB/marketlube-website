@@ -120,7 +120,7 @@ export function ReelTile({
       <figcaption className={cn(s.caption, onMat && s.onMat)}>
         <H className={s.title}>{r.title}</H>
         <p className={s.line}>{r.caption}</p>
-        <p className={s.meta}>{r.meta}</p>
+        <p className={s.meta}>{r.meta.replace(/(\d)-second/g, "$1\u2011second")}</p>
         {r.full && fullLink ? <FullFilm link={link} title={r.title} length={clock(r.full.seconds)} /> : null}
       </figcaption>
     </figure>

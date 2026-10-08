@@ -1,8 +1,9 @@
 /**
  * /work hero — editorial and short, so the work itself shows above the
  * fold: one poster word with the keyword line inside the same H1, a plain
- * summary and three facts: the site-wide projects number (the grid's real
- * work) and the industries and markets read from the archive. Crumbs on top
+ * summary and three facts: the site-wide projects number (the "Real work"
+ * grid's cards: projects, case studies, brand books and the AI films page)
+ * and the industries and markets read from those cards. Crumbs on top
  * like every inner page (they also emit the BreadcrumbList JSON-LD).
  * CSS-only word rise (LCP-safe), no glows, no panels.
  */
@@ -17,11 +18,11 @@ export function WorkHero({
   industryCount,
   marketCount,
 }: {
-  /** the site-wide projects number and label (content/stats.ts projectsStat): every real project in the grid below */
+  /** the site-wide projects number and label (content/stats.ts projectsStat): every card in the "Real work" grid below */
   projects: SiteStat;
   conceptCount: number;
   industryCount: number;
-  /** markets the client work shipped in (read from real projects only) */
+  /** markets the client work shipped in (read from the "Real work" cards only) */
   marketCount: number;
 }) {
   // Facts come from real work only: concept projects never count. The projects figure is the one home,
@@ -71,7 +72,7 @@ export function WorkHero({
                 href="/case-studies"
                 className="text-fg-2 underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:text-fg hover:decoration-fg/60"
               >
-                Read the deep dives
+                Read the case studies
               </Link>
             </p>
           )}

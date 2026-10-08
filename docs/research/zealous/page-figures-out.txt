@@ -1,0 +1,41 @@
+columns: ['Campaign name', 'Result type', 'Results', 'Cost per result', 'Amount spent (INR)', 'Impressions', 'Reach', 'Quality ranking', 'Engagement rate ranking', 'Conversion rate ranking', 'Ad set name', 'Reporting starts', 'Reporting ends', 'Results (initial)']
+rows 41
+ACCOUNT spend Rs 1,20,466.00 impressions 1,619,947
+form leads 911 messaging 138
+HIRING: 1 campaigns, 139 results, Rs 761.49, Rs 5.48 each, per 1,000 impressions Rs 73.05
+lead-named campaigns that brought none: [('ITP 13 | 5-12 ONLINE | LEADS | GCC | VE ', 'Rs 1,310.14'), ('5-12TH POSTER ~ LEADS ~ AUG 24', 'Rs 385.37')]
+check: every form lead is in a lead-named or hiring campaign: True
+STUDENT lead campaigns, all-in: 28 campaigns, 772 results, Rs 1,03,474.65, Rs 134.03 each, per 1,000 impressions Rs 84.35
+STUDENT lead campaigns that brought enquiries: 26 campaigns, 772 results, Rs 1,01,779.14, Rs 131.84 each, per 1,000 impressions Rs 83.36
+SIX HOOKS: 6 campaigns, 500 results, Rs 28,205.79, Rs 56.41 each, per 1,000 impressions Rs 56.65
+hook share all-in: 64.8% of enquiries for 27.3% of spend; on brought-in basis 27.7%
+OTHER student lead campaigns, all-in: 22 campaigns, 272 results, Rs 75,268.86, Rs 276.72 each, per 1,000 impressions Rs 103.28
+OTHER, brought-in: 20 campaigns, 272 results, Rs 73,573.35, Rs 270.49 each, per 1,000 impressions Rs 101.74
+  ITP 14 | OFFLINE | LEAD| HOOK 1 VI 227 Rs 8,339.53 each Rs 36.74
+  ITP 15 | OFFLINE | LEAD| HOOK 2 VI 198 Rs 8,445.43 each Rs 42.65
+  ITP 16 | OFFLINE | LEAD| HOOK 3 VI 38 Rs 8,178.63 each Rs 215.23
+HOOKS 1+2 first run: 2 campaigns, 425 results, Rs 16,784.96, Rs 39.49 each, per 1,000 impressions Rs 51.52
+RERUNS: 3 campaigns, 37 results, Rs 3,242.20, Rs 87.63 each, per 1,000 impressions Rs 59.86
+  ITP 25 | OFFLINE | LEAD| HOOK 1 VIDEO |V 16 Rs 1,387.96 each Rs 86.75
+  ITP 24 | OFFLINE | LEAD| HOOK 2 VIDEO |  18 Rs 1,376.72 each Rs 76.48
+  ITP 27  | OFFLINE | LEAD| HOOK 3 VIDEO | 3 Rs 477.52 each Rs 159.17
+GULF online (all six): 6 campaigns, 18 results, Rs 14,586.62, Rs 810.37 each, per 1,000 impressions Rs 517.88
+GULF online (brought in): 5 campaigns, 18 results, Rs 13,276.48, Rs 737.58 each, per 1,000 impressions Rs 511.68
+KERALA online: 5 campaigns, 124 results, Rs 30,954.30, Rs 249.63 each, per 1,000 impressions Rs 125.14
+CENTRES (offline ITP lead campaigns): 13 campaigns, 583 results, Rs 49,934.13, Rs 85.65 each, per 1,000 impressions Rs 60.72
+  ITP 01 | 5-12 OFFLINE | LEAD | LOC CPM Rs 85.76
+  ITP 02 | 5-12 OFFLINE | LEAD | CAL CPM Rs 73.12
+  ITP 03 | 5-12 OFFLINE | LEADS | LO CPM Rs 43.58
+  ITP 04 | 5-12 OFFLINE | LEADS | CA CPM Rs 78.44
+  ITP 09 | 5-12 OFFLINE | LEADS | PI CPM Rs 156.33
+  ITP 14 | OFFLINE | LEAD| HOOK 1 VI CPM Rs 47.36
+  ITP 15 | OFFLINE | LEAD| HOOK 2 VI CPM Rs 56.40
+  ITP 16 | OFFLINE | LEAD| HOOK 3 VI CPM Rs 69.36
+  ITP 17 | OFFLINE | LEAD| LOCATIONS CPM Rs 88.27
+  ITP 20 | 5-12 OFFLINE | LEADS | PI CPM Rs 67.95
+  ITP 24 | OFFLINE | LEAD| HOOK 2 VI CPM Rs 59.88
+  ITP 25 | OFFLINE | LEAD| HOOK 1 VI CPM Rs 53.41
+  ITP 27  | OFFLINE | LEAD| HOOK 3 V CPM Rs 92.15
+WHATSAPP ITP: 2 campaigns, 58 results, Rs 8,562.69, Rs 147.63 each, per 1,000 impressions Rs 166.98
+MESSAGING all: 9 campaigns, 138 results, Rs 13,928.49, Rs 100.93 each, per 1,000 impressions Rs 151.79
+first-run ratio leads H1/H3 5.97, spend H1/H3 1.020

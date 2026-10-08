@@ -325,6 +325,25 @@ p {
     (min(100vw, var(--container-bleed)) - min(100vw, var(--container))) / -2
   );
 }
+/* The mat a picture is drawn whole on where its box would cut it (crop fix, src/lib/fit.ts drawFor):
+   the box painted in the picture's own edge colours, sampled once into src/lib/mat-colors.json and set
+   inline as --mat-l/--mat-r (mat-x: bands at the sides, the mega menu's .whole turned for wide boxes) or
+   --mat-t/--mat-b (mat-y: bands above and below). The stop at 50% always sits behind the picture. With
+   no sample the box keeps its own ink (the image only, never a gradient or a glow). */
+@utility mat-x {
+  background-image: linear-gradient(
+    90deg,
+    var(--mat-l, transparent) 50%,
+    var(--mat-r, var(--mat-l, transparent)) 50%
+  );
+}
+@utility mat-y {
+  background-image: linear-gradient(
+    180deg,
+    var(--mat-t, transparent) 50%,
+    var(--mat-b, var(--mat-t, transparent)) 50%
+  );
+}
 /* Hidden scrollbar for rails (the rail's progress bar is the cue) */
 @utility no-scrollbar {
   scrollbar-width: none;

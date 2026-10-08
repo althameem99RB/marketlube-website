@@ -10,7 +10,10 @@ import type {
   ProjectCategory,
   ServiceSlug,
 } from "@/content/types";
-import { media, cldVideo, isLocal, type MediaKey } from "@/content/media";
+import { media, cldSrc, cldVideo, isLocal, type MediaKey } from "@/content/media";
+import { mediaFit } from "@/content/media-fit";
+import { ANY_FIT, type Fit, type Mat } from "@/lib/fit";
+import { matOf } from "@/lib/mats";
 import { SITE_URL } from "@/lib/seo";
 import { marketLabels, projectCategories } from "@/content/site";
 import { getIndustry } from "@/content/industries";
@@ -18,7 +21,7 @@ import { getService } from "@/content/services";
 import { locations } from "@/content/locations";
 import { projectIndustry, projectYear } from "@/content/projects";
 import type { ProjectTileData } from "@/app/work/_components/ProjectTile";
-import type { TileShape } from "@/app/work/_components/archive-layout";
+import { shapeOfFit, type TileShape } from "@/app/work/_components/archive-layout";
 
 /* ———————————————— Labels (content first, safe fallbacks) ———————————————— */
 
@@ -197,26 +200,15 @@ export function inkOn(color: string): string {
 
 /* ———————————————— Tile props ———————————————— */
 
-/** Real media whose subject survives a portrait crop (phone mockups) */
-const PORTRAIT_SAFE = new Set<MediaKey>([
-  "socialBigDeals",
-  "socialBlazeemco",
-  "socialDefzen",
-  "socialShine",
-  "socialWillmount",
-  "socialKuruva",
-  "evergreenProfile",
-  "proteinMobile",
-  "skymarkMobile",
-  "hilineMobile",
-]);
-
-/** Shape the archive grid should give this art (wide / square / tall) */
+/**
+ * Shape the archive grid gives this art (wide / square / tall) on md and phones: a real picture's from the
+ * middle of its fit (what it survives under cover, media-fit.ts: a phone on a square canvas is tall, a 2:1
+ * phone mockup square, a site wide), a mockup's from its variant
+ */
 export function tileShape(art: Art): TileShape {
   if (art.type === "media") {
     const item = media[art.key];
-    if (item.ratio < 0.8 || PORTRAIT_SAFE.has(art.key)) return "tall";
-    return item.ratio >= 1.25 ? "wide" : "square";
+    return shapeOfFit(mediaFit(art.key), item.ratio < 0.8 ? "tall" : item.ratio >= 1.25 ? "wide" : "square");
   }
   switch (art.variant) {
     case "phone":
@@ -249,6 +241,27 @@ export function toTileData(p: Project): ProjectTileData {
         ? { src: cldVideo(item, 720, 8), poster: posterSrc(item), alt: item.alt }
         : undefined,
   };
+}
+
+/**
+ * The box aspects a project's cover survives under cover (crop fix, work plan 2.5): a flat block or a
+ * code-drawn mockup fits any box; a real picture its keep box's range (media-fit.ts)
+ */
+export function coverFit(p: Project): Fit {
+  if (p.clientSitePictures || p.cover.type !== "media") return ANY_FIT;
+  return mediaFit(p.cover.key);
+}
+
+/** The cover's width / height as a tile draws it (a mockup or a flat block takes its box's shape: none) */
+export function coverRatio(p: Project): number | undefined {
+  return p.clientSitePictures || p.cover.type !== "media" ? undefined : media[p.cover.key].ratio;
+}
+
+/** The cover's mat: the edge colours of the picture the tile draws (a poster for a film) */
+export function coverMat(p: Project): Mat | undefined {
+  if (p.clientSitePictures || p.cover.type !== "media") return undefined;
+  const item = media[p.cover.key];
+  return matOf(item.kind === "video" ? posterSrc(item) : cldSrc(item));
 }
 
 /** Loader-friendly first-frame still of a video (the image loader adds format/width) */

@@ -23,7 +23,7 @@ export interface SiteStat {
 export const legacyStats: readonly SiteStat[] = [
   { value: 59, suffix: "+", label: "Projects delivered" },
   // the same recount as countableStats below (the lint checks both): never fewer than the clients the site names
-  { value: 31, suffix: "", label: "Brands partnered" },
+  { value: 33, suffix: "", label: "Brands partnered" },
   { value: 12, prefix: "₹", suffix: "Cr+", label: "Client revenue driven" },
   { value: 96, suffix: "%", label: "Client retention" },
 ];
@@ -35,40 +35,45 @@ export const legacyStats: readonly SiteStat[] = [
 export const SHOW_LEGACY_STATS = false;
 
 /**
- * Countable, true numbers (founder default, 30 Sep 2026). Same shape and
- * order as legacyStats: [0] = projects, [1] = brands for every consumer.
- * - 27 "Portfolio projects" = every real project in the /work portfolio
- *   (its "Real work" grid; never a concept), DERIVED in src/content/stats.ts
- *   from projects/real.ts. Pages, llms.txt and JSON-LD read that; this
- *   literal only mirrors it for the modules that still read site.stats,
- *   because site.ts ships to client bundles and must not import the project
- *   list. The SEO lint recounts the portfolio from the data and the build
- *   and fails when this mirror or any page differs. One number site-wide
- *   since 1 Oct 2026: before, this said "Published projects" and counted
- *   /work pages only (22: no Bosq, Clarix or Xale, which open their case
- *   studies, and Furnixr on hold) while the /work hero counted the grid
- *   (25). No project is held back now (founder, 1 Oct 2026). 27 since
- *   Tejori's Instagram designs joined on 7 Oct 2026 (26 before).
- * - 31 = the client brands the live site shows as ours, recounted 1 Oct
+ * Countable, true numbers (founder default, 30 Sep 2026). Same order as
+ * legacyStats: [0] = projects, [1] = brands for every consumer.
+ * - "Portfolio projects" = every card in /work's "Real work" grid: each a
+ *   page of real work (projects with a page of their own, case studies,
+ *   brand books and the AI films page; never a concept or the brand
+ *   proposal), counted in src/content/stats.ts from the portfolio data
+ *   (src/lib/portfolio.ts countedEntries). Its value is never typed here
+ *   (founder, 8 Oct 2026: the number derives from the data and rises by
+ *   itself when a case study or brand book is added), so this entry carries
+ *   only the label: site.ts ships to client bundles and must not import the
+ *   portfolio. The SEO lint recounts it from the data and the build, fails
+ *   when any page prints another number, and fails if a value is typed back
+ *   in here. History: 22 "Published projects" until 1 Oct 2026 (/work pages
+ *   only), then every real project in the grid (25, 26, and 27 with Tejori
+ *   on 7 Oct 2026); 39 on 8 Oct 2026, when case studies, brand books and
+ *   the AI films page joined the grid as cards (work plan 2.3: the same work,
+ *   counted by its pages), and 41 with Drillshore Academy's and Zealous
+ *   Learning's case studies the same day.
+ * - 33 = the client brands the live site shows as ours, recounted 1 Oct
  *   2026 (Phase B N13a): the client of every /work page, case study and brand
- *   study in the sitemaps, plus the "For <brand>" credits on /ai-videos. 30
+ *   study in the sitemaps, plus the "For <brand>" credits on /ai-videos. 32
  *   are named; the Branch Accounts CRM's client is withheld but has its own
  *   page. Furnixr counts again since its hold was lifted (1 Oct 2026, 20:04;
  *   29 while it was held). Our own products (Xale, ReelsBuddy), the mixed
  *   Brand Reels and the Welt proposal don't count. The SEO lint recounts it
  *   from the build and fails when they differ. (23 until 30 Sep 2026: the
  *   old site's figure, which the clients the site names had overtaken.)
- *   31 since 7 Oct 2026, when Tejori's /work page joined (30 before).
+ *   31 since 7 Oct 2026, when Tejori's /work page joined (30 before); 32 when Drillshore
+ *   Academy's case study joined and 33 when Zealous Learning's did (both 8 Oct 2026).
  * - 2022 = founding year (site.founded). 16 = entries in services.ts
  *   (14 until release 16 added SaaS explainer videos and AI automation,
  *   4 Oct 2026). Nothing recounts it: change it with services.ts.
  */
-export const countableStats: readonly SiteStat[] = [
-  { value: 27, suffix: "", label: "Portfolio projects" },
-  { value: 31, suffix: "", label: "Brands partnered" },
+export const countableStats = [
+  { suffix: "", label: "Portfolio projects" },
+  { value: 33, suffix: "", label: "Brands partnered" },
   { value: 2022, suffix: "", label: "Growth partner since" },
   { value: 16, suffix: "", label: "Services" },
-];
+] as const satisfies readonly [Omit<SiteStat, "value">, ...SiteStat[]];
 
 /** Where the /contact form's Send goes: see `site.contact.mode` */
 export type ContactMode = "whatsapp" | "email";
@@ -131,8 +136,6 @@ export const site = {
     linkedin: "https://www.linkedin.com/company/marketlube/",
     facebook: "https://www.facebook.com/people/Marketlube/61552007369195/",
   },
-  /** Marketlube's own numbers: countable ones unless SHOW_LEGACY_STATS is on (see above) */
-  stats: (SHOW_LEGACY_STATS ? legacyStats : countableStats) as readonly SiteStat[],
   areaServed: ["IN", "AE", "SA", "QA", "OM", "BH", "KW"],
 } as const;
 

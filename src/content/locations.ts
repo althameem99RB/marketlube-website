@@ -134,6 +134,8 @@ export const locations: Location[] = [
       },
     ],
     hasOffice: true,
+    // the office address in the first FAQ answer: 1414, 4th Floor, Phase 1 (founder, 8 Oct 2026; live with push 20b, 12:30 IST)
+    updated: "2026-10-08",
   },
 
   /* ———————————————————————— Kochi (wave 2) ———————————————————————— */

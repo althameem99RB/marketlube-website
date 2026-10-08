@@ -9,7 +9,7 @@
  *   node scripts/agent-tools/share-cards.mjs            (writes every card below)
  *   node scripts/agent-tools/share-cards.mjs --check    (sizes only, writes nothing)
  *   node scripts/agent-tools/share-cards.mjs --only vona,hiline
- *        (just those groups: branding, ai-videos, vona, hiline, big-deals, stores, tejori)
+ *        (just those groups: branding, ai-videos, vona, zealous, hiline, big-deals, stores, tejori, drillshore)
  *   node scripts/agent-tools/share-cards.mjs --crop <public path> <out path> [gravity]
  *        (one plain crop, e.g. for a new case study: --crop /case-studies/x/hero.webp
  *         /case-studies/og/x.jpg north)
@@ -24,6 +24,13 @@
  *        The hero is vonasod.com, VONA's own site, which we did not build, so the
  *        card doesn't show it. The same three frames at 2000 × 1250 are the study's
  *        card image everywhere (/case-studies/vona/vona-ad-frames.webp, a WebP).
+ *   /case-studies/og/zealous-learning.jpg
+ *        three frames from our reels for Zealous Learning on Zealous's red (8 Oct 2026),
+ *        the logo frame in the middle. The hero is Zealous's own Instagram (children
+ *        blurred), so the card and the cover show our reels instead; never a frame with
+ *        a child, a phone number or Zealous's "60% IMPROVEMENT TARGET" line. The same
+ *        three at 2000 × 1250 are the study's card image everywhere
+ *        (/case-studies/zealous-learning/zealous-reel-frames.webp).
  *   /case-studies/og/hiline-developers.jpg
  *        Hiline's first website, which we designed and built, on a laptop and a
  *        phone (our portfolio mockups). The hero is Hiline's own reels, none of
@@ -42,6 +49,13 @@
  *        files, 7 Oct 2026), whole, side by side on Tejori's own dark teal; never a
  *        post with Tejori's figures on it (its 92%, 90% and 85% are its claims, not
  *        ours to repeat). The cover is a WebP, so its `share` in media.ts points here.
+ *   /case-studies/og/drillshore-academy.jpg
+ *        three frames from reels we made for Drillshore Academy, whole, side by side
+ *        on Drillshore's orange (VONA's recipe): reel 10 at 15.6 s and reel 06 at
+ *        27.8 s (their posters) and reel 08 at 24.5 s (a frame saved for this card),
+ *        three presenters on three sets with no words on screen but the logo. The
+ *        hero is Drillshore's own Instagram profile in a phone mockup, so the card and
+ *        the Article image show our reels instead.
  *
  * The portfolio mockups come from our Cloudinary (src/content/media.ts
  * hilineLaptop, hilineMobile, socialBigDeals) and are saved once into public/
@@ -222,13 +236,13 @@ const VONA_SHARE = ["gcc-placements", "admissions-open", "mentors-real-projects"
 const VONA_COVER = ["admissions-open", "gcc-placements", "mentors-real-projects"].map(vonaFrame);
 const VONA_RED = "#a62b33";
 
-/** The frames at `fh` tall with a `gap`, centred on a w × h red mat */
-async function vonaFrames(frames, w, h, fh, gap) {
+/** The 540 × 960 frames at `fh` tall with a `gap`, centred on a w × h mat (VONA's red unless `background` says) */
+async function vonaFrames(frames, w, h, fh, gap, background = VONA_RED) {
   const fw = Math.round((fh * 540) / 960);
   const left0 = Math.round((w - (frames.length * fw + (frames.length - 1) * gap)) / 2);
   const top = Math.round((h - fh) / 2);
   const tiles = await Promise.all(frames.map((f) => crop(f, fw, fh)));
-  return sharp({ create: { width: w, height: h, channels: 3, background: VONA_RED } })
+  return sharp({ create: { width: w, height: h, channels: 3, background } })
     .composite(tiles.map((input, i) => ({ input, left: left0 + i * (fw + gap), top })))
     .png()
     .toBuffer();
@@ -238,6 +252,20 @@ async function vonaCards() {
   await save(await vonaFrames(VONA_SHARE, W, H, 590, 18), "/case-studies/og/vona-school-of-design.jpg");
   // the card image on the hub, home, industry and service cards and the next-story link
   await saveWebp(await vonaFrames(VONA_COVER, 2000, 1250, 1090, 36), "/case-studies/vona/vona-ad-frames.webp");
+}
+
+/**
+ * Our reels for Zealous Learning (the page's reels chapter), 540 × 960 frames: the marks line (reel of
+ * 15 Aug 2026), the logo frame (22 Aug) in the middle, whole in every card crop, and the question to
+ * parents (24 Aug). Adults only, no phone number, no claim on screen.
+ */
+const ZEALOUS_DIR = "/case-studies/zealous-learning";
+const ZEALOUS_FRAMES = ["zealous-reel-marks-not-rising", "zealous-reel-cover", "zealous-reel-gcc-and-india"].map((f) => `${ZEALOUS_DIR}/${f}.webp`);
+const ZEALOUS_RED = "#d32626";
+
+async function zealousCards() {
+  await save(await vonaFrames(ZEALOUS_FRAMES, W, H, 590, 18, ZEALOUS_RED), "/case-studies/og/zealous-learning.jpg");
+  await saveWebp(await vonaFrames(ZEALOUS_FRAMES, 2000, 1250, 1090, 36, ZEALOUS_RED), `${ZEALOUS_DIR}/zealous-reel-frames.webp`);
 }
 
 /** Hiline's first website, our portfolio mockups (media.ts hilineLaptop / hilineMobile, 28 Jan 2025) */
@@ -316,6 +344,33 @@ async function tejoriCard() {
   await save(card, "/work/og/tejori-social.jpg");
 }
 
+/**
+ * Drillshore Academy (case study, 8 Oct 2026): three 540 × 960 frames from the reels we made, 590 tall
+ * with 18 px gaps, centred on Drillshore's orange (VONA's recipe). None carries a claim: Drillshore's
+ * placement, salary and course lines stay out (they are its own, never ours to repeat), and so do the
+ * students' faces (the card shows presenters only)
+ */
+const DS_FRAMES = [
+  "/case-studies/drillshore/drillshore-reel-offshore-programme.webp", // reel 10 at 15.6 s: the office, under the logo
+  "/case-studies/drillshore/drillshore-reel-plus-two-results-presenter.webp", // reel 08 at 24.5 s: the teal set
+  "/case-studies/drillshore/drillshore-reel-classroom.webp", // reel 06 at 27.8 s: the corridor
+];
+const DS_ORANGE = "#f05a1e";
+
+async function drillshoreCard() {
+  const fh = 590;
+  const fw = Math.round((fh * 540) / 960);
+  const gap = 18;
+  const left0 = Math.round((W - (DS_FRAMES.length * fw + (DS_FRAMES.length - 1) * gap)) / 2);
+  const top = Math.round((H - fh) / 2);
+  const tiles = await Promise.all(DS_FRAMES.map((f) => crop(f, fw, fh)));
+  const card = await sharp({ create: { width: W, height: H, channels: 3, background: DS_ORANGE } })
+    .composite(tiles.map((input, i) => ({ input, left: left0 + i * (fw + gap), top })))
+    .png()
+    .toBuffer();
+  await save(card, "/case-studies/og/drillshore-academy.jpg");
+}
+
 const cropAt = args.indexOf("--crop");
 if (cropAt > -1) {
   const [src, out, gravity] = args.slice(cropAt + 1);
@@ -328,8 +383,10 @@ if (cropAt > -1) {
   if (run("branding")) await brandCards();
   if (run("ai-videos")) await aiVideosCard();
   if (run("vona")) await vonaCards();
+  if (run("zealous")) await zealousCards();
   if (run("hiline")) await hilineCards();
   if (run("big-deals")) await bigDealsCards();
   if (run("stores")) await storeCards();
   if (run("tejori")) await tejoriCard();
+  if (run("drillshore")) await drillshoreCard();
 }
