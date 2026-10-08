@@ -68,9 +68,10 @@ export const reading: {
     branding: {
       picks: ["branding-cost-india", "brand-guidelines-examples", "rebrand-vs-refresh", "packaging-design-kerala-gulf"],
     },
+    // wave 3 (plan §5 item 10, 7 Oct 2026): the cost, label and process guides lead; A23, C20 and A3 step back
     "packaging-design": {
-      picks: ["fssai-labelling-requirements", "packaging-design-kerala-gulf", "how-to-start-a-food-brand", "branding-cost-india"],
-      fallbacks: ["rebrand-vs-refresh"],
+      picks: ["packaging-design-cost-india", "fssai-labelling-requirements", "product-label-design", "packaging-design-process"],
+      fallbacks: ["packaging-design-kerala-gulf", "how-to-start-a-food-brand", "branding-cost-india", "rebrand-vs-refresh"],
     },
     "video-production": {
       picks: ["corporate-video-ideas-kerala-businesses", "real-estate-video-marketing", "short-form-video-formats-gulf", "instagram-marketing-restaurants-kerala"],
@@ -80,12 +81,16 @@ export const reading: {
       picks: ["ai-video-ads-vs-shoot", "short-form-video-formats-gulf", "corporate-video-ideas-kerala-businesses", "ramadan-marketing-strategy"],
       fallbacks: ["indian-brands-launch-uae"],
     },
+    // wave 3 (plan §6.4 item 6): the redesign checklist and the maintenance guide join the cost guide; W7 and
+    // W10 (logistics sites, corporate site examples) take the last two places once zajel.com's fixes let them ship
     "web-development": {
-      picks: ["website-development-cost-kerala", "landing-page-checklist", "arabic-english-website-design", "shopify-vs-woocommerce-india"],
-      fallbacks: ["generative-engine-optimization-guide"],
+      picks: ["website-development-cost-kerala", "website-redesign-seo-checklist", "website-maintenance-cost-india", "landing-page-checklist"],
+      fallbacks: ["arabic-english-website-design", "shopify-vs-woocommerce-india", "generative-engine-optimization-guide"],
     },
+    // wave 3: the e-commerce packaging guide takes A13's place
     "ecommerce-development": {
-      picks: ["shopify-vs-woocommerce-india", "how-to-start-a-food-brand", "website-development-cost-kerala", "indian-brands-launch-uae"],
+      picks: ["shopify-vs-woocommerce-india", "how-to-start-a-food-brand", "website-development-cost-kerala", "ecommerce-packaging-design"],
+      fallbacks: ["indian-brands-launch-uae"],
     },
     "ui-ux-design": {
       picks: ["pwa-vs-native-app", "arabic-english-website-design", "website-development-cost-kerala", "zoho-crm-vs-custom-crm"],
@@ -119,10 +124,12 @@ export const reading: {
     },
     // E1, the education case studies, second (release 15 review, 4 Oct 2026): the founder's first post gets a
     // link from its industry page on its day, not only from E2 to E4 a month later; the plan's fourth pick
-    // (§9.3), the click-to-WhatsApp guide, steps back to a fallback
+    // (§9.3), the click-to-WhatsApp guide, steps back to a fallback. 7 Oct 2026: E6, the coaching centre and
+    // academy strategy, second (the page now names academies and coaching centres; academy-marketing-plan.md
+    // §6), and the WhatsApp CRM guide steps back to a fallback
     education: {
-      picks: ["education-admission-marketing-kerala", "education-marketing-case-studies", "seo-for-educational-institutions", "whatsapp-crm-guide"],
-      fallbacks: ["click-to-whatsapp-ads-guide", "cost-per-lead-benchmarks-india-uae"],
+      picks: ["education-admission-marketing-kerala", "coaching-centre-marketing-strategy", "education-marketing-case-studies", "seo-for-educational-institutions"],
+      fallbacks: ["whatsapp-crm-guide", "click-to-whatsapp-ads-guide", "cost-per-lead-benchmarks-india-uae"],
     },
     "restaurants-cafes": {
       picks: ["instagram-marketing-restaurants-kerala", "local-seo-calicut-google-map-pack", "short-form-video-formats-gulf", "ramadan-marketing-strategy"],
@@ -130,9 +137,10 @@ export const reading: {
     "hotels-tourism": {
       picks: ["resort-direct-bookings-kerala", "hotel-social-media-marketing", "local-seo-calicut-google-map-pack", "meta-ads-vs-google-ads-kerala"],
     },
+    // wave 3: the e-commerce packaging guide takes the Meta updates post's place
     "retail-ecommerce": {
-      picks: ["how-to-start-a-food-brand", "shopify-vs-woocommerce-india", "landing-page-checklist", "meta-ads-updates"],
-      fallbacks: ["meta-ads-vs-google-ads-kerala", "indian-brands-launch-uae", "ramadan-marketing-strategy"],
+      picks: ["how-to-start-a-food-brand", "shopify-vs-woocommerce-india", "landing-page-checklist", "ecommerce-packaging-design"],
+      fallbacks: ["meta-ads-updates", "meta-ads-vs-google-ads-kerala", "indian-brands-launch-uae", "ramadan-marketing-strategy"],
     },
     jewellery: {
       picks: ["jewellery-wedding-season-marketing", "meta-ads-vs-google-ads-kerala", "local-seo-calicut-google-map-pack"],
@@ -147,9 +155,10 @@ export const reading: {
     "fashion-textiles": {
       picks: ["meta-ads-vs-google-ads-kerala", "short-form-video-formats-gulf", "indian-brands-launch-uae"],
     },
+    // wave 3: the food packaging audit and the packaging cost guide lead
     "fmcg-food-brands": {
-      picks: ["how-to-start-a-food-brand", "fssai-labelling-requirements", "packaging-design-kerala-gulf", "brand-guidelines-examples"],
-      fallbacks: ["branding-cost-india", "indian-brands-launch-uae", "shopify-vs-woocommerce-india"],
+      picks: ["food-packaging-design", "packaging-design-cost-india", "fssai-labelling-requirements", "how-to-start-a-food-brand"],
+      fallbacks: ["packaging-design-kerala-gulf", "brand-guidelines-examples", "branding-cost-india", "indian-brands-launch-uae", "shopify-vs-woocommerce-india"],
     },
     "beauty-wellness": {
       picks: ["clinic-marketing-kerala", "short-form-video-formats-gulf", "packaging-design-kerala-gulf"],

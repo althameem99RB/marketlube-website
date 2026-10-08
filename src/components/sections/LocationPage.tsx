@@ -54,6 +54,7 @@ import { LinkedText } from "@/components/ui/LinkedText";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Art } from "@/components/art/Art";
+import { NameBlock } from "@/components/art/NameBlock";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getLocation, locations } from "@/content/locations";
 import { getService } from "@/content/services";
@@ -985,7 +986,7 @@ function ZajelCard() {
         </h3>
         <p className="mt-3 max-w-[46ch] text-[0.9375rem] leading-relaxed text-[#0b0d12]/80">
           A Dubai courier since 2008. We designed its Dubai Customs portal and its app, designed and built its new
-          website (launching soon) and made its AI brand film, and we look after its SEO and IT support.
+          website, now live at zajel.com, and made its AI brand film, and we look after its SEO and IT support.
         </p>
         <span className="mt-6 inline-flex items-center gap-1.5 font-medium underline decoration-[#0b0d12]/35 underline-offset-4 transition-colors duration-hover ease-hover group-hover:decoration-[#0b0d12] max-sm:mt-3">
           Read the case study
@@ -1120,7 +1121,13 @@ function proofCards(items: Project[], studies: BrandStudy[]): ProofCard[] {
       tagline: p.tagline,
       meta: [p.location, projectYear(p)].filter(Boolean).join(" · "),
       lowRes: lowRes(p.cover),
-      art: (sizes: string) => <Art art={p.cover} sizes={sizes} />,
+      // pictures of the client's own site (not our build) never stand for the project: a flat block in its accent does
+      art: (sizes: string) =>
+        p.clientSitePictures ? (
+          <NameBlock name={p.title} color={p.accent} label={p.clientSitePictures.label} />
+        ) : (
+          <Art art={p.cover} sizes={sizes} />
+        ),
       pieces: (wide: boolean) => projectPieces(p, wide),
     })),
   ];
@@ -1205,7 +1212,7 @@ function ProofRail({
                   ) : null}
                   <span aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
                   <figcaption className="absolute inset-x-3 bottom-3 text-[0.75rem] font-medium leading-snug text-white sm:inset-x-4 sm:bottom-4 sm:text-[0.8125rem]">
-                    The new ZAJEL website we designed and built, launching soon
+                    The ZAJEL website we designed and built, now live at zajel.com
                   </figcaption>
                 </figure>
               </li>

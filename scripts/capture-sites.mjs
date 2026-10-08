@@ -372,35 +372,6 @@ const SITES = [
     },
   },
   {
-    slug: "healthy-sugar",
-    brand: "The Healthy Sugar Company",
-    url: "https://thehealthysugarcompany.com/",
-    domain: "thehealthysugarcompany.com",
-    href: "https://thehealthysugarcompany.com",
-    work: "Online store built by Marketlube",
-    evidence:
-      "Founder-reported: we built the WooCommerce store (docs/research/ecommerce.md; project healthy-sugar-company-ecommerce). No credit on the site.",
-    project: "healthy-sugar-company-ecommerce",
-    expect: [/Healthy\s+Sugar/i],
-    // the footer's registered address may be a home: never shown (docs/research/ecommerce.md §1 kept it out too)
-    mask: ["686693"],
-    edits: "The footer's registered street address is hidden",
-    // On a phone the first hero slide is the complete one (the second shows a stray leaf)
-    beforeShot: async (page, device) => {
-      if (device !== "mobile") return;
-      const dot = page.locator(".wd-slider .wd-nav-pagin li, .wd-slider-pagin li, .wd-slider .wd-nav-pagin span").first();
-      if (await dot.isVisible().catch(() => false)) {
-        await dot.click({ timeout: 3000 }).catch(() => {});
-        await page.waitForTimeout(1200);
-      }
-    },
-    alt: {
-      desktop:
-        "The Healthy Sugar Company store on a desktop: 'Sweetness you love, health you trust' beside the zero calorie sweetener pack, then its benefits, why HSC, best sellers, the blog and the footer",
-      mobile: "The Healthy Sugar Company store on a phone: 'Sweetness you love, health you trust', its benefits and why HSC",
-    },
-  },
-  {
     slug: "furnixr",
     brand: "Furnixr",
     url: "https://furnixr.com/",
@@ -574,6 +545,7 @@ const EXCLUDED = [
   ["yesjayventurex.com", "Yesjay Venture-X: on Wix, no Marketlube credit (docs/research/yesjay.md)."],
   ["sobhacalicutbellevue.com", "Sobha Bellevue EOI page \"Marketed by BigDeals Realtors\": no maker credit; whether it is ours is the founder's call (docs/research/bigdeals.md §10). Not captured."],
   ["motocraze.com, proteinuts.in", "Moto Craze and Proteinuts websites: no live site (motocraze.com is a domain for sale, proteinuts.in is parked). Those projects stay as mockups."],
+  ["thehealthysugarcompany.com", "The Healthy Sugar Company: its WooCommerce store is not our build. We built the brand's first store, on Shopify, and gave inputs on this one (founder, 7 Oct 2026). Captured as ours on 30 Sep and 1 Oct 2026; withdrawn on 7 Oct 2026 with its files."],
 ];
 
 /* ——————————————————————— page helpers (browser) ——————————————————————— */

@@ -26,7 +26,7 @@ An ERP is one system for the work that crosses departments: sales, purchases, st
 - Managers ask for status on WhatsApp because no screen shows it.
 - Advances, balances and dues live in one person's notebook.
 
-ReelsBuddy hit exactly this wall. At 500+ videos a month (ReelsBuddy's own figure), spreadsheets couldn't keep up with the leads, advances, balances, scripts, shoots and edits.
+ReelsBuddy hit exactly this wall. With 3,000+ videos made so far (reported by our team), and 389 sold from 1 to 28 September 2026 alone by its ERP's count, spreadsheets couldn't keep up with the leads, advances, balances, scripts, shoots and edits.
 
 Not every firm needs a full ERP. If the pain is mostly leads and follow-ups, a [CRM built around your sales team](/services/crm-development) may be all you need; if it's mostly invoicing and GST, accounting software may be. An ERP is for when departments need to share one record.
 
@@ -96,7 +96,7 @@ All of them work best when you adopt the software's way wherever it's better and
 
 ## What does a custom ERP look like in practice?
 
-ReelsBuddy, a Marketlube company, makes 500+ videos a month (ReelsBuddy's own figure), from ₹999 for a shoot-only package and from ₹1,999 for a full video (presenter, script, shoot and edit), ReelsBuddy's own prices. We built its entire ERP as one phone-first web app:
+ReelsBuddy, a Marketlube company, has made 3,000+ videos so far (reported by our team), on a public menu from ₹999 for a shoot-only package and from ₹1,999 for a full video (presenter, script, shoot and edit). We built its entire ERP as one phone-first web app:
 
 | Module | What it does |
 |---|---|

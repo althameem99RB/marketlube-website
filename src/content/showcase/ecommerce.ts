@@ -3,9 +3,13 @@
  * and the home teaser strip. Facts come from docs/research/ecommerce.md.
  *
  * REAL stores
- * - Marketlube's part is "Design + build". The founder reported it; neither
- *   live site carries a credit. Don't add scope (SEO, ads, photography…)
- *   until the founder confirms it.
+ * - Marketlube's part is "Design + build". The founder reported it; the
+ *   live store (Furnixr) carries no credit. Don't add scope (SEO, ads,
+ *   photography…) until the founder confirms it.
+ * - Only stores we built. The Healthy Sugar Company's store at
+ *   thehealthysugarcompany.com is not one: we built its first store, on
+ *   Shopify, and gave inputs on that WooCommerce store (founder, 7 Oct 2026),
+ *   so it never shows here (its /work page names it for what it is).
  * - Platform, category, market and the one-line description were checked on
  *   the live sites on 2026-09-28.
  * - No metrics, reviews or results. Any numbers on these sites are the
@@ -109,31 +113,6 @@ const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}`;
 /* ——————————————————————— Real stores (real first, live first) ——————————————————————— */
 
 const realStoreList: RealStore[] = [
-  {
-    slug: "the-healthy-sugar-company",
-    name: "The Healthy Sugar Company",
-    url: "https://thehealthysugarcompany.com",
-    domain: "thehealthysugarcompany.com",
-    platform: "WooCommerce",
-    category: "Stevia sweetener",
-    market: "Ernakulam, Kerala",
-    scope: "Design + build", // founder-reported
-    line: "A Kerala-made stevia sweetener, sold across India with one-click UPI checkout.",
-    desktop: shot(
-      "site-the-healthy-sugar-company-desktop-long.webp",
-      2000,
-      3778,
-      "The Healthy Sugar Company home page, from the hero to the best sellers",
-    ),
-    mobile: shot(
-      "site-the-healthy-sugar-company-mobile.webp",
-      1170,
-      2532,
-      "The Healthy Sugar Company home page on a phone",
-    ),
-    href: "/work/healthy-sugar-company-ecommerce",
-    palette: { panel: "#de3844", ink: "#ffffff" }, // the store's own red
-  },
   {
     slug: "furnixr",
     name: "Furnixr",

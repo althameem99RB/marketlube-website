@@ -83,7 +83,7 @@ Commercial typefaces are licensed by use: desktop, web, app and sometimes by the
 
 ### Packaging and labels
 
-Packaging is its own discipline: structure, dielines, print proofs and legally required label information. In India that includes the Legal Metrology declarations such as MRP, net quantity, manufacturer details and consumer-care contact; Gulf markets add Arabic labelling rules. Food packs must also carry FSSAI's mandatory items, which our [FSSAI labelling checklist](/blog/fssai-labelling-requirements) lists. Budget [packaging design](/services/packaging-design) separately from the identity, usually per product or per range.
+Packaging is its own discipline: structure, dielines, print proofs and legally required label information. In India that includes the Legal Metrology declarations such as MRP, net quantity, manufacturer details and consumer-care contact; Gulf markets add Arabic labelling rules. Food packs must also carry FSSAI's mandatory items, which our [FSSAI labelling checklist](/blog/fssai-labelling-requirements) lists. Budget [packaging design](/services/packaging-design) separately from the identity, usually per product or per range; our guide to [packaging design cost in India](/blog/packaging-design-cost-india) sets out what it typically costs.
 
 ### Everything that makes the brand visible
 

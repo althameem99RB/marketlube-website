@@ -17,7 +17,7 @@ The DNS cutover (`CUTOVER-RUNBOOK.md` §5) starts only when every row is **go**.
 | # | Blocker | Code side | Founder side | Go? |
 |---|---|---|---|---|
 | L1 | Placeholder purge | Testimonials, openings, concept projects and concept stores hidden when live (A1a–c). The SEO lint fails a live build that contains any of them (A1d, in B2). The showcase guard patch was applied 30 Sep 02:40 | Consented quotes and real openings are optional: without them the site ships with none | **go** (gates 02:40; push-3 LIVE lint 21:05) |
-| L2 | Real authors | Registry, Person schema, byline, provenance → `/editorial-policy`. All 24 posts re-bylined (21 Althameem, 3 Fidal); the `team` persona is deleted | Approve the byline mapping (PENDING #26); photos and LinkedIn optional | go |
+| L2 | Real authors | Registry, Person schema, byline, provenance → `/editorial-policy`. All 24 posts re-bylined (21 Althameem, 3 Fidal); the `team` persona is deleted | Byline mapping approved by the founder, 7 Oct 2026 (PENDING #26); photos and LinkedIn optional | go |
 | L3 | Entity graph | `@graph` with fixed `@id`s, logo, `hasMap`, `legalName`, `foundingDate`, `sameAs` (A4a–c). NAP (A5a–c) | Confirm the registered legal name (PENDING #19) | code go, fact open |
 | L4 | Indexing controls | robots, noindex header, host rule, `/dev` 404 (A6) | — | **go** (G3–G5 passed) |
 | L5 | Measurement | GA4, Clarity, consent, attribution and lead register wired to env vars (A7a–b) | **GA4 ID, Clarity ID, Resend key + verified sender, lead-register URL, Search Console + Bing access, one real test lead** | **no-go until the founder's items arrive** |
@@ -116,7 +116,7 @@ Each default is reversible. The "restore" column says how.
 | D-15 | **On call for the cutover:** Althameem Ali (he holds the only Vercel Hobby login); backup Fidal P | PRACTICES §10 | The founder can rename |
 | D-16 | **Gated and noindex at launch:** `/services/app-development` · `/industries/{healthcare, jewellery, beauty-wellness, fashion-textiles}` · `/digital-marketing-agency-{kochi, qatar, riyadh}` · the Welt brand proposal. (`/case-studies/zajel` was on this list until the founder approved its publication on 30 Sep 2026, H9: it is indexable and linked since push 3) | KEYWORDS §1.2, §1.4, §1.5; PRACTICES §2.4 | Supply the proof each gate names |
 | D-17 | **Software pillar slug renamed before launch** (`portal-development` → `custom-software-development`), with a 308 in code as a backstop although the old URL was never public | D3; KEYWORDS §1.2 | — |
-| D-18 | **Blog bylines:** Fidal P on the three branding and packaging posts, Althameem Ali on the other 21, for the founder's approval. **Blog dates:** all 24 posts are dated **29 Sep 2026**. The files were created on 28 Sep, and the review link that went public on 29 Sep is their first public day; the earlier Aug–Sep dates were invented. If the founder counts only marketlube.in as "public", the cutover commit can move them to the cutover day | PRACTICES §3 (real dates only); §4 (the byline is whoever supplied and approved); CONTENT-AUTHORING §6 | PENDING-FROM-FOUNDER #26; runbook §5 step 1 |
+| D-18 | **Blog bylines:** Fidal P on the three branding and packaging posts, Althameem Ali on the other 21; approved by the founder on 7 Oct 2026 (Fidal P also on the five wave-3 packaging posts). **Blog dates:** all 24 posts are dated **29 Sep 2026**. The files were created on 28 Sep, and the review link that went public on 29 Sep is their first public day; the earlier Aug–Sep dates were invented. If the founder counts only marketlube.in as "public", the cutover commit can move them to the cutover day | PRACTICES §3 (real dates only); §4 (the byline is whoever supplied and approved); CONTENT-AUTHORING §6 | PENDING-FROM-FOUNDER #26; runbook §5 step 1 |
 | D-19 | **GA4 data retention must be set to 14 months** in the GA4 admin, to match the privacy policy | Privacy policy (A7b) | Founder, when the property is created |
 | D-20 | **"Brands partnered" = 30 since 1 Oct 2026 evening** (30 from H22 on 30 Sep 2026, 29 for a few hours on 1 Oct while Furnixr was on hold, 23 before H22, the old site's figure; the founder lifted every project hold at 20:04, so Furnixr counts again). It counts the client brands the live build shows as ours: the client of every `/work` page, case study and brand study in the sitemaps plus the "For <brand>" film credits on `/ai-videos`; 29 are named and the Branch Accounts CRM's client is withheld but has its own page. Xale and ReelsBuddy (ours), the mixed Brand Reels and the Welt proposal don't count. The lint recounts it from every build and fails when `site.ts` differs, in both stat sets | PRACTICES §1.3 (a label must stay true); standing rule "no invented facts" | If the founder states a larger all-time client count with evidence, change the lint rule to a floor (the stat may not be lower than the named count) |
 | D-21 | **Evergreen's main project is "Video Production", at `/work/evergreen-video-ads-print`** (H22). Its primary category was `branding`, so the title read "Evergreen: Brand Identity for Construction & Interiors", but no identity work is claimed (the founder's scope: videos, marketing, social, ads, Google Workspace, alongside the print). Primary category → `video`; the secondary categories and services are unchanged; the old slug 308s to the new one in `next.config.ts` (a pre-launch rename is free, PRACTICES §2.2). The home wall's "Social campaign" tile now opens `/work/evergreen-social` | Standing rule "only claim what we did"; PRACTICES §1.3 | Revert the category and remove the redirect |
@@ -336,7 +336,7 @@ All paths are under `scratchpad/`.
 | Item | Status | Exact founder fact still needed |
 |---|---|---|
 | A1 Placeholder purge | **done once patches 4 and 8 are in** (G10) | none. Optional: consented quotes (#8), real openings (#10) |
-| A2 Real authors | done (G12) | approve the byline mapping (#26). Photos and LinkedIn URLs (#7, #20) are optional |
+| A2 Real authors | done (G12) | none (#26 bylines approved by the founder, 7 Oct 2026). Photos and LinkedIn URLs (#7, #20) are optional |
 | A3 Person page | done as a founder profile. Fidal's page needs patch 6 | ranking screenshots for Clarix, Xale and ReelsBuddy (#6) unlock the "SEO Expert in Kerala" title (`rankingProof: true`) |
 | A4 Entity graph | done in code (G7). Rich Results Test on cutover day | the registered legal name (#19) |
 | A5 NAP | done (Kozhikode, 673014, 11.2478273, 75.8341349) | how the claimed Maps listing writes the street (#21) |
@@ -381,7 +381,7 @@ A13 (Calicut pages) and A3's "SEO Expert" title do not block DNS.
    - client cities (#5, #23);
    - ranking screenshots (#6);
    - legal name (#19) and Maps street format (#21);
-   - byline approval (#26);
+   - ~~byline approval (#26)~~ done, approved by the founder on 7 Oct 2026;
    - project years (#23);
    - public film IDs (#24).
 4. Pick the cutover morning, then follow `CUTOVER-RUNBOOK.md` §4–§6.

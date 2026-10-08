@@ -16,11 +16,17 @@
  *     projects with a verified location in the page's own market(s).
  *   - Nothing counts as a verified location until `locationVerified: true`
  *     is set on the project (the founder confirms client cities).
+ *   - City-service pages (src/content/city-pages.ts, BRIEF A13; the Calicut
+ *     web page since 7 Oct 2026): ≥3 published case studies for the page's
+ *     service whose client place, as the case study prints it from the
+ *     client's own site or listing, is the city or its region (Calicut
+ *     counts Malabar, SEO-KEYWORDS §1.3). The founder's confirmation of
+ *     those cities is tracked in FOUNDER-CHECKLIST W3P-1.
  *
  * Pure: imports content only (no React, no Next, no env), so every server
  * module can use it. Never import it into a "use client" file.
  */
-import type { IndustrySlug, Location, Market, Project, Service } from "@/content/types";
+import type { CityPage, CityProof, IndustrySlug, Location, Market, Project, Service } from "@/content/types";
 import { realProjects } from "@/content/projects/real";
 import { caseStudies, type CaseStudy } from "@/content/case-studies";
 import { brandStudies, type BrandStudy } from "@/content/brand-studies";
@@ -127,4 +133,37 @@ export function verifiedCityProjects(city: string): Project[] {
 export function locationIndexable(loc: Location): boolean {
   if (!locationGated(loc)) return true;
   return localProof(loc).length >= LOCAL_MIN_REAL;
+}
+
+/* ———————————————— city-service pages (BRIEF A13) ———————————————— */
+
+/**
+ * The places a city-service page may count a client from: the city itself,
+ * and for Calicut the rest of Malabar too (SEO-KEYWORDS §1.3: "a verified
+ * Calicut/Malabar client location"; content-wave-3-plan §6.5).
+ */
+const CITY_REGION: Record<string, string[]> = {
+  calicut: ["calicut", "kozhikode", "malappuram", "manjeri", "kannur", "kasaragod", "wayanad"],
+};
+
+/**
+ * A city-service page's proof that counts (src/content/city-pages.ts): rows
+ * whose case study is published (indexable), lists the page's service, and
+ * whose client place, as the case study prints it, names the city or its
+ * region. The places come from the case studies' own client facts (the
+ * clients' sites and listings), recorded with their source on each row.
+ */
+export function cityPageProof(page: CityPage): CityProof[] {
+  const region = CITY_REGION[page.city.trim().toLowerCase()] ?? placeNames(page.city);
+  return page.proof.filter((row) => {
+    const cs = caseStudies.find((c) => c.slug === row.caseStudy);
+    if (!cs || !caseStudyIndexable(cs) || !cs.services.includes(page.service)) return false;
+    const words = row.place.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+    return words.some((w) => region.includes(w));
+  });
+}
+
+/** Below ≥ 3 counted proofs the page renders noindex and leaves the sitemap, llms.txt and the footer */
+export function cityPageIndexable(page: CityPage): boolean {
+  return cityPageProof(page).length >= LOCAL_MIN_REAL;
 }

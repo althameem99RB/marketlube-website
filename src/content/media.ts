@@ -5,8 +5,9 @@
  *
  * `ratio` = width / height of the original (measured 2026-09-28).
  * Render through <CldImage> / cldUrl() so Cloudinary does f_auto/q_auto/w_.
- * Exception: stills added with local() (live-store screenshots, and a
- * portfolio mockup re-exported with private details blurred) sit in
+ * Exception: stills added with local() (live-store screenshots, a
+ * portfolio mockup re-exported with private details blurred, and work the
+ * founder sent as files, such as Tejori's Instagram posts) sit in
  * /public — cldSrc()/cldUrl() hand their path through unchanged.
  */
 import type { Film } from "@/content/types";
@@ -25,6 +26,11 @@ export interface MediaItem {
    * scripts/agent-tools/share-cards.mjs)
    */
   share?: `/${string}.jpg`;
+  /**
+   * The share card's own og:image:alt, where the card is not a crop of the
+   * still (Tejori's shows three posts): else the page uses the still's alt
+   */
+  shareAlt?: string;
 }
 
 const img = (path: string, ratio: number, alt: string): MediaItem => ({
@@ -40,13 +46,19 @@ const vid = (path: string, ratio: number, alt: string): MediaItem => ({
   alt,
 });
 /** A still in /public (path starts with "/"): served as-is, never via Cloudinary */
-const local = (path: `/${string}`, ratio: number, alt: string, opts?: { position?: string; share?: `/${string}.jpg` }): MediaItem => ({
+const local = (
+  path: `/${string}`,
+  ratio: number,
+  alt: string,
+  opts?: { position?: string; share?: `/${string}.jpg`; shareAlt?: string },
+): MediaItem => ({
   path,
   kind: "image",
   ratio,
   alt,
   ...(opts?.position ? { position: opts.position } : {}),
   ...(opts?.share ? { share: opts.share } : {}),
+  ...(opts?.share && opts.shareAlt ? { shareAlt: opts.shareAlt } : {}),
 });
 
 export const media = {
@@ -153,6 +165,76 @@ export const media = {
   socialTailor: img("v1738053388/2-012_nbrmz2.png", 1, "Yellow 'Tailor on Wheels' social campaign grid"),
   socialDark: img("v1738053384/2-032_kzxmqu.png", 1, "Dark corporate social media post grid"),
 
+  /*
+   * ——— Tejori: Instagram profile designs (founder, 7 Oct 2026: "these designs are done for tejori.in on
+   * instagram profile. done by us") ———
+   * The nine 1080 × 1350 posts as the founder sent them, saved as WebP (the PNGs stay in the git-ignored
+   * source-media/tejori-instagram). The percentages on two posts (92%, 90% and 85%, each asterisked) are
+   * Tejori's own product claims: their alt text, which is also their caption, quotes them word for word as
+   * Tejori's, no copy of ours restates them, and those two stay out of the sliders (work-slides.ts
+   * EXCLUDE). The models are adults. Who made the photos and product shots inside the posts (us, Tejori or
+   * stock) isn't on file, so no text calls them a shoot. Left-set headlines keep their left edge in a crop;
+   * the cover (06) also sits 30% down, so a landscape tile (4:3 rail and service cards, the /work grid,
+   * Next project) keeps "Say goodbye to the struggle." and the four icons whole. Post 02 carries a typo
+   * as delivered ("scalp healthat the root cause"): it is the post Tejori pinned, so it is never
+   * retouched here; a corrected export replaces it only if one exists (FOUNDER-CHECKLIST).
+   */
+  tejoriHidingScalp: local(
+    "/work/social/tejori-instagram-01.webp",
+    0.8,
+    "Tejori Instagram post 'What's hiding on your scalp?': four benefit icons above a hair parting, with flakes on one side and a clean scalp on the other",
+  ),
+  tejoriFlakeStat: local(
+    "/work/social/tejori-instagram-02.webp",
+    0.8,
+    "Tejori stat post: Tejori's own asterisked claim, '92% of users experienced visible flake reduction in 2 weeks', beside two scalp close-ups and the shampoo and hair oil on a teal plinth",
+  ),
+  tejoriScalpStandard: local(
+    "/work/social/tejori-instagram-03.webp",
+    0.8,
+    "Tejori Instagram post 'Your new scalp standard.' in white type over a dark close-up of a hair parting",
+    { position: "left center" },
+  ),
+  tejoriSearchSolution: local(
+    "/work/social/tejori-instagram-04.webp",
+    0.8,
+    "Tejori Instagram post: 'the search:' over a Google search box reading 'how to control dandruff and hair fall', then 'the solution:' over the shampoo and hair oil",
+  ),
+  tejoriHairline: local(
+    "/work/social/tejori-instagram-05.webp",
+    0.8,
+    "Tejori Instagram post 'Control dandruff. Save your hairline.' over a close-up of flakes in a man's hair, with the shampoo and hair oil on a teal plinth",
+  ),
+  tejoriGoodbye: local(
+    "/work/social/tejori-instagram-06.webp",
+    0.8,
+    "Tejori Instagram post 'Say goodbye to the struggle.': icons for flakes, itching, breakage and sebum beside a hand pumping the anti-dandruff shampoo into a palm",
+    {
+      position: "left 30%",
+      share: "/work/og/tejori-social.jpg",
+      // the card shows three posts (share-cards.mjs TEJORI_SHARE: 04, 03, 06), not this one alone
+      shareAlt:
+        "Three Tejori Instagram posts side by side on dark teal: the search-box post, 'Your new scalp standard.' and 'Say goodbye to the struggle.'",
+    },
+  ),
+  tejoriFace: local(
+    "/work/social/tejori-instagram-07.webp",
+    0.8,
+    "Tejori Instagram post 'Your face isn't the problem' and 'It's the dandruff clogging your pores.' over a close-up of a woman's face with breakouts, with 'It starts at the scalp.' in an outlined triangle on her cheek and the shampoo and hair oil on a teal plinth",
+    { position: "left center" },
+  ),
+  tejoriGuys: local(
+    "/work/social/tejori-instagram-08.webp",
+    0.8,
+    "Tejori Instagram post 'Guys, this is the only hair care you need.' with a hand pouring the anti-dandruff shampoo onto a man's lathered hair",
+    { position: "left center" },
+  ),
+  tejoriOilStats: local(
+    "/work/social/tejori-instagram-09.webp",
+    0.8,
+    "Tejori hair oil post: a hand holds the Neelayamari hair oil against long black hair, beside Tejori's own asterisked claims, 'Clears 90% visible scalp flaking' and '85% reduced hair breakage'",
+  ),
+
   /* ——— Service key visuals ——— */
   brandingKV: img("v1738041281/Branding_Designing_2_ztzq1r.png", 1, "Branding key visual of a phone with a brand app on green louvres"),
   // Its phones show Hiline, Skymark and @willmount_ reels, one with a baby's face unblurred (the reelFamily reel):
@@ -179,12 +261,15 @@ export const media = {
   reelFestival: vid("v1738043327/v-9_pyh67y.mp4", 1.778, "Festival film of chenda drummers and celebrations"),
 
   /* ——— E-commerce: live client stores (screenshots 2026-09-28 → public/work/ecommerce) ——— */
-  hscHome: local("/work/ecommerce/site-the-healthy-sugar-company-desktop.webp", 1.6, "The Healthy Sugar Company store home page on desktop", { position: "left top", share: "/work/og/healthy-sugar-company-ecommerce.jpg" }),
-  hscHomeLong: local("/work/ecommerce/site-the-healthy-sugar-company-desktop-long.webp", 0.529, "The Healthy Sugar Company home page from hero to best sellers"),
-  hscHomeMobile: local("/work/ecommerce/site-the-healthy-sugar-company-mobile.webp", 0.462, "The Healthy Sugar Company store on a phone"),
-  hscProduct: local("/work/ecommerce/site-the-healthy-sugar-company-product-desktop.webp", 1.6, "Stevia sweetener product page with Add to cart, Buy Now and UPI payment badges", { position: "left top" }),
-  hscProductMobile: local("/work/ecommerce/site-the-healthy-sugar-company-product-mobile.webp", 0.462, "Stevia sweetener product page on a phone"),
-  hscCollection: local("/work/ecommerce/site-the-healthy-sugar-company-collection-desktop.webp", 1.6, "Stevia-based sweeteners category page with price and stock filters", { position: "left top" }),
+  // The Healthy Sugar Company's WooCommerce store, which we gave inputs on but did not build (founder, 7 Oct
+  // 2026: we built its first store, on Shopify): every alt names that store, no share card is made from it,
+  // and the keys stay out of every slider (src/lib/work-slides.ts EXCLUDE)
+  hscHome: local("/work/ecommerce/site-the-healthy-sugar-company-desktop.webp", 1.6, "The Healthy Sugar Company's WooCommerce store, which we gave inputs on: the home page on desktop", { position: "left top" }),
+  hscHomeLong: local("/work/ecommerce/site-the-healthy-sugar-company-desktop-long.webp", 0.529, "The Healthy Sugar Company's WooCommerce store: the home page from the hero to the best sellers"),
+  hscHomeMobile: local("/work/ecommerce/site-the-healthy-sugar-company-mobile.webp", 0.462, "The Healthy Sugar Company's WooCommerce store on a phone"),
+  hscProduct: local("/work/ecommerce/site-the-healthy-sugar-company-product-desktop.webp", 1.6, "The Healthy Sugar Company's WooCommerce store: a stevia sweetener product page with Add to cart, Buy Now and UPI payment badges", { position: "left top" }),
+  hscProductMobile: local("/work/ecommerce/site-the-healthy-sugar-company-product-mobile.webp", 0.462, "The Healthy Sugar Company's WooCommerce store: a stevia sweetener product page on a phone"),
+  hscCollection: local("/work/ecommerce/site-the-healthy-sugar-company-collection-desktop.webp", 1.6, "The Healthy Sugar Company's WooCommerce store: the stevia-based sweeteners category page with price and stock filters", { position: "left top" }),
   furnixrHome: local("/work/ecommerce/site-furnixr-desktop.webp", 1.6, "Furnixr furniture store home page with a velvet and gold bar stool", { position: "left top", share: "/work/og/furnixr-ecommerce.jpg" }),
   furnixrHomeLong: local("/work/ecommerce/site-furnixr-desktop-long.webp", 0.562, "Furnixr home page from hero to best sellers"),
   furnixrHomeMobile: local("/work/ecommerce/site-furnixr-mobile.webp", 0.462, "Furnixr store home page on a phone"),

@@ -1,0 +1,4149 @@
+{
+ "read": "7 Oct 2026, 15:00 to 15:30 IST, from Calicut (session tools)",
+ "method": {
+  "autocomplete": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=<in|ae>&q=<seed>; shows phrases people type, not how many",
+  "trends": "trends.google.com explore + multiline widget, weekly series 2021-10-01 to 2025-10-31 (before the Nov 2025 sampling jump), yearly averages; 2021 = Oct to Dec only, 2025 = Jan to Oct. Terms in one request share one scale; different requests do not",
+  "zajel": "curl of https://zajel.com and inner pages; no browser; PageSpeed Insights API refused (daily quota) so no lab or field speed data"
+ },
+ "autocomplete": {
+  "in_packaging": {
+   "packaging design": [
+    "packaging design",
+    "packaging designers near me",
+    "packaging design templates",
+    "packaging designer jobs dubai",
+    "packaging design ideas",
+    "packaging designer jobs",
+    "packaging design course",
+    "packaging design ai",
+    "packaging design shop near me",
+    "packaging design die cut"
+   ],
+   "packaging design company": [
+    "packaging design company",
+    "packaging design company near me",
+    "packaging design company in india",
+    "packaging design company in chennai",
+    "packaging design company in kolkata",
+    "packaging design company in ahmedabad",
+    "packaging design company in mumbai",
+    "packaging design company in noida",
+    "packaging design company in delhi",
+    "packaging design company in agra"
+   ],
+   "packaging design company in kerala": [
+    "packaging design company in kerala",
+    "product packaging design company in kerala",
+    "best packaging design company in kerala",
+    "top packaging design company in kerala",
+    "packaging design companies in india",
+    "packaging design description",
+    "packaging companies in kerala",
+    "packaging design examples"
+   ],
+   "packaging design company in calicut": [],
+   "packaging design company in kochi": [
+    "package design company kochi",
+    "packaging companies in kochi",
+    "packaging design companies in india",
+    "packaging companies in india"
+   ],
+   "packaging design in kozhikode": [],
+   "packaging design calicut": [],
+   "packaging design kochi": [
+    "packaging design kochi",
+    "package design company kochi",
+    "packaging design description",
+    "packaging design process",
+    "packaging design examples",
+    "packaging design price"
+   ],
+   "packaging design agency": [
+    "packaging design agency",
+    "packaging design agency in india",
+    "packaging design agency mumbai",
+    "packaging design agency in delhi",
+    "packaging design agency in pune",
+    "packaging design agency london",
+    "packaging design agency uk",
+    "packaging design agency near me",
+    "packaging design agency in ahmedabad",
+    "packaging design agency in noida"
+   ],
+   "packaging design agency in india": [
+    "packaging design agency in india",
+    "packaging design companies in india",
+    "packaging design studio in india",
+    "best packaging design agency in india",
+    "product packaging design agency in india",
+    "branding and packaging design agency in india",
+    "top packaging design companies in india",
+    "top 10 packaging design companies in india",
+    "product packaging design agency delhi branding agency in india",
+    "packaging design price in india"
+   ],
+   "packaging design agency in kerala": [],
+   "packaging design services": [
+    "packaging design services",
+    "packaging design services near me",
+    "packaging design services in india",
+    "packaging design services in delhi",
+    "packaging design services in ghaziabad",
+    "packaging design services in gujarat",
+    "packaging design services in noida",
+    "packaging design services in mumbai",
+    "packaging design services in pune",
+    "packaging design services in madhya pradesh"
+   ],
+   "packaging design cost": [
+    "packaging design cost in india",
+    "packaging design cost",
+    "packaging design cost in usa",
+    "packaging design price list",
+    "packaging design charges",
+    "packaging design price philippines",
+    "packaging design price in pakistan",
+    "packaging design price in sri lanka",
+    "packaging design price malaysia",
+    "packaging design prices south africa"
+   ],
+   "packaging design cost in india": [
+    "packaging design cost in india",
+    "product packaging design cost in india",
+    "average packaging design cost in india",
+    "box packaging design price in india",
+    "packaging design price in india"
+   ],
+   "packaging design price": [
+    "packaging design price in india",
+    "packaging design price",
+    "packaging design price list",
+    "packaging design price in sri lanka",
+    "packaging design price philippines",
+    "packaging design price in pakistan",
+    "packaging design price malaysia",
+    "packaging design prices south africa",
+    "packaging design price in egypt",
+    "packaging design price in bangladesh"
+   ],
+   "packaging design price in india": [
+    "packaging design price in india",
+    "product packaging design price in india",
+    "box packaging design price in india",
+    "packaging design price",
+    "packaging design price list"
+   ],
+   "packaging design charges": [
+    "packaging design charges in india",
+    "packaging design charges",
+    "packaging design price",
+    "packaging design price list",
+    "packaging design price philippines",
+    "packaging design price in pakistan",
+    "packaging design price in sri lanka",
+    "packaging design prices south africa",
+    "packaging design cost in usa",
+    "packaging design price in egypt"
+   ],
+   "packaging design for": [
+    "packaging design for food products",
+    "packaging design for dry fruits",
+    "packaging design for food",
+    "packaging design for makhana",
+    "packaging design for wedding",
+    "packaging design for spices",
+    "packaging design for clothing brand",
+    "packaging design for saree",
+    "packaging design for perfume",
+    "packaging design for cookies"
+   ],
+   "packaging design for food products": [
+    "packaging design for food products",
+    "what is product packaging design",
+    "what are the most commonly used food packaging materials"
+   ],
+   "packaging design for small business": [
+    "packaging design for small business",
+    "modern tea packaging design for small business",
+    "food packaging ideas for small business",
+    "packaging costs for small business",
+    "packaging design requirements",
+    "packaging design description",
+    "small business packaging ideas"
+   ],
+   "packaging design for ecommerce": [
+    "packaging design for ecommerce",
+    "packaging design description",
+    "packaging design examples",
+    "packaging design process"
+   ],
+   "packaging design for spices": [
+    "packaging design for spices",
+    "best packaging design for spices",
+    "premium packaging design for spices",
+    "packaging design description",
+    "packaging design examples"
+   ],
+   "packaging design for snacks": [
+    "packaging design for snacks",
+    "best packaging design for snacks",
+    "packaging ideas for snacks",
+    "packaging design examples",
+    "packaging design description",
+    "food packaging design ideas"
+   ],
+   "packaging design for tea": [
+    "packaging design for tea",
+    "packaging design team",
+    "modern tea packaging design for small business",
+    "tea packaging ideas",
+    "packaging design examples",
+    "packaging design description",
+    "tea packet design ideas"
+   ],
+   "packaging design for coffee": [
+    "packaging design for coffee",
+    "packaging design for coffee brand",
+    "best packaging design for coffee",
+    "packaging design for cafe",
+    "packaging design coffee cup",
+    "coffee packaging ideas",
+    "coffee packaging requirements",
+    "how to make designs in coffee",
+    "types of coffee packaging"
+   ],
+   "packaging design for cosmetics": [
+    "packaging design for cosmetics",
+    "best packaging design for cosmetics",
+    "packaging design for beauty products",
+    "packaging design description",
+    "what is product packaging design",
+    "packaging design examples",
+    "packaging design price"
+   ],
+   "packaging design process": [
+    "packaging design process",
+    "packaging design process pdf",
+    "packaging design process steps",
+    "packaging design process flowchart",
+    "product packaging design process",
+    "electronic packaging design materials process and reliability"
+   ],
+   "packaging design ideas": [
+    "packaging design ideas",
+    "packaging design ideas for clothes",
+    "packaging design ideas box",
+    "packaging design ideas ai",
+    "packaging design ideas for food",
+    "packaging design ideas drawing",
+    "packaging design ideas website",
+    "packaging design ideas pinterest",
+    "packaging design ideas for cookies",
+    "packaging design ideas for medicine"
+   ],
+   "packaging design trends 2026": [
+    "packaging design trends 2026",
+    "food packaging design trends 2026",
+    "packaging graphic design trends 2026"
+   ],
+   "packaging design rules": [
+    "packaging design rules",
+    "packaging design guidelines pdf",
+    "packaging design guidelines",
+    "packaging design principles",
+    "packaging design requirements",
+    "packaging design standards",
+    "packaging design principles and philosophy",
+    "packaging golden design rules",
+    "product packaging design rules",
+    "packaging design tips"
+   ],
+   "packaging design requirements": [
+    "packaging design requirements",
+    "packaging design guidelines pdf",
+    "packaging design guidelines",
+    "packaging design standards",
+    "packaging design specifications",
+    "packaging design regulations",
+    "packaging design rules",
+    "packaging design tips"
+   ],
+   "packaging design guidelines": [
+    "packaging design guidelines pdf",
+    "packaging design guidelines",
+    "packaging brand guidelines",
+    "packaging brand guidelines pdf",
+    "packaging design guide",
+    "packaging design rules",
+    "packaging design standards",
+    "packaging design manual",
+    "packaging design regulations",
+    "pharmaceutical packaging design guidelines"
+   ],
+   "product packaging design": [
+    "product packaging design",
+    "product packaging design near me",
+    "product packaging design ai",
+    "product packaging design course",
+    "product packaging design company",
+    "product packaging design jobs",
+    "product packaging design price in india",
+    "product packaging design templates",
+    "product packaging design illustrator",
+    "product packaging design charges"
+   ],
+   "product packaging design company": [
+    "product packaging design company",
+    "product packaging design company in india",
+    "product packaging design company in kerala",
+    "product packaging design company in coimbatore",
+    "product packaging design company in delhi",
+    "product packaging design company in mumbai",
+    "product packaging design company in kolkata",
+    "product packaging design company in lucknow",
+    "product packaging design company in ahmedabad",
+    "product packaging design company in bangalore"
+   ],
+   "product packaging design agency": [
+    "product packaging design agency",
+    "product packaging design agency in india",
+    "product packaging design agency in gurgaon",
+    "food packaging design agency",
+    "food packaging design agency in gurgaon",
+    "product packaging design companies",
+    "product packaging design companies in bangalore",
+    "ayurvedic product packaging design agency",
+    "food packaging design companies",
+    "food packaging design studio"
+   ],
+   "product packaging design in india": [
+    "product packaging design in india",
+    "food packaging design in india",
+    "product packaging design company in india",
+    "product packaging design price in india",
+    "product packaging design agency in india",
+    "product packaging design agency delhi branding agency in india",
+    "what is product packaging design",
+    "packaging design process"
+   ],
+   "product packaging design cost": [
+    "product packaging design cost",
+    "product packaging design cost in india",
+    "food packaging design cost",
+    "product packaging design price philippines",
+    "what is product packaging design"
+   ],
+   "product packaging design kerala": [
+    "product packaging design company in kerala",
+    "what is product packaging design",
+    "product packaging design price in india"
+   ],
+   "product design agency": [
+    "product design agency",
+    "product design agency india",
+    "product design agency london",
+    "product design agency nyc top",
+    "product design agency uitop",
+    "product design agency in mumbai",
+    "product design agency uk",
+    "product design agency for startups",
+    "product design agency jobs",
+    "product design agency amsterdam"
+   ],
+   "product design agency in india": [
+    "product design agency in india",
+    "product design studio in india",
+    "product packaging design agency in india",
+    "best product design studio in india",
+    "edtech product design agency india",
+    "product packaging design agency delhi branding agency in india",
+    "product design companies in india",
+    "how to become a product designer in india"
+   ],
+   "product design agency in kerala": [
+    "product design companies in kerala",
+    "product designer description",
+    "product design job description"
+   ],
+   "product design company in kerala": [
+    "product design companies in kerala",
+    "industrial design company in kerala",
+    "product packaging design company in kerala",
+    "product designer description",
+    "product designer examples"
+   ],
+   "product design company in kochi": [
+    "product design companies in kochi",
+    "product based companies in kochi",
+    "branding companies in kochi"
+   ],
+   "product designing": [
+    "product designing",
+    "product designing courses",
+    "product designing salary",
+    "product designing ai",
+    "product designing jobs",
+    "product designing software",
+    "product designing and development",
+    "product designing colleges in india",
+    "product designing courses in india",
+    "product designing meaning"
+   ],
+   "product designing company": [
+    "product designing company",
+    "product designing company near me",
+    "product design company in pune",
+    "product design company in india",
+    "product design company uitop",
+    "product design company in bangalore",
+    "product design company in australia",
+    "product design company in chennai",
+    "product design company london",
+    "product design company malaysia"
+   ],
+   "product design kerala": [
+    "product design kerala",
+    "industrial design kerala",
+    "product design courses in kerala",
+    "product design colleges in kerala",
+    "product design companies in kerala",
+    "product design jobs in kerala",
+    "product design studios in kerala",
+    "product design internship in kerala",
+    "product designer description"
+   ],
+   "product label design": [
+    "product label design",
+    "product label design ai free",
+    "product label designer near me",
+    "product label design ai",
+    "product label design templates",
+    "product label design price",
+    "product label design templates free download",
+    "product label design ideas",
+    "product label design software",
+    "product label design size"
+   ],
+   "label design": [
+    "label design",
+    "label designers near me",
+    "label design ideas",
+    "label design template",
+    "label design online",
+    "label design template free",
+    "label design software",
+    "label design maker",
+    "label design maker online free",
+    "label design and print"
+   ],
+   "label design company": [
+    "label design company",
+    "label design company near me",
+    "label design company in india",
+    "sticker design company",
+    "tag design company",
+    "sticker design company near me",
+    "label design studio",
+    "label design studio 6.0",
+    "label design studio 6",
+    "label design business"
+   ],
+   "label design for food products": [
+    "label design for food products",
+    "label design for food products template",
+    "sticker design for food products",
+    "label design for processed food products",
+    "sample label design for processed food products",
+    "sample layout label design for food product in aquaculture",
+    "develop sample label design for processed food products",
+    "how to label food products",
+    "how to design a food label",
+    "how to make labels for food products"
+   ],
+   "label design cost": [
+    "label design cost",
+    "label design cost in india",
+    "sticker design cost",
+    "label costume designer",
+    "label design price in sri lanka",
+    "label design price in pakistan",
+    "label design price in ghana",
+    "label design fee",
+    "product label design cost in india",
+    "product label design cost"
+   ],
+   "label design for products": [
+    "label design for products",
+    "sticker design for products",
+    "label design for food products",
+    "label design for masala products",
+    "label design for food products template",
+    "label design for herbal products",
+    "label design for ayurvedic products",
+    "label design for cosmetics products",
+    "label design for beauty products",
+    "cleaning product label design"
+   ],
+   "label printing kerala": [
+    "label printing kerala",
+    "label printer kerala",
+    "sticker printing kerala",
+    "label printing cost",
+    "brand label printing near me",
+    "types of label printing",
+    "different types of label printing",
+    "product label printing near me"
+   ],
+   "food label design": [
+    "food label design",
+    "food label design template free",
+    "food label design ideas",
+    "food label design maker",
+    "food label design template",
+    "food label design canva",
+    "food label designer near me",
+    "food label design template free word",
+    "food label design template free printable",
+    "food label design sri lanka"
+   ],
+   "food label design india": [
+    "product label design india",
+    "food packaging design india",
+    "food label design company in india",
+    "indian food label design",
+    "label design cost in india",
+    "label design price in india",
+    "food labelling regulations in india"
+   ],
+   "food label requirements india": [
+    "food label requirements india",
+    "food labelling regulations in india",
+    "indiana cottage food label requirements",
+    "food labelling requirements"
+   ],
+   "food packaging design": [
+    "food packaging design",
+    "food packaging design ideas",
+    "food packaging design templates free",
+    "food packaging design agency",
+    "food packaging design templates",
+    "food packaging design near me",
+    "food packaging design trends 2026",
+    "food packaging design jobs",
+    "food packaging design course",
+    "food packaging design mockup"
+   ],
+   "food packaging design company": [
+    "food packaging design company",
+    "food packaging design company in ahmedabad",
+    "product packaging design company",
+    "product packaging design company in india",
+    "product packaging design company in kerala",
+    "product packaging design company in coimbatore",
+    "food label design company in india",
+    "product packaging design company in delhi",
+    "product packaging design company in mumbai",
+    "product packaging design company in kolkata"
+   ],
+   "food packaging design india": [
+    "food packaging design india",
+    "product packaging design india",
+    "product packaging design rates india",
+    "indian food packaging design",
+    "food packaging courses in india",
+    "food packaging companies in india",
+    "food packaging design ideas",
+    "packaging design price in india"
+   ],
+   "food packaging design ideas": [
+    "food packaging design ideas",
+    "food label design ideas",
+    "product packaging design ideas",
+    "creative food packaging design ideas",
+    "food packaging box design ideas",
+    "frozen food packaging design ideas",
+    "pet food packaging design ideas",
+    "best food packaging design ideas",
+    "fast food packaging design ideas",
+    "cat food packaging design ideas"
+   ],
+   "food packaging rules india": [
+    "food packaging guidelines india",
+    "food packaging rules in india",
+    "food packaging laws and regulations in india"
+   ],
+   "food packaging regulations india": [
+    "food packaging guidelines india",
+    "food packaging regulations in india",
+    "food labelling regulations in india",
+    "food packaging laws and regulations in india",
+    "food packaging laws and regulations in india ppt",
+    "food safety and standards packaging regulations 2018 india",
+    "food packaging regulations"
+   ],
+   "food packaging requirements": [
+    "food packaging requirements",
+    "food packaging requirements australia",
+    "food packaging requirements canada",
+    "food packaging requirements nz",
+    "uk food packaging requirements",
+    "food packaging requirements usa",
+    "food packaging requirements fda",
+    "food packaging requirements singapore",
+    "food labelling requirements uk",
+    "food labelling requirements australia"
+   ],
+   "pouch design": [
+    "pouch design",
+    "pouch design ideas",
+    "pouch design for school",
+    "pouch design bags",
+    "pouch design for girls",
+    "pouch design images",
+    "pouch design template",
+    "pouch designer near me",
+    "pouch design size",
+    "pouch design ai"
+   ],
+   "pouch packaging design": [
+    "pouch packaging design",
+    "pouch packaging design template",
+    "pouch packaging design near me",
+    "pouch packaging design template free download",
+    "pouch packaging design mockup",
+    "pouch packaging design size",
+    "pouch packaging design 99design",
+    "pouch packaging design layout",
+    "pouch packaging design ideas",
+    "pouch packaging design online free"
+   ],
+   "pouch packaging design for food": [],
+   "stand up pouch design": [
+    "stand up pouch design",
+    "stand up pouch design template",
+    "stand up pouch design ideas",
+    "stand up pouch design template free download",
+    "stand up pouch design online",
+    "stand up pouch design size",
+    "stand up pouch design mockup",
+    "stand up pouch design ai",
+    "stand up pouch design online free",
+    "stand up pouch packaging design"
+   ],
+   "box packaging design": [
+    "box packaging design",
+    "box packaging design templates",
+    "box packaging design ideas",
+    "box packaging design near me",
+    "box packaging design mockup",
+    "box packaging design layout",
+    "box packaging design dieline",
+    "box packaging design size",
+    "box packaging design tutorial",
+    "types of box packaging design"
+   ],
+   "box design for products": [
+    "product box design",
+    "packaging design for products",
+    "design packaging for products in pune",
+    "packaging design for food products",
+    "packaging design for skincare products",
+    "packaging design for beauty products",
+    "packaging design for fmcg products",
+    "packaging design for bakery products",
+    "packaging design for organic products",
+    "box design ideas"
+   ],
+   "mono carton design": [
+    "mono carton design",
+    "mono box design",
+    "folding carton design",
+    "folding carton design software",
+    "folding carton designer jobs",
+    "mono carton box design",
+    "mono carton packaging design",
+    "pharma mono carton design",
+    "medicine mono carton design",
+    "lipstick mono carton design"
+   ],
+   "spice packaging design": [
+    "spice packaging design",
+    "spice packaging design ideas",
+    "spice packaging design agency",
+    "spice packaging design template",
+    "spices packaging design templates free download",
+    "spices packaging design pinterest",
+    "spice packet design",
+    "seasoning packaging design",
+    "spice packaging pouch design",
+    "spice box packaging design"
+   ],
+   "masala packaging design": [
+    "masala packaging design",
+    "masala packaging design template",
+    "masala packaging design ideas",
+    "masala packaging design mockup",
+    "masala packaging design size",
+    "masala packaging design template word",
+    "masala packaging box design",
+    "garam masala packaging design",
+    "masala packaging cover design",
+    "masala powder packaging design"
+   ],
+   "tea packaging design": [
+    "tea packaging design",
+    "tea packaging design templates free",
+    "tea packaging design ideas",
+    "tea packaging design size",
+    "tea packaging design online",
+    "tea packaging design pinterest",
+    "tea packaging design psd free download",
+    "tea packaging design mockup",
+    "tea packaging design in sri lanka",
+    "tea packaging design template"
+   ],
+   "snack packaging design": [
+    "snack packaging design template",
+    "snack packaging design",
+    "snack packaging design ideas",
+    "snack packaging design size",
+    "snack packaging design template free download",
+    "snack pack design",
+    "best snack packaging design",
+    "japanese snack packaging design",
+    "snack bar packaging design",
+    "snack box packaging design"
+   ],
+   "chips packaging design": [
+    "chips packaging design template",
+    "chips packaging design",
+    "chips packaging design free download",
+    "chips packaging design size",
+    "chips packaging design layout",
+    "chips packaging design mockup",
+    "chips packaging design ideas",
+    "chips packaging design template free download",
+    "chips packaging design pinterest",
+    "chips packaging design vector"
+   ],
+   "pickle packaging design": [
+    "pickle packaging design",
+    "pickle packaging design template",
+    "pickle packaging design ideas",
+    "pickle packing design",
+    "mango pickle packaging design",
+    "pickle packaging label design",
+    "pickle jar packaging design",
+    "pickle bottle packaging design",
+    "chicken pickle packaging design",
+    "indian pickle packaging design"
+   ],
+   "coconut oil packaging design": [
+    "coconut oil packaging design",
+    "coconut oil packaging ideas",
+    "coconut packaging ideas",
+    "coconut to oil ratio"
+   ],
+   "ayurvedic packaging design": [
+    "ayurvedic packaging design",
+    "ayurvedic packaging design agency",
+    "ayurvedic medicine packaging design",
+    "ayurvedic product packaging design",
+    "ayurvedic soap packaging design",
+    "ayurvedic oil packaging design",
+    "packaging design examples"
+   ],
+   "cosmetic packaging design": [
+    "cosmetic packaging design",
+    "cosmetic packaging design templates",
+    "cosmetic packaging design ideas",
+    "cosmetic packaging design mockup",
+    "cosmetic packaging design jobs",
+    "cosmetic packaging design companies",
+    "cosmetic packaging design agency",
+    "cosmetic packaging design pinterest",
+    "cosmetic packaging design templates free download",
+    "cosmetic packaging design course"
+   ],
+   "ecommerce packaging": [
+    "ecommerce packaging material",
+    "ecommerce packaging material near me",
+    "ecommerce packaging",
+    "ecommerce packaging bags",
+    "ecommerce packaging boxes",
+    "ecommerce packaging material shop near me",
+    "ecommerce packaging machine",
+    "ecommerce packaging near me",
+    "ecommerce packaging material wholesale",
+    "ecommerce packaging bags near me"
+   ],
+   "ecommerce packaging design": [
+    "ecommerce packaging design"
+   ],
+   "ecommerce product packaging": [
+    "ecommerce product packaging",
+    "buy ecommerce packaging product online",
+    "ecommerce product examples",
+    "ecommerce product list"
+   ],
+   "packaging for ecommerce india": [],
+   "amazon packaging requirements": [
+    "amazon packaging requirements",
+    "amazon packaging requirements pdf",
+    "amazon packaging requirements for fba",
+    "amazon packaging requirements uk",
+    "amazon label requirements",
+    "amazon shipping requirements",
+    "amazon box requirements",
+    "amazon box requirements fba",
+    "amazon packaging guidelines",
+    "amazon packaging guidelines india"
+   ],
+   "amazon product packaging requirements india": [],
+   "d2c packaging design": [
+    "d2c packaging design",
+    "what are d2c brands",
+    "what is product packaging design",
+    "what is d2c marketing",
+    "d2c marketing examples"
+   ],
+   "fssai label": [
+    "fssai labelling regulations",
+    "fssai labelling and display regulations",
+    "fssai label",
+    "fssai labeling guidelines",
+    "fssai label format",
+    "fssai labelling and display regulations 2020",
+    "fssai labelling and display regulations 2026",
+    "fssai labelling and display regulations 2025",
+    "fssai labelling requirements",
+    "fssai labeling rules"
+   ],
+   "fssai label requirements": [
+    "fssai label requirements",
+    "fssai label guidelines",
+    "fssai label regulations",
+    "fssai mandatory labelling requirements",
+    "fssai import labelling requirements",
+    "fssai food labeling requirements",
+    "fssai standards for labelling",
+    "fssai legal requirements"
+   ],
+   "fssai label format": [
+    "fssai label format",
+    "fssai label format pdf download",
+    "fssai label template",
+    "fssai nutrition labelling format",
+    "fssai label regulations",
+    "fssai standards for labelling"
+   ],
+   "fssai label design": [
+    "fssai label design",
+    "fssai label regulations",
+    "fssai standards for labelling"
+   ],
+   "fssai labelling requirements": [
+    "fssai labelling requirements",
+    "fssai labelling regulations",
+    "fssai labelling regulations 2025",
+    "fssai labelling guidelines",
+    "fssai labelling rules",
+    "fssai labelling regulations 2020",
+    "fssai labelling regulations 2026",
+    "fssai labelling regulations pdf",
+    "fssai labelling regulations 2025 pdf",
+    "fssai labelling regulations 2024"
+   ],
+   "fssai label rules": [
+    "fssai label rules",
+    "fssai label guidelines",
+    "fssai label requirements",
+    "fssai label regulation",
+    "fssai new labeling rules 2027",
+    "fssai nutrition labelling rules",
+    "fssai tea labeling rules",
+    "fssai labelling and display regulations"
+   ],
+   "fssai approved": [
+    "fssai approved",
+    "fssai approved food colours",
+    "fssai approved labs near me",
+    "fssai approved lab list",
+    "fssai approved products list",
+    "fssai approved labs",
+    "fssai approved ingredients list pdf",
+    "fssai approved protein powder",
+    "fssai approved water testing lab",
+    "fssai approved whey protein"
+   ],
+   "fssai approved packaging": [],
+   "fssai approved packaging material": [],
+   "fssai approved label": [
+    "fssai approved label",
+    "fssai label regulations",
+    "latest fssai regulations",
+    "fssai standards for labelling"
+   ],
+   "fssai approved products": [
+    "fssai approved products list",
+    "fssai approved products",
+    "fssai approved products list 2026",
+    "fssai approved products list 2025",
+    "fssai approved products list 2024",
+    "fssai approved products list pdf",
+    "fssai certified products",
+    "fssai approved ayurvedic products",
+    "fssai approved food products",
+    "fssai product approval process"
+   ],
+   "fssai packaging": [
+    "fssai packaging and labelling regulations 2026",
+    "fssai packaging and labelling regulations",
+    "fssai packaging and labelling regulations 2025",
+    "fssai packaging regulations",
+    "fssai packaging and labelling regulations 2026 pdf",
+    "fssai packaging and labelling regulations 2011",
+    "fssai packaging and labelling regulations 2023 pdf",
+    "fssai packaging regulations 2018",
+    "fssai packaging",
+    "fssai packaging and labelling regulations 2025 pdf"
+   ],
+   "fssai packaging regulations": [
+    "fssai packaging regulations",
+    "fssai packaging regulations 2018",
+    "fssai packaging regulations 2025",
+    "fssai packaging regulations 2020",
+    "fssai packaging regulations 2024",
+    "fssai packaging guidelines",
+    "fssai packaging rules",
+    "fssai packaging standards pdf",
+    "fssai packaging requirements",
+    "fssai food packaging regulations"
+   ],
+   "fssai packaging requirements": [
+    "fssai packaging requirements",
+    "fssai label requirements",
+    "fssai packaging regulations",
+    "fssai packaging regulations 2018",
+    "fssai packaging guidelines",
+    "fssai packaging standards pdf",
+    "fssai packaging regulations 2025",
+    "fssai packaging regulations 2020",
+    "fssai packaging regulations 2024",
+    "fssai rules and regulations for packaging"
+   ],
+   "fssai packaging rules": [
+    "fssai packaging rules",
+    "fssai packaging guidelines",
+    "fssai packaging regulation",
+    "fssai packaging standards pdf",
+    "fssai packaging norms",
+    "fssai packaging regulation 2018",
+    "fssai packaging requirements",
+    "fssai pan masala packaging rules",
+    "fssai rules and regulations for packaging",
+    "fssai guidelines for food packaging"
+   ],
+   "fssai packaging material": [
+    "fssai packaging material",
+    "fssai regulations for packaging material",
+    "fssai license for packaging material",
+    "what materials are used for food packaging",
+    "fssai guidelines for food packaging",
+    "fssai packaging regulations",
+    "fssai rules and regulations for packaging"
+   ],
+   "fssai logo on packaging": [
+    "fssai logo on packaging",
+    "fssai license on packaging",
+    "fssai packaging and labelling regulations",
+    "is fssai license mandatory",
+    "is fssai license mandatory for grocery store",
+    "is fssai registration mandatory"
+   ],
+   "fssai logo size": [
+    "fssai logo size on label",
+    "fssai logo size",
+    "fssai veg logo size",
+    "fssai logo small size",
+    "fssai logo meaning",
+    "is fssai license mandatory for small business"
+   ],
+   "fssai label checklist": [
+    "fssai labelling checklist",
+    "fssai labelling regulations",
+    "fssai standards for labelling",
+    "fssai 10 golden rules"
+   ],
+   "fssai license for packaging": [
+    "fssai license for packaging material",
+    "fssai license for packaging",
+    "food license for packaging",
+    "fssai license for packaged drinking water",
+    "fssai license for packaged drinking water cost",
+    "fssai license for packaged drinking water online",
+    "fssai license for tea packaging",
+    "fssai license for food packaging",
+    "is fssai license mandatory",
+    "is fssai license mandatory for small business"
+   ],
+   "legal metrology packaging rules": [
+    "legal metrology packaging rules",
+    "legal metrology packaging rules 2011",
+    "legal metrology rules packaged commodities",
+    "legal metrology packaged commodities rules 2011",
+    "legal metrology packaged commodities rules 2024",
+    "legal metrology packaged commodities rules 2022 pdf",
+    "legal metrology packaged commodities rules 2011 pdf",
+    "legal metrology packaged commodities rules 2025",
+    "legal metrology packaged commodities rules 2024 pdf",
+    "legal metrology packaged commodities rules 2011 amendment 2022"
+   ],
+   "legal metrology label requirements": [
+    "legal metrology labelling requirements",
+    "legal metrology requirements",
+    "legal metrology regulations",
+    "legal metrology rules"
+   ],
+   "mrp label requirements": [],
+   "nutrition label design": [
+    "nutrition label design",
+    "nutrition label design template",
+    "nutrition label design ideas",
+    "nutrition facts design",
+    "nutrition facts design template",
+    "nutrition information design",
+    "nutrition facts design guidelines",
+    "nutrition facts label design",
+    "nutrition facts label design guidelines",
+    "nutrition supplement label design"
+   ],
+   "nutrition facts label india": [
+    "nutrition facts label india",
+    "nutrition facts label generator india",
+    "nutrition facts label",
+    "why is the nutrition facts label important"
+   ],
+   "veg logo on packaging": [
+    "veg logo on packaging",
+    "veg symbol on packaging",
+    "vegetarian packaging symbol",
+    "how do i get my logo on products"
+   ],
+   "barcode for products in india": [
+    "barcode for products in india",
+    "barcode for food products in india",
+    "barcode generator for products in india",
+    "barcode for products made in india",
+    "buy barcode for product in india",
+    "how to get barcode for products in india",
+    "how to get barcode for products in india online",
+    "how to get free barcode for products in india",
+    "how to get barcode for food products in india",
+    "is barcode mandatory for food products in india"
+   ],
+   "gs1 barcode india": [
+    "gs1 barcode india",
+    "gs1 barcode india price",
+    "gs1 barcode india login",
+    "gs1 india barcode registration",
+    "gs1 india barcode search",
+    "gs1 india barcode check",
+    "gs1 india barcode scanner",
+    "gs1 india barcode renewal",
+    "gs1 india barcode cost",
+    "gs1 india barcode generator"
+   ],
+   "packaging dieline": [
+    "packaging dieline",
+    "packaging dieline generator",
+    "packaging dieline generator free",
+    "packaging dieline templates free",
+    "packaging dielines free download",
+    "packaging dieline templates",
+    "packaging dieline software",
+    "packaging dielines free download pdf",
+    "packaging dielines pdf",
+    "packaging dieline free"
+   ],
+   "packaging mockup": [
+    "packaging mockup",
+    "packaging mockup free",
+    "packaging mockup psd free download",
+    "packaging mockup psd",
+    "packaging mockup generator",
+    "packaging mockup free download",
+    "packaging mockup design",
+    "packaging mockup box",
+    "packaging mockup ai",
+    "packaging mockup free psd"
+   ],
+   "packaging printing kerala": [
+    "packaging printing kerala",
+    "box printing kerala",
+    "packing cover printing kerala",
+    "packaging printing cost",
+    "packaging printing process",
+    "types of packaging printing"
+   ],
+   "packaging printing calicut": [
+    "box printing calicut"
+   ],
+   "packaging companies in calicut": [
+    "packaging companies in calicut",
+    "packaging companies in india"
+   ],
+   "packaging companies in kerala": [
+    "packaging companies in kerala",
+    "packaging manufacturers in kerala",
+    "packaging industry in kerala",
+    "food packaging companies in kerala",
+    "flexible packaging companies in kerala",
+    "best packaging company in kerala",
+    "packaging design company in kerala",
+    "printing and packaging companies in kerala",
+    "packaging machine manufacturers in kerala",
+    "packaging box manufacturers in kerala"
+   ],
+   "packaging design vs branding": [
+    "packaging design vs branding",
+    "packaging design and branding",
+    "package design and brand identity",
+    "packaging design company and branding agency india",
+    "package design vs packaging design",
+    "branding vs packaging",
+    "branding and packaging difference"
+   ],
+   "how to design packaging": [
+    "how to design packaging for a product",
+    "how to design packaging",
+    "how to design packaging in canva",
+    "how to design packaging in illustrator",
+    "how to design packaging box",
+    "how to design packaging for food products",
+    "how to design packaging label",
+    "how to design packaging in adobe illustrator",
+    "how to design packaging with ai",
+    "how to design packaging bag"
+   ],
+   "how to design product packaging": [
+    "how to design product packaging",
+    "how to design product packaging in canva",
+    "how to design product packaging in illustrator",
+    "how to design product packaging in photoshop",
+    "how to design product packaging using ai",
+    "how to make product packaging",
+    "how to make product packaging design",
+    "how to make product packaging box design",
+    "how to design your own product packaging",
+    "how to make custom product packaging"
+   ],
+   "how to design a label": [
+    "how to design a label for a product",
+    "how to design a label",
+    "how to design a label for a bottle",
+    "how to design a label in canva",
+    "how to design a label in word",
+    "how to design a label for free",
+    "how to design a label template",
+    "how to design a label with ai",
+    "how to design a label in bartender",
+    "how to create a label in gmail"
+   ],
+   "how to design a food label": [
+    "how to design a food label",
+    "how to make a food label",
+    "how to create a food label",
+    "how to make a food label on canva",
+    "how to create a food label template",
+    "how to make a food label in word",
+    "how to make a food label at home",
+    "how to make a food label australia",
+    "how to create a food label fda",
+    "how to design a food product label"
+   ],
+   "how much does packaging design cost": [
+    "how much does packaging design cost",
+    "how much does product packaging design cost",
+    "how much packaging design cost",
+    "packaging design price list"
+   ]
+  },
+  "in_packaging_extra": {
+   "packaging design brief": [
+    "packaging design brief",
+    "packaging design brief template",
+    "packaging design brief generator",
+    "packaging design brief examples",
+    "packaging design brief pdf",
+    "packaging design creative brief",
+    "product packaging design brief",
+    "packaging design examples",
+    "packaging design process",
+    "packaging design description"
+   ],
+   "packaging design brief template": [
+    "packaging design brief template",
+    "packaging creative brief template",
+    "packaging design brief examples",
+    "packaging design examples",
+    "packaging design description"
+   ],
+   "packaging design checklist": [
+    "packaging design checklist",
+    "packaging design process",
+    "packaging design requirements",
+    "packaging design tips",
+    "packaging design description"
+   ],
+   "packaging artwork checklist": [
+    "packaging artwork checklist",
+    "what is artwork in packaging"
+   ],
+   "packaging artwork approval": [
+    "packaging artwork approval process",
+    "what is artwork in packaging"
+   ],
+   "packaging design steps": [
+    "packaging design steps",
+    "packaging design process",
+    "packaging design process pdf",
+    "packaging design process flowchart",
+    "packaging design tips",
+    "packaging design requirements",
+    "packaging design description"
+   ],
+   "packaging design timeline": [
+    "packaging design history",
+    "packaging design process",
+    "packaging design description",
+    "what is product packaging design"
+   ],
+   "packaging design and printing": [
+    "packaging design and printing",
+    "packaging design and printing near me",
+    "product packaging design and printing",
+    "food packaging design and printing",
+    "packaging design printing services",
+    "packaging design printing machine",
+    "packaging design price",
+    "packaging design process",
+    "packaging graphic design salary"
+   ],
+   "packaging design and printing in kerala": [],
+   "packaging design company in kozhikode": [],
+   "packaging design company in trivandrum": [],
+   "packaging design company in thrissur": [],
+   "packaging design company in malappuram": [],
+   "packaging design freelancer kerala": [],
+   "packaging designer kerala": [
+    "packaging design kerala",
+    "packaging design description",
+    "packaging design price",
+    "packaging design examples",
+    "packaging design price in india"
+   ],
+   "packaging designer in calicut": [],
+   "packaging designer in kochi": [],
+   "label design company in kerala": [
+    "food label design company in kerala",
+    "label designers near me",
+    "red label made in which country",
+    "product label designer near me",
+    "label design cost in india",
+    "label design price"
+   ],
+   "label design kerala": [
+    "label design kerala",
+    "label design price",
+    "label design price in india",
+    "label design cost in india",
+    "label design ideas"
+   ],
+   "sticker design company in kerala": [],
+   "brand and packaging design": [
+    "brand and packaging design",
+    "brand and packaging design agency",
+    "brand and packaging designer online salary",
+    "brand and packaging designer uline",
+    "branding and packaging design course",
+    "branding and packaging design agency in india",
+    "branding and packaging design jobs",
+    "branding and packaging design studio",
+    "branding and packaging design agency near me",
+    "branding and packaging design pdf"
+   ],
+   "branding and packaging design agency": [
+    "branding and packaging design agency",
+    "branding and packaging design agency in india",
+    "branding and packaging design agency near me",
+    "branding and packaging design studio",
+    "logo and packaging design companies",
+    "packaging design company and branding agency india",
+    "branding and packaging examples",
+    "branding and packaging difference"
+   ],
+   "branding and packaging design company in kerala": [],
+   "fmcg packaging design": [
+    "fmcg packaging design",
+    "fmcg packaging design agency",
+    "fmcg packaging design jobs",
+    "fmcg packaging design studio",
+    "fmcg packaging design meaning",
+    "consumer goods packaging design",
+    "fmcg product packaging design",
+    "best fmcg packaging design",
+    "fmcg packaging companies",
+    "what is fmcg packaging"
+   ],
+   "fmcg packaging design agency": [
+    "fmcg packaging design agency",
+    "fmcg packaging design studio",
+    "fmcg packaging companies",
+    "fmcg packaging companies in india",
+    "agency of fmcg products",
+    "what is fmcg companies"
+   ],
+   "fmcg packaging design company": [
+    "fmcg packaging design studio",
+    "fmcg packaging companies",
+    "fmcg packaging companies in india",
+    "what is fmcg companies"
+   ],
+   "d2c brand packaging": [
+    "d2c brand packaging",
+    "what are d2c brands",
+    "d2c brands in usa",
+    "d2c brands list",
+    "d2c company examples"
+   ],
+   "unboxing experience": [
+    "unboxing experience",
+    "unboxing experience packaging",
+    "unboxing experience examples",
+    "unboxing experience design",
+    "unboxing experience ideas",
+    "unboxing experience 7",
+    "unboxing experience marketing",
+    "unboxing experience apple",
+    "unboxing experience meaning",
+    "unboxing experience synonym"
+   ],
+   "unboxing packaging design": [
+    "unboxing packaging design",
+    "packaging design unboxing with memorable experience",
+    "unboxing packaging design template",
+    "box packaging design ideas",
+    "packaging design examples",
+    "what is product packaging design",
+    "box packaging ideas",
+    "packaging design sizes"
+   ],
+   "mailer box design": [
+    "mailer box design",
+    "mailer box design template",
+    "mailer box design ideas",
+    "mailer box design mockup",
+    "mailer box design dieline",
+    "mailer box design online",
+    "mailer box design inspiration",
+    "mail box design",
+    "mail box design ideas",
+    "mail box design drawing"
+   ],
+   "custom mailer box india": [
+    "custom mailer boxes india",
+    "custom cardboard boxes india",
+    "custom mailer boxes near me",
+    "how to make custom size shipping box"
+   ],
+   "ecommerce packaging ideas": [
+    "ecommerce packaging ideas",
+    "ecommerce products ideas"
+   ],
+   "packaging for online business": [
+    "packaging for online business",
+    "boxes for online business",
+    "packaging material for online business",
+    "packaging boxes for online business",
+    "packaging for online store",
+    "packing bag for online business",
+    "packing material for online business near me",
+    "is packaging a good business"
+   ],
+   "packaging for online selling india": [],
+   "product photos for amazon": [
+    "product photos for amazon",
+    "product photography for amazon",
+    "product photography for amazon near me",
+    "product image for amazon",
+    "product photography for amazon listing",
+    "taking product photos for amazon",
+    "product image size for amazon",
+    "product image requirements for amazon brand registry",
+    "professional product photography for amazon",
+    "product image requirements for amazon"
+   ],
+   "amazon listing images requirements": [
+    "amazon listing images requirements",
+    "amazon product images requirements",
+    "amazon listing images guidelines",
+    "amazon product photo requirements",
+    "amazon listing image size requirements",
+    "amazon listing main image requirements",
+    "amazon product listing image requirements",
+    "amazon product images guidelines",
+    "amazon product image size requirements",
+    "amazon main product image requirements"
+   ],
+   "amazon product image requirements india": [],
+   "packaging design for export": [],
+   "export packaging requirements": [
+    "export packaging requirements",
+    "export labelling requirements",
+    "export packaging guidelines",
+    "what is export packaging",
+    "export packaging companies",
+    "export packaging meaning"
+   ],
+   "export packaging labelling requirements": [],
+   "packaging labelling requirements for export to uae": [],
+   "food label requirements uae": [
+    "food labelling requirements uae",
+    "uae labelling requirements",
+    "uae food labelling regulations"
+   ],
+   "arabic label requirements": [
+    "arabic labelling requirements",
+    "uae labelling requirements",
+    "saudi arabia labeling requirements"
+   ],
+   "gso labelling": [
+    "gso labelling requirements",
+    "gso labelling",
+    "gso 9 labelling of prepackaged foods",
+    "gso nutrition labelling",
+    "gso food labelling regulations",
+    "gso standard for labelling",
+    "gso standards food labelling",
+    "gso standards for nutritional labelling",
+    "gso stands for",
+    "gso job description"
+   ],
+   "packaging design dubai": [
+    "packaging design dubai",
+    "packaging design jobs dubai",
+    "packaging design agency dubai",
+    "packaging design companies in dubai",
+    "packaging design process",
+    "dubai packaging companies",
+    "packaging design description",
+    "packaging designer jobs in uae"
+   ],
+   "packaging design company dubai": [
+    "packaging design company in dubai",
+    "dubai packaging companies",
+    "packaging companies in uae",
+    "packaging design process"
+   ],
+   "packaging design company in uae": [],
+   "food packaging design dubai": [],
+   "label design dubai": [],
+   "spice packaging": [
+    "spice packaging pouch",
+    "spice packaging",
+    "spice packaging machine",
+    "spice packaging pouch manufacturer near me",
+    "spice packaging design",
+    "spice packaging box",
+    "spice packaging pouch manufacturer",
+    "spice packaging pouch price",
+    "spice packaging ideas",
+    "spice packaging material"
+   ],
+   "spice packaging materials": [
+    "spice packaging materials",
+    "spices packaging material suppliers",
+    "spice packaging ideas",
+    "spice packaging companies",
+    "spice packaging near me"
+   ],
+   "spice packaging pouch": [
+    "spice packaging pouch",
+    "spice packaging pouch manufacturer near me",
+    "spice packaging pouch manufacturer",
+    "spice packaging pouch price",
+    "spice packaging pouch design",
+    "spice packaging pouch wholesale",
+    "spice packaging pouch near me",
+    "spice packaging pouch roll",
+    "spice packaging pouch indiamart",
+    "spice packaging pouch nearby"
+   ],
+   "banana chips packaging": [
+    "banana chips packaging",
+    "banana chips packaging pouch",
+    "banana chips packaging materials",
+    "banana chips packaging design",
+    "banana chips packaging ideas",
+    "banana chips packaging box",
+    "banana chips packaging machine",
+    "banana chips packaging plastic",
+    "banana chips packaging drawing",
+    "banana chips packaging size"
+   ],
+   "banana chips packaging design": [
+    "banana chips packaging design",
+    "banana chips packaging design ideas",
+    "banana chips packaging design template",
+    "logo banana chips packaging design",
+    "banana chips packet price",
+    "banana chips production cost",
+    "banana chips brands",
+    "banana chips making process"
+   ],
+   "coconut oil label": [
+    "coconut oil label design",
+    "coconut oil label",
+    "coconut oil label design template",
+    "coconut oil label design template word",
+    "coconut oil label template free download",
+    "coconut oil label design psd",
+    "coconut oil label sri lanka",
+    "coconut oil label model",
+    "coconut oil label template",
+    "coconut oil label sample"
+   ],
+   "coconut oil label requirements": [],
+   "honey label requirements india": [
+    "indiana honey label requirements",
+    "honey label requirements",
+    "honey label requirements uk",
+    "raw honey label requirements",
+    "honey label requirements canada"
+   ],
+   "tea label requirements india": [],
+   "coffee label requirements india": [],
+   "packaged drinking water label requirements": [],
+   "ayurvedic product label requirements": [
+    "ayurvedic medicine labelling requirement",
+    "fda ghana list of registered products"
+   ],
+   "ayurvedic label requirements": [
+    "ayurvedic labelling requirements"
+   ],
+   "ayush label requirements": [
+    "ayush label guidelines",
+    "ayush license requirements",
+    "what is ayush license",
+    "ayush rules and regulations"
+   ],
+   "cosmetic label requirements india": [
+    "cosmetic labelling requirements india"
+   ],
+   "cosmetic labelling rules india": [
+    "cosmetic labelling requirements india",
+    "india cosmetic labelling rules changes"
+   ],
+   "pet food packaging india": [],
+   "packaging material for food": [
+    "packaging material for food",
+    "packaging material for food products",
+    "packaging material for food delivery",
+    "packaging material for food near me",
+    "packaging material for food business",
+    "packing material for food",
+    "packaging materials for food preservation",
+    "packaging materials for food wholesale",
+    "packaging materials for food processing",
+    "wrapping material for food"
+   ],
+   "food grade packaging material india": [
+    "food grade packaging material in india",
+    "food grade certificate for packaging material india",
+    "what is food grade packaging",
+    "what materials are used for food packaging",
+    "what are the most commonly used food packaging materials",
+    "what is food grade material",
+    "food grade plastic containers manufacturers in india"
+   ],
+   "food packaging material regulations india": [],
+   "is 9833": [
+    "is 9833",
+    "is 9833 pdf",
+    "is 9833 standard pdf",
+    "is 9833 standard",
+    "is 9833 a prime number",
+    "is 9833 pdf download",
+    "is 9833 prime",
+    "9833 is which mobile network",
+    "what county is 98335",
+    "what county is 98332"
+   ],
+   "printing ink for food packaging": [
+    "printing ink for food packaging",
+    "printing inks for food packaging nestle",
+    "printing inks for use on food packages shall conform to",
+    "edible ink for food printing and packaging applications a review",
+    "eupia printing inks for food packaging",
+    "does printing on glossy paper use more ink",
+    "what printer can use edible ink"
+   ],
+   "newspaper food packaging ban": [
+    "fssai newspaper food packaging ban",
+    "is plastic food packaging dangerous",
+    "can you wrap food waste in newspaper",
+    "how much plastic is used for food packaging"
+   ],
+   "plastic packaging rules india": [
+    "plastic packaging regulations in india",
+    "india recycled plastic packaging rules",
+    "plastic packaging rules",
+    "plastic rules in india",
+    "plastic packaging regulations"
+   ],
+   "epr for plastic packaging": [
+    "epr for plastic packaging",
+    "epr for plastic packaging material",
+    "epr guidelines for plastic packaging",
+    "epr portal for plastic packaging",
+    "epr certificate for plastic packaging",
+    "epr registration for plastic packaging",
+    "unpacking epr for plastic packaging in india",
+    "centralized epr portal for plastic packaging",
+    "extended producer responsibility epr for plastic packaging",
+    "epr full form in plastic"
+   ],
+   "epr registration for plastic packaging": [
+    "epr registration for plastic packaging",
+    "epr full form in plastic",
+    "how to make plastic packaging"
+   ],
+   "epr plastic brand owner": [
+    "epr plastic brand owner",
+    "who owns plastic",
+    "how to brand plastic",
+    "epr full form in plastic"
+   ],
+   "plastic waste management rules 2016 packaging": [
+    "packaging plastics as covered under the plastic waste management rules 2016",
+    "what is plastic waste management rules 2016",
+    "plastic waste management policy",
+    "latest plastic waste management rules"
+   ],
+   "recyclable packaging india": [
+    "recyclable packaging india",
+    "eco friendly packaging indiamart",
+    "what packaging is recyclable",
+    "recyclable packaging examples"
+   ],
+   "sustainable packaging india": [
+    "sustainable packaging india",
+    "sustainable packaging indiamart",
+    "eco friendly packaging indiamart",
+    "green packaging india",
+    "sustainable packaging solutions india",
+    "sustainable packaging materials india",
+    "sustainable food packaging india",
+    "sustainable packaging startups india",
+    "sustainable packaging companies india",
+    "sustainable packaging expo india"
+   ],
+   "eco friendly packaging design": [
+    "eco friendly packaging design",
+    "eco friendly packaging design ideas",
+    "eco friendly packaging design project",
+    "eco friendly packaging logo design",
+    "eco friendly product packaging design",
+    "design your own eco friendly packaging",
+    "eco friendly packaging examples",
+    "eco friendly packaging ideas"
+   ],
+   "paper packaging design": [
+    "paper packaging design",
+    "paper packaging design ideas",
+    "paper packaging design template",
+    "paper bag design",
+    "paper bag design ideas",
+    "paper bag design for school project",
+    "paper box design",
+    "paper bag design template",
+    "paper bag design for halloween",
+    "paper bag design drawing"
+   ],
+   "qr code on packaging": [
+    "qr code on packaging",
+    "qr code on packaging examples",
+    "packaging barcode",
+    "qr code on pack",
+    "qr code on food packaging",
+    "qr code on product packaging",
+    "qr code on plastic packaging",
+    "qr code packaging labels",
+    "qr code packaging design",
+    "qr code packaging stickers"
+   ],
+   "qr code on food packaging india": [],
+   "front of pack labelling india": [
+    "front of pack labelling india",
+    "front of package labelling india",
+    "front of pack nutrition labelling india",
+    "what is front of pack labelling"
+   ],
+   "best before date rules india": [],
+   "how to price a product india": [
+    "how to calculate selling price of a product in india",
+    "how much to price a product",
+    "how to price a product",
+    "how to price a new product"
+   ],
+   "mrp printing rules": [
+    "mrp printing rules",
+    "mrp rules",
+    "mrp rules and regulations",
+    "mrp rules for restaurants",
+    "mrp regulations"
+   ]
+  },
+  "in_web": {
+   "website development company in kerala": [
+    "website development company in kerala",
+    "website design company in kerala",
+    "best website development company in kerala",
+    "ecommerce website development company in kerala",
+    "shopify website development company in kerala",
+    "top website development company in kerala",
+    "best ecommerce website development company in kerala",
+    "best website design company in kerala",
+    "top website designing company in kerala",
+    "web development companies in kerala"
+   ],
+   "website development company in calicut": [
+    "website development company in calicut",
+    "website design company in calicut",
+    "website development company in kozhikode",
+    "best website development company in calicut",
+    "cms website development company in calicut",
+    "ecommerce website development company in calicut",
+    "top website development company in calicut",
+    "website design and development company in calicut",
+    "best website design company in calicut"
+   ],
+   "website development company in kochi": [
+    "website development company in kochi",
+    "website design company in kochi",
+    "best website development company in kochi",
+    "ecommerce website development company in kochi",
+    "best website design company in kochi",
+    "web development companies in kerala",
+    "website development companies in kerala"
+   ],
+   "website development company in kozhikode": [
+    "website development company in kozhikode",
+    "website development company in calicut",
+    "website design company in calicut",
+    "best website development company in calicut",
+    "cms website development company in calicut",
+    "ecommerce website development company in calicut",
+    "top website development company in calicut"
+   ],
+   "website development calicut": [
+    "website development calicut",
+    "website design calicut",
+    "website development company calicut"
+   ],
+   "web design company calicut": [
+    "web design company calicut",
+    "web development company calicut",
+    "website development company calicut",
+    "web design company kozhikode",
+    "best web design company calicut"
+   ],
+   "web design company in kerala": [
+    "web design company in kerala",
+    "best web design company in kerala",
+    "top web design company in kerala",
+    "best web design & development company in kerala",
+    "web development companies in kerala",
+    "web design companies in india"
+   ],
+   "web designing company in calicut": [
+    "web designing company in calicut",
+    "web development company in calicut",
+    "website development company in calicut",
+    "web designing company in kozhikode",
+    "best web design company in calicut",
+    "creative web design companies in calicut",
+    "web designing and development company in calicut",
+    "web development company in kozhikode",
+    "best web development company in calicut",
+    "leading web development company in calicut"
+   ],
+   "web designing company in kochi": [
+    "web designing company in kochi",
+    "web development company in kochi",
+    "web development company in kochi kerala",
+    "best web designing company in kochi",
+    "top web designing company in kochi",
+    "best web development company in kochi",
+    "top web development company in kochi",
+    "web application development company in kochi",
+    "ecommerce website development company in kochi",
+    "website designing company cochin"
+   ],
+   "website design company kerala": [
+    "website design company kerala",
+    "best web design company kerala",
+    "website development companies in kerala",
+    "web development companies in kerala",
+    "web design companies in india"
+   ],
+   "web development company kerala": [
+    "web development company kerala",
+    "web design company kerala",
+    "web development company in kochi kerala",
+    "best web design company kerala",
+    "best web development company in kerala",
+    "top web development company in kerala",
+    "web application development company in kerala",
+    "custom ecommerce web development company in kerala",
+    "web development companies in india"
+   ],
+   "web development company calicut": [
+    "web development company calicut",
+    "website development company calicut",
+    "web design company calicut",
+    "best web design company calicut",
+    "e commerce website development company calicut",
+    "web development company in kozhikode",
+    "best web development company in calicut",
+    "leading web development company in calicut",
+    "web designing and development company in calicut",
+    "web development companies in california"
+   ],
+   "website developers in calicut": [
+    "website developers in calicut",
+    "website designers in calicut",
+    "website developers in kozhikode",
+    "web designer in calicut",
+    "best website developer in calicut",
+    "web developer jobs in calicut",
+    "freelance web developer in calicut",
+    "website development company in calicut",
+    "website design company in calicut"
+   ],
+   "website development for": [
+    "website development for free",
+    "website development for business",
+    "website development for startups",
+    "website development for beginners",
+    "website development for dummies",
+    "website development for beginners pdf",
+    "website development for ecommerce",
+    "website development for company",
+    "website development for",
+    "website development for wordpress"
+   ],
+   "website development for logistics company": [
+    "website design for logistics companies",
+    "logistics company examples"
+   ],
+   "website development for courier company": [],
+   "logistics website design": [
+    "logistics website design",
+    "logistics website design template",
+    "logistics website design ideas",
+    "logistics website design figma",
+    "logistics website design thoothukudi",
+    "logistics website design inspiration",
+    "logistics website designing in delhi",
+    "logistics web design",
+    "transport website design",
+    "best logistics website design"
+   ],
+   "logistics website development": [
+    "logistics website development",
+    "logistics website design",
+    "logistics website design template",
+    "logistics website design ideas",
+    "logistics website design figma",
+    "logistics website design thoothukudi",
+    "logistics website design inspiration",
+    "logistics website designing in delhi",
+    "logistics hub means"
+   ],
+   "courier website design": [
+    "courier website design",
+    "delivery website design",
+    "courier service design",
+    "courier tracking website design",
+    "courier service website design",
+    "best courier website design"
+   ],
+   "courier website development": [
+    "courier website design",
+    "courier tracking website development",
+    "courier jobs description",
+    "does courier it deliver on weekends",
+    "courier service description"
+   ],
+   "freight forwarding website design": [
+    "freight forwarding website design",
+    "freight forwarding companies in goa",
+    "freight forwarding company profile",
+    "freight forwarder examples"
+   ],
+   "transport company website design": [
+    "transport company website design"
+   ],
+   "logistics company website": [
+    "logistics company website",
+    "logistics company website template",
+    "logistics company website design",
+    "logistics company website examples",
+    "logistics company website template free",
+    "logistics company website ui design",
+    "logistics company website github",
+    "logistic company website shopee",
+    "transport company website",
+    "transport company website template"
+   ],
+   "corporate website development": [
+    "corporate website development",
+    "corporate website development services",
+    "business website development",
+    "enterprise website development",
+    "business website development services",
+    "company website development",
+    "business website development cost",
+    "corporate website design",
+    "corporate website design inspiration",
+    "corporate website design ideas"
+   ],
+   "corporate website design": [
+    "corporate website design",
+    "corporate website design templates",
+    "corporate website design inspiration",
+    "corporate website design examples",
+    "corporate website design ideas",
+    "corporate website design services",
+    "corporate website design singapore",
+    "corporate website design figma",
+    "corporate website design agency",
+    "corporate website design malaysia"
+   ],
+   "corporate website development company": [
+    "corporate website development company",
+    "corporate website design company",
+    "enterprise website development company",
+    "corporate website design and development company",
+    "web development company names"
+   ],
+   "corporate website development dubai": [],
+   "corporate website design dubai": [],
+   "website development company dubai": [],
+   "website development company uae": [
+    "website development company uae",
+    "website design company uae",
+    "best website development company in uae",
+    "web development companies in uae",
+    "web development companies in dubai"
+   ],
+   "web design company dubai": [
+    "web design company dubai",
+    "web development company dubai",
+    "web design firm dubai",
+    "web design company in dubai uae",
+    "top web design company dubai",
+    "ecommerce web design company dubai",
+    "element8 web design company dubai photos",
+    "element8 web design company dubai reviews",
+    "best web development company dubai",
+    "browser media web design company dubai"
+   ],
+   "web design dubai": [
+    "web design dubai",
+    "web design dubai price",
+    "web design dubai company",
+    "web designer dubai jobs",
+    "website design dubai company",
+    "web designer dubai salary",
+    "web development dubai",
+    "website development dubai",
+    "website development dubai price",
+    "web design agency dubai"
+   ],
+   "website design for logistics company dubai": [],
+   "next js development company": [
+    "next js development company in ahmedabad",
+    "next js development company india",
+    "next js development company in usa",
+    "next js development company in pune",
+    "next js development company in dubai",
+    "next js web development company",
+    "next js developer salary",
+    "next js advantages",
+    "next js examples",
+    "next js features"
+   ],
+   "next js development agency": [
+    "next.js development agency",
+    "next.js development agency in usa",
+    "next js development agency in dubai",
+    "next js developer salary",
+    "next js jobs",
+    "next js why use",
+    "next js examples"
+   ],
+   "next js development company in india": [
+    "next js development company in india",
+    "node js development company in india",
+    "react js development company in india",
+    "vue js development company in india",
+    "angular js development company in india",
+    "next js developer salary",
+    "next js jobs",
+    "next js examples",
+    "next js features",
+    "next js new features"
+   ],
+   "next js development company in kerala": [],
+   "next js developers": [
+    "next js developers",
+    "next js developer jobs",
+    "next js developer salary",
+    "next js developer jobs remote",
+    "next js developer salary in india",
+    "next js developer tools",
+    "next js developer portfolio",
+    "next js developer jobs in bangalore",
+    "next js developer jobs in lahore",
+    "next js developer portfolio template"
+   ],
+   "nextjs agency": [
+    "nextjs agency template",
+    "next js agency",
+    "nextjs agency website github",
+    "nextjs agency template free",
+    "nextjs agency website",
+    "nextjs agency website template",
+    "nextjs agency indonesia",
+    "next js agency template github",
+    "nextjs travel agency template",
+    "nextjs cms agency"
+   ],
+   "next js website development": [
+    "next js website development",
+    "next js website development cost",
+    "next js in web development",
+    "next js website design",
+    "next js website example",
+    "next js site examples",
+    "next js examples",
+    "next js new features",
+    "next js features"
+   ],
+   "next js vs wordpress": [
+    "next js vs wordpress",
+    "next js vs wordpress seo",
+    "next js vs wordpress performance",
+    "next js vs wordpress reddit",
+    "next js and wordpress",
+    "react next js vs wordpress",
+    "is next js better than wordpress",
+    "next js and headless wordpress",
+    "wordpress vs next js speed",
+    "next js vs next js"
+   ],
+   "headless cms": [
+    "headless cms",
+    "headless cms meaning",
+    "headless cms platforms",
+    "headless cms examples",
+    "headless cms open source",
+    "headless cms architecture",
+    "headless cms strapi",
+    "headless cms vs traditional cms",
+    "headless cms for nextjs",
+    "headless cms vs wordpress"
+   ],
+   "website redesign": [
+    "website redesign",
+    "website redesign ai",
+    "website redesign services",
+    "website redesign case study",
+    "website redesign ai free",
+    "website redesign rfp",
+    "website design prompt",
+    "website redesign presentation",
+    "website redesign rfp 2026",
+    "website redesign cost"
+   ],
+   "website redesign company": [],
+   "website redesign services": [
+    "website redesign services",
+    "website redesign services india",
+    "website redesign services in delhi",
+    "website redesign services south africa",
+    "website redesign services dubai",
+    "website redesign services near me",
+    "website redesign services in ahmedabad",
+    "website redesign services in usa",
+    "website redesign services mumbai",
+    "website redesign service in madurai"
+   ],
+   "website redesign cost": [
+    "website redesign cost",
+    "website redesign cost breakdown",
+    "website redesign cost in india",
+    "website redesign cost uk",
+    "bom website redesign cost",
+    "average website redesign cost",
+    "shopify website redesign cost",
+    "wix website redesign cost",
+    "wordpress website redesign cost",
+    "full website redesign cost"
+   ],
+   "website redesign checklist": [
+    "website redesign checklist",
+    "website redesign seo checklist",
+    "website redesign examples",
+    "website redesign cost",
+    "website redesign process"
+   ],
+   "website redesign seo": [
+    "website redesign seo checklist",
+    "website redesign seo",
+    "redesign website without losing seo",
+    "does website redesign affect seo"
+   ],
+   "website redesign without losing seo": [
+    "redesign website without losing seo",
+    "does changing your website affect seo"
+   ],
+   "website migration seo": [
+    "website migration seo checklist",
+    "website migration seo",
+    "website migration seo service",
+    "seo website migration agency",
+    "does changing your website affect seo"
+   ],
+   "website relaunch": [
+    "website launch poster",
+    "website launch",
+    "website launch video",
+    "website launch video template free",
+    "website launcher",
+    "website launching ideas",
+    "website launch video template",
+    "website launcher free",
+    "website launch cost",
+    "website launch post"
+   ],
+   "website development cost": [
+    "website development cost",
+    "website development cost in india",
+    "website development cost in usa",
+    "website development cost in dubai",
+    "website development cost in canada",
+    "website development cost calculator",
+    "website development cost in malaysia",
+    "website development costs capitalize or expense",
+    "website development cost in bangalore",
+    "website development cost in pune"
+   ],
+   "website development cost in kerala": [
+    "website development cost in kerala",
+    "website creation cost in kerala",
+    "website design cost in kerala",
+    "website development cost in india",
+    "website development cost in uk",
+    "website development cost",
+    "average website development cost in india"
+   ],
+   "website development cost in india": [
+    "website development cost in india",
+    "website development cost in india 2026",
+    "website design cost in india",
+    "website creation cost in india",
+    "website development price in india",
+    "shopify website development cost in india",
+    "wordpress website development cost in india",
+    "ecommerce website development cost in india",
+    "average website development cost in india",
+    "static website development cost in india"
+   ],
+   "website maintenance": [
+    "website maintenance",
+    "website maintenance services",
+    "website maintenance cost",
+    "website maintenance jobs",
+    "website maintenance hsn code",
+    "website maintenance cost in india",
+    "website maintenance sac code",
+    "website maintenance services tds rate",
+    "website maintenance cost per month in india",
+    "website maintenance charges"
+   ],
+   "website maintenance cost in india": [
+    "website maintenance cost in india",
+    "wordpress website maintenance cost in india",
+    "ecommerce website maintenance cost in india",
+    "website maintenance cost per month in india",
+    "website maintenance cost per year in india",
+    "website creation and maintenance cost in india",
+    "website annual maintenance cost india",
+    "website maintenance cost"
+   ],
+   "website maintenance company in kerala": [
+    "website development company in kerala",
+    "best website development company in kerala",
+    "ecommerce website development company in kerala",
+    "shopify website development company in kerala",
+    "top website development company in kerala",
+    "web development company in kochi kerala",
+    "web application development company in kerala",
+    "best ecommerce website development company in kerala",
+    "custom ecommerce web development company in kerala",
+    "website maintenance cost"
+   ],
+   "website requirements": [
+    "website requirements",
+    "website requirements checklist",
+    "website requirements clients",
+    "website requirements document pdf",
+    "website requirements list",
+    "website requirements document",
+    "website requirements template",
+    "website requirements document template",
+    "website requirements example",
+    "website requirements for florida condominiums"
+   ],
+   "website requirements document": [
+    "website requirements document pdf",
+    "website requirements document",
+    "website requirements document template",
+    "website requirements document example",
+    "website requirements document pdf free download",
+    "website requirements template",
+    "website requirements template word",
+    "website requirements specification",
+    "website design requirements document sample",
+    "website project requirements document example"
+   ],
+   "website requirement checklist": [
+    "website requirements checklist",
+    "website design requirements checklist",
+    "ecommerce website requirements checklist",
+    "website development requirements checklist",
+    "school website requirements checklist",
+    "what makes a good website checklist"
+   ],
+   "website brief template": [
+    "website brief template",
+    "website brief template word",
+    "website brief template pdf",
+    "web brief template",
+    "website proposal template",
+    "website proposal template free download",
+    "website proposal template word",
+    "website proposal template word free download",
+    "website proposal template google docs",
+    "website proposal template canva"
+   ],
+   "website development process": [
+    "website development process",
+    "website development process pdf",
+    "website development process steps",
+    "website development process flowchart",
+    "website development process diagram",
+    "website development process pdf notes",
+    "website development process flowchart pdf",
+    "website development process image",
+    "website design process",
+    "website creation process"
+   ],
+   "website development process steps": [
+    "website development process steps",
+    "website design process steps",
+    "website creation process steps"
+   ],
+   "website development checklist": [
+    "website development checklist",
+    "website development checklist for client pdf",
+    "website development checklist template",
+    "website design checklist",
+    "website design checklist pdf",
+    "website creation checklist",
+    "website design checklist template",
+    "website design checklist for clients",
+    "website development requirements checklist",
+    "ecommerce website development checklist"
+   ],
+   "website speed optimization": [
+    "website speed optimization",
+    "website speed optimization techniques",
+    "website speed optimization services",
+    "website speed optimization checker",
+    "website speed optimization plugin",
+    "website speed optimization tools",
+    "website speed optimization wordpress",
+    "website speed optimization test",
+    "website speed optimization fiverr",
+    "website speed optimization wordpress plugin"
+   ],
+   "core web vitals": [
+    "core web vitals",
+    "core web vitals seo",
+    "core web vitals test",
+    "core web vitals checker",
+    "core web vitals meaning",
+    "core web vitals assessment failed",
+    "core web vitals assessment",
+    "core web vitals metrics",
+    "core web vitals check",
+    "core web vitals optimization"
+   ],
+   "business website": [
+    "business website",
+    "business website examples",
+    "business website create free",
+    "business website templates",
+    "business website free",
+    "business website design",
+    "business website kaise banaye",
+    "business website create",
+    "business website templates free",
+    "business website images"
+   ],
+   "business website development": [
+    "business website development",
+    "business website development services",
+    "corporate website development",
+    "company website development",
+    "corporate website development services",
+    "business website design",
+    "business website creation",
+    "business website design templates",
+    "business website design ideas",
+    "business website design near me"
+   ],
+   "b2b website design": [
+    "b2b website design",
+    "b2b website design agency",
+    "b2b website design templates",
+    "b2b website design examples",
+    "b2b website design inspiration",
+    "b2b website design company",
+    "b2b website design trends",
+    "b2b website design services",
+    "b2b website design best practices",
+    "b2b website design texas"
+   ],
+   "b2b website development": [
+    "b2b website development",
+    "b2b website development company",
+    "b2b website development services",
+    "b2b website development agency",
+    "b2b website development cost",
+    "b2b website development services delhi",
+    "b2b portal development",
+    "b2b portal development services",
+    "b2b portal development company",
+    "b2b portal development services in delhi"
+   ],
+   "multilingual website": [
+    "multilingual website",
+    "multilingual website examples",
+    "multilingual website wordpress",
+    "multilingual website design",
+    "multilingual website development",
+    "multilingual website builder",
+    "multilingual website squarespace",
+    "multilingual website meaning",
+    "multilingual website html",
+    "multilingual website react"
+   ],
+   "bilingual website": [
+    "bilingual website",
+    "multilingual website",
+    "multilingual website examples",
+    "bilingual website design",
+    "bilingual website examples",
+    "bilingual website wordpress",
+    "squarespace multilingual website",
+    "bilingual websites montreal",
+    "bilingual website meaning",
+    "bilingual website template"
+   ],
+   "arabic website development": [
+    "arabic website design",
+    "arabic website design templates",
+    "arabic website examples"
+   ],
+   "how to choose a web design company": [
+    "how to choose a web design company",
+    "how to choose a web development company",
+    "how to choose the best web design company",
+    "how to choose the right web design company",
+    "how to set up a web design business",
+    "how to choose the best web development company",
+    "web design company names"
+   ],
+   "how to choose a website developer": [
+    "how to choose a website developer",
+    "how to choose a website designer",
+    "how to.choose a website design company",
+    "how to pick a website designer",
+    "website developer vs designer",
+    "how to choose a website builder"
+   ],
+   "questions to ask web designer": [
+    "questions to ask web designer",
+    "questions to ask web design client",
+    "questions to ask web developer",
+    "questions to ask web developer interview",
+    "questions to ask a web designer in an interview",
+    "things to ask a website designer",
+    "questions to ask a web developer before hiring",
+    "questions to ask when hiring a web designer"
+   ],
+   "web design rfp": [
+    "web design rfp",
+    "web design rfp 2026",
+    "web design rfp 2025",
+    "web development rfp",
+    "web design request for proposal",
+    "tribal web design rfp",
+    "web designer requirements"
+   ],
+   "website rfp": [
+    "website rfp",
+    "website rfp template",
+    "website rfp examples",
+    "website rfp 2025",
+    "website rfp pdf",
+    "website rfp 2026",
+    "website rfp meaning",
+    "rfp website development",
+    "rfp website design",
+    "rfpa website"
+   ],
+   "website rfp template": [
+    "website rfp template",
+    "website rfp examples",
+    "website design rfp template",
+    "web design proposal examples"
+   ],
+   "logistics website features": [],
+   "logistics website template": [
+    "logistics website template",
+    "logistics website template free",
+    "logistics website template free download",
+    "logistics website template html",
+    "logistics website template bootstrap",
+    "logistics website template figma",
+    "logistics website template github",
+    "logistics website template wordpress",
+    "logistics website template html css",
+    "logistics website template themeforest"
+   ],
+   "shipment tracking website": [
+    "shipment tracking website",
+    "shipment tracking website template free",
+    "shipment tracking website builder",
+    "shipping tracking website",
+    "package tracking website",
+    "parcel tracking website",
+    "delivery tracking website",
+    "cargo tracking website",
+    "freight tracking website",
+    "delivery tracking website template"
+   ],
+   "courier tracking website development": [
+    "courier tracking website development",
+    "courier tracking website design",
+    "courier tracking location",
+    "how long does it take for dhl tracking to show up",
+    "courier guy tracking details",
+    "courier tracking details"
+   ]
+  },
+  "in_ecommerce_web_extra": {
+   "amazon a+ content design": [
+    "amazon a+ content design",
+    "amazon a+ content design template",
+    "amazon a+ content designer jobs",
+    "amazon a+ content design ideas",
+    "amazon a+ content design size",
+    "amazon a+ content design price",
+    "amazon a+ content design service",
+    "amazon a+ content design course",
+    "amazon a+ content design ai",
+    "amazon a+ content design tutorial"
+   ],
+   "a+ content design india": [],
+   "amazon listing design": [
+    "amazon listing design",
+    "amazon listing designer jobs",
+    "amazon listing design agency",
+    "amazon listing design size",
+    "amazon listing design behance",
+    "amazon listing design template",
+    "amazon listing design course",
+    "amazon listing design services",
+    "amazon listing design jobs remote",
+    "amazon listing design portfolio"
+   ],
+   "amazon listing images design": [
+    "amazon listing images design",
+    "amazon listing images design course",
+    "amazon listing images design services",
+    "amazon listing images design fiverr",
+    "amazon listing images design jobs",
+    "amazon listing images design price",
+    "amazon listing images design template",
+    "amazon listing images design behance",
+    "amazon listing images design ideas",
+    "amazon product images design"
+   ],
+   "product infographic design": [
+    "product infographic design",
+    "product infographic design ideas",
+    "amazon product infographic design",
+    "infographic design types"
+   ],
+   "amazon product infographic": [
+    "amazon product infographic",
+    "amazon product infographic design",
+    "amazon product infographic template free download",
+    "amazon product infographic images",
+    "amazon listing infographic",
+    "amazon product listing infographic",
+    "amazon a content examples"
+   ],
+   "flipkart listing images": [
+    "flipkart listing image size",
+    "flipkart listing image guidelines",
+    "flipkart listing image download",
+    "flipkart listing image link generator",
+    "flipkart listing image resolution",
+    "flipkart listing image ratio",
+    "flipkart listing image",
+    "flipkart listing image format",
+    "flipkart product listing process",
+    "flipkart my order list"
+   ],
+   "product listing images": [
+    "product listing images",
+    "product listing images design",
+    "product listing images amazon",
+    "product listing images ai",
+    "product display images",
+    "product catalog images",
+    "product listing image size",
+    "product listing image generator",
+    "product listing photos",
+    "product listing picture"
+   ],
+   "ecommerce product photography kerala": [],
+   "product photography calicut": [
+    "product photography calicut",
+    "product photography examples",
+    "product photography cost"
+   ],
+   "product photography kochi": [
+    "product photography kochi",
+    "product photography examples",
+    "product photography cost",
+    "what is product photography"
+   ],
+   "3d product render india": [
+    "3d product rendering services india",
+    "3d product rendering company in india",
+    "3d product rendering cost in india",
+    "3d rendering price in india"
+   ],
+   "product rendering services india": [
+    "3d product rendering services india",
+    "another word for rendering services",
+    "rendering your services meaning"
+   ],
+   "packaging mockup render": [
+    "box render mockup"
+   ],
+   "ecommerce product design": [
+    "ecommerce product design",
+    "ecommerce product design jobs",
+    "ecommerce product design ai",
+    "ecommerce product design template",
+    "e commerce product design screenshot",
+    "ecommerce product development",
+    "ecommerce product card design",
+    "ecommerce product page design",
+    "ecommerce product card design figma",
+    "ecommerce product listing design"
+   ],
+   "product design for ecommerce": [
+    "product design for ecommerce",
+    "product card design for ecommerce website",
+    "product page design for ecommerce",
+    "product page design for ecommerce website",
+    "ecommerce product examples",
+    "ecommerce design ideas",
+    "product design specification example"
+   ],
+   "d2c packaging": [
+    "d2c packaging",
+    "d2c packaging solutions",
+    "d2c packaging design",
+    "d2c luxe packaging lp",
+    "d2c brand packaging",
+    "d2c luxe packaging",
+    "what are d2c brands",
+    "d2c examples",
+    "d2c company examples",
+    "what is d2c ecommerce"
+   ],
+   "d2c brand packaging design": [],
+   "quick commerce packaging": [
+    "quick commerce packaging",
+    "quick commerce packaging advertising",
+    "quick commerce meaning"
+   ],
+   "blinkit packaging requirements": [
+    "blinkit packing job requirements",
+    "packaging requirements",
+    "limited quantity packaging requirements",
+    "packing group iii packaging requirements"
+   ],
+   "zepto listing requirements": [
+    "zepto listing requirements",
+    "minimum viable product requirements",
+    "project zomboid spawn items list"
+   ],
+   "packaging design for d2c brands": [],
+   "website development cost in india 2026": [
+    "website development cost in india 2026",
+    "website development cost in india",
+    "average website development cost in india",
+    "website development cost in usa"
+   ],
+   "website maintenance cost per year in india": [
+    "website maintenance cost per year in india",
+    "website maintenance cost per month in india",
+    "website annual maintenance cost india",
+    "yearly website maintenance cost"
+   ],
+   "logistics company website examples": [
+    "logistics company website examples",
+    "logistics company examples",
+    "company website examples"
+   ],
+   "courier company website examples": [],
+   "corporate website examples": [
+    "corporate website examples",
+    "business website examples",
+    "company website examples",
+    "business website examples for students",
+    "enterprise website examples",
+    "business website examples in the philippines",
+    "company website examples for students",
+    "company website examples free",
+    "best corporate website examples",
+    "corporate website design examples"
+   ],
+   "b2b website examples india": [],
+   "website redesign cost in india": [
+    "website redesign cost in india",
+    "website designing cost in india",
+    "website redesign cost",
+    "average cost of website redesign",
+    "what is the average cost of website design in india"
+   ],
+   "website redesign checklist pdf": [],
+   "website migration checklist": [
+    "website migration checklist",
+    "website migration guide",
+    "website migration plan",
+    "website migration plan template",
+    "website migration seo checklist"
+   ],
+   "website requirements checklist for client": [
+    "website checklist for client",
+    "website requirements checklist"
+   ],
+   "how to brief a web designer": [
+    "how to brief a website designer",
+    "how to become a web designer step by step",
+    "how to do web designing step by step"
+   ],
+   "website project brief": [
+    "website project brief template",
+    "website project brief",
+    "website project brief example",
+    "website design brief",
+    "website design brief template",
+    "website design brief generator",
+    "website design brief example",
+    "website design brief pdf",
+    "website design brief template doc",
+    "website project proposal"
+   ],
+   "packaging design quote": [
+    "packaging design quotes",
+    "packaging design quotation sample",
+    "packaging design price",
+    "packaging design price in india",
+    "packaging design price list",
+    "packaging design price philippines",
+    "packaging design price in pakistan",
+    "packaging design price in sri lanka",
+    "packaging design price malaysia",
+    "packaging design price in egypt"
+   ],
+   "packaging design quotation format": [
+    "packaging design quotation sample",
+    "packaging design description",
+    "packaging design examples",
+    "what is the format of quotation",
+    "packaging design price"
+   ],
+   "how to choose a packaging design agency": [],
+   "how to choose a packaging designer": [],
+   "packaging designer vs graphic designer": [
+    "packaging designer vs graphic designer",
+    "can a graphic designer be a product designer",
+    "packaging graphic design salary"
+   ]
+  },
+  "ae": {
+   "packaging design": [
+    "packaging design ai",
+    "packaging design course",
+    "packaging design mockup",
+    "packaging designer job in uae",
+    "packaging designs",
+    "packaging design templates",
+    "packaging designer jobs",
+    "packaging design ideas",
+    "packaging designer near me",
+    "packaging design portfolio"
+   ],
+   "packaging design company": [
+    "packaging design company",
+    "packaging design company near me",
+    "packaging design company in india",
+    "packaging design company in chennai",
+    "packaging design company in kolkata",
+    "packaging design company in ahmedabad",
+    "packaging design company in mumbai",
+    "packaging design company in noida",
+    "packaging design company in delhi",
+    "packaging design company in agra"
+   ],
+   "packaging design company in dubai": [
+    "packaging design company in dubai",
+    "packaging companies in dubai",
+    "packaging designer jobs in uae",
+    "packaging companies in uae"
+   ],
+   "packaging design agency dubai": [
+    "packaging design agency dubai",
+    "packaging design company in dubai",
+    "product design companies in dubai"
+   ],
+   "packaging design uae": [
+    "packaging design uae",
+    "packaging designer jobs in uae",
+    "dubai packaging companies",
+    "packaging design description",
+    "packaging design examples"
+   ],
+   "product packaging design": [
+    "product packaging design",
+    "product packaging design ai",
+    "product packaging design near me",
+    "product packaging design templates",
+    "product packaging design course",
+    "product packaging design jobs",
+    "product packaging design ideas",
+    "product packaging design company",
+    "product packaging design examples",
+    "product packaging design price in india"
+   ],
+   "food packaging design": [
+    "food packaging design",
+    "food packaging design ideas",
+    "food packaging design templates free",
+    "food packaging design templates",
+    "food packaging design agency",
+    "food packaging design trends 2026",
+    "food packaging design jobs",
+    "food packaging design course",
+    "food packaging design near me",
+    "food packaging design mockup"
+   ],
+   "label design": [
+    "label designer",
+    "label design template",
+    "label design ideas",
+    "label designer near me",
+    "label design software",
+    "label design maker",
+    "label design maker online free",
+    "label design online",
+    "label design and print",
+    "label design app"
+   ],
+   "food label requirements uae": [
+    "food labelling requirements uae",
+    "uae labelling requirements",
+    "uae food labelling regulations"
+   ],
+   "uae labelling requirements": [
+    "uae labelling requirements",
+    "uae product labelling requirements",
+    "uae food labelling requirements",
+    "uae tdra label requirements"
+   ],
+   "arabic label": [
+    "arabic label",
+    "arabic label design",
+    "arabic label maker",
+    "arabic label printer",
+    "arabic labelling requirements",
+    "arabic label png",
+    "arabic label machine",
+    "label arabic latex",
+    "labeled arabic alphabet",
+    "arabic spice labels"
+   ],
+   "gso labelling requirements": [
+    "gso labelling requirements",
+    "gso requirements"
+   ],
+   "dubai municipality label": [
+    "dubai municipality label assessment",
+    "dubai municipality label approval",
+    "dubai municipality label requirements",
+    "dubai municipality tag for cats",
+    "dubai municipality tag",
+    "dubai municipality tag for dogs",
+    "dubai municipality sticker",
+    "dubai municipality food label assessment",
+    "dubai municipality food label requirements",
+    "dubai municipality food label registration"
+   ],
+   "montaji": [
+    "montaji registration requirements",
+    "montaji uae",
+    "montaji registration check",
+    "montaji pilot",
+    "montage plus",
+    "montaji app download",
+    "montaji portal login",
+    "montaji contact number",
+    "montaji customer care",
+    "montaji dubai"
+   ],
+   "label assessment dubai": [
+    "label assessment dubai",
+    "food label assessment dubai"
+   ],
+   "web design company dubai": [
+    "web design company dubai",
+    "web development company dubai",
+    "web design firm dubai",
+    "web design company in dubai uae",
+    "top web design company dubai",
+    "ecommerce web design company dubai",
+    "element8 web design company dubai photos",
+    "element8 web design company dubai reviews",
+    "best web development company dubai",
+    "browser media web design company dubai"
+   ],
+   "website development company dubai": [],
+   "website development company uae": [
+    "website development company uae",
+    "website design company uae",
+    "best website development company in uae",
+    "web development companies in uae",
+    "web development companies in dubai"
+   ],
+   "website design dubai": [
+    "website design dubai",
+    "website design dubai price",
+    "website design dubai company",
+    "web design dubai company",
+    "web designer dubai jobs",
+    "web designer dubai salary",
+    "website design agency dubai",
+    "cheap website design dubai",
+    "website design services dubai",
+    "wordpress website design dubai"
+   ],
+   "web development dubai": [
+    "web development dubai",
+    "website development dubai",
+    "website development dubai price",
+    "web design dubai",
+    "web developer dubai jobs",
+    "web design dubai price",
+    "web design dubai company",
+    "web developer dubai salary",
+    "website design dubai company",
+    "web development company dubai"
+   ],
+   "website development cost in dubai": [
+    "website development cost in dubai",
+    "website design cost in dubai",
+    "website creation cost in dubai",
+    "average website development cost in dubai",
+    "ecommerce website development cost in dubai",
+    "wordpress website development cost in dubai",
+    "website cost in dubai"
+   ],
+   "web design dubai price": [
+    "web design dubai price",
+    "website development dubai price",
+    "web designer salary in dubai",
+    "website development cost in dubai"
+   ],
+   "logistics website design": [
+    "logistics website design",
+    "logistics website design template",
+    "logistics website design ideas",
+    "logistics website design figma",
+    "logistics website design thoothukudi",
+    "logistics website design inspiration",
+    "logistics website designing in delhi",
+    "logistics web design",
+    "transport website design",
+    "best logistics website design"
+   ],
+   "courier website design": [
+    "courier website design",
+    "delivery website design",
+    "courier service design",
+    "courier tracking website design",
+    "courier service website design",
+    "best courier website design"
+   ],
+   "logistics company website": [
+    "logistics company website",
+    "logistics company website template",
+    "logistics company website design",
+    "logistics company website examples",
+    "logistics company website template free",
+    "logistics company website ui design",
+    "logistics company website github",
+    "logistic company website shopee",
+    "transport company website",
+    "transport company website template"
+   ],
+   "corporate website design dubai": [],
+   "corporate website development": [
+    "corporate website development",
+    "corporate website development services",
+    "business website development",
+    "enterprise website development",
+    "business website development services",
+    "company website development",
+    "business website development cost",
+    "corporate website design",
+    "corporate website design inspiration",
+    "corporate website design ideas"
+   ],
+   "website redesign dubai": [
+    "website design dubai",
+    "website redesign services dubai",
+    "website redesign cost",
+    "website redesign examples"
+   ],
+   "website redesign": [
+    "website redesign",
+    "website redesign ai",
+    "website redesign services",
+    "website redesign case study",
+    "website redesign cost",
+    "website redesign examples",
+    "website redesign rfp",
+    "website redesign ai free",
+    "website redesign proposal",
+    "website redesign before and after"
+   ],
+   "next js development company dubai": [
+    "next js development company in dubai"
+   ],
+   "arabic website design": [
+    "arabic website design",
+    "arabic website design templates",
+    "arabic web design",
+    "arabic page design",
+    "arabic website layout",
+    "best arabic website design",
+    "arabic website ui design",
+    "arabic calligraphy design website",
+    "arabic english life coaching website design",
+    "arabic website examples"
+   ],
+   "bilingual website dubai": [],
+   "website requirements document": [
+    "website requirements document pdf",
+    "website requirements document",
+    "website requirements document template",
+    "website requirements document example",
+    "website requirements document pdf free download",
+    "website requirements template",
+    "website requirements template word",
+    "website requirements specification",
+    "website design requirements document sample",
+    "website project requirements document example"
+   ],
+   "website maintenance dubai": [
+    "website maintenance dubai",
+    "website maintenance services dubai",
+    "website maintenance company dubai",
+    "website maintenance agency dubai",
+    "website cost in dubai"
+   ],
+   "website development company in kerala": [
+    "website development company in kerala",
+    "website design company in kerala",
+    "best website development company in kerala",
+    "ecommerce website development company in kerala",
+    "shopify website development company in kerala",
+    "top website development company in kerala",
+    "best ecommerce website development company in kerala",
+    "best website design company in kerala",
+    "top website designing company in kerala",
+    "web development companies in kerala"
+   ],
+   "outsource web development india": [
+    "outsource web development india",
+    "outsource web design india",
+    "offshore web development company india",
+    "outsource website design to india",
+    "outsourcing web development projects to india",
+    "web development companies in india"
+   ],
+   "web design company india": [
+    "web design company india",
+    "website design company india",
+    "web development company india",
+    "web design studio india",
+    "top web design company india",
+    "best web design company india",
+    "affordable web design company india",
+    "responsive web design company india",
+    "foduu web design company india",
+    "ecommerce web design company india"
+   ],
+   "offshore web development india": [
+    "outsource web development india",
+    "outsource web design india",
+    "offshore web development company india"
+   ]
+  }
+ },
+ "trends": {
+  "IN: packaging design | label design | product packaging design | food packaging design | fssai label": {
+   "2021": [
+    36.7,
+    28.6,
+    0.4,
+    0.5,
+    0.0
+   ],
+   "2022": [
+    49.6,
+    38.5,
+    3.1,
+    1.1,
+    0.2
+   ],
+   "2023": [
+    56.5,
+    42.6,
+    4.8,
+    1.4,
+    0.3
+   ],
+   "2024": [
+    69.0,
+    48.6,
+    5.4,
+    1.4,
+    0.4
+   ],
+   "2025": [
+    78.5,
+    54.6,
+    6.0,
+    1.4,
+    0.3
+   ]
+  },
+  "IN: packaging design | packaging design company | packaging design price | packaging design cost | fssai packaging": {
+   "2021": [
+    36.7,
+    0.0,
+    0.0,
+    0.0,
+    2.9
+   ],
+   "2022": [
+    49.6,
+    0.2,
+    0.0,
+    0.0,
+    3.2
+   ],
+   "2023": [
+    56.5,
+    0.6,
+    0.2,
+    0.2,
+    2.7
+   ],
+   "2024": [
+    69.0,
+    0.2,
+    0.2,
+    0.0,
+    2.4
+   ],
+   "2025": [
+    78.5,
+    1.2,
+    0.8,
+    0.3,
+    3.3
+   ]
+  },
+  "IN: packaging design | barcode for products | epr registration | fssai labelling | product design": {
+   "2021": [
+    9.5,
+    0.0,
+    0.0,
+    0.3,
+    44.5
+   ],
+   "2022": [
+    12.8,
+    0.1,
+    0.3,
+    0.4,
+    58.8
+   ],
+   "2023": [
+    14.4,
+    0.2,
+    3.3,
+    0.3,
+    51.0
+   ],
+   "2024": [
+    17.8,
+    0.1,
+    2.0,
+    0.3,
+    53.1
+   ],
+   "2025": [
+    20.1,
+    0.0,
+    1.9,
+    0.5,
+    55.6
+   ]
+  },
+  "IN: website development company | web design company | website redesign | website development cost | website maintenance": {
+   "2021": [
+    20.4,
+    29.6,
+    0.0,
+    1.1,
+    12.6
+   ],
+   "2022": [
+    23.7,
+    27.8,
+    1.6,
+    4.1,
+    13.3
+   ],
+   "2023": [
+    21.1,
+    23.4,
+    1.8,
+    4.4,
+    11.5
+   ],
+   "2024": [
+    26.6,
+    23.0,
+    2.3,
+    5.1,
+    13.5
+   ],
+   "2025": [
+    31.0,
+    24.9,
+    3.1,
+    4.8,
+    15.1
+   ]
+  },
+  "IN: website development company | logistics website | corporate website | website requirements | next js development": {
+   "2021": [
+    20.4,
+    3.6,
+    12.4,
+    11.6,
+    0.0
+   ],
+   "2022": [
+    23.7,
+    6.7,
+    16.9,
+    18.9,
+    0.0
+   ],
+   "2023": [
+    21.1,
+    6.9,
+    16.4,
+    16.9,
+    0.1
+   ],
+   "2024": [
+    26.6,
+    7.2,
+    18.0,
+    15.2,
+    0.3
+   ],
+   "2025": [
+    31.0,
+    8.8,
+    22.1,
+    20.1,
+    0.1
+   ]
+  },
+  "IN-KL: packaging design | web design | website development | branding | logo design": {
+   "2021": [
+    0.0,
+    22.7,
+    3.6,
+    17.4,
+    48.9
+   ],
+   "2022": [
+    0.3,
+    28.3,
+    6.6,
+    22.4,
+    56.9
+   ],
+   "2023": [
+    0.5,
+    25.2,
+    5.1,
+    20.4,
+    71.1
+   ],
+   "2024": [
+    0.4,
+    28.4,
+    4.7,
+    31.4,
+    63.7
+   ],
+   "2025": [
+    0.0,
+    27.2,
+    4.8,
+    30.8,
+    53.0
+   ]
+  },
+  "IN-KL: packaging design | label design | product design | packaging design company | web design company": {
+   "2021": [
+    0.0,
+    0.0,
+    17.0,
+    0.0,
+    2.4
+   ],
+   "2022": [
+    1.4,
+    1.7,
+    48.0,
+    0.0,
+    3.8
+   ],
+   "2023": [
+    2.1,
+    3.4,
+    46.2,
+    0.0,
+    1.7
+   ],
+   "2024": [
+    1.7,
+    4.6,
+    45.9,
+    0.0,
+    3.2
+   ],
+   "2025": [
+    0.0,
+    3.3,
+    47.4,
+    0.0,
+    2.2
+   ]
+  },
+  "AE: packaging design | web design | website development | web design company | website design dubai": {
+   "2021": [
+    1.0,
+    49.5,
+    13.0,
+    5.2,
+    0.0
+   ],
+   "2022": [
+    1.7,
+    51.2,
+    10.8,
+    1.9,
+    0.8
+   ],
+   "2023": [
+    1.4,
+    46.6,
+    11.0,
+    0.3,
+    0.5
+   ],
+   "2024": [
+    0.8,
+    44.0,
+    10.9,
+    0.8,
+    1.2
+   ],
+   "2025": [
+    2.3,
+    52.1,
+    18.8,
+    5.8,
+    3.7
+   ]
+  },
+  "IN: packaging design | website design | web development | branding": {
+   "2021": [
+    4.4,
+    32.6,
+    49.4,
+    32.2
+   ],
+   "2022": [
+    6.0,
+    41.1,
+    75.3,
+    42.1
+   ],
+   "2023": [
+    6.8,
+    45.1,
+    78.2,
+    39.7
+   ],
+   "2024": [
+    8.3,
+    50.4,
+    74.0,
+    49.0
+   ],
+   "2025": [
+    9.4,
+    51.0,
+    61.6,
+    50.2
+   ]
+  }
+ },
+ "zajel_pages": [
+  {
+   "path": "/",
+   "code": "200",
+   "kb": 32,
+   "ttfb": "0.382629",
+   "redir": "",
+   "title": "Courier, Freight &amp; Logistics in the UAE | Zajel",
+   "desc": "Same-day courier, international shipping, air, sea and land freight, customs clearance and",
+   "canon": "http://localhost:3000",
+   "h1": [
+    "Intelligent Movement, Nationwide and Beyond",
+    "Intelligent Movement, Nationwide and Beyond"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 832,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/domestic-courier",
+   "code": "200",
+   "kb": 29,
+   "ttfb": "0.378310",
+   "redir": "",
+   "title": "Domestic On-Demand Delivery | Zajel",
+   "desc": "Same-day and next-day doorstep delivery across the UAE. Choose your vehicle, check transit",
+   "canon": "http://localhost:3000/domestic-courier",
+   "h1": [
+    "Same Day Delivery Across the UAE"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 973,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/international-courier",
+   "code": "200",
+   "kb": 26,
+   "ttfb": "0.352211",
+   "redir": "",
+   "title": "International Shipping | Zajel",
+   "desc": "Ship internationally from the UAE to 195 countries with reliable express and standard deli",
+   "canon": "http://localhost:3000/international-courier",
+   "h1": [
+    "International Shipping UAE: Doorstep Delivery to 195 Countries"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 820,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/air-freight",
+   "code": "200",
+   "kb": 36,
+   "ttfb": "0.391831",
+   "redir": "",
+   "title": "Air Freight Forwarding in the UAE | Zajel",
+   "desc": "Fast, secure air freight from the UAE to worldwide destinations: express and consolidated ",
+   "canon": "http://localhost:3000/air-freight",
+   "h1": [
+    "Air Freight Forwarding: Fast, Secure Cargo by Air"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 1366,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/sea-freight",
+   "code": "200",
+   "kb": 40,
+   "ttfb": "0.418585",
+   "redir": "",
+   "title": "Sea Freight Shipping in the UAE | Zajel",
+   "desc": "FCL and LCL sea freight from UAE ports to destinations worldwide, with clear pricing, cont",
+   "canon": "http://localhost:3000/sea-freight",
+   "h1": [
+    "Port to port,   priced plainly."
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 4,
+   "words": 1421,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/land-freight",
+   "code": "200",
+   "kb": 40,
+   "ttfb": "0.417987",
+   "redir": "",
+   "title": "Land Freight Services | Zajel",
+   "desc": "Full truckload and less-than-truckload road freight across the UAE, GCC, and cross-border ",
+   "canon": "http://localhost:3000/land-freight",
+   "h1": [
+    "Full loads,  borders handled."
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 4,
+   "words": 1846,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/customs-clearance",
+   "code": "200",
+   "kb": 28,
+   "ttfb": "0.501021",
+   "redir": "",
+   "title": "Customs Clearance UAE | Zajel",
+   "desc": "End to end customs clearance and brokerage services across the UAE — air, sea, and land, h",
+   "canon": "http://localhost:3000/customs-clearance",
+   "h1": [
+    "Customs Clearance UAE:  Every Border, Every Document, Handled"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 1357,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/warehouse",
+   "code": "200",
+   "kb": 29,
+   "ttfb": "0.352695",
+   "redir": "",
+   "title": "Warehousing Services in Dubai | Zajel",
+   "desc": "Secure Dubai warehousing and distribution services with real-time inventory management, co",
+   "canon": "http://localhost:3000/warehouse",
+   "h1": [
+    "Warehousing Services in Dubai:  Secure Storage, Intelligent Fulfillment"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 1219,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/ecommerce",
+   "code": "200",
+   "kb": 30,
+   "ttfb": "0.365128",
+   "redir": "",
+   "title": "Ecommerce Fulfillment | Zajel",
+   "desc": "Connect your store to Zajel for order fulfillment, nationwide delivery, COD collection, an",
+   "canon": "http://localhost:3000/ecommerce",
+   "h1": [
+    "E-commerce Logistics Solutions: Delivery Built for Online Sellers"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 1259,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/projects",
+   "code": "200",
+   "kb": 23,
+   "ttfb": "0.364501",
+   "redir": "",
+   "title": "Project Logistics | Zajel",
+   "desc": "Oversized and project cargo logistics across the UAE — engineered routes, cleared permits,",
+   "canon": "http://localhost:3000/projects",
+   "h1": [
+    "Oversized &amp; Project Cargo Logistics UAE: Planned, Permitted, Delivered"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 799,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/business-solutions",
+   "code": "200",
+   "kb": 26,
+   "ttfb": "0.358148",
+   "redir": "",
+   "title": "Business Solutions | Zajel",
+   "desc": "Whether you&#x27;re fulfilling online orders or moving freight across borders, Zajel suppo",
+   "canon": "http://localhost:3000/business-solutions",
+   "h1": [
+    "Business Solutions — Logistics That Scales With You"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 1034,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/individual-solutions",
+   "code": "200",
+   "kb": 23,
+   "ttfb": "0.361898",
+   "redir": "",
+   "title": "Individual Solutions | Zajel",
+   "desc": "Whatever you&#x27;re sending, wherever it&#x27;s going — same day across the UAE, or inter",
+   "canon": "http://localhost:3000/individual-solutions",
+   "h1": [
+    "Individual Solutions — Personal Delivery, Handled Right"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 704,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/industry",
+   "code": "200",
+   "kb": 27,
+   "ttfb": "0.331738",
+   "redir": "",
+   "title": "Industry Logistics Solutions in the UAE | Zajel",
+   "desc": "Industry logistics solutions across the UAE shaped by your sector — from cold chain pharma",
+   "canon": "http://localhost:3000/industry",
+   "h1": [
+    "Industry Logistics Solutions in the UAE:  Shaped by Your Sector"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 1523,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/secure-solutions",
+   "code": "200",
+   "kb": 22,
+   "ttfb": "0.340603",
+   "redir": "",
+   "title": "Secure Solutions | Zajel",
+   "desc": "Dedicated, highly secure courier services relied upon by leading UAE government entities a",
+   "canon": "http://localhost:3000/secure-solutions",
+   "h1": [
+    "Secure Solutions"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 482,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/secure-gov",
+   "code": "200",
+   "kb": 17,
+   "ttfb": "0.373961",
+   "redir": "",
+   "title": "Government &amp; Institutional Logistics | Zajel",
+   "desc": "Secure, documented and compliant courier and logistics services for UAE government entitie",
+   "canon": "http://localhost:3000/secure-gov",
+   "h1": [
+    "Trusted Logistics for\nGovernment Entities"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 408,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/secure-id",
+   "code": "200",
+   "kb": 17,
+   "ttfb": "0.311075",
+   "redir": "",
+   "title": "Secure ID Delivery in the UAE | Zajel",
+   "desc": "Passports, Emirates ID cards and licences delivered across the UAE with recipient verifica",
+   "canon": "http://localhost:3000/secure-id",
+   "h1": [
+    "Identity Documents,\nDelivered With Certainty"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 396,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/secure-docs",
+   "code": "200",
+   "kb": 17,
+   "ttfb": "0.353907",
+   "redir": "",
+   "title": "Secure Document Courier in the UAE | Zajel",
+   "desc": "Legal and official documents moved across the UAE with strict chain-of-custody controls, t",
+   "canon": "http://localhost:3000/secure-docs",
+   "h1": [
+    "Legal &amp; Official Papers,\nHandled With Care"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 387,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/secure-mail",
+   "code": "200",
+   "kb": 16,
+   "ttfb": "0.335811",
+   "redir": "",
+   "title": "Secure Mail Service in the UAE | Zajel",
+   "desc": "Confidential correspondence sealed, tracked and delivered by hand to the named recipient a",
+   "canon": "http://localhost:3000/secure-mail",
+   "h1": [
+    "Confidential Mail,\nProtected End to End"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 384,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/send-shipment",
+   "code": "200",
+   "kb": 14,
+   "ttfb": "0.381484",
+   "redir": "",
+   "title": "Send a Shipment | Zajel",
+   "desc": "Book a domestic or international courier pickup in about two minutes. Doorstep collection ",
+   "canon": "http://localhost:3000/send-shipment",
+   "h1": [
+    "Send a shipment"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 243,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/track",
+   "code": "200",
+   "kb": 15,
+   "ttfb": "0.382284",
+   "redir": "",
+   "title": "Track Your Shipment | Zajel",
+   "desc": "Track your Zajel shipment with your AWB or mobile number and get real-time delivery update",
+   "canon": "http://localhost:3000/track",
+   "h1": [
+    "Track Your Shipment"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 260,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/quotation",
+   "code": "200",
+   "kb": 20,
+   "ttfb": "0.766069",
+   "redir": "",
+   "title": "Courier Rate Calculator | Zajel",
+   "desc": "Get an instant courier quote for domestic and international shipments from the UAE. Enter ",
+   "canon": "http://localhost:3000/quotation",
+   "h1": [
+    "Courier Rate Calculator"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 308,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/about",
+   "code": "200",
+   "kb": 31,
+   "ttfb": "1.213282",
+   "redir": "",
+   "title": "About Us | Zajel",
+   "desc": "Zajel Logistic Services — founded in Dubai in 2008, now a full logistics partner across ex",
+   "canon": "http://localhost:3000/about",
+   "h1": [
+    "About Zajel Logistic Services, Since 2008"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 1127,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/network",
+   "code": "200",
+   "kb": 26,
+   "ttfb": "0.364444",
+   "redir": "",
+   "title": "Our Logistics Network in the UAE | Zajel",
+   "desc": "Zajel&#x27;s logistics network spans 195 countries and 500+ destinations — connected cover",
+   "canon": "http://localhost:3000/network",
+   "h1": [
+    "Our Logistics Network  in the UAE"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 1184,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/careers",
+   "code": "200",
+   "kb": 28,
+   "ttfb": "0.318040",
+   "redir": "",
+   "title": "Careers | Zajel",
+   "desc": "Explore careers at Zajel. Join a UAE logistics team transforming how the country moves, po",
+   "canon": "http://localhost:3000/careers",
+   "h1": [
+    "Deliver Your Future\nwith Zajel"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 524,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/support",
+   "code": "200",
+   "kb": 16,
+   "ttfb": "0.389160",
+   "redir": "",
+   "title": "Customer Support | Zajel",
+   "desc": "Track a shipment, raise a support ticket or find answers about deliveries, pickups and ret",
+   "canon": "http://localhost:3000/support",
+   "h1": [
+    "How can we help?"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 355,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/faq",
+   "code": "200",
+   "kb": 43,
+   "ttfb": "0.327329",
+   "redir": "",
+   "title": "Shipping FAQ UAE | Freight &amp; Logistics Questions | Zajel",
+   "desc": "Answers to common shipping questions in the UAE: courier, air, sea and land freight, custo",
+   "canon": "http://localhost:3000/faq",
+   "h1": [
+    "Shipping FAQ UAE: Frequently Asked Questions on Freight and Logistics"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 4,
+   "words": 583,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/contact",
+   "code": "307",
+   "kb": 0,
+   "ttfb": "0.320291",
+   "redir": "https://zajel.com/support",
+   "title": "",
+   "desc": "",
+   "canon": "",
+   "h1": [],
+   "lang": "",
+   "hreflang": 0,
+   "jsonld": 0,
+   "words": 1,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/blog",
+   "code": "307",
+   "kb": 0,
+   "ttfb": "0.356974",
+   "redir": "https://zajel.com/#news",
+   "title": "",
+   "desc": "",
+   "canon": "",
+   "h1": [],
+   "lang": "",
+   "hreflang": 0,
+   "jsonld": 0,
+   "words": 1,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/ar",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.335021",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/en",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.347749",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/ar/about",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.359740",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/privacy-policy",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.317496",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/terms",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.536996",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/pdpl",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.328738",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/login",
+   "code": "200",
+   "kb": 14,
+   "ttfb": "0.358611",
+   "redir": "",
+   "title": "Sign in | Zajel",
+   "desc": "Sign in to Zajel with your mobile number to book shipments, save addresses and see your sh",
+   "canon": "http://localhost:3000/login",
+   "h1": [],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 222,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/AboutUs/Index",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.319844",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/Services/Moresrv",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.353091",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/Services/domestic",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.373175",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/Services/OtherServices",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.339614",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/Tracking/",
+   "code": "308",
+   "kb": 0,
+   "ttfb": "0.325950",
+   "redir": "https://zajel.com/Tracking",
+   "title": "",
+   "desc": "",
+   "canon": "",
+   "h1": [],
+   "lang": "",
+   "hreflang": 0,
+   "jsonld": 0,
+   "words": 1,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/Home/Index",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.316704",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/ContactUs/Index",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.317235",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  },
+  {
+   "path": "/some-missing-page-xyz",
+   "code": "404",
+   "kb": 14,
+   "ttfb": "0.397678",
+   "redir": "",
+   "title": "Page not found | Zajel",
+   "desc": "Zajel delivers same-day courier, international shipping, air, sea and land freight, custom",
+   "canon": "",
+   "h1": [
+    "This page has moved or doesn&#x27;t exist"
+   ],
+   "lang": "en",
+   "hreflang": 0,
+   "jsonld": 2,
+   "words": 262,
+   "arabic_chars": 0
+  }
+ ]
+}

@@ -15,6 +15,10 @@
  * stays the poster), one card at a time per list (a relay group), paused
  * while the card is hovered or focused, with the list's quiet Pause under
  * its lead. No hover zoom on a living cover (it would rescale the page).
+ * The pairing is liveImage()'s (src/lib/live-stills.ts), as on every other
+ * placement of a cover: a cover's own `live`, or a still known to show one
+ * page of a site we captured (Clarix's card is its BCA guide, which only
+ * that map pairs, so the hub left it still beside a scrolling DiYES).
  */
 import Image from "next/image";
 import Link from "@/components/ui/IntentLink";
@@ -24,7 +28,8 @@ import type { CaseStudy } from "@/content/case-studies";
 import { getService } from "@/content/services";
 import { MotionGroup } from "@/components/work-slider/MotionGroup";
 import { SiteScrollGroup } from "@/components/work-slider/SiteScrollGroup";
-import { captureFor, siteProps, type ClientSite } from "@/lib/work-slides";
+import type { ClientSite } from "@/lib/work-slides";
+import { liveImage } from "@/lib/live-stills";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { cn } from "@/lib/cn";
 import { Marker } from "./CaseChapters";
@@ -50,11 +55,11 @@ export function CaseList({
 }) {
   // odd count: the first story runs full width so the 2-up rows close even
   const feature = items.length > 2 && items.length % 2 === 1;
-  // living covers (captureFor applies the ZAJEL gate)
+  // living covers (liveImage resolves through captureFor / pageCapture, which apply the ZAJEL and hold gates)
   const live = new Map<string, ClientSite>();
   for (const cs of items) {
-    const cap = cs.cover.live ? captureFor({ caseStudy: cs.cover.live }) : undefined;
-    if (cap) live.set(cs.slug, siteProps(cap, "desktop"));
+    const l = liveImage(cs.cover);
+    if (l) live.set(cs.slug, l.site);
   }
   const rail = (
     <SwipeRail

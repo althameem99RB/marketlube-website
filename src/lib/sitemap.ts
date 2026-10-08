@@ -5,6 +5,8 @@
  * otherwise it is omitted (SEO-PRACTICES §5.2: never an invented date).
  */
 import { SITE_URL } from "@/lib/seo";
+import { pageUrl } from "@/lib/page-url";
+import type { VideoPage } from "@/lib/video-objects";
 
 export interface SitemapEntry {
   /** route path starting with "/" */
@@ -20,20 +22,62 @@ function esc(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 
-/** Absolute URL for a path ("/" → the bare origin, no trailing slash) */
-export function absoluteUrl(path: string) {
-  return `${SITE_URL}${path === "/" ? "" : path}`;
-}
-
 function node(tag: "url" | "sitemap", loc: string, lastmod?: string) {
   const mod = lastmod ? `\n    <lastmod>${esc(lastmod)}</lastmod>` : "";
   return `  <${tag}>\n    <loc>${esc(loc)}</loc>${mod}\n  </${tag}>`;
 }
 
-/** <urlset> document */
+/** <urlset> document; each <loc> from pageUrl (the homepage keeps its trailing slash) */
 export function urlset(entries: SitemapEntry[]): string {
-  const body = entries.map((e) => node("url", absoluteUrl(e.path), e.lastmod)).join("\n");
+  const body = entries.map((e) => node("url", pageUrl(e.path), e.lastmod)).join("\n");
   return `${XML_HEAD}\n<urlset ${NS}>\n${body}\n</urlset>\n`;
+}
+
+/** Google's video sitemap extension (developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps) */
+const VIDEO_NS = `xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"`;
+
+/** ISO 8601 duration → whole seconds ("PT1M15S" → 75), the video sitemap's unit; undefined when absent or unreadable */
+export function isoSeconds(duration: string | undefined): number | undefined {
+  const m = duration ? /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(duration) : null;
+  if (!m || duration === "PT") return undefined;
+  return Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Number(m[3] ?? 0);
+}
+
+/**
+ * The video sitemap (/sitemap-videos.xml): one <url> per page whose JSON-LD
+ * carries VideoObjects, one <video:video> per VideoObject, in the page's
+ * order. Every value is copied from the node the page itself states
+ * (src/lib/video-objects.ts), so the two never disagree: thumbnail_loc ←
+ * thumbnailUrl, title ← name, description, content_loc ← contentUrl,
+ * player_loc ← embedUrl (only when a node has one), duration ← duration in
+ * seconds (1 to 28800, else left out), publication_date ← uploadDate (a real
+ * day with India's zone). Tags in the schema's order; nothing invented.
+ */
+export function videoUrlset(pages: VideoPage[]): string {
+  const tag = (name: string, value: string | number | undefined) =>
+    value === undefined || value === "" ? "" : `\n      <video:${name}>${esc(String(value))}</video:${name}>`;
+  const body = pages
+    .map(({ path, videos }) => {
+      const films = videos
+        .map((v) => {
+          const sec = isoSeconds(v.duration);
+          return (
+            `    <video:video>` +
+            tag("thumbnail_loc", v.thumbnailUrl) +
+            tag("title", v.name) +
+            tag("description", v.description) +
+            tag("content_loc", v.contentUrl) +
+            tag("player_loc", v.embedUrl) +
+            tag("duration", sec !== undefined && sec >= 1 && sec <= 28800 ? sec : undefined) +
+            tag("publication_date", v.uploadDate) +
+            `\n    </video:video>`
+          );
+        })
+        .join("\n");
+      return `  <url>\n    <loc>${esc(pageUrl(path))}</loc>\n${films}\n  </url>`;
+    })
+    .join("\n");
+  return `${XML_HEAD}\n<urlset ${NS} ${VIDEO_NS}>\n${body}\n</urlset>\n`;
 }
 
 /** Newest date in a list, or undefined when none is known */

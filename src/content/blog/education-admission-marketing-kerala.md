@@ -16,7 +16,7 @@ industries: ["education"]
 
 Every Kerala institute knows the pattern. Results come out, the phones ring for three weeks, counsellors work until nine at night, and by the time the rush ends nobody can say which campaign filled which seat. The institutes that fill early are rarely the ones spending the most. They are the ones whose forms, CRM and follow-up rules were ready before the first enquiry arrived.
 
-This is the 90-day plan we use when running [marketing for colleges, schools and coaching centres](/industries/education): when to start, what to do in each 30-day block, how to set up a counsellor CRM and follow-up rules, and what your ads may claim.
+This is the 90-day plan we use when running [marketing for colleges, schools and coaching centres](/industries/education): when to start, what to do in each 30-day block, how to set up a counsellor CRM and follow-up rules, and what your ads may claim. For a coaching centre or academy planning channel by channel, our [coaching centre marketing strategy](/blog/coaching-centre-marketing-strategy) sits beside it.
 
 ## When does admission season start in Kerala?
 

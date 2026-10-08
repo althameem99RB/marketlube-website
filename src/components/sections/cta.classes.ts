@@ -19,5 +19,6 @@ const s: Readonly<Record<string, string>> = {
   askTag: "cta-askTag",
   card: "cta-card",
   in: "cta-in",
+  lead: "cta-lead",
 };
 export default s;

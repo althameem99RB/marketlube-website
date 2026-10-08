@@ -216,6 +216,16 @@ const DIM: Partial<Record<MediaKey, number>> = {
   proteinBillboard: 0.6,
   teaScooter: 0.62,
   teaSign: 0.6,
+  // Tejori's posts (7 Oct 2026), set from each post's mean brightness until checked by eye: the white
+  // ones rest like the white screens, the dark close-ups a little lighter (its two stat posts never
+  // reach the wall: work-slides.ts EXCLUDE)
+  tejoriSearchSolution: 0.76,
+  tejoriGoodbye: 0.74,
+  tejoriHidingScalp: 0.7,
+  tejoriGuys: 0.7,
+  tejoriFace: 0.56,
+  tejoriHairline: 0.55,
+  tejoriScalpStandard: 0.48,
 };
 
 /** Everything else by craft: screens are mostly white (a heavier veil, so they rest as low as the rest), films darker */

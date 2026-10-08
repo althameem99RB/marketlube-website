@@ -24,7 +24,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { caseStudies, getCaseStudy, type CaseStudy } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { getService } from "@/content/services";
-import { ORG_ID, SITE_URL, articleJsonLd, buildMetadata, isoDate } from "@/lib/seo";
+import { SITE_URL, articleJsonLd, buildMetadata } from "@/lib/seo";
+import { caseStudyVideoObjects } from "@/lib/video-objects";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -57,46 +58,6 @@ const shareImage = (cs: CaseStudy) =>
     : cs.hero.kind === "photo"
       ? undefined
       : `${SITE_URL}/case-studies/og/${cs.slug}.jpg`;
-
-/** seconds → ISO 8601 duration (22 → "PT22S", 75 → "PT1M15S") */
-const isoDuration = (sec: number) => {
-  const m = Math.floor(sec / 60);
-  const r = Math.round(sec % 60);
-  return `PT${m ? `${m}M` : ""}${r || !m ? `${r}S` : ""}`;
-};
-
-/**
- * VideoObject for each whole film that plays on the page (chapter `films`
- * with `full`: Bosq). Muted previews and ad cuts never get one (PRACTICES
- * §3): only a film a visitor can watch in full, with its real length and
- * first public upload date. The page's Article lists them as its `video`.
- */
-function filmNodes(cs: CaseStudy, path: string): Record<string, unknown>[] {
-  return cs.chapters
-    .flatMap((c) => c.films?.items ?? [])
-    .flatMap((r, n) =>
-      r.full
-        ? [
-            {
-              "@context": "https://schema.org",
-              "@type": "VideoObject",
-              "@id": `${SITE_URL}${path}#film-${n + 1}`,
-              name: `${cs.name}: ${r.title}`,
-              description: r.caption,
-              thumbnailUrl: `${SITE_URL}${r.poster}`,
-              contentUrl: r.full.src,
-              uploadDate: isoDate(r.full.uploadDate),
-              duration: isoDuration(r.full.seconds),
-              width: r.full.width,
-              height: r.full.height,
-              creator: { "@id": ORG_ID },
-              ...(cs.entity ? { about: { "@id": `${SITE_URL}${path}#client` } } : {}),
-              inLanguage: "en-IN",
-            },
-          ]
-        : [],
-    );
-}
 
 /**
  * The client as a full JSON-LD node (VONA: EducationalOrganization) when the
@@ -176,7 +137,8 @@ export default async function CaseStudyPage({ params }: Params) {
     { id: "credits", label: cs.features ? (/inside/i.test(cs.features.title) ? "Inside" : "Delivered") : "Credits" },
   ];
 
-  const films = filmNodes(cs, path);
+  // whole films (Bosq) as VideoObjects: src/lib/video-objects.ts, which also feeds the video sitemap
+  const films = caseStudyVideoObjects(cs, path);
   const jsonLd: object[] = [
     {
       ...articleJsonLd({

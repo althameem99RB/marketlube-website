@@ -11,11 +11,11 @@
  *
  * A website we built comes alive on its card (founder, 30 Sep 2026: "make
  * these creatives move animated, like website scrolling"): a card whose
- * project has a site capture (the stores today: Furnixr, The Healthy Sugar
- * Company) scrolls that site's own page over its still once the page has
- * loaded (LiveLayer; the still stays the poster and the alt text). One
- * SiteScrollGroup relay for the rail: one site scrolls at a time, the card
- * most in view (the one the rail has brought to the middle); the card under
+ * project has a site capture (the store: Furnixr) scrolls that site's own
+ * page over its still once the page has loaded (LiveLayer; the still stays
+ * the poster and the alt text). One SiteScrollGroup relay for the rail: one
+ * site scrolls at a time, the card most in view (the one the rail has
+ * brought to the middle); the card under
  * the pointer or keyboard focus scrolls its site at once, whoever's turn it
  * is, and rests at the end of the page until let go (founder, 2 Oct 2026:
  * "furnixr website when hovered is not scrolling on its own"); still under

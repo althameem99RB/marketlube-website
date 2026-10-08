@@ -3,15 +3,41 @@
  */
 
 /**
+ * The pointer's last two positions anywhere on the page (client px), from one capturing listener
+ * (it runs before any element's own): `px, py` is where the event before this one was.
+ */
+const ptr = { x: NaN, y: NaN, px: NaN, py: NaN, on: false };
+function trackPointer() {
+  if (ptr.on) return;
+  ptr.on = true;
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      ptr.px = ptr.x;
+      ptr.py = ptr.y;
+      ptr.x = e.clientX;
+      ptr.y = e.clientY;
+    },
+    { capture: true, passive: true },
+  );
+}
+
+/**
  * Mouse hover from the first real pointer MOVE over `el` (not pointerenter:
  * when the page scrolls an element under a resting cursor, Chrome fires
- * enter/over with no movement, and a mover would stop mid-scroll).
+ * enter/over with no movement, and a mover would stop mid-scroll). A move
+ * that didn't move doesn't count either: WebKit sends one as such a scroll
+ * ends (fix 20, 7 Oct 2026: scrolling down to the closing card with the
+ * pointer resting where its column or site tile came to a stop held them
+ * there until the pointer moved again).
  */
 export function onHover(el: HTMLElement, fn: (on: boolean) => void): () => void {
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  trackPointer();
   let on = false;
   const move = (e: PointerEvent) => {
     if (on || e.pointerType !== "mouse" || !fine.matches) return;
+    if (e.clientX === ptr.px && e.clientY === ptr.py) return;
     on = true;
     fn(true);
   };

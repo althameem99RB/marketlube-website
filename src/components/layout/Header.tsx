@@ -279,6 +279,30 @@ export function Header({
   const onLenis = useCallback((l: { scroll: number }) => onScrollY(l.scroll), [onScrollY]);
   const lenis = useLenis(onLenis);
 
+  /**
+   * The wordmark keeps href="/" (crawlers, new tabs, other pages: it goes home as before). Already on
+   * "/", a plain click was a no-op navigation (Clarity, 7 Oct 2026: dead clicks on it), so it now
+   * glides to the top through Lenis (a jump under reduced motion) and moves focus to the start of
+   * the page (main, focusable only for that moment), as a fresh load of the page would.
+   */
+  const homeClick = useCallback(
+    (e: ReactMouseEvent<HTMLAnchorElement>) => {
+      closeNow();
+      if (pathname !== "/" || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (lenis) lenis.scrollTo(0, { immediate: instant, force: true });
+      else window.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
+      const main = document.getElementById("main");
+      if (main) {
+        main.setAttribute("tabindex", "-1");
+        main.addEventListener("blur", () => main.removeAttribute("tabindex"), { once: true });
+        main.focus({ preventScroll: true });
+      }
+    },
+    [closeNow, pathname, lenis],
+  );
+
   // First paint (and back/forward restores) — one read on mount
   useEffect(() => {
     onScrollY(window.scrollY);
@@ -427,7 +451,7 @@ export function Header({
           <Link
             href="/"
             aria-label="Marketlube home"
-            onClick={closeNow}
+            onClick={homeClick}
             className="relative z-10 -mx-1 flex min-h-11 shrink-0 items-center rounded-lg px-1"
           >
             <Logo className={cn("text-[1.375rem] md:text-[1.5rem]", s.logo)} />

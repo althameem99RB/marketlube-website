@@ -2,6 +2,7 @@
 title: "Arabic-English Website Design: An RTL Checklist"
 description: "Arabic website design for Gulf businesses: separate URLs and hreflang, RTL markup, Arabic type, forms and numbers, plus a dated check of 22 UAE company sites."
 date: "2026-10-07"
+updated: "2026-10-07"
 category: "websites-and-ecommerce"
 tags: ["arabic", "rtl", "bilingual-website", "web-design", "uae", "gcc"]
 keyword: "arabic website design"
@@ -13,7 +14,7 @@ industries: []
 
 > **Quick answer:** A good Arabic-English website gives each language its own URL, links the pair with hreflang, and sets lang="ar" and dir="rtl" on the html element of every Arabic page. The layout then mirrors through CSS logical properties, the Arabic type is chosen and spaced for Arabic rather than borrowed from English, and a native writer produces the copy. In our check of 22 large UAE company websites on 4 October 2026, only 7 got all four of those markup basics right.
 
-Full disclosure: we [design and build websites for businesses in India and the GCC](/services/web-development), including English and Arabic sites with right-to-left layouts. Our published Arabic work so far is design, such as the bilingual identity we made for Tea Today, a tea café brand in the GCC; the new website we designed and built for [ZAJEL](/case-studies/zajel), a Dubai courier, is designed for English and Arabic and launches soon. We don't write Arabic copy ourselves, and neither does this guide: it describes how the pages should work and leaves the words to native writers.
+Full disclosure: we [design and build websites for businesses in India and the GCC](/services/web-development). Our published Arabic work so far is design, such as the bilingual identity we made for Tea Today, a tea café brand in the GCC; the new website we designed and built for [ZAJEL](/case-studies/zajel), a Dubai courier, is live at zajel.com in English, with no Arabic version yet. We don't write Arabic copy ourselves, and neither does this guide: it describes how the pages should work and leaves the words to native writers.
 
 It is written for owners, marketing heads and developers planning a bilingual site for the UAE, Saudi Arabia or the wider Gulf. Every technical rule links to the standard or guide it comes from, read on 4 October 2026.
 
@@ -161,3 +162,7 @@ Both are in use. Apple's design guidelines note that Arabic text may use either,
 ## Build both directions from the start
 
 A bilingual site costs less when right-to-left is designed in from the first wireframe than when it's mirrored at the end. If you're planning one, [tell us about your audiences and markets](/contact) and we'll show you how we'd structure the URLs, layouts and type, and which parts need a native Arabic writer. You can also see how we plan [campaigns and creative across the GCC](/digital-marketing-agency-gcc).
+
+## Changelog
+
+- 2026-10-07: ZAJEL's new website is now live at zajel.com, in English only, so the disclosure no longer says it launches soon or that it is designed for Arabic, and no longer says we build Arabic sites: our published Arabic work is design.

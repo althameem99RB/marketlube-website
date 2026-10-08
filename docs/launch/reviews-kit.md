@@ -104,7 +104,7 @@ Only for websites we designed and built, and only after the final handover (neve
 Hi <first name>, now that the site is live and handed over: would you be happy for us to add a small "Website by Marketlube" line in the footer, linking to our home page? You can choose whether the link is a normal link or a nofollow one, and you can remove it any time. Completely fine to say no.
 ```
 - Anchor: the brand only ("Marketlube" or "Website by Marketlube"), linking to `https://marketlube.in/`. Never a keyword anchor.
-- Sites this can apply to: the ones the case studies record as our design and build (Luxart Builders already carries a credit, Yesjay, Clarix Education, DiYES's admissions page, The Healthy Sugar Company, Furnixr, Xale). **Never** VONA's, Big Deals', Hiline's current or Bosq's websites: they are not ours.
+- Sites this can apply to: the ones the case studies record as our design and build (Luxart Builders already carries a credit, Yesjay, Clarix Education, DiYES's admissions page, Furnixr, Xale). **Never** VONA's, Big Deals', Hiline's current or Bosq's websites, or The Healthy Sugar Company's WooCommerce store (we built its first store, on Shopify, and gave inputs on this one; founder, 7 Oct 2026): they are not ours.
 - Log the answer in `reviews-log.csv` (type `footer-credit`).
 
 ## 6. Who to ask first (input needed: the client list with WhatsApp contacts)

@@ -15,6 +15,7 @@ import { ownStats } from "@/content/stats";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
+import { cityPages } from "@/content/city-pages";
 import { realProjects } from "@/content/projects/real";
 import { caseStudies } from "@/content/case-studies";
 import { brandStudies, brandStudyPath } from "@/content/brand-studies";
@@ -22,6 +23,7 @@ import { realStores } from "@/content/showcase/ecommerce";
 import { getAllPosts } from "@/lib/blog";
 import { indexableUrls } from "@/lib/indexable";
 import { SITE_URL } from "@/lib/seo";
+import { pageUrl } from "@/lib/page-url";
 import { aed, countWord, inr } from "@/lib/price";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -30,7 +32,7 @@ export const dynamic = "force-static";
 export const revalidate = 3600;
 
 const link = (name: string, path: string, note?: string) =>
-  `- [${name}](${SITE_URL}${path === "/" ? "" : path})${note ? `: ${note}` : ""}`;
+  `- [${name}](${pageUrl(path)})${note ? `: ${note}` : ""}`;
 
 export function GET() {
   const listed = new Set(indexableUrls().map((u) => u.path));
@@ -66,6 +68,8 @@ export function GET() {
   const marketLines = [
     link(`${site.address.city} (${site.address.locality}) head office`, "/", "Digital marketing agency in Calicut; our office is at HiLITE Business Park."),
     ...locations.filter((l) => ok(`/${l.slug}`)).map((l) => link(l.city, `/${l.slug}`, l.summary)),
+    // city-service pages (the Calicut web page): listed only while their proof gate holds
+    ...cityPages.filter((c) => ok(`/${c.slug}`)).map((c) => link(c.navLabel, `/${c.slug}`, c.summary)),
   ];
   const workLines = realProjects
     .filter((p) => ok(`/work/${p.slug}`))

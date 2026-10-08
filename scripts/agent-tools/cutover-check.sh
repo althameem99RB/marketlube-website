@@ -42,7 +42,10 @@ h=$(head1 "$B/"); s=$(status "$h"); x=$(header "$h" x-robots-tag)
 if [ "$s" = 200 ] && [ -z "$x" ]; then pass "#4 $B/ → 200, no X-Robots-Tag"; else fail "#4 $B/ → $s ${x:+X-Robots-Tag: $x} (want 200 and no X-Robots-Tag)"; fi
 home=$(body "$B/")
 canon=$(printf '%s' "$home" | grep -o '<link rel="canonical"[^>]*>' | head -1)
-case "$canon" in *"href=\"$B\""*|*"href=\"$B/\""*) pass "#4b canonical $canon";; *) fail "#4b canonical is '${canon:-missing}' (want href=\"$B\")";; esac
+# the homepage keeps its trailing slash (src/lib/page-url.ts): Google chose $B/ as its canonical (GSC, 7 Oct 2026)
+case "$canon" in *"href=\"$B/\""*) pass "#4b canonical $canon";; *) fail "#4b canonical is '${canon:-missing}' (want href=\"$B/\")";; esac
+og=$(printf '%s' "$home" | grep -o '<meta property="og:url" content="[^"]*"' | head -1)
+case "$og" in *"content=\"$B/\""*) pass "#4c og:url $og";; *) fail "#4c og:url is '${og:-missing}' (want content=\"$B/\")";; esac
 
 # 5. robots.txt
 h=$(head1 "$B/robots.txt"); s=$(status "$h"); t=$(header "$h" content-type); r=$(body "$B/robots.txt")
@@ -60,7 +63,7 @@ if [ -z "$children" ]; then fail "#6 $B/sitemap.xml has no <loc> (not a sitemap 
     allurls="$allurls
 $(grep -o '<loc>[^<]*</loc>' /tmp/cutover-sm.$$ | sed 's/<[^>]*>//g')"
   done; rm -f /tmp/cutover-sm.$$
-  total=$(printf '%s\n' "$allurls" | grep -c .); off=$(printf '%s\n' "$allurls" | grep . | grep -vc "^$B/\|^$B\$")
+  total=$(printf '%s\n' "$allurls" | grep -c .); off=$(printf '%s\n' "$allurls" | grep . | grep -vc "^$B/")
   if [ "$bad" = 0 ] && [ "$off" = 0 ]; then pass "#6 sitemaps: $n children all 200, $total URLs, all on $B"; else fail "#6 sitemaps: $bad child(ren) not 200, $off of $total URLs not on $B"; fi
 fi
 

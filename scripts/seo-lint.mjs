@@ -40,6 +40,17 @@
  *   ran may be listed before it has a page: it renders on first request)
  *   · LIVE only (BRIEF A1): no concept project, placeholder testimonial,
  *   placeholder opening or concept store in any HTML.
+ *   · root-url (src/lib/page-url.ts): every page's canonical and og:url is
+ *   its own URL in the one form, the homepage as "https://marketlube.in/"
+ *   with its slash and every other path without one; no JSON-LD value, no
+ *   sitemap <loc> and no llms.txt link is the bare origin (Google chose the
+ *   slash form as the homepage canonical, 7 Oct 2026).
+ *   · video sitemap (/sitemap-videos.xml, src/lib/sitemap.ts videoUrlset):
+ *   its pages are exactly the indexable pages with VideoObject JSON-LD, all
+ *   in the other sitemaps; each page's <video:video> entries equal its
+ *   VideoObjects one for one (title, description, thumbnail, file, seconds,
+ *   date); thumbnails and files are absolute https URLs on marketlube.in or
+ *   Cloudinary, and robots.txt disallows none of them.
  *
  * Review mode: the root layout marks every page "noindex, nofollow"; a
  * page's OWN noindex (below its proof gate) renders as "noindex, follow"
@@ -57,6 +68,8 @@ const argDir = process.argv.indexOf("--dir");
 const NEXT_DIR = path.resolve(ROOT, argDir > -1 ? process.argv[argDir + 1] : ".next");
 const APP = path.join(NEXT_DIR, "server", "app");
 const SITE = "https://marketlube.in";
+/** A page's URL in the site's one form (src/lib/page-url.ts): the homepage keeps its trailing slash */
+const pageUrlOf = (p) => (p === "/" ? `${SITE}/` : `${SITE}${p}`);
 const SUFFIX = " | Marketlube";
 const LIVE = computeIsLive(process.env);
 
@@ -162,7 +175,12 @@ const sitemapIndex = body("sitemap.xml.body");
 if (!sitemapIndex) fail("sitemap", "/sitemap.xml", "not prerendered");
 const childNames = sitemapIndex ? urlsIn(sitemapIndex).map((u) => u.replace(/^\//, "")) : [];
 const sitemap = new Map(); // path → child
+// the video sitemap repeats pages the other children list, with video details: checked on its own below
+const VIDEO_CHILD = "sitemap-videos.xml";
+const videoXml = childNames.includes(VIDEO_CHILD) ? body(`${VIDEO_CHILD}.body`) : undefined;
+if (childNames.includes(VIDEO_CHILD) && !videoXml) fail("sitemap", `/${VIDEO_CHILD}`, "listed in the index but not prerendered");
 for (const child of childNames) {
+  if (child === VIDEO_CHILD) continue;
   const xml = body(`${child}.body`);
   if (!xml) {
     fail("sitemap", `/${child}`, "listed in the index but not prerendered");
@@ -536,6 +554,14 @@ for (const [p, pg] of pages) {
   // hreflang
   if (/<link[^>]+hreflang=/i.test(html)) fail("hreflang", p, "hreflang link present (KEYWORDS §2: none on .in until the .ae pairs)");
 
+  // canonical and og:url: the page's own URL in the one form (page-url.ts; the homepage with its slash)
+  const canonical = /<link rel="canonical" href="([^"]*)"/i.exec(html)?.[1];
+  const ogUrl = /<meta property="og:url" content="([^"]*)"/i.exec(html)?.[1];
+  if (canonical === undefined) {
+    if (indexable) fail("root-url", p, "no canonical link");
+  } else if (decode(canonical) !== pageUrlOf(p)) fail("root-url", p, `canonical ${decode(canonical)} (want ${pageUrlOf(p)})`);
+  if (ogUrl !== undefined && decode(ogUrl) !== pageUrlOf(p)) fail("root-url", p, `og:url ${decode(ogUrl)} (want ${pageUrlOf(p)})`);
+
   // gmail
   if (/@gmail/i.test(html)) fail("gmail", p, "a Gmail address in the HTML (public email is hello@marketlube.in)");
 
@@ -574,6 +600,9 @@ for (const [p, pg] of pages) {
       for (const n of data["@graph"]) if (n && n["@id"]) siteGraphIds.add(n["@id"]);
     }
     visit(data, true);
+    const bare = (v) =>
+      Array.isArray(v) ? v.some(bare) : v && typeof v === "object" ? Object.values(v).some(bare) : v === SITE;
+    if (bare(data)) fail("root-url", p, `JSON-LD states the homepage as the bare "${SITE}" (want "${SITE}/")`);
   }
   if (!graphSeen) fail("json-ld", p, "site graph (@graph with /#organization) missing");
   for (const r of refs) if (!declared.has(r)) fail("json-ld", p, `@id reference ${r} is not declared on the page`);
@@ -622,6 +651,93 @@ if (exists(manifestFile)) {
   }
 }
 
+/* ———————————————— checks: video sitemap ———————————————— */
+
+/** ISO 8601 duration → seconds ("PT1M15S" → 75), as src/lib/sitemap.ts isoSeconds */
+const isoSec = (d) => {
+  const m = typeof d === "string" ? /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d) : null;
+  return m && d !== "PT" ? Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Number(m[3] ?? 0) : undefined;
+};
+/** Every VideoObject in a page's JSON-LD, in document order */
+function pageVideoObjects(html) {
+  const out = [];
+  const walkLd = (n) => {
+    if (Array.isArray(n)) return n.forEach(walkLd);
+    if (!n || typeof n !== "object") return;
+    if (n["@type"] === "VideoObject") out.push(n);
+    Object.values(n).forEach(walkLd);
+  };
+  for (const [, raw] of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      walkLd(JSON.parse(raw));
+    } catch {
+      /* reported by the JSON-LD check */
+    }
+  }
+  return out;
+}
+const robotsTxt = body("robots.txt.body") ?? "";
+const disallowed = [...robotsTxt.matchAll(/^Disallow:\s*(\S+)/gim)].map((m) => m[1]);
+const VIDEO_HOSTS = new Set(["marketlube.in", "res.cloudinary.com"]);
+const videoPagesInBuild = [...pages].filter(([, pg]) => !pageNoindex(pg.robots) && pg.html.includes('"VideoObject"'));
+if (videoPagesInBuild.length && !videoXml) fail("video-sitemap", "/sitemap.xml", `no ${VIDEO_CHILD} in the index, but ${videoPagesInBuild.map(([p]) => p).join(", ")} carry VideoObject`);
+if (videoXml) {
+  if (!videoXml.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"'))
+    fail("video-sitemap", `/${VIDEO_CHILD}`, "no xmlns:video namespace (http://www.google.com/schemas/sitemap-video/1.1)");
+  const listed = new Map(); // path → [{ field: value }]
+  for (const [, block] of videoXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const u = urlsIn(`<loc>${/<loc>([^<]+)<\/loc>/.exec(block)?.[1] ?? ""}</loc>`)[0];
+    if (listed.has(u)) fail("video-sitemap", u, "listed twice");
+    listed.set(
+      u,
+      [...block.matchAll(/<video:video>([\s\S]*?)<\/video:video>/g)].map(([, v]) =>
+        Object.fromEntries([...v.matchAll(/<video:([a-z_]+)>([^<]*)<\/video:\1>/g)].map(([, k, val]) => [k, decode(val)])),
+      ),
+    );
+  }
+  for (const [p] of videoPagesInBuild) if (!listed.has(p)) fail("video-sitemap", p, `carries VideoObject JSON-LD but is not in ${VIDEO_CHILD}`);
+  for (const [u, entries] of listed) {
+    const pg = pages.get(u);
+    if (!pg) {
+      fail("video-sitemap", u, "no prerendered page");
+      continue;
+    }
+    if (!sitemap.has(u)) fail("video-sitemap", u, "not in the page sitemaps (a video page must be indexable and listed)");
+    const nodes = pageVideoObjects(pg.html);
+    if (nodes.length !== entries.length) fail("video-sitemap", u, `${entries.length} <video:video> but ${nodes.length} VideoObjects on the page`);
+    nodes.slice(0, entries.length).forEach((n, i) => {
+      const e = entries[i];
+      const want = {
+        thumbnail_loc: n.thumbnailUrl,
+        title: n.name,
+        description: n.description,
+        content_loc: n.contentUrl,
+        player_loc: n.embedUrl,
+        duration: isoSec(n.duration) === undefined ? undefined : String(isoSec(n.duration)),
+        publication_date: n.uploadDate,
+      };
+      for (const [k, v] of Object.entries(want))
+        if ((e[k] ?? undefined) !== (v ?? undefined)) fail("video-sitemap", u, `film ${i + 1} ${k}: sitemap "${e[k] ?? ""}" ≠ JSON-LD "${v ?? ""}"`);
+      if (!e.content_loc && !e.player_loc) fail("video-sitemap", u, `film ${i + 1}: neither content_loc nor player_loc`);
+      if (e.content_loc && e.content_loc === pageUrlOf(u)) fail("video-sitemap", u, `film ${i + 1}: content_loc is the page itself`);
+      if ((e.description ?? "").length > 2048) fail("video-sitemap", u, `film ${i + 1}: description over 2048 characters`);
+      for (const k of ["thumbnail_loc", "content_loc", "player_loc"]) {
+        if (!e[k]) continue;
+        let url;
+        try {
+          url = new URL(e[k]);
+        } catch {
+          fail("video-sitemap", u, `film ${i + 1} ${k} is not an absolute URL: ${e[k]}`);
+          continue;
+        }
+        if (url.protocol !== "https:" || !VIDEO_HOSTS.has(url.host)) fail("video-sitemap", u, `film ${i + 1} ${k} not https on ${[...VIDEO_HOSTS].join(" or ")}: ${e[k]}`);
+        if (url.host === "marketlube.in" && disallowed.some((d) => url.pathname.startsWith(d))) fail("video-sitemap", u, `film ${i + 1} ${k} is disallowed by robots.txt: ${url.pathname}`);
+      }
+    });
+  }
+  notes.push(`video sitemap: ${listed.size} pages, ${[...listed.values()].reduce((a, e) => a + e.length, 0)} films`);
+}
+
 // llms.txt lists only indexable URLs
 for (const m of llms.matchAll(/\]\((https:\/\/marketlube\.in[^)\s]*)\)/g)) {
   const u = m[1].replace(SITE, "").split("#")[0] || "/";
@@ -629,6 +745,9 @@ for (const m of llms.matchAll(/\]\((https:\/\/marketlube\.in[^)\s]*)\)/g)) {
   if (!sitemap.has(u)) fail("llms", u, "linked from llms.txt but not in the sitemaps");
 }
 if (/@gmail/i.test(llms)) fail("gmail", "/llms.txt", "a Gmail address");
+if (llms.includes(`](${SITE})`)) fail("root-url", "/llms.txt", `links the homepage as the bare "${SITE}" (want "${SITE}/")`);
+for (const child of childNames)
+  if ((body(`${child}.body`) ?? "").includes(`<loc>${SITE}</loc>`)) fail("root-url", `/${child}`, `<loc>${SITE}</loc> (want ${SITE}/)`);
 for (const [where, text] of [
   ["/llms.txt", llms],
   ["/manifest.webmanifest", body("manifest.webmanifest.body") ?? ""],

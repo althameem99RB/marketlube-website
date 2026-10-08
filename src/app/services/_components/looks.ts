@@ -202,12 +202,12 @@ const RB_REPORTS = rb("reports", "ReelsBuddy sales reports screen with deals and
 const RB_BOARD = rb("projects-board", "ReelsBuddy projects board with scripting cards by stage", "projects board");
 const RB_HIRING = rb("hiring", "ReelsBuddy hiring screen listing applications by role", "hiring tracker");
 const RB_LEADS = rb("leads", "ReelsBuddy leads screen on its own platform", "leads");
-const THSC_HOME = file(
-  "/work/ecommerce/site-the-healthy-sugar-company-desktop.webp",
-  "The Healthy Sugar Company online store homepage",
-  "The Healthy Sugar Company",
-  "online store",
-);
+/**
+ * Furnixr's store, which we built (founder-reported). The Healthy Sugar Company's store pictures never
+ * show here: they are its WooCommerce store, which is not our build (founder, 7 Oct 2026: we built its
+ * first store, on Shopify, and gave inputs on this one)
+ */
+const FURNIXR_HOME = file("/work/ecommerce/site-furnixr-desktop.webp", "Furnixr furniture store homepage", "Furnixr", "online store");
 /** Luxart Builders: the website we designed and built (its case study) */
 const LUXART_SITE = file(
   "/case-studies/luxart/luxart-site-home-1440.webp",
@@ -438,22 +438,22 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     tone: "green",
     word: "cart",
     wall: [
-      THSC_HOME,
+      FURNIXR_HOME,
       md("proteinTablet", "store on a tablet", "Proteinuts"),
       file("/work/ecommerce/site-furnixr-mobile.webp", "Furnixr online store on a phone", "Furnixr", "store on a phone"),
       WORD,
     ],
     gallery: [
-      file("/work/ecommerce/site-furnixr-desktop.webp", "Furnixr furniture store homepage", "Furnixr", "online store"),
       file(
-        "/work/ecommerce/site-the-healthy-sugar-company-product-mobile.webp",
-        "The Healthy Sugar Company product page on a phone",
-        "The Healthy Sugar Company",
-        "product page",
+        "/work/ecommerce/site-furnixr-collection-desktop.webp",
+        "Furnixr footstools and pouffes collection page with filters",
+        "Furnixr",
+        "collection page",
       ),
+      file("/work/ecommerce/site-furnixr-product-mobile.webp", "Furnixr chair product page on a phone", "Furnixr", "product page"),
       md("proteinMobile", "mobile store", "Proteinuts"),
     ],
-    cover: THSC_HOME,
+    cover: FURNIXR_HOME,
     caseStudy: null,
   },
   "ui-ux-design": {

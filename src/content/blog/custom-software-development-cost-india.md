@@ -92,7 +92,7 @@ We don't publish what our builds cost, but we can show what two of them contain,
 | Modules | Enquiry-to-enrolment pipeline with one deal per university application; tracks for loans, visas, scholarships and housing; a document vault with stage rules | Leads and sales CRM with quotations; production board with one card per sold video; accounts ledger; HR and hiring with attendance; reports |
 | Connections | Meta lead ads with daily ad-spend sync, website forms, a WhatsApp Cloud API inbox, call logs and recordings from counsellors' Android phones | One-tap calls and WhatsApp from records; WhatsApp-ready summaries and share links |
 | Control and reports | Five-level access by stage, branch and field; 26 automation actions, retried and logged; a report builder; Xale AI answering from your own data in Malayalam or English | Roles and permissions; configurable statuses and catalogues; daily, weekly and monthly like-for-like reports with PDF or sheet export |
-| Scale | 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026) | 500+ videos a month (ReelsBuddy's own figure); 5,408 leads and 706 job applications in the ERP, read from its dashboards on 28 September 2026 |
+| Scale | 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026) | 3,000+ videos so far (reported by our team, October 2026); 5,408 leads and 706 job applications in the ERP, read from its dashboards on 28 September 2026 |
 
 What the anatomy tells you about cost:
 

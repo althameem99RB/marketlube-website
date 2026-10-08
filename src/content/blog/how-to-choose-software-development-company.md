@@ -2,6 +2,7 @@
 title: "How to Choose a Software Development Company in Kerala"
 description: "How to choose a software development company in Kerala: 15 questions to ask, the proof to check, red flags, and contract clauses that keep your code yours."
 date: "2026-10-07"
+updated: "2026-10-07"
 category: "playbooks"
 tags: ["vendor-selection", "custom-software", "kerala", "checklist", "contracts"]
 keyword: "how to choose a software development company"
@@ -27,7 +28,7 @@ Designs show what a team can draw. Software with real users shows what it can sh
 
 - **Xale CRM**, made by Xale Private Limited in Kozhikode and built by the team behind Marketlube, reports 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026). The [Xale case study](/case-studies/xale) shows what is inside.
 - **ReelsBuddy's ERP**, which we built for ReelsBuddy, a Marketlube company, showed 5,408 leads handled and 706 job applications on its dashboards when we read them on 28 September 2026 ([ReelsBuddy case study](/case-studies/reelsbuddy)).
-- **ZAJEL's customs portal**, where the Dubai courier's clients handle their customs documents, is live and linked from zajel.com as Customs Submission (checked 30 September 2026). We designed it and supported its development ([ZAJEL case study](/case-studies/zajel)).
+- **ZAJEL's customs portal**, where the Dubai courier's clients handle their customs documents, is live (checked 7 October 2026). We designed it and supported its development ([ZAJEL case study](/case-studies/zajel)).
 
 ### Ownership you get in writing
 
@@ -163,3 +164,7 @@ A freelancer can suit a small, well-defined tool. A company suits software that 
 ## Use the checklist on anyone, including us
 
 If you are shortlisting software companies, we are happy to be one of three and to answer all 15 questions in writing. [Tell us what the software needs to do](/contact) and we will reply with a first-version scope, the people who would build it and the terms above. Before that, you can read how we built [Xale](/case-studies/xale) and the [ReelsBuddy ERP](/case-studies/reelsbuddy).
+
+## Changelog
+
+- 2026-10-07: The ZAJEL customs portal line no longer says the portal is linked from zajel.com, because the new zajel.com has no such link. The portal itself is live (checked 7 October 2026).

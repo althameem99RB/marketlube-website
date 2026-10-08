@@ -129,32 +129,48 @@ export const industriesPart1: Industry[] = [
   },
 
   /* ———————————————————————— Education ———————————————————————— */
+  /*
+   * 7 Oct 2026 (founder: "best academy marketing agency in kerala, lets try to rank on this keyword too"):
+   * this page owns the singular "best ... agency" query (SEO-KEYWORDS §0 rule 1), so "Academy" joins the
+   * title, the H1 names schools, colleges and academies (keeping "Education marketing agency in Kerala"
+   * verbatim), and the capsule, a fifth challenge and two hiring FAQs tell the founder's story: one team for
+   * creatives and video, websites and landing pages, Meta and Google ads and SEO, with the enquiries in Xale.
+   * The how-to intent ("coaching centre marketing strategy") is E6's, linked from the challenge and an FAQ.
+   * Plan, evidence and the map of who owns what: docs/research/academy-marketing-plan.md.
+   */
   {
     slug: "education",
     name: "Education",
     icon: "GraduationCap",
-    short: "Admission leads and full batches for schools, academies and study-abroad firms.",
+    short: "Admissions for schools, academies, coaching centres and study-abroad firms.",
     keyword: "education marketing agency Kerala",
-    title: "Education Marketing Agency in Kerala",
+    title: "Education & Academy Marketing Agency in Kerala",
     metaDescription:
-      "Education marketing for Kerala schools, design schools and study-abroad consultancies: admission ads, a counselling CRM and reels that fill every batch.",
-    h1: "Education marketing agency in Kerala for admissions and intakes",
+      "Education and academy marketing agency in Kerala: videos, ads, websites and SEO from one team, with enquiries in Xale, the CRM our team built. Plan your intake.",
+    h1: "Education marketing agency in Kerala for schools, colleges and academies",
     tagline: "Education.",
     summary:
-      "Marketlube is an education marketing agency in Calicut filling admissions for schools, design schools, college-guidance brands, study-abroad consultancies and online academies across Kerala and India. We time admission campaigns to results and intakes, follow up every enquiry in a counselling CRM, and make video that parents trust.",
+      "Marketlube is an education and academy marketing agency in Calicut for schools, colleges, academies, coaching centres and study-abroad consultancies across Kerala and India. One team makes the creatives and videos, builds the website and landing pages, runs Meta and Google ads and SEO, and puts every enquiry in Xale, the AI-powered CRM built by the team behind Marketlube, or in the CRM you already use. We time campaigns to results and intakes, and judge them by admissions, not clicks.",
+    // the academy rewrite above (title, H1, capsule, the fifth challenge, two FAQs, video production)
+    updated: "2026-10-07",
     challenges: [
       { title: "Admissions happen in narrow windows", body: "Plus-two, NEET and KEAM results land between May and July, and study-abroad demand bunches months ahead of the September and January intakes. Miss the window and a year of leads goes to whoever was already running." },
       { title: "Two buyers, one decision", body: "The student scrolls Reels. The parent, often working in the Gulf, pays the fee and asks about results, hostels and refunds. Creative that speaks to only one of them stalls at the counselling desk." },
       { title: "Counsellors drown in weak enquiries", body: "Cheap lead forms bring in class-eight students asking about MBBS abroad, and wrong numbers. Without scoring and a CRM, counsellors call the easiest leads, not the best ones." },
       { title: "Claims now carry legal risk", body: "The CCPA's 2024 coaching guidelines ban misleading claims about selections, ranks and job guarantees, and require written consent from toppers after they qualify. The old rank-banner playbook needs a rethink." },
+      {
+        title: "Five vendors, nobody owns the enquiry",
+        body: "The poster designer, the reel maker, the ad agency, the web developer and the CRM vendor each report their own number. When the ad promises one batch and the page shows another, or enquiries wait in a sheet nobody owns, no one answers for the admission. The fix is one plan for every channel.",
+        link: { text: "one plan for every channel", href: "/blog/coaching-centre-marketing-strategy" },
+      },
     ],
     solutions: [
       { title: "Result-timed admission campaigns", body: "Meta and Google campaigns that start before results day, with separate audiences for students, Kerala parents and Gulf parents, and forms that ask course, year and budget.", service: "performance-marketing" },
       { title: "Webinar and seminar funnels", body: "Free counselling webinars and city seminars in Calicut, Kochi and Thrissur, plus Gulf sessions for NRI families. They turn cold audiences into booked counselling slots.", service: "performance-marketing" },
-      { title: "Counselling CRM", body: "Lead scoring, assignment by course and language, WhatsApp follow-ups and a pipeline from enquiry to fee paid, so no counsellor cherry-picks and no lead is forgotten.", service: "crm-development" },
+      { title: "Counselling CRM", body: "Every enquiry lands in Xale, the CRM built by the team behind Marketlube, or in the CRM you already run: handed to a counsellor at the right centre, followed up on WhatsApp and calls, and tracked from enquiry to fee paid, so no lead is forgotten.", service: "crm-development" },
       { title: "Faculty-led reels", body: "Teachers and counsellors explain exam patterns, visa steps and OET scores in 45 seconds, in Malayalam and English. Video like this builds trust before the first call.", service: "social-media-marketing" },
       { title: "Search for course and country", body: "Pages that answer 'study in Germany from Kerala', 'OET coaching Calicut' or 'NEET repeat batch fees', keeping enquiries coming between paid campaigns.", service: "seo" },
-      { title: "Admission-ready websites", body: "Course pages with fees, batch dates and an application flow that works on a parent's phone in Riyadh, tracked from first visit to fee paid.", service: "web-development" },
+      { title: "Admission-ready websites", body: "Course pages with fees, batch dates and an application flow that works on a parent's phone in Riyadh, plus a landing page for each course or batch that says what its ad promised, tracked from first visit to fee paid.", service: "web-development" },
     ],
     playbook: [
       { title: "Map the calendar", body: "Result dates, exam windows and intake deadlines for every course, so budget peaks when decisions are made, not after." },
@@ -168,13 +184,26 @@ export const industriesPart1: Industry[] = [
       { value: "6–9 months", label: "lead window we plan before each study-abroad intake" },
     ],
     faqs: [
+      // hiring questions (no FAQPage markup): the academy scope and the one-team offer, 7 Oct 2026
+      {
+        question: "Do you market academies and coaching centres too?",
+        answer: "Yes. Our published education work covers an online academy (TasHeel Moral Academy), a new design school (VONA School of Design), a college-guidance brand (Clarix Education), a study-abroad consultancy (Skymark Education) and a Cambridge school (DiYES International). For coaching centres and skill academies, from entrance and PSC coaching to OET, IELTS, German, ACCA and aviation courses, the plan runs to each exam's calendar and each batch's start date.",
+        link: { text: "coaching centres and skill academies", href: "/blog/coaching-centre-marketing-strategy" },
+      },
+      {
+        // Xale's figures in the fixed wording (FOUNDER-CHECKLIST R15-28); its Google result as the 7 Oct
+        // screenshot supports it (scrolled: no position, no place; docs/research/ranking-evidence/2026-10-07)
+        question: "What does one team handle, and where do the enquiries go?",
+        answer: "Creatives and short videos, the website and a landing page for each course or batch, Meta and Google ads, SEO, and the CRM the enquiries land in. That CRM is usually Xale, built by the team behind Marketlube: 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), and VONA's leads were managed in it. In our founder's own Google search on 7 Oct 2026, Xale's academy CRM page was on the first page for “best academy crm”, the first result after the sponsored one. Already on another CRM? We connect your ads and forms to it.",
+        link: { text: "on the first page for “best academy crm”", href: "/case-studies/xale" },
+      },
       { question: "When should we start admission campaigns?", answer: "Before the results, not after. For plus-two and entrance coaching, awareness starts in March and April and lead campaigns peak from results day through July. Study-abroad consultancies should start six to nine months before the September and January intakes, and language academies run all year with pushes before exam dates.", informational: true },
       { question: "Can we advertise our toppers and results?", answer: "Carefully. Under the CCPA's 2024 guidelines on coaching ads, you need the student's written consent taken after they've qualified, and the ad must disclose their rank, the course they took, its duration and whether it was paid, in the same font size as the claim. 'Guaranteed selection' and 100% placement claims are out. We set up consent capture and disclosure templates before the first creative.", informational: true },
       { question: "Do you target parents in the Gulf?", answer: "Yes. Many Kerala students' fees are paid by parents in the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain. We run parent-specific campaigns timed to Gulf evenings, with content on results, hostel safety and fees, and promote online or vacation batches to GCC-based students preparing for NEET and other entrance exams." },
       { question: "What does a study-abroad consultancy spend on ads?", answer: "Most start between ₹60,000 and ₹1.5 lakh a month in media for two or three destination countries, plus a flat management fee. Cost per lead swings widely by country and course, so we report cost per counselling session and per file opened. Those are the numbers that actually drive revenue.", informational: true },
       { question: "Can you promote OET, IELTS and German courses for nurses?", answer: "Yes. It's one of Kerala's busiest education niches. We plan around exam dates and overseas recruitment drives, target working nurses in Kerala and the Gulf, and keep claims about jobs and visas honest: no guarantees, clear fees and real batch dates." },
     ],
-    services: ["performance-marketing", "crm-development", "social-media-marketing", "seo", "web-development"],
+    services: ["performance-marketing", "video-production", "crm-development", "social-media-marketing", "seo", "web-development"],
     art: { type: "media", key: "skymarkLaptop" },
   },
 

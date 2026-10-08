@@ -41,7 +41,7 @@ No passwords or recovery codes go in this file or in the repo. Record only *who*
 |---|---|---|---|---|---|---|
 | 1 | **GoDaddy** (registrar + DNS) | TTL change, TXT verification, rollback | | | | |
 | 2 | **Old Vercel account** (current site + the `marketlube.in` domain + client subdomains) | Releasing the domain; rollback | | | | |
-| 3 | **Vercel team `rb-fc40`**, project `marketlube-redesign` | Domains, env vars, redeploy, unpause, upgrade to Pro | | | *Hobby has no team seats: only this login can act* | |
+| 3 | **Vercel team `rb-fc40`**, project `marketlube-redesign` | Domains, env vars, redeploy, unpause, upgrade to Pro | | | *Hobby had no team seats: only this login could act (Pro since 7 Oct 2026)* | |
 | 4 | **Google Workspace admin** (mail for `@marketlube.in`) | Making sure mail never breaks; the `hello@` mailbox | | | | |
 | 5 | **Resend** | Verified `@marketlube.in` sender for the contact form | | | | |
 | 6 | **Google Analytics 4** property | `NEXT_PUBLIC_GA4_ID`; key events | | | | |
@@ -66,7 +66,7 @@ Rules: every login above belongs to a company-controlled Google or email account
 | `marketlube.in` is attached **to the same project as the review copy** (`marketlube-redesign`). No second project | PENDING-FROM-FOUNDER #3 |
 | Production env loses `NOINDEX`. The review alias stays noindex through a **host rule in code** (§4.1), not the env var | PRACTICES §5.2; brief A6 |
 | After cutover, the review alias serves the *live* build (concepts hidden). Concept content is reviewed on **preview deployments** (`VERCEL_ENV=preview` is never live): push a preview branch with `scripts/agent-tools/deploy-git.sh preview HEAD "…"`. Its URL (for example `marketlube-redesign-git-preview-rb-fc40.vercel.app`) needs a Vercel login, so concepts are seen only by people on the team | PRACTICES §5.2: concept projects do not ship to production |
-| Hosting stays on **Vercel Hobby**: an accepted terms violation, with alerts and a 24-hour upgrade plan (§8) | Founder, 29 Sep 2026; PRACTICES §13 |
+| Hosting stays on **Vercel Hobby**: an accepted terms violation, with alerts and a 24-hour upgrade plan (§8). **Superseded 7 Oct 2026: the team is on Pro** | Founder, 29 Sep 2026; PRACTICES §13; Pro: founder, 7 Oct 2026 |
 | The old project stays deployable for **14 days** after cutover | PRACTICES §10 |
 | On call from T-0 to T+48 h: **Althameem Ali** (default: he holds the only Vercel login). Backup for everything else: **Fidal P** | PRACTICES §10. The founder can rename these |
 
@@ -156,7 +156,7 @@ Tested 30 Sep 2026, 16:43: against today's marketlube.in (the old site) it repor
 | 14 | `https://marketlube-redesign.vercel.app/` | 200 **with** `X-Robots-Tag: noindex, nofollow` |
 
 Extra spot checks:
-- Canonical tag: `curl -s https://marketlube.in/ | grep -o '<link rel="canonical"[^>]*>'` → `href="https://marketlube.in"` (or with a trailing slash). Try one service page as well.
+- Canonical tag: `curl -s https://marketlube.in/ | grep -o '<link rel="canonical"[^>]*>'` → `href="https://marketlube.in/"`, with the trailing slash (since 7 Oct 2026: Google chose that form as the homepage canonical and Search Console's URL Inspection of it found no referring sitemap while the sitemap listed the bare origin; src/lib/page-url.ts). Try one service page as well: no trailing slash there.
 - No concept content: `curl -s https://marketlube.in/work | grep -c threadloom-ethnic-ecommerce` is 0, and `https://marketlube.in/work/threadloom-ethnic-ecommerce` gives 404 (a concept slug from `src/content/projects/concepts-b.ts`). `SEO-BUILD-STATUS.md` §6 has the rest.
 - An old asset URL such as `https://marketlube.in/assets/index-DL22DC1d.js` → 404 (intended, §9).
 
@@ -218,7 +218,9 @@ Pass: no errors. Log any warnings. Rich Results only lists the types Google show
 
 ---
 
-## 8. Hosting: Vercel Hobby in production
+## 8. Hosting: Vercel Pro since 7 Oct 2026 (Hobby before)
+
+**Update 7 Oct 2026:** the founder moved the Vercel team to **Pro** and set a **$5 spend budget** that notifies and does not pause (Cowork read the dashboard on 7 Oct: $0.21 of the $20 monthly credit used, Flat Rate CDN on, cron listed). The terms risk below is gone and Hobby's pause no longer applies; usage past the included credit is billed on demand, so the weekly Usage look stays. §8.1 to §8.4 are kept as the history of the Hobby months.
 
 ### 8.1 The accepted risk (founder, 29 Sep 2026)
 **Hobby in production is an accepted terms violation.** Vercel's fair-use guidelines restrict Hobby to "non-commercial personal use only". They list "advertising the sale of a product or service" as commercial use, and a services website does exactly that. The penalty is a **paused deployment**. Visitors then get `503 DEPLOYMENT_PAUSED`, and a pause **never lifts by itself**: someone has to act. The audit recommended Pro (≈ $20/month, ≈ ₹1.7k in the EXECUTION-PLAN §10 budget). The founder chose to stay on Hobby with the two safeguards below. Sources: vercel.com/docs/limits/fair-use-guidelines and the Vercel help article "Why has my account or deployment been paused?", both read on 30 Sep 2026.
@@ -373,3 +375,4 @@ One row per action, newest at the bottom. Paste command output, not summaries.
 | 5 Oct 2026 01:36 | Push 16 live (3be4b47, tree of release/push-16 e153e55): /services/ai-automation ("AI Automation Company in Calicut, Kerala"; Xale AI as the proof, per the founder) and /services/saas-explainer-videos ("SaaS Explainer Video Company in Calicut, Kerala"; the 10 Xale films with sound in the film viewer; three videos from ₹10,000, from AED 400, terms agreed in the brief; INR and AED Offers; 10 VideoObjects); AI video, software (retitled "Custom Software & ERP Development in Kerala") and CRM page upgrades; disclosure lines in scheduled posts state what is on file; posts V1 saas-explainer-video-examples (11 Nov) and N3 ai-automation-cost-india (12 Nov) | `CONFIRM_LIVE=1 deploy-git.sh main HEAD` from the build-16 worktree; IndexNow 14 URLs 200 OK (20:07:59Z) | LIVE builds (prod 24 published + 39 scheduled; BLOG_NOW 63) seo-lint all passed; review: 39 findings applied; live: 9 pages 200, both new pages in the hub, menu and sitemap, 50 video files 200, prices and the WhatsApp pack message, scheduled posts 404 and in no child sitemap, publish-tick 401; cutover-check 24 pass, 0 fail |
 | 5 Oct 2026 ~03:10 IST | Push 17 live (5371033, tree of fix/push-17 b096771): home client-logo strip: "on Xale CRM" (and Clarix's) captions were cut in half on every touch device in Safari/WebKit (a painting bug: the 0.5-opacity .mark clipped its translated captioned child to the untranslated box; Chrome was fine); the resting opacity moved to .mark > *; on phones the strip's top spacing is section-tight like its bottom (24 px over vs ~48 px under before; now ~41 vs ~40-42) | `CONFIRM_LIVE=1 deploy-git.sh main HEAD` from the fix-17 worktree | verifier (fresh): captions whole in WebKit and Chromium at 320 to 1440 (touch, hover, mid-fade, paused, leaning, reduced motion); spacing equal within 2 px on phones; tablet/desktop identical; row height, opacity, drift, Pause/Play, vertical swipe, CLS 0, 0 console errors unchanged; live: new CSS chunk has .mark>* opacity and the -7px hand-back, old pt-6 wrapper gone |
 | 7 Oct 2026 ~15:00 IST | Push 18 live (735b179, tree of release/push-18 37258c1): every scheduled post published now (36 posts dated 7 Oct; founder: "Publish all now"); C15 says "set up" (GA4 regex fix still pending); C21 FOPNL verdict re-checked: still reserved | deploy-git.sh main; IndexNow 41 URLs 200 OK (09:28:08Z); Vercel team RB now on Pro (founder, 7 Oct; spend budget $5) | LIVE build 63 published / 0 scheduled, seo-lint passed; live: 36 posts 200, blog sitemap 70 URLs. Note: macOS temp cleanup had removed scratchpad/bin (restored from scratch-backup-2026-10-03) and node_modules lacked the Next SWC binary (restored from npm pack @next/swc-darwin-arm64@16.2.10) |
+| 7 Oct 2026 | Push 19 live (036f747, tree of fix/push-19 ba055ee): /about story photo is the whole team at Onam 2026 (source-media/onam-2026/DSC07880.JPG, already public as team-pookalam.jpg), captioned "The Marketlube team at Onam 2026"; PhotoTile prints the Unsplash credit only for Unsplash photos | deploy-git.sh main | LIVE build seo-lint passed; built /about: new caption x2, stock caption 0, image 200 (2048w, 351 KB) |

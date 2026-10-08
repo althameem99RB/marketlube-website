@@ -20,6 +20,13 @@
   box-shadow: none;
 }
 
+/* the lead under the headline: the site's lead size (globals.css --text-lead, 17 to 21 px) less about
+   9% at every width (founder, 7 Oct 2026: "slightly, very little" smaller), 15.5 to 19 px; text-lead's
+   unitless line-height (1.55) and tracking still apply, so the leading shrinks with it */
+.cta-lead {
+  font-size: clamp(0.96875rem, 0.91rem + 0.337vw, 1.1875rem);
+}
+
 /* ———————— Entrance (armed by CtaIsland while the card is still below the fold) ———————— */
 .cta-in {
   transition:

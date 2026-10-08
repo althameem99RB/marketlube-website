@@ -133,6 +133,7 @@ export function createDrift({
   /** a hold's ease out (to a stop) or its release's ease in (to the resting speed), on the compositor */
   let glide: { a: Animation; from: number; to: number; out: boolean; ms: number } | null = null;
   let ticking = false;
+  let destroyed = false;
   let written = "";
   let leaned = "";
 
@@ -400,7 +401,9 @@ export function createDrift({
         W = w;
         base = Math.max(1, speedOf()); // the breakpoint that changes the speed also resizes the copy
         x = wrap(p * W);
-        if (anim) toIdle();
+        // not held and not on the ticker: back to the resting drift (a glide cut short here, whose
+        // release was waiting on it, used to leave the drift standing still with nothing holding it)
+        if (anim || (!held() && !ticking)) toIdle();
         else write();
       }
     }
@@ -526,7 +529,10 @@ export function createDrift({
         const g = glide.a;
         void g.finished.then(
           () => resume(ms),
-          () => {},
+          // cut short: whatever cut it took over (another hold, a glide in), unless nothing did
+          () => {
+            if (!destroyed && !glide && !anim && !ticking) resume(ms);
+          },
         );
       } else resume(ms);
       return;
@@ -573,6 +579,7 @@ export function createDrift({
       startTick();
     },
     destroy() {
+      destroyed = true;
       glide?.a.cancel();
       glide = null;
       stopTick();

@@ -50,7 +50,8 @@ import { getService, services } from "@/content/services";
 import { pillars, site } from "@/content/site";
 import type { Service } from "@/content/types";
 import { postsForService } from "@/lib/blog";
-import { buildMetadata, hostedVideoJsonLd, serviceJsonLd, serviceOffersJsonLd, SITE_URL } from "@/lib/seo";
+import { buildMetadata, serviceJsonLd, serviceOffersJsonLd, SITE_URL } from "@/lib/seo";
+import { serviceVideoObjects } from "@/lib/video-objects";
 import { aed, countWord, inr } from "@/lib/price";
 import { serviceIndexable } from "@/lib/gates";
 import { cn } from "@/lib/cn";
@@ -122,26 +123,6 @@ function serviceSchema(service: Service) {
   };
 }
 
-/** The Xale product films that play in full on the SaaS explainer videos page (VideoObject on that page only) */
-function filmSchema(service: Service) {
-  if (service.slug !== "saas-explainer-videos") return [];
-  const path = `/services/${service.slug}`;
-  return saasVideos.map((v) =>
-    hostedVideoJsonLd({
-      path,
-      id: v.id,
-      name: v.title,
-      description: v.description,
-      thumbnailUrl: v.thumb,
-      contentUrl: v.full.src,
-      uploadDate: v.full.uploadDate,
-      seconds: v.full.seconds,
-      width: v.full.width,
-      height: v.full.height,
-    }),
-  );
-}
-
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default async function ServicePage({ params }: { params: Promise<Params> }) {
@@ -154,7 +135,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const posts = postsForService(service.slug, 3);
   const pricing = service.pricing;
   const saas = service.slug === "saas-explainer-videos";
-  const films = filmSchema(service);
+  // the Xale product films on the SaaS page (src/lib/video-objects.ts, which also feeds the video sitemap)
+  const films = serviceVideoObjects(service.slug);
 
   return (
     <>

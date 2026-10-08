@@ -151,8 +151,19 @@ const GULF_LABEL = /saudi|uae|dubai|qatar|oman|bahrain|kuwait|gcc|riyadh/i;
 /**
  * Never in a slider: no client to caption (key visuals, Woodux), byte
  * duplicates real.ts says not to use, the tall store captures (site scroll
- * territory), and a film whose first seconds are dark (Bosq's grey chair
- * opens in darkness for about 7 s: its first frame would be a black tile).
+ * territory), a film whose first seconds are dark (Bosq's grey chair
+ * opens in darkness for about 7 s: its first frame would be a black tile),
+ * and a client's own figures on screen: Tejori's two stat posts (92%, 90%,
+ * 85%) show on its /work page, captioned as Tejori's claims, never in a
+ * slider where nothing could say so (as VONA's "guaranteed" frame stays out).
+ * and The Healthy Sugar Company's screens: they show its WooCommerce store,
+ * which is not our build (founder, 7 Oct 2026: we built its first store, on
+ * Shopify, and gave inputs on this one), so they stay on its own /work page,
+ * captioned as that store, and never in a wall, rail, menu or slider of our
+ * work (the home rail's cards() skips the project too: its cover is here).
+ * Its project cards elsewhere (/work, the rails, the industry and city
+ * pages) draw a flat block in its accent instead (Project.clientSitePictures,
+ * components/art/NameBlock.tsx).
  */
 const EXCLUDE = new Set<MediaKey>([
   "performanceDash",
@@ -161,9 +172,16 @@ const EXCLUDE = new Set<MediaKey>([
   "woodux",
   "accoundingsDashAlt",
   "proteinMobileAlt",
+  "hscHome",
   "hscHomeLong",
+  "hscHomeMobile",
+  "hscProduct",
+  "hscProductMobile",
+  "hscCollection",
   "furnixrHomeLong",
   "bosqFilmGrey",
+  "tejoriFlakeStat",
+  "tejoriOilStats",
 ]);
 
 const CATEGORY_CRAFT: Record<ProjectCategory, Craft> = {

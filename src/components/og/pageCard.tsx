@@ -26,6 +26,7 @@ import { identities, INK } from "@/components/sections/places/markets";
 import { getService } from "@/content/services";
 import { getIndustry } from "@/content/industries";
 import { getLocation } from "@/content/locations";
+import { getCityPage } from "@/content/city-pages";
 import { pillars, site } from "@/content/site";
 import type { IndustrySlug } from "@/content/types";
 
@@ -312,4 +313,25 @@ export function marketCard(slug: string) {
 export function marketAlt(slug: string) {
   const loc = getLocation(slug);
   return loc ? `${loc.title}: Marketlube, growth partner from Calicut, Kerala` : "Marketlube market page";
+}
+
+/** City-service pages (/web-design-company-calicut): the pillar's own tone, the city as the tile word */
+export function cityCard(slug: string) {
+  const page = getCityPage(slug);
+  const service = page ? getService(page.service) : undefined;
+  if (!page || !service) return notFound();
+  const tone = TONES[lookFor(service).tone];
+  return renderPageCard({
+    title: page.title,
+    label: `Services · ${page.city}`,
+    word: page.city.toLowerCase(),
+    tile: { bg: tone.c, fg: tone.ink },
+    path: `/${page.slug}`,
+  });
+}
+
+/** og:image:alt for a city-service card */
+export function cityAlt(slug: string) {
+  const page = getCityPage(slug);
+  return page ? `${page.title}: Marketlube, growth partner at HiLITE Business Park, Calicut` : "Marketlube city page";
 }

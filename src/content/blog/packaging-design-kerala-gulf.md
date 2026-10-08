@@ -1,23 +1,24 @@
 ---
-title: "Packaging Design for Kerala Brands Going to the Gulf"
-description: "Packaging design for Kerala brands entering the Gulf: GSO Arabic labelling rules, stickers vs bilingual packs, date formats, costs and standing out on shelf."
+title: "UAE Food Labelling Requirements for Kerala Brands"
+description: "UAE food labelling requirements for Kerala brands: GSO 9 Arabic rules, Dubai Municipality label assessment, stickers vs bilingual packs, dates and costs."
 date: "2026-09-29"
+updated: "2026-10-07"
 category: "branding-and-design"
-tags: ["packaging", "labelling", "gcc", "fmcg", "arabic", "kerala"]
-keyword: "packaging design Kerala"
+tags: ["packaging", "labelling", "uae", "gcc", "fmcg", "arabic", "kerala"]
+keyword: "uae food labelling requirements"
 author: "fidal-p"
 cover: { from: "#0e24a3", to: "#3a63ff", motif: "grid" }
 services: ["packaging-design", "branding"]
 industries: ["fmcg-food-brands", "beauty-wellness"]
 ---
 
-> **Quick answer:** To sell packaged food in the GCC, every mandatory label detail must appear in Arabic, with English alongside if you like, and the two must say the same thing. Production and expiry dates must be printed by the manufacturer, never added as stickers. Design a bilingual pack from the start, and get your importer's label check before you print.
+> **Quick answer:** To sell packaged food in the UAE and the rest of the GCC, every mandatory label detail must appear in Arabic, with English alongside if you like, and the two must say the same thing. Production and expiry dates must be printed by the manufacturer, never added as stickers. In Dubai, each product is registered and its label assessed by Dubai Municipality before it is imported, so design a bilingual pack from the start and get your importer's label check before you print.
 
 Kerala makes a lot of what Gulf shoppers put in their baskets: spices, tea, coconut oil, banana chips, pickles, ready mixes, Ayurvedic personal care. Many of these [FMCG and food brands](/industries/fmcg-food-brands) first reach the Gulf in a suitcase, then through a trader, and eventually try for a proper listing. That is usually when the pack becomes the problem. A label designed for Indian rules and an Indian shelf can be rejected at the border, stuck over with an awkward Arabic sticker, or simply lost in a hypermarket aisle.
 
-This guide covers what the Gulf's labelling rules ask of your pack, when a sticker is acceptable and when it isn't, and how to design a bilingual pack that still looks premium. It is written for brands planning their first GCC listing, and it reflects how we approach [packaging design for Kerala and Gulf shelves](/services/packaging-design). It summarises public rules; it is not legal advice, and your importer's label assessment has the final word. If your brand is still launching in India, our [checklist for starting a food brand](/blog/how-to-start-a-food-brand) comes first.
+This guide covers what the UAE's and the Gulf's labelling rules ask of your pack, how Dubai Municipality's label assessment works, when a sticker is acceptable and when it isn't, and how to design a bilingual pack that still looks premium. It is written for brands planning their first GCC listing, and it reflects how we approach [packaging design for Kerala and Gulf shelves](/services/packaging-design). It summarises public rules; it is not legal advice, and your importer's label assessment has the final word. If your brand is still launching in India, our [checklist for starting a food brand](/blog/how-to-start-a-food-brand) comes first.
 
-## What labelling rules apply to food packs in the GCC?
+## What are the food labelling requirements in the UAE and the GCC?
 
 Prepackaged food in the Gulf is governed by a shared technical regulation, GSO 9, "Labeling of prepackaged food stuffs". The [current edition was approved in October 2022](https://www.gso.org.sa/store/standards/GSO:810825/GSO%209:2022?lang=en). Each country enforces it through its own authorities: the UAE applies its adopted version through label assessment and product registration with food authorities such as Dubai Municipality, and Saudi Arabia enforces it through the Saudi Food and Drug Authority (SFDA).
 
@@ -40,7 +41,7 @@ Many importer checklists are still built from the 2013 edition's text. The requi
 
 ### What date format does a Gulf label need?
 
-The rules tie the format to shelf life. According to the [US government's UAE labelling guide](https://www.trade.gov/knowledge-product/united-arab-emirates-labelingmarking-requirements), products with a shelf life of three months or less must show day, month and year; longer-life products may use day/month/year or month/year, and with month/year the last day of that month counts as the expiry date. The production date is mandatory as well. Dates must be printed, embossed or stamped in permanent ink by the producer, and stickers carrying dates are not allowed.
+The rules tie the format to shelf life. According to the [US government's UAE labelling guide](https://www.trade.gov/knowledge-product/united-arab-emirates-labelingmarking-requirements), products with a shelf life of three months or less must show day, month and year; longer-life products may use day/month/year or month/year, and with month/year the last day of that month counts as the expiry date. The production date is mandatory as well, and both dates must be printed on the original label. The 2013 text of GSO 9 adds that dates are engraved or embossed, printed or stamped in permanent ink by the producer, and never added by sticker.
 
 ### Which claims and symbols cause problems?
 
@@ -65,11 +66,22 @@ Under the 2013 text of GSO 9, an Arabic sticker is allowed next to the original 
 
 A note on the Indian side: FSSAI and Legal Metrology labelling rules are written for packs sold in India. A pack made only for export is built to the importing country's rules, but it should not be diverted onto Indian shelves without being relabelled, and a pack sold in both markets has to satisfy both. Check the details with your regulatory consultant before you choose.
 
+## How does Dubai Municipality's label assessment work?
+
+In Dubai, the label is checked as part of registering the product itself. Dubai Municipality lists the service as "Apply to Register and Assess a Food Item" on its [food safety services page](https://www.dm.gov.ae/municipality-business/food-safety-department-2/important-information-to-food-establishment/). Food traders and manufacturers use it to register each product before it is imported and sold, and in the municipality's words it "enhances the fulfillment of the requirements for the food label data, in accordance with UAE and Gulf technical regulations, specifications, and standards" ([Dubai Municipality, May 2020](https://www.dm.gov.ae/dubai-municipality-receives-20911-e-requests-for-food-product-registration-and-evaluation-service/)). We read both pages on 7 October 2026. It is a busy desk: the municipality says it received 217,642 applications to register and assess food products in 2023 and registered over 1.5 million food products that year ([Dubai Municipality, February 2024](https://www.dm.gov.ae/dubai-municipality-registers-over-1-5-million-food-products-in-2023/)).
+
+What that means for your pack:
+
+- **Approval comes before the shipment.** The [US government's UAE labelling guide](https://www.trade.gov/knowledge-product/united-arab-emirates-labelingmarking-requirements) (last published 25 August 2025) says UAE health authorities "require advance label approval and product registration", and advises getting that approval through your local importer, particularly for products new to the market.
+- **Your importer files it, with your final artwork.** Plan for your Dubai importer or distributor to submit the label you will actually print, so finish the bilingual artwork and the native writer's Arabic check first.
+- **Stickers go through the same check.** The same guide says every sticker must be approved and "included during the label assessment process", and stickering has to be done before export, not on arrival.
+- **A changed label is a new question.** If you change a claim, an ingredient or the layout after the assessment, ask your importer whether it needs assessing again before you print.
+
 ## What about cosmetics, Ayurveda and non-food products?
 
 Non-food products follow different rules, so don't reuse a food checklist.
 
-- **Cosmetics and personal care** fall under GSO 1943, the Gulf technical regulation covering safety, labelling and packaging of cosmetic products; the [current edition dates from 2024](https://www.gso.org.sa/store/standards/GSO:871899/GSO%201943:2024?lang=en). Registration runs through a separate route; in Dubai, that is the municipality's Montaji system.
+- **Cosmetics and personal care** fall under GSO 1943, the Gulf technical regulation covering safety, labelling and packaging of cosmetic products; the [current edition dates from 2024](https://www.gso.org.sa/store/standards/GSO:871899/GSO%201943:2024?lang=en). Registration runs through a separate route. In Dubai, the municipality's [cosmetics guidelines](https://dmpmedia.dm.gov.ae/uploads/2026/01/DM-HSD-GU116-CPCP2_Technical-Guidelines-for-Cosmetic-Personal-Care-Products_V2.1.pdf) (version 2.1, issued 15 September 2025) say no cosmetic product may be imported or sold unless it is registered in its Montaji system, and they ask for the label details in clear English and/or Arabic.
 - **Ayurvedic formulations and herbal supplements** that make health claims may be treated as health products or medicines, with their own approval process. One option is to sell a claim-free food or cosmetic version in retail and register the health product separately.
 - **General consumer goods** such as housewares and textiles have country-of-origin and safety-marking rules. For Saudi Arabia, the [US government's Saudi labelling guide](https://www.trade.gov/country-commercial-guides/saudi-arabia-labelingmarking-requirements) notes that country of origin must be marked permanently and that warnings and safety instructions must be in Arabic, or Arabic and English.
 
@@ -104,7 +116,7 @@ The simplest shelf test is still the best. Print mock-ups, place them on a real 
 
 ## What does Gulf-ready packaging cost?
 
-These are typical design ranges in 2026 for Kerala brands, excluding printing, registration fees and GST. Confirm with quotes.
+These are typical design ranges in 2026 for Kerala brands, excluding printing, registration fees and GST. Confirm with quotes. A new bilingual pack costs more than one sold only in India (there, our [design for a single SKU](/services/packaging-design) typically starts around ₹20,000–₹40,000), because it carries two scripts, an Arabic copy deck written by a native writer and two sets of rules to check.
 
 | Scope | Typical range | Notes |
 |---|---|---|
@@ -151,3 +163,7 @@ As a planning guide, adapting an existing pack takes two to four weeks, and a ne
 ## Get the pack right before the first container
 
 Relabelling stock in a warehouse costs far more than getting the artwork right on paper. Start with your importer's checklist and a copy deck, then design. If you'd like help taking a Kerala pack to Gulf shelves, [share your products and target market with us](/contact). You can also see how we handle [bilingual Arabic and English packaging](/services/packaging-design) and the brand systems behind it.
+
+## Changelog
+
+- 2026-10-07: Re-focused on UAE food labelling requirements, with a new title and description. Added how Dubai Municipality's label assessment works, from the municipality's own pages and the US government's UAE labelling guide (read 7 October 2026); Montaji registration for cosmetics, from Dubai Municipality's guidelines of 15 September 2025; and why a new bilingual pack costs more than one sold only in India. Fact-checked the same evening: the permanent-ink date rule is now credited to the 2013 text of GSO 9 (the US guide says the dates go on the original label), the municipality's quote carries its date (May 2020), and the India price matches the packaging page's wording.

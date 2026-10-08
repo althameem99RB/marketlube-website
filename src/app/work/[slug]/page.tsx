@@ -21,6 +21,7 @@ import { FilmWatch } from "@/components/film/FilmWatch";
 import { mediaFilm } from "@/components/film/film-items";
 import { MockArt } from "@/components/art/MockArt";
 import { MockSheet } from "@/components/art/mock/MockStyles";
+import { NameBlock } from "@/components/art/NameBlock";
 import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";
 import fold from "@/components/case-studies/case.module.css";
@@ -89,9 +90,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     noindex: !projectIndexable(project), // concepts (review copy only); no real project is held back (1 Oct 2026)
     type: project.template === "case-study" ? "article" : "website",
   });
-  const share = artShareImage(project.cover);
+  // pictures of the client's own site (not our build) never become the share card: the site's own card stays
+  const share = project.clientSitePictures ? undefined : artShareImage(project.cover);
   if (share) {
-    const alt = project.cover.type === "media" ? media[project.cover.key].alt : project.title;
+    // a card that is not a crop of the cover (Tejori's three posts) carries its own alt
+    const item = project.cover.type === "media" ? media[project.cover.key] : undefined;
+    const alt = item ? (item.shareAlt ?? item.alt) : project.title;
     meta.openGraph = { ...meta.openGraph, images: [{ ...share, alt }] };
     meta.twitter = { ...meta.twitter, images: [share.url] };
   }
@@ -133,23 +137,29 @@ export default async function ProjectPage({ params }: Params) {
   const challenge = project.challenge.split(/\n\n+/).filter(Boolean);
   const metrics = project.metrics?.length ? project.metrics : null;
 
-  // Cover: pick the layout that shows the work whole
+  // Cover: pick the layout that shows the work whole. Pictures of the client's own site (not our build) never
+  // stand for the project: its hero is the flat block its cards draw (NameBlock), and the cover joins the gallery
+  // headed and captioned as that site.
   const cover = project.cover;
+  const clientSite = project.clientSitePictures;
   const coverItem = cover.type === "media" ? media[cover.key] : null;
-  const mode: CoverMode = !coverItem
-    ? "mock"
-    : coverItem.kind === "video"
-      ? coverItem.ratio < 0.8
-        ? "reels"
-        : "wide"
-      : coverItem.ratio >= 1.3
-        ? "wide"
-        : "split";
+  const mode: CoverMode = clientSite
+    ? "wide"
+    : !coverItem
+      ? "mock"
+      : coverItem.kind === "video"
+        ? coverItem.ratio < 0.8
+          ? "reels"
+          : "wide"
+        : coverItem.ratio >= 1.3
+          ? "wide"
+          : "split";
 
   let coverNode: React.ReactNode;
   // a film cover (and the reels beside it) opens whole, with its sound, in the film viewer: the page's films are one set
-  const coverFilm = cover.type === "media" && coverItem?.kind === "video" ? mediaFilm(cover.key) : undefined;
-  if (cover.type === "mock") coverNode = <MockArt art={cover} sizes="(min-width: 1600px) 1600px, 100vw" priority />;
+  const coverFilm = !clientSite && cover.type === "media" && coverItem?.kind === "video" ? mediaFilm(cover.key) : undefined;
+  if (clientSite) coverNode = <NameBlock name={project.title} color={project.accent} label={clientSite.label} />;
+  else if (cover.type === "mock") coverNode = <MockArt art={cover} sizes="(min-width: 1600px) 1600px, 100vw" priority />;
   else if (coverItem?.kind === "video")
     coverNode = (
       <>
@@ -182,10 +192,10 @@ export default async function ProjectPage({ params }: Params) {
           })
       : undefined;
   // a site we built that the capture run recorded: its home page scrolls at the top of the gallery
-  // (a desktop frame and a phone), in place of the frozen captures of the same page (hscHomeLong and
-  // hscHomeMobile, furnixrHomeLong and furnixrHomeMobile)
+  // (a desktop frame and a phone), in place of the frozen captures of the same page (furnixrHomeLong
+  // and furnixrHomeMobile)
   const living = project.real ? captureFor({ project: project.slug }) : undefined;
-  const gallery = project.gallery.filter(
+  const gallery = [...(clientSite ? [cover] : []), ...project.gallery].filter(
     (a) =>
       !(mode === "reels" && a.type === "media" && projectReels(project).slice(0, 3).includes(a.key)) &&
       !(living && a.type === "media" && (a.key.endsWith("HomeLong") || a.key.endsWith("HomeMobile"))),
@@ -207,7 +217,8 @@ export default async function ProjectPage({ params }: Params) {
     path,
     client: project.client,
     genre: categoryLabel(project.category),
-    image: artImageUrl(project.cover),
+    // a picture of the client's own site is not an image of our work
+    image: project.clientSitePictures ? undefined : artImageUrl(project.cover),
     year,
   });
 
@@ -246,9 +257,11 @@ export default async function ProjectPage({ params }: Params) {
         cover={coverNode}
         reels={sideReels}
         caption={
-          coverItem
-            ? coverItem.alt
-            : "Concept visual: a code-drawn mockup for an illustrative project, not client work."
+          clientSite
+            ? undefined
+            : coverItem
+              ? coverItem.alt
+              : "Concept visual: a code-drawn mockup for an illustrative project, not client work."
         }
       />
 
@@ -323,12 +336,14 @@ export default async function ProjectPage({ params }: Params) {
         <section id="gallery" aria-labelledby="gallery-h" className="container-wide pb-[var(--space-section)]">
           <div className="mb-6 flex flex-col gap-1 border-t border-line pt-4 md:mb-9 md:flex-row md:items-baseline md:justify-between md:gap-8">
             <h2 id="gallery-h" className="text-[1.125rem] font-medium tracking-[-0.01em] text-fg md:text-[1.25rem]">
-              {project.real ? "The work" : "Concept visuals"}
+              {/* the client's own site (not our build) is never headed as our work */}
+              {project.clientSitePictures?.heading ?? (project.real ? "The work" : "Concept visuals")}
             </h2>
             <p className="max-w-[56ch] text-[0.875rem] text-fg-3">
-              {project.real
-                ? galleryCaption(project)
-                : `Code-drawn mockups for ${project.title}, an illustrative project, not client work.`}
+              {project.clientSitePictures?.caption ??
+                (project.real
+                  ? galleryCaption(project)
+                  : `Code-drawn mockups for ${project.title}, an illustrative project, not client work.`)}
             </p>
           </div>
           {living && <LivingSite capture={living} className={gallery.length ? "mb-8 md:mb-12" : undefined} />}

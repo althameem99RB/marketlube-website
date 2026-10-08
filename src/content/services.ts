@@ -254,21 +254,33 @@ export const services: Service[] = [
     tagline: "Shelf.",
     short: "Packs and labels that win the shelf in Kerala and the Gulf.",
     keyword: "packaging design company Kerala",
-    title: "Packaging Design Company in Kerala: Food & FMCG",
+    // Wave 3 (content-wave-3-plan §5, 7 Oct 2026): "Label" joins the title (Kerala searches "label design" more
+    // than "packaging design", Google Trends IN-KL 2022 to 2025); the H1 kicker carries "product packaging design
+    // company in kerala" (autocomplete). Never "product design" in the title (in Kerala that means industrial
+    // design and courses), and the page never claims FSSAI approval (the FSSAI FAQ answers the search instead).
+    title: "Packaging & Label Design Company in Kerala",
     metaDescription:
-      "Packaging design company in Kerala for food and FMCG brands: tubs, labels, snack bags and takeaway packs, as for Proteinuts and Tea Today. Get a quote.",
-    h1: "Packaging design company in Kerala for food & FMCG brands",
+      "Packaging design company in Kerala for food, FMCG and D2C brands: product packs, FSSAI labels, pouches, boxes and Gulf packs, as for Proteinuts. Get a quote.",
+    h1: "Product packaging and label design company in Kerala",
     summary:
-      "Marketlube is a packaging design company in Calicut, Kerala, designing FMCG packs, labels, pouches, boxes and print collateral for food, spice, tea, beauty and D2C brands across India and the GCC. Structure, graphics, bilingual Arabic/English layouts and print-ready artwork are handled by one team.",
+      "Marketlube is a packaging design company in Calicut, Kerala, designing product packaging, labels, pouches and boxes for food, spice, tea, beauty and D2C brands selling in shops, online and in the GCC. Structure, graphics, bilingual Arabic/English layouts, print collateral and print-ready artwork are handled by one team.",
     intro:
       "On a crowded shelf you get about three seconds. If a shopper can't tell what you are, why you're better and which variant they're holding from two metres away, the brand beside you gets the sale, however good your product is.\n\nWe design packaging for how it's actually bought: shelf blocking, a hierarchy that reads at distance, flavour and variant systems that scale across a range, and label design that fits FSSAI declarations without wrecking the front panel. Then we sweat the unglamorous part (dielines, bleeds, colour separations and printer proofs) so what comes off the press matches the screen.\n\nKerala food, spice and tea brands increasingly sell into Dubai and the wider Gulf, and GCC shelves have their own rules: bilingual Arabic/English packs, different nutrition panels and importer details. We design for both markets from the start, along with the catalogues, brochures and point-of-sale material that go with a launch.",
     deliverables: [
-      { title: "Pack & label design", body: "Front-of-pack hierarchy, variant systems and labels that carry FSSAI declarations cleanly." },
+      // wave 3 (plan §5 item 5): renamed from "Pack & label design"; laid out "to the rules", never "approved" (see the FSSAI FAQ)
+      {
+        title: "Label design to FSSAI rules",
+        body: "A front-of-pack hierarchy that reads in seconds, then the label laid out to the FSS Labelling and Display Regulations and the Legal Metrology rules, checked by your food technologist before print.",
+      },
       { title: "FMCG range architecture", body: "One system across SKUs, sizes and sub-brands, so the whole range blocks together on shelf." },
       { title: "Bilingual Arabic/English packs", body: "GCC-ready layouts with Arabic set properly, right to left and with matched weights." },
       { title: "Structure & dielines", body: "Boxes, pouches, jars, sleeves and mailers, with dielines built to your converter's specs." },
-      { title: "3D renders & mock-ups", body: "Photoreal renders for marketplace listings, pitch decks and pre-launch ads before stock is printed." },
-      { title: "Print & catalogues", body: "Catalogues, brochures, POS and shelf talkers, pre-press checked and proofed with your printer." },
+      { title: "3D renders & mock-ups", body: "Photoreal renders for pitch decks and pre-launch ads before stock is printed, and the listing images marketplaces ask for." },
+      // the catalogues FAQ folded in here (plan §5 item 6: nine FAQs were too many)
+      {
+        title: "Print & catalogues",
+        body: "Catalogues, brochures, company profiles, POS and shelf talkers in the same system as the packs, pre-press checked and proofed with your printer.",
+      },
     ],
     process: [
       { title: "Shelf audit", body: "We study your category on real shelves and marketplaces to see what the leaders do and where the gap is." },
@@ -284,14 +296,48 @@ export const services: Service[] = [
     tools: ["Adobe Illustrator", "Adobe Photoshop", "Adobe InDesign", "Adobe Substance 3D", "Blender", "Pantone"],
     faqs: [
       { question: "How much does packaging design cost?", answer: "Label or pack design for a single SKU typically starts around ₹20,000–₹40,000. A full range system with structure, variants and renders usually lands between ₹75,000 and ₹3 lakh. Bilingual GCC packs typically start from AED 2,500 per SKU.", informational: true },
+      // Checked on fssai.gov.in, 7 Oct 2026 (wave 3 plan §3.1 and §5 item 6: never "FSSAI approved"):
+      // - FSS Act, 2006 (fssai.gov.in/upload/uploadfiles/files/FOOD_ACT.pdf): s. 23(1), no packaged food may be sold
+      //   unless "marked and labelled in the manner as may be specified by regulations"; s. 23(2), every food business
+      //   operator "shall ensure" its labelling doesn't mislead; s. 38, a Food Safety Officer may sample food on sale and
+      //   seize food that contravenes the Act or the regulations.
+      // - FSS (Labelling and Display) Regulations, 2020, compendium Version VIII of 09.09.2025
+      //   (fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf): reg. 1(2)
+      //   "prescribe the labelling requirements of pre-packaged foods"; reg. 1(3) the "Food Business Operator shall
+      //   comply". The regulations set no step where FSSAI approves a label or pack design before print.
+      // "Most" packaged foods because some products need FSSAI's own approval before sale (non-specified foods go
+      // through product approval: FSSAI's food import FAQ, fssai.gov.in/upload/uploadfiles/files/FAQs_Food_Import_15_01_2020.pdf).
+      {
+        question: "Is your label design FSSAI approved?",
+        answer:
+          "No, because for most packaged foods FSSAI doesn't approve label or pack designs before they are printed. Its Labelling and Display Regulations, 2020 set what a label must say, the food business is responsible for following them, and food safety officers check packs on sale. We lay out the mandatory details to those regulations and the Legal Metrology rules, and your food technologist or regulatory consultant signs off the text before the print run.",
+        informational: true,
+        link: { text: "Labelling and Display Regulations, 2020", href: "/blog/fssai-labelling-requirements" },
+      },
       { question: "Do you design bilingual Arabic/English packaging for the GCC?", answer: "Yes. GCC labelling standards require Arabic on food and many consumer products, so we design both languages into the layout from day one instead of squeezing Arabic in later. Final regulatory text comes from your importer or compliance consultant; we set it correctly." },
+      // Proteinuts: only what its two /work pages publish (the flavour-banded tubs, the renders, the store matched to the
+      // packaging system). Where it sells and the store's address are not published (plan §11 Q6), so neither is named.
+      {
+        question: "Can you design packaging for products sold on Amazon, Flipkart or your own store?",
+        answer:
+          "Yes. A pack that sells online has to read as a small square on a phone as well as on a shelf. For Proteinuts we designed a white tub with a colour band for each flavour and the product renders for its launch, and its online store was designed to match the same packaging system, so the pack, the renders and the store read as one brand. For marketplaces we also make the renders and listing images they ask for.",
+        link: { text: "its online store", href: "/work/proteinuts-ecommerce" },
+      },
       { question: "Can you handle FMCG packaging for a whole product range?", answer: "Yes. Range architecture is where a lot of FMCG packaging in India goes wrong, so we build one system for colour coding, variant naming and hierarchy. The fifteenth SKU should look as intentional as the first." },
+      // "product design" in Kerala searches means industrial design, courses and jobs (plan §3.1): answered, never claimed
+      {
+        question: "Do you do product design as well as packaging?",
+        answer:
+          "We design the packaging, labels and 3D renders for physical products, and the screens of digital products through our UI/UX design work. We don't do industrial or mould design, so the shape of the product itself needs an industrial designer, and we're happy to work alongside one.",
+        link: { text: "UI/UX design", href: "/services/ui-ux-design" },
+      },
       { question: "Do you work with our printer?", answer: "Yes. We build dielines from your converter's specs, prepare separations and barcodes, and check proofs with the printer before the run. If you don't have a printer yet, we can suggest options in Kerala for you to quote." },
       { question: "How long does packaging design take?", answer: "A single label can be print-ready in two to three weeks. A full range with structure and bilingual versions typically takes three to five weeks, plus printer proofing time.", informational: true },
-      { question: "Do you also design catalogues and print collateral?", answer: "Yes. We design product catalogues, brochures, company profiles, shelf talkers and trade-show material in the same system as the packs, so a launch looks like one brand." },
     ],
     relatedIndustries: ["fmcg-food-brands", "restaurants-cafes", "hotels-tourism"],
     art: { type: "media", key: "teaBoxes" },
+    // wave 3: retitled, the label deliverable renamed, the FSSAI, e-commerce and product design FAQs added (catalogues folded into a deliverable)
+    updated: "2026-10-07",
   },
   {
     slug: "video-production",
@@ -527,13 +573,16 @@ export const services: Service[] = [
     icon: "CodeXml",
     tagline: "Web.",
     short: "Fast, search-ready websites that turn visits into leads.",
-    keyword: "web design company Kerala",
-    title: "Web Design & Development Company in Kerala",
+    // Wave 3 (content-wave-3-plan §6.4, 7 Oct 2026): "website development company" has out-searched "web design
+    // company" in India since 2022 (Google Trends), so the title leads with both. Kerala only: Calicut has its own
+    // page now (/web-design-company-calicut, KEYWORDS §0 rule 2).
+    keyword: "website development company Kerala",
+    title: "Website Design & Development Company in Kerala",
     metaDescription:
-      "Web design company in Kerala: fast Next.js and WordPress websites for India and Gulf brands, like Clarix and Yesjay, built for search and leads. Get a quote.",
-    h1: "Web design and development company in Kerala",
+      "Website development company in Kerala: fast Next.js and WordPress sites for India and Gulf brands, like zajel.com and Clarix, built for search and leads.",
+    h1: "Website design and development company in Kerala",
     summary:
-      "Marketlube is a web design and development company in Calicut, Kerala, designing and building fast, search-ready websites for businesses across India and the GCC. We work in Next.js and WordPress, handle design, content structure, SEO and analytics in-house, and hand you full ownership at launch.",
+      "Marketlube is a website design and development company in Calicut, Kerala, designing and building fast, search-ready websites for businesses across India and the GCC. We work in Next.js and WordPress, handle design, content structure, SEO and analytics in-house, and hand you full ownership at launch.",
     intro:
       "Your website is the one salesperson who works every hour, and right now it may be losing the deal. Slow on mobile, hard to update, invisible on Google, and asking visitors to fill in a form nobody answers.\n\nWe build websites around a single job: turning the right visitor into an enquiry. That means content structured around what buyers ask, pages that load in under two and a half seconds on a phone, technical SEO from day one, and call and WhatsApp buttons wired into analytics. As a web design company in Calicut, we design the pages around your buyers, on a custom build or a theme we customise properly.\n\nWe build on Next.js when speed, scale and custom features matter, and on WordPress when your team needs to publish on its own. A website redesign keeps your hard-won rankings with proper redirects and content mapping. Kerala businesses, Dubai companies and Gulf-facing brands get the same thing: a site that's fast, findable and yours.",
     deliverables: [
@@ -543,6 +592,11 @@ export const services: Service[] = [
       { title: "Technical SEO built in", body: "Schema, metadata, sitemaps, Core Web Vitals and clean URLs from day one, not bolted on later." },
       { title: "Website redesign", body: "Redirect maps, content migration and ranking protection, so a new site doesn't reset your traffic." },
       { title: "Analytics & lead capture", body: "GA4 events, call and WhatsApp tracking, and forms that route straight to email or your CRM." },
+      // wave 3 (plan §6.4 item 5; KEYWORDS §1.2 "website maintenance / AMC"): what the care plan covers, never a fee
+      {
+        title: "Website care and maintenance",
+        body: "An annual maintenance contract (AMC) for updates, security patches, backups, uptime checks and small content changes, with the scope and the fee agreed in writing for your site.",
+      },
     ],
     process: [
       { title: "Discover", body: "Goals, audience, competitors and content inventory, agreed as a written scope and sitemap." },
@@ -563,10 +617,25 @@ export const services: Service[] = [
       { question: "How long does it take to build a website?", answer: "Most business websites take 4–8 weeks from signed scope to launch. The biggest variable is content: projects move fastest when copy and photos are ready, or when we write and shoot them for you.", informational: true },
       { question: "Will a website redesign hurt our Google rankings?", answer: "Not if it's done properly. We crawl your current site, map every URL that earns traffic or links, set up 301 redirects and keep proven content, then monitor Search Console after launch." },
       { question: "Do we own the website?", answer: "Yes. The code, content, domain and hosting accounts are in your name. No lock-in and no proprietary builder, so any competent developer can take it over." },
-      { question: "Do you build websites for Dubai and GCC companies?", answer: "Yes. We build English and Arabic (right-to-left) websites for Gulf businesses, with WhatsApp-first contact options and local SEO for the UAE, Saudi Arabia and Qatar." },
+      // wave 3 (plan §6.4 item 4, §11 Q4): zajel.com is live and English only (read 7 Oct 2026), and our published Arabic
+      // work is design, so this no longer promises Arabic (right-to-left) builds
+      {
+        question: "Do you build websites for Dubai and GCC companies?",
+        answer:
+          "Yes. We designed and built zajel.com for ZAJEL, a Dubai courier, with a page for every service and shipment tracking in its first screen. The site is in English today. Our Arabic work so far is design, such as Tea Today's bilingual identity, so if you need an Arabic version we'll scope the right-to-left layout and a native Arabic writer with you before we quote.",
+        link: { text: "We designed and built zajel.com", href: "/case-studies/zajel" },
+      },
+      // the AMC section (plan §6.4 item 5): no fees are published, so none is printed here
+      {
+        question: "Do you offer website maintenance (AMC) after launch?",
+        answer:
+          "Yes, if you want it. An annual maintenance contract covers updates, security patches, backups, uptime checks and small content changes, and we agree its scope and fee in writing once we know the platform and how often your site changes. If your team would rather run the site, we train them and hand it over.",
+      },
     ],
     relatedIndustries: ["education", "real-estate", "construction-interiors", "automotive"],
     art: { type: "media", key: "hilineLaptop" },
+    // wave 3: retitled for "website development company", ZAJEL in the proof, the Gulf FAQ without an Arabic promise, the AMC deliverable and FAQ
+    updated: "2026-10-07",
   },
   {
     slug: "ecommerce-development",
@@ -578,7 +647,7 @@ export const services: Service[] = [
     keyword: "ecommerce website development company Kerala",
     title: "E-commerce Website Development, Calicut, Kerala",
     metaDescription:
-      "E-commerce website development company in Calicut, Kerala: Shopify and WooCommerce stores with UPI checkout, like The Healthy Sugar Company. Get a quote.",
+      "E-commerce website development company in Calicut, Kerala: Shopify and WooCommerce stores with UPI checkout, built to sell from day one. Get a quote.",
     h1: "E-commerce website development company in Calicut, Kerala",
     summary:
       "Marketlube builds e-commerce websites from Calicut, Kerala, for D2C and retail brands selling across India and the GCC. We design and develop Shopify, WooCommerce and headless Next.js stores with payments, shipping, tracking and product feeds set up, ready for ads on day one.",

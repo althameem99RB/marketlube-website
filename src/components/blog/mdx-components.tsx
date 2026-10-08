@@ -13,12 +13,16 @@
  *   edge fades while there is more table to see (TableScroll)
  * - blockquote: "**Quick answer:** …" becomes a solid topic-colour block
  *   with ink type; any other quote is a large pull quote on a colour rule
+ * - img: a registered screenshot (src/content/blog-figures.ts) at its real
+ *   size, with its caption from the markdown title; it opens full size
  */
+import Image from "next/image";
 import Link from "next/link";
 import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import { SITE_URL } from "@/lib/seo";
 import { TableScroll } from "@/components/blog/TableScroll";
+import { blogFigures } from "@/content/blog-figures";
 
 /** Plain text of a React tree (for labels and quote detection) */
 export function textOf(node: ReactNode): string {
@@ -161,11 +165,49 @@ function Blockquote({ children }: ComponentProps<"blockquote">) {
   );
 }
 
+/**
+ * A screenshot in a post: `![alt](/path.webp "caption")`. Markdown puts an
+ * image inside a <p>, where a <figure> isn't allowed, so the frame and the
+ * caption are block-level spans. The size comes from the registry, so the
+ * picture reserves its space before it loads; an image that isn't
+ * registered, or has no alt text, fails the build instead of shifting the
+ * page or reaching readers without a description (validate-posts.mjs runs
+ * the same checks before the build). A tap or click opens it full size.
+ */
+function PostImage({ src, alt, title }: ComponentProps<"img">) {
+  const path = typeof src === "string" ? src : "";
+  const size = blogFigures[path];
+  if (!size) throw new Error(`Post image "${path}": register it in src/content/blog-figures.ts with its width and height`);
+  if (!alt?.trim()) throw new Error(`Post image "${path}" has no alt text`);
+  return (
+    <span className="not-prose my-10 block md:my-12">
+      <a
+        href={path}
+        target="_blank"
+        rel="noopener"
+        className="block overflow-hidden rounded-[10px] bg-bg-2 ring-1 ring-white/10 [outline-offset:3px]"
+      >
+        <Image
+          src={path}
+          alt={alt}
+          width={size.width}
+          height={size.height}
+          sizes="(min-width: 768px) 680px, 92vw"
+          className="block h-auto w-full"
+        />
+        <span className="sr-only"> (opens the full-size image in a new tab)</span>
+      </a>
+      {title ? <span className="mt-3 block text-pretty text-[0.8125rem] leading-snug text-fg-3">{title}</span> : null}
+    </span>
+  );
+}
+
 export const mdxComponents: MDXComponents = {
   a: Anchor,
   h2: heading("h2"),
   h3: heading("h3"),
   table: Table,
   blockquote: Blockquote,
+  img: PostImage,
   hr: () => <hr className="not-prose my-14 border-0 border-t border-line-2" />,
 };

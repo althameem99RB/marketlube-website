@@ -91,14 +91,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Slim nav payloads — the client header never ships full content data.
   // Gated services (app development until 2 shipped apps, BRIEF A11) stay out of the nav.
-  const navServices: NavService[] = services.filter(serviceIndexable).map(({ slug, name, short, pillar, icon }) => ({
-    slug,
-    name,
-    short,
-    pillar,
-    icon,
-  }));
-  const navIndustries: NavIndustry[] = industries.map(({ slug, name, icon }) => ({ slug, name, icon }));
+  const navServices: NavService[] = services.filter(serviceIndexable).map(({ slug, name, pillar }) => ({ slug, name, pillar }));
+  const navIndustries: NavIndustry[] = industries.map(({ slug, name }) => ({ slug, name }));
   // The menus' real work is not in the page: the header fetches /nav-previews.json on the first
   // menu intent (src/app/nav-previews.json/route.ts)
 

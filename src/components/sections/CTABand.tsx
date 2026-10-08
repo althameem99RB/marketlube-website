@@ -130,7 +130,7 @@ export function CTABand({
           >
             {title}
           </h2>
-          <p className={`${c.in} mt-6 max-w-[46ch] text-pretty text-lead text-[#0b0d12]/72`} style={i(2)}>
+          <p className={`${c.in} ${c.lead} mt-6 max-w-[46ch] text-pretty text-lead text-[#0b0d12]/72`} style={i(2)}>
             {lead}
           </p>
           <div className={`${c.in} mt-9 flex flex-wrap items-center gap-x-7 gap-y-3`} style={i(3)}>

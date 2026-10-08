@@ -15,20 +15,21 @@
  * the site-wide film viewer, and ?film=<id> links straight to it (the
  * canonical stays the clean path). Since 4 Oct 2026 each of those films
  * has VideoObject JSON-LD (PRACTICES §3: only a full film a visitor can
- * watch; SEO-V2 §5.1 #8): FULL_FILMS_ON_PAGE turns it off again.
+ * watch; SEO-V2 §5.1 #8), built in src/lib/video-objects.ts, which also
+ * feeds the video sitemap; AI_FULL_FILMS_ON_PAGE there turns both off again.
  */
 import Link from "next/link";
 import { AiVideoGallery } from "@/components/ai-videos/AiVideoGallery";
 import { HowWeMake } from "@/components/ai-videos/HowWeMake";
-import { posterFor } from "@/components/ai-videos/media";
 import s from "@/components/ai-videos/ai-videos.module.css";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CopyLink } from "@/components/ui/CopyLink";
 import { Disclosure } from "@/components/ui/Disclosure";
-import { aiVideos, aiVideosLive, FILM_SIZE, isLiveAiVideo, type AiVideo, type AiVideoCategory } from "@/content/ai-videos";
-import { buildMetadata, isoDate, ORG_ID, SITE_URL } from "@/lib/seo";
+import { aiVideos, aiVideosLive } from "@/content/ai-videos";
+import { buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
+import { aiVideoObjects } from "@/lib/video-objects";
 
 const PATH = "/ai-videos";
 /* SEO-KEYWORDS §1.1, verbatim (56 with " | Marketlube"). Never the "AI video
@@ -52,62 +53,6 @@ const OG_IMAGE = {
 metadata.openGraph = { ...metadata.openGraph, images: [OG_IMAGE] };
 metadata.twitter = { ...metadata.twitter, images: [OG_IMAGE] };
 
-const abs = (url: string) => (url.startsWith("/") ? `${SITE_URL}${url}` : url);
-
-/** seconds → ISO 8601 duration (32 → "PT32S", 75 → "PT1M15S") */
-const isoDuration = (sec: number) => {
-  const m = Math.floor(sec / 60);
-  const s = Math.round(sec % 60);
-  return `PT${m ? `${m}M` : ""}${s || !m ? `${s}S` : ""}`;
-};
-
-/** What each kind of film is called in its description ("An AI-made brand film by Marketlube…") */
-const KIND: Record<AiVideoCategory, string> = {
-  festive: "festive film",
-  "product-film": "product film",
-  "brand-film": "brand film",
-  "scroll-stopper": "scroll-stopper",
-  "real-estate": "real-estate walkthrough",
-  explainer: "explainer",
-};
-
-/**
- * VideoObject for each real film that plays in full on this page, with what
- * Google's video markup asks for: name, description, thumbnailUrl,
- * uploadDate with a time zone, contentUrl and duration. contentUrl is the
- * whole film the viewer plays (`film`, self-hosted, with its sound), its
- * duration and size the file's own (measured 4 Oct 2026); uploadDate is
- * the film's real date (ai-videos.ts `date`). No embedUrl: the ?film= link
- * opens this page itself, and Google's embedUrl must be a player, never the
- * page a video sits on. Each description says the film is AI-made, as the
- * viewer's label does. A muted preview or a film without its whole copy
- * gets none (PRACTICES §3).
- */
-function videoJsonLd(list: AiVideo[]) {
-  return list.filter(isLiveAiVideo).flatMap((v) => {
-    const poster = posterFor(v);
-    if (!poster || !v.film || !v.length || !v.date) return [];
-    return [
-      {
-        "@context": "https://schema.org",
-        "@type": "VideoObject",
-        "@id": `${SITE_URL}${PATH}#film-${v.id}`,
-        name: v.title,
-        description: `${v.brief} An AI-made ${KIND[v.category]} by Marketlube${v.client ? ` for ${v.client}` : ""}.`,
-        thumbnailUrl: abs(poster.src),
-        contentUrl: abs(v.film),
-        uploadDate: isoDate(v.date),
-        duration: isoDuration(v.length),
-        ...FILM_SIZE[v.format],
-        creator: { "@id": ORG_ID },
-      },
-    ];
-  });
-}
-
-/** VideoObject markup on or off (see the header note) */
-const FULL_FILMS_ON_PAGE = true;
-
 const link = "text-fg underline decoration-fg-4 underline-offset-4 transition-colors duration-hover hover:decoration-fg";
 
 /** The page is a collection of films, not a service (the pillar is the Service) */
@@ -129,7 +74,7 @@ const collectionJsonLd = {
 };
 
 export default function AiVideosPage() {
-  const videos = FULL_FILMS_ON_PAGE ? videoJsonLd(aiVideos) : [];
+  const videos = aiVideoObjects();
   // the collection names its films (each declared in its own block below)
   const collection = videos.length ? { ...collectionJsonLd, hasPart: videos.map((v) => ({ "@id": v["@id"] })) } : collectionJsonLd;
 

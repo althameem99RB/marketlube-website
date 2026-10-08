@@ -45,9 +45,7 @@ const STILLS: Record<string, StillOf> = {
   // Clarix: the home page on a phone, and the BCA guide that ranks first in our check
   "/case-studies/clarix/clarix-home-mobile.webp": { caseStudy: "clarix", device: "mobile" },
   "/case-studies/clarix/clarix-bca-trivandrum-desktop.webp": { caseStudy: "clarix", page: "/blog/clarix-kerala-best-bca-trivandrum", device: "desktop" },
-  // the stores' home pages
-  "/work/ecommerce/site-the-healthy-sugar-company-desktop.webp": { project: "healthy-sugar-company-ecommerce", device: "desktop" },
-  "/work/ecommerce/site-the-healthy-sugar-company-mobile.webp": { project: "healthy-sugar-company-ecommerce", device: "mobile" },
+  // the store's home pages (never The Healthy Sugar Company's: its WooCommerce store is not our build, founder, 7 Oct 2026)
   "/work/ecommerce/site-furnixr-desktop.webp": { project: "furnixr-ecommerce", device: "desktop" },
   "/work/ecommerce/site-furnixr-mobile.webp": { project: "furnixr-ecommerce", device: "mobile" },
 };

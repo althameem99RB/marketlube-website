@@ -3,6 +3,9 @@
 Status: COMPLETE (2026-09-28). Written incrementally; sections appear in the order they were finished (3 → 1 → 2 → 6 → 1f/2f → 7 → 4 → 5 → 8).
 
 **TL;DR**
+
+> **Correction, 7 Oct 2026 (founder):** Marketlube built The Healthy Sugar Company's **first online store, on Shopify**, and gave inputs on the WooCommerce store described in §1 ("we only made the shopify version, but guided inputs for woocomemrce version too"). We did **not** build the WooCommerce store. §1 describes HSC's own store, not our work: never present its screenshots, stack, features or launch date as our build. Superseded: §3c's "1 → 3" count, §5a's HSC chips, FAQ, hero and home-strip ideas, §5c's HSC object (the live object is in `src/content/projects/real.ts`) and the "built by Marketlube" reading below; §8 Q1 is answered for HSC. The founder also reports that Marketlube made HSC's launch creatives and packaging design (first round, 7 Oct 2026). No screenshot or archive of the Shopify store exists (Wayback, archive.today and Common Crawl hold none; RDAP dates the domain from 25 Jul 2025; its records last changed on 12 Aug 2026, the day a certificate for its WooCommerce host on Hostinger appeared, after single-name certificates of the kind Shopify issues on 12 Jul 2026), so our work there carries no year on the live site.
+
 - **The Healthy Sugar Company** (thehealthysugarcompany.com):
   - A Kerala (Ernakulam) stevia "zero-calorie sugar replacer" brand: 5 products at ₹499–₹1,199, India-only delivery via India Post.
   - **WordPress 7.1 + WooCommerce 11.1 + Elementor + WoodMart theme on Hostinger**, with **Cashfree One-Click Checkout** (UPI/cards/wallets), WhatsApp chat, Yoast and Meta CAPI. No COD, no subscriptions, no reviews yet.
@@ -11,7 +14,7 @@ Status: COMPLETE (2026-09-28). Written incrementally; sections appear in the ord
   - A furniture and decor store: ~300 products at Rs 2.7k–48.5k in 7 collections.
   - **Shopify, "Studio" theme heavily customised**, with **WhatsApp ordering**: both the cart and "Buy It Now" hand off to WhatsApp. Also a custom pincode delivery check, Klaviyo and Judge.me.
   - It shows **hard-coded "Verified Buyer" reviews and a "4.7/5 (69 reviews)" placeholder**, which must be fixed before we showcase it.
-- Neither site credits Marketlube, so **"built by Marketlube" is founder-reported**. No founder ranking claims came with this brief. Spot-checks: both sites are #1 or top 10 for their brand names and don't rank for category terms (§6).
+- Furnixr carries no credit, so **"built by Marketlube" is founder-reported** there; for HSC see the correction above (its WooCommerce store is not our build). No founder ranking claims came with this brief. Spot-checks: both sites are #1 or top 10 for their brand names and don't rank for category terms (§6).
 - **Repo:** the e-commerce chip has 6 projects today, only 1 real (Proteinuts Store). §5c has paste-ready `Project` objects for HSC and Furnixr (→ 3 real). They need local-image support in `media.ts` (§5b).
 - **§4 proposes 6 concept stores:** Mistline Coffee, Kayavi Store, Drapewell, Ohmline, Barhi House, Lumira Store. Names were checked, and the mock currency (₹/AED) was verified against the real `util.ts`.
 - **14 WebP screenshots** are in `public/work/ecommerce/` (§7). Open questions are in §8.
@@ -49,7 +52,7 @@ Real projects tagged `industry: "retail-ecommerce"` but NOT e-commerce builds: `
 
 ### 3c · Takeaways for the build
 
-- The real e-commerce proof is thin: one real storefront (Proteinuts, device mockups only, no URL). The Healthy Sugar Company and Furnixr would take real e-com from 1 → 3.
+- The real e-commerce proof is thin: one real storefront (Proteinuts, device mockups only, no URL). The Healthy Sugar Company and Furnixr would take real e-com from 1 → 3. *(Superseded 7 Oct 2026 for HSC: its project is our first store, on Shopify. Its cards and its page's hero are a flat block in its red with its name (no picture of the Shopify store is on file); its WooCommerce store's screens show only in that page's gallery, captioned as that store.)*
 - Concept coverage already includes supplements (FitFuel), spices (Pepperleaf), oud (Oudhaus), handloom (Threadloom), grocery app (Cartwise). New mock concepts (section 4) must avoid duplicating these categories/names.
 - `MockArt` has a `storefront` variant; concepts-b.ts header notes the mock prints **₹ or AED only** (seeded), so KSA/Qatar/Bahrain concepts should avoid price-showing variants (storefront, ads, dashboard, product phone) until MockArt supports SAR/QAR/BHD.
 - There is no `url`/`liveUrl` field on `Project` today. Real live stores would benefit from one (see section 5).
@@ -344,19 +347,19 @@ Mix: 3 Kerala + 3 UAE; Shopify ×3, WooCommerce ×1, headless ×1, custom ×1, m
    - **Real stores first, as big "live" cards:**
      - A browser frame showing `site-<slug>-desktop-long.webp`. It slow-scrolls (translateY over ~8 s) when in view or on hover; under `prefers-reduced-motion` it's static on the top frame.
      - An overlapping phone frame with `site-<slug>-mobile.webp`.
-     - Chips for the platform and the checkout detail that makes each store interesting: **WooCommerce · Cashfree UPI one-click** for HSC; **Shopify · WhatsApp ordering · pincode delivery check** for Furnixr.
+     - Chips for the platform and the checkout detail that makes each store interesting: **WooCommerce · Cashfree UPI one-click** for HSC; **Shopify · WhatsApp ordering · pincode delivery check** for Furnixr. *(Superseded 7 Oct 2026: HSC's WooCommerce store is not our build and is not in the band.)*
      - Two links: "Case study →" (`/work/<slug>`) and "Visit live store ↗". Show the second only once the founder confirms the client is OK with it.
      - Proteinuts Store (real, device mockups from Cloudinary) joins as the third real card.
    - **Then a "Concept lab" row** of the concept stores, all mock `storefront` art: FitFuel, Pepperleaf, Oudhaus, Threadloom + the six in §4. Each card carries the existing "Concept" badge, and the row gets a one-line note: "Concept work shows how we'd approach a category; it isn't client work." Concept pages stay noindex.
    - Small content tweaks on the same page:
      - Add **"Cashfree"** and **"WhatsApp Business"** to the service's `tools` (both are now proven by real work).
-     - The FAQ "Do you support COD and UPI?" can point to the HSC store (UPI via Cashfree).
-     - The hero stage's base photo could rotate to `furnixrHome` or `hscHome` once local media works (it's `proteinTablet` today).
+     - The FAQ "Do you support COD and UPI?" can point to the HSC store (UPI via Cashfree). *(Superseded 7 Oct 2026: not our build, so never.)*
+     - The hero stage's base photo could rotate to `furnixrHome` or `hscHome` once local media works (it's `proteinTablet` today). *(Superseded 7 Oct 2026: never `hscHome`.)*
 2. **`/work?type=ecommerce` needs no new UI.** The E-commerce chip already exists (`ProjectCategory "ecommerce"`, `SERVICE_CATEGORY` maps the service to it). `WorkExplorer` already lists real work first and concepts under "Concept lab" with a badge.
    - With both real objects below, the chip goes from 6 (1 real) → **8 (3 real)**, and → **14 (3 real + 11 concepts)** once §4 lands.
    - Optional later: a secondary facet "Shopify / WooCommerce / Headless / Custom" driven by a new `platform` field (5b). Only worth it once there are ≥ 3 real stores per platform.
 3. **Home page: a slim teaser.** Don't add another full section: the home already has 11 plus the CTA band, and other wave-2 work (ReelsBuddy, Zajel, AI video) is competing for space.
-   - Place a one-row "Stores we've built" strip right after `WorkRail`: two auto-scrolling browser previews (HSC, Furnixr), each with platform + checkout chips, plus a CTA "See e-commerce work →" to `/services/ecommerce-development`.
+   - Place a one-row "Stores we've built" strip right after `WorkRail`: two auto-scrolling browser previews (HSC, Furnixr), each with platform + checkout chips, plus a CTA "See e-commerce work →" to `/services/ecommerce-development`. *(Superseded 7 Oct 2026: HSC's WooCommerce store is not our build; the strip shows Furnixr and Proteinuts.)*
    - Mobile: a horizontal swipe of the two phone screenshots. Lazy-load everything (the long images are ~220–245 KB each).
 
 ### 5b · Small data/type prerequisites (for the build agent; not done here)
@@ -393,7 +396,7 @@ furnixrCollectionMobile: local("/work/ecommerce/site-furnixr-collection-mobile.w
 Honesty notes: every fact below was verified on the live sites on 2026-09-28, **except the Marketlube scope**. No credit appears on either site, so "we built it" is **founder-reported**. `deliverables`/`services` list what the live stores contain; trim them to what Marketlube actually did. No metrics, no testimonials (both sites show numbers/reviews that are the clients' own claims or placeholders, not ours).
 
 ```ts
-  /* ——— The Healthy Sugar Company — WooCommerce store (founder-reported: built by Marketlube) ——— */
+  /* The Healthy Sugar Company: superseded 7 Oct 2026, its WooCommerce store is not our build (see the correction at the top) */
   {
     slug: "healthy-sugar-company-ecommerce",
     title: "The Healthy Sugar Company",
@@ -487,7 +490,7 @@ Why these field choices:
 
 ## 8 · Open questions for the founder
 
-1. **Scope and credit.** What exactly did Marketlube do on each store (design, theme customisation, build, product uploads, photography, packaging/logo, SEO, ads, ongoing care)? Neither site credits Marketlube, so the credit is founder-reported until confirmed. Confirm the launch dates too: HSC went live around Aug–Sep 2026; Furnixr was rebuilt around Jun–Jul 2026 on a store dating from Mar 2024.
+1. **Scope and credit.** *(Answered for HSC, 7 Oct 2026: we built its first store, on Shopify, and gave inputs on the WooCommerce store; the founder also reports its launch creatives and packaging design as ours. Still open for Furnixr.)* What exactly did Marketlube do on each store (design, theme customisation, build, product uploads, photography, packaging/logo, SEO, ads, ongoing care)? Neither site credits Marketlube, so the credit is founder-reported until confirmed. Confirm the launch dates too: HSC went live around Aug–Sep 2026; Furnixr was rebuilt around Jun–Jul 2026 on a store dating from Mar 2024.
 2. **Permission.** Can we publish the screenshots and link to both live stores? Ideally get a written OK from each client. Any approved quote to add later? (We will not invent one.)
 3. **Furnixr's location.** There's no address, about page or policies on the site. Which city/market should the project carry (`market`, `location`)? Is it a Kerala client?
 4. **Fix before featuring?** Both stores have issues that would reflect on Marketlube once we show them:

@@ -73,7 +73,7 @@ Vendors demo on clean samples, so test on your own mess:
 
 ## Where would AI fit, module by module, in a growing firm's ERP?
 
-ReelsBuddy makes 500+ videos a month (its own figure) and runs everything on the ERP we built for it: a leads and sales CRM with a quotations builder, a production board where every sold video is a card, accounts, HR and hiring, and reports. When we read its dashboards on 28 September 2026, the live production board held 423 cards and the hiring pipeline had taken 706 applications ([ReelsBuddy case study](/case-studies/reelsbuddy)).
+ReelsBuddy has made 3,000+ videos so far (reported by our team) and runs everything on the ERP we built for it: a leads and sales CRM with a quotations builder, a production board where every sold video is a card, accounts, HR and hiring, and reports. When we read its dashboards on 28 September 2026, the live production board held 423 cards and the hiring pipeline had taken 706 applications ([ReelsBuddy case study](/case-studies/reelsbuddy)).
 
 Here is where we would add AI to an ERP like it. This is our position on where AI earns its place, not a description of features ReelsBuddy runs today:
 

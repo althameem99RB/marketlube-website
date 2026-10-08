@@ -151,8 +151,10 @@ const LOOKS: Record<IndustrySlug, IndustryLook> = {
     bg: "#f1ece2",
     fg: INK,
     tile: "colour",
-    // Unsplash: Charanjeet Dhiman — placeholder, replace with real photo
-    picture: stock("1775133263714-848c8fe09e73", "An Ayurveda oil treatment in a warm treatment room", "40% 45%"),
+    // Tejori's Instagram post (7 Oct 2026), the vertical's first real work, in place of the Unsplash
+    // Ayurveda photo (Charanjeet Dhiman, 1775133263714-848c8fe09e73). The crop keeps its headline, its
+    // icon and the hair parting; the tile stays a colour block, so the hub mosaic is unchanged
+    picture: real("tejoriScalpStandard", "Tejori", "50% 12%"),
   },
 };
 

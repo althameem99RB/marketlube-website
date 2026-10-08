@@ -316,8 +316,11 @@ const SHOT_SIZES = {
  */
 function SeenOnGoogle({ rows, cs }: { rows: CaseRanking[]; cs: CaseStudy }) {
   const one = rows.length === 1;
+  // "from Kerala" only when every screenshot shows Google's location as Kerala: Xale's 7 Oct 2026 crop
+  // shows no location line, so its row names none, and neither may the intro over it
+  const kerala = rows.every((r) => /from Kerala/.test(r.evidence?.where ?? ""));
   // one string: JSX text that runs over several lines after an {expression} loses its leading space
-  const intro = `${one ? "A screenshot of our own search" : "Screenshots of our own searches"} from Kerala, in Chrome on a laptop signed in to Google, cropped from the search box down to the brand's result. Signed-in results can differ by person, place and day.`;
+  const intro = `${one ? "A screenshot of our own search" : "Screenshots of our own searches"}${kerala ? " from Kerala" : ""}, in Chrome on a laptop signed in to Google, cropped from the search box down to the brand's result.${kerala ? "" : " Each row says when it was seen, and names a place only where the screenshot shows one."} Signed-in results can differ by person, place and day.`;
   const which = one ? "the" : "a";
   return (
     <InView className={cn(s.reveal, "mt-10 md:mt-16")}>

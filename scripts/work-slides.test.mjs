@@ -48,7 +48,8 @@ register(
 
 const W = await import(pathToFileURL(SRC + "lib/work-slides.ts").href);
 const { projects } = await import(pathToFileURL(SRC + "content/projects.ts").href);
-const { EXCLUDED_KEYS } = { EXCLUDED_KEYS: ["performanceDash", "brandingKV", "videoKV", "woodux", "accoundingsDashAlt", "proteinMobileAlt", "hscHomeLong", "furnixrHomeLong", "bosqFilmGrey"] };
+// HSC's six screens show its WooCommerce store, not our build (founder, 7 Oct 2026), and Tejori's two stat posts carry its own claims: never in a slider
+const { EXCLUDED_KEYS } = { EXCLUDED_KEYS: ["performanceDash", "brandingKV", "videoKV", "woodux", "accoundingsDashAlt", "proteinMobileAlt", "hscHome", "hscHomeLong", "hscHomeMobile", "hscProduct", "hscProductMobile", "hscCollection", "furnixrHomeLong", "bosqFilmGrey", "tejoriFlakeStat", "tejoriOilStats"] };
 const { ZAJEL_LINKABLE } = await import(pathToFileURL(SRC + "components/case-studies/linkable.ts").href);
 const { IS_LIVE } = await import(pathToFileURL(SRC + "lib/env.ts").href);
 
@@ -66,6 +67,18 @@ test("the library is real work only: no concept project, no stock, no excluded k
     assert.ok(!EXCLUDED_KEYS.some((k) => s.id === `p:${k}`), `excluded key ${s.id}`);
     if (s.source === "project") assert.ok(projects.some((p) => p.real && [p.cover, ...p.gallery].some((a) => a.type === "media" && `p:${a.key}` === s.id)), `not from a real project ${s.id}`);
     assert.ok(!conceptKeys.has(s.id) || lib.some((x) => x.id === s.id && x.source === "project"), `concept ${s.id}`);
+  }
+});
+
+test("pictures of a client's own site (clientSitePictures) are never a slide; its cards' block has a label and a colour", () => {
+  const own = projects.filter((p) => p.clientSitePictures);
+  assert.ok(own.some((p) => p.slug === "healthy-sugar-company-ecommerce"), "HSC's WooCommerce store is not our build (founder, 7 Oct 2026)");
+  for (const p of own) {
+    for (const a of [p.cover, ...p.gallery]) {
+      if (a.type === "media") assert.ok(!lib.some((s) => s.mediaKey === a.key || s.id === `p:${a.key}`), `${p.slug}: ${a.key} is a slide`);
+    }
+    assert.ok(p.clientSitePictures.label?.trim(), `${p.slug}: no label for its block`);
+    assert.match(p.accent, /^#[0-9a-f]{6}$/i, `${p.slug}: accent`);
   }
 });
 
@@ -353,11 +366,14 @@ test("sites and captures: newest first, one per site, labels", () => {
   const list = W.sites({ kind: "website", salt: "launch", max: 8 });
   assert.ok(list.length >= 5);
   assert.equal(new Set(list.map((c) => c.slug)).size, list.length);
-  assert.ok(list.every((c) => !["healthy-sugar", "furnixr"].includes(c.slug)), "a store in the websites feed");
+  assert.ok(list.every((c) => !["furnixr"].includes(c.slug)), "a store in the websites feed");
   const stores = W.sites({ kind: "store", salt: "stores", max: 8 });
-  assert.ok(stores.every((c) => ["healthy-sugar", "furnixr"].includes(c.slug)));
+  assert.ok(stores.every((c) => ["furnixr"].includes(c.slug)));
   assert.equal(W.siteLabel(W.captureFor({ caseStudy: "skymark-education" })), "Skymark Education · website design");
-  assert.equal(W.captureFor({ project: "healthy-sugar-company-ecommerce" })?.slug, "healthy-sugar");
+  assert.equal(W.captureFor({ project: "furnixr-ecommerce" })?.slug, "furnixr");
+  // HSC's WooCommerce store is not our build (founder, 7 Oct 2026): no capture of it, anywhere
+  assert.equal(W.captureFor({ project: "healthy-sugar-company-ecommerce" }), undefined);
+  assert.ok(W.sites({ salt: "t", max: 99 }).every((c) => c.slug !== "healthy-sugar"), "HSC's store as a site we built");
 });
 
 test("a page capture (a ranking guide) is pageCapture()'s alone: never in sites() or captureFor()", () => {
@@ -393,7 +409,9 @@ test("nav previews: word blocks where there is no work, at most 8 slides an item
     assert.ok(idle.length >= 4 && idle.length <= W.NAV_MAX, `idle ${k}: ${idle.length}`);
     assert.equal(new Set(idle.map((i) => full.slides[i][1])).size, idle.length, `idle ${k}: a client twice`);
   }
-  for (const k of ["healthcare", "jewellery", "beauty-wellness"]) assert.ok(!Array.isArray(n.industries[k]), k);
+  for (const k of ["healthcare", "jewellery"]) assert.ok(!Array.isArray(n.industries[k]), k);
+  // beauty and wellness has real work since Tejori's Instagram designs (7 Oct 2026): its row shows them
+  assert.ok(Array.isArray(n.industries["beauty-wellness"]), "beauty-wellness: Tejori's posts");
   // a word block's caption is one line in the mega preview (13 px type in a 264 px box, nowrap):
   // 38 characters at most, or it ends in an ellipsis (it-support read "…for teams i…")
   for (const block of [...Object.values(full.services), ...Object.values(full.industries)]) {
@@ -434,8 +452,10 @@ test("the feeds on every page never show ReelsBuddy (founder: no ReelsBuddy ment
 test("a new real project appears first in its category and in `all` with no slider change", async () => {
   // a fixture copy of the content: one extra real project, added today, a real media key
   const { realProjects } = await import(pathToFileURL(SRC + "content/projects/real.ts").href);
-  // a week after the launch day: the founder adds one project (kursiiHighway is a real key no gallery uses)
-  const LATER = "2026-10-07";
+  // two weeks after the launch day: the founder adds one project (kursiiHighway is a real key no gallery uses).
+  // Not 7 Oct 2026: Tejori, a real project, went on the site that day, so the fixture would share the lead
+  // with it; by 14 Oct Tejori is past NEW_DAYS and the fixture is the only brand-new work
+  const LATER = "2026-10-14";
   const fake = {
     ...realProjects[0],
     slug: "fixture-new-brand",
@@ -466,7 +486,7 @@ test("a new real project appears first in its category and in `all` with no slid
     assert.equal(s.href, "/work/fixture-new-brand");
     assert.deepEqual(s.services, ["branding"]);
     // it leaves the lead after NEW_DAYS and joins the rotating fresh tier
-    const later = F.slides({ services: ["branding"] }, { salt: "svc:branding", head: 1, max: 30, perClient: 3 }, "2026-10-20");
+    const later = F.slides({ services: ["branding"] }, { salt: "svc:branding", head: 1, max: 30, perClient: 3 }, "2026-10-27");
     assert.ok(later.some((x) => x.id === ID), "gone from its feed after a fortnight");
     // no other feed changes: a web feed never shows it
     assert.ok(!F.slides({ services: ["web-development"] }, { salt: "w", head: 1, max: 30, perClient: 3 }, LATER).some((x) => x.id === ID));

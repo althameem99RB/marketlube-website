@@ -3,9 +3,12 @@
  * /services/ecommerce-development as #stores).
  *
  * Real stores come first, each on a flat panel in its own colour:
- *   xl (12 cols)  [HSC 5][Furnixr 4][Proteinuts 3]
- *   md (6 cols)   [HSC 6] / [Furnixr 3][Proteinuts 3]
- *   phones        stacked
+ *   xl (12 cols)  three stores [5][4][3]; two stores [6][6]
+ *   md (6 cols)   three stores [6] / [3][3]; two stores [3][3]
+ *   phones        a swipe row
+ * Today two stores (Furnixr, Proteinuts): The Healthy Sugar Company's
+ * WooCommerce store left the band on 7 Oct 2026, as it is not our build
+ * (content/showcase/ecommerce.ts).
  * Live stores link out ("Visit store ↗", new tab) and the whole card is the
  * hit area; each store's home page scrolls by itself in its browser window,
  * one store at a time (work-slider SiteScroll, one group), and the store
@@ -40,6 +43,8 @@ import { ConceptRow } from "./ConceptRow";
 import s from "./showcase.module.css";
 
 const SPANS = [s.span0, s.span1, s.span2];
+/** Two stores take half the row each (no empty columns beside the second) */
+const HALF = [s.half, s.half];
 
 /** next/image `sizes` per card position: [browser window, phone, photo] */
 const SIZES: [string, string, string][] = [
@@ -48,20 +53,27 @@ const SIZES: [string, string, string][] = [
   ["(min-width: 1280px) 230px, (min-width: 768px) 36vw, 72vw", "(min-width: 768px) 110px, 100px", "(min-width: 1280px) 310px, (min-width: 768px) 45vw, 100vw"],
 ];
 
+/** …and for two stores, half the row each: [browser window, phone, photo] */
+const SIZES_HALF: [string, string, string] = [
+  "(min-width: 1280px) 500px, (min-width: 768px) 36vw, 72vw",
+  "(min-width: 1280px) 150px, (min-width: 768px) 120px, 100px",
+  "(min-width: 1280px) 670px, (min-width: 768px) 45vw, 100vw",
+];
+
 /** The store's own living capture (captureFor applies the gates), when the manifest has one */
 function capture(store: RealStore): ClientSite | undefined {
   const c = captureFor({ project: store.href?.replace(/^\/work\//, "") });
   return c ? siteProps(c, "desktop", { alt: true }) : undefined;
 }
 
-function StoreCard({ store, n }: { store: RealStore; n: number }) {
+function StoreCard({ store, n, half }: { store: RealStore; n: number; half: boolean }) {
   const live = Boolean(store.url);
   const style = { "--panel": store.palette.panel } as CSSProperties;
 
   return (
     // the whole card is its window's hover and focus area (the link's hit area covers the frame)
     <article className={s.card} style={style} data-relay-hold="">
-      <StoreStage store={store} sizes={SIZES[n] ?? SIZES[2]} live={capture(store)} />
+      <StoreStage store={store} sizes={half ? SIZES_HALF : (SIZES[n] ?? SIZES[2])} live={capture(store)} />
       <div className={s.caption}>
         <p className={s.meta}>
           <span aria-hidden className={s.swatch} />
@@ -108,6 +120,7 @@ function StoreCard({ store, n }: { store: RealStore; n: number }) {
 
 export function EcommerceShowcase({ id = "stores", className }: { id?: string; className?: string }) {
   const titleId = `${id}-title`;
+  const half = realStores.length === 2;
 
   return (
     <section id={id} aria-labelledby={titleId} className={cn(s.root, "container-x section-y", className)}>
@@ -120,7 +133,7 @@ export function EcommerceShowcase({ id = "stores", className }: { id?: string; c
           </h2>
         </div>
         <div className={s.headLead}>
-          <p>Shops we designed and built for D2C brands, on WooCommerce and Shopify.</p>
+          <p>Shops we designed and built for D2C brands.</p>
           <p className={s.hint}>
             Each store&rsquo;s home page scrolls by itself, one at a time.{" "}
             <MotionControl label="the store pages" className="ml-2 align-middle" />
@@ -131,8 +144,8 @@ export function EcommerceShowcase({ id = "stores", className }: { id?: string; c
       <SiteScrollGroup mode="relay">
         <Reveal as="ul" stagger={0.08} className={s.stores}>
           {realStores.map((store, n) => (
-            <li key={store.slug} className={cn("min-w-0", SPANS[n] ?? s.span2)}>
-              <StoreCard store={store} n={n} />
+            <li key={store.slug} className={cn("min-w-0", (half ? HALF[n] : SPANS[n]) ?? s.span2)}>
+              <StoreCard store={store} n={n} half={half} />
             </li>
           ))}
         </Reveal>

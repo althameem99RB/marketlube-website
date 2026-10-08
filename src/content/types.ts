@@ -264,6 +264,25 @@ export interface Project {
   real: boolean;
   cover: Art;
   gallery: Art[]; // 2–6 extra visuals
+  /**
+   * Set when the cover and gallery show the client's own site, which is not
+   * our build (The Healthy Sugar Company: its WooCommerce store, which we
+   * gave inputs on; founder, 7 Oct 2026). Those pictures then show only in
+   * the project page's gallery, cover first, headed and captioned with these
+   * words instead of "The work" and galleryCaption(). Everywhere else the
+   * project stands as a flat block in its `accent` with its name in ink and
+   * `label` (<NameBlock>): every card (TileArt, the industry and city pages)
+   * and its own hero. The page keeps the site's own share card (no og:image
+   * of that store) and its CreativeWork carries no image. Its media keys stay
+   * out of every slider too (src/lib/work-slides.ts EXCLUDE), and their alt
+   * text names the site.
+   */
+  clientSitePictures?: {
+    heading: string;
+    caption: string;
+    /** What we made, in a few words, on the flat block ("First store, on Shopify") */
+    label: string;
+  };
   summary: string; // 2 sentences
   challenge: string; // paragraph(s), \n\n separated
   approach: Step[]; // 3–4
@@ -293,7 +312,7 @@ export interface Project {
    */
   industryUnconfirmed?: boolean;
   featured?: boolean; // home page gallery
-  /** Glow colour for cards (hex) */
+  /** The project's own colour (hex): the flat block that stands in for pictures of a client's site (clientSitePictures) */
   accent: string;
   /**
    * true only once the founder has confirmed the client's city in `location`.
@@ -380,6 +399,82 @@ export interface Location {
    * out of every sitemap and llms.txt.
    */
   gate?: "local-proof";
+  /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
+  updated?: string;
+}
+
+/* ———————————————————————— City-service pages ———————————————————————— */
+
+/**
+ * One local proof on a city-service page: a published case study whose
+ * client is in the page's city or its region, with the place exactly as
+ * that case study publishes it. The gate (src/lib/gates.ts cityPageProof)
+ * counts only rows whose case study is indexable and lists the page's
+ * service, and whose `place` names the city or its region.
+ */
+export interface CityProof {
+  caseStudy: CaseStudySlug;
+  /** The client's place as its case study prints it: "Calicut (Kozhikode)", "Manjeri, Malappuram" */
+  place: string;
+  /** What we did, in the case study's own words: "Designed and built luxartbuilders.com" */
+  work: string;
+  /** One or two sentences about the site: facts already published in the case study only */
+  line: string;
+  /** A real capture of the website, from the case study's own folder */
+  image: { src: string; alt: string; width: number; height: number; position?: string };
+  /** Where the place comes from (editors only, never rendered) */
+  source: string;
+}
+
+/**
+ * A city-service page (SEO-BUILD-BRIEF A13, SEO-KEYWORDS §1.3): one service
+ * in one city, at the root (`/{service}-{company|agency}-{city}`), owning
+ * "[service] company [city]" while the pillar stays Kerala-wide (KEYWORDS §0
+ * rule 2). Indexable only with ≥ 3 local proofs (gates.ts cityPageIndexable);
+ * 700–1,000+ words of its own, 5–7 local FAQs, the real office and map, and
+ * no lists of place names (PRACTICES §2.4).
+ */
+export interface CityPage {
+  /** Route segment, e.g. "web-design-company-calicut" */
+  slug: string;
+  /** The pillar this page is the city version of */
+  service: ServiceSlug;
+  city: string; // "Calicut"
+  /** The official name, when the city has two ("Kozhikode") */
+  cityAlt?: string;
+  region: string; // "Kerala"
+  country: string; // "India"
+  keyword: string;
+  /** ≤ 47 characters, so " | Marketlube" fits (the SEO-KEYWORDS §1.3 title, verbatim) */
+  title: string;
+  metaDescription: string;
+  /** Short link label for the footer and the pillar's proof row ("Web design in Calicut") */
+  navLabel: string;
+  eyebrow: string;
+  /** The big display lines of the H1, one string per line */
+  tagline: string[];
+  /** The keyword line inside the H1: the keyword and the title's place */
+  h1: string;
+  /** Answer capsule: who, what, where, the local proof */
+  summary: string;
+  /** The H2 over the intro, phrased as the buyer's question */
+  introTitle: string;
+  intro: string; // \n\n separated
+  /** Local notes under the intro (H3s) */
+  local: Step[];
+  /** The H2 over the proof, phrased as the buyer's question */
+  proofTitle: string;
+  proof: CityProof[];
+  /** The closing line under the proof, with its one link */
+  proofMore: Step;
+  /** How a project runs here (the process band) */
+  process: Step[];
+  /** The H2 over the reasons */
+  whyTitle: string;
+  whyUs: Step[];
+  /** Industries the local proof covers (linked only where their page is indexable) */
+  industries: IndustrySlug[];
+  faqs: FAQ[];
   /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
   updated?: string;
 }

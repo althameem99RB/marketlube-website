@@ -23,7 +23,7 @@ export interface SiteStat {
 export const legacyStats: readonly SiteStat[] = [
   { value: 59, suffix: "+", label: "Projects delivered" },
   // the same recount as countableStats below (the lint checks both): never fewer than the clients the site names
-  { value: 30, suffix: "", label: "Brands partnered" },
+  { value: 31, suffix: "", label: "Brands partnered" },
   { value: 12, prefix: "₹", suffix: "Cr+", label: "Client revenue driven" },
   { value: 96, suffix: "%", label: "Client retention" },
 ];
@@ -37,7 +37,7 @@ export const SHOW_LEGACY_STATS = false;
 /**
  * Countable, true numbers (founder default, 30 Sep 2026). Same shape and
  * order as legacyStats: [0] = projects, [1] = brands for every consumer.
- * - 26 "Portfolio projects" = every real project in the /work portfolio
+ * - 27 "Portfolio projects" = every real project in the /work portfolio
  *   (its "Real work" grid; never a concept), DERIVED in src/content/stats.ts
  *   from projects/real.ts. Pages, llms.txt and JSON-LD read that; this
  *   literal only mirrors it for the modules that still read site.stats,
@@ -47,23 +47,25 @@ export const SHOW_LEGACY_STATS = false;
  *   since 1 Oct 2026: before, this said "Published projects" and counted
  *   /work pages only (22: no Bosq, Clarix or Xale, which open their case
  *   studies, and Furnixr on hold) while the /work hero counted the grid
- *   (25). No project is held back now (founder, 1 Oct 2026).
- * - 30 = the client brands the live site shows as ours, recounted 1 Oct
+ *   (25). No project is held back now (founder, 1 Oct 2026). 27 since
+ *   Tejori's Instagram designs joined on 7 Oct 2026 (26 before).
+ * - 31 = the client brands the live site shows as ours, recounted 1 Oct
  *   2026 (Phase B N13a): the client of every /work page, case study and brand
- *   study in the sitemaps, plus the "For <brand>" credits on /ai-videos. 29
+ *   study in the sitemaps, plus the "For <brand>" credits on /ai-videos. 30
  *   are named; the Branch Accounts CRM's client is withheld but has its own
  *   page. Furnixr counts again since its hold was lifted (1 Oct 2026, 20:04;
  *   29 while it was held). Our own products (Xale, ReelsBuddy), the mixed
  *   Brand Reels and the Welt proposal don't count. The SEO lint recounts it
  *   from the build and fails when they differ. (23 until 30 Sep 2026: the
  *   old site's figure, which the clients the site names had overtaken.)
+ *   31 since 7 Oct 2026, when Tejori's /work page joined (30 before).
  * - 2022 = founding year (site.founded). 16 = entries in services.ts
  *   (14 until release 16 added SaaS explainer videos and AI automation,
  *   4 Oct 2026). Nothing recounts it: change it with services.ts.
  */
 export const countableStats: readonly SiteStat[] = [
-  { value: 26, suffix: "", label: "Portfolio projects" },
-  { value: 30, suffix: "", label: "Brands partnered" },
+  { value: 27, suffix: "", label: "Portfolio projects" },
+  { value: 31, suffix: "", label: "Brands partnered" },
   { value: 2022, suffix: "", label: "Growth partner since" },
   { value: 16, suffix: "", label: "Services" },
 ];

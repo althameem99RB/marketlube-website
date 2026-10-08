@@ -53,14 +53,18 @@
  *   AI film, creatives, SEO, branding, IT support) is founder-reported. The
  *   screens are real: the portal's sign-in screen (no client data on it), the
  *   app's Google Play screens (names and shipment ids blurred) and our own
- *   captures of the new website's preview, whose URL is never printed. The
+ *   captures of the new website's preview (30 Sep 2026, before launch), whose
+ *   URL is never printed. The site went live at zajel.com (read 7 Oct 2026, in
+ *   English only); the page says so and links it, and keeps the pre-launch
+ *   captures until zajel.com's technical fixes are in and we re-shoot
+ *   (content-wave-3-plan §6.2, §6.3). The
  *   Google reviews line says "most-reviewed" (60,965 at 4.3 on 30 Sep 2026,
  *   against about 180 Dubai courier listings), never "highest rated", and
  *   those numbers are ZAJEL's, never our results. No claim on the new logo,
  *   and no Arabic screens (the preview's switch fails). Published on the
  *   live site with the founder's approval (30 Sep 2026; `zajelPermission`,
- *   components/case-studies/linkable.ts). The unreleased site's preview URL
- *   is still never printed.
+ *   components/case-studies/linkable.ts). The old preview address is still
+ *   never printed: only zajel.com.
  * - No native-speaker Arabic claims until the founder names the reviewer
  *   (PRACTICES §4, PENDING-FROM-FOUNDER #22).
  * - DiYES: scope (landing page, marketing, ads, video) is founder-reported.
@@ -559,6 +563,22 @@ const serp = (dir: string, query: string, time: string, height: number, alt: str
   seen: "Seen on Google from Kerala · 2 Oct 2026",
 });
 
+/**
+ * Verified on 7 Oct 2026: the founder's own Google search (Chrome on his laptop, signed in; time from the
+ * screenshot's file name, IST). Google's location line is out of the frame, so no place is claimed, and
+ * the screenshot is scrolled a little, so no position either
+ * (docs/research/ranking-evidence/2026-10-07/README.md).
+ */
+const serpOct7 = (dir: string, query: string, time: string, height: number, alt: string): RankingEvidence => ({
+  src: `/case-studies/${dir}/serp-${query.replaceAll(" ", "-")}-2026-10-07.webp`,
+  width: SERP_W,
+  height,
+  alt,
+  captured: `7 Oct 2026, ${time} IST`,
+  where: "Google, the founder's own search",
+  seen: "Seen on Google · 7 Oct 2026",
+});
+
 /* ———————————————————————— Xale CRM ———————————————————————— */
 
 const xale: CaseStudy = {
@@ -843,6 +863,23 @@ const xale: CaseStudy = {
         "Google results for “best edtech industry crm”: Edtech Innovate, Gushwork and Kylas, then Xale CRM's blog post on the best CRM for EdTech and online course businesses",
       ),
     },
+    // The founder's screenshot of 7 Oct 2026, scrolled a little (the sponsored block's top is cut off): first
+    // page, no position, no place. "best crm for academies" below is a different query and stays reported
+    {
+      query: "best academy crm",
+      engine: "Google",
+      result: FIRST_PAGE,
+      status: "verified",
+      page: "/best-academy-crm",
+      note: "The first result after the sponsored one",
+      evidence: serpOct7(
+        "xale",
+        "best academy crm",
+        "15:34",
+        923,
+        "Google results for “best academy crm”: one sponsored result, then Xale CRM's page “Best Academy CRM 2026: Xale CRM for Institutes” at xale.in/best-academy-crm",
+      ),
+    },
     { query: "best crm for study abroad", engine: "Google India", result: REPORTED, status: "reported" },
     {
       query: "best crm for study abroad consultancies",
@@ -854,7 +891,7 @@ const xale: CaseStudy = {
   ],
   proofTitle: "Found for the exact searches study abroad teams type.",
   proofNote:
-    "Checked rows are our own search on 28 Sep 2026, with a US-based web index (Bing India for the brand search), not Google India, which differs by city and device. The two Google rows are screenshots of our own searches from Kerala on 2 Oct 2026 (Chrome on a laptop, signed in), scrolled a little, so they show the first page, not a position; signed-in results can differ by person, place and day. Rankings move daily. Reported rows are what our team has seen on Google and ChatGPT, with no dated check or screenshot yet. Xale CRM is made by Xale Private Limited; the build and search work was done by the team behind Marketlube.",
+    "Checked rows are our own search on 28 Sep 2026, with a US-based web index (Bing India for the brand search), not Google India, which differs by city and device. The three Google rows are screenshots of our founder's own searches (Chrome on a laptop, signed in): two from Kerala on 2 Oct 2026, and one on 7 Oct 2026 whose screenshot doesn't show a location. All three are scrolled a little, so they show the first page, not a position; signed-in results can differ by person, place and day. Rankings move daily. Reported rows are what our team has seen on Google and ChatGPT, with no dated check or screenshot yet. Xale CRM is made by Xale Private Limited; the build and search work was done by the team behind Marketlube.",
   // Source: Xale's co-founder (Marketlube's founder), 29 Sep 2026; the same
   // names are listed on xale.in. Users of the product, not Marketlube
   // clients (Skymark and Clarix are both, so their work links are shown
@@ -4147,23 +4184,26 @@ const reelsbuddy: CaseStudy = {
   kind: "Product",
   status: "Live",
   // prices as the founder framed them on 4 Oct 2026 ("for a full video (including presentation, scripting,
-  // shooting and editing), prices starts at 1999"; "999 for shoot only package"), matching the public menu
-  tagline: "Self-described as Kerala's biggest video production agency by volume: 500+ videos a month, full videos from ₹1,999",
+  // shooting and editing), prices starts at 1999"; "999 for shoot only package"), matching the public menu.
+  // Volume: founder, 7 Oct 2026: "Reelsbuddy did over 3000 videos so far. Website is not updated, thats the
+  // reality." So "3,000+ videos so far" (reported by our team) replaces the old "500+ videos a month" everywhere;
+  // the ERP read of 28 Sep 2026 backs it (3,775 videos on sold deals, all time; 389 sold 1 to 28 Sep)
+  tagline: "Self-described as Kerala's biggest video production agency by volume: 3,000+ videos so far, full videos from ₹1,999",
   oneLiner:
-    "ReelsBuddy, which calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure), full videos from ₹1,999. Our own brand, run end to end on the ERP we built.",
+    "ReelsBuddy, which calls itself Kerala's biggest video production agency by volume: 3,000+ videos so far (reported by our team), full videos from ₹1,999. Our own brand, run end to end on the ERP we built.",
   summary:
-    "ReelsBuddy is Marketlube's own video production brand, with 50+ presenters to choose from, Sony FX3 and Cinema Line cameras and lenses, and professional editors. It makes 500+ videos a month (its own figure) and keeps the price affordable: a full video, with presenter, script, shoot and edit, from ₹1,999, or a shoot only, with no editing, from ₹999. We built its entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports.",
+    "ReelsBuddy is Marketlube's own video production brand, with 50+ presenters to choose from, Sony FX3 and Cinema Line cameras and lenses, and professional editors. It has made 3,000+ videos so far (reported by our team) and keeps the price affordable: a full video, with presenter, script, shoot and edit, from ₹1,999, or a shoot only, with no editing, from ₹999. We built its entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports.",
   seo: {
     title: "ReelsBuddy: Kerala video production + ERP",
     description:
-      "ReelsBuddy calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure), a full video from ₹1,999, on an ERP we built.",
+      "ReelsBuddy calls itself Kerala's biggest video production agency by volume: 3,000+ videos so far (reported by our team), a full video from ₹1,999, on our ERP.",
   },
   industry: { label: "Video & content production" },
   services: ["video-production", "crm-development", "web-development", "seo"],
   markets: ["kerala", "uae"],
   facts: [
     { label: "Company", value: "ReelsBuddy, a Marketlube company" },
-    { label: "Output", value: "500+ videos a month" },
+    { label: "Output", value: "3,000+ videos so far (reported by our team)" },
     { label: "Pricing", value: "Full video from ₹1,999, shoot only from ₹999" },
     { label: "Presenters", value: "50+, in Malayalam, English and Hindi" },
     { label: "Kit", value: "Sony FX3 and Cinema Line cameras and lenses" },
@@ -4171,7 +4211,7 @@ const reelsbuddy: CaseStudy = {
   ],
   color: "#ffd23f",
   ink: "#0b0d12",
-  word: { big: "500+", small: "videos a month, a full video from ₹1,999" },
+  word: { big: "3,000+", small: "videos so far, a full video from ₹1,999" },
   hero: {
     src: "/case-studies/reelsbuddy/site-home-hero-desktop.webp",
     width: 2000,
@@ -4200,9 +4240,9 @@ const reelsbuddy: CaseStudy = {
   chapters: [
     {
       eyebrow: "The volume",
-      title: "Built for volume: 500+ videos a month.",
+      title: "Built for volume: 3,000+ videos so far.",
       body:
-        "ReelsBuddy makes 500+ videos a month for Kerala businesses (its own figure). The price stays affordable, on a fixed public menu instead of day rates and proposals.\n\nA full video, with presenter, script, shoot and edit, starts at ₹1,999; a paid presenter from ₹2,999 and premium from ₹4,999 are the menu's upper tiers. A shoot only, with no editing, starts at ₹999. Every card on the menu has sample reels and a WhatsApp button to book.",
+        "ReelsBuddy has made 3,000+ videos for Kerala businesses so far (reported by our team). The price stays affordable, on a fixed public menu instead of day rates and proposals.\n\nA full video, with presenter, script, shoot and edit, starts at ₹1,999; a paid presenter from ₹2,999 and premium from ₹4,999 are the menu's upper tiers. A shoot only, with no editing, starts at ₹999. Every card on the menu has sample reels and a WhatsApp button to book.",
       image: {
         src: "/case-studies/reelsbuddy/site-pricing-desktop.webp",
         width: 2000,
@@ -4246,7 +4286,7 @@ const reelsbuddy: CaseStudy = {
       eyebrow: "From the house of Marketlube",
       title: "Our own brand, and it says so.",
       body:
-        "ReelsBuddy is a Marketlube company. Every page of reelsbuddy.co.in ends with “© 2026 Reelsbuddy Studios… A Marketlube Company” and a link back to us, and it shares our building and our habit of measuring everything.\n\nSpreadsheets can't run 500+ videos a month, so we built ReelsBuddy its entire ERP.",
+        "ReelsBuddy is a Marketlube company. Every page of reelsbuddy.co.in ends with “© 2026 Reelsbuddy Studios… A Marketlube Company” and a link back to us, and it shares our building and our habit of measuring everything.\n\nSpreadsheets can't run thousands of videos, so we built ReelsBuddy its entire ERP.",
       image: {
         src: "/case-studies/reelsbuddy/site-footer-marketlube-company-desktop.webp",
         width: 2000,
@@ -4262,7 +4302,7 @@ const reelsbuddy: CaseStudy = {
     nav: "ERP",
     title: "The ERP we built to run it.",
     intro:
-      "Marketlube built ReelsBuddy's entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports, in one phone-first web app. At 500+ videos a month, spreadsheets couldn't keep up with the leads, advances, balances, scripts, shoots and edits. Now every one of them, with every file, hire and attendance mark, lives in one place.",
+      "Marketlube built ReelsBuddy's entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports, in one phone-first web app. At 3,000+ videos so far, with 389 sold in the first 28 days of September 2026 alone, spreadsheets couldn't keep up with the leads, advances, balances, scripts, shoots and edits. Now every one of them, with every file, hire and attendance mark, lives in one place.",
     note: "Screens from the live ERP, September 2026. Client, staff and candidate names are blurred.",
     items: [
       {
@@ -4361,7 +4401,7 @@ const reelsbuddy: CaseStudy = {
     ],
   },
   stats: [
-    { value: "500+", label: "videos produced a month", source: "ReelsBuddy", asOf: "Sep 2026" },
+    { value: "3,000+", label: "videos made so far", source: REPORTED, asOf: "7 Oct 2026" },
     { value: "50+", label: "presenters to choose from", source: "ReelsBuddy", asOf: "Sep 2026" },
     { value: "₹1,999", label: "starting price of a full video, with presenter, script, shoot and edit", source: "reelsbuddy.co.in pricing", asOf: CHECKED },
     { value: "5,408", label: "leads handled, all time", source: "ReelsBuddy ERP · Leads", asOf: CHECKED },
@@ -4370,7 +4410,7 @@ const reelsbuddy: CaseStudy = {
     { value: "423", label: "cards on the live production board", source: "ReelsBuddy ERP · Projects", asOf: CHECKED },
     { value: "706", label: "job applications", source: "ReelsBuddy ERP · Hiring", asOf: CHECKED },
   ],
-  statsTitle: "ReelsBuddy's own figures, then counts read from the ERP's dashboards",
+  statsTitle: "Our team's count and ReelsBuddy's own figures, then counts read from the ERP's dashboards",
   rankings: [
     // Screenshot 1 of 2 Oct 2026 shows the top of the results: a position
     {
@@ -4394,20 +4434,26 @@ const reelsbuddy: CaseStudy = {
   ],
   proofTitle: "Busy enough to need its own ERP.",
   proofNote:
-    "“500+ videos a month” (the only basis for ReelsBuddy's own “biggest by volume” description; we have not compared it with other agencies' output) and “50+ presenters” are ReelsBuddy's own figures; ₹1,999, the starting price of a full video, is from its public menu. The other counts are read from the ERP's dashboards on 28 Sep 2026: “389” counts only videos on deals sold 1–28 Sep, and “3,775” every video on a sold deal, all time; “423” counts only the cards on the live production board that day. The Google row is a screenshot of our own search from Kerala on 2 Oct 2026, at 10:15 IST (Chrome on a laptop, signed in); signed-in results can differ by person, place and day, and rankings move daily.",
+    "“3,000+ videos so far” is reported by our team (7 Oct 2026) and is the only basis for ReelsBuddy's own “biggest by volume” description; we have not compared it with other agencies' output. “50+ presenters” is ReelsBuddy's own figure; ₹1,999, the starting price of a full video, is from its public menu. The other counts are read from the ERP's dashboards on 28 Sep 2026: “389” counts only videos on deals sold 1–28 Sep, and “3,775” every video on a sold deal, all time; “423” counts only the cards on the live production board that day. The Google row is a screenshot of our own search from Kerala on 2 Oct 2026, at 10:15 IST (Chrome on a laptop, signed in); signed-in results can differ by person, place and day, and rankings move daily.",
   cta: {
     eyebrow: "Outgrown spreadsheets?",
     title: "Want an ERP like this for your business?",
     lead: "We build ERPs, CRMs and internal tools for teams that have outgrown spreadsheets, designed for phones and built around how you already work.",
   },
   published: "2026-09-29",
-  modified: "2026-10-02",
+  modified: "2026-10-07",
 };
 
 /* ———————————————————————— ZAJEL (UAE, ongoing) ———————————————————————— */
 
-/** Date of our captures and public reads: the new website's preview, the app stores, Google Maps (docs/research/zajel.md) */
+/** Date of our captures and public reads: the new website's preview (before launch), the app stores, Google Maps (docs/research/zajel.md) */
 const ZJ_CHECKED = "30 Sep 2026";
+/**
+ * Our read of the live zajel.com (curl, 7 Oct 2026; docs/research/zajel.md, "Update, 7 Oct 2026"): the new
+ * website we built is live there, in English only (lang="en", no Arabic text, /ar answers 404), with no
+ * Marketlube credit and no link to the customs portal, which itself still answers.
+ */
+const ZJ_LIVE = "7 Oct 2026";
 const ZJ_DIR = "/case-studies/zajel";
 
 /** The film viewer's copy of one of our AI films (ai-videos.ts `film`), for a preview cut from it */
@@ -4435,13 +4481,15 @@ const zajel: CaseStudy = {
   org: "ZAJEL Courier Services",
   url: "https://zajel.com",
   urlLabel: "zajel.com",
+  // zajel.com is the site we built since it went live (read 7 Oct 2026): "Live at", not "Current site"
+  urlTitle: "Live at",
   kind: "Client",
   status: "Ongoing",
   tagline: "A customs portal, an app and a new website for a Dubai courier",
   oneLiner:
     "A customs portal and an app we designed for ZAJEL, a Dubai courier since 2008, the new website we built, and its AI film, creatives, SEO and IT support.",
   summary:
-    "ZAJEL has moved documents and parcels across the UAE since 2008, from Emirates IDs and passports to express delivery, freight and customs clearance. For ZAJEL we designed the portal its clients use for customs documents with Dubai Customs and supported its development, designed the ZAJEL app and supported its build, and designed and built a new website that launches soon. Around them run an AI brand film, creatives, SEO, branding and IT support.",
+    "ZAJEL has moved documents and parcels across the UAE since 2008, from Emirates IDs and passports to express delivery, freight and customs clearance. For ZAJEL we designed the portal its clients use for customs documents with Dubai Customs and supported its development, designed the ZAJEL app and supported its build, and designed and built its new website, now live at zajel.com. Around them run an AI brand film, creatives, SEO, branding and IT support.",
   seo: {
     title: "ZAJEL, Dubai: customs portal, app & website",
     description:
@@ -4455,7 +4503,7 @@ const zajel: CaseStudy = {
     { label: "Client", value: "ZAJEL Courier Services, Dubai" },
     { label: "Since", value: "2008, per ZAJEL" },
     { label: "Our work", value: "Customs portal, app, website, AI film, creatives, SEO and IT support" },
-    { label: "Status", value: "Ongoing: portal and app live, new website launching soon" },
+    { label: "Status", value: `Ongoing: portal, app and the new zajel.com live (checked ${ZJ_LIVE})` },
   ],
   // ZAJEL's own green (its new identity); its deep green is the third mat (CaseChapters SECOND)
   color: "#36b936",
@@ -4474,7 +4522,7 @@ const zajel: CaseStudy = {
     // frames crop the 16:9 loop: keep the site's left edge (logo, headline)
     position: "left top",
     alt: "Home page of the new ZAJEL website: Intelligent Movement, Nationwide and Beyond, an AWB tracking field and a green ZAJEL parcel, above quick links for rates, tracking, sending, business and branches",
-    caption: `The new ZAJEL website we designed and built, launching soon (captured ${ZJ_CHECKED})`,
+    caption: `The ZAJEL website we designed and built, now live at zajel.com (captured before launch, ${ZJ_CHECKED})`,
     live: "zajel",
   },
   heroSide: {
@@ -4503,11 +4551,12 @@ const zajel: CaseStudy = {
       eyebrow: "Dubai Customs portal",
       title: "One portal for every customs document.",
       body:
-        "Clearing goods through Dubai Customs runs on paperwork: invoices, declarations and original documents that once meant a trip to a customs centre. ZAJEL's portal takes it online, where clients register, sign in and handle their customs documents in one place.\n\nWe designed the portal and supported its development. It is live today, linked from zajel.com as Customs Submission, and its sign-in screen says it plainly: one portal for all customs documents, in collaboration with Dubai Customs. ZAJEL's ties with Dubai Customs go back to a 2013 agreement to carry original customs documents by express courier.",
+        "Clearing goods through Dubai Customs runs on paperwork: invoices, declarations and original documents that once meant a trip to a customs centre. ZAJEL's portal takes it online, where clients register, sign in and handle their customs documents in one place.\n\nWe designed the portal and supported its development. It is live today, and its sign-in screen says it plainly: one portal for all customs documents, in collaboration with Dubai Customs. ZAJEL's ties with Dubai Customs go back to a 2013 agreement to carry original customs documents by express courier.",
       points: [
         "Design of the screens and flows ZAJEL's customs clients use",
         "Development support through the build",
-        `Live, linked from zajel.com (checked ${ZJ_CHECKED})`,
+        // the new zajel.com no longer links it (read 7 Oct 2026): live, never "linked from zajel.com", until a footer link is back
+        `Live (checked ${ZJ_LIVE})`,
       ],
       image: {
         src: `${ZJ_DIR}/zajel-customs-portal-login.webp`,
@@ -4569,7 +4618,7 @@ const zajel: CaseStudy = {
       eyebrow: "Website",
       title: "A new website, built around what people come to do.",
       body:
-        "We designed and built ZAJEL's new website. Tracking by AWB number sits in the first screen, then the three ways ZAJEL works: shipping for individuals, logistics for businesses, and secure courier for government and legal documents.\n\nEvery service has a page of its own, from same-day delivery and international shipping to air, sea and land freight, customs clearance, warehousing and Emirates ID and passport delivery. On a phone, a bar along the bottom of the home page keeps rates, tracking, sending, business and branches a thumb away.\n\nThe site launches soon (today's zajel.com is still the older site). It is designed for English and Arabic; the screens here are the English version.",
+        "We designed and built ZAJEL's new website, now live at zajel.com. Tracking by AWB number sits in the first screen, then the three ways ZAJEL works: shipping for individuals, logistics for businesses, and secure courier for government and legal documents.\n\nEvery service has a page of its own, from same-day delivery and international shipping to air, sea and land freight, customs clearance, warehousing and Emirates ID and passport delivery. On a phone, a bar along the bottom of the home page keeps rates, tracking, sending, business and branches a thumb away.\n\nzajel.com is in English today. The screens here were captured before the launch, on 30 Sep 2026.",
       points: [
         "Design and development, for desktop and phone",
         "A page for every service",
@@ -4581,8 +4630,9 @@ const zajel: CaseStudy = {
         height: 900,
         kind: "screenshot",
         alt: "Customs clearance page of the new ZAJEL website: Customs Clearance UAE, Every Border, Every Document, Handled, over a photo of a port worker with a tablet, with a Get a Clearance Quote button",
-        caption: `The customs clearance page of the new site (${ZJ_CHECKED})`,
+        caption: `The customs clearance page of the new site, captured before launch (${ZJ_CHECKED})`,
       },
+      link: { href: "https://zajel.com", label: "Visit zajel.com" },
       // the still, not the living capture: the phone capture hides the bottom shortcut bar this chapter describes
       second: zjPhone(
         "home",
@@ -4628,7 +4678,7 @@ const zajel: CaseStudy = {
             "Tracking",
           ),
         ],
-        note: `Captured from the new website's preview at 390 px wide on ${ZJ_CHECKED}. It launches soon.`,
+        note: `Captured from the new website's preview at 390 px wide on ${ZJ_CHECKED}, before it went live at zajel.com.`,
       },
     },
     {
@@ -4642,7 +4692,7 @@ const zajel: CaseStudy = {
       eyebrow: "SEO",
       title: "Search, built into the new site.",
       body:
-        "The new website is built for the searches people make before they ship, with pages such as customs clearance in the UAE, warehousing in Dubai and international shipping from the UAE, each with its own title and description, and a FAQ for the common questions. We handle ZAJEL's SEO, and we claim no rankings while the new site is still a preview.",
+        "The new website is built for the searches people make before they ship, with pages such as customs clearance in the UAE, warehousing in Dubai and international shipping from the UAE, each with its own title and description, and a FAQ for the common questions. We handle ZAJEL's SEO. The site has only just gone live, so we claim no rankings yet; we'll publish its search results here, with dates, once there are some to show.",
     },
     {
       eyebrow: "IT support",
@@ -4701,7 +4751,7 @@ const zajel: CaseStudy = {
         media: "socialTailor",
       },
     ],
-    note: "The portal and the app are live, the new website launches soon, and SEO, creatives and IT support carry on.",
+    note: "The portal, the app and the new website at zajel.com are live, and SEO, creatives and IT support carry on.",
   },
   cta: {
     eyebrow: "Working in the UAE?",
@@ -4723,7 +4773,8 @@ const zajel: CaseStudy = {
     foundingDate: "2008",
   },
   published: "2026-09-29",
-  modified: "2026-10-01",
+  // wave 3: the new zajel.com is live (read 7 Oct 2026); "launching soon", the Arabic line and the portal's footer link are gone
+  modified: "2026-10-07",
 };
 
 /* ———————————————————————— TasHeel Moral Academy (marketing and Instagram growth) ———————————————————————— */
@@ -5141,8 +5192,8 @@ export const homeProof: HomeProofItem[] = [
     group: "house",
     label: "A Marketlube company · Live",
     name: "ReelsBuddy",
-    line: "Our own brand, which calls itself Kerala's biggest video production agency by volume: 500+ videos a month (its own figure), full videos from ₹1,999, run on the ERP we built.",
-    proof: { big: "500+", what: "videos produced a month", source: "ReelsBuddy, Sep 2026" },
+    line: "Our own brand, which calls itself Kerala's biggest video production agency by volume: 3,000+ videos so far (reported by our team), full videos from ₹1,999, run on the ERP we built.",
+    proof: { big: "3,000+", what: "videos made so far", source: "Reported by our team, 7 Oct 2026" },
     verified: "Seen on Google from Kerala, 2 Oct 2026: #1 for “best reel creation agency in kerala”, and named first in Google's AI Overview.",
     image: reelsbuddy.cover,
     color: reelsbuddy.color,

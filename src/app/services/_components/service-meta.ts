@@ -10,6 +10,8 @@ import { projects, projectsByService } from "@/content/projects";
 import { services } from "@/content/services";
 import type { CaseStudy, CaseStudySlug } from "@/content/case-studies";
 import { linkableCaseStudies } from "@/components/case-studies/linkable";
+import { cityPages } from "@/content/city-pages";
+import { cityPageIndexable } from "@/lib/gates";
 import { lookFor } from "./looks";
 
 type Slug = Service["slug"];
@@ -127,8 +129,11 @@ const PROOF: Partial<Record<Slug, CaseStudySlug[]>> = {
   // Skymark second: the biggest run of reels we publish (60+ a month, reported), with its conclave film
   // Big Deals third: the only location shoots we publish (at the Sobha and Prestige projects it sells, reported)
   "video-production": ["bosq", "skymark-education", "big-deals-realtors", "diyes", "tasheel-moral-academy"],
-  // Luxart (designed and built) and Yesjay (built; design unconfirmed) next: whole websites, each with our footer credit
-  "web-development": ["diyes", "luxart-builders", "yesjay"],
+  // ZAJEL first (wave 3, 7 Oct 2026): the new zajel.com we designed and built went live (read 7 Oct 2026, English only);
+  // Clarix stays the lead (the look's pick: it carries published rankings) until zajel.com has been indexed for a
+  // month (content-wave-3-plan §6.4 item 3). Then DiYES, Luxart (designed and built) and Yesjay (built; design
+  // unconfirmed): whole websites, each with our footer credit
+  "web-development": ["zajel", "diyes", "luxart-builders", "yesjay"],
 };
 
 /**
@@ -165,7 +170,16 @@ export const MORE_PROOF: Partial<Record<Slug, ProofLink[]>> = {
   ],
   // Xale AI and the WhatsApp automation, shown working in the films we made for Xale CRM
   "ai-automation": [{ href: "/services/saas-explainer-videos#videos", label: "Xale's product films" }],
-  "web-development": [{ href: "/services/ecommerce-development#stores", label: "Stores we've built" }],
+  "web-development": [
+    { href: "/services/ecommerce-development#stores", label: "Stores we've built" },
+    // the city-service pages for this pillar (the Calicut web page), only while their proof gate holds
+    ...cityPages
+      .filter((c) => c.service === "web-development" && cityPageIndexable(c))
+      .map((c) => ({ href: `/${c.slug}`, label: c.navLabel })),
+  ],
+  // wave 3 (content-wave-3-plan §5 item 7): the Proteinuts store, matched to the packaging system we designed
+  // (its /work page says so); pack and store as one system, without tagging the store as packaging work
+  "packaging-design": [{ href: "/work/proteinuts-ecommerce", label: "Proteinuts' store, matched to its packs" }],
 };
 
 /** The proof section's header link when a showcase beats the work archive */

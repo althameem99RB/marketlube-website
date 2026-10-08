@@ -48,6 +48,11 @@
  * larger chip in the middle of the poster plays it too (pointer only: the
  * row's Play button is the one keyboards and screen readers use). While the
  * caller covers the film (`active` false) the row fades out with it.
+ * `tapToggle` (the home's brand film): a press anywhere on the film plays or
+ * pauses it, as the row's Pause / Play does (Clarity, 7 Oct 2026: phones
+ * tapped the film itself and nothing happened). Pointer only, like the big
+ * Play: the row's labelled button stays the one keyboards and screen
+ * readers use. Off by default, so a deck's own taps (TeamDeck) are untouched.
  */
 import { useEffect, useRef, useState } from "react";
 import { getImageProps } from "next/image";
@@ -117,6 +122,7 @@ export function FilmPlayer({
   viewer,
   className,
   controlsClassName,
+  tapToggle = false,
 }: {
   film: FilmData;
   /** How the controls name it: "the film" → "Turn sound on for the film" */
@@ -131,6 +137,8 @@ export function FilmPlayer({
   className?: string;
   /** Where the controls sit (default: the bottom-right corner) */
   controlsClassName?: string;
+  /** A press on the film itself plays / pauses it (pointer only; the row's button is the named control) */
+  tapToggle?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
@@ -417,6 +425,17 @@ export function FilmPlayer({
             {cue}
           </span>
         </p>
+      )}
+
+      {/* A press on the film plays / pauses it (pointer only: the row's Pause / Play is the named control) */}
+      {tapToggle && active && (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden
+          onClick={togglePlay}
+          className="absolute inset-0 z-[1] cursor-pointer focus-visible:outline-none!"
+        />
       )}
 
       {/* Autoplay off: a larger Play on the poster, for pointers (the row's Play is the named one) */}

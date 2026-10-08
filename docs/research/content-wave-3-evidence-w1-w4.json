@@ -1,0 +1,276 @@
+{
+ "read": "7 Oct 2026, from Calicut (curl and WebFetch; no browser). Every price and rule below was read that day unless a date says otherwise.",
+ "posts": [
+  "W1 packaging-design-cost-india",
+  "W2 product-label-design",
+  "W3 fssai-packaging-regulations",
+  "W4 packaging-design-process"
+ ],
+ "w1_price_survey": {
+  "method": "Indian sellers of packaging or label design that publish a rupee price on a page we could open on 7 Oct 2026: design firms' own price pages, design contest sites, Fiverr (India-based sellers only) and IndiaMART catalogues. 34 sellers and pages checked; 13 included; 3 borderline; 18 excluded. Prices and units as listed. Fiverr stores gig prices in US dollars and showed its own conversion at 101.2787 rupees to the dollar.",
+  "included": [
+   {
+    "seller": "Aimx Print 'O' Graphy",
+    "city": "Rajkot",
+    "where": "IndiaMART",
+    "url": "https://www.indiamart.com/aimxprint-o-graphy/designing-services.html",
+    "price": "Food Packaging pouch Designing Services ₹ 2,000/unit; Beverages Bottle Label Designing Service ₹ 1,500/Design",
+    "includes": "not stated"
+   },
+   {
+    "seller": "Be Big Seller",
+    "city": "Ahmedabad",
+    "where": "IndiaMART",
+    "url": "https://www.indiamart.com/be-big-seller/designing-services.html",
+    "price": "Packaging Design 2 ₹ 2,200/Unit",
+    "includes": "Service Duration 3 - 4 days; print ready files for your label and package"
+   },
+   {
+    "seller": "Devolv Studio",
+    "city": "Greater Noida",
+    "where": "IndiaMART",
+    "url": "https://www.indiamart.com/devolvstudio/photos.html",
+    "extra_url": "https://www.indiamart.com/proddetail/cosmetics-skin-care-hair-packaging-design-21698112030.html",
+    "price": "Cosmetics / Skin Care / Hair Packaging Design ₹ 7,000/ Unit; Tea label and box packaging design ₹ 8,000 / per piece; LED Box Label Design ₹ 12,000 / Box",
+    "includes": "Service Duration 3 days; Conceptual thinking to print ready design; Price Excluding all taxes"
+   },
+   {
+    "seller": "Dezine.source",
+    "city": "India (Fiverr, From India)",
+    "where": "Fiverr",
+    "url": "https://www.fiverr.com/dezinesource/cone-ice-wrap-design",
+    "price": "Basic ₹5,063.94 (US$50)",
+    "includes": "Commercial use, dieline and 2 revision; source file",
+    "note": "Fiverr blocked a plain re-fetch with a captcha later the same day; the price was read on the agent's fetch of 7 Oct 2026"
+   },
+   {
+    "seller": "Dlisa Designs (OPC) Private Limited",
+    "city": "Nashik",
+    "where": "IndiaMART",
+    "url": "https://www.indiamart.com/designlemon/label-and-stickers.html",
+    "extra_url": "https://www.indiamart.com/proddetail/corrugated-box-design-services-23789543430.html",
+    "price": "Hand Wash Label & Sticker Designing ₹ 1,800/Piece; Corrugated Box Design Services ₹ 2,500/Piece",
+    "includes": "Rs.1800/- plus gst per product, 2 design options, 1 design revision"
+   },
+   {
+    "seller": "Dream India",
+    "city": "Bengaluru",
+    "where": "IndiaMART",
+    "url": "https://www.indiamart.com/dreamindia/green-tea.html",
+    "price": "Product Packaging Design Services ₹ 2,500/User",
+    "includes": "not stated"
+   },
+   {
+    "seller": "HS Engineering",
+    "city": "Tezpur",
+    "where": "IndiaMART",
+    "url": "https://www.indiamart.com/hs-engineering-assam/designing-service.html",
+    "price": "Product Labels Designing Service ₹ 300/Project; ₹ 500/Pack",
+    "includes": "Design Concepts, Packaging Die-line, Barcode/QR Code, 3D Mockup, Printing Support, Content Writing, Source File; 3-5 Revisions"
+   },
+   {
+    "seller": "Kanade Advertising",
+    "city": "Ichalkaranji",
+    "where": "IndiaMART",
+    "url": "https://www.indiamart.com/kanadeadvertising/package-designing-service.html",
+    "extra_url": "https://www.indiamart.com/kanadeadvertising/label-designing-service.html",
+    "price": "Product Packaging Design ₹ 8,999/Design; Label Design Service ₹ 6,999/Project; Products Label Design Service ₹ 8,999/Project",
+    "includes": "Service Scope Concept and Artwork"
+   },
+   {
+    "seller": "Picasso Multimedia",
+    "city": "not shown",
+    "where": "Razorpay store",
+    "url": "https://pages.razorpay.com/stores/picassomultimedia/product/li_SxlAV5gKgx4yql",
+    "price": "Packaging & Labels Graphic Design INR 1500 INR 3000 50% Off",
+    "includes": "All prices mentioned are starting prices only"
+   },
+   {
+    "seller": "Premium Designs",
+    "city": "not shown",
+    "where": "own website",
+    "url": "https://www.premiumdesigns.in/design-services-pricing-and-plans",
+    "price": "Packaging Design ₹11,500 (Structural & label design)",
+    "includes": "1 Master Design Concept; Multiple Correction Rounds; Exact Dielines Source File; Presentation on Mockup; CMYK Colour Design; Production-ready print artwork"
+   },
+   {
+    "seller": "Ranjan Barik (ranjandesigner)",
+    "city": "India (Fiverr, From India)",
+    "where": "Fiverr",
+    "url": "https://www.fiverr.com/ranjandesigner/create-professional-label-design",
+    "price": "BASIC ₹1,012.79 (US$10)",
+    "includes": "Professional label design with editable and print-ready files; 1 revision",
+    "note": "as for Dezine.source"
+   },
+   {
+    "seller": "Studio 1 Hub",
+    "city": "Pune",
+    "where": "IndiaMART",
+    "url": "https://www.indiamart.com/studioonehub/designing-services.html",
+    "price": "Packaging Designing Services ₹ 5,000/Design; Label Design Service ₹ 3,000/Design",
+    "includes": "(label listing) 2 Packaging Design Samples, 2 Revision Rounds on Selected Design, Presentation on Realistic Product Mockup, Handover of Print Ready Source Files"
+   },
+   {
+    "seller": "Tech Samadhan",
+    "city": "New Delhi",
+    "where": "IndiaMART",
+    "url": "https://www.indiamart.com/tech-samadhan/label-designing-service.html",
+    "price": "Label Design Service ₹ 2,500/Project",
+    "includes": "Service Inclusions Design Concepts, Source File; Delivery Time 1-5 Days"
+   }
+  ],
+  "borderline_excluded": [
+   {
+    "seller": "GlobalLinker, Wellspring Creatives LLP, Mumbai",
+    "url": "https://www.globallinker.com/products/packaging-design-service-8403106",
+    "why": "per-centimetre price that changed between reads"
+   },
+   {
+    "seller": "Freelancer.in",
+    "url": "https://www.freelancer.in/hire/packaging-design",
+    "why": "rupee amounts only on past projects; rates in US dollars"
+   },
+   {
+    "seller": "Cpluz, Erode",
+    "url": "https://cpluz.com/services/packaging-design/",
+    "why": "no price on the service page; only conflicting 2025 blog figures"
+   }
+  ],
+  "excluded": [
+   "Designhill (US$ only: 'Get a new Packaging Design from $499', https://www.designhill.com/packaging-design)",
+   "ZillionDesigns (US$)",
+   "DesignCrowd India (redirects to designcrowd.com, US$)",
+   "99designs (US$)",
+   "Vistaprint India (HTTP 429)",
+   "Truelancer (HTTP 429)",
+   "DesignerPeople (general ranges only)",
+   "Avval (general ranges only)",
+   "Suramya (general ranges only)",
+   "Confetti Design (no price)",
+   "Entermedia, Kozhikode (Ask Price)",
+   "Design Difference, Kozhikode (Ask Price)",
+   "Design & Communication, Ernakulam (no price)",
+   "Aimstrue Designs, Prayagraj (no price)",
+   "Fiverr bharathptech (gig on hold)",
+   "Fiverr alishproduction (Pakistan)",
+   "Fiverr taj_studio07 (Pakistan)",
+   "Fiverr mntsketchart (Bangladesh)"
+  ],
+  "recheck_by": "7 January 2027, then every three months (SEO-PRACTICES §2.5: named sellers are re-checked quarterly)"
+ },
+ "w1_costs_outside_design": {
+  "gs1_india": {
+   "url": "https://admin.gs1india.org/uploads/GCP_Fees_e3ed978cac.pdf",
+   "title": "GCP Fee Structure (Effective from 1 October 2026)",
+   "100_barcodes_upto_5_crore": {
+    "registration": 27000,
+    "annual_subscription": 13000,
+    "gst_18": 7200,
+    "security_deposit": 3000,
+    "total_first_year": 50200
+   },
+   "msme_subsidy": "https://www.gs1india.org/get-a-barcode: up to 80% reimbursement for micro-manufacturing enterprises for the first 3 years, maximum ₹50,650, for 100 and 1000 barcodes",
+   "only_issuer": "https://www.gs1india.org/: 'the only authorised body in India to provide barcodes starting with 890'"
+  },
+  "gst": {
+   "sac": "998391, which 'includes ... package design services ... graphic design services' (GST Council explanatory notes, https://www.gstcouncil.gov.in/sites/default/files/2024-02/explanatory_notes_01oct19.pdf)",
+   "rate": "Notification 11/2017-Central Tax (Rate), S. No. 21, Heading 9983 (ii): 9 (central); IGST 8/2017-IT(Rate): 18. Notification 15/2025-CT(Rate) of 17 Sep 2025, from 22 Sep 2025, reworded item (ii) without touching its rate column.",
+   "urls": [
+    "https://taxinformation.cbic.gov.in/view-pdf/1000997/ENG/Notifications",
+    "https://taxinformation.cbic.gov.in/view-pdf/1010453/ENG/Notifications"
+   ]
+  },
+  "ip_india": "https://ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees: TM-A e-filing ₹4,500 (individual, startup, small enterprise), ₹9,000 others, per class and per mark (linked, not repeated, in W1)",
+  "copyright": "https://www.copyright.gov.in/Documents/Copyright_Act_1957.pdf: s.17 author is first owner; s.19(1) assignment in writing; s.19(5) five years if unstated; s.19(6) India if unstated"
+ },
+ "w2_label_rules": {
+  "fssai_labelling": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf (Version VIII, 9 Sep 2025): 4(2) e-commerce; 4(5) English or Hindi; 4(6) label not to separate; 4(7) indelible; 6(1) grouping; 6(2) PDP areas 40%/40%/20%, 10 cc card or tape; 6(3) 1/2/3/6 mm; 8(1) 100 and 30 sq cm; 8(5) barcode or GTIN",
+  "fssai_faq": "https://www.fssai.gov.in/docs/standards/faqpdf/FAQ_Labelling_Display_01_11_2023.pdf: Q2 logo in contrast colour; Q9 veg logo never exempt; Q11 name and veg logo on front of pack only; Q35 and Q43 QR codes count as barcodes",
+  "legal_metrology": "Consolidated PCR (DoCA, 9 May 2022; archived at https://web.archive.org/web/20220509094325/https://consumeraffairs.nic.in/sites/default/files/file-uploads/latestnews/LM_PCR_All_Amendements.pdf): rule 7 Table-I (A<=50: 1.0 mm; 50-100: 1.5; 100-500: 2.5; 500-2500: 4.0; >2500: 6.0), 7(4) PDP areas, 8(1) clear space, 9(4) Hindi or English. G.S.R. 826(E), 21 Sep 2026 (https://consumeraffairs.gov.in/public/upload/files/PCR_4th_Amendment_Red_Green_dot_1790049890.pdf): cosmetics dot moved from 6(8) to the optional list 6(4A)(d)",
+  "cosmetics_rules": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf: rule 34 (only final amendment since: G.S.R. 513(E), 29 Jul 2025)",
+  "drugs_rules": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules,%201945.pdf rule 161 and 161B; Drugs (Eleventh Amendment) Rules, 2026, G.S.R. 657(E), 24 Jul 2026 (https://egazette.gov.in/WriteReadData/2026/274789.pdf): specific product code replaces the licence number (printed within two years), 161(3A) all label information may also be in a QR code, GTIN or barcode",
+  "ayurveda_aahara": "https://www.fssai.gov.in/docs/food-law/regulations/62789a20b54bdGazette_Notification_Ayurveda_Aahara_09_05_2022.pdf (notified 5 May 2022): regulation 13",
+  "gs1_guide": "https://admin.gs1india.org/uploads/GS_1_Barcodes_Implementation_Guide_6659d86475.pdf: EAN-13 ideal 1.00 = 37.29 x 25.91 mm, minimum 0.80 = 29.83 x 20.73, maximum 2.00 = 74.58 x 51.82; X-dimension 0.264 to 0.66 mm; do not reduce height; dark bars on light background; opaque background on transparent packs"
+ },
+ "w3_packaging_rules": {
+  "compendium": "https://www.fssai.gov.in/docs/food-law/regulations/Compendium_Packaging_V_%2002-04-2025.pdf (Version V, 2 Apr 2025)",
+  "notification_2018": "https://www.fssai.gov.in/docs/food-law/regulations/Gazette_Notification_Packaging_03_01_2019.pdf (24 Dec 2018; supersedes the 2011 Packaging and Labelling Regulations 'in so far as they relate to the packaging regulations')",
+  "amendments": [
+   "25 Jan 2022 (water)",
+   "30 Aug 2022 Second Amendment (antimony 0.04, DEHP 1.5 mg/kg)",
+   "28 Mar 2025 First Amendment (rPET)",
+   "7 Aug 2026, published 10 Aug 2026 (pan masala in Schedule IV): https://www.fssai.gov.in/docs/food-law/notice-comment/Final%20Food%20Safety%20and%20Standards%20(Packaging)%20Amendment%20Regulations,%202026.pdf"
+  ],
+  "rpet_guidelines": "23 May 2025: https://www.fssai.gov.in/docs/food-law/regulations/Guidelines%20for%20acceptance%20of%20recycled%20Polyethylene%20terephthalate_PET_as%20Food%20Contact%20Material(1).pdf (5.1 marking: symbol and/or 'The packaging material is made with recycled PET'); approved manufacturers 'as on 10.09.2025' at https://www.fssai.gov.in/standards/packaging",
+  "drafts_not_final": [
+   "6 Oct 2025 PFAS and BPA (Gazette 8 Oct 2025): https://www.fssai.gov.in/upload/uploadfiles/files/Draft%20FSS_Packaging_Amendment%20regulations2025.pdf",
+   "26 Feb 2026 definitions: https://www.fssai.gov.in/docs/food-law/notice-comment/gazette%20notification%20of%20Draft%20FSS_Packaging_Amendment%20Regulations%202026.pdf"
+  ],
+  "draft_status_check": "FSSAI's notifications list (site bundle, entries to 28 Sep 2026) and its Packaging Amendments page show no final PFAS/BPA amendment on 7 Oct 2026",
+  "advisories": [
+   "12 Jun 2026 metal pins and wires: https://www.fssai.gov.in/docs/food-law/advisory/6a2bddda2bddcAdvisory-%20Discontinue%20use%20of%20staple%20pins.pdf",
+   "Sep 2020 revised IS standards (1 Jan or 1 Jul, 180 days): https://www.fssai.gov.in/docs/food-law/advisory/5f5b512d3119cDirection_Print_Inks_food_Packages_11_09_2020.pdf",
+   "27 Sep 2023 newspaper press release: https://fssai.gov.in/upload/uploadfiles/files/Press%20release_Newspaper%20food%20packaging_Eng_Final.pdf",
+   "5 Jun 2026 FSSAI West Region newspaper release: https://westregion.fssai.gov.in/pdf/Press%20Release%2006042026.pdf"
+  ],
+  "label_preapproval": "No provision found in the FSS Act 2006 (ss. 23, 26, 38), the Labelling and Display Regulations 2020 or the Packaging Regulations 2018 for FSSAI to approve label or pack artwork before print. Vegan logo FAQ: 'the endorsement is for the product and not for size/ type of packaging material used'; a front-of-pack design change needs no new application. Business Today, 6 Jul 2026: 'According to FSSAI, the claim FSSAI Approved could create the false impression that the product has been specifically endorsed or approved by the regulator'.",
+  "packaging_makers_licence": "FSS Act s.3(1)(n) food business definition; FoSCoS KindofBusinessEligibilityLatest.pdf (Last-Modified 10 Sep 2026) lists contract packers among manufacturers and has no category for makers of empty packaging; rPET recyclers need FSSAI authorisation (Form I of the 2025 guidelines)",
+  "plastic_rules": [
+   "Rule 11(1) as substituted 30 Oct 2023, G.S.R. 807(E): https://egazette.gov.in/WriteReadData/2023/249793.pdf",
+   "Rule 11(1A), 23 Jan 2025, G.S.R. 73(E), from 1 Jul 2025 barcode/QR, brochure or unique number: https://egazette.gov.in/WriteReadData/2025/260415.pdf",
+   "EPR guidelines para 4 and 6.1 as substituted 14 Mar 2024, G.S.R. 201(E): https://moef.gov.in/storage/tender/GSR201%28E%29-%5B14032024%5D-Plastic-Waste-Mangement-Rules-2024.pdf",
+   "PWM (Amendment) Rules 2026, G.S.R. 237(E), 31 Mar 2026 (rule 11(2), recycled-content targets with the FSSAI exemption, food-contact carry-forward): https://eprplastic.cpcb.gov.in/plastic/downloads/Plastic_Waste_Management_2026.pdf"
+  ],
+  "ink_standard": "BIS: IS 15495:2020 Printing Ink for Food Packaging, Code of Practice (First Revision); PrintWeek 18 Aug 2022 on its prohibitions"
+ },
+ "fact_check_7_oct_2026": {
+  "by": "fact-check session for W1 to W4, 7 Oct 2026, about 17:00 to 19:00 IST; every external page and PDF re-opened with curl from Calicut (PDFs read as text, scanned or outlined ones rendered to images); WebFetch only for the PrintWeek article body, which its HTML loads behind a script",
+  "w1_sellers": {
+   "all_13": "every price re-read as listed on 7 Oct 2026; none had changed",
+   "Aimx Print 'O' Graphy": "pouch ₹2,000/unit and bottle label ₹1,500/Design confirmed; the bottle label listing shows 'Minimum Order Quantity: 1000 Design' and describes 'label & Sticker design & printing services', now stated in the post; the same page lists Packaging Graphic Design Services at ₹200/Hour (not added)",
+   "Dezine.source": "Fiverr gig 208843679, now titled 'design stunning pouch and tube packaging' (the cone-ice-wrap-design URL still opens it); seller country IN, display name Dezine.source (a trade name); packages in US cents: Basic 5000 ('Commercial use, dieline and 2 revision within 2days delivered', no source file), Standard 8000, Premium 12000 (source file included). The post said the Basic included the source file: corrected. Fiverr's INR rate 101.2787131548 with forceRound on, so the post gives 'about ₹5,064' instead of ₹5,063.94",
+   "Dlisa Designs": "the corrugated box product page shows ₹2,500 with no unit; its category page https://www.indiamart.com/designlemon/print-media-art-design-services.html shows ₹2,500/Piece, so the link now points there",
+   "Kanade Advertising": "'Concept and Artwork' (and 1 Day) is on its HDPE Packaging Designing Services listing (₹8,999/Piece), not on Product Packaging Design (₹8,999/Design); the ₹6,999 'Label Design Service' listing is for garments (Usage: Garments, Packaging Type: Roll); 'Products Label Design Service' is ₹8,999/Project, 1 Day. The post now cites the ₹8,999 product label listing and says where the scope comes from",
+   "Studio 1 Hub": "label listing ₹3,000/Design shows 'Minimum Order Quantity: 100 Design', now stated in the post",
+   "Ranjan Barik (ranjandesigner)": "a natural person selling under his own name ('Hi, I'm Ranjan'); the post now describes him as 'a freelance label designer in India, selling under their own name', with no name or link, listed last; price and package (US$10 Basic: 1 concept, 1 revision, source file) confirmed",
+   "confirmed_unchanged": "Be Big Seller (₹2,200/Unit, 3 - 4 days, print-ready files), Devolv Studio (₹7,000/Unit, 3 days, 'Price Excluding all taxes'; tea label and box ₹8,000/per piece; LED box label ₹12,000/Box), Dream India (₹2,500/User), HS Engineering (₹300/Project, ₹500/Pack, 3-5 revisions), Picasso Multimedia (INR 1500, INR 3000, 50% Off, 'All prices mentioned are starting prices only'), Premium Designs (Packaging Design ₹11,500 'Structural & label design'; bullets mapped to that column by their grid position), Tech Samadhan (₹2,500/Project, Design Concepts, Source File, 1-5 Days)",
+   "Designhill": "https://www.designhill.com/packaging-design from an Indian IP: 'Get a new Packaging Design from $499'",
+   "wording": "'freelancers and small firms' could not be shown for most sellers (IndiaMART gives a staff count for two), so the post says 'most of them listed on IndiaMART or Fiverr'; the survey now says we are one of the sellers in this market and not in the table"
+  },
+  "w1_other": {
+   "gs1_fees": "GCP_Fees_e3ed978cac.pdf rendered: 'GCP Fee Structure (Effective from 1 October 2026)', 100 Barcodes 1 Year, up to ₹5 crore: 27,000 + 13,000 + GST 7,200 + security deposit 3,000 = 50,200 (the PDF also carries hidden older text, e.g. 'Effective till 31 August 2026', that is not on the rendered page); https://www.gs1india.org/register-for-barcodes: 'Barcode Registration Fee Structure applicable from 1st October 2026' and 'Security deposit (interest-free, refundable security deposit payable at the time of registration)'",
+   "gs1_msme": "get-a-barcode page: up to 80% reimbursement of registration and annual fees for 3 years, maximum ₹50,650, 'valid for only 100 & 1000 barcodes' (now in the post)",
+   "gst": "CBIC API (api/cbic-notification-msts/download/{id}/ENG): 11/2017-CT(Rate) S. No. 21 Heading 9983 (ii) rate 9; 15/2025-CT(Rate) of 17 Sep 2025, from 22 Sep 2025, omits item (ia) and rewords item (ii) ('other than (i) above and serial number 38 below') without touching column (4); 01/2026-CT(Rate) of 30 Apr 2026 amends only goods notification 9/2025. Post adds 'when the designer is registered for GST'",
+   "copyright": "ss. 17 and 19(1), (5), (6) as quoted; the FAQ now asks for the full term of copyright instead of 'no time limit'",
+   "trade_marks": "ipindia.gov.in fee page: TM-A ₹4,500 e-filing (individual, startup, small enterprise), ₹9,000 others, per class and per mark; A3 and C28 carry the figures",
+   "first_party": "src/content/services.ts packaging-design and the live page (curl 7 Oct 2026) match: ₹20,000–₹40,000, ₹75,000 to ₹3 lakh, AED 2,500, two to three weeks, three to five weeks; the meta description no longer calls our planning range the typical India cost",
+   "dedup": "W1's FAQ 'How long does packaging design take?' removed (W4 carries the same question); W1's brief paragraph shortened to point at W4's template"
+  },
+  "w2": {
+   "fssai_labelling_v8": "4(2), 4(5), 4(6), 4(7), 6(1), 6(2), 6(3), 8(1), 8(1)(a), 8(5) and 5(3)(c)(iv) (spices exempt from nutrition labelling except sprinkler masala) read in Version VIII",
+   "fssai_faq": "Q2 'in contrast colour to the background'; Q9 veg logo not exempt on packs up to 100 cm2; Q11 'need to be declared on front-of-pack only'; Q35 and Q43 QR codes count as barcodes",
+   "legal_metrology": "consolidated text: rule 7(2) and Table-I as substituted by G.S.R. 629(E) (A <= 50: 1.0; 50-100: 1.5; 100-500: 2.5; 500-2500: 4.0; >2500: 6.0 mm), 7(4) area, 7(5), 8(1) proviso, 9(4). The DoCA page lists every PCR amendment since 2021 (18 PDFs read): only G.S.R. 778(E) of 23 Oct 2025 touches rule 7, adding provisos for medical devices; G.S.R. 826(E) of 21 Sep 2026 inserts 6(4A)(d) (the dot) and omits 6(8). The DoCA 'legal-metrology-acts' link 302-redirects to the home page for a visitor without a session cookie, so the post no longer links it",
+   "cosmetics_rules": "rule 34(1), (2)(a) and (b), (5), (7) as summarised; Cosmetics (Amendment) Rules 2025 (G.S.R. 513(E)) changed 3(w) and 34(10) only; no 2026 amendment found",
+   "drugs_rules": "rule 161(1), (2), (3)(i) to (viii), 161B; G.S.R. 657(E) of 24 Jul 2026 (Drugs (Eleventh Amendment) Rules, 2026, in force on publication): 161(1) proviso adds QR, GTIN or barcode for long ingredient lists, 161(3)(iv) becomes the specific product code 'printed or written within two years', 161(3A) inserted; rule 158B VII deems the code's licence part the manufacturing licence number",
+   "ayurveda_aahara": "notified 5 May 2022, regulation 13(a) to (f) as summarised",
+   "gs1_guide": "rendered on a white background: EAN-13 ideal 1.00 = 37.29 x 25.91 mm with the quiet zone in the width, minimum 0.80 = 29.83 x 20.73, maximum 2.00 = 74.58 x 51.82; X-dimension 0.264 to 0.66 mm; do not reduce the height; dark bars on a light background; an opaque background on transparent packs",
+   "edits": "C21 repeats cut (the PDP shape table, the FSSAI letter heights, the 8(1) list, the three-zone table, the Malayalam FAQ, now a language FAQ for all products); LM sizes as a table; 'the last two' mis-reference fixed; 'quiet zones included'; Tea Today 'for the Gulf'; the repeated pre-press quote replaced by a link to W4"
+  },
+  "w3": {
+   "packaging_regs": "Version V: 1(2), 2(1)(b), 3(1) to 3(14), 4(1) to 4(4), Table 1 (nine substances, antimony and DEHP from the 30 Aug 2022 amendment), Schedules I (6), II (7), III (20), regulation 5 'indicative list'; 2018 notification: 'decided to divide these regulations into two' and supersession 'in so far as they relate to the packaging regulations'; the 2018 text of 4(4)(e) banned 'Products made of recycled plastics including carry bags', replaced on 28 Mar 2025 by the rPET clause",
+   "dates_and_status": "rPET amendment 28 Mar 2025, in force on publication; rPET guidelines 23 May 2025 (5.1 marking, 6 documentation incl. declaration of compliance, 7 authorisation via Form I); approved list 'as on 10.09.2025' on the packaging standards page; PFAS/BPA draft 6 Oct 2025, Gazette 8 Oct 2025; definitions draft 26 Feb 2026 (Gazette same day); pan masala final 7 Aug 2026, Gazette 10 Aug 2026, which says the regulations were last amended on 28 Mar 2025; FSSAI's notifications list (entries to 28 Sep 2026) and Packaging Amendments page show no final PFAS/BPA amendment",
+   "advisories": "staple pins advisory 12 Jun 2026 (scanned, rendered): 'immediately discontinue the use of metallic pins/wires ... failing which appropriate penal action shall be taken'; inks direction Sept 2020: revised IS standards by 1 January or 1 July, minimum 180 days; press releases 27 Sep 2023 (oil soaking) and 5 Jun 2026 (Mumbai vada pav vendor, with MCGM)",
+   "approval_answer": "FSS Act ss. 3(1)(n), 23, 26, 38 read; vegan FAQ Q4 and Q5 read; the 2026 vegan amendments (logo specification from 1 Jul 2027; import certificate form from 1 Apr 2027) leave the endorsement route unchanged; Business Today, 6 Jul 2026, quote confirmed. The quick answer, description, H2 and FAQ now say 'we found no provision' instead of a flat no; W4's FAQ matches",
+   "packaging_makers": "FoSCoS KindofBusinessEligibilityLatest.pdf, Last-Modified Thu, 10 Sep 2026: manufacturing includes 'contract manufacturers, contract packers'; no kind of business for makers of empty packaging; non-specified foods need product approval at FSSAI-HQ before a licence",
+   "plastic_rules": "rule 11(1) (G.S.R. 807(E), 30 Oct 2023) and its provisos; 11(1A) (G.S.R. 73(E), 23 Jan 2025); 11(2) (G.S.R. 237(E), 31 Mar 2026); compostable and biodegradable makers take a CPCB certificate (4(1)(ha), G.S.R. 201(E)); rule 4(1)(b) as substituted by G.S.R. 647(E) of 17 Sep 2021 (https://egazette.gov.in/WriteReadData/2021/229867.pdf, published 22 Sep 2021): recycled plastic for ready-to-eat or drink food 'subject to the notification of appropriate standards and regulation' by FSSAI, now cited for 'only recycled PET'",
+   "epr": "G.S.R. 201(E), Schedule II: paragraph 4 obligated entities exclude micro and small producers and brand owners; 6.1(a) registration lists 'Producer (P) including micro and small enterprises', importer, brand owner; 7.8(i) a micro or small producer's EPR is fulfilled by its plastic raw material supplier, 'Provided that the target for use of recycled plastic content shall be fulfilled by such producers'; the 2026 amendment does not touch paragraphs 4, 6.1 or 7.8. The post had said micro and small producers were simply out of the obligations: corrected; the micro or small brand owner case is stated as unsettled by the text",
+   "ink_standard": "BIS: 'IS 15495:2020 Printing Ink for Food Packaging: Code of Practice (First Revision)'; PrintWeek, 18 Aug 2022 (JSON-LD datePublished): toluene and phthalates prohibited, lead, cadmium, mercury and chromium (VI) together 'shall not exceed 100-ppm', 'legal responsibility of safe packaging material lies with the food business operator'",
+   "edits": "regulation numbers added to the materials rows; glass 'as far as possible'; staple advisory status 'applies now'; newspaper oil-soaking attributed to FSSAI"
+  },
+  "w4": "four steps, their wording and the timelines match the packaging page (services.ts and live); Tea Today and Proteinuts as their work pages publish them; FSSAI 4(2) e-commerce rule confirmed; stage 2 now uses the page's 'real shelves and marketplaces'; the barcode figures now live in W2 only",
+  "still_open": [
+   "A23 packaging-design-kerala-gulf prices a first bilingual SKU at ₹40,000 to ₹1.5 lakh while the packaging page says GCC packs start from AED 2,500 (plan §11 Q2, A23 fix 1); not part of this pass",
+   "W5 food-packaging-design repeats W3's 2025 rows (rPET amendment and guidelines, PFAS/BPA draft) in its own changes table; W5 is checked by another session"
+  ]
+ }
+}

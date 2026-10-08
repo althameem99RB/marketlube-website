@@ -20,6 +20,7 @@ Legend: **[verified]** = seen by the researcher on the live site or in the scree
   - HR (hiring, public application links, attendance)
   - Sales reports
 - **Scale figures safe to cite (28 Sep 2026, non-money):** **5,408 leads · 3,775 videos on sold deals · 2,544+ deals · 4,541 payment receipts · 423 production cards · 706 job applications**. In September 2026 alone: 389 videos (+28%), 288 deals and 246 leads.
+- **Founder, 7 Oct 2026:** "Reelsbuddy did over 3000 videos so far. Website is not updated, thats the reality." Cite **"3,000+ videos so far" (reported by our team)**. "500+ videos a month" (from the founder's earlier brief, FOUNDER-CHECKLIST B22) is retired everywhere. It is now the basis for ReelsBuddy's own "Kerala's biggest video production agency by volume" description, which stays its own words, not compared with other agencies. The dashboard figures above (3,775 on sold deals, 389 sold 1 to 28 Sep) stay as dated ERP counts.
 - **Money (flagged separately):** ₹1.1 Cr deal value created and ₹86L received, all time. Average deal is about ₹3.2K. September 2026 deal value was ₹11L.
 - **Rankings:**
   - Not verified. The WebSearch tool (US index) never showed reelsbuddy.co.in in its roughly top-10 results for 16 non-brand queries.
@@ -594,7 +595,7 @@ That makes 7 site images in total, within the budget of 8. The 4 founder screens
 1. **Ranking proof** for "best reel creation agency in kerala": which engine, device, location and date? A Search Console query row (average position, clicks) or a screenshot from a phone in Kerala would let us say "ranks #N" instead of "built to rank for".
 2. **Money on the page?** Is it OK to show ₹1.1 Cr deal value, ₹86L received and a ~₹3.2K average deal? Or operational counts only (5,400+ leads, 3,700+ videos, 700+ applicants)?
 3. **"1000+ brands" (hero) vs "1000+ projects" (meta):** which is true? Internal data shows 2,500+ deals and 3,775 videos on sold deals.
-4. **Are the 3,775 videos delivered?** Can we say "3,700+ videos produced", or only "booked/sold"? And what does "Conversion 84%" measure?
+4. **Are the 3,775 videos delivered?** Can we say "3,700+ videos produced", or only "booked/sold"? And what does "Conversion 84%" measure? *(Answered in part, 7 Oct 2026: "Reelsbuddy did over 3000 videos so far", so the site says "3,000+ videos so far" and keeps 3,775 as videos on sold deals. "Conversion 84%" is still open.)*
 5. **Timeline and team:** when did ReelsBuddy launch, and when did the platform go live? The 12-month chart starts in Dec 2025 and one card is "Imported from sheet". How big is the team (scriptwriters, videographers, editors, presenters)?
 6. **Who built the platform:** Marketlube's own team? Is it OK to mention the stack (React + Supabase, PWA)?
 7. **Dubai:** is ReelsBuddy Dubai active? A sample shows an AED 199 reel offer, but `/dubai` currently serves a noindex stub.

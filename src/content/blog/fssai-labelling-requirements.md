@@ -25,7 +25,7 @@ Two sets of rules apply to almost every pack, with a third for claims.
 - **The Legal Metrology (Packaged Commodities) Rules, 2011.** These govern net quantity, the retail sale price, the unit sale price and consumer care details. From 1 April 2022, the Department of Consumer Affairs made the MRP "inclusive of all taxes", added the unit sale price and required the month and year of manufacture, [as its release of 8 November 2021 explained](https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1770064). Since January 2025, new labelling amendments under these rules take effect only on 1 January or 1 July, with at least 180 days' notice ([release of 29 January 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2097258)).
 - **The FSS (Advertising and Claims) Regulations, 2018.** Every claim on the pack or in an ad, from "high protein" to "natural", has to meet these ([Version III, 4 October 2022](https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Advertising_Claims_Regulations_04_10_2022.pdf)).
 
-On top of these sit the product standards for your category, and the logos for fortified and organic foods. The mandatory particulars must be in English or Hindi in Devanagari script; Malayalam, Arabic or any other language can sit alongside, as long as it doesn't contradict the English or Hindi. For brands in [FMCG and food](/industries/fmcg-food-brands) that also ship to the Gulf, our guide to [packaging for Kerala brands going to the Gulf](/blog/packaging-design-kerala-gulf) covers the GSO rules there.
+On top of these sit the product standards for your category, and the logos for fortified and organic foods. The mandatory particulars must be in English or Hindi in Devanagari script; Malayalam, Arabic or any other language can sit alongside, as long as it doesn't contradict the English or Hindi. For brands in [FMCG and food](/industries/fmcg-food-brands) that also ship to the Gulf, our guide to [packaging for Kerala brands going to the Gulf](/blog/packaging-design-kerala-gulf) covers the GSO rules there. What the pack is made of (the material, the inks, recycled PET) falls under a separate FSSAI regulation, which our guide to [FSSAI packaging regulations](/blog/fssai-packaging-regulations) explains.
 
 ## What must every pack show?
 
@@ -120,7 +120,7 @@ What to do now: know your sugar, salt and saturated fat per 100 g, and keep a cl
 
 ## How do you design a label that is legal and still sells?
 
-We lay out the legal panel first and design the front around what is left. Mandatory text is fixed in size; the brand block, the photography and the flavour colour are not. Working the other way round is how a beautiful front ends up with 0.8 mm ingredients squeezed onto the side.
+We lay out the legal panel first and design the front around what is left. Mandatory text is fixed in size; the brand block, the photography and the flavour colour are not. Working the other way round is how a beautiful front ends up with 0.8 mm ingredients squeezed onto the side. For cosmetics, Ayurveda and other products with label rules of their own, our [product label design guide](/blog/product-label-design) covers each set.
 
 | Panel | What goes there | Design rule |
 |---|---|---|

@@ -11,6 +11,7 @@ import "server-only";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
+import { cityPages } from "@/content/city-pages";
 import { realProjects } from "@/content/projects/real";
 import { caseStudies } from "@/content/case-studies";
 import { brandStudies, brandStudyPath } from "@/content/brand-studies";
@@ -20,6 +21,7 @@ import { getAllPosts } from "@/lib/blog";
 import {
   brandStudyIndexable,
   caseStudyIndexable,
+  cityPageIndexable,
   industryIndexable,
   locationIndexable,
   projectIndexable,
@@ -79,10 +81,12 @@ export function indexableUrls(): IndexableUrl[] {
     .filter((i) => industryIndexable(i.slug))
     .map((i) => ({ path: `/industries/${i.slug}`, group: "industries", lastmod: updatedOf(i) }));
 
-  // Calicut is the homepage (listed under pages)
-  const locationUrls: IndexableUrl[] = locations
-    .filter(locationIndexable)
-    .map((l) => ({ path: `/${l.slug}`, group: "locations", lastmod: updatedOf(l) }));
+  // Calicut is the homepage (listed under pages); the city-service pages (the Calicut web page) join the
+  // market pages here, each behind its own proof gate (gates.ts cityPageIndexable)
+  const locationUrls: IndexableUrl[] = [
+    ...locations.filter(locationIndexable).map((l) => ({ path: `/${l.slug}`, group: "locations" as const, lastmod: updatedOf(l) })),
+    ...cityPages.filter(cityPageIndexable).map((c) => ({ path: `/${c.slug}`, group: "locations" as const, lastmod: updatedOf(c) })),
+  ];
 
   const workUrls: IndexableUrl[] = realProjects
     .filter(projectIndexable)

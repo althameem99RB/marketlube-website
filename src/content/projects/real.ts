@@ -20,11 +20,19 @@
  * accoundingsDashAlt / proteinMobileAlt are byte-identical copies of
  * accoundingsDash / proteinMobile and are deliberately not used.
  *
- * Exception: the two live stores at the end (The Healthy Sugar Company,
- * Furnixr) use screenshots of the client sites saved in /public/work/
- * ecommerce (media.ts local()). Marketlube's build is founder-reported —
- * neither site credits us — so both stay un-featured until the founder
- * confirms scope and the QA fixes in docs/research/ecommerce.md §1e/§2e.
+ * Exception: Furnixr's live store at the end uses screenshots of the client
+ * site saved in /public/work/ecommerce (media.ts local()); our build is
+ * founder-reported and the site carries no credit, so it stays un-featured
+ * until the founder confirms scope and the QA fixes in
+ * docs/research/ecommerce.md §2e. The Healthy Sugar Company: we built its
+ * first store, on Shopify, and gave inputs on its WooCommerce store (founder,
+ * 7 Oct 2026). Its screenshots show that WooCommerce store, which is not our
+ * build, so the project names them as such (`clientSitePictures`, the alt
+ * text), they show only in its page's captioned gallery, and they stay out
+ * of every slider (work-slides.ts EXCLUDE). Its cards and its hero are a
+ * flat block in its accent with its name (components/art/NameBlock.tsx).
+ * Tejori's nine Instagram posts are files the founder sent on 7 Oct 2026,
+ * saved as WebP in /public/work/social; the scope is his report.
  *
  * New work: set `added` (ISO, the day the project goes on the site) on
  * every new entry. The work sliders show new work first by it, so a new
@@ -613,6 +621,61 @@ export const realProjects: Project[] = [
   },
 
   /* ——— Social media management ——— */
+
+  /* ——— Tejori: Instagram profile designs (founder, 7 Oct 2026) ——— */
+  // Scope as the founder reported it on 7 Oct 2026: "these designs are done for tejori.in on instagram
+  // profile. done by us". Nothing more is claimed (strategy, captions, ads, photography, results): a case
+  // study waits for that scope (FOUNDER-CHECKLIST, "Waiting on the founder"). Facts come from the nine posts
+  // and tejori.in, read 7 Oct 2026: one page, "Tejori" and "Beauty Redefined", © 2025, no products or city.
+  // The percentages on two posts (92%, 90%, 85%) are Tejori's own claims, never restated in our copy
+  // (media.ts). Consent register §3 and §4. Its account, @tejori.in (verified), showed six of the nine
+  // (01 to 06; 03, 02 and 01 pinned) in phone screenshots of its profile taken at 17:13 on 7 Oct 2026
+  // (git-ignored source-media/tejori-instagram: they show other accounts' names); 07, 08 and 09 were not
+  // on its grid, so no copy says all nine ran.
+  {
+    slug: "tejori-social",
+    title: "Tejori",
+    client: "Tejori",
+    tagline: "Instagram designs and reels for an anti-dandruff shampoo and a hair oil.",
+    category: "social",
+    categories: ["social"],
+    deliverables: ["Instagram profile designs", "Instagram reels", "Scalp-care and product posts", "Stat and icon posts", "Product and photo composites"],
+    services: ["social-media-marketing"],
+    // a hair-care brand (its posts show it), so beauty is its industry, not a closest-fit guess
+    industry: "beauty-wellness",
+    market: "india",
+    location: "India", // location: verify (tejori.in names no city; its .in domain and en-IN pages are India's)
+    year: 2026, // year: verify (the posts carry no date; tejori.in's © 2025 dates its site, not these designs)
+    added: "2026-10-07",
+    template: "showcase",
+    real: true,
+    cover: { type: "media", key: "tejoriGoodbye" },
+    // the other eight in light and dark turns, so the gallery's rows of three alternate like a profile grid
+    gallery: [
+      { type: "media", key: "tejoriHidingScalp" },
+      { type: "media", key: "tejoriScalpStandard" },
+      { type: "media", key: "tejoriFlakeStat" },
+      { type: "media", key: "tejoriHairline" },
+      { type: "media", key: "tejoriSearchSolution" },
+      { type: "media", key: "tejoriFace" },
+      { type: "media", key: "tejoriGuys" },
+      { type: "media", key: "tejoriOilStats" },
+    ],
+    summary:
+      "Tejori is a hair-care brand with a Neelayamari anti-dandruff shampoo and a Neelayamari hair oil. We designed posts for its Instagram profile, from close-ups of the scalp to a search box that asks how to control dandruff and hair fall, and made its reels.",
+    challenge:
+      "Anti-dandruff shampoos and hair oils fill the feed, and most of them promise the same things. A post has to name the problem and put the brand's bottle beside it before the thumb moves on.\n\nTejori's posts speak to men and women about two products, and every one of them has to sit beside the others on a single profile grid.",
+    approach: [
+      { title: "The problem, in plain words", body: "Posts name what people notice and search for: flakes, itching, breakage and sebum. One sets a Google search box, 'how to control dandruff and hair fall', under 'the search:' and the two bottles under 'the solution:'." },
+      { title: "Two looks, one grid", body: "Light posts on white, some over a faint grid, and dark posts built on close-ups of hair and skin. Every post carries the Tejori name and tejori.in, so the profile reads as one brand." },
+      { title: "The bottles in the frame", body: "One or both bottles appear in seven of the nine posts: side by side, on a teal plinth, or in hand, pumped into a palm, poured onto lathered hair or held against long hair." },
+      { title: "Icons and figures", body: "Line icons stand for the benefits and the problems. Two posts set figures in large type; they are Tejori's own asterisked claims, not results we measured." },
+    ],
+    outcome:
+      "The nine posts shown here, designed for Tejori's Instagram profile: a light look and a dark one meant to sit together on its grid, with one or both bottles in most frames. The scope, Instagram profile designs and reels, is as our team reports it; the reels play on Tejori's own profile.",
+    accent: "#284445",
+  },
+
   {
     slug: "big-deals-social",
     title: "Big Deals",
@@ -918,22 +981,32 @@ export const realProjects: Project[] = [
     accent: "#d98e4a",
   },
 
-  /* ——— The Healthy Sugar Company — WooCommerce store (founder-reported: built by Marketlube) ——— */
+  /* ——— The Healthy Sugar Company: its first store, on Shopify (founder, 7 Oct 2026); inputs on its WooCommerce store, which is not our build ——— */
+  // Founder, 7 Oct 2026: "we only made the shopify version, but guided inputs for woocomemrce version too".
+  // First round, same day: Marketlube handled "production, site development, creatives, packaging design,
+  // everything literally for that brand initially" (founder-reported; docs/research/consultant-founder-answers-2026-10-07.md).
+  // No screenshot or archive of the Shopify store exists (Wayback, archive.today and Common Crawl hold none),
+  // so the pictures are its WooCommerce store, captioned as that store (clientSitePictures, media.ts alts).
   {
     slug: "healthy-sugar-company-ecommerce",
     title: "The Healthy Sugar Company",
     client: "The Healthy Sugar Company",
-    tagline: "A WooCommerce store for a Kerala-made stevia sweetener, with one-click UPI checkout.",
+    tagline: "We built its first store, on Shopify, and gave inputs on its WooCommerce store.",
     category: "ecommerce",
     categories: ["ecommerce", "websites"],
-    deliverables: ["WooCommerce storefront", "Home, shop & product pages", "Cashfree one-click checkout", "Comparison table & product FAQ", "Shipping, returns & policy pages", "WhatsApp chat"], // verify scope with founder
-    services: ["ecommerce-development"], // add "ui-ux-design" / "packaging-design" / "performance-marketing" only if Marketlube did them
+    // founder-reported scope; never the WooCommerce store or its features (checkout, FAQ, comparison table, WhatsApp chat)
+    deliverables: ["First online store, on Shopify", "Launch creatives", "Packaging design", "Inputs on its WooCommerce store"],
+    // packaging-design stays off: no packaging picture of ours is on file, so the project would show a store under packaging
+    services: ["ecommerce-development"],
     industry: "fmcg-food-brands",
     market: "kerala",
     location: "Ernakulam, Kerala",
-    year: 2026, // products created Aug–Sep 2026; store live Sept 2026
+    // year: verify. Not shown on the live site (no yearVerified): our Shopify store is not dated on file. The domain
+    // dates from 25 Jul 2025 (RDAP), carried single-name certificates of the kind Shopify issues on 12 Jul 2026 and
+    // moved to the WooCommerce store's host on 12 Aug 2026. The 2026 once shown here was the WooCommerce store's
+    // date, not our work's.
+    year: 2026,
     added: "2026-09-28",
-    yearVerified: true, // dated by the live store itself (docs/research/ecommerce.md)
     template: "showcase",
     real: true,
     cover: { type: "media", key: "hscHome" },
@@ -944,22 +1017,27 @@ export const realProjects: Project[] = [
       { type: "media", key: "hscProductMobile" },
       { type: "media", key: "hscHomeLong" },
     ],
+    // its cards and its hero are a flat block in its accent (NameBlock); the screens show only in its page's gallery
+    clientSitePictures: {
+      heading: "Its WooCommerce store",
+      caption:
+        "Frames from The Healthy Sugar Company's WooCommerce store, which we gave inputs on but did not build. Our build was the brand's first store, on Shopify.",
+      label: "First store, on Shopify",
+    },
     summary:
-      "The Healthy Sugar Company makes a stevia-based, zero-calorie sugar replacer in Kerala for everyday Indian cooking. Its WooCommerce store sells the range, from a 100 g pack to gift packs, across India, with one-click checkout on UPI, cards and wallets.",
+      "The Healthy Sugar Company makes a stevia-based, zero-calorie sugar replacer in Kerala for everyday Indian cooking. As our team reports, we built its first online store, on Shopify, and made its launch creatives and packaging design. We also gave inputs on its WooCommerce store, which we did not build.",
     challenge:
-      "Switching from sugar is a trust purchase. Shoppers, including people managing diabetes, want to know it's safe, how much to use and whether it still tastes right in chai before they pay.\n\nThe brand needed a store that answers those questions on the product page itself, takes payment in a tap and delivers to any pin code in India.",
+      "Switching from sugar is a trust purchase. Shoppers, including people managing diabetes, want to know it's safe, how much to use and whether it still tastes right in chai before they pay.\n\nThe brand needed its first online store, with the creatives and the packaging to launch it.",
     approach: [
-      { title: "Answers where people buy", body: "Benefit icons, a comparison with refined sugar and other sweeteners, the 1:10 usage ratio and an FAQ sit on the product page, under the buy buttons." },
-      { title: "Checkout in one click", body: "Add to cart or Buy Now through Cashfree's one-click checkout, with UPI, cards and wallets shown right beside the price." },
-      { title: "A shelf for every kitchen", body: "Pack sizes and gift packs in a filterable shop with sorting, quick view and wishlist." },
-      { title: "Help on every page", body: "A WhatsApp chat button everywhere, plus clear shipping, returns and policy pages for delivery across India." },
+      { title: "A first store, on Shopify", body: "We built the brand's first online store, on Shopify." },
+      { title: "Launch creatives and packaging", body: "We made the creatives and the packaging design the brand launched with." },
+      { title: "Inputs on its WooCommerce store", body: "We gave inputs on its WooCommerce store, which we did not build. The pictures on this page show that store." },
     ],
     outcome:
-      "A live WooCommerce store (home, shop, product and policy pages) selling The Healthy Sugar Company's sweetener across India, with one-click UPI checkout and WhatsApp support.",
-    stack: ["WordPress", "WooCommerce", "Elementor", "WoodMart", "Cashfree One Click Checkout", "Yoast SEO", "Meta Conversions API"],
-    // url: "https://thehealthysugarcompany.com", // needs `url?: string` on Project (research §5b)
-    // platform: "WooCommerce",                   // needs `platform?` on Project (research §5b)
+      "The Healthy Sugar Company's first online store, built by Marketlube on Shopify, its launch creatives and packaging design, and our inputs on its WooCommerce store.",
+    stack: ["Shopify"], // founder, 7 Oct 2026: "it was originally done in shopify"; the WooCommerce store's stack is not ours
     accent: "#de3844",
+    updated: "2026-10-07", // corrected: our part is the first store (Shopify), not the WooCommerce store
   },
 
   /* ——— Furnixr — Shopify store with WhatsApp ordering (founder-reported: built by Marketlube) ——— */

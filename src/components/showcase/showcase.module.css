@@ -83,7 +83,8 @@
     grid-column: span 6;
   }
   .span1,
-  .span2 {
+  .span2,
+  .half {
     grid-column: span 3;
   }
 }
@@ -99,6 +100,10 @@
   }
   .span2 {
     grid-column: span 3;
+  }
+  /* two stores: half the row each, so no columns sit empty beside the second */
+  .half {
+    grid-column: span 6;
   }
 }
 

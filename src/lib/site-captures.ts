@@ -448,53 +448,6 @@ export const siteCaptures: readonly SiteCapture[] = [
     }
   },
   {
-    "slug": "healthy-sugar",
-    "brand": "The Healthy Sugar Company",
-    "domain": "thehealthysugarcompany.com",
-    "href": "https://thehealthysugarcompany.com",
-    "captured": "2026-10-01",
-    "work": "Online store built by Marketlube",
-    "project": "healthy-sugar-company-ecommerce",
-    "desktop": {
-      "src": "/work/scroll/healthy-sugar-desktop.webp",
-      "width": 1200,
-      "height": 3408,
-      "bytes": 208020,
-      "hi": {
-        "src": "/work/scroll/healthy-sugar-desktop-2x.webp",
-        "width": 1920,
-        "height": 5453,
-        "bytes": 298142
-      },
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "pageShown": 4090,
-      "pageTotal": 4090,
-      "cut": false,
-      "pinHeader": 0,
-      "bg": "#de3844",
-      "alt": "The Healthy Sugar Company store on a desktop: 'Sweetness you love, health you trust' beside the zero calorie sweetener pack, then its benefits, why HSC, best sellers, the blog and the footer"
-    },
-    "mobile": {
-      "src": "/work/scroll/healthy-sugar-mobile.webp",
-      "width": 780,
-      "height": 6172,
-      "bytes": 196888,
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "pageShown": 3086,
-      "pageTotal": 5381,
-      "cut": true,
-      "pinHeader": 0,
-      "bg": "#de3844",
-      "alt": "The Healthy Sugar Company store on a phone: 'Sweetness you love, health you trust', its benefits and why HSC"
-    }
-  },
-  {
     "slug": "furnixr",
     "brand": "Furnixr",
     "domain": "furnixr.com",
@@ -750,11 +703,6 @@ export const siteCaptureEvidence: Readonly<Record<string, SiteCaptureEvidence>> 
     "evidence": "Marketlube's own video production brand: the footer reads \"A Marketlube Company\" and links to marketlube.in (docs/research/reelsbuddy.md).",
     "seen": "2026-10-01: page text \"A Marketlube Company\"",
     "edits": "Phone numbers, email addresses, chat bubbles and popups hidden. Left out: the client testimonials carousel (private names, unverifiable quotes, docs/research/reelsbuddy.md) and the \"why us\" band with ReelsBuddy's own figures; its \"#1\" and \"1000+ brands\" claims and the names on its sample reels hidden in place"
-  },
-  "healthy-sugar": {
-    "evidence": "Founder-reported: we built the WooCommerce store (docs/research/ecommerce.md; project healthy-sugar-company-ecommerce). No credit on the site.",
-    "seen": "2026-10-01: no Marketlube credit in the page text",
-    "edits": "Phone numbers, email addresses, chat bubbles and popups hidden. The footer's registered street address is hidden"
   },
   "furnixr": {
     "evidence": "Founder-reported: we built the Shopify store, rebuilt and relaunched around June to July 2026 with custom fxr- sections (docs/research/ecommerce.md; project furnixr-ecommerce). No credit on the site.",

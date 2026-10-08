@@ -9,7 +9,8 @@
  * ("More work"); from sm up it is the same 2/3-column grid as before. Pass
  * a string to name the rail (default "More work").
  * The card renders the cover here on the server (<TileArt>: real media, a
- * mockup, or a reel's poster) and hands it to the client <ProjectTile>
+ * mockup, a reel's poster, or the flat block that stands in for pictures of
+ * a client's own site) and hands it to the client <ProjectTile>
  * with slim props only: picture, then a small caption (title · discipline ·
  * year). Reels never autoplay in a grid — they preview on hover.
  * A cover that shows a website we built carries a LiveSlot

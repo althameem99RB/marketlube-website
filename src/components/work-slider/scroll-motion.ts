@@ -467,6 +467,8 @@ export class Core {
   private alive = true;
   private waiters: (() => void)[] = [];
   private running = false;
+  /** a pass under way, from its start until its site change is done and onPass has fired */
+  private inPass = false;
   private rateAnim = 0;
   /** paused by a hard hold (offscreen, hidden tab, budget), not by the pointer or Pause */
   private pausedHard = false;
@@ -539,6 +541,27 @@ export class Core {
   setTurn(h: boolean) {
     this.hold.turn = h;
     this.poke();
+  }
+  /** A pass is under way: scrolling, resting at its end, or changing site (onPass not fired yet) */
+  get passing(): boolean {
+    return this.inPass;
+  }
+  /**
+   * End the pass under way where nobody can see it (the closing card hands the turn back to its
+   * column while the site tile is off screen): its page goes back to its top, as after a resize,
+   * and the next pass starts from there once the turn comes back
+   */
+  cancelPass() {
+    if (!this.running) return;
+    // no longer running before the owner's next poke: applyPlayState would pause() the cancelled
+    // animation, which brings it back (paused at its start); the loop sees the cancel and waits
+    this.running = false;
+    cancelAnimationFrame(this.rateAnim);
+    for (const s of this.lane()) {
+      s.disarm();
+      s.anim?.cancel();
+      s.anim = null;
+    }
   }
   /** Could a pass start now, turns apart (in view, loaded, decoded size known, not held)? */
   ready(): boolean {
@@ -816,6 +839,7 @@ export class Core {
   private async loop(gen: number) {
     const live = () => this.alive && gen === this.gen;
     while (live()) {
+      this.inPass = false;
       if (this.mode === "relay") {
         await this.wait(() => !live() || (!this.blocked() && this.stages.some((s) => this.free(s))));
         if (!live()) return;
@@ -841,12 +865,19 @@ export class Core {
       if (!live()) return;
       if (!this.canStart(lane)) continue;
       const ok = await Promise.all(lane.map((s) => s.decoded()));
-      if (!ok.every(Boolean)) return; // a capture that won't load stays still at its top
+      if (!live()) return;
+      if (!ok.every(Boolean)) {
+        // a capture that won't load stays still at its top, and the loop looks again later instead of
+        // ending: one failed decode (its request replaced mid-load) used to leave the frame still for good
+        await new Promise((r) => setTimeout(r, 3000));
+        continue;
+      }
       if (!this.canStart(lane)) continue;
       const scrollMs = Math.max(...lane.map((s) => s.need().scrollMs));
       const anims = lane.map((s) => s.pass(scrollMs));
       for (const a of anims) a.play();
       this.running = true;
+      this.inPass = true;
       this.applyPlayState();
       const pass = ++this.passId;
       if (this.mode === "relay") {
@@ -884,6 +915,7 @@ export class Core {
       } else {
         await change;
       }
+      this.inPass = false;
       if (live()) this.onPass?.();
     }
   }

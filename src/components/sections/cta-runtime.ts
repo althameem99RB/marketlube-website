@@ -48,6 +48,13 @@ const COLUMN_TURN = 16000;
 const RETRY = 2500;
 /** The column's share on screen for its turn to count (the bar the site's own pass uses) */
 const SEEN = 0.35;
+/**
+ * The site's turn waits this long for its pass to start (its page decoding, the window still
+ * loading, a capture that won't load), then the column has the turn back and the site tries again
+ */
+const START_WAIT = 3000;
+/** The site can't be seen running for this long (scrolled past, say) before the turn goes back to the column */
+const GRACE = 600;
 /** The site's top was on show all through the column's turn: a short hold before it scrolls */
 const SITE_HOLD_TOP = 800;
 /** Screens a site scrolls in the card's small tile */
@@ -162,7 +169,7 @@ function bootMovers(root: HTMLElement, data: CtaData, store: ReturnType<typeof b
         }),
       );
     }
-    if (drift && core && view) offs.push(turns(view, drift, core, store));
+    if (drift && core && view) offs.push(turns(view, living.screens[0] ?? null, drift, core, store));
     // no column to take turns with (fewer than four pieces): the site tile moves on its own
     else core?.setTurn(false);
   };
@@ -176,10 +183,12 @@ function bootMovers(root: HTMLElement, data: CtaData, store: ReturnType<typeof b
 
 /**
  * The column and the site tile take turns; returns the stop. `column`: the
- * column's frame (its turn counts only while it is on screen).
+ * column's frame (its turn counts only while it is on screen); `site`: the
+ * site tile's screen.
  */
 function turns(
   column: HTMLElement,
+  site: HTMLElement | null,
   drift: Drift,
   core: NonNullable<ReturnType<typeof bootSites>["core"]>,
   store: ReturnType<typeof bindStore>["store"],
@@ -187,7 +196,17 @@ function turns(
   const wide = window.matchMedia("(min-width: 640px)");
   let turn: "column" | "site" = "column";
   let timer: ReturnType<typeof setTimeout> | undefined;
+  /** the site's turn: the next look at whether it can still be seen running */
+  let check: ReturnType<typeof setTimeout> | undefined;
   let inView = false;
+  /** any of the column on screen (inView: enough of it for its turn to count) */
+  let colOn = false;
+  /** the site tile's share on screen, and the pointer or keyboard focus on it */
+  let siteRatio = 0;
+  let siteHot = false;
+  /** when the site's turn began, and since when it can't be seen running (0: it can) */
+  let siteSince = 0;
+  let blockedSince = 0;
   let hidden = document.hidden;
   let held = store.held;
   // idle (IDLE_MS without input): the site finishes its pass and the turns stop with the column
@@ -217,11 +236,20 @@ function turns(
   const toSite = () => {
     timer = undefined;
     if (!core.ready() || !loaded()) return arm(RETRY);
+    takeTurn();
+  };
+  /** The site's turn: the column eases to a stop and the site's next pass may start */
+  const takeTurn = () => {
+    clear();
     turn = "site";
+    siteSince = performance.now();
+    blockedSince = 0;
     drift.hold("turn", true);
     core.setTurn(false);
+    settle();
   };
   const toColumn = () => {
+    clearTimeout(check);
     turn = "column";
     // the site's pass ended in front of someone: the column's full turn (a look that begins
     // later, after the turns stopped, opens short again)
@@ -230,17 +258,62 @@ function turns(
     drift.hold("turn", false);
     arm();
   };
+  /**
+   * Fix 20 (7 Oct 2026, the founder: the wall "gets stuck" while the asking tile carries on). The
+   * column used to get its turn back only when the site's pass ended. With the card's top above the
+   * screen (the footer below it in view), the site tile was off screen while the column and the
+   * asking tile were not: the pass waited off screen (Core pauses what nobody can see), never ended,
+   * and the column and the site stood still for as long as the page stayed there. Now the turn goes
+   * back to the column whenever the site can't be seen running for a moment: its pass waiting off
+   * screen (it starts again from its top, unseen, on the site's next turn), or a pass that can't
+   * start (under SEEN on screen with nothing hovering it) or hasn't within START_WAIT.
+   */
+  const siteStuck = (now: number) => {
+    if (core.passing) return siteRatio === 0;
+    return (!siteHot && siteRatio < SEEN) || now - siteSince >= START_WAIT;
+  };
+  const giveBack = () => {
+    core.cancelPass();
+    clearTimeout(check);
+    turn = "column";
+    opening = true;
+    core.setTurn(true);
+    drift.hold("turn", false);
+    arm();
+  };
+  /** After any change: the site's turn handed back if it can't be seen running, the column's armed */
+  const settle = () => {
+    clearTimeout(check);
+    check = undefined;
+    if (turn === "column") {
+      if (!timer) arm();
+      return;
+    }
+    // nobody would see the column move instead (off screen, a hidden tab, Pause, idle, a phone)
+    if (!wide.matches || !colOn || hidden || held || idle) {
+      blockedSince = 0;
+      return;
+    }
+    const now = performance.now();
+    if (!siteStuck(now)) {
+      blockedSince = 0;
+      // a pass not under way yet: look again once START_WAIT is up
+      if (!core.passing) check = setTimeout(settle, siteSince + START_WAIT - now + 20);
+      return;
+    }
+    blockedSince ||= now;
+    if (now - blockedSince >= GRACE) giveBack();
+    else check = setTimeout(settle, blockedSince + GRACE - now + 20);
+  };
   core.onPass = () => {
     if (turn === "site") toColumn();
   };
   // the site tile under the pointer or keyboard focus scrolls at once (scroll-motion: hot): that
   // is the site's turn, so the column holds and takes the next one after this pass, as ever
   core.onHot = (hot) => {
-    if (!hot || turn === "site") return;
-    clear();
-    turn = "site";
-    drift.hold("turn", true);
-    core.setTurn(false);
+    siteHot = hot;
+    if (hot && turn === "column") takeTurn();
+    else settle();
   };
   // the column goes first
   core.setTurn(true);
@@ -252,35 +325,50 @@ function turns(
     else arm();
   };
   wide.addEventListener("change", onWide);
+  // the living captures' thresholds (scroll-motion Stage): one shared observer, not another
+  const seen = { threshold: [0, 0.1, SEEN] };
   const offs = [
     watch(
       column,
       (e) => {
         inView = e.isIntersecting && e.intersectionRatio >= SEEN;
+        colOn = e.isIntersecting;
         if (!inView) stop();
-        else if (!timer) arm();
+        settle();
       },
-      // the living captures' thresholds (scroll-motion Stage): one shared observer, not another
-      { threshold: [0, 0.1, SEEN] },
+      seen,
     ),
+    ...(site
+      ? [
+          watch(
+            site,
+            (e) => {
+              siteRatio = e.isIntersecting ? e.intersectionRatio : 0;
+              settle();
+            },
+            seen,
+          ),
+        ]
+      : []),
     onPageHidden((h) => {
       hidden = h;
       if (h) stop();
-      else arm();
+      settle();
     }),
     onGroupHold(store, (h) => {
       held = h;
       if (h) stop();
-      else arm();
+      settle();
     }),
     onIdle(IDLE_MS, (i) => {
       idle = i;
       if (i) stop();
-      else arm();
+      settle();
     }),
   ];
   return () => {
     clear();
+    clearTimeout(check);
     core.onPass = null;
     core.onHot = null;
     wide.removeEventListener("change", onWide);

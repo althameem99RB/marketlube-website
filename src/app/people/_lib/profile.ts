@@ -28,8 +28,10 @@
  * fidal-p — founder profile only: "Fidal P, Co-founder of Marketlube,
  *   Calicut" (absolute, 42) + kicker "Co-founder of Marketlube, based in
  *   Calicut". Work: the brand-identity hub plus the branding and packaging
- *   projects in the field his three posts cover (Kursii is cited in two of
- *   them). His posts are the byline mapping awaiting approval (PENDING #26).
+ *   projects in the field his posts cover (Kursii is cited in two of the
+ *   first three). His bylines (the three launch posts and the five wave-3
+ *   packaging posts) were approved by the founder on 7 Oct 2026 ("Add his
+ *   name"; PENDING #26, closed).
  *
  * Showcase rule (PRACTICES §3): under 300 words of page copy → noindex, and
  * out of the sitemaps once the registry reads personPageIndexable. The
@@ -184,7 +186,7 @@ const COPY: Partial<Record<AuthorKey, PersonCopy>> = {
       heading: "Search work at Marketlube.",
       button: "See the search work",
       intro:
-        "These are Marketlube projects, delivered by the team he co-founded, and the results belong to the work, not to one person. Rankings carry the labels our case studies use: a row seen on Google has a dated screenshot of our own search from Kerala in its case study, a checked row is our own dated search check, and a row reported by our team is neither. Rankings move daily.",
+        "These are Marketlube projects, delivered by the team he co-founded, and the results belong to the work, not to one person. Rankings carry the labels our case studies use: a row seen on Google has a dated screenshot of our own search in its case study (and names the place where the screenshot shows it), a checked row is our own dated search check, and a row reported by our team is neither. Rankings move daily.",
       items: searchWork,
     },
     contact: contactLine("Thameem"),

@@ -9,6 +9,7 @@
  * 09:30–18:30 IST. Plain text and a flat status dot — no pings, no cards.
  */
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/cn";
 
 const OPEN_MIN = 9 * 60 + 30;
@@ -100,20 +101,38 @@ export function OfficeStatus({ className }: { className?: string }) {
 /**
  * Calicut + Dubai desk times, side by side, as plain type under a
  * hairline. The Calicut column carries open/closed in green / coral text.
+ * Each desk is a plain internal link (Clarity, 7 Oct 2026: phones tapped
+ * the clocks and nothing happened): Calicut, the head office with no market
+ * page of its own (the home page is Calicut's), goes to /contact; Dubai to
+ * its market page. No aria-label: it would replace the link's text, and
+ * screen readers would lose the live time and the open / closed status
+ * (WCAG 2.5.3: the name must hold the visible text). The name is the text
+ * on screen plus a visually hidden note of where the link goes: "Calicut
+ * 6:52 pm Closed · opens 9:30 am tomorrow (head office: visit or contact
+ * us)". Brackets, not a comma: Chrome sets the hidden span off with a space
+ * (it is a block), which would read "tomorrow , head office".
+ * The type is unchanged; hover lifts the city name to white and keyboard
+ * focus draws the site's ring.
  */
 export function OfficeClocks({ className }: { className?: string }) {
   const now = useMinuteClock();
   const status = now ? readStatus(now) : null;
   const desks = [
-    { city: "Calicut", zone: "IST · UTC+5:30", tz: "Asia/Kolkata" },
-    { city: "Dubai", zone: "GST · UTC+4", tz: "Asia/Dubai" },
+    { city: "Calicut", zone: "IST · UTC+5:30", tz: "Asia/Kolkata", href: "/contact", more: "head office: visit or contact us" },
+    {
+      city: "Dubai",
+      zone: "GST · UTC+4",
+      tz: "Asia/Dubai",
+      href: "/digital-marketing-agency-dubai",
+      more: "digital marketing for UAE brands",
+    },
   ];
 
   return (
     <div className={cn("grid grid-cols-2 gap-6 border-t border-line pt-4", className)}>
       {desks.map((d, i) => (
-        <div key={d.city} className="min-w-0">
-          <p className="text-[0.8125rem] text-fg-3">{d.city}</p>
+        <Link key={d.city} href={d.href} className="group/desk block min-w-0 rounded-[4px]">
+          <p className="text-[0.8125rem] text-fg-3 transition-colors duration-hover group-hover/desk:text-fg">{d.city}</p>
           <p className="tnum mt-1 text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] text-fg">
             {now ? readTime(now, d.tz) : <span className="invisible">0:00 pm</span>}
           </p>
@@ -126,7 +145,8 @@ export function OfficeClocks({ className }: { className?: string }) {
               d.zone
             )}
           </p>
-        </div>
+          <span className="sr-only"> ({d.more})</span>
+        </Link>
       ))}
     </div>
   );

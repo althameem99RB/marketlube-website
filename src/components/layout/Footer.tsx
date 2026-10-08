@@ -29,7 +29,8 @@ import { site, pillars, type PillarKey } from "@/content/site";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
-import { industryIndexable, serviceIndexable } from "@/lib/gates";
+import { cityPages } from "@/content/city-pages";
+import { cityPageIndexable, industryIndexable, serviceIndexable } from "@/lib/gates";
 import { IS_LIVE } from "@/lib/env";
 import { FooterFoldFallback } from "./FooterFoldFallback";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -160,6 +161,8 @@ export function Footer() {
               links={[
                 { href: "/", label: "Calicut (head office)" },
                 ...locations.map((l) => ({ href: `/${l.slug}`, label: l.city })),
+                // city-service pages (the Calicut web page), only while their proof gate holds
+                ...cityPages.filter(cityPageIndexable).map((c) => ({ href: `/${c.slug}`, label: c.navLabel })),
               ]}
             />
             <FooterGroup

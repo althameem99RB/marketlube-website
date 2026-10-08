@@ -12,6 +12,9 @@
  * until the frame is a viewport away, so the hero's first paint and LCP
  * never share the line with it. "Watch full screen" opens it in the film
  * viewer (the full-size cut, the 4:5 one on phones, captions, Copy link).
+ * A press on the film itself plays or pauses it (`tapToggle`; Clarity showed
+ * dead taps on it on phones, 7 Oct 2026); the corner's Pause / Play button
+ * is the labelled control (WCAG 2.2.2).
  */
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { FilmPlayer } from "@/components/film/FilmPlayer";
@@ -46,6 +49,7 @@ export function BrandFilm() {
         viewer={VIEWER}
         sizes={{ wide: "(min-width: 1680px) 1520px, calc(100vw - 80px)", narrow: "calc(100vw - 32px)" }}
         className="aspect-[4/5] rounded-[12px] md:aspect-video"
+        tapToggle
       />
     </section>
   );

@@ -1,17 +1,18 @@
 import type { PillarKey } from "@/content/site";
 
-/** Slim nav props the server layout passes to the client header */
+/**
+ * Slim nav props the server layout passes to the client header: only the
+ * fields the header and the mega menu read (they ride in every page's RSC
+ * payload; `short` and `icon` were sent and never used until 7 Oct 2026)
+ */
 export interface NavService {
   slug: string;
   name: string;
-  short: string;
   pillar: PillarKey;
-  icon: string;
 }
 export interface NavIndustry {
   slug: string;
   name: string;
-  icon: string;
 }
 export interface NavMarket {
   href: string;

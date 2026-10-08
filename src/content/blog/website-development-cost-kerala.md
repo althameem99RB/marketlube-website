@@ -113,7 +113,7 @@ Before you sign, check that the proposal states:
 - **Number of page templates and pages**, and how many design revision rounds.
 - **Who writes the copy** and in which languages.
 - **The CMS**, what your team can edit themselves, and whether training is included.
-- **SEO set-up**: titles, schema markup, sitemap and redirects from the old site.
+- **SEO set-up**: titles, schema markup, sitemap and redirects from the old site. For a redesign, our [website redesign SEO checklist](/blog/website-redesign-seo-checklist) lists every step.
 - **Speed targets** and how they will be measured.
 - **Integrations**: forms, CRM, WhatsApp, payments, analytics and consent.
 - **Hosting and accounts**: that the domain, hosting, analytics and code repository are in your name.
@@ -138,7 +138,7 @@ Neither platform ranks by itself. A lean, well-built WordPress site can rank ver
 
 ### How much does website maintenance cost per year?
 
-For a typical business site in Kerala, plan roughly ₹10,000–₹40,000 a year for hosting, updates, backups and small edits, and more for stores or sites with many integrations. Check what the plan covers: security monitoring, uptime alerts, content changes and how quickly issues are fixed.
+For a typical business site in Kerala, plan roughly ₹10,000–₹40,000 a year for hosting, updates, backups and small edits, and more for stores or sites with many integrations. Check what the plan covers: security monitoring, uptime alerts, content changes and how quickly issues are fixed. Our [website maintenance cost guide](/blog/website-maintenance-cost-india) compares 14 sellers' published plans.
 
 ### Who should own the domain and hosting?
 

@@ -19,6 +19,7 @@
 import type { Metadata } from "next";
 import { AUTHOR_KEYS, authors, site, type Author } from "@/content/site";
 import type { Film, ServicePricing } from "@/content/types";
+import { HOME_URL, pageUrl } from "@/lib/page-url";
 
 export const SITE_URL = site.url;
 
@@ -31,7 +32,7 @@ export const SITE_URL = site.url;
  * out below).
  */
 export const DEFAULT_OG_IMAGE = {
-  url: "/opengraph-image",
+  url: `${SITE_URL}/opengraph-image`,
   width: 1200,
   height: 630,
   type: "image/png",
@@ -46,11 +47,12 @@ export const DEFAULT_OG_IMAGE = {
  * mergeStaticMetadata), so buildMetadata leaves the key out for these paths.
  * Keep in step with the files: app/blog/[slug], app/services/[slug],
  * app/industries/[slug], app/digital-marketing-agency-{kerala,kochi,dubai,
- * gcc,riyadh,qatar}. A path matched here without a file would lose og:image;
- * the SEO lint fails any page without one.
+ * gcc,riyadh,qatar}, app/web-design-company-calicut (the city-service page,
+ * 7 Oct 2026). A path matched here without a file would lose og:image; the
+ * SEO lint fails any page without one.
  */
 const SEGMENT_OG =
-  /^\/(?:blog|services|industries)\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$/;
+  /^\/(?:blog|services|industries)\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$|^\/web-design-company-calicut$/;
 
 export function hasSegmentOgImage(path: string) {
   return SEGMENT_OG.test(path);
@@ -81,8 +83,11 @@ export function buildMetadata({
   noindex?: boolean;
   type?: "website" | "article" | "profile";
 }): Metadata {
-  const url = `${SITE_URL}${path === "/" ? "" : path}`;
+  const url = pageUrl(path);
   return {
+    // Next drops a root URL's slash whenever a metadataBase applies (resolveAbsoluteUrlWithPathname), so the
+    // homepage resolves without one: its canonical and og:url keep "https://marketlube.in/" (page-url.ts)
+    ...(path === "/" ? { metadataBase: null } : {}),
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
@@ -135,7 +140,7 @@ export function siteGraphIds(): string[] {
   return [ORG_ID, WEBSITE_ID, LOCALBUSINESS_ID, LOGO_ID, ...AUTHOR_KEYS.map((k) => authors[k].id)];
 }
 
-const abs = (path: string) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path === "/" ? "" : path}`);
+const abs = (path: string) => (/^https?:\/\//.test(path) ? path : pageUrl(path));
 
 function postalAddress() {
   return {
@@ -151,7 +156,7 @@ function postalAddress() {
 const countries = () => site.areaServed.map((c) => ({ "@type": "Country", name: c }));
 
 /** Reference to the organisation, with its name (for fields where Google wants one) */
-const orgRef = () => ({ "@type": "Organization", "@id": ORG_ID, name: site.name, url: SITE_URL });
+const orgRef = () => ({ "@type": "Organization", "@id": ORG_ID, name: site.name, url: HOME_URL });
 
 /* ———————————————— People ———————————————— */
 
@@ -238,7 +243,7 @@ export function siteGraph() {
         name: site.name,
         // Stays "Marketlube" until the founder confirms the registered name (EXECUTION-PLAN §4.1 mentions an LLP certificate)
         legalName: site.legalName,
-        url: SITE_URL,
+        url: HOME_URL,
         description: site.description,
         logo: {
           "@type": "ImageObject",
@@ -262,7 +267,7 @@ export function siteGraph() {
         // No SearchAction: the sitelinks search box is retired
         "@type": "WebSite",
         "@id": WEBSITE_ID,
-        url: SITE_URL,
+        url: HOME_URL,
         name: site.name,
         publisher: { "@id": ORG_ID },
         inLanguage: LANG,
@@ -272,7 +277,7 @@ export function siteGraph() {
         "@type": "ProfessionalService",
         "@id": LOCALBUSINESS_ID,
         name: site.name,
-        url: SITE_URL,
+        url: HOME_URL,
         description: site.description,
         image: `${SITE_URL}/logo.png`,
         logo: { "@id": LOGO_ID },

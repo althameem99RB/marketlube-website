@@ -4,6 +4,7 @@ import { reading, type ReadingList } from "@/content/reading";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
+import { cityPages } from "@/content/city-pages";
 import { authors } from "@/content/site";
 import type { BlogPost } from "@/content/types";
 import { getAllPosts } from "@/lib/blog";
@@ -104,6 +105,8 @@ function listingPaths(post: BlogPost): string[] {
 const COPY_PATHS = [
   "/ai-videos",
   ...locations.map((l) => `/${l.slug}`),
+  // the city-service pages' notes, reasons and FAQ answers (LinkedText), as the market pages'
+  ...cityPages.map((c) => `/${c.slug}`),
   ...industries.map((i) => `/industries/${i.slug}`),
   ...services.map((s) => `/services/${s.slug}`),
 ];

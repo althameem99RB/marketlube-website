@@ -9,7 +9,7 @@
  *   node scripts/agent-tools/share-cards.mjs            (writes every card below)
  *   node scripts/agent-tools/share-cards.mjs --check    (sizes only, writes nothing)
  *   node scripts/agent-tools/share-cards.mjs --only vona,hiline
- *        (just those groups: branding, ai-videos, vona, hiline, big-deals, stores)
+ *        (just those groups: branding, ai-videos, vona, hiline, big-deals, stores, tejori)
  *   node scripts/agent-tools/share-cards.mjs --crop <public path> <out path> [gravity]
  *        (one plain crop, e.g. for a new case study: --crop /case-studies/x/hero.webp
  *         /case-studies/og/x.jpg north)
@@ -31,10 +31,17 @@
  *   /case-studies/og/big-deals-realtors.jpg
  *        the Instagram feed we made for Big Deals (our portfolio mockup), for the
  *        same reason: the hero is Big Deals' own location films.
- *   /work/og/furnixr-ecommerce.jpg, /work/og/healthy-sugar-company-ecommerce.jpg
- *        the two stores' own home pages, which we built (the /work cover, a WebP
- *        still in /public), cropped from the top like the cover (4 Oct 2026). The
- *        still's `share` in src/content/media.ts points the page's og:image here.
+ *   /work/og/furnixr-ecommerce.jpg
+ *        the store's own home page, which we built (the /work cover, a WebP still
+ *        in /public), cropped from the top like the cover (4 Oct 2026). The still's
+ *        `share` in src/content/media.ts points the page's og:image here. Never The
+ *        Healthy Sugar Company's: its WooCommerce store is not our build (founder,
+ *        7 Oct 2026), so its card was deleted and its page keeps the site's own card.
+ *   /work/og/tejori-social.jpg
+ *        three of the nine Instagram posts we designed for Tejori (the founder's
+ *        files, 7 Oct 2026), whole, side by side on Tejori's own dark teal; never a
+ *        post with Tejori's figures on it (its 92%, 90% and 85% are its claims, not
+ *        ours to repeat). The cover is a WebP, so its `share` in media.ts points here.
  *
  * The portfolio mockups come from our Cloudinary (src/content/media.ts
  * hilineLaptop, hilineMobile, socialBigDeals) and are saved once into public/
@@ -280,15 +287,33 @@ async function bigDealsCards() {
   await save(card, "/case-studies/og/big-deals-realtors.jpg");
 }
 
-/** The live stores we built: their /work cover (a desktop home page still) as a JPEG share card */
-const STORES = [
-  ["/work/ecommerce/site-furnixr-desktop.webp", "/work/og/furnixr-ecommerce.jpg"],
-  ["/work/ecommerce/site-the-healthy-sugar-company-desktop.webp", "/work/og/healthy-sugar-company-ecommerce.jpg"],
-];
+/** The live store we built: its /work cover (a desktop home page still) as a JPEG share card */
+const STORES = [["/work/ecommerce/site-furnixr-desktop.webp", "/work/og/furnixr-ecommerce.jpg"]];
 
 async function storeCards() {
   // the cover sits at "left top" on the page, so the card keeps the top of the home page (the hero)
   for (const [src, out] of STORES) await save(await crop(src, W, H, "north"), out);
+}
+
+/**
+ * Tejori's posts (media.ts tejori*, 1080 × 1350): the search-box post, the dark scalp post and the
+ * shampoo post (the /work cover), 440 px tall with a 20 px gutter, centred on the teal of Tejori's logo
+ */
+const TEJORI_SHARE = ["04", "03", "06"].map((n) => `/work/social/tejori-instagram-${n}.webp`);
+const TEJORI_TEAL = "#284445";
+
+async function tejoriCard() {
+  const fh = 440;
+  const fw = Math.round((fh * 4) / 5);
+  const gap = 20;
+  const left0 = Math.round((W - (TEJORI_SHARE.length * fw + (TEJORI_SHARE.length - 1) * gap)) / 2);
+  const top = Math.round((H - fh) / 2);
+  const tiles = await Promise.all(TEJORI_SHARE.map((f) => crop(f, fw, fh)));
+  const card = await sharp({ create: { width: W, height: H, channels: 3, background: TEJORI_TEAL } })
+    .composite(tiles.map((input, i) => ({ input, left: left0 + i * (fw + gap), top })))
+    .png()
+    .toBuffer();
+  await save(card, "/work/og/tejori-social.jpg");
 }
 
 const cropAt = args.indexOf("--crop");
@@ -306,4 +331,5 @@ if (cropAt > -1) {
   if (run("hiline")) await hilineCards();
   if (run("big-deals")) await bigDealsCards();
   if (run("stores")) await storeCards();
+  if (run("tejori")) await tejoriCard();
 }

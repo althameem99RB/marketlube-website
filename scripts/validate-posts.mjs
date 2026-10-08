@@ -27,6 +27,16 @@ const Frontmatter = z.object({
 });
 const ROUTES = new Set(JSON.parse(fs.readFileSync(path.join(process.cwd(), "scripts/routes.json"), "utf8")));
 const FILES = fs.readdirSync(DIR).filter((f) => f.endsWith(".md"));
+/*
+ * Post images: `![alt](/path.webp "caption")`. The template renders only images registered with their
+ * size in src/content/blog-figures.ts (read here as text: this script can't import TypeScript), so each
+ * one must be listed there, have alt text and exist in public/. Images are not links: they are taken out
+ * of the source before the link checks.
+ */
+const IMAGE = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g;
+const FIGURES = new Set(
+  [...fs.readFileSync(path.join(process.cwd(), "src/content/blog-figures.ts"), "utf8").matchAll(/^\s*"(\/[^"]+)":\s*\{\s*width:\s*\d+,\s*height:\s*\d+\s*\}/gm)].map((m) => m[1]),
+);
 
 /*
  * Scheduled publishing, mirroring src/lib/publish.ts (this script runs on plain node and can't import
@@ -89,7 +99,9 @@ for (const f of FILES) {
   const { frontmatter, strippedSource } = getFrontmatter(raw);
   const r = Frontmatter.safeParse(frontmatter);
   const words = strippedSource.split(/\s+/).filter(Boolean).length;
-  const links = [...strippedSource.matchAll(/\]\((\/[^)\s#]*)/g)].map((m) => m[1].replace(/\/$/, "") || "/");
+  const images = [...strippedSource.matchAll(IMAGE)].map((m) => ({ alt: m[1].trim(), src: m[2] }));
+  const linkSource = strippedSource.replace(IMAGE, " ");
+  const links = [...linkSource.matchAll(/\]\((\/[^)\s#]*)/g)].map((m) => m[1].replace(/\/$/, "") || "/");
   // a post's own route counts from the file, so a post can link to one that is still scheduled
   const isPost = (l) => l.startsWith("/blog/") && LIVE_AT.has(l.slice(6));
   const broken = links.filter((l) => !ROUTES.has(l) && !isPost(l));
@@ -109,7 +121,12 @@ for (const f of FILES) {
   if (words < 1200) issues.push(`only ${words} words`);
   if (/<[A-Za-z]/.test(strippedSource.replace(/```[\s\S]*?```/g, ""))) issues.push("contains HTML/JSX tags — use plain markdown");
   if (broken.length) issues.push("internal links to unknown routes: " + [...new Set(broken)].join(", "));
-  const money = firstMoneyLink(strippedSource);
+  for (const im of images) {
+    if (!im.alt) issues.push(`image ${im.src} has no alt text`);
+    if (!FIGURES.has(im.src)) issues.push(`image ${im.src} is not registered with its size in src/content/blog-figures.ts`);
+    else if (!fs.existsSync(path.join(process.cwd(), "public", im.src))) issues.push(`image ${im.src} is not in public/`);
+  }
+  const money = firstMoneyLink(linkSource);
   if (!money) issues.push("no link to an indexable money page (/services/, /industries/, /digital-marketing-agency-)");
   else if (money.words > FIRST_MONEY_MAX)
     issues.push(`first indexable money-page link (${money.href}) comes after ${money.words} words; max ${FIRST_MONEY_MAX}`);

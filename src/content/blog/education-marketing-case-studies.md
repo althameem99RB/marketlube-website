@@ -106,7 +106,7 @@ Different institutions, the same handful of habits:
 6. **Claims that survive scrutiny.** Ads for institutions sit under ASCI's education guidelines and, for coaching, the 2024 consumer protection guidelines; our [90-day admission plan](/blog/education-admission-marketing-kerala) has a table of risky claims and safer wording.
 7. **Admissions are the scoreboard.** Cost per enquiry tells you where to look; cost per admission tells you what worked.
 
-For consultancies, our [education consultancy marketing strategy](/blog/education-consultancy-marketing-strategy) goes deeper, and for online courses, our [edtech marketing strategy](/blog/edtech-marketing-strategy-india) does the same.
+For consultancies, our [education consultancy marketing strategy](/blog/education-consultancy-marketing-strategy) goes deeper, for online courses our [edtech marketing strategy](/blog/edtech-marketing-strategy-india) does the same, and for coaching centres and academies selling batches, our [coaching centre marketing strategy](/blog/coaching-centre-marketing-strategy) runs every channel as one plan.
 
 ## What don't these case studies claim?
 

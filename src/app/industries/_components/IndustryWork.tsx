@@ -5,7 +5,11 @@
  *     <Art> → InViewVideo, which caps playback and waits for view);
  *   • placeholder concepts are flat colour blocks with the concept's name
  *     set big in ink, marked "Concept" on the block and in the meta line —
- *     never a fake mockup, never a photo that could pass for client work.
+ *     never a fake mockup, never a photo that could pass for client work;
+ *   • a real project whose pictures show the client's own site, not our
+ *     build (clientSitePictures: The Healthy Sugar Company's WooCommerce
+ *     store), is a flat block in its accent with its name and what we made
+ *     (<NameBlock>), never that site.
  * Captions under each frame: title, the one-line tagline, a quiet meta line.
  * A real cover that shows a website we built (the stores, Xale's and
  * Clarix's ranking pages, the Skymark design; src/lib/live-stills.ts)
@@ -18,6 +22,7 @@ import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Project } from "@/content/types";
 import { Art } from "@/components/art/Art";
+import { NameBlock } from "@/components/art/NameBlock";
 import { Reveal } from "@/components/motion/Reveal";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { LiveSlot } from "@/components/work-slider/LiveStill";
@@ -102,6 +107,10 @@ export function IndustryWork({
                     >
                       {p.title}
                     </p>
+                  </div>
+                ) : p.clientSitePictures ? (
+                  <div className="absolute inset-0 transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]">
+                    <NameBlock name={p.title} color={p.accent} label={p.clientSitePictures.label} />
                   </div>
                 ) : (
                   <>
