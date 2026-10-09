@@ -1,0 +1,306 @@
+{
+  "post": "odoo-pricing-india",
+  "spec_id": "IT3",
+  "title": "Odoo Pricing and Implementation Cost in India (2026)",
+  "byline": "althameem-ali",
+  "written": "2026-10-09",
+  "goes_live": "2026-10-23 09:00 IST",
+  "research_note": "Odoo's pages read from India on 9 Oct 2026 (09:09 to 09:28 IST). Implementers: Bing India's results for 'odoo implementation cost india' (9 Oct 2026, 09:1x IST): tech4lyf.com (two pages), braincuber.com (two), ujss.in, tcbinfotech.com (titled 2025), scidecs.com, zentragrid.com, ahex.co, ochre.digital. Four chosen whose ranges are stated by scope and dated; Braincuber's third post (11 Jul 2026) read too. No technical reviewer named yet (G27h).",
+  "not_used": "Odoo's Gulf prices (geo-priced; not printed); third-party trackers of Odoo prices; implementers' quotes of Odoo's licence prices where they differ from odoo.com; Tech4lyf (total first-year figures mixed with a different licence price), Ahex and Zentragrid (ranges not stated by a comparable scope in the text read); Odoo's '98% implementation success rate' claim (a vendor statistic, not a primary study); any claim about Odoo's quality.",
+  "claims": [
+    {
+      "id": "IT3-01",
+      "section": "quick answer, plans table",
+      "label": "public (vendor)",
+      "claim": "Odoo's India price list: One App Free ₹0; Standard ₹725 a user a month billed yearly (₹950 monthly), ₹580 yearly and ₹760 monthly for the first 12 months for initial users; Custom ₹1,350 yearly (₹1,690 monthly), ₹1,080 and ₹1,350 first-year; light user ₹195; plans include unlimited support, hosting and maintenance.",
+      "source_url": "https://www.odoo.com/pricing",
+      "quote": [
+        "<span class=\"yearly_price\">580</span> <span class=\"d-none monthly_price\">760</span>",
+        "prices['yearly_standard'] 725 Rs; prices['monthly_standard'] 950 Rs",
+        "<span class=\"yearly_price\">1080</span> <span class=\"d-none monthly_price\">1350</span>",
+        "prices['yearly_custom'] 1,350 Rs; prices['monthly_custom'] 1,690 Rs",
+        "Light User at 195 Rs (prices['monthly_light'])",
+        "(*) The discount is valid for 12 months, for initial users ordered.",
+        "All our plans include unlimited support, hosting and maintenance."
+      ],
+      "read": "2026-10-09 09:09 IST",
+      "notes": "Standard and Custom each show a yearly and a monthly figure under a toggle; the discounted figure is the 12-month price for initial users. The page does not say whether GST is included.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-02",
+      "section": "plans table, Standard vs Custom",
+      "label": "public (vendor)",
+      "claim": "Odoo's plan definitions: Custom adds Odoo Studio, agentic AI, multi-company and the external API, on Odoo Online, Odoo.sh or on-premise; Standard is hosted on Odoo Online without custom modules; installing Studio or adding companies switches to Custom; the free plan allows multiple companies; the external API definition.",
+      "source_url": "https://www.odoo.com/pricing",
+      "quote": [
+        "Odoo Online / Odoo.sh** / On-premise Odoo Studio / Agentic AI Multi-Company External API",
+        "The standard plan is hosted on Odoo Online, our cloud infrastructure to host databases without custom modules.",
+        "If you install Studio or add companies to your database, you will automatically switch to the Custom plan.",
+        "Yes, the free plan allows multiple companies.",
+        "External API means you set up external software (such as legacy systems, reporting engines, etc.) that initiates calls to the Odoo API ... When the call is initiated from Odoo, this is NOT considered an \"External API.\" For example, when an Odoo app uses an external service such as payment providers (Stripe, PayPal, Adyen, etc.), delivery carriers (UPS, FedEx, DHL, etc.), VoIP providers, or bank synchronization, it is part of the standard plan."
+      ],
+      "read": "2026-10-09 09:09 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-03",
+      "section": "paying users, light users",
+      "label": "public (vendor)",
+      "claim": "Who is a paying user, and what a light user can do.",
+      "source_url": "https://www.odoo.com/pricing",
+      "quote": [
+        "A paying user is someone who has access to the Odoo backend to create, view, or edit documents or an employee (record in hr application) who has no linked user. External users (such as clients or suppliers) using Odoo through the portal are not paying users.",
+        "As users: My timeoffs, My Expenses, My Appraisals, My Attendances, My Referrals, My Planning, Field Services, Inventory Barcode Operator, readonly access to Knowledge As employees: get payslips, use the Point of Sale, use the Manufacturing Shop floor.",
+        "To benefit from the Light User license, schedule a meeting with an Odoo Advisor."
+      ],
+      "read": "2026-10-09 09:09 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-04",
+      "section": "Odoo 20 price change",
+      "label": "public (vendor)",
+      "claim": "Odoo's announcement of 24 September 2026: the free one-app plan stays, Standard prices stay the same, the Custom plan's rate rises by 20%.",
+      "source_url": "https://www.odoo.com/blog/odoo-news-5/odoo-takes-stock-of-2026-and-unveils-its-ambitions-for-2027-during-odoo-experience-2444",
+      "quote": [
+        "September 24, 2026",
+        "The free use of one single app remains in effect. The prices for the “Standard” version of modules also stay the same. The “Custom” plan rate increases by 20%."
+      ],
+      "read": "2026-10-09 09:09 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-05",
+      "section": "who implements",
+      "label": "public (vendor)",
+      "claim": "Small companies (<50 employees) usually work with Odoo through Success Packs; mid-size and large (>50) with a partner; 250+ contact Odoo.",
+      "source_url": "https://www.odoo.com/pricing",
+      "quote": "Small companies (<50 employees) usually work directly with Odoo, using Success Packs. ... Mid-size and large companies (>50 employees) usually work with a partner who offers local project management services ... Large-size companies (+250 employees), contact Odoo directly",
+      "read": "2026-10-09 09:09 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-06",
+      "section": "Success Packs",
+      "label": "public (vendor)",
+      "claim": "Odoo Success Packs in rupees: Starter 4 h ₹18,580 (new ₹15,793); Basic 25 h ₹95,570 (₹81,234.50); Standard 50 h ₹1,86,153 (₹1,58,230.05); Custom 100 h ₹3,32,416 (₹2,82,553.60); Pro 200 h ₹6,64,831 (₹5,65,106.35); 15% off a new customer's first pack; travel time and expenses billed; extra monthly charges to maintain extra modules; above 50 users, an in-depth analysis.",
+      "source_url": "https://www.odoo.com/pricing-packs",
+      "quote": [
+        "4 hours | 25 hours | 50 hours | 100 hours | 200 hours",
+        "Returning Customers | 18,580.00 Rs | 95,570.00 Rs | 186,153.00 Rs | 332,416.00 Rs | 664,831.00 Rs",
+        "New Customers (15% off) *** | 15,793.00 Rs | 81,234.50 Rs | 158,230.05 Rs | 282,553.60 Rs | 565,106.35 Rs",
+        "*** A 15% discount applies automatically to new customers, for their first pack only.",
+        "* Travel time billed; Travel expenses billed separately.",
+        "** Extra monthly charges apply for the maintenance of extra modules / lines of code.",
+        "Above 50 users, contact us for an indepth analysis"
+      ],
+      "read": "2026-10-09 09:20 IST",
+      "notes": "Per hour (our arithmetic, returning-customer prices): ₹4,645 (Starter) down to ₹3,324 (Custom and Pro), so 'about ₹3,300 to ₹4,650 an hour'.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:20 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-07",
+      "section": "implementers table",
+      "label": "public (seller)",
+      "claim": "Braincuber (22 July 2026): small or near-standard ₹1.5 to 4 lakh; mid-market 10 to 30 users ₹4 to 15 lakh; complex ₹15 to 40 lakh or more; AMC 15 to 20% of the implementation a year.",
+      "source_url": "https://www.braincuber.com/blog/odoo-implementation-cost-india-2026-what-you-actually-pay",
+      "quote": [
+        "Jul 22, 2026",
+        "Small / near-standard go-live (a few users, core modules, light customisation) - roughly Rs 1.5 to 4 lakh.",
+        "Mid-market build (10 to 30 users, several modules, GST, some custom reports and one or two integrations) - roughly Rs 4 to 15 lakh.",
+        "Complex rollout (multi-company, manufacturing, heavy customisation, marketplace and Shopify integrations) - Rs 15 to 40 lakh or more.",
+        "AMC - commonly 15 to 20 percent of the implementation cost per year."
+      ],
+      "read": "2026-10-09 09:12 IST",
+      "notes": "Its licence line ('roughly Rs 1,500 to 2,600 per user per month') differs from Odoo's own page and is not used.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:12 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-08",
+      "section": "implementers table",
+      "label": "public (seller)",
+      "claim": "Ochre Digital (published 17 November 2025, modified 4 August 2026): finance and inventory, basic SME ₹3 to 5 lakh; multi-department SME ₹6 to 12 lakh; manufacturing-heavy ₹12 to 20+ lakh.",
+      "source_url": "https://ochre.digital/blog/odoo-implementation-cost-india-2026/",
+      "quote": [
+        "Finance + Inventory (basic SME): ₹3–5 lakhs",
+        "Multi‑department SME: ₹6–12 lakhs",
+        "Manufacturing‑heavy setup: ₹12–20+ lakhs",
+        "article:modified_time content=\"2026-08-04T15:20:12+00:00\""
+      ],
+      "read": "2026-10-09 09:13 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:13 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-09",
+      "section": "implementers table, support",
+      "label": "public (seller)",
+      "claim": "Scidecs (published 5 March 2026, updated 20 September 2026), fixed packages: Launch up to 10 users ₹1.12 lakh; Growth up to 15 users ₹5.12 lakh; Scale up to 25 users ₹11.52 lakh; AMC from ₹1.2 lakh a year; licences paid to Odoo separately.",
+      "source_url": "https://www.scidecs.com/blog/odoo-implementation-cost-india-2026",
+      "quote": [
+        "Published: 5 March 2026Updated: 20 September 2026",
+        "Launch Plan | Up to 10 | Sales, Purchase, Inventory, GST & Data Migration | ₹1.12L (₹1,12,000)",
+        "Growth Plan | Up to 15 | Launch + CRM, Manufacturing (MRP), Basic Accounting | ₹5.12L (₹5,12,000)",
+        "Scale Plan | Up to 25 | Growth + Advanced Quality, Maintenance, Barcode & Docs | ₹11.52L (₹11,52,000)",
+        "Ongoing AMC Support | — | SLA bug fixes, health checks & system evolution | From ₹1.2L / year",
+        "Odoo Enterprise licence fees are paid directly to Odoo S.A."
+      ],
+      "read": "2026-10-09 09:13 IST",
+      "notes": "In the lint's PRICE_ALLOW for this post: '₹1.2 lakh' (Scidecs' support), a quoted market figure.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:13 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-10",
+      "section": "implementers table",
+      "label": "public (seller)",
+      "claim": "UJSS (Mumbai; 11 March 2026), total first year: small (5 to 10 users, Community) ₹2 to 5 lakh; medium (10 to 50 users, Enterprise) ₹5 to 15 lakh; large (50+) ₹15 to 50 lakh+.",
+      "source_url": "https://ujss.in/blog/odoo-erp-implementation-cost-india",
+      "quote": [
+        "Small (10-20 employees) | 5-10 | Community | Rs. 2,00,000 - 5,00,000",
+        "Medium (20-100 employees) | 10-50 | Enterprise | Rs. 5,00,000 - 15,00,000",
+        "Large (100+ employees) | 50+ | Enterprise | Rs. 15,00,000 - 50,00,000+",
+        "\"datePublished\":\"2026-03-11\""
+      ],
+      "read": "2026-10-09 09:13 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:13 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-11",
+      "section": "Indian localisation",
+      "label": "public (vendor docs)",
+      "claim": "Odoo 20.0's India localisation documents NIC e-invoicing, e-way bills, GSTR-1 filing, GSTR-2B reconciliation and TDS/TCS.",
+      "source_url": "https://www.odoo.com/documentation/20.0/applications/finance/fiscal_localizations/india.html",
+      "quote": [
+        "e-Invoice system",
+        "E-Way bill",
+        "Filing GSTR-1 tax return",
+        "Receive GSTR-2B tax reconciliation",
+        "TDS/TCS threshold alert"
+      ],
+      "read": "2026-10-09 09:20 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:20 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-12",
+      "section": "three-year totals",
+      "label": "ours (model)",
+      "claim": "Licences × 36 months at 10, 25 and 50 users; first-year rows assume every user is an initial user (year one at ₹580 or ₹1,080, years two and three at list); monthly-billing row at ₹950; all-in rows add Braincuber's ranges (₹1.5 to 4 lakh at 10 users; ₹4 to 15 lakh at 25 and, our assumption, at 50) and support at 15 to 20% of the implementation a year.",
+      "source_url": "docs/research/it-plan-2026-10-09/pricing-tools/three_year.py and all_in.py, re-run 2026-10-09",
+      "quote": [
+        "Odoo Standard: 10 x 725 x 36 = ₹2.61 lakh | 25: ₹6.53 lakh | 50: ₹13.05 lakh",
+        "Odoo Custom: ₹4.86 / 12.15 / 24.30 lakh",
+        "with year-one discount: Standard 2.44 / 6.09 / 12.18; Custom 4.54 / 11.34 / 22.68",
+        "all-in: Odoo Std 4.79 to 9.01 / 12.32 to 30.52 / 18.85 to 37.05; Odoo Custom 7.04 to 11.26 / 17.95 to 36.15 / 30.10 to 48.30"
+      ],
+      "read": "repo",
+      "notes": "Monthly billing: ₹950 × 36 = ₹34,200 a user (₹3.42, 8.55 and 17.10 lakh). Success Pack route at 10 users: Standard licences ₹2.44 to 2.61 lakh plus a 50-hour pack (₹1.58 to 1.86 lakh) = about ₹4 to 4.5 lakh.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-13",
+      "section": "what costs extra",
+      "label": "public (vendor)",
+      "claim": "Odoo's exclusions: Odoo.sh hosting for custom developments; implementation and expert services; in-app purchase credits (SMS, contact autocomplete, lead generation, AI to scan bills and expenses); maintenance of custom code; Odoo Online includes storage up to 100 GB.",
+      "source_url": "https://www.odoo.com/pricing",
+      "quote": [
+        "Hosting on Odoo.sh for custom developments (hosting on Odoo Online is free, with unmetered storage up to 100GB¹)",
+        "Implementation service and access to Odoo expert services",
+        "In-App-Purchase credits: SMS, contacts auto-complete, lead generation, IA to scan vendor bills & expenses.",
+        "Maintenance of custom code"
+      ],
+      "read": "2026-10-09 09:09 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-14",
+      "section": "what costs extra, FAQ",
+      "label": "public (seller)",
+      "claim": "Braincuber (8 July 2026): data migration from Tally or Excel ₹1 to 3 lakh; each integration ₹50,000 to 2 lakh; training ₹50,000 to 1.5 lakh; timelines 2 to 3 months (10 to 20 users), 3 to 5 months (20 to 50 users), 6 to 9 months (50+).",
+      "source_url": "https://www.braincuber.com/blog/odoo-implementation-cost-india-2026-full-breakdown",
+      "quote": [
+        "Jul 8, 2026",
+        "data migration from Tally or Excel (Rs 1-3 lakh), each third-party integration (Rs 50,000-2 lakh), training (Rs 50,000-1.5 lakh)",
+        "Small business (10-20 users, 1-2 core apps, near-standard): roughly Rs 2-5 lakh, 2-3 months.",
+        "Mid-sized (20-50 users, several apps, a few integrations, some customisation): roughly Rs 5-10 lakh, 3-5 months.",
+        "Large / enterprise (50-plus users, heavy customisation, multi-entity): roughly Rs 10-20 lakh and up, 6-9 months",
+        "Two integrations can add more than a whole small implementation."
+      ],
+      "read": "2026-10-09 09:13 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:13 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT3-15",
+      "section": "Gulf",
+      "label": "public (vendor docs)",
+      "claim": "Odoo 20.0's Saudi Arabia localisation describes a ZATCA Phase 2 e-invoicing integration. Odoo's Gulf prices are not printed: the pricing page shows rupees from India.",
+      "source_url": "https://www.odoo.com/documentation/20.0/applications/finance/fiscal_localizations/saudi_arabia.html",
+      "quote": [
+        "Electronic invoicing with ZATCA",
+        "Saudi Arabia - E-invoicing | Enables ZATCA Phase 2 API integration for e-invoicing compliance."
+      ],
+      "read": "2026-10-09 09:28 IST",
+      "notes": "Gulf prices: never printed until read on odoo.com from a Gulf connection (IT plan §17.5.2, pricing.md §4.1).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:28 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    }
+  ]
+}

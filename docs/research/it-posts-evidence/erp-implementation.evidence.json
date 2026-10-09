@@ -1,0 +1,242 @@
+{
+  "post": "erp-implementation",
+  "spec_id": "IT2",
+  "title": "ERP Implementation in India: Steps, Timeline and Costs",
+  "byline": "althameem-ali",
+  "written": "2026-10-09",
+  "goes_live": "2026-10-27 09:00 IST",
+  "research_note": "Prices and rules read on 9 Oct 2026 (09:09 to 09:28 IST). The ReelsBuddy counts are the case study's published dashboard reads of 28 Sep 2026. No technical reviewer named yet (G27h).",
+  "not_used": "Any 'percentage of ERP projects that fail' figure (no primary study read); MCA's audit-trail rule for accounting software (mca.gov.in answered 403 on 9 Oct 2026, so the sentence was left out); Zoho ERP set-up fees (none published in the pages read); any order or dates of ReelsBuddy's roll-out.",
+  "claims": [
+    {
+      "id": "IT2-01",
+      "section": "quick answer, cost",
+      "label": "public (seller)",
+      "claim": "Braincuber: a small, near-standard Odoo go-live at about ₹1.5 to 4 lakh of implementation; mid-market ₹4 to 15 lakh; complex ₹15 to 40 lakh+; support 15 to 20% a year (22 July 2026).",
+      "source_url": "https://www.braincuber.com/blog/odoo-implementation-cost-india-2026-what-you-actually-pay",
+      "quote": [
+        "Small / near-standard go-live (a few users, core modules, light customisation) - roughly Rs 1.5 to 4 lakh.",
+        "Mid-market build (10 to 30 users, several modules, GST, some custom reports and one or two integrations) - roughly Rs 4 to 15 lakh.",
+        "Complex rollout ... - Rs 15 to 40 lakh or more.",
+        "AMC - commonly 15 to 20 percent of the implementation cost per year."
+      ],
+      "read": "2026-10-09 09:12 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:12 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-02",
+      "section": "quick answer, steps, timelines, cost",
+      "label": "ours",
+      "claim": "Our ERP prices and timelines: first module with the foundation from ₹4 lakh (8 to 12 weeks); each further module from ₹2 lakh (4 to 8 weeks); four to six linked modules with data migration from ₹12 lakh (5 to 8 months, in phases), before GST; UAE AED 20,000, 10,000 and 60,000, before VAT where it applies; our care plan from ₹10,000 a month, before GST, and on larger builds support typically 15 to 20% of the build a year; the five phases of our process.",
+      "source_url": "src/content/prices.ts (Marketlube IT price list, 9 Oct 2026; pricing delegated by the founder, 8 Oct 2026, 23:58 IST)",
+      "quote": [
+        "erp-first 400000 / 20000, \"8 to 12 weeks\"; erp-module 200000 / 10000, \"4 to 8 weeks\"; erp-suite 1200000 / 60000, \"5 to 8 months, in phases\"",
+        "services.ts erp-development process: Map · Foundation and first module · Live and earning · Next module · Improve",
+        "TAX_LINE \"before GST (18%) in India and before VAT where it applies in the Gulf\""
+      ],
+      "read": "repo",
+      "notes": "Price-consistency lint reads the post's 'from' figures against prices.ts. Push 25 round 2 (9 Oct 2026): the quick answer, the cost table's custom row (like Zoho ERP's, before GST) and the UAE sentence say the prices are before tax (IT plan §15.1, item 2). Push 25 final pass (9 Oct 2026): 'support typically runs at 15 to 20% of the build a year' sat beside a ₹4 lakh first module, below the care plan's ₹10,000-a-month floor (src/content/prices.ts care-sw); the line now gives the floor and keeps 15 to 20% for larger builds, as the ERP page's cost FAQ and /pricing do.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-03",
+      "section": "timelines",
+      "label": "public (seller)",
+      "claim": "Braincuber (8 July 2026): 2 to 3 months for 10 to 20 users on 1 to 2 core apps; 3 to 5 months for 20 to 50 users; 6 to 9 months for 50+ heavily customised.",
+      "source_url": "https://www.braincuber.com/blog/odoo-implementation-cost-india-2026-full-breakdown",
+      "quote": [
+        "Small business (10-20 users, 1-2 core apps, near-standard): roughly Rs 2-5 lakh, 2-3 months.",
+        "Mid-sized (20-50 users, several apps, a few integrations, some customisation): roughly Rs 5-10 lakh, 3-5 months.",
+        "Large / enterprise (50-plus users, heavy customisation, multi-entity): roughly Rs 10-20 lakh and up, 6-9 months"
+      ],
+      "read": "2026-10-09 09:13 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:13 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-04",
+      "section": "timelines",
+      "label": "public (seller)",
+      "claim": "UJSS (Mumbai; 11 March 2026) module implementation times: CRM, Sales, Project Management 1 to 2 weeks; Inventory, Accounting, HR & Payroll 2 to 4 weeks; E-commerce 3 to 6 weeks; Manufacturing 4 to 8 weeks.",
+      "source_url": "https://ujss.in/blog/odoo-erp-implementation-cost-india",
+      "quote": [
+        "CRM | 1-2 weeks | Low",
+        "Sales | 1-2 weeks | Low",
+        "Inventory | 2-4 weeks | Medium",
+        "Accounting | 2-4 weeks | Medium",
+        "Manufacturing | 4-8 weeks | High",
+        "HR & Payroll | 2-4 weeks | Medium",
+        "E-commerce | 3-6 weeks | Medium-High",
+        "Project Management | 1-2 weeks | Low"
+      ],
+      "read": "2026-10-09 09:13 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:13 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-05",
+      "section": "cost table",
+      "label": "public (vendor)",
+      "claim": "Odoo licences ₹725 (Standard) and ₹1,350 (Custom) a user a month billed yearly; Success Packs from ₹18,580 (4 hours).",
+      "source_url": "https://www.odoo.com/pricing",
+      "quote": [
+        "prices['yearly_standard'] 725 Rs; prices['yearly_custom'] 1,350 Rs",
+        "odoo.com/pricing-packs: Returning Customers | 18,580.00 Rs (Starter, 4 hours)"
+      ],
+      "read": "2026-10-09 09:09 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-06",
+      "section": "cost table",
+      "label": "public (vendor)",
+      "claim": "Zoho ERP India: Standard ₹999 a user a month billed yearly plus ₹249 per employee; minimum 5 users; Premium ₹2,499 plus ₹249; prices exclusive of GST; employees defined as staff using the self-service portal and role-based operational tasks.",
+      "source_url": "https://www.zoho.com/en-in/erp/pricing/",
+      "quote": [
+        "Standard ₹999 per user/month billed annually ₹249 per employee/month billed annually",
+        "Minimum Users: 5",
+        "Premium ₹2499 per user/month billed annually ₹249 per employee/month billed annually",
+        "*Prices are exclusive of GST and apply per organization.",
+        "Employees are internal staff who are given access to the application to manage their payroll, travel and expense claims in their self service portal, and other operational activities such as beat distribution, retail billing, and field operations, based on assigned roles and permissions."
+      ],
+      "read": "2026-10-09 09:09 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-07",
+      "section": "working ERP",
+      "label": "checked (our ERP's dashboards, as the case study publishes them)",
+      "claim": "ReelsBuddy's ERP modules and counts read 28 September 2026: 5,408 leads handled; 423 cards on the live production board; 3,775 videos on sold deals, all time; 706 job applications. Private team app and quotations and invoices from the ERP's data, reported by our team, never called AI.",
+      "source_url": "src/content/case-studies.ts (reelsbuddy: stats asOf CHECKED = 28 Sep 2026; tools.intro); docs/CONSENT-REGISTER.md §2",
+      "quote": [
+        "{ value: \"5,408\", label: \"leads handled, all time\", source: \"ReelsBuddy ERP · Leads\", asOf: CHECKED }",
+        "{ value: \"3,775\", label: \"videos on sold deals, all time\" ...}",
+        "{ value: \"423\", label: \"cards on the live production board\" ...}",
+        "{ value: \"706\", label: \"job applications\" ...}",
+        "Its team also uses a private mobile app our team built on the same system, with the sales, projects, file sharing and management, HR, and accounts and auditing modules, and its quotations and invoices are made and raised from the ERP's own data, invoices automatically (reported by our team)."
+      ],
+      "read": "repo",
+      "notes": "No roll-out order or dates for ReelsBuddy are on file, so the post claims none (IT plan §17.5.3).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-08",
+      "section": "migration",
+      "label": "public (seller)",
+      "claim": "Braincuber: data migration from Tally or Excel ₹1 to 3 lakh, priced by how clean the data is, not how much.",
+      "source_url": "https://www.braincuber.com/blog/odoo-implementation-cost-india-2026-full-breakdown",
+      "quote": "Data migration - Rs 1-3 lakh. Moving masters and history out of Tally, Excel, or a legacy ERP is the single most under-quoted line. The price is set by how clean your data is, not how much of it there is.",
+      "read": "2026-10-09 09:13 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:13 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-09",
+      "section": "migration",
+      "label": "ours",
+      "claim": "Our migration checklist (cut-over date, masters, balances, ledger map, reconciliation, a parallel closing period, a new invoice series, the old data kept read-only); migration from one source is part of our four-to-six-module build.",
+      "source_url": "src/content/services.ts (erp-development FAQ 'Can you move us off Tally or Excel?')",
+      "quote": "Yes. We map your ledgers, customers, items and open balances, import them into the new system and run both side by side for a closing period, so nothing is lost and your accountant can check the numbers before you switch. Migration from one source is part of the four-to-six-module build; more sources are scoped in your quote.",
+      "read": "repo",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-10",
+      "section": "GST and e-invoicing",
+      "label": "public (regulator)",
+      "claim": "India: e-invoicing for taxpayers whose aggregate turnover exceeds ₹5 crore from 1 August 2023 (Notification 10/2023-Central Tax, 10 May 2023).",
+      "source_url": "https://www.gstcouncil.gov.in/node/4365",
+      "quote": "10/2023-Central Tax dt.10-May-2023 Seeks to implement e-invoicing for the taxpayers having aggregate turnover exceeding Rs. 5 Cr from 01 st August 2023",
+      "read": "2026-10-09 09:14 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:14 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-11",
+      "section": "GST and e-invoicing",
+      "label": "public (IRP)",
+      "claim": "B2B invoices registered on the IRP for an Invoice Registration Number; from 1 April 2025, AATO ₹10 crore and above must report e-invoices within 30 days.",
+      "source_url": "https://einvoice6.gst.gov.in/content/crossed-the-e-invoicing-turnover-limit-here-are-5-things-to-do-next/",
+      "quote": [
+        "As per the GST notification 10/2023, from August 1, 2023 companies having AATO of Rs 5 Cr and above need to register their B2B invoices and other specific documents on IRP and get Invoice Registration Number in return.",
+        "Effective April 1, 2025, taxpayers with an Aggregate Annual Turnover (AATO) of ₹10 Cr and above must report e-Invoices within 30 days from the invoice date."
+      ],
+      "read": "2026-10-09 09:14 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:14 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-12",
+      "section": "GST and e-invoicing",
+      "label": "public (regulator)",
+      "claim": "UAE: revenue ≥ AED 50 million appoint an ASP by 30 October 2026 and implement by 1 January 2027 (MD 66 of 2026 amending MD 244); others appoint by 31 March 2027 and implement by 1 July 2027; government entities appoint by 31 March 2027 and implement by 1 October 2027; B2C-only out of scope until the Minister decides.",
+      "source_url": "https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf",
+      "quote": [
+        "MD 66/2026: (a) A Person subject to the Electronic Invoicing System and whose Revenue is equal to or exceeds AED 50,000,000 shall appoint an Accredited Service Provider by 30 October 2026 and shall implement the Electronic Invoicing System by 1 January 2027.",
+        "MD 244/2025 Art. 5(1)(b): ... Revenue is less than AED 50,000,000 shall appoint an Accredited Service Provider by 31 March 2027 and shall implement the Electronic Invoicing System by 1 July 2027.",
+        "(c) A Government Entity shall appoint an Accredited Service Provider by 31 March 2027 and shall implement the Electronic Invoicing System by 1 October 2027.",
+        "2. ... Business-to-Consumer Transactions shall not be subject to the Electronic Invoicing System and any Person engaged exclusively in such transactions shall not be subject to the Electronic Invoicing System, until such time determined by a decision issued by the Minister."
+      ],
+      "read": "2026-10-09 09:14 IST",
+      "notes": "Both PDFs read from mof.gov.ae on 9 Oct 2026, 09:14 IST (MD 66's URL in the source list).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:14 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT2-13",
+      "section": "sample screen",
+      "label": "ours (labelled sample)",
+      "claim": "The ERP page's sample screen reused in the post, with alt 'Sample screen: ...' and a caption saying it is a sample screen with made-up data, designed for our ERP page.",
+      "source_url": "public/samples/erp-ai-accounting.webp; IT plan §16 ('IT2 (ERP implementation) | reuses the ERP page's sample | Mac'); docs/CONSENT-REGISTER.md §11",
+      "quote": "Sample screen with made-up data, designed for our ERP page. Not a client's system, and not one of our own products.",
+      "read": "repo",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    }
+  ]
+}

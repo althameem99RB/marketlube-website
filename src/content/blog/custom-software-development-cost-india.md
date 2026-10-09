@@ -2,8 +2,8 @@
 title: "Custom Software Development Cost in India (2026)"
 description: "Custom software development cost in India for 2026, modelled from public salary and rate data: ₹2–8 lakh for a small tool, crores for a platform. See the maths."
 date: "2026-10-07"
-updated: "2026-10-08"
-category: "crm-and-automation"
+updated: "2026-10-09" # RELEASE_DAY (push 25): the disclosure gives our starting prices from /pricing (IT plan §17.5.4)
+category: "software-erp-and-apps"
 tags: ["pricing", "custom-software", "software-costs", "crm", "erp", "india", "kerala"]
 keyword: "custom software development cost in India"
 author: "althameem-ali"
@@ -14,7 +14,7 @@ industries: ["education"]
 
 > **Quick answer:** In India in 2026, custom software built by a lean Kerala team typically costs ₹2–8 lakh for a small internal tool, ₹4–16 lakh for a CRM or customer portal, ₹12–48 lakh for an ERP and ₹30 lakh to ₹1.44 crore for a multi-role platform. Firms charging Clutch's India band of $25–$49 an hour quote close to four times as much for the same scope. Hosting, usage fees and maintenance then add a bill every year.
 
-Full disclosure: we build [custom software for businesses in Kerala and the GCC](/services/custom-software-development), including Xale CRM and the ERP that runs ReelsBuddy, both described later in this guide. We don't publish prices for software builds, so every number here comes from a public source with the date we read it, or from an assumption we state so you can change it.
+Full disclosure: we build [custom software for businesses in Kerala and the GCC](/services/custom-software-development), including Xale CRM and the ERP that runs ReelsBuddy, both described later in this guide. Our own starting prices are on [our pricing page](/pricing): a small internal tool from ₹2 lakh, a web app or portal from ₹4 lakh, a focused lead CRM from ₹2 lakh and [an ERP's first module](/services/erp-development) from ₹4 lakh, before GST. Every other number here comes from a public source with the date we read it, or from an assumption we state so you can change it.
 
 Two quotes for "a CRM" can differ tenfold and both be honest, because each hides two numbers: the person-months the vendor expects and the cost of one person-month. This guide shows both, opens up two real builds, and covers running costs, build vs buy and briefing vendors.
 
@@ -84,7 +84,7 @@ Each row on the right adds screens, rules and testing, which is why "it just nee
 
 ## What is inside a real build? Xale and ReelsBuddy
 
-We don't publish what our builds cost, but we can show what two of them contain, and contents drive cost. Both are ours: [Xale CRM](/case-studies/xale) is made by Xale Private Limited in Kozhikode, co-founded by Marketlube's two co-founders with Arjun CV and built by the team behind Marketlube, and [ReelsBuddy](/case-studies/reelsbuddy) is a Marketlube company that runs on an ERP we built.
+Our starting prices are public, and we can also show what two of our builds contain, because contents drive cost. Both are ours: [Xale CRM](/case-studies/xale) is made by Xale Private Limited in Kozhikode, co-founded by Marketlube's two co-founders with Arjun CV and built by the team behind Marketlube, and [ReelsBuddy](/case-studies/reelsbuddy) is a Marketlube company that runs on an ERP we built.
 
 | | Xale CRM | ReelsBuddy ERP |
 |---|---|---|
@@ -182,3 +182,4 @@ The cheapest way to buy custom software is to know what you are buying before an
 ## Changelog
 
 - 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).
+- 2026-10-09: our own starting prices are now public on marketlube.in/pricing, so the disclosure line gives them (a small internal tool, a web app or portal, a focused lead CRM and an ERP's first module) and the section on our builds says so.

@@ -57,11 +57,15 @@ const PILLAR: Record<PillarKey, { bg: string; fg: string; span: string }> = {
   build: { bg: "#4cc9ff", fg: "#0b0d12", span: "md:col-span-2" },
 };
 
+type Span = { cls: string; md: number; xl: number; media?: string };
+
 /**
  * Column spans: md–lg on 6 columns, xl on 12 (literal classes for Tailwind).
  * `media` adds classes to the picture box (the phone-wide AI video banner).
+ * Build's spans are for its eight services; with the ERP page (push 25)
+ * BUILD_NINE takes over (spanOf), so the band's rows close in either state.
  */
-const SPAN: Record<ServiceSlug, { cls: string; md: number; xl: number; media?: string }> = {
+const SPAN: Record<ServiceSlug, Span> = {
   "performance-marketing": { cls: "md:col-span-4 xl:col-span-4", md: 4, xl: 4 },
   "social-media-marketing": { cls: "md:col-span-3 xl:col-span-3", md: 3, xl: 3 },
   seo: { cls: "md:col-span-3 xl:col-span-3", md: 3, xl: 3 },
@@ -84,12 +88,31 @@ const SPAN: Record<ServiceSlug, { cls: string; md: number; xl: number; media?: s
   },
   "app-development": { cls: "md:col-span-3 xl:col-span-3", md: 3, xl: 3 },
   "it-support": { cls: "md:col-span-3 xl:col-span-3", md: 3, xl: 3 },
+  // only while services.ts lists it, under BUILD_NINE's spans
+  "erp-development": { cls: "md:col-span-2 xl:col-span-3", md: 2, xl: 3 },
 };
+
+/**
+ * Build with the ERP page (push 25): nine services, so its rows close at every width:
+ * xl [pillar 2 · web 5 · store 5] [ui/ux 3 · crm 3 · software 3 · erp 3] [ai 3 · app 3 · it 3 · the call to action 3];
+ * md [pillar 2 · web 4] [store 3 · ui/ux 3] [crm 2 · software 2 · erp 2] [ai 2 · app 2 · it 2], then the call to action;
+ * phones two across, ten cells (AI automation needs no 2:1 banner to close the band).
+ */
+const BUILD_NINE: Partial<Record<ServiceSlug, Span>> = {
+  "crm-development": { cls: "md:col-span-2 xl:col-span-3", md: 2, xl: 3 },
+  "custom-software-development": { cls: "md:col-span-2 xl:col-span-3", md: 2, xl: 3 },
+  "erp-development": { cls: "md:col-span-2 xl:col-span-3", md: 2, xl: 3 },
+  "ai-automation": { cls: "md:col-span-2 xl:col-span-3", md: 2, xl: 3 },
+  "app-development": { cls: "md:col-span-2 xl:col-span-3", md: 2, xl: 3 },
+  "it-support": { cls: "md:col-span-2 xl:col-span-3", md: 2, xl: 3 },
+};
+const HAS_ERP = services.some((sv) => sv.slug === "erp-development");
+const spanOf = (slug: ServiceSlug): Span => (HAS_ERP ? BUILD_NINE[slug] : undefined) ?? SPAN[slug];
 const XL_COL = 92; // (1280 − 11 × 16) / 12
 
 /** next/image `sizes` from the tile's column spans */
 function sizesFor(slug: ServiceSlug) {
-  const { md, xl } = SPAN[slug];
+  const { md, xl } = spanOf(slug);
   return `(min-width: 1280px) ${xl * XL_COL + (xl - 1) * 16}px, (min-width: 768px) ${Math.round((md / 6) * 92)}vw, 46vw`;
 }
 
@@ -228,10 +251,10 @@ export function ServicesBento() {
                       key={sv.slug}
                       href={`/services/${sv.slug}`}
                       data-sb-cell
-                      className={cn(s.cell, SPAN[sv.slug].cls)}
+                      className={cn(s.cell, spanOf(sv.slug).cls)}
                       style={delay(k + 1)}
                     >
-                      <span aria-hidden className={cn(s.media, SPAN[sv.slug].media)}>
+                      <span aria-hidden className={cn(s.media, spanOf(sv.slug).media)}>
                         <ServiceVisual slug={sv.slug} sizes={sizesFor(sv.slug)} feed={feed} />
                       </span>
                       <div className={s.caption}>

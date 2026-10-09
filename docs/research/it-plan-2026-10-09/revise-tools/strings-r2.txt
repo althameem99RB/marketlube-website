@@ -1,0 +1,25 @@
+# Revision 2 (9 Oct 2026): every title and meta description this revision changes or adds
+T|ERP page (SEO 10, proof 19)|Custom ERP Development Company in Calicut, Kerala
+T|Software pillar (rule 2, SEO 10)|Custom Software & Web App Development in Calicut, Kerala
+T|A2 (SEO 3)|Website Development Cost in India and Kerala (2026)
+T|IT3 (SEO 8)|Odoo Pricing and Implementation Cost in India (2026)
+T|IT2 (SEO 13)|ERP Implementation in India: Steps, Timeline and Costs
+T|India-for-UAE page, conditional (SEO 17)|Software Development From Kerala for UAE Companies
+T|Category page (SEO 18; template adds "Guides & Insights")|Software, ERP and Apps Guides & Insights
+M|A2 (SEO 3)|Website development cost in India and Kerala for 2026: WordPress, Shopify and custom Next.js compared line by line, with our own prices. Plan your budget.
+M|IT3 (SEO 8)|Odoo pricing and implementation cost in India for 2026: Standard and Custom plans, partners' published set-up ranges and three-year totals. See the numbers.
+M|IT2 (SEO 13)|ERP implementation in India: steps, timelines and costs for moving off Tally or Excel in phases, with the modules of the ERP ReelsBuddy runs on. Plan yours.
+M|India-for-UAE page, conditional (SEO 17)|Software development from Kerala for UAE companies: web apps, portals and apps built in UAE hours, like ZAJEL's customs portal. See our AED prices.
+M|Category page (SEO 18)|Software, ERP and app guides for India and Gulf businesses: build costs, Odoo and Zoho compared, e-invoicing, and when a custom system pays for itself.
+M|ERP page (unchanged, re-measured)|Custom ERP development company in Kerala: sales, projects, HR and accounts in one system, like the ERP ReelsBuddy runs on. Compare it with Odoo first.
+M|Software pillar (unchanged, re-measured)|Custom software development company in Kerala: web apps, customer portals and internal tools, like the customs portal we designed for ZAJEL. Talk to us.
+H|web H2 (SEO 2)|What does your website come with at launch?
+H|e-commerce H2 (SEO 2)|What's set up before your store takes its first order?
+H|UI/UX H2 (SEO 2)|What do we research, design and test before anything is built?
+H|CRM H2 (SEO 2; carries K25's phrase)|How does a CRM development company in Kerala stop your leads leaking?
+H|software H2 (SEO 2; carries IT-5 phrase)|What should a software development company in Kerala replace first?
+H|ERP H2 (SEO 2)|Which module should a custom ERP start with?
+H|AI H2 (SEO 2; carries IT-8's phrase)|Which jobs can an AI development company in Kerala take off your team?
+H|app H2 (SEO 2)|What does an app need besides the screens on your phone?
+H|A2 new first H2 (SEO 3)|How much does a website cost in India in 2026?
+H|IT3 H2 2 (SEO 8)|What does an Odoo implementation cost in India?

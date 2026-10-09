@@ -1,0 +1,37 @@
+# push 25 pages
+T|web|Web Design Company in Kerala
+M|web|Web design company in Kerala: fast, search-ready business websites from ₹60,000, like the site with its own CMS we built for Clarix Education. Talk to us.
+T|ecom|E-commerce Website Development, Calicut, Kerala
+M|ecom|E-commerce website development company in Calicut, Kerala: Shopify and WooCommerce stores built to sell, like Furnixr's Shopify furniture store. Get a quote.
+T|uiux|UI/UX Design Company in Kerala
+M|uiux|UI/UX design company in Kerala: apps, dashboards and portals people understand on first use, like the ZAJEL app and customs portal we designed. Talk to us.
+T|crm|Custom CRM Development in Calicut, Kerala
+M|crm|Custom CRM development in Calicut, Kerala: lead, WhatsApp and AI-assisted CRMs built around how your team sells, from the team behind Xale CRM. Let's talk.
+T|sw|Custom Software & Web App Development in Kerala
+M|sw|Custom software development company in Kerala: web apps, customer portals and internal tools, like the customs portal we designed for ZAJEL. Talk to us.
+T|erp|Custom ERP Development Company in Kerala
+M|erp|Custom ERP development company in Kerala: sales, projects, HR and accounts in one system, like the ERP ReelsBuddy runs on. Compare it with Odoo first.
+T|ai|AI Automation Company in Calicut, Kerala
+M|ai|AI automation company in Calicut, Kerala: workflows, WhatsApp bots, AI voice agents and receptionists, from the team that built Xale CRM. Let's talk.
+T|app|Mobile App Development Company in Calicut, Kerala
+M|app|Mobile app development company in Calicut, Kerala: Android and iOS apps from the team behind Xale's Android app and ReelsBuddy's team app. Talk to us.
+T|it|IT Support & Managed Services in Calicut, Kerala
+M|it|IT support and managed services in Calicut, Kerala: devices, email, backups and Google Workspace, which we set up for Evergreen. See the monthly plans.
+T|pricing|Website Packages and Software Prices in Kerala
+M|pricing|Website packages and software prices in Kerala: websites from ₹60,000, apps and portals from ₹4 lakh, as built for ZAJEL and Clarix. See what each includes.
+# posts
+T|IT1|App Development Cost in India (2026): A Price Guide
+M|IT1|App development cost in India for 2026: what an Android and iOS app costs by feature, from our own price list and dated market rates. Plan your budget.
+T|IT2|ERP Implementation: Steps, Timeline and Real Costs
+M|IT2|ERP implementation in steps, with timelines and costs for Odoo, Zoho and custom builds, and the phased plan behind the ERP ReelsBuddy runs on. Plan yours.
+T|IT3|Odoo Pricing in India (2026): Plans and Real Costs
+M|IT3|Odoo pricing in India for 2026: Standard and Custom plans per user, three-year totals at 10, 25 and 50 users, and the extra costs. See the full breakdown.
+# H2 questions
+H|web-h2|What do you get when a web design company in Kerala builds your site?
+H|sw-h2|Which systems does a custom software development company in Kerala build?
+H|erp-h2|What does a custom ERP development company in Kerala build first?
+H|crm-h2|What can a CRM development company in Kerala build for your team?
+H|ai-h2|What does an AI development company in Kerala build for your team?
+H|app-h2|What does a mobile app development company in Kerala build for you?
+H|ecom-h2|What does an e-commerce website development company in Kerala set up before launch?
+H|uiux-h2|What does a UI/UX design company in Kerala design and test?

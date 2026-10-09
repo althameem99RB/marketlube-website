@@ -9,6 +9,10 @@
  * string, and countable numbers only (ownStats: site.ts's countable stats with the
  * site-wide projects number derived from the portfolio, content/stats.ts).
  * Published posts only, regenerated hourly (src/lib/publish.ts).
+ *
+ * Push 25: an "IT prices" block, one "from" price per IT service from
+ * src/content/prices.ts (LEAD_PRICE, in rupees and dirhams) under the link
+ * to /pricing, listed while /pricing is in the registry.
  */
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
@@ -25,7 +29,8 @@ import { getAllPosts } from "@/lib/blog";
 import { indexableUrls } from "@/lib/indexable";
 import { SITE_URL } from "@/lib/seo";
 import { pageUrl } from "@/lib/page-url";
-import { aed, countWord, inr } from "@/lib/price";
+import { aed, countWord, fromLine, inr } from "@/lib/price";
+import { getPrice, LEAD_PRICE, TAX_LINE } from "@/content/prices";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** "Digital marketing …" → "digital marketing …" mid-sentence; an acronym ("AI consultant …") keeps its capitals */
@@ -66,6 +71,21 @@ export function GET() {
       .map((s) => `- ${s.name}: ${pillars[s.pillar].label} · ${s.short} Its page is not yet open to search.`),
   ];
   // each industry, then a line per buyer page under it while that page is indexable (push 23 spec §1.8)
+  // push 25: one "from" price per IT service, the figures /pricing and the service pages print (prices.ts)
+  const itPriceLines = ok("/pricing")
+    ? [
+        link(
+          "Prices",
+          "/pricing",
+          `Our starting prices for websites, online stores, web apps, mobile apps, CRMs, ERPs, AI automation and IT support, in rupees for India and in AED, QAR and SAR for the Gulf, each ${TAX_LINE}.`,
+        ),
+        ...Object.entries(LEAD_PRICE).map(([slug, id]) => {
+          const p = getPrice(id);
+          const name = services.find((s) => s.slug === slug)?.name ?? p.name;
+          return `- ${name}: ${p.scope}, ${fromLine(id)}.`;
+        }),
+      ]
+    : [];
   const industryLines = industries
     .filter((i) => ok(`/industries/${i.slug}`))
     .flatMap((i) => [
@@ -156,7 +176,15 @@ export function GET() {
 ## Services
 
 ${serviceLines.join("\n")}
+${
+  itPriceLines.length
+    ? `
+## IT prices
 
+${itPriceLines.join("\n")}
+`
+    : ""
+}
 ## Industries
 
 ${industryLines.join("\n")}

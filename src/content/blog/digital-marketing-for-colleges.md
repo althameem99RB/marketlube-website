@@ -11,7 +11,7 @@
 #    answer ("run into mid-October") and the nursing section to it.
 title: "Digital Marketing for Colleges and Universities in Kerala"
 description: "Digital marketing for colleges and universities in Kerala: what Plus Two students and parents search, results-day campaigns, programme pages and claims."
-date: "2026-10-10" # E10, push 23: RELEASE_DAY; E7 to E10 go public together on the release day (EQ-13), E11 is held until the 9 Oct Google read
+date: "2026-10-10" # E10, push 23: RELEASE_DAY; E7 to E11 go public together on the release day (EQ-13); E11 cleared the 9 Oct Google read
 category: "playbooks"
 tags: ["education", "colleges", "higher-education", "admissions", "kerala"]
 keyword: "digital marketing for colleges"

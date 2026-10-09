@@ -1,0 +1,449 @@
+<!doctype html>
+<!--
+  Sample screen: an AI accounting dashboard (push 25, IT plan §17.6, cut 1; the ERP page's hero). Rendered by
+  render.mjs at 1440 × 900, 2x, to public/samples/erp-ai-accounting.webp. Made-up data for "Sample Traders", an
+  invented company: round figures, three branches named Branch 1 to 3, customers that are plainly invented.
+  Critic (proof 1): a generic navigation (Overview, Sales, Purchases, Banking, Reports, Ask), never our own
+  accounting software's module sequence, layout, colours or data. Never on a case study or a work slider.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample screen: AI accounting</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      main {
+        display: grid;
+        grid-template-columns: 1fr 432px;
+        gap: 24px;
+        padding: 26px 36px 30px;
+        height: calc(900px - 76px);
+      }
+      .left {
+        display: grid;
+        grid-template-rows: auto auto 1fr;
+        gap: 22px;
+        min-width: 0;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .kpi {
+        border-radius: 16px;
+        padding: 20px 22px;
+        min-height: 146px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .kpi .k {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .kpi .v {
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      .kpi .s {
+        font-size: 14px;
+        margin-top: 4px;
+        opacity: 0.85;
+      }
+      .kpi.blue {
+        background: var(--blue);
+        color: #fff;
+      }
+      .kpi.coral {
+        background: var(--coral);
+        color: var(--ink);
+      }
+      .kpi.green {
+        background: var(--green);
+        color: var(--ink);
+      }
+      .kpi.cream {
+        background: var(--cream);
+        color: var(--ink);
+      }
+      .table {
+        padding: 18px 22px 8px;
+      }
+      .table header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15.5px;
+      }
+      th {
+        text-align: left;
+        font-weight: 400;
+        font-size: 13.5px;
+        color: var(--ink-3);
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      td {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      td.amt,
+      th.amt {
+        text-align: right;
+        padding-right: 22px;
+      }
+      td.act {
+        text-align: right;
+        width: 170px;
+      }
+      .muted {
+        color: var(--ink-3);
+      }
+      .pnl {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .branch {
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .branch .row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+      }
+      .branch .profit {
+        margin-top: 2px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .branch .profit b {
+        font-size: 24px;
+        letter-spacing: -0.01em;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 5px;
+        background: var(--cream);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--ink);
+      }
+      /* the assistant: one flat navy block */
+      .ask {
+        background: var(--navy);
+        color: #fff;
+        border-radius: 18px;
+        padding: 24px 24px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .ask header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .ask .t {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .ask .tag {
+        height: 28px;
+        padding: 0 11px;
+        border-radius: 999px;
+        background: var(--sky);
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .q {
+        align-self: flex-end;
+        max-width: 92%;
+        background: #fff;
+        color: var(--ink);
+        border-radius: 16px 16px 4px 16px;
+        padding: 13px 16px;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      .a {
+        background: #1a2a8f;
+        border-radius: 16px 16px 16px 4px;
+        padding: 18px 18px 16px;
+      }
+      .a .big {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .a .sub {
+        font-size: 16px;
+        margin-top: 4px;
+      }
+      .a .f {
+        margin-top: 14px;
+        font-size: 13.5px;
+        color: #c7cff5;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .chips span {
+        height: 28px;
+        padding: 0 11px;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .split {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .split .r {
+        display: grid;
+        grid-template-columns: 76px 1fr 104px;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .split .b {
+        height: 12px;
+        border-radius: 6px;
+        background: #2b3a9e;
+        overflow: hidden;
+      }
+      .split .b i {
+        display: block;
+        height: 100%;
+        background: var(--sun);
+      }
+      .split .r .n {
+        text-align: right;
+      }
+      .ask .open {
+        background: #fff;
+        color: var(--ink);
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15.5px;
+        font-weight: 600;
+      }
+      .input {
+        margin-top: auto;
+        height: 52px;
+        border-radius: 14px;
+        border: 1.5px solid #3c4bb0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px 0 16px;
+        font-size: 15px;
+        color: #aeb8ec;
+      }
+      .input .go {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--sky);
+        position: relative;
+      }
+      .input .go::after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        top: 11px;
+        width: 10px;
+        height: 10px;
+        border-top: 3px solid var(--ink);
+        border-right: 3px solid var(--ink);
+        transform: rotate(45deg);
+      }
+      .try {
+        display: grid;
+        gap: 8px;
+      }
+      .try .label-inv {
+        font-size: 13.5px;
+        color: #aeb8ec;
+      }
+      .try .s {
+        border: 1.5px solid #3c4bb0;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 14.5px;
+        color: #fff;
+      }
+      .note {
+        font-size: 12.5px;
+        color: #aeb8ec;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand"><span class="mark">S</span>Sample Traders <small>Books</small></div>
+      <nav class="tabs">
+        <span class="tab on">Overview</span><span class="tab">Sales</span><span class="tab">Purchases</span><span class="tab">Banking</span
+        ><span class="tab">Reports</span><span class="tab">Ask</span>
+      </nav>
+      <span class="spacer"></span>
+      <span class="sample-chip">Sample data</span>
+      <span class="who">Today, Fri 9 Oct <span class="avatar">AT</span></span>
+    </div>
+    <main>
+      <div class="left">
+        <section class="kpis">
+          <div class="kpi blue">
+            <span class="k">Due this week</span>
+            <div><div class="v num">₹4,20,000</div><div class="s">3 invoices</div></div>
+          </div>
+          <div class="kpi coral">
+            <span class="k">Overdue</span>
+            <div><div class="v num">₹3,10,000</div><div class="s">15 invoices</div></div>
+          </div>
+          <div class="kpi green">
+            <span class="k">Collected in October</span>
+            <div><div class="v num">₹9,80,000</div><div class="s">41 payments</div></div>
+          </div>
+          <div class="kpi cream">
+            <span class="k">In the bank</span>
+            <div><div class="v num">₹12,40,000</div><div class="s">3 accounts</div></div>
+          </div>
+        </section>
+
+        <section class="card table">
+          <header><span class="h">Receivables due this week</span><span class="label">Reminders go out on WhatsApp and email</span></header>
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Customer</th>
+                <th>Branch</th>
+                <th>Due</th>
+                <th class="amt">Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="semi">INV-2041</td>
+                <td>Demo Hardware</td>
+                <td class="muted">Branch 1</td>
+                <td>Today</td>
+                <td class="amt num semi">₹1,20,000</td>
+                <td class="act"><span class="pill green">Reminder sent</span></td>
+              </tr>
+              <tr>
+                <td class="semi">INV-2047</td>
+                <td>Example Paints</td>
+                <td class="muted">Branch 3</td>
+                <td>Today</td>
+                <td class="amt num semi">₹60,000</td>
+                <td class="act"><span class="pill green">Reminder sent</span></td>
+              </tr>
+              <tr>
+                <td class="semi">INV-2052</td>
+                <td>Test Stores</td>
+                <td class="muted">Branch 2</td>
+                <td>Tomorrow</td>
+                <td class="amt num semi">₹2,40,000</td>
+                <td class="act"><span class="btn dark">Send reminder</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="pnl">
+          <div class="card branch">
+            <span class="h">Branch 1</span>
+            <span class="label">Profit and loss, October</span>
+            <div class="row"><span class="muted">Income</span><span class="num">₹14,00,000</span></div>
+            <div class="row"><span class="muted">Expenses</span><span class="num">₹10,20,000</span></div>
+            <div class="bar"><i style="width: 73%"></i></div>
+            <div class="profit"><span class="muted">Profit</span><b class="num">₹3,80,000</b></div>
+            <div class="row"><span class="muted">Margin</span><span class="num semi">27%</span></div>
+          </div>
+          <div class="card branch">
+            <span class="h">Branch 2</span>
+            <span class="label">Profit and loss, October</span>
+            <div class="row"><span class="muted">Income</span><span class="num">₹11,50,000</span></div>
+            <div class="row"><span class="muted">Expenses</span><span class="num">₹9,10,000</span></div>
+            <div class="bar"><i style="width: 79%"></i></div>
+            <div class="profit"><span class="muted">Profit</span><b class="num">₹2,40,000</b></div>
+            <div class="row"><span class="muted">Margin</span><span class="num semi">21%</span></div>
+          </div>
+          <div class="card branch">
+            <span class="h">Branch 3</span>
+            <span class="label">Profit and loss, October</span>
+            <div class="row"><span class="muted">Income</span><span class="num">₹8,20,000</span></div>
+            <div class="row"><span class="muted">Expenses</span><span class="num">₹6,90,000</span></div>
+            <div class="bar"><i style="width: 84%"></i></div>
+            <div class="profit"><span class="muted">Profit</span><b class="num">₹1,30,000</b></div>
+            <div class="row"><span class="muted">Margin</span><span class="num semi">16%</span></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="ask">
+        <header><span class="t">Ask the books</span><span class="tag">AI assistant</span></header>
+        <div class="q">Which branch has the most overdue receivables this month?</div>
+        <div class="a">
+          <div class="big">Branch 2</div>
+          <div class="sub num">₹1,86,000 across 7 invoices</div>
+          <div class="f">Filter it used</div>
+          <div class="chips"><span>Unpaid</span><span>Due before 9 Oct</span><span>This month</span></div>
+          <div class="split">
+            <div class="r"><span>Branch 2</span><span class="b"><i style="width: 100%"></i></span><span class="n num">₹1,86,000 · 7</span></div>
+            <div class="r"><span>Branch 1</span><span class="b"><i style="width: 45%"></i></span><span class="n num">₹84,000 · 5</span></div>
+            <div class="r"><span>Branch 3</span><span class="b"><i style="width: 22%"></i></span><span class="n num">₹40,000 · 3</span></div>
+          </div>
+        </div>
+        <div class="open">Open the 7 invoices</div>
+        <p class="note">Answers come only from the records you're allowed to see, with the filter shown so any figure can be checked.</p>
+        <div class="try">
+          <span class="label-inv">Try asking</span>
+          <span class="s">Which customers owe us for more than 60 days?</span>
+          <span class="s">What did Branch 3 spend on transport?</span>
+        </div>
+        <div class="input"><span>Ask about your books in plain words</span><span class="go"></span></div>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -174,6 +174,8 @@ export function Footer() {
                 { href: "/about", label: "About" },
                 // the paid hour with either co-founder or both (consultant release)
                 { href: "/business-consultation", label: "Consultations" },
+                // push 25: our IT starting prices, in rupees and the Gulf currencies
+                { href: "/pricing", label: "Prices" },
                 { href: "/blog", label: "Blog" },
                 { href: "/careers", label: "Careers" },
                 { href: "/contact", label: "Contact" },

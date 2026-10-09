@@ -18,6 +18,7 @@
 | 7 | Vercel → Usage (Hobby allotments) | Vercel | any allotment at 80% (runbook §8.4) |
 | 8 | Uptime monitor: any alert this week | UptimeRobot or Better Stack | any `503 DEPLOYMENT_PAUSED` (runbook §8.4) |
 | 9 | Rank tracker: P1 moves of 5+ places | the tracker | a P1 page drops out of the top 20 |
+| 10 | The pace rule's reading (push 25; Cowork's CW6): URLs Google newly indexed this week, the share of 14-day-old posts indexed, "Crawled, currently not indexed" | Search Console → Pages | it sets next week's URL budget for every stream: one weekly budget for every stream (IT, consultant, education, other posts, category pages): below 70% of known URLs indexed, new indexable URLs next week ≤ max(2, half of the URLs Google newly indexed this week); at 70% or more, ≤ max(4, the number newly indexed), read every Monday from Search Console's Pages report. IT goes first (D68); a post that doesn't fit moves a week. New money pages (service, city, market) wait for 80% indexed, the scorecard's line, except push 25's ERP page, app page and `/pricing` (D67, to the 1 Dec review). A freeze (no new URLs for two weeks, posts included) only on a falling trend: the indexed count down two weeks running, or "Crawled, currently not indexed" doubling in a month (IT plan §2b.4). Read outside a confirmed Google update |
 
 Write one line in the log below: date, anything found, what was done.
 
@@ -27,7 +28,7 @@ Write one line in the log below: date, anything found, what was done.
 
 ## 2. Monthly scorecard: first Monday, 45 minutes
 
-Score each lens green, amber or red against AUDIT §8. **Any red triggers a plan change** and a changelog line in SEO-EXECUTION-PLAN §12. Any hard-check failure (Indexing, Honesty) blocks new page launches until fixed.
+Score each lens green, amber or red against AUDIT §8. **Any red triggers a plan change** and a changelog line in SEO-EXECUTION-PLAN §12. Any hard-check failure blocks launches until fixed: Honesty blocks every launch; Indexing (red below 80%) blocks new **money pages** (service, city and market pages) only, with one waiver: push 25's ERP page, app page and `/pricing` ship below the line until the 1 Dec 2026 review (D67). Posts don't wait for the Indexing lens: they follow the weekly budget of the pace rule below (IT plan §2b.4; D61, revised 9 Oct 2026, push 25).
 
 | Lens | Inputs | Green | Red: triggers a plan change |
 |---|---|---|---|

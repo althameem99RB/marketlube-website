@@ -14,7 +14,10 @@
  * - blockquote: "**Quick answer:** …" becomes a solid topic-colour block
  *   with ink type; any other quote is a large pull quote on a colour rule
  * - img: a registered screenshot (src/content/blog-figures.ts) at its real
- *   size, with its caption from the markdown title; it opens full size
+ *   size, with its caption from the markdown title; it opens full size. A
+ *   labelled sample screen (src under /samples/; push 25, IT plan §16: IT2
+ *   reuses the ERP page's) renders as the site's SampleScreen instead, its
+ *   paragraph unwrapped so the <figure> stands at block level
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -23,6 +26,7 @@ import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import { SITE_URL } from "@/lib/seo";
 import { TableScroll } from "@/components/blog/TableScroll";
 import { blogFigures } from "@/content/blog-figures";
+import { SAMPLE_ALT_PREFIX, SampleScreen } from "@/components/art/SampleScreen";
 
 /** Plain text of a React tree (for labels and quote detection) */
 export function textOf(node: ReactNode): string {
@@ -179,6 +183,17 @@ function PostImage({ src, alt, title }: ComponentProps<"img">) {
   const size = blogFigures[path];
   if (!size) throw new Error(`Post image "${path}": register it in src/content/blog-figures.ts with its width and height`);
   if (!alt?.trim()) throw new Error(`Post image "${path}" has no alt text`);
+  if (isSample(path)) {
+    // the label can't be dropped by a content edit: the same rule as the SEO lint's sample-screen check
+    if (!alt.startsWith(SAMPLE_ALT_PREFIX) || !title?.includes("Sample screen"))
+      throw new Error(`Post image "${path}" is a sample screen: its alt must start "${SAMPLE_ALT_PREFIX}" and its caption say "Sample screen"`);
+    return (
+      <SampleScreen
+        sample={{ src: path, alt, caption: title, frame: "mac", placement: "proof", width: size.width, height: size.height }}
+        className="not-prose mx-auto my-10 md:my-12"
+      />
+    );
+  }
   return (
     <span className="not-prose my-10 block md:my-12">
       <a
@@ -202,8 +217,24 @@ function PostImage({ src, alt, title }: ComponentProps<"img">) {
   );
 }
 
+/** A labelled sample screen (public/samples/), never a screenshot of real work */
+const isSample = (path: string) => path.startsWith("/samples/");
+
+/**
+ * A paragraph. Markdown wraps a lone image in a <p>, and a sample screen is a
+ * <figure>, which a <p> can't hold, so a paragraph that holds only a sample
+ * screen gives it up; every other paragraph renders as usual.
+ */
+function Paragraph({ children, ...rest }: ComponentProps<"p">) {
+  const kids = Children.toArray(children).filter((c) => !(typeof c === "string" && !c.trim()));
+  const only = kids.length === 1 ? kids[0] : undefined;
+  if (isValidElement<{ src?: unknown }>(only) && typeof only.props.src === "string" && isSample(only.props.src)) return <>{only}</>;
+  return <p {...rest}>{children}</p>;
+}
+
 export const mdxComponents: MDXComponents = {
   a: Anchor,
+  p: Paragraph,
   h2: heading("h2"),
   h3: heading("h3"),
   table: Table,

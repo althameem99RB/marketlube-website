@@ -36,7 +36,7 @@ export function ProcessBand({ steps, look }: { steps: Step[]; look: Look }) {
             {numberWord(steps.length)} {steps.length === 1 ? "step" : "steps"}.{" "}
             <span className="opacity-[0.55]">No surprises.</span>
           </h2>
-          <div className="lg:col-span-5 lg:pb-2">
+          <div data-lint-template="" className="lg:col-span-5 lg:pb-2">
             <p className="max-w-[44ch] text-lead opacity-80">
               Every stage has an owner, a deliverable and a sign-off, all agreed with you before it starts.
             </p>

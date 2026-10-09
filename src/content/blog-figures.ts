@@ -16,4 +16,8 @@ export const blogFigures: Readonly<Record<string, { width: number; height: numbe
   // the search box to Xale's result (docs/research/ranking-evidence/2026-10-07/README.md). First shown in E6
   // coaching-centre-marketing-strategy; the same crop is the verified row on /case-studies/xale
   "/case-studies/xale/serp-best-academy-crm-2026-10-07.webp": { width: 1500, height: 923 },
+  // push 25 (IT plan §16): the ERP page's labelled sample screen, made-up data, reused in IT2 erp-implementation; a
+  // /samples/ image renders as SampleScreen in a flat Mac frame, its alt starting "Sample screen:" and its caption
+  // saying "Sample screen" (mdx-components.tsx and scripts/validate-posts.mjs check both)
+  "/samples/erp-ai-accounting.webp": { width: 2880, height: 1800 },
 };

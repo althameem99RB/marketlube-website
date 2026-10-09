@@ -2,6 +2,7 @@
 title: "AI Automation Cost in India: Building and Running It"
 description: "AI automation cost in India in 2026: published prices from ₹20,000 a workflow to ₹10 lakh an agent, a person-month model for builds and the monthly bills."
 date: "2026-10-07"
+updated: "2026-10-09" # RELEASE_DAY (push 25): the disclosure gives our starting prices from /pricing (IT plan §17.5.4)
 category: "crm-and-automation"
 tags: ["ai-automation", "automation", "ai-agents", "whatsapp-automation", "software-costs", "xale"]
 keyword: "ai automation cost in india"
@@ -13,7 +14,7 @@ industries: []
 
 > **Quick answer:** In India in 2026, published prices for AI automation start at about ₹20,000 for a simple workflow and reach ₹3 to 10 lakh for a production AI agent, with monthly upkeep retainers of ₹20,000 to ₹1.5 lakh (published by sellers in their guides and price pages, read on 4 October 2026). A person-month model for a lean Kerala team lands in the same bands. Usage comes on top: model calls, WhatsApp messages and hosting, which grow with volume.
 
-Full disclosure: we build [AI automation](/services/ai-automation), and the automation layer we know best is the one our team built inside Xale CRM, which is made by Xale Private Limited. The sellers quoted below include firms we compete with; they are listed alphabetically, every figure is one they published, with the date we read it, and nobody paid to appear. We don't publish fees for automation builds, so our own numbers here are arithmetic from assumptions we state, which you can change.
+Full disclosure: we build [AI automation](/services/ai-automation), and the automation layer we know best is the one our team built inside Xale CRM, which is made by Xale Private Limited. The sellers quoted below include firms we compete with; they are listed alphabetically, every figure is one they published, with the date we read it, and nobody paid to appear. Our own starting prices are on [our pricing page](/pricing) (a logged workflow from ₹25,000, a WhatsApp chatbot from ₹50,000, an AI voice agent from ₹2 lakh, before GST); the other numbers here are sellers' published prices or arithmetic from assumptions we state, which you can change.
 
 This guide is for owners and operations heads who have been quoted anything from a few thousand rupees to several lakh for "an automation" and want to know why.
 
@@ -146,3 +147,7 @@ Something has to cover upkeep, because APIs, templates and models change under a
 ## What to do next
 
 List the three tasks your team repeats most and put each through the five scopes above. If a task is a rule, it belongs at the cheap end; if it needs AI, price the approval step and the review time with it. For a second opinion on a quote or a scope, [tell us what the automation has to do](/contact), and we will say which scope it is and what a fair build looks like, including when the answer is a setting in software you already pay for. Or [talk it through with Althameem Ali](/people/althameem-ali#topic-ai), our co-founder, in a one-hour consultation.
+
+## Changelog
+
+- 2026-10-09: our own starting prices are now public on marketlube.in/pricing, so this line gives them.

@@ -24,7 +24,7 @@ import type { BlogPost, IndustrySlug, SegmentSlug, ServiceSlug } from "@/content
 import { AUTHOR_KEYS } from "@/content/site";
 import { reading, type ReadingList } from "@/content/reading";
 import { postSlugOf } from "@/components/blog/scheduled-links";
-import { ISO_WITH_OFFSET, isPublished, istDay, publishNow, publishTime } from "@/lib/publish";
+import { ISO_WITH_OFFSET, isPublished, istDay, istLabel, publishNow, publishTime } from "@/lib/publish";
 // the site's route list, planned posts included (relative: no alias reaches scripts/)
 import routes from "../../scripts/routes.json";
 
@@ -37,6 +37,8 @@ const CATEGORY = z.enum([
   "branding-and-design",
   "websites-and-ecommerce",
   "crm-and-automation",
+  // push 25 (IT plan §17.4.14): custom software, ERPs and apps
+  "software-erp-and-apps",
   "playbooks",
 ]);
 
@@ -103,14 +105,68 @@ function load(file: string): BlogPost {
   };
 }
 
-/** Every post on disk, published or scheduled, newest first */
+/**
+ * Topics that open with a post (push 25 round 1; IT plan §6 and §17.4.14). "Software, ERP and Apps" goes
+ * public in IT1's week, inside the weekly budget, not on the release day: until its opening post is public,
+ * the posts moved into it (their front matter, IT plan §17.4.14) show the topic they had, so the topic has no
+ * public post. Its page stays noindex and out of the sitemap and the topic tabs, and its intro, which names
+ * IT1's subject ("what an Android and iOS app costs by feature"), is never read before IT1 is. On the opening
+ * post's day (its `date` at 09:00 IST, or its `publishAt`) everything moves at once, with no deploy: the
+ * publish tick revalidates all of /blog. It follows the opening post if its date moves; a post that publishes
+ * into the topic directly may not go public before it, and the opening post must be on disk (the build fails
+ * otherwise). An entry does nothing once its day has passed: delete it then.
+ */
+const TOPIC_OPENINGS: readonly {
+  topic: BlogPost["category"];
+  /** The post whose go-live opens the topic */
+  opensWith: string;
+  /** Each post moved into the topic, and the topic it shows until then */
+  heldIn: Readonly<Record<string, BlogPost["category"]>>;
+}[] = [
+  {
+    topic: "software-erp-and-apps",
+    opensWith: "app-development-cost-india", // IT1, 20 Oct 2026
+    heldIn: {
+      "custom-software-development-cost-india": "crm-and-automation",
+      "custom-erp-vs-odoo-zoho": "crm-and-automation",
+      "ai-in-erp": "crm-and-automation",
+      "low-code-vs-custom-software": "crm-and-automation",
+      "uae-e-invoicing": "crm-and-automation",
+      "pwa-vs-native-app": "websites-and-ecommerce",
+      "how-to-choose-software-development-company": "playbooks",
+      "outsource-software-development-india-uae": "playbooks",
+    },
+  },
+];
+
+/** The posts as they show at `t`: a moved post keeps its old topic while the topic it moved to is closed */
+function withTopicOpenings(posts: BlogPost[], t: number): BlogPost[] {
+  const closed = TOPIC_OPENINGS.filter((o) => {
+    const opener = posts.find((p) => p.slug === o.opensWith);
+    if (!opener) throw new Error(`src/lib/blog.ts TOPIC_OPENINGS: "${o.opensWith}", which opens "${o.topic}", is not a post in src/content/blog`);
+    for (const p of posts)
+      if (p.category === o.topic && p !== opener && !(p.slug in o.heldIn) && publishTime(p) < publishTime(opener))
+        throw new Error(
+          `${p.slug} goes public in "${o.topic}" (${istLabel(publishTime(p))}) before ${o.opensWith}, which opens that topic (${istLabel(publishTime(opener))}): move one of the dates (src/lib/blog.ts TOPIC_OPENINGS)`,
+        );
+    return !isPublished(opener, t);
+  });
+  if (!closed.length) return posts;
+  return posts.map((p) => {
+    const o = closed.find((c) => c.topic === p.category && p.slug in c.heldIn);
+    return o ? { ...p, category: o.heldIn[p.slug] } : p;
+  });
+}
+
+/** Every post on disk, published or scheduled, newest first, each in the topic it shows now (TOPIC_OPENINGS) */
 const loadAll = cache((): BlogPost[] => {
   if (!fs.existsSync(DIR)) return [];
-  return fs
+  const posts = fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".md"))
     .map(load)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
+  return withTopicOpenings(posts, now());
 });
 
 /** One "now" per render, so a post can't be published in one list and scheduled in the next */
@@ -187,7 +243,9 @@ export function relatedPosts(post: BlogPost, count = 3) {
  * yet (isPublished, src/lib/publish.ts), up to as many posts as it has picks:
  * a scheduled pick takes its place on its day and the last fallback steps
  * out. Every slug, picks and fallbacks alike, must be a post in
- * src/content/blog, or the build fails. A page with no list gets the posts
+ * src/content/blog or a planned one in scripts/routes.json (push 25: a list
+ * may name a post before its file is written; it waits, as a scheduled one
+ * does, and the SEO lint notes it), or the build fails. A page with no list gets the posts
  * whose frontmatter names it, the ones that name it first (their main
  * subject) ahead, then newest, then A to Z, up to `count`.
  */
@@ -197,7 +255,12 @@ function picked(list: ReadingList, where: string): BlogPost[] {
   const shown: BlogPost[] = [];
   for (const slug of [...list.picks, ...(list.fallbacks ?? [])]) {
     const post = onDisk.get(slug);
-    if (!post) throw new Error(`src/content/reading.ts: ${where} lists "${slug}", which is not a post in src/content/blog`);
+    // a planned post with no file yet (a /blog/ route in scripts/routes.json) waits like a scheduled one
+    if (!post && linkableSlugs().has(slug)) continue;
+    if (!post)
+      throw new Error(
+        `src/content/reading.ts: ${where} lists "${slug}", which is not a post in src/content/blog or a planned one in scripts/routes.json`,
+      );
     if (shown.length < max && isPublished(post, now()) && !shown.includes(post)) shown.push(post);
   }
   return shown;

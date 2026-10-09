@@ -2,19 +2,19 @@
 title: "AI in ERP: Practical Uses for Growing Firms"
 description: "AI in ERP for growing Indian firms: what Odoo, Zoho Books, Tally and Business Central ship in 2026, the tasks that pay back first and the data to fix first."
 date: "2026-10-07"
-updated: "2026-10-08"
-category: "crm-and-automation"
+updated: "2026-10-09" # RELEASE_DAY (push 25): the disclosure names the custom ERPs we build and links the ERP page (IT plan §17.5.5)
+category: "software-erp-and-apps"
 tags: ["ai", "erp", "ai-in-erp", "odoo", "tally", "zoho-books", "custom-erp"]
 keyword: "ai in erp"
 author: "althameem-ali"
 cover: { from: "#280cf2", to: "#4cc9ff", motif: "grid" }
-services: ["custom-software-development", "ai-automation"]
+services: ["erp-development", "ai-automation", "custom-software-development"]
 industries: ["retail-ecommerce", "fmcg-food-brands"]
 ---
 
 > **Quick answer:** In 2026, AI in an ERP does three useful jobs: it reads invoices and receipts into draft entries, answers questions about your data in plain language, and, in the newest releases, acts as an agent that creates or updates records with a person approving. Odoo 20, Zoho Books, Tally (through its new Docs by Ira service) and Business Central all ship some of this; ERPNext relies on add-ons. Start with document capture and plain-language reports, keep GST and e-invoicing logic in certified tools, and clean your master data first.
 
-Full disclosure: we build [custom software](/services/custom-software-development), including the ERP that ReelsBuddy, a Marketlube company, runs on. So we are not neutral on build versus buy. Every vendor fact below comes from the vendor's own pages, read on 4 October 2026.
+Full disclosure: we build [custom ERPs](/services/erp-development) and other custom software, including the ERP that ReelsBuddy, a Marketlube company, runs on. So we are not neutral on build versus buy. Every vendor fact below comes from the vendor's own pages, read on 4 October 2026.
 
 This guide is for owners and finance heads in India and the Gulf who run on Tally, Zoho, Odoo or a custom system and want to know which AI features are real, which pay back, and what has to be true before switching them on.
 
@@ -153,3 +153,4 @@ Pick one job from the payback list, usually supplier invoice capture, and run it
 ## Changelog
 
 - 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).
+- 2026-10-09: The disclosure now names the custom ERPs we build and links our ERP development page, which went live that day.

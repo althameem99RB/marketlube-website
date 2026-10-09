@@ -1,21 +1,37 @@
 ---
-title: "Website Development Cost in Kerala (2026 Guide)"
-description: "Website development cost in Kerala for 2026: WordPress, Shopify and custom Next.js compared line by line, plus hosting, upkeep and hidden costs of cheap sites."
+title: "Website Development Cost in India and Kerala (2026)"
+description: "Website development cost in India and Kerala for 2026: WordPress, Shopify and custom Next.js compared line by line, with our own prices. Plan your budget."
 date: "2026-09-29"
+updated: "2026-10-09" # RELEASE_DAY (push 25): retitled for India and Kerala, the national section, our starting prices and the Luxart and Yesjay sentence (IT plan §17.5.5)
 category: "websites-and-ecommerce"
 tags: ["pricing", "web-development", "kerala", "wordpress", "shopify", "nextjs"]
-keyword: "website development cost in Kerala"
+keyword: "website development cost in india"
 author: "althameem-ali"
 cover: { from: "#280cf2", to: "#4cc9ff", motif: "grid" }
 services: ["web-development", "ecommerce-development", "ui-ux-design"]
 industries: ["education", "retail-ecommerce"]
 ---
 
-> **Quick answer:** In Kerala in 2026, a template website typically costs ₹20,000–₹60,000, a custom-designed business site ₹60,000–₹2 lakh, and a custom Next.js build with a CMS ₹2–6 lakh. Online stores usually start around ₹1.2 lakh. On top of the build, plan for yearly hosting, maintenance and app or plugin fees.
+> **Quick answer:** Across India in 2026, public price guides put a basic website at ₹5,000 to 50,000 and a custom-designed business site at ₹50,000 to 2.5 lakh. In Kerala, a template site typically costs ₹20,000–₹60,000, a custom-designed business site ₹60,000–₹2 lakh and a custom Next.js build with a CMS ₹2–6 lakh, and online stores start around ₹1.2 lakh. Then plan for yearly hosting, maintenance and app or plugin fees.
 
 The honest answer to "how much does a website cost?" is another question: how much work do you need the website to do? A five-page site that proves you exist is a different product from a site that ranks on Google, loads in two seconds on a phone in Kasaragod and routes every enquiry into a CRM. Both are called [website development](/services/web-development), and both get quoted as "a website".
 
-This guide compares the three routes most Kerala businesses choose between, WordPress, Shopify and a custom Next.js build, line by line. All figures are **typical planning ranges for Kerala in 2026**, not a rate card. Use them to sanity-check quotes, then confirm with written proposals.
+This guide starts with national ranges from three public Indian price guides, then compares the three routes most Kerala businesses choose between, WordPress, Shopify and a custom Next.js build, line by line. The Kerala figures are **typical planning ranges for 2026**, not a rate card. Use them to sanity-check quotes, then confirm with written proposals.
+
+## How much does a website cost in India in 2026?
+
+Three public Indian price guides, read on 9 October 2026, give these ranges by type of site:
+
+| Type of site | [Fuzen](https://www.fuzen.io/posts/website-development-cost-in-india) (updated 10 August 2026) | [Hostinger India](https://www.hostinger.com/in/tutorials/website-cost) (updated 26 February 2026) | [upGrowth](https://upgrowth.in/website-design-cost-guide-in-india/) (updated 17 September 2026) |
+|---|---|---|---|
+| Basic or brochure site | ₹10,000 to 50,000, from a freelancer | ₹5,000 to 50,000, for 1 to 5 pages | ₹15,000 to 50,000, for 3 to 5 pages |
+| Business site with a custom design and a CMS | ₹50,000 to 2 lakh, from an agency | ₹80,000 to 1.5 lakh, for 10 to 20 pages | ₹50,000 to 2.5 lakh, for 8 to 15 pages |
+| Online store | ₹50,000 to 3 lakh or more | ₹1.5 to 4 lakh or more, from an agency | ₹2.5 to 10 lakh or more, for stores and custom platforms |
+| Custom web application | ₹2 to 15 lakh or more | ₹2.5 to 10 lakh or more | in the row above |
+
+*Each guide's own ranges, as published. Hostinger also lists a small business site of 5 to 15 pages at ₹10,000 to 80,000.*
+
+The three guides agree on the shape. A basic presence costs tens of thousands of rupees, a custom-designed business site costs lakhs, and the jump to a store or a web app comes from what the site has to do, not from how it looks. The Kerala ranges below sit within these national ones, and the build route, template, custom WordPress, Next.js or Shopify, moves a quote far more than the city it comes from.
 
 ## How much does a website cost in Kerala in 2026?
 
@@ -29,6 +45,8 @@ This guide compares the three routes most Kerala businesses choose between, Word
 | Portal or web app (logins, dashboards, bookings) | ₹4 lakh and above | 3 months and more | Workflows that a brochure site cannot handle |
 
 *Typical ranges in 2026, excluding GST, content production and third-party fees. Confirm with quotes.*
+
+Our own starting prices: a custom-designed business website from ₹60,000 for up to 8 pages, and a custom Next.js build with a headless CMS from ₹2 lakh, both before GST; every price is on [our pricing page](/pricing).
 
 If a quote sits well below these ranges, it is usually a template with your logo on it. That can be exactly right for a new business. It becomes expensive when you later need the site to rank, convert or integrate, because most of it has to be rebuilt.
 
@@ -49,6 +67,8 @@ A custom site is a bundle of separate jobs. Seeing them separately makes quotes 
 *Planning ranges. Many agencies bundle these; ask which are included.*
 
 Design is where cheap and custom sites differ most. A template gives you someone else's layout decisions. Proper [UI/UX design](/services/ui-ux-design) starts from what your visitors need to find and do, which is why a well-designed page often converts better than a prettier one.
+
+To see what those line items become, look at the site we designed and built for [Luxart Builders](/case-studies/luxart-builders), a Calicut home builder, and the one we built for [Yesjay Associates](/case-studies/yesjay), a chartered accountancy firm, with a page for each of its 14 services and forms that sort every enquiry by service.
 
 ## WordPress, Shopify or custom Next.js: how do the costs compare?
 
@@ -151,3 +171,7 @@ A custom Shopify store typically costs ₹1.2–3 lakh and a WooCommerce build w
 ## Get a quote you can compare
 
 The best way to compare website quotes is to put them in the same shape: line items, platform, running costs and who owns what. If you want a proposal written that way, [share what your website needs to do](/contact) and we will scope it with you. You can also see how we approach [custom website builds](/services/web-development) before you get in touch.
+
+## Changelog
+
+- 2026-10-09: Retitled for India and Kerala; added national price ranges from three public Indian guides read on 9 October 2026, our own starting prices from our pricing page, and two websites we built as examples.

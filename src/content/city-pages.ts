@@ -20,11 +20,14 @@
  * REGISTER §3): what we did on each site in the case study's own words
  * ("designed" for skymark.in, never "built"; Hiline's first website, since
  * replaced by another team's); no client numbers beyond the case studies' own
- * labelled ones. Prices are the web pillar's planning ranges (services.ts),
- * never a new figure; the maintenance plan (AMC) has no published fee. No
+ * labelled ones. Prices come from our price list (src/content/prices.ts, push
+ * 25), the same "from" figures the web pillar prints, never a Calicut-only
+ * figure (the SEO lint checks every "from" price against that file). No
  * neighbourhood lists (PRACTICES §2.4), no "best" in the title or H1 (§2.5).
  */
+import { getPrice, TAX_LINE } from "@/content/prices";
 import type { CityPage } from "@/content/types";
+import { lakh } from "@/lib/price";
 
 export const cityPages: CityPage[] = [
   {
@@ -171,12 +174,13 @@ export const cityPages: CityPage[] = [
     // the local proof's industries: Luxart (construction), Hiline (real estate), Skymark and Clarix (education)
     industries: ["construction-interiors", "real-estate", "education"],
     faqs: [
-      // the web pillar's planning ranges (services.ts), never a Calicut-only figure
+      // push 25 (IT plan §5.2 and §17.4.11; Critic, SEO 2 and proof 15): the answer opens with what only this page can
+      // say (the quote follows a first meeting, at HiLITE or on a call), then our prices from prices.ts (web-site,
+      // web-nextjs), never a Calicut-only figure, with the tax line (prices.ts TAX_LINE; IT plan §15.1, item 2). It
+      // states our prices now, so it carries no FAQPage markup
       {
         question: "How much does a website cost in Calicut?",
-        answer:
-          "As a planning range, a focused business website costs ₹60,000–₹2 lakh, and a custom Next.js build with a CMS, multilingual pages or a portal usually runs ₹2–6 lakh. The price depends on the pages, the content and the integrations, not on the city, and our guide to website development costs in Kerala breaks the ranges down.",
-        informational: true,
+        answer: `Your quote comes after a first meeting, at our office in HiLITE Business Park or on a call, once we've seen the pages and content you need. A custom-designed business website starts from ${lakh(getPrice("web-site").from.inr)} for up to 8 pages, and a custom Next.js build with a CMS from ${lakh(getPrice("web-nextjs").from.inr)}. Prices are ${TAX_LINE}. The price depends on the pages, the content and the integrations, not on the city, and our guide to website development costs in Kerala breaks the ranges down.`,
         link: { text: "website development costs in Kerala", href: "/blog/website-development-cost-kerala" },
       },
       {
@@ -210,6 +214,7 @@ export const cityPages: CityPage[] = [
         link: { text: "SEO", href: "/services/seo" },
       },
     ],
+    updated: "2026-10-09", // RELEASE_DAY (push 25): the cost FAQ opens with the first meeting and gives our starting prices
   },
 ];
 

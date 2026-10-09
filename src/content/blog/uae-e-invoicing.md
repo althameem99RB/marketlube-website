@@ -2,7 +2,8 @@
 title: "UAE E-Invoicing 2026–27: Timeline and What Software Needs"
 description: "UAE e-invoicing timeline for 2026–27: when to appoint an Accredited Service Provider, the penalties, what your invoicing software must change, and a checklist."
 date: "2026-10-07"
-category: "crm-and-automation"
+updated: "2026-10-09" # RELEASE_DAY (push 25): C23's air cargo exclusion corrected to Decision 243's own wording
+category: "software-erp-and-apps"
 tags: ["uae", "e-invoicing", "vat", "peppol", "erp", "custom-software"]
 keyword: "uae e invoicing timeline"
 author: "althameem-ali"
@@ -27,7 +28,7 @@ In practice:
 
 - **In scope:** sales between businesses, and between businesses and government entities, in either direction. Exempt and out-of-scope sales, and sales by businesses that are not VAT-registered, move from paper or PDF "commercial invoices" to e-invoices too.
 - **Out of scope for now:** sales to consumers. Article 5 of [Ministerial Decision No. 244 of 2025](https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-No.-244-of-2025-on-the-Implementation-of-the-Electronic-Invoicing-System.pdf) keeps business-to-consumer transactions out, along with businesses that make only such sales, until the Minister decides otherwise. Even so, the Ministry's [e-invoicing FAQ](https://mof.gov.ae/en/faq/#policy) (read 4 October 2026) says a business that falls within a mandatory phase must still appoint a provider and be able to receive e-invoices for its own purchases, even if it sells only to consumers, so a retailer should check with its adviser before assuming it can ignore the system.
-- **Excluded transactions** (Decision 243, Article 4): a government entity's sovereign activities that don't compete with the private sector; international passenger flights sold with an e-ticket, and the extras an airline sells those passengers on an electronic miscellaneous document; international air cargo under an airway bill, for 24 months; and VAT-exempt financial services, including exempt services exported at the zero rate.
+- **Excluded transactions** (Decision 243, Article 4): a government entity's sovereign activities that don't compete with the private sector; international passenger flights sold with an e-ticket, and the extras an airline sells those passengers on an electronic miscellaneous document; international transport of goods by an airline, where the airline issues an airway bill for it, for 24 months from the date the e-invoicing system becomes effective; and financial services that are exempt from VAT or taxed at the zero rate under Article 42 of the VAT Executive Regulation. The Decision defines an airway bill as "an electronic document issued by an Airline to confirm the receipt of goods and to prove the contract of carriage" and doesn't mention forwarders' house air waybills, so a forwarder should ask its tax adviser whether its own invoices fall under this exclusion.
 - **VAT groups:** sales between members of the same VAT group are in scope, but the guidelines give them 24 months' grace from 1 January 2027.
 
 ## What is the timeline, and what does missing it cost?
@@ -195,3 +196,7 @@ Decision 244 defines revenue as gross income for the most recent accounting peri
 Work out your phase, clean your customer and item data, and talk to two or three providers with your real invoices in hand. If the FTA's answer on a specific transaction matters, the Ministry's FAQ points businesses to the FTA's paid clarification service or a tax adviser.
 
 If your invoices come out of software that someone has to change, [tell us what your invoicing runs on today](/contact) and we will map the changes, or tell you honestly that your accounting software's own connector will do. You can also see how we approach [portals, internal tools and integrations](/services/custom-software-development).
+
+## Changelog
+
+- 2026-10-09: Corrected the air cargo exclusion to Decision 243's wording: Article 4(1)(d) excludes international transport of goods "provided by an Airline, where an Airway Bill is issued for such services", for 24 months from the date the system becomes effective. The financial services exclusion now follows Article 4(1)(e)'s wording too.

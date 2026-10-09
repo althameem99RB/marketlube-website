@@ -25,11 +25,13 @@
  * takes its place and the last fallback steps out; once every pick is live,
  * each page shows exactly its picks.
  *
- * - Each slug is a file in src/content/blog without ".md". A slug with no
- *   post, in `picks` or `fallbacks`, fails the build (src/lib/blog.ts), so a
- *   renamed post can't silently drop out.
- * - A page with no entry (IT support and app development: no post covers
- *   them yet; SaaS explainer videos, whose one post so far, V1
+ * - Each slug is a file in src/content/blog without ".md", or a planned post
+ *   with no file yet (a /blog/ route in scripts/routes.json; push 25), which
+ *   waits as a scheduled one does. Any other slug, in `picks` or
+ *   `fallbacks`, fails the build (src/lib/blog.ts), so a renamed post can't
+ *   silently drop out; the SEO lint notes the planned picks still unwritten.
+ * - A page with no entry (IT support: no post covers it yet; SaaS explainer
+ *   videos, whose one post so far, V1
  *   saas-explainer-video-examples, names it in its frontmatter and shows
  *   there from its day, 11 Nov 2026) shows the posts whose frontmatter names
  *   it, those that name it first ahead, or no reading section when none does.
@@ -122,6 +124,19 @@ export const reading: {
     "ai-automation": {
       picks: ["how-to-use-ai-in-business-operations", "ai-agents-for-business", "llm-integration-guide", "ai-automation-cost-india"],
       fallbacks: ["ai-in-crm", "ai-in-erp", "whatsapp-crm-guide", "click-to-whatsapp-ads-guide", "whatsapp-ai-chatbot-business"],
+    },
+    // push 25 (IT plan §17.1): B14's custom-or-Odoo decision, IT3's Odoo prices (23 Oct 2026), IT2's roll-out guide
+    // (27 Oct 2026) and C7's AI in ERP; until IT3 and IT2 go public, the software cost guide and the UAE
+    // e-invoicing guide fill the list
+    "erp-development": {
+      picks: ["custom-erp-vs-odoo-zoho", "odoo-pricing-india", "erp-implementation", "ai-in-erp"],
+      fallbacks: ["custom-software-development-cost-india", "uae-e-invoicing"],
+    },
+    // push 25: IT1's app cost guide (20 Oct 2026), C10's native-or-web guide and B11's software cost guide; the
+    // guide to choosing a software company fills the third place until IT1's day
+    "app-development": {
+      picks: ["app-development-cost-india", "pwa-vs-native-app", "custom-software-development-cost-india"],
+      fallbacks: ["how-to-choose-software-development-company"],
     },
   },
   industries: {

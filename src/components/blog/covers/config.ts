@@ -228,6 +228,57 @@ const COVERS: Record<string, CoverDef> = {
     a: { word: "zoho", bg: CYAN, label: "Live in weeks" },
     b: { word: "custom", bg: GREEN, label: "Built around you" },
   },
+  // push 25 (IT plan §17.4.14): the "Software, ERP and Apps" category's eleven posts would otherwise all wear its
+  // one topic tile ("software" on blue-200), a wall of identical covers on the category page; each gets its own
+  // word and colour from the signal palette (type and versus tiles, no photos: none of our software is shown)
+  "app-development-cost-india": {
+    kind: "type",
+    tile: { word: "apps", bg: CYAN, label: "2026 price guide" },
+  },
+  "odoo-pricing-india": {
+    kind: "type",
+    tile: { word: "odoo", bg: SUN, label: "India price list" },
+  },
+  "erp-implementation": {
+    kind: "type",
+    tile: { word: "phases", bg: LIME, label: "ERP implementation" },
+  },
+  "custom-erp-vs-odoo-zoho": {
+    kind: "versus",
+    a: { word: "custom", bg: GREEN, label: "Built around you" },
+    b: { word: "packaged", bg: CREAM, label: "Odoo, Zoho, Tally" },
+  },
+  "custom-software-development-cost-india": {
+    kind: "type",
+    tile: { word: "costs", bg: TANGERINE, label: "Custom software, 2026" },
+  },
+  "ai-in-erp": {
+    kind: "type",
+    tile: { word: "ai\nin erp", bg: CORAL, label: "Practical uses" },
+  },
+  "pwa-vs-native-app": {
+    kind: "versus",
+    a: { word: "pwa", bg: SUN, label: "Install from the browser" },
+    b: { word: "native", bg: CHARCOAL, fg: CREAM, label: "From the store" },
+  },
+  "low-code-vs-custom-software": {
+    kind: "versus",
+    a: { word: "low\ncode", bg: CYAN, label: "Built on a platform" },
+    b: { word: "custom", bg: INDIGO, fg: "#ffffff", label: "Built for you" },
+  },
+  "how-to-choose-software-development-company": {
+    kind: "type",
+    tile: { word: "checklist", bg: CREAM, label: "15 questions" },
+  },
+  "outsource-software-development-india-uae": {
+    kind: "versus",
+    a: { word: "UAE", bg: TANGERINE, label: "Your business" },
+    b: { word: "india", bg: LIME, label: "Your build team" },
+  },
+  "uae-e-invoicing": {
+    kind: "type",
+    tile: { word: "e-invoice", bg: INDIGO, fg: "#ffffff", label: "UAE, from 2027" },
+  },
   "resort-direct-bookings-kerala": {
     kind: "photo",
     // Unsplash photo-1662543713250-d734701de793 by Praswin Prakashan (placeholder, replace with a real photo)

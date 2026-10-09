@@ -1,0 +1,99 @@
+/* The sample field-sales app's phone screens (390 × 844 CSS pixels, rendered at 2x): shared with base.css */
+html,
+body {
+  background: #fff;
+}
+.status {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 28px 0 32px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.status .icons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sig {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.sig i {
+  display: block;
+  width: 3px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+.batt {
+  width: 25px;
+  height: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  padding: 1.5px;
+}
+.batt i {
+  display: block;
+  height: 100%;
+  width: 70%;
+  border-radius: 1px;
+  background: var(--ink);
+}
+.appbar {
+  padding: 8px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.appbar .sample-chip {
+  height: 28px;
+  font-size: 12.5px;
+  padding: 0 11px;
+}
+.appbar .sample-chip::before {
+  width: 7px;
+  height: 7px;
+}
+.tabbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 84px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 10px 8px 26px;
+}
+.tabbar span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.tabbar span::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--cream);
+}
+.tabbar span.on {
+  color: var(--ink);
+  font-weight: 600;
+}
+.tabbar span.on::before {
+  background: var(--blue);
+}
+.screen {
+  position: relative;
+  height: 844px;
+  overflow: hidden;
+}

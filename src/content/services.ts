@@ -8,8 +8,11 @@
  * rendered inside the same H1 (seo-architecture.md §2.2 / §5.2). Phase B
  * (SEO-KEYWORDS §1.2, PRACTICES §3): titles verbatim from the keyword map;
  * every `h1` carries the primary keyword AND the same place as the title.
- * Pillars without a Calicut page say "Calicut, Kerala"; web, branding,
- * software and SEO (which get Calicut pages) stay Kerala-only. Only the
+ * Pillars without a Calicut page say "Calicut, Kerala"; web, branding and
+ * SEO (which get Calicut pages) stay Kerala-only. Push 25 (IT plan §17.8,
+ * SEO-KEYWORDS §0 rule 2): software left that list, because the Calicut
+ * software page left the plan, so the software pillar and the new ERP page
+ * carry "Calicut, Kerala" too. Only the
  * kicker's words changed: the poster word (`tagline`) and the capsule are
  * as before, so the hero design is unchanged.
  * `relatedIndustries` = industries where we have real proof for the service
@@ -18,7 +21,12 @@
  * FAQ `informational: true` = FAQPage markup (ranges, timelines,
  * regulations, neutral comparisons only; never a pitch).
  * Price ranges in FAQs are planning ranges — confirm before launch.
- * AI video, portals, AI automation and IT support carry no prices (quoted
+ * Push 25 (IT plan §15 and §17.4): the nine IT pages print our own "from"
+ * prices, every figure built from src/content/prices.ts through the helpers
+ * below (the SEO lint fails any "from ₹…" figure that isn't in that file),
+ * and an answer that states our prices is a pitch, so it carries no
+ * `informational` flag (Critic, proof 15). `priceIds` names the rows each
+ * page prints and offers in its JSON-LD. AI video carries no price (quoted
  * per brief). SaaS explainer videos carry the first fixed pack price on a
  * service page (founder, 4 Oct 2026), held in `pricing`: the home FAQ's
  * typical starting points and the cost FAQs here are ranges, this is a
@@ -27,10 +35,57 @@
  * hasn't set (length, formats, rounds of changes, delivery dates, tax,
  * music licences, file handover) are "agreed in your brief", never invented.
  * Release 16 (4 Oct 2026) added SaaS explainer videos (Brand) and AI
- * automation (Build): 16 services.
+ * automation (Build): 16 services. Push 25 (IT plan §5.7, D55) added custom
+ * ERP development (Build): 17 services (site.ts's "Services" stat with it).
+ * One home per proof (IT plan §5, rule 1): each build is told in full on one
+ * page and named in one plain sentence elsewhere (the AI page tells Xale's
+ * telecaller and the AI receptionist we have in place for Skymark
+ * Education; the ERP page ReelsBuddy's ERP, our accounting software's
+ * modules and the quotation and invoice module; the app page the three app
+ * builds; the software page ZAJEL's customs portal and Clarix's CMS).
  */
-import type { Service, ServicePricing } from "@/content/types";
-import { aed, inr } from "@/lib/price";
+import type { PriceId } from "@/content/prices";
+import { getPrice, TAX_LINE } from "@/content/prices";
+import type { SampleArt, Service, ServicePricing } from "@/content/types";
+import { aed, fromLine, gulfFigure, inr, lakh, priceIn } from "@/lib/price";
+
+/* ———————— push 25: the IT price list in the copy (src/content/prices.ts, the one source) ———————— */
+
+/** A price's rupee figure as the copy says it: "₹60,000", "₹1.2 lakh", "₹2 lakh" */
+const rs = (id: PriceId) => lakh(getPrice(id).from.inr);
+/** Its Gulf figure, the same number in AED, QAR and SAR: "AED 8,000" */
+const gulf = (id: PriceId) => aed(getPrice(id).from.aed);
+/** The Gulf figure without its currency, for a list that named it once ("AED 1,500, 2,500 …") */
+const gulfNum = (id: PriceId) => gulfFigure(getPrice(id).from.aed);
+/** A monthly plan in rupees: "₹3,000 a month" */
+const rsMonth = (id: PriceId) => priceIn(id, "in");
+/** A monthly plan's Gulf figure: "AED 500 a month" */
+const gulfMonth = (id: PriceId) => priceIn(id, "ae");
+/** A per-page or per-user add-on in rupees: "₹5,000" */
+const rsExtra = (id: PriceId) => inr(getPrice(id).extra?.inr ?? 0);
+/** The base price plus `n` add-ons in rupees (15 pages = 8 in the base + 7 more): "₹95,000" */
+const rsWith = (id: PriceId, n: number) => {
+  const p = getPrice(id);
+  return inr(p.from.inr + n * (p.extra?.inr ?? 0));
+};
+/**
+ * The tax line every cost FAQ carries beside its prices (IT plan §15.1, item 2: "Tax line everywhere a price
+ * shows"; prices.ts TAX_LINE): "Prices are before GST (18%) in India and before VAT where it applies in the Gulf."
+ */
+const TAX = `Prices are ${TAX_LINE}.`;
+
+/**
+ * The caption every sample screen carries (IT plan §17.6; Critic, proof 1, 2 and 18), as
+ * src/components/art/SampleScreen.tsx's SAMPLE_CAPTION: the lint fails a sample figure without it
+ */
+const SAMPLE_CAPTION = "Sample screen with made-up data, designed for this page. Not a client's system, and not one of our own products.";
+
+/** A labelled sample screen in public/samples (rendered from scripts/sample-screens, never shipped as HTML) */
+const sample = (file: string, rest: Omit<SampleArt, "src" | "caption">): SampleArt => ({
+  src: `/samples/${file}`,
+  caption: SAMPLE_CAPTION,
+  ...rest,
+});
 
 /**
  * The three-video pack (founder, 4 Oct 2026: "prices for 3 video packages
@@ -573,29 +628,39 @@ export const services: Service[] = [
     icon: "CodeXml",
     tagline: "Web.",
     short: "Fast, search-ready websites that turn visits into leads.",
-    // Wave 3 (content-wave-3-plan §6.4, 7 Oct 2026): "website development company" has out-searched "web design
-    // company" in India since 2022 (Google Trends), so the title leads with both. Kerala only: Calicut has its own
-    // page now (/web-design-company-calicut, KEYWORDS §0 rule 2).
-    keyword: "website development company Kerala",
-    title: "Website Design & Development Company in Kerala",
-    metaDescription:
-      "Website development company in Kerala: fast Next.js and WordPress sites for India and Gulf brands, like zajel.com and Clarix, built for search and leads.",
-    h1: "Website design and development company in Kerala",
-    summary:
-      "Marketlube is a website design and development company in Calicut, Kerala, designing and building fast, search-ready websites for businesses across India and the GCC. We work in Next.js and WordPress, handle design, content structure, SEO and analytics in-house, and hand you full ownership at launch.",
+    // Push 25 (IT plan §5.1 and §17.4.1; 24a-5's retitle, D53j, moved into push 25): "web design company kerala" is
+    // the page's biggest search (1K to 10K a month in Kerala), so the title says it as people type it and the H1
+    // keeps "website development company". Kerala only: Calicut has its own page (/web-design-company-calicut,
+    // KEYWORDS §0 rule 2), so the intro says "in Kerala" too. The plan's condition (no top-20 position for "website
+    // development company in kerala" or "website design company in kerala" on the build day) holds: the page was not
+    // indexed on 8 Oct 2026, and Google's 9 Oct read shows marketlube.in nowhere on page 1 for "website development
+    // company in kerala" (docs/research/it-services-2026-10-09/google-serp-2026-10-09), so the retitle ships.
+    keyword: "web design company Kerala",
+    title: "Web Design Company in Kerala",
+    metaDescription: `Web design company in Kerala: fast, search-ready business websites from ${rs("web-site")}, like the site with its own CMS we built for Clarix Education. Talk to us.`,
+    h1: "Web design and website development company in Kerala",
+    // push 25 (Critic, SEO 2): the title already carries "web design company in Kerala", so the question doesn't
+    includedTitle: "What does your website come with at launch?",
+    summary: `Marketlube is a web design and website development company in Kerala, with our office in Calicut, building fast, search-ready websites for businesses across India and the GCC since 2022. Business websites start ${fromLine("web-site")}, and the code, content, domain and hosting are yours at launch.`,
     intro:
-      "Your website is the one salesperson who works every hour, and right now it may be losing the deal. Slow on mobile, hard to update, invisible on Google, and asking visitors to fill in a form nobody answers.\n\nWe build websites around a single job: turning the right visitor into an enquiry. That means content structured around what buyers ask, pages that load in under two and a half seconds on a phone, technical SEO from day one, and call and WhatsApp buttons wired into analytics. As a web design company in Calicut, we design the pages around your buyers, on a custom build or a theme we customise properly.\n\nWe build on Next.js when speed, scale and custom features matter, and on WordPress when your team needs to publish on its own. A website redesign keeps your hard-won rankings with proper redirects and content mapping. Kerala businesses, Dubai companies and Gulf-facing brands get the same thing: a site that's fast, findable and yours.",
+      "Your website is the one salesperson who works every hour, and right now it may be losing the deal. Slow on mobile, hard to update, invisible on Google, and asking visitors to fill in a form nobody answers.\n\nWe build websites around a single job: turning the right visitor into an enquiry. That means content structured around what buyers ask, pages that load in under two and a half seconds on a phone, technical SEO from day one, and call and WhatsApp buttons wired into analytics. As a web design company in Kerala, we design the pages around your buyers, on a custom build or a theme we customise properly. That is what custom website development means to us: pages designed for your buyers and built for your content, not a bought theme left as it came.\n\nWe build on Next.js when speed, scale and custom features matter, and on WordPress when your team needs to publish on its own. A website redesign keeps your hard-won rankings with proper redirects and content mapping. Kerala businesses, Dubai companies and Gulf-facing brands get the same thing: a site that's fast, findable and yours.",
     deliverables: [
       { title: "UX & web design", body: "Sitemap, wireframes and custom visual design for desktop and mobile, not a stretched template." },
-      { title: "Next.js websites", body: "React-based sites with static rendering, near-instant navigation and room to grow into custom features." },
+      // push 25 (IT plan §17.4.1; SEO 9): the founder's "custom website development", with the build that proves it
+      {
+        title: "Custom website development",
+        body: "Pages designed around your buyers and built on Next.js for speed, with a headless CMS your team can edit, like the site with its own CMS we built for Clarix Education.",
+        link: { text: "the site with its own CMS we built for Clarix Education", href: "/case-studies/clarix" },
+      },
       { title: "WordPress websites", body: "Custom WordPress builds with a clean editor, so your team can publish without breaking layouts." },
       { title: "Technical SEO built in", body: "Schema, metadata, sitemaps, Core Web Vitals and clean URLs from day one, not bolted on later." },
       { title: "Website redesign", body: "Redirect maps, content migration and ranking protection, so a new site doesn't reset your traffic." },
       { title: "Analytics & lead capture", body: "GA4 events, call and WhatsApp tracking, and forms that route straight to email or your CRM." },
-      // wave 3 (plan §6.4 item 5; KEYWORDS §1.2 "website maintenance / AMC"): what the care plan covers, never a fee
+      // wave 3 (plan §6.4 item 5; KEYWORDS §1.2 "website maintenance / AMC"); push 25: the care plan's price from
+      // prices.ts (care-web). Its "hour of small edits" waits for G27o (Critic, proof 12)
       {
         title: "Website care and maintenance",
-        body: "An annual maintenance contract (AMC) for updates, security patches, backups, uptime checks and small content changes, with the scope and the fee agreed in writing for your site.",
+        body: `An annual maintenance contract (AMC) for updates, security patches, backups, uptime checks and small content changes, from ${rsMonth("care-web")} billed yearly, with the scope agreed in writing for your site.`,
       },
     ],
     process: [
@@ -612,30 +677,53 @@ export const services: Service[] = [
     ],
     tools: ["Next.js", "React", "WordPress", "Tailwind CSS", "Payload CMS", "Vercel", "Figma", "GA4"],
     faqs: [
-      { question: "How much does website development cost in Kerala?", answer: "A focused business website typically costs ₹60,000–₹2 lakh, depending on pages, content and integrations. Custom Next.js builds with a CMS, multilingual pages or portals usually run ₹2–6 lakh. For Gulf clients, most projects fall between AED 8,000 and AED 30,000.", informational: true },
+      // push 25 (IT plan §17.4.1; Critic, SEO 2 and proof 15): our own prices, opened by this page's own cost driver
+      // (layouts and content). A pitch answer, so no FAQPage markup
+      {
+        question: "What does a website cost with Marketlube?",
+        answer: `The number of page layouts and how much content we write or shoot move a website's price more than anything else. A custom-designed business website starts from ${rs("web-site")} for up to 8 pages, and each extra page from ${rsExtra("web-site")}, so 15 pages start from ${rsWith("web-site", 7)}. A custom Next.js build with a headless CMS starts from ${rs("web-nextjs")} for up to 15 pages. In the UAE the same sites start from ${gulf("web-site")} and ${gulf("web-nextjs")} (the same figure in QAR or SAR). Prices are before GST or VAT, and hosting and the domain are billed at cost, in your name. Every starting price is on our pricing page.`,
+        link: { text: "our pricing page", href: "/pricing" },
+      },
       { question: "Should we build on Next.js or WordPress?", answer: "WordPress suits content-heavy sites where your team publishes often and wants familiar tools. Next.js suits sites where speed, custom features or scale matter, paired with a headless CMS for editing. We recommend one based on your team and goals, not our preference.", informational: true },
       { question: "How long does it take to build a website?", answer: "Most business websites take 4–8 weeks from signed scope to launch. The biggest variable is content: projects move fastest when copy and photos are ready, or when we write and shoot them for you.", informational: true },
       { question: "Will a website redesign hurt our Google rankings?", answer: "Not if it's done properly. We crawl your current site, map every URL that earns traffic or links, set up 301 redirects and keep proven content, then monitor Search Console after launch." },
       { question: "Do we own the website?", answer: "Yes. The code, content, domain and hosting accounts are in your name. No lock-in and no proprietary builder, so any competent developer can take it over." },
       // wave 3 (plan §6.4 item 4, §11 Q4): zajel.com is live and English only (read 7 Oct 2026), and our published Arabic
-      // work is design, so this no longer promises Arabic (right-to-left) builds
+      // work is design, so this no longer promises Arabic (right-to-left) builds. Push 25: UAE hours and the Gulf price
       {
         question: "Do you build websites for Dubai and GCC companies?",
-        answer:
-          "Yes. We designed and built zajel.com for ZAJEL, a Dubai courier, with a page for every service and shipment tracking in its first screen. The site is in English today. Our Arabic work so far is design, such as Tea Today's bilingual identity, so if you need an Arabic version we'll scope the right-to-left layout and a native Arabic writer with you before we quote.",
+        answer: `Yes. We designed and built zajel.com for ZAJEL, a Dubai courier, with a page for every service and shipment tracking in its first screen. The site is in English today. We work UAE hours from our Calicut office, 90 minutes ahead of the UAE, and websites for UAE companies start from ${gulf("web-site")}. Our Arabic work so far is design, such as Tea Today's bilingual identity, so if you need an Arabic version we'll scope the right-to-left layout and a native Arabic writer with you before we quote.`,
         link: { text: "We designed and built zajel.com", href: "/case-studies/zajel" },
       },
-      // the AMC section (plan §6.4 item 5): no fees are published, so none is printed here
+      // push 25: the care plan's price (care-web); a "Do you" question, so no markup. "Up to an hour of small edits a
+      // month" waits for G27o (Critic, proof 12)
       {
         question: "Do you offer website maintenance (AMC) after launch?",
+        answer: `Yes, if you want it. Our website care plan starts from ${rsMonth("care-web")}, billed yearly (${gulfMonth("care-web")} in the UAE), and covers updates, security patches, backups and uptime checks, with small content changes agreed in writing for your site. Hosting, the domain and paid plugin renewals are billed by the providers in your name. If your team would rather run the site, we train them and hand it over.`,
+      },
+      // push 25 (24a-5): the choosing question the Kerala results page asks; neutral, so FAQPage
+      {
+        question: "How do you choose a web design company in Kerala?",
         answer:
-          "Yes, if you want it. An annual maintenance contract covers updates, security patches, backups, uptime checks and small content changes, and we agree its scope and fee in writing once we know the platform and how often your site changes. If your team would rather run the site, we train them and hand it over.",
+          "Open sites the company has built and check them on your phone: how fast they load, whether the forms reach a person, and whether the pages answer what buyers ask before they call. Then ask who will design and who will build, and how the site will be found on Google once it's live.",
+        informational: true,
+      },
+      // push 25 (serp-kerala §5): the founder's "custom website development", answered for both routes
+      {
+        question: "Do you build custom websites or start from a template?",
+        answer:
+          "Both, and we'll tell you which fits. A custom website suits a brand that needs its own layouts, speed and features; a theme we customise properly suits a smaller budget or a quick launch. Either way, the code, content, domain and hosting are in your name.",
+        informational: true,
       },
     ],
     relatedIndustries: ["education", "real-estate", "construction-interiors", "automotive"],
     art: { type: "media", key: "hilineLaptop" },
-    // wave 3: retitled for "website development company", ZAJEL in the proof, the Gulf FAQ without an Arabic promise, the AMC deliverable and FAQ
-    updated: "2026-10-07",
+    // push 25 (IT plan §17.4.1): the prices this page prints (its cost and AMC FAQs, the capsule, the meta description)
+    // and offers in its JSON-LD
+    priceIds: ["web-site", "web-nextjs", "care-web"],
+    // RELEASE_DAY (push 25): retitled "Web Design Company in Kerala", the question H2, our prices in the capsule, the care
+    // deliverable and the cost, Gulf and AMC FAQs, the custom website deliverable, two new FAQs
+    updated: "2026-10-09",
   },
   {
     slug: "ecommerce-development",
@@ -646,13 +734,16 @@ export const services: Service[] = [
     short: "Shopify and WooCommerce stores built to sell.",
     keyword: "ecommerce website development company Kerala",
     title: "E-commerce Website Development, Calicut, Kerala",
+    // push 25 (IT plan §5.3; 24a-9's draft): one proof point, Furnixr's store, in the meta
     metaDescription:
-      "E-commerce website development company in Calicut, Kerala: Shopify and WooCommerce stores with UPI checkout, built to sell from day one. Get a quote.",
+      "E-commerce website development company in Calicut, Kerala: Shopify and WooCommerce stores built to sell, like Furnixr's Shopify furniture store. Get a quote.",
     h1: "E-commerce website development company in Calicut, Kerala",
+    // push 25 (Critic, SEO 2): the H1 already carries the place, so the question asks what a buyer needs ready
+    includedTitle: "What's set up before your store takes its first order?",
     summary:
       "Marketlube builds e-commerce websites from Calicut, Kerala, for D2C and retail brands selling across India and the GCC. We design and develop Shopify, WooCommerce and headless Next.js stores with payments, shipping, tracking and product feeds set up, ready for ads on day one.",
     intro:
-      "A store that looks good but loses people at checkout is a leaking bucket, and every rupee you spend on ads pours into it. Slow product pages, surprise shipping costs, no COD, a five-step checkout: each one quietly kills conversion.\n\nWe design stores around the buying journey: product pages that answer the questions a shop assistant would, collections that make browsing easy, and a checkout with UPI, cards, COD and wallets, the payment options Indian buyers expect. As a Shopify development company in Kerala we build custom or carefully customised themes, never a template left as it came; for brands that need full control, we build on WooCommerce or headless Next.js.\n\nSelling to Dubai and the GCC adds its own layer: AED and SAR pricing, Arabic storefronts, Tabby and Tamara instalments, cross-border shipping and VAT-ready invoices. We plan for both markets from the start, and wire GA4 e-commerce events and Meta Conversions API before launch so your ads optimise to real purchases.",
+      "A store that looks good but loses people at checkout is a leaking bucket, and every rupee you spend on ads pours into it. Slow product pages, surprise shipping costs, no COD, a five-step checkout: each one quietly kills conversion.\n\nWe design stores around the buying journey: product pages that answer the questions a shop assistant would, collections that make browsing easy, and a checkout with UPI, cards, COD and wallets, the payment options Indian buyers expect. As a Shopify development company in Kerala we build custom or carefully customised themes, never a template left as it came; for brands that need full control, we build on WooCommerce or headless Next.js.\n\nSelling to Dubai and the GCC adds its own layer: AED and SAR pricing, Tabby and Tamara instalments, cross-border shipping and VAT-ready invoices, and an Arabic storefront where your market needs one, scoped with a native Arabic writer before we quote. We plan for both markets from the start, and wire GA4 e-commerce events and Meta Conversions API before launch so your ads optimise to real purchases.",
     deliverables: [
       { title: "Shopify stores", body: "Custom or carefully customised Shopify themes, with apps configured for speed, merchandising and easy day-to-day running." },
       { title: "WooCommerce stores", body: "WordPress-based stores when you need rich content, custom logic or no platform transaction fees." },
@@ -676,14 +767,31 @@ export const services: Service[] = [
     tools: ["Shopify", "WooCommerce", "Next.js", "Razorpay", "Stripe", "Tabby", "Shiprocket", "Google Merchant Center", "GA4"],
     faqs: [
       { question: "Shopify or WooCommerce: which is better?", answer: "Shopify is faster to launch, easier to run and very reliable, with a monthly fee and some transaction costs. WooCommerce gives you more control and no platform fees, but needs more upkeep. Most D2C brands in Kerala start well on Shopify; content-heavy or highly custom stores often suit WooCommerce.", informational: true },
-      { question: "How much does an e-commerce website cost in Kerala?", answer: "A custom Shopify store typically costs ₹1.2–3 lakh; WooCommerce builds with custom features usually run ₹1.5–4 lakh, and headless builds start higher. GCC stores with Arabic storefronts typically fall between AED 12,000 and AED 40,000.", informational: true },
-      { question: "Can we sell to the UAE and Saudi Arabia from India?", answer: "Yes. We set up multi-currency pricing, Arabic storefronts, GCC payment options like Tabby and Tamara, and cross-border shipping. We also flag where you may need a local entity or VAT registration, so your accountant can confirm the details before launch." },
+      // push 25 (IT plan §17.4.2; Critic, SEO 2, SEO 4 and proof 15): was "How much does an e-commerce website cost in
+      // Kerala?", a market question A2 owns. Our prices, opened by this service's own cost driver; no FAQPage markup
+      {
+        question: "What does an online store cost with us?",
+        answer: `Your catalogue and payments set the price: how many products we load, and which gateways, COD rules and couriers we connect. A Shopify store starts from ${rs("store-shopify")} and a custom store on WooCommerce or a headless build from ${rs("store-custom")}, with up to 50 products set up from your sheet. In the UAE they start from ${gulf("store-shopify")} and ${gulf("store-custom")} (the same figure in QAR or SAR); an Arabic storefront is scoped separately, with a native Arabic writer. ${TAX} Shopify's plan and apps, gateway fees and hosting are billed at cost. Most stores launch 6 to 10 weeks after the scope is signed, or 8 to 12 for a custom build.`,
+        link: { text: `starts from ${rs("store-shopify")}`, href: "/pricing" },
+      },
+      // push 25 (Critic, proof 7; D64): the stores we've built are in English, so Arabic is scoped, never promised
+      {
+        question: "Can we sell to the UAE and Saudi Arabia from India?",
+        answer:
+          "Yes. We set up multi-currency pricing, GCC payment options like Tabby and Tamara, and cross-border shipping. Saudi buyers expect an Arabic storefront, so it's scoped with a native Arabic writer before we quote; the stores we've built so far are in English. We also flag where you may need a local entity or VAT registration, so your accountant can confirm the details before launch.",
+      },
       { question: "Do you support COD and UPI?", answer: "Yes. Cash on delivery, UPI, cards, net banking and wallets through Razorpay or similar gateways, with COD verification rules to cut fake orders and returns-to-origin." },
       { question: "How long does it take to launch an online store?", answer: "Most stores launch 6–10 weeks after sign-off. Product data (photos, descriptions and variants) is usually the slowest part, so we start on it early.", informational: true },
       { question: "Can you run the marketing after launch?", answer: "Yes. The same team runs performance marketing, SEO and social, so the tracking set up at launch feeds straight into campaigns. Or we hand over cleanly, with training and documentation." },
     ],
     relatedIndustries: ["fmcg-food-brands", "retail-ecommerce"],
     art: { type: "media", key: "proteinMobile" },
+    // push 25 (IT plan §17.4.2): the store prices its cost FAQ prints, as Offers. The website care plan left them in the
+    // final pass: this page never prints it, and an Offer says only what its page does (SEO-KEYWORDS §1.2's row)
+    priceIds: ["store-shopify", "store-custom"],
+    // RELEASE_DAY (push 25): the meta with Furnixr's store, the question H2, the cost FAQ with our prices, the Arabic
+    // storefront scoped with a native writer (intro and the UAE and Saudi FAQ)
+    updated: "2026-10-09",
   },
   {
     slug: "ui-ux-design",
@@ -694,9 +802,12 @@ export const services: Service[] = [
     short: "Apps, dashboards and portals people understand on first use.",
     keyword: "UI UX design company Kerala",
     title: "UI/UX Design Company in Kerala",
+    // push 25 (IT plan §5.4; 24a-9's draft): the meta's fact, the ZAJEL app and portal, is on the page (App UI design)
     metaDescription:
-      "UI/UX design company in Kerala: UX audits, app UI design and dashboard design that make complex products simple for users in India and the Gulf. Book an audit.",
+      "UI/UX design company in Kerala: apps, dashboards and portals people understand on first use, like the ZAJEL app and customs portal we designed. Talk to us.",
     h1: "UI/UX design company in Kerala",
+    // push 25 (Critic, SEO 2): the title already carries the phrase
+    includedTitle: "What do we research, design and test before anything is built?",
     summary:
       "Marketlube is a UI/UX design company in Calicut, Kerala, designing mobile apps, web apps, dashboards and customer portals for businesses and product teams across India and the GCC. We research, prototype and test before handing developers a clean, documented design system.",
     intro:
@@ -704,7 +815,12 @@ export const services: Service[] = [
     deliverables: [
       { title: "UX audit", body: "Heuristic review, analytics and session recordings turned into a ranked list of fixes, each with the why." },
       { title: "User research", body: "Interviews, task analysis and usability tests with the people who actually use the product." },
-      { title: "App UI design", body: "iOS, Android and cross-platform screens designed with platform conventions, not against them." },
+      // push 25 (IT plan §17.4.3): the app and portal interfaces we designed for ZAJEL, as its case study publishes them
+      {
+        title: "App UI design",
+        body: "iOS, Android and cross-platform screens designed with platform conventions, not against them. We designed the ZAJEL app's interface and the customs portal its clients use with Dubai Customs, and supported both builds.",
+        link: { text: "the ZAJEL app's interface", href: "/case-studies/zajel" },
+      },
       { title: "Dashboard design", body: "Data-dense CRM, ERP and admin views that surface the next action, not just the numbers." },
       { title: "Prototypes & testing", body: "Clickable Figma prototypes tested with real users before development starts." },
       { title: "Design systems", body: "Components, tokens, states and handoff specs, so developers ship exactly what was approved." },
@@ -727,11 +843,19 @@ export const services: Service[] = [
       { question: "How much does UI/UX design cost?", answer: "A UX audit typically costs ₹40,000–₹1 lakh. Full app or dashboard design usually runs ₹1.5–6 lakh, depending on the number of flows and screens. For Gulf clients, most projects fall between AED 7,000 and AED 30,000.", informational: true },
       { question: "Do you also build what you design?", answer: "Yes. Our web, app and CRM developers can build it. We're equally happy to design for your in-house developers or another agency and support them through the build." },
       { question: "Can you redesign our existing dashboard or app?", answer: "Yes. We start by learning how people use it today, keep what works and fix what doesn't, so your team isn't retrained from scratch." },
-      { question: "Do you design Arabic (right-to-left) interfaces?", answer: "Yes. RTL is more than mirroring the layout. Icons, number formats, charts and mixed-language text all need care. We design and test both directions for Gulf products." },
+      // push 25 (Critic, proof 7; D64): our Arabic work so far is design, so the Arabic copy is scoped, never promised
+      {
+        question: "Do you design Arabic (right-to-left) interfaces?",
+        answer:
+          "We design right-to-left layouts with a native Arabic writer on the project: icons, number formats, charts and mixed-language text all need care. Our Arabic work so far is design, such as Tea Today's bilingual identity, so we scope the Arabic copy and its review with you before we quote.",
+      },
       { question: "What do we receive at the end?", answer: "Figma files with every screen and state, a clickable prototype, a component library and handoff specs. You own all design files outright." },
     ],
     relatedIndustries: ["education", "real-estate", "automotive"],
     art: { type: "media", key: "motoWeb" },
+    // RELEASE_DAY (push 25): the meta with the ZAJEL app and portal, the question H2, the ZAJEL line in App UI design,
+    // the Arabic FAQ without its promise
+    updated: "2026-10-09",
   },
   {
     slug: "crm-development",
@@ -745,6 +869,8 @@ export const services: Service[] = [
     metaDescription:
       "Custom CRM development in Calicut, Kerala: lead, WhatsApp and AI-assisted CRMs built around how your team sells, from the team behind Xale CRM. Let's talk.",
     h1: "Custom CRM development in Calicut, Kerala",
+    // push 25 (IT plan §5.5; Critic, SEO 2): keeps tracker K25's phrase, which the title lacks, in a shape no sibling uses
+    includedTitle: "How does a CRM development company in Kerala stop your leads leaking?",
     // release 16 (critique §3): what is on file, Xale and the CRMs on this page, never a GCC track record; Xale's
     // niche (study abroad, academies) stays on xale.in, which owns education "ai crm" (plan §1.4)
     summary:
@@ -761,12 +887,20 @@ export const services: Service[] = [
         link: { text: "automations beyond the CRM", href: "/services/ai-automation" },
       },
       { title: "Dashboards & reports", body: "Pipeline, source ROI and team performance, readable on a phone in under a minute." },
-      { title: "Integrations", body: "Meta and Google lead ads, web forms, portals, telephony, accounting and offline conversions back to ad platforms." },
+      // push 25 (IT plan §17.4.4; Critic, proof 2 and SEO 2): quotations and invoices are a module of the ERP page,
+      // their home, named here in one plain sentence (never beside "AI": G27e)
+      {
+        title: "Integrations",
+        body: "Meta and Google lead ads, web forms, portals, telephony, accounting and offline conversions back to ad platforms. Quotations and invoices from the same records are a module of the ERPs we build.",
+        link: { text: "the ERPs we build", href: "/services/erp-development" },
+      },
       // release 16: Xale AI as the proof (founder, 4 Oct 2026), as xale.in/ai-crm describes it, linked there (the
-      // page that owns education "ai crm"). "AI writes": Xale's telecaller speaks to students, disclosed as an AI
+      // page that owns education "ai crm"). "AI writes": Xale's telecaller speaks to students, disclosed as an AI.
+      // Push 25 (Critic, SEO 2 and proof 3): the voice builds' home is the AI page, so they get one plain sentence
+      // here, with Skymark's receptionist in the founder's verb ("we have in place for"; D66, never "built")
       {
         title: "AI features",
-        body: "Assistants that answer questions from your own CRM data by voice or chat, as Xale AI does in Malayalam or English, with anything AI writes for a customer approved by a person.",
+        body: "Assistants that answer questions from your own CRM data by voice or chat, as Xale AI does in Malayalam or English, with anything AI writes for a customer approved by a person. AI voice agents, and the AI receptionist we have in place for Skymark Education (reported by our team), are covered on our AI automation page.",
         link: { text: "Xale AI", href: "https://www.xale.in/ai-crm" },
       },
     ],
@@ -782,55 +916,110 @@ export const services: Service[] = [
       { value: "1 inbox", label: "for every WhatsApp number and lead source" },
       { value: "100%", label: "of leads tagged with a source and an owner" },
     ],
-    tools: ["Laravel", "Next.js", "PostgreSQL", "WhatsApp Business API", "Meta Lead Ads", "Google Ads API", "Zoho CRM", "HubSpot", "AWS"],
+    // push 25 (IT plan §5.5): Zoho CRM and HubSpot leave the list: no set-up of either is on file, and listing them could
+    // read as a partnership (we aren't partners of either). The rest wait for the founder's stacks (G27h)
+    tools: ["Laravel", "Next.js", "PostgreSQL", "WhatsApp Business API", "Meta Lead Ads", "Google Ads API", "AWS"],
     faqs: [
-      { question: "Custom CRM or Zoho / HubSpot: which should we choose?", answer: "If your process fits a standard pipeline and your team is small, Zoho or HubSpot is often the faster, cheaper answer, and we can set them up. A custom CRM makes sense when you're paying per seat for features you don't use, your process doesn't fit their model, or you need deep WhatsApp and portal integrations.", informational: true },
-      { question: "How much does custom CRM development cost?", answer: "A focused lead management CRM typically costs ₹2–5 lakh to build; larger systems with WhatsApp API, portals and complex automation usually run ₹5–12 lakh. For GCC businesses, most builds fall between AED 10,000 and AED 50,000. WhatsApp messaging and hosting are billed at cost.", informational: true },
+      // push 25 (Critic, proof 8 and SEO 5): Zoho's dated list price and the break-even build, never our floor price
+      // against Zoho's 25-user sum. Zoho CRM Professional ₹1,400 a user a month billed yearly (₹2,100 monthly):
+      // Zoho's own price data for INR (zohowebstatic crm-pricing-val.json, as zoho.com/crm/zohocrm-pricing.html shows it
+      // from India), read 9 Oct 2026, 08:20 IST. A6's tables, with our support at the care plan's floor (₹1.2 lakh a
+      // year) wherever 15 to 20% of the build is less (push 25 release fix, 9 Oct 2026; it was 15 to 20% of any build):
+      // break-even at 25 users ₹6.08 to 6.12 lakh (was 6.08 to 6.70), and at 10 users Zoho CRM Professional's ₹5.04 lakh
+      // against ₹7.40 lakh for our ₹2 lakh focused CRM over three years, so Zoho costs less, said plainly (it read "about
+      // the same as our smallest build"). A neutral, dated comparison, so it keeps FAQPage; "and we can set them up"
+      // goes (no set-up on file)
+      {
+        question: "Custom CRM or Zoho / HubSpot: which should we choose?",
+        answer:
+          "If your process fits a standard pipeline and your team is small, Zoho or HubSpot is often the faster, cheaper answer. A custom CRM makes sense when you pay per seat for features you don't use, your process doesn't fit their model, or you need deep WhatsApp and portal integrations. On Zoho's India price list (read 9 Oct 2026), CRM Professional costs ₹1,400 a user a month, billed yearly; at 25 users a custom CRM costs less over three years only if it costs under about ₹6.1 lakh to build, with hosting and support, and at 10 users Zoho costs less than any CRM we build. Our comparison shows the working.",
+        link: { text: "Our comparison", href: "/blog/zoho-crm-vs-custom-crm" },
+        informational: true,
+      },
+      // push 25 (Critic, SEO 2 and proof 15): was "How much does custom CRM development cost?". Our prices, opened by this
+      // service's own cost driver (what you connect); a pitch answer, so no FAQPage markup
+      {
+        question: "What does a custom CRM cost with us?",
+        answer: `What you connect sets the price: each lead source, the WhatsApp Business API inbox and any portal or telephony integration adds work. A focused lead CRM starts from ${rs("crm-focused")}, and a CRM with a WhatsApp Business API inbox and automations from ${rs("crm-whatsapp")}. In the UAE they start from ${gulf("crm-focused")} and ${gulf("crm-whatsapp")} (the same figure in QAR or SAR). ${TAX} WhatsApp messages, telephony and hosting are billed at cost. A first working version takes 6 to 12 weeks, or 10 to 16 with the WhatsApp inbox.`,
+        link: { text: `starts from ${rs("crm-focused")}`, href: "/pricing" },
+      },
       { question: "What is a WhatsApp CRM?", answer: "A CRM connected to the official WhatsApp Business API, so every chat from every number lands in a shared inbox, is assigned to a salesperson and stays with the business when staff change. It's the fastest way to stop leads leaking into personal phones.", informational: true },
       { question: "Do you build real estate CRMs in Kerala?", answer: "Yes. A real estate CRM needs project and unit inventory, site-visit scheduling, booking stages, broker attribution and portal integrations, which is exactly where generic CRMs get awkward. We design them around how Kerala builders and Dubai brokerages actually sell." },
-      // release 16 (critique §3): a capability, said as one, beside what is on file
-      { question: "Do you build CRM software for Dubai companies?", answer: "Yes, we take on Gulf CRM builds: a UAE or GCC team gets Arabic support, multi-currency pipelines, WhatsApp routing across time zones and hosting in the region where data rules require it. The CRMs on this page so far were built for teams in India." },
+      // release 16 (critique §3): a capability, said as one, beside what is on file. Push 25 (D64, D16-IT): the Arabic
+      // interface is scoped with a native writer, never promised
+      {
+        question: "Do you build CRM software for Dubai companies?",
+        answer:
+          "Yes, we take on Gulf CRM builds, working UAE hours from Calicut, with multi-currency pipelines, WhatsApp routing across time zones and hosting in the region where data rules require it; an Arabic interface is scoped with a native Arabic writer before we quote. The CRMs on this page so far were built for teams in India.",
+      },
       // the one pillar that answers "add AI to what we already run" for CRMs (the software page does ERPs); C1 owns the informational intent
       {
         question: "Can you add AI to our CRM, or to Zoho or HubSpot?",
         answer: "Often, yes. If the AI built into Zoho or HubSpot covers what you need, we'll tell you; a custom layer pays when you need Malayalam, data kept in your own cloud or lower costs at volume. For study abroad teams and academies, Xale CRM already does this with Xale AI. Our guide to AI in CRM compares what each includes, what pays off and what to fix first.",
         link: { text: "Our guide to AI in CRM", href: "/blog/ai-in-crm" },
       },
-      { question: "How long does it take, and who owns it?", answer: "A first working version usually takes 6–12 weeks, depending on scope, and we iterate from there. You own the source code and all your data, hosted in your own cloud account." },
+      // push 25 (Critic, SEO 7): 24a-11's SaaS line, so the SaaS page keeps its two service-page links
+      {
+        question: "How long does it take, and who owns it?",
+        answer:
+          "A first working version usually takes 6 to 12 weeks, depending on scope, and we iterate from there. You own the source code and all your data, hosted in your own cloud account. Building a CRM to sell as a product? We also make SaaS explainer videos from a product's own screens, like the ten we made for Xale.",
+        link: { text: "SaaS explainer videos", href: "/services/saas-explainer-videos" },
+      },
     ],
     relatedIndustries: ["education"],
     art: { type: "media", key: "accoundingsDash" },
+    // push 25 (IT plan §17.4.4): the CRM prices its cost FAQ prints, as Offers. No proof notes: Skymark's receptionist
+    // has its home on the AI page and is never counted in a gate (Critic, proof 3)
+    priceIds: ["crm-focused", "crm-whatsapp"],
+    // push 25, cut 2 (IT plan §17.6): a CRM pipeline with a voice agent's call note, under "Work that proves it."
+    sample: sample("crm-ai-call-note.webp", {
+      alt: "Sample screen: a CRM pipeline with a voice agent's call note, the booked callback and the salesperson it hands the lead to. Made-up data.",
+      frame: "mac",
+      placement: "proof",
+    }),
+    // RELEASE_DAY (push 25): the question H2, the voice builds and quotations named once with their homes linked, Zoho CRM
+    // and HubSpot off the tools, the Zoho comparison's dated break-even, the cost FAQ with our prices, the Dubai FAQ
+    // without the Arabic promise, the SaaS line, the sample screen
+    updated: "2026-10-09",
   },
   {
     // A10 (EXECUTION-PLAN D3, KEYWORDS §1.2): the one software pillar. Was
     // "portal-development" before launch (never public; next.config 308s it)
     slug: "custom-software-development",
-    name: "Portals & Custom Software",
+    // push 25 (IT plan §5.6): was "Portals & Custom Software"; web apps lead, as in the title
+    name: "Custom Software & Web Apps",
     pillar: "build",
     icon: "Blocks",
     tagline: "Portals.",
     short: "Customer portals and internal tools built around your workflow.",
     keyword: "custom software development company Kerala",
-    // release 16 (plan §1.3): retitled for ERP searches ("erp software development company in kerala" is typed);
-    // "Portals" stays in the poster word, the nav name and the copy. SEO-KEYWORDS §1.2 carries the same title
-    title: "Custom Software & ERP Development in Kerala",
+    // push 25 (IT plan §5.6; Critic, SEO 10 and proof 19): the ERP searches moved to /services/erp-development, so the
+    // title names web apps; and with no Calicut software page (IT-4) the pillar carries "Calicut, Kerala" like the CRM,
+    // AI, app, e-commerce, IT support and ERP pages (KEYWORDS §0 rule 2, updated). Measured 56: it renders on its own.
+    // "Portals" stays in the poster word and the copy
+    title: "Custom Software & Web App Development in Calicut, Kerala",
     metaDescription:
-      "Custom software development company in Kerala building portals, internal tools and ERPs, like the one ReelsBuddy runs on, for India and UAE businesses.",
-    h1: "Custom software development company in Kerala",
-    // release 16 review: no region clause beside "ERPs" (the one ERP on file is ReelsBuddy's, in India); the
-    // places come from the work named in the next sentence, ZAJEL's Dubai portal and ReelsBuddy's ERP
+      "Custom software development company in Kerala: web apps, customer portals and internal tools, like the customs portal we designed for ZAJEL. Talk to us.",
+    h1: "Custom software and web app development company in Calicut, Kerala",
+    // push 25 (Critic, SEO 2): IT-5's phrase, which the title lacks, answered by the deliverables and the spreadsheet FAQ
+    includedTitle: "What should a software development company in Kerala replace first?",
+    // push 25 (Critic, SEO 2): this page's own proof leads (ZAJEL's portal, Xale's web app); ReelsBuddy keeps one plain
+    // sentence here, the intro's, since its home is the ERP page
     summary:
-      "Marketlube is a custom software development company in Calicut, Kerala, designing and building customer and partner portals, internal tools, ERPs and operations dashboards. Current work includes the Dubai Customs portal we designed for ZAJEL, a Dubai courier, and ReelsBuddy, a Marketlube company, runs on an ERP we built.",
+      "Marketlube is a custom software development company in Calicut, Kerala, building web apps, customer and partner portals, internal tools and operations dashboards. Current work includes the Dubai Customs portal we designed for ZAJEL, a Dubai courier, and the web app of Xale CRM, built by the team behind Marketlube.",
+    // push 25 (IT plan §17.4.5): the founder's "AI-based ERP and CRM solutions" and the ERP list moved to the ERP page
+    // (its one owner, Critic, SEO 14); the Arabic interface is no longer promised (D64, D16-IT)
     intro:
-      "If your team spends the day answering “what's the status?” on WhatsApp, you need a portal, not more staff. Documents arrive by email, approvals happen in chats, and the real process lives in a spreadsheet and one person's head.\n\nWe design and build the software that fixes it, from customer portals to AI-based ERP and CRM solutions: portals where customers and partners log in to submit requests, upload documents and follow progress; internal tools that replace spreadsheets for bookings, approvals and inventory; ERPs that run sales, production, accounts and hiring in one place; and dashboards that show managers what's happening today. For ZAJEL, a Dubai courier, we designed the portal its clients use to handle customs documents with Dubai Customs, and supported its development; it is live today. ReelsBuddy runs its leads, production, accounts, hiring and reports on an ERP we built.\n\nWe start from your workflow, not a feature list, and ship a focused first version in two-week sprints. Roles and permissions, audit trails, English and Arabic interfaces and integrations with payments, WhatsApp, email and accounting are designed in from day one, and the code and data are yours.",
+      "If your team spends the day answering “what's the status?” on WhatsApp, you need a portal, not more staff. Documents arrive by email, approvals happen in chats, and the real process lives in a spreadsheet and one person's head.\n\nWe design and build the software that fixes it: web applications and portals where customers and partners log in to submit requests, upload documents and follow progress; internal tools that replace spreadsheets for bookings, approvals and inventory; and dashboards that show managers what's happening today. For ZAJEL, a Dubai courier, we designed the portal its clients use to handle customs documents with Dubai Customs, and supported its development; it is live today. ReelsBuddy, a Marketlube company, runs its leads, production, accounts, hiring and reports on a phone-first web app we built.\n\nWe start from your workflow, not a feature list, and ship a focused first version in two-week sprints. Roles and permissions, audit trails and integrations with payments, WhatsApp, email and accounting are designed in from day one, and the code and data are yours. When the job is an ERP, with sales, projects, HR and accounts in one system, it has its own page.",
     deliverables: [
-      { title: "Customer & partner portals", body: "Secure logins where customers, dealers or agents submit requests, upload documents, pay and track status." },
-      // release 16 (plan §1.3): ReelsBuddy's is the ERP on file; never a claim that AI runs in it (C7)
+      // push 25 (IT plan §17.4.5; Critic, SEO 2): "web application" on the page for the first time, with Xale's web app,
+      // this page's own proof (not a third ReelsBuddy mention)
       {
-        title: "ERP systems",
-        body: "Leads and sales, production or job boards, accounts, HR and hiring, and reports in one system, like the ERP ReelsBuddy runs on.",
-        link: { text: "the ERP ReelsBuddy runs on", href: "/case-studies/reelsbuddy" },
+        title: "Web applications",
+        body: "Browser-based web apps your customers or staff log in to, installable on a phone where that helps, like the web app of Xale CRM, built by the team behind Marketlube.",
+        link: { text: "the web app of Xale CRM", href: "/case-studies/xale" },
       },
+      { title: "Customer & partner portals", body: "Secure logins where customers, dealers or agents submit requests, upload documents, pay and track status." },
       { title: "Internal tools", body: "Bookings, approvals and inventory built as software, so the process stops living in spreadsheets." },
       { title: "Operations dashboards", body: "Live views of orders, jobs, payments and workload for managers, drawn from the same data your team uses." },
       { title: "Roles & audit trails", body: "Who can see and change what, for staff, customers and partners, with a record of every action." },
@@ -843,7 +1032,12 @@ export const services: Service[] = [
         body: "Language models inside your ERP, CRM or portal that answer questions from your own data, as Xale AI does in Malayalam or English, and we can automate the work around it.",
         link: { text: "automate the work around it", href: "/services/ai-automation" },
       },
-      { title: "Support & releases", body: "Monitoring, backups, fixes and a roadmap of improvements after launch." },
+      // push 25 (IT plan §17.4.5): ERPs have their own page now (D55); "Support & releases" left (its content is FAQ 8)
+      {
+        title: "ERP systems",
+        body: "Sales, projects, HR and accounts in one system, built a module at a time: see custom ERP development.",
+        link: { text: "custom ERP development", href: "/services/erp-development" },
+      },
     ],
     process: [
       { title: "Map", body: "We map the workflow with the people who run it: every request, document, approval and hand-off." },
@@ -861,15 +1055,41 @@ export const services: Service[] = [
     faqs: [
       { question: "What is a customer portal?", answer: "A secure website where your customers, dealers or agents log in to do what they'd otherwise phone or WhatsApp you for: submit a request, upload documents, pay, download invoices and check status. It cuts routine calls and gives everyone the same up-to-date answer.", informational: true },
       { question: "Portal, CRM or app: what's the difference?", answer: "A CRM is where your team manages leads and customers. A portal is the outside-facing side, where customers and partners log in. An app is the same idea on a phone. Many projects are one back-end with a CRM for staff, a portal for customers and, if needed, an app, designed together so data is entered once.", informational: true },
-      { question: "Can you replace our spreadsheets with an internal tool?", answer: "Usually, yes. Bookings, approvals, job tracking, stock and reports are good candidates. ReelsBuddy, a Marketlube company, runs its leads, production board, accounts, hiring and reports on an ERP we built. We start with the spreadsheet that causes the most pain and replace it first." },
-      // release 16: a hiring question for ERPs only (the CRM page answers it for CRMs); C7 owns "what does AI do inside an ERP"
+      // push 25 final pass (IT plan §17.4.5; Critic, SEO 2): ReelsBuddy's ERP keeps one plain sentence on this page,
+      // the intro's, so this answer no longer names it
+      { question: "Can you replace our spreadsheets with an internal tool?", answer: "Usually, yes. Bookings, approvals, job tracking, stock and reports are good candidates. We start with the spreadsheet that causes the most pain and replace it first." },
+      // push 25 (IT plan §17.4.5; Critic, proof 15, SEO 2, proof 11): our prices, opened by this service's own cost
+      // driver (roles and integrations), with the care plan at B11's own floor; a pitch answer, so no FAQPage markup
       {
-        question: "Can you add AI to the ERP we already run?",
-        answer: "Often, yes, if it has an API or an export we can read: an assistant that answers questions from its data, reports you can ask for in plain words, or rules drafted from plain language that a person checks and saves. Xale AI, which our team built, already does this inside a CRM, in Malayalam or English. Our guide to AI in ERP covers what Odoo, Zoho Books, Tally and Business Central now ship themselves.",
-        link: { text: "Our guide to AI in ERP", href: "/blog/ai-in-erp" },
+        question: "What does custom software cost with you?",
+        answer: `The number of user roles and integrations sets the price more than the number of screens. A small internal tool that replaces one spreadsheet starts from ${rs("sw-tool")}, and a web app or customer portal with two user roles and one integration from ${rs("sw-portal")}. In the UAE they start from ${gulf("sw-tool")} and ${gulf("sw-portal")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and a care plan starts ${fromLine("care-sw")}. Our 2026 guide shows what lean Kerala teams charge and why.`,
+        link: { text: "Our 2026 guide", href: "/blog/custom-software-development-cost-india" },
       },
-      { question: "Will it work in Arabic and connect to our other systems?", answer: "Yes. We design English and Arabic interfaces together, with proper right-to-left layouts, and connect portals to payment gateways, WhatsApp Business API, email and SMS, accounting software and your existing CRM wherever those systems offer an API." },
-      { question: "How long does it take, and who owns it?", answer: "It depends on the roles, workflows and integrations involved, so we scope a focused first version with you and put the timeline in writing before you commit; larger systems ship in phases. You own the source code and the data, hosted in your own cloud account." },
+      // push 25 (keywords.md IT-15): the India bridge as an FAQ, never a Dubai service page on .in (rule 4)
+      {
+        question: "Can you build software for a company in the UAE, Saudi Arabia or Qatar?",
+        answer:
+          "Yes. We designed the customs portal ZAJEL's clients use with Dubai Customs and supported its development, and we work UAE hours from our Calicut office, 90 minutes ahead of the UAE. Our guide to outsourcing software work from the UAE to India covers contracts, data rules, VAT and time zones.",
+        link: { text: "Our guide to outsourcing software work from the UAE to India", href: "/blog/outsource-software-development-india-uae" },
+      },
+      // push 25 (24a-11's line): SaaS and MVP, so the SaaS page keeps this page's link
+      {
+        question: "Can you help us launch a software product?",
+        answer:
+          "Yes. We scope a first version you can sell, an MVP, build it in two-week sprints and set up the analytics that show who uses it. Selling software of your own? We also make SaaS explainer videos from a product's own screens, like the ten we made for Xale.",
+        link: { text: "SaaS explainer videos", href: "/services/saas-explainer-videos" },
+      },
+      // push 25 (D64, D16-IT): the systems on this page run in English, so the Arabic interface is scoped, never promised
+      {
+        question: "Will it connect to our other systems, and can it work in Arabic?",
+        answer:
+          "It connects to payment gateways, the WhatsApp Business API, email and SMS, accounting software and your existing CRM wherever those offer an API. An Arabic interface with a proper right-to-left layout is scoped with a native Arabic writer before we quote; the systems on this page so far run in English.",
+      },
+      // push 25 (Critic, proof 15 and proof 11): it states our care price now, so no FAQPage markup
+      {
+        question: "How long does it take, and who owns it?",
+        answer: `A small internal tool usually takes 6 to 10 weeks and a portal about 12, from signed scope; larger systems ship in phases, with the timeline in writing before you commit. You own the source code and the data, hosted in your own cloud account, and a care plan from ${rsMonth("care-sw")} keeps it patched and backed up.`,
+      },
     ],
     relatedIndustries: ["education"],
     art: {
@@ -879,6 +1099,228 @@ export const services: Service[] = [
       palette: ["#0b1024", "#4cc9ff", "#f5f7ff"],
       headline: "Declaration status",
     },
+    // push 25 (IT plan §17.4.5 and §5.6: this page is the home of ZAJEL's customs portal and Clarix's CMS): Xale's web
+    // app and Clarix's CMS and admin panel, each as its case study publishes it. Critic (proof 1): the Branch Accounts
+    // dashboard is not a note here, and nothing new links /work/accounts-crm-dashboard, until G27c is answered
+    proofNotes: [
+      {
+        title: "Xale's web app",
+        body: "Built by the team behind Marketlube: one pipeline for a study abroad team, with one deal per university application, five-level access by stage, branch and field, a document vault for each student and a student portal to follow every application.",
+        label: "our own venture",
+        kind: "own",
+        href: "/case-studies/xale",
+      },
+      // the Clarix case study's "Website build" and "CMS & admin panel" chapters, reported by our team
+      {
+        title: "Clarix Education's CMS",
+        body: "A content API and CMS behind a Next.js front end, with an admin panel where Clarix's own team publishes thousands of college profiles and guides without touching code, and OTP login, saved lists, reviews and side-by-side comparison for students.",
+        label: "reported by our team",
+        kind: "client",
+        href: "/case-studies/clarix",
+      },
+    ],
+    // push 25: the software prices its cost FAQ prints, and the software and AI care plan, as Offers
+    priceIds: ["sw-portal", "sw-tool", "care-sw"],
+    // RELEASE_DAY (push 25): retitled "Custom Software & Web App Development in Calicut, Kerala" (nav "Custom Software &
+    // Web Apps"), the question H2, the capsule and intro without the ERP list, the Web applications deliverable, ERP
+    // systems pointing to its page, the cost, UAE, product and Arabic FAQs, our prices, Xale's web app and Clarix's CMS as notes
+    updated: "2026-10-09",
+  },
+  {
+    // Push 25 (IT plan §5.7 and §17.4.7; D55): custom ERPs, a module at a time: the money page the ERP, Odoo and Zoho
+    // posts point to. Indexable only while gates.ts serviceProof() counts 3 distinct proof subjects (`proofGate`; D54:
+    // our own builds count for service pages, never for city or market gates): ReelsBuddy's ERP (its case study and
+    // its note, counted once), our accounting software (its module names only: it stays private, is never named,
+    // linked or shown, and the Branch Accounts system on /work is neither counted nor linked until G27c) and Xale's
+    // CRM, ERP and HR modules (as our team reports them; no link, because xale.in and our Xale case study don't mention
+    // them: G27n). Exit test (D55; Critic, SEO 10): 90 days after Google indexes the page, fewer than 20 impressions in
+    // 28 days on the ERP query group (page-filtered) merges it into the software page with a 301. Never "AI" beside the
+    // quotation and invoice module (G27e); no Skymark claim on this page (G27d). At most 1,400 words (Critic, SEO 19)
+    slug: "erp-development",
+    name: "ERP Development",
+    pillar: "build",
+    icon: "Boxes",
+    tagline: "One system.",
+    short: "Custom ERPs for sales, projects, HR and accounts, built a module at a time.",
+    keyword: "custom ERP development company Kerala",
+    // Critic (SEO 10, proof 19): rule 2, the title names the H1's place; measured 49, so it renders on its own
+    title: "Custom ERP Development Company in Calicut, Kerala",
+    metaDescription:
+      "Custom ERP development company in Kerala: sales, projects, HR and accounts in one system, like the ERP ReelsBuddy runs on. Compare it with Odoo first.",
+    h1: "Custom ERP development company in Calicut, Kerala",
+    // Critic (SEO 2): the deliverables are the eight modules, and the intro says the first phase puts live the one that
+    // hurts most
+    includedTitle: "Which module should a custom ERP start with?",
+    summary: `Marketlube is a custom ERP development company in Calicut, Kerala, and a growth partner since 2022. We build ERPs a module at a time, from sales and projects to HR and accounts with branch-wise profit and loss, and a first module with its foundation starts from ${rs("erp-first")}. ReelsBuddy, a Marketlube company, runs its sales, production, HR and accounts on an ERP we built.`,
+    // P2 is the one owner of the founder's "AI-powered ERP and CRM solutions" (Critic, SEO 14); P3 tells ReelsBuddy's
+    // module list, here and on its case study only (rule 1)
+    intro: [
+      "Most growing firms run on Tally for the books, Excel for everything Tally doesn't do, and WhatsApp for the rest. Sales can't see what's been invoiced, accounts chase payments by phone, and each new branch adds another spreadsheet. A packaged ERP fixes some of that, then charges for every user you add and bends your process to fit its own.",
+      "We build the ERP around how your business already runs, a module at a time. The first phase lays the foundation every later module needs, users, roles, branches, an audit log and backups, and puts one module live; the next module is built only once that one is earning its keep. AI goes in where it saves real time: an assistant that answers questions from your own data, and voice agents that take a first call and hand over to a person, with a person approving anything that reaches a customer. That's what we mean by AI-powered ERP and CRM solutions.",
+      "The proof is software our own team built and runs. ReelsBuddy runs its leads and sales, production board, file sharing, HR and hiring, and accounts and auditing on our ERP, as a phone-first web app and a private mobile app for its team (reported by our team). Our team also built accounting software, whose modules you'll find below, and Xale CRM, built by the team behind Marketlube, has CRM, ERP and HR modules (as our team reports them). We aren't Odoo or Zoho partners: when a packaged ERP fits you better, we'll say so, and the questions below show when each one costs less.",
+    ].join("\n\n"),
+    deliverables: [
+      {
+        title: "Sales and CRM",
+        body: "Leads, pipeline, follow-ups and quotations in the same system as your accounts, so sales can see what's been invoiced and paid. For a CRM on its own, see custom CRM development.",
+        link: { text: "custom CRM development", href: "/services/crm-development" },
+      },
+      {
+        title: "Projects and tasks",
+        body: "Every won deal becomes a job with an owner, a deadline and its tasks. The ERP we built for ReelsBuddy gives every sold video a job ID and a deadline and flags what's overdue.",
+        link: { text: "The ERP we built for ReelsBuddy", href: "/case-studies/reelsbuddy" },
+      },
+      {
+        title: "Files and documents",
+        body: "File sharing and management by role, so contracts, briefs and delivery files live with the customer or job they belong to, not on someone's phone.",
+      },
+      // the count is the case study's dashboard read of 28 Sep 2026
+      {
+        title: "HR and hiring",
+        body: "Staff records, leave and attendance, a payroll export and a hiring pipeline. ReelsBuddy's ERP had handled 706 job applications by 28 September 2026, as its dashboard showed that day.",
+      },
+      // Critic (proof 1): the founder's module names only (8 Oct 2026, 23:58), never the software's name, layout or a
+      // link to /work/accounts-crm-dashboard until G27c; the audit log is ours to build, not a module he listed
+      {
+        title: "Accounts and audit trail",
+        body: "A daybook, ledgers, receivables with payment reminders, branch-wise profit and loss, assets, capital and liabilities, a budget planner and commission: the modules of the accounting software our team built, which stays private. In the ERPs we build, every entry also goes into an audit log you can read.",
+      },
+      // Critic (proof 2; G27e): never called AI until the founder confirms a model drafts them; this page is its home
+      {
+        title: "Quotations and invoices",
+        body: "Proposals and quotations made from the ERP's own data, for a person to check and send, and invoices raised automatically when a job is done, with your numbering and tax fields. Our team built this for ReelsBuddy, a Marketlube company (reported by our team).",
+      },
+      // Critic (proof 3: no Skymark claim here; SEO 2: one pointer to the voice builds' home, the AI page)
+      {
+        title: "AI on your ERP data",
+        body: "An assistant that answers questions from your own records in plain words, so a manager can ask for the overdue list or one branch's month without building a report. Voice agents and AI receptionists that take a first call are part of our AI automation work.",
+        link: { text: "AI automation work", href: "/services/ai-automation" },
+      },
+      // Critic (proof 5): we connect to a provider and never call ourselves one
+      {
+        title: "Integrations and e-invoicing",
+        body: "Payment gateways, the WhatsApp Business API, email and exports to Tally, plus connections to an Indian Invoice Registration Portal and, from 2027, the UAE Accredited Service Provider you choose. We connect to your provider; we aren't one, and your tax adviser confirms the set-up.",
+        link: { text: "the UAE Accredited Service Provider you choose", href: "/blog/uae-e-invoicing" },
+      },
+    ],
+    process: [
+      { title: "Map", body: "Every branch, approval, report and spreadsheet in the process, mapped with the people who run it." },
+      { title: "Foundation and first module", body: "Users, roles, branches, the audit log and backups, plus the module that hurts most today, live in 8 to 12 weeks." },
+      { title: "Live and earning", body: "That module runs on real work, with your team trained, before anything else is built." },
+      { title: "Next module", body: "Each further module, 4 to 8 weeks, sharing the same data so nothing is entered twice." },
+      { title: "Improve", body: "Reports, AI and automations added where the logs show time being lost." },
+    ],
+    // targets we hold ourselves to, never client results
+    outcomes: [
+      { value: "1 module", label: "live and earning before the next is built" },
+      { value: "Every entry", label: "in an audit log you can read" },
+      { value: "100%", label: "of the code and data in your name" },
+    ],
+    // none until the founder confirms the stacks (G27h); no industry is claimed
+    tools: [],
+    faqs: [
+      // Critic (SEO 2, proof 15): our prices, opened by this service's own cost driver; a pitch answer, no FAQPage.
+      // Push 25 final pass: the care plan's own figures (the page's JSON-LD offers them), since "support at 15 to 20%
+      // of the build a year" alone sat below its ₹10,000-a-month floor on a small build
+      {
+        question: "What does a custom ERP cost with us?",
+        answer: `The number of modules and how much data moves in from Tally or Excel set the price. A first module with the foundation every later module needs, users, roles, branches, an audit log and backups, starts from ${rs("erp-first")}, each further module from ${rs("erp-module")}, and four to six linked modules with data migration from ${rs("erp-suite")}; quotations and automatic invoices on your data, as one module, start from ${rs("docs-auto")}. In the UAE: ${gulf("erp-first")}, ${gulf("erp-module")}, ${gulf("erp-suite")} and ${gulf("docs-auto")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and our care plan starts ${fromLine("care-sw")}; on larger builds it typically runs at 15 to 20% of the build a year. The first module takes 8 to 12 weeks; four to six modules, 5 to 8 months in phases.`,
+        link: { text: `starts from ${rs("erp-first")}`, href: "/pricing" },
+      },
+      // Critic (proof 8, SEO 5): the break-even build in one sentence; B14 has the sums. Odoo's India price list as
+      // odoo.com/pricing shows it from India, read 9 Oct 2026, 08:16 IST: Standard ₹725 a user a month billed yearly
+      // (₹580 for 12 months for initial users; ₹950 monthly), Custom ₹1,350 (₹1,080; ₹1,690 monthly). Break-even at 50
+      // users ₹11.7 to 14 lakh (IT plan §15.3). At 10 users "most" plans (push 25 final pass): Zoho One Flexible breaks
+      // even at ₹6.75 to 7.45 lakh, above two modules with us (B14's table). A neutral, dated comparison: FAQPage
+      {
+        question: "Custom ERP or Odoo: which costs less?",
+        answer:
+          "It depends on your team size and on what the build costs. On Odoo's India price list (read 9 Oct 2026), Standard costs ₹725 a user a month and Custom ₹1,350, billed yearly, with a lower price in the first year for initial users. At 10 users most Odoo and Zoho plans cost less than any custom build. At 50 users a custom ERP costs less than Odoo Custom's three-year licences only if its build comes in under about ₹12 to 14 lakh, with hosting and support, and Odoo Standard stays cheaper on cost alone. Our comparison shows the working for Odoo, Zoho and Tally.",
+        link: { text: "Our comparison", href: "/blog/custom-erp-vs-odoo-zoho" },
+        informational: true,
+      },
+      {
+        question: "Are you an Odoo or Zoho partner?",
+        answer:
+          "No. We aren't partners, resellers or certified implementers of Odoo or Zoho. We build custom systems, and when Odoo or Zoho fits your team better, we'll say so.",
+      },
+      // Critic (SEO 13): replaces the glossary post IT30; neutral, so FAQPage
+      {
+        question: "What is an ERP, in plain words?",
+        answer:
+          "An ERP is one system that holds the records your teams now keep apart: leads and sales, jobs and projects, staff, and the accounts. Because they share one database, a sale becomes a job, the job becomes an invoice, and the invoice reaches the books without anyone typing it twice. Packaged ERPs such as Odoo or Zoho sell those modules by the user; a custom ERP builds only the modules you need, around how you already work.",
+        informational: true,
+      },
+      // Critic (proof 5): explains the rules, never "Yes.". Read 9 Oct 2026: GSTN's e-invoice overview (IITF 2025
+      // leaflet, gstn.org.in: aggregate turnover above ₹5 crore in any year since 2017-18, from 1 August 2023; worded as
+      // Notification 10/2023 words it, "exceeds", as in B14 and IT2, push 25 final pass; B2B
+      // invoices, credit and debit notes, exports and SEZ supplies, so "each business-to-business invoice", not every
+      // invoice); the UAE Ministry of Finance's Ministerial Decision No. 244 of 2025, Article 5 (implement by 1 January
+      // 2027 at AED 50 million or more, by 1 July 2027 below it, government entities by 1 October 2027; business-to-
+      // consumer transactions outside until a further decision), with Decision No. 66 of 2026 moving only the large
+      // group's provider deadline to 30 October 2026 (mof.gov.ae news, 10 May 2026). A regulation answer: FAQPage
+      {
+        question: "What do GST, UAE VAT and e-invoicing rules ask of an ERP?",
+        answer:
+          "Invoices need your GSTIN or TRN, the tax fields and a numbering series, and larger businesses must send them electronically. In India, businesses whose aggregate turnover exceeds ₹5 crore report each business-to-business invoice to an Invoice Registration Portal (since 1 August 2023). In the UAE, businesses with revenue of AED 50 million or more must go live with an Accredited Service Provider by 1 January 2027, other businesses by 1 July 2027 and government entities by 1 October 2027; sales only to consumers stay outside the system for now (Ministry of Finance, read 9 Oct 2026). We build the invoice data and the connection to the provider you choose; we aren't a provider, the invoicing we've built so far runs in India, and your tax adviser should confirm the set-up. Our UAE e-invoicing guide has the full timeline.",
+        link: { text: "Our UAE e-invoicing guide", href: "/blog/uae-e-invoicing" },
+        informational: true,
+      },
+      // moved from the software page (push 25), answer and link unchanged: a hiring question, so no markup, as before
+      {
+        question: "Can you add AI to the ERP we already run?",
+        answer: "Often, yes, if it has an API or an export we can read: an assistant that answers questions from its data, reports you can ask for in plain words, or rules drafted from plain language that a person checks and saves. Xale AI, which our team built, already does this inside a CRM, in Malayalam or English. Our guide to AI in ERP covers what Odoo, Zoho Books, Tally and Business Central now ship themselves.",
+        link: { text: "Our guide to AI in ERP", href: "/blog/ai-in-erp" },
+      },
+      {
+        question: "Can you move us off Tally or Excel?",
+        answer:
+          "Yes. We map your ledgers, customers, items and open balances, import them into the new system and run both side by side for a closing period, so nothing is lost and your accountant can check the numbers before you switch. Migration from one source is part of the four-to-six-module build; more sources are scoped in your quote.",
+      },
+      {
+        question: "Who owns the ERP and the data?",
+        answer:
+          "You do. The source code and the data are yours, hosted in your company's own cloud account, with our access documented and removable at any time. There are no per-user licence fees to us.",
+      },
+    ],
+    relatedIndustries: [],
+    // the labelled sample screen in the hero art slot (src/components/art/SampleScreen.tsx)
+    art: { type: "sample" },
+    proofGate: true,
+    // Critic (proof 6): three distinct subjects, each counted once (EXPECTED_PROOF in scripts/seo-lint.mjs)
+    proofNotes: [
+      {
+        title: "ReelsBuddy's ERP",
+        body: "Leads and sales, the production board, file sharing, HR and hiring, and accounts and auditing in one phone-first web app, with a private mobile app for its team. Its dashboards showed 5,408 leads handled, 3,775 videos on sold deals and 706 job applications on 28 September 2026.",
+        label: "our own venture",
+        kind: "own",
+        // counted once with the case study, which lists this service (case-studies.ts)
+        href: "/case-studies/reelsbuddy",
+      },
+      // Critic (proof 1): no link, no name, no screen until G27c
+      {
+        title: "Our accounting software",
+        body: "The accounting software our team built, with the modules listed under Accounts and audit trail. It stays private, so it's described, not shown.",
+        label: "reported by our team",
+        kind: "own",
+      },
+      // the founder, 8 Oct 2026, 23:50; G27n asks whether they are in the product Xale sells
+      {
+        title: "Xale's CRM, ERP and HR modules",
+        body: "Xale CRM, made by Xale Private Limited and built by the team behind Marketlube, has CRM, ERP and HR modules, as our team reports them.",
+        label: "reported by our team",
+        kind: "own",
+      },
+    ],
+    // IT plan §17.6 (cut 1): designed fresh for this page with a generic navigation, never our accounting software's
+    // module sequence or layout (Critic, proof 1); the hero text stays the LCP (Critic, SEO 19)
+    sample: sample("erp-ai-accounting.webp", {
+      alt: "Sample screen: an AI accounting dashboard with receivables due this week, profit and loss by branch and an assistant answering a question about overdue payments. Made-up data.",
+      frame: "mac",
+      placement: "hero",
+    }),
+    priceIds: ["erp-first", "erp-module", "erp-suite", "docs-auto", "care-sw"],
+    updated: "2026-10-09", // RELEASE_DAY (push 25): the page goes live
   },
   {
     // Release 16 (founder, 4 Oct 2026: "for ai workflow, we dont have any proof, but our xale is ai powered ...
@@ -896,9 +1338,12 @@ export const services: Service[] = [
     short: "Workflows that do the routine work, with AI where it pays.",
     keyword: "AI automation company Kerala",
     title: "AI Automation Company in Calicut, Kerala",
+    // push 25 (IT plan §5.8): this page is the home of the voice builds, so they lead the meta
     metaDescription:
-      "AI automation company in Calicut, Kerala: lead, WhatsApp and back-office workflows, and AI on your own data, from the team that built Xale CRM. Let's talk.",
+      "AI automation company in Calicut, Kerala: workflows, WhatsApp bots, AI voice agents and receptionists, from the team that built Xale CRM. Let's talk.",
     h1: "AI automation company in Calicut, Kerala",
+    // push 25 (keywords.md IT-8: this page owns "ai development company"; Critic, SEO 2: a shape no sibling uses)
+    includedTitle: "Which jobs can an AI development company in Kerala take off your team?",
     // "AI workflows" and "agency" once each in plain copy for the founder's "ai workflow building agency in
     // calicut" (no autocomplete demand; the title and H1 keep the Kerala phrasing people type)
     summary:
@@ -927,7 +1372,9 @@ export const services: Service[] = [
       {
         title: "Back-office workflows",
         body: "Queues, flags, job numbers and summaries that move work along without a spreadsheet. The ERP we built for ReelsBuddy gives every sold video a job ID and a deadline, flags what's overdue and shares WhatsApp-ready summaries.",
-        link: { text: "The ERP we built for ReelsBuddy", href: "/case-studies/reelsbuddy" },
+        // push 25 (IT plan §5 rule 1, §5.7 "Links in", §17.13): ReelsBuddy's ERP is named here in one sentence and
+        // linked to its home, the ERP page (the case study stays linked from this page's proof row)
+        link: { text: "The ERP we built for ReelsBuddy", href: "/services/erp-development" },
       },
       { title: "Logs, retries and approvals", body: "Every automated action logged in plain English and retried when it fails, as Xale's 26 automation actions are, and a person approving anything AI drafts before it runs or reaches a customer." },
       { title: "WhatsApp automations, with a person taking over", body: "Updates, reminders and replies sent on the official WhatsApp Business API, with a person stepping in from a shared inbox whenever a chat needs one. When a counsellor marks an offer letter received, Xale messages the student on WhatsApp and email by itself." },
@@ -935,6 +1382,15 @@ export const services: Service[] = [
         title: "Leads between your tools",
         body: "Enquiries from ads, forms, sheets and WhatsApp moved into the CRM you already use, with their campaign attached, so nobody copies a lead from one app to another. The admissions page we built for DiYES International sends each enquiry to the school's CRM tagged with its campaign and grade. Assigning and following up those leads inside the CRM is part of our custom CRM development.",
         link: { text: "custom CRM development", href: "/services/crm-development" },
+      },
+      // push 25 (IT plan §17.4.6; Critic, SEO 2: this page is the home of the voice builds). Xale's telecaller in
+      // xale.in's own words ("an AI voice agent built into Xale CRM ... it runs the call in Malayalam or English",
+      // xale.in/ai-telecaller, read 9 Oct 2026, 08:15 IST); Skymark's receptionist in the founder's verb ("we have in
+      // place for"; D66, Critic, proof 3: never "built for Skymark" until G27d); the rules line (Critic, proof 14)
+      {
+        title: "AI voice agents and receptionists",
+        body: "An AI that takes a first call or answers incoming ones, says up front that it is an AI, writes the note and the callback, and hands the caller to a person when asked. Xale's telecaller is an AI voice agent built into Xale CRM that runs the call in Malayalam or English, as xale.in describes it, and we have an AI receptionist in place for Skymark Education (reported by our team). AI calls to customers in India fall under TRAI's rules on commercial calls and the DPDP Act's consent rules, so each call flow's consent and recording settings are agreed with you before it goes live.",
+        link: { text: "an AI voice agent built into Xale CRM", href: "https://www.xale.in/ai-telecaller" },
       },
     ],
     process: [
@@ -955,6 +1411,13 @@ export const services: Service[] = [
     faqs: [
       // the agency twin of the AI video page's choosing question: our answers are the page's own promises
       { question: "What should you ask an AI automation agency before you hire one?", answer: "Ask to see a workflow running with its logs, not a demo; who approves what the AI writes for your customers; whose name the WhatsApp Business account, the CRM and the other tools are in; whether Malayalam is tested on your own messages and calls; and whether one workflow is piloted on real work before the rest are built. Our answers: every run is logged in plain English, a person approves anything AI writes for a customer, what we build runs in accounts in your company's name, every Malayalam workflow is tested on your own messages and calls, and one workflow goes live first." },
+      // push 25 (IT plan §17.4.6; Critic, SEO 2 and proof 15): replaces 24a-11's "we don't publish our own fees". Our
+      // prices, opened by this service's own cost driver (whether a step needs AI at all); a pitch answer, no FAQPage
+      {
+        question: "What does AI automation cost with you?",
+        answer: `Whether a step needs AI at all sets the price: rules are cheap, and each AI step, voice flow or data source adds testing on your own messages and calls. A logged workflow starts from ${rs("ai-workflow")}, a workflow with an AI step and an approval screen from ${rs("ai-step")}, a WhatsApp chatbot from ${rs("ai-whatsapp")}, an assistant that answers from your own data from ${rs("ai-assistant")}, and an AI voice agent or receptionist, one call flow in English or Malayalam, from ${rs("ai-voice")} plus a 30-day pilot on real calls. In the UAE: ${gulf("ai-workflow")}, ${gulfNum("ai-step")}, ${gulfNum("ai-whatsapp")}, ${gulfNum("ai-assistant")} and ${gulfNum("ai-voice")}. ${TAX} Messages, call minutes and model usage are billed at cost, in your accounts. Our cost guide compares other sellers' published prices.`,
+        link: { text: "Our cost guide", href: "/blog/ai-automation-cost-india" },
+      },
       { question: "Who owns the automations and the data?", answer: "You do. What we build for you runs in accounts in your company's name, from your WhatsApp Business account to your CRM and cloud, and you get the logs and a written note on how each workflow works. If you run Xale CRM, its automations and Xale AI come with Xale's own subscription, from Xale Private Limited." },
       // an AI that talks to customers (Xale's telecaller) can't wait for approval line by line: it discloses and hands over
       { question: "How does a person stay in control?", answer: "Rules run on their own and every run is logged in plain English, so anyone can see what ran and why. Anything AI writes for a customer, a reply, a message or a status change, waits for a person to approve it. An AI that speaks to customers, like Xale's telecaller, says up front that it is an AI and hands over to a person when asked, and an assistant answers only from data the person asking is allowed to see." },
@@ -967,9 +1430,10 @@ export const services: Service[] = [
         link: { text: "Book it on his page", href: "/people/althameem-ali#topic-ai" },
       },
       { question: "What do you need from us?", answer: "An hour with the people who do the work today, admin access to the tools involved (your WhatsApp Business account, CRM, sheets or ERP) and a few real examples of the messages, forms and reports the workflow handles. If your data is sensitive, we build on a test copy first." },
+      // push 25 (IT plan §17.4.6): names the voice agent and the AI receptionist, this page's own builds
       {
         question: "Do you build AI agents and chatbots?",
-        answer: "Yes, where a rule can't do the job: an assistant that answers from your own data, drafts automation rules for a person to save, or takes a call once someone on your team hands over the phone and then passes the caller to a person, as Xale AI does. Most businesses get more from reliable rules first; our guide to AI agents for business explains when an agent is worth it.",
+        answer: "Yes, where a rule can't do the job: an assistant that answers from your own data, a voice agent or AI receptionist that takes a first call and hands over to a person, or rules drafted from plain words for a person to save, as Xale AI does. Most businesses get more from reliable rules first; our guide to AI agents for business explains when an agent is worth it.",
         link: { text: "our guide to AI agents for business", href: "/blog/ai-agents-for-business" },
       },
     ],
@@ -982,28 +1446,71 @@ export const services: Service[] = [
       palette: ["#0b0d12", "#ff5b4a", "#f1ece2"],
       headline: "Every run logged",
     },
+    // push 25 (IT plan §17.4.6; Critic, proof 3): the receptionist's home, under "Also from our team", with no link until
+    // G27d and never counted (this page has no proofGate). Skymark's six offices are its case study's own fact.
+    // Critic (proof 2): revision 1's ReelsBuddy proposal-maker note is gone (not AI proof until G27e)
+    proofNotes: [
+      {
+        title: "An AI receptionist for Skymark Education",
+        body: "We have an AI receptionist in place for Skymark Education, a study abroad consultancy with six offices across Kerala.",
+        label: "reported by our team",
+        kind: "client",
+      },
+    ],
+    // push 25: the five AI prices its cost FAQ prints, as Offers (Critic, proof 2: the quotation module is the ERP page's)
+    priceIds: ["ai-workflow", "ai-step", "ai-whatsapp", "ai-assistant", "ai-voice"],
+    // push 25, cut 2 (IT plan §17.6; Critic, proof 2 and SEO 19): an approval screen for an AI step, under "Work that
+    // proves it.", never the hero
+    sample: sample("ai-step-approval.webp", {
+      alt: "Sample screen: AI-sorted enquiries and drafted replies waiting for a person to approve them, with the run log. Made-up data.",
+      frame: "mac",
+      placement: "proof",
+    }),
+    // RELEASE_DAY (push 25): the meta with the voice builds, the question H2, the voice agents and receptionists
+    // deliverable, the cost FAQ with our prices, the agents FAQ naming them, Skymark's receptionist as a note, the sample
+    updated: "2026-10-09",
   },
   {
+    // Push 25 (IT plan §5.9 and §17.4.8; D22, settled 8 Oct 2026: "dont question it"): opened. What ungates it is the
+    // proof described on the page, three app builds with their labels, each counted once (Critic, proof 6 and 10):
+    // Xale's Android app in xale.in's own words, ReelsBuddy's web app and private team app (not public, so described,
+    // never shown), and the ZAJEL app, which counts for its published development support (UI design alone is not app
+    // development). Indexable only while gates.ts serviceProof() counts 3 distinct subjects (proofGate; D54, D67).
+    // Never "in daily use by Xale's customers" (no source says it) and no "App Store" for ZAJEL's app (Reviser: our
+    // case study shows its Google Play listing)
     slug: "app-development",
     name: "App Development",
     pillar: "build",
     icon: "Smartphone",
     tagline: "Apps.",
     short: "Web and mobile apps built around how your business runs.",
-    keyword: "mobile app development company Calicut",
-    title: "Mobile App Development Company in Calicut",
+    // Kerala 100 to 1K; the Calicut wording is 10 to 100 (keywords.md), so the keyword names Kerala and the title both
+    keyword: "mobile app development company Kerala",
+    // measured 49: it renders on its own
+    title: "Mobile App Development Company in Calicut, Kerala",
     metaDescription:
-      "Mobile app development company in Calicut building Flutter, React Native and web apps for bookings, field teams and customer portals, built around how you run.",
-    h1: "Mobile app development company in Calicut",
+      "Mobile app development company in Calicut, Kerala: Android and iOS apps from the team behind Xale's Android app and ReelsBuddy's team app. Talk to us.",
+    h1: "Mobile app development company in Calicut, Kerala",
+    // Critic (SEO 2): the title and H1 carry the phrase; the deliverables answer it (the admin dashboard, APIs, store
+    // launch and support)
+    includedTitle: "What does an app need besides the screens on your phone?",
     summary:
-      "Marketlube designs and builds web and mobile apps in Calicut, Kerala, for businesses across India and the GCC: booking apps, field-team tools, customer portals and internal software. We build cross-platform with Flutter or React Native, or as Next.js web apps and PWAs when an app-store listing isn't needed.",
+      "Marketlube designs and builds mobile and web apps in Calicut, Kerala, for businesses across India and the GCC. Our team built Xale's Android app for counsellors and ReelsBuddy's web app and private team app, and designed the ZAJEL app for a Dubai courier while supporting its development.",
+    // P4 (Critic, proof 10): xale.in's own words for Xale's app (xale.in, read 9 Oct 2026, 08:15 IST: "The Xale Android
+    // app syncs each call from the counsellor's own phone to the right lead with direction, duration and outcome");
+    // ReelsBuddy's module list stays on the ERP page (Critic, proof 13 and SEO 2)
     intro:
-      "Most businesses don't need another app on the store. They need the job done with fewer calls, spreadsheets and WhatsApp forwards. Bookings taken by phone, field staff reporting by voice note, customers chasing order status: that's where software pays for itself.\n\nWe start from operations, not features. We map how work actually moves through your business, find the steps that waste the most time, and design the smallest app that removes them. Often that's a mobile app for customers or field teams plus a web dashboard for the office, sharing one back-end.\n\nFor iOS and Android we build cross-platform with Flutter or React Native, so one codebase serves both. When a web app or PWA does the job, we'll say so, because it's faster to ship and easier to update. As a custom software development partner in Kerala for teams from Calicut to Dubai, we keep scope honest: a focused first version, real-world use, then the next release.",
+      "Most businesses don't need another app on the store. They need the job done with fewer calls, spreadsheets and WhatsApp forwards. Bookings taken by phone, field staff reporting by voice note, customers chasing order status: that's where software pays for itself.\n\nWe start from operations, not features. We map how work actually moves through your business, find the steps that waste the most time, and design the smallest app that removes them. Often that's a mobile app for customers or field teams plus a web dashboard for the office, sharing one back-end.\n\nFor iOS and Android we build cross-platform with Flutter or React Native, so one codebase serves both. When a web app or PWA does the job, we'll say so, because it's faster to ship and easier to update. As a custom software development partner in Kerala for teams from Calicut to Dubai, we keep scope honest: a focused first version, real-world use, then the next release.\n\nApps we've built run real businesses. Xale's Android app, built by the team behind Marketlube, “syncs each call from the counsellor's own phone to the right lead with direction, duration and outcome”, as xale.in describes it. ReelsBuddy, a Marketlube company, runs its team on a web app and a private mobile app our team built on its ERP; they aren't public, so we describe them rather than show them. For ZAJEL we designed the app its customers use for booking, tracking and delivery changes, and supported its development; it's public on Google Play.",
     deliverables: [
       { title: "Product scoping", body: "Workflow mapping, feature priorities and a costed first-version plan before any design starts." },
       { title: "Flutter & React Native apps", body: "One cross-platform codebase for iOS and Android, with native modules where performance counts." },
       { title: "Web apps & PWAs", body: "Next.js web apps and installable PWAs for portals and tools that don't need an app store." },
-      { title: "Admin dashboards", body: "The office side for managing bookings, orders, users, content and reports, built alongside the app." },
+      // push 25 (IT plan §17.4.8): the office side ReelsBuddy's team app has, linked to its home
+      {
+        title: "Admin dashboards",
+        body: "The office side for managing bookings, orders, users, content and reports, built alongside the app, as ReelsBuddy's team app has.",
+        link: { text: "ReelsBuddy's team app", href: "/case-studies/reelsbuddy" },
+      },
       { title: "APIs & integrations", body: "Payments, WhatsApp, maps, SMS, accounting and your existing CRM, connected through clean APIs." },
       { title: "Launch & support", body: "App Store and Play Store submission, crash monitoring, OS updates and a support plan after launch." },
     ],
@@ -1021,25 +1528,74 @@ export const services: Service[] = [
     ],
     tools: ["Flutter", "React Native", "Next.js", "Firebase", "Node.js", "PostgreSQL", "App Store Connect", "Google Play Console"],
     faqs: [
-      { question: "How much does app development cost in Kerala?", answer: "A focused first version with one app and an admin dashboard typically costs ₹4–12 lakh, depending on features and integrations. For Dubai and GCC businesses, most first versions fall between AED 20,000 and AED 60,000. You get a written scope and quote before you commit.", informational: true },
+      // push 25 (IT plan §17.4.8; Critic, SEO 2, SEO 4 and proof 15): was "How much does app development cost in
+      // Kerala?". Our price, opened by this service's own cost driver (what sits behind the screens); a pitch answer,
+      // so no FAQPage markup. IT1 is plain text until its day
+      {
+        question: "What does an app cost with us?",
+        answer: `Most of an app's price sits behind the screens: the admin dashboard, payments, maps and offline sync. One app on Android and iOS from one codebase, with an admin dashboard, starts from ${rs("app")}; in the UAE from ${gulf("app")} (the same figure in QAR or SAR). ${TAX} A second app for drivers or vendors is scoped in your quote, and the App Store and Play Store fees are paid in your company's name. A focused first version takes 10 to 16 weeks from signed scope to store launch. Our app cost guide breaks it down by feature.`,
+        link: { text: "Our app cost guide", href: "/blog/app-development-cost-india" },
+      },
       { question: "Flutter or React Native?", answer: "Both build iOS and Android apps from one codebase. Flutter gives very consistent UI and strong performance; React Native shares more with web code and suits teams already using React. We recommend one per project, based on features, integrations and who will maintain it.", informational: true },
       { question: "Do we need a native app, or would a web app work?", answer: "Often a web app or PWA is enough: it's faster to build, updated instantly and free of store approvals. You need a store app for heavy offline use, frequent push notifications or deep device features like Bluetooth or background location. We'll give you an honest recommendation.", informational: true },
       { question: "How long does it take to build an app?", answer: "A focused first version usually takes 10–16 weeks from signed scope to store launch, including design, testing and store review. Larger platforms are delivered in phases.", informational: true },
       { question: "Who owns the app and the code?", answer: "You do. The source code, App Store and Play Store developer accounts, and cloud hosting are all set up in your company's name." },
-      { question: "Do you maintain the app after launch?", answer: "Yes, through a monthly support plan covering OS updates, bug fixes, monitoring and small improvements. Or we hand documented code over to your in-house team." },
+      // push 25 (Critic, proof 11): the software and AI care plan at B11's own floor
+      {
+        question: "Do you maintain the app after launch?",
+        answer: `Yes, through a care plan ${fromLine("care-sw")}, covering OS updates, bug fixes, monitoring and small improvements, or we hand documented code over to your in-house team.`,
+      },
+      // push 25 (Critic, proof 10 and SEO 19; Reviser): what can be seen, and what can't, with each app's label
+      {
+        question: "Can we see apps you've built?",
+        answer:
+          "Partly. Xale's Android app is part of Xale CRM, as xale.in describes it, and our Xale case study covers it. ReelsBuddy's apps are private to its team, so we describe them rather than show them. ZAJEL's app is public on Google Play; our part was its interface design and development support.",
+        link: { text: "our Xale case study", href: "/case-studies/xale" },
+      },
     ],
     relatedIndustries: ["education"],
-    // Gated (SEO-KEYWORDS §1.2, BRIEF A11, EXECUTION-PLAN D3): noindex, out of
-    // the sitemap, nav, footer and llms.txt until the gate below is met.
-    indexable: false,
-    gateNote: "Needs 2 shipped apps with store links",
-    art: {
-      type: "mock",
-      variant: "phones",
-      brand: "Marketlube Apps",
-      palette: ["#0b1024", "#3a63ff", "#f5f7ff"],
-      headline: "Book in two taps",
-    },
+    // the labelled sample screens in the hero art slot (src/components/art/SampleScreen.tsx)
+    art: { type: "sample" },
+    proofGate: true,
+    // Critic (proof 6): three distinct subjects, each counted once with its case study (EXPECTED_PROOF in seo-lint)
+    proofNotes: [
+      // Critic (proof 10): xale.in's words, read 9 Oct 2026, 08:15 IST (the home page's call recording section)
+      {
+        title: "Xale's Android app",
+        body: "The Xale Android app syncs each call from the counsellor's own phone to the right lead with direction, duration and outcome, no per-minute charges, and attaches the phone's own recording.",
+        label: "as xale.in describes it",
+        kind: "own",
+        href: "/case-studies/xale",
+      },
+      // Critic (proof 13): no module list here; its home is the ERP page
+      {
+        title: "ReelsBuddy's web app and team app",
+        body: "A web app and a private mobile app for ReelsBuddy's team, both on the ERP our team built. Not public, so described, not shown; its modules are on our ERP page.",
+        label: "reported by our team",
+        kind: "own",
+        href: "/case-studies/reelsbuddy",
+      },
+      {
+        title: "The ZAJEL app",
+        body: "We designed the app's interface for booking, tracking and delivery changes, and supported its development.",
+        label: "reported by our team",
+        kind: "client",
+        href: "/case-studies/zajel",
+      },
+    ],
+    // IT plan §17.6 (cut 1): a sample field-sales app, two phone screens in front of its admin view on a laptop; the
+    // hero text stays the LCP (Critic, SEO 19). The phones repeat what the alt already says, so they carry none
+    sample: sample("app-field-sales.webp", {
+      alt: "Sample screen: a field-sales app on a phone and its admin dashboard. Made-up data.",
+      frame: "mac+phone",
+      placement: "hero",
+      phones: ["/samples/app-field-sales-visits.webp", "/samples/app-field-sales-order.webp"],
+    }),
+    priceIds: ["app", "care-sw"],
+    // RELEASE_DAY (push 25): opened (D22: the three app builds described, counted once each), retitled for Calicut,
+    // Kerala, the question H2, the capsule and intro with the apps our team built, the cost, care and "Can we see apps
+    // you've built?" FAQs, the sample screens
+    updated: "2026-10-09",
   },
   {
     slug: "it-support",
@@ -1049,12 +1605,17 @@ export const services: Service[] = [
     tagline: "Sorted.",
     short: "Email, devices, backups and a helpdesk for growing teams.",
     keyword: "IT support services Kerala",
+    // Push 25 (IT plan §5.10, D57; rule 4) planned "IT Support & Managed Services in Calicut, Kerala" on a condition: the
+    // page's own Search Console row with under 20 impressions and no top-10 position in 28 days. It fails: Search
+    // Console showed the page at position 6.0 (1 impression, 2 to 6 Oct 2026; IT plan inventory.md). So the title, H1
+    // and meta stay as live until the 2 Nov re-check (L6, SEO-KEYWORDS §1.2), and the rest of the upgrade ships
     title: "IT Support & Managed Services in Kerala & UAE",
     metaDescription:
       "IT support and managed services for small teams in Kerala and the UAE: devices, Google Workspace, Microsoft 365, email, backups, security and a helpdesk.",
     h1: "IT support & managed services in Kerala & UAE",
-    summary:
-      "Marketlube provides IT support and managed services from Calicut, Kerala, for small and mid-sized teams in Kerala and the UAE. We set up and look after devices and office networks, Google Workspace or Microsoft 365, business email and domains, backups and security basics, and run a helpdesk for day-to-day problems, with every account kept in your company's name.",
+    // push 25 (IT plan §17.4.9): the plan's price from prices.ts (it-support). The question H2 waits to 2 Nov, with this
+    // page's own Search Console row read first (SpiderWorks L6)
+    summary: `Marketlube provides IT support and managed services from Calicut, Kerala, for small and mid-sized teams: devices and office networks, Google Workspace or Microsoft 365, business email and domains, backups, security basics and a helpdesk, with every account in your company's name. Plans start from ${rsMonth("it-support")} for up to 10 users, and we already support a Dubai team on UAE hours.`,
     intro:
       "Most small businesses don't have an IT department; they have the one colleague who's good with computers. That works until email stops, a laptop dies with the only copy of the accounts, or someone who left last year still has the admin password.\n\nWe take that job on properly. We set up and look after laptops, phones, printers and office Wi-Fi; run Google Workspace or Microsoft 365, business email and domains; switch on backups and security basics; and give your team one place to ask for help. Everything is written down: which devices you own, which accounts exist, who has admin access and when the domain renews.\n\nWe support teams in Kerala and in the UAE, working UAE hours for Gulf clients from our Calicut office. It's the same team that builds websites, portals and CRMs, so the systems behind your marketing and operations are looked after by people who know how they fit together. For Evergreen, a furniture maker whose videos, social media and ads we also handled, we set up Google Workspace.",
     deliverables: [
@@ -1085,6 +1646,13 @@ export const services: Service[] = [
       { question: "Google Workspace or Microsoft 365: which should we use?", answer: "Workspace suits teams that live in the browser, Gmail and shared docs. Microsoft 365 suits teams that rely on the Excel and Word desktop apps, Teams or Windows device management. We'll recommend one based on how you work, then set it up or migrate you to it.", informational: true },
       { question: "Can you move our email without losing messages?", answer: "Yes. We plan the move, copy existing mailboxes, switch DNS records on a quiet day and set up SPF, DKIM and DMARC so your mail doesn't land in spam. Staff keep their old email, and nobody has to rebuild their inbox by hand." },
       { question: "Who owns the accounts and licences?", answer: "Your company does. Domains, Workspace or 365 accounts, licences and admin access are registered in your name and bought directly from Google, Microsoft or your vendor, with our access documented and removable at any time. You're never locked in to us." },
+      // push 25 (IT plan §17.4.9; Critic, SEO 2, proof 15 and proof 12): our plan's price, opened by this service's own
+      // cost driver (users and on-site work); a pitch answer, so no FAQPage markup. "A monthly report" waits for G27o
+      {
+        question: "What does IT support cost with us?",
+        answer: `The number of users and how much on-site work you need set the price. Plans start from ${rsMonth("it-support")} for up to 10 users, plus ${rsExtra("it-support")} a month for each extra user, covering the helpdesk, Google Workspace or Microsoft 365 administration, email security and backups; on-site visits in Calicut are agreed in the plan. In the UAE, plans start from ${gulfMonth("it-support")} for 10 users. ${TAX} Licences and hardware are bought in your company's name and billed separately.`,
+        link: { text: `Plans start from ${rsMonth("it-support")}`, href: "/pricing" },
+      },
     ],
     relatedIndustries: ["construction-interiors"],
     art: {
@@ -1094,6 +1662,11 @@ export const services: Service[] = [
       palette: ["#0b1024", "#3cd282", "#f5f7ff"],
       headline: "Backups checked",
     },
+    // push 25: the plan this page prints, as Offers (INR and AED, a month)
+    priceIds: ["it-support"],
+    // RELEASE_DAY (push 25): the capsule with the plan's price, the cost FAQ (the title, H1 and meta as live: D57's
+    // condition failed)
+    updated: "2026-10-09",
   },
 ];
 

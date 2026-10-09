@@ -1,7 +1,7 @@
 ---
 title: "Social Media Marketing for Educational Institutions"
 description: "Social media marketing for educational institutions in Kerala: reels that answer one question, in Malayalam and English, paid and organic, for any institution."
-date: "2099-01-01" # E11, push 23: held. Built complete; it ships only if the 9 Oct Google read of its keyword shows mostly guides (spec §3.5). Then the release lead sets RELEASE_DAY (2026-10-10, the day E7 to E10 go public, EQ-13) here and in SEO-BLOG-PLAN; until then every link to it shows as plain text
+date: "2026-10-10" # E11, push 23: RELEASE_DAY; it goes public with E7 to E10 (EQ-13): the 9 Oct Google read of its keyword showed mostly guides on page 1 (spec §3.5; docs/research/education-segments-2026-10-08/cowork-2026-10-09/DECISIONS.md)
 category: "playbooks"
 tags: ["education", "social-media", "instagram", "reels", "kerala"]
 keyword: "social media marketing for educational institutions"

@@ -6,6 +6,7 @@
  */
 import type { MediaKey } from "@/content/media";
 import type { CaseStudySlug } from "@/content/case-studies";
+import type { PriceId } from "@/content/prices";
 
 /* ———————————————————————— Taxonomies ———————————————————————— */
 
@@ -29,6 +30,8 @@ export type ServiceSlug =
   | "crm-development"
   // A10: renamed from "portal-development" before launch (next.config 308s the old path)
   | "custom-software-development"
+  // Push 25 (IT plan §5.7, D55): custom ERPs, a module at a time; indexable at 3 distinct proof subjects (proofGate)
+  | "erp-development"
   // Release 16 (founder, 4 Oct 2026): workflow automation, with AI where it pays; Xale's AI is the proof
   | "ai-automation"
   | "app-development"
@@ -192,7 +195,72 @@ export interface MediaArt {
 
 export type Art = MockArt | MediaArt;
 
+/**
+ * A service whose hero art slot shows its labelled sample screen
+ * (Service.sample, placement "hero"; push 25, IT plan §17.4.7) instead of
+ * the work wall. Services only: projects never show a sample screen.
+ */
+export interface SampleSlot {
+  type: "sample";
+}
+
 /* ———————————————————————— Services ———————————————————————— */
+
+/**
+ * One proof point described on a service page under "Work that proves it."
+ * (H3 "Also from our team"; push 25, IT plan §17.3), facts exactly as they
+ * are published, each with its label. A note counts toward its page's gate
+ * (src/lib/gates.ts serviceProof) as one subject: its `href`, or its title
+ * when it has none, and never a second time beside a case study that the
+ * page already counts. Own builds never count toward a city or market gate
+ * (D53d, D54).
+ */
+export interface ProofNote {
+  /** "ReelsBuddy's ERP" */
+  title: string;
+  /** One or two sentences, facts as published */
+  body: string;
+  /** Shown beside the note, so every fact carries where it comes from */
+  label: "reported by our team" | "checked" | "as xale.in describes it" | "client withheld" | "our own venture";
+  /** "own" = Xale, ReelsBuddy, our accounting software: never counted toward a city or market gate */
+  kind: "client" | "own";
+  /** A case study, /work page or xale.in page, when one exists (the note then links it) */
+  href?: string;
+}
+
+/**
+ * A labelled sample screen (push 25, IT plan §16 and §17.6): an image of a
+ * screen designed for the page with made-up data, never a client's system
+ * and never one of our own products, rendered from scripts/sample-screens
+ * (not shipped) to public/samples/ (or Cloudinary, public IDs under
+ * `samples/`). <SampleScreen> draws the flat frame around it, prints
+ * `caption` under it and marks its <figure> data-sample="true"; the SEO lint
+ * fails a sample figure whose alt doesn't start "Sample screen:" or whose
+ * caption lacks "Sample screen". Never on a case study, a work slider or a
+ * share card.
+ */
+export interface SampleArt {
+  /** The screen: 2880 × 1800 for "mac" (the Mac's screen, 16:10); a portrait phone screen for "phone" */
+  src: string;
+  /** Starts "Sample screen:", then what it shows, ending "Made-up data." */
+  alt: string;
+  /** "Sample screen with made-up data, designed for this page. Not a client's system, and not one of our own products." */
+  caption: string;
+  /**
+   * "mac": a flat Mac frame around `src`. "phone": a flat phone frame around
+   * `src`. "mac+phone": the Mac frame around `src` and a phone frame around
+   * each of `phones` in front of it; without `phones`, `src` is the whole
+   * scene, its frames drawn in the render, and shows as it is.
+   */
+  frame: "mac" | "phone" | "mac+phone";
+  /** "hero": the hero art slot (the page's `art` is { type: "sample" }); "proof": under "Work that proves it." */
+  placement: "hero" | "proof";
+  /** "mac+phone": one or two portrait phone screens (about 1170 × 2532), drawn in phone frames over the Mac's right side */
+  phones?: string[];
+  /** Intrinsic size of `src` when it isn't the default (2880 × 1800 for "mac" and "mac+phone", 1170 × 2532 for "phone") */
+  width?: number;
+  height?: number;
+}
 
 export interface Service {
   slug: ServiceSlug;
@@ -217,13 +285,36 @@ export interface Service {
   tools: string[]; // platforms/stack chips
   faqs: FAQ[]; // 5–6
   relatedIndustries: IndustrySlug[];
-  art: Art;
+  /** Kept for the CMS shape; the service page draws its looks.ts wall, or the sample screen when this is { type: "sample" } */
+  art: Art | SampleSlot;
+  /**
+   * The question H2 that replaces "What's included" over the deliverables
+   * (push 25: one buyer question per IT page, eight shapes; its anchor stays
+   * #included-title)
+   */
+  includedTitle?: string;
   /**
    * Proof gate (SEO-KEYWORDS §1.2). `false` = the page renders but is
    * noindex and stays out of the sitemap, nav, footer and llms.txt until the
    * gate in `gateNote` is met. Omit for indexable pillars.
    */
   indexable?: false;
+  /**
+   * The distinct-subject proof gate (push 25, IT plan §17.3; every new
+   * service page from now on): the page is indexable only while
+   * src/lib/gates.ts serviceProof() counts 3 or more distinct proof
+   * subjects, its published case studies and its `proofNotes`, each once.
+   */
+  proofGate?: true;
+  /** Proof described on the page under "Work that proves it." (H3 "Also from our team"), each with its label */
+  proofNotes?: ProofNote[];
+  /** A labelled sample screen: in the hero art slot or under "Work that proves it.", by its placement */
+  sample?: SampleArt;
+  /**
+   * Ids in src/content/prices.ts this page prints (its cost FAQ) and puts in
+   * its Service JSON-LD as Offers in INR and AED (src/lib/offers.ts)
+   */
+  priceIds?: PriceId[];
   /** What lifts the gate, in plain words (shown to editors, not visitors) */
   gateNote?: string;
   /** ISO date. Set ONLY alongside a described content change (PRACTICES §3) */
@@ -660,6 +751,8 @@ export type BlogCategory =
   | "branding-and-design"
   | "websites-and-ecommerce"
   | "crm-and-automation"
+  // push 25 (IT plan §17.4.14; Critic, SEO 18): custom software, ERPs and apps, priced and compared
+  | "software-erp-and-apps"
   | "playbooks";
 
 export interface BlogFrontmatter {

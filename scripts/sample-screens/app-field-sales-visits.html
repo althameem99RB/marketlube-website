@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  Sample screen: the sample field-sales app on a phone, today's visits (push 25, IT plan §17.6, cut 1; the app
+  page's hero, the first phone in front of the Mac). "Today's visits: 4" for Sales rep 2 of "Sample Traders", an
+  invented company; invented shops; no phone number, no address. Rendered by render.mjs at 390 × 844, 2x, to
+  public/samples/app-field-sales-visits.webp.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample screen: today's visits</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="phone.css" />
+    <style>
+      .hero {
+        margin: 4px 16px 0;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 22px;
+        padding: 20px 20px 18px;
+      }
+      .hero .k {
+        font-size: 14px;
+        opacity: 0.85;
+      }
+      .hero .v {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin-top: 2px;
+      }
+      .hero .meta {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .hero .meta span {
+        height: 28px;
+        padding: 0 11px;
+        border-radius: 999px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .list {
+        padding: 18px 16px 0;
+        display: grid;
+        gap: 10px;
+      }
+      .visit {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: 54px 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+      .visit .t {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .visit .n {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .visit .s {
+        font-size: 13px;
+        color: var(--ink-3);
+        margin-top: 1px;
+      }
+      .visit.next {
+        background: var(--cream);
+        border-color: var(--cream);
+        grid-template-columns: 54px 1fr;
+      }
+      .visit.next .start {
+        grid-column: 1 / -1;
+        height: 46px;
+        border-radius: 14px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 15.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .greet {
+        font-size: 15px;
+        color: var(--ink-3);
+      }
+      .greet b {
+        display: block;
+        color: var(--ink);
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="screen">
+      <div class="status">
+        <span>1:12</span>
+        <span class="icons"
+          ><span class="sig"><i style="height: 4px"></i><i style="height: 6px"></i><i style="height: 9px"></i><i style="height: 12px"></i></span
+          ><span class="batt"><i></i></span
+        ></span>
+      </div>
+      <div class="appbar">
+        <span class="greet">Fri 9 Oct<b>Sales rep 2</b></span>
+        <span class="sample-chip">Sample data</span>
+      </div>
+      <div class="hero">
+        <div class="k">Route B</div>
+        <div class="v">Today's visits: 4</div>
+        <div class="meta"><span>2 done</span><span>2 to go</span></div>
+      </div>
+      <div class="list">
+        <div class="visit"><span class="t num">9:30</span><span><div class="n">Example Paints</div><div class="s">Payment collected</div></span><span class="pill green">Done</span></div>
+        <div class="visit"><span class="t num">11:00</span><span><div class="n">Demo Hardware</div><div class="s">Order SO-1190</div></span><span class="pill green">Done</span></div>
+        <div class="visit next">
+          <span class="t num">2:00</span><span><div class="n">Test Stores</div><div class="s">Collect a payment, show new stock</div></span>
+          <span class="start">Start visit</span>
+        </div>
+        <div class="visit"><span class="t num">4:30</span><span><div class="n">Sample Electricals</div><div class="s">First visit</div></span><span class="pill grey">Later</span></div>
+      </div>
+      <nav class="tabbar"><span class="on">Visits</span><span>Orders</span><span>Shops</span><span>Me</span></nav>
+    </div>
+  </body>
+</html>

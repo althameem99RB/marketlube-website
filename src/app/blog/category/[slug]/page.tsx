@@ -164,7 +164,8 @@ export default async function BlogCategoryPage({ params }: Props) {
         ) : (
           <div className="flex flex-col items-start gap-5 border-y border-line py-10 md:py-14">
             <p className="max-w-[48ch] text-lead text-fg-2">
-              {`The first ${category.name.toLowerCase()} guides are being written. Meanwhile, the latest articles are on the blog home.`}
+              {/* capitalised words in lower case, acronyms kept ("software, ERP and apps", not "software, erp and apps") */}
+              {`The first ${category.name.replace(/\b[A-Z][a-z]+\b/g, (w) => w.toLowerCase())} guides are being written. Meanwhile, the latest articles are on the blog home.`}
             </p>
             <Link href="/blog" className="group/a inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-fg">
               <span className="underline decoration-line-3 underline-offset-[6px] group-hover/a:decoration-fg">All articles</span>

@@ -22,6 +22,11 @@
  *     client's own site or listing, is the city or its region (Calicut
  *     counts Malabar, SEO-KEYWORDS §1.3). The founder's confirmation of
  *     those cities is tracked in FOUNDER-CHECKLIST W3P-1.
+ *   - Service pages with `proofGate` (push 25: the ERP and app pages, and
+ *     every new service page from now on): ≥3 distinct proof subjects, the
+ *     published case studies that list the service and the page's own proof
+ *     notes, each subject once (serviceProof). Own builds count there,
+ *     labelled as ours (D54), never toward a city or market gate.
  *   - Buyer pages under an industry (src/content/industries/segments.ts,
  *     push 23; PRACTICES §2.4, KEYWORDS §1.4a): an indexable industry, a
  *     recorded intent check, ≥2 published CLIENT case studies in the
@@ -99,9 +104,37 @@ export function brandStudyIndexable(b: BrandStudy): boolean {
   return !b.noindex;
 }
 
-/** App development stays out until 2 shipped apps are documented (BRIEF A11) */
+/**
+ * A service page's distinct proof subjects (push 25, IT plan §17.3; Critic,
+ * proof 6: count subjects, not rows, so a project with both a case study
+ * and a proof note counts once): each published case study that lists the
+ * service, keyed by its URL, then each of the page's `proofNotes` not
+ * already counted, keyed by its `href` (a note with no `href` is its own
+ * subject). Own builds count here, labelled as ours (D54), and never
+ * toward a city or market gate (cityPageProof and localProof don't read
+ * them). Concepts never count: they are neither case studies nor notes.
+ */
+export const SERVICE_MIN_PROOF = 3;
+export function serviceProof(s: Service): number {
+  const keys = new Set<string>();
+  for (const c of caseStudies) if (caseStudyIndexable(c) && c.services.includes(s.slug)) keys.add(`/case-studies/${c.slug}`);
+  for (const n of s.proofNotes ?? []) keys.add(n.href ?? `note:${n.title}`);
+  return keys.size;
+}
+
+/**
+ * Whether a service page may be indexed. `indexable: false` holds a page
+ * out whatever its proof. A page with `proofGate` (every new service page
+ * from push 25: the ERP and app pages) is indexable only at
+ * SERVICE_MIN_PROOF distinct subjects (serviceProof). The app page's gate is
+ * D22's (founder, 8 Oct 2026): three app builds described on the page with
+ * their labels, each counted once; ZAJEL counts for its published
+ * development support, and UI design alone is not app development. Older
+ * pillars keep today's rule: open unless held.
+ */
 export function serviceIndexable(s: Service): boolean {
-  return s.indexable !== false;
+  if (s.indexable === false) return false;
+  return s.proofGate ? serviceProof(s) >= SERVICE_MIN_PROOF : true;
 }
 
 /** Real projects in an industry (concepts never count) */

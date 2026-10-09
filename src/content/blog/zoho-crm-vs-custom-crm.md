@@ -2,6 +2,7 @@
 title: "Zoho CRM vs Custom CRM: Which Should SMBs Pick?"
 description: "An honest three-year cost and adoption comparison of Zoho CRM and a custom-built CRM for Indian and Gulf SMBs, including where Zoho is the smarter choice."
 date: "2026-09-29"
+updated: "2026-10-09" # RELEASE_DAY (push 25): the cost section at 10, 25 and 50 users with our own prices, the break-even build and the dirham table (IT plan §17.5.5); the release fix counts our support at the care plan's floor
 category: "crm-and-automation"
 tags: ["crm", "zoho", "custom-crm", "smb", "software-costs"]
 keyword: "zoho crm vs custom crm"
@@ -13,7 +14,7 @@ industries: ["education", "real-estate"]
 
 > **Quick answer:** Pick Zoho CRM if your sales process is fairly standard, your team is small to mid-sized and you want to be live within weeks; for most small teams it is cheaper over three years. Pick a custom CRM when your workflow is distinctive, integrations are heavy, or per-seat fees across many users outgrow a one-time build.
 
-Full disclosure: we build [custom CRMs](/services/crm-development), and we still point some teams to Zoho. A CRM only pays for itself if your team uses it every day, and sometimes the product that already exists is the one they will use.
+Full disclosure: we build [custom CRMs](/services/crm-development), starting from ₹2 lakh for a focused lead CRM and ₹5 lakh for one with a WhatsApp inbox, before GST ([our pricing page](/pricing)), and we still point some teams to Zoho. A CRM only pays for itself if your team uses it every day, and sometimes the product that already exists is the one they will use.
 
 This comparison is meant to help you decide without a sales pitch. It covers what Zoho CRM includes, what "custom" really means in 2026, a three-year cost model with the assumptions shown, where Zoho clearly wins, and where a custom build earns its price.
 
@@ -29,7 +30,7 @@ Zoho is a Chennai-headquartered software company, and its CRM is a familiar name
 | Enterprise | ₹2,400 | Custom functions, territory management, portals, AI assistant | Teams that need deep customisation |
 | Ultimate | ₹2,600 | Higher limits, data preparation, migration help | Larger or data-heavy teams |
 
-List prices are from [Zoho's pricing page for India](https://www.zoho.com/crm/zohocrm-pricing.html) in 2026. The billing cycle you choose changes the figure, GST is extra, and prices change, so check before you budget. What those AI features are worth, and what Zoho, HubSpot, Salesforce and Freshworks charge for them, is in our guide to [AI in CRM for sales teams](/blog/ai-in-crm).
+List prices billed yearly, from [Zoho's pricing page for India](https://www.zoho.com/crm/zohocrm-pricing.html), read on 9 October 2026. Billed monthly, the same editions cost ₹1,300 to ₹3,200 a user, GST is extra, and prices change, so check before you budget. What those AI features are worth, and what Zoho, HubSpot, Salesforce and Freshworks charge for them, is in our guide to [AI in CRM for sales teams](/blog/ai-in-crm).
 
 Beyond the price list, Zoho brings things a custom build takes time to match:
 
@@ -51,28 +52,63 @@ Whichever route you take, a real custom CRM should mean three things: it is desi
 
 For what a from-scratch build has to get right as it grows, see [what we learned building Xale](/blog/scalable-crm-lessons-xale), the CRM built by the team behind Marketlube.
 
-## How do the three-year costs compare?
+## What does a CRM cost over three years, Zoho or custom?
 
-This is where most comparisons go vague. Here is a worked example with the assumptions spelled out. The Zoho figures use the Professional list price; everything else is a **typical planning range for 2026, not a quote**. GST is excluded throughout.
+This is where most comparisons go vague, so here is a worked model with every assumption shown, at 10, 25 and 50 users. Zoho's rows use the list prices above; the custom rows use our own starting prices, our care plan and the planning assumptions of our [custom software cost guide](/blog/custom-software-development-cost-india). GST is excluded throughout.
 
-| Cost over 3 years | Zoho Professional, 10 users | Custom CRM, 10 users | Zoho Professional, 30 users | Custom CRM, 30 users |
-|---|---|---|---|---|
-| Licences (₹1,400 × users × 36 months) | ₹5.04 lakh | None | ₹15.12 lakh | None |
-| Setup or build | ₹0.5–3 lakh | ₹5–12 lakh | ₹1–4 lakh | ₹5–12 lakh |
-| Hosting | Included | ₹1.8–5.4 lakh | Included | ₹1.8–5.4 lakh |
-| Support and changes | ₹0.5–2 lakh | ₹3–7.5 lakh | ₹1–3 lakh | ₹3–7.5 lakh |
-| **Indicative total** | **₹6–10 lakh** | **₹10–25 lakh** | **₹17–22 lakh** | **₹10–25 lakh** |
+| Cost over three years | 10 users | 25 users | 50 users |
+|---|---|---|---|
+| Odoo One App Free, CRM only | ₹0 | ₹0 | ₹0 |
+| Zoho CRM Standard licences (₹800 × users × 36) | ₹2.88 lakh | ₹7.20 lakh | ₹14.40 lakh |
+| Zoho CRM Professional licences (₹1,400) | ₹5.04 lakh | ₹12.60 lakh | ₹25.20 lakh |
+| Zoho CRM Enterprise licences (₹2,400) | ₹8.64 lakh | ₹21.60 lakh | ₹43.20 lakh |
+| Zoho CRM Professional all-in, with a partner's set-up and support | ₹6.04 to 10.04 lakh | ₹14.60 to 19.60 lakh | ₹28.20 to 34.20 lakh |
+| Custom focused lead CRM, ₹2 lakh build | ₹7.40 lakh | ₹8.48 lakh | ₹9.56 lakh |
+| **Custom CRM with a WhatsApp inbox, ₹5 lakh build** | ₹10.40 lakh | ₹11.48 lakh | ₹12.56 lakh |
+| Custom CRM at our cost guide's worked example, ₹7 lakh build | ₹12.40 to 13.00 lakh | ₹13.48 to 14.08 lakh | ₹14.56 to 15.16 lakh |
 
-The assumptions behind the custom columns: a build of ₹5–12 lakh for a first version, hosting and third-party services at ₹5,000–₹15,000 a month, and support at roughly 15–20% of the build cost per year, a common planning rule. Zoho setup assumes a partner configures fields, layouts, automations and imports. Our [custom software cost guide](/blog/custom-software-development-cost-india) shows how build quotes like these are put together.
+The assumptions behind the rows:
+
+- **Odoo One App Free** is Odoo's plan for one app with unlimited users, on [Odoo's India pricing page](https://www.odoo.com/pricing) (read 9 October 2026); here the one app is its CRM.
+- **Zoho set-up and support** assume a partner configures fields, layouts, automations and imports: ₹0.5 to 3 lakh to set up and ₹0.5 to 2 lakh of support at 10 users, ₹1 to 4 lakh and ₹1 to 3 lakh at 25, and an extrapolated ₹1.5 to 5 lakh and ₹1.5 to 4 lakh at 50. These are typical planning ranges for 2026, not quotes.
+- **A custom CRM** costs its build, plus support and changes on our care plan, plus hosting and third-party services at ₹5,000, ₹8,000 and ₹11,000 a month at the three sizes. The care plan starts from ₹10,000 a month before GST (₹1.2 lakh a year) and on larger builds typically runs at 15 to 20% of the build a year, so each row counts whichever is more: the floor on the ₹2 lakh and ₹5 lakh builds, ₹1.2 to 1.4 lakh a year on the ₹7 lakh one. The ₹2 lakh and ₹5 lakh builds are our starting prices; the ₹7 lakh row is the worked example in our cost guide, a CRM with Meta lead ads, a WhatsApp inbox and reports.
 
 What the table shows:
 
-- **At 10 users, Zoho is clearly cheaper.** A custom build rarely makes sense on cost alone for a small team.
-- **At 30 users, the ranges overlap.** Zoho's cost grows with every seat; a custom CRM's cost barely moves when you add users.
+- **At 10 users, Zoho CRM Standard and Professional cost less.** Their licences (₹2.88 and ₹5.04 lakh over three years) are well below our smallest build's ₹7.40 lakh, and Odoo's free one-app plan beats any custom CRM on licence cost. A custom build rarely makes sense on cost alone for a small team.
+- **At 25 users, it depends on the plan and the scope.** Zoho CRM Standard's licences (₹7.20 lakh) still cost less than our smallest build (₹8.48 lakh). Against Zoho CRM Professional's ₹12.60 lakh, our WhatsApp CRM at its starting price costs less (₹11.48 lakh), but a scope like the ₹7 lakh worked example costs a little more (₹13.48 to 14.08 lakh) and comes in just under Zoho's all-in cost (₹14.60 to 19.60 lakh).
+- **At 50 users, all three custom rows cost less than Zoho CRM Professional's licences.** Against Zoho CRM Standard's licences alone, our builds win only at this size, and only up to about ₹6.5 to 6.8 lakh: the ₹2 lakh and ₹5 lakh builds (₹9.56 and ₹12.56 lakh) come in under its ₹14.40 lakh, and the ₹7 lakh example doesn't.
 - **Your WhatsApp message fees are the same either way.** Meta charges per message whichever software sends it.
 - **The cheapest option is the one your team uses.** An unused CRM at any price is the most expensive line in the table.
 
 Two costs the table can't show: Zoho add-ons and edition upgrades as you grow, and scope creep on a custom project that starts without a clear brief.
+
+### At what team size does a custom CRM pay for itself?
+
+Working backwards gives the most a custom CRM can cost to build and still match three years of each Zoho plan's licences, with its own hosting and support counted; "none" means hosting and our care plan's floor alone cost more than the licences. A partner's set-up fee on the Zoho side would raise every figure:
+
+| A custom build breaks even against | 10 users | 25 users | 50 users |
+|---|---|---|---|
+| Zoho CRM Standard | none | ₹0.72 lakh | ₹6.53 to 6.84 lakh |
+| Zoho CRM Professional | none | ₹6.08 to 6.12 lakh | ₹13.28 to 14.65 lakh |
+| Zoho CRM Enterprise | ₹3.24 lakh | ₹11.70 to 12.91 lakh | ₹24.52 to 27.06 lakh |
+
+In plain words: at 10 users, hosting and our care plan alone cost more than Zoho CRM Standard's or Professional's licences, so no build of ours costs less; at 25 users, a custom CRM costs less than Zoho CRM Professional's licences only if it costs under about ₹6.1 lakh to build. If your scope needs more than that, the case for custom has to rest on fit, integrations and ownership, not price.
+
+### What if you sell in the UAE?
+
+Zoho prices its UAE plans in dirhams, and they sit well above its rupee prices: at the FBIL reference rate of ₹26.3477 a dirham (8 October 2026, shown on the [Reserve Bank of India's site](https://www.rbi.org.in/)), CRM Professional's AED 84 is about ₹2,213 a user a month, against ₹1,400 in India. Our UAE price for a CRM with a WhatsApp inbox is a fixed AED 25,000:
+
+| Three years, before VAT | 10 users | 25 users | 50 users |
+|---|---|---|---|
+| Zoho CRM Standard (AED 51) | AED 18,360 | AED 45,900 | AED 91,800 |
+| Zoho CRM Professional (AED 84) | AED 30,240 | AED 75,600 | AED 151,200 |
+| Zoho CRM Enterprise (AED 146) | AED 52,560 | AED 131,400 | AED 262,800 |
+| **Custom CRM with a WhatsApp inbox, AED 25,000 build** (hosting AED 200, 300 and 400 a month; support at our care plan's floor, AED 500 a month, since 15 to 20% of the build is less) | AED 50,200 | AED 53,800 | AED 57,400 |
+
+*Zoho's UAE list prices, billed yearly, from the price data its pricing page loads, read 9 October 2026.*
+
+At 10 users, Zoho's Standard and Professional plans stay cheaper, and at 25 users Zoho CRM Standard (AED 45,900) still costs less. Against Zoho CRM Professional, the custom CRM costs AED 53,800 over three years at 25 users against AED 75,600 of licences, so in the Gulf the line moves in custom's favour sooner.
 
 ## Where does Zoho CRM win?
 
@@ -151,3 +187,8 @@ Not necessarily, but Zoho's security is the vendor's job, while a custom CRM's s
 ## What to do next
 
 Write down your stages, lead sources, team size in three years and the integrations you can't live without, then run the checklist above. If it points clearly one way, you have your answer. If it's close, or you'd like a second opinion from people who build both kinds, [get in touch](/contact) and we'll walk through it with you, and tell you if Zoho is the better fit. You can also see how we approach [custom CRM development](/services/crm-development).
+
+## Changelog
+
+- 2026-10-09: Re-read Zoho's prices on 9 October 2026 and rebuilt the cost section at 10, 25 and 50 users, with our own build prices, the break-even build and a dirham table for the UAE.
+- 2026-10-09: The custom rows now count our support at our care plan's floor, ₹10,000 a month before GST (AED 500 a month before VAT), wherever 15 to 20% of the build would be less, and the three-year, break-even and dirham tables were recomputed: at 10 users Zoho CRM Standard and Professional cost less than any CRM we build, and at 25 users Zoho CRM Standard costs less than our smallest build.

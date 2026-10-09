@@ -298,14 +298,36 @@ export const locations: Location[] = [
     areas: [],
     // Only services and industries with a named UAE project: Tea Today (branding,
     // packaging; café brand), Tailor on Wheels (social; tailoring service) and the
-    // labelled AI films for ZAJEL and Tailor on Wheels (AI video, release 16)
-    services: ["branding", "packaging-design", "social-media-marketing", "ai-video-production"],
+    // labelled AI films for ZAJEL and Tailor on Wheels (AI video, release 16). Push 25
+    // (IT plan §5.12 and §17.4.12; keywords.md C12): ZAJEL's website (web), customs
+    // portal (software), app and portal design (UI/UX) and IT support, as links, never
+    // H2s (rule 4: Dubai service intents belong to marketlube.ae)
+    services: [
+      "branding",
+      "packaging-design",
+      "social-media-marketing",
+      "ai-video-production",
+      "web-development",
+      "custom-software-development",
+      "ui-ux-design",
+      "it-support",
+    ],
     industries: ["restaurants-cafes", "fashion-textiles"],
     faqs: [
       {
         question: "Do you have an office in Dubai?",
         answer:
           "No. Our only office is in Calicut, Kerala. UAE clients get a dedicated team working UAE business hours, weekly calls, and visits to Dubai for kick-offs, shoots and launches when a project needs them.",
+      },
+      // push 25 (IT plan §17.4.12; D63): only what each client's pages already publish. Panashi in its own words
+      // (panashi.ae, read 9 Oct 2026: "an end to end Self Service kiosk machine solution provider based in Dubai,
+      // UAE"); our work for it is never described, and it is never IT proof or counted toward a gate. A pitch answer,
+      // so no FAQPage markup
+      {
+        question: "Which UAE companies have you worked with?",
+        answer:
+          "ZAJEL, a Dubai courier: we designed its customs portal and app, supporting their development, and designed and built its new website. Tailor on Wheels, for a social campaign and an AI film. And Panashi, a Dubai self-service kiosk company. We have no Dubai office: we work UAE hours from Calicut.",
+        link: { text: "ZAJEL, a Dubai courier", href: "/case-studies/zajel" },
       },
       {
         question: "Why work with a Kerala agency instead of a Dubai agency?",
@@ -331,6 +353,8 @@ export const locations: Location[] = [
       },
     ],
     hasOffice: false,
+    // RELEASE_DAY (push 25): web, software, UI/UX and IT support in the services list; the UAE clients FAQ
+    updated: "2026-10-09",
   },
 
   /* ———————————————————————— GCC (six markets) ———————————————————————— */
@@ -383,6 +407,8 @@ export const locations: Location[] = [
       },
     ],
     areas: [],
+    // push 25 (IT plan §5.12 and §17.4.12): web design and development and custom software join, with ZAJEL as the
+    // proof (its website, and the customs portal we designed); links, never H2s (rule 4)
     services: [
       "performance-marketing",
       "social-media-marketing",
@@ -390,6 +416,8 @@ export const locations: Location[] = [
       "packaging-design",
       "video-production",
       "ecommerce-development",
+      "web-development",
+      "custom-software-development",
     ],
     industries: [
       "restaurants-cafes",
@@ -428,6 +456,8 @@ export const locations: Location[] = [
       },
     ],
     hasOffice: false,
+    // RELEASE_DAY (push 25): web design and development and custom software in the services list
+    updated: "2026-10-09",
   },
 
   /* ———————————————————————— Riyadh / Saudi Arabia (wave 2) ———————————————————————— */

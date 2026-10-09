@@ -1,0 +1,106 @@
+{
+  "post": "website-development-cost-kerala",
+  "spec_id": "A2 (push 25 edit, IT plan §17.5.5)",
+  "title": "Website Development Cost in India and Kerala (2026)",
+  "byline": "althameem-ali",
+  "written": "2026-10-09",
+  "updated": "2026-10-09 (RELEASE_DAY, push 25: the deploy day)",
+  "research_note": "Three public Indian price guides found through the session's web search for 'website development cost in india 2026' (Bing India answered with builder ads for this query from curl), each read on 9 Oct 2026, 09:15 to 09:16 IST. The Kerala section, its ranges and its first-party element are unchanged.",
+  "not_used": "IRPR's guide (ranges by city, not by type of site); Fuzen's own done-for-you offer; any Marketlube Gulf web price (the plan's two sentences name only the Indian starting prices).",
+  "claims": [
+    {
+      "id": "A2-01",
+      "section": "national section",
+      "label": "public (seller)",
+      "claim": "Hostinger India (updated 26 February 2026): basic/static (1 to 5 pages) ₹5,000 to 50,000; small business (5 to 15 pages) ₹10,000 to 80,000; professional business site (10 to 20 pages, custom design) ₹80,000 to 1.5 lakh; e-commerce ₹1.5 to 4 lakh+; custom/enterprise ₹2.5 to 10 lakh+; agency-built stores from ₹1.5 lakh.",
+      "source_url": "https://www.hostinger.com/in/tutorials/website-cost",
+      "quote": [
+        "Basic / static website (1–5 pages) | ₹5,000 – ₹50,000",
+        "Small business website (5–15 pages) | ₹10,000 – ₹80,000",
+        "Professional business website (10–20 pages, custom design) | ₹80,000 – ₹1,50,000",
+        "Ecommerce website | ₹1,50,000 – ₹4,00,000+",
+        "Custom / enterprise website | ₹2,50,000 – ₹10,00,000+",
+        "\"dateModified\":\"2026-02-26T13:36:47+00:00\""
+      ],
+      "read": "2026-10-09 09:16 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:16 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "A2-02",
+      "section": "national section",
+      "label": "public (seller)",
+      "claim": "Fuzen (published 5 August 2026, updated 10 August 2026): freelancer website ₹10,000 to 50,000; agency business website with a CMS ₹50,000 to 2,00,000; e-commerce ₹50,000 to 3,00,000+; custom web application ₹2,00,000 to 15,00,000+.",
+      "source_url": "https://www.fuzen.io/posts/website-development-cost-in-india",
+      "quote": [
+        "Published: 2026-08-05 Updated: 2026-08-10",
+        "Freelancer website | Rs 10,000 to Rs 50,000",
+        "Agency business website (CMS) | Rs 50,000 to Rs 2,00,000",
+        "Ecommerce website | Rs 50,000 to Rs 3,00,000+",
+        "Custom web application | Rs 2,00,000 to Rs 15,00,000+"
+      ],
+      "read": "2026-10-09 09:15 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:15 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "A2-03",
+      "section": "national section",
+      "label": "public (seller)",
+      "claim": "upGrowth (modified 17 September 2026): basic/starter (3 to 5 pages) ₹15,000 to 50,000; corporate/mid-range (8 to 15 pages, custom design, CMS) ₹50,000 to 2,50,000; e-commerce or custom platform ₹2,50,000 to 10,00,000+.",
+      "source_url": "https://upgrowth.in/website-design-cost-guide-in-india/",
+      "quote": [
+        "Basic / Starter Website (3-5 Pages) ... Cost Range (INR): ₹15,000 – ₹50,000",
+        "Corporate / Mid-Range Website (8-15 Pages) Key Features: Custom design, CMS integration ... Cost Range (INR): ₹50,000 – ₹2,50,000",
+        "E-commerce / Custom Platform (Complex) ... Cost Range (INR): ₹2,50,000 – ₹10,00,000+ (Required for serious online stores or custom web applications).",
+        "article:modified_time content=\"2026-09-17T10:13:30+05:30\""
+      ],
+      "read": "2026-10-09 09:15 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:15 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "A2-04",
+      "section": "Kerala section",
+      "label": "ours",
+      "claim": "Our starting prices: a custom-designed business website from ₹60,000 for up to 8 pages; a custom Next.js build with a headless CMS from ₹2 lakh; both before GST.",
+      "source_url": "src/content/prices.ts (Marketlube IT price list, 9 Oct 2026; pricing delegated by the founder, 8 Oct 2026, 23:58 IST)",
+      "quote": "row(\"web-site\", ..., 60000, 8000, \"once\", \"4 to 8 weeks\", { per: \"page\", inr: 5000, gulf: 500 }); row(\"web-nextjs\", ..., 200000, 15000, \"once\", \"8 to 14 weeks\"); TAX_LINE \"before GST (18%) in India and before VAT where it applies in the Gulf\"",
+      "read": "repo",
+      "notes": "Push 25 round 2 (9 Oct 2026): the two prices say they're before GST (IT plan §15.1, item 2).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "A2-05",
+      "section": "line items",
+      "label": "checked (case studies)",
+      "claim": "N8's sentence: the site we designed and built for Luxart Builders, a Calicut home builder; the one we built for Yesjay Associates, a chartered accountancy firm, with a page for each of its 14 services and forms that sort every enquiry by service.",
+      "source_url": "src/content/case-studies.ts (luxart-builders, yesjay); docs/proposals/blog-proof-links.md (N8 row)",
+      "quote": [
+        "luxart-builders: We designed and built luxartbuilders.com around that model",
+        "Luxart Builders is a premium home builder in Calicut (Kozhikode), Kerala",
+        "yesjay: Yesjay Associates is a chartered accountancy and advisory firm ... We built its new website, yesjay.in: a page for each of its 14 services, forms that sort every enquiry by service"
+      ],
+      "read": "repo",
+      "notes": "CONSENT-REGISTER §7 row added first (A2, 9 Oct 2026, RELEASE_DAY).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    }
+  ]
+}

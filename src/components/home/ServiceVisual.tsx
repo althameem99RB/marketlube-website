@@ -4,7 +4,7 @@
  * two or more pieces of real work is a relay cell: its newest work first,
  * one tile of the section changing at a time, a chip naming each client.
  * Web and E-commerce show the sites we built scrolling (from md; stills
- * below). What stays still: the seo, ui/ux and it support colour words
+ * below). What stays still: the seo, ui/ux, erp and it support colour words
  * (calm anchors), the app placeholder (the service is gated until two
  * shipped apps; a mobile website never stands in for an app), and the SaaS
  * videos and AI automation tiles: a poster each from the product films we
@@ -52,6 +52,8 @@ export const WORD_EM = {
   "ui/ux": 2.326,
   "ai video": 3.524,
   "it support": 4.296,
+  // e 0.617 + r 0.404 + p 0.678, less 3 × 0.06 tracking (push 25)
+  erp: 1.519,
 } as const;
 
 export const SERVICE_LOOK: Record<ServiceSlug, ServiceLook> = {
@@ -79,9 +81,12 @@ export const SERVICE_LOOK: Record<ServiceSlug, ServiceLook> = {
     kind: "file",
     src: "/case-studies/reelsbuddy/projects-board.webp",
     alt: "ReelsBuddy projects board on the internal platform Marketlube built",
-    caption: "Our own product: ReelsBuddy",
+    // house rule (IT plan §17.0): ReelsBuddy is "a Marketlube company"
+    caption: "ReelsBuddy, a Marketlube company",
     position: "0% 0%",
   },
+  // push 25: a calm colour word, as ui/ux and it support (ReelsBuddy's ERP screens are the software tile's)
+  "erp-development": { kind: "word", word: "erp", em: WORD_EM.erp, bg: "#ff6b2c", bg2: "#ff8f5e", fg: "#0b0d12" },
   // Xale AI, which our team built (the founder, 4 Oct 2026: "make that the proof"), in its own product film
   "ai-automation": {
     kind: "file",

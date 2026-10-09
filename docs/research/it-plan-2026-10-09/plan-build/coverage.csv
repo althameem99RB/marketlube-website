@@ -1,0 +1,255 @@
+cluster,intent,market,home,bid,proof,value,owner,tier,why,has
+WEB-DXB,hire,UAE,27805 (5560-55610),1965,0.3,141.47,.ae (gated),after proof,AE,True
+APP-DXB,hire,UAE,10500 (2100-21000),7982,0.25,118.15,.ae (gated),after proof,AE,True
+APP-HEAD@UAE,hire-head,UAE,14900 (2980-29800),6611,0.25,76.02,.ae (gated),after proof,AE,True
+WEB-HEAD@UAE,hire,UAE,16850 (3370-33700),4052,0.3,32.13,.ae (gated),after proof,AE,True
+SW-DXB,hire,UAE,6750 (1350-13500),1470,0.3,15.89,.ae (gated),after proof,AE,True
+ITSVC-DXB,hire,UAE,7050 (1410-14100),1956,0.2,12.54,.ae (gated),after proof,AE,True
+WEB-KL,hire,Kerala,6600 (1320-13200),2035,1.0,10.28,/services/web-development,now,KL,True
+SW-HEAD@UAE,hire-head,UAE,2600 (520-5200),3162,0.3,9.93,.ae (gated),after proof,AE,True
+PRICE-WEB-KL,price,Kerala,19550 (3910-39100),739,0.7,8.64,"A2 website-development-cost-kerala (refresh push 25: our prices, /pricing link)",now,POST,True
+IT-HEAD@UAE,hire,UAE,3800 (760-7600),7709,0.25,8.46,.ae (gated),after proof,AE,True
+ITSUP-DXB,hire,UAE,1100 (220-2200),4562,0.25,8.28,.ae (gated); .in keeps one Dubai FAQ on /services/it-support,after proof,AE (D57),True
+PRICE-APP,price,India and Gulf (topic),IN 12500 (2500-25000); AE 350 (70-700),2077,0.7,7.32,"IT1 app-development-cost-india (new, push 25)",now,POST,True
+APP-AUH,hire,UAE,500 (100-1000),,0.25,6.25,.ae (gated),after proof,AE,True
+NEAR-ME@UAE,hire,UAE,2700 (540-5400),1509,0.3,5.79,none,never,MAP,True
+AI-HEAD@UAE,hire-head,UAE,3800 (760-7600),3224,0.15,5.42,.ae (gated),after proof,AE,True
+ZOHO-PRICE,price-product,India and Gulf (topic),IN 28500 (5700-57000); AE 2400 (480-4800),1971,0.35,5.22,IT4 zoho-pricing-india (push 26); A6 for the CRM comparison,now,POST,True
+APP-HEAD@KSA,hire-head,Saudi Arabia,1000 (200-2000),11389,0.1,5.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+EINVOICE-UAE,learn,India and Gulf (topic),IN 550 (110-1100); AE 5050 (1010-10100),1145,0.7,4.9,C23 uae-e-invoicing (dates re-read in push 26),now,POST,True
+WEB-AUH,hire,UAE,1500 (300-3000),1329,0.3,4.61,.ae (gated),after proof,AE,True
+ODOO-PRICE,price-product,India and Gulf (topic),IN 7500 (1500-15000); AE 5250 (1050-10500),824,0.35,3.72,"IT3 odoo-pricing-india (new, push 25); B14 for the comparison",now,POST,True
+WEB-KOCHI,hire,Kochi,5500 (1100-11000),1480,0.5,3.68,/web-design-company-kochi (built only at its gate),after proof,KOCHI,True
+WEB-IN,hire,India,16550 (3310-33100),2724,0.15,3.6,none (copy line on the Kerala pillar only),never,NAT,True
+CRM-WA,learn,India and Gulf (topic),IN 5000 (1000-10000); AE 500 (100-1000),883,1.0,3.33,A4 whatsapp-crm-guide,now,POST,True
+SW-OFFSHORE,hire,India and Gulf (topic),IN 4050 (810-8100); AE 450 (90-900),366,0.4,3.03,C24 + one FAQ each on the web and software pillars (push 25),now,POST,True
+APP-KSA,hire,Saudi Arabia,550 (110-1100),12649,0.1,2.75,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+ERP-IMPL,learn,India and Gulf (topic),IN 5050 (1010-10100); AE 100 (20-200),1023,1.0,2.69,"IT2 erp-implementation (new, push 25)",now,POST,True
+WEB-MAINT-HEAD@UAE,hire,UAE,500 (100-1000),1640,0.3,2.46,.ae (gated),after proof,AE,True
+WEB-REDESIGN@UAE,hire,UAE,550 (110-1100),1581,0.3,2.4,.ae (gated),after proof,AE,True
+ERP-DXB,vendor,UAE,2350 (470-4700),2262,0.1,2.03,none,never,VEND,True
+WEB-SHJ,hire,UAE,550 (110-1100),1321,0.3,1.98,.ae (gated),after proof,AE,True
+SW-KSA,hire,Saudi Arabia,1550 (310-3100),3660,0.1,1.91,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+FREELANCE@UAE,hire,UAE,2100 (420-4200),4262,0.1,1.8,none,never,OFF,True
+ECOM-HEAD@UAE,hire,UAE,2950 (590-5900),2440,0.1,1.79,.ae (gated),after proof,AE,True
+SW-IN,hire,India,6600 (1320-13200),2768,0.15,1.64,none (copy line on the Kerala pillar only),never,NAT,True
+APP-IN,hire,India,5000 (1000-10000),6608,0.1,1.46,none (copy line on the Kerala pillar only),never,NAT,True
+WEB-LANDING,learn,India and Gulf (topic),IN 5000 (1000-10000); AE 50 (10-100),569,1.0,1.39,C14 landing-page-checklist,now,POST,True
+CRM-SMB,compare,India and Gulf (topic),IN 500 (100-1000); AE 50 (10-100),2626,0.6,1.38,A6,now,POST,True
+WEB-HEAD@KL,hire,Kerala,13700 (2740-27400),150,1.0,1.38,/web-design-company-calicut (+ Business Profile),now,KL,True
+APP-HEAD@QA,hire-head,Qatar,550 (110-1100),2439,0.1,1.27,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+UIUX-DXB,hire,UAE,600 (120-1200),,0.35,1.25,.ae (gated),after proof,AE,True
+PRICE-ECOM,price,India and Gulf (topic),IN 2500 (500-5000); AE 250 (50-500),201,0.7,1.23,A2 now; IT12 ecommerce-website-cost-india after A2's 60-day read,later,POST,True
+WEB-HEAD@KSA,hire,Saudi Arabia,1650 (330-3300),1300,0.1,1.21,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+ERP-SMB,compare,India and Gulf (topic),IN 500 (100-1000); AE 50 (10-100),1481,0.6,1.17,B14,now,POST,True
+PRICE-WEB-DXB,price,UAE,600 (120-1200),726,0.4,1.11,an AED cost guide on marketlube.ae (v2),after proof,POST,True
+ECOM-DXB,hire,UAE,1150 (230-2300),373,0.1,1.1,.ae (gated),after proof,AE,True
+APP-HEAD@KL,hire-head,Kerala,13910 (2780-27820),256,0.6,0.98,"/services/app-development (opened, push 25)",now,KL,True
+UIUX-HEAD@UAE,hire-head,UAE,2050 (410-4100),714,0.35,0.98,.ae (gated),after proof,AE,True
+WEB-CLT,hire,Calicut,1000 (200-2000),98,1.0,0.96,/web-design-company-calicut (+ Business Profile),now,KL,True
+PRICE-AI,price,India and Gulf (topic),IN 1500 (300-3000); AE 150 (30-300),149,0.6,0.95,"N3 ai-automation-cost-india (disclosure fixed, push 25)",now,POST,True
+WEB-KSA,hire,Saudi Arabia,1200 (240-2400),905,0.1,0.95,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+WEB-QA,hire,Qatar,1300 (260-2600),1854,0.1,0.94,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+CRM-IMPL,learn,India and Gulf (topic),IN 500 (100-1000); AE 50 (10-100),6216,1.0,0.93,CP8 crm-implementation (push 22),now,POST,True
+SW-AUH,hire,UAE,550 (110-1100),1446,0.3,0.92,.ae (gated),after proof,AE,True
+AI-AGENTS,learn,India and Gulf (topic),IN 1000 (200-2000); AE 100 (20-200),713,0.8,0.9,C6 ai-agents-for-business,now,POST,True
+SW-HEAD@KSA,hire-head,Saudi Arabia,750 (150-1500),2833,0.1,0.85,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+HUBSPOT-SF-PRICE,price-product,India and Gulf (topic),IN 1500 (300-3000); AE 150 (30-300),19192,0.15,0.84,IT14 hubspot-vs-zoho-crm-cost (months 2 to 3),later,POST,True
+APP-QA,hire,Qatar,550 (110-1100),1471,0.1,0.81,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEBAPP-HEAD@UAE,hire,UAE,600 (120-1200),2635,0.3,0.81,.ae (gated),after proof,AE,True
+PRICE-SW,price,India and Gulf (topic),IN 1000 (200-2000); AE 100 (20-200),132,0.8,0.8,"B11 custom-software-development-cost-india (disclosure fixed, push 25)",now,POST,True
+WEB-STACK@UAE,hire,UAE,810 (160-1620),5682,0.3,0.75,.ae (gated),after proof,AE,True
+SW-KWT,hire,"Oman, Bahrain, Kuwait",550 (110-1100),4707,0.1,0.52,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+CRM-DXB,vendor,UAE,800 (160-1600),2041,0.15,0.51,none,never,VEND,True
+IT-HEAD@KL,hire,Kerala,3800 (760-7600),548,0.5,0.5,/services/it-support,now,KL,True
+BILLING-SW-PRICE,price-product,India and Gulf (topic),IN 42000 (8400-84000); AE 1005 (200-2010),550,0.07,0.49,"IT8 tally-prime-price (months 2 to 3): product prices, low buyer share",later,POST,True
+SW-HEAD@KL,hire-head,Kerala,3005 (600-6010),897,0.75,0.48,/services/custom-software-development,now,KL,True
+BEST-PRODUCT,vendor,India and Gulf (topic),IN 1600 (320-3200); AE 700 (140-1400),2604,0.13,0.46,none,never,VEND,True
+AI-IN,hire,India,1500 (300-3000),313,0.15,0.45,none (copy line on the Kerala pillar only),never,NAT,True
+APP-KL,hire,Kerala,650 (130-1300),223,0.6,0.45,"/services/app-development (opened, push 25)",now,KL,True
+ERP-CONSULT@UAE,hire,UAE,550 (110-1100),891,0.1,0.45,none,never,PART,True
+PRICE-CRM,price-product,India and Gulf (topic),IN 1000 (200-2000); AE 100 (20-200),1022,0.5,0.44,"A6 zoho-crm-vs-custom-crm (3-year table, push 25) and IT4",now,POST,True
+NEAR-ME-WEB@UAE,hire,UAE,100 (20-200),1557,0.3,0.42,none,never,MAP,True
+WEB-OMN,hire,"Oman, Bahrain, Kuwait",1050 (210-2100),395,0.1,0.41,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEB-KWT,hire,"Oman, Bahrain, Kuwait",550 (110-1100),1039,0.1,0.4,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+APP-KOCHI,hire,Kochi,500 (100-1000),,0.35,0.39,Kerala pillar (Kochi in copy once),after proof,KOCHI,True
+SAP-MSFT-PRICE,price-product,India and Gulf (topic),IN 6500 (1300-13000); AE 200 (40-400),1226,0.15,0.37,"IT19 sap-business-one-cost-india, IT36 dynamics-365 (months 4 to 12)",later,POST,True
+APP-HEAD@OBK,hire-head,"Oman, Bahrain, Kuwait",100 (20-200),4505,0.1,0.36,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+SW-QA,hire,Qatar,650 (130-1300),1305,0.1,0.36,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+PRICE-WEB-MAINT,price,India and Gulf (topic),IN 500 (100-1000); AE 50 (10-100),357,0.8,0.34,"W9 website-maintenance-cost-india (disclosure fixed, push 25)",now,POST,True
+SW-KOCHI,hire,Kochi,550 (110-1100),172,0.4,0.34,Kerala pillar (Kochi in copy once),after proof,KOCHI,True
+APP-INDUSTRY@UAE,hire,UAE,450 (90-900),2407,0.25,0.3,.ae (gated),after proof,AE,True
+CRM-RE-GULF,vendor,Gulf,500 (100-1000),1926,0.1,0.3,none,never,VEND,True
+DX@UAE,hire,UAE,1050 (210-2100),1478,0.1,0.3,none,never,OFF,True
+AI-ERP-LEARN,learn,India and Gulf (topic),IN 1050 (210-2100); AE 200 (40-400),680,0.7,0.29,C7 ai-in-erp,now,POST,True
+ERP-HEAD@UAE,hire,UAE,750 (150-1500),2151,0.1,0.28,.ae (gated),after proof,AE,True
+PRICE-ERP,price-product,India and Gulf (topic),IN 1500 (300-3000); AE 150 (30-300),565,0.5,0.28,"B14 custom-erp-vs-odoo-zoho (3-year tables, push 25)",now,POST,True
+WEB-CUSTOM@UAE,hire,UAE,350 (70-700),1181,0.3,0.27,.ae (gated),after proof,AE,True
+AI-HEAD@KSA,hire-head,Saudi Arabia,450 (90-900),2579,0.1,0.25,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+AI-HEAD@KL,hire-head,Kerala,2450 (490-4900),168,0.65,0.24,/services/ai-automation,now,KL,True
+WEB-INDUSTRY@UAE,hire-head,UAE,950 (190-1900),1487,0.3,0.23,.ae (gated),after proof,AE,True
+CRM-IN,hire,India,550 (110-1100),216,0.2,0.22,none (copy line on the Kerala pillar only),never,NAT,True
+ECOM-IN,hire,India,1000 (200-2000),365,0.1,0.22,none (copy line on the Kerala pillar only),never,NAT,True
+ERPNEXT-PRICE,price-product,India and Gulf (topic),IN 500 (100-1000); AE 50 (10-100),2418,0.4,0.21,B14 now; IT15 erpnext-pricing later,later,POST,True
+WEB-TVM,hire,Trivandrum,1000 (200-2000),121,0.2,0.21,none (DiYES is 1 of the 3 local proofs),after proof,TVM,True
+AI-DXB,hire,UAE,250 (50-500),2708,0.15,0.2,.ae (gated),after proof,AE,True
+SW-OMN,hire,"Oman, Bahrain, Kuwait",550 (110-1100),394,0.1,0.2,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+CRM-HEAD@UAE,hire,UAE,605 (120-1210),1948,0.15,0.19,.ae (gated),after proof,AE,True
+ERP-KSA,vendor,Saudi Arabia,550 (110-1100),1573,0.1,0.19,none,never,VEND,True
+NEAR-ME@KL,hire,Kerala,2700 (540-5400),159,0.4,0.17,Business Profile,now,MAP-KL,True
+SW-KL,hire,Kerala,550 (110-1100),44,0.75,0.16,/services/custom-software-development,now,KL,True
+WEB-BHR,hire,"Oman, Bahrain, Kuwait",700 (140-1400),312,0.1,0.16,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+APP-KWT,hire,"Oman, Bahrain, Kuwait",50 (10-100),2942,0.1,0.15,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+ERP-PROD-IN,vendor,India,1000 (200-2000),604,0.2,0.15,none,never,VEND,True
+ERP-KL,vendor,Kerala,700 (140-1400),411,0.5,0.14,"/services/erp-development (new, push 25)",now,KL,True
+ITSVC-QA,hire,Qatar,550 (110-1100),647,0.05,0.1,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+APP-OMN,hire,"Oman, Bahrain, Kuwait",50 (10-100),1839,0.1,0.09,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+ITSVC-KSA,hire,Saudi Arabia,500 (100-1000),347,0.05,0.09,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+SW-BHR,hire,"Oman, Bahrain, Kuwait",550 (110-1100),138,0.1,0.07,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+UIUX-HEAD@KL,hire-head,Kerala,2500 (500-5000),81,0.75,0.07,/services/ui-ux-design,now,KL,True
+WEB-HEAD@OBK,hire,"Oman, Bahrain, Kuwait",300 (60-600),575,0.1,0.07,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEB-REDESIGN@KL,hire,Kerala,550 (110-1100),98,1.0,0.07,/services/web-development,now,KL,True
+AI-HEAD@QA,hire-head,Qatar,450 (90-900),1225,0.1,0.06,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEB-HEAD@QA,hire,Qatar,400 (80-800),882,0.1,0.06,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEB-JED,hire,Saudi Arabia,100 (20-200),714,0.1,0.06,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+WEBAPP-HEAD@KL,hire,Kerala,1050 (210-2100),178,0.75,0.06,/services/custom-software-development,now,KL,True
+PRICE-CRM-PRODUCT,price-product,India and Gulf (topic),IN 500 (100-1000); AE 50 (10-100),100,0.3,0.05,xale.in,never on .in,XALE,True
+WEB-REDESIGN@KSA,hire,Saudi Arabia,50 (10-100),1030,0.1,0.05,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+CRM-HEAD@KL,hire,Kerala,650 (130-1300),331,0.75,0.04,/services/crm-development,now,KL,True
+CRM-PROD-IN,vendor,India,500 (100-1000),234,0.1,0.04,xale.in,never on .in,XALE,True
+DX@KSA,hire,Saudi Arabia,250 (50-500),534,0.1,0.04,none,never,OFF,True
+ERP-HEAD@OBK,hire,"Oman, Bahrain, Kuwait",105 (20-210),777,0.1,0.04,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+UIUX-IN,hire,India,500 (100-1000),86,0.1,0.04,none (copy line on the Kerala pillar only),never,NAT,True
+WEB-CMS-HEAD@KSA,hire,Saudi Arabia,100 (20-200),892,0.1,0.04,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+ECOM-HEAD@OBK,hire,"Oman, Bahrain, Kuwait",200 (40-400),1347,0.05,0.03,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+ERP-IN,hire,India,200 (40-400),280,0.15,0.03,none (copy line on the Kerala pillar only),never,NAT,True
+ERP-OBK,vendor,"Oman, Bahrain, Kuwait",150 (30-300),1232,0.1,0.03,none,never,VEND,True
+PRICE-ERP-PRODUCT-GULF,price-product,Gulf,50 (10-100),673,0.3,0.03,none,never,VEND,True
+AI-HEAD@OBK,hire-head,"Oman, Bahrain, Kuwait",405 (80-810),306,0.1,0.02,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+ECOM-HEAD@KL,hire,Kerala,1600 (320-3200),124,0.5,0.02,/services/ecommerce-development,now,KL,True
+ERP-CONSULT@KSA,hire,Saudi Arabia,55 (10-110),470,0.1,0.02,none,never,PART,True
+FREELANCE@KL,hire,Kerala,2550 (510-5100),110,0.1,0.02,none,never,OFF,True
+IT-HEAD@KSA,hire,Saudi Arabia,100 (20-200),823,0.05,0.02,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+NEAR-ME-WEB@KL,hire,Kerala,100 (20-200),142,0.6,0.02,Business Profile + /web-design-company-calicut,now,MAP-KL,True
+SW-CLT,hire,Calicut,50 (10-100),60,0.75,0.02,/services/custom-software-development,now,KL,True
+WEB-REDESIGN@OBK,hire,"Oman, Bahrain, Kuwait",50 (10-100),315,0.1,0.02,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEBAPP-HEAD@KSA,hire,Saudi Arabia,200 (40-400),907,0.1,0.02,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+ERP-AUH,vendor,UAE,100 (20-200),966,0.1,0.01,none,never,VEND,True
+ERP-HEAD@KL,hire,Kerala,750 (150-1500),334,0.5,0.01,"/services/erp-development (new, push 25)",now,KL,True
+ERP-QA,vendor,Qatar,50 (10-100),534,0.1,0.01,none,never,VEND,True
+PRICE-ERP-PRODUCT,price-product,India and Gulf (topic),IN 50 (10-100); AE 50 (10-100),112,0.5,0.01,B14,now,POST,True
+WEB-CUSTOM@KL,hire,Kerala,400 (80-800),234,1.0,0.01,/services/web-development,now,KL,True
+WEB-INDUSTRY@KL,hire-head,Kerala,1000 (200-2000),167,0.5,0.01,industry pages that pass their gate,now,KL,True
+WEBAPP-HEAD@OBK,hire,"Oman, Bahrain, Kuwait",200 (40-400),607,0.1,0.01,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEBAPP-HEAD@QA,hire,Qatar,200 (40-400),399,0.1,0.01,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+AI-CONSULT-CO,hire,India and Gulf (topic),no data,,0.2,0.0,/people/althameem-ali (push 22) for consultant searches,now,KL,False
+AI-CRM-ERP-BUILD,hire,India and Gulf (topic),no data,,0.75,0.0,/services/erp-development and /services/crm-development (AI sections),now,KL,False
+AI-INTEGRATION@KL,hire,Kerala,50 (10-100),,0.75,0.0,/services/custom-software-development,now,KL,True
+AI-INTEGRATION@KSA,hire,Saudi Arabia,50 (10-100),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+AI-INTEGRATION@OBK,hire,"Oman, Bahrain, Kuwait",5 (0-10),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+AI-INTEGRATION@QA,hire,Qatar,50 (10-100),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+AI-INTEGRATION@UAE,hire,UAE,50 (10-100),,0.3,0.0,.ae (gated),after proof,AE,True
+AI-KL,hire,Kerala,no data,,0.65,0.0,/services/ai-automation,now,KL,False
+AI-KSA,hire,Saudi Arabia,no data,,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,False
+AI-N8N@KL,hire,Kerala,50 (10-100),,0.2,0.0,none,never,OFF,True
+AI-N8N@KSA,hire,Saudi Arabia,50 (10-100),,0.1,0.0,none,never,OFF,True
+AI-N8N@OBK,hire,"Oman, Bahrain, Kuwait",5 (0-10),,0.1,0.0,none,never,OFF,True
+AI-N8N@QA,hire,Qatar,50 (10-100),,0.1,0.0,none,never,OFF,True
+AI-N8N@UAE,hire,UAE,50 (10-100),,0.15,0.0,none,never,OFF,True
+AI-QA,hire,Qatar,no data,,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,False
+APP-BHR,hire,"Oman, Bahrain, Kuwait",50 (10-100),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+APP-INDUSTRY@KL,hire,Kerala,450 (90-900),,0.3,0.0,"/services/app-development (a line, never a page)",now,KL,True
+APP-TECH@KL,hire,Kerala,200 (40-400),,0.3,0.0,"/services/app-development (a line, never a page)",now,KL,True
+APP-TECH@KSA,hire,Saudi Arabia,155 (30-310),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+APP-TECH@OBK,hire,"Oman, Bahrain, Kuwait",155 (30-310),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+APP-TECH@QA,hire,Qatar,155 (30-310),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+APP-TECH@UAE,hire,UAE,155 (30-310),,0.25,0.0,.ae (gated),after proof,AE,True
+CRM-HEAD@KSA,hire,Saudi Arabia,150 (30-300),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+CRM-HEAD@OBK,hire,"Oman, Bahrain, Kuwait",150 (30-300),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+CRM-HEAD@QA,hire,Qatar,105 (20-210),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+CRM-KL,hire,Kerala,no data,,0.75,0.0,/services/crm-development,now,KL,False
+CRM-KOCHI,hire,Kochi,no data,,0.4,0.0,Kerala pillar (Kochi in copy once),after proof,KOCHI,False
+CRM-KSA,vendor,Saudi Arabia,50 (10-100),,0.1,0.0,none,never,VEND,True
+CRM-OBK,vendor,"Oman, Bahrain, Kuwait",150 (30-300),,0.1,0.0,none,never,VEND,True
+CRM-PROD-KL,vendor,Kerala,50 (10-100),125,0.2,0.0,xale.in,never on .in,XALE,True
+CRM-QA,vendor,Qatar,50 (10-100),,0.1,0.0,none,never,VEND,True
+DX@KL,hire,Kerala,1050 (210-2100),111,0.1,0.0,none,never,OFF,True
+DX@OBK,hire,"Oman, Bahrain, Kuwait",205 (40-410),,0.1,0.0,none,never,OFF,True
+DX@QA,hire,Qatar,150 (30-300),,0.1,0.0,none,never,OFF,True
+ECOM-AUH,hire,UAE,50 (10-100),,0.1,0.0,.ae (gated),after proof,AE,True
+ECOM-HEAD@KSA,hire,Saudi Arabia,200 (40-400),,0.05,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+ECOM-HEAD@QA,hire,Qatar,200 (40-400),,0.05,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+ECOM-KL,hire,Kerala,50 (10-100),,0.5,0.0,/services/ecommerce-development,now,KL,True
+ECOM-KOCHI,hire,Kochi,50 (10-100),,0.3,0.0,Kerala pillar (Kochi in copy once),after proof,KOCHI,True
+ECOM-KSA,hire,Saudi Arabia,no data,,0.05,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,False
+ECOM-OBK,hire,"Oman, Bahrain, Kuwait",no data,,0.05,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,False
+ECOM-QA,hire,Qatar,50 (10-100),,0.05,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+ERP-CONSULT@KL,hire,Kerala,100 (20-200),,0.2,0.0,none,never,PART,True
+ERP-CONSULT@OBK,hire,"Oman, Bahrain, Kuwait",55 (10-110),,0.1,0.0,none,never,PART,True
+ERP-CONSULT@QA,hire,Qatar,55 (10-110),,0.1,0.0,none,never,PART,True
+ERP-HEAD@KSA,hire,Saudi Arabia,150 (30-300),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+ERP-HEAD@QA,hire,Qatar,105 (20-210),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+ERP-KOCHI,vendor,Kochi,50 (10-100),,0.3,0.0,Kerala pillar (Kochi in copy once),after proof,KOCHI,True
+ERP-PROD-GCC,vendor,GCC,no data,,0.1,0.0,none,never,VEND,False
+IND-LMS,hire,India and Gulf (topic),IN 550 (110-1100); AE 100 (20-200),384,0.0,0.0,none,never,OFF,True
+IT-CLOUD@KL,hire,Kerala,50 (10-100),149,0.0,0.0,none,never,OFF,True
+IT-CLOUD@KSA,hire,Saudi Arabia,50 (10-100),,0.0,0.0,none,never,OFF,True
+IT-CLOUD@OBK,hire,"Oman, Bahrain, Kuwait",50 (10-100),,0.0,0.0,none,never,OFF,True
+IT-CLOUD@QA,hire,Qatar,50 (10-100),,0.0,0.0,none,never,OFF,True
+IT-CLOUD@UAE,hire,UAE,50 (10-100),,0.0,0.0,none,never,OFF,True
+IT-HEAD@OBK,hire,"Oman, Bahrain, Kuwait",100 (20-200),,0.05,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+IT-HEAD@QA,hire,Qatar,100 (20-200),,0.05,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+IT-IN,hire,India,100 (20-200),,0.05,0.0,none (copy line on the Kerala pillar only),never,NAT,True
+IT-KL,hire,Kerala,no data,,0.5,0.0,/services/it-support,now,KL,False
+ITSUP-KSA,hire,Saudi Arabia,no data,,0.05,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,False
+ITSUP-QA,hire,Qatar,no data,,0.05,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,False
+NEAR-ME-WEB@KSA,hire,Saudi Arabia,100 (20-200),,0.1,0.0,none,never,MAP,True
+NEAR-ME-WEB@OBK,hire,"Oman, Bahrain, Kuwait",100 (20-200),,0.1,0.0,none,never,MAP,True
+NEAR-ME-WEB@QA,hire,Qatar,100 (20-200),,0.1,0.0,none,never,MAP,True
+PORTAL@KL,hire,Kerala,205 (40-410),,0.75,0.0,/services/custom-software-development,now,KL,True
+PORTAL@KSA,hire,Saudi Arabia,110 (20-220),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+PORTAL@OBK,hire,"Oman, Bahrain, Kuwait",110 (20-220),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+PORTAL@QA,hire,Qatar,65 (10-130),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+PORTAL@UAE,hire,UAE,205 (40-410),,0.3,0.0,.ae (gated),after proof,AE,True
+PRICE-APP-DXB,price,UAE,50 (10-100),,0.3,0.0,marketlube.ae (v2),after proof,POST,True
+PRICE-CRM-BUILD,price,India and Gulf (topic),IN 50 (10-100); AE 50 (10-100),,0.8,0.0,B11,now,POST,True
+PRICE-ERP-BUILD,price,India and Gulf (topic),IN 50 (10-100); AE 50 (10-100),,0.7,0.0,B11 and /services/erp-development's cost FAQ,now,POST,True
+PRODUCT-DESIGN-UAE,hire,India and Gulf (topic),no data,,0.0,0.0,none,never,OFF,False
+SW-GCC,hire,GCC,no data,,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,False
+SW-HEAD@OBK,hire-head,"Oman, Bahrain, Kuwait",255 (50-510),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+SW-HEAD@QA,hire-head,Qatar,300 (60-600),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+SW-INDUSTRY@KL,hire,Kerala,600 (120-1200),,0.3,0.0,none (industry software is product shopping),never,KL,True
+SW-INDUSTRY@UAE,hire,UAE,555 (110-1110),,0.3,0.0,.ae (gated),after proof,AE,True
+SW-JED,hire,Saudi Arabia,no data,,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,False
+SW-SHJ,hire,UAE,no data,,0.3,0.0,.ae (gated),after proof,AE,False
+SW-TVM,hire,Trivandrum,50 (10-100),,0.2,0.0,none (DiYES is 1 of the 3 local proofs),after proof,TVM,True
+UIUX-HEAD@KSA,hire-head,Saudi Arabia,100 (20-200),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+UIUX-HEAD@OBK,hire-head,"Oman, Bahrain, Kuwait",100 (20-200),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+UIUX-HEAD@QA,hire-head,Qatar,100 (20-200),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+UIUX-KL,hire,Kerala,50 (10-100),,0.75,0.0,/services/ui-ux-design,now,KL,True
+UIUX-KSA,hire,Saudi Arabia,no data,,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,False
+UIUX-QA,hire,Qatar,50 (10-100),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEB-CMS-HEAD@KL,hire,Kerala,760 (150-1520),,0.5,0.0,/services/web-development,now,KL,True
+WEB-CMS-HEAD@OBK,hire,"Oman, Bahrain, Kuwait",100 (20-200),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEB-CMS-HEAD@QA,hire,Qatar,100 (20-200),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEB-CMS-HEAD@UAE,hire,UAE,800 (160-1600),,0.3,0.0,.ae (gated),after proof,AE,True
+WEB-CORP@KL,hire,Kerala,50 (10-100),,1.0,0.0,/services/web-development,now,KL,True
+WEB-CORP@KSA,hire,Saudi Arabia,50 (10-100),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+WEB-CORP@OBK,hire,"Oman, Bahrain, Kuwait",50 (10-100),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEB-CORP@QA,hire,Qatar,5 (0-10),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEB-CORP@UAE,hire,UAE,50 (10-100),,0.3,0.0,.ae (gated),after proof,AE,True
+WEB-CUSTOM@KSA,hire,Saudi Arabia,150 (30-300),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+WEB-CUSTOM@OBK,hire,"Oman, Bahrain, Kuwait",150 (30-300),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEB-CUSTOM@QA,hire,Qatar,150 (30-300),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEB-GCC,hire,GCC,5 (0-10),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEB-MAINT-HEAD@KL,hire,Kerala,50 (10-100),,0.8,0.0,/services/web-development,now,KL,True
+WEB-MAINT-HEAD@KSA,hire,Saudi Arabia,50 (10-100),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+WEB-MAINT-HEAD@OBK,hire,"Oman, Bahrain, Kuwait",50 (10-100),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEB-MAINT-HEAD@QA,hire,Qatar,50 (10-100),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEB-MAINT-KL,hire,Kerala,no data,,0.8,0.0,/services/web-development,now,KL,False
+WEB-REDESIGN@QA,hire,Qatar,50 (10-100),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEB-STACK@KL,hire,Kerala,765 (150-1530),,0.4,0.0,"/services/nextjs-development (D60 test, months 4 to 6); web pillar until then",later,KL,True
+WEB-STACK@KSA,hire,Saudi Arabia,60 (10-120),,0.1,0.0,existing /digital-marketing-agency-riyadh (noindex),after proof,KSA,True
+WEB-STACK@OBK,hire,"Oman, Bahrain, Kuwait",105 (20-210),,0.1,0.0,"GCC hub mention only, with a real client there",never (as a page),OBK,True
+WEB-STACK@QA,hire,Qatar,55 (10-110),,0.1,0.0,"existing /digital-marketing-agency-qatar, IT section (noindex)",after proof,QA,True
+WEBAPP-KL,hire,Kerala,50 (10-100),,0.75,0.0,/services/custom-software-development,now,KL,True

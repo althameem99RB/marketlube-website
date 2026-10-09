@@ -1,0 +1,177 @@
+<!doctype html>
+<!--
+  Sample screen: the sample field-sales app on a phone, a new order (push 25, IT plan §17.6, cut 1; the app page's
+  hero, the second phone in front of the Mac). An order for Demo Hardware, an invented shop, taken by a rep of
+  "Sample Traders", an invented company; round, made-up prices, GST at 18%. Rendered by render.mjs at 390 × 844, 2x,
+  to public/samples/app-field-sales-order.webp.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample screen: new order</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="phone.css" />
+    <style>
+      .title {
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        color: var(--ink-3);
+      }
+      .shop {
+        margin: 2px 16px 0;
+        background: var(--cream);
+        border-radius: 18px;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .shop .n {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .shop .s {
+        font-size: 13px;
+        color: var(--ink-3);
+      }
+      .items {
+        padding: 14px 16px 0;
+        display: grid;
+        gap: 10px;
+      }
+      .item {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+        align-items: center;
+      }
+      .item .n {
+        font-size: 15.5px;
+        font-weight: 600;
+      }
+      .item .p {
+        font-size: 13px;
+        color: var(--ink-3);
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        grid-row: span 2;
+      }
+      .step b {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--cream);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .step b.plus {
+        background: var(--ink);
+        color: #fff;
+      }
+      .step span {
+        min-width: 22px;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .sum {
+        margin: 14px 16px 0;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: var(--cream-2);
+        display: grid;
+        gap: 6px;
+        font-size: 14.5px;
+      }
+      .sum .r {
+        display: flex;
+        justify-content: space-between;
+      }
+      .sum .tot {
+        font-size: 18px;
+        font-weight: 600;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+      .pay {
+        margin: 10px 16px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+        color: var(--ink-3);
+      }
+      .place {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 98px;
+        height: 54px;
+        border-radius: 16px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="screen">
+      <div class="status">
+        <span>11:24</span>
+        <span class="icons"
+          ><span class="sig"><i style="height: 4px"></i><i style="height: 6px"></i><i style="height: 9px"></i><i style="height: 12px"></i></span
+          ><span class="batt"><i></i></span
+        ></span>
+      </div>
+      <div class="appbar">
+        <span><span class="back">‹ Visit 2 of 4</span><div class="title">New order</div></span>
+        <span class="sample-chip">Sample data</span>
+      </div>
+      <div class="shop"><span><div class="n">Demo Hardware</div><div class="s">Credit: 30 days</div></span><span class="pill grey">Branch 2</span></div>
+      <div class="items">
+        <div class="item">
+          <span class="n">Wall putty, 20 kg</span>
+          <span class="step"><b>−</b><span class="num">30</span><b class="plus">+</b></span>
+          <span class="p num">₹800 a bag · ₹24,000</span>
+        </div>
+        <div class="item">
+          <span class="n">White primer, 4 litre</span>
+          <span class="step"><b>−</b><span class="num">6</span><b class="plus">+</b></span>
+          <span class="p num">₹1,500 a can · ₹9,000</span>
+        </div>
+        <div class="item">
+          <span class="n">Brush set</span>
+          <span class="step"><b>−</b><span class="num">12</span><b class="plus">+</b></span>
+          <span class="p num">₹250 a set · ₹3,000</span>
+        </div>
+      </div>
+      <div class="sum">
+        <div class="r"><span>Subtotal</span><span class="num">₹36,000</span></div>
+        <div class="r"><span>GST, 18%</span><span class="num">₹6,480</span></div>
+        <div class="r tot"><span>Total</span><span class="num">₹42,480</span></div>
+      </div>
+      <div class="pay"><span>Delivery: Monday, Branch 2 van</span><span>SO-1190</span></div>
+      <div class="place">Place order</div>
+      <nav class="tabbar"><span>Visits</span><span class="on">Orders</span><span>Shops</span><span>Me</span></nav>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+{
+  "post": "zoho-crm-vs-custom-crm",
+  "spec_id": "A6 (push 25 edit, IT plan §17.5.5)",
+  "title": "Zoho CRM vs Custom CRM: Which Should SMBs Pick?",
+  "byline": "althameem-ali",
+  "written": "2026-10-09",
+  "updated": "2026-10-09 (RELEASE_DAY, push 25: the deploy day)",
+  "research_note": "Zoho's India and UAE CRM prices re-read on 9 Oct 2026 (the pricing page and the price data it loads). The Zoho price lines stay until IT4 (Zoho pricing) publishes, then shrink to one sentence linking it (IT plan §17.5.5).",
+  "not_used": "Zoho's Qatar prices (no QAR list); Zoho partner fees beyond our planning ranges.",
+  "claims": [
+    {
+      "id": "A6-01",
+      "section": "editions table, three-year tables",
+      "label": "public (vendor)",
+      "claim": "Zoho CRM India, billed yearly: Standard ₹800, Professional ₹1,400, Enterprise ₹2,400, Ultimate ₹2,600; billed monthly ₹1,300 to ₹3,200; free for 3 users; local taxes extra. UAE: AED 51, 84, 146, 190 yearly.",
+      "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+      "quote": [
+        "Zoho CRM Pricing and Editions - Free for 3 users",
+        "Standard ... ₹800/user/month",
+        "Professional ... ₹1,400/user/month",
+        "Enterprise ... ₹2,400/user/month",
+        "Ultimate ... ₹2,600/user/month",
+        "Local taxes (VAT, GST, etc.) will be charged in addition to the prices mentioned.",
+        "crm-pricing-val.json zplan-*-monthly INR 1300 / 2100 / 3000 / 3200; zplan-*-yearly AED 51 / 84 / 146 / 190"
+      ],
+      "read": "2026-10-09 09:09 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "A6-02",
+      "section": "three-year table, break-even, dirhams",
+      "label": "ours (model)",
+      "claim": "The CRM three-year rows (₹2 lakh, ₹5 lakh and ₹7 lakh builds), the Zoho all-in planning ranges, the break-even builds and the AED table at 10, 25 and 50 users, with our support at the larger of the care plan's floor and 15 to 20% of the build a year (A6-07).",
+      "source_url": "docs/research/it-plan-2026-10-09/pricing-tools/three_year.py and all_in.py, re-run 2026-10-09 (licences, hosting, the Zoho all-in rows); the care floor from src/content/prices.ts (care-sw); the arithmetic below, re-done for push 25's release fix, 9 Oct 2026",
+      "quote": [
+        "Inputs as A6 prints them: hosting ₹5,000 / 8,000 / 11,000 a month (36 months: ₹1.80 / 2.88 / 3.96 lakh) and AED 200 / 300 / 400 (AED 7,200 / 10,800 / 14,400) at 10 / 25 / 50 users; Zoho licences = users × price × 36",
+        "Our support a year = the larger of the care floor (care-sw: ₹10,000 × 12 = ₹1.20 lakh; AED 500 × 12 = AED 6,000) and 15 to 20% of the build",
+        "₹2 lakh build: 15 to 20% = ₹0.30 to 0.40 lakh, under the floor, so ₹1.20 lakh a year; 2.00 + 3 × 1.20 + 1.80 / 2.88 / 3.96 = ₹7.40 / 8.48 / 9.56 lakh",
+        "₹5 lakh build: 15 to 20% = ₹0.75 to 1.00 lakh, under the floor, so ₹1.20 lakh a year; 5.00 + 3.60 + 1.80 / 2.88 / 3.96 = ₹10.40 / 11.48 / 12.56 lakh",
+        "₹7 lakh build: 15 to 20% = ₹1.05 to 1.40 lakh, so ₹1.20 to 1.40 lakh a year; 7.00 + 3.60 to 4.20 + 1.80 / 2.88 / 3.96 = ₹12.40 to 13.00 / 13.48 to 14.08 / 14.56 to 15.16 lakh",
+        "AED 25,000 build: 15 to 20% = AED 3,750 to 5,000, under the floor, so AED 6,000 a year; 25,000 + 18,000 + 7,200 / 10,800 / 14,400 = AED 50,200 / 53,800 / 57,400",
+        "Zoho licences over three years: Standard ₹2.88 / 7.20 / 14.40 lakh, Professional ₹5.04 / 12.60 / 25.20 lakh, Enterprise ₹8.64 / 21.60 / 43.20 lakh; AED 18,360 / 45,900 / 91,800, 30,240 / 75,600 / 151,200, 52,560 / 131,400 / 262,800 (unchanged)",
+        "Break-even build B solves B + 3 × max(1.20, s × B) + H = L (L = licences, H = 36 months of hosting; s = 20% gives the low end, 15% the high end). The floor binds while s × B ≤ 1.20, so up to ₹6 lakh at 20% and ₹8 lakh at 15%: there B = L − H − 3.60; above it B = (L − H) ÷ (1 + 3s). B below zero means none: hosting and the floor alone cost more than the licences",
+        "Standard: 10 users 2.88 − 1.80 − 3.60 = −2.52, none; 25 users 7.20 − 2.88 − 3.60 = ₹0.72 lakh at both rates; 50 users 14.40 − 3.96 − 3.60 = 6.84 at 15% (under ₹8 lakh, so the floor binds) and (14.40 − 3.96) ÷ 1.6 = 6.525 at 20% (over ₹6 lakh): ₹6.53 to 6.84 lakh",
+        "Professional: 10 users 5.04 − 1.80 − 3.60 = −0.36, none; 25 users 12.60 − 2.88 − 3.60 = 6.12 at 15% and (12.60 − 2.88) ÷ 1.6 = 6.075 at 20%: ₹6.08 to 6.12 lakh; 50 users (25.20 − 3.96) ÷ 1.6 to ÷ 1.45 = ₹13.28 to 14.65 lakh (the floor doesn't bind; unchanged)",
+        "Enterprise: 10 users 8.64 − 1.80 − 3.60 = ₹3.24 lakh at both rates; 25 users (21.60 − 2.88) ÷ 1.6 to ÷ 1.45 = ₹11.70 to 12.91 lakh; 50 users (43.20 − 3.96) ÷ 1.6 to ÷ 1.45 = ₹24.52 to 27.06 lakh (unchanged, as printed)",
+        "Zoho CRM Professional all-in (licences + a partner's set-up and support, the planning ranges in the post): ₹6.04 to 10.04 / 14.60 to 19.60 / 28.20 to 34.20 lakh (unchanged)"
+      ],
+      "read": "repo",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services; arithmetic re-done for push 25's release fix)",
+        "note": "matches the final pass content verifier's own recomputation of 9 Oct 2026, about 18:40 IST: ₹7.40, 8.48 and 9.56 lakh; ₹10.40, 11.48 and 12.56; ₹12.40 to 13.00, 13.48 to 14.08 and 14.56 to 15.16; AED 50,200, 53,800 and 57,400"
+      },
+      "notes": "Push 25 release fix (9 Oct 2026): the rows had priced our support and changes at 15 to 20% of the build a year on every build (₹30,000 to 1 lakh a year on the ₹2 lakh and ₹5 lakh CRMs, AED 3,750 to 5,000 on the AED 25,000 one), below the care plan's floor (prices.ts care-sw: from ₹10,000 or AED 500 a month; /pricing: 'on larger builds, typically 15 to 20% of the build a year') and below the ₹10,000 to 50,000 a month maintenance assumption of the cost guide A6 says it follows (B11). Every other input is unchanged. Before the fix: ₹2 lakh 4.70 to 5.00 / 5.78 to 6.08 / 6.86 to 7.16; ₹5 lakh 9.05 to 9.80 / 10.13 to 10.88 / 11.21 to 11.96; ₹7 lakh 11.95 to 13.00 / 13.03 to 14.08 / 14.11 to 15.16; AED 43,450 to 47,200 / 47,050 to 50,800 / 50,650 to 54,400; break-even Standard 0.68 to 0.74 / 2.70 to 2.98 / 6.53 to 7.20, Professional 2.02 to 2.23 / 6.08 to 6.70 / 13.28 to 14.65, Enterprise 4.28 to 4.72 / 11.70 to 12.91 / 24.52 to 27.06. Two claims flipped and were rewritten (A6-06, A6-08); the post's 'What the table shows', break-even and dirham paragraphs follow the new figures, and its changelog has a line for the change."
+    },
+    {
+      "id": "A6-03",
+      "section": "dirhams",
+      "label": "public (central bank)",
+      "claim": "FBIL ₹26.3477 a dirham (8 October 2026): CRM Professional's AED 84 ≈ ₹2,213 a user a month.",
+      "source_url": "https://www.rbi.org.in/",
+      "quote": [
+        "INR / 1 AED | : | 26.3477",
+        "(As at 1.00pm of October 08, 2026) (Source : FBIL)"
+      ],
+      "read": "2026-10-09 09:23 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:23 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "A6-04",
+      "section": "disclosure",
+      "label": "ours",
+      "claim": "Our CRM starting prices: a focused lead CRM from ₹2 lakh; a CRM with a WhatsApp inbox from ₹5 lakh; both before GST; UAE AED 25,000 (in the dirham table, before VAT).",
+      "source_url": "src/content/prices.ts (Marketlube IT price list, 9 Oct 2026; pricing delegated by the founder, 8 Oct 2026, 23:58 IST)",
+      "quote": "crm-focused 200000 / 10000; crm-whatsapp 500000 / 25000; TAX_LINE \"before GST (18%) in India and before VAT where it applies in the Gulf\"",
+      "read": "repo",
+      "notes": "Push 25 round 2 (9 Oct 2026): the disclosure says the rupee prices are before GST (IT plan §15.1, item 2).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "A6-05",
+      "section": "three-year table",
+      "label": "public (vendor)",
+      "claim": "Odoo One App Free: one app, unlimited users, ₹0.",
+      "source_url": "https://www.odoo.com/pricing",
+      "quote": "One App Free Rs 0 One app, unlimited users Odoo Online",
+      "read": "2026-10-09 09:09 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:09 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "A6-06",
+      "section": "what the table shows (the 10, 25 and 50-user bullets), the break-even paragraph",
+      "label": "ours (model)",
+      "claim": "Against Zoho CRM Standard's licences alone, our builds win only at 50 users, and only up to about ₹6.5 to 6.8 lakh (break-even ₹6.53 to 6.84 lakh): the ₹2 lakh and ₹5 lakh builds cost ₹9.56 and ₹12.56 lakh over three years against ₹14.40 lakh, the ₹7 lakh example ₹14.56 to 15.16 lakh. At 25 users Standard's ₹7.20 lakh is less than our smallest build's ₹8.48 lakh; at 10 users Standard's ₹2.88 lakh and Professional's ₹5.04 lakh are less than ₹7.40 lakh, and hosting and the care floor alone (₹1.80 + 3.60 = ₹5.40 lakh) cost more than either, so no build of ours costs less.",
+      "source_url": "the post's own three-year and break-even tables (A6-02); pricing.md §4.3 and §4.5",
+      "quote": [
+        "Zoho CRM Standard licences (₹800 × users × 36): ₹2.88 / 7.20 / 14.40 lakh at 10, 25 and 50 users",
+        "Zoho CRM Professional licences (₹1,400): ₹5.04 / 12.60 / 25.20 lakh",
+        "Custom focused lead CRM, ₹2 lakh build: ₹7.40 / 8.48 / 9.56 lakh; ₹5 lakh: ₹10.40 / 11.48 / 12.56 lakh; ₹7 lakh: ₹12.40 to 13.00 / 13.48 to 14.08 / 14.56 to 15.16 lakh",
+        "Break-even against Zoho CRM Standard: none / ₹0.72 / ₹6.53 to 6.84 lakh; against Professional: none / ₹6.08 to 6.12 / ₹13.28 to 14.65 lakh (A6-02)"
+      ],
+      "read": "repo",
+      "notes": "Push 25 round 1: the bullet said 'from about 50 users, and only at the smaller builds', which its own table contradicted at 25 users. Push 25 release fix (9 Oct 2026): with our support at the care floor the claim flipped again: it said 'from about 25 users at our smallest build' (₹5.78 to 6.08 lakh against ₹7.20 lakh), and at 25 users the smallest build is now ₹8.48 lakh against ₹7.20 lakh, so it wins only at 50; the 10-user bullet said 'Zoho is cheaper or level' and now says Zoho CRM Standard and Professional cost less.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services; push 25 release fix)",
+        "note": "the bullets' and the break-even paragraph's wording checked against the post's recomputed tables"
+      }
+    },
+    {
+      "id": "A6-07",
+      "section": "the custom CRM assumption, the dirham table's custom row, the changelog",
+      "label": "ours",
+      "claim": "Our support and changes on a custom CRM run on the software and AI care plan, from ₹10,000 a month before GST (₹1.2 lakh a year; AED 500 a month before VAT), typically 15 to 20% of the build a year on larger builds; the model counts whichever is more.",
+      "source_url": "src/content/prices.ts (care-sw); /pricing; B11 custom-software-development-cost-india (maintenance planning assumption)",
+      "quote": [
+        "row(\"care-sw\", \"custom-software-development\", \"Software and AI care plan\", \"the software and AI care plan (on larger builds, typically 15 to 20% of the build a year)\", 10000, 500, \"month\", \"from launch\", { detail: \"On larger builds, typically 15 to 20% of the build a year\" })",
+        "B11: \"Our planning assumption for a stable CRM or ERP is two to five developer-days a month: ₹10,000–₹50,000 at the lean rate\""
+      ],
+      "read": "repo",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services; push 25 release fix)",
+        "note": "₹1.2 lakh a year is the floor of B11's ₹10,000 to 50,000 a month, so A6 now follows the guide it cites"
+      }
+    },
+    {
+      "id": "A6-08",
+      "section": "the CRM page's Zoho FAQ (src/content/services.ts, crm-development: 'Custom CRM or Zoho / HubSpot: which should we choose?')",
+      "label": "ours (model)",
+      "claim": "At 25 users a custom CRM costs less over three years than Zoho CRM Professional's licences only if it costs under about ₹6.1 lakh to build, with hosting and support; at 10 users Zoho costs less than any CRM we build.",
+      "source_url": "this post's break-even table (Professional at 25 users ₹6.08 to 6.12 lakh) and three-year table (Professional ₹5.04 lakh at 10 users against ₹7.40 lakh for our ₹2 lakh focused CRM); A6-02",
+      "quote": [
+        "Break-even against Zoho CRM Professional at 25 users: ₹6.08 to 6.12 lakh",
+        "10 users: Zoho CRM Professional licences ₹5.04 lakh; custom focused lead CRM, ₹2 lakh build, ₹7.40 lakh"
+      ],
+      "read": "repo",
+      "notes": "Push 25 release fix (9 Oct 2026): the FAQ said 'under about ₹6 to 6.7 lakh' and 'at 10 users Zoho costs about the same as our smallest build and less than anything larger' (₹5.04 lakh against ₹4.70 to 5.00 lakh before the fix); at ₹7.40 lakh against ₹5.04 lakh, Zoho costs less, said plainly.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services; push 25 release fix)",
+        "note": "the FAQ's two figures checked against the post's recomputed tables"
+      }
+    }
+  ]
+}

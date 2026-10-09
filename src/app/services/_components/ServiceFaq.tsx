@@ -3,12 +3,15 @@
  * rail: the heading, a way to ask directly, and 2–3 services usually bought
  * alongside this one as plain hairline rows — a small real-work thumbnail,
  * the name with its arrow and the one-liner (service ↔ service links,
- * seo-architecture §6). Nothing truncated.
+ * seo-architecture §6). Nothing truncated. On phones the pairs fold behind
+ * one "Pairs well with" row (Disclosure openFrom="sm": the links stay in the
+ * HTML, and from sm the list shows as before; push 25 final pass).
  */
 import type { CSSProperties } from "react";
 import Link from "@/components/ui/IntentLink";
 import type { Service } from "@/content/types";
 import { FAQ } from "@/components/ui/FAQ";
+import { Disclosure } from "@/components/ui/Disclosure";
 import { relatedServices } from "./service-meta";
 import { lookFor, toneVars } from "./looks";
 import { PicFill } from "./pic";
@@ -26,7 +29,7 @@ export function ServiceFaq({ service }: { service: Service }) {
             <h2 id="faq-title" className="text-display-l text-fg">
               Questions, <span className="text-fg-3">answered.</span>
             </h2>
-            <p className="mt-3 max-w-[40ch] text-lead text-fg-2 sm:mt-5">
+            <p data-lint-template="" className="mt-3 max-w-[40ch] text-lead text-fg-2 sm:mt-5">
               Something else on your mind?{" "}
               <Link
                 href="/contact"
@@ -38,40 +41,55 @@ export function ServiceFaq({ service }: { service: Service }) {
             </p>
 
             {related.length > 0 && (
-              <nav aria-label="Related services" className="mt-5 sm:mt-12">
-                <h3 className="text-[0.9375rem] text-fg-3">Pairs well with</h3>
-                <ul className="mt-2 border-b border-line sm:mt-3">
-                  {related.map((r) => {
-                    const look = lookFor(r);
-                    return (
-                      <li key={r.slug} className="border-t border-line" style={toneVars(look.tone) as CSSProperties}>
-                        <Link
-                          href={`/services/${r.slug}`}
-                          className="group/rel flex min-h-11 items-center gap-4 py-3.5 max-sm:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
-                        >
-                          <span className="relative size-14 shrink-0 overflow-hidden rounded-[6px] bg-surface-1 max-sm:size-12">
-                            <span className="absolute inset-0 transition-transform duration-hover-move ease-hover group-hover/rel:scale-[1.06]">
-                              <PicFill pic={look.cover} look={look} sizes="56px" decorative />
-                            </span>
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block text-[1.0625rem] font-medium text-fg transition-colors duration-hover ease-hover group-hover/rel:text-[var(--ac)]">
-                              {r.name}
-                              {" "}
-                              <span
-                                aria-hidden
-                                className="inline-block transition-transform duration-hover-move ease-hover group-hover/rel:translate-x-1"
-                              >
-                                →
+              <nav aria-label="Related services" data-lint-template="" className="mt-5 sm:mt-12">
+                {/* phones: one "Pairs well with" row that opens the list (MOBILE-DESIGN-PLAN §3.3, the service
+                    template's FAQ ≤ 1.2 screens; push 25 final pass: the software page within 10.5 at 390); from
+                    sm the fold is always open and its row hidden, so the heading and rows show as before */}
+                <Disclosure
+                  summary={
+                    <>
+                      Pairs well with <span className="tnum ml-1 font-normal text-fg-3">{related.length}</span>
+                    </>
+                  }
+                  openFrom="sm"
+                  className="border-b-0"
+                  summaryClassName="border-y border-line supports-[selector(::details-content)]:sm:hidden"
+                  contentClassName="pb-0"
+                >
+                  <h3 className="text-[0.9375rem] text-fg-3 max-sm:sr-only">Pairs well with</h3>
+                  <ul className="mt-2 border-b border-line max-sm:mt-0 max-sm:[&>li:first-child]:border-t-0 sm:mt-3">
+                    {related.map((r) => {
+                      const look = lookFor(r);
+                      return (
+                        <li key={r.slug} className="border-t border-line" style={toneVars(look.tone) as CSSProperties}>
+                          <Link
+                            href={`/services/${r.slug}`}
+                            className="group/rel flex min-h-11 items-center gap-4 py-3.5 max-sm:py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                          >
+                            <span className="relative size-14 shrink-0 overflow-hidden rounded-[6px] bg-surface-1 max-sm:size-12">
+                              <span className="absolute inset-0 transition-transform duration-hover-move ease-hover group-hover/rel:scale-[1.06]">
+                                <PicFill pic={look.cover} look={look} sizes="56px" decorative />
                               </span>
                             </span>
-                            <span className="mt-0.5 block text-[0.875rem] leading-snug text-fg-3">{r.short}</span>
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-[1.0625rem] font-medium text-fg transition-colors duration-hover ease-hover group-hover/rel:text-[var(--ac)]">
+                                {r.name}
+                                {" "}
+                                <span
+                                  aria-hidden
+                                  className="inline-block transition-transform duration-hover-move ease-hover group-hover/rel:translate-x-1"
+                                >
+                                  →
+                                </span>
+                              </span>
+                              <span className="mt-0.5 block text-[0.875rem] leading-snug text-fg-3">{r.short}</span>
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Disclosure>
               </nav>
             )}
           </div>

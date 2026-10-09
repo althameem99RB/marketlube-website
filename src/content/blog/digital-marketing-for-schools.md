@@ -1,7 +1,7 @@
 ---
 title: "Digital Marketing for Schools: A Kerala Admissions Plan"
 description: "Digital marketing for schools and preschools in Kerala: what parents search, grade-matched admission pages, Meta and Google ads, campus visits and the rules."
-date: "2026-10-10" # E8, push 23: RELEASE_DAY; E7 to E10 go public together on the release day (EQ-13), E11 is held until the 9 Oct Google read
+date: "2026-10-10" # E8, push 23: RELEASE_DAY; E7 to E11 go public together on the release day (EQ-13); E11 cleared the 9 Oct Google read
 category: "playbooks"
 tags: ["education", "schools", "preschool", "admissions", "kerala"]
 keyword: "digital marketing for schools"

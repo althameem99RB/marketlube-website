@@ -64,15 +64,17 @@ export const SHOW_LEGACY_STATS = false;
  *   old site's figure, which the clients the site names had overtaken.)
  *   31 since 7 Oct 2026, when Tejori's /work page joined (30 before); 32 when Drillshore
  *   Academy's case study joined and 33 when Zealous Learning's did (both 8 Oct 2026).
- * - 2022 = founding year (site.founded). 16 = entries in services.ts
+ * - 2022 = founding year (site.founded). 17 = entries in services.ts
  *   (14 until release 16 added SaaS explainer videos and AI automation,
- *   4 Oct 2026). Nothing recounts it: change it with services.ts.
+ *   4 Oct 2026; 16 until push 25 added ERP development, live on its
+ *   RELEASE_DAY, 9 Oct 2026). The SEO lint fails when it differs from
+ *   services.ts (push 25): change it with services.ts.
  */
 export const countableStats = [
   { suffix: "", label: "Portfolio projects" },
   { value: 33, suffix: "", label: "Brands partnered" },
   { value: 2022, suffix: "", label: "Growth partner since" },
-  { value: 16, suffix: "", label: "Services" },
+  { value: 17, suffix: "", label: "Services" },
 ] as const satisfies readonly [Omit<SiteStat, "value">, ...SiteStat[]];
 
 /** Where the /contact form's Send goes: see `site.contact.mode` */
@@ -195,6 +197,8 @@ export const blogCategories = [
   { slug: "branding-and-design", name: "Branding & Design" },
   { slug: "websites-and-ecommerce", name: "Websites & E-commerce" },
   { slug: "crm-and-automation", name: "CRM & Automation" },
+  // push 25 (IT plan §17.4.14; Critic, SEO 18): renders "Software, ERP and Apps Guides & Insights" (40; 53 with the suffix)
+  { slug: "software-erp-and-apps", name: "Software, ERP and Apps" },
   { slug: "playbooks", name: "Industry & Market Playbooks" },
 ] as const;
 

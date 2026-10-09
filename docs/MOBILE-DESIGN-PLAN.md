@@ -158,7 +158,7 @@ Today's distribution at 390: body text is 16 px (35–40% of characters) or 15 p
 - **Up to 2.0 screens** is allowed for the core index/proof content only: the `/work` grid, the `/blog` list, the `/industries` grid, a case-study gallery, and the contact form block.
 - **Exempt:** the article body. It still has to follow the TOC and table rules.
 - **Footer:** ≤ 1.4 screens.
-- **Page totals:** home ≤ 14.5 · `/services` ≤ 9 · service detail ≤ 10.5 · location ≤ 11.5 · `/industries` ≤ 7 · `/work` ≤ 11.5 · project ≤ 10.5 · case study ≤ 11 · about ≤ 11 · `/blog` ≤ 7.5 · contact ≤ 3.5.
+- **Page totals:** home ≤ 14.5 · `/services` ≤ 9 · service detail ≤ 10.5 (push 25's final pass, 9 Oct 2026: round 3 measured the software page at 11.58 at 390, ERP 11.29, app and AI 11.05 and CRM 10.85, the growth in "Work that proves it."; with each IT page's proof notes, a sample under its proof and its closing links folded on phones behind one "More proof" row, and every service page's "Pairs well with" behind its own row, the nine IT pages measure 9.41 to 10.34 and branding, the control, 10.08, with every Work section within 1.0 and every FAQ section within 1.3; the software page needs both folds, at 10.60 with the first alone; tablets and desktops measure as before) · location ≤ 11.5 · `/industries` ≤ 7 · `/work` ≤ 11.5 · project ≤ 10.5 · case study ≤ 11 · about ≤ 11 · `/blog` ≤ 7.5 · contact ≤ 3.5 · `/pricing` ≤ 11.5 (push 25, the inner-page ceiling: 14.13 screens as first built; 11.42 at 390 after round 1 on 9 Oct 2026, with its price tables as one short block per row below `sm`, but stores and apps at 1.43 and CRM and ERP at 1.41; 10.79 after round 2 the same day, every section within the 1.3 default (the largest 1.27), so the price tables need no place in the 2.0 list above. At 360 × 780 it runs 12.24, as other pages run longer there).
 
 ### 3.4 Tap targets and thumb reach
 
@@ -393,9 +393,9 @@ P0 = ship first: defects and the biggest length wins on money pages. P1 = this w
 | 2 | `ServiceOverview` | 2.13 | ≤ 1.3: statement + first paragraph, the rest in "Read more"; the "What we hold ourselves to" card as 3 inline stats; tools as one line | P1 |
 | 3 | `Included` | 1.95 | ≤ 1.2: the 6 items as `Disclosure` rows (title visible) + one 3-image strip | P1 |
 | 4 | `ProcessBand` | 1.16 | keep | – |
-| 5 | `ServiceWork` | 2.02 | ≤ 1.0: `SwipeRail` of project cards; case-study and industry links as 44 px rows | P1 |
+| 5 | `ServiceWork` | 2.02 | ≤ 1.0: `SwipeRail` of project cards; case-study and industry links as 44 px rows (push 25 final pass: proof notes, a sample under the proof and the closing links in one "More proof" fold on phones) | P1 |
 | 6 | Reading list (`services/[slug]/page.tsx`) | 1.63 | ≤ 0.9: `PostCard variant="row"` ×3 | P1 |
-| 7 | `ServiceFaq` + "Pairs well with" | 1.45 | ≤ 1.2: pairs-well as a mini grid | P2 |
+| 7 | `ServiceFaq` + "Pairs well with" | 1.45 | ≤ 1.2: pairs-well as a mini grid (push 25 final pass: a phone-only fold instead, Disclosure openFrom="sm"; the IT pages' FAQ sections 0.91 to 1.28 at 390, and three are over this row's 1.2 target, within the 1.3 default: web 1.28, AI 1.22 and software 1.21) | P2 |
 
 ### `/industries`: 10.1 → ≤ 7 (M3)
 

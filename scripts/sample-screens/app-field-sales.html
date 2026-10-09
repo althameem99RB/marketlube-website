@@ -1,0 +1,253 @@
+<!doctype html>
+<!--
+  Sample screen: the admin view of a sample field-sales app (push 25, IT plan §17.6, cut 1; the app page's hero, on
+  the Mac, with the app's two phone screens drawn side by side over its right side by <SampleScreen>, so the right
+  fifth of this screen carries nothing that matters: the visits card keeps its figures in its left half). Orders by
+  rep for "Sample Traders", an invented company: reps as roles, invented shops, round figures. The time is about
+  1:15 pm, as on the phones: Sales rep 2 has done 2 of 4 visits, and the two still to visit are the phone's (builder 3,
+  9 Oct 2026: the visits card gained its progress bars and the "still to visit" list, and no shop in the latest orders
+  is one a rep still has to visit or Sales rep 2 visited). Rendered by render.mjs at 1440 × 900, 2x, to public/samples/app-field-sales.webp.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample screen: field sales admin</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 22px;
+        padding: 26px 36px 30px;
+        height: calc(900px - 76px);
+      }
+      .kpis {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .kpi {
+        border-radius: 16px;
+        padding: 18px 22px;
+        min-height: 128px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .kpi .k {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .kpi .v {
+        font-size: 36px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      .kpi .v small {
+        font-size: 20px;
+        font-weight: 400;
+      }
+      .kpi.blue {
+        background: var(--blue);
+        color: #fff;
+      }
+      .kpi.green {
+        background: var(--green);
+      }
+      .kpi.cream {
+        background: var(--cream);
+      }
+      .kpi.sun {
+        background: var(--sun);
+      }
+      .panel {
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+      .panel header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .rep {
+        display: grid;
+        grid-template-columns: 110px 1fr 70px 100px;
+        align-items: center;
+        gap: 12px;
+        font-size: 15.5px;
+      }
+      .rep .bar {
+        height: 22px;
+        border-radius: 6px;
+        background: var(--cream-2);
+        overflow: hidden;
+      }
+      .rep .bar i {
+        display: block;
+        height: 100%;
+        background: var(--blue);
+      }
+      .rep .o,
+      .rep .val {
+        text-align: right;
+      }
+      .rep .val {
+        font-weight: 600;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th {
+        text-align: left;
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--ink-3);
+        padding: 6px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      td {
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .r {
+        text-align: right;
+      }
+      .visit {
+        display: grid;
+        grid-template-columns: 104px 74px 150px 64px;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .visit .bar {
+        height: 10px;
+        border-radius: 5px;
+        background: var(--cream);
+        overflow: hidden;
+      }
+      .visit .bar i {
+        display: block;
+        height: 100%;
+        background: var(--green);
+      }
+      .visit .route {
+        color: var(--ink-3);
+      }
+      .visit .n {
+        font-weight: 600;
+      }
+      .h-row {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .todo {
+        margin-top: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .todo .sub {
+        font-size: 13px;
+        color: var(--ink-3);
+        margin-bottom: 4px;
+      }
+      .stop {
+        display: grid;
+        grid-template-columns: 52px 168px 104px;
+        gap: 12px;
+        align-items: center;
+        font-size: 14.5px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        background: var(--cream-2);
+      }
+      .stop .tm {
+        font-weight: 600;
+      }
+      .stop .who {
+        color: var(--ink-3);
+      }
+      .left {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: 22px;
+        min-width: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand"><span class="mark">S</span>Sample Traders <small>Field sales</small></div>
+      <nav class="tabs"><span class="tab on">Today</span><span class="tab">Orders</span><span class="tab">Visits</span><span class="tab">Customers</span><span class="tab">Reps</span></nav>
+      <span class="spacer"></span>
+      <span class="sample-chip">Sample data</span>
+      <span class="who">Sales office <span class="avatar">SO</span></span>
+    </div>
+    <main>
+      <section class="kpis">
+        <div class="kpi blue"><span class="k">Orders today</span><span class="v num">18</span></div>
+        <div class="kpi green"><span class="k">Order value</span><span class="v num">₹2,40,000</span></div>
+        <div class="kpi cream"><span class="k">Visits done</span><span class="v num">26 <small>of 32</small></span></div>
+        <div class="kpi sun"><span class="k">Reps out today</span><span class="v num">5</span></div>
+      </section>
+
+      <div class="left">
+        <section class="card panel">
+          <header><span class="h">Orders by rep</span><span class="label">Today, from visits and calls</span></header>
+          <div class="rep"><span>Sales rep 1</span><span class="bar"><i style="width: 100%"></i></span><span class="o num">5</span><span class="val num">₹68,000</span></div>
+          <div class="rep"><span>Sales rep 2</span><span class="bar"><i style="width: 76%"></i></span><span class="o num">4</span><span class="val num">₹52,000</span></div>
+          <div class="rep"><span>Sales rep 3</span><span class="bar"><i style="width: 71%"></i></span><span class="o num">4</span><span class="val num">₹48,000</span></div>
+          <div class="rep"><span>Sales rep 4</span><span class="bar"><i style="width: 62%"></i></span><span class="o num">3</span><span class="val num">₹42,000</span></div>
+          <div class="rep"><span>Sales rep 5</span><span class="bar"><i style="width: 44%"></i></span><span class="o num">2</span><span class="val num">₹30,000</span></div>
+        </section>
+        <section class="card panel">
+          <header><span class="h">Latest orders</span><span class="label">From the app, as reps place them</span></header>
+          <table>
+            <thead><tr><th>Order</th><th>Shop</th><th>Rep</th><th class="r">Value</th></tr></thead>
+            <tbody>
+              <tr><td class="semi">SO-1190</td><td>Demo Hardware</td><td>Sales rep 2</td><td class="r num semi">₹42,480</td></tr>
+              <tr><td class="semi">SO-1189</td><td>Demo Ceramics</td><td>Sales rep 1</td><td class="r num semi">₹18,000</td></tr>
+              <tr><td class="semi">SO-1188</td><td>Demo Building Supply</td><td>Sales rep 4</td><td class="r num semi">₹12,500</td></tr>
+              <tr><td class="semi">SO-1187</td><td>Example Lighting</td><td>Sales rep 3</td><td class="r num semi">₹9,000</td></tr>
+              <tr><td class="semi">SO-1186</td><td>Demo Tiles</td><td>Sales rep 5</td><td class="r num semi">₹15,000</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="card panel">
+        <div class="h-row"><span class="h">Visits today</span><span class="label">26 of 32 done</span></div>
+        <div>
+          <div class="visit"><span>Sales rep 1</span><span class="route">Route A</span><span class="bar"><i style="width: 100%"></i></span><span class="n num">7 of 7</span></div>
+          <div class="visit"><span>Sales rep 2</span><span class="route">Route B</span><span class="bar"><i style="width: 50%"></i></span><span class="n num">2 of 4</span></div>
+          <div class="visit"><span>Sales rep 3</span><span class="route">Route C</span><span class="bar"><i style="width: 86%"></i></span><span class="n num">6 of 7</span></div>
+          <div class="visit"><span>Sales rep 4</span><span class="route">Route D</span><span class="bar"><i style="width: 75%"></i></span><span class="n num">6 of 8</span></div>
+          <div class="visit"><span>Sales rep 5</span><span class="route">Route E</span><span class="bar"><i style="width: 83%"></i></span><span class="n num">5 of 6</span></div>
+        </div>
+        <div class="todo">
+          <span class="sub">Still to visit · 6</span>
+          <div class="stop"><span class="tm num">2:00</span><span>Test Stores</span><span class="who">Sales rep 2</span></div>
+          <div class="stop"><span class="tm num">2:30</span><span>Demo Fittings</span><span class="who">Sales rep 3</span></div>
+          <div class="stop"><span class="tm num">3:15</span><span>Example Ceramics</span><span class="who">Sales rep 4</span></div>
+          <div class="stop"><span class="tm num">3:40</span><span>Sample Glass House</span><span class="who">Sales rep 4</span></div>
+          <div class="stop"><span class="tm num">4:30</span><span>Sample Electricals</span><span class="who">Sales rep 2</span></div>
+          <div class="stop"><span class="tm num">5:00</span><span>Test Mart</span><span class="who">Sales rep 5</span></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

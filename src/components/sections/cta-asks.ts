@@ -40,6 +40,7 @@ export const ASK_BY_SERVICE: Partial<Record<ServiceSlug, string>> = {
   "app-development": "an app?",
   "ui-ux-design": "ui/ux\ndesign?",
   "custom-software-development": "custom\nsoftware?",
+  "erp-development": "an erp?",
   "it-support": "a helpdesk?",
 };
 
@@ -60,6 +61,7 @@ export const ASK_ORDER: ServiceSlug[] = [
   "app-development",
   "ui-ux-design",
   "custom-software-development",
+  "erp-development",
   "it-support",
 ];
 

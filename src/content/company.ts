@@ -398,6 +398,13 @@ The guides cover lead routing and assignment, follow-up rules that fire before a
 
 This is the category closest to our CRM development service, where we build custom CRMs, portals and automations and connect them to the campaigns that fill them. It's the point where marketing becomes operations.`,
 
+  // push 25 (IT plan §17.4.14): its own words, about 170; the pillar links under it are the category's services. It is
+  // read only once IT1 (the app cost guide its first paragraph names) is public: the topic opens with IT1 (src/lib/blog.ts
+  // TOPIC_OPENINGS). ZAJEL's portal is ours by design, not "built and runs" (ZAJEL runs it; push 25 round 1)
+  "software-erp-and-apps": `These guides are for owners deciding whether to buy software or have it built. They price things with dated sources: what a custom web app, CRM or ERP costs from a lean Kerala team, what Odoo and Zoho cost over three years at 10, 25 and 50 users, and what an Android and iOS app costs by feature. They also cover the rules a system has to follow, such as e-invoicing in India and the UAE, and how to move off Tally or Excel without losing a month's books.
+
+Where a packaged product is the better buy, they say so. The examples come from software our own team built and runs, ReelsBuddy's ERP and team apps and Xale CRM, built by the team behind Marketlube, and from the customs portal we designed for ZAJEL. When you're ready to build, our custom software, custom ERP and mobile app pages show what we make and what it starts at.`,
+
   playbooks: `Good marketing advice changes with the industry and the market. A builder in Calicut, a clinic in Kochi, a jewellery showroom before wedding season and a D2C brand launching in Dubai all need different channels, calendars and budgets. This category collects our playbooks for those specific situations.
 
 Industry playbooks cover sectors such as real estate, healthcare, education, restaurants and cafés, hotels and tourism, retail and e-commerce, and jewellery. Each one sets out the problems specific to that sector, the services that tend to move the needle and the benchmarks we plan against. Market playbooks cover the places our clients sell: Kerala and the rest of India, the UAE, Saudi Arabia, Qatar and the wider GCC. They look at language, buying habits, platform mix, regulation and seasons such as Onam, Ramadan, Eid, the Dubai Shopping Festival and national days.

@@ -84,7 +84,10 @@ export function ServiceOverview({ service, look }: { service: Service; look: Loo
       {outcomes.length > 0 && (
         <Reveal className="mt-8 sm:mt-12 md:mt-16">
           <div className="rounded-[10px]" style={{ background: panel.c, color: panel.ink }}>
-            <div className="flex flex-col gap-1 border-b border-[color-mix(in_srgb,currentColor_16%,transparent)] px-6 py-4 sm:py-5 md:flex-row md:items-baseline md:justify-between md:gap-8 md:px-8">
+            <div
+              data-lint-template=""
+              className="flex flex-col gap-1 border-b border-[color-mix(in_srgb,currentColor_16%,transparent)] px-6 py-4 sm:py-5 md:flex-row md:items-baseline md:justify-between md:gap-8 md:px-8"
+            >
               <h3 className="text-[1.0625rem] font-semibold tracking-[-0.01em]">What we hold ourselves to</h3>
               <p className="text-[0.8125rem] leading-snug opacity-70">
                 Service targets and planning benchmarks, not claims about any client&rsquo;s results.

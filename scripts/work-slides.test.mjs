@@ -399,6 +399,22 @@ test("nav previews: word blocks where there is no work, at most 8 slides an item
   }
 });
 
+test("G27c: the Branch Accounts dashboard never fills in for a Gulf feed; the India feeds that show it today keep it", () => {
+  const branchAccounts = (s) => s.mediaKey === "accoundingsDash";
+  assert.ok(lib.some(branchAccounts), "it is still in the library (its Kerala and unmarketed feeds, as live today)");
+  // every piece a Gulf card of these services could reach, on 60 days: the Dubai page's UI/UX card (push 25) relayed it
+  for (let i = 0; i < 60; i++) {
+    const day = new Date(Date.UTC(2026, 9, 10 + i)).toISOString().slice(0, 10);
+    for (const slug of ["ui-ux-design", "crm-development", "custom-software-development"]) {
+      const gulf = W.serviceSlides(slug, { salt: `loc:digital-marketing-agency-dubai:${slug}`, head: 1, max: 999, perClient: 999 }, new Set(), "gulf", day);
+      assert.ok(gulf.length > 0, `${day}: the Gulf ${slug} feed is empty`);
+      assert.ok(!gulf.some(branchAccounts), `${day}: the Gulf ${slug} feed fills in with the Branch Accounts dashboard`);
+    }
+  }
+  const india = W.slides({ services: ["crm-development"], market: "india" }, { salt: "loc:digital-marketing-agency-kerala:crm-development", head: 1, max: 999, perClient: 999 }, DAY);
+  assert.ok(india.some(branchAccounts), "the Kerala page's CRM card keeps it");
+});
+
 test("freshLead: tiles side by side open on different clients, never old work over a fresh lead", () => {
   const f = (client, added) => ({ client, added });
   const leads = new Set(["A"]);

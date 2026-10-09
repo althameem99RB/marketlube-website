@@ -1,0 +1,279 @@
+<!doctype html>
+<!--
+  Sample screen: an approval screen for an AI step (push 25, IT plan §17.6, cut 2; the AI page, under "Work that
+  proves it."). Critic (proof 2): it replaces revision 1's "AI-drafted quotations", which read as ReelsBuddy's tool
+  called AI. WhatsApp enquiries for "Sample Traders", an invented company, each with an AI-suggested category and a
+  drafted reply waiting for a person, and the run log. Customers are numbered, never named; no phone number; round,
+  made-up prices. Rendered by render.mjs at 1440 × 900, 2x, to public/samples/ai-step-approval.webp.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample screen: AI step approval</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      main {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 24px;
+        padding: 24px 36px 30px;
+        height: calc(900px - 76px);
+      }
+      .queue {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+      .queue > header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .queue > header .h {
+        font-size: 24px;
+      }
+      .item {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .msg .meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        color: var(--ink-3);
+      }
+      .wa {
+        height: 24px;
+        padding: 0 9px;
+        border-radius: 6px;
+        background: #dff7ea;
+        color: var(--green-ink);
+        font-size: 12.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .msg .who {
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .bubble {
+        margin-top: 10px;
+        background: var(--cream-2);
+        border-radius: 4px 14px 14px 14px;
+        padding: 11px 13px;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .cat {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--ink-3);
+      }
+      .cat .c {
+        height: 28px;
+        padding: 0 11px;
+        border-radius: 8px;
+        background: var(--sky);
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .draft {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .draft .k {
+        font-size: 13px;
+        color: var(--ink-3);
+        display: flex;
+        justify-content: space-between;
+      }
+      .draft .text {
+        border: 1.5px dashed #c9c4b8;
+        border-radius: 12px;
+        padding: 11px 13px;
+        font-size: 15px;
+        line-height: 1.45;
+        flex: 1;
+      }
+      .draft .acts {
+        display: flex;
+        gap: 10px;
+      }
+      .draft .acts .btn {
+        height: 38px;
+      }
+      .today {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .st {
+        border-radius: 14px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .st .k {
+        font-size: 14.5px;
+        font-weight: 600;
+      }
+      .st .v {
+        font-size: 28px;
+        font-weight: 600;
+      }
+      .st.blue {
+        background: var(--blue);
+        color: #fff;
+      }
+      .st.green {
+        background: var(--green);
+      }
+      .st.cream {
+        background: var(--cream);
+      }
+      .log {
+        background: var(--ink);
+        color: #fff;
+        border-radius: 18px;
+        padding: 22px 22px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .log .t {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .log .sub {
+        font-size: 14px;
+        color: #b7bdcc;
+      }
+      .run {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        gap: 10px;
+        font-size: 15px;
+        line-height: 1.35;
+        padding: 10px 0;
+        border-top: 1px solid #262a35;
+      }
+      .run .tm {
+        color: var(--sun);
+        font-weight: 600;
+      }
+      .run .d {
+        color: #b7bdcc;
+        font-size: 13.5px;
+        margin-top: 2px;
+      }
+      .rule {
+        margin-top: auto;
+        background: var(--sun);
+        color: var(--ink);
+        border-radius: 12px;
+        padding: 13px 14px;
+        font-size: 14.5px;
+        line-height: 1.4;
+      }
+      .rule b {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand"><span class="mark">S</span>Sample Traders <small>Automations</small></div>
+      <nav class="tabs"><span class="tab">Workflows</span><span class="tab on">Approvals</span><span class="tab">Run log</span><span class="tab">Settings</span></nav>
+      <span class="spacer"></span>
+      <span class="sample-chip">Sample data</span>
+      <span class="who">Operations <span class="avatar">OP</span></span>
+    </div>
+    <main>
+      <section class="queue">
+        <header><span class="h">Waiting for a person · 3</span><span class="label">Enquiries sorted by AI, replies drafted, nothing sent</span></header>
+
+        <div class="item">
+          <div class="msg">
+            <div class="meta"><span class="wa">WhatsApp</span><span class="who">Customer 1</span><span>09:14</span></div>
+            <div class="bubble">Hi, what is the price of 20 kg wall putty? We need 30 bags.</div>
+            <div class="cat">AI-suggested category <span class="c">Price request</span></div>
+          </div>
+          <div class="draft">
+            <div class="k"><span>Drafted reply</span><span>Uses this month's price list</span></div>
+            <div class="text">Hello! A 20 kg bag is ₹800, so 30 bags come to ₹24,000 before GST. Shall we send the quote as a PDF?</div>
+            <div class="acts"><span class="btn dark">Approve</span><span class="btn line">Edit</span></div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="msg">
+            <div class="meta"><span class="wa">WhatsApp</span><span class="who">Customer 2</span><span>09:11</span></div>
+            <div class="bubble">When will my order SO-1182 reach our Branch 2 shop?</div>
+            <div class="cat">AI-suggested category <span class="c">Delivery date</span></div>
+          </div>
+          <div class="draft">
+            <div class="k"><span>Drafted reply</span><span>From the order record</span></div>
+            <div class="text">Order SO-1182 left the warehouse today and should reach Branch 2 by Monday. We'll message you when it's out for delivery.</div>
+            <div class="acts"><span class="btn dark">Approve</span><span class="btn line">Edit</span></div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="msg">
+            <div class="meta"><span class="wa">WhatsApp</span><span class="who">Customer 3</span><span>09:06</span></div>
+            <div class="bubble">Do you have white primer in 4 litre cans?</div>
+            <div class="cat">AI-suggested category <span class="c">Stock check</span></div>
+          </div>
+          <div class="draft">
+            <div class="k"><span>Drafted reply</span><span>From stock at Branch 1</span></div>
+            <div class="text">Yes, white primer in 4 litre cans is in stock at Branch 1. Would you like us to keep 6 aside for you?</div>
+            <div class="acts"><span class="btn dark">Approve</span><span class="btn line">Edit</span></div>
+          </div>
+        </div>
+        <div class="today">
+          <div class="st blue"><span class="k">Enquiries today</span><span class="v num">18</span></div>
+          <div class="st green"><span class="k">Approved and sent</span><span class="v num">12</span></div>
+          <div class="st cream"><span class="k">Edited before sending</span><span class="v num">3</span></div>
+        </div>
+      </section>
+
+      <aside class="log">
+        <div><div class="t">Run log</div><div class="sub">Customer 1's enquiry, step by step</div></div>
+        <div>
+          <div class="run"><span class="tm">09:14</span><span>Enquiry received<div class="d">WhatsApp, the official API</div></span></div>
+          <div class="run"><span class="tm">09:14</span><span>Category suggested<div class="d">Price request, by the AI step</div></span></div>
+          <div class="run"><span class="tm">09:15</span><span>Reply drafted<div class="d">From this month's price list</div></span></div>
+          <div class="run"><span class="tm">09:15</span><span>Waiting for approval<div class="d">Nothing goes out until a person approves it</div></span></div>
+        </div>
+        <div>
+          <div class="sub">Earlier today</div>
+          <div class="run"><span class="tm">09:02</span><span>Customer 4: reply approved and sent<div class="d">By Staff 1, unchanged</div></span></div>
+          <div class="run"><span class="tm">08:51</span><span>Customer 5: reply edited and sent<div class="d">By Staff 2, the delivery day changed</div></span></div>
+          <div class="run"><span class="tm">08:37</span><span>Customer 6: category corrected<div class="d">By Staff 1, Delivery date, not Price request</div></span></div>
+          <div class="run"><span class="tm">08:20</span><span>Customer 7: reply approved and sent<div class="d">By Staff 1, unchanged</div></span></div>
+        </div>
+        <div class="rule"><b>Rule for this workflow</b>Any reply that quotes a price or a date waits for a person. Category suggestions run on their own and are logged.</div>
+      </aside>
+    </main>
+  </body>
+</html>

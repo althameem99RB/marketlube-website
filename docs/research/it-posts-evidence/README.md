@@ -1,0 +1,9 @@
+# Evidence for push 25's posts (IT plan §17.5)
+
+Builder 3 of push 25 wrote these on **9 Oct 2026**: one file per new post (IT1 `app-development-cost-india`, IT3 `odoo-pricing-india`, IT2 `erp-implementation`) and per edited post (A2 `website-development-cost-kerala`, B14 `custom-erp-vs-odoo-zoho`, A6 `zoho-crm-vs-custom-crm`). The format is the consultant wave's (`docs/research/consultant-posts-evidence/`): each claim the post makes, its label, the source and the exact words it rests on, and when it was read.
+
+- **Every outside page was read on the writing day,** 9 Oct 2026, 09:09 to 09:28 IST, with curl from India; `reads-2026-10-09.tsv` lists each one with its HTTP status. Unico Connect's app cost page changed later that day with its 11 June date unchanged, so it was re-read at 20:05 IST for push 25's release fix (IT1-03). Text extracts stayed in the builder's scratchpad (`b3/reads`); the quotes in the JSON files are the durable record.
+- **Our own figures** come from `src/content/prices.ts` (the price list, D56) and the cost model in `docs/research/it-plan-2026-10-09/pricing-tools/` (`three_year.py`, `all_in.py`, re-run that day), and our builds' facts from the published case studies and `docs/CONSENT-REGISTER.md` §2.
+- **Left out because they couldn't be read:** MCA's audit-trail rules for accounting software (mca.gov.in answered 403), so IT2 has no audit-trail sentence; gitnexa.com's app cost guide (402). Odoo's Gulf prices are never printed: Odoo prices by the visitor's country, and the page could be read only from India.
+- **No technical reviewer** is named yet (G27h), so the three posts run under the author's byline alone, as the plan allows.
+- **Re-read before each refresh:** the vendor pages quarterly (N35: 9 Jan, 9 Apr and 9 Jul 2027) and the cost guides six-monthly; the year in each title by 15 Jan 2027.

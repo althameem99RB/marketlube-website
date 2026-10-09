@@ -1,7 +1,7 @@
 ---
 title: "How to Market a Training Institute: Sell the Outcome"
 description: "How to market a training institute: lead with the job each batch leads to, keep every claim honest, and track each enquiry until the fee is paid."
-date: "2026-10-10" # E9, push 23: RELEASE_DAY; E7 to E10 go public together on the release day (EQ-13), E11 is held until the 9 Oct Google read
+date: "2026-10-10" # E9, push 23: RELEASE_DAY; E7 to E11 go public together on the release day (EQ-13); E11 cleared the 9 Oct Google read
 category: "playbooks"
 tags: ["education", "training-institutes", "job-oriented-courses", "meta-ads", "kerala"]
 keyword: "how to market a training institute"

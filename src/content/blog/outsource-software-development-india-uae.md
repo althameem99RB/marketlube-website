@@ -2,7 +2,7 @@
 title: "Outsourcing Software Work to India From the UAE"
 description: "Outsourcing software development to India from the UAE: the 90-minute time gap, contracts, data law, VAT reverse charge, 0% withholding tax and payment rules."
 date: "2026-10-07"
-category: "playbooks"
+category: "software-erp-and-apps"
 tags: ["outsourcing", "uae", "india", "custom-software", "vat", "contracts"]
 keyword: "outsource software development to india"
 author: "althameem-ali"

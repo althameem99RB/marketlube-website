@@ -74,6 +74,24 @@
  *   with its slash and every other path without one; no JSON-LD value, no
  *   sitemap <loc> and no llms.txt link is the bare origin (Google chose the
  *   slash form as the homepage canonical, 7 Oct 2026).
+ *   · push 25, the IT pages (IT plan §17.11; the logic in scripts/lib/it-lint.mjs, proven by
+ *   scripts/it-services.test.mjs and by scripts/agent-tools/it-lint-negatives.mjs on a scratch copy):
+ *   service-gate: a proofGate service page is indexable (and in the sitemaps) exactly while
+ *   src/lib/gates.ts counts 3 distinct proof subjects; with the ERP entry in, the ERP and app pages
+ *   are gated at exactly 3 each (EXPECTED_PROOF); a note linking a counted case study adds nothing ·
+ *   partner-wording: no "Odoo partner", "Zoho partner", "certified Odoo/Zoho" or "implementation
+ *   partner" in a title, H1, H2 or meta description, and no "we are an Odoo/Zoho" anywhere (the
+ *   scheduled posts' markdown too) · own-brand: no "Our own product" within 80 characters of "Xale",
+ *   no "Marketlube product" · price-consistency: every "from ₹…" or "from AED …" on a service page,
+ *   /pricing, the Calicut page and posts B11, N3, W9, A2 and IT1 to IT3 is a price in
+ *   src/content/prices.ts (ranges skipped, quoted market figures in PRICE_ALLOW) · sample-screen: every
+ *   <figure data-sample="true"> has an alt starting "Sample screen:" and a caption saying "Sample
+ *   screen", no sample image sits outside one, none on a case study or /work page or a share card ·
+ *   it-overlap: the sibling IT pages (the nine IT service pages, /pricing, the Calicut web page) share
+ *   at most 20% of the smaller page's 8-word sequences (template modules left out) · unique-facts:
+ *   each carries at least 5 numbers, dates or names no sibling carries · the vendor posts (cut 2, item 8):
+ *   B14, IT3, A6 and IT2, scheduled ones too, share no more than two H2s (h2-family) and at most 20%
+ *   of the smaller post's 8-word sequences (overlap), push 23's limits.
  *   · video sitemap (/sitemap-videos.xml, src/lib/sitemap.ts videoUrlset):
  *   its pages are exactly the indexable pages with VideoObject JSON-LD, all
  *   in the other sitemaps; each page's <video:video> entries equal its
@@ -1269,9 +1287,189 @@ function shownBrands() {
 }
 const brands = shownBrands();
 notes.push(`client brands shown: ${brands.length}`);
+// "Services" (site.ts countableStats, typed by hand) = the entries in services.ts (push 25 adds the ERP page: 17)
+for (const m of SITE_TS.matchAll(/\{\s*value:\s*(\d+),[^}]*label:\s*"Services"\s*\}/g))
+  if (Number(m[1]) !== serviceSlugs.length)
+    fail("stats", "src/content/site.ts", `"Services" says ${m[1]}, services.ts has ${serviceSlugs.length} entries: change the number with services.ts`);
 for (const m of SITE_TS.matchAll(/\{\s*value:\s*(\d+),[^}]*label:\s*"Brands partnered"\s*\}/g))
   if (Number(m[1]) !== brands.length)
     fail("stats", "src/content/site.ts", `"Brands partnered" says ${m[1]}, the build shows ${brands.length} client brands: ${brands.join(", ")}`);
+
+/* ———————————————— checks: the IT pages and prices (push 25, IT plan §17.11; scripts/lib/it-lint.mjs) ———————————————— */
+
+const IT = await import("./lib/it-lint.mjs");
+const { prices: itPrices } = await loadData("src/content/prices.ts");
+const { services: allServices } = await loadData("src/content/services.ts");
+const GATE = await loadData("src/lib/gates.ts");
+const { reading } = await loadData("src/content/reading.ts");
+const { caseStudies } = await loadData("src/content/case-studies.ts");
+
+/**
+ * Service proof gate (item 1; Critic, proof 6): a proofGate page is indexable exactly while gates.ts
+ * counts SERVICE_MIN_PROOF distinct subjects, and then sits in the sitemaps. Once the ERP page exists, it
+ * and the app page are both gated at exactly the plan's three subjects each (a fourth real proof raises
+ * EXPECTED_PROOF here, with the plan's dated note); and a note whose href is a case study the page already
+ * counts adds nothing (the self-test below, on whichever page counts a case study).
+ */
+const EXPECTED_PROOF = { "erp-development": 3, "app-development": 3 };
+const gateLines = [];
+for (const s of allServices.filter((x) => x.proofGate)) {
+  const p = `/services/${s.slug}`;
+  const pg = pages.get(p);
+  const n = GATE.serviceProof(s);
+  const open = GATE.serviceIndexable(s);
+  gateLines.push(`${s.slug} ${n} (${open ? "open" : "held"})`);
+  if (!pg) {
+    fail("service-gate", p, "a proofGate service with no prerendered page");
+    continue;
+  }
+  if (open && pageNoindex(pg.robots)) fail("service-gate", p, `counts ${n} distinct proof subjects (open at ${GATE.SERVICE_MIN_PROOF}), but the page says ${pg.robots}`);
+  if (!open && !pageNoindex(pg.robots)) fail("service-gate", p, `counts ${n} distinct proof subjects (below ${GATE.SERVICE_MIN_PROOF}), but the page is indexable`);
+  if (open && !sitemap.has(p)) fail("service-gate", p, "open by its proof, but in no sitemap");
+}
+if (allServices.some((s) => s.slug === "erp-development")) {
+  for (const [slug, want] of Object.entries(EXPECTED_PROOF)) {
+    const s = allServices.find((x) => x.slug === slug);
+    if (!s) fail("service-gate", `/services/${slug}`, "no entry in services.ts");
+    else if (!s.proofGate) fail("service-gate", `/services/${slug}`, "push 25 gates this page on its proof: proofGate: true (IT plan §17.3)");
+    else if (GATE.serviceProof(s) !== want)
+      fail("service-gate", `/services/${slug}`, `counts ${GATE.serviceProof(s)} distinct proof subjects, the plan's ${want} (IT plan §17.11, item 1; a new real proof updates EXPECTED_PROOF)`);
+  }
+} else notes.push("service gate: no erp-development entry in services.ts yet; the ERP and app pages' 3-subject assertion starts with it");
+{
+  const probe = allServices.find((s) => caseStudies.some((c) => GATE.caseStudyIndexable(c) && c.services.includes(s.slug)));
+  if (probe) {
+    const cs = caseStudies.find((c) => GATE.caseStudyIndexable(c) && c.services.includes(probe.slug));
+    const base = GATE.serviceProof({ ...probe, proofNotes: [] });
+    const dup = GATE.serviceProof({ ...probe, proofNotes: [{ title: "probe", body: "", label: "checked", kind: "client", href: `/case-studies/${cs.slug}` }] });
+    const own = GATE.serviceProof({ ...probe, proofNotes: [{ title: "probe", body: "", label: "checked", kind: "client" }] });
+    if (dup !== base) fail("service-gate", "src/lib/gates.ts", `a note linking /case-studies/${cs.slug}, already counted on ${probe.slug}, added a subject (${base} → ${dup})`);
+    if (own !== base + 1) fail("service-gate", "src/lib/gates.ts", `a note with no href should add one subject on ${probe.slug} (${base} → ${own})`);
+  }
+}
+if (gateLines.length) notes.push(`service gate: ${gateLines.join(", ")}`);
+
+// partner wording (item 4) and own-brand wording (item 5): every page, llms.txt and the scheduled posts
+const scheduledSlugs = new Set(scheduledPosts.map((sp) => sp.slug));
+for (const [p, pg] of pages) {
+  for (const hit of IT.partnerHeadHits(IT.headsOf(pg.html, pg))) fail("partner-wording", p, `a partner status in ${hit} (we aren't Odoo or Zoho partners)`);
+  const plain = IT.pageText(pg.html);
+  for (const hit of IT.partnerTextHits(plain)) fail("partner-wording", p, `"we are an Odoo/Zoho …": ${hit}`);
+  for (const hit of IT.ownBrandHits(plain)) fail("own-brand", p, hit);
+}
+for (const hit of [...IT.partnerTextHits(llms), ...IT.ownBrandHits(llms)]) fail(/odoo|zoho/i.test(hit) ? "partner-wording" : "own-brand", "/llms.txt", hit);
+for (const slug of scheduledSlugs) {
+  const f = path.join(POSTS_DIR, `${slug}.md`);
+  const { frontmatter, strippedSource } = getFrontmatter(read(f));
+  const heads = [
+    { where: "title", text: frontmatter?.title },
+    { where: "meta description", text: frontmatter?.description },
+    ...BL.markdownH2s(strippedSource).map((h) => ({ where: "H2", text: h })),
+  ];
+  for (const hit of IT.partnerHeadHits(heads)) fail("partner-wording", `/blog/${slug} (scheduled)`, `a partner status in ${hit}`);
+  const body = BL.markdownText(strippedSource);
+  for (const hit of IT.partnerTextHits(body)) fail("partner-wording", `/blog/${slug} (scheduled)`, hit);
+  for (const hit of IT.ownBrandHits(body)) fail("own-brand", `/blog/${slug} (scheduled)`, hit);
+}
+
+/**
+ * Price consistency (item 2): every "from ₹…" or "starts from AED …" figure on a service page, /pricing,
+ * the Calicut page and posts B11, N3, W9, A2 and IT1 to IT3 is one of our prices (src/content/prices.ts,
+ * its add-ons, a service's own pack). A "from X to Y" range is skipped. PRICE_ALLOW lists, per page, the
+ * figures it quotes from others (market ranges and sellers' prices), each with why.
+ */
+const PRICE_ALLOW = {
+  // packaging's planning range for bilingual GCC packs ("typically start from AED 2,500 per SKU"): not an IT price
+  // (it equals the AI step's Gulf figure today only by chance)
+  "/services/packaging-design": ["AED 2,500"],
+  // N3's sellers' published prices, each linked and dated in the post: managed retainers "from ₹35,000 a month",
+  // enterprise "from ₹10 lakh", simple workflows "usually start from ₹20,000"
+  "/blog/ai-automation-cost-india": ["₹35,000", "₹10 lakh", "₹20,000"],
+  // W9's providers' published plans, linked and dated in the post: "Care plans from ₹999 a month"
+  "/blog/website-maintenance-cost-india": ["₹999"],
+  // IT3's implementers' published prices, each linked and dated in the post: Scidecs' support "starts from ₹1.2 lakh
+  // a year" (it equals the Shopify store's figure today only by chance). IT1, IT2 and A2's national section quote
+  // their market figures as ranges, which the check skips, so they need no entry
+  "/blog/odoo-pricing-india": ["₹1.2 lakh"],
+};
+const allowed = IT.allowedValues(itPrices, allServices.filter((s) => s.pricing).map((s) => s.pricing.from));
+let priceChecked = 0;
+for (const [p, pg] of pages) {
+  if (!IT.pricePagePath(p)) continue;
+  priceChecked++;
+  const blocks = [...IT.mainBlocks(pg.html), pg.description ?? ""];
+  for (const m of IT.priceMismatches(blocks, allowed, PRICE_ALLOW[p] ?? []))
+    fail("price-consistency", p, `"from ${m.figure}" is not a price in src/content/prices.ts (nor a listed quote): ${m.phrase}`);
+}
+for (const slug of IT.PRICE_POSTS) {
+  const f = path.join(POSTS_DIR, `${slug}.md`);
+  if (!exists(f)) {
+    notes.push(`price consistency: /blog/${slug} has no file yet (checked once it does)`);
+    continue;
+  }
+  priceChecked++;
+  const { frontmatter, strippedSource } = getFrontmatter(read(f));
+  const blocks = [...IT.markdownBlocks(strippedSource), frontmatter?.description ?? ""];
+  for (const m of IT.priceMismatches(blocks, allowed, PRICE_ALLOW[`/blog/${slug}`] ?? []))
+    fail("price-consistency", `/blog/${slug}`, `"from ${m.figure}" is not a price in src/content/prices.ts (nor a listed quote): ${m.phrase}`);
+}
+notes.push(`price consistency: ${priceChecked} pages and posts against ${itPrices.length} prices`);
+
+// sample-screen labels (item 3): every page
+let sampleFigures = 0;
+for (const [p, pg] of pages) {
+  sampleFigures += (pg.html.match(/<figure\b[^>]*\sdata-sample="true"/gi) ?? []).length;
+  for (const gap of IT.sampleGaps(p, pg.html)) fail("sample-screen", p, gap);
+}
+notes.push(`sample screens: ${sampleFigures} labelled figure(s)`);
+
+// overlap (item 6) and unique facts (item 7) among the sibling IT pages present in the build
+const siblings = IT.IT_PAGES.filter((p) => pages.has(p));
+const missingSiblings = IT.IT_PAGES.filter((p) => !pages.has(p));
+const ov = IT.siblingOverlap(siblings.map((p) => ({ path: p, text: BL.visibleMainText(pages.get(p).html) })));
+for (const r of ov.filter((x) => x.share > IT.OVERLAP_MAX))
+  fail("it-overlap", `${r.a} ~ ${r.b}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${(100 * r.share).toFixed(1)}%, max ${100 * IT.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
+notes.push(
+  `it-overlap: ${siblings.length} sibling pages, worst ${ov
+    .slice(0, 3)
+    .map((r) => `${r.a.replace("/services/", "")} ~ ${r.b.replace("/services/", "")} ${(100 * r.share).toFixed(1)}%`)
+    .join("; ")}${missingSiblings.length ? `; not built yet: ${missingSiblings.join(", ")}` : ""}`,
+);
+const uf = IT.uniqueFacts(siblings.map((p) => ({ path: p, blocks: IT.mainBlocks(pages.get(p).html) })));
+for (const r of uf.filter((x) => x.unique.length < IT.UNIQUE_MIN))
+  fail("unique-facts", r.path, `${r.unique.length} numbers, dates or names no sibling IT page carries (min ${IT.UNIQUE_MIN}): ${r.unique.join(", ") || "none"}`);
+notes.push(`unique facts: ${uf.map((r) => `${r.path.replace("/services/", "")} ${r.unique.length}`).join(", ")}`);
+
+// IT plan §17.11, item 8 (cut 2; Critic, SEO 5): push 23's h2-family and overlap checks over the vendor posts that
+// share Odoo and Zoho ground: B14 owns the decision, IT3 Odoo's price list and implementation cost, A6 the CRM
+// decision, IT2 the implementation process. Scheduled posts too (their markdown), so a heading can't drift into a
+// sibling's before its day; push 26 widens the family to every vendor post
+const IT_POST_FAMILY = ["custom-erp-vs-odoo-zoho", "odoo-pricing-india", "zoho-crm-vs-custom-crm", "erp-implementation"];
+const itPostMembers = [];
+for (const slug of IT_POST_FAMILY) {
+  const md = postBody(slug);
+  if (md) itPostMembers.push({ name: `/blog/${slug}`, h2s: BL.markdownH2s(md), text: BL.markdownText(md) });
+  else notes.push(`it-posts: /blog/${slug} has no file yet (checked once it does)`);
+}
+const itFam = BL.h2Family(itPostMembers);
+for (const r of itFam.fails)
+  fail("h2-family", `${r.a} ~ ${r.b}`, `${r.shared} H2s alike (max ${BL.H2_LIMIT}): ${r.pairs.map(([x, y, sc]) => `"${x}" ~ "${y}" (${sc})`).join("; ")}`);
+const itPostOverlap = [];
+for (let i = 0; i < itPostMembers.length; i++)
+  for (let j = i + 1; j < itPostMembers.length; j++) {
+    const [a, b] = [itPostMembers[i], itPostMembers[j]];
+    const r = BL.overlap(a.text, b.text);
+    itPostOverlap.push(`${a.name.slice(6)} ~ ${b.name.slice(6)} ${(100 * r.share).toFixed(1)}%`);
+    if (r.share > BL.OVERLAP_MAX)
+      fail("overlap", `${a.name} ~ ${b.name}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${(100 * r.share).toFixed(1)}%, max ${100 * BL.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
+  }
+notes.push(`it-posts (B14, IT3, A6, IT2): h2-family worst pair shares ${itFam.worst}; overlap ${itPostOverlap.join("; ")}`);
+
+// reading lists may name a planned post before its file exists (src/lib/blog.ts): say which still wait
+const planned = new Set();
+for (const list of [...Object.values(reading.services), ...Object.values(reading.industries), ...Object.values(reading.segments), reading.home])
+  for (const slug of [...list.picks, ...(list.fallbacks ?? [])]) if (!exists(path.join(POSTS_DIR, `${slug}.md`))) planned.add(slug);
+if (planned.size) notes.push(`reading lists: planned picks with no file yet: ${[...planned].join(", ")}`);
 
 /* ———————————————— checks: client modules vs @/lib/env ———————————————— */
 

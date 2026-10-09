@@ -15,7 +15,8 @@ const Frontmatter = z.object({
   // optional exact go-live time on `date`, ISO 8601 with an offset (src/lib/publish.ts)
   publishAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/).optional(),
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-  category: z.enum(["performance-marketing", "social-and-video", "seo-and-ai-search", "branding-and-design", "websites-and-ecommerce", "crm-and-automation", "playbooks"]),
+  // mirrors CATEGORY in src/lib/blog.ts (push 25 added software-erp-and-apps, IT plan §17.4.14)
+  category: z.enum(["performance-marketing", "social-and-video", "seo-and-ai-search", "branding-and-design", "websites-and-ecommerce", "crm-and-automation", "software-erp-and-apps", "playbooks"]),
   tags: z.array(z.string()),
   keyword: z.string(),
   // Mirrors AUTHOR_KEYS in src/content/site.ts (real, named people: SEO-PRACTICES §4)
@@ -26,6 +27,14 @@ const Frontmatter = z.object({
   featured: z.boolean().optional(),
 });
 const ROUTES = new Set(JSON.parse(fs.readFileSync(path.join(process.cwd(), "scripts/routes.json"), "utf8")));
+/** /services/<slug> for each services.ts entry held with `indexable: false` (read as text: this script can't import TypeScript) */
+function heldServices() {
+  const src = fs.readFileSync(path.join(process.cwd(), "src/content/services.ts"), "utf8");
+  const out = [];
+  for (const m of src.matchAll(/\n {4}slug: "([^"]+)"[\s\S]*?(?=\n {4}slug: "|\n\];)/g))
+    if (/\n {4}indexable: false\b/.test(m[0])) out.push(`/services/${m[1]}`);
+  return out;
+}
 const FILES = fs.readdirSync(DIR).filter((f) => f.endsWith(".md"));
 /*
  * Post images: `![alt](/path.webp "caption")`. The template renders only images registered with their
@@ -66,12 +75,14 @@ const LIVE_AT = new Map(
 // SEO-PRACTICES §3: a post's first link to a money page (/services/*, /industries/*,
 // a buyer page under an industry such as /industries/education/study-abroad-consultancies
 // (push 23), /digital-marketing-agency-*) comes within 150 body words — and it must be an
-// INDEXABLE one. GATED mirrors the noindex money pages on 30 Sep 2026
-// (services.ts `indexable: false`, industry and city gates in src/lib/gates.ts);
-// update it when a gate flips. It gains any buyer page below its gate (gates.ts
-// segmentIndexable; none in push 23). scripts/seo-lint.mjs checks the built truth.
+// INDEXABLE one. GATED mirrors the noindex money pages on 30 Sep 2026 (industry and city
+// gates in src/lib/gates.ts); update it when a gate flips. It gains any buyer page below its
+// gate (gates.ts segmentIndexable; none in push 23). A service page held with
+// `indexable: false` in services.ts joins it by itself (push 25: the app page left it when its
+// proof opened it, D22); a proofGate page counts its proof in gates.ts, and
+// scripts/seo-lint.mjs checks the built truth.
 const GATED = new Set([
-  "/services/app-development",
+  ...heldServices(),
   "/industries/healthcare",
   "/industries/jewellery",
   "/industries/beauty-wellness",
@@ -128,7 +139,7 @@ for (const f of FILES) {
   const { frontmatter, strippedSource } = getFrontmatter(raw);
   const r = Frontmatter.safeParse(frontmatter);
   const words = strippedSource.split(/\s+/).filter(Boolean).length;
-  const images = [...strippedSource.matchAll(IMAGE)].map((m) => ({ alt: m[1].trim(), src: m[2] }));
+  const images = [...strippedSource.matchAll(IMAGE)].map((m) => ({ alt: m[1].trim(), src: m[2], caption: m[3] ?? "" }));
   const linkSource = strippedSource.replace(IMAGE, " ");
   const links = [...linkSource.matchAll(/\]\((\/[^)\s#]*)/g)].map((m) => m[1].replace(/\/$/, "") || "/");
   // a post's own route counts from the file, so a post can link to one that is still scheduled
@@ -156,6 +167,9 @@ for (const f of FILES) {
     if (!im.alt) issues.push(`image ${im.src} has no alt text`);
     if (!FIGURES.has(im.src)) issues.push(`image ${im.src} is not registered with its size in src/content/blog-figures.ts`);
     else if (!fs.existsSync(path.join(process.cwd(), "public", im.src))) issues.push(`image ${im.src} is not in public/`);
+    // a labelled sample screen (push 25, IT plan §16 and §17.6): the alt starts "Sample screen:" and the caption says so
+    if (im.src.startsWith("/samples/") && (!im.alt.startsWith("Sample screen:") || !im.caption.includes("Sample screen")))
+      issues.push(`image ${im.src} is a sample screen: its alt must start "Sample screen:" and its caption (the markdown title) say "Sample screen"`);
   }
   const money = firstMoneyLink(linkSource);
   if (!money) issues.push("no link to an indexable money page (/services/, /industries/ and the buyer pages under them, /digital-marketing-agency-)");

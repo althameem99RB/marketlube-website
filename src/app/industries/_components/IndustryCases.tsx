@@ -35,6 +35,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { LiveSlot } from "@/components/work-slider/LiveStill";
 import { liveImage, type LiveStill } from "@/lib/live-stills";
+import { caseKindLabel } from "@/components/case-studies/kind-label";
 import { cn } from "@/lib/cn";
 
 /** Fewer characters → bigger type, in container units of the word tile */
@@ -58,7 +59,8 @@ export type CaseEntry = {
 };
 
 export function caseEntry(cs: CaseStudy): CaseEntry {
-  const who = cs.kind === "Product" ? "Our own product" : "Client";
+  // push 25: the house rule's words for our own builds, never "Our own product" (kind-label.ts)
+  const who = caseKindLabel(cs);
   const live = liveImage(cs.cover);
   return {
     ...(live ? { live } : {}),

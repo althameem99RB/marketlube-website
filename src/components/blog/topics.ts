@@ -72,6 +72,15 @@ export const TOPICS: Record<BlogCategory, Topic> = {
     ink: INK,
     word: "crm",
   },
+  // push 25 (IT plan §17.4.14): the light periwinkle of the site's blue scale (blue-200), ink type on it
+  "software-erp-and-apps": {
+    slug: "software-erp-and-apps",
+    short: "Software & ERP",
+    accent: "#b9c8ff",
+    text: "#dce4ff",
+    ink: INK,
+    word: "software",
+  },
   playbooks: {
     slug: "playbooks",
     short: "Playbooks",

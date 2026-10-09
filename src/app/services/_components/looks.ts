@@ -502,6 +502,18 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     gallery: [ZAJEL_PORTAL, RB_HIRING, RB_LEADS],
     cover: RB_BOARD,
   },
+  // Push 25 (IT plan §5.7): the custom ERP page. Its hero is the labelled sample screen (Service.sample), so the
+  // wall stands only if the sample ever leaves. Its pictures are the ERP we built for ReelsBuddy, a Marketlube
+  // company, whose case study leads the proof: never our accounting software (it stays private) and never the
+  // Branch Accounts dashboard (G27c: no new page shows or links it until the founder answers)
+  "erp-development": {
+    tone: "tangerine",
+    word: "erp",
+    wall: [RB_BOARD, RB_REPORTS, WORD, PHOTO_NOTES],
+    gallery: [RB_BOARD, RB_HIRING, RB_REPORTS],
+    cover: RB_REPORTS,
+    caseStudy: "reelsbuddy",
+  },
   // Release 16 (founder, 4 Oct 2026: "our xale is ai powered ... So make that the proof"): Xale AI's films
   // (they open in full, with sound), ReelsBuddy's ERP board and the campaign-tagged enquiry form we built for
   // DiYES. No client AI build is claimed: every picture is our own product's or a published client page's

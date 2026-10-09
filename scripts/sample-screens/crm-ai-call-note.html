@@ -1,0 +1,334 @@
+<!doctype html>
+<!--
+  Sample screen: a CRM pipeline with a voice agent's call note (push 25, IT plan §17.6, cut 2; the CRM page, under
+  "Work that proves it."). Rendered by render.mjs at 1440 × 900, 2x, to public/samples/crm-ai-call-note.webp. Made-up
+  data for "Sample Systems", an invented company: invented leads, round values, salespeople as roles, no phone
+  number. The callback sits after 5 pm because the note says the caller prefers it (the plan's "Thu, 4 pm" would
+  contradict its own note). Never on a case study or a work slider.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample screen: CRM call note</title>
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      main {
+        display: grid;
+        grid-template-columns: 1fr 440px;
+        gap: 24px;
+        padding: 24px 36px 30px;
+        height: calc(900px - 76px);
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        min-width: 0;
+      }
+      .col {
+        background: var(--cream);
+        border-radius: 16px;
+        padding: 14px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .col header {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        padding: 2px 6px 6px;
+      }
+      .col header b {
+        font-size: 17px;
+      }
+      .col header span {
+        font-size: 13.5px;
+        color: var(--ink-3);
+      }
+      .lead {
+        background: #fff;
+        border-radius: 12px;
+        padding: 13px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        border: 1.5px solid transparent;
+      }
+      .lead .n {
+        font-size: 15.5px;
+        font-weight: 600;
+      }
+      .lead .m {
+        font-size: 13.5px;
+        color: var(--ink-3);
+      }
+      .lead .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+      }
+      .lead.on {
+        border-color: var(--ink);
+      }
+      .won .lead {
+        background: #dff7ea;
+      }
+      .ai {
+        height: 24px;
+        padding: 0 9px;
+        border-radius: 6px;
+        background: var(--sky);
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .note {
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+      .note .head {
+        background: var(--green);
+        padding: 20px 22px 18px;
+      }
+      .note .head .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .note .head .t {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .note .head .tag {
+        height: 28px;
+        padding: 0 11px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .note .head .who {
+        margin-top: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .note .head .when {
+        font-size: 14.5px;
+        color: #12432a;
+      }
+      .note .body {
+        padding: 18px 22px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        flex: 1;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .fact {
+        background: var(--cream-2);
+        border-radius: 12px;
+        padding: 11px 13px;
+      }
+      .fact .k {
+        font-size: 12.5px;
+        color: var(--ink-3);
+      }
+      .fact .v {
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      .summary .k,
+      .next .k {
+        font-size: 13px;
+        color: var(--ink-3);
+        margin-bottom: 4px;
+      }
+      .summary p {
+        font-size: 17px;
+        line-height: 1.45;
+      }
+      .next {
+        display: grid;
+        gap: 8px;
+      }
+      .next .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 15.5px;
+      }
+      .next .line b {
+        font-size: 15.5px;
+      }
+      .wave {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 13.5px;
+      }
+      .play {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #fff;
+        position: relative;
+        flex: none;
+      }
+      .play::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: 9px;
+        border-left: 11px solid var(--ink);
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+      }
+      .bars {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        height: 26px;
+      }
+      .bars i {
+        display: block;
+        width: 4px;
+        border-radius: 2px;
+        background: var(--sky);
+      }
+      .asked .k {
+        font-size: 13px;
+        color: var(--ink-3);
+        margin-bottom: 6px;
+      }
+      .asked .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .asked .tags span {
+        height: 30px;
+        padding: 0 12px;
+        border-radius: 8px;
+        background: var(--cream);
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+      }
+      .actions .btn {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand"><span class="mark">S</span>Sample Systems <small>CRM</small></div>
+      <nav class="tabs">
+        <span class="tab on">Pipeline</span><span class="tab">Leads</span><span class="tab">Inbox</span><span class="tab">Calls</span><span class="tab">Reports</span>
+      </nav>
+      <span class="spacer"></span>
+      <span class="sample-chip">Sample data</span>
+      <span class="who">Sales team <span class="avatar">ST</span></span>
+    </div>
+    <main>
+      <section class="board">
+        <div class="col">
+          <header><b>New</b><span>4 leads · ₹3,20,000</span></header>
+          <div class="lead"><span class="n">Sample Clinic</span><span class="m">Meta form · today</span><div class="row"><span class="num">₹60,000</span><span class="pill grey">Unassigned</span></div></div>
+          <div class="lead"><span class="n">Example Academy</span><span class="m">Website · today</span><div class="row"><span class="num">₹1,20,000</span><span class="pill grey">Unassigned</span></div></div>
+          <div class="lead"><span class="n">Test Motors</span><span class="m">WhatsApp · yesterday</span><div class="row"><span class="num">₹80,000</span><span class="pill blue">Sales rep 1</span></div></div>
+          <div class="lead"><span class="n">Demo Bakery</span><span class="m">Referral · Wed</span><div class="row"><span class="num">₹60,000</span><span class="pill blue">Sales rep 3</span></div></div>
+        </div>
+        <div class="col">
+          <header><b>Contacted</b><span>3 leads · ₹4,60,000</span></header>
+          <div class="lead on">
+            <span class="n">Demo Builders</span><span class="m">Call · today 11:20</span>
+            <div class="row"><span class="num">₹2,40,000</span><span class="ai">AI call note</span></div>
+          </div>
+          <div class="lead"><span class="n">Sample School</span><span class="m">Meta form · Tue</span><div class="row"><span class="num">₹1,40,000</span><span class="pill blue">Sales rep 1</span></div></div>
+          <div class="lead"><span class="n">Example Foods</span><span class="m">Website · Mon</span><div class="row"><span class="num">₹80,000</span><span class="pill blue">Sales rep 3</span></div></div>
+        </div>
+        <div class="col">
+          <header><b>Proposal</b><span>2 leads · ₹5,00,000</span></header>
+          <div class="lead"><span class="n">Test Logistics</span><span class="m">Proposal sent · Thu</span><div class="row"><span class="num">₹3,00,000</span><span class="pill blue">Sales rep 2</span></div></div>
+          <div class="lead"><span class="n">Sample Hotels</span><span class="m">Proposal sent · Mon</span><div class="row"><span class="num">₹2,00,000</span><span class="pill blue">Sales rep 1</span></div></div>
+        </div>
+        <div class="col won">
+          <header><b>Won</b><span>2 leads · ₹3,60,000</span></header>
+          <div class="lead"><span class="n">Demo Pharma</span><span class="m">Won · Wed</span><div class="row"><span class="num">₹2,00,000</span><span class="pill green">Sales rep 2</span></div></div>
+          <div class="lead"><span class="n">Example Interiors</span><span class="m">Won · Mon</span><div class="row"><span class="num">₹1,60,000</span><span class="pill green">Sales rep 3</span></div></div>
+        </div>
+      </section>
+
+      <aside class="note">
+        <div class="head">
+          <div class="top"><span class="t">AI call note</span><span class="tag">Voice agent</span></div>
+          <div class="who">Demo Builders</div>
+          <div class="when">Inbound call, today 11:20 · said up front it was an AI</div>
+        </div>
+        <div class="body">
+          <div class="facts">
+            <div class="fact"><div class="k">Call length</div><div class="v num">3 min 40 s</div></div>
+            <div class="fact"><div class="k">Language</div><div class="v">Malayalam</div></div>
+          </div>
+          <div class="summary">
+            <div class="k">What the caller wants</div>
+            <p>Wants a quote for 20 users; prefers a call after 5 pm.</p>
+          </div>
+          <div class="asked">
+            <div class="k">Asked about</div>
+            <div class="tags"><span>Price for 20 users</span><span>Training in Malayalam</span><span>Start next month</span></div>
+          </div>
+          <div class="next">
+            <div class="k">Next step</div>
+            <div class="line"><span>Callback booked</span><b>Thu, 5:30 pm</b></div>
+            <div class="line"><span>Handed to</span><b>Sales rep 2</b></div>
+          </div>
+          <div class="wave">
+            <span class="play"></span>
+            <span class="bars">
+              <i style="height: 9px"></i><i style="height: 16px"></i><i style="height: 22px"></i><i style="height: 12px"></i><i style="height: 18px"></i
+              ><i style="height: 26px"></i><i style="height: 14px"></i><i style="height: 8px"></i><i style="height: 20px"></i><i style="height: 24px"></i
+              ><i style="height: 11px"></i><i style="height: 17px"></i><i style="height: 9px"></i><i style="height: 21px"></i><i style="height: 15px"></i
+              ><i style="height: 7px"></i><i style="height: 19px"></i><i style="height: 23px"></i><i style="height: 12px"></i><i style="height: 16px"></i
+              ><i style="height: 10px"></i><i style="height: 22px"></i><i style="height: 14px"></i><i style="height: 8px"></i><i style="height: 18px"></i
+              ><i style="height: 25px"></i><i style="height: 13px"></i><i style="height: 9px"></i><i style="height: 17px"></i><i style="height: 11px"></i>
+            </span>
+            <span>Recording and transcript on the lead</span>
+          </div>
+          <div class="actions"><span class="btn dark">Open transcript</span><span class="btn line">Edit note</span></div>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

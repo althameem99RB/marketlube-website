@@ -39,8 +39,9 @@ const SOFTWARE_RENAMED = (() => {
 const MEDIA_CACHE = "public, max-age=604800, stale-while-revalidate=2592000";
 const SMALL_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
 // film: the brand film (+ its .vtt captions); team: the Onam 2026 reel and photos;
-// saas-videos: the ten Xale product films, their previews, posters and captions (release 16)
-const MEDIA_DIRS = "case-studies|work|clients|ai-videos|film|team|saas-videos|_img";
+// saas-videos: the ten Xale product films, their previews, posters and captions (release 16);
+// samples: the labelled sample screens of the IT pages (push 25)
+const MEDIA_DIRS = "case-studies|work|clients|ai-videos|film|team|saas-videos|samples|_img";
 const MEDIA_EXT = "webp|png|jpg|jpeg|avif|gif|svg|mp4|webm|woff2|vtt";
 
 /*

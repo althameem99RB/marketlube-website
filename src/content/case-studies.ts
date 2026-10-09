@@ -681,8 +681,18 @@ const xale: CaseStudy = {
       "How the team behind Marketlube built Xale CRM for study abroad consultancies and academies, then grew it with SEO, location pages and AI-search groundwork.",
   },
   industry: { label: "Education", slug: "education" },
-  // release 16: the product films we made (SaaS explainer videos) and its AI and automations (AI automation)
-  services: ["crm-development", "app-development", "ui-ux-design", "web-development", "seo", "saas-explainer-videos", "ai-automation"],
+  // release 16: the product films we made (SaaS explainer videos) and its AI and automations (AI automation). Push 25
+  // (IT plan §17.4.13, 24b-9): custom software, for its web app (the software page's "Web applications" proof)
+  services: [
+    "crm-development",
+    "custom-software-development",
+    "app-development",
+    "ui-ux-design",
+    "web-development",
+    "seo",
+    "saas-explainer-videos",
+    "ai-automation",
+  ],
   markets: ["kerala", "india"],
   facts: [
     { label: "Made by", value: "Xale Private Limited, Kozhikode" },
@@ -1019,7 +1029,8 @@ const xale: CaseStudy = {
   published: "2026-09-29",
   // the "Product videos" chapter went public with the films (GO_LIVE in showcase/saas-videos, 5 Oct 2026). RELEASE_DAY (push 23):
   // the Customers chapter tells Skymark's CRM history in the founder's EQ-2 wording of 8 Oct 2026 (it first ran on
-  // a CRM our team built for it, which then evolved into Xale), replacing the old two-year title
+  // a CRM our team built for it, which then evolved into Xale), replacing the old two-year title. RELEASE_DAY (push 25):
+  // custom software development joins its services (IT plan §17.4.13, 24b-9)
   modified: "2026-10-09",
 };
 
@@ -5166,7 +5177,17 @@ const reelsbuddy: CaseStudy = {
       "ReelsBuddy calls itself Kerala's biggest video production agency by volume: 3,000+ videos so far (reported by our team), a full video from ₹1,999, on our ERP.",
   },
   industry: { label: "Video & content production" },
-  services: ["video-production", "crm-development", "web-development", "seo"],
+  // push 25 (IT plan §17.4.13, 24b-9): its ERP is the ERP page's home proof, its web app the software page's, and its
+  // web app and private team app the app page's (each counted once with this study: gates.ts serviceProof)
+  services: [
+    "video-production",
+    "erp-development",
+    "crm-development",
+    "custom-software-development",
+    "app-development",
+    "web-development",
+    "seo",
+  ],
   markets: ["kerala", "uae"],
   facts: [
     { label: "Company", value: "ReelsBuddy, a Marketlube company" },
@@ -5273,7 +5294,10 @@ const reelsbuddy: CaseStudy = {
     nav: "ERP",
     title: "The ERP we built to run it.",
     intro:
-      "Marketlube built ReelsBuddy's entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports, in one phone-first web app. At 3,000+ videos so far, with 389 sold in the first 28 days of September 2026 alone, spreadsheets couldn't keep up with the leads, advances, balances, scripts, shoots and edits. Now every one of them, with every file, hire and attendance mark, lives in one place.",
+      // push 25 (IT plan §17.4.13; the founder, 8 Oct 2026, 23:58): the private team app and the quotation and invoice
+      // maker, reported by our team. Never "AI" beside them until G27e confirms a model drafts them (Critic, proof 2:
+      // "drafted" read as AI); not public, so no screen or store link
+      "Marketlube built ReelsBuddy's entire ERP: leads & sales CRM, production board, accounts, HR & hiring, and reports, in one phone-first web app. At 3,000+ videos so far, with 389 sold in the first 28 days of September 2026 alone, spreadsheets couldn't keep up with the leads, advances, balances, scripts, shoots and edits. Now every one of them, with every file, hire and attendance mark, lives in one place. Its team also uses a private mobile app our team built on the same system, with the sales, projects, file sharing and management, HR, and accounts and auditing modules, and its quotations and invoices are made and raised from the ERP's own data, invoices automatically (reported by our team). The app isn't public, so it isn't shown.",
     note: "Screens from the live ERP, September 2026. Client, staff and candidate names are blurred.",
     items: [
       {
@@ -5412,7 +5436,9 @@ const reelsbuddy: CaseStudy = {
     lead: "We build ERPs, CRMs and internal tools for teams that have outgrown spreadsheets, designed for phones and built around how you already work.",
   },
   published: "2026-09-29",
-  modified: "2026-10-07",
+  // RELEASE_DAY (push 25): ERP, custom software and app development in its services, and the ERP chapter's sentence on
+  // the private team app and the quotation and invoice maker (IT plan §17.4.13)
+  modified: "2026-10-09",
 };
 
 /* ———————————————————————— ZAJEL (UAE, ongoing) ———————————————————————— */
@@ -5467,8 +5493,10 @@ const zajel: CaseStudy = {
       "How Marketlube works with ZAJEL, a Dubai courier since 2008: the customs portal and app we designed, a new website we built, an AI film, SEO and IT support.",
   },
   industry: { label: "Logistics & courier" },
-  // no "branding": the page doesn't claim ZAJEL's identity, so it isn't proof on /services/branding (the chapter stays)
-  services: ["custom-software-development", "ui-ux-design", "web-development", "ai-video-production", "seo", "it-support"],
+  // no "branding": the page doesn't claim ZAJEL's identity, so it isn't proof on /services/branding (the chapter stays).
+  // Push 25 (IT plan §17.4.13; D22): app development, for the app's published development support (UI design alone is
+  // not app development)
+  services: ["custom-software-development", "app-development", "ui-ux-design", "web-development", "ai-video-production", "seo", "it-support"],
   markets: ["uae"],
   facts: [
     { label: "Client", value: "ZAJEL Courier Services, Dubai" },
@@ -5748,8 +5776,9 @@ const zajel: CaseStudy = {
     foundingDate: "2008",
   },
   published: "2026-09-29",
-  // wave 3: the new zajel.com is live (read 7 Oct 2026); "launching soon", the Arabic line and the portal's footer link are gone
-  modified: "2026-10-07",
+  // wave 3: the new zajel.com is live (read 7 Oct 2026); "launching soon", the Arabic line and the portal's footer link are gone.
+  // RELEASE_DAY (push 25): app development joins its services (IT plan §17.4.13)
+  modified: "2026-10-09",
 };
 
 /* ———————————————————————— TasHeel Moral Academy (marketing and Instagram growth) ———————————————————————— */

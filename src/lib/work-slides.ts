@@ -188,6 +188,16 @@ const EXCLUDE = new Set<MediaKey>([
   "drillshoreIgReels",
 ]);
 
+/**
+ * Pictures that show in their own market's feeds and in feeds with no market, but never fill in for another
+ * market (a Gulf page's card short of Gulf work, `slides()`). The Branch Accounts dashboard waits on G27c: the
+ * founder hasn't said whether it is the accounting software he keeps private, so it stays where it is live
+ * today (the Kerala page's CRM card among them) and no page starts to show it (CONSENT-REGISTER, "Our
+ * accounting software"). Push 25 round 2: the Dubai page's UI/UX card, new in push 25, filled in with it on
+ * about two days in three.
+ */
+const OWN_MARKET_ONLY = new Set<MediaKey>(["accoundingsDash"]);
+
 const CATEGORY_CRAFT: Record<ProjectCategory, Craft> = {
   websites: "website",
   ecommerce: "store",
@@ -892,7 +902,7 @@ export function slides(feed: Feed, opts: OrderOpts, day = today()): WorkSlide[] 
   const first = orderSlides(mine, opts, day);
   if (mine.length >= (feed.min ?? 3)) return first;
   const rest = orderSlides(
-    all.filter((s) => !mine.includes(s)),
+    all.filter((s) => !mine.includes(s) && !(s.mediaKey && OWN_MARKET_ONLY.has(s.mediaKey))),
     { ...opts, salt: `${opts.salt}:fill`, head: 0 },
     day,
   );
@@ -1346,6 +1356,8 @@ const NAV_WORDS: Record<string, Pick<NavWord, "word" | "bg"> & { cat?: string }>
   "saas-explainer-videos": { word: "saas", bg: "#3cd282", cat: "Ten films we made for Xale CRM" },
   "ai-automation": { word: "workflows", bg: "#ff5b4a", cat: "Workflows, with AI where it pays" },
   "app-development": { word: "apps", bg: "#4cc9ff" },
+  // push 25: until ReelsBuddy's ERP pictures reach the feed under this service, a word (its tile's tangerine)
+  "erp-development": { word: "erp", bg: "#ff6b2c", cat: "Sales, projects, HR and accounts" },
   seo: { word: "seo", bg: "#4cc9ff", cat: "Rank on Google, get cited in AI answers" },
   healthcare: { word: "health", bg: "#4cc9ff" },
   jewellery: { word: "gold", bg: "#ffd23f" },

@@ -1,5 +1,8 @@
 /**
- * "What's included": the deliverables as an editorial list (hairline rows:
+ * "What's included", or the page's own buyer question over the same list
+ * (Service.includedTitle, push 25: one question heading per IT page, in
+ * eight shapes; the H2 keeps its #included-title anchor): the deliverables
+ * as an editorial list (hairline rows:
  * title left, full description right; nothing clamped) beside a sticky
  * column of real work for this discipline: one big picture and two small
  * ones. On phones the pictures follow the list.
@@ -198,14 +201,19 @@ export function Included({ service, look }: { service: Service; look: Look }) {
           <div className="min-w-0 max-lg:contents lg:col-span-5">
             <div className="max-lg:contents lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
               <div className="min-w-0 max-lg:order-1">
-                <h2 id="included-title" className="text-display-l text-fg">
-                  What&rsquo;s included
+                {/* push 25: the page's buyer question when it has one (Service.includedTitle), set a size down so a
+                    ten-word question stays a few lines beside the list; the anchor stays */}
+                <h2 id="included-title" className={cn("text-fg", service.includedTitle ? "text-h2 text-pretty" : "text-display-l")}>
+                  {service.includedTitle ?? "What\u2019s included"}
                 </h2>
-                <p className="mt-4 max-w-[40ch] text-lead text-fg-2">
+                <p data-lint-template="" className="mt-4 max-w-[40ch] text-lead text-fg-2">
                   {numberWord(items.length)} parts, scoped to what you need and quoted before anything starts.
                 </p>
               </div>
-              <Gallery look={look} feed={feed} service={service} className="grid min-w-0 max-lg:order-3 lg:mt-10" />
+              {/* the pictures' captions name other pages' work: the sibling-overlap lint leaves them out */}
+              <div data-lint-template="" className="contents">
+                <Gallery look={look} feed={feed} service={service} className="grid min-w-0 max-lg:order-3 lg:mt-10" />
+              </div>
             </div>
           </div>
 

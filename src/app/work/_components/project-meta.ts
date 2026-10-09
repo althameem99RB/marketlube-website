@@ -54,6 +54,7 @@ const SERVICE_FALLBACK: Record<ServiceSlug, string> = {
   "ui-ux-design": "UI/UX Design",
   "crm-development": "CRM Development",
   "custom-software-development": "Portals & Custom Software",
+  "erp-development": "ERP Development",
   "ai-automation": "AI Automation",
   "app-development": "App Development",
   "it-support": "IT Support & Managed Services",

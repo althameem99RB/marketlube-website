@@ -2,19 +2,19 @@
 title: "PWA vs Native App in 2026: What Should You Build?"
 description: "PWA vs native app in 2026 for Indian and Gulf businesses: what each can do, Google Play's call log rule, store fees, iPhone limits and two builds of ours."
 date: "2026-10-07"
-updated: "2026-10-08"
-category: "websites-and-ecommerce"
+updated: "2026-10-09" # RELEASE_DAY (push 25): the disclosure names the mobile apps we build and links the app page (IT plan §17.5.5)
+category: "software-erp-and-apps"
 tags: ["pwa", "native-app", "mobile-apps", "android", "ios", "custom-software"]
 keyword: "pwa vs native app"
 author: "althameem-ali"
 cover: { from: "#0e24a3", to: "#8fa8ff", motif: "prism" }
-services: ["custom-software-development", "ui-ux-design"]
+services: ["app-development", "custom-software-development", "ui-ux-design"]
 industries: []
 ---
 
 > **Quick answer:** For most business software in India, start with a progressive web app (PWA): one installable web app for Android, iPhone and desktop, with instant updates and no store reviews. Build a native app for what a browser can't reach: the phone's call log, reliable background work, Bluetooth or NFC on iPhones, or a store listing that customers expect. With Android on about 94% of India's mobile web traffic in September 2026 (StatCounter), design and test for Android first.
 
-Full disclosure: we design and build [custom software, portals and internal tools for businesses in Kerala and the GCC](/services/custom-software-development), so we sell both answers. We have shipped both, too: ReelsBuddy's ERP runs as an installable web app, while Xale CRM has a native Android app because one feature needs it. Both are explained below, with every platform rule linked to its source and read on 4 October 2026.
+Full disclosure: we design and build [custom software, portals and internal tools for businesses in Kerala and the GCC](/services/custom-software-development) and [mobile apps](/services/app-development), so we sell both answers. We have shipped both, too: ReelsBuddy's ERP runs as an installable web app, while Xale CRM has a native Android app because one feature needs it. Both are explained below, with every platform rule linked to its source and read on 4 October 2026.
 
 This guide is for owners and product leads deciding how their staff or customers will use software on a phone: what a PWA can do in 2026, what only a native app can do, how cost and upkeep compare, and how to keep both doors open.
 
@@ -133,3 +133,4 @@ List the jobs your app must do on a phone, and mark any that need the call log, 
 ## Changelog
 
 - 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).
+- 2026-10-09: The disclosure now names the mobile apps we build and links our app development page, which opened to search that day.

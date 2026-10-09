@@ -69,6 +69,15 @@ export const categoryMeta: Record<BlogCategory, CategoryMeta> = {
       "How sales teams in Kerala and the Gulf stop losing enquiries after the ad click, with WhatsApp CRMs, lead routing, follow-up rules and custom software.",
     services: ["crm-development", "ai-automation"],
   },
+  // push 25 (IT plan §17.4.14): the description measured at 151
+  "software-erp-and-apps": {
+    kicker: "Custom software, ERPs and apps, priced and compared",
+    description:
+      "Software, ERP and app guides for India and Gulf businesses: build costs, Odoo and Zoho compared, e-invoicing, and when a custom system pays for itself.",
+    fallback:
+      "What custom software, ERPs and apps cost, how they compare with Odoo and Zoho, and the rules a system has to follow, for businesses in India and the Gulf.",
+    services: ["custom-software-development", "erp-development", "app-development"],
+  },
   playbooks: {
     kicker: "Marketing playbooks by industry, season and market",
     description:

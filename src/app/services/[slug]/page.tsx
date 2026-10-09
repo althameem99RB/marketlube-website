@@ -14,7 +14,10 @@
  * 8 CTA
  * Renders any service in services.ts (looks/meta fall back per pillar).
  * JSON-LD: Service (+ OfferCatalog of the deliverables), BreadcrumbList
- * (PageHero), FAQPage (FAQ).
+ * (PageHero), FAQPage (FAQ). Push 25: a service with `priceIds` offers
+ * each of those IT prices in INR and AED (src/lib/offers.ts), and one with
+ * a hero `sample` shows its labelled sample screen in the art slot instead
+ * of the work wall (src/components/art/SampleScreen.tsx).
  * A service with a published price (`pricing`: release 16, SaaS explainer
  * videos) gets the price line and a WhatsApp-first pair of buttons in the
  * hero, the #pricing block and two Offers (INR, AED) on its Service. SaaS
@@ -51,6 +54,8 @@ import { authors, pillars, site, type AuthorKey } from "@/content/site";
 import type { Service, ServiceSlug } from "@/content/types";
 import { postsForService } from "@/lib/blog";
 import { buildMetadata, serviceJsonLd, serviceOffersJsonLd, SITE_URL } from "@/lib/seo";
+import { serviceOffers } from "@/lib/offers";
+import { SampleScreen } from "@/components/art/SampleScreen";
 import { serviceVideoObjects } from "@/lib/video-objects";
 import { aed, countWord, inr } from "@/lib/price";
 import { serviceIndexable } from "@/lib/gates";
@@ -71,6 +76,7 @@ const SERVICE_PERSON: Partial<Record<ServiceSlug, AuthorKey>> = {
   "ai-automation": "althameem-ali",
   "crm-development": "althameem-ali",
   "custom-software-development": "althameem-ali",
+  "erp-development": "althameem-ali",
   "ecommerce-development": "althameem-ali",
   "web-development": "althameem-ali",
   "ui-ux-design": "althameem-ali",
@@ -129,6 +135,18 @@ const CTA: Record<Service["pillar"], string> = {
 function serviceSchema(service: Service) {
   const path = `/services/${service.slug}`;
   const pricing = service.pricing;
+  // the published "from" prices: the SaaS pack (seo.ts), then the IT price list's rows this page prints
+  // (src/lib/offers.ts, from src/content/prices.ts: INR for India and AED for the UAE, as its cost FAQ says them)
+  const offers = [
+    ...(pricing
+      ? serviceOffersJsonLd({
+          path,
+          offerName: `${pricing.name}: ${countWord(pricing.units)} ${inSentence(service.name)}`,
+          pricing,
+        })
+      : []),
+    ...serviceOffers(service),
+  ];
   return {
     ...serviceJsonLd({ name: service.name, description: service.summary, path }),
     "@id": `${SITE_URL}${path}#service`,
@@ -141,16 +159,8 @@ function serviceSchema(service: Service) {
         itemOffered: { "@type": "Service", name: d.title, description: d.body },
       })),
     },
-    // the published "from" price, the same numbers the #pricing block prints
-    ...(pricing
-      ? {
-          offers: serviceOffersJsonLd({
-            path,
-            offerName: `${pricing.name}: ${countWord(pricing.units)} ${inSentence(service.name)}`,
-            pricing,
-          }),
-        }
-      : {}),
+    // the published "from" prices, the same numbers the page prints (the SaaS #pricing block, an IT cost FAQ)
+    ...(offers.length ? { offers } : {}),
   };
 }
 
@@ -227,9 +237,17 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           )
         }
       >
-        <div className="container-x hero-fade" style={{ "--d": "0.55s" } as CSSProperties}>
-          <HeroWall look={look} />
-        </div>
+        {/* push 25: a labelled sample screen in the art slot (the ERP and app pages), else the work wall, whose
+            chips and captions name other pages' work (the sibling-overlap lint leaves them out) */}
+        {service.sample?.placement === "hero" ? (
+          <div className="container-x hero-fade" style={{ "--d": "0.55s" } as CSSProperties}>
+            <SampleScreen sample={service.sample} placement="hero" />
+          </div>
+        ) : (
+          <div className="container-x hero-fade" style={{ "--d": "0.55s" } as CSSProperties} data-lint-template="">
+            <HeroWall look={look} />
+          </div>
+        )}
       </PageHero>
 
       {/* SaaS explainer videos: the films first (proof before prose), then the price */}
@@ -276,7 +294,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
 
       {/* 6 — Related reading (only when posts exist) */}
       {posts.length > 0 && (
-        <section aria-labelledby="reading-title" className="container-x section-y-tight">
+        // the posts' own titles and descriptions: the sibling-overlap lint leaves them out
+        <section aria-labelledby="reading-title" data-lint-template="" className="container-x section-y-tight">
           <div className="flex flex-col gap-4 border-t border-line pt-8 md:flex-row md:items-baseline md:justify-between md:gap-10">
             <h2 id="reading-title" className="text-h2 text-fg">
               Read this <span className="text-fg-3">before you brief us.</span>

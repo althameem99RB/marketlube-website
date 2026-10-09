@@ -2,21 +2,21 @@
 title: "Custom ERP vs Odoo or Zoho: What Growing Firms Should Pick"
 description: "Custom ERP vs Odoo, Zoho and Tally for growing Indian and Gulf firms: three-year costs from 2026 list prices, when each fits, and the migration risks to plan."
 date: "2026-10-07"
-updated: "2026-10-08"
-category: "crm-and-automation"
+updated: "2026-10-09" # RELEASE_DAY (push 25): three-year tables at 10, 25 and 50 users, the break-even build, the dirham table and our own prices (IT plan §17.5.5)
+category: "software-erp-and-apps"
 tags: ["erp", "custom-erp", "odoo", "zoho", "tally", "software-costs"]
 keyword: "custom erp vs odoo"
 author: "althameem-ali"
 cover: { from: "#280cf2", to: "#4cc9ff", motif: "bars" }
-services: ["custom-software-development", "crm-development"]
+services: ["erp-development", "custom-software-development"]
 industries: ["retail-ecommerce", "fmcg-food-brands"]
 ---
 
-> **Quick answer:** Pick Odoo or Zoho when your processes look like most companies' (sales, purchase, stock, accounts, HR) and you want to be live in weeks; for the books alone, TallyPrime or Zoho Books is often enough. A custom ERP earns its price when your core workflow is unusual, many staff need a small slice of it, or per-user fees across a growing team outrun a one-time build. Many firms do best with both: custom software for the operational core and a packaged tool for accounts and tax.
+> **Quick answer:** Pick Odoo or Zoho when your processes look like most companies' and you want to be live in weeks; at 10 users most of their plans cost far less than any custom build, and for the books alone TallyPrime or Zoho Books is often enough. A custom ERP earns its price when your core workflow is unusual, many staff need a small slice of it, or per-user fees across a growing team outrun a one-time build: at 50 users it costs less than Odoo Custom's three-year licences only if the build comes in under about ₹12 to 14 lakh. Many firms do best with both: custom software for the operational core and a packaged tool for accounts and tax.
 
-Full disclosure: we build [custom software](/services/custom-software-development), including the ERP that ReelsBuddy, a Marketlube company, runs on. We still point plenty of growing firms to Odoo, Zoho or Tally first, and the numbers below show why.
+Full disclosure: we build [custom ERPs](/services/erp-development), including the one ReelsBuddy, a Marketlube company, runs on, and ours start from ₹4 lakh for a first module with its foundation and ₹12 lakh for four to six linked modules, before GST, as [our pricing page](/pricing) shows. We aren't Odoo or Zoho partners, and we still point plenty of growing firms to Odoo, Zoho or Tally first; the numbers below show why.
 
-It's written for owners in Kerala, the rest of India and the Gulf whose spreadsheets and WhatsApp groups no longer add up to one picture, with three-year costs at list prices read on 4 October 2026 and every assumption shown.
+It's written for owners in Kerala, the rest of India and the Gulf whose spreadsheets and WhatsApp groups no longer add up to one picture, with three-year costs at list prices read on 9 October 2026 and every assumption shown.
 
 ## What does a growing firm actually need from an ERP?
 
@@ -31,59 +31,75 @@ ReelsBuddy hit exactly this wall. With 3,000+ videos made so far (reported by ou
 
 Not every firm needs a full ERP. If the pain is mostly leads and follow-ups, a [CRM built around your sales team](/services/crm-development) may be all you need; if it's mostly invoicing and GST, accounting software may be. An ERP is for when departments need to share one record.
 
-## What do Odoo, Zoho and Tally cost in 2026?
+## Which licence prices does this comparison use?
 
-| Product | List price (₹, billed yearly unless noted) | What you get | Watch for |
+Every vendor figure below is the vendor's own list price for India, billed yearly and before GST, read on 9 October 2026: [Odoo](https://www.odoo.com/pricing) Standard at ₹725 a user a month and Custom at ₹1,350, [Zoho One](https://www.zoho.com/one/pricing/) at ₹1,250 an employee on its All-Employee plan and ₹3,500 a user on Flexible, and [Zoho ERP](https://www.zoho.com/en-in/erp/pricing/) at ₹999 a user on Standard and ₹2,499 on Premium. Odoo's full plan list, its first-year prices and what an Odoo implementation costs are in our [Odoo pricing and implementation cost guide](/blog/odoo-pricing-india).
+
+## What does an ERP cost over three years at 10, 25 and 50 users?
+
+Take the same firm at three sizes, with every user working in the system daily. Licences over 36 months at the prices above, against a custom ERP at our starting price for four to six linked modules:
+
+| Three years, before GST | 10 users | 25 users | 50 users |
 |---|---|---|---|
-| Odoo Standard | ₹725 per user a month (₹950 billed monthly) | Every Odoo app, hosted on Odoo Online | No Odoo Studio, custom modules or external API; a 12-month discount for the first users ordered (₹580 a month on 4 October 2026) |
-| Odoo Custom | ₹1,350 per user a month (₹1,690 monthly) | Every app plus Odoo Studio and agentic AI, multi-company and the external API; Odoo Online, Odoo.sh or on-premise | AI features run on credits bought separately; Odoo.sh hosting and custom-code maintenance cost extra |
-| Odoo light user | ₹195 a month | Self-service: time off, expenses, attendance, payslips, shop floor | Arranged through an Odoo advisor; Odoo counts every active employee record without a user account as one |
-| Zoho One | ₹1,250 per employee a month (All-Employee) or ₹3,500 per user (Flexible) | 50+ Zoho apps across sales, marketing, finance and HR | All-Employee means licensing everyone on the payroll |
-| Zoho ERP | ₹999 (Standard, five users minimum) or ₹2,499 (Premium) per user a month, plus ₹249 per employee | Finance, supply chain, manufacturing, payroll, GST and e-invoicing | Sold separately from Zoho One; Standard allows 100,000 transactions a year |
-| Zoho Books | ₹749 to ₹7,999 per organisation a month (3 to 25 users); extra users ₹150 each | Accounting, GST filing, e-invoices, inventory | Accounting software, not a full ERP |
-| TallyPrime | Silver ₹22,500 or Gold ₹67,500, lifetime, with one year of TSS; renewal ₹4,500 or ₹13,500 a year; rental from ₹750 a month | Accounting, inventory, GST, e-invoicing and e-way bills; Gold is multi-user | PC software; cloud access is a separate product |
+| Odoo Standard licences (₹725) | ₹2.61 lakh | ₹6.53 lakh | ₹13.05 lakh |
+| Odoo Custom licences (₹1,350) | ₹4.86 lakh | ₹12.15 lakh | ₹24.30 lakh |
+| Odoo Standard and Custom with the first-year price (₹580 and ₹1,080 in year one) | ₹2.44 and 4.54 lakh | ₹6.09 and 11.34 lakh | ₹12.18 and 22.68 lakh |
+| Zoho ERP Standard licences (₹999) | ₹3.60 lakh | ₹8.99 lakh | ₹17.98 lakh |
+| Zoho ERP Premium licences (₹2,499) | ₹9.00 lakh | ₹22.49 lakh | ₹44.98 lakh |
+| Zoho One All-Employee (₹1,250 for every employee) | ₹4.50 lakh | ₹11.25 lakh | ₹22.50 lakh |
+| Zoho One Flexible (₹3,500) | ₹12.60 lakh | ₹31.50 lakh | ₹63.00 lakh |
+| Odoo Standard all-in, with a partner's published implementation and support | ₹4.79 to 9.01 lakh | ₹12.32 to 30.52 lakh | ₹18.85 to 37.05 lakh |
+| Odoo Custom all-in, before Odoo.sh hosting | ₹7.04 to 11.26 lakh | ₹17.95 to 36.15 lakh | ₹30.10 to 48.30 lakh |
+| **Custom ERP, ₹12 lakh build** | ₹19.20 to 21.00 lakh | ₹20.28 to 22.08 lakh | ₹21.36 to 23.16 lakh |
 
-Prices as listed on each vendor's Indian pricing page on 4 October 2026: [Odoo](https://www.odoo.com/pricing), [Zoho One](https://www.zoho.com/one/pricing/), [Zoho ERP](https://www.zoho.com/en-in/erp/pricing/), [Zoho Books](https://www.zoho.com/in/books/pricing/), [TallyPrime](https://tallysolutions.com/buy-tally/) and [Tally's TSS renewal](https://tallysolutions.com/renew-tss/). Zoho and Tally quote prices before GST; Odoo's page doesn't say, so check at checkout. Odoo 20 launched on 24 September 2026, and [Odoo said then](https://www.odoo.com/blog/odoo-news-5/odoo-takes-stock-of-2026-and-unveils-its-ambitions-for-2027-during-odoo-experience-2444) that the Custom plan's rate rises by 20% while Standard prices stay the same; the Odoo figures above are the ones its page showed on 4 October. Gulf visitors see dirham or dollar prices on the same pages: the logic below holds, the figures don't.
+The assumptions, so you can change them:
 
-## How do the three-year costs compare?
+- **Users:** everyone works in the system daily. Staff who only mark attendance or file expenses are cheaper on both packaged routes, as Odoo light users at ₹195 a month or Zoho ERP employee seats at ₹249, which would lower those bills.
+- **Zoho One All-Employee** licenses everyone on the payroll, so employees equal users here.
+- **The Odoo all-in rows** add Braincuber's published Indian implementation ranges ([22 July 2026](https://www.braincuber.com/blog/odoo-implementation-cost-india-2026-what-you-actually-pay): ₹1.5 to 4 lakh at 10 users and ₹4 to 15 lakh for 10 to 30 users, which we also use at 50) and support at 15 to 20% of the implementation a year.
+- **The custom ERP** is our starting price for four to six linked modules with data migration, plus support at 15 to 20% of the build a year and hosting of ₹5,000, ₹8,000 and ₹11,000 a month at the three sizes. The same build at every size flatters custom at 50 users a little, since bigger teams usually want more.
 
-Take two growing firms. The first has 40 staff: 15 work in the system all day (sales, operations, accounts) and 25 only mark attendance, update a job or check their tasks. The second has 100 staff, 40 of them daily users. Licences over 36 months at the list prices above, before GST:
+### How much can a custom build cost and still break even?
 
-| Licences over three years | 15 daily users, 40 staff | 40 daily users, 100 staff |
-|---|---|---|
-| Odoo Standard + light users | ₹5.67 lakh | ₹14.65 lakh |
-| Odoo Custom + light users | ₹9.05 lakh, plus Odoo.sh if used | ₹23.65 lakh, plus Odoo.sh if used |
-| Zoho ERP Standard + employee seats | ₹7.64 lakh | ₹19.76 lakh |
-| Zoho One, All-Employee | ₹18 lakh | ₹45 lakh |
-| TallyPrime Gold with TSS (books only) | ₹94,500 | ₹94,500 |
-| Custom ERP | No licences: the build, plus hosting and support | Same |
+Working backwards gives the most a custom ERP can cost to build and still match each licence bill over three years, with its own hosting and support. Implementation fees are left out of the packaged side, which would raise every figure:
 
-The assumptions: occasional staff are Odoo light users or Zoho ERP employee seats; Zoho One's All-Employee plan covers everyone (Flexible pricing for the daily users alone would cost more, ₹18.9 lakh and ₹50.4 lakh); Odoo's first-year discount and all implementation fees are left out. Tally covers the books only, so it sits beside the others rather than replacing them.
-
-For the custom ERP we use the same planning assumptions as our [Zoho CRM vs custom CRM comparison](/blog/zoho-crm-vs-custom-crm): hosting and third-party services at ₹5,000–₹15,000 a month (₹1.8–5.4 lakh over three years) and support and changes at 15–20% of the build cost a year. Three years of a custom ERP then cost roughly 1.45–1.6 times the build, plus hosting. Working backwards gives the first-version budget at which custom costs the same as each licence bill:
-
-| Custom breaks even against | 15 daily users | 40 daily users |
-|---|---|---|
-| Odoo Standard | a build under about ₹3 lakh | about ₹5.8–8.9 lakh |
-| Zoho ERP Standard | about ₹1.4–4 lakh | about ₹9–12.4 lakh |
-| Odoo Custom | about ₹2.3–5 lakh | about ₹11.4–15.1 lakh |
-| Zoho One | about ₹7.9–11.2 lakh | about ₹24.8–29.8 lakh |
+| Custom breaks even against | 10 users | 25 users | 50 users |
+|---|---|---|---|
+| Odoo Standard | ₹0.51 to 0.56 lakh | ₹2.28 to 2.51 lakh | ₹5.68 to 6.27 lakh |
+| Odoo Custom | ₹1.91 to 2.11 lakh | ₹5.79 to 6.39 lakh | ₹12.71 to 14.03 lakh |
+| Odoo Custom with the first-year price | ₹1.71 to 1.89 lakh | ₹5.29 to 5.83 lakh | ₹11.70 to 12.91 lakh |
+| Zoho ERP Standard | ₹1.12 to 1.24 lakh | ₹3.82 to 4.21 lakh | ₹8.76 to 9.67 lakh |
+| Zoho One All-Employee | ₹1.69 to 1.86 lakh | ₹5.23 to 5.77 lakh | ₹11.59 to 12.79 lakh |
+| Zoho One Flexible | ₹6.75 to 7.45 lakh | ₹17.89 to 19.74 lakh | ₹36.90 to 40.72 lakh |
 
 What the tables show:
 
-- **At 15 daily users, Odoo is very hard to beat on cost.** Hardly any serious custom ERP comes in under ₹3 lakh.
-- **Per-seat pricing compounds.** From 15 to 40 daily users, every licence bill multiplies; a custom ERP's running cost barely moves.
-- **Zoho One's breadth has a price.** Good value if you use many of its apps; for an ERP alone, it's the bill a custom build most easily matches.
-- **Year four is where the paths split.** Packaged options keep billing; a custom ERP drops to hosting and support.
-- **Setup fees move the line.** Add any implementation quote to the packaged side. Odoo's pricing page says companies above 50 employees usually work with a partner.
+- **At 10 users, the packaged products mostly cost less, by a lot.** Zoho One Flexible is the exception: two modules with us, a first module from ₹4 lakh and one more from ₹2 lakh, before GST, come in under its ₹6.75 to 7.45 lakh. Against every other plan in the break-even table, even our smallest build costs more.
+- **At 25 users, it depends on the plan.** A single first module with its foundation (from ₹4 lakh with us, before GST) can come in below Odoo Custom's licences; a four-to-six-module build can't.
+- **At 50 users, a ₹12 lakh build roughly matches Odoo Custom's and Zoho One All-Employee's licences,** and comes out well ahead of Odoo Custom once its implementation fees are added. Odoo Standard and Zoho ERP Standard stay cheaper on cost alone; there the case for custom is fit, ownership and fees that stop growing, not price.
+- **Year four is where the paths split.** A custom ERP then costs its hosting and support, ₹2.40 to 3.00 lakh a year at 10 users and ₹3.12 to 3.72 lakh at 50, against Odoo Standard's ₹0.87 and ₹4.35 lakh of licences a year and Odoo Custom's ₹1.62 and ₹8.10 lakh. At 50 users the custom bill drops below even Odoo Standard's; at 10 users it never catches up.
+
+### What changes in dirhams?
+
+Zoho prices its UAE plans in dirhams, and they are well above its rupee prices: at the FBIL reference rate of ₹26.3477 a dirham (8 October 2026, shown on the [Reserve Bank of India's site](https://www.rbi.org.in/)), Zoho One's UAE prices are 2.5 to 2.9 times its Indian ones. Our build price for the same four to six modules in the UAE is a fixed AED 60,000:
+
+| Three years, before VAT | 10 users | 25 users | 50 users |
+|---|---|---|---|
+| Zoho One All-Employee (AED 135 for every employee) | AED 48,600 | AED 121,500 | AED 243,000 |
+| Zoho One Flexible (AED 329) | AED 118,440 | AED 296,100 | AED 592,200 |
+| **Custom ERP, AED 60,000 build** (hosting AED 200, 300 and 400 a month; support 15 to 20% a year) | AED 94,200 to 103,200 | AED 97,800 to 106,800 | AED 101,400 to 110,400 |
+
+*Zoho's UAE list prices from the price data its pricing page loads, read 9 October 2026, before VAT. Odoo's UAE prices aren't shown: Odoo prices by the visitor's country, and we could read its list only from India.*
+
+In dirhams the line moves: at 25 users, a custom ERP already costs less over three years than Zoho One All-Employee's licences, and at 50 users less than half.
 
 ## When do Odoo, Zoho or Tally fit best?
 
-- **TallyPrime, for the books.** If your accountant already works in Tally and operations are simple, keep it. It covers accounting, inventory, GST, e-invoicing and e-way bills, and three years of Gold with support cost ₹94,500 before GST.
-- **Zoho Books, for cloud accounting.** From ₹749 a month per organisation, with GST filing and e-invoices built in; a sensible step for service firms and traders who want their accounts online.
-- **Odoo, for standard operations in one system.** One fee covers every app, and its Indian localisation handles [GST e-invoicing, e-way bills and GSTR-1 filing](https://www.odoo.com/documentation/20.0/applications/finance/fiscal_localizations/india.html) (read 4 October 2026). It suits distributors, retailers, light manufacturers and service firms whose processes match how Odoo works. Customising it needs the Custom plan.
+- **TallyPrime, for the books.** If your accountant already works in Tally and operations are simple, keep it. It covers accounting, inventory, GST, e-invoicing and e-way bills; Gold, for several users, costs ₹67,500 for a lifetime licence that includes TSS, and renewing TSS costs ₹13,500 a year, before GST ([Tally](https://tallysolutions.com/buy-tally/) and [TSS renewal](https://tallysolutions.com/renew-tss/), read 9 October 2026).
+- **Zoho Books, for cloud accounting.** From ₹749 a month per organisation, billed yearly ([Zoho Books](https://www.zoho.com/in/books/pricing/), read 9 October 2026), with GST filing and e-invoices built in; a sensible step for service firms and traders who want their accounts online.
+- **Odoo, for standard operations in one system.** One fee covers every app, and its Indian localisation handles [GST e-invoicing, e-way bills and GSTR-1 filing](https://www.odoo.com/documentation/20.0/applications/finance/fiscal_localizations/india.html) (read 9 October 2026). It suits distributors, retailers, light manufacturers and service firms whose processes match how Odoo works. Customising it needs the Custom plan.
 - **Zoho One, for firms that will use the suite.** If sales, marketing, support, HR and finance will all live in Zoho, the per-employee price buys a lot. If you need two apps, it doesn't.
-- **Zoho ERP, for finance-led operations.** Newer and sold separately from Zoho One, it covers finance, supply chain, manufacturing and payroll, with a yearly transaction cap on each plan.
+- **Zoho ERP, for finance-led operations.** Sold separately from Zoho One, it covers finance, supply chain, manufacturing and payroll, with a yearly cap on transactions: 100,000 on Standard and 300,000 on Premium.
 
 All of them work best when you adopt the software's way wherever it's better and save customisation for what really sets you apart. Most now ship AI features as well; our guide to [AI in ERP](/blog/ai-in-erp) compares what Odoo, Zoho Books and Tally offer in 2026 and which tasks pay back first.
 
@@ -123,7 +139,7 @@ Adoption decides the rest: launch with fewer fields than you think you need, giv
 
 ## What changes with e-invoicing in India and the UAE?
 
-- **India:** e-invoicing has been mandatory for B2B invoices from businesses with an annual aggregate turnover of ₹5 crore or more since 1 August 2023, under GST Notification 10/2023, as [summarised on the IRIS e-invoice portal](https://einvoice6.gst.gov.in/content/crossed-the-e-invoicing-turnover-limit-here-are-5-things-to-do-next/) (read 4 October 2026). Odoo, Zoho Books, Zoho ERP and TallyPrime all list e-invoicing.
+- **India:** since 1 August 2023, e-invoicing has been mandatory for B2B invoices from businesses whose aggregate turnover exceeds ₹5 crore, under GST Notification 10/2023, as [summarised on the IRIS e-invoice portal](https://einvoice6.gst.gov.in/content/crossed-the-e-invoicing-turnover-limit-here-are-5-things-to-do-next/) (read 4 October 2026). Odoo, Zoho Books, Zoho ERP and TallyPrime all list e-invoicing.
 - **UAE:** the e-invoicing system began with a pilot on 1 July 2026. Businesses with annual revenue of AED 50 million or more must appoint an Accredited Service Provider by 30 October 2026 and go live on 1 January 2027; smaller businesses must appoint one by 31 March 2027 and go live on 1 July 2027. That comes from the Ministry of Finance's [announcement of 29 September 2025](https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2/) and its [amendment of 10 May 2026](https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/) (both read 4 October 2026). B2C sales are not mandated. Our [UAE e-invoicing guide](/blog/uae-e-invoicing) covers the penalties and what invoicing software must change.
 
 The lesson for a custom build: don't rebuild tax compliance from scratch. Keep accounts in a product that tracks the rules, or integrate with a GST Suvidha Provider in India or an Accredited Service Provider in the UAE, and budget for that link.
@@ -138,7 +154,7 @@ The risk sits in the data, not the software. Five habits keep it manageable:
 4. **Run one cycle in parallel** and reconcile it before switching the old system off.
 5. **Plan your exit on day one.** Odoo's pricing page says Odoo Online lets you download a backup of your database at any time; for a custom ERP, the contract should hand you the source code, the database and the hosting account.
 
-## Is there a middle path?
+## Can you mix custom and packaged software?
 
 Often, yes:
 
@@ -150,7 +166,7 @@ For a small gap, a low-code app on Zoho Creator or Power Apps is a fourth path; 
 
 If the module that hurts most is sales, start with the CRM: [what it takes to build a CRM that scales](/blog/scalable-crm-lessons-xale) walks through the data model and adoption. For budgets, [our custom software cost guide](/blog/custom-software-development-cost-india) shows how quotes are built.
 
-## A quick decision checklist
+## A checklist for the ERP decision
 
 | Question | If yes, lean towards |
 |---|---|
@@ -160,7 +176,7 @@ If the module that hurts most is sales, start with the CRM: [what it takes to bu
 | Will most staff use many Zoho apps? | Zoho One |
 | Is your core workflow unusual, or is it your edge? | Custom |
 | Will many people need a small slice each? | Custom, or packaged with light users |
-| Will daily users pass 30–40 within three years? | Run the tables above; custom often catches up |
+| Will daily users pass 25 to 50 within three years? | Run the break-even table above; custom often catches up |
 
 ## Frequently asked questions
 
@@ -172,14 +188,19 @@ Odoo's One App Free plan gives unlimited users one app, plus any apps it depends
 
 No. Zoho's pricing page says Zoho ERP is a separate product with its own plans and pricing.
 
+### At what size does a custom ERP cost less than Odoo?
+
+On Odoo's India list prices, read 9 October 2026, a custom ERP costs less than Odoo Custom's three-year licences at 50 users only if its build comes in under about ₹12 to 14 lakh, with hosting and support counted. At 10 users, most Odoo and Zoho plans cost less than any custom build, and Odoo Standard's licences stay cheaper than a four-to-six-module build at every size in our model.
+
 ### Who owns the code and data in a custom ERP?
 
 You should, but only if the contract says so. Ask for the source code, the database, the hosting account in your company's name, and documentation.
 
 ## What to do next
 
-List your departments, your daily and occasional users and the one spreadsheet that hurts most, then run them through the tables above. If a packaged ERP fits, start there. If it's close, or your core workflow is the business, [tell us how your operations run today](/contact) and we'll sketch a phased custom build, or tell you honestly that Odoo, Zoho or Tally fits better. You can also see how we approach [custom software and portals](/services/custom-software-development). [Talk through your ERP choice with Althameem Ali](/people/althameem-ali#topic-crm-erp) in a one-hour consultation.
+List your departments, your daily and occasional users and the one spreadsheet that hurts most, then run them through the tables above. If a packaged ERP fits, start there. If it's close, or your core workflow is the business, [tell us how your operations run today](/contact) and we'll sketch a phased custom build, or tell you honestly that Odoo, Zoho or Tally fits better. You can also see how we build [custom ERPs a module at a time](/services/erp-development). [Talk through your ERP choice with Althameem Ali](/people/althameem-ali#topic-crm-erp) in a one-hour consultation.
 
 ## Changelog
 
 - 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).
+- 2026-10-09: Re-read every vendor price on 9 October 2026 and rebuilt the cost section as three-year tables at 10, 25 and 50 users, with Odoo's first-year price, the break-even build, a dirham table and our own build prices. Odoo's full price list now lives in our Odoo pricing guide. The 10-user lines now match the break-even table (two modules with us come in under Zoho One Flexible), and India's e-invoicing threshold reads as Notification 10/2023 words it: aggregate turnover that exceeds ₹5 crore.

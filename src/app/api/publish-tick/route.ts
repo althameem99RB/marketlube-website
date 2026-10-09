@@ -127,6 +127,8 @@ const COPY_PATHS = [
   ...services.map((s) => `/services/${s.slug}`),
   // its topic blocks link the consultant posts (CopyLink) ahead of their days
   "/business-consultation",
+  // its sections link the cost guides, IT1 (app-development-cost-india) ahead of its day (MultiLinkedText; push 25)
+  "/pricing",
   // the person pages' consulting topics and FAQ link posts by either co-founder (CopyLink, LinkedText), so
   // each re-renders whoever wrote the day's post (listingPaths adds only the author's own page)
   ...Object.entries(authors)

@@ -55,6 +55,10 @@ const RELATED: Partial<Record<Slug, Slug[]>> = {
   // AI automation in place of app development (gated): the work around a CRM
   "crm-development": ["performance-marketing", "ai-automation", "web-development"],
   "custom-software-development": ["ai-automation", "ui-ux-design", "saas-explainer-videos"],
+  // push 25 (IT plan §5.7, its links out): the ERP page's own list, never the pillar fallback, whose UI/UX card
+  // shows the Branch Accounts dashboard as its thumbnail (G27c: no new page shows it until the founder answers;
+  // CONSENT-REGISTER, "Our accounting software"). Covers: Xale's home, ReelsBuddy's board and a Xale AI film
+  "erp-development": ["crm-development", "custom-software-development", "ai-automation"],
   "ai-automation": ["crm-development", "custom-software-development", "performance-marketing"],
   "app-development": ["ui-ux-design", "crm-development", "web-development"],
 };

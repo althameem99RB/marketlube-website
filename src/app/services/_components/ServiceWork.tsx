@@ -18,7 +18,10 @@
  * from sm up the rail is the same grid as before — the case study across
  * the full width, the projects two or three to a row. A closing row of more
  * than four links folds on phones behind one "More proof" row (Disclosure
- * openFrom="sm": links in the HTML, always open from sm).
+ * openFrom="sm": links in the HTML, always open from sm). A page with proof
+ * notes or a sample screen under its proof folds them into that row too,
+ * with its links whatever their count (ProofFold, push 25 final pass: the
+ * IT pages within 10.5 screens at 390).
  *
  * The project cards come newest first, in the order the service's work feed
  * gives (src/lib/work-slides.ts: a fresh head rotating daily, the older
@@ -37,11 +40,27 @@
  * scrolls over the still after load, one at a time (LiveSlot +
  * LiveStillIsland), under the same Pause (its own beside "See all work"
  * when no card relays).
+ *
+ * Push 25 (IT plan §17.1): a case study's card names what it is by the
+ * house rule (src/components/case-studies/kind-label.ts: "Client", Xale
+ * "Built by the team behind Marketlube", ReelsBuddy "A Marketlube
+ * company"; never "Our own product"). The page's `proofNotes` follow the
+ * cards under "Also from our team", each with its label, and a sample
+ * screen placed under the proof comes after them (<SampleScreen>); on
+ * phones both sit in the "More proof" fold under the case study. The
+ * cards, the person line and the link rows are other entities' words, so
+ * they carry data-lint-template: the sibling IT pages' overlap and
+ * unique-facts lints read only the page's own copy.
  */
 import Image from "next/image";
 import Link from "@/components/ui/IntentLink";
-import type { Industry, Project, Service } from "@/content/types";
-import type { CaseStudy } from "@/content/case-studies";
+import type { Industry, Project, ProofNote, SampleArt, Service } from "@/content/types";
+import { getCaseStudy, type CaseStudy } from "@/content/case-studies";
+import { caseKindLabel } from "@/components/case-studies/kind-label";
+import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
+import { SampleScreen } from "@/components/art/SampleScreen";
+import { isHeldHref } from "@/components/ui/LinkedText";
+import { caseStudyIndexable } from "@/lib/gates";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { cn } from "@/lib/cn";
@@ -106,9 +125,74 @@ function cardSlides(service: Service, p: Project): LayerSlide[] {
 const ARROW =
   "inline-block transition-transform duration-hover-move ease-hover group-hover/cs:translate-x-1 group-hover/lk:translate-x-1";
 
+/** "Case study · Client", or for our own builds the house rule's words (push 25: never "Our own product") */
 function caseLabel(cs: CaseStudy) {
-  const who = cs.kind === "Product" ? "Our own product" : "Client";
-  return `Case study · ${who}${cs.status === "In progress" ? " · In progress" : ""}`;
+  return `Case study · ${caseKindLabel(cs)}${cs.status === "In progress" ? " · In progress" : ""}`;
+}
+
+/** A proof note's label as it reads under the note ("Reported by our team", "As xale.in describes it") */
+const noteLabel = (n: ProofNote) => n.label.charAt(0).toUpperCase() + n.label.slice(1);
+
+/**
+ * Where a proof note's title links, or nothing: a case study only while it is published and the site may
+ * link it, another of our pages unless it is held (a post not public yet), another site in a new tab
+ */
+function noteHref(n: ProofNote): { href: string; external: boolean } | undefined {
+  if (!n.href) return undefined;
+  if (/^https?:\/\//.test(n.href)) return { href: n.href, external: true };
+  const cs = /^\/case-studies\/([^/#?]+)$/.exec(n.href.split("#")[0]);
+  if (cs) {
+    const study = getCaseStudy(cs[1]);
+    return study && caseStudyIndexable(study) && isCaseStudyLinkable(study.slug) ? { href: n.href, external: false } : undefined;
+  }
+  return isHeldHref(n.href) ? undefined : { href: n.href, external: false };
+}
+
+/**
+ * The page's proof notes (Service.proofNotes, push 25): proof described here, each with its label, under
+ * "Also from our team" (Reviser: a note in the founder's verb, "we have in place", never reads as "built").
+ * A note's title links its case study, page or xale.in page when it has one.
+ */
+function ProofNotes({ notes, className }: { notes: ProofNote[]; className?: string }) {
+  return (
+    <div className={cn("border-t border-line pt-8", className)}>
+      <h3 className="text-h3 text-fg">Also from our team</h3>
+      <ul className="mt-4 border-b border-line md:mt-6">
+        {notes.map((n) => {
+          const to = noteHref(n);
+          return (
+            <li key={n.title} className="grid gap-2 border-t border-line py-5 md:grid-cols-12 md:gap-8 md:py-6">
+              <h4 className="text-h4 font-semibold text-fg md:col-span-4">
+                {to ? (
+                  to.external ? (
+                    <a href={to.href} target="_blank" rel="noopener noreferrer" className={`${inline} group/lk gap-1.5`}>
+                      {n.title}
+                      <span aria-hidden className={ARROW}>
+                        ↗
+                      </span>
+                    </a>
+                  ) : (
+                    <Link href={to.href} className={`${inline} group/lk gap-1.5`}>
+                      {n.title}
+                      <span aria-hidden className={ARROW}>
+                        →
+                      </span>
+                    </Link>
+                  )
+                ) : (
+                  n.title
+                )}
+              </h4>
+              <div className="md:col-span-8">
+                <p className="max-w-[62ch] text-[1rem] leading-relaxed text-fg-2">{n.body}</p>
+                <p className="mt-2 text-[0.8125rem] leading-snug text-fg-3">{noteLabel(n)}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
 /** The case study's capture sizes (its still's and its living layer's) */
@@ -195,6 +279,7 @@ function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, c
   if (count <= FOLD_OVER) {
     return (
       <ProofGroups
+        lintTemplate
         work={work}
         workLabel={workLabel}
         links={links}
@@ -205,7 +290,7 @@ function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, c
     );
   }
   return (
-    <div className={cn("border-t border-line sm:pt-8", className)}>
+    <div className={cn("border-t border-line sm:pt-8", className)} data-lint-template="">
       <Disclosure
         summary={
           <>
@@ -223,16 +308,80 @@ function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, c
   );
 }
 
-function ProofGroups({ work, workLabel, links, showcases, industries, className = "" }: {
+/**
+ * Push 25 final pass (MOBILE-DESIGN-PLAN §3.3, a service page within 10.5 screens at 390; round 3 measured the
+ * software page at 11.58, ERP 11.29, app and AI 11.05, CRM 10.85): a page with proof notes or a sample screen under
+ * its proof folds them on phones, with the closing link groups, behind one "More proof" row under the case study,
+ * as the closing row of links already folds on other pages. Fold, never delete: every note, picture and link stays
+ * in the HTML, and from sm the fold is always open with its row hidden (Disclosure openFrom="sm"), so tablets and
+ * desktops show the section as before. The count names the notes and the links, never the sample (made-up data
+ * is no proof). When nothing stands between the notes and the link groups, the notes' closing hairline is the
+ * groups' top line (round 3: two hairlines 40 px apart at 390). The row's label is a template; the notes inside
+ * stay the page's own copy for the sibling lints.
+ */
+function ProofFold({ notes, sample, work, workLabel, proof, showcases, industries, above, phoneAbove }: {
+  notes: ProofNote[];
+  sample?: SampleArt;
+  work: Project[];
+  workLabel: string;
+  proof: CaseStudy[];
+  showcases: ProofLink[];
+  industries: Industry[];
+  /** the margin above the first part from sm, as the section set it (the notes, else the sample) */
+  above: string;
+  /** the fold row's margin on phones (under the case study and the cards) */
+  phoneAbove: string;
+}) {
+  const links: ProofLink[] = [...proof.map((cs) => ({ href: `/case-studies/${cs.slug}`, label: cs.name })), ...showcases];
+  const linkCount = work.length + links.length + industries.length;
+  // phones: the first part sits right under the fold's row, with no top line or margin of its own
+  const first = "max-sm:mt-0 max-sm:border-t-0 max-sm:pt-0";
+  return (
+    <div className={cn(phoneAbove, "max-sm:border-t max-sm:border-line")}>
+      <Disclosure
+        summary={
+          <span data-lint-template="">
+            More proof <span className="tnum ml-1 font-normal text-fg-3">{notes.length + linkCount}</span>
+          </span>
+        }
+        openFrom="sm"
+        className="border-b-0"
+        summaryClassName="border-b border-line supports-[selector(::details-content)]:sm:hidden"
+        contentClassName="pb-0 max-sm:pt-6"
+      >
+        {notes.length > 0 && <ProofNotes notes={notes} className={cn(above, first)} />}
+        {sample && (
+          <SampleScreen sample={sample} placement="proof" className={notes.length ? "mt-10 sm:mt-14 md:mt-16" : cn(above, "max-sm:mt-0")} />
+        )}
+        {linkCount > 0 && (
+          <ProofGroups
+            lintTemplate
+            work={work}
+            workLabel={workLabel}
+            links={links}
+            showcases={showcases.length > 0}
+            industries={industries}
+            // after the notes, their closing hairline is the groups' line; after a sample, the groups' own
+            className={notes.length && !sample ? "mt-8 md:mt-10" : "border-t border-line pt-8 mt-10 sm:mt-14 md:mt-20"}
+          />
+        )}
+      </Disclosure>
+    </div>
+  );
+}
+
+function ProofGroups({ work, workLabel, links, showcases, industries, className = "", lintTemplate = false }: {
   work: Project[];
   workLabel: string;
   links: ProofLink[];
   showcases: boolean;
   industries: Industry[];
   className?: string;
+  /** link rows are other pages' names: the sibling-overlap lint leaves them out */
+  lintTemplate?: boolean;
 }) {
   return (
-    <div className={`grid gap-8 md:grid-cols-12 md:gap-10 ${className}`}>
+    <div className={`grid gap-8 md:grid-cols-12 md:gap-10 ${className}`} data-lint-template={lintTemplate ? "" : undefined}>
       {work.length > 0 && (
         <div className="md:col-span-12">
           <h3 className="text-[0.9375rem] text-fg-3">{workLabel}</h3>
@@ -292,7 +441,7 @@ function ProofGroups({ work, workLabel, links, showcases, industries, className 
 /** "Meet <name>, co-founder": one plain text link to the person page who consults on this service */
 function PersonLine({ person, className }: { person: ProofLink; className?: string }) {
   return (
-    <p className={className}>
+    <p className={className} data-lint-template="">
       <Link href={person.href} className={`${inline} gap-1.5 text-[1.0625rem] font-medium`}>
         {person.label}
         <span aria-hidden className={ARROW}>
@@ -320,6 +469,9 @@ export function ServiceWork({
   skipHrefs?: readonly string[];
 }) {
   const { lead, more } = caseStudiesFor(service);
+  // push 25: proof described on the page (its notes) and a labelled sample screen placed under the proof
+  const notes = service.proofNotes ?? [];
+  const sample = service.sample?.placement === "proof" ? service.sample : undefined;
   // projects filed under a case study shown here (lead or "more") are that case study: don't repeat them
   const work = workForService(service, 999, [...(lead ? [lead.slug] : []), ...more.map((c) => c.slug)]);
   // the service's own projects newest first (its work feed's order); the featured fallback as it comes
@@ -328,7 +480,7 @@ export function ServiceWork({
   // study would sit in one column of three (two empty ones): it joins the "More … work" links instead.
   const picked = work.tagged || !lead ? top : [];
   const items = lead && picked.length === 1 ? [] : picked;
-  const specific = Boolean(lead) || work.tagged;
+  const specific = Boolean(lead) || work.tagged || notes.length > 0;
   // industries with real proof for this service (services.ts); a gated (noindex) industry page isn't linked
   const industries = service.relatedIndustries
     .filter((slug) => industryIndexable(slug))
@@ -352,15 +504,17 @@ export function ServiceWork({
   if (linksOnly) {
     // The showcase above carries the work; keep its case-study + industry links, and the co-founder line above them
     const proof = lead ? [lead, ...more] : more;
-    if (!person && !moreWork.length && !proof.length && !showcases.length && !industries.length) return null;
+    if (!person && !moreWork.length && !proof.length && !showcases.length && !industries.length && !notes.length && !sample) return null;
     return (
       <section aria-label={`More ${inSentence(service.name)} proof`} className="container-x">
         {person && <PersonLine person={person} className="mb-6 md:mb-8" />}
+        {notes.length > 0 && <ProofNotes notes={notes} className="mb-10 md:mb-14" />}
+        {sample && <SampleScreen sample={sample} placement="proof" className="mb-10 md:mb-14" />}
         <ProofLinks work={moreWork} workLabel={moreWorkLabel} proof={proof} showcases={showcases} industries={industries} />
       </section>
     );
   }
-  if (!lead && !items.length && !moreWork.length && !industries.length) return null;
+  if (!lead && !items.length && !moreWork.length && !industries.length && !notes.length && !sample) return null;
 
   // cards whose project has more than one picture for this service relay them (one group, one Pause)
   const cells: LayerSlide[][] = [];
@@ -411,7 +565,9 @@ export function ServiceWork({
       )}
       {person && <PersonLine person={person} className="mt-3 md:mt-4" />}
 
+      {/* the cards are the case studies' and projects' own words: the sibling-overlap lint leaves them out */}
       {(lead || items.length > 0) && (
+        <div data-lint-template="">
         <SwipeRail
           label={lead ? `${lead.name} and more ${service.name.toLowerCase()} work` : `${service.name} work`}
           grid={{ from: "sm", cols: 2, lgCols: 3 }}
@@ -449,16 +605,32 @@ export function ServiceWork({
             }),
           ]}
         </SwipeRail>
+        </div>
       )}
 
-      <ProofLinks
-        work={moreWork}
-        workLabel={moreWorkLabel}
-        proof={more}
-        showcases={showcases}
-        industries={industries}
-        className="mt-10 sm:mt-14 md:mt-20"
-      />
+      {/* the notes, a sample under the proof and the closing links: one "More proof" fold on phones (ProofFold) */}
+      {notes.length > 0 || sample ? (
+        <ProofFold
+          notes={notes}
+          sample={sample}
+          work={moreWork}
+          workLabel={moreWorkLabel}
+          proof={more}
+          showcases={showcases}
+          industries={industries}
+          above={notes.length && !(lead || items.length > 0) ? "mt-8 md:mt-10" : "mt-10 sm:mt-14 md:mt-16"}
+          phoneAbove={notes.length && !(lead || items.length > 0) ? "max-sm:mt-8" : "max-sm:mt-10"}
+        />
+      ) : (
+        <ProofLinks
+          work={moreWork}
+          workLabel={moreWorkLabel}
+          proof={more}
+          showcases={showcases}
+          industries={industries}
+          className="mt-10 sm:mt-14 md:mt-20"
+        />
+      )}
     </section>
   );
 }

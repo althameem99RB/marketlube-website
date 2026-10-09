@@ -1,0 +1,381 @@
+{
+  "post": "app-development-cost-india",
+  "spec_id": "IT1",
+  "title": "App Development Cost in India (2026): A Price Guide",
+  "byline": "althameem-ali",
+  "written": "2026-10-09",
+  "goes_live": "2026-10-20 09:00 IST",
+  "research_note": "Every outside page read on 9 Oct 2026 between 09:09 and 09:28 IST with curl from India (text extracts in the builder's scratchpad, b3/reads); Unico Connect's page changed later that day and was re-read at 20:05 IST for push 25's release fix (IT1-03). Search: the session's web search (US index) for 'app development cost in india 2026' and the CloudHouse and Codingclave pages the brief names. No technical reviewer is named yet (G27h), so the post runs under the author's byline alone.",
+  "not_used": "Zartek's cost table (an image, not text); gitnexa.com (HTTP 402); Apple's review-time claims (Apple's App Review page gives no time); any client figure; any figure for what Xale's or ReelsBuddy's apps cost (scope examples only).",
+  "claims": [
+    {
+      "id": "IT1-01",
+      "section": "quick answer, table, Kerala section, FAQ",
+      "label": "public (seller)",
+      "claim": "CloudHouse Technologies (Koratty, Thrissur; Infopark Thrissur) prices a simple app or MVP at ₹2.5 to 8 lakh, mid-complexity ₹8 to 25 lakh, complex ₹25 to 75 lakh (page last updated 13 September 2026).",
+      "source_url": "https://cloudhousetechnologies.com/blog/mobile-app-development-cost-kerala",
+      "quote": [
+        "Last Updated: 13 September 2026",
+        "Simple App (MVP / basic features): ₹2,50,000 – ₹8,00,000 ($3,000 – $10,000)",
+        "Mid-Complexity App (custom features, API integrations): ₹8,00,000 – ₹25,00,000 ($10,000 – $30,000)",
+        "Complex App (AI/ML, real-time features, multiple user roles): ₹25,00,000 – ₹75,00,000 ($30,000 – $90,000)",
+        "Infopark Thirissur,4B-15, Indeevaram,Nalukettu Road, Koratty, Kerala, India-680308"
+      ],
+      "read": "2026-10-09 09:11 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:11 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      },
+      "notes": "Push 25 final pass (9 Oct 2026): the quick answer names each band as its firm does (CloudHouse's simple app or MVP, Riolabz's lean MVP on one platform, Unico Connect's MVP) instead of one 'first version' band, and the table's cells carry each firm's own tier names; the figures are unchanged."
+    },
+    {
+      "id": "IT1-02",
+      "section": "quick answer, table, Kerala section",
+      "label": "public (seller)",
+      "claim": "Riolabz (Vennala, Ernakulam) lists a prototype at ₹1.5 to 4 lakh, a lean MVP on one platform at ₹6 to 18 lakh, a growth-stage product on Android and iOS at ₹20 to 55 lakh, enterprise at ₹60 lakh to ₹1.5 crore+; expects a minimum of ₹6 to 10 lakh for a market-ready app; sees founders start with a cross-platform MVP at ₹8 to 20 lakh (24 March 2026).",
+      "source_url": "https://www.riolabz.com/blogs/cost-of-mobile-app-development-in-india-in-2026",
+      "quote": [
+        "24 Mar 2026",
+        "Prototype / Clickable demo: ₹1.5–₹4 lakh",
+        "Lean MVP (one platform): ₹6–₹18 lakh",
+        "Growth-stage product (iOS + Android): ₹20–₹55 lakh",
+        "Enterprise / multi‑platform ecosystem: ₹60 lakh–₹1.5 crore+",
+        "For a viable, market-ready app built in India by a reputable team in 2026, expect a minimum of ₹6–₹10 lakh.",
+        "Riolabz typically sees early‑stage founders start with a cross‑platform MVP between ₹8–₹20 lakh",
+        "Second Floor Malikayal Towers, N.H. Bypass, AKG Vayanashala Rd, Chakkaraparambu, Ernakulam District, Vennala"
+      ],
+      "read": "2026-10-09 09:12 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:12 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      },
+      "notes": "Push 25 final pass (9 Oct 2026): the quick answer names each band as its firm does (CloudHouse's simple app or MVP, Riolabz's lean MVP on one platform, Unico Connect's MVP) instead of one 'first version' band, and the table's cells carry each firm's own tier names; the figures are unchanged."
+    },
+    {
+      "id": "IT1-03",
+      "section": "quick answer, table, rates, timelines, FAQ",
+      "label": "public (seller)",
+      "claim": "Unico Connect (Mumbai) gives Indian MVPs at ₹15 to 50 lakh (2 to 3 months), a growth stage app at ₹50 lakh to ₹1.5 crore, complex or enterprise at ₹1.5 crore and up; strong Indian agencies bill ₹2,400 to 4,800 an hour; maintenance 15 to 20% a year; cross-platform saves 30 to 45% versus two native apps (citing Netguru). The page still says 'Updated June 11, 2026' and 'Last verified: 11 June 2026', though its figures changed on 9 Oct 2026.",
+      "source_url": "https://unicoconnect.com/blogs/mobile-app-development-cost-2026",
+      "quote": [
+        "Updated June 11, 2026",
+        "Last verified: 11 June 2026. Market figures carry sources; the estimate ranges are our own published numbers.",
+        "senior developers at strong agencies bill ₹2,400 to ₹4,800 per hour ($25 to $50)",
+        "MVP | ₹15 lakh to ₹50 lakh | 2 to 3 months",
+        "Growth stage app | ₹50 lakh to ₹1.5 crore | 3 to 6 months",
+        "Complex / enterprise | ₹1.5 crore and up | 6 to 12 months",
+        "MVPs take 2 to 3 months, growth stage apps 3 to 6 months, and complex or enterprise apps 6 to 12 months.",
+        "Plan for maintenance of 15 to 20% of the build cost per year.",
+        "a cross platform build in Flutter or React Native saves 30 to 45% with near native quality for most business apps (Netguru, 2026)",
+        "INR figures use the FBIL reference rate of ₹96.77 per dollar on 8 October 2026, rounded, and we review them every quarter. Last verified on 11 June 2026.",
+        "Mumbai, India (HQ)"
+      ],
+      "read": "2026-10-09 20:05 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 20:05 IST",
+        "note": "re-read for push 25's release fix (one request, a browser user agent, HTTP 200); the page is byte-identical to the final pass verifier's copy of about 18:20 IST; the post's quick answer, table row, rate line, timeline line and FAQ checked against the quotes"
+      },
+      "notes": "Release fix (9 Oct 2026): Unico Connect changed this page on 9 Oct 2026, after builder 3's read at 09:12 IST, and kept its 'Updated June 11, 2026' stamp, its 'Last verified: 11 June 2026' lines and its structured data's dateModified (2026-06-11T10:00:00.000Z). At 09:12 IST it read: 'senior developers at strong agencies bill ₹2,000 to ₹4,000 per hour ($25 to $50)', 'MVP | ₹12 lakh to ₹42 lakh | 6 to 12 weeks', 'Growth stage app | ₹42 lakh to ₹1.25 crore | 3 to 6 months', 'Complex / enterprise | ₹1.25 crore and up | 6 to 12 months', with 'INR figures use $1 = ₹83 for readability'; the new rupee figures follow its dollar bands at the FBIL rate of 8 October 2026. The final pass's content verifier found the change at about 18:20 IST, and our re-read at 20:05 IST returned the same page. The post now gives the new figures in the quick answer, the table (the row's date reads 'dated 11 June 2026; rupee figures as of 9 October 2026', since the June stamp no longer dates the figures), the rate line, the timeline line and the FAQ, each band named as Unico names it (MVP, growth stage app, complex or enterprise app). Every sentence that compares the firms' bands or rates still holds: ₹625 an hour is about a quarter of ₹2,400, so 'a third of an agency's price, or less' stands. The 15 to 20% upkeep and the 30 to 45% saving are unchanged. Re-read every cited firm's page in the week before 20 Oct (SEO-BLOG-PLAN, IT1's row). Push 25 final pass (earlier on 9 Oct 2026): the quick answer names each band as its firm does instead of one 'first version' band, and the table's cells carry each firm's own tier names."
+    },
+    {
+      "id": "IT1-04",
+      "section": "why ranges differ",
+      "label": "public (seller)",
+      "claim": "CloudHouse puts Kerala developer hourly rates at ₹1,500 to 5,000.",
+      "source_url": "https://cloudhousetechnologies.com/blog/mobile-app-development-cost-kerala",
+      "quote": "Kerala developer hourly rates range from ₹1,500 – ₹5,000/hour ($18–$60/hour)",
+      "read": "2026-10-09 09:11 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:11 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-05",
+      "section": "disclosure, first version, Gulf",
+      "label": "ours",
+      "claim": "Our app price: from ₹4,00,000 (AED 20,000, the same figure in QAR or SAR) for one app on Android and iOS from one codebase with an admin dashboard; 10 to 16 weeks; care plan from ₹10,000 a month; before tax; hosting and store fees at cost.",
+      "source_url": "src/content/prices.ts (Marketlube IT price list, 9 Oct 2026; pricing delegated by the founder, 8 Oct 2026, 23:58 IST)",
+      "quote": "row(\"app\", \"app-development\", \"Mobile app\", \"one app on Android and iOS from one codebase, with an admin dashboard\", 400000, 20000, \"once\", \"10 to 16 weeks\"); care-sw 10000 / 500 a month; TAX_LINE \"before GST (18%) in India and before VAT where it applies in the Gulf\"",
+      "read": "repo",
+      "notes": "The lint's price-consistency check reads every 'from' figure in the post against prices.ts. Push 25 round 2 (9 Oct 2026): the quick answer and the care plan's line say before GST too, as the table note and the first-version section already did (IT plan §15.1, item 2).",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-06",
+      "section": "rate, effort model",
+      "label": "ours (model)",
+      "claim": "₹1 lakh a person-month is the floor of the lean Kerala team rate our cost guide derives (₹1 to 2 lakh); the app's from-scope is about 4 person-months; larger scopes land at ₹1.2 to 1.5 lakh a person-month; about ₹625 an hour over 160 hours.",
+      "source_url": "docs/research/it-services-2026-10-09/pricing.md §2.1; /blog/custom-software-development-cost-india (B11)",
+      "quote": [
+        "Mobile app first version | 4 | ₹4,00,000 | ₹4,00,000",
+        "We price the \"from\" scope at the floor, ₹1 lakh per person-month; typical projects then land at ₹1.2 to 1.5 lakh per person-month as scope grows."
+      ],
+      "read": "repo",
+      "notes": "₹1,00,000 ÷ 160 hours = ₹625 an hour (arithmetic). The feature table's person-months are our planning estimates, labelled 'Our estimates, not quotes' in the post.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-07",
+      "section": "first version includes",
+      "label": "ours",
+      "claim": "The ₹4 lakh first version includes one Flutter or React Native codebase, the agreed core flows with login and push notifications, an admin dashboard, testing on real phones and store submission under the client's accounts; code, store accounts and cloud account in the client's name. Excludes a second app, payments, maps and background location, offline sync, Arabic, store fees.",
+      "source_url": "docs/research/it-services-2026-10-09/pricing.md §3.4; src/content/services.ts (app-development FAQ)",
+      "quote": [
+        "Includes: one codebase in Flutter or React Native (the app page names both); the core flows agreed in the scope; login and push notifications; an admin dashboard; testing on real devices; store submission under your company's App Store and Play Store accounts; source code and accounts in your name (the app page's FAQ).",
+        "Costs extra: a second app (for example a driver or vendor app), payments, maps and background location, offline sync, Arabic, the store fees"
+      ],
+      "read": "repo",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-08",
+      "section": "Android or iOS",
+      "label": "public (data)",
+      "claim": "StatCounter, September 2026, mobile OS share: India Android 93.97%, iOS 5.97%; UAE Android 73.55%, iOS 26.44%.",
+      "source_url": "https://gs.statcounter.com/os-market-share/mobile/india (CSV export for Sept 2026)",
+      "quote": [
+        "\"OS\",\"Market Share Perc. (Sept 2026)\"",
+        "\"Android\",93.97",
+        "\"iOS\",5.97",
+        "UAE: \"Android\",73.55",
+        "UAE: \"iOS\",26.44"
+      ],
+      "read": "2026-10-09 09:25 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:25 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-09",
+      "section": "Android or iOS",
+      "label": "public (seller)",
+      "claim": "Zartek (Kochi): a Flutter app for both platforms costs about 30% more than a single-platform app; integrations add ₹50,000 to 2 lakh each; a tightly scoped single-platform MVP with 3 to 5 core features can come in at ₹3 to 5 lakh; simple apps take 4 to 6 weeks; upkeep 15 to 20% a year.",
+      "source_url": "https://www.zartek.in/app-development-cost-in-india-2026/",
+      "quote": [
+        "Updated: 04/05/26",
+        "Single platform (iOS or Android) costs less. Flutter cross-platform gives you both for ~30% extra - far cheaper than two separate native builds.",
+        "Payments, maps, WhatsApp Business APIs, and CRMs each add ₹50K–₹2L per integration for proper implementation and testing.",
+        "Yes - for a tightly scoped MVP with 3–5 core features, a single platform, and no complex backend, ₹3–5L is achievable.",
+        "Simple apps take 4–6 weeks. Medium complexity projects run 2–3 months. Enterprise platforms can take 4–6 months.",
+        "Plan to spend 15–20% of your original development budget annually on maintenance."
+      ],
+      "read": "2026-10-09 09:11 IST",
+      "notes": "The page's 'Updated: 04/05/26' is ambiguous (day or month first), so the post cites Zartek without a page date; its cost table is an image and is not quoted.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:11 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-10",
+      "section": "native or web",
+      "label": "xale.in's own words",
+      "claim": "Xale's Android app, quoted word for word from xale.in.",
+      "source_url": "https://www.xale.in/",
+      "quote": "The Xale Android app syncs each call from the counsellor’s own phone to the right lead with direction, duration and outcome, no per-minute charges, and attaches the phone’s own recording.",
+      "read": "2026-10-09 09:11 IST",
+      "notes": "Register §2 (Xale rows): the Android app in xale.in's own words, never 'in daily use'. Xale is built by the team behind Marketlube.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:11 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-11",
+      "section": "native or web",
+      "label": "reported by our team",
+      "claim": "ReelsBuddy, a Marketlube company, runs its team on a phone-first web app and a private mobile app on the same ERP; modules are on the ERP page, not listed in the post.",
+      "source_url": "docs/CONSENT-REGISTER.md §2 (ReelsBuddy row); founder, 8 Oct 2026, 23:58 IST",
+      "quote": "its web app and private mobile app for the team ... (founder, 8 Oct 2026, 23:58; reported by our team; no screenshots or store links: not public)",
+      "read": "repo",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services)",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-12",
+      "section": "running costs",
+      "label": "public (vendor)",
+      "claim": "Apple Developer Program: 99 USD a year, in local currency where available.",
+      "source_url": "https://developer.apple.com/support/purchase-activation/",
+      "quote": "The Apple Developer Program annual fee is 99 USD and the Apple Developer Enterprise Program annual fee is 299 USD, in local currency where available. Prices may vary by region and are listed in local currency during the enrollment process.",
+      "read": "2026-10-09 09:11 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:11 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-13",
+      "section": "running costs",
+      "label": "public (vendor)",
+      "claim": "Google Play Console: a one-time US$25 registration fee.",
+      "source_url": "https://support.google.com/googleplay/android-developer/answer/6112435?hl=en",
+      "quote": "There is a US$25 one-time registration fee",
+      "read": "2026-10-09 09:11 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:11 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-14",
+      "section": "running costs",
+      "label": "public (seller)",
+      "claim": "CloudHouse: hosting ₹2,000 to 8,000 a month for small apps, ₹20,000 to 1 lakh+ for high-traffic apps; maintenance 15 to 20% of the build a year; add-on prices for payments, maps, push and ERP/CRM integration.",
+      "source_url": "https://cloudhousetechnologies.com/blog/mobile-app-development-cost-kerala",
+      "quote": [
+        "Small apps with limited traffic: ₹2,000–₹8,000/month. High-traffic production apps: ₹20,000–₹1,00,000+/month.",
+        "Budget 15–20% of your initial development cost annually for maintenance.",
+        "Payment gateway (Razorpay, Stripe, PhonePe): ₹30,000 – ₹1,00,000",
+        "Maps and location services (Google Maps, Mapbox): ₹20,000 – ₹60,000",
+        "Push notification system (Firebase, OneSignal): ₹20,000 – ₹50,000",
+        "ERP or CRM integration: ₹1,00,000 – ₹5,00,000+"
+      ],
+      "read": "2026-10-09 09:11 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:11 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-15",
+      "section": "running costs",
+      "label": "public (vendor)",
+      "claim": "Google Play target API: from 31 August 2026 new apps and updates must target Android 16 (API 36); existing apps must target Android 15 (API 35) to stay available to new users on newer Android; extension to 1 November 2026.",
+      "source_url": "https://support.google.com/googleplay/android-developer/answer/11926878?hl=en",
+      "quote": [
+        "Starting August 31, 2026:",
+        "New apps and app updates must target Android 16 (API level 36) or higher to be submitted to Google Play",
+        "Existing apps must target Android 15 (API level 35) or higher to remain available to new users on devices running Android OS higher than your app’s target API level.",
+        "You will be able to request an extension to November 1, 2026 if you need more time to update your app."
+      ],
+      "read": "2026-10-09 09:21 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:21 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-16",
+      "section": "running costs",
+      "label": "public (vendor)",
+      "claim": "Store service fees on digital sales: Apple Small Business Program 15% for developers with up to 1 million USD proceeds; Google Play outside the EEA, UK, US, Australia and Japan (so India): 15% on the first $1M a year for developers in the 15% tier, 15% on auto-renewing subscriptions.",
+      "source_url": "https://developer.apple.com/app-store/small-business-program/",
+      "quote": [
+        "It features a reduced commission rate of 15% on paid apps and Apple In-App Purchases",
+        "Existing developers who made up to 1 million USD in proceeds in the prior calendar year for all their apps, as well as developers new to the App Store, can qualify for the program and the reduced commission.",
+        "Google (answer/112622): For all remaining markets until the announced updated service fees are rolled out globally: ... Developers enrolled in the 15% service fee tier | 15% for the first $1M (USD) revenue earned by the developer each year ... Subscriptions | 15% for automatically renewing subscription products"
+      ],
+      "read": "2026-10-09 09:21 IST",
+      "notes": "Google's page read 2026-10-09 09:21 IST: support.google.com/googleplay/android-developer/answer/112622",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:21 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-17",
+      "section": "timelines",
+      "label": "public (seller)",
+      "claim": "Codingclave's Dubai price page: MVP AED 12,000 to 25,000 in 4 to 8 weeks (iOS + Android, 5 to 10 screens, basic backend, push notifications); standard AED 25,000 to 50,000 (8 to 12 weeks); complex AED 50,000 to 150,000+ (12 to 20 weeks); payment integration AED 3,000 to 8,000; says it is based in India. The page is undated.",
+      "source_url": "https://codingclave.com/uae/cost/mobile-app-development-cost-in-dubai",
+      "quote": [
+        "MVP (Core features only) AED 12,000 – AED 25,000 Timeline: 4-8 weeks iOS + Android, 5-10 screens, basic backend, push notifications",
+        "Standard App AED 25,000 – AED 50,000 Timeline: 8-12 weeks",
+        "Complex Enterprise App AED 50,000 – AED 1,50,000+ Timeline: 12-20 weeks",
+        "Adding Stripe, Apple Pay, or local UAE gateways costs AED 3,000-8,000 for secure implementation.",
+        "We are based in India with significantly lower operational costs."
+      ],
+      "read": "2026-10-09 09:11 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:11 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-18",
+      "section": "timelines, store accounts",
+      "label": "public (vendor)",
+      "claim": "Apple organisation enrolment needs legal binding authority, a legal entity, a D-U-N-S Number, a work email on the organisation's domain and a public, functional website.",
+      "source_url": "https://developer.apple.com/programs/enroll/",
+      "quote": [
+        "Legal binding authority. As the person enrolling your organization in the Apple Developer Program, you’ll be the Account Holder and must have the legal authority to bind your organization to legal agreements.",
+        "D-U-N-S Number. Your organization (excluding government entities) must have a D-U-N-S Number",
+        "Phone and Email. Your work email address needs to associated with your organization’s domain name.",
+        "Website. Your organization’s website must be publicly available and functional"
+      ],
+      "read": "2026-10-09 09:22 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:22 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-19",
+      "section": "timelines, store accounts",
+      "label": "public (vendor)",
+      "claim": "Google Play: personal accounts created after 13 November 2023 must run a closed test with at least 12 testers opted in for 14 days; some reviews take up to 7 days or longer in exceptional cases.",
+      "source_url": "https://support.google.com/googleplay/android-developer/answer/14151465?hl=en",
+      "quote": [
+        "Developers with personal accounts created after November 13, 2023, must run a closed test for their app with a minimum of 12 testers who have been opted in continuously for at least 14 days.",
+        "answer/9859751: Certain apps may be subject to extended reviews, which may result in review times of up to 7 days or longer in exceptional cases."
+      ],
+      "read": "2026-10-09 09:22 IST",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 09:22 IST",
+        "note": "read by builder 3 of push 25 on the writing day; the post's wording checked against the quote"
+      }
+    },
+    {
+      "id": "IT1-20",
+      "section": "what a first version leaves out: the add-on table and the three worked examples",
+      "label": "ours (model)",
+      "claim": "Each addition's effort in person-months at our ₹1 lakh floor (payments 0.5 to 1; bookings about 1; maps and live location, including check-ins, 1 to 1.5; offline mode 1 to 2; chat 1 to 1.5; a second app 2 to 3; a connection to a CRM, ERP or accounts 0.5 to 1.5 per system; a second language 0.5 to 1), labelled in the post as our estimates, not quotes; and the three worked examples, each the ₹4 lakh first version plus the table's rows.",
+      "source_url": "docs/research/it-services-2026-10-09/pricing.md §2.1 (₹1 lakh a person-month) and §3.4 (what the first version leaves out: a second app, payments, maps and background location, offline sync); the effort figures are our planning estimates",
+      "quote": [
+        "A field-sales app: ₹4 lakh + offline mode ₹1 to 2 lakh + maps and live location (the check-ins) ₹1 to 1.5 lakh = ₹6 to 7.5 lakh",
+        "A booking app: ₹4 lakh + bookings about ₹1 lakh + payments ₹0.5 to 1 lakh = ₹5.5 to 6 lakh",
+        "A delivery app: ₹4 lakh + a second app ₹2 to 3 lakh + maps ₹1 to 1.5 lakh + payments ₹0.5 to 1 lakh = ₹7.5 to 9.5 lakh"
+      ],
+      "read": "repo",
+      "notes": "Push 25 round 1: the field-sales example read 'about ₹5.5 to 7 lakh', which its own rows don't add up to; it now reads ₹6 to 7.5 lakh, the check-ins priced as the maps row that lists them.",
+      "fact_check": {
+        "status": "confirmed",
+        "read": "2026-10-09 (repo, branch content/it-services; arithmetic re-done in push 25 round 1)",
+        "note": "each example's sum checked against the table's rows"
+      }
+    }
+  ]
+}

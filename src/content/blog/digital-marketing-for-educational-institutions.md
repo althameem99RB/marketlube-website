@@ -1,7 +1,7 @@
 ---
 title: "Digital Marketing for Educational Institutions in Kerala"
 description: "Digital marketing for educational institutions in Kerala: what students search by type, what to build before ads, which ads bring enquiries and what to measure."
-date: "2026-10-10" # E7, push 23: RELEASE_DAY; E7 to E10 go public together on the release day (EQ-13), E11 is held until the 9 Oct Google read
+date: "2026-10-10" # E7, push 23: RELEASE_DAY; E7 to E11 go public together on the release day (EQ-13); E11 cleared the 9 Oct Google read
 category: "playbooks"
 tags: ["education", "admissions", "kerala", "lead-generation", "meta-ads"]
 keyword: "digital marketing for educational institutions"
