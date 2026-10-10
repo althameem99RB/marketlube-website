@@ -1,7 +1,7 @@
 ---
 title: "How to Use AI in Business Operations"
 description: "How to use AI in business operations: inside WhatsApp, your CRM, Tally and Sheets, and what stays with a person, shown on Xale AI, which answers in Malayalam."
-date: "2026-10-15" # spec §8.1: Thu 15 Oct 2026 (R+6), R = Fri 9 Oct 2026; if R moves, move this by the same number of days
+date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
 category: "crm-and-automation"
 tags: ["ai", "ai-automation", "operations", "whatsapp", "tally", "xale"]
 keyword: "how to use ai in business operations"

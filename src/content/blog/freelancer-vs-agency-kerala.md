@@ -1,7 +1,7 @@
 ---
 title: "Consultant, Freelancer, Agency or In-House in Kerala?"
 description: "Consultant, freelancer, agency or in-house team for marketing in Kerala? Calicut salary data, what ranking consultant pages show and when each one fits."
-date: "2026-10-14" # spec §8.1: Wed 14 Oct 2026 (R+5), R = Fri 9 Oct 2026; if R moves, move this by the same number of days
+date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
 category: "playbooks"
 tags: ["agency-selection", "freelancer", "consultant", "in-house", "hiring", "kerala"]
 keyword: "agency vs freelancer"

@@ -1,7 +1,7 @@
 ---
 title: "ERP Implementation in India: Steps, Timeline and Costs"
 description: "ERP implementation in India: steps, timelines and costs for moving off Tally or Excel in phases, with the modules of the ERP ReelsBuddy runs on. Plan yours."
-date: "2026-10-27" # IT2, push 25 (IT plan §17.5.3): inside the weekly budget, IT first (D68)
+date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
 category: "software-erp-and-apps"
 tags: ["erp", "erp-implementation", "tally", "data-migration", "e-invoicing", "india"]
 keyword: "erp implementation"

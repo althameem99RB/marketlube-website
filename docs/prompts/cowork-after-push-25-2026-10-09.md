@@ -1,22 +1,22 @@
-You are working in Althameem's signed-in Chrome for Marketlube, a growth partner in Calicut (Kozhikode), Kerala (https://marketlube.in). Run this only after Claude Code says push 25 is live (the IT release: /pricing, /services/erp-development and /services/app-development are new). It follows up the 9 Oct check-up. Report exact numbers and the dates each tool shows.
+You are working in Althameem's signed-in Chrome for Marketlube, a growth partner in Calicut (Kozhikode), Kerala (https://marketlube.in). Push 25 (the IT release: /pricing, /services/erp-development and /services/app-development are new) went live on 9 Oct 2026 at 21:03 IST, and push 24a and the first proposal page (/proposals/school-transport-management-system-kuwait) on 10 Oct. This follows up the 9 Oct check-up. Updated 11 Oct: Google's indexing requests now run from the daily plan (docs/prompts/cowork-indexing-plan-2026-10.md), so step 1a is skipped here. Report exact numbers and the dates each tool shows.
 
 ACCOUNTS: Search Console and GA4 on althameem99@gmail.com; Bing Webmaster Tools on althameem99@gmail.com; Business Profile on 123althuy@gmail.com.
 
-RULES: no payments or upgrades; delete nothing except GA4 channel 20 in step 3; don't accept, reject or confirm anything on the Business Profile; don't message clients or touch reviews; never click phone, email or WhatsApp links; stop at any password or 2-step prompt and ask Althameem; stop Request indexing when Search Console says the daily limit is reached.
+RULES: no payments or upgrades; no Google Request indexing (the daily plan does it; "Validate fix" in step 1c and 1d is allowed); delete nothing except GA4 channel 20 in step 3; don't accept, reject or confirm anything on the Business Profile; don't message clients or touch reviews; never click phone, email or WhatsApp links; stop at any password or 2-step prompt and ask Althameem.
 
 1. SEARCH CONSOLE (sc-domain:marketlube.in)
-a. URL Inspection, then Request indexing, in this order (today's remaining requests; whatever is left over moves to tomorrow's queue):
-   https://marketlube.in/work   (indexed, but last crawled 4 Oct, before the rebuild: request it anyway, unless you already did earlier today)
-   https://marketlube.in/pricing
-   https://marketlube.in/services/erp-development
-   https://marketlube.in/services/app-development
+a. SKIP (11 Oct): the daily indexing plan requests these pages. Do not request indexing anywhere in this prompt.
 b. URL Inspection only, no request: https://marketlube.in/services/ai-video-production. Report: on Google or not, the status line, last crawl, referring sitemap. (It isn't in the top 49 for "ai video production company kerala".)
+
+c. Indexing > Pages, "Why pages aren't indexed": note the report's "Last updated" date and each reason's count. Then open each of these reasons and press "Validate fix" (it asks Google to re-check those pages over the next one to two weeks; nothing else changes): "Discovered – currently not indexed", "Crawled - currently not indexed" and "Duplicate, Google chose different canonical than user". Do NOT validate "Page with redirect" (those are the http and www addresses redirecting to https://marketlube.in, which is correct). Report each validation's status.
+d. Enhancements > Videos: if it lists the uploadDate issues ("Datetime property 'uploadDate' is missing a time zone", "Invalid datetime value for 'uploadDate'"), press "Validate fix" on each (every live uploadDate has a time zone since 10 Oct). Report the status.
 
 2. BING WEBMASTER TOOLS (site marketlube.in)
 a. URL Inspection for these five, and report each one's status and any reason Bing gives: https://marketlube.in/ , https://marketlube.in/services/seo , https://marketlube.in/industries/education , https://marketlube.in/case-studies/xale , https://marketlube.in/blog/website-maintenance-cost-india
 b. IndexNow (in the left menu): how many URLs Bing says it received from marketlube.in, the latest date, and any errors listed.
 c. Sitemaps: resubmit https://marketlube.in/sitemap.xml (Bing last crawled it on 6 Oct). Report the status after resubmitting.
 d. URL Submission: note the quota Bing shows, then submit these never-indexed pages in this order, up to that quota (one per line or in batches, whichever the tool takes):
+   https://marketlube.in/proposals/school-transport-management-system-kuwait
    https://marketlube.in/pricing
    https://marketlube.in/services/erp-development
    https://marketlube.in/services/app-development

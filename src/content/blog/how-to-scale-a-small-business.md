@@ -1,7 +1,7 @@
 ---
 title: "How to Scale a Small Business in India"
 description: "How to scale a small business in India: signs you're ready, the four limits to fix (demand, delivery, people, cash) and what to make systematic first."
-date: "2026-10-17"
+date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
 category: "playbooks"
 tags: ["scaling", "small-business", "msme", "operations", "cash-flow", "india"]
 keyword: "how to scale a small business"

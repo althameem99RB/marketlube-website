@@ -1,7 +1,7 @@
 ---
 title: "Meta Ads Audit Checklist for Indian Advertisers"
 description: "A Meta ads audit checklist in 30 checks: account ownership, tracking, structure, creatives, landing pages, lead follow-up and budget, with what to fix first."
-date: "2026-10-12"
+date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
 category: "performance-marketing"
 tags: ["meta-ads", "audit", "tracking", "conversions-api", "lead-ads", "india"]
 keyword: "meta ads audit checklist"

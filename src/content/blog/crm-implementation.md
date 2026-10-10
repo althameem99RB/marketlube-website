@@ -1,7 +1,7 @@
 ---
 title: "CRM Implementation: Steps, Timeline and Cost"
 description: "CRM implementation for Indian SMBs: a week-by-week plan, who does what, what each route costs and the 30-day review, from Xale's 5 lakh+ leads and our builds."
-date: "2026-10-16" # spec §8.1: Fri 16 Oct 2026 (R+7), R = Fri 9 Oct 2026; if R moves, move this by the same number of days
+date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
 category: "crm-and-automation"
 tags: ["crm", "crm-implementation", "crm-migration", "zoho", "custom-crm", "xale"]
 keyword: "crm implementation"

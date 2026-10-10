@@ -1,7 +1,7 @@
 ---
 title: "Odoo Pricing and Implementation Cost in India (2026)"
 description: "Odoo pricing and implementation cost in India for 2026: Standard and Custom plans, partners' published set-up ranges and three-year totals. See the numbers."
-date: "2026-10-23" # IT3, push 25 (IT plan §17.5.2): inside the weekly budget, IT first (D68)
+date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
 category: "software-erp-and-apps"
 tags: ["odoo", "erp", "pricing", "odoo-implementation", "software-costs", "india"]
 keyword: "odoo pricing"

@@ -1,7 +1,7 @@
 ---
 title: "App Development Cost in India (2026): A Price Guide"
 description: "App development cost in India for 2026: what an Android and iOS app costs by feature, from our own price list and dated market rates. Plan your budget."
-date: "2026-10-20" # IT1, push 25 (IT plan §17.5.1): inside the weekly budget, IT first (D68)
+date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
 category: "software-erp-and-apps"
 tags: ["pricing", "app-development", "mobile-apps", "android", "ios", "india", "kerala"]
 keyword: "app development cost in india"
