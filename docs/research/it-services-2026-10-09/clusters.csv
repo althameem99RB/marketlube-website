@@ -1,0 +1,907 @@
+keyword,intent,cluster,owner_page,action,note
+website development company,hire,WEB-HEAD,localised: Business Profile + /web-design-company-calicut,watch,[708 G1] Google localises the bare head (from Kozhikode it acts like 'near me'); never a national target (KW 3)
+website development company in kerala,hire,WEB-KL,/services/web-development,keep+24a,"[708 G1] Owner since 7 Oct; D53j/24a-5 retitle to 'Web Design Company in Kerala'; 24b-1 question H2; KP 7 Oct: India 100 to 1K, Kerala 100 to 1K; Low (11); bid Rs 25 to 95; DDG India 8 Oct (sibling capture): directories hold 5 of 10 (TechBehemoths x2, GoodFirms, Sortlist, TopDevelopers)"
+website development company in kochi,hire,WEB-KOCHI,none,watch,"[708 G1] Kochi gated (D25, D51j); K114 watch; at most 2 Kochi web clients on file (Clarix, Yesjay if Aluva counts)"
+website development company in calicut,hire,WEB-CLT,/web-design-company-calicut,keep,"[708 G1] Built 7 Oct, indexable (4 local proofs); 24a-4 adds about 10 links"
+website development company in kozhikode,hire,WEB-CLT,/web-design-company-calicut,keep,"[708 G1] Built 7 Oct, indexable (4 local proofs); 24a-4 adds about 10 links"
+website development company in trivandrum,hire,WEB-TVM,none,skip,[708 G1] One Trivandrum web proof (DiYES landing page); no place page without 3 (PRACTICES 1.2)
+website development company in india,hire,WEB-IN,none,skip,[708 G1] KW 3: national head terms are not targets
+website development company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website development company in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website development company in abu dhabi,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website development company in sharjah,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website development company in qatar,hire,WEB-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); DDG Arabia-English 8 Oct 22:45 (sibling capture): Clutch then 9 Qatar firms (.qa domains)
+website development company in doha,hire,WEB-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+website development company in saudi arabia,hire,WEB-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+website development company in riyadh,hire,WEB-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+website development company in jeddah,hire,WEB-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); DDG Arabia-English 8 Oct 22:45 (sibling capture): Jeddah firms plus lists; Codazz ranks
+website development company in oman,hire,WEB-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof"
+website development company in bahrain,hire,WEB-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof"
+website development company in kuwait,hire,WEB-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof"
+web development company,hire,WEB-HEAD,localised: Business Profile + /web-design-company-calicut,watch,[708 G1] Google localises the bare head (from Kozhikode it acts like 'near me'); never a national target (KW 3)
+web development company in kerala,hire,WEB-KL,/services/web-development,keep+24a,[708 G1] Owner since 7 Oct; D53j/24a-5 retitle to 'Web Design Company in Kerala'; 24b-1 question H2
+web development company in kochi,hire,WEB-KOCHI,none,watch,"[708 G1] Kochi gated (D25, D51j); K114 watch; at most 2 Kochi web clients on file (Clarix, Yesjay if Aluva counts)"
+web development company in calicut,hire,WEB-CLT,/web-design-company-calicut,keep,"[708 G1] Built 7 Oct, indexable (4 local proofs); 24a-4 adds about 10 links"
+web development company in kozhikode,hire,WEB-CLT,/web-design-company-calicut,keep,"[708 G1] Built 7 Oct, indexable (4 local proofs); 24a-4 adds about 10 links"
+web development company in trivandrum,hire,WEB-TVM,none,skip,[708 G1] One Trivandrum web proof (DiYES landing page); no place page without 3 (PRACTICES 1.2)
+web development company in india,hire,WEB-IN,none,skip,[708 G1] KW 3: national head terms are not targets
+web development company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com; DDG Arabia-English 8 Oct (sibling UAE capture, 'web development company in dubai'): 9 of 10 directories; no .in domain"
+web development company in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+web development company in abu dhabi,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+web development company in sharjah,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+web development company in qatar,hire,WEB-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+web development company in doha,hire,WEB-QA,none,skip,"[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); DDG Arabia-English 8 Oct 22:45 (sibling capture): 6 of 10 directories, then .qa firms"
+web development company in saudi arabia,hire,WEB-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); DDG Arabia-English 8 Oct 22:45 (sibling capture): 6 of 10 directories
+web development company in riyadh,hire,WEB-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+web development company in jeddah,hire,WEB-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+web development company in oman,hire,WEB-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof"
+web development company in bahrain,hire,WEB-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof"
+web development company in kuwait,hire,WEB-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof"
+web design company,hire,WEB-HEAD,localised: Business Profile + /web-design-company-calicut,watch,[708 G1] Google localises the bare head (from Kozhikode it acts like 'near me'); never a national target (KW 3)
+web design company in kerala,hire,WEB-KL,/services/web-development,keep+24a,"[708 G1] Owner since 7 Oct; D53j/24a-5 retitle to 'Web Design Company in Kerala'; 24b-1 question H2; KP 7 Oct: India 1K to 10K, Kerala 1K to 10K; Low (7); bid Rs 30 to 107; DDG India 8 Oct (sibling capture): TechBehemoths, Sortlist, GoodFirms, DesignRush lists plus Kochi firms"
+web design company in kochi,hire,WEB-KOCHI,none,watch,"[708 G1] Kochi gated (D25, D51j); K114 watch; at most 2 Kochi web clients on file (Clarix, Yesjay if Aluva counts); DDG India 8 Oct (sibling capture): Kochi firms plus DesignRush and GoodFirms lists"
+web design company in calicut,hire,WEB-CLT,/web-design-company-calicut,keep,"[708 G1] Built 7 Oct, indexable (4 local proofs); 24a-4 adds about 10 links; KP 7 Oct: India 100 to 1K, Kerala 100 to 1K; Low (21); 3-month and YoY -90%; DDG India 8 Oct (sibling capture): 9 Calicut firm pages and Sulekha; SpiderWorks #4"
+web design company in kozhikode,hire,WEB-CLT,/web-design-company-calicut,keep,"[708 G1] Built 7 Oct, indexable (4 local proofs); 24a-4 adds about 10 links"
+web design company in trivandrum,hire,WEB-TVM,none,skip,[708 G1] One Trivandrum web proof (DiYES landing page); no place page without 3 (PRACTICES 1.2)
+web design company in india,hire,WEB-IN,none,skip,[708 G1] KW 3: national head terms are not targets
+web design company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+web design company in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+web design company in abu dhabi,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+web design company in sharjah,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+web design company in qatar,hire,WEB-QA,none,skip,"[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); DDG Arabia-English 8 Oct 22:45 (sibling capture): 6 of 10 directories (GoodFirms, Clutch x2, DesignRush, ensun, TechBehemoths)"
+web design company in doha,hire,WEB-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+web design company in saudi arabia,hire,WEB-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+web design company in riyadh,hire,WEB-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); DDG Arabia-English 8 Oct 22:45 (sibling capture): Riyadh firms and Saudi-domain agencies
+web design company in jeddah,hire,WEB-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+web design company in oman,hire,WEB-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof; DDG Arabia-English 8 Oct 22:45 (sibling capture): Muscat firms plus Clutch and Sortlist"
+web design company in bahrain,hire,WEB-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof; DDG Arabia-English 8 Oct 22:45 (sibling capture): Sortlist, GoodFirms, Bahrain firms"
+web design company in kuwait,hire,WEB-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof; DDG Arabia-English 8 Oct 22:45 (sibling capture): directories plus Kuwait firms"
+software development company,hire,SW-HEAD,none,watch,[708 G1] Localised head; never a national target
+software development company in kerala,hire,SW-KL,/services/custom-software-development,keep+24b,[708 G1] Owner; 24b-1 H2 'Which systems does a custom software development company in Kerala build?'; 24b-9 adds the service to the Xale and ReelsBuddy studies; DDG India 8 Oct (sibling capture): 6 of 10 directories or lists
+software development company in kochi,hire,SW-KOCHI,none,watch,[708 G1] Kochi gated; DDG India 8 Oct (sibling capture): Kochi firm pages plus lists
+software development company in calicut,hire,SW-CLT,"/software-development-company-calicut (planned, gated)",page-gated,[708 G1] Gated on 3 documented Calicut or Malabar builds; Xale and ReelsBuddy never count (D53d); on file: Skymark's first CRM (Manjeri) = 1
+software development company in kozhikode,hire,SW-CLT,"/software-development-company-calicut (planned, gated)",page-gated,[708 G1] Gated on 3 documented Calicut or Malabar builds; Xale and ReelsBuddy never count (D53d); on file: Skymark's first CRM (Manjeri) = 1
+software development company in trivandrum,hire,SW-TVM,none,skip,[708 G1] No Trivandrum software proof
+software development company in india,hire,SW-IN,none,skip,[708 G1] KW 3: national head; see SW-OFFSHORE for the Gulf-buyer angle
+software development company in dubai,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+software development company in uae,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+software development company in abu dhabi,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+software development company in sharjah,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+software development company in qatar,hire,SW-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); DDG Arabia-English 8 Oct 22:45 (sibling capture): 9 of 10 lists
+software development company in doha,hire,SW-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+software development company in saudi arabia,hire,SW-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+software development company in riyadh,hire,SW-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+software development company in jeddah,hire,SW-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+software development company in oman,hire,SW-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof"
+software development company in bahrain,hire,SW-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof"
+software development company in kuwait,hire,SW-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof"
+erp software,product,ERP-PROD-HEAD,none,skip,"[708 G1] KW 3 skip ('erp software'): Odoo, Tally, SAP and listicles"
+erp software in kerala,product,ERP-PROD-KL,none,skip,"[708 G1] Product intent (vendors; assumed from the 'erp software company in kerala' read). If Kerala shows 100 to 1K+: one FAQ on the software pillar ('Ready-made ERP or a custom one?') linking B14, never the title"
+erp software in kochi,product,ERP-PROD-KL,none,skip,"[708 G1] Product intent (vendors; assumed from the 'erp software company in kerala' read). If Kerala shows 100 to 1K+: one FAQ on the software pillar ('Ready-made ERP or a custom one?') linking B14, never the title"
+erp software in calicut,product,ERP-PROD-KL,none,skip,"[708 G1] Product intent (vendors; assumed from the 'erp software company in kerala' read). If Kerala shows 100 to 1K+: one FAQ on the software pillar ('Ready-made ERP or a custom one?') linking B14, never the title"
+erp software in kozhikode,product,ERP-PROD-KL,none,skip,"[708 G1] Product intent (vendors; assumed from the 'erp software company in kerala' read). If Kerala shows 100 to 1K+: one FAQ on the software pillar ('Ready-made ERP or a custom one?') linking B14, never the title"
+erp software in trivandrum,product,ERP-PROD-KL,none,skip,"[708 G1] Product intent (vendors; assumed from the 'erp software company in kerala' read). If Kerala shows 100 to 1K+: one FAQ on the software pillar ('Ready-made ERP or a custom one?') linking B14, never the title"
+erp software in india,product,ERP-PROD-IN,none,skip,[708 G1] National product search; B14 (custom erp vs odoo) is the research answer
+erp software in dubai,product,ERP-PROD-UAE,none,skip,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); product vendors and listicles; DDG Arabia-English 8 Oct (sibling UAE capture, 'erp software dubai'): ERP vendors (.ae) and lists"
+erp software in uae,product,ERP-PROD-UAE,none,skip,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); product vendors and listicles; DDG Arabia-English 8 Oct (sibling UAE capture, 'erp software uae'): ERP vendors and software listicles"
+erp software in abu dhabi,product,ERP-PROD-UAE,none,skip,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); product vendors and listicles"
+erp software in sharjah,product,ERP-PROD-UAE,none,skip,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); product vendors and listicles"
+erp software in qatar,product,ERP-PROD-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); product vendors and listicles; DDG Arabia-English 8 Oct 22:45 (sibling capture) ('erp software qatar'): ERP vendors and SoftwareSuggest/TechnologyCounter lists
+erp software in doha,product,ERP-PROD-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); product vendors and listicles
+erp software in saudi arabia,product,ERP-PROD-KSA,none,skip,"[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); product vendors and listicles; DDG Arabia-English 8 Oct 22:45 (sibling capture) ('erp software saudi arabia'): ERP vendors, ZATCA-compliant ERPs, lists"
+erp software in riyadh,product,ERP-PROD-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); product vendors and listicles
+erp software in jeddah,product,ERP-PROD-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); product vendors and listicles
+erp software in oman,product,ERP-PROD-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof; product vendors and listicles; DDG Arabia-English 8 Oct 22:45 (sibling capture) ('erp software oman'): ERP vendors and lists"
+erp software in bahrain,product,ERP-PROD-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof; product vendors and listicles"
+erp software in kuwait,product,ERP-PROD-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof; product vendors and listicles"
+crm software,product,CRM-PROD-HEAD,none,skip,[708 G1] KW 3 skip (product queries)
+crm software in kerala,product,CRM-PROD-KL,xale.in,xale.in,[708 G1] Product search: CRM vendors hold the Kerala top 10. Xale (built by the team behind Marketlube) can compete on xale.in; never marketlube.in; DDG India 8 Oct (sibling capture) ('crm software kerala'): 10 of 10 CRM product vendors
+crm software in kochi,product,CRM-PROD-KL,xale.in,xale.in,[708 G1] Product search: CRM vendors hold the Kerala top 10. Xale (built by the team behind Marketlube) can compete on xale.in; never marketlube.in
+crm software in calicut,product,CRM-PROD-KL,xale.in,xale.in,[708 G1] Product search: CRM vendors hold the Kerala top 10. Xale (built by the team behind Marketlube) can compete on xale.in; never marketlube.in
+crm software in kozhikode,product,CRM-PROD-KL,xale.in,xale.in,[708 G1] Product search: CRM vendors hold the Kerala top 10. Xale (built by the team behind Marketlube) can compete on xale.in; never marketlube.in
+crm software in trivandrum,product,CRM-PROD-KL,xale.in,xale.in,[708 G1] Product search: CRM vendors hold the Kerala top 10. Xale (built by the team behind Marketlube) can compete on xale.in; never marketlube.in
+crm software in india,product,CRM-PROD-IN,xale.in,xale.in,[708 G1] National product search; xale.in's call
+crm software in dubai,product,CRM-PROD-UAE,none,skip,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); product vendors and listicles; DDG Arabia-English 8 Oct (sibling UAE capture, 'crm software dubai'): CRM vendors and listicles"
+crm software in uae,product,CRM-PROD-UAE,none,skip,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); product vendors and listicles"
+crm software in abu dhabi,product,CRM-PROD-UAE,none,skip,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); product vendors and listicles"
+crm software in sharjah,product,CRM-PROD-UAE,none,skip,"[708 G1] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); product vendors and listicles"
+crm software in qatar,product,CRM-PROD-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); product vendors and listicles; DDG Arabia-English 8 Oct 22:45 (sibling capture) ('crm software qatar'): CRM vendors and lists
+crm software in doha,product,CRM-PROD-QA,none,skip,[708 G1] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); product vendors and listicles
+crm software in saudi arabia,product,CRM-PROD-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); product vendors and listicles; DDG Arabia-English 8 Oct 22:45 (sibling capture) ('crm software saudi arabia'): CRM vendors and lists
+crm software in riyadh,product,CRM-PROD-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); product vendors and listicles
+crm software in jeddah,product,CRM-PROD-KSA,none,skip,[708 G1] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); product vendors and listicles
+crm software in oman,product,CRM-PROD-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof; product vendors and listicles"
+crm software in bahrain,product,CRM-PROD-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof; product vendors and listicles"
+crm software in kuwait,product,CRM-PROD-OBK,none,skip,"[708 G1] Oman, Bahrain, Kuwait: no market plan and no proof; product vendors and listicles"
+website design company,hire,WEB-HEAD,localised: Business Profile + /web-design-company-calicut,watch,[708 G2] Google localises the bare head (from Kozhikode it acts like 'near me'); never a national target (KW 3)
+website design company in kerala,hire,WEB-KL,/services/web-development,keep+24a,[708 G2] Owner since 7 Oct; D53j/24a-5 retitle to 'Web Design Company in Kerala'; 24b-1 question H2
+website design company in kochi,hire,WEB-KOCHI,none,watch,"[708 G2] Kochi gated (D25, D51j); K114 watch; at most 2 Kochi web clients on file (Clarix, Yesjay if Aluva counts)"
+website design company in calicut,hire,WEB-CLT,/web-design-company-calicut,keep,"[708 G2] Built 7 Oct, indexable (4 local proofs); 24a-4 adds about 10 links"
+website design company in india,hire,WEB-IN,none,skip,[708 G2] KW 3: national head terms are not targets
+website design company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com; DDG Arabia-English 8 Oct (sibling UAE capture, 'website design company dubai'): .ae firms and directories; no .in domain"
+website design company in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website design company in abu dhabi,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website design company in qatar,hire,WEB-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+website design company in doha,hire,WEB-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+website design company in saudi arabia,hire,WEB-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+website design company in riyadh,hire,WEB-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+website design company in oman,hire,WEB-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+website design company in bahrain,hire,WEB-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+website design company in kuwait,hire,WEB-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+custom website development company,hire,WEB-CUSTOM,/services/web-development,section?,[708 G2] Founder's phrase. Mixed hire and learn; one deliverable or H2 line 'Custom website development' on the web pillar if Kerala shows 10 to 100+
+custom website development company in kerala,hire,WEB-KL,/services/web-development,keep+24a,"[708 G2] Founder's 'custom website development'. Same intent as WEB-KL: a deliverable title or the 24b-1 H2 wording, never a second page; DDG India 8 Oct (sibling capture): 10 of 10 company pages, 5 say 'custom websites'"
+custom website development company in kochi,hire,WEB-KOCHI,none,watch,"[708 G2] Kochi gated (D25, D51j); K114 watch; at most 2 Kochi web clients on file (Clarix, Yesjay if Aluva counts)"
+custom website development company in calicut,hire,WEB-CLT,/web-design-company-calicut,keep,"[708 G2] Built 7 Oct, indexable (4 local proofs); 24a-4 adds about 10 links"
+custom website development company in india,hire,WEB-IN,none,skip,[708 G2] KW 3: national head terms are not targets
+custom website development company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+custom website development company in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+custom website development company in abu dhabi,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+custom website development company in qatar,hire,WEB-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+custom website development company in doha,hire,WEB-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+custom website development company in saudi arabia,hire,WEB-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+custom website development company in riyadh,hire,WEB-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+custom website development company in oman,hire,WEB-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+custom website development company in bahrain,hire,WEB-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+custom website development company in kuwait,hire,WEB-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+ecommerce website development company,hire,ECOM-HEAD,none,watch,[708 G2] National head; localised by Google
+ecommerce website development company in kerala,hire,ECOM-KL,/services/ecommerce-development,keep+24b,"[708 G2] Title carries Calicut and Kerala (rule 2: no Calicut e-commerce page); 24b-1 question H2; no e-commerce case study yet (N21 Proteinuts); KP 7 Oct: India 10 to 100, Kerala 10 to 100; Low; DDG India 8 Oct (sibling capture): SpiderWorks #1, 4 directories"
+ecommerce website development company in kochi,hire,ECOM-KOCHI,none,watch,[708 G2] Kochi gated; HSC (Ernakulam) never counts (D53d)
+ecommerce website development company in calicut,hire,ECOM-KL,/services/ecommerce-development,keep+24b,[708 G2] Title carries Calicut and Kerala (rule 2: no Calicut e-commerce page); 24b-1 question H2; no e-commerce case study yet (N21 Proteinuts)
+ecommerce website development company in india,hire,ECOM-IN,none,skip,[708 G2] KW 3: national head
+ecommerce website development company in dubai,hire,ECOM-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); DDG Arabia-English 8 Oct (sibling UAE capture, 'ecommerce website development dubai'): .ae and Dubai firms, webcastle.ae (a Kochi firm with a Dubai office) #10"
+ecommerce website development company in uae,hire,ECOM-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+ecommerce website development company in abu dhabi,hire,ECOM-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+ecommerce website development company in qatar,hire,ECOM-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); DDG Arabia-English 8 Oct 22:45 (sibling capture): directories plus .qa firms; Carmatec (India) #10
+ecommerce website development company in doha,hire,ECOM-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+ecommerce website development company in saudi arabia,hire,ECOM-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+ecommerce website development company in riyadh,hire,ECOM-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+ecommerce website development company in oman,hire,ECOM-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+ecommerce website development company in bahrain,hire,ECOM-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+ecommerce website development company in kuwait,hire,ECOM-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+web application development company,hire,WEBAPP-HEAD,none,watch,[708 G2] National head; the software pillar's portals and internal tools cover it
+web application development company in kerala,hire,WEBAPP-KL,/services/custom-software-development,keep,[708 G2] KW 1.2: software pillar 'also satisfies' web application development company kerala; DDG India 8 Oct (sibling capture): 6 of 10 directories or lists
+web application development company in kochi,hire,SW-KOCHI,none,watch,[708 G2] Kochi gated
+web application development company in calicut,hire,SW-CLT,"/software-development-company-calicut (planned, gated)",page-gated,[708 G2] KW 1.3 wave 1b; interim owner the software pillar
+web application development company in india,hire,SW-IN,none,skip,[708 G2] KW 3: national head
+web application development company in dubai,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+web application development company in uae,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+web application development company in abu dhabi,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+web application development company in qatar,hire,SW-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+web application development company in doha,hire,SW-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+web application development company in saudi arabia,hire,SW-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+web application development company in riyadh,hire,SW-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+web application development company in oman,hire,SW-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+web application development company in bahrain,hire,SW-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+web application development company in kuwait,hire,SW-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+custom software development company,hire,SW-HEAD,none,watch,[708 G2] Localised head; never a national target
+custom software development company in kerala,hire,SW-KL,/services/custom-software-development,keep+24b,"[708 G2] Owner; 24b-1 H2 'Which systems does a custom software development company in Kerala build?'; 24b-9 adds the service to the Xale and ReelsBuddy studies; KP 7 Oct: no data in India or Kerala; DDG India 8 Oct (sibling capture): 4 directories, 6 company pages"
+custom software development company in kochi,hire,SW-KOCHI,none,watch,[708 G2] Kochi gated
+custom software development company in calicut,hire,SW-CLT,"/software-development-company-calicut (planned, gated)",page-gated,[708 G2] Gated on 3 documented Calicut or Malabar builds; Xale and ReelsBuddy never count (D53d); on file: Skymark's first CRM (Manjeri) = 1
+custom software development company in india,hire,SW-IN,none,skip,[708 G2] KW 3: national head; see SW-OFFSHORE for the Gulf-buyer angle
+custom software development company in dubai,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); DDG Arabia-English 8 Oct (sibling UAE capture, 'custom software development company dubai'): lists plus Appinventiv's /ae/ page; no .in domain"
+custom software development company in uae,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+custom software development company in abu dhabi,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+custom software development company in qatar,hire,SW-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); DDG Arabia-English 8 Oct 22:45 (sibling capture): lists plus offshore firms with Qatar pages
+custom software development company in doha,hire,SW-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+custom software development company in saudi arabia,hire,SW-KSA,none,skip,"[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); DDG Arabia-English 8 Oct 22:45 (sibling capture): offshore firms with Saudi pages (Creole, Appinventiv, Octal) plus lists"
+custom software development company in riyadh,hire,SW-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+custom software development company in oman,hire,SW-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+custom software development company in bahrain,hire,SW-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+custom software development company in kuwait,hire,SW-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+software company,brand,SWCO-HEAD,none,skip,"[708 G2] Too broad: navigational, job and list searches"
+software company in kerala,job,JOB-LIST,none,skip,[708 G2] KW 3 skip ('software companies in kerala' lists); the singular is assumed to read the same as the Calicut read (lists and freshers)
+software company in kochi,job,JOB-LIST,none,skip,[708 G2] KW 3 skip ('software companies in kerala' lists); the singular is assumed to read the same as the Calicut read (lists and freshers)
+software company in calicut,job,JOB-LIST,none,skip,"[708 G2] KW 3 skip ('software companies in kerala' lists); the singular is assumed to read the same as the Calicut read (lists and freshers); DDG India 8 Oct (sibling capture): 9 of 10 lists, one 'for Freshers' (job and list intent)"
+software company in india,job,JOB-LIST,none,skip,[708 G2] National list and job search
+software company in dubai,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); list-browsing SERP (F6S, Clutch, TechBehemoths)"
+software company in uae,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); list-browsing SERP (F6S, Clutch, TechBehemoths)"
+software company in abu dhabi,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); list-browsing SERP (F6S, Clutch, TechBehemoths)"
+software company in qatar,hire,SW-QA,none,skip,"[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); list-browsing SERP (F6S, Clutch, TechBehemoths); DDG Arabia-English 8 Oct 22:45 (sibling capture): lists (F6S x2, Clutch, The Manifest)"
+software company in doha,hire,SW-QA,none,skip,"[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); list-browsing SERP (F6S, Clutch, TechBehemoths)"
+software company in saudi arabia,hire,SW-KSA,none,skip,"[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); list-browsing SERP (F6S, Clutch, TechBehemoths); DDG Arabia-English 8 Oct 22:45 (sibling capture): 10 of 10 lists"
+software company in riyadh,hire,SW-KSA,none,skip,"[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); list-browsing SERP (F6S, Clutch, TechBehemoths)"
+software company in oman,hire,SW-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; list-browsing SERP (F6S, Clutch, TechBehemoths)"
+software company in bahrain,hire,SW-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; list-browsing SERP (F6S, Clutch, TechBehemoths); DDG Arabia-English 8 Oct 22:45 (sibling capture): lists"
+software company in kuwait,hire,SW-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; list-browsing SERP (F6S, Clutch, TechBehemoths); DDG Arabia-English 8 Oct 22:45 (sibling capture): lists"
+erp software company,product,ERP-PROD-HEAD,none,skip,[708 G2] Vendor search; no national target
+erp software company in kerala,product,ERP-KL,/services/custom-software-development,keep,"[708 G2] Vendor intent; we compete as the custom option (the pillar's title carries ERP since 4 Oct); never the title unless it out-ranges the custom phrases by a band; KP 7 Oct: India 10 to 100, Kerala 10 to 100; Low (10); bid Rs 12 to 410 (high); DDG India 8 Oct (sibling capture): ERP product vendors and vendor lists (ecerp, Catalist, Eqsoft, Wahni, B-Square)"
+erp software company in kochi,product,ERP-KOCHI,none,watch,[708 G2] Kochi gated
+erp software company in calicut,product,SW-CLT,"/software-development-company-calicut (planned, gated)",page-gated,[708 G2] Interim owner the software pillar
+erp software company in india,product,ERP-PROD-IN,none,skip,[708 G2] National vendor search
+erp software company in dubai,product,ERP-PROD-UAE,none,skip,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); vendor search"
+erp software company in uae,product,ERP-PROD-UAE,none,skip,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); vendor search"
+erp software company in abu dhabi,product,ERP-PROD-UAE,none,skip,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); vendor search"
+erp software company in qatar,product,ERP-PROD-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); vendor search
+erp software company in doha,product,ERP-PROD-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); vendor search
+erp software company in saudi arabia,product,ERP-PROD-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); vendor search
+erp software company in riyadh,product,ERP-PROD-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); vendor search
+erp software company in oman,product,ERP-PROD-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; vendor search"
+erp software company in bahrain,product,ERP-PROD-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; vendor search"
+erp software company in kuwait,product,ERP-PROD-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; vendor search"
+erp solutions,product,ERP-PROD-HEAD,none,skip,[708 G2] Too broad: vendors' 'ERP solutions' pages
+erp solutions in kerala,hire,ERP-KL,/services/custom-software-development,keep,"[708 G2] Software pillar title carries ERP (release 16); 'ERP systems' deliverable; dedicated ERP page fails 2.3 (1 ERP proof: ReelsBuddy, a Marketlube company); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in kochi,hire,ERP-KOCHI,none,watch,[708 G2] Kochi gated; mixed with product (Gulf and Indian 'solutions' wording)
+erp solutions in calicut,hire,SW-CLT,"/software-development-company-calicut (planned, gated)",page-gated,[708 G2] Interim owner the software pillar; mixed with product (Gulf and Indian 'solutions' wording)
+erp solutions in india,hire,ERP-IN,none,watch,[708 G2] National; the pillar's copy already carries 'crm erp custom software development company in india' (KW 1.2); mixed with product (Gulf and Indian 'solutions' wording)
+erp solutions in dubai,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in uae,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in abu dhabi,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in qatar,hire,ERP-QA,none,skip,"[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in doha,hire,ERP-QA,none,skip,"[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in saudi arabia,hire,ERP-KSA,none,skip,"[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in riyadh,hire,ERP-KSA,none,skip,"[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in oman,hire,ERP-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in bahrain,hire,ERP-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+erp solutions in kuwait,hire,ERP-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; partner-led SERPs (Odoo, SAP, Microsoft); mixed with product (Gulf and Indian 'solutions' wording)"
+custom erp development,hire,ERP-HEAD,none,watch,[708 G2] National or global head; copy on the software pillar only
+custom erp development in kerala,hire,ERP-KL,/services/custom-software-development,keep,"[708 G2] Software pillar title carries ERP (release 16); 'ERP systems' deliverable; dedicated ERP page fails 2.3 (1 ERP proof: ReelsBuddy, a Marketlube company); DDG India 8 Oct (sibling capture) ('custom erp development kerala'): 10 of 10 custom ERP firms"
+custom erp development in kochi,hire,ERP-KOCHI,none,watch,[708 G2] Kochi gated
+custom erp development in calicut,hire,SW-CLT,"/software-development-company-calicut (planned, gated)",page-gated,[708 G2] Interim owner the software pillar
+custom erp development in india,hire,ERP-IN,none,watch,[708 G2] National; the pillar's copy already carries 'crm erp custom software development company in india' (KW 1.2)
+custom erp development in dubai,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp development in uae,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp development in abu dhabi,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp development in qatar,hire,ERP-QA,none,skip,"[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp development in doha,hire,ERP-QA,none,skip,"[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp development in saudi arabia,hire,ERP-KSA,none,skip,"[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp development in riyadh,hire,ERP-KSA,none,skip,"[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp development in oman,hire,ERP-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp development in bahrain,hire,ERP-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp development in kuwait,hire,ERP-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof; partner-led SERPs (Odoo, SAP, Microsoft)"
+crm development company,hire,CRM-HEAD,none,watch,"[708 G2] K119 watch (custom crm development, India 100 to 1K on 7 Oct); the pillar's primary is the Kerala form"
+crm development company in kerala,hire,CRM-KL,/services/crm-development,keep+24b,[708 G2] Title carries Calicut and Kerala (no Calicut CRM page); 24b-1 H2 'What can a CRM development company in Kerala build for your team?'; KP 7 Oct: no data in India or Kerala; DDG India 8 Oct (sibling capture): custom CRM firms; SpiderWorks #1 (its own list) and #3
+crm development company in kochi,hire,CRM-KOCHI,none,watch,[708 G2] Kochi gated
+crm development company in calicut,hire,CRM-KL,/services/crm-development,keep+24b,[708 G2] Title carries Calicut and Kerala (no Calicut CRM page); 24b-1 H2 'What can a CRM development company in Kerala build for your team?'
+crm development company in india,hire,CRM-IN,none,watch,[708 G2] National
+crm development company in dubai,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); pillar's Dubai FAQ says plainly the CRMs so far were built for teams in India"
+crm development company in uae,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); pillar's Dubai FAQ says plainly the CRMs so far were built for teams in India"
+crm development company in abu dhabi,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); pillar's Dubai FAQ says plainly the CRMs so far were built for teams in India"
+crm development company in qatar,hire,CRM-QA,none,skip,"[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); DDG Arabia-English 8 Oct 22:45 (sibling capture): custom CRM firms with Doha pages (Creuto, Codazz, ZTABS) plus lists"
+crm development company in doha,hire,CRM-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+crm development company in saudi arabia,hire,CRM-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+crm development company in riyadh,hire,CRM-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+crm development company in oman,hire,CRM-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+crm development company in bahrain,hire,CRM-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+crm development company in kuwait,hire,CRM-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+custom crm development,hire,CRM-HEAD,none,watch,"[708 G2] K119 watch (custom crm development, India 100 to 1K on 7 Oct); the pillar's primary is the Kerala form; KP 7 Oct: India 100 to 1K, Kerala 10 to 100; Low (6); bid Rs 39 to 290"
+custom crm development in kerala,hire,CRM-KL,/services/crm-development,keep+24b,[708 G2] Title carries Calicut and Kerala (no Calicut CRM page); 24b-1 H2 'What can a CRM development company in Kerala build for your team?'
+custom crm development in kochi,hire,CRM-KOCHI,none,watch,[708 G2] Kochi gated
+custom crm development in calicut,hire,CRM-KL,/services/crm-development,keep+24b,[708 G2] Title carries Calicut and Kerala (no Calicut CRM page); 24b-1 H2 'What can a CRM development company in Kerala build for your team?'
+custom crm development in india,hire,CRM-IN,none,watch,[708 G2] National
+custom crm development in dubai,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); pillar's Dubai FAQ says plainly the CRMs so far were built for teams in India; DDG Arabia-English 8 Oct (sibling UAE capture, 'custom crm development dubai'): 5 of 10 .ae firms (spiderworks.ae among them)"
+custom crm development in uae,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); pillar's Dubai FAQ says plainly the CRMs so far were built for teams in India"
+custom crm development in abu dhabi,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); pillar's Dubai FAQ says plainly the CRMs so far were built for teams in India"
+custom crm development in qatar,hire,CRM-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+custom crm development in doha,hire,CRM-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+custom crm development in saudi arabia,hire,CRM-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+custom crm development in riyadh,hire,CRM-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+custom crm development in oman,hire,CRM-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+custom crm development in bahrain,hire,CRM-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+custom crm development in kuwait,hire,CRM-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+mobile app development company,hire,APP-HEAD,none,watch,[708 G2] Localised head
+mobile app development company in kerala,hire,APP-KL,/services/app-development (noindex),page-gated,"[708 G2] Gate: 2 shipped apps with store links (D22: ZAJEL's app and Xale's Android app?). Title today 'Mobile App Development Company in Calicut'; KP 7 Oct: India 100 to 1K, Kerala 100 to 1K; Low (4); bid Rs 24 to 129; DDG India 8 Oct (sibling capture): Kochi app firms plus 4 directories"
+mobile app development company in kochi,hire,APP-KOCHI,none,watch,[708 G2] Kochi gated
+mobile app development company in calicut,hire,APP-KL,/services/app-development (noindex),page-gated,[708 G2] Gate: 2 shipped apps with store links (D22: ZAJEL's app and Xale's Android app?). Title today 'Mobile App Development Company in Calicut'
+mobile app development company in india,hire,APP-IN,none,skip,[708 G2] KW 3: national head
+mobile app development company in dubai,hire,APP-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); DDG Arabia-English 8 Oct (sibling UAE capture, 'mobile app development company dubai'): directories and app firms incl. offshore .ae pages"
+mobile app development company in uae,hire,APP-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+mobile app development company in abu dhabi,hire,APP-UAE,marketlube.ae (gated),ae-gated,"[708 G2] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+mobile app development company in qatar,hire,APP-QA,none,skip,"[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); offshore 'location' pages and .qa or .sa firms rank (Qatar read); DDG Arabia-English 8 Oct 22:45 (sibling capture): Zartek's .qa (a Kochi firm) #1; offshore 'location' pages (Trango, TechGropse, Apptunix)"
+mobile app development company in doha,hire,APP-QA,none,skip,[708 G2] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); offshore 'location' pages and .qa or .sa firms rank (Qatar read)
+mobile app development company in saudi arabia,hire,APP-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+mobile app development company in riyadh,hire,APP-KSA,none,skip,[708 G2] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+mobile app development company in oman,hire,APP-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+mobile app development company in bahrain,hire,APP-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+mobile app development company in kuwait,hire,APP-OBK,none,skip,"[708 G2] Oman, Bahrain, Kuwait: no market plan and no proof"
+website designing company,hire,WEB-HEAD,localised: Business Profile + /web-design-company-calicut,watch,[708 G3] Google localises the bare head (from Kozhikode it acts like 'near me'); never a national target (KW 3)
+website designing company in kerala,hire,WEB-KL,/services/web-development,keep+24a,[708 G3] Owner since 7 Oct; D53j/24a-5 retitle to 'Web Design Company in Kerala'; 24b-1 question H2
+website designing company in india,hire,WEB-IN,none,skip,[708 G3] KW 3: national head terms are not targets
+website designing company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website designing company in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website designing company in qatar,hire,WEB-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+website designing company in saudi arabia,hire,WEB-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+web design agency,hire,WEB-HEAD,localised: Business Profile + /web-design-company-calicut,watch,[708 G3] Google localises the bare head (from Kozhikode it acts like 'near me'); never a national target (KW 3)
+web design agency in kerala,hire,WEB-KL,/services/web-development,keep+24a,[708 G3] Owner since 7 Oct; D53j/24a-5 retitle to 'Web Design Company in Kerala'; 24b-1 question H2
+web design agency in india,hire,WEB-IN,none,skip,[708 G3] KW 3: national head terms are not targets
+web design agency in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+web design agency in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+web design agency in qatar,hire,WEB-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+web design agency in saudi arabia,hire,WEB-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+website development agency,hire,WEB-HEAD,localised: Business Profile + /web-design-company-calicut,watch,[708 G3] Google localises the bare head (from Kozhikode it acts like 'near me'); never a national target (KW 3)
+website development agency in kerala,hire,WEB-KL,/services/web-development,keep+24a,[708 G3] Owner since 7 Oct; D53j/24a-5 retitle to 'Web Design Company in Kerala'; 24b-1 question H2
+website development agency in india,hire,WEB-IN,none,skip,[708 G3] KW 3: national head terms are not targets
+website development agency in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website development agency in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website development agency in qatar,hire,WEB-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+website development agency in saudi arabia,hire,WEB-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+custom website development,hire,WEB-CUSTOM,/services/web-development,section?,[708 G3] Founder's phrase. Mixed hire and learn; one deliverable or H2 line 'Custom website development' on the web pillar if Kerala shows 10 to 100+
+custom website development in kerala,hire,WEB-KL,/services/web-development,keep+24a,"[708 G3] Founder's 'custom website development'. Same intent as WEB-KL: a deliverable title or the 24b-1 H2 wording, never a second page"
+custom website development in india,hire,WEB-IN,none,skip,[708 G3] KW 3: national head terms are not targets
+custom website development in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+custom website development in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+custom website development in qatar,hire,WEB-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+custom website development in saudi arabia,hire,WEB-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+shopify development company,hire,ECOM-HEAD,none,skip,[708 G3] National or global head; Shopify's own Partner directory ranks for the Shopify head
+shopify development company in kerala,hire,ECOM-KL,/services/ecommerce-development,keep+24b,[708 G3] Intro already says 'As a Shopify development company in Kerala'; no Shopify Partner status claimed (none on file)
+shopify development company in india,hire,ECOM-IN,none,skip,[708 G3] KW 3: national head
+shopify development company in dubai,hire,ECOM-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); DDG Arabia-English 8 Oct (sibling UAE capture, 'shopify development company dubai'): directories and Dubai Shopify agencies"
+shopify development company in uae,hire,ECOM-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+shopify development company in qatar,hire,ECOM-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+shopify development company in saudi arabia,hire,ECOM-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+wordpress development company,hire,WEB-CMS-HEAD,none,watch,[708 G3] Global CMS head term; the web pillar's WordPress deliverable covers it
+wordpress development company in kerala,hire,WEB-KL,/services/web-development,keep+24a,[708 G3] WordPress deliverable exists (KW 1.2 'wordpress'); never a WordPress page
+wordpress development company in india,hire,WEB-IN,none,skip,[708 G3] KW 3: national head terms are not targets
+wordpress development company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+wordpress development company in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+wordpress development company in qatar,hire,WEB-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+wordpress development company in saudi arabia,hire,WEB-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+website developers,hire,WEB-HEAD,localised: Business Profile + /web-design-company-calicut,watch,[708 G3] Google localises the bare head (from Kozhikode it acts like 'near me'); never a national target (KW 3)
+website developers in kerala,hire,WEB-KL,/services/web-development,keep+24a,"[708 G3] Mixed: freelancers and job seekers too; served by the pillar, never its title"
+website developers in india,hire,WEB-IN,none,skip,[708 G3] KW 3: national head terms are not targets
+website developers in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website developers in uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); web pillar's Gulf FAQ names zajel.com"
+website developers in qatar,hire,WEB-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+website developers in saudi arabia,hire,WEB-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+software development services,hire,SW-HEAD,none,watch,[708 G3] Localised head; never a national target
+software development services in kerala,hire,SW-KL,/services/custom-software-development,keep+24b,[708 G3] Owner; 24b-1 H2 'Which systems does a custom software development company in Kerala build?'; 24b-9 adds the service to the Xale and ReelsBuddy studies
+software development services in india,hire,SW-IN,none,skip,[708 G3] KW 3: national head; see SW-OFFSHORE for the Gulf-buyer angle
+software development services in dubai,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+software development services in uae,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+software development services in qatar,hire,SW-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+software development services in saudi arabia,hire,SW-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+bespoke software development,hire,SW-HEAD,none,watch,[708 G3] UK and Gulf wording; measure the UAE figure; no page
+bespoke software development in kerala,hire,SW-KL,/services/custom-software-development,keep+24b,[708 G3] Copy only ('bespoke' is UK and Gulf wording); expect no Kerala data
+bespoke software development in india,hire,SW-IN,none,skip,[708 G3] KW 3: national head; see SW-OFFSHORE for the Gulf-buyer angle
+bespoke software development in dubai,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+bespoke software development in uae,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+bespoke software development in qatar,hire,SW-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+bespoke software development in saudi arabia,hire,SW-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+saas development company,hire,SW-HEAD,none,watch,[708 G3] Global head; Xale is the SaaS proof (built by the team behind Marketlube)
+saas development company in kerala,hire,SW-KL,/services/custom-software-development,keep+24b,"[708 G3] KW 1.2 'saas development'; Xale as product proof, never as a client"
+saas development company in india,hire,SW-IN,none,skip,[708 G3] KW 3: national head; see SW-OFFSHORE for the Gulf-buyer angle
+saas development company in dubai,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+saas development company in uae,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+saas development company in qatar,hire,SW-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+saas development company in saudi arabia,hire,SW-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+erp development company,hire,ERP-HEAD,none,watch,[708 G3] National or global head; copy on the software pillar only
+erp development company in kerala,hire,ERP-KL,/services/custom-software-development,keep,"[708 G3] Software pillar title carries ERP (release 16); 'ERP systems' deliverable; dedicated ERP page fails 2.3 (1 ERP proof: ReelsBuddy, a Marketlube company)"
+erp development company in india,hire,ERP-IN,none,watch,[708 G3] National; the pillar's copy already carries 'crm erp custom software development company in india' (KW 1.2)
+erp development company in dubai,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft); DDG Arabia-English 8 Oct (sibling UAE capture, 'erp development company dubai'): .ae and offshore ERP builders"
+erp development company in uae,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft)"
+erp development company in qatar,hire,ERP-QA,none,skip,"[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); partner-led SERPs (Odoo, SAP, Microsoft)"
+erp development company in saudi arabia,hire,ERP-KSA,none,skip,"[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp software,hire,ERP-HEAD,none,watch,[708 G3] National or global head; copy on the software pillar only
+custom erp software in kerala,hire,ERP-KL,/services/custom-software-development,keep,"[708 G3] Software pillar title carries ERP (release 16); 'ERP systems' deliverable; dedicated ERP page fails 2.3 (1 ERP proof: ReelsBuddy, a Marketlube company)"
+custom erp software in india,hire,ERP-IN,none,watch,[708 G3] National; the pillar's copy already carries 'crm erp custom software development company in india' (KW 1.2)
+custom erp software in dubai,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp software in uae,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp software in qatar,hire,ERP-QA,none,skip,"[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); partner-led SERPs (Odoo, SAP, Microsoft)"
+custom erp software in saudi arabia,hire,ERP-KSA,none,skip,"[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); partner-led SERPs (Odoo, SAP, Microsoft)"
+erp implementation,learn,ERP-IMPL,none,post?,"[708 G3] No ERP implementation post (CP8 is CRM). Write one only if India shows 100 to 1K+ and it needs a first-party element (ReelsBuddy's ERP roll-out, ours)"
+erp implementation in kerala,hire,ERP-KL,/services/custom-software-development,keep,[708 G3] One FAQ line on the software pillar (roll-out and training)
+erp implementation in india,learn,ERP-IMPL,none,post?,[708 G3] Same intent as the bare phrase
+erp implementation in dubai,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led (Odoo, SAP, Microsoft)"
+erp implementation in uae,hire,ERP-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); partner-led (Odoo, SAP, Microsoft)"
+erp implementation in qatar,hire,ERP-QA,none,skip,"[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); partner-led (Odoo, SAP, Microsoft)"
+erp implementation in saudi arabia,hire,ERP-KSA,none,skip,"[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); partner-led (Odoo, SAP, Microsoft)"
+crm solutions,product,CRM-PROD-HEAD,none,skip,[708 G3] Too broad (vendors)
+crm solutions in kerala,hire,CRM-KL,/services/crm-development,keep+24b,[708 G3] Title carries Calicut and Kerala (no Calicut CRM page); 24b-1 H2 'What can a CRM development company in Kerala build for your team?'; mixed with product
+crm solutions in india,hire,CRM-IN,none,watch,[708 G3] National; mixed with product
+crm solutions in dubai,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); pillar's Dubai FAQ says plainly the CRMs so far were built for teams in India; mixed with product"
+crm solutions in uae,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); pillar's Dubai FAQ says plainly the CRMs so far were built for teams in India; mixed with product"
+crm solutions in qatar,hire,CRM-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); ; mixed with product
+crm solutions in saudi arabia,hire,CRM-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); ; mixed with product
+crm implementation,learn,CRM-IMPL,"/blog/crm-implementation (CP8, push 22)",post-planned,"[708 G3] CP8 goes live 16 Oct; informational, links the CRM pillar"
+crm implementation in kerala,hire,CRM-KL,/services/crm-development,keep,[708 G3] One FAQ line; never an H2 that copies CP8's phrase
+crm implementation in india,learn,CRM-IMPL,"/blog/crm-implementation (CP8, push 22)",post-planned,[708 G3] Same intent as the bare phrase
+crm implementation in dubai,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+crm implementation in uae,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+crm implementation in qatar,hire,CRM-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+crm implementation in saudi arabia,hire,CRM-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+odoo implementation partner,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+odoo implementation partner in kerala,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+odoo implementation partner in india,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+odoo implementation partner in dubai,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+odoo implementation partner in uae,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+odoo implementation partner in qatar,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3); DDG Arabia-English 8 Oct 22:45 (sibling capture) ('odoo partner qatar'): Odoo's reseller directory and partners
+odoo implementation partner in saudi arabia,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3); DDG Arabia-English 8 Oct 22:45 (sibling capture) ('odoo partner saudi arabia'): Odoo's reseller directory and partner lists
+zoho crm partner,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+zoho crm partner in kerala,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+zoho crm partner in india,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+zoho crm partner in dubai,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+zoho crm partner in uae,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+zoho crm partner in qatar,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+zoho crm partner in saudi arabia,hire,PARTNER,none,skip,[708 G3] Asks for a vendor partner status we don't hold on record; never claimed (PRACTICES 1.3)
+ai automation agency,hire,AI-HEAD,none,watch,"[708 G3] K118 watch; national head (KW 3); KP 7 Oct: India 1K to 10K, Kerala 10 to 100; Medium (34); bid Rs 28 to 89"
+ai automation agency in kerala,hire,AI-KL,/services/ai-automation,keep,[708 G3] K51; the hiring FAQ carries 'AI automation agency'
+ai automation agency in india,hire,AI-IN,none,watch,[708 G3] National head
+ai automation agency in dubai,hire,AI-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); DDG Arabia-English 8 Oct (sibling UAE capture, 'ai automation agency dubai'): AI automation agencies, mostly non-.ae"
+ai automation agency in uae,hire,AI-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+ai automation agency in qatar,hire,AI-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+ai automation agency in saudi arabia,hire,AI-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+ai development company,hire,AI-HEAD,none,watch,[708 G3] Global head; no client AI build on file (G4d)
+ai development company in kerala,hire,AI-KL,/services/ai-automation,keep,"[708 G3] Unassigned in KW today; DDG India 8 Oct shows the same AI lists as for 'ai automation company in kerala', so one owner: add to the AI page's 'also satisfies' (KW 1.2 gives 'ai software development services in kerala' to the software pillar: decide); DDG India 8 Oct (sibling capture): F6S, TechBehemoths, GoodFirms AI lists plus AI firms (the same lists as 'ai automation company in kerala')"
+ai development company in india,hire,AI-IN,none,skip,[708 G3] National head
+ai development company in dubai,hire,AI-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); DDG Arabia-English 8 Oct (sibling UAE capture, 'ai development company dubai'): AI firms and lists"
+ai development company in uae,hire,AI-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+ai development company in qatar,hire,AI-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+ai development company in saudi arabia,hire,AI-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); DDG Arabia-English 8 Oct 22:45 (sibling capture): offshore AI firms with Saudi pages plus lists
+ai chatbot development,hire,AI-HEAD,none,watch,[708 G3] Global head; AI page FAQ 'Do you build AI agents and chatbots?'
+ai chatbot development in kerala,hire,AI-KL,/services/ai-automation,keep,[708 G3] AI page FAQ exists
+ai chatbot development in india,hire,AI-IN,none,skip,[708 G3] National head
+ai chatbot development in dubai,hire,AI-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+ai chatbot development in uae,hire,AI-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+ai chatbot development in qatar,hire,AI-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+ai chatbot development in saudi arabia,hire,AI-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+it company,brand,ITCO-HEAD,none,skip,[708 G3] Navigational and job searches
+it company in kerala,job,JOB-LIST,none,skip,[708 G3] KW 3 skip: lists and job seekers
+it company in india,job,JOB-LIST,none,skip,[708 G3] KW 3 skip: lists and job seekers
+it company in dubai,job,JOB-LIST-GULF,none,skip,"[708 G3] List and job SERPs (Gulf IT company lists); DDG Arabia-English 8 Oct (sibling UAE capture, 'it company dubai'): lists and IT firms"
+it company in uae,job,JOB-LIST-GULF,none,skip,[708 G3] List and job SERPs (Gulf IT company lists)
+it company in qatar,job,JOB-LIST-GULF,none,skip,[708 G3] List and job SERPs (Gulf IT company lists)
+it company in saudi arabia,job,JOB-LIST-GULF,none,skip,[708 G3] List and job SERPs (Gulf IT company lists)
+it services company,brand,ITCO-HEAD,none,skip,[708 G3] Too broad
+it services company in kerala,job,JOB-LIST,none,skip,"[708 G3] In India 'IT services company' reads as software-services employers; job seekers dominate (assumption, SERP not read)"
+it services company in india,job,JOB-LIST,none,skip,"[708 G3] In India 'IT services company' reads as software-services employers; job seekers dominate (assumption, SERP not read)"
+it services company in dubai,hire,IT-SVC-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+it services company in uae,hire,IT-SVC-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+it services company in qatar,hire,IT-SVC-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+it services company in saudi arabia,hire,IT-SVC-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+it support company,hire,IT-HEAD,none,watch,[708 G3] Localised head
+it support company in kerala,hire,IT-KL,/services/it-support,keep,[708 G3] KW 1.2: primary 'it support services kerala'; demand unverified (supporting page)
+it support company in india,hire,IT-IN,none,skip,[708 G3] National head
+it support company in dubai,hire,IT-SUP-UAE,/services/it-support,keep (flag),[708 G3] The IT support title already names the UAE ('in Kerala & UAE') while KW 1.2 says one sentence: flag for a decision; proof ZAJEL (reported)
+it support company in uae,hire,IT-SUP-UAE,/services/it-support,keep (flag),[708 G3] The IT support title already names the UAE ('in Kerala & UAE') while KW 1.2 says one sentence: flag for a decision; proof ZAJEL (reported)
+it support company in qatar,hire,IT-SUP-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+it support company in saudi arabia,hire,IT-SUP-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+managed it services,hire,IT-HEAD,none,watch,[708 G3] Localised head
+managed it services in kerala,hire,IT-KL,/services/it-support,keep,[708 G3] KW 1.2: primary 'it support services kerala'; demand unverified (supporting page)
+managed it services in india,hire,IT-IN,none,skip,[708 G3] National head
+managed it services in dubai,hire,IT-SUP-UAE,/services/it-support,keep (flag),[708 G3] The IT support title already names the UAE ('in Kerala & UAE') while KW 1.2 says one sentence: flag for a decision; proof ZAJEL (reported)
+managed it services in uae,hire,IT-SUP-UAE,/services/it-support,keep (flag),[708 G3] The IT support title already names the UAE ('in Kerala & UAE') while KW 1.2 says one sentence: flag for a decision; proof ZAJEL (reported)
+managed it services in qatar,hire,IT-SUP-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+managed it services in saudi arabia,hire,IT-SUP-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+ui ux design company,hire,UIUX-HEAD,none,watch,[708 G3] Localised head
+ui ux design company in kerala,hire,UIUX-KL,/services/ui-ux-design,keep+24b,"[708 G3] 24b-1 H2; proof Clarix, Hiline, ZAJEL (app and portal), Skymark; DDG India 8 Oct (sibling capture): company pages plus TechBehemoths and Sortlist"
+ui ux design company in india,hire,UIUX-IN,none,skip,[708 G3] National head
+ui ux design company in dubai,hire,UIUX-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+ui ux design company in uae,hire,UIUX-UAE,marketlube.ae (gated),ae-gated,"[708 G3] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+ui ux design company in qatar,hire,UIUX-QA,none,skip,[708 G3] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+ui ux design company in saudi arabia,hire,UIUX-KSA,none,skip,[708 G3] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding)
+digital transformation company,hire,DX,none,skip,[708 G3] Consultancy SERP; no digital transformation proof
+digital transformation company in kerala,hire,DX,none,skip,[708 G3] Consultancy SERP; no digital transformation proof
+digital transformation company in india,hire,DX,none,skip,[708 G3] Consultancy SERP; no digital transformation proof
+digital transformation company in dubai,hire,DX,none,skip,[708 G3] Consultancy SERP; no digital transformation proof
+digital transformation company in uae,hire,DX,none,skip,[708 G3] Consultancy SERP; no digital transformation proof
+digital transformation company in qatar,hire,DX,none,skip,[708 G3] Consultancy SERP; no digital transformation proof
+digital transformation company in saudi arabia,hire,DX,none,skip,[708 G3] Consultancy SERP; no digital transformation proof
+ai crm,product,AI-CRM-PROD,xale.in,xale.in,"[708 G4:ai-crm-erp] Product search for an AI CRM; xale.in/ai-crm owns education 'ai crm' (KW 1.2); C1 answers 'AI CRM vs AI in a CRM'; KP 7 Oct: India 100 to 1K, Kerala 10 to 100; Medium (40); bid Rs 49 to 386"
+ai crm software,product,AI-CRM-PROD,xale.in,xale.in,[708 G4:ai-crm-erp] Product search
+ai powered crm,product,AI-CRM-PROD,xale.in,xale.in,[708 G4:ai-crm-erp] Mostly product; the build intent ('custom ai crm') stays on the CRM pillar's AI features deliverable
+ai crm in india,product,AI-CRM-PROD,xale.in,xale.in,[708 G4:ai-crm-erp] Product search
+ai crm in dubai,product,AI-CRM-PROD-OTHER,none,skip,"[708 G4:ai-crm-erp] Product, Gulf; DDG Arabia-English 8 Oct (sibling UAE capture, 'ai crm dubai'): AI CRM products; no .ae"
+ai crm for real estate,product,AI-CRM-PROD-OTHER,none,skip,[708 G4:ai-crm-erp] Product; A5 (real estate CRM Kerala) could add an AI line
+ai erp,product,AI-ERP-LEARN,/blog/ai-in-erp (C7),post-live,"[708 G4:ai-crm-erp] Product search; C7 is the research answer; no AI ERP of ours (never claim AI runs in ReelsBuddy's ERP); KP 7 Oct: India 100 to 1K, Kerala 10 to 100; Low (12); bid Rs 26 to 172"
+ai erp software,product,AI-ERP-PROD,none,skip,[708 G4:ai-crm-erp] Product
+ai powered erp,product,AI-ERP-LEARN,/blog/ai-in-erp (C7),post-live,[708 G4:ai-crm-erp] Product and learn
+ai erp in india,product,AI-ERP-PROD,none,skip,[708 G4:ai-crm-erp] Product
+ai erp in dubai,product,AI-ERP-PROD,none,skip,"[708 G4:ai-crm-erp] Product, Gulf"
+erp with ai,learn,AI-ERP-LEARN,/blog/ai-in-erp (C7),post-live,[708 G4:ai-crm-erp] C7 owns 'ai in erp'
+ai in erp,learn,AI-ERP-LEARN,/blog/ai-in-erp (C7),post-live,[708 G4:ai-crm-erp] C7's primary
+ai powered crm and erp,hire,AI-CRM-ERP-BUILD,/services/custom-software-development,keep,[708 G4:ai-crm-erp] Founder's phrase; K55 'ai based erp and crm solutions' tracked to show; once in the software intro
+ai powered business software,hire,AI-CRM-ERP-BUILD,/services/custom-software-development,keep,[708 G4:ai-crm-erp] Copy only; expect no data
+ai agent development,hire,AI-KL,/services/ai-automation,keep,[708 G4:ai-crm-erp] KW 1.2 AI page: 'ai agent development company'
+ai agents for business,learn,AI-AGENTS,/blog/ai-agents-for-business (C6),post-live,[708 G4:ai-crm-erp] C6's primary
+generative ai development company,hire,AI-HEAD,none,skip,[708 G4:ai-crm-erp] Global head; no generative AI client build on file
+ai integration services,hire,AI-INTEGRATION,/services/custom-software-development,keep,[708 G4:ai-crm-erp] KW 1.2 software pillar 'ai integration services'; C8 (llm integration) is the how-to
+ai software development company,hire,AI-HEAD,none,watch,[708 G4:ai-crm-erp] National head; Kerala form on the software pillar per KW 1.2 (see AI-KL decision)
+ai solutions company in dubai,hire,AI-UAE,marketlube.ae (gated),ae-gated,"[708 G4:ai-crm-erp] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+ai consulting company in dubai,hire,AI-CONSULT-CO,none,skip,"[708 G4:ai-crm-erp] Consulting firm search, Gulf; the person page owns 'ai consultant in kerala'"
+ai consulting company in india,hire,AI-CONSULT-CO,none,skip,[708 G4:ai-crm-erp] National company search; the person page owns the Kerala person intent
+whatsapp chatbot,product,WA-BOT,/blog/whatsapp-ai-chatbot-business (C3),post-live,[708 G4:ai-crm-erp] Mostly tools (BSP chatbot builders); C3 is the research answer
+whatsapp ai chatbot,learn,WA-BOT,/blog/whatsapp-ai-chatbot-business (C3),post-live,[708 G4:ai-crm-erp] C3's primary family
+whatsapp chatbot development company,hire,AI-KL,/services/ai-automation,keep,"[708 G4:ai-crm-erp] AI page deliverable 'WhatsApp automations, with a person taking over'"
+ai chatbot for business,learn,AI-AGENTS,/blog/ai-agents-for-business (C6),post-live,[708 G4:ai-crm-erp] Mixed tools and learn; C6 linked from the AI page's chatbot FAQ
+ai voice agent,product,AI-VOICE,xale.in,xale.in,[708 G4:ai-crm-erp] Voice-AI tools; Xale's telecaller is the product answer (xale.in/ai-telecaller)
+n8n automation agency,hire,AI-N8N,none,skip,[708 G4:ai-crm-erp] No tools are named until D19; then one FAQ line on the AI page
+business process automation,learn,AI-KL,/services/ai-automation,watch,[708 G4:ai-crm-erp] Mixed learn and software; copy only ('workflow automation' is in the intro)
+workflow automation services,hire,AI-KL,/services/ai-automation,keep,[708 G4:ai-crm-erp] KW 1.2 'ai workflow automation services'
+ai automation company,hire,AI-HEAD,none,watch,[708 G4:ai-crm-erp] National head
+ai automation company in india,hire,AI-IN,none,watch,[708 G4:ai-crm-erp] National head
+ai automation company in dubai,hire,AI-UAE,marketlube.ae (gated),ae-gated,"[708 G4:ai-crm-erp] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+web design dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); short Gulf wording; DDG Arabia-English 8 Oct (sibling UAE capture): 6 of 10 .ae firms (several on exact-match domains) plus DesignRush and Clutch; no .in domain"
+website design dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); short Gulf wording"
+web development dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); short Gulf wording"
+website development dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); short Gulf wording"
+web design uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); short Gulf wording"
+website design uae,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); short Gulf wording"
+web design abu dhabi,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); short Gulf wording; DDG Arabia-English 8 Oct (sibling UAE capture): Abu Dhabi web firms and directories"
+web design sharjah,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); short Gulf wording; DDG Arabia-English 8 Oct (sibling UAE capture): Sharjah web firms"
+web design qatar,hire,WEB-QA,none,skip,[708 G4:web-short-gulf] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); short Gulf wording
+web design doha,hire,WEB-QA,none,skip,[708 G4:web-short-gulf] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); short Gulf wording
+website design qatar,hire,WEB-QA,none,skip,[708 G4:web-short-gulf] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social); short Gulf wording
+web design riyadh,hire,WEB-KSA,none,skip,[708 G4:web-short-gulf] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); short Gulf wording
+web design saudi arabia,hire,WEB-KSA,none,skip,[708 G4:web-short-gulf] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); short Gulf wording
+web design jeddah,hire,WEB-KSA,none,skip,[708 G4:web-short-gulf] Saudi: only with a Saudi entity or trademark (EXECUTION-PLAN 2.5); no Saudi IT proof (Tagus Global is branding); short Gulf wording
+web design oman,hire,WEB-OBK,none,skip,"[708 G4:web-short-gulf] Oman, Bahrain, Kuwait: no market plan and no proof; short Gulf wording"
+web design muscat,hire,WEB-OBK,none,skip,"[708 G4:web-short-gulf] Oman, Bahrain, Kuwait: no market plan and no proof; short Gulf wording; DDG Arabia-English 8 Oct 22:45 (sibling capture): 10 of 10 Muscat firms"
+web design bahrain,hire,WEB-OBK,none,skip,"[708 G4:web-short-gulf] Oman, Bahrain, Kuwait: no market plan and no proof; short Gulf wording"
+web design kuwait,hire,WEB-OBK,none,skip,"[708 G4:web-short-gulf] Oman, Bahrain, Kuwait: no market plan and no proof; short Gulf wording"
+ecommerce website dubai,hire,ECOM-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+shopify developer dubai,hire,ECOM-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); freelancer-leaning"
+wordpress developer dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); freelancer-leaning"
+software company dubai,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-short-gulf] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12); list-browsing; DDG Arabia-English 8 Oct (sibling UAE capture): lists (GoodFirms, F6S, Clutch, DesignRush)"
+erp dubai,product,ERP-PROD-UAE,none,skip,[708 G4:web-short-gulf] Product vendors
+crm dubai,product,CRM-PROD-UAE,none,skip,[708 G4:web-short-gulf] Product vendors
+web development company in gcc,hire,WEB-GCC,none,skip,"[708 G4:web-short-gulf] 'GCC' in India-located searches also means Global Capability Centres; the GCC hub is a marketing page (KW 1.5); DDG Arabia-English 8 Oct 22:45 (sibling capture): GCC agencies, plus a 'GCC companies in India' (Global Capability Centres) database"
+erp software in gcc,product,ERP-PROD-GCC,none,skip,[708 G4:web-short-gulf] 'GCC' in India-located searches also means Global Capability Centres; the GCC hub is a marketing page (KW 1.5); DDG Arabia-English 8 Oct 22:45 (sibling capture) ('erp software gcc'): ERP vendors; one India 'Global Capability Centre' ERP page
+software company in middle east,hire,SW-GCC,none,skip,[708 G4:web-short-gulf] 'GCC' in India-located searches also means Global Capability Centres; the GCC hub is a marketing page (KW 1.5); list SERP; DDG Arabia-English 8 Oct 22:45 (sibling capture): lists
+web development company in middle east,hire,WEB-GCC,none,skip,[708 G4:web-short-gulf] 'GCC' in India-located searches also means Global Capability Centres; the GCC hub is a marketing page (KW 1.5)
+custom web development,hire,WEB-CUSTOM,/services/web-development,section?,[708 G4:web-other] Mixed sites and web apps; same decision as 'custom website development'
+custom web application development,hire,WEBAPP-HEAD,none,watch,[708 G4:web-other] National head; software pillar copy
+web app development company,hire,WEBAPP-HEAD,none,watch,[708 G4:web-other] National head
+web app development,learn,WEBAPP-HEAD,none,skip,[708 G4:web-other] Mixed learn and hire; C10 (pwa vs native app) is the nearest post
+shopify website development,hire,ECOM-HEAD,none,watch,[708 G4:web-other] National head; e-commerce pillar copy
+shopify expert,hire,ECOM-HEAD,none,skip,[708 G4:web-other] Shopify's own Partner directory and freelancers; no Shopify Partner status on file
+wordpress website development,hire,WEB-CMS-HEAD,none,watch,[708 G4:web-other] Web pillar copy
+website maintenance services,hire,WEB-MAINT-HEAD,none,watch,[708 G4:web-other] Localised head; the pillar's AMC deliverable
+website maintenance company in kerala,hire,WEB-MAINT-KL,/services/web-development,keep,[708 G4:web-other] KW 1.2 web row: 'website maintenance company kerala / AMC'; W9 owns the cost question
+website maintenance company in dubai,hire,WEB-MAINT-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-other] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+website redesign services,hire,WEB-REDESIGN,/services/web-development,keep,[708 G4:web-other] Website redesign deliverable; W8 owns 'website redesign seo checklist'
+corporate website development,hire,WEB-CORP,/services/web-development,watch,"[708 G4:web-other] W10 (planned, waits on zajel.com fixes) owns 'corporate website design examples'"
+corporate website development company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-other] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+next.js development company,hire,WEB-STACK,none,watch,[708 G4:web-other] Global head; the pillar's Next.js deliverable; B1 (planned) owns 'next js vs wordpress'
+next.js development company in india,hire,WEB-STACK,none,skip,[708 G4:web-other] National head
+react development company,hire,WEB-STACK,none,skip,[708 G4:web-other] Staffing-style SERP; no React-only proof
+react development company in india,hire,WEB-STACK,none,skip,"[708 G4:web-other] National, staffing-style"
+landing page design,learn,WEB-LANDING,/blog/landing-page-checklist (C14),post-live,"[708 G4:web-other] Templates and tools dominate; C14 supports, no target"
+b2b portal development,hire,PORTAL,/services/custom-software-development,keep,"[708 G4:web-other] Customer and partner portals deliverable; ZAJEL's customs portal (designed, development supported)"
+portal development company,hire,PORTAL,/services/custom-software-development,keep,[708 G4:web-other] KW 1.2 'portal development'
+portal development company in dubai,hire,PORTAL-UAE,marketlube.ae (gated),ae-gated,"[708 G4:web-other] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+customer portal development,hire,PORTAL,/services/custom-software-development,keep,[708 G4:web-other] Deliverable and FAQ 'What is a customer portal?'
+booking system development,hire,PORTAL,/services/custom-software-development,watch,[708 G4:web-other] Internal tools deliverable (bookings); no booking-system proof
+mvp development company,hire,SW-HEAD,none,watch,[708 G4:web-other] Global head; KW 1.2 gives 'mvp development company kerala' to the software pillar
+mvp development company in india,hire,SW-IN,none,skip,[708 G4:web-other] National head
+offshore software development company in india,hire,SW-OFFSHORE,none,section?,"[708 G4:web-other] Gulf and global buyers; C24 owns the how-to. Section or new page only on the SW-OFFSHORE thresholds (UAE volume, 3 Gulf IT proofs); DDG Arabia-English 8 Oct (sibling UAE capture, 'offshore software development company india dubai'): 10 of 10 India-based firms' pages for UAE buyers, 0 .ae: the India-bridge intent is winnable from India"
+software outsourcing company in india,hire,SW-OFFSHORE,none,section?,"[708 G4:web-other] Same intent; DDG Arabia-English 8 Oct (sibling UAE capture, 'outsource web development to india from uae'): 10 of 10 India-based firms' guides and pages, 0 .ae"
+it outsourcing company in india,hire,SW-OFFSHORE,none,skip,[708 G4:web-other] Mixed with BPO and staffing
+dedicated development team india,hire,SW-OFFSHORE,none,skip,[708 G4:web-other] Staff augmentation model: not offered as far as the site says (assumption)
+website development cost in kerala,price,PRICE-WEB-KL,/blog/website-development-cost-kerala (A2),post-live,[708 G4:price] A2's primary; DDG India 8 Oct: 10 of 10 cost guides. Watch: the web pillar's FAQ asks the same question; DDG India 8 Oct (sibling capture): 10 of 10 cost guides (A2's competitors)
+website design cost in kerala,price,PRICE-WEB-KL,/blog/website-development-cost-kerala (A2),post-live,[708 G4:price] Same intent
+website price in kerala,price,PRICE-WEB-KL,/blog/website-development-cost-kerala (A2),post-live,[708 G4:price] Same intent
+website development cost in india,price,PRICE-WEB-KL,/blog/website-development-cost-kerala (A2),post-live,"[708 G4:price] Same intent, national; an India H2 in A2 only if India is a band above Kerala"
+website development cost in dubai,price,PRICE-WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:price] KW 2: AED cost guides are .ae v2; the web pillar's FAQ prints AED 8,000 to 30,000"
+website design cost in dubai,price,PRICE-WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:price] Same; DDG Arabia-English 8 Oct (sibling UAE capture, 'website design cost dubai'): 6 of 10 .ae agency price pages"
+website design price in uae,price,PRICE-WEB-UAE,marketlube.ae (gated),ae-gated,[708 G4:price] Same
+ecommerce website development cost in india,price,PRICE-ECOM,/blog/website-development-cost-kerala (A2),post?,[708 G4:price] A2 answers it in one FAQ today; a dedicated post if India shows 100 to 1K+
+ecommerce website development cost in dubai,price,PRICE-WEB-UAE,marketlube.ae (gated),ae-gated,[708 G4:price] Same as other AED cost intents
+web application development cost,price,PRICE-SW,/blog/custom-software-development-cost-india (B11),post-live,[708 G4:price] B11 covers portals and internal tools
+custom software development cost,price,PRICE-SW,/blog/custom-software-development-cost-india (B11),post-live,[708 G4:price] B11's primary; 24a-11 adds a cost FAQ on the pillar linking it
+erp software price in india,price,PRICE-ERP-PRODUCT,/blog/custom-erp-vs-odoo-zoho (B14),post-live,"[708 G4:price] Product price research; B14's 'What do Odoo, Zoho and Tally cost in 2026?'"
+erp software price in uae,price,PRICE-ERP-PRODUCT-GULF,none,skip,"[708 G4:price] Product price, Gulf"
+erp implementation cost,price,PRICE-ERP-BUILD,/blog/custom-software-development-cost-india (B11),post-live,[708 G4:price] B11 prints an ERP range; B14 the three-year comparison
+crm software price in india,price,PRICE-CRM-PRODUCT,xale.in,xale.in,[708 G4:price] Product price; A6 (zoho vs custom) compares Zoho's
+crm development cost,price,PRICE-CRM-BUILD,/blog/custom-software-development-cost-india (B11),post-live,[708 G4:price] B11 FAQ 'How much does a custom CRM cost in India?'; a CRM cost post only if 100 to 1K+
+mobile app development cost in india,price,PRICE-APP,none,post?,[708 G4:price] Likely large; a post needs a first-party element and honest framing while the app page is gated (D22)
+mobile app development cost in dubai,price,PRICE-APP-UAE,marketlube.ae (gated),ae-gated,[708 G4:price] AED cost intent
+ai chatbot development cost,price,PRICE-AI,/blog/ai-automation-cost-india (N3),post-live,[708 G4:price] N3 lists 'ai chatbot development cost in india'
+web design company near me,hire,NEAR-ME-WEB,Business Profile + /web-design-company-calicut,gbp,[708 G4:near-best] Local pack; profile category 'Web Designer' is set
+website developers near me,hire,NEAR-ME-WEB,Business Profile + /web-design-company-calicut,gbp,[708 G4:near-best] Local pack
+software company near me,hire,NEAR-ME-SW,Business Profile,gbp,"[708 G4:near-best] D3: add the 'Software company' category (recommended, not done)"
+it company near me,job,NEAR-ME-IT,none,skip,[708 G4:near-best] Mostly job seekers (assumption)
+best web design company in kerala,hire,WEB-KL,/services/web-development,keep+24a,[708 G4:near-best] KW 0 rule 1: singular best is the money page; never 'best' in a title or H1 (24a-5's choosing FAQ answers it)
+best website development company in kerala,hire,WEB-KL,/services/web-development,keep+24a,[708 G4:near-best] Same rule
+best software company in kerala,hire,SW-KL,/services/custom-software-development,keep,[708 G4:near-best] Rule 1 says the pillar; C11's H2 quotes the phrase: watch which URL Google shows
+best web design company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:near-best] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+best web development company in dubai,hire,WEB-UAE,marketlube.ae (gated),ae-gated,"[708 G4:near-best] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+best software company in dubai,hire,SW-UAE,marketlube.ae (gated),ae-gated,"[708 G4:near-best] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+best erp software in uae,product,BEST-PRODUCT,none,skip,[708 G4:near-best] Product listicles (KW 3: 'best crm software')
+best crm software in uae,product,BEST-PRODUCT,none,skip,[708 G4:near-best] Product listicles; xale.in's call for its niches
+best erp software in india,product,BEST-PRODUCT,none,skip,[708 G4:near-best] Product listicles (KW 3: 'best crm software')
+best crm software in india,product,BEST-PRODUCT,none,skip,[708 G4:near-best] Product listicles; xale.in's call for its niches
+best erp software for small business,product,BEST-PRODUCT,none,skip,[708 G4:near-best] Product listicles (KW 3: 'best crm software')
+erp system,learn,ERP-PROD-HEAD,none,skip,[708 G4:erp-niche] Definitions and vendors
+erp consultants,hire,ERP-PARTNER,none,skip,[708 G4:erp-niche] Implementation consultants for packaged ERPs
+erp consultants in dubai,hire,ERP-PARTNER,none,skip,"[708 G4:erp-niche] Gulf, partner-led"
+cloud erp,product,ERP-PROD-HEAD,none,skip,[708 G4:erp-niche] Product
+cloud erp software in uae,product,ERP-PROD-UAE,none,skip,[708 G4:erp-niche] Product
+erp for small business,product,ERP-SMB,/blog/custom-erp-vs-odoo-zoho (B14),post-live,[708 G4:erp-niche] B14 is the build-or-buy answer; no target
+erp software for trading company,product,ERP-INDUSTRY,none,skip,[708 G4:erp-niche] Industry ERP products; no ERP proof in this industry
+erp software for trading company in uae,product,ERP-INDUSTRY,none,skip,[708 G4:erp-niche] Industry ERP products; no ERP proof in this industry
+erp for manufacturing,product,ERP-INDUSTRY,none,skip,[708 G4:erp-niche] Industry ERP products; no ERP proof in this industry
+erp for construction company,product,ERP-INDUSTRY,none,skip,[708 G4:erp-niche] Industry ERP products; no ERP proof in this industry
+erp for construction company in dubai,product,ERP-INDUSTRY,none,skip,[708 G4:erp-niche] Industry ERP products; no ERP proof in this industry
+erp for real estate,product,ERP-INDUSTRY,none,skip,[708 G4:erp-niche] Industry ERP products; no ERP proof in this industry
+school erp software,product,IND-EDU-SW,none,skip,"[708 G4:erp-niche] School software products; xale.in covers school admissions CRM, not ERP"
+school erp software in kerala,product,IND-EDU-SW,none,skip,"[708 G4:erp-niche] School software products; xale.in covers school admissions CRM, not ERP"
+erp for retail,product,ERP-INDUSTRY,none,skip,[708 G4:erp-niche] Industry ERP products; no ERP proof in this industry
+erp for logistics company,product,ERP-INDUSTRY,none,skip,[708 G4:erp-niche] Industry ERP products; no ERP proof in this industry
+erp for distribution company,product,ERP-INDUSTRY,none,skip,[708 G4:erp-niche] Industry ERP products; no ERP proof in this industry
+inventory management software,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+inventory management software in dubai,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+inventory management software in kerala,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+billing software,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+billing software in kerala,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+billing software in dubai,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+accounting software in uae,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+accounting software in kerala,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+hr and payroll software,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+payroll software in uae,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+odoo erp,brand,BRAND,none,skip,[708 G4:erp-niche] Odoo's brand
+odoo partner in dubai,hire,PARTNER,none,skip,"[708 G4:erp-niche] Partner status not held; DDG Arabia-English 8 Oct (sibling UAE capture, 'odoo partner dubai'): Odoo's directory and Odoo partners"
+odoo partner in kerala,hire,PARTNER,none,skip,[708 G4:erp-niche] Partner status not held
+odoo development company,hire,PARTNER,none,skip,[708 G4:erp-niche] Odoo customisation: not offered on the site (founder question)
+sap business one partner in dubai,hire,PARTNER,none,skip,[708 G4:erp-niche] Partner status not held
+zatca e-invoicing software,product,EINVOICE-KSA,none,skip,[708 G4:erp-niche] Saudi compliance software; C23 covers the UAE only; DDG Arabia-English 8 Oct 22:45 (sibling capture): zatca.gov.sa (x2) and e-invoicing vendors
+e-invoicing software in saudi arabia,product,EINVOICE-KSA,none,skip,[708 G4:erp-niche] Same
+uae e-invoicing software,product,EINVOICE-UAE,/blog/uae-e-invoicing (C23),post-live,"[708 G4:erp-niche] C23's 'What must your ERP, CRM or custom software change?' answers it; no target; DDG Arabia-English 8 Oct (sibling UAE capture): software listicles, tax.gov.ae, e-invoicing vendors"
+e-invoicing uae,learn,EINVOICE-UAE,/blog/uae-e-invoicing (C23),post-live,[708 G4:erp-niche] C23's family ('uae e invoicing timeline')
+vat accounting software uae,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+corporate tax software uae,product,BIZ-SW-PROD,none,skip,"[708 G4:erp-niche] Packaged business software (Tally, Zoho Books, QuickBooks and similar)"
+custom crm software,hire,CRM-HEAD,none,watch,[708 G4:crm-niche] Pillar copy
+crm for small business,product,CRM-SMB,/blog/zoho-crm-vs-custom-crm (A6),post-live,[708 G4:crm-niche] Product; A6 answers build or buy
+real estate crm,product,CRM-RE,/blog/real-estate-crm-kerala (A5),post-live,[708 G4:crm-niche] Product; A5 owns 'real estate crm kerala'. Watch: the CRM pillar's real estate FAQ
+real estate crm dubai,product,CRM-RE-GULF,none,skip,"[708 G4:crm-niche] Product, Gulf; A15 (Dubai real estate leads) is related; DDG Arabia-English 8 Oct (sibling UAE capture): real estate CRM products"
+crm for real estate,product,CRM-RE,/blog/real-estate-crm-kerala (A5),post-live,[708 G4:crm-niche] A5 FAQ 'What is the best CRM for real estate in Kerala?'
+education crm,product,CRM-EDU,xale.in,xale.in,[708 G4:crm-niche] Education CRM belongs to xale.in (KW 1.4; push 23 spec: never 'crm' in an education title)
+crm for schools,product,CRM-EDU,xale.in,xale.in,[708 G4:crm-niche] Education CRM belongs to xale.in (KW 1.4; push 23 spec: never 'crm' in an education title)
+study abroad crm,product,CRM-EDU,xale.in,xale.in,[708 G4:crm-niche] Education CRM belongs to xale.in (KW 1.4; push 23 spec: never 'crm' in an education title)
+crm for travel agency,product,CRM-PROD-HEAD,none,skip,[708 G4:crm-niche] Product; no travel proof
+whatsapp crm,learn,CRM-WA,/blog/whatsapp-crm-guide (A4),post-live,[708 G4:crm-niche] A4 owns the informational; the pillar's 'WhatsApp CRM' deliverable is the hire side
+whatsapp business api provider,product,WA-BSP,none,skip,"[708 G4:crm-niche] Meta's BSPs (Gupshup, WATI and similar); we are not a BSP"
+whatsapp business api provider in dubai,product,WA-BSP,none,skip,"[708 G4:crm-niche] Same, Gulf"
+lead management software,product,CRM-PROD-HEAD,none,skip,[708 G4:crm-niche] KW 3 skip; the pillar's 'Lead management software' deliverable stays copy
+sales crm,product,CRM-PROD-HEAD,none,skip,[708 G4:crm-niche] Product
+zoho crm implementation,hire,CRM-KL,/services/crm-development,keep,[708 G4:crm-niche] Pillar FAQ says Zoho or HubSpot may be the better answer and we can set them up; no partner claim
+zoho partner in dubai,hire,PARTNER,none,skip,[708 G4:crm-niche] Partner status not held
+zoho partner in kerala,hire,PARTNER,none,skip,[708 G4:crm-niche] Partner status not held
+hubspot partner in dubai,hire,PARTNER,none,skip,[708 G4:crm-niche] Partner status not held
+salesforce partner in dubai,hire,PARTNER,none,skip,[708 G4:crm-niche] Partner status not held
+crm consultant in dubai,hire,CRM-UAE,marketlube.ae (gated),ae-gated,"[708 G4:crm-niche] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+app development company,hire,APP-HEAD,none,watch,[708 G4:apps] Localised head
+app development company in dubai,hire,APP-UAE,marketlube.ae (gated),ae-gated,"[708 G4:apps] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+app development company in kerala,hire,APP-KL,/services/app-development (noindex),page-gated,[708 G4:apps] Same intent as 'mobile app development company in kerala' (D22)
+flutter app development company,hire,APP-TECH,none,skip,[708 G4:apps] Global head
+flutter app development company in india,hire,APP-TECH,none,skip,[708 G4:apps] National head
+android app development company,hire,APP-TECH,none,skip,[708 G4:apps] National or global head
+ios app development company,hire,APP-TECH,none,skip,[708 G4:apps] National or global head
+app developers in dubai,hire,APP-UAE,marketlube.ae (gated),ae-gated,"[708 G4:apps] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+mobile app developers in kerala,hire,APP-KL,/services/app-development (noindex),page-gated,[708 G4:apps] Same intent
+it companies in kerala,job,JOB-LIST,none,skip,[708 G4:it-other] KW 3 skip: lists and job seekers (IT parks are employers' addresses)
+it companies in calicut,job,JOB-LIST,none,skip,[708 G4:it-other] KW 3 skip: lists and job seekers (IT parks are employers' addresses)
+it companies in kochi,job,JOB-LIST,none,skip,[708 G4:it-other] KW 3 skip: lists and job seekers (IT parks are employers' addresses)
+software companies in kerala,job,JOB-LIST,none,skip,[708 G4:it-other] KW 3 skip: lists and job seekers (IT parks are employers' addresses)
+software companies in calicut,job,JOB-LIST,none,skip,[708 G4:it-other] KW 3 skip: lists and job seekers (IT parks are employers' addresses)
+software companies in kochi,job,JOB-LIST,none,skip,[708 G4:it-other] KW 3 skip: lists and job seekers (IT parks are employers' addresses)
+software development company in infopark,job,JOB-LIST,none,skip,[708 G4:it-other] KW 3 skip: lists and job seekers (IT parks are employers' addresses)
+software companies in technopark,job,JOB-LIST,none,skip,[708 G4:it-other] KW 3 skip: lists and job seekers (IT parks are employers' addresses)
+it companies in cyberpark calicut,job,JOB-LIST,none,skip,[708 G4:it-other] KW 3 skip: lists and job seekers (IT parks are employers' addresses)
+it solutions company,hire,ITCO-HEAD,none,skip,[708 G4:it-other] Too broad
+it solutions company in dubai,hire,IT-SVC-UAE,marketlube.ae (gated),ae-gated,"[708 G4:it-other] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+it solutions company in qatar,hire,IT-SVC-QA,none,skip,[708 G4:it-other] Qatar: a section on .ae only after a second Doha proof (EXECUTION-PLAN 2.5); no Qatar IT proof (Blaze is social)
+it consulting company in dubai,hire,IT-CONSULT-UAE,none,skip,[708 G4:it-other] Consulting; no proof
+google workspace partner,hire,PARTNER,none,skip,[708 G4:it-other] Reseller status not held; the IT support page says we set up Workspace (Evergreen)
+google workspace partner in dubai,hire,PARTNER,none,skip,[708 G4:it-other] Same
+microsoft 365 partner in dubai,hire,PARTNER,none,skip,[708 G4:it-other] Same
+cloud migration services,hire,IT-CLOUD,none,skip,[708 G4:it-other] No cloud migration proof
+digital transformation services,hire,DX,none,skip,[708 G4:it-other] Consultancy SERP
+ui ux design agency,hire,UIUX-HEAD,none,watch,[708 G4:it-other] Localised head
+ui ux design agency in dubai,hire,UIUX-UAE,marketlube.ae (gated),ae-gated,"[708 G4:it-other] KW 0 rule 4: Dubai service intents belong to marketlube.ae; on .in one sentence, never an H2. Gulf IT proof on file: ZAJEL only (written OK = ask 12)"
+product design agency in dubai,hire,PRODUCT-DESIGN-UAE,none,skip,[708 G4:it-other] Mixed industrial and digital product design
+logistics software,product,IND-LOGISTICS-SW,none,skip,"[708 G4:industry-software] Product; W7 (logistics website design, planned) covers sites, not software"
+logistics software in dubai,product,IND-LOGISTICS-SW,none,skip,"[708 G4:industry-software] Product; W7 (logistics website design, planned) covers sites, not software"
+courier management software,product,IND-LOGISTICS-SW,none,skip,"[708 G4:industry-software] Product; W7 (logistics website design, planned) covers sites, not software; DDG Arabia-English 8 Oct (sibling UAE capture, 'courier management software uae'): courier software products"
+delivery management software,product,IND-LOGISTICS-SW,none,skip,"[708 G4:industry-software] Product; W7 (logistics website design, planned) covers sites, not software"
+freight forwarding software,product,IND-LOGISTICS-SW,none,skip,"[708 G4:industry-software] Product; W7 (logistics website design, planned) covers sites, not software"
+customs clearance software,product,IND-LOGISTICS-SW,none,watch,"[708 G4:industry-software] Product, but our nearest proof is ZAJEL's Dubai Customs portal (designed, development supported): a post only if UAE shows 100 to 1K+ and ZAJEL's written OK (ask 12); DDG Arabia-English 8 Oct (sibling UAE capture, 'customs clearance software uae'): dubaicustoms.gov.ae and logistics firms (navigational and product)"
+school management software,product,IND-EDU-SW,none,skip,[708 G4:industry-software] School software products
+school management software in kerala,product,IND-EDU-SW,none,skip,[708 G4:industry-software] School software products
+school management software in uae,product,IND-EDU-SW,none,skip,[708 G4:industry-software] School software products
+learning management system development,hire,IND-LMS,none,skip,[708 G4:industry-software] Custom LMS build; no LMS proof
+lms development company,hire,IND-LMS,none,skip,[708 G4:industry-software] No LMS proof
+hospital management software,product,IND-HEALTH-SW,none,skip,[708 G4:industry-software] Health software products; healthcare page gated (0 projects)
+hospital management software in kerala,product,IND-HEALTH-SW,none,skip,[708 G4:industry-software] Health software products; healthcare page gated (0 projects)
+property management software in dubai,product,IND-RE-SW,none,skip,"[708 G4:industry-software] Product, Gulf"
+real estate software dubai,product,IND-RE-SW,none,skip,"[708 G4:industry-software] Product, Gulf"
+restaurant pos software,product,IND-POS,none,skip,[708 G4:industry-software] POS products
+pos software in dubai,product,IND-POS,none,skip,[708 G4:industry-software] POS products
+pos software in kerala,product,IND-POS,none,skip,[708 G4:industry-software] POS products
+booking software for clinics,product,IND-HEALTH-SW,none,skip,[708 G4:industry-software] Health software products; healthcare page gated (0 projects)
+ai automation company in kerala,hire,AI-KL,/services/ai-automation,keep,[7Oct-B] KP 7 Oct: no data in India or Kerala; the AI page's primary (K50)
+ai workflow automation agency,hire,AI-KL,/services/ai-automation,keep,"[7Oct-B] KP 7 Oct: India 10 to 100, Kerala 10 to 100; Low (19); bid Rs 35 to 101"
+ai consultant in kerala,hire,AI-CONSULT-KL,/people/althameem-ali (push 22 title),keep+22,"[7Oct-B] KP 7 Oct: no data; push 22 title 'AI Consultant & SEO Expert in Kerala: Althameem Ali, Calicut'"
+education marketing software,product,CRM-EDU,xale.in,xale.in,"[7Oct-D] India 10 to 100, Kerala 0 to 10; tool search"
+higher education marketing software,product,CRM-EDU,xale.in,xale.in,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+higher ed marketing software,product,CRM-EDU,xale.in,xale.in,"[7Oct-D] India 0 to 10, Kerala no data"
+higher education marketing technology,product,EDU-MARTECH,none,skip,"[7Oct-D] India 0 to 10, Kerala no data"
+edtech marketing platform,product,EDU-MARTECH,none,skip,"[7Oct-D] India 10 to 100, Kerala no data"
+hubspot for education,brand,BRAND,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+hubspot for higher education,brand,BRAND,none,skip,"[7Oct-D] India 10 to 100, Kerala 0 to 10"
+marketing ai institute,brand,BRAND,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100 (a course brand)"
+ai marketing institute,brand,BRAND,none,skip,[7Oct-D] pooled with 'marketing ai institute'
+lms digitalacademy360 com,brand,BRAND,none,skip,[7Oct-D] 0 to 10
+salesforce marketing cloud training institute,student,STUDENT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+btech jobs for freshers,job,JOB-IT,none,skip,"[7Oct-D] India 1K to 10K, Kerala 10 to 100"
+btech it jobs for freshers,job,JOB-IT,none,skip,"[7Oct-D] India 100 to 1K, Kerala 10 to 100"
+jobs for b tech computer science freshers,job,JOB-IT,none,skip,"[7Oct-D] India 100 to 1K, Kerala 10 to 100"
+jobs for bca students,job,JOB-IT,none,skip,"[7Oct-D] India 100 to 1K, Kerala 10 to 100"
+jobs for bca graduates,job,JOB-IT,none,skip,"[7Oct-D] India 100 to 1K, Kerala 10 to 100"
+information technology graduate jobs,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+technology graduate jobs,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+it campus recruitment,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 0 to 10"
+off campus it jobs for freshers,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+jobs for btech it graduates,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+it jobs for bcom graduates,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+jobs for bcom graduates in it companies,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+it jobs for bca freshers,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+job for computer science graduate freshers,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+computer engineering graduate jobs,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 0 to 10"
+data science graduate jobs,job,JOB-IT,none,skip,"[7Oct-D] India 10 to 100, Kerala 10 to 100"
+bespoke website design dubai,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U maybe
+bespoke web development dubai,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U maybe
+bespoke software uae,hire,SW-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U maybe
+custom website design dubai,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U likely
+website design services dubai,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U likely
+web development services uae,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U likely
+web design agency abu dhabi,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U likely
+web design company in ajman,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U maybe
+web design company in ras al khaimah,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U maybe
+web design company in al ain,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U maybe
+web designers in dubai,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U likely
+website designers in dubai,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U likely
+software house in dubai,hire,SW-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U maybe
+software development firm in dubai,hire,SW-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U likely
+software solutions company in dubai,hire,SW-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U maybe
+software developers in dubai,hire,SW-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U likely
+it companies in dubai,job,JOB-LIST,none,round-2,[R2 B] Discover: S2U likely (sizes the list and job pool)
+digital solutions company in dubai,hire,SW-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: no
+website design packages dubai,price,PRICE-WEB-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U likely
+website design packages uae,price,PRICE-WEB-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U likely
+how much does a website cost in dubai,price,PRICE-WEB-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U maybe
+ecommerce website cost in uae,price,PRICE-WEB-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U likely
+shopify agency dubai,hire,ECOM-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U likely
+woocommerce developer dubai,hire,ECOM-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U maybe
+arabic website design dubai,hire,WEB-UAE,marketlube.ae (gated),round-2,[R2 A] Discover: S1U maybe; C25 owns 'arabic website design' on .in
+bilingual website design uae,learn,WEB-ARABIC,/blog/arabic-english-website-design (C25),round-2,[R2 B] Discover: no
+arabic english website development,hire,WEB-ARABIC,/blog/arabic-english-website-design (C25),round-2,[R2 B] Discover: no
+mobile application development company in dubai,hire,APP-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U likely
+app development company abu dhabi,hire,APP-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S1U likely
+it amc dubai,hire,IT-SUP-UAE,/services/it-support,round-2,[R2 A] Discover: S2U maybe ('it services' seed); IT AMC is common Gulf wording
+it amc services in uae,hire,IT-SUP-UAE,/services/it-support,round-2,[R2 A] Discover: S2U maybe
+it support services dubai,hire,IT-SUP-UAE,/services/it-support,round-2,[R2 A] Discover: S2U likely
+it maintenance company dubai,hire,IT-SUP-UAE,/services/it-support,round-2,[R2 B] Discover: S2U maybe
+erp companies in dubai,product,ERP-PROD-UAE,none,round-2,[R2 B] Discover: S2U likely
+erp providers in uae,product,ERP-PROD-UAE,none,round-2,[R2 B] Discover: S2U likely
+erp system uae,product,ERP-PROD-UAE,none,round-2,[R2 B] Discover: S2U likely
+odoo dubai,brand,PARTNER,none,round-2,[R2 B] Discover: S2U likely (seed 'odoo')
+odoo customization dubai,hire,PARTNER,none,round-2,[R2 B] Discover: S2U maybe
+tally prime uae,brand,BIZ-SW-PROD,none,round-2,[R2 B] Discover: S2U maybe
+erp for contracting company dubai,product,ERP-INDUSTRY,none,round-2,[R2 B] Discover: no
+crm system dubai,product,CRM-PROD-UAE,none,round-2,[R2 B] Discover: S2U likely
+crm for real estate uae,product,CRM-RE-GULF,none,round-2,[R2 B] Discover: S2U likely
+whatsapp crm dubai,product,CRM-WA-GULF,none,round-2,[R2 B] Discover: no
+peppol uae,learn,EINVOICE-UAE,/blog/uae-e-invoicing (C23),round-2,[R2 A] Discover: no; tests C23's reach
+uae e-invoicing accredited service provider,learn,EINVOICE-UAE,/blog/uae-e-invoicing (C23),round-2,[R2 A] Discover: no
+zatca phase 2 integration,hire,EINVOICE-KSA,none,round-2,"[R2 B] Discover: S2G maybe; integration work a custom-software team can do, no proof on file"
+zatca api integration,hire,EINVOICE-KSA,none,round-2,[R2 B] Discover: no
+ai company in dubai,hire,AI-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S2U likely
+ai chatbot dubai,hire,AI-UAE,marketlube.ae (gated),round-2,[R2 B] Discover: S2U likely
+arabic ai chatbot,hire,AI-ARABIC,none,round-2,[R2 A] Discover: S2U maybe; no Arabic AI proof (Xale AI is Malayalam and English)
+software development company in india for uae,hire,SW-OFFSHORE,none,round-2,[R2 A] Discover: no; the India-bridge test
+indian software company in dubai,hire,SW-OFFSHORE,none,round-2,[R2 A] Discover: no
+hire developers in india,hire,SW-OFFSHORE,none,round-2,[R2 A] Discover: no
+offshore development center in kerala,hire,SW-OFFSHORE,none,round-2,[R2 A] Discover: no
+outsource web development to india,learn,OUTSOURCE-LEARN,/blog/outsource-software-development-india-uae (C24),round-2,[R2 A] Discover: no
+outsource app development to india,learn,OUTSOURCE-LEARN,/blog/outsource-software-development-india-uae (C24),round-2,[R2 B] Discover: no
+web design company in dammam,hire,WEB-KSA,none,round-2,[R2 B] Discover: S1G maybe
+web design company in manama,hire,WEB-OBK,none,round-2,[R2 B] Discover: S1G maybe
+typing centre software,product,IND-GULF-SW,none,round-2,[R2 B] Discover: no
+manpower recruitment software,product,IND-GULF-SW,none,round-2,[R2 B] Discover: no
+car rental software dubai,product,IND-GULF-SW,none,round-2,[R2 B] Discover: no
+fleet management software uae,product,IND-LOGISTICS-SW,none,round-2,[R2 B] Discover: no
+warehouse management system uae,product,IND-LOGISTICS-SW,none,round-2,[R2 B] Discover: no
+customs declaration software,product,IND-LOGISTICS-SW,none,round-2,[R2 A] Discover: no; ZAJEL-adjacent
+website making company in kerala,hire,WEB-KL,/services/web-development,round-2,[R2 A] Discover: S1K maybe ('website making' is Indian wording)
+website making cost in kerala,price,PRICE-WEB-KL,/blog/website-development-cost-kerala (A2),round-2,[R2 A] Discover: S1K maybe
+website designers in kerala,hire,WEB-KL,/services/web-development,round-2,[R2 A] Discover: S1K likely
+web designers in calicut,hire,WEB-CLT,/web-design-company-calicut,round-2,[R2 A] Discover: S1K likely (KW 1.3 lists it)
+website designing company in calicut,hire,WEB-CLT,/web-design-company-calicut,round-2,[R2 A] Discover: S1K likely
+website designing company in kochi,hire,WEB-KOCHI,none,round-2,[R2 B] Discover: S1K likely
+web development in kerala,hire,WEB-KL,/services/web-development,round-2,[R2 B] Discover: S1K likely
+website creation company in kerala,hire,WEB-KL,/services/web-development,round-2,[R2 B] Discover: S1K maybe
+website company in kerala,hire,WEB-KL,/services/web-development,round-2,[R2 B] Discover: S1K maybe
+cms website development company in calicut,hire,WEB-CLT,/web-design-company-calicut,round-2,[R2 B] Discover: no (KW 1.3 lists it)
+web design company in malappuram,hire,WEB-MLP,none,round-2,[R2 A] Discover: S1K maybe; Malappuram is KW 1.5's most promising next geo (gated on 3 clients)
+website development company in malappuram,hire,WEB-MLP,none,round-2,[R2 A] Discover: S1K maybe
+web design company in kannur,hire,WEB-KL-OTHER,none,round-2,[R2 B] Discover: S1K maybe
+web design company in thrissur,hire,WEB-KL-OTHER,none,round-2,[R2 B] Discover: S1K maybe
+web design company in kottayam,hire,WEB-KL-OTHER,none,round-2,[R2 B] Discover: S1K maybe
+dynamic website development company in kerala,hire,WEB-KL,/services/web-development,round-2,[R2 B] Discover: S1K maybe
+school website design,hire,IND-EDU-WEB,/industries/education,round-2,[R2 A] Discover: S1K maybe; KW 1.4: the education hub owns school and college website design
+real estate website design,hire,IND-RE-WEB,/industries/real-estate,round-2,[R2 B] Discover: S1K maybe; KW 1.4 real estate H2
+hospital website design,hire,IND-HEALTH-WEB,none,round-2,[R2 B] Discover: S1K maybe; healthcare page gated
+online store development kerala,hire,ECOM-KL,/services/ecommerce-development,round-2,[R2 B] Discover: S1K likely
+shopify store development,hire,ECOM-HEAD,none,round-2,[R2 B] Discover: S1I likely
+woocommerce development company in kerala,hire,ECOM-KL,/services/ecommerce-development,round-2,[R2 B] Discover: S1K maybe
+ecommerce website cost in kerala,price,PRICE-WEB-KL,/blog/website-development-cost-kerala (A2),round-2,[R2 A] Discover: S1K likely
+software development in kerala,hire,SW-KL,/services/custom-software-development,round-2,[R2 B] Discover: S1K likely
+software developers in kerala,hire,SW-KL,/services/custom-software-development,round-2,[R2 B] Discover: S1K likely (job mix)
+software company in kozhikode,job,JOB-LIST,none,round-2,[R2 B] Discover: S1K likely
+erp companies in kerala,product,ERP-PROD-KL,none,round-2,[R2 B] Discover: S2K likely
+erp developers in kerala,hire,ERP-KL,/services/custom-software-development,round-2,[R2 B] Discover: S2K maybe
+odoo partner in kochi,hire,PARTNER,none,round-2,[R2 B] Discover: S2K likely
+lead management system kerala,product,CRM-PROD-KL,xale.in,round-2,[R2 B] Discover: S2K maybe
+telecalling crm,product,AI-VOICE,xale.in,round-2,[R2 A] Discover: S2I maybe; Xale's telecaller angle
+crm for clinics,product,CRM-PROD-HEAD,none,round-2,[R2 B] Discover: S2I maybe; the CRM pillar mentions appointment flows for clinics
+crm for builders,product,CRM-RE,/blog/real-estate-crm-kerala (A5),round-2,[R2 B] Discover: S2I maybe
+ai company in kerala,hire,AI-KL,/services/ai-automation,round-2,[R2 A] Discover: S2K likely (list and job mix)
+ai solutions kerala,hire,AI-KL,/services/ai-automation,round-2,[R2 B] Discover: S2K maybe
+ai chatbot kerala,hire,AI-KL,/services/ai-automation,round-2,[R2 B] Discover: S2K maybe
+malayalam ai chatbot,hire,AI-KL,/services/ai-automation,round-2,"[R2 A] Discover: no; Xale AI speaks Malayalam (xale.in), a differentiator"
+malayalam voice bot,hire,AI-KL,/services/ai-automation,round-2,[R2 A] Discover: no
+whatsapp automation,hire,AI-KL,/services/ai-automation,round-2,[R2 A] Discover: S2I likely; KW 1.2 'whatsapp automation services'
+whatsapp automation kerala,hire,AI-KL,/services/ai-automation,round-2,[R2 B] Discover: S2K maybe
+ai calling agent,product,AI-VOICE,xale.in,round-2,[R2 B] Discover: S2I maybe
+ai telecaller,product,AI-VOICE,xale.in,round-2,[R2 B] Discover: no; xale.in/ai-telecaller
+chatgpt integration,hire,AI-INTEGRATION,/services/custom-software-development,round-2,[R2 A] Discover: S2I maybe; C8 (llm integration) is the how-to
+chatgpt integration in crm,hire,AI-CRM-BUILD,/services/crm-development,round-2,[R2 B] Discover: no
+custom gpt for business,hire,AI-INTEGRATION,/services/custom-software-development,round-2,[R2 B] Discover: no
+ai assistant for business,product,AI-AGENTS,/blog/ai-agents-for-business (C6),round-2,[R2 B] Discover: S2I likely
+app developers in calicut,hire,APP-KL,/services/app-development (noindex),round-2,[R2 B] Discover: S1K likely
+android app development company in kerala,hire,APP-KL,/services/app-development (noindex),round-2,[R2 B] Discover: S1K likely
+it support services in kerala,hire,IT-KL,/services/it-support,round-2,[R2 A] Discover: S2K maybe; the IT page's primary wording (KW 1.2)
+it amc kerala,hire,IT-KL,/services/it-support,round-2,[R2 A] Discover: S2K maybe; the IT page's AMC FAQ
+computer amc calicut,hire,IT-KL,/services/it-support,round-2,[R2 B] Discover: no
+google workspace setup,hire,IT-KL,/services/it-support,round-2,[R2 B] Discover: no
+email migration services,hire,IT-HEAD,none,round-2,[R2 B] Discover: no
+website development charges in kerala,price,PRICE-WEB-KL,/blog/website-development-cost-kerala (A2),round-2,[R2 A] Discover: S1K maybe
+website design charges,price,PRICE-WEB-KL,/blog/website-development-cost-kerala (A2),round-2,[R2 B] Discover: S1I likely
+how much does a website cost in india,price,PRICE-WEB-KL,/blog/website-development-cost-kerala (A2),round-2,[R2 A] Discover: S1I likely
+shopify store cost in india,price,PRICE-ECOM,/blog/website-development-cost-kerala (A2),round-2,[R2 B] Discover: S1I maybe; A2 has a Shopify running-cost H3
+crm cost in india,price,PRICE-CRM-BUILD,/blog/custom-software-development-cost-india (B11),round-2,[R2 A] Discover: S2I likely; ambiguous (product prices or a build)
+erp cost in india,price,PRICE-ERP-PRODUCT,/blog/custom-erp-vs-odoo-zoho (B14),round-2,[R2 A] Discover: S2I likely
+custom erp cost,price,PRICE-ERP-BUILD,/blog/custom-software-development-cost-india (B11),round-2,[R2 A] Discover: S2I maybe
+odoo implementation cost in india,price,PRICE-ERP-PRODUCT,/blog/custom-erp-vs-odoo-zoho (B14),round-2,[R2 B] Discover: S2I likely
+app development cost in kerala,price,PRICE-APP,none,round-2,[R2 A] Discover: S1K likely; the gated app page's FAQ asks it
+ui ux design cost in india,price,PRICE-UIUX,none,round-2,[R2 B] Discover: S1I maybe; the UI/UX page has a cost FAQ
+website maintenance cost in kerala,price,PRICE-WEB-MAINT,/blog/website-maintenance-cost-india (W9),round-2,[R2 B] Discover: S1K maybe
+whatsapp chatbot price,price,PRICE-AI,/blog/ai-automation-cost-india (N3),round-2,[R2 B] Discover: S2I maybe
+best crm software,product,BEST-PRODUCT,none,round-2,[R2 B] Discover: S2I likely
+crm software for small business in india,product,CRM-PROD-IN,xale.in,round-2,[R2 B] Discover: S2I likely
+free crm software,product,CRM-PROD-HEAD,none,round-2,[R2 B] Discover: S2I likely
+erp software for small business in india,product,ERP-PROD-IN,none,round-2,[R2 B] Discover: S2I likely
+zoho crm,brand,BRAND,none,round-2,[R2 B] Discover: S2I likely
+tally erp,brand,BRAND,none,round-2,[R2 B] Discover: S2I likely
+erpnext,brand,BRAND,none,round-2,[R2 B] Discover: S2I maybe
+leadsquared,brand,BRAND,none,round-2,[R2 B] Discover: S2I maybe
+odoo pricing,price,PRICE-ERP-PRODUCT,/blog/custom-erp-vs-odoo-zoho (B14),round-2,[R2 B] Discover: S2I likely
+zoho crm pricing,price,PRICE-CRM-ZOHO,/blog/zoho-crm-vs-custom-crm (A6),round-2,[R2 B] Discover: S2I likely
+custom ai crm,hire,AI-CRM-BUILD,/services/crm-development,round-2,[R2 A] Discover: S2I maybe; KW 1.2 CRM pillar 'custom ai crm'
+ai crm development,hire,AI-CRM-BUILD,/services/crm-development,round-2,[R2 A] Discover: S2I maybe
+ai crm development company,hire,AI-CRM-BUILD,/services/crm-development,round-2,[R2 A] Discover: no
+ai erp development,hire,AI-CRM-ERP-BUILD,/services/custom-software-development,round-2,[R2 A] Discover: S2I maybe
+ai erp solutions,hire,AI-CRM-ERP-BUILD,/services/custom-software-development,round-2,[R2 A] Discover: S2I maybe
+ai integration in erp,learn,AI-ERP-LEARN,/blog/ai-in-erp (C7),round-2,[R2 B] Discover: S2I maybe
+ai in tally,learn,AI-ERP-LEARN,/blog/ai-in-erp (C7),round-2,[R2 B] Discover: no; C7 targets 'ai integration in tally prime'
+crm with ai,product,AI-CRM-PROD,xale.in,round-2,[R2 B] Discover: S2I likely
+custom erp development company,hire,ERP-HEAD,none,round-2,[R2 A] Discover: S2I likely
+custom erp software development,hire,ERP-HEAD,none,round-2,[R2 B] Discover: S2I likely
+custom crm development company in india,hire,CRM-IN,none,round-2,[R2 B] Discover: S2I likely
+custom crm for small business,hire,CRM-HEAD,none,round-2,[R2 B] Discover: S2I maybe
+chit fund software,product,IND-FIN-SW,none,round-2,[R2 A] Discover: no; Kerala finance sector (the withheld Branch Accounts CRM client is a multi-branch finance business)
+gold loan software,product,IND-FIN-SW,none,round-2,[R2 A] Discover: no
+nidhi software,product,IND-FIN-SW,none,round-2,[R2 B] Discover: no
+microfinance software,product,IND-FIN-SW,none,round-2,[R2 B] Discover: no
+branch accounting software,product,IND-FIN-SW,none,round-2,[R2 B] Discover: no
+jewellery software,product,IND-JEWEL-SW,none,round-2,[R2 B] Discover: no; jewellery page gated
+admission management system,product,EDU-ADMISSIONS-SW,xale.in,round-2,[R2 A] Discover: no; DiYES admissions page (ours) and xale.in
+online admission system,hire,EDU-ADMISSIONS-SW,xale.in,round-2,[R2 B] Discover: no
+student portal development,hire,PORTAL,/services/custom-software-development,round-2,[R2 B] Discover: no
+dealer portal development,hire,PORTAL,/services/custom-software-development,round-2,[R2 B] Discover: no
+vendor portal development,hire,PORTAL,/services/custom-software-development,round-2,[R2 B] Discover: no
+web portal development company in kerala,hire,PORTAL,/services/custom-software-development,round-2,[R2 A] Discover: S1K maybe
+dashboard development company,hire,PORTAL,/services/custom-software-development,round-2,[R2 B] Discover: no
+internal tools development,hire,PORTAL,/services/custom-software-development,round-2,[R2 B] Discover: no
+institute management software,product,IND-EDU-SW,none,round-2,[R2 B] Discover: no
+clinic management software,product,IND-HEALTH-SW,none,round-2,[R2 B] Discover: no
+hotel management software,product,IND-HOTEL-SW,none,round-2,[R2 B] Discover: no

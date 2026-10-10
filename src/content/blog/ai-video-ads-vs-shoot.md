@@ -2,6 +2,7 @@
 title: "AI-Generated Video Ads or a Real Shoot? How to Choose"
 description: "AI-generated video ads or a real shoot? A decision table, Veo's per-second prices, India's 2026 labelling rules and how we label the AI films we make."
 date: "2026-10-07"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the VONA and ZAJEL case studies linked, and ten explainer examples we made for Xale
 category: "social-and-video"
 tags: ["ai-video", "ai-generated-video", "video-ads", "video-production", "ai-labelling", "india"]
 keyword: "ai generated video ads"
@@ -31,7 +32,7 @@ Film it when the ad asks the viewer to believe something about the real world. T
 
 **Your product.** If the buyer is judging a fabric, a finish, a stitch, a dial or a portion size, they need the real thing, filmed or rendered from its actual design. A generated necklace, plate of biryani or sofa that is "close enough" sets up a disappointment at delivery. ASCI's new guideline also lists exaggerating product results or features through visuals among the ads that break its code even when they carry an AI label.
 
-**Your people.** Founders, doctors, teachers, staff and customers belong on camera as themselves. ASCI bars using AI to fabricate a testimonial or endorsement that falsely suggests a real person used or recommended a product, label or no label. When a presenter carries the message, a real one earns trust faster: the Meta ads we made for VONA School of Design, a new design school in Calicut, put one presenter straight to camera, with the offer in big captions.
+**Your people.** Founders, doctors, teachers, staff and customers belong on camera as themselves. ASCI bars using AI to fabricate a testimonial or endorsement that falsely suggests a real person used or recommended a product, label or no label. When a presenter carries the message, a real one earns trust faster: the Meta ads we made for [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut, put one presenter straight to camera, with the offer in big captions.
 
 **Your premises.** Hotel rooms, showrooms, clinics, campuses and finished homes should be filmed as they are. ASCI's guideline prohibits "depicting non-existent locations in a manner that implies that they are real and they exist", and its example is a travel agency showing a hotel that doesn't exist or facilities it doesn't have. Our guides to [real estate video marketing](/blog/real-estate-video-marketing) and [hotel social media marketing](/blog/hotel-social-media-marketing) cover how to film those places well.
 
@@ -43,7 +44,7 @@ Three kinds of brief favour rendered or generated video.
 
 **When the product must be exact but the camera can't go there.** That's a job for 3D, which isn't the same thing as AI. For [Bosq, an office chair brand from Kozhikode](/case-studies/bosq), we made three vertical product films in which each chair was built as a 3D model and rendered, not photographed. There was no set to build, the light could go exactly where the mesh reads best, and the camera could glide around and under each chair in a way a real one would need a rig for. Because the model is built from the product, the details stay true from every angle, which a generated chair can't promise.
 
-**When the idea lives in imagination, seasons or scale.** Festivals, myths, weather, impossible stunts and journeys are where AI earns its place. Our film for ZAJEL, *Every city has its rhythm*, moves through sea and air freight, a sorting hall and Dubai's roads in 32 seconds, scenes that would need a port, an airport and a hall full of parcels if they were shot. ASCI's guideline even exempts "obvious, unrealistic effects that audiences recognise as not depicting reality" from labelling; its own example is a fairy repairing a product with magic dust.
+**When the idea lives in imagination, seasons or scale.** Festivals, myths, weather, impossible stunts and journeys are where AI earns its place. Our film for [ZAJEL](/case-studies/zajel), *Every city has its rhythm*, moves through sea and air freight, a sorting hall and Dubai's roads in 32 seconds, scenes that would need a port, an airport and a hall full of parcels if they were shot. ASCI's guideline even exempts "obvious, unrealistic effects that audiences recognise as not depicting reality" from labelling; its own example is a fairy repairing a product with magic dust.
 
 **When you need many versions, fast.** Ramadan, Onam and Diwali creative, offers that change every week, language versions for Kerala and the Gulf and hook tests all reward a method that makes the tenth version almost as cheaply as the first. Our guide to [short-form video formats that sell in the Gulf](/blog/short-form-video-formats-gulf) explains why Gulf ads wear out faster and need fresh cuts more often.
 
@@ -77,7 +78,7 @@ The catch is that you pay for every take you generate, not only the ones you kee
 
 Tools also disappear. OpenAI told developers on 24 March 2026 that its Sora 2 models and Videos API would be removed from its API, and [they were shut down on 24 September 2026](https://developers.openai.com/api/docs/deprecations). Anything built on them had to move to another model. Keep the script, style frames, prompts and edit files of every film, so the look can be remade on another tool.
 
-A real shoot has no per-second fee, but it pays for crew, kit, talent, locations and editing, and its price follows the scope. One Kerala reference point: ReelsBuddy, the video production brand Marketlube runs, charges from ₹999 for a shoot-only package and from ₹1,999 for a full video (presenter, script, shoot and edit), ReelsBuddy's own prices, with 50+ presenters to choose from (its own figure; more on [the ReelsBuddy case study](/case-studies/reelsbuddy)). For a straightforward presenter video, that is why filming often wins on price as well as trust. We quote AI films and shoots per brief, because the price follows what the film has to show. For motion videos made from a software product's own screens, we publish a starting price on our [SaaS explainer videos](/services/saas-explainer-videos) page.
+A real shoot has no per-second fee, but it pays for crew, kit, talent, locations and editing, and its price follows the scope. One Kerala reference point: ReelsBuddy, the video production brand Marketlube runs, charges from ₹999 for a shoot-only package and from ₹1,999 for a full video (presenter, script, shoot and edit), ReelsBuddy's own prices, with 50+ presenters to choose from (its own figure; more on [the ReelsBuddy case study](/case-studies/reelsbuddy)). For a straightforward presenter video, that is why filming often wins on price as well as trust. We quote AI films and shoots per brief, because the price follows what the film has to show. For motion videos made from a software product's own screens, we publish a starting price on our [SaaS explainer videos](/services/saas-explainer-videos) page, with ten [examples of the format](/blog/saas-explainer-video-examples) we made for Xale.
 
 ## Which labels and disclosures are required?
 
@@ -143,3 +144,7 @@ No. A 3D film is built from a model of the product and rendered, so its shape st
 ## Get an honest call on your next ad
 
 Most briefs end up as a mix: the product and the people filmed, the imagined parts generated, and anything that could pass for real labelled. If you'd like a second opinion on yours, [tell us what the ad has to show](/contact) and we'll say what we would film, render or generate. You can also see how our [video production team](/services/video-production) plans a shoot, or watch the [films we've made with AI](/ai-videos).
+
+## Changelog
+
+- 2026-10-10: Linked the VONA School of Design and ZAJEL case studies, and the SaaS explainer price now points to ten examples of the format we made for Xale.

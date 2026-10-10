@@ -208,6 +208,14 @@ const byNewest = (a: Project, b: Project) => addedOf(b).localeCompare(addedOf(a)
  * keeps the content order among equals), so new work shows up here on its
  * own (founder, 30 Sep 2026); city pages that share a pool rotate the
  * oldest work so each page leads differently.
+ *
+ * The region page (Kerala; SpiderWorks plan 24a-3, 10 Oct 2026) leads with
+ * the clients who have a published case study: a project tied to a "Client"
+ * case study through `caseStudy`, or through `story` (one part of a study,
+ * which keeps its /work page), one card per client, newest first, then the
+ * rest as above. Our own products (Xale, ReelsBuddy: kind "Product") never
+ * lead a "Kerala brands" rail. Never add `caseStudy` to a project to get it
+ * here: that takes away its /work page (one intent, one URL).
  */
 function proofProjects(loc: Location): Project[] {
   const gulfPage = loc.markets.some(isGulf);
@@ -225,7 +233,18 @@ function proofProjects(loc: Location): Project[] {
     const shift = 4 % Math.max(1, old.length);
     rest = [...newer, ...old.slice(shift), ...old.slice(0, shift)];
   }
-  return [...here, ...rest].slice(0, 6);
+  const ordered = [...here, ...rest];
+  if (loc.city === loc.region && !gulfPage) {
+    const clients = new Set<string>();
+    const lead = [...local].sort(byNewest).filter((p) => {
+      const study = p.caseStudy ?? p.story;
+      if (!study || getCaseStudy(study)?.kind !== "Client" || clients.has(study)) return false;
+      clients.add(study);
+      return true;
+    });
+    return [...lead, ...ordered.filter((p) => !lead.includes(p))].slice(0, 6);
+  }
+  return ordered.slice(0, 6);
 }
 
 /**
@@ -531,7 +550,9 @@ export function LocationPage({ location: loc }: { location: Location }) {
                       summaryClassName="text-[1.125rem] font-semibold tracking-[-0.015em] sm:min-h-0 sm:py-0 sm:text-[1.1875rem] md:text-[1.3125rem]"
                       contentClassName="sm:pb-0 sm:pt-2"
                     >
-                      <p className="max-w-[52ch] text-[0.9375rem] leading-relaxed text-fg-2">{w.body}</p>
+                      <p className="max-w-[52ch] text-[0.9375rem] leading-relaxed text-fg-2">
+                        <LinkedText text={w.body} link={w.link} />
+                      </p>
                     </Disclosure>
                   </li>
                 ))}

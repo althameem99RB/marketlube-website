@@ -2,6 +2,7 @@
 title: "Short-Form Video Formats That Sell in the Gulf"
 description: "Nine short-form video formats that sell in the UAE and Saudi Arabia, with example hooks, language tips and why Gulf ads wear out faster than Indian ones."
 date: "2026-09-29"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): social media management in the opening, the Saudi link moved to the GCC page, the Xale examples linked
 category: "social-and-video"
 tags: ["short-form-video", "reels", "tiktok", "uae", "gcc", "creative"]
 keyword: "short form video marketing UAE"
@@ -13,7 +14,7 @@ industries: ["restaurants-cafes", "beauty-wellness", "retail-ecommerce"]
 
 > **Quick answer:** The short-form formats that sell in the Gulf feel native to Reels, TikTok and Snapchat: a hook in the first second, subtitles in Arabic and English, real people in recognisable local settings and one clear action. Plan new cuts every two to three weeks, because smaller Gulf audiences see the same ad far more often than Indian audiences do.
 
-Gulf feeds are full of polished video. Every café has a slow-motion pour, every property launch has a drone shot, and every brand in Dubai has hired a creator at some point. What still stops the scroll is video that feels made for the person watching: their language, their neighbourhood, their problem, told quickly. That is the brief we work to in [short-form video production](/services/video-production), and it is what this guide is about.
+Gulf feeds are full of polished video. Every café has a slow-motion pour, every property launch has a drone shot, and every brand in Dubai has hired a creator at some point. What still stops the scroll is video that feels made for the person watching: their language, their neighbourhood, their problem, told quickly. That is the brief we work to in [short-form video production](/services/video-production) and [social media management](/services/social-media-marketing), and it is what this guide is about.
 
 Below are nine formats that consistently earn attention and sales in the UAE and Saudi Arabia, with example hooks you can adapt, a guide to which format fits which goal, and the rules to check before anything goes live. The example hooks are illustrations to adapt, not scripts from real campaigns.
 
@@ -37,7 +38,7 @@ Three things change when a brand moves its video from Indian feeds to Gulf ones.
 
 *Share of total population, except TikTok (share of adults 18+). TikTok's reported reach exceeds the adult population in both countries because DataReportal republishes platform figures as reported, and they can include duplicate accounts and visitors.*
 
-The practical reading: in the UAE, plan for Instagram, TikTok and YouTube first; in Saudi Arabia, Snapchat and TikTok belong at the centre of the plan, not at the edge. We cover the market differences in more depth on our [Dubai and UAE page](/digital-marketing-agency-dubai) and our [Saudi Arabia page](/digital-marketing-agency-riyadh).
+The practical reading: in the UAE, plan for Instagram, TikTok and YouTube first; in Saudi Arabia, Snapchat and TikTok belong at the centre of the plan, not at the edge. We cover the market differences in more depth on our [Dubai and UAE page](/digital-marketing-agency-dubai) and our [GCC page](/digital-marketing-agency-gcc), which covers Saudi Arabia.
 
 ## Why does Gulf creative wear out faster than Indian creative?
 
@@ -72,7 +73,7 @@ Problem, product in use, result. It works for food, beauty, gadgets and anything
 - *"It's 45 degrees outside. Here's what's still cold in my bag at 4 pm."* (only if it is true of your product)
 - *"Ten seconds, no mirror: the abaya pin that doesn't slip."*
 
-Show the product in the first two seconds and end on the price or the offer. For software, the product in use is the screen itself: [a short motion video built from your app's own screens](/services/saas-explainer-videos) runs the same three beats.
+Show the product in the first two seconds and end on the price or the offer. For software, the product in use is the screen itself: [a short motion video built from your app's own screens](/services/saas-explainer-videos) runs the same three beats, as in these [examples we made for Xale](/blog/saas-explainer-video-examples).
 
 ### 3. The creator review
 
@@ -191,3 +192,7 @@ Sometimes, for diaspora audiences who know your brand. Change the prices, delive
 ## Get a Gulf short-form plan built for your brand
 
 Short-form video in the Gulf rewards volume, speed and local detail more than big productions. If you want a shoot plan that turns one day into a month of Reels, TikToks and Snaps, [talk to us about your next shoot](/contact), or see how we run [social media for brands across Kerala and the GCC](/services/social-media-marketing).
+
+## Changelog
+
+- 2026-10-10: The opening now names our social media management as well as our video production; the market differences now link our GCC page, which covers Saudi Arabia; and the three-beat product demo links the explainer videos we made for Xale.

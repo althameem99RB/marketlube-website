@@ -2,7 +2,7 @@
 title: "Corporate Video Ideas for Kerala Businesses"
 description: "Corporate video ideas for Kerala businesses: 15 formats with length, platform and a one-line brief, plus how to film founder, facility and customer stories."
 date: "2026-10-07"
-updated: "2026-10-08"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the ten explainer examples we made for Xale, and the Skymark case study linked
 category: "social-and-video"
 tags: ["corporate-video", "video-production", "video-marketing", "company-video", "reels", "kerala"]
 keyword: "corporate video ideas"
@@ -132,7 +132,7 @@ For diaspora audiences in the Gulf, provenance is often the whole appeal, and ou
 
 **Brief:** Answer the three questions every lead asks, so the sales team can send it after the first call.
 
-For a software product, the same explainer can be [made from the app's own screens](/services/saas-explainer-videos), with no shoot.
+For a software product, the same explainer can be [made from the app's own screens](/services/saas-explainer-videos), with no shoot, like the [ten examples we made for Xale](/blog/saas-explainer-video-examples).
 
 ### 14. The festive film
 
@@ -184,7 +184,7 @@ These three carry the most trust and go wrong most easily.
 
 ## When do presenter-led videos work?
 
-When the message matters more than the messenger. Presenters suit explainers, offers, FAQs and anything you need in several languages or at volume. Skymark's reels, at 60+ video creatives a month as our team reports, are built on presenters, and so are VONA's Meta ads.
+When the message matters more than the messenger. Presenters suit explainers, offers, FAQs and anything you need in several languages or at volume. [Skymark's reels](/case-studies/skymark-education), at 60+ video creatives a month as our team reports, are built on presenters, and so are VONA's Meta ads.
 
 The model at its most productised is ReelsBuddy, the video production brand Marketlube runs: 50+ presenters in Malayalam, English and Hindi to choose from (its own figure), Sony FX3 and Cinema Line cameras, professional editors, and a fixed public menu: from ₹999 for a shoot-only package and from ₹1,999 for a full video (presenter, script, shoot and edit), ReelsBuddy's own prices (more on [the ReelsBuddy case study](/case-studies/reelsbuddy)). It has made 3,000+ videos so far (reported by our team). That scale works because a presenter is a format: the viewer trusts the answer and the proof on screen, not the presenter's own story.
 
@@ -236,3 +236,4 @@ Pick three ideas from the list for the next six months: one that sells, one that
 ## Changelog
 
 - 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).
+- 2026-10-10: The WhatsApp sales explainer now points to ten examples we made for Xale, and Skymark's reels link its case study.

@@ -2,7 +2,7 @@
 title: "How to Choose a Digital Marketing Agency in Kerala"
 description: "How to choose a digital marketing agency in Kerala: the proof to check behind any best agency claim, 12 questions to ask, red flags and what the contract needs."
 date: "2026-09-29"
-updated: "2026-10-04"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): two red flags quoting Google, and the case studies in the checking section's last line
 category: "playbooks"
 tags: ["agency-selection", "digital-marketing", "kerala", "checklist", "hiring"]
 keyword: "how to choose a digital marketing agency in kerala"
@@ -85,10 +85,12 @@ Some warning signs are subtle. These are not.
 - **"No. 1" or "best" with nothing behind it.** A self-description is not a ranking. Ask for the query, the date and a screenshot, then search it yourself.
 - **Awards you cannot find.** A real award appears on the organiser's published winners list, with the category and the year.
 - **Fake or bought reviews.** Google's Maps policy prohibits [reviews "paid for, directly or in kind" and incentives offered in exchange for reviews](https://support.google.com/contributionpolicy/answer/7400114). An agency that fakes its own reviews may offer to do the same for you, and that puts your Business Profile at risk.
+- **Star ratings an agency gives itself.** Some agency sites carry a star rating in their page code that never appears on the page. Google's [review snippet guidelines](https://developers.google.com/search/docs/appearance/structured-data/review-snippet) (last updated 8 September 2026) say: "If the entity that's being reviewed controls the reviews about itself, their pages that use LocalBusiness or any other type of Organization structured data are ineligible for star review feature." To check, open the page source and search for "aggregateRating".
 - **Agency-owned ad accounts.** If campaigns run in the agency's accounts, you lose the history, audiences and pixel data when you leave. Meta lets you keep assets in your own business portfolio and [give a partner access to them](https://www.facebook.com/business/help/1717412048538897), with full control or task-based permissions. Google Ads lets you add people at [Admin, Standard or Read-only access levels](https://support.google.com/google-ads/answer/9978556?hl=en). There is no good reason for an agency to own your accounts.
 - **No verifiable work.** Mock-ups and concepts are fine as creative samples, but they are not results. Ask which projects are live and which clients you can call.
 - **Vanity metrics.** Follower counts, "reach" and bought likes look good in a report and pay no bills.
 - **Cold messages promising page one.** Google also warns against SEO firms and agencies that "email you out of the blue".
+- **Offers to get your site links from sites the agency owns, or through article swaps.** Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) (last updated 28 August 2026) list "Buying or selling links for ranking purposes" and "Excessive link exchanges" among their examples of link spam.
 - **Pressure to sign quickly.** A discount that expires on Friday, or a 12-month lock-in before you have seen any work, protects the agency, not you.
 - **A price with no scope.** The cheapest quote is often cheap because nobody has written down what it includes.
 
@@ -104,7 +106,7 @@ Trust, but verify. Most claims can be checked in an afternoon.
 6. **Judge their own marketing.** An agency selling SEO should have a fast, useful website. One selling reels should have reels worth watching.
 7. **Start with a paid audit or pilot.** A short, paid audit or a 90-day pilot with clear goals is a better test than any pitch deck.
 
-Apply the same test to us. Our [portfolio of projects](/work) and [the team behind them](/about) are where to start.
+Apply the same test to us. Our [case studies](/case-studies), which say which results we checked and which our team reports, our [portfolio of projects](/work) and [the team behind them](/about) are where to start.
 
 ## What should go into the contract?
 
@@ -170,3 +172,4 @@ If you are shortlisting agencies, we are happy to be one of the three and to be 
 ## Changelog
 
 - 2026-10-04: Added what "best digital marketing agency in Kerala" should mean (dated proof, ownership, reporting to revenue, Kerala and Gulf experience) with our own dated examples, two red flags, an award and ranking check, a FAQ on official rankings, and links to our Kerala agency shortlist and case studies. The freelancer comparison is now a paragraph.
+- 2026-10-10: Two red flags added, each quoting Google's page as read on 10 October 2026: star ratings an agency gives itself, and offers of links from sites the agency owns or through article swaps. The checking section's last line now points to our case studies too.

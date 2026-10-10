@@ -12,7 +12,7 @@ services: ["social-media-marketing", "performance-marketing", "seo"]
 
 > **Quick answer:** A freelancer is cheapest for one clear, repeatable job, and a consultant for advice: a plan, an audit or a second opinion, with the doing left to you. An in-house team makes sense once marketing is daily work that needs your product knowledge; two average advertised Calicut salaries come to about ₹36,300 a month before provident fund, ESI, tools and management time. An agency costs more per hour but gives you several skills, cover when someone is away, and one party accountable for results.
 
-We are an agency, so read this knowing which side we sit on. Sometimes the right answer is a freelancer or a small in-house team instead of us, and this guide explains when. It applies whether you need social media, Meta and Google ads, [SEO](/services/seo) or a website. Fidal P, our co-founder, is a digital marketing consultant, and we sell consultations, so we kept our own pages out of the findings.
+We are an agency, so read this knowing which side we sit on. Sometimes the right answer is a freelancer or a small in-house team instead of us, and this guide explains when. It applies whether you need [social media](/services/social-media-marketing), Meta and Google ads, [SEO](/services/seo) or a website. Fidal P, our co-founder, is a digital marketing consultant, and we sell consultations, so we kept our own pages out of the findings.
 
 Every figure below is a dated public source, our own cost guide or our own count of ranking consultant pages. Salaries are averages of the pay in Indeed's job postings, not what people earn.
 

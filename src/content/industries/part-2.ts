@@ -84,11 +84,11 @@ export const industriesPart2: Industry[] = [
     // 50 characters: used as an absolute title (no suffix)
     title: "Digital Marketing for Interior Designers in Kerala",
     metaDescription:
-      "Digital marketing for interior designers, architects and builders in Kerala and the Gulf: portfolio films, qualified lead ads, NRI funnels and a quote CRM.",
+      "Digital marketing for interior designers, architects and builders in Kerala: portfolio films, lead ads and NRI funnels. See the Luxart Builders site we built.",
     h1: "Digital marketing for interior designers and builders in Kerala",
     tagline: "Build.",
     summary:
-      "Marketlube runs digital marketing for interior designers, architects and construction companies in Kerala and the Gulf. We turn finished projects into portfolio films and reels, run lead campaigns that qualify by plot, budget and timeline, and route NRI homeowners in the GCC into a CRM that follows every quote from first call to handover.",
+      "Marketlube runs digital marketing for interior designers, architects and construction companies in Kerala and the Gulf. We turn finished projects into portfolio films and reels, run lead campaigns that qualify by plot, budget and timeline, and route NRI homeowners in the GCC into a CRM that follows every quote from first call to handover. Our work includes the luxartbuilders.com website we designed and built for Luxart Builders, a premium home builder in Calicut.",
     challenges: [
       { title: "Long, expensive decisions", body: "A new home or a full interior is a six-to-eighteen-month decision worth lakhs or crores. Most enquiries aren't ready to sign this month, and a sales team that only chases hot leads loses the families who will be ready by next Onam." },
       { title: "The client lives in Dubai", body: "Many Kerala homes are funded and decided from Dubai, Doha or Riyadh. The owner can't walk the site, so they choose the firm that shares progress, answers on WhatsApp at Gulf hours and looks trustworthy on a phone screen." },
@@ -98,7 +98,7 @@ export const industriesPart2: Industry[] = [
     solutions: [
       { title: "Lead ads that qualify first", body: "Meta and Google campaigns that ask about plot location, built-up area, budget band and start date before the form submits, so every sales call starts with the facts.", service: "performance-marketing" },
       { title: "Walkthrough and handover films", body: "Cinematic walkthroughs, site time-lapses and homeowner handover stories: proof of finish quality that renders alone can never give.", service: "video-production" },
-      { title: "A portfolio that books consultations", body: "Fast project pages filtered by style, budget and location, with cost guides and consultation booking, built to rank for searches like 'interior designers in Calicut'.", service: "web-development" },
+      { title: "A portfolio that books consultations", body: "Fast project pages filtered by style, budget and location, with cost guides and consultation booking, built to rank for searches like 'interior designers in Calicut'. See the sites on our Calicut web design page.", service: "web-development", link: { text: "our Calicut web design page", href: "/web-design-company-calicut" } },
       { title: "A CRM for long sales cycles", body: "Every enquiry tagged by stage, value and source, with follow-up reminders, quote tracking and WhatsApp nurture that keeps you front of mind for months.", service: "crm-development" },
       { title: "Site-progress storytelling", body: "Weekly reels from live sites, material close-ups and design tips that build trust with homeowners in Kerala and NRI owners watching from the Gulf.", service: "social-media-marketing" },
       { title: "Profiles that win the pitch", body: "Identity, company profiles and proposal decks that look as well made as your projects, for homeowner pitches, institutional tenders and fit-out bids.", service: "branding" },
@@ -123,6 +123,9 @@ export const industriesPart2: Industry[] = [
     ],
     services: ["performance-marketing", "video-production", "web-development", "crm-development"],
     art: { type: "media", key: "evergreenSpread" },
+    // RELEASE_DAY (push 24a, SpiderWorks plan 24a-10 and 24a-4): the capsule names the Luxart Builders site in its case
+    // study's words; the portfolio step links the Calicut web design page; the meta with Luxart (24a-9)
+    updated: "2026-10-10",
   },
 
   /* ———————————————————————— Automotive ———————————————————————— */
@@ -134,7 +137,7 @@ export const industriesPart2: Industry[] = [
     keyword: "car dealership marketing Kerala",
     title: "Car Dealership Marketing Agency in Kerala",
     metaDescription:
-      "Car and two-wheeler dealership marketing in Kerala: test-drive lead ads, Onam and Vishu launches, walkaround films and a CRM that stops leads leaking.",
+      "Car and two-wheeler dealership marketing in Kerala: test-drive lead ads and walkaround films. Our work so far: Moto Craze's identity and website. Talk to us.",
     h1: "Car dealership marketing agency in Kerala that books test drives",
     tagline: "Automotive.",
     summary:
@@ -234,7 +237,7 @@ export const industriesPart2: Industry[] = [
     keyword: "FMCG branding agency Kerala",
     title: "FMCG Branding Agency in Kerala for Food Brands",
     metaDescription:
-      "FMCG branding agency in Kerala for food brands: shelf-winning packaging, product films and online stores, as for Proteinuts and The Healthy Sugar Company.",
+      "FMCG branding agency in Kerala for food brands: shelf-winning packaging, product films and online stores, as for Proteinuts' peanut butter tubs. Let's talk.",
     h1: "FMCG branding agency in Kerala for food brands",
     tagline: "FMCG.",
     summary:

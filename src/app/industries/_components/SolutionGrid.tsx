@@ -7,6 +7,7 @@ import { Fragment } from "react";
 import Link from "@/components/ui/IntentLink";
 import type { Industry } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
+import { LinkedText } from "@/components/ui/LinkedText";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { serviceChip } from "@/app/industries/_components/industry-meta";
 import { SectionIntro, TextLink } from "@/app/industries/_components/SectionIntro";
@@ -60,7 +61,9 @@ export function SolutionGrid({
                       {chip.name}
                     </Link>
                     <h3 className="mt-3 text-[1.25rem] font-semibold leading-snug tracking-[-0.015em] text-fg max-sm:mt-1 pointer-coarse:mt-1">{s.title}</h3>
-                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-2">{s.body}</p>
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-2">
+                      <LinkedText text={s.body} link={s.link} />
+                    </p>
                   </div>
                 );
               })}

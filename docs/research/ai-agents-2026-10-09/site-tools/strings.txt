@@ -1,0 +1,13 @@
+# option (a): a new page
+T|a1 title, /services/ai-agent-development|AI Agent Development Company in Calicut, Kerala
+T|a2 title, voice-led|AI Calling Agents and Receptionists in Calicut, Kerala
+T|a3 title, the plan's parked page (5.13)|AI Voice Agent Development in Calicut, Kerala
+H|a1 H1|AI agent development company in Calicut, Kerala
+M|a1 meta|AI agent development company in Calicut, Kerala: calling agents, WhatsApp agents and Malayalam assistants on your data, by the team behind Xale AI. Talk to us.
+H|a1 question H2|Which calls and chats can an AI agent take before a person does?
+# option (b): the AI automation page as the AI agents page
+T|b0 title, unchanged|AI Automation Company in Calicut, Kerala
+T|b2 title, retitled|AI Agent and Automation Company in Calicut, Kerala
+H|b2 H1|AI agent and automation company in Calicut, Kerala
+M|b1 meta, title unchanged|AI automation company in Calicut, Kerala: AI agents that take calls, answer on WhatsApp and reply in Malayalam, from the team that built Xale AI. Let's talk.
+M|b2 meta, retitled|AI agent and automation company in Calicut, Kerala: calling agents, WhatsApp agents and Malayalam assistants, from the team that built Xale AI. Let's talk.

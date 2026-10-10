@@ -1,0 +1,64 @@
+# AI page (/services/ai-automation), reworked as the AI agents home (D75)
+T|AI page title, kept (b1)|AI Automation Company in Calicut, Kerala
+T|AI page title, retitled (b2, D77)|AI Agent and Automation Company in Calicut, Kerala
+H|AI page H1 (b2)|AI agent and automation company in Calicut, Kerala
+M|AI page meta (b2)|AI agent and automation company in Calicut, Kerala: voice agents, WhatsApp chatbots and Malayalam assistants, from the team that built Xale AI. Let's talk.
+M|AI page meta (b1, title kept)|AI automation company in Calicut, Kerala: voice agents, WhatsApp chatbots and Malayalam assistants on your data, from the team that built Xale AI. Let's talk.
+H|question H2 (kept from push 25)|Which jobs can an AI development company in Kerala take off your team?
+H|overview hook (H2)|The phone rings after hours, the same WhatsApp questions arrive all day, and the day's numbers wait for someone to build a report.
+H|deliverable 1|AI voice agents and receptionists
+H|deliverable 2|Malayalam assistants on your own data
+H|deliverable 3|WhatsApp AI agents, with a person taking over
+H|deliverable 4|Rules drafted from plain words, logged and retried
+H|FAQ new|Do you build AI agents and chatbots in Kerala?
+H|FAQ new|Do you build WhatsApp AI agents?
+H|FAQ new|Can an AI agent speak Malayalam on a phone call?
+H|FAQ cost (renamed)|What do AI agents and automations cost with you?
+H|/pricing AI H2|What are our AI agent and automation prices?
+H|nav name (b2, optional)|AI Agents & Automation
+# the gated agents page (a): spec only, opens on its triggers
+T|agents page title (a)|AI Agent Development Company in Calicut, Kerala
+H|agents page H1 (a)|AI agent development company in Calicut, Kerala
+M|agents page meta (a)|AI agent development company in Calicut, Kerala: voice agents, WhatsApp chatbots and Malayalam assistants on your data, by the team behind Xale AI. Talk to us.
+H|agents page question H2 (a)|Which calls and chats can an AI agent take before a person does?
+# posts
+T|IT17|AI Calling Agent Cost in India: Build or Subscribe?
+M|IT17|AI calling agent cost in India in 2026: per-minute plans against a custom build from ₹2 lakh, from the team that built Xale AI's Malayalam voice. Compare first.
+T|IT16|AI Receptionist in India: What It Does and Costs
+M|IT16|What an AI receptionist does for an Indian business, what it costs per month or as a build, and the consent rules, from the team that built Xale AI. See how.
+T|IT44|Malayalam AI Chatbot for Your Business Data
+M|IT44|A Malayalam AI chatbot that answers questions on your sales, call and CRM data by text or voice, as Xale AI does today. See the real screens and talk to us.
+H|C3 H2 renamed|What can a business's own WhatsApp AI agent do?
+# IT17 H2s
+H|IT17 H2|What does an AI calling agent cost per minute in India?
+H|IT17 H2|What does it cost to build your own?
+H|IT17 H2|Build or subscribe: when does each one pay?
+H|IT17 H2|What do India's new rules on AI calls change?
+H|IT17 H2|Can an AI calling agent speak Malayalam well enough?
+H|IT17 H2|What should a 30-day pilot measure?
+# IT16 H2s
+H|IT16 H2|What does an AI receptionist do on an incoming call?
+H|IT16 H2|When is a call-routing rule enough?
+H|IT16 H2|What does an AI receptionist cost in India?
+H|IT16 H2|Which rules apply when an AI answers your calls?
+H|IT16 H2|Can an AI receptionist answer in Malayalam?
+H|IT16 H2|How do you test one before it takes real calls?
+# IT44 H2s
+H|IT44 H2|What can a Malayalam AI chatbot answer from your business data?
+H|IT44 H2|Text or voice: which suits an owner's questions?
+H|IT44 H2|How does it get the numbers right?
+H|IT44 H2|Why is Malayalam harder for AI, and what does that cost?
+H|IT44 H2|Can your customers use it too, on WhatsApp?
+H|IT44 H2|What does it take to build one for your business?
+# IT10 (moved into push 27 by D80; the IT plan's title)
+T|IT10|AI Automation Examples From Systems We Built
+M|IT10|AI automation examples from systems we built: Xale's logged automations, rules drafted from plain words and a Malayalam AI telecaller, and what each one does.
+# C3 refresh (title unchanged)
+T|C3, unchanged|WhatsApp AI Chatbots for Business: What Meta Allows
+# IT10 H2s
+H|IT10 H2|What counts as AI automation, and what is just a rule?
+H|IT10 H2|Which automations run a CRM's daily work?
+H|IT10 H2|How does an AI draft a rule from plain words?
+H|IT10 H2|What does an AI voice agent do on a counselling call?
+H|IT10 H2|Which jobs should stay plain rules?
+H|IT10 H2|How do you pick your first automation?

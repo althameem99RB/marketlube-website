@@ -1,0 +1,759 @@
+{
+ "post": "digital-marketing-for-educational-institutions",
+ "spec_id": "E7",
+ "title": "Digital Marketing for Educational Institutions in Kerala",
+ "byline": "althameem-ali",
+ "written": "2026-10-08",
+ "date_placeholder": "2026-10-10 (RELEASE_DAY)",
+ "research_note": "Trends re-read today with the unchanged demand-raw/scripts/trends.py (9 Kerala requests on the 'psc coaching' anchor, 14 single-term state maps; 23 requests, 0 failed, 15:36 to 15:42 IST), output edu-build/trends/trends-2026-10-08.json; per-100 values are computed from today's weekly points, and each change compares January to October 2025 with the same months of 2022 (the like-for-like method E9 also prints), not demand.md's 2022 full-year mean, which flatters seasonal terms (nursing admission +19% that way against +8% like for like; engineering admission +12% against +1%); each claim's quote gives both. Against the 7 Oct read: international school 355 against 348, diploma course 2nd of 35 against 3rd of 36, so the post prints today's read and its date. Rules read today from the ASCI PDF, the PIB release of 13 Nov 2024, the CBSE circular and the MeitY gazette (saved in edu-build/sources/w1).",
+ "not_used": "Clarix's 1,466 at ₹262, the parents' 145 at ₹185, spend and month figures (not in E7's register row); any DiYES enquiry, visit or admission number; DiYES's Meta Ad Library facts (not in E8's register row); any Zealous, Drillshore, Skymark, VONA or TasHeel fact; any DPDP date (spec; C5 linked); OwlClaw and Morphiaas ranges (A9 linked instead); 'marketing in schools' (E8 secondary held back: autocomplete gives marketing schools abroad and jobs, and no results page could be read: DuckDuckGo returned a 202 challenge and Brave a 429 on 8 Oct 2026).",
+ "consent_rows_needed": [
+  "CONSENT-REGISTER §7 row E7 and §8 row E7 exactly as spec §4.1 prints them (Clarix: 742 at ₹215; Infopark Kochi 106 at ₹210; BCA 102 at ₹381; Meta's count)."
+ ],
+ "claims": [
+  {
+   "id": "E7-T01",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "international school: 355 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), up 16% on its own scale from the same months of 2022; Kerala 25 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL9 (geo IN-KL, ['psc coaching', 'cbse school', 'international school', 'play school', 'school admission']), weekly means: international school Jan-Oct 2022 35.61, Jan-Oct 2025 41.28; 'psc coaching' Jan-Oct 2025 11.63; weeks with data 214 of 214; read 2026-10-08T15:36+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives +20% || request S17 (geo IN, single term 'international school', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 30 ; top four [('Delhi', 100), ('Telangana', 81), ('Haryana', 79), ('Karnataka', 76)]; 35 regions with data; read 2026-10-08T15:38+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T02",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "cbse school: 196 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), up 5% on its own scale from the same months of 2022; Kerala 9 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL9 (geo IN-KL, ['psc coaching', 'cbse school', 'international school', 'play school', 'school admission']), weekly means: cbse school Jan-Oct 2022 21.59, Jan-Oct 2025 22.74; 'psc coaching' Jan-Oct 2025 11.63; weeks with data 214 of 214; read 2026-10-08T15:36+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives +11% || request S19 (geo IN, single term 'cbse school', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 46 ; top four [('Puducherry', 100), ('Tamil Nadu', 91), ('Andaman and Nicobar Islands', 53), ('Dadra and Nagar Haveli', 50)]; 35 regions with data; read 2026-10-08T15:40+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T03",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "play school: 72 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 19% on its own scale from the same months of 2022; Kerala 15 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL9 (geo IN-KL, ['psc coaching', 'cbse school', 'international school', 'play school', 'school admission']), weekly means: play school Jan-Oct 2022 10.27, Jan-Oct 2025 8.33; 'psc coaching' Jan-Oct 2025 11.63; weeks with data 214 of 214; read 2026-10-08T15:36+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -16% || request S20 (geo IN, single term 'play school', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 33 ; top four [('Delhi', 100), ('Haryana', 71), ('Tamil Nadu', 70), ('Jharkhand', 68)]; 35 regions with data; read 2026-10-08T15:40+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T04",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "coaching centre: 286 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 43% on its own scale from the same months of 2022; Kerala 1 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL15 (geo IN-KL, ['psc coaching', 'coaching centre', 'entrance coaching', 'crash course', 'repeaters batch']), weekly means: coaching centre Jan-Oct 2022 56.14, Jan-Oct 2025 31.98; 'psc coaching' Jan-Oct 2025 11.16; weeks with data 214 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -41% || request S21 (geo IN, single term 'coaching centre', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 100 ; top four [('Kerala', 100), ('Puducherry', 83), ('Nagaland', 73), ('Tamil Nadu', 72)]; 35 regions with data; read 2026-10-08T15:40+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T05",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "tuition centre: 100 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 21% on its own scale from the same months of 2022; Kerala 1 of 34 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL1 (geo IN-KL, ['psc coaching', 'neet coaching', 'ielts coaching', 'oet coaching', 'tuition centre']), weekly means: tuition centre Jan-Oct 2022 38.93, Jan-Oct 2025 30.67; 'psc coaching' Jan-Oct 2025 30.60; weeks with data 214 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -16% || request S22 (geo IN, single term 'tuition centre', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 100 ; top four [('Kerala', 100), ('Tamil Nadu', 74), ('Puducherry', 69), ('Andaman and Nicobar Islands', 37)]; 34 regions with data; read 2026-10-08T15:41+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T06",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "nursing admission: 160 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), up 8% on its own scale from the same months of 2022; Kerala 1 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL10 (geo IN-KL, ['psc coaching', 'nursing admission', 'engineering admission', 'degree admission', 'mba admission']), weekly means: nursing admission Jan-Oct 2022 30.75, Jan-Oct 2025 33.23; 'psc coaching' Jan-Oct 2025 20.81; weeks with data 214 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives +19% || request S16 (geo IN, single term 'nursing admission', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 100 ; top four [('Kerala', 100), ('Arunachal Pradesh', 69), ('Sikkim', 68), ('Assam', 61)]; 35 regions with data; read 2026-10-08T15:38+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T07",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "engineering admission: 79 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), up 1% on its own scale from the same months of 2022; Kerala 3 of 35 in India by share (printed as 'flat': a change of 2% or less)",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL10 (geo IN-KL, ['psc coaching', 'nursing admission', 'engineering admission', 'degree admission', 'mba admission']), weekly means: engineering admission Jan-Oct 2022 16.27, Jan-Oct 2025 16.40; 'psc coaching' Jan-Oct 2025 20.81; weeks with data 196 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives +12% || request S23 (geo IN, single term 'engineering admission', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 64 ; top four [('Maharashtra', 100), ('Dadra and Nagar Haveli', 73), ('Kerala', 64), ('Puducherry', 61)]; 35 regions with data; read 2026-10-08T15:41+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T08",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "diploma course: 142 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 26% on its own scale from the same months of 2022; Kerala 2 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL6 (geo IN-KL, ['psc coaching', 'diploma course', 'paramedical course', 'fashion designing course', 'interior designing course']), weekly means: diploma course Jan-Oct 2022 57.61, Jan-Oct 2025 42.65; 'psc coaching' Jan-Oct 2025 30.07; weeks with data 214 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -22% || request S14 (geo IN, single term 'diploma course', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 99 ; top four [('Andaman and Nicobar Islands', 100), ('Kerala', 99), ('Dadra and Nagar Haveli', 73), ('Puducherry', 62)]; 35 regions with data; read 2026-10-08T15:38+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T09",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "hospital administration course: 65 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), up 56% on its own scale from the same months of 2022; Kerala 1 of 25 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL4 (geo IN-KL, ['psc coaching', 'logistics course', 'aviation course', 'hospital administration course', 'mep course']), weekly means: hospital administration course Jan-Oct 2022 12.77, Jan-Oct 2025 19.93; 'psc coaching' Jan-Oct 2025 30.60; weeks with data 214 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives +60% || request S6 (geo IN, single term 'hospital administration course', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 100 ; top four [('Kerala', 100), ('Meghalaya', 5), ('Tamil Nadu', 4), ('Karnataka', 3)]; 25 regions with data; read 2026-10-08T15:39+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T10",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "study abroad: 201 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 2% on its own scale from the same months of 2022; Kerala 1 of 35 in India by share (printed as 'flat': a change of 2% or less)",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL13 (geo IN-KL, ['psc coaching', 'job consultancy', 'education consultancy', 'study abroad', 'abroad job']), weekly means: study abroad Jan-Oct 2022 62.68, Jan-Oct 2025 61.47; 'psc coaching' Jan-Oct 2025 30.60; weeks with data 214 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -1% || request S24 (geo IN, single term 'study abroad', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 100 ; top four [('Kerala', 100), ('Chandigarh', 31), ('Punjab', 30), ('Puducherry', 28)]; 35 regions with data; read 2026-10-08T15:41+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T11",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "education consultancy: 17 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 19% on its own scale from the same months of 2022; Kerala 1 of 27 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL3 (geo IN-KL, ['psc coaching', 'study abroad consultancy', 'education consultancy', 'job consultancy', 'immigration consultancy']), weekly means: education consultancy Jan-Oct 2022 6.64, Jan-Oct 2025 5.35; 'psc coaching' Jan-Oct 2025 30.60; weeks with data 160 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -18% || request S18 (geo IN, single term 'education consultancy', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 100 ; top four [('Kerala', 100), ('Tamil Nadu', 68), ('Puducherry', 58), ('Telangana', 56)]; 27 regions with data; read 2026-10-08T15:39+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T12",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "online course: 222 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 5% on its own scale from the same months of 2022; Kerala 12 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL11 (geo IN-KL, ['psc coaching', 'online course', 'skill development course', 'job oriented courses', 'upskilling']), weekly means: online course Jan-Oct 2022 71.36, Jan-Oct 2025 68.02; 'psc coaching' Jan-Oct 2025 30.60; weeks with data 214 of 214; read 2026-10-08T15:38+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -2% || request S25 (geo IN, single term 'online course', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 62 ; top four [('Andaman and Nicobar Islands', 100), ('Tamil Nadu', 97), ('Puducherry', 86), ('Delhi', 74)]; 35 regions with data; read 2026-10-08T15:42+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T13",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "ielts coaching: 24 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 76% on its own scale from the same months of 2022; Kerala 1 of 30 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL1 (geo IN-KL, ['psc coaching', 'neet coaching', 'ielts coaching', 'oet coaching', 'tuition centre']), weekly means: ielts coaching Jan-Oct 2022 31.48, Jan-Oct 2025 7.44; 'psc coaching' Jan-Oct 2025 30.60; weeks with data 203 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -76% || request S10 (geo IN, single term 'ielts coaching', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 100 ; top four [('Kerala', 100), ('Chandigarh', 95), ('Puducherry', 64), ('Punjab', 51)]; 30 regions with data; read 2026-10-08T15:39+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T14",
+   "section": "three readings",
+   "label": "ours (Trends read)",
+   "claim": "'psc coaching' itself fell 44% (Jan-Oct 2022 to Jan-Oct 2025, own scale; the same with either method)",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "KL1 psc coaching yearly means 2022 54.7, 2025 30.6 (-44%); KL9 20.8 -> 11.6; KL10 37.2 -> 20.8; weekly means Jan-Oct 2022 psc coaching Jan-Oct 2022 54.82, Jan-Oct 2025 30.60",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E7-T15",
+   "section": "three readings",
+   "label": "ours (Trends read)",
+   "claim": "'degree admission' 64 per 100 'psc coaching', down 42%",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL10 (geo IN-KL, ['psc coaching', 'nursing admission', 'engineering admission', 'degree admission', 'mba admission']), weekly means: degree admission Jan-Oct 2022 23.27, Jan-Oct 2025 13.42; 'psc coaching' Jan-Oct 2025 20.81; weeks with data 186 of 214; read 2026-10-08T15:37+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -35%",
+   "read": "2026-10-08 15:37 IST"
+  },
+  {
+   "id": "E7-T16",
+   "section": "three readings",
+   "label": "ours (Trends read)",
+   "claim": "Kerala has the highest share of searches for hospital administration courses of the 25 regions where Trends records any",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request S6 (geo IN, single term 'hospital administration course', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 100 ; top four [('Kerala', 100), ('Meghalaya', 5), ('Tamil Nadu', 4), ('Karnataka', 3)]; 25 regions with data; read 2026-10-08T15:39+05:30",
+   "read": "2026-10-08 15:39 IST"
+  },
+  {
+   "id": "E7-T17",
+   "section": "October 2025 note",
+   "label": "ours (Trends read)",
+   "claim": "Unrelated phrases ('study in uk', 'study in canada', 'school marketing') jumped three to six times across India between the weeks of 19 October and 2 November 2025 (with 'education marketing', six times): the sampling change, so the table stops at October 2025",
+   "source_url": "https://trends.google.com/trends/explore (one weekly request, IN, 2024-10-01 to 2026-09-30)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-jump-check-weekly-2026-10-08.json",
+   "quote": "terms ['education marketing', 'study in uk', 'school marketing', 'study in canada']; week of 2025-10-19 [3, 9, 6, 5]; 2025-10-26 [9, 21, 13, 12]; 2025-11-02 [18, 40, 21, 25]; 2025-11-30 [24, 100, 39, 58]",
+   "read": "2026-10-08 15:44 IST",
+   "notes": "House method since 4 Oct (education-keywords-2026-10.md §1, quoted next) re-checked today.",
+   "quote_method": "jumps three to five times in the week of 2 to 8 November 2025, in India and in Kerala",
+   "fact_check": "Re-read 22:28 IST: the same weekly values (19 Oct 2025 [3, 9, 6, 5], 2 Nov 2025 [18, 40, 21, 25]). Wording now 'most likely a change in how Trends samples searches': Google's response carries no note on it, so the cause is our inference."
+  },
+  {
+   "id": "E7-R01",
+   "section": "channel table: schools",
+   "label": "public (CBSE)",
+   "claim": "A CBSE school's website has to carry its fees and the Appendix IX Mandatory Public Disclosure, at a prominent place",
+   "source_url": "https://saras.cbse.gov.in/saras/Circulars/Circular3.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/cbse-circular3.txt",
+   "quote": "The website so created should also have information with regard to fees charged. Mandatory Public Disclosure as per the format available at Appendix-IX shall be uploaded at prominent place on the website.",
+   "read": "2026-10-08 15:40 IST",
+   "notes": "Circular No. 03 dated 05.03.2021, clause 2.4.9 amendment."
+  },
+  {
+   "id": "E7-R02",
+   "section": "channel table: schools",
+   "label": "public (MeitY gazette)",
+   "claim": "The data protection rules require a parent's verifiable consent before a child's data is processed (Rule 10)",
+   "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/dpdp-rules-gsr846.txt",
+   "quote": "A Data Fiduciary shall adopt appropriate technical and organisational measures to ensure that verifiable consent of the parent is obtained before the processing of any personal data of a child",
+   "read": "2026-10-08 15:40 IST",
+   "notes": "Rule 1(4): Rules 3, 5 to 16, 22 and 23 come into force eighteen months after publication. No date printed in the post (spec); C5 linked for dates. Searches on 8 Oct 2026 found the January 2026 proposal to shorten the timeline but no notified change."
+  },
+  {
+   "id": "E7-R03",
+   "section": "channel table: colleges",
+   "label": "public (ASCI)",
+   "claim": "Name the authority that must approve a degree or diploma; give a ranking with its publisher and date",
+   "source_url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/asci-education.txt",
+   "quote": [
+    "An advertisement offering a degree, diploma or certificate, which by law requires to be recognised or approved by an authority shall have the name of that authority specified for that particular field.",
+    "Advertisement stating the competitive rank of the institution or its programme shall also provide the full name and date of the publication or medium, which released the rankings."
+   ],
+   "read": "2026-10-08 15:40 IST",
+   "notes": "§2(a) and §5(b)."
+  },
+  {
+   "id": "E7-R04",
+   "section": "channel table: coaching",
+   "label": "public (CCPA via PIB)",
+   "claim": "The 2024 coaching guidelines: no guaranteed rank or selection; a topper's name only with written consent taken after the result; IELTS classes and online coaching for more than fifty students fall under them (plain reading); tuition counts as coaching",
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2073013",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/pib-2073013.txt",
+   "quote": [
+    "“Coaching” includes academic support, imparting education, guidance, instructions, study programme or tuition or any other activity of similar nature but does not include counselling, sports, dance, theatre and other creative activities",
+    "“Coaching Center” includes a center, established, run, or administered by any person(s) for providing coaching to more than fifty students",
+    "Selection rates, success stories, exam rankings, and job security promises. Assured admissions, high exam scores, guaranteed selections or promotions.",
+    "this consent must be obtained only after the student’s success"
+   ],
+   "read": "2026-10-08 15:42 IST",
+   "notes": "PIB 'Posted On: 13 NOV 2024'. 'Online coaching ... on a plain reading' follows E3's live wording."
+  },
+  {
+   "id": "E7-R05",
+   "section": "channel table: training institutes",
+   "label": "public (ASCI)",
+   "claim": "No '100%' job claims; placement figures from the latest completed year with the batch total beside them",
+   "source_url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/asci-education.txt",
+   "quote": [
+    "Advertisements shall not make claims with a numerical value of 100% with respect to claims that are abstract and non-quantifiable in nature. For eg: 100% Placement/Job assistance, 100% Job opportunities/ Job oriented courses.",
+    "unless they are of the latest completed academic year and substantiated with evidence.",
+    "An advertisement stating the number of passing out students placed for jobs shall also state the total number of students passing out from the placed class."
+   ],
+   "read": "2026-10-08 15:40 IST",
+   "notes": "§4, §5(a), §5(e)."
+  },
+  {
+   "id": "E7-R06",
+   "section": "channel table: consultancies",
+   "label": "public (ASCI)",
+   "claim": "No admission or visa promised without proof",
+   "source_url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/asci-education.txt",
+   "quote": [
+    "complying with Chapter I of the ASCI code that requires ads to be honest",
+    "will guarantee the student a rank, high marks, temporary or permanent job, admissions to institutions, job promotions, salary increase, etc. unless the advertiser is able to submit substantiation to such effect"
+   ],
+   "read": "2026-10-08 15:40 IST",
+   "notes": "The visa half rests on the code's honesty rule (Chapter I), as E2 puts it: a consultancy's own ads sit under ASCI's general code."
+  },
+  {
+   "id": "E7-R07",
+   "section": "channel table: edtech; FAQ 3",
+   "label": "public (ASCI)",
+   "claim": "ASCI's education guidelines name edtech platforms (and universities, colleges, schools, coaching classes)",
+   "source_url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/asci-education.txt",
+   "quote": "Educational institutions such as universities, colleges, schools, coaching classes, Edtech platforms etc., which offer education and training programmes",
+   "read": "2026-10-08 15:40 IST"
+  },
+  {
+   "id": "E7-R08",
+   "section": "build before ads: proof",
+   "label": "public (ASCI)",
+   "claim": "ASCI requires an institution's infrastructure in an ad to be 'real and existing at the time of the advertisement's release'",
+   "source_url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/asci-education.txt",
+   "quote": "Visuals of the infrastructure of any institution shown in an advertisement shall be real and existing at the time of the advertisement’s release.",
+   "read": "2026-10-08 15:40 IST",
+   "notes": "§5(c)."
+  },
+  {
+   "id": "E7-R09",
+   "section": "FAQ 3",
+   "label": "public (ASCI)",
+   "claim": "No implied guaranteed rank, admission or job without substantiation, then the disclaimer 'past record is no guarantee of future prospects'",
+   "source_url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/asci-education.txt",
+   "quote": "In addition, the advertisement must carry a disclaimer stating ‘past record is no guarantee of future prospects.’",
+   "read": "2026-10-08 15:40 IST",
+   "notes": "§3; with §4, §5(a), §5(b) as in E7-R03 and E7-R05."
+  },
+  {
+   "id": "E7-C01",
+   "section": "which ads",
+   "label": "Meta's count (Clarix's Ads Manager export, to 3 Oct 2026); founder-approved 4 Oct 2026",
+   "claim": "Clarix Education, a college-guidance brand in Kochi and Calicut whose Meta ads we ran for the 2026 admission season",
+   "source_url": "https://marketlube.in/case-studies/clarix",
+   "source_file": "/Users/althameem/Marketlube website/src/content/case-studies.ts",
+   "quote": [
+    "For the 2026 admission season we ran Clarix's Meta ads on Facebook and Instagram, launched from November 2025 to June 2026.",
+    "Clarix Education helps Class 12 students and their parents choose a college, a course and a career, from offices in Kochi and Calicut."
+   ],
+   "read": "2026-10-08 (repo, 0b2718f)"
+  },
+  {
+   "id": "E7-C02",
+   "section": "which ads",
+   "label": "Meta's count (as E1 prints it, costing the ads that brought enquiries in)",
+   "claim": "'Build your career', eight ads, 742 enquiries at ₹215; a hook naming Infopark Kochi, 106 at ₹210; ads leading with a course name, BCA, 102 at ₹381",
+   "source_url": "https://marketlube.in/blog/education-marketing-case-studies",
+   "source_file": "/Users/althameem/Marketlube website/src/content/blog/education-marketing-case-studies.md",
+   "quote": [
+    "\"Build your career\", run as eight ads, brought 742 enquiries, 51% of the total, at ₹215 each",
+    "A hook naming Infopark Kochi brought 106 enquiries at ₹210. Ads that led with a course name, BCA, brought 102 at ₹381.",
+    "the costs below count the ads that brought enquiries in"
+   ],
+   "read": "2026-10-08 (repo, 0b2718f)",
+   "notes": "CONSENT-REGISTER §8 (E1 row) lists these as published; spec §4.1 adds an E7 row (§7 and §8) with the same three figures. No university, programme or admissions figure named.",
+   "register": "an Infopark Kochi hook, 106 at ₹210; course-name (BCA) ads, 102 at ₹381"
+  },
+  {
+   "id": "E7-C03",
+   "section": "which ads",
+   "label": "derived (our arithmetic)",
+   "claim": "The career and the place cost a little over half as much per enquiry as the course name",
+   "source_url": "derived from E7-C02",
+   "source_file": "/Users/althameem/Marketlube website/src/content/blog/education-marketing-case-studies.md",
+   "quote": "215 / 381 = 0.564; 210 / 381 = 0.551",
+   "read": "2026-10-08"
+  },
+  {
+   "id": "E7-C04",
+   "section": "spend",
+   "label": "internal (A9, live)",
+   "claim": "Our cost per lead guide sets one education account against the two published Indian ranges for education on Meta",
+   "source_url": "https://marketlube.in/blog/cost-per-lead-benchmarks-india-uae",
+   "source_file": "/Users/althameem/Marketlube website/src/content/blog/cost-per-lead-benchmarks-india-uae.md",
+   "quote": "## What did one education account we ran pay per enquiry?",
+   "read": "2026-10-08 (repo)",
+   "notes": "No ranges restated in E7 (spec: no new ranges invented)."
+  },
+  {
+   "id": "E7-H01",
+   "section": "disclosure",
+   "label": "ours",
+   "claim": "Marketlube runs marketing for schools, colleges, academies and consultancies from Calicut",
+   "source_url": "https://marketlube.in/industries/education",
+   "source_file": "/Users/althameem/Marketlube website/src/content/industries/part-1.ts",
+   "quote": "Marketlube is an education and academy marketing agency in Calicut for schools, colleges, academies, coaching centres and study-abroad consultancies across Kerala and India.",
+   "read": "2026-10-08 (repo)"
+  },
+  {
+   "id": "E7-FC1",
+   "section": "trends table note",
+   "label": "ours (our second dated read of Google Trends)",
+   "claim": "Trends samples searches, so a second read that evening moved some values by a few points and put international school 26th and online course 11th, with every change in the same direction",
+   "source_url": "https://trends.google.com/trends/explore (same script, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/trends/trends-fc1-2026-10-08.json (compare: compare-main.json)",
+   "quote": "per 100 within 4 points (study abroad 201 to 205 the most), changes within 2 points (ielts coaching -76% to -78% the most); international school 25th to 26th of 35, online course 12th to 11th of 35, tuition centre 1st of 34 to 1st of 33; every change the same sign",
+   "read": "2026-10-08 22:09 to 22:23 IST"
+  }
+ ],
+ "fact_check": {
+  "checker": "independent fact-checker fc1 (E7 to E9), push 23",
+  "checked": "2026-10-08, 22:00 to 23:00 IST",
+  "verdict": "Ready to publish on release day, once the build lead adds its CONSENT-REGISTER rows (spec 4.1: §7 E7 and §8 E7, Clarix's three figures) and the scripts/routes.json rows for Page 1, E8, E9, E10 and E11. Every fact checked; four wording fixes made.",
+  "changes": [
+   {
+    "where": "How big is the student market..., first paragraph",
+    "old": "asking every term beside \"psc coaching\", a steady Kerala search,",
+    "new": "asking every term beside \"psc coaching\", a common Kerala search,",
+    "why": "The same read has \"psc coaching\" falling 44% (reading 1 says so), so 'steady' contradicted the post."
+   },
+   {
+    "where": "Reading 3",
+    "old": "3. **The generic words are falling.** ... Name the exam, the course or the board in pages and ads, which is how the searches we read are typed.",
+    "new": "3. **Coaching and degree searches are falling.** ... Name the course or the board in pages and ads, as the growing searches in the table do.",
+    "why": "\"ielts coaching\" names an exam, so it is not a generic word, and no exam search in the table grew; the searches that grew name a board, a type or a course (cbse school, international school, nursing admission, hospital administration course)."
+   },
+   {
+    "where": "October 2025 paragraph",
+    "old": "...between the weeks of 19 October and 2 November 2025: a change in how Trends samples searches, not a surge in demand.",
+    "new": "...between the weeks of 19 October and 2 November 2025: most likely a change in how Trends samples searches, not a surge in demand.",
+    "why": "It is our inference (unrelated phrases jumping together; exam names not jumping, per the house note of 4 Oct); Google publishes no note on it that we found, and today's raw timeline response carries none."
+   },
+   {
+    "where": "Trends table note, last sentence",
+    "old": "Kerala's place ranks India's states and union territories by share; where small territories sit near the top, a rank can move by a place between reads.",
+    "new": "Kerala's place ranks India's states and union territories by share. Trends samples searches, so a second read that evening moved some values by a few points and put international school 26th and online course 11th, with every change in the same direction.",
+    "why": "Our re-read moved international school's place (Kerala sits mid-table there, not near small territories) and online course's; the note now says what a repeat read actually did."
+   }
+  ],
+  "sources_reopened": [
+   {
+    "source": "ASCI Guidelines for Advertising of Educational Institutions, Programmes and Platforms (PDF)",
+    "url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf",
+    "http": 200,
+    "read": "2026-10-08 22:04 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/asci/source.pdf (text: source.txt)",
+    "verified": "Preamble names 'universities, colleges, schools, coaching classes, Edtech platforms' and Chapter I honesty; 2(a) name the authority for a degree, diploma or certificate that by law needs recognition; 2(b) affiliating institution's full name and location; 2(c) not less than 50% of the font size; 3 no guarantee of rank, marks, job, admissions, promotions, salary increase without substantiation, plus the disclaimer 'past record is no guarantee of future prospects.' no smaller than the claim; 4 the two '100%' examples word for word; 5(a) latest completed academic year (placements, compensation, toppers' testimonials, infrastructure); 5(b) ranking with full name and date of the publication; 5(c) 'real and existing at the time of the advertisement's release'; 5(e) total passing out beside the number placed; 6 sleep or meals; 7 poor scorer as a failure; 8 'must not create a false sense of urgency or fear of missing out'; 9 gender and subjects. All match the posts."
+   },
+   {
+    "source": "PIB release, CCPA 'Guidelines for Prevention of Misleading Advertisement in Coaching Sector, 2024'",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2073013",
+    "http": 200,
+    "read": "2026-10-08 22:04 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/pib-coaching/source.html (text: source.txt)",
+    "verified": "Posted on 13 NOV 2024 4:02PM by PIB Delhi; 'Coaching' includes 'academic support, imparting education, guidance, instructions, study programme or tuition' and excludes counselling, sports, dance, theatre; 'Coaching Center' = more than fifty students; false claims on 'Selection rates, success stories, exam rankings, and job security promises' and 'guaranteed selections'; written consent 'only after the student's success'. The fifty-student reading of scope is also how Cyril Amarchand Mangaldas reads it ('the Guidelines may not apply to centres that ... coach fewer than 50 (fifty) students', conventuslaw.com, 26 Nov 2024, read 22:10 IST via WebFetch); the PIB release also says the guidelines apply to 'every person engaged in coaching', so 'more than fifty students' stays a reading, worded as such where it matters."
+   },
+   {
+    "source": "CBSE Circular No. 03 of 5 March 2021 (Affiliation Bye-Laws amendments)",
+    "url": "https://saras.cbse.gov.in/saras/Circulars/Circular3.pdf",
+    "http": 200,
+    "read": "2026-10-08 22:04 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/cbse/source.pdf (text: source.txt)",
+    "verified": "'No. CBSE/Aff./Circular/03/2021/ Dated: 05.03.2021'; clause 2.4.9: affiliation status, details of infrastructure, teachers with qualifications, number of students, address, e-mail and telephone, 'information with regard to fees charged', and 'Mandatory Public Disclosure as per the format available at Appendix-IX shall be uploaded at prominent place on the website'; Appendix IX lists the fee structure, the annual academic calendar, the last three years' board results and the building and fire safety certificates."
+   },
+   {
+    "source": "Digital Personal Data Protection Rules, 2025 (G.S.R. 846(E), 13 November 2025)",
+    "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+    "http": 200,
+    "read": "2026-10-08 22:04 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/dpdp-rules/source.pdf (text: source.txt)",
+    "verified": "Rule 10(1): verifiable consent of the parent before processing any personal data of a child; Rule 1(4): Rules 3, 5 to 16, 22 and 23 in force eighteen months after publication; Rule 12 and the Fourth Schedule, Part A, item 3: an educational institution is exempt from section 9(1) and 9(3) only for tracking and behavioural monitoring for its educational activities or the safety of enrolled children. G.S.R. 843(E) of the same day (https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf, 200, saved in data/dpdp-commence) puts sections 7 to 10 of the Act in force eighteen months after publication. Searches today (WebSearch, 22:12 IST) found MeitY's January 2026 proposal to cut the timeline for significant data fiduciaries to twelve months (S.S. Rana, 13 Feb 2026) but no notified amendment, so the posts rightly print no date and link C5."
+   }
+  ],
+  "client_facts": {
+   "source": "marketlube.in case studies, live (push 21 is live: 7bc9dc8 'push 21 live (8b92840)')",
+   "read": "2026-10-08 22:16 IST",
+   "http": "200 for /case-studies/drillshore-academy, /case-studies/vona-school-of-design, /case-studies/diyes, /case-studies/clarix; 200 for /blog/education-marketing-case-studies",
+   "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/live-case-studies-*/ and data/live-e1/",
+   "checked": [
+    "Clarix (/case-studies/clarix, live): 'we ran Clarix's Meta ads' for the 2026 admission season; offices in Kochi and Calicut; helps Class 12 students and parents choose a college, so 'college-guidance brand' (the spec's and the hub's label) holds.",
+    "E1 (/blog/education-marketing-case-studies, live): '\"Build your career\", run as eight ads, brought 742 enquiries ... at ₹215 each'; 'A hook naming Infopark Kochi brought 106 enquiries at ₹210. Ads that led with a course name, BCA, brought 102 at ₹381.'; 'the costs below count the ads that brought enquiries in'. E7 prints all three with 'In Meta's count, costing only the ads that brought enquiries in'.",
+    "Arithmetic: 215/381 = 0.56 and 210/381 = 0.55, 'a little over half'.",
+    "CONSENT-REGISTER §8 (main, 79ed1b1) already lists the Infopark and BCA figures as published in E1 and E2; spec 4.1 adds E7's §7 and §8 rows. No university or programme named, no admissions."
+   ]
+  },
+  "trends_reread": {
+   "per100_and_change": [
+    {
+     "term": "international school",
+     "request": "KL9",
+     "published_read": {
+      "per100": 355.0,
+      "change_pct": 15.9,
+      "read": "2026-10-08T15:36+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 354.1,
+      "change_pct": 15.3,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "cbse school",
+     "request": "KL9",
+     "published_read": {
+      "per100": 195.6,
+      "change_pct": 5.3,
+      "read": "2026-10-08T15:36+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 195.8,
+      "change_pct": 4.7,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "play school",
+     "request": "KL9",
+     "published_read": {
+      "per100": 71.6,
+      "change_pct": -19.0,
+      "read": "2026-10-08T15:36+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 71.4,
+      "change_pct": -18.6,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "psc coaching",
+     "request": "KL9",
+     "published_read": {
+      "per100": 100.0,
+      "change_pct": -44.3,
+      "read": "2026-10-08T15:36+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 100.0,
+      "change_pct": -44.8,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "coaching centre",
+     "request": "KL15",
+     "published_read": {
+      "per100": 286.5,
+      "change_pct": -43.0,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 288.0,
+      "change_pct": -42.8,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "tuition centre",
+     "request": "KL1",
+     "published_read": {
+      "per100": 100.2,
+      "change_pct": -21.2,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 102.3,
+      "change_pct": -19.8,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "ielts coaching",
+     "request": "KL1",
+     "published_read": {
+      "per100": 24.3,
+      "change_pct": -76.4,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 22.8,
+      "change_pct": -78.0,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "nursing admission",
+     "request": "KL10",
+     "published_read": {
+      "per100": 159.7,
+      "change_pct": 8.1,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 161.6,
+      "change_pct": 8.6,
+      "read": "2026-10-08T22:10+05:30"
+     }
+    },
+    {
+     "term": "engineering admission",
+     "request": "KL10",
+     "published_read": {
+      "per100": 78.8,
+      "change_pct": 0.8,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 79.4,
+      "change_pct": 0.6,
+      "read": "2026-10-08T22:10+05:30"
+     }
+    },
+    {
+     "term": "degree admission",
+     "request": "KL10",
+     "published_read": {
+      "per100": 64.5,
+      "change_pct": -42.3,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 65.4,
+      "change_pct": -41.8,
+      "read": "2026-10-08T22:10+05:30"
+     }
+    },
+    {
+     "term": "diploma course",
+     "request": "KL6",
+     "published_read": {
+      "per100": 141.8,
+      "change_pct": -26.0,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 141.9,
+      "change_pct": -26.3,
+      "read": "2026-10-08T22:10+05:30"
+     }
+    },
+    {
+     "term": "hospital administration course",
+     "request": "KL4",
+     "published_read": {
+      "per100": 65.1,
+      "change_pct": 56.0,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 65.0,
+      "change_pct": 56.5,
+      "read": "2026-10-08T22:11+05:30"
+     },
+     "fact_check_third_read": {
+      "per100": 65.0,
+      "change_pct": 56.5,
+      "read": "2026-10-08T22:28+05:30"
+     }
+    },
+    {
+     "term": "study abroad",
+     "request": "KL13",
+     "published_read": {
+      "per100": 200.8,
+      "change_pct": -1.9,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 204.6,
+      "change_pct": -1.0,
+      "read": "2026-10-08T22:11+05:30"
+     }
+    },
+    {
+     "term": "education consultancy",
+     "request": "KL13",
+     "published_read": {
+      "per100": 17.5,
+      "change_pct": -19.4,
+      "read": "2026-10-08T15:37+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 17.6,
+      "change_pct": -19.4,
+      "read": "2026-10-08T22:11+05:30"
+     }
+    },
+    {
+     "term": "online course",
+     "request": "KL11",
+     "published_read": {
+      "per100": 222.3,
+      "change_pct": -4.7,
+      "read": "2026-10-08T15:38+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 223.4,
+      "change_pct": -4.8,
+      "read": "2026-10-08T22:11+05:30"
+     }
+    }
+   ],
+   "kerala_place": [
+    {
+     "term": "international school",
+     "request": "S17",
+     "published_read": "25 of 35 (2026-10-08T15:38+05:30)",
+     "fact_check_reread": "26 of 35 (2026-10-08T22:14+05:30)"
+    },
+    {
+     "term": "cbse school",
+     "request": "S19",
+     "published_read": "9 of 35 (2026-10-08T15:40+05:30)",
+     "fact_check_reread": "9 of 35 (2026-10-08T22:14+05:30)"
+    },
+    {
+     "term": "play school",
+     "request": "S20",
+     "published_read": "15 of 35 (2026-10-08T15:40+05:30)",
+     "fact_check_reread": "15 of 35 (2026-10-08T22:15+05:30)"
+    },
+    {
+     "term": "tuition centre",
+     "request": "S22",
+     "published_read": "1 of 34 (2026-10-08T15:41+05:30)",
+     "fact_check_reread": "1 of 33 (2026-10-08T22:16+05:30)"
+    },
+    {
+     "term": "nursing admission",
+     "request": "S16",
+     "published_read": "1 of 35 (2026-10-08T15:38+05:30)",
+     "fact_check_reread": "1 of 35 (2026-10-08T22:18+05:30)"
+    },
+    {
+     "term": "hospital administration course",
+     "request": "S6",
+     "published_read": "1 of 25 (2026-10-08T15:39+05:30)",
+     "fact_check_reread": "1 of 25 (2026-10-08T22:22+05:30)"
+    },
+    {
+     "term": "education consultancy",
+     "request": "S18",
+     "published_read": "1 of 27 (2026-10-08T15:39+05:30)",
+     "fact_check_reread": "1 of 27 (2026-10-08T22:23+05:30)"
+    },
+    {
+     "term": "online course",
+     "request": "S25",
+     "published_read": "12 of 35 (2026-10-08T15:42+05:30)",
+     "fact_check_reread": "11 of 35 (2026-10-08T22:23+05:30)"
+    },
+    {
+     "term": "study abroad",
+     "request": "S24",
+     "published_read": "1 of 35 (2026-10-08T15:41+05:30)",
+     "fact_check_third_read": "1 of 35 (2026-10-08T22:39+05:30)",
+     "note": "the evening read's first state map for this term was refused (HTTP 429); the follow-up read got it"
+    }
+   ]
+  },
+  "trends_jump_reread": {
+   "what": "the November 2025 jump that makes the posts stop at October 2025",
+   "read": "2026-10-08 22:28 IST (one India request, weekly, 1 Oct 2024 to 30 Sep 2026)",
+   "result": "week of 19 Oct 2025 [3, 9, 6, 5] to week of 2 Nov 2025 [18, 40, 21, 25] for education marketing, study in uk, school marketing, study in canada: 6.0, 4.4, 3.5 and 5.0 times, the same values as the writers' read of 15:44 IST",
+   "google_note": "the TIMESERIES widget and the timeline response carry no note on a data change (only 'Search interest' and the standard help text), so the cause stays our inference: 'most likely a change in how Trends samples searches'",
+   "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/trends/trends-jump-fc1.json, trends-jump-fc1-explore-raw.txt, trends-jump-fc1-timeline-raw.txt"
+  },
+  "checks": {
+   "validator": "node scripts/validate-posts.mjs in a validation copy (git archive of 79ed1b1 + the five drafts + the six push 23 routes): all five pass",
+   "dashes": "node scripts/check-dashes.mjs on the three posts: no em dash or spaced en dash",
+   "h2_family": "spec section 4.7 normaliser (checks/h2family.mjs, unchanged) over 32 education pages and posts (main's posts, the five drafts, the hub's new H2, Page 1's six, E1's push 23 H2s): worst pair shares 1, no pair involving E7, E8 or E9 shares any; closest new H2 to any other is 0.40 Jaccard (threshold 0.6)",
+   "overlap_8word": "fc1/scripts/overlap8.py: E7, E8 and E9 against E1 to E6, C5, C14, C17, C22, A9, A18, the click-to-WhatsApp guide, E10, E11, the hub's new sections, Page 1 and the hub after push 23: worst 1.9% (E7 against E8: the shared Trends rows and the re-read note), against a 20% bar; results in fc1/overlap-fc1.txt",
+   "house_rules": "no 'best' in titles or H1s (only inside quoted Google suggestions in E8's table), no 'studio', no 'agency' in title, H1 or keyword, no course-seeker words in titles or descriptions ('fee is paid' in E9's description is the spec's own, singular), no images, no children shown, no Zealous, no Skymark or 'two years'",
+   "links": "every external link re-fetched with HTTP 200 at 22:04 IST; every existing internal target answered 200 on marketlube.in at 22:16 IST; the new targets (Page 1, E7 to E11) need their scripts/routes.json rows (spec 4.6)",
+   "word_count": "2,596 by the repo validator (ceiling 2,600)"
+  },
+  "could_not_verify": [
+   "'Infopark Kochi, a place families know' is our gloss, not a sourced fact (harmless, kept).",
+   "Kerala's places for coaching centre, engineering admission, diploma course and ielts coaching: the evening read's state maps were refused (HTTP 429) twice and not repeated; their per-100 values and changes were re-read and agree, and study abroad's place was re-read (1st of 35).",
+   "Why Trends jumped in November 2025: no Google note found, so the post calls it 'most likely' a sampling change.",
+   "'A few rules hold across the accounts we run' is our team's account of its own practice, not a sourced fact."
+  ],
+  "for_the_build_lead": [
+   "CONSENT-REGISTER: add §7 and §8 E7 rows exactly as spec 4.1 prints them before release.",
+   "scripts/routes.json: E7 links Page 1, E8, E9, E10 and E11 (spec 4.6). If E11 is held, its link renders as plain text, by design.",
+   "Spec 1.9 lists anchors into Page 1: add E7's 'Our consultancy marketing page' (channel table).",
+   "Keep the published Trends read (edu-build/trends/trends-2026-10-08.json, 15:36 to 15:42 IST) as the one source for E7, E8, E10 and E11's shared terms, so the same-day posts print the same numbers; this check's evening read is only a stability check.",
+   "C5 (dpdp-compliance-checklist), raised by writer 1: its line that MeitY's twelve-month proposal covers significant data fiduciaries matches the S.S. Rana note's body ('cut short the compliance deadline under DPDPA for SDFs by 6 months', 13 Feb 2026); no change needed there."
+  ],
+  "files": {
+   "original_draft_backup": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/orig/",
+   "scripts": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/scripts/",
+   "data": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/",
+   "trends": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/trends/"
+  }
+ }
+}

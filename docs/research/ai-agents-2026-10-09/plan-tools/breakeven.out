@@ -1,0 +1,13 @@
+fixed a month with the build repaid over 24 months: care 10000 + build 200000/24 = 18333
+Ringg AI, ₹6 a connected minute, telephony included     vs build on native voice model (Gemini 3.8 Live + Plivo)           : build 1.85/min; break-even 4,417 min a month (1,472 three-minute calls); after repayment 2,409 min
+Ringg AI, ₹6 a connected minute, telephony included     vs build on separate parts (Sarvam + Gemini 3.5 Flash-Lite + Plivo): build 2.46/min; break-even 5,180 min a month (1,727 three-minute calls); after repayment 2,826 min
+a ₹4 a minute plan (Edesy Ultra, telephony extra)       vs build on native voice model (Gemini 3.8 Live + Plivo)           : build 1.85/min; break-even 8,524 min a month (2,841 three-minute calls); after repayment 4,650 min
+a ₹4 a minute plan (Edesy Ultra, telephony extra)       vs build on separate parts (Sarvam + Gemini 3.5 Flash-Lite + Plivo): build 2.46/min; break-even 11,912 min a month (3,971 three-minute calls); after repayment 6,498 min
+Bolna, ₹5.52 a minute                                   vs build on native voice model (Gemini 3.8 Live + Plivo)           : build 1.85/min; break-even 4,995 min a month (1,665 three-minute calls); after repayment 2,724 min
+Bolna, ₹5.52 a minute                                   vs build on separate parts (Sarvam + Gemini 3.5 Flash-Lite + Plivo): build 2.46/min; break-even 5,993 min a month (1,998 three-minute calls); after repayment 3,269 min
+3,000 min a month: Ringg 18499
+3,000 min a month: Bolna 16560
+3,000 min a month: Edesy at ₹4 to ₹6 12,000 to 18,000
+3,000 min a month: build, native 5548
+3,000 min a month: build, parts 7383
+build all-in at 3,000 min with care and repayment: native 23881 ; parts 25716

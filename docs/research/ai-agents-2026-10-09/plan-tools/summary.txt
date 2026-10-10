@@ -1,0 +1,45 @@
+The plan is at /private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/ai-agents-plan/plan.md, with its scripts in plan-tools/. All titles and metas were measured and pass. Nothing in the repo changed.
+
+**Pages (push 27a, live about 9 Nov)**
+1. **`/services/ai-automation` becomes the AI agents home (D75).** Rewritten at its current length:
+   - voice agents and receptionists, Malayalam assistants on your data, WhatsApp AI agents (N37's FAQ);
+   - the founder's real Malayalam voice screen, blurred and captioned "our screenshot";
+   - a new price for an assistant by chat and voice: from ₹2.5 lakh (AED 13,000) (D78).
+
+   Retitled "AI Agent and Automation Company in Calicut, Kerala" only if Search Console allows (D77).
+2. **Small edits:** CRM and ERP pointers, /pricing's AI section, the Xale case study.
+
+**Posts (2 a week at most)**
+- IT17 "AI Calling Agent Cost in India: Build or Subscribe?", 12 Nov.
+- IT10 AI automation examples, 19 Nov (D80).
+- IT16 "AI Receptionist in India: What It Does and Costs", 1 Dec.
+- IT44 "Malayalam AI Chatbot for Your Business Data", 8 Dec.
+- C3 is refreshed instead of a new WhatsApp post.
+
+**What waits, and why**
+- **A separate `/services/ai-agent-development` is planned but held (N48):**
+  - on Bing, "ai agent development company in kerala" shares 4 of 10 results with "ai development company in kerala", a search the AI page already owns (D58 splits only at 2 or fewer);
+  - 1 proof subject of the 3 needed;
+  - 34 of 118 URLs indexed, against the 80% new pages need;
+  - no agent-build phrase reaches 100 searches a month in Kerala.
+- **"ai calling agent" and "ai receptionist"** get posts only, because subscription software holds page 1.
+- **Gulf AI pages** wait for marketlube.ae.
+- **Malayalam is our edge only in Kerala and Calicut builder searches.** It doesn't help with product searches, the Gulf or the fading "malayalam ai chatbot".
+
+**Forecast:** by the IT plan's method, about 0.03 to 0.2 enquiries and 84 to 377 clicks in 12 months. The push's value is proof for sales and AI answers.
+
+**Before the copy is final:** Cowork runs Keyword Planner round 3 (N45) and a signed-out Google read (N46). The prompts are in §10.
+
+**Founder questions** (defaults run until you answer; D75 to D81 default to yes):
+- **G31a:** whose workspace the screenshots show. Default: blurred, never named.
+- **G31b:** may the model picker show? Default: yes.
+- **G31c:** may we name Rust, and is there a measured answer time? Default: Rust in IT44 only; no timing.
+- **G31d:** what "all clients use it daily" covers. Default: no number.
+- **G31e:** can Xale AI take incoming calls? Default: only calls a person starts.
+- **G31f:** the tech stack and phone provider for client builds.
+- **G31g:** a short screen recording.
+- **G31h:** Arabic voice agents. Default: no.
+- **G31i:** check two Malayalam translations.
+- **G31j:** a link line on xale.in. Default: footer credit only.
+- **G27d:** Skymark's receptionist. Until you answer, posts name no client (D81).
+- **G27k:** a client AI build we may name.

@@ -18,6 +18,8 @@ import { LocalTime } from "@/components/home/extra/Clocks";
 import { StatCounter } from "@/components/home/extra/StatCounter";
 import { site, type SiteStat } from "@/content/site";
 import { ownStats } from "@/content/stats";
+import { getCityPage } from "@/content/city-pages";
+import { cityPageIndexable } from "@/lib/gates";
 
 const INK = "#0b0d12";
 
@@ -131,17 +133,36 @@ export function StatsPresence() {
   // ownStats order: [0] projects (the portfolio count, derived), [1] brands, then two more (since / services,
   // or the legacy revenue / retention)
   const [projects, brands, third, fourth] = ownStats;
+  // the Calicut web design page, linked from body copy only while it passes its gate (SpiderWorks plan 24a-4)
+  const calicutWeb = getCityPage("web-design-company-calicut");
+  const linkCalicutWeb = calicutWeb !== undefined && cityPageIndexable(calicutWeb);
 
+  // Phones (below sm) run tighter than sm and up: heading to paragraph 16 px, paragraph to tiles 24, tiles to the
+  // "Where we work" hairline 16, hairline to its label 12, label to the list 0. That is 28 px at 390, which pays for
+  // the line the Calicut link adds to the paragraph, so the home page stays inside its 14.5-screen phone budget
+  // (MOBILE-DESIGN-PLAN §3.3; push 24a fix r1, TASKS K20). Tablets and desktops keep the spacing they had.
   return (
     <section aria-label="Marketlube in numbers" className="bg-bg-2">
       <div className="container-x section-y">
-        <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
           <SplitHeading className="max-w-[17ch] text-h2 text-fg lg:col-span-7">
             Built in Calicut. Trusted across the Gulf.
           </SplitHeading>
           <p className="max-w-[46ch] leading-relaxed text-fg-2 lg:col-span-5 lg:justify-self-end">
             Since {site.founded}, we&apos;ve been the growth partner behind brands selling in rupees, dirhams and
             riyals. One team handles the brand, the website, the CRM and the ads.
+            {linkCalicutWeb && (
+              <>
+                {" "}
+                <Link
+                  href="/web-design-company-calicut"
+                  className="text-fg underline decoration-fg-4 underline-offset-4 transition-colors duration-hover hover:decoration-fg"
+                >
+                  See the websites we&apos;ve built for Calicut businesses
+                </Link>
+                .
+              </>
+            )}
           </p>
         </div>
 
@@ -149,7 +170,7 @@ export function StatsPresence() {
             a 2-col checkerboard of colour and photo from sm; phones: the four numbers, 2 × 2 */}
         <Reveal
           stagger={0.05}
-          className="mt-8 grid grid-cols-2 gap-2 sm:gap-3 md:mt-12 lg:grid-cols-4 lg:auto-rows-[clamp(13.5rem,27vh,16.5rem)]"
+          className="mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:gap-3 md:mt-12 lg:grid-cols-4 lg:auto-rows-[clamp(13.5rem,27vh,16.5rem)]"
         >
           <StatTile stat={projects} bg="#c6f432" />
           <PlaceTile
@@ -179,7 +200,7 @@ export function StatsPresence() {
           />
         </Reveal>
 
-        <div className="mt-6 flex flex-col gap-1 border-t border-line pt-4 md:mt-10 md:gap-2 md:pt-5 lg:flex-row lg:items-center lg:gap-10">
+        <div className="mt-4 flex flex-col border-t border-line pt-3 sm:mt-6 sm:gap-1 sm:pt-4 md:mt-10 md:gap-2 md:pt-5 lg:flex-row lg:items-center lg:gap-10">
           <p className="shrink-0 text-[0.875rem] text-fg-3">Where we work</p>
           <ul className="flex flex-wrap items-center">
             {MARKETS.map((m, i) => (

@@ -1,0 +1,675 @@
+{
+ "per100_and_change": [
+  {
+   "request": "KL9",
+   "term": "international school",
+   "canonical": {
+    "per100": 355.0,
+    "change_pct": 15.9,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:36+05:30"
+   },
+   "reread": {
+    "per100": 354.1,
+    "change_pct": 15.3,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:09+05:30"
+   }
+  },
+  {
+   "request": "KL9",
+   "term": "cbse school",
+   "canonical": {
+    "per100": 195.6,
+    "change_pct": 5.3,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:36+05:30"
+   },
+   "reread": {
+    "per100": 195.8,
+    "change_pct": 4.7,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:09+05:30"
+   }
+  },
+  {
+   "request": "KL9",
+   "term": "school admission",
+   "canonical": {
+    "per100": 124.4,
+    "change_pct": -25.6,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:36+05:30"
+   },
+   "reread": {
+    "per100": 125.6,
+    "change_pct": -25.2,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:09+05:30"
+   }
+  },
+  {
+   "request": "KL9",
+   "term": "play school",
+   "canonical": {
+    "per100": 71.6,
+    "change_pct": -19.0,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:36+05:30"
+   },
+   "reread": {
+    "per100": 71.4,
+    "change_pct": -18.6,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:09+05:30"
+   }
+  },
+  {
+   "request": "KL9",
+   "term": "psc coaching",
+   "canonical": {
+    "per100": 100.0,
+    "change_pct": -44.3,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:36+05:30"
+   },
+   "reread": {
+    "per100": 100.0,
+    "change_pct": -44.8,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:09+05:30"
+   }
+  },
+  {
+   "request": "KL15",
+   "term": "coaching centre",
+   "canonical": {
+    "per100": 286.5,
+    "change_pct": -43.0,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 288.0,
+    "change_pct": -42.8,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:09+05:30"
+   }
+  },
+  {
+   "request": "KL1",
+   "term": "tuition centre",
+   "canonical": {
+    "per100": 100.2,
+    "change_pct": -21.2,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 102.3,
+    "change_pct": -19.8,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:09+05:30"
+   }
+  },
+  {
+   "request": "KL1",
+   "term": "ielts coaching",
+   "canonical": {
+    "per100": 24.3,
+    "change_pct": -76.4,
+    "weeks_nonzero": 203,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 22.8,
+    "change_pct": -78.0,
+    "weeks_nonzero": 201,
+    "read": "2026-10-08T22:09+05:30"
+   }
+  },
+  {
+   "request": "KL10",
+   "term": "nursing admission",
+   "canonical": {
+    "per100": 159.7,
+    "change_pct": 8.1,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 161.6,
+    "change_pct": 8.6,
+    "weeks_nonzero": 213,
+    "read": "2026-10-08T22:10+05:30"
+   }
+  },
+  {
+   "request": "KL10",
+   "term": "engineering admission",
+   "canonical": {
+    "per100": 78.8,
+    "change_pct": 0.8,
+    "weeks_nonzero": 196,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 79.4,
+    "change_pct": 0.6,
+    "weeks_nonzero": 198,
+    "read": "2026-10-08T22:10+05:30"
+   }
+  },
+  {
+   "request": "KL10",
+   "term": "degree admission",
+   "canonical": {
+    "per100": 64.5,
+    "change_pct": -42.3,
+    "weeks_nonzero": 186,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 65.4,
+    "change_pct": -41.8,
+    "weeks_nonzero": 184,
+    "read": "2026-10-08T22:10+05:30"
+   }
+  },
+  {
+   "request": "KL6",
+   "term": "diploma course",
+   "canonical": {
+    "per100": 141.8,
+    "change_pct": -26.0,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 141.9,
+    "change_pct": -26.3,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:10+05:30"
+   }
+  },
+  {
+   "request": "KL4",
+   "term": "hospital administration course",
+   "canonical": {
+    "per100": 65.1,
+    "change_pct": 56.0,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 65.0,
+    "change_pct": 56.5,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL4",
+   "term": "logistics course",
+   "canonical": {
+    "per100": 31.5,
+    "change_pct": 10.9,
+    "weeks_nonzero": 177,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 30.5,
+    "change_pct": 5.2,
+    "weeks_nonzero": 174,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL4",
+   "term": "aviation course",
+   "canonical": {
+    "per100": 35.2,
+    "change_pct": 6.5,
+    "weeks_nonzero": 179,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 34.6,
+    "change_pct": 6.3,
+    "weeks_nonzero": 177,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL13",
+   "term": "study abroad",
+   "canonical": {
+    "per100": 200.8,
+    "change_pct": -1.9,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 204.6,
+    "change_pct": -1.0,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL13",
+   "term": "education consultancy",
+   "canonical": {
+    "per100": 17.5,
+    "change_pct": -19.4,
+    "weeks_nonzero": 160,
+    "read": "2026-10-08T15:37+05:30"
+   },
+   "reread": {
+    "per100": 17.6,
+    "change_pct": -19.4,
+    "weeks_nonzero": 160,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL11",
+   "term": "online course",
+   "canonical": {
+    "per100": 222.3,
+    "change_pct": -4.7,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T15:38+05:30"
+   },
+   "reread": {
+    "per100": 223.4,
+    "change_pct": -4.8,
+    "weeks_nonzero": 214,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL11",
+   "term": "job oriented courses",
+   "canonical": {
+    "per100": 2.0,
+    "change_pct": -93.4,
+    "weeks_nonzero": 108,
+    "read": "2026-10-08T15:38+05:30"
+   },
+   "reread": {
+    "per100": 2.5,
+    "change_pct": -91.3,
+    "weeks_nonzero": 108,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL5",
+   "term": "nebosh",
+   "canonical": {
+    "per100": 53.6,
+    "change_pct": -32.9,
+    "weeks_nonzero": 213,
+    "read": "2026-10-08T15:46+05:30"
+   },
+   "reread": {
+    "per100": 53.8,
+    "change_pct": -32.3,
+    "weeks_nonzero": 213,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL5",
+   "term": "fire and safety course",
+   "canonical": {
+    "per100": 3.4,
+    "change_pct": -77.2,
+    "weeks_nonzero": 76,
+    "read": "2026-10-08T15:46+05:30"
+   },
+   "reread": {
+    "per100": 4.3,
+    "change_pct": -71.9,
+    "weeks_nonzero": 77,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL5",
+   "term": "accounting course",
+   "canonical": {
+    "per100": 31.8,
+    "change_pct": -23.8,
+    "weeks_nonzero": 204,
+    "read": "2026-10-08T15:46+05:30"
+   },
+   "reread": {
+    "per100": 36.0,
+    "change_pct": -13.2,
+    "weeks_nonzero": 205,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL8",
+   "term": "digital marketing course",
+   "canonical": {
+    "per100": 88.7,
+    "change_pct": 39.3,
+    "weeks_nonzero": 213,
+    "read": "2026-10-08T15:46+05:30"
+   },
+   "reread": {
+    "per100": 90.5,
+    "change_pct": 40.3,
+    "weeks_nonzero": 213,
+    "read": "2026-10-08T22:11+05:30"
+   }
+  },
+  {
+   "request": "KL16",
+   "term": "gulf jobs",
+   "canonical": {
+    "per100": 30.8,
+    "change_pct": -44.4,
+    "weeks_nonzero": 205,
+    "read": "2026-10-08T15:50+05:30"
+   },
+   "reread": {
+    "per100": 31.5,
+    "change_pct": -43.3,
+    "weeks_nonzero": 206,
+    "read": "2026-10-08T22:12+05:30"
+   }
+  },
+  {
+   "request": "KL16",
+   "term": "oil and gas course",
+   "canonical": {
+    "per100": 0.7,
+    "change_pct": null,
+    "weeks_nonzero": 7,
+    "read": "2026-10-08T15:50+05:30"
+   },
+   "reread": {
+    "per100": 0.7,
+    "change_pct": null,
+    "weeks_nonzero": 3,
+    "read": "2026-10-08T22:12+05:30"
+   }
+  },
+  {
+   "request": "KL16",
+   "term": "safety officer course",
+   "canonical": {
+    "per100": 0.0,
+    "change_pct": null,
+    "weeks_nonzero": 0,
+    "read": "2026-10-08T15:50+05:30"
+   },
+   "reread": {
+    "per100": 0.0,
+    "change_pct": null,
+    "weeks_nonzero": 0,
+    "read": "2026-10-08T22:12+05:30"
+   }
+  }
+ ],
+ "kerala_place": [
+  {
+   "request": "S17",
+   "term": "international school",
+   "canonical": {
+    "list_position": 25,
+    "of": 35,
+    "kerala_value": 30,
+    "read": "2026-10-08T15:38+05:30"
+   },
+   "reread": {
+    "list_position": 26,
+    "of": 35,
+    "kerala_value": 30,
+    "read": "2026-10-08T22:14+05:30"
+   }
+  },
+  {
+   "request": "S19",
+   "term": "cbse school",
+   "canonical": {
+    "list_position": 9,
+    "of": 35,
+    "kerala_value": 46,
+    "read": "2026-10-08T15:40+05:30"
+   },
+   "reread": {
+    "list_position": 9,
+    "of": 35,
+    "kerala_value": 46,
+    "read": "2026-10-08T22:14+05:30"
+   }
+  },
+  {
+   "request": "S26",
+   "term": "school admission",
+   "canonical": {
+    "list_position": 32,
+    "of": 35,
+    "kerala_value": 27,
+    "read": "2026-10-08T15:42+05:30"
+   },
+   "reread": {
+    "list_position": 32,
+    "of": 35,
+    "kerala_value": 27,
+    "read": "2026-10-08T22:15+05:30"
+   }
+  },
+  {
+   "request": "S20",
+   "term": "play school",
+   "canonical": {
+    "list_position": 15,
+    "of": 35,
+    "kerala_value": 33,
+    "read": "2026-10-08T15:40+05:30"
+   },
+   "reread": {
+    "list_position": 15,
+    "of": 35,
+    "kerala_value": 31,
+    "read": "2026-10-08T22:15+05:30"
+   }
+  },
+  {
+   "request": "S21",
+   "term": "coaching centre",
+   "canonical": {
+    "list_position": 1,
+    "of": 35,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:40+05:30"
+   },
+   "reread": null
+  },
+  {
+   "request": "S22",
+   "term": "tuition centre",
+   "canonical": {
+    "list_position": 1,
+    "of": 34,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:41+05:30"
+   },
+   "reread": {
+    "list_position": 1,
+    "of": 33,
+    "kerala_value": 100,
+    "read": "2026-10-08T22:16+05:30"
+   }
+  },
+  {
+   "request": "S16",
+   "term": "nursing admission",
+   "canonical": {
+    "list_position": 1,
+    "of": 35,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:38+05:30"
+   },
+   "reread": {
+    "list_position": 1,
+    "of": 35,
+    "kerala_value": 100,
+    "read": "2026-10-08T22:18+05:30"
+   }
+  },
+  {
+   "request": "S23",
+   "term": "engineering admission",
+   "canonical": {
+    "list_position": 3,
+    "of": 35,
+    "kerala_value": 64,
+    "read": "2026-10-08T15:41+05:30"
+   },
+   "reread": null
+  },
+  {
+   "request": "S14",
+   "term": "diploma course",
+   "canonical": {
+    "list_position": 2,
+    "of": 35,
+    "kerala_value": 99,
+    "read": "2026-10-08T15:38+05:30"
+   },
+   "reread": null
+  },
+  {
+   "request": "S6",
+   "term": "hospital administration course",
+   "canonical": {
+    "list_position": 1,
+    "of": 25,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:39+05:30"
+   },
+   "reread": {
+    "list_position": 1,
+    "of": 25,
+    "kerala_value": 100,
+    "read": "2026-10-08T22:22+05:30"
+   }
+  },
+  {
+   "request": "S24",
+   "term": "study abroad",
+   "canonical": {
+    "list_position": 1,
+    "of": 35,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:41+05:30"
+   },
+   "reread": null
+  },
+  {
+   "request": "S18",
+   "term": "education consultancy",
+   "canonical": {
+    "list_position": 1,
+    "of": 27,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:39+05:30"
+   },
+   "reread": {
+    "list_position": 1,
+    "of": 27,
+    "kerala_value": 100,
+    "read": "2026-10-08T22:23+05:30"
+   }
+  },
+  {
+   "request": "S25",
+   "term": "online course",
+   "canonical": {
+    "list_position": 12,
+    "of": 35,
+    "kerala_value": 62,
+    "read": "2026-10-08T15:42+05:30"
+   },
+   "reread": {
+    "list_position": 11,
+    "of": 35,
+    "kerala_value": 62,
+    "read": "2026-10-08T22:23+05:30"
+   }
+  },
+  {
+   "request": "S10",
+   "term": "ielts coaching",
+   "canonical": {
+    "list_position": 1,
+    "of": 30,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:39+05:30"
+   },
+   "reread": null
+  },
+  {
+   "request": "S2",
+   "term": "logistics course",
+   "canonical": {
+    "list_position": 1,
+    "of": 25,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:46+05:30"
+   },
+   "reread": {
+    "list_position": 1,
+    "of": 25,
+    "kerala_value": 100,
+    "read": "2026-10-08T22:24+05:30"
+   }
+  },
+  {
+   "request": "S3",
+   "term": "nebosh",
+   "canonical": {
+    "list_position": 1,
+    "of": 27,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:47+05:30"
+   },
+   "reread": null
+  },
+  {
+   "request": "S5",
+   "term": "aviation course",
+   "canonical": {
+    "list_position": 2,
+    "of": 31,
+    "kerala_value": 72,
+    "read": "2026-10-08T15:48+05:30"
+   },
+   "reread": {
+    "list_position": 2,
+    "of": 30,
+    "kerala_value": 72,
+    "read": "2026-10-08T22:25+05:30"
+   }
+  },
+  {
+   "request": "S13",
+   "term": "job oriented courses",
+   "canonical": {
+    "list_position": 1,
+    "of": 26,
+    "kerala_value": 100,
+    "read": "2026-10-08T15:48+05:30"
+   },
+   "reread": null
+  }
+ ]
+}

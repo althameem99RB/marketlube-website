@@ -46,6 +46,7 @@
  */
 import type { PriceId } from "@/content/prices";
 import { getPrice, TAX_LINE } from "@/content/prices";
+import { getCaseStudy } from "@/content/case-studies";
 import type { SampleArt, Service, ServicePricing } from "@/content/types";
 import { aed, fromLine, gulfFigure, inr, lakh, priceIn } from "@/lib/price";
 
@@ -106,6 +107,13 @@ const SAAS_PACK: ServicePricing = {
 const PACK_INR = inr(SAAS_PACK.from.inr);
 const PACK_AED = aed(SAAS_PACK.from.aed);
 
+/**
+ * Drillshore Academy's course enquiries as its case study prints them (its word tile: DRILLSHORE_ADS.enquiries,
+ * Meta's count; push 24a, SpiderWorks plan 24a-8), read from the case study, never typed here, so a change to the
+ * constant (D51a) changes the performance page's meta in the same edit; seo-lint re-measures its length every build
+ */
+const DRILLSHORE_ENQUIRIES = getCaseStudy("drillshore-academy")!.word.big;
+
 export const services: Service[] = [
   /* ———————————————————————— Grow ———————————————————————— */
   {
@@ -117,8 +125,7 @@ export const services: Service[] = [
     short: "Meta and Google ads tracked to revenue, not reach.",
     keyword: "performance marketing agency Kerala",
     title: "Performance Marketing Agency in Calicut, Kerala",
-    metaDescription:
-      "Performance marketing agency in Calicut, Kerala running Meta, Google and click-to-WhatsApp ads for India and UAE brands, tracked to revenue. Book an ad audit.",
+    metaDescription: `Performance marketing agency in Calicut, Kerala: ads tracked to leads, like Drillshore Academy's ${DRILLSHORE_ENQUIRIES} course enquiries on Meta (Meta's count). Talk to us.`,
     h1: "Performance marketing agency in Calicut, Kerala",
     summary:
       "Marketlube is a performance marketing agency in Calicut, Kerala, running Meta, Google and YouTube ads for brands across India, the UAE and the wider GCC. Every campaign is tracked to leads and revenue, not impressions, and budget only scales once the numbers prove it.",
@@ -155,6 +162,9 @@ export const services: Service[] = [
     ],
     relatedIndustries: ["education", "real-estate", "construction-interiors"],
     art: { type: "media", key: "performanceDash" },
+    // RELEASE_DAY (push 24a, SpiderWorks plan 24a-8; D53m): Drillshore Academy leads the proof (looks.ts, service-meta),
+    // and the meta quotes its course enquiries in Meta's count, read from the case study (CONSENT-REGISTER §1 and §10)
+    updated: "2026-10-10",
   },
   {
     slug: "social-media-marketing",
@@ -214,7 +224,7 @@ export const services: Service[] = [
     keyword: "SEO company Kerala",
     title: "SEO Company in Kerala for Google & AI Search",
     metaDescription:
-      "SEO company in Kerala for Google and AI search: technical SEO, local SEO, Google Business Profile and GEO for brands in India and the Gulf. Get an SEO audit.",
+      "SEO company in Kerala: Clarix Education's guide was #2 for “best bca colleges in kerala”, seen on Google from Kerala on 2 Oct 2026. Ask for an SEO audit.",
     h1: "SEO company in Kerala for Google & AI search",
     summary:
       "Marketlube is an SEO company in Calicut, Kerala, helping businesses across India and the Gulf rank on Google and get cited by AI answer engines such as ChatGPT, Gemini and Google's AI Overviews. Technical SEO, local SEO, content and generative engine optimization (GEO) run as one programme.",
@@ -248,9 +258,19 @@ export const services: Service[] = [
       { question: "Do you do local SEO for Calicut and Kerala businesses?", answer: "Yes, and for most local businesses it's the highest-return part of SEO. We optimise your Google Business Profile, fix citations, set up a review flow and build location pages that genuinely serve each area, never thin doorway pages." },
       { question: "Can you do SEO for Dubai, the UAE and Saudi Arabia?", answer: "Yes. Gulf SEO needs its own research: English and Arabic queries, local directories and a Google Business Profile per location. We build market-specific pages rather than stretching one page across every country." },
       { question: "Do you guarantee rankings?", answer: "No, and nobody honestly can. Google doesn't sell positions. We commit to the work, the fixes and transparent monthly numbers, and agree target keywords and traffic goals with you up front." },
+      {
+        question: "How do you choose an SEO company in Kerala?",
+        answer:
+          "Ask for rankings the company has reached for named clients, each with the search, the search engine and the date it was checked, and ask to see the page that ranks. Ask what changes in the first month, how results will be reported (enquiries and calls, not just traffic), and whether your website, Search Console and Business Profile stay in your name. Our checklist of questions to ask an agency covers the rest.",
+        link: { text: "Our checklist of questions to ask an agency", href: "/blog/how-to-choose-digital-marketing-agency" },
+        informational: true,
+      },
     ],
     relatedIndustries: ["education"],
     art: { type: "media", key: "skymarkLaptop" },
+    // RELEASE_DAY (push 24a, SpiderWorks plan 24a-6): the meta with Clarix's #2 on Google (its label, "Seen on Google from
+    // Kerala · 2 Oct 2026"), the three dated Google rows on the proof card (ServiceWork) and the choosing FAQ (linking A12)
+    updated: "2026-10-10",
   },
 
   /* ———————————————————————— Brand ———————————————————————— */
@@ -264,7 +284,7 @@ export const services: Service[] = [
     keyword: "branding agency Kerala",
     title: "Branding Agency in Kerala for India & the Gulf",
     metaDescription:
-      "Branding agency in Kerala: brand strategy, logo design, identity systems and rebranding for businesses in Calicut, India and the Gulf. Start with a workshop.",
+      "Branding agency in Kerala: brand strategy, logos and identity systems for Kerala and Gulf brands, from Damascas in Kozhikode to Tagus Global. See the work.",
     h1: "Branding agency in Kerala for India & the Gulf",
     summary:
       "Marketlube is a branding agency in Calicut, Kerala, creating brand strategy, logo design and complete identity systems for businesses across India and the GCC. We then carry the identity onto signage, packaging, websites and social, so the brand looks the same everywhere it's seen.",
@@ -297,9 +317,19 @@ export const services: Service[] = [
       { question: "Should we rebrand or refresh?", answer: "If customers already recognise you and the problem is inconsistency or dated execution, refresh. If your positioning has changed, whether that's a new market, a new price point or a move into the Gulf, rebrand. You'll get a straight recommendation after the discovery workshop.", informational: true },
       { question: "Do we own the logo and files?", answer: "Yes. On final payment, full intellectual property and every source file (AI, PDF, SVG, PNG) transfer to you. We keep the right to show the work in our portfolio unless you ask us not to." },
       { question: "Can you design Arabic versions for the Gulf market?", answer: "Yes. We draw Arabic lockups that match the Latin logo in weight and rhythm, instead of typing the name in a default Arabic font." },
+      {
+        question: "How do you choose a branding agency in Kerala?",
+        answer:
+          "Ask to see whole identity systems the agency has delivered, not single logos, and how they look on real products, signs and screens. Ask what research comes before the first design and how many directions you'll see. Our brand guidelines examples show what a full system covers.",
+        link: { text: "brand guidelines examples", href: "/blog/brand-guidelines-examples" },
+        informational: true,
+      },
     ],
     relatedIndustries: ["restaurants-cafes", "education", "hotels-tourism", "automotive"],
     art: { type: "media", key: "kursiiHero" },
+    // RELEASE_DAY (push 24a, SpiderWorks plan 24a-7): the meta names Damascas and Tagus Global (both shown on the page
+    // by BrandStudiesStrip); the choosing FAQ linking C28, the brand guidelines examples
+    updated: "2026-10-10",
   },
   {
     slug: "packaging-design",

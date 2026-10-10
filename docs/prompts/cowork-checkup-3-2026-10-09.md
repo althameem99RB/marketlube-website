@@ -1,11 +1,14 @@
-You are working in Althameem's signed-in Chrome for Marketlube, a growth partner in Calicut (Kozhikode), Kerala (https://marketlube.in). This is the 9 Oct follow-up to yesterday's check-up. Report exact numbers and dates.
+You are working in Althameem's signed-in Chrome for Marketlube, a growth partner in Calicut (Kozhikode), Kerala (https://marketlube.in). This is the 9 Oct follow-up to yesterday's check-up. Since then, release 21 went live (8 Oct, 20:45 IST): two new case studies, /case-studies/drillshore-academy and /case-studies/zealous-learning, and /work rebuilt (every case study and brand book now shows there; 41 projects). Report exact numbers and dates.
 
 ACCOUNTS: Search Console and GA4 on althameem99@gmail.com; Business Profile on 123althuy@gmail.com; Bing Webmaster Tools most likely althameem99@gmail.com; Clarity project "marketlube.in".
 
 RULES: no payments or upgrades; don't change the Business Profile name, address, categories or hours; before saving any profile change, check for a re-verification warning and don't save if one appears; don't delete anything; don't message clients or touch reviews; stop at any password or 2-step prompt and ask Althameem; Request indexing has a daily limit (about 10), stop when it's reached.
 
 1. SEARCH CONSOLE
-a. URL Inspection, then Request indexing, in this order until the quota runs out:
+a. URL Inspection, then Request indexing, in this order until the quota runs out (skip any that already shows as indexed):
+   https://marketlube.in/case-studies/drillshore-academy
+   https://marketlube.in/case-studies/zealous-learning
+   https://marketlube.in/work
    https://marketlube.in/blog/packaging-design-cost-india
    https://marketlube.in/blog/product-label-design
    https://marketlube.in/blog/fssai-packaging-regulations
@@ -17,7 +20,8 @@ a. URL Inspection, then Request indexing, in this order until the quota runs out
    https://marketlube.in/blog/ecommerce-packaging-design
    https://marketlube.in/blog/website-redesign-seo-checklist
 b. Sitemaps: has Google read sitemap.xml since 8 Oct? Is sitemap-videos.xml listed, with its discovered count?
-c. Homepage URL Inspection: last crawl date, referring sitemap now shown?
+c. Homepage URL Inspection: last crawl date, referring sitemap now shown? Then press "Request indexing" for https://marketlube.in/ (Google reads the site's name mainly from the home page; some results still show the old name "Market Lube" instead of "Marketlube").
+c2. Site name check: search Google for site:marketlube.in and count how many results on page 1 show the site name "Marketlube" and how many show "Market Lube" (the name above each result's URL).
 d. The Pages report's "Duplicate, Google chose different canonical than user": which URL is it?
 e. Video pages report: counts and reasons.
 

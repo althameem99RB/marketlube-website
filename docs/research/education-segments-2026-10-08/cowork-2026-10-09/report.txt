@@ -1,0 +1,672 @@
+MARKETLUBE EDUCATION RESEARCH - REPORT
+Collected 9 October 2026, about 13:20 to 14:47 IST, in Althameem's Chrome. Read-only everywhere.
+
+HEADLINES
+- Google results: marketlube.in is on page 1 for 4 of the 16 searches, at position 1 for three of them (searches 2, 11, 13) and position 3 for one (search 6). Google's AI Overview names Marketlube in searches 2, 6 and 11. Marketlube is in no map pack.
+- Keyword Planner gave ranges, not exact numbers. Of the 79 agency and how-to keywords, 34 show any volume in India, and only 3 reach 100 – 1K. The other 45 show a dash.
+- Bing had no data for any of the 16 LIST D keywords.
+- Search Console shows no education search terms yet, apart from three client brand names. Its data stops at 6 October.
+- Two things are missing from this report: the wording of the 11 keywords in LISTS C2 and C3 and of 15 of the 16 LIST D keywords (all of them showed no data), and screenshots. Part 8 explains both.
+
+========================================
+PART 1. ACCOUNTS USED
+========================================
+- Keyword Planner: Google account 123althuy@gmail.com, Google Ads account "Marketlube | Digital Solutions", ID 319-927-7100. No manager account was shown. No client account was opened.
+- Keyword Planner showed RANGES, not exact numbers. The page says: "To get more detailed statistics, run a campaign."
+- The Google Ads account under althameem99@gmail.com (414-418-3898) was still at "Create your first campaign" when I saw it on 8 October. I did not use it or touch it.
+- Bing Webmaster Tools: already signed in, site marketlube.in.
+- Search Console: althameem99@gmail.com, domain property marketlube.in.
+- Google results pages: signed in as althameem99@gmail.com, using Google's "not personalised" view (see Part 8).
+
+========================================
+PART 2. CSV FILES (Downloads folder)
+========================================
+- India, LISTS C1 to C4:   Keyword Stats 2026-10-09 at 13_25_39.csv
+- Kerala, LISTS C1 to C4:  Keyword Stats 2026-10-09 at 13_26_10.csv
+- Cities (step 1c):        not run, because the numbers are ranges
+- Students, LIST C5, Kerala: Keyword Stats 2026-10-09 at 13_27_34.csv
+These names come from Google Ads' own download response. I could not look inside the Downloads folder to confirm them.
+Settings for all three: Google only (no search partners), September 2025 to August 2026. The language was locked to "All languages" on this screen and could not be set to English.
+
+========================================
+PART 3. LISTS C1 TO C4 (average monthly searches)
+========================================
+79 keywords pasted, 78 kept. Competition and bids are the India figures.
+A dash means Keyword Planner showed a dash. For the keywords with no volume I noted only the two volume columns; the CSVs hold the rest.
+
+list | keyword | India | Kerala | competition | top of page bid low (₹) | top of page bid high (₹) | merged into
+--- | --- | --- | --- | --- | --- | --- | ---
+C1 (29 keywords: 7 with volume, 22 without)
+C1 | best education marketing agency in india | 10 – 100 | 10 – 100 | Low | ₹63.09 | ₹375.29 | 
+C1 | digital marketing agency for education industry | 100 – 1K | 10 – 100 | Low | ₹35.54 | ₹194.67 | 
+C1 | branding for educational institutions | 10 – 100 | 10 – 100 | Low | — | — | 
+C1 | digital marketing agency for schools | 100 – 1K | 10 – 100 | Low | ₹36.62 | ₹57.34 | 
+C1 | digital marketing agency for private schools | 10 – 100 | — | Low | — | — | 
+C1 | digital marketing agency for colleges | 10 – 100 | 10 – 100 | Low | — | — | 
+C1 | higher education digital marketing agency | 10 – 100 | 0 – 10 | Low | ₹99.75 | ₹313.63 | 
+C1 | best education digital marketing agency in india | — | — | not noted | not noted | not noted | 
+C1 | education marketing company in india | — | — | not noted | not noted | not noted | 
+C1 | lead generation for educational institutions | — | — | not noted | not noted | not noted | 
+C1 | study abroad digital marketing agency | — | — | not noted | not noted | not noted | 
+C1 | study abroad consultancy marketing | — | — | not noted | not noted | not noted | 
+C1 | digital marketing agency for study abroad consultants | — | — | not noted | not noted | not noted | 
+C1 | education consultancy marketing agency | — | — | not noted | not noted | not noted | 
+C1 | marketing for training institutes | — | — | not noted | not noted | not noted | 
+C1 | training institute marketing agency | — | — | not noted | not noted | not noted | 
+C1 | digital marketing agency for training institutes | — | — | not noted | not noted | not noted | 
+C1 | marketing for academies | — | — | not noted | not noted | not noted | 
+C1 | coaching institute marketing company | — | — | not noted | not noted | not noted | 
+C1 | digital marketing agency for coaching institutes | — | — | not noted | not noted | not noted | 
+C1 | marketing for coaching centres | — | — | not noted | not noted | not noted | 
+C1 | school marketing agency in india | — | — | not noted | not noted | not noted | 
+C1 | digital marketing agency for schools in india | — | — | not noted | not noted | not noted | 
+C1 | preschool marketing agency | — | — | not noted | not noted | not noted | 
+C1 | higher education marketing agency in india | — | — | not noted | not noted | not noted | 
+C1 | digital marketing agency for universities | — | — | not noted | not noted | not noted | 
+C1 | edtech marketing agency in india | — | — | not noted | not noted | not noted | 
+C1 | digital marketing for overseas education | — | — | not noted | not noted | not noted | 
+C1 | digital marketing for education consultancy | — | — | not noted | not noted | not noted | 
+C2 (2 keywords)
+C2 | both keywords (wording not in my notes, see Part 8) | — | — | not noted | not noted | not noted | 
+C3 (9 keywords)
+C3 | all nine keywords (wording not in my notes, see Part 8) | — | — | not noted | not noted | not noted | 
+C4 (39 keywords: 27 with volume, 11 without, 1 merged)
+C4 | marketing strategy for educational institutes | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | marketing ideas for educational institute | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | coaching centre marketing strategy | 10 – 100 | 0 – 10 | Low | — | — | 
+C4 | coaching institute marketing strategy | 10 – 100 | 0 – 10 | Low | — | — | 
+C4 | how to promote tuition centre | 10 – 100 | 0 – 10 | Medium | — | — | 
+C4 | how to get students for coaching classes | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | how to increase admission in coaching classes | 10 – 100 | 0 – 10 | Low | — | — | 
+C4 | how to increase admission in preschool | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | preschool marketing ideas | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | how to increase enrollment in higher education | 10 – 100 | 0 – 10 | Low | — | — | 
+C4 | marketing strategy for overseas education consultants | 10 – 100 | 10 – 100 | — | — | — | 
+C4 | education consultancy marketing strategy | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | how to promote education consultancy | 10 – 100 | 10 – 100 | — | — | — | 
+C4 | marketing strategies for training institute | 10 – 100 | 10 – 100 | — | — | — | 
+C4 | how to advertise computer training institute | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | how to get students for training institute | 10 – 100 | 0 – 10 | Low | — | — | 
+C4 | how to sell online courses in india | 10 – 100 | 10 – 100 | Medium | ₹13.57 | ₹57.36 | 
+C4 | admission poster malayalam | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | education marketing case study | 10 – 100 | — | — | — | — | 
+C4 | google ads for educational institutions | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | how to advertise educational institution | 10 – 100 | 10 – 100 | — | — | — | 
+C4 | how to advertise training courses | 10 – 100 | 10 – 100 | Low | — | — | 
+C4 | how to promote coaching classes | 10 – 100 | 10 – 100 | Medium | — | — | 
+C4 | how to increase students in coaching | 10 – 100 | 0 – 10 | Low | — | — | 
+C4 | marketing strategy for university recruitment | 10 – 100 | 0 – 10 | — | — | — | 
+C4 | social media marketing for schools | 100 – 1K | 10 – 100 | Low | ₹74.47 | ₹153.27 | 
+C4 | social media marketing for colleges | 10 – 100 | 10 – 100 | Low | ₹51.88 | ₹160.41 | 
+C4 | digital marketing for coaching institutes | — | — | not noted | not noted | not noted | 
+C4 | seo for coaching institutes | — | — | not noted | not noted | not noted | 
+C4 | how to promote school for admission | — | — | not noted | not noted | not noted | 
+C4 | how to increase admission in school | — | — | not noted | not noted | not noted | 
+C4 | marketing strategy for school admission | — | — | not noted | not noted | not noted | 
+C4 | how to increase admission in college | — | — | not noted | not noted | not noted | 
+C4 | college marketing strategy | — | — | not noted | not noted | not noted | 
+C4 | how to increase admission in computer institute | — | — | not noted | not noted | not noted | 
+C4 | how to convert enquiry into admission | — | — | not noted | not noted | not noted | 
+C4 | how to advertise school admission | — | — | not noted | not noted | not noted | 
+C4 | facebook ads for school admission | — | — | not noted | not noted | not noted | 
+C4 | marketing strategies for educational institutions | not in the plan | not in the plan | | | | Keyword Planner dropped it without saying where it went. The closest kept keyword is "marketing strategy for educational institutes".
+
+No second table for LIST C3: step 1c did not run.
+Count, India: 3 keywords at 100 – 1K, 31 at 10 – 100, 44 with a dash, 1 merged.
+Count, Kerala: 23 keywords at 10 – 100, 9 at 0 – 10, 46 with a dash, 1 merged.
+
+========================================
+PART 4. LIST C5 (students), Kerala
+========================================
+36 pasted, 36 kept.
+
+keyword | Kerala
+--- | ---
+international school | 100 – 1K
+cbse school | —
+play school | —
+school admission | 100 – 1K
+coaching centre | 100 – 1K
+tuition centre | 1K – 10K
+neet coaching | 100 – 1K
+psc coaching | 100 – 1K
+entrance coaching | 100 – 1K
+study abroad | 1K – 10K
+study abroad consultants | 1K – 10K
+education consultancy | 100 – 1K
+job consultancy | 1K – 10K
+abroad job consultancy | 1K – 10K
+nursing admission | 10 – 100
+bsc nursing admission | 100 – 1K
+engineering admission | 10 – 100
+degree admission | 100 – 1K
+mba admission | 10 – 100
+diploma course | 1K – 10K
+paramedical course | 1K – 10K
+fashion designing course | 1K – 10K
+hotel management course | 1K – 10K
+hospital administration course | 10K – 100K
+logistics course | 1K – 10K
+aviation course | 1K – 10K
+nebosh course | 1K – 10K
+oil and gas course | 1K – 10K
+fire and safety course | 1K – 10K
+acca course | 1K – 10K
+digital marketing course | 1K – 10K
+data science course | 1K – 10K
+ielts coaching | 100 – 1K
+oet coaching | 10 – 100
+german language course | 1K – 10K
+job oriented courses | 100 – 1K
+
+Count: 1 at 10K – 100K, 18 at 1K – 10K, 11 at 100 – 1K, 4 at 10 – 100, 2 with a dash.
+
+========================================
+PART 5. BING WEBMASTER TOOLS, KEYWORD RESEARCH (LIST D)
+========================================
+Filters: India, English (India), All devices, 24 months = 09 Oct 2024 to 08 Oct 2026.
+
+keyword | impressions (India, 09 Oct 2024 to 08 Oct 2026) | related keywords with impressions
+--- | --- | ---
+LIST D keywords 1 to 8 and 10 to 16 (wording not in my notes, see Part 8) | no figure. Bing says: "Bing doesn't have enough data to show trend here." | "No data available"
+LIST D keyword 9: coaching centre marketing strategy | no figure, same message | not read. The panel showed "We're sorry, but you have sent too many requests to us recently" at 13:50 and again at 14:16.
+
+Check that the tool was working: "digital marketing" with the same filters showed Impressions 2K.
+
+========================================
+PART 6. SEARCH CONSOLE (marketlube.in)
+========================================
+Date range chosen: last 3 months. The property only holds data for 30/09/2026 to 06/10/2026. Whole site in that time: 26 clicks, 469 impressions, CTR 5.5%, position 10, 61 queries. "Last update: 17.5 hours ago" when read at about 13:30 IST.
+
+3a. Queries containing each word
+word | query | clicks | impressions | CTR | position | page
+--- | --- | --- | --- | --- | --- | ---
+education | clarix education | 0 | 2 | 0% | 6.0 | /case-studies/clarix
+academy | wafae digital academy | 0 | 1 | 0% | 68.0 | /industries/education
+school | vona school of design | 0 | 11 | 0% | 9.0 | /case-studies/vona-school-of-design
+school | vona school of design kozhikode | 0 | 2 | 0% | 9.5 | /case-studies/vona-school-of-design
+No data (0 clicks, 0 impressions) for: institute, college, coaching, tuition, admission, study abroad, consultan, training, diploma, upskill, preschool, university.
+All four queries above are client brand names, not education marketing searches.
+
+3b. Pages (filter: URLs containing)
+page | clicks | impressions | CTR | position | queries listed
+--- | --- | --- | --- | --- | ---
+/industries/education | 1 | 14 | 7.1% | 11.1 | luxart sprint (0 clicks, 4 impressions, 0%, 10.0); marketlube (0, 1, 0%, 1.0); wafae digital academy (0, 1, 0%, 68.0). Only these 3 were listed.
+/blog/education-admission-marketing-kerala | 0 | 1 | not noted | 4 | none listed
+/blog/coaching-centre-marketing-strategy | 0 | 0 | | | none
+/blog/education-consultancy-marketing-strategy | 0 | 0 | | | none
+/blog/education-marketing-case-studies | 0 | 0 | | | none
+/blog/seo-for-educational-institutions | 0 | 0 | | | none
+/blog/education-marketing-calendar-kerala | 0 | 0 | | | none
+/blog/convert-enquiries-into-admissions | 0 | 0 | | | none
+/blog/edtech-marketing-strategy-india | 0 | 0 | | | none
+
+3c. URL inspection, https://marketlube.in/industries/education
+- "URL is on Google". Page is indexed.
+- Last crawl: 8 Oct 2026, 09:40:48. Crawled as: Googlebot smartphone.
+- Crawl allowed: Yes. Page fetch: Successful. Indexing allowed: Yes.
+- User-declared canonical: the same URL. Google-selected canonical: "Inspected URL".
+- Sitemaps: "Temporary processing error".
+- Referring pages: /blog/pwa-vs-native-app and /case-studies/reelsbuddy.
+
+========================================
+PART 7. GOOGLE RESULTS (16 searches)
+========================================
+How these were run: www.google.com with India results (google.co.in sends the browser there), 9 October 2026, 14:35 to 14:47 IST. Signed in as althameem99@gmail.com with Google's "not personalised" view; each page said "These results are not personalised". Location shown by Google: "Poovangal, Kozhikode, Kerala - From your device". Page 1 only.
+Ads at the top: none on any of the 16 searches.
+Page 1 held 9 website results on every search, and 8 on search 9. So "first 10" below means all of page 1.
+Types were judged from the title and address shown on the results page. I did not open the results. Where I was unsure, the row says so.
+A page that lists training institutes is typed "course or training provider", wherever it is hosted, because it serves people looking for a course.
+Screenshots: none saved. My tools cannot save a screenshot into the Downloads folder.
+
+----------------------------------------
+SEARCH 1: marketing for training institutes in kerala   (14:35 IST)
+(a) Map pack: yes. OneTeam Digital Marketing Institute in Calicut - Python Cour… (name cut off on the page); Sizcom Digital Marketing Institute; Techoriz Digital Academy. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Effective marketing for a training institute in Kerala requires a mix of hyper-local digital campaigns, trust-building credentials, and direct student engagement across key education hubs like Kochi, Calicut (Kozhikode), and Trivandrum."
+    Next: "Optimize your website for high-intent keywords like "best software training institute in Kochi" or "digital marketing course in Calicut"."
+    Agencies named: No marketing agency named. It mentions ICT Academy of Kerala, IPCS Global and One Team Solutions (training institutes).
+(c) People also ask:
+    1. Which institute in Kerala is the best for studying digital marketing?
+    2. How to earn 1 lakh per month in digital marketing?
+    3. Which 3 month course is best?
+    4. What are 7 types of digital marketing?
+(d) Results: position | website | type
+    1 | oneteamsolutions.in | course or training provider
+    2 | ictkerala.org | course or training provider
+    3 | transorze.com | course or training provider (its own list of institutes)
+    4 | digitalacademy360.com | course or training provider
+    5 | thefuturalabs.com | course or training provider
+    6 | ipcsautomation.com | course or training provider
+    7 | ipcsglobal.com | course or training provider
+    8 | theknowledgeacademy.com | course or training provider
+    9 | skills.knowledgemission.kerala.gov.in | course or training provider (government skills portal)
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 2: marketing for academies in kerala   (14:36 IST)
+(a) Map pack: yes. Wafae Academy; Creators and Marketers School (CMS) Calicut; Nexxa Digital Academy Thrissur. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Effective marketing for academies in Kerala relies on a structured 90-day admission and enrollment cycle, local trust-building, CRM integration, and hyper-targeted digital campaigns."
+    Next: "Specialized education marketing agencies in Kerala (such as Marketlube and Graffiti9) structure their intake campaigns into three distinct 30-day blocks before classes or admission windows open"
+    Agencies named: Marketlube and Graffiti9.
+(c) People also ask:
+    1. How to do marketing for educational institutes?
+    2. Which digital marketing academies are located in Kerala?
+    3. What are the best marketing agencies in Kerala?
+    4. How to do marketing for a private school?
+(d) Results: position | website | type
+    1 | marketlube.in/industries/education | agency page about education
+    2 | naturenurture.org | agency page about education (an education services firm's page on school marketing in Kerala)
+    3 | rajeshrnair.com | blog or guide
+    4 | graffiti9.com | agency page about education
+    5 | marketlube.in/blog/education-admission-marketing-kerala | blog or guide
+    6 | dacademy.in | course or training provider
+    7 | ictkerala.org | course or training provider
+    8 | transorze.com | course or training provider (its own list of institutes)
+    9 | in.linkedin.com | other (LinkedIn page of an academy)
+(e) marketlube.in on page 1: Yes. Position 1: https://marketlube.in/industries/education. Position 5: https://marketlube.in/blog/education-admission-marketing-kerala.
+----------------------------------------
+SEARCH 3: training institute marketing agency kerala   (14:36 IST)
+(a) Map pack: yes. Wafae Academy; Sizcom Digital Marketing Institute; Techoriz Digital Academy. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Top agency-backed training institutes in Kerala combine live client projects with hands-on digital marketing instruction:"
+    Next: Then the first item, Growth Academy (Calicut): "Subsidiary of the digital marketing agency The Viral Mafia (10+ years experience, 200+ brands)"
+    Agencies named: The Viral Mafia and Haris&Co, each named as the agency behind a training academy.
+(c) People also ask:
+    1. What are the best marketing agencies in Kerala?
+    2. Which institute in Kerala is the best for studying digital marketing?
+    3. Which 3 month course is best?
+    4. What 6-month courses are available in Kerala?
+(d) Results: position | website | type
+    1 | oneteamsolutions.in | course or training provider
+    2 | transorze.com | course or training provider
+    3 | techorizdigitalacademy.com | course or training provider
+    4 | digitalsandipacademy.com | course or training provider (its own list of institutes)
+    5 | growthacademy.digital | course or training provider
+    6 | finprov.com | course or training provider (its own list of institutes)
+    7 | dotinacademy.com | course or training provider
+    8 | digitalxacademy.com | course or training provider
+    9 | ipcsglobal.com | course or training provider
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 4: study abroad marketing   (14:37 IST)
+(a) Map pack: none.
+(b) AI Overview: yes.
+    First sentence: "Study abroad marketing involves promoting overseas education programs, study abroad degrees (such as international marketing or communication tracks), or running client-acquisition campaigns for study abroad consultancies."
+    Next: "Depending on your exact goal, study abroad marketing breaks down into two main categories: marketing your consultancy/agency or promoting a study abroad academic program/degree."
+    Agencies named: No agency named.
+(c) People also ask:
+    1. What is the best country to study marketing?
+    2. Can I study marketing abroad?
+    3. Which country is best in marketing?
+    4. Is 20 lakhs enough to study abroad?
+(d) Results: position | website | type
+    1 | gooverseas.com | student's or parent's page (study abroad programmes for students)
+    2 | brandchanakya.in | blog or guide
+    3 | blog.goabroad.com | blog or guide
+    4 | idp.com | student's or parent's page (marketing degrees abroad, for students)
+    5 | universityhub.com | blog or guide
+    6 | linkedin.com | blog or guide (LinkedIn article about studying marketing abroad)
+    7 | hemant.co.in | agency page about education (a consultant's service page)
+    8 | aajneeti.social | agency page about education
+    9 | eductrl.com | blog or guide
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 5: digital marketing for study abroad consultants kerala   (14:38 IST)
+(a) Map pack: none.
+(b) AI Overview: yes.
+    First sentence: "Digital marketing for study abroad consultants in Kerala focuses on capturing high-intent student and parent inquiries through localized search, performance ads, and trust-building content."
+    Next: "Local & Intent-Based SEO: Optimize your website for specific regional and destination keywords … using services like Kerala Digital Marketing Ser…" (cut off; I captured only part of this overview)
+    Agencies named: In the part I captured: Kerala Digital Marketing and Sebin Jose (under a heading "Key Agencies & Consultants in Kerala"), with Fresh Mind Ideas and redsharc.com shown as sources. Marketlube was not in the part I captured.
+(c) People also ask:
+    1. Which agency is best for studying abroad in Kerala?
+    2. How much does digital marketing cost in Kerala?
+    3. Which consultant is best for study abroad?
+    4. How much does a digital marketing consultant charge?
+(d) Results: position | website | type
+    1 | redsharc.com | agency page about education
+    2 | crodiac.com | agency page about education (a consultant's page)
+    3 | keraladigitalmarketing.com | agency page about education
+    4 | freshmindideas.com | blog or guide
+    5 | orestestech.in | agency page about education (a case study)
+    6 | hollilander.com | student's or parent's page (looks like a study abroad consultancy's own site; unsure)
+    7 | ztatus.in | agency page about education
+    8 | hemant.co.in | agency page about education (a consultant's service page)
+    9 | justdial.com | directory
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 6: study abroad digital marketing agency kerala   (14:38 IST)
+(a) Map pack: yes. Algate International; Matglober Careers Pvt Ltd; Studegram Edutech Pvt. Ltd.. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Specialized digital marketing agencies and consultants in Kerala help overseas education and study-abroad consultancies generate qualified student inquiries through targeted SEO, Google Ads, and social media campaigns."
+    Next: "Marketlube: An education and admissions marketing agency based in Calicut (Kozhikode) that manages growth, campaigns, and student recruitment pipelines for study-abroad and college-guidance brands."
+    Agencies named: Marketlube, Mindbrightly, Kerala Digital Marketing, Redsharc, Anirup Marketing and Sebin Jose.
+(c) People also ask:
+    1. Which institute in Kerala is the best for studying digital marketing?
+    2. Which agency is best for studying abroad in Kerala?
+    3. Which is the best digital marketing agency in Kerala?
+    4. Which agency is best for studying abroad?
+(d) Results: position | website | type
+    1 | redsharc.com | agency page about education
+    2 | keraladigitalmarketing.com | agency page about education
+    3 | marketlube.in/industries/education | agency page about education
+    4 | crodiac.com | agency page about education (a consultant's page)
+    5 | orestestech.in | agency page about education (a case study)
+    6 | hemant.co.in | agency page about education (a consultant's service page)
+    7 | globaldegrees.in | student's or parent's page (study abroad consultancy)
+    8 | digitalxacademy.com | course or training provider
+    9 | edroots.com | student's or parent's page (study abroad consultancy)
+(e) marketlube.in on page 1: Yes. Position 3: https://marketlube.in/industries/education.
+----------------------------------------
+SEARCH 7: social media marketing for educational institutions   (14:39 IST)
+(a) Map pack: none.
+(b) AI Overview: yes.
+    First sentence: "Social media marketing for educational institutions focuses on building trust with parents, engaging prospective students, and driving admissions through authentic storytelling and data-led campaigns."
+    Next: "Instagram: Best for prospective students (teens and young adults) and younger parents."
+    Agencies named: No agency named in the text. Brand Chanakya is shown as a source.
+(c) People also ask:
+    1. What is the 5 5 5 rule for social media?
+    2. How to do marketing for educational institutes?
+    3. How can social media be used in education?
+    4. What are the 7 types of social media?
+(d) Results: position | website | type
+    1 | slideshare.net | other (a slide deck)
+    2 | brandchanakya.in | blog or guide
+    3 | modifyed.in | agency page about education
+    4 | croccle.com | blog or guide
+    5 | moderncampus.com | blog or guide
+    6 | hashtagit.in | agency page about education
+    7 | researchgate.net | other (a research paper)
+    8 | srvedge.com | blog or guide
+    9 | a2digisolution.com | blog or guide
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 8: marketing for colleges   (14:40 IST)
+(a) Map pack: yes. Creators and Marketers School (CMS) Calicut; Mark skill academy; elearners. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Effective marketing for colleges relies on a blend of digital visibility, authentic storytelling, and clear outcome-based messaging to reach students and parents."
+    Next: "Optimize program pages for high-intent keywords like "best college for [course]" or specific degree names, and run targeted Google Ads tied to counselor booking slots."
+    Agencies named: No agency named.
+(c) People also ask:
+    1. What do you do in marketing in college?
+    2. What is the 3-3-3 rule for marketing?
+    3. What is gen Z in marketing?
+    4. What are the 10 marketing activities?
+(d) Results: position | website | type
+    1 | goadsindia.co.in | agency page about education
+    2 | moderncampus.com | blog or guide
+    3 | globaledu.net.in | agency page about education
+    4 | changinghighered.com | other (a podcast episode)
+    5 | fullfabric.com | blog or guide
+    6 | salesforce.com | blog or guide (a software company's guide)
+    7 | oho.com | blog or guide
+    8 | ama.org | other (American Marketing Association; I did not note the title)
+    9 | ruffalonl.com | blog or guide
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 9: how to market a training institute   (14:41 IST)
+(a) Map pack: none.
+(b) AI Overview: yes.
+    First sentence: "Marketing a training institute requires a mix of digital presence, local reputation, and targeted outreach to students or corporate clients."
+    Next: "Mobile-Friendly Design: Ensure your website loads quickly and works well on phones, where most students browse."
+    Agencies named: No agency named.
+(c) People also ask:
+    1. What is the 3-3-3 rule for marketing?
+    2. How to start a training institute?
+    3. What are the 7 steps of marketing?
+    4. What are the 7 C's of service marketing?
+(d) Results: position | website | type
+    1 | linkedin.com | blog or guide (LinkedIn article)
+    2 | classe365.com | blog or guide
+    3 | arlo.co | blog or guide
+    4 | emaxindia.in | blog or guide
+    5 | trainingorchestra.com | blog or guide
+    6 | accessplanit.com | blog or guide
+    7 | cpdstandards.com | blog or guide (a PDF marketing plan)
+    8 | beedeez.com | blog or guide
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 10: digital marketing for schools   (14:42 IST)
+(a) Map pack: none.
+(b) AI Overview: yes.
+    First sentence: "Effective digital marketing for schools focuses on connecting with parents, building trust, and driving admissions through high-intent channels."
+    Next: "A standard school strategy typically starts around ₹30,000 per month for foundational management." (a later sentence; I did not capture the true second sentence)
+    Agencies named: Names seen: Brand Chanakya (as a source), LEAD and Orimark Technologies. I could not tell whether the last two are agencies.
+(c) People also ask:
+    1. What are 7 types of digital marketing?
+    2. What is the 3-3-3 rule for marketing?
+    3. How to earn 1 lakh per month in digital marketing?
+    4. What are the top 10 topics for digital marketing?
+(d) Results: position | website | type
+    1 | thinknext.co.in | agency page about education
+    2 | leadschool.in | blog or guide
+    3 | letseduvate.com | blog or guide
+    4 | seotechexperts.com | agency page about education
+    5 | brandchanakya.in | blog or guide
+    6 | schoolsaarthi.com | blog or guide
+    7 | digitalcatalyst.in | agency page about education
+    8 | digistreetmedia.com | agency page about education
+    9 | rcstrat.com | blog or guide
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 11: school marketing agency kerala   (14:43 IST)
+(a) Map pack: yes. Creators and Marketers School (CMS) Calicut; Influocial Digital Marketing Agency; Wafae Academy. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Top school and education marketing agencies in Kerala specialize in driving student admissions, local brand awareness, and digital campaigns for schools, colleges, and coaching centers:"
+    Next: "Graffiti9: Promoted as a leading education marketing agency in Kerala, offering market research, branding, lead generation, and video production (noted for high admission volumes across institutes)."
+    Agencies named: Graffiti9, Marketlube, Moris Media, Ormeon IT Consulting and Admark Branding.
+(c) People also ask:
+    1. What are the best marketing agencies in Kerala?
+    2. How to do marketing for a school?
+    3. What are the big 5 marketing agencies?
+    4. Which education marketing agency is the best in India?
+(d) Results: position | website | type
+    1 | marketlube.in/industries/education | agency page about education
+    2 | justdial.com | directory
+    3 | ormeon.com | agency page about education
+    4 | graffiti9.com | agency page about education
+    5 | morismedia.in | list of agencies
+    6 | smartads.in | agency page about education
+    7 | adsomia.com | blog or guide
+    8 | evokaschool.com | course or training provider (an advertising school)
+    9 | justdial.com | directory
+(e) marketlube.in on page 1: Yes. Position 1: https://marketlube.in/industries/education.
+----------------------------------------
+SEARCH 12: coaching institute marketing agency kerala   (14:43 IST)
+(a) Map pack: yes. Wafae Academy; Techoriz Digital Academy; Sizcom Digital Marketing Institute. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Graffiti9: Noted as an education and coaching-focused marketing agency in Kerala, having driven results like 283 admissions in 3 months for Manjoorans and 124 admissions in 6 months for ECR Aviation through lead generation, SEO, and paid campaigns."
+    Next: "Agency-Based Digital Marketing Academies (which combine client marketing services with training): Techoriz Digital Academy (Kozhikode/Calicut) – ISO-certified, AI-integrated agency-based digital marketing institute"
+    Agencies named: Graffiti9. The rest are training academies.
+(c) People also ask:
+    1. What are the best marketing agencies in Kerala?
+    2. Which institute in Kerala is the best for studying digital marketing?
+    3. How to earn 1 lakh per month in digital marketing?
+    4. Which education marketing agency is the best in India?
+(d) Results: position | website | type
+    1 | techorizdigitalacademy.com | course or training provider
+    2 | medium.com | course or training provider (a list of institutes, posted on Medium)
+    3 | dotinacademy.com | course or training provider
+    4 | krowdbase.com | agency page about education (judged from the title only)
+    5 | graffiti9.com | agency page about education
+    6 | ictkerala.org | course or training provider
+    7 | thekreativeacademy.com | course or training provider
+    8 | oneteamsolutions.in | course or training provider
+    9 | youtube.com | other (a short video about a training academy)
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 13: academy marketing agency in kerala   (14:44 IST)
+(a) Map pack: yes. Wafae Academy; Nexxa Digital Academy Thrissur; Techoriz Digital Academy. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Several top agency-based digital marketing academies and marketing agencies operate across Kerala, combining real client campaigns with hands-on training:"
+    Next: Then the first item, CDA Academy (Creating Digital Aspirants): "Known as one of Kerala's prominent agency-based digital marketing institutes, tied with the in-house agency Quadcubes"
+    Agencies named: Quadcubes (as the agency behind CDA Academy) and Storycat Creative. The other names are academies (CDA Academy, Nexxa Digital Academy, Trazi).
+(c) People also ask:
+    1. Which marketing agency is the best in Kerala?
+    2. What are the big 5 marketing agencies?
+    3. Which is the best digital marketing academy in Kerala?
+    4. Which education marketing agency is the best in India?
+(d) Results: position | website | type
+    1 | marketlube.in/industries/education | agency page about education
+    2 | dacademy.in | course or training provider
+    3 | storycatcreative.com | course or training provider (a creative agency's academy page)
+    4 | growthacademy.digital | course or training provider
+    5 | graffiti9.com | agency page about education
+    6 | skillage.in | course or training provider
+    7 | instagram.com | course or training provider (Instagram profile of a training academy)
+    8 | trazidigitalacademy.com | course or training provider
+    9 | cda.academy | course or training provider
+(e) marketlube.in on page 1: Yes. Position 1: https://marketlube.in/industries/education.
+----------------------------------------
+SEARCH 14: best academy marketing agency   (14:45 IST)
+(a) Map pack: yes. Wafae Academy; Techoriz Digital Academy; Kenme Digital Academy. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Top academy-linked digital marketing agencies and training institutes in Kozhikode (Calicut), Kerala combine hands-on agency work with industry-certified training programs:"
+    Next: Then the first item, Growth Academy: "A subsidiary of the established The Viral Mafia digital marketing agency"
+    Agencies named: The Viral Mafia and Haris&Co, each as the agency behind a training academy. Also Growth Academy and DigitalX Academy (academies).
+(c) People also ask:
+    1. What are the top 5 marketing agencies?
+    2. Which is the best marketing agency?
+    3. Which education marketing agency is the best in India?
+    4. Which marketing agency is the best in Kerala?
+(d) Results: position | website | type
+    1 | justdial.com | directory
+    2 | codebrucke.com | course or training provider
+    3 | techorizdigitalacademy.com | course or training provider
+    4 | dacademy.in | course or training provider
+    5 | digitalhouseacademy.in | course or training provider
+    6 | dotinacademy.com | course or training provider
+    7 | harisandcoacademy.com | course or training provider
+    8 | mediagarh.com | list of agencies
+    9 | growthacademy.digital | course or training provider
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 15: best institute marketing agency   (14:46 IST)
+(a) Map pack: yes. Techoriz Digital Academy; Sizcom Digital Marketing Institute; Wafae Academy. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Kozhikode features several top-rated digital marketing academies and agency-backed training centers that combine practical live-campaign training with placement support."
+    Next: Then the first item: Techoriz Digital Academy (HiLITE Business Park, Poovangal, Kozhikode)
+    Agencies named: No marketing agency named. It names institutes: Techoriz Digital Academy, Sizcom and IPCS Global.
+(c) People also ask:
+    1. What are the top 5 marketing agencies?
+    2. Which education marketing agency is the best in India?
+    3. Who are the top 10 best digital marketers in Calicut?
+    4. What are the top 10 marketing agencies in India?
+(d) Results: position | website | type
+    1 | justdial.com | directory
+    2 | techorizdigitalacademy.com | course or training provider
+    3 | ipcsglobal.com | course or training provider
+    4 | sizcomdigitalmarketinginstitute.com | course or training provider
+    5 | sortlist.com | directory
+    6 | nexxadigital.com | course or training provider (its own list of institutes)
+    7 | iide.co | list of agencies (hosted by a training institute)
+    8 | quora.com | other (a question and answer page)
+    9 | growleads.io | list of agencies
+(e) marketlube.in on page 1: No.
+----------------------------------------
+SEARCH 16: best schools and colleges marketing agency   (14:47 IST)
+(a) Map pack: yes. Wafae Academy; CDA Academy Calicut; Sizcom Digital Marketing Institute. Marketlube: no.
+(b) AI Overview: yes.
+    First sentence: "Top marketing agencies specializing in schools, colleges, and educational institutions include specialized national firms and regional providers:"
+    Next: "SRV Edge: The dedicated education marketing wing of SRV Media."
+    Agencies named: SRV Edge, Mediagarh, Golden Markers, BrandMind, Bloom Agency and InklikEdu.
+(c) People also ask:
+    1. What are the top 5 marketing agencies?
+    2. Which education marketing agency is the best in India?
+    3. Which colleges are best for marketing?
+    4. Which is the best marketing agency?
+(d) Results: position | website | type
+    1 | justdial.com | directory
+    2 | srvmedia.com | list of agencies
+    3 | mediagarh.com | list of agencies
+    4 | thinknext.co.in | agency page about education
+    5 | growleads.io | list of agencies
+    6 | srvedge.com | agency page about education
+    7 | stsdigitalsolutions.com | agency page about education
+    8 | thriveagency.com | list of agencies
+    9 | andpurpose.world | agency page about education
+(e) marketlube.in on page 1: No.
+----------------------------------------
+
+Summary of the 16 searches
+search | results on page 1 | agency pages | blogs or guides | agency + guide | lists of agencies | course or training providers | directories | marketlube.in
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+1. marketing for training institutes in kerala | 9 | 0 | 0 | 0 | 0 | 9 | 0 | no
+2. marketing for academies in kerala | 9 | 3 | 2 | 5 | 0 | 3 | 0 | positions 1 and 5
+3. training institute marketing agency kerala | 9 | 0 | 0 | 0 | 0 | 9 | 0 | no
+4. study abroad marketing | 9 | 2 | 5 | 7 | 0 | 0 | 0 | no
+5. digital marketing for study abroad consultants kerala | 9 | 6 | 1 | 7 | 0 | 0 | 1 | no
+6. study abroad digital marketing agency kerala | 9 | 6 | 0 | 6 | 0 | 1 | 0 | position 3
+7. social media marketing for educational institutions | 9 | 2 | 5 | 7 | 0 | 0 | 0 | no
+8. marketing for colleges | 9 | 2 | 5 | 7 | 0 | 0 | 0 | no
+9. how to market a training institute | 8 | 0 | 8 | 8 | 0 | 0 | 0 | no
+10. digital marketing for schools | 9 | 4 | 5 | 9 | 0 | 0 | 0 | no
+11. school marketing agency kerala | 9 | 4 | 1 | 5 | 1 | 1 | 2 | position 1
+12. coaching institute marketing agency kerala | 9 | 2 | 0 | 2 | 0 | 6 | 0 | no
+13. academy marketing agency in kerala | 9 | 2 | 0 | 2 | 0 | 7 | 0 | position 1
+14. best academy marketing agency | 9 | 0 | 0 | 0 | 1 | 7 | 1 | no
+15. best institute marketing agency | 9 | 0 | 0 | 0 | 2 | 4 | 2 | no
+16. best schools and colleges marketing agency | 9 | 4 | 0 | 4 | 4 | 0 | 1 | no
+
+All 143 results by type: course or training provider 47; agency page about education 37; blog or guide 32; list of agencies 8; other 7; directory 7; student's or parent's page 5.
+No result was an agency page about something other than education.
+
+========================================
+PART 8. WHAT BLOCKED ME, AND WHAT I DID NOT DO
+========================================
+1. Wording of some keywords is missing from this report. My working notes kept the wording of LISTS C1, C4 and C5, but not of the 2 keywords in C2, the 9 in C3, or 15 of the 16 in LIST D. All of those showed no data (a dash in Keyword Planner, "not enough data" in Bing), so no number is lost. The C2 and C3 wording is in the two Keyword Planner CSVs and in the original prompt.
+2. The browser connection dropped at the end. I tried to reopen this chat's page in the tab to recover that wording. The tab moved to a Claude chat page and the connection ended. The tab is now on claude.ai, not on the Google results. Nothing was changed in any account.
+3. Not signed out. I could not sign out of Google or open a private window, so the 16 searches ran signed in with Google's "not personalised" view. In a test during this morning's IT run the two views shared only 4 of 9 websites, so this view is the closer one to what a stranger sees.
+4. Location. Google used the device location, Poovangal, Kozhikode. Someone searching from Kochi or outside Kerala will see different map packs and may see different results for the searches that have no place name in them (searches 4, 7, 8, 9, 10, 14, 15, 16).
+5. Pacing. The searches ran about a minute apart with no hour break and no 15 minute gap between batches, because Althameem said in chat to go faster. No CAPTCHA or "unusual traffic" page appeared.
+6. Page 2 was never opened, as the rules say. So I can only answer for page 1.
+7. AI Overviews. I read the opening of each one, not the whole text. Search 5 was only partly captured, so Marketlube may or may not be named further down. For search 10 the second sentence may not be the true second sentence.
+8. Step 1c (cities) not run: Keyword Planner gave ranges.
+9. Keyword Planner saved two draft plans by itself, both named "Plan from Oct 9, 2026, 1 PM". I did not save a plan on purpose and did not delete these. Althameem can delete them.
+10. Bing: opening Keyword Research by its address gave "Invalid request"; it worked from the left menu. Bing then gave no data for any keyword and a "too many requests" message on keyword 9's related keywords.
+11. The browser stopped responding from about 13:52 to 14:14 IST. Nothing was lost.
+12. Not done because of the rules: no campaign, ad, budget, conversion, audience or setting was created or changed; no billing or payment details; no new terms; no paid plan; no client account opened; no phone, WhatsApp or email link clicked; no password or code entered; no CAPTCHA solved.
+
+========================================
+PROMPT FOR CLAUDE CODE
+========================================
+Files (Downloads folder, names not confirmed on disk):
+- Keyword Stats 2026-10-09 at 13_25_39.csv   (India, LISTS C1 to C4)
+- Keyword Stats 2026-10-09 at 13_26_10.csv   (Kerala, LISTS C1 to C4)
+- Keyword Stats 2026-10-09 at 13_27_34.csv   (Kerala, LIST C5)
+- No city files, no Bing export, no screenshots.
+
+Keywords with measurable volume (Keyword Planner ranges, India):
+- 100 – 1K: digital marketing agency for education industry; digital marketing agency for schools; social media marketing for schools.
+- 10 – 100 (31 keywords): best education marketing agency in india; branding for educational institutions; digital marketing agency for private schools; digital marketing agency for colleges; higher education digital marketing agency; marketing strategy for educational institutes; marketing ideas for educational institute; coaching centre marketing strategy; coaching institute marketing strategy; how to promote tuition centre; how to get students for coaching classes; how to increase admission in coaching classes; how to increase admission in preschool; preschool marketing ideas; how to increase enrollment in higher education; marketing strategy for overseas education consultants; education consultancy marketing strategy; how to promote education consultancy; marketing strategies for training institute; how to advertise computer training institute; how to get students for training institute; how to sell online courses in india; admission poster malayalam; education marketing case study; google ads for educational institutions; how to advertise educational institution; how to advertise training courses; how to promote coaching classes; how to increase students in coaching; marketing strategy for university recruitment; social media marketing for colleges.
+- Kerala never goes above 10 – 100 for any of these.
+- Everything else in C1 to C4, including all of C2 and C3, shows a dash. Bing shows nothing for any LIST D keyword.
+- Student searches in Kerala (C5) are far larger: hospital administration course 10K – 100K; and 18 keywords at 1K – 10K (tuition centre, study abroad, study abroad consultants, job consultancy, abroad job consultancy, diploma course, paramedical course, fashion designing course, hotel management course, logistics course, aviation course, nebosh course, oil and gas course, fire and safety course, acca course, digital marketing course, data science course, german language course).
+
+Google searches where page 1 had 3 or more agency or guide pages (not courses):
+- 2. marketing for academies in kerala: 5
+- 4. study abroad marketing: 7
+- 5. digital marketing for study abroad consultants kerala: 7
+- 6. study abroad digital marketing agency kerala: 6
+- 7. social media marketing for educational institutions: 7
+- 8. marketing for colleges: 7
+- 9. how to market a training institute: 8
+- 10. digital marketing for schools: 9
+- 11. school marketing agency kerala: 5
+- 16. best schools and colleges marketing agency: 4
+Searches where it had fewer than 3 (page 1 is mostly digital marketing training institutes, or lists and directories):
+- 1. marketing for training institutes in kerala: 0 agency or guide pages, 9 course or training providers
+- 3. training institute marketing agency kerala: 0 agency or guide pages, 9 course or training providers
+- 12. coaching institute marketing agency kerala: 2 agency or guide pages, 6 course or training providers
+- 13. academy marketing agency in kerala: 2 agency or guide pages, 7 course or training providers
+- 14. best academy marketing agency: 0 agency or guide pages, 7 course or training providers
+- 15. best institute marketing agency: 0 agency or guide pages, 4 course or training providers
+
+marketlube.in on page 1 (page 2 was not opened):
+- Search 2, marketing for academies in kerala: position 1, https://marketlube.in/industries/education, and position 5, https://marketlube.in/blog/education-admission-marketing-kerala
+- Search 6, study abroad digital marketing agency kerala: position 3, https://marketlube.in/industries/education
+- Search 11, school marketing agency kerala: position 1, https://marketlube.in/industries/education
+- Search 13, academy marketing agency in kerala: position 1, https://marketlube.in/industries/education
+- Not on page 1 for the other 12 searches. Named in the AI Overview for searches 2, 6 and 11. In no map pack.
+- Search Console does not show these yet: its data ends on 6 October and Google last crawled /industries/education on 8 October.
+- Caveat: these positions were seen from Kozhikode, signed in, in the not-personalised view.

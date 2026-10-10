@@ -1,0 +1,65 @@
+AI agent development company in Calicut, Kerala
+
+Marketlube builds AI agents in Calicut, Kerala: voice agents that make or take a first call, WhatsApp agents that reply on the official API, and assistants that answer an owner's questions from the business's own data, in Malayalam or English. The proof is Xale AI, built by the team behind Marketlube, which Xale's customers use today by text or by voice (reported by our team).
+
+The phone rings while your team is on another call. WhatsApp fills up overnight and the first reply goes out at ten the next morning. The owner wants to know who made the most calls today, or which follow-ups are overdue, and waits for someone to pull a report.
+
+An AI agent takes one of those jobs and does it the same way every time. It works from your own records, says up front that it is an AI, keeps a written note of what it said and hands the person to your team the moment they ask. We give each agent one job, the data it needs and nothing more, and the limits it must not cross, then run it on real calls and chats before it takes more.
+
+The proof is software our own team built and runs. Xale AI, inside Xale CRM from Xale Private Limited, answers in Malayalam or English by a live voice call or by chat, from a workspace's own leads, calls and follow-ups, as xale.in describes it (updated 8 October 2026). Our team reports that it is live for Xale's customers and that they use it every day, by text or by voice, whichever each person picks, and that the analysis behind its answers runs on a backend written in Rust, built for fast answers on large call and CRM logs.
+
+Which calls and chats can an AI agent take before a person does?
+
+AI calling agents. An agent that makes the first call on a lead a person opens, asks one question at a time, writes the note and the agreed callback, and books the lead's own salesperson when the caller asks for a human. Xale's telecaller does this inside Xale CRM, in Malayalam or English.
+
+AI receptionists for incoming calls. An agent that answers when your front desk can't, takes the reason for the call and the caller's details, answers the questions you approved and books a callback with the right person. We scope the greeting, the questions and the hand-over with you, and test them on recorded calls first.
+
+WhatsApp AI agents. Replies on the official WhatsApp Business Platform within Meta's rules for AI providers, from your price list, your stock or your booking slots, with a person taking over the chat from a shared inbox. Our guide to WhatsApp AI chatbots explains what Meta allows.
+
+Malayalam assistants on your own data. An owner asks, by voice or in text, which employee made the most calls today, how many leads came in this week or who closed the most enrolments, and the answer comes from the same calls and records the team works in, with the filters it used shown.
+
+Agents that draft your automations. Say what should happen, such as assigning every new lead to counsellors equally, and the agent drafts the rule for a person to check and save. Xale AI drafts rules this way from plain English or Malayalam.
+
+Agents inside your CRM or ERP. An agent reads your systems through their APIs with the same access the person asking has, so a branch manager never sees another branch's numbers. See custom CRM development and custom ERP development for the systems themselves.
+
+Logs, limits and a person in charge. Every call and chat is logged with its transcript or note, every answer shows where it came from, and a do-not-call request is recorded and honoured on the next call.
+
+A 30-day pilot on real work. One agent, one job, one language first. We read the transcripts with you each week and widen what it does only once the pilot holds up.
+
+Pick one job. The call, chat or question that costs your team the most time each day, written down with the people who handle it now.
+
+Connect the data. The calls, leads, stock or bookings the agent needs, read through an API with the asking person's own access.
+
+Write the limits. What the agent may say, what it must hand over, which hours it works and how it introduces itself.
+
+Pilot for 30 days. Real calls and chats, every one logged, with the transcripts read together each week.
+
+Widen it. A second job, a second language or a second channel, once the first has earned it.
+
+30 days of piloting on real calls before an agent takes more work
+
+1 job per agent at the start
+
+A person takes over whenever a caller asks
+
+What does an AI agent cost with us? Whether it talks, chats or answers questions from your data sets the price. A WhatsApp agent on the official API starts from ₹50,000, an assistant that answers from your own data from ₹1.5 lakh, and a voice agent or AI receptionist, one call flow in English or Malayalam on your existing telephony, from ₹2 lakh plus a 30-day pilot. In the UAE: AED 4,000, 8,000 and 10,000. Call minutes, messages and model usage are billed at cost, in your accounts.
+
+Can an AI agent talk in Malayalam on a phone call? Yes. Xale AI speaks Malayalam by default on a live voice call, with English a click away, and can be interrupted mid-sentence. We test every Malayalam agent on your own recorded calls before it goes live, because accents and the mix of Malayalam and English words differ between teams.
+
+Is an AI calling agent allowed in India? It can be, with care. Calls to customers fall under India's rules on commercial calls, and a recording holds personal data, so the agent says it is an AI, calls only people who enquired or agreed, records consent where you need it and stops when asked. We agree each call flow's consent and recording settings with you before it goes live.
+
+Should an AI receptionist replace the person at our front desk? No. It takes the calls nobody can answer, after hours, at lunch or when every line is busy, and hands anything unusual to a person with a written note. Most teams keep the person and lose fewer calls.
+
+Do you build WhatsApp AI agents? Yes, on the official WhatsApp Business Platform, which allows AI that answers your own customers' questions about your business. Each agent replies from your own data, says it is automated where Meta asks, and a person can take the chat over from a shared inbox.
+
+Is this Xale? Do we need Xale CRM? No. Xale AI is a product of Xale Private Limited, sold with Xale CRM to study abroad consultancies and academies. We build agents for your own systems, whichever CRM, ERP or spreadsheet you run, and the agent, its prompts and its logs stay in your company's accounts.
+
+How do you stop an agent making things up? It answers only from the records it is given and shows the filters behind each number, it has a list of questions it must hand over, and every call and chat is logged so a wrong answer is found and fixed in the next week's review.
+
+Who owns the agent and the data? You do. The agent runs in accounts in your company's name, from the phone line and the WhatsApp number to the model and the cloud, and you get the transcripts, the logs and a written note on how it works.
+
+Xale AI answering in Malayalam on a live voice call, app.xale.in, 9 Oct 2026; the employee's name is blurred. Asked which employee made the most calls today, it names the employee and the count.
+
+The Xale AI panel in Xale CRM, 9 Oct 2026: ask about your data, build an automation, or learn how the CRM works, by chat or by voice.
+
+AI voice agents and receptionists. An AI that takes a first call or answers incoming ones, says up front that it is an AI, writes the note and the callback, and hands the caller to a person when asked. AI calls to customers in India fall under TRAI's rules on commercial calls and the DPDP Act's consent rules, so each call flow's consent and recording settings are agreed with you before it goes live.

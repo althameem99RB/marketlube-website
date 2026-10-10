@@ -1,0 +1,13 @@
+[
+ {"id":"KL4","geo":"IN-KL","terms":["psc coaching","logistics course","aviation course","hospital administration course","mep course"]},
+ {"id":"KL5","geo":"IN-KL","terms":["psc coaching","nebosh","fire and safety course","accounting course","gst course"]},
+ {"id":"S21","geo":"IN","terms":["coaching centre"],"single":true},
+ {"id":"S14","geo":"IN","terms":["diploma course"],"single":true},
+ {"id":"S23","geo":"IN","terms":["engineering admission"],"single":true},
+ {"id":"S24","geo":"IN","terms":["study abroad"],"single":true},
+ {"id":"S10","geo":"IN","terms":["ielts coaching"],"single":true},
+ {"id":"S3","geo":"IN","terms":["nebosh"],"single":true},
+ {"id":"S13","geo":"IN","terms":["job oriented courses"],"single":true},
+ {"id":"S17","geo":"IN","terms":["international school"],"single":true},
+ {"id":"S25","geo":"IN","terms":["online course"],"single":true}
+]

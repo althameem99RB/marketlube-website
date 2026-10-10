@@ -1,0 +1,10 @@
+fixed a month: care 10,000 + build 200,000 / 24 = 18,333; build per minute: native 1.849, parts 2.461
+Ringg AI Rs 6 a connected minute, telephony included                     Rs  6.00/min  break-even native    4,417  parts    5,180 min a month;  after repayment 2,409 / 2,826
+Bolna Rs 5.52, if its rate includes a phone line (confirm on the day)    Rs  5.52/min  break-even native    4,995  parts    5,993 min a month;  after repayment 2,724 / 3,269
+Bolna Rs 5.52 + Plivo Rs 0.38, if it doesn't                             Rs  5.90/min  break-even native    4,526  parts    5,331 min a month;  after repayment 2,469 / 2,908
+Rs 4 plan (Edesy Ultra) + Plivo Rs 0.38 (our assumption)                 Rs  4.38/min  break-even native    7,244  parts    9,554 min a month;  after repayment 3,952 / 5,211
+Rs 4 plan + Edesy's own published telephony $0.07                        Rs 10.76/min  break-even native    2,057  parts    2,208 min a month;  after repayment 1,122 / 1,205
+Rs 3 plan (NextGen's upper rate), phone line included (unknown)          Rs  3.00/min  break-even native   15,933  parts   34,014 min a month;  after repayment 8,691 / 18,553
+Rs 3 plan + Plivo Rs 0.38                                                Rs  3.38/min  break-even native   11,977  parts   19,949 min a month;  after repayment 6,533 / 10,881
+Rs 2 plan (Voicense), phone line included (unknown)                      Rs  2.00/min  break-even native  121,681  parts    never min a month;  after repayment 66,372 / never
+Rs 2 plan + Plivo Rs 0.38                                                Rs  2.38/min  break-even native   34,548  parts    never min a month;  after repayment 18,844 / never

@@ -198,7 +198,19 @@ function ProofNotes({ notes, className }: { notes: ProofNote[]; className?: stri
 /** The case study's capture sizes (its still's and its living layer's) */
 const FEATURE_SIZES = "(min-width: 1360px) 880px, (min-width: 768px) 58vw, (min-width: 640px) 100vw, 42vw";
 
-function CaseFeature({ cs, live }: { cs: CaseStudy; live?: LiveStill }) {
+/**
+ * The SEO page's dated Google rows (SpiderWorks plan 24a-6, push 24a): the lead case study's rankings that a dated
+ * screenshot shows, with where and when, in the person page's row format (src/app/people/_lib/profile.ts). Only
+ * the SEO page prints them, the page CONSENT-REGISTER §1 lists for them; never a Review or AggregateRating.
+ */
+function datedGoogleRows(service: Service, lead?: CaseStudy): string[] {
+  if (service.slug !== "seo" || !lead) return [];
+  return lead.rankings
+    .filter((r) => r.status === "verified" && r.evidence)
+    .map((r) => `“${r.query}” · ${r.result} · ${r.evidence?.seen}`);
+}
+
+function CaseFeature({ cs, live, rows = [] }: { cs: CaseStudy; live?: LiveStill; rows?: string[] }) {
   return (
     <Link
       href={`/case-studies/${cs.slug}`}
@@ -241,6 +253,13 @@ function CaseFeature({ cs, live }: { cs: CaseStudy; live?: LiveStill }) {
         <p className="max-w-[60ch] text-[1rem] leading-relaxed text-fg-2 max-sm:text-[0.9375rem] md:col-span-7 lg:col-span-8">
           {cs.oneLiner}
         </p>
+        {rows.length > 0 && (
+          <ul className="mt-1 grid max-w-[60ch] gap-2 border-t border-line pt-3 text-[0.8125rem] leading-snug text-fg-2 md:col-span-7 md:col-start-6 lg:col-span-8 lg:col-start-5">
+            {rows.map((row) => (
+              <li key={row}>{row}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </Link>
   );
@@ -584,7 +603,7 @@ export function ServiceWork({
           )}
         >
           {[
-            ...(lead ? [<CaseFeature key={lead.slug} cs={lead} live={leadLive} />] : []),
+            ...(lead ? [<CaseFeature key={lead.slug} cs={lead} live={leadLive} rows={datedGoogleRows(service, lead)} />] : []),
             ...items.map((p) => {
               const k = relayAt.get(p.slug);
               const live = cardLive.get(p.slug);

@@ -2,6 +2,7 @@
 title: "Clinic Marketing in Kerala: More Bookings, Ethically"
 description: "How Kerala clinics can win more appointments within medical advertising rules: Google Business Profile, genuine reviews, doctor-led content and search ads."
 date: "2026-09-29"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the healthcare page no longer linked (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["healthcare", "clinic-marketing", "kerala", "local-seo", "google-ads"]
 keyword: "clinic marketing kerala"
@@ -15,7 +16,7 @@ industries: ["healthcare", "beauty-wellness"]
 
 Kerala patients choose a clinic the way they choose most things now: they search Google Maps, ask in the family WhatsApp group and watch a doctor explain something on Instagram. Doctors, however, work under advertising rules that a textile shop never has to think about, which is why generic "grow your business" tactics go wrong in healthcare.
 
-This playbook is the approach we take when planning [marketing for clinics and hospitals](/industries/healthcare): what the rules allow, [how to set up Google so the right patients find you](/services/seo), which ads work without crossing the line, and how to measure bookings without exposing patient data.
+This playbook is the approach we take when planning marketing for clinics and hospitals: what the rules allow, [how to set up Google so the right patients find you](/services/seo), which ads work without crossing the line, and how to measure bookings without exposing patient data.
 
 ## What rules limit how clinics can market in Kerala?
 
@@ -162,3 +163,7 @@ No. Google's policies prohibit offering discounts, free services or payment for 
 ## Grow bookings without risking your registration
 
 Clinics that grow steadily in Kerala do the unglamorous things well: accurate Google profiles, honest reviews, clear treatment and rate pages, and search ads that answer real questions. If you want a plan that respects medical ethics and still fills your appointment book, [talk to our team about your clinic](/contact), or see how we run [search and call campaigns for healthcare](/services/performance-marketing).
+
+## Changelog
+
+- 2026-10-10: The opening no longer links our healthcare industry page; the advice is unchanged.

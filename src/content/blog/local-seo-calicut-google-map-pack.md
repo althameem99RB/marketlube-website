@@ -2,6 +2,7 @@
 title: "Local SEO in Calicut: Rank in the Google Map Pack"
 description: "How Calicut businesses get into Google's map pack: Business Profile set-up, categories, reviews, Calicut vs Kozhikode naming, directories and local pages."
 date: "2026-09-29"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the clinics section links the clinic marketing guide, not the healthcare page (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
 category: "seo-and-ai-search"
 tags: ["local-seo", "google-business-profile", "calicut", "kozhikode", "google-maps"]
 keyword: "local SEO Calicut"
@@ -120,7 +121,7 @@ AI search is now part of local discovery too. Google's AI Overviews and assistan
 
 ### Clinics and hospitals
 
-Give each patient-facing doctor a practitioner profile if they want one, and keep the clinic's own profile separate. Respond to reviews without confirming that the reviewer is a patient or discussing treatment. Keep Practo and your Google details consistent. Our page on [marketing for healthcare providers](/industries/healthcare) covers the ethical limits on medical promotion.
+Give each patient-facing doctor a practitioner profile if they want one, and keep the clinic's own profile separate. Respond to reviews without confirming that the reviewer is a patient or discussing treatment. Keep Practo and your Google details consistent. Our [clinic marketing guide](/blog/clinic-marketing-kerala) covers the ethical limits on medical promotion.
 
 ### Restaurants and cafés
 
@@ -169,3 +170,7 @@ No. Google says rankings cannot be bought, and results vary by the searcher's lo
 ## Get found by customers near you
 
 Local SEO in Calicut comes down to accurate details, genuine reviews and useful pages, kept up month after month. It is one part of a wider plan; our [90-day digital marketing plan for small businesses in Kerala](/blog/digital-marketing-small-business-kerala) shows where it sits beside ads and WhatsApp. If you want a local SEO audit of your Business Profile and website, [get in touch with our team](/contact). You can also see what our [SEO service for Google and AI search](/services/seo) includes.
+
+## Changelog
+
+- 2026-10-10: The clinics section now links our clinic marketing guide instead of our healthcare industry page; the advice is unchanged.

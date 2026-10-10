@@ -2,7 +2,7 @@
 title: "Landing Page Checklist: Turn Ad Clicks Into Leads"
 description: "A 25-point landing page optimisation checklist for lead ads: message match, a 2.5-second load, WhatsApp and forms, K-RERA rules and India's dark pattern rules."
 date: "2026-10-07"
-updated: "2026-10-09" # RELEASE_DAY (push 23): the coaching guidelines' reach corrected
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the opening says we build websites for Calicut businesses too, with a link
 category: "performance-marketing"
 tags: ["landing-pages", "conversion-rate", "lead-generation", "core-web-vitals", "kerala"]
 keyword: "landing page optimization checklist"
@@ -14,7 +14,7 @@ industries: ["education", "real-estate"]
 
 > **Quick answer:** A landing page converts ad clicks into leads when it repeats the ad's promise in its headline, loads in under 2.5 seconds on a phone, offers one clear action (a short form, a WhatsApp chat or a call) and shows real proof before the first scroll. In India it must also avoid the dark patterns the consumer protection authority now fines, and property, coaching and clinic pages carry their own legal requirements.
 
-We design landing pages and run the ads that point to them as part of our [performance marketing work in Kerala and the Gulf](/services/performance-marketing), so this checklist is the one we use ourselves. It covers what matters after the click: the page.
+We design landing pages and run the ads that point to them as part of our [performance marketing work in Kerala and the Gulf](/services/performance-marketing), and build [websites for Calicut businesses](/web-design-company-calicut) too, so this checklist is the one we use ourselves. It covers what matters after the click: the page.
 
 The maths is simple, and it is why we treat the page as part of the campaign. If the same ad spend brings the same clicks, a page that converts twice as well halves your cost per lead. Unbounce's [2024 Conversion Benchmark Report](https://unbounce.com/conversion-benchmark-report/), which looked at more than 41,000 landing pages, put the median conversion rate across industries at 6.6%, with 83% of visits on mobile. Most pages sit around that median, and the gap between an ordinary page and a good one is usually a handful of fixable things. Here they are, ending with a 25-point checklist.
 
@@ -177,3 +177,4 @@ Most pages fail on two or three of these points, not twenty. If you want us to r
 ## Changelog
 
 - 2026-10-09: Corrected the reach of the consumer authority's 2024 coaching guidelines: they apply to anyone engaged in coaching, tuition included, not only to coaching centres with more than 50 students (that number only defines a "coaching centre"), as its press release says.
+- 2026-10-10: The opening now says we also build websites for Calicut businesses, with a link to that page.

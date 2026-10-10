@@ -1,0 +1,106 @@
+# id	family	seed	gls
+F1	founder	logistics company marketing agency in uae	ae,in
+F1a	founder	logistics company marketing agency	ae,in
+F1b	founder	logistics company marketing	ae,in
+F2	founder	logistics company website designing and development agency in uae	ae,in
+F2a	founder	logistics company website designing	ae,in
+F2b	founder	logistics company website	ae,in
+F3	founder	digital marketing service for logisitcs company	ae,in
+F3a	founder	digital marketing service for logistics company	ae,in
+F3b	founder	digital marketing service for logistics	ae,in
+F3c	founder	digital marketing services for logistics companies	ae,in
+F4	founder	designing and creative agency for logistics company	ae,in
+F4a	founder	creative agency for logistics company	ae,in
+F4b	founder	design agency for logistics company	ae,in
+M1	marketing	logistics marketing agency	ae,in
+M2	marketing	logistics marketing	ae,in
+M3	marketing	logistics digital marketing	ae,in
+M4	marketing	digital marketing for logistics	ae,in
+M5	marketing	marketing for logistics companies	ae,in
+M6	marketing	marketing agency for logistics	ae,in
+M7	marketing	logistics advertising	ae,in
+M8	marketing	logistics seo	ae,in
+M9	marketing	seo for logistics	ae,in
+M10	marketing	logistics lead generation	ae,in
+M11	marketing	lead generation for logistics	ae,in
+M12	marketing	social media marketing for logistics	ae,in
+M13	marketing	google ads for logistics	ae,in
+M14	marketing	linkedin marketing for logistics	ae,in
+W1	web	logistics website design	ae,in
+W2	web	logistics website development	ae,in
+W3	web	logistics web design	ae,in
+W4	web	website for logistics company	ae,in
+W5	web	logistics website	ae,in
+A1	apps	logistics app development	ae,in
+A2	apps	logistics software development	ae,in
+A3	apps	courier app development	ae,in
+A4	apps	delivery app development	ae,in
+A5	apps	logistics portal	ae,in
+B1	brand	logistics branding	ae,in
+B2	brand	logistics logo	ae,in
+B3	brand	logistics company profile	ae,in
+B4	brand	logistics brochure	ae,in
+B5	brand	logistics creative	ae,in
+B6	brand	logistics video	ae,in
+B7	brand	logistics corporate video	ae,in
+S1	sector	freight forwarding marketing	ae,in
+S2	sector	marketing for freight forwarders	ae,in
+S3	sector	freight forwarder website	ae,in
+S4	sector	freight forwarding website	ae,in
+S5	sector	courier company marketing	ae,in
+S6	sector	courier marketing	ae,in
+S7	sector	courier website design	ae,in
+S8	sector	courier business marketing	ae,in
+S9	sector	cargo company marketing	ae,in
+S10	sector	cargo website	ae,in
+S11	sector	cargo business marketing	ae,in
+S12	sector	shipping company marketing	ae,in
+S13	sector	shipping company website	ae,in
+S14	sector	transport company marketing	ae,in
+S15	sector	transport company website	ae,in
+S16	sector	trucking company marketing	ae
+S17	sector	moving company marketing	ae
+S18	sector	packers and movers marketing	in
+S19	sector	packers and movers website	in
+S20	sector	packers and movers seo	in
+S21	sector	packers and movers leads	in
+S22	sector	warehouse marketing	ae
+S23	sector	3pl marketing	ae
+S24	sector	customs broker marketing	ae
+S25	sector	customs clearance website	ae
+S26	sector	cargo service marketing	ae,in
+L1	learn	how to market a logistics company	ae,in
+L2	learn	how to get clients for logistics	ae,in
+L3	learn	how to get customers for courier	ae,in
+L4	learn	logistics marketing strategy	ae,in
+L5	learn	logistics marketing ideas	ae,in
+L6	learn	b2b marketing for logistics	ae,in
+L7	learn	marketing plan for logistics company	ae,in
+L8	learn	how to grow logistics business	ae,in
+L9	learn	how to start cargo business	ae,in
+P1	place	logistics marketing agency in 	ae,in
+P2	place	digital marketing for logistics companies in 	ae,in
+P3	place	logistics website design in 	ae,in
+P4	place	logistics website development company in 	ae,in
+P5	place	logistics app development company in 	ae,in
+P6	place	logistics software development company in 	ae,in
+P7	place	logistics branding agency in 	ae,in
+P8	place	seo for logistics companies in 	ae,in
+P9	place	logistics company website design in 	ae,in
+P10	place	courier app development in 	ae,in
+C1	consumer	cargo to kerala	ae
+C2	consumer	door to door cargo	ae
+C3	consumer	dubai to kerala cargo	ae
+C4	consumer	cargo service in dubai	ae
+C5	consumer	courier service in dubai	ae
+C6	consumer	logistics company in dubai	ae
+C7	consumer	freight forwarders in dubai	ae
+C8	consumer	movers in dubai	ae
+C9	consumer	customs clearance dubai	ae
+C10	consumer	logistics companies in uae	ae
+C11	consumer	logistics company in kerala	in
+J1	job	logistics marketing jobs	ae,in
+J2	job	logistics course in kerala	in
+J3	job	logistics jobs in dubai	ae
+AR1	arabic	تسويق شركات الشحن	ae
+AR2	arabic	تصميم موقع شركة شحن	ae

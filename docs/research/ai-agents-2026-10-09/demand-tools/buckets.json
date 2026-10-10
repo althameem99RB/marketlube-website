@@ -1,0 +1,251 @@
+[
+ {
+  "bucket": "1 build or hire",
+  "phrases": 97,
+  "withdata": 74,
+  "cells": {
+   "india": "99,250 (19,850-198,500)",
+   "kerala": "4,075 (810-8,150)",
+   "uae": "5,515 (1,100-11,030)",
+   "qatar": "700 (140-1,400)",
+   "saudi": "810 (160-1,620)",
+   "obk": "670 (130-1,340)",
+   "gcc5": "2,635 (520-5,270)"
+  },
+  "value": 3.29,
+  "top": [
+   "ai and automation (IN 10K-100K)",
+   "ai automation (IN 10K-100K)",
+   "ai for automation (IN 10K-100K)",
+   "ai in automation (IN 10K-100K)"
+  ]
+ },
+ {
+  "bucket": "2 product or tool",
+  "phrases": 136,
+  "withdata": 134,
+  "cells": {
+   "india": "75,850 (15,170-151,700)",
+   "kerala": "8,045 (1,590-16,090)",
+   "uae": "6,425 (1,270-12,850)",
+   "qatar": "510 (100-1,020)",
+   "saudi": "1,050 (210-2,100)",
+   "obk": "555 (110-1,110)",
+   "gcc5": "5,745 (1,130-11,490)"
+  },
+  "value": 6.85,
+  "top": [
+   "ai workflow automation (IN 1K-10K)",
+   "ai calling agent (IN 1K-10K)",
+   "ai chatbot platform (IN 1K-10K)",
+   "ai powered chatbot (IN 1K-10K)"
+  ]
+ },
+ {
+  "bucket": "3 cost",
+  "phrases": 7,
+  "withdata": 7,
+  "cells": {
+   "india": "1,700 (340-3,400)",
+   "kerala": "305 (60-610)",
+   "uae": "260 (50-520)",
+   "qatar": "5 (0-10)",
+   "saudi": "50 (10-100)",
+   "obk": "5 (0-10)",
+   "gcc5": "210 (40-420)"
+  },
+  "value": 1.35,
+  "top": [
+   "ai chatbot development cost (IN 100-1K)",
+   "ai development cost (IN 100-1K)",
+   "chat bot pricing (IN 100-1K)",
+   "ai chatbot pricing (IN 10-100)"
+  ]
+ },
+ {
+  "bucket": "4 how-to or learn",
+  "phrases": 58,
+  "withdata": 56,
+  "cells": {
+   "india": "9,105 (1,820-18,210)",
+   "kerala": "2,340 (460-4,680)",
+   "uae": "2,385 (470-4,770)",
+   "qatar": "450 (90-900)",
+   "saudi": "400 (80-800)",
+   "obk": "450 (90-900)",
+   "gcc5": "1,730 (340-3,460)"
+  },
+  "value": 4.81,
+  "top": [
+   "ai agents for business (IN 100-1K)",
+   "ai chatbot for business (IN 100-1K)",
+   "chatbot business (IN 100-1K)",
+   "artificial intelligence in crm (IN 100-1K)"
+  ]
+ },
+ {
+  "bucket": "5 language-specific",
+  "phrases": 2,
+  "withdata": 1,
+  "cells": {
+   "india": "500 (100-1,000)",
+   "kerala": "500 (100-1,000)",
+   "uae": "50 (10-100)",
+   "qatar": "50 (10-100)",
+   "saudi": "50 (10-100)",
+   "obk": "50 (10-100)",
+   "gcc5": ""
+  },
+  "value": 0.01,
+  "top": [
+   "malayalam ai chatbot (IN 100-1K)"
+  ]
+ },
+ {
+  "bucket": "6 industry-specific",
+  "phrases": 50,
+  "withdata": 49,
+  "cells": {
+   "india": "5,150 (1,030-10,300)",
+   "kerala": "1,585 (300-3,170)",
+   "uae": "1,775 (340-3,550)",
+   "qatar": "50 (10-100)",
+   "saudi": "100 (20-200)",
+   "obk": "5 (0-10)",
+   "gcc5": "1,495 (280-2,990)"
+  },
+  "value": 0.4,
+  "top": [
+   "financial chatbots (IN 100-1K)",
+   "ai chatbot for ecommerce (IN 100-1K)",
+   "chatbots for education (IN 100-1K)",
+   "ai and automation in hr (IN 100-1K)"
+  ]
+ },
+ {
+  "bucket": "7 skipped (X-BRAND)",
+  "phrases": 275,
+  "withdata": 274,
+  "cells": {
+   "india": "14,260 (2,810-28,520)",
+   "kerala": "7,690 (1,440-15,380)",
+   "uae": "7,450 (1,380-14,900)",
+   "qatar": "",
+   "saudi": "",
+   "obk": "",
+   "gcc5": "8,525 (1,610-17,050)"
+  },
+  "value": 0.0,
+  "top": [
+   "ai chat google (IN 100-1K)",
+   "ai chatbot google (IN 100-1K)",
+   "chatbot ai google (IN 100-1K)",
+   "google developers machine learning (IN 100-1K)"
+  ]
+ },
+ {
+  "bucket": "7 skipped (X-CONSUMER)",
+  "phrases": 1114,
+  "withdata": 1111,
+  "cells": {
+   "india": "12,531,885 (2,506,280-25,063,770)",
+   "kerala": "214,850 (42,680-429,700)",
+   "uae": "141,415 (27,990-282,830)",
+   "qatar": "",
+   "saudi": "",
+   "obk": "",
+   "gcc5": "148,070 (29,330-296,140)"
+  },
+  "value": 0.0,
+  "top": [
+   "ai chat (IN 1M-10M)",
+   "ai chatbot (IN 1M-10M)",
+   "ai conversation bot (IN 1M-10M)",
+   "artificial intelligence chat (IN 1M-10M)"
+  ]
+ },
+ {
+  "bucket": "7 skipped (X-DEV)",
+  "phrases": 145,
+  "withdata": 145,
+  "cells": {
+   "india": "31,520 (6,300-63,040)",
+   "kerala": "4,815 (920-9,630)",
+   "uae": "4,505 (850-9,010)",
+   "qatar": "",
+   "saudi": "",
+   "obk": "",
+   "gcc5": "4,445 (840-8,890)"
+  },
+  "value": 0.0,
+  "top": [
+   "ai and web development (IN 1K-10K)",
+   "ai for web development (IN 1K-10K)",
+   "ai in web development (IN 1K-10K)",
+   "ai web design (IN 1K-10K)"
+  ]
+ },
+ {
+  "bucket": "7 skipped (X-NONAI)",
+  "phrases": 18,
+  "withdata": 18,
+  "cells": {
+   "india": "7,650 (1,530-15,300)",
+   "kerala": "720 (140-1,440)",
+   "uae": "520 (100-1,040)",
+   "qatar": "",
+   "saudi": "",
+   "obk": "",
+   "gcc5": "660 (130-1,320)"
+  },
+  "value": 0.0,
+  "top": [
+   "crm software for real estate agents (IN 1K-10K)",
+   "ai video agency (IN 100-1K)",
+   "ai video production company (IN 100-1K)",
+   "crm for real estate agents (IN 100-1K)"
+  ]
+ },
+ {
+  "bucket": "7 skipped (X-OTHERAUTO)",
+  "phrases": 119,
+  "withdata": 119,
+  "cells": {
+   "india": "16,665 (3,330-33,330)",
+   "kerala": "4,360 (850-8,720)",
+   "uae": "4,570 (890-9,140)",
+   "qatar": "",
+   "saudi": "",
+   "obk": "",
+   "gcc5": "3,935 (750-7,870)"
+  },
+  "value": 0.0,
+  "top": [
+   "automatic ai (IN 1K-10K)",
+   "ai and digital transformation (IN 100-1K)",
+   "ai automatic (IN 100-1K)",
+   "ai digital transformation (IN 100-1K)"
+  ]
+ },
+ {
+  "bucket": "7 skipped (X-RESEARCH)",
+  "phrases": 150,
+  "withdata": 148,
+  "cells": {
+   "india": "16,210 (3,230-32,420)",
+   "kerala": "5,000 (960-10,000)",
+   "uae": "5,130 (980-10,260)",
+   "qatar": "",
+   "saudi": "",
+   "obk": "",
+   "gcc5": "5,370 (1,030-10,740)"
+  },
+  "value": 0.0,
+  "top": [
+   "artificial intelligence in homes (IN 1K-10K)",
+   "advances in ai (IN 100-1K)",
+   "advances in artificial intelligence (IN 100-1K)",
+   "advances in artificial intelligence and machine learning (IN 100-1K)"
+  ]
+ }
+]

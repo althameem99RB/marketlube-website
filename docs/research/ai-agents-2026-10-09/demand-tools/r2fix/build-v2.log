@@ -1,0 +1,127 @@
+intent changes against the first run (61):
+   B-AGENT      ai agent development                             hire-head -> hire      (IT plan 708)
+   B-AICRMERP   ai crm development                               hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AICRMERP   ai erp development                               hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AICRMERP   ai powered business software                     hire-head -> hire      (IT plan 708)
+   B-AICRMERP   ai powered crm and erp                           hire-head -> hire      (IT plan 708)
+   B-AICRMERP   custom ai crm                                    hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AIDEV      ai and machine learning development services     hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AIDEV      ai application development services              hire-head -> hire      (IT plan Discover)
+   B-AIDEV      ai developers                                    hire-head -> hire      (IT plan Discover)
+   B-AIDEV      ai development agency                            hire-head -> hire      (IT plan Discover)
+   B-AIDEV      ai development companies                         hire-head -> hire      (IT plan Discover)
+   B-AIDEV      ai development company                           hire-head -> hire      (IT plan 708)
+   B-AIDEV      ai development service                           hire-head -> hire      (IT plan Discover)
+   B-AIDEV      ai development services                          hire-head -> hire      (IT plan Discover)
+   B-AIDEV      ai devs                                          hire-head -> hire      (IT plan Discover)
+   B-AIDEV      ai integration services                          hire-head -> hire      (IT plan 708)
+   B-AIDEV      ai software developers                           hire-head -> hire      (IT plan Discover)
+   B-AIDEV      ai software development companies                hire-head -> hire      (IT plan Discover)
+   B-AIDEV      ai software development company                  hire-head -> hire      (IT plan 708)
+   B-AIDEV      artificial intelligence developers               hire-head -> hire      (IT plan Discover)
+   B-AIDEV      artificial intelligence development companies    hire-head -> hire      (IT plan Discover)
+   B-AIDEV      generative ai development company                hire-head -> hire      (IT plan 708)
+   B-AIDEV      leading ai development companies                 hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AIDEV      machine learning development companies           hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AIDEV      machine learning development firm                hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AIDEV      machine learning development services            hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AIDEV      ml development services                          hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AIDEV      top ai development companies                     hire-head -> hire      (IT plan Discover)
+   B-AUTO       ai automation agency                             hire-head -> hire      (IT plan 708)
+   B-AUTO       ai automation companies                          hire-head -> hire      (IT plan Discover)
+   B-AUTO       ai automation company                            hire-head -> hire      (IT plan 708)
+   B-AUTO       ai workflow automation agency                    hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AUTO       automation ai company                            hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AUTO       mortgage ai automation company                   hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-AUTO       n8n automation agency                            hire-head -> hire      (IT plan 708)
+   B-AUTO       workflow automation services                     hire-head -> hire      (IT plan 708)
+   B-CHATBOT    ai chatbot companies                             hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-CHATBOT    ai chatbot development                           hire-head -> hire      (IT plan 708)
+   B-CHATBOT    ai chatbot service                               hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-CHATBOT    best chatbot companies                           hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-CHATBOT    chatbot companies                                hire-head -> hire      (IT plan Discover)
+   B-CHATBOT    chatbot consulting                               hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-CHATBOT    chatbot expert                                   hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-CHATBOT    chatbot service                                  hire-head -> hire      (IT plan Discover)
+   B-CHATBOT    companies with chatbots                          hire-head -> hire      (IT plan Discover)
+   B-CHATBOT    conversational ai chatbot companies              hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-CHATBOT    conversational ai chatbot service                hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-CHATBOT    conversational ai companies                      hire-head -> hire      (IT plan Discover)
+   B-CHATBOT    top ai chatbot companies                         hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-CHATBOT    top chatbot companies                            hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-CHATBOT    top conversational ai companies                  hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-VOICE      ai voice agent company                           hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-VOICE      ai voice agent development                       hire-head -> hire      (IT plan rule: provider word or curated list)
+   B-WA         whatsapp chatbot development company             hire-head -> hire      (IT plan 708)
+   B-WA         whatsapp chatbot service                         hire-head -> hire      (IT plan rule: provider word or curated list)
+   L-AIERP      ai erp in dubai                                  product   -> vendor    (IT plan 708)
+   L-AIERP      ai erp in india                                  product   -> vendor    (IT plan 708)
+   L-AIERP      ai powered erp                                   learn     -> product   (IT plan 708)
+   P-AICRM      ai crm in dubai                                  product   -> vendor    (IT plan 708)
+   P-AICRM      ai crm in india                                  product   -> vendor    (IT plan 708)
+   P-WA         whatsapp ai chatbot                              product   -> learn     (IT plan 708)
+median AI hire bid by location (708 list): {'india': 230.29, 'kerala': 95.19, 'uae': 1352.36, 'qatar': 1225.05, 'saudi': 809.14, 'obk': 305.94}
+B-AIDEV@UAE      hire      v   4.46 pf 0.15 | IN                    KL                  AE 2805 (560-5610)  QA              SA              OBK              | 
+P-WA             product   v   2.84 pf 0.80 | IN 12750 (2550-25500) KL 1050 (210-2100)  AE 1050 (210-2100)  QA 150 (30-300) SA 600 (120-1200) OBK 150 (30-300) | if product searchers were valued as vendor choice (0.3 instead of 0.05
+L-AUTO           learn     v   2.42 pf 0.70 | IN 3450 (690-6900)    KL 700 (140-1400)   AE 700 (140-1400)   QA 50 (10-100)  SA 50 (10-100)  OBK 50 (10-100)  | 
+C-AI             price     v   1.35 pf 0.60 | IN 1700 (340-3400)    KL 305 (60-610)     AE 260 (50-520)     QA 5 (0-10)     SA 50 (10-100)  OBK 5 (0-10)     | 
+L-AGENTS         learn     v   1.19 pf 0.80 | IN 1500 (300-3000)    KL 150 (30-300)     AE 150 (30-300)     QA 100 (20-200) SA 100 (20-200) OBK 100 (20-200) | 
+P-CHATPLATFORM   product   v   1.04 pf 0.40 | IN 23900 (4780-47800) KL 3245 (640-6490)  AE 1445 (280-2890)  QA              SA              OBK              | if product searchers were valued as vendor choice (0.3 instead of 0.05
+P-CALLING        product   v   1.00 pf 0.85 | IN 5000 (1000-10000)  KL 50 (10-100)      AE 50 (10-100)      QA 50 (10-100)  SA 50 (10-100)  OBK 50 (10-100)  | if product searchers were valued as vendor choice (0.3 instead of 0.05
+P-VOICE          product   v   0.87 pf 0.85 | IN 7600 (1520-15200)  KL 765 (150-1530)   AE 855 (170-1710)   QA 50 (10-100)  SA 50 (10-100)  OBK 50 (10-100)  | if product searchers were valued as vendor choice (0.3 instead of 0.05
+B-AUTO@UAE       hire      v   0.82 pf 0.15 | IN                    KL                  AE 1350 (270-2700)  QA              SA              OBK              | 
+P-AUTO           product   v   0.78 pf 0.60 | IN 6200 (1240-12400)  KL 805 (160-1610)   AE 805 (160-1610)   QA              SA              OBK              | if product searchers were valued as vendor choice (0.3 instead of 0.05
+P-CHATSUPPORT    product   v   0.63 pf 0.50 | IN 9000 (1800-18000)  KL 810 (160-1620)   AE 810 (160-1620)   QA              SA              OBK              | if product searchers were valued as vendor choice (0.3 instead of 0.05
+H-AI-IN          hire      v   0.45 pf 0.15 | IN 1500 (300-3000)    KL 150 (30-300)     AE 150 (30-300)     QA 100 (20-200) SA 150 (30-300) OBK 150 (30-300) | 
+P-RECEPTION      product   v   0.43 pf 0.60 | IN 5050 (1010-10100)  KL 100 (20-200)     AE 100 (20-200)     QA 55 (10-110)  SA 100 (20-200) OBK 55 (10-110)  | if product searchers were valued as vendor choice (0.3 instead of 0.05
+P-CHATWEB        product   v   0.38 pf 0.50 | IN 3750 (750-7500)    KL 870 (170-1740)   AE 960 (190-1920)   QA              SA              OBK              | if product searchers were valued as vendor choice (0.3 instead of 0.05
+P-AICRM          product   v   0.32 pf 0.67 | IN 1600 (320-3200)    KL 250 (50-500)     AE 250 (50-500)     QA 150 (30-300) SA 150 (30-300) OBK 150 (30-300) | if product searchers were valued as vendor choice (0.3 instead of 0.05
+L-AIERP          learn     v   0.29 pf 0.70 | IN 1200 (240-2400)    KL 350 (70-700)     AE 350 (70-700)     QA 250 (50-500) SA 200 (40-400) OBK 250 (50-500) | 
+IND-EDU          learn     v   0.23 pf 0.90 | IN 800 (160-1600)     KL 260 (50-520)     AE 170 (30-340)     QA              SA              OBK              | 
+B-AIDEV@KL       hire      v   0.22 pf 0.70 | IN                    KL 1955 (390-3910)  AE                  QA              SA              OBK              | if India-wide searches counted (all Indian cities, as a national servi
+H-AI-UAE         hire      v   0.20 pf 0.15 | IN 1150 (230-2300)    KL 200 (40-400)     AE 250 (50-500)     QA 100 (20-200) SA 105 (20-210) OBK 55 (10-110)  | 
+L-ANALYTICS      learn     v   0.14 pf 0.70 | IN 600 (120-1200)     KL 60 (10-120)      AE 105 (20-210)     QA 50 (10-100)  SA 50 (10-100)  OBK 50 (10-100)  | 
+B-AIDEV@KSA      hire      v   0.12 pf 0.10 | IN                    KL                  AE                  QA              SA 200 (40-400) OBK              | 
+IND-HR           product   v   0.12 pf 0.30 | IN 1000 (200-2000)    KL 100 (20-200)     AE 100 (20-200)     QA              SA              OBK              | 
+B-CHATBOT@UAE    hire      v   0.10 pf 0.15 | IN                    KL                  AE 760 (150-1520)   QA              SA              OBK              | 
+P-TELECALLER     product   v   0.10 pf 0.90 | IN 500 (100-1000)     KL 50 (10-100)      AE 50 (10-100)      QA 5 (0-10)     SA 50 (10-100)  OBK 50 (10-100)  | if product searchers were valued as vendor choice (0.3 instead of 0.05
+B-AGENT@UAE      hire      v   0.06 pf 0.15 | IN                    KL                  AE 50 (10-100)      QA              SA              OBK              | 
+B-AUTO@QA        hire      v   0.06 pf 0.10 | IN                    KL                  AE                  QA 200 (40-400) SA              OBK              | 
+L-RPA            learn     v   0.06 pf 0.10 | IN 1805 (360-3610)    KL 1025 (200-2050)  AE 1025 (200-2050)  QA              SA              OBK              | 
+B-AGENT@KSA      hire      v   0.05 pf 0.10 | IN                    KL                  AE                  QA              SA 50 (10-100)  OBK              | 
+B-AUTO@KSA       hire      v   0.05 pf 0.10 | IN                    KL                  AE                  QA              SA 200 (40-400) OBK              | 
+B-AUTO@KL        hire-head v   0.04 pf 0.75 | IN                    KL 900 (180-1800)   AE                  QA              SA              OBK              | if India-wide searches counted (all Indian cities, as a national servi
+IND-ECOM         product   v   0.04 pf 0.30 | IN 800 (160-1600)     KL 305 (60-610)     AE 260 (50-520)     QA              SA              OBK              | 
+B-AUTO@OBK       hire      v   0.02 pf 0.10 | IN                    KL                  AE                  QA              SA              OBK 110 (20-220) | 
+B-AGENT@KL       hire      v   0.01 pf 0.75 | IN                    KL 50 (10-100)      AE                  QA              SA              OBK              | if India-wide searches counted (all Indian cities, as a national servi
+IND-RE           product   v   0.01 pf 0.20 | IN 550 (110-1100)     KL 100 (20-200)     AE 100 (20-200)     QA              SA 50 (10-100)  OBK              | 
+LANG-ML          product   v   0.01 pf 1.00 | IN 500 (100-1000)     KL 500 (100-1000)   AE 50 (10-100)      QA 50 (10-100)  SA 50 (10-100)  OBK 50 (10-100)  | if product searchers were valued as vendor choice (0.3 instead of 0.05
+P-AIDOCS         product   v   0.01 pf 0.20 | IN 500 (100-1000)     KL 50 (10-100)      AE 50 (10-100)      QA 50 (10-100)  SA 50 (10-100)  OBK 50 (10-100)  | if product searchers were valued as vendor choice (0.3 instead of 0.05
+B-AGENT@OBK      hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA              SA              OBK 50 (10-100)  | 
+B-AGENT@QA       hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA 50 (10-100)  SA              OBK              | 
+B-AICRMERP@KL    hire      v   0.00 pf 0.75 | IN                    KL                  AE                  QA              SA              OBK              | 
+B-AIDEV@OBK      hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA              SA              OBK 155 (30-310) | 
+B-AIDEV@QA       hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA 200 (40-400) SA              OBK              | 
+B-CHATBOT@KL     hire      v   0.00 pf 0.70 | IN                    KL 670 (130-1340)   AE                  QA              SA              OBK              | if India-wide searches counted (all Indian cities, as a national servi
+B-CHATBOT@KSA    hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA              SA 50 (10-100)  OBK              | 
+B-CHATBOT@OBK    hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA              SA              OBK 50 (10-100)  | 
+B-CHATBOT@QA     hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA 50 (10-100)  SA              OBK              | 
+B-VOICE@KL       hire      v   0.00 pf 0.85 | IN                    KL 100 (20-200)     AE                  QA              SA              OBK              | if India-wide searches counted (all Indian cities, as a national servi
+B-VOICE@KSA      hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA              SA 55 (10-110)  OBK              | 
+B-VOICE@OBK      hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA              SA              OBK 100 (20-200) | 
+B-VOICE@UAE      hire      v   0.00 pf 0.15 | IN                    KL                  AE 100 (20-200)     QA              SA              OBK              | 
+B-WA@KL          hire      v   0.00 pf 0.50 | IN                    KL 50 (10-100)      AE                  QA              SA              OBK              | if India-wide searches counted (all Indian cities, as a national servi
+B-WA@UAE         hire      v   0.00 pf 0.10 | IN                    KL                  AE 50 (10-100)      QA              SA              OBK              | 
+H-AI-KL          hire      v   0.00 pf 0.70 | IN                    KL                  AE                  QA              SA              OBK              | 
+H-AI-KSA         hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA              SA              OBK              | 
+H-AI-QA          hire      v   0.00 pf 0.10 | IN                    KL                  AE                  QA              SA              OBK              | 
+IND-BFSI         product   v   0.00 pf 0.05 | IN 1000 (200-2000)    KL 235 (40-470)     AE 415 (80-830)     QA              SA              OBK              | 
+IND-HEALTH       product   v   0.00 pf 0.15 | IN 650 (130-1300)     KL 425 (80-850)     AE 425 (80-850)     QA 50 (10-100)  SA 50 (10-100)  OBK 5 (0-10)     | 
+IND-OTHER        product   v   0.00 pf 0.10 | IN 350 (70-700)       KL 160 (30-320)     AE 305 (60-610)     QA              SA              OBK              | 
+L-AICRM          learn     v   0.00 pf 0.70 | IN 50 (10-100)        KL 5 (0-10)         AE 5 (0-10)         QA              SA              OBK              | 
+X-BRAND          skip      v   0.00 pf 0.00 | IN 14260 (2810-28520) KL 7690 (1440-15380) AE 7450 (1380-14900) QA              SA              OBK              | 
+X-CONSUMER       skip      v   0.00 pf 0.00 | IN 12538785 (2507660-25077570) KL 215600 (42830-431200) AE 142415 (28190-284830) QA              SA              OBK              | 
+X-DEV            skip      v   0.00 pf 0.00 | IN 31520 (6300-63040) KL 4815 (920-9630)  AE 4505 (850-9010)  QA              SA              OBK              | 
+X-NONAI          skip      v   0.00 pf 0.00 | IN 7650 (1530-15300)  KL 720 (140-1440)   AE 520 (100-1040)   QA              SA              OBK              | 
+X-OTHERAUTO      skip      v   0.00 pf 0.00 | IN 16665 (3330-33330) KL 4360 (850-8720)  AE 4570 (890-9140)  QA              SA              OBK              | 
+X-RESEARCH       skip      v   0.00 pf 0.00 | IN 16210 (3230-32420) KL 5000 (960-10000) AE 5130 (980-10260) QA              SA              OBK              | 

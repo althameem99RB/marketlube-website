@@ -120,14 +120,12 @@ const PROOF: Partial<Record<Slug, CaseStudySlug[]>> = {
   // published client lead flow, not AI) prove the workflow side without listing the service themselves
   "ai-automation": ["xale", "reelsbuddy", "diyes"],
   // DiYES and VONA list these services themselves; naming them here puts them first in the links.
-  // VONA leads on Meta ads: its sprint figures (reported by our team) are the clearest ads result we publish.
-  // Clarix next (4 Oct 2026): the one ads result read from the ad account itself, Meta's counts in its Ads
+  // Drillshore leads (push 24a, SpiderWorks plan 24a-8; decision D53m, SW15; the look's pick in looks.ts): Meta's
+  // own counts for its 43 campaigns, with the spend, read from its Ads Manager export (case-studies.ts DRILLSHORE_ADS).
+  // VONA next: its sprint figures (reported by our team). Clarix then (4 Oct 2026): Meta's counts in its Ads
   // Manager export (lead-form enquiries in the 2026 admission season; case-studies.ts CLARIX_ADS).
   // Skymark then: over ₹15 lakh of Meta ad spend on a steady run of video creatives (reported by our team)
-  // Drillshore after Clarix (8 Oct 2026): the second ads result read from the ad account itself, Meta's counts
-  // for 43 campaigns with the spend (case-studies.ts DRILLSHORE_ADS). VONA stays the lead (the look's pick);
-  // making Drillshore the lead is a one-line looks.ts change, for the lead to decide
-  "performance-marketing": ["vona-school-of-design", "clarix", "drillshore-academy", "skymark-education", "diyes"],
+  "performance-marketing": ["drillshore-academy", "vona-school-of-design", "clarix", "skymark-education", "diyes"],
   // Instagram growth stories; TasHeel's account grew on reels (we shot its presenter reels; credit Marketlube, never ReelsBuddy)
   // Skymark: 60+ video creatives a month plus social creatives (reported by our team)
   // Hiline: 2 million+ organic Instagram views for a Calicut builder (reported by our team), beside the public counts

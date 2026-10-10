@@ -279,8 +279,10 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
     // real ad work only (the strip is captioned as our work): Luxart's live Meta ads and two of our VONA ads
     gallery: [LUXART_ADS, VONA_AD_ADMISSIONS, VONA_AD_GCC],
     cover: md("performanceDash", "campaign reporting"),
-    // VONA leads, as PROOF intends: its sprint figures (reported by our team) are the clearest ads result we publish
-    caseStudy: "vona-school-of-design",
+    // Drillshore leads (push 24a, SpiderWorks plan 24a-8; decision D53m, SW15): its course enquiries are Meta's own
+    // count, read from its Ads Manager export (case-studies.ts DRILLSHORE_ADS), which beats a reported figure.
+    // VONA (reported by our team; its written OK, ask 1, still pending) follows in service-meta's PROOF list
+    caseStudy: "drillshore-academy",
   },
   "social-media-marketing": {
     tone: "coral",

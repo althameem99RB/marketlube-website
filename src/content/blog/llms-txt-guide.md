@@ -2,6 +2,7 @@
 title: "llms.txt: What It Is and Whether Your Site Needs One"
 description: "What llms.txt is, who reads it in 2026 and what Google says about it, with our dated check of 58 Indian and Gulf software sites and a template you can copy."
 date: "2026-10-07"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): a consultation with Althameem Ali in the closing paragraph
 category: "seo-and-ai-search"
 tags: ["llms-txt", "ai-search", "geo", "seo", "robots-txt"]
 keyword: "llms.txt"
@@ -167,4 +168,8 @@ Not on its own evidence so far. A 90-day experiment by OtterlyAI found AI bots r
 
 ## Should you publish one?
 
-Publish one if you can keep it accurate with little effort, or if you run a software product with public documentation. Skip it without guilt if your site still has bigger fixes waiting, such as pages that don't load without JavaScript or facts that disagree with your Google Business Profile. If you'd like us to look at how your site reads to search engines and AI assistants, [send us a brief](/contact), or see how our [SEO and AI search programme](/services/seo) works.
+Publish one if you can keep it accurate with little effort, or if you run a software product with public documentation. Skip it without guilt if your site still has bigger fixes waiting, such as pages that don't load without JavaScript or facts that disagree with your Google Business Profile. If you'd like us to look at how your site reads to search engines and AI assistants, [send us a brief](/contact), or see how our [SEO and AI search programme](/services/seo) works. Or ask [Althameem Ali, our SEO expert in Kerala](/people/althameem-ali#topic-seo), in a consultation.
+
+## Changelog
+
+- 2026-10-10: The closing paragraph now offers a consultation with Althameem Ali, our SEO expert in Kerala.

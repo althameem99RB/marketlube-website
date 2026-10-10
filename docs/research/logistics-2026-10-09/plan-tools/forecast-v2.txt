@@ -1,0 +1,24 @@
+Buyer searches a month, once per pool (floor / geometric midpoint / Planner midpoint)
+  page  india 152/487/762 · uae 105/343/536 · qatar 5/25/40 · saudi 38/143/226 · obk 30/111/175 · Qatar+Saudi+OBK 72/279/441
+  LG1   india 85/271/425 · uae 42/142/222 · qatar 12/46/72 · saudi 22/75/118 · obk 22/78/122 · Qatar+Saudi+OBK 58/199/312
+  W7    india 52/168/262 · uae 52/168/262 · qatar 10/36/56 · saudi 22/78/122 · obk 20/71/111 · Qatar+Saudi+OBK 52/184/290
+
+Year one (Nov 2026 to Oct 2027): page from Feb 2027 (9 months), posts at #10 from Mar 2027 (8 months)
+  likely: India #8, mid volumes, mid rates                page     40 clicks · posts    73 clicks · enquiries  1.8 · clients 0.2 to 0.6
+  low: India #8, floor volumes, low rates                 page     12 clicks · posts    22 clicks · enquiries  0.2 · clients 0.0 to 0.1
+  low volumes only: India #8, floor volumes, mid rates    page     12 clicks · posts    22 clicks · enquiries  0.6 · clients 0.1 to 0.2
+  good: India #3, mid volumes, mid rates                  page    168 clicks · posts    73 clicks · enquiries  6.3 · clients 0.6 to 1.9
+  good, high rates: India #3, mid volumes, high rates     page    168 clicks · posts    73 clicks · enquiries 14.6 · clients 1.5 to 4.4
+  not on page 1 anywhere: beyond page 1 in India too      page     16 clicks · posts    73 clicks · enquiries  1.0 · clients 0.1 to 0.3
+  likely, by source: page India 29 clicks, page Gulf 11 clicks, posts 73
+
+Ceilings a month for the page, LG1 and W7 only (mid volumes; page with the 0.595 factor; every market at one position)
+  #1: page   128 clicks, posts   219 clicks, enquiries  5.8 a month (range 0.7 to 21.2)
+  #3: page    40 clicks, posts    68 clicks, enquiries  1.8 a month (range 0.2 to 6.6)
+  #8: page     7 clicks, posts    12 clicks, enquiries  0.3 a month (range 0.0 to 1.2)
+  India only, page at #3: 17 clicks and 0.6 enquiries a month
+
+Ranges at the same positions (revision 1's method: floor volumes x low rates, to Planner midpoints x high rates)
+  likely (India #8)    1.8 enquiries (range 0.2 to 6.7)
+  good (India #3)      6.3 enquiries (range 0.8 to 22.8)
+  posts with India only (no Gulf ranking assumed for posts either): 28 clicks, 0.17 enquiries

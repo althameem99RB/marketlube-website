@@ -56,9 +56,9 @@ Our previous website was not WordPress. It was a React single-page app: the serv
 | Page title | "Market Lube" | "Digital Marketing Agency in Calicut (Kozhikode) \| Marketlube" |
 | robots.txt and sitemap | both returned the same empty page | a real robots file and a sitemap index |
 | Home page weight on a phone (Lighthouse) | about 48 MB over 97 requests, mostly full-size photos | about 0.9 MB |
-| Lighthouse performance on a phone | 61 (median of three runs) | 85 on the home page; a median of 90.5 across 14 page types |
+| Lighthouse performance on a phone | 61 (median of three runs) | 87 on the home page and 79 to 92 across four page types (median of three runs each) |
 
-*Lab tests with Lighthouse 13.5 on our own machine: previous site on 30 Sep 2026, new site on a production build on 29 Sep 2026. Real-user numbers from Search Console will follow in our relaunch log.*
+*Lab tests with Lighthouse 13.5 on an emulated mid-range phone: the previous site on our own machine on 30 Sep 2026, before we replaced it; the new site in Google's PageSpeed Insights on 9 Oct 2026, a week after launch (its desktop scores were 85 to 100). The two setups differ, so read the gap as a direction, not a precise margin. Real-user Core Web Vitals don't exist yet for the new site (the Chrome UX Report has no data a week in); they will follow in our relaunch log.*
 
 The empty first page mattered more than the score. Google can run JavaScript before indexing, but many other crawlers can't: Vercel's study of its own network found that [none of the major AI crawlers render JavaScript](https://vercel.com/blog/the-rise-of-the-ai-crawler), including OpenAI's and Anthropic's (December 2024). To those systems our old site was an empty page titled "Market Lube".
 

@@ -1,0 +1,1586 @@
+--- page 1
+ASX Announcement: 2026/52
+26 August 2026
+WiseTech Global FY26 results investor presentation
+Attached is the FY26 results investor presentation for the year ended 30 June 2026.
+//ENDS
+For personal use only
+Authorized for release to ASX by the Board of Directors of WiseTech Global Limited.
+Contact information
+Investor Relations and Media
+INVESTOR RELATIONS MEDIA
+Ross Moffat +61 412 256 224 Claire Hosegood +61 411 253 663
+About WiseTech Global
+WiseTech Global is a leading developer and provider of innovative software solutions for the logistics, global
+trade and supply chain industries worldwide. Serving more than 20,0001 logistics companies and other
+industry participants across 193 countries — including 47 of the top 50 global third-party logistics providers
+and 24 of the 25 largest global freight forwarders worldwide2
+- WiseTech delivers technology that drives
+productivity and integration across the supply chain. With the acquisition of e2open, WiseTech has
+expanded its network to encompass over 500,000 connected enterprises across manufacturing, logistics,
+channels and distribution, further strengthening its platforms and connectivity across the industry. With the
+vision to be the operating system for global trade and logistics, WiseTech is creating a multi-sided
+marketplace connecting carriers, logistics providers, importers, exporters and shippers.
+We are relentless about innovation, adding over 6,500 product enhancements to our global CargoWise
+platform in the last five years3, bringing meaningful continual improvement to the world’s supply chains. Our
+breakthrough software solutions are renowned for their powerful productivity, extensive functionality,
+comprehensive integration, deep compliance capabilities, and global reach.
+To learn more about WiseTech Global, visit wisetechglobal.com
+1 Includes customers on CargoWise and non-CargoWise platforms whose customers may be counted with reference to installed sites, including deduplicated
+e2open customers.
+2 Armstrong & Associates: Top 50 Global 3PLs & Top 25 Global Freight Forwarders ranked by 2025 gross logistics revenue/turnover and freight forwarding
+volumes – updated 11 May 2026.
+3 FY22-FY26.
+WiseTech Global Limited ABN 41 065 894 724 Ground Floor, 25 Bourke Road, Alexandria NSW 2015
+--- page 2
+20
+For personal use onlyFY26 results and
+investor briefing
+unless otherwise presented
+26Financial data: All dollar values are in U.S. dollars (USD)
+© 2026 WiseTech Global
+--- page 3
+Important notice and disclaimer For personal use only
+Content of presentation for information purposes only
+Visit wisetechglobal.com/investors
+Future performance and forward-looking statements
+This presentation contains certain “forward-looking statements”. The words “expect”, “anticipate”, “estimate”, “intend”,
+“believe”, “guidance”, “should”, “could”, “may”, “will”, “predict”, “plan” and other similar expressions are intended to
+identify forward-looking statements. Indications of, and guidance on, future earnings, financial position, performance
+and strategy are also forward-looking statements. Forward-looking statements, opinions and estimates provided in
+this announcement are based on assumptions and contingencies that are subject to change without notice and involve
+known and unknown risks and uncertainties and other factors that are beyond the control of WiseTech Global, its
+directors and management. This includes statements about market and industry trends, which are based on
+interpretations of current market conditions.
+These forward-looking statements should not be relied upon as a representation or warranty, express or implied,
+as to future matters or an indication or guarantee of future performance. The forward-looking statements are based
+on information available to WiseTech as at the date of this announcement. Prospective financial information has been
+based on current expectations about future events, however, is subject to risks, uncertainties, contingencies and
+assumptions that could cause actual results to differ materially from the expectations described in such prospective
+financial information. Factors that may cause actual results to differ materially include uncertainty around future global
+economic conditions and industrial production growth; sovereign and geopolitical developments and the risks and
+assumptions set out on slides 24 and 27 of this presentation.
+Readers are strongly cautioned not to place undue reliance on forward-looking statements. Circumstances may change
+and the contents of this announcement may become outdated as a result. Except as required by law or regulation, none
+of WiseTech Global, its representatives or advisers undertakes any obligation
+to provide any additional or updated information.
+Past performance
+Past performance information in this presentation is given for illustrative purposes only and should not be relied upon
+as (and is not) an indication of future performance.
+Information is not advice
+This presentation is for information purposes only. Nothing in this presentation should be read or understood as an
+offer or recommendation to buy WiseTech Global shares, or be treated or relied upon as a recommendation or advice
+by WiseTech Global.
+The information provided in this presentation does not take into account any person's particular investment objectives,
+financial situation or needs. You should obtain personal advice from an independent advisor.
+Preparation of information
+WiseTech Global's financial information has been prepared and reviewed in accordance with Australian Accounting
+Standards. Certain financial data included in this presentation is ‘non-IFRS financial information’. The Company believes
+that this non-IFRS financial information provides useful insight in measuring the financial performance and condition
+of WiseTech Global. Readers are cautioned not to place undue reliance on any non-IFRS financial information including
+ratios included in this presentation.
+Presentation of information
+• The financial data in this presentation is provided on a statutory basis but in a non-statutory presentation format
+(unless otherwise stated)
+• Currency All amounts in this presentation are in U.S. dollars unless otherwise stated
+• FY refers to the full year to 30 June, 1H refers to the six months to 31 December, and 2H refers to the six months
+to 30 June
+• Rounding Amounts in this presentation have been rounded to the nearest $0.1m. Any differences between this
+presentation and the accompanying financial statements are due to rounding. Amounts shown as "-" represent
+zero amounts and amounts less than $50,000 which have been rounded down
+Third party information and market data
+The views expressed in this presentation contain information that has been derived from publicly available sources that
+have not been independently verified. No representation or warranty is made as to the accuracy, reliability, adequacy
+or completeness of the information. This presentation should not be relied upon as a recommendation or forecast by
+WiseTech Global. Market share information is based on management estimates except where explicitly identified.
+No liability or responsibility
+The information in this presentation is provided in summary form and is therefore not necessarily complete.
+To the maximum extent permitted by law, WiseTech Global and each of its subsidiaries, affiliates, directors, employees,
+officers, partners, agents and advisers and any other person involved in the preparation of this presentation disclaim
+all liability and responsibility (including without limitation, any liability arising from fault or negligence) for any loss
+or damage which may arise or be suffered through use or reliance on anything contained in, or omitted from,
+this presentation. This presentation should be read in conjunction with WiseTech Global’s other periodic
+and continuous disclosure announcements lodged with the ASX.
+© 2026 WiseTech Global
+--- page 4
+For personal use only
+Agenda Highlights 4
+FY26 financial review 7
+Strategy, innovation and growth 16
+Outlook 23
+Q&A 25
+Appendices 26
+© 2026 WiseTech Global
+--- page 5
+For personal use only
+Highlights
+ZUBIN APPOO - CEO
+© 2026 WiseTech Global
+--- page 6
+Record revenue growth in FY26
+Focus on execution
+• Total revenue of $1,395.9m, up 79% on FY25, within guidance
+• Exceeded guidance EBITDA at $585.8m1, up 54%
+• Exceeded guidance EBITDA margin at 42%1
+• Underlying EBITDA2 was $644.5m, with Underlying EBITDA margin of 46%
+• Delivered $34m EBITDA annualized run-rate savings through FY26 AI Transformation
+program, in addition to $17m from previous efficiency program focused on high-
+performance teams and early adoption of AI
+• Internal AI adoption translating to measurable productivity gains in Product & Development
+and Customer Service
+• Targeting up to ~50% labor cost savings opportunity for logistics service providers with 6 AI
+agents available in CargoWise. Strong pipeline of AI initiatives in pilot and development
+leading to monetization opportunities as efficiencies are delivered to customers
+FY26 delivered e2open acquisition, cost efficiencies, AI productivity and
+For personal use only
+CargoWise Value Packs
+Cost and capital discipline
+Strategic delivery
+• Efficiency programs: ~$115m in total annualized run-rate savings achieved in FY263
+• e2open: achieved $64m annualized run-rate savings from cost synergies, ahead of FY27
+$50m target, leading to 8pp expansion in e2open Underlying EBITDA margin vs. FY25
+pro forma4
+• Cash flow and leverage: expected to deleverage to ~2.2x by end of FY27, ahead of prior
+target of ~2.5x, and less than <2.0x in FY28, reflecting accelerated deleveraging pathway
+• CargoWise Value Packs (CVPs): well established with over 95% of CargoWise customers
+on CVP, with new customer signings up ~30%5 and early migrations from STL commitment
+agreement customers
+• E2open: establishing a clear product strategy, aligning teams to product portfolios and
+creating a unified roadmap across the business
+• VerifyWise: acquired FRDM.ai to accelerate supply chain compliance for exporters,
+importers and banks
+• Container Transport Optimization (CTO): live and engaging on wider adoption
+• NZ Government: delivered BorderWise Community Edition; Tariff Management Portal on
+track to be in production in 1H of 2027 calendar year
+5
+© 2026 WiseTech Global
+1. 2. 3. 4. 5. At WiseTech’s 1H26 Results in February 2026, guidance was reaffirmed excluding the impact of restructuring plans announced on AI Transformation and the financial impact of the divestment of Expedient
+Software. FY26 Guidance EBITDA and EBITDA margin refers to FY26 reported EBITDA ($558.4m) adjusted for the net cost of the AI Transformation program ($20.2m) and loss on divestment of Expedient
+Software ($7.2m). See FY26 EBITDA walk on slide 32.
+Underlying EBITDA and Underlying EBITDA margin refers to reported EBITDA adjusted for costs relating to M&A, restructuring and gains/losses from divestments. See FY26 EBITDA walk on slide 32.
+Includes e2open cost synergy program ($64m), the AI Transformation program ($34m) and the efficiency program focused on high-performance teams and early adoption of AI ($17m).
+FY25 e2open pro forma measures are unaudited and presented for illustrative purposes only. Refer to slide 15 of WiseTech Global's FY25 Results Investor Presentation for the specific pro forma adjustments
+CVP signings from 1 December 2025 to 30 June 2026 vs. STL signings in the same period in FY25.
+--- page 7
+USD M FY25 FY26 FY26 financial performance
+For personal use only
+Record revenue growth and significant efficiency gains
+Total revenue 778.7 1,395.9 79%
+CargoWise revenue 682.2 756.9 11%
+e2open revenue- 541.2 nm3
+EBITDA 381.6 558.4 46%
+EBITDA margin 49% 40% (9)pp
+Underlying EBITDA1 413.9 644.5 56%
+Underlying EBITDA margin1 53% 46% (7)pp
+Statutory NPAT 200.7 178.7 (11)%
+Underlying NPAT2 243.0 313.5 29%
+% change
+Total
+revenue $1,395.9m ↑ 79%
+Underlying
+EBITDA1
+$644.5m ↑ 56%
+Group
+savings ~$115.0min total annualized
+run-rate savings
+achieved
+Net
+leverage 2.7x
+Final
+dividend
+8.8cps
+↑ 14%
+6
+© 2026 WiseTech Global
+1. 2. Underlying EBITDA and Underlying EBITDA margin refers to reported EBITDA adjusted for costs relating to M&A, restructuring and gains/losses from divestments. See FY26 EBITDA walk on slide 32.
+Underlying NPAT: Net Profit After Tax adjusted for costs and payments relating to M&A, restructuring and gains/losses from divestments, excluding fair value adjustments from changes to acquisition contingent
+consideration, non-recurring tax on acquisition contingent consideration, acquired amortization net of tax and contingent and deferred consideration interest unwind net of tax. See definition on slide 39 and
+reconciliation on slide 38.
+3. Not measured.
+--- page 8
+For personal use only
+FY26 financial review
+CAROLINE PHAM – INTERIM CFO
+© 2026 WiseTech Global
+--- page 9
+USD M FY25 FY26 % change
+CargoWise revenue 682.2 756.9 11%
+Non-CargoWise revenue1 96.5 97.9 1%
+e2open revenue - 541.2 nm5
+Total revenue 778.7 1,395.9 79%
+Cost of revenues (97.4) (294.1) 202%
+Gross profit 681.3 1,101.8 62%
+Gross profit margin 87% 79% (9)pp
+Operating expenses (299.7) (543.4) 81%
+FY26 financial results
+For personal use only
+FY26 revenue up 79% and Underlying EBITDA up 56%, driven by e2open acquisition and CargoWise growth
+EBITDA 381.6 558.4 46%
+EBITDA margin 49% 40% (9)pp
+Underlying EBITDA2 413.9 644.5 56%
+Underlying EBITDA margin2 53% 46% (7)pp
+Depreciation & amortization3 (90.3) (205.1) 127%
+EBIT 291.3 353.3 21%
+Net finance costs (3.5) (133.6) nm5
+Fair value gain/(loss) on contingent consideration 0.1 1.9 nm5
+Profit before income tax 287.8 221.6 (23)%
+Tax expense (87.1) (42.9) (51)%
+Statutory NPAT 200.7 178.7 (11)%
+Basic EPS (cps) 60.4 53.6 (11)%
+Revenue
+• Total revenue of $1,395.9m, up 79% on FY25, driven by the contribution from e2open
+acquisition and CargoWise growth; total recurring revenue 95% (↓ 3pp)
+• CargoWise revenue grew to $756.9m, up 11% on FY25, $14.2m from FY25 & FY26 M&A,
+$9.3m FX tailwind, partially offset by refinements to the new commercial model in 2H26
+Gross profit
+• Gross profit was $1,101.8m, up 62% and gross profit margin of 79%, down 9pp on
+FY25 due to the consolidation of e2open
+EBITDA
+• Reported EBITDA $558.4m, up 46% and EBITDA margin at 40%, down 9pp on FY25
+reflecting the consolidation of e2open, restructuring costs, the loss on the Expedient
+divestment and partially offset by lower M&A costs
+• Underlying EBITDA $644.5m, up 56% and Underlying EBITDA margin at 46%,
+down 7pp on FY25 reflecting the consolidation of e2open
+EBIT and depreciation & amortization (D&A)
+• D&A increased $114.8m, up 127% including $86.8m from acquired amortization
+• EBIT up 21% on FY25
+Net finance costs
+• Net finance costs of $133.6m reflect interest expense on the debt facilities drawn
+to fund the e2open acquisition
+NPAT and earnings per share (EPS)
+• Underlying NPAT4 of $313.5m, up 29% on FY25
+• Underlying EPS 94.0cps, up 28% on FY25
+• Statutory NPAT of $178.7m, down 11% on FY25
+Underlying NPAT4 243.0 313.5 29%
+Underlying EPS (cps) 73.1 94.0 28%
+8
+© 2026 WiseTech Global
+1. 2. 3. 4. See definition on slide 39.
+Underlying EBITDA and Underlying EBITDA margin refers to reported EBITDA adjusted for costs relating to M&A, restructuring and gains/losses from divestments. See FY26 EBITDA walk on slide 32.
+Reconciliation of statutory expenses to non-statutory expenses on slide 37 in appendices.
+Underlying NPAT: Net Profit After Tax adjusted for costs and payments relating to M&A, restructuring and gains/losses from divestments, excluding fair value adjustments from changes to acquisition contingent consideration,
+non-recurring tax on acquisition contingent consideration, acquired amortization net of tax and contingent and deferred consideration interest unwind net of tax. See definition on slide 39 and reconciliation on slide 38.
+5. Not measured.
+--- page 10
+USD M WTG ex.
+e2open e2open Unallocated
+Costs1 Eliminations WTG
+Recurring revenue 840.8 484.8 - - 1,325.6
+Non-recurring revenue 14.0 56.4 - - 70.4
+Inter-segment revenue - - - - -
+Revenue 854.8 541.2- - 1,395.9
+FY26 segment results
+For personal use only
+Underlying e2open EBITDA margin reflects 8pp expansion from FY25 pro forma, driving continued
+improvement to operating leverage
+Cost of revenues (115.3) (178.8) - - (294.1)
+Revenue
+• WTG ex. e2open revenue of $854.8m, up 10% on FY25, driven by
+CargoWise growth of 11% from LGFF rollouts, price increases to offset
+impacts of inflation and the new commercial model
+• e2open revenue of $541.2m reflects 11 months of contribution,
+comprising mostly recurring subscription revenue with the remainder
+being professional services revenue
+• e2open continues the ongoing transition and strategic focus on
+recurring revenue, with a reduction in professional services revenue
+and minor continued attrition in subscription revenue as expected
+Gross profit 739.4 362.4- - 1,101.8
+Gross profit margin 87% 67% - - 79%
+Operating expenses (327.6) (211.9) (4.0) - (543.4)
+Inter-segment expenses - - - - -
+EBITDA 411.9 150.5 (4.0)- 558.4
+EBITDA margin 48% 28% - - 40%
+Underlying EBITDA
+• Underlying WTG ex. e2open EBITDA $451.2m, up 9% and EBITDA
+margin of 53%, flat on FY25, as savings from restructuring programs
+were partly offset by increased legal, compliance and advisory fees
+• Underlying e2open EBITDA margin of 36%, 8pp margin expansion from
+FY25 pro forma reflecting early delivery of integration cost synergies
+M&A costs 11.9 - - - 11.9
+Restructuring costs 27.4 39.6 - - 67.1
+(Gain)/loss on divestment - 7.2 - - 7.2
+Underlying EBITDA2 451.2 197.4 (4.0) - 644.5
+Underlying EBITDA margin2 53% 36% - - 46%
+9
+© 2026 WiseTech Global
+1. 2. Unallocated costs consist of corporate head office stewardship expenses that are managed centrally and therefore not allocated to the operating segments.
+Underlying EBITDA and Underlying EBITDA margin refers to reported EBITDA adjusted for costs relating to M&A, restructuring and gains/losses from divestments.
+See FY26 EBITDA walk on slide 32.
+--- page 11
+CargoWise, Non-CargoWise & e2open revenue
+12.5
+1,395.9
+54.0 12.5
+1,395.9
+Recurring 12.3
+Non-recurring 0.2
+70.4
+541.2
+CargoWise 9.3
+Non-CargoWise 3.2
+541.2
+550.7
+778.7
+762.6
+1,325.6
+16.2
+778.7
+56.6 6.1 8.7
+96.5
+(7.9)
+Recurring 5.3
+Non-recurring 0.7
+Recurring 7.2
+Non-recurring 1.5
+Recurring 484.8
+Non-recurring 56.4
+97.9
+682.2 756.9
+FY26 revenue growth
+Total revenue growth of $617.2m or 79%, including e2open revenue $541.2m. CargoWise revenue growth
+For personal use only
+of $74.7m or 11%
+Recurring & Non-recurring revenue
+FY25 Revenue Recurring revenue Non-recurring
+FX FY26 Revenue
+revenue
+Recurring revenue Non-recurring revenue
+FY25 Revenue CargoWise FY24 & Prior non-
+FY25 non-
+FY25 & FY26
+e2open FX FY26 Revenue
+CargoWise
+CargoWise
+CargoWise
+acquisitions
+acquisitions
+acquisitions
+CargoWise revenue Non-CargoWise revenue e2open revenue
+Recurring revenue
+$550.7m increase, or 72% on FY25 driven by:
+• $497.4m from FY25 & FY26 M&A including e2open
+• LGFF rollouts
+• Annual price increases to offset impacts of
+inflation and generate returns on product
+investments
+• New commercial model, CargoWise Value Packs,
+launched in December 2025
+Recurring revenue growth also includes $12.3m
+FX tailwind
+Non-recurring revenue
+$54.0m increase on FY25, driven by:
+• $58.6m from FY25 & FY26 M&A and e2open
+• Partially offset by expected contraction from
+non-CargoWise acquisitions completed in
+FY24 and prior years
+CargoWise revenue
+$56.6m increase on FY25 driven by:
+• $38.5m growth from existing customers (FY25: $82.7m)
+• $18.1m growth from new customers (FY25: $11.8m)
+Growth from existing and new customers reflects:
+• LGFF rollouts
+• Annual price increases to offset impacts of inflation and
+generate returns on product investments
+• New commercial model, CargoWise Value Packs,
+launched in December 2025
+CargoWise revenue growth also includes $8.7m
+from FY25 & FY26 M&A and $9.3m FX tailwind
+Non-CargoWise revenue
+$(7.9)m decrease on FY25 driven by:
+• Expected contraction from non-CargoWise acquisitions
+completed in FY24 and prior years
+Non-CargoWise revenue also includes $6.1m
+from FY25 M&A and $3.2m FX tailwind
+e2open revenue
+$541.2m added in FY26 reflecting:
+• 11 months of revenue contribution in FY26, following
+completion on 4 August 2025
+10
+© 2026 WiseTech Global
+--- page 12
+Sales & marketing (USD M)
+13%
+187.2
+7% 7% 8%
+FY26 operating expenses1
+For personal use only
+Product teams aligned and sales & marketing teams integrated
+Underlying2 operating expenses down 2pp as a % of revenue on FY25
+Product design & development (USD M)
+15% 16% 17% 15%
+6% 6%
+65.2
+86.4
+70.7 86.3 113.3 118.7 122.0
+FY22 FY23 FY24 FY25 FY26
+43.0
+32.7 39.8 51.8 43.6 43.5
+FY22 FY23 FY24 FY25 FY26
+Product design & development expense
+$68.5m increase in FY26 vs. FY25 driven by the consolidation of e2open.
+PD&D as a % of revenue was 13%, down 2pp largely reflecting e2open’s
+smaller proportion of PD&D headcount, partly offset by a lower
+capitalization rate.
+$3.3m increase in FY26 vs. FY25 ex. e2open, reflecting continued investment
+in CargoWise development partly offset by restructuring program exits.
+$23.2m of PD&D expenses supporting maintenance of non-CargoWise
+platforms represents 19% of WTG ex. e2open PD&D expenses, flat vs. FY25.
+Sales & marketing expense
+$42.8m increase in FY26 vs. FY25 with S&M as a % of revenue
+broadly in line with FY25 at 6%, reflecting the consolidation of
+e2open and from the adoption of WiseTech’s proven product
+and content led model across the integrated team.
+11
+© 2026 WiseTech Global
+1. 2. Reconciliation of statutory expenses to non-statutory expenses on slide 37.
+See definitions on slide 39.
+% of revenue
+% of revenue, underlying
+Underlying WTG ex. e2open expenses (USD M)
+M&A and restructuring costs (USD M)
+e2open expenses (USD M)
+14%
+General & administration (USD M)
+16%
+14%
+19%
+18%
+13% 13%
+269.8
+103.7
+137.3
+64.4 88.3 93.3 105.1 126.8
+FY22 FY23 FY24 FY25 FY26
+General & administration expense
+G&A as a % of revenue was 19%, up 2pp vs. FY25 reflecting increased
+restructuring program costs and the loss on the Expedient
+divestment, partly offset by lower e2open M&A costs.
+Underlying G&A as a % of revenue was 13%, flat vs. FY25 reflecting
+higher legal and advisory costs, offset by e2open cost synergy
+benefits.
+--- page 13
+R&D %
+of revenue
+35% 34%
+32%
+29%
+30%
+24%
+340.7
+ex. e2open
+FY26 research and development
+For personal use only
+Continued innovation and product development
+Investment in innovation and product development (USD M)
+263.8
+242.1
+153.5
+45%
+Capitalized
+177.3
+91.0
+145.1
+128.8
+132.9
+62.2
+70.7 86.3
+187.2
+55%
+Expensed
+113.3 118.7
+FY22 FY23 FY24 FY25 FY26
+12
+© 2026 WiseTech Global
+Product investment
+• R&D investment increased $76.9m or 29% on FY25 reflecting the acquisition of e2open
+• 24% of FY26 revenue was reinvested in R&D, down 9pp vs. FY25 and 45% of FY26
+R&D investment was capitalized, down 10pp vs. FY25, driven by e2open’s sales-led
+approach which results in lower proportions of R&D investment and capitalization rates.
+Capitalized development is expected to increase as the business transitions towards
+a product-led model
+• Excluding e2open, 30% of FY26 revenue was reinvested in R&D, down 4pp vs. FY25
+from restructuring program exits. 52% of R&D was capitalized, down 3pp on FY25
+from one-off product alignment
+• The balance of development costs (WIP) decreased 54% from $84.7m as at Jun’25
+to $39.2m as at Jun’26 reflecting products being commercialized
+• Delivered 1,827 new CargoWise application suite product enhancements in FY26,
+and over 6,500 product enhancements have been delivered on the CargoWise
+application suite in the last five years (FY22 to FY26)
+• $340.7m product investment in FY26, and more than $1.1b over the last five years
+(FY22 to FY26)
+• Product development is 39% of total headcount, down 26pp vs. FY25,
+reflecting 19pp dilution from e2open consolidation and 7pp from exits
+across restructuring programs
+• No significant impact from use of AI in PD&D with capitalized development
+rates remaining stable in FY26 excluding e2open and one-off product alignment
+• We continue to monitor future benefits of AI to capitalized development
+--- page 14
+USD M 30 Jun 25 30 Jun 26
+Cash 167.4 343.5
+Receivables 94.9 198.1
+Other current assets 57.2 131.7
+Capitalized development 440.5 528.6
+Acquired intangible assets 129.8 864.4
+Goodwill and other intangible assets 1,236.9 2,666.5
+FY26 balance sheet
+For personal use only
+Strong liquidity available to fund future growth and deleverage
+Other non-current assets 107.3 137.9
+Total assets 2,234.1 4,870.6
+Borrowings 65.0 2,187.4
+Other current liabilities 270.7 545.4
+Other non-current liabilities 194.4 195.4
+Total liabilities 530.1 2,928.2
+Net assets 1,703.9 1,942.4
+Share capital 976.5 1,064.2
+Retained earnings & reserves 727.5 878.2
+Total equity 1,703.9 1,942.4
+Strong liquidity
+• Strong operating and free cash flow generation increased cash to $343.5m
+Receivables
+• Receivables increased by $103.3m, reflecting the consolidation of e2open
+and CargoWise revenue growth and new commercial model transition
+Intangible assets
+• $2.2b growth driven by the e2open acquisition, including $1.4b of goodwill and
+$0.9b of acquired intangible assets partly offset by amortization.
+Borrowings
+• Unsecured debt facility of $3.0b, supported by a syndicate of 25+ leading
+domestic and international banks to complete the acquisition of e2open,
+refinance existing debt and provide additional working capital.
+• $2.2b outstanding as at 30 Jun 2026
+• Net leverage ratio at 30 June 2026 2.7x, expected to deleverage to ~2.2x by end
+of FY27 and less than <2.0x in FY28, reflecting accelerated deleveraging pathway
+Other current liabilities
+• $274.7m increase largely reflects first-time consolidation of e2open, including
+$188.6m of deferred revenue, expected to decrease over time from commercial
+model alignment to move to shorter billing cycles
+Share capital
+• $87.7m new share capital, mainly to fund employee equity programs
+13
+© 2026 WiseTech Global
+--- page 15
+Actual net leverage ratio Commitment to market 3.5x
+~3.0x
+3.0x
+3.2x
+~2.5x
+Accelerated deleveraging pathway
+For personal use only
+Expected net leverage ratio of <2.0x in FY28, earlier than previously targeted
+Projected net leverage ratio
+2.5x
+2.7x
+2.0x
+~2.2x
+<2.0x
+1.5x
+1.0x
+0.5x
+0.0x
+31-Dec-25 30-Jun-26 30-Jun-27 FY28
+14
+© 2026 WiseTech Global
+--- page 16
+USD M FY25 EBITDA 381.6 Non-cash items in EBITDA 32.8 Working capital changes 22.0 Operating cash flow 436.5 Underlying operating cash flow3 441.8 FY26 cash flow performance
+For personal use only
+Highly cash-generative business model
+FY26 % change
+558.4 46%
+70.7 116%
+(65.1) nm1
+564.0 29%
+642.9 46%
+Capitalized development, licenses and
+patents (126.5) (142.5) 13%
+Other capital expenditure (23.0) (10.8) (53)%
+Free cash flow 287.0 410.7 43%
+Underlying free cash flow2 292.4 489.6 67%
+Operating cash flow (OCF) conversion 114% 101% (13)pp
+Underlying OCF conversion 107% 100% (7)pp
+Free cash flow (FCF) conversion 75% 74% (2)pp
+Underlying FCF conversion 71% 76% 5pp
+Free cash flow margin 37% 29% (7)pp
+Operating cash flow
+• Operating cash flows increased 29% vs. FY25 to $564.0m
+• Underlying operating cash flow increased 46% vs. FY25 demonstrating
+the strength of our highly cash-generative operating model
+• Underlying operating cash flow (OCF) conversion rate was 100%, down 7pp on
+FY25 reflecting timing of commercial contract arrangements
+Free cash flow
+• Free cash flow was $410.7m, up 43% on FY25
+• Underlying free cash flow was $489.6m, up 67% on FY25
+• Underlying free cash flow conversion rate was 76%, up 5pp on FY25
+• Reflecting higher operating cash flow reinvested into long-term growth;
+$153.3m invested primarily in product development and data center capacity
+Rule of 403
+• On a reported basis, 108% in FY26, up 57pp on FY25 driven by
+first-time consolidation of e2open
+• Underlying Rule of 403 was 114%, up 62pp on FY25.
+• Excluding e2open, Underlying Rule of 40 was 45%, down 7pp on FY25
+Rule of 403 51% 108% 57pp
+Underlying Rule of 403 52% 114% 62pp
+15
+© 2026 WiseTech Global
+1. Not measured.
+2. 3. Underlying free cash flow excludes payments relating to restructuring ($43.1m; FY25: $2.3m) and M&A ($35.8m; FY25: $3.1m).
+See definitions on slide 39.
+--- page 17
+For personal use only
+Strategy, innovation
+and growth
+ZUBIN APPOO - CEO
+• WiseTech’s AI future
+• AI transformation driving value creation
+• CargoWise AI Agents
+• Building mission critical operating systems for multiple deep markets
+• VerifyWise
+• Building near-term revenue momentum
+© 2026 WiseTech Global
+--- page 18
+WiseTech's AI future
+For personal use only
+WiseTech is well positioned as a leader in an AI-driven future
+AI Leaders WiseTech Global1
+Domain-specific system of record
+and execution
+30+ years domain expertise $1.1b+ invested in product & innovation2 55 acquisitions
+45,000+ CargoWise Certified Professionals; 470+ WiseTech Academy courses; 6,500+ CargoWise updates2
+Mission critical operating systems
+Integrated system of record 20,000+ customers
+500,000+ connected enterprises across manufacturing, logistics, channel and distribution,
+further strengthening our platforms and connectivity across the industry
+24 of top 25 global freight forwarders
+Unique proprietary and aggregated data
+193 countries ~80% manufactured trade flows3 95m+ ocean carriers tracked
+400+ airlines, 160+ ocean carriers, all Class 1 North American railroads connected, giving WiseTech unparalleled
+visibility into global trade flows
+Value-based commercial model
+95%+ CargoWise customers transitioned to CargoWise Value Packs
+e2open is developing a scalable, value-based commercial model that is intended to align pricing with customer usage,
+supported by standardized product-led solutions
+17
+© 2026 WiseTech Global
+1. 2. 3. Figures shown are as of 30 June 2026.
+Over the past 5 years. e2open R&D included from FY26.
+Covered by global customs solution; inclusive of countries both in production and in development.
+--- page 19
+AI transformation driving value creation
+AI efficiencies
+For personal use only
+$34m annual EBITDA run-rate savings
+through the FY26 AI Transformation program,
+with a reduction of ~1,200 roles across Product &
+Development and Customer Service
+in addition to $17m annual EBITDA run
+rate savings from the first phase of the
+efficiency program focused on building high-
+performance teams and maximizing efficiency
+via automation and the use of AI
+Becoming an AI-led company1 AI progress for customers
+75%+
+WiseTech team
+using AI
+90%+
+code written by AI
+or assisted by AI
+Increased usage
+of AI capabilities
+45%
+increase in
+productivity
+across engineering
+22%
+faster completion of
+support tickets by
+Customer Service
+through the use of AI
+CargoWise AI capabilities are targeted to
+provide the potential for up to
+~50% labor cost savings
+for logistics service providers
+For some of our larger LGFF customers,
+a 10% labor reduction could translate to
+~$180–$300m in annual savings2
+18
+© 2026 WiseTech Global
+1. 2. Figures below are based on WTG ex. e2open.
+Based on analysis of publicly available annual reports of selected global logistics providers, including reported staff costs. For illustrative purposes only.
+--- page 20
+Data Ingestion
+Capture and ingest information from anywhere
+Decide & Execute
+Make decisions and execute work in CargoWise
+Understand & Process
+Extract, interpret and validate information
+Manage Exceptions
+Monitor, resolve and keep shipments moving
+Workflow Execution & Reasoning Agent
+Product Research Agent
+Tracking Automation & Resolution Agent
+Operational Intelligence Agent
+Classification Assistant Agent
+Receivables Collections Agent
+CargoWise AI Agents – our digital workforce across the logistics lifecycle
+For personal use only
+Specialist AI agents that understand information, make decisions and execute work – autonomously and
+alongside our customers
+Automated Job Registration Agent
+Smart Auto-Request Agent
+Accounts Payable Doc Ingestion Agent
+Commercial Invoice Doc Ingestion Agent
+Rate Ingestion & Validation Agent
+Logistics & Trade Doc Ingestion Agents
+The Impact Increase productivity
+by automating
+manual processes
+AI-powered CargoWise Expert (ACE)
+Compliance Regulatory Risk Agent
+(ComplianceWise)
+Document Validation Agent
+Status Key
+Now live
+In testing & pilot
+In development
+Document Readiness Agent
+Improve data quality
+and decision accuracy
+end to end
+Accelerate execution
+and customer
+satisfaction
+Lower operating
+costs and improve
+margins at scale
+Create a defensible AI
+advantage built on our
+data and workflows
+19
+© 2026 WiseTech Global
+--- page 21
+Logistics & transport
+Connected supply chain
+orchestration
+Trade finance &
+banking
+$12T+ global
+logistics market1
+We power the physical movement
+of goods - connecting carriers,
+forwarders, ports, warehouses
+and transport operators to
+execute global logistics with
+precision and scale
+$25T+ global
+trade market2
+Building the operating system for global trade and logistics
+For personal use only
+These large global markets are all a single step away from our core proven capabilities
+Customs, border &
+government agencies
+We orchestrate channel, planning,
+supply, global trade, and transportation
+so manufacturers, brand owners,
+retailers, and distributors can optimize
+the making, moving, and selling of goods
+across the global supply chain
+Over 90% of world
+trade relies on trade
+finance3
+We enable the flow of capital
+behind trade - supporting
+financing, settlement and
+risk management across
+the global supply chain
+100s of customs, border
+and government
+agencies4
+We connect trade to government
+- digitizing compliance, customs
+and regulatory processes to
+enable faster, more secure
+cross-border movement
+Verified identity, trust and data
+Long-term opportunity could be as much as $20B5
+We help supply chain participants and their related parties manage supply chain risk and increasingly mandatory compliance by combining individual,
+corporate and supply chain information; verified trade documents; transaction progress; and status and entity master data
+20
+© 2026 WiseTech Global
+1. Armstrong & Associates, Inc.
+2. World Trade Organization.
+3. UNCTAD.
+4. World Customs Organization.
+5. Based on WiseTech analysis.
+--- page 22
+VerifyWise – verified identity, trust and data
+Data sources KYB
+KYC
+For personal use only
+Verified ID
+ID and KYC for individuals
+Modern slavery & forced labor
+Verified trust
+KYB, UBO for corporations/trusts
+etc.
+Verified supply chain
+modern slavery, sanctions, PEP
+restricted parties, adverse media,
+50% rule etc.
+Verified documentation
+original immutable documents
+Verified transaction
+full transaction path for data and
+physical asset tracking
+Verified master data
+single source: maintained
+by the owner – always current
+Parties
+Supplier network
+FRDM.ai customers &
+suppliers
+UBO
+Sanctions
+Embargoes
+Denied/restricted parties
+VerifyWise
+Platform
+FRDM.ai
+BorderWise
+CW Global Knowledge
+e2o Global Knowledge
+Logistics & transport
+operators
+Importers, Exporters,
+BCOs, Traders
+Master data
+Other regulatory data
+21
+© 2026 WiseTech Global
+--- page 23
+Building near-term revenue momentum
+For personal use only
+New customer
+wins and
+CVP adoption
+Monetizing
+AI-led customer
+efficiency
+E2open connected
+supply chain
+product & revenue
+synergies
+22
+© 2026 WiseTech Global
+VerifyWise
+launch
+Value-based
+pricing
+--- page 24
+For personal use only
+Outlook
+ZUBIN APPOO - CEO
+© 2026 WiseTech Global
+--- page 25
+Guidance provided in line with
+these assumptions and those in the
+Appendix, slide 27.
+Uncertainty around future economic
+and industrial production growth.
+Prevailing uncertainties relating to
+sovereign and geopolitical risk may
+also reduce assumed growth rate.
+FY27 Revenue
+$1.48b – $1.54b
+6% – 10%
+FY27 growth vs. FY26
+FY27 guidance
+For personal use only
+Solid CargoWise growth, margin expansion and group deleveraging as we align
+e2open for higher quality revenue
+FY27 guidance assumptions
+The range reflects our view on adoption of the CargoWise new commercial model by customers, further delivery and adoption of agentic
+AI in CargoWise and the launch and adoption of new products including VerifyWise. These levers have customer dependencies and at
+the lower end of guidance we are assuming growth in line with FY26 and modest adoption of new initiatives, and at the upper end
+assumes accelerated adoption
+Revenue:
+• CargoWise: ~12-20% growth from new initiatives as well as LGFF rollouts and new & existing customer growth
+• Revenue benefit expected to grow over time from remaining STL to CVP conversions, as we deliver proven operational efficiencies
+• 1H/2H skew: 45/55 CargoWise revenue skew due to timing of new products, AI features and expected adoption
+FY27 Underlying EBITDA1
+• Non-CargoWise: Minor reduction as customers convert to CargoWise and non-recurring revenue reduces, as expected
+• E2open: Flat revenue as we focus on integration, product and revenue synergies and shift away from lower margin legacy revenue
+• Continuing transition to a product-led model and commercial alignment, with subscription revenue attrition expected to continue in FY27. Professional
+Services expected to reduce as WiseTech Way implementation and transition of service delivery to the partner network continues.
+• Additional month of e2open from full year consolidation, partly offset by ~$5m from divestment of Expedient in June 2026
+Underlying EBITDA and EBITDA %1:
+• Significant margin expansion momentum from ~$115m of annualized run rate savings from FY26 restructuring programs
+• Ongoing focus on building high-performance teams and embedding of AI-led efficiencies expected to drive additional ~$40m annualized run-rate savings by
+end of FY27 with net savings of ~$10m in FY27
+• Capitalized development broadly flat on FY26 at ~45% as AI use and process efficiency continues to evolve
+• Further margin expansion and return to Group 50%+ Underlying EBITDA in 2H requires accelerated adoption of new initiatives aligned with upper end of
+guidance range assumptions
+Net leverage ratio:
+• Accelerated deleveraging pathway of ~2.2x by end of FY27 and <2.0x in FY28, driven by disciplined capital management and benefit
+from restructuring programs
+$725m – $780m
+12% – 21%
+FY27 growth vs. FY26
+FY27 Underlying
+EBITDA1 %
+49% – 51%
+3pp – 5pp
+FY27 growth vs. FY26
+24
+© 2026 WiseTech Global
+1. Underlying EBITDA and Underlying EBITDA margin refers to reported EBITDA adjusted for costs relating to M&A, restructuring and gains/losses from divestments
+--- page 26
+For personal use only
+Q&A
+U S E F U L L I N K S
+About WiseTech
+About CargoWise
+About e2open
+Leadership Team
+Sustainability & ESG
+Knowledge Hub | eBooks
+25
+© 2026 WiseTech Global
+Contact Us
+investor.relations@wisetechglobal.com
+--- page 27
+For personal use only
+Appendices
+SLIDES
+27. FY27 guidance assumptions and FX
+28. CargoWise customer growth and low attrition
+29. Revenue diversification
+30. FY26 organic growth
+31. Underlying EBITDA
+32. FY26 Reported to Guidance and Underlying EBITDA walk
+33. CargoWise recurring revenue growth drivers
+34. CargoWise recurring revenue growth drivers details
+35. CargoWise penetration
+36. CargoWise global rollouts
+37. Reconciliation of statutory expenses to non-statutory expenses
+38. Reconciliation of underlying NPAT, NPATA and underlying ETR
+39. Glossary
+26
+© 2026 WiseTech Global
+--- page 28
+FY27 guidance assumptions and FX
+For personal use only
+Currency Pairs1 FY26 Actual FY27 Guidance
+What is included in the
+What is not included
+AUD-USD 0.67 0.68
+EUR-USD 1.17 1.15
+GBP-USD 1.34 1.34
+USD-ZAR 17.09 16.35
+USD-TRY 43.14 47.28
+NZD-USD 0.59 0.58
+USD-RMB 7.01 6.78
+CHF-USD 1.26 1.24
+Sensitivities2 Increase/decrease FY27 Revenue $ M FY27 EBITDA $ M
+Currency Pairs
+AUD-USD +/- 5% +4.5 / -4.3 -3.5 / +3.4
+FY27 guidance:
+• Retention of existing CargoWise customers
+consistent with historical levels
+• Overall supply chain volumes reflecting recent trends
+• New customer growth consistent with historical levels
+• New product and feature launches monetized
+• Contractual increases in revenue from existing
+customers, including those reflecting the end of
+temporary pricing arrangements
+• Standard price increases
+• Inflation in staff and other costs
+• Full year effect of FY26 acquisitions and e2open and
+a minor reduction for non-CargoWise revenue, as a
+group overall, from product exits, as expected
+• Effective tax rate assumed to be in the range of 23% -
+27%
+in the guidance:
+• Revenue from new products in development
+but not planned to be commercialized
+• Benefits from migration of customers
+from non-CargoWise platforms, where
+CargoWise development is yet to be
+completed
+• Changes in the mix of invoicing currencies
+• Future potential acquisitions, divestments,
+revenues and associated costs
+• Uncertainty around future economic
+conditions and industrial production,
+international goods flow, sovereign and
+geopolitical risk
+EUR-USD +/- 5% +4.4 / -4.3 +0.5 / -0.4
+GBP-USD +/- 5% +2.1 / -2.1 +0.5 / -0.5
+USD-ZAR +/- 10% -0.6 / +0.8 -0.5 / +0.6
+USD-TRY +/- 10% -0.1 / +0.1 - / -0.1
+NZD-USD +/- 5% +0.8 / -0.8 +0.6 / -0.6
+USD-RMB +/- 5% -0.3 / +0.3 +0.5 / -0.6
+Foreign exchange
+• ~28% of FY26 revenue in non-USD currencies, 11pp decrease vs. FY25 (~40%), reflecting the
+e2open consolidation
+• Natural hedges in some countries with both revenue and expenses denominated in local currencies
+• Hedged positions now in place to cover ~30% of FY27 AUD and EUR revenue, along with
+~40% of FY27 AUD cash costs, utilizing forward and collar contracts
+• FX essentially neutral on total revenue. Slight FX headwind on EBITDA, mostly in 1H.
+CHF-USD +/- 5% +0.2 / -0.2 -0.2 / +0.2
+27
+© 2026 WiseTech Global
+1. 2. FX rates include the effects of FX hedging.
+Sensitivities include the effects of FX hedging.
+--- page 29
+CargoWise customer growth and low attrition
+For personal use only
+700
+600
+500
+400
+300
+200
+100
+0
+CargoWise application suite1 revenue by customer cohort
+USD M (last 12 months)
+Increasing adoption by LGFFs
+Top 300 customers deliver >70% of
+CargoWise revenue in FY26 (FY25 ~70%)
+Customers stay and use more
+<1% attrition every year for last 14 years2
+Low annual customer attrition rate
+FY16 FY17 FY18 FY19 FY20 FY21 FY22 FY23 FY24 FY25 FY26
+FY26 revenue growth operationally3
+achieved across 90%+ of customer
+cohorts vs. FY25 revenue
+FY06 & Prior FY07 FY08 FY09 FY10 FY11 FY12
+FY13 FY14 FY15 FY16 FY17 FY18 FY19
+FY20 FY21 FY22 FY23 FY24 FY25 FY26
+28
+© 2026 WiseTech Global
+1. 2. 3. See definitions on slide 39.
+See definitions on slide 39. Based on attrition rate <1% for each year of the last 14 financial years FY13 to FY26.
+Excluding customer consolidations and one-off adjustments.
+--- page 30
+Revenue diversification
+For personal use only
+Revenue by customers (%)
+65%
+8%
+27%
+77%
+6%
+17%
+FY25 FY26
+FY26 Revenue by geography1,2 (%)
+33%
+Rest of customers
+46%
+Top 11-20 largest customers
+Europe, Middle East
+& Africa
+Asia Pacific
+Top 10 largest customers
+Americas
+21%
+We maintain a diversity of revenue across our large customer base
+CargoWise application suite has customers operating in 193 jurisdictions
+as at 30 June 2026 (193 jurisdictions as at 30 June 2025)
+Our global presence provides important revenue diversification across
+geographies and currencies
+29
+© 2026 WiseTech Global
+1. Determined by invoicing location.
+2. FY25 Revenue by geography (%): Europe, Middle East & Africa 35%; Asia Pacific 28%; Americas 36%.
+--- page 31
+FY25 FY26
+%
+change FY25 FY26
+Recurring revenue 674.8 749.6 11% 87.8 91.2 Non-recurring revenue 7.5 7.3 (2)% 8.7 6.7 Total - Reported 682.2 756.9 11% 96.5 97.9 FY26 organic growth1
+For personal use only
+USD M Revenue EBITDA WTG ex. e2open CargoWise Non-CargoWise
+e2open3 Total WTG ex.
+e2open e2open3 Costs4 Unallocated
+Total %
+change FY25 FY26
+%
+change FY25 FY26
+%
+change FY25 FY26
+4% - 484.8 nm2 762.6 1,325.6 74%
+(23)% - 56.4 nm2 16.2 70.4 336%
+1% - 541.2 nm2 778.7 1,395.9 79% 381.6 411.9 150.5 (4.0) 558.4 Less: M&A costs (30.6) (11.9) - (11.9)
+Less: restructuring
+costs (1.7) (27.4) (39.6) (67.1)
+Less: gain/(loss) on
+divestment- - (7.2) (7.2)
+Total – Underlying 682.2 756.9 11% 96.5 97.9 1% - 541.2 nm2 778.7 1,395.9 79% 413.9 451.2 197.4 (4.0) 644.5 Less: acquisitions3 5.5 14.2 1.0 7.1 6.5 562.5 1.1 7.7 205.1
+Less: FX 9.3 3.2 - 12.5 (2.1) - (2.1)
+Total – Organic3 676.7 733.4 8% 95.5 87.6 (8)% - 541.2 nm2 772.3 821.0 6% 412.8 445.6 197.4 (4.0) 441.6 Recurring revenue 670.2 728.5 9% 87.0 82.1 (6)% - 484.8 nm2 757.2 810.6 7%
+Non-recurring revenue 6.5 4.9 (25)% 8.5 5.5 (35)% - 56.4 nm2 15.0 10.4 (31)%
+30
+© 2026 WiseTech Global
+1. 3. 4. See definitions on slide 39.
+2. Not measured.
+Acquisition adjustment is not applicable for e2open organic revenue and EBITDA.
+Unallocated costs consist of corporate head office stewardship expenses that are managed centrally and therefore not allocated to the operating segments.
+%
+change 46% 56% 7% FY25 49% 53% 53% EBITDA margin
+WTG ex.
+e2open e2open3 Total
+FY26 change
+48% 28% 40% (9)pp
+53% 36% 46% (7)pp
+54% 36% 54% -
+--- page 32
+Underlying EBITDA
+For personal use only
+USD M
+900
+800
+700
+600
+500
+400
+300
+200
+100
+0
+Underlying
+EBITDA $725 – 780
+EBITDA % 49% - 51%
+Underlying
+EBITDA $644.5
+EBITDA % 46%
+Guidance range
+Underlying
+EBITDA $413.9
+EBITDA % 53%
+Underlying
+EBITDA $234.7
+EBITDA % 51%
+Underlying
+EBITDA $279.6
+EBITDA % 51%
+Underlying
+EBITDA $330.0
+EBITDA % 48%
+67.1
+Reported
+EBITDA
+$558.4
+EBITDA %
+40%
+Reported
+EBITDA
+$232.4
+EBITDA %
+50%
+Reported
+EBITDA
+$260.8
+EBITDA %
+47%
+Reported
+EBITDA
+$325.0
+EBITDA %
+48%
+30.6
+Reported
+EBITDA
+$381.6
+EBITDA %
+49%
+FY22 FY23 FY24 FY25 FY26 FY27 (Guidance)
+Reported EBITDA M&A cost Restructuring cost
+31
+© 2026 WiseTech Global
+--- page 33
+FY26 Reported to Guidance and Underlying EBITDA walk
+For personal use only
+(USD M) (USD M)
+11.9 644.5
+67.1
+20.2 585.8
+7.2
+7.2
+558.4
+558.4
+FY26 Reported
+EBITDA
+Loss on
+Divestment of
+Expedient Software
+AI Transformation
+net cost¹
+FY26 Guidance
+EBITDA
+FY26 Reported
+EBITDA
+Loss on
+Divestment of
+Expedient Software
+Restructuring
+costs¹
+M&A costs FY26 Underlying
+EBITDA
+32
+© 2026 WiseTech Global
+1. Restructuring costs of $67.1m include $23.7m of AI Transformation restructuring costs, which net to $20.2m after $3.5m of savings in FY26.
+--- page 34
+CargoWise recurring revenue growth drivers
+For personal use only
+CargoWise recurring revenue growth drivers1
+3%
+Large Global Freight Forwarder rollouts
+10%
+New product enhancements reflected in price
+38%
+14%
+Inorganic
+New and existing customers
+14%
+Major new product releases
+21%
+Market growth
+33 © 2026 WiseTech Global
+1. CargoWise recurring revenue growth drivers are averages over a 10-year period from FY16 – FY26; discrete annual growth drivers may vary each year.
+--- page 35
+CargoWise recurring revenue growth drivers Large Global Freight Forwarder rollouts New product enhancements reflected in price
+CargoWise recurring revenue growth drivers
+For personal use only
+Details on inclusions in each category of revenue drivers
+What’s included
+Growth in users and transactions from Large Global Freight Forwarders1
+Monetized new product enhancements and standard periodic price
+increases reflecting ongoing product development investment
+delivering enhancements
+Inorganic CargoWise strategically significant or tuck-in acquisition business
+revenue, within the first 12 months of acquisition
+New & existing customers New and existing CargoWise customers recurring revenue growth
+(non-Large Global Freight Forwarders)
+Major new product releases Significant new CargoWise product releases not included in new
+product enhancements
+Market growth Growth driven by changes in industrial production and world trade
+in manufactured goods
+34
+© 2026 WiseTech Global
+1. See definitions on slide 39.
+--- page 36
+Four new global rollouts by LGFFs1
+secured since 1 July 2025:
+• Sankyu
+• CJ Logistics
+Including two signed on CargoWise
+Value Packs
+• Blue Water Shipping
+• XPD Global
+Five transitions from
+‘Contracted’ to ‘In Production’:
+• CEVA
+• Kuehne + Nagel
+• Yamato
+• Brinks
+• TIBA Tech
+Three additional organic
+rollouts ‘In Production’:
+• Neptune Pacific
+• CTS International
+Logistics (Top 25)
+• ClearFreight
+CargoWise penetration
+For personal use only
+Momentum through existing customer growth & new global rollout wins
+Recent industry
+consolidation:
+• CEVA acquires Bolloré
+Since 1 July 2025: CargoWise had
+global rollouts ’In Production’ or
+‘Contracted and In Progress’ with 61 LGFFs:
+• 49 ‘In Production’1
+• 12 ‘Contracted and In Progress’1 with
+less than 25% of their expected users
+currently live
+• Including 13 Top 25 customers
+Global rollouts – CargoWise application suite Large Global Freight Forwarders2,3
+WTC
+IPO
+OEC
+25
+HANKYU
+HANSHIN
+CTS INTL.
+LOGISTICS
+BBL CARGO
+GRUPO TLA
+LOGISTICS
+CVP
+launched
+25
+25
+MONDIALE
+VGL
+LIGENTIA
+MAERSK
+DEUGRO
+MOL
+LOGISTICS
+KUEHNE
++ NAGEL
+TIBA TECH
+XPD GLOBAL
+FRACHT
+CLEAR
+FREIGHT
+LOGISTICS
+PLUS
+25
+YUSEN
+PENTAGON
+FREIGHT
+MORRISON
+EXPRESS
+DB
+GROUP
+CEVA
+25 25
+UPS
+25
+EMO
+TRANS
+SINOTRANS
+CW Next
+launched
+BLUE WATER
+SHIPPING
+OIA
+OMNI
+LOGISTICS
+SEKO
+MAINFREIGHT
+AIT
+WORLDWIDE
+LOGISTICS
+CW One
+& STL
+launched
+NEPTUNE
+PACIFIC 25
+DHL
+25
+EV CARGO
+DE WELL
+TRANSTAR
+25
+DSV
+25
+25
+TOLL
+ROHLIG
+GEODIS GEBRUDER
+WEISS
+JAS
+SPARX
+LOGWIN
+NOATUM
+CLASQUIN
+EFL
+ASIA
+SHIPPING
+HELLMANN
+A. HARTRODT
+FEDEX
+IFB
+APL
+LOGISTICS
+BRINKS
+NTG
+FY06
+FY07 FY09 FY10 FY11 FY12
+FY08
+Contracted and In Progress
+of global rollout
+FY13
+FY14
+FY15
+In Production – global and
+rolled out
+FY16
+25
+FY17
+FY18
+Top 25 Global
+Freight Forwarder
+FY19
+SEAFRIGO
+ARAMEX
+FY20 FY21
+FY22
+FY23
+FY24
+In Production – global status achieved
+organically in FY26
+LOGISTEED
+CJ LOGISTICS
+25
+YAMATO
+TRANSPORT
+NIPPON
+EXPRESS
+SANKYU
+FY25
+FY26
+35
+© 2026 WiseTech Global
+1. 2. 3. See definitions on slide 39.
+Reconciliation of global rollouts reported at FY26 on slide 36.
+Customers have been categorized in the financial year that reflects the later of their CargoWise application suite revenue cohort or global contract signing date (if applicable).
+--- page 37
+In Production1 42 CargoWise global rollouts
+For personal use only
+Reconciliation of CargoWise application suite global rollouts
+As at 30 June 2025 New contracts signed:
+Sankyu, CJ Logistics, Blue Water Shipping, XPD Global
+Transition from ‘Contracted’ to ‘In Production’:
+CEVA, Kuehne + Nagel, Yamato, Brinks, TIBA Tech New organic rollouts ‘In Production’:
+Neptune Pacific, CTS International Logistics, ClearFreight Industry consolidation:
+CEVA & Bolloré Additions to A&A1 Top 25 Global Freight Forwarder list:
+Logwin
+Removals from A&A1 Top 25 Global Freight Forwarder list:
+LOGISTEED, Toll Group- As at 30 June 2026 Contracted1 Total LGFF1 Top 251
+13 55 14
+- 4 4 -
+5 (5) - -
+3 - 3 1
+(1) - (1) (1)
+- - - 1
+- - (2)
+49 12 61 13
+36 © 2026 WiseTech Global
+1. See definitions on slide 39.
+--- page 38
+Reconciliation of statutory expenses to non-statutory expenses
+For personal use only
+Statutory to
+non-statutory
+reconciliation
+FY25 FY26
+USD M WTG WTG ex.
+e2open e2open Unallocated
+Costs1 WTG
+Cost of Revenues
+Cost of revenues – statutory 107.7 128.2 186.8 - 315.0
+Less: Depreciation & amortization 10.3 12.9 8.0 - 20.9
+Cost of revenues – non-statutory 97.4 115.3 178.8 - 294.1
+Product design & development-
+Product design & development – statutory 185.3 199.3 119.5 318.8
+Less: Depreciation & amortization 69.3 80.4 54.3 - 134.7
+Less: Right-of-use asset depreciation capitalized (2.8) (3.1) - - (3.1)
+Product design & development – non-statutory 118.7 122.0 65.2 - 187.2
+Sales & marketing-
+Sales & marketing – statutory 51.6 51.5 81.2 132.7
+Less: Depreciation & amortization 7.9 8.0 38.3 - 46.3
+Sales & marketing – non-statutory 43.6 43.5 43.0 - 86.4
+General & administration
+General & administration – statutory 142.8 167.0 105.0 4.0 276.0
+Less: Depreciation & amortization 5.5 5.0 1.3 - 6.3
+General & administration – non-statutory 137.3 162.1 103.7 4.0 269.8
+37
+© 2026 WiseTech Global
+1. Unallocated costs consist of corporate head office stewardship expenses that are managed centrally and therefore not allocated to the operating segments.
+--- page 39
+Reconciliation of underlying NPAT, NPATA and underlying ETR
+For personal use only
+Net Profit After Tax
+(NPAT)
+USD M FY25 FY26
+NPAT 200.7 178.7
+Fair value (gain)/loss on acquisition contingent consideration Non-recurring tax on acquisition contingent consideration Acquired amortization (net of tax) Contingent and deferred consideration interest unwind (net of tax) (0.1) (1.9)
+(2.8) (4.0)
+12.6 81.1
+0.7 0.7
+NPATA1 211.2 254.7
+M&A costs (net of tax) Restructuring costs (net of tax)2 (Gain)/loss on divestment2 30.6 0.4
+1.2 51.2
+- 7.2
+Profit before income tax Underlying NPAT1 243.0 313.5
+287.8 221.6
+Effective Tax Rate
+(ETR)
+Fair value (gain)/loss on acquisition contingent consideration Acquired amortization Contingent and deferred consideration interest unwind M&A costs Restructuring costs2 (0.1) (1.9)
+16.3 103.1
+1.1 1.1
+30.6 11.9
+1.7 67.1
+Underlying profit before income tax1 Tax expense Non-recurring tax on acquisition contingent consideration Acquired amortization - tax effect Contingent and deferred consideration interest unwind – tax effect M&A costs – tax effect Restructuring costs – tax effect2 337.4 (87.1) (2.8) (3.7) (0.3) (0.5) - (11.4)
+402.8
+(42.9)
+(4.0)
+(22.0)
+(0.3)
+(15.9)
+Underlying tax expense (94.5) (96.5)
+Underlying effective tax rate (ETR) 28.0% 24.0%
+38
+© 2026 WiseTech Global
+1. 2. See definitions on slide 39.
+The calculation of Underlying NPAT and Underlying effective tax rate (ETR) has been updated to include adjustments for restructuring costs and gains/losses on divestments.
+The FY25 comparative has been restated accordingly.
+--- page 40
+Glossary
+For personal use only
+Annual Attrition rate-
+CargoWise CargoWise application suite- e2open ‘Contracted and In Progress’
+global rollouts
+Free cash flow ‘In Production’ global rollouts Abbreviation CW e2o Contracted and
+In Progress
+FCF In Production
+Large Global Freight Forwarder LGFF Net Profit After Tax Amortization NPATA
+Non-CargoWise revenue- Organic-
+Rule of 40-
+Top 25 Global Freight
+Forwarders Top 25 Global FF Underlying-
+39
+© 2026 WiseTech Global
+Definition First reference slide
+A customer attrition measurement relating to the CargoWise application suite (excluding any customers on non-CargoWise platforms).
+A customer’s revenue is included in the customer attrition calculation upon leaving i.e. having not used the product for at least four months. 28
+Refers to the CargoWise application suite, tuck-ins and strategically significant acquisitions. 5
+Refers to the CargoWise application suite only, excludes tuck-ins and strategically significant acquisitions. 12
+Refers to the e2open application suite, associated acquired businesses and products. 5
+Customers who are contracted and in progress to rolling out the CargoWise application suite in 10 or more countries and for 400
+or more registered users, who have fewer than 75% of expected registered users operationally live. 35
+Operating cash flow less payments for intangible assets (capitalized development, licenses and patents) and other capital expenditure. 15
+Customers who are operationally live on the CargoWise application suite and are using the platform on a production database,
+having rolled out in 10 or more countries and 400 or more registered users on the CargoWise application suite, excluding customers classified
+as ‘Contracted and In Progress’.
+35
+z
+A CargoWise application suite customer contracted to grow or who has grown either organically or contractually to 10 or more countries
+and 400 or more registered users on the CargoWise application suite.
+9
+Net Profit After Tax before: acquired amortization net of tax, contingent and deferred consideration interest unwind net of tax,
+fair value changes on acquisition contingent consideration and non-recurring tax on contingent consideration.
+NPATA is a non-statutory measure used for the purpose of assessing the Group’s performance (see slide 38).
+38
+Revenue generated by businesses acquired since 2012 that are not included in CargoWise revenue. 8
+Refers to revenue and EBITDA growth and EBITDA margin adjusted for FY25/FY26 M&A without full period comparisons, gains/losses from
+divestments, foreign exchange impacts, restructuring and M&A costs. 30
+Rule of 40 is defined as the sum of the year-on-year total revenue growth and the free cash flow margin. Underlying Rule of 40 is defined as the
+sum of the year-on-year total revenue growth and the underlying free cash flow margin. 15
+Top 25 based on Armstrong & Associates, Inc. (A&A) Top 25 Global Freight Forwarders List ranked by 2025 gross logistics revenue/turnover
+and freight forwarding volumes. Updated 11 May 2026 (see reconciliation of CargoWise global rollouts from FY26 on slide 36). 17
+Refers to EBITDA, Operating Cash flow, Free Cash flow and Net Profit After Tax (NPAT) adjusted for costs and payments relating to M&A,
+restructuring and gains/losses from divestments (see slide 32). Underlying NPAT also excludes fair value adjustments from changes to
+acquisition contingent consideration, non-recurring tax on acquisition contingent consideration, acquired amortization net of tax and
+contingent and deferred consideration interest unwind net of tax (see slide 38).
+5
+--- page 41
+For personal use only
+Thank you
+For more information visit
+wisetechglobal.com/investors
+40
+© 2026 WiseTech Global
+

@@ -67,9 +67,10 @@ $(grep -o '<loc>[^<]*</loc>' /tmp/cutover-sm.$$ | sed 's/<[^>]*>//g')"
   if [ "$bad" = 0 ] && [ "$off" = 0 ]; then pass "#6 sitemaps: $n children all 200, $total URLs, all on $B"; else fail "#6 sitemaps: $bad child(ren) not 200, $off of $total URLs not on $B"; fi
 fi
 
-# 7. llms.txt lists no gated URL (ZAJEL is published since 30 Sep 2026, H9, so it may be listed)
+# 7. llms.txt lists no gated URL (ZAJEL is published since 30 Sep 2026, H9, so it may be listed;
+#    /services/app-development opened in push 25, 9 Oct 2026, D22, so it may be listed too)
 l=$(body "$B/llms.txt"); ls=$(curl -s -m 20 -A "$UA" -o /dev/null -w '%{http_code}' "$B/llms.txt")
-leak=$(printf '%s' "$l" | grep -oE '/(services/app-development|industries/(healthcare|jewellery|beauty-wellness|fashion-textiles)|case-studies/branding/welt-international)' | sort -u | paste -sd' ' -)
+leak=$(printf '%s' "$l" | grep -oE '/(industries/(healthcare|jewellery|beauty-wellness|fashion-textiles)|case-studies/branding/welt-international)' | sort -u | paste -sd' ' -)
 if [ "$ls" = 200 ] && [ -z "$leak" ]; then pass "#7 llms.txt: 200, no gated URL"; else fail "#7 llms.txt: $ls ${leak:+lists gated: $leak}"; fi
 
 # 8-10. 404 and redirects in code
@@ -80,7 +81,8 @@ h=$(head1 "$B/portfolio"); s=$(status "$h"); l=$(header "$h" location)
 [[ "$s" = 308 && "$l" =~ /work$ ]] && pass "#10 /portfolio → 308 $l" || fail "#10 /portfolio → $s ${l:-} (want 308 /work)"
 
 # 11-12 (+ the Welt proposal). gated pages: 200 with robots noindex, absent from the sitemaps
-for p in /services/app-development /industries/healthcare /case-studies/branding/welt-international; do
+# (/services/app-development left this list in push 25, 9 Oct 2026: it opened, D22; checked as published below)
+for p in /industries/healthcare /case-studies/branding/welt-international; do
   s=$(curl -s -m 30 -A "$UA" -o /tmp/cutover-pg.$$ -w '%{http_code}' "$B$p")
   meta=$(grep -o '<meta name="robots"[^>]*>' /tmp/cutover-pg.$$ | head -1); rm -f /tmp/cutover-pg.$$
   insm=$(printf '%s\n' "$allurls" | grep -c "^$B$p\$")
@@ -94,6 +96,15 @@ meta=$(grep -o '<meta name="robots"[^>]*>' /tmp/cutover-pg.$$ | head -1); rm -f 
 insm=$(printf '%s\n' "$allurls" | grep -c "^$B/case-studies/zajel\$")
 if [ "$s" = 200 ] && [[ "$meta" != *noindex* ]] && [ "$insm" = 1 ]; then pass "published /case-studies/zajel → 200, indexable, in sitemaps"
 else fail "published /case-studies/zajel → $s ${meta:-no robots meta}, in sitemaps: $insm (want 200, index, 1)"; fi
+
+# Push 25 (9 Oct 2026): the app page opened (D22), the custom ERP page and /pricing are new: 200, indexable, in the sitemaps
+for p in /services/app-development /services/erp-development /pricing; do
+  s=$(curl -s -m 30 -A "$UA" -o /tmp/cutover-pg.$$ -w '%{http_code}' "$B$p")
+  meta=$(grep -o '<meta name="robots"[^>]*>' /tmp/cutover-pg.$$ | head -1); rm -f /tmp/cutover-pg.$$
+  insm=$(printf '%s\n' "$allurls" | grep -c "^$B$p\$")
+  if [ "$s" = 200 ] && [[ "$meta" != *noindex* ]] && [ "$insm" = 1 ]; then pass "published $p → 200, indexable, in sitemaps"
+  else fail "published $p → $s ${meta:-no robots meta}, in sitemaps: $insm (want 200, index, 1)"; fi
+done
 
 # No project is held back (founder, 1 Oct 2026: "dont hold from launch for furnix, no projects need hold back"):
 # Furnixr's page is 200, indexable and in the sitemaps, llms.txt lists the store, and the lounge-chair film is on /ai-videos

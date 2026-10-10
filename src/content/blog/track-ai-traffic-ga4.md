@@ -2,6 +2,7 @@
 title: "How to Track ChatGPT and AI Traffic in GA4"
 description: "How to track AI traffic in GA4: the AI Assistant channel, the custom channel group and regex we run, Search Console and Bing AI reports, and a monthly template."
 date: "2026-10-07"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): an AI search consultation with Althameem Ali in the closing paragraph
 category: "seo-and-ai-search"
 tags: ["ga4", "ai-search", "chatgpt", "analytics", "search-console", "geo"]
 keyword: "track ai traffic in ga4"
@@ -146,4 +147,8 @@ Still a small share for most sites. Ahrefs found AI sent about 0.1% of referral 
 
 ## Set it up once, read it monthly
 
-The set-up takes under an hour; the value comes from reading the same report every month and acting on it. If you'd like us to set up AI tracking on your GA4 property and build the monthly report with you, [send us a brief](/contact), or see how our [SEO and AI search programme](/services/seo) handles measurement.
+The set-up takes under an hour; the value comes from reading the same report every month and acting on it. If you'd like us to set up AI tracking on your GA4 property and build the monthly report with you, [send us a brief](/contact), or see how our [SEO and AI search programme](/services/seo) handles measurement. Or go through it in [an AI search consultation with Althameem Ali](/people/althameem-ali#topic-seo).
+
+## Changelog
+
+- 2026-10-10: The closing paragraph now offers an AI search consultation with Althameem Ali.

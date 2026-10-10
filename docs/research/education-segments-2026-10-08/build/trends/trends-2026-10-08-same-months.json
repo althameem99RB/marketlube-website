@@ -1,0 +1,162 @@
+[
+ {
+  "term": "international school",
+  "rid": "KL9",
+  "per100": 355,
+  "same_months": 16,
+  "full_year_2022": 20,
+  "jan_oct_2022": 35.61,
+  "jan_oct_2025": 41.28,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "cbse school",
+  "rid": "KL9",
+  "per100": 196,
+  "same_months": 5,
+  "full_year_2022": 11,
+  "jan_oct_2022": 21.59,
+  "jan_oct_2025": 22.74,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "play school",
+  "rid": "KL9",
+  "per100": 72,
+  "same_months": -19,
+  "full_year_2022": -16,
+  "jan_oct_2022": 10.27,
+  "jan_oct_2025": 8.33,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "school admission",
+  "rid": "KL9",
+  "per100": 124,
+  "same_months": -26,
+  "full_year_2022": -21,
+  "jan_oct_2022": 19.45,
+  "jan_oct_2025": 14.47,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "coaching centre",
+  "rid": "KL15",
+  "per100": 286,
+  "same_months": -43,
+  "full_year_2022": -41,
+  "jan_oct_2022": 56.14,
+  "jan_oct_2025": 31.98,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "tuition centre",
+  "rid": "KL1",
+  "per100": 100,
+  "same_months": -21,
+  "full_year_2022": -16,
+  "jan_oct_2022": 38.93,
+  "jan_oct_2025": 30.67,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "nursing admission",
+  "rid": "KL10",
+  "per100": 160,
+  "same_months": 8,
+  "full_year_2022": 19,
+  "jan_oct_2022": 30.75,
+  "jan_oct_2025": 33.23,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "engineering admission",
+  "rid": "KL10",
+  "per100": 79,
+  "same_months": 1,
+  "full_year_2022": 12,
+  "jan_oct_2022": 16.27,
+  "jan_oct_2025": 16.4,
+  "weeks": "196 of 214"
+ },
+ {
+  "term": "degree admission",
+  "rid": "KL10",
+  "per100": 64,
+  "same_months": -42,
+  "full_year_2022": -35,
+  "jan_oct_2022": 23.27,
+  "jan_oct_2025": 13.42,
+  "weeks": "186 of 214"
+ },
+ {
+  "term": "diploma course",
+  "rid": "KL6",
+  "per100": 142,
+  "same_months": -26,
+  "full_year_2022": -22,
+  "jan_oct_2022": 57.61,
+  "jan_oct_2025": 42.65,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "hospital administration course",
+  "rid": "KL4",
+  "per100": 65,
+  "same_months": 56,
+  "full_year_2022": 61,
+  "jan_oct_2022": 12.77,
+  "jan_oct_2025": 19.93,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "study abroad",
+  "rid": "KL13",
+  "per100": 201,
+  "same_months": -2,
+  "full_year_2022": -1,
+  "jan_oct_2022": 62.68,
+  "jan_oct_2025": 61.47,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "education consultancy",
+  "rid": "KL3",
+  "per100": 17,
+  "same_months": -19,
+  "full_year_2022": -18,
+  "jan_oct_2022": 6.64,
+  "jan_oct_2025": 5.35,
+  "weeks": "160 of 214"
+ },
+ {
+  "term": "online course",
+  "rid": "KL11",
+  "per100": 222,
+  "same_months": -5,
+  "full_year_2022": -2,
+  "jan_oct_2022": 71.36,
+  "jan_oct_2025": 68.02,
+  "weeks": "214 of 214"
+ },
+ {
+  "term": "ielts coaching",
+  "rid": "KL1",
+  "per100": 24,
+  "same_months": -76,
+  "full_year_2022": -75,
+  "jan_oct_2022": 31.48,
+  "jan_oct_2025": 7.44,
+  "weeks": "203 of 214"
+ },
+ {
+  "term": "psc coaching",
+  "rid": "KL1",
+  "per100": 100,
+  "same_months": -44,
+  "full_year_2022": -44,
+  "jan_oct_2022": 54.82,
+  "jan_oct_2025": 30.6,
+  "weeks": "214 of 214"
+ }
+]

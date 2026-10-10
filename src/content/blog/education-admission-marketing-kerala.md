@@ -2,7 +2,7 @@
 title: "Admission Marketing for Kerala Institutes: A 90-Day Plan"
 description: "A 90-day admission marketing plan for Kerala colleges, schools and coaching centres: lead forms, a counsellor CRM, WhatsApp follow-up and compliant ad claims."
 date: "2026-09-29"
-updated: "2026-10-04"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): Meta's free entry point window corrected to "up to 7 days" (read 10 Oct 2026); the 1 October charges described as in force
 category: "playbooks"
 tags: ["education", "admissions", "lead-generation", "crm", "kerala"]
 keyword: "admission marketing"
@@ -119,7 +119,7 @@ If your enquiries already arrive mostly on WhatsApp, our guide to [running a Wha
 6. **Nurture the "not this year" leads.** A Plus One student enquiring early is next year's admission. Ask permission and add them to a monthly update.
 7. **Close cleanly.** Mark the lead as lost with a reason after the agreed attempts, and honour opt-outs immediately.
 
-Budget for WhatsApp properly. Chats that begin from a click-to-WhatsApp ad open a 72-hour free window once you reply. Marketing templates, such as deadline reminders, are charged per message. Meta has also announced that from 1 October 2026 it will [charge for service messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages) and for utility templates sent inside the 24-hour customer service window. Plan the 2027 season's messaging costs on that basis.
+Budget for WhatsApp properly. Chats that begin from a click-to-WhatsApp ad open a free window once you reply within 24 hours, and Meta's [pricing page](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) says it may remain open for up to 7 days (read 10 October 2026). Marketing templates, such as deadline reminders, are charged per message. Since 1 October 2026, Meta has also [charged for service messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages) after the first 1,000 a month on each business number, and for utility templates sent inside the 24-hour customer service window. Plan the 2027 season's messaging costs on that basis.
 
 ## What can admission ads claim?
 
@@ -179,3 +179,4 @@ Admission seasons are won in the quiet months, when forms, CRM stages, WhatsApp 
 ## Changelog
 
 - 2026-10-04: Added a first-party example to the admission-season section: the cost per enquiry and per 1,000 impressions of the Meta ads we ran for Clarix Education in the 2026 season, by launch month.
+- 2026-10-10: The free entry point window corrected: Meta's pricing page (updated 30 September 2026, read 10 October 2026) says it "may remain open for up to 7 days" from your reply, not 72 hours. The service-message and utility-template charges that began on 1 October 2026 are now described as in force, with the first 1,000 service messages a month on each business number free.

@@ -42,13 +42,13 @@ export const locations: Location[] = [
     keyword: "digital marketing agency Kerala",
     title: "Digital Marketing Agency in Kerala",
     metaDescription:
-      "Digital marketing agency in Kerala, based in Calicut: Malayalam and English ads, reels, branding, websites and CRMs for brands across all 14 districts.",
+      "Digital marketing agency in Kerala, based in Calicut: Malayalam and English ads, reels, websites and CRMs, with work for Clarix Education and Bosq. Let's talk.",
     h1: "Digital marketing agency in Kerala, for all 14 districts",
     tagline: "Kerala-born. Gulf-ready.",
     summary:
       "Marketlube is a digital marketing agency in Kerala, based at HiLITE Business Park in Calicut and serving brands across Kerala. We run Malayalam and English campaigns, build brands, websites and CRMs, and plan every quarter around Onam, Vishu, wedding season and the Gulf holiday calendar.",
     intro:
-      "Kerala is one state that behaves like several markets. A furniture brand in Kochi, a clinic in Malappuram and a resort in Wayanad share a language and a love of Instagram, but they sell to very different people on very different calendars. And a large slice of their customers live in Dubai, Doha or Riyadh.\n\nBuyers here research on Instagram and YouTube, ask questions on WhatsApp, read Google reviews and then decide in person or on a call. Word of mouth still moves money: a neighbour's recommendation, a family WhatsApp group, a cousin home from the Gulf. Marketing that works in Kerala earns trust at every one of those steps, not just a click at the first.\n\nThat is the work we do from Calicut. We write hooks and scripts in Malayalam, English and the Manglish most people actually speak, shoot vertical video for Reels and Shorts, and send click-to-WhatsApp enquiries straight into a CRM so none vanish into a salesperson's phone. Our Kerala work ranges from Kursii's seating identity and Proteinuts' packaging and online store to Skymark Education's reels and Big Deals' property feed.\n\nBecause so many Kerala families earn in dirhams and riyals, we often run two audiences for one brand: people at home, and Keralites across the GCC. A villa launch, a bridal jewellery collection or a school admission drive can find its buyer in Sharjah as easily as in Thrissur. The targeting, timing and creative just have to change.",
+      "Kerala is one state that behaves like several markets. An office-chair brand in Kozhikode (Bosq), a college-guidance firm in Kochi and Calicut (Clarix Education) and a resort in Wayanad (Ynad Mount Resort), all brands we've worked with, sell to very different people on very different calendars. And for many Kerala businesses, a large slice of customers live in Dubai, Doha or Riyadh.\n\nBuyers here research on Instagram and YouTube, ask questions on WhatsApp, read Google reviews and then decide in person or on a call. Word of mouth still moves money: a neighbour's recommendation, a family WhatsApp group, a cousin home from the Gulf. Marketing that works in Kerala earns trust at every one of those steps, not just a click at the first.\n\nThat is the work we do as a digital marketing company in Kerala, from our office in Calicut. We write hooks and scripts in Malayalam, English and the Manglish most people actually speak, shoot vertical video for Reels and Shorts, and send click-to-WhatsApp enquiries straight into a CRM so none vanish into a salesperson's phone. Our Kerala work ranges from Kursii's seating identity and Proteinuts' packaging and online store to Skymark Education's reels and Big Deals' property feed.\n\nBecause so many Kerala families earn in dirhams and riyals, we often run two audiences for one brand: people at home, and Keralites across the GCC. A villa launch, a bridal jewellery collection or a school admission drive can find its buyer in Sharjah as easily as in Thrissur. The targeting, timing and creative just have to change.",
     local: [
       {
         title: "Onam to Karkidakam",
@@ -72,7 +72,9 @@ export const locations: Location[] = [
     whyUs: [
       {
         title: "An office you can visit",
-        body: "We're at HiLITE Business Park in Calicut. Clients across Malabar drop in for reviews; for Kochi, Thrissur and Trivandrum we travel down for kick-offs and shoots.",
+        body: "We're at HiLITE Business Park in Calicut. Clients across Malabar drop in for reviews; for Kochi, Thrissur and Trivandrum we travel down for kick-offs and shoots. If you're nearby, start with the websites we've built in Calicut.",
+        // the Calicut web design page (SpiderWorks plan 24a-3 and 24a-4): rendered by LinkedText in LocationPage
+        link: { text: "websites we've built in Calicut", href: "/web-design-company-calicut" },
       },
       {
         title: "Every discipline, one floor",
@@ -111,6 +113,15 @@ export const locations: Location[] = [
           "Our office is at 1414, 4th Floor, Phase 1, HiLITE Business Park, Calicut (Kozhikode). We serve brands across Kerala: clients in Malabar usually visit us, and we travel to Kochi, Thrissur and Trivandrum for kick-offs, shoots and quarterly reviews.",
       },
       {
+        // A12's own question, kept this short (SpiderWorks plan 24a-3; the watch line in posts.md §W1); Google's
+        // "Do you need an SEO?" page (last updated 5 Jun 2026, re-read 10 Oct 2026): "No one can guarantee a #1 ranking on Google."
+        question: "How do you choose a digital marketing agency in Kerala?",
+        answer:
+          "Ask each agency for named work in your industry, with its figures and where each figure comes from, such as an ad account's own count or a dated ranking check. Ask who will run your account day to day, how you'll see cost per lead and cost per sale, and whether the ad accounts, pages and data stay in your name. Be wary of guaranteed rankings or fixed results: Google's own advice is that no one can guarantee a #1 ranking. Our checklist of questions to ask an agency covers the rest.",
+        link: { text: "checklist of questions to ask an agency", href: "/blog/how-to-choose-digital-marketing-agency" },
+        informational: true,
+      },
+      {
         question: "Do you create Malayalam content?",
         answer:
           "Yes. We produce scripts, captions, ad copy and voice-overs in Malayalam, English or a mix of both, depending on who you sell to. We test languages against each other in live campaigns rather than guessing, because the right language can change your cost per lead noticeably.",
@@ -118,7 +129,8 @@ export const locations: Location[] = [
       {
         question: "How much should a Kerala business budget for digital marketing?",
         answer:
-          "Plan two lines: media and management. Most lead-generation campaigns in Kerala need at least ₹50,000 a month in ad spend to give Meta and Google enough data to optimise. Our management fee is a flat monthly retainer based on scope, never a percentage of spend, and branding, websites and CRMs are quoted as fixed-price projects.",
+          "Plan two lines: media and management. Most lead-generation campaigns in Kerala need at least ₹50,000 a month in ad spend to give Meta and Google enough data to optimise. Our management fee is a flat monthly retainer based on scope, never a percentage of spend, and branding, websites and CRMs are quoted as fixed-price projects. Our Kerala cost guide breaks both lines down.",
+        link: { text: "Kerala cost guide", href: "/blog/digital-marketing-cost-kerala" },
         informational: true,
       },
       {
@@ -135,7 +147,10 @@ export const locations: Location[] = [
     ],
     hasOffice: true,
     // the office address in the first FAQ answer: 1414, 4th Floor, Phase 1 (founder, 8 Oct 2026; live with push 20b, 12:30 IST)
-    updated: "2026-10-08",
+    // RELEASE_DAY (push 24a, SpiderWorks plan 24a-3): the intro names Bosq, Clarix Education and Ynad Mount Resort beside their
+    // places and carries the "company in Kerala" phrase once (tracker K111); the meta with Clarix and Bosq; the choosing FAQ (linking A12)
+    // and the cost guide in the budget FAQ; the why-us link to the Calicut web page; the rail leads with the client case studies
+    updated: "2026-10-10",
   },
 
   /* ———————————————————————— Kochi (wave 2) ———————————————————————— */
@@ -154,11 +169,11 @@ export const locations: Location[] = [
     summary:
       "Marketlube is a digital marketing agency serving Kochi (Cochin) and Ernakulam from our office in Calicut. We run ads, local SEO, branding and video for Kochi brands, travel down for kick-offs and shoots, and build campaigns sharp enough for the most crowded feed in Kerala.",
     intro:
-      "Kochi is where Kerala does business. Many of the state's biggest retailers, builders, hospitals and hotel groups are based here or spend heavily here, which makes Ernakulam's Instagram feed and Google results the most contested in Kerala. Standing out in Kochi takes sharper creative and cleaner targeting than anywhere else in the state.\n\nIt's also a city of distinct audiences a few kilometres apart. Kakkanad and Infopark are young IT professionals who compare everything online and reply in English. Edappally, Kaloor and MG Road pull shoppers from across central Kerala. Fort Kochi and Mattancherry live on visitors, Tripunithura and Panampilly Nagar on established families, and Aluva and Angamaly on the airport corridor. One citywide campaign usually wastes money on at least half of them.\n\nWe're a Calicut team a few hours up the coast, and we're upfront about it. Strategy calls, creative reviews and day-to-day work run over Google Meet and WhatsApp; kick-offs, shoots and quarterly reviews happen in Kochi, in person. Our Kochi work includes Defzen Projects, an architecture, interiors and contracting firm whose Instagram we built around texture, craft and honest talk about budgets.\n\nWorking from outside the city has one real advantage: we plan Kochi campaigns alongside audiences in the rest of Kerala and the Gulf. When a Kochi brand is ready to open in Thrissur or Kottayam, or to sell to Malayalis in Dubai, the tracking, creative system and learnings are already in place.",
+      "Kochi is where Kerala does business. Many of the state's biggest retailers, builders, hospitals and hotel groups are based here or spend heavily here, which makes Ernakulam's Instagram feed and Google results the most contested in Kerala. Standing out in Kochi takes sharper creative and cleaner targeting than anywhere else in the state.\n\nIt's also a city of distinct audiences a few kilometres apart: young IT professionals who compare everything online and reply in English, shoppers who come in from across central Kerala, visitors, and established families. One citywide campaign usually wastes money on at least half of them.\n\nWe're a Calicut team a few hours up the coast, and we're upfront about it. Strategy calls, creative reviews and day-to-day work run over Google Meet and WhatsApp; kick-offs, shoots and quarterly reviews happen in Kochi, in person. Our Kochi work includes Defzen Projects, an architecture, interiors and contracting firm whose Instagram we built around texture, craft and honest talk about budgets.\n\nWorking from outside the city has one real advantage: we plan Kochi campaigns alongside audiences in the rest of Kerala and the Gulf. When a Kochi brand is ready to open in Thrissur or Kottayam, or to sell to Malayalis in Dubai, the tracking, creative system and learnings are already in place.",
     local: [
       {
         title: "Carnival, Biennale, monsoon",
-        body: "Kochi's year runs from Onam sales in August–September to Christmas and the Cochin Carnival at New Year, when Fort Kochi fills up. In Biennale years, art tourism stretches from December into March. The monsoon slows outdoor shoots and tourism but lifts delivery, e-commerce and indoor retail, so we shift ad weight and shoot dates with it.",
+        body: "Kochi's year runs from Onam sales in August–September to Christmas and the Cochin Carnival at New Year. In Biennale years, art tourism stretches from December into March. The monsoon slows outdoor shoots and tourism but lifts delivery, e-commerce and indoor retail, so we shift ad weight and shoot dates with it.",
       },
       {
         title: "The busiest auction in Kerala",
@@ -166,7 +181,7 @@ export const locations: Location[] = [
       },
       {
         title: "English-first, Manglish-friendly",
-        body: "Kochi's urban audiences tend to take English and mixed Manglish hooks in their stride, while family and property buyers still trust Malayalam. LinkedIn earns its place for Infopark companies and B2B brands, Google Search for clinics and services, and Instagram Reels for almost everyone else.",
+        body: "Kochi's urban audiences tend to take English and mixed Manglish hooks in their stride, while family and property buyers still trust Malayalam. LinkedIn earns its place for IT companies and B2B brands, Google Search for clinics and services, and Instagram Reels for almost everyone else.",
       },
     ],
     whyUs: [
@@ -218,12 +233,12 @@ export const locations: Location[] = [
       {
         question: "Can you shoot in Kochi?",
         answer:
-          "Yes. We plan shoots in batches, so a day or two in Kochi produces a month or more of reels, product films and photography and travel doesn't eat the budget. The location can be your showroom, site or clinic, or anywhere from Marine Drive to Fort Kochi.",
+          "Yes. We plan shoots in batches, so a day or two in Kochi produces a month or more of reels, product films and photography and travel doesn't eat the budget. The location can be your showroom, site, office or clinic.",
       },
       {
         question: "Do you do local SEO for Kochi businesses?",
         answer:
-          "Yes. For Kochi that means Google Business Profile optimisation, landing pages for areas like Kakkanad, Edappally and Vyttila, a review strategy and technical SEO. For clinics, builders and service businesses in Ernakulam, local search can become one of the cheapest sources of high-intent enquiries once it's set up properly.",
+          "Yes. For a Kochi business that means Google Business Profile optimisation, a review strategy, technical SEO and one clear page for each service you sell, never a page for each neighbourhood. For clinics, builders and service businesses in Ernakulam, local search can become one of the cheapest sources of high-intent enquiries once it's set up properly.",
       },
       {
         question: "How much should a Kochi business spend on ads?",
@@ -235,6 +250,7 @@ export const locations: Location[] = [
     hasOffice: false,
     // Needs 3 Kochi projects with a verified client location (3 tagged Kochi/Ernakulam today, unconfirmed)
     gate: "local-proof",
+    updated: "2026-10-10", // RELEASE_DAY (push 24a): the place lists out (SpiderWorks plan 24a-2; PRACTICES §1.2 and §12)
   },
 
   /* ———————————————————————— Dubai & the UAE ———————————————————————— */
@@ -248,7 +264,7 @@ export const locations: Location[] = [
     // 51 characters: used as an absolute title (no suffix)
     title: "Digital Marketing Agency in Dubai for Indian Brands",
     metaDescription:
-      "Digital marketing agency in Dubai for Indian brands entering the UAE: social, branding and packaging from our Calicut office, on UAE hours. Let's talk.",
+      "Digital marketing agency in Dubai for Indian brands entering the UAE, run from Calicut on UAE hours. Our UAE work includes ZAJEL, a Dubai courier. Let's talk.",
     h1: "Digital marketing agency in Dubai for Indian brands",
     tagline: "Loud city. Clear brand.",
     summary:
@@ -367,7 +383,7 @@ export const locations: Location[] = [
     keyword: "digital marketing agency GCC",
     title: "Digital Marketing Agency for GCC Brands",
     metaDescription:
-      "GCC digital marketing agency for brands in the UAE, Saudi Arabia, Qatar, Oman, Bahrain and Kuwait: ads, social, branding and video, planned market by market.",
+      "GCC digital marketing agency for brands in all six Gulf markets: ads, social, branding, video and websites, with work for ZAJEL and Tagus Global. Let's talk.",
     h1: "Digital marketing agency for GCC & Middle East brands",
     tagline: "Six markets. One team.",
     summary:

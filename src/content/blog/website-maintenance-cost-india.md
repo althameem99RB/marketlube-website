@@ -2,7 +2,7 @@
 title: "Website Maintenance Cost in India (2026 Guide)"
 description: "Website maintenance cost in India in 2026: 14 sellers' public prices, from ₹500 a month to ₹99,000 a year, the hosting and plugin bills on top, and GST and TDS."
 date: "2026-10-08"
-updated: "2026-10-09" # RELEASE_DAY (push 25): the disclosure gives our care plan's starting price from /pricing (IT plan §17.5.4)
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the disclosure says we are a web team in Calicut and links the Calicut web design page
 category: "websites-and-ecommerce"
 tags: ["pricing", "website-maintenance", "web-development", "wordpress", "india", "gst"]
 keyword: "website maintenance cost in india"
@@ -14,7 +14,7 @@ industries: []
 
 > **Quick answer:** In our check of 14 Indian sellers' public price pages on 7 October 2026, the cheapest monthly website maintenance plan ranged from ₹500 to ₹8,000, with a median of ₹3,500, and the dearest plan listed was ₹30,000 a month; sellers who price by the year asked ₹5,000 to ₹99,000. On top of the maintenance fee come the running bills: hosting, the domain, premium plugin or app renewals and email. GST at 18% applies to the service.
 
-Full disclosure: we build websites and offer optional care plans for them as part of our [web design and development work](/services/web-development), so the sellers quoted below include firms we compete with. The businesses are listed alphabetically, with the two individuals last; every figure is one they published, with the date we read it, and nobody paid to appear. Our own care plan starts from ₹3,000 a month before GST, billed yearly, as [our pricing page](/pricing) shows. We also publish what it takes to run our own site, marketlube.in, at each vendor's public list price.
+Full disclosure: we are [a web team in Calicut](/web-design-company-calicut) that builds websites and offers optional care plans for them as part of our [web design and development work](/services/web-development), so the sellers quoted below include firms we compete with. The businesses are listed alphabetically, with the two individuals last; every figure is one they published, with the date we read it, and nobody paid to appear. Our own care plan starts from ₹3,000 a month before GST, billed yearly, as [our pricing page](/pricing) shows. We also publish what it takes to run our own site, marketlube.in, at each vendor's public list price.
 
 "Maintenance" covers anything from a monthly backup to a developer on call. The price only makes sense once you know which of those you are buying, so this guide starts with what sellers publish, then breaks the bill into its parts.
 
@@ -171,3 +171,4 @@ A fair maintenance budget has three lines: the running bills, the maintenance pl
 ## Changelog
 
 - 2026-10-09: our own starting prices are now public on marketlube.in/pricing, so this line gives them.
+- 2026-10-10: The disclosure now says we are a web team in Calicut, with a link to our page on web design for Calicut businesses.

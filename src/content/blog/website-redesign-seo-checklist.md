@@ -2,6 +2,7 @@
 title: "Website Redesign Without Losing SEO: A Checklist"
 description: "A website redesign SEO checklist from our own relaunch: list the old URLs, map 301 or 308 redirects, check canonicals, robots and sitemaps, then watch 30 days."
 date: "2026-10-08"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): a redesign consultation with Althameem Ali in the closing paragraph
 category: "websites-and-ecommerce"
 tags: ["seo", "website-redesign", "site-migration", "redirects", "search-console"]
 keyword: "website redesign seo checklist"
@@ -167,4 +168,8 @@ Only when you move to a different domain, such as example.com to example.org. Go
 
 ## Relaunching soon?
 
-The work that protects a site's search traffic happens mostly before launch day, in the URL list and the redirect map. If you're planning a redesign and want it mapped and checked the way we did ours, [tell us about your site](/contact), or see how a [website redesign fits into our web development work](/services/web-development) and our [SEO programme](/services/seo).
+The work that protects a site's search traffic happens mostly before launch day, in the URL list and the redirect map. If you're planning a redesign and want it mapped and checked the way we did ours, [tell us about your site](/contact), or see how a [website redesign fits into our web development work](/services/web-development) and our [SEO programme](/services/seo). Or book [a redesign consultation with Althameem Ali](/people/althameem-ali#topic-seo) before you migrate.
+
+## Changelog
+
+- 2026-10-10: The closing paragraph now offers a redesign consultation with Althameem Ali before you migrate.

@@ -1,0 +1,19 @@
+Which calls and chats can an AI agent take before a person does?
+
+AI calling agents. An agent that makes the first call on a lead a person opens, asks one question at a time, writes the note and the agreed callback, and books the lead's own salesperson when the caller asks for a human. Xale's telecaller does this inside Xale CRM, in Malayalam or English, as xale.in describes it. AI calls to customers in India fall under TRAI's rules on commercial calls and the DPDP Act's consent rules, so each call flow's consent and recording settings are agreed with you before it goes live.
+
+AI receptionists for incoming calls. An agent that answers when your front desk can't, takes the reason for the call and the caller's details, answers the questions you approved and books a callback with the right person. We have an AI receptionist in place for Skymark Education (reported by our team).
+
+WhatsApp AI agents. Replies on the official WhatsApp Business Platform from your price list, your stock or your booking slots, with a person taking over the chat from a shared inbox.
+
+Malayalam assistants on your own data. An owner asks, by voice or in text, which employee made the most calls today or who closed the most enrolments, and the answer comes from the same calls and records the team works in. Xale AI does this in Malayalam or English; our team reports that Xale's customers use it every day, by text or by voice, and that the analysis behind its answers runs on a backend written in Rust, built for fast answers on large call and CRM logs.
+
+Agents that draft your automations. Say what should happen, such as assigning every new lead to counsellors equally, and the agent drafts the rule for a person to check and save, as Xale AI does from plain English or Malayalam.
+
+Do you build WhatsApp AI agents? Yes, on the official WhatsApp Business Platform. Each agent replies from your own data, and a person can take the chat over from a shared inbox. Our guide to WhatsApp AI chatbots explains what Meta allows.
+
+Can an AI agent talk in Malayalam on a phone call? Yes. Xale AI speaks Malayalam by default on a live voice call, with English a click away, as xale.in describes it (updated 8 October 2026). We test every Malayalam agent on your own recorded calls before it goes live.
+
+Xale AI answering in Malayalam on a live voice call, app.xale.in, 9 Oct 2026; the employee's name is blurred. Asked which employee made the most calls today, it names the employee and the count.
+
+The Xale AI panel in Xale CRM, 9 Oct 2026: ask about your data, build an automation, or learn how the CRM works, by chat or by voice.

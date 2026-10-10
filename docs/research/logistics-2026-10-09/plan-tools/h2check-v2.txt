@@ -1,0 +1,6 @@
+hub LG1 alike: 0 worst jaccard: 0.2 []
+hub W7 alike: 0 worst jaccard: 0.17 []
+hub LG2 alike: 0 worst jaccard: 0.17 []
+LG1 W7 alike: 0 worst jaccard: 0.2 []
+LG1 LG2 alike: 0 worst jaccard: 0.0 []
+W7 LG2 alike: 0 worst jaccard: 0.2 []

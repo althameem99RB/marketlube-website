@@ -2,7 +2,7 @@
 title: "How Indian Brands Can Launch in the UAE: Playbook"
 description: "A 90-day UAE launch plan for Indian brands: legal basics, dirham pricing, selling on WhatsApp, reaching Indian expats first and keeping ad creative fresh."
 date: "2026-09-29"
-updated: "2026-10-04"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): Meta's free entry point window corrected to "up to 7 days" (read 10 Oct 2026)
 category: "playbooks"
 tags: ["uae", "market-entry", "indian-brands", "dubai", "gcc"]
 keyword: "Indian brands expand to UAE"
@@ -93,7 +93,7 @@ Many UAE shoppers prefer to ask before they buy from a brand they have not seen 
 
 1. **Evening cover.** People are home and browsing in the evening, and 8 pm to midnight in the UAE is 9:30 pm to 1:30 am in India. An India-based team needs a late shift, or at least an automated first reply that captures the question and promises a time.
 2. **The WhatsApp Business Platform, not the phone app.** Once volume grows, you need a shared inbox, several agents on one number and a CRM, not one staff member's phone.
-3. **Knowing the cost.** Since 1 July 2025, Meta has charged the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), at rates set by the recipient's country. Since 1 October 2026, replies inside an open customer-service window are free only for the first 1,000 a month on each business number ([Meta's FAQ](https://whatsappbusiness.com/resources/faq/)), and chats that start from a click-to-WhatsApp ad still open a 72-hour free entry point window. Marketing broadcasts are always billable, so send them only to opted-in customers.
+3. **Knowing the cost.** Since 1 July 2025, Meta has charged the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), at rates set by the recipient's country. Since 1 October 2026, replies inside an open customer-service window are free only for the first 1,000 a month on each business number ([Meta's FAQ](https://whatsappbusiness.com/resources/faq/)), and replying within 24 hours to a chat that started from a click-to-WhatsApp ad still opens a free entry point window, which Meta's pricing page says may remain open for up to 7 days (read 10 October 2026). Marketing broadcasts are always billable, so send them only to opted-in customers.
 
 ## What does a 90-day UAE launch plan look like?
 
@@ -160,3 +160,4 @@ The brands that do well in the UAE treat the first 90 days as a test with a clea
 ## Changelog
 
 - 2026-10-04: WhatsApp costs updated for Meta's 1 October 2026 change: replies inside the customer-service window are charged once a business number has used its 1,000 free ones for the month.
+- 2026-10-10: The free entry point window corrected: Meta's pricing page (updated 30 September 2026, read 10 October 2026) says it "may remain open for up to 7 days" from your reply, not 72 hours.

@@ -2,6 +2,7 @@
 title: "Hotel Social Media Marketing: A Kerala Resort Playbook"
 description: "Hotel social media marketing strategy for Kerala resorts and homestays: what to post, a content mix, creator rules, DMs to direct bookings and a season plan."
 date: "2026-10-07"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): links to our social media and video pages, and a consultation with Fidal P in the closing paragraph
 category: "social-and-video"
 tags: ["hotels", "resorts", "homestays", "instagram", "social-media", "kerala"]
 keyword: "hotel social media marketing strategy"
@@ -13,7 +14,7 @@ industries: ["hotels-tourism"]
 
 > **Quick answer:** A hotel social media marketing strategy for a Kerala resort sells the place before the room: named viewpoints, the walk, the food, the rain, with people in the frame. Post a steady mix of place stories, experiences, rooms, food and offers in one look; plan around Kerala's seasons and the Gulf's holidays; label every creator collaboration as ASCI requires; and turn DMs into direct bookings through WhatsApp and your own booking engine.
 
-We plan and run Instagram for resorts and stays as part of our [marketing for hotels, resorts and homestays](/industries/hotels-tourism), so this playbook draws on that work, including the Willmount case study, whose figures appear below with the labels they carry there.
+We plan and run [Instagram for resorts and stays](/services/social-media-marketing) as part of our [marketing for hotels, resorts and homestays](/industries/hotels-tourism), so this playbook draws on that work, including the Willmount case study, whose figures appear below with the labels they carry there.
 
 Guests rarely find a Kerala resort by searching for it. They see a reel of mist over a tea estate, a friend's story from a dome in Vagamon, a creator's walk through a forest pool, and only then go looking for the name. Social media is where the trip begins; the job is to make sure it ends with a booking on your own website or WhatsApp.
 
@@ -71,7 +72,7 @@ Here is the mix we plan from for a resort posting about three or four times a we
 
 Two rules hold the mix together. Every post should look like the same place, so a guest who sees three of your reels remembers one brand. And every post should have a next step: a booking link in the bio, a WhatsApp number, or a question that invites a reply. For the food side, our [Instagram plan for Kerala restaurants](/blog/instagram-marketing-restaurants-kerala) covers dish shots, reels and food creators in more depth.
 
-When you film, film for the ads too. A good drone pass and a room walkthrough can run for months as reels and paid placements; our guide to [what changed in Meta ads](/blog/meta-ads-updates) covers how to run them in 2026. If you use AI-made films, show only what exists: ASCI's [guidelines on synthetic content in ads](https://www.ascionline.in/wp-content/uploads/2026/09/Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf), [released on 29 September 2026](https://www.ascionline.in/wp-content/uploads/2026/09/Press-Release_Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf) and in effect from late December 2026, give "a travel agency depicting a hotel in a non-existent location or having non-existent facilities" as an example of content prohibited even with a label. Our [AI film for Ynad Mount Resort](/ai-videos), a family's escape from a desk piled with files to the hills, is presented as AI-made, and our guide to [AI video or a real shoot](/blog/ai-video-ads-vs-shoot) covers when each makes sense.
+When you film, [film for the ads](/services/video-production) too. A good drone pass and a room walkthrough can run for months as reels and paid placements; our guide to [what changed in Meta ads](/blog/meta-ads-updates) covers how to run them in 2026. If you use AI-made films, show only what exists: ASCI's [guidelines on synthetic content in ads](https://www.ascionline.in/wp-content/uploads/2026/09/Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf), [released on 29 September 2026](https://www.ascionline.in/wp-content/uploads/2026/09/Press-Release_Guidelines-for-Responsible-Labelling-of-Synthetically-Generated-Content-in-Advertising.pdf) and in effect from late December 2026, give "a travel agency depicting a hotel in a non-existent location or having non-existent facilities" as an example of content prohibited even with a label. Our [AI film for Ynad Mount Resort](/ai-videos), a family's escape from a desk piled with files to the hills, is presented as AI-made, and our guide to [AI video or a real shoot](/blog/ai-video-ads-vs-shoot) covers when each makes sense.
 
 ## Creators and influencers: the rules and the brief
 
@@ -137,4 +138,8 @@ The family behind it, the house, the food and the place around it, plus practica
 
 ## Sell the stay, then follow it up
 
-A resort's feed should make someone want to be there, and then make it easy to book. If you'd like a content plan built around your place, your seasons and your direct-booking path, [tell us about your property](/contact), or see how we plan [social media for resorts and stays](/services/social-media-marketing).
+A resort's feed should make someone want to be there, and then make it easy to book. If you'd like a content plan built around your place, your seasons and your direct-booking path, [tell us about your property](/contact), see how we plan [a hotel's social media](/services/social-media-marketing), or [book a consultation with Fidal P](/people/fidal-p#topic-social).
+
+## Changelog
+
+- 2026-10-10: Linked our social media and video production pages, and the closing paragraph now offers a consultation with Fidal P.

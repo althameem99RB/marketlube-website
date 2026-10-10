@@ -1,0 +1,209 @@
+{
+ "post": "digital-marketing-for-colleges",
+ "written": "2026-10-08 IST (edu-build writer w2)",
+ "date_placeholder": "2026-10-10 (RELEASE_DAY)",
+ "claims": [
+  {
+   "id": "E10-01",
+   "claim": "In 2026 the Plus Two results came out on 26 May, when Kerala's Public Relations Department posted the results link.",
+   "source_url": "https://prdlive.kerala.gov.in/news/404429 (saved edu-build/w2/sources/prd-404429.html, 16:03 IST)",
+   "quote": "\"വിദ്യാഭ്യാസം | May 26, 2026 ഹയര്‍ സെക്കന്‍ഡറി പരീക്ഷാ ഫലം അറിയാന്‍ ക്ലിക്ക് ചെയ്യുക : result.kerala.gov.in https://www.results.hse.kerala.gov.in\" (Education, 26 May 2026: click to know the Higher Secondary exam results)",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-02",
+   "claim": "The University of Calicut's undergraduate registration ran from 2 to 12 June 2026, first allotment 22 June, classes from 1 July; its revised schedule allowed management-quota admissions from 6 July to its closing date for admission, 11 September 2026.",
+   "source_url": "https://admission.uoc.ac.in/downloads/1787118652_Press_Release_ug5157.pdf (Revised Schedule for FYUG-CAP 2026 Admission, posted on admission.uoc.ac.in/admissionnews?pages=21 on 19 Aug 2026; saved edu-build/fc2/dl/uoc-revised.pdf, 22:22 IST) and https://admission.uoc.ac.in/downloads/1780400855_Notifications_ug1275.pdf (notification of 02.06.2026; saved edu-build/fc2/dl/)",
+   "quote": "Revised schedule: \"Commencement of Online registration 02.06.2026\"; \"Closing date of receipt of applications 12.06.2026\"; \"First Allotment 22.06.2026\"; \"Admission under Management Quota 06.07.2026 - Till closing date of admission\"; \"Commencement of classes 01.07.2026\"; \"Late Registration & Editing 20.07.2026 - 22.07.2026\"; \"Late Registration & Editing 01.08.2026 - 03.08.2026 5 PM\"; \"Closing date of Admission 11.09.2026\". Notification: \"Commencement of registration 02.06.2026, 04.00 PM\"; \"Last date for online registration 12.06.2026, 05.00 PM\".",
+   "date_read": "2026-10-08",
+   "note": "'17 days' is our arithmetic, 26 May to 12 June; 'main registration' because late registration reopened on 20 to 22 July and 1 to 3 August. The writer's source, the first schedule (1781177293_Latest_News_ug2930.pdf, still the 'Schedule' link on the UG page), had management quota from 1 July and admission closing on 29 August; the revised schedule of 19 Aug 2026 replaced both."
+  },
+  {
+   "id": "E10-03",
+   "claim": "Kerala, Jan to Oct 2025 per 100 'psc coaching' and change from the same months of 2022: nursing admission 160, up 8%; engineering admission 79, flat; degree admission 64, down 42%; mba admission 58, down 23%; paramedical course 37, down 43%; b.ed admission 14, down 70% (100 of 214 weeks).",
+   "source_url": "Google Trends (unofficial explore + widgetdata endpoints, trends.google.com/trends/api), time 2021-10-01 2025-10-31; script edu-build/w2/scripts/trends.py (copy of edu-segments/demand-raw/scripts/trends.py)",
+   "quote": "edu-build/w2/trends/trends-w2-table-final-2026-10-08.txt (method B: January to October 2022 against January to October 2025, weekly points; per 100 = term's Jan-Oct 2025 yearly average / anchor's x 100): nursing admission 159.6 (+8.1%); engineering admission 78.8 (+0.8%, 'flat' = 2% or less, as E7 defines it); degree admission 64.4 (-42.3%); mba admission 58.2 (-23.0%); paramedical course 37.2 (-43.0%); b.ed admission 13.7 (-69.6%, 100 of 214 weeks)",
+   "date_read": "2026-10-08",
+   "label": "our dated public read (first-party)"
+  },
+  {
+   "id": "E10-04",
+   "claim": "Kerala's rank among states: nursing admission 1st of 35; engineering admission 3rd of 35.",
+   "source_url": "Google Trends (unofficial explore + widgetdata endpoints, trends.google.com/trends/api), time 2021-10-01 2025-10-31; script edu-build/w2/scripts/trends.py (copy of edu-segments/demand-raw/scripts/trends.py) (single-term India requests S16 and S23, in edu-build/w2/trends/e7e8-run-snapshot-2026-10-08-1542.json (snapshot of edu-build/trends/trends-2026-10-08.json, the E7/E8 writer's run of 15:36 to 15:42 IST, sha256 b6fd1c21…))",
+   "quote": "S16 nursing admission: Kerala 1 of 35 (Arunachal Pradesh 69, Sikkim 68); S23 engineering admission: Kerala 3 of 35 (Maharashtra 100, Dadra and Nagar Haveli 73, Kerala 64)",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-05",
+   "claim": "In the weeks after 19 October 2025, Trends' figures for unrelated searches across India leapt several times over in the same weeks (so the read ends at October 2025).",
+   "source_url": "edu-build/trends/trends-jump-check-weekly-2026-10-08.json (the E7 writer's check, read 15:44 IST): India weekly values, week of 19 Oct 2025 against week of 2 Nov 2025",
+   "quote": "week 2025-10-19 [3, 9, 6, 5] against week 2025-11-02 [18, 40, 21, 25]: ratios 6.0, 4.4, 3.5, 5.0",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-06",
+   "claim": "UGC's guidelines on public self-disclosure: every HEI shall keep a functional website open without login and with a search facility; HEIs may publish a prospectus including fee structure, the admission process, the fee refund policy, accreditation and ranking status.",
+   "source_url": "https://www.ugc.gov.in/pdfnews/7822003_GUIDELINES-ON-PUBLIC-SELF-DISCLOSURE-BY-HIGHER-EDUCATION-INSTITUTIONS.pdf (saved edu-build/w2/sources/ugc-public-self-disclosure.pdf, 16:02 IST)",
+   "quote": "para 4: \"Every Higher Education Institution shall maintain a functional website for making relevant self-disclosure to the stakeholders. The disclosure made on the website shall have unrestricted access without any requirement of log-in/registration and shall have a ‘Search’ facility for easy access.\" para 5: \"Higher Education Institutions may provide information related to the following ...\" (a) \"Accreditation/ Ranking status (NAAC, NBA NIRF)\"; (d) \"Prospectus (including fee structure for various programs)\", \"Admission process and guidelines\", \"Fee refund policy\"",
+   "date_read": "2026-10-08",
+   "note": "the PDF carries no date; Careers360 (11 Jun 2024) reported UGC approved the guidelines on 15 May 2024; the post gives no year"
+  },
+  {
+   "id": "E10-07",
+   "claim": "The LBS Centre's college list for nursing and allied health, updated 8 October 2026, gives every college a three-letter code and lists NRI seats under codes of their own; it still heads the MLT table 'B.Sc. Medical Laboratory Technology (B.Sc. MLT)'.",
+   "source_url": "https://lbscentre.in/nursingparam2026/downloads/collegelist.pdf (\"List of colleges as on 08.10.2026\"; saved edu-build/w2/sources/lbs/collegelist.pdf, 15:59 IST)",
+   "quote": "rows such as \"ALN Govt. College of Nursing, Alappuzha NU 80\", \"SEN SIMET College of Nursing, Palluruthy, Ernakulam NU 51\" and \"SER SIMET College of Nursing, Palluruthy, Ernakulam (NRI quota) NU 9\"; heading \"B.Sc. Medical Laboratory Technology (B.Sc. MLT)\"; footer \"Updated on 08.10.2026\"",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-08",
+   "claim": "Clarix Education, a college-guidance brand we market: its guides reached #2 on Google for 'best bca colleges in kerala' (our screenshot from Kerala, 2 Oct 2026).",
+   "source_url": "/case-studies/clarix (src/content/case-studies.ts, const clarix, rankings and proofNote, main checkout e02d3df)",
+   "quote": "tagline \"360-degree support for a Kerala college-guidance brand\"; rankings row { query: \"best bca colleges in kerala\", engine: \"Google\", result: \"#2 on Google\", status: \"verified\" }; proofNote: \"The three Google rows are screenshots of our own searches from Kerala on 2 Oct 2026 (Chrome on a laptop, signed in): the first shows the top of the results, so it gives a position\"",
+   "date_read": "2026-10-08",
+   "label": "our screenshot, as the case study prints it",
+   "consent": "spec §4.1 CONSENT-REGISTER §7 E10 row (to add): founder; never a college's marketing; never beside Campusways or JAIN"
+  },
+  {
+   "id": "E10-09",
+   "claim": "Families type fees into their searches (our SEO guide's autocomplete read).",
+   "source_url": "/blog/seo-for-educational-institutions (src/content/blog/seo-for-educational-institutions.md)",
+   "quote": "\"When we checked Google's autocomplete with India settings on 4 October 2026, \\\"bca colleges in calicut\\\" suggested \\\"bca colleges in kozhikode and fees\\\" ... \\\"Nursing colleges in kerala\\\" suggested fees, government, \\\"under lbs\\\" and \\\"admission 2026\\\".\"",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-10",
+   "claim": "The DME's notification of 9 June 2026 invited applications for BSc Nursing and the allied health degrees through the LBS Centre from 11 June to 2 July 2026; applicants must be 17 by 31 December 2026, so applicants of 16 and 17 are eligible (the post: 'Many applicants are under 18').",
+   "source_url": "https://lbscentre.in/nursingparam2026/downloads/notification1.pdf (No. B6/1190/2026/DME, dated 09/06/2026, in Malayalam; saved edu-build/w2/sources/lbs/notification1.pdf, 15:59 IST)",
+   "quote": "\"അപേക്ഷാ നമ്പരും, ബാങ്കിൽ നിന്നും ലഭിക്കുന്ന ചെല്ലാൻ നമ്പരും ഉപയോഗിച്ച് അപേക്ഷകർക്ക് 2026 ജൂൺ 11 മുതൽ 2026 ജൂലൈ 2 വരെ www.lbscentre.kerala.gov.in എന്ന വെബ്സൈറ്റിൽ ഓൺലൈൻ ആയി അപേക്ഷ സമർപ്പിക്കാവുന്നതാണ്\" (applications can be submitted online at www.lbscentre.kerala.gov.in from 11 June 2026 to 2 July 2026); \"അപേക്ഷാർത്ഥികൾ 2026 ഡിസംബർ 31 ന് 17 വയസ്സ് പൂർത്തീകരിച്ചിരിക്കണം\" (applicants must have completed 17 years on 31 December 2026)",
+   "date_read": "2026-10-08",
+   "note": "the LBS page labels this file '23.06.2026 : Notification'; the PDF itself is dated 09/06/2026; translation ours Fact check 8 Oct 2026: the five page images were viewed (dated 09/06/2026, No. B6/1190/2026/DME; §2 age; §3.2 the 11 June to 2 July window). The post now says 'under 18' (the DPDP threshold), not 'still 17'."
+  },
+  {
+   "id": "E10-11",
+   "claim": "LBS's tentative schedule (posted 1 October 2026): sixth round for allied health courses published 10 October, seventh for nursing 13 October, eighth for nursing NRI seats 14 October, spot round for SC and ST nursing seats 16 October.",
+   "source_url": "https://lbscentre.in/nursingparam2026/downloads/tentativescedule.pdf (listed on https://lbscentre.in/nursingparam2026/ as \"01.10.2026: Tentative Schedule for the upcoming allotments\"; saved edu-build/w2/sources/lbs/tentativescedule.pdf, 15:59 IST)",
+   "quote": "\"Sixth Allotment – Allotment Publication 10-10-2026\"; \"Seven Allotment – (Nursing Only) ... Allotment Publication 13-10-2026\"; \"Eighth Allotment – (Nursing NRI Only ) - Option Registration 13-10-2026 to 14-10-2026 4 PM\"; \"Eighth Allotment - Allotment Publication 14-10-2026\"; \"Ninth Allotment – (Nursing SC/ST Spot ) 16-10-2026\"",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-12",
+   "claim": "G.O.(Ms) No. 165/2026/H&FWD of 7 July 2026 modified the 2026-27 prospectus to change the names, durations and eligibility of 11 allied health courses offered by KUHS, to match NCAHP's guidelines; the prospectus lists B.MLS (Bachelor of Medical Laboratory Science).",
+   "source_url": "https://lbscentre.in/nursingparam2026/downloads/tutorial.pdf (listed as \"07.07.2026 Updated Prospectus - as per NCAHP Guidelines\"; saved edu-build/w2/sources/lbs/tutorial.pdf, 15:59 IST)",
+   "quote": "\"revisions are required in the approved nomenclature, programme duration, and admission eligibility criteria for the 11 Allied Health Sciences courses currently offered by the Kerala University of Health Sciences (KUHS). These revisions are necessary to ensure conformity with the updated guidelines issued by the National Commission for Allied and Healthcare Professions (NCAHP)\"; annexure: \"2.B.MLS (Bachelor of Medical Laboratory Science)\"",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-13",
+   "claim": "The NNMC Act, 2023 was enacted to replace the Indian Nursing Council; a petition heard by the Delhi High Court on 17 August 2026 said the commission had not been constituted and the council was still doing its work; the court directed the respondents to decide within two months.",
+   "source_url": "https://www.livelaw.in/pdf_upload/2026/08/26/order-696320.pdf (Delhi High Court, W.P.(C) 11858/2026, order of 17.08.2026; saved edu-build/w2/sources/dhc-nnmc-order-696320.pdf, 15:57 IST)",
+   "quote": "\"The National Nursing and Midwifery Commission Act, 2023 (“the Act”) was enacted with the objective of replacing the erstwhile Indian Nursing Council\" ... \"the Commission has, till date, not been constituted. In the absence of the NNMC, the erstwhile Indian Nursing Council continues to discharge regulatory functions\" (facts \"as mentioned in the writ petition\"); \"the respondents are directed to decide the same, within a period of two months from date\"",
+   "date_read": "2026-10-08",
+   "note": "the facts are the petition's, as the court recorded them; the post says 'a petition ... said'"
+  },
+  {
+   "id": "E10-14",
+   "claim": "ASCI requires an ad for a qualification that legally needs approval to name the approving authority; affiliating institution's full name and location at no less than half the type size; no recognition or accreditation claims without evidence; rankings with the publication's full name and date and from the latest completed academic year; placement and salary figures from the latest completed academic year with the passing-out total; infrastructure visuals real and existing; no '100% placement assistance'.",
+   "source_url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf (saved edu-build/w2/sources/asci-edu.pdf, 15:39 IST)",
+   "quote": "§1: \"The advertisement shall not state or lead the public to believe that an institution or course or programme is official, recognised, authorised, accredited, approved, registered, affiliated, endorsed or has a legally defined situation unless the advertiser is able to substantiate with evidence.\" §2(a), §2(b), §2(c) as E9-26; §5(a) includes \"institution’s or its programme’s competitive ranking\" among claims needing \"the latest completed academic year\"; §5(b): \"Advertisement stating the competitive rank of the institution or its programme shall also provide the full name and date of the publication or medium, which released the rankings.\" §5(c): \"Visuals of the infrastructure of any institution shown in an advertisement shall be real and existing at the time of the advertisement’s release.\" §5(e) as E9-25; §4 example \"100% Placement/Job assistance\"",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-15",
+   "claim": "Kerala is second of 25 states for 'nri quota' searches by share; the top related searches are about NEET and medical seats, what the quota means and who is eligible; inside Kerala 'management quota' is searched more than five times as often as 'nri quota'.",
+   "source_url": "Google Trends (unofficial explore + widgetdata endpoints, trends.google.com/trends/api), time 2021-10-01 2025-10-31; script edu-build/w2/scripts/trends.py (copy of edu-segments/demand-raw/scripts/trends.py) (S27 single-term India request and KL17, in edu-build/w2/trends/trends-w2-extra-2026-10-08.json (run 15:50 IST))",
+   "quote": "S27: Puducherry 100, Kerala 80 (2 of 25); related top: neet nri quota 100, nri quota in neet 60, what is nri quota 47, nri quota in medical colleges 37, nri quota meaning 26, nri quota means 22, nri quota eligibility 17. KL17 Jan-Oct 2025 per 100 psc coaching: management quota 46.7, nri quota 8.5 (ratio 5.5; nri quota data in 58 of 214 weeks)",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-16",
+   "claim": "For medical and medical allied courses, G.O.(Rt) No. 601/2026/H&FWD of 11 February 2026 changed the rule on the sponsor's visa: valid until the KEAM application closes.",
+   "source_url": "https://cee.kerala.gov.in/keam2026/noti_view/14/Upload1 (CEE notice of 23-02-2026, 'Documents to be submitted by candidates seeking admissions under NRI category for Medical Courses'; saved edu-build/w2/sources/cee/noti14-1.pdf, 15:56 IST)",
+   "quote": "\"Government are pleased to amend the visa validity conditions of the NRI Sponsor as follows: \\\"The visa of the Sponsor should be valid till the closing date of KEAM application in respect of Medical and Medical Allied courses.\\\"\"",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-17",
+   "claim": "For MBBS and BDS, the CEE gave candidates on the medical rank list 14 to 19 August 2026 to upload or correct NRI documents, with no later chance.",
+   "source_url": "https://cee.kerala.gov.in/keam2026/noti_view/195/Upload1 (CEE notification dated 13-08-2026; saved edu-build/w2/sources/cee/noti195-1.pdf, 15:55 IST)",
+   "quote": "\"the facility for uploading fresh NRI documents or rectifying defects in the NRI documents already uploaded will be available to candidates included in the Medical Rank List on the website of the Commissioner for Entrance Examinations from 14.08.2026 to 19.08.2026, 5.00 PM.\" \"There will be no opportunity to submit supporting documents later under any circumstances.\"",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-18",
+   "claim": "The CEE published its final list of candidates eligible for the NRI quota for MBBS/BDS on 3 September 2026.",
+   "source_url": "https://cee.kerala.gov.in/keam2026/noti_view/240/Upload1 (notification dated 03-09-2026, listed 05-09-2026; saved edu-build/w2/sources/cee/noti240-1.pdf, 15:55 IST)",
+   "quote": "\"ADMISSION TO MBBS/ BDS COURSES – 2026 FINAL NRI CATEGORY LIST PUBLISHED\" ... \"The Final Category List of those candidates who are eligible for NRI Quota for admission to MBBS/BDS courses is published\" ... \"Provisional Category List published on 02.09.2026\"; signed \"03-09-2026\"",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-19",
+   "claim": "Xale publishes a guide to admission CRMs for colleges and universities (the CRM built by the team behind Marketlube).",
+   "source_url": "https://www.xale.in/blog/best-admission-crm-for-colleges-and-universities-india (curl 200 at 15:45 IST)",
+   "quote": "H1 \"Best Admission CRM for Colleges and Universities in India\"; \"15 September 2026 | Updated: 8 October 2026\"",
+   "date_read": "2026-10-08"
+  },
+  {
+   "id": "E10-20",
+   "claim": "'psc coaching' itself fell over the same years.",
+   "source_url": "Google Trends (unofficial explore + widgetdata endpoints, trends.google.com/trends/api), time 2021-10-01 2025-10-31; script edu-build/w2/scripts/trends.py (copy of edu-segments/demand-raw/scripts/trends.py)",
+   "quote": "psc coaching January to October 2022 54.82 against 2025 30.60 (-44.2%)",
+   "date_read": "2026-10-08"
+  }
+ ],
+ "fact_check": {
+  "checker": "independent fact-checker, edu-build/fc2 (E10, E11 and the page copy)",
+  "checked": "2026-10-08, 22:00 to 22:45 IST",
+  "method": "Every external source re-downloaded at 22:00 IST (HTTP 200 for all 13 cited URLs; copies and text in edu-build/fc2/dl/). PDFs compared byte for byte with the writer's copies (all identical) and every quote re-read in today's text. The scanned DME notification read from its page images. Trends re-run for KL10 (22:17 IST), KL17 and S16 (22:27 to 22:28 IST) with the writer's script; S27 hit HTTP 429 twice. Calicut's admission site checked for later notices (found the revised schedule of 19 Aug 2026). LBS's 2026 page re-read (notice of 7 Oct, press release of 8 Oct). Internal links checked against scripts/routes.json plus push 23's new routes, and the existing ones fetched live on marketlube.in (all 200). H2 family (spec §4.7 code) over 31 education posts plus the hub and Page 1: worst pair 1, E10 matches none. 8-word overlap: at most 0.9% (against the hub sections).",
+  "changes": [
+   {
+    "old": "Calicut's 2026 schedule allowed management-quota admissions from 1 July until admissions closed on 29 August.",
+    "new": "Calicut's revised 2026 schedule allowed management-quota admissions from 6 July to its closing date for admission, 11 September.",
+    "why": "Calicut's Revised Schedule for FYUG-CAP 2026 Admission (19 Aug 2026) moved management-quota admission to 6 July and the closing date to 11 September 2026."
+   },
+   {
+    "old": "[undergraduate registration](https://admission.uoc.ac.in/downloads/1781177293_Latest_News_ug2930.pdf)",
+    "new": "[undergraduate registration](https://admission.uoc.ac.in/downloads/1787118652_Press_Release_ug5157.pdf)",
+    "why": "Link the current (revised) schedule; the registration dates, first allotment and classes date are the same in both."
+   },
+   {
+    "old": "Many applicants are still 17,",
+    "new": "Many applicants are under 18,",
+    "why": "The nursing notice admits applicants who turn 17 by 31 Dec 2026, so some are 16 when they apply; the point of the sentence is that they are minors (DPDP: a child is under 18). A18 says the same."
+   },
+   {
+    "old": "Our [90-day admission plan](/blog/education-admission-marketing-kerala) covers running that help desk.",
+    "new": "Our [90-day admission plan](/blog/education-admission-marketing-kerala) explains why that help can be a college's strongest offer.",
+    "why": "A18 says a CAP help desk 'is often the most useful \"offer\" a college can run' and why; it doesn't cover running one."
+   }
+  ],
+  "verified": [
+   "E10-01 (PRD post of 26 May 2026; results day also 26 May in press reports)",
+   "E10-02 (as corrected)",
+   "E10-03 (re-run 22:17 IST: nursing 161.6 per 100 and +8.6%, engineering 79.4 and +0.6%, degree 65.4 and -41.8%, MBA 58.6 and -23.0%; the printed 160/79/64/58 and up 8%/flat/down 42%/down 23% come from the 15:37 read E7 also prints, and hold within Trends' sampling noise)",
+   "E10-04 (S16 re-run 22:28 IST: Kerala 1 of 35, then Arunachal Pradesh 70, Sikkim 68)",
+   "E10-06",
+   "E10-07",
+   "E10-08",
+   "E10-09",
+   "E10-10",
+   "E10-11 (and LBS's notice of 7 Oct 2026 confirms the allied health allotment on 10 Oct and nursing on 13 Oct; it also sets 31 Oct 2026 as the cut-off date for all courses)",
+   "E10-12",
+   "E10-13 (no report found today of the commission being constituted; the two months run to about 17 Oct)",
+   "E10-14",
+   "E10-15 (KL17 re-run 22:27 IST: management quota 5.98 times nri quota, so 'more than five times' holds)",
+   "E10-16",
+   "E10-17",
+   "E10-18",
+   "E10-19 (200 at 22:00 IST; 'Updated 8 October 2026')",
+   "E10-20 (re-run: psc coaching -44.9%)"
+  ],
+  "not_verified": [
+   "E10-15, the India-wide part: Kerala 2nd of 25 for 'nri quota' and its related searches. Today's re-run of S27 got HTTP 429 on the map and related-queries widgets (22:27 and 22:31 IST); the writer's read of 15:50 IST stands unchecked.",
+   "E10-03 for 'paramedical course' and 'b.ed admission' (KL6, KL7), E10-04 for engineering admission (S23) and E10-05 (the October 2025 jump): not re-run, to stay under Trends' rate limit; the writer's saved data reproduces the printed figures.",
+   "Release-day re-checks still needed: the NNMC (the court's two months end around 17 Oct 2026) and LBS's allotment dates (tentative; rounds on 10 to 16 Oct)."
+  ],
+  "house_rules": "No em dashes or spaced en dashes; no 'best' in the title or H1; no 'studio'; no images, so no children shown; Clarix once, as a college-guidance brand, never beside Campusways or JAIN; no college client claimed.",
+  "status": "Ready (fact-checked), subject to the release-day re-checks above and the 9 Oct Planner switch noted by the writer."
+ }
+}

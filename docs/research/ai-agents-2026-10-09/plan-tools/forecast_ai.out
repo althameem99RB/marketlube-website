@@ -1,0 +1,65 @@
+=== Conservative case: scenario mid inputs, slower tier, later first month (forecast.py arithmetic) ===
+IT17           ai calling agent             searches/mo  3288.4  y1 clicks    34.1  y1 enquiries 0.0085  clients 0.00170  tier R5 from Jan 27
+IT16           ai receptionist              searches/mo  3288.4  y1 clicks    18.8  y1 enquiries 0.0047  clients 0.00094  tier R5 from Feb 27
+IT16           ai phone answering service   searches/mo   100.8  y1 clicks     0.6  y1 enquiries 0.0001  clients 0.00003  tier R5 from Feb 27
+IT44           malayalam ai chatbot         searches/mo   442.4  y1 clicks     9.0  y1 enquiries 0.0022  clients 0.00045  tier R3 from Feb 27
+C3 refresh     whatsapp ai agent            searches/mo   442.4  y1 clicks    11.0  y1 enquiries 0.0028  clients 0.00055  tier R3 from Jan 27
+IT10 (if D80)  ai automation examples       searches/mo   347.6  y1 clicks     8.7  y1 enquiries 0.0130  clients 0.00260  tier R3 from Jan 27
+IT10 (if D80)  examples of ai automation    searches/mo    63.2  y1 clicks     1.6  y1 enquiries 0.0024  clients 0.00047  tier R3 from Jan 27
+TOTAL (all rows)  y1 clicks 83.7  y1 enquiries 0.034  clients 0.0068
+
+=== Same case, scenario low and high (bounds, not outcomes) ===
+low   y1 clicks      0.0  y1 enquiries 0.000
+high  y1 clicks   1357.4  y1 enquiries 1.450
+
+=== Base case: scenario mid inputs on the faster tier and earlier first month ===
+IT17           ai calling agent             y1 clicks    97.5  y1 enquiries 0.0244  tier R3 from Dec 26
+IT16           ai receptionist              y1 clicks    82.1  y1 enquiries 0.0205  tier R3 from Jan 27
+IT16           ai phone answering service   y1 clicks     2.5  y1 enquiries 0.0006  tier R3 from Jan 27
+IT44           malayalam ai chatbot         y1 clicks    33.9  y1 enquiries 0.0085  tier R1 from Jan 27
+C3 refresh     whatsapp ai agent            y1 clicks    13.1  y1 enquiries 0.0033  tier R3 from Dec 26
+IT10 (if D80)  ai automation examples       y1 clicks    33.2  y1 enquiries 0.0497  tier R1 from Dec 26
+IT10 (if D80)  examples of ai automation    y1 clicks     6.0  y1 enquiries 0.0090  tier R1 from Dec 26
+TOTAL (all rows)  y1 clicks 268.4  y1 enquiries 0.116  clients 0.0232
+
+=== Monte Carlo (4000 draws), 10th / 50th / 90th percentile ===
+-- conservative
+   all     clicks       11.26    122.47    433.01
+   all     leads         0.01      0.05      0.21
+   all     clients       0.00      0.01      0.04
+   noIT10  clicks        7.32     99.65    411.30
+   noIT10  leads         0.00      0.03      0.13
+   IT17           clicks      0.0     30.1    206.2   enquiries 0.000 0.007 0.066
+   IT16           clicks      0.0     17.3    159.8   enquiries 0.000 0.004 0.049
+   IT44           clicks      0.0      9.9     38.2   enquiries 0.000 0.002 0.012
+   C3 refresh     clicks      0.0     12.3     48.5   enquiries 0.000 0.003 0.016
+   IT10 (if D80)  clicks      0.0     11.3     45.4   enquiries 0.000 0.017 0.087
+-- base
+   all     clicks       94.74    377.07   1023.52
+   all     leads         0.05      0.18      0.67
+   all     clients       0.01      0.03      0.14
+   noIT10  clicks       53.85    291.89    896.41
+   noIT10  leads         0.01      0.08      0.31
+   IT17           clicks      0.0     94.3    430.0   enquiries 0.000 0.025 0.140
+   IT16           clicks      0.0     84.1    358.5   enquiries 0.000 0.021 0.118
+   IT44           clicks      9.8     41.8    174.1   enquiries 0.002 0.011 0.058
+   C3 refresh     clicks      0.0     14.4     56.6   enquiries 0.000 0.004 0.018
+   IT10 (if D80)  clicks     10.6     46.1    197.7   enquiries 0.015 0.076 0.405
+
+=== Sensitivity: product searchers valued as vendor choice (0.3 instead of 0.05), base case, MC median ===
+   leads    0.05: 0.182   0.3: 0.609   (10th-90th at 0.3: 0.122 to 2.181)
+   clients  0.05: 0.034   0.3: 0.116   (10th-90th at 0.3: 0.021 to 0.440)
+
+=== Worked example: IT17, "ai calling agent", India pool only, conservative case (scenario mid) ===
+   Nov 26: position None, CTR 0.0000 x factor 0.696 -> clicks 0.0
+   Dec 26: position None, CTR 0.0000 x factor 0.696 -> clicks 0.0
+   Jan 27: position None, CTR 0.0000 x factor 0.696 -> clicks 0.0
+   Feb 27: position None, CTR 0.0000 x factor 0.696 -> clicks 0.0
+   Mar 27: position 60, CTR 0.0000 x factor 0.696 -> clicks 0.0
+   Apr 27: position 45, CTR 0.0000 x factor 0.696 -> clicks 0.0
+   May 27: position 35, CTR 0.0000 x factor 0.696 -> clicks 0.0
+   Jun 27: position 28, CTR 0.0000 x factor 0.696 -> clicks 0.0
+   Jul 27: position 24, CTR 0.0000 x factor 0.696 -> clicks 0.0
+   Aug 27: position 20, CTR 0.0027 x factor 0.696 -> clicks 5.9
+   Sep 27: position 18, CTR 0.0055 x factor 0.696 -> clicks 12.1
+   Oct 27: position 16, CTR 0.0067 x factor 0.696 -> clicks 14.7

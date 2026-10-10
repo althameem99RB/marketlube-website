@@ -2,6 +2,7 @@
 title: "Meta Ads vs Google Ads for Kerala Businesses"
 description: "Google Ads or Meta ads for your Kerala business? A decision guide by industry and budget, plus how Onam, weddings and Gulf holidays shift what you pay."
 date: "2026-09-29"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): an ads audit with Fidal P in the closing paragraph
 category: "performance-marketing"
 tags: ["google-ads", "meta-ads", "kerala", "ad-budget", "paid-media"]
 keyword: "google ads vs meta ads"
@@ -165,4 +166,8 @@ Most Kerala builders start with Meta for lead generation and add Google for proj
 
 ## Build a channel plan around your numbers
 
-The right split between Google and Meta comes from your margins, sales cycle and follow-up speed, not from a rule of thumb. If you want a plan built around your own numbers, [tell us about your business](/contact) and we will map which platform should do which job. You can also see how we run [search, social and remarketing together](/services/performance-marketing) before you talk to anyone.
+The right split between Google and Meta comes from your margins, sales cycle and follow-up speed, not from a rule of thumb. If you want a plan built around your own numbers, [tell us about your business](/contact) and we will map which platform should do which job. You can also see how we run [search, social and remarketing together](/services/performance-marketing) before you talk to anyone. Or book [an ads audit with Fidal P](/people/fidal-p#topic-ads-audit), our co-founder.
+
+## Changelog
+
+- 2026-10-10: The closing paragraph now offers an ads audit with Fidal P, our co-founder.

@@ -2,7 +2,7 @@
 title: "Website Development Cost in India and Kerala (2026)"
 description: "Website development cost in India and Kerala for 2026: WordPress, Shopify and custom Next.js compared line by line, with our own prices. Plan your budget."
 date: "2026-09-29"
-updated: "2026-10-09" # RELEASE_DAY (push 25): retitled for India and Kerala, the national section, our starting prices and the Luxart and Yesjay sentence (IT plan §17.5.5)
+updated: "2026-10-10" # RELEASE_DAY (push 24a): a sentence linking the Calicut web design page, which gives the same starting prices
 category: "websites-and-ecommerce"
 tags: ["pricing", "web-development", "kerala", "wordpress", "shopify", "nextjs"]
 keyword: "website development cost in india"
@@ -46,7 +46,7 @@ The three guides agree on the shape. A basic presence costs tens of thousands of
 
 *Typical ranges in 2026, excluding GST, content production and third-party fees. Confirm with quotes.*
 
-Our own starting prices: a custom-designed business website from ₹60,000 for up to 8 pages, and a custom Next.js build with a headless CMS from ₹2 lakh, both before GST; every price is on [our pricing page](/pricing).
+Our own starting prices: a custom-designed business website from ₹60,000 for up to 8 pages, and a custom Next.js build with a headless CMS from ₹2 lakh, both before GST; every price is on [our pricing page](/pricing). Our page on [web design for Calicut businesses](/web-design-company-calicut) gives the same starting prices: the price depends on the pages, the content and the integrations, not on the city.
 
 If a quote sits well below these ranges, it is usually a template with your logo on it. That can be exactly right for a new business. It becomes expensive when you later need the site to rank, convert or integrate, because most of it has to be rebuilt.
 
@@ -175,3 +175,4 @@ The best way to compare website quotes is to put them in the same shape: line it
 ## Changelog
 
 - 2026-10-09: Retitled for India and Kerala; added national price ranges from three public Indian guides read on 9 October 2026, our own starting prices from our pricing page, and two websites we built as examples.
+- 2026-10-10: After our starting prices, a sentence now links our page on web design for Calicut businesses, which gives the same prices: the price depends on the pages, the content and the integrations, not on the city.

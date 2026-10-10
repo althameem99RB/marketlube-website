@@ -1,0 +1,56 @@
+# Revision 2 strings (plan.md, 9 Oct 2026), measured with plan-tools/measure.py (the site's rule)
+T|AI page title, kept (b1)|AI Automation Company in Calicut, Kerala
+T|AI page title, retitled (b2, D77)|AI Agent Development Company in Calicut, Kerala
+H|AI page H1 (b2)|AI agent development company in Calicut, Kerala
+M|AI page meta (b2)|AI agent development company in Calicut, Kerala: agents for calls, WhatsApp and your data, in Malayalam too, from ₹1.5 lakh, by the team behind Xale AI. Ask us.
+M|AI page meta (b1)|AI automation company in Calicut, Kerala: workflows from ₹25,000 and AI agents from ₹1.5 lakh, in Malayalam or English, by the team behind Xale AI. Let's talk.
+H|question H2 (kept)|Which jobs can an AI development company in Kerala take off your team?
+H|overview hook (H2)|Calls ring after hours, WhatsApp questions repeat all day, and the day's numbers wait for a report.
+H|deliverable 1|AI voice agents and receptionists, in Malayalam or English
+H|deliverable 2|Malayalam assistants on your own data
+H|deliverable 3|WhatsApp AI agents, with a person taking over
+H|deliverable 4|Rules drafted from plain words, logged and retried
+H|FAQ 2|What do AI agents and automations cost with you?
+H|FAQ 3|Do you develop AI chatbots and agents in Calicut and Kerala?
+H|FAQ 4|Do you build WhatsApp AI agents?
+H|FAQ 5|Can an AI voice agent speak Malayalam on a phone call?
+H|/pricing AI H2|What are our AI agent and automation prices?
+H|/pricing AI H2, fallback (today's)|What are our AI automation prices?
+H|/pricing AI proof line|Xale AI and its telecaller, as xale.in describes them, and the AI receptionist we have in place for Skymark Education (reported by our team).
+H|nav name (b2, optional)|AI Agents & Automation
+H|price row name|Assistant by chat and live voice
+H|price row detail|Chat and in-app voice, in one language
+H|outcomes tile label|approves what AI drafts for a customer, and takes over any live AI chat or call on request
+H|IT16 FAQ|Is an AI-answered incoming call an A2P call?
+T|agents page title (a), only at its opening|AI Agent Development Company in Calicut, Kerala
+M|agents page meta (a)|AI agent development company in Calicut, Kerala: voice agents, WhatsApp chatbots and Malayalam assistants on your data, by the team behind Xale AI. Talk to us.
+H|agents page question H2 (a)|Which calls and chats can an AI agent take before a person does?
+T|IT17|AI Calling Agent Cost in India: Build or Subscribe?
+M|IT17|AI calling agent cost in India: per-minute plans against a custom build from ₹2 lakh, with the break-even worked out by the team behind Xale AI. Compare first.
+H|IT17 H2|What does an AI calling agent cost per minute in India?
+H|IT17 H2|What does it cost to build your own?
+H|IT17 H2|Build or subscribe: when does each one pay?
+H|IT17 H2|What do India's new rules on AI calls change?
+H|IT17 H2|Does Malayalam change what a calling agent costs?
+H|IT17 H2|How do you pilot a calling agent on real calls?
+T|IT16|AI Receptionist in India: What It Does and Costs
+M|IT16|AI receptionist in India: what it does on a call, what it costs a month or as a build from ₹2 lakh, and whether TRAI's AI call rules apply. See the sums.
+H|IT16 H2|What does an AI receptionist do on an incoming call?
+H|IT16 H2|When is a call-routing rule enough?
+H|IT16 H2|What does an AI receptionist cost in India?
+H|IT16 H2|Which rules apply when an AI answers incoming calls?
+H|IT16 H2|What happens when the AI can't answer the caller?
+T|IT10|AI Automation Examples From Systems We Built
+M|IT10|AI automation examples from systems we built: rules Xale AI drafts from plain words, a Malayalam voice agent, and when a plain rule is enough. See them all.
+H|IT10 H2|What counts as AI automation, and what is just a rule?
+H|IT10 H2|Which examples use AI, and who approves what they do?
+H|IT10 H2|Which automations run a CRM's daily work?
+H|IT10 H2|Which jobs should stay plain rules?
+T|IT44|Malayalam AI Chatbot for Your Business Data
+M|IT44|A Malayalam AI chatbot that answers questions on your sales, call and CRM data by text or voice, as Xale AI does today. See a real screen and talk to us.
+H|IT44 H2|Is there a Malayalam AI chatbot for business, not just for chat?
+H|IT44 H2|What does one Malayalam question cost in tokens and rupees?
+H|IT44 H2|How do you test a Malayalam chatbot on your own data?
+H|IT44 H2|What does it take to build one for your business?
+T|C3, unchanged|WhatsApp AI Chatbots for Business: What Meta Allows
+H|C3 H2 renamed|What can a business's own WhatsApp AI agent do?

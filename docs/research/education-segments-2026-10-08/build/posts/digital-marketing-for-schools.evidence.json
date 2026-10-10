@@ -1,0 +1,593 @@
+{
+ "post": "digital-marketing-for-schools",
+ "spec_id": "E8",
+ "title": "Digital Marketing for Schools: A Kerala Admissions Plan",
+ "byline": "althameem-ali",
+ "written": "2026-10-08",
+ "date_placeholder": "2026-10-10 (RELEASE_DAY)",
+ "research_note": "Trends KL9 and four state maps from today's read (as E7). Autocomplete read today (32 Kerala-named seeds, both clients, edu-build/autocomplete/ac-e8-2026-10-08.json, 15:45:07 to 15:45:54 IST). The connection geolocated to Tamil Nadu, so location-free seeds were not used. DiYES facts only as its case study prints them.",
+ "not_used": "Clarix's 1,466 at ₹262, the parents' 145 at ₹185, spend and month figures (not in E7's register row); any DiYES enquiry, visit or admission number; DiYES's Meta Ad Library facts (not in E8's register row); any Zealous, Drillshore, Skymark, VONA or TasHeel fact; any DPDP date (spec; C5 linked); OwlClaw and Morphiaas ranges (A9 linked instead); 'marketing in schools' (E8 secondary held back: autocomplete gives marketing schools abroad and jobs, and no results page could be read: DuckDuckGo returned a 202 challenge and Brave a 429 on 8 Oct 2026).",
+ "consent_rows_needed": [
+  "CONSENT-REGISTER §7 row E8 as spec §4.1 prints it (DiYES: admissions page facts checked 29 Sep 2026; Google Search ads pointing to the page, Ads Transparency Center 29 Sep 2026; no numbers; no images; never 'runs on Xale'). The post also uses two more admissions-page facts the case study prints (from 18 months, each programme with its own age band; enquiries reach the school's CRM tagged with grade and campaign): add them to the row's Uses."
+ ],
+ "claims": [
+  {
+   "id": "E8-T01",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "international school: 355 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), up 16% on its own scale from the same months of 2022; Kerala 25 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL9 (geo IN-KL, ['psc coaching', 'cbse school', 'international school', 'play school', 'school admission']), weekly means: international school Jan-Oct 2022 35.61, Jan-Oct 2025 41.28; 'psc coaching' Jan-Oct 2025 11.63; weeks with data 214 of 214; read 2026-10-08T15:36+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives +20% || request S17 (geo IN, single term 'international school', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 30 ; top four [('Delhi', 100), ('Telangana', 81), ('Haryana', 79), ('Karnataka', 76)]; 35 regions with data; read 2026-10-08T15:38+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E8-T02",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "cbse school: 196 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), up 5% on its own scale from the same months of 2022; Kerala 9 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL9 (geo IN-KL, ['psc coaching', 'cbse school', 'international school', 'play school', 'school admission']), weekly means: cbse school Jan-Oct 2022 21.59, Jan-Oct 2025 22.74; 'psc coaching' Jan-Oct 2025 11.63; weeks with data 214 of 214; read 2026-10-08T15:36+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives +11% || request S19 (geo IN, single term 'cbse school', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 46 ; top four [('Puducherry', 100), ('Tamil Nadu', 91), ('Andaman and Nicobar Islands', 53), ('Dadra and Nagar Haveli', 50)]; 35 regions with data; read 2026-10-08T15:40+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E8-T03",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "school admission: 124 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 26% on its own scale from the same months of 2022; Kerala 32 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL9 (geo IN-KL, ['psc coaching', 'cbse school', 'international school', 'play school', 'school admission']), weekly means: school admission Jan-Oct 2022 19.45, Jan-Oct 2025 14.47; 'psc coaching' Jan-Oct 2025 11.63; weeks with data 214 of 214; read 2026-10-08T15:36+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -21% || request S26 (geo IN, single term 'school admission', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 27 ; top four [('Delhi', 100), ('Jharkhand', 87), ('Chandigarh', 84), ('Arunachal Pradesh', 63)]; 35 regions with data; read 2026-10-08T15:42+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E8-T04",
+   "section": "trends table",
+   "label": "ours (our dated read of Google Trends)",
+   "claim": "play school: 72 per 100 'psc coaching' searches (Kerala, Jan to Oct 2025), down 19% on its own scale from the same months of 2022; Kerala 15 of 35 in India by share",
+   "source_url": "https://trends.google.com/trends/explore (explore and widgetdata endpoints, via edu-segments/demand-raw/scripts/trends.py, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/trends/trends-2026-10-08.json",
+   "quote": "request KL9 (geo IN-KL, ['psc coaching', 'cbse school', 'international school', 'play school', 'school admission']), weekly means: play school Jan-Oct 2022 10.27, Jan-Oct 2025 8.33; 'psc coaching' Jan-Oct 2025 11.63; weeks with data 214 of 214; read 2026-10-08T15:36+05:30. For comparison, demand.md's method (2022 full-year mean against Jan-Oct 2025, rounded yearly means) gives -16% || request S20 (geo IN, single term 'play school', 2021-10-01 to 2025-10-31), interest by region with data: Kerala 33 ; top four [('Delhi', 100), ('Haryana', 71), ('Tamil Nadu', 70), ('Jharkhand', 68)]; 35 regions with data; read 2026-10-08T15:40+05:30",
+   "read": "2026-10-08 15:36 to 15:42 IST"
+  },
+  {
+   "id": "E8-A01",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'cbse schools in kerala' Google suggests: cbse schools in kerala district wise · without malayalam language · with hostel facilities · with french as second language",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['cbse schools in kerala', 'cbse schools in kerala district wise', 'cbse schools in kerala without malayalam language', 'cbse schools in kerala with hostel facilities', 'cbse schools in kerala with french as second language', 'best cbse schools in kerala', 'best cbse schools in kerala for 11th and 12th', 'cbse residential schools in kerala', 'total cbse schools in kerala', 'best cbse schools in kerala with hostel facilities'] ; chrome: ['cbse schools in kerala district wise', 'cbse schools in kerala without malayalam language', 'cbse schools in kerala with hostel facilities', 'cbse schools in kerala with french as second language', 'best cbse schools in kerala', 'best cbse schools in kerala for 11th and 12th', 'cbse residential schools in kerala', 'total cbse schools in kerala', 'best cbse schools in kerala with hostel facilities', 'cbse integrated schools in kerala', 'cbse schools in kochi kerala', 'cbse boarding schools in kerala', 'famous cbse schools in kerala', 'cbse affiliated schools in kerala', 'best cbse schools in kerala with entrance coaching'] (read 2026-10-08T15:45:15+05:30)",
+   "read": "2026-10-08 15:45:15 IST",
+   "notes": "Connection geolocated outside Kerala that day (ipinfo.io: Coimbatore, Tamil Nadu; location-free seeds completed to Madurai, Chennai, Coimbatore), so every seed names Kerala or a Kerala town, as the post says.",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-A02",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'cbse school in kochi' Google suggests: cbse school fees in kochi · cbse schools in kakkanad kochi · cbse schools in kaloor kochi",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['cbse school in kochi', 'cbse schools in kochi and with full details', 'cbse schools in kochi kerala', 'best cbse school in kochi', 'cbse school in fort kochi', 'top cbse school in kochi', 'cbse school fees in kochi', 'good cbse school in kochi', 'cbse schools in kakkanad kochi', 'cbse schools in kaloor kochi'] ; chrome: ['cbse schools in kochi and with full details', 'cbse schools in kochi kerala', 'best cbse school in kochi', 'cbse school in fort kochi', 'top cbse school in kochi', 'cbse school fees in kochi', 'good cbse school in kochi', 'cbse schools in kakkanad kochi', 'cbse schools in kaloor kochi', 'famous cbse schools in kochi', 'cbse schools kochi fees structure', 'top 10 cbse school in kochi', 'top 5 cbse schools in kochi', 'list of cbse schools in kochi', 'top 10 cbse schools in kochi with fees'] (read 2026-10-08T15:45:10+05:30)",
+   "read": "2026-10-08 15:45:10 IST",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-A03",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'international schools in kerala' Google suggests: international schools in kerala fees · international baccalaureate schools in kerala · cambridge international schools in kerala",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['international schools in kerala', 'international schools in kerala india', 'international schools in kerala fees', 'international colleges in kerala', 'international universities in kerala', 'best international schools in kerala', 'international syllabus schools in kerala', 'international baccalaureate schools in kerala', 'top international schools in kerala', 'international boarding schools in kerala'] ; chrome: ['international schools in kerala india', 'international schools in kerala fees', 'international colleges in kerala', 'international universities in kerala', 'best international schools in kerala', 'international syllabus schools in kerala', 'international baccalaureate schools in kerala', 'top international schools in kerala', 'international boarding schools in kerala', 'cambridge international schools in kerala', 'international schools in thrissur kerala', 'international schools in kochi kerala', 'international residential schools in kerala', 'international curriculum schools in kerala', 'top 10 international schools in kerala'] (read 2026-10-08T15:45:19+05:30)",
+   "read": "2026-10-08 15:45:19 IST",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-A04",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'best school in calicut' Google suggests: best school in calicut cbse · best school in calicut state syllabus · best play school in calicut",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['best school in calicut', 'best school in calicut cbse', 'best school in calicut state syllabus', 'best schools in calicut city', 'top school in calicut', 'good school in calicut', 'best play school in calicut', 'best dance school in calicut', 'best driving school in calicut', 'best government school in calicut'] ; chrome: ['best school in calicut cbse', 'best school in calicut state syllabus', 'best schools in calicut city', 'top school in calicut', 'good school in calicut', 'best play school in calicut', 'best dance school in calicut', 'best driving school in calicut', 'best government school in calicut', 'best pre school in calicut', 'best islamic school in calicut', 'best boarding school in calicut', 'best international school in calicut', 'best kg school in calicut', 'best boys school in calicut'] (read 2026-10-08T15:45:24+05:30)",
+   "read": "2026-10-08 15:45:24 IST",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-A05",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'preschool in kochi' Google suggests: a chain's centres by locality, each followed by photos and reviews",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['preschool in kochi', 'best preschool in kochi', 'preschool in fort kochi', 'eurokids preschool in kalamassery kochi photos', 'eurokids preschool in kaloor kochi photos', 'eurokids preschool in kaloor kochi', 'eurokids preschool in thrippunithura kochi photos', 'eurokids preschool in kaloor kochi reviews', 'eurokids preschool in kalamassery kochi reviews', 'eurokids preschool in kalamassery kochi'] ; chrome: ['best preschool in kochi', 'preschool in fort kochi', 'eurokids preschool in kalamassery kochi photos', 'eurokids preschool in kaloor kochi photos', 'eurokids preschool in kaloor kochi', 'eurokids preschool in thrippunithura kochi photos', 'eurokids preschool in kaloor kochi reviews', 'eurokids preschool in kalamassery kochi reviews', 'eurokids preschool in kalamassery kochi', 'eurokids preschool in tripunithura kochi', 'eurokids preschool in kaloor kochi by owner'] (read 2026-10-08T15:45:30+05:30)",
+   "read": "2026-10-08 15:45:30 IST",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-A06",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'lkg admission kerala' Google suggests: lkg admission age kerala · what is the correct age for lkg admission",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['lkg admission age kerala', 'lkg admission age in kerala 2025 26', 'what is the correct age for lkg admission', 'at what age lkg admission'] ; chrome: ['lkg admission age kerala', 'lkg admission age in kerala 2025 26', 'what is the correct age for lkg admission', 'at what age lkg admission', 'lkg admission in kerala', 'lkg admission form kerala', 'lkg admission age in kerala 2023 24'] (read 2026-10-08T15:45:38+05:30)",
+   "read": "2026-10-08 15:45:38 IST",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-A07",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'play school in kochi' Google suggests: pre school in kochi · nursery school in kochi (the 'also use' sentence)",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['play school in kochi', 'pre school in kochi', 'nursery school in kochi', 'best play school in kochi', 'play school in fort kochi', 'play school fees in kochi', 'best pre school in kochi', 'play school cost', 'play schools in india', 'play school timings'] ; chrome: ['pre school in kochi', 'nursery school in kochi', 'best play school in kochi', 'play school in fort kochi', 'play school fees in kochi', 'best pre school in kochi', 'play school cost', 'play schools in india', 'play school timings', 'play school set up cost in india', 'play school kochi kerala'] (read 2026-10-08T15:45:26+05:30)",
+   "read": "2026-10-08 15:45:26 IST",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-A08",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'kindergarten in kochi' Google suggests: kindergarten in kochi is a known query (firefox lists it first)",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['kindergarten in kochi', 'best kindergarten in kochi', 'kindergarten schools in kochi', 'kindergarten in fort kochi', 'kindergarten teacher vacancy in kochi', 'kindergarten teacher vacancy in kochi for freshers', 'best kindergarten school in kochi', 'what is kindergarten in india', 'kindergarten fee'] ; chrome: ['best kindergarten in kochi', 'kindergarten schools in kochi', 'kindergarten in fort kochi', 'kindergarten teacher vacancy in kochi', 'kindergarten teacher vacancy in kochi for freshers', 'best kindergarten school in kochi', 'what is kindergarten in india', 'kindergarten fee', 'kindergarten in ernakulam'] (read 2026-10-08T15:45:32+05:30)",
+   "read": "2026-10-08 15:45:32 IST",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-A09",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'best preschool in kochi' Google suggests: best daycare in kochi",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['best preschool in kochi', 'best play school in kochi', 'best daycare in kochi', 'famous schools in kochi'] ; chrome: ['best play school in kochi', 'best daycare in kochi', 'famous schools in kochi', 'best preschool in ernakulam', 'best preschool in kerala'] (read 2026-10-08T15:45:35+05:30)",
+   "read": "2026-10-08 15:45:35 IST",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-A10",
+   "section": "autocomplete table / preschool section / FAQ 3",
+   "label": "ours (our dated read of Google autocomplete)",
+   "claim": "Typing 'cbse school in trivandrum' Google suggests: cbse school fees in trivandrum (FAQ 3: fees)",
+   "source_url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en (clients firefox and chrome)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/autocomplete/ac-e8-2026-10-08.json",
+   "quote": "firefox: ['cbse school in trivandrum', 'cbse school in trivandrum city', 'best cbse school in trivandrum', 'top cbse school in trivandrum', 'cbse school list in trivandrum', 'cbse school ranking in trivandrum', 'cbse school vacancies in trivandrum', 'first cbse school in trivandrum', 'cbse school holiday in trivandrum today', 'cbse school fees in trivandrum'] ; chrome: ['cbse school in trivandrum city', 'best cbse school in trivandrum', 'top cbse school in trivandrum', 'cbse school list in trivandrum', 'cbse school ranking in trivandrum', 'cbse school vacancies in trivandrum', 'first cbse school in trivandrum', 'cbse school holiday in trivandrum today', 'cbse school fees in trivandrum', 'cbse school holiday in trivandrum tomorrow', 'good cbse school in trivandrum', 'top 10 cbse school in trivandrum', 'no 1 cbse school in trivandrum', 'cbse school teacher vacancy in trivandrum', 'top 5 cbse school in trivandrum'] (read 2026-10-08T15:45:13+05:30)",
+   "read": "2026-10-08 15:45:13 IST",
+   "fact_check": "Re-read 22:10 IST (both clients, India settings; the connection again located in Coimbatore, Tamil Nadu): every suggestion the post cites is still offered (fc1/autocomplete/ac-fc1-2026-10-08.json). 'cbse schools in kerala district wise' now comes from the firefox client only."
+  },
+  {
+   "id": "E8-R01",
+   "section": "disclose and avoid: CBSE",
+   "label": "public (CBSE)",
+   "claim": "Circular No. 03 of 5 March 2021 changed the Affiliation Bye-Laws: website with affiliation status, infrastructure, teachers and qualifications, number of students, contact details, 'information with regard to fees charged', Appendix IX 'at prominent place on the website'",
+   "source_url": "https://saras.cbse.gov.in/saras/Circulars/Circular3.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/cbse-circular3.txt",
+   "quote": [
+    "No. CBSE/Aff./Circular/03/2021/ Dated: 05.03.2021",
+    "Every affiliated school will develop their own website containing comprehensive information such as Affiliation status, details of infrastructure, details of teachers including qualifications, number of students, address-postal and e- mail, telephone nos., copies of transfer certificates issued, etc. as may be directed by the Board from time to time. The website so created should also have information with regard to fees charged. Mandatory Public Disclosure as per the format available at Appendix-IX shall be uploaded at prominent place on the website."
+   ],
+   "read": "2026-10-08 15:40 IST"
+  },
+  {
+   "id": "E8-R02",
+   "section": "disclose and avoid: CBSE",
+   "label": "public (CBSE)",
+   "claim": "The Appendix IX disclosure holds the fee structure, the academic calendar, three years of board results and the building and fire safety certificates",
+   "source_url": "https://saras.cbse.gov.in/saras/Circulars/Circular3.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/cbse-circular3.txt",
+   "quote": [
+    "COPY OF VALID BUILDING SAFETY CERTIFICATE AS PER THE NATIONAL BUILDING CODE",
+    "COPY OF VALID FIRE SAFETY CERTIFICATE ISSUED BY THE COMPETENT AUTHORITY",
+    "1 FEE STRUCTURE OF THE SCHOOL 2 ANNUAL ACADEMIC CALANDER.",
+    "LAST THREE-YEAR RESULT OF THE BOARD EXAMINATION AS PER APPLICABLILITY"
+   ],
+   "read": "2026-10-08 15:40 IST"
+  },
+  {
+   "id": "E8-R03",
+   "section": "disclose and avoid: ads; FAQ 2",
+   "label": "public (ASCI)",
+   "claim": "ASCI's guidelines name schools; an ad 'must not create a false sense of urgency or fear of missing out' among school students or their parents; campus visuals real and existing; results and toppers' testimonials from the latest completed academic year; no students giving up sleep or meals; no low scorer shown as a failure; no subject tied to one gender; students may appear",
+   "source_url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/asci-education.txt",
+   "quote": [
+    "Educational institutions such as universities, colleges, schools, coaching classes, Edtech platforms etc.",
+    "An advertisement must not create a false sense of urgency or fear of missing out that could accentuate anxieties amongst school students, or their parents.",
+    "Visuals of the infrastructure of any institution shown in an advertisement shall be real and existing at the time of the advertisement’s release.",
+    "testimonial of topper students, institution’s or its programme’s competitive ranking, size and qualification of its faculty, affiliation with a foreign institution, institute’s infrastructure, etc. unless they are of the latest completed academic year and substantiated with evidence.",
+    "An advertisement may not show school students compromising on sleep or meals to study",
+    "it must not portray an average or poor scorer as an unsuccessful student or a failure",
+    "While an advertisement may feature students of any gender, the advertisement must not suggest that certain subjects are associated with particular genders alone."
+   ],
+   "read": "2026-10-08 15:40 IST",
+   "notes": "Preamble, §8, §5(c), §5(a), §6, §7, §9."
+  },
+  {
+   "id": "E8-R04",
+   "section": "disclose and avoid: children's data; FAQ 2",
+   "label": "public (MeitY gazette)",
+   "claim": "Rule 10 requires a parent's verifiable consent before a child's personal data is processed",
+   "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/dpdp-rules-gsr846.txt",
+   "quote": "A Data Fiduciary shall adopt appropriate technical and organisational measures to ensure that verifiable consent of the parent is obtained before the processing of any personal data of a child",
+   "read": "2026-10-08 15:40 IST",
+   "notes": "Commencement: Rule 1(4), eighteen months after publication; the post gives no date and links C5 (spec). Proposal to shorten (Jan 2026; Chambers 23 Feb 2026) found, no notified change found in searches on 8 Oct 2026.",
+   "commencement_quote": "Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication"
+  },
+  {
+   "id": "E8-R05",
+   "section": "disclose and avoid: children's data",
+   "label": "public (Act, MeitY)",
+   "claim": "Section 9(3) bars 'targeted advertising directed at children'; a child is under eighteen",
+   "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/dpdp-act-2023.txt",
+   "quote": [
+    "A Data Fiduciary shall not undertake tracking or behavioural monitoring of children or targeted advertising directed at children.",
+    "“child” means an individual who has not completed the age of eighteen years"
+   ],
+   "read": "2026-10-08 15:47 IST"
+  },
+  {
+   "id": "E8-R06",
+   "section": "disclose and avoid: children's data",
+   "label": "public (MeitY gazette)",
+   "claim": "Schools' exemption (Fourth Schedule, Part A) covers only tracking and behavioural monitoring for their educational activities or the safety of enrolled children; marketing is not on that list",
+   "source_url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/dpdp-rules-gsr846.txt",
+   "quote": "A Data Fiduciary who is an educational institution. Processing is restricted to tracking and behavioural monitoring— (a) for the educational activities of such institution; or (b) in the interests of safety of children enrolled with such institution.",
+   "read": "2026-10-08 15:40 IST"
+  },
+  {
+   "id": "E8-R07",
+   "section": "children's faces; FAQ 2",
+   "label": "public (Act)",
+   "claim": "A recognisable photo of a child is data about an identifiable person, which is how the Act defines personal data",
+   "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/dpdp-act-2023.txt",
+   "quote": "“personal data” means any data about an individual who is identifiable by or in relation to such data",
+   "read": "2026-10-08 15:47 IST",
+   "notes": "Our reading of the definition; the post's advice (faces out of frame or blurred) is the house rule, not a legal claim."
+  },
+  {
+   "id": "E8-D01",
+   "section": "disclosure; grade pages",
+   "label": "checked (our check of the live page, 29 Sep 2026), as the case study prints it",
+   "claim": "We built DiYES International School's admissions page: three campaign-matched headlines and four places to enquire",
+   "source_url": "https://marketlube.in/case-studies/diyes",
+   "source_file": "/Users/althameem/Marketlube website/src/content/case-studies.ts",
+   "quote": [
+    "We designed and built its 2026–27 admissions landing page",
+    "Three hero versions keyed to the campaign link",
+    "{ value: \"4\", label: \"places to enquire on one page\", source: DIYES_SOURCE, asOf: DIYES_CHECKED }",
+    "const DIYES_CHECKED = \"29 Sep 2026\";"
+   ],
+   "read": "2026-10-08 (repo, 0b2718f)",
+   "notes": "CONSENT-REGISTER §1 DiYES row (founder); spec §4.1 adds the E8 row. No numbers (enquiries, admissions), no images, never 'runs on Xale'."
+  },
+  {
+   "id": "E8-D02",
+   "section": "which ads",
+   "label": "checked (Ads Transparency Center, 29 Sep 2026), as the case study prints it",
+   "claim": "DiYES's Google Search ads point to its admissions page, as Google's Ads Transparency Center showed on 29 September 2026",
+   "source_url": "https://marketlube.in/case-studies/diyes",
+   "source_file": "/Users/althameem/Marketlube website/src/content/case-studies.ts",
+   "quote": [
+    "Google's Ads Transparency Center lists search ads for school tours and admissions that point to the same page.",
+    "Ads are described from Meta's Ad Library and Google's Ads Transparency Center, checked the same day."
+   ],
+   "read": "2026-10-08 (repo)"
+  },
+  {
+   "id": "E8-D03",
+   "section": "preschool section",
+   "label": "checked (page), as the case study prints it",
+   "claim": "DiYES takes children from 18 months, and each of its programmes has its own age band on the page",
+   "source_url": "https://marketlube.in/case-studies/diyes",
+   "source_file": "/Users/althameem/Marketlube website/src/content/case-studies.ts",
+   "quote": [
+    "taking children from 18 months to Grade 6",
+    "Five programmes, each with its age band and curriculum"
+   ],
+   "read": "2026-10-08 (repo)"
+  },
+  {
+   "id": "E8-D04",
+   "section": "campus visits",
+   "label": "checked (page), as the case study prints it",
+   "claim": "Every enquiry from the DiYES page reaches the school's CRM tagged with its grade and campaign; the numbers are the school's own",
+   "source_url": "https://marketlube.in/case-studies/diyes",
+   "source_file": "/Users/althameem/Marketlube website/src/content/case-studies.ts",
+   "quote": [
+    "Campaign and grade sent to the CRM with each enquiry",
+    "Those numbers are the school's own, so they stay with DiYES."
+   ],
+   "read": "2026-10-08 (repo)",
+   "notes": "The CRM is 'the school's CRM'; the post never names it or implies Xale."
+  },
+  {
+   "id": "E8-X01",
+   "section": "campus visits",
+   "label": "ours (Xale, disclosed)",
+   "claim": "Xale publishes a guide to running school admissions in a CRM covering the stages, siblings who share a parent's phone number and the hand-over to a school ERP",
+   "source_url": "https://www.xale.in/blog/best-crm-for-school-admissions-india",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/sources/w1/xale-school-crm.txt",
+   "quote": [
+    "A school admission, step by step",
+    "Siblings share a parent's phone number.",
+    "Where a CRM for school admissions stops and your ERP starts"
+   ],
+   "read": "2026-10-08 15:42 IST (HTTP 200)",
+   "notes": "By Arjun CV, 18 September 2026, updated 8 October 2026 (page byline). Disclosure line in the post: 'Xale is made by Xale Private Limited, co-founded by Marketlube's founder' (case-studies.ts header rule).",
+   "disclosure_rule": [
+    "Xale is made by Xale Private Limited (a separate company co-founded by",
+    "Xale is made by Xale Private Limited, co-founded by Marketlube's founder, so read this as our recommendation, not a neutral review"
+   ]
+  },
+  {
+   "id": "E8-I01",
+   "section": "FAQ 1; closing",
+   "label": "internal (E4, live; its dates come from official notices it links)",
+   "claim": "CBSE and international school families decide December to March for a June start; start in September or October; Plus One admissions follow the SSLC results and the single-window allotment",
+   "source_url": "https://marketlube.in/blog/education-marketing-calendar-kerala",
+   "source_file": "/Users/althameem/Marketlube website/src/content/blog/education-marketing-calendar-kerala.md",
+   "quote": [
+    "| CBSE and international schools | December to March, for a June start | September or October |",
+    "| State-syllabus and aided schools, Plus One | After the SSLC results, through the single-window allotment | March |"
+   ],
+   "read": "2026-10-08 (repo)"
+  },
+  {
+   "id": "E8-I02",
+   "section": "campus visits",
+   "label": "internal (E5, live)",
+   "claim": "E5 has a WhatsApp-first routine with its own row for schools",
+   "source_url": "https://marketlube.in/blog/convert-enquiries-into-admissions",
+   "source_file": "/Users/althameem/Marketlube website/src/content/blog/convert-enquiries-into-admissions.md",
+   "quote": [
+    "## What does a WhatsApp-first contact routine look like?",
+    "| Schools | Parents | Working hours; Gulf time for parents abroad | Admission dates, the fee range, a visit slot |"
+   ],
+   "read": "2026-10-08 (repo)"
+  },
+  {
+   "id": "E8-H01",
+   "section": "disclosure",
+   "label": "ours",
+   "claim": "Marketlube runs marketing for schools and preschools from Calicut",
+   "source_url": "https://marketlube.in/industries/education",
+   "source_file": "/Users/althameem/Marketlube website/src/content/industries/part-1.ts",
+   "quote": "Marketlube is an education and academy marketing agency in Calicut for schools, colleges, academies, coaching centres and study-abroad consultancies across Kerala and India.",
+   "read": "2026-10-08 (repo)",
+   "notes": "Preschools: DiYES (from 18 months) is the published proof; the hub's #schools block (push 23) names preschool marketing."
+  },
+  {
+   "id": "E8-FC1",
+   "section": "trends table note",
+   "label": "ours (our second dated read of Google Trends)",
+   "claim": "A second read that evening moved these figures by a point or two and put international school 26th, with every change in the same direction",
+   "source_url": "https://trends.google.com/trends/explore (same script, unchanged)",
+   "source_file": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/trends/trends-fc1-2026-10-08.json (compare: compare-main.json)",
+   "quote": "international school 355 to 354, +15.9% to +15.3%, 25th to 26th of 35; cbse school 196 to 196, +5.3% to +4.7%, 9th of 35 both; school admission 124 to 126, -25.6% to -25.2%, 32nd of 35 both (Google's own list order, tied at 27 with Karnataka, which Google lists first); play school 72 to 71, -19.0% to -18.6%, 15th of 35 both",
+   "read": "2026-10-08 22:09 to 22:15 IST"
+  }
+ ],
+ "fact_check": {
+  "checker": "independent fact-checker fc1 (E7 to E9), push 23",
+  "checked": "2026-10-08, 22:00 to 23:00 IST",
+  "verdict": "Ready to publish on release day, once the build lead adds its CONSENT-REGISTER §7 row (with the three extra DiYES facts below) and the routes. Every fact checked; three wording fixes made.",
+  "changes": [
+   {
+    "where": "Which school searches are growing..., first paragraph",
+    "old": "a steady Kerala search,",
+    "new": "a common Kerala search,",
+    "why": "\"psc coaching\" fell 44% in the same read; 'steady' was not true."
+   },
+   {
+    "where": "Trends table note",
+    "old": "We stop before November 2025, when Trends' sampling changed.",
+    "new": "We stop before November 2025, when Trends most likely changed how it samples searches.",
+    "why": "Our inference, not a change Google has announced (see E7's note)."
+   },
+   {
+    "where": "Trends table note",
+    "old": "...and \"international school\" includes searches for named schools.*",
+    "new": "...and \"international school\" includes searches for named schools. Trends samples searches, so a second read that evening moved these figures by a point or two and put international school 26th, with every change in the same direction.*",
+    "why": "Our re-read moved international school's place by one; the note had no caveat for that."
+   }
+  ],
+  "sources_reopened": [
+   {
+    "source": "CBSE Circular No. 03 of 5 March 2021 (Affiliation Bye-Laws amendments)",
+    "url": "https://saras.cbse.gov.in/saras/Circulars/Circular3.pdf",
+    "http": 200,
+    "read": "2026-10-08 22:04 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/cbse/source.pdf (text: source.txt)",
+    "verified": "'No. CBSE/Aff./Circular/03/2021/ Dated: 05.03.2021'; clause 2.4.9: affiliation status, details of infrastructure, teachers with qualifications, number of students, address, e-mail and telephone, 'information with regard to fees charged', and 'Mandatory Public Disclosure as per the format available at Appendix-IX shall be uploaded at prominent place on the website'; Appendix IX lists the fee structure, the annual academic calendar, the last three years' board results and the building and fire safety certificates."
+   },
+   {
+    "source": "ASCI Guidelines for Advertising of Educational Institutions, Programmes and Platforms (PDF)",
+    "url": "https://www.ascionline.in/wp-content/uploads/2023/05/ASCI-GUIDELINES-FOR-EDUCATIONAL-INSTITUTIONS-PROGRAMMES-AND-PLATFORMS.pdf",
+    "http": 200,
+    "read": "2026-10-08 22:04 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/asci/source.pdf (text: source.txt)",
+    "verified": "Preamble names 'universities, colleges, schools, coaching classes, Edtech platforms' and Chapter I honesty; 2(a) name the authority for a degree, diploma or certificate that by law needs recognition; 2(b) affiliating institution's full name and location; 2(c) not less than 50% of the font size; 3 no guarantee of rank, marks, job, admissions, promotions, salary increase without substantiation, plus the disclaimer 'past record is no guarantee of future prospects.' no smaller than the claim; 4 the two '100%' examples word for word; 5(a) latest completed academic year (placements, compensation, toppers' testimonials, infrastructure); 5(b) ranking with full name and date of the publication; 5(c) 'real and existing at the time of the advertisement's release'; 5(e) total passing out beside the number placed; 6 sleep or meals; 7 poor scorer as a failure; 8 'must not create a false sense of urgency or fear of missing out'; 9 gender and subjects. All match the posts."
+   },
+   {
+    "source": "Digital Personal Data Protection Rules, 2025 (G.S.R. 846(E), 13 November 2025)",
+    "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+    "http": 200,
+    "read": "2026-10-08 22:04 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/dpdp-rules/source.pdf (text: source.txt)",
+    "verified": "Rule 10(1): verifiable consent of the parent before processing any personal data of a child; Rule 1(4): Rules 3, 5 to 16, 22 and 23 in force eighteen months after publication; Rule 12 and the Fourth Schedule, Part A, item 3: an educational institution is exempt from section 9(1) and 9(3) only for tracking and behavioural monitoring for its educational activities or the safety of enrolled children. G.S.R. 843(E) of the same day (https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf, 200, saved in data/dpdp-commence) puts sections 7 to 10 of the Act in force eighteen months after publication. Searches today (WebSearch, 22:12 IST) found MeitY's January 2026 proposal to cut the timeline for significant data fiduciaries to twelve months (S.S. Rana, 13 Feb 2026) but no notified amendment, so the posts rightly print no date and link C5."
+   },
+   {
+    "source": "Digital Personal Data Protection Act, 2023 (MeitY PDF)",
+    "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+    "http": 200,
+    "read": "2026-10-08 22:04 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/dpdp-act/source.pdf (text: source.txt)",
+    "verified": "Section 9(3): 'shall not undertake tracking or behavioural monitoring of children or targeted advertising directed at children'; 2(f) child under eighteen; 2(t) 'personal data' means any data about an individual who is identifiable by or in relation to such data. Sections 7 to 10 come into force eighteen months after 13 Nov 2025 (G.S.R. 843(E)); the post gives no date and links C5."
+   },
+   {
+    "source": "Xale's guide, 'Best CRM for School Admissions in India (K-12)'",
+    "url": "https://www.xale.in/blog/best-crm-for-school-admissions-india",
+    "http": 200,
+    "read": "2026-10-08 22:04 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/xale-school/source.html",
+    "verified": "'A school admission, step by step'; 'Siblings share a parent's phone number.'; 'Where a CRM for school admissions stops and your ERP starts'; by Arjun CV, 18 September 2026, updated 8 October 2026. The disclosure line matches E6's and the case-studies.ts rule (Xale Private Limited, co-founded by Marketlube's founder)."
+   },
+   {
+    "source": "Google autocomplete, India settings (suggestqueries.google.com, firefox and chrome clients)",
+    "url": "https://suggestqueries.google.com/complete/search?gl=in&hl=en",
+    "http": 200,
+    "read": "2026-10-08 22:10 IST",
+    "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/autocomplete/ac-fc1-2026-10-08.json",
+    "verified": "All 22 cited suggestions under the ten cited seeds are still offered; the connection is located in Coimbatore (ipinfo.io), as the post says ('located outside Kerala')."
+   }
+  ],
+  "client_facts": {
+   "source": "marketlube.in case studies, live (push 21 is live: 7bc9dc8 'push 21 live (8b92840)')",
+   "read": "2026-10-08 22:16 IST",
+   "http": "200 for /case-studies/drillshore-academy, /case-studies/vona-school-of-design, /case-studies/diyes, /case-studies/clarix; 200 for /blog/education-marketing-case-studies",
+   "saved": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/live-case-studies-*/ and data/live-e1/",
+   "checked": [
+    "DiYES (/case-studies/diyes, live): 'taking children from 18 months to Grade 6'; 'Five programmes, each with its age band and curriculum'; 'Three hero versions keyed to the campaign link'; '4' 'places to enquire on one page' as of 29 Sep 2026; 'Campaign and grade sent to the CRM with each enquiry'; 'Those numbers are the school's own'; 'Google's Ads Transparency Center lists search ads for school tours and admissions that point to the same page', checked the same day (29 Sep 2026).",
+    "No DiYES number, image or 'runs on Xale' in the post; 'the school's CRM' is the case study's and the register's own wording (N3 row).",
+    "E4 (live): CBSE and international schools decide December to March for a June start, start September or October; Plus One after the SSLC results through the single-window allotment. E5 (live): the WhatsApp-first routine with a Schools row. C14 and E1 (live) both tell DiYES's page."
+   ]
+  },
+  "trends_reread": {
+   "per100_and_change": [
+    {
+     "term": "international school",
+     "request": "KL9",
+     "published_read": {
+      "per100": 355.0,
+      "change_pct": 15.9,
+      "read": "2026-10-08T15:36+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 354.1,
+      "change_pct": 15.3,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "cbse school",
+     "request": "KL9",
+     "published_read": {
+      "per100": 195.6,
+      "change_pct": 5.3,
+      "read": "2026-10-08T15:36+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 195.8,
+      "change_pct": 4.7,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "school admission",
+     "request": "KL9",
+     "published_read": {
+      "per100": 124.4,
+      "change_pct": -25.6,
+      "read": "2026-10-08T15:36+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 125.6,
+      "change_pct": -25.2,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "play school",
+     "request": "KL9",
+     "published_read": {
+      "per100": 71.6,
+      "change_pct": -19.0,
+      "read": "2026-10-08T15:36+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 71.4,
+      "change_pct": -18.6,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    },
+    {
+     "term": "psc coaching",
+     "request": "KL9",
+     "published_read": {
+      "per100": 100.0,
+      "change_pct": -44.3,
+      "read": "2026-10-08T15:36+05:30"
+     },
+     "fact_check_reread": {
+      "per100": 100.0,
+      "change_pct": -44.8,
+      "read": "2026-10-08T22:09+05:30"
+     }
+    }
+   ],
+   "kerala_place": [
+    {
+     "term": "international school",
+     "request": "S17",
+     "published_read": "25 of 35 (2026-10-08T15:38+05:30)",
+     "fact_check_reread": "26 of 35 (2026-10-08T22:14+05:30)"
+    },
+    {
+     "term": "cbse school",
+     "request": "S19",
+     "published_read": "9 of 35 (2026-10-08T15:40+05:30)",
+     "fact_check_reread": "9 of 35 (2026-10-08T22:14+05:30)"
+    },
+    {
+     "term": "school admission",
+     "request": "S26",
+     "published_read": "32 of 35 (2026-10-08T15:42+05:30)",
+     "fact_check_reread": "32 of 35 (2026-10-08T22:15+05:30)"
+    },
+    {
+     "term": "play school",
+     "request": "S20",
+     "published_read": "15 of 35 (2026-10-08T15:40+05:30)",
+     "fact_check_reread": "15 of 35 (2026-10-08T22:15+05:30)"
+    }
+   ]
+  },
+  "autocomplete_reread": "see sources_reopened and claims E8-A01 to E8-A10",
+  "checks": {
+   "validator": "node scripts/validate-posts.mjs in a validation copy (git archive of 79ed1b1 + the five drafts + the six push 23 routes): all five pass",
+   "dashes": "node scripts/check-dashes.mjs on the three posts: no em dash or spaced en dash",
+   "h2_family": "spec section 4.7 normaliser (checks/h2family.mjs, unchanged) over 32 education pages and posts (main's posts, the five drafts, the hub's new H2, Page 1's six, E1's push 23 H2s): worst pair shares 1, no pair involving E7, E8 or E9 shares any; closest new H2 to any other is 0.40 Jaccard (threshold 0.6)",
+   "overlap_8word": "fc1/scripts/overlap8.py: E7, E8 and E9 against E1 to E6, C5, C14, C17, C22, A9, A18, the click-to-WhatsApp guide, E10, E11, the hub's new sections, Page 1 and the hub after push 23: worst 1.9% (E7 against E8: the shared Trends rows and the re-read note), against a 20% bar; results in fc1/overlap-fc1.txt",
+   "house_rules": "no 'best' in titles or H1s (only inside quoted Google suggestions in E8's table), no 'studio', no 'agency' in title, H1 or keyword, no course-seeker words in titles or descriptions ('fee is paid' in E9's description is the spec's own, singular), no images, no children shown, no Zealous, no Skymark or 'two years'",
+   "links": "every external link re-fetched with HTTP 200 at 22:04 IST; every existing internal target answered 200 on marketlube.in at 22:16 IST; the new targets (Page 1, E7 to E11) need their scripts/routes.json rows (spec 4.6)",
+   "word_count": "2,597 by the repo validator (ceiling 2,600)"
+  },
+  "could_not_verify": [
+   "Whether DiYES's own live ads show children's faces was not checked; the post states the faces rule as advice, not as a claim about DiYES's ads.",
+   "Autocomplete from a Kerala location: both reads came from a connection located in Coimbatore, so Kerala-located suggestions may differ; the post says so and only uses seeds naming Kerala or a Kerala town.",
+   "'marketing in schools' (a spec secondary) stays out: no results page could be read today either (not re-tried after DuckDuckGo's 202 and Brave's 429 earlier)."
+  ],
+  "for_the_build_lead": [
+   "CONSENT-REGISTER §7 E8 row: spec 4.1's wording plus the three DiYES facts the post also uses, all printed in its case study: it takes children from 18 months; each programme has its own age band; every enquiry reaches the school's CRM tagged with its grade and campaign.",
+   "scripts/routes.json: no new route needed by E8 itself beyond its own (/blog/digital-marketing-for-schools).",
+   "Quick answer prints the published read's 16%, 5% and 26%; the evening read gave 15%, 5% and 25%. Keep the published read for consistency with E7 (the note now says figures move by a point or two)."
+  ],
+  "files": {
+   "original_draft_backup": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/orig/",
+   "scripts": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/scripts/",
+   "data": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/data/",
+   "trends": "/private/tmp/claude-501/-Users-althameem-Marketlube-website/44db823f-3beb-4967-a70a-449279a27507/scratchpad/edu-build/fc1/trends/"
+  }
+ }
+}

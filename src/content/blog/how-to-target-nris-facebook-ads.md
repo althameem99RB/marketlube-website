@@ -2,6 +2,7 @@
 title: "How to Target Gulf NRIs With Facebook and Instagram Ads"
 description: "How to target Gulf NRIs with Facebook and Instagram ads in 2026: where Keralites live by country, Meta's location and language settings, timing and creative."
 date: "2026-10-07"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): Big Deals Realtors named in full and linked to its case study (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["nri-marketing", "meta-ads", "facebook-ads", "instagram-ads", "gulf", "kerala"]
 keyword: "how to target nri on facebook ads"
@@ -79,7 +80,7 @@ Gulf evenings and weekends, with the season in mind. That is the playbook on our
 
 Creative that sounds like home and answers the questions distance creates. Because Meta no longer selects by community, the hook does the selecting: a Malayalam line or a Kerala place name in the first second tells the right viewer the ad is for them, and everyone else scrolls on.
 
-For Big Deals, a property consultancy in Calicut, we ran an Instagram feed with [Malayalam hooks alongside English posts for NRI and Gulf audiences](/work/big-deals-social), plus promotion for events such as a Dubai property show in Kannur. That show is the corridor running the other way: Big Deals also sells Dubai property to buyers in Kerala.
+For [Big Deals Realtors](/case-studies/big-deals-realtors), a property consultancy in Calicut, we ran an Instagram feed with [Malayalam hooks alongside English posts for NRI and Gulf audiences](/work/big-deals-social), plus promotion for events such as a Dubai property show in Kannur. That show is the corridor running the other way: Big Deals also sells Dubai property to buyers in Kerala.
 
 A creative checklist for NRI campaigns:
 
@@ -153,3 +154,7 @@ Test both. Meta's language setting reaches people whose app is set to Malayalam,
 ## Plan the campaign around the trip home
 
 Gulf NRI campaigns work when the targeting is simple, the creative does the selecting and someone answers at 11 pm Kerala time. If you want help setting up the countries, schedules and chat routing, [tell us what you sell and to whom](/contact). You can also see how we run [performance marketing across India and the GCC](/services/performance-marketing), and how we plan [campaigns for all six Gulf markets](/digital-marketing-agency-gcc).
+
+## Changelog
+
+- 2026-10-10: Big Deals Realtors is now named in full and links its case study; the advice is unchanged.

@@ -2,7 +2,7 @@
 title: "Real Estate Lead Generation in Dubai: Off-Plan Guide"
 description: "How Dubai off-plan developers and brokers generate qualified leads: permitted ads, click-to-WhatsApp and instant forms, fast qualification and a proper CRM."
 date: "2026-09-29"
-updated: "2026-10-04"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): Meta's free entry point window corrected to "up to 7 days" (read 10 Oct 2026)
 category: "playbooks"
 tags: ["real-estate", "dubai", "lead-generation", "off-plan", "whatsapp"]
 keyword: "real estate lead generation Dubai"
@@ -84,7 +84,7 @@ Fast enough that the buyer has not moved on to the next developer. Set an automa
 
 Time zones matter for overseas buyers. India is 90 minutes ahead of Dubai and the UK three to four hours behind, so a lead from Kochi at 9 pm local time arrives at 7:30 pm in Dubai, while a London lead sent after work lands in Dubai's late evening. Build shifts around where your buyers are, not only around office hours, and remember that the UAE weekend is Saturday and Sunday.
 
-Costs are predictable. Meta charges the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), but chats that start from a click-to-WhatsApp ad open a 72-hour free entry point window, and since 1 October 2026 each business number gets 1,000 free replies a month inside an open customer-service window before Meta charges for them ([Meta's FAQ](https://whatsappbusiness.com/resources/faq/)). Marketing templates sent later, such as launch announcements, are billed per message, so send them only to people who opted in.
+Costs are predictable. Meta charges the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), but when you reply within 24 hours to a chat that started from a click-to-WhatsApp ad, a free entry point window opens, which Meta's pricing page says may remain open for up to 7 days (read 10 October 2026), and since 1 October 2026 each business number gets 1,000 free replies a month inside an open customer-service window before Meta charges for them ([Meta's FAQ](https://whatsappbusiness.com/resources/faq/)). Marketing templates sent later, such as launch announcements, are billed per message, so send them only to people who opted in.
 
 ## What should your CRM track for off-plan sales?
 
@@ -158,3 +158,4 @@ Off-plan lead generation works when permits, creative, qualification, response a
 ## Changelog
 
 - 2026-10-04: WhatsApp costs updated for Meta's 1 October 2026 change: replies inside the customer-service window are charged once a business number has used its 1,000 free ones for the month.
+- 2026-10-10: The free entry point window corrected: Meta's pricing page (updated 30 September 2026, read 10 October 2026) says it "may remain open for up to 7 days" from your reply, not 72 hours.

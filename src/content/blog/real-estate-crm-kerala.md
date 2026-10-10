@@ -2,7 +2,7 @@
 title: "Real Estate CRM for Kerala Builders (2026 Guide)"
 description: "Custom CRM, Zoho, Sell.Do or spreadsheets? How Kerala builders should track site visits, channel partner leads and NRI buyers in the Gulf, with a checklist."
 date: "2026-09-29"
-updated: "2026-10-04"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the real estate page link moved earlier in the introduction (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
 category: "crm-and-automation"
 tags: ["crm", "real-estate", "kerala", "nri-buyers", "lead-management"]
 keyword: "real estate crm kerala"
@@ -16,7 +16,7 @@ industries: ["real-estate", "construction-interiors"]
 
 Kerala real estate is sold over WhatsApp, on video calls to Dubai and Doha, and at Sunday site visits, and most of that activity never reaches a system. Leads arrive from 99acres, MagicBricks, Housing.com, Meta lead forms, Click-to-WhatsApp ads, walk-ins and brokers, then scatter across spreadsheets and staff phones.
 
-This guide is for builders and developers in Kochi, Calicut, Thrissur and Thiruvananthapuram choosing a CRM in 2026. It compares a [custom real estate CRM](/services/crm-development) with Zoho, Sell.Do and spreadsheets, and covers the three things generic CRMs handle badly: site visits, channel partner leads and NRI buyers. For the marketing side of the funnel, see our [real estate marketing page](/industries/real-estate).
+This guide is for builders and developers in Kochi, Calicut, Thrissur and Thiruvananthapuram choosing a CRM in 2026; for the marketing side of the funnel, see our [real estate marketing page](/industries/real-estate). It compares a [custom real estate CRM](/services/crm-development) with Zoho, Sell.Do and spreadsheets, and covers the three things generic CRMs handle badly: site visits, channel partner leads and NRI buyers.
 
 ## Why do Kerala builders need a real estate CRM?
 
@@ -156,3 +156,4 @@ Before you pick software, write down your stages, your lead sources and who owns
 ## Changelog
 
 - 2026-10-04: Added K-RERA's rule, in force since 1 September 2023, that every advert carries the project's QR code beside the registration number and the K-RERA website.
+- 2026-10-10: The link to our real estate marketing page moved earlier in the introduction; the advice is unchanged.

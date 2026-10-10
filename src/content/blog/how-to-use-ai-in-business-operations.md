@@ -23,7 +23,7 @@ Where the work is reading and retyping, not deciding. Three questions sort any t
 
 ## What does AI in operations look like in a real system?
 
-The example we know best is Xale AI, the assistant inside Xale CRM, which is made by Xale Private Limited in Kozhikode and built by the team behind Marketlube. Everything in this section is as [xale.in's AI CRM page](https://www.xale.in/ai-crm) describes it (updated 8 October 2026), with the telecaller details from its [AI telecaller page](https://www.xale.in/ai-telecaller) (updated October 2026).
+The example we know best is Xale AI, the assistant inside Xale CRM, which is made by Xale Private Limited in Kozhikode and built by the team behind Marketlube, as [our Xale case study](/case-studies/xale) tells. Everything in this section is as [xale.in's AI CRM page](https://www.xale.in/ai-crm) describes it (updated 8 October 2026), with the telecaller details from its [AI telecaller page](https://www.xale.in/ai-telecaller) (updated October 2026).
 
 1. **Switch it on, then ask.** An admin turns Xale AI on for the workspace in Settings. You then ask it by chat, from Ask AI in the header or Ctrl+K on any screen, or start a live voice call that speaks Malayalam by default and English on a click, can be interrupted mid-sentence and shows a running transcript.
 2. **Ask what a manager asks every morning.** xale.in's own example is a branch head in a Kozhikode counselling office who starts a voice call at 9.30 am and asks, in Malayalam, how many visa-team follow-ups are overdue and due today, then which belong to one counsellor, then who is working right now. The answers come from the same follow-ups, calls and reports the team already works in.

@@ -40,8 +40,9 @@ export const revalidate = 3600;
 export const metadata = buildMetadata({
   title: "Digital Marketing Agency in Calicut (Kozhikode) | Marketlube",
   absoluteTitle: true,
+  // the meta names three clients the page shows (SpiderWorks plan 24a-9, push 24a, 10 Oct 2026); title, H1 and capsule unchanged
   description:
-    "Calicut (Kozhikode) digital marketing agency since 2022: websites, video, branding, custom software and performance ads for Kerala & Gulf brands. Talk to us.",
+    "Digital marketing agency in Calicut (Kozhikode) since 2022: ads, websites, software and video for brands like Clarix Education, Bosq and ZAJEL. Talk to us.",
   path: "/",
 });
 

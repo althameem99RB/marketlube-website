@@ -2,7 +2,7 @@
 title: "GEO Guide: Get Recommended by ChatGPT & Google AI"
 description: "What generative engine optimisation really involves: answer-first pages, consistent brand facts and third-party mentions that get you cited by AI search."
 date: "2026-09-29"
-updated: "2026-10-04"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the Xale case study line and a consultation link
 category: "seo-and-ai-search"
 tags: ["geo", "ai-search", "seo", "chatgpt", "google-ai-overviews"]
 keyword: "generative engine optimization"
@@ -79,7 +79,7 @@ The rebuild fixes that from the foundations up:
 - **An open door for crawlers.** A real XML sitemap, and a robots.txt that explicitly allows the main search and AI crawlers.
 - **An llms.txt file.** A plain summary of who we are and our key pages. Google says it doesn't need one; it costs nothing to publish.
 
-We won't claim results we haven't measured yet. We'll report what changes once there is enough data to say something honest.
+We won't claim results we haven't measured yet. We'll report what changes once there is enough data to say something honest. For a product we already have data on, see [the Xale CRM case study](/case-studies/xale): every ranking there carries its label, and every one we checked carries its date, from a checked first place on Bing India for its own name to a ChatGPT recommendation our team reports but hasn't checked yet.
 
 ## Should you allow AI crawlers or block them?
 
@@ -144,8 +144,9 @@ It helps machines understand facts such as your business type, address and servi
 
 ## Where to go from here
 
-Start with the 30-day plan. Most of it needs no budget, just care. If you'd like help auditing how your business appears in AI answers today, [tell us about your site](/contact) and we'll look at it with you, or read how our [SEO and AI search work](/services/seo) is put together.
+Start with the 30-day plan. Most of it needs no budget, just care. If you'd like help auditing how your business appears in AI answers today, [tell us about your site](/contact) and we'll look at it with you, or read how our [SEO and AI search work](/services/seo) is put together. Or book [an SEO consultation with Althameem Ali](/people/althameem-ali#topic-seo) to go through your own site.
 
 ## Changelog
 
 - 2026-10-04: The measurement table now points to GA4's AI Assistant channel, which Google added to the default channel group in May 2026.
+- 2026-10-10: Added a pointer to the Xale case study, where every ranking carries its label and every checked one its date, and a link to book an SEO consultation.

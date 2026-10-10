@@ -1,0 +1,322 @@
+MARKETLUBE - 9 OCT 2026 - KEYWORD PLANNER ROUND 2 + 9 OCT CHECK-UP
+Both jobs ran in Althameem's Chrome, about 15:05 to 15:50 IST, in parallel tabs.
+
+Sent earlier today and not repeated here: the IT results-page report (marketlube-it-serp-2026-10-09.txt and .csv) and the education research report (marketlube-education-research-2026-10-09.txt).
+
+How it was collected: parallel helper runs, one per tab, did the Keyword Planner downloads, Search Console (parts a, b, c reading, d, e), Bing, the rank check and Clarity. I did the home page indexing request, the site name check, the Business Profile and GA4 myself, and I checked the 12 Keyword Planner file names against the page's own download log. I have not re-read the other helper screens myself.
+
+WAITING ON ALTHAMEEM
+- GA4: say yes in chat and I will remove the duplicate "AI Assistant" channel (details in B6).
+- Search Console: /work was skipped because it shows as indexed, but Google last crawled it on 4 Oct, before the rebuild. About 4 requests are left today. Say so if you want /work requested.
+
+##################################################
+REPORT A. KEYWORD PLANNER ROUND 2 (105 phrases, six locations)
+##################################################
+
+A1. ACCOUNT
+- Google account 123althuy@gmail.com, Google Ads account "Marketlube | Digital Solutions" (ID 319-927-7100).
+- The numbers are RANGES, not exact. The page says: "To get more detailed statistics, run a campaign."
+- Settings in every run, same as round 1: Google only (no search partners), Sep 2025 – Aug 2026, "All languages" (locked on this screen).
+
+A2. FILES AND RUNS (Downloads folder)
+Main plan, 104 phrases:
+RUN 1 | India | Keyword Stats 2026-10-09 at 15_15_33.csv
+RUN 2 | Kerala, India (state) | Keyword Stats 2026-10-09 at 15_16_35.csv
+RUN 3 | United Arab Emirates | Keyword Stats 2026-10-09 at 15_17_50.csv
+RUN 4 | Qatar | Keyword Stats 2026-10-09 at 15_18_46.csv
+RUN 5 | Saudi Arabia | Keyword Stats 2026-10-09 at 15_19_38.csv
+RUN 6 | Oman + Bahrain + Kuwait together | Keyword Stats 2026-10-09 at 15_20_54.csv
+The merged phrase on its own, 1 phrase ("odoo alternatives"):
+RUN 1 | India | Keyword Stats 2026-10-09 at 15_24_05.csv
+RUN 2 | Kerala, India (state) | Keyword Stats 2026-10-09 at 15_24_56.csv
+RUN 3 | United Arab Emirates | Keyword Stats 2026-10-09 at 15_25_49.csv
+RUN 4 | Qatar | Keyword Stats 2026-10-09 at 15_26_41.csv
+RUN 5 | Saudi Arabia | Keyword Stats 2026-10-09 at 15_27_37.csv
+RUN 6 | Oman + Bahrain + Kuwait together | Keyword Stats 2026-10-09 at 15_29_22.csv
+The names come from Google Ads' own download log (12 downloads, 12 different names). I could not look inside the Downloads folder.
+
+A3. MERGED OR RENAMED PHRASES, AND BLOCKERS
+- 105 pasted, 104 kept.
+- Merged (1): "odoo alternatives". Keyword Planner does not say into what; the kept twin is "odoo alternative". It was run on its own afterwards (the second set of six files), where its row reads "odoo alternatives".
+  On screen for "odoo alternatives": India 100 – 1K, Low. Kerala 10 – 100, Low. UAE 10 – 100, Medium. Qatar 10 – 100, Medium. Saudi Arabia 10 – 100, Medium. Oman + Bahrain + Kuwait 10 – 100, Medium.
+- Renamed (4): Keyword Planner dropped the hyphen. The files will show the right-hand spelling.
+  uae e-invoicing integration -> uae e invoicing integration
+  e-invoicing integration erp uae -> e invoicing integration erp uae
+  uae e-invoicing accredited service provider -> uae e invoicing accredited service provider
+  gst e-invoicing software -> gst e invoicing software
+- Every other phrase was kept exactly as typed.
+- Blockers: none. No request to create a campaign, switch modes, add billing, accept terms or enter a password.
+- Left behind: Google auto-saved two draft plans, both named "Plan from Oct 9, 2026, 3 PM, GMT+05:30" (the 104-phrase plan and the 1-phrase plan). Both drafts are left set to Bahrain, Kuwait and Oman, the last run. No campaign, ad, budget or setting was touched.
+
+A4. PROMPT FOR CLAUDE CODE (ROUND 2)
+Read these from Downloads. All are ranges, Google only, Sep 2025 – Aug 2026, all languages.
+Main plan (104 phrases):
+- India: Keyword Stats 2026-10-09 at 15_15_33.csv
+- Kerala: Keyword Stats 2026-10-09 at 15_16_35.csv
+- UAE: Keyword Stats 2026-10-09 at 15_17_50.csv
+- Qatar: Keyword Stats 2026-10-09 at 15_18_46.csv
+- Saudi Arabia: Keyword Stats 2026-10-09 at 15_19_38.csv
+- Oman + Bahrain + Kuwait: Keyword Stats 2026-10-09 at 15_20_54.csv
+"odoo alternatives" on its own (1 row each):
+- India: Keyword Stats 2026-10-09 at 15_24_05.csv
+- Kerala: Keyword Stats 2026-10-09 at 15_24_56.csv
+- UAE: Keyword Stats 2026-10-09 at 15_25_49.csv
+- Qatar: Keyword Stats 2026-10-09 at 15_26_41.csv
+- Saudi Arabia: Keyword Stats 2026-10-09 at 15_27_37.csv
+- Oman + Bahrain + Kuwait: Keyword Stats 2026-10-09 at 15_29_22.csv
+Mapping: four e-invoicing phrases appear without the hyphen (see A3). "odoo alternatives" is missing from the main files and is in the second set.
+
+##################################################
+REPORT B. 9 OCT CHECK-UP (after release 21, live 8 Oct 20:45 IST)
+##################################################
+
+B1. SEARCH CONSOLE (althameem99@gmail.com, domain property marketlube.in, read 15:14 to 15:38 IST on 9 Oct 2026)
+
+B1a. URL Inspection and Request indexing
+no | URL | status shown | last crawl | action | time IST
+1 | /case-studies/drillshore-academy | URL is not on Google. "URL is unknown to Google". No referring sitemaps detected | none | Indexing requested | about 15:16
+2 | /case-studies/zealous-learning | URL is not on Google. "URL is unknown to Google". No referring sitemaps detected | none | Indexing requested | 15:17
+3 | /work | URL is on Google. Page is indexed. Sitemap: sitemap.xml | 4 Oct 2026, 14:25:37 | skipped, already indexed | 15:18
+4 | /blog/packaging-design-cost-india | URL is on Google. Page is indexed | 9 Oct 2026, 08:36:59 | skipped, already indexed | 15:18
+5 | /blog/product-label-design | URL is not on Google. "Discovered – currently not indexed". Sitemaps: sitemap-blog.xml, sitemap.xml | none | Indexing requested | 15:20
+6 | /blog/fssai-packaging-regulations | URL is on Google. Page is indexed | 9 Oct 2026, 09:40:08 | skipped, already indexed | 15:20
+7 | /blog/coaching-centre-marketing-strategy | URL is on Google. Page is indexed | 9 Oct 2026, 05:56:35 | skipped, already indexed | 15:20
+8 | /blog/website-maintenance-cost-india | URL is on Google. Page is indexed | 8 Oct 2026, 19:45:04 | skipped, already indexed | 15:21
+9 | /services/web-development | URL is not on Google. "URL is unknown to Google". No referring sitemaps detected | none | Indexing requested | 15:22
+10 | /work/tejori-social | URL is not on Google. "URL is unknown to Google". No referring sitemaps detected | none | error on first try at 15:25, retried once: Indexing requested | 15:27
+11 | /blog/food-packaging-design | URL is on Google. Page is indexed | 9 Oct 2026, 11:38:48 | skipped, already indexed | 15:27
+12 | /blog/ecommerce-packaging-design | URL is on Google. Page is indexed | 9 Oct 2026, 10:32:08 | skipped, already indexed | 15:28
+13 | /blog/website-redesign-seo-checklist | URL is on Google. Page is indexed | 8 Oct 2026, 21:30:33 | skipped, already indexed | 15:29
+- Requests accepted from this list: 5 (numbers 1, 2, 5, 9, 10). With the home page (B1c) that makes 6 today. No quota message appeared.
+- Confirmation text each time: "Indexing requested. URL was added to a priority crawl queue."
+- Error on number 10, first try: "Oops! Something went wrong. We had a problem submitting your indexing request. Please try again later."
+- /work is indexed but its last crawl (4 Oct) is before the rebuild, so Google has not seen the new /work yet.
+- Numbers 1, 2, 9 and 10 show "No referring sitemaps detected": Search Console does not yet link them to a sitemap.
+- Search Console does not state a time zone for crawl times.
+
+B1b. Sitemaps
+Submitted sitemaps (2):
+sitemap | type | submitted | last read | status | discovered pages | discovered videos
+https://marketlube.in/sitemap.xml | Sitemap index | 8 Oct 2026 | 8 Oct 2026 | Success | 168 | 28
+https://marketlube.in/sitemap-blog.xml | Sitemap | 7 Oct 2026 | 8 Oct 2026 | Success | 79 | 0
+Children of sitemap.xml (8):
+child | last read | status | discovered URLs | discovered videos
+sitemap-blog.xml | 8 Oct 2026 | Success | 79 | 0
+sitemap-case-studies.xml | 8 Oct 2026 | Success | 21 | 0
+sitemap-industries.xml | 9 Oct 2026 | Success | 9 | 0
+sitemap-locations.xml | 7 Oct 2026 | Success | 3 | 0
+sitemap-pages.xml | 9 Oct 2026 | Success | 15 | 0
+sitemap-services.xml | 8 Oct 2026 | Success | 15 | 0
+sitemap-videos.xml | 8 Oct 2026 | Success | 3 | 28
+sitemap-work.xml | 9 Oct 2026 | Success | 24 | 0
+- Has Google read sitemap.xml since 8 Oct? Last read is 8 Oct 2026. The tool shows a date only, so it cannot be told whether that was before or after 20:45 IST. Three children (industries, pages, work) were read on 9 Oct. sitemap-case-studies.xml was last read 8 Oct and shows 21 URLs.
+- sitemap-videos.xml: not submitted on its own; listed as a child of sitemap.xml, read 8 Oct 2026, Success, 3 discovered URLs, 28 discovered videos.
+- Oddity: the sitemap.xml detail card says "Total discovered videos 168" while the list says 28. The child rows add up to 28.
+
+B1c. Home page, https://marketlube.in/
+- "URL is on Google". Page is indexed. Last crawl: 9 Oct 2026, 09:49:52, Googlebot smartphone. Page fetch Successful.
+- Referring sitemap: the Sitemaps line read "https://marketlube.in/sitemap.xml" at 15:30 IST, and "Temporary processing error" on a second look a few minutes later.
+- Referring pages: https://www.xale.in/industries/study-abroad and https://www.xale.in/
+- User-declared canonical https://marketlube.in/ ; Google-selected canonical "Inspected URL".
+- Video indexing: "No video indexed". "One video selected for indexing out of 14 detected on page"; reason "Video isn't on a watch page".
+- Request indexing pressed for the home page at about 15:37 IST: "Indexing requested".
+
+B1c2. Site name check, Google search site:marketlube.in, page 1 (15:37 IST, not-personalised view, location Poovangal, Kozhikode)
+- 10 results. Site name "Marketlube": 9. Site name "Market Lube": 1.
+- "Market Lube": /work
+- "Marketlube": / , /about , /terms , /blog , /industries , /contact , /privacy-policy , /industries/education , /services/seo
+
+B1d. Pages report (last update 04/10/2026, so before release 21)
+- Indexed 34. Not indexed 84 (4 reasons).
+- Page with redirect: 2. Discovered – currently not indexed: 74. Crawled - currently not indexed: 7. Duplicate, Google chose different canonical than user: 1.
+- The duplicate URL is https://marketlube.in/ (first detected 05/10/2026, last crawled 2 Oct 2026). The report does not show which URL Google chose then. Today's inspection of the same URL shows it indexed with Google's canonical = the inspected URL (crawl of 9 Oct), so the entry looks like old data. A guess, not shown by the tool: the www version, because the Video report lists https://www.marketlube.in/ as crawled on 2 Oct.
+
+B1e. Video pages report (last update 05/10/2026)
+- Video indexed: 0. No video indexed: 9. One reason: "Video isn't on a watch page": 9 (first detected 05/10/2026).
+- The 9 pages (last crawled): /about (5 Oct), /case-studies/vona-school-of-design (5 Oct), /case-studies/bosq (4 Oct), /services/video-production (4 Oct), /digital-marketing-agency-kerala (4 Oct), /case-studies/zajel (3 Oct), /case-studies/big-deals-realtors (3 Oct), /industries/education (2 Oct), https://www.marketlube.in/ (2 Oct).
+
+B2. BING WEBMASTER TOOLS (althameem99@gmail.com, site marketlube.in, read about 15:15 to 15:25 IST on 9 Oct 2026)
+
+B2a. Site Scan "Release 20 - 8 Oct"
+- Completed, "26 hours ago". The page's data gives the run time as 8 Oct 2026, 07:10 UTC = 12:40 IST, which is before release 21.
+- Pages scanned 243. Errors 0. Warnings 196. Notices 0.
+- One issue only: "Alt attribute for images is missing", Warning, 196 pages.
+  Examples: https://marketlube.in/blog/low-code-vs-custom-software ; https://marketlube.in/blog/whatsapp-crm-guide ; https://marketlube.in/blog/convert-enquiries-into-admissions
+- Where the 196 are: blog 85, work 43, case-studies 22, services 18, industries 13, city landing pages 7, ai-videos 4, people 2, /about 1, home page 1. 22 of them are parameter addresses crawled as separate pages (/work with industry or type filters, /ai-videos with a film, /services/saas-explainer-videos with a film).
+- Bing lists the pages only. It does not say which image on each page lacks alt text.
+- Title issues: none reported. Meta description issues: none reported.
+- The only other scan listed: "marketlube.in 2026-10-03", 141 pages, 0 errors, 135 warnings.
+
+B2b. Sitemaps and indexed count
+- Known sitemaps 1: https://marketlube.in/sitemap.xml, Sitemap Index, Success, last submit 10/8/2026, last crawl 10/6/2026, 113 URLs discovered.
+- Bing found 7 child sitemaps, all last crawled 10/2/2026: pages 14, industries 8, services 13, blog 31, locations 3, case-studies 21, work 23 (total 113).
+- sitemap-videos.xml: NOT listed and not read. Bing has not crawled the index since 6 Oct.
+- Indexed URLs now: 2 (Site Explorer, root folder, "Indexed"; no date shown). The URL list shows only the home page (last crawled 4 Oct 2026); the second is the http version, which redirects (308). Site Explorer knows no sub-folders, against 113 URLs in the sitemap.
+- Search Performance (3 months): 0 clicks, 1 impression, one keyword "marketlube" at position 1.00; data for 4, 5 and 6 October 2026.
+
+B3. GOOGLE RANK CHECK (9 Oct 2026, 15:15 to 15:33 IST)
+Method: www.google.com (google.co.in redirects there), signed in as althameem99@gmail.com, Google's "not personalised" view, location line "Poovangal, Kozhikode, Kerala - From your device". All 5 searches read through page 5. No CAPTCHA. Page 1 has 9 website results (8 for search 2), so five pages give 49 (48), not 50.
+
+Summary
+search | marketlube.in position | URL | AI Overview names Marketlube | map pack
+1 ai video production company kerala | not in the 49 read | - | no | yes, Marketlube not in it
+2 saas explainer video india | 7 and 25 | /services/saas-explainer-videos (7), /blog/saas-explainer-video-examples (25) | yes, listed first | no map pack
+3 education marketing agency kerala | 1 | /industries/education | yes | yes, Marketlube not in it
+4 digital marketing for colleges kerala | not in the 49 read | - | no | no map pack
+5 study abroad marketing agency kerala | 1 | /industries/education | yes, shown first with its business card (4.8, 70 reviews) | yes, Marketlube not in it
+Recheck of the #1 for search 3: #1 in the not-personalised view and #1 in the normal signed-in (personalised) view.
+Ads at the top: none, except search 5, which had a "Sponsored places" block of 3 study abroad consultants.
+
+Search 1: ai video production company kerala (15:15 IST)
+Map pack: AI Videos Studio; workathome - AI; rabbitEye Media Production. AI Overview names DP AI Studio / Define Perspective, SpiderWorks Technologies and others.
+1 spiderworks.in/ai-video-production-service
+2 defineperspective.in/
+3 rainhopes.in/ai-video-production-service-in-kerala/
+4 aqratemedia.com/ai-content-creation
+5 zenerom.in/video-production/ai-video/
+6 morismedia.in/aluva-ai-video-generation-company
+7 instagram.com (a post)
+8 techbehemoths.com/companies/ai-video-generation/kerala
+9 freshmindideas.com/blog/how-an-ai-video-production-agency-in-kerala-is-rede…
+10-19: dcloudexperts.com, richinnovationsplc.com, brixads.com, in.linkedin.com (dp-ai-studio), quadcubes.com, dotcollective.in, in.indeed.com, adlei.in, defineperspective.in, instagram.com
+20-29: bloombizcreatives.com, sortlist.com, originativenest.com, digitalmarketingkottayam.com, srcreativepro.com, rinoware.in, dostudio.co.in, blusteak.com, truelancer.com, progbiz.io
+30-39: vibgyorglobalsolutions.com, digistreetmedia.com, vynzora.com, storiafilms.ai, in.indeed.com, instagram.com, reddit.com, instagram.com, konzepta.in, illoproductions.com
+40-49: iidmgroup.com, mantraitsolutions.in, ajfal.com, defineperspective.in, visualbest.co, prismartstudio.com, 3dlabz.com, sartajfilms.com, ninetriangles.com, trigitalsolutions.com
+
+Search 2: saas explainer video india (15:19 IST)
+AI Overview lists Marketlube first (Calicut, Kerala; a 3-video pack from Rs 10,000), then What a Story, MotionGility, Mypromovideo. Result 7's title: "SaaS Explainer Video Company in Calicut, Kerala", dated "1 day ago".
+1 youtube.com (a playlist)
+2 whatastory.agency/blog/the-best-10-explainer-video-companies-in-india
+3 motioncube.agency/services/explainer-video/
+4 in.indeed.com/q-saas-explainer-video-jobs.html
+5 upwork.com/hire/explainer-video-freelancers/in/
+6 behance.net (a SuperOPS explainer project)
+7 marketlube.in/services/saas-explainer-videos   <-- MARKETLUBE
+8 everything.design/blog/top-explainer-video-companies-saas-startups-2025
+9-18: behance.net, youtube.com, upwork.com, digistreetmedia.com, fiverr.com, burnwe.com, b2w.tv, growth.cx, clutch.co, techsampark.com
+19-28: motiongility.com, dir.indiamart.com, youtube.com, growthkul.com, instagram.com, reddit.com, marketlube.in/blog/saas-explainer-video-examples (25)  <-- MARKETLUBE, freelancer.in, reversetreeproductions.com, motionmagicmedia.com
+29-38: dribbble.com, 3dtrixs.com, flowinkpictures.com, visualbest.co, bluecarrot.io, 10.studio, ambestbrandcom.in, orangevideos.in, elements.envato.com, opus.pro
+39-48: reddit.com, lightanimation.in, krishastudio.com, pinterest.com, youtube.com, designinmotionschool.com, in.linkedin.com, vidico.com, youtube.com, behance.net
+
+Search 3: education marketing agency kerala (15:22 IST; personalised page 1 at 15:26)
+Map pack: Influocial Digital Marketing Agency; Wafae Academy; Creators and Marketers School (CMS) Calicut. AI Overview has an entry for Marketlube after Graffiti9, with 3 links to /industries/education. Result 1's title: "Education Marketing Agency in Kerala", dated 29 Sept 2026.
+1 marketlube.in/industries/education   <-- MARKETLUBE
+2 ormeon.com/higher-education-marketing-agency/
+3 justdial.com/Kozhikode/Marketing-Agencies-For-Education/
+4 graffiti9.com/education-marketing-agency/
+5 adsomia.com/best/marketing-agency-for-edtech-kerala
+6 morismedia.in (top 10 digital strategy agencies for education in Kerala)
+7 smartads.in/services/digital/kerala-education-advertising
+8 doptit.com/
+9 evokaschool.com/the-first-advertising-school-in-kerala/
+10-19: morispr.com, educodeyaya.com, krowdbase.com, ckcreatives.in, avivdigital.in, justdial.com, shaijumkt.in, creativemonkeys.in, keralaide.com, instagram.com
+20-29: ztatus.in, bloombizcreatives.com, magiccodz.com, brandboostersagency.com, morismedia.in, keraladigitalmarketing.com, illforddigital.com, teamdmc.in, harisand.co, promiya.com
+30-39: orexis.in, dmakeacademy.in, promotedge.com, progbiz.io, harisandcoacademy.com, tomatotreedigital.com, blusteak.com, storycatcreative.com, instagram.com, intersmartsolution.com
+40-49: bunjy.co, infovarsity.in, nexxacorporates.com, mindstory.in, theviralmafia.com, hemitodigital.com, quora.com, kcdigital.tech, andpurpose.world, asapkerala.gov.in
+Personalised page 1: 1 marketlube.in/industries/education, 2 ormeon.com, 3 justdial.com, 4 graffiti9.com, 5 doptit.com, 6 morismedia.in, 7 smartads.in, 8 hopeinstance.com, 9 krowdbase.com.
+
+Search 4: digital marketing for colleges kerala (15:27 IST)
+Google reads this mostly as "digital marketing courses and colleges in Kerala": most of the 49 are course, institute and college pages. AI Overview is about colleges that teach digital marketing.
+1 rajeshrnair.com/blog/…/digital-marketing-kerala-schools-colleges.html
+2 ormeon.com/higher-education-marketing-agency/
+3 shiksha.com/…/digital-marketing-colleges-kerala
+4 vismayamvfx.com/category/digital-marketing/
+5 skills.knowledgemission.kerala.gov.in (course details)
+6 rajagiricollege.edu.in/digital-marketing-2/
+7 rajeshrnair.com/blog/…/digital-marketing-kerala-schools-colleges-admissions.html
+8 dotinacademy.com/
+9 itruth.biz/how-digital-marketing-boosts-school-and-college-admissions-in-kerala/
+10-19: transorze.com, ictkerala.org, adiinstitute.co.in, asapkerala.gov.in, digitalxacademy.com, youtube.com, collegedunia.com, oneteamsolutions.in, storycatacademy.com, teresas.ac.in
+20-29: careers360.com, easycourses.in, thefuturalabs.com, testbook.com, instagram.com, nexxadigital.com, rajagiri.edu, quora.com, shiksha.com, lbscentre.kerala.gov.in
+30-39: ipcsglobal.com, keralaide.com, ibisacademy.in, avivdigital.in, edustackacademy.com, digitalxacademy.com, jainuniversity.ac.in, fixya.com, opentutor.in, sreejithpm.com
+40-49: smeclabs.com, asb.ac.in, instagram.com, gcx.academy, skilzhub.org, kau.in, harisandcoacademy.com, entri.app, etudemy.com, clearmycourse.in
+
+Search 5: study abroad marketing agency kerala (15:30 IST)
+Map pack: Maryland Study Abroad Pvt Ltd; Anfield Study Abroad; Algate International. Sponsored places: Salve Maria International; Santamonica Study Abroad Pvt. Ltd; upGrad Study Abroad Consultant Helpline.
+1 marketlube.in/industries/education   <-- MARKETLUBE
+2 redsharc.com/industries/study-abroad/
+3 santamonicaedu.in/
+4 crodiac.com/education-marketing-consultant-in-kerala/
+5 idp.com/india/study-abroad-consultants/kerala/
+6 edroots.com/
+7 salvemariagroup.com/
+8 globaldegrees.in/study-abroad-consultants-in-kerala/
+9 justdial.com/Kozhikode/Overseas-Education-Consultants/
+10-19: keraladigitalmarketing.com, instagram.com, eazylink.in, metx360.com, geebeeworld.com, in.indeed.com, edabroad.in, mandgworld.com, reddit.com, escnorthkerala.com
+20-29: business-kerala.com, orestestech.in, aeccglobal.com, yocket.com, matglober.com, campusabroadedu.com, ztatus.in, leadzstudyabroad.com, in.linkedin.com, magiccodz.com
+30-39: leadzstudyabroad.com (repeat), guidanceplus.in, globaledu.in, asiapacificgroup.com, ealoorstudyabroad.com, campusabroadedu.com (repeat), freshmindideas.com, marylandstudyabroad.com, jubeerich.com, flyworldeducation.com
+40-49: quora.com, markstudyabroad.ai, uniark.in, spaninternational.org, orionstudyabroad.com, eductrl.com, envertizedu.com, brightedugroup.com, guidetoheights.com, edroots.com
+
+B4. BUSINESS PROFILE (123althuy@gmail.com, "Marketlube | Digital Solutions", status Verified, 9 Oct 2026)
+- Phone before: 085903 45332 only.
+- Changed at 15:40 IST. Phone now: 090616 63675 PRIMARY, and 085903 45332 as the additional number. Re-read after a reload: the same.
+- No re-verification warning or dialog appeared before or after saving. The profile still reads Verified.
+- Address untouched: 1414, 4th floor, HiLITE Business Park, HiLITE City, Bypass, Thondayad, Kozhikode, Kerala 673014. Name, categories and hours untouched.
+- Not pressed: the editor shows a yellow bar, "Review and edit your business information to improve your presence on Google. Scroll down to confirm." with a Confirm button, and the business list shows "Google updates (1)". I left it for Althameem.
+- Also on the Contact tab: WhatsApp chat wa.me/919061663675 PRIMARY; website https://marketlube.in/ with utm_source=google, utm_medium=organic, utm_campaign=gbp.
+- ReelsBuddy post: "Scheduled Oct 16". Text: "Case study: ReelsBuddy, which calls itself Kerala's biggest video production agency by volume: 3,000+ videos so far (its own figure) and full videos from ₹1,999, all run on an ERP we built. Read it on marketlube.in." So yes, it says "3,000+ videos so far".
+- Other posts listed: VONA School of Design, Scheduled Oct 19. ZAJEL, Scheduled Oct 13. Clarix Education, Scheduled Oct 10. Xale CRM, "Published yesterday".
+- Accounts met on the way: the browser's second Google account (althameem@marketlube.in) holds a different business listing; not touched. The third (hello@marketlube.in) asked to sign in again; I did not. 123althuy@gmail.com also holds "CORE THE BRANDED CLOTHING" (Verification required); not touched.
+
+B5. CLARITY (althameem99@gmail.com, project "marketlube.in", read about 15:15 to 15:35 IST)
+Range exactly as Clarity shows it: 10/08/2026 12:01 - 10/09/2026 23:59 (IST). A start time was possible.
+metric | home page (visited URL is exactly https://marketlube.in/) | whole site
+Sessions | 4 | 11 (1 bot session excluded)
+Unique users | 4 | 7
+Pages per session | 1.25 | 2
+Scroll depth | 43.17% | 60%
+Active time | 1.1 min of 2.4 min | 1.2 min of 4.2 min
+Dead clicks | 0%, 0 sessions | 18.18%, 2 sessions
+Rage clicks | 0%, 0 sessions | 0%, 0 sessions
+Quick backs | 0%, 0 sessions | 9.09%, 1 session
+- Home page sessions: 3 mobile, 1 PC. All four recordings show "Clicks: 0".
+- Dead clicks on the home film, the desk clocks and the wordmark since 8 Oct 12:01: 0 each. The home page heatmap has no clicks or taps at all in this range, so there is no element list.
+- The 2 whole-site dead-click sessions were one visitor from Qatar who entered on /contact from the Business Profile link; not the home page.
+- LCP, home page: "No data available" for this range (no LCP, INP, CLS or score).
+- LCP, whole site: 0.77 s "good", from 2 pageviews. INP 120 ms, CLS 0, performance score 94/100. Clarity does not label the figure as an average or a 75th percentile, and offers no percentile option.
+- For context only, outside the range asked for: over the last 30 days the home page had dead taps on the home film (VIDEO element, 3, mobile) and on a clock readout in the footer (2, mobile), and 1 dead click on the "marketlube" header wordmark (PC). The last 3 days show none, so all of these are from before the release. Over the last 3 days Clarity shows LCP 22 s "poor" for sessions that included the home page (30 pageviews), but eight URLs show the identical 22 s, so treat it with caution.
+- Clarity's "Visited URL" filter seems to pick whole sessions that included the home page, not home page views only.
+
+B6. GA4 (property "Marketlube (marketlube.in)", custom channel group "Marketlube channels", last modified 7 Oct 2026)
+- Nothing removed. Waiting for Althameem's yes in chat.
+- The group has 20 channels, in this order: 1 Direct, 2 Cross-network, 3 Paid Shopping, 4 Paid Search, 5 Paid Social, 6 Paid Video, 7 Paid Other, 8 Display, 9 Organic Shopping, 10 Organic Social, 11 Organic Video, 12 Organic Search, 13 Email, 14 Affiliates, 15 AI assistants, 16 Referral, 17 Audio, 18 SMS, 19 Mobile Push Notifications, 20 AI Assistant.
+- 15 "AI assistants" (the one to keep): Source matches regex ^(.*\.)?(chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|bard\.google\.com|copilot\.microsoft\.com|claude\.ai|meta\.ai|chat\.deepseek\.com|grok\.com)$  OR  Medium matches exactly ai-assistant.
+- 20 "AI Assistant" (the duplicate): Default channel group matches exactly "AI Assistant". So it is Google's own predefined AI Assistant channel passed through, sitting last.
+- My reading of the order, not something the screen states: 15 and 16 (Referral) sit above 20, so 20 only receives what Google calls AI Assistant that neither of them caught. If it is removed, that leftover traffic would show as Unassigned.
+
+WHAT I DID
+- Request indexing: 6 URLs (5 from the list plus the home page).
+- Business Profile: main phone set to 090616 63675, 085903 45332 kept as additional.
+- 12 Keyword Planner downloads.
+- Everything else was read-only.
+
+WHAT I DID NOT OR COULD NOT DO
+- GA4 channel removal: waiting for confirmation.
+- /work was not requested (it shows as indexed, as the rule says to skip).
+- Business Profile "Confirm" bar: not pressed.
+- Rank check gives 49 results per search (48 for search 2), because page 1 holds 9 (8).
+- Clarity has no home page clicks and no home page LCP since 8 Oct 12:01, and shows no 75th percentile.
+- Bing does not say which images lack alt text.
+- Search Console's Pages report (4 Oct) and Video report (5 Oct) have not updated since release 21.
+- No payments, upgrades, deletions, messages to clients or review actions. No password or 2-step prompt was answered.
+
+PROMPT FOR CLAUDE CODE (CHECK-UP)
+Indexing, 9 Oct 2026
+- Requested today: /case-studies/drillshore-academy, /case-studies/zealous-learning, /blog/product-label-design, /services/web-development, /work/tejori-social, and the home page.
+- Already indexed: /work (crawl of 4 Oct, old version), /blog/packaging-design-cost-india, /blog/fssai-packaging-regulations, /blog/coaching-centre-marketing-strategy, /blog/website-maintenance-cost-india, /blog/food-packaging-design, /blog/ecommerce-packaging-design, /blog/website-redesign-seo-checklist.
+- "URL is unknown to Google" with no referring sitemap: both new case studies, /services/web-development, /work/tejori-social. Check that these four are in the sitemaps (sitemap-case-studies.xml shows 21 URLs, sitemap-services.xml 15, sitemap-work.xml 24).
+- Google: sitemap.xml last read 8 Oct; sitemap-videos.xml read 8 Oct as a child, 3 URLs, 28 videos. Bing: sitemap-videos.xml not listed, index last crawled 6 Oct, only 2 URLs indexed (the home page).
+- Videos: 0 indexed, 9 pages "Video isn't on a watch page"; home page has 14 videos detected, 1 selected, not on a watch page.
+- Site name: 9 of 10 results for site:marketlube.in show "Marketlube"; /work still shows "Market Lube".
+- Duplicate canonical entry: https://marketlube.in/ (old data from 2 Oct; today Google's canonical is the page itself). https://www.marketlube.in/ still appears as a crawled page in the Video report.
+Bing Site Scan "Release 20 - 8 Oct" (ran 12:40 IST, before release 21): 243 pages, 0 errors, 196 warnings, all "Alt attribute for images is missing". No title or description issues. 22 of the 196 are parameter addresses (/work with industry or type, /ai-videos with film).
+Ranks, 9 Oct, Kozhikode, not personalised
+- education marketing agency kerala: 1 (/industries/education), also 1 personalised
+- study abroad marketing agency kerala: 1 (/industries/education)
+- saas explainer video india: 7 (/services/saas-explainer-videos) and 25 (/blog/saas-explainer-video-examples)
+- ai video production company kerala: not in the top 49
+- digital marketing for colleges kerala: not in the top 49 (results are mostly course and college pages)
+- AI Overview names Marketlube for searches 2, 3 and 5. Marketlube is in no map pack.
+Business Profile: main phone now 090616 63675, additional 085903 45332, no re-verification, still Verified. ReelsBuddy post scheduled Oct 16 says "3,000+ videos so far". A "Google updates (1)" confirm bar is waiting for Althameem.
+Clarity since 8 Oct 12:01: home page 4 sessions, 0 clicks, 0 dead clicks on film, clocks and wordmark; no home page LCP; whole site LCP 0.77 s from 2 pageviews (statistic not labelled).
+GA4: "AI Assistant" (channel 20, passes through Google's default) is still there, pending Althameem's yes; "AI assistants" (channel 15, regex on source or medium = ai-assistant) is the one to keep.

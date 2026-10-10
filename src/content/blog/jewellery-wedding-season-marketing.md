@@ -2,6 +2,7 @@
 title: "Jewellery Marketing for the Wedding Season"
 description: "Jewellery marketing ideas for the Kerala and Gulf wedding season: a 12-week plan, bridal films, WhatsApp viewings, NRI targeting, HUID trust and budgets."
 date: "2026-09-29"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the jewellery page no longer linked (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["jewellery", "wedding-season", "kerala", "uae", "video"]
 keyword: "jewellery marketing ideas"
@@ -13,7 +14,7 @@ industries: ["jewellery"]
 
 > **Quick answer:** Start 8–12 weeks before each wedding peak, not the week before. Build the season around one signature bridal collection and [a film that shows the craft](/services/video-production). Run Click-to-WhatsApp ads that book private viewings, reach the relatives in the Gulf as well as the bride, and prove purity with HUID-hallmarked pieces. Measure booked visits, not likes.
 
-A Kerala bridal set is rarely a single purchase. It is a family decision made over months, often split between a showroom in Thrissur or Kozhikode and relatives in Dubai or Doha, and it lands in a handful of crowded peaks every year. That is why [marketing for jewellery showrooms](/industries/jewellery) is won weeks before the rush. The jewellers who win those peaks are rarely the ones with the biggest last-minute budget; they are the ones the family already trusted before the wedding date was fixed.
+A Kerala bridal set is rarely a single purchase. It is a family decision made over months, often split between a showroom in Thrissur or Kozhikode and relatives in Dubai or Doha, and it lands in a handful of crowded peaks every year. That is why marketing for jewellery showrooms is won weeks before the rush. The jewellers who win those peaks are rarely the ones with the biggest last-minute budget; they are the ones the family already trusted before the wedding date was fixed.
 
 This playbook covers the calendar, a 12-week campaign plan, the content that sells bridal pieces and how to tell which campaign brought in the family that bought. It is written for showrooms in Kerala and for Indian jewellers selling in the UAE, and it follows our usual order of priorities: film first, WhatsApp second, discounts last. Budget figures are planning ranges, not promises.
 
@@ -145,3 +146,7 @@ Yes, but its job is to sell the visit. Collection pages, a daily gold-rate page,
 ## Plan the next peak now
 
 If your bridal marketing starts when the rush does, the families who planned ahead have already chosen someone else. Pick your next peak, count back twelve weeks and book the shoot. If you'd like help mapping the season for your showroom, [tell us about your collections and branches](/contact), or see how we plan [jewellery films and reels](/services/video-production) that give a whole season something to say.
+
+## Changelog
+
+- 2026-10-10: The opening no longer links our jewellery industry page; the advice is unchanged.

@@ -1,0 +1,84 @@
+{
+ "members": 32,
+ "worst": 1,
+ "flagged": [],
+ "ones": [
+  {
+   "a": "coaching-centre-marketing-strategy",
+   "b": "education-consultancy-marketing-strategy",
+   "shared": 1,
+   "pairs": [
+    [
+     "How should Meta and Google ads split the work?",
+     "How should Meta and Google ads work for a consultancy?",
+     "0.80"
+    ]
+   ]
+  },
+  {
+   "a": "coaching-centre-marketing-strategy",
+   "b": "education-marketing-case-studies",
+   "shared": 1,
+   "pairs": [
+    [
+     "Start with the next batch",
+     "Where to start for your next intake",
+     "0.67"
+    ]
+   ]
+  },
+  {
+   "a": "custom-software-development-cost-india",
+   "b": "scalable-crm-lessons-xale",
+   "shared": 1,
+   "pairs": [
+    [
+     "Should you build or buy?",
+     "Should you build a CRM or buy one?",
+     "0.67"
+    ],
+    [
+     "Should you build or buy?",
+     "A checklist before you build or buy",
+     "0.67"
+    ]
+   ]
+  },
+  {
+   "a": "custom-software-development-cost-india",
+   "b": "website-development-cost-kerala",
+   "shared": 1,
+   "pairs": [
+    [
+     "Get quotes you can compare",
+     "Get a quote you can compare",
+     "1.00"
+    ]
+   ]
+  },
+  {
+   "a": "dpdp-compliance-checklist",
+   "b": "landing-page-checklist",
+   "shared": 1,
+   "pairs": [
+    [
+     "The checklist",
+     "The checklist",
+     "1.00"
+    ]
+   ]
+  },
+  {
+   "a": "education-consultancy-marketing-strategy",
+   "b": "offline-conversion-tracking",
+   "shared": 1,
+   "pairs": [
+    [
+     "How should Meta and Google ads work for a consultancy?",
+     "What do Google Ads and Meta each need?",
+     "0.60"
+    ]
+   ]
+  }
+ ]
+}

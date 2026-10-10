@@ -1,0 +1,32 @@
+OK  title   48 renders 48 (on its own)  hub: Digital Marketing Agency for Logistics Companies
+OK  meta   157                          hub: Digital marketing agency for logistics companies: websites, customer portals, apps and SEO, from the team that designed ZAJEL's customs portal. See the work.
+OK  h1      48                          hub kicker: Digital marketing agency for logistics companies
+OK  plain  120                          hub short (llms.txt): Websites, portals, apps and marketing for logistics companies, from the team that designed ZAJEL's portal, app and site.
+OK  plain   43                          hub eyebrow: Logistics marketing · UAE, the Gulf & India
+OK  plain  137                          hub solutionsLead: Each fix maps to a service we run in-house in Calicut, on UAE hours for Gulf clients. Our logistics work so far is for one client, ZAJEL.
+OK  plain  109                          hub playbookLead: How we'd run a logistics engagement, from the first brief to quote requests you can trace back to a campaign.
+OK  h       58                          QS1 websites: What should you expect from a logistics web design agency?
+OK  h       53                          QS2 portals: When does a courier need a customer portal or an app?
+OK  h       42                          QS3 seo: How does SEO work for a logistics company?
+OK  h       59                          QS4 brand: What should logistics company branding and creatives cover?
+OK  h       73                          BUY: How does marketing differ for couriers, forwarders, cargo firms and 3PLs?
+OK  h       70                          FAQ1: Do you work with logistics companies in Dubai and the rest of the UAE?
+OK  h       54                          FAQ2: How long does a logistics website, portal or app take?
+OK  h       49                          FAQ3: What does a website, portal or app cost with you?
+OK  h       51                          FAQ4: Do you run lead generation for logistics companies?
+OK  h       49                          FAQ5: What should a freight forwarder's quote form ask?
+OK  h       58                          FAQ6: What does the UAE's AEO status ask of a logistics company?
+OK  h       39                          FAQ7: Do you build Arabic logistics websites?
+OK  h       62                          FAQ8: Can you connect tracking, rates and booking to our own system?
+OK  h       54                          appFAQ: Do you build apps for logistics and courier companies?
+OK  h       58                          swFAQ: Do you build software for logistics and freight companies?
+OK  title   56 renders 56 (on its own)  LG1: Logistics Marketing Strategy for Couriers and Forwarders
+OK  meta   160                          LG1: Logistics marketing strategy for couriers and forwarders: what shippers search, the channels that win accounts and our check of 41 UAE logistics sites. Read on.
+OK  title   49 renders 49 (on its own)  W7: Logistics Website Design: What Courier Sites Need
+OK  meta   157                          W7: Logistics website design: what courier and freight sites need, from AWB tracking to quote forms, with our check of 41 UAE logistics sites. See the checklist.
+OK  h       60                          W7 H2 7: How does zajel.com compare with 41 UAE logistics home pages?
+OK  title   56 renders 56 (on its own)  LG2 (gated): Logistics Company Profile: What to Include, Page by Page
+OK  meta   159                          LG2 (gated): Logistics company profile design for RFQs, tenders and trade shows: what to include page by page, and the credentials 13 of 41 UAE sites show. Get the outline.
+OK  title   55 renders 55 (on its own)  LG3 (trigger): Trust Signals for UAE Forwarders: FIATA, IATA, AEO, ISO
+OK  title   50 renders 50 (on its own)  ae-later (noindex): Marketing and Websites for UAE Logistics Companies
+fails: 0

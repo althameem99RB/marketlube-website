@@ -26,7 +26,7 @@ export const industriesPart1: Industry[] = [
     keyword: "real estate digital marketing agency Kerala",
     title: "Real Estate Digital Marketing Agency in Kerala",
     metaDescription:
-      "Real estate marketing for Kerala builders and realtors: RERA-ready lead ads, WhatsApp funnels, CRM and location films that turn leads into site visits.",
+      "Real estate digital marketing agency in Kerala for builders and realtors like Hiline Developers and Big Deals Realtors: lead ads, WhatsApp funnels. Talk to us.",
     h1: "Real estate digital marketing agency in Kerala",
     tagline: "Real estate.",
     summary:
@@ -43,7 +43,7 @@ export const industriesPart1: Industry[] = [
       { title: "Gulf-timed NRI campaigns", body: "Separate campaigns for Malayalis in all six GCC countries, scheduled for Gulf evenings and weekends, with creative that answers NRI questions: home loans, power of attorney, rental management.", service: "performance-marketing" },
       { title: "WhatsApp + CRM speed to lead", body: "Click-to-WhatsApp and form leads land in one CRM, auto-assigned by project and language, with the brochure sent in seconds and a call reminder waiting for the rep.", service: "crm-development" },
       { title: "Walkthrough films and reels", body: "Drone, sample-flat and neighbourhood films cut for Reels, YouTube and WhatsApp: the site visit a buyer in Dubai can take before booking the real one.", service: "video-production" },
-      { title: "Project microsites", body: "Fast project pages with floor plans, an EMI calculator, brochure capture, call tracking and the RERA details in place, built to convert paid traffic, not just look expensive.", service: "web-development" },
+      { title: "Project microsites", body: "Fast project pages with floor plans, an EMI calculator, brochure capture, call tracking and the RERA details in place, built to convert paid traffic, not just look expensive. Our page on web design for Calicut businesses shows the sites we've built.", service: "web-development", link: { text: "web design for Calicut businesses", href: "/web-design-company-calicut" } },
       { title: "Offline conversions", body: "Site visits and bookings flow from the CRM back to Meta and Google, so the algorithms learn which enquiries become buyers and stop chasing cheap form fills.", service: "crm-development" },
     ],
     playbook: [
@@ -282,11 +282,11 @@ export const industriesPart1: Industry[] = [
     keyword: "restaurant marketing agency Kerala",
     title: "Restaurant Marketing Agency in Kerala",
     metaDescription:
-      "Restaurant marketing for cafés, restaurants and cloud kitchens in Kerala and the Gulf: reels, Google Maps, branding and direct orders to fill weeknight tables.",
+      "Restaurant marketing for cafés and cloud kitchens in Kerala and the Gulf: reels, Google Maps and branding, like the Damascas identity in Kozhikode. Let's talk.",
     h1: "Restaurant marketing agency in Kerala that fills weeknight tables",
     tagline: "Restaurants.",
     summary:
-      "Marketlube is a restaurant marketing agency in Calicut for restaurants, cafés and cloud kitchens across Kerala and the GCC. We shoot reels that sell dishes, win Google Maps and reviews, design brands people photograph, and move regulars from delivery apps to direct WhatsApp orders, so weeknights fill, not just Fridays.",
+      "Marketlube is a restaurant marketing agency in Calicut for restaurants, cafés and cloud kitchens across Kerala and the GCC. We shoot reels that sell dishes, win Google Maps and reviews, design brands people photograph, and move regulars from delivery apps to direct WhatsApp orders, so weeknights fill, not just Fridays. Our restaurant work includes the brand identity for Damascas, a premium world-cuisine restaurant in Kozhikode.",
     challenges: [
       { title: "Weekends full, weeknights empty", body: "Friday and Sunday look after themselves. Tuesday dinner, weekday lunch and the monsoon months are where margins are won or lost, and generic 'visit us' posts don't move them." },
       { title: "Delivery apps own your customer", body: "Swiggy and Zomato in Kerala, Talabat and Deliveroo in the Gulf bring volume at commissions that typically run 20–30% of the bill, and the customer's number stays with the app." },
@@ -321,6 +321,9 @@ export const industriesPart1: Industry[] = [
     ],
     services: ["social-media-marketing", "video-production", "branding", "seo", "performance-marketing"],
     art: { type: "media", key: "teaSign" },
+    // RELEASE_DAY (push 24a, SpiderWorks plan 24a-10): the capsule names the Damascas identity in its brand study's words;
+    // the meta with Damascas (24a-9)
+    updated: "2026-10-10",
   },
 
   /* ———————————————————————— Hotels & tourism ———————————————————————— */
@@ -332,7 +335,7 @@ export const industriesPart1: Industry[] = [
     keyword: "hotel & resort digital marketing Kerala",
     title: "Hotel & Resort Digital Marketing in Kerala",
     metaDescription:
-      "Hotel and resort digital marketing in Kerala: Instagram, resort films and brand identities that win direct bookings back from the OTAs. Plan your season.",
+      "Hotel and resort digital marketing in Kerala: Instagram, resort films and brand identities, like Ynad Mount Resort's brand guidelines. Plan your season.",
     h1: "Hotel & resort digital marketing in Kerala for direct bookings",
     tagline: "Hospitality.",
     summary:
@@ -383,11 +386,11 @@ export const industriesPart1: Industry[] = [
     keyword: "ecommerce digital marketing agency Kerala",
     title: "E-commerce Digital Marketing Agency in Kerala",
     metaDescription:
-      "E-commerce digital marketing agency in Kerala for D2C brands in India and the GCC: Shopify stores, Meta and Google ads, WhatsApp retention. Let's talk.",
+      "E-commerce digital marketing agency in Kerala for D2C brands: Shopify stores like Furnixr's, Meta and Google ads and WhatsApp retention. Let's talk.",
     h1: "E-commerce digital marketing agency in Kerala for D2C brands",
     tagline: "D2C.",
     summary:
-      "Marketlube is an e-commerce digital marketing agency in Kerala, based in Calicut, growing D2C and online brands across India and the GCC. We build Shopify and WooCommerce stores that convert on mobile, run Meta and Google ads judged on margin and ROAS, and set up WhatsApp and email retention that turns first orders into repeat revenue.",
+      "Marketlube is an e-commerce digital marketing agency in Kerala, based in Calicut, growing D2C and online brands across India and the GCC. We build Shopify and WooCommerce stores that convert on mobile, run Meta and Google ads judged on margin and ROAS, and set up WhatsApp and email retention that turns first orders into repeat revenue. Our store work includes Furnixr, a Shopify furniture store where the cart becomes a WhatsApp conversation, and the Proteinuts online store.",
     challenges: [
       { title: "ROAS that doesn't survive the P&L", body: "A 4x ROAS on Meta means little after COD returns, discounts, shipping and payment fees. Brands scale spend on a number that was never profit." },
       { title: "COD and RTO eat the margin", body: "Cash on delivery is still the default for much of India, and every refused parcel costs shipping both ways. Without order confirmation and pin-code rules, returns quietly cancel out growth." },
@@ -423,5 +426,8 @@ export const industriesPart1: Industry[] = [
     // AI video: festive and product AI films for a furniture retailer (Selvi Furniture on /ai-videos; release 16)
     services: ["ecommerce-development", "performance-marketing", "social-media-marketing", "crm-development", "packaging-design", "ai-video-production"],
     art: { type: "media", key: "proteinTablet" },
+    // RELEASE_DAY (push 24a, SpiderWorks plan 24a-10): the capsule names Furnixr's Shopify store and the Proteinuts online
+    // store in their own cards' words ("Online store", never Shopify, for Proteinuts: D26n); the meta with Furnixr (24a-9)
+    updated: "2026-10-10",
   },
 ];

@@ -2,7 +2,7 @@
 title: "Digital Marketing Cost in Kerala (2026 Price Guide)"
 description: "What digital marketing costs in Kerala in 2026: retainer tiers, what each buys, how ad spend relates to agency fees, and the hidden costs to budget for."
 date: "2026-09-29"
-updated: "2026-10-04"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): Meta's free entry point window corrected to "up to 7 days" (read 10 Oct 2026)
 category: "performance-marketing"
 tags: ["pricing", "digital-marketing", "kerala", "ad-spend", "agency-retainers"]
 keyword: "digital marketing cost in Kerala"
@@ -95,7 +95,7 @@ Social media is where scope varies most. A [social media management retainer](/s
 
 ### What about WhatsApp costs?
 
-Kerala and Gulf buyers reply on WhatsApp, so many campaigns now send people into a chat instead of a form. Budget for it properly. Since 1 July 2025, Meta has charged the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), not per conversation. Marketing templates are always billable. Since 1 October 2026, utility templates sent inside an open customer-service window are billable too, and so are replies to customers once a business number has used its 1,000 free service messages for the month ([Meta's pricing notes](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages) and [FAQ](https://whatsappbusiness.com/resources/faq/), read 4 October 2026). When someone messages you from a click-to-WhatsApp ad, a 72-hour free entry point window opens in which your messages to them are not charged. On top of Meta's charges, most WhatsApp software providers add a monthly platform fee.
+Kerala and Gulf buyers reply on WhatsApp, so many campaigns now send people into a chat instead of a form. Budget for it properly. Since 1 July 2025, Meta has charged the [WhatsApp Business Platform per message](https://developers.facebook.com/docs/whatsapp/pricing/), not per conversation. Marketing templates are always billable. Since 1 October 2026, utility templates sent inside an open customer-service window are billable too, and so are replies to customers once a business number has used its 1,000 free service messages for the month ([Meta's pricing notes](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages) and [FAQ](https://whatsappbusiness.com/resources/faq/), read 4 October 2026). When someone messages you from a click-to-WhatsApp ad and you reply within 24 hours, a free entry point window opens in which your messages to them are not charged; Meta's pricing page says it may remain open for up to 7 days (read 10 October 2026). On top of Meta's charges, most WhatsApp software providers add a monthly platform fee.
 
 ## Why do quotes for the same brief vary so much?
 
@@ -192,3 +192,4 @@ The simplest way to judge a digital marketing quote is to ask for it in four lin
 ## Changelog
 
 - 2026-10-04: WhatsApp costs updated for Meta's 1 October 2026 change: replies inside the customer-service window are charged once a business number has used its 1,000 free service messages for the month, and utility templates sent inside it are charged too.
+- 2026-10-10: The free entry point window corrected: Meta's pricing page (updated 30 September 2026, read 10 October 2026) says it "may remain open for up to 7 days" from your reply, not 72 hours.

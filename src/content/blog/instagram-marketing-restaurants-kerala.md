@@ -2,6 +2,7 @@
 title: "Instagram Marketing for Kerala Restaurants: A Reels Plan"
 description: "A practical Instagram plan for Kerala restaurants and cafés: reels that fill weeknights, food-vlogger collabs done right, and Maps, Swiggy and Zomato in step."
 date: "2026-09-29"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the second paragraph reordered to lead with the restaurant page link (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
 category: "social-and-video"
 tags: ["restaurants", "instagram", "reels", "influencer-marketing", "kerala"]
 keyword: "instagram marketing for restaurants"
@@ -15,7 +16,7 @@ industries: ["restaurants-cafes"]
 
 In Kochi, Kozhikode and Thrissur, a new mandi place or a quiet café by the beach can fill up within a week of [one good reel](/services/social-media-marketing). The pattern is familiar: someone sees a kuzhimanthi platter being broken open on Instagram, shares it with the family WhatsApp group, checks the place on Google Maps, and then either books a table or orders on Swiggy or Zomato.
 
-Most restaurant accounts cover only the first step. They post pretty food photos, get likes from people who will never visit, and wonder why Tuesday is still empty. This plan is how we approach [marketing for restaurants and cafés](/industries/restaurants-cafes): what to post, when, how to turn slow weeknights into covers, how to work with food vloggers, and how to keep every listing a diner checks telling the same story.
+This plan is how we approach [marketing for restaurants and cafés](/industries/restaurants-cafes), because most restaurant accounts cover only the first step: they post pretty food photos, get likes from people who will never visit, and wonder why Tuesday is still empty. It covers what to post, when, how to turn slow weeknights into covers, how to work with food vloggers, and how to keep every listing a diner checks telling the same story.
 
 ## What should a Kerala restaurant post on Instagram?
 
@@ -169,3 +170,7 @@ Both, in sequence. Instagram creates interest, and Google Maps is where diners c
 ## Turn reels into covers
 
 Restaurants that grow through Instagram treat it as a booking channel, not a photo album: reels built around specific reasons to visit, honest partnerships with local creators, and listings that match what the reel promised. If you want a content plan, shoots and a posting rhythm your team can keep up, [talk to us about your restaurant](/contact), or see how our [social media management](/services/social-media-marketing) works.
+
+## Changelog
+
+- 2026-10-10: The second paragraph was reordered so its first sentence links our restaurant marketing page; the advice is unchanged.

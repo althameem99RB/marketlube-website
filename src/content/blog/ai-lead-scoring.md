@@ -2,6 +2,7 @@
 title: "AI Lead Scoring: How It Works and When It Pays Off"
 description: "How AI lead scoring works, the data Dynamics, Salesforce, HubSpot, Zoho and Meta need before it pays off, and a scoring worksheet for Kerala and Gulf teams."
 date: "2026-10-07"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the source signal links our Xale case study
 category: "crm-and-automation"
 tags: ["lead-scoring", "ai", "crm", "predictive-lead-scoring", "lead-management", "real-estate"]
 keyword: "ai lead scoring"
@@ -53,7 +54,7 @@ Our rule of thumb: if every new lead already gets a call on the day it arrives, 
 
 Many scoring guides are written for email-led B2B sales, where opens and webinar sign-ups count. When most conversations happen on WhatsApp and the phone, these are the signals worth recording:
 
-- **Source.** A referral, a walk-in or a Google search usually behaves differently from a Meta instant form filled in by accident. Store the campaign and form on every lead the moment it arrives; Xale, for instance, saves the campaign and form tags on each Meta lead and syncs ad spend daily, so cost per lead stays current. Our post on [building a CRM that scales](/blog/scalable-crm-lessons-xale) explains why the source can't be rebuilt later.
+- **Source.** A referral, a walk-in or a Google search usually behaves differently from a Meta instant form filled in by accident. Store the campaign and form on every lead the moment it arrives; Xale, for instance, saves the campaign and form tags on each Meta lead and syncs ad spend daily, so cost per lead stays current. Our post on [building a CRM that scales](/blog/scalable-crm-lessons-xale) explains why the source can't be rebuilt later, and [our Xale case study](/case-studies/xale) shows the CRM the team behind Marketlube built.
 - **Reply speed, theirs and yours.** A buyer who answers your first WhatsApp message within an hour is a different lead from one who never replies. And leads your team answered slowly will look "cold" in the data even if they weren't.
 - **Form answers.** Budget band, timeline, preferred location, course or intake. Two or three well-chosen questions on the form often tell you more than any behavioural signal.
 - **WhatsApp replies.** A two-way conversation, a request for a floor plan or a fee structure, a voice note: intent you can log.
@@ -135,3 +136,7 @@ It helps when enquiries outnumber the calls your team can make in a day, which h
 ## What to do next
 
 Export last quarter's closed leads with their source, budget, timeline and outcome, and score them with the worksheet above. If the top band holds most of your wins, put the score into your CRM and routing; if not, adjust the weights before anyone relies on it. If you want a second pair of eyes on the numbers, [share the export with us](/contact) and we will tell you whether a score, a better pipeline or simply faster first replies would help you most.
+
+## Changelog
+
+- 2026-10-10: The source signal now links our Xale case study, which shows the CRM the team behind Marketlube built.

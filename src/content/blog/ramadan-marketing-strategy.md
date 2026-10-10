@@ -2,6 +2,7 @@
 title: "Ramadan 2027 Marketing Strategy for GCC Brands"
 description: "A week-by-week Ramadan 2027 plan for GCC brands: expected dates, after-iftar timing, respectful creative, budget weighting and the hand-off to Eid."
 date: "2026-09-29"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the Saudi Arabia link goes to the GCC page (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["ramadan", "gcc", "seasonal-marketing", "uae", "ksa"]
 keyword: "Ramadan marketing strategy"
@@ -112,7 +113,7 @@ For the formats that tend to work in Gulf feeds, from founder-to-camera films to
 | Oman | Instagram, Snapchat, YouTube, WhatsApp | Arabic, with a calmer tone |
 | Bahrain | Instagram, Snapchat, YouTube | Arabic and English |
 
-Saudi Arabia deserves its own plan. DataReportal puts [Snapchat's ad reach in Saudi Arabia at 72.9% of the population](https://datareportal.com/reports/digital-2026-saudi-arabia) in late 2025, far higher than in most markets, so Saudi Ramadan budgets that skip Snapchat miss a large part of the audience. We cover Saudi specifics on our [Riyadh and Saudi Arabia page](/digital-marketing-agency-riyadh).
+Saudi Arabia deserves its own plan. DataReportal puts [Snapchat's ad reach in Saudi Arabia at 72.9% of the population](https://datareportal.com/reports/digital-2026-saudi-arabia) in late 2025, far higher than in most markets, so Saudi Ramadan budgets that skip Snapchat miss a large part of the audience. We cover Saudi specifics on our [GCC page](/digital-marketing-agency-gcc), which covers Saudi Arabia.
 
 ## How should you split your Ramadan budget?
 
@@ -164,3 +165,7 @@ If your customers include Gulf Malayalis or Muslim families at home, yes. Many K
 ## Plan Ramadan 2027 now, not in January
 
 The brands that do well in Ramadan decide their story in November, shoot in December and spend January fine-tuning, not scrambling. If you want a Ramadan and Eid plan built country by country, [talk to us about your Ramadan 2027 campaign](/contact). You can also see how we combine [social media management](/services/social-media-marketing) and [paid campaigns across the GCC](/services/performance-marketing) in one plan.
+
+## Changelog
+
+- 2026-10-10: The Saudi Arabia link now goes to our GCC page, which covers Saudi Arabia; the advice is unchanged.

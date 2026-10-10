@@ -2,6 +2,7 @@
 title: "Real Estate Video Marketing: Reels and Walkthroughs"
 description: "Real estate video marketing for Kerala builders: which reels and walkthroughs sell, a launch shot list, drone rules, K-RERA's QR code and labels for renders."
 date: "2026-10-07"
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the opening names our work for interior and construction firms, with a link
 category: "social-and-video"
 tags: ["real-estate", "video", "reels", "walkthroughs", "rera", "kerala"]
 keyword: "real estate video marketing"
@@ -13,7 +14,7 @@ industries: ["real-estate", "construction-interiors"]
 
 > **Quick answer:** Real estate video marketing works when each video answers one buyer question: what the finished home looks like (walkthroughs), whether construction is on track (site progress), what the area is like (neighbourhood films) and who is behind it (founder and team videos). In Kerala, every video ad for a registered project must show the K-RERA registration number, the K-RERA website and the project's QR code, and from late December 2026 renders of unbuilt homes need a label under ASCI's new guideline.
 
-We make property videos and run the ads behind them as part of our [marketing for Kerala builders and realtors](/industries/real-estate), so this guide draws on that work. The results quoted below carry the labels they have on our case studies: public counts anyone can check, and claims our team reports.
+We make property videos and run the ads behind them as part of our [marketing for Kerala builders and realtors](/industries/real-estate) and for [interior and construction firms](/industries/construction-interiors), so this guide draws on that work. The results quoted below carry the labels they have on our case studies: public counts anyone can check, and claims our team reports.
 
 A family choosing a flat or a villa watches long before it calls: on Instagram at night, on YouTube at the weekend, on WhatsApp when a cousin forwards a reel from Dubai. The builders who win that attention don't post more renders. They show the real place, the real progress and the real numbers.
 
@@ -140,3 +141,7 @@ Under K-RERA's order of 5 November 2024, a registered agent's advert must show t
 ## Film the place, then follow it up
 
 Every partner selling a launch has the same renders. The view, the road in, the progress and the people are yours to film, as long as the registration details travel with every cut. If you'd like help planning the videos and the follow-up for your next project, [tell us about it](/contact), or see how we approach [property videos and location shoots](/services/video-production).
+
+## Changelog
+
+- 2026-10-10: The opening now says we do the same work for interior and construction firms, with a link to that page.

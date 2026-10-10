@@ -1,0 +1,589 @@
+IT SEARCH RESULTS RECORD FOR MARKETLUBE (push 25) - Google India, 9 Oct 2026
+
+=== 1. HOW IT WAS RUN ===
+- NOT signed out. The agent could only use the normal Chrome window, signed in to althameem99@gmail.com (no Incognito, no second profile).
+- To offset that, every search was loaded in Google's "not personalised" view. Each results page showed "These results are not personalised".
+- https://www.google.co.in/ redirects to www.google.com, so the searches ran on www.google.com/search.
+- Location at the foot of every results page: "India - Poovangal, Kozhikode, Kerala - From your device".
+- Search 1 was typed in the box and then switched to not personalised. Searches 2-26 were loaded by URL with the exact query text.
+- Searches 1-13 ran 13:07-13:21 IST, searches 14-26 ran 14:22-14:34 IST, about a minute apart (25 and 26 about 30 seconds apart, at Althameem's request).
+- No CAPTCHA and no "unusual traffic" page appeared.
+- Page 1 held 9 organic results for every search, and 8 for search 26. There was no 10th result to record, so "not in top 10" below means "not on page 1".
+- marketlube.in was not on page 1 and not in the map pack for any of the 26 searches.
+
+Totals across the 26 searches (233 organic results):
+- AI Overview on 17 searches. Map pack on 22. Ads at the top on 3 (searches 4, 14 and 24, one ad each).
+- Page types: firm service or city page 102, directory 45, firm home page 30, list article 22, guide or blog post 18, software product page 12, job site 2, other 2.
+- Domains seen most often: spiderworks.in 9, techbehemoths.com 9, techsoftweb.com 6, mentegoz.com 6, justdial.com 6, noviindus.com 5, progbiz.io 5.
+
+Two side observations (not in the tables or the CSV):
+- Search 1, personalised, 13:05 IST: no AI Overview, same map pack, order noviindus.com, techsoftweb.com, saihasoft.com, designrush.com, spiderworks.in, itzfizz.com, coralbees.com, sortlist.com, orangedice.org. Only 4 of the 9 domains match the not-personalised page.
+- Search 2 on www.google.co.in/search (which did not redirect), 13:08 IST: location "Kochi, Kerala - From your IP address", map pack Planet Logics, Techsoft Web Solutions, Kerala Web Design Company, first five results techsoftweb.com, aneizweb.in, crantia.com, noviindus.com, seeroo.com. A signed-out window without device location would probably be placed in Kochi like this.
+
+=== 2. ONE TABLE PER SEARCH (position | domain | page type) ===
+1. website development company in kerala  [2026-10-09 13:07 IST]
+map pack: yes (arulmjoseph.com; Muhammed Anas | Web Developer in Calicut; Yarddiant), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | iroidtechnologies.com | firm service or city page
+2 | noviindus.com | firm service or city page
+3 | designrush.com | directory
+4 | saihasoft.com | firm service or city page
+5 | digitalvazhi.in | firm service or city page
+6 | crayotech.com | firm service or city page
+7 | phitany.com | list article
+8 | techsoftweb.com | firm home page
+9 | proelementcreatives.com | list article
+
+2. web design company in kerala  [2026-10-09 13:10 IST]
+map pack: yes (arulmjoseph.com; Aneiz Ahmed | Web Designer Calicut, Kerala; Yarddiant), Marketlube in pack: no | AI Overview: no | ads at top: 0 | marketlube.in: not in top 9
+1 | crantia.com | firm service or city page
+2 | aneizweb.in | list article
+3 | techsoftweb.com | firm home page
+4 | noviindus.com | firm service or city page
+5 | oriben.in | firm home page
+6 | seoexpertkiran.in | list article
+7 | mentegoz.com | firm service or city page
+8 | srvinfotech.com | firm service or city page
+9 | techsoftweb.com | list article
+
+3. custom website development company in kerala  [2026-10-09 13:11 IST]
+map pack: yes (Muhammed Anas | Web Developer in Calicut; Yarddiant; arulmjoseph.com), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | spiderworks.in | firm service or city page
+2 | noviindus.com | firm service or city page
+3 | techsoftweb.com | firm home page
+4 | srvinfotech.com | firm service or city page
+5 | mentegoz.com | firm service or city page
+6 | coralbees.com | firm service or city page
+7 | sortlist.com | directory
+8 | orangedice.org | firm home page
+9 | oriben.in | firm home page
+
+4. web design company in calicut  [2026-10-09 13:12 IST]
+map pack: yes (Muhammed Anas | Web Developer in Calicut; Creative Freelance Web Designer Calicut; Shameer TM - Web designer in calicut), Marketlube in pack: no | AI Overview: no | ads at top: 1 | marketlube.in: not in top 9
+1 | justdial.com | directory
+2 | mentegoz.com | firm home page
+3 | seoexpertkiran.in | list article
+4 | calicutwebdesigners.in | firm home page
+5 | idodesigns.in | firm service or city page
+6 | websitevale.com | firm service or city page
+7 | codeneos.com | firm service or city page (contact page)
+8 | skyrazone.com | firm service or city page
+9 | flixweb.in | firm service or city page
+
+5. web design company in kochi  [2026-10-09 13:13 IST]
+map pack: yes (Techsoft Web Solutions; WebCastle Media Pvt Ltd; Phitany Business Solutions Pvt Ltd; Way WeDesign), Marketlube in pack: no | AI Overview: no | ads at top: 0 | marketlube.in: not in top 9
+1 | idodesigns.in | firm home page
+2 | webindiasolutions.com | list article
+3 | techsoftweb.com | firm home page
+4 | webhopers.com | list article
+5 | in.linkedin.com | directory (LinkedIn company page)
+6 | teknoppy.com | firm service or city page
+7 | justdial.com | directory
+8 | orestestech.in | guide or blog post
+9 | phitany.com | firm home page
+
+6. ecommerce website development company in kerala  [2026-10-09 13:14 IST]
+map pack: yes (arulmjoseph.com; Yarddiant; Influocial Digital Marketing Agency), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | webcastletech.com | firm service or city page
+2 | spiderworks.in | firm service or city page
+3 | brahmanet.com | firm service or city page
+4 | planetlogics.com | firm service or city page
+5 | silverhost.in | firm service or city page
+6 | orestestech.in | guide or blog post
+7 | oriben.in | firm service or city page
+8 | ynotinfo.com | guide or blog post
+9 | orangedice.org | firm home page
+
+7. website development cost in kerala  [2026-10-09 13:15 IST]
+map pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | riolabz.com | guide or blog post
+2 | arulmjoseph.com | guide or blog post
+3 | zauca.com | firm service or city page
+4 | reddit.com | other (forum thread)
+5 | aneizweb.in | guide or blog post
+6 | nikhilsoman.in | guide or blog post
+7 | rajeshrnair.com | guide or blog post
+8 | oriben.in | guide or blog post
+9 | adamapps.in | guide or blog post
+
+8. software development company in kerala  [2026-10-09 13:15 IST]
+map pack: yes (Cloud MLM Software; Lilac Infotech | Mobile App Development Company in India; Pixbit Solutions Private Limited), Marketlube in pack: no | AI Overview: no | ads at top: 0 | marketlube.in: not in top 9
+1 | builtin.com | list article
+2 | sortlist.com | directory
+3 | limenzy.com | firm service or city page
+4 | infopark.in | directory (IT park company list)
+5 | spiderworks.in | firm service or city page
+6 | webhopers.com | list article
+7 | fegno.com | firm home page
+8 | f6s.com | directory
+9 | globify.in | firm service or city page
+
+9. custom software development company in kerala  [2026-10-09 13:17 IST]
+map pack: yes (Imagino Solutions Pvt Ltd; Techffodils Technologies LLP; Lilac Infotech | Mobile App Development Company in India), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | brahmanet.com | firm service or city page
+2 | techbehemoths.com | directory
+3 | spiderworks.in | firm service or city page
+4 | tissertechnologies.com | firm service or city page
+5 | builtin.com | list article
+6 | glinfotech.net | firm service or city page
+7 | topdevelopers.co | directory
+8 | techaventure.com | firm service or city page
+9 | ufstechnologies.com | firm service or city page
+
+10. web application development company in kerala  [2026-10-09 13:18 IST]
+map pack: yes (Pixbit Solutions Private Limited; Flybird infotech; Lilac Infotech | Mobile App Development Company in India), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | spiderworks.in | firm service or city page
+2 | sortlist.com | directory
+3 | noviindus.com | firm home page
+4 | srvinfotech.com | firm service or city page
+5 | smartwebin.com | firm home page
+6 | goodfirms.co | directory
+7 | technaureus.com | firm service or city page
+8 | crayotech.com | firm service or city page
+9 | techbehemoths.com | directory
+
+11. software development company in kochi  [2026-10-09 13:19 IST]
+map pack: yes (CANRONE SOFTWARE LLP; SAIHA SOFTWARE TECHNOLOGIES PRIVATE LIMITED; Cynosylix Technology), Marketlube in pack: no | AI Overview: no | ads at top: 0 | marketlube.in: not in top 9
+1 | fegno.com | firm home page
+2 | infopark.in | directory (IT park company list)
+3 | glassdoor.co.in | job site
+4 | spiderworks.in | list article
+5 | smartlounge.online | firm home page
+6 | creuto.com | firm service or city page
+7 | techaptiva.com | firm service or city page
+8 | f6s.com | directory
+9 | revenuebase.ai | directory
+
+12. software company in calicut  [2026-10-09 13:20 IST]
+map pack: yes (Imagino Solutions Pvt Ltd; Welkinwits Technologies LLP; Sesame Technologies Pvt. Ltd.), Marketlube in pack: no | AI Overview: no | ads at top: 0 | marketlube.in: not in top 9
+1 | ulcyberpark.com | directory (IT park company list)
+2 | justdial.com | directory
+3 | calicut-it-company-list.webflow.io | directory
+4 | trycodeinnovations.com | firm home page
+5 | in.linkedin.com | directory (LinkedIn company page)
+6 | mentegoz.com | firm home page
+7 | ambitionbox.com | job site
+8 | techbehemoths.com | directory
+9 | wisbato.com | firm service or city page
+
+13. it company in calicut  [2026-10-09 13:21 IST]
+map pack: yes (Imagino Solutions Pvt Ltd; Sesame Technologies Pvt. Ltd.; Lilac Infotech | Mobile App Development Company in India), Marketlube in pack: no | AI Overview: no | ads at top: 0 | marketlube.in: not in top 9
+1 | calicut-it-company-list.webflow.io | directory
+2 | ulcyberpark.com | directory (IT park company list)
+3 | techbehemoths.com | directory
+4 | mentegoz.com | firm home page
+5 | justdial.com | directory
+6 | lilacinfotech.com | firm home page
+7 | logiolegion.com | list article
+8 | skyrazone.com | firm service or city page
+9 | medium.com | list article
+
+14. custom erp development kerala  [2026-10-09 14:22 IST]
+map pack: yes (Kyle Solutions Private Limited; Hexeam Software Solutions LLP; Techffodils Technologies LLP), Marketlube in pack: no | AI Overview: yes | ads at top: 1 | marketlube.in: not in top 9
+1 | lymdata.com | firm service or city page
+2 | cloudhousetechnologies.com | firm service or city page
+3 | alterai.in | firm service or city page
+4 | invaccs.com | firm service or city page
+5 | ksofttechnologies.com | firm service or city page
+6 | ecerp.in | software product page
+7 | spiralcode.in | guide or blog post
+8 | phitany.com | firm service or city page
+9 | erpdoctor.in | software product page
+
+15. erp software company in kerala  [2026-10-09 14:23 IST]
+map pack: yes (Invaccs Software Technologies Pvt.Ltd.; Trafiq Advanced ERP software; Catalist ERP Software Solutions), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | wahni.io | firm home page
+2 | teambackoffice.com | firm home page
+3 | tabsyst.com | list article
+4 | sagesoftware.co.in | software product page
+5 | ecerp.in | software product page
+6 | spiralcode.in | list article
+7 | progbiz.io | software product page
+8 | techbehemoths.com | directory
+9 | eminentsoft.com | guide or blog post
+
+16. crm development company in kerala  [2026-10-09 14:24 IST]
+map pack: yes (CANRONE SOFTWARE LLP; Techffodils Technologies LLP; Cleverkings Private Limited), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | spiderworks.in | list article
+2 | cloudhousetechnologies.com | firm service or city page
+3 | cearsleg.com | firm service or city page
+4 | eccrm.in | software product page
+5 | zybo.in | firm service or city page
+6 | softloom.com | firm service or city page
+7 | techbehemoths.com | directory
+8 | nestsoft.com | firm service or city page
+9 | altostechnologies.in | firm service or city page
+
+17. crm software kerala  [2026-10-09 14:25 IST]
+map pack: yes (Persuite Plus | Best CRM Software in Kerala; Progbiz CRM - Calicut; Scaleup Business Builder CRM software), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | progbiz.io | software product page
+2 | eccrm.in | software product page
+3 | persuiteplus.com | software product page (product home page)
+4 | sagesoftware.co.in | software product page
+5 | cloudhousetechnologies.com | firm service or city page
+6 | servicecrm.co.in | guide or blog post
+7 | spiderworks.in | list article
+8 | dir.indiamart.com | directory
+9 | techimply.com | directory (software comparison site)
+
+18. ai development company in kerala  [2026-10-09 14:26 IST]
+map pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | designrush.com | directory
+2 | globify.in | firm service or city page
+3 | f6s.com | directory
+4 | drema.in | firm service or city page
+5 | acubeinnovations.com | firm service or city page
+6 | dotcod.in | firm service or city page
+7 | topdevelopers.co | directory
+8 | codoai.in | firm home page
+9 | fixnhour.com | directory
+
+19. ai automation company in kerala  [2026-10-09 14:27 IST]
+map pack: yes (Msquare Automation Solutions; Armino Technologies Pvt Ltd; Hipzone Automation | Gate Automation service in Kerala), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | globify.in | firm service or city page
+2 | voleergo.com | firm service or city page
+3 | designrush.com | directory
+4 | f6s.com | directory
+5 | klikto.in | firm service or city page
+6 | dotcod.in | firm service or city page
+7 | acubeinnovations.com | firm service or city page
+8 | progbiz.io | firm service or city page
+9 | in.linkedin.com | directory (LinkedIn company page)
+
+20. mobile app development company in kerala  [2026-10-09 14:29 IST]
+map pack: yes (AI & Mobile App Development Company | SmartMatrix; Zartek - Mobile and AI App Development Company in India; Noviindus Technologies - Mobile app development company), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | progbiz.io | firm service or city page
+2 | noviindus.com | firm home page
+3 | techasoft.com | list article
+4 | bitwissend.com | firm service or city page
+5 | globify.in | firm service or city page
+6 | webcastletech.com | firm service or city page
+7 | technaureus.com | firm service or city page
+8 | techbehemoths.com | directory
+9 | finlytyx.com | firm service or city page
+
+21. ui ux design company in kerala  [2026-10-09 14:30 IST]
+map pack: yes (Aufait UX; Baloorah - Branding and UX/UI Design Studio; Marvelloux UI/UX Design Studio), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | glinfotech.net | firm service or city page
+2 | neork.com | firm service or city page
+3 | hoztox.com | guide or blog post
+4 | programers.in | firm service or city page
+5 | techbehemoths.com | directory
+6 | acubeinnovations.com | firm service or city page
+7 | progbiz.io | firm service or city page
+8 | proelementcreatives.com | firm service or city page
+9 | sortlist.com | directory
+
+22. web development company in kerala  [2026-10-09 14:31 IST]
+map pack: yes (arulmjoseph.com; Muhammed Anas | Web Developer in Calicut; Yarddiant), Marketlube in pack: no | AI Overview: no | ads at top: 0 | marketlube.in: not in top 9
+1 | spiderworks.in | firm service or city page
+2 | iroidtechnologies.com | firm service or city page
+3 | topdevelopers.co | directory
+4 | techsoftweb.com | firm home page
+5 | coralbees.com | firm service or city page
+6 | designrush.com | directory
+7 | webcastletech.com | firm home page
+8 | crayotech.com | firm service or city page
+9 | proelementcreatives.com | list article
+
+23. erp development company in kerala  [2026-10-09 14:32 IST]
+map pack: yes (Trafiq Advanced ERP software; Catalist ERP Software Solutions; Invaccs Software Technologies Pvt.Ltd.), Marketlube in pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | wahni.io | firm home page
+2 | cloudhousetechnologies.com | firm service or city page
+3 | webcastletech.com | firm service or city page
+4 | atees.in | firm service or city page
+5 | tabsyst.com | list article
+6 | sagesoftware.co.in | software product page
+7 | ecerp.in | software product page
+8 | phitany.com | firm service or city page
+9 | justdial.com | directory
+
+24. software development company in calicut  [2026-10-09 14:33 IST]
+map pack: yes (Lilac Infotech | Mobile App Development Company in India; Imagino Solutions Pvt Ltd; Sesame Technologies Pvt. Ltd.), Marketlube in pack: no | AI Overview: no | ads at top: 1 | marketlube.in: not in top 9
+1 | justdial.com | directory
+2 | wisbato.com | firm service or city page
+3 | sesametechnologies.net | firm home page
+4 | calicut-it-company-list.webflow.io | directory
+5 | techbehemoths.com | directory
+6 | pooncholatechnologies.com | firm service or city page
+7 | mentegoz.com | firm home page
+8 | logiolegion.com | list article
+9 | skyrazone.com | firm service or city page
+
+25. website packages kerala  [2026-10-09 14:34 IST]
+map pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 9
+1 | digitalproductsolutions.in | firm service or city page (pricing page)
+2 | adamapps.in | guide or blog post
+3 | techpullers.com | firm service or city page (pricing page)
+4 | zauca.com | firm service or city page
+5 | arulmjoseph.com | guide or blog post
+6 | webdesigninkerala.in | firm service or city page (pricing page)
+7 | mywebworld.in | firm service or city page (freelancer page)
+8 | rajeshrnair.com | guide or blog post
+9 | apcompinfotech.com | firm service or city page (packages page)
+
+26. website design packages  [2026-10-09 14:34 IST]
+map pack: no | AI Overview: yes | ads at top: 0 | marketlube.in: not in top 8
+1 | webnox.in | firm service or city page (packages page)
+2 | infosolutionsgoa.com | firm service or city page (packages page)
+3 | weblinkindia.net | firm service or city page (packages page)
+4 | pinterest.com | other (image board)
+5 | mandywebdesign.com | firm service or city page (packages page)
+6 | pagetraffic.com | firm service or city page (packages page)
+7 | eminenturetech.com | firm service or city page (packages page)
+8 | elementor.com | guide or blog post
+
+=== 3. GOOGLE TRENDS ===
+Kerala, Web Search, past 5 years (weekly, 3 Oct 2021 to 4 Oct 2026):
+- web design company in calicut: average 0
+- web design company in kerala: average 1
+- web design company in kochi: average 1
+- Rose or fell: cannot be read. All three lines sit at zero with isolated one-week spikes: calicut 93 (week of 10 Oct 2021); kerala 47 (1 May 2022), 58 (21 Aug 2022), 84 (17 Aug 2025); kochi 46 (17 Apr 2022), 100 (22 Feb 2026). 259 to 261 of the 262 weeks are zero for each term.
+India, Web Search, past 5 years, "custom website development":
+- Rising. 226 of 262 weeks are zero, and the non-zero weeks cluster in the last 18 months. Peak 100 in the week of 15 Feb 2026.
+- Average of the weekly values by 52-week block from Oct 2021 (worked out by the agent, not shown by Trends): 2.2, 0, 2.7, 6.2, 25.8.
+
+=== 4. BLOCKERS AND CAVEATS ===
+- Not signed out (see section 1).
+- Chrome stopped responding to the agent from about 13:52 to 14:14 IST. No search was lost.
+- Page types were judged from the result title and URL. No result was opened. The least certain labels: crantia.com (search 2), techaptiva.com (search 11), zauca.com (searches 7 and 25), and the pricing and packages pages in searches 25 and 26, all labelled "firm service or city page".
+- "other" is used for reddit.com (forum thread) and pinterest.com (image board), which fit none of the seven types.
+- The map pack in search 5 listed four businesses, not three.
+- Two extra Google loads were made while settling the method (the two side observations in section 1).
+
+=== PROMPT FOR CLAUDE CODE ===
+Google page-1 record for 26 IT searches, 9 Oct 2026, www.google.com from Poovangal, Kozhikode, signed in but in the "not personalised" view. Page 1 had 9 organic results per search (8 for "website design packages"). marketlube.in was on none of them and in no map pack. One row per organic result:
+
+search,date,time_ist,map_pack,marketlube_in_pack,ai_overview,ads_top,position,domain,page_type,marketlube_position
+website development company in kerala,2026-10-09,13:07,yes,no,yes,0,1,iroidtechnologies.com,firm service or city page,not in top 10
+website development company in kerala,2026-10-09,13:07,yes,no,yes,0,2,noviindus.com,firm service or city page,not in top 10
+website development company in kerala,2026-10-09,13:07,yes,no,yes,0,3,designrush.com,directory,not in top 10
+website development company in kerala,2026-10-09,13:07,yes,no,yes,0,4,saihasoft.com,firm service or city page,not in top 10
+website development company in kerala,2026-10-09,13:07,yes,no,yes,0,5,digitalvazhi.in,firm service or city page,not in top 10
+website development company in kerala,2026-10-09,13:07,yes,no,yes,0,6,crayotech.com,firm service or city page,not in top 10
+website development company in kerala,2026-10-09,13:07,yes,no,yes,0,7,phitany.com,list article,not in top 10
+website development company in kerala,2026-10-09,13:07,yes,no,yes,0,8,techsoftweb.com,firm home page,not in top 10
+website development company in kerala,2026-10-09,13:07,yes,no,yes,0,9,proelementcreatives.com,list article,not in top 10
+web design company in kerala,2026-10-09,13:10,yes,no,no,0,1,crantia.com,firm service or city page,not in top 10
+web design company in kerala,2026-10-09,13:10,yes,no,no,0,2,aneizweb.in,list article,not in top 10
+web design company in kerala,2026-10-09,13:10,yes,no,no,0,3,techsoftweb.com,firm home page,not in top 10
+web design company in kerala,2026-10-09,13:10,yes,no,no,0,4,noviindus.com,firm service or city page,not in top 10
+web design company in kerala,2026-10-09,13:10,yes,no,no,0,5,oriben.in,firm home page,not in top 10
+web design company in kerala,2026-10-09,13:10,yes,no,no,0,6,seoexpertkiran.in,list article,not in top 10
+web design company in kerala,2026-10-09,13:10,yes,no,no,0,7,mentegoz.com,firm service or city page,not in top 10
+web design company in kerala,2026-10-09,13:10,yes,no,no,0,8,srvinfotech.com,firm service or city page,not in top 10
+web design company in kerala,2026-10-09,13:10,yes,no,no,0,9,techsoftweb.com,list article,not in top 10
+custom website development company in kerala,2026-10-09,13:11,yes,no,yes,0,1,spiderworks.in,firm service or city page,not in top 10
+custom website development company in kerala,2026-10-09,13:11,yes,no,yes,0,2,noviindus.com,firm service or city page,not in top 10
+custom website development company in kerala,2026-10-09,13:11,yes,no,yes,0,3,techsoftweb.com,firm home page,not in top 10
+custom website development company in kerala,2026-10-09,13:11,yes,no,yes,0,4,srvinfotech.com,firm service or city page,not in top 10
+custom website development company in kerala,2026-10-09,13:11,yes,no,yes,0,5,mentegoz.com,firm service or city page,not in top 10
+custom website development company in kerala,2026-10-09,13:11,yes,no,yes,0,6,coralbees.com,firm service or city page,not in top 10
+custom website development company in kerala,2026-10-09,13:11,yes,no,yes,0,7,sortlist.com,directory,not in top 10
+custom website development company in kerala,2026-10-09,13:11,yes,no,yes,0,8,orangedice.org,firm home page,not in top 10
+custom website development company in kerala,2026-10-09,13:11,yes,no,yes,0,9,oriben.in,firm home page,not in top 10
+web design company in calicut,2026-10-09,13:12,yes,no,no,1,1,justdial.com,directory,not in top 10
+web design company in calicut,2026-10-09,13:12,yes,no,no,1,2,mentegoz.com,firm home page,not in top 10
+web design company in calicut,2026-10-09,13:12,yes,no,no,1,3,seoexpertkiran.in,list article,not in top 10
+web design company in calicut,2026-10-09,13:12,yes,no,no,1,4,calicutwebdesigners.in,firm home page,not in top 10
+web design company in calicut,2026-10-09,13:12,yes,no,no,1,5,idodesigns.in,firm service or city page,not in top 10
+web design company in calicut,2026-10-09,13:12,yes,no,no,1,6,websitevale.com,firm service or city page,not in top 10
+web design company in calicut,2026-10-09,13:12,yes,no,no,1,7,codeneos.com,firm service or city page,not in top 10
+web design company in calicut,2026-10-09,13:12,yes,no,no,1,8,skyrazone.com,firm service or city page,not in top 10
+web design company in calicut,2026-10-09,13:12,yes,no,no,1,9,flixweb.in,firm service or city page,not in top 10
+web design company in kochi,2026-10-09,13:13,yes,no,no,0,1,idodesigns.in,firm home page,not in top 10
+web design company in kochi,2026-10-09,13:13,yes,no,no,0,2,webindiasolutions.com,list article,not in top 10
+web design company in kochi,2026-10-09,13:13,yes,no,no,0,3,techsoftweb.com,firm home page,not in top 10
+web design company in kochi,2026-10-09,13:13,yes,no,no,0,4,webhopers.com,list article,not in top 10
+web design company in kochi,2026-10-09,13:13,yes,no,no,0,5,in.linkedin.com,directory,not in top 10
+web design company in kochi,2026-10-09,13:13,yes,no,no,0,6,teknoppy.com,firm service or city page,not in top 10
+web design company in kochi,2026-10-09,13:13,yes,no,no,0,7,justdial.com,directory,not in top 10
+web design company in kochi,2026-10-09,13:13,yes,no,no,0,8,orestestech.in,guide or blog post,not in top 10
+web design company in kochi,2026-10-09,13:13,yes,no,no,0,9,phitany.com,firm home page,not in top 10
+ecommerce website development company in kerala,2026-10-09,13:14,yes,no,yes,0,1,webcastletech.com,firm service or city page,not in top 10
+ecommerce website development company in kerala,2026-10-09,13:14,yes,no,yes,0,2,spiderworks.in,firm service or city page,not in top 10
+ecommerce website development company in kerala,2026-10-09,13:14,yes,no,yes,0,3,brahmanet.com,firm service or city page,not in top 10
+ecommerce website development company in kerala,2026-10-09,13:14,yes,no,yes,0,4,planetlogics.com,firm service or city page,not in top 10
+ecommerce website development company in kerala,2026-10-09,13:14,yes,no,yes,0,5,silverhost.in,firm service or city page,not in top 10
+ecommerce website development company in kerala,2026-10-09,13:14,yes,no,yes,0,6,orestestech.in,guide or blog post,not in top 10
+ecommerce website development company in kerala,2026-10-09,13:14,yes,no,yes,0,7,oriben.in,firm service or city page,not in top 10
+ecommerce website development company in kerala,2026-10-09,13:14,yes,no,yes,0,8,ynotinfo.com,guide or blog post,not in top 10
+ecommerce website development company in kerala,2026-10-09,13:14,yes,no,yes,0,9,orangedice.org,firm home page,not in top 10
+website development cost in kerala,2026-10-09,13:15,no,no,yes,0,1,riolabz.com,guide or blog post,not in top 10
+website development cost in kerala,2026-10-09,13:15,no,no,yes,0,2,arulmjoseph.com,guide or blog post,not in top 10
+website development cost in kerala,2026-10-09,13:15,no,no,yes,0,3,zauca.com,firm service or city page,not in top 10
+website development cost in kerala,2026-10-09,13:15,no,no,yes,0,4,reddit.com,other,not in top 10
+website development cost in kerala,2026-10-09,13:15,no,no,yes,0,5,aneizweb.in,guide or blog post,not in top 10
+website development cost in kerala,2026-10-09,13:15,no,no,yes,0,6,nikhilsoman.in,guide or blog post,not in top 10
+website development cost in kerala,2026-10-09,13:15,no,no,yes,0,7,rajeshrnair.com,guide or blog post,not in top 10
+website development cost in kerala,2026-10-09,13:15,no,no,yes,0,8,oriben.in,guide or blog post,not in top 10
+website development cost in kerala,2026-10-09,13:15,no,no,yes,0,9,adamapps.in,guide or blog post,not in top 10
+software development company in kerala,2026-10-09,13:15,yes,no,no,0,1,builtin.com,list article,not in top 10
+software development company in kerala,2026-10-09,13:15,yes,no,no,0,2,sortlist.com,directory,not in top 10
+software development company in kerala,2026-10-09,13:15,yes,no,no,0,3,limenzy.com,firm service or city page,not in top 10
+software development company in kerala,2026-10-09,13:15,yes,no,no,0,4,infopark.in,directory,not in top 10
+software development company in kerala,2026-10-09,13:15,yes,no,no,0,5,spiderworks.in,firm service or city page,not in top 10
+software development company in kerala,2026-10-09,13:15,yes,no,no,0,6,webhopers.com,list article,not in top 10
+software development company in kerala,2026-10-09,13:15,yes,no,no,0,7,fegno.com,firm home page,not in top 10
+software development company in kerala,2026-10-09,13:15,yes,no,no,0,8,f6s.com,directory,not in top 10
+software development company in kerala,2026-10-09,13:15,yes,no,no,0,9,globify.in,firm service or city page,not in top 10
+custom software development company in kerala,2026-10-09,13:17,yes,no,yes,0,1,brahmanet.com,firm service or city page,not in top 10
+custom software development company in kerala,2026-10-09,13:17,yes,no,yes,0,2,techbehemoths.com,directory,not in top 10
+custom software development company in kerala,2026-10-09,13:17,yes,no,yes,0,3,spiderworks.in,firm service or city page,not in top 10
+custom software development company in kerala,2026-10-09,13:17,yes,no,yes,0,4,tissertechnologies.com,firm service or city page,not in top 10
+custom software development company in kerala,2026-10-09,13:17,yes,no,yes,0,5,builtin.com,list article,not in top 10
+custom software development company in kerala,2026-10-09,13:17,yes,no,yes,0,6,glinfotech.net,firm service or city page,not in top 10
+custom software development company in kerala,2026-10-09,13:17,yes,no,yes,0,7,topdevelopers.co,directory,not in top 10
+custom software development company in kerala,2026-10-09,13:17,yes,no,yes,0,8,techaventure.com,firm service or city page,not in top 10
+custom software development company in kerala,2026-10-09,13:17,yes,no,yes,0,9,ufstechnologies.com,firm service or city page,not in top 10
+web application development company in kerala,2026-10-09,13:18,yes,no,yes,0,1,spiderworks.in,firm service or city page,not in top 10
+web application development company in kerala,2026-10-09,13:18,yes,no,yes,0,2,sortlist.com,directory,not in top 10
+web application development company in kerala,2026-10-09,13:18,yes,no,yes,0,3,noviindus.com,firm home page,not in top 10
+web application development company in kerala,2026-10-09,13:18,yes,no,yes,0,4,srvinfotech.com,firm service or city page,not in top 10
+web application development company in kerala,2026-10-09,13:18,yes,no,yes,0,5,smartwebin.com,firm home page,not in top 10
+web application development company in kerala,2026-10-09,13:18,yes,no,yes,0,6,goodfirms.co,directory,not in top 10
+web application development company in kerala,2026-10-09,13:18,yes,no,yes,0,7,technaureus.com,firm service or city page,not in top 10
+web application development company in kerala,2026-10-09,13:18,yes,no,yes,0,8,crayotech.com,firm service or city page,not in top 10
+web application development company in kerala,2026-10-09,13:18,yes,no,yes,0,9,techbehemoths.com,directory,not in top 10
+software development company in kochi,2026-10-09,13:19,yes,no,no,0,1,fegno.com,firm home page,not in top 10
+software development company in kochi,2026-10-09,13:19,yes,no,no,0,2,infopark.in,directory,not in top 10
+software development company in kochi,2026-10-09,13:19,yes,no,no,0,3,glassdoor.co.in,job site,not in top 10
+software development company in kochi,2026-10-09,13:19,yes,no,no,0,4,spiderworks.in,list article,not in top 10
+software development company in kochi,2026-10-09,13:19,yes,no,no,0,5,smartlounge.online,firm home page,not in top 10
+software development company in kochi,2026-10-09,13:19,yes,no,no,0,6,creuto.com,firm service or city page,not in top 10
+software development company in kochi,2026-10-09,13:19,yes,no,no,0,7,techaptiva.com,firm service or city page,not in top 10
+software development company in kochi,2026-10-09,13:19,yes,no,no,0,8,f6s.com,directory,not in top 10
+software development company in kochi,2026-10-09,13:19,yes,no,no,0,9,revenuebase.ai,directory,not in top 10
+software company in calicut,2026-10-09,13:20,yes,no,no,0,1,ulcyberpark.com,directory,not in top 10
+software company in calicut,2026-10-09,13:20,yes,no,no,0,2,justdial.com,directory,not in top 10
+software company in calicut,2026-10-09,13:20,yes,no,no,0,3,calicut-it-company-list.webflow.io,directory,not in top 10
+software company in calicut,2026-10-09,13:20,yes,no,no,0,4,trycodeinnovations.com,firm home page,not in top 10
+software company in calicut,2026-10-09,13:20,yes,no,no,0,5,in.linkedin.com,directory,not in top 10
+software company in calicut,2026-10-09,13:20,yes,no,no,0,6,mentegoz.com,firm home page,not in top 10
+software company in calicut,2026-10-09,13:20,yes,no,no,0,7,ambitionbox.com,job site,not in top 10
+software company in calicut,2026-10-09,13:20,yes,no,no,0,8,techbehemoths.com,directory,not in top 10
+software company in calicut,2026-10-09,13:20,yes,no,no,0,9,wisbato.com,firm service or city page,not in top 10
+it company in calicut,2026-10-09,13:21,yes,no,no,0,1,calicut-it-company-list.webflow.io,directory,not in top 10
+it company in calicut,2026-10-09,13:21,yes,no,no,0,2,ulcyberpark.com,directory,not in top 10
+it company in calicut,2026-10-09,13:21,yes,no,no,0,3,techbehemoths.com,directory,not in top 10
+it company in calicut,2026-10-09,13:21,yes,no,no,0,4,mentegoz.com,firm home page,not in top 10
+it company in calicut,2026-10-09,13:21,yes,no,no,0,5,justdial.com,directory,not in top 10
+it company in calicut,2026-10-09,13:21,yes,no,no,0,6,lilacinfotech.com,firm home page,not in top 10
+it company in calicut,2026-10-09,13:21,yes,no,no,0,7,logiolegion.com,list article,not in top 10
+it company in calicut,2026-10-09,13:21,yes,no,no,0,8,skyrazone.com,firm service or city page,not in top 10
+it company in calicut,2026-10-09,13:21,yes,no,no,0,9,medium.com,list article,not in top 10
+custom erp development kerala,2026-10-09,14:22,yes,no,yes,1,1,lymdata.com,firm service or city page,not in top 10
+custom erp development kerala,2026-10-09,14:22,yes,no,yes,1,2,cloudhousetechnologies.com,firm service or city page,not in top 10
+custom erp development kerala,2026-10-09,14:22,yes,no,yes,1,3,alterai.in,firm service or city page,not in top 10
+custom erp development kerala,2026-10-09,14:22,yes,no,yes,1,4,invaccs.com,firm service or city page,not in top 10
+custom erp development kerala,2026-10-09,14:22,yes,no,yes,1,5,ksofttechnologies.com,firm service or city page,not in top 10
+custom erp development kerala,2026-10-09,14:22,yes,no,yes,1,6,ecerp.in,software product page,not in top 10
+custom erp development kerala,2026-10-09,14:22,yes,no,yes,1,7,spiralcode.in,guide or blog post,not in top 10
+custom erp development kerala,2026-10-09,14:22,yes,no,yes,1,8,phitany.com,firm service or city page,not in top 10
+custom erp development kerala,2026-10-09,14:22,yes,no,yes,1,9,erpdoctor.in,software product page,not in top 10
+erp software company in kerala,2026-10-09,14:23,yes,no,yes,0,1,wahni.io,firm home page,not in top 10
+erp software company in kerala,2026-10-09,14:23,yes,no,yes,0,2,teambackoffice.com,firm home page,not in top 10
+erp software company in kerala,2026-10-09,14:23,yes,no,yes,0,3,tabsyst.com,list article,not in top 10
+erp software company in kerala,2026-10-09,14:23,yes,no,yes,0,4,sagesoftware.co.in,software product page,not in top 10
+erp software company in kerala,2026-10-09,14:23,yes,no,yes,0,5,ecerp.in,software product page,not in top 10
+erp software company in kerala,2026-10-09,14:23,yes,no,yes,0,6,spiralcode.in,list article,not in top 10
+erp software company in kerala,2026-10-09,14:23,yes,no,yes,0,7,progbiz.io,software product page,not in top 10
+erp software company in kerala,2026-10-09,14:23,yes,no,yes,0,8,techbehemoths.com,directory,not in top 10
+erp software company in kerala,2026-10-09,14:23,yes,no,yes,0,9,eminentsoft.com,guide or blog post,not in top 10
+crm development company in kerala,2026-10-09,14:24,yes,no,yes,0,1,spiderworks.in,list article,not in top 10
+crm development company in kerala,2026-10-09,14:24,yes,no,yes,0,2,cloudhousetechnologies.com,firm service or city page,not in top 10
+crm development company in kerala,2026-10-09,14:24,yes,no,yes,0,3,cearsleg.com,firm service or city page,not in top 10
+crm development company in kerala,2026-10-09,14:24,yes,no,yes,0,4,eccrm.in,software product page,not in top 10
+crm development company in kerala,2026-10-09,14:24,yes,no,yes,0,5,zybo.in,firm service or city page,not in top 10
+crm development company in kerala,2026-10-09,14:24,yes,no,yes,0,6,softloom.com,firm service or city page,not in top 10
+crm development company in kerala,2026-10-09,14:24,yes,no,yes,0,7,techbehemoths.com,directory,not in top 10
+crm development company in kerala,2026-10-09,14:24,yes,no,yes,0,8,nestsoft.com,firm service or city page,not in top 10
+crm development company in kerala,2026-10-09,14:24,yes,no,yes,0,9,altostechnologies.in,firm service or city page,not in top 10
+crm software kerala,2026-10-09,14:25,yes,no,yes,0,1,progbiz.io,software product page,not in top 10
+crm software kerala,2026-10-09,14:25,yes,no,yes,0,2,eccrm.in,software product page,not in top 10
+crm software kerala,2026-10-09,14:25,yes,no,yes,0,3,persuiteplus.com,software product page,not in top 10
+crm software kerala,2026-10-09,14:25,yes,no,yes,0,4,sagesoftware.co.in,software product page,not in top 10
+crm software kerala,2026-10-09,14:25,yes,no,yes,0,5,cloudhousetechnologies.com,firm service or city page,not in top 10
+crm software kerala,2026-10-09,14:25,yes,no,yes,0,6,servicecrm.co.in,guide or blog post,not in top 10
+crm software kerala,2026-10-09,14:25,yes,no,yes,0,7,spiderworks.in,list article,not in top 10
+crm software kerala,2026-10-09,14:25,yes,no,yes,0,8,dir.indiamart.com,directory,not in top 10
+crm software kerala,2026-10-09,14:25,yes,no,yes,0,9,techimply.com,directory,not in top 10
+ai development company in kerala,2026-10-09,14:26,no,no,yes,0,1,designrush.com,directory,not in top 10
+ai development company in kerala,2026-10-09,14:26,no,no,yes,0,2,globify.in,firm service or city page,not in top 10
+ai development company in kerala,2026-10-09,14:26,no,no,yes,0,3,f6s.com,directory,not in top 10
+ai development company in kerala,2026-10-09,14:26,no,no,yes,0,4,drema.in,firm service or city page,not in top 10
+ai development company in kerala,2026-10-09,14:26,no,no,yes,0,5,acubeinnovations.com,firm service or city page,not in top 10
+ai development company in kerala,2026-10-09,14:26,no,no,yes,0,6,dotcod.in,firm service or city page,not in top 10
+ai development company in kerala,2026-10-09,14:26,no,no,yes,0,7,topdevelopers.co,directory,not in top 10
+ai development company in kerala,2026-10-09,14:26,no,no,yes,0,8,codoai.in,firm home page,not in top 10
+ai development company in kerala,2026-10-09,14:26,no,no,yes,0,9,fixnhour.com,directory,not in top 10
+ai automation company in kerala,2026-10-09,14:27,yes,no,yes,0,1,globify.in,firm service or city page,not in top 10
+ai automation company in kerala,2026-10-09,14:27,yes,no,yes,0,2,voleergo.com,firm service or city page,not in top 10
+ai automation company in kerala,2026-10-09,14:27,yes,no,yes,0,3,designrush.com,directory,not in top 10
+ai automation company in kerala,2026-10-09,14:27,yes,no,yes,0,4,f6s.com,directory,not in top 10
+ai automation company in kerala,2026-10-09,14:27,yes,no,yes,0,5,klikto.in,firm service or city page,not in top 10
+ai automation company in kerala,2026-10-09,14:27,yes,no,yes,0,6,dotcod.in,firm service or city page,not in top 10
+ai automation company in kerala,2026-10-09,14:27,yes,no,yes,0,7,acubeinnovations.com,firm service or city page,not in top 10
+ai automation company in kerala,2026-10-09,14:27,yes,no,yes,0,8,progbiz.io,firm service or city page,not in top 10
+ai automation company in kerala,2026-10-09,14:27,yes,no,yes,0,9,in.linkedin.com,directory,not in top 10
+mobile app development company in kerala,2026-10-09,14:29,yes,no,yes,0,1,progbiz.io,firm service or city page,not in top 10
+mobile app development company in kerala,2026-10-09,14:29,yes,no,yes,0,2,noviindus.com,firm home page,not in top 10
+mobile app development company in kerala,2026-10-09,14:29,yes,no,yes,0,3,techasoft.com,list article,not in top 10
+mobile app development company in kerala,2026-10-09,14:29,yes,no,yes,0,4,bitwissend.com,firm service or city page,not in top 10
+mobile app development company in kerala,2026-10-09,14:29,yes,no,yes,0,5,globify.in,firm service or city page,not in top 10
+mobile app development company in kerala,2026-10-09,14:29,yes,no,yes,0,6,webcastletech.com,firm service or city page,not in top 10
+mobile app development company in kerala,2026-10-09,14:29,yes,no,yes,0,7,technaureus.com,firm service or city page,not in top 10
+mobile app development company in kerala,2026-10-09,14:29,yes,no,yes,0,8,techbehemoths.com,directory,not in top 10
+mobile app development company in kerala,2026-10-09,14:29,yes,no,yes,0,9,finlytyx.com,firm service or city page,not in top 10
+ui ux design company in kerala,2026-10-09,14:30,yes,no,yes,0,1,glinfotech.net,firm service or city page,not in top 10
+ui ux design company in kerala,2026-10-09,14:30,yes,no,yes,0,2,neork.com,firm service or city page,not in top 10
+ui ux design company in kerala,2026-10-09,14:30,yes,no,yes,0,3,hoztox.com,guide or blog post,not in top 10
+ui ux design company in kerala,2026-10-09,14:30,yes,no,yes,0,4,programers.in,firm service or city page,not in top 10
+ui ux design company in kerala,2026-10-09,14:30,yes,no,yes,0,5,techbehemoths.com,directory,not in top 10
+ui ux design company in kerala,2026-10-09,14:30,yes,no,yes,0,6,acubeinnovations.com,firm service or city page,not in top 10
+ui ux design company in kerala,2026-10-09,14:30,yes,no,yes,0,7,progbiz.io,firm service or city page,not in top 10
+ui ux design company in kerala,2026-10-09,14:30,yes,no,yes,0,8,proelementcreatives.com,firm service or city page,not in top 10
+ui ux design company in kerala,2026-10-09,14:30,yes,no,yes,0,9,sortlist.com,directory,not in top 10
+web development company in kerala,2026-10-09,14:31,yes,no,no,0,1,spiderworks.in,firm service or city page,not in top 10
+web development company in kerala,2026-10-09,14:31,yes,no,no,0,2,iroidtechnologies.com,firm service or city page,not in top 10
+web development company in kerala,2026-10-09,14:31,yes,no,no,0,3,topdevelopers.co,directory,not in top 10
+web development company in kerala,2026-10-09,14:31,yes,no,no,0,4,techsoftweb.com,firm home page,not in top 10
+web development company in kerala,2026-10-09,14:31,yes,no,no,0,5,coralbees.com,firm service or city page,not in top 10
+web development company in kerala,2026-10-09,14:31,yes,no,no,0,6,designrush.com,directory,not in top 10
+web development company in kerala,2026-10-09,14:31,yes,no,no,0,7,webcastletech.com,firm home page,not in top 10
+web development company in kerala,2026-10-09,14:31,yes,no,no,0,8,crayotech.com,firm service or city page,not in top 10
+web development company in kerala,2026-10-09,14:31,yes,no,no,0,9,proelementcreatives.com,list article,not in top 10
+erp development company in kerala,2026-10-09,14:32,yes,no,yes,0,1,wahni.io,firm home page,not in top 10
+erp development company in kerala,2026-10-09,14:32,yes,no,yes,0,2,cloudhousetechnologies.com,firm service or city page,not in top 10
+erp development company in kerala,2026-10-09,14:32,yes,no,yes,0,3,webcastletech.com,firm service or city page,not in top 10
+erp development company in kerala,2026-10-09,14:32,yes,no,yes,0,4,atees.in,firm service or city page,not in top 10
+erp development company in kerala,2026-10-09,14:32,yes,no,yes,0,5,tabsyst.com,list article,not in top 10
+erp development company in kerala,2026-10-09,14:32,yes,no,yes,0,6,sagesoftware.co.in,software product page,not in top 10
+erp development company in kerala,2026-10-09,14:32,yes,no,yes,0,7,ecerp.in,software product page,not in top 10
+erp development company in kerala,2026-10-09,14:32,yes,no,yes,0,8,phitany.com,firm service or city page,not in top 10
+erp development company in kerala,2026-10-09,14:32,yes,no,yes,0,9,justdial.com,directory,not in top 10
+software development company in calicut,2026-10-09,14:33,yes,no,no,1,1,justdial.com,directory,not in top 10
+software development company in calicut,2026-10-09,14:33,yes,no,no,1,2,wisbato.com,firm service or city page,not in top 10
+software development company in calicut,2026-10-09,14:33,yes,no,no,1,3,sesametechnologies.net,firm home page,not in top 10
+software development company in calicut,2026-10-09,14:33,yes,no,no,1,4,calicut-it-company-list.webflow.io,directory,not in top 10
+software development company in calicut,2026-10-09,14:33,yes,no,no,1,5,techbehemoths.com,directory,not in top 10
+software development company in calicut,2026-10-09,14:33,yes,no,no,1,6,pooncholatechnologies.com,firm service or city page,not in top 10
+software development company in calicut,2026-10-09,14:33,yes,no,no,1,7,mentegoz.com,firm home page,not in top 10
+software development company in calicut,2026-10-09,14:33,yes,no,no,1,8,logiolegion.com,list article,not in top 10
+software development company in calicut,2026-10-09,14:33,yes,no,no,1,9,skyrazone.com,firm service or city page,not in top 10
+website packages kerala,2026-10-09,14:34,no,no,yes,0,1,digitalproductsolutions.in,firm service or city page,not in top 10
+website packages kerala,2026-10-09,14:34,no,no,yes,0,2,adamapps.in,guide or blog post,not in top 10
+website packages kerala,2026-10-09,14:34,no,no,yes,0,3,techpullers.com,firm service or city page,not in top 10
+website packages kerala,2026-10-09,14:34,no,no,yes,0,4,zauca.com,firm service or city page,not in top 10
+website packages kerala,2026-10-09,14:34,no,no,yes,0,5,arulmjoseph.com,guide or blog post,not in top 10
+website packages kerala,2026-10-09,14:34,no,no,yes,0,6,webdesigninkerala.in,firm service or city page,not in top 10
+website packages kerala,2026-10-09,14:34,no,no,yes,0,7,mywebworld.in,firm service or city page,not in top 10
+website packages kerala,2026-10-09,14:34,no,no,yes,0,8,rajeshrnair.com,guide or blog post,not in top 10
+website packages kerala,2026-10-09,14:34,no,no,yes,0,9,apcompinfotech.com,firm service or city page,not in top 10
+website design packages,2026-10-09,14:34,no,no,yes,0,1,webnox.in,firm service or city page,not in top 10
+website design packages,2026-10-09,14:34,no,no,yes,0,2,infosolutionsgoa.com,firm service or city page,not in top 10
+website design packages,2026-10-09,14:34,no,no,yes,0,3,weblinkindia.net,firm service or city page,not in top 10
+website design packages,2026-10-09,14:34,no,no,yes,0,4,pinterest.com,other,not in top 10
+website design packages,2026-10-09,14:34,no,no,yes,0,5,mandywebdesign.com,firm service or city page,not in top 10
+website design packages,2026-10-09,14:34,no,no,yes,0,6,pagetraffic.com,firm service or city page,not in top 10
+website design packages,2026-10-09,14:34,no,no,yes,0,7,eminenturetech.com,firm service or city page,not in top 10
+website design packages,2026-10-09,14:34,no,no,yes,0,8,elementor.com,guide or blog post,not in top 10
