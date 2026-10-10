@@ -10,6 +10,8 @@
  *   /ai-videos                        every live AI film (content/ai-videos.ts)
  *   /services/saas-explainer-videos   the Xale product films (content/showcase/saas-videos.ts)
  *   /case-studies/<slug>              chapter films with a `full` copy (Bosq)
+ *   /proposals/<slug>                 the proposal's product tour (a whole silent
+ *                                     film, controls on; src/app/proposals/_lib/proposal-seo.ts)
  * A new page with VideoObject markup builds it here and joins videoPages().
  */
 import "server-only";
@@ -18,6 +20,8 @@ import { aiVideos, FILM_SIZE, isLiveAiVideo, type AiVideo, type AiVideoCategory 
 import { caseStudies, type CaseStudy } from "@/content/case-studies";
 import { services } from "@/content/services";
 import { saasVideos } from "@/content/showcase/saas-videos";
+import { proposalPath, proposals } from "@/content/proposals";
+import { proposalVideoObject } from "@/app/proposals/_lib/proposal-seo";
 import { isIndexablePath } from "@/lib/indexable";
 import { hostedVideoJsonLd, isoDate, ORG_ID, SITE_URL } from "@/lib/seo";
 
@@ -177,6 +181,11 @@ export function videoPages(): VideoPage[] {
     ...caseStudies.map((cs) => {
       const path = `/case-studies/${cs.slug}`;
       return { path, videos: caseStudyVideoObjects(cs, path) };
+    }),
+    // each proposal's tour, the same node its page states (undefined without a readable date: no entry)
+    ...proposals.map((p) => {
+      const tour = proposalVideoObject(p);
+      return { path: proposalPath(p.slug), videos: tour ? [tour] : [] };
     }),
   ].filter((p) => p.videos.length > 0);
 }

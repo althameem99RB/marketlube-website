@@ -1,0 +1,170 @@
+/**
+ * Proposal pages' SEO, built ONCE for every place that states it: the page's
+ * metadata and JSON-LD (src/app/proposals/[slug]/page.tsx), the sitemap
+ * registry's lastmod (src/lib/indexable.ts) and the video sitemap
+ * (src/lib/video-objects.ts), so a date, a price or the tour's details are
+ * the same values everywhere (docs/research/proposals-2026-10-10/plan.md §3).
+ *
+ * JSON-LD (plan §3, SEO-PRACTICES §5.4): a Service from the Organization
+ * with one Offer, the proposal's total in its own currency (INR 2,50,000 →
+ * price "250000", priceCurrency "INR"), valid until the proposal's date; a
+ * VideoObject for the product tour, a whole silent film the page plays in
+ * full with its controls (contentUrl, thumbnailUrl, duration, uploadDate:
+ * the day the proposal went public, never invented). The BreadcrumbList
+ * comes from the page's crumbs. No FAQPage: the answers are about our own
+ * price and offer (PRACTICES §3: never pitch markup). Never Product,
+ * AggregateRating or Review.
+ *
+ * Pure functions over the content (no "server-only"), so the tests load
+ * them under node --experimental-strip-types.
+ */
+import type { Metadata } from "next";
+import type { Proposal } from "@/content/proposals/types";
+import { proposalPath } from "@/content/proposals";
+import { pageUrl } from "@/lib/page-url";
+import { buildMetadata, isoDate, isoDuration, ORG_ID } from "@/lib/seo";
+import type { VideoObjectNode } from "@/lib/video-objects";
+
+const CONTEXT = "https://schema.org";
+const SUFFIX = " | Marketlube";
+const TITLE_MAX = 60;
+
+/* ———————————————— reading the content's plain-English values ———————————————— */
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+function month(name: string): number {
+  const n = name.toLowerCase().replace(/\.$/, "");
+  return n.length >= 3 ? MONTHS.findIndex((m) => m.startsWith(n)) + 1 : 0;
+}
+
+function ymd(y: string, m: number, d: string): string | undefined {
+  const day = Number(d);
+  if (m < 1 || m > 12 || day < 1 || day > 31) return undefined;
+  return `${y}-${String(m).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+/** A day as people write it ("10 October 2026", "October 10, 2026", "10 Oct 2026") or ISO, as "2026-10-10" */
+export function isoDay(text: string): string | undefined {
+  const t = text.trim();
+  let m = /^(\d{4})-(\d{2})-(\d{2})\b/.exec(t);
+  if (m) return ymd(m[1], Number(m[2]), m[3]);
+  m = /^(\d{1,2})\s+([A-Za-z]+\.?),?\s+(\d{4})$/.exec(t);
+  if (m) return ymd(m[3], month(m[2]), m[1]);
+  m = /^([A-Za-z]+\.?)\s+(\d{1,2}),?\s+(\d{4})$/.exec(t);
+  if (m) return ymd(m[3], month(m[1]), m[2]);
+  return undefined;
+}
+
+/** The tour's length in seconds, from ISO 8601 ("PT48S", "PT1M5S"), "0:48", or words ("48 seconds", "1 minute 5 seconds") */
+export function durationSeconds(text: string): number | undefined {
+  const t = text.trim();
+  let m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/i.exec(t);
+  if (m && t.length > 2) return Math.round(Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Number(m[3] ?? 0)) || undefined;
+  m = /^(\d+):([0-5]\d)$/.exec(t);
+  if (m) return Number(m[1]) * 60 + Number(m[2]) || undefined;
+  const min = /(\d+)\s*(?:minutes?|mins?)\b/i.exec(t);
+  const sec = /(\d+)\s*(?:seconds?|secs?)\b/i.exec(t);
+  if (min || sec) return Number(min?.[1] ?? 0) * 60 + Number(sec?.[1] ?? 0) || undefined;
+  return undefined;
+}
+
+/** 48 → "48 seconds", 65 → "1 minute 5 seconds", 120 → "2 minutes" */
+export function durationWords(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  const part = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+  return [m ? part(m, "minute") : "", s || !m ? part(s, "second") : ""].filter(Boolean).join(" ");
+}
+
+/** The first amount in a price line ("INR 2,50,000" → 250000, "₹1.2 lakh" → 120000) */
+export function parseAmount(text: string): number | undefined {
+  const m = /\d[\d,]*(?:\.\d+)?/.exec(text);
+  if (!m) return undefined;
+  const n = Number(m[0].replace(/,/g, ""));
+  const tail = text.slice(m.index + m[0].length);
+  const mult = /^\s*lakhs?\b/i.test(tail) ? 1e5 : /^\s*(?:crores?|cr)\b/i.test(tail) ? 1e7 : 1;
+  return Number.isFinite(n) && n > 0 ? Math.round(n * mult) : undefined;
+}
+
+/** The currency a price line is written in (rupees unless it names another) */
+export function currencyOf(text: string): string {
+  const m = /\b(KWD|AED|QAR|SAR|OMR|BHD|USD)\b/.exec(text);
+  return m ? m[1] : "INR";
+}
+
+/* ———————————————— metadata ———————————————— */
+
+/** The page's metadata: its own title (absolute when " | Marketlube" would pass 60), canonical, share card, keywords */
+export function proposalMetadata(p: Proposal): Metadata {
+  return {
+    ...buildMetadata({
+      title: p.title,
+      description: p.metaDescription,
+      path: proposalPath(p.slug),
+      absoluteTitle: p.title.length + SUFFIX.length > TITLE_MAX,
+    }),
+    keywords: p.keywords,
+  };
+}
+
+/* ———————————————— JSON-LD ———————————————— */
+
+const abs = (path: string) => (/^https?:\/\//.test(path) ? path : pageUrl(path));
+
+/** The tour as a VideoObject (the page's JSON-LD and its video sitemap entry); undefined without a readable date */
+export function proposalVideoObject(p: Proposal): VideoObjectNode | undefined {
+  const day = isoDay(p.date);
+  if (!day || !p.tour?.src || !p.tour.poster) return undefined;
+  const sec = durationSeconds(p.tour.duration);
+  return {
+    "@context": CONTEXT,
+    "@type": "VideoObject",
+    "@id": `${pageUrl(proposalPath(p.slug))}#tour`,
+    // a name for video search: the product and the proposal's main phrase (its first keyword), not the section
+    // heading ("Take the 36-second tour"), which says nothing on its own
+    name: p.keywords[0] ? `${p.productName} tour: ${p.keywords[0]}` : `${p.productName} tour`,
+    description: p.tour.caption,
+    thumbnailUrl: abs(p.tour.poster),
+    contentUrl: abs(p.tour.src),
+    uploadDate: isoDate(day),
+    ...(sec ? { duration: isoDuration(sec) } : {}),
+    inLanguage: "en",
+    creator: { "@id": ORG_ID },
+  };
+}
+
+/** The proposal as a Service from Marketlube, with its total as one Offer (the visible #price block prints the same figure) */
+export function proposalServiceJsonLd(p: Proposal) {
+  const url = pageUrl(proposalPath(p.slug));
+  const price = parseAmount(p.price.total);
+  const until = isoDay(p.validUntil);
+  const tour = proposalVideoObject(p);
+  return {
+    "@context": CONTEXT,
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: `${p.productName}: ${p.h1}`,
+    serviceType: p.h1,
+    description: p.metaDescription,
+    url,
+    provider: { "@id": ORG_ID },
+    audience: { "@type": "BusinessAudience", audienceType: p.preparedFor },
+    ...(tour ? { subjectOf: { "@id": tour["@id"] } } : {}),
+    ...(price
+      ? {
+          offers: {
+            "@type": "Offer",
+            "@id": `${url}#offer`,
+            name: `${p.productName}, the whole project`,
+            description: p.price.includes,
+            url: `${url}#price`,
+            price: String(price),
+            priceCurrency: currencyOf(p.price.total),
+            ...(until ? { priceValidUntil: until } : {}),
+            seller: { "@id": ORG_ID },
+          },
+        }
+      : {}),
+  };
+}

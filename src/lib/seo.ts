@@ -49,11 +49,12 @@ export const DEFAULT_OG_IMAGE = {
  * app/industries/[slug], app/industries/[slug]/[segment] (the buyer pages,
  * push 23), app/digital-marketing-agency-{kerala,kochi,dubai,gcc,riyadh,
  * qatar}, app/web-design-company-calicut (the city-service page, 7 Oct
- * 2026), app/pricing (push 25). A path matched here without a file would
- * lose og:image; the SEO lint fails any page without one.
+ * 2026), app/pricing (push 25), app/proposals/[slug] (the proposals, 10 Oct
+ * 2026). A path matched here without a file would lose og:image; the SEO
+ * lint fails any page without one.
  */
 const SEGMENT_OG =
-  /^\/(?:blog|services|industries)\/[^/]+$|^\/industries\/[^/]+\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$|^\/web-design-company-calicut$|^\/pricing$/;
+  /^\/(?:blog|services|industries|proposals)\/[^/]+$|^\/industries\/[^/]+\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$|^\/web-design-company-calicut$|^\/pricing$/;
 
 export function hasSegmentOgImage(path: string) {
   return SEGMENT_OG.test(path);

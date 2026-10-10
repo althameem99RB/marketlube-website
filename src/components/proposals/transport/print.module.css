@@ -1,0 +1,128 @@
+/*
+ * TransportScreensPrint: A4 sheets, two screens each, on white paper.
+ * Every sheet starts a new page and needs about 150 x 240 mm, so it fits an
+ * A4 page with margins up to 20 mm. Sizes in mm.
+ */
+
+.root {
+  color: #101828;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media screen {
+  .root:not([data-on-screen]) {
+    display: none;
+  }
+  .root[data-on-screen] {
+    display: flex;
+    flex-direction: column;
+    gap: 12mm;
+    background: transparent;
+  }
+  .root[data-on-screen] .sheet {
+    width: 170mm;
+    min-height: 257mm;
+    padding: 10mm;
+    margin-inline: auto;
+    border-radius: 4px;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8mm;
+  background: #fff;
+  break-before: page;
+  page-break-before: always;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.heading {
+  margin: 0 0 2mm;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #101828;
+}
+
+.desk {
+  margin: 0 auto;
+  width: 150mm;
+  break-inside: avoid;
+}
+
+.phone {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 70mm;
+  break-inside: avoid;
+}
+.phone .phoneBox {
+  width: 62mm;
+}
+.phone .cap {
+  text-align: center;
+  align-items: center;
+}
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: 12mm;
+  padding-top: 2mm;
+}
+
+.phoneBeside {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 12mm;
+  width: 150mm;
+  break-inside: avoid;
+}
+.phoneBeside .phoneBox {
+  width: 48mm;
+  flex: none;
+}
+.phoneBeside .cap {
+  max-width: 78mm;
+}
+
+.cap {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+  margin-top: 3mm;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+.sample {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3448e8;
+}
+.title {
+  font-size: 11pt;
+  font-weight: 600;
+  color: #101828;
+}
+.role {
+  margin-left: 2mm;
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: #667085;
+}
+.text {
+  font-size: 9pt;
+  line-height: 1.45;
+  color: #475467;
+}

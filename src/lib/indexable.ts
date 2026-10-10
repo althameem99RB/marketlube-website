@@ -18,6 +18,7 @@ import { caseStudies } from "@/content/case-studies";
 import { brandStudies, brandStudyPath } from "@/content/brand-studies";
 import { aiVideosLive } from "@/content/ai-videos";
 import { authors, blogCategories } from "@/content/site";
+import { proposalHubIndexable, proposalPath, proposals } from "@/content/proposals";
 import { getAllPosts } from "@/lib/blog";
 import {
   brandStudyIndexable,
@@ -31,8 +32,9 @@ import {
 } from "@/lib/gates";
 import { newest, type SitemapEntry } from "@/lib/sitemap";
 import { personPageIndexable } from "@/app/people/_lib/profile";
+import { isoDay } from "@/app/proposals/_lib/proposal-seo";
 
-export const SITEMAP_GROUPS = ["pages", "services", "industries", "locations", "work", "case-studies", "blog"] as const;
+export const SITEMAP_GROUPS = ["pages", "services", "industries", "locations", "work", "case-studies", "blog", "proposals"] as const;
 export type SitemapGroup = (typeof SITEMAP_GROUPS)[number];
 
 export interface IndexableUrl extends SitemapEntry {
@@ -123,7 +125,16 @@ export function indexableUrls(): IndexableUrl[] {
     }),
   ];
 
-  return [...pages, ...serviceUrls, ...industryUrls, ...locationUrls, ...workUrls, ...caseUrls, ...blogUrls];
+  // the proposals (10 Oct 2026, docs/research/proposals-2026-10-10/plan.md): each proposal page, lastmod its own date
+  // (the day it went public); the hub only once it lists PROPOSAL_HUB_MIN proposals (until then it is noindex)
+  const proposalUrls: IndexableUrl[] = [
+    ...(proposalHubIndexable()
+      ? [{ path: "/proposals", group: "proposals" as const, lastmod: newest(proposals.map((p) => isoDay(p.date))) }]
+      : []),
+    ...proposals.map((p) => ({ path: proposalPath(p.slug), group: "proposals" as const, lastmod: isoDay(p.date) })),
+  ];
+
+  return [...pages, ...serviceUrls, ...industryUrls, ...locationUrls, ...workUrls, ...caseUrls, ...blogUrls, ...proposalUrls];
 }
 
 export function indexableUrlsIn(group: SitemapGroup): IndexableUrl[] {

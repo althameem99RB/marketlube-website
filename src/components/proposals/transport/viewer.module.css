@@ -1,0 +1,328 @@
+/*
+ * TransportScreens on Marketlube's dark page: role chips, screen tabs, a
+ * solid navy panel with the device frame, the caption and Previous / Next.
+ * The panel's aspect ratio is fixed per width (container query), so nothing
+ * below it moves when the screen changes.
+ */
+
+.root {
+  container: sdviewer / inline-size;
+  color: var(--color-fg);
+}
+
+/* ———————— Role chips ———————— */
+.roles {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  margin: -4px;
+}
+.roles::-webkit-scrollbar {
+  display: none;
+}
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  height: 2.75rem;
+  padding: 0 1.125rem 0 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-2);
+  background: transparent;
+  color: var(--color-fg-2);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--hover-ease), color 150ms var(--hover-ease), border-color 150ms var(--hover-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .role:hover {
+    border-color: var(--color-line-3);
+    color: var(--color-fg);
+  }
+}
+.role[aria-selected="true"] {
+  background: var(--color-fg);
+  border-color: var(--color-fg);
+  color: var(--color-bg);
+}
+.roleIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+/* ———————— Screen tabs ———————— */
+.panel {
+  margin-top: 0.875rem;
+}
+.subs {
+  display: flex;
+  gap: 0.25rem;
+  min-height: 2.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  margin: -4px;
+}
+.subs::-webkit-scrollbar {
+  display: none;
+}
+.sub {
+  flex: none;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-fg-3);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--hover-ease), color 150ms var(--hover-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sub:hover {
+    color: var(--color-fg);
+  }
+}
+.sub[aria-selected="true"] {
+  background: var(--color-surface-3);
+  color: var(--color-fg);
+}
+
+/* ———————— Panel and frames ———————— */
+.figure {
+  margin: 0.75rem 0 0;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 10.6;
+  border-radius: var(--radius-panel, 12px);
+  background: #111833;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  animation: layerIn 300ms var(--ease-out-quint, ease-out) both;
+}
+.layer[data-out] {
+  animation: layerOut 240ms ease both;
+  pointer-events: none;
+}
+@keyframes layerIn {
+  from {
+    opacity: 0;
+    transform: scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes layerOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Desktop frame: fills the panel's width, centred */
+.pan {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 4%;
+}
+.deskBox {
+  width: 100%;
+}
+
+/* Phone frame: fits the panel's height, a short note on each side */
+.phoneLayout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: 3.2% 6%;
+}
+.phoneBox {
+  height: 100%;
+  aspect-ratio: 414 / 868;
+}
+.phoneBox > div {
+  width: 100%;
+}
+.note {
+  max-width: 15rem;
+  font-size: clamp(0.875rem, 0.6rem + 0.6vw, 1.0625rem);
+  line-height: 1.45;
+  color: var(--color-fg-2);
+}
+.note:first-child {
+  justify-self: end;
+  text-align: right;
+}
+
+.panHint {
+  display: none;
+}
+
+/* ———————— Caption and Previous / Next ———————— */
+.caption {
+  display: grid;
+  margin-top: 1rem;
+}
+.capItem {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  visibility: hidden;
+}
+.capItem[data-on] {
+  visibility: visible;
+}
+.sample {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-blue-300);
+}
+.capTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-fg);
+}
+.capText {
+  max-width: 44rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-fg-2);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.navBtn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-line-2);
+  background: transparent;
+  color: var(--color-fg);
+  cursor: pointer;
+  transition: background-color 150ms var(--hover-ease), border-color 150ms var(--hover-ease);
+}
+.navBtn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .navBtn:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-line-3);
+  }
+}
+.count {
+  min-width: 4.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fg-3);
+}
+
+/* ———————— Narrow (phones): a portrait panel ———————— */
+@container sdviewer (max-width: 639px) {
+  .stage {
+    aspect-ratio: 2 / 3;
+    touch-action: auto;
+  }
+  .phoneLayout {
+    grid-template-columns: auto;
+    justify-content: center;
+    padding: 5% 0;
+  }
+  .note {
+    display: none;
+  }
+  /* An office screen at a readable size: as tall as the panel, panned sideways */
+  .pan {
+    display: flex;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pan::-webkit-scrollbar {
+    display: none;
+  }
+  .deskBox {
+    flex: none;
+    display: flex;
+    width: auto;
+    height: 100%;
+    padding: 20px 20px 56px;
+  }
+  .deskBox > div {
+    flex: none;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1280 / 800;
+  }
+  .panHint {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #101828;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .panHint[data-hide] {
+    opacity: 0;
+  }
+  .panHintIcon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media print {
+  .root {
+    display: none;
+  }
+}

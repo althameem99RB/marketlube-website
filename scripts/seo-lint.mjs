@@ -305,6 +305,10 @@ const ROW_ALLOW = [
   [/^\/case-studies(\/branding)?(\/[^/]+)?$/, "proof page: '[client] case study' long tail (KEYWORDS §1.1)"],
   [/^\/industries$/, "industries hub (navigational)"],
   [/^\/work\/[^/]+$/, "client + deliverable long tail via /work/{slug} (KEYWORDS §1.1)"],
+  // the proposals (10 Oct 2026, docs/research/proposals-2026-10-10/plan.md §3): each page targets its own
+  // solution + place long tail through its content file's title and slug (src/content/proposals/<slug>.ts)
+  [/^\/proposals\/[^/]+$/, "proposal page: its solution + place long tail, from its content file (proposals plan §3)"],
+  [/^\/proposals$/, "proposals hub: noindex until it lists 3 proposals (proposals plan §1)"],
 ];
 const rowAllowed = (p) => ROW_ALLOW.find(([re]) => re.test(p));
 
@@ -1377,6 +1381,10 @@ for (const slug of scheduledSlugs) {
  * the Calicut page and posts B11, N3, W9, A2 and IT1 to IT3 is one of our prices (src/content/prices.ts,
  * its add-ons, a service's own pack). A "from X to Y" range is skipped. PRICE_ALLOW lists, per page, the
  * figures it quotes from others (market ranges and sellers' prices), each with why.
+ * The proposals (/proposals/<slug>) are exempt, and only they: each prints one client's quote for one
+ * scope (INR 2,50,000 for the Kuwait transport system), never a list price, so it is never held to
+ * prices.ts (IT.pricePagePath excludes them by name, IT.isClientQuotePath; scripts/proposals.test.mjs
+ * proves the service pages, /pricing and the Calicut page are still checked).
  */
 const PRICE_ALLOW = {
   // packaging's planning range for bilingual GCC packs ("typically start from AED 2,500 per SKU"): not an IT price

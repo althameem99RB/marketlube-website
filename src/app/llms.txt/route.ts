@@ -13,6 +13,11 @@
  * Push 25: an "IT prices" block, one "from" price per IT service from
  * src/content/prices.ts (LEAD_PRICE, in rupees and dirhams) under the link
  * to /pricing, listed while /pricing is in the registry.
+ *
+ * Proposals (10 Oct 2026, docs/research/proposals-2026-10-10/plan.md): each
+ * published proposal in the registry (src/content/proposals) with its
+ * product, the buyer as the page words it (never named) and its price; the
+ * /proposals hub only once it is indexable (3 proposals).
  */
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
@@ -25,6 +30,7 @@ import { realProjects } from "@/content/projects/real";
 import { caseStudies } from "@/content/case-studies";
 import { brandStudies, brandStudyPath } from "@/content/brand-studies";
 import { realStores } from "@/content/showcase/ecommerce";
+import { proposalPath, proposals } from "@/content/proposals";
 import { getAllPosts } from "@/lib/blog";
 import { indexableUrls } from "@/lib/indexable";
 import { SITE_URL } from "@/lib/seo";
@@ -132,6 +138,21 @@ export function GET() {
         ]
       : []),
   ];
+  // each proposal while its page is indexable: what it is, for whom, and its price as the page prints it
+  const proposalLines = [
+    ...(ok("/proposals")
+      ? [link("Proposals", "/proposals", "Software proposals with the scope, sample screens, timeline and price. Buyers are never named.")]
+      : []),
+    ...proposals
+      .filter((p) => ok(proposalPath(p.slug)))
+      .map((p) =>
+        link(
+          `${p.productName}: ${p.h1}`,
+          proposalPath(p.slug),
+          `${p.subtitle}: what the buyer asked for, sample screens with made-up data, the timeline and the price (${p.price.total} in total, prepared ${p.date}).`,
+        ),
+      ),
+  ];
   const posts = getAllPosts().filter((p) => ok(`/blog/${p.slug}`));
   const topPosts = [...posts.filter((p) => p.featured), ...posts.filter((p) => !p.featured)]
     .slice(0, 8)
@@ -208,7 +229,15 @@ ${brandLines.join("\n")}
 ${link("Portfolio", "/work", "Websites, CRMs, brands, packaging, social and video work for clients in India and the Gulf.")}
 ${[...showcaseLines, ...workLines].join("\n")}
 
-## Insights
+${
+  proposalLines.length
+    ? `## Proposals
+
+${proposalLines.join("\n")}
+
+`
+    : ""
+}## Insights
 
 ${link("Blog", "/blog", "Marketing guides and playbooks for India and Gulf brands.")}
 ${topPosts.join("\n")}

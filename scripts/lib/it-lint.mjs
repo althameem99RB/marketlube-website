@@ -56,8 +56,15 @@ export const PRICE_POSTS = [
   "odoo-pricing-india",
 ];
 
-/** The pages whose "from" figures the price check reads: every service page, /pricing and the Calicut page */
-export const pricePagePath = (p) => /^\/services\/[^/]+$/.test(p) || p === "/pricing" || p === "/web-design-company-calicut";
+/**
+ * A proposal page (/proposals/<slug>, 10 Oct 2026): one client's quote for one scope, never a list price, so the
+ * price check never reads it, whatever the list of price pages becomes. The exemption is for these pages only.
+ */
+export const isClientQuotePath = (p) => /^\/proposals(?:\/|$)/.test(p);
+
+/** The pages whose "from" figures the price check reads: every service page, /pricing and the Calicut page (never a proposal) */
+export const pricePagePath = (p) =>
+  !isClientQuotePath(p) && (/^\/services\/[^/]+$/.test(p) || p === "/pricing" || p === "/web-design-company-calicut");
 
 /* ———————————————— text ———————————————— */
 

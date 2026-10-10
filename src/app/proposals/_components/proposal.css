@@ -1,0 +1,234 @@
+/*
+ * Proposal pages (src/app/proposals/[slug]): the print layout, which is also
+ * the PDF (scripts/proposal-pdf.mjs prints the page with print media, A4,
+ * backgrounds on, page numbers in its footer).
+ *
+ * Every rule is scoped to [data-proposal] (or :root:has([data-proposal])),
+ * because a stylesheet a route loads stays in the document after a
+ * client-side navigation: no other page's print changes.
+ *
+ * - The site's chrome is hidden: header, footer, the floating WhatsApp
+ *   button, the skip link and the cookie banner.
+ * - A light document: the site's colour tokens flip to ink on white inside
+ *   the proposal, so every text-fg / border-line / bg-surface utility
+ *   follows; the flat colour blocks (lime, cream, sun, cyan, indigo) keep
+ *   their colours and print as they are (print-color-adjust: exact).
+ * - The header is the cover page: a solid ink block with the logo, the H1
+ *   and the lime cover card, then a page break.
+ * - [data-print-break] starts a major section on a new page; .pp-keep keeps
+ *   a card whole; .pp-screen-only (the video, the interactive screens, the
+ *   header's buttons) and .pp-print-only (the lime "Watch the tour at ..."
+ *   block, the static screens) swap.
+ * - Motion off: every element prints in its final state.
+ * The @page margins match the PDF script's, so both print the same pages.
+ */
+
+/* screen: the print-only blocks stay out */
+[data-proposal] .pp-print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm 20mm;
+  }
+
+  :root:has([data-proposal]) {
+    font-size: 13.5px;
+    color-scheme: light;
+    background: #fff !important;
+  }
+  :root:has([data-proposal]) body {
+    background: #fff !important;
+    color: #0b0d12;
+  }
+
+  /* the site's chrome */
+  :root:has([data-proposal])
+    :is([data-site-header], [data-site-footer], [data-wa-pill], [data-skip-link], section[aria-label="Cookie choice"]) {
+    display: none !important;
+  }
+
+  /* a light document: the site's tokens, flipped */
+  [data-proposal] {
+    --color-fg: #0b0d12;
+    --color-fg-2: #30364a;
+    --color-fg-3: #5a6180;
+    --color-fg-4: #8189a6;
+    --color-line: rgb(11 13 18 / 0.14);
+    --color-line-2: rgb(11 13 18 / 0.2);
+    --color-line-3: rgb(11 13 18 / 0.3);
+    --color-surface-1: #f4f5f8;
+    --color-surface-2: #e8eaf0;
+    --color-blue-300: #1433d6;
+    color: var(--color-fg);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  [data-proposal] *,
+  [data-proposal] *::before,
+  [data-proposal] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* the page box is the frame: no gutters, tighter rhythm, print-sized type (rem follows the root's 13.5 px) */
+  [data-proposal] .container-x {
+    max-width: none;
+    padding-inline: 0;
+  }
+  [data-proposal] .pp-section {
+    padding-block: 5mm;
+  }
+  [data-proposal] .pp-rule {
+    padding-top: 5mm;
+  }
+  [data-proposal] .text-h2 {
+    font-size: 1.85rem;
+  }
+  [data-proposal] .text-lead {
+    font-size: 1.1rem;
+  }
+
+  /* pages */
+  [data-proposal] [data-print-break] {
+    break-before: page;
+  }
+  [data-proposal] [data-print-break] > .pp-rule {
+    border-top: 0;
+    padding-top: 0;
+  }
+  [data-proposal] .pp-keep {
+    break-inside: avoid;
+  }
+  /* a section's heading never ends a page: its heading block and content are plain blocks in print */
+  [data-proposal] .pp-section-grid {
+    display: block;
+  }
+  [data-proposal] .pp-section-grid > * + * {
+    margin-top: 5mm;
+  }
+  [data-proposal] .pp-section-head {
+    break-after: avoid;
+  }
+  /* denser on paper: the needs as three columns (number, asked for, you get), cards three across */
+  [data-proposal] .pp-need {
+    grid-template-columns: 2.25rem minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 6mm;
+    padding-block: 4mm;
+  }
+  [data-proposal] .pp-need-get {
+    grid-column-start: 3;
+  }
+  [data-proposal] .pp-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* the static screens' sheets (two screens to an A4 page) leave room for the section's heading on the first */
+  [data-proposal] .pp-screens-print {
+    zoom: 0.9;
+  }
+  /* each sheet starts a page, but the first follows its heading on the section's own new page (else the heading sat alone) */
+  [data-proposal] .pp-screens-print > div > section:first-child {
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+  /* a sheet that opens with a desktop frame: its 0.3 mm hairline ring (a box-shadow) rose above the page top, and
+     Chrome painted that sliver as a stray line at the foot of the page before; 1 mm of padding keeps it on its own page */
+  [data-proposal] .pp-screens-print > div > section {
+    padding-top: 1mm;
+  }
+  /* the roles: one row each on paper (who, how they log in, what they see), so all five share a page */
+  [data-proposal] .pp-role {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr) minmax(0, 1.55fr);
+    column-gap: 6mm;
+    row-gap: 0;
+    padding-block: 3.5mm;
+  }
+  [data-proposal] .pp-role-sees {
+    grid-column-start: auto;
+  }
+  [data-proposal] :is(h2, h3) {
+    break-after: avoid;
+  }
+  [data-proposal] p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* what prints instead of what plays */
+  [data-proposal] .pp-screen-only {
+    display: none !important;
+  }
+  [data-proposal] .pp-print-only {
+    display: block;
+  }
+  [data-proposal] .pp-print-only.pp-print-inline {
+    display: inline;
+  }
+
+  /* the tour: a paper can't play it, so a lime block says where to watch it (a link in the PDF) */
+  [data-proposal] .pp-tour-print {
+    display: block;
+    text-decoration: none;
+  }
+
+  /* next steps and the contact card side by side, so the contact never sits alone on the last page */
+  [data-proposal] .pp-next {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 8mm;
+    align-items: start;
+  }
+
+  /* lime ticks and white outlines don't read on paper */
+  [data-proposal] .pp-tick {
+    color: #0b0d12;
+  }
+  [data-proposal] .pp-tick-minus {
+    color: #8189a6;
+  }
+  [data-proposal] .border-white\/28 {
+    border-color: rgb(11 13 18 / 0.35);
+  }
+
+  /* the cover: one solid ink page */
+  [data-proposal] .pp-cover {
+    --color-fg: #f5f7ff;
+    --color-fg-2: #b4bcd6;
+    --color-fg-3: #8189a6;
+    --color-line: rgb(255 255 255 / 0.12);
+    display: flex;
+    flex-direction: column;
+    height: 250mm;
+    padding: 14mm 12mm !important;
+    border-radius: 12px;
+    background: #0b0d12;
+    color: #f5f7ff;
+    break-after: page;
+  }
+  [data-proposal] .pp-cover-inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  [data-proposal] .pp-cover-grid {
+    display: flex !important;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10mm;
+    margin-top: 22mm;
+  }
+  [data-proposal] .pp-cover .text-display-l {
+    font-size: 3.6rem;
+  }
+  [data-proposal] .pp-cover-card {
+    width: 100%;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  /* the cover's own "Start this project" and "Contact us" (print-only): a light outline on the ink cover */
+  [data-proposal] .pp-cover .border-white\/28 {
+    border-color: rgb(255 255 255 / 0.45);
+  }
+}

@@ -1,0 +1,199 @@
+/*
+ * TransportTour's 1280 x 720 stage: a solid navy ground (Marketlube's own
+ * surface colour, no gradient, no glow), the light SafarDesk app in its
+ * frames, a caption pill, and "Sample data" in the top-right corner.
+ * Every moving value is set inline from the time; nothing here animates.
+ */
+
+.stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #0b1024;
+  color: #f5f7ff;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  contain: strict;
+}
+/* The tour is drawn from the time alone: no CSS transition or animation may run inside it */
+.stage *,
+.stage *::before,
+.stage *::after {
+  transition: none !important;
+  animation: none !important;
+}
+.kicker,
+.big,
+.body,
+.titleName,
+.titleLine,
+.endBig,
+.endBy,
+.endUrl,
+.caption {
+  margin: 0;
+}
+
+/* Desktop frame: 1000 px wide (the app at 0.78), centred, 24 px from the top */
+.desk {
+  position: absolute;
+  left: 140px;
+  top: 24px;
+  width: 1000px;
+  will-change: transform, opacity;
+}
+
+/* Phone scene: words on the left, the phone on the right */
+.phoneScene {
+  position: absolute;
+  inset: 0;
+}
+.phoneText {
+  position: absolute;
+  left: 150px;
+  top: 236px;
+  width: 520px;
+}
+.kicker {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8fa8ff;
+}
+.big {
+  margin-top: 14px;
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: #f5f7ff;
+}
+.body {
+  margin-top: 18px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: #b4bcd6;
+}
+.phone {
+  position: absolute;
+  left: 800px;
+  top: 34px;
+  width: 311px;
+}
+
+/* Title and end cards */
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.titleMark {
+  display: flex;
+}
+.titleName {
+  margin-top: 26px;
+  font-size: 68px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: #f5f7ff;
+}
+.titleLine {
+  margin-top: 18px;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #b4bcd6;
+}
+.endBig {
+  font-size: 58px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: #f5f7ff;
+}
+.endBy {
+  margin-top: 20px;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #b4bcd6;
+}
+.endUrl {
+  margin-top: 30px;
+  font-size: 19px;
+  font-weight: 500;
+  color: #8fa8ff;
+}
+
+/* Caption pill and the corner label */
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: #101828;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 30px rgb(0 0 0 / 0.35);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: #fff;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  width: max-content;
+}
+.sample {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #101828;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12);
+  font-size: 13px;
+  font-weight: 500;
+  color: #e9ebf2;
+}
+
+/* Cursor, touch point and click ripples: inside the app, in its pixels */
+.cursor {
+  position: absolute;
+  z-index: 20;
+  width: calc(var(--sdpx) * 26);
+  height: calc(var(--sdpx) * 26);
+  margin: calc(var(--sdpx) * -3) 0 0 calc(var(--sdpx) * -5);
+  transform-origin: calc(var(--sdpx) * 5) calc(var(--sdpx) * 3);
+  filter: drop-shadow(0 calc(var(--sdpx) * 2) calc(var(--sdpx) * 3) rgb(16 24 40 / 0.3));
+  pointer-events: none;
+}
+.cursor svg {
+  width: 100%;
+  height: 100%;
+}
+.touch {
+  position: absolute;
+  z-index: 20;
+  width: calc(var(--sdpx) * 46);
+  height: calc(var(--sdpx) * 46);
+  border-radius: 50%;
+  background: rgb(52 72 232 / 0.16);
+  border: calc(var(--sdpx) * 2.5) solid rgb(255 255 255 / 0.95);
+  box-shadow: 0 calc(var(--sdpx) * 3) calc(var(--sdpx) * 10) rgb(16 24 40 / 0.25);
+  pointer-events: none;
+}
+.ripple {
+  position: absolute;
+  z-index: 19;
+  width: calc(var(--sdpx) * 60);
+  height: calc(var(--sdpx) * 60);
+  border-radius: 50%;
+  border: calc(var(--sdpx) * 3) solid #3448e8;
+  pointer-events: none;
+}
