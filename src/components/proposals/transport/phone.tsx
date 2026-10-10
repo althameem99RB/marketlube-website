@@ -86,7 +86,7 @@ export function StudentLoginScreen({ typed = 9, dots = 8, ring }: { typed?: numb
 
 /* ———————————————— Student record (phone and office side sheet) ———————————————— */
 
-export function RecordBody({ uid: _uid, p = 1, variant }: { uid: string; p?: number; variant: "phone" | "sheet" }) {
+export function RecordBody({ uid: _uid, p = 1, feesP = 1, variant }: { uid: string; p?: number; /** Tour: the fee months landing, 0 to 1 */ feesP?: number; variant: "phone" | "sheet" }) {
   const present = RECORD.calendar.flat().filter((d) => d && d.s === "p").length;
   const absent = RECORD.calendar.flat().filter((d) => d && d.s === "a").length;
   let k = 0;
@@ -172,15 +172,20 @@ export function RecordBody({ uid: _uid, p = 1, variant }: { uid: string; p?: num
           <span className={s.recCardMeta}>KWD {kwd(RECORD.monthly)} a month</span>
         </div>
         <ul className={s.recFees}>
-          {RECORD.months.slice(1).map((m) => (
-            <li key={m.month}>
-              <span className={s.recFeeText}>
-                <span className={s.recFeeMonth}>{m.month}</span>
-                <span className={s.recFeeNote}>{m.note}</span>
-              </span>
-              <FeePill state={m.state} />
-            </li>
-          ))}
+          {RECORD.months.slice(1).map((m, i) => {
+            const o = feesP >= 1 ? 1 : easeOutCubic(span(feesP, i * 0.25, i * 0.25 + 0.4));
+            return (
+              <li key={m.month}>
+                <span className={s.recFeeText}>
+                  <span className={s.recFeeMonth}>{m.month}</span>
+                  <span className={s.recFeeNote}>{m.note}</span>
+                </span>
+                <span style={o < 1 ? { opacity: o, transform: `scale(${0.8 + 0.2 * o})` } : undefined}>
+                  <FeePill state={m.state} />
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>

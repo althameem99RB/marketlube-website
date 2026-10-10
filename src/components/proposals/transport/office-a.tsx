@@ -45,7 +45,7 @@ import {
   type BusState,
 } from "./data";
 import { countUp, easeOutCubic, kwd, num, span } from "./format";
-import { Btn, Card, FeePill, IconTile, Money, PageHead, Pill, cx, dataClass, ringStyle, tintClass } from "./kit";
+import { Btn, Card, FeePill, IconTile, Money, PageHead, Pill, Skel, cx, dataClass, ringStyle, tintClass } from "./kit";
 import { RecordBody } from "./phone";
 import s from "./sd.module.css";
 
@@ -93,13 +93,24 @@ function Kpi({
   );
 }
 
+/** The tour's per-part intro progress (each 0 to 1; any left out follows `p`) */
+export type DashboardParts = { kpi?: readonly [number, number, number, number]; fees?: number; chart?: number; donut?: number; trips?: number };
+
 export function DashboardPage({
   uid,
   p = 1,
   style,
   rings,
-}: PageProps & { rings?: { fees?: number; chart?: number; alerts?: number; attendance?: number } }) {
-  const c = span(p, 0, 0.75);
+  parts,
+}: PageProps & { rings?: { fees?: number; chart?: number; alerts?: number; attendance?: number }; parts?: DashboardParts }) {
+  const k = parts?.kpi ?? [p, p, p, p];
+  const pf = parts?.fees ?? p;
+  const pc = parts?.chart ?? p;
+  const pd = parts?.donut ?? p;
+  const pt = parts?.trips ?? p;
+  const cnt = (x: number) => span(x, 0, 0.75);
+  /** In the tour, a figure whose moment hasn't come yet is a soft bar, never a zero */
+  const sk = (x: number) => parts !== undefined && x <= 0;
   const pct = (ATTENDANCE_TODAY.present / STUDENTS_TOTAL) * 100;
   return (
     <div className={s.page} style={style}>
@@ -121,11 +132,11 @@ export function DashboardPage({
           tint="sky"
           icon={GraduationCap}
           label="Students"
-          value={num(Math.round(countUp(STUDENTS_TOTAL, c)))}
+          value={sk(k[0]) ? <Skel w={72} h={30} /> : num(Math.round(countUp(STUDENTS_TOTAL, cnt(k[0]))))}
           note="12 joined this month"
           spark={SPARK.students}
           color="#2F6FE4"
-          p={p}
+          p={k[0]}
         />
         <Kpi
           uid={`${uid}-k2`}
@@ -133,37 +144,41 @@ export function DashboardPage({
           icon={Bus}
           label="Vehicles on route"
           value={
-            <>
-              {Math.round(countUp(FLEET.onRoute, c))}
-              <span className={s.kpiOf}> of {FLEET.total}</span>
-            </>
+            sk(k[1]) ? (
+              <Skel w={88} h={30} />
+            ) : (
+              <>
+                {Math.round(countUp(FLEET.onRoute, cnt(k[1])))}
+                <span className={s.kpiOf}> of {FLEET.total}</span>
+              </>
+            )
           }
           note={`${FLEET.standby} on standby`}
           spark={SPARK.onRoute}
           color="#14A38B"
-          p={p}
+          p={k[1]}
         />
         <Kpi
           uid={`${uid}-k3`}
           tint="lavender"
           icon={Wrench}
           label="In the workshop"
-          value={Math.round(countUp(FLEET.workshop, c))}
+          value={sk(k[2]) ? <Skel w={40} h={30} /> : Math.round(countUp(FLEET.workshop, cnt(k[2])))}
           note="Bus 16 back on Sunday"
           spark={SPARK.workshop}
           color="#7A5AF8"
-          p={p}
+          p={k[2]}
         />
         <Kpi
           uid={`${uid}-k4`}
           tint="butter"
           icon={Fuel}
           label="Fuel this month"
-          value={<Money size="m" value={kwd(countUp(FUEL_OCT.kwd, c))} />}
+          value={sk(k[3]) ? <Skel w={120} h={30} /> : <Money size="m" value={kwd(countUp(FUEL_OCT.kwd, cnt(k[3])))} />}
           note={`${num(FUEL_OCT.litres)} litres`}
           spark={SPARK.fuel}
           color="#D98A0B"
-          p={p}
+          p={k[3]}
         />
       </div>
       <div className={s.dashGrid}>
@@ -179,14 +194,14 @@ export function DashboardPage({
                     <i className={s.dot} style={{ background: "#14A38B" }} />
                     Collected in October
                   </span>
-                  <Money size="m" value={kwd(countUp(FEES_OCT.collected, c))} />
+                  {sk(pf) ? <Skel w={120} h={24} /> : <Money size="m" value={kwd(countUp(FEES_OCT.collected, cnt(pf)))} />}
                 </div>
                 <div className={s.feeStat}>
                   <span className={s.feeStatLabel}>
                     <i className={s.dot} style={{ background: "#F2714A" }} />
                     Due in October
                   </span>
-                  <Money size="m" value={kwd(countUp(FEES_OCT.due, c))} />
+                  {sk(pf) ? <Skel w={110} h={24} /> : <Money size="m" value={kwd(countUp(FEES_OCT.due, cnt(pf)))} />}
                 </div>
               </div>
             }
@@ -201,7 +216,7 @@ export function DashboardPage({
                 ticks={[0, 4000, 8000, 12000]}
                 tickLabel={(v) => (v === 0 ? "0" : `${v / 1000}k`)}
                 tag={`This week: KWD ${kwd(FEES_BY_WEEK[FEES_BY_WEEK.length - 1].value)}`}
-                p={span(p, 0.12, 1)}
+                p={span(pc, 0.12, 1)}
                 label={`Fees collected by week, in KWD: ${FEES_BY_WEEK.map((d) => `${d.label} ${kwd(d.value)}`).join(", ")}`}
               />
             </div>
@@ -214,11 +229,11 @@ export function DashboardPage({
                   <div className={s.tripRow}>
                     <span className={s.tripName}>Morning pickup</span>
                     <span className={s.tripCount}>
-                      {Math.round(countUp(TRIPS_TODAY.morning.done, c))} of {TRIPS_TODAY.morning.total} done
+                      {sk(pt) ? <Skel w={76} h={14} /> : `${Math.round(countUp(TRIPS_TODAY.morning.done, cnt(pt)))} of ${TRIPS_TODAY.morning.total} done`}
                     </span>
                   </div>
                   <div className={s.track}>
-                    <i className={s.trackFill} style={{ width: `${100 * easeOutCubic(span(p, 0.1, 0.8))}%`, background: "#14A38B" }} />
+                    <i className={s.trackFill} style={{ width: `${100 * easeOutCubic(span(pt, 0.1, 0.8))}%`, background: "#14A38B" }} />
                   </div>
                   <span className={s.tripNote}>{TRIPS_TODAY.morning.onTime} on time, 2 a few minutes late</span>
                 </div>
@@ -245,7 +260,7 @@ export function DashboardPage({
               <Donut
                 size={118}
                 thickness={15}
-                p={span(p, 0.2, 1)}
+                p={span(pd, 0.2, 1)}
                 label={`Attendance today: ${ATTENDANCE_TODAY.present} present, ${ATTENDANCE_TODAY.absent} absent, ${ATTENDANCE_TODAY.leave} on leave`}
                 segments={[
                   { value: ATTENDANCE_TODAY.present, color: "#14A38B" },
@@ -254,7 +269,7 @@ export function DashboardPage({
                 ]}
               >
                 <span>
-                  <span className={s.donutValue}>{countUp(pct, c).toFixed(1)}%</span>
+                  <span className={s.donutValue}>{sk(pd) ? <Skel w={58} h={22} /> : `${countUp(pct, cnt(pd)).toFixed(1)}%`}</span>
                   <span className={s.donutLabel}>present</span>
                 </span>
               </Donut>
@@ -267,7 +282,7 @@ export function DashboardPage({
                   <li key={l.label} className={s.legendRow}>
                     <i className={s.dot} style={{ background: l.color }} />
                     <span className={s.legendLabel}>{l.label}</span>
-                    <span className={s.legendValue}>{Math.round(countUp(l.value, c))}</span>
+                    <span className={s.legendValue}>{sk(pd) ? <Skel w={26} h={14} /> : Math.round(countUp(l.value, cnt(pd)))}</span>
                   </li>
                 ))}
               </ul>
@@ -306,6 +321,8 @@ export function SearchPage({
   rowRing,
   drawer = 0,
   drawerP = 1,
+  recScroll = 0,
+  recFees = 1,
 }: PageProps & {
   query?: string;
   caret?: boolean;
@@ -316,9 +333,14 @@ export function SearchPage({
   /** The student's record sliding in from the right, 0 to 1 */
   drawer?: number;
   drawerP?: number;
+  /** Tour: the record scrolled up by this many design pixels, and its fee months landing (0 to 1) */
+  recScroll?: number;
+  recFees?: number;
 }) {
   const typing = query.length > 0;
-  const shown = typing ? rows : 0;
+  // the area filter and its results come in once the whole area name is in the box (the tour types it a letter at a time)
+  const found = query.trim().toLowerCase() === "salmiya";
+  const shown = found ? rows : 0;
   return (
     <div className={s.page} style={style}>
       <PageHead
@@ -337,15 +359,17 @@ export function SearchPage({
         <div className={cx(s.bigSearch, (caret || !!searchRing) && s.bigSearchOn)} style={ringStyle(searchRing)}>
           <Search aria-hidden className={s.bigSearchIcon} strokeWidth={2} />
           <span className={cx(s.bigSearchText, !typing && s.placeholder)}>
+            {/* an empty box: the caret waits at its start, before the placeholder */}
+            {caret && !typing && <i className={s.caret} style={{ marginLeft: 0, marginRight: "calc(var(--sdpx) * 3)" }} />}
             {typing ? query : "Search by student ID, area or route"}
-            {caret && <i className={s.caret} />}
+            {caret && typing && <i className={s.caret} />}
           </span>
           <span className={s.bigSearchHint}>ID, area or route</span>
         </div>
         <div className={s.filters}>
-          <span className={cx(s.filter, typing && s.filterOn)}>
-            Area: {typing ? "Salmiya" : "All"}
-            {typing && <X aria-hidden className={s.filterX} strokeWidth={2.4} />}
+          <span className={cx(s.filter, found && s.filterOn)}>
+            Area: {found ? "Salmiya" : "All"}
+            {found && <X aria-hidden className={s.filterX} strokeWidth={2.4} />}
           </span>
           <span className={s.filter}>Route: All</span>
           <span className={s.filter}>Bus: All</span>
@@ -358,11 +382,11 @@ export function SearchPage({
       </Card>
       <Card
         className={s.grow}
-        title={typing ? `${SALMIYA.length} of ${SALMIYA_TOTAL} students in Salmiya` : "All students"}
+        title={found ? `${SALMIYA.length} of ${SALMIYA_TOTAL} students in Salmiya` : "All students"}
         sub="Sorted by student ID"
         pad
       >
-        {!typing ? (
+        {!found ? (
           <div className={s.empty}>
             <span className={s.emptyIcon} aria-hidden>
               <Search strokeWidth={2} />
@@ -444,7 +468,11 @@ export function SearchPage({
                 <X strokeWidth={2} />
               </span>
             </div>
-            <RecordBody uid={`${uid}-rec`} p={drawerP} variant="sheet" />
+            <div style={{ flex: 1, minHeight: 0, overflow: "hidden" }}>
+              <div style={recScroll ? { transform: `translateY(calc(var(--sdpx) * ${-recScroll}))` } : undefined}>
+                <RecordBody uid={`${uid}-rec`} p={drawerP} feesP={recFees} variant="sheet" />
+              </div>
+            </div>
           </div>
         </>
       )}
@@ -467,8 +495,11 @@ export function VehiclesPage({
   style,
   hover,
   rowRing,
-}: PageProps & { hover?: { index: number; o: number }; rowRing?: { index: number; o: number } }) {
-  const c = span(p, 0, 0.75);
+  parts,
+}: PageProps & { hover?: { index: number; o: number }; rowRing?: { index: number; o: number }; parts?: { fuel?: number; costs?: number } }) {
+  const pf = parts?.fuel ?? p;
+  const pe = parts?.costs ?? p;
+  const c = span(pe, 0, 0.75);
   const total = sum(EXPENSES_OCT);
   const max = Math.max(...FUEL_BY_BUS.map((d) => d.value));
   const hi = FUEL_BY_BUS.findIndex((d) => d.value === max);
@@ -546,7 +577,7 @@ export function VehiclesPage({
               h={196}
               max={260}
               barW={16}
-              p={span(p, 0.1, 1)}
+              p={span(pf, 0.1, 1)}
               highlight={[hi]}
               valueLabel={(v) => String(v)}
               label={`Fuel by bus this month, litres: ${FUEL_BY_BUS.map((d) => `${d.label} ${d.value}`).join(", ")}`}
@@ -554,10 +585,10 @@ export function VehiclesPage({
             />
           </Card>
           <Card title="Expenses this month" className={s.grow}>
-            <Money value={kwd(countUp(total, c))} className={s.bigMoney} />
+            {parts?.costs === 0 ? <Skel w={150} h={34} /> : <Money value={kwd(countUp(total, c))} className={s.bigMoney} />}
             <div className={s.stack} aria-hidden>
               {EXPENSES_OCT.map((e) => (
-                <i key={e.label} className={dataClass(e.tint)} style={{ width: `${(e.value / total) * 100 * easeOutCubic(span(p, 0.2, 0.9))}%` }} />
+                <i key={e.label} className={dataClass(e.tint)} style={{ width: `${(e.value / total) * 100 * easeOutCubic(span(pe, 0.2, 0.9))}%` }} />
               ))}
             </div>
             <ul className={s.expList}>

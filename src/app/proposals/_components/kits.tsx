@@ -12,10 +12,15 @@
  * (src/components/proposals/transport, wired 10 Oct 2026 once it
  * type-checked): to ship without them, set its entry to {} and the page
  * drops the section. TransportTour is the recordable tour behind the
- * page's MP4: the page plays the file, never the component.
+ * page's MP4: the page plays the file, never the component. `film` is the
+ * tour as one of our films (src/content/films.ts): the page plays it with
+ * FilmPlayer (muted in view, sound, captions, "Watch full screen"), as the
+ * home page plays the brand film; with no film the page plays `tour.src`
+ * in a plain player (TourPlayer).
  */
 import type { ComponentType } from "react";
 import { TransportScreens, TransportScreensPrint } from "@/components/proposals/transport";
+import { safardeskTour, type Film } from "@/content/films";
 import type { Proposal } from "@/content/proposals/types";
 
 /** What the page passes a proposal's screens: the content's screen list, in order, and the product's name */
@@ -26,10 +31,12 @@ export type ProposalKit = {
   Screens?: ComponentType<ProposalScreensProps>;
   /** The same screens, static, for print and the PDF */
   ScreensPrint?: ComponentType<ProposalScreensProps>;
+  /** The product tour as a film (its files are the content's tour.src and tour.poster) */
+  film?: Film;
 };
 
 const KITS: Record<string, ProposalKit> = {
-  "school-transport-management-system-kuwait": { Screens: TransportScreens, ScreensPrint: TransportScreensPrint },
+  "school-transport-management-system-kuwait": { Screens: TransportScreens, ScreensPrint: TransportScreensPrint, film: safardeskTour },
 };
 
 export function kitFor(slug: string): ProposalKit {

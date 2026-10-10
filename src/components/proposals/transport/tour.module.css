@@ -1,8 +1,10 @@
 /*
  * TransportTour's 1280 x 720 stage: a solid navy ground (Marketlube's own
  * surface colour, no gradient, no glow), the light SafarDesk app in its
- * frames, a caption pill, and "Sample data" in the top-right corner.
- * Every moving value is set inline from the time; nothing here animates.
+ * frames, a lime label naming each feature (bottom left), and "Sample data"
+ * in the top-right corner. The bottom middle and bottom right stay clear for
+ * the film player's captions and controls. Every moving value is set inline
+ * from the time; nothing here animates.
  */
 
 .stage {
@@ -23,64 +25,121 @@
   transition: none !important;
   animation: none !important;
 }
-.kicker,
 .big,
-.body,
 .titleName,
 .titleLine,
 .endBig,
 .endBy,
+.endCta,
 .endUrl,
-.caption {
+.officeKicker,
+.officeTitle,
+.officeNote {
   margin: 0;
 }
 
-/* Desktop frame: 1000 px wide (the app at 0.78), centred, 24 px from the top */
+/* Desktop frame: 1000 px wide (the app at 0.78), centred, 24 px from the top. The camera
+   (translate and scale from its top-left corner) is set inline; no will-change, so text
+   is drawn sharp at every zoom */
+.deskWrap {
+  position: absolute;
+  inset: 0;
+  transform-origin: 640px 353px;
+}
 .desk {
   position: absolute;
   left: 140px;
   top: 24px;
   width: 1000px;
-  will-change: transform, opacity;
 }
 
-/* Phone scene: words on the left, the phone on the right */
+/* Phone scene: big words on the left, the phone on the right */
 .phoneScene {
   position: absolute;
   inset: 0;
 }
 .phoneText {
   position: absolute;
-  left: 150px;
-  top: 236px;
-  width: 520px;
-}
-.kicker {
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #8fa8ff;
+  left: 90px;
+  top: 214px;
+  width: 500px;
 }
 .big {
-  margin-top: 14px;
-  font-size: 46px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  font-size: 44px;
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1.08;
+  line-height: 1.1;
   color: #f5f7ff;
-}
-.body {
-  margin-top: 18px;
-  font-size: 21px;
-  line-height: 1.5;
-  color: #b4bcd6;
 }
 .phone {
   position: absolute;
   left: 800px;
   top: 34px;
   width: 311px;
+}
+
+/* The office's view of the trip (phone scene) */
+.office {
+  position: absolute;
+  left: 90px;
+  top: 384px;
+  width: 440px;
+  padding: 20px 22px 18px;
+  border-radius: 18px;
+  background: #fff;
+  color: #101828;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+}
+.officeKicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3448e8;
+}
+.officeTitle {
+  margin-top: 6px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.officeRows {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.officeRow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #344054;
+}
+.officeRow b {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #101828;
+}
+.officeNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #475467;
+}
+.officeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #14a38b;
 }
 
 /* Title and end cards */
@@ -111,6 +170,21 @@
   letter-spacing: -0.01em;
   color: #b4bcd6;
 }
+/* The seven modules under the title: solid chips in the app's own tints, landing on the build's half-beats */
+.titleMods {
+  display: flex;
+  gap: 10px;
+  margin-top: 34px;
+}
+.titleMod {
+  display: block;
+  padding: 8px 17px 9px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
 .endBig {
   font-size: 58px;
   font-weight: 600;
@@ -125,34 +199,61 @@
   letter-spacing: -0.015em;
   color: #b4bcd6;
 }
-.endUrl {
+.endCta {
   margin-top: 30px;
+  padding: 12px 28px 13px;
+  border-radius: 999px;
+  background: #c6f432;
+  color: #0b0d12;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.endUrl {
+  margin-top: 18px;
   font-size: 19px;
   font-weight: 500;
   color: #8fa8ff;
 }
 
-/* Caption pill and the corner label */
-.caption {
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  padding: 10px 24px;
-  border-radius: 999px;
-  background: #101828;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 30px rgb(0 0 0 / 0.35);
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  color: #fff;
-  white-space: nowrap;
-  text-wrap: nowrap;
-  width: max-content;
+/* Words that rise into place: each word clips its own line */
+.kWord,
+.labelWord {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
+.kWord > span,
+.labelWord > span {
+  display: inline-block;
+}
+
+/* The feature label: a solid lime block, bottom left */
+.label {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  z-index: 30;
+  display: flex;
+  gap: 0.26em;
+  padding: 9px 18px 10px;
+  border-radius: 10px;
+  background: #c6f432;
+  color: #0b0d12;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+/* "Sample data", top right */
 .sample {
   position: absolute;
   right: 16px;
   top: 14px;
+  z-index: 30;
   padding: 5px 12px;
   border-radius: 999px;
   background: #101828;
@@ -162,20 +263,14 @@
   color: #e9ebf2;
 }
 
-/* Cursor, touch point and click ripples: inside the app, in its pixels */
-.cursor {
+/* The subject's ring, a touch and its ripple: inside the app, in its pixels */
+.ring {
   position: absolute;
-  z-index: 20;
-  width: calc(var(--sdpx) * 26);
-  height: calc(var(--sdpx) * 26);
-  margin: calc(var(--sdpx) * -3) 0 0 calc(var(--sdpx) * -5);
-  transform-origin: calc(var(--sdpx) * 5) calc(var(--sdpx) * 3);
-  filter: drop-shadow(0 calc(var(--sdpx) * 2) calc(var(--sdpx) * 3) rgb(16 24 40 / 0.3));
+  z-index: 18;
   pointer-events: none;
-}
-.cursor svg {
-  width: 100%;
-  height: 100%;
+  box-shadow:
+    0 0 0 calc(var(--sdpx) * 3) rgb(52 72 232 / 0.95),
+    0 0 0 calc(var(--sdpx) * 9) rgb(52 72 232 / 0.16);
 }
 .touch {
   position: absolute;

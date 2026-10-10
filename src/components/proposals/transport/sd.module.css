@@ -2092,3 +2092,11 @@ button.chip:focus-visible {
   border-radius: 999px;
   background: #0b0d14;
 }
+
+/* The tour's empty figure, before its number lands (kit Skel) */
+.skel {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: calc(var(--sdpx) * 6);
+  background: rgb(16 24 40 / 0.08);
+}

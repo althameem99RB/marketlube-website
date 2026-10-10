@@ -3,7 +3,7 @@
  *
  *   <TransportScreens screens={proposal.screens} />       interactive, client
  *   <TransportScreensPrint screens={proposal.screens} />  all nine, two per A4 page (print only)
- *   <TransportTour t={ms} />                               the 36 s tour at time t (1280 x 720)
+ *   <TransportTour t={ms} />                               the 58 s narrated tour at time t (1280 x 720)
  *
  * `screens` is the proposal content's `screens` array ({ id, role, title,
  * caption }); ids it doesn't know are skipped, and with no array the

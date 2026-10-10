@@ -43,6 +43,8 @@ import type { Proposal, ProposalLink } from "@/content/proposals/types";
 import { serviceIndexable } from "@/lib/gates";
 import { cn } from "@/lib/cn";
 import { durationSeconds, durationWords, isoDay } from "../_lib/proposal-seo";
+import { FilmPlayer } from "@/components/film/FilmPlayer";
+import { siteFilm } from "@/components/film/film-items";
 import type { ProposalKit } from "./kits";
 import { TourPlayer } from "./TourPlayer";
 
@@ -313,19 +315,35 @@ const tourLength = (sec: number | undefined) => (sec && sec < 60 ? `${sec}-secon
 export function TourSection({ p, kit }: { p: Proposal; kit: ProposalKit }) {
   const sec = durationSeconds(p.tour.duration);
   const pageHref = `${site.url}${proposalPath(p.slug)}`;
+  const film = kit.film;
+  // the film viewer's copy ("Watch full screen"): how it was made, the AI voice-over labelled (the site labels AI-made media)
+  const viewer = film && siteFilm(film, { title: film.title, line: "Sample screens with made-up data · motion designed in code", ai: "AI voice-over" });
   return (
     <Section id="tour" title={p.tour.title} wide breakBefore>
       <figure className="pp-keep">
-        {/* on screen: the film (until its file is published, the player says the tour is coming: TourPlayer) */}
-        <div className="pp-screen-only relative aspect-video overflow-hidden rounded-panel border border-line bg-surface-1">
-          <TourPlayer
-            src={p.tour.src}
-            poster={p.tour.poster}
-            label={`${p.productName} tour, with sample data`}
-            describedBy="tour-caption"
-            screensHref={kit.Screens ? "#screens" : undefined}
+        {/* on screen: the film. With a film object (kits.tsx) it plays as the home page's brand film does (FilmPlayer:
+            muted once mostly in view, the sound one press away, CC, "Watch full screen"); else the plain player, which
+            says the tour is coming until its file is published (TourPlayer) */}
+        {film && viewer ? (
+          <FilmPlayer
+            film={film}
+            name={`the ${p.productName} tour`}
+            viewer={viewer}
+            sizes={{ wide: "(min-width: 1680px) 1520px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 32px)" }}
+            className="pp-screen-only aspect-video rounded-panel border border-line"
+            tapToggle
           />
-        </div>
+        ) : (
+          <div className="pp-screen-only relative aspect-video overflow-hidden rounded-panel border border-line bg-surface-1">
+            <TourPlayer
+              src={p.tour.src}
+              poster={p.tour.poster}
+              label={`${p.productName} tour, with sample data`}
+              describedBy="tour-caption"
+              screensHref={kit.Screens ? "#screens" : undefined}
+            />
+          </div>
+        )}
         {/* print and the PDF: a page can't play the film, so a solid block says where to watch it (a link in the PDF) */}
         <a
           href={pageHref}

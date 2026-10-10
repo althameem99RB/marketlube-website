@@ -99,9 +99,15 @@ test("Kuwait: the price block, exactly as set (INR 2,50,000; two payments of INR
 });
 
 test("Kuwait: the tour's files, its length and the dates read", () => {
-  assert.equal(kuwait.tour.src, `/proposals/${SLUG}-tour.mp4`);
-  assert.equal(kuwait.tour.poster, `/proposals/${SLUG}-tour.jpg`);
-  assert.ok(S.durationSeconds(kuwait.tour.duration) > 0, `tour.duration "${kuwait.tour.duration}" reads`);
+  assert.equal(kuwait.tour.src, `/proposals/${SLUG}-tour-16x9.mp4`);
+  assert.equal(kuwait.tour.poster, `/proposals/${SLUG}-tour-16x9.jpg`);
+  assert.equal(kuwait.tour.name, "SafarDesk product tour");
+  assert.equal(S.durationSeconds(kuwait.tour.duration), 58, `tour.duration "${kuwait.tour.duration}" reads 58 s`);
+  assert.equal(kuwait.tour.title, "Take the 58-second tour");
+  for (const f of [kuwait.tour.src, kuwait.tour.poster, `/proposals/${SLUG}-tour-16x9-720.mp4`, `/proposals/${SLUG}-tour.en.vtt`])
+    assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), `${f} is in public/`);
+  for (const f of [`/proposals/${SLUG}-tour.mp4`, `/proposals/${SLUG}-tour.jpg`])
+    assert.ok(!existsSync(new URL(`../public${f}`, import.meta.url)), `the silent first cut ${f} is gone`);
   assert.equal(S.isoDay(kuwait.date), "2026-10-10");
   const until = S.isoDay(kuwait.validUntil);
   assert.ok(until && until > "2026-10-10", `validUntil "${kuwait.validUntil}" reads and is after the date`);
@@ -197,8 +203,10 @@ test("JSON-LD: a Service from Marketlube with one Offer, INR 250000, valid until
 test("JSON-LD: the tour's VideoObject (absolute files on marketlube.in, ISO duration, a dated upload)", () => {
   const v = S.proposalVideoObject(kuwait);
   assert.equal(v["@type"], "VideoObject");
-  assert.equal(v.contentUrl, `https://marketlube.in/proposals/${SLUG}-tour.mp4`);
-  assert.equal(v.thumbnailUrl, `https://marketlube.in/proposals/${SLUG}-tour.jpg`);
+  assert.equal(v.name, `${kuwait.productName} tour: ${kuwait.keywords[0]}`); // the VideoObject carries the main phrase for video search
+  assert.equal(v.contentUrl, `https://marketlube.in/proposals/${SLUG}-tour-16x9.mp4`);
+  assert.equal(v.thumbnailUrl, `https://marketlube.in/proposals/${SLUG}-tour-16x9.jpg`);
+  assert.equal(v.duration, "PT58S");
   assert.match(v.duration, /^PT(?:\d+M)?(?:\d+S)?$/);
   assert.equal(v.uploadDate, "2026-10-10T00:00:00+05:30");
   assert.ok(v.name && v.description);

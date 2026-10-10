@@ -129,6 +129,11 @@ export function Btn({ children, primary, icon: I, ring }: { children: ReactNode;
   );
 }
 
+/** The tour's empty figure: a soft bar where a number lands (a screen still loading) */
+export function Skel({ w = 64, h = 22 }: { w?: number; h?: number }) {
+  return <span className={s.skel} style={{ width: `calc(var(--sdpx) * ${w})`, height: `calc(var(--sdpx) * ${h})` }} aria-hidden />;
+}
+
 /** The tour's highlight ring around an element: opacity 0 to 1 */
 export function ringStyle(o?: number): CSSProperties | undefined {
   if (!o) return undefined;

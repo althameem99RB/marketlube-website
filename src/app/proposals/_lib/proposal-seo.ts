@@ -8,9 +8,10 @@
  * JSON-LD (plan §3, SEO-PRACTICES §5.4): a Service from the Organization
  * with one Offer, the proposal's total in its own currency (INR 2,50,000 →
  * price "250000", priceCurrency "INR"), valid until the proposal's date; a
- * VideoObject for the product tour, a whole silent film the page plays in
- * full with its controls (contentUrl, thumbnailUrl, duration, uploadDate:
- * the day the proposal went public, never invented). The BreadcrumbList
+ * VideoObject for the product tour, a whole film the page plays in full
+ * with its sound and captions (FilmPlayer; name: the film's own name,
+ * contentUrl: the full-size file, thumbnailUrl: its poster, duration,
+ * uploadDate: the day the proposal went public, never invented). The BreadcrumbList
  * comes from the page's crumbs. No FAQPage: the answers are about our own
  * price and offer (PRACTICES §3: never pitch markup). Never Product,
  * AggregateRating or Review.
@@ -122,8 +123,8 @@ export function proposalVideoObject(p: Proposal): VideoObjectNode | undefined {
     "@type": "VideoObject",
     "@id": `${pageUrl(proposalPath(p.slug))}#tour`,
     // a name for video search: the product and the proposal's main phrase (its first keyword), not the section
-    // heading ("Take the 36-second tour"), which says nothing on its own
-    name: p.keywords[0] ? `${p.productName} tour: ${p.keywords[0]}` : `${p.productName} tour`,
+    // heading, which says nothing on its own; an explicit tour.name only when there is no keyword
+    name: p.keywords[0] ? `${p.productName} tour: ${p.keywords[0]}` : (p.tour.name ?? `${p.productName} tour`),
     description: p.tour.caption,
     thumbnailUrl: abs(p.tour.poster),
     contentUrl: abs(p.tour.src),

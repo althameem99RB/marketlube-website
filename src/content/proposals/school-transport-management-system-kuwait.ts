@@ -39,6 +39,7 @@
  *   area, block and street only; staff by role and ID; KWD with three
  *   decimals; Sunday to Thursday.
  */
+import { safardeskTour } from "@/content/films";
 import { whatsappHref } from "@/lib/whatsapp";
 import type { Proposal } from "./types";
 
@@ -63,13 +64,15 @@ export const proposal: Proposal = {
     contact: { label: "Contact us", href: "/contact?need=build" },
   },
 
+  // The narrated film (src/content/films.ts safardeskTour, played on the page with FilmPlayer): its files and length
   tour: {
-    title: "Take the 36-second tour",
+    title: `Take the ${safardeskTour.seconds}-second tour`,
+    name: safardeskTour.title,
     caption:
-      "A short animated tour of SafarDesk's sample screens: the dashboard, students, the driver's day, fees, payroll and reports, all with made-up data.",
-    src: `/proposals/${SLUG}-tour.mp4`,
-    poster: `/proposals/${SLUG}-tour.jpg`,
-    duration: "PT36S", // the recorded film (TransportTour: TOUR_DURATION 36000 ms; the MP4 reads 36.0 s)
+      "A short narrated tour of SafarDesk's sample screens: the dashboard, students, the driver's app, fees, vehicles and fuel, payroll and reports, all with made-up data. The voice-over is AI-made.",
+    src: safardeskTour.wide.src,
+    poster: safardeskTour.wide.poster,
+    duration: `PT${safardeskTour.seconds}S`, // the recorded film (TransportTour: TOUR_DURATION 58000 ms; both MP4s read 58.0 s)
   },
 
   atAGlance: [

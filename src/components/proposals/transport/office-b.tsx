@@ -163,8 +163,16 @@ export function FeesPage({
 
 /* ———————————————— Payroll ———————————————— */
 
-export function PayrollPage({ uid: _uid, p = 1, style, approved = 0, ring }: PageProps & { approved?: number; ring?: number }) {
+export function PayrollPage({
+  uid: _uid,
+  p = 1,
+  style,
+  approved = 0,
+  ring,
+  roles,
+}: PageProps & { approved?: number; ring?: number; /** Tour: each role's bar (drivers, attendants, office), 0 to 1 */ roles?: readonly [number, number, number] }) {
   const c = span(p, 0, 0.75);
+  const rp = roles ?? [p, p, p];
   const gross = PAYROLL.basic + PAYROLL.allowances;
   const isOn = approved >= 0.5;
   const maxRole = Math.max(...PAYROLL.byRole.map((r) => r.net));
@@ -245,7 +253,7 @@ export function PayrollPage({ uid: _uid, p = 1, style, approved = 0, ring }: Pag
           <Card title="Net pay by role" sub="October, all 60 staff" className={s.grow}>
             <Money value={kwd(countUp(PAYROLL.net, c))} className={s.bigMoney} />
             <ul className={s.roleBars}>
-              {PAYROLL.byRole.map((r) => (
+              {PAYROLL.byRole.map((r, i) => (
                 <li key={r.role}>
                   <div className={s.roleRow}>
                     <span>
@@ -254,7 +262,7 @@ export function PayrollPage({ uid: _uid, p = 1, style, approved = 0, ring }: Pag
                     <span className={s.num}>{kwd(r.net)}</span>
                   </div>
                   <div className={s.track}>
-                    <i className={cx(s.trackFill, dataClass(r.tint))} style={{ width: `${(r.net / maxRole) * 100 * easeOutCubic(span(p, 0.15, 0.9))}%` }} />
+                    <i className={cx(s.trackFill, dataClass(r.tint))} style={{ width: `${(r.net / maxRole) * 100 * easeOutCubic(span(rp[i], 0.15, 0.9))}%` }} />
                   </div>
                   <p className={s.roleAvg}>Average {kwd(r.net / r.count)} each</p>
                 </li>
@@ -283,13 +291,17 @@ export function ReportsPage({
   p = 1,
   style,
   ring,
+  bars,
   recorded = 0,
 }: PageProps & {
   ring?: number;
-  /** KWD paid since the morning (the tour's recorded fee), taken off this month's unpaid fees */
+  /** Tour: the profit-by-route bars on their own progress, 0 to 1 */
+  bars?: number;
+  /** Tour: KWD paid since the morning (the fee recorded on the fees screen), taken off this month's unpaid fees */
   recorded?: number;
 }) {
   const c = span(p, 0, 0.75);
+  const pb = bars ?? p;
   const income = sum(REPORT_SEP.income);
   const costs = sum(REPORT_SEP.costs);
   const profit = income - costs;
@@ -323,7 +335,7 @@ export function ReportsPage({
             h={232}
             max={130}
             barW={30}
-            p={span(p, 0.1, 1)}
+            p={span(pb, 0.1, 1)}
             color="#B7C6FB"
             highlight={[0]}
             valueLabel={(v) => kwd(v)}

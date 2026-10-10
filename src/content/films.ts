@@ -1,14 +1,16 @@
 /**
  * Our own films and team pictures, self-hosted under /public: the brand
- * film on the home page (<BrandFilm>) and the Onam 2026 reel and photos in
- * "Meet the team" (<MeetTheTeam>, on /about and /careers). Content as code:
+ * film on the home page (<BrandFilm>), the Onam 2026 reel and photos in
+ * "Meet the team" (<MeetTheTeam>, on /about and /careers), and SafarDesk's
+ * product tour on its proposal page (/proposals/school-transport-management-
+ * system-kuwait, TourSection). Content as code:
  * the paths, each file's real size (so every frame reserves its space and
  * nothing shifts), the real running times and the words a visitor or a
  * screen reader gets. The players take slim props built from these.
  *
  * Honesty rules:
- * - The brand film is labelled as made in-house with an AI voice-over (the
- *   site labels AI-made media as AI-made).
+ * - The brand film and the SafarDesk tour are labelled as made in-house with
+ *   an AI voice-over (the site labels AI-made media as AI-made).
  * - The Onam captions say only what the pictures show: the photos are dated
  *   21 Aug 2026 by their EXIF, the venue is a decorated wooden house (never
  *   "our office"); no names, head counts or quotes.
@@ -48,6 +50,28 @@ export const brandFilm: Film = {
   wideLite: "/film/get-it-sorted-16x9-720.mp4",
   narrow: { src: "/film/get-it-sorted-4x5.mp4", width: 864, height: 1080, poster: "/film/get-it-sorted-4x5.jpg" },
   captions: "/film/get-it-sorted.en.vtt",
+};
+
+/**
+ * SafarDesk's product tour (the school transport proposal, 10 Oct 2026): the
+ * sample screens with made-up data, motion designed in code (TransportTour,
+ * recorded frame by frame at 60 fps), a voice-over by AI (Gemini TTS) over a
+ * licensed music bed ("Friday Routine", Mixkit Stock Music Free License).
+ * 16:9 only (no phone cut: the screens read best wide). Poster: the
+ * dashboard's fuel zoom (11.9 s), every figure in.
+ */
+export const safardeskTour: Film = {
+  id: "safardesk-tour",
+  title: "SafarDesk product tour",
+  seconds: 58,
+  wide: {
+    src: "/proposals/school-transport-management-system-kuwait-tour-16x9.mp4",
+    width: 1920,
+    height: 1080,
+    poster: "/proposals/school-transport-management-system-kuwait-tour-16x9.jpg",
+  },
+  wideLite: "/proposals/school-transport-management-system-kuwait-tour-16x9-720.mp4",
+  captions: "/proposals/school-transport-management-system-kuwait-tour.en.vtt",
 };
 
 /** The team's Onam 2026 reel (vertical, with its own music) */

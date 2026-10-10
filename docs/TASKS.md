@@ -1,4 +1,4 @@
-# Marketlube: everything pending (updated 10 Oct 2026, 16:30 IST)
+# Marketlube: everything pending (updated 10 Oct 2026, 17:05 IST)
 
 One list of everything still open for marketlube.in. IDs never change and are never reused, so answer by ID, for example "D1: P1" or "D7: go". Every decision has a default that runs until you answer ("Now:" marks it where it differs from what we recommend), so the site never waits on you.
 
@@ -433,6 +433,7 @@ All ran on their defaults in push 25 (live 9 Oct, 21:03); answer any to change i
 
 ## 7. Done recently (newest first)
 
+- 10 Oct 16:57 · **First proposal live**: [SafarDesk for a Kuwait student transport company](https://marketlube.in/proposals/school-transport-management-system-kuwait) with its 19-page PDF and a silent product tour (the narrated tour, with voice, music and zooms, follows at the same link); /proposals hub noindex until 3 proposals; audit 34 of 34. Plan: [docs/research/proposals-2026-10-10/plan.md](research/proposals-2026-10-10/plan.md). The Branch Accounts card waits on G27c.
 - 10 Oct 16:25 · **Push 24a live** (2b0fe99): N28 closed. WhatsApp's free window "up to 7 days" in seven posts; the Kochi page's place lists out; Kerala, SEO, branding and performance pages with dated proof and choosing FAQs; ten more metas with a proof point; Calicut page links; posts pass 1; the agency guide's red flags. Cutover 27 of 27; IndexNow 57 URLs. Left for 24b (reviewers' notes): /blog pagination scrolls sideways at 360 to 390 (pre-existing), HSC card disclosure on /industries/fmcg-food-brands, noindex pages linked from post footers.
 - 9 Oct 21:40 · **AI agents plan (T21)**: proof (xale.in's own words, the founder's screens), who ranks (27 searches, 754 results), demand (all three Planner rounds), site fit and the rules (TRAI, DPDP, UAE telemarketing, WhatsApp's AI policy); two critiques (43 findings) applied; [AI agents plan](research/ai-agents-2026-10-09/plan.md); Cowork prompts N45 and N46 saved.
 - 9 Oct 21:03 · **Push 25 live** (81a664a = content/it-services 2a3b8f5): T18's first IT release: `/pricing` ("Website Packages and Software Prices in Kerala"), the custom ERP page, the app page opened, nine IT pages upgraded, six new lints, labelled sample screens, the care plan floor, C23 corrected, IT1 to IT3 scheduled, E11 for 10 Oct; three review rounds, a final pass and a release fix (Unico's 9 Oct price change; A6 and the CRM FAQ on the care floor); LIVE build seo-lint pass; 23 of 24 muted loads clean (the 24th: wall videos cancelled on the home page, as on live); cutover 27 of 27 after the app page left the gated list; 28 of 28 push 25 markers; IndexNow 38 URLs 200 OK (15:34:38Z).

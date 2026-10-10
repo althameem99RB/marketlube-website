@@ -1,8 +1,10 @@
 "use client";
 /**
- * The proposal's product tour on screen (TourSection in ProposalSections):
- * the film itself (`tour.src`) with its poster, controls on, muted and
- * inline, loading only its metadata until it is played.
+ * The proposal's product tour on screen (TourSection in ProposalSections)
+ * for a proposal whose kit has no film object (kits.tsx; the Kuwait
+ * proposal's tour plays in FilmPlayer): the film itself (`tour.src`) with
+ * its poster, controls on, muted and inline, loading only its metadata
+ * until it is played.
  *
  * The film and its poster are recorded apart from the page (the tour stage,
  * src/app/dev/proposal-tour) and land in public/proposals/. Until they do,

@@ -10,8 +10,8 @@
  *   /ai-videos                        every live AI film (content/ai-videos.ts)
  *   /services/saas-explainer-videos   the Xale product films (content/showcase/saas-videos.ts)
  *   /case-studies/<slug>              chapter films with a `full` copy (Bosq)
- *   /proposals/<slug>                 the proposal's product tour (a whole silent
- *                                     film, controls on; src/app/proposals/_lib/proposal-seo.ts)
+ *   /proposals/<slug>                 the proposal's product tour (a whole narrated
+ *                                     film with captions, FilmPlayer; src/app/proposals/_lib/proposal-seo.ts)
  * A new page with VideoObject markup builds it here and joins videoPages().
  */
 import "server-only";

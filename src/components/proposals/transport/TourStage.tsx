@@ -8,19 +8,21 @@
  *   1280 x 720 over everything, frozen at t = 0. A recorder calls
  *   `await window.__tourSeek(ms)` for each frame (it renders synchronously,
  *   then resolves after the next paint) and reads `window.__tourDuration`;
- *   `window.__tourReady` turns true once the fonts have loaded.
+ *   `window.__tourReady` turns true once the fonts have loaded, and
+ *   `window.__tourEvents` lists the moments the film's sound effects land on.
  * - Preview (default): plays in a loop, scaled to the window, with a play
  *   button and a scrubber. Any __tourSeek call stops the playback.
  */
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { TOUR_DURATION, TOUR_SIZE, TransportTour } from "./TransportTour";
+import { TOUR_DURATION, TOUR_EVENTS, TOUR_SIZE, TransportTour, type TourEvent } from "./TransportTour";
 
 declare global {
   interface Window {
     __tourSeek?: (ms: number) => Promise<void>;
     __tourDuration?: number;
     __tourReady?: boolean;
+    __tourEvents?: TourEvent[];
   }
 }
 
@@ -33,6 +35,7 @@ export function TourStage({ record = false }: { record?: boolean }) {
 
   useEffect(() => {
     window.__tourDuration = TOUR_DURATION;
+    window.__tourEvents = TOUR_EVENTS;
     window.__tourReady = false;
     window.__tourSeek = (ms: number) => {
       flushSync(() => {
@@ -54,6 +57,7 @@ export function TourStage({ record = false }: { record?: boolean }) {
       delete window.__tourSeek;
       delete window.__tourDuration;
       delete window.__tourReady;
+      delete window.__tourEvents;
     };
   }, []);
 
