@@ -1,16 +1,18 @@
 /**
  * Our own films and team pictures, self-hosted under /public: the brand
  * film on the home page (<BrandFilm>), the Onam 2026 reel and photos in
- * "Meet the team" (<MeetTheTeam>, on /about and /careers), and SafarDesk's
+ * "Meet the team" (<MeetTheTeam>, on /about and /careers), SafarDesk's
  * product tour on its proposal page (/proposals/school-transport-management-
- * system-kuwait, TourSection). Content as code:
+ * system-kuwait, TourSection) and Odanta's on its own
+ * (/proposals/dental-clinic-management-software, OpenTourSection, which finds
+ * the film by its id). Content as code:
  * the paths, each file's real size (so every frame reserves its space and
  * nothing shifts), the real running times and the words a visitor or a
  * screen reader gets. The players take slim props built from these.
  *
  * Honesty rules:
- * - The brand film and the SafarDesk tour are labelled as made in-house with
- *   an AI voice-over (the site labels AI-made media as AI-made).
+ * - The brand film and the SafarDesk and Odanta tours are labelled as made
+ *   in-house with an AI voice-over (the site labels AI-made media as AI-made).
  * - The Onam captions say only what the pictures show: the photos are dated
  *   21 Aug 2026 by their EXIF, the venue is a decorated wooden house (never
  *   "our office"); no names, head counts or quotes.
@@ -36,6 +38,12 @@ export interface Film {
   narrow?: FilmCut;
   /** WebVTT captions (the spoken words) */
   captions?: string;
+  /**
+   * The day the film first went public (YYYY-MM-DD), for a film that went up after its page did: an open
+   * proposal's VideoObject states it as its uploadDate (src/app/proposals/_lib/proposal-seo.ts). Absent: the
+   * film went up with its page, and the page's own date stands.
+   */
+  published?: string;
 }
 
 /**
@@ -72,6 +80,37 @@ export const safardeskTour: Film = {
   },
   wideLite: "/proposals/school-transport-management-system-kuwait-tour-16x9-720.mp4",
   captions: "/proposals/school-transport-management-system-kuwait-tour.en.vtt",
+};
+
+/**
+ * Odanta's product tour (the dental clinic software proposal): the sample
+ * screens with made-up data, motion designed in code (DentalTour, recorded
+ * frame by frame at 60 fps on 11 Oct 2026), a voice-over by AI (Gemini TTS,
+ * voice Puck) over a licensed music bed ("Razor Edge", Mixkit Stock Music
+ * Free License). 67.87 s by ffprobe. 16:9 only (no phone cut: the screens
+ * read best wide). Poster: the clinic dashboard at rest (9.8 s, the camera
+ * wide), every figure counted in. The proposal page finds it by this id
+ * (the content's tour.filmId), so the tour section, its VideoObject and its
+ * video sitemap entry exist because this object does.
+ *
+ * `published` is the day the film goes live on the page, which went public
+ * without it on 11 Oct 2026: it is the VideoObject's uploadDate. The film
+ * was finished late on 11 Oct, so it ships on the 12th at the earliest: if
+ * the release that carries it goes out on a later day, set that day here.
+ */
+export const odantaTour: Film = {
+  id: "odanta-tour",
+  title: "Odanta product tour",
+  seconds: 68,
+  wide: {
+    src: "/proposals/dental-clinic-management-software-tour-16x9.mp4",
+    width: 1920,
+    height: 1080,
+    poster: "/proposals/dental-clinic-management-software-tour-16x9.jpg",
+  },
+  wideLite: "/proposals/dental-clinic-management-software-tour-16x9-720.mp4",
+  captions: "/proposals/dental-clinic-management-software-tour.en.vtt",
+  published: "2026-10-12",
 };
 
 /** The team's Onam 2026 reel (vertical, with its own music) */

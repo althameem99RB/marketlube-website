@@ -37,7 +37,7 @@
  *
  * The stage: the charcoal ground; the desktop frame 1000 px wide (the app at
  * 0.78125), the phone frame for scene 13; one mint label per scene, bottom
- * left; "Sample data" top right on every product frame (the call's "Sample
+ * left; "Sample data" top right in every frame of the film (the call's "Sample
  * call" tag sits beside its transcript, in the screen); the bottom middle and
  * the bottom right left clear for the player's captions and controls.
  * TOUR_EVENTS lists the moments the sound effects land on (the film's mix
@@ -54,7 +54,7 @@ import { ASK_BOXES, AUTOMATIONS_BOXES, CALLS_BOXES } from "./office-c";
 import { PATIENT_APP_BOXES } from "./phone";
 import { SCREEN_DEFS, renderScreen, type ScreenId } from "./registry";
 import { camEase, easeInOutCubic, easeOutCubic, span } from "./format";
-import { HIT, LINES, SCENES, TOTAL, W, beat } from "./tour-timeline";
+import { HIT, LINES, SCENES, TOTAL, W, beat, lineOf } from "./tour-timeline";
 import tr from "./tour.module.css";
 
 export const TOUR_DURATION = TOTAL;
@@ -256,13 +256,20 @@ const BB = BILLS_BOXES;
 const RECORD_TOP: Box = { x: BB.recordPayment.x, y: BB.recordPayment.y, w: BB.recordPayment.w, h: BB.recordBtn.y + BB.recordBtn.h + 12 - BB.recordPayment.y };
 /** The rules list's top 500 design pixels, its channel chips and first ten cards (the whole 608-high column can't frame at x1.5) */
 const RULES_TOP: Box = { x: UB.rules.x, y: UB.rules.y, w: UB.rules.w, h: 500 };
+/**
+ * The channel chips and the "Please confirm" flow down to its AI call step, in one shot: the recorded read says "WhatsApp, SMS, email
+ * or AI call" in the scene's last 2.7 s, so the AI call step (with its line "Says it is an AI and that the call is recorded") is in
+ * frame from "WhatsApp" and ringed on "AI"; a move of its own on "AI" would land as the wipe into Ask Odanta begins
+ */
+const CHANNELS_FLOW: Box = { x: UB.channels.x - 8, y: UB.channels.y - 7, w: UB.aiStep.x + UB.aiStep.w + 8 - (UB.channels.x - 8), h: UB.aiStep.y + UB.aiStep.h + 8 - (UB.channels.y - 7) };
 /** Ask Odanta's Confirm on the confirm card (measured in Chrome at 1280) */
 const ASK_CONFIRM_BTN: Box = { x: 173, y: 590, w: 71, h: 30 };
 
 /* ———————————————— The timeline: every moment keyed to a word or a beat ———————————————— */
 
 // Scene 1, the title card
-const T1 = { crown: beat(1), roots: beat(2), word: w("1-1", "Odanta"), out: S[1][1] - 320 };
+// the descriptor rises on "Your dental clinic" (after "visit" it had 0.7 s on screen, too short to read its seven words)
+const T1 = { crown: beat(1), roots: beat(2), word: w("1-1", "Odanta"), desc: w("1-1", "Your") - LEAD, out: S[1][1] - 320 };
 const TAGLINE: readonly (readonly [string, number, number])[] = [
   ["From", w("1-1", "from"), we("1-1", "from")],
   ["the", w("1-1", "the", 0), we("1-1", "the", 0)],
@@ -278,11 +285,17 @@ const TAGLINE: readonly (readonly [string, number, number])[] = [
 const D2 = { count: [S[2][0] + 150, S[2][0] + 2450] as const, chair: w("2-1", "chair") - LEAD, visit: w("2-1", "visit") - LEAD, coll: w("2-1", "collections") - LEAD };
 const D3 = {
   fu: w("3-1", "follow-up") - LEAD,
-  confirm: w("3-1", "confirmations"),
-  recalls: w("3-1", "recalls"),
-  payments: w("3-1", "unpaid") + 200,
-  tap: Math.min(S[3][1] - 650, w("3-1", "bills") + 400),
+  // the Confirm and Recalls rings (and their taps) start 0.1 s before the word, in the pause before it: a tap on the first
+  // sound of "recalls" split the word for one speech-to-text ear on the film's AAC track
+  confirm: w("3-1", "confirmations") - 100,
+  recalls: w("3-1", "recalls") - 100,
+  payments: w("3-1", "unpaid"),
+  // the recorded read ends on the bar 8 downbeat ("bills" is under the wipe), so the tap lands between "unpaid" and "bills":
+  // her row reads "AI calling…" from 0.12 s after it until the mint block covers it
+  tap: w("3-1", "unpaid") + 280,
 };
+/** The soft phone ring: in the clear after line 3-1's last word, as the call card appears; it ends before "Odanta" in line 4-1 */
+const RING_AT = lineOf("3-1").speech[1] + 20;
 
 // Scene 4, Odanta Voice
 const V4 = {
@@ -306,7 +319,8 @@ const C5 = {
   lands: w("5-1", "lands") - LEAD,
   drag: w("5-1", "Drag") - LEAD,
   drag0: DRAG0,
-  len: Math.max(800, Math.min(1200, S[5][1] - 260 - DRAG0)),
+  // 0.9 s from lift to drop: the toast ("Moved to 6:30 pm. Send Aysha a WhatsApp?") then reads for about a second before the cut
+  len: Math.max(800, Math.min(900, S[5][1] - 260 - DRAG0)),
 };
 const dragK = (t: number) => span(t, C5.drag0, C5.drag0 + C5.len);
 
@@ -322,7 +336,10 @@ const P7 = {
 };
 
 // Scene 8, the bill
-const B8 = { adv: w("8-1", "advance") - LEAD, part: w("8-1", "part") - LEAD, bal: w("8-1", "Balance") - LEAD, pay: w("8-1", "part") + 380 };
+// Record payment is pressed as "payments." ends, in the pause before "Balance?" (its ping stays off the S of "payments"), and the
+// balance counts down until 0.25 s after the camera lands on it, so its last digits move in the close shot
+const B8 = { adv: w("8-1", "advance") - LEAD, part: w("8-1", "part") - LEAD, bal: w("8-1", "Balance") - LEAD, pay: we("8-1", "payments") + 25 };
+const B8_COUNT = Math.max(700, B8.bal + MOVE + 250 - B8.pay);
 
 // Scene 9, accounts
 const A9 = { exp: w("9-1", "Expenses") - LEAD, owed: w("9-1", "owed") - LEAD, profit: w("9-1", "profit") - LEAD, draw: [w("9-1", "Expenses") - 100, w("9-1", "profit") + 450] as const };
@@ -335,8 +352,9 @@ const U11 = {
   rem: w("11-1", "reminders") - LEAD,
   next: w("11-1", "next-visit") - LEAD,
   wa: w("11-1", "WhatsApp") - LEAD,
-  ai: w("11-1", "AI") - LEAD,
-  log: Math.min(S[11][1] - 1200, w("11-1", "AI") + 650),
+  // the AI call step is ringed on the word (the camera has held it in frame since "WhatsApp")
+  ai: w("11-1", "AI"),
+  log: S[11][1] - 1200,
   chips: [
     [w("11-1", "WhatsApp") - 60, 0.001],
     [w("11-1", "SMS") - 60, 0.25],
@@ -370,7 +388,9 @@ const P13 = {
 };
 
 // Scene 14, the end card
-const E14 = { navy: w("14-1", "Built") - 160, built: w("14-1", "Built") - 100, start: w("14-2", "Start") - 160 };
+// Odanta's lockup holds from the final hit (plan §8.2: about 1.6 s) while the voice says "Built for your clinic"; Marketlube's navy
+// card rises on "by" and its words land as the voice says "Marketlube" (keyed to "Built", the lockup had 0.2 s on screen)
+const E14 = { navy: w("14-1", "by") - 200, built: w("14-1", "by") - 140, start: w("14-2", "Start") - 160 };
 
 /* ———————————————— The desk scenes' shots ———————————————— */
 
@@ -415,9 +435,8 @@ const RAW_SHOTS: Readonly<Record<number, readonly Shot[]>> = {
   11: [
     { t: U11.rem, to: on(RULES_TOP, 1.5) },
     { t: U11.next, to: on(pad(UB["rule-ar07"], 30), 1.6) },
-    { t: U11.wa, to: on(pad(UB.channels, 40), 1.6) },
-    { t: U11.ai, to: on(pad(UB.aiStep, 16), 2.0) },
-    { t: U11.log, to: on(pad(UB.runLog, 10), 1.7) },
+    // held into the wipe: the chips ring in turn (top left) while the flow's steps light in order, down to the AI call step
+    { t: U11.wa, to: on(CHANNELS_FLOW, 1.8) },
   ],
   // held into the cut to the phone (the desk scales away)
   12: [
@@ -456,7 +475,7 @@ function dashView(t: number): View {
       { a: D2.coll + 140, b: S[2][1] - PULL, box: DB.collected },
       { a: D3.confirm, b: D3.recalls + 40, box: DB["tab-confirm"], r: 999 },
       { a: D3.recalls, b: D3.payments + 40, box: DB["tab-recalls"], r: 999 },
-      { a: D3.payments, b: D3.tap - 260, box: DB["tab-payments"], r: 999 },
+      { a: D3.payments, b: S[3][1], box: DB["tab-payments"], r: 999 },
     ],
     cursor: [tapPlan(D3.tap, tap, S[4][0] + 100)],
     ripples: [{ at: D3.tap, ...tap }],
@@ -550,8 +569,8 @@ function billsView(t: number): View {
         [B8.pay - 120, 0.2],
         [B8.pay - 100, 0.3],
         [B8.pay, 0.4],
-        [B8.pay + 700, 0.9],
-        [B8.pay + 800, 1],
+        [B8.pay + B8_COUNT, 0.9],
+        [B8.pay + B8_COUNT + 100, 1],
       ]),
     },
     rings: [
@@ -590,7 +609,7 @@ function stockView(t: number): View {
 function autoView(t: number): View {
   return {
     k: { chips: t < U11.chips[0][0] ? 0 : track(t, U11.chips), flow: span(t, U11.flow[0], U11.flow[1]), log: span(t, U11.log + 150, U11.log + 1050) },
-    ring: t >= U11.next + 100 && t < U11.wa ? ["rule-ar07"] : t >= U11.ai + 120 && t < U11.log + 60 ? ["aiStep"] : undefined,
+    ring: t >= U11.next + 100 && t < U11.wa ? ["rule-ar07"] : t >= U11.ai ? ["aiStep"] : undefined,
   };
 }
 
@@ -842,8 +861,7 @@ function TitleCard({ t }: { t: number }) {
     typed += (i > 0 ? " " : "") + shown;
   });
   const full = TAGLINE.map((x) => x[0]).join(" ");
-  const descA = we("1-1", "visit") + 120;
-  const desc = eased(t, descA, descA + 380);
+  const desc = eased(t, T1.desc, T1.desc + 380);
   const push = 1 + 0.03 * span(t, 1500, T1.out);
   const out = eased(t, T1.out, b - 20);
   const vars = {
@@ -950,12 +968,13 @@ function Wipe({ t }: { t: number }) {
   return null;
 }
 
-/** "Sample data" on every product frame (the call's own "Sample call" tag sits beside its transcript, in the screen) */
-function Pills({ t }: { t: number }) {
-  const o = span(t, S[2][0], S[2][0] + 150) * (1 - span(t, HIT - 1, HIT));
-  if (o <= 0) return null;
+/**
+ * "Sample data" in every frame of the film, the title card and the end cards too, as SafarDesk's film keeps it (the
+ * call's own "Sample call" tag sits beside its transcript, in the screen)
+ */
+function Pills() {
   return (
-    <div className={tr.pills} style={o < 1 ? { opacity: o } : undefined}>
+    <div className={tr.pills}>
       <span className={tr.pill}>
         <i className={tr.pillDot} aria-hidden />
         Sample data
@@ -994,7 +1013,7 @@ function buildEvents(): TourEvent[] {
   add(D3.payments, "tap_soft_mid", "ring: Payments 7");
   add(D3.tap, "toggle_on", "Let AI call now: AI calling…");
   // 4 Odanta Voice
-  add(S[4][0] - 694, "phone_ring_soft", "the ring ends on the cut into Odanta Voice (never on 'Odanta')");
+  add(RING_AT, "phone_ring_soft", "the call comes in as Odanta Voice's call card appears (after line 3-1, ending before 'Odanta')");
   for (const [a, b] of [
     [V4.type[0], V4.type[1]],
     [V4.type[2], V4.type[3]],
@@ -1017,7 +1036,7 @@ function buildEvents(): TourEvent[] {
   add(P7.send + 60, "send_pop", "Estimate sent on WhatsApp");
   // 8 bills
   add(B8.pay + 40, "success_ping_2", "₹6,000 by card recorded");
-  ev.push(...ticks(B8.pay + 40, 700, "the balance counts down to ₹7,500", [0.12, 0.3, 0.5]));
+  ev.push(...ticks(B8.pay + 40, B8_COUNT, "the balance counts down to ₹7,500", [0.12, 0.3, 0.5]));
   // 9 accounts
   add(A9.exp + 40, "zoom_in_1", "September's expenses");
   ev.push(...ticks(A9.owed - 60, A9.profit + 1160 - A9.owed, "the profit counts up as it comes into view", [0.04, 0.14, 0.28]));
@@ -1084,7 +1103,7 @@ export function DentalTour({ t, className, wide = false }: { t: number; classNam
       {within(HIT, TOUR_DURATION) && <EndCard t={time} />}
       {label && <Label t={time} n={label.n} text={label.text} />}
       <Wipe t={time} />
-      <Pills t={time} />
+      <Pills />
     </div>
   );
 }

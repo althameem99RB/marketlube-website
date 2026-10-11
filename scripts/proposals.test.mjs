@@ -558,10 +558,13 @@ test("Odanta: the film turns the tour on (its files, the VideoObject's name, dat
   assert.equal(v.name, "Odanta product tour: dental clinic management software");
   assert.equal(v.name, dental.tour.name);
   assert.equal(v.description, dental.tour.description);
-  assert.equal(v.uploadDate, isoDate(S.isoDay(dental.date)), "the content's date at 00:00 +05:30");
+  // the film went up after its page (live without it on 11 Oct 2026): its own first day, never one before the page's
+  assert.equal(v.uploadDate, isoDate(film.published ?? S.isoDay(dental.date)), "the film's first public day (else the content's date) at 00:00 +05:30");
   assert.match(v.uploadDate, /^\d{4}-\d{2}-\d{2}T00:00:00\+05:30$/);
+  if (film.published) assert.ok(film.published >= S.isoDay(dental.date), `the film's day ${film.published} is not before the page's`);
+  assert.equal(film.seconds, 68, "both encodes read 67.87 s (ffprobe)");
   assert.equal(v.duration, isoDuration(film.seconds));
-  if (film.seconds === 68) assert.equal(v.duration, "PT1M8S");
+  assert.equal(v.duration, "PT1M8S");
   assert.equal(v.contentUrl, `https://marketlube.in${film.wide.src}`);
   assert.equal(svc.subjectOf["@id"], v["@id"]);
 });

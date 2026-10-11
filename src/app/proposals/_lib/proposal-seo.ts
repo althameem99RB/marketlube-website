@@ -25,7 +25,9 @@
  * its country table. Its VideoObject comes from the film (src/content/films.ts,
  * found by `tour.filmId`, proposalFilm) and is undefined until that film
  * exists, so the page, its JSON-LD and the video sitemap gain the tour by
- * themselves the day the film lands. Never Product, SoftwareApplication,
+ * themselves the day the film lands; its uploadDate is the film's own first
+ * day (`published`) when the film went up after the page, else the page's
+ * date. Never Product, SoftwareApplication,
  * AggregateRating, Review or FAQPage.
  *
  * Pure functions over the content (no "server-only"), so the tests load
@@ -146,10 +148,14 @@ export function proposalFilm(p: Proposal): Film | undefined {
 
 const abs = (path: string) => (/^https?:\/\//.test(path) ? path : pageUrl(path));
 
-/** An open proposal's tour as a VideoObject, from its film (undefined until the film exists, or without a readable date) */
+/**
+ * An open proposal's tour as a VideoObject, from its film (undefined until the film exists, or without a readable
+ * date). uploadDate: the day the film first went public, which is the film's `published` when it went up after
+ * the page (Odanta's page went live on 11 Oct 2026 without its film), else the page's own date
+ */
 function openVideoObject(p: OpenProposal): VideoObjectNode | undefined {
   const film = proposalFilm(p);
-  const day = isoDay(p.date);
+  const day = (film?.published ? isoDay(film.published) : undefined) ?? isoDay(p.date);
   if (!film || !day) return undefined;
   return {
     "@context": CONTEXT,
