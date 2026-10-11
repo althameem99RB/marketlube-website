@@ -872,7 +872,7 @@ export const proposal: Proposal = {
 
   terms: [
     "Payment: 50% advance to start, and 50% on completion and testing approval. The same split applies to every add-on.",
-    `These prices were last reviewed on ${REVIEWED}; the figure in your signed quote is the one that holds.`,
+    `These prices hold until our next price review on ${REVIEWED}; the figure in your signed quote is the one that holds.`,
     "Anything new you ask for once the plan is signed off gets its own quote first.",
     "Every record belongs to the business. Ask for the source code once the last payment is made, and it is yours.",
     "Care, from the fourth month, pays for the server, the daily backups, security patches and bug fixes; new work is priced on its own.",
