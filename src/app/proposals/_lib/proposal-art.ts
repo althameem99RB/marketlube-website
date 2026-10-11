@@ -12,6 +12,7 @@
  * page's).
  */
 import { ODANTA_LOCKUP_MONO_SVG } from "@/components/proposals/dental/logo";
+import { TAILORA_LOCKUP_ON_ACCENT_SVG, TAILORA_LOCKUP_RATIO } from "@/components/proposals/pets/logo-art";
 
 export type ProposalArt = {
   /** The lockup's SVG markup for the accent ground */
@@ -23,6 +24,8 @@ export type ProposalArt = {
 const ART: Record<string, ProposalArt> = {
   // the lockup's viewBox: -4 -84 418 92
   "dental-clinic-management-software": { onAccent: ODANTA_LOCKUP_MONO_SVG, ratio: 418 / 92 },
+  // Tailora (11 Oct 2026): the colour lockup on tangerine, since its ink tile carries the paw (pets/logo-art.ts)
+  "pet-care-management-software": { onAccent: TAILORA_LOCKUP_ON_ACCENT_SVG, ratio: TAILORA_LOCKUP_RATIO },
 };
 
 /** A proposal's logo art, or undefined (a client proposal keeps its word tile) */

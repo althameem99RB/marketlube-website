@@ -42,6 +42,8 @@ const SLUG = "school-transport-management-system-kuwait";
 const kuwait = R.getProposal(SLUG);
 const DENTAL = "dental-clinic-management-software";
 const dental = R.getProposal(DENTAL);
+const PETS = "pet-care-management-software";
+const pets = R.getProposal(PETS);
 
 /* ———————————————— the registry ———————————————— */
 
@@ -63,13 +65,14 @@ test("registry: the hub stays noindex until it lists 3 proposals", () => {
   assert.equal(R.proposalHubIndexable(), R.proposals.length >= 3);
 });
 
-test("registry: two proposals, newest first (Odanta, then SafarDesk); the hub still noindex", () => {
+test("registry: three proposals, newest first (Tailora, Odanta, then SafarDesk); the hub now indexable", () => {
   assert.deepEqual(
     R.proposals.map((p) => p.slug),
-    [DENTAL, SLUG],
+    [PETS, DENTAL, SLUG],
   );
-  assert.equal(R.proposalHubIndexable(), false, "two proposals: the hub stays noindex and out of the sitemaps");
+  assert.equal(R.proposalHubIndexable(), true, "three proposals: the hub is indexable and in the sitemaps (PROPOSAL_HUB_MIN)");
   assert.equal(R.isOpenProposal(dental), true);
+  assert.equal(R.isOpenProposal(pets), true);
   assert.equal(R.isOpenProposal(kuwait), false, "SafarDesk is a client proposal (no kind)");
   assert.equal(kuwait.kind, undefined);
   // the price lint's list of open proposals is the registry's
@@ -566,4 +569,158 @@ test("Odanta: the film lookup reads films.ts by tour.filmId, and a client propos
   assert.equal(v.duration, "PT58S");
   assert.equal(v.uploadDate, "2026-10-11T00:00:00+05:30");
   assert.equal(S.proposalVideoObject({ ...withFilm, date: "soon" }), undefined, "no readable date, no VideoObject");
+});
+
+/* ———————————————— Tailora, the pet care open proposal (11 Oct 2026; docs/research/pets-2026-10-11/plan.md) ———————————————— */
+
+const PETS_PATH = `/proposals/${PETS}`;
+/** Every string of Tailora's content but the WhatsApp link's encoded message */
+const petsStrings = () => strings(pets).filter(([at]) => at !== "cta.start.href");
+
+test("Tailora: the strings as the plan sets them (title at most 60, meta 140 to 160 with pets-core's figure, H1, kicker)", () => {
+  assert.ok(pets, `no proposal "${PETS}"`);
+  assert.equal(pets.kind, "open");
+  assert.equal(pets.productName, "Tailora");
+  assert.equal(pets.title, "Tailora: Pet Care Management Software for Vets and Groomers");
+  assert.ok(pets.title.length <= 60, `title ${pets.title.length}`);
+  assert.ok(pets.metaDescription.length >= 140 && pets.metaDescription.length <= 160, `meta ${pets.metaDescription.length}`);
+  assert.equal(/from (INR [\d,]+)/.exec(pets.metaDescription)?.[1], F.fromIn("pets-core", "INR"), "the meta's figure is pets-core's, from prices.ts");
+  assert.match(pets.h1, /^Tailora: pet care management software/);
+  assert.equal(pets.kicker, "Proposal · Custom pet care business software");
+  assert.doesNotMatch(`${pets.title} ${pets.h1}`, /\b(?:best|top)\b|#1/i);
+  const m = S.proposalMetadata(pets);
+  assert.equal(m.title.absolute, pets.title, "59 characters: the suffix would pass 60, so the title is absolute");
+  assert.equal(S.isoDay(pets.validUntil), P.REVIEW_ON, "validUntil is the price review day, printed \"Prices reviewed\"");
+  assert.equal(S.isoDay(pets.date), "2026-10-11");
+});
+
+test("Tailora: the honesty line word for word, and the open proposal's wording", () => {
+  assert.equal(pets.honesty, "No pet business runs Tailora yet. This is the system we would build for yours: the design, the scope and the price are ready.");
+  for (const [at, s] of petsStrings()) assert.doesNotMatch(s, /you asked for|in your words|in total|valid until/i, `${at}: "${s}"`);
+});
+
+/** The never-list for Tailora's content: Odanta's patterns where they fit a pet business, and this build's own bans */
+const PETS_NEVER = [
+  /\bcures?\b/i,
+  /\bguarantee/i,
+  /\bused by\b/i,
+  /\btrusted by\b/i,
+  /\b(?:clinics|groomers|owners|businesses) (?:use|love|trust)\b/i,
+  /\bapproved by\b/i,
+  /\bcertified\b/i,
+  /\b(?:AWBI|DM|TAMM|MEWA|ZATCA|TRAI)[ -]?(?:approved|certified|compliant|integrated)\b/i,
+  /\bconnected to K-SMART\b/i,
+  /\bHIPAA\b/i,
+  /\bready-made software\b/i,
+  /\btrained on your data\b/i,
+  /\b(?:tailora|wagly|faunly)\.(?:com|in|app|pet|ae)\b/i,
+  /\bwagly\b/i,
+  /\bstudio\b/i,
+  /\bodoo partner|\bzoho partner/i,
+  /accounts\.marketlube|healthy sugar|panashi|\.vercel\.app|zajel/i,
+  /reshma/i,
+];
+/** Patterns a Never list may carry (it negates them by construction) */
+const PETS_NEVER_ONLY = [/diagnos/i, /\bbulk\b/i, /\bautodial/i, /\banswers every call\b/i, /\breplaces? your receptionist\b/i];
+
+test("Tailora: no string breaks the honesty rules (the diagnosis and call words only inside a Never list)", () => {
+  for (const [at, s] of petsStrings()) {
+    for (const re of PETS_NEVER) assert.doesNotMatch(s, re, `${at}: "${s}"`);
+    if (/\.never\[\d+\]$/.test(at)) continue;
+    // elsewhere a sentence may name them only to deny them ("They never give a diagnosis")
+    for (const sentence of s.split(/(?<=[.!?])\s+/))
+      for (const re of PETS_NEVER_ONLY) if (re.test(sentence)) assert.match(sentence, /\b(?:never|not|no)\b/i, `${at}: "${sentence}" names it without denying it`);
+  }
+});
+
+test("Tailora: the receptionist says it is an AI and that the call is recorded, and keeps the call rules", () => {
+  const voice = pets.ai.blocks.find((b) => /voice/i.test(b.name));
+  assert.ok(voice, "a Tailora Voice block");
+  const does = voice.does.join(" ");
+  assert.match(does, /says it is an AI/i);
+  assert.match(does, /call is recorded/i);
+  assert.match(does, /business's name/i, "calls open with the business's name, never the product's");
+  assert.match(does, /9 am and 6 pm/);
+  assert.match(voice.never.join(" "), /once a day and twice a week/);
+  assert.match(voice.never.join(" "), /marketing calls/);
+  const ask = pets.ai.blocks.find((b) => /ask/i.test(b.name));
+  assert.match(ask.never.join(" "), /Diagnoses/);
+  assert.match(ask.never.join(" "), /without a Confirm/);
+  assert.match(pets.ai.gap, /calls to your own pet parents about their own pets' visits, reminders and bills, inside the hours you set/);
+  const faq = pets.faqs.find((f) => /say it is an AI/.test(f.q));
+  assert.match(faq.a, /once a day and twice a week/);
+});
+
+test("Tailora: Xale's lines only in xale.in's approved words, and AG-P14 never without AG-P15", () => {
+  const approvedXaleAi = new Set([AG.P1, AG.P8, AG.P20].map(q));
+  const telecaller = new Set([AG.P14, "Xale's telecaller is a call a person starts with one student."].map(q));
+  let p14 = 0;
+  for (const [at, raw] of petsStrings()) {
+    const s = q(raw).replace(/"/g, "'");
+    if (s.includes(q(AG.P14))) {
+      p14++;
+      assert.ok(s.includes(q(AG.P15a)) && s.includes(q(AG.P15b).replace(/"/g, "'")), `${at}: AG-P14 without AG-P15 beside it`);
+    }
+    for (const sentence of sentences(raw)) {
+      if (/Xale AI\b/.test(sentence)) assert.ok(approvedXaleAi.has(q(sentence)), `${at}: a Xale AI line outside the approved words: "${sentence}"`);
+      if (/telecaller/i.test(sentence)) assert.ok(telecaller.has(q(sentence)), `${at}: a telecaller line outside the approved words: "${sentence}"`);
+    }
+  }
+  assert.ok(p14 >= 1, "the AI block carries the telecaller line");
+  assert.ok(pets.ai.proof.some((l) => q(l) === q(AG.P1)), "the AI block carries AG-P1");
+});
+
+test("Tailora: every \"from\" figure in its content is one of its prices, in its own currency", () => {
+  const allowed = IT.allowedValues(P.prices, [], { path: PETS_PATH });
+  const blocks = petsStrings().map(([, s]) => s);
+  assert.deepEqual(IT.priceMismatches(blocks, allowed), [], "no \"from\" figure outside prices.ts");
+  let read = 0;
+  for (const s of blocks) read += [...s.matchAll(IT.FROM_FIGURE)].length;
+  assert.ok(read >= 10, `${read} "from" figures read`);
+  // a row only Odanta's page prints never passes here
+  assert.ok(!IT.proposalRowAllowed(P.getPrice("dental-branch"), PETS_PATH));
+  assert.equal(pets.atAGlance.find((x) => x.label === "Price").value, "From INR 1,00,000 · AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500");
+  for (const b of pets.ai.blocks.filter((x) => x.priceIds))
+    for (const id of b.priceIds) assert.ok(b.price.includes(F.fromIn(id, "INR")), `${b.name}: its price line prints ${id}`);
+  assert.ok(pets.nextSteps.some((s) => s.includes(L.halfIn("pets-core"))), `an advance of ${L.halfIn("pets-core")}`);
+  assert.equal(L.halfIn("pets-core"), "INR 50,000");
+});
+
+test("Tailora: the price block's computed lines (the ladder and the call set) and the 50/50 terms", () => {
+  assert.equal(
+    L.ladderLine(pets.prices),
+    "Core INR 1,00,000 · with Ask Tailora INR 2,50,000 · with Tailora Voice's first flow INR 4,50,000 · with all five call flows INR 6,50,000; in the Gulf AED, QAR or SAR 5,000 · 13,000 · 23,000 · 33,000; KWD 400 · 1,050 · 1,850 · 2,650; OMR or BHD 500 · 1,300 · 2,300 · 3,300",
+  );
+  assert.match(L.callSetLine(pets.prices), / starts at INR 4,00,000 \(AED 20,000\)$/);
+  assert.deepEqual(L.tableMarkets([pets.prices.core, ...pets.prices.rows]), ["INR", "AED", "QAR", "SAR", "KWD", "OMR", "BHD"]);
+  assert.equal(pets.prices.payment, "Payment: 50% advance to start, and 50% on completion and testing approval.");
+  assert.ok(pets.terms.some((t) => t.startsWith("Payment: 50% advance to start, and 50% on completion and testing approval")));
+  for (const x of pets.extras) assert.ok(x.quoted || x.price, `${x.name}: priced or quoted`);
+});
+
+test("Tailora: seven Offers with minPrice from prices.ts, never price", () => {
+  const svc = S.proposalServiceJsonLd(pets);
+  assert.equal(svc.name, "Tailora: pet care management software (custom build)");
+  assert.equal(svc.offers.length, 7);
+  for (const o of svc.offers) {
+    assert.equal(o.price, undefined);
+    assert.equal(o.priceSpecification.minPrice, F.figureIn("pets-core", o.priceCurrency), o.priceCurrency);
+    assert.equal(o.url, `https://marketlube.in${PETS_PATH}#price`);
+  }
+  assert.deepEqual(IT.proposalLdGaps([svc], { open: true, currencies: [...F.marketsFor("pets-core")] }), []);
+});
+
+test("Tailora: the coverage counts add up, seven countries, twelve screens, and the film stays off until it exists", () => {
+  const c = pets.coverage.counts;
+  assert.equal(c.core + c.addOn + c.later + c.rule, c.total);
+  assert.equal(c.total, 232, "features.md §3.17's 232 features");
+  assert.equal(pets.markets.rows.length, 7);
+  assert.deepEqual(pets.markets.rows.map((r) => r.currency).sort(), ["AED", "BHD", "INR", "KWD", "OMR", "QAR", "SAR"]);
+  assert.equal(pets.screens.length, 12);
+  assert.deepEqual(
+    pets.screens.filter((s) => s.addOn).map((s) => s.id),
+    ["ask-tailora", "tailora-voice"],
+  );
+  assert.ok(pets.needs.filter((n) => n.addOn).length === 2);
+  if (!S.proposalFilm(pets)) assert.equal(S.proposalVideoObject(pets), undefined, "no VideoObject before the lead adds the film");
 });

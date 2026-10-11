@@ -15,11 +15,14 @@
  *
  * Two kinds (types.ts): a client proposal (SafarDesk: one buyer's quote) and
  * an open proposal (Odanta, 11 Oct 2026: a ready design offered to any
- * clinic, priced "from" by prices.ts ids); isOpenProposal tells them apart.
+ * clinic, priced "from" by prices.ts ids; Tailora, the pet care proposal,
+ * the same day); isOpenProposal tells them apart. With Tailora the registry
+ * holds three, so the hub turns indexable (PROPOSAL_HUB_MIN).
  */
 import type { OpenProposal, Proposal } from "./types";
 import * as schoolTransportKuwait from "./school-transport-management-system-kuwait";
 import * as dentalClinic from "./dental-clinic-management-software";
+import * as petCare from "./pet-care-management-software";
 
 export type {
   ClientPrice,
@@ -65,10 +68,15 @@ function pick(mod: object, slug: string): Proposal {
 type ProposalExport<M> = { [K in keyof M]: M[K] extends Proposal ? K : never }[keyof M];
 type HasProposal<M> = [ProposalExport<M>] extends [never] ? false : true;
 type Assert<T extends true> = T;
-export type ContentChecks = [Assert<HasProposal<typeof schoolTransportKuwait>>, Assert<HasProposal<typeof dentalClinic>>];
+export type ContentChecks = [
+  Assert<HasProposal<typeof schoolTransportKuwait>>,
+  Assert<HasProposal<typeof dentalClinic>>,
+  Assert<HasProposal<typeof petCare>>,
+];
 
-/** Newest first: Odanta (11 Oct 2026), then SafarDesk (10 Oct 2026) */
+/** Newest first: Tailora and Odanta (both 11 Oct 2026; Tailora built after Odanta), then SafarDesk (10 Oct 2026) */
 const PROPOSALS: Proposal[] = [
+  pick(petCare, "pet-care-management-software"),
   pick(dentalClinic, "dental-clinic-management-software"),
   pick(schoolTransportKuwait, "school-transport-management-system-kuwait"),
 ];
