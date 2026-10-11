@@ -293,7 +293,8 @@ function WallTile({ cam, s, on, cue, col }: { cam: Camera; s: CamerasState; on?:
       ) : (
         <span className={cx(c.tileSub, c.tileBad)}>
           <WifiOff aria-hidden strokeWidth={2} />
-          Offline since {cam.offlineSince}
+          {/* the clock without am, as CAMERA_OFFLINE.text prints it, so the tile's one line fits */}
+          Offline since {cam.offlineSince?.replace(/\s*[ap]m$/i, "")}
         </span>
       )}
     </>

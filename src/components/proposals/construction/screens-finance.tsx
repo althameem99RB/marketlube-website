@@ -390,7 +390,7 @@ function AgeingCard({ s, on, p, cue }: { s: AccountsState; on?: (a: AccountsActi
     >
       <div className={f.bands} role={on ? "group" : undefined} aria-label={on ? "Age bands: pick one to list its bills" : undefined}>
         {AGEING.map((a, i) => (
-          <Hit key={a.band} on={on ? () => on({ type: "band", band: a.band }) : undefined} className={cx(f.band, s.band === a.band && f.bandOn)} pressed={s.band === a.band} label={`${BAND_LABEL(a.band)}: ${inr(a.amount)}, ${a.count} bills`} id={`band-${a.band}`} style={ringFor(cue, `band-${a.band}`)}>
+          <Hit key={a.band} on={on ? () => on({ type: "band", band: a.band }) : undefined} className={cx(f.band, s.band === a.band && f.bandOn)} pressed={s.band === a.band} label={`${BAND_LABEL(a.band)}: ${inr(a.amount)}, ${a.count} ${a.count === 1 ? "bill" : "bills"}`} id={`band-${a.band}`} style={ringFor(cue, `band-${a.band}`)}>
             <span>{BAND_LABEL(a.band)}</span>
             <span className={f.bandBar}>
               <i style={{ width: `${(100 * a.amount * grow) / max}%`, background: TONES[AGE_TONE[i]].solid }} />
@@ -933,12 +933,15 @@ const WHO: Record<RuleGroup, string> = {
   Developers: "the buyer",
 };
 const OUTSIDE: readonly RuleGroup[] = ["Sales", "Clients", "Money", "Procurement", "Subcontractors", "Developers"];
+/** Rules whose message goes to someone other than their group's usual person (features.md §6.1) */
+const WHO_RULE: Partial<Record<string, string>> = { "AR-23": "the consultant", "AR-29": "the owner" };
+const whoOf = (r: Rule) => WHO_RULE[r.id] ?? WHO[r.group];
 
 /** A rule in four parts: AR-06 from its own record, the rest from their trigger and group */
 function partsOf(r: Rule) {
   if (r.id === AR06.id) return { when: AR06.when, ifs: AR06.ifs as readonly string[], send: AR06.send, at: AR06.at, guards: AR06.guards as readonly string[] };
   const outside = OUTSIDE.includes(r.group);
-  const who = WHO[r.group];
+  const who = whoOf(r);
   const anyHour = /any hour/.test(r.when);
   const timed = /\d:\d\d/.test(r.when);
   const ifs = [r.addOn ? (r.addOn === "Developer sales" ? "The developer sales add-on is on" : `The ${r.addOn} is on`) : r.group === "Workforce" || r.group === "Staff and site" ? "The person works on the project" : "The project is active", ...(outside ? [`${who[0].toUpperCase()}${who.slice(1)} agreed to WhatsApp`] : [])];
@@ -1077,7 +1080,7 @@ function DetailCard({ s, on, p, cue }: { s: AutomationsState; on?: (a: Automatio
           {r.addOn && <AddOn />}
         </span>
       }
-      sub={`${r.group} · ${featured ? `template tagged ${AR06.category.toLowerCase()}` : `sends to ${WHO[r.group]}`}`}
+      sub={`${r.group} · ${featured ? `template tagged ${AR06.category.toLowerCase()}` : `sends to ${whoOf(r)}`}`}
       action={
         <span style={{ display: "inline-flex", alignItems: "center", gap: u(8) }}>
           <Chip tone={lit ? "green" : "slate"}>{lit ? "On" : "Off"}</Chip>
@@ -1117,7 +1120,7 @@ function DetailCard({ s, on, p, cue }: { s: AutomationsState; on?: (a: Automatio
         </Part>
       </div>
       <p className={f.sub}>
-        Checks before it sends<span>{parts.guards.length ? `${parts.guards.length} checks` : "None: it must go at once"}</span>
+        Checks before it sends<span>{parts.guards.length ? `${parts.guards.length} ${parts.guards.length === 1 ? "check" : "checks"}` : "None: it must go at once"}</span>
       </p>
       <div className={f.guards} data-box="guards" style={ringFor(cue, "guards")}>
         {parts.guards.map((g) => (
@@ -1128,7 +1131,7 @@ function DetailCard({ s, on, p, cue }: { s: AutomationsState; on?: (a: Automatio
       </div>
       <p className={f.sub}>
         Run log
-        <span>{featured ? `Last ${AR06.log.length} Saturdays: ${sent} sent, ${read} read, ${replies} ${replies === 1 ? "reply" : "replies"}` : r.runsToday ? `${r.runsToday} runs today` : ""}</span>
+        <span>{featured ? `Last ${AR06.log.length} Saturdays: ${sent} sent, ${read} read, ${replies} ${replies === 1 ? "reply" : "replies"}` : r.runsToday ? `${r.runsToday} ${r.runsToday === 1 ? "run" : "runs"} today` : ""}</span>
       </p>
       <div className={f.log} data-box="log" style={ringFor(cue, "log")}>
         {featured ? (
