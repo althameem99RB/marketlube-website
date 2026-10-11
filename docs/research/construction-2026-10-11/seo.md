@@ -1,6 +1,6 @@
 # Construction ERP: what people search, who ranks, the gaps, and the page plan (SEO)
 
-**Researched 11 Oct 2026 for the construction ERP proposal (name not chosen; written `[Name]` below).** Planning only: nothing in the repo, the live site or any account was changed. Models: `docs/research/pets-2026-10-11/seo.md` and `docs/research/dental-2026-10-11/seo.md`, with `docs/research/dental-2026-10-11/plan.md` §7 for the post rules. House rules: `docs/SEO-PRACTICES.md`, `docs/SEO-KEYWORDS.md`, `docs/SEO-BLOG-PLAN.md`, `scripts/routes.json`. The name check is another researcher's file.
+**Researched 11 Oct 2026 for the construction ERP proposal (name not chosen; written `Lintora` below).** Planning only: nothing in the repo, the live site or any account was changed. Models: `docs/research/pets-2026-10-11/seo.md` and `docs/research/dental-2026-10-11/seo.md`, with `docs/research/dental-2026-10-11/plan.md` §7 for the post rules. House rules: `docs/SEO-PRACTICES.md`, `docs/SEO-KEYWORDS.md`, `docs/SEO-BLOG-PLAN.md`, `scripts/routes.json`. The name check is another researcher's file.
 
 **How this was done, and its limits (read this first).**
 
@@ -18,7 +18,7 @@
 3. **Kerala, Kochi and Calicut: almost empty, and what is there is thin.** Seen: CloudHouse in Thrissur ("Kochi's #1", custom ERP from ₹2.5 lakh, S14), Astral's Buildsmart on IndiaMART city listings (₹2,00,000 and ₹3,50,000 shown, S15), Sesame's BPIS in Kozhikode on IndiaMART (S16), Catalist, a Kerala Startup Mission startup in Aluva (S17), and Codingclave's swapped-name "builder crm software in kochi" and "in thiruvananthapuram" pages (S19). **No page seen names the 1% workers' cess, K-RERA progress reports, guest worker registration or the monsoon.**
 4. **The Gulf is vendors, implementers and template pages.** UAE: FirstBit (general cloud ERP from AED 475 a month, S52), Dynamics Axis ("FTA accredited", S53), Emeron (Arabic and English, S54), Archdesk (S55), Procore's Middle East entry (S56). Saudi Arabia: DANAOS ProjectVIEW (S60) and Sendan's city by ERP brand by industry pages that each claim "100% ZATCA Phase 2" (S59). Qatar: SkyStruct and an Odoo-based "Qatar's first construction ERP" (S70). Kuwait, Oman and Bahrain: no construction software vendor page seen at all.
 5. **The gaps are 2026 rules and money, not features.** No construction software page seen covers: the UAE's WPS rule from 1 June 2026 (wages by the 1st, S47); Qatar's WPS change of 8 Sep 2026 (S68); Kuwait's new wage payment system of late Sep 2026 (S71); Bahrain's mandatory LMRA WPS from Feb 2026 (S73); the summer midday bans inside an attendance module (S48, S49, S69); Saudi Arabia's Nitaqat rule counting only Qiwa-documented contracts from 15 Apr 2026 (S63); the Kerala High Court's Aug 2026 ruling that the 1% cess falls on construction cost, not contract value (S30); or worker privacy when clients watch a live site camera (S39, S41, S46).
-6. **Page: `/proposals/construction-erp-software`.** Title `[Name]: Construction ERP for Contractors and Builders` (47 characters plus the name). One page; places only in its country table and in posts.
+6. **Page: `/proposals/construction-erp-software`.** Title `Lintora: Construction ERP for Contractors and Builders` (47 characters plus the name). One page; places only in its country table and in posts.
 7. **Eight posts:** cost in India (CN1), Kerala (CN2), UAE (CN3), Saudi Arabia (CN4), RA bills and retention (CN5), GCC payroll and summer hours (CN6), ERP or site app (CN7), live site cameras and privacy (CN8). No "construction CRM for builders" post: `/blog/real-estate-crm-kerala` already owns that buyer and journey.
 8. **Never:** a page per place, a page per wording, feature sub-pages of the proposal, or a "best construction software" list.
 
@@ -91,13 +91,13 @@ Jobs ("erp coordinator", "construction erp jobs"), courses, free downloads, stud
 
 | What wins on these results | Copy it? |
 |---|---|
-| Directory listings (Capterra India and UAE, SourceForge, SoftwareSuggest, Techjockey, Slashdot) | **Later**, once a real client runs [Name]. No listing, rating or review before that |
+| Directory listings (Capterra India and UAE, SourceForge, SoftwareSuggest, Techjockey, Slashdot) | **Later**, once a real client runs Lintora. No listing, rating or review before that |
 | One vendor's farm of "Best ... 2026" and "Top 10 ... 2026" posts, several per query (S6) | **No.** No "best", "top" or "#1" in our titles. CN1 carries a dated, sourced price table instead, which can win the same price searches honestly |
 | Vendor comparison pages (Powerplay's "Buildertrend vs Procore vs Powerplay", S10) | **Not on the page.** CN7 may name tools with public, dated facts only |
 | Swapped-name city and country templates (Codingclave Kochi and Thiruvananthapuram pages, S19; Sendan's city by ERP brand pages, S59; Archdesk's en-ae, en-au, en-ca procurement pages, S79) | **No.** Each post carries facts only it has (section 6.6) |
 | Compliance words in titles ("FTA accredited", "ZATCA Phase 2", S53, S59) | **Only where true and scoped:** "what your system must do for ZATCA" in CN4; never "ZATCA approved", "FTA accredited" or "certified" until a real accreditation exists |
 | A price on the page | **Yes**, only from `src/content/prices.ts` (the pricing researcher sets the construction rows; the founder's floor is about USD 1,500, in round INR, AED, SAR, QAR, KWD, OMR and BHD figures) |
-| Unsourced savings ("15 to 25% cost saving", "40% faster payments", "30% lower costs") | **No.** No result figures at all: no construction firm runs [Name] yet |
+| Unsourced savings ("15 to 25% cost saving", "40% faster payments", "30% lower costs") | **No.** No result figures at all: no construction firm runs Lintora yet |
 | "Kochi's #1" and similar claims (S14) | **No** |
 
 ### 2.2 Who looks strongest, by type (seen, not ranked)
@@ -211,11 +211,11 @@ Checked against what ranks and what is measured:
 
 | Item | Text | Count |
 |---|---|---|
-| Title (absolute, at most 60) | **`[Name]: Construction ERP for Contractors and Builders`** | 47 plus the name (54 with a 7-letter name; fits names up to 13 letters) |
-| Fallback title | `[Name]: Construction ERP Software for Builders` | 40 plus the name |
-| Meta, before `prices.ts` has the rows | **`[Name], construction ERP we build for contractors and builders: leads, BOQ estimates, project boards, purchases, labour, equipment, accounts, a client app.`** | 149 plus the name (154 to 159 for names of 5 to 10 letters) |
-| Meta, once the price row exists | `[Name], construction ERP from INR X,XX,XXX: leads, BOQ estimates, team boards, purchases, labour, equipment, accounts, a client portal, WhatsApp updates.` | 147 plus the name, counted with a 12-character figure such as the form "INR X,XX,XXX"; the figure only from `prices.ts`; re-measure on the build day |
-| H1 | **`[Name]: construction ERP for contractors, builders and interior fit-out firms`** | |
+| Title (absolute, at most 60) | **`Lintora: Construction ERP for Contractors and Builders`** | 47 plus the name (54 with a 7-letter name; fits names up to 13 letters) |
+| Fallback title | `Lintora: Construction ERP Software for Builders` | 40 plus the name |
+| Meta, before `prices.ts` has the rows | **`Lintora, construction ERP we build for contractors and builders: leads, BOQ estimates, project boards, purchases, labour, equipment, accounts, a client app.`** | 149 plus the name (154 to 159 for names of 5 to 10 letters) |
+| Meta, once the price row exists | `Lintora, construction ERP from INR X,XX,XXX: leads, BOQ estimates, team boards, purchases, labour, equipment, accounts, a client portal, WhatsApp updates.` | 147 plus the name, counted with a 12-character figure such as the form "INR X,XX,XXX"; the figure only from `prices.ts`; re-measure on the build day |
+| H1 | **`Lintora: construction ERP for contractors, builders and interior fit-out firms`** | |
 | Line under the H1 | "Leads, estimates, projects with a board for every team, purchases, subcontractors, labour, equipment and accounts in one system, with a client portal and WhatsApp updates, for India and the Gulf." | |
 | Honesty line near the top | "A system we build for your company from a ready design and scope. No construction firm runs it yet. Screens and the film show sample data." | |
 
@@ -228,7 +228,7 @@ Checked against what ranks and what is measured:
 
 ### 5.4 Heading map (each H2 owns one phrase family)
 
-1. What [Name] runs (construction erp software, construction management software)
+1. What Lintora runs (construction erp software, construction management software)
 2. Leads, site visits and signed contracts (construction crm, crm for contractors; one line linking `/blog/real-estate-crm-kerala` for builders selling units)
 3. Estimates, BOQ and tenders (construction estimating software, boq software, quantity takeoff)
 4. Projects with a board for every team (construction project management software, construction project management tools)
@@ -284,15 +284,15 @@ No FAQ markup (section 5.7).
 
 ### 5.7 Schema
 
-A **Service** with **Offers** (minPrice per currency from `prices.ts`, as on Odanta) and Organization as provider, plus a **BreadcrumbList** (Home, Proposals, [Name]). A VideoObject only if the tour film ships, as on Odanta. **Never** FAQPage, Product, SoftwareApplication, AggregateRating or Review.
+A **Service** with **Offers** (minPrice per currency from `prices.ts`, as on Odanta) and Organization as provider, plus a **BreadcrumbList** (Home, Proposals, Lintora). A VideoObject only if the tour film ships, as on Odanta. **Never** FAQPage, Product, SoftwareApplication, AggregateRating or Review.
 
 ### 5.8 Internal links
 
 **Into the page (one line each, no proof copied):**
 - `/services/erp-development`: one sentence ("a construction ERP we have scoped, with a price"), never "construction erp software" as its own heading.
-- `/services/custom-software-development`: the proposals line gains [Name] for construction firms.
+- `/services/custom-software-development`: the proposals line gains Lintora for construction firms.
 - `/services/crm-development`, `/services/app-development`, `/services/ai-automation`: one line each where the module fits (leads; the site app; automations).
-- `/industries/construction-interiors`: one sentence or FAQ, "Need software, not marketing? See [Name]", linking the page. The industry page keeps its marketing intent.
+- `/industries/construction-interiors`: one sentence or FAQ, "Need software, not marketing? See Lintora", linking the page. The industry page keeps its marketing intent.
 - `/pricing`: the construction rows once in `prices.ts`.
 - `/proposals` hub and the sister proposals (`/proposals/dental-clinic-management-software`, `/proposals/pet-care-management-software`, `/proposals/school-transport-management-system-kuwait`) as "another system we have scoped".
 - Posts: `/blog/real-estate-crm-kerala` (one sentence for builders who need site, purchases and accounts beyond the sales CRM), `/blog/custom-erp-vs-odoo-zoho`, `/blog/erp-implementation`, `/blog/custom-software-development-cost-india`, `/blog/uae-e-invoicing`; `llms.txt` and the proposals sitemap.
@@ -302,7 +302,7 @@ A **Service** with **Offers** (minPrice per currency from `prices.ts`, as on Oda
 ### 5.9 Proof, honestly
 
 - Software proof, as the site already words it: Xale (built by the team behind Marketlube), ReelsBuddy's ERP (its case study), the ZAJEL customs portal (design and development support).
-- **Luxart Builders and Hiline Developers are marketing clients.** If named at all, one sentence: "We also run marketing and built websites for two Calicut builders, Luxart Builders and Hiline Developers; neither uses [Name]." with their case study links. Never "built for", never a logo row, never in the H1, meta or schema. **Founder decision SD1:** name them on the page (default: yes, that one labelled sentence) or keep them on the industry page only.
+- **Luxart Builders and Hiline Developers are marketing clients.** If named at all, one sentence: "We also run marketing and built websites for two Calicut builders, Luxart Builders and Hiline Developers; neither uses Lintora." with their case study links. Never "built for", never a logo row, never in the H1, meta or schema. **Founder decision SD1:** name them on the page (default: yes, that one labelled sentence) or keep them on the industry page only.
 
 ### 5.10 The rule: never a page per place
 
@@ -312,7 +312,7 @@ No Kerala, Kochi, Calicut, Mumbai, Bengaluru, Dubai, Abu Dhabi, UAE, Saudi, Riya
 
 ## 6. The posts
 
-Every post: author Althameem Ali with the provenance line ("Drafted with AI tools; researched, edited and approved by Althameem Ali"), a `> **Quick answer:**` opening, the disclosure "We build custom construction software ([Name]), and monthly apps compete with it.", the page linked within the first 150 words, a "checked on" date, "Not legal or tax advice" where rules appear, one first-party element, a closing "How [Name] handles this" box with "No construction firm runs [Name] yet", and no em or en dashes. Category: "Software, ERP and Apps". Titles above 47 characters are absolute titles (no suffix). IDs CN1 to CN8 are free in `SEO-BLOG-PLAN.md` (checked 11 Oct 2026).
+Every post: author Althameem Ali with the provenance line ("Drafted with AI tools; researched, edited and approved by Althameem Ali"), a `> **Quick answer:**` opening, the disclosure "We build custom construction software (Lintora), and monthly apps compete with it.", the page linked within the first 150 words, a "checked on" date, "Not legal or tax advice" where rules appear, one first-party element, a closing "How Lintora handles this" box with "No construction firm runs Lintora yet", and no em or en dashes. Category: "Software, ERP and Apps". Titles above 47 characters are absolute titles (no suffix). IDs CN1 to CN8 are free in `SEO-BLOG-PLAN.md` (checked 11 Oct 2026).
 
 ### CN1. Cost in India (wave A)
 
@@ -468,7 +468,7 @@ Each URL publishes the day it passes its checks (founder, 11 Oct 2026: no future
 - **No city or country pages** for the product, under any folder: kerala, kochi, calicut, thiruvananthapuram, mumbai, bengaluru, pune, delhi, dubai, abu dhabi, sharjah, uae, saudi arabia, riyadh, jeddah, qatar, doha, kuwait, oman, muscat, bahrain, manama.
 - **No wording variants as pages:** construction management software, construction project management software, construction crm, builder crm, contractor billing, ra bill software, boq software, labour management, construction payroll, equipment management, site camera.
 - **No feature sub-pages of the proposal** (no `/proposals/construction-erp-software/<module>`); modules are H2s.
-- No "best", "top" or "#1" construction software lists or titles; no ratings, reviews, client counts or savings figures for [Name]; no Product, SoftwareApplication, AggregateRating, Review or FAQPage markup.
+- No "best", "top" or "#1" construction software lists or titles; no ratings, reviews, client counts or savings figures for Lintora; no Product, SoftwareApplication, AggregateRating, Review or FAQPage markup.
 - No "construction CRM" post (6.2); no Arabic or Malayalam page, and no machine translation; no claims of ZATCA, FTA or any certification or accreditation we do not hold; no partner-status claims for any vendor.
 - No result claims from live cameras or AI (no "AI safety detection", no "x% faster"); no live camera demo with real people's faces.
 - Luxart Builders and Hiline Developers never described as software clients.
@@ -566,7 +566,7 @@ What each set decides: A settles the slug condition (5.1) and which "later" post
 
 | Item | Status | Default until answered |
 |---|---|---|
-| The product name | Another researcher's file | `[Name]` in every string; re-measure titles and metas once named |
+| The product name | Another researcher's file | `Lintora` in every string; re-measure titles and metas once named |
 | The construction rows in `prices.ts` (founder's floor about USD 1,500; round INR and Gulf figures) | Pricing researcher | Meta without a price (5.2) |
 | Whether "construction crm" may be an H2 on the page under `SEO-KEYWORDS.md` rule 7 | Rule 7 is written for xale.in's CRM product searches; the proposals note allows a solution's product phrase | Default: one H2 on the page, no post; the lead confirms |
 | An `SEO-KEYWORDS.md` row for the page | Odanta has one; Tailora relies on seo-lint's `ROW_ALLOW` | Add a row like Odanta's, with CN1 to CN8 primaries beside it |

@@ -1,12 +1,12 @@
-# [Name] feature map: the construction ERP (features stage, 11 Oct 2026)
+# Lintora feature map: the construction ERP (features stage, 11 Oct 2026)
 
-> **Name note:** the product name is not chosen yet. This file says "[Name]" or "the construction ERP". "Ask [Name]" is the AI chat add-on.
+> **Name note:** the product name is not chosen yet. This file says "Lintora" or "the construction ERP". "Ask Lintora" is the AI chat add-on.
 
-**What this is.** The features stage of the construction ERP proposal. [Name] is software that Marketlube, a growth partner in Calicut (Kozhikode), Kerala, will build for construction companies in India (Kerala first) and the GCC (UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain). It serves contractors, builders and developers, and interior fit-out firms, plus their clients, staff, subcontractors and suppliers. This file maps every area into one module tree, tags each feature **core**, **add-on** or **later**, lists 50 starter automation rules, sets out how the client portal shows live CCTV and money, and lists what the founder's brief did not name.
+**What this is.** The features stage of the construction ERP proposal. Lintora is software that Marketlube, a growth partner in Calicut (Kozhikode), Kerala, will build for construction companies in India (Kerala first) and the GCC (UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain). It serves contractors, builders and developers, and interior fit-out firms, plus their clients, staff, subcontractors and suppliers. This file maps every area into one module tree, tags each feature **core**, **add-on** or **later**, lists 50 starter automation rules, sets out how the client portal shows live CCTV and money, and lists what the founder's brief did not name.
 
 **How it was made.** Researched and written on Sunday 11 Oct 2026 by one researcher of the planning team. Method and limits are in §1. Only this file was written. Planning only.
 
-**House rules.** [Name] does not exist yet. It is a system we build for each company from a ready design, scope and price, never a product with users. No invented clients, figures, reviews or certifications. Plain, easy English. No "best", "top" or "#1" in any title. Marketlube is a "growth partner", never anything else. No prices of other products in this file (the pricing file does prices).
+**House rules.** Lintora does not exist yet. It is a system we build for each company from a ready design, scope and price, never a product with users. No invented clients, figures, reviews or certifications. Plain, easy English. No "best", "top" or "#1" in any title. Marketlube is a "growth partner", never anything else. No prices of other products in this file (the pricing file does prices).
 
 ---
 
@@ -15,7 +15,7 @@
 1. **25 modules and 367 features** (§5, counts in §5.26): **267 core, 71 add-on, 29 later.** Plus 50 starter automation rules (§6), of which 45 run in the core.
 2. **Every ask in the brief is in the core:** leads and CRM, projects with **their own board for each team** (civil, MEP, finishing, procurement, design, sales or any team the company adds), accounts, automations, WhatsApp updates, the client login portal (work status, **live view from the site's own CCTV**, amounts paid, **where the money went** by package and by cost type, change order approvals), estimating and preconstruction, procurement and subcontractors, equipment and fleet, and workforce, payroll and HR (§2 maps each ask).
 3. **What the brief missed (§9):** change orders and variations, RFIs and submittals, drawing control, daily progress reports, quality and safety, snag lists and handover, permits, warranty and defect liability, material reconciliation and wastage, site petty cash, retention and advances, tax deductions on contractor bills, real estate sales and RERA reports for developers, cash flow, multi-company, roles, audit log, offline mode and worker languages. Most go in the core; developer sales and RERA are an add-on.
-4. **Boards that hand work across teams.** The tools we read keep one task list per project (Fieldwire shows kanban, Gantt and calendar views of one task list [search extract]). [Name] gives each team its own board inside each project, and a card moves from civil ("ready for MEP") to the MEP board on its own (TB-05). We saw this in none of the products we read.
+4. **Boards that hand work across teams.** The tools we read keep one task list per project (Fieldwire shows kanban, Gantt and calendar views of one task list [search extract]). Lintora gives each team its own board inside each project, and a card moves from civil ("ready for MEP") to the MEP board on its own (TB-05). We saw this in none of the products we read.
 5. **The client sees the truth, set by the contract.** On a cost-plus or owner's project, the portal shows real spend with bills. On a lump sum or item-rate contract, it shows value of work done by package and what was billed and paid, never the contractor's own margins (§8).
 6. **Live view without new cameras.** Most sites already have a Hikvision, CP Plus or Dahua recorder (NVR). A small relay box on site pulls the camera's RTSP stream and sends it out to our server only while someone is watching; snapshots every 10 to 30 minutes build a time-lapse. Audio is always off; the client sees only their own project, in site hours (§7).
 7. **WhatsApp is the main channel** for clients, staff, subcontractors and suppliers, through the official WhatsApp Business Platform. Every template is tagged utility or marketing; marketing needs a recorded opt-in (§6.2).
@@ -39,7 +39,7 @@
 
 ## 2. The founder's asks, mapped
 
-| The brief said | Where it lives in [Name] | Tag |
+| The brief said | Where it lives in Lintora | Tag |
 |---|---|---|
 | Manage leads | Leads and CRM (LD), §5.2 | C |
 | Manage projects | Projects and schedule (PJ), §5.4; daily progress (DP), §5.6 | C |
@@ -119,7 +119,7 @@ All read 11 Oct 2026 as search result text (§1). What each covers, from what we
 ## 4. The module tree
 
 ```
-[Name]
+Lintora
 ├── Home (HM): projects at a glance, money cards, alerts, approvals, follow-ups, labour on site
 ├── Leads and CRM (LD): capture, pipeline, site visits, quick estimate, proposal, won to project
 ├── Estimating and preconstruction (ES): BOQ, rate analysis, cost library, takeoff, tender,
@@ -147,10 +147,10 @@ All read 11 Oct 2026 as search result text (§1). What each covers, from what we
 ├── Company, roles and audit (AD)
 ├── Site app, offline and languages (MB)
 ├── Settings and country packs (SG)
-└── Ask [Name] (AI) [add-on]
+└── Ask Lintora (AI) [add-on]
 ```
 
-**A project's journey through [Name]:** enquiry on WhatsApp or the website (LD) → site visit and requirement → quick estimate, then BOQ and quotation (ES) → won: the estimate becomes the budget and the payment stages become the billing plan (PJ, AC) → boards for each team (TB) → daily progress from site (DP), materials ordered and received (PR, ST), subcontractors measured and paid (SC), labour and machines logged (HR, EQ) → milestones reached, client billed and paid (AC) → the client follows it all, live, on the portal and WhatsApp (CP, CV, WA) → snags, handover and the defect liability period (QS).
+**A project's journey through Lintora:** enquiry on WhatsApp or the website (LD) → site visit and requirement → quick estimate, then BOQ and quotation (ES) → won: the estimate becomes the budget and the payment stages become the billing plan (PJ, AC) → boards for each team (TB) → daily progress from site (DP), materials ordered and received (PR, ST), subcontractors measured and paid (SC), labour and machines logged (HR, EQ) → milestones reached, client billed and paid (AC) → the client follows it all, live, on the portal and WhatsApp (CP, CV, WA) → snags, handover and the defect liability period (QS).
 
 ---
 
@@ -634,7 +634,7 @@ All read 11 Oct 2026 as search result text (§1). What each covers, from what we
 | SG-09 | Google Calendar sync | L | none seen | |
 | SG-10 | Open API | L | XPD (Procore connector), CAM (API links) | |
 
-### 5.25 Ask [Name] AI chat (AI), add-on
+### 5.25 Ask Lintora AI chat (AI), add-on
 
 | ID | Feature | Tag | Seen at | Notes |
 |---|---|---|---|---|
@@ -676,7 +676,7 @@ All read 11 Oct 2026 as search result text (§1). What each covers, from what we
 | Company, roles and audit (AD) | 8 | 3 | 1 | 12 |
 | Site app, offline and languages (MB) | 6 | 3 | 1 | 10 |
 | Settings and country packs (SG) | 7 | 1 | 2 | 10 |
-| Ask [Name] AI chat (AI) | 0 | 8 | 1 | 9 |
+| Ask Lintora AI chat (AI) | 0 | 8 | 1 | 9 |
 | **Total** | **267** | **71** | **29** | **367** |
 
 The pricing stage may move rows between core and add-on so the page and the price list agree (Tailora's plan did this with branches). Starter rules: 50 in §6.1; 45 run in the core, and 5 come with add-ons (AR-27 and AR-47 with the GCC pack; AR-48 to AR-50 with developer sales).
@@ -687,7 +687,7 @@ The pricing stage may move rows between core and add-on so the page and the pric
 
 ### 6.1 Starter automation rules (When / If / Send / At)
 
-Each rule can be edited or switched off, and every run is logged (AU-04). **Guards on every rule** (AU-07): channel consent; quiet hours 9:00 pm to 8:00 am local time, except AR-25 (safety); a weekly limit per person; stop on reply, approval or payment; the do-not-message list. **Client messages about delays or money disputes wait for the PM's approval** (AU-06). **Marketing goes only to people with a recorded opt-in, and never to workers.** The WhatsApp category is our reading of Meta's rules (§6.2); Meta decides each template's category when it reviews it. [Name] makes no AI phone calls in this plan.
+Each rule can be edited or switched off, and every run is logged (AU-04). **Guards on every rule** (AU-07): channel consent; quiet hours 9:00 pm to 8:00 am local time, except AR-25 (safety); a weekly limit per person; stop on reply, approval or payment; the do-not-message list. **Client messages about delays or money disputes wait for the PM's approval** (AU-06). **Marketing goes only to people with a recorded opt-in, and never to workers.** The WhatsApp category is our reading of Meta's rules (§6.2); Meta decides each template's category when it reviews it. Lintora makes no AI phone calls in this plan.
 
 **Sales and leads**
 
@@ -801,7 +801,7 @@ Each rule can be edited or switched off, and every run is logged (AU-04). **Guar
 | Suppliers | quote requests, POs, deliveries, short deliveries (AR-31 to AR-34) | never |
 | Workers | wage slips (AR-45), safety alerts | never |
 
-**What decides the category.** Utility templates are for non-promotional messages tied to a customer's action, request, account, order, transaction or service; marketing templates promote, persuade or try to win back; a template that mixes both is treated as marketing; Meta can re-classify a template, which changes its cost [search extract: Exotel, LINK Mobility and Spur help pages]. Our dental features file read Meta's own template guidelines on 11 Oct 2026: utility covers transaction updates, payment reminders and feedback on past engagements, and a birthday greeting is Meta's own marketing example; it also records Meta's per-message charges and India and UAE rates (`docs/research/dental-2026-10-11/features.md` §7, read in the repo 11 Oct 2026). So [Name] keeps every offer out of utility templates, and builds offers as separate marketing templates [ours].
+**What decides the category.** Utility templates are for non-promotional messages tied to a customer's action, request, account, order, transaction or service; marketing templates promote, persuade or try to win back; a template that mixes both is treated as marketing; Meta can re-classify a template, which changes its cost [search extract: Exotel, LINK Mobility and Spur help pages]. Our dental features file read Meta's own template guidelines on 11 Oct 2026: utility covers transaction updates, payment reminders and feedback on past engagements, and a birthday greeting is Meta's own marketing example; it also records Meta's per-message charges and India and UAE rates (`docs/research/dental-2026-10-11/features.md` §7, read in the repo 11 Oct 2026). So Lintora keeps every offer out of utility templates, and builds offers as separate marketing templates [ours].
 
 **Other WhatsApp rules we build in.** The official WhatsApp Business Platform only (no personal-number tools) [ours]. Messages are one-to-one; posting into the site's WhatsApp groups through the official API is [verify]. Outside the 24-hour window after a person's last message, a business sends only Meta-approved templates [verify against Meta's current docs]. Opt-in and opt-out are recorded per channel (LD-13, WA-05). The pricing file decides how message costs pass to the client.
 
@@ -813,7 +813,7 @@ Each rule can be edited or switched off, and every run is logged (AU-04). **Guar
 
 Most sites run IP cameras into a network video recorder (NVR) from a common brand (Hikvision, CP Plus, Dahua). Owners watch on the brand's phone app, which uses the brand's own cloud (P2P) so no router setup is needed: CP Plus says its iCMOB app offers "InstaOn" cloud viewing and its ezyFi app gives P2P live view; P2P setups use a QR code or the recorder's serial number [search extract: App Store listings; a non-official Cal Poly page]. These apps are for one owner with full access. They are not built to show one client only their own project inside another company's portal [ours].
 
-### 7.2 Ways to bring cameras into [Name]
+### 7.2 Ways to bring cameras into Lintora
 
 | Route | How it works | Good for | Limits | Tag |
 |---|---|---|---|---|
@@ -840,7 +840,7 @@ The data rule: **GB per day = Mbps × 86,400 ÷ 8 ÷ 1,000**; a 2 MP (1080p) cam
 
 ### 7.4 Privacy limits
 
-| Limit | What [Name] does | Why |
+| Limit | What Lintora does | Why |
 |---|---|---|
 | No audio | Audio is never pulled from the stream (CV-07) | Workers talk on site; one Saudi guide says cameras that record audio are barred in public places without special permits [search extract, one source; verify] |
 | Notice boards | The company puts a board at every gate in English, Malayalam and Hindi (Arabic and Urdu in the Gulf): cameras in use, who runs them, why, a contact | India's DPDP Rules notice duties start 13 May 2027 [search extract]; a commentator notes CCTV captures personal data but the Act has no CCTV-specific consent path [search extract: MediaNama]. The UAE PDPL stresses openness and applies outside DIFC and ADGM [search extract] |
@@ -848,7 +848,7 @@ The data rule: **GB per day = Mbps × 86,400 ÷ 8 ÷ 1,000**; a 2 MP (1080p) cam
 | Site hours only | Clients see live view in site hours (CV-05) | Nights show guards and stored material, not work [ours] |
 | Places never filmed | No camera on labour camps, toilets, changing or rest areas; privacy masks over neighbours' windows and roads (CV-08) | Saudi Arabia's camera law bans cameras in changing rooms, restrooms and similar places, fine SR 10,000 [search extract: Arab News, Lexis Middle East] |
 | No recordings to clients | Clients get live view, snapshots and time-lapse, never recorded footage; staff clip saves are logged (CV-12) | Saudi Arabia bans transferring or publishing camera recordings without approval, fine SR 20,000 [search extract: Gulf News, Saudi Gazette, Lexis Middle East]. **Client live view on Saudi sites needs a legal check first [verify]** |
-| Retention | The NVR keeps recordings as local rules say; [Name] keeps snapshots and time-lapse for the project and its defect period, then deletes them (company setting); live streams are not stored | Dubai: at least 31 days under SIRA's rules [search extract: Al Tamimi]; Saudi Arabia: 90 days per one law firm blog [search extract; verify]; India: no CCTV period found [search extract] |
+| Retention | The NVR keeps recordings as local rules say; Lintora keeps snapshots and time-lapse for the project and its defect period, then deletes them (company setting); live streams are not stored | Dubai: at least 31 days under SIRA's rules [search extract: Al Tamimi]; Saudi Arabia: 90 days per one law firm blog [search extract; verify]; India: no CCTV period found [search extract] |
 | Viewing log | Who watched which camera, when, for how long (CV-06) | [ours] |
 | Workers' faces | No face recognition on any client view; face attendance (HR-15) is a separate HR feature with consent | [ours] |
 
@@ -946,16 +946,16 @@ Features a construction company in India or the GCC expects that the brief did n
 
 ---
 
-## 10. Gaps in the market [Name] can fill
+## 10. Gaps in the market Lintora can fill
 
 1. **A board for each team, inside each project, with hand-offs.** Fieldwire shows one task list in several views [search extract]; we saw no product that gives civil, MEP and finishing their own boards and passes a card from one to the next.
 2. **A client portal that shows money honestly.** Buildertrend's portal covers approvals, selections and payments [search extract]; a builder's own app (Brick & Bolt) shows payments and progress [search extract]. None we read shows "where the money went" by package and cost type, set by contract type.
 3. **Live view from the cameras the site already has.** Construction camera services sell their own units [search extract]; we found no ERP that pulls the site's existing NVR, on demand, with client-safe limits.
-4. **WhatsApp as the channel, not the enemy.** Indian vendors pitch themselves as replacing WhatsApp [search extract: Powerplay, Brick & Bolt]. [Name] keeps WhatsApp for what people already do there, with templates, a log and an approval step, and keeps the record in the system.
+4. **WhatsApp as the channel, not the enemy.** Indian vendors pitch themselves as replacing WhatsApp [search extract: Powerplay, Brick & Bolt]. Lintora keeps WhatsApp for what people already do there, with templates, a log and an approval step, and keeps the record in the system.
 5. **Readable rules with a run log.** We saw AI agents (Procore) [search extract] but no list of plain When / If / Send / At rules an owner can read.
 6. **India and the Gulf in one system.** GST, TDS, RA bills, UPI, K-SMART and Athidhi for Kerala; VAT, WPS, gratuity, midday break, three-decimal dinars and Arabic for the Gulf; one group, two countries (AD-02).
 7. **Malayalam for owners and supervisors; Hindi and eastern languages for workers.** Powerplay says "vernacular" [search extract]; we found no Malayalam construction software.
-8. **Built for the company, not a seat licence.** The global suites are sold as subscriptions to large firms; [Name] is built per company from a ready design (the pricing file sets the terms).
+8. **Built for the company, not a seat licence.** The global suites are sold as subscriptions to large firms; Lintora is built per company from a ready design (the pricing file sets the terms).
 
 ---
 

@@ -1,12 +1,12 @@
-# [Name] price plan: the construction ERP (pricing stage, 11 Oct 2026)
+# Lintora price plan: the construction ERP (pricing stage, 11 Oct 2026)
 
-> **Name note:** the product name is not chosen yet. This file says "[Name]" or "the construction ERP". "Ask [Name]" is the AI chat add-on. Every figure here is a proposal for the founder. None is on the site yet.
+> **Name note:** the product name is not chosen yet. This file says "Lintora" or "the construction ERP". "Ask Lintora" is the AI chat add-on. Every figure here is a proposal for the founder. None is on the site yet.
 
 **What this is.** The pricing stage of the construction ERP open proposal. It sets the "from" prices in the seven markets the site prints (INR; one figure for AED, QAR and SAR; KWD, OMR and BHD), shows the arithmetic, lists what other construction software costs, names each founder decision with a default, gives sample costs for a contractor in Kerala and one in Dubai, and shows how the rows would land in `src/content/prices.ts`. Written on Sunday 11 Oct 2026 by one researcher of the planning team. Only this file was written.
 
 **Models.** Odanta's pricing (`docs/research/dental-2026-10-11/plan.md` §6) and Tailora's (`docs/research/pets-2026-10-11/plan.md` §6; Tailora has no pricing file of its own, so its plan section is the model), and `src/content/prices.ts` as it stands on this branch (`claude/construction-erp`).
 
-**House rules.** [Name] does not exist yet, and no construction company runs it. No invented clients, figures, reviews or certifications. Marketlube is a growth partner. Every price is "from" and before tax. No web address for the product.
+**House rules.** Lintora does not exist yet, and no construction company runs it. No invented clients, figures, reviews or certifications. Marketlube is a growth partner. Every price is "from" and before tax. No web address for the product.
 
 ---
 
@@ -37,21 +37,21 @@ Global vendors that no repo file priced (Buildertrend, Fieldwire, Autodesk, Onsi
 
 | Row | India | UAE, Qatar, Saudi Arabia (AED, QAR, SAR) | Kuwait | Oman | Bahrain | Unit | Default |
 |---|---|---|---|---|---|---|---|
-| **[Name] Core** | **INR 1,40,000** | **5,500** | **KWD 450** | **OMR 550** | **BHD 550** | once | priced (the founder's "from USD 1,500") |
-| [Name] care with hosting | INR 3,000 | 500 | KWD 40 | OMR 50 | BHD 50 | a month, from month 4 | priced |
+| **Lintora Core** | **INR 1,40,000** | **5,500** | **KWD 450** | **OMR 550** | **BHD 550** | once | priced (the founder's "from USD 1,500") |
+| Lintora care with hosting | INR 3,000 | 500 | KWD 40 | OMR 50 | BHD 50 | a month, from month 4 | priced |
 | Each further branch | INR 25,000 | 1,500 | KWD 120 | OMR 150 | BHD 150 | once | priced (Odanta's rung) |
 | Each further company in the group | INR 50,000 | 2,500 | KWD 200 | OMR 250 | BHD 250 | once | priced |
 | Live site view: each further active site | INR 1,000 | 250 | KWD 20 | OMR 25 | BHD 25 | a month | priced; the first site is in the core |
 | Gulf payroll pack, one country | (not printed) | 5,000 | KWD 400 | OMR 500 | BHD 500 | once | priced; Kuwait quoted until its new system is read |
-| [Name] in Arabic | (not printed) | 10,000 | KWD 800 | OMR 1,000 | BHD 1,000 | once | priced |
+| Lintora in Arabic | (not printed) | 10,000 | KWD 800 | OMR 1,000 | BHD 1,000 | once | priced |
 | Developer sales (units, bookings, payment plans, RERA) | INR 2,00,000 | 10,000 | KWD 800 | OMR 1,000 | BHD 1,000 | once | priced |
 | Online payments, one gateway | INR 25,000 | 1,500 | KWD 120 | OMR 150 | BHD 150 | once | priced (Odanta's rung) |
 | Client app in the stores | INR 1,00,000 | 5,000 | KWD 400 | OMR 500 | BHD 500 | once | priced (Odanta's rung) |
-| AI: Ask [Name] (`ai-assistant`, list row) | INR 1,50,000 | 8,000 | KWD 650 | OMR 800 | BHD 800 | once | on the page |
+| AI: Ask Lintora (`ai-assistant`, list row) | INR 1,50,000 | 8,000 | KWD 650 | OMR 800 | BHD 800 | once | on the page |
 | AI: DPR from a voice note (`ai-step`, list row) | INR 50,000 | 2,500 | KWD 200 | OMR 250 | BHD 250 | once | on the page |
 | AI: WhatsApp enquiry assistant (`ai-whatsapp`, list row) | INR 50,000 | 4,000 | KWD 330 | OMR 400 | BHD 400 | once | on the page |
 | AI: voice agent (`ai-voice`, list row) | INR 2,00,000 | 10,000 | KWD 800 | OMR 1,000 | BHD 1,000 | once | off the page at launch (PD14) |
-| Care with an AI add-on (`care-sw`, list row) | INR 10,000 | 500 | KWD 40 | OMR 50 | BHD 50 | a month | replaces [Name] care |
+| Care with an AI add-on (`care-sw`, list row) | INR 10,000 | 500 | KWD 40 | OMR 50 | BHD 50 | a month | replaces Lintora care |
 
 **Quoted, never "from":** e-invoicing connections (UAE, Saudi Arabia, Oman), hosting inside a Gulf country until a shared deployment runs there, Dubai off-plan escrow fields, links to construction camera services, GPS tracker links, face attendance, more worker languages, Tally export (PD16), and any change beyond the ready design.
 
@@ -64,7 +64,7 @@ Global vendors that no repo file priced (Buildertrend, Fieldwire, Autodesk, Onsi
 
 ### 0.3 The decisions that matter most (all sixteen in §8)
 
-1. **PD1:** build the [Name] base once, at our cost, so "from USD 1,500" can hold. Default: yes; estimate the base before the first quote is signed.
+1. **PD1:** build the Lintora base once, at our cost, so "from USD 1,500" can hold. Default: yes; estimate the base before the first quote is signed.
 2. **PD3:** the Gulf core at dollar parity (AED 5,500, your brief) rather than the list's India × 1.3 rule (AED 7,000). Default: your brief.
 3. **PD5:** care INR 3,000 a month, not Odanta's INR 2,000: a construction company stores and syncs far more.
 4. **PD8:** live view: the first site in the core, then INR 1,000 or AED 250 a month for each further active site.
@@ -170,7 +170,7 @@ All facts below were read on 11 Oct 2026 as search result text by `seo.md` (sour
 - **INR 1,40,000 = USD 1,446.68** at 96.7733.
 - **The band:** INR 1,40,000 stays at or below USD 1,500 while the rate is at least 1,40,000 ÷ 1,500 = 93.33, and stays within 5% while the rate is at most 1,40,000 ÷ 0.95 ÷ 1,500 = 98.25. So it holds from **93.34 to 98.24** rupees a dollar.
 - **Not chosen:** INR 1,45,000 (0.11% below: closer, but no rung on the ladder uses it, and it reads like a live conversion); INR 1,50,000 (3.33% above USD 1,500, so "from USD 1,500" would be untrue in India).
-- **The meta description:** "INR 1,40,000" is 12 characters, the width seo.md §5.2 measured its meta with. "[Name], construction ERP from INR 1,40,000: leads, BOQ estimates, team boards, purchases, labour, equipment, accounts, a client portal, WhatsApp updates." is 147 characters plus the name, so 152 to 160 for names of 5 to 13 letters [ours, counted by script].
+- **The meta description:** "INR 1,40,000" is 12 characters, the width seo.md §5.2 measured its meta with. "Lintora, construction ERP from INR 1,40,000: leads, BOQ estimates, team boards, purchases, labour, equipment, accounts, a client portal, WhatsApp updates." is 147 characters plus the name, so 152 to 160 for names of 5 to 13 letters [ours, counted by script].
 
 ### 4.2 The one Gulf figure: AED, QAR and SAR 5,500
 
@@ -216,17 +216,17 @@ Revisit only if Marketlube starts selling outside India and the GCC.
 - **For a Gulf company:** VAT tax invoices in the company's currency (three decimals for KWD, OMR and BHD), on bilingual Arabic and English invoice and receipt templates (PD6).
 - **Set-up on the ready design:** the company's name, logo, letterheads, number series, cost codes, packages, cost types, rates, tax set-up, team boards and message templates; **one import from Excel** (projects, BOQ, suppliers, subcontractors, workers, opening balances); testing; one day of training at a Kerala office, remote elsewhere.
 - **Hosting for the first 3 months.**
-- **Go-live:** within 8 weeks, with a first working draft in about 2 weeks (PD4). Odanta's is within 6 weeks; [Name] sets up more modules, an import of BOQs and balances, WhatsApp templates that Meta reviews, and a camera relay.
+- **Go-live:** within 8 weeks, with a first working draft in about 2 weeks (PD4). Odanta's is within 6 weeks; Lintora sets up more modules, an import of BOQs and balances, WhatsApp templates that Meta reviews, and a camera relay.
 
-**The condition (PD1).** The list's own ERP rows price the first module with its foundation at INR 4,00,000 and four to six linked modules at INR 12,00,000 (`erp-first`, `erp-suite`). [Name]'s core has 25 modules. INR 1,40,000 is only honest if **the [Name] base is built once, at our cost, as real reusable software**, and each company pays to set it up on that ready design, as Odanta's C23 and Tailora's W2 require. The base's effort is not estimated here. Without it, the first company is quoted higher, or the from-scope narrows to a first phase (leads, estimates, projects with team boards, daily progress, the client portal with live view and money, accounts), with the rest phased in at the list's `erp-module` rung.
+**The condition (PD1).** The list's own ERP rows price the first module with its foundation at INR 4,00,000 and four to six linked modules at INR 12,00,000 (`erp-first`, `erp-suite`). Lintora's core has 25 modules. INR 1,40,000 is only honest if **the Lintora base is built once, at our cost, as real reusable software**, and each company pays to set it up on that ready design, as Odanta's C23 and Tailora's W2 require. The base's effort is not estimated here. Without it, the first company is quoted higher, or the from-scope narrows to a first phase (leads, estimates, projects with team boards, daily progress, the client portal with live view and money, accounts), with the rest phased in at the list's `erp-module` rung.
 
-**The line under the price on the page** (the template prints it; Odanta's form): "The design, the screens and the scope are ready, so you pay for building [Name] around your company on that design, not for designing it from nothing."
+**The line under the price on the page** (the template prints it; Odanta's form): "The design, the screens and the scope are ready, so you pay for building Lintora around your company on that design, not for designing it from nothing."
 
 ### 4.6 The Gulf figure breaks the list's × 1.3 rule, on your word
 
 - **India × 1.3:** INR 1,40,000 ÷ 26.3508 = AED 5,313; × 1.3 = AED 6,907, so **AED 7,000** (by `DINAR_RULE`: KWD 580, OMR 700, BHD 700).
 - **Your brief:** "starts from 1500 usd, equivalent round figure inr, kwd, etc.", one dollar value everywhere: **AED 5,500**.
-- **Default: your brief.** Know the effect: Odanta's Gulf core is AED 5,000 (USD 1,361) for a clinic system, so [Name] is only 10% dearer in the Gulf, while in India it is 40% dearer (INR 1,40,000 against INR 1,00,000). If you want the Gulf on the list's rule, AED 7,000 is the figure (PD3).
+- **Default: your brief.** Know the effect: Odanta's Gulf core is AED 5,000 (USD 1,361) for a clinic system, so Lintora is only 10% dearer in the Gulf, while in India it is 40% dearer (INR 1,40,000 against INR 1,00,000). If you want the Gulf on the list's rule, AED 7,000 is the figure (PD3).
 
 ---
 
@@ -234,7 +234,7 @@ Revisit only if Marketlube starts selling outside India and the GCC.
 
 Each row below says what it buys, its figure in all seven markets, whether it sits on Odanta's ladder, why, and the default. All figures were checked by script against `DINAR_RULE` at KWD 0.30815 (scratch script, 11 Oct 2026).
 
-### 5.1 [Name] care with hosting (a month, from month 4)
+### 5.1 Lintora care with hosting (a month, from month 4)
 
 | India | AED, QAR, SAR | KWD | OMR | BHD |
 |---|---|---|---|---|
@@ -293,7 +293,7 @@ Each row below says what it buys, its figure in all seven markets, whether it si
 - **Kuwait (PD10):** quoted until we read KWPS's file rules; then this row. The UAE file's layout itself was not read either (rules-gcc.md §1.3) [verify with a UAE bank before the first quote].
 - 3 to 4 weeks, with a test file at the company's bank.
 
-### 5.6 [Name] in Arabic (once)
+### 5.6 Lintora in Arabic (once)
 
 | India | AED, QAR, SAR | KWD | OMR | BHD |
 |---|---|---|---|---|
@@ -301,7 +301,7 @@ Each row below says what it buys, its figure in all seven markets, whether it si
 
 - **Markets:** `GULF6`, as Odanta's Arabic.
 - **Covers:** right-to-left screens for staff, the site app and the client portal; Arabic and English quotations, purchase orders, work orders, payment certificates, receipts, statements and letters; written with a native Arabic writer, never machine-translated. No Arabic voice.
-- **Off Odanta's rung (twice it), on purpose:** [Name] has 25 modules and 367 features (features.md §5.26) against Odanta's 282 and Tailora's 232, and many more printed documents. The rung is `ai-voice`'s (AED 10,000).
+- **Off Odanta's rung (twice it), on purpose:** Lintora has 25 modules and 367 features (features.md §5.26) against Odanta's 282 and Tailora's 232, and many more printed documents. The rung is `ai-voice`'s (AED 10,000).
 - **Saudi tax invoices must be in Arabic** (`SAR_EINVOICE_NOTE`, ZATCA, read 9 Oct 2026 [primary]), and rules-gcc.md asks for bilingual Gulf invoice templates by default. So the bilingual tax invoice and receipt are in the Gulf core (PD6), and a Saudi company can bill legally without this row.
 - **Alternative (PD11):** AED 5,000 (Odanta's rung) for the client portal and the documents only, with staff screens later.
 - 4 to 6 weeks.
@@ -342,14 +342,14 @@ Each row below says what it buys, its figure in all seven markets, whether it si
 
 | Add-on | List row | India | AED, QAR, SAR | KWD, OMR, BHD | Default |
 |---|---|---|---|---|---|
-| **Ask [Name]**: answers from the company's own data, shows its working, acts only after Confirm, never approves bills or moves money (features.md AI-01 to AI-08) | `ai-assistant` | INR 1,50,000 | 8,000 | 650, 800, 800 | on the page |
+| **Ask Lintora**: answers from the company's own data, shows its working, acts only after Confirm, never approves bills or moves money (features.md AI-01 to AI-08) | `ai-assistant` | INR 1,50,000 | 8,000 | 650, 800, 800 | on the page |
 | **DPR from a voice note**: the engineer speaks, AI fills the report for the engineer to check (DP-10). English first; Malayalam and Hindi after tests on the company's own recordings | `ai-step` | INR 50,000 | 2,500 | 200, 250, 250 | on the page |
 | **WhatsApp enquiry assistant**: answers approved questions, books site visits, hands over to a person | `ai-whatsapp` | INR 50,000 | 4,000 | 330, 400, 400 | on the page |
-| **Voice agent** for incoming enquiry calls | `ai-voice` | INR 2,00,000 | 10,000 | 800, 1,000, 1,000 | **off the page at launch** (PD14): features.md §6.1 says "[Name] makes no AI phone calls in this plan" |
-| Care with any AI add-on | `care-sw` | INR 10,000 a month | 500 | 40, 50, 50 | replaces [Name] care, as on Odanta |
+| **Voice agent** for incoming enquiry calls | `ai-voice` | INR 2,00,000 | 10,000 | 800, 1,000, 1,000 | **off the page at launch** (PD14): features.md §6.1 says "Lintora makes no AI phone calls in this plan" |
+| Care with any AI add-on | `care-sw` | INR 10,000 a month | 500 | 40, 50, 50 | replaces Lintora care, as on Odanta |
 
 - **No new rows:** the AI parts cost what `/pricing` and `/services/ai-automation` already print. Their dinar figures already exist in `prices.ts`.
-- **The add-on line on the page** (computed by the template from the rows, never typed): Core INR 1,40,000 · with Ask [Name] INR 2,90,000 · with the voice DPR as well INR 3,40,000; in the Gulf AED, QAR or SAR 5,500 · 13,500 · 16,000.
+- **The add-on line on the page** (computed by the template from the rows, never typed): Core INR 1,40,000 · with Ask Lintora INR 2,90,000 · with the voice DPR as well INR 3,40,000; in the Gulf AED, QAR or SAR 5,500 · 13,500 · 16,000.
 - **Care with AI:** Odanta's plan does not say whether hosting stays inside `care-sw`. Default: yes, since the shared deployment hosts the company anyway [ours]; the plan should say it in one line.
 - **AI by country:** as Odanta's C14: India first; the UAE only on UAE-hosted services; Saudi Arabia, Qatar, Kuwait, Oman and Bahrain off until the company's adviser confirms where its data may be processed [repo].
 
@@ -357,7 +357,7 @@ Each row below says what it buys, its figure in all seven markets, whether it si
 
 | Item | Why quoted |
 |---|---|
-| E-invoicing connections: the UAE (through the company's Accredited Service Provider), Saudi Arabia (through its Fatoora solution), Oman (Fawtara) | Each runs through a provider or an authority's platform we have not connected yet; rules-gcc.md says [Name] "hands invoices to the company's own accredited provider or Fatoora solution; it never claims its own engine" |
+| E-invoicing connections: the UAE (through the company's Accredited Service Provider), Saudi Arabia (through its Fatoora solution), Oman (Fawtara) | Each runs through a provider or an authority's platform we have not connected yet; rules-gcc.md says Lintora "hands invoices to the company's own accredited provider or Fatoora solution; it never claims its own engine" |
 | Hosting inside a Gulf country, until a shared deployment runs there | Odanta's C7 |
 | Dubai off-plan escrow and Oqood fields (RE-14) | "Later" in features.md |
 | Links to construction camera services (CV-11), GPS trackers (EQ-13), face attendance (HR-15) | Each depends on a vendor's API terms or hardware [verify] |
@@ -409,7 +409,7 @@ A fictional contractor in Kozhikode with a branch office in Kochi; 6 to 8 active
 
 | Item | Year one | Three years |
 |---|---|---|
-| [Name] Core | INR 1,40,000 | INR 1,40,000 |
+| Lintora Core | INR 1,40,000 | INR 1,40,000 |
 | Branch (Kochi) | INR 25,000 | INR 25,000 |
 | Online payments | INR 25,000 | INR 25,000 |
 | Care with hosting, INR 3,000 a month from month 4 | INR 27,000 (9 months) | INR 99,000 (33 months) |
@@ -421,7 +421,7 @@ Five years (for seo.md's CN1): INR 4,81,000 before GST. In dollars, for you only
 
 At cost on top: WhatsApp (a sample 2,500 utility messages a month, such as weekly wage slips, client updates and supplier orders, is about ₹288, or ₹339 with GST, at the rate in §5.13), three relay boxes, site internet, gateway fees.
 
-**B. With Ask [Name] and the voice DPR:** build INR 3,90,000; `care-sw` at INR 10,000 a month from month 4; live view as above. **Year one INR 5,04,000; three years INR 7,92,000** before GST (INR 5,94,720 and INR 9,34,560 with GST); model usage at cost.
+**B. With Ask Lintora and the voice DPR:** build INR 3,90,000; `care-sw` at INR 10,000 a month from month 4; live view as above. **Year one INR 5,04,000; three years INR 7,92,000** before GST (INR 5,94,720 and INR 9,34,560 with GST); model usage at cost.
 
 ### 6.2 A mid-size contractor in Dubai (sample)
 
@@ -431,7 +431,7 @@ A fictional contractor in Dubai with a branch office in Abu Dhabi; 6 active site
 
 | Item | Year one | Three years |
 |---|---|---|
-| [Name] Core | AED 5,500 | AED 5,500 |
+| Lintora Core | AED 5,500 | AED 5,500 |
 | Branch (Abu Dhabi) | AED 1,500 | AED 1,500 |
 | UAE payroll pack | AED 5,000 | AED 5,000 |
 | Online payments | AED 1,500 | AED 1,500 |
@@ -446,7 +446,7 @@ In dollars, for you only: year one about USD 6,535, three years about USD 13,070
 - **At cost:** WhatsApp (the same 2,500 utility messages a month is AED 144, or AED 151.20 with VAT), relay boxes, gateway fees.
 - **What stands out:** live view on two further sites (AED 18,000 over three years) costs more than the whole build (AED 13,500). That is AED 250 being the smallest figure the dinar rule allows (§5.4). PD8 has the alternatives.
 
-**B. With Arabic and Ask [Name]:** build AED 31,500. **Year one AED 42,000; three years AED 66,000** before VAT (`care-sw` is also AED 500 a month in the Gulf).
+**B. With Arabic and Ask Lintora:** build AED 31,500. **Year one AED 42,000; three years AED 66,000** before VAT (`care-sw` is also AED 500 a month in the Gulf).
 
 ### 6.3 For seo.md's CN1: the core, care and live view by number of sites (sample)
 
@@ -468,7 +468,7 @@ Gulf figures are AED, QAR or SAR. Before tax; no other add-ons.
 | CloudHouse custom ERP | from INR 2,50,000 to build | running cost not seen |
 | **Sample A above** | **INR 3,61,000** | build INR 1,90,000 included |
 
-**The finding:** a small firm that only needs attendance, materials and petty cash pays less for a site app. [Name] wins on scope (the client portal with live view and "where the money went", team boards, full accounts), on ownership (the company's own data and WhatsApp number) and on the Gulf, not on the cheapest monthly bill. CN1 and CN7 should say so, as Odanta's DN7 does.
+**The finding:** a small firm that only needs attendance, materials and petty cash pays less for a site app. Lintora wins on scope (the client portal with live view and "where the money went", team boards, full accounts), on ownership (the company's own data and WhatsApp number) and on the Gulf, not on the cheapest monthly bill. CN1 and CN7 should say so, as Odanta's DN7 does.
 
 ---
 
@@ -484,24 +484,24 @@ export type PriceId =
 
 /** The source line of the construction ERP rows (pricing.md, 11 Oct 2026) */
 export const CONSTRUCTION_PRICE_SOURCE =
-  "[Name] proposal prices, 11 Oct 2026 (docs/research/construction-2026-10-11/pricing.md; the core's from USD 1,500 is the founder's brief, set at FBIL's INR 96.7733 a dollar of 8 Oct 2026 and the dirham's 3.6725 peg; the rest on Odanta's ladder under his pricing delegation of 8 Oct 2026)";
+  "Lintora proposal prices, 11 Oct 2026 (docs/research/construction-2026-10-11/pricing.md; the core's from USD 1,500 is the founder's brief, set at FBIL's INR 96.7733 a dollar of 8 Oct 2026 and the dirham's 3.6725 peg; the rest on Odanta's ladder under his pricing delegation of 8 Oct 2026)";
 
 /** The open proposal that sells the construction rows (seo.md §5.1) */
 const CONSTRUCTION = "/proposals/construction-erp-software";
 const C = { markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE } as const;
 
-row("construction-core", "erp-development", "[Name] Core",
+row("construction-core", "erp-development", "Lintora Core",
   "a construction ERP on our ready design: one company and office, any number of projects, sites and users, the staff, site and client web apps, live view at one site, 3 months of hosting",
   140000, 5500, "once", "within 8 weeks",
   { ...C, detail: "One company, on our ready design", dinar: { kwd: 450, omr: 550, bhd: 550 } }),
-row("construction-care", "erp-development", "[Name] care with hosting",
+row("construction-care", "erp-development", "Lintora care with hosting",
   "care and hosting for one company: hosting in your country's region, daily backups of data and files, security updates and fixes, live view at one site; storage above the quoted allowance at cost",
   3000, 500, "month", "from month 4",
   { ...C, detail: "Hosting included, one company", dinar: { kwd: 40, omr: 50, bhd: 50 }, includesHosting: true }),
-row("construction-branch", "erp-development", "[Name]: each further branch",
+row("construction-branch", "erp-development", "Lintora: each further branch",
   "each further branch or region: its number series, stores, bank accounts, staff and reports, with one view across branches",
   25000, 1500, "once", "about 1 week", { ...C, dinar: { kwd: 120, omr: 150, bhd: 150 } }),
-row("construction-company", "erp-development", "[Name]: each further company",
+row("construction-company", "erp-development", "Lintora: each further company",
   "each further company in your group: its own books, tax numbers, letterheads and number series, with shared lists and one login",
   50000, 2500, "once", "1 to 2 weeks", { ...C, dinar: { kwd: 200, omr: 250, bhd: 250 } }),
 row("construction-site-view", "erp-development", "Live site view: each further site",
@@ -512,13 +512,13 @@ row("construction-payroll-gcc", "erp-development", "Gulf payroll pack, one count
   "one Gulf country's payroll: its wage protection salary file, end of service gratuity, leave salary, air tickets and the summer midday window in attendance",
   100000, 5000, "once", "3 to 4 weeks, with a test file at your bank", { ...C, markets: GULF6, dinar: { kwd: 400, omr: 500, bhd: 500 } }),
 // its rupee figure is never printed (Arabic is for Gulf companies; quoted on request in India): GULF6
-row("construction-arabic", "erp-development", "[Name] in Arabic",
+row("construction-arabic", "erp-development", "Lintora in Arabic",
   "Arabic for staff, site teams and clients: right-to-left screens, Arabic and English quotations, orders, payment certificates and receipts, with a native Arabic writer",
   200000, 10000, "once", "4 to 6 weeks", { ...C, markets: GULF6, dinar: { kwd: 800, omr: 1000, bhd: 1000 } }),
 row("construction-sales", "erp-development", "Developer sales",
   "unit sales for developers: the unit grid, bookings, payment plans, demand letters after each certified stage, buyer ledger, brokers and the buyer portal; RERA reports in India",
   200000, 10000, "once", "4 to 6 weeks", { ...C, dinar: { kwd: 800, omr: 1000, bhd: 1000 } }),
-row("construction-paylink", "erp-development", "[Name] online payments",
+row("construction-paylink", "erp-development", "Lintora online payments",
   "pay links and online payments for client bills through one licensed gateway (UPI and cards in India, KNET in Kuwait, cards in the Gulf)",
   25000, 1500, "once", "1 to 2 weeks", { ...C, dinar: { kwd: 120, omr: 150, bhd: 150 } }),
 row("construction-apps", "app-development", "Client app in the stores",
@@ -539,7 +539,7 @@ row("construction-apps", "app-development", "Client app in the stores",
 
 | # | Decision | Default | Other choice |
 |---|---|---|---|
-| PD1 | Build the [Name] base once, at our cost, so the core can be INR 1,40,000 | **Yes.** Estimate the base's effort before the first quote is signed (not estimated here) | Quote the first company higher, or narrow the from-scope to a first phase (§4.5) |
+| PD1 | Build the Lintora base once, at our cost, so the core can be INR 1,40,000 | **Yes.** Estimate the base's effort before the first quote is signed (not estimated here) | Quote the first company higher, or narrow the from-scope to a first phase (§4.5) |
 | PD2 | The rupee core | **INR 1,40,000** (USD 1,500 at 96.7733, rounded down within 5%) | INR 1,45,000 (closer) or INR 1,50,000 (above USD 1,500, so "from USD 1,500" would be untrue) |
 | PD3 | The Gulf core | **AED, QAR or SAR 5,500; KWD 450; OMR or BHD 550** (your brief: dollar parity) | AED 7,000; KWD 580; OMR or BHD 700 (the list's India × 1.3) |
 | PD4 | Go-live | **Within 8 weeks**, a first working draft in about 2 weeks | Odanta's 6 weeks with a narrower first phase |
