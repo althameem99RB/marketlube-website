@@ -904,8 +904,25 @@ test("Lintora: seven Offers with minPrice from prices.ts, never price", () => {
 test("Lintora: the coverage counts add up, seven countries with their posts, sixteen screens in screens.md's order, and no film yet", () => {
   const c = construction.coverage.counts;
   assert.equal(c.core + c.addOn + c.later + c.rule, c.total);
-  assert.deepEqual(c, { core: 267, addOn: 70, later: 29, rule: 1, total: 367 }, "features.md §5.26's 367, AI-08 counted as the rule");
-  assert.equal(L.coverageCountsLine(c), "267 of 367 features are in the core build; 70 are add-ons, 29 come later, and 1 is a standing rule.");
+  assert.deepEqual(c, { core: 279, addOn: 71, later: 29, rule: 1, total: 380 }, "features.md §5.26's 380 after the review, AI-08 counted as the rule");
+  assert.equal(L.coverageCountsLine(c), "279 of 380 features are in the core build; 71 are add-ons, 29 come later, and 1 is a standing rule.");
+  // the review's fixes (plan.md §9 fix 4): the Gulf core in the core column; §5.27's rows; the core worker languages
+  const cov = Object.fromEntries(construction.coverage.rows.map((r) => [r.area, r]));
+  assert.match(cov["Reports"].core, /VAT summaries/);
+  assert.equal(cov["Reports"].addOn, undefined, "VAT summaries are core");
+  assert.match(cov["Accounts"].core, /own currency.*VAT invoices.*three-decimal dinars/);
+  assert.match(cov["Accounts"].core, /work in progress and unbilled revenue.*post-dated cheques.*bank guarantees.*GSTR-2B.*TDS certificates.*UAE corporate tax/);
+  assert.match(cov["Accounts"].addOn, /percentage of completion schedule \(quoted\)/);
+  assert.equal(cov["Accounts"].later, "Saudi zakat fields");
+  assert.match(cov["Drawings, RFIs and change orders"].core, /liquidated damages/);
+  assert.match(cov["Drawings, RFIs and change orders"].addOn, /price variation claims \(quoted\)/);
+  assert.match(cov["Company, roles and audit"].core, /one-time code approval/);
+  assert.match(cov["Company, roles and audit"].addOn, /licensed e-signature \(quoted\)/);
+  assert.equal(cov["Site app and languages"].addOn, "Bengali, Assamese, Odia, Tamil and other worker languages (quoted); Arabic");
+  assert.equal(cov["Site app and languages"].later, undefined);
+  assert.match(cov["Workforce, payroll and HR"].core, /wage slips in English, Malayalam or Hindi/);
+  assert.match(cov["Settings and country set-up"].core, /for a Gulf company, its currency, VAT codes, weekend/);
+  for (const [at, s] of constructionStrings()) assert.doesNotMatch(s, /GCC pack|\b267\b|\b367\b/, `${at}: the old name or counts`);
   assert.equal(construction.markets.rows.length, 7);
   assert.deepEqual(construction.markets.rows.map((r) => r.currency), ["INR", "AED", "SAR", "QAR", "KWD", "OMR", "BHD"]);
   const posts = new Set(construction.markets.rows.map((r) => r.post?.href));

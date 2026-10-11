@@ -490,7 +490,7 @@ export function renderScreen<I extends ScreenId>(id: I, opts: RenderOpts<I>): Re
   );
 }
 
-/** The site tablet's clock: the sample day's time, as a status bar shows it ("11:40") */
+/** The site tablet's clock: the sample day's time, as a status bar shows it ("10:25") */
 export const TABLET_TIME = TODAY.time.replace(/\s*[ap]m$/i, "");
 
 /**

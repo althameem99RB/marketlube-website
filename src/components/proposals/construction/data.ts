@@ -1,6 +1,7 @@
 /**
- * Lintora's sample data: one made-up builder in Kozhikode (and its Dubai sister company) on Wednesday 28 October 2026
- * at 11:40 am (docs/research/construction-2026-10-11/screens.md §2 and §3). Every screen, print sheet and tour frame
+ * Lintora's sample data: one made-up builder in Kozhikode (and its Dubai sister company) on Thursday 29 October 2026
+ * at 10:25 am, 8:55 am in Dubai (docs/research/construction-2026-10-11/screens.md §2 and §3; the day moved at build,
+ * change 5 below). Every screen, print sheet and tour frame
  * draws its figures from here, and scripts/construction-kit.test.mjs proves every sum (totals are stated, then proved
  * from their parts, never assumed).
  *
@@ -17,6 +18,25 @@
  *     (To do 5 + In progress 4 + Waiting inspection 1 + Ready for next team 1 + Done this week 3).
  *  4. Today's follow-ups: the widget opens at 13 left (18 less 5 done) and a Done tick makes it 12 (§3.1 said a tick
  *     "drops to 13").
+ *  5. The day (plan.md §9, build fix 1): Thursday 29 October 2026, 10:25 am in Kozhikode (8:55 am in Dubai), not
+ *     Wednesday 28 October at 11:40 am, which was Tailora's day too. The story is the same; what the new "now" broke
+ *     moved with it: everything done "today" happened before 10:25 am (the newest lead 10:02 am, the gate camera
+ *     offline 9:52 am and the site told 10:07 am, the client's father's visit 9:40 am, the last 7 report photos and
+ *     the hand-off photos, the machines' hours so far); P-102's 4th floor pour and the pump move to Fri 30 Oct,
+ *     7:00 am (tomorrow), so the 28-day cubes are due today and the Dubai bank cut-off (2:00 pm) is today; day counts
+ *     run from 29 Oct (Rasheed M.'s insurance 5 days, the bills' ages one more, the tile colour 8 days, tipper
+ *     insurance 11 days, the Gantt's day 269, the time-lapse's day 270 and 11.3 seconds, the scissor lift's 29 days);
+ *     this week and the 8 cash weeks start Thu 29 Oct, so P-106's advance (due Wed 2 Dec) is in week 5, not week 6;
+ *     the fuel log's last 8 working days end Wed 28 Oct; AR-23 reminds the consultant about RFI-014 today (42 runs,
+ *     not 41); AR-29's evening summary last ran Wed 28 Oct.
+ *  6. The portal's rate (build fix 2): ₹26.00 for AED 1, not ₹24.00, still a sample setting: paid ₹49,92,000 is
+ *     AED 192,000.
+ *  7. P-101's packages (build fix 2): the approved changes CO-01 and CO-02 (₹3,10,000) are their own row on the
+ *     client's side, so the package table adds to ₹1,07,10,000, the one base of 54.3% and of "Where your money went".
+ *     Their cost budgets stay inside roofing and flooring, so the company's cost table does not list the row.
+ *  8. The rules (build fix 3): AR-29's summary and AR-20's alert to the PM go at 8:30 pm (AR-20 tells the engineer at
+ *     7:00 pm first, features.md §6.1), outside the 9:00 pm to 8:00 am quiet hours (plan.md §3 item 4); the add-on tag
+ *     is "Gulf payroll pack", not "GCC pack" (plan.md §3 item 1).
  *
  * Parts we added where screens.md gives only a total (ours, and they add up to its totals): the 24 lead cards behind
  * the pipeline's stage values; the gang rosters at P-101 and P-103 and the absent and leave split by site; the wage
@@ -87,18 +107,18 @@ export const COMPANIES = [
 ] as const;
 
 export const TODAY = {
-  iso: "2026-10-28",
-  long: "Wednesday 28 October 2026",
-  short: "Wed 28 Oct",
-  time: "11:40 am",
+  iso: "2026-10-29",
+  long: "Thursday 29 October 2026",
+  short: "Thu 29 Oct",
+  time: "10:25 am",
   /** minutes after midnight, Kozhikode */
-  now: 11 * 60 + 40,
+  now: 10 * 60 + 25,
   /** the same moment in Dubai (1.5 hours behind) */
-  dubaiTime: "10:10 am",
-  dubaiNow: 10 * 60 + 10,
+  dubaiTime: "8:55 am",
+  dubaiNow: 8 * 60 + 55,
   greeting: "Good morning, Anil",
-  /** the days the screens name */
-  days: { thu: "Thu 29 Oct", fri: "Fri 30 Oct", sat: "Sat 31 Oct", sun: "Sun 1 Nov", mon: "Mon 2 Nov", tue: "Tue 3 Nov" },
+  /** the days the screens name (tomorrow is Fri 30 Oct) */
+  days: { fri: "Fri 30 Oct", sat: "Sat 31 Oct", sun: "Sun 1 Nov", mon: "Mon 2 Nov", tue: "Tue 3 Nov", wed: "Wed 4 Nov" },
 } as const;
 
 export const HOURS = {
@@ -107,8 +127,28 @@ export const HOURS = {
   cameras: "8:00 am to 6:00 pm",
 } as const;
 
-/** The portal's rupee to dirham rate: a sample setting, labelled so (not a market rate) */
-export const FX = { inrPerAed: 24, label: "For reference only, set by Sample Builders" } as const;
+/** The portal's rupee to dirham rate: a sample setting, labelled so (not a market rate; change 6) */
+export const FX = { inrPerAed: 26, label: "For reference only, set by Sample Builders" } as const;
+
+/** Rupees as the portal's reference dirhams, to the dirham */
+export const toAed = (rupees: number) => Math.round(rupees / FX.inrPerAed);
+
+/**
+ * Rupee parts as reference dirhams that still add up to their total's dirhams (largest remainder), so a list of
+ * package values in AED sums to the total the portal prints beside it
+ */
+export function toAedParts(parts: readonly number[]): number[] {
+  const exact = parts.map((x) => x / FX.inrPerAed);
+  const out = exact.map(Math.floor);
+  let left = toAed(parts.reduce((a, b) => a + b, 0)) - out.reduce((a, b) => a + b, 0);
+  const order = exact.map((x, i) => [x - Math.floor(x), i] as const).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (const [, i] of order) {
+    if (left <= 0) break;
+    out[i] += 1;
+    left -= 1;
+  }
+  return out;
+}
 
 /* ———————————————— people (all made up) ———————————————— */
 
@@ -330,7 +370,7 @@ export const CLOSED_DUE = [
   { id: "P-089", name: "Compound wall, Kunnamangalam" },
 ] as const;
 
-/* ———————————————— today at 11:40 am ———————————————— */
+/* ———————————————— today at 10:25 am ———————————————— */
 
 /** Labour on site now, from attendance */
 export const LABOUR_TODAY = {
@@ -348,12 +388,12 @@ export type Alert = { id: string; where: string; title: string; text: string; to
 
 /** The 6 alerts */
 export const ALERTS: readonly Alert[] = [
-  { id: "pour", where: "P-102", title: "Steel check before Thursday's pour", text: "4th floor deck pour Thu 29 Oct, 7:00 am. The hold point check has 2 open items.", tone: "red", screen: "quality" },
+  { id: "pour", where: "P-102", title: "Steel check before Friday's pour", text: "4th floor deck pour Fri 30 Oct, 7:00 am. The hold point check has 2 open items.", tone: "red", screen: "quality" },
   { id: "cement", where: "P-101", title: "Cement use above the limit", text: "4.2% above need, limit 3%. 21 bags over.", tone: "amber", screen: "procurement" },
   { id: "fuel", where: "EQ-01", title: "Backhoe loader fuel use high", text: "9.6 litres an hour on Mon, 28% above its normal 7.5.", tone: "amber", screen: "equipment" },
-  { id: "wps", where: "Dubai", title: "October salary file due Sun 1 Nov", text: "WPS file. Bank cut-off Thu 29 Oct, 2:00 pm.", tone: "amber", screen: "workforce" },
-  { id: "camera", where: "P-102", title: "Gate camera offline", text: "Offline since 10:52 am. Site in-charge told at 11:07 am.", tone: "red", screen: "cameras" },
-  { id: "insurance", where: "Rasheed M.", title: "Insurance ends Tue 3 Nov", text: "6 days left. His payments hold that day.", tone: "amber", screen: "subcontractors" },
+  { id: "wps", where: "Dubai", title: "October salary file due Sun 1 Nov", text: "WPS file. Bank cut-off today at 2:00 pm Dubai time.", tone: "amber", screen: "workforce" },
+  { id: "camera", where: "P-102", title: "Gate camera offline", text: "Offline since 9:52 am. Site in-charge told at 10:07 am.", tone: "red", screen: "cameras" },
+  { id: "insurance", where: "Rasheed M.", title: "Insurance ends Tue 3 Nov", text: "5 days left. His payments hold that day.", tone: "amber", screen: "subcontractors" },
 ];
 
 export type Approval = { id: string; kind: string; title: string; amount?: number; plusGst?: boolean; days?: number; note: string; by: string; screen: ScreenId };
@@ -406,16 +446,17 @@ export type FollowUp = { id: string; tab: FollowTab; who: string; initials: stri
 export const FOLLOW_UPS: readonly FollowUp[] = [
   { id: "f1", tab: "leads", who: "Sameer T.", initials: "ST", what: "Estimate v2 sent Tue. Call today.", status: "Call today", tone: "blue", action: "Call" },
   { id: "f2", tab: "clients", who: "Faisal K.", initials: "FK", what: "Bedroom tile colour due Mon 2 Nov", status: "Reminder sent Mon", tone: "amber", action: "WhatsApp" },
-  { id: "f3", tab: "clients", who: "P-097 final account", initials: "97", what: "₹3,40,000, 41 days. Promised Fri 6 Nov.", status: "Promised", tone: "red", action: "Call" },
+  { id: "f3", tab: "clients", who: "P-097 final account", initials: "97", what: "₹3,40,000, 42 days. Promised Fri 6 Nov.", status: "Promised", tone: "red", action: "Call" },
   { id: "f4", tab: "suppliers", who: "M-sand supplier", initials: "MS", what: "0.6 m³ short on GRN-0609", status: "No reply", tone: "amber", action: "Call" },
   { id: "f5", tab: "site", who: "RFI-014", initials: "RF", what: "Consultant's answer due Fri 30 Oct", status: "Waiting", tone: "blue", action: "WhatsApp" },
-  { id: "f6", tab: "suppliers", who: "Rasheed M.", initials: "RM", what: "Insurance renewal by Tue 3 Nov", status: "Due in 6 days", tone: "amber", action: "Call" },
+  { id: "f6", tab: "suppliers", who: "Rasheed M.", initials: "RM", what: "Insurance renewal by Tue 3 Nov", status: "Due in 5 days", tone: "amber", action: "Call" },
 ];
 
 /* ———————————————— money: the India company (rupees) ———————————————— */
 
-/** Received in October (1 to 28) */
+/** Received in October (1 to 29) */
 export const RECEIVED_OCT = {
+  period: "1 to 29 Oct",
   total: 6787920,
   rows: [
     { project: "P-102", what: "RA-06, net", amount: 4161200, date: "Fri 9 Oct", how: "Bank transfer" },
@@ -431,12 +472,12 @@ export type Receivable = { project: string; bill: string; amount: number; raised
 
 /** Still to receive: 6 bills (amounts with GST) */
 export const RECEIVABLES: readonly Receivable[] = [
-  { project: "P-101", bill: "Brickwork stage", amount: 1227200, raised: "2026-10-20", raisedLabel: "Tue 20 Oct", age: 8, band: "0 to 30 days", due: "Due Fri 30 Oct", tone: "amber" },
-  { project: "P-102", bill: "RA-07", amount: 3898600, raised: "2026-10-22", raisedLabel: "Thu 22 Oct", age: 6, band: "0 to 30 days", due: "Due Sat 21 Nov", tone: "blue" },
-  { project: "P-103", bill: "CB-03, balance", amount: 639880, raised: "2026-10-19", raisedLabel: "Mon 19 Oct", age: 9, band: "0 to 30 days", due: "Due Mon 2 Nov", tone: "amber" },
-  { project: "P-097", bill: "Final account", amount: 340000, raised: "2026-09-17", raisedLabel: "Thu 17 Sep", age: 41, band: "31 to 60", due: "Promised Fri 6 Nov", tone: "red" },
-  { project: "P-095", bill: "Final bill", amount: 186500, raised: "2026-08-15", raisedLabel: "Sat 15 Aug", age: 74, band: "61 to 90", due: "Overdue", tone: "red" },
-  { project: "P-089", bill: "Final bill", amount: 48000, raised: "2026-06-23", raisedLabel: "Tue 23 Jun", age: 127, band: "Over 90", due: "Overdue", tone: "red" },
+  { project: "P-101", bill: "Brickwork stage", amount: 1227200, raised: "2026-10-20", raisedLabel: "Tue 20 Oct", age: 9, band: "0 to 30 days", due: "Due Fri 30 Oct", tone: "amber" },
+  { project: "P-102", bill: "RA-07", amount: 3898600, raised: "2026-10-22", raisedLabel: "Thu 22 Oct", age: 7, band: "0 to 30 days", due: "Due Sat 21 Nov", tone: "blue" },
+  { project: "P-103", bill: "CB-03, balance", amount: 639880, raised: "2026-10-19", raisedLabel: "Mon 19 Oct", age: 10, band: "0 to 30 days", due: "Due Mon 2 Nov", tone: "amber" },
+  { project: "P-097", bill: "Final account", amount: 340000, raised: "2026-09-17", raisedLabel: "Thu 17 Sep", age: 42, band: "31 to 60", due: "Promised Fri 6 Nov", tone: "red" },
+  { project: "P-095", bill: "Final bill", amount: 186500, raised: "2026-08-15", raisedLabel: "Sat 15 Aug", age: 75, band: "61 to 90", due: "Overdue", tone: "red" },
+  { project: "P-089", bill: "Final bill", amount: 48000, raised: "2026-06-23", raisedLabel: "Tue 23 Jun", age: 128, band: "Over 90", due: "Overdue", tone: "red" },
 ];
 
 /** Money owed by age (the age bar) */
@@ -455,10 +496,10 @@ export const OWED = {
   retentionHeld: 1294500,
 } as const;
 
-/** To pay this week (Wed 28 Oct to Tue 3 Nov) */
+/** To pay this week (Thu 29 Oct to Wed 4 Nov) */
 export const PAYABLES_WEEK = {
-  from: "Wed 28 Oct",
-  to: "Tue 3 Nov",
+  from: "Thu 29 Oct",
+  to: "Wed 4 Nov",
   total: 1504075,
   rows: [
     { what: "Wages, Sat 31 Oct (estimate)", who: "Own workers", amount: 278400, due: "Sat 31 Oct" },
@@ -479,7 +520,7 @@ export type CashWeek = { week: number; label: string; inflow: number; outflow: n
 export const CASH_WEEKS: readonly CashWeek[] = [
   {
     week: 1,
-    label: "28 Oct to 3 Nov",
+    label: "29 Oct to 4 Nov",
     inflow: 1867080,
     outflow: 1504075,
     closing: 5225315,
@@ -498,7 +539,7 @@ export const CASH_WEEKS: readonly CashWeek[] = [
   },
   {
     week: 2,
-    label: "4 to 10 Nov",
+    label: "5 to 11 Nov",
     inflow: 340000,
     outflow: 1577500,
     closing: 3987815,
@@ -511,7 +552,7 @@ export const CASH_WEEKS: readonly CashWeek[] = [
   },
   {
     week: 3,
-    label: "11 to 17 Nov",
+    label: "12 to 18 Nov",
     inflow: 0,
     outflow: 1492680,
     closing: 2495135,
@@ -525,7 +566,7 @@ export const CASH_WEEKS: readonly CashWeek[] = [
   },
   {
     week: 4,
-    label: "18 to 24 Nov",
+    label: "19 to 25 Nov",
     inflow: 3898600,
     outflow: 1087100,
     closing: 5306635,
@@ -538,13 +579,14 @@ export const CASH_WEEKS: readonly CashWeek[] = [
   },
   {
     week: 5,
-    label: "25 Nov to 1 Dec",
-    inflow: 2555880,
+    label: "26 Nov to 2 Dec",
+    inflow: 3020880,
     outflow: 1281000,
-    closing: 6581515,
+    closing: 7046515,
     ins: [
       { label: "P-101 plastering stage", amount: 981760 },
       { label: "P-103 final bill", amount: 1574120 },
+      { label: "P-106 advance", amount: 465000 },
     ],
     outs: [
       { label: "Wages", amount: 278400 },
@@ -554,11 +596,11 @@ export const CASH_WEEKS: readonly CashWeek[] = [
   },
   {
     week: 6,
-    label: "2 to 8 Dec",
-    inflow: 465000,
+    label: "3 to 9 Dec",
+    inflow: 0,
     outflow: 1670100,
     closing: 5376415,
-    ins: [{ label: "P-106 advance", amount: 465000 }],
+    ins: [],
     outs: [
       { label: "Wages", amount: 278400 },
       { label: "Staff salaries", amount: 986500 },
@@ -567,7 +609,7 @@ export const CASH_WEEKS: readonly CashWeek[] = [
   },
   {
     week: 7,
-    label: "9 to 15 Dec",
+    label: "10 to 16 Dec",
     inflow: 981760,
     outflow: 1087200,
     closing: 5270975,
@@ -580,7 +622,7 @@ export const CASH_WEEKS: readonly CashWeek[] = [
   },
   {
     week: 8,
-    label: "16 to 22 Dec",
+    label: "17 to 23 Dec",
     inflow: 2666400,
     outflow: 1270700,
     closing: 6666675,
@@ -620,7 +662,7 @@ export type ChangeOrder = { id: string; title: string; amount: number; days: num
 export const CHANGE_ORDERS: readonly ChangeOrder[] = [
   { id: "CO-01", title: "Rooftop pergola and solar provision", amount: 185000, days: 0, status: "Approved", date: "Mon 14 Sep", billedWith: "Painting and finishing" },
   { id: "CO-02", title: "Floor tile upgrade to 1200 × 1200 vitrified", amount: 125000, days: 0, status: "Approved", date: "Tue 6 Oct", billedWith: "Flooring and tiling" },
-  { id: "CO-03", title: "Glass stair railing", amount: 148000, days: 4, status: "Waiting for the client", date: "Sent Wed 28 Oct", billedWith: "Doors and windows" },
+  { id: "CO-03", title: "Glass stair railing", amount: 148000, days: 4, status: "Waiting for the client", date: "Sent Thu 29 Oct", billedWith: "Doors and windows" },
 ];
 
 export const VILLA = {
@@ -694,6 +736,9 @@ export type VillaPackage = {
   done: number;
   value: number;
   internal?: boolean;
+  /** the client's row for approved change orders (change 7): its contract value and % done; the cost budgets of
+   *  these changes sit inside their packages (roofing, flooring), so the company's cost table leaves the row out */
+  changeOrders?: readonly string[];
   /** inside the company */
   budget: number;
   actual: number;
@@ -703,7 +748,10 @@ export type VillaPackage = {
   note?: string;
 };
 
-/** P-101 by package: the client's view (contract × % done) and the company's (budget, actual, committed, forecast) */
+/**
+ * P-101 by package: the client's view (contract × % done) and the company's (budget, actual, committed, forecast).
+ * The client's rows (all but the internal two) add up to the contract with its approved changes, ₹1,07,10,000.
+ */
 export const VILLA_PACKAGES: readonly VillaPackage[] = [
   { id: "site", label: "Site preparation and setting out", contract: 120000, done: 100, value: 120000, budget: 98000, actual: 96300, committed: 0, forecast: 98000, over: 0 },
   { id: "foundation", label: "Foundation and substructure", contract: 1180000, done: 100, value: 1180000, budget: 952000, actual: 947600, committed: 0, forecast: 952000, over: 0 },
@@ -719,6 +767,7 @@ export const VILLA_PACKAGES: readonly VillaPackage[] = [
   { id: "kitchen", label: "Kitchen, wardrobes and fit-out", contract: 640000, done: 0, value: 0, budget: 516000, actual: 0, committed: 0, forecast: 516000, over: 0 },
   { id: "external", label: "External works", contract: 380000, done: 10, value: 38000, budget: 286000, actual: 31600, committed: 0, forecast: 286000, over: 0 },
   { id: "design", label: "Design, approvals and fees", contract: 240000, done: 100, value: 240000, budget: 210000, actual: 208000, committed: 0, forecast: 210000, over: 0 },
+  { id: "changes", label: "Approved changes", contract: 310000, done: 0, value: 0, changeOrders: ["CO-01", "CO-02"], budget: 0, actual: 0, committed: 0, forecast: 0, over: 0, note: "Pergola and solar provision; tile upgrade. Their cost budgets sit in roofing and flooring" },
   { id: "running", label: "Site running (shared)", contract: 0, done: 0, value: 0, internal: true, budget: 260000, actual: 152400, committed: 0, forecast: 260000, over: 0 },
   { id: "contingency", label: "Contingency", contract: 0, done: 0, value: 0, internal: true, budget: 200000, actual: 0, committed: 0, forecast: 200000, over: 0, note: "Not used yet" },
 ];
@@ -796,8 +845,8 @@ export type GanttLine = {
   note?: string;
 };
 
-/** The Gantt's frame: Mon 2 Feb 2026 is day 0, today day 268, handover ends on day 422 */
-export const GANTT = { start: "2026-02-02", days: 423, today: 268, finish: "Wed 31 Mar 2027", float: 10, floatAfterDrag: 6 } as const;
+/** The Gantt's frame: Mon 2 Feb 2026 is day 0, today (Thu 29 Oct) day 269, handover ends on day 422 */
+export const GANTT = { start: "2026-02-02", days: 423, today: 269, finish: "Wed 31 Mar 2027", float: 10, floatAfterDrag: 6 } as const;
 
 /** P-101's schedule rows */
 export const VILLA_GANTT: readonly GanttLine[] = [
@@ -1029,13 +1078,13 @@ export const DUBAI = {
   plannedMargin: 15.0,
   cost: 318400,
   usedPct: 31.6,
-  scissorLift: { rate: 450, since: "Thu 1 Oct", daysToDate: 28, toDate: 12600 },
+  scissorLift: { rate: 450, since: "Thu 1 Oct", daysToDate: 29, toDate: 13050 },
 } as const;
 
 export const DUBAI_WORKFORCE = {
   roster: 20,
   onSite: 18,
-  wps: { month: "October", amount: 46850, due: "Sun 1 Nov", cutOff: "Thu 29 Oct, 2:00 pm", checked: 20, of: 20, check: "Labour card number and an IBAN or salary card", file: "Salary file, October 2026 (SIF)" },
+  wps: { month: "October", amount: 46850, due: "Sun 1 Nov", cutOff: "today at 2:00 pm Dubai time", checked: 20, of: 20, check: "Labour card number and an IBAN or salary card", file: "Salary file, October 2026 (SIF)" },
   rule: "Wages are due by the first day of the next month (UAE rule from 1 Jun 2026)",
   visas: [
     { who: "Imran H.", ends: "Fri 4 Dec" },
@@ -1105,7 +1154,7 @@ export type LeadCard = { id: string; stage: StageId; name: string; initials: str
 
 /** The board's 24 open leads; each stage's values add up to PIPELINE */
 export const LEAD_CARDS: readonly LeadCard[] = [
-  { id: "L-247", stage: "new", name: "Nihal R.", initials: "NR", place: "Kunnamangalam", what: "House", sqft: 1900, finish: "standardPlus", value: 4940000, source: "meta", owner: "HC", days: 0, time: "11:12 am" },
+  { id: "L-247", stage: "new", name: "Nihal R.", initials: "NR", place: "Kunnamangalam", what: "House", sqft: 1900, finish: "standardPlus", value: 4940000, source: "meta", owner: "HC", days: 0, time: "10:02 am" },
   { id: "L-246", stage: "new", name: "Shahina P.", initials: "SP", place: "Kakkodi", what: "House", sqft: 2400, finish: "premium", value: 7440000, source: "whatsapp", owner: "AM", days: 1 },
   { id: "L-245", stage: "new", name: "Arjun V.", initials: "AV", place: "Mavoor", what: "House", sqft: 1600, finish: "standard", value: 3600000, source: "website", owner: "HC", days: 1 },
   { id: "L-243", stage: "new", name: "Fathima N.", initials: "FN", place: "Kunduparamba", what: "House", sqft: 2200, finish: "standardPlus", value: 5720000, source: "google", owner: "AM", days: 2 },
@@ -1127,7 +1176,7 @@ export const LEAD_CARDS: readonly LeadCard[] = [
   { id: "L-205", stage: "estimate", name: "Praveen M.", initials: "PM", place: "Kunnamangalam", what: "House", sqft: 2200, finish: "premium", value: 6820000, source: "website", owner: "HC", days: 7 },
   { id: "L-203", stage: "estimate", name: "Salman F.", initials: "SF", place: "Vellayil", what: "House", sqft: 3000, finish: "luxury", value: 11400000, source: "referral", owner: "AM", days: 4 },
   { id: "L-201", stage: "estimate", name: "Geetha V.", initials: "GV", place: "Atholi", what: "House", sqft: 1600, finish: "standardPlus", value: 4160000, source: "meta", owner: "HC", days: 9 },
-  { id: "L-198", stage: "negotiation", name: "Sameer T.", initials: "ST", place: "Feroke", what: "House", sqft: 2850, value: 7392440, source: "meta", owner: "HC", days: 1 },
+  { id: "L-198", stage: "negotiation", name: "Sameer T.", initials: "ST", place: "Feroke", what: "House", sqft: 2850, value: 7392440, source: "meta", owner: "HC", days: 2 },
   { id: "L-196", stage: "negotiation", name: "Ajith N.", initials: "AN", place: "Ramanattukara", what: "House", sqft: 2000, value: 5560000, source: "walkin", owner: "AM", days: 6 },
 ];
 
@@ -1162,7 +1211,7 @@ export const SAMEER = {
 } as const;
 
 /** The newest New card */
-export const NEWEST_LEAD = { name: "Nihal R.", place: "Kunnamangalam", what: "1,900 sq ft house", source: "Meta ad", time: "11:12 am", phone: "+91 96••• ••481" } as const;
+export const NEWEST_LEAD = { name: "Nihal R.", place: "Kunnamangalam", what: "1,900 sq ft house", source: "Meta ad", time: "10:02 am", phone: "+91 96••• ••481" } as const;
 
 export type EstimatePackage = { id: string; label: string; direct: number; price: number };
 
@@ -1389,7 +1438,7 @@ export type Machine = {
   glyph?: "excavator" | "crane" | "mixer" | "truck" | "generator";
   site: string;
   status: MachineStatus;
-  /** hours today by 11:40 */
+  /** hours today by 10:25 (Kerala sites open at 8:00 am; it is 8:55 am in Dubai) */
   hoursToday: number;
   next: string;
   tone: Tone;
@@ -1397,20 +1446,20 @@ export type Machine = {
 
 /** The register: 14 = owned 11 + hired 3 */
 export const EQUIPMENT: readonly Machine[] = [
-  { id: "EQ-01", name: "Backhoe loader", reg: "KL-11-••-6612", owned: true, glyph: "excavator", site: "P-102", status: "working", hoursToday: 3.2, next: "Service at 2,500 h (37 h to go)", tone: "amber" },
-  { id: "EQ-02", name: "Concrete mixer 1", owned: true, glyph: "mixer", site: "P-101", status: "working", hoursToday: 3.5, next: "Service Sat 14 Nov", tone: "green" },
+  { id: "EQ-01", name: "Backhoe loader", reg: "KL-11-••-6612", owned: true, glyph: "excavator", site: "P-102", status: "working", hoursToday: 2.1, next: "Service at 2,500 h (37 h to go)", tone: "amber" },
+  { id: "EQ-02", name: "Concrete mixer 1", owned: true, glyph: "mixer", site: "P-101", status: "working", hoursToday: 2.0, next: "Service Sat 14 Nov", tone: "green" },
   { id: "EQ-03", name: "Concrete mixer 2", owned: true, glyph: "mixer", site: "P-102", status: "idle", hoursToday: 0, next: "Service Mon 23 Nov", tone: "slate" },
-  { id: "EQ-04", name: "Builder's hoist", owned: true, glyph: "crane", site: "P-102", status: "working", hoursToday: 2.5, next: "Check Sat 31 Oct", tone: "green" },
-  { id: "EQ-05", name: "Generator 62.5 kVA", owned: true, glyph: "generator", site: "P-102", status: "working", hoursToday: 3.0, next: "Service 12 h overdue", tone: "red" },
+  { id: "EQ-04", name: "Builder's hoist", owned: true, glyph: "crane", site: "P-102", status: "working", hoursToday: 1.8, next: "Check Sat 31 Oct", tone: "green" },
+  { id: "EQ-05", name: "Generator 62.5 kVA", owned: true, glyph: "generator", site: "P-102", status: "working", hoursToday: 2.2, next: "Service 12 h overdue", tone: "red" },
   { id: "EQ-06", name: "Generator 15 kVA", owned: true, glyph: "generator", site: "P-101", status: "idle", hoursToday: 0, next: "Service at 500 h", tone: "slate" },
-  { id: "EQ-07", name: "Tipper", reg: "KL-11-••-3051", owned: true, glyph: "truck", site: "P-102", status: "working", hoursToday: 2.0, next: "Insurance ends Mon 9 Nov", tone: "amber" },
+  { id: "EQ-07", name: "Tipper", reg: "KL-11-••-3051", owned: true, glyph: "truck", site: "P-102", status: "working", hoursToday: 1.4, next: "Insurance ends Mon 9 Nov", tone: "amber" },
   { id: "EQ-08", name: "Pickup", reg: "KL-11-••-7720", owned: true, glyph: "truck", site: "Yard", status: "blocked", hoursToday: 0, next: "Pollution certificate ended Sun 25 Oct", tone: "red" },
-  { id: "EQ-09", name: "Pickup", reg: "KL-07-••-1846", owned: true, glyph: "truck", site: "P-101", status: "working", hoursToday: 1.5, next: "Service at 40,000 km", tone: "green" },
+  { id: "EQ-09", name: "Pickup", reg: "KL-07-••-1846", owned: true, glyph: "truck", site: "P-101", status: "working", hoursToday: 1.0, next: "Service at 40,000 km", tone: "green" },
   { id: "EQ-10", name: "Plate compactor", owned: true, site: "P-101", status: "idle", hoursToday: 0, next: "Moves to P-105 for the start", tone: "slate" },
-  { id: "EQ-11", name: "Needle vibrators (set of 4)", owned: true, site: "P-102", status: "working", hoursToday: 1.5, next: "Check Thu 29 Oct before the pour", tone: "green" },
-  { id: "EQ-12", name: "Concrete pump (hired)", owned: false, glyph: "truck", site: "P-102", status: "booked", hoursToday: 0, next: "Booked Thu 29 Oct, 7:00 am", tone: "blue" },
+  { id: "EQ-11", name: "Needle vibrators (set of 4)", owned: true, site: "P-102", status: "working", hoursToday: 1.0, next: "Check today, before Friday's pour", tone: "green" },
+  { id: "EQ-12", name: "Concrete pump (hired)", owned: false, glyph: "truck", site: "P-102", status: "booked", hoursToday: 0, next: "Booked Fri 30 Oct, 7:00 am", tone: "blue" },
   { id: "EQ-13", name: "Mobile crane 25 t (hired)", owned: false, glyph: "crane", site: "P-102", status: "returned", hoursToday: 0, next: "One day, Thu 22 Oct. Papers filed.", tone: "slate" },
-  { id: "EQ-14", name: "Scissor lift (hired)", owned: false, site: "P-104", status: "working", hoursToday: 2.0, next: "AED 450 a day since Thu 1 Oct", tone: "green" },
+  { id: "EQ-14", name: "Scissor lift (hired)", owned: false, site: "P-104", status: "working", hoursToday: 1.5, next: "AED 450 a day since Thu 1 Oct", tone: "green" },
 ];
 
 /** EQ-01, the backhoe loader, in October */
@@ -1428,9 +1477,8 @@ export const BACKHOE = {
   service: { at: 2500, now: 2463, left: 37 },
 } as const;
 
-/** EQ-01's fuel log, the last 8 working days (litres an hour = litres ÷ hours) */
+/** EQ-01's fuel log, the last 8 working days, Tue 20 to Wed 28 Oct (litres an hour = litres ÷ hours) */
 export const FUEL_LOG = [
-  { day: "Mon 19", hours: 7.0, litres: 52.5, perHour: 7.5 },
   { day: "Tue 20", hours: 6.5, litres: 48.1, perHour: 7.4 },
   { day: "Wed 21", hours: 7.5, litres: 55.5, perHour: 7.4 },
   { day: "Thu 22", hours: 6.0, litres: 46.2, perHour: 7.7 },
@@ -1438,20 +1486,21 @@ export const FUEL_LOG = [
   { day: "Sat 24", hours: 5.0, litres: 38.0, perHour: 7.6 },
   { day: "Mon 26", hours: 6.0, litres: 57.6, perHour: 9.6 },
   { day: "Tue 27", hours: 6.5, litres: 49.4, perHour: 7.6 },
+  { day: "Wed 28", hours: 6.5, litres: 48.8, perHour: 7.5 },
 ] as const;
 
 export const GENERATOR_SERVICE = { id: "EQ-05", at: 1000, now: 1012, overdue: 12 } as const;
 
 export const VEHICLE_PAPERS = [
-  { id: "EQ-07", what: "Tipper insurance", when: "Ends Mon 9 Nov", days: 12, tone: "amber" as Tone },
-  { id: "EQ-08", what: "Pickup pollution certificate", when: "Ended Sun 25 Oct. Blocked from trips.", days: -3, tone: "red" as Tone },
+  { id: "EQ-07", what: "Tipper insurance", when: "Ends Mon 9 Nov", days: 11, tone: "amber" as Tone },
+  { id: "EQ-08", what: "Pickup pollution certificate", when: "Ended Sun 25 Oct. Blocked from trips.", days: -4, tone: "red" as Tone },
   { id: "EQ-13", what: "25 t crane hire papers", when: "Filed", days: 0, tone: "green" as Tone },
 ] as const;
 
 /** Hire bills checked against the logs */
 export const HIRE_BILLS = [{ id: "EQ-12", what: "Concrete pump, October", billed: 46, logged: 41.5, gap: 4.5, rate: 2200, inQuestion: 9900 }] as const;
 
-export const PUMP_BOOKING = { id: "EQ-12", site: "P-102", when: "Thu 29 Oct, 7:00 am", rate: 2200, minHours: 8, minCharge: 17600 } as const;
+export const PUMP_BOOKING = { id: "EQ-12", site: "P-102", when: "Fri 30 Oct, 7:00 am", rate: 2200, minHours: 8, minCharge: 17600 } as const;
 
 export const MOVE_TO_SITE = { id: "EQ-10", from: "P-101", to: "P-105", gatePass: "GP-0217" } as const;
 
@@ -1657,16 +1706,16 @@ export const INSPECTION = {
     { id: "c18", label: "Pour plan and pump position", state: "pass" },
   ] as readonly Check[],
   counts: { total: 18, pass: 15, open: 2, na: 1 },
-  hold: "Hold point: the pour Thu 7:00 am waits for this check",
+  hold: "Hold point: the pour Fri 7:00 am waits for this check",
   cleared: "Hold point cleared · consultant told (AR-24) · pour can go ahead",
-  pour: { when: "Thu 29 Oct, 7:00 am", mix: "M25 ready-mix", m3: 64, trucks: 8, perTruck: 8, pump: "Booked" },
+  pour: { when: "Fri 30 Oct, 7:00 am", mix: "M25 ready-mix", m3: 64, trucks: 8, perTruck: 8, pump: "Booked" },
   cubes: { total: 12, d7: 6, d28: 6 },
 } as const;
 
 export const POUR_REGISTER = {
   last: { date: "Thu 1 Oct", where: "3rd floor deck", m3: 58, mix: "M25" },
   cubes7: { date: "Thu 8 Oct", avg: 19.6, unit: "N/mm²" },
-  cubes28: { date: "Thu 29 Oct", note: "Tested tomorrow" },
+  cubes28: { date: "Thu 29 Oct", note: "Due today" },
 } as const;
 
 export const SAFETY = {
@@ -1715,23 +1764,23 @@ export const CAMERAS: readonly Camera[] = [
   { id: "CAM-1", project: "P-101", name: "Gate", online: true, clientSees: "Off", reason: "People are close to this camera", seed: 3 },
   { id: "CAM-2", project: "P-101", name: "Front, east face", online: true, clientSees: "Live", seed: 0 },
   { id: "CAM-3", project: "P-101", name: "Terrace", online: true, clientSees: "Live", seed: 2 },
-  { id: "CAM-4", project: "P-102", name: "Gate", online: false, offlineSince: "10:52 am", clientSees: "Off", reason: "People are close to this camera", seed: 7 },
+  { id: "CAM-4", project: "P-102", name: "Gate", online: false, offlineSince: "9:52 am", clientSees: "Off", reason: "People are close to this camera", seed: 7 },
   { id: "CAM-5", project: "P-102", name: "North face", online: true, clientSees: "Live", seed: 4 },
   { id: "CAM-6", project: "P-102", name: "4th floor deck", online: true, clientSees: "Off", reason: "Staff only", seed: 6 },
   { id: "CAM-7", project: "P-104", name: "Office floor", online: true, clientSees: "Time-lapse only", reason: "People work close by", seed: 5 },
 ];
-export const CAMERA_OFFLINE = { camera: "CAM-4", since: "10:52 am", told: "11:07 am", text: "P-102 Gate: offline since 10:52, site in-charge told 11:07" } as const;
+export const CAMERA_OFFLINE = { camera: "CAM-4", since: "9:52 am", told: "10:07 am", text: "P-102 Gate: offline since 9:52, site in-charge told 10:07" } as const;
 
 /** P-101's time-lapse (Front, east face): a snapshot every 15 minutes, 8 am to 6 pm */
 export const TIMELAPSE = {
   camera: "CAM-2",
   from: "Mon 2 Feb",
-  days: 269,
+  days: 270,
   perDay: 40,
-  snapshots: 10760,
-  frames: 269,
+  snapshots: 10800,
+  frames: 270,
   fps: 24,
-  seconds: 11.2,
+  seconds: 11.3,
   label: "0:11",
   kbEach: 400,
   gb: 4.3,
@@ -1759,7 +1808,7 @@ export const CAMERA_PRIVACY = {
   stopsAfter: 5,
   mbps: 1,
   gbPerHour: 0.45,
-  viewer: "Viewed by Anil K. · 11:40",
+  viewer: "Viewed by Anil K. · 10:25",
 } as const;
 
 /* ———————————————— automations (50 rules: 45 core, 5 add-on, 43 on) ———————————————— */
@@ -1767,13 +1816,13 @@ export const CAMERA_PRIVACY = {
 export type RuleGroup = "Sales" | "Clients" | "Money" | "Staff and site" | "Procurement" | "Subcontractors" | "Equipment" | "Workforce" | "Developers";
 export const RULE_GROUPS: readonly RuleGroup[] = ["Sales", "Clients", "Money", "Staff and site", "Procurement", "Subcontractors", "Equipment", "Workforce", "Developers"];
 
-export type Rule = { id: string; name: string; group: RuleGroup; when: string; on: boolean; addOn?: "GCC pack" | "Developer sales"; runsToday?: number; lastRun?: string; note?: string };
+export type Rule = { id: string; name: string; group: RuleGroup; when: string; on: boolean; addOn?: "Gulf payroll pack" | "Developer sales"; runsToday?: number; lastRun?: string; note?: string };
 
 export const RULES: readonly Rule[] = [
-  { id: "AR-01", name: "New enquiry", group: "Sales", when: "A lead comes in", on: true, runsToday: 3, lastRun: "11:12 am" },
+  { id: "AR-01", name: "New enquiry", group: "Sales", when: "A lead comes in", on: true, runsToday: 3, lastRun: "10:02 am" },
   { id: "AR-02", name: "Lead not called", group: "Sales", when: "2 hours with no call", on: true },
   { id: "AR-03", name: "Site visit reminder", group: "Sales", when: "1 day and 2 hours before", on: true, runsToday: 2, lastRun: "10:00 am" },
-  { id: "AR-04", name: "Quotation follow-up", group: "Sales", when: "3 and 7 days after a quote", on: true, runsToday: 3, lastRun: "10:30 am" },
+  { id: "AR-04", name: "Quotation follow-up", group: "Sales", when: "3 and 7 days after a quote", on: true, runsToday: 3, lastRun: "10:15 am" },
   { id: "AR-05", name: "Cold lead check-in", group: "Sales", when: "30 days with no reply", on: false },
   { id: "AR-06", name: "Weekly progress", group: "Clients", when: "Every Saturday, 5:00 pm", on: true, lastRun: "Sat 24 Oct" },
   { id: "AR-07", name: "Milestone reached", group: "Clients", when: "The PM marks a milestone done", on: true, lastRun: "Mon 19 Oct" },
@@ -1789,18 +1838,18 @@ export const RULES: readonly Rule[] = [
   { id: "AR-17", name: "Feedback", group: "Clients", when: "7 days after handover", on: true },
   { id: "AR-18", name: "Defect period ending", group: "Clients", when: "30 days before the end", on: true },
   { id: "AR-19", name: "Morning plan", group: "Staff and site", when: "Each working day, 7:30 am", on: true, runsToday: 9, lastRun: "7:30 am" },
-  { id: "AR-20", name: "Daily report missing", group: "Staff and site", when: "7:00 pm on a working day", on: true, lastRun: "Tue 27 Oct" },
+  { id: "AR-20", name: "Daily report missing", group: "Staff and site", when: "7:00 pm on a working day; the PM at 8:30 pm", on: true, lastRun: "Tue 27 Oct" },
   { id: "AR-21", name: "Card overdue", group: "Staff and site", when: "Next morning, 9:00 am", on: true, runsToday: 7, lastRun: "9:00 am" },
   { id: "AR-22", name: "Ready for the next team", group: "Staff and site", when: "A card moves to a hand-off column", on: true, runsToday: 2, lastRun: "9:48 am" },
-  { id: "AR-23", name: "RFI answer due", group: "Staff and site", when: "1 day before and on the day", on: true },
+  { id: "AR-23", name: "RFI answer due", group: "Staff and site", when: "1 day before and on the day", on: true, runsToday: 1, lastRun: "9:00 am" },
   { id: "AR-24", name: "Inspection called", group: "Staff and site", when: "A hold point card is ready", on: true, runsToday: 1, lastRun: "10:20 am" },
   { id: "AR-25", name: "Safety incident", group: "Staff and site", when: "An incident is logged, any hour", on: true, lastRun: "Mon 26 Oct" },
   { id: "AR-26", name: "Papers expiring", group: "Staff and site", when: "30, 15 and 7 days before", on: true, runsToday: 3, lastRun: "8:00 am" },
-  { id: "AR-27", name: "Midday break", group: "Staff and site", when: "The Gulf midday break starts and ends", on: true, addOn: "GCC pack", note: "Waiting for next season" },
-  { id: "AR-28", name: "Camera offline", group: "Staff and site", when: "15 minutes offline in site hours", on: true, runsToday: 1, lastRun: "11:07 am" },
-  { id: "AR-29", name: "Owner's evening summary", group: "Staff and site", when: "Each day, 9:00 pm", on: true, lastRun: "Tue 27 Oct" },
+  { id: "AR-27", name: "Midday break", group: "Staff and site", when: "The Gulf midday break starts and ends", on: true, addOn: "Gulf payroll pack", note: "Waiting for next season" },
+  { id: "AR-28", name: "Camera offline", group: "Staff and site", when: "15 minutes offline in site hours", on: true, runsToday: 1, lastRun: "10:07 am" },
+  { id: "AR-29", name: "Owner's evening summary", group: "Staff and site", when: "Each day, 8:30 pm", on: true, lastRun: "Wed 28 Oct" },
   { id: "AR-30", name: "Request approved", group: "Procurement", when: "A material request is approved", on: true, lastRun: "Mon 26 Oct" },
-  { id: "AR-31", name: "Quote request", group: "Procurement", when: "A request for quotes is made", on: true, runsToday: 6, lastRun: "10:42 am" },
+  { id: "AR-31", name: "Quote request", group: "Procurement", when: "A request for quotes is made", on: true, runsToday: 6, lastRun: "10:14 am" },
   { id: "AR-32", name: "PO sent", group: "Procurement", when: "A PO is approved", on: true, runsToday: 1, lastRun: "9:15 am" },
   { id: "AR-33", name: "Delivery due", group: "Procurement", when: "9:00 am the day before", on: true, runsToday: 2, lastRun: "9:00 am" },
   { id: "AR-34", name: "Short or rejected delivery", group: "Procurement", when: "A GRN shows a short quantity", on: true, lastRun: "Tue 27 Oct" },
@@ -1816,7 +1865,7 @@ export const RULES: readonly Rule[] = [
   { id: "AR-44", name: "Fuel use high", group: "Equipment", when: "Over 20% above normal", on: true, lastRun: "Mon 26 Oct" },
   { id: "AR-45", name: "Wage slip", group: "Workforce", when: "Wages are approved", on: true, lastRun: "Sat 24 Oct" },
   { id: "AR-46", name: "Worker papers expiring", group: "Workforce", when: "60, 30 and 7 days before", on: true, lastRun: "Mon 26 Oct" },
-  { id: "AR-47", name: "Salary file due", group: "Workforce", when: "3 working days before the due date", on: true, addOn: "GCC pack", lastRun: "Tue 27 Oct" },
+  { id: "AR-47", name: "Salary file due", group: "Workforce", when: "3 working days before the due date", on: true, addOn: "Gulf payroll pack", lastRun: "Tue 27 Oct" },
   { id: "AR-48", name: "Demand letter", group: "Developers", when: "The engineer certifies a stage", on: false, addOn: "Developer sales" },
   { id: "AR-49", name: "Instalment overdue", group: "Developers", when: "3 and 10 days after the due date", on: false, addOn: "Developer sales" },
   { id: "AR-50", name: "RERA report due", group: "Developers", when: "A quarter ends", on: false, addOn: "Developer sales" },
@@ -1824,9 +1873,9 @@ export const RULES: readonly Rule[] = [
 
 export const RULE_COUNTS = { total: 50, core: 45, addOn: 5, on: 43, off: 7, coreOn: 41 } as const;
 
-/** Runs today by 11:40: 41 */
+/** Runs today by 10:25: 42 (AR-23's reminder about RFI-014, due tomorrow, is change 5) */
 export const RUNS_TODAY = {
-  total: 41,
+  total: 42,
   rows: [
     { rule: "AR-19", label: "Morning plan", n: 9, at: "7:30 am" },
     { rule: "AR-21", label: "Overdue cards", n: 7, at: "9:00 am" },
@@ -1839,12 +1888,13 @@ export const RUNS_TODAY = {
     { rule: "AR-33", label: "Deliveries due", n: 2 },
     { rule: "AR-32", label: "PO sent", n: 1 },
     { rule: "AR-35", label: "Low stock", n: 1 },
+    { rule: "AR-23", label: "RFI answer due, RFI-014", n: 1, at: "9:00 am" },
     { rule: "AR-24", label: "Inspection called, P-102", n: 1, at: "10:20 am" },
-    { rule: "AR-28", label: "Camera offline", n: 1, at: "11:07 am" },
+    { rule: "AR-28", label: "Camera offline", n: 1, at: "10:07 am" },
   ],
 } as const;
 
-/** This week (Mon 26 to Wed 28, 11:40) */
+/** This week (Mon 26 to Thu 29, 10:25) */
 export const WHATSAPP_WEEK = { sent: 214, delivered: 209, read: 171, replies: 38, failed: 5, payReminders: 5, paidAfter: 1, paidAmount: 500000, paidNote: "P-103, ₹5,00,000 on Mon 26 Oct" } as const;
 
 /** The featured rule, opened in four parts */
@@ -1957,9 +2007,9 @@ export const ASK_ANSWERS: Record<AskChip, AskAnswer> = {
   collect: {
     lead: "₹63,40,180 is still to collect on 6 bills. 3 are past 30 days, ₹5,74,500 together.",
     rows: [
-      { label: "P-097 final account", value: "₹3,40,000 · 41 days", tone: "red" },
-      { label: "P-095 final bill", value: "₹1,86,500 · 74 days", tone: "red" },
-      { label: "P-089 final bill", value: "₹48,000 · 127 days", tone: "red" },
+      { label: "P-097 final account", value: "₹3,40,000 · 42 days", tone: "red" },
+      { label: "P-095 final bill", value: "₹1,86,500 · 75 days", tone: "red" },
+      { label: "P-089 final bill", value: "₹48,000 · 128 days", tone: "red" },
     ],
     note: "The largest, P-102 RA-07 ₹38,98,600, is due Sat 21 Nov. Retention held ₹12,94,500 is not yet due.",
     lookedUp: [
@@ -2102,7 +2152,7 @@ export const OTHER_BOARDS: Record<"finishing" | "procurement" | "design", readon
     { id: "P-25", title: "Paint: rate contract", who: "MK" },
   ],
   design: [
-    { id: "D-07", title: "Bedroom floor tile colour: waiting for the client since Wed 21 Oct (7 days)", who: "NS", blocked: true, flag: "red" },
+    { id: "D-07", title: "Bedroom floor tile colour: waiting for the client since Wed 21 Oct (8 days)", who: "NS", blocked: true, flag: "red" },
     { id: "D-08", title: "Kitchen elevation, Rev B", who: "NS" },
     { id: "D-09", title: "Glass stair railing drawing for CO-03", who: "NS" },
   ],
@@ -2115,7 +2165,7 @@ export const HANDOFF = { card: "C-35", to: "conduits", after: { civil: 13, mep: 
 
 export const SITE_REPORT = {
   project: "P-101",
-  date: "Wed 28 Oct",
+  date: "Thu 29 Oct",
   by: "Jithin P.",
   initials: "JP",
   status: "Report in progress",
@@ -2138,12 +2188,12 @@ export const SITE_REPORT = {
   ] as readonly { label: string; done: number; of?: number; unit: string }[],
   materialsIn: [{ item: "Cement", qty: 150, unit: "bags", ref: "GRN-0612, 10:05 am" }],
   materialsUsed: [{ item: "Cement", qty: 38, unit: "bags" }],
-  machines: [{ name: "Concrete mixer", hours: 3.5 }],
+  machines: [{ name: "Concrete mixer", hours: 2.0 }],
   hindrances: { today: "None today", yesterday: "Rain 2:30 to 4:10 pm stopped outside plaster" },
-  visitors: [{ who: "Hamza K. (client's father)", at: "10:30 am" }],
+  visitors: [{ who: "Hamza K. (client's father)", at: "9:40 am" }],
   photos: { total: 12, waiting: 7, stamp: "JP" },
   sendAfter: "5:00 pm",
-  syncedAt: "11:41 am",
+  syncedAt: "10:26 am",
 } as const;
 
 export type ReportLabels = { weather: string; labour: string; work: string; materials: string; machines: string; hindrances: string; visitors: string; photos: string; send: string; addPhoto: string; offline: string };
@@ -2161,7 +2211,7 @@ export const PORTAL = {
   client: "Faisal K.",
   project: "P-101",
   title: "Your home at Chevayur",
-  times: { local: "10:10 am your time", site: "11:40 am at the site" },
+  times: { local: "8:55 am your time", site: "10:25 am at the site" },
   done: 54,
   now: "Plastering and wiring",
   next: { what: "Plastering complete", date: "Wed 18 Nov" },
@@ -2183,7 +2233,7 @@ export const PORTAL = {
     due: 1227200,
     dueBy: "Fri 30 Oct",
     workDone: 5816000,
-    paidAed: 208000,
+    paidAed: 192000,
   },
   approval: { id: "CO-03", title: "Glass stair railing", amount: 148000, days: 4, totalAfter: 10858000, otp: 6, otpSentTo: "+971 50 ••• ••427", after: "You approved CO-03" },
   documents: [
@@ -2216,13 +2266,13 @@ export const SITE_PHOTOS: readonly { id: string; at: string; what: string; kind:
   { id: "PH-03", at: "9:02 am", what: "Conduit chasing, kitchen", kind: "conduit", sent: true },
   { id: "PH-04", at: "9:18 am", what: "Door frame, bedroom 3", kind: "frame", sent: true },
   { id: "PH-05", at: "9:47 am", what: "Cement store before the delivery", kind: "cement", sent: true },
-  { id: "PH-06", at: "10:05 am", what: "Cement in, GRN-0612", kind: "cement", sent: false },
-  { id: "PH-07", at: "10:09 am", what: "Cement bags counted", kind: "cement", sent: false },
-  { id: "PH-08", at: "10:31 am", what: "Plaster, bedroom 2, east wall", kind: "plaster", sent: false },
-  { id: "PH-09", at: "10:48 am", what: "Conduit chasing, utility", kind: "conduit", sent: false },
-  { id: "PH-10", at: "11:05 am", what: "Door frame, bedroom 4", kind: "frame", sent: false },
-  { id: "PH-11", at: "11:22 am", what: "Mixer at the plaster mix", kind: "mixer", sent: false },
-  { id: "PH-12", at: "11:36 am", what: "Plaster, bedroom 2, west wall", kind: "plaster", sent: false },
+  { id: "PH-06", at: "9:58 am", what: "Plaster, bedroom 2, east wall", kind: "plaster", sent: false },
+  { id: "PH-07", at: "10:01 am", what: "Conduit chasing, utility", kind: "conduit", sent: false },
+  { id: "PH-08", at: "10:05 am", what: "Cement in, GRN-0612", kind: "cement", sent: false },
+  { id: "PH-09", at: "10:09 am", what: "Cement bags counted", kind: "cement", sent: false },
+  { id: "PH-10", at: "10:14 am", what: "Door frame, bedroom 4", kind: "frame", sent: false },
+  { id: "PH-11", at: "10:19 am", what: "Mixer at the plaster mix", kind: "mixer", sent: false },
+  { id: "PH-12", at: "10:23 am", what: "Plaster, bedroom 2, west wall", kind: "plaster", sent: false },
 ];
 
 /** When the site tablet lost the network today */
@@ -2256,9 +2306,9 @@ export const HANDOFF_PHOTOS = {
   stamp: "JP",
   gps: "GPS inside site",
   photos: [
-    { id: "PH-21", at: "10:46 am", what: "Bedroom 4, east wall" },
-    { id: "PH-22", at: "10:48 am", what: "Bedroom 4, window side" },
-    { id: "PH-23", at: "10:51 am", what: "Bath 3, door side" },
+    { id: "PH-21", at: "9:26 am", what: "Bedroom 4, east wall" },
+    { id: "PH-22", at: "9:28 am", what: "Bedroom 4, window side" },
+    { id: "PH-23", at: "9:31 am", what: "Bath 3, door side" },
   ],
 } as const;
 

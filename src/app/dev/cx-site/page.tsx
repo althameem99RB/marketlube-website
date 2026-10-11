@@ -14,6 +14,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { AppShell, ScreenRoot, type NavKey, type TourCue } from "@/components/proposals/construction/kit";
 import { TabletFrame } from "@/components/proposals/construction/frames";
+import { TODAY } from "@/components/proposals/construction/data";
 import {
   QUALITY_DEFAULT,
   QualityPage,
@@ -28,7 +29,7 @@ import {
 
 function Frame({ nav, bar, title, children, cue }: { nav: NavKey; bar: string; title: string; children: ReactNode; cue?: TourCue }) {
   return (
-    <TabletFrame title={bar} time="11:40" rugged>
+    <TabletFrame title={bar} time={TODAY.time.replace(/\s*[ap]m$/i, "")} rugged>
       <ScreenRoot label={`Sample screen: Lintora ${title} (sample data)`}>
         <AppShell active={nav} cue={cue}>
           {children}

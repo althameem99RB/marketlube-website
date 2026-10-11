@@ -17,7 +17,7 @@
  *   build on a ready design, scope and price, never a product with users,
  *   results or ratings. The screens, the tour and the day are made-up data
  *   (screens.md §2: Sample Builders, a made-up firm with a sister company in
- *   Dubai, on Wednesday 28 October 2026 at 11:40 am).
+ *   Dubai, on Thursday 29 October 2026 at 10:25 am; data.ts holds the day).
  * - The name (name.md, brand.md §1): Lintora, from lintel, is provisional and
  *   not yet cleared by a register search. No web address is ever printed for
  *   it.
@@ -576,30 +576,33 @@ export const proposal: Proposal = {
   screensNote:
     "The screens show a made-up builder in Kerala with a sister company in Dubai, in rupees and dirhams, on Lintora Core plus five priced extras: Ask Lintora, the second company, the UAE payroll pack, live view at two more sites, and online payments. Every camera picture is an illustration.",
 
-  // The sample company's Wednesday, 28 October 2026 (screens.md §2.4 to §2.16); the amounts are sample amounts, not our prices
-  dayNote: "An example Wednesday at the made-up construction company in our screens, with the extras its screens show switched on.",
+  // The sample company's Thursday, 29 October 2026 (screens.md §2.4 to §2.16, the day as data.ts moved it); the amounts are sample amounts, not our prices
+  dayNote: "An example Thursday at the made-up construction company in our screens, with the extras its screens show switched on.",
   day: [
     { time: "7:30 am", what: "The morning plan reaches 9 people on WhatsApp: today's cards, deliveries due and who is on leave." },
     { time: "7:58 am", what: "At the Kochi building, the site engineer takes attendance gang by gang: 46 people, with a group photo and the GPS point inside the site." },
     { time: "8:10 am", what: "Toolbox talk on working at the slab edge: 41 of 46 sign in." },
     { time: "9:05 am", what: "The villa's owner, who works in Dubai, watches the front camera for 7 minutes before his own day starts." },
     { time: "10:05 am", what: "150 bags of cement reach the villa. The store keeper photographs the delivery slip, and the order, the delivery and the bill match." },
+    { time: "10:07 am", what: "The Kochi gate camera has been offline since 9:52, so the site in-charge gets an alert." },
     { time: "10:20 am", what: "The steel check before tomorrow's 4th floor pour is called. Two items are still open, so the pour waits until both pass." },
-    { time: "11:07 am", what: "The Kochi gate camera has been offline since 10:52, so the site in-charge gets an alert." },
     {
-      time: "11:40 am",
+      time: "10:25 am",
       what: "The owner opens Today: 79 workers on the Kerala sites and 18 in Dubai, 6 alerts and 7 approvals. He asks Ask Lintora why the villa's frame and slabs package is over budget.",
     },
     { time: "5:00 pm", what: "Site engineers send their daily reports. The villa's photos, taken while the signal was down, go up as soon as it returns." },
   ],
 
-  // features.md §5.26 (25 modules, 367 features: 267 core, 71 add-on, 29 later), with AI-08 ("never approves bills, moves
-  // money or messages a client on its own") counted as the one standing rule, as Tailora counted its rule; pricing.md
-  // §5.12's splits (CP-08, AC-19, AC-20) print in both columns and keep features.md's count
+  // features.md §5.26 (25 modules, 380 features after the review: 279 core, 72 add-on, 29 later), with AI-08 ("never
+  // approves bills, moves money or messages a client on its own") counted as the one standing rule, as Tailora counted
+  // its rule: 279 core, 71 add-on, 29 later, 1 rule (plan.md §3). The Gulf core (currency, VAT invoices and summaries,
+  // three-decimal dinars, the weekend; AC-19, AC-20, RP-13, SG-08) sits in the core column, and §5.27's 12 new rows
+  // (8 core, 3 quoted, 1 later) in the accounts, change orders and company rows; pricing.md §5.12's split (CP-08)
+  // prints in both columns and keeps features.md's count
   coverage: {
     title: "Every part of a construction company, in one system",
     lead: "Each area of Lintora, split into the core build, the add-ons, and what comes later.",
-    counts: { core: 267, addOn: 70, later: 29, rule: 1, total: 367 },
+    counts: { core: 279, addOn: 71, later: 29, rule: 1, total: 380 },
     rows: [
       {
         area: "Home",
@@ -638,8 +641,8 @@ export const proposal: Proposal = {
       },
       {
         area: "Drawings, RFIs and change orders",
-        core: "The drawing register with only the current revision on site, a drawing viewer with pins, the document library, RFIs, material approvals, minutes that turn into cards, expiry reminders, the handover pack; change orders with cost and time, the client's approval, no work before approval, the contract and schedule updated, back-to-back changes, finish choices",
-        addOn: "Transmittals, consultant logins, a letters register, a claims log",
+        core: "The drawing register with only the current revision on site, a drawing viewer with pins, the document library, RFIs, material approvals, minutes that turn into cards, expiry reminders, the handover pack; change orders with cost and time, the client's approval, no work before approval, the contract and schedule updated, back-to-back changes, finish choices, liquidated damages on the client contract and each subcontract",
+        addOn: "Transmittals, consultant logins, a letters register, a claims log; price variation claims (quoted)",
         later: "BIM model viewer",
       },
       {
@@ -666,14 +669,15 @@ export const proposal: Proposal = {
       },
       {
         area: "Workforce, payroll and HR",
-        core: "Worker register, gang attendance with photo and GPS, wage rules, advances, wage sheets, staff payroll, India's PF, ESI, professional tax and TDS on salary, labour cost to projects, leave, papers, guest worker IDs, welfare board numbers and the 1% cess per project, wage slips in Malayalam, Hindi or English",
+        core: "Worker register, gang attendance with photo and GPS, wage rules, advances, wage sheets, staff payroll, India's PF, ESI, professional tax and TDS on salary, labour cost to projects, leave, papers, guest worker IDs, welfare board numbers and the 1% cess per project, wage slips in English, Malayalam or Hindi",
         addOn: "Gulf payroll pack (salary files, gratuity, midday break); face attendance (quoted); labour camps; staff self-service",
         later: "Hiring, appraisals",
       },
       {
         area: "Accounts",
-        core: "A client ledger per project, stage and RA billing, retention and advances, GST invoices, TDS and GST TDS, payables, receipts with a UPI QR, the bank book and reconciliation, petty cash, budgets, project cost, cost to complete, cash flow, profit and loss, bank guarantees, two-person approvals, a trail on every money entry; for Gulf companies, VAT invoices in Arabic and English, with three-decimal dinars",
-        addOn: "E-invoicing links and a Tally export (quoted); overheads shared to projects; interest on late payments; the developer's escrow ledger",
+        core: "A client ledger per project, stage and RA billing, retention and advances, GST invoices, TDS and GST TDS, payables, receipts with a UPI QR, the bank book and reconciliation, petty cash, budgets, project cost, cost to complete, cash flow, profit and loss, work in progress and unbilled revenue at each month end, post-dated cheques, insurance policies and bank guarantees in one register, the GSTR-2B check, TDS certificates, two-person approvals, a trail on every money entry; for Gulf companies, every amount in the company's own currency, VAT invoices and receipts in Arabic and English, three-decimal dinars and UAE corporate tax fields",
+        addOn: "E-invoicing links, a Tally export and the percentage of completion schedule (quoted); overheads shared to projects; interest on late payments; the developer's escrow ledger",
+        later: "Saudi zakat fields",
       },
       {
         area: "Client portal",
@@ -694,25 +698,23 @@ export const proposal: Proposal = {
       },
       {
         area: "Reports",
-        core: "Project status, budget against committed and actual, money owed and due by age, material and wastage, labour output, machines and fuel, subcontractor bills, the sales funnel, GST and TDS, safety numbers, automation results, Excel and PDF on a schedule",
-        addOn: "VAT summaries",
+        core: "Project status, budget against committed and actual, money owed and due by age, material and wastage, labour output, machines and fuel, subcontractor bills, the sales funnel, GST and TDS, VAT summaries for Gulf companies, safety numbers, automation results, Excel and PDF on a schedule",
         later: "A report builder, data export for BI tools",
       },
       {
         area: "Company, roles and audit",
-        core: "One company and any number of projects, roles with tick boxes, project-level access, an approval matrix, the audit log, two-step login, sign-out of a lost phone, export and backups",
-        addOn: "Each further company in a group; each further branch; hosting inside a Gulf country (quoted)",
+        core: "One company and any number of projects, roles with tick boxes, project-level access, an approval matrix, the audit log, a record of every one-time code approval (who, when, the device and what was approved), two-step login, sign-out of a lost phone, export and backups",
+        addOn: "Each further company in a group; each further branch; hosting inside a Gulf country and a licensed e-signature (quoted)",
         later: "Single sign-on",
       },
       {
         area: "Site app and languages",
         core: "One installable web app for low-cost Android phones, offline mode, a simple mode with big buttons, English, Malayalam and Hindi, photo compression, voice notes",
-        addOn: "Worker screens in Tamil, Bengali, Odia and Assamese (quoted); Arabic and Urdu for Gulf sites; the store apps",
-        later: "More worker languages",
+        addOn: "Bengali, Assamese, Odia, Tamil and other worker languages (quoted); Arabic",
       },
       {
         area: "Settings and country set-up",
-        core: "Company profile, letterheads, number series, lists and cost codes, tax set-up, the WhatsApp number, UPI, import from Excel, email; for a Gulf company, its currency, VAT and Friday weekend",
+        core: "Company profile, letterheads, number series, lists and cost codes, tax set-up, the WhatsApp number, UPI, import from Excel, email; for a Gulf company, its currency, VAT codes, weekend and the Arabic and English invoice and receipt",
         addOn: "The midday break windows (Gulf payroll pack); Arabic; hosting inside a Gulf country (quoted)",
         later: "Calendar sync, an open API",
       },
@@ -966,7 +968,7 @@ export const proposal: Proposal = {
     },
     {
       name: "Lintora in Arabic",
-      detail: "Right-to-left screens for staff, site teams and clients; quotations, orders, payment certificates and receipts in Arabic and English",
+      detail: "Right-to-left screens for staff, site teams and clients; quotations, orders, payment certificates, statements and letters in Arabic and English",
       price: "construction-arabic",
       note: "A native Arabic writer writes every line; no translation tool.",
     },

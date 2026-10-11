@@ -1316,7 +1316,8 @@ button.markLabel:hover b {
   grid-template-columns: minmax(0, 1fr) calc(var(--cku) * 44) calc(var(--cku) * 30) calc(var(--cku) * 82);
   align-items: center;
   gap: calc(var(--cku) * 6);
-  height: calc(var(--cku) * 20);
+  /* 15 rows (14 packages and the approved changes) in the space 14 rows of 20 took */
+  height: calc(var(--cku) * 18.5);
   font-size: calc(var(--cku) * 11);
 }
 .pkgName {

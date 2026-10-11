@@ -76,6 +76,8 @@ import {
   VILLA,
   VILLA_BILLING,
   VILLA_PACKAGES,
+  toAed,
+  toAedParts,
   type Camera,
   type ClientSees,
   type ProjectId,
@@ -89,7 +91,7 @@ import c from "./client.module.css";
 
 const ANIL = STAFF.anil;
 const YEAR = TODAY.iso.slice(0, 4);
-/** the site's clock as a camera prints it ("11:40") */
+/** the site's clock as a camera prints it ("10:25") */
 const NOW24 = clock24(TODAY.now);
 const DAYS = TIMELAPSE.days;
 const FAISAL = CLIENTS[PROJECTS[PORTAL.project as ProjectId].client];
@@ -103,7 +105,7 @@ const press = (fn: () => void) => (e: KeyboardEvent) => {
   }
 };
 
-/** A time-lapse day (Mon 2 Feb is day 1) as a date: "Wed 28 Oct" */
+/** A time-lapse day (Mon 2 Feb is day 1) as a date: "Thu 29 Oct" */
 const dayIso = (day: number) => addDays(GANTT.start, day - 1);
 const dayLabel = (day: number) => dayShort(dayIso(day));
 
@@ -876,8 +878,8 @@ export const CLIENT_PORTAL_BOXES: Record<string, Box> = {
 /* ———————————————— portal: pieces ———————————————— */
 
 type Cur = ClientPortalState["cur"];
-const aedOf = (n: number) => Math.round(n / FX.inrPerAed);
-/** An amount in the chosen currency: rupees as billed, or dirhams for reference ("AED 208,000") */
+const aedOf = toAed;
+/** An amount in the chosen currency: rupees as billed, or dirhams for reference ("AED 192,000") */
 const amt = (n: number, cur: Cur) => (cur === "INR" ? inr(n) : `AED ${western(aedOf(n))}`);
 
 /** Small chips in the portal's head: a two-way pick (language, currency) */
@@ -1228,6 +1230,8 @@ function WhereMoney({ s, p, cue }: { s: ClientPortalState; p: number; cue?: Scre
   const cur = s.cur;
   const total = s.step === "done" ? PORTAL.approval.totalAfter : m.total;
   const pkgs = VILLA_PACKAGES.filter((x) => !x.internal);
+  /** the package values in dirhams, rounded so they add up to the work done in dirhams */
+  const pkgAed = toAedParts(pkgs.map((x) => x.value));
   const grow = easeOutCubic(span(p, 0.1, 0.9));
   const bars = [
     { label: "Billed", v: m.billed, color: "#9DB5EC" },
@@ -1258,14 +1262,14 @@ function WhereMoney({ s, p, cue }: { s: ClientPortalState; p: number; cue?: Scre
           Value of work done, by package <span>· fixed price</span>
         </p>
         <ul className={c.pkgs}>
-          {pkgs.map((x) => (
+          {pkgs.map((x, i) => (
             <li key={x.id} className={cx(c.pkg, x.done === 0 && c.pkgIdle)}>
               <span className={c.pkgName}>{x.label}</span>
               <span className={c.pkgBar} aria-hidden>
                 <i style={{ width: `${(x.done * grow).toFixed(1)}%` }} />
               </span>
               <span className={c.pkgPct}>{x.done}%</span>
-              <b className={c.pkgVal}>{x.value ? amt(x.value, cur) : "Not started"}</b>
+              <b className={c.pkgVal}>{x.value ? (cur === "INR" ? inr(x.value) : `AED ${western(pkgAed[i])}`) : "Not started"}</b>
             </li>
           ))}
         </ul>
@@ -1530,7 +1534,7 @@ export function ClientPortalPage({ p = 1, s = CLIENT_PORTAL_DEFAULT, on, cue }: 
     </div>
   );
   return (
-    <PhoneShell header={header} time={clock24(TODAY.dubaiNow)} tabs={<PhoneTabs items={tabs} value={s.tab} onChange={on ? (tab) => on({ type: "tab", tab }) : undefined} label="Portal sections" />}>
+    <PhoneShell header={header} time={TODAY.dubaiTime.replace(/\s*[ap]m$/i, "")} tabs={<PhoneTabs items={tabs} value={s.tab} onChange={on ? (tab) => on({ type: "tab", tab }) : undefined} label="Portal sections" />}>
       <div className={cx(c.pBody, ml && c.mlBody)}>
         <div className={c.pHead} data-box="title" style={{ ...rise(p, 0), ...ringFor(cue, "title") }}>
           <span className={c.pTitleBox}>

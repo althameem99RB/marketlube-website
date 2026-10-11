@@ -219,7 +219,7 @@ export const SCHEDULE_BOXES: Record<string, Box> = {
   critical: { x: 946, y: 32, w: 129, h: 24 },
   gantt: { x: 224, y: 92, w: 1040, h: 478 },
   chart: { x: 242, y: 142, w: 1004, h: 412 },
-  /** the today line and its tag (day 268, 28 Oct) */
+  /** the today line and its tag (day 269, 29 Oct) */
   today: { x: 902, y: 142, w: 70, h: 412 },
   /** the brickwork stage bill (billed, due Fri) and its tag */
   "pay-5": { x: 892, y: 288, w: 116, h: 18 },

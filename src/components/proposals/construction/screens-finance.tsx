@@ -238,7 +238,7 @@ function BillCard({ p, cue }: { p: number; cue?: TourCue }) {
 
 function ReceiptsCard({ p, cue }: { p: number; cue?: TourCue }) {
   return (
-    <Card className={f.topCard} title="Received in October" sub={`1 to 28 Oct · ${RECEIVED_OCT.rows.length} payments`} action={<span className={cx(f.fig, f.liAmt)}>{inr(RECEIVED_OCT.total)}</span>} id="bill" style={{ ...rise(p, 0.06), ...ringFor(cue, "bill") }}>
+    <Card className={f.topCard} title="Received in October" sub={`${RECEIVED_OCT.period} · ${RECEIVED_OCT.rows.length} payments`} action={<span className={cx(f.fig, f.liAmt)}>{inr(RECEIVED_OCT.total)}</span>} id="bill" style={{ ...rise(p, 0.06), ...ringFor(cue, "bill") }}>
       <ul className={f.list}>
         {RECEIVED_OCT.rows.map((r) => (
           <li key={`${r.project}${r.what}`} className={f.li}>
@@ -445,7 +445,7 @@ function PackageTable({ p, cue }: { p: number; cue?: TourCue }) {
         <span role="columnheader">Budget</span>
         <span role="columnheader">Spent</span>
       </div>
-      {VILLA_PACKAGES.map((x) => {
+      {VILLA_PACKAGES.filter((x) => !x.changeOrders).map((x) => {
         const over = x.actual > x.budget;
         const used = Math.min(1, x.actual / x.budget) * grow;
         const ordered = Math.min(1, (x.actual + x.committed) / x.budget) * grow;
@@ -842,7 +842,7 @@ export function AccountsPage({ p = 1, s = ACCOUNTS_DEFAULT, on, cue }: ScreenPro
 /* ═══════════════════════════════ 13. Automations and WhatsApp ═══════════════════════════════ */
 
 export type TemplateId = keyof typeof PREVIEWS;
-/** The preview's language chips: Arabic comes with the GCC pack (an add-on) */
+/** The preview's language chips: Arabic comes with Lintora in Arabic (an add-on) */
 export type PreviewLang = "en" | "ml" | "hi" | "ar";
 export type AutomationsState = {
   /** the group chip that filters the rules list */
@@ -1074,7 +1074,7 @@ function DetailCard({ s, on, p, cue }: { s: AutomationsState; on?: (a: Automatio
       title={
         <span className={f.dTitle}>
           {r.id} · {r.name}
-          {r.addOn && <AddOn>{`Add-on: ${r.addOn}`}</AddOn>}
+          {r.addOn && <AddOn />}
         </span>
       }
       sub={`${r.group} · ${featured ? `template tagged ${AR06.category.toLowerCase()}` : `sends to ${WHO[r.group]}`}`}
@@ -1273,8 +1273,8 @@ function PreviewCol({ s, on, p, cue }: { s: AutomationsState; on?: (a: Automatio
           </>
         ) : s.lang === "ar" ? (
           <>
-            <span>Arabic screens and templates</span>
-            <AddOn>GCC pack</AddOn>
+            <span>Screens and templates</span>
+            <AddOn>Arabic (add-on)</AddOn>
           </>
         ) : text && toCheck(s.lang) ? (
           <>
@@ -1335,7 +1335,7 @@ function WhatsAppPhone({ s, text, day, draft, shotDate }: { s: AutomationsState;
         ) : (
           <p className={f.empty} style={{ background: "#FFFFFF" }}>
             <Languages aria-hidden strokeWidth={2} />
-            {s.lang === "ar" ? "Arabic templates come with the GCC pack. Add it to send this message in Arabic." : `No ${LANG_NAME[s.lang]} version yet. Add one to send this message in ${LANG_NAME[s.lang]}.`}
+            {s.lang === "ar" ? "Arabic templates come with the Arabic add-on. Add it to send this message in Arabic." : `No ${LANG_NAME[s.lang]} version yet. Add one to send this message in ${LANG_NAME[s.lang]}.`}
           </p>
         )}
       </div>

@@ -601,7 +601,7 @@ export const prices: readonly Price[] = [
     "construction-arabic",
     "erp-development",
     "Lintora in Arabic",
-    "Arabic for staff, site teams and clients: right-to-left screens, Arabic and English quotations, orders, payment certificates and receipts, with a native Arabic writer",
+    "Arabic for staff, site teams and clients: right-to-left screens, Arabic and English quotations, orders, payment certificates, statements and letters, with a native Arabic writer",
     200000,
     10000,
     "once",

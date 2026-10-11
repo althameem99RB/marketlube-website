@@ -43,7 +43,7 @@ export default async function CxClientPage({ searchParams }: { searchParams: Pro
             <h2 style={h2}>Tour rings</h2>
             <Still screen="cameras" cue={{ ring: ["video", "privacy", "t-CAM-4"] }} />
             <div style={{ height: 24 }} />
-            <Still screen="cameras" cameras={{ cam: "CAM-2", mode: "timelapse", day: 269, playing: false, split: 0.5, view: "staff", access: {}, toast: null }} cue={{ k: { lapse: 0.42 }, ring: ["scrubber"] }} />
+            <Still screen="cameras" cameras={{ cam: "CAM-2", mode: "timelapse", day: 270, playing: false, split: 0.5, view: "staff", access: {}, toast: null }} cue={{ k: { lapse: 0.42 }, ring: ["scrubber"] }} />
             <div style={{ height: 24 }} />
             <Still screen="portal" portal={{ tab: "money", lang: "en", cur: "INR", money: "where", cam: "CAM-2", playing: false, step: "done", code: "", toast: null }} cue={{ ring: ["packages"] }} />
           </section>

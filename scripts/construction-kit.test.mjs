@@ -50,14 +50,19 @@ test("formats: Indian grouping for rupees, two decimals for dirhams, the two clo
   assert.equal(F.clock(D.TODAY.dubaiNow), D.TODAY.dubaiTime);
   assert.equal(D.TODAY.now - D.TODAY.dubaiNow, 90, "Dubai is 1.5 hours behind Kozhikode");
   assert.equal(F.dayShort(T), D.TODAY.short);
+  assert.equal(D.TODAY.long, `${{ Thu: "Thursday" }[F.weekday(T)]} ${F.dateLong(T).replace("Oct", "October")}`);
   assert.equal(D.PRODUCT, "Lintora");
+  // Lintora's own day, not Tailora's (Wed 28 Oct 2026, 11:40 am) or Odanta's (Mon 26 Oct 2026, 11:40 am): plan.md §9 fix 1
+  assert.deepEqual([T, D.TODAY.time, D.TODAY.dubaiTime], ["2026-10-29", "10:25 am", "8:55 am"]);
+  // the days the screens name are the next six, from tomorrow
+  assert.deepEqual(Object.values(D.TODAY.days), [1, 2, 3, 4, 5, 6].map((n) => F.dayShort(F.addDays(T, n))));
 });
 
 test("time and team: 22 staff, and every weekday named in the data is right", () => {
   assert.equal(Object.keys(D.STAFF).length + sum(D.STAFF_BY_ROLE.map((r) => r.n)), D.STAFF_COUNT);
   assert.equal(D.STAFF_COUNT, 22);
   assert.equal(D.STAFF_PAYROLL.staff, D.STAFF_COUNT);
-  // "Wed 28 Oct", "Mon 2 Feb 2026", "Fri 15 Jan 2027": the weekday matches the date (2026 unless a year is given)
+  // "Thu 29 Oct", "Mon 2 Feb 2026", "Fri 15 Jan 2027": the weekday matches the date (2026 unless a year is given)
   const RX = /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{4}))?/g;
   const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   let n = 0;
@@ -163,12 +168,24 @@ test("Today's tiles equal the detail rows", () => {
   assert.match(al.fuel.text, new RegExp(`${D.BACKHOE.alert.perHour} litres an hour on Mon, ${D.BACKHOE.alert.abovePct}% above its normal ${D.BACKHOE.normal}`));
   assert.match(al.pour.text, new RegExp(`${D.INSPECTION.counts.open} open items`));
   assert.match(al.camera.text, new RegExp(`${D.CAMERA_OFFLINE.since}.*${D.CAMERA_OFFLINE.told}`));
-  assert.equal(F.daysBetween(T, "2026-11-03"), 6, "Rasheed M.'s insurance: 6 days left");
+  assert.equal(F.daysBetween(T, "2026-11-03"), 5, "Rasheed M.'s insurance: 5 days left");
+  assert.match(al.insurance.text, new RegExp(`^${F.daysBetween(T, "2026-11-03")} days left`));
+  assert.match(D.FOLLOW_UPS.find((f) => f.id === "f6").status, new RegExp(`Due in ${F.daysBetween(T, "2026-11-03")} days`));
+  assert.match(D.FOLLOW_UPS.find((f) => f.id === "f3").what, new RegExp(`${D.RECEIVABLES.find((r) => r.project === "P-097").age} days`));
+  // the pour and the pump are tomorrow; the Dubai bank cut-off is today
+  const tomorrow = F.dayShort(F.addDays(T, 1));
+  assert.match(al.pour.text, new RegExp(`pour ${tomorrow}, 7:00 am`));
+  assert.ok(D.INSPECTION.pour.when.startsWith(tomorrow) && D.PUMP_BOOKING.when.startsWith(tomorrow));
+  assert.ok(D.EQUIPMENT.find((m) => m.id === D.PUMP_BOOKING.id).next.includes(D.PUMP_BOOKING.when));
+  assert.match(D.INSPECTION.hold, new RegExp(`the pour ${F.weekday(F.addDays(T, 1))} 7:00 am`));
+  assert.match(al.wps.text, /cut-off today/);
+  assert.match(D.DUBAI_WORKFORCE.wps.cutOff, /^today/);
 });
 
 test("money: receipts, money owed by age, this week's payments and the 8-week cash line", () => {
   assert.equal(sum(D.RECEIVED_OCT.rows.map((r) => r.amount)), D.RECEIVED_OCT.total);
   assert.equal(D.RECEIVED_OCT.total, 6787920);
+  assert.equal(D.RECEIVED_OCT.period, `1 to ${F.dayMonth(T)}`, "received in October, to today");
   const rec = by(D.RECEIVED_OCT.rows, "what");
   assert.equal(rec["RA-06, net"].amount, D.RA_BILLS.find((b) => b.id === "RA-06").net);
   assert.equal(rec["CB-02"].amount, D.COST_PLUS.bills[1].total);
@@ -198,6 +215,25 @@ test("money: receipts, money owed by age, this week's payments and the 8-week ca
   assert.equal(D.PAYABLES_WEEK.total, 1504075);
   assert.equal(D.PAYABLES_WEEK.rows.find((r) => r.who === "Rasheed M.").amount, D.RA05.net);
   assert.equal(D.PAYABLES_WEEK.rows[0].amount, D.WAGE_SHEET.total);
+  // this week runs from today for 7 days, and every payment in it falls inside
+  assert.deepEqual([D.PAYABLES_WEEK.from, D.PAYABLES_WEEK.to], [D.TODAY.short, F.dayShort(F.addDays(T, 6))]);
+  const isoOfShort = (x) => {
+    const [, d, mo] = x.split(" ");
+    return `2026-${String(["Oct", "Nov", "Dec"].indexOf(mo) + 10).padStart(2, "0")}-${d.padStart(2, "0")}`;
+  };
+  for (const r of D.PAYABLES_WEEK.rows) {
+    const k = F.daysBetween(T, isoOfShort(r.due));
+    assert.ok(k >= 0 && k <= 6, `${r.what}: ${r.due} is this week`);
+  }
+  assert.equal(D.PAYABLES_WEEK.rows[0].due, D.WAGE_SHEET.payDay);
+  // the 8 cash weeks run on from today, 7 days each
+  D.CASH_WEEKS.forEach((w, i) => {
+    const a = F.addDays(T, 7 * i);
+    const b = F.addDays(a, 6);
+    const am = F.dayMonth(a).split(" ");
+    const bm = F.dayMonth(b).split(" ");
+    assert.equal(w.label, am[1] === bm[1] ? `${am[0]} to ${bm[0]} ${bm[1]}` : `${F.dayMonth(a)} to ${F.dayMonth(b)}`, `week ${w.week}`);
+  });
   // the cash line: each week's closing = last closing + in − out
   let bal = D.CASH_TODAY;
   for (const w of D.CASH_WEEKS) {
@@ -221,8 +257,10 @@ test("money: receipts, money owed by age, this week's payments and the 8-week ca
   for (const i of [1, 5]) assert.equal(W[i].outs.find((x) => x.label === "Staff salaries").amount, D.STAFF_PAYROLL.gross);
   assert.equal(W[2].outs.find((x) => x.label === "P-101 tiles PO").amount, D.VILLA_COST.committedRows.find((c) => c.label === "Vitrified tiles PO").amount);
   assert.equal(W[3].inflow, D.RA_BILLS.find((b) => b.id === "RA-07").net);
-  assert.equal(W[4].inflow, D.VILLA_BILLING.next.total + D.COST_PLUS.final.total);
-  assert.equal(W[5].inflow, D.STARTING_SOON[1].advance);
+  // P-106's advance is due at its start, Wed 2 Dec: week 5 (26 Nov to 2 Dec) since the day moved (change 5)
+  assert.equal(W[4].inflow, D.VILLA_BILLING.next.total + D.COST_PLUS.final.total + D.STARTING_SOON[1].advance);
+  assert.equal(F.daysBetween(T, "2026-12-02"), 34, "Wed 2 Dec is day 34 from today, in week 5 (days 28 to 34)");
+  assert.equal(W[5].inflow, 0);
   assert.equal(W[6].inflow, Math.round(D.STAGES[6].amount * 1.18));
   assert.equal(W[7].inflow, D.RA_BILLS.find((b) => b.id === "RA-08").net);
 });
@@ -252,17 +290,31 @@ test("the villa: stages, billing, value of work done, cost by package and by typ
   assert.equal(V.base - B.billed, B.toBill);
   // value of work done, by package (contract × % done)
   const pk = D.VILLA_PACKAGES;
+  // the client's rows: 14 packages of the base contract and one row for the approved changes (change 7), so the table,
+  // the 54.3% and "Where your money went" share one base, ₹1,07,10,000
+  const approved = D.CHANGE_ORDERS.filter((c) => c.status === "Approved");
   const client = pk.filter((p) => !p.internal);
-  assert.equal(client.length, 14);
-  assert.equal(sum(client.map((p) => p.contract)), V.base);
+  assert.equal(client.length, 15);
+  const base = client.filter((p) => !p.changeOrders);
+  assert.equal(base.length, 14);
+  assert.equal(sum(base.map((p) => p.contract)), V.base);
+  const chg = client.filter((p) => p.changeOrders);
+  assert.equal(chg.length, 1);
+  assert.deepEqual([...chg[0].changeOrders], approved.map((c) => c.id), "the approved change orders");
+  assert.equal(chg[0].contract, sum(approved.map((c) => c.amount)));
+  assert.equal(chg[0].contract, V.approvedChanges);
+  assert.equal(sum(client.map((p) => p.contract)), V.contract, "the client's table adds to the contract with its approved changes");
+  assert.equal(sum(client.map((p) => p.contract)), D.PORTAL.money.total);
+  assert.deepEqual([chg[0].budget, chg[0].actual, chg[0].committed, chg[0].forecast], [0, 0, 0, 0], "their cost budgets sit in roofing and flooring");
   for (const p of client) assert.equal((p.contract * p.done) / 100, p.value, p.label);
   assert.equal(sum(client.map((p) => p.value)), B.workDone);
+  assert.equal(pct1(sum(client.map((p) => p.value)), sum(client.map((p) => p.contract))), D.PROJECTS["P-101"].done, "54.3% of the same base");
   assert.equal(B.workDone - B.paid, B.workAheadOfPaid);
   assert.equal(B.billed - B.workDone, B.billedAheadOfWork);
   assert.match(B.advanceNote, new RegExp(F.inr(B.billedAheadOfWork).replace("₹", "₹")));
   // budget, actual, committed, forecast
   const C = D.VILLA_COST;
-  assert.equal(pk.length, 16);
+  assert.equal(pk.length, 17);
   assert.equal(C.estimateCost + C.changesCost, C.budget);
   assert.equal(sum(pk.map((p) => p.budget)), C.budget);
   assert.equal(sum(pk.map((p) => p.actual)), C.actual);
@@ -437,15 +489,29 @@ test("Dubai, P-104: advance, IPC-01, VAT 5%, value done, WPS and the roster's la
   assert.equal(i.work + U.ipc02.workSoFar, U.valueDone);
   assert.equal(pct1(U.contract - U.budget, U.contract), U.plannedMargin);
   assert.equal(U.scissorLift.rate * U.scissorLift.daysToDate, U.scissorLift.toDate);
-  assert.equal(F.daysBetween("2026-10-01", T) + 1, U.scissorLift.daysToDate, "1 to 28 Oct, both days counted");
+  assert.equal(F.daysBetween("2026-10-01", T) + 1, U.scissorLift.daysToDate, "1 to 29 Oct, both days counted");
   const W = D.DUBAI_WORKFORCE;
   assert.equal(W.wps.checked, W.wps.of);
   assert.equal(W.wps.of, W.roster);
   assert.equal(sum(W.languages.map((l) => l.n)), W.roster);
   assert.ok(W.onSite <= W.roster);
   for (const v of W.visas) assert.ok(v.ends.match(/Dec$/), "visas ending within 60 days");
-  // the portal's dirhams at the sample rate
+  // the portal's dirhams at the sample rate, ₹26.00 for AED 1 (change 6), and every AED figure it prints adds up
+  assert.equal(D.FX.inrPerAed, 26);
   assert.equal(D.PORTAL.money.paid / D.FX.inrPerAed, D.PORTAL.money.paidAed);
+  assert.equal(D.PORTAL.money.paidAed, 192000);
+  const M = D.PORTAL.money;
+  const co3 = D.CHANGE_ORDERS.find((c) => c.id === D.PORTAL.approval.id).amount;
+  const a = D.toAed;
+  assert.equal(a(M.contract) + a(M.changes), a(M.total), "contract and changes make the total, in AED");
+  assert.equal(a(M.contract) + a(M.changes + co3), a(D.PORTAL.approval.totalAfter), "and after CO-03");
+  assert.equal(a(M.total) - a(M.billed), a(M.total - M.billed), "still to bill, in AED");
+  assert.equal(a(D.PORTAL.approval.totalAfter) - a(M.billed), a(D.PORTAL.approval.totalAfter - M.billed), "and after CO-03");
+  assert.equal(a(M.due), (M.due / D.FX.inrPerAed), "the bill due is a whole number of dirhams");
+  const client = D.VILLA_PACKAGES.filter((p) => !p.internal);
+  const parts = D.toAedParts(client.map((p) => p.value));
+  assert.equal(sum(parts), a(M.workDone), "the package values in AED add up to the work done in AED");
+  parts.forEach((x, i) => assert.ok(Math.abs(x - client[i].value / D.FX.inrPerAed) < 1, client[i].label));
 });
 
 test("leads and the estimate: sources, the pipeline from its cards, quick rates, EST-2026-031 v1 and v2, the rate analysis, the payment plan", () => {
@@ -597,7 +663,7 @@ test("equipment: 14 machines, the backhoe's hours, charge-out and fuel, service,
   assert.equal(h.gap * h.rate, h.inQuestion);
   assert.equal(D.PUMP_BOOKING.rate * D.PUMP_BOOKING.minHours, D.PUMP_BOOKING.minCharge);
   assert.equal(D.PUMP_BOOKING.minCharge, D.FRAME_OVERRUN.rows[2].amount, "an 8-hour pump day is the villa's unbudgeted pump");
-  assert.equal(F.daysBetween(T, "2026-11-09"), D.VEHICLE_PAPERS[0].days, "tipper insurance in 12 days");
+  assert.equal(F.daysBetween(T, "2026-11-09"), D.VEHICLE_PAPERS[0].days, "tipper insurance in 11 days");
   assert.equal(F.daysBetween(T, "2026-10-25"), D.VEHICLE_PAPERS[1].days);
   const mixer = E.find((m) => m.site === "P-101" && m.glyph === "mixer");
   assert.equal(mixer.hoursToday, D.SITE_REPORT.machines[0].hours, "the report's mixer hours");
@@ -683,14 +749,20 @@ test("quality and safety: IN-0331's 18 checks, the pour, cubes, the toolbox talk
   assert.equal(I.pour.trucks * I.pour.perTruck, I.pour.m3);
   assert.equal(I.cubes.d7 + I.cubes.d28, I.cubes.total);
   assert.equal(F.daysBetween("2026-10-01", "2026-10-08"), 7, "7-day cubes");
-  assert.equal(F.daysBetween("2026-10-01", "2026-10-29"), 28, "28-day cubes tomorrow");
+  // the last pour (Thu 1 Oct): 7-day cubes Thu 8 Oct, 28-day cubes today
+  const R = D.POUR_REGISTER;
+  assert.equal(`${F.weekday("2026-10-01")} ${F.dayMonth("2026-10-01")}`, R.last.date);
+  assert.equal(R.cubes7.date, F.dayShort(F.addDays("2026-10-01", 7)));
+  assert.equal(R.cubes28.date, F.dayShort(F.addDays("2026-10-01", 28)));
+  assert.equal(F.daysBetween("2026-10-01", T), 28, "28-day cubes due today");
+  assert.match(R.cubes28.note, /today/i);
   const S = D.SAFETY;
   assert.ok(S.toolbox.attended + S.toolbox.late === S.toolbox.of);
   assert.equal(sum(D.DRAWINGS.byKind.map((k) => k.n)), D.DRAWINGS.total);
   assert.equal(D.RFIS.filter((r) => r.status === "Open").length, 1);
 });
 
-test("cameras and the time-lapse: 7 cameras, 6 online, 269 days in 11.2 seconds", () => {
+test("cameras and the time-lapse: 7 cameras, 6 online, 270 days in 11.3 seconds", () => {
   const C = D.CAMERAS;
   assert.equal(C.length, 7);
   assert.equal(C.filter((c) => c.online).length, 6);
@@ -719,7 +791,7 @@ test("cameras and the time-lapse: 7 cameras, 6 online, 269 days in 11.2 seconds"
   for (const id of D.PORTAL.live.cameras) assert.equal(C.find((c) => c.id === id).clientSees, "Live", id);
 });
 
-test("automations: 50 rules, 45 in the core, 5 with add-ons, 43 on, 41 runs today", () => {
+test("automations: 50 rules, 45 in the core, 5 with add-ons, 43 on, 42 runs today", () => {
   const R = D.RULES;
   const K = D.RULE_COUNTS;
   assert.equal(R.length, K.total);
@@ -733,7 +805,7 @@ test("automations: 50 rules, 45 in the core, 5 with add-ons, 43 on, 41 runs toda
   assert.equal(K.core, 45);
   assert.equal(R.length - core.length, K.addOn);
   assert.deepEqual(
-    R.filter((r) => r.addOn === "GCC pack").map((r) => r.id),
+    R.filter((r) => r.addOn === "Gulf payroll pack").map((r) => r.id),
     ["AR-27", "AR-47"],
   );
   assert.deepEqual(
@@ -753,7 +825,20 @@ test("automations: 50 rules, 45 in the core, 5 with add-ons, 43 on, 41 runs toda
   // runs today
   const RT = D.RUNS_TODAY;
   assert.equal(sum(RT.rows.map((r) => r.n)), RT.total);
-  assert.equal(RT.total, 41);
+  assert.equal(RT.total, 42);
+  // AR-23 reminds the consultant about RFI-014 the day before its answer is due (tomorrow), so it ran today
+  const rfi = D.RFIS.find((r) => r.status === "Open");
+  assert.equal(rfi.due, F.dayShort(F.addDays(T, 1)));
+  assert.equal(R.find((r) => r.id === "AR-23").runsToday, 1);
+  // the evening rules run at 8:30 pm, outside the 9:00 pm to 8:00 am quiet hours (plan.md §3 item 4)
+  for (const id of ["AR-20", "AR-29"]) assert.match(R.find((r) => r.id === id).when, /8:30 pm/, id);
+  assert.equal(R.find((r) => r.id === "AR-29").lastRun, F.dayShort(F.addDays(T, -1)), "the evening summary last ran yesterday");
+  // every rule that ran today ran before now
+  const toMin = (t) => {
+    const m = /^(\d{1,2}):(\d{2}) (am|pm)$/.exec(t);
+    return m ? (Number(m[1]) % 12) * 60 + Number(m[2]) + (m[3] === "pm" ? 720 : 0) : null;
+  };
+  for (const r of R.filter((x) => x.runsToday)) assert.ok(toMin(r.lastRun) <= D.TODAY.now, `${r.id} last ran ${r.lastRun}`);
   assert.equal(sum(R.map((r) => r.runsToday ?? 0)), RT.total);
   for (const row of RT.rows) {
     const rule = R.find((r) => r.id === row.rule);
@@ -839,6 +924,47 @@ test("boards, the site report and the client portal agree with the rest", () => 
   assert.equal(D.PORTAL.documents.filter((d) => d.name.startsWith("Receipt")).length, D.VILLA_BILLING.receipts);
   assert.equal(D.PORTAL.late.days, D.VILLA_SCHEDULE.behind);
   assert.equal(D.PORTAL.approval.otpSentTo, D.CLIENTS.faisal.phone);
+});
+
+test("the day: everything done today happened before 10:25 am, and the clocks agree", () => {
+  const toMin = (t) => {
+    const m = /^(\d{1,2}):(\d{2})(?: (am|pm))?$/.exec(t);
+    assert.ok(m, t);
+    return (Number(m[1]) % 12) * 60 + Number(m[2]) + (m[3] === "pm" ? 720 : 0);
+  };
+  const now = D.TODAY.now;
+  const before = (t, what) => assert.ok(toMin(t) <= now, `${what} at ${t} is before ${D.TODAY.time}`);
+  for (const ph of D.SITE_PHOTOS) before(ph.at, ph.id);
+  for (const ph of D.HANDOFF_PHOTOS.photos) before(ph.at, ph.id);
+  for (const a of D.ATTENDANCE) before(a.at, `${a.project} attendance`);
+  for (const v of D.SITE_REPORT.visitors) before(v.at, v.who);
+  before(D.SAFETY.toolbox.at, "toolbox talk");
+  before(D.SAFETY.permit.from, "PTW-0088 from");
+  assert.ok(toMin(D.SAFETY.permit.to) > now, "PTW-0088 is still open");
+  before(D.NEWEST_LEAD.time, "the newest lead");
+  before(D.GRNS[0].when.replace("Today, ", ""), "GRN-0612");
+  before(D.GRNS[0].synced, "GRN-0612 synced");
+  before(D.CAMERA_OFFLINE.since, "camera offline");
+  before(D.CAMERA_OFFLINE.told, "site told");
+  before(D.SITE_NETWORK.lostAt, "network lost");
+  for (const v of D.VIEW_LOG) if (v.at !== "Now") before(v.at.split(" to ").at(-1).replace(/^(\d+:\d+)$/, "$1 am"), v.who);
+  // the photos waiting are the ones taken after the network dropped
+  for (const ph of D.SITE_PHOTOS) assert.equal(ph.sent, toMin(ph.at) < toMin(D.SITE_NETWORK.lostAt), ph.id);
+  assert.equal(D.SITE_PHOTOS.filter((x) => !x.sent).length, D.SITE_REPORT.photos.waiting);
+  assert.equal(D.SITE_PHOTOS.length, D.SITE_REPORT.photos.total);
+  // "All sent" a minute after now; the clocks the screens print
+  assert.equal(toMin(D.SITE_REPORT.syncedAt), now + 1);
+  assert.equal(D.SITE_REPORT.date, D.TODAY.short);
+  assert.equal(D.CAMERA_PRIVACY.viewer, `Viewed by ${D.STAFF.anil.name} · ${D.TODAY.time.replace(/ (am|pm)$/, "")}`);
+  assert.deepEqual(D.PORTAL.times, { local: `${D.TODAY.dubaiTime} your time`, site: `${D.TODAY.time} at the site` });
+  // machine hours so far fit the hours since the Kerala sites opened at 8:00 am
+  for (const m of D.EQUIPMENT) assert.ok(m.hoursToday * 60 <= now - 8 * 60, `${m.id} ${m.hoursToday} h`);
+  // the fuel log is the last 8 working days (Sundays off), ending yesterday
+  const last = F.addDays(T, -1);
+  assert.equal(D.FUEL_LOG.at(-1).day, `${F.weekday(last)} ${Number(last.slice(8))}`);
+  assert.equal(D.FUEL_LOG.length, 8);
+  // the tile colour has waited since Wed 21 Oct
+  assert.match(D.OTHER_BOARDS.design.find((c) => c.id === "D-07").title, new RegExp(`since Wed 21 Oct \\(${F.daysBetween("2026-10-21", T)} days\\)`));
 });
 
 test("honesty: made-up people with masked phones, no banned name, no brand, no web address, no em dash", () => {
