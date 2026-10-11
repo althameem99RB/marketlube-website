@@ -459,7 +459,18 @@ One more thing to check: the content's `date` is "11 October 2026". If Tailora g
 
 ## 4. Construction ERP: Lintora (branch `claude/construction-erp`)
 
-**Status: part built, paused on 11 Oct 2026 when the cloud session's credits ran low.** Everything made is committed and pushed. Nothing is merged or deployed. This section says what exists, what is left, and how to finish it.
+**Status (update, later on 11 Oct 2026): built.** A second cloud session finished it on branch `claude/elegant-cori-gc85vl` (= `claude/construction-erp` plus its commits, so `claude/construction-erp` can fast-forward to it). Done:
+- §4.3 items 1 to 9: the screens polished, `sales.module.css` written (it was missing, which broke every build of `78391cb`), the `data.ts` fixes with a new sample day (Thu 29 Oct 2026, 10:25 am), the tour stage, `cx-*` deleted, every check, the production build ("seo-lint: all checks passed"), the PDF (30 pages) and `docs/research/construction-2026-10-11/BUILD-REPORT.md`.
+
+Still open:
+- the founder's decisions (item 10);
+- an independent visual review of the screens (cancelled to save budget);
+- the film on the Mac;
+- the release steps (item 11).
+
+**Read the build report first.** The text below is the state when the first session paused.
+
+**Status then: part built, paused on 11 Oct 2026 when the cloud session's credits ran low.** Everything made is committed and pushed. Nothing is merged or deployed. This section says what exists, what is left, and how to finish it.
 
 ### 4.1 What it is
 
