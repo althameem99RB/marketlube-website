@@ -11,6 +11,7 @@ import { getService } from "@/content/services";
 import { locations } from "@/content/locations";
 import { site } from "@/content/site";
 import { ORG_ID, SITE_URL } from "@/lib/seo";
+import { locationIndexable } from "@/lib/gates";
 import { projectHref, serviceName } from "@/app/work/_components/project-meta";
 
 /* ———————————————— Projects ———————————————— */
@@ -59,9 +60,13 @@ export function neighbourIndustries(slug: IndustrySlug): Industry[] {
     .filter((i): i is Industry => Boolean(i));
 }
 
-/** Market landing pages this playbook runs in (Kerala + Gulf pages) */
-export function marketLinks(): { name: string; path: string }[] {
-  return locations.map((l) => ({ name: l.city, path: `/${l.slug}` }));
+/**
+ * Market landing pages this playbook runs in (Kerala + Gulf pages). A page held out of Google is `held`: the
+ * list states the markets we serve, so it shows the name as plain text, unlinked, until the page passes its
+ * gate (SpiderWorks plan 24b-2, D53k)
+ */
+export function marketLinks(): { name: string; path: string; held: boolean }[] {
+  return locations.map((l) => ({ name: l.city, path: `/${l.slug}`, held: !locationIndexable(l) }));
 }
 
 /** Slim service chip data — name + icon from services.ts, safe fallbacks */

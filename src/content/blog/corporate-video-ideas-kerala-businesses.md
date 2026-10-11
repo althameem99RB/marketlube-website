@@ -2,7 +2,7 @@
 title: "Corporate Video Ideas for Kerala Businesses"
 description: "Corporate video ideas for Kerala businesses: 15 formats with length, platform and a one-line brief, plus how to film founder, facility and customer stories."
 date: "2026-10-07"
-updated: "2026-10-10" # RELEASE_DAY (push 24a): the ten explainer examples we made for Xale, and the Skymark case study linked
+updated: "2026-10-11" # RELEASE_DAY (push 24b): the AI video production page linked from the AI films line (SpiderWorks plan 24b-13)
 category: "social-and-video"
 tags: ["corporate-video", "video-production", "video-marketing", "company-video", "reels", "kerala"]
 keyword: "corporate video ideas"
@@ -140,7 +140,7 @@ For a software product, the same explainer can be [made from the app's own scree
 
 **Brief:** Put the festival in front and the brand in the background.
 
-Our AI films for a furniture retailer cover Onam, Diwali, Raksha Bandhan and Ganesh Chaturthi, and [our AI videos page](/ai-videos) plays them in full, each labelled AI-made.
+Our [AI films](/services/ai-video-production) for a furniture retailer cover Onam, Diwali, Raksha Bandhan and Ganesh Chaturthi, and [our AI videos page](/ai-videos) plays them in full, each labelled AI-made.
 
 ### 15. The milestone film
 
@@ -237,3 +237,4 @@ Pick three ideas from the list for the next six months: one that sells, one that
 
 - 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).
 - 2026-10-10: The WhatsApp sales explainer now points to ten examples we made for Xale, and Skymark's reels link its case study.
+- 2026-10-11: Linked our AI video production page from the line on our AI films for a furniture retailer.

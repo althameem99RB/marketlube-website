@@ -8,6 +8,8 @@
  * Phones: tighter rhythm, address + hours side by side, the photo as a
  * square tile beside the clock, the markets as a full-width tile under
  * them, market links ≥ 44 px both ways; from sm up as before.
+ * A market page held out of Google stays in the list as its plain name,
+ * unlinked, until it passes its gate (SpiderWorks plan 24b-2, D53k).
  */
 import Link from "next/link";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -19,6 +21,7 @@ import { Clock, OpenStatus } from "@/components/sections/places/LiveClock";
 import { PhotoTile } from "@/components/sections/places/PhotoTile";
 import { C, INK, type Photo } from "@/components/sections/places/markets";
 import { locations } from "@/content/locations";
+import { locationIndexable } from "@/lib/gates";
 import { site } from "@/content/site";
 import { whatsappHref } from "@/lib/whatsapp";
 
@@ -34,8 +37,8 @@ const KOZHIKODE: Photo = {
 export function Office() {
   const { street, locality, region, postalCode } = site.address;
   const markets = [
-    { name: "Calicut", path: "/" },
-    ...locations.map((l) => ({ name: l.city, path: `/${l.slug}` })),
+    { name: "Calicut", path: "/", held: false },
+    ...locations.map((l) => ({ name: l.city, path: `/${l.slug}`, held: !locationIndexable(l) })),
   ];
 
   return (
@@ -116,20 +119,31 @@ export function Office() {
           >
             <p className="text-[0.8125rem] font-medium">Markets we serve from here</p>
             <ul className="flex flex-wrap gap-x-1 text-[0.9375rem] font-medium leading-snug sm:text-[1.0625rem]">
-              {markets.map((m, i) => (
-                <li key={m.path}>
-                  {/* the comma rides inside the link box so short names (GCC) still get a 44 px target */}
-                  <Link
-                    href={m.path}
-                    className="group/mk inline-flex min-h-11 items-center pointer-coarse:min-w-11"
-                  >
-                    <span className="underline decoration-[#0b0d12]/25 underline-offset-4 transition-colors duration-hover ease-hover group-hover/mk:decoration-[#0b0d12]">
-                      {m.name}
-                    </span>
-                    {i < markets.length - 1 && <span aria-hidden className="opacity-40">,</span>}
-                  </Link>
-                </li>
-              ))}
+              {markets.map((m, i) => {
+                const comma = i < markets.length - 1 && <span aria-hidden className="opacity-40">,</span>;
+                return (
+                  <li key={m.name}>
+                    {m.held ? (
+                      // held out of Google: the name as plain text (24b-2), no link
+                      <span className="inline-flex min-h-11 items-center">
+                        <span>{m.name}</span>
+                        {comma}
+                      </span>
+                    ) : (
+                      // the comma rides inside the link box so short names (GCC) still get a 44 px target
+                      <Link
+                        href={m.path}
+                        className="group/mk inline-flex min-h-11 items-center pointer-coarse:min-w-11"
+                      >
+                        <span className="underline decoration-[#0b0d12]/25 underline-offset-4 transition-colors duration-hover ease-hover group-hover/mk:decoration-[#0b0d12]">
+                          {m.name}
+                        </span>
+                        {comma}
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </Reveal>

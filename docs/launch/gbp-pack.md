@@ -31,7 +31,7 @@ All five exist in Google's list (checked 30 Sep 2026 in the published category l
 | Business | Where | Primary category on Maps | Checked (date) |
 |---|---|---|---|
 | Ivoniz | HiLITE Business Park, 7th floor | | |
-| SpiderWorks (Kozhikode office) | HiLITE Business Park | | |
+| SpiderWorks (Kozhikode office) | HiLITE Business Park, ground floor | Internet marketing service (5.0 from 3 reviews) | 8 Oct 2026 (SpiderWorks study, off-site sweep §3.5) |
 | Big Deals Realtors (not an agency; shares the building) | HiLITE Business Park, 4th floor | | |
 | Pack winners for "digital marketing agency calicut" (top 3) | | | |
 

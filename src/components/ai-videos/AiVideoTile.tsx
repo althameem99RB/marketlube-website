@@ -12,6 +12,8 @@
  *   caption opens it too. Without JS either link opens the MP4 in a tab.
  *
  * Server component; the player and filter find tiles by data attributes.
+ * The industry credit links its page only while that page passes its gate
+ * (SpiderWorks plan 24b-2, D53k): a held-out industry is plain text.
  */
 import Image from "next/image";
 import Link from "@/components/ui/IntentLink";
@@ -26,6 +28,7 @@ import {
   type AiVideoFormat,
 } from "@/content/ai-videos";
 import { getIndustry } from "@/content/industries";
+import { industryIndexable } from "@/lib/gates";
 import { filmLink, type FilmLinkProps } from "@/components/film/film-link";
 import { aiFilm } from "@/components/film/film-items";
 import { cn } from "@/lib/cn";
@@ -133,9 +136,13 @@ export function AiVideoTile({
             )}
             {industry && (
               <span className={s.metaItem}>
-                <Link href={`/industries/${industry.slug}`} className={s.metaLink}>
-                  {industry.name}
-                </Link>
+                {industryIndexable(industry.slug) ? (
+                  <Link href={`/industries/${industry.slug}`} className={s.metaLink}>
+                    {industry.name}
+                  </Link>
+                ) : (
+                  industry.name
+                )}
               </span>
             )}
           </span>

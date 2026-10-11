@@ -2,6 +2,7 @@
 title: "AI Agents for Business: What to Automate First"
 description: "AI agents for business in 2026: what an agent is, which tasks are ready, a what-to-automate-first matrix, running costs, India's rules and a 30-day pilot plan."
 date: "2026-10-07"
+updated: "2026-10-11" # RELEASE_DAY (push 24b): the AI automation cost guide and the AI in business operations guide linked (SpiderWorks plan 24b-13)
 category: "crm-and-automation"
 tags: ["ai", "ai-agents", "automation", "small-business", "mcp", "custom-software"]
 keyword: "ai agents for business"
@@ -47,7 +48,7 @@ Here is where we see agents ready today, provided a person approves the result:
 | Finance | Drafting invoice entries, matching payments, chasing overdue balances with approved templates | Approving payments or filing tax returns |
 | HR | Summarising applications against written criteria; scheduling interviews | Rejecting candidates |
 
-Our function guides go deeper: [AI in CRM](/blog/ai-in-crm) for sales teams, [WhatsApp AI chatbots](/blog/whatsapp-ai-chatbot-business) for customer conversations and Meta's 2026 rules, and [AI in ERP](/blog/ai-in-erp) for operations and finance.
+Our function guides go deeper: [AI in CRM](/blog/ai-in-crm) for sales teams, [WhatsApp AI chatbots](/blog/whatsapp-ai-chatbot-business) for customer conversations and Meta's 2026 rules, and [AI in ERP](/blog/ai-in-erp) for operations and finance. For the everyday tools, WhatsApp, Tally and spreadsheets, see [how to use AI in business operations](/blog/how-to-use-ai-in-business-operations).
 
 ## What should you automate first?
 
@@ -110,7 +111,7 @@ Agents cost more per task than a single AI call, because each task takes several
 Three costs matter more than the token bill:
 
 - **Review time.** If a person spends four minutes checking a draft that took them five minutes to write, the agent saved one minute. Measure the cost per completed task, including the review.
-- **Building and upkeep.** Tools, permissions, logs and testing are software work, and models and APIs change underneath them.
+- **Building and upkeep.** Tools, permissions, logs and testing are software work, and models and APIs change underneath them. Our [AI automation cost guide](/blog/ai-automation-cost-india) lists what sellers in India charge to build and maintain them.
 - **Mistakes.** One wrong message to a customer can cost more than a year of tokens, which is why approvals come first.
 
 ## What rules apply in India and the Gulf?
@@ -153,3 +154,7 @@ Not always. CRMs and ERPs such as Zoho, HubSpot, Salesforce, Odoo and Business C
 ## What to do next
 
 Write down the three tasks your team repeats most, and put each through the matrix above. If the answer is a rule, automate it this month. If it is an agent, run the 30-day pilot on one of them. If you want help with either, [tell us which task eats your team's day](/contact) and we will tell you honestly whether it needs an agent, a rule or neither. Or [talk it through with Althameem Ali](/people/althameem-ali#topic-ai), our co-founder, in a one-hour consultation.
+
+## Changelog
+
+- 2026-10-11: Linked our AI automation cost guide from the running-cost section, and our guide to using AI in business operations from the function guides.

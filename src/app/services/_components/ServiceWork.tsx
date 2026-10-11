@@ -51,21 +51,29 @@
  * cards, the person line and the link rows are other entities' words, so
  * they carry data-lint-template: the sibling IT pages' overlap and
  * unique-facts lints read only the page's own copy.
+ *
+ * Push 24b (SpiderWorks plan 24b-5): each industry in "Industries we do
+ * this for" names one project that lists both this service and that
+ * industry (industryPick): a published client case study first, then a
+ * published brand study (not a proposal), then a real project; never a
+ * concept, one of our own products or an ownStake project. Each pick's page
+ * already prints both, so no new fact is written here.
  */
 import Image from "next/image";
 import Link from "@/components/ui/IntentLink";
-import type { Industry, Project, ProofNote, SampleArt, Service } from "@/content/types";
-import { getCaseStudy, type CaseStudy } from "@/content/case-studies";
+import type { Industry, IndustrySlug, Project, ProofNote, SampleArt, Service, ServiceSlug } from "@/content/types";
+import { caseStudies, getCaseStudy, type CaseStudy } from "@/content/case-studies";
+import { brandStudies, brandStudyPath } from "@/content/brand-studies";
 import { caseKindLabel } from "@/components/case-studies/kind-label";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { SampleScreen } from "@/components/art/SampleScreen";
 import { isHeldHref } from "@/components/ui/LinkedText";
-import { caseStudyIndexable } from "@/lib/gates";
+import { brandStudyIndexable, caseStudyIndexable } from "@/lib/gates";
 import { SwipeRail } from "@/components/ui/SwipeRail";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { cn } from "@/lib/cn";
 import { getIndustry } from "@/content/industries";
-import { projectsByService } from "@/content/projects";
+import { projectIndustry, projectsByService } from "@/content/projects";
 import { projectHref, toTileData } from "@/app/work/_components/project-meta";
 import { ProjectTile } from "@/app/work/_components/ProjectTile";
 import { TileArt } from "@/app/work/_components/TileArt";
@@ -283,8 +291,32 @@ function lowerName(name: string) {
  */
 const FOLD_OVER = 4;
 
+/**
+ * One named project per industry (SpiderWorks plan 24b-5): a published client case study listing the service in
+ * that industry, then a published brand study (not a proposal), then a real project; never a concept, our own
+ * product or an ownStake project (24b-3), and never a project whose industry is an unconfirmed guess
+ */
+function industryPick(service: ServiceSlug, industry: IndustrySlug): { label: string; href: string } | undefined {
+  const cs = caseStudies.find(
+    (c) =>
+      caseStudyIndexable(c) &&
+      isCaseStudyLinkable(c.slug) &&
+      c.kind === "Client" &&
+      c.industry.slug === industry &&
+      c.services.includes(service),
+  );
+  if (cs) return { label: cs.name, href: `/case-studies/${cs.slug}` };
+  const b = brandStudies.find(
+    (x) => brandStudyIndexable(x) && !x.proposal && x.industry.slug === industry && x.services.includes(service),
+  );
+  if (b) return { label: b.name, href: brandStudyPath(b.slug) };
+  const p = projectsByService(service).find((x) => x.real && !x.ownStake && projectIndustry(x) === industry);
+  return p ? { label: p.title, href: projectHref(p) } : undefined;
+}
+
 /** Closing row: every other real project for this service, more case studies + showcases, and the industries we serve */
-function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, className = "" }: {
+function ProofLinks({ service, work = [], workLabel = "", proof, showcases, industries, className = "" }: {
+  service: ServiceSlug;
   work?: Project[];
   workLabel?: string;
   proof: CaseStudy[];
@@ -299,6 +331,7 @@ function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, c
     return (
       <ProofGroups
         lintTemplate
+        service={service}
         work={work}
         workLabel={workLabel}
         links={links}
@@ -321,7 +354,7 @@ function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, c
         summaryClassName="border-b border-line supports-[selector(::details-content)]:sm:hidden"
         contentClassName="pb-0 max-sm:pt-6"
       >
-        <ProofGroups work={work} workLabel={workLabel} links={links} showcases={showcases.length > 0} industries={industries} />
+        <ProofGroups service={service} work={work} workLabel={workLabel} links={links} showcases={showcases.length > 0} industries={industries} />
       </Disclosure>
     </div>
   );
@@ -338,7 +371,8 @@ function ProofLinks({ work = [], workLabel = "", proof, showcases, industries, c
  * groups' top line (round 3: two hairlines 40 px apart at 390). The row's label is a template; the notes inside
  * stay the page's own copy for the sibling lints.
  */
-function ProofFold({ notes, sample, work, workLabel, proof, showcases, industries, above, phoneAbove }: {
+function ProofFold({ service, notes, sample, work, workLabel, proof, showcases, industries, above, phoneAbove }: {
+  service: ServiceSlug;
   notes: ProofNote[];
   sample?: SampleArt;
   work: Project[];
@@ -375,6 +409,7 @@ function ProofFold({ notes, sample, work, workLabel, proof, showcases, industrie
         {linkCount > 0 && (
           <ProofGroups
             lintTemplate
+            service={service}
             work={work}
             workLabel={workLabel}
             links={links}
@@ -389,7 +424,9 @@ function ProofFold({ notes, sample, work, workLabel, proof, showcases, industrie
   );
 }
 
-function ProofGroups({ work, workLabel, links, showcases, industries, className = "", lintTemplate = false }: {
+function ProofGroups({ service, work, workLabel, links, showcases, industries, className = "", lintTemplate = false }: {
+  /** the page's service: each industry names one project for it (industryPick, 24b-5) */
+  service: ServiceSlug;
   work: Project[];
   workLabel: string;
   links: ProofLink[];
@@ -416,6 +453,12 @@ function ProofGroups({ work, workLabel, links, showcases, industries, className 
               </li>
             ))}
           </ul>
+          {/* each linked project's own disclosure, once (HSC's partner line, 24b-6) */}
+          {work.some((p) => p.disclosure) && (
+            <p className="mt-2 max-w-[60ch] text-[0.8125rem] leading-snug text-fg-3">
+              {[...new Set(work.flatMap((p) => (p.disclosure ? [p.disclosure] : [])))].join(" ")}
+            </p>
+          )}
         </div>
       )}
       {links.length > 0 && (
@@ -440,16 +483,28 @@ function ProofGroups({ work, workLabel, links, showcases, industries, className 
         <div className={links.length > 0 ? "md:col-span-7" : "md:col-span-12"}>
           <h3 className="text-[0.9375rem] text-fg-3">Industries we do this for</h3>
           <ul className="mt-2 flex flex-wrap gap-x-6">
-            {industries.map((ind) => (
-              <li key={ind.slug}>
-                <Link href={`/industries/${ind.slug}`} className={`${inline} gap-1.5 text-[1.0625rem]`}>
-                  {ind.name}
-                  <span aria-hidden className={ARROW}>
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {industries.map((ind) => {
+              const pick = industryPick(service, ind.slug);
+              return (
+                <li key={ind.slug}>
+                  <Link href={`/industries/${ind.slug}`} className={`${inline} gap-1.5 text-[1.0625rem]`}>
+                    {ind.name}
+                    <span aria-hidden className={ARROW}>
+                      →
+                    </span>
+                  </Link>
+                  {/* one named project in this industry for this service (24b-5) */}
+                  {pick && (
+                    <span className="text-fg-3">
+                      {" · "}
+                      <Link href={pick.href} className={inline}>
+                        {pick.label}
+                      </Link>
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
@@ -529,7 +584,14 @@ export function ServiceWork({
         {person && <PersonLine person={person} className="mb-6 md:mb-8" />}
         {notes.length > 0 && <ProofNotes notes={notes} className="mb-10 md:mb-14" />}
         {sample && <SampleScreen sample={sample} placement="proof" className="mb-10 md:mb-14" />}
-        <ProofLinks work={moreWork} workLabel={moreWorkLabel} proof={proof} showcases={showcases} industries={industries} />
+        <ProofLinks
+          service={service.slug}
+          work={moreWork}
+          workLabel={moreWorkLabel}
+          proof={proof}
+          showcases={showcases}
+          industries={industries}
+        />
       </section>
     );
   }
@@ -630,6 +692,7 @@ export function ServiceWork({
       {/* the notes, a sample under the proof and the closing links: one "More proof" fold on phones (ProofFold) */}
       {notes.length > 0 || sample ? (
         <ProofFold
+          service={service.slug}
           notes={notes}
           sample={sample}
           work={moreWork}
@@ -642,6 +705,7 @@ export function ServiceWork({
         />
       ) : (
         <ProofLinks
+          service={service.slug}
           work={moreWork}
           workLabel={moreWorkLabel}
           proof={more}

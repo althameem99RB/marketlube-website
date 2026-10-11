@@ -13,11 +13,15 @@
  * JSON-LD Offers. WhatsApp first (the site's contact habit), with a
  * prefilled pack message; the brief form as the second way in. Links carry
  * data-track-location="pricing" (GA4 whatsapp_click link_location).
+ *
+ * Phones (< 640): the two paragraphs fold behind one "What the pack covers"
+ * row (push 24b verify round 1); from sm the block reads as before.
  */
 import type { CSSProperties } from "react";
 import Link from "@/components/ui/IntentLink";
 import type { Service, ServicePricing } from "@/content/types";
 import { Button } from "@/components/ui/Button";
+import { Disclosure } from "@/components/ui/Disclosure";
 import { SocialIcon } from "@/components/ui/Icon";
 import { aed, countWord, inr } from "@/lib/price";
 import { inSentence } from "@/lib/lower";
@@ -48,15 +52,30 @@ export function PriceBlock({ service, pricing, look }: { service: Service; prici
           <h2 id="pricing-title" className="mt-3 max-w-[20ch] text-balance text-h2">
             What do {units} {inSentence(service.name)} cost?
           </h2>
-          {/* one string: multi-line JSX text after an {expression} loses its leading space in this build
-              ("Threeshort motion videos", caught on the r16 build, as "searchfrom Kerala" was on 2 Oct) */}
-          <p className="mt-4 max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed opacity-90">
-            {`${cap(units)} short motion videos made from your product’s own screens, like the ten above, for ads, your website, sales decks and WhatsApp.`}
-          </p>
-          <p className="mt-5 max-w-[56ch] text-pretty text-[0.9375rem] leading-relaxed opacity-80">
-            Each video&rsquo;s length, format, voice-over and rounds of changes, the delivery date and the tax are
-            agreed in your brief, in writing, before we start.
-          </p>
+          {/* Phones: what the pack covers folds behind one row under the question (MOBILE-DESIGN-PLAN §3.3, a
+              service page within 10.5 screens at 390; push 24b verify round 1, when 24b-1's question heading took
+              this page from 10.83 to 10.91). The hero's price line and the closing band still say that lengths,
+              formats and dates are agreed in the brief. Fold, never delete: both paragraphs stay in the HTML, and
+              from sm the fold is always open with its row hidden (Disclosure openFrom="sm"), so tablets and
+              desktops show the block as before. */}
+          <Disclosure
+            variant="more"
+            summary="What the pack covers"
+            openFrom="sm"
+            className="mt-2 sm:mt-0"
+            summaryClassName="text-current decoration-current/40 supports-[selector(::details-content)]:sm:hidden"
+            contentClassName="sm:pt-0"
+          >
+            {/* one string: multi-line JSX text after an {expression} loses its leading space in this build
+                ("Threeshort motion videos", caught on the r16 build, as "searchfrom Kerala" was on 2 Oct) */}
+            <p className="mt-4 max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed opacity-90 max-sm:mt-0">
+              {`${cap(units)} short motion videos made from your product’s own screens, like the ten above, for ads, your website, sales decks and WhatsApp.`}
+            </p>
+            <p className="mt-5 max-w-[56ch] text-pretty text-[0.9375rem] leading-relaxed opacity-80">
+              Each video&rsquo;s length, format, voice-over and rounds of changes, the delivery date and the tax are
+              agreed in your brief, in writing, before we start.
+            </p>
+          </Disclosure>
         </div>
         <div className="flex min-w-0 flex-col justify-between gap-8 lg:col-span-5">
           <div>

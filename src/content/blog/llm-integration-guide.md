@@ -2,6 +2,7 @@
 title: "LLM Integration: How to Add AI to Business Software"
 description: "LLM integration for Indian businesses: three patterns, 2026 OpenAI, Claude, Gemini and Sarvam prices in rupees, India data rules and a build checklist."
 date: "2026-10-07"
+updated: "2026-10-11" # RELEASE_DAY (push 24b): the AI automation cost guide linked from the running-cost section (SpiderWorks plan 24b-13)
 category: "crm-and-automation"
 tags: ["ai", "llm", "llm-integration", "rag", "ai-costs", "custom-software", "dpdp"]
 keyword: "llm integration"
@@ -111,7 +112,7 @@ What the table shows:
 - **The model choice moves the bill a hundredfold.** The same 20,000 questions cost ₹1,540 or ₹1.54 lakh a month, so test whether the cheaper model is good enough before defaulting to the biggest.
 - **Input tokens dominate.** Retrieval and agents send far more text in than they get back, which is why caching matters: OpenAI lists cached input for gpt-6.1-sol at $0.10 against $2, and Anthropic lists cache reads for Sonnet 5.5 at $0.20 against $2. Repeated instructions and documents get much cheaper.
 - **Work that can wait is half price.** Overnight summaries or bulk tagging can go through batch processing at 50% off.
-- **Tokens are not the whole bill.** Add hosting for the search index, logging, testing time and the developers who maintain it. Our [custom software cost guide](/blog/custom-software-development-cost-india) covers the build and running costs around the AI.
+- **Tokens are not the whole bill.** Add hosting for the search index, logging, testing time and the developers who maintain it. Our [custom software cost guide](/blog/custom-software-development-cost-india) covers the build and running costs around the AI. For workflow and agent builds in particular, our [AI automation cost guide](/blog/ai-automation-cost-india) gives sellers' published prices and the monthly upkeep.
 
 Count tokens on your own samples before you budget. The same message can produce quite different token counts in Malayalam and in English, and from one model's tokenizer to the next.
 
@@ -177,3 +178,7 @@ Partly. AWS routes Claude Opus 5, Claude Sonnet 5 and Claude Haiku 4.5 only betw
 ## What to do next
 
 Pick one workflow where your team retypes, summarises or searches every day, and write down the data it needs and who may see it. That one page decides the pattern, the model and the cost. If you want help building it into your CRM, ERP or portal, [tell us about the workflow](/contact) and we will sketch the pattern, the model shortlist and a monthly running cost before anyone writes code. Or [talk it through with Althameem Ali](/people/althameem-ali#topic-ai), our co-founder, in a one-hour consultation.
+
+## Changelog
+
+- 2026-10-11: Linked our AI automation cost guide from "What does it cost to run?", for the build and upkeep prices of workflow and agent projects.

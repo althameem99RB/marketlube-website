@@ -7,7 +7,9 @@
  * 3 what's included — hairline list beside a sticky real-work gallery
  * 4 process — full-bleed band in the service's colour
  * 5 proof — case study, tagged real work, industries (e-commerce: the
- *   "Stores we've built" showcase at #stores, then its industry links)
+ *   "Stores we've built" showcase at #stores, then its industry links);
+ *   5a, on the video and social pillars, the Calicut and Malabar clients
+ *   (Service.localProof, SpiderWorks plan 24b-7 and 24b-8)
  * 6 related reading (only when posts exist; the blog's PostGrid: list rows
  *   on phones, the 2/3-column card grid from sm)
  * 7 FAQ + services that pair well
@@ -41,6 +43,7 @@ import { ServiceOverview } from "@/app/services/_components/ServiceOverview";
 import { Included } from "@/app/services/_components/Included";
 import { ProcessBand } from "@/app/services/_components/ProcessBand";
 import { ServiceWork } from "@/app/services/_components/ServiceWork";
+import { LocalProof } from "@/app/services/_components/LocalProof";
 import { ServiceFaq } from "@/app/services/_components/ServiceFaq";
 import { EcommerceShowcase } from "@/components/showcase/EcommerceShowcase";
 import { SaasVideoShowcase } from "@/components/showcase/SaasVideoShowcase";
@@ -286,6 +289,9 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         <ServiceWork service={service} person={servicePerson(service.slug)} />
       )}
 
+      {/* 5a — Calicut and Malabar proof (video and social; SpiderWorks plan 24b-7, 24b-8) */}
+      <LocalProof service={service} />
+
       {/* 5b — Brand identity studies (branding, and packaging when a study features it) */}
       {(service.slug === "branding" ||
         (service.slug === "packaging-design" && brandStudies.some((b) => b.services.includes("packaging-design")))) && (
@@ -325,8 +331,11 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </section>
       )}
 
-      {/* 7 — FAQ + related services */}
-      <ServiceFaq service={service} />
+      {/* 7 — FAQ + related services. SaaS explainer videos: on phones the questions after the sixth fold behind one
+          "More questions" row (MOBILE-DESIGN-PLAN §3.3, a service page within 10.5 screens at 390; push 24b verify
+          round 2 measured 10.65 with the price block folded). Fold, never delete: all nine stay in the HTML, and
+          from sm the list shows as before. */}
+      <ServiceFaq service={service} phoneFoldAfter={saas ? 6 : undefined} />
 
       {/* 8 — CTA (a published price: the pack's own WhatsApp message, line and brief form, as in the hero and #pricing) */}
       <CTABand

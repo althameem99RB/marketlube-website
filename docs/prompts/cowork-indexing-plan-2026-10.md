@@ -3,9 +3,8 @@ You are working in Althameem's signed-in Chrome for Marketlube (https://marketlu
 THE JOB: get every page of marketlube.in in front of Google, about 10 requests a day, in priority order, until the list is done (about 15 days from 11 Oct 2026). Replaces docs/prompts/cowork-indexing-queue-2026-10.md.
 
 EACH DAY
-1. New posts first. On a post's publish day (they go public at 09:00 IST; do this after 09:30), inspect and request that post before anything else:
-   11 Oct /blog/how-to-scale-a-service-business · 12 Oct /blog/meta-ads-audit-checklist · 13 Oct /blog/how-to-sell-fmcg-products-online · 14 Oct /blog/freelancer-vs-agency-kerala · 15 Oct /blog/how-to-use-ai-in-business-operations · 16 Oct /blog/crm-implementation · 17 Oct /blog/how-to-scale-a-small-business · 20 Oct /blog/app-development-cost-india · 23 Oct /blog/odoo-pricing-india · 27 Oct /blog/erp-implementation
-   If Claude Code names a new release or proposal page that day, it goes next.
+1. New posts first. On 11 Oct 2026 the founder published the whole post queue at once (09:00 IST), so after 09:30 that day request, before anything else: /blog/app-development-cost-india, /blog/odoo-pricing-india, /blog/erp-implementation (the three IT posts). Then, from 12 Oct, two of these consultant posts a day before the ranked list, in this order: /blog/how-to-scale-a-service-business, /blog/meta-ads-audit-checklist, /blog/how-to-use-ai-in-business-operations, /blog/crm-implementation, /blog/how-to-sell-fmcg-products-online, /blog/freelancer-vs-agency-kerala, /blog/how-to-scale-a-small-business.
+   Any post or page published later goes first on its day. If Claude Code names a new release or proposal page that day, it goes next.
 2. Then continue down THE RANKED LIST below from the first URL after where your last report stopped (on the first run, start at the top).
 3. For each URL: URL Inspection first.
    - "URL is on Google": skip it (it costs nothing); note its last crawl date.

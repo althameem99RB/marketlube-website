@@ -2,7 +2,7 @@
 title: "Local SEO in Calicut: Rank in the Google Map Pack"
 description: "How Calicut businesses get into Google's map pack: Business Profile set-up, categories, reviews, Calicut vs Kozhikode naming, directories and local pages."
 date: "2026-09-29"
-updated: "2026-10-10" # RELEASE_DAY (push 24a): the clinics section links the clinic marketing guide, not the healthcare page (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
+updated: "2026-10-11" # RELEASE_DAY (push 24b): the restaurant Instagram plan linked from the restaurants section (SpiderWorks plan 24b-13)
 category: "seo-and-ai-search"
 tags: ["local-seo", "google-business-profile", "calicut", "kozhikode", "google-maps"]
 keyword: "local SEO Calicut"
@@ -125,7 +125,7 @@ Give each patient-facing doctor a practitioner profile if they want one, and kee
 
 ### Restaurants and cafés
 
-Add the menu, price range and fresh food photos. Update hours for Ramadan, festivals and late-night weekends. Match the name and address used on Zomato and Swiggy, because customers compare them.
+Add the menu, price range and fresh food photos. Update hours for Ramadan, festivals and late-night weekends. Match the name and address used on Zomato and Swiggy, because customers compare them. For the reels that bring diners in before they search, see our [Instagram plan for Kerala restaurants](/blog/instagram-marketing-restaurants-kerala).
 
 ### Jewellery, textile and furniture showrooms
 
@@ -174,3 +174,4 @@ Local SEO in Calicut comes down to accurate details, genuine reviews and useful 
 ## Changelog
 
 - 2026-10-10: The clinics section now links our clinic marketing guide instead of our healthcare industry page; the advice is unchanged.
+- 2026-10-11: Linked our Instagram plan for Kerala restaurants from the restaurants and cafés section.

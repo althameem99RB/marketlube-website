@@ -7,6 +7,8 @@
  * Phones: a 3-tile strip (grow word tile + real brand and build work) sits
  * under the hero buttons (mobile plan §5.5); md and up are unchanged.
  * CollectionPage + ItemList(Service) JSON-LD; BreadcrumbList via PageHero.
+ * Only service pages that pass their gate are listed, on the page and in both
+ * ItemLists (SpiderWorks plan 24b-2, D53k; SEO-PRACTICES §5.2): all 17 today.
  */
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABand } from "@/components/sections/CTABand";
@@ -23,6 +25,7 @@ import { INK } from "@/app/services/_components/looks";
 import { services } from "@/content/services";
 import { pillars, site, type PillarKey } from "@/content/site";
 import { buildMetadata, collectionPageJsonLd, ORG_ID, SITE_URL } from "@/lib/seo";
+import { serviceIndexable } from "@/lib/gates";
 import { whatsappHref } from "@/lib/whatsapp";
 
 const TITLE = "Marketing Services for India & Gulf Brands";
@@ -48,22 +51,24 @@ function hubWork(): StripTile[] {
 }
 
 export default function ServicesPage() {
+  // only service pages that may be indexed (24b-2): a held-out page is never listed here or in the ItemLists
+  const listed = services.filter(serviceIndexable);
   const groups = (Object.keys(pillars) as PillarKey[])
-    .map((key) => ({ key, items: services.filter((s) => s.pillar === key) }))
+    .map((key) => ({ key, items: services.filter((s) => s.pillar === key && serviceIndexable(s)) }))
     .filter((g) => g.items.length);
 
   const base = collectionPageJsonLd({
     name: TITLE,
     description: DESCRIPTION,
     path: "/services",
-    items: services.map((s) => ({ name: s.name, path: `/services/${s.slug}` })),
+    items: listed.map((s) => ({ name: s.name, path: `/services/${s.slug}` })),
   });
   // ItemList of typed Services (seo-architecture §5.3)
   const collection = {
     ...base,
     mainEntity: {
       ...base.mainEntity,
-      itemListElement: services.map((s, i) => ({
+      itemListElement: listed.map((s, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: {
@@ -92,7 +97,7 @@ export default function ServicesPage() {
         className="md:[&>div:last-child]:hidden"
         summary={
           <p>
-            Marketlube is a growth partner and digital marketing agency in Calicut, Kerala, with {services.length}{" "}
+            Marketlube is a growth partner and digital marketing agency in Calicut, Kerala, with {listed.length}{" "}
             services across three pillars for businesses in Kerala, across India and in the UAE and wider GCC.
             Strategy, creative and engineering sit in one team, and every rupee you spend has to earn its keep.
           </p>

@@ -127,6 +127,8 @@ export const services: Service[] = [
     title: "Performance Marketing Agency in Calicut, Kerala",
     metaDescription: `Performance marketing agency in Calicut, Kerala: ads tracked to leads, like Drillshore Academy's ${DRILLSHORE_ENQUIRIES} course enquiries on Meta (Meta's count). Talk to us.`,
     h1: "Performance marketing agency in Calicut, Kerala",
+    // push 24b (SpiderWorks plan 24b-1): the buyer question over the deliverables (Included.tsx)
+    includedTitle: "What does a performance marketing agency in Kerala run for you?",
     summary:
       "Marketlube is a performance marketing agency in Calicut, Kerala, running Meta, Google and YouTube ads for brands across India, the UAE and the wider GCC. Every campaign is tracked to leads and revenue, not impressions, and budget only scales once the numbers prove it.",
     intro:
@@ -164,7 +166,8 @@ export const services: Service[] = [
     art: { type: "media", key: "performanceDash" },
     // RELEASE_DAY (push 24a, SpiderWorks plan 24a-8; D53m): Drillshore Academy leads the proof (looks.ts, service-meta),
     // and the meta quotes its course enquiries in Meta's count, read from the case study (CONSENT-REGISTER §1 and §10)
-    updated: "2026-10-10",
+    // RELEASE_DAY (push 24b, 24b-1): the question heading
+    updated: "2026-10-11",
   },
   {
     slug: "social-media-marketing",
@@ -178,6 +181,8 @@ export const services: Service[] = [
     metaDescription:
       "Social media marketing agency in Calicut & Kerala: reels, content calendars and community management, with Big Deals and Willmount in our portfolio. Let's talk.",
     h1: "Social media marketing agency in Calicut & Kerala",
+    // push 24b (SpiderWorks plan 24b-1): the buyer question over the deliverables (Included.tsx)
+    includedTitle: "What does a social media marketing agency in Kerala take off your hands?",
     summary:
       "Marketlube is a social media marketing agency in Calicut, Kerala, planning, producing and managing Instagram, Facebook, LinkedIn and YouTube content for brands across India and the Gulf. Strategy, reels, design, captions and community management come from one team, measured by saves, shares and enquiries rather than likes.",
     intro:
@@ -211,8 +216,25 @@ export const services: Service[] = [
       { question: "Do you do influencer marketing in Kerala and the UAE?", answer: "Yes. We shortlist creators by audience fit and engagement quality rather than follower count, handle briefs and usage rights, and track each collaboration with codes or links so you can see what it returned." },
       { question: "Can you manage social media for our Dubai brand?", answer: "Yes. We run Gulf accounts from Calicut, as for Tailor on Wheels in the UAE, with GCC posting hours and seasonal calendars for Ramadan, Eid, National Day and DSF. Approvals happen over WhatsApp or email, whichever you prefer." },
     ],
+    // push 24b (SpiderWorks plan 24b-8): each Calicut and Malabar client with the social scope and label its case study prints; Hiline's and Big Deals' reels never claimed as ours (D26f); names and scope only, no figures
+    // (re-read 11 Oct 2026 in case-studies.ts: Skymark's "We make its video and social media creatives", Zealous's
+    // "reels and creatives for its Instagram, and the Meta ads that put them in front of parents", word for word)
+    localProof: {
+      h2: "Which Calicut and Malabar brands have we handled social media for?",
+      lead: "We're a social media marketing agency in Calicut, and these local brands are our published proof, each with the scope and labels its case study uses.",
+      items: [
+        { caseStudy: "clarix", place: "Kochi and Calicut", line: "Presenter-led Shorts and reels for its Instagram and YouTube, as reported by our team." },
+        { caseStudy: "vona-school-of-design", place: "Kozhikode", line: "Video creatives for its Instagram and its Meta campaigns on Facebook and Instagram, as reported by our team." },
+        { caseStudy: "skymark-education", place: "head office in Manjeri, Malappuram", line: "Its video and social media creatives, as reported by our team." },
+        { caseStudy: "luxart-builders", place: "Calicut", line: "Instagram management, as reported by our team." },
+        { caseStudy: "big-deals-realtors", place: "Kozhikode (Calicut)", line: "The Instagram feed we made, with listing templates and Malayalam posts; its reels are its own posts, never claimed as ours." },
+        { caseStudy: "hiline-developers", place: "Kozhikode (Calicut)", line: "Ads and social media management, with Instagram at the centre, as reported by our team." },
+        { caseStudy: "zealous-learning", place: "Kozhikode (Calicut)", line: "Reels and creatives for its Instagram, and the Meta ads that put them in front of parents, as reported by our team." },
+      ],
+    },
     relatedIndustries: ["education", "construction-interiors", "real-estate", "hotels-tourism", "fashion-textiles"],
     art: { type: "media", key: "evergreenFeed" },
+    updated: "2026-10-11", // RELEASE_DAY (push 24b, 24b-1 and 24b-8): the question heading and the Calicut and Malabar section
   },
   {
     slug: "seo",
@@ -226,6 +248,8 @@ export const services: Service[] = [
     metaDescription:
       "SEO company in Kerala: Clarix Education's guide was #2 for “best bca colleges in kerala”, seen on Google from Kerala on 2 Oct 2026. Ask for an SEO audit.",
     h1: "SEO company in Kerala for Google & AI search",
+    // push 24b (SpiderWorks plan 24b-1): the buyer question over the deliverables (Included.tsx)
+    includedTitle: "What does an SEO company in Kerala actually do for you?",
     summary:
       "Marketlube is an SEO company in Calicut, Kerala, helping businesses across India and the Gulf rank on Google and get cited by AI answer engines such as ChatGPT, Gemini and Google's AI Overviews. Technical SEO, local SEO, content and generative engine optimization (GEO) run as one programme.",
     intro:
@@ -270,7 +294,8 @@ export const services: Service[] = [
     art: { type: "media", key: "skymarkLaptop" },
     // RELEASE_DAY (push 24a, SpiderWorks plan 24a-6): the meta with Clarix's #2 on Google (its label, "Seen on Google from
     // Kerala · 2 Oct 2026"), the three dated Google rows on the proof card (ServiceWork) and the choosing FAQ (linking A12)
-    updated: "2026-10-10",
+    // RELEASE_DAY (push 24b, 24b-1): the question heading
+    updated: "2026-10-11",
   },
 
   /* ———————————————————————— Brand ———————————————————————— */
@@ -286,6 +311,8 @@ export const services: Service[] = [
     metaDescription:
       "Branding agency in Kerala: brand strategy, logos and identity systems for Kerala and Gulf brands, from Damascas in Kozhikode to Tagus Global. See the work.",
     h1: "Branding agency in Kerala for India & the Gulf",
+    // push 24b (SpiderWorks plan 24b-1): the buyer question over the deliverables (Included.tsx)
+    includedTitle: "What should a branding agency in Kerala hand over?",
     summary:
       "Marketlube is a branding agency in Calicut, Kerala, creating brand strategy, logo design and complete identity systems for businesses across India and the GCC. We then carry the identity onto signage, packaging, websites and social, so the brand looks the same everywhere it's seen.",
     intro:
@@ -329,7 +356,8 @@ export const services: Service[] = [
     art: { type: "media", key: "kursiiHero" },
     // RELEASE_DAY (push 24a, SpiderWorks plan 24a-7): the meta names Damascas and Tagus Global (both shown on the page
     // by BrandStudiesStrip); the choosing FAQ linking C28, the brand guidelines examples
-    updated: "2026-10-10",
+    // RELEASE_DAY (push 24b, 24b-1): the question heading
+    updated: "2026-10-11",
   },
   {
     slug: "packaging-design",
@@ -474,8 +502,25 @@ export const services: Service[] = [
       { question: "Who owns the footage?", answer: "You own the final videos outright. Raw footage is archived and available on request, and talent and music rights are cleared for the platforms and duration agreed in the brief." },
       { question: "Do you add Malayalam or English subtitles?", answer: "Yes. We subtitle and version edits in English and Malayalam, and design captions to be legible on a phone with the sound off. That's how most social video is watched." },
     ],
+    // push 24b (SpiderWorks plan 24b-7, D53a): each client's video work shown as its case study shows it; title, H1 and URL unchanged until the 1 Dec rule (L1); the page's one "video production company in Kerala"
+    // Zealous (re-read 11 Oct 2026): its case study shows muted cuts of three reels our team made and never names a
+    // reel Hook 1, 2 or 3 (which video was which isn't on file), so the line keeps the cuts and the hook test apart
+    localProof: {
+      h2: "Which video work have we made for Calicut and Malabar brands?",
+      lead: "We're a video production company in Kerala with our office in Calicut. These are the Calicut and Malabar brands we've made video work for, each shown the way its case study shows it.",
+      items: [
+        { caseStudy: "bosq", place: "Kozhikode and Bengaluru", line: "Three vertical 3D product films for its office chairs, each playing in full with sound on the case study." },
+        { caseStudy: "skymark-education", place: "head office in Manjeri, Malappuram", line: "Reels as muted previews and one conclave event film in full; 60+ video creatives a month, as reported by our team." },
+        { caseStudy: "vona-school-of-design", place: "Kozhikode", line: "The two video ads of its 45-day Meta sprint, shown as muted cuts; our video work as reported by our team." },
+        { caseStudy: "luxart-builders", place: "Calicut", line: "Walkthrough reels as muted previews; the video work as reported by our team." },
+        { caseStudy: "big-deals-realtors", place: "Kozhikode (Calicut)", line: "Location shoots at the projects it sells, as reported by our team; its reels shown only as its own public posts." },
+        { caseStudy: "clarix", place: "Kochi and Calicut", line: "Presenter-led Shorts and reels, as reported by our team, shown as covers from its YouTube channel." },
+        { caseStudy: "zealous-learning", place: "Kozhikode (Calicut)", line: "Muted cuts of three reels our team made; in its hook test, the strongest of three hook videos brought 227 enquiries in its first month, at ₹36.74 each (Meta's count)." },
+      ],
+    },
     relatedIndustries: ["education", "real-estate", "construction-interiors", "fmcg-food-brands"],
     art: { type: "media", key: "videoKV" },
+    updated: "2026-10-11", // RELEASE_DAY (push 24b, 24b-7): the Calicut and Malabar section
   },
   {
     slug: "ai-video-production",
@@ -494,6 +539,8 @@ export const services: Service[] = [
     metaDescription:
       "AI video production company in Kerala: AI films for ZAJEL in Dubai, Selvi Furniture and Ynad Mount Resort, scripted and edited in Calicut. Let's talk.",
     h1: "AI video production company in Kerala & UAE",
+    // push 24b (SpiderWorks plan 24b-1): the buyer question over the deliverables (Included.tsx)
+    includedTitle: "Which films can an AI video production company in Kerala make for you?",
     summary:
       "Marketlube is an AI video production company in Calicut, Kerala, making ad films, festive and product films and reels with generative AI for brands across India and the UAE. Our video team writes, directs and edits every film, using AI for the scenes that would be slow or costly to shoot, and every film on our showcase is labelled AI-made.",
     intro:
@@ -562,6 +609,7 @@ export const services: Service[] = [
       palette: ["#0b0d12", "#ffd23f", "#f1ece2"],
       headline: "Labelled as AI-made",
     },
+    updated: "2026-10-11", // RELEASE_DAY (push 24b, 24b-1)
   },
   {
     // Release 16 (founder, 4 Oct 2026: "make this a page too ... prices for 3 video packages starts at just
@@ -578,6 +626,8 @@ export const services: Service[] = [
     title: "SaaS Explainer Video Company in Calicut, Kerala",
     metaDescription: `SaaS explainer videos, three from ${PACK_INR}: short motion videos made in Calicut, Kerala from your product's own screens. Watch the ten we made for Xale CRM.`,
     h1: "SaaS explainer video company in Calicut, Kerala",
+    // push 24b (SpiderWorks plan 24b-1): the buyer question over the deliverables (Included.tsx)
+    includedTitle: "What do you get from a SaaS explainer video company?",
     summary: `Marketlube is a SaaS explainer video company in Calicut, Kerala, making short motion videos from your software's own screens for ads, websites, sales decks and WhatsApp. A pack of three videos starts at ${PACK_INR}, or from ${PACK_AED} for companies in the UAE and GCC. The ten videos we made for Xale CRM, built by the team behind Marketlube, play in full on this page.`,
     intro:
       "People don't buy software from a feature list. They buy it when they see it working, and a feed gives you a few seconds to show them.\n\nWe make short motion graphics videos from your product's own screens: animated explainer videos, product demo videos and launch videos for SaaS products, apps and AI tools. Each one takes a problem your buyer has, shows the feature that fixes it in your real interface, and ends on one step, such as booking a demo, starting a trial or messaging you on WhatsApp. Scripts, motion, voice-over and music are handled by one team in Calicut, and every video is cut for the place it will run, from a Meta feed to a sales follow-up.\n\nWe learned this on a product our own team built. Xale CRM, made for study abroad consultancies by the team behind Marketlube, needed videos a busy owner would watch to the end, so we made the ten on this page: hook ads, feature explainers, two films on Xale AI and a one-minute product tour. As a growth partner, we judge a video by what happens after it's posted, which is why each one gets a single job and a single call to action. Software companies anywhere in India or the Gulf can run the whole job with us on calls and WhatsApp.",
@@ -647,6 +697,7 @@ export const services: Service[] = [
       headline: "Software, shown working",
     },
     pricing: SAAS_PACK,
+    updated: "2026-10-11", // RELEASE_DAY (push 24b, 24b-1)
   },
 
   /* ———————————————————————— Build ———————————————————————— */

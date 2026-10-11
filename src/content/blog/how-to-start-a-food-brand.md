@@ -2,6 +2,7 @@
 title: "How to Start a Food Brand in India: Launch Checklist"
 description: "How to start a food brand in India in 2026: FSSAI's new licence bands, GST and Udyam, the pack, your store or quick commerce, and a launch checklist in order."
 date: "2026-10-07"
+updated: "2026-10-11" # RELEASE_DAY (push 24b): the partner disclosure beside The Healthy Sugar Company (SpiderWorks plan 24b-6)
 category: "playbooks"
 tags: ["food-brand", "d2c", "fssai", "packaging", "ecommerce", "india"]
 keyword: "how to start a food brand in india"
@@ -59,7 +60,7 @@ For [packaging design](/services/packaging-design), think in systems rather than
 
 Most brands end up on all three, in that order of control and the reverse order of reach.
 
-- **Your own store** keeps the customer data, the margin and the story. It suits brands that need to explain themselves. The Healthy Sugar Company, a Kerala-made stevia sweetener, answers the buyer's doubts on the product page of its WooCommerce store, with a comparison against refined sugar, the usage ratio and an FAQ under the buy buttons, then takes payment through one-click checkout on UPI, cards and wallets, with WhatsApp chat on every page. We gave inputs on that store but did not build it; we built [the brand's first online store, on Shopify](/work/healthy-sugar-company-ecommerce). Running costs are public: [Shopify India's Basic plan](https://www.shopify.com/in/pricing) is ₹1,499 a month billed yearly (read 4 October 2026), and [Razorpay](https://razorpay.com/pricing/) charges 2% per domestic transaction plus 18% GST on the fee (its pricing page, updated May 2026). Our comparison of [Shopify and WooCommerce for Indian brands](/blog/shopify-vs-woocommerce-india) does the full fee maths.
+- **Your own store** keeps the customer data, the margin and the story. It suits brands that need to explain themselves. The Healthy Sugar Company, a Kerala-made stevia sweetener, answers the buyer's doubts on the product page of its WooCommerce store, with a comparison against refined sugar, the usage ratio and an FAQ under the buy buttons, then takes payment through one-click checkout on UPI, cards and wallets, with WhatsApp chat on every page. We gave inputs on that store but did not build it; we built [the brand's first online store, on Shopify](/work/healthy-sugar-company-ecommerce). Althameem Ali, Marketlube's co-founder, is a small partner in The Healthy Sugar Company. Running costs are public: [Shopify India's Basic plan](https://www.shopify.com/in/pricing) is ₹1,499 a month billed yearly (read 4 October 2026), and [Razorpay](https://razorpay.com/pricing/) charges 2% per domestic transaction plus 18% GST on the fee (its pricing page, updated May 2026). Our comparison of [Shopify and WooCommerce for Indian brands](/blog/shopify-vs-woocommerce-india) does the full fee maths.
 - **Marketplaces** such as Amazon and Flipkart bring buyers who are already searching, in exchange for fees and less control over the shelf you sit on.
 - **Quick commerce** is where grocery is growing fastest. Redseer's [India Online Retail 2026 report](https://redseer.com/reports/india-online-retail-2026-the-fastest-year-in-five-and-the-new-engines-behind-it/), published on 17 September 2026, puts quick commerce at about US$9 billion in the first half of 2026, with about 60 million monthly transacting users, and expects grocery to overtake mobiles as the second-largest category bought online. Listing terms aren't public, so talk to the platform or a distributor early.
 
@@ -128,3 +129,7 @@ It depends on the product. Quick commerce brings fast reach in cities but its li
 ## Launch in the right order
 
 The brands that launch smoothly do the dull steps first: registrations, a protected name and a legal panel, then the pack, the store and the first ads. If you're planning a food brand and want one team for the brand, the pack and the store, [tell us about your product](/contact), or see how we approach [food and FMCG brands](/industries/fmcg-food-brands).
+
+## Changelog
+
+- 2026-10-11: Added the partner disclosure beside The Healthy Sugar Company: our co-founder Althameem Ali is a small partner in it.

@@ -64,10 +64,11 @@ export const reading: {
   home: ReadingList;
 } = {
   services: {
-    // consultant release (spec §7.11): CP6 and CP7 lead from their days (10 and 12 Oct 2026)
+    // consultant release (spec §7.11): CP6 and CP7 lead from their days (10 and 12 Oct 2026); push 24b (SpiderWorks
+    // plan 24b-10): A9, the cost per lead benchmarks with three of our education accounts, is the fifth pick
     "performance-marketing": {
-      picks: ["meta-ads-budget-per-day", "meta-ads-audit-checklist", "meta-ads-vs-google-ads-kerala", "meta-ads-updates"],
-      fallbacks: ["offline-conversion-tracking", "cost-per-lead-benchmarks-india-uae", "click-to-whatsapp-ads-guide"],
+      picks: ["meta-ads-budget-per-day", "meta-ads-audit-checklist", "meta-ads-vs-google-ads-kerala", "meta-ads-updates", "cost-per-lead-benchmarks-india-uae"],
+      fallbacks: ["offline-conversion-tracking", "click-to-whatsapp-ads-guide"],
     },
     "social-media-marketing": {
       picks: ["hotel-social-media-marketing", "instagram-marketing-restaurants-kerala", "short-form-video-formats-gulf", "ramadan-marketing-strategy"],

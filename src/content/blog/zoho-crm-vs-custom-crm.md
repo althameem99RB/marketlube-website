@@ -2,7 +2,7 @@
 title: "Zoho CRM vs Custom CRM: Which Should SMBs Pick?"
 description: "An honest three-year cost and adoption comparison of Zoho CRM and a custom-built CRM for Indian and Gulf SMBs, including where Zoho is the smarter choice."
 date: "2026-09-29"
-updated: "2026-10-09" # RELEASE_DAY (push 25): the cost section at 10, 25 and 50 users with our own prices, the break-even build and the dirham table (IT plan §17.5.5); the release fix counts our support at the care plan's floor
+updated: "2026-10-11" # RELEASE_DAY (push 24b): the CRM implementation plan linked from the adoption section (SpiderWorks plan 24b-13)
 category: "crm-and-automation"
 tags: ["crm", "zoho", "custom-crm", "smb", "software-costs"]
 keyword: "zoho crm vs custom crm"
@@ -137,7 +137,7 @@ Custom earns its price in a few specific situations:
 
 Adoption, not features, decides whether either option works. Both fail for the same reasons: too many mandatory fields, a slow mobile experience, and managers who still ask for updates on WhatsApp instead of reading the dashboard.
 
-To be fair to Zoho, much of this is fixable there too. Page layouts, role profiles and Canvas views can hide what a user doesn't need. The risk with custom is different: a system built around what the owner wants rather than what the sales team does. The fix is the same in both cases. Prototype with the people who will use it daily, launch with fewer fields than you think you need, and make the manager's weekly review run from the CRM.
+To be fair to Zoho, much of this is fixable there too. Page layouts, role profiles and Canvas views can hide what a user doesn't need. The risk with custom is different: a system built around what the owner wants rather than what the sales team does. The fix is the same in both cases. Prototype with the people who will use it daily, launch with fewer fields than you think you need, and make the manager's weekly review run from the CRM. Our [CRM implementation plan](/blog/crm-implementation) sets out those steps week by week, whichever route you choose.
 
 ## Is there a middle path?
 
@@ -192,3 +192,4 @@ Write down your stages, lead sources, team size in three years and the integrati
 
 - 2026-10-09: Re-read Zoho's prices on 9 October 2026 and rebuilt the cost section at 10, 25 and 50 users, with our own build prices, the break-even build and a dirham table for the UAE.
 - 2026-10-09: The custom rows now count our support at our care plan's floor, ₹10,000 a month before GST (AED 500 a month before VAT), wherever 15 to 20% of the build would be less, and the three-year, break-even and dirham tables were recomputed: at 10 users Zoho CRM Standard and Professional cost less than any CRM we build, and at 25 users Zoho CRM Standard costs less than our smallest build.
+- 2026-10-11: Linked our week-by-week CRM implementation plan from "Which one will your team actually use?".

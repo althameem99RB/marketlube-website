@@ -236,6 +236,8 @@ export function toTileData(p: Project): ProjectTileData {
     year: projectYear(p),
     real: p.real,
     shape: tileShape(p.cover),
+    // a line every card of the project prints (HSC's partner disclosure, 24b-6)
+    line: p.disclosure,
     // a film cover rests on its poster; the reel plays only on request
     reel:
       item?.kind === "video"

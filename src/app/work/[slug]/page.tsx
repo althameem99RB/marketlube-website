@@ -60,7 +60,7 @@ import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { cn } from "@/lib/cn";
 import { media } from "@/content/media";
 import { buildMetadata, creativeWorkJsonLd } from "@/lib/seo";
-import { projectIndexable } from "@/lib/gates";
+import { industryIndexable, projectIndexable } from "@/lib/gates";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -117,7 +117,9 @@ export default async function ProjectPage({ params }: Params) {
     name: serviceName(s),
     href: hasServicePage(s) ? `/services/${s}` : undefined,
   }));
-  const industryHref = ind && hasIndustryPage(ind) ? `/industries/${ind}` : undefined;
+  // the industry page only while it passes its gate (SpiderWorks plan 24b-2, D53k): a held-out industry is plain text
+  // in the credits and "More in …" hides (Tejori's and Tailor on Wheels' social pages, while jewellery and fashion are held)
+  const industryHref = ind && hasIndustryPage(ind) && industryIndexable(ind) ? `/industries/${ind}` : undefined;
   // The case study this project is one part of (Skymark): linked from the credits and the closing links
   const story = project.story && isCaseStudyLinkable(project.story) ? getCaseStudy(project.story) : undefined;
   const storyHref = story ? `/case-studies/${story.slug}` : undefined;

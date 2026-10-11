@@ -312,13 +312,18 @@ export default async function IndustryPage({ params }: Props) {
                       <p className="mb-3 text-[0.8125rem] font-medium text-fg-3">Markets we run it in</p>
                       <ul className="flex flex-wrap gap-x-5">
                         {markets.map((m) => (
-                          <li key={m.path}>
-                            <Link
-                              href={m.path}
-                              className="inline-flex min-h-11 min-w-11 items-center text-[0.9375rem] font-medium text-fg underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white"
-                            >
-                              {m.name}
-                            </Link>
+                          <li key={m.name}>
+                            {m.held ? (
+                              // held out of Google (24b-2): the market as plain text, no link
+                              <span className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-fg-2">{m.name}</span>
+                            ) : (
+                              <Link
+                                href={m.path}
+                                className="inline-flex min-h-11 min-w-11 items-center text-[0.9375rem] font-medium text-fg underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white"
+                              >
+                                {m.name}
+                              </Link>
+                            )}
                           </li>
                         ))}
                       </ul>

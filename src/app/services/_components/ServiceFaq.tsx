@@ -5,7 +5,10 @@
  * the name with its arrow and the one-liner (service ↔ service links,
  * seo-architecture §6). Nothing truncated. On phones the pairs fold behind
  * one "Pairs well with" row (Disclosure openFrom="sm": the links stay in the
- * HTML, and from sm the list shows as before; push 25 final pass).
+ * HTML, and from sm the list shows as before; push 25 final pass). A page
+ * that passes `phoneFoldAfter` folds its questions after that many behind one
+ * "More questions" row on phones, the same way (FAQ; the SaaS explainer page,
+ * after the sixth: push 24b verify round 2).
  */
 import type { CSSProperties } from "react";
 import Link from "@/components/ui/IntentLink";
@@ -16,7 +19,7 @@ import { relatedServices } from "./service-meta";
 import { lookFor, toneVars } from "./looks";
 import { PicFill } from "./pic";
 
-export function ServiceFaq({ service }: { service: Service }) {
+export function ServiceFaq({ service, phoneFoldAfter }: { service: Service; phoneFoldAfter?: number }) {
   const related = relatedServices(service);
   const faqs = service.faqs;
   if (!faqs.length && !related.length) return null;
@@ -96,7 +99,7 @@ export function ServiceFaq({ service }: { service: Service }) {
         </div>
         {faqs.length > 0 && (
           <div className="min-w-0 lg:col-span-7">
-            <FAQ items={faqs} />
+            <FAQ items={faqs} phoneFoldAfter={phoneFoldAfter} />
           </div>
         )}
       </div>

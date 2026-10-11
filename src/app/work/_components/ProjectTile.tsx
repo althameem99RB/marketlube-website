@@ -42,7 +42,7 @@ export interface ProjectTileData {
   shape: TileShape;
   /** film cover → poster + on-demand preview */
   reel?: { src: string; poster: string; alt: string };
-  /** a third caption line (the AI films card: whose films they are, counted from the data) */
+  /** a third caption line (the AI films card: whose films they are, counted from the data; a project's `disclosure`, 24b-6) */
   line?: string;
 }
 

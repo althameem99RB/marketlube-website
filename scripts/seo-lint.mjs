@@ -28,7 +28,9 @@
  *   hsc-disclosure and hsc-wording (CONSENT-REGISTER §1): within 400
  *   characters of "Healthy Sugar" in a page's visible text or llms.txt, a
  *   figure (1,000+ units, ₹3,000 a day, ₹399, 30 days) needs the partner
- *   disclosure on that page, and the never-list (a cost per unit,
+ *   disclosure on that page; since push 24b (SpiderWorks plan 24b-6) any
+ *   mention of The Healthy Sugar Company in <main> of an indexable page
+ *   needs it too, figure or not; and the never-list (a cost per unit,
  *   revenue, ROAS, "first 1,000", "launch month", ₹399, store wording
  *   beyond the two published store facts) fails ·
  *   free-consultation: never on /people/* or
@@ -765,6 +767,12 @@ for (const [p, pg] of pages) {
 
   // The Healthy Sugar Company: the partner disclosure beside any figure, and the never-list
   hscChecks(p, text);
+  // SpiderWorks plan 24b-6: any mention of The Healthy Sugar Company in <main> of an indexable page carries the partner disclosure
+  if (indexable) {
+    const mainText = stripTags(/<main[\s\S]*?<\/main>/i.exec(html)?.[0] ?? "");
+    if (/Healthy Sugar/.test(mainText) && !mainText.includes(HSC_DISCLOSURE))
+      fail("hsc-disclosure", p, "names The Healthy Sugar Company in <main> without the partner disclosure");
+  }
 
   // "free consultation" on the consultation pages (anywhere in the HTML: text, attributes, JSON-LD)
   if (FREE_CONSULT_PAGES(p) && FREE_CONSULT.test(decode(html)))

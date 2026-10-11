@@ -2,7 +2,7 @@
 title: "Real Estate CRM for Kerala Builders (2026 Guide)"
 description: "Custom CRM, Zoho, Sell.Do or spreadsheets? How Kerala builders should track site visits, channel partner leads and NRI buyers in the Gulf, with a checklist."
 date: "2026-09-29"
-updated: "2026-10-10" # RELEASE_DAY (push 24a): the real estate page link moved earlier in the introduction (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
+updated: "2026-10-11" # RELEASE_DAY (push 24b): Hiline Developers' Instagram enquiries as reported by our team, and the Dubai lead generation guide linked
 category: "crm-and-automation"
 tags: ["crm", "real-estate", "kerala", "nri-buyers", "lead-management"]
 keyword: "real estate crm kerala"
@@ -29,6 +29,8 @@ Three things make Kerala different:
 - **Demand is seasonal.** Many launches and offers are timed around Onam and Vishu, NRI families tend to visit during Gulf school holidays and in December, and the monsoon slows site visits. Your CRM has to hold warm leads for months without losing context.
 
 Portal and ad leads cost real money. When nobody can say which ones turned into site visits, the marketing budget is guesswork.
+
+The same goes for enquiries from Instagram. For [Hiline Developers](/case-studies/hiline-developers), a builder in Kozhikode (Calicut), our team reports 2 million+ organic Instagram views from our work and many organic enquiries, most of which converted. Enquiries like those pay off only when each one is logged and followed up.
 
 ## What should a real estate CRM track, stage by stage?
 
@@ -85,7 +87,7 @@ A few habits make the difference:
 - **Plan around trips home.** Record when the buyer is next in Kerala and book the site visit before they land.
 - **Track the paperwork path.** Whether the buyer will register in person or through a power of attorney, and how they will pay (NRE or NRO account, home loan), affects your timeline.
 
-For WhatsApp follow-up across countries, including message pricing and consent, see our [WhatsApp CRM guide](/blog/whatsapp-crm-guide).
+For WhatsApp follow-up across countries, including message pricing and consent, see our [WhatsApp CRM guide](/blog/whatsapp-crm-guide). Selling Dubai projects to buyers in Dubai is a different job, with its own ad permits; our guide to [real estate lead generation in Dubai](/blog/real-estate-lead-generation-dubai) covers it.
 
 ## Custom CRM, Zoho, Sell.Do or spreadsheets: which fits?
 
@@ -157,3 +159,4 @@ Before you pick software, write down your stages, your lead sources and who owns
 
 - 2026-10-04: Added K-RERA's rule, in force since 1 September 2023, that every advert carries the project's QR code beside the registration number and the K-RERA website.
 - 2026-10-10: The link to our real estate marketing page moved earlier in the introduction; the advice is unchanged.
+- 2026-10-11: Added Hiline Developers, a Kozhikode builder, as an example of Instagram enquiries worth logging (2 million+ organic views and many organic enquiries, most of which converted, as our team reports), and linked our Dubai real estate lead generation guide from the NRI section.

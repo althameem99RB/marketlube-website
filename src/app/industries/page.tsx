@@ -7,8 +7,11 @@
  * Phones (mobile plan §5.5/§6): the hero carries the button pair and a
  * 3-tile strip of real work; the grid is a 2-column mini grid —
  * IndustryCard variant="mini" with its tile cropped to 3:2 (caption
- * underneath), so the 12 industries fit in under 2 screens; sm up is
+ * underneath), so the 8 listed industries fit in under 2 screens; sm up is
  * unchanged apart from the hero buttons.
+ * Only industries whose page passes its proof gate are listed, in the grid
+ * and in the ItemList (SpiderWorks plan 24b-2, D53k, D73; SEO-PRACTICES
+ * §5.2): a held-out playbook returns by itself the day it passes.
  * Schema: CollectionPage + ItemList + BreadcrumbList (seo-architecture §5.3).
  *
  * Every picture tile shows its industry's real work, newest first with a
@@ -36,6 +39,7 @@ import { RelayFrame, StaticControl } from "@/components/work-slider/static";
 import type { LayerSlide } from "@/components/work-slider/relay";
 import ws from "@/components/work-slider/work-slider.classes";
 import { industries } from "@/content/industries";
+import { industryIndexable } from "@/lib/gates";
 import type { Industry, IndustrySlug } from "@/content/types";
 import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -53,31 +57,33 @@ export const metadata = buildMetadata({
 });
 
 /**
- * lg mosaic: 12 columns, four rows, spans chosen so the colour blocks
- * (healthcare, jewellery, fashion, beauty) never touch each other:
- *   re 5 · hc 3 · ed 4 / rc 4 · ht 5 · jw 3 / rt 4 · ft 3 · ci 5 / au 5 · fm 4 · bw 3
+ * lg mosaic of the eight indexable industries (push 24b, 24b-2): 12 columns, three rows,
+ * every tile a picture of real work:
+ *   re 5 · ed 4 · rc 3 / ht 4 · rt 5 · ci 3 / au 6 · fm 6
+ * The four colour blocks (healthcare, jewellery, fashion, beauty) were exactly the four
+ * industries held out of Google, so none is left (they were laid out so they never touched:
+ * re 5 · hc 3 · ed 4 / rc 4 · ht 5 · jw 3 / rt 4 · ft 3 · ci 5 / au 5 · fm 4 · bw 3). An
+ * industry that passes its gate later falls to `rest` at span 4 until it is re-laid (K28).
  */
 const LAYOUT: { slug: IndustrySlug; span: string }[] = [
   { slug: "real-estate", span: "lg:col-span-5" },
-  { slug: "healthcare", span: "lg:col-span-3" },
   { slug: "education", span: "lg:col-span-4" },
-  { slug: "restaurants-cafes", span: "lg:col-span-4" },
-  { slug: "hotels-tourism", span: "lg:col-span-5" },
-  { slug: "jewellery", span: "lg:col-span-3" },
-  { slug: "retail-ecommerce", span: "lg:col-span-4" },
-  { slug: "fashion-textiles", span: "lg:col-span-3" },
-  { slug: "construction-interiors", span: "lg:col-span-5" },
-  { slug: "automotive", span: "lg:col-span-5" },
-  { slug: "fmcg-food-brands", span: "lg:col-span-4" },
-  { slug: "beauty-wellness", span: "lg:col-span-3" },
+  { slug: "restaurants-cafes", span: "lg:col-span-3" },
+  { slug: "hotels-tourism", span: "lg:col-span-4" },
+  { slug: "retail-ecommerce", span: "lg:col-span-5" },
+  { slug: "construction-interiors", span: "lg:col-span-3" },
+  { slug: "automotive", span: "lg:col-span-6" },
+  { slug: "fmcg-food-brands", span: "lg:col-span-6" },
 ];
 
 function arranged(): { industry: Industry; span: string }[] {
+  // only industries whose page may be indexed (24b-2): never a tile or an ItemList entry for a held-out page
+  const listed = industries.filter((i) => industryIndexable(i.slug));
   const placed = LAYOUT.flatMap(({ slug, span }) => {
-    const industry = industries.find((i) => i.slug === slug);
+    const industry = listed.find((i) => i.slug === slug);
     return industry ? [{ industry, span }] : [];
   });
-  const rest = industries
+  const rest = listed
     .filter((i) => !LAYOUT.some((l) => l.slug === i.slug))
     .map((industry) => ({ industry, span: "lg:col-span-4" }));
   return [...placed, ...rest];
@@ -128,7 +134,7 @@ export default function IndustriesPage() {
           name: "Industries we market for",
           description: DESCRIPTION,
           path: "/industries",
-          items: industries.map((i) => ({ name: i.name, path: `/industries/${i.slug}` })),
+          items: list.map(({ industry: i }) => ({ name: i.name, path: `/industries/${i.slug}` })),
         })}
       />
 

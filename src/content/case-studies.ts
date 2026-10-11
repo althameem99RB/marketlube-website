@@ -359,8 +359,8 @@ export interface CaseChapter {
    * VideoObject.
    */
   clip?: CaseReel;
-  /** One text link under the chapter copy (e.g. VONA → the Xale case study; an https link opens in a new tab) */
-  link?: { href: string; label: string };
+  /** One text link under the chapter copy (e.g. VONA → the Xale case study; an https link opens in a new tab), or a few in a row (Xale's product videos: the page and V1, push 24b) */
+  link?: { href: string; label: string } | { href: string; label: string }[];
   /**
    * Whole product films (Bosq): muted previews across the chapter's colour
    * mat, each with its full film (sound on) a tap away in an on-page player
@@ -583,6 +583,8 @@ export interface CaseStudy {
   cta: { eyebrow: string; title: string; lead: string };
   /** A related study shown in the credits, e.g. the brand study for the same client (like BrandStudy.related) */
   related?: { href: string; label: string; text: string };
+  /** The post that uses this study as proof, shown in the credits as "Read next" (SpiderWorks plan 24b-11); a post that isn't public yet shows as plain text */
+  readNext?: { href: string; label: string };
   noindex?: boolean;
   /**
    * ZAJEL only: its written permission to show the engagement (name, scope,
@@ -789,7 +791,8 @@ const xale: CaseStudy = {
         moreMarker: "3 more of the ten",
         note: "Made by Marketlube for Xale CRM. Names and numbers on screen are demo data, and figures inside the videos are Xale's own.",
       },
-      link: { href: "/services/saas-explainer-videos", label: "Watch all ten, and see the three-video pack" },
+      // push 24b (SpiderWorks plan 24b-11): V1, the post that breaks the ten videos down, beside the page that plays them
+      link: [{ href: "/services/saas-explainer-videos", label: "Watch all ten, and see the three-video pack" }, { href: "/blog/saas-explainer-video-examples", label: "The ten videos, broken down beat by beat" }],
     },
     {
       eyebrow: "Search",
@@ -1020,6 +1023,8 @@ const xale: CaseStudy = {
     title: "Need a CRM that fits how your team really sells?",
     lead: "We design and build CRMs, portals and apps, then grow them with search. Tell us how your leads move today and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): B13, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/scalable-crm-lessons-xale", label: "Scalable CRM: Lessons From 5 Lakh+ Leads on Xale" },
   software: {
     name: "Xale CRM",
     category: "BusinessApplication",
@@ -2002,6 +2007,8 @@ const diyes: CaseStudy = {
     title: "Filling seats for your next intake?",
     lead: "We build the admissions page, run the ads and make the films that point parents to it, as one team in Calicut. Tell us about your school and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): E8, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/digital-marketing-for-schools", label: "Digital Marketing for Schools: A Kerala Admissions Plan" },
   related: {
     href: "/case-studies/vona-school-of-design",
     label: "VONA School of Design case study",
@@ -2327,6 +2334,8 @@ const vona: CaseStudy = {
     title: "Launching a new school or course?",
     lead: "We shape the offer, make the ads and run them, and your leads land in a CRM that's ready on the first day. One team, in Calicut. Tell us about your intake and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): E6, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/coaching-centre-marketing-strategy", label: "Coaching Centre Marketing Strategy: One Plan, Every Channel" },
   related: {
     href: "/case-studies/xale",
     label: "Xale CRM case study",
@@ -2726,6 +2735,8 @@ const drillshore: CaseStudy = {
     title: "Running a training institute?",
     lead: "We script and shoot the reels, run the Meta ads and work with your team on every enquiry, as one team in Calicut, so every rupee you spend has to earn its keep. Tell us about your next batch and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): E9, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/how-to-market-a-training-institute", label: "How to Market a Training Institute: Sell the Outcome" },
   related: {
     href: "/case-studies/vona-school-of-design",
     label: "VONA School of Design case study",
@@ -3486,6 +3497,8 @@ const bosq: CaseStudy = {
     title: "Want your products filmed like this?",
     lead: "Tell us what you sell and where it has to sell. We'll plan the films, the sets and the cuts for every place they'll run, shot or rendered in 3D.",
   },
+  // push 24b (SpiderWorks plan 24b-11): C26, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/ai-video-ads-vs-shoot", label: "AI-Generated Video Ads or a Real Shoot? How to Choose" },
   entity: {
     type: "Organization",
     alternateName: ["Bosq Ergonomic Living", "BOSQ"],
@@ -3858,6 +3871,8 @@ const skymark: CaseStudy = {
     title: "Running a study abroad consultancy?",
     lead: "We make the videos, run the Meta ads and set up the CRM, as one team in Calicut, so every rupee you put into ads has to earn its keep. Tell us about your next intake and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): E2, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/education-consultancy-marketing-strategy", label: "Education Consultancy Marketing Strategy for 2027 Intakes" },
   related: {
     href: "/case-studies/vona-school-of-design",
     label: "VONA School of Design case study",
@@ -4216,6 +4231,8 @@ const luxart: CaseStudy = {
     title: "Building homes in Kerala?",
     lead: "We design the website, make the walkthrough reels and run the lead ads, as one team in Calicut, so every rupee you spend has to earn its keep. Tell us about your next project and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): C18, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/real-estate-video-marketing", label: "Real Estate Video Marketing: Reels and Walkthroughs" },
   related: {
     href: "/case-studies/skymark-education",
     label: "Skymark Education case study",
@@ -4486,6 +4503,8 @@ const yesjay: CaseStudy = {
     title: "A firm with a lot to explain?",
     lead: "We design and build websites that give every service a page of its own and bring every enquiry in sorted, from one team in Calicut. Tell us what your firm does and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): A2, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/website-development-cost-kerala", label: "Website Development Cost in India and Kerala (2026)" },
   related: {
     href: "/case-studies/luxart-builders",
     label: "Luxart Builders case study",
@@ -4803,6 +4822,8 @@ const bigDeals: CaseStudy = {
     title: "Selling property in Kerala?",
     lead: "We shoot on location, cut the films and run the ads as one team in Calicut, so every rupee you put into a launch has to earn its keep. Tell us about your next project and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): C18, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/real-estate-video-marketing", label: "Real Estate Video Marketing: Reels and Walkthroughs" },
   related: {
     href: "/work/big-deals-social",
     label: "Big Deals social media project",
@@ -5131,6 +5152,8 @@ const hiline: CaseStudy = {
     title: "Building homes or villas in Kerala?",
     lead: "We build the website, run the ads and the Instagram, and help your team answer every enquiry fast, as one team in Calicut. Tell us about your next project and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): C18, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/real-estate-video-marketing", label: "Real Estate Video Marketing: Reels and Walkthroughs" },
   related: {
     href: "/case-studies/big-deals-realtors",
     label: "Big Deals Realtors case study",
@@ -5435,6 +5458,8 @@ const reelsbuddy: CaseStudy = {
     title: "Want an ERP like this for your business?",
     lead: "We build ERPs, CRMs and internal tools for teams that have outgrown spreadsheets, designed for phones and built around how you already work.",
   },
+  // push 24b (SpiderWorks plan 24b-11): CP3, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/how-to-scale-a-service-business", label: "How to Scale a Service Business in India" },
   published: "2026-09-29",
   // RELEASE_DAY (push 25): ERP, custom software and app development in its services, and the ERP chapter's sentence on
   // the private team app and the quotation and invoice maker (IT plan §17.4.13)
@@ -5761,6 +5786,8 @@ const zajel: CaseStudy = {
     title: "Running operations in the UAE? Let's talk.",
     lead: "Portals, apps, websites and growth plans for UAE companies, on your hours. Tell us what you're building and we'll show you how we'd approach it.",
   },
+  // push 24b (SpiderWorks plan 24b-11): C24, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/outsource-software-development-india-uae", label: "Outsourcing Software Work to India From the UAE" },
   // only what ZAJEL publishes itself (zajel.com and its profiles); never ratings or reviews
   entity: {
     type: "Organization",
@@ -6001,6 +6028,8 @@ const tasheel: CaseStudy = {
     title: "Want an audience that finds you on its own?",
     lead: "We plan the content, make the videos and post on a rhythm people come back for, in Malayalam and English, with ads where they pay their way. Tell us about your brand and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): E11, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/social-media-marketing-for-educational-institutions", label: "Social Media Marketing for Educational Institutions" },
   published: "2026-09-29",
   modified: "2026-10-01",
 };
@@ -6143,6 +6172,8 @@ const willmount: CaseStudy = {
     title: "Want Instagram to bring you direct bookings?",
     lead: "We plan the feed around your place, design the posts and keep your offers and direct-booking links in view. Tell us about your property and we'll show you the plan.",
   },
+  // push 24b (SpiderWorks plan 24b-11): C19, the post that uses this study as proof (link only: `modified` stays)
+  readNext: { href: "/blog/hotel-social-media-marketing", label: "Hotel Social Media Marketing: A Kerala Resort Playbook" },
   published: "2026-09-29",
   modified: "2026-10-01",
 };

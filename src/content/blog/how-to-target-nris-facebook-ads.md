@@ -2,7 +2,7 @@
 title: "How to Target Gulf NRIs With Facebook and Instagram Ads"
 description: "How to target Gulf NRIs with Facebook and Instagram ads in 2026: where Keralites live by country, Meta's location and language settings, timing and creative."
 date: "2026-10-07"
-updated: "2026-10-10" # RELEASE_DAY (push 24a): Big Deals Realtors named in full and linked to its case study (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
+updated: "2026-10-11" # RELEASE_DAY (push 24b): Zealous Learning's Kerala and Gulf campaigns as a measured example, in Meta's count
 category: "performance-marketing"
 tags: ["nri-marketing", "meta-ads", "facebook-ads", "instagram-ads", "gulf", "kerala"]
 keyword: "how to target nri on facebook ads"
@@ -127,6 +127,8 @@ By country, and over months rather than days.
 - **Allow for the lag.** A lead from June may buy in December, on the trip home. Keep the original source on the record so the sale is credited to the right campaign months later.
 - **Send outcomes back to Meta.** Telling Meta which leads became visits and sales helps it find more people like them; our guide to [offline conversion tracking](/blog/offline-conversion-tracking) covers the set-up.
 
+For the online tuition we market for [Zealous Learning](/case-studies/zealous-learning), a tuition brand for classes 5 to 12, the Kerala and Gulf campaigns ran as separate sets, which is what made the comparison possible. In Meta's count (13 Jun 2024 to 4 Oct 2026), the five Kerala campaigns brought 124 enquiries from families in Kerala at ₹249.63 each, and the six Gulf campaigns 18 from families in the Gulf at ₹810.37 each. Showing the ads 1,000 times cost about ₹125 in Kerala and ₹518 in the Gulf, by our arithmetic from Meta's figures. Eighteen enquiries is a small sample, and a Gulf enquiry is never assumed to be worth more: there's no fee or enrolment data to say so.
+
 For a starting reference, our roundup of [cost per lead benchmarks for India and the UAE](/blog/cost-per-lead-benchmarks-india-uae) shows how far published figures spread, and why your own CRM numbers should set the target. And if you're still deciding between platforms, our [comparison of Meta and Google ads for Kerala businesses](/blog/meta-ads-vs-google-ads-kerala) explains why Meta usually does the prospecting for NRI campaigns while Google catches people searching your name afterwards.
 
 ## Frequently asked questions
@@ -158,3 +160,4 @@ Gulf NRI campaigns work when the targeting is simple, the creative does the sele
 ## Changelog
 
 - 2026-10-10: Big Deals Realtors is now named in full and links its case study; the advice is unchanged.
+- 2026-10-11: Added Zealous Learning's online tuition campaigns as a measured example of keeping Kerala and the Gulf apart: 124 enquiries at ₹249.63 against 18 at ₹810.37 (Meta's count), and the cost of 1,000 impressions in each (our arithmetic), with the small Gulf sample flagged.

@@ -2,6 +2,7 @@
 title: "How Much Does Branding Cost in India? (2026)"
 description: "Branding cost in India in 2026: what a logo, a full identity and a strategy-led rebrand cost, the deliverables in each price band, and when a refresh is enough."
 date: "2026-09-29"
+updated: "2026-10-11" # RELEASE_DAY (push 24b): the brand identity studies linked (SpiderWorks plan 24b-13)
 category: "branding-and-design"
 tags: ["pricing", "branding", "logo-design", "india", "kerala"]
 keyword: "branding cost in India"
@@ -65,7 +66,7 @@ Use this as a checklist when comparing proposals.
 | Motion or animated logo | No | Sometimes | Often |
 | Arabic or bilingual version | No | If needed | If needed |
 
-For a sense of what a complete system covers in practice, our [Kursii seating brand identity](/work/kursii-seating-brand-identity) went from a monogram and guidelines to billboard, signage, fleet and stationery mockups.
+For a sense of what a complete system covers in practice, our [Kursii seating brand identity](/work/kursii-seating-brand-identity) went from a monogram and guidelines to billboard, signage, fleet and stationery mockups. Our [brand identity studies](/case-studies/branding) show more complete systems, from the logo to its applications.
 
 ## What costs are usually not in a branding quote?
 
@@ -163,3 +164,7 @@ Search first, then file as early as you can. A search tells you whether the name
 ## Get a branding quote you can compare
 
 Put every branding proposal into the same shape: price band, deliverables, what is excluded and who owns the files. If you would like one written that way for your business, [tell us about the brand you are building](/contact). You can also see how we approach [brand strategy and identity](/services/branding) before you get in touch. If you'd like to talk through your brand or your packs, [book an hour with Fidal P](/people/fidal-p#topic-branding), our co-founder.
+
+## Changelog
+
+- 2026-10-11: Linked our brand identity studies beside the Kursii example.

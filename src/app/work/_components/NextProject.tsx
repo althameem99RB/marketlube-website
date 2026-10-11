@@ -2,7 +2,9 @@
  * "Next project" teaser — the work-wall pairing: a flat block of the next
  * project's discipline colour carrying its name, beside its cover. One big
  * link so the portfolio reads as a loop. Hover (fine pointers): the cover
- * eases to 1.03 and the arrow nudges, both in ~200 ms.
+ * eases to 1.03 and the arrow nudges, both in ~200 ms. A project with a
+ * `disclosure` (The Healthy Sugar Company) prints it under its tagline
+ * (SpiderWorks plan 24b-6).
  */
 import Link from "@/components/ui/IntentLink";
 import { ArrowRight } from "lucide-react";
@@ -51,6 +53,8 @@ export function NextProject({
                 {project.title}
               </h2>
               <p className="mt-3 max-w-[36ch] text-[0.9375rem] leading-snug md:text-[1.0625rem]">{project.tagline}</p>
+              {/* a project's own line under its name wherever it shows (HSC's partner disclosure, 24b-6) */}
+              {project.disclosure && <p className="mt-2 max-w-[36ch] text-[0.8125rem] leading-snug opacity-80">{project.disclosure}</p>}
               <span className="mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-semibold">
                 See the project
                 <ArrowRight

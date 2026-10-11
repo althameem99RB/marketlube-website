@@ -2,7 +2,7 @@
 title: "Website Development Cost in India and Kerala (2026)"
 description: "Website development cost in India and Kerala for 2026: WordPress, Shopify and custom Next.js compared line by line, with our own prices. Plan your budget."
 date: "2026-09-29"
-updated: "2026-10-10" # RELEASE_DAY (push 24a): a sentence linking the Calicut web design page, which gives the same starting prices
+updated: "2026-10-11" # RELEASE_DAY (push 24b): the resort direct bookings guide linked from the integrations (SpiderWorks plan 24b-13)
 category: "websites-and-ecommerce"
 tags: ["pricing", "web-development", "kerala", "wordpress", "shopify", "nextjs"]
 keyword: "website development cost in india"
@@ -123,7 +123,7 @@ Timelines slip for the same reasons almost every time:
 
 1. **Content.** Copy, photos and product data arrive late. Agree who writes what, and by when, before design starts.
 2. **Approvals.** Five people giving feedback in separate WhatsApp threads adds weeks. Nominate one decision-maker.
-3. **Integrations.** CRMs, booking engines and payment gateways each need accounts, credentials and testing.
+3. **Integrations.** CRMs, [booking engines](/blog/resort-direct-bookings-kerala) and payment gateways each need accounts, credentials and testing.
 4. **Scope creep.** "Can we also add a booking form?" is a fair request, but price and schedule it as a change, not a favour.
 
 ## What should a website quote include?
@@ -176,3 +176,4 @@ The best way to compare website quotes is to put them in the same shape: line it
 
 - 2026-10-09: Retitled for India and Kerala; added national price ranges from three public Indian guides read on 9 October 2026, our own starting prices from our pricing page, and two websites we built as examples.
 - 2026-10-10: After our starting prices, a sentence now links our page on web design for Calicut businesses, which gives the same prices: the price depends on the pages, the content and the integrations, not on the city.
+- 2026-10-11: Linked our guide to direct bookings for Kerala resorts from the integrations that slow a website project down.
