@@ -15,7 +15,7 @@
   - **Core:** INR 1,00,000 · AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500, with 3 months of hosting; draft in 7 to 10 days, live within 6 weeks.
   - **Care with hosting** from month 4: INR 2,000 · AED, QAR or SAR 500 · KWD 40 · OMR or BHD 50 a month.
   - **AI** at the list's rows: Ask Tailora from INR 1,50,000; Tailora Voice from INR 2,00,000 for the first flow, INR 50,000 each further flow.
-  - Each further branch or online payments INR 25,000; store apps INR 1,00,000; Arabic (Gulf) 5,000. Country packs and lab links quoted. All Wagly rows print on the proposal only (W10).
+  - Each further branch or online payments INR 25,000; store apps INR 1,00,000; Arabic for Gulf businesses from AED, QAR or SAR 5,000. Country packs and lab links quoted. All Tailora rows print on the proposal only (W10).
 - **Posts, never place pages:** four held posts (dated 2099-01-01): the Kerala dog licence, Dubai pet registration for clinics and boarders, a vaccine reminder calendar for India, and a grooming salon software cost in rupees.
 - **Research limits:** this session's network let search work but blocked every page fetch, so every outside fact was read from search extracts of the official pages, marked as such, and lists what to open before release (rules.md §11, features.md §6).
 - **Your decisions** (each default holds unless you say otherwise; all are in section 11):
