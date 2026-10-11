@@ -1617,6 +1617,30 @@ if (pages.has(DENTAL_PAGE)) {
   );
 }
 
+// pets-cluster (Tailora, 11 Oct 2026; docs/research/pets-2026-10-11/plan.md §7): the pet care page, the other
+// proposals and every pet care post on disk (held ones too, as markdown), held to the same overlap and unique-fact
+// limits as the dental cluster
+const PETS_PAGE = "/proposals/pet-care-management-software";
+const PETS_POSTS = ["pet-dog-licence-kerala", "pet-registration-dubai", "pet-vaccine-reminder-calendar-india", "pet-grooming-software-cost-india"];
+if (pages.has(PETS_PAGE)) {
+  const cluster = [...famMembers];
+  for (const slug of PETS_POSTS) {
+    const md = postBody(slug);
+    if (md) cluster.push({ path: `/blog/${slug}`, text: BL.markdownText(md), blocks: IT.markdownBlocks(md) });
+  }
+  const cl = IT.familyGaps(cluster);
+  for (const r of cl.overlaps)
+    fail("pets-cluster", `${r.a} ~ ${r.b}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${(100 * r.share).toFixed(1)}%, max ${100 * IT.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
+  for (const r of cl.thin)
+    fail("pets-cluster", r.path, `${r.unique.length} numbers, dates or names no sibling in the pet care cluster carries (min ${IT.UNIQUE_MIN}): ${r.unique.join(", ") || "none"}`);
+  notes.push(
+    `pets cluster: ${cluster.length} members, worst overlap ${cl.pairs
+      .slice(0, 2)
+      .map((r) => `${r.a} ~ ${r.b} ${(100 * r.share).toFixed(1)}%`)
+      .join("; ")}; fewest unique facts ${[...cl.unique].sort((a, b) => a.unique.length - b.unique.length).slice(0, 2).map((r) => `${r.path} ${r.unique.length}`).join(", ")}`,
+  );
+}
+
 // reading lists may name a planned post before its file exists (src/lib/blog.ts): say which still wait
 const planned = new Set();
 for (const list of [...Object.values(reading.services), ...Object.values(reading.industries), ...Object.values(reading.segments), reading.home])
