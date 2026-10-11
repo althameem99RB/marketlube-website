@@ -74,6 +74,21 @@ const DENTAL = {
   "dental-paylink": ["custom-software-development", 25000, 1500, "once", "1 to 2 weeks", { kwd: 120, omr: 150, bhd: 150 }, SEVEN, "proposal"],
   "dental-apps": ["app-development", 100000, 5000, "once", "3 to 5 weeks, with store review", { kwd: 400, omr: 500, bhd: 500 }, SEVEN, "proposal"],
 };
+/**
+ * The pet care proposal's seven rows (Tailora, 11 Oct 2026, docs/research/pets-2026-10-11/plan.md §6, after the dental
+ * rows): the same shape as DENTAL, on Odanta's ladder; every one prints on the Tailora proposal alone until the founder
+ * lists it on /pricing (W10)
+ */
+const TAILORA = "/proposals/pet-care-management-software";
+const PETS = {
+  "pets-core": ["custom-software-development", 100000, 5000, "once", "within 6 weeks", { kwd: 400, omr: 500, bhd: 500 }, SEVEN, "proposal"],
+  "pets-branch": ["custom-software-development", 25000, 1500, "once", "about 1 week", { kwd: 120, omr: 150, bhd: 150 }, SEVEN, "proposal"],
+  "pets-care": ["custom-software-development", 2000, 500, "month", "from month 4", { kwd: 40, omr: 50, bhd: 50 }, SEVEN, "proposal"],
+  "pets-voice-flow": ["ai-automation", 50000, 2500, "once", "1 to 2 weeks each", { kwd: 200, omr: 250, bhd: 250 }, SEVEN, "proposal"],
+  "pets-arabic": ["custom-software-development", 100000, 5000, "once", "3 to 4 weeks", { kwd: 400, omr: 500, bhd: 500 }, GULF6, "proposal"],
+  "pets-paylink": ["custom-software-development", 25000, 1500, "once", "1 to 2 weeks", { kwd: 120, omr: 150, bhd: 150 }, SEVEN, "proposal"],
+  "pets-apps": ["app-development", 100000, 5000, "once", "3 to 5 weeks, with store review", { kwd: 400, omr: 500, bhd: 500 }, SEVEN, "proposal"],
+};
 /** The existing rows that gain dinar figures only (plan §6.7): their four currencies unchanged */
 const DINAR_ON_LIST_ROWS = {
   "ai-assistant": { kwd: 650, omr: 800, bhd: 800 },
@@ -84,8 +99,8 @@ const DINAR_ON_LIST_ROWS = {
 };
 
 test("prices.ts: the plan's 21 prices, word for word; one Gulf figure in AED, QAR and SAR", () => {
-  assert.equal(P.prices.length, 21 + 7, "the IT plan's 21 rows, then the dental proposal's 7");
-  assert.deepEqual([...P.PRICE_IDS], [...Object.keys(PLAN), ...Object.keys(DENTAL)], "the plans' ids, in their order");
+  assert.equal(P.prices.length, 21 + 7 + 7, "the IT plan's 21 rows, then the dental proposal's 7, then the pet care proposal's 7");
+  assert.deepEqual([...P.PRICE_IDS], [...Object.keys(PLAN), ...Object.keys(DENTAL), ...Object.keys(PETS)], "the plans' ids, in their order");
   for (const p of P.prices.filter((x) => PLAN[x.id])) {
     const [service, inr, gulf, unit, timeline, extra] = PLAN[p.id];
     assert.equal(p.service, service, p.id);
@@ -174,7 +189,7 @@ test("DINAR_RULE: every dinar and rial figure is reproduced from its AED figure,
   assert.deepEqual([...R.steps], [50, 10, 5]);
   assert.equal(R.maxBelow, 0.05);
   const rows = P.prices.filter((p) => p.dinar);
-  assert.equal(rows.length, 5 + 7, "the five list rows the proposal prints, and the seven dental rows");
+  assert.equal(rows.length, 5 + 7 + 7, "the five list rows the proposal prints, the seven dental rows and the seven pet care rows");
   for (const p of rows) {
     const usd = p.from.aed / AED_PER_USD;
     for (const [c, key] of [["KWD", "kwd"], ["OMR", "omr"], ["BHD", "bhd"]]) {
@@ -756,7 +771,7 @@ test("price lint: the exemption is a client's quote only (SafarDesk exempt, the 
   assert.equal(IT.isClientQuotePath("/proposals/dental-clinic-management-software"), false);
   assert.equal(IT.pricePagePath("/proposals/dental-clinic-management-software"), true);
   assert.equal(IT.pricePagePath("/proposals"), false, "the hub prints no prices");
-  assert.deepEqual([...IT.OPEN_PROPOSAL_PATHS], ["/proposals/dental-clinic-management-software"]);
+  assert.deepEqual([...IT.OPEN_PROPOSAL_PATHS], ["/proposals/pet-care-management-software", "/proposals/dental-clinic-management-software"], "Tailora (11 Oct 2026), then Odanta");
 });
 
 test("unique facts read the seven currencies' money", () => {
@@ -797,4 +812,43 @@ test("proposal family: over 20% shared 8-word sequences, or fewer than 5 facts o
   ]);
   assert.equal(thin.overlaps.length, 0);
   assert.deepEqual(thin.thin.map((r) => r.path), ["/proposals/a", "/proposals/b"]);
+});
+
+/* ———————————————— the pet care proposal's prices (Tailora, 11 Oct 2026, docs/research/pets-2026-10-11/plan.md §6) ———————————————— */
+
+test("prices.ts: the pet care proposal's 7 rows (Tailora) on Odanta's ladder, all printed on its page alone", () => {
+  for (const p of P.prices.filter((x) => PETS[x.id])) {
+    const [service, inr, gulf, unit, timeline, dinar, markets, listedOn] = PETS[p.id];
+    assert.equal(p.service, service, p.id);
+    assert.deepEqual(p.from, { inr, aed: gulf, qar: gulf, sar: gulf }, p.id);
+    assert.equal(p.unit, unit, p.id);
+    assert.equal(p.timeline, timeline, p.id);
+    assert.deepEqual(p.dinar, dinar, p.id);
+    assert.deepEqual([...p.markets], markets, p.id);
+    assert.equal(p.listedOn, listedOn, p.id);
+    assert.equal(p.page, TAILORA, p.id);
+    assert.equal(p.extra, undefined, p.id);
+    assert.equal(p.includesHosting, p.id === "pets-care" ? true : undefined, p.id);
+    assert.equal(p.source, P.PETS_PRICE_SOURCE, p.id);
+    for (const s of [p.name, p.scope, p.timeline, p.detail ?? ""]) {
+      assert.doesNotMatch(s, /—|\s–\s/, `${p.id}: a dash in "${s}"`);
+      assert.doesNotMatch(s, /\bstudio\b|\bbest\b/i, `${p.id}: "${s}"`);
+    }
+    // the same figures as the dental row of the same rung: one ladder for every open proposal
+    const twin = P.getPrice(p.id.replace(/^pets-/, "dental-"));
+    assert.deepEqual([p.from, p.dinar, p.unit], [twin.from, twin.dinar, twin.unit], `${p.id} = ${twin.id}`);
+  }
+  assert.deepEqual(
+    P.prices.filter((x) => PETS[x.id]).map((x) => x.name),
+    ["Tailora Core", "Tailora: each further branch", "Tailora care with hosting", "Tailora Voice: each further call flow", "Tailora in Arabic", "Tailora online payments", "Pet parent app in the stores"],
+  );
+  assert.ok(!P.listedPrices.some((x) => PETS[x.id]), "no Tailora row on /pricing until the founder lists it (W10)");
+  assert.equal(F.marketsLine("pets-core"), "INR 1,00,000 · AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500");
+  assert.equal(F.marketsLine("pets-care"), "INR 2,000 · AED, QAR or SAR 500 · KWD 40 · OMR or BHD 50 a month");
+  for (const id of Object.keys(PETS)) {
+    assert.equal(O.PRICE_SECTION[id], "price", id);
+    assert.equal(IT.proposalRowAllowed(P.getPrice(id), TAILORA), true, `${id} on its page`);
+    assert.equal(IT.proposalRowAllowed(P.getPrice(id), "/proposals/dental-clinic-management-software"), false, `${id} never on Odanta's page`);
+    assert.equal(IT.proposalRowAllowed(P.getPrice(id), "/pricing"), false, `${id} never on /pricing`);
+  }
 });

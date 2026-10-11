@@ -38,6 +38,14 @@
  * dental-core and dental-care are listed on /pricing (`listedOn`); the
  * other five print on the proposal alone (`page`). The 21 IT rows print
  * exactly as before.
+ *
+ * The pet care proposal (11 Oct 2026, docs/research/pets-2026-10-11/plan.md
+ * §6): seven more rows after the dental ones for Tailora, the pet care
+ * business system we build on a ready design (pets-core, pets-branch,
+ * pets-care, pets-voice-flow, pets-arabic, pets-paylink, pets-apps), on
+ * Odanta's ladder and with the same dinar figures. Every one prints on the
+ * Tailora proposal alone (`listedOn: "proposal"`) until the founder lists
+ * Tailora on /pricing (plan §11, decision W10).
  */
 import type { ServiceSlug } from "@/content/types";
 
@@ -69,7 +77,14 @@ export type PriceId =
   | "dental-voice-flow"
   | "dental-arabic"
   | "dental-paylink"
-  | "dental-apps";
+  | "dental-apps"
+  | "pets-core"
+  | "pets-branch"
+  | "pets-care"
+  | "pets-voice-flow"
+  | "pets-arabic"
+  | "pets-paylink"
+  | "pets-apps";
 
 /**
  * The markets a price is printed for: India in rupees; the Gulf in one figure across dirhams, Qatari riyals and
@@ -121,6 +136,10 @@ export const PRICE_SOURCE = "Marketlube IT price list, 9 Oct 2026 (pricing deleg
 export const DENTAL_PRICE_SOURCE =
   "Odanta proposal prices, 11 Oct 2026 (docs/research/dental-2026-10-11/plan.md §6; INR 1,00,000 and the 50/50 terms are the founder's, the rest set under his pricing delegation of 8 Oct 2026)";
 
+/** The source line of the pet care proposal's rows (plan §6, 11 Oct 2026: the core and care figures and the 50/50 terms are the founder's build brief; the rest on Odanta's ladder under the same delegation) */
+export const PETS_PRICE_SOURCE =
+  "Tailora proposal prices, 11 Oct 2026 (docs/research/pets-2026-10-11/plan.md §6; INR 1,00,000, INR 2,000 a month and the 50/50 terms are the founder's build brief, the rest on Odanta's ladder under his pricing delegation of 8 Oct 2026)";
+
 /** The options a row may carry beyond its figures: the line under its name, its add-on, and the open proposal's fields */
 type RowOptions = Pick<Price, "detail" | "extra" | "dinar" | "markets" | "listedOn" | "page" | "includesHosting"> & { source?: string };
 
@@ -157,6 +176,8 @@ function row(
 
 /** The open proposal that sells the dental rows (each row's `page`) */
 const ODANTA = "/proposals/dental-clinic-management-software";
+/** The open proposal that sells the pet care rows (each row's `page`) */
+const TAILORA = "/proposals/pet-care-management-software";
 /** Every market: India, the three Gulf currencies of one figure, and the three dinar and rial figures */
 const SEVEN = ["INR", "AED", "QAR", "SAR", "KWD", "OMR", "BHD"] as const;
 /** The six Gulf markets (a row never printed in rupees: Arabic, for Gulf clinics only) */
@@ -362,6 +383,103 @@ export const prices: readonly Price[] = [
     "once",
     "3 to 5 weeks, with store review",
     { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: SEVEN, listedOn: "proposal", page: ODANTA, source: DENTAL_PRICE_SOURCE },
+  ),
+
+  /* the pet care proposal, Tailora (11 Oct 2026, docs/research/pets-2026-10-11/plan.md §6): Odanta's ladder, every row
+     printed on the Tailora proposal alone (`listedOn: "proposal"`) until the founder lists it on /pricing (W10). The
+     country packs, insurance and lab connections are quoted, so they have no row */
+  row(
+    "pets-core",
+    "custom-software-development",
+    "Tailora Core",
+    "a pet care business system on our ready design: one branch, the staff web app and the pet parent app, 3 months of hosting",
+    100000,
+    5000,
+    "once",
+    "within 6 weeks",
+    {
+      detail: "One branch, on our ready design",
+      dinar: { kwd: 400, omr: 500, bhd: 500 },
+      markets: SEVEN,
+      listedOn: "proposal",
+      page: TAILORA,
+      source: PETS_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "pets-branch",
+    "custom-software-development",
+    "Tailora: each further branch",
+    "each further branch: its rooms, kennels, staff, prices, stock and bill numbers, with one record for each pet",
+    25000,
+    1500,
+    "once",
+    "about 1 week",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+  row(
+    "pets-care",
+    "custom-software-development",
+    "Tailora care with hosting",
+    "care and hosting for one pet care business: hosting in your country's region, daily backups of data and photos, security updates and fixes; storage above the quoted allowance at cost",
+    2000,
+    500,
+    "month",
+    "from month 4",
+    {
+      detail: "Hosting included, one business",
+      dinar: { kwd: 40, omr: 50, bhd: 50 },
+      markets: SEVEN,
+      listedOn: "proposal",
+      page: TAILORA,
+      includesHosting: true,
+      source: PETS_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "pets-voice-flow",
+    "ai-automation",
+    "Tailora Voice: each further call flow",
+    "each further call flow (visit confirmations, vaccine reminders, grooming rebooking, boarding pickups, after-surgery check-ins), in the first flow's language",
+    50000,
+    2500,
+    "once",
+    "1 to 2 weeks each",
+    { dinar: { kwd: 200, omr: 250, bhd: 250 }, markets: SEVEN, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+  // its rupee figure is never printed (Arabic is for Gulf businesses; quoted on request in India): GULF6
+  row(
+    "pets-arabic",
+    "custom-software-development",
+    "Tailora in Arabic",
+    "Arabic for staff and pet parents: right-to-left screens, Arabic and English bills, vaccine cards and consent forms, with a native Arabic writer",
+    100000,
+    5000,
+    "once",
+    "3 to 4 weeks",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: GULF6, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+  row(
+    "pets-paylink",
+    "custom-software-development",
+    "Tailora online payments",
+    "pay links, boarding deposits and online payments through one licensed gateway (UPI and cards in India, KNET in Kuwait, cards in the Gulf)",
+    25000,
+    1500,
+    "once",
+    "1 to 2 weeks",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+  row(
+    "pets-apps",
+    "app-development",
+    "Pet parent app in the stores",
+    "the same pet parent app in the App Store and Google Play, from the business's own developer accounts, with notifications",
+    100000,
+    5000,
+    "once",
+    "3 to 5 weeks, with store review",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: SEVEN, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
   ),
 ];
 

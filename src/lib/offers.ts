@@ -91,6 +91,14 @@ export const PRICE_SECTION: Record<PriceId, string> = {
   "dental-arabic": "price",
   "dental-paylink": "price",
   "dental-apps": "price",
+  // the pet care proposal's seven rows (Tailora, 11 Oct 2026): all print on the proposal alone, so each points at its #price
+  "pets-core": "price",
+  "pets-branch": "price",
+  "pets-care": "price",
+  "pets-voice-flow": "price",
+  "pets-arabic": "price",
+  "pets-paylink": "price",
+  "pets-apps": "price",
 };
 
 /** Where an Offer for a row points by default: /pricing's table, or the proposal's #price for a row only it prints */

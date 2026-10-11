@@ -68,6 +68,12 @@ export const DENTAL_PRICE_POSTS = [
   "dental-software-cost-india",
 ];
 
+/**
+ * The pet care posts that print Tailora's prices (docs/research/pets-2026-10-11/plan.md §7): held (dated 2099-01-01)
+ * until the lead releases them; a post with no page yet is skipped as the dental ones were
+ */
+export const PETS_PRICE_POSTS = ["pet-grooming-software-cost-india"];
+
 /** The posts whose "our price" lines the price check reads (IT plan §17.11, item 2): B11, N3, W9, A2, IT1 to IT3, and the dental posts */
 export const PRICE_POSTS = [
   "custom-software-development-cost-india",
@@ -78,17 +84,19 @@ export const PRICE_POSTS = [
   "erp-implementation",
   "odoo-pricing-india",
   ...DENTAL_PRICE_POSTS,
+  ...PETS_PRICE_POSTS,
 ];
 
 /**
  * The open proposals (11 Oct 2026): a ready design offered to any buyer, priced "from" by src/content/prices.ts, so
  * each is a price page. scripts/proposals.test.mjs keeps this list equal to the registry's open slugs
  */
-export const OPEN_PROPOSAL_PATHS = ["/proposals/dental-clinic-management-software"];
+export const OPEN_PROPOSAL_PATHS = ["/proposals/pet-care-management-software", "/proposals/dental-clinic-management-software"];
 
 /** Where a row only an open proposal prints (prices.ts listedOn "proposal") may be quoted: its page, and these posts */
 export const PROPOSAL_ROW_POSTS = {
   "/proposals/dental-clinic-management-software": DENTAL_PRICE_POSTS.map((s) => `/blog/${s}`),
+  "/proposals/pet-care-management-software": PETS_PRICE_POSTS.map((s) => `/blog/${s}`),
 };
 
 /**
