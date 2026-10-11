@@ -89,6 +89,24 @@ const PETS = {
   "pets-paylink": ["custom-software-development", 25000, 1500, "once", "1 to 2 weeks", { kwd: 120, omr: 150, bhd: 150 }, SEVEN, "proposal"],
   "pets-apps": ["app-development", 100000, 5000, "once", "3 to 5 weeks, with store review", { kwd: 400, omr: 500, bhd: 500 }, SEVEN, "proposal"],
 };
+/**
+ * The construction ERP proposal's ten rows (Lintora, 11 Oct 2026, docs/research/construction-2026-10-11/pricing.md §7,
+ * after the pet care rows): the same shape as DENTAL; the core is the founder's from USD 1,500, the rest on Odanta's
+ * ladder or the list's rungs; every one prints on the Lintora proposal alone until the founder releases it (PD13)
+ */
+const LINTORA = "/proposals/construction-erp-software";
+const CONSTRUCTION = {
+  "construction-core": ["erp-development", 140000, 5500, "once", "within 8 weeks", { kwd: 450, omr: 550, bhd: 550 }, SEVEN, "proposal"],
+  "construction-care": ["erp-development", 3000, 500, "month", "from month 4", { kwd: 40, omr: 50, bhd: 50 }, SEVEN, "proposal"],
+  "construction-branch": ["erp-development", 25000, 1500, "once", "about 1 week", { kwd: 120, omr: 150, bhd: 150 }, SEVEN, "proposal"],
+  "construction-company": ["erp-development", 50000, 2500, "once", "1 to 2 weeks", { kwd: 200, omr: 250, bhd: 250 }, SEVEN, "proposal"],
+  "construction-site-view": ["erp-development", 1000, 250, "month", "from the month the site connects", { kwd: 20, omr: 25, bhd: 25 }, SEVEN, "proposal"],
+  "construction-payroll-gcc": ["erp-development", 100000, 5000, "once", "3 to 4 weeks, with a test file at your bank", { kwd: 400, omr: 500, bhd: 500 }, GULF6, "proposal"],
+  "construction-arabic": ["erp-development", 200000, 10000, "once", "4 to 6 weeks", { kwd: 800, omr: 1000, bhd: 1000 }, GULF6, "proposal"],
+  "construction-sales": ["erp-development", 200000, 10000, "once", "4 to 6 weeks", { kwd: 800, omr: 1000, bhd: 1000 }, SEVEN, "proposal"],
+  "construction-paylink": ["erp-development", 25000, 1500, "once", "1 to 2 weeks", { kwd: 120, omr: 150, bhd: 150 }, SEVEN, "proposal"],
+  "construction-apps": ["app-development", 100000, 5000, "once", "3 to 5 weeks, with store review", { kwd: 400, omr: 500, bhd: 500 }, SEVEN, "proposal"],
+};
 /** The existing rows that gain dinar figures only (plan §6.7): their four currencies unchanged */
 const DINAR_ON_LIST_ROWS = {
   "ai-assistant": { kwd: 650, omr: 800, bhd: 800 },
@@ -99,8 +117,16 @@ const DINAR_ON_LIST_ROWS = {
 };
 
 test("prices.ts: the plan's 21 prices, word for word; one Gulf figure in AED, QAR and SAR", () => {
-  assert.equal(P.prices.length, 21 + 7 + 7, "the IT plan's 21 rows, then the dental proposal's 7, then the pet care proposal's 7");
-  assert.deepEqual([...P.PRICE_IDS], [...Object.keys(PLAN), ...Object.keys(DENTAL), ...Object.keys(PETS)], "the plans' ids, in their order");
+  assert.equal(
+    P.prices.length,
+    21 + 7 + 7 + 10,
+    "the IT plan's 21 rows, then the dental proposal's 7, then the pet care proposal's 7, then the construction proposal's 10",
+  );
+  assert.deepEqual(
+    [...P.PRICE_IDS],
+    [...Object.keys(PLAN), ...Object.keys(DENTAL), ...Object.keys(PETS), ...Object.keys(CONSTRUCTION)],
+    "the plans' ids, in their order",
+  );
   for (const p of P.prices.filter((x) => PLAN[x.id])) {
     const [service, inr, gulf, unit, timeline, extra] = PLAN[p.id];
     assert.equal(p.service, service, p.id);
@@ -189,7 +215,11 @@ test("DINAR_RULE: every dinar and rial figure is reproduced from its AED figure,
   assert.deepEqual([...R.steps], [50, 10, 5]);
   assert.equal(R.maxBelow, 0.05);
   const rows = P.prices.filter((p) => p.dinar);
-  assert.equal(rows.length, 5 + 7 + 7, "the five list rows the proposal prints, the seven dental rows and the seven pet care rows");
+  assert.equal(
+    rows.length,
+    5 + 7 + 7 + 10,
+    "the five list rows the proposal prints, the seven dental rows, the seven pet care rows and the ten construction rows",
+  );
   for (const p of rows) {
     const usd = p.from.aed / AED_PER_USD;
     for (const [c, key] of [["KWD", "kwd"], ["OMR", "omr"], ["BHD", "bhd"]]) {
@@ -771,7 +801,11 @@ test("price lint: the exemption is a client's quote only (SafarDesk exempt, the 
   assert.equal(IT.isClientQuotePath("/proposals/dental-clinic-management-software"), false);
   assert.equal(IT.pricePagePath("/proposals/dental-clinic-management-software"), true);
   assert.equal(IT.pricePagePath("/proposals"), false, "the hub prints no prices");
-  assert.deepEqual([...IT.OPEN_PROPOSAL_PATHS], ["/proposals/pet-care-management-software", "/proposals/dental-clinic-management-software"], "Tailora (11 Oct 2026), then Odanta");
+  assert.deepEqual(
+    [...IT.OPEN_PROPOSAL_PATHS],
+    ["/proposals/construction-erp-software", "/proposals/pet-care-management-software", "/proposals/dental-clinic-management-software"],
+    "Lintora and Tailora (11 Oct 2026), then Odanta",
+  );
 });
 
 test("unique facts read the seven currencies' money", () => {
@@ -851,4 +885,94 @@ test("prices.ts: the pet care proposal's 7 rows (Tailora) on Odanta's ladder, al
     assert.equal(IT.proposalRowAllowed(P.getPrice(id), "/proposals/dental-clinic-management-software"), false, `${id} never on Odanta's page`);
     assert.equal(IT.proposalRowAllowed(P.getPrice(id), "/pricing"), false, `${id} never on /pricing`);
   }
+});
+
+/* ———————————————— the construction ERP proposal's prices (Lintora, 11 Oct 2026, docs/research/construction-2026-10-11/pricing.md §7) ———————————————— */
+
+test("prices.ts: the construction ERP proposal's 10 rows (Lintora), all printed on its page alone", () => {
+  const rows = P.prices.filter((x) => CONSTRUCTION[x.id]);
+  assert.equal(rows.length, 10);
+  for (const p of rows) {
+    const [service, inr, gulf, unit, timeline, dinar, markets, listedOn] = CONSTRUCTION[p.id];
+    assert.equal(p.service, service, p.id);
+    assert.deepEqual(p.from, { inr, aed: gulf, qar: gulf, sar: gulf }, p.id);
+    assert.equal(p.unit, unit, p.id);
+    assert.equal(p.timeline, timeline, p.id);
+    assert.deepEqual(p.dinar, dinar, p.id);
+    assert.deepEqual([...p.markets], markets, p.id);
+    assert.equal(p.listedOn, listedOn, p.id);
+    assert.equal(p.page, LINTORA, p.id);
+    assert.equal(p.extra, undefined, p.id);
+    assert.equal(p.includesHosting, p.id === "construction-care" ? true : undefined, p.id);
+    assert.equal(p.source, P.CONSTRUCTION_PRICE_SOURCE, p.id);
+    for (const s of [p.name, p.scope, p.timeline, p.detail ?? ""]) {
+      assert.doesNotMatch(s, /—|\s–\s/, `${p.id}: a dash in "${s}"`);
+      assert.doesNotMatch(s, /\bstudio\b|\bbest\b|\btop\b|#1/i, `${p.id}: "${s}"`);
+    }
+    // DINAR_RULE reproduces every KWD, OMR and BHD figure from the AED figure, unchanged
+    for (const key of ["kwd", "omr", "bhd"]) {
+      assert.equal(p.dinar[key], dinarByRule(p.from.aed, P.DINAR_RULE.usdPegs[key]), `${p.id} ${key}`);
+    }
+  }
+  assert.deepEqual(rows.map((x) => x.id), Object.keys(CONSTRUCTION), "pricing.md §7's order, after the pet care rows");
+  assert.deepEqual(rows.map((x) => x.name), [
+    "Lintora Core",
+    "Lintora care with hosting",
+    "Lintora: each further branch",
+    "Lintora: each further company",
+    "Live site view: each further site",
+    "Gulf payroll pack, one country",
+    "Lintora in Arabic",
+    "Developer sales",
+    "Lintora online payments",
+    "Client app in the stores",
+  ]);
+  assert.ok(!P.listedPrices.some((x) => CONSTRUCTION[x.id]), "no Lintora row on /pricing until the founder releases the page (PD13)");
+  assert.equal(F.marketsLine("construction-core"), "INR 1,40,000 · AED, QAR or SAR 5,500 · KWD 450 · OMR or BHD 550");
+  assert.equal(F.marketsLine("construction-care"), "INR 3,000 · AED, QAR or SAR 500 · KWD 40 · OMR or BHD 50 a month");
+  assert.equal(F.marketsLine("construction-site-view"), "INR 1,000 · AED, QAR or SAR 250 · KWD 20 · OMR or BHD 25 a month");
+  // the Gulf-only rows never print their rupee figure
+  for (const id of ["construction-payroll-gcc", "construction-arabic"]) assert.doesNotMatch(F.marketsLine(id), /INR/, id);
+  for (const id of Object.keys(CONSTRUCTION)) {
+    assert.equal(O.PRICE_SECTION[id], "price", id);
+    assert.equal(IT.proposalRowAllowed(P.getPrice(id), LINTORA), true, `${id} on its page`);
+    assert.equal(IT.proposalRowAllowed(P.getPrice(id), "/blog/construction-erp-cost-india"), true, `${id} on CN1`);
+    assert.equal(IT.proposalRowAllowed(P.getPrice(id), ODANTA), false, `${id} never on Odanta's page`);
+    assert.equal(IT.proposalRowAllowed(P.getPrice(id), TAILORA), false, `${id} never on Tailora's page`);
+    assert.equal(IT.proposalRowAllowed(P.getPrice(id), "/pricing"), false, `${id} never on /pricing`);
+  }
+  assert.deepEqual(IT.CONSTRUCTION_PRICE_POSTS, [
+    "construction-erp-cost-india",
+    "construction-software-kerala",
+    "construction-software-uae",
+    "construction-software-saudi-arabia",
+    "construction-payroll-wps-gcc",
+    "construction-erp-vs-site-app",
+  ]);
+  for (const s of IT.CONSTRUCTION_PRICE_POSTS) assert.ok(IT.PRICE_POSTS.includes(s), `${s} in PRICE_POSTS`);
+  assert.deepEqual(IT.PROPOSAL_ROW_POSTS[LINTORA], IT.CONSTRUCTION_PRICE_POSTS.map((s) => `/blog/${s}`));
+});
+
+test("prices.ts: Lintora's core is the founder's USD 1,500, at the source line's rates (pricing.md §4.1, §4.2)", () => {
+  const src = P.CONSTRUCTION_PRICE_SOURCE;
+  const usd = Number(/from USD ([\d,]+)/.exec(src)?.[1].replace(/,/g, ""));
+  const inrPerUsd = Number(/INR (\d+\.\d+) a dollar/.exec(src)?.[1]);
+  const aedPerUsd = Number(/dirham's (\d+\.\d+) peg/.exec(src)?.[1]);
+  assert.deepEqual([usd, inrPerUsd, aedPerUsd], [1500, 96.7733, AED_PER_USD], "the dollar figure and the two rates the source line names");
+  // round down to the first step that lands within 5% of the exact value, as DINAR_RULE does
+  const byRule = (exact, steps) => {
+    for (const step of steps) {
+      const v = Math.floor(exact / step) * step;
+      if (v >= exact * 0.95) return { v, step };
+    }
+    return undefined;
+  };
+  const core = P.getPrice("construction-core");
+  // rupees: 1,500 × 96.7733 = 1,45,159.95; the 50,000 step (1,00,000) is 31% below, the 10,000 step (1,40,000) 3.55%
+  assert.deepEqual(byRule(usd * inrPerUsd, [50000, 10000, 5000]), { v: 140000, step: 10000 });
+  assert.equal(core.from.inr, 140000);
+  assert.ok(core.from.inr <= usd * inrPerUsd && core.from.inr >= usd * inrPerUsd * 0.95, "INR 1,40,000 is within 5% below USD 1,500");
+  // the one Gulf figure: 1,500 × 3.6725 = 5,508.75; the 1,000 step (5,000) is 9.2% below, the 500 step (5,500) 0.16%
+  assert.deepEqual(byRule(usd * aedPerUsd, [1000, 500]), { v: 5500, step: 500 });
+  assert.equal(core.from.aed, 5500);
 });

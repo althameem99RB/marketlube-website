@@ -74,6 +74,19 @@ export const DENTAL_PRICE_POSTS = [
  */
 export const PETS_PRICE_POSTS = ["pet-grooming-software-cost-india"];
 
+/**
+ * The construction posts that print Lintora's prices (docs/research/construction-2026-10-11/pricing.md §7): CN1 to CN4,
+ * CN6 and CN7 (CN5 and CN8 print no price of ours); a post with no page yet is skipped as the dental ones were
+ */
+export const CONSTRUCTION_PRICE_POSTS = [
+  "construction-erp-cost-india",
+  "construction-software-kerala",
+  "construction-software-uae",
+  "construction-software-saudi-arabia",
+  "construction-payroll-wps-gcc",
+  "construction-erp-vs-site-app",
+];
+
 /** The posts whose "our price" lines the price check reads (IT plan §17.11, item 2): B11, N3, W9, A2, IT1 to IT3, and the dental posts */
 export const PRICE_POSTS = [
   "custom-software-development-cost-india",
@@ -85,18 +98,24 @@ export const PRICE_POSTS = [
   "odoo-pricing-india",
   ...DENTAL_PRICE_POSTS,
   ...PETS_PRICE_POSTS,
+  ...CONSTRUCTION_PRICE_POSTS,
 ];
 
 /**
  * The open proposals (11 Oct 2026): a ready design offered to any buyer, priced "from" by src/content/prices.ts, so
  * each is a price page. scripts/proposals.test.mjs keeps this list equal to the registry's open slugs
  */
-export const OPEN_PROPOSAL_PATHS = ["/proposals/pet-care-management-software", "/proposals/dental-clinic-management-software"];
+export const OPEN_PROPOSAL_PATHS = [
+  "/proposals/construction-erp-software",
+  "/proposals/pet-care-management-software",
+  "/proposals/dental-clinic-management-software",
+];
 
 /** Where a row only an open proposal prints (prices.ts listedOn "proposal") may be quoted: its page, and these posts */
 export const PROPOSAL_ROW_POSTS = {
   "/proposals/dental-clinic-management-software": DENTAL_PRICE_POSTS.map((s) => `/blog/${s}`),
   "/proposals/pet-care-management-software": PETS_PRICE_POSTS.map((s) => `/blog/${s}`),
+  "/proposals/construction-erp-software": CONSTRUCTION_PRICE_POSTS.map((s) => `/blog/${s}`),
 };
 
 /**

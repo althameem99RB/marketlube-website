@@ -46,6 +46,18 @@
  * Odanta's ladder and with the same dinar figures. Every one prints on the
  * Tailora proposal alone (`listedOn: "proposal"`) until the founder lists
  * Tailora on /pricing (plan §11, decision W10).
+ *
+ * The construction ERP proposal (11 Oct 2026, docs/research/construction-
+ * 2026-10-11/pricing.md §7): ten more rows after the pet care ones for
+ * Lintora, the construction ERP we build on a ready design
+ * (construction-core, construction-care, construction-branch,
+ * construction-company, construction-site-view, construction-payroll-gcc,
+ * construction-arabic, construction-sales, construction-paylink,
+ * construction-apps). The core is the founder's from USD 1,500
+ * (INR 1,40,000; AED, QAR or SAR 5,500); the rest sit on Odanta's ladder or
+ * the list's own rungs, with dinar figures by DINAR_RULE. Every one prints
+ * on the Lintora proposal alone (`listedOn: "proposal"`) until the founder
+ * releases the page (pricing.md §8, PD13).
  */
 import type { ServiceSlug } from "@/content/types";
 
@@ -84,7 +96,17 @@ export type PriceId =
   | "pets-voice-flow"
   | "pets-arabic"
   | "pets-paylink"
-  | "pets-apps";
+  | "pets-apps"
+  | "construction-core"
+  | "construction-care"
+  | "construction-branch"
+  | "construction-company"
+  | "construction-site-view"
+  | "construction-payroll-gcc"
+  | "construction-arabic"
+  | "construction-sales"
+  | "construction-paylink"
+  | "construction-apps";
 
 /**
  * The markets a price is printed for: India in rupees; the Gulf in one figure across dirhams, Qatari riyals and
@@ -140,6 +162,10 @@ export const DENTAL_PRICE_SOURCE =
 export const PETS_PRICE_SOURCE =
   "Tailora proposal prices, 11 Oct 2026 (docs/research/pets-2026-10-11/plan.md §6; INR 1,00,000, INR 2,000 a month and the 50/50 terms are the founder's build brief, the rest on Odanta's ladder under his pricing delegation of 8 Oct 2026)";
 
+/** The source line of the construction ERP rows (pricing.md, 11 Oct 2026) */
+export const CONSTRUCTION_PRICE_SOURCE =
+  "Lintora proposal prices, 11 Oct 2026 (docs/research/construction-2026-10-11/pricing.md; the core's from USD 1,500 is the founder's brief, set at FBIL's INR 96.7733 a dollar of 8 Oct 2026 and the dirham's 3.6725 peg; the rest on Odanta's ladder under his pricing delegation of 8 Oct 2026)";
+
 /** The options a row may carry beyond its figures: the line under its name, its add-on, and the open proposal's fields */
 type RowOptions = Pick<Price, "detail" | "extra" | "dinar" | "markets" | "listedOn" | "page" | "includesHosting"> & { source?: string };
 
@@ -178,6 +204,8 @@ function row(
 const ODANTA = "/proposals/dental-clinic-management-software";
 /** The open proposal that sells the pet care rows (each row's `page`) */
 const TAILORA = "/proposals/pet-care-management-software";
+/** The open proposal that sells the construction rows (each row's `page`; seo.md §5.1) */
+const CONSTRUCTION = "/proposals/construction-erp-software";
 /** Every market: India, the three Gulf currencies of one figure, and the three dinar and rial figures */
 const SEVEN = ["INR", "AED", "QAR", "SAR", "KWD", "OMR", "BHD"] as const;
 /** The six Gulf markets (a row never printed in rupees: Arabic, for Gulf clinics only) */
@@ -480,6 +508,138 @@ export const prices: readonly Price[] = [
     "once",
     "3 to 5 weeks, with store review",
     { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: SEVEN, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+
+  /* the construction ERP proposal, Lintora (11 Oct 2026, docs/research/construction-2026-10-11/pricing.md §7): the core
+     is the founder's from USD 1,500, the rest on Odanta's ladder or the list's rungs; every row printed on the Lintora
+     proposal alone (`listedOn: "proposal"`) until the founder releases the page (PD13). The e-invoicing connections,
+     Kuwait's payroll file and hosting inside a Gulf country are quoted, so they have no row */
+  row(
+    "construction-core",
+    "erp-development",
+    "Lintora Core",
+    "a construction ERP on our ready design: one company and office, any number of projects, sites and users, the staff, site and client web apps, live view at one site, 3 months of hosting",
+    140000,
+    5500,
+    "once",
+    "within 8 weeks",
+    {
+      detail: "One company, on our ready design",
+      dinar: { kwd: 450, omr: 550, bhd: 550 },
+      markets: SEVEN,
+      listedOn: "proposal",
+      page: CONSTRUCTION,
+      source: CONSTRUCTION_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "construction-care",
+    "erp-development",
+    "Lintora care with hosting",
+    "care and hosting for one company: hosting in your country's region, daily backups of data and files, security updates and fixes, live view at one site; storage above the quoted allowance at cost",
+    3000,
+    500,
+    "month",
+    "from month 4",
+    {
+      detail: "Hosting included, one company",
+      dinar: { kwd: 40, omr: 50, bhd: 50 },
+      markets: SEVEN,
+      listedOn: "proposal",
+      page: CONSTRUCTION,
+      includesHosting: true,
+      source: CONSTRUCTION_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "construction-branch",
+    "erp-development",
+    "Lintora: each further branch",
+    "each further branch or region: its number series, stores, bank accounts, staff and reports, with one view across branches",
+    25000,
+    1500,
+    "once",
+    "about 1 week",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-company",
+    "erp-development",
+    "Lintora: each further company",
+    "each further company in your group: its own books, tax numbers, letterheads and number series, with shared lists and one login",
+    50000,
+    2500,
+    "once",
+    "1 to 2 weeks",
+    { dinar: { kwd: 200, omr: 250, bhd: 250 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-site-view",
+    "erp-development",
+    "Live site view: each further site",
+    "live view from the site's own cameras for each further active site: on demand, snapshots, time-lapse and a viewing log, up to 8 cameras on one recorder; the relay box at cost",
+    1000,
+    250,
+    "month",
+    "from the month the site connects",
+    { dinar: { kwd: 20, omr: 25, bhd: 25 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  // its rupee figure is never printed (Gulf payroll only; India's statutory payroll is in the core): GULF6
+  row(
+    "construction-payroll-gcc",
+    "erp-development",
+    "Gulf payroll pack, one country",
+    "one Gulf country's payroll: its wage protection salary file, end of service gratuity, leave salary, air tickets and the summer midday window in attendance",
+    100000,
+    5000,
+    "once",
+    "3 to 4 weeks, with a test file at your bank",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: GULF6, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  // its rupee figure is never printed (Arabic is for Gulf companies; quoted on request in India): GULF6
+  row(
+    "construction-arabic",
+    "erp-development",
+    "Lintora in Arabic",
+    "Arabic for staff, site teams and clients: right-to-left screens, Arabic and English quotations, orders, payment certificates and receipts, with a native Arabic writer",
+    200000,
+    10000,
+    "once",
+    "4 to 6 weeks",
+    { dinar: { kwd: 800, omr: 1000, bhd: 1000 }, markets: GULF6, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-sales",
+    "erp-development",
+    "Developer sales",
+    "unit sales for developers: the unit grid, bookings, payment plans, demand letters after each certified stage, buyer ledger, brokers and the buyer portal; RERA reports in India",
+    200000,
+    10000,
+    "once",
+    "4 to 6 weeks",
+    { dinar: { kwd: 800, omr: 1000, bhd: 1000 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-paylink",
+    "erp-development",
+    "Lintora online payments",
+    "pay links and online payments for client bills through one licensed gateway (UPI and cards in India, KNET in Kuwait, cards in the Gulf)",
+    25000,
+    1500,
+    "once",
+    "1 to 2 weeks",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-apps",
+    "app-development",
+    "Client app in the stores",
+    "the same client app in the App Store and Google Play, from the company's own developer accounts, with notifications",
+    100000,
+    5000,
+    "once",
+    "3 to 5 weeks, with store review",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
   ),
 ];
 

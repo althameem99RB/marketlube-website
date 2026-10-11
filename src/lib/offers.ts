@@ -99,6 +99,17 @@ export const PRICE_SECTION: Record<PriceId, string> = {
   "pets-arabic": "price",
   "pets-paylink": "price",
   "pets-apps": "price",
+  // the construction ERP proposal's ten rows (Lintora, 11 Oct 2026): all print on the proposal alone, so each points at its #price
+  "construction-core": "price",
+  "construction-care": "price",
+  "construction-branch": "price",
+  "construction-company": "price",
+  "construction-site-view": "price",
+  "construction-payroll-gcc": "price",
+  "construction-arabic": "price",
+  "construction-sales": "price",
+  "construction-paylink": "price",
+  "construction-apps": "price",
 };
 
 /** Where an Offer for a row points by default: /pricing's table, or the proposal's #price for a row only it prints */
