@@ -81,9 +81,8 @@ Each ad set needs a daily budget of about your cost per result × 50 ÷ 7, as ou
 
 1. **The counting rules.** A result is Meta's count under the ad set's [attribution setting](https://www.facebook.com/business/help/460276478298895): for website conversions, a link click within 1 or 7 days, a view within 1 day or another engagement within 1 day. Meta warns that results can't be compared across ad sets with different attribution models.
 2. **The spread behind an average.** Clarix's lead-form ads launched in February cost ₹120 an enquiry, and those launched in May ₹374 (Meta's count, on the ads that brought enquiries in; the months come from each ad's name, so they're approximate). The season's ₹262 describes neither, so compare like with like.
-3. **Results that aren't the same thing.** For [Drillshore Academy](/case-studies/drillshore-academy), a training institute in Kochi, course enquiries from its Meta ads cost ₹47 each and its own placement-drive job applications ₹5.67 each (Meta's count, on the campaigns that brought each in, to 4 Oct 2026). Added together they would describe neither, so keep each result in its own column.
-4. **A lead isn't a buyer.** Cost per qualified lead and cost per sale come from your CRM, which is the referee.
-5. **Opportunity score isn't performance.** Meta's [opportunity score](https://www.facebook.com/business/help/804913634782260) reflects the recommendations you've applied; Meta says to "judge performance based on your business goals".
+3. **A lead isn't a buyer.** Cost per qualified lead and cost per sale come from your CRM, which is the referee.
+4. **Opportunity score isn't performance.** Meta's [opportunity score](https://www.facebook.com/business/help/804913634782260) reflects the recommendations you've applied; Meta says to "judge performance based on your business goals".
 
 ## The 30-point checklist
 

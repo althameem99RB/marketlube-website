@@ -2,8 +2,6 @@
  * Crawlable pagination — real <a href> links (page 1 = /blog, then
  * /blog/page/2 …), prev/next with rel hints, aria-current on the page in
  * view. Plain type on a hairline; renders nothing for a single page.
- * Phones (below sm): only the page in view and its two neighbours show, so
- * the row fits 360 px; every page link stays in the HTML (push 24b).
  */
 import Link from "next/link";
 import { cn } from "@/lib/cn";
@@ -14,9 +12,6 @@ export function Pagination({ page, total, className }: { page: number; total: nu
   if (total <= 1) return null;
   const pages = Array.from({ length: total }, (_, i) => i + 1);
   const edge = "group/p inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium";
-  // phones (below sm): the page in view and its two neighbours show (three 44 px targets), so the row fits 360 px beside "Newer" and "Older"; every page link stays in the HTML for crawlers (push 24a reviewers, 10 Oct 2026)
-  const lo = Math.max(1, Math.min(page - 1, total - 2));
-  const hi = Math.min(total, lo + 2);
 
   return (
     <nav aria-label="Blog pages" className={cn("flex items-center justify-between gap-3", className)}>
@@ -40,7 +35,7 @@ export function Pagination({ page, total, className }: { page: number; total: nu
 
       <ol className="flex items-center gap-1">
         {pages.map((n) => (
-          <li key={n} className={n < lo || n > hi ? "max-sm:hidden" : undefined}>
+          <li key={n}>
             <Link
               href={pageHref(n)}
               aria-current={n === page ? "page" : undefined}

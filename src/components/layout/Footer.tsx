@@ -30,7 +30,7 @@ import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
 import { cityPages } from "@/content/city-pages";
-import { cityPageIndexable, industryIndexable, locationIndexable, serviceIndexable } from "@/lib/gates";
+import { cityPageIndexable, industryIndexable, serviceIndexable } from "@/lib/gates";
 import { IS_LIVE } from "@/lib/env";
 import { FooterFoldFallback } from "./FooterFoldFallback";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -160,8 +160,7 @@ export function Footer() {
               title="Markets"
               links={[
                 { href: "/", label: "Calicut (head office)" },
-                // market pages only while their gate holds (SpiderWorks plan 24b-2, D53k): Kochi, Qatar and Riyadh return by themselves
-                ...locations.filter(locationIndexable).map((l) => ({ href: `/${l.slug}`, label: l.city })),
+                ...locations.map((l) => ({ href: `/${l.slug}`, label: l.city })),
                 // city-service pages (the Calicut web page), only while their proof gate holds
                 ...cityPages.filter(cityPageIndexable).map((c) => ({ href: `/${c.slug}`, label: c.navLabel })),
               ]}

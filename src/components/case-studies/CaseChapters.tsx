@@ -450,30 +450,36 @@ function SoloChapter({ c, color }: { c: CaseChapter; color: string }) {
 }
 
 /**
- * A chapter's text link (e.g. VONA → the Xale case study), or a few in a row (Xale's product videos:
- * the page that plays them and V1, push 24b), under its copy; an https link opens in a new tab. A link
- * to a blog post that is not public yet (isHeldPost) is left out until its day (the row is only its
- * link): the page's daily regeneration brings it in.
+ * A chapter's one text link (e.g. VONA → the Xale case study), under its copy; an https link opens
+ * in a new tab. A link to a blog post that is not public yet (isHeldPost) is left out until its day
+ * (the row is only its link): the page's daily regeneration brings it in.
  */
 function ChapterLink({ c }: { c: CaseChapter }) {
-  const links = (c.link ? [c.link].flat() : []).filter((l) => !isHeldPost(l.href));
-  if (!links.length) return null;
-  const cls = cn(s.hover, "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-fg");
+  if (!c.link || isHeldPost(c.link.href)) return null;
+  if (/^https?:/.test(c.link.href)) {
+    return (
+      <p className="mt-5 md:mt-6">
+        <a
+          href={c.link.href}
+          target="_blank"
+          rel="noopener"
+          className={cn(s.hover, "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-fg")}
+        >
+          <span className={s.name}>{c.link.label}</span>
+          <ArrowUpRight aria-hidden className={cn(s.nudge, "size-4 shrink-0")} />
+        </a>
+      </p>
+    );
+  }
   return (
-    <p className="mt-5 flex flex-wrap gap-x-6 md:mt-6">
-      {links.map((l) =>
-        /^https?:/.test(l.href) ? (
-          <a key={l.href} href={l.href} target="_blank" rel="noopener" className={cls}>
-            <span className={s.name}>{l.label}</span>
-            <ArrowUpRight aria-hidden className={cn(s.nudge, "size-4 shrink-0")} />
-          </a>
-        ) : (
-          <Link key={l.href} href={l.href} className={cls}>
-            <span className={s.name}>{l.label}</span>
-            <ArrowRight aria-hidden className={cn(s.nudge, "size-4 shrink-0")} />
-          </Link>
-        ),
-      )}
+    <p className="mt-5 md:mt-6">
+      <Link
+        href={c.link.href}
+        className={cn(s.hover, "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-fg")}
+      >
+        <span className={s.name}>{c.link.label}</span>
+        <ArrowRight aria-hidden className={cn(s.nudge, "size-4 shrink-0")} />
+      </Link>
     </p>
   );
 }

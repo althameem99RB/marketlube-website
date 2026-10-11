@@ -2,7 +2,7 @@
 title: "Click-to-WhatsApp Ads: The Complete 2026 Guide"
 description: "How click-to-WhatsApp ads work in 2026: set-up, creative, Meta's per-message pricing, the free window of up to 7 days, and what to do once the chat opens."
 date: "2026-09-29"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): VONA School of Design's enquiries in one CRM, as our team reports, as proof of the follow-up rule
+updated: "2026-10-10" # RELEASE_DAY (push 24a): Meta's free entry point window corrected to "up to 7 days" (read 10 Oct 2026)
 category: "performance-marketing"
 tags: ["whatsapp", "click-to-whatsapp", "meta-ads", "lead-generation", "kerala", "uae"]
 keyword: "click to whatsapp ads"
@@ -128,8 +128,6 @@ If an AI assistant will send the first replies, read [what Meta allows for AI ch
 
 If your enquiries already scatter across staff phones, read our guide to [running sales through a WhatsApp CRM](/blog/whatsapp-crm-guide) before you scale spend.
 
-The same rule held in our 45-day Meta sprint for [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut: every enquiry from the ads went into Xale, the CRM built by the team behind Marketlube, with an owner, a stage and a next follow-up, and our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend.
-
 ## How do you measure click-to-WhatsApp ads properly?
 
 Ads Manager reports "messaging conversations started". That is not a lead: many chats are a single "Hi" that never answers your reply. Track a proper funnel instead:
@@ -181,4 +179,3 @@ Click-to-WhatsApp ads work when the ad, the first reply and the CRM behind them 
 
 - 2026-10-04: Messaging costs updated for Meta's 1 October 2026 change (service replies charged after 1,000 free a month per business number, utility templates charged inside the service window) and for Meta Business Agent replies, billed by the token even inside the free entry point window.
 - 2026-10-10: The free entry point window corrected: Meta's pricing page (updated 30 September 2026, read 10 October 2026) says it "may remain open for up to 7 days" from your reply, not 72 hours, and that the window opens only for chats started in WhatsApp's Android or iOS app.
-- 2026-10-11: Added our 45-day Meta sprint for VONA School of Design as an example of the follow-up rule: every enquiry from the ads went into one CRM, Xale, with an owner, a stage and a next follow-up (50+ admissions from ₹1.5 lakh of Meta ad spend, as our team reports).

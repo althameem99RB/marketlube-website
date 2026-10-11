@@ -1,0 +1,1277 @@
+/*
+ * Odanta screen 10, the patient app (phone.tsx): the layout of each tab on the
+ * 390 x 844 phone canvas, every length in design pixels (var(--odpx), set by
+ * OdantaRoot canvas="phone"). The kit (dental.module.css) owns the tokens, the
+ * phone shell (status bar, band, bottom tabs), the buttons, chips and switches;
+ * this file only places them. No font-family here: Outfit comes from the root.
+ *
+ * The canvas: the band (status bar 52, the clinic row 34, the title row 32,
+ * paddings) ends at y 142; the body runs to y 764; the bottom tabs take the
+ * last 80. Each tab's body fits that box with no scrolling, so the tour, print
+ * and the viewer show the same picture.
+ */
+
+/* ———————————————— The header on the band ———————————————— */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 12);
+}
+.clinicRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 10);
+  height: calc(var(--odpx) * 34);
+}
+/* The clinic's own logo: a plain tooth on a white tile (never Odanta's mark) */
+.logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--odpx) * 34);
+  height: calc(var(--odpx) * 34);
+  border: calc(var(--odpx) * 1) solid var(--od-line-strong);
+  border-radius: calc(var(--odpx) * 11);
+  background: var(--od-card);
+  color: var(--od-ink);
+}
+.logo svg {
+  width: calc(var(--odpx) * 21);
+  height: calc(var(--odpx) * 21);
+}
+.logoL {
+  width: calc(var(--odpx) * 42);
+  height: calc(var(--odpx) * 42);
+  border-radius: calc(var(--odpx) * 13);
+}
+.logoL svg {
+  width: calc(var(--odpx) * 26);
+  height: calc(var(--odpx) * 26);
+}
+.clinicText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.clinicName {
+  font-size: calc(var(--odpx) * 14.5);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+.clinicPlace {
+  font-size: calc(var(--odpx) * 11.5);
+  line-height: 1.25;
+  color: var(--od-ink-2);
+  white-space: nowrap;
+}
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 8);
+  height: calc(var(--odpx) * 32);
+}
+.titleStage {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+}
+.title {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: calc(var(--odpx) * 26);
+  font-weight: 600;
+  line-height: calc(var(--odpx) * 32);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.me {
+  display: inline-grid;
+  flex: none;
+  border-radius: 50%;
+}
+/* Book a visit: who the visit is for, and the badge, under the centred title */
+.forRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--odpx) * 10);
+  height: calc(var(--odpx) * 30);
+}
+.forWho {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 8);
+  height: calc(var(--odpx) * 30);
+  padding: 0 calc(var(--odpx) * 10) 0 calc(var(--odpx) * 3);
+  border-radius: 999px;
+  background: var(--od-card);
+  font-size: calc(var(--odpx) * 12.5);
+  font-weight: 500;
+}
+.forWho svg {
+  width: calc(var(--odpx) * 14);
+  height: calc(var(--odpx) * 14);
+  color: var(--od-ink-2);
+}
+
+/* ———————————————— The body: one layer per tab (two while the tour crossfades) ———————————————— */
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 12);
+  padding: calc(var(--odpx) * 12) calc(var(--odpx) * 16);
+}
+
+/* ———————————————— Cards ———————————————— */
+
+.card {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+  padding: calc(var(--odpx) * 14) calc(var(--odpx) * 16);
+  border-radius: calc(var(--odpx) * 24);
+  background: var(--od-card);
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--odpx) * 10);
+  min-height: calc(var(--odpx) * 24);
+}
+.cardTitle {
+  font-size: calc(var(--odpx) * 15);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+.cardSub {
+  margin-top: calc(var(--odpx) * 1);
+  font-size: calc(var(--odpx) * 11.5);
+  line-height: 1.3;
+  color: var(--od-ink-3);
+}
+.muted {
+  color: var(--od-ink-3);
+}
+.small {
+  font-size: calc(var(--odpx) * 11.5);
+  line-height: 1.3;
+  color: var(--od-ink-3);
+}
+.iconTile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--odpx) * 36);
+  height: calc(var(--odpx) * 36);
+  border-radius: calc(var(--odpx) * 12);
+  background: var(--od-peri-100);
+  color: var(--od-peri-800);
+}
+[data-theme="dark"] .iconTile {
+  background: #29285D;
+  color: #DBDFFE;
+}
+.iconTile svg {
+  width: calc(var(--odpx) * 18);
+  height: calc(var(--odpx) * 18);
+}
+.headText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.headLeft {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 10);
+  min-width: 0;
+}
+.hair {
+  height: calc(var(--odpx) * 1);
+  margin: calc(var(--odpx) * 10) 0;
+  background: var(--od-line);
+}
+
+/* ———————————————— Home: the next visit (ref-1's big date block) ———————————————— */
+
+.next {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  padding: calc(var(--odpx) * 15) calc(var(--odpx) * 16) calc(var(--odpx) * 16);
+  border-radius: calc(var(--odpx) * 28);
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+}
+.nextTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--odpx) * 24);
+}
+.nextLabel {
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+}
+.whiteChip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 5);
+  height: calc(var(--odpx) * 24);
+  padding: 0 calc(var(--odpx) * 10);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--od-charcoal);
+  font-size: calc(var(--odpx) * 11.5);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.whiteChip svg {
+  width: calc(var(--odpx) * 12);
+  height: calc(var(--odpx) * 12);
+}
+.nextDate {
+  margin-top: calc(var(--odpx) * 6);
+  font-size: calc(var(--odpx) * 44);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: proportional-nums;
+}
+.nextLine {
+  margin-top: calc(var(--odpx) * 8);
+  font-size: calc(var(--odpx) * 13.5);
+  font-weight: 500;
+  line-height: calc(var(--odpx) * 18);
+  white-space: nowrap;
+}
+.nextActions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+  gap: calc(var(--odpx) * 8);
+  margin-top: calc(var(--odpx) * 14);
+}
+.pressed {
+  transform: scale(0.95);
+}
+.confirmed {
+  pointer-events: none;
+}
+
+/* ———————————————— Home: the treatment steps ———————————————— */
+
+.stepsWrap {
+  position: relative;
+  margin-top: calc(var(--odpx) * 10);
+}
+.stepLine {
+  position: absolute;
+  top: calc(var(--odpx) * 13);
+  height: calc(var(--odpx) * 2);
+  border-radius: 999px;
+}
+.stepLineDone {
+  left: calc(100% / 6);
+  width: calc(100% / 3);
+  background: var(--od-mint-500);
+}
+.stepLineNext {
+  left: 50%;
+  width: calc(100% / 3);
+  height: 0;
+  border-top: calc(var(--odpx) * 2) dashed var(--od-slate-300);
+  border-radius: 0;
+}
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.stepDisc {
+  display: grid;
+  place-items: center;
+  width: calc(var(--odpx) * 28);
+  height: calc(var(--odpx) * 28);
+  border-radius: 50%;
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+  color: var(--od-charcoal);
+}
+.stepDisc svg {
+  width: calc(var(--odpx) * 15);
+  height: calc(var(--odpx) * 15);
+}
+.stepDone {
+  background: var(--od-mint);
+}
+.stepNext {
+  background: var(--od-periwinkle);
+  box-shadow: 0 0 0 calc(var(--odpx) * 4) var(--od-peri-100);
+}
+.stepLabel {
+  margin-top: calc(var(--odpx) * 8);
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+  line-height: calc(var(--odpx) * 16);
+}
+.stepWhen {
+  margin-top: calc(var(--odpx) * 2);
+  font-size: calc(var(--odpx) * 11.5);
+  line-height: calc(var(--odpx) * 14);
+  color: var(--od-ink-3);
+}
+.lab {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 10);
+  margin-top: calc(var(--odpx) * 10);
+  padding: calc(var(--odpx) * 8) calc(var(--odpx) * 12) calc(var(--odpx) * 8) calc(var(--odpx) * 8);
+  border-radius: calc(var(--odpx) * 16);
+  background: var(--od-card-sunk);
+  font-size: calc(var(--odpx) * 12.5);
+  font-weight: 500;
+  line-height: calc(var(--odpx) * 16);
+}
+.labIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--odpx) * 28);
+  height: calc(var(--odpx) * 28);
+  border-radius: 50%;
+  background: var(--od-card);
+  color: var(--od-ink-2);
+}
+.labIcon svg {
+  width: calc(var(--odpx) * 15);
+  height: calc(var(--odpx) * 15);
+}
+
+/* ———————————————— Home: the balance, the quick tiles ———————————————— */
+
+.balance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: calc(var(--odpx) * 14);
+  padding: calc(var(--odpx) * 12) calc(var(--odpx) * 16) calc(var(--odpx) * 13);
+}
+.balLabel {
+  font-size: calc(var(--odpx) * 12);
+  line-height: calc(var(--odpx) * 15);
+  color: var(--od-ink-3);
+}
+.balAmount {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--odpx) * 6);
+  margin-top: calc(var(--odpx) * 1);
+  line-height: calc(var(--odpx) * 30);
+  white-space: nowrap;
+}
+.balFig {
+  font-size: calc(var(--odpx) * 24);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.balDue {
+  font-size: calc(var(--odpx) * 13.5);
+  font-weight: 500;
+  color: var(--od-ink-2);
+}
+.bar {
+  position: relative;
+  display: block;
+  height: calc(var(--odpx) * 6);
+  margin-top: calc(var(--odpx) * 7);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--od-slate-100);
+}
+.bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--od-mint-500);
+}
+.barL {
+  height: calc(var(--odpx) * 10);
+}
+.balNote {
+  margin-top: calc(var(--odpx) * 5);
+  font-size: calc(var(--odpx) * 11.5);
+  line-height: calc(var(--odpx) * 14);
+  color: var(--od-ink-3);
+}
+.payBtn {
+  min-width: calc(var(--odpx) * 84);
+}
+.tiles {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(var(--odpx) * 5);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+  min-width: 0;
+  padding: calc(var(--odpx) * 9) calc(var(--odpx) * 2) calc(var(--odpx) * 7);
+  border-radius: calc(var(--odpx) * 18);
+  background: var(--od-card);
+  text-align: center;
+}
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--odpx) * 36);
+  height: calc(var(--odpx) * 36);
+  border-radius: 50%;
+  background: var(--od-peri-100);
+  color: var(--od-charcoal);
+}
+.tileIcon svg {
+  width: calc(var(--odpx) * 18);
+  height: calc(var(--odpx) * 18);
+}
+.tileIconStrong {
+  background: var(--od-btn);
+  color: var(--od-on-btn);
+}
+.tileLabel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: calc(var(--odpx) * 26);
+  /* "Prescriptions" ran edge to edge of its tile at 10.5 */
+  font-size: calc(var(--odpx) * 10);
+  font-weight: 500;
+  line-height: calc(var(--odpx) * 13);
+  letter-spacing: -0.012em;
+}
+
+/* ———————————————— Visits ———————————————— */
+
+.upRow {
+  display: flex;
+  align-items: stretch;
+  gap: calc(var(--odpx) * 14);
+  margin-top: calc(var(--odpx) * 12);
+}
+.dateTile {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--odpx) * 76);
+  height: calc(var(--odpx) * 86);
+  border-radius: calc(var(--odpx) * 20);
+  background: var(--od-peri-100);
+  color: var(--od-charcoal);
+}
+.dateMon {
+  font-size: calc(var(--odpx) * 12);
+  font-weight: 600;
+  color: var(--od-peri-800);
+}
+.dateDay {
+  font-size: calc(var(--odpx) * 34);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: proportional-nums;
+}
+.dateDow {
+  font-size: calc(var(--odpx) * 12);
+  color: var(--od-ink-2);
+}
+.upText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.upWhat {
+  font-size: calc(var(--odpx) * 17);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.upLine {
+  margin-top: calc(var(--odpx) * 3);
+  font-size: calc(var(--odpx) * 13);
+  line-height: 1.3;
+  color: var(--od-ink-2);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--odpx) * 6);
+  margin-top: calc(var(--odpx) * 8);
+}
+.twoBtns {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: calc(var(--odpx) * 8);
+  margin-top: calc(var(--odpx) * 14);
+}
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--odpx) * 8);
+}
+.tlRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 44) calc(var(--odpx) * 20) minmax(0, 1fr);
+  align-items: start;
+  min-height: calc(var(--odpx) * 54);
+}
+.tlDate {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--odpx) * 2);
+}
+.tlDay {
+  font-size: calc(var(--odpx) * 16);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.tlMon {
+  font-size: calc(var(--odpx) * 11);
+  color: var(--od-ink-3);
+}
+.tlRail {
+  position: relative;
+  align-self: stretch;
+}
+.tlRail::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - var(--odpx) * 1);
+  top: calc(var(--odpx) * 16);
+  bottom: calc(var(--odpx) * -2);
+  width: calc(var(--odpx) * 2);
+  background: var(--od-line);
+}
+.tlRow:last-child .tlRail::before {
+  display: none;
+}
+.tlDot {
+  position: absolute;
+  left: calc(50% - var(--odpx) * 5);
+  top: calc(var(--odpx) * 5);
+  width: calc(var(--odpx) * 10);
+  height: calc(var(--odpx) * 10);
+  border-radius: 50%;
+  background: var(--slot-mark, var(--od-slate-400));
+}
+.tlBody {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 2);
+  padding: calc(var(--odpx) * 1) 0 calc(var(--odpx) * 10) calc(var(--odpx) * 4);
+}
+.tlWhat {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 8);
+  font-size: calc(var(--odpx) * 14);
+  font-weight: 600;
+  line-height: calc(var(--odpx) * 18);
+}
+.tlBy {
+  font-size: calc(var(--odpx) * 12);
+  line-height: calc(var(--odpx) * 15);
+  color: var(--od-ink-3);
+}
+.linkChip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 4);
+  height: calc(var(--odpx) * 22);
+  padding: 0 calc(var(--odpx) * 9) 0 calc(var(--odpx) * 7);
+  border: calc(var(--odpx) * 1) solid var(--od-line-strong);
+  border-radius: 999px;
+  background: var(--od-card);
+  color: var(--od-link);
+  font-size: calc(var(--odpx) * 11);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.linkChip svg {
+  width: calc(var(--odpx) * 12);
+  height: calc(var(--odpx) * 12);
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 12);
+  min-width: 0;
+}
+.personText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.personName {
+  font-size: calc(var(--odpx) * 14);
+  font-weight: 600;
+  line-height: calc(var(--odpx) * 18);
+}
+.personSub {
+  font-size: calc(var(--odpx) * 12);
+  line-height: calc(var(--odpx) * 15);
+  color: var(--od-ink-3);
+}
+
+/* ———————————————— Bills ———————————————— */
+
+.billBig {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--odpx) * 8);
+  margin-top: calc(var(--odpx) * 2);
+}
+.billFig {
+  font-size: calc(var(--odpx) * 40);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.billDue {
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 500;
+  color: var(--od-ink-2);
+}
+.barRow {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(var(--odpx) * 6);
+  font-size: calc(var(--odpx) * 12);
+  line-height: calc(var(--odpx) * 15);
+  color: var(--od-ink-3);
+}
+.paidWord {
+  font-weight: 600;
+  color: var(--od-good-ink);
+}
+.payNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--odpx) * 6);
+  /* clear of the tour's ring on Pay balance (it sits 5.5 outside the button) */
+  margin-top: calc(var(--odpx) * 11);
+  font-size: calc(var(--odpx) * 11.5);
+  line-height: calc(var(--odpx) * 14);
+  color: var(--od-ink-3);
+}
+.payNote svg {
+  width: calc(var(--odpx) * 13);
+  height: calc(var(--odpx) * 13);
+}
+.lines {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--odpx) * 6);
+}
+.line {
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 46) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: calc(var(--odpx) * 8);
+  min-height: calc(var(--odpx) * 40);
+  border-bottom: calc(var(--odpx) * 1) solid var(--od-line);
+}
+.line:last-child {
+  border-bottom: 0;
+}
+.lineDate {
+  font-size: calc(var(--odpx) * 12);
+  font-weight: 500;
+  color: var(--od-ink-2);
+}
+.lineWhat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lineMain {
+  overflow: hidden;
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 500;
+  line-height: calc(var(--odpx) * 16);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lineSub {
+  overflow: hidden;
+  font-size: calc(var(--odpx) * 11);
+  line-height: calc(var(--odpx) * 14);
+  color: var(--od-ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lineAmt {
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.subHead {
+  margin-top: calc(var(--odpx) * 10);
+  font-size: calc(var(--odpx) * 11.5);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--od-ink-2);
+}
+.receiptEnd {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 8);
+}
+.pdfChip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 4);
+  height: calc(var(--odpx) * 26);
+  padding: 0 calc(var(--odpx) * 9) 0 calc(var(--odpx) * 7);
+  border: calc(var(--odpx) * 1) solid var(--od-line-strong);
+  border-radius: 999px;
+  background: var(--od-card);
+  font-size: calc(var(--odpx) * 11);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pdfChip svg {
+  width: calc(var(--odpx) * 12);
+  height: calc(var(--odpx) * 12);
+}
+.foot {
+  margin-top: calc(var(--odpx) * 8);
+  font-size: calc(var(--odpx) * 11);
+  line-height: calc(var(--odpx) * 14);
+  color: var(--od-ink-3);
+}
+
+/* ———————————————— Records: the medicine card (ref-2) and the documents ———————————————— */
+
+.rx {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+  padding: calc(var(--odpx) * 14) calc(var(--odpx) * 16) calc(var(--odpx) * 16);
+  border-radius: calc(var(--odpx) * 24);
+  background: var(--od-card);
+  color: var(--od-ink);
+}
+.strip {
+  display: grid;
+  place-items: center;
+  height: calc(var(--odpx) * 62);
+  margin-top: calc(var(--odpx) * 12);
+  border-radius: calc(var(--odpx) * 16);
+  background: var(--od-peri-50);
+}
+[data-theme="dark"] .strip {
+  background: #23233A;
+}
+.strip svg {
+  width: calc(var(--odpx) * 280);
+  height: calc(var(--odpx) * 56);
+}
+.meds {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 8);
+  margin-top: calc(var(--odpx) * 12);
+}
+.med {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 6);
+}
+.med + .med {
+  padding-top: calc(var(--odpx) * 8);
+  border-top: calc(var(--odpx) * 1) solid var(--od-line);
+}
+.medName {
+  font-size: calc(var(--odpx) * 16);
+  font-weight: 600;
+  line-height: calc(var(--odpx) * 20);
+  letter-spacing: -0.005em;
+}
+.medForm {
+  font-weight: 400;
+  color: var(--od-ink-2);
+}
+.medRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+}
+.dose {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--odpx) * 24);
+  padding: 0 calc(var(--odpx) * 10);
+  border-radius: 999px;
+  background: var(--od-peri-100);
+  color: var(--od-peri-800);
+  font-size: calc(var(--odpx) * 12);
+  font-weight: 600;
+  white-space: nowrap;
+}
+[data-theme="dark"] .dose {
+  background: #29285D;
+  color: #DBDFFE;
+}
+.advice {
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 16) minmax(0, 1fr);
+  column-gap: calc(var(--odpx) * 9);
+  margin-top: calc(var(--odpx) * 12);
+  padding: calc(var(--odpx) * 9) calc(var(--odpx) * 12);
+  border-radius: calc(var(--odpx) * 16);
+  background: var(--od-card-sunk);
+  font-size: calc(var(--odpx) * 12.5);
+  line-height: calc(var(--odpx) * 16);
+}
+.advice svg {
+  width: calc(var(--odpx) * 16);
+  height: calc(var(--odpx) * 16);
+  margin-top: calc(var(--odpx) * 1);
+  color: var(--od-ink-2);
+}
+.adviceBy {
+  font-weight: 600;
+}
+.langRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--odpx) * 8);
+  margin-top: calc(var(--odpx) * 10);
+}
+.langLabel {
+  font-size: calc(var(--odpx) * 11.5);
+  color: var(--od-ink-3);
+}
+/* English · മലയാളം: a two-part label (no Malayalam text this release) */
+.seg {
+  display: inline-flex;
+  flex: none;
+  padding: calc(var(--odpx) * 3);
+  border-radius: 999px;
+  background: var(--od-line);
+}
+.segItem {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--odpx) * 24);
+  padding: 0 calc(var(--odpx) * 11);
+  border-radius: 999px;
+  color: var(--od-ink-2);
+  font-size: calc(var(--odpx) * 12);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.segOn {
+  background: var(--od-card);
+  box-shadow: 0 0 0 calc(var(--odpx) * 1) var(--od-line-strong);
+  color: var(--od-ink);
+  font-weight: 600;
+}
+.rxActions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--odpx) * 8);
+  margin-top: calc(var(--odpx) * 12);
+}
+.docs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--odpx) * 8);
+  margin-top: calc(var(--odpx) * 10);
+}
+.doc {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 6);
+  min-width: 0;
+  padding: calc(var(--odpx) * 8) calc(var(--odpx) * 8) calc(var(--odpx) * 9);
+  border-radius: calc(var(--odpx) * 16);
+  background: var(--od-card-sunk);
+}
+.docThumb {
+  display: grid;
+  place-items: center;
+  height: calc(var(--odpx) * 30);
+  border-radius: calc(var(--odpx) * 10);
+  background: var(--od-card);
+  color: var(--od-ink-2);
+}
+.docThumb svg {
+  width: calc(var(--odpx) * 18);
+  height: calc(var(--odpx) * 18);
+}
+/* the X-ray is a drawn placeholder: a dashed slate tile with an image icon, never a picture */
+.docXray {
+  border: calc(var(--odpx) * 1) dashed var(--od-slate-400);
+  background: var(--od-slate-100);
+}
+.docName {
+  font-size: calc(var(--odpx) * 11.5);
+  font-weight: 600;
+  line-height: calc(var(--odpx) * 14);
+}
+.docMeta {
+  font-size: calc(var(--odpx) * 10.5);
+  line-height: calc(var(--odpx) * 13);
+  color: var(--od-ink-3);
+}
+
+/* the printed prescription (MedicineCard variant="sheet") */
+.sheet {
+  padding: calc(var(--odpx) * 22) calc(var(--odpx) * 22) calc(var(--odpx) * 20);
+  border: calc(var(--odpx) * 1) solid var(--od-line-strong);
+}
+.letter {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 12);
+  padding-bottom: calc(var(--odpx) * 14);
+  border-bottom: calc(var(--odpx) * 1) solid var(--od-line);
+}
+.letterName {
+  font-size: calc(var(--odpx) * 17);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.patientBox {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 3);
+  margin-top: calc(var(--odpx) * 14);
+  padding: calc(var(--odpx) * 10) calc(var(--odpx) * 12);
+  border-radius: calc(var(--odpx) * 14);
+  background: var(--od-card-sunk);
+  font-size: calc(var(--odpx) * 12);
+  line-height: calc(var(--odpx) * 16);
+}
+.patientName {
+  font-size: calc(var(--odpx) * 14);
+  font-weight: 600;
+}
+.allergyInk {
+  font-weight: 600;
+  color: var(--od-crit-ink);
+}
+.rxMark {
+  margin-top: calc(var(--odpx) * 14);
+  font-size: calc(var(--odpx) * 20);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.signRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--odpx) * 12);
+  margin-top: calc(var(--odpx) * 16);
+  padding-top: calc(var(--odpx) * 12);
+  border-top: calc(var(--odpx) * 1) solid var(--od-line);
+  font-size: calc(var(--odpx) * 11.5);
+  line-height: calc(var(--odpx) * 15);
+  color: var(--od-ink-3);
+}
+.signName {
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+  color: var(--od-ink);
+}
+
+/* ———————————————— Profile ———————————————— */
+
+.setRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 10);
+  min-height: calc(var(--odpx) * 38);
+}
+.setRow + .setRow {
+  border-top: calc(var(--odpx) * 1) solid var(--od-line);
+}
+.setIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--odpx) * 28);
+  height: calc(var(--odpx) * 28);
+  border-radius: calc(var(--odpx) * 9);
+  background: var(--od-card-sunk);
+  color: var(--od-ink-2);
+}
+.setIcon svg {
+  width: calc(var(--odpx) * 15);
+  height: calc(var(--odpx) * 15);
+}
+.setText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.setLabel {
+  font-size: calc(var(--odpx) * 13.5);
+  font-weight: 500;
+  line-height: calc(var(--odpx) * 17);
+}
+.setSub {
+  font-size: calc(var(--odpx) * 11);
+  line-height: calc(var(--odpx) * 14);
+  color: var(--od-ink-3);
+}
+.setChevron {
+  width: calc(var(--odpx) * 16);
+  height: calc(var(--odpx) * 16);
+  color: var(--od-slate-500);
+}
+.rowBtn {
+  width: 100%;
+  text-align: left;
+}
+.setRows {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--odpx) * 4);
+}
+.inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--odpx) * 10);
+}
+
+/* ———————————————— Book a visit ———————————————— */
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--odpx) * 8);
+  margin-top: calc(var(--odpx) * 10);
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+  height: calc(var(--odpx) * 34);
+  padding: 0 calc(var(--odpx) * 14);
+  border: calc(var(--odpx) * 1) solid var(--od-line-strong);
+  border-radius: 999px;
+  background: var(--od-card);
+  color: var(--od-ink);
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.choice svg {
+  width: calc(var(--odpx) * 14);
+  height: calc(var(--odpx) * 14);
+}
+.choiceOn {
+  border-color: transparent;
+  background: var(--od-btn);
+  color: var(--od-on-btn);
+  font-weight: 600;
+}
+.choiceS {
+  height: calc(var(--odpx) * 30);
+  padding: 0 calc(var(--odpx) * 12);
+  font-size: calc(var(--odpx) * 12.5);
+}
+.choiceUrgent {
+  border-color: var(--od-warn);
+  background: var(--od-warn-bg);
+  color: var(--od-warn-ink);
+}
+.choiceUrgentOn {
+  border-color: transparent;
+  background: var(--od-warn-ink);
+  color: #ffffff;
+}
+.weekWrap {
+  margin-top: calc(var(--odpx) * 10);
+}
+.legendLine {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+  font-size: calc(var(--odpx) * 11);
+  color: var(--od-ink-3);
+}
+.legendDot {
+  width: calc(var(--odpx) * 5);
+  height: calc(var(--odpx) * 5);
+  border-radius: 50%;
+  background: var(--od-peri-500);
+}
+.callBox {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 6);
+  padding: calc(var(--odpx) * 14) calc(var(--odpx) * 16);
+  border-radius: calc(var(--odpx) * 24);
+  background: var(--od-warn-bg);
+  color: var(--od-warn-ink);
+}
+.callTitle {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 8);
+  font-size: calc(var(--odpx) * 17);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.callTitle svg {
+  width: calc(var(--odpx) * 18);
+  height: calc(var(--odpx) * 18);
+}
+.callNumber {
+  font-size: calc(var(--odpx) * 22);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--od-charcoal);
+}
+.callText {
+  font-size: calc(var(--odpx) * 12.5);
+  line-height: calc(var(--odpx) * 17);
+}
+.actionSlot {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  height: calc(var(--odpx) * 56);
+}
+.requested {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: calc(var(--odpx) * 10);
+  padding: 0 calc(var(--odpx) * 16);
+  border-radius: calc(var(--odpx) * 20);
+  background: var(--od-mint-100);
+  color: var(--od-good-ink);
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+  line-height: calc(var(--odpx) * 17);
+}
+[data-theme="dark"] .requested {
+  background: #023C07;
+  color: #C1F0BF;
+}
+.requested svg {
+  flex: none;
+  width: calc(var(--odpx) * 20);
+  height: calc(var(--odpx) * 20);
+}
+.bigBtn {
+  width: 100%;
+  height: 100%;
+}
+
+/* ———————————————— The UPI QR sheet ———————————————— */
+
+.scrim {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 calc(var(--odpx) * 10) calc(var(--odpx) * 10);
+  background: rgb(42 42 42 / 0.32);
+}
+.sheetCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--odpx) * 10);
+  padding: calc(var(--odpx) * 12) calc(var(--odpx) * 20) calc(var(--odpx) * 22);
+  border-radius: calc(var(--odpx) * 28);
+  background: var(--od-card);
+  box-shadow: var(--od-float);
+  text-align: center;
+}
+.grab {
+  width: calc(var(--odpx) * 40);
+  height: calc(var(--odpx) * 5);
+  border-radius: 999px;
+  background: var(--od-line-strong);
+}
+.sheetTitle {
+  font-size: calc(var(--odpx) * 17);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.sheetAmount {
+  font-size: calc(var(--odpx) * 34);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.qr {
+  display: grid;
+  place-items: center;
+  width: calc(var(--odpx) * 196);
+  height: calc(var(--odpx) * 196);
+  padding: calc(var(--odpx) * 12);
+  border: calc(var(--odpx) * 1) solid var(--od-line-strong);
+  border-radius: calc(var(--odpx) * 20);
+  background: #ffffff;
+}
+.qr svg {
+  width: 100%;
+  height: 100%;
+}
+.sheetBtns {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  margin-top: calc(var(--odpx) * 4);
+}

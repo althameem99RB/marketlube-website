@@ -57,6 +57,20 @@ export type { NavIndustry, NavMarket, NavPreviews, NavRecent, NavService } from 
 
 type SheetSub = "services" | "industries" | "markets";
 
+/**
+ * The GCC / India money pages (src/content/locations.ts slugs). Kept here
+ * as a slim list so the client header doesn't pull the location copy into
+ * its bundle; layout.tsx may pass `markets` instead.
+ */
+const MARKETS: NavMarket[] = [
+  { href: "/digital-marketing-agency-kerala", label: "Kerala" },
+  { href: "/digital-marketing-agency-kochi", label: "Kochi" },
+  { href: "/digital-marketing-agency-dubai", label: "Dubai" },
+  { href: "/digital-marketing-agency-gcc", label: "GCC" },
+  { href: "/digital-marketing-agency-riyadh", label: "Riyadh" },
+  { href: "/digital-marketing-agency-qatar", label: "Qatar" },
+];
+
 type NavItem = { href: string; label: string; menu?: MenuKey };
 
 /**
@@ -134,19 +148,13 @@ function loadNavData(): Promise<NavData | null> {
 export function Header({
   services,
   industries,
-  markets,
+  markets = MARKETS,
   previews,
   recent = [],
 }: {
   services: NavService[];
   industries: NavIndustry[];
-  /**
-   * The GCC / India money pages, as slim rows so the client header doesn't pull the location copy into its
-   * bundle. layout.tsx passes only the market pages that pass their gate (SpiderWorks plan 24b-2, D53k), so a page
-   * held out of Google never shows in the menu or the phone sheet. Required, with no list of its own here (push
-   * 24b verify round 2): a fallback kept the held pages' addresses in the client JS though nothing showed them.
-   */
-  markets: NavMarket[];
+  markets?: NavMarket[];
   /** The mega menu's real-work previews; by default fetched on first intent (loadNavData) */
   previews?: NavPreviews;
   /** The phone sheet's "Recent work" rail; by default fetched on first intent */

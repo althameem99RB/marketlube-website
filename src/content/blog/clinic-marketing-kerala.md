@@ -2,7 +2,7 @@
 title: "Clinic Marketing in Kerala: More Bookings, Ethically"
 description: "How Kerala clinics can win more appointments within medical advertising rules: Google Business Profile, genuine reviews, doctor-led content and search ads."
 date: "2026-09-29"
-updated: "2026-10-10" # RELEASE_DAY (push 24a): the healthcare page no longer linked (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
+updated: "2026-10-11" # RELEASE_DAY (Odanta, DN1): one sentence linking the Kerala dental software guide (CONTENT-AUTHORING §6, with its changelog line); move with the guide if the release slips
 category: "playbooks"
 tags: ["healthcare", "clinic-marketing", "kerala", "local-seo", "google-ads"]
 keyword: "clinic marketing kerala"
@@ -30,7 +30,7 @@ Four sets of rules apply: medical ethics rules, Kerala's clinical establishment 
 
 Dentists and AYUSH practitioners answer to their own councils' codes, which set similar limits.
 
-**Kerala's clinical establishment law.** Section 39 of the Kerala Clinical Establishments (Registration and Regulation) Act, 2018 requires clinical establishments to display the fee and package rates for each service in Malayalam and English, and bars charging more than the displayed rate. In November 2025 the Kerala High Court upheld the Act, in a case brought by hospital and doctors' associations, and directed establishments to publish service and rate information at reception and [on their websites](https://www.barandbench.com/news/litigation/hospitals-must-display-services-rates-at-reception-website-kerala-high-court-upholds-clinical-establishments-act). Orders like this can be refined on appeal, so check the current position with your association; a clear rate page is good practice either way.
+**Kerala's clinical establishment law.** Section 39 of the Kerala Clinical Establishments (Registration and Regulation) Act, 2018 requires clinical establishments to display the fee and package rates for each service in Malayalam and English, and bars charging more than the displayed rate. In November 2025 the Kerala High Court upheld the Act, in a case brought by hospital and doctors' associations, and directed establishments to publish service and rate information at reception and [on their websites](https://www.barandbench.com/news/litigation/hospitals-must-display-services-rates-at-reception-website-kerala-high-court-upholds-clinical-establishments-act). Orders like this can be refined on appeal, so check the current position with your association; a clear rate page is good practice either way. For dental clinics, our guide to [dental clinic software in Kerala](/blog/dental-clinic-software-kerala) shows how these rules shape the software behind the rate list.
 
 **Other laws.** The Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954 bars adverts for remedies claiming to treat or cure the conditions on its schedule, which include diabetes and cancer. The PC-PNDT Act prohibits any advertisement about pre-natal sex determination.
 
@@ -167,3 +167,4 @@ Clinics that grow steadily in Kerala do the unglamorous things well: accurate Go
 ## Changelog
 
 - 2026-10-10: The opening no longer links our healthcare industry page; the advice is unchanged.
+- 2026-10-11: Added a link to our guide on dental clinic software in Kerala.

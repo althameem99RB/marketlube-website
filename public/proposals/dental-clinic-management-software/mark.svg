@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Odanta">
+  <title>Odanta</title>
+  <path fill="#9BA0FC" d="M36 14H46C52 14 54 25 60 25C66 25 68 14 74 14H84A24 24 0 0 1 108 38V42A24 24 0 0 1 84 66H36A24 24 0 0 1 12 42V38A24 24 0 0 1 36 14Z"/>
+  <rect fill="#A1E79F" x="22" y="72" width="30" height="42" rx="15"/>
+  <rect fill="#A1E79F" x="68" y="72" width="30" height="42" rx="15"/>
+</svg>

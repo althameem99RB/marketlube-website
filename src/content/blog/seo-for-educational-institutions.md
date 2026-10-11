@@ -2,7 +2,7 @@
 title: "SEO for Educational Institutions: Lessons From Clarix"
 description: "SEO for educational institutions: the pages, structured data and local listings that win course searches, and how Clarix reached #2 on Google in Kerala."
 date: "2026-10-07"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): a course-page SEO consultation with Althameem Ali linked from the close
+updated: "2026-10-09" # RELEASE_DAY (push 23): the coaching guidelines' reach corrected
 category: "seo-and-ai-search"
 tags: ["seo", "education", "colleges", "schools", "structured-data", "kerala"]
 keyword: "seo for educational institutions"
@@ -167,9 +167,8 @@ If families search in Malayalam for your courses, yes, written by a Malayalam sp
 
 ## Build the pages before the season
 
-The colleges that rank in May built their pages in the quiet months: a course page for every programme, fees in plain text, a calendar that is updated every year, a verified profile for every campus and claims that would survive an ASCI complaint. If you want help mapping your courses to the searches families actually type, [tell us about your institution](/contact), or see [how we ran SEO, the website and lead generation for Clarix](/case-studies/clarix). To talk it through first, book [a course-page SEO consultation with Althameem Ali](/people/althameem-ali#topic-seo), our co-founder.
+The colleges that rank in May built their pages in the quiet months: a course page for every programme, fees in plain text, a calendar that is updated every year, a verified profile for every campus and claims that would survive an ASCI complaint. If you want help mapping your courses to the searches families actually type, [tell us about your institution](/contact), or see [how we ran SEO, the website and lead generation for Clarix](/case-studies/clarix).
 
 ## Changelog
 
 - 2026-10-09: Corrected the reach of the consumer authority's 2024 coaching guidelines: they apply to anyone engaged in coaching, tuition included, not only to centres with more than fifty students (that number only defines a "coaching centre"), as its press release says.
-- 2026-10-11: The closing paragraph now offers a course-page SEO consultation with our co-founder, Althameem Ali.

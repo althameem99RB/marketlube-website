@@ -2,7 +2,6 @@
 title: "WhatsApp AI Chatbots for Business: What Meta Allows"
 description: "What Meta allows for WhatsApp AI chatbots in 2026: the AI Providers rule, Meta's own agent, costs since 1 October, hand-offs and the India and Gulf data rules."
 date: "2026-10-07"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the AI automation cost guide linked from the cost section (SpiderWorks plan 24b-13)
 category: "crm-and-automation"
 tags: ["whatsapp", "ai-chatbot", "whatsapp-business-api", "meta", "crm", "kerala", "uae"]
 keyword: "whatsapp ai chatbot for business"
@@ -90,7 +89,7 @@ Three costs stack up: Meta's message charges, the AI model, and the software aro
 - **Meta's charges changed on 1 October 2026.** Service messages, the free-form replies a bot or a person sends, are now charged per message after a free tier of 1,000 a month for each business phone number, according to [Meta's WhatsApp Business FAQ](https://whatsappbusiness.com/resources/faq). Meta's [notes on service message pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages) set each market's service rate at its utility and authentication rate. Meta's INR rate card effective 1 October 2026 charges ₹0.115 per service message to an Indian number, ₹1.1509 to a UAE number and ₹0.7834 to a Saudi number, plus GST.
 - **Ads that click to WhatsApp open a free entry point window** when you reply within 24 hours, and inside it marketing, utility, authentication and service messages are all free. The [click-to-WhatsApp ads guide](/blog/click-to-whatsapp-ads-guide) explains how to use it.
 - **Meta Business Agent is priced by tokens on the API:** $2 per million tokens, which Meta says typically works out at 20,000 to 25,000 tokens and about 4 to 5 US cents a message, about ₹3.84 to ₹4.80 at ₹95.99 to the dollar (the FBIL rate for 1 October 2026 on the [Reserve Bank of India's website](https://www.rbi.org.in/)). These messages are charged even inside the free entry point window.
-- **A custom assistant pays its model provider by usage,** plus your provider's or CRM's software fee and the build. Our [AI automation cost guide](/blog/ai-automation-cost-india) lists what sellers in India charge for that build and its upkeep.
+- **A custom assistant pays its model provider by usage,** plus your provider's or CRM's software fee and the build.
 
 For scale, 5,000 bot replies a month to Indian numbers cost Meta's delivery charge of about ₹460 plus GST (4,000 messages after the free tier, at ₹0.115). The same 5,000 replies from Meta Business Agent would be roughly ₹19,000 to ₹24,000 at Meta's own per-message estimate. That gap is the budget a custom assistant's model costs have to fit inside. Our [WhatsApp CRM guide](/blog/whatsapp-crm-guide) holds the full pricing explainer, and the [LLM integration guide](/blog/llm-integration-guide) works through model costs.
 
@@ -154,7 +153,3 @@ Not for Meta's own agent, which runs inside the WhatsApp Business app for eligib
 ## What to do next
 
 List your last hundred WhatsApp enquiries by type and mark which ones a bot could have answered from facts you already publish. That tells you whether a menu bot, Meta's agent or a custom assistant fits. If you want help deciding, [send us a few sample chats](/contact) and we will tell you honestly which route suits your volume. If AI in your wider sales process is the bigger question, start with our guide to [AI in CRM](/blog/ai-in-crm).
-
-## Changelog
-
-- 2026-10-11: Linked our AI automation cost guide from "What does a WhatsApp AI chatbot cost?", for what a custom assistant's build and upkeep cost.

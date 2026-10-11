@@ -5,18 +5,17 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PERF_LITE_SCRIPT } from "@/components/motion/perf";
 import { OffscreenPause } from "@/components/motion/OffscreenPause";
 import { FilmViewerHost } from "@/components/film/FilmViewerHost";
-import { Header, type NavIndustry, type NavMarket, type NavService } from "@/components/layout/Header";
+import { Header, type NavIndustry, type NavService } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppPill } from "@/components/layout/WhatsAppPill";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/analytics/Analytics";
 import { siteGraph, SITE_URL } from "@/lib/seo";
 import { IS_LIVE } from "@/lib/env";
-import { industryIndexable, locationIndexable, serviceIndexable } from "@/lib/gates";
+import { serviceIndexable } from "@/lib/gates";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
-import { locations } from "@/content/locations";
 import "./globals.css";
 // Global on purpose (r3-D-1): CSS that almost every route uses, kept out of CSS modules so
 // Turbopack does not merge every page's module CSS into one render-blocking file
@@ -93,11 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   // Slim nav payloads — the client header never ships full content data.
   // Gated services (app development until 2 shipped apps, BRIEF A11) stay out of the nav.
   const navServices: NavService[] = services.filter(serviceIndexable).map(({ slug, name, pillar }) => ({ slug, name, pillar }));
-  // Industries and markets held out of Google stay out of the menus and the phone sheet too, and return by
-  // themselves the day they pass their gate (SpiderWorks plan 24b-2, D53k; the location city names label the
-  // markets, and the header keeps no list of its own)
-  const navIndustries: NavIndustry[] = industries.filter((i) => industryIndexable(i.slug)).map(({ slug, name }) => ({ slug, name }));
-  const navMarkets: NavMarket[] = locations.filter(locationIndexable).map((l) => ({ href: `/${l.slug}`, label: l.city }));
+  const navIndustries: NavIndustry[] = industries.map(({ slug, name }) => ({ slug, name }));
   // The menus' real work is not in the page: the header fetches /nav-previews.json on the first
   // menu intent (src/app/nav-previews.json/route.ts)
 
@@ -128,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={siteGraph()} />
         <MotionProvider>
           <SmoothScroll>
-            <Header services={navServices} industries={navIndustries} markets={navMarkets} />
+            <Header services={navServices} industries={navIndustries} />
             <main id="main">{children}</main>
             <Footer />
             <WhatsAppPill />

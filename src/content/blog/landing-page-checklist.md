@@ -2,7 +2,7 @@
 title: "Landing Page Checklist: Turn Ad Clicks Into Leads"
 description: "A 25-point landing page optimisation checklist for lead ads: message match, a 2.5-second load, WhatsApp and forms, K-RERA rules and India's dark pattern rules."
 date: "2026-10-07"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the resort direct bookings guide linked from the resorts and travel row (SpiderWorks plan 24b-13)
+updated: "2026-10-10" # RELEASE_DAY (push 24a): the opening says we build websites for Calicut businesses too, with a link
 category: "performance-marketing"
 tags: ["landing-pages", "conversion-rate", "lead-generation", "core-web-vitals", "kerala"]
 keyword: "landing page optimization checklist"
@@ -64,7 +64,7 @@ Offer the one your sales team can answer fastest, make it the main button, and k
 | Admissions, coaching, study abroad | Short form with one qualifying question | Counsellors call back in order; you need course and intake | WhatsApp |
 | Property and interiors | WhatsApp | Buyers want floor plans, prices and a site visit date; NRIs prefer chat | Short form |
 | Clinics and hospitals | Call during OP hours, booking form after hours | Patients want a slot now | WhatsApp for directions and timings |
-| [Resorts and travel](/blog/resort-direct-bookings-kerala) | WhatsApp | Dates, rates and availability are a conversation | Booking engine link |
+| Resorts and travel | WhatsApp | Dates, rates and availability are a conversation | Booking engine link |
 | B2B services | Form | Buyers need a quote and share it internally | Call |
 
 Whichever you choose, three details matter in Kerala:
@@ -178,4 +178,3 @@ Most pages fail on two or three of these points, not twenty. If you want us to r
 
 - 2026-10-09: Corrected the reach of the consumer authority's 2024 coaching guidelines: they apply to anyone engaged in coaching, tuition included, not only to coaching centres with more than 50 students (that number only defines a "coaching centre"), as its press release says.
 - 2026-10-10: The opening now says we also build websites for Calicut businesses, with a link to that page.
-- 2026-10-11: Linked our guide to direct bookings for Kerala resorts from the resorts and travel row.

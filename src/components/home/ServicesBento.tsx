@@ -1,7 +1,6 @@
 /**
  * Home services — "<N> disciplines. One team." (art direction v3); N is
- * spelled out from the service pages that pass their gate (serviceIndexable;
- * push 24b, 24b-2), so adding a service updates the heading.
+ * spelled out from services.length, so adding a service updates the heading.
  * An editorial bento per pillar: a flat colour block carries the pillar word
  * (lime "grow", tangerine "brand", cyan "build", like the hero's word
  * tiles), followed by one tile per service with a caption under each (name,
@@ -41,7 +40,6 @@ import { MotionControl } from "@/components/work-slider/MotionGroup";
 import { FRESH_DAYS, daysBetween, freshLead, serviceSlides, siteProps, sites, slides, toClient, today, type WorkSlide } from "@/lib/work-slides";
 import { Segmented } from "@/components/ui/Segmented";
 import { services } from "@/content/services";
-import { serviceIndexable } from "@/lib/gates";
 import { pillars, type PillarKey } from "@/content/site";
 import type { ServiceSlug } from "@/content/types";
 import { numberWord } from "@/components/home/format";
@@ -108,9 +106,7 @@ const BUILD_NINE: Partial<Record<ServiceSlug, Span>> = {
   "app-development": { cls: "md:col-span-2 xl:col-span-3", md: 2, xl: 3 },
   "it-support": { cls: "md:col-span-2 xl:col-span-3", md: 2, xl: 3 },
 };
-/** The service pages that may be indexed (SpiderWorks plan 24b-2, D53k): only these get a tile and the count (all 17 today) */
-const LISTED = services.filter(serviceIndexable);
-const HAS_ERP = LISTED.some((sv) => sv.slug === "erp-development");
+const HAS_ERP = services.some((sv) => sv.slug === "erp-development");
 const spanOf = (slug: ServiceSlug): Span => (HAS_ERP ? BUILD_NINE[slug] : undefined) ?? SPAN[slug];
 const XL_COL = 92; // (1280 − 11 × 16) / 12
 
@@ -176,9 +172,9 @@ function bentoFeeds(): Partial<Record<ServiceSlug, TileFeed>> {
 export function ServicesBento() {
   const keys = Object.keys(pillars) as PillarKey[];
   const bands = keys
-    .map((key) => ({ key, items: services.filter((sv) => sv.pillar === key && serviceIndexable(sv)) }))
+    .map((key) => ({ key, items: services.filter((sv) => sv.pillar === key) }))
     .filter((b) => b.items.length);
-  const word = LISTED.length > 3 ? countWord(LISTED.length) : "";
+  const word = services.length > 3 ? countWord(services.length) : "";
   const feeds = bentoFeeds();
 
   return (
@@ -305,7 +301,7 @@ export function ServicesBento() {
         <div className={s.endRow}>
           {/* Phones: the way on to every service, after the one band in view */}
           <Link href="/services" className={cn(s.allLink, s.allLinkEnd)}>
-            All {LISTED.length} services
+            All {services.length} services
             <ArrowRight aria-hidden strokeWidth={1.75} />
           </Link>
           <MotionControl label="the work in these services" className={s.endCtrl} />

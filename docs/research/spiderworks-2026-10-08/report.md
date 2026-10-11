@@ -1,7 +1,5 @@
 # SpiderWorks: how they rank, and what Marketlube does next
 
-> **Read the audit first** (`actions/audit.md`, 8 Oct 2026): it corrects nine of this report's claims and finds one unsupported. Don't reuse "19.5 for the pillar", "126 pages", "18 linked pages", "25 titles" or "K109".
-
 **For the founder. 8 Oct 2026, about 16:30 IST.** Written by the strategist of the SpiderWorks study, then checked by a critic at about 18:30 IST (every change is marked "Critic:"; the copy before review is `recovery/report-pre-critic-1830.md`). It draws on:
 - the four research files in `scratchpad/spiderworks/` (`architecture.md`, `authority.md`, `footprint.md`, `content.md`)
 - our rules (`docs/SEO-PRACTICES.md`)

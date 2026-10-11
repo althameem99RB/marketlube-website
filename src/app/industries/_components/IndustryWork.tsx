@@ -10,9 +10,7 @@
  *     build (clientSitePictures: The Healthy Sugar Company's WooCommerce
  *     store), is a flat block in its accent with its name and what we made
  *     (<NameBlock>), never that site.
- * Captions under each frame: title, the one-line tagline (then a project's
- * `disclosure`: The Healthy Sugar Company's partner line, 24b-6), a quiet
- * meta line.
+ * Captions under each frame: title, the one-line tagline, a quiet meta line.
  * A real cover that shows a website we built (the stores, Xale's and
  * Clarix's ranking pages, the Skymark design; src/lib/live-stills.ts)
  * carries a LiveSlot beside its zooming picture: the site scrolls over the
@@ -134,8 +132,6 @@ export function IndustryWork({
                 />
               </div>
               <p className="mt-1 max-w-[46ch] text-[0.9375rem] leading-relaxed text-fg-2">{p.tagline}</p>
-              {/* a project's own line under its card (HSC's partner disclosure, 24b-6) */}
-              {p.disclosure && <p className="mt-1 max-w-[46ch] text-[0.8125rem] leading-snug text-fg-3">{p.disclosure}</p>}
               <p className="mt-2 text-[0.8125rem] text-fg-3">{meta}</p>
             </Link>
         );

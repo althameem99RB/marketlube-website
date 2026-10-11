@@ -12,8 +12,7 @@
  * the picture. A piece the script has not sampled yet keeps the frame's own colour.
  */
 import { services } from "@/content/services";
-import type { IndustrySlug } from "@/content/types";
-import { industryIndexable, serviceIndexable } from "@/lib/gates";
+import { serviceIndexable } from "@/lib/gates";
 import { navPreviews, recentWork } from "@/lib/work-slides";
 import { WHOLE_OVER, type NavSlide } from "@/components/layout/navTypes";
 import mats from "@/components/layout/nav-preview-colors.json";
@@ -33,11 +32,5 @@ function withMat(row: NavSlide): NavSlide {
 export function GET() {
   // the nav's services: gated ones stay out (app development until 2 shipped apps, BRIEF A11)
   const previews = navPreviews(services.filter(serviceIndexable).map((sv) => sv.slug));
-  // and only the industries the menus list: a held industry page never rides in this file either (SpiderWorks plan
-  // 24b-2, D53k; push 24b verify round 1 found the healthcare and jewellery word cards here). The menus look up the
-  // gated rows only.
-  const industries = Object.fromEntries(
-    Object.entries(previews.industries).filter(([slug]) => industryIndexable(slug as IndustrySlug)),
-  );
-  return Response.json({ previews: { ...previews, industries, slides: previews.slides.map(withMat) }, recent: recentWork() });
+  return Response.json({ previews: { ...previews, slides: previews.slides.map(withMat) }, recent: recentWork() });
 }

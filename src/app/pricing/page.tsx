@@ -22,7 +22,15 @@
  * billed separately, and two FAQs (the tax answer informational; "anything
  * cheaper?" a pitch, no markup).
  *
- * Schema: WebPage with an OfferCatalog of every price in all four
+ * The dental proposal (11 Oct 2026, docs/research/dental-2026-10-11/plan.md
+ * §6.7, C10): two of Odanta's rows, "Odanta Core" and "Odanta care with
+ * hosting", sit in the CRM and ERP table in the same four currencies, each
+ * name linking the proposal (PriceTable links a row whose price has a
+ * `page`); the proposal's other rows, and every dinar and rial figure,
+ * print on the proposal alone. The section's proof line stays Xale and
+ * ReelsBuddy: a proposal is never proof.
+ *
+ * Schema: WebPage with an OfferCatalog of every price it lists in all four
  * currencies (src/lib/offers.ts), BreadcrumbList via the crumbs; FAQPage
  * only when two answers are informational (one is, so none). No Product,
  * no rating. Server-rendered, no client JavaScript of its own. A guide not
@@ -149,9 +157,16 @@ const SECTIONS: Section[] = [
     id: "crm-and-erp",
     h2: "What are our CRM and ERP prices?",
     lead: { text: "A CRM starts with your lead sources; an ERP with the module that costs you most, then grows a module at a time." },
-    ids: ["crm-focused", "crm-whatsapp", "erp-first", "erp-module", "erp-suite", "docs-auto"],
-    caption: "Starting prices for CRMs, ERPs and the quotation and invoice module, before tax",
-    saudiNote: ["crm-focused", "crm-whatsapp", "erp-first", "erp-module", "erp-suite", "docs-auto"],
+    // Odanta, the dental clinic system in our proposal: a ready design that no clinic runs yet (the honesty line, C4)
+    notes: [
+      {
+        text: "Odanta is the dental clinic software in our proposal: a ready design we build for your clinic. No clinic runs it yet.",
+        links: [{ text: "our proposal", href: "/proposals/dental-clinic-management-software" }],
+      },
+    ],
+    ids: ["crm-focused", "crm-whatsapp", "erp-first", "erp-module", "erp-suite", "docs-auto", "dental-core", "dental-care"],
+    caption: "Starting prices for CRMs, ERPs, the quotation and invoice module and Odanta, our dental clinic software, before tax",
+    saudiNote: ["crm-focused", "crm-whatsapp", "erp-first", "erp-module", "erp-suite", "docs-auto", "dental-core"],
     proof: {
       text: "Xale CRM, built by the team behind Marketlube, and the ERP ReelsBuddy runs on.",
       links: [

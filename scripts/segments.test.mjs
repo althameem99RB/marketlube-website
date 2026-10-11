@@ -3,9 +3,7 @@
  * (src/lib/gates.ts), the entries (src/content/industries/segments.ts), the
  * multi-link rules (src/lib/linked-text.ts) and the SEO lint's island,
  * overlap and h2-family checks (scripts/lib/buyer-lint.mjs), each shown to
- * pass on the real content and to fail when it should. Since push 24b
- * (SpiderWorks plan 24b-3, D53d) also the city gates: our own products and
- * ownStake projects never count.
+ * pass on the real content and to fail when it should.
  *   node scripts/segments.test.mjs
  *   node --experimental-strip-types --test scripts/segments.test.mjs
  * (On a Node that doesn't strip types by default, the first form runs
@@ -377,47 +375,4 @@ test("h2-family on the real copy: the hub, the study abroad page and every educa
   const fam = BL.h2Family(members);
   assert.deepEqual(fam.fails, [], JSON.stringify(fam.fails));
   assert.ok(fam.worst <= BL.H2_LIMIT);
-});
-
-/* ———————————————— push 24b (SpiderWorks plan 24b-3, D53d): our own ventures never count toward a city gate ———————————————— */
-
-const { getCityPage } = await load("content/city-pages.ts");
-const { realProjects } = await load("content/projects/real.ts");
-const { locations } = await load("content/locations.ts");
-
-test("city gates: the Calicut web page counts its four client studies; Xale, ReelsBuddy and ownStake projects never count", () => {
-  const calicut = getCityPage("web-design-company-calicut");
-  assert.ok(calicut, "the Calicut web design page exists");
-  assert.deepEqual(
-    G.cityPageProof(calicut).map((r) => r.caseStudy).sort(),
-    ["clarix", "hiline-developers", "luxart-builders", "skymark-education"],
-  );
-  assert.equal(G.cityPageIndexable(calicut), true, "the page stays indexable");
-
-  // a copy whose rows name our two products, each listing the page's service, with a Malabar place: none counts
-  for (const slug of ["xale", "reelsbuddy"]) {
-    const cs = getCaseStudy(slug);
-    assert.equal(cs.kind, "Product", `${slug} is one of our own products`);
-    assert.ok(cs.services.includes(calicut.service), `${slug} lists ${calicut.service}, so only its kind keeps it out`);
-  }
-  const ours = {
-    ...calicut,
-    proof: [
-      { ...calicut.proof[0], caseStudy: "xale", place: "Kozhikode, Kerala" },
-      { ...calicut.proof[1], caseStudy: "reelsbuddy", place: "Calicut (Kozhikode)" },
-    ],
-  };
-  assert.equal(G.cityPageProof(ours).length, 0);
-
-  // The Healthy Sugar Company (a co-founder's stake) and Xale's /work row (our venture) carry ownStake, so neither
-  // ever counts toward localProof, even once its client location is verified
-  for (const slug of ["healthy-sugar-company-ecommerce", "xale-crm-seo"]) {
-    const p = realProjects.find((x) => x.slug === slug);
-    assert.ok(p, `${slug} is a real project row`);
-    assert.equal(p.ownStake, true, `${slug} carries ownStake`);
-    assert.equal(G.countsTowardLocalGate({ ...p, locationVerified: true }), false, `${slug} never counts`);
-    assert.equal(G.hasVerifiedLocation({ ...p, locationVerified: true }), true, "only the flag keeps it out");
-  }
-  const kochi = locations.find((l) => l.slug === "digital-marketing-agency-kochi");
-  assert.ok(G.localProof(kochi).every((p) => !p.ownStake), "localProof for Kochi never returns HSC");
 });

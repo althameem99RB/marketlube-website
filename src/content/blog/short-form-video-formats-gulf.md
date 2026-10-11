@@ -2,7 +2,7 @@
 title: "Short-Form Video Formats That Sell in the Gulf"
 description: "Nine short-form video formats that sell in the UAE and Saudi Arabia, with example hooks, language tips and why Gulf ads wear out faster than Indian ones."
 date: "2026-09-29"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the Bosq 3D product films as a demo format, and the restaurant Instagram plan linked
+updated: "2026-10-10" # RELEASE_DAY (push 24a): social media management in the opening, the Saudi link moved to the GCC page, the Xale examples linked
 category: "social-and-video"
 tags: ["short-form-video", "reels", "tiktok", "uae", "gcc", "creative"]
 keyword: "short form video marketing UAE"
@@ -64,7 +64,7 @@ One person who knows the product, talking straight to the lens. Gulf buyers are 
 - *"I'm the chef, and this is the one dish I won't let anyone else cook."*
 - *"Three questions to ask before you pay a deposit on an off-plan flat."*
 
-Keep it to one idea per video and 20–40 seconds. Record in the language of the audience rather than dubbing later. For a restaurant, the chef or owner to camera is one of the weekly reels in our [Instagram plan for Kerala restaurants](/blog/instagram-marketing-restaurants-kerala).
+Keep it to one idea per video and 20–40 seconds. Record in the language of the audience rather than dubbing later.
 
 ### 2. The three-beat product demo
 
@@ -73,7 +73,7 @@ Problem, product in use, result. It works for food, beauty, gadgets and anything
 - *"It's 45 degrees outside. Here's what's still cold in my bag at 4 pm."* (only if it is true of your product)
 - *"Ten seconds, no mirror: the abaya pin that doesn't slip."*
 
-Show the product in the first two seconds and end on the price or the offer. For software, the product in use is the screen itself: [a short motion video built from your app's own screens](/services/saas-explainer-videos) runs the same three beats, as in these [examples we made for Xale](/blog/saas-explainer-video-examples). When a product is easier to render than to film, 3D works too: the office chair films we made for [Bosq](/case-studies/bosq) are vertical 3D product films, each under 40 seconds.
+Show the product in the first two seconds and end on the price or the offer. For software, the product in use is the screen itself: [a short motion video built from your app's own screens](/services/saas-explainer-videos) runs the same three beats, as in these [examples we made for Xale](/blog/saas-explainer-video-examples).
 
 ### 3. The creator review
 
@@ -196,4 +196,3 @@ Short-form video in the Gulf rewards volume, speed and local detail more than bi
 ## Changelog
 
 - 2026-10-10: The opening now names our social media management as well as our video production; the market differences now link our GCC page, which covers Saudi Arabia; and the three-beat product demo links the explainer videos we made for Xale.
-- 2026-10-11: Added the vertical 3D product films we made for Bosq (each under 40 seconds) to the product demo format, and linked our Instagram plan for Kerala restaurants from the founder-to-camera format.

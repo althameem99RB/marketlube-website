@@ -16,19 +16,13 @@
  * (industry-look.ts: the only place a placeholder photo may show, never
  * captioned as ours); the colour blocks stay colour blocks.
  *
- * Only industries whose page passes its proof gate get a tile (SpiderWorks
- * plan 24b-2, D53k, D73; SEO-PRACTICES §5.2): eight since push 24b, and the
- * "All N industries" link counts them. A held industry returns by itself the
- * day it passes, at the end of the order, so the grid needs re-laying then
- * (push 26 does it for logistics, K28).
- *
- * xl: a 4 × 4 grid — the heading sits in the grid (top-left, 2 × 2), the
- *     eight tiles fill the middle, the quote closes it (bottom-right,
+ * xl: a 5 × 4 grid — the heading sits in the grid (top-left, 2 × 2), the
+ *     twelve tiles fill the middle, the quote closes it (bottom-right,
  *     2 × 2), so the whole section stays about one viewport tall. With no
  *     quote (the live site until consented quotes exist — BRIEF A1) a flat
  *     lime block to the case studies takes that slot, so the grid has no hole.
- * md–xl: heading, a 4-column grid (two full rows), then the quote (nothing
- *     without one: the grid is already full).
+ * md–xl: heading, a 3 / 4-column grid, then the quote (nothing without one:
+ *     the grid is already full).
  * < md: heading, a swipe rail (scroll-snap), then the quote; the relay
  *     slides up there, so it never competes with the swipe.
  * Server Component — Reveal, TestimonialFade and the relay's tiny island
@@ -46,27 +40,26 @@ import type { LayerSlide } from "@/components/work-slider/relay";
 import ws from "@/components/work-slider/work-slider.classes";
 import { industryLook } from "@/app/industries/_components/industry-look";
 import { industries } from "@/content/industries";
-import { industryIndexable } from "@/lib/gates";
 import { testimonialNote, testimonials } from "@/content/testimonials";
 import { freshLead, navPick, slides, toClient, today } from "@/lib/work-slides";
 import type { Industry, IndustrySlug } from "@/content/types";
 
 /**
- * Reading order = xl grid order: row 1 re·ed and row 2 ht·rc beside the
- * heading, row 3 rt·au and row 4 fm·ci beside the quote (or its lime block).
- * Every tile is a picture since push 24b: the four colour blocks (healthcare,
- * jewellery, fashion and textiles, beauty and wellness) were exactly the four
- * industries held out of Google, which leave the grid (24b-2). Before, this
- * order kept the colour blocks from touching (re·hc·ed / jw·ht·rc / rt·ft·au /
- * bw·fm·ci on five columns). A returning industry sorts last until re-laid.
+ * Reading order = xl grid order, chosen so colour blocks never touch each
+ * other (nor the lime block that stands in for the quote, bottom-right):
+ * row 1 re·hc·ed, row 2 jw·ht·rc, row 3 rt·ft·au, row 4 bw·fm·ci.
  */
 const ORDER: IndustrySlug[] = [
   "real-estate",
+  "healthcare",
   "education",
+  "jewellery",
   "hotels-tourism",
   "restaurants-cafes",
   "retail-ecommerce",
+  "fashion-textiles",
   "automotive",
+  "beauty-wellness",
   "fmcg-food-brands",
   "construction-interiors",
 ];
@@ -81,8 +74,8 @@ function ordered(list: Industry[]): Industry[] {
 
 /** Pieces a tile relays, at most */
 const PER_TILE = 6;
-/** As IndustryCard's tile (4 columns from md, the phones' 74vw rail card) */
-const TILE_SIZES = "(min-width: 768px) 25vw, 80vw";
+/** As IndustryCard's tile (xl 5 columns, lg 4, md 3, the phones' 74vw rail card) */
+const TILE_SIZES = "(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 80vw";
 /**
  * Shapes a tile (4:5 on tablets to about 5:4) crops well: portrait films and
  * ads up to wide website shots; never a phone-page screenshot (a stripe of
@@ -116,9 +109,8 @@ function tileFeeds(list: Industry[]): Map<IndustrySlug, LayerSlide[]> {
 
 export function IndustriesProof() {
   const quotes: SlimTestimonial[] = testimonials.map(({ quote, role, company }) => ({ quote, role, company }));
-  // only industries whose page may be indexed (24b-2): a held-out page is never a tile
-  const list = ordered(industries.filter((i) => industryIndexable(i.slug)));
-  if (!list.length) return null;
+  if (!industries.length) return null;
+  const list = ordered(industries);
   const feeds = tileFeeds(list);
   // the island's cells, in the order the tiles take their index (data-relay-i)
   const cells: LayerSlide[][] = [];
@@ -143,7 +135,7 @@ export function IndustriesProof() {
       <div className="container-x section-y xl:py-[clamp(4rem,6vw,6rem)]">
         <Reveal
           y={16}
-          className="grid gap-y-7 md:gap-y-10 xl:grid-cols-4 xl:grid-rows-[repeat(4,var(--row))] xl:gap-x-3 xl:gap-y-3"
+          className="grid gap-y-7 md:gap-y-10 xl:grid-cols-5 xl:grid-rows-[repeat(4,var(--row))] xl:gap-x-3 xl:gap-y-3"
         >
           <header className="flex flex-col xl:col-span-2 xl:row-span-2 xl:pr-12">
             <p className="text-[0.8125rem] font-medium text-fg-3">Industries</p>
@@ -164,7 +156,7 @@ export function IndustriesProof() {
                 className="group inline-flex min-h-11 w-fit items-center gap-2 text-[0.9375rem] font-medium text-fg"
               >
                 <span className="border-b border-white/25 pb-0.5 transition-colors duration-150 group-hover:border-white">
-                  All {list.length} industries
+                  All {industries.length} industries
                 </span>
                 <ArrowRight
                   aria-hidden
@@ -178,7 +170,7 @@ export function IndustriesProof() {
 
           <ul
             aria-label="Industries we work in"
-            className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2.5 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[var(--gutter)] [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-4 md:gap-3 md:overflow-visible md:px-0 xl:contents [&::-webkit-scrollbar]:hidden"
+            className="-mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2.5 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[var(--gutter)] [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-3 md:gap-3 md:overflow-visible md:px-0 lg:grid-cols-4 xl:contents [&::-webkit-scrollbar]:hidden"
           >
             {list.map((industry) => {
               const pieces = feeds.get(industry.slug);
@@ -216,14 +208,14 @@ export function IndustriesProof() {
           </ul>
 
           {quotes.length > 0 ? (
-            <div className="xl:col-span-2 xl:col-start-3 xl:row-span-2 xl:row-start-3 xl:pl-8 xl:pt-3">
+            <div className="xl:col-span-2 xl:col-start-4 xl:row-span-2 xl:row-start-3 xl:pl-8 xl:pt-3">
               <TestimonialFade items={quotes} note={testimonialNote} />
             </div>
           ) : (
             // xl only: fills the quote's 2 × 2 slot (below xl the tile grid is already full)
             <Link
               href="/case-studies"
-              className="group @container hidden flex-col justify-between rounded-media bg-[#c6f432] p-6 text-[#0b0d12] transition-colors duration-150 [outline-offset:4px] hover:bg-[#d6ff5c] xl:col-span-2 xl:col-start-3 xl:row-span-2 xl:row-start-3 xl:flex 2xl:p-8"
+              className="group @container hidden flex-col justify-between rounded-media bg-[#c6f432] p-6 text-[#0b0d12] transition-colors duration-150 [outline-offset:4px] hover:bg-[#d6ff5c] xl:col-span-2 xl:col-start-4 xl:row-span-2 xl:row-start-3 xl:flex 2xl:p-8"
             >
               <span className="max-w-[30ch] text-[0.9375rem] font-medium leading-snug text-[#0b0d12]/80">
                 Case studies: CRMs, websites and search, from Kerala to the UAE.

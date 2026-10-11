@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "seo-lint": "node --experimental-strip-types scripts/seo-lint.mjs",
     "check:dashes": "node scripts/check-dashes.mjs",
-    "test": "node --experimental-strip-types --no-warnings --test scripts/work-slides.test.mjs scripts/lead.test.mjs scripts/consult.test.mjs scripts/indexnow.test.mjs scripts/ga-session.test.mjs scripts/archive-layout.test.mjs scripts/portfolio.test.mjs scripts/segments.test.mjs scripts/it-services.test.mjs scripts/proposals.test.mjs"
+    "test": "node --experimental-strip-types --no-warnings --test scripts/work-slides.test.mjs scripts/lead.test.mjs scripts/consult.test.mjs scripts/indexnow.test.mjs scripts/ga-session.test.mjs scripts/archive-layout.test.mjs scripts/portfolio.test.mjs scripts/segments.test.mjs scripts/it-services.test.mjs scripts/proposals.test.mjs scripts/dental-kit.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

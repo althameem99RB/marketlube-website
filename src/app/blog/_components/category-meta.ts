@@ -8,7 +8,6 @@ import type { BlogCategory, ServiceSlug } from "@/content/types";
 import { categoryIntros } from "@/content/company";
 import { getService } from "@/content/services";
 import { locations } from "@/content/locations";
-import { locationIndexable, serviceIndexable } from "@/lib/gates";
 
 interface CategoryMeta {
   /** Keyword line rendered inside the H1 under the big category name */
@@ -95,18 +94,15 @@ export function categoryIntro(slug: BlogCategory): string[] {
   return (intro || categoryMeta[slug].fallback).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 }
 
-/**
- * Pillar links for a category: its services, or industries + markets for playbooks. Only pages that pass their
- * gate (SpiderWorks plan 24b-2, D53k): the playbooks' three markets are Kerala, Dubai and GCC while Kochi is held
- */
+/** Pillar links for a category: its services, or industries + markets for playbooks */
 export function categoryPillars(slug: BlogCategory): { name: string; href: string }[] {
   const services = categoryMeta[slug].services
     .map((s) => getService(s))
-    .filter((s): s is NonNullable<typeof s> => s !== undefined && serviceIndexable(s))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s))
     .map((s) => ({ name: s.name, href: `/services/${s.slug}` }));
   if (slug !== "playbooks") return services;
   return [
     { name: "Industries we serve", href: "/industries" },
-    ...locations.filter(locationIndexable).slice(0, 3).map((l) => ({ name: `Marketing in ${l.city}`, href: `/${l.slug}` })),
+    ...locations.slice(0, 3).map((l) => ({ name: `Marketing in ${l.city}`, href: `/${l.slug}` })),
   ];
 }

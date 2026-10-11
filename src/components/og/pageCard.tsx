@@ -44,6 +44,12 @@ export interface PageCard {
   tile: { bg: string; fg: string };
   /** Route path, shown as marketlube.in/… */
   path: string;
+  /**
+   * Optional art at the top of the tile (11 Oct 2026, an open proposal's card: its product's lockup as an SVG data
+   * URI, since the renderer can't load the product's font), with `word` set under it as a label at a label's size.
+   * Absent on every other card, which renders exactly as before
+   */
+  art?: { src: string; ratio: number };
 }
 
 /* ———————————————— Layout ———————————————— */
@@ -140,6 +146,59 @@ function fitWord(word: string) {
   return best;
 }
 
+/**
+ * The label under a tile's art: the biggest size at which the words fit the tile's width in at most three lines
+ * (each way of breaking them), capped at 72 px so it reads as a label, never a wall
+ */
+function fitLabel(word: string, maxH: number) {
+  const innerW = (TILE_W - TILE_PAD * 2) * 0.94;
+  const words = word.split(/\s+/);
+  const layouts: string[][] = [[word]];
+  for (let i = 1; i < words.length; i++) {
+    layouts.push([words.slice(0, i).join(" "), words.slice(i).join(" ")]);
+    for (let j = i + 1; j < words.length; j++) layouts.push([words.slice(0, i).join(" "), words.slice(i, j).join(" "), words.slice(j).join(" ")]);
+  }
+  let best = { size: 0, lines: [word] };
+  for (const lines of layouts) {
+    const widest = Math.max(...lines.map((l) => widthEm(l, WORD_TRACK)));
+    const size = Math.floor(Math.min(innerW / widest, maxH / (lines.length * WORD_LH), 72));
+    if (size > best.size) best = { size, lines };
+  }
+  return best;
+}
+
+/** The tile with art: the art at its top, the label at its foot */
+function ArtTile({ card, art }: { card: PageCard; art: NonNullable<PageCard["art"]> }) {
+  const artW = TILE_W - TILE_PAD * 2;
+  const artH = Math.round(artW / art.ratio);
+  const label = fitLabel(card.word, INNER_H - TILE_PAD * 2 - artH - 48);
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        width: TILE_W,
+        height: INNER_H,
+        borderRadius: 10,
+        padding: TILE_PAD,
+        backgroundColor: card.tile.bg,
+        color: card.tile.fg,
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- satori draws <img>, not next/image */}
+      <img src={art.src} width={artW} height={artH} alt="" />
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        {label.lines.map((line) => (
+          <div key={line} style={{ display: "flex", fontSize: label.size, fontWeight: 600, lineHeight: WORD_LH, letterSpacing: `${WORD_TRACK}em` }}>
+            {line}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ———————————————— Card ———————————————— */
 
 function Logo({ size: fs }: { size: number }) {
@@ -221,8 +280,8 @@ export async function renderPageCard(card: PageCard) {
           </div>
         </div>
 
-        {/* Right: one flat colour tile with its word */}
-        <div
+        {/* Right: one flat colour tile with its word (or, on an open proposal's card, its art and label) */}
+        {card.art ? <ArtTile card={card} art={card.art} /> : <div
           style={{
             display: "flex",
             flexDirection: "column",
@@ -249,7 +308,7 @@ export async function renderPageCard(card: PageCard) {
               {line}
             </div>
           ))}
-        </div>
+        </div>}
       </div>
     ),
     { ...OG_SIZE, fonts },

@@ -3,6 +3,12 @@
  * proposal's facts as the founder set them (the 7 needs, the 9 sample screens, the price block), the SEO built
  * from them (src/app/proposals/_lib/proposal-seo.ts: the Service's Offer, the tour's VideoObject, the dates), the
  * copy rules every proposal keeps, and the price lint's one exemption (a client's quote is never a list price).
+ *
+ * Odanta, the open proposal (11 Oct 2026; docs/research/dental-2026-10-11/plan.md §5.9, §9.5; the build manifest
+ * §6.B item 9): its strings, its honesty (plan §12.1's patterns over every string of its content), its prices
+ * (every figure from prices.ts: the "from" figures, the at-a-glance tile, the seven Offers with minPrice, the Gulf
+ * band and DINAR_RULE), its coverage counts, its quoted extras, Xale's lines in their approved words, and its film
+ * (the VideoObject appears only once src/content/films.ts holds it).
  *   node scripts/proposals.test.mjs
  *   node --experimental-strip-types --test scripts/proposals.test.mjs
  * (On a Node that doesn't strip types by default, the first form runs itself again with the flag.)
@@ -26,11 +32,16 @@ const { SRC } = await import("./lib/ts-hooks.mjs");
 const load = (rel) => import(pathToFileURL(SRC + rel).href);
 const R = await load("content/proposals/index.ts");
 const S = await load("app/proposals/_lib/proposal-seo.ts");
-const { ORG_ID } = await load("lib/seo.ts");
+const L = await load("app/proposals/_lib/proposal-prices.ts");
+const P = await load("content/prices.ts");
+const F = await load("lib/price.ts");
+const { ORG_ID, isoDate, isoDuration } = await load("lib/seo.ts");
 const IT = await import("./lib/it-lint.mjs");
 
 const SLUG = "school-transport-management-system-kuwait";
 const kuwait = R.getProposal(SLUG);
+const DENTAL = "dental-clinic-management-software";
+const dental = R.getProposal(DENTAL);
 
 /* ———————————————— the registry ———————————————— */
 
@@ -50,6 +61,22 @@ test("registry: every proposal has its own file, a unique slug and its path", ()
 test("registry: the hub stays noindex until it lists 3 proposals", () => {
   assert.equal(R.PROPOSAL_HUB_MIN, 3);
   assert.equal(R.proposalHubIndexable(), R.proposals.length >= 3);
+});
+
+test("registry: two proposals, newest first (Odanta, then SafarDesk); the hub still noindex", () => {
+  assert.deepEqual(
+    R.proposals.map((p) => p.slug),
+    [DENTAL, SLUG],
+  );
+  assert.equal(R.proposalHubIndexable(), false, "two proposals: the hub stays noindex and out of the sitemaps");
+  assert.equal(R.isOpenProposal(dental), true);
+  assert.equal(R.isOpenProposal(kuwait), false, "SafarDesk is a client proposal (no kind)");
+  assert.equal(kuwait.kind, undefined);
+  // the price lint's list of open proposals is the registry's
+  assert.deepEqual(
+    [...IT.OPEN_PROPOSAL_PATHS],
+    R.proposals.filter(R.isOpenProposal).map((p) => R.proposalPath(p.slug)),
+  );
 });
 
 /* ———————————————— the Kuwait proposal: the founder's facts ———————————————— */
@@ -246,13 +273,297 @@ test("readers: days, lengths and amounts as people write them", () => {
 
 /* ———————————————— the price lint: one exemption, and only one ———————————————— */
 
-test("price lint: a proposal's quote is never held to prices.ts; the list pages still are", () => {
+test("price lint: a client's quote is never held to prices.ts; an open proposal and the list pages are", () => {
   assert.equal(IT.isClientQuotePath(`/proposals/${SLUG}`), true);
   assert.equal(IT.isClientQuotePath("/proposals"), true);
   assert.equal(IT.pricePagePath(`/proposals/${SLUG}`), false);
   assert.equal(IT.pricePagePath("/proposals"), false);
+  // the open proposal prints list prices, so it is checked (dental build manifest §6.B item 8)
+  assert.equal(IT.isClientQuotePath(`/proposals/${DENTAL}`), false);
+  assert.equal(IT.pricePagePath(`/proposals/${DENTAL}`), true);
   for (const p of ["/pricing", "/web-design-company-calicut", "/services/erp-development", "/services/web-development"])
     assert.equal(IT.pricePagePath(p), true, `${p} is still price-checked`);
   assert.equal(IT.isClientQuotePath("/proposalsx"), false);
   assert.equal(IT.isClientQuotePath("/services/proposals"), false);
+});
+
+/* ———————————————— Odanta, the open proposal (11 Oct 2026; plan §5.9, §9.5) ———————————————— */
+
+const ODANTA_PATH = `/proposals/${DENTAL}`;
+/** Every string of Odanta's content but the WhatsApp link's encoded message */
+const dentalStrings = () => strings(dental).filter(([at]) => at !== "cta.start.href");
+
+test("Odanta: the strings as the plan measured them (title 41, meta 140 to 160 with dental-core's figure, H1, kicker)", () => {
+  assert.ok(dental, `no proposal "${DENTAL}"`);
+  assert.equal(dental.kind, "open");
+  assert.equal(dental.slug, DENTAL);
+  assert.equal(dental.productName, "Odanta");
+  assert.equal(dental.title, "Odanta: Dental Clinic Management Software");
+  assert.equal(dental.title.length, 41);
+  assert.equal(`${dental.title} | Marketlube`.length, 54, "the suffix fits (60 at most)");
+  assert.ok(dental.metaDescription.length >= 140 && dental.metaDescription.length <= 160, `meta ${dental.metaDescription.length}`);
+  const inr = /from (INR [\d,]+)/.exec(dental.metaDescription)?.[1];
+  assert.equal(inr, F.fromIn("dental-core", "INR"), "the meta's figure is dental-core's, from prices.ts");
+  assert.equal(dental.h1, "Odanta: dental clinic management software, built for your clinic");
+  assert.equal(
+    dental.subtitle,
+    "Calendar, patients, billing and accounts, stock, a patient app, reminders, and an AI assistant and receptionist, for clinics in India and the Gulf",
+  );
+  assert.equal(dental.kicker, "Proposal · Custom dental clinic software");
+  assert.doesNotMatch(`${dental.title} ${dental.h1}`, /\b(?:best|top)\b|#1/i);
+  const m = S.proposalMetadata(dental);
+  assert.equal(m.title, dental.title, "54 with the suffix: no absolute title");
+  assert.equal(m.alternates.canonical, `https://marketlube.in${ODANTA_PATH}`);
+});
+
+test("Odanta: the honesty line (C4), word for word, and the open proposal's wording", () => {
+  assert.equal(dental.honesty, "No clinic runs Odanta yet. This is the system we would build for yours: the design, the scope and the price are ready.");
+  for (const [at, s] of dentalStrings()) assert.doesNotMatch(s, /you asked for|in your words|in total|valid until/i, `${at}: "${s}"`);
+  assert.equal(S.isoDay(dental.validUntil), P.REVIEW_ON, "validUntil is the price review day, printed \"Prices reviewed\"");
+  assert.equal(S.isoDay(dental.date), "2026-10-11");
+  assert.equal(L.reviewedLine(), "Prices reviewed on 9 January 2027.");
+});
+
+/**
+ * Plan §12.1's never-list over every string of the content, case-insensitive, with word boundaries where a bare
+ * substring would catch innocent words (\bcures?\b never matches "secure"); the call-overclaim patterns skip the AI
+ * blocks' Never lists, which are negations by construction (the plan's own "Dials lists in bulk")
+ */
+const HONESTY = [
+  /diagnos/i,
+  /\bdetects?\s+(?:caries|decay|cavit)/i,
+  /\bAI dentist\b/i,
+  /\bsmart diagnosis\b/i,
+  /\bcures?\b/i,
+  /\bguarantee/i,
+  /\bused by\b/i,
+  /\btrusted by\b/i,
+  /\bclinics (?:use|love|trust)\b/i,
+  /\bcustomers love\b/i,
+  /\bapproved by\b/i,
+  /\bcertified\b/i,
+  /\b(?:NABIDH|DHA|ZATCA|ABDM|NPHIES|ADHICS)[ -]?(?:approved|certified|compliant)\b/i,
+  /\bHIPAA\b/i,
+  /\bTRAI compliant\b/i,
+  /\bDPDP certified\b/i,
+  /\bnever lose a patient\b/i,
+  /\bdata model is ready\b/i,
+  /\bready-made software\b/i,
+  /\bnever leaves India\b/i,
+  /\btrained on your data\b/i,
+  /\bodanta\.(?:com|in|app)\b/i,
+  /\bstudio\b/i,
+];
+const CALL_OVERCLAIMS = [/\bbulk\b/i, /\bautodial/i, /\banswers every call\b/i, /\breplaces? your receptionist\b/i];
+
+test("Odanta: plan §12.1's patterns never match a string of the content (the call ones skip the Never lists)", () => {
+  // the patterns bite: a sample of each kind fails, and innocent words pass
+  assert.ok(HONESTY.some((re) => re.test("Smart diagnosis for every patient")));
+  assert.ok(HONESTY.some((re) => re.test("NABIDH-approved software")));
+  assert.ok(!HONESTY.some((re) => re.test("Safe logins and a secure record of changes")), "\\bcures?\\b never matches secure");
+  assert.ok(CALL_OVERCLAIMS.some((re) => re.test("It answers every call")));
+  const isNever = (at) => /^ai\.blocks\[\d+\]\.never\[\d+\]$/.test(at);
+  let nevers = 0;
+  for (const [at, s] of dentalStrings()) {
+    for (const re of HONESTY) assert.doesNotMatch(s, re, `${at}: "${s}"`);
+    if (isNever(at)) {
+      nevers++;
+      continue;
+    }
+    for (const re of CALL_OVERCLAIMS) assert.doesNotMatch(s, re, `${at}: "${s}"`);
+  }
+  assert.ok(nevers > 0, "the Never lists were seen (and skipped for the call patterns only)");
+  assert.doesNotMatch(dentalStrings().map(([, s]) => s).join(" "), /skymark/i, "Skymark's receptionist is not on this page (C19)");
+});
+
+test("Odanta: the receptionist says it is an AI and that the call is recorded", () => {
+  const voice = dental.ai.blocks.find((b) => /voice/i.test(b.name));
+  assert.ok(voice, "an Odanta Voice block");
+  assert.equal(voice.tone, "ai");
+  const does = voice.does.join(" ");
+  assert.match(does, /\bAI\b/);
+  assert.match(does, /recorded/i);
+  assert.match(does, /clinic's name/i, "calls open with the clinic's name, never the product's");
+  assert.ok(voice.never.some((n) => /pretends to be a person/i.test(n)));
+  const ask = dental.ai.blocks.find((b) => /ask/i.test(b.name));
+  assert.equal(ask.tone, "accent");
+  assert.ok(dental.ai.blocks.filter((b) => b.tone === "plain").length >= 2, "Automations and Today's follow-ups are white cards");
+  assert.match(dental.ai.gap, /calls to your own patients about their own visits, bills and follow-ups, inside the hours you set/);
+});
+
+/** Xale's approved lines (docs/research/ai-agents-2026-10-09/proof.md), quotes normalised */
+const q = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+const AG = {
+  P1: "Xale AI, the assistant inside Xale CRM, answers by chat or on a live voice call, as xale.in describes it.",
+  P6: "Each answer shows what it looked up and the filters it used, so a number can be checked.",
+  P8: "Describe a rule in plain English or Malayalam and Xale AI drafts it in the automation builder for a person to check and save.",
+  P14: "Xale's telecaller is an AI voice agent built into Xale CRM that runs the call in Malayalam or English, as xale.in describes it.",
+  P15a: "Someone on the team opens it on one student and hands the phone over.",
+  P15b: "In xale.in's words, 'It is a call with that person, not a list being dialled.'",
+  P20: "Xale's customers use Xale AI every day, by text or by voice (reported by our team).",
+};
+const sentences = (s) => q(s).replace(/"/g, "'").split(/(?<=[.!?]'?)\s+(?=[A-Z'])/);
+
+test("Odanta: Xale's lines only in xale.in's approved words, and AG-P14 never without AG-P15", () => {
+  const approvedXaleAi = new Set([AG.P1, AG.P8, AG.P20].map(q));
+  const telecaller = new Set([AG.P14, "Xale's telecaller is a call a person starts on one student."].map(q));
+  let p14 = 0;
+  for (const [at, raw] of dentalStrings()) {
+    const s = q(raw).replace(/"/g, "'");
+    if (s.includes(q(AG.P14))) {
+      p14++;
+      assert.ok(s.includes(q(AG.P15a)) && s.includes(q(AG.P15b).replace(/"/g, "'")), `${at}: AG-P14 without AG-P15 beside it`);
+    }
+    for (const sentence of sentences(raw)) {
+      if (/Xale AI\b/.test(sentence)) assert.ok(approvedXaleAi.has(q(sentence)), `${at}: a Xale AI line outside the approved words: "${sentence}"`);
+      if (/telecaller/i.test(sentence)) assert.ok(telecaller.has(q(sentence)), `${at}: a telecaller line outside the approved words: "${sentence}"`);
+    }
+    assert.doesNotMatch(s, /Xale's AI receptionist|Xale answers incoming calls|AI agents for clinics/i, `${at}: never (AG-X3, AG-X11)`);
+  }
+  assert.ok(p14 >= 1, "the AI block carries the telecaller line");
+  assert.ok(dental.ai.proof.some((l) => q(l) === q(AG.P1)), "the AI block carries AG-P1");
+});
+
+test("Odanta: every \"from\" figure in its content is one of its prices, in its own currency", () => {
+  const allowed = IT.allowedValues(P.prices, [], { path: ODANTA_PATH });
+  const blocks = dentalStrings().map(([, s]) => s);
+  assert.deepEqual(IT.priceMismatches(blocks, allowed), [], "no \"from\" figure outside prices.ts");
+  // and the check reads the proposal's house style in every currency
+  let read = 0;
+  for (const s of blocks) read += [...s.matchAll(IT.FROM_FIGURE)].length;
+  assert.ok(read >= 10, `${read} "from" figures read`);
+  const glance = dental.atAGlance.find((x) => x.label === "Price");
+  assert.equal(glance.value, `From ${F.marketsLine("dental-core")}`);
+  assert.equal(glance.value, "From INR 1,00,000 · AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500");
+  const ai = dental.atAGlance.find((x) => x.label === "AI");
+  assert.equal(ai.value, `Assistant from ${F.fromIn("ai-assistant", "INR")} · receptionist from ${F.fromIn("ai-voice", "INR")}`);
+  for (const b of dental.ai.blocks.filter((x) => x.priceIds))
+    for (const id of b.priceIds) assert.ok(b.price.includes(F.fromIn(id, "INR")), `${b.name}: its price line prints ${id}`);
+  // the next steps' advance: half of Odanta Core's rupee figure, computed
+  assert.ok(dental.nextSteps.some((s) => s.includes(L.halfIn("dental-core"))), `an advance of ${L.halfIn("dental-core")}`);
+  assert.equal(L.halfIn("dental-core"), "INR 50,000");
+});
+
+test("Odanta: the price block's computed lines (the ladder and the call set, plan §6.2 and §6.3)", () => {
+  assert.equal(
+    L.ladderLine(dental.prices),
+    "Core INR 1,00,000 · with Ask Odanta INR 2,50,000 · with Odanta Voice's first flow INR 4,50,000 · with all five call flows INR 6,50,000; in the Gulf AED, QAR or SAR 5,000 · 13,000 · 23,000 · 33,000; KWD 400 · 1,050 · 1,850 · 2,650; OMR or BHD 500 · 1,300 · 2,300 · 3,300",
+  );
+  assert.match(L.callSetLine(dental.prices), / starts at INR 4,00,000 \(AED 20,000\)$/);
+  assert.doesNotMatch(L.callSetLine(dental.prices), /\bfrom\b/, "a sum of rows never follows \"from\"");
+  assert.deepEqual(L.tableMarkets([dental.prices.core, ...dental.prices.rows]), ["INR", "AED", "QAR", "SAR", "KWD", "OMR", "BHD"]);
+  assert.equal(L.gulfCareCell("dental-care", "KWD"), true);
+  assert.equal(L.gulfCareCell("dental-care", "INR"), false);
+  assert.equal(L.gulfCareCell("dental-core", "AED"), false);
+  assert.equal(dental.prices.core, "dental-core");
+  assert.deepEqual(dental.prices.rows, ["dental-branch", "dental-care"]);
+});
+
+test("Odanta: seven Offers with minPrice from prices.ts, never price; the Service as plan §5.7 writes it", () => {
+  const svc = S.proposalServiceJsonLd(dental);
+  assert.equal(svc["@type"], "Service");
+  assert.equal(svc.name, "Odanta: dental clinic management software (custom build)");
+  assert.equal(svc.serviceType, "Custom software development");
+  assert.equal(svc.description, dental.metaDescription);
+  assert.deepEqual(svc.provider, { "@id": ORG_ID });
+  assert.equal(svc.audience.audienceType, dental.preparedFor);
+  assert.deepEqual([...svc.areaServed].sort(), ["Bahrain", "India", "Kuwait", "Oman", "Qatar", "Saudi Arabia", "United Arab Emirates"]);
+  assert.equal(svc.offers.length, 7);
+  assert.deepEqual(svc.offers.map((o) => o.priceCurrency), ["INR", "AED", "QAR", "SAR", "KWD", "OMR", "BHD"]);
+  for (const o of svc.offers) {
+    assert.equal(o.price, undefined, "a \"from\" price is a minimum, never price");
+    assert.equal(o.priceSpecification["@type"], "PriceSpecification");
+    assert.equal(o.priceSpecification.minPrice, F.figureIn("dental-core", o.priceCurrency), o.priceCurrency);
+    assert.equal(o.priceSpecification.priceCurrency, o.priceCurrency);
+    assert.equal(o.priceSpecification.valueAddedTaxIncluded, false);
+    assert.equal(o.priceValidUntil, "2027-01-09");
+    assert.equal(o.url, `https://marketlube.in${ODANTA_PATH}#price`);
+    assert.deepEqual(o.seller, { "@id": ORG_ID });
+    assert.ok(o.areaServed.name, o.priceCurrency);
+  }
+  assert.deepEqual(IT.proposalLdGaps([svc], { open: true, currencies: [...F.marketsFor("dental-core")] }), []);
+  assert.doesNotMatch(JSON.stringify(svc), /FAQPage|AggregateRating|Review|"Product"|SoftwareApplication/);
+});
+
+test("Odanta: every Gulf figure it prints sits within -5% and +1% of the AED figure's dollar value, by DINAR_RULE", () => {
+  const ids = new Set([
+    dental.prices.core,
+    ...dental.prices.rows,
+    ...dental.prices.ladder.flatMap((s) => s.ids),
+    ...(dental.prices.callSet?.ids ?? []),
+    ...dental.extras.flatMap((x) => (x.price ? [x.price] : [])),
+    ...dental.ai.blocks.flatMap((b) => b.priceIds ?? []),
+  ]);
+  const PEG = { QAR: 3.64, SAR: 3.75, KWD: P.DINAR_RULE.usdPegs.kwd, OMR: P.DINAR_RULE.usdPegs.omr, BHD: P.DINAR_RULE.usdPegs.bhd };
+  for (const id of ids) {
+    const p = P.getPrice(id);
+    const usd = p.from.aed / 3.6725;
+    for (const c of F.marketsFor(id).filter((x) => x !== "INR" && x !== "AED")) {
+      const n = F.figureIn(id, c);
+      assert.ok(n !== undefined, `${id} ${c}`);
+      const spread = n / PEG[c] / usd - 1;
+      assert.ok(spread >= -0.05 && spread <= 0.01, `${id} ${c} ${n}: ${(100 * spread).toFixed(2)}%`);
+      if (["KWD", "OMR", "BHD"].includes(c)) {
+        const exact = usd * PEG[c];
+        const want = P.DINAR_RULE.steps.map((st) => Math.floor(exact / st) * st).find((v) => v >= exact * (1 - P.DINAR_RULE.maxBelow));
+        assert.equal(n, want, `${id} ${c}: the rule gives ${want}`);
+      }
+    }
+  }
+  assert.ok(ids.size >= 10, `${ids.size} rows checked`);
+});
+
+test("Odanta: the coverage counts (199 core of 282) and the 26 areas; e-claims and the country packs quoted", () => {
+  const c = dental.coverage.counts;
+  assert.deepEqual(c, { core: 199, addOn: 33, later: 48, rule: 2, total: 282 });
+  assert.equal(c.core + c.addOn + c.later + c.rule, c.total);
+  assert.equal(L.coverageCountsLine(c), "199 of 282 features are in the core build; 33 are add-ons, 48 come later, and 2 are standing rules.");
+  assert.equal(dental.coverage.rows.length, 26);
+  const quoted = (re) => dental.extras.find((x) => re.test(x.name));
+  for (const re of [/e-?claims/i, /country'?s? pack/i]) {
+    const x = quoted(re);
+    assert.ok(x, `an extra matching ${re}`);
+    assert.equal(x.quoted, true, `${x.name} is quoted`);
+    assert.equal(x.price, undefined, `${x.name} has no "from" price`);
+  }
+  for (const x of dental.extras) assert.ok(x.quoted || x.price, `${x.name}: priced or quoted`);
+  assert.deepEqual(F.marketsFor("dental-arabic"), ["AED", "QAR", "SAR", "KWD", "OMR", "BHD"], "Arabic prints in the six Gulf markets only");
+  assert.equal(dental.markets.rows.length, 7, "one country table, seven rows");
+  assert.deepEqual(dental.markets.rows.map((r) => r.currency).sort(), ["AED", "BHD", "INR", "KWD", "OMR", "QAR", "SAR"]);
+  assert.equal(dental.faqs.length, 15);
+});
+
+test("Odanta: the film turns the tour on (its files, the VideoObject's name, date and length); until then no VideoObject", () => {
+  const film = S.proposalFilm(dental);
+  const v = S.proposalVideoObject(dental);
+  const svc = S.proposalServiceJsonLd(dental);
+  if (!film) {
+    assert.equal(v, undefined, "no film in src/content/films.ts yet: no VideoObject, so no video sitemap entry");
+    assert.equal(svc.subjectOf, undefined);
+    return;
+  }
+  for (const f of [film.wide.src, film.wideLite, film.wide.poster, film.captions]) {
+    assert.ok(f, "the film names its four files");
+    assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), `${f} is in public/`);
+  }
+  assert.equal(v.name, "Odanta product tour: dental clinic management software");
+  assert.equal(v.name, dental.tour.name);
+  assert.equal(v.description, dental.tour.description);
+  assert.equal(v.uploadDate, isoDate(S.isoDay(dental.date)), "the content's date at 00:00 +05:30");
+  assert.match(v.uploadDate, /^\d{4}-\d{2}-\d{2}T00:00:00\+05:30$/);
+  assert.equal(v.duration, isoDuration(film.seconds));
+  if (film.seconds === 68) assert.equal(v.duration, "PT1M8S");
+  assert.equal(v.contentUrl, `https://marketlube.in${film.wide.src}`);
+  assert.equal(svc.subjectOf["@id"], v["@id"]);
+});
+
+test("Odanta: the film lookup reads films.ts by tour.filmId, and a client proposal has none", () => {
+  assert.equal(S.proposalFilm(kuwait), undefined, "SafarDesk's film is wired in kits.tsx, not looked up");
+  assert.equal(S.proposalFilm({ ...dental, tour: { ...dental.tour, filmId: "safardesk-tour" } })?.id, "safardesk-tour", "a Film export with that id is found");
+  assert.equal(S.proposalFilm({ ...dental, tour: { ...dental.tour, filmId: "no-such-film" } }), undefined);
+  const withFilm = { ...dental, tour: { ...dental.tour, filmId: "safardesk-tour" } };
+  const v = S.proposalVideoObject(withFilm);
+  assert.equal(v.duration, "PT58S");
+  assert.equal(v.uploadDate, "2026-10-11T00:00:00+05:30");
+  assert.equal(S.proposalVideoObject({ ...withFilm, date: "soon" }), undefined, "no readable date, no VideoObject");
 });

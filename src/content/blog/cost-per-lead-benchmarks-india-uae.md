@@ -2,7 +2,7 @@
 title: "Cost per Lead Benchmarks 2026: India vs UAE"
 description: "Cost per lead benchmarks for India and the UAE in 2026, from cited public sources: Meta and Google ranges by industry, why they differ and how to set a target."
 date: "2026-09-29"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): two more first-party education accounts, Zealous Learning and Drillshore Academy, in Meta's count, and a link to the Dubai real estate guide
+updated: "2026-10-04"
 category: "performance-marketing"
 tags: ["cost-per-lead", "benchmarks", "meta-ads", "google-ads", "india", "uae"]
 keyword: "cost per lead India"
@@ -63,9 +63,9 @@ Two patterns hold across both sources. Google leads cost roughly one and a half 
 
 For colleges, coaching centres and study-abroad consultancies, the education ranges above are a reasonable starting point, but admission timing moves costs sharply. Our notes on [admission marketing for education brands](/industries/education) cover how enquiry costs shift as application deadlines approach.
 
-## What did three education accounts we ran pay per enquiry?
+## What did one education account we ran pay per enquiry?
 
-Three first-party examples show where real accounts land. For the 2026 admission season we ran the Meta ads for Clarix Education, a Kerala college-guidance brand, with ads launched from November 2025 to June 2026. Its Meta Ads Manager export (5 Nov 2025 to 3 Oct 2026) gives these results, all in Meta's count:
+One first-party example shows where a real account lands. For the 2026 admission season we ran the Meta ads for Clarix Education, a Kerala college-guidance brand, with ads launched from November 2025 to June 2026. Its Meta Ads Manager export (5 Nov 2025 to 3 Oct 2026) gives these results, all in Meta's count:
 
 | Result counted | Results | Cost per result |
 |---|---|---|
@@ -78,10 +78,6 @@ Three first-party examples show where real accounts land. For the 2026 admission
 The ₹262 sits inside both published education ranges for Meta above, ₹150 to ₹400 (OwlClaw Technologies) and ₹200 to ₹600 (Morphiaas), and the lead-form ads launched in February, at ₹120 an enquiry, sit below both. Both figures count only the spend on the ads that brought enquiries in. Counting the season's whole Meta spend of ₹4.37 lakh, from the awareness and chat ads to the lead-form ads that brought no enquiries, each enquiry cost ₹298, still inside both ranges.
 
 Read it with the same care as the tables. These are instant-form submissions, the kind the list at the top of this guide calls cheap and often low-intent, and the 152 chats are a different result again, so they are not added to the 1,466. One account in one season is an example, not a benchmark, and even within the season its costs moved: counting only the ads that brought enquiries in, the lead-form ads launched in May cost ₹374 an enquiry, against ₹120 for February's. The full season is in the [Clarix Education case study](/case-studies/clarix).
-
-Two more accounts we run show how far the cost moves with the creative and with the result you count. For [Zealous Learning](/case-studies/zealous-learning), a Kerala tuition brand for classes 5 to 12, three hook videos launched on 5 September 2026 on almost the same budget brought 227, 198 and 38 enquiries by 4 October, at ₹36.74, ₹42.65 and ₹215.23 each, and its export counts 772 student enquiries from Meta lead forms between 13 June 2024 and 4 October 2026 (Meta's count).
-
-For [Drillshore Academy](/case-studies/drillshore-academy), an oil and gas training institute in Kochi, the course campaigns brought 5,761 enquiries at ₹47 each, on the 12 campaigns that brought them in, and its own placement drives brought 9,602 job applications at ₹5.67 each, counted apart (Meta's count, to 4 October 2026). In all three accounts an enquiry is a form filled in, not an admission, and an application is not a placement.
 
 ## What do published benchmarks say about cost per lead in the UAE?
 
@@ -169,7 +165,7 @@ There is no reliable national average. Agency-published 2025 ranges run from abo
 
 ### What is a good cost per lead for real estate in Dubai?
 
-One Dubai agency's 2026 benchmarks put qualified real estate leads from Meta at AED 300 to AED 1,200, and above AED 1,500 for ultra-luxury projects. Raw form fills cost less; buyers who book a viewing cost more. Our guide to [real estate lead generation in Dubai](/blog/real-estate-lead-generation-dubai) covers the channels behind those costs.
+One Dubai agency's 2026 benchmarks put qualified real estate leads from Meta at AED 300 to AED 1,200, and above AED 1,500 for ultra-luxury projects. Raw form fills cost less; buyers who book a viewing cost more.
 
 ### Why is my cost per lead higher than the benchmark?
 
@@ -190,4 +186,3 @@ Benchmarks help you spot a campaign that is badly off track. Your own margin and
 ## Changelog
 
 - 2026-10-04: Added a first-party example beside the India tables: the cost per enquiry on the Meta ads we ran for Clarix Education in the 2026 admission season, from its Ads Manager export, and how it compares with the two published education ranges.
-- 2026-10-11: Widened the first-party section to three education accounts: Zealous Learning's hook test (227, 198 and 38 enquiries) and its 772 student enquiries, and Drillshore Academy's 5,761 course enquiries at ₹47 and 9,602 placement-drive applications at ₹5.67, counted apart, all in Meta's count; linked our guide to real estate lead generation in Dubai from its FAQ.

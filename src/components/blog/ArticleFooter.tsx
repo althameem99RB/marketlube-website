@@ -6,9 +6,6 @@
  * site.ts registry — initials monogram (no placeholder photo), name linking
  * to their page, job title, one factual line (no invented bio) and a link
  * to their person page or the founders block on /about. No glass, no glows.
- * Only service and industry pages that pass their gate are listed: a page held
- * out of Google (the four held industries today) is left out, and returns by
- * itself the day it passes (SpiderWorks plan 24b-2, D53k; front matter stays).
  */
 import Link from "@/components/ui/IntentLink";
 import type { BlogPost } from "@/content/types";
@@ -20,17 +17,11 @@ import { getService } from "@/content/services";
 import { getIndustry } from "@/content/industries";
 import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/seo";
-import { industryIndexable, serviceIndexable } from "@/lib/gates";
 import { whatsappHref } from "@/lib/whatsapp";
 
 export function ArticleFooter({ post }: { post: BlogPost }) {
-  const services = (post.services ?? [])
-    .map((s) => getService(s))
-    .filter((s): s is NonNullable<typeof s> => s !== undefined && serviceIndexable(s));
-  const industries = (post.industries ?? [])
-    .filter((s) => industryIndexable(s))
-    .map((s) => getIndustry(s))
-    .filter((s) => s !== undefined);
+  const services = (post.services ?? []).map((s) => getService(s)).filter((s) => s !== undefined);
+  const industries = (post.industries ?? []).map((s) => getIndustry(s)).filter((s) => s !== undefined);
   const lead = services[0];
   const author = authorOf(post.author);
   const topic = topicOf(post.category);

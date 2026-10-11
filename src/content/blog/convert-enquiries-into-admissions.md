@@ -2,7 +2,6 @@
 title: "How to Convert Enquiries Into Admissions: Fix the Follow-Up"
 description: "How to convert enquiries into admissions: in our experience students screen unknown calls, and 95% of mobile users surveyed get spam calls daily. Try WhatsApp."
 date: "2026-10-06" # E5, Day 2: placed straight after E1 by scripts/reslot-posts.mjs (founder's standing decision for posts, 4 Oct 2026)
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the co-founder's name links his page (SpiderWorks plan 24b-10)
 category: "playbooks"
 tags: ["education", "admissions", "lead-management", "whatsapp", "follow-up"]
 keyword: "how to convert enquiry into admission"
@@ -18,7 +17,7 @@ A disclosure first: we run ads for education brands as part of our [marketing fo
 
 ## Is it a lead problem or a follow-up problem?
 
-Our co-founder, [Althameem Ali](/people/althameem-ali), puts it bluntly, speaking of the education brands that come to us for more enquiries:
+Our co-founder, Althameem Ali, puts it bluntly, speaking of the education brands that come to us for more enquiries:
 
 > "They all [think] not having leads is the issue, when in fact, not properly managing [them] is the real culprit. We sourced thousands of leads for different brands. Most of them were not able to convert the leads, because of not properly following up on the leads."
 
@@ -166,7 +165,3 @@ Usually both, and they ask different things: students about the course, campus l
 ## Fix the follow-up before you buy more leads
 
 More leads won't fix a routine that never reaches them. Measure your connect rate for two weeks, move the first touch to WhatsApp from an official number, and book calls at times families choose. If you want a growth partner to run the ads and set up the follow-up behind them, [tell us about your next intake](/contact), or see how we run [performance marketing for education brands](/services/performance-marketing).
-
-## Changelog
-
-- 2026-10-11: Our co-founder Althameem Ali's name now links his page, where you can book a consultation with him.

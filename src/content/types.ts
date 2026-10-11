@@ -293,8 +293,6 @@ export interface Service {
    * #included-title)
    */
   includedTitle?: string;
-  /** A local proof section (SpiderWorks plan 24b-7 and 24b-8: the video and social pillars): a buyer-question H2, a lead and one line per Calicut and Malabar client, each linking its case study, with the place and the labels the case study prints (CONSENT-REGISTER §1). No VideoObject. */
-  localProof?: { h2: string; lead: string; items: { caseStudy: string; place: string; line: string }[] };
   /**
    * Proof gate (SEO-KEYWORDS §1.2). `false` = the page renders but is
    * noindex and stays out of the sitemap, nav, footer and llms.txt until the
@@ -373,8 +371,6 @@ export interface Project {
    * false = placeholder concept project — swap for a real client later.
    */
   real: boolean;
-  /** One of our own ventures (Xale's /work row) or a business a co-founder has a stake in (The Healthy Sugar Company): never counts toward a city or market gate, never on a location page's proof rail, never a 24b-5 pick (SpiderWorks plan 24b-3, D53d) */
-  ownStake?: true;
   cover: Art;
   gallery: Art[]; // 2–6 extra visuals
   /**
@@ -407,8 +403,6 @@ export interface Project {
    * §1). Never in `tagline`, `summary` or a card.
    */
   outcomeNotes?: string[];
-  /** A line every card of this project prints under it (The Healthy Sugar Company's partner disclosure, CONSENT-REGISTER §1; SpiderWorks plan 24b-6) */
-  disclosure?: string;
   /** Only on placeholder projects (real work never gets invented numbers) */
   metrics?: Stat[];
   stack?: string[]; // tech/tools for websites, software, apps — CONFIRMED only (rendered as "Built with")

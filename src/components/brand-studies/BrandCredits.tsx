@@ -2,10 +2,7 @@
  * Credits + what's next: the services behind the study (→ /services/<slug>),
  * the sector (→ /industries/<slug>) and market page where the book states a
  * place, a related case study (Clarix's website + SEO), then the next brand
- * study as an image-led teaser and a link back to all of them. A market page
- * held out of Google is never linked: its place shows as plain text
- * (SpiderWorks plan 24b-2, D53k; Tagus Global's Saudi Arabia while the Riyadh
- * page is held), and the link returns by itself the day the page passes.
+ * study as an image-led teaser and a link back to all of them.
  * Phones: every link is a ≥ 44 px row.
  */
 import Image from "next/image";
@@ -16,8 +13,6 @@ import { brandStudyPath, thumbOf, type BrandStudy } from "@/content/brand-studie
 import { getService } from "@/content/services";
 import { cn } from "@/lib/cn";
 import { isHeldPost } from "@/lib/blog";
-import { locationPathLinkable } from "@/lib/held-links";
-import { industryIndexable } from "@/lib/gates";
 import { Reveal } from "./Reveal";
 import s from "./brand.module.css";
 
@@ -53,8 +48,7 @@ export function BrandCredits({ b, next }: { b: BrandStudy; next: BrandStudy }) {
           <div className={cn("min-w-0 border-b border-line py-3 md:py-4", !hasPlace && "col-span-2")}>
             <dt className="text-[0.8125rem] text-fg-3">Sector</dt>
             <dd className="mt-1 text-[1.0625rem] text-fg-2">
-              {/* the industry page only while it passes its gate (24b-2's rule; push 26 holds logistics this way) */}
-              {b.industry.slug && industryIndexable(b.industry.slug) ? (
+              {b.industry.slug ? (
                 <Link href={`/industries/${b.industry.slug}`} className={cn(LINK, ROW)}>
                   {b.industry.label}
                 </Link>
@@ -69,12 +63,12 @@ export function BrandCredits({ b, next }: { b: BrandStudy; next: BrandStudy }) {
               <dd className="mt-1 text-[1.0625rem] text-fg-2">
                 {b.proposal ? (
                   <span className={ROW}>Proposal</span>
-                ) : b.market && locationPathLinkable(b.market.href) ? (
+                ) : b.market ? (
                   <Link href={b.market.href} className={cn(LINK, ROW)}>
                     {b.location ?? b.market.label}
                   </Link>
                 ) : (
-                  <span className={ROW}>{b.location ?? b.market?.label}</span>
+                  <span className={ROW}>{b.location}</span>
                 )}
               </dd>
             </div>

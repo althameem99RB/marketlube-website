@@ -7,7 +7,9 @@
  * under its currency's heading, monthly plans "a month". Under each row's
  * name its short detail (prices.ts `detail`, never the name again) and any
  * add-on. A row in `saudiNote` marks its SAR figure with a note reference,
- * and the note (SAR_EINVOICE_NOTE) sits under the table.
+ * and the note (SAR_EINVOICE_NOTE) sits under the table. A row an open
+ * proposal sells (prices.ts `page`: Odanta's two rows, 11 Oct 2026) links
+ * its name to that proposal; every other row prints as before.
  *
  * Phones (below sm; push 25 round 1, MOBILE-DESIGN-PLAN §3.3): the same
  * cells laid out as a short block per row, never a second copy (§8, one
@@ -22,6 +24,7 @@
  * place, as the blog's tables do, and a hint under it. No client
  * JavaScript and no currency switch (IT plan §8.12).
  */
+import Link from "@/components/ui/IntentLink";
 import { getPrice, SAR_EINVOICE_NOTE, type Price, type PriceId } from "@/content/prices";
 import { gulfFigure, inr, lakh } from "@/lib/price";
 import { cn } from "@/lib/cn";
@@ -132,7 +135,18 @@ export function PriceTable({
                   className="max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-4 max-sm:py-2.5 max-sm:after:order-1 max-sm:after:basis-full max-sm:after:content-['']"
                 >
                   <th role="rowheader" scope="row" className="py-4 pr-4 align-top font-normal max-sm:min-w-0 max-sm:flex-1 max-sm:basis-0 max-sm:p-0">
-                    <span className="block font-semibold text-fg">{p.name}</span>
+                    <span className="block font-semibold text-fg">
+                      {p.page ? (
+                        <Link
+                          href={p.page}
+                          className="underline decoration-line-3 underline-offset-[5px] transition-colors duration-hover ease-hover hover:text-blue-300 hover:decoration-blue-300"
+                        >
+                          {p.name}
+                        </Link>
+                      ) : (
+                        p.name
+                      )}
+                    </span>
                     {p.detail && <span className="mt-1 block max-w-[34ch] text-[0.875rem] leading-snug text-fg-3 max-sm:text-[0.8125rem]">{p.detail}</span>}
                     {extra && <span className="mt-1 block max-w-[34ch] text-[0.875rem] leading-snug text-fg-3 max-sm:text-[0.8125rem]">{extra}</span>}
                   </th>

@@ -216,15 +216,11 @@ const byNewest = (a: Project, b: Project) => addedOf(b).localeCompare(addedOf(a)
  * rest as above. Our own products (Xale, ReelsBuddy: kind "Product") never
  * lead a "Kerala brands" rail. Never add `caseStudy` to a project to get it
  * here: that takes away its /work page (one intent, one URL).
- *
- * Never a project flagged `ownStake` (SpiderWorks plan 24b-3, D53d): Xale's
- * /work row and The Healthy Sugar Company (our co-founder is a small partner)
- * stay off every location page's rail, so HSC left the Kochi rail in push 24b.
  */
 function proofProjects(loc: Location): Project[] {
   const gulfPage = loc.markets.some(isGulf);
   const city = loc.city.toLowerCase();
-  const pool = projects.filter((p) => p.real && !p.ownStake && (loc.markets.includes(p.market) || (gulfPage && isGulf(p.market))));
+  const pool = projects.filter((p) => p.real && (loc.markets.includes(p.market) || (gulfPage && isGulf(p.market))));
   const local = pool.filter((p) => loc.markets.includes(p.market));
   const here = local.filter((p) => p.location.toLowerCase().includes(city)).sort(byNewest);
   let rest = [...local.filter((p) => !here.includes(p)).sort(byNewest), ...pool.filter((p) => !local.includes(p)).sort(byNewest)];
@@ -394,10 +390,8 @@ export function LocationPage({ location: loc }: { location: Location }) {
 
   const siblings: Sibling[] = [
     ...(loc.hasOffice ? [] : [{ kind: "color" as const, name: hqCard.name, line: hqCard.line, path: hqCard.path, color: hqCard.color }]),
-    // only market pages that pass their gate (SpiderWorks plan 24b-2, D53k): a page held out of Google is never
-    // a sibling tile, and returns by itself the day it passes
     ...locations
-      .filter((l) => l.slug !== loc.slug && locationIndexable(l))
+      .filter((l) => l.slug !== loc.slug)
       .map((l) => {
         const o = identities[l.slug] ?? FALLBACK;
         return { kind: "photo" as const, name: l.city, line: o.postcard, path: `/${l.slug}`, photo: o.photo };

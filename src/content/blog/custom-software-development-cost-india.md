@@ -2,7 +2,7 @@
 title: "Custom Software Development Cost in India (2026)"
 description: "Custom software development cost in India for 2026, modelled from public salary and rate data: ₹2–8 lakh for a small tool, crores for a platform. See the maths."
 date: "2026-10-07"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the AI automation cost guide linked from the cost drivers (SpiderWorks plan 24b-13)
+updated: "2026-10-09" # RELEASE_DAY (push 25): the disclosure gives our starting prices from /pricing (IT plan §17.5.4)
 category: "software-erp-and-apps"
 tags: ["pricing", "custom-software", "software-costs", "crm", "erp", "india", "kerala"]
 keyword: "custom software development cost in India"
@@ -80,7 +80,7 @@ In the GoodFirms survey, 95.3% of firms named project complexity as the top cost
 | Data migration | A fresh start | Years of spreadsheets or an old system to clean and map |
 | Scale | Dozens of users | Thousands of users and lakhs of records that must stay fast |
 
-Each row on the right adds screens, rules and testing, which is why "it just needs to connect to WhatsApp" is rarely a small line. The platforms row is often the biggest single choice, and [PWA vs native app](/blog/pwa-vs-native-app) shows when one installable web app is enough. AI features carry their own build and running costs, which our [AI automation cost guide](/blog/ai-automation-cost-india) prices from sellers' published figures.
+Each row on the right adds screens, rules and testing, which is why "it just needs to connect to WhatsApp" is rarely a small line. The platforms row is often the biggest single choice, and [PWA vs native app](/blog/pwa-vs-native-app) shows when one installable web app is enough.
 
 ## What is inside a real build? Xale and ReelsBuddy
 
@@ -183,4 +183,3 @@ The cheapest way to buy custom software is to know what you are buying before an
 
 - 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).
 - 2026-10-09: our own starting prices are now public on marketlube.in/pricing, so the disclosure line gives them (a small internal tool, a web app or portal, a focused lead CRM and an ERP's first module) and the section on our builds says so.
-- 2026-10-11: Linked our AI automation cost guide from "What drives the cost up or down?", for AI features' build and running costs.

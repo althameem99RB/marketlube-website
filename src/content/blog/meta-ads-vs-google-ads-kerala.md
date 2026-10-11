@@ -2,7 +2,7 @@
 title: "Meta Ads vs Google Ads for Kerala Businesses"
 description: "Google Ads or Meta ads for your Kerala business? A decision guide by industry and budget, plus how Onam, weddings and Gulf holidays shift what you pay."
 date: "2026-09-29"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): VONA School of Design as the case for starting on Meta, as our team reports, and the jewellery wedding-season guide linked
+updated: "2026-10-10" # RELEASE_DAY (push 24a): an ads audit with Fidal P in the closing paragraph
 category: "performance-marketing"
 tags: ["google-ads", "meta-ads", "kerala", "ad-budget", "paid-media"]
 keyword: "google ads vs meta ads"
@@ -67,8 +67,6 @@ Here is how that usually plays out by industry.
 | D2C and e-commerce | Meta for prospecting | New products need discovery | Google Shopping or Performance Max for product searches |
 | Home services and B2B | Google Search | Buyers search for a solution when they need it | Meta remarketing to past visitors |
 
-A new institution is the clearest case for starting on Meta, because nobody searches for its name yet. [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut, ran a 45-day Meta sprint, and our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend.
-
 For online stores, the split between discovery and search is the whole game. Our notes on [marketing for D2C and e-commerce brands](/industries/retail-ecommerce) go deeper on feeds, catalogue ads and return-on-ad-spend targets.
 
 Two regulatory notes change the plan in some industries. Kerala real estate ads must carry the project's K-RERA registration number and the Authority's website under Section 11(2) of the RERA Act, which limits how "teaser" a launch campaign can be. Healthcare ads face both platform policies and Indian medical-advertising rules, so patient testimonials, cure claims and before-and-after images are best left out. Search, which answers a question the patient has already asked, tends to be the safer first channel for clinics.
@@ -90,7 +88,7 @@ These are the planning rules we use. They are heuristics, not benchmarks.
 
 ## How do Onam, weddings and Gulf holidays change ad costs in Kerala?
 
-Both platforms run auctions, so prices rise when more advertisers chase the same people. On Meta you pay for impressions, so festive weeks lift costs across almost every audience in Kerala: every textile shop, [jewellery showroom](/blog/jewellery-wedding-season-marketing), electronics chain and car dealer is pushing offers to the same users at once. On Google the rise is narrower. It hits the keywords everyone bids on in that season ("Onam offers", "gold jewellery designs", "TV exchange offer") rather than the whole account.
+Both platforms run auctions, so prices rise when more advertisers chase the same people. On Meta you pay for impressions, so festive weeks lift costs across almost every audience in Kerala: every textile shop, jewellery showroom, electronics chain and car dealer is pushing offers to the same users at once. On Google the rise is narrower. It hits the keywords everyone bids on in that season ("Onam offers", "gold jewellery designs", "TV exchange offer") rather than the whole account.
 
 | Window | Who competes hardest | What to do |
 |---|---|---|
@@ -173,4 +171,3 @@ The right split between Google and Meta comes from your margins, sales cycle and
 ## Changelog
 
 - 2026-10-10: The closing paragraph now offers an ads audit with Fidal P, our co-founder.
-- 2026-10-11: Added VONA School of Design as the clearest case for starting on Meta: a new institution with no name to search for, 50+ admissions from a 45-day sprint on ₹1.5 lakh of Meta ad spend, as our team reports. Linked our jewellery wedding-season guide from the festive-costs section.

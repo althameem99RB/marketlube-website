@@ -4,9 +4,7 @@
  * the projects number derived from the portfolio, nothing invented) set huge in
  * ink on solid signal colour, checkerboarded with two real places — the
  * Calicut HQ and Dubai — that carry their local time. Markets sit below
- * as a plain typographic index linking to each market page; a market page
- * held out of Google stays in the list as its plain name, unlinked, until it
- * passes its gate (SpiderWorks plan 24b-2, D53k; as About lists markets).
+ * as a plain typographic index linking to each market page.
  * No map, no glow, no looping ornaments; the only motion is a quick
  * staggered reveal and the counters settling once (StatCounter: the same
  * roll as <Counter>, run on the compositor).
@@ -22,7 +20,6 @@ import { site, type SiteStat } from "@/content/site";
 import { ownStats } from "@/content/stats";
 import { getCityPage } from "@/content/city-pages";
 import { cityPageIndexable } from "@/lib/gates";
-import { locationPathLinkable } from "@/lib/held-links";
 
 const INK = "#0b0d12";
 
@@ -207,19 +204,13 @@ export function StatsPresence() {
           <p className="shrink-0 text-[0.875rem] text-fg-3">Where we work</p>
           <ul className="flex flex-wrap items-center">
             {MARKETS.map((m, i) => (
-              <li key={m.label} className="flex items-center">
-                {locationPathLinkable(m.href) ? (
-                  <Link
-                    href={m.href}
-                    className="inline-flex min-h-11 items-center text-[clamp(1.0625rem,0.95rem+0.55vw,1.5rem)] font-medium tracking-[-0.02em] text-fg transition-colors duration-150 hover:text-[#c6f432] focus-visible:text-[#c6f432]"
-                  >
-                    {m.label}
-                  </Link>
-                ) : (
-                  <span className="inline-flex min-h-11 items-center text-[clamp(1.0625rem,0.95rem+0.55vw,1.5rem)] font-medium tracking-[-0.02em] text-fg-2">
-                    {m.label}
-                  </span>
-                )}
+              <li key={m.href} className="flex items-center">
+                <Link
+                  href={m.href}
+                  className="inline-flex min-h-11 items-center text-[clamp(1.0625rem,0.95rem+0.55vw,1.5rem)] font-medium tracking-[-0.02em] text-fg transition-colors duration-150 hover:text-[#c6f432] focus-visible:text-[#c6f432]"
+                >
+                  {m.label}
+                </Link>
                 {i < MARKETS.length - 1 && (
                   <span aria-hidden className="px-2.5 text-[1.25rem] text-fg-4 md:px-3.5">
                     /

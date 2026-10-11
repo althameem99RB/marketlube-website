@@ -1059,7 +1059,6 @@ export const realProjects: Project[] = [
     added: "2026-09-28",
     template: "showcase",
     real: true,
-    ownStake: true, // Althameem Ali is a small partner (24b-3, D53d)
     cover: { type: "media", key: "hscHome" },
     gallery: [
       { type: "media", key: "hscProduct" },
@@ -1096,10 +1095,6 @@ export const realProjects: Project[] = [
       "As our team reports, The Healthy Sugar Company sold 1,000+ units of its 100 g Healthy Sugar powder in 30 days on its first store, the one we built on Shopify, while spending about ₹3,000 a day on ads. We don't divide one by the other: both figures are approximate, and we can't say how many of the units came from the ads.",
       "Althameem Ali, Marketlube's co-founder, is a small partner in The Healthy Sugar Company.",
     ],
-    // push 24b (SpiderWorks plan 24b-6): the same disclosure under every card of this project (ProjectTile, the
-    // industry page's work list, the Next project panel) and under the service page's "More … work" links; the
-    // seo-lint hsc-disclosure check fails any indexable page that names HSC in <main> without it
-    disclosure: "Althameem Ali, Marketlube's co-founder, is a small partner in The Healthy Sugar Company.",
     stack: ["Shopify"], // founder, 7 Oct 2026: "it was originally done in shopify"; the WooCommerce store's stack is not ours
     accent: "#de3844",
     // 7 Oct 2026: corrected (our part is the first store, on Shopify, not the WooCommerce store); the consultant
@@ -1204,7 +1199,6 @@ export const realProjects: Project[] = [
     added: "2026-09-28",
     template: "showcase",
     real: true,
-    ownStake: true, // our own venture (24b-3, D53d)
     caseStudy: "xale",
     cover: { type: "media", key: "xaleSeoPage" },
     gallery: [],

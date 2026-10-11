@@ -55,8 +55,7 @@ Score each lens green, amber or red against AUDIT §8. **Any red triggers a plan
 | Calicut P1 queries in the top 10 | | 1–3 | 3–6 | 6+ | |
 | Kerala queries in the top 10 | | 0–1 | 2–4 | 6–10 | |
 | Profiles and citations live (`citations.csv`) | 15 | 25 | 30 | 35 | |
-| Editorial followed referring domains (`links.csv`) | 3 (expected red on day 30: the ranking lists give mentions, not links; SpiderWorks offsite §3.9) | 8 | 15 | 25–30 | |
-| Clutch reviews (SpiderWorks plan §5.4, added 11 Oct 2026, push 24b) | asks sent | 3 by 30 Nov, 5 by 31 Dec | 8 | | |
+| Editorial followed referring domains (`links.csv`) | 3 | 8 | 15 | 25–30 | |
 | Organic leads a month (form, WhatsApp conversation, call) | baseline | 3–8 | 10–20 | 25–40 | |
 
 ### Monthly record

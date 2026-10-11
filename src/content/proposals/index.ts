@@ -12,11 +12,39 @@
  *
  * The /proposals hub stays noindex and out of the sitemaps until it lists
  * PROPOSAL_HUB_MIN proposals (plan §1: never a thin page).
+ *
+ * Two kinds (types.ts): a client proposal (SafarDesk: one buyer's quote) and
+ * an open proposal (Odanta, 11 Oct 2026: a ready design offered to any
+ * clinic, priced "from" by prices.ts ids); isOpenProposal tells them apart.
  */
-import type { Proposal } from "./types";
+import type { OpenProposal, Proposal } from "./types";
 import * as schoolTransportKuwait from "./school-transport-management-system-kuwait";
+import * as dentalClinic from "./dental-clinic-management-software";
 
-export type { Proposal, ProposalImage, ProposalLink } from "./types";
+export type {
+  ClientPrice,
+  ClientProposal,
+  ClientTour,
+  OpenHeadings,
+  OpenPrices,
+  OpenProposal,
+  OpenTour,
+  Proposal,
+  ProposalAi,
+  ProposalAiBlock,
+  ProposalBrand,
+  ProposalCoverage,
+  ProposalExtra,
+  ProposalImage,
+  ProposalKind,
+  ProposalLink,
+  ProposalMarketRow,
+  ProposalMarkets,
+  ProposalWork,
+} from "./types";
+
+/** An open proposal (a ready design priced "from" by prices.ts ids), not one buyer's quote */
+export const isOpenProposal = (p: Proposal): p is OpenProposal => p.kind === "open";
 
 /** The hub (/proposals) is indexable, and in the sitemaps, from this many proposals */
 export const PROPOSAL_HUB_MIN = 3;
@@ -37,9 +65,13 @@ function pick(mod: object, slug: string): Proposal {
 type ProposalExport<M> = { [K in keyof M]: M[K] extends Proposal ? K : never }[keyof M];
 type HasProposal<M> = [ProposalExport<M>] extends [never] ? false : true;
 type Assert<T extends true> = T;
-export type ContentChecks = [Assert<HasProposal<typeof schoolTransportKuwait>>];
+export type ContentChecks = [Assert<HasProposal<typeof schoolTransportKuwait>>, Assert<HasProposal<typeof dentalClinic>>];
 
-const PROPOSALS: Proposal[] = [pick(schoolTransportKuwait, "school-transport-management-system-kuwait")];
+/** Newest first: Odanta (11 Oct 2026), then SafarDesk (10 Oct 2026) */
+const PROPOSALS: Proposal[] = [
+  pick(dentalClinic, "dental-clinic-management-software"),
+  pick(schoolTransportKuwait, "school-transport-management-system-kuwait"),
+];
 
 export const proposals: readonly Proposal[] = PROPOSALS;
 

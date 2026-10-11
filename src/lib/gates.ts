@@ -16,12 +16,6 @@
  *     projects with a verified location in the page's own market(s).
  *   - Nothing counts as a verified location until `locationVerified: true`
  *     is set on the project (the founder confirms client cities).
- *   - Our own ventures and stakes never count toward a city or market gate
- *     (SpiderWorks plan 24b-3, D53d): products (case studies of kind
- *     "Product": Xale, ReelsBuddy) never count on a city-service page, and
- *     projects flagged `ownStake` (Xale's /work row; The Healthy Sugar
- *     Company, in which our co-founder is a small partner) never count
- *     toward localProof, even once their location is verified.
  *   - City-service pages (src/content/city-pages.ts, BRIEF A13; the Calicut
  *     web page since 7 Oct 2026): ≥3 published case studies for the page's
  *     service whose client place, as the case study prints it from the
@@ -66,11 +60,6 @@ export const SEGMENT_MIN_PROOF = 3;
 /** A real project whose client location the founder has confirmed */
 export function hasVerifiedLocation(p: Project): boolean {
   return p.real === true && p.locationVerified === true;
-}
-
-/** A verified-location project that may count toward a city or market gate: never our own venture or stake (24b-3, D53d) */
-export function countsTowardLocalGate(p: Project): boolean {
-  return hasVerifiedLocation(p) && !p.ownStake;
 }
 
 /* ———————————————— place matching ———————————————— */
@@ -176,14 +165,14 @@ function isGulfPage(loc: Location): boolean {
 
 /** Real projects with a verified client location that count for this page */
 export function localProof(loc: Location): Project[] {
-  const verified = realProjects.filter(countsTowardLocalGate);
+  const verified = realProjects.filter(hasVerifiedLocation);
   if (isGulfPage(loc)) return verified.filter((p) => loc.markets.includes(p.market));
   return verified.filter((p) => locationMatches(p.location, loc.city));
 }
 
 /** Real projects with a verified location in a city (future city-service pages, A13) */
 export function verifiedCityProjects(city: string): Project[] {
-  return realProjects.filter((p) => countsTowardLocalGate(p) && locationMatches(p.location, city));
+  return realProjects.filter((p) => hasVerifiedLocation(p) && locationMatches(p.location, city));
 }
 
 export function locationIndexable(loc: Location): boolean {
@@ -213,8 +202,7 @@ export function cityPageProof(page: CityPage): CityProof[] {
   const region = CITY_REGION[page.city.trim().toLowerCase()] ?? placeNames(page.city);
   return page.proof.filter((row) => {
     const cs = caseStudies.find((c) => c.slug === row.caseStudy);
-    // a client case study only: our own products (Xale, ReelsBuddy) never count toward a city gate (24b-3, D53d)
-    if (!cs || cs.kind !== "Client" || !caseStudyIndexable(cs) || !cs.services.includes(page.service)) return false;
+    if (!cs || !caseStudyIndexable(cs) || !cs.services.includes(page.service)) return false;
     const words = row.place.toLowerCase().split(/[^a-z]+/).filter(Boolean);
     return words.some((w) => region.includes(w));
   });

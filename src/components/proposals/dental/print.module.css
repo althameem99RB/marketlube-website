@@ -1,0 +1,417 @@
+/*
+ * DentalScreensPrint: A4 sheets on white paper. Five sheets carry two screens
+ * each; two extra sheets carry the printed bill and prescription, then the lab
+ * orders and the September report. Every sheet starts a new page, is headed
+ * "Sample data", and needs about 186 x 270 mm (the proposal's print CSS fits
+ * it on an A4 page: 16 and 14 mm margins and its 0.9 zoom). Sizes in mm and
+ * pt, except inside Odanta's own boards (the lab orders and the report),
+ * which are sized in its design pixels (var(--odpx)) like every screen, on a
+ * 1000-pixel canvas so they print larger than a screen's words.
+ */
+
+.root {
+  color: #2a2a2a;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media screen {
+  .root:not([data-on-screen]) {
+    display: none;
+  }
+  .root[data-on-screen] {
+    display: flex;
+    flex-direction: column;
+    gap: 12mm;
+    background: transparent;
+  }
+  .root[data-on-screen] .sheet {
+    width: 186mm;
+    min-height: 270mm;
+    padding: 8mm;
+    margin-inline: auto;
+    border-radius: 4px;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6mm;
+  background: #fff;
+  break-before: page;
+  page-break-before: always;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.heading {
+  margin: 0 0 1mm;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #2a2a2a;
+}
+
+/* Each sheet's head: what it is, and "Sample data" as a charcoal pill */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.3mm solid #d8e2f0;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+.headText {
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: #4d5c70;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4mm;
+  padding: 1mm 2.6mm;
+  border-radius: 999px;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.badge i {
+  width: 1.4mm;
+  height: 1.4mm;
+  border-radius: 50%;
+  background: #a1e79f;
+}
+
+/* ———————— The screens ———————— */
+
+.desk {
+  margin: 0 auto;
+  width: 150mm;
+  break-inside: avoid;
+}
+
+.phone {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 70mm;
+  break-inside: avoid;
+}
+.phone .phoneBox {
+  width: 62mm;
+}
+.phone .cap {
+  text-align: center;
+  align-items: center;
+}
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: 12mm;
+  padding-top: 2mm;
+}
+
+.phoneBeside {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 12mm;
+  width: 150mm;
+  break-inside: avoid;
+}
+.phoneBeside .phoneBox {
+  width: 48mm;
+  flex: none;
+}
+
+.cap {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+  margin-top: 3mm;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+.capBeside {
+  max-width: 78mm;
+  margin-top: 0;
+}
+.sample {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4f4f9f;
+}
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1mm 2mm;
+  font-size: 11pt;
+  font-weight: 600;
+  color: #2a2a2a;
+}
+.addOn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4mm 2mm;
+  border-radius: 999px;
+  background: #9ba0fc;
+  color: #2a2a2a;
+  font-size: 7pt;
+  font-weight: 600;
+}
+.role {
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: #59697e;
+}
+.text {
+  font-size: 9pt;
+  line-height: 1.45;
+  color: #4d5c70;
+}
+.proof {
+  margin-top: 0.6mm;
+  padding-left: 2mm;
+  border-left: 0.5mm solid #c3d2e7;
+  font-size: 8pt;
+  line-height: 1.45;
+  color: #59697e;
+}
+
+/* ———————— The extra sheets ———————— */
+
+.extraBill {
+  margin: 0 auto;
+  width: 132mm;
+  break-inside: avoid;
+}
+.extraBeside {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10mm;
+  width: 150mm;
+  break-inside: avoid;
+}
+
+/* A window onto part of the 1280 x 760 canvas (the printed bill's paper), at a readable size */
+.crop {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 2.5mm;
+  box-shadow: 0 0 0 0.3mm #c3d2e7;
+  background: #f4f7fc;
+}
+.cropCanvas {
+  position: absolute;
+  aspect-ratio: 1280 / 760;
+  container-type: inline-size;
+}
+
+/* The printed prescription: the phone canvas as a free-height board */
+.rxBox {
+  flex: none;
+  width: 66mm;
+  container-type: inline-size;
+  border-radius: 2.5mm;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.3mm #c3d2e7;
+}
+.rxPad {
+  padding: calc(var(--odpx) * 16);
+}
+
+/* Odanta's own boards (the lab orders, the report): the full sheet's width, drawn on a 1000-pixel canvas
+   (--odpx redefined on .doc) so their words print at about 8 pt */
+.extraDoc {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 186mm;
+  break-inside: avoid;
+}
+.docBox {
+  width: 100%;
+  container-type: inline-size;
+  border-radius: 2.5mm;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.3mm #c3d2e7;
+}
+.doc {
+  --odpx: calc(100cqw / 1000);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 22);
+  padding: calc(var(--odpx) * 36) calc(var(--odpx) * 40);
+  background: #ffffff;
+  font-size: calc(var(--odpx) * 18);
+}
+.docHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--odpx) * 20);
+  padding-bottom: calc(var(--odpx) * 18);
+  border-bottom: calc(var(--odpx) * 1.5) solid var(--od-line);
+}
+.docKicker {
+  font-size: calc(var(--odpx) * 15);
+  font-weight: 500;
+  color: var(--od-ink-3);
+}
+.docTitle {
+  margin-top: calc(var(--odpx) * 4);
+  font-size: calc(var(--odpx) * 34);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.docSub {
+  margin-top: calc(var(--odpx) * 4);
+  font-size: calc(var(--odpx) * 16);
+  color: var(--od-ink-2);
+}
+.docFoot {
+  font-size: calc(var(--odpx) * 16);
+  line-height: 1.5;
+  color: var(--od-ink-2);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(var(--odpx) * 17);
+}
+.table th {
+  padding: 0 calc(var(--odpx) * 10) calc(var(--odpx) * 10);
+  border-bottom: calc(var(--odpx) * 1.5) solid var(--od-line-strong);
+  font-size: calc(var(--odpx) * 14);
+  font-weight: 600;
+  text-align: left;
+  color: var(--od-ink-3);
+  white-space: nowrap;
+}
+.table td {
+  padding: calc(var(--odpx) * 12) calc(var(--odpx) * 10);
+  border-bottom: calc(var(--odpx) * 1) solid var(--od-line);
+  vertical-align: middle;
+  line-height: 1.35;
+}
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.strong {
+  font-weight: 600;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.cellNote {
+  display: block;
+  font-size: calc(var(--odpx) * 14);
+  color: var(--od-ink-3);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(var(--odpx) * 14);
+}
+.tile {
+  padding: calc(var(--odpx) * 16) calc(var(--odpx) * 18);
+  border-radius: calc(var(--odpx) * 16);
+  background: var(--od-ground);
+}
+.tileLabel {
+  font-size: calc(var(--odpx) * 14);
+  font-weight: 500;
+  color: var(--od-ink-3);
+}
+.tileValue {
+  margin-top: calc(var(--odpx) * 6);
+  font-size: calc(var(--odpx) * 34);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: proportional-nums;
+}
+.tileSub {
+  margin-top: calc(var(--odpx) * 4);
+  font-size: calc(var(--odpx) * 14);
+  color: var(--od-ink-2);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--odpx) * 40);
+}
+.block {
+  min-width: 0;
+}
+.blockTitle {
+  margin-bottom: calc(var(--odpx) * 12);
+  font-size: calc(var(--odpx) * 17);
+  font-weight: 600;
+}
+.chairs {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 10);
+}
+.chair {
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 84) minmax(0, 1fr) calc(var(--odpx) * 52);
+  align-items: center;
+  gap: calc(var(--odpx) * 12);
+  font-size: calc(var(--odpx) * 16);
+}
+.chairName {
+  color: var(--od-ink-2);
+}
+.chairBar {
+  position: relative;
+  display: block;
+  height: calc(var(--odpx) * 12);
+  border-radius: calc(var(--odpx) * 4);
+  background: var(--od-line);
+  overflow: hidden;
+}
+.chairBar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: calc(var(--odpx) * 4);
+  background: var(--od-seq-2);
+}
+.chairPct {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--od-ink-3);
+  font-size: calc(var(--odpx) * 14);
+}

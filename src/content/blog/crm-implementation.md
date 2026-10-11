@@ -15,7 +15,7 @@ industries: []
 
 We build [custom CRMs](/services/crm-development), and our co-founders are two of Xale's three founders. So we aren't neutral between the routes below, and we don't publish our own fees: every price here is another seller's public price, dated, or a planning model we state.
 
-This guide is the project plan. It draws on [Xale](/case-studies/xale), the CRM built by the team behind Marketlube, which runs with 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), and on CRMs our team has built. Still choosing one? Our [Zoho CRM vs custom CRM comparison](/blog/zoho-crm-vs-custom-crm) comes first.
+This guide is the project plan. It draws on Xale, the CRM built by the team behind Marketlube, which runs with 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), and on CRMs our team has built. Still choosing one? Our [Zoho CRM vs custom CRM comparison](/blog/zoho-crm-vs-custom-crm) comes first.
 
 ## What does CRM implementation involve?
 

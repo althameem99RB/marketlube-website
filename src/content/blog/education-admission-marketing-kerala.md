@@ -2,7 +2,7 @@
 title: "Admission Marketing for Kerala Institutes: A 90-Day Plan"
 description: "A 90-day admission marketing plan for Kerala colleges, schools and coaching centres: lead forms, a counsellor CRM, WhatsApp follow-up and compliant ad claims."
 date: "2026-09-29"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): Clarix's dated Google result, VONA's Meta sprint and Skymark's CRM history, as their case studies print them
+updated: "2026-10-10" # RELEASE_DAY (push 24a): Meta's free entry point window corrected to "up to 7 days" (read 10 Oct 2026); the 1 October charges described as in force
 category: "playbooks"
 tags: ["education", "admissions", "lead-generation", "crm", "kerala"]
 keyword: "admission marketing"
@@ -49,7 +49,7 @@ One detail changes the marketing job for affiliated colleges. Under the Universi
 
 **Audit last year first.** Export every enquiry from spreadsheets, call logs and WhatsApp. Work out where leads came from, how long the first response took, and which courses converted. Most institutes find their biggest problem is response time, not lead volume.
 
-**Fix the course pages.** Each course needs its own page, not a PDF brochure. Include eligibility, duration, fees (or a clear fee range), affiliation and approvals, scholarships, hostel and transport, and placement information you can substantiate. Add a section written for parents, and publish key pages in both Malayalam and English. Built this way, they can also rank for course searches; see [how course pages win Google searches](/blog/seo-for-educational-institutions). On Google, searched from Kerala on 2 October 2026, a guide on the site we built for Clarix Education came second for "best bca colleges in kerala" (our screenshot).
+**Fix the course pages.** Each course needs its own page, not a PDF brochure. Include eligibility, duration, fees (or a clear fee range), affiliation and approvals, scholarships, hostel and transport, and placement information you can substantiate. Add a section written for parents, and publish key pages in both Malayalam and English. Built this way, they can also rank for course searches; see [how course pages win Google searches](/blog/seo-for-educational-institutions).
 
 **Design the lead forms.** Ask only what a counsellor needs for the first call:
 
@@ -73,8 +73,6 @@ Run video campaigns on Meta and YouTube to two audiences: students in your distr
 Events give you a registration, a date and a reason to call: open days, "how to fill your CAP options" sessions, KEAM and NEET guidance webinars, and scholarship tests.
 
 Keep a small search budget on your brand name and core course terms such as "BCom colleges in Kozhikode", so early searchers find you rather than a competitor bidding on your name.
-
-A new institution with no name to search for yet can lean on Meta almost entirely. For [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut, we ran a 45-day Meta sprint on video ads we made, and our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend.
 
 ### Days 61–90: convert
 
@@ -109,7 +107,7 @@ Four rules keep the system honest:
 3. **Record lost reasons** in fixed categories: fees, distance, course not offered, chose a competitor, not eligible. These tell you what to fix next year.
 4. **Report cost per enrolment by source,** not cost per lead. A cheap lead source that never enrols is the most expensive one you have.
 
-If your enquiries already arrive mostly on WhatsApp, our guide to [running a WhatsApp CRM](/blog/whatsapp-crm-guide) explains how to move chats out of personal phones into a shared, tracked inbox. For larger institutes with several campuses, [a custom admissions CRM](/services/crm-development) can link counsellors, the application form and fee payment in one place. [Skymark Education](/case-studies/skymark-education), a study abroad consultancy with six offices across Kerala, first ran on a CRM our team built for it, which then evolved into [Xale](/case-studies/xale), the CRM built by the team behind Marketlube, as our team reports.
+If your enquiries already arrive mostly on WhatsApp, our guide to [running a WhatsApp CRM](/blog/whatsapp-crm-guide) explains how to move chats out of personal phones into a shared, tracked inbox. For larger institutes with several campuses, [a custom admissions CRM](/services/crm-development) can link counsellors, the application form and fee payment in one place.
 
 ## What follow-up rules stop leads going cold?
 
@@ -182,4 +180,3 @@ Admission seasons are won in the quiet months, when forms, CRM stages, WhatsApp 
 
 - 2026-10-04: Added a first-party example to the admission-season section: the cost per enquiry and per 1,000 impressions of the Meta ads we ran for Clarix Education in the 2026 season, by launch month.
 - 2026-10-10: The free entry point window corrected: Meta's pricing page (updated 30 September 2026, read 10 October 2026) says it "may remain open for up to 7 days" from your reply, not 72 hours. The service-message and utility-template charges that began on 1 October 2026 are now described as in force, with the first 1,000 service messages a month on each business number free.
-- 2026-10-11: Added three proof lines from our case studies: a Clarix Education guide second on Google for "best bca colleges in kerala" (searched from Kerala, 2 October 2026, our screenshot), VONA School of Design's 45-day Meta sprint (50+ admissions from ₹1.5 lakh of Meta ad spend, as our team reports) and Skymark Education's CRM history (a CRM our team built for it, which evolved into Xale, as our team reports).
