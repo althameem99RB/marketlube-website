@@ -32,4 +32,6 @@ export type ProposalKit = {
   film?: Film;
   /** An open proposal's lockup (the product bar on charcoal, the cover card on its accent): tone "light" gives the dark wordmark */
   Logo?: ComponentType<ProposalLogoProps>;
+  /** NEW (Tailora, 11 Oct 2026): an open proposal's hero picture under the header (its sample screens in device frames); absent: no hero, as on Odanta's page */
+  Hero?: ComponentType<{ productName: string }>;
 };

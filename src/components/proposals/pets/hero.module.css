@@ -1,0 +1,23 @@
+/* The hero on Marketlube's dark page: a soft ink panel behind the devices, never a glow */
+.wrap {
+  position: relative;
+  margin-top: 2.5rem;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 3rem) 0;
+  border-radius: 24px;
+  background: #241c33;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .wrap {
+    margin-top: 3.5rem;
+  }
+}
+.inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+@media print {
+  .wrap {
+    display: none;
+  }
+}

@@ -34,6 +34,9 @@ import { DentalScreens, DentalScreensPrint } from "@/components/proposals/dental
 import { DentalTourStage } from "@/components/proposals/dental/DentalTourStage";
 import { proposal as dentalProposal } from "@/content/proposals/dental-clinic-management-software";
 import { TailoraScreens } from "@/components/proposals/pets/TailoraScreens";
+import { TailoraScreensPrint } from "@/components/proposals/pets/TailoraScreensPrint";
+import { TailoraHero } from "@/components/proposals/pets/Hero";
+import { TailoraTourStage } from "@/components/proposals/pets/TailoraTourStage";
 import { proposal as petsProposal } from "@/content/proposals/pet-care-management-software";
 
 export const metadata: Metadata = {
@@ -56,7 +59,21 @@ export default async function ProposalTourStage({ searchParams }: { searchParams
         </div>
       );
     }
-    notFound();
+    if (view === "print") {
+      return (
+        <div className="pb-24 pt-[calc(var(--nav-h)+48px)]">
+          <TailoraScreensPrint screens={petsProposal.screens} productName={petsProposal.productName} onScreen />
+        </div>
+      );
+    }
+    if (view === "hero") {
+      return (
+        <div className="container-wide pb-24 pt-[calc(var(--nav-h)+48px)]">
+          <TailoraHero productName={petsProposal.productName} />
+        </div>
+      );
+    }
+    return <TailoraTourStage record={record === "1"} wide={wide === "1"} />;
   }
 
   if (kit === "dental") {

@@ -60,7 +60,7 @@ What the AI does and never does, and the call rules, are rules.md §8 (Odanta's 
 |---|---|
 | Title | Tailora: Pet Care Management Software for Vets and Groomers (59; an absolute title, since " \| Marketlube" would pass 60) |
 | Meta | Tailora, pet care software from INR 1,00,000 for vet clinics, groomers, boarding and pet shops: bookings, vaccine reminders, billing, stock and AI add-ons. (155; the figure built from `pets-core`) |
-| H1 | Tailora: pet care management software for vet clinics, groomers, boarding and pet shops |
+| H1 | Tailora: pet care management software, built for your business (the four kinds of business are named in the line under it) |
 | Honesty line | No pet business runs Tailora yet. This is the system we would build for yours: the design, the scope and the price are ready. |
 | Sections | Odanta's order: at a glance, in short, the needs, the AI desk (does and never does), roles, sample screens, a day, coverage, the country table, how it is built, "Everything can be customised", "We build other software too", our work, the timeline, the price, extras, included, terms, questions, next steps |
 | CTAs | "Start this project" (WhatsApp) and "Contact us" (/contact?need=build) |

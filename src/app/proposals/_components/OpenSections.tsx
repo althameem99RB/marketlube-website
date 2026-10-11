@@ -238,6 +238,12 @@ export function OpenHeader({ p, path, kit }: { p: OpenProposal; path: string; ki
           </div>
           <OpenCoverCard p={p} kit={kit} />
         </div>
+        {/* an open proposal's hero picture, when its kit has one (Tailora's laptop and phone); screen only */}
+        {kit.Hero && (
+          <div className="pp-screen-only hero-fade [--d:0.45s]">
+            <kit.Hero productName={p.productName} />
+          </div>
+        )}
       </div>
     </header>
   );

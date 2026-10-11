@@ -112,7 +112,7 @@ export const proposal: Proposal = {
   productName: "Tailora",
   title: "Tailora: Pet Care Management Software for Vets and Groomers",
   metaDescription: `Tailora, pet care software from ${fromIn("pets-core", "INR")} for vet clinics, groomers, boarding and pet shops: bookings, vaccine reminders, billing, stock and AI add-ons.`,
-  h1: "Tailora: pet care management software for vet clinics, groomers, boarding and pet shops",
+  h1: "Tailora: pet care management software, built for your business",
   subtitle:
     "Bookings, pet records, vaccines, grooming, boarding stays, bills, stock and a pet parent app, with reminders and an AI assistant and receptionist, for India and the Gulf",
   kicker: "Proposal · Custom pet care business software",
