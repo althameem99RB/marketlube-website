@@ -525,6 +525,16 @@ export function Chip({
   );
 }
 
+/** The amber "Add-on" tag (ink on amber) every add-on carries where a screen shows it; `label` for a fuller name */
+export function AddOn({ label = "Add-on", id }: { label?: string; id?: string }) {
+  return (
+    <span className={k.addOn} data-box={id}>
+      <Sparkles aria-hidden strokeWidth={2} />
+      {label}
+    </span>
+  );
+}
+
 /** A small count (beside a tab, a column title); `on` is ink */
 export function Count({ n, on, style }: { n: ReactNode; on?: boolean; style?: CSSProperties }) {
   return (

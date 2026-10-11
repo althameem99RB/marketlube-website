@@ -98,6 +98,7 @@ Cards and figures
 Chips and small things
 
 - `Chip({ tone = "slate", children, dot = true, icon?, small?, line? })`: rounded rectangle chip; `line` is white with a hairline.
+- `AddOn({ label = "Add-on", id? })`: the amber add-on tag (ink on amber, a sparkle). Every add-on a screen shows carries one.
 - `Count({ n, on? })`: a small count badge.
 - `Dash({ label = "None" })`: an empty cell, drawn as a short rule (no character).
 - `Legend({ items: { label, color, kind?: "swatch" | "line" | "dash" | "diamond", value? }[] })`.
