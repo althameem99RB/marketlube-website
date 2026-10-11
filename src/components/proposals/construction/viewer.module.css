@@ -1,0 +1,474 @@
+/*
+ * ConstructionScreens on Marketlube's dark page (Tailora's viewer pattern): area chips, screen tabs, a solid night
+ * panel (Lintora's own night, as on its rail and product bar) with the device, then Previous / Next and the caption.
+ * The panel's aspect ratio is fixed per width (a container query), so nothing below it moves when the screen
+ * changes. The chrome around the panel is the site's; Lintora's colours appear only on the panel, the caption's
+ * kicker (amber on the dark page) and the "Add-on" chip (ink on amber, never white on amber).
+ */
+
+.root {
+  container: lcviewer / inline-size;
+  color: var(--color-fg);
+}
+
+/* ---------------- Area chips ---------------- */
+.areas {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  margin: -4px;
+}
+.areas::-webkit-scrollbar {
+  display: none;
+}
+.area {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  height: 2.75rem;
+  padding: 0 0.875rem 0 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-2);
+  background: transparent;
+  color: var(--color-fg-2);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--hover-ease), color 150ms var(--hover-ease), border-color 150ms var(--hover-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .area:hover {
+    border-color: var(--color-line-3);
+    color: var(--color-fg);
+  }
+}
+.area[aria-selected="true"] {
+  background: var(--color-fg);
+  border-color: var(--color-fg);
+  color: var(--color-bg);
+}
+.area:focus-visible,
+.sub:focus-visible,
+.navBtn:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 2px;
+}
+.areaIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+.areaCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: var(--color-surface-3);
+  color: var(--color-fg-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.area[aria-selected="true"] .areaCount {
+  background: rgb(4 6 14 / 0.12);
+  color: var(--color-bg);
+}
+
+/* ---------------- Screen tabs ---------------- */
+.panel {
+  margin-top: 0.875rem;
+}
+.subs {
+  display: flex;
+  gap: 0.25rem;
+  min-height: 2.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  margin: -4px;
+}
+.subs::-webkit-scrollbar {
+  display: none;
+}
+.sub {
+  flex: none;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-fg-3);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--hover-ease), color 150ms var(--hover-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sub:hover {
+    color: var(--color-fg);
+  }
+}
+.sub[aria-selected="true"] {
+  background: var(--color-surface-3);
+  color: var(--color-fg);
+}
+
+/* ---------------- Panel and devices ---------------- */
+.figure {
+  margin: 0.75rem 0 0;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 10.6;
+  border-radius: var(--radius-panel, 12px);
+  background: #142033;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  animation: layerIn 300ms var(--ease-out-quint, ease-out) both;
+}
+.layer[data-out] {
+  animation: layerOut 240ms ease both;
+  pointer-events: none;
+}
+@keyframes layerIn {
+  from {
+    opacity: 0;
+    transform: scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes layerOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/*
+ * Laptop, browser and tablet: centred, each at a width that gives the three the same height on the panel. The
+ * laptop's base reaches 5% past its lid on each side, so its box is narrower.
+ */
+.pan {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.box {
+  box-sizing: border-box;
+  width: 90%;
+}
+.box[data-frame="laptop"] {
+  width: 84.5%;
+}
+.box[data-frame="tablet"] {
+  width: 88%;
+}
+
+/* The phone fits the panel's height, a short note on each side */
+.phoneLayout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: 3.4% 7%;
+}
+.phoneBox {
+  height: 100%;
+  aspect-ratio: 414 / 868;
+}
+.phoneBox > div {
+  width: 100%;
+}
+.note {
+  max-width: 15rem;
+  margin: 0;
+  padding: 0.125rem 0;
+  font-size: clamp(0.875rem, 0.6rem + 0.6vw, 1.0625rem);
+  line-height: 1.5;
+  color: var(--color-fg-2);
+}
+.note[data-side="left"] {
+  justify-self: end;
+  padding-right: 1rem;
+  border-right: 2px solid #ffb81c;
+  text-align: right;
+}
+.note[data-side="right"] {
+  justify-self: start;
+  padding-left: 1rem;
+  border-left: 2px solid #ffb81c;
+}
+
+.panHint {
+  display: none;
+}
+
+/* ---------------- Previous / Next and the caption ---------------- */
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.nav {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.navBtn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-line-2);
+  background: transparent;
+  color: var(--color-fg);
+  cursor: pointer;
+  transition: background-color 150ms var(--hover-ease), border-color 150ms var(--hover-ease);
+}
+.navBtn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .navBtn:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-line-3);
+  }
+}
+.count {
+  min-width: 4.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fg-3);
+}
+.caption {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+}
+.capItem {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+  visibility: hidden;
+}
+.capItem[data-on] {
+  visibility: visible;
+}
+.sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffb81c;
+}
+.sample i {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  background: #ffb81c;
+  transform: rotate(45deg);
+}
+.capHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.625rem;
+  row-gap: 0.25rem;
+}
+.capTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-fg);
+}
+/* "Add-on": Lintora's amber with ink words, never white on amber */
+.addOn {
+  display: inline-flex;
+  align-items: center;
+  height: 1.375rem;
+  padding: 0 0.5625rem;
+  border-radius: 999px;
+  background: #ffb81c;
+  color: #15181e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+.capRole {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-fg-3);
+}
+.capRole::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.capText {
+  max-width: 44rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-fg-2);
+}
+.proof {
+  max-width: 44rem;
+  margin-top: 0.375rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--color-line-3);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-fg-3);
+}
+
+/* ---------------- Narrow (phones): a portrait panel ---------------- */
+@container lcviewer (max-width: 639px) {
+  .stage {
+    aspect-ratio: 5 / 8;
+    touch-action: auto;
+  }
+  .phoneLayout {
+    grid-template-columns: auto;
+    justify-content: center;
+    padding: 6% 0;
+  }
+  .note {
+    display: none;
+  }
+  /* A desk screen at a readable size: as tall as the panel, panned sideways */
+  .pan {
+    container-type: size;
+    display: flex;
+    place-items: initial;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pan::-webkit-scrollbar {
+    display: none;
+  }
+  .box,
+  .box[data-frame="laptop"],
+  .box[data-frame="tablet"] {
+    flex: none;
+    display: flex;
+    width: auto;
+    height: 100%;
+    padding: 18px 18px 60px;
+  }
+  .box > div {
+    flex: none;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1280 / 800;
+  }
+  .box[data-frame="tablet"] > div {
+    aspect-ratio: 1328 / 848;
+  }
+  /* The laptop: its lid and base (0.634875 of its width), with room for the base that reaches past the lid */
+  .box[data-frame="laptop"] {
+    padding-inline: calc(18px + (100cqh - 78px) * 0.0788);
+  }
+  .box[data-frame="laptop"] > div {
+    aspect-ratio: 1000 / 634.875;
+  }
+  .panHint {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #f6f5f2;
+    color: #15181e;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .panHint[data-hide] {
+    opacity: 0;
+  }
+  .panHintIcon {
+    width: 16px;
+    height: 16px;
+  }
+  .foot {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+    margin-top: 1rem;
+  }
+  .nav,
+  .caption {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .layer[data-out] {
+    animation: none;
+  }
+  .layer[data-out] {
+    opacity: 0;
+  }
+  .area,
+  .sub,
+  .navBtn,
+  .panHint {
+    transition: none;
+  }
+}
+
+@media print {
+  .root {
+    display: none;
+  }
+}

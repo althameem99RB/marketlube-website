@@ -8,7 +8,7 @@ Every fact here comes from this repo's files and its git history, read on 11 Oct
 
 1. Read section 1 once. It explains how an open proposal is put together on marketlube.in.
 2. Sections 2 and 3 say what exists for Odanta and Tailora, and what is still open.
-3. Section 4 is for the construction ERP. It is filled at the end of that build.
+3. Section 4 is for the construction ERP (Lintora): what exists, what is left, and how to finish it.
 4. Section 5 gives the merge order and the checks to run on each branch.
 
 ### The branches
@@ -18,7 +18,7 @@ Every fact here comes from this repo's files and its git history, read on 11 Oct
 | `origin/main` | `7cb0bd5` | | Push 24b (SpiderWorks part 2), merged with the live branch |
 | `origin/odanta-base` | `58b86f9` | `7cb0bd5` | A snapshot of Odanta as built on the Mac, "before its reviews, fixes and film. Not for production." Cloud sessions start from it |
 | `origin/claude/wagly-pet-software` | `2010eb7` | `58b86f9` | Tailora, the pet care proposal: 8 commits |
-| `origin/claude/construction-erp` | in progress (its first commit is `25b9617`) | `2010eb7` | The construction ERP proposal, being built now |
+| `origin/claude/construction-erp` | see `git log` | `2010eb7` | The construction ERP proposal (Lintora), part built and paused: section 4 |
 | On the Mac only | | | The live Odanta work. The build manifest (§1.3) names branch `feat/dental` in the worktree `.claude/worktrees/dental`. Check with `git branch` on the Mac |
 
 So the chain is: `main`, then the Odanta snapshot, then Tailora, then the construction ERP. Each cloud branch carries the one before it.
@@ -457,9 +457,109 @@ One more thing to check: the content's `date` is "11 October 2026". If Tailora g
 
 ---
 
-## 4. Construction ERP
+## 4. Construction ERP: Lintora (branch `claude/construction-erp`)
 
-In progress on claude/construction-erp; this section is filled at the end of that build.
+**Status: part built, paused on 11 Oct 2026 when the cloud session's credits ran low.** Everything made is committed and pushed. Nothing is merged or deployed. This section says what exists, what is left, and how to finish it.
+
+### 4.1 What it is
+
+- **Lintora** (say lin-TOR-uh, from "lintel"), a construction ERP for contractors, builders and developers, and interior fit-out firms in India (Kerala first) and the GCC. The page is `/proposals/construction-erp-software`. The tagline on the page and in `brand.md` is "Every site, every rupee, every day."; `plan.md` (decision N2) suggests "Every site, every team, every bill." because "rupee" does not suit Gulf buyers. The founder picks one.
+- **The name:** Wagly-style rule. Lintora showed no clash in a short web search (11 Oct 2026); Corbely is the fallback. A full register search (IP India, WIPO, the UAE) is still needed before any paid launch (`name.md` §6; plan.md PL4). The name lives in one constant, `src/components/proposals/construction/brand.ts` (`PRODUCT`).
+- **The founder's brief, covered:** leads and CRM; estimating and BOQ (preconstruction); projects with their own boards for each team; daily site reports; site cameras with a client live view and time-lapse; procurement, stock and subcontractors (RA bills, retention); equipment and fleet; workforce, attendance and payroll (WPS in the Gulf); accounts, billing and the cost breakdown ("where the money went"); automations with WhatsApp updates; quality, safety and drawings; the client portal (work status, live view, amounts paid, cost breakdown, change order approvals). The critic's "what the brief missed" list is in `features.md` §9 and §5.27.
+
+### 4.2 What is done (all on the branch)
+
+| Area | Files | State |
+|---|---|---|
+| Research | `docs/research/construction-2026-10-11/`: `features.md` (380 features: 279 core, 72 add-on, 29 later; 50 starter rules), `seo.md` (searches, page plan, the posts), `rules-india.md`, `rules-gcc.md`, `pricing.md`, `name.md`, `brand.md`, `screens.md` (16 screens, the sample world, a 16-scene tour storyboard), `critic.md`, `plan.md` (24-line founder summary, decisions PD1 to PD16, N1 to N3, SD1, PL1 to PL7) | Done. Page fetches were blocked in the cloud, so outside facts come from search summaries, marked [search extract] or [verify]. Re-read them at source before release |
+| Prices | `src/content/prices.ts`: ten `construction-*` rows, proposal-only; `src/lib/offers.ts`; `scripts/lib/it-lint.mjs` (`CONSTRUCTION_PRICE_POSTS`, `OPEN_PROPOSAL_PATHS`, `PROPOSAL_ROW_POSTS`); `scripts/it-services.test.mjs` | Done; tests pass. Core from USD 1,500 (the founder): INR 1,40,000 (FBIL 96.7733 on 8 Oct 2026, rounded down within 5%), AED, QAR or SAR 5,500, KWD 450, OMR or BHD 550 (DINAR_RULE). Care INR 3,000 a month (AED 500) from month 4. USD is not printed |
+| Posts | Ten held posts (date 2099-01-01) in `src/content/blog/`: `construction-erp-cost-india`, `construction-software-kerala`, `construction-software-uae`, `construction-software-saudi-arabia`, `ra-bill-retention-contractors`, `construction-payroll-wps-gcc`, `construction-erp-vs-site-app`, `construction-site-camera-privacy`, `construction-crm-contractors`, `construction-software-cost-gcc`; their routes in `scripts/routes.json`; Wave 7 rows in `docs/SEO-BLOG-PLAN.md`; the construction-cluster block in `scripts/seo-lint.mjs` | Written and reviewed; `validate-posts` and `check-dashes` pass. Each needs its "before its day" check from Wave 7 (vendor prices re-read, rules re-read, a lawyer for CN8) |
+| Kit foundation | `src/components/proposals/construction/`: `kit.tsx` + `kit.module.css` (tokens and primitives), `charts.tsx` (Gantt, S-curve, cash flow, budget bars, cost breakdown), `art.tsx` (avatars, project thumbnails, machines, the `CameraFeed` site-camera art with a time-lapse `progress`), `frames.tsx`, `format.ts`, `qr.tsx`, `README-kit.md` (how to build a screen) | Done. Gallery: `/dev/construction-kit` |
+| Logo | `logo-art.ts`, `logo.tsx` (`LintoraMark`, `LintoraLockup`), `public/proposals/construction-erp-software/` (mark, logo, lockup on dark), `docs/research/construction-2026-10-11/brand-logo/` | Done |
+| Sample data | `data.ts` (one source for every number) and `scripts/construction-kit.test.mjs` (21 tests, in `npm test`) | Done; tests pass |
+| Page | `src/content/proposals/construction-erp-software.ts`; `src/content/proposals/index.ts` (four proposals, newest first); `scripts/proposals.test.mjs`; `src/app/proposals/construction-erp-software/` (page, share card, kit binding, print sheets); `src/app/proposals/_lib/proposal-art.ts` (hub card) | Written; the proposal tests pass. Not yet looked at in a browser: it renders only once the screens and viewer compile |
+| Handoff | this file | Done |
+
+### 4.2a The screens: where they stand
+
+All sixteen screens are written, in eight files, and the whole project type-checks with no errors (npx tsc, 11 Oct 2026, after the builders were paused). The builders were stopped mid-polish when credits ran low, so **no screen has had its final visual review** at 390, 768 and 1440 wide.
+
+| File | Screens (ids) | Preview route |
+|---|---|---|
+| `screens-owner.tsx` + `owner.module.css` | today, ask (Ask Lintora, add-on) | `/dev/cx-owner` |
+| `screens-sales.tsx` | leads, estimate | none yet (its builder stopped before making one) |
+| `screens-projects.tsx` + `projects.module.css` | schedule, boards | `/dev/cx-projects` |
+| `screens-site.tsx` + `site.module.css` | site-report, quality (site tablet) | `/dev/cx-site` |
+| `screens-client.tsx` + `client.module.css` | cameras, client-portal (phone) | `/dev/cx-client` |
+| `screens-supply.tsx` + `supply.module.css` | procurement, subcontractors | `/dev/cx-supply` |
+| `screens-resources.tsx` + `resources.module.css` | equipment, workforce | `/dev/cx-resources` |
+| `screens-finance.tsx` + `finance.module.css` | accounts, automations | `/dev/cx-finance` |
+| `registry.tsx`, `ConstructionScreens.tsx`, `ConstructionScreensPrint.tsx`, `Hero.tsx`, `index.ts` | the viewer, print sheets, hero | `/dev/proposal-tour?kit=construction&view=screens` (also `view=print`, `view=hero`) |
+
+All files are in `src/components/proposals/construction/`; the preview routes are in `src/app/dev/`.
+
+Not started: the tour (`ConstructionTour.tsx`, `ConstructionTourStage.tsx`, `tour-timeline.ts`), the PDF, the build report, and a production build on this branch.
+
+### 4.3 What is left, in order
+
+1. **Finish the sixteen screens** (the table above says which exist). Each group has a temporary preview at `/dev/cx-<group>` (for example `/dev/cx-owner`). The brief every screen builder followed is in section 4.5 below; the contract is in `src/components/proposals/construction/README-kit.md`; the numbers come only from `data.ts`.
+2. **The viewer, print sheets and hero** (`registry.tsx`, `ConstructionScreens.tsx`, `ConstructionScreensPrint.tsx`, `Hero.tsx`, `index.ts`; the `kit === "construction"` branch in `src/app/dev/proposal-tour/page.tsx`): check them at `/dev/proposal-tour?kit=construction&view=screens`, `view=print` and `view=hero` once every screen compiles.
+3. **Look at every screen and the page** at 390, 768 and 1440 wide in a muted browser, and polish to the bar Odanta and Tailora set. Add an "Add-on" chip wherever a screen shows an add-on (the list is in section 4.5).
+4. **`data.ts` fixes from `plan.md`'s build list:** the sample day repeats Tailora's (Wed 28 Oct 2026, 11:40 am): pick another; the client portal's AED rate (about ₹26, not ₹24); P-101's base.
+5. **The tour:** `ConstructionTour.tsx`, `ConstructionTourStage.tsx`, `tour-timeline.ts` and `tour.module.css`, modelled on Tailora's (`src/components/proposals/pets/TailoraTour*.tsx`, `tour-timeline.ts`), from the storyboard in `screens.md` §4 (about 75 seconds, 16 scenes), at `/dev/proposal-tour?kit=construction` with `window.__tourSeek(ms)` and `window.__tourDuration`. Then the film on the Mac (voice and music), as for Odanta.
+6. **Delete the temporary preview routes** `src/app/dev/cx-*/` (dev only, but they are not meant to ship).
+7. **Run every check** (section 5.2) and fix what fails. Watch: the proposal family overlap (Odanta, Tailora, Lintora: at most 20% shared 8-word sequences), the construction cluster, the price lint on the posts (vendor figures need `PRICE_ALLOW` rows once re-read), and the keyword rows.
+8. **Print the PDF**: `node scripts/proposal-pdf.mjs construction-erp-software` against `next start` of the final build, to `public/proposals/construction-erp-software.pdf`, and check every page.
+9. **Write `docs/research/construction-2026-10-11/BUILD-REPORT.md`** in the format of Tailora's (what was built, every check, every shared file touched, what was skipped, the founder's decisions).
+10. **Founder decisions** before release: `plan.md`'s decision table (prices PD1 to PD16, the name N1 to N3, the tagline, the cost breakdown reading PL1, worker languages PL2, release order PL3).
+11. **Release** after Odanta and Tailora: merge, IndexNow for the page, the hub and each post on its day.
+
+### 4.4 Shared files this branch touched (added beside; nothing of Odanta's or Tailora's changed except lists and counts that grow)
+
+`src/content/prices.ts`, `src/lib/offers.ts`, `src/content/proposals/index.ts`, `src/app/proposals/_lib/proposal-art.ts`, `src/app/dev/proposal-tour/page.tsx`, `scripts/lib/it-lint.mjs`, `scripts/seo-lint.mjs`, `scripts/it-services.test.mjs`, `scripts/proposals.test.mjs`, `scripts/routes.json`, `package.json` (one test file appended), `docs/SEO-BLOG-PLAN.md`.
+
+### 4.5 The screen builders' brief (for finishing or redoing a screen)
+
+> Repo: /home/user/marketlube-website (branch claude/construction-erp). Do NOT commit, push or switch branches. Edit ONLY the files your task names. Today is 11 Oct 2026.
+>
+> Product: Lintora (say lin-TOR-uh, from "lintel"), a construction ERP that marketlube.in (a growth partner in Calicut, Kerala) proposes to build for contractors, builders and developers in India and the GCC. It is an "open proposal" page with interactive SAMPLE screens, like Tailora's (pet care; its kit is src/components/proposals/pets/, the model for patterns).
+>
+> Read first: src/components/proposals/construction/README-kit.md (the kit, the canvas and the screen contract), the exports of src/components/proposals/construction/kit.tsx, charts.tsx, art.tsx, frames.tsx, format.ts, data.ts; docs/research/construction-2026-10-11/screens.md (section 1.7 the twelve rules, section 2 the sample world, section 3 the screens); docs/research/construction-2026-10-11/plan.md (what is core and what is an add-on); and the matching Tailora files for patterns (pets/screens-office.tsx, pets/screens-care.tsx, pets/screens-phone.tsx, pets/registry.tsx). An already built screen file to match in quality and style: src/components/proposals/construction/screens-owner.tsx (Today and Ask Lintora).
+>
+> ## Rules
+> - Every number comes from src/components/proposals/construction/data.ts (import it; never re-type a figure data.ts has). If data.ts lacks a number you need, append a small, clearly commented block at the END of data.ts named for your group (other builders may append too: re-read the file right before you edit, keep the edit small), and keep scripts/construction-kit.test.mjs passing (node --experimental-strip-types --no-warnings --test scripts/construction-kit.test.mjs).
+> - All people and firms are fictional, shown with initials and masked phones (for example +91 98xxx xx210). "Sample data" shows on every screen (TopBar and PhoneShell already add it). No real brands of materials, machines, cameras or banks (generic names such as "Sample Cements"). No web addresses for the product. No legal or medical claims. Very easy English in every label. No em dashes and no spaced en dashes in any string. Never "studio".
+> - Add-ons must be labelled where a screen shows them (a small "Add-on" chip): Ask Lintora and the other AI rows, a second company (the Dubai LLC switcher), the Gulf payroll pack (the WPS file), live view on more than one site (each further site), pay links and card payments (online payments), worker languages other than English, Malayalam and Hindi, developer sales, Arabic screens.
+> - Design bar: a top 2026 SaaS product: calm, aligned, dense where the data is and quiet elsewhere, consistent radii and spacing, clear hierarchy, nothing clipped or overlapping, legible when the frame is scaled down to 390 wide (desk text at least 11 design px; key figures large). Use the kit's primitives and tokens; add a screen-level CSS module only for layout.
+> - Never kill processes with pkill -f patterns that could match your own shell. A shared Next dev server runs on http://localhost:3650 (do not start another; if it is down, wait 30 s and retry, then say so in your report).
+>
+> ## The screen contract (exact export names; the registry imports them by name)
+> For each screen with id X (kebab-case in screens.md section 3), export: the page component <Pascal>Page (for example TodayPage, SiteReportPage, ClientPortalPage), the types <Pascal>State and <Pascal>Action, <UPPER_SNAKE>_DEFAULT, the reducer <camel>Reduce, and <UPPER_SNAKE>_BOXES (camera targets for the tour, in design px). Follow README-kit.md exactly: pure, server-safe, no hooks, inert without `on`, `p` for intro progress, `cue` for the tour (ringFor, cueK). Check src/components/proposals/construction/registry.tsx (already written by the shell builder) to see how it imports your exports, and match it.
+> Build every interaction screens.md section 3 lists for your screens (drags, clicks, chips, toggles, sliders as steps), through the reducer.
+>
+> ## Preview and polish
+> Create the temporary dev route src/app/dev/cx-GROUP/page.tsx (GROUP is your group name) with a small client component that holds each screen's state with useReducer and renders it inside the right frame from frames.tsx (laptop or browser for desk screens, the rugged tablet for site-tablet screens, the phone for the portal), each in a ScreenRoot and AppShell as README-kit.md shows (see src/app/dev/cx-owner/page.tsx, already made by the owner builder, as the model). Screenshot with Playwright (import { createRequire } from "node:module"; const require = createRequire("/opt/node22/lib/node_modules/"); const { chromium } = require("playwright"); launch({ args: ["--mute-audio"] })) at 1440, 768 and 390 wide; click through the interactions and screenshot the changed states. Read every PNG and polish until it meets the design bar. Save PNGs under a scratch folder outside the repo.
+>
+> ## Checks
+> npx tsc --noEmit -p . (fix every error in your files; ignore errors in files other builders are writing) and node scripts/check-dashes.mjs on your files.
+>
+> Return a short report: files written, screens done, checks with results, screenshot paths, anything left undone.
+
+### 4.6 How to continue in VS Code
+
+```bash
+git fetch origin
+git checkout claude/construction-erp
+npm ci
+npm run dev            # then open the dev routes below
+```
+
+- `/dev/construction-kit`: the kit gallery.
+- `/dev/cx-<group>`: each screen group's preview (owner, sales, projects, site, client, supply, resources, finance), where it exists.
+- `/dev/proposal-tour?kit=construction&view=screens` (and `view=print`, `view=hero`): the viewer, print and hero.
+- `/proposals/construction-erp-software`: the page (once everything compiles).
+
+A good first prompt for Claude Code: "Read docs/HANDOFF-PROPOSALS.md section 4 and docs/research/construction-2026-10-11/plan.md, then finish Lintora in the order of section 4.3, checking each screen at 390, 768 and 1440 wide."
 
 ---
 

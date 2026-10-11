@@ -25,6 +25,12 @@
  *   ?kit=pets&view=screens         Tailora's twelve interactive sample screens with the page's titles and captions;
  *   ?kit=pets&view=print           the twelve screens as A4 sheets;
  *   ?kit=pets&view=hero            the page's hero (the laptop and the phone).
+ *
+ *   ?kit=construction&view=screens Lintora's sixteen interactive sample screens (the construction ERP proposal,
+ *                                  11 Oct 2026) with the page's titles and captions (also the default view for
+ *                                  now: the tour comes later);
+ *   ?kit=construction&view=print   the sixteen screens as A4 sheets;
+ *   ?kit=construction&view=hero    the page's hero (the laptop and the phone).
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -38,6 +44,10 @@ import { TailoraScreensPrint } from "@/components/proposals/pets/TailoraScreensP
 import { TailoraHero } from "@/components/proposals/pets/Hero";
 import { TailoraTourStage } from "@/components/proposals/pets/TailoraTourStage";
 import { proposal as petsProposal } from "@/content/proposals/pet-care-management-software";
+import { ConstructionScreens } from "@/components/proposals/construction/ConstructionScreens";
+import { ConstructionScreensPrint } from "@/components/proposals/construction/ConstructionScreensPrint";
+import { ConstructionHero } from "@/components/proposals/construction/Hero";
+import { proposal as constructionProposal } from "@/content/proposals/construction-erp-software";
 
 export const metadata: Metadata = {
   title: "Proposal tour stage",
@@ -74,6 +84,32 @@ export default async function ProposalTourStage({ searchParams }: { searchParams
       );
     }
     return <TailoraTourStage record={record === "1"} wide={wide === "1"} />;
+  }
+
+  if (kit === "construction") {
+    if (view === "print") {
+      return (
+        <div className="pb-24 pt-[calc(var(--nav-h)+48px)]">
+          <ConstructionScreensPrint screens={constructionProposal.screens} productName={constructionProposal.productName} onScreen />
+        </div>
+      );
+    }
+    if (view === "hero") {
+      return (
+        <div className="container-wide pb-24 pt-[calc(var(--nav-h)+48px)]">
+          <ConstructionHero productName={constructionProposal.productName} />
+        </div>
+      );
+    }
+    // view=screens, and the default until the tour exists
+    return (
+      <div className="container-wide pb-24 pt-[calc(var(--nav-h)+48px)]">
+        <h1 className="text-h2">{constructionProposal.productName} sample screens</h1>
+        <div className="mt-8">
+          <ConstructionScreens screens={constructionProposal.screens} productName={constructionProposal.productName} />
+        </div>
+      </div>
+    );
   }
 
   if (kit === "dental") {

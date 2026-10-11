@@ -1,0 +1,736 @@
+/*
+ * Layout for Lintora's delivery screens (screens-projects.tsx): Project and schedule, and Team boards. Every length
+ * is in design pixels (var(--cku)); colours are the kit's tokens (kit.module.css). Layout only, plus the few marks
+ * the kit has no primitive for (the Gantt's overlay, the stage-bill diamonds and their pop-up, the drawn photos).
+ */
+
+/* ———————————————— shared ———————————————— */
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 5);
+  height: calc(var(--cku) * 28);
+  padding: 0 calc(var(--cku) * 11);
+  border-radius: var(--r-chip);
+  background: var(--card);
+  box-shadow: inset 0 0 0 var(--hair) var(--line-2);
+  color: var(--ink-2);
+  font-size: calc(var(--cku) * 12);
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+button.filter:hover {
+  background: var(--paper);
+}
+.filterOn,
+button.filterOn:hover {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* ═══════════════════════════════ schedule ═══════════════════════════════ */
+
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 10);
+  margin-right: calc(var(--cku) * 4);
+}
+.ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 8);
+  height: calc(var(--cku) * 28);
+  padding: 0 calc(var(--cku) * 11) 0 calc(var(--cku) * 5);
+  border-radius: var(--r-chip);
+  background: var(--card);
+  box-shadow: inset 0 0 0 var(--hair) var(--line-2);
+  font-size: calc(var(--cku) * 12);
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sched {
+  display: grid;
+  grid-template-rows: calc(var(--cku) * 472) minmax(0, 1fr);
+  gap: calc(var(--cku) * 12);
+  height: 100%;
+}
+.ganttCard {
+  padding-bottom: calc(var(--cku) * 14);
+}
+.gHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 12);
+  height: calc(var(--cku) * 22);
+  margin-bottom: calc(var(--cku) * 8);
+}
+.gTitle {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 10);
+  min-width: 0;
+  white-space: nowrap;
+}
+.gTitle h3 {
+  font-size: calc(var(--cku) * 14);
+  font-weight: 600;
+}
+.gTitle > span:not([class]) {
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+}
+
+.chart {
+  position: relative;
+  flex: none;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* a stage bill on its task */
+.dia {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(var(--cku) * 18);
+  height: calc(var(--cku) * 18);
+  border-radius: calc(var(--cku) * 5);
+  z-index: 2;
+}
+.dia svg {
+  width: calc(var(--cku) * 18);
+  height: calc(var(--cku) * 18);
+  display: block;
+}
+button.dia:hover {
+  background: rgb(36 87 214 / 0.1);
+}
+.diaOn {
+  box-shadow: 0 0 0 calc(var(--cku) * 2) var(--blueprint);
+  background: var(--card);
+}
+.tag {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--cku) * 18);
+  padding: 0 calc(var(--cku) * 6);
+  border-radius: calc(var(--cku) * 5);
+  font-size: calc(var(--cku) * 10.5);
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 1;
+  pointer-events: none;
+}
+.tagDue {
+  background: var(--amber-t);
+  color: #7a4b00;
+  box-shadow: inset 0 0 0 var(--hair) rgb(201 138 0 / 0.35);
+}
+.tagNext {
+  background: var(--blue-t);
+  color: #1b4fb8;
+  box-shadow: inset 0 0 0 var(--hair) rgb(36 87 214 / 0.25);
+}
+
+/* the bar the PM drags */
+.handle,
+.handleStill {
+  position: absolute;
+  border-radius: calc(var(--cku) * 6);
+  z-index: 2;
+}
+.handle {
+  cursor: grab;
+  touch-action: none;
+  box-shadow: inset 0 0 0 calc(var(--cku) * 1.2) rgb(36 87 214 / 0.55);
+  transition: box-shadow 160ms ease, background-color 160ms ease;
+}
+.handle:hover {
+  background: rgb(36 87 214 / 0.08);
+  box-shadow: inset 0 0 0 calc(var(--cku) * 1.5) var(--blueprint);
+}
+.handleOn {
+  cursor: grabbing;
+  background: rgb(36 87 214 / 0.1);
+  box-shadow: inset 0 0 0 calc(var(--cku) * 1.5) var(--blueprint);
+}
+.grip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 3);
+  height: calc(var(--cku) * 18);
+  padding: 0 calc(var(--cku) * 6) 0 calc(var(--cku) * 4);
+  border-radius: calc(var(--cku) * 5);
+  background: var(--blue-t);
+  color: #1b4fb8;
+  font-size: calc(var(--cku) * 10.5);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+.grip svg {
+  width: calc(var(--cku) * 12);
+  height: calc(var(--cku) * 12);
+}
+
+/* what the move did */
+.note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 10);
+  width: calc(var(--cku) * 452);
+  padding: calc(var(--cku) * 10) calc(var(--cku) * 12);
+  border-radius: var(--r-tile);
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+  z-index: 3;
+}
+.noteIcon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--cku) * 30);
+  height: calc(var(--cku) * 30);
+  border-radius: calc(var(--cku) * 9);
+  background: var(--blue-t);
+  color: var(--blueprint);
+  flex: none;
+}
+.noteText {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 2);
+  min-width: 0;
+  flex: 1;
+}
+.noteText b {
+  font-size: calc(var(--cku) * 12);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.noteText span {
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+}
+.noteActs {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--cku) * 6);
+  flex: none;
+}
+.critNote {
+  position: absolute;
+  left: calc(var(--cku) * 220);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 6);
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+}
+.critNote svg {
+  width: calc(var(--cku) * 14);
+  height: calc(var(--cku) * 14);
+  color: var(--blueprint);
+}
+
+/* a stage bill's pop-up */
+.pop {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 10);
+  padding: calc(var(--cku) * 12) calc(var(--cku) * 14) calc(var(--cku) * 12);
+  border-radius: var(--r-tile);
+  background: var(--card);
+  box-shadow: var(--shadow-lift), var(--float);
+  z-index: 4;
+}
+.popHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 8);
+}
+.popKicker {
+  font-size: calc(var(--cku) * 10.5);
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.popTitle {
+  margin-top: calc(var(--cku) * 1);
+  font-size: calc(var(--cku) * 14);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.popFig {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--cku) * 6);
+}
+.popFig b {
+  font-size: calc(var(--cku) * 20);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.popFig > span {
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+}
+.popFig > span:last-child {
+  align-self: center;
+}
+.popRows {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--hair) solid var(--line);
+  margin: 0;
+}
+.popRows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 10);
+  padding: calc(var(--cku) * 5) 0;
+  border-bottom: var(--hair) solid var(--line);
+  font-size: calc(var(--cku) * 11.5);
+}
+.popRows > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.popRows dt {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.popRows dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+  min-width: 0;
+}
+.popRows dd b {
+  font-weight: 600;
+}
+
+/* the cards under the Gantt */
+.bottom {
+  display: grid;
+  grid-template-columns: calc(var(--cku) * 320) calc(var(--cku) * 340) minmax(0, 1fr);
+  gap: calc(var(--cku) * 12);
+  min-height: 0;
+}
+.cardNote {
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-3);
+  white-space: nowrap;
+  padding-top: calc(var(--cku) * 2);
+}
+.health {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--cku) * 8);
+  flex: 1;
+  min-height: 0;
+}
+.health li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--cku) * 3);
+  padding: calc(var(--cku) * 8) calc(var(--cku) * 10);
+  border-radius: var(--r-tile);
+  background: var(--tone-bg);
+  min-width: 0;
+}
+.hLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 6);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  color: var(--tone-ink);
+}
+.hLabel i {
+  width: calc(var(--cku) * 8);
+  height: calc(var(--cku) * 8);
+  border-radius: 50%;
+  flex: none;
+}
+.hValue {
+  font-size: calc(var(--cku) * 13.5);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.hSub {
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delays {
+  display: flex;
+  flex-direction: column;
+}
+.delays li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 8);
+  height: calc(var(--cku) * 24);
+  font-size: calc(var(--cku) * 12);
+}
+.delays li svg {
+  width: calc(var(--cku) * 15);
+  height: calc(var(--cku) * 15);
+  color: var(--ink-3);
+}
+.delays b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dLine {
+  flex: 1;
+  height: 0;
+  border-top: var(--hair) dashed var(--line-2);
+}
+.risk {
+  display: flex;
+  gap: calc(var(--cku) * 8);
+  margin-top: calc(var(--cku) * 6);
+  padding: calc(var(--cku) * 7) calc(var(--cku) * 9);
+  border-radius: calc(var(--cku) * 10);
+  background: var(--amber-t);
+  color: #5c3a00;
+  font-size: calc(var(--cku) * 11);
+  line-height: 1.4;
+}
+.risk svg {
+  width: calc(var(--cku) * 14);
+  height: calc(var(--cku) * 14);
+  margin-top: calc(var(--cku) * 1);
+  color: #c98a00;
+  flex: none;
+}
+.risk b {
+  font-weight: 600;
+  color: #7a4b00;
+}
+
+.look {
+  display: flex;
+  flex-direction: column;
+}
+.look li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 9);
+  height: calc(var(--cku) * 32);
+  font-size: calc(var(--cku) * 12);
+  border-bottom: var(--hair) solid var(--line);
+  min-width: 0;
+}
+.look li:last-child {
+  border-bottom: 0;
+}
+.look b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.look li > span:last-child {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: calc(var(--cku) * 11.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.lookIcon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--cku) * 24);
+  height: calc(var(--cku) * 24);
+  border-radius: calc(var(--cku) * 7);
+  background: var(--slate-t);
+  color: var(--ink-2);
+  flex: none;
+}
+.lookIcon svg {
+  width: calc(var(--cku) * 13);
+  height: calc(var(--cku) * 13);
+}
+
+/* ═══════════════════════════════ boards ═══════════════════════════════ */
+
+.boards {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 12);
+  height: 100%;
+}
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 16);
+  flex: none;
+}
+.toolbar > :first-child {
+  flex: 1;
+}
+.toolRight {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 14);
+  height: calc(var(--cku) * 34);
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+  box-shadow: inset 0 calc(var(--cku) * -1) 0 var(--line);
+  padding-left: calc(var(--cku) * 16);
+  margin-left: calc(var(--cku) * -16);
+}
+.sep {
+  width: var(--hair);
+  height: calc(var(--cku) * 18);
+  background: var(--line-2);
+}
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(var(--cku) * 10);
+  flex: 1;
+  min-height: 0;
+}
+.col {
+  min-height: 0;
+}
+.colHint {
+  font-size: calc(var(--cku) * 10.5);
+  font-weight: 600;
+  color: #7a4b00;
+}
+.cw {
+  position: relative;
+  border-radius: var(--r-tile);
+  touch-action: none;
+  user-select: none;
+  flex: none;
+}
+.cw[role="button"] {
+  cursor: grab;
+}
+.cwLift {
+  z-index: 20;
+  pointer-events: none;
+  cursor: grabbing;
+}
+.cwFresh {
+  animation: arrive 420ms var(--ease) both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--cku) * -10));
+  }
+}
+.more,
+.empty {
+  padding: calc(var(--cku) * 6) calc(var(--cku) * 4);
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-3);
+}
+.more {
+  font-weight: 500;
+}
+.empty {
+  padding: calc(var(--cku) * 14) calc(var(--cku) * 12);
+  border-radius: var(--r-tile);
+  border: var(--hair) dashed var(--line-2);
+  line-height: 1.45;
+}
+
+.sub {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 4);
+}
+.linkLine {
+  display: flex;
+  gap: calc(var(--cku) * 5);
+  padding: calc(var(--cku) * 5) calc(var(--cku) * 7);
+  border-radius: calc(var(--cku) * 8);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: calc(var(--cku) * 10.5);
+  line-height: 1.4;
+}
+.linkLine svg {
+  width: calc(var(--cku) * 12);
+  height: calc(var(--cku) * 12);
+  margin-top: calc(var(--cku) * 1);
+  flex: none;
+}
+.stamp {
+  font-size: calc(var(--cku) * 10.5);
+  color: var(--ink-3);
+}
+.approved {
+  color: #17683b;
+  font-weight: 500;
+}
+.waits {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--cku) * 20);
+  padding: 0 calc(var(--cku) * 7);
+  border-radius: var(--r-chip);
+  background: var(--amber-t);
+  color: #7a4b00;
+  font-size: calc(var(--cku) * 10.5);
+  font-weight: 600;
+}
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 6);
+  font-size: calc(var(--cku) * 10.5);
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+.clientRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 6);
+  width: 100%;
+  font-size: calc(var(--cku) * 11);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.clientRow > svg {
+  width: calc(var(--cku) * 13);
+  height: calc(var(--cku) * 13);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--cku) * 4);
+}
+.photos figure {
+  position: relative;
+  margin: 0;
+  border-radius: calc(var(--cku) * 6);
+  overflow: hidden;
+}
+.photos figcaption {
+  position: absolute;
+  left: calc(var(--cku) * 3);
+  bottom: calc(var(--cku) * 3);
+  padding: calc(var(--cku) * 1) calc(var(--cku) * 4);
+  border-radius: calc(var(--cku) * 4);
+  background: rgb(14 23 38 / 0.72);
+  color: #ffffff;
+  font-size: calc(var(--cku) * 9.5);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the tour's flying hand-off card */
+.fly {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 8);
+  padding: 0 calc(var(--cku) * 12);
+  border-radius: var(--r-tile);
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+  font-size: calc(var(--cku) * 12);
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 30;
+  pointer-events: none;
+}
+.fly svg {
+  width: calc(var(--cku) * 15);
+  height: calc(var(--cku) * 15);
+  color: var(--blueprint);
+}
+
+/* the amber box after a move the plan does not allow */
+.blockNote {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--cku) * 22);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 12);
+  width: calc(var(--cku) * 520);
+  padding: calc(var(--cku) * 12) calc(var(--cku) * 12) calc(var(--cku) * 12) calc(var(--cku) * 14);
+  border-radius: var(--r-tile);
+  background: var(--amber-t);
+  box-shadow: inset 0 0 0 var(--hair) rgb(201 138 0 / 0.4), var(--float);
+  color: #5c3a00;
+  z-index: 40;
+}
+.blockNote > div {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 2);
+  flex: 1;
+  min-width: 0;
+  font-size: calc(var(--cku) * 11.5);
+  line-height: 1.4;
+}
+.blockNote b {
+  font-size: calc(var(--cku) * 13);
+  font-weight: 600;
+  color: #7a4b00;
+}
+.blockIcon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--cku) * 32);
+  height: calc(var(--cku) * 32);
+  border-radius: calc(var(--cku) * 9);
+  background: var(--amber);
+  color: var(--ink);
+  flex: none;
+}
+.toastRule {
+  padding: calc(var(--cku) * 2) calc(var(--cku) * 6);
+  border-radius: calc(var(--cku) * 5);
+  background: rgb(255 255 255 / 0.12);
+  color: #aeb8c8;
+  font-size: calc(var(--cku) * 10.5);
+  font-weight: 600;
+}

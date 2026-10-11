@@ -2204,3 +2204,68 @@ export const PORTAL_LABELS: Record<"en" | "ml", PortalLabels> = {
   en: { home: "Home", live: "Live", money: "Money", approvals: "Approvals", documents: "Documents", pay: "Pay", approve: "Approve", ask: "Ask a question", whereMoney: "Where your money went" },
   ml: { home: "ഹോം", live: "ലൈവ്", money: "പണം", approvals: "അംഗീകാരങ്ങൾ", documents: "രേഖകൾ", pay: "അടയ്ക്കുക", approve: "അംഗീകരിക്കുക", ask: "ഒരു ചോദ്യം ചോദിക്കുക", whereMoney: "നിങ്ങളുടെ പണം എവിടെ പോയി" },
 };
+
+/* ———————————————— site group (screens-site.tsx): the report's photos and the quality screen's extras ———————————————— */
+
+export type SitePhotoKind = "plaster" | "conduit" | "frame" | "cement" | "curing" | "mixer";
+
+/** The 12 photos on today's P-101 report (5 sent before the network dropped at 9:55 am, 7 waiting); each stamped with time, GPS and JP */
+export const SITE_PHOTOS: readonly { id: string; at: string; what: string; kind: SitePhotoKind; sent: boolean }[] = [
+  { id: "PH-01", at: "8:06 am", what: "Sunshade curing, day 4", kind: "curing", sent: true },
+  { id: "PH-02", at: "8:31 am", what: "Plaster, bedroom 2, north wall", kind: "plaster", sent: true },
+  { id: "PH-03", at: "9:02 am", what: "Conduit chasing, kitchen", kind: "conduit", sent: true },
+  { id: "PH-04", at: "9:18 am", what: "Door frame, bedroom 3", kind: "frame", sent: true },
+  { id: "PH-05", at: "9:47 am", what: "Cement store before the delivery", kind: "cement", sent: true },
+  { id: "PH-06", at: "10:05 am", what: "Cement in, GRN-0612", kind: "cement", sent: false },
+  { id: "PH-07", at: "10:09 am", what: "Cement bags counted", kind: "cement", sent: false },
+  { id: "PH-08", at: "10:31 am", what: "Plaster, bedroom 2, east wall", kind: "plaster", sent: false },
+  { id: "PH-09", at: "10:48 am", what: "Conduit chasing, utility", kind: "conduit", sent: false },
+  { id: "PH-10", at: "11:05 am", what: "Door frame, bedroom 4", kind: "frame", sent: false },
+  { id: "PH-11", at: "11:22 am", what: "Mixer at the plaster mix", kind: "mixer", sent: false },
+  { id: "PH-12", at: "11:36 am", what: "Plaster, bedroom 2, west wall", kind: "plaster", sent: false },
+];
+
+/** When the site tablet lost the network today */
+export const SITE_NETWORK = { lostAt: "9:55 am", savedOn: "Saved on this tablet" } as const;
+
+/* ———————————————— supply screens (procurement, subcontractors): small additions ———————————————— */
+
+/**
+ * RA-05's measurement edit on the subcontractors screen (screens.md §3.9): the engineer's re-check of "This bill"
+ * block work (64.8 to 60.0 m³), reached with the stepper in steps of 1.2 m³. rasheedBill works out the rest.
+ */
+export const RA05_EDIT = { blockTo: 60.0, step: 1.2 } as const;
+
+/* ———————————————— client group (screens-client.tsx): the cameras' privacy lines ———————————————— */
+
+/**
+ * The privacy panel's lines that CAMERA_PRIVACY does not hold (features.md §7.4), and which site's live view is in
+ * the core: live view at one site (P-101) is in the core; each further site (P-102, P-104) is an add-on (plan.md).
+ */
+export const CAMERA_RULES = {
+  notice: "Notice boards at every gate say cameras are in use, in English, Malayalam and Hindi",
+  ownProject: "A client sees only their own project's cameras",
+  keep: "Snapshots and time-lapse are kept for the project and its defect period, then deleted",
+  coreSite: "P-101",
+} as const;
+
+/* ———————————————— projects group (screens-projects.tsx): the hand-off card's photos ———————————————— */
+
+/** C-35's three photos (FF bedroom 4 and bath 3, block walls done), taken today and stamped with time, GPS and JP */
+export const HANDOFF_PHOTOS = {
+  stamp: "JP",
+  gps: "GPS inside site",
+  photos: [
+    { id: "PH-21", at: "10:46 am", what: "Bedroom 4, east wall" },
+    { id: "PH-22", at: "10:48 am", what: "Bedroom 4, window side" },
+    { id: "PH-23", at: "10:51 am", what: "Bath 3, door side" },
+  ],
+} as const;
+
+/** P-103's snag walk, when the open snags' photos were taken (the plan's pins come from it) */
+export const SNAG_WALK = { date: "Wed 21 Oct", by: "Nimisha J.", initials: "NJ" } as const;
+
+/* ———————————————— sales group (screens-sales.tsx): Sameer T.'s budget as numbers ———————————————— */
+
+/** SAMEER.budget ("₹70 to 80 lakh") as numbers, so the quick estimate can say inside, under or over his budget */
+export const SAMEER_BUDGET = { min: 7000000, max: 8000000 } as const;
