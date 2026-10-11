@@ -75,12 +75,14 @@ const PLACE: Record<Frame, Place> = {
   browser: place("browser", 160, 40, 960),
   tablet: place("tablet", 160, 36, 960),
   // the phone stands right of the big words (scene 15)
-  phone: place("phone", 822, 44, 300),
+  phone: place("phone", 822, 17, 326),
 };
 
 /** Where the camera puts a box's centre, and the room it fills (between the chips at the top and the caption) */
 const FOCUS = { x: 640, y: 338 };
 const FIT = { w: 1120, h: 520 };
+/** The caption's top: a zoomed screen may stop here (night ground behind the caption) so its last row stays clear of it */
+const SAFE_BOTTOM = 636;
 /** The most the camera zooms: about 1.75 stage px for each design px */
 const MAX_PX = 1.75;
 
@@ -99,15 +101,20 @@ function camOn(frame: Frame, b: Box, zoom?: number, focus = FOCUS): Cam {
   const cy = pl.sy + kk * (b.y + b.h / 2);
   let tx = focus.x - pl.x - s * cx;
   let ty = focus.y - pl.y - s * cy;
-  // no bare ground at an edge: where the screen is bigger than the stage, it covers it; else, where the frame is
+  // no bare ground at a side: a screen bigger than the stage covers it (down to the caption's top, so a box at the
+  // screen's foot stays above the caption); else a frame bigger than the stage covers it; else the frame stays inside
   const W = TOUR_SIZE.w;
   const H = TOUR_SIZE.h;
   const cwS = s * pl.cw;
   const chS = s * kk * pl.uh;
+  const fw = s * pl.w;
+  const fh = s * pl.h;
   if (cwS >= W) tx = Math.min(-pl.x - s * pl.sx, Math.max(W - pl.x - s * pl.sx - cwS, tx));
-  else if (s * pl.w >= W) tx = Math.min(-pl.x, Math.max(W - pl.x - s * pl.w, tx));
-  if (chS >= H) ty = Math.min(-pl.y - s * pl.sy, Math.max(H - pl.y - s * pl.sy - chS, ty));
-  else if (s * pl.h >= H) ty = Math.min(-pl.y, Math.max(H - pl.y - s * pl.h, ty));
+  else if (fw >= W) tx = Math.min(-pl.x, Math.max(W - pl.x - fw, tx));
+  else tx = Math.max(-pl.x, Math.min(W - pl.x - fw, tx));
+  if (chS >= H) ty = Math.min(-pl.y - s * pl.sy, Math.max(SAFE_BOTTOM - pl.y - s * pl.sy - chS, ty));
+  else if (fh >= H) ty = Math.min(-pl.y, Math.max(SAFE_BOTTOM - pl.y - fh, ty));
+  else ty = Math.max(-pl.y, Math.min(H - pl.y - fh, ty));
   return { s, tx, ty };
 }
 

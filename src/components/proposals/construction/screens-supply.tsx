@@ -35,6 +35,7 @@ import {
 import {
   CEMENT_TREND,
   CLOSED_WORK_ORDERS,
+  GRN0609_PHOTOS,
   GRNS,
   HOURS,
   MATERIAL_CHECK,
@@ -815,6 +816,33 @@ function SlipArt() {
 
 const GPS = RA05_PHOTOS.gps;
 
+/** A photo of the M-sand load or its heap, drawn (a sample picture) */
+function SandArt({ heap }: { heap?: boolean }) {
+  return (
+    <svg viewBox="0 0 160 96" preserveAspectRatio="xMidYMid slice" aria-hidden className={x.shotArt}>
+      <rect width="160" height="96" fill="#DCD6CA" />
+      <rect y="66" width="160" height="30" fill="#CFC7B8" />
+      {heap ? (
+        <>
+          <path d="M18 78C40 40 70 30 92 34c24 4 40 26 52 44z" fill="#B49B78" />
+          <path d="M40 60c14-10 30-14 44-12" stroke="#C9B391" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <rect x="112" y="40" width="4" height="38" fill="#5B6270" />
+          <rect x="100" y="38" width="28" height="6" rx="2" fill="#FFB81C" />
+        </>
+      ) : (
+        <>
+          <rect x="22" y="34" width="96" height="34" rx="3" fill="#8D99AE" />
+          <path d="M26 36c16-14 52-18 88-2v4H26z" fill="#B49B78" />
+          <rect x="118" y="42" width="24" height="26" rx="3" fill="#6B7487" />
+          <circle cx="44" cy="72" r="8" fill="#2B3240" />
+          <circle cx="100" cy="72" r="8" fill="#2B3240" />
+          <circle cx="132" cy="72" r="8" fill="#2B3240" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 function GrnTab({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
   const [ok, short] = GRNS;
   const ar34 = PREVIEWS["AR-34"];
@@ -1141,7 +1169,15 @@ function CheckTab({ s, on, p, cue }: { s: ProcurementState; on?: (a: Procurement
               </span>
             </div>
             <div className={x.checkFoot}>
-              <span className={x.hint}>Open the cement row to see its weekly trend.</span>
+              <span className={x.teaser} role="img" aria-label={`Cement each week: ${CEMENT_TREND.map((t) => `${t.pct}%`).join(", ")}`}>
+                {CEMENT_TREND.map((t) => (
+                  <i key={t.week} style={{ height: `${((t.pct / CEMENT_TREND[CEMENT_TREND.length - 1].pct) * 100).toFixed(0)}%`, background: t.pct > c.allowedPct ? TONES.amber.solid : "#2457D6" }} />
+                ))}
+              </span>
+              <span className={x.teaserText}>
+                <b>Up {RISES} weeks in a row</b>
+                <span>Open the cement row, or the trend, to see each week.</span>
+              </span>
               <Btn kind="soft" small icon={TrendingUp} onClick={on ? () => on({ type: "trend", open: true }) : undefined}>
                 Show the trend
               </Btn>
@@ -1320,7 +1356,7 @@ function SubList({ s, on, base, p, cue }: { s: SubcontractorsState; on?: (a: Sub
     { id: "dubai", label: "Dubai", n: SUBCONTRACTORS.filter((sub) => WHO_OF(sub) === "dubai").length, addOn: true },
   ];
   return (
-    <Card className={x.list} title="Subcontractors" action={<span className={x.listCount}>{SUBCONTRACTORS.length} active</span>} id="list" style={{ ...rise(p, 0.02), ...ringFor(cue, "list") }}>
+    <Card className={x.list} title={`${SUBCONTRACTORS.length} subcontractors`} action={<span className={x.listCount}>Billed · held</span>} id="list" style={{ ...rise(p, 0.02), ...ringFor(cue, "list") }}>
       <Filters items={chips} value={s.who} onChange={on ? (who) => on({ type: "who", who }) : undefined} label="Company" id="who" style={ringFor(cue, "who")} />
       {s.who === "dubai" && (
         <p className={x.listGroup}>
@@ -1356,7 +1392,9 @@ function SubList({ s, on, base, p, cue }: { s: SubcontractorsState; on?: (a: Sub
                 </span>
                 <span className={x.subLine}>
                   <span className={x.subTrade}>{tradeOf(sub)}</span>
-                  <span className={x.subHeld}>held {amt(live.retention, sub.currency)}</span>
+                  <span className={x.subHeld} title="Retention held">
+                    {amt(live.retention, sub.currency)}
+                  </span>
                 </span>
                 <span className={cx(x.subLine, long && x.subLineWrap)}>
                   <span className={x.subMeta}>{PROJ_ORDERS(sub)}</span>
@@ -1377,7 +1415,11 @@ function SubList({ s, on, base, p, cue }: { s: SubcontractorsState; on?: (a: Sub
           );
         })}
       </ul>
-      <p className={x.listFoot}>Billed to date, and the retention held from it</p>
+      {s.who === "dubai" && (
+        <p className={x.listNote}>
+          The Dubai company keeps its own subcontractors, work orders and retention in dirhams, apart from the rupee books.
+        </p>
+      )}
     </Card>
   );
 }
@@ -1410,7 +1452,7 @@ type MRow = { kind: "line"; i: 0 | 1 } | { kind: "gross" };
 /** A measurement photo, drawn (a sample picture): block work or plaster */
 function WorkPhoto({ kind }: { kind: "block" | "plaster" }) {
   return (
-    <svg viewBox="0 0 40 32" aria-hidden className={x.workPhoto}>
+    <svg viewBox="0 0 40 32" preserveAspectRatio="xMidYMid slice" aria-hidden className={x.workPhoto}>
       <rect width="40" height="32" fill={kind === "block" ? "#B9B2A4" : "#D8D3C8"} />
       {kind === "block" ? (
         [0, 1, 2, 3, 4].map((r) => (
@@ -1427,10 +1469,6 @@ function WorkPhoto({ kind }: { kind: "block" | "plaster" }) {
           <path d="M4 9c4-2 9-2 14 0M3 18c5-2 10-2 15 0M5 26c4-1.5 8-1.5 12 0" stroke="#D9D3C7" strokeWidth="1.4" fill="none" />
         </>
       )}
-      <rect x="0" y="24" width="40" height="8" fill="rgb(14 23 38 / 0.72)" />
-      <text x="20" y="30.2" textAnchor="middle" fontSize="6" fontWeight="600" fill="#FFFFFF">
-        {RA05_PHOTOS.by}
-      </text>
     </svg>
   );
 }
@@ -1464,18 +1502,18 @@ function BillCard({ s, on, bill, p, cue }: { s: SubcontractorsState; on?: (a: Su
         );
       },
     },
-    { key: "rate", label: "Rate", w: 84, align: "right", cell: (r) => (r.kind === "gross" ? null : `${inr(RA05.lines[r.i].rate)} a ${RA05.lines[r.i].unit}`) },
+    { key: "rate", label: "Rate", w: 72, align: "right", cell: (r) => (r.kind === "gross" ? null : <Cell main={inr(RA05.lines[r.i].rate)} sub={`a ${RA05.lines[r.i].unit}`} />) },
     {
       key: "prev",
       label: "Previous",
-      w: 82,
+      w: 80,
       align: "right",
       cell: (r) => (r.kind === "gross" ? <b>{inr(RA05.gross.prev)}</b> : `${fmtQ(RA05.lines[r.i].prev, RA05.lines[r.i].unit)} ${RA05.lines[r.i].unit}`),
     },
     {
       key: "now",
       label: "This bill",
-      w: 128,
+      w: 120,
       align: "right",
       cell: (r) => {
         if (r.kind === "gross") return null;
@@ -1513,15 +1551,15 @@ function BillCard({ s, on, bill, p, cue }: { s: SubcontractorsState; on?: (a: Su
     {
       key: "to",
       label: "To date",
-      w: 82,
+      w: 80,
       align: "right",
       cell: (r) => (r.kind === "gross" ? <b>{inr(RA05.gross.prev + bill.gross)}</b> : `${fmtQ(round1(RA05.lines[r.i].prev + qtyNow(r.i)), RA05.lines[r.i].unit)} ${RA05.lines[r.i].unit}`),
     },
-    { key: "amt", label: "Amount", w: 92, align: "right", cell: (r) => <b>{inr(r.kind === "gross" ? bill.gross : amount(r.i))}</b> },
+    { key: "amt", label: "Amount", w: 86, align: "right", cell: (r) => <b>{inr(r.kind === "gross" ? bill.gross : amount(r.i))}</b> },
     {
       key: "qs",
       label: "QS",
-      w: 40,
+      w: 36,
       align: "center",
       cell: (r) => (r.kind === "gross" ? null : <Check on label={`Checked by ${SREEJA.name}`} />),
     },
@@ -1607,6 +1645,10 @@ function DeductionsCard({ s, on, bill, p, cue }: { s: SubcontractorsState; on?: 
             </div>
           );
         })}
+      </div>
+      <div className={x.dedTotal}>
+        <span>Deductions in all</span>
+        <b>−{inr(full.deductions - sum(DED_IDS.filter((id) => s.off[id]).map((id) => full.amounts[id])))}</b>
       </div>
     </Card>
   );
@@ -1796,12 +1838,12 @@ function OrdersTab({ s, on, base, p }: { s: SubcontractorsState; on?: (a: Subcon
   const cols: Column<WoRow>[] = [
     { key: "id", label: "Order", w: 96, cell: (r) => <Cell main={r.id} sub={r.project} /> },
     { key: "sub", label: "Subcontractor and scope", cell: (r) => <Cell main={subOf(r.sub).name} sub={r.scope} /> },
-    { key: "value", label: "Value", w: 112, align: "right", cell: (r) => amt(r.value, r.currency) },
-    { key: "billed", label: "Billed", w: 112, align: "right", cell: (r) => <b>{amt(billedOf(r), r.currency)}</b> },
+    { key: "value", label: "Value", w: s.who === "dubai" ? 116 : 100, align: "right", cell: (r) => amt(r.value, r.currency) },
+    { key: "billed", label: "Billed", w: s.who === "dubai" ? 116 : 100, align: "right", cell: (r) => <b>{amt(billedOf(r), r.currency)}</b> },
     {
       key: "pct",
       label: "Billed so far",
-      w: 132,
+      w: 124,
       cell: (r) =>
         CLOSED.has(r.id) ? (
           <Chip tone="green">Closed</Chip>

@@ -91,9 +91,13 @@ button.filterOn:hover {
 .groups {
   display: flex;
   flex-direction: column;
+  gap: 0;
   flex: 1;
   min-height: 0;
   padding: 0 calc(var(--cku) * 10) calc(var(--cku) * 10);
+}
+.groups > section:last-of-type {
+  margin-bottom: calc(var(--cku) * 14);
 }
 .group {
   display: flex;
@@ -219,7 +223,7 @@ button.mRowOn:hover {
   display: flex;
   flex-direction: column;
   gap: calc(var(--cku) * 10);
-  margin-top: calc(var(--cku) * 14);
+  margin-top: auto;
   padding: calc(var(--cku) * 14);
   border-radius: var(--r-tile);
   background: var(--paper);

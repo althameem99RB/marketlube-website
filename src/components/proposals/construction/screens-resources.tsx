@@ -373,7 +373,7 @@ function ListFoot({ s }: { s: EquipmentState }) {
         </p>
         <p className={r.listNote}>
           <Wrench aria-hidden strokeWidth={1.9} />
-          {machineOf(GENERATOR_SERVICE.id).id} is {GENERATOR_SERVICE.overdue} h past its service; {blocked} vehicle is off the road for papers.
+          {machineOf(GENERATOR_SERVICE.id).id} is {GENERATOR_SERVICE.overdue} h past its service. {blocked} vehicle is off the road for its papers.
         </p>
       </div>
     );

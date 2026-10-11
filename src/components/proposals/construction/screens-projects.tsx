@@ -1164,8 +1164,8 @@ function cardParts(id: string, board: BoardId, col: string, s: BoardsState, colW
   const sub: ReactNode[] = [];
   // the line's height (design px) as it draws, for the column's fit
   let subH = 0;
-  const note = (t: string) => wrapLines(t, inner, 6.1) * 14.9;
-  const boxed = (t: string) => 10 + wrapLines(t, inner - 31, 6.1) * 15.4;
+  const note = (t: string) => wrapLines(t, inner, 5.9) * 14.9;
+  const boxed = (t: string) => 10 + wrapLines(t, inner - 31, 5.9) * 15.4;
   if (link) {
     const text = `Waits for ${link.id}, ${link.title.replace(/^FF /, "").replace(/^conduits, /, "conduits ")}`;
     sub.push(<span key="n">{k.note}</span>);
