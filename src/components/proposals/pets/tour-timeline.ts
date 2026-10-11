@@ -107,7 +107,7 @@ export const KEYS = {
   groomCoco: 31700,
   groomMoveFrom: 32900,
   groomMoveTo: 33800,
-  groomDry: 34200,
+  groomDry: 33500,
   // boarding
   boardK4: 36700,
   boardFeeding: 38100,

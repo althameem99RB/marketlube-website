@@ -1,7 +1,7 @@
 ---
 title: "Grooming Salon Software Cost in India: A Rupee Breakdown"
 description: "What a grooming salon in India pays for software in a year: monthly plans, a custom build, card and UPI fees, WhatsApp messages, and when each one pays off."
-date: "2099-01-01" # HELD (Tailora, P4): every vendor price re-read on the vendor's own page before release (seo.md §6); the lead sets the real day
+date: "2099-01-01" # HELD (Tailora, P4): the lead sets the real day. STILL OPEN before release (review, 12 Oct 2026): the two vendor prices are Capterra's listings, not the vendors' own pages (Capterra refused a direct read; the vendors' price pages were not found). Open each vendor's own page in a browser, link and date each row, or drop the row. Razorpay's fee was read on razorpay.com/pricing on 12 Oct 2026
 category: "software-erp-and-apps"
 tags: ["pets", "grooming", "pricing", "india", "pet-care-software", "custom-software"]
 keyword: "pet grooming software price"
@@ -11,7 +11,7 @@ services: ["custom-software-development"]
 industries: []
 ---
 
-> **Quick answer:** A grooming salon's software bill has four parts: the software itself, payment fees, message fees and the time it takes to run. Monthly booking plans in India run from a few hundred rupees to a few thousand a month. A custom system costs more at the start: our Tailora Core starts from ₹1,00,000 once, then care with hosting from ₹2,000 a month from month 4, so ₹1,18,000 before GST in year one. WhatsApp reminders cost about ₹0.115 each plus GST. Prices as listed on 11 October 2026.
+> **Quick answer:** A grooming salon's software bill has four parts: the software itself, payment fees, message fees and the time it takes to run. Monthly plans listed for Indian pet businesses start at a few hundred rupees a month. A custom system costs more at the start: our Tailora Core starts from ₹1,00,000 once, then care with hosting from ₹2,000 a month from month 4, so ₹1,18,000 before GST in year one. WhatsApp reminders cost about ₹0.115 each plus GST. Prices as listed on 12 October 2026.
 
 We are a growth partner in Calicut, and our [custom software development](/services/custom-software-development) team has designed [Tailora, a system for vet clinics, groomers, boarding and pet shops](/proposals/pet-care-management-software). Monthly plans compete with a custom build, so this guide lays both out in rupees, and says when each one is the better buy.
 
@@ -24,16 +24,16 @@ We are a growth partner in Calicut, and our [custom software development](/servi
 
 ## What monthly grooming software costs
 
-Most grooming software sold in India is a monthly plan. As listed on 11 October 2026:
+Most grooming software sold in India is a monthly plan. These are the starting prices on Capterra's public listings, as they showed on 12 October 2026:
 
-| Product | What it is | Listed price |
+| Product | What it is | Starting price on Capterra's listing |
 |---|---|---|
-| Happy Grooming | Grooming bookings, part of a group of pet apps | US$7 a month for its first plan |
-| PetBoard | Boarding and daycare first, made in India | ₹199 a month for its first plan |
-| Koko | Pet business software, India | ₹999 to ₹3,500 a month, as one comparison list shows it |
-| Petpooja Invoice | Billing for shops, not made for grooming | ₹8,500 a year plus GST |
+| Happy Grooming | Bookings, staff and billing for pet salons and mobile groomers | US$7 a month |
+| PetBoard | For boarders, trainers, groomers and sitters in India | ₹199 a month |
 
-Read each vendor's own page before you decide: plans change, and limits on bookings, staff or branches can push a salon up a plan.
+General billing software is another route. Petpooja Invoice is made for shops, not for grooming, and its own page sells one plan for a flat yearly fee without printing the figure, so ask for it.
+
+A listing shows a starting price only. Read each vendor's own page before you decide: plans change, and limits on bookings, staff or branches can push a salon up a plan.
 
 What a monthly plan does well: you start this week, and you pay little up front. What it does less well: it was built for salons in general, often abroad, so UPI on every bill, GST lines, Malayalam messages, a vet's notes on the same pet or a boarding stay in the same record may be missing or cost extra.
 
@@ -50,9 +50,9 @@ Payment is half to start and half once your team has tested it. A first working 
 
 ## Payment fees
 
-A gateway charges a share of each card or link payment. Razorpay lists 2% plus 18% GST on that fee for standard payments, as its pricing page read in search results on 11 October 2026. On a ₹1,400 groom paid by card, that is ₹28 plus ₹5.04 GST, or ₹33.04.
+A gateway charges a share of each card or link payment. Razorpay's pricing page, read on 12 October 2026, lists a platform fee of "2% per successful transaction", with 18% GST on that fee. On a ₹1,400 groom paid by card, that is ₹28 plus ₹5.04 GST, or ₹33.04. The same page says the 2% applies to UPI payments taken through the gateway too.
 
-Most parents in Kerala pay by UPI. A UPI QR printed on the bill with the amount filled in lets them pay straight to your bank account, which is how Tailora's bills work in the core. Check your bank's terms for any charges on your account.
+Most parents in Kerala pay by UPI. A UPI QR printed on the bill with the amount filled in lets them pay straight to your bank account, with no gateway in between, which is how Tailora's bills work in the core. Check your bank's terms for any charges on your account.
 
 ## Message fees
 
@@ -99,6 +99,6 @@ Whoever you buy from, ask these before you sign:
 
 ## Before you rely on this
 
-Vendor prices were taken from listings and comparison pages on 11 October 2026; open each vendor's own page before you decide. Message rates are Meta's from 1 October 2026 as resellers publish them. Our prices come from our price list and were reviewed on 11 October 2026. This is not tax advice: your accountant sets the GST on your services.
+The two vendor prices are the starting prices on Capterra's listings on 12 October 2026, not the vendors' own pages; open each vendor's own page before you decide. Razorpay's fee is from its pricing page on the same day. Message rates are Meta's from 1 October 2026 as resellers publish them. Our prices come from our price list, and they hold until our next price review on 9 January 2027. This is not tax advice: your accountant sets the GST on your services.
 
 Read the [Tailora proposal](/proposals/pet-care-management-software), see [our pricing](/pricing), or compare [custom software costs in India](/blog/custom-software-development-cost-india).

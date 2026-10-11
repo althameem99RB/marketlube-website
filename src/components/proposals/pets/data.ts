@@ -1,7 +1,9 @@
 /**
  * Tailora's sample data: one made-up pet care centre in Kozhikode on Wednesday 28 October 2026 at 11:40 am
  * (docs/research/pets-2026-10-11/screens.md §1). Every screen, print sheet and tour frame draws from here, and
- * scripts/pets-kit.test.mjs checks that every sum holds (the totals are stated, then proved, never assumed).
+ * scripts/pets-kit.test.mjs checks the sums and the lines that must agree across screens (a total is stated, then
+ * proved from its parts; a sentence that quotes a figure is rebuilt from that figure). The test's own head lists what
+ * it covers.
  *
  * Honesty: every pet, parent and staff member is fictional; parents show as a first name and an initial with a
  * masked phone; no real business, brand, vet, groomer or supplier is named; medicines and food by kind only. The tax
@@ -105,6 +107,12 @@ export const PARENTS = {
   farhan: { id: "farhan", name: "Farhan S.", initials: "FS", phone: "+91 96••• ••605" },
   maya: { id: "maya", name: "Maya P.", initials: "MP", phone: "+91 99••• ••830" },
   suresh: { id: "suresh", name: "Suresh N.", initials: "SN", phone: "+91 95••• ••174" },
+  // parents with a bill past 30 days and nothing booked today (OVERDUE_BILLS)
+  manu: { id: "manu", name: "Manu S.", initials: "MS", phone: "+91 98••• ••645" },
+  jisha: { id: "jisha", name: "Jisha P.", initials: "JP", phone: "+91 94••• ••502" },
+  naveen: { id: "naveen", name: "Naveen C.", initials: "NC", phone: "+91 99••• ••238" },
+  leena: { id: "leena", name: "Leena M.", initials: "LM", phone: "+91 90••• ••917" },
+  sajan: { id: "sajan", name: "Sajan T.", initials: "ST", phone: "+91 97••• ••460" },
 } as const satisfies Record<string, Parent>;
 
 export type ParentId = keyof typeof PARENTS;
@@ -171,6 +179,7 @@ export const PETS = {
   sheru: pet("sheru", "Sheru", "dog", "Labrador", "Male", "6 y", "george", "#E2C185", "#BE9A5C"),
   kitty: pet("kitty", "Kitty", "cat", "Persian", "Female", "5 y", "sruthi", "#F3EEE7", "#CBBFB0"),
   jimmy: pet("jimmy", "Jimmy", "dog", "Beagle", "Male", "3 y", "nimmy", "#F5EFE6", "#9A6236"),
+  julie: pet("julie", "Julie", "dog", "Dachshund", "Female", "2 y", "rohan", "#7A4526", "#4E2A14"),
   snoopy: pet("snoopy", "Snoopy", "dog", "Beagle", "Male", "2 y", "lakshmi", "#F5EFE6", "#7C5130"),
   tara: pet("tara", "Tara", "cat", "Indie", "Female", "1 y", "priya", "#D7A06A", "#A8723E"),
   sweety: pet("sweety", "Sweety", "dog", "Pomeranian", "Female", "4 y", "ali", "#F2C38A", "#D29A5A"),
@@ -187,6 +196,11 @@ export const PETS = {
   brownie: pet("brownie", "Brownie", "dog", "Indie", "Female", "5 y", "deepa", "#8F5A33", "#6A3F22"),
   misty: pet("misty", "Misty", "cat", "Persian", "Female", "4 y", "farhan", "#D9D3CB", "#A69D92"),
   simi: pet("simi", "Simi", "cat", "Indie", "Female", "2 y", "maya", "#E7C9A3", "#3A2F42"),
+  rusty: pet("rusty", "Rusty", "dog", "Indie", "Male", "5 y", "manu", "#A8612F", "#7B431D"),
+  zoya: pet("zoya", "Zoya", "cat", "Persian", "Female", "4 y", "jisha", "#EDE4D8", "#BFAF9C"),
+  hero: pet("hero", "Hero", "dog", "Labrador", "Male", "7 y", "naveen", "#2F2738", "#1F1A27"),
+  minnu: pet("minnu", "Minnu", "cat", "Indie", "Female", "9 y", "leena", "#C8B49A", "#8E7B63"),
+  kuttu: pet("kuttu", "Kuttu", "dog", "Pug", "Male", "6 y", "sajan", "#E6CDA2", "#3A2F42"),
 } as const satisfies Record<string, Pet>;
 
 export type PetId = keyof typeof PETS;
@@ -215,8 +229,11 @@ export const BOARDING_TODAY = {
 } as const;
 
 export const DAYCARE_TODAY = { in: 11, of: 12 } as const;
-/** The 11 in the daycare yard today (Milo and ten regulars) */
-export const DAYCARE_PETS: readonly PetId[] = ["milo", "rani", "tuffy", "polo", "sheru", "snoopy", "jimmy", "lucy", "sweety", "chikku", "bubbles"];
+/**
+ * The 11 in the daycare yard today (Milo, Julie from his family, and nine regulars). A daycare dog may have a vet
+ * visit or a groom here the same day; none has a visit marked missed (the test checks: a pet in the yard is here).
+ */
+export const DAYCARE_PETS: readonly PetId[] = ["milo", "julie", "rani", "tuffy", "polo", "sheru", "snoopy", "lucy", "sweety", "chikku", "bubbles"];
 
 /* ———————————————— the calendar (Wednesday 28 October) ———————————————— */
 
@@ -293,7 +310,10 @@ export const BOARD_MOVES = [
   { pet: "mittens" as PetId, kind: "out" as const, at: "6:00 pm", unit: "C5" },
 ];
 
-/** The week (Mon 26 Oct to Sun 1 Nov): bookings per day and service, and the month's busy days */
+/** Walk-ins at the desk today (the calendar's line): all three seen, none waiting */
+export const WALK_INS = { today: 3, waiting: 0 } as const;
+
+/** The week (Mon 26 Oct to Sun 1 Nov): bookings per day and service (today's row is today's own counts) */
 export const WEEK = [
   { day: "Mon 26", vet: 15, groom: 8, board: 2, daycare: 10 },
   { day: "Tue 27", vet: 12, groom: 7, board: 3, daycare: 11 },
@@ -303,6 +323,18 @@ export const WEEK = [
   { day: "Sat 31", vet: 18, groom: 14, board: 6, daycare: 9 },
   { day: "Sun 1", vet: 4, groom: 0, board: 3, daycare: 0 },
 ] as const;
+
+/**
+ * The month view's notes. `busy`: October's days with a dot, each under the service that runs fullest that day
+ * (grooming on its Saturdays, boarding around the mid-month holidays, the clinic on Fri 2 Oct). `holiday` and
+ * `boardingNearlyFull` are the two dated lines no other screen holds, as days after today: Kerala Piravi is 1 November
+ * (a Sunday in 2026, so the Sunday hours apply), and Sat 7 Nov has 18 of the 20 kennels and condos booked.
+ */
+export const MONTH_NOTES = {
+  busy: { 2: "vet", 3: "groom", 10: "groom", 17: "groom", 20: "board", 21: "board", 24: "groom", 31: "groom" } as Readonly<Record<number, ServiceKey>>,
+  holiday: { daysAhead: 4, name: "Kerala Piravi" },
+  boardingNearlyFull: { daysAhead: 10, booked: 18 },
+} as const;
 
 /* ———————————————— today's follow-ups (45, 3 done) ———————————————— */
 
@@ -319,16 +351,49 @@ export const FOLLOW_LABEL: Record<FollowKind, string> = {
 };
 
 export type FollowAction = "Let AI call" | "Book" | "Pay link" | "Call" | "Call back" | "View" | "WhatsApp";
-export type FollowUp = { id: string; kind: FollowKind; pet?: PetId; who: string; what: string; status: string; tone: Tone; action: FollowAction; done?: boolean };
+/** `acted`: the chip a row shows once its one tap is used (the first seven have theirs in the Today screen) */
+export type FollowUp = { id: string; kind: FollowKind; pet?: PetId; who: string; what: string; status: string; tone: Tone; action: FollowAction; done?: boolean; acted?: string };
 
+/**
+ * The rows the Today screen lists: the first six fill the "All" tab, and every kind has five or six of its own (a tab
+ * shows six), so no tab reads empty. Each row is a fact another screen holds (the calendar, the vaccine grid, the calls, the open bills
+ * by age) and the test ties them. The six bill rows are the six bills past 30 days, to the rupee.
+ */
 export const FOLLOW_UPS: readonly FollowUp[] = [
   { id: "f1", kind: "confirm", pet: "leo", who: "Hiba A.", what: "Vet visit today 3:00 pm, not confirmed", status: "Waiting", tone: "due", action: "Let AI call" },
   { id: "f2", kind: "vaccine", pet: "bruno", who: "Arjun M.", what: "Rabies booster due Mon 2 Nov", status: "Reminder sent", tone: "brand", action: "Book" },
   { id: "f3", kind: "groom", pet: "toffee", who: "Sneha G.", what: "Groom due: 7 weeks since the last", status: "Due", tone: "due", action: "Book" },
   { id: "f4", kind: "bill", pet: "rocky", who: "Vivek P.", what: "₹6,800 open for 34 days", status: "Link sent", tone: "overdue", action: "Pay link" },
   { id: "f5", kind: "call", pet: "simba", who: "Nikhil R.", what: "After-surgery check: eating well, wound dry", status: "Done by AI 10:00", tone: "done", action: "View", done: true },
-  { id: "f6", kind: "vaccine", pet: "tiger", who: "Sana F.", what: "Tricat overdue since 10 Oct", status: "Overdue", tone: "overdue", action: "Call" },
+  { id: "f6", kind: "vaccine", pet: "tiger", who: "Sana F.", what: "Cat 3-in-1 vaccine overdue since 10 Oct", status: "Overdue", tone: "overdue", action: "Call" },
   { id: "f7", kind: "call", who: "+91 97••• ••560", what: "Missed call at 10:52 am", status: "To return", tone: "due", action: "Call back" },
+  // visits to confirm: today's three, then tomorrow's first
+  { id: "f8", kind: "confirm", pet: "daisy", who: "Lakshmi R.", what: "Groom today 2:30 pm, not confirmed", status: "WhatsApp sent", tone: "brand", action: "Call", acted: "Called" },
+  { id: "f9", kind: "confirm", pet: "tara", who: "Priya D.", what: "Surgery today 2:00 pm, not confirmed", status: "WhatsApp sent", tone: "brand", action: "Call", acted: "Called" },
+  { id: "f10", kind: "confirm", pet: "ginger", who: "Ajay T.", what: "Rabies booster tomorrow 10:30 am", status: "Confirm sent", tone: "brand", action: "Call", acted: "Called" },
+  { id: "f25", kind: "confirm", pet: "kiwi", who: "Arjun M.", what: "Check-up tomorrow 11:00 am", status: "Confirm sent", tone: "brand", action: "Call", acted: "Called" },
+  { id: "f26", kind: "confirm", pet: "tommy", who: "Rahim K.", what: "Vaccines tomorrow 9:30 am", status: "Confirm sent", tone: "brand", action: "Call", acted: "Called" },
+  // vaccines: the grid's dogs due this week and the overdue one
+  { id: "f11", kind: "vaccine", pet: "max", who: "Joseph K.", what: "Rabies booster due Fri 30 Oct", status: "Reminder sent", tone: "brand", action: "Book", acted: "Times sent" },
+  { id: "f12", kind: "vaccine", pet: "bolt", who: "Irfan M.", what: "Rabies and DHPPi overdue since 25 Oct", status: "No reply", tone: "overdue", action: "Call", acted: "Called" },
+  { id: "f13", kind: "vaccine", pet: "toffee", who: "Sneha G.", what: "Rabies booster due Sat 31 Oct", status: "Booked Fri 30 Oct", tone: "done", action: "View" },
+  { id: "f27", kind: "vaccine", pet: "ginger", who: "Ajay T.", what: "Rabies booster due Thu 29 Oct", status: "Booked Thu 10:30", tone: "done", action: "View" },
+  // grooms due by the 6-week rule
+  { id: "f14", kind: "groom", pet: "bruno", who: "Arjun M.", what: "Groom due 24 Oct: 6 weeks since 12 Sep", status: "Reminder sent", tone: "brand", action: "Book", acted: "Times sent" },
+  { id: "f15", kind: "groom", pet: "polo", who: "Rahim K.", what: "Groom due: 8 weeks since the last", status: "Due", tone: "due", action: "Book", acted: "Times sent" },
+  { id: "f16", kind: "groom", pet: "lucy", who: "Anu J.", what: "Bath and nails due: 6 weeks since the last", status: "Due", tone: "due", action: "Book", acted: "Times sent" },
+  { id: "f28", kind: "groom", pet: "milo", who: "Rohan P.", what: "Groom due: 6 weeks since the last", status: "Reminder sent", tone: "brand", action: "Book", acted: "Times sent" },
+  { id: "f29", kind: "groom", pet: "snoopy", who: "Lakshmi R.", what: "Bath and brush due: 7 weeks since the last", status: "Due", tone: "due", action: "Book", acted: "Times sent" },
+  // the other five bills past 30 days (OVERDUE_BILLS)
+  { id: "f17", kind: "bill", pet: "rusty", who: "Manu S.", what: "₹17,600 open for 52 days", status: "Link sent", tone: "overdue", action: "Pay link", acted: "Link sent again" },
+  { id: "f18", kind: "bill", pet: "hero", who: "Naveen C.", what: "₹14,200 open for 45 days", status: "Link sent", tone: "overdue", action: "Pay link", acted: "Link sent again" },
+  { id: "f19", kind: "bill", pet: "zoya", who: "Jisha P.", what: "₹9,400 open for 68 days", status: "Link sent", tone: "overdue", action: "Pay link", acted: "Link sent again" },
+  { id: "f20", kind: "bill", pet: "kuttu", who: "Sajan T.", what: "₹8,500 open for 75 days", status: "Link sent", tone: "overdue", action: "Pay link", acted: "Link sent again" },
+  { id: "f21", kind: "bill", pet: "minnu", who: "Leena M.", what: "₹8,600 open for 96 days", status: "To call", tone: "overdue", action: "Call", acted: "Called" },
+  // calls: the three to make (Simba's is done) and the two missed calls to return
+  { id: "f22", kind: "call", pet: "jimmy", who: "Nimmy V.", what: "Missed the 10:30 am ear check: call to rebook", status: "To call", tone: "due", action: "Call", acted: "Called" },
+  { id: "f23", kind: "call", who: "+91 97••• ••118", what: "Chocolate call at 9:42 am: check on the dog", status: "To call", tone: "due", action: "Call", acted: "Called" },
+  { id: "f24", kind: "call", who: "+91 98••• ••771", what: "Missed call at 11:26 am", status: "To return", tone: "due", action: "Call back", acted: "Calling back" },
 ];
 
 /* ———————————————— money ———————————————— */
@@ -351,6 +416,19 @@ export const AGEING = [
   { band: "Over 90", amount: 8600 },
 ] as const;
 export const OPEN_BILLS = { count: 23, total: 186400, pastThirty: { count: 6, amount: 65100 } } as const;
+
+/**
+ * The six bills past 30 days, one by one (the follow-ups' six bill rows; the bands are AGEING's last three):
+ * 31 to 60 days ₹6,800 + ₹14,200 + ₹17,600 = ₹38,600 · 61 to 90 days ₹9,400 + ₹8,500 = ₹17,900 · over 90 ₹8,600.
+ */
+export const OVERDUE_BILLS: readonly { pet: PetId; amount: number; days: number }[] = [
+  { pet: "rocky", amount: 6800, days: 34 },
+  { pet: "hero", amount: 14200, days: 45 },
+  { pet: "rusty", amount: 17600, days: 52 },
+  { pet: "zoya", amount: 9400, days: 68 },
+  { pet: "kuttu", amount: 8500, days: 75 },
+  { pet: "minnu", amount: 8600, days: 96 },
+];
 
 /** October 1 to 28, billed by service */
 export const OCTOBER_BY_SERVICE: readonly { service: ServiceKey; amount: number }[] = [
@@ -415,7 +493,12 @@ export type Bill = {
   status: string;
 };
 
-/** Simba's surgery bill: vet lines exempt, the cone collar at the sample business's 18% */
+/**
+ * Simba's surgery bill: the vet's treatment lines exempt (the one tax fact we print: Notification 12/2017-CT(R),
+ * entry 46, services by a veterinary clinic in relation to health care of animals), the cone collar, a shop item, at
+ * the sample business's own 18%. No goods line is marked exempt: the pain relief is an injection given in the clinic,
+ * part of the treatment, not medicine sold to take home (review, 12 Oct 2026).
+ */
 export const SIMBA_BILL: Bill = {
   id: "INV-2026-0942",
   pet: "simba",
@@ -424,7 +507,7 @@ export const SIMBA_BILL: Bill = {
     { label: "Consultation", amount: 500, tax: "Exempt", taxAmount: 0 },
     { label: "Neutering surgery", amount: 6500, tax: "Exempt", taxAmount: 0 },
     { label: "Anaesthesia and monitoring", amount: 1800, tax: "Exempt", taxAmount: 0 },
-    { label: "Medicines to take home", amount: 640, tax: "Exempt", taxAmount: 0 },
+    { label: "Pain relief injection", amount: 640, tax: "Exempt", taxAmount: 0 },
     { label: "Cone collar, medium (shop)", qty: 1, rate: 350, amount: 350, tax: "GST 18%", taxAmount: 63 },
   ],
   total: 9853,
@@ -442,9 +525,68 @@ export const SIMBA_BILL: Bill = {
 export const OREO_STAY = { pet: "oreo" as PetId, unit: "K4", nights: 9, rate: 1100, sub: 9900, gst: 1782, total: 11682, deposit: 3000, due: 8682, from: "Mon 19 Oct", to: "Wed 28 Oct, 5:00 pm" };
 export const LUNA_STAY = { pet: "luna" as PetId, unit: "C2", nights: 6, rate: 700, sub: 4200, gst: 756, total: 4956, deposit: 1500, due: 3456, from: "Mon 26 Oct", to: "Sun 1 Nov, 11:00 am" };
 
+/** A boarding stay as the kennel card and its bill show it (Oreo's and Luna's above are the two stated in full) */
+export type Stay = { pet: PetId; unit: string; nights: number; rate: number; sub: number; gst: number; total: number; deposit: number; due: number; from: string; to: string };
+
+/** The sample's nightly rates (dogs in kennels, cats in condos) and its own GST setting on a stay */
+export const STAY_RATES = { dog: 1100, cat: 700 } as const;
+export const STAY_GST_RATE = 0.18;
+/** A stay's bill worked out from its nights and rate, as Oreo's and Luna's are stated: nights × rate, GST, less the deposit */
+const stayOf = (petId: PetId, unit: string, from: string, to: string, nights: number, deposit: number): Stay => {
+  const rate = STAY_RATES[PETS[petId].kind === "cat" ? "cat" : "dog"];
+  const sub = nights * rate;
+  const gst = Math.round(sub * STAY_GST_RATE);
+  return { pet: petId, unit, nights, rate, sub, gst, total: sub + gst, deposit, due: sub + gst - deposit, from, to };
+};
+
+/**
+ * Every stay in the kennels and condos now: the 16 pets staying (the kennel map's "in" and "going home today" units),
+ * each with its dates and its bill. Pets of one family share their dates. Rex arrived this morning (today's one
+ * check-in so far). The pets that go home tomorrow belong to three parents: the three "pickup tomorrow" calls.
+ */
+export const STAYS: readonly Stay[] = [
+  stayOf("jackie", "K1", "Sat 24 Oct", "Sat 31 Oct, 10:00 am", 7, 3000),
+  stayOf("duke", "K2", "Fri 23 Oct", "Fri 30 Oct, 6:00 pm", 7, 3000),
+  stayOf("ruby", "K3", "Sun 25 Oct", "Thu 29 Oct, 11:00 am", 4, 2000),
+  OREO_STAY,
+  stayOf("oscar", "K5", "Mon 26 Oct", "Mon 2 Nov, 9:30 am", 7, 3000),
+  stayOf("tyson", "K6", "Tue 27 Oct", "Thu 29 Oct, 5:00 pm", 2, 1000),
+  stayOf("peanut", "K8", "Thu 22 Oct", "Thu 29 Oct, 12:00 pm", 7, 3000),
+  stayOf("rex", "K9", "Wed 28 Oct", "Mon 2 Nov, 10:00 am", 5, 2000),
+  stayOf("cookie", "K10", "Sat 24 Oct", "Sat 31 Oct, 10:00 am", 7, 3000),
+  stayOf("bingo", "K11", "Fri 23 Oct", "Fri 30 Oct, 6:00 pm", 7, 3000),
+  stayOf("lily", "K13", "Sun 25 Oct", "Thu 29 Oct, 11:00 am", 4, 2000),
+  stayOf("brownie", "K14", "Mon 26 Oct", "Mon 2 Nov, 9:30 am", 7, 3000),
+  stayOf("misty", "C1", "Tue 27 Oct", "Thu 29 Oct, 5:00 pm", 2, 500),
+  LUNA_STAY,
+  stayOf("simi", "C3", "Thu 22 Oct", "Thu 29 Oct, 12:00 pm", 7, 1500),
+  stayOf("mittens", "C5", "Sat 24 Oct", "Wed 28 Oct, 6:00 pm", 4, 1000),
+];
+
+/** The two stays booked to begin today (Zara and Shadow arrive this afternoon), with their deposits paid */
+export const STAYS_TO_COME: readonly Stay[] = [
+  stayOf("zara", "K7", "Wed 28 Oct, 4:00 pm", "Sun 1 Nov, 11:00 am", 4, 2000),
+  stayOf("shadow", "C6", "Wed 28 Oct, 5:30 pm", "Sat 31 Oct, 10:30 am", 3, 1000),
+];
+
+/**
+ * This morning's report cards, by unit: 9 of the 16 went at 10:30 am (BOARDING_TODAY.reportCards). Oreo's words are
+ * OREO_CARD's and Luna's are the parent app's (APP.report), so the seven others are here. A report says what the
+ * pet ate and did, never anything about its health.
+ */
+export const STAY_REPORTS: Readonly<Record<string, { at: string; by: string; text: string }>> = {
+  K1: { at: "10:30 am", by: "Joby", text: "Ate all his breakfast and had two short walks. Skin tablets come at 1:00 pm, with food." },
+  K2: { at: "10:30 am", by: "Joby", text: "Played fetch in the yard, ate well, and napped in the shade." },
+  K3: { at: "10:30 am", by: "Asha", text: "A calm morning. Walked beside Lily and ate all her food." },
+  K5: { at: "10:30 am", by: "Joby", text: "Slept well, ate well, and played with Brownie in the yard." },
+  K6: { at: "10:30 am", by: "Joby", text: "Walked alone, as asked, and ate all his food." },
+  C1: { at: "10:30 am", by: "Asha", text: "Ate well and sat by the window for most of the morning." },
+  C5: { at: "10:30 am", by: "Asha", text: "Ate well, was brushed, and is packed to go home at 6:00 pm." },
+};
+
 /** The bills list on the money screen (Simba's first) */
 export const BILLS: readonly { id: string; pet: PetId; what: string; total: number; paid: number; balance: number; tone: Tone; status: string; age?: string }[] = [
-  { id: "INV-2026-0942", pet: "simba", what: "Surgery, medicines, cone collar", total: 9853, paid: 7000, balance: 2853, tone: "due", status: "Part paid" },
+  { id: "INV-2026-0942", pet: "simba", what: "Surgery, pain relief, cone collar", total: 9853, paid: 7000, balance: 2853, tone: "due", status: "Part paid" },
   { id: "INV-2026-0951", pet: "oreo", what: "Boarding, 9 nights (deposit held)", total: 11682, paid: 3000, balance: 8682, tone: "boarding", status: "Due at pickup" },
   { id: "INV-2026-0861", pet: "rocky", what: "Surgery", total: 14800, paid: 8000, balance: 6800, tone: "overdue", status: "34 days", age: "34 days" },
   { id: "INV-2026-0957", pet: "coco", what: "Full groom (package 3 of 6)", total: 0, paid: 0, balance: 0, tone: "done", status: "Package" },
@@ -452,20 +594,40 @@ export const BILLS: readonly { id: string; pet: PetId; what: string; total: numb
   { id: "INV-2026-0953", pet: "kitty", what: "Vaccines, cat litter", total: 2140, paid: 2140, balance: 0, tone: "done", status: "Paid" },
 ];
 
-/** The membership and package lines (sample prices of the sample business) */
-export const PACKAGES = [
-  { name: "Grooming pack, 6 full grooms", price: 7800, note: "Coco: 3 of 6 used" },
+/** Rocky's bill by line (INV-2026-0861, 34 days old): all treatment, so all exempt; its total, advance and balance are its BILLS row */
+export const ROCKY_BILL: { id: string; lines: readonly BillLine[] } = {
+  id: "INV-2026-0861",
+  lines: [
+    { label: "Consultation", amount: 500, tax: "Exempt", taxAmount: 0 },
+    { label: "Surgery and stitches", amount: 11500, tax: "Exempt", taxAmount: 0 },
+    { label: "Anaesthesia and monitoring", amount: 2200, tax: "Exempt", taxAmount: 0 },
+    { label: "Dressing changes, 2 visits", amount: 600, tax: "Exempt", taxAmount: 0 },
+  ],
+};
+
+/**
+ * The membership and package lines (sample prices of the sample business). A pack one pet is using carries the pet
+ * and its count as fields, and `note` says the same in words (the test rebuilds it).
+ */
+export const PACKAGES: readonly { name: string; price: number; note: string; pet?: PetId; used?: number; of?: number }[] = [
+  { name: "Grooming pack, 6 full grooms", price: 7800, note: "Coco: 3 of 6 used", pet: "coco", used: 3, of: 6 },
   { name: "Wellness plan, a year", price: 6500, note: "Vaccines, 2 check-ups, deworming" },
-  { name: "Daycare pass, 10 days", price: 4500, note: "Milo: 7 of 10 left" },
-] as const;
+  { name: "Daycare pass, 10 days", price: 4500, note: "Milo: 7 of 10 left", pet: "milo", used: 3, of: 10 },
+];
 
 /* ———————————————— vaccines and the grid ———————————————— */
 
 export type Cell = { text: string; tone: Tone } | null;
-export const VACCINE_COLS = ["Rabies", "DHPPi", "Tricat", "Deworming", "Tick and flea"] as const;
+/**
+ * The grid's columns, each a kind of vaccine or dose, never a maker's product name ("Cat 3-in-1" is the cats' core
+ * combined vaccine; the first sample said "Tricat", which is part of one maker's product name: review, 12 Oct 2026).
+ */
+export const VACCINE_COLS = ["Rabies", "DHPPi", "Cat 3-in-1", "Deworming", "Tick and flea"] as const;
+/** The cats' combined vaccine as the screens, the stock list and the parent app name it */
+export const CAT_VACCINE = VACCINE_COLS[2];
 
-/** Due this week (Wed 28 Oct to Tue 3 Nov): 17 vaccines (rabies 8, DHPPi 5, tricat 4) and 9 dewormings; 6 vaccines overdue */
-export const DUE_THIS_WEEK = { vaccines: 17, rabies: 8, dhppi: 5, tricat: 4, deworming: 9, overdue: 6 } as const;
+/** Due this week (Wed 28 Oct to Tue 3 Nov): 17 vaccines (rabies 8, DHPPi 5, cat 3-in-1 4) and 9 dewormings; 6 vaccines overdue */
+export const DUE_THIS_WEEK = { vaccines: 17, rabies: 8, dhppi: 5, cat3: 4, deworming: 9, overdue: 6 } as const;
 
 export const VACCINE_GRID: readonly { pet: PetId; cells: readonly Cell[] }[] = [
   { pet: "bruno", cells: [{ text: "2 Nov", tone: "due" }, { text: "2 Nov", tone: "due" }, null, { text: "15 Nov", tone: "neutral" }, { text: "10 Nov", tone: "neutral" }] },
@@ -482,6 +644,7 @@ export const VACCINE_GRID: readonly { pet: PetId; cells: readonly Cell[] }[] = [
 
 export const BRUNO = {
   pet: "bruno" as PetId,
+  neutered: true,
   chip: "985 1•• ••• ••4417",
   born: "Aug 2022",
   weightKg: 31.2,
@@ -505,10 +668,10 @@ export const BRUNO = {
     { label: "Tick and flea", given: "10 Oct 2026", due: "10 Nov 2026", tone: "neutral" as Tone },
   ],
   visits: [
-    { date: "12 Sep 2026", what: "Full groom", who: "Merin", service: "groom" as ServiceKey, amount: 1400 },
-    { date: "3 Aug 2026", what: "Itchy ears: notes and ear drops", who: "Dr. Anjali", service: "vet" as ServiceKey, amount: 1150 },
-    { date: "18 May 2026", what: "Boarding, 4 nights", who: "K2", service: "board" as ServiceKey, amount: 5192 },
-    { date: "2 Nov 2025", what: "Yearly check-up and vaccines", who: "Dr. Anjali", service: "vet" as ServiceKey, amount: 2300 },
+    { date: "12 Sep 2026", what: "Full groom", who: "Merin", service: "groom" as ServiceKey, amount: 1400, bill: "INV-2026-0803", paid: true, note: "Nails trimmed slowly, with breaks" },
+    { date: "3 Aug 2026", what: "Itchy ears: notes and ear drops", who: "Dr. Anjali", service: "vet" as ServiceKey, amount: 1150, bill: "INV-2026-0607", paid: true, note: "Ears clear at the recheck" },
+    { date: "18 May 2026", what: "Boarding, 4 nights", who: "K2", service: "board" as ServiceKey, amount: 5192, bill: "INV-2026-0221", paid: true, note: "4 nights at ₹1,100 and GST; own food, fish and rice" },
+    { date: "2 Nov 2025", what: "Yearly check-up and vaccines", who: "Dr. Anjali", service: "vet" as ServiceKey, amount: 2300, bill: "INV-2025-1287", paid: true, note: "Rabies and DHPPi given" },
   ],
   documents: ["Vaccine certificate, Nov 2025 (PDF)", "Records from his last clinic (PDF)", "Hip X-ray, 2024 (image)"],
   nextBooking: "Sat 31 Oct, 11:00 am · Full groom with Merin",
@@ -540,12 +703,17 @@ export const MAX_VISIT = {
     { label: "Physio, 4 sessions", amount: 2400, state: "From Mon 2 Nov" },
   ],
   estimateTotal: 4620,
+  /** when the estimate went to Joseph K. on WhatsApp (after the X-ray upload at 11:37, before now) */
+  estimateSentAt: "11:39 am",
   prescription: "Pain tablets for dogs, 5 days, after food, as the label and the vet say",
   review: "Wed 11 Nov, 11:30 am with Dr. Rahul",
   files: ["X-ray, left knee, side view", "X-ray, left knee, front view"],
 } as const;
 
 /* ———————————————— grooming (the board) ———————————————— */
+
+/** A pet's alert as the grooming board shows it (Bruno's is his record's first alert; Daisy is 8, a senior) */
+export const GROOM_ALERTS: Partial<Record<PetId, string>> = { daisy: "Senior: gentle", bruno: "Nervous with nail trims" };
 
 export const GROOM_PRICES = [
   { name: "Full groom, small", price: 1100 },
@@ -612,7 +780,7 @@ export const STOCK_VALUE = 284600;
 export const STOCK: readonly StockItem[] = [
   { name: "Rabies vaccine", batch: "RB2611", qty: 14, unit: "doses", reorder: 20, expires: "30 Apr 2027", price: 310 },
   { name: "DHPPi vaccine", batch: "DH2608", qty: 22, unit: "doses", reorder: 15, expires: "31 Mar 2027", price: 520 },
-  { name: "Tricat vaccine", batch: "FT2605", qty: 9, unit: "doses", reorder: 8, expires: "15 Dec 2026", daysLeft: 48, price: 610 },
+  { name: "Cat 3-in-1 vaccine", batch: "FT2605", qty: 9, unit: "doses", reorder: 8, expires: "15 Dec 2026", daysLeft: 48, price: 610 },
   { name: "Deworming tablets, dogs 10 kg", batch: "DW2512", qty: 140, unit: "tablets", reorder: 60, expires: "30 Nov 2026", daysLeft: 33, price: 45 },
   { name: "Oatmeal shampoo, 5 L", qty: 1, unit: "cans", reorder: 2, price: 1850 },
   { name: "Adult dog food, chicken, 10 kg", qty: 3, unit: "bags", reorder: 6, price: 2450 },
@@ -645,6 +813,11 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
 
 /** Meera N.'s basket: kitten food + 2 litter + a feather toy = ₹2,219 */
 export const CART_DEFAULT: Readonly<Record<string, number>> = { "kitten-food": 1, litter: 2, "feather-toy": 1 };
+/**
+ * The basket's food and its reminder: a 1.5 kg bag lasts about 35 days at Luna's daily amount, and the Food reorder
+ * rule (AR-24) writes 5 days before it runs out, so the reminder goes in 30 days.
+ */
+export const FOOD_REMINDER = { item: "kitten-food", lastsDays: 35, inDays: 30 } as const;
 export const SHOP_GST_RATE = 0.18;
 
 /** GST inside a price that includes it, to the paisa */
@@ -660,16 +833,84 @@ export const CALLS_TODAY = {
   malayalam: 5,
 } as const;
 
-export type CallRow = { at: string; dir: "In" | "Out"; who: string; what: string; outcome: string; tone: Tone; lang: "English" | "Malayalam" };
+/**
+ * `said`: what the call's summary on the pet's record says, two short lines (the featured call has its transcript
+ * instead). Each line is a fact another screen holds: the calendar's time and person, the bill, the follow-up, the
+ * lined-up call. A call about a pet's health says only what the caller said and that it went to a vet.
+ */
+export type CallRow = { at: string; dir: "In" | "Out"; who: string; what: string; outcome: string; tone: Tone; lang: "English" | "Malayalam"; said?: readonly [string, string] };
 export const CALLS: readonly CallRow[] = [
   { at: "11:38 am", dir: "In", who: "Neha J. (new)", what: "Bella: first visit", outcome: "Booked, handed to desk", tone: "brand", lang: "English" },
-  { at: "11:02 am", dir: "In", who: "Divya S.", what: "Is Coco ready yet?", outcome: "Answered", tone: "done", lang: "Malayalam" },
-  { at: "10:41 am", dir: "In", who: "Ajay T.", what: "Ginger's groom time", outcome: "Moved to 4:00 pm", tone: "done", lang: "English" },
-  { at: "10:20 am", dir: "Out", who: "Vivek P.", what: "Rocky: unpaid bill", outcome: "Will pay Friday", tone: "due", lang: "Malayalam" },
-  { at: "10:00 am", dir: "Out", who: "Nikhil R.", what: "Simba: after surgery", outcome: "Fine", tone: "done", lang: "English" },
-  { at: "9:42 am", dir: "In", who: "Caller, +91 97••• ••118", what: "Dog ate chocolate", outcome: "Handed to Dr. Rahul at once", tone: "overdue", lang: "Malayalam" },
-  { at: "9:35 am", dir: "Out", who: "Sneha G.", what: "Toffee: rabies due 31 Oct", outcome: "Booked Fri 30 Oct", tone: "done", lang: "English" },
-  { at: "9:20 am", dir: "Out", who: "Irfan M.", what: "Bolt: rabies overdue", outcome: "No answer, try tomorrow", tone: "neutral", lang: "English" },
+  {
+    at: "11:02 am",
+    dir: "In",
+    who: "Divya S.",
+    what: "Is Coco ready yet?",
+    outcome: "Answered",
+    tone: "done",
+    lang: "Malayalam",
+    said: ["Coco's full groom began at 11:00 am with Merin, and she is in the bath.", "The AI said she will be ready by about 12:30 pm, and that a WhatsApp goes out when she is."],
+  },
+  {
+    at: "10:41 am",
+    dir: "In",
+    who: "Ajay T.",
+    what: "Ginger's groom time",
+    outcome: "Moved to 4:00 pm",
+    tone: "done",
+    lang: "English",
+    said: ["Ajay T. asked for a later time for Ginger's full groom.", "The AI offered 4:00 pm with Sinan and moved the booking. A WhatsApp confirmed it."],
+  },
+  {
+    at: "10:20 am",
+    dir: "Out",
+    who: "Vivek P.",
+    what: "Rocky: unpaid bill",
+    outcome: "Will pay Friday",
+    tone: "due",
+    lang: "Malayalam",
+    said: ["The AI said ₹6,800 is still open on Rocky's bill, 34 days old.", "Vivek P. said he will pay on Friday. The pay link went again on WhatsApp."],
+  },
+  {
+    at: "10:00 am",
+    dir: "Out",
+    who: "Nikhil R.",
+    what: "Simba: after surgery",
+    outcome: "Fine",
+    tone: "done",
+    lang: "English",
+    said: ["Nikhil R. said Simba is eating well and the wound is dry.", "The AI marked the check-in done. It gives no advice about a wound: a worry goes to the vet."],
+  },
+  {
+    at: "9:42 am",
+    dir: "In",
+    who: "Caller, +91 97••• ••118",
+    what: "Dog ate chocolate",
+    outcome: "Handed to Dr. Rahul at once",
+    tone: "overdue",
+    lang: "Malayalam",
+    said: ["The caller said their dog had eaten chocolate.", "The AI gave no advice and passed the call to Dr. Rahul at once. The desk calls later to check on the dog."],
+  },
+  {
+    at: "9:35 am",
+    dir: "Out",
+    who: "Sneha G.",
+    what: "Toffee: rabies due 31 Oct",
+    outcome: "Booked Fri 30 Oct",
+    tone: "done",
+    lang: "English",
+    said: ["Toffee's rabies booster is due Sat 31 Oct, and no visit was booked 3 days after the WhatsApp.", "Sneha G. chose Fri 30 Oct. A WhatsApp confirmed it."],
+  },
+  {
+    at: "9:20 am",
+    dir: "Out",
+    who: "Irfan M.",
+    what: "Bolt: rabies overdue",
+    outcome: "No answer, try tomorrow",
+    tone: "neutral",
+    lang: "English",
+    said: ["No one picked up. Bolt's rabies booster has been overdue since 25 Oct.", "One try a day at most: the next is Thu 10:00 am, then it goes to the front desk."],
+  },
 ];
 
 export const LINED_UP = [
@@ -706,11 +947,17 @@ export const LIVE_CALL: readonly Line[] = [
 export type Channel = "WhatsApp" | "SMS" | "Email" | "AI call" | "App" | "Staff";
 export type Rule = { id: string; name: string; when: string; channels: readonly Channel[]; on: boolean; week?: string; addOn?: string };
 
+/**
+ * The rules as the sample business has set them. Each timing is the one the sample day keeps (the test ties them):
+ * the pickup rule's 5:30 pm is the time the three pickup calls are lined up for, inside the 9 am to 6 pm call window;
+ * the after-surgery check runs 2 days after surgery, the day Simba (neutered Mon 26 Oct) was called.
+ */
+
 export const RULES: readonly Rule[] = [
   { id: "AR-06", name: "Vaccine due", when: "7 days before the due date", channels: ["WhatsApp", "AI call"], on: true, week: "41 sent · 29 booked" },
   { id: "AR-11", name: "Grooming every 6 weeks", when: "6 weeks after the last groom", channels: ["WhatsApp"], on: true, week: "23 sent · 14 booked" },
-  { id: "AR-17", name: "Boarding pickup tomorrow", when: "6:00 pm the day before", channels: ["WhatsApp", "AI call"], on: true, week: "12 sent · 12 confirmed" },
-  { id: "AR-19", name: "After-surgery check-in", when: "The next day, 10:00 am", channels: ["WhatsApp", "AI call"], on: true, week: "3 checks · 3 fine" },
+  { id: "AR-17", name: "Boarding pickup tomorrow", when: "5:30 pm the day before", channels: ["WhatsApp", "AI call"], on: true, week: "12 sent · 12 confirmed" },
+  { id: "AR-19", name: "After-surgery check-in", when: "2 days after surgery, 10:00 am", channels: ["WhatsApp", "AI call"], on: true, week: "3 checks · 3 fine" },
   { id: "AR-25", name: "Balance due", when: "3 days after the bill", channels: ["WhatsApp", "AI call"], on: true, week: "9 sent · ₹38,200 paid" },
   { id: "AR-30", name: "Pet birthday", when: "On the day, 10:00 am", channels: ["WhatsApp"], on: true, week: "6 sent" },
   { id: "AR-02", name: "Please confirm", when: "24 hours before a booking", channels: ["WhatsApp", "AI call"], on: true, week: "88 sent · 79 confirmed" },
@@ -743,17 +990,27 @@ export const RULES: readonly Rule[] = [
   { id: "AR-34", name: "Owner's day summary", when: "8:30 pm", channels: ["WhatsApp"], on: true, addOn: "Add-on" },
 ];
 
-/** The vaccine rule, opened (its parts and its log in plain words) */
+/** The guard every rule that writes to a parent keeps (features.md AU-08: no messages from 9:00 pm to 8:00 am) */
+export const RULE_GUARDS = { quietHours: "9:00 pm to 8:00 am" } as const;
+
+/**
+ * The vaccine rule, opened (its parts, and what it did today in plain words). The log is today's runs only: the two
+ * 9:00 am lines are for vaccines due Wed 4 Nov, 7 days away, as the rule's When says (the first sample logged Bruno's
+ * 2 Nov and Ginger's 29 Oct boosters as today's runs, which a 7-day rule sent on 26 and 22 Oct: review, 12 Oct 2026);
+ * the two calls are the 9:20 am and 9:35 am calls in the call list.
+ */
 export const VACCINE_RULE = {
   when: "A vaccine's due date is 7 days away",
   ifs: ["The pet is not marked as passed away", "No visit is booked before the due date", "The parent agreed to WhatsApp"],
   send: ["WhatsApp, in the parent's language, with times to book", "No booking in 3 days: an AI call (Tailora Voice)", "Still nothing: a follow-up for the front desk"],
   at: ["9:00 am to 8:00 pm only", "At most 2 messages a week", "AI calls 9:00 am to 6:00 pm"],
+  /** the due date of the reminders that went out today */
+  dueToday: "Wed 4 Nov",
   log: [
-    "9:00 am · Bruno (Arjun M.): rabies booster due Mon 2 Nov. WhatsApp sent, read 9:14 am.",
-    "9:00 am · Ginger (Ajay T.): rabies due Thu 29 Oct. Booked by the parent for Thu 10:30 am.",
-    "9:20 am · Bolt (Irfan M.): no answer. Next try Thu 10:00 am, then the desk.",
-    "9:35 am · Toffee (Sneha G.): no booking after 3 days. AI call: booked Fri 30 Oct.",
+    "9:00 am · Milo (Rohan P.): DHPPi booster due Wed 4 Nov. WhatsApp sent, read 9:14 am.",
+    "9:00 am · Snowy (George T.): rabies booster due Wed 4 Nov. Booked by the parent for Tue 3 Nov.",
+    "9:20 am · Bolt (Irfan M.): AI call, no answer. Next try Thu 10:00 am, then the desk.",
+    "9:35 am · Toffee (Sneha G.): no booking 3 days after the WhatsApp. AI call: booked Fri 30 Oct.",
   ],
 } as const;
 
@@ -784,7 +1041,9 @@ export const ASK_ANSWERS: Record<AskChip, { lead: string; rows?: readonly { pet?
     lookedUp: "Pets · Bruno (Arjun M.) · grooming slots · Sat 31 Oct",
   },
   collect: {
-    lead: "₹1,86,400 is still to collect on 23 bills. 6 bills are past 30 days, ₹65,100 together. The largest is Rocky's ₹6,800.",
+    // every figure is OPEN_BILLS's or OVERDUE_BILLS's own (the test rebuilds the sentence). The first sample said "The
+    // largest is Rocky's ₹6,800", which six bills adding to ₹65,100 cannot allow (review, 12 Oct 2026)
+    lead: "₹1,86,400 is still to collect on 23 bills. 6 bills are past 30 days, ₹65,100 together. The largest of them is Rusty's ₹17,600, open for 52 days.",
     rows: [
       { text: "0 to 30 days · ₹1,21,300" },
       { text: "31 to 60 days · ₹38,600" },
@@ -805,6 +1064,9 @@ export const ASK_ANSWERS: Record<AskChip, { lead: string; rows?: readonly { pet?
     lookedUp: "Stays · tonight · Wed 28 Oct · dogs and cats",
   },
 };
+
+/** When Ask Tailora's three earlier log lines were written today (newest first; all before now) */
+export const ASK_LOG_AT = ["11:21 am", "10:58 am", "9:40 am"] as const;
 
 /** The booking the Confirm card shows */
 export const BRUNO_BOOKING = {
@@ -834,10 +1096,21 @@ export const APP = {
     { when: "Fri 12 Mar 2027", what: "Luna: yearly vaccines due" },
   ],
   vaccines: [
-    { pet: "luna" as PetId, label: "Tricat", given: "12 Mar 2026", due: "12 Mar 2027" },
+    { pet: "luna" as PetId, label: CAT_VACCINE, given: "12 Mar 2026", due: "12 Mar 2027" },
     { pet: "luna" as PetId, label: "Rabies", given: "12 Mar 2026", due: "12 Mar 2027" },
     { pet: "pepper" as PetId, label: "Health check", given: "4 Jun 2026", due: "Jun 2027" },
   ],
+  /**
+   * The free times the Book tab offers, by kind (each weekday is 2026's own: the test checks every one). Pepper's
+   * nail trim holds the first groom time, so the app never offers her that one.
+   */
+  slots: {
+    groom: ["Sat 7 Nov, 10:30 am", "Sat 7 Nov, 12:00 pm", "Mon 9 Nov, 4:00 pm"],
+    stay: ["Fri 20 to Sun 22 Nov", "Fri 27 to Sun 29 Nov"],
+    vet: ["Thu 29 Oct, 10:00 am", "Thu 29 Oct, 5:30 pm", "Fri 30 Oct, 11:00 am"],
+  },
+  /** Paid before today, on the Bills tab: Pepper's health check (its day is the check's own, in `vaccines`) */
+  paidEarlier: [{ pet: "pepper" as PetId, label: "Health check", amount: 650 }],
   messages: [
     { from: "Sample Pet Care", text: "Luna's report card is ready, with a photo.", at: "10:31 am" },
     { from: "You", text: "Thank you! Can I pick her up at 11 on Sunday?", at: "10:40 am" },

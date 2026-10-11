@@ -451,4 +451,73 @@
   [data-product] .pp-faqs :is(h3, p) {
     font-size: 0.86rem;
   }
+
+  /* ———— Tailora's pages (its review, 12 Oct 2026; scoped to its page, so Odanta's and Lintora's PDFs are
+     unchanged). Its AI cards and notes are longer and it has seven roles, so the shared rules left a calling note
+     cut between two pages, one roles row alone on a page (16% full), "A day" split after its first row, the Gulf
+     note parted from its table, and the blue block and three timeline steps alone on pages a third full ———— */
+
+  /* the AI notes: the calling note beside the proof lines, each paragraph whole, the block kept together */
+  [data-product="pet-care-management-software"] .pp-ai ul:first-child + div {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 8mm;
+    margin-top: 5mm;
+    padding-top: 4mm;
+    break-inside: avoid;
+  }
+  [data-product="pet-care-management-software"] .pp-ai p {
+    break-inside: avoid;
+  }
+  [data-product="pet-care-management-software"] .pp-ai ul:first-child + div + p {
+    margin-top: 4mm;
+    max-width: none;
+  }
+  /* a day: the heading, its line and the ten rows on one page (the heading and one row sat under the last sheet) */
+  [data-product="pet-care-management-software"] #a-day {
+    break-inside: avoid;
+  }
+  /* the Gulf note stays with the country table it explains */
+  [data-product="pet-care-management-software"] .pp-markets .pp-keep + p {
+    break-before: avoid;
+  }
+  /* how it is built: a size down, so the six cards follow the country table on its page with room to spare */
+  [data-product="pet-care-management-software"] #tech li {
+    padding: 2.8mm 3.4mm;
+  }
+  [data-product="pet-care-management-software"] #tech li p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  /* our work: two cards, so two across (three across left a third of the page bare and the cards 186 mm tall) */
+  [data-product="pet-care-management-software"] #work .pp-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-product="pet-care-management-software"] #work li p {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  [data-product="pet-care-management-software"] #work li > div:last-child {
+    padding: 3.4mm 4mm;
+  }
+  /* the picture a little shorter than on screen, so the two cards and the timeline share a page */
+  [data-product="pet-care-management-software"] #work li > :first-child {
+    aspect-ratio: 16 / 8;
+  }
+  /* the timeline: five steps three across, kept on one page with its heading (steps 3 to 5 sat alone on a page) */
+  [data-product="pet-care-management-software"] #timeline {
+    break-inside: avoid;
+  }
+  [data-product="pet-care-management-software"] #timeline ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3mm;
+  }
+  [data-product="pet-care-management-software"] #timeline li > div {
+    padding: 3mm 3.6mm;
+  }
+  [data-product="pet-care-management-software"] #timeline li p {
+    font-size: 0.86rem;
+  }
+  [data-product="pet-care-management-software"] #timeline li p:first-of-type {
+    font-size: 1.05rem;
+  }
 }

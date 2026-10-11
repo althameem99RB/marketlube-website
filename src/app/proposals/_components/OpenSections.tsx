@@ -183,7 +183,8 @@ function OpenCoverCard({ p, kit }: { p: OpenProposal; kit: ProposalKit }) {
         </div>
         <div className={row}>
           <dt className={dt} {...TPL}>
-            Prices reviewed
+            {/* a proposal may word the review day as the day to come (Tailora: "Next price review") */}
+            {p.reviewLabel ?? "Prices reviewed"}
           </dt>
           <dd className="mt-0.5 font-medium">
             <Day text={p.validUntil} />
@@ -828,7 +829,7 @@ export function OpenPriceSection({ p }: { p: OpenProposal }) {
           <p className={small}>{hosting ? AT_COST_USAGE : AT_COST}</p>
           <p className={cn(line, "font-semibold")}>{pr.payment}</p>
           <p className={small} {...TPL}>
-            {reviewedLine()}
+            {p.reviewLine ?? reviewedLine()}
           </p>
         </div>
         <Ctas p={p} place="price" onLight pdf className="mt-7" />

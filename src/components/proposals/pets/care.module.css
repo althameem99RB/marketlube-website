@@ -8,7 +8,7 @@
 .shop {
   display: grid;
   grid-template-columns: calc(var(--tlu) * 700) calc(var(--tlu) * 436);
-  grid-template-rows: calc(var(--tlu) * 300) calc(var(--tlu) * 336);
+  grid-template-rows: calc(var(--tlu) * 276) calc(var(--tlu) * 360);
   gap: calc(var(--tlu) * 16);
   grid-template-areas:
     "counter cart"
@@ -90,6 +90,7 @@ button.item:hover {
   font-size: calc(var(--tlu) * 12);
   font-weight: 500;
   line-height: 1.25;
+  text-wrap: balance;
 }
 .itemFoot {
   display: flex;
@@ -121,13 +122,24 @@ button.item:hover {
   font-weight: 500;
   font-size: calc(var(--tlu) * 10.5);
   color: var(--ink-2);
-  padding: calc(var(--tlu) * 4) calc(var(--tlu) * 8);
+  padding: calc(var(--tlu) * 3) calc(var(--tlu) * 8);
   border-bottom: calc(var(--tlu) * 1) solid var(--line);
 }
+/* All eight items fit: rows of 27 (a 20 chip, 3 above and below, a hairline) */
 .stockTable td {
-  padding: calc(var(--tlu) * 5) calc(var(--tlu) * 8);
+  padding: calc(var(--tlu) * 3) calc(var(--tlu) * 8);
   border-bottom: calc(var(--tlu) * 1) solid var(--line);
   white-space: nowrap;
+}
+.stockTable tr:last-child td {
+  border-bottom: 0;
+}
+.stockTable td > span {
+  height: calc(var(--tlu) * 20);
+  font-size: calc(var(--tlu) * 10.5);
+}
+.stock > div:first-child {
+  margin-bottom: calc(var(--tlu) * 8);
 }
 .stockTable tr[data-hot] td {
   background: #fffcf0;
@@ -139,8 +151,8 @@ button.item:hover {
   display: flex;
   align-items: center;
   gap: calc(var(--tlu) * 8);
-  margin: auto calc(var(--tlu) * 14) calc(var(--tlu) * 12);
-  padding: calc(var(--tlu) * 9) calc(var(--tlu) * 12);
+  margin: auto calc(var(--tlu) * 14) calc(var(--tlu) * 14);
+  padding: calc(var(--tlu) * 8) calc(var(--tlu) * 12);
   border-radius: calc(var(--tlu) * 14);
   background: var(--lemon-t);
   font-size: calc(var(--tlu) * 11.5);
@@ -231,8 +243,20 @@ button.item:hover {
   line-height: 1.35;
   color: #1a5a8f;
 }
-.remind span {
+/* Only the words stretch: the switch beside them is a span too wherever it is still (print, the tour) */
+.remindText {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-wrap: balance;
+}
+.remindText b {
+  font-weight: 600;
+}
+.remindOff {
+  background: var(--plum-t);
+  color: var(--ink-2);
 }
 .pay {
   display: grid;
@@ -319,8 +343,16 @@ button.item:hover {
 .files {
   grid-area: files;
 }
-.visits.wide,
-.files.wide {
+/* The other two tabs take the whole space under the tabs (816 x 608) */
+.visitsAll {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+}
+.coming {
+  grid-column: 3;
+  grid-row: 2 / span 2;
+}
+.filesAll {
   grid-column: 2 / span 2;
   grid-row: 2 / span 2;
 }
@@ -439,9 +471,11 @@ button.item:hover {
   height: calc(var(--tlu) * 15);
   color: #8a3b00;
 }
-.timeline li > span {
+/* The label and its date stack; the chip beside them is a span too, so the rule names its own class */
+.tText {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1.25;
 }
 .timeline b {
@@ -479,16 +513,26 @@ button.item:hover {
   font-size: calc(var(--tlu) * 10.5);
   color: var(--ink-2);
 }
+.history li:last-child {
+  border-bottom: 0;
+}
 .history b {
   font-weight: 600;
 }
+/* On the pet's own card, so every tab shows it */
 .diet {
-  margin-top: auto;
-  padding: calc(var(--tlu) * 9) calc(var(--tlu) * 12);
-  border-radius: calc(var(--tlu) * 12);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 1);
+  padding: calc(var(--tlu) * 10) calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 16);
   background: var(--sage-t);
   font-size: calc(var(--tlu) * 11.5);
+  line-height: 1.35;
   color: #16683a;
+}
+.diet b {
+  font-weight: 600;
 }
 .docs {
   display: flex;
@@ -532,9 +576,266 @@ button.item:hover {
   font-size: calc(var(--tlu) * 10.5);
   color: #8a3b00;
 }
-.photo svg {
+.photo i svg {
   width: calc(var(--tlu) * 12);
   height: calc(var(--tlu) * 12);
+}
+
+/* The Visits tab: the history in full, and what comes next */
+.visitList {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 10);
+}
+.visitList li {
+  display: grid;
+  grid-template-columns: calc(var(--tlu) * 58) 1fr auto;
+  align-items: center;
+  gap: calc(var(--tlu) * 14);
+  padding: calc(var(--tlu) * 14) calc(var(--tlu) * 18) calc(var(--tlu) * 14) calc(var(--tlu) * 14);
+  border-radius: var(--r-tile);
+  background: #fff9f2;
+}
+.vDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--tlu) * 58);
+  height: calc(var(--tlu) * 58);
+  border-radius: calc(var(--tlu) * 14);
+  background: #ffffff;
+  font-size: calc(var(--tlu) * 10);
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+.vDay b {
+  font-size: calc(var(--tlu) * 20);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.vBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--tlu) * 2);
+  min-width: 0;
+}
+.vBody b {
+  font-size: calc(var(--tlu) * 13.5);
+  font-weight: 600;
+}
+.vBody > i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 11);
+  color: var(--ink-2);
+}
+.vAmount {
+  font-size: calc(var(--tlu) * 14);
+  font-weight: 600;
+}
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 10);
+  margin-top: auto;
+  padding: calc(var(--tlu) * 14) calc(var(--tlu) * 16);
+  border-radius: var(--r-tile);
+  background: var(--plum-t);
+}
+.splitBar {
+  display: flex;
+  gap: calc(var(--tlu) * 3);
+  height: calc(var(--tlu) * 10);
+}
+.splitBar i {
+  display: block;
+  flex-basis: 0;
+  min-width: calc(var(--tlu) * 6);
+  border-radius: 999px;
+  background: var(--svc);
+}
+.splitKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--tlu) * 6) calc(var(--tlu) * 20);
+  font-size: calc(var(--tlu) * 11.5);
+  color: var(--ink-2);
+}
+.splitKey > span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 6);
+  white-space: nowrap;
+}
+.splitKey b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.nextCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--tlu) * 3);
+  margin-bottom: calc(var(--tlu) * 10);
+  padding: calc(var(--tlu) * 14);
+  border-radius: var(--r-tile);
+  background: #ffffff;
+  font-size: calc(var(--tlu) * 11.5);
+}
+.nextKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 6);
+  font-size: calc(var(--tlu) * 10.5);
+  font-weight: 600;
+  color: #7a5200;
+}
+.nextKicker svg {
+  width: calc(var(--tlu) * 14);
+  height: calc(var(--tlu) * 14);
+}
+.nextCard > b {
+  font-size: calc(var(--tlu) * 16);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.nextCard > span:last-child {
+  margin-top: calc(var(--tlu) * 6);
+}
+.reminded {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 4);
+  margin-top: auto;
+  padding: calc(var(--tlu) * 10) calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 14);
+  background: #ffffff;
+  font-size: calc(var(--tlu) * 10.5);
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.reminded > span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 6);
+  font-size: calc(var(--tlu) * 11);
+  color: #8a3b00;
+}
+.reminded svg {
+  width: calc(var(--tlu) * 14);
+  height: calc(var(--tlu) * 14);
+}
+.reminded b {
+  font-weight: 600;
+}
+
+/* The Documents and photos tab: a tile for each file, with its kind and its date */
+.tiles {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--tlu) * 12);
+  min-height: 0;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 2);
+  min-height: 0;
+  padding: calc(var(--tlu) * 10) calc(var(--tlu) * 10) calc(var(--tlu) * 12);
+  border-radius: var(--r-tile);
+  background: #fff9f2;
+  font-size: calc(var(--tlu) * 11);
+  color: var(--ink-2);
+}
+.tile > b {
+  padding: 0 calc(var(--tlu) * 4);
+  font-size: calc(var(--tlu) * 12.5);
+  font-weight: 600;
+  color: var(--ink);
+}
+.tile > span:last-child {
+  padding: 0 calc(var(--tlu) * 4);
+}
+.tileArt {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin-bottom: calc(var(--tlu) * 8);
+  border-radius: calc(var(--tlu) * 12);
+  background: #ffffff;
+}
+.tileArt[data-type="Photo"] {
+  background: var(--peach);
+}
+.tileArt[data-type="Image"] {
+  background: #2e2639;
+}
+.tileArt em {
+  position: absolute;
+  top: calc(var(--tlu) * 8);
+  left: calc(var(--tlu) * 8);
+  padding: calc(var(--tlu) * 2) calc(var(--tlu) * 8);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-style: normal;
+  font-size: calc(var(--tlu) * 9.5);
+  font-weight: 600;
+}
+.tileArt[data-type="Image"] em {
+  background: var(--cream);
+  color: var(--ink);
+}
+.sheetArt {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 7);
+  width: calc(var(--tlu) * 78);
+  height: calc(var(--tlu) * 100);
+  padding: calc(var(--tlu) * 14) calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 6);
+  background: #fff9f2;
+  box-shadow: inset 0 0 0 calc(var(--tlu) * 1.5) var(--line-2);
+}
+.sheetArt i {
+  display: block;
+  height: calc(var(--tlu) * 5);
+  border-radius: calc(var(--tlu) * 3);
+  background: var(--line-2);
+}
+.sheetArt i:first-child {
+  width: 60%;
+  background: var(--tangerine);
+}
+.sheetArt i:last-child {
+  width: 72%;
+}
+.xrayArt {
+  width: calc(var(--tlu) * 96);
+  height: calc(var(--tlu) * 78);
+  border-radius: calc(var(--tlu) * 10);
+  background: #4a4060;
+  box-shadow: inset 0 0 0 calc(var(--tlu) * 12) #2e2639, inset 0 0 0 calc(var(--tlu) * 13.5) #6b6378;
+}
+.tileAdd {
+  background: none;
+  box-shadow: inset 0 0 0 calc(var(--tlu) * 1.5) var(--line-2);
+}
+.tileAdd .tileArt {
+  background: none;
+  color: var(--ink-2);
+}
+.tileAdd .tileArt svg {
+  width: calc(var(--tlu) * 26);
+  height: calc(var(--tlu) * 26);
 }
 
 /* ═════════ Visit notes and vaccines ═════════ */
@@ -542,7 +843,7 @@ button.item:hover {
 .consult {
   display: grid;
   grid-template-columns: calc(var(--tlu) * 680) calc(var(--tlu) * 456);
-  grid-template-rows: calc(var(--tlu) * 250) calc(var(--tlu) * 386);
+  grid-template-rows: calc(var(--tlu) * 262) calc(var(--tlu) * 374);
   gap: calc(var(--tlu) * 16);
   grid-template-areas:
     "notes estimate"
@@ -612,12 +913,22 @@ button.item:hover {
   color: #7a5200;
 }
 .soap {
-  display: grid;
-  grid-template-columns: calc(var(--tlu) * 170) 1fr;
-  gap: calc(var(--tlu) * 10) calc(var(--tlu) * 14);
-  margin: calc(var(--tlu) * 16) calc(var(--tlu) * 20) 0;
+  display: flex;
+  flex-direction: column;
+  margin: calc(var(--tlu) * 7) calc(var(--tlu) * 20) 0;
   font-size: calc(var(--tlu) * 12);
   line-height: 1.45;
+}
+/* One row a part, the label beside its words, so the tour can ring a whole row */
+.soapRow {
+  display: grid;
+  grid-template-columns: calc(var(--tlu) * 170) 1fr;
+  column-gap: calc(var(--tlu) * 14);
+  padding: calc(var(--tlu) * 9) 0;
+  border-top: calc(var(--tlu) * 1) solid var(--line);
+}
+.soapRow:first-child {
+  border-top-color: transparent;
 }
 .soap dt {
   display: inline-flex;
@@ -639,8 +950,6 @@ button.item:hover {
 }
 .soap dd {
   margin: 0;
-  padding-bottom: calc(var(--tlu) * 10);
-  border-bottom: calc(var(--tlu) * 1) solid var(--line);
 }
 .byVet {
   display: inline-block;
@@ -691,7 +1000,7 @@ button.item:hover {
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--tlu) * 10);
-  padding: calc(var(--tlu) * 8) calc(var(--tlu) * 12);
+  padding: calc(var(--tlu) * 5) calc(var(--tlu) * 12);
   border-radius: calc(var(--tlu) * 12);
   background: #ffffff;
   font-size: calc(var(--tlu) * 12);
@@ -721,10 +1030,11 @@ button.item:hover {
   font-weight: 600;
   margin-left: calc(var(--tlu) * 4);
 }
+/* A table's rows snap to whole pixels, so a small screen (a phone, the print sheet) draws it up to 16 taller: the card keeps that room */
 .vaxTable {
   width: 100%;
   border-collapse: separate;
-  border-spacing: 0 calc(var(--tlu) * 4);
+  border-spacing: 0 calc(var(--tlu) * 3);
   font-size: calc(var(--tlu) * 11);
 }
 .vaxTable th {
@@ -809,9 +1119,10 @@ button.item:hover {
   font-style: normal;
   font-size: calc(var(--tlu) * 10.5);
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 .yard {
-  margin-top: calc(var(--tlu) * 12);
+  margin-top: calc(var(--tlu) * 10);
 }
 .yardPets {
   display: flex;
@@ -871,13 +1182,14 @@ button.item:hover {
 .groomStat:last-child {
   margin-left: auto;
 }
+/* No touch-action here: a finger on the board scrolls the page and pans the screen; only a card takes a drag */
 .board {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: calc(var(--tlu) * 10);
   width: calc(var(--tlu) * 1152);
   height: calc(var(--tlu) * 598);
-  touch-action: none;
 }
 .lane {
   display: flex;
@@ -887,6 +1199,7 @@ button.item:hover {
   border-radius: calc(var(--tlu) * 20);
   background: #f6efe6;
   min-width: 0;
+  min-height: 0;
   transition: background-color 160ms ease, box-shadow 160ms ease;
 }
 .laneHot {
@@ -925,7 +1238,9 @@ button.item:hover {
   box-shadow: var(--shadow);
   text-align: left;
   user-select: none;
-  touch-action: none;
+  -webkit-user-select: none;
+  /* a card moves sideways only, so an up or down swipe that starts on it still scrolls the page */
+  touch-action: pan-y;
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 button.gCard {
@@ -941,23 +1256,37 @@ button.gCard {
   align-items: center;
   gap: calc(var(--tlu) * 8);
 }
-.gTop span {
+.gName {
   display: flex;
   flex-direction: column;
   min-width: 0;
   line-height: 1.2;
 }
-.gTop b {
+.gName b {
   font-size: calc(var(--tlu) * 13);
   font-weight: 600;
 }
-.gTop i {
+/* a long breed takes a second line, never an ellipsis */
+.gName i {
   font-style: normal;
   font-size: calc(var(--tlu) * 10);
   color: var(--ink-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+/* A crowded lane folds its later cards to one line each (wholeCards in screens-care.tsx) */
+.gFold {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--tlu) * 7);
+  height: calc(var(--tlu) * 40);
+  padding: 0 calc(var(--tlu) * 8);
+  border-radius: calc(var(--tlu) * 14);
+}
+.gFold .gName {
+  flex: 1;
+  line-height: 1.15;
+}
+.gFold .gName b {
+  font-size: calc(var(--tlu) * 12);
 }
 .gWhat {
   font-size: calc(var(--tlu) * 10.5);
@@ -996,13 +1325,55 @@ button.gCard {
   width: calc(var(--tlu) * 13);
   height: calc(var(--tlu) * 13);
 }
+/* The message after a move: in, a hold, out, in 3.6 s; its end clears the message (the viewer only) */
+.toastSlot {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.toastLife {
+  position: absolute;
+  inset: 0;
+  animation: toastLife 3600ms linear both;
+}
+@keyframes toastLife {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--tlu) * 10));
+  }
+  6% {
+    opacity: 1;
+    transform: none;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes toastStill {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* Reduced motion: no slide and no fade, but the message still leaves on time (the kit stops every other animation) */
+@media (prefers-reduced-motion: reduce) {
+  .groom .toastSlot .toastLife {
+    animation: toastStill 3600ms step-end both !important;
+  }
+}
 
 /* ═════════ Kennels and stays ═════════ */
 
 .boarding {
   display: grid;
   grid-template-columns: calc(var(--tlu) * 640) calc(var(--tlu) * 496);
-  grid-template-rows: calc(var(--tlu) * 420) calc(var(--tlu) * 216);
+  grid-template-rows: calc(var(--tlu) * 426) calc(var(--tlu) * 210);
   gap: calc(var(--tlu) * 16);
   grid-template-areas:
     "map stay"
@@ -1018,26 +1389,25 @@ button.gCard {
   grid-area: stay;
   overflow: hidden;
 }
+/* The four states on one line, always: the card's sub-line gives way, never the key */
 .legend {
   display: inline-flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
   gap: calc(var(--tlu) * 4);
-  max-width: calc(var(--tlu) * 330);
+  flex: none;
 }
 .zone {
+  display: block;
   font-size: calc(var(--tlu) * 11);
   font-weight: 600;
+  line-height: 1.3;
   color: var(--ink-2);
-  margin: calc(var(--tlu) * 2) 0 calc(var(--tlu) * 6);
+  margin: 0 0 calc(var(--tlu) * 6);
 }
-.dogGrid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: calc(var(--tlu) * 8);
-  margin-bottom: calc(var(--tlu) * 10);
+.zoneBlock + .zoneBlock {
+  margin-top: calc(var(--tlu) * 10);
 }
-.catGrid {
+.unitGrid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: calc(var(--tlu) * 8);
@@ -1170,10 +1540,37 @@ button.unit:hover {
   font-weight: 600;
   font-size: calc(var(--tlu) * 12);
 }
-.feedBox span {
+.feedBox > span {
   display: inline-flex;
   align-items: center;
   gap: calc(var(--tlu) * 6);
+}
+/* A stay's rounds today: the time, what and who, and where it stands */
+.rounds {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 5);
+  margin-top: calc(var(--tlu) * 2);
+}
+.rounds li {
+  display: grid;
+  grid-template-columns: calc(var(--tlu) * 58) 1fr auto;
+  align-items: center;
+  gap: calc(var(--tlu) * 8);
+}
+.rounds li > b {
+  font-size: calc(var(--tlu) * 11.5);
+}
+.rText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.rText i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 10.5);
+  color: var(--ink-2);
 }
 .feedBox svg {
   width: calc(var(--tlu) * 13);
@@ -1189,6 +1586,7 @@ button.unit:hover {
   background: #ffffff;
 }
 .reportPhoto {
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1201,6 +1599,7 @@ button.unit:hover {
   font-style: normal;
   font-size: calc(var(--tlu) * 9.5);
   color: #1a5a8f;
+  white-space: nowrap;
 }
 .reportText {
   display: flex;
@@ -1211,6 +1610,137 @@ button.unit:hover {
 }
 .reportText b {
   font-weight: 600;
+}
+/* No card written yet: an empty photo slot, and how many cards have gone out today */
+.reportEmpty {
+  justify-content: center;
+  min-width: calc(var(--tlu) * 78);
+  background: none;
+  box-shadow: inset 0 0 0 calc(var(--tlu) * 1.5) #b9d9f2;
+  color: #1a5a8f;
+}
+.reportEmpty svg {
+  width: calc(var(--tlu) * 20);
+  height: calc(var(--tlu) * 20);
+}
+.cardsLine {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 5);
+  margin-top: calc(var(--tlu) * 5);
+  font-size: calc(var(--tlu) * 11);
+  color: var(--ink-2);
+}
+.cardsLine b {
+  color: var(--ink);
+}
+.cardsLine .cardsBar {
+  background: var(--sky-t);
+}
+.stayRules {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 6);
+  margin: calc(var(--tlu) * 10) calc(var(--tlu) * 16) 0;
+  padding: calc(var(--tlu) * 10) calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 16);
+  background: #ffffff;
+  font-size: calc(var(--tlu) * 11.5);
+}
+.stayRules > b {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 6);
+  font-size: calc(var(--tlu) * 12);
+  font-weight: 600;
+}
+.stayRules svg {
+  width: calc(var(--tlu) * 14);
+  height: calc(var(--tlu) * 14);
+  color: var(--c2);
+}
+.stayRules ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 3);
+}
+.stayRules li {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--tlu) * 12);
+}
+.stayRules li i {
+  font-style: normal;
+  color: var(--ink-2);
+  text-align: right;
+}
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 8);
+  margin: auto calc(var(--tlu) * 16) calc(var(--tlu) * 16);
+  padding: calc(var(--tlu) * 12) calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 16);
+  background: #ffffff;
+}
+.team > span {
+  font-size: calc(var(--tlu) * 12);
+  font-weight: 600;
+}
+.team ul {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--tlu) * 10);
+}
+.team li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 7);
+  min-width: 0;
+}
+.team li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  font-size: calc(var(--tlu) * 11.5);
+  line-height: 1.25;
+}
+.team li b {
+  font-weight: 600;
+}
+.team li i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 10);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+/* A free kennel or condo: an open slot, not an empty card */
+.freeSlot {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--tlu) * 6);
+  min-height: 0;
+  margin: calc(var(--tlu) * 14) calc(var(--tlu) * 16) calc(var(--tlu) * 12);
+  padding: calc(var(--tlu) * 16);
+  border-radius: calc(var(--tlu) * 20);
+  box-shadow: inset 0 0 0 calc(var(--tlu) * 1.5) #b9d9f2;
+  text-align: center;
+  font-size: calc(var(--tlu) * 11.5);
+  color: var(--ink-2);
+}
+.freeSlot > b {
+  margin-top: calc(var(--tlu) * 4);
+  font-size: calc(var(--tlu) * 14.5);
+  font-weight: 600;
+  color: var(--ink);
+}
+.freeSlot > span:last-child {
+  margin-top: calc(var(--tlu) * 8);
+}
+.freeSlot + .team {
+  margin-top: 0;
 }
 .checkout {
   display: flex;
@@ -1226,12 +1756,35 @@ button.unit:hover {
 .checkout b {
   font-weight: 700;
 }
-.stayOther {
+/* The team above a check-out bar: one foot, 10 apart */
+.team + .checkout {
+  margin-top: calc(var(--tlu) * -6);
+}
+/* The stay's sum above its deposit line (the two stays data.ts prices) */
+.stayBill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--tlu) * 12);
+  margin: calc(var(--tlu) * 12) calc(var(--tlu) * 16) 0;
+  padding: calc(var(--tlu) * 10) calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 16);
+  background: #ffffff;
+  font-size: calc(var(--tlu) * 11.5);
+}
+.stayBill > span {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: calc(var(--tlu) * 12);
-  padding: 0 calc(var(--tlu) * 20);
-  font-size: calc(var(--tlu) * 12.5);
-  line-height: 1.5;
+  min-width: 0;
+  color: var(--ink-2);
+}
+.stayBill > span b {
+  font-size: calc(var(--tlu) * 12);
+  font-weight: 600;
+  color: var(--ink);
+}
+.stayBill > b {
+  font-size: calc(var(--tlu) * 16);
+  font-weight: 600;
+  white-space: nowrap;
 }

@@ -4,7 +4,7 @@
 
 - **Name: Tailora** (tay-LOR-uh), not Wagly: three pet apps (one Indian) and a registered US mark for pet boarding and grooming already use Wagly. By your rule the build moved to Tailora, which no pet or vet software uses (a tailoring app and an unconfirmed pet goods brand do: W1). **Tagline: "Every tail, every visit, every bill."** Logo: the bento paw, an ink tile with a tangerine pad and four toes in your four colours, one per business.
 - One system for **vet clinics, grooming salons, boarding and daycare, and pet shops**, built for each business from a ready design, scope and price. **No pet business runs it yet**, and the page says so in its first lines.
-- **In the core** (166 of 232 features; features.md):
+- **In the core** (166 of 232 features; features.md; the rest are 44 add-ons, 21 for later and 1 standing rule):
   - **Today:** every service's day, the kennel gauge, money, vaccines due, staff, low stock, and **Today's follow-ups** (visits to confirm, vaccines and grooms due, unpaid bills, calls), each with a status and one tap.
   - Calendar by vet, groomer and room · pet records with weight, chip, allergies and vaccines · visit notes the vet writes, plans, prescriptions, the vaccine grid · the grooming board · the kennel map, feeding, medicines and report cards · bills with deposits and a UPI QR on each, money owed by age, profit, commissions · stock with batches and expiry, and a shop counter.
   - **Automations, its own section:** every reminder is a rule (When, If, Send, At, and a run log); 32 starter rules.
@@ -44,7 +44,9 @@ The module tree is `features.md` §3 (16 modules, 232 features), with two change
 1. **Branches:** features.md marks BR-01 to BR-04 and BR-06 (many branches, prices per branch, number series, tax per branch, the owner's view) and TD-08 (the branch switch) as core. The price ladder sells each further branch, so they move to the add-on; the core keeps one branch of any type (BR-05).
 2. **AI-09 "never diagnoses"** is a standing rule, not a feature, so it is counted as `rule`.
 
-Counts as the page prints them: **core 166, add-on 42, later 23, rule 1, total 232.** The starter rules: features.md §4's 34, of which AR-07 (freed slots, with the waitlist) and AR-34 (the owner's evening summary) come with add-ons, so **32 run in the core.**
+3. **Arabic** (review, 12 Oct 2026): features.md tagged the Arabic templates (AU-12) and the Arabic parent app (APP-15) "later", but W9 makes Arabic a priced extra that takes 3 to 4 weeks, so both count as add-ons. Saudi e-invoicing sits in the Saudi pack (quoted), and the page's Add-on column says so; UAE e-invoicing stays "later" (MN-23 is still one later feature).
+
+Counts as the page prints them: **core 166, add-on 44, later 21, rule 1, total 232** (42 and 23 until 12 Oct 2026). The starter rules: features.md §4's 34, of which AR-07 (freed slots, with the waitlist) and AR-34 (the owner's evening summary) come with add-ons, so **32 run in the core.**
 
 What the AI does and never does, and the call rules, are rules.md §8 (Odanta's C22, reused) plus the pet notes: no health advice by AI; sick, injured, poisoned or bitten mentioned → straight to staff; never an animal offered for sale (WhatsApp's own policy bars it: rules.md §7.3).
 

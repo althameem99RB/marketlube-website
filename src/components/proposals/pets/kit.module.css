@@ -52,6 +52,10 @@
   --axis: #ddd3c7;
   --shadow: 0 calc(var(--tlu) * 1) calc(var(--tlu) * 2) rgb(36 28 51 / 0.06), 0 calc(var(--tlu) * 6) calc(var(--tlu) * 18) calc(var(--tlu) * -10) rgb(36 28 51 / 0.16);
   --float: 0 calc(var(--tlu) * 18) calc(var(--tlu) * 40) calc(var(--tlu) * -16) rgb(36 28 51 / 0.32);
+  /* the two small lifts (a lit pill, a switch's knob): tokens too, so paper can turn every soft shadow off in one
+     place (print.module.css: a soft shadow prints as a grey block in macOS's PDF engine) */
+  --lift: 0 calc(var(--tlu) * 1) calc(var(--tlu) * 3) rgb(36 28 51 / 0.12);
+  --knob: 0 calc(var(--tlu) * 1) calc(var(--tlu) * 2) rgb(36 28 51 / 0.24);
   --r-card: calc(var(--tlu) * 26);
   --r-tile: calc(var(--tlu) * 18);
   --r-pill: 999px;
@@ -165,6 +169,10 @@
 .sampleCream {
   background: var(--cream);
   color: var(--ink);
+}
+/* the tour: the stage's own "Sample data" badge is on every frame, so the screen's pill is not drawn under it */
+.tl[data-own-badge="off"] .sample {
+  display: none;
 }
 .sampleDot {
   width: calc(var(--tlu) * 6);
@@ -644,7 +652,7 @@ button.btn:active {
   background: var(--card);
   color: var(--ink);
   font-weight: 600;
-  box-shadow: 0 calc(var(--tlu) * 1) calc(var(--tlu) * 3) rgb(36 28 51 / 0.12);
+  box-shadow: var(--lift);
 }
 .pillsSmall .pill {
   height: calc(var(--tlu) * 26);
@@ -684,7 +692,7 @@ button.btn:active {
   height: calc(var(--tlu) * 16);
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 calc(var(--tlu) * 1) calc(var(--tlu) * 2) rgb(36 28 51 / 0.24);
+  box-shadow: var(--knob);
   transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .switchOn {

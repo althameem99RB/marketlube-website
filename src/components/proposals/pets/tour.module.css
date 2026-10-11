@@ -1,8 +1,9 @@
 /*
  * Tailora's tour stage (TailoraTour.tsx): 1280 x 720 in plain pixels, the ink ground (Tailora's own, as on its
- * product bar), the frames moved by the camera, "Sample data" top right, the scene's name bottom left (the bottom
- * middle and right stay clear for the player's captions and controls). Nothing animates by itself: every value is
- * set from t.
+ * product bar). A 56 px strip along the top carries the scene's name (left) and "Sample data" (right, on every frame
+ * of the film); the frames are moved by the camera in the view under it, so neither pill ever covers a screen. The
+ * view's foot stays clear for the player's captions and controls. Nothing animates by itself: every value is set
+ * from t.
  */
 .stage {
   position: relative;
@@ -18,9 +19,20 @@
   position: absolute;
   inset: 0;
 }
+/* The camera's view: the stage under the top strip (TOUR_VIEW in TailoraTour.tsx), its top corners rounded so a
+   zoomed screen reads as one panel rising under the strip */
+.view {
+  position: absolute;
+  left: 0;
+  top: 56px;
+  width: 1280px;
+  height: 664px;
+  overflow: hidden;
+  border-radius: 22px 22px 0 0;
+}
 .sample {
   position: absolute;
-  top: 18px;
+  top: 13px;
   right: 22px;
   display: inline-flex;
   align-items: center;
@@ -43,8 +55,8 @@
 }
 .label {
   position: absolute;
-  left: 24px;
-  bottom: 22px;
+  left: 22px;
+  top: 11px;
   display: inline-flex;
   align-items: center;
   height: 34px;

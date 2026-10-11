@@ -10,6 +10,9 @@
  *
  * Controls: a Btn, IconBtn, PillTabs or Switch renders a real <button> when it gets a handler (the viewer), and an
  * inert <span> without one (print, the tour), so no screen needs two versions. No tel:, mailto: or WhatsApp links.
+ *
+ * No headings: a screen's title and a card's title are plain <p>s (as in Odanta's and SafarDesk's kits), so a sample
+ * screen adds nothing to the page's heading outline or to the PDF's bookmarks.
  */
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import {
@@ -36,7 +39,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
-import { BUSINESS, type Channel, type ServiceKey, type Tone } from "./data";
+import { BUSINESS, TODAY, type Channel, type ServiceKey, type Tone } from "./data";
 import { clamp01, easeOutCubic, span } from "./format";
 import { TailoraMark } from "./logo";
 import k from "./kit.module.css";
@@ -112,6 +115,7 @@ export function TailoraRoot({
   canvas = "desk",
   still,
   board,
+  ownBadge = true,
   label,
   className,
   style,
@@ -120,6 +124,8 @@ export function TailoraRoot({
   canvas?: "desk" | "phone";
   still?: boolean;
   board?: boolean;
+  /** false in the tour: its stage carries "Sample data" on every frame, so the screen's own pill steps aside (two pills stacked read as a broken chip) */
+  ownBadge?: boolean;
   label?: string;
   className?: string;
   style?: CSSProperties;
@@ -128,6 +134,7 @@ export function TailoraRoot({
     <div
       className={cx(k.tl, canvas === "phone" && k.phone, board && k.board, className)}
       data-still={still ? "" : undefined}
+      data-own-badge={ownBadge ? undefined : "off"}
       role={label ? "region" : undefined}
       aria-label={label}
       style={style}
@@ -203,7 +210,9 @@ export function TopBar({ kicker, title, actions, user = "AN" }: { kicker?: React
     <header className={k.top}>
       <div className={k.topText}>
         {kicker && <p className={k.kicker}>{kicker}</p>}
-        <h2 className={k.title}>{title}</h2>
+        {/* a plain element, never a heading: a sample screen's title is not a section of the page it sits on (nor a
+            bookmark in its PDF); the screen's region carries its name */}
+        <p className={k.title}>{title}</p>
       </div>
       <div className={k.topRight}>
         {actions}
@@ -278,7 +287,7 @@ export function Card({
       {(title || action) && (
         <div className={k.cardHead}>
           <div className={k.cardHeadText}>
-            {title && <h3 className={k.cardTitle}>{title}</h3>}
+            {title && <p className={k.cardTitle}>{title}</p>}
             {sub && <p className={k.cardSub}>{sub}</p>}
           </div>
           {action}
@@ -509,12 +518,15 @@ export function TourCursor({ x, y, down }: { x: number; y: number; down?: boolea
 
 /* ———————————————— the phone shell ———————————————— */
 
+/** The sample moment as a device's status bar shows it: "11:40" (data.ts TODAY.time without its am or pm) */
+export const STATUS_TIME = TODAY.time.replace(/ ?[ap]m$/i, "");
+
 /** The phone app's frame inside the canvas: the status bar (with room for the notch), the business's header, the content, the tab bar */
 export function PhoneShell({ children, tabs, header }: { children: ReactNode; tabs?: ReactNode; header?: ReactNode }) {
   return (
     <div className={k.phoneShell}>
       <div className={k.status} aria-hidden>
-        <span>11:40</span>
+        <span>{STATUS_TIME}</span>
         <span className={k.statusIcons}>
           <i />
           <i />

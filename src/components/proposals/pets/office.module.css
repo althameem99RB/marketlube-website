@@ -2,6 +2,10 @@
  * Tailora's office screens (screens-office.tsx): Today, Ask Tailora, Money, Calendar, Tailora Voice, Automations.
  * Every length in design pixels (var(--tlu), set by .tl in kit.module.css). The page body is 1152 x 652 from
  * (112, 96) on the 1280 x 760 canvas; each screen's grid is fixed, so the tour's boxes stay true.
+ *
+ * Where a wrapper also holds a kit atom (a Chip and a ServiceTag are spans with an <i> dot inside; Initials is a
+ * span), its own parts are styled by class or by a child selector: a bare `span` or `i` rule there restyles the
+ * atom too (the Ask avatar and the drawer's status chip were both caught by one).
  */
 
 .addOnTitle {
@@ -54,17 +58,18 @@
 .tStock {
   grid-area: stock;
 }
+/* The vet and grooming tiles carry four and three shares in words, so they take a little more of the row */
 .svcGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: calc(var(--tlu) * 10);
+  grid-template-columns: 1.1fr 1.05fr 0.95fr 0.9fr;
+  gap: calc(var(--tlu) * 8);
   flex: 1;
 }
 .svcTile {
   display: flex;
   flex-direction: column;
   gap: calc(var(--tlu) * 4);
-  padding: calc(var(--tlu) * 12) calc(var(--tlu) * 12) calc(var(--tlu) * 12);
+  padding: calc(var(--tlu) * 12) calc(var(--tlu) * 10);
   border-radius: var(--r-tile);
   background: #fff9f2;
   min-width: 0;
@@ -87,6 +92,10 @@
   line-height: 1.3;
   color: var(--ink-2);
   min-height: calc(var(--tlu) * 27);
+}
+/* each share ("2 here now ·") stays whole: a line breaks between shares, never inside one */
+.svcLine span {
+  white-space: nowrap;
 }
 .svcBar {
   display: flex;
@@ -141,6 +150,18 @@
   font-size: calc(var(--tlu) * 10.5);
   color: var(--ink-2);
 }
+.splitLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 4);
+  white-space: nowrap;
+}
+.splitLegend i {
+  width: calc(var(--tlu) * 7);
+  height: calc(var(--tlu) * 7);
+  border-radius: calc(var(--tlu) * 2.5);
+  flex: none;
+}
 .toCollect {
   display: flex;
   justify-content: space-between;
@@ -154,32 +175,91 @@
   color: #a3261f;
   font-weight: 600;
 }
+/* Six rows, their five gaps and the line under them fit the card's 400 with room to spare (6 x 42 + 5 x 5 + 23) */
 .followList {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--tlu) * 6);
-  margin-top: calc(var(--tlu) * 12);
+  gap: calc(var(--tlu) * 5);
+  margin-top: calc(var(--tlu) * 10);
 }
 .followRow {
   display: grid;
   grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: calc(var(--tlu) * 10);
-  min-height: calc(var(--tlu) * 46);
+  min-height: calc(var(--tlu) * 42);
   padding: calc(var(--tlu) * 5) calc(var(--tlu) * 8) calc(var(--tlu) * 5) calc(var(--tlu) * 6);
-  border-radius: calc(var(--tlu) * 16);
+  border-radius: calc(var(--tlu) * 15);
   background: #fff9f2;
   transition: opacity 200ms ease;
 }
+/* The count of the rest sits right under the last row, in every tab */
 .followMore {
-  margin-top: auto;
-  padding-top: calc(var(--tlu) * 6);
+  margin-top: calc(var(--tlu) * 8);
   font-size: calc(var(--tlu) * 11);
+  line-height: 1.35;
   color: var(--ink-3);
   text-align: center;
 }
 .followDone {
   opacity: 0.62;
+}
+/* Under a kind's short list: the rule that feeds it and that rule's week */
+.feed {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: stretch;
+  gap: calc(var(--tlu) * 10);
+  margin-top: calc(var(--tlu) * 14);
+  padding: calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 18);
+  background: var(--lemon-t);
+}
+.feedText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 calc(var(--tlu) * 4);
+  font-size: calc(var(--tlu) * 11.5);
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+.feedText i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 10.5);
+  font-weight: 700;
+  color: #7a5200;
+}
+.feedText b {
+  font-size: calc(var(--tlu) * 14);
+  font-weight: 600;
+  color: var(--ink);
+}
+.feedChans {
+  display: flex;
+  gap: calc(var(--tlu) * 4);
+  margin-top: calc(var(--tlu) * 6);
+}
+.feedStat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: calc(var(--tlu) * 118);
+  padding: calc(var(--tlu) * 10) calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 14);
+  background: #ffffff;
+  font-size: calc(var(--tlu) * 11);
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.feedStat b {
+  font-size: calc(var(--tlu) * 22);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: proportional-nums;
 }
 .followText {
   display: flex;
@@ -248,11 +328,12 @@
 }
 .vaxRow span {
   flex: 1;
-  padding: calc(var(--tlu) * 8) calc(var(--tlu) * 10);
+  padding: calc(var(--tlu) * 7) calc(var(--tlu) * 9);
   border-radius: calc(var(--tlu) * 14);
   background: #fff9f2;
-  font-size: calc(var(--tlu) * 11);
+  font-size: calc(var(--tlu) * 10.5);
   line-height: 1.25;
+  white-space: nowrap;
 }
 .vaxRow b {
   display: block;
@@ -274,12 +355,10 @@
 .staffList b {
   font-weight: 600;
 }
+/* Two sets of initials side by side: both letters of each stay readable */
 .staffFaces {
   display: inline-flex;
-}
-.staffFaces > * + * {
-  margin-left: calc(var(--tlu) * -6);
-  box-shadow: 0 0 0 calc(var(--tlu) * 2) #ffffff;
+  gap: calc(var(--tlu) * 3);
 }
 .monthNum {
   font-size: calc(var(--tlu) * 24);
@@ -299,11 +378,11 @@
   gap: calc(var(--tlu) * 8);
   font-size: calc(var(--tlu) * 11.5);
 }
+/* A long item's name takes two even lines beside its chip; none is cut */
 .stockList li span:first-child {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 /* ═════════ Ask Tailora ═════════ */
@@ -328,14 +407,16 @@
   padding: calc(var(--tlu) * 22) calc(var(--tlu) * 20) calc(var(--tlu) * 10);
   overflow: hidden;
 }
+/* The owner's question: the bubble, then the owner's initials inside the card's edge */
 .userMsg {
   align-self: flex-end;
   display: flex;
   align-items: center;
   gap: calc(var(--tlu) * 10);
-  max-width: calc(var(--tlu) * 470);
+  max-width: calc(var(--tlu) * 520);
 }
-.userMsg span {
+.userBubble {
+  min-width: 0;
   padding: calc(var(--tlu) * 11) calc(var(--tlu) * 16);
   border-radius: calc(var(--tlu) * 18) calc(var(--tlu) * 18) calc(var(--tlu) * 6) calc(var(--tlu) * 18);
   background: var(--ink);
@@ -527,8 +608,9 @@
 .nevers {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--tlu) * 7);
+  gap: calc(var(--tlu) * 9);
   font-size: calc(var(--tlu) * 12.5);
+  line-height: 1.35;
 }
 .ticks li,
 .nevers li {
@@ -554,17 +636,44 @@
   border-bottom-color: #a3261f;
   transform: none;
 }
+/* The AI log fills the rest of the column: the time, then who and what, one line each */
+.logCard2 {
+  flex: 1;
+}
 .log {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--tlu) * 8);
+  gap: calc(var(--tlu) * 2);
+  margin-top: calc(var(--tlu) * -4);
   font-size: calc(var(--tlu) * 11.5);
+  line-height: 1.35;
   color: var(--ink-2);
 }
-.log b {
+.log li {
+  display: grid;
+  grid-template-columns: calc(var(--tlu) * 58) 1fr;
+  gap: calc(var(--tlu) * 10);
+  padding: calc(var(--tlu) * 7) calc(var(--tlu) * 10);
+  margin: 0 calc(var(--tlu) * -10);
+  border-radius: calc(var(--tlu) * 13);
+}
+/* a line written just now (the question on the screen, its Confirm) */
+.logNew {
+  background: var(--peach);
+}
+.logAt {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.logText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.logText b {
   color: var(--ink);
   font-weight: 600;
-  margin-right: calc(var(--tlu) * 6);
 }
 
 /* ═════════ Money ═════════ */
@@ -650,6 +759,7 @@ button.billRow:hover {
 .billFig b {
   font-weight: 600;
 }
+/* Packages and memberships: each pack, who is using it and its price (PACKAGES in data.ts) */
 .packs {
   margin: auto calc(var(--tlu) * 14) calc(var(--tlu) * 14);
   padding: calc(var(--tlu) * 12) calc(var(--tlu) * 14);
@@ -657,14 +767,42 @@ button.billRow:hover {
   background: var(--lemon-t);
   display: flex;
   flex-direction: column;
-  gap: calc(var(--tlu) * 2);
-  font-size: calc(var(--tlu) * 11);
-  color: #7a5200;
+  gap: calc(var(--tlu) * 7);
+  font-size: calc(var(--tlu) * 11.5);
+  line-height: 1.3;
+  color: var(--ink);
 }
-.packs b {
+.packs > b {
   font-size: calc(var(--tlu) * 12);
   font-weight: 600;
-  color: var(--ink);
+}
+.packs ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 6);
+}
+.packs li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--tlu) * 10);
+}
+.packs li span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 500;
+}
+.packs li i {
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(var(--tlu) * 10.5);
+  color: #7a5200;
+}
+.packs li em {
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
 }
 .sheetHead {
   display: flex;
@@ -716,9 +854,17 @@ button.billRow:hover {
   font-size: calc(var(--tlu) * 12);
   border-bottom: calc(var(--tlu) * 1) dashed var(--line);
 }
+/* A counted line's "1 × ₹350" sits whole on its own small line under the label */
+.lines li span {
+  min-width: 0;
+  line-height: 1.3;
+}
 .lines li i {
+  display: block;
   font-style: normal;
+  font-size: calc(var(--tlu) * 10.5);
   color: var(--ink-3);
+  white-space: nowrap;
 }
 .lines b {
   font-weight: 600;
@@ -794,6 +940,35 @@ button.billRow:hover {
   line-height: 1.3;
   margin-bottom: calc(var(--tlu) * 4);
 }
+/* A short bill's notes: the stay it bills, or how the balance is being collected */
+.sheetNotes {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 6);
+  margin: calc(var(--tlu) * 10) calc(var(--tlu) * 16) 0;
+  padding: calc(var(--tlu) * 11) calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 16);
+  background: var(--plum-t);
+  font-size: calc(var(--tlu) * 11.5);
+  line-height: 1.35;
+}
+.sheetNotes b {
+  font-size: calc(var(--tlu) * 12);
+  font-weight: 600;
+}
+.sheetNotes dl {
+  display: grid;
+  grid-template-columns: calc(var(--tlu) * 68) 1fr;
+  gap: calc(var(--tlu) * 4) calc(var(--tlu) * 10);
+  margin: 0;
+}
+.sheetNotes dt {
+  color: var(--ink-2);
+}
+.sheetNotes dd {
+  margin: 0;
+  font-weight: 500;
+}
 .taxNote {
   margin: auto calc(var(--tlu) * 18) calc(var(--tlu) * 14);
   padding-top: calc(var(--tlu) * 8);
@@ -807,16 +982,60 @@ button.billRow:hover {
   letter-spacing: -0.03em;
   margin: calc(var(--tlu) * -6) 0 calc(var(--tlu) * 6);
 }
-.profitRow {
+/* The six months' switch is the chart's key: each label carries its bars' colour */
+.swatch {
+  width: calc(var(--tlu) * 8);
+  height: calc(var(--tlu) * 8);
+  border-radius: calc(var(--tlu) * 3);
+  flex: none;
+}
+/* September: the profit beside the title, then the six expenses to scale (the longest bar is the largest expense) */
+.profitFig {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--tlu) * 4);
-  font-size: calc(var(--tlu) * 11.5);
+  align-items: flex-end;
+  line-height: 1.15;
 }
-.profitRow b {
-  font-size: calc(var(--tlu) * 22);
+.profitFig b {
+  font-size: calc(var(--tlu) * 21);
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+.profitFig i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 11);
+  font-weight: 500;
+}
+.expenses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--tlu) * 6) calc(var(--tlu) * 18);
+  font-size: calc(var(--tlu) * 10.5);
+  line-height: 1.25;
+}
+.expenses li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(var(--tlu) * 3) calc(var(--tlu) * 6);
+}
+.expenses li span {
+  white-space: nowrap;
+}
+.expenses li b {
+  font-weight: 600;
+}
+.expenses li > i {
+  grid-column: 1 / -1;
+  display: block;
+  height: calc(var(--tlu) * 4);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
+}
+.expenses li > i > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
 }
 
 /* ═════════ Calendar ═════════ */
@@ -859,7 +1078,8 @@ button.billRow:hover {
   background: #ffffff;
   box-shadow: var(--shadow);
   overflow: hidden;
-  touch-action: none;
+  /* no touch-action here: a finger on the empty grid scrolls the page and pans the viewer; only a movable booking
+     holds the touch (.movable below) */
 }
 .calHeads {
   display: grid;
@@ -914,7 +1134,8 @@ button.billRow:hover {
   right: 0;
   height: 0;
   border-top: calc(var(--tlu) * 2) solid var(--tangerine);
-  z-index: 3;
+  /* under the bookings (z-index 2): the line shows between them and never strikes through a name */
+  z-index: 1;
 }
 .nowLine i {
   position: absolute;
@@ -933,7 +1154,7 @@ button.billRow:hover {
   display: flex;
   flex-direction: column;
   gap: calc(var(--tlu) * 1);
-  padding: calc(var(--tlu) * 5) calc(var(--tlu) * 8) calc(var(--tlu) * 5) calc(var(--tlu) * 10);
+  padding: calc(var(--tlu) * 4) calc(var(--tlu) * 8) calc(var(--tlu) * 3) calc(var(--tlu) * 10);
   border-radius: calc(var(--tlu) * 11);
   background: var(--svc-bg);
   color: var(--ink);
@@ -945,13 +1166,19 @@ button.billRow:hover {
   text-align: left;
   transition: box-shadow 160ms ease, transform 160ms ease;
   user-select: none;
-  touch-action: none;
 }
 button.block {
-  cursor: grab;
+  cursor: pointer;
 }
 button.block:hover {
   transform: translateY(calc(var(--tlu) * -1));
+}
+/* A booking still to come is the one thing here that drags, so it alone holds the touch */
+.movable {
+  touch-action: none;
+}
+button.movable {
+  cursor: grab;
 }
 .dragging {
   cursor: grabbing;
@@ -961,17 +1188,27 @@ button.block:hover {
 .blockOpen {
   box-shadow: inset calc(var(--tlu) * 4) 0 0 var(--svc), 0 0 0 calc(var(--tlu) * 2) var(--ink);
 }
+/* The first line: the name, and the status as a small word on the right (the AI tag for a booking by AI) */
 .blockTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--tlu) * 6);
+  flex: none;
+  min-height: calc(var(--tlu) * 16);
 }
 .blockTop b {
   font-size: calc(var(--tlu) * 12);
   font-weight: 600;
+  white-space: nowrap;
 }
+.blockTop > span:last-child:not(.blockLine) {
+  height: calc(var(--tlu) * 16);
+  font-size: calc(var(--tlu) * 9.5);
+}
+/* The second line (45 minutes and up): the time and the service; it never gives way to the block's height */
 .blockWhat {
+  flex: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -980,6 +1217,7 @@ button.block:hover {
 .blockLine {
   flex: 1;
   min-width: 0;
+  line-height: calc(var(--tlu) * 16);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -993,25 +1231,36 @@ button.block:hover {
   font-style: normal;
   font-size: calc(var(--tlu) * 9.5);
   font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.st_unconfirmed .blockFlag,
+.st_waiting .blockFlag {
   color: #7a5200;
+}
+.st_inRoom .blockFlag {
+  color: var(--svc-ink);
 }
 .st_missed .blockFlag {
   color: #a3261f;
 }
-.blockStatus {
-  font-size: calc(var(--tlu) * 10);
-  font-weight: 600;
+/* Done: the block steps back (a paler ground and bar, quieter words) but every word still reads */
+.st_done {
+  background: color-mix(in srgb, var(--svc-bg) 42%, #ffffff);
+  box-shadow: inset calc(var(--tlu) * 4) 0 0 color-mix(in srgb, var(--svc) 38%, #ffffff);
+}
+.st_done :is(.blockTop b, .blockLine b) {
   color: var(--ink-2);
 }
-.st_done {
-  opacity: 0.62;
+.st_done :is(.blockLine, .blockWhat) {
+  color: var(--ink-3);
 }
 .st_missed {
   background: #ffe4ec;
   box-shadow: inset calc(var(--tlu) * 4) 0 0 #e5484d;
 }
-.st_missed .blockWhat {
-  text-decoration: line-through;
+.st_missed :is(.blockWhat, .blockLine) {
+  color: #a3261f;
 }
 .st_unconfirmed {
   background: #ffffff;
@@ -1024,65 +1273,195 @@ button.block:hover {
 .st_ai {
   background: #e3f2ff;
 }
+/* The week: a column a day, its bookings stacked by service to one scale, the counts in words under it */
 .week {
   height: calc(var(--tlu) * 604);
+}
+.weekKey {
+  display: inline-flex;
+  gap: calc(var(--tlu) * 14);
 }
 .weekGrid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: calc(var(--tlu) * 10);
   flex: 1;
+  min-height: 0;
 }
 .weekDay {
   display: flex;
   flex-direction: column;
   gap: calc(var(--tlu) * 10);
-  padding: calc(var(--tlu) * 14) calc(var(--tlu) * 12);
+  min-height: 0;
+  padding: calc(var(--tlu) * 14) calc(var(--tlu) * 14);
   border-radius: var(--r-tile);
   background: #fff9f2;
 }
 .weekToday {
   background: var(--peach);
 }
-.weekDay b {
+.weekHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+.weekHead b {
   font-size: calc(var(--tlu) * 13);
   font-weight: 600;
 }
-.weekBar {
+.weekHead i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 10.5);
+  font-weight: 700;
+  padding: calc(var(--tlu) * 2) calc(var(--tlu) * 8);
+  border-radius: 999px;
+  background: var(--tangerine);
+}
+.weekStack {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--tlu) * 4);
-  font-size: calc(var(--tlu) * 11);
-  color: var(--svc-ink);
+  justify-content: flex-end;
+  gap: calc(var(--tlu) * 2);
 }
-.weekBar i {
+.weekStack b {
+  flex: none;
+  font-size: calc(var(--tlu) * 22);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-variant-numeric: proportional-nums;
+}
+.weekStack i {
+  flex: none;
   display: block;
-  height: calc(var(--tlu) * 8);
-  border-radius: 999px;
+  min-height: calc(var(--tlu) * 4);
+  border-radius: calc(var(--tlu) * 7);
   background: var(--svc);
 }
+.weekRows {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 5);
+  flex: none;
+  font-size: calc(var(--tlu) * 11.5);
+  line-height: 1.3;
+}
+.weekRows li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 6);
+  color: var(--svc-ink);
+}
+.weekRows li i {
+  width: calc(var(--tlu) * 8);
+  height: calc(var(--tlu) * 8);
+  border-radius: calc(var(--tlu) * 3);
+  background: var(--svc);
+  flex: none;
+}
+.weekRows li b {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--ink);
+}
+.weekRows .weekNone,
+.weekRows .weekNone b {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.weekRows .weekNone i {
+  background: var(--line-2);
+}
+/* The month: the grid with its key, and the dated lines the other screens already hold */
 .monthView {
   display: grid;
   grid-template-columns: calc(var(--tlu) * 580) 1fr;
   gap: calc(var(--tlu) * 16);
   height: calc(var(--tlu) * 604);
 }
+.monthKey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--tlu) * 8) calc(var(--tlu) * 16);
+  margin-top: auto;
+  padding-top: calc(var(--tlu) * 14);
+  border-top: calc(var(--tlu) * 1) solid var(--line);
+  font-size: calc(var(--tlu) * 11);
+  font-weight: 600;
+}
+.monthKey > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 5);
+}
+.todayDot {
+  width: calc(var(--tlu) * 10);
+  height: calc(var(--tlu) * 10);
+  border-radius: 50%;
+  background: var(--tangerine);
+}
+.monthWeek {
+  flex-basis: 100%;
+  font-weight: 400;
+  font-size: calc(var(--tlu) * 11.5);
+  color: var(--ink-2);
+}
 .upList {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--tlu) * 10);
   font-size: calc(var(--tlu) * 12.5);
+  line-height: 1.3;
+}
+.upList li {
+  display: grid;
+  grid-template-columns: calc(var(--tlu) * 84) 1fr auto;
+  align-items: center;
+  gap: calc(var(--tlu) * 12);
+  min-height: calc(var(--tlu) * 42);
+  padding: calc(var(--tlu) * 6) 0;
+}
+.upList li + li {
+  border-top: calc(var(--tlu) * 1) solid var(--line);
 }
 .upList b {
-  display: block;
   font-weight: 600;
+  white-space: nowrap;
 }
+.upList li > span {
+  position: relative;
+  padding-left: calc(var(--tlu) * 16);
+  min-width: 0;
+}
+.upList li > span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--tlu) * 4);
+  width: calc(var(--tlu) * 8);
+  height: calc(var(--tlu) * 8);
+  border-radius: calc(var(--tlu) * 3);
+  background: var(--svc, var(--ink-3));
+}
+.upList i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 11);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+/* The booking drawer: over the grooming tables for a vet visit (the right edge), over the vet columns for a groom
+   (.drawerLeft, just past the time gutter), so it never covers the booking it was opened from. It starts on the
+   grid's top edge (the page's 8 of padding, the 36 bar and its 8 gap) */
 .drawer {
   position: absolute;
   right: 0;
-  top: calc(var(--tlu) * 44);
+  top: calc(var(--tlu) * 52);
   width: calc(var(--tlu) * 340);
-  bottom: 0;
+  /* as tall as what it holds, never past the grid's foot */
+  max-height: calc(100% - var(--tlu) * 52);
   display: flex;
   flex-direction: column;
   gap: calc(var(--tlu) * 14);
@@ -1091,6 +1470,10 @@ button.block:hover {
   background: #ffffff;
   box-shadow: var(--float), 0 0 0 calc(var(--tlu) * 1) var(--line);
   z-index: 8;
+}
+.drawerLeft {
+  right: auto;
+  left: calc(var(--tlu) * 56);
 }
 .drawerHead {
   display: flex;
@@ -1115,10 +1498,9 @@ button.block:hover {
   height: calc(var(--tlu) * 32);
   border-radius: 50%;
   background: var(--plum-t);
-  font-size: calc(var(--tlu) * 18);
-  line-height: 1;
   display: inline-grid;
   place-items: center;
+  flex: none;
 }
 .drawerGrid {
   display: grid;
@@ -1137,11 +1519,36 @@ button.block:hover {
   flex-wrap: wrap;
   gap: calc(var(--tlu) * 6);
 }
+.drawerGrid dd > i {
+  flex-basis: 100%;
+  font-style: normal;
+  font-size: calc(var(--tlu) * 11);
+  color: #7a5200;
+}
+.drawerHint {
+  padding: calc(var(--tlu) * 10) calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 14);
+  background: #fff9f2;
+  font-size: calc(var(--tlu) * 11.5);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+/* Three buttons on one row, sharing its width */
 .drawerBtns {
   display: flex;
-  flex-wrap: wrap;
   gap: calc(var(--tlu) * 6);
-  margin-top: auto;
+  margin-top: calc(var(--tlu) * 2);
+}
+.drawer .drawerBtns > * {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+}
+.drawerNote {
+  margin-top: calc(var(--tlu) * -6);
+  font-size: calc(var(--tlu) * 10.5);
+  color: var(--ink-3);
+  text-align: center;
 }
 
 /* ═════════ Tailora Voice ═════════ */
@@ -1270,20 +1677,115 @@ button.block:hover {
   font-size: calc(var(--tlu) * 12);
   font-weight: 600;
 }
-.callSummary {
+/* A finished call's record: three facts, the summary, how it was handled, and the way back to the call shown in full */
+.callRecord {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  gap: calc(var(--tlu) * 12);
+  padding: calc(var(--tlu) * 4) calc(var(--tlu) * 20) 0;
+}
+.callRecord .aiSummary {
+  margin: 0;
+  gap: calc(var(--tlu) * 8);
+  padding: calc(var(--tlu) * 14) calc(var(--tlu) * 16);
+}
+.callRecord .aiSummary > span {
+  color: var(--ink-2);
+}
+.callFacts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: calc(var(--tlu) * 10);
-  padding: calc(var(--tlu) * 8) calc(var(--tlu) * 20);
+  margin: 0;
+}
+.callFacts div {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 2);
+  padding: calc(var(--tlu) * 11) calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 16);
+  background: #ffffff;
+}
+.callFacts dt {
+  font-size: calc(var(--tlu) * 11);
+  color: var(--ink-2);
+}
+.callFacts dd {
+  margin: 0;
+  font-size: calc(var(--tlu) * 15);
+  font-weight: 600;
+}
+.sumGrid {
+  display: grid;
+  grid-template-columns: calc(var(--tlu) * 70) 1fr;
+  gap: calc(var(--tlu) * 5) calc(var(--tlu) * 10);
+  margin: 0;
   font-size: calc(var(--tlu) * 13);
+}
+.sumGrid dt {
+  color: var(--ink-2);
+}
+.sumGrid dd {
+  margin: 0;
+  font-weight: 500;
+}
+.callHow {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 8);
+  padding: calc(var(--tlu) * 14) calc(var(--tlu) * 16);
+  border-radius: calc(var(--tlu) * 16);
+  background: #ffffff;
+  font-size: calc(var(--tlu) * 12);
+  line-height: 1.4;
+}
+.callHow b {
+  font-weight: 600;
+}
+.callHow ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 6);
+}
+.callHow li {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--tlu) * 8);
+}
+.callHow svg {
+  width: calc(var(--tlu) * 14);
+  height: calc(var(--tlu) * 14);
+  margin-top: calc(var(--tlu) * 1.5);
+  color: #1a5a8f;
+}
+.callEmpty {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--tlu) * 12);
+  padding: calc(var(--tlu) * 16) calc(var(--tlu) * 40);
+  border-radius: calc(var(--tlu) * 18);
+  outline: calc(var(--tlu) * 1.5) dashed #9cc7ec;
+  outline-offset: calc(var(--tlu) * -1.5);
+  text-align: center;
+}
+.callEmpty p {
+  max-width: calc(var(--tlu) * 420);
+  font-size: calc(var(--tlu) * 12.5);
   line-height: 1.5;
+  color: var(--ink-2);
 }
 .callFoot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--tlu) * 10);
+  min-height: calc(var(--tlu) * 56);
   padding: calc(var(--tlu) * 12) calc(var(--tlu) * 20) calc(var(--tlu) * 16);
 }
 .outcomes {
@@ -1358,26 +1860,38 @@ button.callRow:hover {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Lined up: the label beside its three calls, so four call rows and all three lines fit the card (318) */
 .linedUp {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--tlu) * 3);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: calc(var(--tlu) * 12);
   margin: auto calc(var(--tlu) * 14) calc(var(--tlu) * 12);
-  padding: calc(var(--tlu) * 8) calc(var(--tlu) * 12);
+  padding: calc(var(--tlu) * 9) calc(var(--tlu) * 12);
   border-radius: calc(var(--tlu) * 14);
   background: #fff9f2;
   font-size: calc(var(--tlu) * 10.5);
+  line-height: 1.35;
   color: var(--ink-2);
 }
 .linedUp b {
   font-size: calc(var(--tlu) * 11);
+  line-height: 1.3;
   color: var(--ink);
   font-weight: 600;
+  white-space: nowrap;
 }
-.linedUp span {
-  display: inline-flex;
+.linedUp ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 3);
+  min-width: 0;
+}
+.linedUp li {
+  display: flex;
   align-items: center;
   gap: calc(var(--tlu) * 5);
+  white-space: nowrap;
 }
 .linedUp svg {
   width: calc(var(--tlu) * 12);
@@ -1395,6 +1909,8 @@ button.callRow:hover {
   display: flex;
   gap: calc(var(--tlu) * 6);
   align-items: flex-start;
+  /* no line ends on one short word ("... 9:00 am to 6:00" then "pm" alone) */
+  text-wrap: balance;
 }
 .ruleList svg {
   width: calc(var(--tlu) * 13);
@@ -1447,8 +1963,15 @@ button.callRow:hover {
   grid-template-columns: calc(var(--tlu) * 214) 1fr calc(var(--tlu) * 132);
   align-items: center;
   gap: calc(var(--tlu) * 10);
-  padding: calc(var(--tlu) * 8) calc(var(--tlu) * 10);
+  padding: calc(var(--tlu) * 7) calc(var(--tlu) * 10);
   min-width: 0;
+}
+/* The line over the rules that need an add-on */
+.ruleGroup {
+  padding: calc(var(--tlu) * 10) calc(var(--tlu) * 10) calc(var(--tlu) * 3);
+  font-size: calc(var(--tlu) * 10.5);
+  font-weight: 700;
+  color: #7a5200;
 }
 .ruleName {
   display: flex;
@@ -1528,4 +2051,44 @@ button.callRow:hover {
   background: var(--c5);
   flex: none;
   margin-top: calc(var(--tlu) * 5);
+}
+/* A rule's week in figures (its "23 sent · 14 booked"), over what it did today */
+.runStats {
+  display: flex;
+  gap: calc(var(--tlu) * 10);
+  margin-bottom: calc(var(--tlu) * 14);
+}
+.runStats span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--tlu) * 11) calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 16);
+  background: #fff9f2;
+  font-size: calc(var(--tlu) * 11.5);
+  color: var(--ink-2);
+}
+.runStats b {
+  font-size: calc(var(--tlu) * 24);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+/* A rule with nothing to show yet: said plainly in the card's free space (an off rule can be switched on from here) */
+.runNone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--tlu) * 12);
+  padding: calc(var(--tlu) * 16) calc(var(--tlu) * 32);
+  border-radius: calc(var(--tlu) * 18);
+  outline: calc(var(--tlu) * 1.5) dashed var(--line-2);
+  outline-offset: calc(var(--tlu) * -1.5);
+  text-align: center;
+  font-size: calc(var(--tlu) * 12.5);
+  line-height: 1.5;
+  color: var(--ink-2);
 }

@@ -249,8 +249,15 @@ export function Donut({ parts, size = 150, thick = 20, p = 1, title, children }:
   );
 }
 
-/** The kennel gauge: a half ring from empty to full, the share filled, the figure in the middle */
-export function Gauge({ value, max, size = 190, thick = 18, p = 1, title, color = "#1F7CC4", children }: { value: number; max: number; size?: number; thick?: number; p?: number; title: string; color?: string; children?: ReactNode }) {
+/** A coordinate as the server and the browser both print it (their Math.cos and Math.sin differ in the last digit) */
+const r2 = (n: number) => Number(n.toFixed(2));
+
+/**
+ * The kennel gauge: a half ring from empty to full, the share filled, the figure in the middle. The empty track is
+ * a tone that shows on white and on the sky tint alike (sky at 45%), so the part not filled reads as "still free";
+ * nine ticks mark every tenth inside the ring (none on the baseline, where they sat beside the caption like dashes).
+ */
+export function Gauge({ value, max, size = 190, thick = 18, p = 1, title, color = "#1F7CC4", track = "#C4E4FF", children }: { value: number; max: number; size?: number; thick?: number; p?: number; title: string; color?: string; track?: string; children?: ReactNode }) {
   const r = size / 2 - thick / 2;
   const c = size / 2;
   const h = size / 2 + thick / 2;
@@ -260,13 +267,14 @@ export function Gauge({ value, max, size = 190, thick = 18, p = 1, title, color 
   return (
     <div style={{ position: "relative", width: u(size), height: u(h + 6), flex: "none" }}>
       <svg viewBox={`0 0 ${size} ${h + 6}`} style={box(size, h + 6)} role="img" aria-label={title}>
-        <path d={arc(c, c, r, Math.PI, Math.PI * 2 - 0.0001)} fill="none" stroke="#E3F2FF" strokeWidth={thick} strokeLinecap="round" />
+        <path d={arc(c, c, r, Math.PI, Math.PI * 2 - 0.0001)} fill="none" stroke={track} strokeWidth={thick} strokeLinecap="round" />
         {share > 0.005 && <path d={arc(c, c, r, a0, a1)} fill="none" stroke={color} strokeWidth={thick} strokeLinecap="round" />}
-        {Array.from({ length: 11 }, (_, i) => {
+        {Array.from({ length: 9 }, (_, n) => {
+          const i = n + 1;
           const a = Math.PI + (Math.PI * i) / 10;
-          const r1 = r - thick / 2 - 6;
-          const r2 = r1 - (i % 5 === 0 ? 7 : 4);
-          return <line key={i} x1={c + r1 * Math.cos(a)} y1={c + r1 * Math.sin(a)} x2={c + r2 * Math.cos(a)} y2={c + r2 * Math.sin(a)} stroke={AXIS} strokeWidth="1.5" strokeLinecap="round" />;
+          const outer = r - thick / 2 - 6;
+          const inner = outer - (i === 5 ? 7 : 4);
+          return <line key={i} x1={r2(c + outer * Math.cos(a))} y1={r2(c + outer * Math.sin(a))} x2={r2(c + inner * Math.cos(a))} y2={r2(c + inner * Math.sin(a))} stroke={AXIS} strokeWidth="1.5" strokeLinecap="round" />;
         })}
       </svg>
       {children && <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, display: "grid", justifyItems: "center", textAlign: "center" }}>{children}</div>}
@@ -308,9 +316,10 @@ export function WeightChart({ points, w, h, p = 1, title, unit = "kg" }: { point
       {pts.map((pt, i) =>
         draw >= (i + 1) / pts.length - 0.02 ? <circle key={points[i].at} cx={pt.x} cy={pt.y} r={i === pts.length - 1 ? 4.5 : 3} fill="#FFFFFF" stroke="#D9621A" strokeWidth="2" /> : null,
       )}
+      {/* the last label ends at the grid's right edge (centred on its point, it ran 20 units past the chart and touched the card's edge) */}
       {points.map((x, i) =>
         i % 2 === 1 || i === points.length - 1 ? (
-          <text key={x.at} x={pts[i].x} y={h - 4} textAnchor="middle" fontSize="10" fill={LABEL}>
+          <text key={x.at} x={i === points.length - 1 ? w : pts[i].x} y={h - 4} textAnchor={i === points.length - 1 ? "end" : "middle"} fontSize="10" fill={LABEL}>
             {x.at}
           </text>
         ) : null,

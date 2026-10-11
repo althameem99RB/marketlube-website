@@ -8,9 +8,12 @@
  * - Desktop screens sit in the browser frame ("Tailora, {title}" and the route), the shop counter and the grooming
  *   board in the tablet frame, the parent app in the phone frame, on a solid ink panel with a fixed aspect ratio, so
  *   switching never moves the page. Every caption is laid in the same grid cell, so the tallest sets the height.
- * - Phones: the panel is portrait; the parent app fits its height, a desktop or tablet screen is shown at a readable
- *   size and pans sideways ("Swipe to see the whole screen"). Tablets and up: a sideways swipe on the panel goes to
- *   the next screen (never one that starts on a control, a calendar booking or a grooming card, which drag).
+ * - Phones and tablets (a viewer under 900 px wide): the panel is up to 700 px tall; the parent app fits its height,
+ *   and a desktop or tablet screen is shown at a readable size and pans sideways ("Swipe to see the rest"), with
+ *   "Sample data" on the panel's foot wherever it is panned. From 900 px: a sideways swipe on the panel goes to the
+ *   next screen (never one that starts on a control, a calendar booking or the grooming board, which drag).
+ * - The lit role chip and screen tab are scrolled into view as Previous and Next walk the screens, and a screen's
+ *   message toast is cleared when the viewer leaves it.
  * - The screens are live, each through its own state and reducer (registry.tsx): the follow-up tabs and one taps,
  *   Ask Tailora's chips and Confirm, the calendar's drag and its booking drawer, the call list and Take over, the
  *   rule switches, the shop cart, the pet record's tabs, the vaccine grid's filter, the grooming board's drag, the
@@ -46,7 +49,10 @@ type Group = { role: string; items: Item[] };
 type Layer = { key: number; id: ScreenId; out: boolean };
 type OnAny = (a: ScreenActions[ScreenId]) => void;
 
-/** Where a sideways swipe must not start: a control, a form field, or a calendar visit (it drags) */
+/** Below this panel width (px) a desktop screen pans sideways inside the panel (viewer.module.css), so a swipe never changes the screen */
+const PAN_BELOW = 900;
+
+/** Where a sideways swipe must not start: a control, a form field, a calendar visit or the grooming board (they drag; both carry data-visit) */
 const NO_SWIPE = "button, a, input, select, textarea, [role='tab'], [role='switch'], [role='radio'], [role='dialog'], [data-visit]";
 
 const Shot = memo(function Shot({
@@ -198,6 +204,9 @@ export function TailoraScreens({
   const go = useCallback(
     (id: ScreenId) => {
       if (id === active) return;
+      // a message toast never waits on a screen nobody is looking at (it would still be there on the way back)
+      if (active === "calendar") dispatch({ id: "calendar", a: { type: "clearNote" } });
+      else if (active === "grooming") dispatch({ id: "grooming", a: { type: "seen" } });
       setActive(id);
       setPanned(false);
       setLayers((ls) => [...ls.filter((l) => !l.out).map((l) => ({ ...l, out: true })), { key: keyRef.current++, id, out: false }]);
@@ -220,6 +229,20 @@ export function TailoraScreens({
 
   const gi = Math.max(0, groups.findIndex((g) => g.items.some((x) => x.id === active)));
   const group = groups[gi];
+
+  // On a phone the chip rows scroll sideways: keep the lit role chip and screen tab in view as Previous and Next walk
+  // the screens (only the row scrolls, never the page)
+  const si = group ? group.items.findIndex((x) => x.id === active) : -1;
+  useEffect(() => {
+    for (const el of [roleRefs.current[gi], subRefs.current[si]]) {
+      const row = el?.parentElement;
+      if (!el || !row || row.scrollWidth <= row.clientWidth + 1) continue;
+      const b = row.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const d = r.left < b.left + 8 ? r.left - b.left - 8 : r.right > b.right - 8 ? r.right - b.right + 8 : 0;
+      if (d) row.scrollTo({ left: row.scrollLeft + d, behavior: reduce.current ? "auto" : "smooth" });
+    }
+  }, [gi, si]);
   const meta = order.find((x) => x.id === active) ?? order[0];
   const frame = SCREEN_DEFS[active].frame;
   const pos = order.findIndex((x) => x.id === active) + 1;
@@ -306,8 +329,8 @@ export function TailoraScreens({
               const s0 = swipe.current;
               swipe.current = null;
               if (!s0 || s0.id !== e.pointerId) return;
-              // Phones pan the desktop screens sideways instead (see viewer.module.css)
-              if ((stageRef.current?.clientWidth ?? 0) < 640) return;
+              // Phones and tablets pan the desktop screens sideways instead (see viewer.module.css)
+              if ((stageRef.current?.clientWidth ?? 0) < PAN_BELOW) return;
               const dx = e.clientX - s0.x;
               const dy = e.clientY - s0.y;
               if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
@@ -325,9 +348,15 @@ export function TailoraScreens({
               );
             })}
             {frame !== "phone" && (
-              <span className={v.panHint} data-hide={panned || undefined} aria-hidden>
-                <ChevronsLeftRight className={v.panHintIcon} strokeWidth={2} />
-                Swipe to see the whole screen
+              <span className={v.panFoot} aria-hidden>
+                <span className={v.panBadge}>
+                  <i />
+                  Sample data
+                </span>
+                <span className={v.panHint} data-hide={panned || undefined}>
+                  <ChevronsLeftRight className={v.panHintIcon} strokeWidth={2} />
+                  Swipe to see the rest
+                </span>
               </span>
             )}
           </div>
@@ -355,6 +384,14 @@ export function TailoraScreens({
                 </span>
                 <span className={v.capText}>{x.caption}</span>
                 {x.proof && <span className={v.proof}>{x.proof}</span>}
+                {/* the phone's two side notes, here on a narrow viewer where the panel has no room beside the phone */}
+                {SCREEN_DEFS[x.id].notes && (
+                  <span className={v.capNotes}>
+                    {SCREEN_DEFS[x.id].notes?.map((n) => (
+                      <span key={n}>{n}</span>
+                    ))}
+                  </span>
+                )}
               </span>
             ))}
           </figcaption>

@@ -218,6 +218,13 @@ export type OpenProposal = ProposalBase & {
   kind: "open";
   /** Server-rendered directly under the H1 */
   honesty: string;
+  /**
+   * Optional (Tailora's review, 12 Oct 2026): the cover card's label for `validUntil` and the price block's last
+   * line, for a proposal that words the review day as the day to come ("Next price review"). Absent: the template's
+   * own "Prices reviewed" and reviewedLine(), as Odanta's and Lintora's pages print them.
+   */
+  reviewLabel?: string;
+  reviewLine?: string;
   brand: ProposalBrand;
   headings: OpenHeadings;
   tour: OpenTour;

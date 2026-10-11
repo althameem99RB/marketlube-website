@@ -33,12 +33,24 @@
  *   follow Odanta's call rules (rules.md §8): 9 am to 6 pm local time, an
  *   unanswered pet parent at most once a day and twice a week, never again
  *   after a "no", no offer calls by AI.
- * - Countries (rules.md, every source seen 11 Oct 2026 as a search extract
- *   of the official page; §11 lists what is unverified): every cell is our
- *   reading, not legal or tax advice. GST on grooming, boarding and goods is
- *   left to the accountant (sources disagree); only the vet treatment
- *   exemption is printed. Bahrain and Oman pet rules were not researched,
- *   so their rows say so plainly.
+ * - Countries (rules.md; the build of 11 Oct 2026 saw every source as a
+ *   search extract of the official page, and §11 lists what is unverified):
+ *   every cell is our reading, not legal or tax advice. GST on grooming,
+ *   boarding and goods is left to the accountant (sources disagree); only
+ *   the vet treatment exemption is printed. Bahrain and Oman pet rules were
+ *   not researched, so their rows say so plainly.
+ * - The review of 12 Oct 2026 (rules.md §13 has each source and the day it
+ *   was read): three cells that still rested on pages nobody had opened now
+ *   say only what was read (Dubai: no line on the clinics' own system;
+ *   Qatar and Kuwait: the rules are checked with the buyer before a quote).
+ *   The store fees are Apple's and Google's own pages. The five call flows
+ *   are named once, the same in the ladder, the call set, the extras and
+ *   prices.ts; a grooming reminder is a WhatsApp rule, never an AI call.
+ *   Arabic sits in the Add-on column (it is a priced extra: W9), with Saudi
+ *   e-invoicing in the Saudi pack, so the counts read 166, 44, 21 and 1.
+ *   The cover card and the price block say "Next price review" for the
+ *   9 January 2027 date (the shared template's default, "Prices reviewed",
+ *   reads as a day that has passed).
  */
 import { REVIEW_ON, getPrice, type Currency, type PriceId } from "@/content/prices";
 import { figureIn, fromIn, inrCode, marketsLine } from "@/lib/price";
@@ -67,8 +79,18 @@ function dayText(iso: string): string {
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
-/** The price review day (REVIEW_ON), printed "Prices reviewed" on the cover card and in the terms */
+/** The next price review day (REVIEW_ON), printed "Next price review" on the cover card, in the price block and in the terms */
 const REVIEWED = dayText(REVIEW_ON);
+
+/**
+ * The five Tailora Voice call flows, named once (the ladder's last step, the call set, the extras row and the
+ * pets-voice-flow scope in prices.ts all say these five). Incoming calls is the first flow (ai-voice); each of the
+ * other four is one further flow (pets-voice-flow). A grooming reminder is not one of them: it goes by WhatsApp
+ * (rule AR-11), because an AI call that offers a groom is an offer call, which Tailora Voice never makes.
+ */
+const FURTHER_FLOWS = "visit confirmations, vaccine reminders, boarding pickups, after-surgery checks";
+/** What else can be a call flow, at the same price each (both run in the sample screens) */
+const MORE_FLOWS = "Unpaid bill calls and missed-call returns can be further flows, at the same price each";
 
 /** How long a priced part takes, as prices.ts words it */
 const takes = (id: PriceId): string => getPrice(id).timeline;
@@ -121,6 +143,9 @@ export const proposal: Proposal = {
   preparedBy: "Althameem Ali, co-founder, Marketlube",
   date: "11 October 2026",
   validUntil: REVIEWED,
+  // the review day is still to come, so the page says "Next price review" (the template's default label reads as past)
+  reviewLabel: "Next price review",
+  reviewLine: `Next price review: ${REVIEWED}.`,
 
   brand: {
     wordmark: "tailora",
@@ -358,7 +383,10 @@ export const proposal: Proposal = {
         route: "/automations",
         does: [
           "Every reminder is a rule in four parts: When (what starts it) · If (who it is for) · Send (WhatsApp, SMS, email or an AI call) · At (the timing), with quiet hours and limits",
-          "A run log in plain words (“Rabies booster due Mon 2 Nov for Bruno. WhatsApp sent 9:00 am, read 9:14 am. Booked for Sat 31 Oct.”)",
+          // a line the Automations screen's own log holds (data.ts VACCINE_RULE.log: Snowy's reminder, 7 days before the
+          // due date). The first example (Bruno, due Mon 2 Nov, "booked for Sat 31 Oct") was no line of the sample: his
+          // reminder went on Mon 26 Oct, his booster is not booked yet, and Sat 31 Oct is his groom
+          "A run log in plain words (“Rabies booster due Wed 4 Nov for Snowy. WhatsApp sent 9:00 am. Booked by the parent for Tue 3 Nov.”)",
           "32 starter rules, each one on or off",
         ],
         never: ["Messages a parent who has not agreed to that channel", "Lists puppies or kittens for sale on WhatsApp, which WhatsApp's rules do not allow"],
@@ -483,8 +511,8 @@ export const proposal: Proposal = {
   // The sample centre's Wednesday (data.ts); the amounts are sample amounts, not our prices
   dayNote: "An example Wednesday at the made-up pet care centre in our screens, with the AI add-ons switched on.",
   day: [
-    { time: "8:45 am", what: "The owner opens Today: 14 vet visits, 9 grooms, 16 pets staying, 11 dogs in daycare and 45 follow-ups." },
-    { time: "9:00 am", what: "WhatsApp reminders go to the parents of 17 pets with vaccines due this week, and 9 visits are sent for confirmation." },
+    { time: "8:45 am", what: "The owner opens Today: 14 vet visits and 9 grooms booked, 16 pets staying tonight and 11 dogs in daycare." },
+    { time: "9:00 am", what: "The vaccine rule sends its WhatsApp reminders, each 7 days before the due date. 17 vaccines fall due this week, and 9 visits wait to be confirmed." },
     { time: "10:00 am", what: "Tailora Voice calls Simba's parent two days after his surgery: eating well, wound dry. It marks the check-in done." },
     { time: "10:30 am", what: "Boarding staff send 9 report cards, each with a photo and a note." },
     { time: "11:00 am", what: "Coco moves from Checked in to Bath on the grooming board, and her parent gets a message." },
@@ -500,7 +528,9 @@ export const proposal: Proposal = {
   coverage: {
     title: "Every part of a pet care business",
     lead: "What Tailora covers, and what the core build includes.",
-    counts: { core: 166, addOn: 42, later: 23, rule: 1, total: 232 },
+    // features.md §3.17 after the review of 12 Oct 2026: the Arabic templates (AU-12) and the Arabic parent app
+    // (APP-15) are the priced Arabic extra (W9), so they count as add-ons, not "later": 42 + 2 and 23 - 2
+    counts: { core: 166, addOn: 44, later: 21, rule: 1, total: 232 },
     rows: [
       {
         area: "Today",
@@ -540,8 +570,8 @@ export const proposal: Proposal = {
       {
         area: "Money",
         core: "One bill across services, part and split payments, advances, deposits, refunds, unpaid bills by age, packages, memberships, a UPI QR on every bill, pay links, GST bills, day close, expenses, profit and loss, cash and bank, commissions, discounts with limits",
-        addOn: "Gulf VAT bills and three-decimal dinars (country packs); exports to Tally or Zoho Books",
-        later: "Loyalty points, card terminals, e-invoicing in Saudi Arabia and the UAE",
+        addOn: "Gulf VAT bills and three-decimal dinars (country packs); e-invoicing in Saudi Arabia (the Saudi pack, quoted); exports to Tally or Zoho Books",
+        later: "Loyalty points, card terminals, e-invoicing in the UAE",
       },
       {
         area: "Stock and shop",
@@ -552,8 +582,7 @@ export const proposal: Proposal = {
       {
         area: "Automations",
         core: "The rules list and editor, WhatsApp, SMS, email and app messages, a run log for each rule and pet, 32 starter rules, English and Malayalam templates, guards for consent, quiet hours and limits, test mode, escalation",
-        addOn: "AI call steps (Tailora Voice); rules drafted from a sentence (Ask Tailora)",
-        later: "Arabic templates",
+        addOn: "AI call steps (Tailora Voice); rules drafted from a sentence (Ask Tailora); Arabic templates (the Arabic extra)",
       },
       {
         area: "AI",
@@ -564,8 +593,8 @@ export const proposal: Proposal = {
       {
         area: "Pet parent app",
         core: "English and Malayalam, login with a code, my pets, vaccine cards, bookings, prescriptions and visit notes, bills and UPI, boarding report cards and grooming photos, packages left, chat, record uploads, reminders, installs from the browser",
-        addOn: "Medicine refill requests; the app in the stores",
-        later: "Reordering food, Arabic",
+        addOn: "Medicine refill requests; the app in the stores; the app in Arabic (the Arabic extra)",
+        later: "Reordering food",
       },
       {
         area: "Reports",
@@ -610,9 +639,11 @@ export const proposal: Proposal = {
       {
         country: "UAE",
         currency: "AED",
-        // VAT 5% (mof.gov.ae); vets not in the healthcare zero rate (our reading, rules.md §2.4); Local Order 11/2003 (rules.md §2.1)
+        // VAT 5% (mof.gov.ae); vets not in the healthcare zero rate (our reading, rules.md §2.4); Local Order 11/2003
+        // Arts 67(3), 79 and 80 and the Abu Dhabi notice of 14 Jan 2025 were read 12 Oct 2026 (rules.md §13). The line on
+        // clinics entering vaccines in the municipality's system is gone: its page (dm.gov.ae) could not be opened
         bill: "5% VAT, by our reading for vet care too",
-        records: "Dubai: pets registered with the municipality and an approved vaccine card, and vet clinics enter vaccines in its system; Abu Dhabi: registration through TAMM",
+        records: "Dubai: pets registered with the municipality, with an approved vaccine card; Abu Dhabi: registration through TAMM",
         data: "Inside the UAE, as the safer default",
         ai: "Assistant and calls on services hosted in the UAE; never marketing calls",
         post: POSTS.dubai,
@@ -629,18 +660,20 @@ export const proposal: Proposal = {
       {
         country: "Qatar",
         currency: "QAR",
-        // gta.gov.qa investors guide (rules.md §4)
+        // gta.gov.qa investors guide (rules.md §4). The licensing page (hukoomi.gov.qa) refused every read on 12 Oct 2026,
+        // so the cell says only that a licensing system exists (the portal's own summary) and that we check the steps
         bill: "No VAT",
-        records: "Cats and dogs licensed by the ministry; rabies certificate for imports",
+        records: "Qatar has a licensing system for cats and dogs: we check its steps with you before we quote",
         data: "Doha",
         ai: "Waits for your adviser's go-ahead",
       },
       {
         country: "Kuwait",
         currency: "KWD",
-        // PwC (secondary; no Kuwaiti government page seen: rules.md §5, §11); ISO 4217 three decimals
+        // PwC (secondary; no Kuwaiti government page seen: rules.md §5, §11); ISO 4217 three decimals. No official page on
+        // pet imports was found on 12 Oct 2026 (e.gov.kw lists no pet service), so the cell names no authority
         bill: "No VAT; bills in three decimals",
-        records: "Pet imports through the agriculture authority (PAAAFR)",
+        records: "Pet rules not confirmed at an official source yet: we check them with you before we quote",
         data: "A nearby region you agree to",
         ai: "Waits for your adviser's go-ahead",
       },
@@ -771,7 +804,7 @@ export const proposal: Proposal = {
       },
     ],
     callSet: {
-      label: "Tailora Voice with all five pet care flows (incoming calls, visit confirmations, vaccine and grooming reminders, boarding pickups, after-surgery checks)",
+      label: `Tailora Voice with all five pet care flows (incoming calls, ${FURTHER_FLOWS})`,
       ids: ["ai-voice", "pets-voice-flow", "pets-voice-flow", "pets-voice-flow", "pets-voice-flow"],
     },
     why: "The design, the screens and the scope are ready, so you pay for building Tailora around your business, not for designing it from nothing.",
@@ -796,9 +829,9 @@ export const proposal: Proposal = {
     },
     {
       name: "Each further call flow",
-      detail: "Visit confirmations, vaccine and grooming reminders, boarding pickups, after-surgery checks, unpaid bills: one flow each",
+      detail: `One flow each: ${FURTHER_FLOWS}. With incoming calls, these make the five pet care flows. ${MORE_FLOWS}`,
       price: "pets-voice-flow",
-      note: "Only your own pet parents, only about their own pets, only inside your calling hours, and never to sell anything.",
+      note: "Only your own pet parents, only about their own pets, only inside your calling hours, and never to sell anything. A grooming reminder goes by WhatsApp, never by an AI call.",
     },
     {
       name: "WhatsApp booking assistant",
@@ -828,7 +861,9 @@ export const proposal: Proposal = {
       name: "Pet parent app in the stores",
       detail: "The same parent app in the App Store and Google Play under your business's name, from your own developer accounts, with notifications",
       price: "pets-apps",
-      note: `Apple and Google charge their own yearly fees. Apple refuses template apps that a developer files for its clients, which is why the listing sits under your own accounts. A different, new app starts from ${fromIn("app", "INR")}.`,
+      // Google Play Console Help, "Get started with Play Console": "There is a US$25 one-time registration fee";
+      // Apple, developer.apple.com/support/enrollment: "The Apple Developer Program annual fee is 99 USD" (both read 12 Oct 2026)
+      note: `Apple charges a yearly fee for its developer account and Google a one-time fee, both paid by you. Apple refuses template apps that a developer files for its clients, which is why the listing sits under your own accounts. A different, new app starts from ${fromIn("app", "INR")}.`,
     },
     {
       name: "Each further branch",
@@ -913,7 +948,7 @@ export const proposal: Proposal = {
     },
     {
       q: "Does the AI receptionist say it is an AI?",
-      a: "Yes, in its first sentence, after your business's name, and it says the call is recorded. Saying “staff” reaches a person at any time. It calls only between 9 am and 6 pm local time, tries an unanswered parent at most once a day and twice a week, never calls again after a “no”, and makes no offer calls.",
+      a: "Yes, at the start of every call: it opens with your business's name, then says it is an AI assistant and that the call is recorded. Saying “staff” reaches a person at any time. It calls only between 9 am and 6 pm local time, tries an unanswered parent at most once a day and twice a week, never calls again after a “no”, and makes no offer calls.",
     },
     {
       q: "Does it print GST bills in India and VAT bills in the Gulf?",

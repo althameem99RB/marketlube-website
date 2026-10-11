@@ -14,8 +14,14 @@
  *
  * The camera: each move a fast ease-out (MOVE, cubic-bezier(0.16, 1, 0.3, 1)) onto a box the screen names (its
  * *_BOXES), never past x2.1, then a hold with a slow 2% drift. Rings are the kit's ringStyle (an ink outline, never
- * a glow), the cursor a plain ink arrow. "Sample data" sits top right on every product frame, the scene's name
- * bottom left; the bottom middle and right stay clear for the player's captions. No price of ours anywhere.
+ * a glow), the cursor a plain ink arrow. No price of ours anywhere.
+ *
+ * The stage (review, 12 Oct 2026): a 56 px ink strip runs along the top of every product scene, with the scene's name
+ * at its left and "Sample data" at its right, and the camera works in the view under it (1280 x 664, its top corners
+ * rounded). So the two pills never sit on the screen: before, at every zoom, they covered words of the screen behind
+ * them (a result chip, a figure, the screen's own "Sample data" pill). "Sample data" is on EVERY frame of the film,
+ * the title and end cards too (as SafarDesk's, Odanta's and Lintora's films keep it), so the screens draw without
+ * their own pill here. The scene's name fades with its scene. The view's foot stays clear for the player's captions.
  */
 import type { CSSProperties, ReactNode } from "react";
 import { DesktopFrame, PhoneFrame, TabletFrame } from "./frames";
@@ -24,7 +30,7 @@ import { TourCursor, type Box, type TourCue } from "./kit";
 import { TailoraLockup } from "./logo";
 import { SCREEN_DEFS, renderScreen, type ScreenId } from "./registry";
 import { ASK_BOXES, AUTOMATIONS_BOXES, CALENDAR_BOXES, MONEY_BOXES, TODAY_BOXES, VOICE_BOXES, calendarBlockBox } from "./screens-office";
-import { BOARDING_BOXES, CONSULT_BOXES, GROOMING_BOXES, PET_PROFILE_BOXES, SHOP_BOXES } from "./screens-care";
+import { BOARD, BOARDING_BOXES, CONSULT_BOXES, GROOMING_BOXES, PET_PROFILE_BOXES, SHOP_BOXES } from "./screens-care";
 import { PARENT_APP_BOXES } from "./screens-phone";
 import { FADE, KEYS as K, MOVE, SCENE_ORDER, TOTAL, sceneAt, sceneSpan, type SceneId } from "./tour-timeline";
 import tr from "./tour.module.css";
@@ -36,13 +42,16 @@ export { sceneAt };
 /* ———————————————— frames on the stage ———————————————— */
 
 type Frame = "desktop" | "tablet" | "phone";
-/** Where each frame rests (stage px), its outer size in frame units, and where the canvas starts inside it (frame units) */
+/** The view the camera works in: the stage under the top strip (stage px; tour.module.css .view keeps the same box) */
+export const TOUR_VIEW = { top: 56, w: 1280, h: 664 } as const;
+/** Where each frame rests (view px), its outer size in frame units, and where the canvas starts inside it (frame units) */
 const PLACE: Record<Frame, { x: number; y: number; w: number; unitsW: number; ox: number; oy: number }> = {
-  desktop: { x: 140, y: 30, w: 1000, unitsW: 1280, ox: 0, oy: 40 },
-  tablet: { x: 140, y: 26, w: 1000, unitsW: 1328, ox: 24, oy: 64 },
-  phone: { x: 492, y: 30, w: 296, unitsW: 414, ox: 12, oy: 12 },
+  desktop: { x: 140, y: 18, w: 1000, unitsW: 1280, ox: 0, oy: 40 },
+  tablet: { x: 140, y: 12, w: 1000, unitsW: 1328, ox: 24, oy: 64 },
+  phone: { x: 492, y: 20, w: 296, unitsW: 414, ox: 12, oy: 12 },
 };
-const FOCUS = { x: 640, y: 344 };
+/** The point of the view a zoomed box is centred on (a little above the middle, clear of the player's captions) */
+const FOCUS = { x: 640, y: 318 };
 /** Each frame's height over its width */
 const FRAME_RATIO: Record<Frame, number> = { desktop: 800 / 1280, tablet: 848 / 1328, phone: 868 / 414 };
 const MAX_S = 2.1;
@@ -50,21 +59,21 @@ const MAX_S = 2.1;
 type Cam = { s: number; tx: number; ty: number };
 const WIDE: Cam = { s: 1, tx: 0, ty: 0 };
 
-/** The camera that puts a canvas box's centre on the focus point, zoomed to fill about 80% of the stage */
+/** The camera that puts a canvas box's centre on the focus point, zoomed to fill about 80% of the view */
 function camOn(frame: Frame, b: Box, zoom?: number): Cam {
   const pl = PLACE[frame];
   const k = pl.w / pl.unitsW;
-  const fit = Math.min(1040 / (k * b.w), 560 / (k * b.h));
+  const fit = Math.min(1040 / (k * b.w), 540 / (k * b.h));
   const s = Math.max(1, Math.min(MAX_S, zoom ?? fit * 0.86));
   const cx = pl.ox + b.x + b.w / 2;
   const cy = pl.oy + b.y + b.h / 2;
   let tx = FOCUS.x - pl.x - s * k * cx;
   let ty = FOCUS.y - pl.y - s * k * cy;
-  // keep the frame over the stage where it is big enough to cover it (no bare ground at an edge)
+  // keep the frame over the view where it is big enough to cover it (no bare ground at an edge)
   const fw = s * pl.w;
   const fh = s * pl.w * FRAME_RATIO[frame];
-  if (fw >= TOUR_SIZE.w) tx = Math.min(-pl.x, Math.max(TOUR_SIZE.w - pl.x - fw, tx));
-  if (fh >= TOUR_SIZE.h) ty = Math.min(-pl.y, Math.max(TOUR_SIZE.h - pl.y - fh, ty));
+  if (fw >= TOUR_VIEW.w) tx = Math.min(-pl.x, Math.max(TOUR_VIEW.w - pl.x - fw, tx));
+  if (fh >= TOUR_VIEW.h) ty = Math.min(-pl.y, Math.max(TOUR_VIEW.h - pl.y - fh, ty));
   return { s, tx, ty };
 }
 
@@ -108,6 +117,11 @@ type ProductScene = {
 };
 
 const ringBetween = (t: number, a: number, b: number, id: string): string[] => (t >= a && t < b ? [id] : []);
+
+/** The grooming scene's two views: the Bath and Dry lanes' tops (the card and where it lands), then the same two lanes down to the board's foot, where the message shows */
+const GROOM_LANES = { x: GROOMING_BOXES.coco.x, w: GROOMING_BOXES.dry.x + GROOMING_BOXES.dry.w - GROOMING_BOXES.coco.x };
+const GROOM_CARD: Box = { ...GROOM_LANES, y: GROOMING_BOXES.dry.y, h: 360 };
+const GROOM_MESSAGE: Box = { ...GROOM_LANES, y: GROOMING_BOXES.dry.y, h: GROOMING_BOXES.toast.y + GROOMING_BOXES.toast.h + 54 - GROOMING_BOXES.dry.y };
 
 const SCENES: Partial<Record<SceneId, ProductScene>> = {
   today: {
@@ -172,10 +186,22 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     screen: "grooming",
     label: "Grooming board",
     keys: [
-      { t: K.groomCoco, to: { x: 330, y: 150, w: 700, h: 360 }, zoom: 1.45 },
-      { t: K.groomDry, to: { x: 330, y: 150, w: 700, h: 360 }, zoom: 1.5 },
+      { t: K.groomCoco, to: GROOM_CARD, zoom: 1.45 },
+      { t: K.groomDry, to: GROOM_MESSAGE, zoom: 1.45 },
     ],
-    cue: (t) => ({ k: { coco: span(t, K.groomMoveFrom, K.groomMoveTo) } }),
+    cue: (t) => {
+      // the card eases across, held by the cursor (it comes in from below, presses, carries the card, lets go)
+      const k = camEase(span(t, K.groomMoveFrom, K.groomMoveTo));
+      const b = GROOMING_BOXES.coco;
+      // the card goes across and down to its own place in the lane (GROOMING_BOXES.land), and the cursor with it
+      const dy = GROOMING_BOXES.land.y - b.y;
+      const near = camEase(span(t, K.groomMoveFrom - 650, K.groomMoveFrom - 100));
+      const cursor =
+        t >= K.groomMoveFrom - 650 && t < K.groomMoveTo + 450
+          ? { x: b.x + b.w * 0.56 + (BOARD.colW + BOARD.gap) * k + 46 * (1 - near), y: b.y + 60 + dy * k - 4 * Math.sin(Math.PI * k) + 64 * (1 - near), down: t >= K.groomMoveFrom - 80 && t < K.groomMoveTo + 80 }
+          : undefined;
+      return { k: { coco: k }, ...(cursor ? { cursor } : {}) };
+    },
   },
   boarding: {
     screen: "boarding",
@@ -202,7 +228,9 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     label: "Shop counter and stock",
     keys: [
       { t: K.shopCounter, to: SHOP_BOXES.counter, zoom: 1.4 },
-      { t: K.shopCart, to: SHOP_BOXES.cart, zoom: 1.1 },
+      // 1.4, as the counter before it: the frame then covers the view and the camera pans to the cart side (at 1.1
+      // the frame was narrower than the view and sat left of it, with a third of the picture bare ground)
+      { t: K.shopCart, to: SHOP_BOXES.cart, zoom: 1.4 },
       { t: K.shopPay, to: SHOP_BOXES.pay, zoom: 1.8 },
     ],
     cue: () => ({}),
@@ -240,7 +268,8 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     label: "Pet parent app",
     keys: [
       { t: K.appPhoto, to: PARENT_APP_BOXES.photo, zoom: 1.35 },
-      { t: K.appActions, to: { x: 16, y: 470, w: 358, h: 260 }, zoom: 1.35 },
+      // the quick actions and "Coming up" under them
+      { t: K.appActions, to: { ...PARENT_APP_BOXES.actions, y: PARENT_APP_BOXES.actions.y - 24, h: 260 }, zoom: 1.35 },
     ],
     cue: () => ({}),
   },
@@ -258,7 +287,7 @@ function ProductFrame({ id, t, scene }: { id: SceneId; t: number; scene: Product
   const { cursor: _cursor, ...cue } = scene.cue(t);
   void _cursor;
   const def = SCREEN_DEFS[scene.screen];
-  const screen = renderScreen(scene.screen, { uid: `tour-${id}`, p: 1, cue, label: null, still: true });
+  const screen = renderScreen(scene.screen, { uid: `tour-${id}`, p: 1, cue, label: null, still: true, ownBadge: false });
   const style: CSSProperties = {
     position: "absolute",
     left: pl.x,
@@ -345,11 +374,36 @@ export const TOUR_EVENTS: TourEvent[] = [
 
 export const TOUR_SCENES = Object.fromEntries(SCENE_ORDER.map((id) => [id, sceneSpan(id)])) as Record<SceneId, readonly [number, number]>;
 
-function Layer({ id, t }: { id: SceneId; t: number }): ReactNode {
+/** The cursor over a product scene, in view pixels (the screen's canvas point through the camera) */
+function SceneCursor({ t, scene }: { t: number; scene: ProductScene }) {
+  const cue = scene.cue(t);
+  if (!cue.cursor) return null;
+  const frame = frameOf(scene.screen);
+  const pl = PLACE[frame];
+  const cam = camAt(frame, scene.keys, t);
+  const k = pl.w / pl.unitsW;
+  const x = pl.x + cam.tx + cam.s * k * (pl.ox + cue.cursor.x);
+  const y = pl.y + cam.ty + cam.s * k * (pl.oy + cue.cursor.y);
+  return (
+    <div className={tr.cursorLayer}>
+      <div className={tr.cursorBox}>
+        <TourCursor x={x} y={y} down={cue.cursor.down} />
+      </div>
+    </div>
+  );
+}
+
+function Layer({ id, t, cursor = false }: { id: SceneId; t: number; cursor?: boolean }): ReactNode {
   if (id === "title") return <TitleCard t={t} />;
   if (id === "end") return <EndCard t={t} />;
   const scene = SCENES[id];
-  return scene ? <ProductFrame id={id} t={t} scene={scene} /> : null;
+  // a product scene lives in the view under the top strip, so the strip's two pills never sit on a screen
+  return scene ? (
+    <div className={tr.view}>
+      <ProductFrame id={id} t={t} scene={scene} />
+      {cursor && <SceneCursor t={t} scene={scene} />}
+    </div>
+  ) : null;
 }
 
 export function TailoraTour({ t, wide = false }: { t: number; wide?: boolean }) {
@@ -361,11 +415,14 @@ export function TailoraTour({ t, wide = false }: { t: number; wide?: boolean }) 
   // a crossfade over FADE ms at each scene's start (the previous scene held at its last frame)
   const fade = prev ? span(tt, from, from + FADE) : 1;
   const scene = SCENES[id];
+  const prevScene = prev && fade < 1 ? SCENES[prev] : undefined;
   // the poster (wide=1): the dashboard at rest, no label
   if (wide) {
     return (
       <div className={tr.stage} role="img" aria-label="Tailora's dashboard on sample data">
-        <ProductFrame id="today" t={4200} scene={{ ...SCENES.today!, keys: [] }} />
+        <div className={tr.view}>
+          <ProductFrame id="today" t={4200} scene={{ ...SCENES.today!, keys: [] }} />
+        </div>
         <span className={tr.sample}>Sample data</span>
       </div>
     );
@@ -378,32 +435,21 @@ export function TailoraTour({ t, wide = false }: { t: number; wide?: boolean }) 
         </div>
       )}
       <div className={tr.layer} style={{ opacity: fade }}>
-        <Layer id={id} t={tt} />
+        <Layer id={id} t={tt} cursor />
       </div>
-      {scene && (
-        <>
-          <span className={tr.sample}>Sample data</span>
-          <span className={tr.label}>{scene.label}</span>
-        </>
+      {/* "Sample data" on every frame of the film: the title card, each screen and the end card */}
+      <span className={tr.sample}>Sample data</span>
+      {/* the scene's name fades with its scene, so it never names a screen that is still fading out or in */}
+      {prevScene && (
+        <span className={tr.label} style={{ opacity: Number((1 - fade).toFixed(3)) }}>
+          {prevScene.label}
+        </span>
       )}
-      {scene && (() => {
-        // the cursor sits over everything, in stage pixels (the screen's canvas point through the camera)
-        const cue = scene.cue(tt);
-        if (!cue.cursor) return null;
-        const frame = frameOf(scene.screen);
-        const pl = PLACE[frame];
-        const cam = camAt(frame, scene.keys, tt);
-        const k = pl.w / pl.unitsW;
-        const x = pl.x + cam.tx + cam.s * k * (pl.ox + cue.cursor.x);
-        const y = pl.y + cam.ty + cam.s * k * (pl.oy + cue.cursor.y);
-        return (
-          <div className={tr.cursorLayer}>
-            <div className={tr.cursorBox}>
-              <TourCursor x={x} y={y} down={cue.cursor.down} />
-            </div>
-          </div>
-        );
-      })()}
+      {scene && (
+        <span className={tr.label} style={fade < 1 ? { opacity: Number(fade.toFixed(3)) } : undefined}>
+          {scene.label}
+        </span>
+      )}
     </div>
   );
 }

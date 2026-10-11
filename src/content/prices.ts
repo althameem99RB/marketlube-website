@@ -468,7 +468,7 @@ export const prices: readonly Price[] = [
     "pets-voice-flow",
     "ai-automation",
     "Tailora Voice: each further call flow",
-    "each further call flow (visit confirmations, vaccine reminders, grooming rebooking, boarding pickups, after-surgery check-ins), in the first flow's language",
+    "each further call flow (visit confirmations, vaccine reminders, boarding pickups, after-surgery checks; unpaid bill calls and missed-call returns at the same price), in the first flow's language",
     50000,
     2500,
     "once",

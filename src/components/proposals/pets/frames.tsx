@@ -7,7 +7,7 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import { PRODUCT } from "./data";
-import { cx } from "./kit";
+import { STATUS_TIME, cx } from "./kit";
 import f from "./frames.module.css";
 
 export function DesktopFrame({ title, route, children, className, style, flat }: { title: string; route?: string; children: ReactNode; className?: string; style?: CSSProperties; flat?: boolean }) {
@@ -53,7 +53,7 @@ export function TabletFrame({ title, children, className, style, flat }: { title
       <i className={f.tabletCam} aria-hidden />
       <div className={f.tabletScreen}>
         <div className={f.tabletBar} aria-hidden>
-          <span>11:40</span>
+          <span>{STATUS_TIME}</span>
           <span>
             {PRODUCT}, {title}
           </span>

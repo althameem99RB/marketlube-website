@@ -12,7 +12,7 @@
 
 ## 0. The short version
 
-1. **16 modules and 232 features** (§3, counts in §3.17): 172 core, 37 add-on, 23 later. Plus 34 starter automation rules (§4).
+1. **16 modules and 232 features** (§3, counts in §3.17): 172 core, 37 add-on, 23 later as first tagged. Plus 34 starter automation rules (§4). **Review, 12 Oct 2026:** the two Arabic features (AU-12 templates, APP-15 the parent app) are the priced Arabic extra, so they are tagged A now: 172 core, 39 add-on, 21 later here, and 166, 44, 21 and 1 rule as the page prints them (plan §3 moves the branch features and counts AI-09 as a rule). The tables in §3.17 keep the first tags' sums. MN-23 stays one "later" feature: its Saudi half is quoted in the Saudi pack, its UAE half waits.
 2. **One product, five kinds of business.** Leading tools split in two: vet software (ezyVet, Provet Cloud, Vetspire, Digitail, Shepherd) and grooming, boarding and daycare software (Gingr, MoeGo, DaySmart Pet). Few do both well. Wagly puts the vet desk, grooming table, kennel and pet shop counter on one pet profile, one bill and one calendar.
 3. **The pet is the centre.** One pet profile carries weight, microchip, allergies, vaccines, deworming, grooming history, boarding notes and shop purchases. One parent can own many pets.
 4. **The vet always decides.** SOAP notes, diagnosis and prescriptions are entered or approved by the vet. AI drafts, a person confirms. AI never diagnoses.
@@ -293,7 +293,7 @@ Wagly
 | AU-09 | Test mode and preview on a sample pet | C | none seen | |
 | AU-10 | Escalation: no reply leads to a follow-up or an AI call | C | none seen | |
 | AU-11 | Describe a rule in a sentence; AI drafts it for a person to check | A | none seen | with Ask Wagly |
-| AU-12 | Arabic templates | L | none seen | |
+| AU-12 | Arabic templates | A | none seen | the priced Arabic extra (plan W9); tagged L until the review of 12 Oct 2026 |
 
 ### 3.10 Ask Wagly AI chat (AI), add-on
 
@@ -342,7 +342,7 @@ Wagly
 | APP-12 | Push reminders | C | PDK | |
 | APP-13 | Medicine refill request | A | PDK (refills) | |
 | APP-14 | Shop: reorder the same food | L | STL | |
-| APP-15 | Arabic | L | none seen | |
+| APP-15 | Arabic | A | none seen | the priced Arabic extra (plan W9); tagged L until the review of 12 Oct 2026 |
 | APP-16 | Works as a web app first; store apps later | C | n/a | ours: lower first cost |
 
 ### 3.13 Reports (RP)

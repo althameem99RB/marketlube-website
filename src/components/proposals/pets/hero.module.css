@@ -2,7 +2,9 @@
 .wrap {
   position: relative;
   margin-top: 2.5rem;
-  padding: clamp(1rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 3rem) 0;
+  /* the side padding is never less than the laptop base's overhang (5% of the laptop, which is 84% of the picture):
+     under about 1,250 px the base ran 2 to 7 px past the panel's left edge and was cut square */
+  padding: clamp(1rem, 3vw, 2.5rem) max(clamp(0.75rem, 3vw, 3rem), 4.2%) 0;
   border-radius: 24px;
   background: #241c33;
   overflow: hidden;

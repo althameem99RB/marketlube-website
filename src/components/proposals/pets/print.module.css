@@ -87,6 +87,20 @@
 
 /* ———————— The screens ———————— */
 
+/*
+ * No soft shadows on paper (review, 12 Oct 2026): macOS's PDF engine (Preview, Quick Look, Safari, iPhone) drew a
+ * grey block behind every card, search pill and floating panel, where Chrome's own viewer drew the blur. The kit's
+ * shadows are tokens on the screen's root, so the sheets swap them here: a card's edge becomes a hairline (a spread
+ * with no blur prints as a plain shape), a floating panel keeps a slightly stronger one, and the small lifts go.
+ * [data-still] is the screen's root as the sheets draw it (two classes beat the kit's one, whatever the file order).
+ */
+.root [data-still] {
+  --shadow: 0 0 0 calc(var(--tlu) * 1) #ece3d7;
+  --float: 0 0 0 calc(var(--tlu) * 1.2) #d9cfc2;
+  --lift: 0 0 0 calc(var(--tlu) * 1) #e6dccf;
+  --knob: 0 0 0 calc(var(--tlu) * 0.8) rgb(36 28 51 / 0.2);
+}
+
 .desk {
   margin: 0 auto;
   width: 150mm;

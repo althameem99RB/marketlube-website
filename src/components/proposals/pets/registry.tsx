@@ -221,6 +221,8 @@ export type RenderOpts<I extends ScreenId = ScreenId> = {
   /** the region's name; default "Sample screen: Tailora {bar} (sample data)"; null for none */
   label?: string | null;
   still?: boolean;
+  /** false: the screen's own "Sample data" pill is not drawn (the tour's stage carries the badge on every frame) */
+  ownBadge?: boolean;
   overlay?: ReactNode;
 };
 
@@ -228,7 +230,7 @@ export const screenLabel = (title: string) => `Sample screen: ${PRODUCT} ${title
 
 /** One screen without its frame: the page in the shell (desktop and tablet), or the parent app on the phone canvas */
 export function renderScreen<I extends ScreenId>(id: I, opts: RenderOpts<I>): ReactNode {
-  const { uid, p = 1, cue, still, overlay } = opts;
+  const { uid, p = 1, cue, still, ownBadge, overlay } = opts;
   const def = SCREEN_DEFS[id];
   const label = opts.label === null ? undefined : (opts.label ?? screenLabel(def.bar));
   const s = opts.s as never;
@@ -237,7 +239,7 @@ export function renderScreen<I extends ScreenId>(id: I, opts: RenderOpts<I>): Re
   const cursor = cue?.cursor ? <TourCursor x={cue.cursor.x} y={cue.cursor.y} down={cue.cursor.down} /> : null;
   if (def.frame === "phone")
     return (
-      <TailoraRoot canvas="phone" label={label} still={still}>
+      <TailoraRoot canvas="phone" label={label} still={still} ownBadge={ownBadge}>
         <ParentAppScreen {...props} />
         {overlay}
         {cursor}
@@ -270,7 +272,7 @@ export function renderScreen<I extends ScreenId>(id: I, opts: RenderOpts<I>): Re
     }
   })();
   return (
-    <TailoraRoot label={label} still={still}>
+    <TailoraRoot label={label} still={still} ownBadge={ownBadge}>
       <AppShell
         active={def.nav ?? "today"}
         cue={cue}

@@ -111,7 +111,7 @@ All in `src/app/proposals/`:
 - It writes `public/proposals/<slug>.pdf`: A4, print media, every same-site link rewritten onto marketlube.in, analytics and MP4s blocked, videos muted.
 - Print it from a build of the final content, commit the PDF, then build and deploy again.
 - The script launches Playwright with `channel: "chrome"`, so it needs Google Chrome.
-- PDFs now: SafarDesk 19 pages, Odanta 24 pages (3.0 MB), Tailora 25 pages (2.2 MB).
+- PDFs now: SafarDesk 19 pages, Odanta 24 pages (3.0 MB), Tailora 22 pages (1.8 MB; reprinted by its review on 12 Oct 2026, section 3.10).
 
 ### 1.8 The lints
 
@@ -144,7 +144,7 @@ All in `src/app/proposals/`:
   - every "from" figure, the computed price lines and the Offers;
   - the coverage counts, and the film staying off until it exists.
 - `scripts/it-services.test.mjs`: the price list's row counts and dinar rows, the price lint's behaviour, and one prices test per proposal.
-- `scripts/<kit>-kit.test.mjs` (`dental-kit`: 18 tests; `pets-kit`: 9 tests) checks:
+- `scripts/<kit>-kit.test.mjs` (`dental-kit`: 18 tests; `pets-kit`: 18 tests since its review of 12 Oct 2026, 9 before) checks:
   - the formats;
   - every sum in `data.ts`;
   - the canned AI answers against the rows they cite;
@@ -306,7 +306,7 @@ Ten guides are planned (plan §7; `docs/SEO-BLOG-PLAN.md` Wave 5). Four have fil
   - font: Poppins, with the founder's palette.
 - **Title:** "Tailora: Pet Care Management Software for Vets and Groomers" (59 characters, absolute).
 - **Honesty line:** "No pet business runs Tailora yet."
-- **Features:** 232 in all: 166 in the core, 42 add-ons, 23 for later and 1 rule.
+- **Features:** 232 in all: 166 in the core, 44 add-ons, 21 for later and 1 rule (42 and 23 until the review of 12 Oct 2026: the two Arabic features are the priced Arabic extra).
 - **The sample business:** "Sample Pet Care", Nadakkavu, Kozhikode. The screens are set on Wednesday 28 October 2026 at 11:40 am.
 
 Everything is in `docs/research/pets-2026-10-11/`:
@@ -345,8 +345,8 @@ Everything is in `docs/research/pets-2026-10-11/`:
   10. Grooming board
   11. Kennels and stays
   12. Pet parent app (English and Malayalam)
-- **The tour stage:** 71 seconds in 14 scenes at `/dev/proposal-tour?kit=pets`. No film yet.
-- **The PDF:** `public/proposals/pet-care-management-software.pdf` (25 pages, 96 links onto marketlube.in).
+- **The tour stage:** 71 seconds in 14 scenes at `/dev/pets-tour` (`/dev/proposal-tour?kit=pets` redirects there). No film yet.
+- **The PDF:** `public/proposals/pet-care-management-software.pdf` (22 pages, 93 links onto marketlube.in, since the review of 12 Oct 2026; the cloud print had 25 pages and 27 link annotations, not the 96 first written here).
 - **The logo files:** `public/proposals/pet-care-management-software/`.
 - **Prices:** seven rows, all `listedOn: "proposal"`:
   - `pets-core`: INR 1,00,000 · AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500, with 3 months of hosting;
@@ -362,7 +362,7 @@ Everything is in `docs/research/pets-2026-10-11/`:
   - P3 `pet-vaccine-reminder-calendar-india` (a vet must read it before release)
   - P4 `pet-grooming-software-cost-india` (the price lint reads its "from" figures)
 - **Tests and lints:**
-  - `scripts/pets-kit.test.mjs` (9 tests);
+  - `scripts/pets-kit.test.mjs` (18 tests since the review; 9 as built);
   - Tailora blocks at the end of `scripts/proposals.test.mjs` and `scripts/it-services.test.mjs`;
   - the `pets-cluster` block in `scripts/seo-lint.mjs`. Its results: the worst page pair is Odanta and Tailora at 11.1%, the worst post pair is P1 and P3 at 4.7%, and the fewest unique facts is 13 (P3).
 - **The hub:** with three proposals in the registry, `/proposals` turns indexable on merge. It was checked at 390, 768 and 1440 wide.
@@ -443,7 +443,7 @@ Tailora added beside what was there and changed nothing of Odanta's. The only li
 
 ### 3.8 Skipped or not done
 
-- **The tour film:** no voice, music, recording or MP4. The stage is ready at `/dev/proposal-tour?kit=pets&record=1`. The page shows no film until one exists.
+- **The tour film:** no voice, music, recording or MP4. The stage is ready at `/dev/pets-tour?record=1`. The page shows no film until one exists.
 - **Keyword volumes:** not measured. `seo.md` §8 lists 48 phrases for one Keyword Planner run.
 - **Outside pages:** read only through search summaries, because the network blocked page fetches. `rules.md` §11 and `features.md` §6 list what to open in full before release.
 - **Arabic screens:** not built (W9).
@@ -459,6 +459,26 @@ Tailora added beside what was there and changed nothing of Odanta's. The only li
 5. Record the tour, then re-print the PDF from the final build.
 
 One more thing to check: the content's `date` is "11 October 2026". If Tailora goes public later, move it to the real day, as Odanta's manifest does for Odanta (§11, note 9). The cover card prints this date, and the VideoObject reads it.
+
+Where the list above stands after the review of 12 Oct 2026 (section 3.10): 1 is done (the page is live). 3 is done for P1, P2 and P3 (each rule re-read at its source; `rules.md` §13), and open for P4's vendor prices and Dubai's newer clinic requirements. 5: the PDF is reprinted from a LIVE build; the film is still to record, and the stage changed. 2 and 4 are open.
+
+### 3.10 The independent review (12 Oct 2026)
+
+Tailora went live on 11 Oct 2026 without a review. The review ran on the Mac on `review/tailora`, cut from the live branch. Its full account is `docs/research/pets-2026-10-11/BUILD-REPORT.md` §8. In short:
+
+- **Screens:** three fixers rebuilt the office, care and phone screens in their own files (commits `24000a3`, `34d6e87`, `8bb1732`).
+- **Everything else** (commits `dfdfab6` to the last "Tailora review" commit): the viewer reads on phones and tablets; no headings inside sample screens; the sample data agrees with itself and `scripts/pets-kit.test.mjs` proves it (18 tests); the tour carries "Sample data" on every frame with its pills on a strip of their own; the page's words, the print layout and the PDF; the four held posts re-read at their sources.
+- **Shared files touched by the review, all additive:**
+  - `src/content/proposals/types.ts`: two optional fields on an open proposal, `reviewLabel` and `reviewLine`;
+  - `src/app/proposals/_components/OpenSections.tsx`: prints those two fields when a proposal sets them, else what it printed;
+  - `src/app/proposals/_components/proposal.css`: print rules under `[data-product="pet-care-management-software"]` only;
+  - `src/content/prices.ts`: the scope words of Tailora's own row `pets-voice-flow` (no figure changed);
+  - `scripts/proposals.test.mjs`: Tailora's block (three tests added; the protected name built from letter codes);
+  - `docs/CONSENT-REGISTER.md`: a row for Tailora.
+- **The last look** (the review's final step, BUILD-REPORT §8.5): every screen, the page, the hero, the print sheets and the tour seen again as pictures at 390, 768 and 1440; nine small leftovers fixed (the owner's summary rule, the rules' weekly limit, "Start again" at the shop counter, a chart label, the call rules' line breaks, two tour scenes, the hero's laptop base, and a run log the page quoted that no screen held); the PDF printed again.
+- **Checks on the final tree:** `validate-posts`, `check-dashes` and `tsc` pass; `npm test` passes (268 tests: 267 pass, 0 fail, 1 skipped, the live-mode test); a `VERCEL_ENV=production` build of a snapshot ends "seo-lint: all checks passed" (213 pages), and so does a `VERCEL_ENV=preview` build of the same snapshot; on the LIVE build every interaction of the twelve screens passes at 390, 768 and 1440.
+- **To release it:** merge `review/tailora` into the live branch, run the checks of 5.2, build and deploy. The PDF in the branch was printed from a LIVE build of the tree it sits in (less the PDF itself), so no reprint is needed unless the content changes again.
+- **Still open:** BUILD-REPORT §8.4 (a scope call on pay links for the founder; the film; a vet's read of P3; a native read of the Malayalam; P4's vendor pages; the name's register search; four shared items for the lead; a look on a real phone), and §8.6: the review's own calls the founder may want to see before the release (the call flows' words, the feature counts, "Next price review", three country cells, how some sample screens now look). No price, name or tagline changed.
 
 ---
 

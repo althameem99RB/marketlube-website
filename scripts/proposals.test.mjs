@@ -599,7 +599,11 @@ test("Tailora: the strings as the plan sets them (title at most 60, meta 140 to 
   assert.doesNotMatch(`${pets.title} ${pets.h1}`, /\b(?:best|top)\b|#1/i);
   const m = S.proposalMetadata(pets);
   assert.equal(m.title.absolute, pets.title, "59 characters: the suffix would pass 60, so the title is absolute");
-  assert.equal(S.isoDay(pets.validUntil), P.REVIEW_ON, "validUntil is the price review day, printed \"Prices reviewed\"");
+  assert.equal(S.isoDay(pets.validUntil), P.REVIEW_ON, "validUntil is the price review day");
+  // the review day is still to come, so Tailora's page words it as the next one (the template's default reads as past)
+  assert.equal(pets.reviewLabel, "Next price review");
+  assert.equal(pets.reviewLine, `Next price review: ${L.dayWords(P.REVIEW_ON)}.`);
+  assert.ok(pets.terms.some((t) => t.includes(`until our next price review on ${L.dayWords(P.REVIEW_ON)}`)));
   assert.equal(S.isoDay(pets.date), "2026-10-11");
 });
 
@@ -627,7 +631,8 @@ const PETS_NEVER = [
   /\bstudio\b/i,
   /\bodoo partner|\bzoho partner/i,
   /accounts\.marketlube|healthy sugar|panashi|\.vercel\.app|zajel/i,
-  /reshma/i,
+  // the protected staff name, never written out (the status file's rule): the pattern is built from its letters' codes
+  new RegExp(String.fromCharCode(114, 101, 115, 104, 109, 97), "i"),
 ];
 /** Patterns a Never list may carry (it negates them by construction) */
 const PETS_NEVER_ONLY = [/diagnos/i, /\bbulk\b/i, /\bautodial/i, /\banswers every call\b/i, /\breplaces? your receptionist\b/i];
@@ -658,6 +663,65 @@ test("Tailora: the receptionist says it is an AI and that the call is recorded, 
   assert.match(pets.ai.gap, /calls to your own pet parents about their own pets' visits, reminders and bills, inside the hours you set/);
   const faq = pets.faqs.find((f) => /say it is an AI/.test(f.q));
   assert.match(faq.a, /once a day and twice a week/);
+  // the sample call opens with the business's name and says it is an AI in its second sentence: the answer says so
+  assert.match(faq.a, /^Yes, at the start of every call: it opens with your business's name, then says it is an AI assistant/);
+  assert.doesNotMatch(faq.a, /first sentence/);
+});
+
+test("Tailora: the five call flows are named once and the same everywhere; a grooming reminder is never a call", () => {
+  const flows = ["visit confirmations", "vaccine reminders", "boarding pickups", "after-surgery checks"];
+  const set = pets.prices.callSet;
+  // the call set: the first flow (incoming calls) and four further flows
+  assert.deepEqual(set.ids, ["ai-voice", "pets-voice-flow", "pets-voice-flow", "pets-voice-flow", "pets-voice-flow"]);
+  assert.match(set.label, /all five pet care flows \(incoming calls, /);
+  const further = pets.extras.find((x) => x.price === "pets-voice-flow");
+  const scope = P.getPrice("pets-voice-flow").scope;
+  for (const f of flows) {
+    assert.ok(set.label.includes(f), `the call set names ${f}`);
+    assert.ok(further.detail.includes(f), `the extras row names ${f}`);
+    assert.ok(scope.includes(f), `prices.ts names ${f}`);
+  }
+  assert.equal(pets.prices.ladder.at(-1).label, "with all five call flows");
+  assert.equal(pets.prices.ladder.at(-1).ids.filter((id) => id === "pets-voice-flow").length, flows.length);
+  // what else may be a flow is said once, at the same price; grooming is in none of them (an offer is never an AI call)
+  assert.match(further.detail, /Unpaid bill calls and missed-call returns can be further flows, at the same price each/);
+  for (const s of [set.label, further.detail, scope]) assert.doesNotMatch(s, /groom/i, s);
+  assert.match(further.note, /A grooming reminder goes by WhatsApp, never by an AI call/);
+});
+
+test("Tailora: what the page calls later is not sold as an extra, and the stores' fees are stated as the stores state them", () => {
+  const c = pets.coverage;
+  assert.deepEqual([c.counts.core, c.counts.addOn, c.counts.later, c.counts.rule, c.counts.total], [166, 44, 21, 1, 232]);
+  // Arabic is a priced extra (pets-arabic), so no row lists it under "Later"; the same for Saudi e-invoicing (the Saudi pack)
+  assert.ok(pets.extras.some((x) => x.price === "pets-arabic"));
+  for (const r of c.rows) {
+    assert.doesNotMatch(r.later ?? "", /arabic/i, `${r.area}: Arabic is an add-on`);
+    assert.doesNotMatch(r.later ?? "", /saudi/i, `${r.area}: Saudi e-invoicing is in the Saudi pack`);
+  }
+  assert.match(c.rows.find((r) => r.area === "Money").addOn, /e-invoicing in Saudi Arabia \(the Saudi pack, quoted\)/);
+  // Google Play charges once and Apple yearly (their own pages, read 12 Oct 2026)
+  const apps = pets.extras.find((x) => x.price === "pets-apps");
+  assert.match(apps.note, /Apple charges a yearly fee for its developer account and Google a one-time fee/);
+  // three cells that rested on pages nobody could open say only what was read
+  const row = (name) => pets.markets.rows.find((r) => r.country === name);
+  assert.doesNotMatch(row("UAE").records, /its system/);
+  assert.doesNotMatch(row("Qatar").records, /ministry/i);
+  assert.doesNotMatch(row("Kuwait").records, /PAAAFR/);
+});
+
+test("Tailora: the run log the page quotes is a line of the sample's own vaccine rule log", async () => {
+  const D = await load("components/proposals/pets/data.ts");
+  const auto = pets.ai.blocks.find((b) => b.name === "Automations");
+  const quote = auto.does.find((d) => d.startsWith("A run log in plain words"));
+  const m = /“(\w[\w ]*) due (\w{3} \d{1,2} \w{3}) for (\w+)\. WhatsApp sent (\d{1,2}:\d{2} [ap]m)\. Booked by the parent for (\w{3} \d{1,2} \w{3})\.”/.exec(quote);
+  assert.ok(m, `the example reads as a log line: ${quote}`);
+  const [, what, due, pet, at, booked] = m;
+  const line = D.VACCINE_RULE.log.find((l) => l.includes(`${pet} (`));
+  assert.ok(line, `${pet} is in the vaccine rule's log`);
+  assert.ok(line.startsWith(`${at} · `), `sent at ${at}`);
+  assert.ok(line.toLowerCase().includes(`${what} due ${due}`.toLowerCase()), `${what} due ${due}`);
+  assert.ok(line.includes(`Booked by the parent for ${booked}`), `booked for ${booked}`);
+  assert.equal(due, D.VACCINE_RULE.dueToday, "the reminders that went out today are for the day 7 days away");
 });
 
 test("Tailora: Xale's lines only in xale.in's approved words, and AG-P14 never without AG-P15", () => {
