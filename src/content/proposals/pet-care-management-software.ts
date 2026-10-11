@@ -419,7 +419,7 @@ export const proposal: Proposal = {
       id: "money",
       role: "Owner",
       title: "Bills and money",
-      caption: "Bills with deposits and part payments, a UPI QR on each, what is still to collect and how old it is, and this month's profit.",
+      caption: "Bills with deposits and part payments, a UPI QR on each, what is still to collect and how old it is, and last month's profit.",
     },
     {
       id: "calendar",

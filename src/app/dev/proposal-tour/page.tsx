@@ -19,6 +19,12 @@
  *   ?kit=dental&view=screens       Odanta's ten interactive sample screens, with the page's
  *                                  own titles, captions, "Add-on" chips and proof line;
  *   ?kit=dental&view=print         the ten screens and the extra sheets as A4 sheets.
+ *
+ *   ?kit=pets                      Tailora's tour (the pet care proposal, 11 Oct 2026), the same way: the preview;
+ *   ?kit=pets&record=1             the recorder's stage (window.__tourSeek, window.__tourDuration);
+ *   ?kit=pets&view=screens         Tailora's twelve interactive sample screens with the page's titles and captions;
+ *   ?kit=pets&view=print           the twelve screens as A4 sheets;
+ *   ?kit=pets&view=hero            the page's hero (the laptop and the phone).
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -27,6 +33,8 @@ import { TransportScreens, TransportScreensPrint } from "@/components/proposals/
 import { DentalScreens, DentalScreensPrint } from "@/components/proposals/dental";
 import { DentalTourStage } from "@/components/proposals/dental/DentalTourStage";
 import { proposal as dentalProposal } from "@/content/proposals/dental-clinic-management-software";
+import { TailoraScreens } from "@/components/proposals/pets/TailoraScreens";
+import { proposal as petsProposal } from "@/content/proposals/pet-care-management-software";
 
 export const metadata: Metadata = {
   title: "Proposal tour stage",
@@ -36,6 +44,20 @@ export const metadata: Metadata = {
 export default async function ProposalTourStage({ searchParams }: { searchParams: Promise<{ record?: string; view?: string; kit?: string; wide?: string }> }) {
   if (process.env.VERCEL_ENV === "production") notFound();
   const { record, view, kit, wide } = await searchParams;
+
+  if (kit === "pets") {
+    if (view === "screens") {
+      return (
+        <div className="container-wide pb-24 pt-[calc(var(--nav-h)+48px)]">
+          <h1 className="text-h2">Tailora sample screens</h1>
+          <div className="mt-8">
+            <TailoraScreens screens={petsProposal.screens} productName={petsProposal.productName} />
+          </div>
+        </div>
+      );
+    }
+    notFound();
+  }
 
   if (kit === "dental") {
     if (view === "screens") {

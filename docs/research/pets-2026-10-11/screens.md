@@ -8,7 +8,7 @@ The spec the kit was built from (`src/components/proposals/pets/`: `data.ts` hol
 
 - **Sample Pet Care, Nadakkavu, Kozhikode:** one branch running a vet clinic (2 consult rooms, a surgery, a ward of 4), a grooming salon (2 tables), boarding (14 dog kennels K1 to K14, 6 cat condos C1 to C6), daycare (12 places) and a pet shop. Mon to Sat 9:00 am to 8:00 pm, Sun 10:00 am to 1:00 pm; boarding staffed day and night.
 - **Today:** Wednesday 28 October 2026, 11:40 am. Saturday is 31 October.
-- **Team:** Dr. Anjali (owner, vet, Consult 1), Dr. Rahul (vet, Consult 2); groomers Sinan and Merin; boarding staff Joby (lead), Asha, Fahad (nights); the front desk and the shop by role. 10 on the roster, 8 on shift now (2 vets, 2 groomers, 3 boarding, 1 front desk).
+- **Team:** Dr. Anjali (owner, vet, Consult 1), Dr. Rahul (vet, Consult 2); groomers Sinan and Merin; boarding staff Joby (lead), Asha, Fahad (nights); the front desk and two in the shop by role. 10 on the roster, 8 on shift now (2 vets, 2 groomers, 2 boarding, the front desk and one in the shop; Fahad starts at 8:00 pm and one shop assistant is on leave).
 
 ### 1.2 Pets and parents (all fictional)
 
@@ -79,7 +79,7 @@ The featured call (11:38 am, English, a transcript marked "Sample call"): the AI
 - "How much is still to collect?" → ₹1,86,400 on 23 bills; 6 past 30 days (₹65,100); the largest Rocky's ₹6,800.
 - "Who is in boarding tonight?" → 16: 12 dogs, 4 cats; still to come today 2 check-outs (Oreo, Mittens) and 2 check-ins (Zara, Shadow).
 
-### 1.9 Automations (32 starter rules; 26 on in the sample)
+### 1.9 Automations (34 rules: 32 in the core, 2 with add-ons; 29 on in the sample)
 
 The rules in `data.ts` follow features.md §4 (vaccine due 7 days before, deworming every 3 months, grooming every 6 weeks, boarding pickup tomorrow, after-surgery check-in call, balance due, birthday by message only, and the rest). This week: vaccine reminders 41 sent, 29 booked; grooming due 23 sent, 14 booked; pickup reminders 12, all confirmed; balance reminders 9, ₹38,200 paid.
 

@@ -1,0 +1,473 @@
+/*
+ * Tailora's pet parent app (screens-phone.tsx), on the 390 x 844 phone canvas (.phone sets --tlu to 1/390 of the
+ * screen). Malayalam text falls back to the system's Malayalam face (Poppins has no Malayalam letters).
+ */
+
+.ml {
+  font-family: "Noto Sans Malayalam", "Manjari", "Kartika", var(--font-poppins, "Poppins"), sans-serif;
+  letter-spacing: 0;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--tlu) * 8);
+  padding: calc(var(--tlu) * 2) calc(var(--tlu) * 18) calc(var(--tlu) * 8);
+  flex: none;
+}
+.biz {
+  font-size: calc(var(--tlu) * 12.5);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.langs {
+  display: inline-flex;
+  padding: calc(var(--tlu) * 3);
+  border-radius: 999px;
+  background: var(--plum-t);
+}
+.lang {
+  display: inline-grid;
+  place-items: center;
+  min-width: calc(var(--tlu) * 38);
+  height: calc(var(--tlu) * 26);
+  padding: 0 calc(var(--tlu) * 8);
+  border-radius: 999px;
+  font-size: calc(var(--tlu) * 11.5);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.langOn {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 calc(var(--tlu) * 1) calc(var(--tlu) * 3) rgb(36 28 51 / 0.12);
+}
+.body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 12);
+  padding: calc(var(--tlu) * 4) calc(var(--tlu) * 16) calc(var(--tlu) * 12);
+  overflow: hidden;
+}
+.hello {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(var(--tlu) * 22);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.stayCard {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 10);
+  padding: calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 26);
+  background: var(--sky);
+}
+.stayTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--tlu) * 8);
+}
+.stayTop > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.stayTop > span:first-child b {
+  font-size: calc(var(--tlu) * 15);
+  font-weight: 600;
+}
+.stayTop > span:first-child i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 11.5);
+}
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--tlu) * 168);
+  border-radius: calc(var(--tlu) * 20);
+  background: #e3f2ff;
+  overflow: hidden;
+}
+.cushion {
+  position: absolute;
+  bottom: calc(var(--tlu) * -40);
+  width: calc(var(--tlu) * 260);
+  height: calc(var(--tlu) * 90);
+  border-radius: 50%;
+  background: var(--blush);
+}
+.photo > svg {
+  position: relative;
+}
+.photoTag {
+  position: absolute;
+  left: calc(var(--tlu) * 10);
+  bottom: calc(var(--tlu) * 10);
+  padding: calc(var(--tlu) * 4) calc(var(--tlu) * 9);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: calc(var(--tlu) * 10);
+  font-weight: 500;
+}
+.reportTitle {
+  font-size: calc(var(--tlu) * 13);
+  font-weight: 600;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--tlu) * 5) calc(var(--tlu) * 8);
+  font-size: calc(var(--tlu) * 11);
+  line-height: 1.3;
+}
+.notes li {
+  display: flex;
+  gap: calc(var(--tlu) * 5);
+  align-items: flex-start;
+}
+.notes svg {
+  width: calc(var(--tlu) * 12);
+  height: calc(var(--tlu) * 12);
+  margin-top: calc(var(--tlu) * 1);
+  flex: none;
+}
+.quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--tlu) * 8);
+}
+.quickBtn {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 6);
+  height: calc(var(--tlu) * 50);
+  padding: 0 calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 18);
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  font-size: calc(var(--tlu) * 12.5);
+  font-weight: 600;
+}
+.quickBtn svg:first-child {
+  width: calc(var(--tlu) * 17);
+  height: calc(var(--tlu) * 17);
+  color: #8a3b00;
+}
+.quickBtn svg:last-child {
+  margin-left: auto;
+  width: calc(var(--tlu) * 15);
+  height: calc(var(--tlu) * 15);
+  color: var(--ink-3);
+}
+.coming {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 6);
+  padding: calc(var(--tlu) * 12) calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 20);
+  background: var(--lemon-t);
+  font-size: calc(var(--tlu) * 12);
+}
+.coming b {
+  font-size: calc(var(--tlu) * 13);
+  font-weight: 600;
+}
+.coming span {
+  display: grid;
+  grid-template-columns: calc(var(--tlu) * 128) 1fr;
+  gap: calc(var(--tlu) * 8);
+  line-height: 1.35;
+}
+.coming i {
+  font-style: normal;
+  font-weight: 600;
+  color: #7a5200;
+}
+.next {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 10);
+  padding: calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 20);
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+.next > span:nth-child(2) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.next > span:nth-child(2) b {
+  font-size: calc(var(--tlu) * 13);
+  font-weight: 600;
+}
+.next > span:nth-child(2) i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 11);
+  color: var(--ink-2);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 12);
+}
+.panelTitle {
+  font-size: calc(var(--tlu) * 17);
+  font-weight: 600;
+}
+.vaxPet {
+  padding: calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 20);
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+.vaxHead {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 10);
+  margin-bottom: calc(var(--tlu) * 8);
+}
+.vaxHead > span,
+.vaxList li > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.vaxHead b,
+.vaxList b {
+  font-size: calc(var(--tlu) * 13);
+  font-weight: 600;
+}
+.vaxHead i,
+.vaxList i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 11);
+  color: var(--ink-2);
+}
+.vaxList {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 6);
+}
+.vaxList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--tlu) * 8);
+  padding: calc(var(--tlu) * 8) calc(var(--tlu) * 10);
+  border-radius: calc(var(--tlu) * 14);
+  background: #fff9f2;
+}
+.petPick,
+.kinds,
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--tlu) * 8);
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 6);
+  height: calc(var(--tlu) * 40);
+  padding: 0 calc(var(--tlu) * 12) 0 calc(var(--tlu) * 6);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 calc(var(--tlu) * 1.2) var(--line-2);
+  font-size: calc(var(--tlu) * 13);
+  font-weight: 600;
+}
+.pickOn {
+  background: var(--peach);
+  box-shadow: inset 0 0 0 calc(var(--tlu) * 2) var(--tangerine);
+}
+.kind {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 6);
+  height: calc(var(--tlu) * 40);
+  padding: 0 calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 14);
+  background: #ffffff;
+  box-shadow: inset 0 0 0 calc(var(--tlu) * 1.2) var(--line-2);
+  font-size: calc(var(--tlu) * 13);
+  font-weight: 500;
+}
+.kindOn {
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: none;
+}
+.free {
+  font-size: calc(var(--tlu) * 12);
+  color: var(--ink-2);
+}
+.slot {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--tlu) * 38);
+  padding: 0 calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 12);
+  background: #ffffff;
+  box-shadow: inset 0 0 0 calc(var(--tlu) * 1.2) var(--line-2);
+  font-size: calc(var(--tlu) * 12);
+  font-weight: 500;
+}
+.slotOn {
+  background: var(--tangerine);
+  box-shadow: none;
+  font-weight: 600;
+}
+.booked {
+  display: flex;
+  gap: calc(var(--tlu) * 8);
+  align-items: flex-start;
+  padding: calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 16);
+  background: var(--sage-t);
+  color: #16683a;
+  font-size: calc(var(--tlu) * 12.5);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.bill {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 7);
+  padding: calc(var(--tlu) * 14);
+  border-radius: calc(var(--tlu) * 20);
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  font-size: calc(var(--tlu) * 12);
+}
+.bill b {
+  font-size: calc(var(--tlu) * 14);
+  font-weight: 600;
+}
+.bill span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-2);
+}
+.bill em {
+  font-style: normal;
+  color: var(--ink);
+  font-weight: 500;
+}
+.billDue {
+  padding-top: calc(var(--tlu) * 8);
+  border-top: calc(var(--tlu) * 1) solid var(--line);
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+.billDue em {
+  font-size: calc(var(--tlu) * 18);
+  font-weight: 700;
+}
+.upi {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--tlu) * 14);
+  padding: calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 20);
+  background: var(--ink);
+  color: var(--cream);
+}
+.upi span {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 4);
+}
+.upi b {
+  font-size: calc(var(--tlu) * 15);
+  font-weight: 600;
+}
+.upi i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 10.5);
+  color: #d9d2e3;
+}
+.paidLine {
+  font-size: calc(var(--tlu) * 11.5);
+  color: var(--ink-2);
+}
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 8);
+}
+.thread li {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tlu) * 2);
+  max-width: 84%;
+}
+.thread span {
+  padding: calc(var(--tlu) * 9) calc(var(--tlu) * 12);
+  border-radius: calc(var(--tlu) * 16);
+  font-size: calc(var(--tlu) * 12.5);
+  line-height: 1.4;
+}
+.thread i {
+  font-style: normal;
+  font-size: calc(var(--tlu) * 10);
+  color: var(--ink-3);
+}
+.theirs span {
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+.mine {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.mine span {
+  background: var(--ink);
+  color: var(--cream);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: calc(var(--tlu) * 76);
+  padding: calc(var(--tlu) * 6) calc(var(--tlu) * 8) calc(var(--tlu) * 18);
+  background: #ffffff;
+  border-top: calc(var(--tlu) * 1) solid var(--line);
+  flex: none;
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--tlu) * 3);
+  border-radius: calc(var(--tlu) * 14);
+  font-size: calc(var(--tlu) * 10);
+  font-weight: 500;
+  color: var(--ink-3);
+  text-align: center;
+  line-height: 1.15;
+}
+.tab svg {
+  width: calc(var(--tlu) * 20);
+  height: calc(var(--tlu) * 20);
+}
+.tabOn {
+  color: var(--ink);
+  font-weight: 600;
+}
+.tabOn svg {
+  color: #d9621a;
+}
