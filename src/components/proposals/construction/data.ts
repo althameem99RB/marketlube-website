@@ -2370,3 +2370,242 @@ export const MACHINE_OCTOBER_HOURS: Readonly<Record<string, number>> = {
   "EQ-13": 8,
   "EQ-14": 154.5,
 };
+
+/* ———————————————— owner group (screens-owner.tsx): Today's Dubai crew card and Ask Lintora's draft photos ———————————————— */
+
+/** Today's Dubai crew card lists the visas that end within this many days (DUBAI_WORKFORCE.visas all do) */
+export const VISA_WINDOW_DAYS = 60;
+
+/**
+ * The photos Ask Lintora picked for this week's AR-06 draft (PREVIEWS["AR-06"].photos): from Mon 26 Oct's approved
+ * report, the day the ground floor plaster finished (PORTAL.timeline), each stamped with time, GPS and JP (rule 8)
+ */
+export const DRAFT_PHOTOS = {
+  date: "Mon 26 Oct",
+  stamp: "JP",
+  gps: "GPS inside site",
+  photos: [
+    { at: "3:48 pm", what: "Living room, plaster finished" },
+    { at: "3:55 pm", what: "Stair wall, plaster finished" },
+    { at: "4:06 pm", what: "Kitchen, plaster finished" },
+  ],
+} as const;
+
+/* ———————————————— finance group (screens-finance.tsx): the bill's bank lines, the WhatsApp week, quiet hours ———————————————— */
+
+/** The bank lines printed on every bill beside the UPI code (a made-up bank, the account masked; not payable) */
+export const BILL_BANK = { bank: "Sample Bank, Eranhipalam", account: "•••• •••• 4821", ifsc: "SMPL0000421" } as const;
+
+/** The automations screen's week strip: WHATSAPP_WEEK counts from this Monday to now */
+export const WHATSAPP_WEEK_FROM = "Mon 26 Oct";
+
+/** Quiet hours for every message to someone outside the company, in their own time zone (features.md §6.1, AU-07) */
+export const QUIET_HOURS = { from: "9:00 pm", to: "8:00 am" } as const;
+
+/** The two photos on GRN-0609 that AR-34 sent to the M-sand supplier, stamped with time, GPS and JP (rule 8) */
+export const SHORT_DELIVERY_PHOTOS = { date: "Tue 27 Oct", stamp: "JP", photos: [{ at: "3:09 pm" }, { at: "3:11 pm" }] } as const;
+
+/* ———————————————— site group (screens-site.tsx): the report's other words, the RFI draft, the snag photos ———————————————— */
+
+/**
+ * The rest of the site report's words, so the language chips switch every label on the screen, not only the card
+ * titles in REPORT_LABELS. What people typed (the work items, names, the weather, the materials) stays as typed.
+ * Malayalam and Hindi wait for a native speaker's check, as REPORT_LABELS does. The screen fills {n}, {of}, {at} and {who}.
+ */
+export type ReportWords = {
+  offline: string;
+  online: string;
+  offlineNone: string;
+  noNetwork: string;
+  waitHere: string;
+  sending: string;
+  allSent: string;
+  backOnline: string;
+  ofPhotos: string;
+  onSite: string;
+  fromAttendance: string;
+  changed: string;
+  ownWorkers: string;
+  gangOf: string;
+  gangs: Record<string, string>;
+  units: Record<string, string>;
+  workSub: string;
+  pctDone: string;
+  today: string;
+  dayOf: string;
+  daysLeft: string;
+  typed: string;
+  inToday: string;
+  usedToday: string;
+  hours: string;
+  fromLog: string;
+  yesterday: string;
+  photosSub: string;
+  waiting: string;
+  sent: string;
+  allPhotosSent: string;
+  more: string;
+  after: string;
+  saved: string;
+  sentAt: string;
+  approves: string;
+  bright: string;
+};
+
+export const REPORT_WORDS: Record<"en" | "ml" | "hi", ReportWords> = {
+  en: {
+    offline: "Offline",
+    online: "Online",
+    offlineNone: "Offline. Everything is saved on this tablet.",
+    noNetwork: "No network since {at}. Saved on this tablet, nothing to type again.",
+    waitHere: "Photos and changes wait here and send when the network is back.",
+    sending: "Sending {n} photos and the report",
+    allSent: "All sent {at}",
+    backOnline: "Back online. The office sees this report as you fill it.",
+    ofPhotos: "{n} of {of} photos",
+    onSite: "on site",
+    fromAttendance: "From attendance, {at}",
+    changed: "Attendance said {n}. The PM sees both.",
+    ownWorkers: "Own workers",
+    gangOf: "{who}'s gang",
+    gangs: { Masons: "Masons", Helpers: "Helpers", Carpenters: "Carpenters", Electricians: "Electricians", Plumbers: "Plumbers" },
+    units: { frames: "frames" },
+    workSub: "{n} items today · tap − or + to change",
+    pctDone: "{n}% done",
+    today: "{n} today",
+    dayOf: "Day {n} of {of}",
+    daysLeft: "days left",
+    typed: "Typed {at}",
+    inToday: "{n} in",
+    usedToday: "{n} used today",
+    hours: "{n} hours",
+    fromLog: "From the machine log",
+    yesterday: "Yesterday: {what}",
+    photosSub: "Time, GPS and {who} on each",
+    waiting: "{n} waiting",
+    sent: "{n} sent",
+    allPhotosSent: "All {n} sent",
+    more: "more",
+    after: "after {at}",
+    saved: "Saved on this tablet, {at}",
+    sentAt: "Sent {at}",
+    approves: "{who} approves it, then the client sees it",
+    bright: "Bright light",
+  },
+  ml: {
+    offline: "ഓഫ്‌ലൈൻ",
+    online: "ഓൺലൈൻ",
+    offlineNone: "ഓഫ്‌ലൈൻ. എല്ലാം ഈ ടാബ്‌ലെറ്റിൽ സൂക്ഷിച്ചിട്ടുണ്ട്.",
+    noNetwork: "{at} മുതൽ നെറ്റ്‌വർക്ക് ഇല്ല. ഈ ടാബ്‌ലെറ്റിൽ സൂക്ഷിച്ചിട്ടുണ്ട്, ഒന്നും വീണ്ടും ടൈപ്പ് ചെയ്യേണ്ട.",
+    waitHere: "ഫോട്ടോകളും മാറ്റങ്ങളും ഇവിടെയുണ്ട്. നെറ്റ്‌വർക്ക് വന്നാൽ അയയ്ക്കും.",
+    sending: "{n} ഫോട്ടോകളും റിപ്പോർട്ടും അയയ്ക്കുന്നു",
+    allSent: "എല്ലാം അയച്ചു, {at}",
+    backOnline: "വീണ്ടും ഓൺലൈൻ. നിങ്ങൾ പൂരിപ്പിക്കുമ്പോൾ തന്നെ ഓഫീസ് ഈ റിപ്പോർട്ട് കാണും.",
+    ofPhotos: "{of} ഫോട്ടോകളിൽ {n}",
+    onSite: "സൈറ്റിൽ",
+    fromAttendance: "ഹാജരിൽ നിന്ന്, {at}",
+    changed: "ഹാജരിൽ {n}. PM രണ്ടും കാണും.",
+    ownWorkers: "സ്വന്തം തൊഴിലാളികൾ",
+    gangOf: "{who}യുടെ സംഘം",
+    gangs: { Masons: "കൽപ്പണിക്കാർ", Helpers: "സഹായികൾ", Carpenters: "ആശാരിമാർ", Electricians: "ഇലക്ട്രീഷ്യൻമാർ", Plumbers: "പ്ലംബർമാർ" },
+    units: { frames: "ഫ്രെയിം" },
+    workSub: "ഇന്ന് {n} ജോലികൾ · മാറ്റാൻ − അല്ലെങ്കിൽ + തൊടുക",
+    pctDone: "{n}% പൂർത്തിയായി",
+    today: "ഇന്ന് {n}",
+    dayOf: "ദിവസം {n} / {of}",
+    daysLeft: "ദിവസം ബാക്കി",
+    typed: "{at}ന് രേഖപ്പെടുത്തി",
+    inToday: "{n} വന്നു",
+    usedToday: "ഇന്ന് {n} ഉപയോഗിച്ചു",
+    hours: "{n} മണിക്കൂർ",
+    fromLog: "മെഷീൻ ലോഗിൽ നിന്ന്",
+    yesterday: "ഇന്നലെ: {what}",
+    photosSub: "ഓരോന്നിലും സമയം, GPS, {who}",
+    waiting: "{n} കാത്തിരിക്കുന്നു",
+    sent: "{n} അയച്ചു",
+    allPhotosSent: "{n} എണ്ണവും അയച്ചു",
+    more: "കൂടി",
+    after: "{at}ന് ശേഷം",
+    saved: "ഈ ടാബ്‌ലെറ്റിൽ സൂക്ഷിച്ചു, {at}",
+    sentAt: "അയച്ചു, {at}",
+    approves: "{who} അംഗീകരിച്ചാൽ ക്ലയന്റ് കാണും",
+    bright: "വെയിൽ മോഡ്",
+  },
+  hi: {
+    offline: "ऑफ़लाइन",
+    online: "ऑनलाइन",
+    offlineNone: "ऑफ़लाइन। सब कुछ इस टैबलेट पर सेव है।",
+    noNetwork: "{at} से नेटवर्क नहीं है। इस टैबलेट पर सेव है, कुछ भी दोबारा नहीं लिखना।",
+    waitHere: "फ़ोटो और बदलाव यहीं रुके हैं। नेटवर्क आने पर भेज दिए जाएँगे।",
+    sending: "{n} फ़ोटो और रिपोर्ट भेजी जा रही है",
+    allSent: "सब भेज दिया, {at}",
+    backOnline: "फिर से ऑनलाइन। आप जैसे भरेंगे, ऑफ़िस यह रिपोर्ट देखेगा।",
+    ofPhotos: "{of} में से {n} फ़ोटो",
+    onSite: "साइट पर",
+    fromAttendance: "हाज़िरी से, {at}",
+    changed: "हाज़िरी में {n}। PM दोनों देखेंगे।",
+    ownWorkers: "अपने मज़दूर",
+    gangOf: "{who} की टोली",
+    gangs: { Masons: "राजमिस्त्री", Helpers: "हेल्पर", Carpenters: "बढ़ई", Electricians: "इलेक्ट्रीशियन", Plumbers: "प्लंबर" },
+    units: { frames: "फ़्रेम" },
+    workSub: "आज {n} काम · बदलने के लिए − या + दबाएँ",
+    pctDone: "{n}% पूरा",
+    today: "आज {n}",
+    dayOf: "दिन {n} / {of}",
+    daysLeft: "दिन बाकी",
+    typed: "{at} पर लिखा",
+    inToday: "{n} आए",
+    usedToday: "आज {n} लगे",
+    hours: "{n} घंटे",
+    fromLog: "मशीन लॉग से",
+    yesterday: "कल: {what}",
+    photosSub: "हर फ़ोटो पर समय, GPS और {who}",
+    waiting: "{n} रुकी हैं",
+    sent: "{n} भेजी गईं",
+    allPhotosSent: "सभी {n} भेजी गईं",
+    more: "और",
+    after: "{at} के बाद",
+    saved: "इस टैबलेट पर सेव, {at}",
+    sentAt: "भेजा गया, {at}",
+    approves: "{who} की मंज़ूरी के बाद क्लाइंट देखेंगे",
+    bright: "धूप मोड",
+  },
+};
+
+/** "Turn into RFI" on an open check of IN-0331: the draft asks this after the check's note */
+export const RFI_DRAFT = { ask: "Can we fix it on site before the pour?" } as const;
+
+/**
+ * The snag photos' stamps (rule 8: time, GPS, initials): each snag's photo on the walk of Wed 21 Oct (SNAG_WALK,
+ * room by room from 3:05 pm) and, for the 9 closed, the photo of the fix on the day it was done (SNAGS[].due)
+ */
+export const SNAG_PHOTOS: Record<string, { walk: string; fixed?: string }> = {
+  "SN-14": { walk: "3:05 pm", fixed: "11:20 am" },
+  "SN-01": { walk: "3:08 pm" },
+  "SN-07": { walk: "3:10 pm", fixed: "4:45 pm" },
+  "SN-13": { walk: "3:14 pm", fixed: "10:05 am" },
+  "SN-03": { walk: "3:17 pm" },
+  "SN-09": { walk: "3:19 pm", fixed: "2:30 pm" },
+  "SN-02": { walk: "3:23 pm" },
+  "SN-12": { walk: "3:25 pm", fixed: "12:10 pm" },
+  "SN-10": { walk: "3:28 pm", fixed: "9:40 am" },
+  "SN-08": { walk: "3:32 pm", fixed: "3:15 pm" },
+  "SN-04": { walk: "3:35 pm" },
+  "SN-11": { walk: "3:37 pm", fixed: "11:50 am" },
+  "SN-05": { walk: "3:41 pm" },
+  "SN-06": { walk: "3:43 pm", fixed: "10:35 am" },
+};
+
+/** NM-0019's photos by the safety officer: before at SAFETY.nearMiss.when, after once the toe boards and netting were fitted */
+export const NEAR_MISS_PHOTOS = { after: "4:20 pm", by: "SO" } as const;
+
+/* ———————————————— supply group (screens-supply.tsx): GRN-0609's photos ———————————————— */
+
+/** GRN-0609's two photos of the short M-sand load (the ones AR-34 sent the supplier), by Jithin P. at P-101 */
+export const GRN0609_PHOTOS = {
+  by: "JP",
+  photos: [
+    { at: "3:06 pm", what: "The load" },
+    { at: "3:08 pm", what: "The heap" },
+  ],
+} as const;

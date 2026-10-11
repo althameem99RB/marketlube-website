@@ -8,9 +8,14 @@
  *
  * Pure and server-safe: no hooks, no clock, no randomness. The viewer passes `s` and `on`; print, the hero and the
  * tour pass neither, and every control is then inert. Drags are real pointer drags in the viewer (the Gantt bar
- * snaps to whole days; a board card drops on the column under the pointer) and steps through the reducer, so the
- * keyboard and the tour reach the same states: the arrow keys move a focused bar or card, a click on the roof bar
- * makes the 4-day move, and the tour's `cue.k.drag` (schedule) and `cue.k.fly` (boards) play the moves.
+ * snaps to whole days; a board card drops on the column under the pointer; on a touch screen a card lifts after a
+ * short press, so a swipe still pans the panel) and steps through the reducer, so the keyboard and the tour reach
+ * the same states: the arrow keys move a focused bar or card, a click on the roof bar makes the 4-day move, and the
+ * tour's `cue.k.drag` (schedule) and `cue.k.fly` (boards) play the moves.
+ *
+ * Kit workarounds (kept local, the kit is shared): the boards draw their own tabs with the kit's tab classes so each
+ * tab carries a data-box (the tour flies to "tab-mep"); both pages draw the kit's page and toast classes themselves
+ * so "page" and "toast" carry one too; the schedule draws its own key so the four bill marks match the chart.
  */
 import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import {
@@ -18,13 +23,16 @@ import {
   Ban,
   BadgeCheck,
   CalendarClock,
+  CalendarDays,
   Camera,
+  ChevronDown,
   CircleCheck,
   CloudRain,
   Eye,
   HardHat,
   Info,
   Link2,
+  MapPin,
   MoveHorizontal,
   Repeat,
   Save,
@@ -54,6 +62,7 @@ import {
   SITE_REPORT,
   STAFF,
   STAGES,
+  TODAY,
   VILLA,
   VILLA_BILLING,
   VILLA_COST,
@@ -61,27 +70,27 @@ import {
   VILLA_SCHEDULE,
   type BoardCard,
   type BoardId,
+  type Health,
   type Person,
   type Stage,
 } from "./data";
-import { Avatar, AvatarStack } from "./art";
+import { Avatar } from "./art";
 import { Gantt, type GanttRow } from "./charts";
-import { clamp01, days, inr, span } from "./format";
+import { addDays, clamp01, dayMonth, days, daysBetween, inr, parseDay, span, weekday } from "./format";
 import {
   Btn,
   Card,
   Chip,
+  Count,
+  Dash,
   IconBtn,
   KanbanCard,
   KanbanColumn,
-  Legend,
   Meta,
-  Page,
   Segmented,
   Switch,
   TONES,
-  Tabs,
-  Toast,
+  Table,
   TopBar,
   cx,
   kitStyles,
@@ -89,6 +98,7 @@ import {
   rise,
   u,
   type Box,
+  type Column,
   type ScreenProps,
   type Tone,
 } from "./kit";
@@ -101,14 +111,6 @@ const FAISAL = CLIENTS[P101.client];
 const DEEPA = STAFF.deepa;
 const JITHIN = STAFF.jithin;
 const AJMAL = STAFF.ajmal;
-
-/** Enter or Space presses an element that acts as a button */
-const press = (fn: () => void) => (e: KeyboardEvent) => {
-  if (e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    fn();
-  }
-};
 
 /** A filter chip: solid when chosen, outline when not (rule 5); a button with a handler, inert without */
 function FilterChip({ on, onClick, children, id, style }: { on: boolean; onClick?: () => void; children: ReactNode; id?: string; style?: CSSProperties }) {
@@ -124,15 +126,32 @@ function FilterChip({ on, onClick, children, id, style }: { on: boolean; onClick
   );
 }
 
+/** The kit's toast, drawn here so the tour can find it by its data-box */
+function ScreenToast({ show, cue, children }: { show: boolean; cue?: ScreenProps["cue"]; children: ReactNode }) {
+  return (
+    <div className={cx(kitStyles.toast, show && kitStyles.toastOn)} role={show ? "status" : undefined} data-box="toast" style={ringFor(cue, "toast")}>
+      {children}
+    </div>
+  );
+}
+
+const HEALTH_WORD: Record<Health, string> = { green: "On track", amber: "Watch", red: "Act now" };
+
 /* ═══════════════════════════════ 4. Project and schedule ═══════════════════════════════ */
 
 /** The Gantt's geometry in design px: the card's inner width, the kit Gantt's 40 header and 34 right pad (charts.tsx) */
-const G = { w: 1004, labelW: 220, rowH: 23, headH: 40, padR: 34 } as const;
+const G = { w: 1004, labelW: 220, headH: 40, padR: 34 } as const;
+/** Row height with all tasks. The chart keeps one height, so "Critical path only" draws fewer, taller rows */
+const ROW_H = 21;
+const CHART_H = G.headH + VILLA_GANTT.length * ROW_H + 4;
+const CRIT_LINE = 30;
 const DAY_W = (G.w - G.padR - G.labelW) / GANTT.days;
 const gx = (d: number) => G.labelW + d * DAY_W;
-const gy = (i: number) => G.headH + i * G.rowH + G.rowH / 2;
-const BAR_H = Math.min(14, G.rowH * 0.46);
-const chartH = (n: number) => G.headH + n * G.rowH + 4;
+type Geo = { rowH: number; H: number; gy: (i: number) => number; barH: number };
+function geoOf(n: number, critical: boolean): Geo {
+  const rowH = critical ? Math.floor(((CHART_H - CRIT_LINE - G.headH - 4) / Math.max(1, n)) * 10) / 10 : ROW_H;
+  return { rowH, H: G.headH + n * rowH + 4, gy: (i) => G.headH + i * rowH + rowH / 2, barH: Math.min(14, rowH * 0.46) };
+}
 
 /** The bar the PM drags, what moves with it, and the move screens.md names (10 days of float less the 6 left: 4) */
 const DRAG_ROW = "roof";
@@ -152,11 +171,14 @@ const STAGE_FILL: Record<Stage["status"], { fill: string; stroke: string }> = {
 };
 const STAGE_WORD: Record<Stage["status"], string> = { paid: "Paid", due: "Billed, due", next: "Next bill", planned: "Planned" };
 const STAGE_TONE: Record<Stage["status"], Tone> = { paid: "green", due: "amber", next: "blue", planned: "slate" };
+const BASELINE = "#8D99AE";
 
 const MORNING_PLAN = RULES.find((r) => r.name === "Morning plan");
 const ROOF = VILLA_GANTT.find((r) => r.id === DRAG_ROW);
 const PAINTING = VILLA_GANTT.find((r) => r.id === "painting");
 const BRICK = VILLA_GANTT.find((r) => r.id === "brick");
+const DUE_STAGE = STAGES.find((x) => x.status === "due");
+const ROOF_CO = ROOF?.note?.split(" ")[0];
 const firstWord = (x: string) => x.slice(0, x.indexOf(" "));
 
 export type ScheduleState = {
@@ -191,7 +213,7 @@ export function scheduleReduce(s: ScheduleState, a: ScheduleAction): ScheduleSta
     case "baseline":
       return { ...s, baseline: !s.baseline };
     case "critical":
-      return { ...s, critical: !s.critical };
+      return { ...s, critical: !s.critical, stage: null };
     case "drag": {
       const d = clampShift(a.days);
       return d === s.shift && s.dragging ? s : { ...s, shift: d, dragging: true, saved: d === s.shift && s.saved, stage: null, toast: null };
@@ -207,17 +229,19 @@ export function scheduleReduce(s: ScheduleState, a: ScheduleAction): ScheduleSta
     case "save":
       return s.shift ? { ...s, saved: true, toast: "New plan saved. The baseline stays as it was." } : s;
     case "send":
-      return { ...s, toast: `Look-ahead sent to ${JITHIN.name}${MORNING_PLAN ? ` for the morning plan (${MORNING_PLAN.id})` : ""}` };
+      return { ...s, stage: null, toast: `Look-ahead sent to ${JITHIN.name}${MORNING_PLAN ? ` for the morning plan (${MORNING_PLAN.id})` : ""}` };
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (checked against the DOM on /dev/cx-projects) */
+/** Camera targets on the 1280 x 760 canvas (measured on /dev/cx-projects; each is a data-box in the DOM) */
 export const SCHEDULE_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
   controls: { x: 838, y: 29, w: 237, h: 30 },
   baseline: { x: 838, y: 32, w: 98, h: 24 },
   critical: { x: 946, y: 32, w: 129, h: 24 },
   gantt: { x: 224, y: 92, w: 1040, h: 478 },
+  /** the four figures over the chart: done, behind, the finish, the float */
+  kpis: { x: 242, y: 108, w: 520, h: 40 },
   chart: { x: 242, y: 142, w: 1004, h: 412 },
   /** the today line and its tag (day 269, 29 Oct) */
   today: { x: 902, y: 142, w: 70, h: 412 },
@@ -246,10 +270,53 @@ function ganttRows(shift: number, critical: boolean): GanttRow[] {
   });
 }
 
+/** Where a stage bill's diamond sits (its centre, design px): after its day, or before the bar when it falls on the
+ *  task's first day (the advance), so it never sits on a bar */
+function billX(st: Stage, shift: number): number {
+  const rowId = STAGE_ROW[st.n];
+  const m = MOVES_WITH.includes(rowId) ? shift : 0;
+  const line = VILLA_GANTT.find((v) => v.id === rowId);
+  return line && st.day === line.start ? gx(st.day + m) - 11 : gx(st.day + m + 1) + 2;
+}
+
+/** A stage bill's mark (the same diamond on the chart and in the key) */
+function BillMark({ status, size = 18 }: { status: Stage["status"]; size?: number }) {
+  const f = STAGE_FILL[status];
+  return (
+    <svg viewBox="0 0 18 18" aria-hidden focusable={false} style={{ width: u(size), height: u(size), display: "block", flex: "none" }}>
+      <path d="M9 2.2 15.8 9 9 15.8 2.2 9Z" fill={f.fill} stroke={f.stroke} strokeWidth={status === "paid" ? 1.4 : 1.5} strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** The chart's key, two rows: the bars, then the four kinds of stage bill */
+function ScheduleKey() {
+  const bars: { label: string; el: ReactNode }[] = [
+    { label: "Critical path", el: <i className={kitStyles.keySwatch} style={{ background: TONES.red.solid }} /> },
+    { label: "Other tasks", el: <i className={kitStyles.keySwatch} style={{ background: TONES.blue.solid }} /> },
+    { label: "Baseline", el: <i className={kitStyles.keyLine} style={{ background: BASELINE }} /> },
+  ];
+  const bills = (["paid", "due", "next", "planned"] as const).map((st) => ({ label: st === "due" ? "Billed" : st === "next" ? "Next bill" : st === "paid" ? "Paid" : "Planned bill", el: <BillMark status={st} size={13} /> }));
+  return (
+    <div className={c.key}>
+      {[bars, bills].map((row, i) => (
+        <div key={i} className={kitStyles.legend}>
+          {row.map((it) => (
+            <span key={it.label} className={kitStyles.legendItem}>
+              {it.el}
+              {it.label}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** A stage bill's pop-up: amount, status, dates, the change billed with it, the task it hangs on */
 function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h: number; on?: (a: ScheduleAction) => void; cue?: ScreenProps["cue"] }) {
-  const W = 276;
-  const H = 196;
+  const W = 284;
+  const H = 200;
   const left = x > G.w / 2 ? x - 16 - W : x + 16;
   const top = Math.max(6, Math.min(h - H - 6, y - 40));
   const co = CHANGE_ORDERS.find((o) => o.billedWith === st.name && o.status === "Approved");
@@ -273,7 +340,13 @@ function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h
   if (co) rows.push({ k: "Billed with it", v: `${co.id}, ${inr(co.amount)}` });
   if (task) rows.push({ k: "Tied to", v: task.label });
   return (
-    <aside className={c.pop} style={{ left: u(left), top: u(top), width: u(W), ...ringFor(cue, "pop") }} data-box="pop" role={on ? "dialog" : undefined} aria-label={on ? `Stage ${st.n}: ${st.name}` : undefined}>
+    <aside
+      className={c.pop}
+      style={{ left: u(left), top: u(top), width: u(W), ...ringFor(cue, "pop") }}
+      data-box="pop"
+      role={on ? "dialog" : undefined}
+      aria-label={on ? `Stage ${st.n}: ${st.name}` : undefined}
+    >
       <div className={c.popHead}>
         <div style={{ minWidth: 0 }}>
           <p className={c.popKicker}>
@@ -281,7 +354,14 @@ function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h
           </p>
           <h4 className={c.popTitle}>{st.name}</h4>
         </div>
-        <IconBtn icon={X} label="Close" kind="ghost" onClick={close} style={{ width: u(26), height: u(26) }} />
+        {close ? (
+          // the kit's ghost icon button, here so it can take the focus when the pop-up opens
+          <button type="button" className={cx(kitStyles.iconBtn, kitStyles.iconGhost)} onClick={close} aria-label="Close" title="Close" autoFocus style={{ width: u(28), height: u(28) }}>
+            <X aria-hidden strokeWidth={1.9} />
+          </button>
+        ) : (
+          <IconBtn icon={X} label="Close" kind="ghost" style={{ width: u(28), height: u(28) }} />
+        )}
       </div>
       <div className={c.popFig}>
         <b>{inr(st.amount)}</b>
@@ -302,27 +382,54 @@ function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h
   );
 }
 
-function HealthCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
+function HealthCard({ p, on, cue }: { p: number; on?: (a: ScheduleAction) => void; cue?: ScreenProps["cue"] }) {
   const h = P101.health;
-  const rows: { id: string; label: string; tone: Tone; word: string; value: ReactNode; sub: string }[] = [
-    { id: "schedule", label: "Schedule", tone: h.schedule, word: h.schedule === "green" ? "On track" : "Watch", value: P101.schedule.label, sub: `finish ${GANTT.finish.replace(/ \d{4}$/, "")} holds` },
-    { id: "cost", label: "Cost", tone: h.cost, word: h.cost === "green" ? "On track" : "Watch", value: `${VILLA_COST.forecastMargin.toFixed(1)}% margin`, sub: `plan ${VILLA_COST.plannedMargin.toFixed(1)}%` },
-    { id: "cash", label: "Cash", tone: h.cash, word: h.cash === "green" ? "On track" : "Watch", value: inr(VILLA_BILLING.due.total), sub: `due ${VILLA_BILLING.due.dueOn}` },
+  const brickDone = BRICK?.note?.split(",")[0].replace(/^Done /, "done ");
+  const rows: { id: string; label: string; tone: Health; value: string; sub: string; act?: () => void; actLabel?: string }[] = [
+    { id: "schedule", label: "Schedule", tone: h.schedule, value: P101.schedule.label, sub: brickDone ? `Brickwork ${brickDone}` : P101.endLabel },
+    { id: "cost", label: "Cost", tone: h.cost, value: `${VILLA_COST.forecastMargin.toFixed(1)}% margin`, sub: `Plan ${VILLA_COST.plannedMargin.toFixed(1)}%, forecast ${inr(VILLA_COST.forecast)}` },
+    {
+      id: "cash",
+      label: "Cash",
+      tone: h.cash,
+      value: inr(VILLA_BILLING.due.total),
+      sub: `Stage ${DUE_STAGE?.n ?? ""} bill, due ${VILLA_BILLING.due.dueOn}`,
+      act: on && DUE_STAGE ? () => on({ type: "stage", n: DUE_STAGE.n }) : undefined,
+      actLabel: `Open the stage ${DUE_STAGE?.n ?? ""} bill`,
+    },
   ];
   return (
     <Card title="Health" action={<span className={c.cardNote}>From the plan, the budget and the bills</span>} id="health" style={{ ...rise(p, 0.16), ...ringFor(cue, "health") }}>
       <ul className={c.health}>
-        {rows.map((r) => (
-          <li key={r.id} style={{ ["--tone-bg" as string]: TONES[r.tone].bg, ["--tone-ink" as string]: TONES[r.tone].ink }}>
-            <span className={c.hLabel}>
-              <i style={{ background: TONES[r.tone].dot }} aria-hidden />
-              {r.label}
-              <span className={kitStyles.srOnly}>, {r.word}</span>
-            </span>
-            <b className={c.hValue}>{r.value}</b>
-            <span className={c.hSub}>{r.sub}</span>
-          </li>
-        ))}
+        {rows.map((r) => {
+          const inner = (
+            <>
+              <span className={c.hLeft}>
+                <span className={c.hLabel}>{r.label}</span>
+                <span className={c.hWord}>
+                  <i aria-hidden />
+                  {HEALTH_WORD[r.tone]}
+                </span>
+              </span>
+              <span className={c.hRight}>
+                <b>{r.value}</b>
+                <span>{r.sub}</span>
+              </span>
+            </>
+          );
+          const style = { ["--tone-bg" as string]: TONES[r.tone].bg, ["--tone-ink" as string]: TONES[r.tone].ink, ["--tone-dot" as string]: TONES[r.tone].dot } as CSSProperties;
+          return (
+            <li key={r.id} style={style}>
+              {r.act ? (
+                <button type="button" className={cx(c.hRow, c.hLive)} onClick={r.act} aria-label={`${r.label}: ${r.value}. ${r.actLabel}`}>
+                  {inner}
+                </button>
+              ) : (
+                <div className={c.hRow}>{inner}</div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </Card>
   );
@@ -356,13 +463,13 @@ function DelayCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
   );
 }
 
-function LookAheadCard({ p, on, cue }: { p: number; on?: (a: ScheduleAction) => void; cue?: ScreenProps["cue"] }) {
+function LookAheadCard({ p, on, cue, quiet }: { p: number; on?: (a: ScheduleAction) => void; cue?: ScreenProps["cue"]; quiet: boolean }) {
   const icon = [HardHat, Zap, ShieldCheck];
   return (
     <Card
       title="Next 2 weeks"
       action={
-        <Btn kind="primary" small icon={Send} onClick={on ? () => on({ type: "send" }) : undefined} id="sendBtn" style={ringFor(cue, "sendBtn")}>
+        <Btn kind={quiet ? "soft" : "primary"} small icon={Send} onClick={on ? () => on({ type: "send" }) : undefined} id="sendBtn" style={ringFor(cue, "sendBtn")}>
           Send to site
         </Btn>
       }
@@ -377,13 +484,39 @@ function LookAheadCard({ p, on, cue }: { p: number; on?: (a: ScheduleAction) => 
               <span className={c.lookIcon} aria-hidden>
                 <I strokeWidth={1.9} />
               </span>
-              <b>{l.what}</b>
-              <span>{l.needs}</span>
+              <span className={c.lookText}>
+                <b>{l.what}</b>
+                <span>{l.needs}</span>
+              </span>
             </li>
           );
         })}
       </ul>
     </Card>
+  );
+}
+
+/** The four figures over the chart (screens.md's header line) */
+function Kpis({ floatLeft, cue }: { floatLeft: number; cue?: ScreenProps["cue"] }) {
+  const ft: Tone = floatLeft >= 5 ? "green" : floatLeft > 0 ? "amber" : "red";
+  const items: { id: string; value: string; label: string; tone?: Tone }[] = [
+    { id: "done", value: `${P101.done}%`, label: "Done" },
+    { id: "behind", value: days(P101.schedule.days), label: "Behind plan", tone: "amber" },
+    { id: "finish", value: GANTT.finish, label: "Forecast finish holds", tone: "green" },
+    { id: "float", value: days(floatLeft), label: floatLeft > 0 ? "Float left in the finishing" : "No float left in the finishing", tone: ft },
+  ];
+  return (
+    <div className={c.kpis} data-box="kpis" style={ringFor(cue, "kpis")}>
+      {items.map((it) => (
+        <div key={it.id} className={c.kpi} style={it.tone ? ({ ["--tone-dot" as string]: TONES[it.tone].dot, ["--tone-ink" as string]: TONES[it.tone].ink } as CSSProperties) : undefined}>
+          <b>{it.value}</b>
+          <span className={it.tone ? c.kpiTone : undefined}>
+            {it.tone && <i aria-hidden />}
+            {it.label}
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -394,7 +527,8 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
   const shift = dragK !== undefined ? STEP * clamp01(dragK) : s.shift;
   const rows = ganttRows(shift, s.critical);
   const idx = new Map(rows.map((r, i) => [r.id, i]));
-  const H = chartH(rows.length);
+  const g = geoOf(rows.length, s.critical);
+  const { H, gy, barH } = g;
   const late = span(p, 0.6, 0.95);
   const stage = s.stage !== null ? STAGES.find((x) => x.n === s.stage) : undefined;
   const stageRow = stage ? idx.get(STAGE_ROW[stage.n]) : undefined;
@@ -403,6 +537,8 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
   const noteOn = shift > 0 && (dragK === undefined || dragK >= 1);
   const floatLeft = GANTT.float - moved;
   const live = !!on;
+  const todayX = gx(GANTT.today);
+  const NOTE_W = 432;
 
   const startDrag = (e: ReactPointerEvent<HTMLElement>) => {
     if (!on || e.button !== 0) return;
@@ -458,37 +594,33 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
 
   return (
     <>
-      <TopBar kicker={`${P101.id} · ${P101.place} · ${P101.done}% done · PM ${P101.pm}`} title={P101.name} user={DEEPA.name} actions={controls} search={null} newLabel={null} />
-      <Page className={c.sched}>
+      <TopBar kicker={`${P101.id} · ${P101.contract} · PM ${P101.pm}`} title={P101.name} user={DEEPA.name} actions={controls} search={null} newLabel={null} />
+      <div className={cx(kitStyles.page, c.sched)} data-box="page">
         <Card className={c.ganttCard} id="gantt" style={{ ...rise(p, 0), ...ringFor(cue, "gantt") }}>
           <div className={c.gHead}>
-            <div className={c.gTitle}>
-              <h3>Schedule</h3>
-              <span>
-                {P101.startLabel} to {P101.endLabel}
-              </span>
-              <Chip tone="green">
-                Finish holds: {days(floatLeft)} of float
-              </Chip>
-            </div>
-            <Legend
-              items={[
-                { label: "Critical path", color: TONES.red.solid },
-                { label: "Baseline", color: "#8D99AE", kind: "line" },
-                { label: "Paid", color: STAGE_FILL.paid.fill, kind: "diamond" },
-                { label: "Billed", color: STAGE_FILL.due.fill, kind: "diamond" },
-                { label: "Planned bill", color: "#B9BEC8", kind: "diamond" },
-              ]}
-            />
+            <Kpis floatLeft={floatLeft} cue={cue} />
+            <ScheduleKey />
           </div>
 
-          <div className={c.chart} data-chart="" data-box="chart" style={{ width: u(G.w), height: u(H), ...ringFor(cue, "chart") }}>
+          <div
+            className={c.chart}
+            data-chart=""
+            data-box="chart"
+            style={{ width: u(G.w), height: u(CHART_H), ...ringFor(cue, "chart") }}
+            onKeyDown={
+              on && s.stage !== null
+                ? (e) => {
+                    if (e.key === "Escape") on({ type: "stage", n: null });
+                  }
+                : undefined
+            }
+          >
             <Gantt
               rows={rows}
               days={GANTT.days}
               today={GANTT.today}
               w={G.w}
-              rowH={G.rowH}
+              rowH={g.rowH}
               labelW={G.labelW}
               startDate={GANTT.start}
               tickEvery={28}
@@ -500,8 +632,8 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
             />
 
             {/* baselines, the moved bars' old places, the done shares, the label column's head */}
-            <svg className={c.overlay} viewBox={`0 0 ${G.w} ${H}`} aria-hidden focusable={false} style={{ opacity: late }}>
-              <text x={0} y={G.headH - 12} fontSize="10.5" fill="#5B6270">
+            <svg className={c.overlay} viewBox={`0 0 ${G.w} ${CHART_H}`} preserveAspectRatio="xMinYMin meet" aria-hidden focusable={false} style={{ opacity: late }}>
+              <text x={0} y={G.headH - 12} fontSize="11" fontWeight="500" fill="#5B6270">
                 Task
               </text>
               {s.baseline &&
@@ -510,67 +642,65 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
                   if (!L) return null;
                   const b0 = L.baseStart ?? L.start;
                   const b1 = L.baseEnd ?? L.end;
-                  return <rect key={`b${r.id}`} x={gx(b0)} y={gy(i) + BAR_H / 2 + 1.5} width={(b1 - b0) * DAY_W} height={3.2} rx={1.6} fill="#8D99AE" opacity={0.8} />;
+                  return <rect key={`b${r.id}`} x={gx(b0)} y={gy(i) + barH / 2 + 1.5} width={(b1 - b0) * DAY_W} height={3.2} rx={1.6} fill={BASELINE} opacity={0.8} />;
                 })}
               {shift > 0 &&
                 rows.map((r, i) => {
                   if (!MOVES_WITH.includes(r.id)) return null;
                   const L = VILLA_GANTT.find((v) => v.id === r.id);
                   if (!L) return null;
-                  return <rect key={`g${r.id}`} x={gx(L.start)} y={gy(i) - BAR_H / 2} width={(L.end - L.start) * DAY_W} height={BAR_H} rx={4} fill="none" stroke={TONES.blue.solid} strokeWidth="1.1" strokeDasharray="3 2.5" opacity="0.75" />;
+                  const y0 = gy(i) - barH / 2;
+                  return (
+                    <g key={`g${r.id}`}>
+                      <rect x={gx(L.start)} y={y0} width={(L.end - L.start) * DAY_W} height={barH} rx={4} fill="none" stroke="#5B6270" strokeWidth="1.1" strokeDasharray="3 2.5" opacity="0.8" />
+                      <path d={`M${gx(L.start) + 2} ${y0 - 3.5}H${gx(L.start + shift) - 1}m-3.5 -2.5l3.5 2.5l-3.5 2.5`} fill="none" stroke={TONES.blue.solid} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                    </g>
+                  );
                 })}
               {rows.map((r, i) => {
                 const pr = r.progress ?? 0;
                 if (pr <= 0 || pr >= 1) return null;
                 const xs = gx(r.start);
-                const full = (r.end - r.start) * DAY_W;
-                const done = full * pr;
-                const inDone = done >= 36;
-                const tx = inDone ? xs + done - 6 : xs + full + 6;
+                const done = (r.end - r.start) * DAY_W * pr;
+                // inside the done part from its start, clear of the today line; else after the bar
+                const inDone = done >= 30;
                 return (
-                  <text key={`p${r.id}`} x={tx} y={gy(i) + 3.7} textAnchor={inDone ? "end" : "start"} fontSize="10.5" fontWeight="600" fill={inDone ? "#FFFFFF" : "#15181E"}>
+                  <text key={`p${r.id}`} x={inDone ? xs + 5 : gx(r.end) + 6} y={gy(i) + 3.9} fontSize="11" fontWeight="600" fill={inDone ? "#FFFFFF" : "#15181E"}>
                     {Math.round(pr * 100)}%
                   </text>
                 );
               })}
             </svg>
 
+            {/* the today line and its tag, for the tour's ring */}
+            <span className={c.todayBox} style={{ left: u(todayX - 22), width: u(44), height: u(H), ...ringFor(cue, "today") }} data-box="today" aria-hidden />
+
             {/* the stage bills on their tasks */}
             {STAGES.map((st) => {
               const rowId = STAGE_ROW[st.n];
               const i = idx.get(rowId);
               if (i === undefined) return null;
-              const d = st.day + (MOVES_WITH.includes(rowId) ? shift : 0);
-              const x = gx(d + 1) + 2;
+              const x = billX(st, shift);
               const y = gy(i);
-              const f = STAGE_FILL[st.status];
               const chosen = s.stage === st.n;
               const label = `Stage ${st.n}, ${st.name}: ${inr(st.amount)} plus GST, ${st.status === "due" ? `billed, due ${VILLA_BILLING.due.dueOn}` : st.note}`;
-              const mark = (
-                <svg viewBox="0 0 18 18" aria-hidden focusable={false}>
-                  <path d="M9 2.2 15.8 9 9 15.8 2.2 9Z" fill={f.fill} stroke={f.stroke} strokeWidth={st.status === "paid" ? 1.4 : 1.5} strokeLinejoin="round" />
-                </svg>
-              );
-              const style: CSSProperties = { left: u(x - 9), top: u(y - 9), opacity: late, ...ringFor(cue, `pay-${st.n}`) };
               const tag =
                 st.status === "due" ? (
-                  <span className={cx(c.tag, c.tagDue)} style={{ left: u(x + 11), top: u(y - 9), opacity: late }}>
-                    Billed, due {firstWord(VILLA_BILLING.due.dueOn)}
-                  </span>
+                  <span className={cx(c.tag, c.tagDue)}>Billed, due {firstWord(VILLA_BILLING.due.dueOn)}</span>
                 ) : st.status === "next" ? (
-                  <span className={cx(c.tag, c.tagNext)} style={{ left: u(x + 11), top: u(y - 9), opacity: late }}>
+                  <span className={cx(c.tag, c.tagNext)}>
                     {VILLA_BILLING.next.planned}, {inr(VILLA_BILLING.next.amount)} + GST
                   </span>
                 ) : null;
               return (
-                <span key={`s${st.n}`} data-box={`pay-${st.n}`}>
+                <span key={`s${st.n}`} className={c.pay} style={{ left: u(x - 9), top: u(y - 10), opacity: late, ...ringFor(cue, `pay-${st.n}`) }} data-box={`pay-${st.n}`}>
                   {live ? (
-                    <button type="button" className={cx(c.dia, chosen && c.diaOn)} style={style} aria-label={label} aria-expanded={chosen} onClick={() => on?.({ type: "stage", n: st.n })}>
-                      {mark}
+                    <button type="button" className={cx(c.dia, chosen && c.diaOn)} aria-label={label} aria-expanded={chosen} onClick={() => on?.({ type: "stage", n: st.n })}>
+                      <BillMark status={st.status} />
                     </button>
                   ) : (
-                    <span className={cx(c.dia, chosen && c.diaOn)} style={style}>
-                      {mark}
+                    <span className={cx(c.dia, chosen && c.diaOn)}>
+                      <BillMark status={st.status} />
                     </span>
                   )}
                   {tag}
@@ -588,6 +718,7 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
                     style={{ left: u(gx(ROOF.start + shift) - 3), top: u(gy(ri) - 10), width: u((ROOF.end - ROOF.start) * DAY_W + 6), height: u(20) }}
                     onPointerDown={startDrag}
                     onKeyDown={keyDrag}
+                    data-drag=""
                     aria-label={`${ROOF.label}, ${moved ? `moved ${days(moved)} later` : "on plan"}. Drag, or use the arrow keys, to move it.`}
                     data-box="roof"
                   />
@@ -595,7 +726,7 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
                   <span className={c.handleStill} style={{ left: u(gx(ROOF.start + shift) - 3), top: u(gy(ri) - 10), width: u((ROOF.end - ROOF.start) * DAY_W + 6), height: u(20), ...ringFor(cue, "roof") }} data-box="roof" />
                 )}
                 {live && !s.dragging && (
-                  <span className={c.grip} style={{ left: u(gx(ROOF.end + shift) + 7), top: u(gy(ri) - 9) }} aria-hidden>
+                  <span className={c.grip} style={{ left: u(gx(ROOF.end + shift) + 7), top: u(gy(ri) - 10) }} aria-hidden>
                     <MoveHorizontal strokeWidth={2} />
                     {shift ? `+${days(moved)}` : "Drag"}
                   </span>
@@ -605,41 +736,50 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
 
             {/* what the move did */}
             {noteOn && ROOF && (
-              <div className={c.note} style={{ left: u(G.labelW + 8), top: u(H - 92), opacity: dragK !== undefined ? span(dragK, 0.9, 1) : 1, ...ringFor(cue, "note") }} data-box="note" role="status">
+              <div
+                className={c.note}
+                style={{ left: u(G.labelW + 8), bottom: u(CHART_H - H + 6), width: u(Math.min(NOTE_W, todayX - G.labelW - 26)), opacity: dragK !== undefined ? span(dragK, 0.9, 1) : 1, ...ringFor(cue, "note") }}
+                data-box="note"
+                role="status"
+              >
                 <span className={c.noteIcon} aria-hidden>
                   <CalendarClock strokeWidth={2} />
                 </span>
                 <div className={c.noteText}>
                   <b>
-                    {ROOF.label} ({ROOF.note?.split(" ")[0]}) and {PAINTING?.label.toLowerCase()}: {days(moved)} later
+                    {ROOF.label}
+                    {ROOF_CO ? ` (${ROOF_CO})` : ""}, then {PAINTING?.label.toLowerCase()}: {days(moved)} later
                   </b>
-                  <span>{moved === STEP ? VILLA_SCHEDULE.dragNote : `Handover still ${GANTT.finish}: ${days(floatLeft)} of float left`}</span>
-                </div>
-                <div className={c.noteActs}>
-                  {s.saved ? (
-                    <Chip tone="green" icon={CircleCheck}>
-                      Saved
-                    </Chip>
-                  ) : (
-                    <>
-                      <Btn kind="ghost" small icon={Undo2} onClick={on ? () => on({ type: "move", days: 0 }) : undefined}>
-                        Undo
-                      </Btn>
-                      <Btn kind="primary" small icon={Save} onClick={on ? () => on({ type: "save" }) : undefined}>
-                        Save plan
-                      </Btn>
-                    </>
-                  )}
+                  <span>{moved === STEP ? VILLA_SCHEDULE.dragNote : floatLeft > 0 ? `Handover still ${GANTT.finish}: ${days(floatLeft)} of float left` : `Handover still ${GANTT.finish}, with no float left`}</span>
+                  <div className={c.noteActs}>
+                    {s.saved ? (
+                      <Chip tone="green" icon={CircleCheck}>
+                        Saved
+                      </Chip>
+                    ) : (
+                      <>
+                        <Btn kind="primary" small icon={Save} onClick={on ? () => on({ type: "save" }) : undefined}>
+                          Save plan
+                        </Btn>
+                        <Btn kind="ghost" small icon={Undo2} onClick={on ? () => on({ type: "move", days: 0 }) : undefined}>
+                          Undo
+                        </Btn>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
 
             {stage && stageRow !== undefined && (
-              <StagePop st={stage} x={gx(stage.day + (MOVES_WITH.includes(STAGE_ROW[stage.n]) ? shift : 0) + 1) + 2} y={gy(stageRow)} h={H} on={on} cue={cue} />
+              <>
+                {live && <span className={c.scrim} onClick={() => on?.({ type: "stage", n: null })} aria-hidden />}
+                <StagePop st={stage} x={billX(stage, shift)} y={gy(stageRow)} h={H} on={on} cue={cue} />
+              </>
             )}
 
             {s.critical && (
-              <p className={c.critNote} style={{ top: u(H + 10) }}>
+              <p className={c.critNote} style={{ top: u(H + 8) }}>
                 <Info aria-hidden strokeWidth={2} />
                 {rows.length} of {VILLA_GANTT.length} tasks are on the critical path. A day lost on any of them moves the handover.
               </p>
@@ -648,16 +788,16 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
         </Card>
 
         <div className={c.bottom}>
-          <HealthCard p={p} cue={cue} />
+          <HealthCard p={p} on={on} cue={cue} />
           <DelayCard p={p} cue={cue} />
-          <LookAheadCard p={p} on={on} cue={cue} />
+          <LookAheadCard p={p} on={on} cue={cue} quiet={noteOn && !s.saved} />
         </div>
 
-        <Toast show={!!s.toast}>
+        <ScreenToast show={!!s.toast} cue={cue}>
           <CircleCheck aria-hidden strokeWidth={2} />
           {s.toast}
-        </Toast>
-      </Page>
+        </ScreenToast>
+      </div>
     </>
   );
 }
@@ -666,6 +806,7 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
 
 type Col = { id: string; label: string; tone: Tone; cards: readonly string[] };
 type OtherBoard = "finishing" | "procurement" | "design";
+export type BoardView = (typeof BOARD_VIEWS)[number];
 
 const COL_TONE: Readonly<Record<string, Tone>> = {
   todo: "slate",
@@ -723,17 +864,30 @@ const HOME: Readonly<Record<string, { board: BoardId; col: string }>> = Object.f
 );
 /** The staff by initials (the cards name people by initials) */
 const BY_INITIALS: Readonly<Record<string, Person>> = Object.fromEntries(Object.values(STAFF).map((x) => [x.initials, x]));
-/** The cards with a share of work done, from today's site report (the card to the report line) */
-const WORK_OF: Readonly<Record<string, number>> = { "C-36": 0, "C-38": 2, "C-37": 3 };
+/** The cards with a share of work done, matched to today's site report by its line (so a reorder there cannot break it) */
+const WORK_LINE: Readonly<Record<string, string>> = { "C-36": "FF internal plaster, bedroom 2", "C-38": "FF door frames", "C-37": "Curing, sunshade slab" };
+const workOf = (id: string) => (WORK_LINE[id] ? SITE_REPORT.work.find((w) => w.label === WORK_LINE[id]) : undefined);
 const LINKED_FROM: Readonly<Record<string, string>> = Object.fromEntries(Object.values(CARDS).flatMap((k) => (k.linkedTo ? [[k.linkedTo, k.id] as const] : [])));
 const TILE_FOLLOW = FOLLOW_UPS.find((f) => f.who === FAISAL.name);
+/** The board's lead: whoever holds most of its cards */
+const LEAD: Readonly<Record<BoardId, Person | undefined>> = Object.fromEntries(
+  (Object.keys(COLS) as BoardId[]).map((b) => {
+    const n = new Map<string, number>();
+    COLS[b].forEach((col) => col.cards.forEach((id) => CARDS[id]?.who && n.set(CARDS[id].who as string, (n.get(CARDS[id].who as string) ?? 0) + 1)));
+    const top = [...n.entries()].sort((a, z) => z[1] - a[1])[0]?.[0];
+    return [b, top ? BY_INITIALS[top] : undefined];
+  }),
+) as Record<BoardId, Person | undefined>;
 /** The page body's board area, for pointer drags (design px) */
 const BOARD_W = 1040;
-const MAX_SHOWN = 5;
+/** A column's card area (design px: the board's 610 less the column's padding and head) */
+const COL_BODY_H = 610 - 20 - 26 - 8;
 
 export type BoardMove = { id: string; board: BoardId; col: string };
 export type BoardsState = {
   tab: BoardId;
+  /** Kanban, List, Calendar or Gantt */
+  view: BoardView;
   /** cards moved in this visit, in order (the last move of a card is where it sits) */
   moves: readonly BoardMove[];
   /** done cards whose "Show to client" switch was flipped in this visit */
@@ -743,6 +897,8 @@ export type BoardsState = {
   over: string | null;
   dx: number;
   dy: number;
+  /** a column opened past its first cards ("N more") */
+  open: string | null;
   /** the amber box after a move the plan does not allow */
   note: string | null;
   toast: string | null;
@@ -751,16 +907,18 @@ export type BoardsState = {
 };
 export type BoardsAction =
   | { type: "tab"; tab: BoardId }
+  | { type: "view"; view: BoardView }
   | { type: "lift"; id: string }
   | { type: "over"; col: string | null; dx: number; dy: number }
   | { type: "drop" }
   | { type: "cancel" }
   | { type: "move"; id: string; col: string }
+  | { type: "more"; col: string }
   | { type: "handoff"; id: string }
   | { type: "client"; id: string }
   | { type: "dismiss" };
 
-export const BOARDS_DEFAULT: BoardsState = { tab: "civil", moves: [], flipped: [], lift: null, over: null, dx: 0, dy: 0, note: null, toast: null, fresh: null };
+export const BOARDS_DEFAULT: BoardsState = { tab: "civil", view: "Kanban", moves: [], flipped: [], lift: null, over: null, dx: 0, dy: 0, open: null, note: null, toast: null, fresh: null };
 
 /** Where a card sits now */
 export function placeOf(s: BoardsState, id: string): { board: BoardId; col: string } {
@@ -785,21 +943,35 @@ function cardsIn(s: BoardsState, board: BoardId, col: string): string[] {
 const countOn = (s: BoardsState, board: BoardId) => COLS[board].reduce((n, col) => n + cardsIn(s, board, col.id).length, 0);
 const clientOn = (s: BoardsState, id: string) => !!CARDS[id]?.showToClient !== s.flipped.includes(id);
 const nextTeam = (board: BoardId): BoardId | null => (board === "civil" ? "mep" : null);
+const colIndex = (board: BoardId, col: string) => COLS[board].findIndex((x) => x.id === col);
+/** A card is done with its step once it has moved on from where it started (or sits in a done column) */
+function stepDone(s: BoardsState, id: string): boolean {
+  const at = placeOf(s, id);
+  const home = HOME[id];
+  if (!at || !home) return false;
+  if (at.col === "done" || at.col === "commissioning") return true;
+  return at.board === home.board && colIndex(at.board, at.col) > colIndex(home.board, home.col);
+}
+/** Can this card go to that column? A linked card waits in To do until the card it hangs on is done */
+const allowed = (s: BoardsState, id: string, col: string) => {
+  const k = CARDS[id];
+  return !(k?.linkedTo && col !== "todo" && !stepDone(s, k.linkedTo));
+};
 
 function moveCard(s: BoardsState, id: string, col: string): BoardsState {
   const at = placeOf(s, id);
   const base = { ...s, lift: null, over: null, dx: 0, dy: 0 };
   if (!at || at.col === col || !COLS[at.board].some((x) => x.id === col)) return base;
-  const card = CARDS[id];
-  // a linked card waits in To do until the card it hangs on is done
-  if (card?.linkedTo && col !== "todo") return { ...base, note: HANDOFF.blockedNote, toast: null, fresh: null };
+  if (!allowed(s, id, col)) return { ...base, note: HANDOFF.blockedNote, toast: null, fresh: null };
   return { ...base, moves: [...s.moves, { id, board: at.board, col }], note: null, toast: null, fresh: id };
 }
 
 export function boardsReduce(s: BoardsState, a: BoardsAction): BoardsState {
   switch (a.type) {
     case "tab":
-      return a.tab === s.tab ? s : { ...s, tab: a.tab, lift: null, over: null, dx: 0, dy: 0, note: null, toast: null, fresh: null };
+      return a.tab === s.tab ? s : { ...s, tab: a.tab, lift: null, over: null, dx: 0, dy: 0, open: null, note: null, toast: null, fresh: null };
+    case "view":
+      return a.view === s.view ? s : { ...s, view: a.view, lift: null, over: null, dx: 0, dy: 0, note: null, toast: null };
     case "lift":
       return { ...s, lift: a.id, over: placeOf(s, a.id)?.col ?? null, dx: 0, dy: 0, note: null, toast: null, fresh: null };
     case "over":
@@ -810,13 +982,15 @@ export function boardsReduce(s: BoardsState, a: BoardsAction): BoardsState {
       return { ...s, lift: null, over: null, dx: 0, dy: 0 };
     case "move":
       return moveCard(s, a.id, a.col);
+    case "more":
+      return { ...s, open: s.open === a.col ? null : a.col };
     case "handoff": {
       const at = placeOf(s, a.id);
       const to = at ? nextTeam(at.board) : null;
       if (!at || !to) return s;
       const photos = CARDS[a.id]?.photos;
       const toast = a.id === HANDOFF.card ? HANDOFF.toast : `${AJMAL.name} told${photos ? `, with ${photos} photos` : ""}`;
-      return { ...s, moves: [...s.moves, { id: a.id, board: to, col: HANDOFF.to }], tab: to, lift: null, over: null, note: null, toast, fresh: a.id };
+      return { ...s, view: "Kanban", moves: [...s.moves, { id: a.id, board: to, col: HANDOFF.to }], tab: to, lift: null, over: null, open: null, note: null, toast, fresh: a.id };
     }
     case "client":
       return { ...s, flipped: s.flipped.includes(a.id) ? s.flipped.filter((x) => x !== a.id) : [...s.flipped, a.id], note: null, toast: null };
@@ -825,7 +999,7 @@ export function boardsReduce(s: BoardsState, a: BoardsAction): BoardsState {
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (the Civil board; checked against the DOM on /dev/cx-projects) */
+/** Camera targets on the 1280 x 760 canvas (the Civil board; measured on /dev/cx-projects; each is a data-box) */
 export const BOARDS_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
   views: { x: 600, y: 27, w: 294, h: 34 },
@@ -848,16 +1022,18 @@ export const BOARDS_BOXES: Record<string, Box> = {
   /** on MEP after the hand-off: the Conduits column and the card that arrived */
   "col-conduits": { x: 224, y: 138, w: 200, h: 610 },
   arrived: { x: 234, y: 182, w: 180, h: 236 },
+  /** the amber box after the linked card is moved too early */
+  blockNote: { x: 484, y: 650, w: 520, h: 76 },
   toast: { x: 536, y: 680, w: 416, h: 46 },
 };
 
 /* ———————————————— Boards: pieces ———————————————— */
 
-/** A drawn site photo: block walls (three views), stamped */
+/** A drawn site photo: block walls (three views) */
 function WallPhoto({ v }: { v: number }) {
   const opening = v === 1 ? { x: 30, y: 15, w: 16, h: 13 } : v === 2 ? { x: 12, y: 13, w: 13, h: 27 } : null;
   const blocks: ReactNode[] = [];
-  for (let r = 0; r < 8; r++) {
+  for (let r = 0; r < 10; r++) {
     const y = 4 + r * 5;
     const off = r % 2 ? -6 : 0;
     for (let k = 0; k < 6; k++) {
@@ -866,23 +1042,28 @@ function WallPhoto({ v }: { v: number }) {
     }
   }
   return (
-    <svg viewBox="0 0 60 44" className={c.photo} aria-hidden focusable={false}>
-      <rect width="60" height="44" fill="#9C978D" />
+    <svg viewBox="0 0 60 50" className={c.photo} aria-hidden focusable={false} preserveAspectRatio="xMidYMid slice">
+      <rect width="60" height="50" fill="#9C978D" />
       {blocks}
       {opening && <rect x={opening.x} y={opening.y} width={opening.w} height={opening.h} fill="#5E6B7E" />}
-      {v === 0 && <rect x="0" y="40" width="60" height="4" fill="#8A8479" />}
+      {v === 0 && <rect x="0" y="45" width="60" height="5" fill="#8A8479" />}
       <rect x="0" y="0" width="60" height="3.5" fill="#7E8A99" opacity="0.6" />
     </svg>
   );
 }
 
+/** The hand-off card's three photos, each stamped with the time, a GPS pin and the initials (rule 8) */
 function Photos() {
   return (
     <div className={c.photos}>
       {HANDOFF_PHOTOS.photos.map((ph, i) => (
         <figure key={ph.id} title={`${ph.what}, ${ph.at}, ${HANDOFF_PHOTOS.gps}, ${HANDOFF_PHOTOS.stamp}`}>
           <WallPhoto v={i} />
-          <figcaption>{ph.at.replace(/ am$| pm$/, "")}</figcaption>
+          <span className={c.photoBy}>{HANDOFF_PHOTOS.stamp}</span>
+          <figcaption>
+            <MapPin aria-hidden strokeWidth={2.4} />
+            {ph.at.replace(/ am$| pm$/, "")}
+          </figcaption>
         </figure>
       ))}
     </div>
@@ -893,13 +1074,28 @@ function Who({ initials, code }: { initials?: string; code: string }) {
   const person = initials ? BY_INITIALS[initials] : undefined;
   return (
     <span className={c.who}>
-      {person && <Avatar name={person.name} size={20} />}
+      {person && <Avatar name={person.name} size={22} title />}
       <span>{code}</span>
     </span>
   );
 }
 
-function CardView({ id, board, col, s, on, cue }: { id: string; board: BoardId; col: string; s: BoardsState; on?: (a: BoardsAction) => void; cue?: ScreenProps["cue"] }) {
+/** How many lines a text wraps to at a width (design px), at about `charW` a character (Poppins) */
+function wrapLines(text: string, width: number, charW: number): number {
+  let lines = 1;
+  let at = 0;
+  for (const w of text.split(" ")) {
+    const len = w.length * charW;
+    if (at > 0 && at + charW + len > width) {
+      lines++;
+      at = len;
+    } else at += (at > 0 ? charW : 0) + len;
+  }
+  return lines;
+}
+
+/** A card's parts, and about how tall it draws (design px), so a column shows what fits and "N more" for the rest */
+function cardParts(id: string, board: BoardId, col: string, s: BoardsState, colW: number) {
   const k = CARDS[id];
   const home = HOME[id];
   const arrived = home.board !== board;
@@ -907,9 +1103,10 @@ function CardView({ id, board, col, s, on, cue }: { id: string; board: BoardId; 
   const ready = col === "ready" && !!nextTeam(board);
   const link = k.linkedTo ? CARDS[k.linkedTo] : undefined;
   const waitedOnBy = LINKED_FROM[id];
-  const work = WORK_OF[id] !== undefined ? SITE_REPORT.work[WORK_OF[id]] : undefined;
+  const work = workOf(id);
   const show = done && clientOn(s, id);
   const approved = show && !!k.showToClient && !s.flipped.includes(id);
+  const photos = ready || (arrived && !!k.photos);
 
   let chip: ReactNode = null;
   if (arrived)
@@ -919,7 +1116,11 @@ function CardView({ id, board, col, s, on, cue }: { id: string; board: BoardId; 
       </Chip>
     );
   else if (link)
-    chip = (
+    chip = stepDone(s, link.id) ? (
+      <Chip tone="green" small icon={Link2}>
+        Ready to start
+      </Chip>
+    ) : (
       <Chip tone="amber" small icon={Link2}>
         Linked
       </Chip>
@@ -933,7 +1134,7 @@ function CardView({ id, board, col, s, on, cue }: { id: string; board: BoardId; 
   else if (k.recurring)
     chip = (
       <Chip tone="blue" small icon={Repeat}>
-        Repeats
+        Repeats daily
       </Chip>
     );
   else if (col === "inspect")
@@ -945,58 +1146,84 @@ function CardView({ id, board, col, s, on, cue }: { id: string; board: BoardId; 
   else if (waitedOnBy)
     chip = (
       <Chip tone="slate" small icon={Link2}>
-        {waitedOnBy} waits
+        {waitedOnBy} waits on this
       </Chip>
     );
-  else if (k.photos)
+  else if (k.photos && !done)
     chip = (
       <Chip tone="slate" small icon={Camera}>
         {k.photos} photos
       </Chip>
     );
   else if (k.flag === "amber")
-    chip = (
-      <Chip tone="amber" small>
-        Waiting
-      </Chip>
-    );
+    chip = <Chip tone="amber" small>Waiting</Chip>;
+  else if (k.flag === "blue")
+    chip = <Chip tone="blue" small>In progress</Chip>;
 
+  const inner = colW - 20 - 24;
   const sub: ReactNode[] = [];
+  // the line's height (design px) as it draws, for the column's fit
+  let subH = 0;
+  const note = (t: string) => wrapLines(t, inner, 6.1) * 14.9;
+  const boxed = (t: string) => 10 + wrapLines(t, inner - 31, 6.1) * 15.4;
   if (link) {
+    const text = `Waits for ${link.id}, ${link.title.replace(/^FF /, "").replace(/^conduits, /, "conduits ")}`;
     sub.push(<span key="n">{k.note}</span>);
     sub.push(
       <span key="l" className={c.linkLine}>
         <Link2 aria-hidden strokeWidth={2} />
-        <span>
-          Waits for {link.id}, {link.title.replace(/^FF /, "").replace(/^conduits, /, "conduits ")}
-        </span>
+        <span>{text}</span>
       </span>,
     );
+    subH = note(k.note ?? "") + 5 + boxed(text);
   } else if (k.blocked && TILE_FOLLOW) {
+    const text = `Follow-up: ${TILE_FOLLOW.status.charAt(0).toLowerCase() + TILE_FOLLOW.status.slice(1)}. ${TILE_FOLLOW.what}.`;
     sub.push(
       <span key="f" className={c.linkLine}>
         <CalendarClock aria-hidden strokeWidth={2} />
-        <span>
-          Follow-up: {TILE_FOLLOW.status.toLowerCase()}, {TILE_FOLLOW.what.toLowerCase()}
-        </span>
+        <span>{text}</span>
       </span>,
     );
-  } else if (ready || (arrived && k.photos)) {
+    subH = boxed(text);
+  } else if (photos) {
     sub.push(
       <span key="st" className={c.stamp}>
         {HANDOFF_PHOTOS.photos.length} photos · {HANDOFF_PHOTOS.gps} · {HANDOFF_PHOTOS.stamp}
       </span>,
     );
+    subH = 14.9;
   } else if (done) {
-    if (approved && k.note) sub.push(<span key="ap" className={c.approved}>{k.note}</span>);
-    else if (show)
+    if (approved && k.note) {
+      sub.push(
+        <span key="ap" className={c.approved}>
+          <CircleCheck aria-hidden strokeWidth={2.2} />
+          {k.note}
+        </span>,
+      );
+      subH = wrapLines(k.note, inner - 18, 6.3) * 14.9;
+    } else if (show) {
       sub.push(
         <span key="w" className={c.waits}>
           {HANDOFF.showNote}
         </span>,
       );
-  } else if (k.note && !work) sub.push(<span key="n">{k.note}</span>);
+      subH = 21;
+    }
+  } else if (k.note) {
+    sub.push(<span key="n">{k.note}</span>);
+    subH = note(k.note);
+  }
 
+  const top = !!chip || done || ready;
+  // about how tall it draws: padding, the parts and the gaps between them
+  const parts = [top ? 19 : 0, photos ? ((inner - 8) / 3) * (5 / 6) : 0, wrapLines(k.title, inner, 6.75) * 16.25, subH ? subH - 5 : 0, work?.of ? 16 : 0, ready ? 37 : done ? 29 : 31].filter((x) => x > 0);
+  const est = 21 + parts.reduce((a, b) => a + b, 0) + 8 * (parts.length - 1);
+  return { k, done, ready, link, work, show, chip, sub, photos, est };
+}
+
+function CardView({ id, board, col, s, colW, on, cue }: { id: string; board: BoardId; col: string; s: BoardsState; colW: number; on?: (a: BoardsAction) => void; cue?: ScreenProps["cue"] }) {
+  const x = cardParts(id, board, col, s, colW);
+  const { k, done, ready, link, work, show } = x;
   const foot = ready ? (
     <Btn kind="primary" small icon={ArrowRight} onClick={on ? () => on({ type: "handoff", id }) : undefined} id={id === HANDOFF.card ? "readyBtn" : undefined} style={{ width: "100%", ...ringFor(cue, "readyBtn") }}>
       Ready for {BOARDS.find((b) => b.id === nextTeam(board))?.label}
@@ -1011,20 +1238,234 @@ function CardView({ id, board, col, s, on, cue }: { id: string; board: BoardId; 
     <Who initials={k.who} code={id} />
   );
   const meta = !ready && !done && k.due ? <Meta icon={CalendarClock}>{k.due}</Meta> : undefined;
+  // the id shows once: at the top beside the chip when the foot holds a control, else in the foot
+  const code = done || ready ? id : x.chip ? x.chip : undefined;
+  const chip = done || ready ? (x.chip ?? (done && k.photos ? <Meta icon={Camera}>{k.photos}</Meta> : undefined)) : undefined;
   return (
     <KanbanCard
-      code={chip || done || ready ? id : undefined}
-      chip={chip ?? (done && k.photos ? <Meta icon={Camera}>{k.photos}</Meta> : undefined)}
+      code={code}
+      chip={chip}
       title={k.title}
-      sub={sub.length ? <span className={c.sub}>{sub}</span> : undefined}
-      thumb={ready || (arrived && k.photos) ? <Photos /> : undefined}
+      sub={x.sub.length ? <span className={c.sub}>{x.sub}</span> : undefined}
+      thumb={x.photos ? <Photos /> : undefined}
       progress={work?.of ? work.done / work.of : undefined}
       people={foot}
       meta={meta}
-      flag={k.blocked ? "red" : link ? "amber" : col === "inspect" ? "orange" : k.flag}
+      flag={k.blocked ? "red" : link ? (stepDone(s, link.id) ? "green" : "amber") : col === "inspect" ? "orange" : k.flag}
       lift={s.lift === id}
       style={{ gap: u(8), padding: `${u(11)} ${u(12)} ${u(10)}`, ...(s.fresh === id ? { boxShadow: `inset 0 0 0 ${u(1.5)} ${TONES.blue.solid}` } : null) }}
     />
+  );
+}
+
+/** The team tabs, drawn with the kit's tab classes so each tab carries a data-box for the tour */
+function BoardTabs({ value, counts, onChange, cue }: { value: BoardId; counts: Record<BoardId, number>; onChange?: (id: BoardId) => void; cue?: ScreenProps["cue"] }) {
+  const live = !!onChange;
+  const keys = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    if (!onChange) return;
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const n = (i + d + BOARDS.length) % BOARDS.length;
+    onChange(BOARDS[n].id);
+    ((e.currentTarget.parentElement?.querySelectorAll("button") ?? []) as NodeListOf<HTMLButtonElement>)[n]?.focus();
+  };
+  return (
+    <div className={kitStyles.tabs} role={live ? "tablist" : undefined} aria-label={live ? "Team boards" : undefined} data-box="tabs" style={ringFor(cue, "tabs")}>
+      {BOARDS.map((b, i) => {
+        const on = b.id === value;
+        const body = (
+          <>
+            {b.label}
+            <Count n={counts[b.id]} />
+          </>
+        );
+        const props = { className: cx(kitStyles.tab, on && kitStyles.tabOn), "data-box": `tab-${b.id}`, style: ringFor(cue, `tab-${b.id}`) };
+        return live ? (
+          <button key={b.id} type="button" role="tab" aria-selected={on} tabIndex={on ? 0 : -1} onClick={() => onChange?.(b.id)} onKeyDown={(e) => keys(e, i)} {...props}>
+            {body}
+          </button>
+        ) : (
+          <span key={b.id} {...props}>
+            {body}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ———————————————— Boards: the other views ———————————————— */
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** A card's due day ("Tue 3 Nov") as a date, in the sample's year */
+function dueIso(due?: string): string | undefined {
+  const m = due?.match(/(\d{1,2}) ([A-Z][a-z]{2})/);
+  if (!m) return undefined;
+  const mi = MONTHS.indexOf(m[2]);
+  if (mi < 0) return undefined;
+  const y0 = parseDay(TODAY.iso).getUTCFullYear();
+  const y = mi < parseDay(TODAY.iso).getUTCMonth() - 6 ? y0 + 1 : y0;
+  return `${y}-${String(mi + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}
+/** The Monday of today's week, and three weeks from it */
+const WEEK0 = addDays(TODAY.iso, -((parseDay(TODAY.iso).getUTCDay() + 6) % 7));
+const CAL_DAYS = 21;
+
+type Row = { id: string; col: Col };
+function boardRows(s: BoardsState, board: BoardId): Row[] {
+  return COLS[board].flatMap((col) => cardsIn(s, board, col.id).map((id) => ({ id, col })));
+}
+
+function ListView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) {
+  const rows = boardRows(s, s.tab);
+  const cols: Column<Row>[] = [
+    { key: "id", label: "Card", w: 76, cell: (r) => <span className={c.listCode}>{r.id}</span> },
+    {
+      key: "title",
+      label: "Task",
+      cell: (r) => {
+        const k = CARDS[r.id];
+        const flag = k.blocked ? "Blocked" : k.linkedTo && !stepDone(s, k.linkedTo) ? `Waits for ${k.linkedTo}` : k.recurring ? "Repeats daily" : k.note && !workOf(r.id) ? k.note : undefined;
+        return (
+          <span className={c.listTitle}>
+            <b>{k.title}</b>
+            {flag && <span>{flag}</span>}
+          </span>
+        );
+      },
+    },
+    {
+      key: "col",
+      label: "Column",
+      w: 200,
+      cell: (r) => (
+        <Chip tone={r.col.tone} small>
+          {r.col.label}
+        </Chip>
+      ),
+    },
+    {
+      key: "who",
+      label: "Who",
+      w: 150,
+      cell: (r) => {
+        const p = CARDS[r.id].who ? BY_INITIALS[CARDS[r.id].who as string] : undefined;
+        return p ? (
+          <span className={c.listWho}>
+            <Avatar name={p.name} size={22} />
+            {p.name}
+          </span>
+        ) : (
+          <Dash />
+        );
+      },
+    },
+    { key: "due", label: "Due", w: 110, cell: (r) => (CARDS[r.id].due ? CARDS[r.id].due : <Dash label="No due date" />) },
+    {
+      key: "work",
+      label: "Done",
+      w: 120,
+      align: "right",
+      cell: (r) => {
+        const w = workOf(r.id);
+        return w?.of ? (
+          <span className={c.listWork}>
+            <i style={{ ["--w" as string]: `${Math.round((100 * w.done) / w.of)}%` } as CSSProperties} aria-hidden />
+            {Math.round((100 * w.done) / w.of)}%
+          </span>
+        ) : r.col.id === "done" ? (
+          "100%"
+        ) : (
+          <Dash />
+        );
+      },
+    },
+  ];
+  return (
+    <Card pad={false} className={c.listCard} id="list" style={ringFor(cue, "list")}>
+      <Table cols={cols} rows={rows} rowKey={(r) => r.id} dense label={`${BOARDS.find((b) => b.id === s.tab)?.label} board as a list`} />
+    </Card>
+  );
+}
+
+function CalendarView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) {
+  const rows = boardRows(s, s.tab);
+  const dated = rows.filter((r) => dueIso(CARDS[r.id].due));
+  const byDay = new Map<string, Row[]>();
+  dated.forEach((r) => {
+    const d = dueIso(CARDS[r.id].due) as string;
+    byDay.set(d, [...(byDay.get(d) ?? []), r]);
+  });
+  const undated = rows.length - dated.length;
+  const cells = Array.from({ length: CAL_DAYS }, (_, i) => addDays(WEEK0, i));
+  return (
+    <Card pad={false} className={c.calCard} id="calendar" style={ringFor(cue, "calendar")}>
+      <div className={c.calHead}>
+        {cells.slice(0, 7).map((d) => (
+          <span key={d}>{weekday(d)}</span>
+        ))}
+      </div>
+      <div className={c.cal}>
+        {cells.map((d) => {
+          const items = byDay.get(d) ?? [];
+          const isToday = d === TODAY.iso;
+          const off = parseDay(d).getUTCDay() === 0;
+          const past = daysBetween(TODAY.iso, d) < 0;
+          return (
+            <div key={d} className={cx(c.calDay, isToday && c.calToday, off && c.calOff, past && c.calPast)}>
+              <span className={c.calNum}>
+                {isToday ? (
+                  <>
+                    <b>{dayMonth(d)}</b> Today
+                  </>
+                ) : (
+                  dayMonth(d)
+                )}
+              </span>
+              {items.map((r) => (
+                <span key={r.id} className={c.calItem} style={{ ["--dot" as string]: TONES[r.col.tone].dot } as CSSProperties} title={`${r.id}, ${CARDS[r.id].title}`}>
+                  <i aria-hidden />
+                  <b>{r.id}</b>
+                  <span>{CARDS[r.id].title}</span>
+                </span>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+      <p className={c.calFoot}>
+        <CalendarDays aria-hidden strokeWidth={1.9} />
+        {dated.length ? `${dated.length} cards with a due date in these three weeks.` : "No card on this board has a due date yet."}{" "}
+        {undated ? `${undated} more have none: give a card a due date to place it here.` : ""}
+      </p>
+    </Card>
+  );
+}
+
+function GanttView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) {
+  const rows = boardRows(s, s.tab)
+    .map((r) => ({ r, d: dueIso(CARDS[r.id].due) }))
+    .filter((x): x is { r: Row; d: string } => !!x.d)
+    .sort((a, b) => a.d.localeCompare(b.d));
+  const today = daysBetween(WEEK0, TODAY.iso);
+  const gRows: GanttRow[] = rows.map(({ r, d }) => {
+    const due = daysBetween(WEEK0, d);
+    // a card's bar runs from today to its due day (the time left)
+    const start = Math.min(due, today);
+    return { id: r.id, label: `${r.id} ${CARDS[r.id].title}`, sub: r.col.label, start, end: due + 1, color: TONES[r.col.tone].solid };
+  });
+  const W = 1000;
+  return (
+    <Card className={c.ganttViewCard} id="ganttView" style={ringFor(cue, "ganttView")}>
+      {gRows.length ? (
+        <Gantt rows={gRows} days={CAL_DAYS} today={today} w={W} rowH={44} labelW={300} startDate={WEEK0} tickEvery={7} sundays links={false} showPct={false} title={`${BOARDS.find((b) => b.id === s.tab)?.label} board, due dates over three weeks (sample)`} />
+      ) : null}
+      <p className={c.calFoot}>
+        <CalendarDays aria-hidden strokeWidth={1.9} />
+        {gRows.length ? `Each bar runs from today to the card's due day.` : "No card on this board has a due date yet."} {boardRows(s, s.tab).length - gRows.length ? `${boardRows(s, s.tab).length - gRows.length} cards have no due date: give one a due date to place it here.` : ""}
+      </p>
+    </Card>
   );
 }
 
@@ -1032,14 +1473,17 @@ function CardView({ id, board, col, s, on, cue }: { id: string; board: BoardId; 
 
 export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<BoardsState, BoardsAction>) {
   const fly = cue?.k?.fly;
+  const view: BoardView = s.view ?? "Kanban";
   const cols = COLS[s.tab];
+  const n = cols.length;
+  const colW = (BOARD_W - 10 * (n - 1)) / n;
   const counts = Object.fromEntries(BOARDS.map((b) => [b.id, countOn(s, b.id)])) as Record<BoardId, number>;
   const all = Object.values(CARDS);
   const linked = all.filter((k) => k.linkedTo).length;
   const repeats = all.filter((k) => k.recurring).length;
   const blocked = all.filter((k) => k.blocked).length;
-  const leads = [JITHIN, AJMAL, STAFF.rejin, STAFF.muneer, STAFF.neethu].map((x) => x.name);
-  const total = BOARDS.reduce((n, b) => n + counts[b.id], 0);
+  const lead = LEAD[s.tab];
+  const total = BOARDS.reduce((m, b) => m + counts[b.id], 0);
 
   const startDrag = (e: ReactPointerEvent<HTMLElement>, id: string) => {
     if (!on || e.button !== 0) return;
@@ -1049,16 +1493,26 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
     const scale = board.width / BOARD_W;
     const x0 = e.clientX;
     const y0 = e.clientY;
-    const n = cols.length;
+    const touch = e.pointerType === "touch";
+    // a touch lifts the card after a short press, so a swipe still pans the panel; a mouse lifts it on the move
+    let armed = !touch;
     let dragged = false;
+    let timer = 0;
     const colAt = (cx0: number) => {
-      const i = Math.floor(((cx0 - board.left) / board.width) * 5);
+      const i = Math.floor(((cx0 - board.left) / board.width) * n);
       return i >= 0 && i < n ? cols[i].id : null;
+    };
+    const block = (ev: TouchEvent) => {
+      if (dragged && ev.cancelable) ev.preventDefault();
     };
     const move = (ev: PointerEvent) => {
       const dx = (ev.clientX - x0) / scale;
       const dy = (ev.clientY - y0) / scale;
       if (!dragged) {
+        if (!armed) {
+          if (Math.hypot(dx, dy) > 8) stop(false);
+          return;
+        }
         if (Math.hypot(dx, dy) < 6) return;
         dragged = true;
         on({ type: "lift", id });
@@ -1066,13 +1520,23 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
       on({ type: "over", col: colAt(ev.clientX), dx, dy });
     };
     const stop = (dropIt: boolean) => {
+      window.clearTimeout(timer);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", cancel);
+      window.removeEventListener("touchmove", block);
       if (dragged) on(dropIt ? { type: "drop" } : { type: "cancel" });
     };
     const up = () => stop(true);
     const cancel = () => stop(false);
+    if (touch) {
+      timer = window.setTimeout(() => {
+        armed = true;
+        dragged = true;
+        on({ type: "lift", id });
+      }, 320);
+      window.addEventListener("touchmove", block, { passive: false });
+    }
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", cancel);
@@ -1089,103 +1553,146 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
     <Segmented
       label="Board view"
       id="views"
-      value={BOARD_VIEWS[0]}
+      value={view}
       items={BOARD_VIEWS.map((v) => ({ id: v, label: v }))}
+      onChange={on ? (v) => on({ type: "view", view: v }) : undefined}
       style={ringFor(cue, "views")}
     />
   );
 
-  // the tour's hand-off: C-35 flies from the Ready column to the MEP tab
-  const flyBox = fly !== undefined && fly > 0 && fly < 1 ? (() => {
-    const a = BOARDS_BOXES.handoff;
-    const b = BOARDS_BOXES["tab-mep"];
-    const t = 1 - Math.pow(1 - fly, 3);
-    const w = a.w + (b.w + 40 - a.w) * t;
-    const h = a.h + (40 - a.h) * t;
-    return { x: a.x + (b.x - 20 - a.x) * t - 224, y: a.y + (b.y - 4 - a.y) * t - 84, w, h, o: fly > 0.85 ? (1 - fly) / 0.15 : 1 };
-  })() : null;
+  // the tour's hand-off: C-35 flies from the Ready column to the MEP tab and shrinks to a pill under it
+  const flyBox =
+    fly !== undefined && fly > 0 && fly < 1
+      ? (() => {
+          const a = BOARDS_BOXES.handoff;
+          const b = BOARDS_BOXES["tab-mep"];
+          const t = 1 - Math.pow(1 - fly, 3);
+          const w1 = 132;
+          const h1 = 30;
+          const x1 = b.x + b.w / 2 - w1 / 2;
+          const y1 = b.y + b.h + 4;
+          return { x: a.x + (x1 - a.x) * t - 224, y: a.y + (y1 - a.y) * t - 84, w: a.w + (w1 - a.w) * t, h: a.h + (h1 - a.h) * t, o: fly > 0.85 ? (1 - fly) / 0.15 : 1 };
+        })()
+      : null;
+
+  const liftOk = s.lift ? allowed(s, s.lift, s.over ?? "") : true;
+  const linkCard = Object.values(CARDS).find((x) => x.linkedTo);
+  const linkTo = linkCard?.linkedTo ? CARDS[linkCard.linkedTo] : undefined;
 
   return (
     <>
       <TopBar kicker={`${P101.id} · ${P101.name} · ${BOARD_TOTAL} cards on ${BOARDS.length} team boards`} title="Team boards" user={JITHIN.name} actions={views} search="Search cards" newLabel={null} />
-      <Page className={c.boards}>
+      <div className={cx(kitStyles.page, c.boards)} data-box="page">
         <div className={c.toolbar}>
-          <Tabs
-            label="Team boards"
-            id="tabs"
-            value={s.tab}
-            items={BOARDS.map((b) => ({ id: b.id, label: b.label, count: counts[b.id] }))}
-            onChange={on ? (tab) => on({ type: "tab", tab }) : undefined}
-            style={ringFor(cue, "tabs")}
-          />
+          <BoardTabs value={s.tab} counts={counts} onChange={on ? (tab) => on({ type: "tab", tab }) : undefined} cue={cue} />
           <div className={c.toolRight}>
             <Meta icon={Link2}>{linked} linked</Meta>
-            <Meta icon={Repeat}>{repeats} repeats</Meta>
+            <Meta icon={Repeat}>{repeats} repeating</Meta>
             <Meta icon={Ban}>{blocked} blocked</Meta>
             <span className={c.sep} aria-hidden />
-            <AvatarStack names={leads} size={24} max={5} />
+            {lead && (
+              <span className={c.lead}>
+                <Avatar name={lead.name} size={24} />
+                <span>
+                  Lead <b>{lead.name}</b>
+                </span>
+              </span>
+            )}
             <span className={kitStyles.srOnly}>{total} cards in all</span>
           </div>
         </div>
 
-        <div className={c.board} data-board="" data-box="board" style={ringFor(cue, "board")}>
-          {cols.map((col, ci) => {
-            const ids = cardsIn(s, s.tab, col.id);
-            const shown = ids.slice(0, MAX_SHOWN);
-            const more = ids.length - shown.length;
-            const home = s.lift ? placeOf(s, s.lift) : undefined;
-            const drop = !!s.lift && s.over === col.id && home?.col !== col.id;
-            return (
-              <KanbanColumn
-                key={col.id}
-                title={col.label}
-                count={ids.length}
-                tone={col.tone}
-                total={col.id === "ready" && nextTeam(s.tab) ? <span className={c.colHint}>Hand-off</span> : undefined}
-                drop={drop}
-                className={c.col}
-                id={`col-${col.id}`}
-                style={{ ...rise(p, 0.04 * ci), ...ringFor(cue, `col-${col.id}`) }}
-              >
-                {shown.map((id) => {
-                  const lifted = s.lift === id;
-                  const boxId = id === HANDOFF.card ? (s.tab === "civil" ? "handoff" : "arrived") : CARDS[id]?.linkedTo ? "linked" : CARDS[id]?.showToClient ? "client" : undefined;
-                  const style: CSSProperties = {
-                    ...(lifted ? { transform: `translate(${u(s.dx)}, ${u(s.dy)})` } : null),
-                    ...(boxId ? ringFor(cue, boxId) : null),
-                    ...(fly !== undefined && fly > 0 && fly < 1 && id === HANDOFF.card ? { opacity: 0.25 } : null),
-                  };
-                  const label = `${id}, ${CARDS[id].title}. ${on ? "Drag, or use the arrow keys, to move it to another column." : ""}`;
-                  return on ? (
-                    <div
-                      key={id}
-                      className={cx(c.cw, lifted && c.cwLift, s.fresh === id && c.cwFresh)}
-                      style={style}
-                      data-box={boxId}
-                      tabIndex={0}
-                      role="button"
-                      aria-label={label}
-                      onPointerDown={(e) => startDrag(e, id)}
-                      onKeyDown={(e) => keyMove(e, id, ci)}
-                    >
-                      <CardView id={id} board={s.tab} col={col.id} s={s} on={on} cue={cue} />
-                    </div>
-                  ) : (
-                    <div key={id} className={cx(c.cw, s.fresh === id && c.cwFresh)} style={style} data-box={boxId}>
-                      <CardView id={id} board={s.tab} col={col.id} s={s} cue={cue} />
-                    </div>
-                  );
-                })}
-                {more > 0 && <p className={c.more}>{more} more</p>}
-                {ids.length === 0 && <p className={c.empty}>{col.id === "commissioning" ? "Move a card here when its second fix is done." : "Move a card here when it is done."}</p>}
-              </KanbanColumn>
-            );
-          })}
-        </div>
+        {view === "List" ? (
+          <ListView s={s} cue={cue} />
+        ) : view === "Calendar" ? (
+          <CalendarView s={s} cue={cue} />
+        ) : view === "Gantt" ? (
+          <GanttView s={s} cue={cue} />
+        ) : (
+          <div className={c.board} data-board="" data-box="board" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`, ...ringFor(cue, "board") }}>
+            {cols.map((col, ci) => {
+              const ids = cardsIn(s, s.tab, col.id);
+              const opened = s.open === col.id;
+              // show what fits; the rest sit behind "N more" (a button in the viewer that opens the column)
+              let used = 0;
+              let fits = 0;
+              for (const id of ids) {
+                const h = cardParts(id, s.tab, col.id, s, colW).est + (fits ? 8 : 0);
+                if (used + h > COL_BODY_H - (fits + 1 < ids.length ? 34 : 0)) break;
+                used += h;
+                fits++;
+              }
+              const shown = opened ? ids : ids.slice(0, Math.max(1, fits));
+              const more = ids.length - shown.length;
+              const home = s.lift ? placeOf(s, s.lift) : undefined;
+              const over = !!s.lift && s.over === col.id && home?.col !== col.id;
+              return (
+                <KanbanColumn
+                  key={col.id}
+                  title={col.label}
+                  count={ids.length}
+                  tone={col.tone}
+                  drop={over && liftOk}
+                  className={cx(c.col, over && !liftOk && c.colNo, opened && c.colOpen)}
+                  id={`col-${col.id}`}
+                  style={{ ...rise(p, 0.04 * ci), ...ringFor(cue, `col-${col.id}`) }}
+                >
+                  {shown.map((id) => {
+                    const lifted = s.lift === id;
+                    const boxId = id === HANDOFF.card ? (s.tab === "civil" ? "handoff" : "arrived") : CARDS[id]?.linkedTo ? "linked" : CARDS[id]?.showToClient ? "client" : undefined;
+                    const style: CSSProperties = {
+                      ...(lifted ? { transform: `translate(${u(s.dx)}, ${u(s.dy)})` } : null),
+                      ...(boxId ? ringFor(cue, boxId) : null),
+                      ...(fly !== undefined && fly > 0 && fly < 1 && id === HANDOFF.card ? { opacity: 0.25 } : null),
+                    };
+                    return on ? (
+                      <div
+                        key={id}
+                        className={cx(c.cw, c.cwLive, lifted && c.cwLift, s.fresh === id && c.cwFresh)}
+                        style={style}
+                        data-box={boxId}
+                        data-drag=""
+                        data-est={Math.round(cardParts(id, s.tab, col.id, s, colW).est)}
+                        tabIndex={0}
+                        role="group"
+                        aria-roledescription="card"
+                        aria-label={`${id}, ${CARDS[id].title}. Drag, or use the arrow keys, to move it to another column.`}
+                        onPointerDown={(e) => startDrag(e, id)}
+                        onKeyDown={(e) => keyMove(e, id, ci)}
+                      >
+                        <CardView id={id} board={s.tab} col={col.id} s={s} colW={colW} on={on} cue={cue} />
+                      </div>
+                    ) : (
+                      <div key={id} className={cx(c.cw, s.fresh === id && c.cwFresh)} style={style} data-box={boxId}>
+                        <CardView id={id} board={s.tab} col={col.id} s={s} colW={colW} cue={cue} />
+                      </div>
+                    );
+                  })}
+                  {(more > 0 || opened) &&
+                    (on ? (
+                      <button type="button" className={c.more} onClick={() => on({ type: "more", col: col.id })} aria-expanded={opened}>
+                        <ChevronDown aria-hidden strokeWidth={2} style={opened ? { transform: "rotate(180deg)" } : undefined} />
+                        {opened ? "Show fewer" : `${more} more`}
+                      </button>
+                    ) : (
+                      more > 0 && (
+                        <span className={c.more}>
+                          <ChevronDown aria-hidden strokeWidth={2} />
+                          {more} more
+                        </span>
+                      )
+                    ))}
+                  {ids.length === 0 && <p className={c.empty}>{col.id === "commissioning" ? "Move a card here when its second fix is done." : "Move a card here when it is done."}</p>}
+                </KanbanColumn>
+              );
+            })}
+          </div>
+        )}
 
         {flyBox && (
           <div className={c.fly} style={{ left: u(flyBox.x), top: u(flyBox.y), width: u(flyBox.w), height: u(flyBox.h), opacity: flyBox.o }} aria-hidden>
             <ArrowRight strokeWidth={2} />
+            <b>{HANDOFF.card}</b>
             <span>{CARDS[HANDOFF.card].title}</span>
           </div>
         )}
@@ -1197,26 +1704,22 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
             </span>
             <div>
               <b>{s.note}</b>
-              {(() => {
-                const k = Object.values(CARDS).find((x) => x.linkedTo);
-                const t = k?.linkedTo ? CARDS[k.linkedTo] : undefined;
-                return k && t ? (
-                  <span>
-                    {k.id} starts after {t.id}, {t.title} ({BOARDS.find((b) => b.id === HOME[t.id].board)?.label}, due {t.due})
-                  </span>
-                ) : null;
-              })()}
+              {linkCard && linkTo && (
+                <span>
+                  {linkCard.id} starts after {linkTo.id}, {linkTo.title} ({BOARDS.find((b) => b.id === HOME[linkTo.id].board)?.label}, due {linkTo.due})
+                </span>
+              )}
             </div>
-            <IconBtn icon={X} label="Close" kind="ghost" onClick={on ? () => on({ type: "dismiss" }) : undefined} style={{ width: u(26), height: u(26) }} />
+            <IconBtn icon={X} label="Close" kind="ghost" onClick={on ? () => on({ type: "dismiss" }) : undefined} style={{ width: u(28), height: u(28) }} />
           </div>
         )}
 
-        <Toast show={!!s.toast && !s.note}>
+        <ScreenToast show={!!s.toast && !s.note} cue={cue}>
           <BadgeCheck aria-hidden strokeWidth={2} />
           {s.toast}
           {s.toast && s.fresh === HANDOFF.card && <span className={c.toastRule}>{HANDOFF.rule}</span>}
-        </Toast>
-      </Page>
+        </ScreenToast>
+      </div>
     </>
   );
 }

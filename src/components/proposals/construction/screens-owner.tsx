@@ -6,8 +6,13 @@
  *
  * Pure and server-safe: no hooks, no clock, no randomness. The viewer passes `s` and `on`; print, the hero and the
  * tour pass neither, and every control is then inert. `go` in a state is a request to the viewer to open another
- * screen (a project card opens the schedule; a "What I looked up" link opens its report); the screen only shows a
- * toast for it, so it reads the same without a viewer.
+ * screen (a project card opens the schedule; a money tile opens Accounts; a "What I looked up" link opens its
+ * report); the screen only shows an "Opening ..." toast for it, and the viewer clears it ("settle") once it has
+ * moved, so it reads the same without a viewer.
+ *
+ * Add-ons on these screens carry the kit's AddOn tag: the second company (the Dubai LLC: the switch's Dubai item,
+ * P-104, the Dubai money, Dubai's labour), the Gulf payroll pack (the WPS salary file), Ask Lintora itself, and the
+ * pay link in the AR-13 reminder (online payments).
  */
 import type { KeyboardEvent, ReactNode } from "react";
 import {
@@ -29,13 +34,11 @@ import {
   Search,
   Send,
   ShieldCheck,
-  Sparkles,
   Truck,
   UserRound,
   X,
 } from "lucide-react";
 import {
-  AGEING,
   ALERTS,
   APPROVALS,
   ASK_ANSWERS,
@@ -49,44 +52,54 @@ import {
   COMPANIES,
   COMPANY,
   COMPANY_UAE,
+  DRAFT_PHOTOS,
   DUBAI,
+  DUBAI_STAFF,
+  DUBAI_WORKERS,
   DUBAI_WORKFORCE,
   FOLLOW,
   FOLLOW_LABEL,
   FOLLOW_UPS,
   FRAME_OVERRUN,
+  HIRE_BILLS,
   LABOUR_TODAY,
   OWED,
   PAYABLES_WEEK,
-  PORTAL,
+  PO_1187,
   PREVIEWS,
   PRODUCT,
   PROJECTS,
   PROJECT_ORDER,
+  QUOTE_PICK,
+  RA05,
   RECEIVABLES,
-  RULES,
   RECEIVED_OCT,
-  SITE_REPORT,
+  RULES,
   STAFF,
   STARTING_SOON,
   TODAY,
   TODAY_TILES,
   VILLA,
   VILLA_PACKAGES,
+  VISA_WINDOW_DAYS,
+  type Alert,
   type Approval,
   type AskChip,
+  type CompanyId,
   type FollowTab,
   type FollowUp,
   type Health,
   type ProjectId,
   type ScreenId,
 } from "./data";
-import { Avatar, CameraFeed, ProjectThumb } from "./art";
-import { countUp, easeOutCubic, inr, inrShort, span, western } from "./format";
+import { Avatar, ProjectThumb, type ProjectKind } from "./art";
+import { countUp, easeOutCubic, inr, money, span, western } from "./format";
 import {
+  AddOn,
   Btn,
   Card,
   Chip,
+  Count,
   IconBtn,
   Page,
   Progress,
@@ -158,6 +171,10 @@ const YEAR = TODAY.iso.slice(0, 4);
 const HEALTH_WORD: Record<Health, string> = { green: "on track", amber: "watch", red: "act now" };
 const HEALTH_TONE: Record<Health, Tone> = { green: "green", amber: "amber", red: "red" };
 const aed = (n: number) => western(n);
+/** AED in a table: two decimals, the sign in front ("−33,600.00") */
+const aed2 = (n: number) => `${n < 0 ? "−" : ""}${western(Math.abs(n), 2)}`;
+/** A deduction in rupees: "−₹11,824" */
+const minusInr = (n: number) => `−${inr(n)}`;
 /** Enter or Space presses an element that acts as a button */
 const press = (fn: () => void) => (e: KeyboardEvent) => {
   if (e.key === "Enter" || e.key === " ") {
@@ -165,6 +182,9 @@ const press = (fn: () => void) => (e: KeyboardEvent) => {
     fn();
   }
 };
+/** The props that make a drawn element a button in the viewer (and leave it inert without `on`) */
+const pressable = (fn: (() => void) | undefined, label: string) =>
+  fn ? { role: "button" as const, tabIndex: 0, "aria-label": label, onClick: fn, onKeyDown: press(fn) } : {};
 
 /** A figure with its currency: ₹ in the number, AED as a small prefix */
 function Fig({ n, cur, p = 1, className }: { n: number; cur: "INR" | "AED"; p?: number; className?: string }) {
@@ -183,6 +203,11 @@ function Fig({ n, cur, p = 1, className }: { n: number; cur: "INR" | "AED"; p?: 
   );
 }
 
+/** The page's own box (the tour's "page" target), drawn as nothing */
+function PageBox() {
+  return <i className={o.pageBox} data-box="page" aria-hidden />;
+}
+
 /* ═══════════════════════════════ 1. Today ═══════════════════════════════ */
 
 export type Company = "india" | "dubai" | "group";
@@ -198,6 +223,7 @@ export type TodayState = {
   /** the approval whose sheet is open */
   sheet: string | null;
   approved: readonly string[];
+  /** the "Opening ..." line while the viewer moves to another screen */
   toast: string | null;
   go: Go | null;
 };
@@ -215,34 +241,43 @@ export type TodayAction =
 
 export const TODAY_DEFAULT: TodayState = { company: "group", filter: null, done: [], acted: [], sheet: null, approved: [], toast: null, go: null };
 
-/** What approving says: a change order goes on to the client (it feeds the client portal, screen 16) */
-const approvedText = (id: string) => (id === "CO-03" ? `Sent to ${FAISAL.name} for approval` : `${id} approved`);
+/** Screen 4 draws P-101's schedule; the other cards say so as they open it */
+const SCHEDULE_PROJECT: ProjectId = "P-101";
 
 export function todayReduce(s: TodayState, a: TodayAction): TodayState {
   switch (a.type) {
     case "company":
-      return a.company === s.company ? s : { ...s, company: a.company, toast: null, go: null };
+      return a.company === s.company ? s : { ...s, company: a.company, sheet: null, toast: null, go: null };
     case "filter":
-      return { ...s, filter: s.filter === a.tab ? null : a.tab };
+      return { ...s, filter: s.filter === a.tab ? null : a.tab, toast: null, go: null };
     case "done":
-      return { ...s, done: s.done.includes(a.id) ? s.done.filter((x) => x !== a.id) : [...s.done, a.id], toast: null };
+      return { ...s, done: s.done.includes(a.id) ? s.done.filter((x) => x !== a.id) : [...s.done, a.id], toast: null, go: null };
     case "act":
       return s.acted.includes(a.id) ? s : { ...s, acted: [...s.acted, a.id] };
     case "sheet":
-      // opening a sheet clears the toast; closing it shows the approval's toast, if any
-      return { ...s, sheet: a.id, toast: a.id ? null : s.toast, go: null };
+      return { ...s, sheet: a.id, toast: null, go: null };
     case "approve":
-      return s.approved.includes(a.id) ? s : { ...s, approved: [...s.approved, a.id], toast: approvedText(a.id) };
+      // the sheet itself says what happened (a green line on top); the row then carries the result
+      return s.approved.includes(a.id) ? s : { ...s, approved: [...s.approved, a.id] };
     case "open":
-      return { ...s, sheet: null, go: { screen: "schedule", ref: a.project }, toast: `Opening the schedule for ${a.project}` };
+      return {
+        ...s,
+        sheet: null,
+        go: { screen: "schedule", ref: a.project },
+        toast: a.project === SCHEDULE_PROJECT ? `Opening the schedule for ${a.project}` : `Opening Schedule (the sample shows ${SCHEDULE_PROJECT})`,
+      };
     case "go":
       return { ...s, sheet: null, go: { screen: a.screen, ref: a.ref }, toast: `Opening ${SCREEN_NAME[a.screen]}` };
     case "settle":
-      return s.go ? { ...s, go: null, toast: null } : s;
+      return s.go || s.toast ? { ...s, go: null, toast: null } : s;
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (checked against the DOM on /dev/cx-owner) */
+/**
+ * Camera targets on the 1280 x 760 canvas, for the default (Group) view unless noted (checked against the DOM on
+ * /dev/cx-owner). India view: P-101 to P-103, then `soon`. Dubai view: P-104 is the first card (x 224), then `wps`
+ * and `crew`; its own bottom row is `ipc`, `advance` and `dubaiToday`.
+ */
 export const TODAY_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
   switch: { x: 573, y: 27, w: 245, h: 34 },
@@ -252,15 +287,15 @@ export const TODAY_BOXES: Record<string, Box> = {
   "p-P-102": { x: 487, y: 116, w: 251, h: 172 },
   "p-P-103": { x: 750, y: 116, w: 251, h: 172 },
   "p-P-104": { x: 1013, y: 116, w: 251, h: 172 },
-  /** company India: the 4th card; company Dubai: P-104 is the 1st card, then these */
   soon: { x: 1013, y: 116, w: 251, h: 172 },
   wps: { x: 487, y: 116, w: 514, h: 172 },
   crew: { x: 1013, y: 116, w: 251, h: 172 },
   money: { x: 224, y: 300, w: 1040, h: 82 },
-  received: { x: 224, y: 300, w: 214, h: 82 },
-  receive: { x: 450, y: 300, w: 240, h: 82 },
-  pay: { x: 702, y: 300, w: 206, h: 82 },
-  cash: { x: 920, y: 300, w: 344, h: 82 },
+  received: { x: 224, y: 300, w: 187, h: 82 },
+  receive: { x: 423, y: 300, w: 212, h: 82 },
+  pay: { x: 647, y: 300, w: 170, h: 82 },
+  cash: { x: 829, y: 300, w: 245, h: 82 },
+  dubai: { x: 1086, y: 300, w: 178, h: 82 },
   followUps: { x: 224, y: 394, w: 376, h: 354 },
   "f-f1": { x: 242, y: 486, w: 340, h: 40 },
   "f-f2": { x: 242, y: 526, w: 340, h: 40 },
@@ -268,10 +303,22 @@ export const TODAY_BOXES: Record<string, Box> = {
   "ap-CO-03": { x: 630, y: 532, w: 280, h: 38 },
   alerts: { x: 940, y: 394, w: 324, h: 354 },
   "al-pour": { x: 958, y: 456, w: 288, h: 44 },
+  ipc: { x: 224, y: 394, w: 376, h: 354 },
+  advance: { x: 612, y: 394, w: 316, h: 354 },
+  dubaiToday: { x: 940, y: 394, w: 324, h: 354 },
   /** with `sheet` set */
   sheet: { x: 844, y: 84, w: 420, h: 664 },
   approveBtn: { x: 1006, y: 694, w: 236, h: 36 },
 };
+
+/* ———————————————— Today: which company a row belongs to ———————————————— */
+
+const DUBAI_LABEL = COMPANIES.find((x) => x.id === "dubai")!.label;
+/** An alert is the Dubai company's when it is filed under Dubai; the rest are the India company's */
+const alertCompany = (a: Alert): CompanyId => (a.where === DUBAI_LABEL ? "dubai" : "india");
+const inView = (company: Company, of: CompanyId) => company === "group" || company === of;
+/** A local thumbnail where two projects would share one (P-104's office is in a tower, P-103's is an apartment) */
+const THUMB: Partial<Record<ProjectId, ProjectKind>> = { "P-104": "tower" };
 
 /* ———————————————— Today: pieces ———————————————— */
 
@@ -292,26 +339,25 @@ function Fact({ label, health, children }: { label: string; health: Health; chil
 
 function ProjectCard({ id, i, p, s, on, cue }: { id: ProjectId; i: number; p: number; s: TodayState; on?: (a: TodayAction) => void; cue?: ScreenProps["cue"] }) {
   const pr = PROJECTS[id];
-  const live = !!on;
   const open = on ? () => on({ type: "open", project: id }) : undefined;
+  const [dueWord, ...dueRest] = pr.collect.label.split(" ");
   return (
     <article
-      className={cx(kitStyles.card, o.proj, live && o.projLive, s.go?.ref === id && o.projOn)}
+      className={cx(kitStyles.card, o.proj, open && o.live, s.go?.ref === id && o.projOn)}
       data-box={`p-${id}`}
-      role={live ? "button" : undefined}
-      tabIndex={live ? 0 : undefined}
-      aria-label={live ? `${id} ${pr.name}: open the schedule` : undefined}
-      onClick={open}
-      onKeyDown={open ? press(open) : undefined}
+      {...pressable(open, `${id} ${pr.name}: open the schedule`)}
       style={{ ...rise(p, 0.03 * i), ...ringFor(cue, `p-${id}`) }}
     >
       <div className={o.projTop}>
-        <ProjectThumb kind={pr.kind} w={36} h={36} radius={9} />
+        <ProjectThumb kind={THUMB[id] ?? pr.kind} w={36} h={36} radius={9} />
         <div className={o.projName}>
           <span className={o.projCode}>
             {id} · {pr.place}
           </span>
-          <b className={o.projTitle}>{pr.name.split(", ")[0]}</b>
+          <span className={o.projTitleRow}>
+            <b className={o.projTitle}>{pr.name.split(", ")[0]}</b>
+            {pr.company === "dubai" && <AddOn />}
+          </span>
         </div>
       </div>
       <div className={o.projBar}>
@@ -333,9 +379,9 @@ function ProjectCard({ id, i, p, s, on, cue }: { id: ProjectId; i: number; p: nu
         <div className={o.fact}>
           <span className={o.factLabel}>
             <CalendarClock aria-hidden strokeWidth={2} />
-            {pr.collect.label.slice(0, pr.collect.label.indexOf(" "))}
+            {dueWord}
           </span>
-          <span className={o.factValue}>{pr.collect.label.slice(pr.collect.label.indexOf(" ") + 1)}</span>
+          <span className={o.factValue}>{dueRest.join(" ")}</span>
         </div>
       </div>
     </article>
@@ -359,7 +405,7 @@ function SoonCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
               Starts {x.start} · {inr(x.value)}
             </span>
             <span>
-              Advance {inr(x.advance)} {x.advanceNote.startsWith("Received") ? "received" : x.advanceNote.toLowerCase()}
+              Advance {inr(x.advance)}, {x.advanceNote.toLowerCase()}
             </span>
           </li>
         ))}
@@ -373,34 +419,28 @@ function WpsCard({ p, on, cue }: { p: number; on?: (a: TodayAction) => void; cue
   return (
     <Card className={cx(o.proj, o.span2)} id="wps" style={{ ...rise(p, 0.03), ...ringFor(cue, "wps") }}>
       <div className={o.miniHead}>
-        <span className={o.miniTitle} style={{ display: "inline-flex", alignItems: "center", gap: "calc(var(--cku) * 10)" }}>
-          {w.month} salary file (WPS)
+        <span className={o.miniTitleRow}>
+          <span className={o.miniTitle}>{w.month} salary file (WPS)</span>
           <Chip tone="amber">Due {w.due}</Chip>
-          <span className={o.addTag} title="The UAE payroll pack is an add-on">
-            Add-on
-          </span>
+          <AddOn />
         </span>
         <Btn kind="primary" small icon={FileText} onClick={on ? () => on({ type: "go", screen: "workforce", ref: "wps" }) : undefined}>
           Open the file
         </Btn>
       </div>
-      <div>
-        <div>
-          <Fig n={w.amount} cur="AED" p={p} className={o.wpsFig} />
-          <div className={o.wpsLines}>
-            <span className={o.tickLine}>
-              <CircleCheck aria-hidden strokeWidth={2} />
-              <b>
-                {w.checked} of {w.of}
-              </b>
-              workers have a labour card number and an IBAN or salary card
-            </span>
-            <span className={o.tickLine}>
-              <CalendarClock aria-hidden strokeWidth={2} style={{ color: TONES.amber.dot }} />
-              Bank cut-off <b>{w.cutOff}</b>
-            </span>
-          </div>
-        </div>
+      <Fig n={w.amount} cur="AED" p={p} className={o.wpsFig} />
+      <div className={o.wpsLines}>
+        <span className={o.tickLine}>
+          <CircleCheck aria-hidden strokeWidth={2} />
+          <b>
+            {w.checked} of {w.of}
+          </b>
+          workers have a labour card number and an IBAN or salary card
+        </span>
+        <span className={o.tickLine}>
+          <CalendarClock aria-hidden strokeWidth={2} style={{ color: TONES.amber.dot }} />
+          Bank cut-off <b>{w.cutOff}</b>
+        </span>
       </div>
       <p className={o.rule}>
         <Info aria-hidden strokeWidth={2} />
@@ -409,6 +449,8 @@ function WpsCard({ p, on, cue }: { p: number; on?: (a: TodayAction) => void; cue
     </Card>
   );
 }
+
+const WORKER_ROLE: Record<string, string> = Object.fromEntries(Object.values(DUBAI_WORKERS).map((w) => [w.name, w.role]));
 
 function CrewCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
   return (
@@ -420,17 +462,15 @@ function CrewCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
           <small> of {DUBAI_WORKFORCE.roster}</small>
         </span>
       </div>
-      <p className={o.factLabel} style={{ marginBottom: "calc(var(--cku) * 4)" }}>
-        Visas ending in the next 60 days
-      </p>
+      <p className={o.miniLabel}>Visas ending in the next {VISA_WINDOW_DAYS} days</p>
       <ul className={o.visaList}>
         {DUBAI_WORKFORCE.visas.map((v) => (
           <li key={v.who}>
             <span>
-              <Avatar name={v.who} size={20} />
-              {v.who}
+              <b>{v.who}</b>
+              {WORKER_ROLE[v.who]}
             </span>
-            <b>{v.ends}</b>
+            <span className={o.visaDate}>{v.ends}</span>
           </li>
         ))}
       </ul>
@@ -439,7 +479,7 @@ function CrewCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
 }
 
 /** The 8-week cash line: today, then each week's closing balance; the lowest week is marked */
-function CashLine({ p, w = 150, h = 66 }: { p: number; w?: number; h?: number }) {
+function CashLine({ p, w = 132, h = 60 }: { p: number; w?: number; h?: number }) {
   const vals = [CASH_TODAY, ...CASH_WEEKS.map((x) => x.closing)];
   const max = Math.max(...vals) * 1.06;
   const min = Math.min(...vals) * 0.8;
@@ -453,7 +493,7 @@ function CashLine({ p, w = 150, h = 66 }: { p: number; w?: number; h?: number })
   const draw = easeOutCubic(span(p, 0.15, 0.9));
   const low = pts[CASH_LOW.week];
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: `calc(var(--cku) * ${w})`, height: `calc(var(--cku) * ${h})`, display: "block" }} role="img" aria-label={`Cash and bank for the next 8 weeks, lowest ${inr(CASH_LOW.closing)} in week ${CASH_LOW.week} (sample)`}>
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: `calc(var(--cku) * ${w})`, height: `calc(var(--cku) * ${h})`, display: "block" }} role="img" aria-label={`Cash and bank for the next ${CASH_WEEKS.length} weeks, lowest ${inr(CASH_LOW.closing)} in week ${CASH_LOW.week} (sample)`}>
       <line x1={padX} x2={w - padX} y1={bottom} y2={bottom} stroke="#E7E4DE" strokeWidth="1" />
       <path d={`${d} L${X(vals.length - 1)} ${bottom} L${X(0)} ${bottom}Z`} fill="#2457D6" opacity={0.08 * draw} />
       <path d={d} fill="none" stroke="#2457D6" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - draw} />
@@ -464,63 +504,94 @@ function CashLine({ p, w = 150, h = 66 }: { p: number; w?: number; h?: number })
         </>
       )}
       <circle cx={pts[0][0]} cy={pts[0][1]} r="3" fill="#2457D6" />
-      <text x={X(0)} y={h - 4} fontSize="11" fill="#5B6270">
-        Now
-      </text>
-      <text x={low[0]} y={h - 4} fontSize="11" fill={TONES.amber.ink} fontWeight="600" textAnchor="middle">
+      {w >= 120 && (
+        <text x={0} y={h - 3} fontSize="11" fill="#5B6270">
+          Now
+        </text>
+      )}
+      <text x={low[0]} y={h - 3} fontSize="11" fill={TONES.amber.ink} fontWeight="600" textAnchor="middle">
         Wk {CASH_LOW.week}
       </text>
-      <text x={w - padX} y={h - 4} fontSize="11" fill="#5B6270" textAnchor="end">
+      <text x={w} y={h - 3} fontSize="11" fill="#5B6270" textAnchor="end">
         Wk {CASH_WEEKS.length}
       </text>
     </svg>
   );
 }
 
-function Tile({ id, label, tag, children, className, p, at, cue }: { id: string; label: string; tag: string; children: ReactNode; className?: string; p: number; at: number; cue?: ScreenProps["cue"] }) {
+/** A money tile: the company first, the label, then the figure and its line; in the viewer it opens what made it */
+function Tile({
+  id,
+  label,
+  tag,
+  addOn,
+  go,
+  on,
+  children,
+  className,
+  p,
+  at,
+  cue,
+}: {
+  id: string;
+  /** none for Dubai's own tile in Group, whose line says what it is */
+  label?: string;
+  tag: string;
+  addOn?: boolean;
+  go: ScreenId;
+  on?: (a: TodayAction) => void;
+  children: ReactNode;
+  className?: string;
+  p: number;
+  at: number;
+  cue?: ScreenProps["cue"];
+}) {
+  const open = on ? () => on({ type: "go", screen: go, ref: id }) : undefined;
   return (
-    <section className={cx(kitStyles.card, o.tile, className)} data-box={id} style={{ ...rise(p, at), ...ringFor(cue, id) }}>
+    <section className={cx(kitStyles.card, o.tile, open && o.live, className)} data-box={id} {...pressable(open, `${tag}${label ? `, ${label}` : ""}: open in ${SCREEN_NAME[go]}`)} style={{ ...rise(p, at), ...ringFor(cue, id) }}>
       <div className={o.tileTop}>
-        <span className={o.tileLabel}>{label}</span>
         <span className={o.tag}>{tag}</span>
+        {label && <span className={o.tileLabel}>{label}</span>}
+        {addOn && (
+          <span className={o.push}>
+            <AddOn />
+          </span>
+        )}
       </div>
       {children}
     </section>
   );
 }
 
-const AGE_COLOR = [TONES.blue.solid, TONES.amber.solid, TONES.orange.solid, TONES.red.solid];
-
-function MoneyRow({ company, p, cue }: { company: Company; p: number; cue?: ScreenProps["cue"] }) {
+function MoneyRow({ company, p, on, cue }: { company: Company; p: number; on?: (a: TodayAction) => void; cue?: ScreenProps["cue"] }) {
   if (company === "dubai") {
-    const tag = "Dubai";
+    const tag = DUBAI_LABEL;
     return (
       <div className={o.moneyRow} data-box="money" style={ringFor(cue, "money")}>
-        <Tile id="received" label="Contract" tag={tag} p={p} at={0.12} cue={cue}>
+        <Tile id="received" label="Contract" tag={tag} go="accounts" on={on} p={p} at={0.12} cue={cue}>
           <Fig n={DUBAI.contract} cur="AED" p={p} />
           <span className={o.tileSub}>Plus VAT {Math.round(DUBAI.vatRate * 100)}%, lump sum</span>
         </Tile>
-        <Tile id="receive" label="Value of work done" tag={tag} p={p} at={0.15} cue={cue}>
+        <Tile id="receive" label="Value of work done" tag={tag} go="accounts" on={on} p={p} at={0.15} cue={cue}>
           <Fig n={DUBAI.valueDone} cur="AED" p={p} />
           <span className={o.tileSub}>
-            <Progress value={DUBAI.done / 100} h={6} color={TONES.green.solid} style={{ width: "calc(var(--cku) * 64)" }} />
             <b>{DUBAI.done}% done</b> · {PROJECTS["P-104"].schedule.label}
           </span>
         </Tile>
-        <Tile id="pay" label="To collect" tag={tag} p={p} at={0.18} cue={cue}>
+        <Tile id="pay" label="To collect" tag={tag} go="accounts" on={on} p={p} at={0.18} cue={cue}>
           <Fig n={DUBAI.ipc01.total} cur="AED" p={p} />
           <span className={o.tileSub}>
             {DUBAI.ipc01.id}, due {DUBAI.ipc01.due}
           </span>
         </Tile>
-        <Tile id="cash" label="Cost to date" tag={tag} p={p} at={0.21} cue={cue} className={o.cashTile}>
-          <div className={o.cashLeft} style={{ gridRow: "2" }}>
+        <Tile id="cash" label="Cost to date" tag={tag} go="accounts" on={on} p={p} at={0.21} cue={cue} className={o.cashTile}>
+          <div className={o.cashLeft}>
             <Fig n={DUBAI.cost} cur="AED" p={p} />
             <span className={o.tileSub}>
               {DUBAI.usedPct}% of AED {aed(DUBAI.budget)}
             </span>
           </div>
-          <div className={o.vs} style={{ gridRow: "1 / span 2", gridColumn: "2" }}>
+          <div className={o.vs}>
             {[
               { label: "Work done", v: DUBAI.done, color: TONES.green.solid },
               { label: "Budget used", v: DUBAI.usedPct, color: TONES.blue.solid },
@@ -538,44 +609,52 @@ function MoneyRow({ company, p, cue }: { company: Company; p: number; cue?: Scre
       </div>
     );
   }
-  const tag = "India";
-  const ageTotal = AGEING.reduce((a, b) => a + b.amount, 0);
+  const group = company === "group";
+  const tag = COMPANIES.find((x) => x.id === "india")!.label;
+  const late = TODAY_TILES.pastThirty;
   return (
-    <div className={o.moneyRow} data-box="money" style={ringFor(cue, "money")}>
-      <Tile id="received" label="Received in October" tag={tag} p={p} at={0.12} cue={cue}>
+    <div className={cx(o.moneyRow, group && o.moneyRow5)} data-box="money" style={ringFor(cue, "money")}>
+      <Tile id="received" label={group ? "Received in Oct" : "Received in October"} tag={tag} go="accounts" on={on} p={p} at={0.12} cue={cue}>
         <Fig n={TODAY_TILES.receivedOct} cur="INR" p={p} />
-        <span className={o.tileSub}>{RECEIVED_OCT.rows.length} payments so far</span>
+        <span className={o.tileSub}>
+          {RECEIVED_OCT.rows.length} payments, {RECEIVED_OCT.period}
+        </span>
       </Tile>
-      <Tile id="receive" label={`Still to receive, ${TODAY_TILES.toReceiveBills} bills`} tag={tag} p={p} at={0.15} cue={cue}>
+      <Tile id="receive" label={`To receive, ${TODAY_TILES.toReceiveBills} bills`} tag={tag} go="accounts" on={on} p={p} at={0.15} cue={cue}>
         <Fig n={TODAY_TILES.toReceive} cur="INR" p={p} />
         <span className={o.tileSub}>
-          <span className={o.ageBar} role="img" aria-label="Money owed by age, from new to over 90 days">
-            {AGEING.map((a, i) => (
-              <i key={a.band} style={{ flex: a.amount / ageTotal, background: AGE_COLOR[i] }} />
-            ))}
+          <span className={o.ageBar} role="img" aria-label={`${inr(TODAY_TILES.toReceive - late)} up to 30 days old, ${inr(late)} past 30 days`}>
+            <i style={{ flex: TODAY_TILES.toReceive - late, background: TONES.blue.solid }} />
+            <i style={{ flex: late, background: TONES.red.dot }} />
           </span>
-          <span>
-            <b className={o.bad}>{inr(TODAY_TILES.pastThirty)}</b> past 30 days
+          <span className={o.late}>
+            <b>{inr(late)}</b> past 30 days
           </span>
         </span>
       </Tile>
-      <Tile id="pay" label="To pay this week" tag={tag} p={p} at={0.18} cue={cue}>
+      <Tile id="pay" label="To pay this week" tag={tag} go="accounts" on={on} p={p} at={0.18} cue={cue}>
         <Fig n={TODAY_TILES.payThisWeek} cur="INR" p={p} />
         <span className={o.tileSub}>
           {PAYABLES_WEEK.rows.length} payments by {PAYABLES_WEEK.to}
         </span>
       </Tile>
-      <Tile id="cash" label="Cash and bank today" tag={tag} p={p} at={0.21} cue={cue} className={o.cashTile}>
-        <div className={o.cashLeft} style={{ gridRow: "2" }}>
+      <Tile id="cash" label={group ? "Cash and bank" : "Cash and bank today"} tag={tag} go="accounts" on={on} p={p} at={0.21} cue={cue} className={o.cashTile}>
+        <div className={o.cashLeft}>
           <Fig n={TODAY_TILES.cash} cur="INR" p={p} />
           <span className={o.tileSub}>
-            Low in week {CASH_LOW.week}: <b style={{ color: TONES.amber.ink }}>{inrShort(TODAY_TILES.cashLow, 2)}</b>
+            Lowest <b style={{ color: TONES.amber.ink }}>{inr(TODAY_TILES.cashLow)}</b>
           </span>
         </div>
-        <div style={{ gridRow: "1 / span 2", gridColumn: "2", alignSelf: "end" }}>
-          <CashLine p={p} w={132} h={60} />
+        <div className={o.cashLine}>
+          <CashLine p={p} w={group ? 96 : 132} />
         </div>
       </Tile>
+      {group && (
+        <Tile id="dubai" tag={DUBAI_LABEL} addOn go="accounts" on={on} p={p} at={0.24} cue={cue}>
+          <Fig n={DUBAI.ipc01.total} cur="AED" p={p} />
+          <span className={o.tileSub}>To collect by {DUBAI.ipc01.due}</span>
+        </Tile>
+      )}
     </div>
   );
 }
@@ -583,6 +662,11 @@ function MoneyRow({ company, p, cue }: { company: Company; p: number; cue?: Scre
 const PERSON = /^[A-Z][a-z]+ [A-Z]\.$/;
 const FOLLOW_ICON: Record<FollowTab, typeof Truck> = { leads: UserRound, clients: FileText, suppliers: Truck, site: ClipboardList };
 const ACTED_TEXT: Record<FollowUp["action"], string> = { Call: `Called ${TODAY.time}`, WhatsApp: "Chat opened", Done: "Done" };
+/** A row's second line without the words its chip already says ("Estimate v2 sent Tue. Call today." → "Estimate v2 sent Tue.") */
+const whatLine = (f: FollowUp) => {
+  const tail = ` ${f.status}.`;
+  return f.what.toLowerCase().endsWith(tail.toLowerCase()) ? f.what.slice(0, -tail.length) : f.what;
+};
 
 function FollowRow({ f, s, on }: { f: FollowUp; s: TodayState; on?: (a: TodayAction) => void }) {
   const isDone = s.done.includes(f.id);
@@ -593,7 +677,7 @@ function FollowRow({ f, s, on }: { f: FollowUp; s: TodayState; on?: (a: TodayAct
   return (
     <li className={cx(o.fRow, isDone && o.fDone)} data-box={`f-${f.id}`}>
       {PERSON.test(f.who) ? (
-        <Avatar name={f.who} size={30} />
+        <Avatar name={f.who} size={32} />
       ) : (
         <span className={cx(o.alIcon, toneClass("slate"))} aria-hidden>
           <I strokeWidth={1.9} />
@@ -602,9 +686,11 @@ function FollowRow({ f, s, on }: { f: FollowUp; s: TodayState; on?: (a: TodayAct
       <span className={o.fText}>
         <span className={o.fLine}>
           <span className={o.fWho}>{f.who}</span>
-          <Chip tone={isDone ? "green" : acted ? "blue" : f.tone}>{isDone ? "Done" : acted ? ACTED_TEXT[f.action] : f.status}</Chip>
+          <Chip small tone={isDone ? "green" : acted ? "blue" : f.tone}>
+            {isDone ? "Done" : acted ? ACTED_TEXT[f.action] : f.status}
+          </Chip>
         </span>
-        <span className={o.fWhat}>{f.what}</span>
+        <span className={o.fWhat}>{whatLine(f)}</span>
       </span>
       <span className={o.fActs}>
         {on && !isDone ? (
@@ -612,17 +698,17 @@ function FollowRow({ f, s, on }: { f: FollowUp; s: TodayState; on?: (a: TodayAct
             <A aria-hidden strokeWidth={1.9} />
           </button>
         ) : (
-          <span className={cx(o.act, acted && o.actOn)} aria-hidden>
+          <span className={cx(o.act, acted && o.actOn, isDone && o.actOff)} aria-hidden>
             <A strokeWidth={1.9} />
           </span>
         )}
         {on ? (
           <button type="button" className={cx(o.tick, isDone && o.tickOn)} aria-pressed={isDone} aria-label={`Mark ${f.who} done`} title="Done" onClick={() => on({ type: "done", id: f.id })}>
-            <ShieldCheckTick />
+            <TickMark />
           </button>
         ) : (
           <span className={cx(o.tick, isDone && o.tickOn)} aria-hidden>
-            <ShieldCheckTick />
+            <TickMark />
           </span>
         )}
       </span>
@@ -631,7 +717,7 @@ function FollowRow({ f, s, on }: { f: FollowUp; s: TodayState; on?: (a: TodayAct
 }
 
 /** The Done tick's check mark */
-function ShieldCheckTick() {
+function TickMark() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden focusable={false}>
       <path d="M3.5 8.4 6.6 11.3 12.5 4.9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -649,9 +735,13 @@ function FollowCard({ s, on, p, cue }: { s: TodayState; on?: (a: TodayAction) =>
   return (
     <Card
       className={o.list}
-      title="Today's follow-ups"
-      sub={`${FOLLOW.total} today · ${done} done · ${left} left`}
-      action={more > 0 ? <Chip tone="slate" line dot={false}>{`${more} more in the full list`}</Chip> : undefined}
+      title={
+        <span className={o.titleRow}>
+          Today&apos;s follow-ups <Count n={FOLLOW.total} />
+        </span>
+      }
+      sub={`${done} done · ${left} left`}
+      action={more > 0 && !s.filter ? <span className={o.moreNote}>{`${more} more in the full list`}</span> : undefined}
       id="followUps"
       style={{ ...rise(p, 0.24), ...ringFor(cue, "followUps") }}
     >
@@ -680,28 +770,50 @@ function FollowCard({ s, on, p, cue }: { s: TodayState; on?: (a: TodayAction) =>
         ))}
       </ul>
       {s.filter && (
-        <p className={o.more}>
-          And {FOLLOW.doneBy[s.filter]} done earlier today
-        </p>
+        <div className={o.tabSum}>
+          <p className={o.tabSumTitle}>
+            {FOLLOW_LABEL[s.filter]} today: {FOLLOW.counts[s.filter]}
+          </p>
+          <ul>
+            {FOLLOW.parts[s.filter].map((x) => (
+              <li key={x.label}>
+                <span>{x.label}</span>
+                <b>{x.n}</b>
+              </li>
+            ))}
+          </ul>
+          <p className={o.tabSumDone}>
+            <CircleCheck aria-hidden strokeWidth={2} />
+            {FOLLOW.doneBy[s.filter]} done earlier today
+            {more > 0 && <span> · {more} more in the full list</span>}
+          </p>
+        </div>
       )}
     </Card>
   );
 }
 
-function approvalAmount(a: Approval): string {
+/** Bills, orders, changes and RA bills show their own number; the rest show what they are */
+const DOC_ID = /^(PO|RA|CO)-/;
+const approvalAmount = (a: Approval): string => {
   if (a.amount === undefined) return a.note;
   if (a.days) return `+${inr(a.amount)}, +${a.days} days`;
   return `${inr(a.amount)}${a.plusGst ? " + GST" : ""}`;
-}
+};
+const approvedWord = (a: Approval) => (a.screen === "client-portal" ? `Sent to ${FAISAL.name}` : "Approved");
 
 function ApprovalsCard({ s, on, p, cue }: { s: TodayState; on?: (a: TodayAction) => void; p: number; cue?: ScreenProps["cue"] }) {
   const waiting = APPROVALS.length - s.approved.length;
   return (
     <Card
       className={o.list}
-      title="Approvals"
-      sub={waiting ? `${waiting} waiting for you` : "Nothing waiting for you"}
-      action={<Chip tone={waiting ? "amber" : "green"}>{waiting ? `${waiting} to do` : "All done"}</Chip>}
+      title={
+        <span className={o.titleRow}>
+          Approvals <Count n={waiting} />
+        </span>
+      }
+      sub={waiting ? "Waiting for you" : "Nothing waiting for you"}
+      action={waiting ? undefined : <Chip tone="green">All done</Chip>}
       id="approvals"
       style={{ ...rise(p, 0.27), ...ringFor(cue, "approvals") }}
     >
@@ -713,12 +825,12 @@ function ApprovalsCard({ s, on, p, cue }: { s: TodayState; on?: (a: TodayAction)
               <span className={o.aBody}>
                 <span className={o.aTitle}>{a.title}</span>
                 <span className={o.aMeta}>
-                  <span>
-                    {a.id} · {a.by}
+                  <span className={o.aWho}>
+                    {DOC_ID.test(a.id) ? a.id : a.kind} · {a.by}
                   </span>
                   {ok ? (
-                    <Chip tone="green" style={{ height: "calc(var(--cku) * 18)" }}>
-                      {a.id === "CO-03" ? `Sent to ${FAISAL.name}` : "Approved"}
+                    <Chip small tone="green">
+                      {approvedWord(a)}
                     </Chip>
                   ) : (
                     <b>{approvalAmount(a)}</b>
@@ -745,49 +857,313 @@ function ApprovalsCard({ s, on, p, cue }: { s: TodayState; on?: (a: TodayAction)
   );
 }
 
-function AlertsCard({ on, p, cue }: { on?: (a: TodayAction) => void; p: number; cue?: ScreenProps["cue"] }) {
-  const red = ALERTS.filter((a) => a.tone === "red").length;
+function AlertRow({ a, on, cue }: { a: Alert; on?: (x: TodayAction) => void; cue?: ScreenProps["cue"] }) {
+  const I = navOf(SCREEN_NAV[a.screen]).icon;
+  const inner = (
+    <>
+      <span className={cx(o.alIcon, toneClass(a.tone))} aria-hidden>
+        <I strokeWidth={1.9} />
+      </span>
+      <span className={o.aBody}>
+        <span className={o.aTitle}>{a.title}</span>
+        <span className={o.aMeta}>
+          <span className={o.aWho}>
+            {a.where} · {SCREEN_NAME[a.screen]}
+          </span>
+          {/* the WPS salary file is the Gulf payroll pack, an add-on */}
+          {a.id === "wps" && <AddOn />}
+        </span>
+      </span>
+      <ChevronRight className={o.chev} aria-hidden strokeWidth={2} />
+    </>
+  );
   return (
-    <Card className={o.list} title="Alerts" sub="Both companies, as of now" action={<Chip tone="red">{red} urgent</Chip>} id="alerts" style={{ ...rise(p, 0.3), ...ringFor(cue, "alerts") }}>
+    <li data-box={`al-${a.id}`} title={a.text} style={ringFor(cue, `al-${a.id}`)}>
+      {on ? (
+        <button type="button" className={cx(o.aRow, o.alRow)} onClick={() => on({ type: "go", screen: a.screen, ref: a.id })} aria-label={`${a.title}. ${a.text}`}>
+          {inner}
+        </button>
+      ) : (
+        <div className={cx(o.aRow, o.alRow)}>{inner}</div>
+      )}
+    </li>
+  );
+}
+
+function AlertsCard({ company, on, p, cue }: { company: Company; on?: (a: TodayAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+  const rows = ALERTS.filter((a) => inView(company, alertCompany(a)));
+  const red = rows.filter((a) => a.tone === "red").length;
+  return (
+    <Card
+      className={o.list}
+      title={
+        <span className={o.titleRow}>
+          Alerts <Count n={rows.length} />
+        </span>
+      }
+      sub={company === "group" ? "Both companies, as of now" : `${COMPANY.name}, as of now`}
+      action={red ? <Chip tone="red">{red} urgent</Chip> : undefined}
+      id="alerts"
+      style={{ ...rise(p, 0.3), ...ringFor(cue, "alerts") }}
+    >
       <ul className={o.rows}>
-        {ALERTS.map((a) => {
-          const I = navOf(SCREEN_NAV[a.screen]).icon;
-          const inner = (
-            <>
-              <span className={cx(o.alIcon, toneClass(a.tone))} aria-hidden>
-                <I strokeWidth={1.9} />
-              </span>
-              <span className={o.aBody}>
-                <span className={o.aTitle}>{a.title}</span>
-                <span className={o.aMeta}>
-                  <span>
-                    {a.where} · {SCREEN_NAME[a.screen]}
-                  </span>
-                </span>
-              </span>
-              <ChevronRight className={o.chev} aria-hidden strokeWidth={2} />
-            </>
-          );
-          return (
-            <li key={a.id} data-box={`al-${a.id}`} title={a.text} style={ringFor(cue, `al-${a.id}`)}>
-              {on ? (
-                <button type="button" className={cx(o.aRow, o.alRow)} onClick={() => on({ type: "go", screen: a.screen, ref: a.id })} aria-label={`${a.title}. ${a.text}`}>
-                  {inner}
-                </button>
-              ) : (
-                <div className={cx(o.aRow, o.alRow)}>{inner}</div>
-              )}
-            </li>
-          );
-        })}
+        {rows.map((a) => (
+          <AlertRow key={a.id} a={a} on={on} cue={cue} />
+        ))}
       </ul>
     </Card>
   );
 }
 
+/* ———————————————— Today, Dubai view: the bottom row ———————————————— */
+
+function IpcCard({ p, on, cue }: { p: number; on?: (a: TodayAction) => void; cue?: ScreenProps["cue"] }) {
+  const x = DUBAI.ipc01;
+  const of = (n: number) => Math.round((n / x.work) * 100);
+  const rows = [
+    { label: `Work done in ${x.month}`, v: x.work },
+    { label: `Advance taken back, ${of(x.advanceRecovery)}%`, v: -x.advanceRecovery },
+    { label: `Retention, ${of(x.retention)}%`, v: -x.retention },
+    { label: "Net", v: x.net, strong: true },
+    { label: `VAT ${Math.round(DUBAI.vatRate * 100)}%`, v: x.vat },
+  ];
+  return (
+    <Card
+      className={o.list}
+      title={`Payment certificate ${x.id}`}
+      sub={`For ${x.month}, certified ${x.certified}`}
+      action={<Chip tone="amber">Due {x.due}</Chip>}
+      id="ipc"
+      style={{ ...rise(p, 0.24), ...ringFor(cue, "ipc") }}
+    >
+      <div className={o.calc}>
+        <p className={o.calcHead}>
+          <span>{PROJECTS["P-104"].id} · {CLIENTS.rashid.name}</span>
+          <span>AED</span>
+        </p>
+        {rows.map((r) => (
+          <p key={r.label} className={cx(o.calcRow, r.strong && o.calcSub)}>
+            <span>{r.label}</span>
+            <b>{aed2(r.v)}</b>
+          </p>
+        ))}
+        <p className={cx(o.calcRow, o.calcTotal)}>
+          <span>To collect</span>
+          <b>{money(x.total, "AED")}</b>
+        </p>
+      </div>
+      <div className={o.cardFoot}>
+        <span>
+          {DUBAI.ipc02.id}, {DUBAI.ipc02.month}: AED {aed(DUBAI.ipc02.workSoFar)} of work so far, raised {DUBAI.ipc02.note.toLowerCase()}
+        </span>
+        <Btn small kind="ghost" iconRight={ArrowRight} onClick={on ? () => on({ type: "go", screen: "accounts", ref: x.id }) : undefined}>
+          Accounts
+        </Btn>
+      </div>
+    </Card>
+  );
+}
+
+function AdvanceCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
+  const adv = DUBAI.advance;
+  const back = DUBAI.ipc01.advanceRecovery;
+  const left = adv.amount - back;
+  return (
+    <Card className={o.list} title="Advance and retention" sub={`${PROJECTS["P-104"].id}, held as the contract says`} id="advance" style={{ ...rise(p, 0.27), ...ringFor(cue, "advance") }}>
+      <div className={o.held}>
+        <span className={o.heldLabel}>Advance, {adv.pct}%, received {adv.received}</span>
+        <Fig n={adv.amount} cur="AED" p={p} className={o.heldFig} />
+        <span className={o.heldSub}>Plus VAT AED {aed(adv.vat)}, AED {aed(adv.total)} in all</span>
+        <Progress value={(back / adv.amount) * easeOutCubic(span(p, 0.2, 0.9))} h={6} color={TONES.green.solid} style={{ marginTop: "calc(var(--cku) * 10)" }} />
+        <span className={o.heldSplit}>
+          <span>
+            <b>AED {aed(back)}</b> taken back in {DUBAI.ipc01.id}
+          </span>
+          <span>
+            <b>AED {aed(left)}</b> left
+          </span>
+        </span>
+      </div>
+      <div className={o.held}>
+        <span className={o.heldLabel}>Retention held by the client</span>
+        <Fig n={DUBAI.ipc01.retention} cur="AED" p={p} className={o.heldFig} />
+        <span className={o.heldSub}>From {DUBAI.ipc01.id}, not yet due</span>
+      </div>
+      <p className={o.footNote}>
+        <Info aria-hidden strokeWidth={2} />
+        {DUBAI.vatNote}
+      </p>
+    </Card>
+  );
+}
+
+function DubaiTodayCard({ p, on, cue }: { p: number; on?: (a: TodayAction) => void; cue?: ScreenProps["cue"] }) {
+  const rows = ALERTS.filter((a) => alertCompany(a) === "dubai");
+  const lift = DUBAI.scissorLift;
+  const Lift = navOf("equipment").icon;
+  const toLift = on ? () => on({ type: "go", screen: "equipment", ref: "scissor-lift" }) : undefined;
+  return (
+    <Card
+      className={o.list}
+      title={
+        <span className={o.titleRow}>
+          Alerts <Count n={rows.length} />
+        </span>
+      }
+      sub={`${COMPANY_UAE.name}, ${TODAY.dubaiTime} in Dubai`}
+      id="dubaiToday"
+      style={{ ...rise(p, 0.3), ...ringFor(cue, "dubaiToday") }}
+    >
+      <ul className={o.rows}>
+        {rows.map((a) => (
+          <AlertRow key={a.id} a={a} on={on} cue={cue} />
+        ))}
+      </ul>
+      <p className={o.secLabel}>On hire</p>
+      <div className={cx(o.aRow, o.alRow, toLift && o.rowLive)} {...pressable(toLift, "Scissor lift on hire: open in Equipment")}>
+        <span className={cx(o.alIcon, toneClass("slate"))} aria-hidden>
+          <Lift strokeWidth={1.9} />
+        </span>
+        <span className={o.aBody}>
+          <span className={o.aTitle}>Scissor lift, day {lift.daysToDate}</span>
+          <span className={o.aMeta}>
+            <span className={o.aWho}>
+              AED {aed(lift.rate)} a day, since {lift.since}
+            </span>
+            <b>AED {aed(lift.toDate)}</b>
+          </span>
+        </span>
+        <ChevronRight className={o.chev} aria-hidden strokeWidth={2} />
+      </div>
+      <p className={o.secLabel}>Team</p>
+      <ul className={o.people}>
+        {Object.values(DUBAI_STAFF).map((x) => (
+          <li key={x.name}>
+            <Avatar name={x.name} size={32} />
+            <span>
+              <b>{x.name}</b>
+              {x.role}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+/* ———————————————— Today: the approval sheet ———————————————— */
+
+type SheetFacts = {
+  big: readonly { label: string; value: string }[];
+  /** what made the figure (rule 4) */
+  rows: readonly { label: string; value: string; tone?: Tone }[];
+  total?: { label: string; value: string };
+  note?: string;
+  steps: readonly { b: string; t: string }[];
+};
+
+const PETTY = APPROVALS.filter((x) => x.kind === "Petty cash");
+const PETTY_WEEK = PAYABLES_WEEK.rows.find((r) => /petty cash/i.test(r.what));
+const RA05_PAY = PAYABLES_WEEK.rows.find((r) => r.what.startsWith(RA05.id));
+const PUMP = HIRE_BILLS[0];
+
+function sheetFacts(a: Approval): SheetFacts {
+  const told = { b: `${a.by} is told`, t: `It moves on in ${SCREEN_NAME[a.screen]}` };
+  const co = CHANGE_ORDERS.find((c) => c.id === a.id);
+  if (co) {
+    return {
+      big: [
+        { label: "Price to the client", value: `+${inr(co.amount)}` },
+        { label: "Time", value: `+${co.days} days` },
+      ],
+      rows: [
+        { label: "Project", value: `${PROJECTS["P-101"].id} · ${PROJECTS["P-101"].name}` },
+        { label: "Contract now", value: inr(VILLA.contract) },
+        { label: "Billed with", value: `${co.billedWith} stage` },
+        { label: "Earlier changes", value: `${CHANGE_ORDERS.filter((c) => c.status === "Approved").map((c) => c.id).join(" and ")} approved` },
+      ],
+      total: { label: `Contract after ${co.id}`, value: inr(VILLA.contractIfCo03) },
+      steps: [
+        { b: "You approve", t: `It goes to ${FAISAL.name}'s portal with the drawing and a photo` },
+        { b: `${FAISAL.name} approves with a one-time code`, t: "Nothing is billed until he does" },
+        { b: `The contract becomes ${inr(VILLA.contractIfCo03)}`, t: `The schedule gets ${co.days} more days` },
+      ],
+    };
+  }
+  if (a.id === RA05.id) {
+    return {
+      big: [
+        { label: "Net to pay", value: inr(RA05.net) },
+        { label: "Pay on", value: RA05_PAY?.due ?? "" },
+      ],
+      rows: [{ label: `Work this bill, ${RA05.period}`, value: inr(RA05.gross.now) }, ...RA05.deductions.map((d) => ({ label: d.label, value: minusInr(d.amount), tone: "red" as Tone }))],
+      total: { label: "Net to pay", value: inr(RA05.net) },
+      steps: [
+        { b: `${a.by} is told`, t: `${RA05.project} · work order ${RA05.workOrder}` },
+        { b: `Paid ${RA05_PAY?.due ?? ""} with this week's payments`, t: `His insurance ends ${RA05.insuranceEnds}; his payments hold that day` },
+      ],
+    };
+  }
+  if (a.id === PO_1187.id) {
+    return {
+      big: [
+        { label: "Order value", value: `${inr(PO_1187.amount)} + GST` },
+        { label: "Needs the MD", value: a.note.split(" needs")[0] },
+      ],
+      rows: [
+        { label: `Steel, ${PO_1187.qty} t at ${inr(PO_1187.rate)} a tonne`, value: inr(PO_1187.amount) },
+        { label: "Supplier", value: PO_1187.supplier },
+        { label: "Project", value: `${PO_1187.project} · ${PROJECTS["P-102"].name}` },
+      ],
+      note: QUOTE_PICK.reason,
+      steps: [told, { b: `The PO goes to ${PO_1187.supplier.split(",")[0]}`, t: "Delivery is booked from it" }],
+    };
+  }
+  if (a.kind === "Hire bill") {
+    return {
+      big: [
+        { label: "In question", value: inr(PUMP.inQuestion) },
+        { label: "Hours more than logged", value: `${PUMP.gap} hours` },
+      ],
+      rows: [
+        { label: "Billed by the hire firm", value: `${PUMP.billed} hours` },
+        { label: "Logged on site", value: `${PUMP.logged} hours` },
+        { label: "Gap", value: `${PUMP.gap} hours`, tone: "red" },
+      ],
+      total: { label: `${PUMP.gap} hours at ${inr(PUMP.rate)} an hour`, value: inr(PUMP.inQuestion) },
+      steps: [told, { b: `${PUMP.id} stays on the bill`, t: "The hours log keeps the note" }],
+    };
+  }
+  if (a.kind === "Petty cash") {
+    return {
+      big: [
+        { label: "Top-up", value: inr(a.amount ?? 0) },
+        { label: "For", value: `${a.title.split(", ").at(-1)} site` },
+      ],
+      rows: PETTY.map((x) => ({ label: `${x.title} · ${x.by}`, value: inr(x.amount ?? 0) })),
+      total: PETTY_WEEK ? { label: "In this week's payments", value: inr(PETTY_WEEK.amount) } : undefined,
+      steps: [told, { b: "It goes out with this week's payments", t: `Due ${PETTY_WEEK?.due ?? ""}` }],
+    };
+  }
+  // leave
+  const when = a.title.split(", ").slice(1).join(", ");
+  return {
+    big: [
+      { label: a.kind, value: a.note },
+      { label: "Back on", value: TODAY.days.wed },
+    ],
+    rows: [
+      { label: "Who", value: `${a.by}, ${STAFF.ajmal.role}` },
+      { label: "Days", value: when },
+    ],
+    steps: [told, { b: "It shows on the team boards", t: "His cards plan around those days" }],
+  };
+}
+
 function ApprovalSheet({ a, s, on, cue }: { a: Approval; s: TodayState; on?: (x: TodayAction) => void; cue?: ScreenProps["cue"] }) {
   const ok = s.approved.includes(a.id);
-  const co = CHANGE_ORDERS.find((c) => c.id === a.id);
+  const co = a.screen === "client-portal";
+  const f = sheetFacts(a);
   const close = on ? () => on({ type: "sheet", id: null }) : undefined;
   return (
     <>
@@ -796,135 +1172,72 @@ function ApprovalSheet({ a, s, on, cue }: { a: Approval; s: TodayState; on?: (x:
         <div className={o.sheetHead}>
           <div style={{ minWidth: 0 }}>
             <p className={o.sheetKicker}>
-              <Chip tone={ok ? "green" : "amber"}>{ok ? (co ? "Sent to the client" : "Approved") : "Waiting for you"}</Chip>
-              {a.kind} · {a.id}
+              <Chip tone={ok ? "green" : "amber"}>{ok ? approvedWord(a) : "Waiting for you"}</Chip>
+              {a.kind}
+              {DOC_ID.test(a.id) ? ` · ${a.id}` : ""}
             </p>
             <h3 className={o.sheetTitle}>{a.title}</h3>
-            <p className={o.sheetSub}>Asked by {a.by}</p>
+            <p className={o.sheetSub}>
+              Asked by {a.by} · opens in {SCREEN_NAME[a.screen]}
+            </p>
           </div>
           <IconBtn icon={X} label="Close" kind="ghost" onClick={close} />
         </div>
-        {ok ? (
-          <div className={o.okPanel}>
-            <span className={o.okIcon}>
+        <div className={o.sheetBody}>
+          {ok && (
+            <p className={o.okLine}>
               <CircleCheck aria-hidden strokeWidth={2} />
-            </span>
-            <b>{approvedText(a.id)}</b>
-            <span>{co ? `It waits in his portal under Approvals. He approves it with a one-time code, and you see his answer here.` : `${a.by} is told. It shows in ${SCREEN_NAME[a.screen]} now.`}</span>
-          </div>
-        ) : co ? (
-          <div className={o.sheetBody}>
-            <div className={o.bigPair}>
-              <div className={o.big}>
-                <span>Price to the client</span>
-                <b>+{inr(co.amount)}</b>
-              </div>
-              <div className={o.big}>
-                <span>Time</span>
-                <b>+{co.days} days</b>
-              </div>
-            </div>
-            <dl className={o.dl}>
-              <div>
-                <dt>Project</dt>
-                <dd>
-                  {PROJECTS["P-101"].id} · {PROJECTS["P-101"].name}
-                </dd>
-              </div>
-              <div>
-                <dt>Contract now</dt>
-                <dd>{inr(VILLA.contract)}</dd>
-              </div>
-              <div>
-                <dt>After {co.id}</dt>
-                <dd>
-                  <ArrowRight aria-hidden strokeWidth={2} />
-                  {inr(VILLA.contractIfCo03)}
-                </dd>
-              </div>
-              <div>
-                <dt>Billed with</dt>
-                <dd>{co.billedWith} stage</dd>
-              </div>
-              <div>
-                <dt>Earlier changes</dt>
-                <dd>
-                  {CHANGE_ORDERS.filter((c) => c.status === "Approved")
-                    .map((c) => c.id)
-                    .join(" and ")}{" "}
-                  <span className={kitStyles.muted} style={{ fontWeight: 400 }}>
-                    approved
-                  </span>
-                </dd>
-              </div>
-            </dl>
-            <div>
-              <p className={o.stepsTitle}>What happens next</p>
-              <ol className={o.steps}>
-                <li>
-                  <i>1</i>
-                  <span>
-                    <b>You approve</b>
-                    It goes to {FAISAL.name} in his portal, with the drawing and a photo
-                  </span>
-                </li>
-                <li>
-                  <i>2</i>
-                  <span>
-                    <b>{FAISAL.name} approves with a one-time code</b>
-                    Nothing is billed until he does
-                  </span>
-                </li>
-                <li>
-                  <i>3</i>
-                  <span>
-                    <b>The contract becomes {inr(VILLA.contractIfCo03)}</b>
-                    The schedule gets {co.days} more days
-                  </span>
-                </li>
-              </ol>
-            </div>
-          </div>
-        ) : (
-          <div className={o.sheetBody}>
-            <div className={o.bigPair}>
-              <div className={o.big}>
-                <span>{a.amount === undefined ? a.kind : "Amount"}</span>
-                <b>{a.amount === undefined ? a.note : inr(a.amount)}</b>
-              </div>
-              <div className={o.big}>
-                <span>Asked by</span>
-                <b style={{ fontSize: "calc(var(--cku) * 17)" }}>{a.by}</b>
-              </div>
-            </div>
-            <dl className={o.dl}>
-              <div>
-                <dt>Type</dt>
-                <dd>{a.kind}</dd>
-              </div>
-              <div>
-                <dt>Note</dt>
-                <dd>{a.note}</dd>
-              </div>
-              {a.plusGst && (
-                <div>
-                  <dt>Tax</dt>
-                  <dd>Plus GST</dd>
-                </div>
-              )}
-              <div>
-                <dt>Opens in</dt>
-                <dd>{SCREEN_NAME[a.screen]}</dd>
-              </div>
-            </dl>
-            <p className={o.note}>
-              <Info aria-hidden strokeWidth={2} />
               <span>
-                After you approve, {a.by} is told and it moves on in {SCREEN_NAME[a.screen]}.
+                <b>{co ? `Sent to ${FAISAL.name} for approval` : `Approved. ${a.by} is told.`}</b>
+                {co ? "He approves it with a one-time code in his portal. You see his answer here." : `It moves on in ${SCREEN_NAME[a.screen]} now.`}
               </span>
             </p>
+          )}
+          <div className={o.bigPair}>
+            {f.big.map((b) => (
+              <div key={b.label} className={o.big}>
+                <span>{b.label}</span>
+                <b className={b.value.length > 14 ? o.bigSmall : undefined}>{b.value}</b>
+              </div>
+            ))}
           </div>
-        )}
+          <div className={o.calc}>
+            {f.rows.map((r) => (
+              <p key={r.label} className={o.calcRow}>
+                <span>{r.label}</span>
+                <b style={r.tone ? { color: TONES[r.tone].ink } : undefined}>{r.value}</b>
+              </p>
+            ))}
+            {f.total && (
+              <p className={cx(o.calcRow, o.calcTotal)}>
+                <span>{f.total.label}</span>
+                <b>{f.total.value}</b>
+              </p>
+            )}
+          </div>
+          {f.note && (
+            <p className={o.note}>
+              <Info aria-hidden strokeWidth={2} />
+              <span>{f.note}</span>
+            </p>
+          )}
+          {!ok && (
+            <div>
+              <p className={o.stepsTitle}>After you approve</p>
+              <ol className={o.steps}>
+                {f.steps.map((x, i) => (
+                  <li key={x.b}>
+                    <i>{i + 1}</i>
+                    <span>
+                      <b>{x.b}</b>
+                      {x.t}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </div>
         <div className={o.sheetFoot}>
           {ok ? (
             <Btn kind="ghost" onClick={close}>
@@ -954,13 +1267,47 @@ function ApprovalSheet({ a, s, on, cue }: { a: Approval; s: TodayState; on?: (x:
 
 /* ———————————————— Today: the page ———————————————— */
 
+function Labour({ c }: { c: Company }) {
+  const split = LABOUR_TODAY.india.map((x) => `${x.project} ${x.n}`).join(", ");
+  if (c === "dubai")
+    return (
+      <>
+        <b>{DUBAI_WORKFORCE.onSite}</b> of {DUBAI_WORKFORCE.roster} workers on site now
+      </>
+    );
+  if (c === "india")
+    return (
+      <>
+        <b>{LABOUR_TODAY.indiaTotal}</b> on site now:
+        {LABOUR_TODAY.india.map((x) => (
+          <span key={x.project} className={o.labPart}>
+            {x.project} <b>{x.n}</b>
+          </span>
+        ))}
+      </>
+    );
+  return (
+    <>
+      <b>{LABOUR_TODAY.group}</b> on site now:
+      <span className={o.labPart} title={split}>
+        India <b>{LABOUR_TODAY.indiaTotal}</b>
+        <span className={o.labSplit}>
+          ({LABOUR_TODAY.india.map((x) => x.n).join(" · ")})
+        </span>
+      </span>
+      <span className={o.labPart}>
+        {DUBAI_LABEL} <b>{LABOUR_TODAY.dubai}</b>
+      </span>
+      <AddOn />
+    </>
+  );
+}
+
 export function TodayPage({ p = 1, s = TODAY_DEFAULT, on, cue }: ScreenProps<TodayState, TodayAction>) {
   const c = s.company;
   const sheet = s.sheet ? APPROVALS.find((a) => a.id === s.sheet) : undefined;
-  const india = PROJECT_ORDER.filter((id) => PROJECTS[id].company === "india");
-  const dubai = PROJECT_ORDER.filter((id) => PROJECTS[id].company === "dubai");
-  const shown = c === "group" ? PROJECT_ORDER : c === "india" ? india : dubai;
-  const kicker = `${TODAY.short} ${YEAR} · ${TODAY.time} Kozhikode · ${TODAY.dubaiTime} Dubai`;
+  const shown = PROJECT_ORDER.filter((id) => inView(c, PROJECTS[id].company));
+  const kicker = `${TODAY.short} ${YEAR} · ${TODAY.time} · ${TODAY.dubaiTime} in Dubai`;
   const sw = (
     <Segmented
       label="Company"
@@ -968,12 +1315,12 @@ export function TodayPage({ p = 1, s = TODAY_DEFAULT, on, cue }: ScreenProps<Tod
       value={c}
       items={COMPANIES.map((x) => ({
         id: x.id as Company,
-        // the second company (the Dubai LLC) is an add-on: its chip says so
+        // the second company (the Dubai LLC) is an add-on: its item says so
         label:
           x.id === "dubai" ? (
             <>
               {x.label}
-              <span className={cx(o.addTag, o.addTagSeg)}>Add-on</span>
+              <AddOn />
             </>
           ) : (
             x.label
@@ -987,27 +1334,14 @@ export function TodayPage({ p = 1, s = TODAY_DEFAULT, on, cue }: ScreenProps<Tod
     <>
       <TopBar kicker={kicker} title={TODAY.greeting} user={ANIL.name} actions={sw} newLabel={null} />
       <Page className={o.today}>
+        <PageBox />
         <div className={o.secHead} data-box="head" style={ringFor(cue, "head")}>
           <div className={o.secLeft}>
             <span className={o.secTitle}>Projects</span>
-            <span className={o.num}>{shown.length}</span>
+            <Count n={shown.length} />
             <span className={o.secNote}>
               <HardHat aria-hidden strokeWidth={1.9} />
-              {c === "group" && (
-                <>
-                  <b>{LABOUR_TODAY.group}</b> on site now: {LABOUR_TODAY.indiaTotal} in India, {LABOUR_TODAY.dubai} in Dubai
-                </>
-              )}
-              {c === "india" && (
-                <>
-                  <b>{LABOUR_TODAY.indiaTotal}</b> on site now: {LABOUR_TODAY.india.map((x) => `${x.project} ${x.n}`).join(" · ")}
-                </>
-              )}
-              {c === "dubai" && (
-                <>
-                  <b>{DUBAI_WORKFORCE.onSite}</b> of {DUBAI_WORKFORCE.roster} workers on site now
-                </>
-              )}
+              <Labour c={c} />
             </span>
           </div>
           <div className={o.secRight}>
@@ -1015,20 +1349,17 @@ export function TodayPage({ p = 1, s = TODAY_DEFAULT, on, cue }: ScreenProps<Tod
               <>
                 <span>Starting soon</span>
                 {STARTING_SOON.map((x) => (
-                  <span key={x.id} className={o.soon}>
-                    <b>{x.id}</b> {x.name} · {x.start}
+                  <span key={x.id} className={o.soon} title={`${x.id} ${x.name}, starts ${x.start}`}>
+                    <b>{x.id}</b> {x.name.split(", ").at(-1)} · {x.start}
                   </span>
                 ))}
               </>
             ) : (
-              <>
-                {c === "dubai" && <span>Second company</span>}
-                <span className={o.soon}>
-                  <MapPin aria-hidden strokeWidth={1.9} style={{ width: "calc(var(--cku) * 13)", height: "calc(var(--cku) * 13)" }} />
-                  {c === "india" ? COMPANY.label : COMPANY_UAE.label}
-                  {c === "dubai" && <span className={o.addTag}>Add-on</span>}
-                </span>
-              </>
+              <span className={o.soon}>
+                <MapPin aria-hidden strokeWidth={1.9} />
+                {c === "india" ? COMPANY.label : COMPANY_UAE.label}
+                {c === "dubai" && <AddOn />}
+              </span>
             )}
           </div>
         </div>
@@ -1046,17 +1377,27 @@ export function TodayPage({ p = 1, s = TODAY_DEFAULT, on, cue }: ScreenProps<Tod
           )}
         </div>
 
-        <MoneyRow company={c} p={p} cue={cue} />
+        <MoneyRow company={c} p={p} on={on} cue={cue} />
 
         <div className={o.listRow}>
-          <FollowCard s={s} on={on} p={p} cue={cue} />
-          <ApprovalsCard s={s} on={on} p={p} cue={cue} />
-          <AlertsCard on={on} p={p} cue={cue} />
+          {c === "dubai" ? (
+            <>
+              <IpcCard p={p} on={on} cue={cue} />
+              <AdvanceCard p={p} cue={cue} />
+              <DubaiTodayCard p={p} on={on} cue={cue} />
+            </>
+          ) : (
+            <>
+              <FollowCard s={s} on={on} p={p} cue={cue} />
+              <ApprovalsCard s={s} on={on} p={p} cue={cue} />
+              <AlertsCard company={c} on={on} p={p} cue={cue} />
+            </>
+          )}
         </div>
 
         {sheet && <ApprovalSheet a={sheet} s={s} on={on} cue={cue} />}
         <Toast show={!!s.toast && !sheet}>
-          <CircleCheck aria-hidden strokeWidth={2} />
+          <ArrowRight aria-hidden strokeWidth={2} />
           {s.toast}
         </Toast>
       </Page>
@@ -1104,7 +1445,7 @@ export function askReduce(s: AskState, a: AskAction): AskState {
     case "confirm":
       return !ASK_ANSWERS[s.chip].confirm || s.confirmed.includes(s.chip) ? s : { ...s, confirmed: [...s.confirmed, s.chip], log: [...s.log, { kind: "ok", chip: s.chip }], go: null };
     case "undo":
-      return { ...s, confirmed: s.confirmed.filter((c) => c !== s.chip), log: s.log.filter((e) => !(e.kind === "ok" && e.chip === s.chip)) };
+      return { ...s, confirmed: s.confirmed.filter((c) => c !== s.chip), log: s.log.filter((e) => !(e.kind === "ok" && e.chip === s.chip)), go: null };
     case "go":
       return { ...s, go: { screen: a.screen, ref: a.ref } };
     case "settle":
@@ -1117,10 +1458,10 @@ export const ASK_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
   chat: { x: 224, y: 84, w: 680, h: 664 },
   question: { x: 578, y: 104, w: 262, h: 38 },
-  answer: { x: 248, y: 156, w: 632, h: 425 },
-  looked: { x: 288, y: 235, w: 592, h: 24 },
-  confirm: { x: 288, y: 269, w: 592, h: 312 },
-  confirmBtn: { x: 779, y: 543, w: 87, h: 28 },
+  answer: { x: 248, y: 156, w: 632, h: 431 },
+  looked: { x: 288, y: 235, w: 592, h: 48 },
+  confirm: { x: 288, y: 293, w: 592, h: 294 },
+  confirmBtn: { x: 779, y: 549, w: 87, h: 28 },
   input: { x: 244, y: 652, w: 640, h: 42 },
   side: { x: 916, y: 84, w: 348, h: 664 },
   chips: { x: 916, y: 84, w: 348, h: 268 },
@@ -1134,7 +1475,7 @@ export const ASK_BOXES: Record<string, Box> = {
 function BehindTable() {
   return (
     <div className={o.ansTable}>
-      <div className={cx(o.ansRow, o.ansHead)}>
+      <div className={cx(o.ansRow, o.ansRow3, o.ansHead)}>
         <span>Project</span>
         <span>Schedule</span>
         <span>Why</span>
@@ -1142,10 +1483,12 @@ function BehindTable() {
       {ASK_ANSWERS.behind.rows!.map((r) => {
         const [state, why] = r.value.split(": ");
         return (
-          <div key={r.label} className={o.ansRow}>
+          <div key={r.label} className={cx(o.ansRow, o.ansRow3)}>
             <span className={o.ansMain}>{r.label}</span>
             <span>
-              <Chip tone={r.tone ?? "slate"}>{state}</Chip>
+              <Chip small tone={r.tone ?? "slate"}>
+                {state}
+              </Chip>
             </span>
             <span className={o.ansWhy}>{why ? why[0].toUpperCase() + why.slice(1) : "No delay"}</span>
           </div>
@@ -1169,20 +1512,20 @@ function FrameTable() {
       </div>
       <div className={o.ansTable}>
         {FRAME_OVERRUN.rows.map((r, i) => (
-          <div key={r.id} className={cx(o.ansRow, o.ansRow2)}>
+          <div key={r.id} className={o.ansRow}>
             <span>
               <span className={o.ansMain} style={{ display: "inline-flex", alignItems: "center", gap: "calc(var(--cku) * 8)" }}>
-                <i className={o.light} style={{ background: SPLIT[i], borderRadius: "calc(var(--cku) * 2)" }} aria-hidden />
+                <i className={o.swatch} style={{ background: SPLIT[i] }} aria-hidden />
                 {r.label}
               </span>
-              <span className={o.ansSub} style={{ paddingLeft: "calc(var(--cku) * 15)" }}>
+              <span className={o.ansSub} style={{ paddingLeft: "calc(var(--cku) * 16)" }}>
                 {r.detail}
               </span>
             </span>
             <span className={o.ansAmt}>{inr(r.amount)}</span>
           </div>
         ))}
-        <div className={cx(o.ansRow, o.ansRow2, o.ansTotal)}>
+        <div className={cx(o.ansRow, o.ansTotal)}>
           <span className={o.ansMain}>
             Over budget <span className={o.ansSub} style={{ display: "inline" }}>· budget {inr(pkg.budget)}, spent {inr(pkg.actual)}</span>
           </span>
@@ -1201,7 +1544,7 @@ function CollectTable() {
   return (
     <div className={o.ansTable}>
       {late.map((r) => (
-        <div key={r.project} className={cx(o.ansRow, o.ansRow2)}>
+        <div key={r.project} className={o.ansRow}>
           <span>
             <span className={o.ansMain}>
               {r.project} {r.bill.toLowerCase()}
@@ -1213,6 +1556,12 @@ function CollectTable() {
           <span className={o.ansAmt}>{inr(r.amount)}</span>
         </div>
       ))}
+      <div className={cx(o.ansRow, o.ansTotal)}>
+        <span className={o.ansMain}>Past 30 days, {OWED.pastThirty.count} bills</span>
+        <span className={o.ansAmt} style={{ color: TONES.red.ink }}>
+          {inr(OWED.pastThirty.amount)}
+        </span>
+      </div>
     </div>
   );
 }
@@ -1232,37 +1581,59 @@ function DraftText({ text }: { text: string }) {
   );
 }
 
-function Photo({ seed, n }: { seed: number; n: number }) {
-  // the camera art zoomed in past its own overlays, then our stamp: who, when, GPS (rule 8)
+/** A plastered room, drawn (flat shapes, so it reads as a sample): a window wall, the stair wall, the kitchen */
+function PlasterArt({ v }: { v: number }) {
+  const trowel = "M6 10h40M10 22h52M4 34h46M12 46h38";
   return (
-    <div className={o.photo} style={{ height: "calc(var(--cku) * 64)" }}>
-      <div style={{ position: "absolute", left: "-30%", top: "-38%", width: "160%" }}>
-        <CameraFeed name="" seed={seed} progress={0.78} live={false} sample={false} label={`Sample photo ${n} of 3, an illustration of the plastered ground floor`} />
-      </div>
-      <span
-        style={{
-          position: "absolute",
-          left: "calc(var(--cku) * 6)",
-          bottom: "calc(var(--cku) * 6)",
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "calc(var(--cku) * 4)",
-          height: "calc(var(--cku) * 18)",
-          padding: "0 calc(var(--cku) * 6)",
-          borderRadius: "calc(var(--cku) * 5)",
-          background: "rgb(14 23 38 / 0.82)",
-          color: "#FFFFFF",
-          fontSize: "calc(var(--cku) * 11)",
-          fontWeight: 500,
-          whiteSpace: "nowrap",
-        }}
-      >
-        <MapPin aria-hidden strokeWidth={2} style={{ width: "calc(var(--cku) * 11)", height: "calc(var(--cku) * 11)" }} />
-        {SITE_REPORT.photos.stamp} · {PORTAL.timeline[0].date}
-      </span>
-    </div>
+    <svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMid slice" className={o.photoSvg} aria-hidden focusable={false}>
+      <rect width="120" height="64" fill="#E9E4DA" />
+      <path d={trowel} stroke="#DDD6C9" strokeWidth="1.4" />
+      <path d={trowel} stroke="#DDD6C9" strokeWidth="1.4" transform="translate(58 4)" />
+      {v === 0 && (
+        <>
+          <rect x="62" y="12" width="36" height="26" fill="#C9D6E4" />
+          <path d="M80 12v26M62 25h36" stroke="#AFC0D2" strokeWidth="1.2" />
+          <rect x="59" y="38" width="42" height="3" fill="#CFC7B8" />
+          <rect x="16" y="20" width="4" height="34" rx="1" fill="#8D99AE" transform="rotate(-10 18 37)" />
+        </>
+      )}
+      {v === 1 && (
+        <>
+          <path d="M0 64V52h16v-8h16v-8h16v-8h16v-8h16v-8h16v52Z" fill="#BDB5A8" />
+          <path d="M0 52h16v-8h16v-8h16v-8h16v-8h16v-8h16" fill="none" stroke="#A39A8C" strokeWidth="1.2" />
+          <rect x="96" y="8" width="16" height="22" fill="#D6CEC0" />
+        </>
+      )}
+      {v === 2 && (
+        <>
+          <rect x="14" y="10" width="26" height="44" fill="#5B5246" />
+          <rect x="14" y="10" width="26" height="44" fill="none" stroke="#CFC7B8" strokeWidth="2" />
+          <rect x="62" y="34" width="50" height="20" fill="#D6CEC0" />
+          <rect x="70" y="18" width="8" height="8" rx="1" fill="#FFFFFF" stroke="#B9BEC8" />
+        </>
+      )}
+      <rect y="54" width="120" height="10" fill="#9A9184" />
+    </svg>
   );
 }
+
+function Photo({ v, at, what }: { v: number; at: string; what: string }) {
+  // rule 8: the stamp carries the time, the GPS pin and who took it
+  return (
+    <figure className={o.photo} role="img" aria-label={`Sample photo, a drawing: ${what}, ${DRAFT_PHOTOS.date}, ${at}, ${DRAFT_PHOTOS.gps}, ${DRAFT_PHOTOS.stamp}`}>
+      <PlasterArt v={v} />
+      <span className={o.stamp} aria-hidden>
+        <span>
+          {DRAFT_PHOTOS.date.split(" ").slice(1).join(" ")}, {at}
+        </span>
+        <MapPin strokeWidth={2.2} />
+        <b>{DRAFT_PHOTOS.stamp}</b>
+      </span>
+    </figure>
+  );
+}
+
+const AR13 = RULES.find((r) => r.id === "AR-13")!;
 
 function ConfirmCard({ chip, done, on, cue }: { chip: AskChip; done: boolean; on?: (a: AskAction) => void; cue?: ScreenProps["cue"] }) {
   const c = ASK_ANSWERS[chip].confirm!;
@@ -1280,20 +1651,27 @@ function ConfirmCard({ chip, done, on, cue }: { chip: AskChip; done: boolean; on
           <>
             <span className={o.draftTo}>
               <MessageCircle aria-hidden strokeWidth={2} />
-              WhatsApp to {ar06.to}, rule {ar06.rule}, with {ar06.photos} photos
+              WhatsApp to {ar06.to}, rule {ar06.rule}, with {ar06.photos} photos from {DRAFT_PHOTOS.date}
             </span>
             <DraftText text={ar06.texts.en ?? ""} />
             <div className={o.photos}>
-              {[0, 1, 2].map((i) => (
-                <Photo key={i} seed={i} n={i + 1} />
+              {DRAFT_PHOTOS.photos.slice(0, ar06.photos).map((ph, i) => (
+                <Photo key={ph.at} v={i} at={ph.at} what={ph.what} />
               ))}
             </div>
           </>
         ) : (
-          <span className={o.draftTo}>
-            <MessageCircle aria-hidden strokeWidth={2} />
-            {late.length} WhatsApp reminders, one for each bill above, from your {AR13.name.toLowerCase()} template ({AR13.id})
-          </span>
+          <>
+            <span className={o.draftTo}>
+              <MessageCircle aria-hidden strokeWidth={2} />
+              {late.length} WhatsApp reminders, one for each bill above, from your {AR13.name.toLowerCase()} template ({AR13.id})
+            </span>
+            <span className={o.draftTo}>
+              <Info aria-hidden strokeWidth={2} />
+              The pay link in that template is online payments
+              <AddOn />
+            </span>
+          </>
         )}
       </div>
       <div className={o.confirmFoot}>
@@ -1311,26 +1689,17 @@ function ConfirmCard({ chip, done, on, cue }: { chip: AskChip; done: boolean; on
           <>
             <span className={o.confirmNote}>
               <ShieldCheck aria-hidden strokeWidth={2} />
-              {draft ? `${FAISAL.name} gets it only after ${STAFF.deepa.name} approves` : "Nothing goes until you confirm"}
+              {draft ? `${FAISAL.name} gets it only after ${STAFF.deepa.name} approves` : "Nothing goes until you confirm. Your Confirm is the approval."}
             </span>
-            <span className={o.btns}>
-              {draft && (
-                <Btn small kind="ghost">
-                  Edit
-                </Btn>
-              )}
-              <Btn small kind="primary" icon={draft ? Send : CircleCheck} onClick={on ? () => on({ type: "confirm" }) : undefined} id="confirmBtn" style={ringFor(cue, "confirmBtn")}>
-                Confirm
-              </Btn>
-            </span>
+            <Btn small kind="primary" icon={draft ? Send : CircleCheck} onClick={on ? () => on({ type: "confirm" }) : undefined} id="confirmBtn" style={ringFor(cue, "confirmBtn")}>
+              Confirm
+            </Btn>
           </>
         )}
       </div>
     </div>
   );
 }
-
-const AR13 = RULES.find((r) => r.id === "AR-13")!;
 
 const ACTION_GO: Record<string, ScreenId> = {
   "Open the delay log": "schedule",
@@ -1347,32 +1716,52 @@ export function AskPage({ p = 1, s = ASK_DEFAULT, on, cue }: ScreenProps<AskStat
   const done = s.confirmed.includes(s.chip) || (cue?.k?.confirmed ?? 0) >= 1;
   const actions = (ans.actions ?? []).filter((x) => x !== ans.confirm?.title);
   const asks = s.log.filter((e) => e.kind === "ask").length;
+  // the question asked before this one stays above it, short, when the answer leaves room (not under the tall draft)
+  const prev = [...s.log].reverse().find((e) => e.kind === "ask" && e.chip !== s.chip)?.chip;
+  const earlier = prev && s.chip !== "draft" && s.chip !== "collect" ? prev : undefined;
   return (
     <>
       <TopBar
         kicker="Answers from your own records · it acts only after you confirm"
         title={
-          <>
+          <span className={o.askTitle}>
             Ask {PRODUCT}
-            <span className={o.addOn}>
-              <Sparkles aria-hidden strokeWidth={2} />
-              Add-on
-            </span>
-          </>
+            <AddOn />
+          </span>
         }
         user={ANIL.name}
         newLabel={null}
       />
       <Page className={o.ask}>
+        <PageBox />
         <Card className={o.chat} pad={false} id="chat" style={{ ...rise(p, 0), ...ringFor(cue, "chat") }}>
           <div className={o.thread}>
+            {earlier && (
+              <div className={o.earlier}>
+                <span className={o.earlierQ}>{ASK_CHIPS.find((c) => c.id === earlier)!.q}</span>
+                <p className={o.earlierA}>
+                  <ProductMark size={20} />
+                  <span>{ASK_ANSWERS[earlier].lead}</span>
+                </p>
+              </div>
+            )}
             <div className={o.you}>
               <span className={o.youText} data-box="question" style={ringFor(cue, "question")}>
                 {qText}
                 {typed !== undefined && typed < 1 && <i className={o.caret} aria-hidden />}
               </span>
-              <Avatar name={ANIL.name} size={30} />
+              <Avatar name={ANIL.name} size={32} />
             </div>
+            {show <= 0 && (typed === undefined || typed >= 1) && (
+              <div className={o.ai}>
+                <ProductMark size={28} />
+                <span className={o.thinking} role="img" aria-label={`${PRODUCT} is looking it up`}>
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </div>
+            )}
             {show > 0 && (
               <div className={o.ai} data-box="answer" style={{ opacity: Math.min(1, show * 1.4), transform: show < 1 ? `translateY(calc(var(--cku) * ${(6 * (1 - show)).toFixed(2)}))` : undefined, ...ringFor(cue, "answer") }}>
                 <ProductMark size={28} />
@@ -1390,19 +1779,21 @@ export function AskPage({ p = 1, s = ASK_DEFAULT, on, cue }: ScreenProps<AskStat
                       <Search aria-hidden strokeWidth={2} />
                       What I looked up
                     </span>
-                    {ans.lookedUp.map((l) =>
-                      on ? (
-                        <button key={l.label} type="button" className={o.link} onClick={() => on({ type: "go", screen: l.screen, ref: l.label })} title={`Open in ${SCREEN_NAME[l.screen]}`}>
-                          {l.label}
-                          <ArrowRight aria-hidden strokeWidth={2} />
-                        </button>
-                      ) : (
-                        <span key={l.label} className={o.link}>
-                          {l.label}
-                          <ArrowRight aria-hidden strokeWidth={2} />
-                        </span>
-                      ),
-                    )}
+                    <span className={o.lookedLinks}>
+                      {ans.lookedUp.map((l) =>
+                        on ? (
+                          <button key={l.label} type="button" className={o.link} onClick={() => on({ type: "go", screen: l.screen, ref: l.label })} title={`Open in ${SCREEN_NAME[l.screen]}`}>
+                            {l.label}
+                            <ArrowRight aria-hidden strokeWidth={2} />
+                          </button>
+                        ) : (
+                          <span key={l.label} className={o.link}>
+                            {l.label}
+                            <ArrowRight aria-hidden strokeWidth={2} />
+                          </span>
+                        ),
+                      )}
+                    </span>
                   </div>
                   {actions.length > 0 && (
                     <div className={o.acts}>
@@ -1417,10 +1808,6 @@ export function AskPage({ p = 1, s = ASK_DEFAULT, on, cue }: ScreenProps<AskStat
                 </div>
               </div>
             )}
-            <Toast show={!!s.go}>
-              <ArrowRight aria-hidden strokeWidth={2} />
-              {s.go ? `Opening ${SCREEN_NAME[s.go.screen]}${s.go.ref ? `: ${s.go.ref.toLowerCase()}` : ""}` : ""}
-            </Toast>
           </div>
           <div className={o.chatFoot}>
             <div className={o.input} data-box="input" aria-hidden>
@@ -1459,7 +1846,7 @@ export function AskPage({ p = 1, s = ASK_DEFAULT, on, cue }: ScreenProps<AskStat
               })}
             </div>
           </Card>
-          <Card tone="amberTint" title="How it answers" sub={`${ANIL.name} · ${ANIL.role} · both companies`} style={rise(p, 0.1)}>
+          <Card tone="amberTint" title="How it answers" sub={`${ANIL.name} · ${ANIL.role}`} style={rise(p, 0.1)}>
             <ul className={o.ruleList}>
               <li>
                 <span className={o.ruleIcon}>
@@ -1481,11 +1868,7 @@ export function AskPage({ p = 1, s = ASK_DEFAULT, on, cue }: ScreenProps<AskStat
               </li>
             </ul>
           </Card>
-          <Card
-            title="This session"
-            sub={`${asks} ${asks === 1 ? "question" : "questions"}, ${s.confirmed.length} confirmed · all in the AI log`}
-            style={{ flex: 1, ...rise(p, 0.14) }}
-          >
+          <Card title="This session" sub={`${asks} ${asks === 1 ? "question" : "questions"}, ${s.confirmed.length} confirmed · all in the AI log`} style={{ flex: 1, ...rise(p, 0.14) }}>
             <ul className={o.logList}>
               {s.log.slice(-2).map((x, i) => (
                 <li key={`${x.kind}-${x.chip}-${i}`}>
@@ -1503,6 +1886,10 @@ export function AskPage({ p = 1, s = ASK_DEFAULT, on, cue }: ScreenProps<AskStat
             </ul>
           </Card>
         </div>
+        <Toast show={!!s.go}>
+          <ArrowRight aria-hidden strokeWidth={2} />
+          {s.go ? `Opening ${SCREEN_NAME[s.go.screen]}${s.go.ref ? `: ${s.go.ref.toLowerCase()}` : ""}` : ""}
+        </Toast>
       </Page>
     </>
   );

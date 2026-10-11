@@ -183,21 +183,21 @@ export function leadsReduce(s: LeadsState, a: LeadsAction): LeadsState {
 /** Camera targets on the 1280 x 760 canvas (checked against the DOM on /dev/cx-sales) */
 export const LEADS_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
-  sources: { x: 224, y: 92, w: 620, h: 28 },
-  board: { x: 224, y: 130, w: 1040, h: 290 },
-  "col-new": { x: 224, y: 130, w: 166, h: 290 },
-  "col-negotiation": { x: 1098, y: 130, w: 166, h: 290 },
-  sameer: { x: 1105, y: 175, w: 152, h: 70 },
-  strip: { x: 224, y: 428, w: 1040, h: 34 },
-  won: { x: 744, y: 428, w: 520, h: 34 },
-  lead: { x: 224, y: 472, w: 572, h: 276 },
-  quick: { x: 586, y: 532, w: 192, h: 198 },
-  timeline: { x: 808, y: 472, w: 456, h: 276 },
-  whatsapp: { x: 1172, y: 690, w: 74, h: 24 },
+  sources: { x: 224, y: 84, w: 805, h: 28 },
+  board: { x: 224, y: 122, w: 1040, h: 240 },
+  "col-new": { x: 224, y: 122, w: 167, h: 240 },
+  "col-negotiation": { x: 1097, y: 122, w: 167, h: 240 },
+  sameer: { x: 1104, y: 180, w: 153, h: 73 },
+  strip: { x: 224, y: 372, w: 1040, h: 36 },
+  won: { x: 748, y: 372, w: 516, h: 36 },
+  lead: { x: 224, y: 418, w: 592, h: 330 },
+  quick: { x: 610, y: 492, w: 188, h: 240 },
+  timeline: { x: 828, y: 418, w: 436, h: 330 },
+  whatsapp: { x: 1145, y: 716, w: 101, h: 28 },
   /** with `sheet` set */
-  sheet: { x: 844, y: 92, w: 420, h: 656 },
-  createBtn: { x: 1102, y: 694, w: 140, h: 36 },
-};
+  sheet: { x: 844, y: 84, w: 420, h: 664 },
+  createBtn: { x: 1122, y: 712, w: 120, h: 36 },
+}
 
 /* ———————————————— Leads: pieces ———————————————— */
 
@@ -210,7 +210,7 @@ const LOST_SHORT: Record<string, string> = { Price: "price", "Chose another buil
 /** Cards a column shows before "+ more" */
 const SHOWN = 2;
 /** How far the tour's lift carries Sameer T.'s card: from the top of Negotiation down onto the Won strip, design px */
-const LIFT_DROP = 214;
+const LIFT_DROP = 168;
 /** The timeline's icons, in SAMEER.timeline's order: the ad, the welcome, the call, the visit, the sheet, v1, the ask, v2, today */
 const STEP_ICON: readonly LucideIcon[] = [Megaphone, MessageCircle, Phone, MapPin, ClipboardList, Calculator, MessagesSquare, Calculator, Phone];
 const STEP_TONE: readonly Tone[] = ["slate", "green", "blue", "blue", "blue", "slate", "amber", "green", "amber"];
@@ -278,6 +278,9 @@ function LeadCardView({ c, s, on, cue }: { c: LeadCard; s: LeadsState; on?: (a: 
     <>
       <span className={sl.lcTop}>
         <b className={sl.lcName}>{c.name}</b>
+        <span className={sl.lcOwner} title={owner.name}>
+          {c.owner}
+        </span>
         <span className={sl.lcSrc} title={SOURCE_NAME[c.source]}>
           <I aria-hidden strokeWidth={2} />
         </span>
@@ -285,9 +288,6 @@ function LeadCardView({ c, s, on, cue }: { c: LeadCard; s: LeadsState; on?: (a: 
       <span className={sl.lcPlace}>{c.place}</span>
       <span className={sl.lcFoot}>
         <span className={sl.lcArea}>{area(c.sqft)}</span>
-        <span className={sl.lcOwner} title={owner.name}>
-          {c.owner}
-        </span>
         <span className={cx(sl.lcDays, c.time && sl.lcNow)}>{c.time ?? days(c.days)}</span>
       </span>
     </>
@@ -342,9 +342,11 @@ function Column({ id, s, on, cue, p, i }: { id: StageId; s: LeadsState; on?: (a:
         <span className={sl.colTitle}>
           <i className={sl.colDot} style={{ background: TONES[STAGE_TONE[id]].dot }} aria-hidden />
           <span className={sl.colName}>{label}</span>
+        </span>
+        <span className={sl.colMeta}>
+          {inr(value)}
           <b className={sl.colN}>{cards.length}</b>
         </span>
-        <span className={sl.colMeta}>{inr(value)}</span>
       </header>
       {shown.map((c) => (
         <LeadCardView key={c.id} c={c} s={s} on={on} cue={cue} />
@@ -847,21 +849,21 @@ export function estimateReduce(s: EstimateState, a: EstimateAction): EstimateSta
 /** Camera targets on the 1280 x 760 canvas (checked against the DOM on /dev/cx-sales) */
 export const ESTIMATE_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
-  view: { x: 640, y: 27, w: 220, h: 34 },
-  packages: { x: 224, y: 92, w: 556, h: 656 },
-  frame: { x: 242, y: 222, w: 520, h: 25 },
-  items: { x: 242, y: 247, w: 520, h: 122 },
-  rateLink: { x: 640, y: 290, w: 56, h: 20 },
-  margin: { x: 792, y: 92, w: 472, h: 200 },
-  marginFig: { x: 1110, y: 140, w: 136, h: 60 },
-  slider: { x: 810, y: 252, w: 436, h: 30 },
-  versions: { x: 792, y: 302, w: 472, h: 120 },
-  plan: { x: 792, y: 432, w: 472, h: 250 },
-  approval: { x: 792, y: 692, w: 472, h: 56 },
-  sendBtn: { x: 1110, y: 704, w: 136, h: 32 },
+  view: { x: 578, y: 27, w: 240, h: 34 },
+  packages: { x: 224, y: 84, w: 520, h: 664 },
+  frame: { x: 234, y: 228, w: 500, h: 26 },
+  items: { x: 260, y: 255, w: 474, h: 122 },
+  rateLink: { x: 595, y: 283, w: 58, h: 20 },
+  margin: { x: 756, y: 84, w: 508, h: 226 },
+  marginFig: { x: 1078, y: 132, w: 170, h: 71 },
+  slider: { x: 772, y: 252, w: 476, h: 44 },
+  versions: { x: 756, y: 320, w: 508, h: 150 },
+  plan: { x: 756, y: 480, w: 508, h: 207 },
+  approval: { x: 756, y: 697, w: 508, h: 51 },
+  sendBtn: { x: 1109, y: 709, w: 143, h: 28 },
   /** with `rate` set */
-  rate: { x: 792, y: 92, w: 472, h: 656 },
-};
+  rate: { x: 756, y: 84, w: 508, h: 664 },
+}
 
 /* ———————————————— Estimate: the sums ———————————————— */
 
@@ -881,12 +883,12 @@ function rowsFor(version: 1 | 2): { rows: PkgRow[]; ghost?: PkgRow } {
   if (version === 2)
     return {
       rows: ESTIMATE.packages.map((x) => (x.id === "flooring" ? { ...x, tag: { text: `${minus(marble.price)} vs v1`, tone: "blue" as Tone } } : { ...x })),
-      ghost: { id: "theatre", label: theatre.label, direct: theatre.direct, price: theatre.price, ghost: true, tag: { text: "Taken out in v2", tone: "slate" } },
+      ghost: { id: "theatre", label: theatre.label, direct: theatre.direct, price: theatre.price, ghost: true, tag: { text: "Not in v2", tone: "slate" } },
     };
   return {
     rows: [
       ...ESTIMATE.packages.map((x) => (x.id === "flooring" ? { ...x, direct: x.direct + marble.direct, price: x.price + marble.price, tag: { text: "Marble, changed in v2", tone: "amber" as Tone } } : { ...x })),
-      { id: "theatre", label: theatre.label, direct: theatre.direct, price: theatre.price, tag: { text: "Taken out in v2", tone: "amber" } },
+      { id: "theatre", label: theatre.label, direct: theatre.direct, price: theatre.price, tag: { text: "Not in v2", tone: "amber" } },
     ],
   };
 }
@@ -922,7 +924,7 @@ function Packages({ s, on, p, cue }: { s: EstimateState; on?: (a: EstimateAction
       action={internal ? <Chip tone="slate" icon={Lock}>Internal</Chip> : <Chip tone="blue" icon={Eye}>Client view</Chip>}
       style={{ ...rise(p, 0), ...ringFor(cue, "packages") }}
     >
-      <div className={cx(sl.pkTable, internal ? sl.pkInternal : sl.pkClient)} role="table" aria-label={`${ESTIMATE.id} v${s.version}, packages`}>
+      <div className={cx(sl.pkTable, internal ? sl.pkInternal : sl.pkClient, internal && !s.open && sl.pkLoose, s.version === 1 && sl.pkV1)} role="table" aria-label={`${ESTIMATE.id} v${s.version}, packages`}>
         <div className={cx(sl.pkRow, sl.pkHeadRow)} role="row">
           <span role="columnheader">Package</span>
           {internal && (
@@ -1072,7 +1074,17 @@ function MarginCard({ s, on, p, cue }: { s: EstimateState; on?: (a: EstimateActi
   const grow = easeOutCubic(span(p, 0.1, 0.8));
   const live = !!on && !v1 && !s.saved;
   return (
-    <Card className={sl.margin} id="margin" title="Margin" sub={v1 ? "v1, as it was sent" : "Internal only, never shown to the client"} action={<Chip tone="slate" icon={Lock}>Internal</Chip>} style={{ ...rise(p, 0.08), ...ringFor(cue, "margin") }}>
+    <Card
+      className={sl.margin}
+      id="margin"
+      title={v1 ? "Margin in v1, as it was sent" : "Margin"}
+      action={
+        <Chip tone="slate" icon={Lock}>
+          Internal only, never shown to the client
+        </Chip>
+      }
+      style={{ ...rise(p, 0.08), ...ringFor(cue, "margin") }}
+    >
       <div className={sl.mTop}>
         <div className={sl.mPrice}>
           <span>Price to the client</span>
@@ -1215,7 +1227,6 @@ function PaymentPlan({ s, p, cue }: { s: EstimateState; p: number; cue?: ScreenP
       <ol className={sl.planList}>
         {ESTIMATE_PLAN.map((x, i) => (
           <li key={x.name} className={cx(i === 0 && sl.planFirst)}>
-            <i>{i + 1}</i>
             <span>{x.name}</span>
             <em>{x.pct}%</em>
             <b>{inr(x.amount)}</b>

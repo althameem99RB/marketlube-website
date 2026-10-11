@@ -239,6 +239,20 @@ export function ConstructionScreens({
 
   const gi = Math.max(0, groups.findIndex((g) => g.items.some((x) => x.id === active)));
   const group = groups[gi];
+
+  // On a phone the chip rows scroll sideways: keep the lit area chip and screen tab in view as Previous and Next walk
+  // the screens (only the row scrolls, never the page)
+  const si = group ? group.items.findIndex((x) => x.id === active) : -1;
+  useEffect(() => {
+    for (const el of [areaRefs.current[gi], subRefs.current[si]]) {
+      const row = el?.parentElement;
+      if (!el || !row || row.scrollWidth <= row.clientWidth + 1) continue;
+      const b = row.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const d = r.left < b.left + 8 ? r.left - b.left - 8 : r.right > b.right - 8 ? r.right - b.right + 8 : 0;
+      if (d) row.scrollTo({ left: row.scrollLeft + d, behavior: reduce.current ? "auto" : "smooth" });
+    }
+  }, [gi, si]);
   const meta = order.find((x) => x.id === active) ?? order[0];
   const frame = SCREEN_DEFS[active].frame;
   const pos = order.findIndex((x) => x.id === active) + 1;

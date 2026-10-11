@@ -6,18 +6,19 @@
  * 1264, y 84 to 748). Every figure comes from data.ts.
  *
  * Pure and server-safe: no hooks, no clock, no randomness. The viewer passes `s` and `on`; print, the hero and the
- * tour pass neither, and every control is then inert. Add-ons are tagged where they show: the Dubai company, the
- * Gulf payroll pack (the WPS file) and the wage slip in Bengali, Assamese, Odia or Tamil.
+ * tour pass neither, and every control is then inert. Add-ons carry the kit's AddOn tag where they show: the Dubai
+ * company (P-104, its scissor lift, the Dubai site chip and view), the Gulf payroll pack (the WPS file) and the wage
+ * slip in Bengali, Assamese, Odia or Tamil.
  */
-import type { KeyboardEvent, ReactNode } from "react";
+import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import {
   ArrowRight,
   ArrowRightLeft,
   BadgeCheck,
+  Building2,
   CalendarClock,
   Camera,
   CircleCheck,
-  Clock,
   FileCheck2,
   FileText,
   Fuel,
@@ -28,7 +29,6 @@ import {
   MapPin,
   MoveVertical,
   Receipt,
-  Sparkles,
   Sun,
   Undo2,
   UserPlus,
@@ -40,7 +40,10 @@ import {
 import {
   ATTENDANCE,
   BACKHOE,
+  COMPANY,
+  COMPANY_UAE,
   DUBAI,
+  DUBAI_WORKERS,
   DUBAI_WORKFORCE,
   EQUIPMENT,
   FUEL_LOG,
@@ -48,8 +51,10 @@ import {
   GUEST_WORKERS,
   HIRE_BILLS,
   LANGUAGES_INDIA,
+  MACHINE_OCTOBER_HOURS,
   MOVE_TO_SITE,
   PROJECTS,
+  PROJECT_ORDER,
   PUMP_BOOKING,
   RAKESH_SLIP,
   ROSTER,
@@ -58,7 +63,6 @@ import {
   SLIP_LABELS,
   SLIP_LANGS,
   STAFF,
-  STAFF_PAYROLL,
   STARTING_SOON,
   TODAY,
   VEHICLE_PAPERS,
@@ -72,16 +76,19 @@ import {
   type SiteAttendance,
 } from "./data";
 import { Avatar, EquipmentGlyph } from "./art";
-import { countUp, easeOutCubic, indian, inr, span, western } from "./format";
-import { Btn, Card, Chip, IconBtn, Page, Progress, Segmented, TONES, Toast, TopBar, cueK, cx, kitStyles, ringFor, ringOf, rise, toneClass, u, type Box, type ScreenProps, type Tone } from "./kit";
+import { countUp, easeOutCubic, indian, inr, money, span, western } from "./format";
+import { AddOn, Btn, CHART, Card, Chip, IconBtn, Page, Progress, TONES, TopBar, cueK, cx, kitStyles, ringFor, ringOf, rise, toneClass, u, type Box, type ScreenProps, type Tone } from "./kit";
 import { SampleQr } from "./qr";
 import r from "./resources.module.css";
 
 /* ———————————————— shared ———————————————— */
 
+type Cue = ScreenProps["cue"];
 const YEAR = TODAY.iso.slice(0, 4);
 const isProject = (id: string): id is ProjectId => Object.prototype.hasOwnProperty.call(PROJECTS, id);
-const P105 = STARTING_SOON[0];
+/** A project's short name: "Commercial building", "Villa" */
+const shortName = (id: ProjectId) => PROJECTS[id].name.split(", ")[0];
+const P105 = STARTING_SOON.find((x) => x.id === MOVE_TO_SITE.to) ?? STARTING_SOON[0];
 const rule = (id: string) => RULES.find((x) => x.id === id);
 /** Enter or Space presses an element that acts as a button */
 const press = (fn: () => void) => (e: KeyboardEvent) => {
@@ -90,34 +97,63 @@ const press = (fn: () => void) => (e: KeyboardEvent) => {
     fn();
   }
 };
-/** The small amber "Add-on" tag */
-function AddOn({ children = "Add-on" }: { children?: ReactNode }) {
+const hrs = (n: number) => `${n.toFixed(1)} h`;
+/** Dirhams outside a table, as Today prints them (tables use money(), two decimals) */
+const aed = (n: number) => `AED ${western(n)}`;
+/** "7:58 am" as minutes after midnight */
+function minsOf(clock: string): number {
+  const m = /^(\d{1,2}):(\d{2})\s*([ap]m)$/i.exec(clock.trim());
+  if (!m) return 0;
+  return ((Number(m[1]) % 12) + (m[3].toLowerCase() === "pm" ? 12 : 0)) * 60 + Number(m[2]);
+}
+
+type ChipItem<T extends string> = { id: T; label: ReactNode; n?: ReactNode; addOn?: boolean };
+
+/** Filter chips (rule 5): the chosen one solid, the rest outline; buttons with a handler, inert spans without */
+function FilterChips<T extends string>({ items, value, onPick, label, id, style }: { items: readonly ChipItem<T>[]; value: T; onPick?: (id: T) => void; label: string; id?: string; style?: CSSProperties }) {
   return (
-    <span className={r.addOn}>
-      <Sparkles aria-hidden strokeWidth={2} />
-      {children}
-    </span>
+    <div className={r.chips} role={onPick ? "group" : undefined} aria-label={onPick ? label : undefined} data-box={id} style={style}>
+      {items.map((c) => {
+        const on = c.id === value;
+        const body = (
+          <>
+            {c.label}
+            {c.n !== undefined && <b>{c.n}</b>}
+            {c.addOn && <AddOn />}
+          </>
+        );
+        return onPick ? (
+          <button key={c.id} type="button" className={cx(r.filter, on && r.filterOn)} aria-pressed={on} onClick={() => onPick(c.id)}>
+            {body}
+          </button>
+        ) : (
+          <span key={c.id} className={cx(r.filter, on && r.filterOn)}>
+            {body}
+          </span>
+        );
+      })}
+    </div>
   );
 }
-const hrs = (n: number) => `${n.toFixed(1)} h`;
 
 /* ═══════════════════════════════ 10. Equipment and fleet ═══════════════════════════════ */
 
 export type EquipmentFilter = "all" | "owned" | "hired";
 export type EquipmentState = {
-  /** the Owned, Hired, All chips */
+  /** the All, Owned, Hired chips */
   filter: EquipmentFilter;
   /** the machine open on the right */
   open: string;
+  /** the small card that opened it (only that card is marked) */
+  from: string | null;
   /** the fuel chart's day under the pointer (an index into FUEL_LOG) */
   day: number;
   /** the plate compactor has been sent from P-101 to P-105 */
   moved: boolean;
-  toast: string | null;
 };
 export type EquipmentAction =
   | { type: "filter"; filter: EquipmentFilter }
-  | { type: "open"; id: string }
+  | { type: "open"; id: string; from?: string }
   | { type: "day"; i: number }
   | { type: "move" }
   | { type: "undoMove" };
@@ -128,63 +164,73 @@ const ALERT_DAY = Math.max(
   FUEL_LOG.findIndex((d) => d.perHour === BACKHOE.alert.perHour),
 );
 
-export const EQUIPMENT_DEFAULT: EquipmentState = { filter: "all", open: BACKHOE.id, day: ALERT_DAY, moved: false, toast: null };
+export const EQUIPMENT_DEFAULT: EquipmentState = { filter: "all", open: BACKHOE.id, from: null, day: ALERT_DAY, moved: false };
 
 const inFilter = (m: Machine, f: EquipmentFilter) => f === "all" || (f === "owned") === m.owned;
 const machineOf = (id: string) => EQUIPMENT.find((m) => m.id === id) ?? EQUIPMENT[0];
-const siteOf = (m: Machine, moved: boolean) => (moved && m.id === MOVE_TO_SITE.id ? MOVE_TO_SITE.to : m.site);
-
-/** The list's groups, in this order (P-105 appears once the plate compactor moves there) */
-const SITE_ORDER = ["P-102", "P-101", MOVE_TO_SITE.to, "P-104", "Yard"];
+const isMoved = (m: Machine, moved: boolean) => moved && m.id === MOVE_TO_SITE.id;
+const siteOf = (m: Machine, moved: boolean) => (isMoved(m, moved) ? MOVE_TO_SITE.to : m.site);
+/** The Dubai company's machines (an add-on) */
+const isDubai = (m: Machine) => m.site === DUBAI.project;
+/** The yard and machines sent back to their hire firm sit together, off site */
+const OFF = "off";
+const groupOf = (m: Machine, moved: boolean) => (m.status === "returned" || m.site === "Yard" ? OFF : siteOf(m, moved));
+/** India's projects in order, then the new site, then the Dubai company, then off site */
+const GROUP_ORDER: readonly string[] = [
+  ...PROJECT_ORDER.filter((id) => PROJECTS[id].company === "india"),
+  MOVE_TO_SITE.to,
+  ...PROJECT_ORDER.filter((id) => PROJECTS[id].company !== "india"),
+  OFF,
+];
 function groups(filter: EquipmentFilter, moved: boolean) {
-  return SITE_ORDER.map((site) => ({ site, machines: EQUIPMENT.filter((m) => inFilter(m, filter) && siteOf(m, moved) === site) })).filter((g) => g.machines.length > 0);
+  return GROUP_ORDER.map((key) => ({ key, machines: EQUIPMENT.filter((m) => inFilter(m, filter) && groupOf(m, moved) === key) })).filter((g) => g.machines.length > 0);
 }
-
-const moveToast = () => `${machineOf(MOVE_TO_SITE.id).name} on its way to ${MOVE_TO_SITE.to}. Gate pass ${MOVE_TO_SITE.gatePass} made`;
 
 export function equipmentReduce(s: EquipmentState, a: EquipmentAction): EquipmentState {
   switch (a.type) {
     case "filter": {
       if (a.filter === s.filter) return s;
       const first = groups(a.filter, s.moved)[0]?.machines[0]?.id ?? s.open;
-      return { ...s, filter: a.filter, open: inFilter(machineOf(s.open), a.filter) ? s.open : first, toast: null };
+      const keep = inFilter(machineOf(s.open), a.filter);
+      return { ...s, filter: a.filter, open: keep ? s.open : first, from: keep ? s.from : null };
     }
     case "open": {
-      if (a.id === s.open) return s;
+      const from = a.from ?? null;
+      if (a.id === s.open && from === s.from) return s;
       // a card can open a machine the chips hide: then show all
-      return { ...s, open: a.id, filter: inFilter(machineOf(a.id), s.filter) ? s.filter : "all", toast: null };
+      return { ...s, open: a.id, from, filter: inFilter(machineOf(a.id), s.filter) ? s.filter : "all" };
     }
     case "day":
       return a.i === s.day || a.i < 0 || a.i >= FUEL_LOG.length ? s : { ...s, day: a.i };
     case "move":
-      return s.moved ? s : { ...s, moved: true, open: MOVE_TO_SITE.id, toast: moveToast() };
+      return s.moved ? s : { ...s, moved: true, open: MOVE_TO_SITE.id, from: null };
     case "undoMove":
-      return s.moved ? { ...s, moved: false, toast: null } : s;
+      return s.moved ? { ...s, moved: false } : s;
   }
 }
 
 /** Camera targets on the 1280 x 760 canvas (the default state; checked against the DOM on /dev/cx-resources) */
 export const EQUIPMENT_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
-  filter: { x: 541, y: 27, w: 245, h: 34 },
   list: { x: 224, y: 84, w: 404, h: 664 },
-  "m-EQ-01": { x: 234, y: 162, w: 384, h: 36 },
-  "m-EQ-10": { x: 234, y: 516, w: 384, h: 36 },
+  filter: { x: 422, y: 100, w: 188, h: 28 },
+  "m-EQ-01": { x: 234, y: 349, w: 384, h: 34 },
+  "m-EQ-10": { x: 234, y: 247, w: 384, h: 34 },
   detail: { x: 640, y: 84, w: 624, h: 404 },
-  kpis: { x: 658, y: 162, w: 588, h: 84 },
-  hours: { x: 658, y: 162, w: 188, h: 84 },
-  service: { x: 858, y: 162, w: 188, h: 84 },
-  charge: { x: 1058, y: 162, w: 188, h: 84 },
-  fuel: { x: 658, y: 262, w: 588, h: 208 },
-  fuelAlert: { x: 989, y: 316, w: 24, h: 118 },
-  readout: { x: 1074, y: 296, w: 172, h: 158 },
+  kpis: { x: 658, y: 170, w: 588, h: 96 },
+  hours: { x: 658, y: 170, w: 188, h: 96 },
+  service: { x: 858, y: 170, w: 188, h: 96 },
+  charge: { x: 1058, y: 170, w: 188, h: 96 },
+  fuel: { x: 658, y: 280, w: 588, h: 192 },
+  fuelAlert: { x: 921, y: 331, w: 26, h: 115 },
+  readout: { x: 1072, y: 280, w: 174, h: 192 },
   cards: { x: 640, y: 500, w: 624, h: 248 },
   "c-service": { x: 640, y: 500, w: 306, h: 118 },
   "c-papers": { x: 958, y: 500, w: 306, h: 118 },
   "c-hire": { x: 640, y: 630, w: 306, h: 118 },
   "c-booking": { x: 958, y: 630, w: 306, h: 118 },
   /** with EQ-10 open */
-  moveBtn: { x: 1094, y: 434, w: 152, h: 36 },
+  moveBtn: { x: 1104, y: 400, w: 124, h: 36 },
 };
 
 /* ———————————————— equipment: pieces ———————————————— */
@@ -198,21 +244,29 @@ const STATUS: Record<MachineStatus | "moving", { word: string; tone: Tone }> = {
   returned: { word: "Returned", tone: "slate" },
   moving: { word: "Moving", tone: "blue" },
 };
-const statusOf = (m: Machine, moved: boolean) => STATUS[moved && m.id === MOVE_TO_SITE.id ? "moving" : m.status];
+const statusOf = (m: Machine, moved: boolean) => STATUS[isMoved(m, moved) ? "moving" : m.status];
 const nameOf = (m: Machine) => m.name.replace(/ \(hired\)$/, "");
-const nextOf = (m: Machine, moved: boolean) => (moved && m.id === MOVE_TO_SITE.id ? `Gate pass ${MOVE_TO_SITE.gatePass}, from ${MOVE_TO_SITE.from}` : m.next);
-/** Machines with no glyph in the art get a plain icon */
-const ICON: Record<string, LucideIcon> = { "EQ-10": Hammer, "EQ-11": Vibrate, "EQ-14": MoveVertical };
+const nextOf = (m: Machine, moved: boolean) => (isMoved(m, moved) ? `Gate pass ${MOVE_TO_SITE.gatePass}, from ${MOVE_TO_SITE.from}` : m.next);
+const toneOfNext = (m: Machine, moved: boolean): Tone => (isMoved(m, moved) ? "blue" : m.tone);
+/** Who a hired machine comes from: firms are not named in the sample, only where they are */
+const hiredFrom = (m: Machine) => `A hire firm, ${isProject(m.site) ? (PROJECTS[m.site].place.split(", ").at(-1) ?? "") : "Kerala"}`;
 
-function siteName(site: string): string {
-  if (isProject(site)) return PROJECTS[site].name;
-  if (site === P105.id) return `${P105.name}, starts ${P105.start}`;
-  return "Company yard";
+function siteName(key: string): string {
+  if (isProject(key)) return PROJECTS[key].name;
+  if (key === P105.id) return `${P105.name}, starts ${P105.start}`;
+  return "Yard, and hired machines sent back";
 }
 
+/** Machines with no glyph in the art get a plain icon, by what they are */
+function iconOf(m: Machine): LucideIcon {
+  if (/compactor/i.test(m.name)) return Hammer;
+  if (/vibrator/i.test(m.name)) return Vibrate;
+  if (/lift/i.test(m.name)) return MoveVertical;
+  return Wrench;
+}
 function MachineIcon({ m, size }: { m: Machine; size: number }) {
   if (m.glyph) return <EquipmentGlyph kind={m.glyph} size={size} tile />;
-  const I = ICON[m.id] ?? Wrench;
+  const I = iconOf(m);
   return (
     <span className={r.mIconBox} style={{ width: u(size), height: u(size) }} aria-hidden>
       <I strokeWidth={1.9} />
@@ -220,28 +274,27 @@ function MachineIcon({ m, size }: { m: Machine; size: number }) {
   );
 }
 
-function MachineRow({ m, s, on, cue }: { m: Machine; s: EquipmentState; on?: (a: EquipmentAction) => void; cue?: ScreenProps["cue"] }) {
+function MachineRow({ m, s, on, cue }: { m: Machine; s: EquipmentState; on?: (a: EquipmentAction) => void; cue?: Cue }) {
   const st = statusOf(m, s.moved);
-  const nextTone = s.moved && m.id === MOVE_TO_SITE.id ? "blue" : m.tone;
+  const tone = toneOfNext(m, s.moved);
   const open = s.open === m.id;
   const inner = (
     <>
-      <MachineIcon m={m} size={28} />
-      <span className={r.mText}>
-        <span className={r.mName}>
-          <span className={r.ellipsis}>{nameOf(m)}</span>
-          {!m.owned && <span className={r.hired}>Hired</span>}
-        </span>
-        <span className={r.mSub}>
-          {m.id} ·{" "}
-          <span style={nextTone === "red" || nextTone === "amber" ? { color: TONES[nextTone].ink, fontWeight: 500 } : undefined}>{nextOf(m, s.moved)}</span>
-        </span>
+      <span className={r.mIcon}>
+        <MachineIcon m={m} size={28} />
       </span>
-      <span className={r.mHours}>{m.hoursToday > 0 ? hrs(m.hoursToday) : <i className={kitStyles.dash} aria-label="No hours" role="img" />}</span>
+      <span className={r.mName}>
+        <span className={r.ellipsis}>{nameOf(m)}</span>
+        {!m.owned && <span className={r.hired}>Hired</span>}
+      </span>
+      <span className={r.mHours}>{m.hoursToday > 0 ? hrs(m.hoursToday) : <i className={kitStyles.dash} aria-label="No hours today" role="img" />}</span>
       <span className={r.mStatus}>
         <Chip tone={st.tone} small>
           {st.word}
         </Chip>
+      </span>
+      <span className={r.mSub}>
+        {m.id} · <span style={tone === "red" || tone === "amber" ? { color: TONES[tone].ink, fontWeight: 500 } : undefined}>{nextOf(m, s.moved)}</span>
       </span>
     </>
   );
@@ -258,36 +311,112 @@ function MachineRow({ m, s, on, cue }: { m: Machine; s: EquipmentState; on?: (a:
   );
 }
 
-function MachineList({ s, on, p, cue }: { s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+/** Under a filtered list: the hired machines' terms, or the owned fleet's day */
+function ListFoot({ s }: { s: EquipmentState }) {
+  if (s.filter === "hired") {
+    const hired = EQUIPMENT.filter((m) => !m.owned);
+    const pump = HIRE_BILLS.find((h) => h.id === PUMP_BOOKING.id);
+    const line = (m: Machine): { what: string; fig: ReactNode } => {
+      if (m.id === PUMP_BOOKING.id) return { what: `${inr(PUMP_BOOKING.rate)} an hour, ${PUMP_BOOKING.minHours} h minimum`, fig: `${pump?.billed ?? MACHINE_OCTOBER_HOURS[m.id]} h billed` };
+      if (isDubai(m)) return { what: `${aed(DUBAI.scissorLift.rate)} a day since ${DUBAI.scissorLift.since}`, fig: aed(DUBAI.scissorLift.toDate) };
+      return { what: m.next, fig: `${MACHINE_OCTOBER_HOURS[m.id]} h` };
+    };
+    return (
+      <div className={r.listFoot}>
+        <p className={r.panelTitle}>Hire in October</p>
+        <ul className={r.hireList}>
+          {hired.map((m) => {
+            const x = line(m);
+            return (
+              <li key={m.id}>
+                <MachineIcon m={m} size={26} />
+                <span className={r.hlText}>
+                  <b>
+                    {nameOf(m)}
+                    {isDubai(m) && <AddOn />}
+                  </b>
+                  <span>{x.what}</span>
+                </span>
+                <b className={r.hlFig}>{x.fig}</b>
+              </li>
+            );
+          })}
+        </ul>
+        <p className={r.listNote}>
+          <Receipt aria-hidden strokeWidth={1.9} />
+          Every hire bill is checked against the hours logged on site.
+        </p>
+      </div>
+    );
+  }
+  if (s.filter === "owned") {
+    const owned = EQUIPMENT.filter((m) => m.owned);
+    const mix = (["working", "idle", "moving", "blocked"] as const)
+      .map((k) => ({ k, n: owned.filter((m) => (isMoved(m, s.moved) ? "moving" : m.status) === k).length }))
+      .filter((x) => x.n > 0);
+    const blocked = VEHICLE_PAPERS.filter((x) => x.days < 0).length;
+    return (
+      <div className={r.listFoot}>
+        <p className={r.panelTitle}>The owned fleet today</p>
+        <span className={r.mixBar} role="img" aria-label={mix.map((x) => `${STATUS[x.k].word} ${x.n}`).join(", ")}>
+          {mix.map((x) => (
+            <i key={x.k} style={{ flex: x.n, background: TONES[STATUS[x.k].tone].dot }} />
+          ))}
+        </span>
+        <p className={r.mixKey}>
+          {mix.map((x) => (
+            <span key={x.k}>
+              <i style={{ background: TONES[STATUS[x.k].tone].dot }} aria-hidden />
+              {STATUS[x.k].word} <b>{x.n}</b>
+            </span>
+          ))}
+        </p>
+        <p className={r.listNote}>
+          <Wrench aria-hidden strokeWidth={1.9} />
+          {machineOf(GENERATOR_SERVICE.id).id} is {GENERATOR_SERVICE.overdue} h past its service; {blocked} vehicle is off the road for papers.
+        </p>
+      </div>
+    );
+  }
+  return null;
+}
+
+function MachineList({ s, on, p, cue }: { s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: Cue }) {
   const gs = groups(s.filter, s.moved);
   const shown = sum(gs.map((g) => g.machines.length));
   const working = EQUIPMENT.filter((m) => inFilter(m, s.filter) && m.status === "working").length;
+  const owned = EQUIPMENT.filter((m) => m.owned).length;
   return (
     <Card
       pad={false}
       className={r.list}
       title="Machines by site"
+      sub={`${working} of ${shown} working now`}
       action={
-        <Chip tone="slate" line dot={false}>
-          {shown} machines · {working} working
-        </Chip>
+        <FilterChips
+          label="Owned or hired"
+          id="filter"
+          value={s.filter}
+          items={[
+            { id: "all", label: "All", n: EQUIPMENT.length },
+            { id: "owned", label: "Owned", n: owned },
+            { id: "hired", label: "Hired", n: EQUIPMENT.length - owned },
+          ]}
+          onPick={on ? (f) => on({ type: "filter", filter: f }) : undefined}
+          style={ringFor(cue, "filter")}
+        />
       }
       id="list"
       style={{ ...rise(p, 0), ...ringFor(cue, "list") }}
     >
       <div className={r.groups}>
-        <p className={r.colHead} aria-hidden>
-          <span>Machine and what is next</span>
-          <span>Today</span>
-          <span>Status</span>
-        </p>
         {gs.map((g) => (
-          <section key={g.site} className={r.group} aria-label={`${g.site}, ${siteName(g.site)}`}>
+          <section key={g.key} className={r.group} aria-label={`${g.key === OFF ? "Off site" : g.key}, ${siteName(g.key)}`}>
             <p className={r.gHead}>
               <MapPin aria-hidden strokeWidth={2} />
-              <b>{g.site === "Yard" ? "Yard" : g.site}</b>
-              <span className={r.ellipsis}>{siteName(g.site)}</span>
-              {g.site === "P-104" && <AddOn>Dubai company, add-on</AddOn>}
+              <b>{g.key === OFF ? "Off site" : g.key}</b>
+              <span className={r.ellipsis}>{siteName(g.key)}</span>
+              {g.key === DUBAI.project && <AddOn />}
               <span className={r.gCount}>{g.machines.length}</span>
             </p>
             <ul className={r.mList}>
@@ -297,12 +426,7 @@ function MachineList({ s, on, p, cue }: { s: EquipmentState; on?: (a: EquipmentA
             </ul>
           </section>
         ))}
-        {s.filter === "hired" && (
-          <p className={r.listNote}>
-            <Receipt aria-hidden strokeWidth={1.9} />
-            Every hire bill is checked against the hours logged on site.
-          </p>
-        )}
+        <ListFoot s={s} />
       </div>
     </Card>
   );
@@ -314,25 +438,32 @@ const FUEL_H = 160;
 const FUEL_TOP = 11;
 const FUEL_TICKS = [0, 2.5, 5, 7.5, 10];
 
-function FuelChart({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: ScreenProps["cue"] }) {
-  const padL = 30;
+function FuelChart({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: Cue }) {
+  const padL = 28;
   const padR = 2;
-  const padT = 18;
-  const padB = 22;
+  const padT = 6;
+  const padB = 24;
   const ih = FUEL_H - padT - padB;
   const iw = FUEL_W - padL - padR;
   const slot = iw / FUEL_LOG.length;
-  const bw = 24;
+  const bw = 26;
   const Y = (v: number) => padT + ih - (v / FUEL_TOP) * ih;
   const grow = easeOutCubic(span(p, 0.15, 0.85));
   const ring = ringOf(cue, "fuelAlert");
+  const title = `Backhoe loader fuel use, litres an hour, ${FUEL_LOG[0].day} to ${FUEL_LOG[FUEL_LOG.length - 1].day} Oct; normal ${BACKHOE.normal}; ${BACKHOE.alert.day} ${BACKHOE.alert.perHour} (sample)`;
   return (
-    <svg viewBox={`0 0 ${FUEL_W} ${FUEL_H}`} style={{ width: u(FUEL_W), height: u(FUEL_H), display: "block", overflow: "visible" }} role="img" aria-labelledby={`${uid}-fuel-t`}>
-      <title id={`${uid}-fuel-t`}>{`Backhoe loader fuel use, litres an hour, ${FUEL_LOG[0].day} to ${FUEL_LOG[FUEL_LOG.length - 1].day} Oct; normal ${BACKHOE.normal}; ${BACKHOE.alert.day} ${BACKHOE.alert.perHour} (sample)`}</title>
+    <svg
+      viewBox={`0 0 ${FUEL_W} ${FUEL_H}`}
+      style={{ width: u(FUEL_W), height: u(FUEL_H), display: "block", overflow: "visible" }}
+      role={on ? "group" : "img"}
+      aria-labelledby={`${uid}-fuel-t`}
+      onMouseLeave={on ? () => on({ type: "day", i: ALERT_DAY }) : undefined}
+    >
+      <title id={`${uid}-fuel-t`}>{title}</title>
       {FUEL_TICKS.map((v) => (
         <g key={v}>
           <line x1={padL} x2={FUEL_W - padR} y1={Y(v)} y2={Y(v)} stroke={v === 0 ? "#D5D1C8" : "#ECE9E3"} strokeWidth="1" />
-          <text x={padL - 8} y={Y(v) + 3.5} textAnchor="end" fontSize="10.5" fill={v === BACKHOE.normal ? "#15181E" : "#5B6270"} fontWeight={v === BACKHOE.normal ? 600 : 400}>
+          <text x={padL - 7} y={Y(v) + 4} textAnchor="end" fontSize="11" fill={v === BACKHOE.normal ? "#15181E" : "#5B6270"} fontWeight={v === BACKHOE.normal ? 600 : 400}>
             {v}
           </text>
         </g>
@@ -340,25 +471,26 @@ function FuelChart({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?
       {FUEL_LOG.map((d, i) => {
         const alert = i === ALERT_DAY;
         const on_ = i === s.day;
-        const bh = (d.perHour / FUEL_TOP) * ih * grow;
+        const bh = Math.max(0, (d.perHour / FUEL_TOP) * ih * grow);
         const x = padL + slot * i + (slot - bw) / 2;
         const y = padT + ih - bh;
-        const fill = alert ? "#FFB81C" : "#2457D6";
+        const fill = alert ? "#FFB81C" : on_ ? "#2457D6" : "#C3D3F6";
+        const ink = alert ? "#15181E" : on_ ? "#FFFFFF" : "#1B3F8F";
         return (
           <g key={d.day}>
-            <rect x={x} y={y} width={bw} height={Math.max(0, bh)} rx="5" fill={fill} opacity={alert || on_ ? 1 : 0.42} data-box={alert ? "fuelAlert" : undefined} />
+            <rect x={x} y={y} width={bw} height={bh} rx="5" fill={fill} data-box={alert ? "fuelAlert" : undefined} />
             {alert && ring > 0 && <rect x={x - 5} y={y - 5} width={bw + 10} height={bh + 10} rx="9" fill="none" stroke={`rgb(36 87 214 / ${ring})`} strokeWidth="3" />}
-            <text x={x + bw / 2} y={y - 6} textAnchor="middle" fontSize="10.5" fontWeight={alert || on_ ? 600 : 400} fill={alert ? TONES.amber.ink : on_ ? "#15181E" : "#5B6270"} opacity={grow}>
+            <text x={x + bw / 2} y={y + 20} textAnchor="middle" fontSize="11" fontWeight={600} fill={ink} opacity={grow}>
               {d.perHour.toFixed(1)}
             </text>
-            <text x={padL + slot * i + slot / 2} y={FUEL_H - 5} textAnchor="middle" fontSize="10.5" fontWeight={on_ ? 600 : 400} fill={on_ ? "#15181E" : "#5B6270"}>
+            <text x={padL + slot * i + slot / 2} y={FUEL_H - 7} textAnchor="middle" fontSize="11" fontWeight={on_ ? 600 : 400} fill={on_ ? "#15181E" : "#5B6270"}>
               {d.day}
             </text>
-            {on_ && <rect x={padL + slot * i + slot / 2 - 9} y={FUEL_H - 2} width="18" height="2" rx="1" fill="#15181E" />}
+            {on_ && <rect x={padL + slot * i + slot / 2 - 10} y={FUEL_H - 2} width="20" height="2" rx="1" fill="#15181E" />}
           </g>
         );
       })}
-      <line x1={padL} x2={FUEL_W - padR} y1={Y(BACKHOE.normal)} y2={Y(BACKHOE.normal)} stroke="#15181E" strokeWidth="1.3" strokeDasharray="4 3" opacity="0.7" />
+      <line x1={padL} x2={FUEL_W - padR} y1={Y(BACKHOE.normal)} y2={Y(BACKHOE.normal)} stroke="#15181E" strokeWidth="1.3" strokeDasharray="4 3" opacity="0.75" />
       {on &&
         FUEL_LOG.map((d, i) => (
           <rect
@@ -371,7 +503,7 @@ function FuelChart({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?
             style={{ cursor: "pointer" }}
             role="button"
             tabIndex={0}
-            aria-label={`${d.day} Oct: ${d.litres} litres in ${d.hours} hours`}
+            aria-label={`${d.day} Oct: ${d.perHour} litres an hour, ${d.litres} litres in ${d.hours} hours`}
             aria-pressed={i === s.day}
             onMouseEnter={() => on({ type: "day", i })}
             onFocus={() => on({ type: "day", i })}
@@ -382,9 +514,10 @@ function FuelChart({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?
   );
 }
 
-function FuelReadout({ s, cue }: { s: EquipmentState; cue?: ScreenProps["cue"] }) {
+function FuelReadout({ s, cue }: { s: EquipmentState; cue?: Cue }) {
   const d = FUEL_LOG[s.day] ?? FUEL_LOG[ALERT_DAY];
   const above = Math.round((d.perHour / BACKHOE.normal - 1) * 100);
+  const ar44 = rule("AR-44");
   const high = above > 20;
   return (
     <div className={cx(r.readout, high && r.readoutHigh)} data-box="readout" style={ringFor(cue, "readout")} aria-live="polite">
@@ -403,12 +536,17 @@ function FuelReadout({ s, cue }: { s: EquipmentState; cue?: ScreenProps["cue"] }
           <dd>{d.litres.toFixed(1)} litres</dd>
         </div>
       </dl>
-      <Chip tone={high ? "amber" : "green"}>{high ? `${above}% above normal` : "Normal"}</Chip>
+      <Chip tone={high ? "amber" : "green"}>{high ? `${above}% above normal` : above > 0 ? `${above}% above normal` : "Normal"}</Chip>
+      {ar44 && (
+        <span className={r.roRule}>
+          Rule {ar44.id} alerts when {ar44.when.toLowerCase()}
+        </span>
+      )}
     </div>
   );
 }
 
-function Kpi({ id, label, value, unit, children, cue }: { id: string; label: string; value: ReactNode; unit?: string; children: ReactNode; cue?: ScreenProps["cue"] }) {
+function Kpi({ id, label, value, unit, children, cue }: { id: string; label: string; value: ReactNode; unit?: string; children: ReactNode; cue?: Cue }) {
   return (
     <div className={r.kpi} data-box={id} style={ringFor(cue, id)}>
       <span className={r.kpiLabel}>{label}</span>
@@ -421,12 +559,11 @@ function Kpi({ id, label, value, unit, children, cue }: { id: string; label: str
   );
 }
 
-function BackhoeBody({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function BackhoeBody({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: Cue }) {
   const o = BACKHOE.october;
   const total = o.working + o.idle + o.breakdown;
   const charged = sum(BACKHOE.chargeOut.map((c) => c.amount));
   const grow = easeOutCubic(span(p, 0.1, 0.8));
-  const ar44 = rule("AR-44");
   return (
     <>
       <div className={r.kpis} data-box="kpis" style={ringFor(cue, "kpis")}>
@@ -447,146 +584,181 @@ function BackhoeBody({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; o
             {western(BACKHOE.service.now)} of {western(BACKHOE.service.at)} h
           </span>
         </Kpi>
-        <Kpi id="charge" label="Charged to projects" value={inr(countUp(charged, p))} cue={cue}>
-          <span className={r.kpiSub}>
-            {BACKHOE.chargeOut.map((c) => `${c.project} ${c.hours} h`).join(" · ")}
+        <Kpi id="charge" label={`Charged at ${inr(BACKHOE.rate)} an hour`} value={inr(countUp(charged, p))} cue={cue}>
+          <span className={r.split}>
+            {BACKHOE.chargeOut.map((c) => (
+              <span key={c.project}>
+                <span>
+                  {c.project} · {c.hours} h
+                </span>
+                <b>{inr(c.amount)}</b>
+              </span>
+            ))}
           </span>
-          <span className={r.kpiSub}>At {inr(BACKHOE.rate)} an hour</span>
         </Kpi>
       </div>
       <div className={r.fuel} data-box="fuel" style={ringFor(cue, "fuel")}>
-        <div className={r.fuelHead}>
-          <span className={r.fuelTitle}>
-            <Fuel aria-hidden strokeWidth={1.9} />
-            Fuel use, litres an hour
-          </span>
-          <span className={r.fuelLegend}>
-            <span>
-              <i className={r.lgDash} aria-hidden />
-              Normal {BACKHOE.normal}
+        <div className={r.fuelMain}>
+          <div className={r.fuelHead}>
+            <span className={r.fuelTitle}>
+              <Fuel aria-hidden strokeWidth={1.9} />
+              Fuel use, litres an hour
             </span>
-            <span>
-              <i className={r.lgSwatch} style={{ background: TONES.amber.solid }} aria-hidden />
-              Over the limit
+            <span className={r.fuelLegend}>
+              <span>
+                <i className={r.lgDash} aria-hidden />
+                Normal {BACKHOE.normal}
+              </span>
+              <span>
+                <i className={r.lgSwatch} style={{ background: TONES.amber.solid }} aria-hidden />
+                Over the limit
+              </span>
             </span>
-          </span>
-          {ar44 && (
-            <Chip tone="amber" line dot={false} style={{ marginLeft: "auto" }}>
-              {ar44.id}: alert when {ar44.when.toLowerCase()}
-            </Chip>
-          )}
-        </div>
-        <div className={r.fuelBody}>
+          </div>
           <FuelChart uid={uid} s={s} on={on} p={p} cue={cue} />
-          <FuelReadout s={s} cue={cue} />
         </div>
+        <FuelReadout s={s} cue={cue} />
       </div>
     </>
   );
 }
 
-/** A row of plain facts for any other machine */
+/** Three tiles for any other machine: today, October so far, who owns it */
 function Facts({ m, s }: { m: Machine; s: EquipmentState }) {
-  const site = siteOf(m, s.moved);
+  const today = m.hoursToday > 0 ? hrs(m.hoursToday) : m.status === "returned" ? "Not on site" : m.status === "blocked" ? "Off the road" : isMoved(m, s.moved) ? "On the way" : "None yet";
   return (
     <div className={r.facts}>
       <div className={r.fact}>
         <span>Hours today</span>
-        <b>{m.hoursToday > 0 ? hrs(m.hoursToday) : "None yet"}</b>
+        <b>{today}</b>
       </div>
       <div className={r.fact}>
-        <span>Site</span>
-        <b className={r.ellipsis}>
-          {site === "Yard" ? "Company yard" : `${site}, ${isProject(site) ? PROJECTS[site].place.split(",")[0] : site === P105.id ? P105.name.split(", ")[1] : ""}`}
-        </b>
+        <span>October so far</span>
+        <b>{hrs(MACHINE_OCTOBER_HOURS[m.id] ?? 0)}</b>
       </div>
       <div className={r.fact}>
-        <span>Owner</span>
-        <b>{m.owned ? "Sample Builders" : "Hired"}</b>
+        <span>{m.owned ? "Owner" : "Hired from"}</span>
+        <b className={r.ellipsis}>{m.owned ? COMPANY.name : hiredFrom(m)}</b>
       </div>
     </div>
   );
 }
 
-function NextNote({ m, s }: { m: Machine; s: EquipmentState }) {
-  const tone: Tone = s.moved && m.id === MOVE_TO_SITE.id ? "blue" : m.tone;
-  const I = tone === "red" || tone === "amber" ? CalendarClock : CircleCheck;
+/** A one-line note: what is next for the machine (or why it is where it is) */
+function Note({ m, s }: { m: Machine; s: EquipmentState }) {
+  const tone = toneOfNext(m, s.moved);
+  const I = tone === "green" ? CircleCheck : tone === "slate" ? Info : CalendarClock;
+  const label = m.status === "returned" ? "Hire" : m.owned ? "Next" : "Hire";
   return (
-    <p className={cx(r.next, toneClass(tone === "slate" ? "slate" : tone))}>
+    <p className={cx(r.next, toneClass(tone))}>
       <I aria-hidden strokeWidth={2} />
       <span>
-        <b>Next</b> {nextOf(m, s.moved)}
+        <b>{label}</b> {nextOf(m, s.moved)}
       </span>
     </p>
   );
 }
 
-function OtherBody({ m, s, on, cue }: { m: Machine; s: EquipmentState; on?: (a: EquipmentAction) => void; cue?: ScreenProps["cue"] }) {
-  const papers = VEHICLE_PAPERS.filter((x) => x.id === m.id);
+/** The automations that watch this machine (features.md, AR-41 to AR-44) */
+function Rules({ m }: { m: Machine }) {
+  const ids = [m.owned && "AR-41", m.reg && "AR-42", !m.owned && "AR-43"].filter((x): x is string => !!x);
+  const list = ids.map(rule).filter((x) => !!x);
+  if (!list.length) return null;
+  return (
+    <div className={r.rules}>
+      <span className={r.rulesLabel}>Rules on this machine</span>
+      {list.map((x) => (
+        <Chip key={x.id} tone={x.on ? "green" : "slate"} line={!x.on}>
+          {x.id} {x.name}
+          {!x.on && ", off"}
+        </Chip>
+      ))}
+    </div>
+  );
+}
+
+function OtherBody({ m, s, on, cue }: { m: Machine; s: EquipmentState; on?: (a: EquipmentAction) => void; cue?: Cue }) {
+  const papers = VEHICLE_PAPERS.filter((x) => x.id === m.id && m.status !== "returned");
   const hire = HIRE_BILLS.find((x) => x.id === m.id);
-  const ar41 = rule("AR-41");
-  const ar42 = rule("AR-42");
+  const service = m.id === GENERATOR_SERVICE.id;
+  const lift = isDubai(m) && !m.owned;
+  const move = m.id === MOVE_TO_SITE.id;
+  const note = !service && !papers.length && !hire && !lift && !move;
   return (
     <div className={r.other}>
       <Facts m={m} s={s} />
-      <NextNote m={m} s={s} />
-      {m.id === GENERATOR_SERVICE.id && (
+      {note && <Note m={m} s={s} />}
+      {service && (
         <div className={r.panel}>
-          <p className={r.panelTitle}>Service</p>
+          <p className={r.panelHead}>
+            <span className={r.panelTitle}>Service</span>
+            <Chip tone="red">{GENERATOR_SERVICE.overdue} h overdue</Chip>
+          </p>
           <Progress value={1} h={8} color={TONES.red.solid} />
           <p className={r.panelLine}>
             <span>
-              Now <b>{western(GENERATOR_SERVICE.now)} h</b> · service was due at {western(GENERATOR_SERVICE.at)} h
+              Now <b>{western(GENERATOR_SERVICE.now)} h</b> on the meter
             </span>
-            <Chip tone="red">{GENERATOR_SERVICE.overdue} h overdue</Chip>
+            <span>Service was due at {western(GENERATOR_SERVICE.at)} h</span>
           </p>
-          {ar41 && <p className={r.panelNote}>Rule {ar41.id} warns at {ar41.when.toLowerCase()}.</p>}
         </div>
       )}
       {papers.length > 0 && (
         <div className={r.panel}>
           <p className={r.panelTitle}>Papers</p>
-          {papers.map((x) => (
-            <p key={x.what} className={r.panelLine}>
-              <span>{x.what}</span>
-              <Chip tone={x.tone}>{x.when}</Chip>
-            </p>
-          ))}
-          {ar42 && <p className={r.panelNote}>Rule {ar42.id} reminds the fleet manager {ar42.when.toLowerCase()}.</p>}
+          {papers.map((x) => {
+            const [when, ...rest] = x.when.split(". ");
+            return (
+              <div key={x.what} className={r.paperRow}>
+                <p className={r.panelLine}>
+                  <span>{x.what}</span>
+                  <Chip tone={x.tone}>{when.replace(/\.$/, "")}</Chip>
+                </p>
+                {rest.length > 0 && (
+                  <p className={r.panelWarn} style={{ color: TONES[x.tone].ink }}>
+                    {rest.join(". ")}
+                  </p>
+                )}
+                {x.days > 0 && <p className={r.panelNote}>{x.days} days left</p>}
+              </div>
+            );
+          })}
         </div>
       )}
       {hire && (
-        <div className={r.panel}>
-          <p className={r.panelTitle}>Hire bill, October</p>
-          <HireBars />
-          <p className={r.panelLine}>
+        <>
+          <p className={cx(r.next, toneClass("blue"))}>
+            <CalendarClock aria-hidden strokeWidth={2} />
             <span>
-              {hire.gap} h × {inr(hire.rate)}
+              <b>Booked</b> {PUMP_BOOKING.when} at {PUMP_BOOKING.site}, {inr(PUMP_BOOKING.rate)} an hour, {PUMP_BOOKING.minHours} h minimum
             </span>
-            <Chip tone="amber">{inr(hire.inQuestion)} in question</Chip>
           </p>
-        </div>
+          <div className={r.panel}>
+            <p className={r.panelHead}>
+              <span className={r.panelTitle}>Hire bill, October</span>
+              <Chip tone="amber">{inr(hire.inQuestion)} in question</Chip>
+            </p>
+            <HireBars />
+            <p className={r.panelNote}>
+              {hire.gap} h more billed than logged, at {inr(hire.rate)} an hour
+            </p>
+          </div>
+        </>
       )}
-      {m.id === PUMP_BOOKING.id && (
-        <p className={cx(r.next, toneClass("blue"))}>
-          <CalendarClock aria-hidden strokeWidth={2} />
-          <span>
-            <b>Booked</b> {PUMP_BOOKING.when} at {PUMP_BOOKING.site}, {inr(PUMP_BOOKING.rate)} an hour, {PUMP_BOOKING.minHours} h minimum
-          </span>
-        </p>
-      )}
-      {m.id === "EQ-14" && (
+      {lift && (
         <div className={r.panel}>
           <p className={r.panelTitle}>Hire so far</p>
           <p className={r.panelLine}>
             <span>
-              AED {western(DUBAI.scissorLift.rate)} a day since {DUBAI.scissorLift.since} · {DUBAI.scissorLift.daysToDate} days
+              {aed(DUBAI.scissorLift.rate)} a day since {DUBAI.scissorLift.since} · {DUBAI.scissorLift.daysToDate} days
             </span>
-            <b>AED {western(DUBAI.scissorLift.toDate)}</b>
+            <b className={r.panelFig}>{aed(DUBAI.scissorLift.toDate)}</b>
           </p>
+          <p className={r.panelNote}>Billed in dirhams to {COMPANY_UAE.name}</p>
         </div>
       )}
-      {m.id === MOVE_TO_SITE.id && <MovePanel s={s} on={on} cue={cue} />}
+      {move && <MovePanel s={s} on={on} cue={cue} />}
+      <Rules m={m} />
     </div>
   );
 }
@@ -611,7 +783,7 @@ function HireBars() {
   );
 }
 
-function MovePanel({ s, on, cue }: { s: EquipmentState; on?: (a: EquipmentAction) => void; cue?: ScreenProps["cue"] }) {
+function MovePanel({ s, on, cue }: { s: EquipmentState; on?: (a: EquipmentAction) => void; cue?: Cue }) {
   const m = machineOf(MOVE_TO_SITE.id);
   if (s.moved)
     return (
@@ -623,8 +795,9 @@ function MovePanel({ s, on, cue }: { s: EquipmentState; on?: (a: EquipmentAction
             {m.id} {nameOf(m)}
           </b>
           <span>
-            {MOVE_TO_SITE.from} to {MOVE_TO_SITE.to} · out {TODAY.short}
+            {MOVE_TO_SITE.from} to {MOVE_TO_SITE.to} · out {TODAY.short}, {TODAY.time}
           </span>
+          <span>Shown at the gate. {P105.id} starts {P105.start}.</span>
         </div>
         <Btn kind="ghost" small icon={Undo2} onClick={on ? () => on({ type: "undoMove" }) : undefined}>
           Undo
@@ -633,7 +806,6 @@ function MovePanel({ s, on, cue }: { s: EquipmentState; on?: (a: EquipmentAction
     );
   return (
     <div className={r.movePanel}>
-      <p className={r.panelTitle}>Move to site</p>
       <div className={r.route}>
         <span className={r.stop}>
           <small>From</small>
@@ -644,13 +816,11 @@ function MovePanel({ s, on, cue }: { s: EquipmentState; on?: (a: EquipmentAction
         <span className={r.stop}>
           <small>To</small>
           <b>{MOVE_TO_SITE.to}</b>
-          <span>
-            {P105.name}, starts {P105.start}
-          </span>
+          <span>{siteName(MOVE_TO_SITE.to)}</span>
         </span>
       </div>
       <div className={r.moveFoot}>
-        <span className={r.panelNote}>A gate pass is made for the site gate.</span>
+        <span className={r.panelNote}>Makes a gate pass for the site gate</span>
         <Btn kind="primary" icon={ArrowRightLeft} id="moveBtn" onClick={on ? () => on({ type: "move" }) : undefined} style={ringFor(cue, "moveBtn")}>
           Move to {MOVE_TO_SITE.to}
         </Btn>
@@ -659,10 +829,11 @@ function MovePanel({ s, on, cue }: { s: EquipmentState; on?: (a: EquipmentAction
   );
 }
 
-function Detail({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function Detail({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: Cue }) {
   const m = machineOf(s.open);
   const st = statusOf(m, s.moved);
   const site = siteOf(m, s.moved);
+  const where = m.status === "returned" ? `Back with the hire firm · was at ${m.site}, ${shortName(m.site as ProjectId)}` : site === "Yard" ? "At the company yard" : `At ${site}, ${siteName(site)}`;
   return (
     <Card className={r.detail} id="detail" style={{ ...rise(p, 0.06), ...ringFor(cue, "detail") }}>
       <div className={r.dHead}>
@@ -675,24 +846,27 @@ function Detail({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?: (
           <h3 className={r.dTitle}>{nameOf(m)}</h3>
           <p className={r.dSub}>
             <MapPin aria-hidden strokeWidth={2} />
-            At {site === "Yard" ? "the company yard" : `${site}, ${siteName(site)}`}
+            <span className={r.ellipsis}>{where}</span>
           </p>
         </div>
-        <Chip tone={st.tone}>
-          {st.word}
-          {m.hoursToday > 0 && ` · ${hrs(m.hoursToday)} today`}
-        </Chip>
+        <span className={r.dChips}>
+          {isDubai(m) && <AddOn />}
+          <Chip tone={st.tone}>
+            {st.word}
+            {m.hoursToday > 0 && ` · ${hrs(m.hoursToday)} today`}
+          </Chip>
+        </span>
       </div>
       {m.id === BACKHOE.id ? <BackhoeBody uid={uid} s={s} on={on} p={p} cue={cue} /> : <OtherBody m={m} s={s} on={on} cue={cue} />}
     </Card>
   );
 }
 
-function Mini({ id, open, title, sub, icon: I, tone, chip, children, s, on, p, at, cue }: { id: string; open: string; title: string; sub: string; icon: LucideIcon; tone: Tone; chip: ReactNode; children: ReactNode; s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; at: number; cue?: ScreenProps["cue"] }) {
-  const go = on ? () => on({ type: "open", id: open }) : undefined;
+function Mini({ id, open, title, sub, icon: I, tone, chip, children, s, on, p, at, cue }: { id: string; open: string; title: string; sub: string; icon: LucideIcon; tone: Tone; chip?: ReactNode; children: ReactNode; s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; at: number; cue?: Cue }) {
+  const go = on ? () => on({ type: "open", id: open, from: id }) : undefined;
   return (
     <section
-      className={cx(kitStyles.card, r.mini, go && r.miniLive, s.open === open && r.miniOn)}
+      className={cx(kitStyles.card, r.mini, go && r.miniLive, s.open === open && s.from === id && r.miniOn)}
       data-box={id}
       role={go ? "button" : undefined}
       tabIndex={go ? 0 : undefined}
@@ -716,44 +890,62 @@ function Mini({ id, open, title, sub, icon: I, tone, chip, children, s, on, p, a
   );
 }
 
-function Cards({ s, on, p, cue }: { s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function Cards({ s, on, p, cue }: { s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: Cue }) {
   const gen = machineOf(GENERATOR_SERVICE.id);
   const hire = HIRE_BILLS[0];
   const pump = machineOf(PUMP_BOOKING.id);
+  const blocked = VEHICLE_PAPERS.filter((x) => x.days < 0);
   return (
     <div className={r.minis} data-box="cards" style={ringFor(cue, "cards")}>
-      <Mini id="c-service" open={gen.id} title="Service due" sub={`${nameOf(gen)} · ${gen.site}`} icon={Wrench} tone="red" chip={<Chip tone="red">{GENERATOR_SERVICE.overdue} h overdue</Chip>} s={s} on={on} p={p} at={0.12} cue={cue}>
+      <Mini id="c-service" open={gen.id} title="Service due" sub={`${nameOf(gen)} · ${gen.site}`} icon={Wrench} tone="red" s={s} on={on} p={p} at={0.12} cue={cue}>
         <Progress value={1} h={6} color={TONES.red.solid} />
         <p className={r.miniLine}>
           <span>
             {western(GENERATOR_SERVICE.now)} h now · due at {western(GENERATOR_SERVICE.at)} h
           </span>
+          <b style={{ color: TONES.red.ink }}>{GENERATOR_SERVICE.overdue} h overdue</b>
         </p>
         <p className={r.miniLine}>
-          <span>{nameOf(machineOf(BACKHOE.id))}</span>
+          <span>
+            {nameOf(machineOf(BACKHOE.id))} · {BACKHOE.id}
+          </span>
           <b style={{ color: TONES.amber.ink }}>{BACKHOE.service.left} h to go</b>
         </p>
       </Mini>
-      <Mini id="c-papers" open="EQ-08" title="Papers" sub="Insurance, fitness and permits" icon={FileText} tone="amber" chip={<Chip tone="red">1 blocked</Chip>} s={s} on={on} p={p} at={0.15} cue={cue}>
+      <Mini
+        id="c-papers"
+        open={blocked[0]?.id ?? VEHICLE_PAPERS[0].id}
+        title="Papers"
+        sub="Insurance and permits"
+        icon={FileText}
+        tone="amber"
+        chip={blocked.length > 0 ? <Chip tone="red">{blocked.length} blocked</Chip> : undefined}
+        s={s}
+        on={on}
+        p={p}
+        at={0.15}
+        cue={cue}
+      >
         <ul className={r.papers}>
           {VEHICLE_PAPERS.map((x) => (
             <li key={x.what}>
               <i style={{ background: TONES[x.tone].dot }} aria-hidden />
               <span className={r.ellipsis}>{x.what}</span>
-              <b style={x.tone === "green" ? undefined : { color: TONES[x.tone].ink }}>{x.days > 0 ? `${x.days} days` : x.days < 0 ? "Ended" : "Filed"}</b>
+              <b style={x.tone === "green" ? undefined : { color: TONES[x.tone].ink }}>{x.when.split(". ")[0].replace(/^Ends /, "").replace(/\.$/, "")}</b>
             </li>
           ))}
         </ul>
       </Mini>
-      <Mini id="c-hire" open={hire.id} title="Hire bills" sub={hire.what} icon={Receipt} tone="amber" chip={<Chip tone="amber">{inr(hire.inQuestion)} in question</Chip>} s={s} on={on} p={p} at={0.18} cue={cue}>
+      <Mini id="c-hire" open={hire.id} title="Hire bills" sub={hire.what} icon={Receipt} tone="amber" s={s} on={on} p={p} at={0.18} cue={cue}>
         <HireBars />
         <p className={r.miniLine}>
           <span>
-            {hire.gap} h more billed than logged, at {inr(hire.rate)} an hour
+            {hire.gap} h × {inr(hire.rate)}
           </span>
+          <b style={{ color: TONES.amber.ink }}>{inr(hire.inQuestion)} in question</b>
         </p>
       </Mini>
-      <Mini id="c-booking" open={pump.id} title="Tomorrow" sub={`${nameOf(pump)} booked at ${PUMP_BOOKING.site}`} icon={CalendarClock} tone="blue" chip={<Chip tone="blue">Booked</Chip>} s={s} on={on} p={p} at={0.21} cue={cue}>
+      <Mini id="c-booking" open={pump.id} title="Tomorrow" sub={`${nameOf(pump)} at ${PUMP_BOOKING.site}`} icon={CalendarClock} tone="blue" chip={<Chip tone="blue">Booked</Chip>} s={s} on={on} p={p} at={0.21} cue={cue}>
         <p className={r.bookWhen}>{PUMP_BOOKING.when}</p>
         <p className={r.miniLine}>
           <span>
@@ -769,43 +961,26 @@ function Cards({ s, on, p, cue }: { s: EquipmentState; on?: (a: EquipmentAction)
 /* ———————————————— equipment: the page ———————————————— */
 
 export function EquipmentPage({ uid, p = 1, s = EQUIPMENT_DEFAULT, on, cue }: ScreenProps<EquipmentState, EquipmentAction>) {
-  const owned = EQUIPMENT.filter((m) => m.owned).length;
-  const hired = EQUIPMENT.length - owned;
-  const hoursToday = sum(EQUIPMENT.map((m) => m.hoursToday));
-  const filter = (
-    <Segmented
-      label="Owned or hired"
-      id="filter"
-      value={s.filter}
-      items={[
-        { id: "all" as const, label: "All", count: EQUIPMENT.length },
-        { id: "owned" as const, label: "Owned", count: owned },
-        { id: "hired" as const, label: "Hired", count: hired },
-      ]}
-      onChange={on ? (f) => on({ type: "filter", filter: f }) : undefined}
-      style={ringFor(cue, "filter")}
-    />
-  );
+  // the India company's machines; the Dubai lift is the second company's (an add-on)
+  const indiaHours = sum(EQUIPMENT.filter((m) => !isDubai(m)).map((m) => m.hoursToday));
   return (
     <>
       <TopBar
-        kicker={`${TODAY.short} ${YEAR} · ${TODAY.time} · ${western(hoursToday, 1)} machine hours logged today`}
+        kicker={`${TODAY.short} ${YEAR} · ${TODAY.time} · ${western(indiaHours, 1)} machine hours today in India`}
         title="Equipment and fleet"
-        actions={filter}
         user={STAFF.rafeeq.name}
-        search="Search machines, numbers"
-        newLabel={null}
+        search="Search machines"
+        newLabel="Move a machine"
+        onNew={on ? () => on({ type: "open", id: MOVE_TO_SITE.id }) : undefined}
       />
-      <Page className={r.eq}>
-        <MachineList s={s} on={on} p={p} cue={cue} />
-        <div className={r.eqRight}>
-          <Detail uid={uid} s={s} on={on} p={p} cue={cue} />
-          <Cards s={s} on={on} p={p} cue={cue} />
+      <Page>
+        <div className={r.eq} data-box="page">
+          <MachineList s={s} on={on} p={p} cue={cue} />
+          <div className={r.eqRight}>
+            <Detail uid={uid} s={s} on={on} p={p} cue={cue} />
+            <Cards s={s} on={on} p={p} cue={cue} />
+          </div>
         </div>
-        <Toast show={!!s.toast}>
-          <CircleCheck aria-hidden strokeWidth={2} />
-          {s.toast}
-        </Toast>
       </Page>
     </>
   );
@@ -825,7 +1000,6 @@ export type WorkforceState = {
   sheet: boolean;
   /** the Dubai salary file (WPS) has been made */
   wps: boolean;
-  toast: string | null;
 };
 export type WorkforceAction =
   | { type: "site"; site: WorkforceSite }
@@ -835,7 +1009,7 @@ export type WorkforceAction =
   | { type: "close" }
   | { type: "wps" };
 
-export const WORKFORCE_DEFAULT: WorkforceState = { site: "P-102", lang: RAKESH_SLIP.lang, helped: [], sheet: false, wps: false, toast: null };
+export const WORKFORCE_DEFAULT: WorkforceState = { site: "P-102", lang: RAKESH_SLIP.lang, helped: [], sheet: false, wps: false };
 
 /** The site engineer who took a site's attendance helps a new guest worker register */
 const helperFor = (project: string) => ATTENDANCE.find((a) => a.project === project)?.takenBy ?? STAFF.sanjay.name;
@@ -844,74 +1018,57 @@ const WPS = DUBAI_WORKFORCE.wps;
 export function workforceReduce(s: WorkforceState, a: WorkforceAction): WorkforceState {
   switch (a.type) {
     case "site":
-      return a.site === s.site ? s : { ...s, site: a.site, toast: null };
+      return a.site === s.site ? s : { ...s, site: a.site };
     case "lang":
-      return a.lang === s.lang ? s : { ...s, lang: a.lang, toast: null };
-    case "help": {
-      if (s.helped.includes(a.name)) return s;
-      const g = GUEST_WORKERS.list.find((x) => x.name === a.name);
-      return g ? { ...s, helped: [...s.helped, a.name], toast: `Task sent to ${helperFor(g.project)}: help ${g.name} register` } : s;
-    }
+      return a.lang === s.lang ? s : { ...s, lang: a.lang };
+    case "help":
+      return s.helped.includes(a.name) || !GUEST_WORKERS.list.some((x) => x.name === a.name) ? s : { ...s, helped: [...s.helped, a.name] };
     case "approve":
-      return { ...s, sheet: true, toast: null };
+      return s.sheet ? s : { ...s, sheet: true };
     case "close":
       return s.sheet ? { ...s, sheet: false } : s;
     case "wps":
-      return s.wps ? s : { ...s, wps: true, toast: `${WPS.file} made: ${WPS.of} workers, AED ${western(WPS.amount)}` };
+      return s.wps ? s : { ...s, wps: true };
   }
 }
 
 /** Camera targets on the 1280 x 760 canvas (the default state; checked against the DOM on /dev/cx-resources) */
 export const WORKFORCE_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
-  sites: { x: 224, y: 84, w: 520, h: 28 },
-  attendance: { x: 224, y: 124, w: 324, h: 390 },
-  proof: { x: 242, y: 190, w: 288, h: 56 },
-  gangs: { x: 242, y: 256, w: 288, h: 210 },
-  guest: { x: 224, y: 526, w: 324, h: 222 },
-  wages: { x: 560, y: 124, w: 316, h: 330 },
-  approveBtn: { x: 702, y: 400, w: 156, h: 36 },
-  wps: { x: 560, y: 466, w: 316, h: 282 },
-  wpsBtn: { x: 728, y: 694, w: 130, h: 36 },
-  slip: { x: 888, y: 124, w: 376, h: 624 },
-  langs: { x: 906, y: 186, w: 150, h: 300 },
-  phone: { x: 1062, y: 186, w: 184, h: 400 },
+  sites: { x: 224, y: 84, w: 552, h: 28 },
+  attendance: { x: 224, y: 124, w: 324, h: 372 },
+  proof: { x: 242, y: 188, w: 288, h: 60 },
+  gangs: { x: 242, y: 256, w: 288, h: 190 },
+  guest: { x: 224, y: 508, w: 324, h: 240 },
+  slip: { x: 560, y: 124, w: 376, h: 624 },
+  roster: { x: 578, y: 188, w: 340, h: 74 },
+  langs: { x: 578, y: 276, w: 150, h: 288 },
+  phone: { x: 742, y: 276, w: 176, h: 344 },
+  wps: { x: 948, y: 124, w: 316, h: 322 },
+  wpsBtn: { x: 1108, y: 394, w: 138, h: 36 },
+  wages: { x: 948, y: 458, w: 316, h: 290 },
+  approveBtn: { x: 1067, y: 694, w: 179, h: 36 },
   /** with `sheet` open */
   sheet: { x: 844, y: 84, w: 420, h: 664 },
 };
 
 /* ———————————————— workforce: pieces ———————————————— */
 
-const SITE_CHIPS: readonly { id: WorkforceSite; label: string; n: string; addOn?: true }[] = [
+const SITE_CHIPS: readonly ChipItem<WorkforceSite>[] = [
   { id: "india", label: "All India", n: `${ROSTER.present} of ${ROSTER.total}` },
   ...ATTENDANCE.map((a) => ({ id: a.project as WorkforceSite, label: a.project, n: `${a.present}` })),
   { id: "dubai", label: "Dubai", n: `${DUBAI_WORKFORCE.onSite} of ${DUBAI_WORKFORCE.roster}`, addOn: true },
 ];
+const LAST_TAKEN = ATTENDANCE.reduce((a, b) => (minsOf(b.at) > minsOf(a.at) ? b : a)).at;
+const FIRST_TAKEN = ATTENDANCE.reduce((a, b) => (minsOf(b.at) < minsOf(a.at) ? b : a)).at;
 
-function SiteChips({ s, on, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; cue?: ScreenProps["cue"] }) {
+function SiteChips({ s, on, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; cue?: Cue }) {
   return (
-    <div className={r.sites} data-box="sites" role={on ? "group" : undefined} aria-label={on ? "Sites" : undefined} style={ringFor(cue, "sites")}>
-      {SITE_CHIPS.map((c) => {
-        const chosen = s.site === c.id;
-        const body = (
-          <>
-            {c.label} <b>{c.n}</b>
-            {c.addOn && <span className={r.chipAddOn}>Add-on</span>}
-          </>
-        );
-        return on ? (
-          <button key={c.id} type="button" className={cx(r.filter, chosen && r.filterOn)} aria-pressed={chosen} onClick={() => on({ type: "site", site: c.id })}>
-            {body}
-          </button>
-        ) : (
-          <span key={c.id} className={cx(r.filter, chosen && r.filterOn)}>
-            {body}
-          </span>
-        );
-      })}
+    <div className={r.sitesRow}>
+      <FilterChips label="Sites" id="sites" value={s.site} items={SITE_CHIPS} onPick={on ? (site) => on({ type: "site", site }) : undefined} style={ringFor(cue, "sites")} />
       <span className={r.sitesNote}>
         <CircleCheck aria-hidden strokeWidth={2} />
-        Own workers {ROSTER.presentOwn} of {ROSTER.own} · subcontractors&apos; {ROSTER.presentSub} of {ROSTER.sub}
+        From this morning&apos;s attendance, last taken at {LAST_TAKEN}
       </span>
     </div>
   );
@@ -921,7 +1078,7 @@ function SiteChips({ s, on, cue }: { s: WorkforceState; on?: (a: WorkforceAction
 function GroupPhoto({ uid }: { uid: string }) {
   const heads = [10, 22, 34, 46, 58];
   return (
-    <svg viewBox="0 0 68 46" style={{ width: u(68), height: u(46), display: "block", borderRadius: u(9) }} role="img" aria-label="Group photo (drawn sample)">
+    <svg viewBox="0 0 68 46" style={{ width: u(64), height: u(44), display: "block", flex: "none", borderRadius: u(9) }} role="img" aria-label="Group photo (drawn sample)">
       <defs>
         <clipPath id={`${uid}-gp`}>
           <rect width="68" height="46" rx="9" />
@@ -978,30 +1135,43 @@ function GangRow({ label, sub, present, roster, fill, i }: { label: string; sub:
   );
 }
 
-function AttendanceCard({ uid, s, p, cue }: { uid: string; s: WorkforceState; p: number; cue?: ScreenProps["cue"] }) {
+function Proof({ uid, cue, lines }: { uid: string; cue?: Cue; lines: readonly ReactNode[] }) {
+  return (
+    <div className={r.proof} data-box="proof" style={ringFor(cue, "proof")}>
+      <GroupPhoto uid={uid} />
+      <div className={r.proofText}>{lines}</div>
+    </div>
+  );
+}
+
+function AttendanceCard({ uid, s, p, cue }: { uid: string; s: WorkforceState; p: number; cue?: Cue }) {
   const t = cueK(cue, "ticks", 1);
   const fillOf = (i: number, n: number) => easeOutCubic(span(t, (i / n) * 0.75, (i / n) * 0.75 + 0.25));
   let head: { title: ReactNode; sub: string; present: number; of: number };
   let proof: ReactNode = null;
   let rows: ReactNode;
-  let foot: { label: string; n: number; tone?: Tone }[];
+  let foot: { label: string; n: number; tone: Tone }[];
   const att: SiteAttendance | undefined = ATTENDANCE.find((a) => a.project === s.site);
-  if (att) {
-    head = { title: `${att.project} · ${PROJECTS[att.project as ProjectId].name}`, sub: `${att.gangs.length} gangs on the roster`, present: att.present, of: att.roster };
+  if (att && isProject(att.project)) {
+    head = { title: `${att.project} · ${shortName(att.project)}`, sub: `${PROJECTS[att.project].place} · ${att.gangs.length} gangs`, present: att.present, of: att.roster };
     proof = (
-      <div className={r.proof} data-box="proof" style={ringFor(cue, "proof")}>
-        <GroupPhoto uid={uid} />
-        <div className={r.proofText}>
-          <span>
+      <Proof
+        uid={uid}
+        cue={cue}
+        lines={[
+          <span key="by" className={r.proofMain}>
             <Camera aria-hidden strokeWidth={1.9} />
-            Taken by <b>{att.takenBy}</b> at <b>{att.at}</b>
-          </span>
-          <span className={r.proofMuted}>Group photo for staff only, never shown to the client</span>
-        </div>
-        <Chip tone="green" icon={MapPin}>
-          {att.gps}
-        </Chip>
-      </div>
+            <b>{att.takenBy}</b> at <b>{att.at}</b>
+          </span>,
+          <span key="gps" className={r.proofGps}>
+            <MapPin aria-hidden strokeWidth={2} />
+            GPS {att.gps.toLowerCase()}
+          </span>,
+          <span key="who" className={r.proofMuted}>
+            Staff only, never shown to the client
+          </span>,
+        ]}
+      />
     );
     rows = att.gangs.map((g, i) => <GangRow key={g.label} i={i} label={g.label} sub={g.lead ?? "Own workers"} present={g.present} roster={g.roster} fill={fillOf(i, att.gangs.length)} />);
     foot = [
@@ -1009,25 +1179,29 @@ function AttendanceCard({ uid, s, p, cue }: { uid: string; s: WorkforceState; p:
       { label: "Absent", n: att.absent, tone: "red" },
       { label: "On leave", n: att.leave, tone: "amber" },
     ];
-  } else if (s.site === "india") {
-    head = { title: "All India", sub: `${ATTENDANCE.length} sites, own workers and subcontractors'`, present: ROSTER.present, of: ROSTER.total };
+  } else if (s.site !== "dubai") {
+    head = { title: "All India", sub: `${ATTENDANCE.length} sites · own workers and subcontractors'`, present: ROSTER.present, of: ROSTER.total };
     proof = (
-      <div className={r.proof} data-box="proof" style={ringFor(cue, "proof")}>
-        <GroupPhoto uid={uid} />
-        <div className={r.proofText}>
-          <span>
+      <Proof
+        uid={uid}
+        cue={cue}
+        lines={[
+          <span key="by" className={r.proofMain}>
             <Camera aria-hidden strokeWidth={1.9} />
-            <b>{ATTENDANCE.length} group photos</b> with GPS
-          </span>
-          <span className={r.proofMuted}>{ATTENDANCE.map((a) => `${a.project} ${a.at}`).join(" · ")}</span>
-        </div>
-        <Chip tone="green" icon={MapPin}>
-          All inside
-        </Chip>
-      </div>
+            <b>{ATTENDANCE.length} group photos</b>
+          </span>,
+          <span key="gps" className={r.proofGps}>
+            <MapPin aria-hidden strokeWidth={2} />
+            All with GPS inside the site
+          </span>,
+          <span key="who" className={r.proofMuted}>
+            Taken {FIRST_TAKEN} to {LAST_TAKEN}
+          </span>,
+        ]}
+      />
     );
     const list = [
-      ...ATTENDANCE.map((a) => ({ label: `${a.project} · ${PROJECTS[a.project as ProjectId].name.split(", ")[0]}`, sub: `Taken by ${a.takenBy} at ${a.at}`, present: a.present, roster: a.roster })),
+      ...ATTENDANCE.map((a) => ({ label: `${a.project} · ${isProject(a.project) ? shortName(a.project) : a.project}`, sub: `Taken by ${a.takenBy} at ${a.at}`, present: a.present, roster: a.roster })),
       { label: "Own workers", sub: "On the company's roll", present: ROSTER.presentOwn, roster: ROSTER.own },
       { label: "Subcontractors' workers", sub: "In their gangs on each site", present: ROSTER.presentSub, roster: ROSTER.sub },
     ];
@@ -1038,21 +1212,24 @@ function AttendanceCard({ uid, s, p, cue }: { uid: string; s: WorkforceState; p:
       { label: "On leave", n: ROSTER.leave, tone: "amber" },
     ];
   } else {
-    const p104 = PROJECTS["P-104"];
+    const id = DUBAI.project as ProjectId;
     head = {
       title: (
-        <>
-          Dubai · {p104.id} <AddOn />
-        </>
+        <span className={r.titleTag}>
+          Dubai · {id} <AddOn />
+        </span>
       ),
-      sub: `${p104.name}, Sample Builders LLC`,
+      sub: `${shortName(id)} · ${COMPANY_UAE.name}`,
       present: DUBAI_WORKFORCE.onSite,
       of: DUBAI_WORKFORCE.roster,
     };
     const maxL = Math.max(...DUBAI_WORKFORCE.languages.map((l) => l.n));
     rows = (
       <>
-        <li className={r.subHead}>Languages on the Dubai roster</li>
+        <li className={r.subHead}>
+          <span>Languages on the Dubai roster</span>
+          <span>Dubai time {TODAY.dubaiTime}</span>
+        </li>
         {DUBAI_WORKFORCE.languages.map((l) => (
           <li key={l.lang} className={r.langRow}>
             <span>{l.lang}</span>
@@ -1060,14 +1237,6 @@ function AttendanceCard({ uid, s, p, cue }: { uid: string; s: WorkforceState; p:
               <i style={{ width: `${(l.n / maxL) * 100}%`, background: TONES.blue.solid }} />
             </span>
             <b>{l.n}</b>
-          </li>
-        ))}
-        <li className={r.subHead}>Visas ending in the next 60 days</li>
-        {DUBAI_WORKFORCE.visas.map((v) => (
-          <li key={v.who} className={r.visaRow}>
-            <Avatar name={v.who} size={22} />
-            <span>{v.who}</span>
-            <b>{v.ends}</b>
           </li>
         ))}
       </>
@@ -1098,7 +1267,7 @@ function AttendanceCard({ uid, s, p, cue }: { uid: string; s: WorkforceState; p:
       <div className={r.attFoot}>
         {foot.map((f) => (
           <span key={f.label}>
-            <i style={{ background: TONES[f.tone ?? "slate"].dot }} aria-hidden />
+            <i style={{ background: TONES[f.tone].dot }} aria-hidden />
             {f.label} <b>{f.n}</b>
           </span>
         ))}
@@ -1107,81 +1276,130 @@ function AttendanceCard({ uid, s, p, cue }: { uid: string; s: WorkforceState; p:
   );
 }
 
-function GuestCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function GuestCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; p: number; cue?: Cue }) {
+  if (s.site === "dubai") {
+    const ar46 = rule("AR-46");
+    const who = Object.values(DUBAI_WORKERS);
+    return (
+      <Card
+        className={r.guest}
+        title={
+          <span className={r.titleTag}>
+            Visas ending soon <AddOn />
+          </span>
+        }
+        sub={`In the next 60 days${ar46 ? ` · rule ${ar46.id} reminds ${ar46.when.toLowerCase()}` : ""}`}
+        action={<span className={r.attBig}>{countUp(DUBAI_WORKFORCE.visas.length, p)}</span>}
+        id="guest"
+        style={{ ...rise(p, 0.05), ...ringFor(cue, "guest") }}
+      >
+        <ul className={r.visaList}>
+          {DUBAI_WORKFORCE.visas.map((v) => {
+            const w = who.find((x) => x.name === v.who);
+            return (
+              <li key={v.who}>
+                <Avatar name={v.who} size={30} figure />
+                <span className={r.guestText}>
+                  <b>{v.who}</b>
+                  <span>{w ? `${w.role} · ${w.lang}` : "Worker"}</span>
+                </span>
+                <Chip tone="amber">Ends {v.ends}</Chip>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
+    );
+  }
   const g = GUEST_WORKERS;
+  const site = isProject(s.site) ? s.site : null;
+  const list = g.list.filter((w) => !site || w.project === site);
   return (
     <Card
       className={r.guest}
       title="Guest workers"
-      sub={`From other states · ${g.arrivedThisWeek} arrived this week`}
-      action={
-        <span className={r.attBig}>
-          {countUp(g.total, p)}
-        </span>
-      }
+      sub={`All India · ${g.onFile} of ${g.total} have an Athidhi ID`}
+      action={<span className={r.attBig}>{countUp(g.total, p)}</span>}
       id="guest"
       style={{ ...rise(p, 0.05), ...ringFor(cue, "guest") }}
     >
-      <Progress value={g.onFile / g.total} h={6} color={TONES.green.solid} label={`Athidhi ID on file ${g.onFile}`} right={`${g.toRegister} to register`} />
-      <ul className={r.guestList}>
-        {g.list.map((w) => {
-          const done = s.helped.includes(w.name);
-          return (
-            <li key={w.name}>
-              <Avatar name={w.name} size={24} />
-              <span className={r.guestText}>
-                <b>{w.name}</b>
-                <span className={r.ellipsis}>
-                  {w.project} · {w.note}
+      <Progress value={g.onFile / g.total} h={6} color={TONES.green.solid} />
+      <p className={r.guestHead}>
+        <span>To register{site ? ` at ${site}` : ""}</span>
+        <b>
+          {list.length}
+          {site ? ` of ${g.toRegister}` : ""}
+        </b>
+      </p>
+      {list.length ? (
+        <ul className={r.guestList}>
+          {list.map((w) => {
+            const done = s.helped.includes(w.name);
+            return (
+              <li key={w.name}>
+                <span className={r.guestText}>
+                  <b>
+                    {w.name}
+                    {!site && <small>{w.project}</small>}
+                  </b>
+                  <span>{w.note}</span>
                 </span>
-              </span>
-              {done ? (
-                <Chip tone="blue" small>
-                  Task for {helperFor(w.project)}
-                </Chip>
-              ) : (
-                <Btn kind="soft" small icon={UserPlus} onClick={on ? () => on({ type: "help", name: w.name }) : undefined}>
-                  Help register
-                </Btn>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+                {done ? (
+                  <Chip tone="blue" small icon={CircleCheck}>
+                    Task for {helperFor(w.project)}
+                  </Chip>
+                ) : (
+                  <Btn kind="soft" small icon={UserPlus} onClick={on ? () => on({ type: "help", name: w.name }) : undefined}>
+                    Help register
+                  </Btn>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className={r.empty}>Everyone at {site} has an Athidhi ID on file. New arrivals show here to register.</p>
+      )}
     </Card>
   );
 }
 
-function WageCard({ on, p, cue }: { on?: (a: WorkforceAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function WageCard({ on, p, cue }: { on?: (a: WorkforceAction) => void; p: number; cue?: Cue }) {
   const w = WAGE_SHEET;
   const workers = sum(w.lines.map((l) => l.workers ?? 0));
   return (
-    <Card className={r.wages} title="This week's wages" sub={`${w.week} · ${workers} own workers · estimate`} action={<Chip tone="amber">Pay {w.payDay}</Chip>} id="wages" style={{ ...rise(p, 0.08), ...ringFor(cue, "wages") }}>
+    <Card
+      className={r.wages}
+      title="This week's wages"
+      sub={`All India · ${w.week}`}
+      action={
+        <Chip tone="amber" icon={Lock}>
+          Opens {w.payDay}
+        </Chip>
+      }
+      id="wages"
+      style={{ ...rise(p, 0.08), ...ringFor(cue, "wages") }}
+    >
       <ul className={r.wLines}>
         {w.lines.map((l) => (
           <li key={l.label}>
             <span className={r.wText}>
               <b>{l.label}</b>
-              <span>
-                {l.workers !== undefined ? `${l.workers} workers · ${l.days} days × ${inr(l.rate)}` : `${l.hours} h × ₹${indian(l.rate, 2)} (double rate)`}
-              </span>
+              <span>{l.workers !== undefined ? `${l.workers} workers · ${l.days} days × ${inr(l.rate)}` : `${l.hours} h × ₹${indian(l.rate, 2)}, double rate`}</span>
             </span>
             <b className={r.wAmt}>{inr(l.amount)}</b>
           </li>
         ))}
       </ul>
       <div className={r.wTotal}>
-        <span>Total so far</span>
+        <span>
+          Estimate for the week
+          <small>Paid {w.payDay}</small>
+        </span>
         <b>{inr(countUp(w.total, p))}</b>
       </div>
-      <p className={r.wStaff}>
-        Staff payroll: {STAFF_PAYROLL.staff} staff, {STAFF_PAYROLL.month} {inr(STAFF_PAYROLL.gross)}, paid {STAFF_PAYROLL.payDay}
-      </p>
       <div className={r.wFoot}>
-        <span className={r.wHint}>
-          <Clock aria-hidden strokeWidth={1.9} />
-          Opens on pay day
-        </span>
+        <span className={r.wHint}>{workers} own workers</span>
         <Btn kind="primary" icon={BadgeCheck} id="approveBtn" onClick={on ? () => on({ type: "approve" }) : undefined} style={ringFor(cue, "approveBtn")}>
           Approve wage sheet
         </Btn>
@@ -1190,24 +1408,17 @@ function WageCard({ on, p, cue }: { on?: (a: WorkforceAction) => void; p: number
   );
 }
 
-function WpsCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function WpsCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; p: number; cue?: Cue }) {
   const k = cueK(cue, "wps", 1);
   const made = s.wps;
   const checks = [
     `${WPS.checked} of ${WPS.of} have a labour card number`,
     `${WPS.checked} of ${WPS.of} have an IBAN or salary card`,
-    `Total AED ${western(WPS.amount)} for ${WPS.of} workers`,
+    `Total ${money(WPS.amount, "AED")} for ${WPS.of} workers`,
     `Made before the bank cut-off, ${WPS.cutOff}`,
   ];
   return (
-    <Card
-      className={r.wps}
-      title="Dubai salary file (WPS)"
-      sub={`Gulf payroll pack · Sample Builders LLC · ${WPS.month}`}
-      action={<AddOn />}
-      id="wps"
-      style={{ ...rise(p, 0.11), ...ringFor(cue, "wps") }}
-    >
+    <Card className={r.wps} title="Dubai salary file (WPS)" sub={`${COMPANY_UAE.name} · ${WPS.month}`} action={<AddOn />} id="wps" style={{ ...rise(p, 0.11), ...ringFor(cue, "wps") }}>
       <div className={r.wpsTop}>
         <span className={r.wpsFig}>
           <small>AED</small>
@@ -1232,86 +1443,96 @@ function WpsCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceActio
             <FileCheck2 aria-hidden strokeWidth={1.9} />
             <span>
               <b>{WPS.file}</b>
-              <span>Ready to send to the bank</span>
+              <span>All {checks.length} checks passed. Ready for the bank.</span>
             </span>
           </p>
         </>
       ) : (
-        <ul className={r.wpsLines}>
-          <li>
-            <CircleCheck aria-hidden strokeWidth={2} style={{ color: TONES.green.dot }} />
-            <span>
-              <b>
-                {WPS.checked} of {WPS.of}
-              </b>{" "}
-              workers have a labour card number and an IBAN or salary card
-            </span>
-          </li>
-          <li>
-            <CalendarClock aria-hidden strokeWidth={2} style={{ color: TONES.amber.dot }} />
-            <span>
-              Bank cut-off <b>{WPS.cutOff}</b>
-            </span>
-          </li>
-          <li>
-            <IdCard aria-hidden strokeWidth={2} />
-            <span>
-              <b>{DUBAI_WORKFORCE.visas.length} visas</b> end in the next 60 days
-            </span>
-          </li>
-          <li>
-            <Sun aria-hidden strokeWidth={2} />
-            <span>
-              Midday break: <b>{DUBAI_WORKFORCE.middayBreak}</b>
-            </span>
-          </li>
-        </ul>
+        <>
+          <ul className={r.wpsLines}>
+            <li>
+              <CircleCheck aria-hidden strokeWidth={2} style={{ color: TONES.green.dot }} />
+              <span>
+                <b>
+                  {WPS.checked} of {WPS.of}
+                </b>{" "}
+                workers have a labour card number and an IBAN or salary card
+              </span>
+            </li>
+            <li>
+              <CalendarClock aria-hidden strokeWidth={2} style={{ color: TONES.amber.dot }} />
+              <span>
+                Bank cut-off <b>{WPS.cutOff}</b>
+              </span>
+            </li>
+            <li>
+              <Info aria-hidden strokeWidth={2} />
+              <span>{DUBAI_WORKFORCE.rule.replace(/ \(.*\)$/, "")}</span>
+            </li>
+            <li>
+              <IdCard aria-hidden strokeWidth={2} />
+              <span>
+                <b>{DUBAI_WORKFORCE.visas.length} visas</b> end in the next 60 days
+              </span>
+            </li>
+            <li>
+              <Sun aria-hidden strokeWidth={2} />
+              <span>
+                Midday break: <b>{DUBAI_WORKFORCE.middayBreak}</b>
+              </span>
+            </li>
+          </ul>
+          <div className={r.wpsFoot}>
+            <span className={r.wHint}>Gulf payroll pack</span>
+            <Btn kind="soft" icon={FileText} id="wpsBtn" onClick={on ? () => on({ type: "wps" }) : undefined} style={ringFor(cue, "wpsBtn")}>
+              Create WPS file
+            </Btn>
+          </div>
+        </>
       )}
-      <div className={r.wpsFoot}>
-        {made ? (
-          <span className={r.wHint}>
-            <CircleCheck aria-hidden strokeWidth={2} style={{ color: TONES.green.dot }} />
-            All {checks.length} checks passed
-          </span>
-        ) : (
-          <span className={r.wHint}>{DUBAI_WORKFORCE.rule.replace(/ \(.*\)$/, "")}</span>
-        )}
-        {!made && (
-          <Btn kind="dark" icon={FileText} id="wpsBtn" onClick={on ? () => on({ type: "wps" }) : undefined} style={ringFor(cue, "wpsBtn")}>
-            Create WPS file
-          </Btn>
-        )}
-      </div>
     </Card>
   );
 }
 
 /** English names for the language chips */
 const LANG_NAME: Record<Lang, string> = { en: "English", hi: "Hindi", ml: "Malayalam", bn: "Bengali", as: "Assamese", or: "Odia", ta: "Tamil" };
+/** English, Malayalam and Hindi are in the core; the other worker languages are an add-on, quoted per language */
 const CORE_LANGS: readonly Lang[] = ["en", "hi", "ml"];
-const rosterCount = (l: Lang) => LANGUAGES_INDIA.find((x) => x.lang === LANG_NAME[l])?.n;
 
-function LangList({ s, on, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; cue?: ScreenProps["cue"] }) {
-  const max = Math.max(...LANGUAGES_INDIA.map((l) => l.n));
+/** One bar of the India roster's languages (screens.md §3.11) */
+function RosterLangs({ cue }: { cue?: Cue }) {
+  const total = sum(LANGUAGES_INDIA.map((l) => l.n));
+  return (
+    <div className={r.roster} data-box="roster" style={ringFor(cue, "roster")}>
+      <p className={r.rosterHead}>
+        <span>Languages on the India roster</span>
+        <b>{total} workers</b>
+      </p>
+      <span className={r.rosterBar} role="img" aria-label={LANGUAGES_INDIA.map((l) => `${l.lang} ${l.n}`).join(", ")}>
+        {LANGUAGES_INDIA.map((l, i) => (
+          <i key={l.lang} style={{ flex: l.n, background: CHART[i % CHART.length] }} />
+        ))}
+      </span>
+      <ul className={r.rosterKey}>
+        {LANGUAGES_INDIA.map((l, i) => (
+          <li key={l.lang}>
+            <i style={{ background: CHART[i % CHART.length] }} aria-hidden />
+            <span>{l.lang}</span>
+            <b>{l.n}</b>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function LangList({ s, on, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; cue?: Cue }) {
   const row = (l: (typeof SLIP_LANGS)[number]) => {
     const chosen = s.lang === l.id;
-    const n = rosterCount(l.id);
     const body = (
       <>
-        <span className={r.lTop}>
-          <b lang={l.id}>{l.label}</b>
-          {n !== undefined && <span className={r.lN}>{n}</span>}
-        </span>
-        <span className={r.lBottom}>
-          <span>{LANG_NAME[l.id]}</span>
-          {n !== undefined ? (
-            <span className={r.lBar}>
-              <i style={{ width: `${(n / max) * 100}%` }} />
-            </span>
-          ) : (
-            <span className={r.lNone}>Office</span>
-          )}
-        </span>
+        <b lang={l.id}>{l.label}</b>
+        {l.id !== "en" && <span>{LANG_NAME[l.id]}</span>}
       </>
     );
     return (
@@ -1328,19 +1549,18 @@ function LangList({ s, on, cue }: { s: WorkforceState; on?: (a: WorkforceAction)
   };
   return (
     <div className={r.langs} data-box="langs" style={ringFor(cue, "langs")}>
-      <p className={r.lGroup}>In the core</p>
+      <p className={r.lGroup}>Slip language</p>
       <ul>{SLIP_LANGS.filter((l) => CORE_LANGS.includes(l.id)).map(row)}</ul>
       <p className={r.lGroup}>
         <AddOn />
       </p>
       <ul>{SLIP_LANGS.filter((l) => !CORE_LANGS.includes(l.id)).map(row)}</ul>
-      <p className={r.lFoot}>Workers on the India roster, {ROSTER.total}</p>
     </div>
   );
 }
 
 /** The worker's phone, drawn inside the page: Rakesh M.'s wage slip in the chosen language */
-function SlipPhone({ s, cue }: { s: WorkforceState; cue?: ScreenProps["cue"] }) {
+function SlipPhone({ s, cue }: { s: WorkforceState; cue?: Cue }) {
   const L = SLIP_LABELS[s.lang];
   const k = RAKESH_SLIP;
   return (
@@ -1356,10 +1576,10 @@ function SlipPhone({ s, cue }: { s: WorkforceState; cue?: ScreenProps["cue"] }) 
         </div>
         <div className={r.pHead}>
           <span className={r.pMark} aria-hidden>
-            SB
+            <Building2 strokeWidth={2} />
           </span>
           <span>
-            <b>Sample Builders</b>
+            <b>{COMPANY.name}</b>
             <small>Wage slips</small>
           </span>
         </div>
@@ -1368,7 +1588,8 @@ function SlipPhone({ s, cue }: { s: WorkforceState; cue?: ScreenProps["cue"] }) 
           <div className={r.slip} lang={s.lang}>
             <p className={r.sTitle}>{L.title}</p>
             <p className={r.sWho}>
-              {k.worker} · <span>{L.period}</span>
+              <b>{k.worker}</b>
+              <span>{L.period}</span>
             </p>
             <div className={r.sRows}>
               <p>
@@ -1409,7 +1630,7 @@ function SlipPhone({ s, cue }: { s: WorkforceState; cue?: ScreenProps["cue"] }) 
   );
 }
 
-function SlipCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function SlipCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceAction) => void; p: number; cue?: Cue }) {
   const lang = SLIP_LANGS.find((l) => l.id === s.lang) ?? SLIP_LANGS[0];
   const addOn = !CORE_LANGS.includes(s.lang);
   const rakesh = WORKERS.rakesh;
@@ -1418,36 +1639,38 @@ function SlipCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceActi
       className={r.slipCard}
       title="Wage slip, on the worker's phone"
       sub={`${rakesh.name} · ${rakesh.role.toLowerCase()}, ${rakesh.project} · sent ${RAKESH_SLIP.sent}`}
+      action={addOn ? <AddOn /> : undefined}
       id="slip"
       style={{ ...rise(p, 0.1), ...ringFor(cue, "slip") }}
     >
+      <RosterLangs cue={cue} />
       <div className={r.slipBody}>
-        <LangList s={s} on={on} cue={cue} />
+        <div className={r.slipSide}>
+          <LangList s={s} on={on} cue={cue} />
+          <p className={r.slipSent}>
+            Last pay day, {SLIPS_SENT.date}: <b>{SLIPS_SENT.sent} of {SLIPS_SENT.of}</b> slips on WhatsApp, {SLIPS_SENT.printed} printed
+          </p>
+        </div>
         <SlipPhone s={s} cue={cue} />
       </div>
-      <div className={r.slipNotes}>
-        {lang.toCheck ? (
-          <p className={cx(r.slipNote, toneClass("amber"))}>
-            <Info aria-hidden strokeWidth={2} />
-            <span>
-              {LANG_NAME[s.lang]}: translation to be checked by a native speaker{addOn ? ". Quoted per language." : "."}
-            </span>
-          </p>
-        ) : (
-          <p className={cx(r.slipNote, toneClass("green"))}>
-            <CircleCheck aria-hidden strokeWidth={2} />
-            <span>English, as the office writes it</span>
-          </p>
-        )}
-        <p className={r.slipSent}>
-          Last pay day, {SLIPS_SENT.date}: <b>{SLIPS_SENT.sent} of {SLIPS_SENT.of}</b> slips sent on WhatsApp, {SLIPS_SENT.printed} printed
+      {lang.toCheck ? (
+        <p className={cx(r.slipNote, toneClass("amber"))}>
+          <Info aria-hidden strokeWidth={2} />
+          <span>
+            {LANG_NAME[s.lang]}: translation to be checked by a native speaker{addOn ? ". An add-on, quoted per language." : "."}
+          </span>
         </p>
-      </div>
+      ) : (
+        <p className={cx(r.slipNote, toneClass("green"))}>
+          <CircleCheck aria-hidden strokeWidth={2} />
+          <span>English, as the office writes it</span>
+        </p>
+      )}
     </Card>
   );
 }
 
-function ApproveSheet({ on, cue }: { on?: (a: WorkforceAction) => void; cue?: ScreenProps["cue"] }) {
+function ApproveSheet({ on, cue }: { on?: (a: WorkforceAction) => void; cue?: Cue }) {
   const w = WAGE_SHEET;
   const workers = sum(w.lines.map((l) => l.workers ?? 0));
   const close = on ? () => on({ type: "close" }) : undefined;
@@ -1468,15 +1691,21 @@ function ApproveSheet({ on, cue }: { on?: (a: WorkforceAction) => void; cue?: Sc
           <IconBtn icon={X} label="Close" kind="ghost" onClick={close} />
         </div>
         <div className={r.sheetBody}>
-          <div className={r.bigPair}>
-            <div className={r.big}>
-              <span>Wages, estimate</span>
+          <div className={r.sheetTable}>
+            <p className={r.panelTitle}>On this sheet · {workers} own workers</p>
+            {w.lines.map((l) => (
+              <p key={l.label}>
+                <span>
+                  {l.label}
+                  <small>{l.workers !== undefined ? `${l.workers} workers, ${l.days} days` : `${l.hours} h at double rate`}</small>
+                </span>
+                <b>{inr(l.amount)}</b>
+              </p>
+            ))}
+            <p className={r.sheetTotal}>
+              <span>Estimate for the week</span>
               <b>{inr(w.total)}</b>
-            </div>
-            <div className={r.big}>
-              <span>Own workers</span>
-              <b>{workers}</b>
-            </div>
+            </p>
           </div>
           <ol className={r.steps}>
             <li>
@@ -1525,24 +1754,22 @@ export function WorkforcePage({ uid, p = 1, s = WORKFORCE_DEFAULT, on, cue }: Sc
   return (
     <>
       <TopBar kicker={`${TODAY.short} ${YEAR} · ${TODAY.time} · wages week ${WAGE_SHEET.week}`} title="Workforce and payroll" user={STAFF.sanjay.name} search="Search workers, gangs, IDs" newLabel={null} />
-      <Page className={r.wf}>
-        <SiteChips s={s} on={on} cue={cue} />
-        <div className={r.wfGrid}>
-          <div className={r.wfCol}>
-            <AttendanceCard uid={uid} s={s} p={p} cue={cue} />
-            <GuestCard s={s} on={on} p={p} cue={cue} />
+      <Page>
+        <div className={r.wf} data-box="page">
+          <SiteChips s={s} on={on} cue={cue} />
+          <div className={r.wfGrid}>
+            <div className={r.wfCol}>
+              <AttendanceCard uid={uid} s={s} p={p} cue={cue} />
+              <GuestCard s={s} on={on} p={p} cue={cue} />
+            </div>
+            <SlipCard s={s} on={on} p={p} cue={cue} />
+            <div className={r.wfCol}>
+              <WpsCard s={s} on={on} p={p} cue={cue} />
+              <WageCard on={on} p={p} cue={cue} />
+            </div>
           </div>
-          <div className={r.wfCol}>
-            <WageCard on={on} p={p} cue={cue} />
-            <WpsCard s={s} on={on} p={p} cue={cue} />
-          </div>
-          <SlipCard s={s} on={on} p={p} cue={cue} />
+          {s.sheet && <ApproveSheet on={on} cue={cue} />}
         </div>
-        {s.sheet && <ApproveSheet on={on} cue={cue} />}
-        <Toast show={!!s.toast && !s.sheet}>
-          <CircleCheck aria-hidden strokeWidth={2} />
-          {s.toast}
-        </Toast>
       </Page>
     </>
   );

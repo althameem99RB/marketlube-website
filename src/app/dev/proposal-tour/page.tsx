@@ -26,9 +26,12 @@
  *   ?kit=pets&view=print           the twelve screens as A4 sheets;
  *   ?kit=pets&view=hero            the page's hero (the laptop and the phone).
  *
- *   ?kit=construction&view=screens Lintora's sixteen interactive sample screens (the construction ERP proposal,
- *                                  11 Oct 2026) with the page's titles and captions (also the default view for
- *                                  now: the tour comes later);
+ *   ?kit=construction              Lintora's tour (the construction ERP proposal, 11 Oct 2026; 16 scenes, 75.36 s),
+ *                                  the same way: the preview;
+ *   ?kit=construction&record=1     the recorder's stage (window.__tourSeek, window.__tourDuration, window.__tourReady;
+ *                                  &wide=1: the camera held wide, no screen name and no caption, for the poster at
+ *                                  window.__tourPoster; &captions=0: no burned-in captions);
+ *   ?kit=construction&view=screens Lintora's sixteen interactive sample screens with the page's titles and captions;
  *   ?kit=construction&view=print   the sixteen screens as A4 sheets;
  *   ?kit=construction&view=hero    the page's hero (the laptop and the phone).
  */
@@ -47,6 +50,7 @@ import { proposal as petsProposal } from "@/content/proposals/pet-care-managemen
 import { ConstructionScreens } from "@/components/proposals/construction/ConstructionScreens";
 import { ConstructionScreensPrint } from "@/components/proposals/construction/ConstructionScreensPrint";
 import { ConstructionHero } from "@/components/proposals/construction/Hero";
+import { ConstructionTourStage } from "@/components/proposals/construction/ConstructionTourStage";
 import { proposal as constructionProposal } from "@/content/proposals/construction-erp-software";
 
 export const metadata: Metadata = {
@@ -101,15 +105,19 @@ export default async function ProposalTourStage({ searchParams }: { searchParams
         </div>
       );
     }
-    // view=screens, and the default until the tour exists
-    return (
-      <div className="container-wide pb-24 pt-[calc(var(--nav-h)+48px)]">
-        <h1 className="text-h2">{constructionProposal.productName} sample screens</h1>
-        <div className="mt-8">
-          <ConstructionScreens screens={constructionProposal.screens} productName={constructionProposal.productName} />
+    if (view === "screens") {
+      return (
+        <div className="container-wide pb-24 pt-[calc(var(--nav-h)+48px)]">
+          <h1 className="text-h2">{constructionProposal.productName} sample screens</h1>
+          <div className="mt-8">
+            <ConstructionScreens screens={constructionProposal.screens} productName={constructionProposal.productName} />
+          </div>
         </div>
-      </div>
-    );
+      );
+    }
+    // no view (or view=tour): the tour; &captions=0 drops the burned-in captions
+    const { captions } = (await searchParams) as { captions?: string };
+    return <ConstructionTourStage record={record === "1"} wide={wide === "1"} captions={captions !== "0"} />;
   }
 
   if (kit === "dental") {

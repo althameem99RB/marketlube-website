@@ -147,6 +147,7 @@ export const KEYS = {
   siteBanner: at("site", 1),
   siteTap: at("site", 3.25),
   siteSyncFrom: at("site", 3.5),
+  siteSyncPush: at("site", 3.75),
   siteSyncTo: at("site", 6.25),
   siteWork: at("site", 7.25),
 
@@ -171,9 +172,10 @@ export const KEYS = {
   subsStackTo: at("subcontractors", 6.25),
   subsNet: at("subcontractors", 6.5),
 
-  // 10 · equipment: the backhoe's fuel chart, its bars growing, the 9.6 bar ringed
-  equipFuel: at("equipment", 0.5),
-  equipAlert: at("equipment", 2.75),
+  // 10 · equipment: the backhoe's row and its hours, then its fuel chart, the 9.6 bar ringed
+  equipList: at("equipment", 0.5),
+  equipFuel: at("equipment", 2.5),
+  equipAlert: at("equipment", 3.75),
 
   // 11 · workforce: the gangs fill with ticks, then the Hindi wage slip on the worker's phone
   workGangs: at("workforce", 0.5),
@@ -181,12 +183,13 @@ export const KEYS = {
   workTicksTo: at("workforce", 4.75),
   workSlip: at("workforce", 5.75),
 
-  // 12 · accounts: frame and slabs in amber, then the cash line dips at week 3
+  // 12 · accounts: frame and slabs in amber, money owed by age, then the cash line dips at week 3
   accFrame: at("accounts", 0.5),
-  accCash: at("accounts", 5),
-  accLineFrom: at("accounts", 5.5),
-  accLineTo: at("accounts", 8),
-  accLow: at("accounts", 8),
+  accOwed: at("accounts", 3.25),
+  accCash: at("accounts", 5.5),
+  accLineFrom: at("accounts", 6),
+  accLineTo: at("accounts", 8.25),
+  accLow: at("accounts", 8.25),
 
   // 13 · automations: When, If, Send, At in turn, then the WhatsApp preview slides up
   autoRule: at("automations", 0.5),
@@ -208,7 +211,8 @@ export const KEYS = {
   askConfirm: at("ask", 6.25),
   askTap: at("ask", 8.5),
 
-  // 15 · client portal: Home, Live, then Money with where the money went, then CO-03 approved
+  // 15 · client portal: the phone rises on Home, then Live, then Money with where the money went, then CO-03 approved
+  portalHome: at("portal", 0.75),
   portalLive: at("portal", 2.5),
   portalMoney: at("portal", 5),
   portalApproved: at("portal", 7.5),

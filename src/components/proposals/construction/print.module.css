@@ -3,6 +3,11 @@
  * page, is headed "Sample data", and needs about 186 x 270 mm (the proposal's print CSS fits it on an A4 page).
  * Sizes in mm and pt; the screens inside keep their design pixels (var(--cku)). Lintora's ink, night and amber;
  * the kicker uses the amber ink (#7A4B00), never amber words on white.
+ *
+ * The first sheet follows the section's heading and its note on the same page (proposal.css), so a sheet must fit
+ * under them: on paper (the page prints the sheets at 0.9) the heading and the note take about 37 mm of the page's
+ * 261, and a sheet of two desk screens about 220 mm. At 144 mm wide with 6 mm gaps it was 228 mm, so the first
+ * sheet did not fit, and Chrome split the note across two pages (measured 11 Oct 2026).
  */
 
 .root {
@@ -34,7 +39,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 6mm;
+  gap: 4.5mm;
   background: #fff;
   break-before: page;
   page-break-before: always;
@@ -81,14 +86,14 @@
 
 .desk {
   margin: 0 auto;
-  width: 144mm;
+  width: 140mm;
   break-inside: avoid;
 }
 
 /* The rugged tablet: its bumpers reach a little past the frame, so it sits a touch narrower */
 .tablet {
   margin: 0 auto;
-  width: 140mm;
+  width: 136mm;
   break-inside: avoid;
 }
 
@@ -111,7 +116,7 @@
   display: flex;
   flex-direction: column;
   gap: 1mm;
-  margin-top: 3mm;
+  margin-top: 2mm;
   font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 .capBeside {

@@ -50,7 +50,19 @@ export default async function CxProjectsPage({ searchParams }: { searchParams: P
             <div style={{ height: 24 }} />
             <Still screen="boards" cue={{ ring: ["readyBtn"], k: { fly: 0.5 } }} />
             <div style={{ height: 24 }} />
-            <Still screen="boards" boards={handed} cue={{ ring: ["arrived", "tabs"] }} />
+            <Still screen="boards" boards={handed} cue={{ ring: ["arrived", "toast", "tab-mep"] }} />
+            <h2 style={h2}>Other states</h2>
+            <Still screen="schedule" schedule={{ ...SCHEDULE_DEFAULT, shift: 4 }} cue={{ ring: ["note", "today", "kpis"] }} />
+            <div style={{ height: 24 }} />
+            <Still screen="schedule" schedule={{ ...SCHEDULE_DEFAULT, critical: true, shift: 10 }} />
+            <div style={{ height: 24 }} />
+            <Still screen="boards" boards={boardsReduce(BOARDS_DEFAULT, { type: "move", id: "C-41", col: "doing" })} cue={{ ring: ["blockNote"] }} />
+            <div style={{ height: 24 }} />
+            <Still screen="boards" boards={{ ...BOARDS_DEFAULT, view: "List" }} />
+            <div style={{ height: 24 }} />
+            <Still screen="boards" boards={{ ...BOARDS_DEFAULT, view: "Calendar" }} />
+            <div style={{ height: 24 }} />
+            <Still screen="boards" boards={{ ...BOARDS_DEFAULT, view: "Gantt", tab: "mep" }} />
           </section>
         )}
       </div>

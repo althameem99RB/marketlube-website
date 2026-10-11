@@ -19,7 +19,7 @@ export default async function CxResourcesPage({ searchParams }: { searchParams: 
   const show = (k: string) => !only || only === k;
   const h2 = { fontSize: 20, fontWeight: 600, margin: "40px 0 12px" } as const;
   return (
-    <div style={{ background: "#0b0d12", color: "#ffffff", minHeight: "100vh", padding: "calc(var(--nav-h, 64px) + 24px) 16px 96px" }}>
+    <div style={{ background: "#0b0d12", color: "#ffffff", minHeight: "100vh", padding: "calc(var(--nav-h, 64px) + 24px) 16px 96px", overflowX: "clip" }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
         <h1 style={{ fontSize: 28, fontWeight: 600 }}>Lintora screens: resources</h1>
         {show("equipment") && (
@@ -45,7 +45,11 @@ export default async function CxResourcesPage({ searchParams }: { searchParams: 
             <div style={{ height: 24 }} />
             <Still screen="workforce" cue={{ ring: ["gangs", "phone", "sites"] }} />
             <div style={{ height: 24 }} />
-            <Still screen="workforce" workforce={{ site: "dubai", lang: "hi", helped: [], sheet: false, wps: true, toast: null }} cue={{ ring: ["wps"], k: { wps: 0.5 } }} />
+            <Still screen="workforce" workforce={{ site: "dubai", lang: "hi", helped: [], sheet: false, wps: true }} cue={{ ring: ["wps"], k: { wps: 0.5 } }} />
+            <div style={{ height: 24 }} />
+            <Still screen="workforce" workforce={{ site: "P-102", lang: "hi", helped: [], sheet: true, wps: false }} cue={{ ring: ["sheet"] }} />
+            <div style={{ height: 24 }} />
+            <Still screen="equipment" equipment={{ filter: "all", open: "EQ-10", from: null, day: 5, moved: false }} cue={{ ring: ["moveBtn", "m-EQ-10"] }} />
           </section>
         )}
       </div>

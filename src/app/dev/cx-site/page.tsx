@@ -46,7 +46,7 @@ function LiveReport() {
       <Frame nav="siteReports" bar="Daily site report" title="Daily site report">
         <SiteReportPage uid="live-report" s={s} on={d} />
       </Frame>
-      <pre data-state style={{ color: "#9bacc4", fontSize: 12, marginTop: 8, whiteSpace: "pre-wrap" }}>{JSON.stringify(s)}</pre>
+      <pre data-state style={{ color: "#9bacc4", fontSize: 12, marginTop: 8, whiteSpace: "pre-wrap", wordBreak: "break-all" }}>{JSON.stringify(s)}</pre>
     </div>
   );
 }
@@ -58,7 +58,7 @@ function LiveQuality() {
       <Frame nav="quality" bar="Quality and safety" title="Quality, safety and drawings">
         <QualityPage uid="live-quality" s={s} on={d} />
       </Frame>
-      <pre data-state style={{ color: "#9bacc4", fontSize: 12, marginTop: 8, whiteSpace: "pre-wrap" }}>{JSON.stringify(s)}</pre>
+      <pre data-state style={{ color: "#9bacc4", fontSize: 12, marginTop: 8, whiteSpace: "pre-wrap", wordBreak: "break-all" }}>{JSON.stringify(s)}</pre>
     </div>
   );
 }
@@ -112,16 +112,20 @@ function Body() {
             <StillReport cue={{ k: { sync: 1 }, ring: ["sync"] }} />
             <h2 style={h2}>Report in Hindi, online, changed</h2>
             <StillReport s={{ ...SITE_REPORT_DEFAULT, lang: "hi", online: true, sending: 7, waiting: 0, labour: [6, 10, 2, 3, 2], work: [50, 40, 3, 4], added: 1 }} />
+            <h2 style={h2}>Report in Malayalam, offline again after a sync, bright light</h2>
+            <StillReport s={{ ...SITE_REPORT_DEFAULT, lang: "ml", online: false, sending: 7, waiting: 0, run: 1, bright: true }} />
             {tabs.map((t) => (
               <div key={t}>
                 <h2 style={h2}>Quality: {t}</h2>
                 <StillQuality s={{ ...QUALITY_DEFAULT, tab: t }} />
               </div>
             ))}
-            <h2 style={h2}>Quality: both ticked, RFI drafted, Rev B</h2>
-            <StillQuality s={{ ...QUALITY_DEFAULT, ticked: ["c06", "c07"] }} />
+            <h2 style={h2}>Quality: both ticked and sent, bright light; two RFI drafts on Rev B; closed snags</h2>
+            <StillQuality s={{ ...QUALITY_DEFAULT, ticked: ["c06", "c07"], sent: true, bright: true }} />
             <div style={{ height: 24 }} />
-            <StillQuality s={{ ...QUALITY_DEFAULT, tab: "drawings", rev: "B", rfi: "c07" }} />
+            <StillQuality s={{ ...QUALITY_DEFAULT, tab: "drawings", rev: "B", rfis: ["c07", "c06"] }} />
+            <div style={{ height: 24 }} />
+            <StillQuality s={{ ...QUALITY_DEFAULT, tab: "snags", snags: "closed", pin: "SN-06" }} />
           </section>
         )}
       </div>

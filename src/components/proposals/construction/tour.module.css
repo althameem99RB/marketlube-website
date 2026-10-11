@@ -1,0 +1,207 @@
+/*
+ * Lintora's tour stage (ConstructionTour.tsx): 1280 x 720 in plain pixels on Lintora's night ground (the rail's own
+ * colour), the device frames moved by the camera, "Sample data" top right on every frame, the screen's name top left,
+ * the scene's line as a caption at the bottom. Nothing animates by itself: every value is set from t, and the
+ * screens inside draw "still" (no transitions, no CSS animations).
+ */
+.stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #0e1726;
+  font-family: var(--font-poppins, "Poppins"), ui-sans-serif, system-ui, sans-serif;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.frame {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+/* ———————————————— the chips over every frame ———————————————— */
+
+.sample {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #15181e;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgb(14 23 38 / 0.12), 0 6px 18px -8px rgb(0 0 0 / 0.45);
+  z-index: 14;
+}
+.sample::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #ffb81c;
+  transform: rotate(45deg);
+}
+.label {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #ffb81c;
+  color: #15181e;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.45);
+  z-index: 13;
+}
+.labelNum {
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+/* ———————————————— the caption (the scene's line) ———————————————— */
+
+.captionWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  display: flex;
+  justify-content: center;
+  padding: 0 120px;
+  z-index: 13;
+  pointer-events: none;
+}
+.captionLeft {
+  justify-content: flex-start;
+  padding: 0 0 0 112px;
+}
+.caption {
+  margin: 0;
+  max-width: 1000px;
+  padding: 11px 22px 12px;
+  border-radius: 14px;
+  background: rgb(14 23 38 / 0.94);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px -14px rgb(0 0 0 / 0.6);
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+.captionLeft .caption {
+  max-width: 600px;
+  text-align: left;
+}
+
+/* ———————————————— the cursor, over everything ———————————————— */
+
+.cursorLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+.cursorBox {
+  --cku: 1px;
+  position: absolute;
+  inset: 0;
+}
+
+/* ———————————————— the title and end cards ———————————————— */
+
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding-bottom: 64px;
+  text-align: center;
+}
+.lockup {
+  display: block;
+  overflow: visible;
+}
+.descriptor {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #aeb8c8;
+}
+.endLine {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+.honest {
+  margin: 0;
+  font-size: 15px;
+  color: #aeb8c8;
+}
+
+/* ———————————————— scene 15: the big words beside the phone ———————————————— */
+
+.words {
+  position: absolute;
+  left: 112px;
+  top: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wordsKicker {
+  position: absolute;
+  left: 112px;
+  top: 106px;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffb81c;
+}
+.word {
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.wordSub {
+  position: absolute;
+  left: 112px;
+  top: 486px;
+  margin: 0;
+  max-width: 560px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #aeb8c8;
+}

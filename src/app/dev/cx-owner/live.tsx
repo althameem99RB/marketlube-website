@@ -1,9 +1,11 @@
 "use client";
 
 /**
- * The owner screens (Today, Ask Lintora) with their reducers wired, as the viewer will hold them. Dev only.
+ * The owner screens (Today, Ask Lintora) with their reducers wired, as the viewer holds them. Dev only. Like the
+ * viewer, a screen's `go` request is answered after a beat with "settle" (the viewer moves to the screen asked for;
+ * here we stay and only clear the "Opening ..." toast).
  */
-import { useReducer, type ReactNode } from "react";
+import { useEffect, useReducer, type ReactNode } from "react";
 import { AppShell, ScreenRoot, TourCursor, type NavKey, type TourCue } from "@/components/proposals/construction/kit";
 import { LaptopFrame } from "@/components/proposals/construction/frames";
 import { ASK_DEFAULT, AskPage, TODAY_DEFAULT, TodayPage, askReduce, todayReduce, type AskState, type TodayState } from "@/components/proposals/construction/screens-owner";
@@ -20,8 +22,16 @@ function Frame({ nav, title, children, cue }: { nav: NavKey; title: string; chil
   );
 }
 
+/** How long the "Opening ..." toast shows before the viewer would have moved (the viewer waits 650 ms) */
+const SETTLE_MS = 1400;
+
 export function LiveToday({ init }: { init?: TodayState }) {
   const [s, d] = useReducer(todayReduce, init ?? TODAY_DEFAULT);
+  useEffect(() => {
+    if (!s.go) return;
+    const t = window.setTimeout(() => d({ type: "settle" }), SETTLE_MS);
+    return () => window.clearTimeout(t);
+  }, [s.go]);
   return (
     <div data-live="today">
       <Frame nav="today" title="Today">
@@ -34,6 +44,11 @@ export function LiveToday({ init }: { init?: TodayState }) {
 
 export function LiveAsk({ init }: { init?: AskState }) {
   const [s, d] = useReducer(askReduce, init ?? ASK_DEFAULT);
+  useEffect(() => {
+    if (!s.go) return;
+    const t = window.setTimeout(() => d({ type: "settle" }), SETTLE_MS);
+    return () => window.clearTimeout(t);
+  }, [s.go]);
   return (
     <div data-live="ask">
       <Frame nav="ask" title="Ask Lintora">

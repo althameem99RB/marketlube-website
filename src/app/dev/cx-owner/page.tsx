@@ -9,6 +9,7 @@
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { TODAY_DEFAULT } from "@/components/proposals/construction/screens-owner";
 import { LiveAsk, LiveToday, Still } from "./live";
 
 export const metadata: Metadata = { title: "Lintora screens: owner", robots: { index: false, follow: false } };
@@ -19,7 +20,8 @@ export default async function CxOwnerPage({ searchParams }: { searchParams: Prom
   const show = (k: string) => !only || only === k;
   const h2 = { fontSize: 20, fontWeight: 600, margin: "40px 0 12px" } as const;
   return (
-    <div style={{ background: "#0b0d12", color: "#ffffff", minHeight: "100vh", padding: "calc(var(--nav-h, 64px) + 24px) 16px 96px" }}>
+    // overflow-x clip: the laptop frame's base reaches past its box (frames.module.css), which must not scroll the page sideways
+    <div style={{ background: "#0b0d12", color: "#ffffff", minHeight: "100vh", padding: "calc(var(--nav-h, 64px) + 24px) 16px 96px", overflowX: "clip" }}>
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
         <h1 style={{ fontSize: 28, fontWeight: 600 }}>Lintora screens: owner</h1>
         {show("today") && (
@@ -40,6 +42,12 @@ export default async function CxOwnerPage({ searchParams }: { searchParams: Prom
             <Still screen="today" p={0.45} />
             <div style={{ height: 24 }} />
             <Still screen="ask" p={1} cue={{ k: { typed: 0.6, answer: 0 } }} />
+            <div style={{ height: 24 }} />
+            <Still screen="ask" p={1} cue={{ k: { typed: 1, answer: 0 } }} />
+            <h2 style={h2}>Company views</h2>
+            <Still screen="today" today={{ ...TODAY_DEFAULT, company: "india" }} />
+            <div style={{ height: 24 }} />
+            <Still screen="today" today={{ ...TODAY_DEFAULT, company: "dubai" }} />
             <h2 style={h2}>Tour rings</h2>
             <Still screen="today" cue={{ ring: ["p-P-101", "cash", "al-pour", "ap-CO-03", "switch"] }} />
             <div style={{ height: 24 }} />

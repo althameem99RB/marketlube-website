@@ -76,8 +76,12 @@ const REVIEWED = dayText(REVIEW_ON);
 /** How long a priced part takes, as prices.ts words it */
 const takes = (id: PriceId): string => getPrice(id).timeline;
 
-/** The tour's scene lines (screens.md §4: 16 scenes, about 75 seconds): the film's captions now, the lead's voice-over script later */
-const TOUR_LINES = [
+/**
+ * The tour's scene lines (screens.md §4: 16 scenes, about 75 seconds), one a scene in order: the film's captions now
+ * (ConstructionTour.tsx draws them from here), the lead's voice-over script later. Scene 11 promises wage slips in
+ * English, Malayalam or Hindi only, as the core does (plan.md §9 item 5); other worker languages are an add-on.
+ */
+export const TOUR_LINES: readonly string[] = [
   "Meet Lintora: one system for your whole construction company.",
   "Every site, every team and every bill, on one screen.",
   "An enquiry from an ad becomes a site visit, a BOQ and a quote.",
@@ -88,7 +92,7 @@ const TOUR_LINES = [
   "Compare quotes, send the order, and catch cement waste early.",
   "Subcontractor bills work out retention, advance and TDS for you.",
   "Every machine: where it is, its hours and its fuel.",
-  "Attendance by gang, and wage slips on WhatsApp.",
+  "Attendance by gang, and wage slips in English, Malayalam or Hindi.",
   "See cost by package, money owed and cash for eight weeks.",
   "Automations send WhatsApp updates to clients, staff and suppliers.",
   "Ask a question in plain words. It acts only when you confirm.",
@@ -574,7 +578,7 @@ export const proposal: Proposal = {
     },
   ],
   screensNote:
-    "The screens show a made-up builder in Kerala with a sister company in Dubai, in rupees and dirhams, on Lintora Core plus five priced extras: Ask Lintora, the second company, the UAE payroll pack, live view at two more sites, and online payments. Every camera picture is an illustration.",
+    "The screens show a made-up builder in Kerala with a sister company in Dubai, in rupees and dirhams, on Lintora Core plus five priced extras, each tagged Add-on: Ask Lintora, the second company, the UAE payroll pack, live view at two more sites, and online payments. Every camera picture is an illustration.",
 
   // The sample company's Thursday, 29 October 2026 (screens.md §2.4 to §2.16, the day as data.ts moved it); the amounts are sample amounts, not our prices
   dayNote: "An example Thursday at the made-up construction company in our screens, with the extras its screens show switched on.",
