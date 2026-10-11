@@ -96,8 +96,9 @@ button.filterOn:hover {
   min-height: 0;
   padding: 0 calc(var(--cku) * 10) calc(var(--cku) * 10);
 }
-.groups > section:last-of-type {
-  margin-bottom: calc(var(--cku) * 14);
+.footWrap {
+  margin-top: auto;
+  padding-top: calc(var(--cku) * 12);
 }
 .group {
   display: flex;
@@ -107,7 +108,7 @@ button.filterOn:hover {
   display: flex;
   align-items: center;
   gap: calc(var(--cku) * 6);
-  height: calc(var(--cku) * 24);
+  height: calc(var(--cku) * 22);
   padding: 0 calc(var(--cku) * 8) 0 calc(var(--cku) * 10);
   font-size: calc(var(--cku) * 11.5);
   color: var(--ink-2);
@@ -149,7 +150,7 @@ button.filterOn:hover {
   align-items: center;
   column-gap: calc(var(--cku) * 10);
   width: 100%;
-  height: calc(var(--cku) * 34);
+  height: calc(var(--cku) * 33);
   padding: 0 calc(var(--cku) * 8) 0 calc(var(--cku) * 10);
   border-radius: calc(var(--cku) * 9);
   text-align: left;
@@ -223,7 +224,6 @@ button.mRowOn:hover {
   display: flex;
   flex-direction: column;
   gap: calc(var(--cku) * 10);
-  margin-top: auto;
   padding: calc(var(--cku) * 14);
   border-radius: var(--r-tile);
   background: var(--paper);
@@ -1412,9 +1412,9 @@ button.mRowOn:hover {
 .roster {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--cku) * 8);
-  margin-bottom: calc(var(--cku) * 14);
-  padding: calc(var(--cku) * 11) calc(var(--cku) * 12);
+  gap: calc(var(--cku) * 7);
+  margin-bottom: calc(var(--cku) * 12);
+  padding: calc(var(--cku) * 9) calc(var(--cku) * 12) calc(var(--cku) * 10);
   border-radius: var(--r-tile);
   background: var(--paper);
   flex: none;
@@ -1445,7 +1445,7 @@ button.mRowOn:hover {
 .rosterKey {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--cku) * 3) calc(var(--cku) * 14);
+  gap: calc(var(--cku) * 2) calc(var(--cku) * 16);
 }
 .rosterKey li {
   display: flex;
@@ -1595,7 +1595,7 @@ button.lRowOn:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: calc(var(--cku) * 25);
+  height: calc(var(--cku) * 23);
   padding: 0 calc(var(--cku) * 15) 0 calc(var(--cku) * 17);
   background: var(--card);
   font-size: calc(var(--cku) * 11);
@@ -1620,7 +1620,7 @@ button.lRowOn:hover {
   display: flex;
   align-items: center;
   gap: calc(var(--cku) * 8);
-  padding: calc(var(--cku) * 5) calc(var(--cku) * 10) calc(var(--cku) * 7);
+  padding: calc(var(--cku) * 4) calc(var(--cku) * 10) calc(var(--cku) * 6);
   background: var(--card);
   border-bottom: var(--hair) solid var(--line);
   flex: none;
@@ -1662,13 +1662,6 @@ button.lRowOn:hover {
   padding: calc(var(--cku) * 8);
   flex: 1;
   min-height: 0;
-}
-.pDay {
-  padding: calc(var(--cku) * 2) calc(var(--cku) * 8);
-  border-radius: calc(var(--cku) * 6);
-  background: rgb(255 255 255 / 0.85);
-  font-size: calc(var(--cku) * 11);
-  color: var(--ink-2);
 }
 .slip {
   align-self: stretch;

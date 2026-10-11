@@ -235,29 +235,31 @@ export function scheduleReduce(s: ScheduleState, a: ScheduleAction): ScheduleSta
 
 /** Camera targets on the 1280 x 760 canvas (measured on /dev/cx-projects; each is a data-box in the DOM) */
 export const SCHEDULE_BOXES: Record<string, Box> = {
-  page: { x: 224, y: 84, w: 1040, h: 664 },
-  controls: { x: 838, y: 29, w: 237, h: 30 },
-  baseline: { x: 838, y: 32, w: 98, h: 24 },
-  critical: { x: 946, y: 32, w: 129, h: 24 },
-  gantt: { x: 224, y: 92, w: 1040, h: 478 },
+  /** the page body under the top bar (its top 8 is the kit's padding; the cards start at y 84) */
+  page: { x: 224, y: 76, w: 1040, h: 672 },
+  controls: { x: 813, y: 30, w: 244, h: 28 },
+  baseline: { x: 813, y: 30, w: 109, h: 28 },
+  critical: { x: 932, y: 30, w: 125, h: 28 },
+  gantt: { x: 224, y: 84, w: 1040, h: 458 },
   /** the four figures over the chart: done, behind, the finish, the float */
-  kpis: { x: 242, y: 108, w: 520, h: 40 },
-  chart: { x: 242, y: 142, w: 1004, h: 412 },
-  /** the today line and its tag (day 269, 29 Oct) */
-  today: { x: 902, y: 142, w: 70, h: 412 },
+  kpis: { x: 242, y: 101, w: 559, h: 38 },
+  chart: { x: 242, y: 148, w: 1004, h: 380 },
+  /** the today line and its tag (day 269, Thu 29 Oct) */
+  today: { x: 917, y: 148, w: 44, h: 380 },
   /** the brickwork stage bill (billed, due Fri) and its tag */
-  "pay-5": { x: 892, y: 288, w: 116, h: 18 },
-  "pay-6": { x: 945, y: 334, w: 186, h: 18 },
+  "pay-5": { x: 916, y: 293, w: 105, h: 20 },
+  /** the plastering stage bill (the next one) and its tag */
+  "pay-6": { x: 969, y: 335, w: 189, h: 20 },
   /** the roof waterproofing bar, the one the PM drags (before the move) */
-  roof: { x: 976, y: 349, w: 50, h: 20 },
+  roof: { x: 973, y: 377, w: 36, h: 20 },
   /** the note after the move */
-  note: { x: 470, y: 466, w: 440, h: 80 },
+  note: { x: 470, y: 407, w: 432, h: 115 },
   /** with `stage` 5 open */
-  pop: { x: 592, y: 241, w: 276, h: 196 },
-  health: { x: 224, y: 582, w: 320, h: 166 },
-  delays: { x: 556, y: 582, w: 340, h: 166 },
-  lookahead: { x: 908, y: 582, w: 356, h: 166 },
-  sendBtn: { x: 1130, y: 598, w: 116, h: 28 },
+  pop: { x: 625, y: 263, w: 284, h: 237 },
+  health: { x: 224, y: 554, w: 344, h: 194 },
+  delays: { x: 580, y: 554, w: 320, h: 194 },
+  lookahead: { x: 912, y: 554, w: 352, h: 194 },
+  sendBtn: { x: 1139, y: 570, w: 107, h: 28 },
 };
 
 /* ———————————————— Schedule: pieces ———————————————— */
@@ -316,9 +318,6 @@ function ScheduleKey() {
 /** A stage bill's pop-up: amount, status, dates, the change billed with it, the task it hangs on */
 function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h: number; on?: (a: ScheduleAction) => void; cue?: ScreenProps["cue"] }) {
   const W = 284;
-  const H = 200;
-  const left = x > G.w / 2 ? x - 16 - W : x + 16;
-  const top = Math.max(6, Math.min(h - H - 6, y - 40));
   const co = CHANGE_ORDERS.find((o) => o.billedWith === st.name && o.status === "Approved");
   const task = VILLA_GANTT.find((r) => r.id === STAGE_ROW[st.n]);
   const due = st.status === "due" ? VILLA_BILLING.due : undefined;
@@ -339,6 +338,10 @@ function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h
   }
   if (co) rows.push({ k: "Billed with it", v: `${co.id}, ${inr(co.amount)}` });
   if (task) rows.push({ k: "Tied to", v: task.label });
+  // its height as it draws (the head, the figure, then a row each), to keep it inside the chart
+  const H = 102 + rows.length * 27;
+  const left = x > G.w / 2 ? x - 16 - W : x + 16;
+  const top = Math.max(6, Math.min(h - H - 6, y - 40));
   return (
     <aside
       className={c.pop}
@@ -1001,30 +1004,32 @@ export function boardsReduce(s: BoardsState, a: BoardsAction): BoardsState {
 
 /** Camera targets on the 1280 x 760 canvas (the Civil board; measured on /dev/cx-projects; each is a data-box) */
 export const BOARDS_BOXES: Record<string, Box> = {
-  page: { x: 224, y: 84, w: 1040, h: 664 },
-  views: { x: 600, y: 27, w: 294, h: 34 },
-  tabs: { x: 224, y: 92, w: 520, h: 34 },
-  "tab-civil": { x: 224, y: 92, w: 78, h: 34 },
-  "tab-mep": { x: 322, y: 92, w: 72, h: 34 },
-  board: { x: 224, y: 138, w: 1040, h: 610 },
-  "col-todo": { x: 224, y: 138, w: 200, h: 610 },
-  "col-doing": { x: 434, y: 138, w: 200, h: 610 },
-  "col-inspect": { x: 644, y: 138, w: 200, h: 610 },
-  "col-ready": { x: 854, y: 138, w: 200, h: 610 },
-  "col-done": { x: 1064, y: 138, w: 200, h: 610 },
+  /** the page body under the top bar (its top 8 is the kit's padding; the tabs start at y 84) */
+  page: { x: 224, y: 76, w: 1040, h: 672 },
+  views: { x: 552, y: 27, w: 266, h: 34 },
+  tabs: { x: 224, y: 84, w: 656, h: 34 },
+  "tab-civil": { x: 224, y: 84, w: 54, h: 34 },
+  "tab-mep": { x: 298, y: 84, w: 49, h: 34 },
+  board: { x: 224, y: 130, w: 1040, h: 618 },
+  "col-todo": { x: 224, y: 130, w: 200, h: 618 },
+  "col-doing": { x: 434, y: 130, w: 200, h: 618 },
+  "col-inspect": { x: 644, y: 130, w: 200, h: 618 },
+  "col-ready": { x: 854, y: 130, w: 200, h: 618 },
+  "col-done": { x: 1064, y: 130, w: 200, h: 618 },
   /** C-35, the hand-off card, and its "Ready for MEP" button */
-  handoff: { x: 864, y: 182, w: 180, h: 236 },
-  readyBtn: { x: 876, y: 374, w: 156, h: 28 },
+  handoff: { x: 864, y: 174, w: 180, h: 192 },
+  readyBtn: { x: 876, y: 328, w: 156, h: 28 },
   /** C-41, the linked plaster card */
-  linked: { x: 234, y: 182, w: 180, h: 148 },
-  /** C-32's "Show to client" switch */
-  client: { x: 1074, y: 182, w: 180, h: 132 },
+  linked: { x: 234, y: 174, w: 180, h: 199 },
+  /** C-32, the done card shown to the client, with its switch */
+  client: { x: 1074, y: 174, w: 180, h: 134 },
   /** on MEP after the hand-off: the Conduits column and the card that arrived */
-  "col-conduits": { x: 224, y: 138, w: 200, h: 610 },
-  arrived: { x: 234, y: 182, w: 180, h: 236 },
+  "col-conduits": { x: 224, y: 130, w: 200, h: 618 },
+  arrived: { x: 234, y: 174, w: 180, h: 187 },
   /** the amber box after the linked card is moved too early */
-  blockNote: { x: 484, y: 650, w: 520, h: 76 },
-  toast: { x: 536, y: 680, w: 416, h: 46 },
+  blockNote: { x: 434, y: 666, w: 620, h: 60 },
+  /** the hand-off's toast, "Ajmal T. told, with 3 photos" */
+  toast: { x: 605, y: 685, w: 278, h: 41 },
 };
 
 /* ———————————————— Boards: pieces ———————————————— */
@@ -1164,18 +1169,20 @@ function cardParts(id: string, board: BoardId, col: string, s: BoardsState, colW
   const sub: ReactNode[] = [];
   // the line's height (design px) as it draws, for the column's fit
   let subH = 0;
-  const note = (t: string) => wrapLines(t, inner, 5.9) * 14.9;
-  const boxed = (t: string) => 10 + wrapLines(t, inner - 31, 5.9) * 15.4;
+  const note = (t: string) => wrapLines(t, inner, 5.5) * 14.9;
+  const boxed = (t: string) => 10 + wrapLines(t, inner - 31, 5.5) * 15.4;
   if (link) {
-    const text = `Waits for ${link.id}, ${link.title.replace(/^FF /, "").replace(/^conduits, /, "conduits ")}`;
-    sub.push(<span key="n">{k.note}</span>);
+    const free = stepDone(s, link.id);
+    const what = link.title.replace(/^FF /, "").replace(/^conduits, /, "conduits ");
+    const text = free ? `${link.id} done: ${what}` : `Waits for ${link.id}, ${what}`;
+    if (!free) sub.push(<span key="n">{k.note}</span>);
     sub.push(
-      <span key="l" className={c.linkLine}>
-        <Link2 aria-hidden strokeWidth={2} />
+      <span key="l" className={cx(c.linkLine, free && c.linkFree)}>
+        {free ? <CircleCheck aria-hidden strokeWidth={2} /> : <Link2 aria-hidden strokeWidth={2} />}
         <span>{text}</span>
       </span>,
     );
-    subH = note(k.note ?? "") + 5 + boxed(text);
+    subH = (free ? 0 : note(k.note ?? "") + 5) + boxed(text);
   } else if (k.blocked && TILE_FOLLOW) {
     const text = `Follow-up: ${TILE_FOLLOW.status.charAt(0).toLowerCase() + TILE_FOLLOW.status.slice(1)}. ${TILE_FOLLOW.what}.`;
     sub.push(
@@ -1425,8 +1432,9 @@ function CalendarView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) 
               </span>
               {items.map((r) => (
                 <span key={r.id} className={c.calItem} style={{ ["--dot" as string]: TONES[r.col.tone].dot } as CSSProperties} title={`${r.id}, ${CARDS[r.id].title}`}>
-                  <i aria-hidden />
-                  <b>{r.id}</b>
+                  <b>
+                    {r.id} · {r.col.label}
+                  </b>
                   <span>{CARDS[r.id].title}</span>
                 </span>
               ))}
@@ -1443,27 +1451,78 @@ function CalendarView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) 
   );
 }
 
+/** The board as a Gantt: its open cards over three weeks, each bar from today to the card's due day */
 function GanttView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) {
-  const rows = boardRows(s, s.tab)
-    .map((r) => ({ r, d: dueIso(CARDS[r.id].due) }))
-    .filter((x): x is { r: Row; d: string } => !!x.d)
-    .sort((a, b) => a.d.localeCompare(b.d));
+  const rows = boardRows(s, s.tab).filter((r) => r.col.id !== "done");
   const today = daysBetween(WEEK0, TODAY.iso);
-  const gRows: GanttRow[] = rows.map(({ r, d }) => {
-    const due = daysBetween(WEEK0, d);
-    // a card's bar runs from today to its due day (the time left)
-    const start = Math.min(due, today);
-    return { id: r.id, label: `${r.id} ${CARDS[r.id].title}`, sub: r.col.label, start, end: due + 1, color: TONES[r.col.tone].solid };
-  });
-  const W = 1000;
+  const LW = 296;
+  const W = 1004;
+  const DW = (W - LW) / CAL_DAYS;
+  const X = (d: number) => LW + d * DW;
+  const HEAD = 44;
+  const RH = Math.min(46, Math.max(38, Math.floor(520 / Math.max(1, rows.length))));
+  const H = HEAD + rows.length * RH;
+  const dated = rows.filter((r) => dueIso(CARDS[r.id].due)).length;
+  const days21 = Array.from({ length: CAL_DAYS }, (_, i) => addDays(WEEK0, i));
   return (
-    <Card className={c.ganttViewCard} id="ganttView" style={ringFor(cue, "ganttView")}>
-      {gRows.length ? (
-        <Gantt rows={gRows} days={CAL_DAYS} today={today} w={W} rowH={44} labelW={300} startDate={WEEK0} tickEvery={7} sundays links={false} showPct={false} title={`${BOARDS.find((b) => b.id === s.tab)?.label} board, due dates over three weeks (sample)`} />
-      ) : null}
+    <Card className={c.tlCard} id="ganttView" style={ringFor(cue, "ganttView")}>
+      <div className={c.tl} style={{ height: u(H) }} role="img" aria-label={`${BOARDS.find((b) => b.id === s.tab)?.label} board as a Gantt: ${dated} of ${rows.length} open cards have a due date (sample)`}>
+        {days21.map((d, i) => (
+          <span key={d} className={cx(c.tlDay, parseDay(d).getUTCDay() === 0 && c.tlOff, i === today && c.tlToday)} style={{ left: u(X(i)), width: u(DW), height: u(H) }} aria-hidden>
+            {i % 7 === 0 && <b>{dayMonth(d)}</b>}
+            <i>{weekday(d).charAt(0)}</i>
+            <em>{parseDay(d).getUTCDate()}</em>
+          </span>
+        ))}
+        <span className={c.tlCorner} style={{ top: u(HEAD - 18) }} aria-hidden>
+          Card
+        </span>
+        <span className={c.tlHeadLine} style={{ top: u(HEAD) }} aria-hidden />
+        <span className={c.tlNow} style={{ left: u(X(today)), top: u(HEAD - 6), height: u(H - HEAD + 6) }} aria-hidden />
+        {rows.map((r, i) => {
+          const k = CARDS[r.id];
+          const due = dueIso(k.due);
+          const y = HEAD + i * RH;
+          const t = TONES[r.col.tone];
+          const work = workOf(r.id);
+          // a card counted in days (curing, day 4 of 7) knows its own span; one with a due day runs from today to it
+          const byDays = work?.of && work.unit === "days" ? { from: today - (work.done - 1), to: today + (work.of - work.done) } : undefined;
+          const dd = due ? daysBetween(WEEK0, due) : byDays?.to;
+          const x0 = X(Math.max(0, Math.min(byDays?.from ?? today, dd ?? today)));
+          const x1 = dd !== undefined ? X(Math.min(CAL_DAYS, dd + 1)) : x0;
+          const doneW = byDays && work?.of ? (X(today + 1) - x0) : 0;
+          return (
+            <div key={r.id} className={c.tlRow} style={{ top: u(y), height: u(RH) }}>
+              <span className={c.tlLabel} style={{ width: u(LW - 16) }}>
+                <b>
+                  <i style={{ background: t.dot }} aria-hidden />
+                  {r.id}
+                  <span>{k.title}</span>
+                </b>
+                <em>{r.col.label}</em>
+              </span>
+              {dd !== undefined ? (
+                <>
+                  <span className={c.tlBar} style={{ left: u(x0), width: u(Math.max(DW * 0.6, x1 - x0)), background: t.bg, boxShadow: `inset 0 0 0 ${u(1)} ${t.dot}` }}>
+                    {doneW > 0 && <i style={{ width: u(doneW), background: t.dot }} />}
+                  </span>
+                  <span className={c.tlDue} style={{ left: u(x1 + 6), color: t.ink }}>
+                    {k.due ? `Due ${k.due}` : byDays && work ? `Day ${work.done} of ${work.of}, ends ${weekday(addDays(WEEK0, byDays.to))} ${dayMonth(addDays(WEEK0, byDays.to))}` : ""}
+                  </span>
+                </>
+              ) : (
+                <span className={c.tlNone} style={{ left: u(X(today) + 8) }}>
+                  {work?.of ? `${Math.round((100 * work.done) / work.of)}% done · no due date` : "No due date"}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
       <p className={c.calFoot}>
         <CalendarDays aria-hidden strokeWidth={1.9} />
-        {gRows.length ? `Each bar runs from today to the card's due day.` : "No card on this board has a due date yet."} {boardRows(s, s.tab).length - gRows.length ? `${boardRows(s, s.tab).length - gRows.length} cards have no due date: give one a due date to place it here.` : ""}
+        {dated ? "Each bar runs from today to the card's due day." : "No open card on this board has a due date yet."}
+        {rows.length - dated ? ` ${rows.length - dated} have none: give a card a due date to place it on the chart.` : ""}
       </p>
     </Card>
   );
@@ -1652,7 +1711,6 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
                         style={style}
                         data-box={boxId}
                         data-drag=""
-                        data-est={Math.round(cardParts(id, s.tab, col.id, s, colW).est)}
                         tabIndex={0}
                         role="group"
                         aria-roledescription="card"

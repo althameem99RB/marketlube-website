@@ -763,7 +763,7 @@ function Wall({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction) => v
           ) : (
             <>
               <AddOn />
-              <span className={c.groupNote}>{gr === DUBAI_PROJECT ? "Dubai company" : "Live view at a further site"}</span>
+              <span className={c.groupNote}>{gr === DUBAI_PROJECT ? "Dubai LLC" : "Live view at a further site"}</span>
             </>
           )}
         </span>
@@ -1132,7 +1132,7 @@ function SidePanel({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction)
         <div className={c.accessTop}>
           <span className={c.accessLabel}>
             <b>Client can see</b>
-            <span>{acc === "Off" ? "Off: staff only" : acc === "Live" ? "Live view and time-lapse" : "Time-lapse only"}</span>
+            <span>{acc === "Off" ? "Off: staff only" : `${client.name}, ${CAMERA_PRIVACY.clientHours}`}</span>
           </span>
           <Switch on={acc !== "Off"} label={`Client can see ${cam.name}`} onToggle={toggle} />
         </div>
@@ -1166,14 +1166,12 @@ function SidePanel({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction)
         >
           <b>{AUDIO}</b>
         </Rule>
-        <Rule icon={Users}>
-          Client hours {CAMERA_PRIVACY.clientHours}, site time. {CAMERA_RULES.ownProject}.
-        </Rule>
+        <Rule icon={Users}>Clients see only their own project's cameras</Rule>
         <Rule icon={ScanEye}>
           {CAMERA_PRIVACY.masks.length} privacy masks: {CAMERA_PRIVACY.masks.map(lower1).join(" and ")}
         </Rule>
-        <Rule icon={HardDrive}>{CAMERA_PRIVACY.recordings}. Time-lapse is kept for the project and its defect period.</Rule>
-        <Rule icon={Signpost}>Notice boards at every gate, in English, Malayalam and Hindi</Rule>
+        <Rule icon={HardDrive}>{CAMERA_PRIVACY.recordings}</Rule>
+        <Rule icon={Signpost}>Gate notice boards in English, Malayalam and Hindi</Rule>
       </ul>
       <div className={c.logBox} data-box="log" style={ringFor(cue, "log")}>
         <p className={c.logHead}>
@@ -1300,6 +1298,9 @@ export const CLIENT_PORTAL_DEFAULT: ClientPortalState = {
 
 const OTP = PORTAL.approval.otp;
 const CO3 = CHANGE_ORDERS.find((x) => x.id === PORTAL.approval.id) ?? CHANGE_ORDERS[CHANGE_ORDERS.length - 1];
+/** changes waiting for the client (CO-03), and the stage bills due (brickwork) */
+const WAITING = CHANGE_ORDERS.filter((x) => x.status === "Waiting for the client").length;
+const BILLS_DUE = STAGES.filter((x) => x.status === "due").length;
 
 /* ———————————————— portal: the words (Malayalam to be checked by a native speaker) ———————————————— */
 
@@ -1746,14 +1747,14 @@ function HomeTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: ClientPorta
                   {r.mine && <span className={c.youTag}>{t.you}</span>}
                   {!r.mine && i === (approved ? 1 : 0) && <span className={c.newTag}>{t.isNew}</span>}
                 </b>
-                {r.photos > 0 && (
-                  <span className={c.photos}>
-                    {Array.from({ length: r.photos }, (_, k) => (
-                      <StagePhoto key={k} n={k} date={r.date} />
-                    ))}
-                  </span>
-                )}
               </span>
+              {r.photos > 0 && (
+                <span className={c.photos}>
+                  {Array.from({ length: r.photos }, (_, k) => (
+                    <StagePhoto key={k} n={k} date={r.date} />
+                  ))}
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -2150,7 +2151,7 @@ function ApprovalsTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: Client
     <>
       <p className={c.secHead}>
         {t.waiting}
-        <b>1</b>
+        <b>{WAITING}</b>
       </p>
       <section className={c.pCard} data-box="approval" style={{ ...rise(p, 0.04), ...ringFor(cue, "approval") }}>
         <div className={c.apTop}>
@@ -2244,7 +2245,7 @@ function DocumentsTab({ s, on, p }: { s: ClientPortalState; on?: (a: ClientPorta
     <>
       <section className={c.pCard} style={rise(p, 0.02)}>
         <p className={c.cardTitle}>
-          {t.bills} <span>· 1</span>
+          {t.bills} <span>· {BILLS_DUE}</span>
         </p>
         <div className={c.docs}>{row("bill", t.billName, t.billSub, "bill")}</div>
       </section>
@@ -2282,7 +2283,7 @@ export function ClientPortalPage({ p = 1, s = CLIENT_PORTAL_DEFAULT, on, cue }: 
     { id: "approvals" as const, label: L.approvals, icon: KeyRound },
     { id: "documents" as const, label: L.documents, icon: FileText },
   ];
-  const waiting = s.step === "done" ? 0 : 1;
+  const waiting = s.step === "done" ? WAITING - 1 : WAITING;
   const header = (
     <div className={c.pTop}>
       <span className={c.pBrand}>

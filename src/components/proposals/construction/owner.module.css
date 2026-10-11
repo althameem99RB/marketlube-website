@@ -394,7 +394,7 @@
 }
 .vsRow {
   display: grid;
-  grid-template-columns: calc(var(--cku) * 70) calc(var(--cku) * 56) calc(var(--cku) * 40);
+  grid-template-columns: calc(var(--cku) * 68) calc(var(--cku) * 44) calc(var(--cku) * 38);
   align-items: center;
   gap: calc(var(--cku) * 8);
   font-size: calc(var(--cku) * 11);

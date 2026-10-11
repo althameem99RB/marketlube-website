@@ -9,9 +9,13 @@
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CAMERAS_DEFAULT, CLIENT_PORTAL_DEFAULT } from "@/components/proposals/construction/screens-client";
 import { LiveCameras, LivePortal, Still } from "./live";
 
-export const metadata: Metadata = { title: "Lintora screens: client", robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: "Lintora screens: client",
+  robots: { index: false, follow: false },
+};
 
 export default async function CxClientPage({ searchParams }: { searchParams: Promise<{ only?: string; still?: string }> }) {
   if (process.env.VERCEL_ENV === "production") notFound();
@@ -19,7 +23,15 @@ export default async function CxClientPage({ searchParams }: { searchParams: Pro
   const show = (k: string) => !only || only === k;
   const h2 = { fontSize: 20, fontWeight: 600, margin: "40px 0 12px" } as const;
   return (
-    <div style={{ background: "#0b0d12", color: "#ffffff", minHeight: "100vh", padding: "calc(var(--nav-h, 64px) + 24px) 16px 96px" }}>
+    <div
+      style={{
+        background: "#0b0d12",
+        color: "#ffffff",
+        minHeight: "100vh",
+        padding: "calc(var(--nav-h, 64px) + 56px) 16px 96px",
+        overflowX: "hidden",
+      }}
+    >
       <div style={{ maxWidth: 1440, margin: "0 auto" }}>
         <h1 style={{ fontSize: 28, fontWeight: 600 }}>Lintora screens: client</h1>
         {show("cameras") && (
@@ -43,9 +55,31 @@ export default async function CxClientPage({ searchParams }: { searchParams: Pro
             <h2 style={h2}>Tour rings</h2>
             <Still screen="cameras" cue={{ ring: ["video", "privacy", "t-CAM-4"] }} />
             <div style={{ height: 24 }} />
-            <Still screen="cameras" cameras={{ cam: "CAM-2", mode: "timelapse", day: 270, playing: false, split: 0.5, view: "staff", access: {}, toast: null }} cue={{ k: { lapse: 0.42 }, ring: ["scrubber"] }} />
+            <Still screen="cameras" cameras={{ ...CAMERAS_DEFAULT, mode: "timelapse" }} cue={{ k: { lapse: 0.42 }, ring: ["scrubber"] }} />
             <div style={{ height: 24 }} />
-            <Still screen="portal" portal={{ tab: "money", lang: "en", cur: "INR", money: "where", cam: "CAM-2", playing: false, step: "done", code: "", toast: null }} cue={{ ring: ["packages"] }} />
+            <Still screen="cameras" cameras={{ ...CAMERAS_DEFAULT, mode: "compare", view: "client" }} cue={{ k: { split: 0.3 }, ring: ["mainBtn"] }} />
+            <div style={{ height: 24 }} />
+            <Still
+              screen="portal"
+              portal={{
+                ...CLIENT_PORTAL_DEFAULT,
+                tab: "money",
+                money: "where",
+                step: "done",
+              }}
+              cue={{ ring: ["packages"] }}
+            />
+            <div style={{ height: 24 }} />
+            <Still
+              screen="portal"
+              portal={{
+                ...CLIENT_PORTAL_DEFAULT,
+                tab: "approvals",
+                step: "otp",
+                code: "4821",
+              }}
+              cue={{ ring: ["otp"] }}
+            />
           </section>
         )}
       </div>

@@ -17,10 +17,13 @@
  *
  * The camera: each move a fast ease-out (MOVE, the kit's camEase) onto a box the screen names (its exported *_BOXES,
  * read by key, never by coordinates, so a screen's layout may move), then a hold with a slow 2% push; the two long
- * moves (the Gantt pan, following the hand-off) ease in and out. Rings are the kit's (a blueprint outline, never a
- * glow), the cursor the kit's plain ink arrow. "Sample data" sits top right on every frame, the screen's name top
- * left, the scene's line at the bottom (the content's TOUR_LINES, so the captions and the transcript cannot
- * drift). No price of ours anywhere.
+ * moves (the Gantt pan, following the hand-off) ease in and out. A zoomed screen covers the stage, but may stop at
+ * the caption's top so a box at its foot is never under the caption. A change of state inside a scene (the board
+ * after the hand-off, the time-lapse, the portal's tabs) dissolves in place on one shared camera. Rings are the
+ * kit's (a blueprint outline, never a glow), the cursor the kit's plain ink arrow. "Sample data" sits top left on
+ * every frame (the screens' own badge is top right, so the two never stack), the screen's name beside it, the
+ * scene's line at the bottom (the content's TOUR_LINES, so the captions and the transcript cannot drift). No price
+ * of ours anywhere.
  */
 import type { CSSProperties, ReactNode } from "react";
 import { TOUR_LINES } from "@/content/proposals/construction-erp-software";
@@ -176,12 +179,12 @@ const NEEDS: readonly (readonly [string, Record<string, Box>, readonly string[]]
   ["CAMERAS", CAMERAS_BOXES, ["player", "modes", "video", "scrubber"]],
   ["PROCUREMENT", PROCUREMENT_BOXES, ["compare", "q-A", "q-B", "q-C", "check", "chk-cement"]],
   ["SUBCONTRACTORS", SUBCONTRACTORS_BOXES, ["deductions", "net"]],
-  ["EQUIPMENT", EQUIPMENT_BOXES, ["fuel", "fuelAlert"]],
+  ["EQUIPMENT", EQUIPMENT_BOXES, ["m-EQ-01", "kpis", "fuel", "fuelAlert"]],
   ["WORKFORCE", WORKFORCE_BOXES, ["attendance", "langs", "phone"]],
-  ["ACCOUNTS", ACCOUNTS_BOXES, ["pkg-frame", "cost", "cash", "week-3"]],
+  ["ACCOUNTS", ACCOUNTS_BOXES, ["pkg-frame", "ageing", "cash", "week-3"]],
   ["AUTOMATIONS", AUTOMATIONS_BOXES, ["when", "if", "send", "at", "preview"]],
   ["ASK", ASK_BOXES, ["question", "answer", "looked", "confirm", "confirmBtn"]],
-  ["CLIENT_PORTAL", CLIENT_PORTAL_BOXES, ["progress", "feed", "where", "approval"]],
+  ["CLIENT_PORTAL", CLIENT_PORTAL_BOXES, ["progress", "todo", "feed", "where", "packages", "approval"]],
 ];
 /** Every box key the tour asks for that a screen no longer exports (empty when all is well; the stage shows it) */
 export const TOUR_MISSING_BOXES: readonly string[] = NEEDS.flatMap(([name, B, keys]) => keys.filter((x) => !B[x]).map((x) => `${name}_BOXES.${x}`));
@@ -199,21 +202,21 @@ function tapCursor(t: number, p: { x: number; y: number }, tap: number): TourCue
 
 /* ———————————————— the product scenes ———————————————— */
 
+/** A camera path: where it sits as a shot opens (default: wide, the whole device), then its moves */
+type CamPath = { open?: { to: Box; zoom?: number }; keys: readonly Key[]; focus?: { x: number; y: number } };
+
 type ShotOf<I extends ScreenId> = {
   screen: I;
   /** absolute start (ms); a scene's first shot starts with the scene */
   from?: number;
-  /** where the camera sits as the shot opens (default: wide, the whole device) */
-  open?: { to: Box; zoom?: number };
-  keys: readonly Key[];
+  /** the camera; shots that share one path (the same object) share the camera, so a change of state dissolves in place */
+  cam: CamPath;
   /** the screen's intro progress (its cards rising, its figures counting up); default 1, settled */
   p?: (t: number) => number;
   s?: (t: number) => ScreenStates[I];
   cue?: (t: number) => TourCue;
   /** the device's entrance: the site tablet slides in from the right, the phone rises */
   enter?: "slide" | "rise";
-  /** the camera's aim on the stage, if not FOCUS */
-  focus?: { x: number; y: number };
 };
 type Shot = { [I in ScreenId]: ShotOf<I> }[ScreenId];
 const shot = <I extends ScreenId>(x: ShotOf<I>): Shot => x as unknown as Shot;
@@ -264,6 +267,32 @@ const PAY5 = pick(G, "pay-5");
 const PAN_TO = around(PAY5, 620, 330, -40);
 const PAN_FROM: Box = { ...PAN_TO, x: Math.max(pick(G, "chart").x, PAN_TO.x - 560) };
 
+/* the cameras shared by a scene's shots */
+const BOARDS_CAM: CamPath = {
+  keys: [
+    { t: K.boardsCard, to: pick(BD, "handoff"), zoom: 2.05 },
+    { t: K.boardsFlyFrom, to: join(pick(BD, "handoff"), pick(BD, "tab-mep")), dur: FOLLOW, ease: easeInOutCubic },
+    { t: K.boardsArrived, to: join(pick(BD, "arrived"), pick(BD, "toast")) },
+  ],
+};
+const CAMERAS_CAM: CamPath = {
+  keys: [
+    { t: K.camPlayer, to: pick(CM, "player") },
+    { t: K.camLapseFrom, to: join(pick(CM, "video"), pick(CM, "scrubber")) },
+  ],
+};
+/** The phone: a little closer on each tab's main card, aimed at the right half (the words fill the left) */
+const PORTAL_CAM: CamPath = {
+  open: { to: join(pick(CP, "progress"), pick(CP, "todo")), zoom: 1 },
+  focus: { x: 985, y: 352 },
+  keys: [
+    { t: K.portalHome, to: join(pick(CP, "progress"), pick(CP, "todo")), zoom: 1.12 },
+    { t: K.portalLive, to: pick(CP, "feed"), zoom: 1.12 },
+    { t: K.portalMoney, to: join(pick(CP, "where"), pick(CP, "packages")), zoom: 1.12 },
+    { t: K.portalApproved, to: pick(CP, "approval"), zoom: 1.12 },
+  ],
+};
+
 const WORDS = ["Progress.", "Live.", "Payments.", "Approvals."] as const;
 const FAISAL = CLIENTS.faisal.name;
 
@@ -272,11 +301,13 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "today",
-        keys: [
-          { t: K.todayProjects, to: pick(T, "projects") },
-          { t: K.todayMoney, to: pick(T, "money") },
-          { t: K.todayAlerts, to: pick(T, "alerts"), zoom: 1.85 },
-        ],
+        cam: {
+          keys: [
+            { t: K.todayProjects, to: pick(T, "projects") },
+            { t: K.todayMoney, to: pick(T, "money") },
+            { t: K.todayAlerts, to: pick(T, "alerts"), zoom: 1.85 },
+          ],
+        },
         p: intro(S.today),
         cue: (t) => ({ ring: ringBetween(t, K.todayPour, end("today"), "al-pour") }),
       }),
@@ -286,10 +317,12 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "leads",
-        keys: [
-          { t: K.leadsBoard, to: pick(L, "board") },
-          { t: K.leadsWon, to: join(pick(L, "col-negotiation"), pick(L, "won")), zoom: 1.75 },
-        ],
+        cam: {
+          keys: [
+            { t: K.leadsBoard, to: pick(L, "board") },
+            { t: K.leadsWon, to: join(pick(L, "col-negotiation"), pick(L, "won")), zoom: 1.75 },
+          ],
+        },
         cue: (t) => ({
           k: { lift: easeInOutCubic(span(t, K.leadsLiftFrom, K.leadsLiftTo)) },
           ring: ringBetween(t, K.leadsWon + 300, K.leadsLiftFrom, "sameer"),
@@ -298,8 +331,7 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
       shot({
         screen: "estimate",
         from: K.estimateCut,
-        open: { to: pick(E, "margin"), zoom: 1.9 },
-        keys: [{ t: K.estimateVersions, to: join(pick(E, "margin"), pick(E, "versions")) }],
+        cam: { open: { to: pick(E, "margin"), zoom: 1.9 }, keys: [{ t: K.estimateVersions, to: join(pick(E, "margin"), pick(E, "versions")) }] },
         p: intro(K.estimateCut),
         cue: (t) => ({ ring: ringBetween(t, K.estimateCut + INTRO, K.estimateVersions, "marginFig") }),
       }),
@@ -309,11 +341,13 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "schedule",
-        open: { to: PAN_FROM },
-        keys: [
-          { t: K.schedPan, to: PAN_TO, dur: PAN, ease: easeInOutCubic },
-          { t: K.schedPay, to: around(PAY5, 460, 250) },
-        ],
+        cam: {
+          open: { to: PAN_FROM },
+          keys: [
+            { t: K.schedPan, to: PAN_TO, dur: PAN, ease: easeInOutCubic },
+            { t: K.schedPay, to: around(PAY5, 460, 250) },
+          ],
+        },
         cue: (t) => ({ ring: ringBetween(t, K.schedPay + 300, end("schedule"), "pay-5") }),
       }),
     ],
@@ -322,12 +356,7 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "boards",
-        keys: [
-          { t: K.boardsCard, to: pick(BD, "handoff"), zoom: 2.05 },
-          { t: K.boardsFlyFrom, to: join(pick(BD, "handoff"), pick(BD, "tab-mep")), dur: FOLLOW, ease: easeInOutCubic },
-          { t: K.boardsArrived, to: join(pick(BD, "arrived"), pick(BD, "toast")) },
-        ],
-        s: (t) => (t >= K.boardsFlyTo ? HANDED : BOARDS_DEFAULT),
+        cam: BOARDS_CAM,
         cue: (t) => {
           const flying = t >= K.boardsFlyFrom && t < K.boardsFlyTo;
           const cursor = tapCursor(t, at(pick(BD, "readyBtn"), 0.5, 0.55), K.boardsTap);
@@ -338,6 +367,8 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
           };
         },
       }),
+      // the card has landed on MEP: the board there, the arrived card and the toast
+      shot({ screen: "boards", from: K.boardsFlyTo, cam: BOARDS_CAM, s: () => HANDED }),
     ],
   },
   site: {
@@ -345,11 +376,13 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
       shot({
         screen: "site-report",
         enter: "slide",
-        keys: [
-          { t: K.siteBanner, to: pick(SR, "banner"), zoom: 1.45 },
-          { t: K.siteSyncFrom, to: join(pick(SR, "sync"), pick(SR, "toggle")), zoom: 2.1 },
-          { t: K.siteWork, to: join(pick(SR, "tiles"), pick(SR, "work")) },
-        ],
+        cam: {
+          keys: [
+            { t: K.siteBanner, to: pick(SR, "banner"), zoom: 1.42 },
+            { t: K.siteSyncPush, to: pick(SR, "banner"), zoom: 1.56 },
+            { t: K.siteWork, to: join(pick(SR, "tiles"), pick(SR, "work")) },
+          ],
+        },
         cue: (t) => {
           const cursor = tapCursor(t, at(pick(SR, "toggle"), 0.74, 0.5), K.siteTap);
           return { k: { sync: span(t, K.siteSyncFrom, K.siteSyncTo) }, ...(cursor ? { cursor } : {}) };
@@ -361,26 +394,26 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "cameras",
-        keys: [
-          { t: K.camPlayer, to: pick(CM, "player") },
-          { t: K.camLapseFrom, to: join(pick(CM, "video"), pick(CM, "scrubber")) },
-        ],
-        s: (t) => (t >= K.camTap + 60 ? LAPSE : CAMERAS_DEFAULT),
+        cam: CAMERAS_CAM,
         cue: (t) => {
           const cursor = tapCursor(t, at(pick(CM, "modes"), 0.47, 0.55), K.camTap);
-          return { ...(t >= K.camTap + 60 ? { k: { lapse: span(t, K.camLapseFrom, K.camLapseTo) } } : {}), ...(cursor ? { cursor } : {}) };
+          return cursor ? { cursor } : {};
         },
       }),
+      // Time-lapse tapped: nine months in seconds, the marks on the scrubber
+      shot({ screen: "cameras", from: K.camTap + 60, cam: CAMERAS_CAM, s: () => LAPSE, cue: (t) => ({ k: { lapse: span(t, K.camLapseFrom, K.camLapseTo) } }) }),
     ],
   },
   procurement: {
     shots: [
       shot({
         screen: "procurement",
-        keys: [
-          { t: K.procCompare, to: pick(PR, "compare") },
-          { t: K.procCheck, to: pick(PR, "check"), zoom: 2 },
-        ],
+        cam: {
+          keys: [
+            { t: K.procCompare, to: pick(PR, "compare") },
+            { t: K.procCheck, to: pick(PR, "check"), zoom: 2 },
+          ],
+        },
         cue: (t) => ({
           k: { amber: span(t, K.procAmberFrom, K.procAmberTo) },
           ring: [
@@ -397,7 +430,7 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "subcontractors",
-        keys: [{ t: K.subsDeductions, to: pick(SB, "deductions") }],
+        cam: { keys: [{ t: K.subsDeductions, to: join(pick(SB, "deductions"), pick(SB, "net")) }] },
         cue: (t) => ({ k: { stack: span(t, K.subsStackFrom, K.subsStackTo) }, ring: ringBetween(t, K.subsNet, end("subcontractors"), "net") }),
       }),
     ],
@@ -406,9 +439,14 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "equipment",
-        keys: [{ t: K.equipFuel, to: pick(EQ, "fuel") }],
-        p: intro(S.equipment),
-        cue: (t) => ({ ring: ringBetween(t, K.equipAlert, end("equipment"), "fuelAlert") }),
+        cam: {
+          keys: [
+            { t: K.equipList, to: join(pick(EQ, "m-EQ-01"), pick(EQ, "kpis")) },
+            { t: K.equipFuel, to: pick(EQ, "fuel") },
+          ],
+        },
+        p: intro(K.equipList),
+        cue: (t) => ({ ring: [...ringBetween(t, K.equipList + 300, K.equipFuel, "m-EQ-01"), ...ringBetween(t, K.equipAlert, end("equipment"), "fuelAlert")] }),
       }),
     ],
   },
@@ -416,10 +454,12 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "workforce",
-        keys: [
-          { t: K.workGangs, to: pick(WF, "attendance"), zoom: 1.85 },
-          { t: K.workSlip, to: join(pick(WF, "langs"), pick(WF, "phone")) },
-        ],
+        cam: {
+          keys: [
+            { t: K.workGangs, to: pick(WF, "attendance"), zoom: 1.85 },
+            { t: K.workSlip, to: join(pick(WF, "langs"), pick(WF, "phone")) },
+          ],
+        },
         cue: (t) => ({ k: { ticks: span(t, K.workTicksFrom, K.workTicksTo) } }),
       }),
     ],
@@ -428,13 +468,16 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "accounts",
-        keys: [
-          { t: K.accFrame, to: around(pick(AC, "pkg-frame"), 440, 300) },
-          { t: K.accCash, to: pick(AC, "cash"), zoom: 2 },
-        ],
+        cam: {
+          keys: [
+            { t: K.accFrame, to: around(pick(AC, "pkg-frame"), 440, 300) },
+            { t: K.accOwed, to: pick(AC, "ageing") },
+            { t: K.accCash, to: pick(AC, "cash"), zoom: 2 },
+          ],
+        },
         cue: (t) => ({
           k: { line: span(t, K.accLineFrom, K.accLineTo) },
-          ring: [...ringBetween(t, K.accFrame + 300, K.accCash, "pkg-frame"), ...ringBetween(t, K.accLow, end("accounts"), "week-3")],
+          ring: [...ringBetween(t, K.accFrame + 300, K.accOwed, "pkg-frame"), ...ringBetween(t, K.accLow, end("accounts"), "week-3")],
         }),
       }),
     ],
@@ -443,10 +486,12 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "automations",
-        keys: [
-          { t: K.autoRule, to: join(pick(AU, "when"), pick(AU, "at")) },
-          { t: K.autoPreview, to: pick(AU, "preview") },
-        ],
+        cam: {
+          keys: [
+            { t: K.autoRule, to: join(pick(AU, "when"), pick(AU, "at")) },
+            { t: K.autoPreview, to: pick(AU, "preview"), zoom: 1.45 },
+          ],
+        },
         cue: (t) => ({
           k: { preview: span(t, K.autoSlideFrom, K.autoSlideTo) },
           ring: [
@@ -463,11 +508,13 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
     shots: [
       shot({
         screen: "ask",
-        keys: [
-          { t: K.askQuestion, to: around(pick(AK, "question"), 560, 230, -120, 70) },
-          { t: K.askLooked, to: pick(AK, "answer") },
-          { t: K.askConfirm, to: pick(AK, "confirm") },
-        ],
+        cam: {
+          keys: [
+            { t: K.askQuestion, to: join(pick(AK, "question"), pick(AK, "looked")), zoom: 1.6 },
+            { t: K.askLooked, to: pick(AK, "answer") },
+            { t: K.askConfirm, to: pick(AK, "confirm") },
+          ],
+        },
         cue: (t) => {
           const confirmed = t >= K.askTap + 60 ? 1 : 0;
           const cursor = tapCursor(t, at(pick(AK, "confirmBtn"), 0.55, 0.6), K.askTap);
@@ -483,10 +530,10 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
   portal: {
     caption: "left",
     shots: [
-      shot({ screen: "client-portal", enter: "rise", keys: [] }),
-      shot({ screen: "client-portal", from: K.portalLive, keys: [], s: () => PORTAL_LIVE }),
-      shot({ screen: "client-portal", from: K.portalMoney, keys: [], s: () => PORTAL_WHERE }),
-      shot({ screen: "client-portal", from: K.portalApproved, keys: [], s: () => PORTAL_DONE }),
+      shot({ screen: "client-portal", enter: "rise", cam: PORTAL_CAM }),
+      shot({ screen: "client-portal", from: K.portalLive, cam: PORTAL_CAM, s: () => PORTAL_LIVE }),
+      shot({ screen: "client-portal", from: K.portalMoney, cam: PORTAL_CAM, s: () => PORTAL_WHERE }),
+      shot({ screen: "client-portal", from: K.portalApproved, cam: PORTAL_CAM, s: () => PORTAL_DONE }),
     ],
     side: (t) => <PortalWords t={t} />,
   },
@@ -497,7 +544,7 @@ function PortalWords({ t }: { t: number }) {
   const starts = [S.portal, K.portalLive, K.portalMoney, K.portalApproved];
   return (
     <>
-      <p className={tr.wordsKicker} style={{ opacity: easeOutCubic(span(t, S.portal + 120, S.portal + 520)) }}>
+      <p className={tr.wordsKicker} style={{ opacity: Number(easeOutCubic(span(t, S.portal + 120, S.portal + 520)).toFixed(3)) }}>
         {FAISAL}, in Dubai, on his phone
       </p>
       <ul className={tr.words}>
@@ -521,32 +568,29 @@ function PortalWords({ t }: { t: number }) {
 
 const frameOf = (id: ScreenId): Frame => SCREEN_DEFS[id].frame;
 
-function openCam(frame: Frame, sh: Shot): Cam {
-  return sh.open ? camOn(frame, sh.open.to, sh.open.zoom, sh.focus) : WIDE;
-}
-
-function shotFrom(id: SceneId, sh: Shot): number {
-  return sh.from ?? S[id];
-}
+const shotFrom = (id: SceneId, sh: Shot): number => sh.from ?? S[id];
 
 /** The device's entrance offset (px) */
-function enterOffset(sh: Shot, from: number, t: number): { x: number; y: number } {
+function enterOffset(id: SceneId, sh: Shot, t: number): { x: number; y: number } {
   if (!sh.enter) return { x: 0, y: 0 };
+  const from = shotFrom(id, sh);
   const e = easeOutCubic(span(t, from, from + SLIDE));
-  return sh.enter === "slide" ? { x: 420 * (1 - e), y: 0 } : { x: 0, y: 90 * (1 - e) };
+  return sh.enter === "slide" ? { x: 420 * (1 - e), y: 0 } : { x: 0, y: 110 * (1 - e) };
 }
 
-/** The camera and the stage geometry of a shot at t (the frame, its place, the camera, the entrance) */
+/** The stage geometry of a shot's camera at time t: the frame, its place, the camera, the entrance */
 function shotGeometry(id: SceneId, sh: Shot, t: number, wide: boolean) {
   const frame = frameOf(sh.screen);
   const pl = PLACE[frame];
-  const cam = wide ? WIDE : camAt(frame, openCam(frame, sh), sh.keys, t, sh.focus);
-  const off = enterOffset(sh, shotFrom(id, sh), t);
-  return { frame, pl, cam, off };
+  const c = sh.cam;
+  const open = c.open ? camOn(frame, c.open.to, c.open.zoom, c.focus) : WIDE;
+  const cam = wide ? WIDE : camAt(frame, open, c.keys, t, c.focus);
+  return { frame, pl, cam, off: enterOffset(id, sh, t) };
 }
 
-function ShotView({ id, i, sh, t, wide }: { id: SceneId; i: number; sh: Shot; t: number; wide: boolean }) {
-  const { pl, cam, off } = shotGeometry(id, sh, t, wide);
+/** One shot: its screen at time t, in its frame, through the camera at time camT (the scene's shared camera, if any) */
+function ShotView({ id, i, sh, t, camT, wide }: { id: SceneId; i: number; sh: Shot; t: number; camT: number; wide: boolean }) {
+  const { pl, cam, off } = shotGeometry(id, sh, camT, wide);
   // the cursor is drawn on the stage, over the camera (ConstructionTour), so the screen gets the cue without it
   const { cursor: _cursor, ...cue } = sh.cue?.(t) ?? {};
   void _cursor;
@@ -581,14 +625,15 @@ function ProductLayer({ id, sc, t, wide, captions }: { id: SceneId; sc: ProductS
   const { cur, prev, f } = shotsAt(id, sc, t);
   const shotCur = sc.shots[cur];
   const shotPrev = prev !== undefined ? sc.shots[prev] : undefined;
-  // inside a scene the new shot fades in OVER the last frame of the one before (it covers it at the end)
+  // inside a scene the new shot fades in OVER the last state of the one before; on a shared camera both move as one
   const prevT = shotPrev ? shotFrom(id, shotCur) - 1 : 0;
-  const sameLabel = shotPrev && shotPrev.screen === shotCur.screen;
+  const shared = !!shotPrev && shotPrev.cam === shotCur.cam;
+  const sameLabel = !!shotPrev && shotPrev.screen === shotCur.screen;
   return (
     <>
-      {shotPrev && <ShotView id={id} i={prev!} sh={shotPrev} t={prevT} wide={wide} />}
+      {shotPrev && <ShotView id={id} i={prev!} sh={shotPrev} t={prevT} camT={shared ? t : prevT} wide={wide} />}
       <div className={tr.layer} style={f < 1 ? { opacity: Number(f.toFixed(3)) } : undefined}>
-        <ShotView id={id} i={cur} sh={shotCur} t={t} wide={wide} />
+        <ShotView id={id} i={cur} sh={shotCur} t={t} camT={t} wide={wide} />
       </div>
       {sc.side?.(t)}
       {!wide && (

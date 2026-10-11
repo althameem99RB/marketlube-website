@@ -1191,6 +1191,7 @@ button.markLabel:hover b {
   color: #1b4fb8;
 }
 .photos {
+  grid-column: 2 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(var(--cku) * 6);

@@ -1648,7 +1648,7 @@ function DeductionsCard({ s, on, bill, p, cue }: { s: SubcontractorsState; on?: 
       </div>
       <div className={x.dedTotal}>
         <span>Deductions in all</span>
-        <b>−{inr(full.deductions - sum(DED_IDS.filter((id) => s.off[id]).map((id) => full.amounts[id])))}</b>
+        <b>−{inr(Math.round(sum(DED_IDS.map((id, i) => bill.amounts[id] * show[i]))))}</b>
       </div>
     </Card>
   );
@@ -1904,11 +1904,13 @@ function RetentionTab({ s, p, base }: { s: SubcontractorsState; p: number; base:
   const max = Math.max(...subs.map(held));
   const total = sum(subs.map(held));
   const grow = easeOutCubic(span(p, 0.1, 0.8));
+  const heldNow = RETENTION_BEFORE + base.amounts.retention;
+  const ar40 = ruleOf("AR-40");
   return (
     <div className={x.retGrid}>
       <Card
         title={s.who === "dubai" ? <span className={x.headAddOn}>Retention held, Dubai <AddOn /></span> : "Retention held, India"}
-        sub={`${subs[0].retentionPct}% of billed to date · kept apart from the other company`}
+        sub={`${subs[0].retentionPct}% of billed to date, kept apart from the other company`}
         action={<span className={x.retTotal}>{amt(total, cur)}</span>}
         style={rise(p, 0.02)}
       >
@@ -1924,42 +1926,55 @@ function RetentionTab({ s, p, base }: { s: SubcontractorsState; p: number; base:
               )}
               <span className={x.dedText}>
                 <b>{shortName(sub)}</b>
-                <span>
-                  {tradeOf(sub)} · billed {amt(billed(sub), sub.currency)}
-                </span>
+                <span>{tradeOf(sub)}</span>
               </span>
               <span className={x.retBar}>
                 <Progress value={(held(sub) / max) * grow} h={6} color={sub.id === RA05.sub ? TONES.amber.solid : "#2457D6"} />
               </span>
-              <b className={x.retAmt}>{amt(held(sub), sub.currency)}</b>
+              <span className={x.retAmt}>
+                <b>{amt(held(sub), sub.currency)}</b>
+                <span>of {amt(billed(sub), sub.currency)}</span>
+              </span>
             </div>
           ))}
         </div>
+        <p className={cx(x.hint, x.pushDown)}>Each amount comes back to the subcontractor after the defect period of the work.</p>
       </Card>
-      <div className={x.fill}>
-        <Card title={`${RASHEED.name}, ${RA05.workOrder}`} sub="Retention ledger" style={rise(p, 0.05)}>
-          <div className={x.ledger}>
-            <div>
-              <span>Held before {RA05.id}</span>
-              <b>{inr(RETENTION_BEFORE)}</b>
-            </div>
-            <div>
-              <span>{RA05.id}, this bill</span>
-              <b>{inr(base.amounts.retention)}</b>
-            </div>
-            <div>
-              <span>Held now</span>
-              <b>{inr(RETENTION_BEFORE + base.amounts.retention)}</b>
-            </div>
+      <Card className={x.ledgerCard} title={`${RASHEED.name}, ${RA05.workOrder}`} sub="Retention ledger" style={rise(p, 0.05)}>
+        <span className={x.ledgerFig}>
+          {inr(countUp(heldNow, p))}
+          <small>held now</small>
+        </span>
+        <div className={x.ledger}>
+          <div>
+            <span>Held before {RA05.id}</span>
+            <b>{inr(RETENTION_BEFORE)}</b>
           </div>
-        </Card>
-        <Panel tone="blue" icon={Clock} title="When it is paid back">
-          After the defect period. Rule {ruleOf("AR-38")?.id} tells the subcontractor on WhatsApp.
-        </Panel>
-        <Panel tone="slate" icon={ShieldCheck} title={`Rule ${ruleOf("AR-40")?.id}: ${ruleOf("AR-40")?.name.toLowerCase()}`}>
-          {ruleOf("AR-40")?.on ? "On" : "Off in the sample"}: it reminds you when {ruleOf("AR-40")?.when.toLowerCase()}.
-        </Panel>
-      </div>
+          <div>
+            <span>{RA05.id}, this bill</span>
+            <b>{inr(base.amounts.retention)}</b>
+          </div>
+          <div>
+            <span>Held now</span>
+            <b>{inr(heldNow)}</b>
+          </div>
+        </div>
+        <div className={x.ledgerFoot}>
+          <Panel tone="blue" icon={Clock} title="When it is paid back">
+            After the defect period. Rule {ruleOf("AR-38")?.id} tells {RASHEED.name} on WhatsApp.
+          </Panel>
+          <div className={x.ruleLine}>
+            <ShieldCheck aria-hidden strokeWidth={2} />
+            <span>
+              <b>
+                {ar40?.id}: {ar40?.name.toLowerCase()}
+              </b>
+              <span>Reminds you when {ar40?.when.toLowerCase()}</span>
+            </span>
+            <Switch on={!!ar40?.on} label={`${ar40?.id} is ${ar40?.on ? "on" : "off"}`} />
+          </div>
+        </div>
+      </Card>
     </div>
   );
 }
@@ -1988,9 +2003,15 @@ function PapersTab({ s, on, p }: { s: SubcontractorsState; on?: (a: Subcontracto
         <Filters items={chips} value={s.papers} onChange={on ? (f) => on({ type: "papers", f }) : undefined} label="Show papers" />
         {rows.length ? <BoxTable cols={cols} rows={rows} rowKey={(r) => r.id} active={RA05.sub} label="Subcontractor papers" /> : <p className={x.empty}>No papers here. Pick another chip to see the rest.</p>}
       </Card>
-      <Panel tone="amber" icon={TriangleAlert} title={`${RASHEED.name}: insurance ends ${RA05.insuranceEnds}`}>
-        Payments hold that day. Rule {ar39?.id} reminds {ar39?.when}; it last ran {ar39?.lastRun}.
-      </Panel>
+      {s.who === "india" ? (
+        <Panel tone="amber" icon={TriangleAlert} title={`${RASHEED.name}: insurance ends ${RA05.insuranceEnds}`}>
+          Payments hold that day. Rule {ar39?.id} reminds {ar39?.when}; it last ran {ar39?.lastRun}.
+        </Panel>
+      ) : (
+        <Panel tone="green" icon={ShieldCheck} title="Both Dubai subcontractors' papers are valid">
+          Rule {ar39?.id} reminds {ar39?.when} a paper ends.
+        </Panel>
+      )}
     </div>
   );
 }

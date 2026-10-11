@@ -84,6 +84,12 @@ const ANIL = STAFF.anil;
 /** The project a won Sameer T. becomes ("P-107"), read from the Confirm sheet's own words */
 const NEW_PROJECT = SAMEER.wonSheet.ask.match(/P-\d+/)?.[0] ?? "";
 
+/** A sheet takes the keyboard when it opens (the viewer only), and Escape closes it */
+const sheetFocus = (el: HTMLElement | null) => {
+  if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+};
+const escapeTo = (fn?: () => void) => (fn ? (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), fn()) : undefined);
+
 /** Enter or Space presses an element that acts as a button */
 const press = (fn: () => void) => (e: KeyboardEvent) => {
   if (e.key === "Enter" || e.key === " ") {
@@ -642,7 +648,17 @@ function WonSheet({ s, on, cue }: { s: LeadsState; on?: (a: LeadsAction) => void
   return (
     <>
       <div className={sl.scrim} onClick={close} aria-hidden />
-      <aside className={sl.sheet} data-box="sheet" role={on ? "dialog" : undefined} aria-label={on ? SAMEER.wonSheet.ask : undefined} style={ringFor(cue, "sheet")}>
+      <aside
+        className={sl.sheet}
+        data-box="sheet"
+        role={on ? "dialog" : undefined}
+        aria-modal={on ? true : undefined}
+        aria-label={on ? SAMEER.wonSheet.ask : undefined}
+        tabIndex={on ? -1 : undefined}
+        ref={on ? sheetFocus : undefined}
+        onKeyDown={escapeTo(close)}
+        style={ringFor(cue, "sheet")}
+      >
         <div className={sl.sheetHead}>
           <div style={{ minWidth: 0 }}>
             <p className={sl.sheetKicker}>
@@ -1311,7 +1327,17 @@ function RateSheet({ on, cue }: { on?: (a: EstimateAction) => void; cue?: Screen
   return (
     <>
       <div className={sl.scrim} onClick={close} aria-hidden />
-      <aside className={cx(sl.sheet, sl.rateSheet)} data-box="rate" role={on ? "dialog" : undefined} aria-label={on ? `Rate analysis: ${RATE_M25.item}` : undefined} style={ringFor(cue, "rate")}>
+      <aside
+        className={cx(sl.sheet, sl.rateSheet)}
+        data-box="rate"
+        role={on ? "dialog" : undefined}
+        aria-modal={on ? true : undefined}
+        aria-label={on ? `Rate analysis: ${RATE_M25.item}` : undefined}
+        tabIndex={on ? -1 : undefined}
+        ref={on ? sheetFocus : undefined}
+        onKeyDown={escapeTo(close)}
+        style={ringFor(cue, "rate")}
+      >
         <div className={sl.sheetHead}>
           <div style={{ minWidth: 0 }}>
             <p className={sl.sheetKicker}>

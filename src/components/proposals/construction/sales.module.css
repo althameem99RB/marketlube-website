@@ -732,6 +732,10 @@ button.finishOn:hover {
   z-index: 5;
   overflow: hidden;
 }
+.sheet:focus,
+.sheet:focus-visible {
+  outline: none;
+}
 .sheetHead {
   display: flex;
   align-items: flex-start;

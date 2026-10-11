@@ -632,13 +632,13 @@ button.dia:hover {
 }
 .col {
   min-height: 0;
-  overflow: hidden;
 }
 .colNo {
   box-shadow: inset 0 0 0 calc(var(--cku) * 1.5) #c98a00;
   background: var(--amber-t);
 }
 .colOpen > div:last-child {
+  flex: 1 1 0;
   overflow-y: auto;
   scrollbar-width: thin;
   margin: 0 calc(var(--cku) * -6);
@@ -714,6 +714,10 @@ button.more:hover {
   color: var(--ink-2);
   font-size: calc(var(--cku) * 11);
   line-height: 1.4;
+}
+.linkFree {
+  background: var(--green-t);
+  color: #17683b;
 }
 .linkLine svg {
   width: calc(var(--cku) * 12);
@@ -862,7 +866,7 @@ button.more:hover {
   display: flex;
   align-items: center;
   gap: calc(var(--cku) * 12);
-  width: calc(var(--cku) * 540);
+  width: calc(var(--cku) * 620);
   padding: calc(var(--cku) * 12) calc(var(--cku) * 12) calc(var(--cku) * 12) calc(var(--cku) * 14);
   border-radius: var(--r-tile);
   background: var(--amber-t);
@@ -938,7 +942,7 @@ button.more:hover {
   min-width: 0;
 }
 .listWho {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: calc(var(--cku) * 8);
 }
@@ -1034,33 +1038,29 @@ button.more:hover {
 }
 .calItem {
   display: flex;
-  align-items: center;
-  gap: calc(var(--cku) * 6);
-  height: calc(var(--cku) * 24);
-  padding: 0 calc(var(--cku) * 8);
+  flex-direction: column;
+  gap: calc(var(--cku) * 2);
+  padding: calc(var(--cku) * 6) calc(var(--cku) * 8) calc(var(--cku) * 7);
   border-radius: var(--r-chip);
   background: var(--card);
-  box-shadow: 0 0 0 var(--hair) var(--line-2);
+  box-shadow: 0 0 0 var(--hair) var(--line-2), inset calc(var(--cku) * 3) 0 0 var(--dot);
   font-size: calc(var(--cku) * 11);
+  line-height: 1.35;
   min-width: 0;
-}
-.calItem i {
-  width: calc(var(--cku) * 7);
-  height: calc(var(--cku) * 7);
-  border-radius: calc(var(--cku) * 2);
-  background: var(--dot);
-  flex: none;
 }
 .calItem b {
   font-weight: 600;
-  flex: none;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
 }
 .calItem span {
-  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--ink-2);
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 500;
+  color: var(--ink);
 }
 .calFoot {
   display: flex;
@@ -1079,13 +1079,151 @@ button.more:hover {
   flex: none;
 }
 
-/* the board as a Gantt (due dates over three weeks) */
-.ganttViewCard {
+/* the board as a Gantt (its open cards over three weeks) */
+.tlCard {
   flex: 1;
   min-height: 0;
   justify-content: space-between;
   padding-bottom: 0;
+  overflow: hidden;
 }
-.ganttViewCard .calFoot {
+.tlCard .calFoot {
   margin: 0 calc(var(--cku) * -18);
+}
+.tl {
+  position: relative;
+  flex: none;
+}
+.tlDay {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--cku) * 15);
+  box-shadow: inset var(--hair) 0 0 var(--line);
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.tlDay b {
+  position: absolute;
+  top: calc(var(--cku) * -1);
+  left: calc(var(--cku) * 5);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tlDay i {
+  display: none;
+}
+.tlDay em {
+  font-style: normal;
+  line-height: 1.2;
+}
+.tlOff {
+  background: var(--paper);
+}
+.tlToday em {
+  color: var(--ink);
+  font-weight: 600;
+}
+.tlHeadLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: var(--hair) solid var(--line-2);
+}
+.tlNow {
+  position: absolute;
+  width: 0;
+  border-left: calc(var(--cku) * 1.3) dashed var(--ink);
+  z-index: 1;
+}
+.tlRow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: var(--hair) solid var(--line);
+}
+.tlLabel {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 1);
+  min-width: 0;
+}
+.tlLabel b {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 6);
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+  min-width: 0;
+}
+.tlLabel b i {
+  width: calc(var(--cku) * 7);
+  height: calc(var(--cku) * 7);
+  border-radius: calc(var(--cku) * 2);
+  flex: none;
+}
+.tlLabel b span {
+  font-size: calc(var(--cku) * 12);
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.tlLabel em {
+  padding-left: calc(var(--cku) * 13);
+  font-style: normal;
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-3);
+}
+.tlBar {
+  position: absolute;
+  top: 50%;
+  height: calc(var(--cku) * 16);
+  margin-top: calc(var(--cku) * -8);
+  border-radius: calc(var(--cku) * 5);
+  z-index: 2;
+}
+.tlDue,
+.tlNone {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 2;
+}
+.tlNone {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.tlBar {
+  overflow: hidden;
+}
+.tlBar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: calc(var(--cku) * 5) 0 0 calc(var(--cku) * 5);
+}
+.tlCorner {
+  position: absolute;
+  left: 0;
+  font-size: calc(var(--cku) * 11);
+  font-weight: 500;
+  color: var(--ink-3);
 }

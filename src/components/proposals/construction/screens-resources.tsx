@@ -426,7 +426,11 @@ function MachineList({ s, on, p, cue }: { s: EquipmentState; on?: (a: EquipmentA
             </ul>
           </section>
         ))}
-        <ListFoot s={s} />
+        {s.filter !== "all" && (
+          <div className={r.footWrap}>
+            <ListFoot s={s} />
+          </div>
+        )}
       </div>
     </Card>
   );
@@ -1301,7 +1305,7 @@ function GuestCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceAct
                 <Avatar name={v.who} size={30} figure />
                 <span className={r.guestText}>
                   <b>{v.who}</b>
-                  <span>{w ? `${w.role} · ${w.lang}` : "Worker"}</span>
+                  <span>{w?.role ?? "Worker"}</span>
                 </span>
                 <Chip tone="amber">Ends {v.ends}</Chip>
               </li>
@@ -1345,7 +1349,7 @@ function GuestCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceAct
                   <span>{w.note}</span>
                 </span>
                 {done ? (
-                  <Chip tone="blue" small icon={CircleCheck}>
+                  <Chip tone="blue" icon={CircleCheck}>
                     Task for {helperFor(w.project)}
                   </Chip>
                 ) : (
@@ -1580,11 +1584,10 @@ function SlipPhone({ s, cue }: { s: WorkforceState; cue?: Cue }) {
           </span>
           <span>
             <b>{COMPANY.name}</b>
-            <small>Wage slips</small>
+            <small>Wage slip · {k.sent}</small>
           </span>
         </div>
         <div className={r.pBody}>
-          <span className={r.pDay}>{k.sent}</span>
           <div className={r.slip} lang={s.lang}>
             <p className={r.sTitle}>{L.title}</p>
             <p className={r.sWho}>

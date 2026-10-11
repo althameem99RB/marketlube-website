@@ -435,7 +435,7 @@
   grid-template-columns: calc(var(--cku) * 80) minmax(0, 1fr) calc(var(--cku) * 72) calc(var(--cku) * 12);
   align-items: center;
   gap: calc(var(--cku) * 8);
-  height: calc(var(--cku) * 24);
+  height: calc(var(--cku) * 22);
   padding: 0 calc(var(--cku) * 6);
   margin: 0 calc(var(--cku) * -6);
   width: calc(100% + var(--cku) * 12);
@@ -486,7 +486,7 @@ button.bandOn:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: calc(var(--cku) * 10) 0 calc(var(--cku) * 2);
+  margin: calc(var(--cku) * 8) 0 calc(var(--cku) * 1);
   font-size: calc(var(--cku) * 11);
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
@@ -503,13 +503,13 @@ button.bandOn:hover {
 .billList {
   display: flex;
   flex-direction: column;
-  height: calc(var(--cku) * 96);
+  height: calc(var(--cku) * 93);
 }
 .bill {
   display: flex;
   align-items: center;
   gap: calc(var(--cku) * 8);
-  height: calc(var(--cku) * 32);
+  height: calc(var(--cku) * 31);
   flex: none;
   border-bottom: var(--hair) solid var(--line);
 }
@@ -525,7 +525,14 @@ button.bandOn:hover {
 }
 .ageFoot {
   margin-top: auto;
-  padding-top: calc(var(--cku) * 6);
+  padding-top: calc(var(--cku) * 4);
+}
+.proj {
+  margin-right: calc(var(--cku) * 3);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
 }
 
 /* project cost */

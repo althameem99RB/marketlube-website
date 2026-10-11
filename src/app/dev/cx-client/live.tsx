@@ -19,13 +19,15 @@ import {
 
 function Desk({ children, cue }: { children: ReactNode; cue?: TourCue }) {
   return (
-    <LaptopFrame>
-      <ScreenRoot label="Sample screen: Lintora Site cameras (sample data)">
-        <AppShell active="cameras" cue={cue} overlay={cue?.cursor ? <TourCursor x={cue.cursor.x} y={cue.cursor.y} down={cue.cursor.down} /> : undefined}>
-          {children}
-        </AppShell>
-      </ScreenRoot>
-    </LaptopFrame>
+    <div style={{ maxWidth: 1340, margin: "0 auto" }}>
+      <LaptopFrame>
+        <ScreenRoot label="Sample screen: Lintora Site cameras (sample data)">
+          <AppShell active="cameras" cue={cue} overlay={cue?.cursor ? <TourCursor x={cue.cursor.x} y={cue.cursor.y} down={cue.cursor.down} /> : undefined}>
+            {children}
+          </AppShell>
+        </ScreenRoot>
+      </LaptopFrame>
+    </div>
   );
 }
 
@@ -48,7 +50,18 @@ export function LiveCameras({ init }: { init?: CamerasState }) {
       <Desk>
         <CamerasPage uid="live-cameras" s={s} on={d} />
       </Desk>
-      <pre data-state style={{ color: "#9bacc4", fontSize: 12, marginTop: 8, whiteSpace: "pre-wrap" }}>{JSON.stringify(s)}</pre>
+      <pre
+        data-state
+        style={{
+          color: "#9bacc4",
+          fontSize: 12,
+          marginTop: 8,
+          whiteSpace: "pre-wrap",
+          overflowWrap: "anywhere",
+        }}
+      >
+        {JSON.stringify(s)}
+      </pre>
     </div>
   );
 }
@@ -60,7 +73,18 @@ export function LivePortal({ init }: { init?: ClientPortalState }) {
       <Phone>
         <ClientPortalPage uid="live-portal" s={s} on={d} />
       </Phone>
-      <pre data-state style={{ color: "#9bacc4", fontSize: 12, marginTop: 8, whiteSpace: "pre-wrap" }}>{JSON.stringify(s)}</pre>
+      <pre
+        data-state
+        style={{
+          color: "#9bacc4",
+          fontSize: 12,
+          marginTop: 8,
+          whiteSpace: "pre-wrap",
+          overflowWrap: "anywhere",
+        }}
+      >
+        {JSON.stringify(s)}
+      </pre>
     </div>
   );
 }

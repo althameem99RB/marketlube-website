@@ -236,12 +236,12 @@ function BillCard({ s, on, p, cue }: { s: AccountsState; on?: (a: AccountsAction
         <span className={f.remind}>
           <b>{s.reminded ? `Reminder sent ${TODAY.time}` : `Reminded ${AR13.lastRun}`}</b>
           <span>
-            {s.reminded ? `To ${FAISAL.name}, with a` : `By ${AR13.id}, with a`}
+            {s.reminded ? `To ${FAISAL.name}` : `By ${AR13.id}`}
             <AddOn label="Pay link" />
           </span>
         </span>
         <Btn kind={s.reminded ? "soft" : "primary"} small icon={s.reminded ? CircleCheck : Send} onClick={on && !s.reminded ? () => on({ type: "remind" }) : undefined} id="remindBtn" style={ringFor(cue, "remindBtn")}>
-          {s.reminded ? "Sent" : "Send reminder"}
+          {s.reminded ? "Sent" : "Remind"}
         </Btn>
       </div>
     </Card>
@@ -425,9 +425,10 @@ function AgeingCard({ s, on, p, cue }: { s: AccountsState; on?: (a: AccountsActi
       <ul className={f.billList}>
         {bills.map((r) => (
           <li key={r.project + r.bill} className={f.bill}>
-            <span className={f.code}>{r.project}</span>
             <span className={f.liText}>
-              <span className={f.liMain}>{r.bill}</span>
+              <span className={f.liMain}>
+                <b className={f.proj}>{r.project}</b> {r.bill}
+              </span>
               <span className={f.liSub}>
                 {r.age} days · {r.due}
               </span>

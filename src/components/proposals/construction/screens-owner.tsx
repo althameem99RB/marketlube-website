@@ -405,7 +405,7 @@ function SoonCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
               Starts {x.start} · {inr(x.value)}
             </span>
             <span>
-              Advance {inr(x.advance)}, {x.advanceNote.toLowerCase()}
+              Advance {inr(x.advance)}, {x.advanceNote[0].toLowerCase() + x.advanceNote.slice(1)}
             </span>
           </li>
         ))}
@@ -638,7 +638,7 @@ function MoneyRow({ company, p, on, cue }: { company: Company; p: number; on?: (
           {PAYABLES_WEEK.rows.length} payments by {PAYABLES_WEEK.to}
         </span>
       </Tile>
-      <Tile id="cash" label={group ? "Cash and bank" : "Cash and bank today"} tag={tag} go="accounts" on={on} p={p} at={0.21} cue={cue} className={o.cashTile}>
+      <Tile id="cash" label="Cash and bank" tag={tag} go="accounts" on={on} p={p} at={0.21} cue={cue} className={o.cashTile}>
         <div className={o.cashLeft}>
           <Fig n={TODAY_TILES.cash} cur="INR" p={p} />
           <span className={o.tileSub}>
@@ -977,7 +977,7 @@ function AdvanceCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
         <Progress value={(back / adv.amount) * easeOutCubic(span(p, 0.2, 0.9))} h={6} color={TONES.green.solid} style={{ marginTop: "calc(var(--cku) * 10)" }} />
         <span className={o.heldSplit}>
           <span>
-            <b>AED {aed(back)}</b> taken back in {DUBAI.ipc01.id}
+            <b>AED {aed(back)}</b> taken back
           </span>
           <span>
             <b>AED {aed(left)}</b> left
@@ -1025,10 +1025,10 @@ function DubaiTodayCard({ p, on, cue }: { p: number; on?: (a: TodayAction) => vo
           <Lift strokeWidth={1.9} />
         </span>
         <span className={o.aBody}>
-          <span className={o.aTitle}>Scissor lift, day {lift.daysToDate}</span>
+          <span className={o.aTitle}>Scissor lift, since {lift.since}</span>
           <span className={o.aMeta}>
             <span className={o.aWho}>
-              AED {aed(lift.rate)} a day, since {lift.since}
+              Day {lift.daysToDate} · AED {aed(lift.rate)} a day
             </span>
             <b>AED {aed(lift.toDate)}</b>
           </span>
