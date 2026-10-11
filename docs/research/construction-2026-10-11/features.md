@@ -12,14 +12,14 @@
 
 ## 0. The short version
 
-1. **25 modules and 367 features** (§5, counts in §5.26): **267 core, 71 add-on, 29 later.** Plus 50 starter automation rules (§6), of which 45 run in the core.
+1. **25 modules and 380 features** (§5, counts in §5.26): **279 core, 72 add-on, 29 later.** Plus 50 starter automation rules (§6), of which 45 run in the core. (Before the review of 11 Oct 2026 it was 367: 267, 71 and 29. The review retagged the Gulf rows to one meaning of the Gulf pack, settled the worker languages, and added 13 rows: §5.24's note, §5.26, §5.27.)
 2. **Every ask in the brief is in the core:** leads and CRM, projects with **their own board for each team** (civil, MEP, finishing, procurement, design, sales or any team the company adds), accounts, automations, WhatsApp updates, the client login portal (work status, **live view from the site's own CCTV**, amounts paid, **where the money went** by package and by cost type, change order approvals), estimating and preconstruction, procurement and subcontractors, equipment and fleet, and workforce, payroll and HR (§2 maps each ask).
 3. **What the brief missed (§9):** change orders and variations, RFIs and submittals, drawing control, daily progress reports, quality and safety, snag lists and handover, permits, warranty and defect liability, material reconciliation and wastage, site petty cash, retention and advances, tax deductions on contractor bills, real estate sales and RERA reports for developers, cash flow, multi-company, roles, audit log, offline mode and worker languages. Most go in the core; developer sales and RERA are an add-on.
 4. **Boards that hand work across teams.** The tools we read keep one task list per project (Fieldwire shows kanban, Gantt and calendar views of one task list [search extract]). Lintora gives each team its own board inside each project, and a card moves from civil ("ready for MEP") to the MEP board on its own (TB-05). We saw this in none of the products we read.
 5. **The client sees the truth, set by the contract.** On a cost-plus or owner's project, the portal shows real spend with bills. On a lump sum or item-rate contract, it shows value of work done by package and what was billed and paid, never the contractor's own margins (§8).
 6. **Live view without new cameras.** Most sites already have a Hikvision, CP Plus or Dahua recorder (NVR). A small relay box on site pulls the camera's RTSP stream and sends it out to our server only while someone is watching; snapshots every 10 to 30 minutes build a time-lapse. Audio is always off; the client sees only their own project, in site hours (§7).
 7. **WhatsApp is the main channel** for clients, staff, subcontractors and suppliers, through the official WhatsApp Business Platform. Every template is tagged utility or marketing; marketing needs a recorded opt-in (§6.2).
-8. **Kerala and the Gulf built in:** GST, TDS and GST TDS on contractor bills, UPI, RA bills and measurement books, Kerala's K-SMART permits, guest worker (Athidhi) and BOCW fields, Malayalam and Hindi on site; and as a GCC country pack, VAT and e-invoicing, WPS salary files, gratuity, midday break windows, three-decimal dinars and Arabic.
+8. **Kerala and the Gulf built in:** GST, TDS and GST TDS on contractor bills, UPI, RA bills and measurement books, Kerala's K-SMART permits, guest worker (Athidhi) and BOCW fields, English, Malayalam and Hindi on the site app and the wage slip. For a Gulf company, the core holds VAT tax invoices in the company's currency, three-decimal dinars and a bilingual Arabic and English invoice and receipt; the Gulf payroll pack (one country: WPS or Mudad file, gratuity, midday break windows) and Arabic screens are priced add-ons; e-invoicing connections are quoted (§5.24's note; `pricing.md` §5.15).
 9. **The gap (§10):** global suites are deep but are sold for large firms and lead with English, AIA billing or FIDIC paperwork; the Indian apps we read are site apps (attendance, materials, expenses) or older ERPs; we found none that joins team boards, a client portal with live CCTV and money, and WhatsApp-first rules.
 
 ---
@@ -31,7 +31,7 @@
 | Mark | Meaning |
 |---|---|
 | **C** (core) | In the base build. A construction company cannot run well without it, or the brief asked for it. |
-| **A** (add-on) | Priced on top: AI, country packs, developer sales, heavier modules, extra apps, hardware links. |
+| **A** (add-on) | Priced on top, or quoted where the notes say so: AI, the Gulf payroll pack, Arabic screens, developer sales, heavier modules, extra apps, hardware links, worker languages beyond English, Malayalam and Hindi. |
 | **L** (later) | Phase 2 or 3, or on request. |
 | **Seen at** | Products where search results showed the feature (codes in §3). All "Seen at" notes rest on §3's [search extract] notes. "None seen" means not in what we read, not proof that no product has it. |
 
@@ -55,9 +55,9 @@
 | 3. Estimating and preconstruction | Estimating and preconstruction (ES), §5.3 | C |
 | 4. Supply chain, procurement and subcontractor management | Procurement (PR), §5.10; site stores (ST), §5.11; subcontractors (SC), §5.12 | C |
 | 5. Equipment and fleet management | Equipment and fleet (EQ), §5.13 | C |
-| 6. Workforce, payroll and HR | Workforce, payroll and HR (HR), §5.14 | C (India); GCC payroll files as a country pack (A) |
-| "Make sure if I missed something, then add it" | §9, 40 items, each with why and a tag | mixed |
-| Great UI and UX, Poppins | Outside this file (brand and screens files). §12 lists the 17 demo screens | |
+| 6. Workforce, payroll and HR | Workforce, payroll and HR (HR), §5.14 | C (India); Gulf payroll as the Gulf payroll pack, one country (A) |
+| "Make sure if I missed something, then add it" | §9, 40 items, each with why and a tag; §5.27, 12 more after the review | mixed |
+| Great UI and UX, Poppins | Outside this file (brand and screens files). §12 lists 17 demo screens; the build shows sixteen (`screens.md` §3; `plan.md` §4) | |
 
 ---
 
@@ -333,7 +333,7 @@ Lintora
 | QS-11 | Handover inspection with client sign-off | C | BTR (final walkthrough) | |
 | QS-12 | Warranty and defect liability: period per project and per item, complaint log, assign, fix, close | C | BTR (warranty claims) | rule AR-18 |
 | QS-13 | Legal defect windows shown on the handover record: 5 years in India (RERA s.14(3)), 10 years in the UAE (decennial liability) | C | none seen | sources in §9 |
-| QS-14 | Heat rules: midday break window per Gulf country and season on the site calendar, with a water and rest log | A | none seen | GCC pack; rule AR-27 |
+| QS-14 | Heat rules: midday break window per Gulf country and season on the site calendar, with a water and rest log | A | none seen | Gulf payroll pack (`pricing.md` §5.5); rule AR-27 |
 | QS-15 | Safety score per site and per subcontractor | A | none seen | |
 | QS-16 | AI check of site photos (missing helmet) | L | PCR (photo intelligence) | |
 
@@ -424,7 +424,7 @@ Lintora
 | HR-03 | Gangs and labour contractors (the foreman and his workers) | C | SRX (subcontractor attendance) | |
 | HR-04 | Wage rules: daily rate, piece rate, overtime, half day, night shift, holiday pay | C | PWP (payroll) | |
 | HR-05 | Advances and loans, recovered from wages | C | SRX (wages due against paid) | |
-| HR-06 | Weekly or monthly wage sheets, paid by bank or cash with proof | C | PWP, SRX, HJB | |
+| HR-06 | Weekly or monthly wage sheets, paid by bank transfer or another electronic mode, with proof; no cash wages | C | PWP, SRX, HJB | India: contractors pay wages by bank transfer or electronic mode (`rules-india.md` §3.4); Bahrain: all salaries through LMRA's WPS (`rules-gcc.md` §6.2); a bank upload file per pay run [ours] |
 | HR-07 | Staff payroll (engineers, office): salary parts, allowances, leave, deductions | C | EPR, TVP | |
 | HR-08 | India statutory: PF, ESI, professional tax, TDS on salary, welfare funds, registers under the four labour codes | C | none seen named | codes in force from 21 Nov 2025 [search extract] |
 | HR-09 | Labour cost to project and activity (attendance × wage) | C | TVP (payroll in job cost) | feeds AC-12 |
@@ -432,10 +432,10 @@ Lintora
 | HR-11 | Worker documents with expiry (visa, ID, medical, safety cards) | C | none seen named | rule AR-46 |
 | HR-12 | Kerala guest worker (Athidhi) registration ID and status | C | none seen | §9 |
 | HR-13 | Construction worker welfare board (BOCW) registration number; 1% cess tracked per project | C | none seen | §9 |
-| HR-14 | Wage slips in the worker's language on WhatsApp | C | none seen | rule AR-45 |
+| HR-14 | Wage slips on WhatsApp in English, Malayalam or Hindi, the language each worker picks | C | none seen | rule AR-45; Bengali, Assamese, Odia, Tamil and other worker languages are MB-07 and MB-10 (add-on, quoted) |
 | HR-15 | Face attendance on a shared phone or tablet at the gate | A | none seen named | with consent; never shown to clients |
-| HR-16 | GCC payroll pack: UAE WPS SIF file, Saudi Mudad file, Qatar, Oman, Bahrain and Kuwait salary files; end of service gratuity; leave salary; air tickets | A | EPR (payroll at UAE contractors), FBT (WPS files named) | rule AR-47 |
-| HR-17 | Midday break and overtime rules for the Gulf summer | A | none seen | with QS-14 |
+| HR-16 | Gulf payroll pack, one country: UAE WPS SIF file, Saudi Mudad file, Qatar, Oman, Bahrain and Kuwait salary files; end of service gratuity; leave salary; air tickets; Ramadan hours; nationals counts | A | EPR (payroll at UAE contractors), FBT (WPS files named) | rule AR-47; priced per country (`pricing.md` §5.5); Kuwait quoted until KWPS is read |
+| HR-17 | Midday break and overtime rules for the Gulf summer | A | none seen | with QS-14; Gulf payroll pack |
 | HR-18 | Labour camp: rooms, beds, who stays where, transport | A | none seen | |
 | HR-19 | Employee self-service (leave, payslips) | A | EPR (employee self-service) | |
 | HR-20 | Hiring and onboarding for staff | L | none seen | |
@@ -463,12 +463,13 @@ Lintora
 | AC-16 | Bank guarantees (advance, performance) with expiry | C | none seen named | rule AR-26 |
 | AC-17 | Payment approvals: two people above a set amount | C | general | |
 | AC-18 | Every money entry in the audit log (who, when, before and after) | C | general | with AD-07 |
-| AC-19 | VAT invoices for the UAE, Saudi Arabia, Oman and Bahrain; UAE and Saudi e-invoicing | A | EPR (VAT compliance) | GCC pack; §9 |
-| AC-20 | Many currencies; dinars to three decimals (KWD, BHD, OMR) | A | none seen | GCC pack |
+| AC-19 | Gulf VAT tax invoices in the company's currency (UAE, Saudi Arabia, Oman and Bahrain; invoices without VAT in Qatar and Kuwait), with a VAT code per line and the retention VAT event, on a bilingual Arabic and English invoice and receipt | C | EPR (VAT compliance) | Gulf core (`pricing.md` PD6, §5.15); retagged from A on 11 Oct 2026; e-invoicing split out to AC-25; §9 |
+| AC-20 | The company's own currency in every amount, report and file; KWD, OMR and BHD to three decimals | C | none seen | Gulf core (PD6); retagged from A on 11 Oct 2026; a reference figure in another currency is CP-18 |
 | AC-21 | Export to Tally | A | none seen | |
 | AC-22 | Office overheads shared out to projects | A | none seen | |
 | AC-23 | Interest on late client payments as the contract says | A | none seen | |
 | AC-24 | Escrow ledger for developers (RERA 70% account in India; project escrow in Dubai) | A | none seen | with RE |
+| AC-25 | E-invoicing connections: the UAE through the company's Accredited Service Provider, Saudi Arabia through its Fatoora solution, Oman through Fawtara | A | EPR (VAT compliance) | quoted (`pricing.md` §5.11); split from AC-19 on 11 Oct 2026; Lintora hands invoices to the company's provider, never its own engine (`rules-gcc.md`) |
 
 ### 5.16 Real estate sales for developers (RE), add-on
 
@@ -501,7 +502,7 @@ Lintora
 | CP-05 | Accounts: contract value, approved changes, billed, paid, balance, next amount due, receipts to download | C | BTR (online invoice payments), BNB (payments) | |
 | CP-06 | Where the money went: by package and by cost type, set by contract type | C | none seen | §8 |
 | CP-07 | Approve change orders and selections with e-sign | C | BTR | |
-| CP-08 | Pay online: UPI, card, pay link, bank details | C | BTR | |
+| CP-08 | Pay online: UPI, card, pay link, bank details | C | BTR | the UPI QR and bank details are core; card payments and pay links need the online payments add-on (`pricing.md` §5.8) |
 | CP-09 | Documents: drawings released to the client, agreement, permits, warranties, handover pack | C | BTR, BNB | |
 | CP-10 | Raise a query or snag with a photo and follow its status | C | BNB (queries) | |
 | CP-11 | Book a site visit | C | none seen named | rule AR-11 |
@@ -513,7 +514,7 @@ Lintora
 | CP-17 | Warranty claims after handover | C | BTR (warranty via portal) | |
 | CP-18 | Owners abroad: times shown in their own time zone; amounts in rupees with a reference figure in their currency | C | none seen | Kerala homes built for owners in the Gulf [ours] |
 | CP-19 | Monthly statement PDF on WhatsApp | C | none seen | rule AR-15 |
-| CP-20 | Arabic | A | CNS (Arabic construction software) | GCC pack |
+| CP-20 | Arabic | A | CNS (Arabic construction software) | the Arabic add-on, priced on its own (`pricing.md` §5.6); the bilingual invoice and receipt are already in the Gulf core (AC-19) |
 
 ### 5.18 Live site view (CV)
 
@@ -583,7 +584,7 @@ Lintora
 | RP-10 | Safety numbers (incidents, near misses, worker-hours) | C | PCR | |
 | RP-11 | Automation results: sent, replies, payments after reminders | C | none seen | |
 | RP-12 | Export to Excel and PDF; scheduled reports by email or WhatsApp | C | FWR (scheduled PDF reports) | |
-| RP-13 | VAT summaries | A | EPR (VAT) | GCC pack |
+| RP-13 | VAT summaries | C | EPR (VAT) | Gulf core, with AC-19; retagged from A on 11 Oct 2026 |
 | RP-14 | Custom report builder | L | none seen | |
 | RP-15 | Data export for BI tools | L | ZEP, EPR (built-in BI) | |
 
@@ -614,10 +615,10 @@ Lintora
 | MB-04 | English, Malayalam and Hindi on the site app at launch | C | PWP (vernacular) | |
 | MB-05 | Photo compression and a low-data mode | C | none seen | |
 | MB-06 | Voice notes on any record | C | KYR, BTR | |
-| MB-07 | Worker-facing screens (attendance, wage slip) in Tamil, Bengali, Odia and Assamese | A | none seen | §9 |
-| MB-08 | Arabic and Urdu for Gulf sites | A | CNS | GCC pack |
+| MB-07 | Worker-facing screens (attendance, wage slip) in Bengali, Assamese, Odia or Tamil | A | none seen | quoted per language, each written with a native speaker and tested with workers (`pricing.md` §5.11); the core has English, Malayalam and Hindi (MB-04, HR-14); §9 |
+| MB-08 | Arabic for Gulf staff, site teams and clients | A | CNS | the Arabic add-on (`pricing.md` §5.6); Urdu moved to MB-10 on 11 Oct 2026 |
 | MB-09 | Store apps (Play Store, App Store) | A | general | |
-| MB-10 | More worker languages (Nepali, others) | L | none seen | |
+| MB-10 | Other worker languages (Urdu, Nepali and others) | A | none seen | on MB-07's terms: quoted per language, with a native speaker; retagged from L on 11 Oct 2026 |
 
 ### 5.24 Settings and country packs (SG)
 
@@ -627,12 +628,21 @@ Lintora
 | SG-02 | Lists: items, units, cost codes, packages, cost types, trades | C | general | |
 | SG-03 | Tax setup: GST rates, SAC and HSN, TDS | C | general | rates set by the company's CA |
 | SG-04 | WhatsApp number connection | C | none seen | |
-| SG-05 | Payment gateway and UPI | C | none seen | |
+| SG-05 | Payment gateway and UPI | C | none seen | the UPI QR is core; a card gateway comes with the online payments add-on (`pricing.md` §5.8) |
 | SG-06 | Import from Excel: projects, BOQ, suppliers, workers, opening balances | C | general | |
 | SG-07 | Email sending | C | general | |
-| SG-08 | Country pack per company: currency, VAT, payroll files, weekend, midday break, languages (UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain) | A | none seen as a pack | |
+| SG-08 | Gulf country settings per company: currency, VAT codes, weekend, the bilingual invoice and receipt templates (UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain) | C | none seen as a pack | Gulf core; retagged from A on 11 Oct 2026. Payroll files and the midday break moved to the Gulf payroll pack (HR-16, HR-17, QS-14); Arabic screens to the Arabic add-on (CP-20, MB-08) |
 | SG-09 | Google Calendar sync | L | none seen | |
 | SG-10 | Open API | L | XPD (Procore connector), CAM (API links) | |
+
+**The Gulf, one meaning (11 Oct 2026).** The review (`critic.md` must fix 3) found "the Gulf pack" used three ways. From now on, in every file of this folder:
+
+- **Gulf core** (in Lintora Core for any Gulf company, `pricing.md` PD6): VAT tax invoices in the company's currency with the retention VAT event and VAT summaries, three-decimal dinars and rials, and a bilingual Arabic and English invoice and receipt (AC-19, AC-20, RP-13, SG-08), plus the Gulf fields that ride on core rows: the UAE's 10-year liability date (QS-13), the Saudi withholding tax field on foreign supplier bills (AC-07), health insurance per worker (HR-11), UAE corporate tax fields (AC-28) and post-dated cheques (AC-30).
+- **Gulf payroll pack**, priced per country (`pricing.md` §5.5): the salary file, gratuity, leave salary, air tickets, the midday break, Ramadan hours and nationals counts (HR-16, HR-17, QS-14, AR-27, AR-47). Kuwait is quoted until KWPS's rules are read (PD10).
+- **Arabic**, priced on its own (`pricing.md` §5.6): right-to-left screens and the other Arabic documents (CP-20, MB-08).
+- **Quoted:** e-invoicing connections (AC-25), hosting inside a Gulf country (AD-11), Dubai off-plan fields (RE-14), worker languages beyond the core three (MB-07, MB-10).
+
+The full table, with the `rules-gcc.md` §14 rows placed, is `pricing.md` §5.15.
 
 ### 5.25 Ask Lintora AI chat (AI), add-on
 
@@ -659,27 +669,52 @@ Lintora
 | Team boards (TB) | 14 | 2 | 0 | 16 |
 | Site diary and daily progress (DP) | 9 | 2 | 1 | 12 |
 | Drawings, documents, RFIs and submittals (DC) | 10 | 3 | 1 | 14 |
-| Change orders and variations (CO) | 9 | 1 | 0 | 10 |
+| Change orders and variations (CO) | 10 | 2 | 0 | 12 |
 | Quality, safety and snags (QS) | 13 | 2 | 1 | 16 |
 | Procurement and supply chain (PR) | 16 | 0 | 2 | 18 |
 | Site stores and materials (ST) | 9 | 2 | 1 | 12 |
 | Subcontractors (SC) | 12 | 1 | 0 | 13 |
 | Equipment and fleet (EQ) | 12 | 3 | 0 | 15 |
 | Workforce, payroll and HR (HR) | 14 | 5 | 2 | 21 |
-| Accounts (AC) | 18 | 6 | 0 | 24 |
+| Accounts (AC) | 26 | 6 | 1 | 33 |
 | Real estate sales for developers (RE) | 0 | 13 | 2 | 15 |
 | Client portal (CP) | 19 | 1 | 0 | 20 |
 | Live site view (CV) | 10 | 2 | 3 | 15 |
 | Automations (AU) | 10 | 1 | 1 | 12 |
 | WhatsApp and messages (WA) | 6 | 2 | 2 | 10 |
-| Reports (RP) | 12 | 1 | 2 | 15 |
-| Company, roles and audit (AD) | 8 | 3 | 1 | 12 |
-| Site app, offline and languages (MB) | 6 | 3 | 1 | 10 |
-| Settings and country packs (SG) | 7 | 1 | 2 | 10 |
+| Reports (RP) | 13 | 0 | 2 | 15 |
+| Company, roles and audit (AD) | 9 | 4 | 1 | 14 |
+| Site app, offline and languages (MB) | 6 | 4 | 0 | 10 |
+| Settings and country packs (SG) | 8 | 0 | 2 | 10 |
 | Ask Lintora AI chat (AI) | 0 | 8 | 1 | 9 |
-| **Total** | **267** | **71** | **29** | **367** |
+| **Total** | **279** | **72** | **29** | **380** |
 
-The pricing stage may move rows between core and add-on so the page and the price list agree (Tailora's plan did this with branches). Starter rules: 50 in §6.1; 45 run in the core, and 5 come with add-ons (AR-27 and AR-47 with the GCC pack; AR-48 to AR-50 with developer sales).
+**Recounted 11 Oct 2026, after the review.** Before it: 267 core, 71 add-on, 29 later, 367 in all. The changes:
+
+1. **The Gulf, one meaning** (§5.24's note): AC-19, AC-20, RP-13 and SG-08 move from add-on to core (core +4, add-on -4); AC-25 (e-invoicing connections, quoted) is split out of AC-19 (add-on +1).
+2. **Worker languages:** MB-10 moves from later to add-on (add-on +1, later -1); HR-14 and MB-07 are reworded, not retagged.
+3. **Gaps a buyer will ask about** (§5.27): 12 rows, 8 core, 3 add-on, 1 later, counted under AC, CO and AD above.
+
+So 279 = 267 + 4 + 8; 72 = 71 - 4 + 1 + 1 + 3; 29 = 29 - 1 + 1; 380 = 367 + 1 + 12. The page prints AI-08 ("never approves bills, moves money or messages a client on its own") as one standing rule, as Tailora's page did, so it shows **279 core, 71 add-on, 29 later, 1 rule, 380 in all**. `pricing.md` §5.12's other splits (CP-08, SG-05: the UPI QR core, cards and pay links with online payments) are noted on those rows and keep their count. Starter rules: 50 in §6.1; 45 run in the core, and 5 come with add-ons (AR-27 and AR-47 with the Gulf payroll pack; AR-48 to AR-50 with developer sales).
+
+### 5.27 Gaps a buyer will ask about (added 11 Oct 2026, after the review)
+
+The critic's review (`critic.md` must fix 10 and §2, gaps G1 to G6) found seven things a contractor's accountant, banker or lawyer will ask about that no row covered. Each is a row below, tagged like every other row and counted in §5.26 under its module. Law and standard names marked **[verify: general knowledge]** come from our own knowledge (to June 2026), not from a source read today: read them at source before any page or post names them. Lintora records, works out and reminds; the company's accountant, tax adviser and lawyer decide.
+
+| ID | Feature | Tag | Seen at | Notes |
+|---|---|---|---|---|
+| AC-26 | Work in progress and unbilled revenue per project at each month end: value of work done to date (approved progress or certified measurement) against billed to date, showing work done but not yet billed, and bills raised ahead of the work | C | none seen named | built from AC-01, AC-12 and PJ-05; the accountant's month-end list [ours] |
+| AC-27 | Percentage of completion schedule for the accounts: revenue and margin per contract per period, by cost incurred or by certified work, with the method the company's accountant chooses | A | XPD and EPR (cost-value reconciliation) | quoted (`pricing.md` §5.11). The standards an accountant may name: Ind AS 115 or AS 7 for Indian books, ICDS III for income tax, IFRS 15 in the Gulf [verify: general knowledge]. Lintora shows the figures; the accountant books them |
+| AC-28 | UAE corporate tax fields: the company's corporate tax registration number and tax period, and a yearly export of profit per project and for the company, for the tax adviser | C | none seen | Gulf core. Rates and rules come from the adviser, never from Lintora [verify: general knowledge]; Lintora files nothing |
+| AC-29 | Saudi zakat fields and a year-end summary for the zakat adviser | L | none seen | after the rules are read at source [verify: general knowledge] |
+| AC-30 | Post-dated cheques: a register of cheques received from clients and issued to suppliers and subcontractors (bank, number, date, amount, project); the cheques due each week, for the bank and for the cash forecast (HM-08); a bounced cheque with its reason, a new task and an alert to accounts | C | none seen as a register | Gulf vendors stress them (`seo.md` §1.3, S53); many Kerala firms use them too [ours]; with AC-08 |
+| AC-31 | Insurance and guarantee register per project: contractor's all risks, employees' compensation for workers outside ESI, third party, plant and vehicles (insurer, policy number, cover, excess, dates, claims), with the bank guarantees of AC-16 and their reduction schedule in the same list | C | none seen named | reminders through AR-26; Gulf clients ask for all-risks policies [ours] |
+| AC-32 | GST input credit check: import the GSTR-2B file the company downloads each month and match it to purchase bills by GSTIN, bill number, date and tax; lists of bills missing from 2B, bills that differ, and 2B lines with no bill, for the accountant before credit is taken | C | none seen named | a file import, no GST portal connection; RP-09 keeps the summaries |
+| AC-33 | TDS certificates: the company's TDS on subcontractor and supplier payments by PAN and quarter, with each certificate the company downloads from the tax portal stored and sent to the payee on WhatsApp; and clients' TDS on our bills matched to the company's tax credit statement | C | none seen named | s. 393(1) of the Income-tax Act, 2025 from 1 Apr 2026, s. 194C of the 1961 Act before (`rules-india.md` §2.1); the new form names are unsettled (same section) |
+| CO-11 | Price variation (escalation): per contract, the base index and date for steel, cement, fuel and labour, the contract's own formula, and the claim for each bill period from index figures the company enters; the same for subcontracts | A | none seen named | quoted (`pricing.md` §5.11). Formula clauses of the CPWD kind in public works, and price adjustment clauses in FIDIC contracts [verify: general knowledge]; index figures are entered and dated by the company, never fetched as fact |
+| CO-12 | Liquidated damages: the rate and cap per contract on both sides (the client contract and each subcontract), the days late from the schedule and the delay log (PJ-07), and the amount at risk on the PM's and the owner's screens; a deduction from a subcontractor's bill only after approval | C | none seen named | the evidence for more time sits in PJ-07, DP-05 and CO-10 |
+| AD-13 | Approval evidence: every OTP or link approval (change orders, selections, proposals, handover sign-off) keeps the person's name and phone, the time, the device, the exact text and figures approved and a fingerprint of the document, in a PDF record the company can show later | C | BTR (approvals, e-signatures) | for CO-03, CP-07, LD-09 and QS-11. An OTP click is a record of consent; whether it binds in a dispute is for the company's lawyer. The laws to read: India's Information Technology Act, 2000 (electronic signatures and Aadhaar eSign), and the electronic transactions laws of the UAE and Saudi Arabia [verify: general knowledge]. Never called a legal e-signature on a page |
+| AD-14 | A licensed e-signature for contracts and large changes: Aadhaar eSign through a licensed provider in India, or a licensed trust service provider in the Gulf | A | none seen | quoted (`pricing.md` §5.11); each through the provider's own terms [verify] |
 
 ---
 
@@ -687,7 +722,7 @@ The pricing stage may move rows between core and add-on so the page and the pric
 
 ### 6.1 Starter automation rules (When / If / Send / At)
 
-Each rule can be edited or switched off, and every run is logged (AU-04). **Guards on every rule** (AU-07): channel consent; quiet hours 9:00 pm to 8:00 am local time, except AR-25 (safety); a weekly limit per person; stop on reply, approval or payment; the do-not-message list. **Client messages about delays or money disputes wait for the PM's approval** (AU-06). **Marketing goes only to people with a recorded opt-in, and never to workers.** The WhatsApp category is our reading of Meta's rules (§6.2); Meta decides each template's category when it reviews it. Lintora makes no AI phone calls in this plan.
+Each rule can be edited or switched off, and every run is logged (AU-04). **Guards on every rule** (AU-07): channel consent; quiet hours 9:00 pm to 8:00 am local time, except AR-25 (safety), so no starter rule sends at 9:00 pm or later; a weekly limit per person; stop on reply, approval or payment; the do-not-message list. **Client messages about delays or money disputes wait for the PM's approval** (AU-06). **Marketing goes only to people with a recorded opt-in, and never to workers.** The WhatsApp category is our reading of Meta's rules (§6.2); Meta decides each template's category when it reviews it. Lintora makes no AI phone calls in this plan.
 
 **Sales and leads**
 
@@ -732,16 +767,16 @@ Each rule can be edited or switched off, and every run is logged (AU-04). **Guar
 | ID | Rule | When | If | Send | At | WhatsApp category | Tag |
 |---|---|---|---|---|---|---|---|
 | AR-19 | Morning plan | each working day | the team lead has cards due today | push or WhatsApp to each team lead: today's cards | 7:30 am | utility (to staff) | C |
-| AR-20 | DPR missing | 7:00 pm on a working day | the engineer has not sent today's DPR | push and WhatsApp to the engineer; then to the PM | 7:00 pm; PM at 9:00 pm | utility (to staff) | C |
+| AR-20 | DPR missing | 7:00 pm on a working day | the engineer has not sent today's DPR | push and WhatsApp to the engineer; then to the PM | 7:00 pm; PM at 8:30 pm (moved from 9:00 pm on 11 Oct 2026, so it stays outside the quiet hours) | utility (to staff) | C |
 | AR-21 | Card overdue | a card's due date passes | not done | the assignee and the team lead | next morning, 9:00 am | utility (to staff) | C |
 | AR-22 | Ready for the next team | a card moves to a hand-off column ("ready for MEP") | | the next team's lead gets the card with photos | at once | internal | C |
 | AR-23 | RFI answer due | an RFI's due date | not answered | email or WhatsApp to the consultant; alert to the PM | 1 day before and on the day | utility | C |
 | AR-24 | Inspection called | a hold-point card is marked ready | | the QA/QC engineer and the consultant | at once | utility | C |
 | AR-25 | Safety incident | an incident is logged | high severity, or anyone hurt | the safety officer, the PM and the owner | at once, any hour | internal | C |
 | AR-26 | Papers expiring | a permit, insurance policy, bank guarantee, NOC or labour licence nears expiry | | admin and the PM | 30, 15 and 7 days before | internal | C |
-| AR-27 | Midday break | the midday break window starts | a Gulf site, in season (§9, item 11) | push to site supervisors to stop outdoor work; log who confirmed | at the start and the end of the window | internal | A (GCC pack) |
+| AR-27 | Midday break | the midday break window starts | a Gulf site, in season (§9, item 11) | push to site supervisors to stop outdoor work; log who confirmed | at the start and the end of the window | internal | A (Gulf payroll pack) |
 | AR-28 | Camera offline | a camera or the relay stops answering | in site hours | the site in-charge | after 15 minutes offline | internal | C |
-| AR-29 | Owner's evening summary | each day | | WhatsApp to the owner: DPRs in, labour on site, cash in and out, incidents, approvals waiting | 9:00 pm | utility (to staff) | C |
+| AR-29 | Owner's evening summary | each day | | WhatsApp to the owner: DPRs in, labour on site, cash in and out, incidents, approvals waiting | 8:30 pm (moved from 9:00 pm on 11 Oct 2026, so it stays outside the quiet hours) | utility (to staff) | C |
 
 **Procurement and stores**
 
@@ -777,9 +812,9 @@ Each rule can be edited or switched off, and every run is logged (AU-04). **Guar
 
 | ID | Rule | When | If | Send | At | WhatsApp category | Tag |
 |---|---|---|---|---|---|---|---|
-| AR-45 | Wage slip | wages or payroll are approved | the worker has WhatsApp | WhatsApp wage slip in the worker's language | at once | utility | C |
+| AR-45 | Wage slip | wages or payroll are approved | the worker has WhatsApp | WhatsApp wage slip in the language the worker picked: English, Malayalam or Hindi in the core; other languages with MB-07 or MB-10 | at once | utility | C |
 | AR-46 | Worker papers expiring | a visa, ID, medical or safety card nears expiry | | HR and the worker's supervisor | 60, 30 and 7 days before | internal | C |
-| AR-47 | Salary file due | each month | a Gulf company | HR: build and check the WPS or Mudad file | 3 working days before the due date | internal | A (GCC pack) |
+| AR-47 | Salary file due | each month | a Gulf company | HR: build and check the WPS or Mudad file | 3 working days before the due date | internal | A (Gulf payroll pack) |
 
 **Developers (with the RE add-on)**
 
@@ -913,7 +948,7 @@ Features a construction company in India or the GCC expects that the brief did n
 | 8 | Quality inspections and hold points | Pouring concrete before steel is checked cannot be undone | QS-01 to QS-03 | C |
 | 9 | Material tests | Cube results at 7 and 28 days prove the concrete | DP-06, QS-04 | C |
 | 10 | Safety (HSE): observations, incidents, permits to work, PPE, inductions | Sites are dangerous; Gulf clients and consultants check safety records [ours] | QS-06 to QS-10, AR-25 | C |
-| 11 | Heat rules in the Gulf | Midday outdoor work bans: UAE 12:30 to 3:00 pm, 15 Jun to 15 Sep, fines up to AED 50,000 (concrete pours that cannot wait are exempt); Saudi Arabia 12:00 to 3:00 pm, 15 Jun to 15 Sep; Qatar 10:00 am to 3:30 pm, 1 Jun to 15 Sep; Kuwait 11:00 am to 4:00 pm, 1 Jun to 31 Aug; Oman 12:30 to 3:30 pm, 1 Jun to 31 Aug; Bahrain 12:00 to 4:00 pm, about mid-June to late August or mid-September [search extract: Clyde & Co and Morgan Lewis, June 2026; People Matters; Bahrain dates verify] | QS-14, HR-17, AR-27 | A |
+| 11 | Heat rules in the Gulf | Midday outdoor work bans: UAE 12:30 to 3:00 pm, 15 Jun to 15 Sep, fines up to AED 50,000 (concrete pours that cannot wait are exempt); Saudi Arabia 12:00 to 3:00 pm, 15 Jun to 15 Sep; Qatar 10:00 am to 3:30 pm, 1 Jun to 15 Sep; Kuwait 11:00 am to 4:00 pm, 1 Jun to 31 Aug; Oman 12:30 to 3:30 pm, 1 Jun to 31 Aug; Bahrain 12:00 to 4:00 pm, about mid-June to late August or mid-September [search extract: Clyde & Co and Morgan Lewis, June 2026; People Matters; Bahrain dates verify] | QS-14, HR-17, AR-27 | A (Gulf payroll pack) |
 | 12 | Snag lists and handover | Handover with open snags means unpaid final bills and unhappy owners | QS-05, QS-11, AR-16 | C |
 | 13 | Permits and approvals | Work cannot start without them. In Kerala, K-SMART replaced the old permit software in cities from 1 Jan 2024 and reached all panchayats in Apr 2025; small low-risk buildings (under 3,000 sq ft, up to 10 m) get permits fast online [search extract: Kerala Kaumudi, The Week, Esri India] | ES-15, ES-16 | C |
 | 14 | Warranty and defect liability | India: under RERA s.14(3) the promoter fixes structural and workmanship defects reported within 5 years of possession, within 30 days [search extract: TaxGuru, Housing.com, a MahaRERA order]. UAE: Civil Code Art. 880 makes the contractor and architect liable for 10 years for collapse or defects that threaten safety, and Art. 882 voids clauses that limit it [search extract: Al Tamimi, Fenwick Elliott]; the UAE has a newer civil law, so check the current text [verify] | QS-12, QS-13, AR-18 | C |
@@ -922,24 +957,24 @@ Features a construction company in India or the GCC expects that the brief did n
 | 17 | Site petty cash | Every site spends cash daily; Indian site apps lead with it (SRX, SXP, HJB, ONS) [search extract] | AC-10 | C |
 | 18 | Retention and mobilisation advances | FIDIC-style contracts commonly hold 5 to 10% of each bill; under the 1999 Red Book half is released at taking over and half after the defects period [search extract: practitioner notes; check the official clause] | AC-03, AC-04, SC-05, SC-08 | C |
 | 19 | Bank guarantees | Advance and performance guarantees expire and must be renewed; Gulf clients often ask for 10% performance security [search extract, practitioner note] | AC-16, AR-26 | C |
-| 20 | Tax deducted from contractor bills | Government buyers deduct 2% GST TDS on contracts above ₹2.5 lakh, deposited within 10 days after the month with GSTR-7; mismatches have drawn scrutiny notices [search extract: Masters India, TaxGuru, TheTaxCorp]. Clients also deduct income tax TDS on contractor payments (section 194C) [verify rates] | AC-06, RP-09 | C |
-| 21 | e-invoicing | India: GST e-invoices once turnover passes ₹5 crore (from 1 Aug 2023) [search extract]. UAE: pilot from 1 Jul 2026, mandatory from 1 Jan 2027 for revenue of AED 50 million or more, 1 Jul 2027 for the rest [search extract: EY]. Saudi Arabia: ZATCA Phase 2 in waves (Wave 24 by 30 Jun 2026; Wave 25 from 1 Feb 2027) [search extract: Cleartax, EY] | AC-05 (C), AC-19 (A) | C/A |
+| 20 | Tax deducted from contractor bills | Government buyers deduct 2% GST TDS on contracts above ₹2.5 lakh, deposited within 10 days after the month with GSTR-7; mismatches have drawn scrutiny notices [search extract: Masters India, TaxGuru, TheTaxCorp]. Clients also deduct income tax TDS on contractor payments: from 1 Apr 2026 under s. 393(1), Table Sl. No. 6(i), of the Income-tax Act, 2025 (s. 194C of the 1961 Act for payments before that), 1% for an individual or HUF and 2% for others (`rules-india.md` §2.1) [primary, search extract] | AC-06, RP-09, AC-33 | C |
+| 21 | e-invoicing | India: GST e-invoices once turnover passes ₹5 crore (from 1 Aug 2023) [search extract]. UAE: pilot from 1 Jul 2026, mandatory from 1 Jan 2027 for revenue of AED 50 million or more, 1 Jul 2027 for the rest [search extract: EY]. Saudi Arabia: ZATCA Phase 2 in waves (Wave 24 by 30 Jun 2026; Wave 25 from 1 Feb 2027) [search extract: Cleartax, EY] | AC-05 (C); Gulf VAT invoices AC-19 (C, Gulf core); e-invoicing connections AC-25 (A, quoted) | C/A |
 | 22 | e-way bills | Moving materials over ₹50,000 a consignment needs one [search extract: GST Council flyer] | PR-15 | C |
-| 23 | VAT by country | UAE 5%, Saudi Arabia 15%, Bahrain 10%, Oman 5%; no VAT yet in Qatar and Kuwait [search extract: tax adviser guides] | AC-19, SG-08 | A |
+| 23 | VAT by country | UAE 5%, Saudi Arabia 15%, Bahrain 10%, Oman 5%; no VAT yet in Qatar and Kuwait [search extract: tax adviser guides] | AC-19, SG-08 | C (Gulf core) |
 | 24 | Budgets, cost to complete and cash flow | Contractors run out of cash before they run out of work [ours]; owners need a forecast, not only a ledger | AC-11 to AC-14, HM-08 | C |
 | 25 | Real estate sales for developers | Developers sell units before and during building: inventory, bookings, payment plans, brokers | RE-01 to RE-13 | A |
 | 26 | RERA reports and the 70% account | India's RERA Act: 70% of buyers' money goes into a separate account, drawn in step with progress on engineer, architect and CA certificates (s.4(2)(l)(D)); quarterly updates on units booked, approvals and construction status (s.11), due 7 to 15 days after the quarter by state; Karnataka set a penalty floor of ₹25,000 a quarter in Jan 2026 [search extract: WIRC-ICAI, TaxGuru, Bihar RERA, PropNewz]. Kerala's own deadline not found [verify] | RE-08, RE-09, AR-50 | A |
 | 27 | Demand letters only after the stage is done | A Haryana RERA complaint turned on demands raised before the plinth was reached [search extract] | RE-04, AR-48 | A |
 | 28 | Dubai off-plan rules | Law No. 8 of 2007: a project escrow account; projects in Dubai Land Department's Oqood system; money released after an approved engineer checks each stage [search extract: broker and legal blogs] | RE-14 | L |
 | 29 | Indian labour codes | The four codes came into force on 21 Nov 2025 and replaced 29 laws; the OSH Code replaces the Contract Labour Act and the BOCW Act; state rules are still coming [search extract: Mondaq, JSA, TaxGuru, Labour Law Reporter] | HR-08 | C |
-| 30 | BOCW cess and worker registration | The 1% cess on construction cost continues under the Code on Social Security; one source dates the central notification 8 May 2026 [search extract; verify] | HR-13 | C |
+| 30 | BOCW cess and worker registration | The 1% cess on construction cost (land left out) continues under the Code on Social Security; one source dates the central notification 8 May 2026; work on a person's own house costing up to ₹50 lakh is outside it (`rules-india.md` §3.5) [search extract; verify] | HR-13 | C |
 | 31 | Kerala guest worker registration | The Athidhi portal (Aug 2023) gives guest workers an ID needed for benefits; contractors should register them; a unified portal was announced in Sep 2024 [search extract: HR Katha, Onmanorama; current status verify] | HR-12 | C |
-| 32 | Gulf payroll: WPS and gratuity | UAE: Ministerial Resolution 340 of 2026 from 1 Jun 2026; pay by the first day of the next month; compliant if 85% of wages are paid on time [search extract: EY, 26 May 2026]. Saudi Arabia: Mudad upload window cut to 30 days from 1 Mar 2025 [search extract: Deloitte]. UAE gratuity: 21 days' basic pay a year for the first 5 years, 30 days after, capped at 2 years' pay [search extract: Morgan Lewis, Afridi & Angell] | HR-16, AR-47 | A |
+| 32 | Gulf payroll: WPS and gratuity | UAE: Ministerial Resolution 340 of 2026 from 1 Jun 2026; pay by the first day of the next month; compliant if 85% of wages are paid on time [search extract: EY, 26 May 2026]. Saudi Arabia: Mudad upload window cut to 30 days from 1 Mar 2025 [search extract: Deloitte]. UAE gratuity: 21 days' basic pay a year for the first 5 years, 30 days after, capped at 2 years' pay [search extract: Morgan Lewis, Afridi & Angell] | HR-16, AR-47 | A (Gulf payroll pack, one country) |
 | 33 | Multi-company | Many Kerala groups run a construction firm, a developer firm and a Gulf sister company [ours]; ePROMIS lists multi-company for a UAE contractor [search extract] | AD-02, HM-10 | A |
 | 34 | Roles and project access | A site engineer should not see margins or payroll | AD-04 to AD-06, §11 | C |
 | 35 | Audit log | Money and quantities change hands many times; every change needs a name and a time | AD-07, AC-18 | C |
 | 36 | Offline mode on site | Basements, rural plots and steel frames block signal; a Kyro reviewer blames sync trouble on weak LTE [search extract] | MB-02, DP-02 | C |
-| 37 | Worker languages | Kerala's guest workers came from West Bengal (20%), Bihar (18.1%), Assam (17.8%), Uttar Pradesh (14.8%) and Odisha (6.7%) in a 2013 state study, and about 60% work in construction (a GIFT study) [search extract: Gulf Times; older figures] | MB-04, MB-07, MB-08, HR-14 | C/A |
+| 37 | Worker languages | Kerala's guest workers came from West Bengal (20%), Bihar (18.1%), Assam (17.8%), Uttar Pradesh (14.8%) and Odisha (6.7%) in a 2013 state study, and about 60% work in construction (a GIFT study) [search extract: Gulf Times; older figures]. Decided 11 Oct 2026: English, Malayalam and Hindi on the site app and the wage slip in the core; Bengali, Assamese, Odia, Tamil and other worker languages an add-on, quoted, each written with a native speaker | MB-04, HR-14 (C); MB-07, MB-10 (A) | C/A |
 | 38 | Owners who live abroad | Many Kerala homes are built for owners working in the Gulf; they need the portal, time zones and WhatsApp more than anyone [ours] | CP-18, CV | C |
 | 39 | Machine papers and GPS | AIS 140 trackers are required on Indian commercial vehicles and are a condition for fitness certificates and permits [search extract: FleetX, May 2026; verify deadlines] | EQ-09, EQ-13, AR-42 | C/A |
 | 40 | AI help | Voice-to-DPR in Malayalam or Hindi and a chat over the company's own data save the PM hours; AI drafts, a person confirms | AI-01 to AI-08, DP-10 | A |
@@ -953,8 +988,8 @@ Features a construction company in India or the GCC expects that the brief did n
 3. **Live view from the cameras the site already has.** Construction camera services sell their own units [search extract]; we found no ERP that pulls the site's existing NVR, on demand, with client-safe limits.
 4. **WhatsApp as the channel, not the enemy.** Indian vendors pitch themselves as replacing WhatsApp [search extract: Powerplay, Brick & Bolt]. Lintora keeps WhatsApp for what people already do there, with templates, a log and an approval step, and keeps the record in the system.
 5. **Readable rules with a run log.** We saw AI agents (Procore) [search extract] but no list of plain When / If / Send / At rules an owner can read.
-6. **India and the Gulf in one system.** GST, TDS, RA bills, UPI, K-SMART and Athidhi for Kerala; VAT, WPS, gratuity, midday break, three-decimal dinars and Arabic for the Gulf; one group, two countries (AD-02).
-7. **Malayalam for owners and supervisors; Hindi and eastern languages for workers.** Powerplay says "vernacular" [search extract]; we found no Malayalam construction software.
+6. **India and the Gulf in one system.** GST, TDS, RA bills, UPI, K-SMART and Athidhi for Kerala; for the Gulf, VAT invoices, three-decimal dinars and a bilingual invoice in the core, with WPS, gratuity and the midday break in the Gulf payroll pack and Arabic screens priced on their own; one group, two countries (AD-02).
+7. **Malayalam for owners and supervisors; Hindi for workers in the core, and eastern languages as a quoted add-on.** Powerplay says "vernacular" [search extract]; we found no Malayalam construction software.
 8. **Built for the company, not a seat licence.** The global suites are sold as subscriptions to large firms; Lintora is built per company from a ready design (the pricing file sets the terms).
 
 ---
@@ -1008,6 +1043,8 @@ Features a construction company in India or the GCC expects that the brief did n
 
 (Drop screen 17 for a 16-screen demo when the company is not a developer.)
 
+**What the build shows (11 Oct 2026):** sixteen screens (`screens.md` §3), not this list: drawings and RFIs sit in the quality screen, the change order sits in the client portal (and in the approvals on Today), developer sales, reports and settings have no screen of their own, and the site cameras and Ask Lintora (add-on) get one each. `plan.md` §4 has the list.
+
 ---
 
 ## 13. What we could not verify
@@ -1019,7 +1056,8 @@ Features a construction company in India or the GCC expects that the brief did n
 - Whether the official WhatsApp API can post into groups today; the current 24-hour window rule on Meta's own pages.
 - Kerala RERA's quarterly report deadline and penalties; Kerala's rule on CCTV retention (none found).
 - Saudi rules on audio and on retention (90 days from one blog); whether a client live view counts as "transferring" recordings under Saudi law.
-- Income tax TDS rates on contractor payments under the new Income-tax Act; the exact date of the BOCW cess notification; the status of Kerala's unified guest worker portal.
+- The table numbering of s. 393 of the Income-tax Act, 2025 for contractor payments (`rules-india.md` §2.1 has the rates from search extracts of the department's pages); the exact date of the BOCW cess notification; the status of Kerala's unified guest worker portal.
+- The laws and standards named in §5.27 (revenue on long contracts, UAE corporate tax, Saudi zakat, price variation clauses, e-signature laws): all from general knowledge, none read today.
 - Bahrain's midday break dates; AIS 140 deadlines; the current UAE civil code text on decennial liability.
 - Whether Gulf government clients require Primavera P6 files (PJ-16).
 
@@ -1030,6 +1068,8 @@ Features a construction company in India or the GCC expects that the brief did n
 **Direct fetch attempts (failed, 11 Oct 2026):** https://www.procore.com/platform and https://www.getpowerplay.in/ (WebFetch: "getaddrinfo ENOTFOUND"); https://www.procore.com/ by curl (proxy: HTTP 403).
 
 **In the repo (read 11 Oct 2026):** `docs/research/pets-2026-10-11/features.md` (format model); `docs/research/dental-2026-10-11/features.md` §7 (WhatsApp template categories and rates; India call rules).
+
+**For the review changes (11 Oct 2026, no new search: the budget was used up):** `critic.md` in this folder (must fix 2, 3, 10, 13; §2 gaps G1 to G6); `rules-india.md` §2.1 (s. 393 of the Income-tax Act, 2025, from the Income Tax Department's FAQs as search extracts), §3.4 (wages by bank or electronic mode, from PIB and the Labour Ministry's handbook as search extracts) and §3.5 (the cess under the Code on Social Security); `rules-gcc.md` §6.2 (Bahrain's LMRA WPS); `pricing.md` PD6, §5.5, §5.6, §5.11. Everything else in §5.27 is our design [ours] or general knowledge [verify: general knowledge].
 
 **Procore:** Software Finder, "Procore", https://pm.softwarefinder.com/?p=605 ; TrustRadius, Procore review, https://trustradius.com/reviews/procore-2019-03-15-09-18-36 ; Carahsoft, "Procore Federal Feature Guide", https://static.carahsoft.com/concrete/files/7017/8118/9958/Procore_Federal_Feature_Guide.pdf ; G2, "Procore Features", https://g2.com/products/procore/features ; SoftwareConnect, "Procore", https://softwareconnect.com/construction/procore-construction-project-management-software ; Procore, "July 2026" release notes, https://support.procore.com/product-releases/weekly-release-notes/july-2026 ; SMACNA, "Meet Procore Helix", https://www.smacna.org/news/products-and-services-updates/article/2026/04/17/meet-procore-helix--ai-that-builds-with-you ; Business Wire, "Procore Expands into the Middle East North Africa...", https://www.businesswire.com/news/home/20210706005056/en/Procore-Expands-into-the-Middle-East-North-Africa-Through-Strategic-Partnership-with-Existing-Investor-Mubadala ; Business Wire, "Procore Opens First MENA Office in Dubai", https://www.businesswire.com/news/home/20220925005027/en/Procore-Opens-First-MENA-Office-in-Dubai-to-Reinforce-Industry-Commitment
 

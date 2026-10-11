@@ -200,7 +200,7 @@ Citations give the publisher, the page title as shown, the URL and the date read
 - **ESI.** Employer 3.25%, employee 0.75%, unchanged since July 2019; wage limit ₹21,000 a month (₹25,000 for persons with disabilities); workers on a daily average of ₹176 or less pay no employee share [secondary, search extract: Petpooja, "ESI/ESIC contribution rate: employer and employee share", blog.petpooja.com, 11 Oct 2026] [verify against ESIC]. Deposit dates conflict (15th or 21st of the next month) [same] [verify].
 - **Who is covered** (general knowledge): EPF for establishments with 20 or more employees, ESI with 10 or more [verify how the Social Security Code and the 2026 rules apply them to sites].
 
-**[ours] [Name]:** PF and ESI ceilings, rates and the "from" date are data in the country pack, never code; the September 2026 split is handled by date ranges; PF and ESI numbers (UAN, IP number) on each worker; monthly challan and return drafts as files for the company's PF and ESI filer (HR, SG).
+**[ours] [Name]:** PF and ESI ceilings, rates and the "from" date are dated data in settings (SG), never code; the September 2026 split is handled by date ranges; PF and ESI numbers (UAN, IP number) on each worker; monthly challan and return drafts as files for the company's PF and ESI filer (HR, SG).
 
 ### 3.4 Contract labour and subcontractors' workers
 
@@ -238,7 +238,7 @@ Citations give the publisher, the page title as shown, the URL and the date read
 - **Inter-state migrant workers under the OSH Code.** Covers workers hired directly, through a contractor, or who came on their own, earning up to ₹18,000 a month "or an amount as may be notified" (one government source says ₹24,000); applies where 10 or more such workers are or were employed on any day in the past twelve months; a lump-sum journey allowance once a year for the trip home and back (s. 61); a toll-free helpline [primary, search extract: Ministry of Labour and Employment, "FAQs on Labour Codes", labour.gov.in/static/uploads/2026/01/9fb60321f0028fc2fe08d3b3d8626dd7.pdf; PIB OSH factsheet, same URL, 11 Oct 2026] [verify the wage limit].
 - **e-Shram** is the national database of unorganised workers (general knowledge).
 
-**[ours] [Name]:** the worker record holds home state, Athidhi ID (Kerala), e-Shram number, where the worker stays (camp or rented house, with the building owner) and arrival date; a "not registered" list per site; a yearly journey allowance due date for each inter-state worker when the site has 10 or more; worker-facing screens and slips in Hindi, Bengali, Odia, Assamese and Malayalam where possible (HR, MB).
+**[ours] [Name]:** the worker record holds home state, Athidhi ID (Kerala), e-Shram number, where the worker stays (camp or rented house, with the building owner) and arrival date; a "not registered" list per site; a yearly journey allowance due date for each inter-state worker when the site has 10 or more; worker-facing screens and wage slips in English, Malayalam and Hindi in the core; Bengali, Odia, Assamese, Tamil and other worker languages as an add-on, quoted per language, each written with a native speaker (decided 11 Oct 2026; features.md HR-14, MB-07, MB-10) (HR, MB).
 
 ### 3.8 Headload workers (Kerala; not in the brief)
 

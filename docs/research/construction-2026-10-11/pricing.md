@@ -53,7 +53,9 @@ Global vendors that no repo file priced (Buildertrend, Fieldwire, Autodesk, Onsi
 | AI: voice agent (`ai-voice`, list row) | INR 2,00,000 | 10,000 | KWD 800 | OMR 1,000 | BHD 1,000 | once | off the page at launch (PD14) |
 | Care with an AI add-on (`care-sw`, list row) | INR 10,000 | 500 | KWD 40 | OMR 50 | BHD 50 | a month | replaces Lintora care |
 
-**Quoted, never "from":** e-invoicing connections (UAE, Saudi Arabia, Oman), hosting inside a Gulf country until a shared deployment runs there, Dubai off-plan escrow fields, links to construction camera services, GPS tracker links, face attendance, more worker languages, Tally export (PD16), and any change beyond the ready design.
+**Quoted, never "from":** e-invoicing connections (UAE, Saudi Arabia, Oman), hosting inside a Gulf country until a shared deployment runs there, Dubai off-plan escrow fields, links to construction camera services, GPS tracker links, face attendance, worker languages beyond English, Malayalam and Hindi (each written with a native speaker), Tally export (PD16), the percentage of completion schedule, price variation claims, a licensed e-signature provider (features.md §5.27), and any change beyond the ready design.
+
+**The Gulf, in one meaning** (§5.15): the **Gulf core** (in Lintora Core) holds VAT tax invoices in the company's currency, three-decimal dinars and a bilingual Arabic and English invoice and receipt; the **Gulf payroll pack** is priced per country; **Arabic screens** are priced on their own; **e-invoicing connections** are quoted.
 
 ### 0.2 The core in four lines
 
@@ -127,7 +129,7 @@ All facts below were read on 11 Oct 2026 as search result text by `seo.md` (sour
 | RDash | Fit-out and builder platform | "about ₹1,500 a month" on one list | basis not stated | a Construction Estimator India list (S6) | [search extract; verify] |
 | Buildsmart (Astral Ites LLP) | ERP listing | ₹2,00,000 and ₹3,50,000 | edition not stated | IndiaMART listings (S15) | [search extract; verify] |
 | CloudHouse Technologies (Thrissur) | Custom ERP builder | "starting price of ₹2.5 lakh", about 8 weeks to go live | one-off build | its Kerala custom ERP page (S14) | [search extract] |
-| Tally Prime | Accounting with construction add-ons | "Silver around ₹18,000 a year, Gold around ₹54,000 a year"; construction add-ons ₹10,000 to ₹40,000 | yearly, per a list | a Construction Estimator India list (S6) | [search extract; verify on tallysolutions.com] |
+| Tally Prime | Accounting with construction add-ons | **Dropped (11 Oct 2026, unconfirmed).** The only figures seen came from a content-farm list, not from Tally, and may be old one-time licence prices of an earlier Tally product rather than yearly fees (`critic.md` F12) [verify: general knowledge] | | a Construction Estimator India list (S6) | read Tally Solutions' own price page before any post prints a Tally figure |
 | Onsite (Onsite Teams, Delhi) | Site app | no price in any repo file | | to read: the vendor's pricing page | [verify] |
 | StrategicERP (Mumbai) | Builder and developer ERP | no price in any repo file; whether it only quotes is not known | | to read: the vendor's site | [verify] |
 
@@ -210,10 +212,10 @@ Revisit only if Marketlube starts selling outside India and the GCC.
 **The from-scope** (features.md §5, as the plan settles the marks; [ours]):
 
 - **One company with one office.** Any number of projects, sites, staff users, client logins, subcontractors and suppliers. No fee per user.
-- **Every core feature** of features.md (267 of 367 before the moves in §5.12): leads and CRM; estimating and preconstruction; projects with **a board for each team**; daily progress; drawings, RFIs and submittals; change orders; quality, safety and snags; procurement, stores and subcontractors; equipment and fleet; workforce, payroll and HR with India's statutory payroll; accounts with GST and TDS; the client portal with work status, money and "where the money went"; automations with the 45 core starter rules; WhatsApp on the company's own number through the official platform (messages at cost); reports; roles and audit log.
-- **The apps:** the staff web app, the site app (one installable web app that works offline, in English, Malayalam and Hindi) and the client portal (a web app in English and Malayalam).
+- **Every core feature** of features.md (279 of 380 after the review of 11 Oct 2026, which applied §5.12 and added §5.27's rows; 267 of 367 before): leads and CRM; estimating and preconstruction; projects with **a board for each team**; daily progress; drawings, RFIs and submittals; change orders; quality, safety and snags; procurement, stores and subcontractors; equipment and fleet; workforce, payroll and HR with India's statutory payroll; accounts with GST and TDS; the client portal with work status, money and "where the money went"; automations with the 45 core starter rules; WhatsApp on the company's own number through the official platform (messages at cost); reports; roles and audit log.
+- **The apps:** the staff web app, the site app (one installable web app that works offline, in English, Malayalam and Hindi) and the client portal (a web app in English and Malayalam). Wage slips go on WhatsApp in English, Malayalam or Hindi. Bengali, Assamese, Odia, Tamil and other worker languages are an add-on, quoted per language, each written with a native speaker (§5.11; features.md MB-07, MB-10).
 - **Live site view for one active site:** the relay set-up and up to 8 cameras on one recorder [ours]; the relay box at cost.
-- **For a Gulf company:** VAT tax invoices in the company's currency (three decimals for KWD, OMR and BHD), on bilingual Arabic and English invoice and receipt templates (PD6).
+- **For a Gulf company (the Gulf core, §5.15):** VAT tax invoices in the company's currency (three decimals for KWD, OMR and BHD), on bilingual Arabic and English invoice and receipt templates (PD6), with VAT summaries and the country settings (features.md AC-19, AC-20, RP-13, SG-08).
 - **Set-up on the ready design:** the company's name, logo, letterheads, number series, cost codes, packages, cost types, rates, tax set-up, team boards and message templates; **one import from Excel** (projects, BOQ, suppliers, subcontractors, workers, opening balances); testing; one day of training at a Kerala office, remote elsewhere.
 - **Hosting for the first 3 months.**
 - **Go-live:** within 8 weeks, with a first working draft in about 2 weeks (PD4). Odanta's is within 6 weeks; Lintora sets up more modules, an import of BOQs and balances, WhatsApp templates that Meta reviews, and a camera relay.
@@ -287,7 +289,7 @@ Each row below says what it buys, its figure in all seven markets, whether it si
 | (INR 1,00,000, never printed) | 5,000 | 400 | 500 | 500 |
 
 - **Markets:** `GULF6`. India's statutory payroll (PF, ESI, professional tax, TDS on salary, welfare funds) is already in the core (features.md HR-08).
-- **Covers one country:** the salary file for its wage protection system (UAE WPS file; Saudi Mudad; Qatar WPS; Oman WPS; Bahrain's LMRA WPS), end of service gratuity by that country's law, leave salary, air tickets, and the summer midday window in attendance and overtime (features.md HR-16, HR-17, QS-14, AR-27, AR-47). The first file is tested with the company's bank or exchange house before go-live.
+- **Covers one country:** the salary file for its wage protection system (UAE WPS file; Saudi Mudad; Qatar WPS; Oman WPS; Bahrain's LMRA WPS), end of service gratuity by that country's law, leave salary, air tickets, the summer midday window in attendance, overtime and the site calendar, Ramadan hours, and nationals counts (Nitaqat through Qiwa in Saudi Arabia, with GOSI; the targets the company enters elsewhere) (features.md HR-16, HR-17, QS-14, AR-27, AR-47; rules-gcc.md §14). The first file is tested with the company's bank or exchange house before go-live.
 - **Why priced, when Odanta quotes its country packs:** a salary file is a file the company uploads through its bank; no authority onboards or certifies us, unlike insurance e-claims [ours]. The rung is Arabic's and the store apps' (AED 5,000).
 - **The files changed in 2026** (rules-gcc.md, "The facts the planner most needs", item 4, all [search extract]): UAE wages due by the 1st of the next month and 85% paid on time from 1 Jun 2026; Qatar wages due on the 1st, through WPS within seven days, from 8 Sep 2026; Kuwait's new wage payment system (KWPS) from late Sep 2026; Bahrain's LMRA WPS mandatory from Feb 2026; Oman 90% of workers through WPS from Nov 2025 wages; Saudi Mudad with a 30-day window since 1 Mar 2025. Care keeps the files current.
 - **Kuwait (PD10):** quoted until we read KWPS's file rules; then this row. The UAE file's layout itself was not read either (rules-gcc.md §1.3) [verify with a UAE bank before the first quote].
@@ -357,11 +359,12 @@ Each row below says what it buys, its figure in all seven markets, whether it si
 
 | Item | Why quoted |
 |---|---|
-| E-invoicing connections: the UAE (through the company's Accredited Service Provider), Saudi Arabia (through its Fatoora solution), Oman (Fawtara) | Each runs through a provider or an authority's platform we have not connected yet; rules-gcc.md says Lintora "hands invoices to the company's own accredited provider or Fatoora solution; it never claims its own engine" |
+| E-invoicing connections (features.md AC-25): the UAE (through the company's Accredited Service Provider), Saudi Arabia (through its Fatoora solution), Oman (Fawtara) | Each runs through a provider or an authority's platform we have not connected yet; rules-gcc.md says Lintora "hands invoices to the company's own accredited provider or Fatoora solution; it never claims its own engine" |
 | Hosting inside a Gulf country, until a shared deployment runs there | Odanta's C7 |
 | Dubai off-plan escrow and Oqood fields (RE-14) | "Later" in features.md |
 | Links to construction camera services (CV-11), GPS trackers (EQ-13), face attendance (HR-15) | Each depends on a vendor's API terms or hardware [verify] |
-| More worker languages (MB-07, MB-10) | Each needs a native writer and testing with workers |
+| Worker languages beyond English, Malayalam and Hindi: Bengali, Assamese, Odia, Tamil, Urdu, Nepali and others (MB-07, MB-10) | Each is written with a native speaker and tested with workers before it ships (decided 11 Oct 2026; the core keeps English, Malayalam and Hindi on the site app and the wage slip) |
+| Percentage of completion schedule (AC-27), price variation claims (CO-11), a licensed e-signature provider (AD-14) | Added after the review (features.md §5.27); each depends on the company's contracts, its accountant's method or a provider's terms |
 | Tally export (AC-21) | PD16: quoted by default; INR 25,000 if you want it priced |
 | Kuwait payroll file | Until KWPS's rules are read (PD10) |
 | Changes beyond the ready design; a dedicated server | As on Odanta |
@@ -376,6 +379,8 @@ As Tailora's plan did with branches (its §3), the plan stage should apply these
 4. **HR-16, HR-17, QS-14, AR-27 and AR-47** are §5.5's pack.
 5. **AC-19 and AC-20** split (PD6): VAT tax invoices in the company's currency, three decimals and the bilingual invoice and receipt move to the Gulf core; e-invoicing connections stay quoted.
 6. **AD-02, AD-03, RE and the AI module** already sit in add-ons, matching §5.3, §5.2, §5.7 and §5.10.
+
+**Applied in features.md on 11 Oct 2026** (its §5.26): AC-19, AC-20, RP-13 and SG-08 are core; e-invoicing connections are their own quoted row, AC-25; HR-16, HR-17, QS-14, AR-27 and AR-47 are tagged "Gulf payroll pack"; CP-08 and SG-05 carry a note that cards and pay links need §5.8 (no count change). The new count is 279 core, 72 add-on, 29 later, 380 in all; the core is still one company on the ready design, so the price does not move.
 
 ### 5.13 Usage, at cost, in the company's name
 
@@ -394,6 +399,17 @@ As Tailora's plan did with branches (its §3), the plan stage should apply these
 - **Currency:** the quote and invoices use the currency printed for the company's country, at the list figure.
 - **Review:** 9 Jan 2027 (`REVIEW_ON`). Re-read FBIL and the Central Bank of Kuwait; re-set the rupee core by §4.1 and the dinars by `DINAR_RULE`, only then.
 - **Other terms (Odanta's):** the written quote fixes the company's price; changes after approval are quoted; the data is always the company's; the source code on request after the final payment; training visits outside Kerala at travel cost.
+
+### 5.15 The Gulf: one table of what sits where (11 Oct 2026)
+
+The review (`critic.md` must fix 3) found "the Gulf pack" meaning three things across the files. This table is the one meaning; `features.md` (§5.24's note) and `rules-gcc.md` §14 are retagged to match. A row with [verify] in `rules-gcc.md` stays off until its rule is read at source, whatever its part.
+
+| Part | What it holds | Features | `rules-gcc.md` §14 rows | Price |
+|---|---|---|---|---|
+| **Gulf core** (in Lintora Core for any Gulf company, PD6) | VAT tax invoices in the company's currency with a VAT code per line (UAE 5%, Saudi Arabia 15%, Oman 5%, Bahrain 10%; no VAT in Qatar and Kuwait); the UAE retention VAT event; VAT at the certified phase in Saudi Arabia; VAT summaries; KWD, OMR and BHD to three decimals; a bilingual Arabic and English invoice and receipt, Arabic names checked by a native writer; the country settings (currency, VAT codes, weekend); the UAE's 10-year liability date; the Saudi withholding tax field on foreign supplier bills; health insurance as a worker paper with expiry; UAE corporate tax fields; post-dated cheques; the privacy notices, consent records and camera limits of every country | AC-19, AC-20, RP-13, SG-08, QS-13, AC-07, HR-11, AC-28, AC-30, CV-01 to CV-10 | VAT rates; retention VAT; Saudi certified phase; Arabic on tax invoices; three decimals; decennial liability; Saudi withholding tax; health insurance; the six data protection rows (the notice and consent parts); the camera rows; licences, retention, advances and marketing windows | in Lintora Core: AED, QAR or SAR 5,500 · KWD 450 · OMR or BHD 550 |
+| **Gulf payroll pack**, one country | The wage protection salary file (UAE WPS, Saudi Mudad, Qatar WPS, Oman WPS, Bahrain's LMRA portal), gratuity, leave salary, air tickets, the midday break in attendance, overtime and the site calendar with its stop and restart pushes, Ramadan hours, nationals counts (Nitaqat through Qiwa, with GOSI; the targets a company enters for the other five) | HR-16, HR-17, QS-14, AR-27, AR-47 | the six wage rows; gratuity; midday ban windows; Saudization; other nationalisation targets; Ramadan hours | §5.5: AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500 a country; Kuwait quoted until KWPS's rules are read (PD10) |
+| **Arabic**, priced on its own | Right-to-left screens for staff, the site app and the client portal; Arabic quotations, purchase orders, work orders, payment certificates, statements and letters (the invoice and receipt are already core) | CP-20, MB-08 | none on its own: the core's bilingual invoice covers the tax rule | §5.6: AED, QAR or SAR 10,000 · KWD 800 · OMR or BHD 1,000 |
+| **Quoted** | E-invoicing connections (the UAE's Accredited Service Provider, Saudi Arabia's Fatoora solution, Oman's Fawtara); hosting inside a Gulf country (Saudi in-Kingdom storage, Doha, the UAE) until a shared deployment runs there; Dubai off-plan escrow fields; Urdu, Nepali and other worker languages | AC-25, AD-11, RE-14, MB-10 | UAE, Saudi and Oman e-invoicing; the hosting parts of the Saudi and Qatar data rows; Dubai off-plan escrow | §5.11 |
 
 ---
 
@@ -442,7 +458,7 @@ A fictional contractor in Dubai with a branch office in Abu Dhabi; 6 active site
 
 In dollars, for you only: year one about USD 6,535, three years about USD 13,070.
 
-- **Quoted on top:** UAE e-invoicing through the company's Accredited Service Provider. Revenue below AED 50 million: provider by 31 Mar 2027, live by 1 Jul 2027; AED 50 million or more: provider by 30 Oct 2026, live by 1 Jan 2027 (rules-gcc.md §1.2) [primary, as that file read it]. Also hosting inside the UAE until a shared UAE deployment runs (the care figure applies from then).
+- **Quoted on top:** UAE e-invoicing through the company's Accredited Service Provider. Revenue below AED 50 million: provider by 31 Mar 2027, live by 1 Jul 2027; AED 50 million or more: live by 1 Jan 2027, with a provider that had to be appointed by 30 Oct 2026, a deadline that will have passed by the time this page goes out (rules-gcc.md §1.2) [primary, as that file read it]. A large firm without a provider by then talks to its tax adviser first. Also hosting inside the UAE until a shared UAE deployment runs (the care figure applies from then).
 - **At cost:** WhatsApp (the same 2,500 utility messages a month is AED 144, or AED 151.20 with VAT), relay boxes, gateway fees.
 - **What stands out:** live view on two further sites (AED 18,000 over three years) costs more than the whole build (AED 13,500). That is AED 250 being the smallest figure the dinar rule allows (§5.4). PD8 has the alternatives.
 
@@ -544,7 +560,7 @@ row("construction-apps", "app-development", "Client app in the stores",
 | PD3 | The Gulf core | **AED, QAR or SAR 5,500; KWD 450; OMR or BHD 550** (your brief: dollar parity) | AED 7,000; KWD 580; OMR or BHD 700 (the list's India × 1.3) |
 | PD4 | Go-live | **Within 8 weeks**, a first working draft in about 2 weeks | Odanta's 6 weeks with a narrower first phase |
 | PD5 | Care with hosting | **INR 3,000 a month**; AED 500; KWD 40; OMR or BHD 50; from month 4; Gulf figure once a shared deployment runs there | INR 2,000 (Odanta's) or INR 4,000 |
-| PD6 | Gulf basics in the core | **Yes:** VAT tax invoices in the company's currency, three decimals, a bilingual Arabic and English invoice and receipt | Leave them in a quoted country pack (then the Gulf "from" price cannot bill on its own) |
+| PD6 | Gulf basics in the core | **Yes:** VAT tax invoices in the company's currency, three decimals, a bilingual Arabic and English invoice and receipt (the whole Gulf split is §5.15) | Leave them in a quoted country pack (then the Gulf "from" price cannot bill on its own) |
 | PD7 | Branches and companies | **Branch INR 25,000; company INR 50,000** (AED 1,500 and 2,500) | One row for both at INR 25,000 |
 | PD8 | Live site view | **First site in the core; INR 1,000 or AED 250 a month for each further active site** | A flat INR 5,000 or AED 1,500 a month for all sites; or INR 25,000 or AED 1,500 once per site connected |
 | PD9 | Gulf payroll pack | **Priced, AED 5,000 a country** (GULF6) | Quoted, as Odanta's country packs |
@@ -571,6 +587,8 @@ row("construction-apps", "app-development", "Client app in the stores",
 9. **GST registration per state for branches** [verify].
 10. **Whether hosting stays inside `care-sw`** with an AI add-on is unstated on Odanta too (§5.10).
 11. **FirstBit's AED 475 a month:** per user or per company is not recorded.
+12. **Tally's prices were dropped** (§3.1, 11 Oct 2026): the only figures seen were on a content-farm list and are unconfirmed. No Tally figure goes in any post until Tally Solutions' own price page is read.
+13. **The UAE's 30 Oct 2026 provider deadline** (revenue of AED 50 million or more) passes before release; every line that mentions it says it as a past deadline (§6.2).
 
 ---
 

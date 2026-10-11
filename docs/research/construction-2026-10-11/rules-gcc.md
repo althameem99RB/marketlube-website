@@ -34,7 +34,7 @@ Source IDs (G01 and so on) point to the source log in §16, which gives the publ
 ## The facts the planner most needs
 
 1. **VAT:** UAE 5%, Saudi Arabia 15%, Oman 5%, Bahrain 10%; none in force in Qatar and Kuwait as far as these sources go (§1.1, §2.1, §3.1, §4.1, §5.1, §6.1).
-2. **E-invoicing is coming in four countries, on different clocks.** UAE: business and government invoices only; revenue of AED 50 million or more appoints a provider by 30 Oct 2026 and goes live on 1 Jan 2027; everyone else by 31 Mar 2027 and live on 1 Jul 2027; each e-invoice within 14 days; stored in the UAE (§1.2). Saudi Arabia, in the site's own words: "Saudi Arabia: tax invoices must be in Arabic, and VAT-registered businesses whose VAT-subject revenue passed SAR 187,500 in any year from 2022 to 2025 must connect to ZATCA's Fatoora platform by 1 February 2027 (ZATCA, read 9 Oct 2026)" (§2.2). Oman: Fawtara in phases from Aug 2026, Feb 2027 and Aug 2027 [search extract] (§5.2). Bahrain: no date (§6.1). Qatar: a draft law only (§3.1). Kuwait: nothing (§4.1). **[Name] hands invoices to the company's own accredited provider or Fatoora solution; it never claims its own engine.**
+2. **E-invoicing is coming in four countries, on different clocks.** UAE: business and government invoices only; revenue of AED 50 million or more goes live on 1 Jan 2027, with a provider that had to be appointed by 30 Oct 2026 (a deadline that will have passed by release, so pages and posts say it in the past); everyone else appoints one by 31 Mar 2027 and goes live on 1 Jul 2027; each e-invoice within 14 days; stored in the UAE (§1.2). Saudi Arabia, in the site's own words: "Saudi Arabia: tax invoices must be in Arabic, and VAT-registered businesses whose VAT-subject revenue passed SAR 187,500 in any year from 2022 to 2025 must connect to ZATCA's Fatoora platform by 1 February 2027 (ZATCA, read 9 Oct 2026)" (§2.2). Oman: Fawtara in phases from Aug 2026, Feb 2027 and Aug 2027 [search extract] (§5.2). Bahrain: no date (§6.1). Qatar: a draft law only (§3.1). Kuwait: nothing (§4.1). **[Name] hands invoices to the company's own accredited provider or Fatoora solution; it never claims its own engine.**
 3. **Arabic on tax invoices:** required in Saudi Arabia (§2.1); Kuwait's consumer law asks for invoices "written in Arabic" [search extract] (§4.2); the UAE Ministry of Finance says "some local Emirates might require invoices in Arabic" (§1.2). So every Gulf invoice template is bilingual by default [ours].
 4. **Wages go through a wage protection system in all six countries, and 2026 changed four of them:** UAE wages due by the 1st of the next month and 85% paid on time, from 1 Jun 2026 (§1.3); Qatar wages due on the 1st, through WPS within seven days, from 8 Sep 2026 (§3.3); Kuwait's new KWPS from late Sep 2026 (§4.3); Bahrain's LMRA WPS mandatory from Feb 2026 (§6.2). Oman: 90% of workers through WPS from Nov 2025 wages (§5.3). Saudi Arabia: Mudad, with a 30-day upload window since 1 Mar 2025 (§2.3). All [search extract].
 5. **Summer midday bans (2026 seasons, now over):** UAE 12:30 to 3:00 pm, 15 Jun to 15 Sep; Saudi Arabia 12:00 noon to 3:00 pm, 15 Jun to 15 Sep; Qatar 10:00 am to 3:30 pm, 1 Jun to 15 Sep; Kuwait 11:00 am to 4:00 pm, 1 Jun to 31 Aug; Oman 12:30 to 3:30 pm, 1 Jun to 31 Aug; Bahrain 12:00 noon to 4:00 pm, dates to verify. All [search extract]. Attendance, the daily progress report and team boards must stop outdoor work in the window (§7).
@@ -54,18 +54,18 @@ Source IDs (G01 and so on) point to the source log in §16, which gives the publ
 
 | Need | UAE | Saudi Arabia | Qatar | Kuwait | Oman | Bahrain |
 |---|---|---|---|---|---|---|
-| VAT on bills (AC-19) | 5% | 15% | None in force | None | 5% | 10% |
-| E-invoicing (AC-19) | B2B and B2G; AED 50m+ live 1 Jan 2027, rest 1 Jul 2027 | Fatoora Phase 2 waves; Wave 25 (above SAR 187,500) by 1 Feb 2027 | Draft law (Cabinet, 6 May 2026) | None | Fawtara: Aug 2026, Feb 2027, Aug 2027 | No date |
-| Arabic on tax invoices (CP-20) | "Some local Emirates might require" | Yes (VAT IR Art. 53) | Arabic language law covers documents [verify scope] | Consumer law: Arabic [verify for B2B] | [verify] | [verify] |
-| Salary file (HR-16) | WPS through MOHRE; due by the 1st; 85% on time | Mudad; 30-day upload window; GOSI | WPS; due the 1st, transfer within 7 days | KWPS (Central Bank, late Sep 2026); PAM | WPS for 90% of workers | All salaries through LMRA's WPS portal |
+| VAT on bills (AC-19, Gulf core) | 5% | 15% | None in force | None | 5% | 10% |
+| E-invoicing (AC-25, quoted) | B2B and B2G; AED 50m+ live 1 Jan 2027, rest 1 Jul 2027 | Fatoora Phase 2 waves; Wave 25 (above SAR 187,500) by 1 Feb 2027 | Draft law (Cabinet, 6 May 2026) | None | Fawtara: Aug 2026, Feb 2027, Aug 2027 | No date |
+| Arabic on tax invoices (AC-19: the Gulf core's bilingual invoice) | "Some local Emirates might require" | Yes (VAT IR Art. 53) | Arabic language law covers documents [verify scope] | Consumer law: Arabic [verify for B2B] | [verify] | [verify] |
+| Salary file (HR-16, Gulf payroll pack) | WPS through MOHRE; due by the 1st; 85% on time | Mudad; 30-day upload window; GOSI | WPS; due the 1st, transfer within 7 days | KWPS (Central Bank, late Sep 2026); PAM | WPS for 90% of workers | All salaries through LMRA's WPS portal |
 | End of service | 21 days a year (first 5), then 30; cap 2 years | [verify] | [verify] | [verify] | [verify] | [verify] |
-| Midday ban, 2026 (QS-14) | 12:30 to 3:00 pm, 15 Jun to 15 Sep | 12:00 to 3:00 pm, 15 Jun to 15 Sep | 10:00 am to 3:30 pm, 1 Jun to 15 Sep | 11:00 am to 4:00 pm, 1 Jun to 31 Aug | 12:30 to 3:30 pm, 1 Jun to 31 Aug | 12:00 to 4:00 pm; dates [verify] |
+| Midday ban, 2026 (QS-14, Gulf payroll pack) | 12:30 to 3:00 pm, 15 Jun to 15 Sep | 12:00 to 3:00 pm, 15 Jun to 15 Sep | 10:00 am to 3:30 pm, 1 Jun to 15 Sep | 11:00 am to 4:00 pm, 1 Jun to 31 Aug | 12:30 to 3:30 pm, 1 Jun to 31 Aug | 12:00 to 4:00 pm; dates [verify] |
 | Nationals in the workforce | Emiratisation [verify] | Nitaqat: Qiwa contracts only, since 15 Apr 2026 | [verify] | [verify] | [verify] | [verify] |
 | Data law (client, worker, camera data) | PDPL 45/2021; DIFC and ADGM have their own | PDPL (SDAIA); draft: store in the Kingdom | PDPPL 13/2016 | No general law; CITRA rule for licensees | PDPL RD 6/2022, enforceable 5 Feb 2026 | PDPL 30/2018 |
 | CCTV (CV) | Dubai SIRA: keep 31 days at least; Abu Dhabi [verify] | Camera law: no sharing without approval; banned places | [verify] | [verify] | Not found | Not found |
 | Contractor licence (AD, SG) | [verify] | SCA membership (Muqawil) | [verify] | [verify] | [verify] | [verify] |
 | Marketing (WA, LD) | Calls 9 am to 6 pm; DNCR; SMS 7 am to 9 pm | Prior consent; no SMS 8 pm to 8 am | Prior consent | 7 am to 10 pm | Not confirmed | Stop within 10 working days |
-| Currency (AC-20) | AED, 2 decimals | SAR, 2 | QAR, 2 | KWD, 3 | OMR, 3 | BHD, 3 |
+| Currency (AC-20, Gulf core) | AED, 2 decimals | SAR, 2 | QAR, 2 | KWD, 3 | OMR, 3 | BHD, 3 |
 
 ---
 
@@ -84,7 +84,7 @@ Source IDs (G01 and so on) point to the source log in §16, which gives the publ
 Reused from the site's own post `src/content/blog/uae-e-invoicing.md` (its sources read 4 Oct 2026) and Odanta rules §2.7 (MoF page "Last updated on 09/10/2026", read 11 Oct 2026).
 
 - **Scope.** "Any Person conducting Business in the State in respect of every Business Transaction", VAT-registered or not (Ministerial Decision 243 of 2025, Art. 3; MoF Guidelines v1.1) (G01) [primary]. Business-to-consumer transactions, and businesses that make only such sales, stay out "until such time determined by a decision issued by the Minister" (Decision 244 of 2025, Art. 5(2)) (G02) [primary].
-- **Timeline** (Decision 244, as amended by Resolution 66 of 2026): revenue of AED 50 million or more appoints an Accredited Service Provider by 30 Oct 2026 and goes live by 1 Jan 2027; below AED 50 million, by 31 Mar 2027 and live by 1 Jul 2027; government entities by 1 Oct 2027 (G02, G03) [primary; the government date from secondary summaries in serp-gcc.md, 8 Oct 2026]. The MoF calls this "a targeted and final adjustment" with "no further extensions" (G04) [primary].
+- **Timeline** (Decision 244, as amended by Resolution 66 of 2026): revenue of AED 50 million or more had to appoint an Accredited Service Provider by 30 Oct 2026, a deadline that will have passed by the time the page and posts go out, and goes live by 1 Jan 2027; below AED 50 million, by 31 Mar 2027 and live by 1 Jul 2027; government entities by 1 Oct 2027 (G02, G03) [primary; the government date from secondary summaries in serp-gcc.md, 8 Oct 2026]. The MoF calls this "a targeted and final adjustment" with "no further extensions" (G04) [primary].
 - **Duties.** Issue and send each e-invoice or e-credit note within 14 days of the transaction (Decision 243, Art. 6(5)); store all e-invoices and data "within the State" (Art. 11); report a system failure within 2 business days (Art. 12) (G01) [primary]. 51 fields on an electronic tax invoice, 49 on a commercial e-invoice (MoF mandatory fields list v1.0, 23 Feb 2026) (G06) [primary].
 - **Penalties** (Cabinet Decision 106 of 2025): AED 5,000 a month for not implementing on time; AED 100 per late e-invoice, up to AED 5,000 a month; AED 1,000 a day for late failure reports (G05) [primary].
 - **Language.** The MoF FAQ says "some local Emirates might require invoices in Arabic" (G07) [primary, read 4 Oct 2026].
@@ -127,7 +127,7 @@ Reused from the site's own post `src/content/blog/uae-e-invoicing.md` (its sourc
 - **Taking or sharing pictures.** Federal Decree-Law 34 of 2021, Art. 44: invading privacy with an IT device without consent, including taking or sharing pictures of people, carries at least six months in prison and a fine of AED 150,000 to 500,000 (BSA; Hadef & Partners, G18) [search extract, seen 11 Oct 2026]. How it applies to fixed site cameras and client live view [verify with counsel].
 - **Health data law.** Federal Law 2 of 2019 keeps health data from care given in the UAE inside the UAE (Odanta rules §2.2) [primary]. [ours] A contractor is not a health provider, but workers' medical fitness results are health data; keep them on UAE hosting and out of WhatsApp.
 
-**[Name] must:** show a privacy notice to clients at portal sign-up and to workers at registration (English, Arabic, plus the worker's language: MB-08); record consent per channel for marketing (WA); give clients and workers a way to see and correct their data and to stop marketing; keep worker documents (passport, Emirates ID, medical) behind HR roles only (AD-04, AD-05); log every view of a worker's file (AD-07); breach runbook with "report at once" for the UAE.
+**[Name] must:** show a privacy notice to clients at portal sign-up and to workers at registration (English and Arabic, written with the Gulf core's bilingual templates, plus the worker's own language where the company has it: MB-07, MB-10); record consent per channel for marketing (WA); give clients and workers a way to see and correct their data and to stop marketing; keep worker documents (passport, Emirates ID, medical) behind HR roles only (AD-04, AD-05); log every view of a worker's file (AD-07); breach runbook with "report at once" for the UAE.
 
 ### 1.8 CCTV: Dubai (SIRA) and Abu Dhabi
 
@@ -170,7 +170,7 @@ Reused from facts-AI §2.1 (read 9 Oct 2026) and the site's published posts, whi
 - **Arabic.** VAT Implementing Regulations Art. 53(5): tax invoice details "in Arabic" (site, read 9 Oct 2026, in `prices.ts` and Odanta rules §3); ZATCA's Detailed Guideline v2 (May 2023): human-readable invoices "in Arabic (in addition to any other language) and Arabic or Hindi numerals can be used" (G31) [primary, read 11 Oct 2026 by the Odanta rules stage].
 - **Progress bills.** Once an approved completion certificate covers a phase, VAT is due and an e-invoice is needed then, whatever the payment date; advance recoveries and retention deductions must be handled on the e-invoice (Wafeq, G34) [search extract, seen 11 Oct 2026; verify against ZATCA's own rules]. In Arabic, progress bills are "مستخلصات" (Daftra, G44) [search extract].
 
-**[Name] must:** print every Saudi tax invoice in Arabic with English beside it (CP-20, AC-19), with Arabic names for the client and each item (checked by a native Arabic writer before go-live); raise the tax invoice when the consultant certifies the progress bill, not when cash arrives; show advance recovery and retention as their own lines on the invoice, in the form the company's Fatoora solution and adviser confirm.
+**[Name] must:** print every Saudi tax invoice in Arabic with English beside it (AC-19, the Gulf core's bilingual invoice; the Arabic screens of CP-20 are not needed for this), with Arabic names for the client and each item (checked by a native Arabic writer before go-live); raise the tax invoice when the consultant certifies the progress bill, not when cash arrives; show advance recovery and retention as their own lines on the invoice, in the form the company's Fatoora solution and adviser confirm.
 
 ### 2.2 E-invoicing (ZATCA, Fatoora)
 
@@ -255,7 +255,7 @@ Reused from facts-AI §2.1 (read 9 Oct 2026) and the site's published posts, whi
 - **VAT.** The General Tax Authority's investors guide says Qatar "has not applied the Value Added Tax (VAT)" (G50) [primary, extract, read 11 Oct 2026 by the Tailora rules stage]; its taxes page lists no VAT (G50) [primary, read 8 Oct 2026]; PwC, reviewed 17 Sep 2026, says no VAT in force and a draft law approved by the Cabinet but "not ... published yet" (G52) [secondary].
 - **E-invoicing.** The Council of Ministers approved a draft e-invoicing law on 6 May 2026; EY: "Although no dates have been confirmed, e-invoicing is anticipated to be implemented from 1 January 2027", large businesses first (G51) [secondary, read 8 Oct 2026].
 
-**[Name] must:** issue Qatar invoices without VAT; keep the data model ready for a VAT and e-invoicing pack (country pack SG-08), switched off.
+**[Name] must:** issue Qatar invoices without VAT; keep VAT switched off in Qatar's country settings (SG-08, Gulf core), ready to switch on if a VAT law passes; any e-invoicing connection is quoted (AC-25).
 
 ### 3.2 Arabic
 
@@ -352,7 +352,7 @@ Reused from facts-AI §2.1 (read 9 Oct 2026) and the site's published posts, whi
 
 - Four phases: Phase 1 from August 2026, about 100 large VAT-registered companies chosen by the Oman Tax Authority; Phase 2 from February 2027, all large VAT-registered companies; Phase 3 from August 2027, all other VAT-registered taxpayers including SMEs; Phase 4, government, date to be announced (VATupdate, 27 Jul 2026, citing the OTA's FAQ; KPMG, Oct 2025, G70) [search extract, read 8 Oct 2026; not read on the OTA's site]. The OTA's Fawtara portal exists (fawtara.taxoman.gov.om, G70).
 
-**[Name] must:** the same "hand to the provider" design as the UAE and Saudi Arabia, as an Oman pack; OMR with three decimals.
+**[Name] must:** the same "hand to the provider" design as the UAE and Saudi Arabia, quoted as they are (AC-25); OMR with three decimals (Gulf core).
 
 ### 5.3 Wages: WPS
 
@@ -437,7 +437,7 @@ Reused from facts-AI §2.1 (read 9 Oct 2026) and the site's published posts, whi
 | Bahrain | 12:00 noon to 4:00 pm | [verify] | `features.md` §9 and `seo.md` §4 disagree |
 
 **[Name] must** [ours]:
-- Hold each country's window as a yearly setting (SG-08), entered each spring from the ministry's announcement, never assumed from last year.
+- Hold each country's window as a yearly setting of the Gulf payroll pack (HR-17, QS-14), entered each spring from the ministry's announcement, never assumed from last year.
 - Mark board tasks and DPR activities as "outdoor" or "indoor" (TB, DP). An outdoor task cannot be scheduled inside the window unless it is marked as an exempt activity (for example a continuous concrete pour in the UAE), with a reason and a manager's approval stored.
 - Push a stop message to site supervisors at the start of the window and a restart at the end, logging who confirmed (AR-27).
 - Attendance (HR-02) records the break; overtime counts move outside the window so wages stay right.
@@ -552,48 +552,56 @@ Reused, not redone. The site already publishes the UAE call rules in `src/conten
 
 ## 14. What [Name] must do, rule by rule
 
-"Core" is always on for every Gulf company. "Pack" is the paid country pack (SG-08, HR-16, AC-19). "Setting" is on or off per company. Rows with [verify] stay off until the rule is read at source.
+**Retagged 11 Oct 2026 to one meaning of the Gulf pack** (`critic.md` must fix 3; the table is `pricing.md` §5.15). The old "Pack" tag meant three things; it is gone. Now:
 
-| Rule | Country | Source | What [Name] does | Core, pack or setting |
+- **Core:** in the core build for every Gulf company (`pricing.md` PD6): VAT tax invoices in the company's currency, three-decimal dinars and rials, a bilingual Arabic and English invoice and receipt, and the other core rules below.
+- **Payroll pack:** the Gulf payroll pack, priced per country (`pricing.md` §5.5; features.md HR-16, HR-17, QS-14, AR-27, AR-47). Kuwait is quoted until KWPS is read (PD10).
+- **Arabic:** Arabic screens and documents beyond the invoice and receipt, priced on their own (`pricing.md` §5.6; CP-20, MB-08).
+- **Quoted:** e-invoicing connections (AC-25), hosting inside a Gulf country (AD-11), and Dubai off-plan escrow fields (RE-14, with developer sales).
+- **Setting:** on or off per company.
+
+Rows with [verify] stay off until the rule is read at source, whatever their tag.
+
+| Rule | Country | Source | What [Name] does | Core, payroll pack, quoted or setting |
 |---|---|---|---|---|
-| VAT 5%, 15%, 5%, 10%; none in Qatar and Kuwait | All | §1.1, §2.1, §3.1, §4.1, §5.1, §6.1 | VAT code per line; TRN or VAT number on invoices; accountant sets codes | Pack |
-| Retention VAT: earliest of payment, invoice, 12 months after certified completion | UAE | G09 [verify current guide] | Separate retention VAT event with a 12-month reminder | Pack |
-| VAT due at the certified phase; advance and retention on the e-invoice | Saudi Arabia | G34 [verify with ZATCA] | Invoice raised on certification; advance and retention lines | Pack |
-| E-invoicing: B2B and B2G; dates; 14 days; stored in the UAE | UAE | G01 to G07 | Hand to the company's accredited provider; receive supplier e-invoices; day-10 warning; UAE hosting | Pack |
-| Fatoora Phase 2; Wave 25 by 1 Feb 2027; 24-hour reporting; QR | Saudi Arabia | G30, G31, `SAR_EINVOICE_NOTE` | Hand to the company's Fatoora solution; store status, UUID, QR; credit notes, never edits | Pack |
-| Fawtara phases | Oman | G70 [verify on OTA] | Same provider design, off until the company's phase | Pack |
-| Arabic on tax invoices | Saudi Arabia; Kuwait [verify]; UAE where an emirate asks | G31, G32, G64, G07 | Bilingual templates; Arabic names checked by a native writer | Pack |
-| Wages by the 1st; 85% on time | UAE | G11 | WPS file; due-date warning; 85% meter; exempt flags | Pack |
-| Mudad upload within 30 days; GOSI | Saudi Arabia | G35, G36 [verify rates] | Mudad file; window warning; GOSI by nationality and date; rates in settings | Pack |
-| Wages on the 1st, via WPS within 7 days | Qatar | G53 | WPS file; warnings before the 1st and on the 5th | Pack |
-| KWPS; PAM monitoring | Kuwait | G60 [verify format] | Salary file for KWPS; Civil ID | Pack |
-| 90% of workers through WPS | Oman | G71 | WPS file; monthly 90% check | Pack |
-| All salaries through LMRA's WPS portal | Bahrain | G80 | LMRA file; no cash or direct-transfer option | Pack |
-| Gratuity formula | UAE (others [verify]) | G12 | Accrual, cap, settlement sheet; formula table per country | Pack |
-| Midday ban windows | All | G13, G14, G54 [Bahrain verify] | Yearly window setting; outdoor tasks blocked; stop and restart pushes; exempt work with approval; water and rest log | Pack |
-| Saudization counts Qiwa contracts only | Saudi Arabia | G37 [verify bands] | Qiwa status per Saudi; Nitaqat count; band gap | Pack |
-| Other nationalisation targets | UAE, Qatar, Kuwait, Oman, Bahrain | [verify] | Nationals card with the company's own targets | Setting |
-| Health insurance for private-sector employees | UAE | Odanta rules §2.5 [search only] | Policy and expiry per worker; reminders | Pack |
-| Ramadan hours | UAE (others [verify]) | G26 | Ramadan calendar per site; overtime counted right | Pack |
+| VAT 5%, 15%, 5%, 10%; none in Qatar and Kuwait | All | §1.1, §2.1, §3.1, §4.1, §5.1, §6.1 | VAT code per line; TRN or VAT number on invoices; accountant sets codes | Core |
+| Retention VAT: earliest of payment, invoice, 12 months after certified completion | UAE | G09 [verify current guide] | Separate retention VAT event with a 12-month reminder | Core |
+| VAT due at the certified phase; advance and retention on the e-invoice | Saudi Arabia | G34 [verify with ZATCA] | Invoice raised on certification; advance and retention lines | Core |
+| E-invoicing: B2B and B2G; dates; 14 days; stored in the UAE | UAE | G01 to G07 | Hand to the company's accredited provider; receive supplier e-invoices; day-10 warning; UAE hosting | Quoted (AC-25; UAE hosting AD-11) |
+| Fatoora Phase 2; Wave 25 by 1 Feb 2027; 24-hour reporting; QR | Saudi Arabia | G30, G31, `SAR_EINVOICE_NOTE` | Hand to the company's Fatoora solution; store status, UUID, QR; credit notes, never edits | Quoted (AC-25) |
+| Fawtara phases | Oman | G70 [verify on OTA] | Same provider design, off until the company's phase | Quoted (AC-25) |
+| Arabic on tax invoices | Saudi Arabia; Kuwait [verify]; UAE where an emirate asks | G31, G32, G64, G07 | Bilingual templates; Arabic names checked by a native writer | Core (the invoice and receipt; other documents: Arabic) |
+| Wages by the 1st; 85% on time | UAE | G11 | WPS file; due-date warning; 85% meter; exempt flags | Payroll pack |
+| Mudad upload within 30 days; GOSI | Saudi Arabia | G35, G36 [verify rates] | Mudad file; window warning; GOSI by nationality and date; rates in settings | Payroll pack |
+| Wages on the 1st, via WPS within 7 days | Qatar | G53 | WPS file; warnings before the 1st and on the 5th | Payroll pack |
+| KWPS; PAM monitoring | Kuwait | G60 [verify format] | Salary file for KWPS; Civil ID | Payroll pack (quoted until KWPS is read, PD10) |
+| 90% of workers through WPS | Oman | G71 | WPS file; monthly 90% check | Payroll pack |
+| All salaries through LMRA's WPS portal | Bahrain | G80 | LMRA file; no cash or direct-transfer option | Payroll pack |
+| Gratuity formula | UAE (others [verify]) | G12 | Accrual, cap, settlement sheet; formula table per country | Payroll pack |
+| Midday ban windows | All | G13, G14, G54 [Bahrain verify] | Yearly window setting; outdoor tasks blocked; stop and restart pushes; exempt work with approval; water and rest log | Payroll pack |
+| Saudization counts Qiwa contracts only | Saudi Arabia | G37 [verify bands] | Qiwa status per Saudi; Nitaqat count; band gap | Payroll pack |
+| Other nationalisation targets | UAE, Qatar, Kuwait, Oman, Bahrain | [verify] | Nationals card with the company's own targets | Payroll pack (a setting inside it) |
+| Health insurance for private-sector employees | UAE | Odanta rules §2.5 [search only] | Policy and expiry per worker; reminders | Core (a worker paper with expiry, HR-11) |
+| Ramadan hours | UAE (others [verify]) | G26 | Ramadan calendar per site; overtime counted right | Payroll pack |
 | PDPL consent with exceptions; stop marketing; breach at once | UAE | G15, G16, G17 | Notices, consent records, access by role, view log, breach runbook | Core |
-| Marketing consent; draft in-Kingdom storage; 72-hour breach | Saudi Arabia | G38, G39 | Saudi hosting; Arabic notice; consent evidence; one-tap stop | Pack |
-| Sensitive data needs authorisation; prior consent for marketing | Qatar | G55 | Medical data off unless permitted; consent; Doha hosting | Pack |
-| No general law; licensee window 7 am to 10 pm | Kuwait | G61, G62 | Same notices as good practice; message window | Pack |
-| Transfers need consent; health data permit; 72-hour breach | Oman | G72 | Transfer consent in our contract; medical data off unless permitted | Pack |
-| Transfers to listed countries, approval or consent; stop marketing in 10 working days | Bahrain | G81 | Transfer basis recorded; stop at once; never AWS Bahrain | Pack |
+| Marketing consent; draft in-Kingdom storage; 72-hour breach | Saudi Arabia | G38, G39 | Saudi hosting; Arabic notice; consent evidence; one-tap stop | Core (notice, consent, stop); Saudi hosting quoted (AD-11) |
+| Sensitive data needs authorisation; prior consent for marketing | Qatar | G55 | Medical data off unless permitted; consent; Doha hosting | Core; Doha hosting quoted (AD-11) |
+| No general law; licensee window 7 am to 10 pm | Kuwait | G61, G62 | Same notices as good practice; message window | Core |
+| Transfers need consent; health data permit; 72-hour breach | Oman | G72 | Transfer consent in our contract; medical data off unless permitted | Core |
+| Transfers to listed countries, approval or consent; stop marketing in 10 working days | Bahrain | G81 | Transfer basis recorded; stop at once; never AWS Bahrain | Core |
 | No sharing of recordings without approval; banned places | Saudi Arabia | G41 | Client live view off by default; on after legal sign-off; no downloads; no cameras in banned places | Core (Saudi projects) |
 | Keep recordings at least 31 days (SIRA) | Dubai | G19 | Retention on the site NVR; notice; live view after the company confirms | Setting |
 | Pictures of people without consent (Art. 44) | UAE | G18 [verify] | Gate notices; consent wording in worker contracts; no face recognition on client views | Core |
 | Audio off, masks, own project only, site hours, viewing log | All | `features.md` §7.4 | CV-01, CV-05 to CV-08 | Core |
 | Contractor licence and grade | All (Saudi SCA sourced; rest [verify]) | G42 | Licence register; reminders; numbers on quotes and invoices; grade warning in ES | Core |
-| Decennial liability, 10 years | UAE | G20 [verify new law] | Liability end date per project; archive kept | Pack |
-| Off-plan escrow; stage release by an approved engineer | Dubai | G21 | Escrow ledger; release linked to the stage certificate | Add-on (RE) |
+| Decennial liability, 10 years | UAE | G20 [verify new law] | Liability end date per project; archive kept | Core (QS-13) |
+| Off-plan escrow; stage release by an approved engineer | Dubai | G21 | Escrow ledger; release linked to the stage certificate | Quoted, with developer sales (RE-14) |
 | Retention 5 to 10%, contractual; release split | All | G43, G90 | Contract settings; release on dates; blocked by open snags | Core |
 | Advance payment guarantee and recovery; IPC periods | All (FIDIC-style) | [verify against FIDIC] | Advance %, recovery %, guarantee register, certification and payment clocks | Core |
-| Withholding tax on payments to non-residents | Saudi Arabia | G47 | WHT field on foreign supplier bills | Pack |
+| Withholding tax on payments to non-residents | Saudi Arabia | G47 | WHT field on foreign supplier bills | Core |
 | Marketing calls 9 am to 6 pm; DNCR; once a day, twice a week | UAE (floor everywhere) | G22, G23 | Call task rules as C22 | Core |
 | Marketing SMS windows | UAE 7 am to 9 pm; Saudi not 8 pm to 8 am; Kuwait 7 am to 10 pm | G24, Odanta rules §3, G61 | Send window per country | Core |
-| Three-decimal dinars and rials | Kuwait, Oman, Bahrain | G93 | KWD, OMR, BHD to 3 decimals in every amount, report and file | Pack |
+| Three-decimal dinars and rials | Kuwait, Oman, Bahrain | G93 | KWD, OMR, BHD to 3 decimals in every amount, report and file | Core (AC-20) |
 
 ---
 

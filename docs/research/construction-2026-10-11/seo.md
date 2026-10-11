@@ -6,7 +6,7 @@
 
 - All searches were made with WebSearch on 11 Oct 2026 (about 50 searches: English, plus three in Arabic). WebSearch is a US index that returns a short list and a summary. **It is not Google's order and not a Kerala or Gulf view.** Every "who came back" list below means "seen in web search, read 11 Oct 2026", never a ranking position.
 - Opening pages did not work this run: WebFetch failed on DNS (`getaddrinfo ENOTFOUND` on the first vendor tried), and the proxy refused Google autocomplete, DuckDuckGo and Bing with a 403. So there are **no autocomplete suggestions and no People Also Ask boxes** here. Facts come from search result titles and summaries.
-- Tags: **[search extract]** read only in a search result summary, page not opened; **[repo]** already in this repo; **[verify]** not confirmed, or sources disagree; read it at the source before it goes on a page. Sources are numbered S1 to S82 in section 10 (publisher, page title, address, all read 11 Oct 2026).
+- Tags: **[search extract]** read only in a search result summary, page not opened; **[repo]** already in this repo; **[verify]** not confirmed, or sources disagree; read it at the source before it goes on a page. Sources are numbered S1 to S83 in section 10 (S83 added after the review) (publisher, page title, address, all read 11 Oct 2026).
 - **Volumes: some are measured.** Keyword Planner IT round 1 (run 8 Oct 2026, Google only, 1 Sep 2025 to 31 Aug 2026, ranges) already holds a few construction phrases in its "Discover new keywords" file and its main table (S1). They are in section 1.1. **Every other phrase in this file is "volume not measured".** Section 8 lists the phrases for the next run.
 
 ---
@@ -19,7 +19,7 @@
 4. **The Gulf is vendors, implementers and template pages.** UAE: FirstBit (general cloud ERP from AED 475 a month, S52), Dynamics Axis ("FTA accredited", S53), Emeron (Arabic and English, S54), Archdesk (S55), Procore's Middle East entry (S56). Saudi Arabia: DANAOS ProjectVIEW (S60) and Sendan's city by ERP brand by industry pages that each claim "100% ZATCA Phase 2" (S59). Qatar: SkyStruct and an Odoo-based "Qatar's first construction ERP" (S70). Kuwait, Oman and Bahrain: no construction software vendor page seen at all.
 5. **The gaps are 2026 rules and money, not features.** No construction software page seen covers: the UAE's WPS rule from 1 June 2026 (wages by the 1st, S47); Qatar's WPS change of 8 Sep 2026 (S68); Kuwait's new wage payment system of late Sep 2026 (S71); Bahrain's mandatory LMRA WPS from Feb 2026 (S73); the summer midday bans inside an attendance module (S48, S49, S69); Saudi Arabia's Nitaqat rule counting only Qiwa-documented contracts from 15 Apr 2026 (S63); the Kerala High Court's Aug 2026 ruling that the 1% cess falls on construction cost, not contract value (S30); or worker privacy when clients watch a live site camera (S39, S41, S46).
 6. **Page: `/proposals/construction-erp-software`.** Title `Lintora: Construction ERP for Contractors and Builders` (47 characters plus the name). One page; places only in its country table and in posts.
-7. **Eight posts:** cost in India (CN1), Kerala (CN2), UAE (CN3), Saudi Arabia (CN4), RA bills and retention (CN5), GCC payroll and summer hours (CN6), ERP or site app (CN7), live site cameras and privacy (CN8). No "construction CRM for builders" post: `/blog/real-estate-crm-kerala` already owns that buyer and journey.
+7. **Eight posts:** cost in India (CN1), Kerala (CN2), UAE (CN3), Saudi Arabia (CN4), RA bills and retention (CN5), GCC payroll and summer hours (CN6), ERP or site app (CN7), live site cameras and privacy (CN8). No "construction CRM for builders" post: `/blog/real-estate-crm-kerala` already owns that buyer and journey. (After the review, two more are being written to meet the founder's brief: CN9, a CRM for contractors from enquiry to a signed job, and CN10, software costs across the six GCC countries; `plan.md` §7.)
 8. **Never:** a page per place, a page per wording, feature sub-pages of the proposal, or a "best construction software" list.
 
 ---
@@ -140,7 +140,7 @@ All read 11 Oct 2026. Tags as in "How this was done". Every [verify] is read at 
 - SiteSetu: ₹2,500 a month (Capterra Canada) against "USD 2,500" (SaaSworthy) (S13) [search extract; verify].
 - Astral Buildsmart: ₹3,50,000 and ₹2,00,000 on IndiaMART listings, edition not stated (S15) [search extract; verify].
 - CloudHouse: custom ERP "starting price of ₹2.5 lakh", about 8 week go-live, Infopark Thrissur (S14) [search extract].
-- Tally Prime "Silver around ₹18,000 a year, Gold around ₹54,000 a year", construction add-ons ₹10,000 to ₹40,000, per a list (S6) [search extract; verify on tallysolutions.com].
+- Tally Prime: **no price kept** (dropped 11 Oct 2026). The only figures seen were on a content-farm list (S6), not on Tally's own page, and may be old one-time licence prices of an earlier Tally product, not yearly fees (`critic.md` F12) [verify: general knowledge]. No post prints a Tally figure until Tally Solutions' own price page is read.
 - Procore prices by "Annual Construction Volume" with unlimited users; no rupee list price (S75) [search extract].
 - Our price: only from `prices.ts` once the construction rows exist [repo, pending].
 - WhatsApp: India utility ₹0.115 and marketing ₹0.8631 a message plus 18% GST; UAE utility AED 0.0576 and marketing AED 0.2115 plus 5% VAT, from 1 Oct 2026 (S82: `docs/research/ai-agents-2026-10-09/facts.md`) [repo, rates secondary].
@@ -149,14 +149,14 @@ All read 11 Oct 2026. Tags as in "How this was done". Every [verify] is read at 
 - GST on government works contracts rose from 12% to 18% from 18 Jul 2022 (Notification 03/2022-CT(Rate), S28) [search extract]. Several 2026 blogs say GST 2.0 (22 Sep 2025) left most works contracts at 18% and affordable housing at 1% without input credit; rates and housing limits **conflict** across sources (S29) [verify against CBIC before printing any rate].
 - Input credit on a bill must be reversed if it is not paid within 180 days (CGST s. 16(2)), which bites on retention (S25) [search extract; verify].
 - Retention is taxed as income only when received or when the contract is satisfactorily completed, per tribunal and High Court decisions cited by Lakshmikumaran & Sridharan (S26) [search extract].
-- Micro and small suppliers must be paid within the agreed date, at most 45 days (15 days with no written agreement), or the expense is allowed only when paid (Income-tax s. 43B(h), MSMED s. 15; Finance Ministry reply, Jul 2026) (S27) [search extract].
+- Micro and small suppliers must be paid within the agreed date, at most 45 days (15 days with no written agreement), or the expense is allowed only when paid: s. 37(2)(g) of the Income-tax Act, 2025 from 1 Apr 2026 (s. 43B(h) of the 1961 Act before), with MSMED s. 15; a Rajya Sabha reply of 21 Jul 2026 says the two sections match (S27; `rules-india.md` §2.3) [search extract].
 - The four labour codes came into force on 21 Nov 2025, replacing 29 central labour laws; state rules still roll out (S37) [search extract]. A guide says principal employers become liable if contractors default on PF or ESIC (S38) [search extract; vendor source; verify].
 - RERA Act s. 3: registration when land exceeds 500 sq m or the project has more than 8 apartments (Bihar RERA FAQ, S36) [search extract]. Haryana's regulator fined promoters ₹25,000 a day for missing quarterly progress filings, capped at 5% of project cost under s. 63 (S36) [search extract; Kerala's own QPR rules **verify** on rera.kerala.gov.in].
 - DPDP Rules notified Nov 2025; most duties from 13 May 2027; the government says AI-enabled CCTV is covered (MediaNama, Apr 2026, S39) [search extract]. A law firm reads a one year retention for security purposes, with doubts (S40) [verify].
 
 **Kerala**
-- 1% cess (Building and Other Construction Workers Welfare Cess Act, 1996): the Kerala High Court held in Aug 2026 that it falls only on the part of a composite works contract that is the "cost of construction", not the whole contract value (Kerala Water Authority contractors' case) (S30) [search extract; verify the judgment].
-- Owners of buildings costing ₹10 lakh or more pay the 1%; buildings under ₹10 lakh and under 100 sq m are exempt; local bodies collect it, and the receipt is needed for the completion certificate and building number (Onmanorama, 2022 and 2023, S31) [search extract; verify the current rule].
+- The 1% workers' cess today: since the labour codes came into force (21 Nov 2025), the cess sits in the Code on Social Security, 2020, at 1% of the cost of construction with land left out (S.O. 2322(E), 8 May 2026); work on a person's own house costing up to ₹50 lakh is outside it, and commercial buildings pay at any cost (Onmanorama, 24 Nov 2025: "Building cess only for houses above ₹50 lakh as new labour codes take effect"); in Kerala, local bodies collect it, and the receipt is needed for the completion certificate and building number (S83, S31) [secondary, search extract; verify the Gazette notice and Kerala's order now in force]. The old ₹10 lakh and 100 sq m exemption under the 1996 Cess Act is superseded: never print it.
+- The Kerala High Court held in Aug 2026 that the 1% cess falls only on the part of a composite works contract that is the "cost of construction", not the whole contract value (Kerala Water Authority contractors' case) (S30) [search extract; verify the judgment and which law it applied].
 - Guest workers: the Athidhi portal (Aug 2023) lets workers, contractors and employers register workers for a unique ID; the Labour Commissioner said the ID would be mandatory for benefits including the Aawaz insurance; a Sep 2024 report says employers, labour contractors and building owners must register, now with Aadhaar, on a new unified portal (S32) [search extract; verify the portal in use today].
 - Migrant workforce: a 2013 GIFT study estimated 2.5 million migrant workers in Kerala, 60% in construction; the figure is contested, and a 2024 paper says no robust estimate exists (S33) [search extract; print only with that caveat].
 - 2026: a Kerala Kaumudi editorial says many migrant workers who went home to vote in West Bengal had not returned and that work on flats and houses slowed or stopped (S34) [search extract].
@@ -168,7 +168,7 @@ All read 11 Oct 2026. Tags as in "How this was done". Every [verify] is read at 
 - Midday break 2026: 15 Jun to 15 Sep, 12:30 to 3 pm, the 22nd year; concrete pours and asphalt that cannot stop are exempt; shade, water and cooling required (Khaleej Times, S48) [search extract]. Fines AED 5,000 a worker up to AED 50,000 are from older articles (S48) [verify for 2026].
 - VAT: construction is a continuous supply billed in stages at 5%; for retentions the date of supply is the earliest of payment, the tax invoice for the retention, or 12 months after the work is certified complete (BDO, 2018, S50) [search extract; verify in the current FTA guide].
 - A 2026 revision of the FTA's guide on VAT refunds for UAE nationals building new homes (VATGRH1) (PwC, S51) [search extract]: a reason contractors must keep invoices the owner can claim from.
-- E-invoicing: revenue of AED 50 million or more, provider by 30 Oct 2026 and live 1 Jan 2027; others live 1 Jul 2027 (S82: dental plan §7.3 DN2 fact 11 and `/blog/uae-e-invoicing`) [repo].
+- E-invoicing: revenue of AED 50 million or more goes live 1 Jan 2027, with a provider that had to be appointed by 30 Oct 2026 (a deadline that will have passed when the page and CN3 go out, so say it in the past); others appoint a provider by 31 Mar 2027 and go live 1 Jul 2027 (S82: dental plan §7.3 DN2 fact 11 and `/blog/uae-e-invoicing`) [repo].
 - Federal Decree-Law 34 of 2021, Art. 44: invading privacy with an IT device without consent, including taking or sharing pictures of people, carries at least six months in prison and AED 150,000 to 500,000 (BSA, Hadef & Partners, S46) [search extract; how it applies to fixed site cameras **verify** with counsel].
 
 **Saudi Arabia**
@@ -301,8 +301,8 @@ A **Service** with **Offers** (minPrice per currency from `prices.ts`, as on Oda
 
 ### 5.9 Proof, honestly
 
-- Software proof, as the site already words it: Xale (built by the team behind Marketlube), ReelsBuddy's ERP (its case study), the ZAJEL customs portal (design and development support).
-- **Luxart Builders and Hiline Developers are marketing clients.** If named at all, one sentence: "We also run marketing and built websites for two Calicut builders, Luxart Builders and Hiline Developers; neither uses Lintora." with their case study links. Never "built for", never a logo row, never in the H1, meta or schema. **Founder decision SD1:** name them on the page (default: yes, that one labelled sentence) or keep them on the industry page only.
+- Software proof, as the site already words it: Xale (built by the team behind Marketlube) and ReelsBuddy's ERP (its case study). No other card: the house never list keeps one more client's portal off proposal pages (as on Tailora's page).
+- **SD1, decided 11 Oct 2026: no construction client is named on the page.** The two Calicut builders Marketlube does marketing for stay on their own case studies and the industry page, in the words those pages already print; the consent register shows no consent on file for a new sentence (`critic.md` must fix 14). Never a logo row, never in the H1, meta or schema, and never any line that says or suggests Marketlube built software for them.
 
 ### 5.10 The rule: never a page per place
 
@@ -324,7 +324,7 @@ Every post: author Althameem Ali with the provenance line ("Drafted with AI tool
 | Target query | construction erp price india · construction software price india · construction erp cost · construction management software price (volume not measured; "construction erp software" 1K to 10K is the page's) |
 | Market | India, with one short paragraph on Gulf prices that links CN3, CN4 and CN6 |
 | Angle | What a contractor really pays in year one and over five years: a site app, a packaged construction ERP, Tally with add-ons, or a custom build; and the costs lists skip (users, sites, set-up, data moves, WhatsApp, cameras, hosting) |
-| Facts only it has | Dated price table: Powerplay ₹71,999 to ₹1,99,999 a year (three sources disagree, S10, S11, S6); Highrise ₹14,328 a month, basis unstated (S5); SiteSetu ₹2,500 a month vs "USD 2,500" (S13); Tally Silver and Gold with add-ons (S6, verify); Astral Buildsmart ₹2,00,000 and ₹3,50,000 (S15); CloudHouse custom from ₹2.5 lakh (S14); Procore priced by construction volume, unlimited users (S75); WhatsApp ₹0.115 a utility message plus GST (S82). **Every vendor figure re-read on the vendor's own page before publishing, then every 6 months** |
+| Facts only it has | Dated price table: Powerplay ₹71,999 to ₹1,99,999 a year (three sources disagree, S10, S11, S6); Highrise ₹14,328 a month, basis unstated (S5); SiteSetu ₹2,500 a month vs "USD 2,500" (S13); Tally named without a price (its list prices were dropped as unconfirmed, §4); Astral Buildsmart ₹2,00,000 and ₹3,50,000 (S15); CloudHouse custom from ₹2.5 lakh (S14); Procore priced by construction volume, unlimited users (S75); WhatsApp ₹0.115 a utility message plus GST (S82). **Every vendor figure re-read on the vendor's own page before publishing, then every 6 months** |
 | First-party element | Our 1 year and 5 year cost model at 1, 3 and 10 sites; our price from `prices.ts`; the WhatsApp sum for a sample firm (sample data) |
 | Overlap risks | `custom-software-development-cost-india` (B11), `odoo-pricing-india` (IT3), `erp-implementation` (IT2), `custom-erp-vs-odoo-zoho` (B14): no Odoo or Zoho price table here (link IT3 and B14); siblings: CN7 owns the decision, CN1 owns the numbers |
 
@@ -338,7 +338,7 @@ Every post: author Althameem Ali with the provenance line ("Drafted with AI tool
 | Target query | construction software kerala · construction erp kerala (10 to 100, S1) · construction management software kerala · construction software kochi · construction software calicut (not measured) |
 | Market | Kerala (Kochi and Calicut in the title and one section, never URLs) |
 | Angle | What a Kerala contractor or builder's system must track because of Kerala: the cess per project, guest worker IDs, K-RERA's quarterly reports and project account for registered projects, and planning around the monsoon and workers going home |
-| Facts only it has | Kerala HC, Aug 2026: cess on construction cost, not contract value (S30); ₹10 lakh threshold, 100 sq m exemption, receipt before the building number (S31, verify); Athidhi and the unified portal with Aadhaar (S32); the GIFT 2013 estimate with its caveat (S33); the 2026 labour shortage after the West Bengal vote (S34); monsoon onset 5 Jun 2026 (S35); RERA s. 3 thresholds and missed-QPR penalties elsewhere (S36; Kerala's own rules verify); Kerala vendors with dated public facts (S14 to S18) |
+| Facts only it has | Kerala HC, Aug 2026: cess on construction cost, not contract value (S30); the cess under the Code on Social Security: 1% of cost without land, own houses up to ₹50 lakh outside it, commercial buildings at any cost, the receipt before the building number (S83, S31; verify Kerala's order); Athidhi and the unified portal with Aadhaar (S32); the GIFT 2013 estimate with its caveat (S33); the 2026 labour shortage after the West Bengal vote (S34); monsoon onset 5 Jun 2026 (S35); RERA s. 3 thresholds and missed-QPR penalties elsewhere (S36; Kerala's own rules verify); Kerala vendors with dated public facts (S14 to S18) |
 | First-party element | A Kerala site set-up checklist (cess line, worker IDs, QPR dates, monsoon buffer in the schedule); our office at HiLITE Business Park, Kozhikode |
 | Overlap risks | `/industries/construction-interiors` FAQs (K-RERA in ads, pre-monsoon advertising): CN2 stays on operations, never marketing; `real-estate-video-marketing` (K-RERA QR in videos) and `real-estate-crm-kerala` (its RERA section): one line each, linked; `dental-clinic-software-kerala` shares the title pattern only |
 
@@ -347,7 +347,7 @@ Every post: author Althameem Ali with the provenance line ("Drafted with AI tool
 | Field | Detail |
 |---|---|
 | Title | **Construction Software in the UAE: WPS, VAT, Midday Break** (56) |
-| Meta | What construction software must do in the UAE in 2026: wages through WPS by the 1st, no site work from 12:30 to 3 pm in summer, and VAT on bills and retention. (159) |
+| Meta | What construction software must do in the UAE in 2026: wages through WPS by the 1st, the summer midday break for outdoor work, and VAT on bills and retention. (158; the rule stops outdoor work in the sun, with exemptions, not all site work: `critic.md` must fix 14) |
 | Slug | `/blog/construction-software-uae` |
 | Target query | construction erp uae · construction erp software dubai · construction management software dubai · construction accounting software uae (10 to 100 or not measured) |
 | Market | UAE (Dubai and Abu Dhabi in the body) |
@@ -448,6 +448,8 @@ Each URL publishes the day it passes its checks (founder, 11 Oct 2026: no future
 | Construction payroll and WPS across the GCC | **Chosen as CN6**, scoped to the four smaller states plus one row each for the UAE and Saudi Arabia, so it does not copy CN3 and CN4 |
 | A separate Gulf cost post | **No.** Gulf prices go in one paragraph of CN1 and the cost section of each country post, from `prices.ts` |
 
+**Update after the review (11 Oct 2026).** The founder's brief asked for posts on "construction crm" and on pricing "based on different nationals" (`critic.md` must fix 8). Two posts are now being written: **CN9**, a construction CRM for contractors (`/blog/construction-crm-contractors`: from enquiry and tender to a signed job, the pipeline §1.2 row 3 says is rarely written about; builders selling units stay with `/blog/real-estate-crm-kerala`), and **CN10**, construction software cost across the six GCC countries (`/blog/construction-software-cost-gcc`: Gulf prices in AED, SAR, QAR, KWD, OMR and BHD, which CN1 then links instead of carrying its own Gulf paragraph). Their rows and checks belong to the posts' own files and `docs/SEO-BLOG-PLAN.md`; `plan.md` §7 lists all ten.
+
 ### 6.3 Overlap rules for the cluster
 
 1. The site's cluster check on the page, the three other proposals and the eight posts: at most 20% shared 8-word sequences between any two; at least 5 numbers, dates or names on each that no sibling carries.
@@ -469,9 +471,9 @@ Each URL publishes the day it passes its checks (founder, 11 Oct 2026: no future
 - **No wording variants as pages:** construction management software, construction project management software, construction crm, builder crm, contractor billing, ra bill software, boq software, labour management, construction payroll, equipment management, site camera.
 - **No feature sub-pages of the proposal** (no `/proposals/construction-erp-software/<module>`); modules are H2s.
 - No "best", "top" or "#1" construction software lists or titles; no ratings, reviews, client counts or savings figures for Lintora; no Product, SoftwareApplication, AggregateRating, Review or FAQPage markup.
-- No "construction CRM" post (6.2); no Arabic or Malayalam page, and no machine translation; no claims of ZATCA, FTA or any certification or accreditation we do not hold; no partner-status claims for any vendor.
+- No builders' sales CRM post (6.2: `/blog/real-estate-crm-kerala` owns it; CN9 covers only a contractor's pipeline from enquiry and tender to a signed job); no Arabic or Malayalam page, and no machine translation; no claims of ZATCA, FTA or any certification or accreditation we do not hold; no partner-status claims for any vendor.
 - No result claims from live cameras or AI (no "AI safety detection", no "x% faster"); no live camera demo with real people's faces.
-- Luxart Builders and Hiline Developers never described as software clients.
+- The builders Marketlube markets for (Luxart Builders, Hiline Developers) never named on the page (SD1), and never described as software clients anywhere.
 - No separate domain for the product, and no web address for it in any copy until the founder sets one.
 
 ---
@@ -577,7 +579,7 @@ What each set decides: A settles the slug condition (5.1) and which "later" post
 | Bahrain's 2026 summer ban; Kuwait KWPS against the older rule | Not found or unclear | Read the ministries before CN6 |
 | Camera law in India and the UAE for fixed site cameras | Commentary only | A lawyer reads CN8 before it publishes |
 | Malayalam and Arabic in the product | Product decision | Gap 12 claims drop if not shipped |
-| SD1: name Luxart and Hiline on the page | Founder | One labelled sentence (5.9) |
+| SD1: name the two builders on the page | Decided 11 Oct 2026 | Never on the page (5.9) |
 
 ---
 
@@ -665,3 +667,4 @@ What each set decides: A settles the slug condition (5.1) and which "later" post
 - **S80** RDash, https://rdash.io/?p=32025 ; Middle East Construction News, "Sobha Interiors opts for ePROMIS ERP software", https://meconstructionnews.com/30579/sobha-interiors-opts-for-epromis-erp-software/amp
 - **S81** ChatDaddy, "WhatsApp CRM for Construction", https://chatdaddy.tech/blog/whatsapp-crm-construction
 - **S82** [repo] `docs/research/ai-agents-2026-10-09/facts.md` (WhatsApp rates, secondary); `src/content/prices.ts` (ZATCA threshold, `GULF_DINAR_NOTE`, the seven currencies); `src/content/blog/uae-e-invoicing.md`; `docs/research/dental-2026-10-11/plan.md` §7.3 (UAE e-invoicing dates; Qatar and Kuwait without VAT; Oman 5% and Bahrain 10% VAT; three-decimal KWD, OMR and BHD); `src/content/industries/part-2.ts` (the construction and interiors page); `docs/SEO-KEYWORDS.md`; `docs/SEO-BLOG-PLAN.md`; `scripts/routes.json`.
+- **S83** [repo] `docs/research/construction-2026-10-11/rules-india.md` §3.5 (read 11 Oct 2026, mostly as search extracts): Ministry of Labour and Employment, "The Code on Social Security, 2020", https://labour.gov.in/static/uploads/2025/07/b0620548445580767b5c0d18c95c26f7.pdf [primary, search extract]; Onmanorama, 24 Nov 2025, "Building cess only for houses above ₹50 lakh as new labour codes take effect", https://onmanorama.com/news/kerala/2025/11/24/construction-cess-exemption-labour-codes-kerala.html ; Taxmann, "[Analysis] BOCW Cess under Code on Social Security 2020", taxmann.com/post/blog/analysis-bocw-cess-under-code-on-social-security ; Taxheal on S.O. 2322(E) [secondary, search extract]. Added after the review (`critic.md` must fix 1, F8).
