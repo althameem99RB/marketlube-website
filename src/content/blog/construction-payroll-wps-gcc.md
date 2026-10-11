@@ -130,7 +130,7 @@ Put each answer in your payroll settings, not in code, and have your HR adviser 
 - **Gulf salary files (an add-on, the GCC payroll pack):** the WPS file for the UAE, Qatar and Oman, the Mudad file for Saudi Arabia, and salary files for Kuwait and Bahrain, built from approved attendance, with a reminder 3 working days before each due date. Your HR team checks the first file with your bank before go-live.
 - **Summer hours (in the GCC country pack):** each country's midday window entered every year from the ministry's notice, outdoor tasks kept out of it, a stop and restart message to supervisors, and a water and rest log per site.
 - **Gratuity and dinars (in the GCC country pack):** gratuity built up every month from a settings table your adviser fills in, a final settlement sheet, and KWD, OMR and BHD kept to three decimals.
-- **Wage slips (core):** each worker gets a wage slip on WhatsApp in their own language.
+- **Wage slips (core):** each worker gets a wage slip on WhatsApp. The core has English, Malayalam and Hindi; other worker languages are an add-on.
 
 No construction company runs Lintora yet: the design, the scope and the price are ready.
 

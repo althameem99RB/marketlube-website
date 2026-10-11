@@ -131,7 +131,7 @@ This is our checklist for setting up a new Kerala project in any system. Fill it
 ## How Lintora handles this
 
 - **Cess and the building number:** a 1% cess line on every project estimate, the welfare board number on each worker, and an alert while the cess receipt is missing.
-- **Guest workers:** the Athidhi ID, home state and language on each worker record. The site app works in English, Malayalam and Hindi, and wage slips go out on WhatsApp in the worker's language. Worker screens in Tamil, Bengali, Odia and Assamese are an add-on.
+- **Guest workers:** the Athidhi ID, home state and language on each worker record. In the core, the site app and the wage slips on WhatsApp come in English, Malayalam and Hindi. Other worker languages, such as Bengali, Assamese, Odia and Tamil, are an add-on.
 - **Permits:** a K-SMART permit register with numbers, dates and expiry reminders. Lintora does not apply on K-SMART and is not connected to it.
 - **Monsoon and progress:** a project calendar that marks the monsoon, a daily report that records weather and lost hours and works offline, and a monthly progress report PDF. Developers can add the real estate sales add-on, which drafts the K-RERA quarterly update. It never files on the portal.
 - **GST:** a tax code on every BOQ, bill and purchase line, with a "from" date your accountant fills in.

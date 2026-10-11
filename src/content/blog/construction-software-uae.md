@@ -1,6 +1,6 @@
 ---
 title: "Construction Software in the UAE: WPS, VAT, Midday Break"
-description: "What construction software must do in the UAE in 2026: wages through WPS by the 1st, no work in direct sun from 12:30 to 3 pm in summer, and VAT on retention."
+description: "What construction software must do in the UAE in 2026: wages through WPS by the 1st, the summer midday break for outdoor work, and VAT on bills and retention."
 date: "2099-01-01" # HELD (construction ERP, CN3): the lead sets the real day on release; every rule re-read at source first
 category: "software-erp-and-apps"
 tags: ["construction", "uae", "construction-erp", "wps", "vat", "payroll"]
@@ -129,10 +129,16 @@ New homes for UAE nationals add one more task. PwC Middle East reported that the
 
 ## E-invoicing: the dates that matter to contractors
 
-From 2027, business invoices in the UAE go through an Accredited Service Provider. The Ministry of Finance's e-invoicing page (updated 9 October 2026, read 11 October 2026) and its decisions set the dates:
+From 2027, business invoices in the UAE go through an Accredited Service Provider. The Ministry of Finance's e-invoicing page (updated 9 October 2026, read 11 October 2026) and its decisions set these deadlines:
 
-- **Revenue of AED 50 million or more:** appoint a provider by 30 October 2026, and go live by 1 January 2027.
-- **Revenue below AED 50 million:** appoint a provider by 31 March 2027, and go live by 1 July 2027.
+| Deadline | For businesses with | What it is for |
+|---|---|---|
+| By 30 October 2026 | Revenue of AED 50 million or more | Appointing a provider |
+| By 1 January 2027 | Revenue of AED 50 million or more | Going live |
+| By 31 March 2027 | Revenue below AED 50 million | Appointing a provider |
+| By 1 July 2027 | Revenue below AED 50 million | Going live |
+
+These are the dates as we read them on 11 October 2026. By the time you read this, some may have passed or moved: the first one was 31 July 2026 until Ministerial Resolution 66 of 2026 changed it in May 2026. Check the Ministry's page first. If the 30 October 2026 deadline applied to your firm and you have no provider yet, ask your tax adviser what to do now.
 
 Each e-invoice must be issued within 14 days of the transaction, and the data is stored in the UAE (Ministerial Decision 243 of 2025). Sales to consumers stay out for now (Ministerial Decision 244 of 2025, Article 5(2)).
 

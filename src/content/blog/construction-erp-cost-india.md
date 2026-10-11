@@ -53,7 +53,6 @@ On 11 October 2026 we could read most of these prices only in search results, li
 | Procore | Global construction platform | Priced by annual construction volume, with unlimited users; no rupee list price | Capterra India, read 11 Oct 2026 |
 | RDash | Fit-out and builder platform | About ₹1,500 a month; basis not stated | A Construction Estimator India list, read 11 Oct 2026 |
 | SiteSetu | Site app | ₹2,500 a month on one listing, "USD 2,500" on another | Capterra Canada and SaaSworthy, read 11 Oct 2026 |
-| Tally Prime with construction add-ons | Accounting, with add-ons from other firms | Silver about ₹18,000 a year, Gold about ₹54,000 a year; add-ons ₹10,000 to ₹40,000 | A Construction Estimator India list, read 11 Oct 2026 |
 
 Prices change, plans get renamed, and listings fall behind. Re-read the vendor's page before you decide.
 
@@ -61,7 +60,7 @@ What the table tells you:
 
 - **One app, five figures.** Powerplay appears at ₹71,999, ₹72,000, ₹74,999, ₹1.2 lakh and ₹1,99,999 a year, under different plan names. Only Powerplay's own page can settle it.
 - **Some listings skip the basis.** Highrise's ₹14,328 a month does not say for how many users or which plan. SiteSetu's two listings do not even agree on the currency.
-- **Tally's line comes from a list, not from Tally.** Check Tally's own page for whether a licence is paid once or yearly, and ask the add-on maker for its price.
+- **Tally is not in the table.** Many contractors keep books in Tally and add a construction add-on from another firm. The only Tally prices we saw were on a list, not on Tally's own page, and we could not check them, so we left them out. Ask Tally for its price, and the add-on maker for its own.
 - **One-off figures buy different things.** A ₹3,50,000 licence and a ₹2.5 lakh custom build may hold very different modules. Ask what is inside before you compare.
 - **Global platforms quote.** Procore prices by the value of work you build in a year, so only a quote tells you the cost.
 

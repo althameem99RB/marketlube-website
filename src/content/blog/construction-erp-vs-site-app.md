@@ -102,7 +102,7 @@ A packaged ERP fits a mid-size contractor whose work looks like most contractors
 
 Ask early how the price is counted. Some sellers charge per user, some per company, and some by the size of your work: Capterra India's Procore listing, seen in search results on 11 October 2026, says Procore prices by annual construction volume with unlimited users. Ask what set-up, data moves and training cost, and who does them. Our guide to [ERP implementation](/blog/erp-implementation) lists the steps that decide whether a rollout works.
 
-If your accounts already run in Tally, you may not need a full ERP for the books. Tally Solutions publishes a construction ERP page for its software, and one Indian list (Construction Estimator India, seen in a search summary on 11 October 2026) puts construction add-ons for it at ₹10,000 to ₹40,000. We have not checked that figure on Tally's own page. Ask how site staff would use it from a phone, and whether BOQs and retention live inside it or in a sheet beside it.
+If your accounts already run in Tally, you may not need a full ERP for the books. Tally Solutions publishes a construction ERP page for its software, and one Indian list (Construction Estimator India) names construction add-ons for it from other firms; we saw both in search summaries on 11 October 2026. We could not check any Tally or add-on price at the source, so we print none here. Ask how site staff would use it from a phone, and whether BOQs and retention live inside it or in a sheet beside it.
 
 ## When a custom build fits
 
@@ -189,7 +189,7 @@ No construction company runs Lintora yet: the design, the scope and the price ar
 
 ## Before you rely on this
 
-We wrote this on 11 October 2026. That day our tools could not open vendor pages, so every outside fact here comes from search result summaries of the named sources. On what each kind of software covers: ERP Focus and Projul. On the products, A to Z: the sellers' own material for Buildertrend, CloudHouse, FirstBit, Highrise, Onsite, Powerplay, RDash and Xpedeon; Middle East Construction News on ePROMIS; Capterra India and PBC Today on Procore; Capterra Canada and SaaSworthy on SiteSetu; Techimply on Highrise's price; and Techjockey and a Construction Estimator India list on Powerplay's price and on Tally's add-ons. We rank none of these products. Every vendor figure will be read again on the vendor's own page before this guide goes live. Prices change, so check them yourself before you decide.
+We wrote this on 11 October 2026. That day our tools could not open vendor pages, so every outside fact here comes from search result summaries of the named sources. On what each kind of software covers: ERP Focus and Projul. On the products, A to Z: the sellers' own material for Buildertrend, CloudHouse, FirstBit, Highrise, Onsite, Powerplay, RDash, Tally and Xpedeon; Middle East Construction News on ePROMIS; Capterra India and PBC Today on Procore; Capterra Canada and SaaSworthy on SiteSetu; Techimply on Highrise's price; Techjockey and a Construction Estimator India list on Powerplay's price; and that list on add-ons for Tally. We rank none of these products. Every vendor figure will be read again on the vendor's own page before this guide goes live. Prices change, so check them yourself before you decide.
 
 Our own prices come from our price list, before GST in India and before VAT where it applies in the Gulf, and are next reviewed on 9 January 2027. This is our reading, not legal, tax or buying advice.
 
