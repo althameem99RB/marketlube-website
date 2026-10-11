@@ -1021,3 +1021,12 @@ test("honesty: made-up people with masked phones, no banned name, no brand, no w
   find(Object.fromEntries(Object.entries(D).filter(([, v]) => typeof v !== "function")));
   assert.equal(dates.length, 0);
 });
+
+test("resources: each machine's October hours", () => {
+  const H = D.MACHINE_OCTOBER_HOURS;
+  const others = D.EQUIPMENT.filter((m) => m.id !== D.BACKHOE.id);
+  assert.deepEqual(Object.keys(H).sort(), others.map((m) => m.id).sort(), "every machine but the backhoe (its hours are BACKHOE.october)");
+  for (const m of others) assert.ok(H[m.id] >= m.hoursToday, `${m.id}: October holds today`);
+  for (const m of others) assert.ok(H[m.id] <= 29 * 10, `${m.id}: at most 10 h a day`);
+  assert.equal(H[D.HIRE_BILLS[0].id], D.HIRE_BILLS[0].logged, "the pump's hours are its bill's logged hours");
+});

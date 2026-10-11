@@ -1,11 +1,13 @@
 /*
  * The hero on Marketlube's dark page: a quiet night panel behind the devices (Lintora's night, a step lighter than
- * the page so the laptop's dark lid still reads), never a glow. "Sample data" sits top left on the panel.
+ * the page so the laptop's dark lid still reads), never a glow. "Sample data" sits top left on the panel. The phone
+ * stands on the composition's bottom edge, so the panel keeps the side gap below it too, and the phone never
+ * touches the panel's edge.
  */
 .wrap {
   position: relative;
   margin-top: 2.5rem;
-  padding: clamp(2.75rem, 5vw, 3.5rem) clamp(0.75rem, 3vw, 3rem) 0;
+  padding: clamp(2.75rem, 5vw, 3.5rem) clamp(0.75rem, 3vw, 3rem) clamp(0.75rem, 2.5vw, 2.25rem);
   border-radius: 24px;
   background: #142033;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);

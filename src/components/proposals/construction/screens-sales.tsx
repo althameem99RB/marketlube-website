@@ -34,6 +34,7 @@ import {
   MessageCircle,
   MessagesSquare,
   Phone,
+  Plus,
   Search,
   Send,
   TriangleAlert,
@@ -69,7 +70,7 @@ import {
 } from "./data";
 import { Avatar } from "./art";
 import { area, countUp, days, easeOutCubic, indian, inr, span } from "./format";
-import { Btn, Card, Chip, IconBtn, Page, Segmented, TONES, Toast, TopBar, WhatsAppBubble, WhatsAppThread, cueK, cx, kitStyles, ringFor, rise, toneClass, u, type Box, type ScreenProps, type Tone } from "./kit";
+import { Btn, CHART, Card, Chip, IconBtn, Page, Segmented, TONES, Toast, TopBar, WhatsAppBubble, WhatsAppThread, cueK, cx, kitStyles, ringFor, rise, toneClass, u, type Box, type ScreenProps, type Tone } from "./kit";
 import sl from "./sales.module.css";
 
 /* ———————————————— shared ———————————————— */
@@ -125,7 +126,9 @@ export type LeadsAction =
   | { type: "confirm" }
   | { type: "panel"; panel: LeadsState["panel"] }
   | { type: "send" }
-  | { type: "go"; screen: ScreenId; ref?: string };
+  | { type: "go"; screen: ScreenId; ref?: string }
+  /** the viewer followed `go`: drop the request so the screen reads fresh on return */
+  | { type: "settle" };
 
 export const LEADS_DEFAULT: LeadsState = { source: null, finish: SAMEER.quick.finish, moved: {}, drag: null, sheet: false, won: false, panel: "timeline", sent: false, note: null, go: null };
 
@@ -170,7 +173,10 @@ export function leadsReduce(s: LeadsState, a: LeadsAction): LeadsState {
     case "send":
       return s.sent ? s : { ...s, sent: true, note: `Sent to ${SAMEER.name} on WhatsApp` };
     case "go":
-      return { ...s, go: { screen: a.screen, ref: a.ref }, note: `Opening ${ESTIMATE.id}` };
+      // no toast: the viewer opens the estimate at once, and a toast here would still show on the way back
+      return { ...s, go: { screen: a.screen, ref: a.ref }, note: null };
+    case "settle":
+      return s.go || s.note ? { ...s, go: null, note: null } : s;
   }
 }
 
@@ -202,7 +208,9 @@ const STAGE_TONE: Record<StageId, Tone> = { new: "slate", contacted: "blue", vis
 /** The lost reasons as the board's footer says them */
 const LOST_SHORT: Record<string, string> = { Price: "price", "Chose another builder": "another builder", "Plot or loan issue": "plot or loan" };
 /** Cards a column shows before "+ more" */
-const SHOWN = 3;
+const SHOWN = 2;
+/** How far the tour's lift carries Sameer T.'s card: from the top of Negotiation down onto the Won strip, design px */
+const LIFT_DROP = 214;
 /** The timeline's icons, in SAMEER.timeline's order: the ad, the welcome, the call, the visit, the sheet, v1, the ask, v2, today */
 const STEP_ICON: readonly LucideIcon[] = [Megaphone, MessageCircle, Phone, MapPin, ClipboardList, Calculator, MessagesSquare, Calculator, Phone];
 const STEP_TONE: readonly Tone[] = ["slate", "green", "blue", "blue", "blue", "slate", "amber", "green", "amber"];
@@ -276,31 +284,36 @@ function LeadCardView({ c, s, on, cue }: { c: LeadCard; s: LeadsState; on?: (a: 
       </span>
       <span className={sl.lcPlace}>{c.place}</span>
       <span className={sl.lcFoot}>
-        <span className={sl.lcArea}>
-          <Avatar name={owner.name} size={18} />
-          {area(c.sqft)}
+        <span className={sl.lcArea}>{area(c.sqft)}</span>
+        <span className={sl.lcOwner} title={owner.name}>
+          {c.owner}
         </span>
         <span className={cx(sl.lcDays, c.time && sl.lcNow)}>{c.time ?? days(c.days)}</span>
       </span>
     </>
   );
-  const cls = cx(kitStyles.kcard, sl.lc, c.time && kitStyles.kcardFlag, c.time && sl.lcFresh, sameer && sl.lcSameer, (dragging || lift > 0) && kitStyles.kcardLift);
+  const cls = cx(kitStyles.kcard, sl.lc, c.time && sl.lcFresh, sameer && sl.lcSameer, (dragging || lift > 0) && kitStyles.kcardLift);
+  // the tour's lift carries Sameer T.'s card down from Negotiation onto the Won strip
   const style = {
-    ...(lift > 0 ? { transform: `translate(${u(-6 * Math.sin(Math.PI * lift))}, ${u(250 * easeOutCubic(lift))}) rotate(${(-1.5 * Math.min(1, lift * 4)).toFixed(2)}deg)`, zIndex: 20 } : null),
+    ...(lift > 0 ? { transform: `translate(${u(-40 * easeOutCubic(lift))}, ${u(LIFT_DROP * easeOutCubic(lift))}) rotate(${(-1.5 * Math.min(1, lift * 4)).toFixed(2)}deg)`, zIndex: 20 } : null),
     ...(sameer ? ringFor(cue, "sameer") : null),
   };
-  const label = `${c.name}, ${c.place}, ${area(c.sqft)}, from ${SOURCE_NAME[c.source]}, ${STAGE_LABEL[stageOf(s, c)]}. Drag it, or use the arrow keys, to move it.`;
+  const label = `${c.name}, ${c.place}, ${area(c.sqft)}, from ${SOURCE_NAME[c.source]}, owner ${owner.name}, ${STAGE_LABEL[stageOf(s, c)]}. Drag it, or use the arrow keys, to move it.`;
   return on ? (
     <button
       type="button"
       className={cls}
       style={style}
       data-box={sameer ? "sameer" : undefined}
+      data-lead={c.id}
       onPointerDown={(e) => startDrag(e, c.id, on)}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           e.preventDefault();
+          // the card moves to another column and is drawn again there: keep the keyboard on it
+          const board = e.currentTarget.closest("[data-board]");
           on({ type: "move", id: c.id, dir: e.key === "ArrowRight" ? 1 : -1 });
+          window.requestAnimationFrame(() => board?.querySelector<HTMLElement>(`[data-lead="${c.id}"]`)?.focus());
         }
       }}
       aria-label={label}
@@ -324,22 +337,20 @@ function Column({ id, s, on, cue, p, i }: { id: StageId; s: LeadsState; on?: (a:
   const more = cards.length - shown.length;
   const hot = s.drag?.to === id && stageOf(s, cardOf(s.drag.id)) !== id;
   return (
-    <section className={cx(sl.col, hot && sl.colHot)} data-drop={on ? id : undefined} data-box={`col-${id}`} aria-label={`${label}: ${cards.length} leads, ${inr(value)}`} style={{ ...rise(p, 0.03 * i), ...ringFor(cue, `col-${id}`) }}>
+    <section className={cx(sl.col, hot && sl.colHot)} data-drop={on ? id : undefined} data-box={`col-${id}`} aria-label={`${label}: ${cards.length} ${cards.length === 1 ? "lead" : "leads"}, ${inr(value)}`} style={{ ...rise(p, 0.03 * i), ...ringFor(cue, `col-${id}`) }}>
       <header className={sl.colHead}>
         <span className={sl.colTitle}>
           <i className={sl.colDot} style={{ background: TONES[STAGE_TONE[id]].dot }} aria-hidden />
-          {label}
+          <span className={sl.colName}>{label}</span>
+          <b className={sl.colN}>{cards.length}</b>
         </span>
-        <span className={sl.colMeta}>
-          <b>{cards.length}</b>
-          <span>{inr(value)}</span>
-        </span>
+        <span className={sl.colMeta}>{inr(value)}</span>
       </header>
       {shown.map((c) => (
         <LeadCardView key={c.id} c={c} s={s} on={on} cue={cue} />
       ))}
       {more > 0 && <span className={sl.more}>{`+ ${more} more`}</span>}
-      {cards.length === 0 && <span className={sl.empty}>{s.source ? `No ${SOURCE_NAME[s.source]} leads here` : "No leads here"}</span>}
+      {cards.length === 0 && <span className={sl.empty}>{s.source ? `No ${SOURCE_NAME[s.source]} leads here. Pick All sources to see the rest.` : "No leads here. Drag a card in to move it."}</span>}
     </section>
   );
 }
@@ -442,11 +453,13 @@ function LeadPanel({ uid, s, on, p, cue }: { uid: string; s: LeadsState; on?: (a
   const value = SAMEER.sqft * rate.rate;
   const fit: { tone: Tone; text: string } = value > SAMEER_BUDGET.max ? { tone: "red", text: "Over his budget" } : value < SAMEER_BUDGET.min ? { tone: "slate", text: "Under his budget" } : { tone: "green", text: "Inside his budget" };
   const stage = stageOf(s, cardOf(SAMEER.card));
+  const finish = QUICK_RATES.find((r) => r.id === SAMEER.quick.finish);
   const facts: [string, string][] = [
     ["Wants", SAMEER.what],
     ["Area", area(SAMEER.sqft)],
     ["Plot", `${SAMEER.plot}, ${SAMEER.place}`],
     ["Budget", SAMEER.budget],
+    ["Finish", finish?.label ?? ""],
     ["Source", SAMEER.source],
     ["Owner", SAMEER.owner],
   ];
@@ -480,15 +493,25 @@ function LeadPanel({ uid, s, on, p, cue }: { uid: string; s: LeadsState; on?: (a
         </div>
       </div>
       <div className={sl.leadBody}>
-        <dl className={sl.facts}>
-          {facts.map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className={sl.req}>
+          <p className={sl.secLabel}>
+            <ClipboardList aria-hidden strokeWidth={2} />
+            Requirement sheet
+          </p>
+          <dl className={sl.facts}>
+            {facts.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         <div className={sl.plot}>
+          <p className={sl.secLabel}>
+            <MapPin aria-hidden strokeWidth={2} />
+            Plot pin
+          </p>
           <PlotMap uid={uid} />
           <p className={sl.consentTitle}>Agreed to</p>
           <ul className={sl.consent}>
@@ -502,7 +525,10 @@ function LeadPanel({ uid, s, on, p, cue }: { uid: string; s: LeadsState; on?: (a
           </ul>
         </div>
         <div className={sl.quick} data-box="quick" style={ringFor(cue, "quick")}>
-          <p className={sl.quickTitle}>Quick estimate</p>
+          <p className={sl.secLabel}>
+            <Calculator aria-hidden strokeWidth={2} />
+            Quick estimate
+          </p>
           <div className={sl.finishes} role={on ? "radiogroup" : undefined} aria-label={on ? "Finish" : undefined}>
             {QUICK_RATES.map((r) => {
               const chosen = r.id === s.finish;
@@ -725,7 +751,17 @@ export function LeadsPage({ uid, p = 1, s = LEADS_DEFAULT, on, cue }: ScreenProp
   const kicker = `${TODAY.short} · ${open.length} open leads worth ${inr(sum(open.map((c) => c.value)))}`;
   return (
     <>
-      <TopBar kicker={kicker} title="Leads" user={HARIS.name} newLabel="New lead" />
+      <TopBar
+        kicker={kicker}
+        title="Leads"
+        user={HARIS.name}
+        newLabel={null}
+        actions={
+          <Btn kind="ghost" icon={Plus}>
+            New lead
+          </Btn>
+        }
+      />
       <Page className={sl.leads}>
         <div className={sl.toolbar}>
           <SourceChips s={s} on={on} cue={cue} />
@@ -734,7 +770,7 @@ export function LeadsPage({ uid, p = 1, s = LEADS_DEFAULT, on, cue }: ScreenProp
             Drag a card to move it
           </span>
         </div>
-        <div className={sl.board} data-box="board" style={ringFor(cue, "board")}>
+        <div className={sl.board} data-box="board" data-board="" style={ringFor(cue, "board")}>
           {PIPELINE.map((st, i) => (
             <Column key={st.id} id={st.id} s={s} on={on} cue={cue} p={p} i={i} />
           ))}
@@ -844,7 +880,7 @@ function rowsFor(version: 1 | 2): { rows: PkgRow[]; ghost?: PkgRow } {
   const [theatre, marble] = ESTIMATE_V1.removed;
   if (version === 2)
     return {
-      rows: ESTIMATE.packages.map((x) => (x.id === "flooring" ? { ...x, tag: { text: `-${inr(marble.price)} vs v1`, tone: "blue" as Tone } } : { ...x })),
+      rows: ESTIMATE.packages.map((x) => (x.id === "flooring" ? { ...x, tag: { text: `${minus(marble.price)} vs v1`, tone: "blue" as Tone } } : { ...x })),
       ghost: { id: "theatre", label: theatre.label, direct: theatre.direct, price: theatre.price, ghost: true, tag: { text: "Taken out in v2", tone: "slate" } },
     };
   return {
@@ -856,7 +892,9 @@ function rowsFor(version: 1 | 2): { rows: PkgRow[]; ghost?: PkgRow } {
 }
 
 const perSqftOf = (n: number) => inr(Math.round(n / ESTIMATE.sqft));
-const qtyText = (qty: number, unit: string) => (unit === "lump sum" ? "Lump sum" : `${indian(qty)} ${unit}`);
+const qtyText = (qty: number, unit: string) => (unit === "lump sum" ? "Lump sum" : `${indian(qty, Number.isInteger(qty) ? 0 : 1)} ${unit}`);
+/** A rupee amount taken off, with a true minus sign (U+2212) */
+const minus = (n: number) => `\u2212${inr(n)}`;
 
 /* ———————————————— Estimate: pieces ———————————————— */
 
@@ -867,13 +905,20 @@ function Packages({ s, on, p, cue }: { s: EstimateState; on?: (a: EstimateAction
   const totalDirect = sum(rows.map((r) => r.direct));
   const max = Math.max(...rows.map((r) => r.price));
   const toggle = on ? () => on({ type: "open" }) : undefined;
+  // a profit being tried (not saved yet) changes the margin card's price; the table stays as v2 was saved
+  const tried = s.version === 2 && s.profit !== ESTIMATE.profitPct ? buildUp(ESTIMATE.direct, s.profit) : null;
+  const sub = !internal
+    ? `What ${ESTIMATE.client} sees: no rates, overhead or profit`
+    : tried
+      ? `Prices as saved at ${ESTIMATE.profitPct}% profit · at ${s.profit}% the total would be ${inr(tried.price)}`
+      : `${ESTIMATE.packages.length} packages · price is direct cost plus overhead ${ESTIMATE.overheadPct}% and profit ${ESTIMATE.profitPct}%`;
   return (
     <Card
       className={sl.pk}
       id="packages"
       pad={false}
       title={internal ? "BOQ packages" : "Package totals"}
-      sub={internal ? `${ESTIMATE.packages.length} packages · price is direct cost plus overhead ${ESTIMATE.overheadPct}% and profit ${ESTIMATE.profitPct}%` : `What ${ESTIMATE.client} sees: no rates, overhead or profit`}
+      sub={sub}
       action={internal ? <Chip tone="slate" icon={Lock}>Internal</Chip> : <Chip tone="blue" icon={Eye}>Client view</Chip>}
       style={{ ...rise(p, 0), ...ringFor(cue, "packages") }}
     >
@@ -960,7 +1005,8 @@ function Packages({ s, on, p, cue }: { s: EstimateState; on?: (a: EstimateAction
         )}
         <div role="row" className={cx(sl.pkRow, sl.pkTotal)}>
           <span>
-            Total, v{s.version} · {area(ESTIMATE.sqft)}
+            Total, v{s.version}
+            {tried ? " as saved" : ""} · {area(ESTIMATE.sqft)}
           </span>
           {internal && <span className={sl.r}>{inr(totalDirect)}</span>}
           <b className={sl.r}>{inr(countUp(total, p))}</b>
@@ -1020,7 +1066,7 @@ function MarginCard({ s, on, p, cue }: { s: EstimateState; on?: (a: EstimateActi
   const shown = (countUp(Math.round(b.margin * 10), p) / 10).toFixed(1);
   const parts = [
     { label: "Direct cost", v: b.direct, color: TONES.blue.solid },
-    { label: `Overhead ${ESTIMATE.overheadPct}%`, v: b.overhead, color: "#8C6200" },
+    { label: `Overhead ${ESTIMATE.overheadPct}%`, v: b.overhead, color: CHART[1] },
     { label: `Profit ${v1 ? ESTIMATE.profitPct : s.profit}%`, v: b.profit, color: TONES.green.solid },
   ];
   const grow = easeOutCubic(span(p, 0.1, 0.8));
@@ -1088,7 +1134,7 @@ function ClientCard({ s, p, cue }: { s: EstimateState; p: number; cue?: ScreenPr
   const v1 = s.version === 1;
   const price = v1 ? ESTIMATE_V1.price : ESTIMATE.price;
   return (
-    <Card className={sl.margin} id="margin" title={`What ${ESTIMATE.client} sees`} sub="A PDF and a page in his portal" action={<Chip tone="blue" icon={Eye}>Client view</Chip>} style={{ ...rise(p, 0.08), ...ringFor(cue, "margin") }}>
+    <Card className={sl.margin} id="margin" title={`What ${ESTIMATE.client} sees`} sub="The PDF he gets on WhatsApp, once the MD approves" action={<Chip tone="blue" icon={Eye}>Client view</Chip>} style={{ ...rise(p, 0.08), ...ringFor(cue, "margin") }}>
       <div className={sl.mTop}>
         <div className={sl.mPrice}>
           <span>Your price, {area(ESTIMATE.sqft)}</span>
@@ -1142,13 +1188,13 @@ function Versions({ s, on, p, cue }: { s: EstimateState; on?: (a: EstimateAction
         <span className={cx(sl.verFig, s.version === 2 && sl.verOn)}>
           v2 <b>{inr(ESTIMATE.price)}</b>
         </span>
-        <span className={sl.verDiff}>-{inr(ESTIMATE_V1.difference)}</span>
+        <span className={sl.verDiff}>{minus(ESTIMATE_V1.difference)}</span>
       </div>
       <ul className={sl.changes}>
         {ESTIMATE_V1.removed.map((r) => (
           <li key={r.label} className={cx(s.version === 1 && sl.changeHot)}>
             <span>{r.label}</span>
-            <b>-{inr(r.price)}</b>
+            <b>{minus(r.price)}</b>
           </li>
         ))}
       </ul>
@@ -1248,8 +1294,8 @@ function RateSheet({ on, cue }: { on?: (a: EstimateAction) => void; cue?: Screen
   const lines = RATE_M25.lines;
   const groups = [
     { label: "Materials", v: sum(lines.filter((l) => l.qty !== undefined || l.label.startsWith("Admixture")).map((l) => l.amount)), color: TONES.blue.solid },
-    { label: "Labour", v: sum(lines.filter((l) => l.label === "Labour").map((l) => l.amount)), color: "#8C6200" },
-    { label: "Machines", v: sum(lines.filter((l) => l.label.startsWith("Mixer")).map((l) => l.amount)), color: "#0E7C86" },
+    { label: "Labour", v: sum(lines.filter((l) => l.label === "Labour").map((l) => l.amount)), color: CHART[1] },
+    { label: "Machines", v: sum(lines.filter((l) => l.label.startsWith("Mixer")).map((l) => l.amount)), color: CHART[5] },
   ];
   return (
     <>

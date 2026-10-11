@@ -2319,3 +2319,54 @@ export const SNAG_WALK = { date: "Wed 21 Oct", by: "Nimisha J.", initials: "NJ" 
 
 /** SAMEER.budget ("₹70 to 80 lakh") as numbers, so the quick estimate can say inside, under or over his budget */
 export const SAMEER_BUDGET = { min: 7000000, max: 8000000 } as const;
+
+/* ———————————————— supply group (screens-supply.tsx): the requests list, a redrafted PO, the bill's photos ———————————————— */
+
+/**
+ * The procurement screen's list of material requests (ours, behind POS and the procurement board's cards): MR-0418 is
+ * §2.11's; the three P-101 orders are POS's; sanitary fittings (quotes) and the bedroom floor tiles (on hold for the
+ * colour) are the board's P-24 and P-21. `po` links a request to its PO in POS.
+ */
+export const SUPPLY_REQUESTS = [
+  { id: "MR-0418", project: "P-102", what: "TMT steel Fe 500D, 12.6 t", by: "Fasil A.", date: "Mon 26 Oct", state: "open", status: "PO waiting", tone: "amber" as Tone, po: "PO-2026-1187" },
+  { id: "MR-0417", project: "P-101", what: "Sanitary fittings", by: "Jithin P.", date: "Mon 26 Oct", state: "open", status: "Getting 3 quotes", tone: "blue" as Tone },
+  { id: "MR-0415", project: "P-101", what: "Bedroom floor tiles", by: "Jithin P.", date: "Sat 24 Oct", state: "open", status: "On hold: tile colour", tone: "orange" as Tone },
+  { id: "MR-0409", project: "P-101", what: "Vitrified tiles 1200 × 1200", by: "Jithin P.", date: "Thu 22 Oct", state: "ordered", status: "PO sent", tone: "blue" as Tone, po: "PO-2026-1179" },
+  { id: "MR-0406", project: "P-101", what: "uPVC windows", by: "Jithin P.", date: "Tue 20 Oct", state: "ordered", status: "PO sent", tone: "blue" as Tone, po: "PO-2026-1172" },
+  { id: "MR-0404", project: "P-101", what: "Cement, 150 bags", by: "Jithin P.", date: "Mon 19 Oct", state: "received", status: "Received today", tone: "green" as Tone, po: "PO-2026-1166" },
+] as const;
+
+/** When the purchase officer picks another supplier for MR-0418, PO-2026-1187 (Supplier C) is redrafted as the next PO */
+export const PO_REDRAFT = { id: "PO-2026-1188", replaces: "PO-2026-1187" } as const;
+
+/** RA-05's measurement photos and the back-charge's 2 photos, by Fasil A. (P-102's engineer), stamped with time, GPS and FA */
+export const RA05_PHOTOS = {
+  by: "FA",
+  gps: "GPS inside site",
+  block: { at: "Tue 27 Oct, 4:40 pm", what: "Block work, 4th floor" },
+  plaster: { at: "Tue 27 Oct, 4:55 pm", what: "Plaster, 3rd floor" },
+  backCharge: { at: "Sat 24 Oct, 5:10 pm", what: "Debris at the 3rd floor stair" },
+} as const;
+
+/* ———————————————— resources group (screens-resources.tsx): each machine's hours in October ———————————————— */
+
+/**
+ * Hours each machine has worked in October so far (1 Oct to today, from the daily logs), for an open machine on the
+ * equipment screen. The backhoe's are BACKHOE.october; the pump's equal the hours logged against its hire bill; the
+ * crane worked its one day; the scissor lift is hired by the day at P-104.
+ */
+export const MACHINE_OCTOBER_HOURS: Readonly<Record<string, number>> = {
+  "EQ-02": 96.5,
+  "EQ-03": 44,
+  "EQ-04": 131,
+  "EQ-05": 186,
+  "EQ-06": 21,
+  "EQ-07": 103.5,
+  "EQ-08": 58,
+  "EQ-09": 84,
+  "EQ-10": 12,
+  "EQ-11": 57,
+  "EQ-12": 41.5,
+  "EQ-13": 8,
+  "EQ-14": 154.5,
+};

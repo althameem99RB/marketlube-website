@@ -11,7 +11,7 @@
  *   amber, Lintora's night tile carries the lintel (10.37:1), so brand.md
  *   §2.2 keeps the colour tile with the ink wordmark there, as on the share
  *   card and the hub. A "white" one-colour request passes through.
- * - Hero: ConstructionHero, the laptop with the owner's Today and the phone
+ * - the laptop with the owner's Today and the phone
  *   with the client portal, under the header (server-rendered, still; screen
  *   only).
  * - Screens: ConstructionScreens, the sixteen sample screens, interactive (a
@@ -20,13 +20,16 @@
  *   drawn only when the page is printed.
  *
  * Static imports, each from its own file, never the folder's index.ts (which
- * also exports the tour and its CSS).
+ * exports every part of the kit, and will export the tour and its CSS).
  */
 import { LintoraLockup } from "@/components/proposals/construction/logo";
+import { ConstructionHero } from "@/components/proposals/construction/Hero";
+import { ConstructionScreens } from "@/components/proposals/construction/ConstructionScreens";
 import type { ProposalKit, ProposalLogoProps } from "../_components/kit-types";
+import { LintoraPrintSheets } from "./print-sheets";
 
 function LintoraLogo({ tone, height, mono, decorative }: ProposalLogoProps) {
   return <LintoraLockup tone={tone} height={height} mono={mono === "white" ? "white" : undefined} decorative={decorative} />;
 }
 
-export const kit: ProposalKit = { Logo: LintoraLogo };
+export const kit: ProposalKit = { Logo: LintoraLogo, Hero: ConstructionHero, Screens: ConstructionScreens, ScreensPrint: LintoraPrintSheets };
