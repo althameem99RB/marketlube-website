@@ -2,9 +2,10 @@
  * /xale/pitchdeck: the private Xale investor deck (trial, 11 Oct 2026). Behind a password (gate.ts), never indexed,
  * never in a sitemap, never linked from the site. Rendered on each request, so the build writes no HTML for it.
  *
- * Every Xale fact here is one marketlube.in already publishes (docs/CONSENT-REGISTER.md, the Xale rows; the case
- * study in src/content/case-studies.ts), and every market figure names its source and date. Anything only the
- * founders know (revenue, paying customers, pricing, team, terms) shows as a marked slot to fill: <Fill>.
+ * Sources: the founders' own figures (11 Oct 2026: users by customer, price, history, switches, the AI calling agent
+ * in production); Xale facts marketlube.in already publishes (docs/CONSENT-REGISTER.md, the Xale case study);
+ * market figures with their source and date. Plans and targets are marked "draft" for the founders to confirm, and
+ * anything only they can give shows as an amber slot (<Fill>).
  */
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -23,6 +24,53 @@ export const metadata: Metadata = {
 };
 
 const IMG = "/case-studies/xale";
+
+/* ———————— the founders' figures (11 Oct 2026) ———————— */
+
+const PRICE = 1000; // ₹ per user a month
+const CUSTOMERS = [
+  { name: "Skymark Education", users: 80 },
+  { name: "Sterling Study Abroad", users: 50 },
+  { name: "Adi Group of Institutions", users: 50 },
+  { name: "JAIN University, SOF", users: 20 },
+] as const;
+const USERS = 200; // "200+ users"
+const NAMED = CUSTOMERS.reduce((n, c) => n + c.users, 0); // 200
+const MRR = USERS * PRICE; // ₹2,00,000 at list price
+const ARR = MRR * 12; // ₹24,00,000
+
+/** Draft plan for the ₹10 Cr (for the founders to confirm) */
+const FUNDS = [
+  { label: "Sales and onboarding teams: Kerala, Tamil Nadu, Karnataka, then the rest of India", cr: 3.0 },
+  { label: "Marketing: search and AI answers, Meta ads, video, events, a partner programme", cr: 3.0 },
+  { label: "AI voice agents: Tamil, Kannada and more languages, telephony and model costs at scale", cr: 2.0 },
+  { label: "Product and engineering hires: mobile, integrations, security", cr: 1.5 },
+  { label: "Reserve and compliance", cr: 0.5 },
+] as const;
+
+/** Draft seat targets at the list price (seats alone; AI agents come on top) */
+const TARGETS = [
+  { when: "Today", seats: USERS },
+  { when: "Month 12", seats: 1500 },
+  { when: "Month 24", seats: 5000 },
+] as const;
+
+const USE_CASES = [
+  { title: "Academic counsellor", text: "Calls every new study abroad or admission enquiry within a minute, day or night, qualifies it and books a counselling slot." },
+  { title: "Used car showroom", text: "Answers ad enquiries, asks budget and model, and books a test drive or a showroom visit." },
+  { title: "Real estate", text: "Qualifies buyers from portals and ads, and books site visits for the sales team." },
+  { title: "Clinics and hospitals", text: "Books and confirms appointments, and calls patients the day before." },
+  { title: "Coaching and academies", text: "Follows up demo-class leads and reminds students about fees and batches." },
+  { title: "Insurance renewals", text: "Calls policy holders before renewal and passes interested ones to an agent." },
+  { title: "Payment reminders", text: "Polite reminders for EMIs, fees and bills, with a link to pay." },
+  { title: "Hotels and resorts", text: "Handles booking enquiries after the front desk closes." },
+  { title: "Vehicle service centres", text: "Reminds owners when service is due and books the slot." },
+  { title: "Online stores", text: "Confirms cash-on-delivery orders before dispatch, cutting returns." },
+] as const;
+
+const inr = (n: number) => n.toLocaleString("en-IN");
+/** ₹ in lakh below a crore, in crore from one */
+const money = (n: number) => (n >= 1e7 ? `₹${(n / 1e7).toFixed(1)} Cr` : `₹${inr(n / 1e5)} lakh`);
 
 /** A slot only the founders can fill (shown in amber, so nothing unfilled can pass for a fact) */
 function Fill({ children }: { children: ReactNode }) {
@@ -70,6 +118,9 @@ export default async function XalePitchDeck({ searchParams }: { searchParams: Pr
   const ok = (await cookies()).get(COOKIE)?.value === tokenOf();
   if (!ok) return <Gate wrong={(await searchParams).wrong === "1"} />;
 
+  const maxUsers = Math.max(...CUSTOMERS.map((c) => c.users));
+  const totalCr = FUNDS.reduce((n, f) => n + f.cr, 0);
+
   return (
     <main className={s.deck}>
       <p className={s.draft}>Confidential · trial draft of 11 Oct 2026 · amber slots are for the founders to fill</p>
@@ -81,13 +132,13 @@ export default async function XalePitchDeck({ searchParams }: { searchParams: Pr
             <div>
               <Image src={`${IMG}/xale-logo-mark.webp`} alt="Xale" width={72} height={72} className={s.logo} priority />
               <h1 className={s.coverTitle} id="t1">
-                Xale CRM
+                Xale
               </h1>
-              <p className={s.coverLine}>The CRM for study abroad consultancies and academies, built in Kerala with AI that speaks Malayalam and English.</p>
+              <p className={s.coverLine}>The AI CRM and voice agents for Indian businesses that sell on calls and WhatsApp. Built for education first, in Malayalam and English.</p>
               <p className={s.coverAsk}>
-                Raising <strong>₹10 Cr</strong>{" "}to take Xale to every study abroad and education team in India and beyond
+                Raising <strong>₹10 Cr</strong> to scale a product that enterprise teams already pay for and switch to
               </p>
-              <p className={s.coverMeta}>Xale Private Limited · Kozhikode, Kerala · from the house of Marketlube</p>
+              <p className={s.coverMeta}>Xale Private Limited · Kozhikode, Kerala · building since 2024</p>
             </div>
             <div className={s.coverShot}>
               <Image src={`${IMG}/xale-home-hero-desktop.webp`} alt="Xale CRM's home page, October 2026" width={1440} height={900} sizes="(min-width: 1024px) 50vw, 100vw" priority />
@@ -96,43 +147,64 @@ export default async function XalePitchDeck({ searchParams }: { searchParams: Pr
         </div>
       </section>
 
-      <Slide n={2} eyebrow="The problem" title="A study abroad student is one person, four applications and three teams. Most consultancies run that on spreadsheets and WhatsApp groups.">
-        <div className={s.cols3}>
-          <div className={s.card}>
-            <h3>Many decisions per student</h3>
-            <p>Four universities, an offer, a deposit, a visa, maybe a loan and a scholarship. Each step has its own papers and deadlines.</p>
+      <Slide n={2} eyebrow="In one minute" title="Four people built a CRM that big education brands pay for, and moved them off LeadSquared, Meritto and Zoho. Now we scale it." dark>
+        <div className={s.stats}>
+          <div className={s.stat}>
+            <b>{USERS}+</b>
+            <span>paying users today</span>
           </div>
-          <div className={s.card}>
-            <h3>Many hands per lead</h3>
-            <p>A telecaller, a counsellor and a visa officer each own a piece. Leads leak at every hand-off.</p>
+          <div className={s.stat}>
+            <b>₹{inr(PRICE)}</b>
+            <span>per user a month</span>
           </div>
-          <div className={s.card}>
-            <h3>Generic CRMs do not fit</h3>
-            <p>One deal per student hides the four applications. Teams fall back to sheets, staff WhatsApp groups and memory.</p>
+          <div className={s.stat}>
+            <b>Same day</b>
+            <span>onboarding (up to a week for complex setups); others take 2 to 3 months</span>
+          </div>
+          <div className={s.stat}>
+            <b>Live</b>
+            <span>AI calling agent in Malayalam and English, in production with clients</span>
           </div>
         </div>
       </Slide>
 
-      <Slide n={3} eyebrow="The product" title="One pipeline from first enquiry to enrolled student." dark>
+      <Slide n={3} eyebrow="The problem" title="Leads come in all day and all night. Teams work office hours, juggle generic CRMs and lose students and sales at every hand-off.">
+        <div className={s.cols3}>
+          <div className={s.card}>
+            <h3>Leads go cold after hours</h3>
+            <p>Ads and WhatsApp bring enquiries at night and on Sundays. By the time a person calls back, the lead has talked to someone else.</p>
+          </div>
+          <div className={s.card}>
+            <h3>Generic CRMs do not fit</h3>
+            <p>A study abroad student is one person, four applications and three teams. Most CRMs see one deal, so teams fall back to sheets and WhatsApp groups.</p>
+          </div>
+          <div className={s.card}>
+            <h3>Slow to set up, slow to change</h3>
+            <p>Big CRMs take 2 to 3 months to set up, and every change waits on a partner or a ticket.</p>
+          </div>
+        </div>
+      </Slide>
+
+      <Slide n={4} eyebrow="The product" title="One CRM, a mobile app and AI that answers, reports and calls." dark>
         <div className={s.split}>
           <ul className={s.list}>
             <li>
-              <strong>One deal per university application,</strong>{" "}each with its own stage, owner, payments and team chat; the student counts once
+              <strong>Built for the industry:</strong>{" "}one deal per university application, stage rules, parallel tracks for loans and visas, six industry templates
             </li>
             <li>
-              <strong>Enquiry, qualify, application, deposit, visa, enrolled</strong>{" "}ready on day one; stage rules block a move until the named documents are in
+              <strong>Leads at the source:</strong>{" "}Meta lead ads, website forms and WhatsApp, captured and assigned automatically
             </li>
             <li>
-              <strong>Leads at the source:</strong>{" "}Meta lead ads with campaign and form tags, website forms, WhatsApp through the official Cloud API
+              <strong>Mobile app used by enterprise teams:</strong>{" "}every call from the counsellor&apos;s own phone synced to the right lead, with its recording
             </li>
             <li>
-              <strong>Android counsellor app:</strong>{" "}syncs each call from the counsellor&apos;s own phone to the right lead, with its recording
+              <strong>Ask Xale:</strong>{" "}&quot;Who made the most calls today?&quot; &quot;Who had the best conversion?&quot; &quot;Who brought the most revenue?&quot; Answers on the go, from the team&apos;s own data
             </li>
             <li>
-              <strong>Xale AI:</strong>{" "}answers questions from the team&apos;s own data, by chat or voice, in Malayalam or English; an AI telecaller; automations with plain-English run logs
+              <strong>Automation builder:</strong>{" "}teams build their own automations in a dedicated module, without waiting on us
             </li>
             <li>
-              <strong>Six industry templates,</strong>{" "}from study abroad to academies and travel
+              <strong>Languages:</strong>{" "}Malayalam and English today; Tamil and Kannada next
             </li>
           </ul>
           <div className={s.shot}>
@@ -141,51 +213,119 @@ export default async function XalePitchDeck({ searchParams }: { searchParams: Pr
         </div>
       </Slide>
 
-      <Slide n={4} eyebrow="Traction" title="Live, used by education teams, and found on search and AI answers.">
-        <div className={s.stats}>
-          <div className={s.stat}>
-            <b>1,000+</b>
-            <span>users (Xale&apos;s own figure, Oct 2026)</span>
+      <Slide n={5} eyebrow="The AI calling agent" title="A Malayalam and English voice agent, live in production, that works when your staff do not.">
+        <div className={s.cols3}>
+          <div className={s.card}>
+            <h3>The gap</h3>
+            <p>We found no native Malayalam calling agent being marketed or positioned well. Malayalam-speaking businesses in Kerala and the Gulf have had no real option.</p>
           </div>
-          <div className={s.stat}>
-            <b>5 lakh+</b>
-            <span>leads handled (Xale&apos;s own figure, Oct 2026)</span>
+          <div className={s.card}>
+            <h3>The offer</h3>
+            <p>
+              An agent that calls, qualifies and books, round the clock, at a fraction of a staff salary: <Fill>[₹ a minute or a month]</Fill>.
+            </p>
           </div>
-          <div className={s.stat}>
-            <b>
-              <Fill>[paying customers]</Fill>
-            </b>
-            <span>paying accounts today</span>
-          </div>
-          <div className={s.stat}>
-            <b>
-              <Fill>[₹ MRR]</Fill>
-            </b>
-            <span>
-              monthly recurring revenue, growing <Fill>[% a month]</Fill>
-            </span>
+          <div className={s.card}>
+            <h3>The proof</h3>
+            <p>
+              Already rolled out to our clients in production. <Fill>[calls made, leads qualified, hours covered]</Fill>
+            </p>
           </div>
         </div>
-        <p className={s.lead}>Used by teams at JAIN, Sterling Study Abroad, Skymark Education, Campusways, Clarix Education, Adi Group of Institutions and Grow Learn (the list xale.in publishes).</p>
-        <div className={s.split}>
-          <ul className={s.list}>
-            <li>On Google&apos;s first page for &quot;best academy crm&quot; (the founder&apos;s own search, 7 Oct 2026)</li>
-            <li>&quot;xale crm&quot; #1 on Bing India (checked 28 Sep 2026)</li>
-            <li>
-              Churn <Fill>[% a month]</Fill> · net revenue retention <Fill>[%]</Fill> · sales cycle <Fill>[days]</Fill>
-            </li>
-          </ul>
-          <div className={s.shot}>
-            <Image src={`${IMG}/serp-best-academy-crm-2026-10-07.webp`} alt="Google results for best academy crm, 7 Oct 2026" width={1500} height={923} sizes="(min-width: 1024px) 45vw, 100vw" />
-          </div>
+        <h3 className={s.h3}>Ten places it fits, beyond education</h3>
+        <div className={s.uses}>
+          {USE_CASES.map((u, i) => (
+            <div key={u.title} className={s.use}>
+              <span className={s.useNum}>{String(i + 1).padStart(2, "0")}</span>
+              <h4>{u.title}</h4>
+              <p>{u.text}</p>
+            </div>
+          ))}
         </div>
       </Slide>
 
-      <Slide n={5} eyebrow="The market" title="Over 12 lakh Indian students study abroad, and the software that serves their counsellors is a growing market." dark>
+      <Slide n={6} eyebrow="Traction" title={`${USERS}+ paying users at ₹${inr(PRICE)} a user a month, from brands that switched to us.`} dark>
+        <div className={s.split}>
+          <div>
+            <h3 className={s.h3}>Users by customer (the founders&apos; figures, Oct 2026)</h3>
+            <div className={s.bars}>
+              {CUSTOMERS.map((c) => (
+                <div key={c.name} className={s.bar}>
+                  <span>{c.name}</span>
+                  <i style={{ width: `${(c.users / maxUsers) * 100}%` }} />
+                  <b>{c.users}+</b>
+                </div>
+              ))}
+              <div className={s.bar}>
+                <span>Smaller teams in the industry</span>
+                <i style={{ width: "8%", opacity: 0.5 }} />
+                <b>the rest</b>
+              </div>
+            </div>
+            <p className={s.note}>
+              The four named customers alone are {NAMED}+ users. At the list price, {USERS} users is about ₹{inr(MRR)} a month, ₹{inr(ARR)} a year. Actual revenue: <Fill>[₹ MRR]</Fill>.
+            </p>
+          </div>
+          <ul className={s.list}>
+            <li>Building and testing with big brands since 2024; ready to scale now</li>
+            <li>Teams switched to Xale from LeadSquared, Meritto and Zoho at a similar price</li>
+            <li>5 lakh+ leads handled in Xale (Xale&apos;s own figure, Oct 2026)</li>
+            <li>On Google&apos;s first page for &quot;best academy crm&quot; (7 Oct 2026) and #1 on Bing India for &quot;xale crm&quot; (28 Sep 2026)</li>
+            <li>
+              Churn <Fill>[%]</Fill> · logos lost to a competitor <Fill>[number]</Fill>
+            </li>
+          </ul>
+        </div>
+      </Slide>
+
+      <Slide n={7} eyebrow="Why teams switch" title="Same price as the big names. Faster to set up, faster to change, faster to answer.">
+        <div className={s.table}>
+          <div className={s.row}>
+            <span />
+            <b>LeadSquared, Meritto, Zoho</b>
+            <b>Xale</b>
+          </div>
+          <div className={s.row}>
+            <span>Onboarding</span>
+            <span>2 to 3 months (what customers told us)</span>
+            <span>Same day; up to a week for complex setups</span>
+          </div>
+          <div className={s.row}>
+            <span>Customisation</span>
+            <span>Through partners and tickets</span>
+            <span>Done by our team, fast</span>
+          </div>
+          <div className={s.row}>
+            <span>Automations</span>
+            <span>Workflow tools for admins</span>
+            <span>A dedicated module the team uses itself</span>
+          </div>
+          <div className={s.row}>
+            <span>Support</span>
+            <span>Queues and tiers</span>
+            <span>Direct and same day</span>
+          </div>
+          <div className={s.row}>
+            <span>AI calling in Malayalam</span>
+            <span>
+              <Fill>[check]</Fill>
+            </span>
+            <span>Live in production</span>
+          </div>
+          <div className={s.row}>
+            <span>Price</span>
+            <span>Similar</span>
+            <span>₹{inr(PRICE)} a user a month</span>
+          </div>
+        </div>
+        <p className={s.note}>Competitor rows are our customers&apos; experience; check each on the competitor&apos;s own pages before sharing this deck widely.</p>
+      </Slide>
+
+      <Slide n={8} eyebrow="The market" title="Start with education, where we already win. Then every South Indian business that sells on calls." dark>
         <div className={s.stats}>
           <div className={s.stat}>
             <b>12.5 lakh</b>
-            <span>Indian students in higher education abroad (MEA, as of 1 Jan 2025, tabled in Parliament Dec 2025)</span>
+            <span>Indian students in higher education abroad (MEA, as of 1 Jan 2025, tabled Dec 2025)</span>
           </div>
           <div className={s.stat}>
             <b>USD 2.5 to 2.8 bn</b>
@@ -198,175 +338,82 @@ export default async function XalePitchDeck({ searchParams }: { searchParams: Pr
         </div>
         <div className={s.cols3}>
           <div className={s.card}>
-            <h3>Total market</h3>
-            <p>
-              Education teams in India and abroad that recruit students: <Fill>[count]</Fill> × <Fill>[₹ a year]</Fill> = <Fill>[₹ Cr]</Fill>
-            </p>
+            <h3>1. Education, India</h3>
+            <p>Study abroad consultancies, universities, colleges and academies: the market we already sell to.</p>
           </div>
           <div className={s.card}>
-            <h3>What we can serve</h3>
-            <p>
-              Study abroad consultancies and academies in India: <Fill>[count]</Fill> × <Fill>[₹ a year]</Fill> = <Fill>[₹ Cr]</Fill>
-            </p>
+            <h3>2. South India by language</h3>
+            <p>Tamil and Kannada next: the same product for Tamil Nadu and Karnataka, where English-only tools fall short.</p>
           </div>
           <div className={s.card}>
-            <h3>What we will win in 3 years</h3>
-            <p>
-              <Fill>[accounts]</Fill> accounts × <Fill>[₹ a year]</Fill> = <Fill>[₹ Cr ARR]</Fill>
-            </p>
+            <h3>3. Voice agents across industries</h3>
+            <p>Car showrooms, real estate, clinics, insurance and more: any business that loses leads after office hours.</p>
           </div>
         </div>
         <p className={s.note}>
-          Honest note: higher education enrolments abroad fell 5.7% in 2025 after three years of growth (1.33 million in 2024, MEA data via ICEF Monitor), and some Kerala consultancies cut back. A slower market pushes consultancies to work every lead, which is what Xale is for.
+          How big seats alone can get: 1,000 teams × 20 users × ₹{inr(PRICE)} × 12 months = ₹24 Cr a year. Higher education enrolments abroad fell 5.7% in 2025 (MEA data via ICEF Monitor); a tighter market makes every lead count, which is what Xale is for.
         </p>
       </Slide>
 
-      <Slide n={6} eyebrow="Business model" title="Software as a service, priced per team, with add-ons on top.">
-        <div className={s.cols3}>
-          <div className={s.card}>
-            <h3>Plans</h3>
-            <p>
-              <Fill>[plan names and ₹ per user a month]</Fill>
-            </p>
-          </div>
-          <div className={s.card}>
-            <h3>Per account</h3>
-            <p>
-              Average revenue <Fill>[₹ a year]</Fill> · gross margin <Fill>[%]</Fill>
-            </p>
-          </div>
-          <div className={s.card}>
-            <h3>Unit economics</h3>
-            <p>
-              Cost to win a customer <Fill>[₹]</Fill> · customer lifetime value <Fill>[₹]</Fill> · payback <Fill>[months]</Fill>
-            </p>
-          </div>
+      <Slide n={9} eyebrow="Why ₹10 Cr, why now" title="The product is built and proven. The money goes into selling it, not finding it.">
+        <div className={s.why}>
+          {[
+            ["Built lean", "Four people built the CRM, the mobile app and the AI agents. Every rupee raised goes to growth."],
+            ["Proven with big brands", "Tested since 2024 with Skymark, Sterling, Adi Group and JAIN, who pay for 200+ users."],
+            ["Wins against incumbents", "Teams left LeadSquared, Meritto and Zoho for Xale at a similar price."],
+            ["A window in voice AI", "A live Malayalam calling agent, before others localise. Speed now decides who owns the category."],
+            ["Languages open South India", "Tamil and Kannada turn one state into three, with the same product."],
+            ["A growth engine in-house", "Marketlube runs Xale's search, ads and video, so customers cost less to win."],
+          ].map(([h, p]) => (
+            <div key={h} className={s.card}>
+              <h3>{h}</h3>
+              <p>{p}</p>
+            </div>
+          ))}
         </div>
-        <p className={s.lead}>Add-ons that grow revenue per account: the AI telecaller, WhatsApp, more branches and seats, and the Android app for every counsellor.</p>
       </Slide>
 
-      <Slide n={7} eyebrow="How we grow" title="We already know how to win customers online: Marketlube is our growth team." dark>
-        <div className={s.cols3}>
-          <div className={s.card}>
-            <h3>Search and AI answers</h3>
-            <p>Location and industry pages, a public facts page and AI-crawler-ready files. Xale ranks on Google and Bing for its category today.</p>
-          </div>
-          <div className={s.card}>
-            <h3>Ads and video</h3>
-            <p>Meta lead ads for education teams, and ten short product videos made in-house.</p>
-          </div>
-          <div className={s.card}>
-            <h3>Sales and partners</h3>
-            <p>
-              Demos and onboarding by a sales team; partners in <Fill>[cities and countries]</Fill>.
-            </p>
-          </div>
-        </div>
-        <p className={s.lead}>
-          Order: Kerala first, then <Fill>[Indian cities]</Fill>, then <Fill>[countries]</Fill>.
-        </p>
-      </Slide>
-
-      <Slide n={8} eyebrow="Competition" title="Generic CRMs are too broad. Big education suites are too heavy. Xale is built for the consultancy itself.">
-        <div className={s.table}>
-          <div className={s.row}>
-            <span />
-            <b>Generic CRMs</b>
-            <b>Education suites</b>
-            <b>Xale</b>
-          </div>
-          <div className={s.row}>
-            <span>Examples</span>
-            <span>Salesforce, Zoho, HubSpot</span>
-            <span>LeadSquared, Meritto</span>
-            <span>Xale CRM</span>
-          </div>
-          <div className={s.row}>
-            <span>One deal per application</span>
-            <span>Custom build</span>
-            <span>
-              <Fill>[check]</Fill>
-            </span>
-            <span>Ready on day one</span>
-          </div>
-          <div className={s.row}>
-            <span>AI in Malayalam and English</span>
-            <span>
-              <Fill>[check]</Fill>
-            </span>
-            <span>
-              <Fill>[check]</Fill>
-            </span>
-            <span>Yes</span>
-          </div>
-          <div className={s.row}>
-            <span>Counsellor&apos;s own phone calls synced</span>
-            <span>
-              <Fill>[check]</Fill>
-            </span>
-            <span>
-              <Fill>[check]</Fill>
-            </span>
-            <span>Yes, no per-minute charges</span>
-          </div>
-          <div className={s.row}>
-            <span>Price for a 10-person team</span>
-            <span>
-              <Fill>[₹]</Fill>
-            </span>
-            <span>
-              <Fill>[₹]</Fill>
-            </span>
-            <span>
-              <Fill>[₹]</Fill>
-            </span>
-          </div>
-        </div>
-        <p className={s.note}>Check each competitor cell on their own pages before sharing this deck.</p>
-      </Slide>
-
-      <Slide n={9} eyebrow="The ask" title={<>₹10 Cr to make Xale the default CRM for education teams.</>} dark>
+      <Slide n={10} eyebrow="Use of funds (draft)" title="₹10 Cr over 24 months: teams on the ground, demand, and voice AI in more languages." dark>
         <div className={s.split}>
-          <div>
-            <h3 className={s.h3}>Use of funds (draft, for the founders to set)</h3>
-            <div className={s.bars}>
-              {[
-                ["Marketing: search, ads, video, events", 35],
-                ["Sales and customer success", 30],
-                ["Product and AI", 25],
-                ["Operations and reserve", 10],
-              ].map(([label, pct]) => (
-                <div key={label as string} className={s.bar}>
-                  <span>{label}</span>
-                  <i style={{ width: `${pct}%` }} />
-                  <b>
-                    {pct}% · ₹{((10 * (pct as number)) / 100).toFixed(1)} Cr
-                  </b>
-                </div>
-              ))}
+          <div className={s.bars}>
+            {FUNDS.map((f) => (
+              <div key={f.label} className={s.bar}>
+                <span>{f.label}</span>
+                <i style={{ width: `${(f.cr / 3) * 100}%` }} />
+                <b>₹{f.cr.toFixed(1)} Cr</b>
+              </div>
+            ))}
+            <div className={s.bar}>
+              <span>
+                <strong>Total</strong>
+              </span>
+              <b>₹{totalCr.toFixed(1)} Cr</b>
             </div>
           </div>
           <div>
-            <h3 className={s.h3}>What the money buys (18 to 24 months)</h3>
-            <ul className={s.list}>
-              <li>
-                <Fill>[paying accounts]</Fill> paying accounts and <Fill>[₹ ARR]</Fill> a year in revenue
-              </li>
-              <li>
-                Teams in <Fill>[cities and countries]</Fill>
-              </li>
-              <li>
-                <Fill>[product milestones]</Fill>
-              </li>
-            </ul>
-            <p className={s.lead}>
-              Round: <Fill>[equity offered]</Fill> at <Fill>[pre-money valuation]</Fill>, as <Fill>[CCPS or a note]</Fill>.
+            <h3 className={s.h3}>Targets (draft, at ₹{inr(PRICE)} a user a month)</h3>
+            <div className={s.table}>
+              <div className={s.row3}>
+                <b>When</b>
+                <b>Paid users</b>
+                <b>Yearly revenue from seats</b>
+              </div>
+              {TARGETS.map((t) => (
+                <div key={t.when} className={s.row3}>
+                  <span>{t.when}</span>
+                  <span>{inr(t.seats)}</span>
+                  <span>{money(t.seats * PRICE * 12)}</span>
+                </div>
+              ))}
+            </div>
+            <p className={s.note}>
+              Plus AI agent revenue: <Fill>[₹ by month 24]</Fill>. Seats only, at the list price; the founders set the final targets.
             </p>
           </div>
         </div>
       </Slide>
 
-      <Slide n={10} eyebrow="The team" title="Four partners who have built and grown software and brands from Kerala.">
+      <Slide n={11} eyebrow="The team" title="Four partners. One product. Built in Kerala since 2024.">
         <div className={s.team}>
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className={s.card}>
@@ -374,27 +421,30 @@ export default async function XalePitchDeck({ searchParams }: { searchParams: Pr
                 <Fill>[Partner {i}: name]</Fill>
               </h3>
               <p>
-                <Fill>[role, 25% today, what they own]</Fill>
+                <Fill>[role and what they own]</Fill>
               </p>
             </div>
           ))}
         </div>
-        <p className={s.lead}>Behind Xale: Marketlube, the growth partner in Calicut that runs Xale&apos;s search, ads and video.</p>
+        <p className={s.lead}>Behind Xale&apos;s growth: Marketlube, the growth partner in Calicut, runs its search, ads and video.</p>
       </Slide>
 
-      <Slide n={11} eyebrow="Thank you" title="Let us talk." dark>
+      <Slide n={12} eyebrow="The ask" title="₹10 Cr to make Xale the CRM and voice agent South India runs on." dark>
+        <p className={s.lead}>
+          Round: <Fill>[equity offered]</Fill> at <Fill>[pre-money valuation]</Fill>, as <Fill>[CCPS or a convertible note]</Fill>.
+        </p>
         <p className={s.lead}>
           <Fill>[name, phone and email for investors]</Fill>
         </p>
         <h3 className={s.h3}>Sources (read 11 Oct 2026)</h3>
         <ul className={s.sources}>
+          <li>Users by customer, price, history, switches and the AI agent: Xale&apos;s founders, 11 Oct 2026</li>
           <li>Ministry of External Affairs, Indian students abroad, tabled in Parliament, December 2025 (mea.gov.in)</li>
           <li>ICEF Monitor, &quot;The number of Indian students abroad fell in 2025&quot;, December 2025</li>
           <li>Dataintelo and MarketIntelo, education CRM market reports, 2025 estimates</li>
           <li>IMARC Group, India customer relationship management market, 2024 to 2033</li>
-          <li>Xale&apos;s users, leads, customer list and features: xale.in and marketlube.in&apos;s Xale case study, October 2026</li>
+          <li>Leads handled, features and rankings: xale.in and marketlube.in&apos;s Xale case study, October 2026</li>
         </ul>
-        <p className={s.note}>Market reports differ widely by scope; check each figure in the report itself before an investor meeting.</p>
       </Slide>
     </main>
   );

@@ -275,8 +275,7 @@
 }
 .row {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1fr;
-  min-width: 640px;
+  grid-template-columns: 0.9fr 1.2fr 1.3fr;
   border-top: 1px solid var(--line);
 }
 .row:first-child {
@@ -291,6 +290,64 @@
 .row > :last-child {
   background: rgba(60, 210, 130, 0.08);
   font-weight: 600;
+}
+
+.row3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  border-top: 1px solid var(--line);
+}
+.row3:first-child {
+  border-top: 0;
+  background: #f1f3ee;
+}
+.row3 > * {
+  padding: 12px 14px;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+.dark .table {
+  background: #141821;
+  border-color: #232836;
+}
+.dark .row,
+.dark .row3 {
+  border-top-color: #232836;
+}
+.dark .row:first-child,
+.dark .row3:first-child {
+  background: #1b202b;
+}
+
+/* AI agent use cases and the why grid */
+.uses,
+.why {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.use {
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.use h4 {
+  margin: 6px 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.use p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.useNum {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 /* use of funds */
@@ -398,6 +455,13 @@
   white-space: nowrap;
 }
 
+@media (max-width: 767px) {
+  .row > *,
+  .row3 > * {
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+}
 @media (min-width: 768px) {
   .cols3,
   .stats {
@@ -406,8 +470,12 @@
   .stats:has(> :nth-child(4)) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .team {
+  .team,
+  .uses {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .why {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (min-width: 1024px) {
@@ -419,6 +487,9 @@
   }
   .team {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .uses {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
