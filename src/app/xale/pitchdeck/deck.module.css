@@ -502,3 +502,302 @@
     break-after: page;
   }
 }
+
+/* ═══════════════ motion and finish (animated deck) ═══════════════ */
+
+.progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 60;
+  height: 3px;
+  background: linear-gradient(90deg, #3cd282, #7ee8b0);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 120ms linear;
+}
+.pager {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(11, 13, 18, 0.86);
+  color: #fff;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+}
+.pager span {
+  padding: 0 6px;
+  letter-spacing: 0.04em;
+}
+.pager button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #1f2430;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.pager button:hover:not(:disabled) {
+  background: #3cd282;
+  color: #0b0d12;
+}
+.pager button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* the cover: a slow mint glow and a floating screen */
+.cover {
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  right: -260px;
+  top: -320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(60, 210, 130, 0.28), transparent 62%);
+  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.cover .inner {
+  position: relative;
+}
+.grad {
+  background: linear-gradient(100deg, #0b0d12 30%, #12a35e 70%, #3cd282);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.coverShot {
+  animation: float 7s ease-in-out infinite;
+}
+@keyframes drift {
+  to {
+    transform: translate(-120px, 80px) scale(1.08);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* dark slides: a faint glow in a corner */
+.dark {
+  position: relative;
+  overflow: hidden;
+}
+.dark::before {
+  content: "";
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  left: -300px;
+  bottom: -360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(60, 210, 130, 0.12), transparent 65%);
+  pointer-events: none;
+}
+.dark .inner {
+  position: relative;
+}
+
+/* cards lift a little on hover */
+.card,
+.stat,
+.use,
+.person {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.card:hover,
+.stat:hover,
+.use:hover,
+.person:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -24px rgba(11, 13, 18, 0.45);
+  border-color: rgba(60, 210, 130, 0.55);
+}
+
+/* the team */
+.person {
+  padding: 22px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.person h3 {
+  margin: 14px 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.person p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #3cd282, #12a35e);
+  color: #0b0d12;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* the ask */
+.askGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.askCard {
+  padding: 26px;
+  border-radius: 20px;
+  background: #141821;
+  border: 1px solid #232836;
+}
+.askCard span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.askCard b {
+  display: block;
+  margin: 10px 0 8px;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.askCard .askName {
+  font-size: clamp(26px, 3vw, 36px);
+}
+.askCard p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #b7bfcc;
+}
+@media (min-width: 768px) {
+  .askGrid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+/* the reveal: only once the script runs (data-js), so the deck reads without it */
+.deck[data-js] .slide .eyebrow,
+.deck[data-js] .slide .title,
+.deck[data-js] .slide .cols3 > *,
+.deck[data-js] .slide .stats > *,
+.deck[data-js] .slide .uses > *,
+.deck[data-js] .slide .why > *,
+.deck[data-js] .slide .team > *,
+.deck[data-js] .slide .askGrid > *,
+.deck[data-js] .slide .list > li,
+.deck[data-js] .slide .bars > *,
+.deck[data-js] .slide .shot,
+.deck[data-js] .slide .table,
+.deck[data-js] .slide .lead,
+.deck[data-js] .slide .note,
+.deck[data-js] .slide .h3 {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.deck[data-js] .slide[data-in] .eyebrow,
+.deck[data-js] .slide[data-in] .title,
+.deck[data-js] .slide[data-in] .cols3 > *,
+.deck[data-js] .slide[data-in] .stats > *,
+.deck[data-js] .slide[data-in] .uses > *,
+.deck[data-js] .slide[data-in] .why > *,
+.deck[data-js] .slide[data-in] .team > *,
+.deck[data-js] .slide[data-in] .askGrid > *,
+.deck[data-js] .slide[data-in] .list > li,
+.deck[data-js] .slide[data-in] .bars > *,
+.deck[data-js] .slide[data-in] .shot,
+.deck[data-js] .slide[data-in] .table,
+.deck[data-js] .slide[data-in] .lead,
+.deck[data-js] .slide[data-in] .note,
+.deck[data-js] .slide[data-in] .h3 {
+  opacity: 1;
+  transform: none;
+}
+.deck[data-js] .slide[data-in] .title {
+  transition-delay: 80ms;
+}
+.deck[data-js] .slide[data-in] .shot,
+.deck[data-js] .slide[data-in] .table {
+  transition-delay: 260ms;
+}
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(1) { transition-delay: 160ms; }
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(2) { transition-delay: 230ms; }
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(3) { transition-delay: 300ms; }
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(4) { transition-delay: 370ms; }
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(5) { transition-delay: 440ms; }
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(6) { transition-delay: 510ms; }
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(7) { transition-delay: 580ms; }
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(8) { transition-delay: 650ms; }
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(9) { transition-delay: 720ms; }
+.deck[data-js] .slide[data-in] :is(.cols3, .stats, .uses, .why, .team, .askGrid, .list, .bars) > :nth-child(10) { transition-delay: 790ms; }
+.deck[data-js] .slide[data-in] .lead,
+.deck[data-js] .slide[data-in] .note {
+  transition-delay: 520ms;
+}
+
+/* the bars grow in */
+.bar i {
+  transform-origin: left;
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) 300ms;
+}
+.deck[data-js] .slide:not([data-in]) .bar i {
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover::before,
+  .coverShot {
+    animation: none;
+  }
+  .progress,
+  .bar i,
+  .card,
+  .stat,
+  .use,
+  .person {
+    transition: none;
+  }
+}
+@media print {
+  .progress,
+  .pager {
+    display: none;
+  }
+  .deck[data-js] .slide * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

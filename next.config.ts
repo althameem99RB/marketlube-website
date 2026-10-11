@@ -93,6 +93,8 @@ const nextConfig: NextConfig = {
       ...(IS_LIVE
         ? [{ source: "/:path*", missing: [{ type: "host" as const, value: CANONICAL_HOST }], headers: NOINDEX_HEADER }]
         : []),
+      // The private Xale investor deck (/xale/pitchdeck): never indexed, on every host
+      { source: "/xale/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       // Media folders: files only (the extension), never the /work or
       // /case-studies pages that share the folder names
       {
