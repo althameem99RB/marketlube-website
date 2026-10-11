@@ -941,7 +941,7 @@ function partsOf(r: Rule) {
   const who = WHO[r.group];
   const anyHour = /any hour/.test(r.when);
   const timed = /\d:\d\d/.test(r.when);
-  const ifs = [r.addOn ? `The ${r.addOn} is on` : r.group === "Workforce" || r.group === "Staff and site" ? "The person works on the project" : "The project is active", ...(outside ? [`${who[0].toUpperCase()}${who.slice(1)} agreed to WhatsApp`] : [])];
+  const ifs = [r.addOn ? (r.addOn === "Developer sales" ? "The developer sales add-on is on" : `The ${r.addOn} is on`) : r.group === "Workforce" || r.group === "Staff and site" ? "The person works on the project" : "The project is active", ...(outside ? [`${who[0].toUpperCase()}${who.slice(1)} agreed to WhatsApp`] : [])];
   return {
     when: r.when,
     ifs,

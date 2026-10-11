@@ -127,9 +127,9 @@ Put each answer in your payroll settings, not in code, and have your HR adviser 
 ## How Lintora handles this
 
 - **Attendance and wage rules (core):** supervisors mark attendance gang by gang on the site app, with photo, GPS and time, even offline. Daily rates, overtime, half days and night shifts follow the rules you set, and labour cost flows to each project.
-- **Gulf salary files (an add-on, the GCC payroll pack):** the WPS file for the UAE, Qatar and Oman, the Mudad file for Saudi Arabia, and salary files for Kuwait and Bahrain, built from approved attendance, with a reminder 3 working days before each due date. Your HR team checks the first file with your bank before go-live.
-- **Summer hours (in the GCC country pack):** each country's midday window entered every year from the ministry's notice, outdoor tasks kept out of it, a stop and restart message to supervisors, and a water and rest log per site.
-- **Gratuity and dinars (in the GCC country pack):** gratuity built up every month from a settings table your adviser fills in, a final settlement sheet, and KWD, OMR and BHD kept to three decimals.
+- **Gulf salary files (an add-on, the Gulf payroll pack):** the WPS file for the UAE, Qatar and Oman, the Mudad file for Saudi Arabia, and the salary file for Bahrain, built from approved attendance, with a reminder 3 working days before each due date. Kuwait's file is quoted until we have read its new rules. Your HR team checks the first file with your bank before go-live.
+- **Summer hours (in the Gulf payroll pack):** each country's midday window entered every year from the ministry's notice, outdoor tasks kept out of it, a stop and restart message to supervisors, and a water and rest log per site.
+- **Gratuity (in the Gulf payroll pack) and dinars (core):** gratuity built up every month from a settings table your adviser fills in, a final settlement sheet, and KWD, OMR and BHD kept to three decimals.
 - **Wage slips (core):** each worker gets a wage slip on WhatsApp. The core has English, Malayalam and Hindi; other worker languages are an add-on.
 
 No construction company runs Lintora yet: the design, the scope and the price are ready.
@@ -150,4 +150,4 @@ This guide was checked on 11 October 2026. The ministry pages would not load for
 
 We left out every fine amount, every overtime rate, Bahrain's 2026 summer dates, and every gratuity formula outside the UAE, because we could not confirm them. Each country updates these rules, so confirm them with its labour ministry and your bank before you rely on them. Treat this page as our reading only: it is not legal advice or tax advice.
 
-For the full scope, see the [Lintora proposal and its Gulf pack](/proposals/construction-erp-software). For one country in depth, see [construction software in Saudi Arabia](/blog/construction-software-saudi-arabia) or [construction software in the UAE](/blog/construction-software-uae).
+For the full scope, see the [Lintora proposal and its Gulf payroll pack](/proposals/construction-erp-software). For one country in depth, see [construction software in Saudi Arabia](/blog/construction-software-saudi-arabia) or [construction software in the UAE](/blog/construction-software-uae).

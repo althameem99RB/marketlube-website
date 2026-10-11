@@ -434,7 +434,7 @@ export const proposal: Proposal = {
         route: "/automations",
         does: [
           "Every update is a rule in four parts: When (what starts it) · If (which project or person) · Send (WhatsApp, SMS, email or an alert) · At (the timing, outside quiet hours)",
-          "A run log in plain words (“Weekly update, villa P-101: drafted Sat 31 Oct at 5:00 pm. The PM said yes at 5:12 pm. Sent 5:13 pm, read 6:02 pm.”)",
+          "A run log in plain words (“Weekly update, villa P-101: drafted Sat 24 Oct at 5:00 pm. The PM said yes at 5:12 pm. Sent 5:13 pm, read 6:02 pm.”)",
           "45 starter rules, each one on or off",
           "Today's follow-ups on the owner's home: new leads to call, dues to chase, late deliveries and open RFIs, each with one tap",
         ],

@@ -193,10 +193,10 @@ UAE vendors already sell construction ERP. FirstBit's guide for UAE contractors 
 
 ## How Lintora handles this
 
-- **UAE payroll (in the GCC country pack, an add-on):** the WPS salary file built from approved attendance, a reminder 3 working days before the 1st, end of service gratuity built up every month, and the midday window set each year, with outdoor tasks kept out of it and a stop message to supervisors.
+- **UAE payroll (in the Gulf payroll pack, an add-on):** the WPS salary file built from approved attendance, a reminder 3 working days before the 1st, end of service gratuity built up every month, and the midday window set each year, with outdoor tasks kept out of it and a stop message to supervisors.
 - **Interim bills and retention (core):** retention, advances and guarantees set per contract; each interim bill shows them line by line; guarantee expiry reminders at 30, 15 and 7 days; retention release held while snags are open.
-- **VAT and e-invoicing (in the GCC country pack):** a VAT code on each bill line, and bills handed to your own accredited provider. Lintora has no e-invoicing engine of its own, and we hold no FTA or MOHRE approval.
-- **Arabic (an add-on):** invoices in Arabic and English, checked by a native Arabic writer, and the site app in Arabic and Urdu.
+- **VAT (core) and e-invoicing (quoted):** VAT invoices in dirhams with a VAT code on each bill line are in the core. Handing bills to your own accredited provider is quoted. Lintora has no e-invoicing engine of its own, and we hold no FTA or MOHRE approval.
+- **Arabic:** each invoice and receipt in Arabic and English is in the core, checked by a native Arabic writer. Arabic screens and the site app in Arabic are an add-on, and Urdu for workers is quoted.
 - **Site cameras (core):** sound always off, privacy masks, each client sees only their own project in site hours, and every view is logged.
 
 No construction company runs Lintora yet: the design, the scope and the price are ready.
@@ -217,4 +217,4 @@ We checked these rules on 11 October 2026. That day our tools could not open the
 
 We left out every fine amount on purpose, because the sources disagree or are old. Rules change each year, so check MOHRE, the FTA and the Ministry of Finance before you act. This is our reading, not legal advice or tax advice.
 
-If you run a contracting or fit-out firm in the UAE, read the [Lintora proposal](/proposals/construction-erp-software) with its GCC country pack, our [UAE e-invoicing guide](/blog/uae-e-invoicing), or our note on [choosing between a construction ERP and a site app](/blog/construction-erp-vs-site-app).
+If you run a contracting or fit-out firm in the UAE, read the [Lintora proposal](/proposals/construction-erp-software) with its Gulf payroll pack, our [UAE e-invoicing guide](/blog/uae-e-invoicing), or our note on [choosing between a construction ERP and a site app](/blog/construction-erp-vs-site-app).

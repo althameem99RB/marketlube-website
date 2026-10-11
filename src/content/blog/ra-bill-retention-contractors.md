@@ -184,7 +184,7 @@ Lintora is the construction ERP in our proposal. These parts are in its core bui
 - **Retention, advances and guarantees:** retention owed to you with release dates for each contract; the mobilisation advance with its recovery percentage on every bill; bank guarantees with reminders 30, 15 and 7 days before expiry; a reminder when a subcontract's defects period ends, held while snags are open.
 - **India tax lines:** GST tax invoices with SAC, GSTIN and place of supply, and the e-invoice number where your turnover needs one; TDS deducted by clients, and 2% GST TDS on government contracts, tracked and reconciled. Your accountant sets every rate.
 - **Client portal:** the client sees contract value, approved changes, billed, paid and the next amount due, and gets each approved bill on WhatsApp with the PDF.
-- **Gulf VAT and Arabic (an add-on, the GCC pack):** VAT invoices for the UAE, Saudi Arabia, Oman and Bahrain, bills in Arabic, and dinars to three decimals. We connect Lintora to your accredited e-invoicing provider in the UAE, or your Fatoora solution in Saudi Arabia.
+- **Gulf VAT (core):** VAT tax invoices in your company's own currency for the UAE, Saudi Arabia, Oman and Bahrain, each invoice and receipt in Arabic and English, and dinars to three decimals. Arabic screens are an add-on. Linking Lintora to your accredited e-invoicing provider in the UAE, or your Fatoora solution in Saudi Arabia, is quoted.
 
 No construction company runs Lintora yet: the design, the scope and the price are ready.
 

@@ -13,7 +13,7 @@ industries: ["construction-interiors"]
 
 > **Quick answer:** Construction software in Saudi Arabia must bill at 15% VAT, print tax invoices in Arabic, and pass each one to a ZATCA e-invoicing solution. VAT-registered firms whose VAT revenue passed SAR 187,500 in any year from 2022 to 2025 must connect to Fatoora by 1 February 2027. It must also build the monthly Mudad wage file, keep GOSI rates in settings, and count Saudi staff the way Nitaqat counts them, through Qiwa. Plan for the summer midday work ban and your Saudi Contractors Authority membership too. Checked on 11 October 2026; not legal advice or tax advice.
 
-We are a growth partner in Calicut, and our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors and builders](/proposals/construction-erp-software). Its Gulf pack was drawn with Saudi rules in mind. This guide is for contracting firms and developers with sites in Riyadh, Jeddah, Dammam or anywhere else in the Kingdom. It covers the Saudi rules that change how you bill and how you pay people, and what to ask any vendor before you sign.
+We are a growth partner in Calicut, and our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors and builders](/proposals/construction-erp-software). Its Gulf tax invoices and its Gulf payroll pack were drawn with Saudi rules in mind. This guide is for contracting firms and developers with sites in Riyadh, Jeddah, Dammam or anywhere else in the Kingdom. It covers the Saudi rules that change how you bill and how you pay people, and what to ask any vendor before you sign.
 
 ## Why Saudi rules shape the system
 
@@ -170,8 +170,8 @@ Here is how a progress bill could be laid out. It is a made-up example with samp
 ## How Lintora handles this
 
 - **Progress bills and retention (core):** each interim bill shows work to date, earlier certified amounts, retention and advance recovery as separate lines, with release dates for retention and a register of bank guarantees that warns 30, 15 and 7 days before expiry.
-- **Saudi VAT and e-invoices (in the GCC country pack, an add-on):** 15% VAT invoices with Arabic beside English, handed to your company's own Fatoora solution. Lintora does not claim its own ZATCA engine.
-- **The Mudad file (in the GCC payroll pack, an add-on):** built from approved attendance and payroll, with a reminder three working days before it is due.
+- **Saudi VAT invoices (core) and e-invoices (quoted):** 15% VAT invoices in riyals with Arabic beside English are in the core. Handing them to your company's own Fatoora solution is quoted. Lintora does not claim its own ZATCA engine.
+- **The Mudad file (in the Gulf payroll pack, an add-on):** built from approved attendance and payroll, with a reminder three working days before it is due.
 - **The midday window (an add-on):** each Gulf country's window by season on the site calendar, with a water and rest log.
 - **Worker records and live view (core):** each worker's iqama and bank details sit behind HR roles. On Saudi projects, the client's live view stays off until your lawyer confirms it.
 
