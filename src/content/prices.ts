@@ -28,6 +28,36 @@
  * Review: REVIEW_ON, or sooner if we win more than 6 of the first 10 Gulf
  * software proposals at the floor, or no Gulf buyer questions the price in
  * 10 enquiries (IT plan §15.1, item 5).
+ *
+ * The dental proposal (11 Oct 2026, docs/research/dental-2026-10-11/plan.md
+ * §6): seven rows after it-support for Odanta, the dental clinic system we
+ * build on a ready design (dental-core, dental-branch, dental-care,
+ * dental-voice-flow, dental-arabic, dental-paylink, dental-apps), and fixed
+ * Kuwaiti dinar, Omani rial and Bahraini dinar figures (`dinar`, set by
+ * DINAR_RULE) on the rows the proposal prints in all seven markets. Only
+ * dental-core and dental-care are listed on /pricing (`listedOn`); the
+ * other five print on the proposal alone (`page`). The 21 IT rows print
+ * exactly as before.
+ *
+ * The pet care proposal (11 Oct 2026, docs/research/pets-2026-10-11/plan.md
+ * §6): seven more rows after the dental ones for Tailora, the pet care
+ * business system we build on a ready design (pets-core, pets-branch,
+ * pets-care, pets-voice-flow, pets-arabic, pets-paylink, pets-apps), on
+ * Odanta's ladder and with the same dinar figures. Every one prints on the
+ * Tailora proposal alone (`listedOn: "proposal"`) until the founder lists
+ * Tailora on /pricing (plan §11, decision W10).
+ *
+ * The construction ERP proposal (11 Oct 2026, docs/research/construction-
+ * 2026-10-11/pricing.md §7): ten more rows after the pet care ones for
+ * Lintora, the construction ERP we build on a ready design
+ * (construction-core, construction-care, construction-branch,
+ * construction-company, construction-site-view, construction-payroll-gcc,
+ * construction-arabic, construction-sales, construction-paylink,
+ * construction-apps). The core is the founder's from USD 1,500
+ * (INR 1,40,000; AED, QAR or SAR 5,500); the rest sit on Odanta's ladder or
+ * the list's own rungs, with dinar figures by DINAR_RULE. Every one prints
+ * on the Lintora proposal alone (`listedOn: "proposal"`) until the founder
+ * releases the page (pricing.md §8, PD13).
  */
 import type { ServiceSlug } from "@/content/types";
 
@@ -52,10 +82,37 @@ export type PriceId =
   | "ai-voice"
   | "care-web"
   | "care-sw"
-  | "it-support";
+  | "it-support"
+  | "dental-core"
+  | "dental-branch"
+  | "dental-care"
+  | "dental-voice-flow"
+  | "dental-arabic"
+  | "dental-paylink"
+  | "dental-apps"
+  | "pets-core"
+  | "pets-branch"
+  | "pets-care"
+  | "pets-voice-flow"
+  | "pets-arabic"
+  | "pets-paylink"
+  | "pets-apps"
+  | "construction-core"
+  | "construction-care"
+  | "construction-branch"
+  | "construction-company"
+  | "construction-site-view"
+  | "construction-payroll-gcc"
+  | "construction-arabic"
+  | "construction-sales"
+  | "construction-paylink"
+  | "construction-apps";
 
-/** The four markets a price is printed for: India in rupees, the Gulf in one figure across dirhams, Qatari riyals and Saudi riyals */
-export type Currency = "INR" | "AED" | "QAR" | "SAR";
+/**
+ * The markets a price is printed for: India in rupees; the Gulf in one figure across dirhams, Qatari riyals and
+ * Saudi riyals; Kuwait, Oman and Bahrain in their own fixed figures (`dinar`), which only an open proposal prints
+ */
+export type Currency = "INR" | "AED" | "QAR" | "SAR" | "KWD" | "OMR" | "BHD";
 
 export interface Price {
   id: PriceId;
@@ -82,10 +139,35 @@ export interface Price {
   extra?: { per: "page" | "user"; inr: number; gulf: number };
   /** Where the number comes from (editors only, never rendered) */
   source: string;
+  /** Kuwait, Oman, Bahrain: fixed figures from the Gulf value by DINAR_RULE */
+  dinar?: { kwd: number; omr: number; bhd: number };
+  /** The currencies a page prints this row in (default: INR, AED, QAR, SAR, plus the dinars when `dinar` is set) */
+  markets?: readonly Currency[];
+  /** "pricing" (default: /pricing prints it and its OfferCatalog offers it) or "proposal" (only `page` prints it) */
+  listedOn?: "pricing" | "proposal";
+  /** The open proposal that sells the row (its Offer url and the lint's allowed page) */
+  page?: string;
+  /** Care that includes hosting: pages print AT_COST_USAGE instead of AT_COST */
+  includesHosting?: true;
 }
 
 /** The source line of every price below */
 export const PRICE_SOURCE = "Marketlube IT price list, 9 Oct 2026 (pricing delegated by the founder, 8 Oct 2026)";
+
+/** The source line of the dental proposal's rows and the dinar figures (plan §6, priced 11 Oct 2026 under the same delegation) */
+export const DENTAL_PRICE_SOURCE =
+  "Odanta proposal prices, 11 Oct 2026 (docs/research/dental-2026-10-11/plan.md §6; INR 1,00,000 and the 50/50 terms are the founder's, the rest set under his pricing delegation of 8 Oct 2026)";
+
+/** The source line of the pet care proposal's rows (plan §6, 11 Oct 2026: the core and care figures and the 50/50 terms are the founder's build brief; the rest on Odanta's ladder under the same delegation) */
+export const PETS_PRICE_SOURCE =
+  "Tailora proposal prices, 11 Oct 2026 (docs/research/pets-2026-10-11/plan.md §6; INR 1,00,000, INR 2,000 a month and the 50/50 terms are the founder's build brief, the rest on Odanta's ladder under his pricing delegation of 8 Oct 2026)";
+
+/** The source line of the construction ERP rows (pricing.md, 11 Oct 2026) */
+export const CONSTRUCTION_PRICE_SOURCE =
+  "Lintora proposal prices, 11 Oct 2026 (docs/research/construction-2026-10-11/pricing.md; the core's from USD 1,500 is the founder's brief, set at FBIL's INR 96.7733 a dollar of 8 Oct 2026 and the dirham's 3.6725 peg; the rest on Odanta's ladder under his pricing delegation of 8 Oct 2026)";
+
+/** The options a row may carry beyond its figures: the line under its name, its add-on, and the open proposal's fields */
+type RowOptions = Pick<Price, "detail" | "extra" | "dinar" | "markets" | "listedOn" | "page" | "includesHosting"> & { source?: string };
 
 /** One row of the list: the Gulf figure is the same number in AED, QAR and SAR (pricing.md §0.2, rule 3) */
 function row(
@@ -97,7 +179,7 @@ function row(
   gulf: number,
   unit: Price["unit"],
   timeline: string,
-  { detail, extra }: Pick<Price, "detail" | "extra"> = {},
+  { detail, extra, dinar, markets, listedOn, page, includesHosting, source }: RowOptions = {},
 ): Price {
   return {
     id,
@@ -109,9 +191,25 @@ function row(
     unit,
     timeline,
     ...(extra ? { extra } : {}),
-    source: PRICE_SOURCE,
+    source: source ?? PRICE_SOURCE,
+    ...(dinar ? { dinar } : {}),
+    ...(markets ? { markets } : {}),
+    ...(listedOn ? { listedOn } : {}),
+    ...(page ? { page } : {}),
+    ...(includesHosting ? { includesHosting } : {}),
   };
 }
+
+/** The open proposal that sells the dental rows (each row's `page`) */
+const ODANTA = "/proposals/dental-clinic-management-software";
+/** The open proposal that sells the pet care rows (each row's `page`) */
+const TAILORA = "/proposals/pet-care-management-software";
+/** The open proposal that sells the construction rows (each row's `page`; seo.md §5.1) */
+const CONSTRUCTION = "/proposals/construction-erp-software";
+/** Every market: India, the three Gulf currencies of one figure, and the three dinar and rial figures */
+const SEVEN = ["INR", "AED", "QAR", "SAR", "KWD", "OMR", "BHD"] as const;
+/** The six Gulf markets (a row never printed in rupees: Arabic, for Gulf clinics only) */
+const GULF6 = ["AED", "QAR", "SAR", "KWD", "OMR", "BHD"] as const;
 
 /** The price list, in /pricing's order (IT plan §17.2; 21 "from" prices) */
 export const prices: readonly Price[] = [
@@ -171,13 +269,19 @@ export const prices: readonly Price[] = [
   row("ai-workflow", "ai-automation", "Logged workflow", "a logged workflow (one trigger, two or three actions)", 25000, 1500, "once", "1 to 2 weeks", {
     detail: "One trigger, two or three actions",
   }),
+  // the dinar and rial figures (here and on ai-whatsapp, ai-assistant, ai-voice and care-sw) print only on the dental
+  // proposal (11 Oct 2026, plan §6.1, DINAR_RULE); /pricing and the service pages print the four currencies as before
   row("ai-step", "ai-automation", "Workflow with an AI step", "a workflow with an AI step and an approval screen", 50000, 2500, "once", "2 to 4 weeks", {
     detail: "With an approval screen",
+    dinar: { kwd: 200, omr: 250, bhd: 250 },
   }),
   row("ai-whatsapp", "ai-automation", "WhatsApp chatbot", "a WhatsApp chatbot on the official API, with hand-over to a person", 50000, 4000, "once", "2 to 3 weeks", {
     detail: "On the official API, with hand-over to a person",
+    dinar: { kwd: 330, omr: 400, bhd: 400 },
   }),
-  row("ai-assistant", "ai-automation", "Assistant on your own data", "an assistant that answers from your own data", 150000, 8000, "once", "4 to 6 weeks"),
+  row("ai-assistant", "ai-automation", "Assistant on your own data", "an assistant that answers from your own data", 150000, 8000, "once", "4 to 6 weeks", {
+    dinar: { kwd: 650, omr: 800, bhd: 800 },
+  }),
   // Critic (proof 11): the scope names one call flow in one language
   row(
     "ai-voice",
@@ -188,7 +292,7 @@ export const prices: readonly Price[] = [
     10000,
     "once",
     "4 to 6 weeks, then a 30-day pilot",
-    { detail: "One call flow in English or Malayalam, on your existing telephony" },
+    { detail: "One call flow in English or Malayalam, on your existing telephony", dinar: { kwd: 800, omr: 1000, bhd: 1000 } },
   ),
   row("care-web", "web-development", "Website care plan", "the website care plan, billed yearly", 3000, 500, "month", "starts within a week", {
     detail: "Billed yearly",
@@ -205,12 +309,338 @@ export const prices: readonly Price[] = [
     500,
     "month",
     "from launch",
-    { detail: "On larger builds, typically 15 to 20% of the build a year" },
+    { detail: "On larger builds, typically 15 to 20% of the build a year", dinar: { kwd: 40, omr: 50, bhd: 50 } },
   ),
   row("it-support", "it-support", "IT support", "IT support for up to 10 users, remote first", 8000, 800, "month", "starts within a week", {
     detail: "Up to 10 users, remote first",
     extra: { per: "user", inr: 600, gulf: 60 },
   }),
+
+  /* the dental proposal, Odanta (11 Oct 2026, plan §6.7): in /pricing's order; only dental-core and dental-care are
+     listed on /pricing, the other five print on the proposal alone. Insurance e-claims and the country packs are
+     quoted, so they have no row (the review, C25) */
+  row(
+    "dental-core",
+    "custom-software-development",
+    "Odanta Core",
+    "a dental clinic system on our ready design: one branch, the phone and desktop apps, 3 months of hosting",
+    100000,
+    5000,
+    "once",
+    "within 6 weeks",
+    {
+      detail: "One branch, on our ready design",
+      dinar: { kwd: 400, omr: 500, bhd: 500 },
+      markets: SEVEN,
+      listedOn: "pricing",
+      page: ODANTA,
+      source: DENTAL_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "dental-branch",
+    "custom-software-development",
+    "Odanta: each further branch",
+    "each further branch: its chairs, dentists, prices, stock and bill numbers, one patient record",
+    25000,
+    1500,
+    "once",
+    "about 1 week",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: ODANTA, source: DENTAL_PRICE_SOURCE },
+  ),
+  row(
+    "dental-care",
+    "custom-software-development",
+    "Odanta care with hosting",
+    "care and hosting for one clinic: hosting in your country's region, daily backups of data and files, security updates and fixes; file storage above the quoted allowance at cost",
+    2000,
+    500,
+    "month",
+    "from month 4",
+    {
+      detail: "Hosting included, one clinic",
+      dinar: { kwd: 40, omr: 50, bhd: 50 },
+      markets: SEVEN,
+      listedOn: "pricing",
+      page: ODANTA,
+      includesHosting: true,
+      source: DENTAL_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "dental-voice-flow",
+    "ai-automation",
+    "Odanta Voice: each further call flow",
+    "each further call flow (confirmations, next sittings and recalls, balances, after-surgery check-ins), in the first flow's language",
+    50000,
+    2500,
+    "once",
+    "1 to 2 weeks each",
+    { dinar: { kwd: 200, omr: 250, bhd: 250 }, markets: SEVEN, listedOn: "proposal", page: ODANTA, source: DENTAL_PRICE_SOURCE },
+  ),
+  // its rupee figure is never printed (Arabic is for Gulf clinics; quoted on request in India): GULF6
+  row(
+    "dental-arabic",
+    "custom-software-development",
+    "Odanta in Arabic",
+    "Arabic for staff and patients: right-to-left screens, Arabic and English prescriptions, bills and consent forms, with a native Arabic writer",
+    100000,
+    5000,
+    "once",
+    "3 to 4 weeks",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: GULF6, listedOn: "proposal", page: ODANTA, source: DENTAL_PRICE_SOURCE },
+  ),
+  row(
+    "dental-paylink",
+    "custom-software-development",
+    "Online payments",
+    "pay links and online payments through one licensed gateway (UPI and cards in India, KNET in Kuwait, cards in the Gulf)",
+    25000,
+    1500,
+    "once",
+    "1 to 2 weeks",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: ODANTA, source: DENTAL_PRICE_SOURCE },
+  ),
+  row(
+    "dental-apps",
+    "app-development",
+    "Patient app in the stores",
+    "the same patient app in the App Store and Google Play, from the clinic's own developer accounts, with notifications",
+    100000,
+    5000,
+    "once",
+    "3 to 5 weeks, with store review",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: SEVEN, listedOn: "proposal", page: ODANTA, source: DENTAL_PRICE_SOURCE },
+  ),
+
+  /* the pet care proposal, Tailora (11 Oct 2026, docs/research/pets-2026-10-11/plan.md §6): Odanta's ladder, every row
+     printed on the Tailora proposal alone (`listedOn: "proposal"`) until the founder lists it on /pricing (W10). The
+     country packs, insurance and lab connections are quoted, so they have no row */
+  row(
+    "pets-core",
+    "custom-software-development",
+    "Tailora Core",
+    "a pet care business system on our ready design: one branch, the staff web app and the pet parent app, 3 months of hosting",
+    100000,
+    5000,
+    "once",
+    "within 6 weeks",
+    {
+      detail: "One branch, on our ready design",
+      dinar: { kwd: 400, omr: 500, bhd: 500 },
+      markets: SEVEN,
+      listedOn: "proposal",
+      page: TAILORA,
+      source: PETS_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "pets-branch",
+    "custom-software-development",
+    "Tailora: each further branch",
+    "each further branch: its rooms, kennels, staff, prices, stock and bill numbers, with one record for each pet",
+    25000,
+    1500,
+    "once",
+    "about 1 week",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+  row(
+    "pets-care",
+    "custom-software-development",
+    "Tailora care with hosting",
+    "care and hosting for one pet care business: hosting in your country's region, daily backups of data and photos, security updates and fixes; storage above the quoted allowance at cost",
+    2000,
+    500,
+    "month",
+    "from month 4",
+    {
+      detail: "Hosting included, one business",
+      dinar: { kwd: 40, omr: 50, bhd: 50 },
+      markets: SEVEN,
+      listedOn: "proposal",
+      page: TAILORA,
+      includesHosting: true,
+      source: PETS_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "pets-voice-flow",
+    "ai-automation",
+    "Tailora Voice: each further call flow",
+    "each further call flow (visit confirmations, vaccine reminders, grooming rebooking, boarding pickups, after-surgery check-ins), in the first flow's language",
+    50000,
+    2500,
+    "once",
+    "1 to 2 weeks each",
+    { dinar: { kwd: 200, omr: 250, bhd: 250 }, markets: SEVEN, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+  // its rupee figure is never printed (Arabic is for Gulf businesses; quoted on request in India): GULF6
+  row(
+    "pets-arabic",
+    "custom-software-development",
+    "Tailora in Arabic",
+    "Arabic for staff and pet parents: right-to-left screens, Arabic and English bills, vaccine cards and consent forms, with a native Arabic writer",
+    100000,
+    5000,
+    "once",
+    "3 to 4 weeks",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: GULF6, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+  row(
+    "pets-paylink",
+    "custom-software-development",
+    "Tailora online payments",
+    "pay links, boarding deposits and online payments through one licensed gateway (UPI and cards in India, KNET in Kuwait, cards in the Gulf)",
+    25000,
+    1500,
+    "once",
+    "1 to 2 weeks",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+  row(
+    "pets-apps",
+    "app-development",
+    "Pet parent app in the stores",
+    "the same pet parent app in the App Store and Google Play, from the business's own developer accounts, with notifications",
+    100000,
+    5000,
+    "once",
+    "3 to 5 weeks, with store review",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: SEVEN, listedOn: "proposal", page: TAILORA, source: PETS_PRICE_SOURCE },
+  ),
+
+  /* the construction ERP proposal, Lintora (11 Oct 2026, docs/research/construction-2026-10-11/pricing.md §7): the core
+     is the founder's from USD 1,500, the rest on Odanta's ladder or the list's rungs; every row printed on the Lintora
+     proposal alone (`listedOn: "proposal"`) until the founder releases the page (PD13). The e-invoicing connections,
+     Kuwait's payroll file and hosting inside a Gulf country are quoted, so they have no row */
+  row(
+    "construction-core",
+    "erp-development",
+    "Lintora Core",
+    "a construction ERP on our ready design: one company and office, any number of projects, sites and users, the staff, site and client web apps, live view at one site, 3 months of hosting",
+    140000,
+    5500,
+    "once",
+    "within 8 weeks",
+    {
+      detail: "One company, on our ready design",
+      dinar: { kwd: 450, omr: 550, bhd: 550 },
+      markets: SEVEN,
+      listedOn: "proposal",
+      page: CONSTRUCTION,
+      source: CONSTRUCTION_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "construction-care",
+    "erp-development",
+    "Lintora care with hosting",
+    "care and hosting for one company: hosting in your country's region, daily backups of data and files, security updates and fixes, live view at one site; storage above the quoted allowance at cost",
+    3000,
+    500,
+    "month",
+    "from month 4",
+    {
+      detail: "Hosting included, one company",
+      dinar: { kwd: 40, omr: 50, bhd: 50 },
+      markets: SEVEN,
+      listedOn: "proposal",
+      page: CONSTRUCTION,
+      includesHosting: true,
+      source: CONSTRUCTION_PRICE_SOURCE,
+    },
+  ),
+  row(
+    "construction-branch",
+    "erp-development",
+    "Lintora: each further branch",
+    "each further branch or region: its number series, stores, bank accounts, staff and reports, with one view across branches",
+    25000,
+    1500,
+    "once",
+    "about 1 week",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-company",
+    "erp-development",
+    "Lintora: each further company",
+    "each further company in your group: its own books, tax numbers, letterheads and number series, with shared lists and one login",
+    50000,
+    2500,
+    "once",
+    "1 to 2 weeks",
+    { dinar: { kwd: 200, omr: 250, bhd: 250 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-site-view",
+    "erp-development",
+    "Live site view: each further site",
+    "live view from the site's own cameras for each further active site: on demand, snapshots, time-lapse and a viewing log, up to 8 cameras on one recorder; the relay box at cost",
+    1000,
+    250,
+    "month",
+    "from the month the site connects",
+    { dinar: { kwd: 20, omr: 25, bhd: 25 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  // its rupee figure is never printed (Gulf payroll only; India's statutory payroll is in the core): GULF6
+  row(
+    "construction-payroll-gcc",
+    "erp-development",
+    "Gulf payroll pack, one country",
+    "one Gulf country's payroll: its wage protection salary file, end of service gratuity, leave salary, air tickets and the summer midday window in attendance",
+    100000,
+    5000,
+    "once",
+    "3 to 4 weeks, with a test file at your bank",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: GULF6, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  // its rupee figure is never printed (Arabic is for Gulf companies; quoted on request in India): GULF6
+  row(
+    "construction-arabic",
+    "erp-development",
+    "Lintora in Arabic",
+    "Arabic for staff, site teams and clients: right-to-left screens, Arabic and English quotations, orders, payment certificates, statements and letters, with a native Arabic writer",
+    200000,
+    10000,
+    "once",
+    "4 to 6 weeks",
+    { dinar: { kwd: 800, omr: 1000, bhd: 1000 }, markets: GULF6, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-sales",
+    "erp-development",
+    "Developer sales",
+    "unit sales for developers: the unit grid, bookings, payment plans, demand letters after each certified stage, buyer ledger, brokers and the buyer portal; RERA reports in India",
+    200000,
+    10000,
+    "once",
+    "4 to 6 weeks",
+    { dinar: { kwd: 800, omr: 1000, bhd: 1000 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-paylink",
+    "erp-development",
+    "Lintora online payments",
+    "pay links and online payments for client bills through one licensed gateway (UPI and cards in India, KNET in Kuwait, cards in the Gulf)",
+    25000,
+    1500,
+    "once",
+    "1 to 2 weeks",
+    { dinar: { kwd: 120, omr: 150, bhd: 150 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
+  row(
+    "construction-apps",
+    "app-development",
+    "Client app in the stores",
+    "the same client app in the App Store and Google Play, from the company's own developer accounts, with notifications",
+    100000,
+    5000,
+    "once",
+    "3 to 5 weeks, with store review",
+    { dinar: { kwd: 400, omr: 500, bhd: 500 }, markets: SEVEN, listedOn: "proposal", page: CONSTRUCTION, source: CONSTRUCTION_PRICE_SOURCE },
+  ),
 ];
 
 export function getPrice(id: PriceId): Price {
@@ -221,6 +651,9 @@ export function getPrice(id: PriceId): Price {
 
 /** Every price id, for the lint and the tests */
 export const PRICE_IDS: readonly PriceId[] = prices.map((p) => p.id);
+
+/** The rows /pricing prints and its OfferCatalog offers (every row but those only an open proposal prints) */
+export const listedPrices: readonly Price[] = prices.filter((p) => p.listedOn !== "proposal");
 
 /** A service's prices, in the list's order */
 export const pricesFor = (service: ServiceSlug): Price[] => prices.filter((p) => p.service === service);
@@ -272,3 +705,30 @@ export const SAR_EINVOICE_NOTE =
 /** The one Gulf sentence under /pricing's first table (Critic, proof 12 and SEO 4) */
 export const GULF_PRICE_NOTE =
   "Gulf prices are fixed figures set for Gulf projects, the same number in dirhams, Qatari riyals and Saudi riyals, never a live conversion of the rupee price. Your quote lists what the project includes, such as meetings in UAE hours, the payment gateways it needs and the VAT fields on its invoices.";
+
+/* ———————————————— the dental proposal's lines (11 Oct 2026, plan §6.1, §6.4, §6.7) ———————————————— */
+
+/**
+ * How every dinar and rial figure is set (plan §6.1; a unit test, scripts/it-services.test.mjs, reproduces each
+ * one from its AED figure): the AED figure's dollar value (AED / 3.6725, the dirham's peg) at each currency's
+ * rate to the dollar, rounded down to the first of `steps` that lands within `maxBelow` (5%) of the exact value:
+ *   exact = (aed / 3.6725) * usdPegs[c]; for step of [50, 10, 5]: v = floor(exact / step) * step; if (v >= exact * 0.95) return v
+ * Fixed figures, never a live conversion: re-set only at the price review (REVIEW_ON).
+ * kwd: the Central Bank of Kuwait's rate, 308.150 fils (KWD 0.308150) to the US dollar, "Exchange Rates, Updated:
+ * Thu 08.10.2026" on cbk.gov.kw's home page, read on 11 Oct 2026 (the build day). At 0.305 to 0.309 every printed
+ * KWD figure holds (core KWD 400); at 0.310 the core would become KWD 420. OMR and BHD are pegged (0.3845, 0.376).
+ */
+export const DINAR_RULE = {
+  set: "2026-10-11",
+  usdPegs: { omr: 0.3845, bhd: 0.376, kwd: 0.30815 },
+  steps: [50, 10, 5],
+  maxBelow: 0.05,
+} as const;
+
+/** Beside an open proposal's seven-market table (plan §6.1 item 4): never "the price depends on your country" */
+export const GULF_DINAR_NOTE =
+  "Gulf prices are fixed figures set for Gulf projects, never a live conversion of the rupee price: one value across the Gulf, the same number in dirhams, Qatari riyals and Saudi riyals, and its own figure in Kuwaiti dinars, Omani rials and Bahraini dinars.";
+
+/** Where care includes hosting (`includesHosting`, Odanta's care): usage only, in place of AT_COST (plan §6.4, site.md S4) */
+export const AT_COST_USAGE =
+  "Meta's message fees, SMS and email fees, call minutes, AI model usage and payment gateway fees are billed at cost, in your name.";

@@ -1,0 +1,1229 @@
+/*
+ * Layout for Lintora's delivery screens (screens-projects.tsx): Project and schedule, and Team boards. Every length
+ * is in design pixels (var(--cku)); colours are the kit's tokens (kit.module.css). Layout only, plus the few marks
+ * the kit has no primitive for (the Gantt's overlay, the stage-bill diamonds and their pop-up, the drawn photos,
+ * the boards' list and calendar).
+ */
+
+/* ———————————————— shared ———————————————— */
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 5);
+  height: calc(var(--cku) * 28);
+  padding: 0 calc(var(--cku) * 11);
+  border-radius: var(--r-chip);
+  background: var(--card);
+  box-shadow: inset 0 0 0 var(--hair) var(--line-2);
+  color: var(--ink-2);
+  font-size: calc(var(--cku) * 12);
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+button.filter:hover {
+  background: var(--paper);
+}
+.filterOn,
+button.filterOn:hover {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* ═══════════════════════════════ schedule ═══════════════════════════════ */
+
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 10);
+  margin-right: calc(var(--cku) * 4);
+}
+.ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 8);
+  height: calc(var(--cku) * 28);
+  padding: 0 calc(var(--cku) * 11) 0 calc(var(--cku) * 5);
+  border-radius: var(--r-chip);
+  background: var(--card);
+  box-shadow: inset 0 0 0 var(--hair) var(--line-2);
+  font-size: calc(var(--cku) * 12);
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sched {
+  display: grid;
+  grid-template-rows: calc(var(--cku) * 458) minmax(0, 1fr);
+  gap: calc(var(--cku) * 12);
+  height: 100%;
+}
+.ganttCard {
+  padding-bottom: calc(var(--cku) * 14);
+}
+.gHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 16);
+  height: calc(var(--cku) * 40);
+  margin-bottom: calc(var(--cku) * 8);
+}
+
+/* the four figures over the chart */
+.kpis {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--cku) * 2);
+  padding: 0 calc(var(--cku) * 18);
+  box-shadow: inset var(--hair) 0 0 var(--line);
+  white-space: nowrap;
+}
+.kpi:first-child {
+  padding-left: 0;
+  box-shadow: none;
+}
+.kpi b {
+  font-size: calc(var(--cku) * 19);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.kpi > span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 5);
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-2);
+}
+.kpiTone {
+  color: var(--tone-ink) !important;
+  font-weight: 600;
+}
+.kpiTone i {
+  width: calc(var(--cku) * 7);
+  height: calc(var(--cku) * 7);
+  border-radius: 50%;
+  background: var(--tone-dot);
+  flex: none;
+}
+
+/* the chart's key: two right-aligned rows */
+.key {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--cku) * 7);
+  flex: none;
+}
+.key > div {
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+
+.chart {
+  position: relative;
+  flex: none;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.todayBox {
+  position: absolute;
+  top: 0;
+  border-radius: calc(var(--cku) * 6);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* a stage bill on its task: the diamond and its tag */
+.pay {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 2);
+  height: calc(var(--cku) * 20);
+  border-radius: calc(var(--cku) * 6);
+  z-index: 2;
+}
+.dia {
+  display: grid;
+  place-items: center;
+  width: calc(var(--cku) * 18);
+  height: calc(var(--cku) * 18);
+  border-radius: calc(var(--cku) * 5);
+  flex: none;
+}
+button.dia:hover {
+  background: rgb(36 87 214 / 0.1);
+}
+.diaOn {
+  box-shadow: 0 0 0 calc(var(--cku) * 2) var(--blueprint);
+  background: var(--card);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--cku) * 19);
+  padding: 0 calc(var(--cku) * 6);
+  border-radius: calc(var(--cku) * 5);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.tagDue {
+  background: var(--amber-t);
+  color: #7a4b00;
+  box-shadow: inset 0 0 0 var(--hair) rgb(201 138 0 / 0.35);
+}
+.tagNext {
+  background: var(--blue-t);
+  color: #1b4fb8;
+  box-shadow: inset 0 0 0 var(--hair) rgb(36 87 214 / 0.25);
+}
+
+/* the bar the PM drags */
+.handle,
+.handleStill {
+  position: absolute;
+  border-radius: calc(var(--cku) * 6);
+  z-index: 2;
+}
+.handle {
+  cursor: grab;
+  touch-action: none;
+  transition: box-shadow 160ms ease, background-color 160ms ease;
+}
+.handle:hover,
+.handle:focus-visible {
+  background: rgb(36 87 214 / 0.08);
+  box-shadow: inset 0 0 0 calc(var(--cku) * 1.5) var(--blueprint);
+}
+.handleOn {
+  cursor: grabbing;
+  background: rgb(36 87 214 / 0.1);
+  box-shadow: inset 0 0 0 calc(var(--cku) * 1.5) var(--blueprint);
+}
+.grip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 3);
+  height: calc(var(--cku) * 20);
+  padding: 0 calc(var(--cku) * 7) 0 calc(var(--cku) * 5);
+  border-radius: calc(var(--cku) * 6);
+  background: var(--blue-t);
+  color: #1b4fb8;
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+.grip svg {
+  width: calc(var(--cku) * 13);
+  height: calc(var(--cku) * 13);
+}
+
+/* what the move did */
+.note {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--cku) * 12);
+  padding: calc(var(--cku) * 12) calc(var(--cku) * 14);
+  border-radius: var(--r-tile);
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+  z-index: 3;
+}
+.noteIcon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--cku) * 30);
+  height: calc(var(--cku) * 30);
+  border-radius: calc(var(--cku) * 9);
+  background: var(--blue-t);
+  color: var(--blueprint);
+  flex: none;
+}
+.noteIcon svg {
+  width: calc(var(--cku) * 16);
+  height: calc(var(--cku) * 16);
+}
+.noteText {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 3);
+  min-width: 0;
+  flex: 1;
+}
+.noteText b {
+  font-size: calc(var(--cku) * 12.5);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.noteText > span {
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+}
+.noteActs {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 8);
+  margin-top: calc(var(--cku) * 7);
+}
+.critNote {
+  position: absolute;
+  left: calc(var(--cku) * 220);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 6);
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+}
+.critNote svg {
+  width: calc(var(--cku) * 14);
+  height: calc(var(--cku) * 14);
+  color: var(--blueprint);
+}
+
+/* a stage bill's pop-up, and the click-away layer under it */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.pop {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 10);
+  padding: calc(var(--cku) * 12) calc(var(--cku) * 14) calc(var(--cku) * 12);
+  border-radius: var(--r-tile);
+  background: var(--card);
+  box-shadow: var(--shadow-lift), var(--float);
+  z-index: 4;
+}
+.pop:focus {
+  outline: none;
+}
+.popHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 8);
+}
+.popKicker {
+  font-size: calc(var(--cku) * 11);
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.popTitle {
+  margin-top: calc(var(--cku) * 1);
+  font-size: calc(var(--cku) * 14);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.popFig {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--cku) * 6);
+}
+.popFig b {
+  font-size: calc(var(--cku) * 20);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.popFig > span {
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+}
+.popFig > span:last-child {
+  align-self: center;
+}
+.popRows {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--hair) solid var(--line);
+  margin: 0;
+}
+.popRows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 10);
+  padding: calc(var(--cku) * 5) 0;
+  border-bottom: var(--hair) solid var(--line);
+  font-size: calc(var(--cku) * 11.5);
+}
+.popRows > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.popRows dt {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.popRows dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.popRows dd b {
+  font-weight: 600;
+}
+
+/* the cards under the Gantt */
+.bottom {
+  display: grid;
+  grid-template-columns: calc(var(--cku) * 344) calc(var(--cku) * 320) minmax(0, 1fr);
+  gap: calc(var(--cku) * 12);
+  min-height: 0;
+}
+.cardNote {
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-3);
+  white-space: nowrap;
+  padding-top: calc(var(--cku) * 2);
+}
+
+.health {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 5);
+}
+.hRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 10);
+  width: 100%;
+  height: calc(var(--cku) * 38);
+  padding: 0 calc(var(--cku) * 11);
+  border-radius: var(--r-ctl);
+  background: var(--tone-bg);
+  text-align: left;
+}
+.hLive {
+  cursor: pointer;
+  transition: box-shadow 160ms ease;
+}
+.hLive:hover {
+  box-shadow: inset 0 0 0 calc(var(--cku) * 1.2) var(--tone-dot);
+}
+.hLeft,
+.hRight {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 1);
+  min-width: 0;
+}
+.hRight {
+  align-items: flex-end;
+  text-align: right;
+}
+.hLabel {
+  font-size: calc(var(--cku) * 12);
+  font-weight: 600;
+  color: var(--ink);
+}
+.hWord {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 5);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  color: var(--tone-ink);
+  white-space: nowrap;
+}
+.hWord i {
+  width: calc(var(--cku) * 7);
+  height: calc(var(--cku) * 7);
+  border-radius: 50%;
+  background: var(--tone-dot);
+  flex: none;
+}
+.hRight b {
+  font-size: calc(var(--cku) * 13.5);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hRight span {
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.delays {
+  display: flex;
+  flex-direction: column;
+}
+.delays li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 8);
+  height: calc(var(--cku) * 24);
+  font-size: calc(var(--cku) * 12);
+}
+.delays li svg {
+  width: calc(var(--cku) * 15);
+  height: calc(var(--cku) * 15);
+  color: var(--ink-3);
+}
+.delays b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dLine {
+  flex: 1;
+  height: 0;
+  border-top: var(--hair) dashed var(--line-2);
+}
+.risk {
+  display: flex;
+  gap: calc(var(--cku) * 8);
+  margin-top: calc(var(--cku) * 8);
+  padding: calc(var(--cku) * 8) calc(var(--cku) * 10);
+  border-radius: var(--r-ctl);
+  background: var(--amber-t);
+  color: #5c3a00;
+  font-size: calc(var(--cku) * 11);
+  line-height: 1.4;
+}
+.risk svg {
+  width: calc(var(--cku) * 14);
+  height: calc(var(--cku) * 14);
+  margin-top: calc(var(--cku) * 1);
+  color: #c98a00;
+  flex: none;
+}
+.risk b {
+  font-weight: 600;
+  color: #7a4b00;
+}
+
+.look {
+  display: flex;
+  flex-direction: column;
+}
+.look li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 10);
+  height: calc(var(--cku) * 38);
+  border-bottom: var(--hair) solid var(--line);
+  min-width: 0;
+}
+.look li:first-child {
+  margin-top: calc(var(--cku) * -4);
+}
+.look li:last-child {
+  border-bottom: 0;
+}
+.lookText {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 1);
+  min-width: 0;
+}
+.lookText b {
+  font-size: calc(var(--cku) * 12);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lookText span {
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lookIcon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--cku) * 28);
+  height: calc(var(--cku) * 28);
+  border-radius: calc(var(--cku) * 8);
+  background: var(--slate-t);
+  color: var(--ink-2);
+  flex: none;
+}
+.lookIcon svg {
+  width: calc(var(--cku) * 14);
+  height: calc(var(--cku) * 14);
+}
+
+/* ═══════════════════════════════ boards ═══════════════════════════════ */
+
+.boards {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 12);
+  height: 100%;
+}
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 16);
+  flex: none;
+}
+.toolbar > :first-child {
+  flex: 1;
+}
+.toolRight {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 14);
+  height: calc(var(--cku) * 34);
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+  box-shadow: inset 0 calc(var(--cku) * -1) 0 var(--line);
+  padding-left: calc(var(--cku) * 16);
+  margin-left: calc(var(--cku) * -16);
+}
+.sep {
+  width: var(--hair);
+  height: calc(var(--cku) * 18);
+  background: var(--line-2);
+}
+.lead {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 7);
+  white-space: nowrap;
+}
+.lead b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.board {
+  position: relative;
+  display: grid;
+  gap: calc(var(--cku) * 10);
+  flex: 1;
+  min-height: 0;
+}
+.col {
+  min-height: 0;
+}
+.colNo {
+  box-shadow: inset 0 0 0 calc(var(--cku) * 1.5) #c98a00;
+  background: var(--amber-t);
+}
+.colOpen > div:last-child {
+  flex: 1 1 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin: 0 calc(var(--cku) * -6);
+  padding: 0 calc(var(--cku) * 6) calc(var(--cku) * 6);
+}
+.cw {
+  position: relative;
+  border-radius: var(--r-tile);
+  flex: none;
+}
+.cwLive {
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.cwLift {
+  z-index: 20;
+  pointer-events: none;
+  cursor: grabbing;
+}
+.cwFresh {
+  animation: arrive 420ms var(--ease) both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--cku) * -10));
+  }
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--cku) * 5);
+  height: calc(var(--cku) * 28);
+  border-radius: var(--r-ctl);
+  border: var(--hair) dashed var(--line-2);
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 600;
+  color: var(--ink-2);
+  flex: none;
+}
+button.more:hover {
+  background: var(--card);
+  color: var(--ink);
+}
+.more svg {
+  width: calc(var(--cku) * 13);
+  height: calc(var(--cku) * 13);
+}
+.empty {
+  padding: calc(var(--cku) * 14) calc(var(--cku) * 12);
+  border-radius: var(--r-tile);
+  border: var(--hair) dashed var(--line-2);
+  font-size: calc(var(--cku) * 11.5);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.sub {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 5);
+}
+.linkLine {
+  display: flex;
+  gap: calc(var(--cku) * 5);
+  padding: calc(var(--cku) * 5) calc(var(--cku) * 7);
+  border-radius: calc(var(--cku) * 8);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: calc(var(--cku) * 11);
+  line-height: 1.4;
+}
+.linkFree {
+  background: var(--green-t);
+  color: #17683b;
+}
+.linkLine svg {
+  width: calc(var(--cku) * 12);
+  height: calc(var(--cku) * 12);
+  margin-top: calc(var(--cku) * 2);
+  flex: none;
+}
+.stamp {
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-3);
+}
+.approved {
+  display: flex;
+  gap: calc(var(--cku) * 5);
+  color: #17683b;
+  font-weight: 500;
+}
+.approved svg {
+  width: calc(var(--cku) * 13);
+  height: calc(var(--cku) * 13);
+  margin-top: calc(var(--cku) * 1);
+  flex: none;
+}
+.waits {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--cku) * 21);
+  padding: 0 calc(var(--cku) * 7);
+  border-radius: var(--r-chip);
+  background: var(--amber-t);
+  color: #7a4b00;
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+}
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 7);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+.clientRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 6);
+  width: 100%;
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.clientRow > svg {
+  width: calc(var(--cku) * 14);
+  height: calc(var(--cku) * 14);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--cku) * 4);
+}
+.photos figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 6 / 5;
+  border-radius: calc(var(--cku) * 7);
+  overflow: hidden;
+}
+.photos figcaption,
+.photoBy {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 2);
+  height: calc(var(--cku) * 15);
+  padding: 0 calc(var(--cku) * 4);
+  border-radius: calc(var(--cku) * 4);
+  background: rgb(14 23 38 / 0.78);
+  color: #ffffff;
+  font-size: calc(var(--cku) * 10.5);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.photos figcaption {
+  left: calc(var(--cku) * 3);
+  bottom: calc(var(--cku) * 3);
+}
+.photos figcaption svg {
+  width: calc(var(--cku) * 9);
+  height: calc(var(--cku) * 9);
+  color: var(--amber);
+}
+.photoBy {
+  top: calc(var(--cku) * 3);
+  right: calc(var(--cku) * 3);
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the tour's flying hand-off card */
+.fly {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 7);
+  padding: 0 calc(var(--cku) * 12);
+  border-radius: var(--r-tile);
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+  font-size: calc(var(--cku) * 12);
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 30;
+  pointer-events: none;
+}
+.fly svg {
+  width: calc(var(--cku) * 15);
+  height: calc(var(--cku) * 15);
+  color: var(--blueprint);
+  flex: none;
+}
+.fly b {
+  font-weight: 600;
+  flex: none;
+}
+.fly span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+}
+
+/* the amber box after a move the plan does not allow */
+.blockNote {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--cku) * 22);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 12);
+  width: calc(var(--cku) * 620);
+  padding: calc(var(--cku) * 12) calc(var(--cku) * 12) calc(var(--cku) * 12) calc(var(--cku) * 14);
+  border-radius: var(--r-tile);
+  background: var(--amber-t);
+  box-shadow: inset 0 0 0 var(--hair) rgb(201 138 0 / 0.4), var(--float);
+  color: #5c3a00;
+  z-index: 40;
+}
+.blockNote > div {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 2);
+  flex: 1;
+  min-width: 0;
+  font-size: calc(var(--cku) * 11.5);
+  line-height: 1.4;
+}
+.blockNote b {
+  font-size: calc(var(--cku) * 13);
+  font-weight: 600;
+  color: #7a4b00;
+}
+.blockIcon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--cku) * 32);
+  height: calc(var(--cku) * 32);
+  border-radius: calc(var(--cku) * 9);
+  background: var(--amber);
+  color: var(--ink);
+  flex: none;
+}
+.toastRule {
+  padding: calc(var(--cku) * 3) calc(var(--cku) * 6);
+  border-radius: calc(var(--cku) * 5);
+  background: rgb(255 255 255 / 0.12);
+  color: #aeb8c8;
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+}
+
+/* the board as a list */
+.listCard {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.listCode {
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+.listTitle {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--cku) * 8);
+  min-width: 0;
+}
+.listTitle b {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: none;
+  max-width: 100%;
+}
+.listTitle span {
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.listWho {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 8);
+}
+.listWork {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(var(--cku) * 8);
+  font-variant-numeric: tabular-nums;
+}
+.listWork i {
+  position: relative;
+  width: calc(var(--cku) * 48);
+  height: calc(var(--cku) * 5);
+  border-radius: 99px;
+  background: var(--slate-t);
+  overflow: hidden;
+}
+.listWork i::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  border-radius: 99px;
+  background: var(--blueprint);
+}
+
+/* the board as a calendar (three weeks from this Monday) */
+.calCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.calHead {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-bottom: var(--hair) solid var(--line);
+}
+.calHead span {
+  padding: calc(var(--cku) * 10) calc(var(--cku) * 12);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.cal {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.calDay {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 6);
+  min-width: 0;
+  padding: calc(var(--cku) * 9) calc(var(--cku) * 10);
+  box-shadow: inset calc(var(--cku) * -1) calc(var(--cku) * -1) 0 var(--line);
+}
+.calDay:nth-child(7n) {
+  box-shadow: inset 0 calc(var(--cku) * -1) 0 var(--line);
+}
+.calOff {
+  background: var(--paper);
+}
+.calPast .calNum {
+  color: var(--ink-3);
+}
+.calNum {
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 500;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.calToday {
+  background: var(--blue-t);
+}
+.calToday .calNum {
+  color: var(--blueprint);
+  font-weight: 600;
+}
+.calToday .calNum b {
+  display: inline-grid;
+  place-items: center;
+  height: calc(var(--cku) * 20);
+  padding: 0 calc(var(--cku) * 6);
+  margin-right: calc(var(--cku) * 4);
+  border-radius: calc(var(--cku) * 6);
+  background: var(--blueprint);
+  color: #ffffff;
+}
+.calItem {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 2);
+  padding: calc(var(--cku) * 6) calc(var(--cku) * 8) calc(var(--cku) * 7);
+  border-radius: var(--r-chip);
+  background: var(--card);
+  box-shadow: 0 0 0 var(--hair) var(--line-2), inset calc(var(--cku) * 3) 0 0 var(--dot);
+  font-size: calc(var(--cku) * 11);
+  line-height: 1.35;
+  min-width: 0;
+}
+.calItem b {
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+.calItem span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 500;
+  color: var(--ink);
+}
+.calFoot {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 7);
+  padding: calc(var(--cku) * 10) calc(var(--cku) * 14);
+  border-top: var(--hair) solid var(--line);
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+  flex: none;
+}
+.calFoot svg {
+  width: calc(var(--cku) * 14);
+  height: calc(var(--cku) * 14);
+  color: var(--ink-3);
+  flex: none;
+}
+
+/* the board as a Gantt (its open cards over three weeks) */
+.tlCard {
+  flex: 1;
+  min-height: 0;
+  justify-content: space-between;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.tlCard .calFoot {
+  margin: 0 calc(var(--cku) * -18);
+}
+.tl {
+  position: relative;
+  flex: none;
+}
+.tlDay {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--cku) * 15);
+  box-shadow: inset var(--hair) 0 0 var(--line);
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.tlDay b {
+  position: absolute;
+  top: calc(var(--cku) * -1);
+  left: calc(var(--cku) * 5);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tlDay i {
+  display: none;
+}
+.tlDay em {
+  font-style: normal;
+  line-height: 1.2;
+}
+.tlOff {
+  background: var(--paper);
+}
+.tlToday em {
+  color: var(--ink);
+  font-weight: 600;
+}
+.tlHeadLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: var(--hair) solid var(--line-2);
+}
+.tlNow {
+  position: absolute;
+  width: 0;
+  border-left: calc(var(--cku) * 1.3) dashed var(--ink);
+  z-index: 1;
+}
+.tlRow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: var(--hair) solid var(--line);
+}
+.tlLabel {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 1);
+  min-width: 0;
+}
+.tlLabel b {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 6);
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+  min-width: 0;
+}
+.tlLabel b i {
+  width: calc(var(--cku) * 7);
+  height: calc(var(--cku) * 7);
+  border-radius: calc(var(--cku) * 2);
+  flex: none;
+}
+.tlLabel b span {
+  font-size: calc(var(--cku) * 12);
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.tlLabel em {
+  padding-left: calc(var(--cku) * 13);
+  font-style: normal;
+  font-size: calc(var(--cku) * 11);
+  color: var(--ink-3);
+}
+.tlBar {
+  position: absolute;
+  top: 50%;
+  height: calc(var(--cku) * 16);
+  margin-top: calc(var(--cku) * -8);
+  border-radius: calc(var(--cku) * 5);
+  z-index: 2;
+}
+.tlDue,
+.tlNone {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 2;
+}
+.tlNone {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.tlBar {
+  overflow: hidden;
+}
+.tlBar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: calc(var(--cku) * 5) 0 0 calc(var(--cku) * 5);
+}
+.tlCorner {
+  position: absolute;
+  left: 0;
+  font-size: calc(var(--cku) * 11);
+  font-weight: 500;
+  color: var(--ink-3);
+}

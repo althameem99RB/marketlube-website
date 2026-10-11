@@ -1,0 +1,179 @@
+/*
+ * ConstructionScreensPrint: A4 sheets on white paper, eight sheets of two screens each. Every sheet starts a new
+ * page, is headed "Sample data", and needs about 186 x 270 mm (the proposal's print CSS fits it on an A4 page).
+ * Sizes in mm and pt; the screens inside keep their design pixels (var(--cku)). Lintora's ink, night and amber;
+ * the kicker uses the amber ink (#7A4B00), never amber words on white.
+ *
+ * The first sheet follows the section's heading and its note on the same page (proposal.css), so a sheet must fit
+ * under them: on paper (the page prints the sheets at 0.9) the heading and the note take about 37 mm of the page's
+ * 261, and a sheet of two desk screens about 220 mm. At 144 mm wide with 6 mm gaps it was 228 mm, so the first
+ * sheet did not fit, and Chrome split the note across two pages (measured 11 Oct 2026).
+ */
+
+.root {
+  color: #15181e;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media screen {
+  .root:not([data-on-screen]) {
+    display: none;
+  }
+  .root[data-on-screen] {
+    display: flex;
+    flex-direction: column;
+    gap: 12mm;
+    background: transparent;
+  }
+  .root[data-on-screen] .sheet {
+    width: 186mm;
+    min-height: 270mm;
+    padding: 8mm;
+    margin-inline: auto;
+    border-radius: 4px;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4.5mm;
+  background: #fff;
+  break-before: page;
+  page-break-before: always;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Each sheet's head: what it is, and "Sample data" as a night pill with the amber diamond */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.3mm solid #e7e4de;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+.headText {
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: #4b5260;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6mm;
+  padding: 1mm 2.6mm;
+  border-radius: 1.4mm;
+  background: #0e1726;
+  color: #fff;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.badge i {
+  width: 1.3mm;
+  height: 1.3mm;
+  background: #ffb81c;
+  transform: rotate(45deg);
+}
+
+/* ---------------- The screens ---------------- */
+
+.desk {
+  margin: 0 auto;
+  width: 140mm;
+  break-inside: avoid;
+}
+
+/* The rugged tablet: its bumpers reach a little past the frame, so it sits a touch narrower */
+.tablet {
+  margin: 0 auto;
+  width: 136mm;
+  break-inside: avoid;
+}
+
+.phoneBeside {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 12mm;
+  width: 150mm;
+  break-inside: avoid;
+}
+.phoneBox {
+  width: 48mm;
+  flex: none;
+}
+
+.cap {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+  margin-top: 2mm;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+.capBeside {
+  max-width: 78mm;
+  margin-top: 0;
+}
+.sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6mm;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7a4b00;
+}
+.sample i {
+  width: 1.3mm;
+  height: 1.3mm;
+  flex: none;
+  background: #ffb81c;
+  transform: rotate(45deg);
+}
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1mm 2mm;
+  font-size: 11pt;
+  font-weight: 600;
+  color: #15181e;
+}
+.addOn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4mm 2mm;
+  border-radius: 999px;
+  background: #ffb81c;
+  color: #15181e;
+  font-size: 7pt;
+  font-weight: 600;
+}
+.role {
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: #5b6270;
+}
+.text {
+  font-size: 9pt;
+  line-height: 1.45;
+  color: #4b5260;
+}
+.proof {
+  margin-top: 0.6mm;
+  padding-left: 2mm;
+  border-left: 0.5mm solid #dad6ce;
+  font-size: 8pt;
+  line-height: 1.45;
+  color: #5b6270;
+}

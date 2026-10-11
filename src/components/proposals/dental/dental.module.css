@@ -1,0 +1,1988 @@
+/*
+ * Odanta, the product look: flat bento cards on a pale slate ground, a
+ * floating charcoal rail, pill tabs, solid periwinkle and mint blocks with
+ * charcoal text, initials instead of photos (plan §2.5 to §2.7). Its own
+ * system, shown inside device frames on Marketlube's dark page.
+ *
+ * Scope: every token and rule sits under .odanta (a CSS Modules class), so
+ * nothing reaches marketlube.in's own styles. The one global name is the
+ * registered custom property --odpx, which nothing else on the site uses.
+ *
+ * Sizing: every length is in the design's own pixels, var(--odpx). A screen
+ * sits in a size container (the frame's screen); .odanta sets --odpx to
+ * 1/1280 of that box's width (desktop) or 1/390 (.phone), so the whole screen
+ * scales as one picture at any width, in print and in the tour, with no
+ * JavaScript and no layout shift. Nothing inside .odanta may become a size
+ * container itself. --odpx is registered as a length, so it resolves once,
+ * on .odanta, and inherits as a fixed length.
+ *
+ * This file is the base: the screen groups bring their own CSS modules
+ * (office-a.module.css and the others), sized in var(--odpx) the same way.
+ */
+
+@property --odpx {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1px;
+}
+
+/* ———————————————— Tokens: plan §2.5.6, verbatim ———————————————— */
+
+.odanta {
+  --od-periwinkle: #9BA0FC; --od-mint: #A1E79F; --od-charcoal: #2A2A2A; --od-slate: #8495AC; --od-white: #FFFFFF;
+  --od-ground: #F4F7FC; --od-card: #FFFFFF; --od-card-sunk: #F4F7FC; --od-line: #E9EFF7; --od-line-strong: #D8E2F0;
+  --od-ink: #2A2A2A; --od-ink-2: #4D5C70; --od-ink-3: #59697E; --od-link: #4F4F9F; --od-on-charcoal: #FFFFFF;
+  --od-peri-50: #F5F6FF; --od-peri-100: #EBEDFF; --od-peri-200: #DBDFFE; --od-peri-700: #4F4F9F; --od-peri-800: #3B3B7F;
+  --od-mint-50: #ECFCEC; --od-mint-100: #DCF8DB; --od-mint-200: #C1F0BF; --od-mint-700: #146E1B; --od-mint-800: #05550E;
+  --od-good-bg: #DCF8DB; --od-good-ink: #05550E; --od-good: #0EA053;
+  --od-info-bg: #EBEDFF; --od-info-ink: #3B3B7F; --od-info: #8387E1;
+  --od-warn-bg: #FFEBD4; --od-warn-ink: #603C00; --od-warn: #F5AF20;
+  --od-crit-bg: #FFE9E6; --od-crit-ink: #A91418; --od-crit: #CC3430;
+  --od-neutral-bg: #E9EFF7; --od-neutral-ink: #4D5C70; --od-neutral: #8495AC;
+  /* treatment slots: root canal, cleaning, extraction, check-up, fillings, braces, crowns */
+  --od-s1: #8387E1; --od-s2: #308A33; --od-s3: #DB6397; --od-s4: #2F9ECF; --od-s5: #C58211; --od-s6: #8048B6; --od-s7: #DA7134; --od-s-other: #9BACC4;
+  --od-r-pill: 999px; --od-r-rail: 28px; --od-r-card: 24px; --od-r-phone-button: 20px; --od-r-tile: 16px;
+  --od-gap: 20px; --od-pad: 24px;
+  --od-float: 0 12px 32px -12px rgb(42 42 42 / 0.18);
+  --od-font: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --od-font-ar: "Readex Pro", "Outfit", sans-serif;
+  --od-font-ml: "Noto Sans Malayalam", "Outfit", sans-serif;
+}
+.odanta[data-theme="dark"] {
+  --od-ground: #1C1C1C; --od-card: #2A2A2A; --od-card-sunk: #232323; --od-line: #3A3A3A; --od-line-strong: #4A4A4A;
+  --od-ink: #FFFFFF; --od-ink-2: #D8E2F0; --od-ink-3: #9BACC4; --od-link: #9BA0FC;
+  --od-good-bg: #023C07; --od-good-ink: #C1F0BF; --od-info-bg: #29285D; --od-info-ink: #DBDFFE;
+  --od-warn-bg: #442A02; --od-warn-ink: #FFDBAF; --od-crit-bg: #610106; --od-crit-ink: #FFD6D1;
+  --od-neutral-bg: #394657; --od-neutral-ink: #D8E2F0;
+  --od-s2: #51A952; --od-s6: #9763CC; --od-s7: #D36B2D; --od-s-other: #66768C;
+}
+
+/* ———————————————— Kit additions (brand.md §6.2 ramps, §6.5 chart chrome, plan §2.5.4 visit blocks) ———————————————— */
+
+.odanta {
+  --odpx: calc(100cqw / 1280);
+  /* next/font serves Outfit under its own family name (--font-outfit, set by OdantaRoot's class): it goes first */
+  --od-font: var(--font-outfit, "Outfit"), ui-sans-serif, system-ui, sans-serif;
+
+  --od-peri-300: #C8CDFE; --od-peri-400: #9BA0FC; --od-peri-500: #8387E1; --od-peri-600: #6769C0; --od-peri-900: #29285D;
+  --od-mint-300: #A1E79F; --od-mint-400: #6BC36A; --od-mint-500: #51A952; --od-mint-600: #308A33; --od-mint-900: #023C07;
+  --od-slate-50: #F4F7FC; --od-slate-100: #E9EFF7; --od-slate-200: #D8E2F0; --od-slate-300: #C3D2E7; --od-slate-400: #9BACC4;
+  --od-slate-500: #8495AC; --od-slate-600: #66768C; --od-slate-650: #59697E; --od-slate-700: #4D5C70; --od-slate-800: #394657; --od-slate-900: #27313E;
+
+  /* visit blocks: fill and ink per treatment slot (the mark is --od-sN) */
+  --od-s1-bg: #EBEDFF; --od-s1-ink: #3B3B7F;
+  --od-s2-bg: #DCF8DB; --od-s2-ink: #05550E;
+  --od-s3-bg: #FFE7EF; --od-s3-ink: #972A5F;
+  --od-s4-bg: #DCF3FF; --od-s4-ink: #036387;
+  --od-s5-bg: #FFEBD4; --od-s5-ink: #603C00;
+  --od-s6-bg: #F3EAFF; --od-s6-ink: #572A7F;
+  --od-s7-bg: #FFEADF; --od-s7-ink: #6F3004;
+  --od-s-other-bg: #E9EFF7; --od-s-other-ink: #4D5C70;
+
+  /* charts */
+  --od-chart-grid: #E9EFF7; --od-chart-axis: #C3D2E7; --od-chart-label: #59697E;
+  --od-billed: #C3D2E7; --od-collected: #8387E1;
+  --od-seq-1: #9BA0FC; --od-seq-2: #8387E1; --od-seq-3: #6769C0; --od-seq-4: #4F4F9F; --od-seq-5: #3B3B7F;
+
+  /* the tooth chart's marks (plan §2.7.3) */
+  --od-tooth-fill: #FFFFFF; --od-tooth-root: #F4F7FC; --od-tooth-line: #8495AC;
+  --od-mark-earlier: #9BACC4; --od-mark-planned: #C58211; --od-mark-progress: #9BA0FC; --od-mark-done: #A1E79F; --od-hatch: #2A2A2A;
+  --od-line-earlier: #66768C; --od-line-planned: #C58211; --od-line-progress: #6769C0; --od-line-done: #308A33;
+
+  /* surfaces the kit adds */
+  --od-rail: #2A2A2A; --od-rail-ink: #C3D2E7;
+  --od-btn: #2A2A2A; --od-on-btn: #FFFFFF;
+  --od-quiet: #E9EFF7;
+  /* the phone's header band: periwinkle-100, because periwinkle-50 (#F5F6FF) can't be told from the slate-50 ground (#F4F7FC) */
+  --od-band: #EBEDFF;
+  --od-bubble: #EBEDFF; --od-bubble-ink: #2A2A2A;
+}
+.odanta[data-theme="dark"] {
+  --od-s1-bg: #29285D; --od-s1-ink: #DBDFFE;
+  --od-s2-bg: #023C07; --od-s2-ink: #C1F0BF;
+  --od-s3-bg: #580D33; --od-s3-ink: #FFD4E3;
+  --od-s4-bg: #02354A; --od-s4-ink: #C0E8FE;
+  --od-s5-bg: #442A02; --od-s5-ink: #FFDBAF;
+  --od-s6-bg: #3C1F58; --od-s6-ink: #E9DAFD;
+  --od-s7-bg: #502001; --od-s7-ink: #FED8C5;
+  --od-s-other-bg: #394657; --od-s-other-ink: #D8E2F0;
+  --od-chart-grid: #3A3A3A; --od-chart-axis: #4A4A4A; --od-chart-label: #9BACC4;
+  --od-billed: #66768C;
+  --od-seq-1: #6769C0; --od-seq-2: #8387E1; --od-seq-3: #9BA0FC; --od-seq-4: #C8CDFE; --od-seq-5: #EBEDFF;
+  --od-tooth-fill: #2A2A2A; --od-tooth-root: #232323; --od-tooth-line: #9BACC4; --od-hatch: #FFFFFF;
+  --od-mark-earlier: #66768C;
+  --od-rail: #121212; --od-rail-ink: #C3D2E7;
+  --od-btn: #FFFFFF; --od-on-btn: #2A2A2A;
+  --od-quiet: #333333;
+  --od-band: #23233A;
+  --od-bubble: #29285D; --od-bubble-ink: #DBDFFE;
+}
+
+/* ———————————————— The root ———————————————— */
+
+.odanta {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--od-ground);
+  color: var(--od-ink);
+  font-family: var(--od-font);
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* The phone canvas: 390 design pixels wide */
+.odanta.phone {
+  --odpx: calc(100cqw / 390);
+}
+/* A board of atoms (the kit's dev page): its height follows its content */
+.odanta.board {
+  height: auto;
+  overflow: visible;
+}
+.odanta :where(p, h1, h2, h3, h4, ul, ol, li, figure, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+.odanta :where(ul, ol) {
+  list-style: none;
+}
+.odanta :where(button) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.odanta :where(button):focus-visible {
+  outline: calc(var(--odpx) * 2) solid var(--od-ink);
+  outline-offset: calc(var(--odpx) * 2);
+}
+.odanta :where(svg) {
+  flex: none;
+}
+/* Print, the tour and reduced motion: nothing moves on its own */
+.odanta[data-still] *,
+.odanta[data-still] *::before,
+.odanta[data-still] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .odanta *,
+  .odanta *::before,
+  .odanta *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Numbers: tabular in columns (the default), proportional for big standalone figures */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.prop {
+  font-variant-numeric: proportional-nums;
+}
+.muted {
+  color: var(--od-ink-3);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.ml {
+  font-family: var(--od-font-ml);
+}
+
+/* ———————————————— Treatment slots, status tones, avatar tints ———————————————— */
+
+.s1 { --slot-bg: var(--od-s1-bg); --slot-ink: var(--od-s1-ink); --slot-mark: var(--od-s1); }
+.s2 { --slot-bg: var(--od-s2-bg); --slot-ink: var(--od-s2-ink); --slot-mark: var(--od-s2); }
+.s3 { --slot-bg: var(--od-s3-bg); --slot-ink: var(--od-s3-ink); --slot-mark: var(--od-s3); }
+.s4 { --slot-bg: var(--od-s4-bg); --slot-ink: var(--od-s4-ink); --slot-mark: var(--od-s4); }
+.s5 { --slot-bg: var(--od-s5-bg); --slot-ink: var(--od-s5-ink); --slot-mark: var(--od-s5); }
+.s6 { --slot-bg: var(--od-s6-bg); --slot-ink: var(--od-s6-ink); --slot-mark: var(--od-s6); }
+.s7 { --slot-bg: var(--od-s7-bg); --slot-ink: var(--od-s7-ink); --slot-mark: var(--od-s7); }
+.sOther { --slot-bg: var(--od-s-other-bg); --slot-ink: var(--od-s-other-ink); --slot-mark: var(--od-s-other); }
+
+.tGood { --tone-bg: var(--od-good-bg); --tone-ink: var(--od-good-ink); --tone-mark: var(--od-good); }
+.tInfo { --tone-bg: var(--od-info-bg); --tone-ink: var(--od-info-ink); --tone-mark: var(--od-info); }
+.tWarning { --tone-bg: var(--od-warn-bg); --tone-ink: var(--od-warn-ink); --tone-mark: var(--od-warn); }
+.tCritical { --tone-bg: var(--od-crit-bg); --tone-ink: var(--od-crit-ink); --tone-mark: var(--od-crit); }
+.tNeutral { --tone-bg: var(--od-neutral-bg); --tone-ink: var(--od-neutral-ink); --tone-mark: var(--od-neutral); }
+
+.aPeri { background: #EBEDFF; color: #3B3B7F; }
+.aMint { background: #DCF8DB; color: #05550E; }
+.aSky { background: #DCF3FF; color: #036387; }
+.aRose { background: #FFE7EF; color: #972A5F; }
+.aAmber { background: #FFEBD4; color: #603C00; }
+.aViolet { background: #F3EAFF; color: #572A7F; }
+.aPeach { background: #FFEADF; color: #6F3004; }
+.aSlate { background: #E9EFF7; color: #4D5C70; }
+.odanta[data-theme="dark"] .aPeri { background: #29285D; color: #DBDFFE; }
+.odanta[data-theme="dark"] .aMint { background: #023C07; color: #C1F0BF; }
+.odanta[data-theme="dark"] .aSky { background: #02354A; color: #C0E8FE; }
+.odanta[data-theme="dark"] .aRose { background: #580D33; color: #FFD4E3; }
+.odanta[data-theme="dark"] .aAmber { background: #442A02; color: #FFDBAF; }
+.odanta[data-theme="dark"] .aViolet { background: #3C1F58; color: #E9DAFD; }
+.odanta[data-theme="dark"] .aPeach { background: #502001; color: #FED8C5; }
+.odanta[data-theme="dark"] .aSlate { background: #394657; color: #D8E2F0; }
+
+/* ———————————————— Desktop shell: the floating rail and the main column ———————————————— */
+
+.shell {
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 84) minmax(0, 1fr);
+  column-gap: calc(var(--odpx) * 20);
+  height: 100%;
+  padding: calc(var(--odpx) * 12);
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  padding: calc(var(--odpx) * 14) calc(var(--odpx) * 8);
+  border-radius: calc(var(--odpx) * 28);
+  background: var(--od-rail);
+  color: var(--od-rail-ink);
+}
+.railMark {
+  display: grid;
+  place-items: center;
+  width: calc(var(--odpx) * 32);
+  height: calc(var(--odpx) * 32);
+  margin-bottom: calc(var(--odpx) * 16);
+}
+.railMark svg {
+  width: 100%;
+  height: 100%;
+}
+.railList {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 4);
+  width: 100%;
+}
+.railItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--odpx) * 3);
+  padding: calc(var(--odpx) * 7) 0 calc(var(--odpx) * 6);
+  border-radius: calc(var(--odpx) * 16);
+  font-size: calc(var(--odpx) * 10.5);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--od-rail-ink);
+}
+.railItem svg {
+  width: calc(var(--odpx) * 19);
+  height: calc(var(--odpx) * 19);
+}
+.railItemOn {
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+  font-weight: 600;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: calc(var(--odpx) * 6) calc(var(--odpx) * 12) 0 0;
+}
+/* the page under the top bar: 1140 x 610 design pixels on the 1280 x 760 canvas */
+.page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ———————————————— Top bar ———————————————— */
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 12);
+  flex: none;
+  padding-bottom: calc(var(--odpx) * 16);
+}
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 10);
+  height: calc(var(--odpx) * 40);
+}
+.topSpacer {
+  flex: 1;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 9);
+  width: calc(var(--odpx) * 360);
+  height: calc(var(--odpx) * 40);
+  padding: 0 calc(var(--odpx) * 16);
+  border: calc(var(--odpx) * 1) solid var(--od-line);
+  border-radius: 999px;
+  background: var(--od-card);
+  color: var(--od-ink-3);
+  font-size: calc(var(--odpx) * 12.5);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.search svg {
+  width: calc(var(--odpx) * 16);
+  height: calc(var(--odpx) * 16);
+  color: var(--od-ink-2);
+}
+.askPill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 8);
+  height: calc(var(--odpx) * 40);
+  padding: 0 calc(var(--odpx) * 16) 0 calc(var(--odpx) * 14);
+  border-radius: 999px;
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.askPill svg {
+  width: calc(var(--odpx) * 17);
+  height: calc(var(--odpx) * 17);
+}
+.profile {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 9);
+  height: calc(var(--odpx) * 40);
+  padding: 0 calc(var(--odpx) * 14) 0 calc(var(--odpx) * 4);
+  border: calc(var(--odpx) * 1) solid var(--od-line);
+  border-radius: 999px;
+  background: var(--od-card);
+  white-space: nowrap;
+}
+.profileText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.profileName {
+  font-size: calc(var(--odpx) * 12.5);
+  font-weight: 600;
+}
+.profileRole {
+  font-size: calc(var(--odpx) * 11);
+  color: var(--od-ink-3);
+}
+.topHeadRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--odpx) * 16);
+  height: calc(var(--odpx) * 54);
+}
+.topHead {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.kicker {
+  font-size: calc(var(--odpx) * 13.5);
+  color: var(--od-ink-3);
+  line-height: 1.3;
+}
+.title {
+  font-size: calc(var(--odpx) * 28);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.titleGreet {
+  font-size: calc(var(--odpx) * 22);
+  letter-spacing: -0.015em;
+}
+.accent {
+  color: var(--od-peri-700);
+}
+.odanta[data-theme="dark"] .accent {
+  color: var(--od-periwinkle);
+}
+.sub {
+  margin-top: calc(var(--odpx) * 3);
+  font-size: calc(var(--odpx) * 12.5);
+  color: var(--od-ink-3);
+}
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 10);
+  flex: none;
+}
+.branch {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 7);
+  height: calc(var(--odpx) * 40);
+  padding: 0 calc(var(--odpx) * 14);
+  border: calc(var(--odpx) * 1) solid var(--od-line);
+  border-radius: 999px;
+  background: var(--od-card);
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.branch svg {
+  width: calc(var(--odpx) * 15);
+  height: calc(var(--odpx) * 15);
+  color: var(--od-ink-2);
+}
+
+/* "Sample data": charcoal on light screens (white on the tour's charcoal stage) */
+.sample {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+  height: calc(var(--odpx) * 28);
+  padding: 0 calc(var(--odpx) * 12) 0 calc(var(--odpx) * 10);
+  border-radius: 999px;
+  background: var(--od-btn);
+  color: var(--od-on-btn);
+  font-size: calc(var(--odpx) * 11.5);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.sampleDot {
+  width: calc(var(--odpx) * 6);
+  height: calc(var(--odpx) * 6);
+  border-radius: 50%;
+  background: var(--od-mint);
+}
+.sampleWhite {
+  background: #ffffff;
+  color: var(--od-charcoal);
+}
+.sampleWhite .sampleDot {
+  background: var(--od-charcoal);
+}
+
+/* ———————————————— Cards and tiles ———————————————— */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-radius: calc(var(--odpx) * 24);
+  background: var(--od-card);
+  color: var(--od-ink);
+}
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--odpx) * 12);
+  margin-bottom: calc(var(--odpx) * 14);
+}
+.cardTitle {
+  font-size: calc(var(--odpx) * 15);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+.cardSub {
+  margin-top: calc(var(--odpx) * 2);
+  font-size: calc(var(--odpx) * 12);
+  color: var(--od-ink-3);
+}
+/* Solid blocks carry charcoal text only (periwinkle 6.03:1, mint 9.87:1): no muted grey on them */
+.cardPeri {
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+}
+.cardMint {
+  background: var(--od-mint);
+  color: var(--od-charcoal);
+}
+.cardPeri .cardSub,
+.cardMint .cardSub {
+  color: var(--od-charcoal);
+}
+.cardSlate {
+  background: var(--od-quiet);
+}
+.cardDashed {
+  background: var(--od-card);
+  border: calc(var(--odpx) * 1.5) dashed var(--od-slate-400);
+}
+.cardHero {
+  border-radius: calc(var(--odpx) * 28);
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: calc(var(--odpx) * 14);
+  border-radius: calc(var(--odpx) * 16);
+  background: var(--od-card-sunk);
+}
+.tileWhite {
+  background: var(--od-card);
+  border: calc(var(--odpx) * 1) solid var(--od-line);
+}
+.tilePeri {
+  background: var(--od-peri-100);
+}
+.odanta[data-theme="dark"] .tilePeri {
+  background: #29285D;
+}
+.tileMint {
+  background: var(--od-mint-100);
+}
+.odanta[data-theme="dark"] .tileMint {
+  background: #023C07;
+}
+
+/* ———————————————— Chips, tags ———————————————— */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+  height: calc(var(--odpx) * 24);
+  padding: 0 calc(var(--odpx) * 10) 0 calc(var(--odpx) * 9);
+  border-radius: 999px;
+  background: var(--tone-bg, var(--od-neutral-bg));
+  color: var(--tone-ink, var(--od-neutral-ink));
+  font-size: calc(var(--odpx) * 11.5);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.chipNoDot {
+  padding: 0 calc(var(--odpx) * 10);
+}
+.chipDot {
+  width: calc(var(--odpx) * 6);
+  height: calc(var(--odpx) * 6);
+  border-radius: 50%;
+  background: var(--tone-mark, var(--od-neutral));
+  flex: none;
+}
+.chipS {
+  height: calc(var(--odpx) * 20);
+  padding: 0 calc(var(--odpx) * 8) 0 calc(var(--odpx) * 7);
+  font-size: calc(var(--odpx) * 10.5);
+  gap: calc(var(--odpx) * 5);
+}
+.chipL {
+  height: calc(var(--odpx) * 28);
+  padding: 0 calc(var(--odpx) * 12) 0 calc(var(--odpx) * 11);
+  font-size: calc(var(--odpx) * 12.5);
+}
+.chip svg {
+  width: calc(var(--odpx) * 12);
+  height: calc(var(--odpx) * 12);
+}
+/* The periwinkle "AI" tag and "Handled by Odanta Voice" */
+.aiTag {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 4);
+  height: calc(var(--odpx) * 18);
+  padding: 0 calc(var(--odpx) * 7);
+  border-radius: 999px;
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+  font-size: calc(var(--odpx) * 10);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.aiTag svg {
+  width: calc(var(--odpx) * 10);
+  height: calc(var(--odpx) * 10);
+}
+.aiTagL {
+  height: calc(var(--odpx) * 22);
+  padding: 0 calc(var(--odpx) * 9);
+  font-size: calc(var(--odpx) * 11);
+}
+.addOn {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--odpx) * 20);
+  padding: 0 calc(var(--odpx) * 8);
+  border: calc(var(--odpx) * 1) solid var(--od-peri-300);
+  border-radius: 999px;
+  background: var(--od-peri-50);
+  color: var(--od-peri-800);
+  font-size: calc(var(--odpx) * 10.5);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.odanta[data-theme="dark"] .addOn {
+  background: #29285D;
+  border-color: #3B3B7F;
+  color: #DBDFFE;
+}
+.channel {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 5);
+  height: calc(var(--odpx) * 22);
+  padding: 0 calc(var(--odpx) * 9) 0 calc(var(--odpx) * 7);
+  border: calc(var(--odpx) * 1) solid var(--od-line-strong);
+  border-radius: 999px;
+  background: var(--od-card);
+  color: var(--od-ink-2);
+  font-size: calc(var(--odpx) * 11);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.channel svg {
+  width: calc(var(--odpx) * 12);
+  height: calc(var(--odpx) * 12);
+}
+.channelAi {
+  border-color: transparent;
+  background: var(--od-mint);
+  color: var(--od-charcoal);
+}
+
+/* ———————————————— Buttons ———————————————— */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--odpx) * 7);
+  height: calc(var(--odpx) * 36);
+  padding: 0 calc(var(--odpx) * 16);
+  border: calc(var(--odpx) * 1) solid var(--od-line-strong);
+  border-radius: 999px;
+  background: var(--od-card);
+  color: var(--od-ink);
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.btn svg {
+  width: calc(var(--odpx) * 15);
+  height: calc(var(--odpx) * 15);
+}
+.btnPrimary {
+  border-color: transparent;
+  background: var(--od-btn);
+  color: var(--od-on-btn);
+}
+.btnGhost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--od-ink-2);
+}
+.btnPeri {
+  border-color: transparent;
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+}
+.btnMint {
+  border-color: transparent;
+  background: var(--od-mint);
+  color: var(--od-charcoal);
+}
+.btnWhite {
+  border-color: transparent;
+  background: #ffffff;
+  color: var(--od-charcoal);
+}
+.btnS {
+  height: calc(var(--odpx) * 30);
+  padding: 0 calc(var(--odpx) * 12);
+  font-size: calc(var(--odpx) * 12);
+  gap: calc(var(--odpx) * 6);
+}
+.btnS svg {
+  width: calc(var(--odpx) * 13);
+  height: calc(var(--odpx) * 13);
+}
+.btnL {
+  height: calc(var(--odpx) * 40);
+  padding: 0 calc(var(--odpx) * 18);
+}
+/* The main action: a charcoal pill with a plus in a white disc (refs 1 and 4) */
+.btnMain {
+  height: calc(var(--odpx) * 40);
+  padding: 0 calc(var(--odpx) * 18) 0 calc(var(--odpx) * 6);
+  gap: calc(var(--odpx) * 10);
+}
+.plusDisc {
+  display: grid;
+  place-items: center;
+  width: calc(var(--odpx) * 28);
+  height: calc(var(--odpx) * 28);
+  border-radius: 50%;
+  background: var(--od-on-btn);
+  color: var(--od-btn);
+}
+.plusDisc svg {
+  width: calc(var(--odpx) * 15);
+  height: calc(var(--odpx) * 15);
+}
+.btnBlock {
+  width: 100%;
+}
+.iconBtn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  border: calc(var(--odpx) * 1) solid var(--od-line);
+  background: var(--od-card);
+  color: var(--od-ink);
+}
+.iconBtn svg {
+  width: 45%;
+  height: 45%;
+}
+.iconBtnCharcoal {
+  border-color: transparent;
+  background: var(--od-btn);
+  color: var(--od-on-btn);
+}
+.iconBtnSoft {
+  border-color: transparent;
+  background: var(--od-card-sunk);
+  color: var(--od-ink-2);
+}
+.iconBtnPeri {
+  border-color: transparent;
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+}
+.iconBtnSquare {
+  border-radius: calc(var(--odpx) * 12);
+}
+.iconDot {
+  position: absolute;
+  top: 18%;
+  right: 20%;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: var(--od-crit);
+  box-shadow: 0 0 0 calc(var(--odpx) * 2) var(--od-card);
+}
+
+/* ———————————————— Pill tabs (the active pill slides) ———————————————— */
+
+.tabs {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: calc(var(--odpx) * 4);
+  border-radius: 999px;
+  background: var(--od-line);
+  isolation: isolate;
+}
+.tabsFit {
+  grid-auto-columns: auto;
+}
+.tabsOnCard {
+  background: var(--od-card-sunk);
+  border: calc(var(--odpx) * 1) solid var(--od-line);
+}
+.tabSlider {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--odpx) * 4);
+  bottom: calc(var(--odpx) * 4);
+  left: calc(var(--odpx) * 4);
+  width: calc((100% - var(--odpx) * 8) / var(--tab-n, 1));
+  transform: translateX(calc(100% * var(--tab-i, 0)));
+  border-radius: 999px;
+  background: var(--od-card);
+  box-shadow: 0 0 0 calc(var(--odpx) * 1) var(--od-line-strong);
+}
+.tabsSolid .tabSlider {
+  background: var(--od-btn);
+  box-shadow: none;
+}
+.tabItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--odpx) * 6);
+  height: calc(var(--odpx) * 30);
+  padding: 0 calc(var(--odpx) * 12);
+  border-radius: 999px;
+  color: var(--od-ink-2);
+  font-size: calc(var(--odpx) * 12.5);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tabItemOn {
+  color: var(--od-ink);
+  font-weight: 600;
+}
+.tabsSolid .tabItemOn {
+  color: var(--od-on-btn);
+}
+.tabsFit .tabItemOn {
+  background: var(--od-card);
+  box-shadow: 0 0 0 calc(var(--odpx) * 1) var(--od-line-strong);
+}
+.tabsFit.tabsSolid .tabItemOn {
+  background: var(--od-btn);
+  box-shadow: none;
+}
+.tabCount {
+  font-size: calc(var(--odpx) * 11);
+  font-weight: 600;
+  color: var(--od-ink-3);
+}
+.tabItemOn .tabCount {
+  color: inherit;
+}
+.tabsS .tabItem {
+  height: calc(var(--odpx) * 26);
+  padding: 0 calc(var(--odpx) * 10);
+  font-size: calc(var(--odpx) * 11.5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tabSlider {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tabItem {
+    transition: color 200ms ease;
+  }
+}
+
+/* ———————————————— Switch ———————————————— */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: calc(var(--odpx) * 34);
+  height: calc(var(--odpx) * 20);
+  border-radius: 999px;
+  background: var(--od-slate-200);
+}
+.odanta[data-theme="dark"] .switch {
+  background: #4A4A4A;
+}
+.switchKnob {
+  position: absolute;
+  top: calc(var(--odpx) * 2);
+  left: calc(var(--odpx) * 2);
+  width: calc(var(--odpx) * 16);
+  height: calc(var(--odpx) * 16);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 calc(var(--odpx) * 1) calc(var(--odpx) * 2) rgb(42 42 42 / 0.2);
+}
+.switchOn {
+  background: var(--od-charcoal);
+}
+.odanta[data-theme="dark"] .switchOn {
+  background: var(--od-mint-600);
+}
+.switchOn .switchKnob {
+  transform: translateX(calc(var(--odpx) * 14));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .switchKnob {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .switch {
+    transition: background-color 200ms ease;
+  }
+}
+
+/* ———————————————— Avatar ———————————————— */
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* ———————————————— Visit block (calendar) ———————————————— */
+
+.visit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: calc(var(--odpx) * 1);
+  min-width: 0;
+  overflow: hidden;
+  padding: calc(var(--odpx) * 5) calc(var(--odpx) * 8) calc(var(--odpx) * 5) calc(var(--odpx) * 11);
+  border-radius: calc(var(--odpx) * 10);
+  background: var(--slot-bg);
+  color: var(--slot-ink);
+  font-size: calc(var(--odpx) * 11);
+  line-height: 1.25;
+}
+.visit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--odpx) * 3);
+  background: var(--slot-mark);
+}
+.visitRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 5);
+  min-width: 0;
+}
+.visitName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(var(--odpx) * 11.5);
+  font-weight: 600;
+}
+.visitWork {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.visitStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 4);
+  font-size: calc(var(--odpx) * 10.5);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.visitStatus svg {
+  width: calc(var(--odpx) * 12);
+  height: calc(var(--odpx) * 12);
+}
+.visitS {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.visitS .visitWork {
+  flex: 1;
+}
+/* Done (and cancelled) visits at 70%: the fill and the bar fade, the words keep their full contrast (AA) */
+.visitDone,
+.visitCancelled {
+  background: color-mix(in srgb, var(--slot-bg) 70%, var(--od-card));
+}
+.visitDone::before,
+.visitCancelled::before {
+  opacity: 0.7;
+}
+.visitCancelled .visitName,
+.visitCancelled .visitWork {
+  text-decoration: line-through;
+  text-decoration-thickness: calc(var(--odpx) * 1);
+}
+.visitAlert {
+  position: absolute;
+  top: calc(var(--odpx) * 5);
+  right: calc(var(--odpx) * 5);
+  width: calc(var(--odpx) * 7);
+  height: calc(var(--odpx) * 7);
+  border-radius: 50%;
+  background: var(--od-crit);
+  box-shadow: 0 0 0 calc(var(--odpx) * 1.5) var(--slot-bg);
+}
+.visitSpacer {
+  flex: 1;
+}
+
+/* ———————————————— Alert and warning boxes (recorded alerts; a prescription's allergy match) ———————————————— */
+
+.box {
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 18) minmax(0, 1fr);
+  column-gap: calc(var(--odpx) * 10);
+  align-items: start;
+  padding: calc(var(--odpx) * 12) calc(var(--odpx) * 14);
+  border-radius: calc(var(--odpx) * 16);
+  font-size: calc(var(--odpx) * 12);
+  line-height: 1.4;
+}
+.box svg {
+  width: calc(var(--odpx) * 18);
+  height: calc(var(--odpx) * 18);
+  margin-top: calc(var(--odpx) * 1);
+}
+.boxAlert {
+  background: var(--od-crit-bg);
+  color: var(--od-crit-ink);
+}
+.boxWarn {
+  background: var(--od-warn-bg);
+  color: var(--od-warn-ink);
+}
+.boxTitle {
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+}
+.boxText {
+  margin-top: calc(var(--odpx) * 2);
+}
+
+/* ———————————————— Automations: the rule chain and the flow ———————————————— */
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+}
+.chainPill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(var(--odpx) * 6);
+  max-width: 100%;
+  padding: calc(var(--odpx) * 6) calc(var(--odpx) * 10);
+  border-radius: calc(var(--odpx) * 12);
+  background: var(--od-card-sunk);
+  font-size: calc(var(--odpx) * 12);
+  font-weight: 500;
+}
+.chainKey {
+  flex: none;
+  font-size: calc(var(--odpx) * 10.5);
+  font-weight: 600;
+  color: var(--od-ink-3);
+}
+.chainArrow {
+  width: calc(var(--odpx) * 12);
+  height: calc(var(--odpx) * 12);
+  color: var(--od-slate-500);
+}
+.runs {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 4);
+}
+.runDot {
+  width: calc(var(--odpx) * 7);
+  height: calc(var(--odpx) * 7);
+  border-radius: 50%;
+  background: var(--tone-mark, var(--od-neutral));
+}
+.flowStep {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 34) minmax(0, 1fr);
+  column-gap: calc(var(--odpx) * 12);
+  padding-bottom: calc(var(--odpx) * 16);
+}
+.flowStep:last-child {
+  padding-bottom: 0;
+}
+/* the tour's ring on one step (--flow-ring, 0 to 1): round, around the node and the words, clear of the gap to the next step */
+.flowStep::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--odpx) * -7) calc(var(--odpx) * -8) calc(var(--odpx) * 9);
+  border: calc(var(--odpx) * 2.5) solid rgb(42 42 42 / var(--flow-ring, 0));
+  border-radius: calc(var(--odpx) * 16);
+  pointer-events: none;
+}
+.flowStep:last-child::after {
+  bottom: calc(var(--odpx) * -7);
+}
+.flowNode {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: calc(var(--odpx) * 34);
+  height: calc(var(--odpx) * 34);
+  border-radius: 50%;
+  background: var(--od-card-sunk);
+  color: var(--od-ink-2);
+}
+.flowNode svg {
+  width: calc(var(--odpx) * 16);
+  height: calc(var(--odpx) * 16);
+}
+/* the plain line to the next step */
+.flowLine {
+  position: absolute;
+  top: calc(var(--odpx) * 34);
+  bottom: 0;
+  left: calc(var(--odpx) * 16);
+  width: calc(var(--odpx) * 2);
+  background: var(--od-line-strong);
+}
+.flowNodeMint {
+  background: var(--od-mint-100);
+  color: var(--od-mint-800);
+}
+.flowNodePeri {
+  background: var(--od-peri-100);
+  color: var(--od-peri-800);
+}
+.flowNodeAi {
+  background: var(--od-mint);
+  color: var(--od-charcoal);
+}
+.odanta[data-theme="dark"] .flowNodeMint {
+  background: #023C07;
+  color: #C1F0BF;
+}
+.odanta[data-theme="dark"] .flowNodePeri {
+  background: #29285D;
+  color: #DBDFFE;
+}
+.flowLit .flowNode {
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+}
+/* not reached yet (the tour lights steps in order): a quiet node, the words in slate-650 (AA) */
+.flowDim .flowNode {
+  background: var(--od-card-sunk);
+  color: var(--od-slate-400);
+}
+.flowDim .flowText {
+  color: var(--od-ink-3);
+}
+.flowBody {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 2);
+  min-width: 0;
+  padding-top: calc(var(--odpx) * 2);
+}
+.flowLabel {
+  font-size: calc(var(--odpx) * 11);
+  font-weight: 600;
+  color: var(--od-ink-3);
+}
+.flowText {
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 500;
+}
+.flowNote {
+  font-size: calc(var(--odpx) * 11.5);
+  color: var(--od-ink-3);
+}
+.flowExtra {
+  margin-top: calc(var(--odpx) * 6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flowNode {
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+
+/* ———————————————— Ask Odanta: chat, the looked-up line, the confirm card ———————————————— */
+
+.bubbleUser {
+  align-self: flex-end;
+  max-width: 82%;
+  padding: calc(var(--odpx) * 10) calc(var(--odpx) * 14);
+  border-radius: calc(var(--odpx) * 18) calc(var(--odpx) * 18) calc(var(--odpx) * 6) calc(var(--odpx) * 18);
+  background: var(--od-bubble);
+  color: var(--od-bubble-ink);
+  font-size: calc(var(--odpx) * 13);
+}
+.bubbleAi {
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 30) minmax(0, 1fr);
+  column-gap: calc(var(--odpx) * 10);
+  align-items: start;
+  max-width: 100%;
+}
+.bubbleAiCard {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 8);
+  min-width: 0;
+  padding: calc(var(--odpx) * 12) calc(var(--odpx) * 14);
+  border: calc(var(--odpx) * 1) solid var(--od-line);
+  border-radius: calc(var(--odpx) * 6) calc(var(--odpx) * 18) calc(var(--odpx) * 18) calc(var(--odpx) * 18);
+  background: var(--od-card);
+  font-size: calc(var(--odpx) * 13);
+}
+.bubbleName {
+  font-size: calc(var(--odpx) * 11);
+  font-weight: 600;
+  color: var(--od-ink-3);
+}
+/* The assistant's avatar: the app-icon tile (charcoal rounded square, colour mark; plan §2.4) */
+.aiAvatar {
+  display: grid;
+  place-items: center;
+  width: calc(var(--odpx) * 30);
+  height: calc(var(--odpx) * 30);
+  border-radius: calc(var(--odpx) * 9);
+  background: var(--od-charcoal);
+}
+.lookedUp {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--odpx) * 6);
+  padding-top: calc(var(--odpx) * 8);
+  border-top: calc(var(--odpx) * 1) solid var(--od-line);
+  font-size: calc(var(--odpx) * 11.5);
+  color: var(--od-ink-3);
+}
+.lookedUp svg {
+  width: calc(var(--odpx) * 13);
+  height: calc(var(--odpx) * 13);
+  margin-top: calc(var(--odpx) * 1);
+}
+.lookedUpLabel {
+  font-weight: 600;
+  color: var(--od-ink-2);
+}
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 12);
+  padding: calc(var(--odpx) * 14) calc(var(--odpx) * 16);
+  border: calc(var(--odpx) * 1.5) solid var(--od-peri-300);
+  border-radius: calc(var(--odpx) * 18);
+  background: var(--od-card);
+  font-size: calc(var(--odpx) * 13);
+}
+.confirmTitle {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+  font-size: calc(var(--odpx) * 11);
+  font-weight: 600;
+  color: var(--od-ink-3);
+}
+.confirmTitle svg {
+  width: calc(var(--odpx) * 13);
+  height: calc(var(--odpx) * 13);
+}
+.confirmActions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 8);
+}
+.confirmDone {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: calc(var(--odpx) * 10);
+  border-color: transparent;
+  background: var(--od-mint-100);
+  color: var(--od-mint-800);
+}
+.odanta[data-theme="dark"] .confirmDone {
+  background: #023C07;
+  color: #C1F0BF;
+}
+.confirmDone svg {
+  width: calc(var(--odpx) * 18);
+  height: calc(var(--odpx) * 18);
+  flex: none;
+}
+
+/* ———————————————— Odanta Voice: transcript lines and the speaking bars ———————————————— */
+
+.tline {
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 54) minmax(0, 1fr);
+  column-gap: calc(var(--odpx) * 10);
+  align-items: start;
+  font-size: calc(var(--odpx) * 12.5);
+  line-height: 1.45;
+}
+.tlineWho {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--odpx) * 20);
+  border-radius: 999px;
+  font-size: calc(var(--odpx) * 10.5);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tlineAi {
+  background: var(--od-mint);
+  color: var(--od-charcoal);
+}
+.tlineCaller {
+  background: var(--od-neutral-bg);
+  color: var(--od-neutral-ink);
+}
+.tlineBody {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 3);
+  min-width: 0;
+}
+.tlineMeta {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 8);
+  font-size: calc(var(--odpx) * 10.5);
+  color: var(--od-ink-3);
+}
+.wave {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 3);
+  color: var(--od-charcoal);
+}
+.waveBar {
+  display: block;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+/* ———————————————— Money and phone numbers ———————————————— */
+
+.inr {
+  white-space: nowrap;
+}
+.inrCur {
+  margin-right: 0.04em;
+}
+.inrSmall .inrCur {
+  font-size: 0.6em;
+  font-weight: 500;
+  margin-right: 0.08em;
+  vertical-align: 0.42em;
+}
+.phoneNum {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ———————————————— Toast and drawer (the one float shadow) ———————————————— */
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 12);
+  padding: calc(var(--odpx) * 10) calc(var(--odpx) * 10) calc(var(--odpx) * 10) calc(var(--odpx) * 16);
+  border-radius: calc(var(--odpx) * 16);
+  background: var(--od-charcoal);
+  color: #ffffff;
+  font-size: calc(var(--odpx) * 12.5);
+  font-weight: 500;
+  box-shadow: var(--od-float);
+  white-space: nowrap;
+}
+.odanta[data-theme="dark"] .toast {
+  background: #3A3A3A;
+}
+.toast > svg {
+  width: calc(var(--odpx) * 16);
+  height: calc(var(--odpx) * 16);
+  color: var(--od-mint);
+}
+.toastActions {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+}
+.toastBtn {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--odpx) * 28);
+  padding: 0 calc(var(--odpx) * 12);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--od-charcoal);
+  font-size: calc(var(--odpx) * 12);
+  font-weight: 600;
+}
+.toastBtnGhost {
+  background: transparent;
+  color: var(--od-slate-200);
+}
+.drawer {
+  position: absolute;
+  z-index: 20;
+  top: calc(var(--odpx) * 12);
+  right: calc(var(--odpx) * 12);
+  bottom: calc(var(--odpx) * 12);
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(var(--odpx) * 24);
+  background: var(--od-card);
+  box-shadow: var(--od-float), 0 0 0 calc(var(--odpx) * 1) var(--od-line);
+  overflow: hidden;
+}
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--odpx) * 12);
+  padding: calc(var(--odpx) * 18) calc(var(--odpx) * 18) calc(var(--odpx) * 12) calc(var(--odpx) * 22);
+  flex: none;
+}
+.drawerTitle {
+  font-size: calc(var(--odpx) * 17);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.drawerSub {
+  font-size: calc(var(--odpx) * 12);
+  color: var(--od-ink-3);
+}
+.drawerBody {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 14);
+  padding: 0 calc(var(--odpx) * 22) calc(var(--odpx) * 22);
+}
+.drawerFoot {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--odpx) * 8);
+  padding: calc(var(--odpx) * 14) calc(var(--odpx) * 22) calc(var(--odpx) * 18);
+  border-top: calc(var(--odpx) * 1) solid var(--od-line);
+}
+
+/* ———————————————— Phone shell (390 x 844) ———————————————— */
+
+.phoneApp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--od-ground);
+}
+.band {
+  flex: none;
+  background: var(--od-band);
+}
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--odpx) * 52);
+  padding: calc(var(--odpx) * 4) calc(var(--odpx) * 28) 0 calc(var(--odpx) * 36);
+  color: var(--od-ink);
+}
+.statusTime {
+  font-size: calc(var(--odpx) * 15.5);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.statusIcons {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+  fill: currentColor;
+}
+.statusIcons svg:nth-child(1) {
+  width: calc(var(--odpx) * 18);
+  height: calc(var(--odpx) * 12);
+}
+.statusIcons svg:nth-child(2) {
+  width: calc(var(--odpx) * 16);
+  height: calc(var(--odpx) * 12);
+}
+.statusIcons svg:nth-child(3) {
+  width: calc(var(--odpx) * 27);
+  height: calc(var(--odpx) * 13);
+}
+.phoneHead {
+  display: grid;
+  grid-template-columns: calc(var(--odpx) * 40) minmax(0, 1fr) calc(var(--odpx) * 40);
+  align-items: center;
+  gap: calc(var(--odpx) * 8);
+  height: calc(var(--odpx) * 56);
+  padding: 0 calc(var(--odpx) * 16);
+}
+.phoneTitle {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(var(--odpx) * 17);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.phoneHeadExtra {
+  padding: 0 calc(var(--odpx) * 16) calc(var(--odpx) * 14);
+}
+.phoneBody {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.phoneTabs {
+  display: flex;
+  justify-content: space-around;
+  flex: none;
+  height: calc(var(--odpx) * 80);
+  padding: calc(var(--odpx) * 8) calc(var(--odpx) * 10) calc(var(--odpx) * 24);
+  border-top: calc(var(--odpx) * 1) solid var(--od-line);
+  background: var(--od-card);
+}
+.phoneTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--odpx) * 3);
+  width: calc(var(--odpx) * 66);
+  font-size: calc(var(--odpx) * 10.5);
+  font-weight: 500;
+  color: var(--od-ink-3);
+}
+.phoneTabIcon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--odpx) * 48);
+  height: calc(var(--odpx) * 28);
+  border-radius: 999px;
+}
+.phoneTabIcon svg {
+  width: calc(var(--odpx) * 20);
+  height: calc(var(--odpx) * 20);
+}
+.phoneTabOn {
+  color: var(--od-ink);
+  font-weight: 600;
+}
+.phoneTabOn .phoneTabIcon {
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+}
+.homeBar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--odpx) * 8);
+  width: calc(var(--odpx) * 134);
+  height: calc(var(--odpx) * 5);
+  margin-left: calc(var(--odpx) * -67);
+  border-radius: 999px;
+  background: var(--od-ink);
+}
+/* big rounded buttons on phones (ref-2) */
+.btnPhone {
+  height: calc(var(--odpx) * 48);
+  border-radius: calc(var(--odpx) * 20);
+  font-size: calc(var(--odpx) * 14);
+}
+
+/* ———————————————— Charts: legends, the week strip, the month ———————————————— */
+
+.chartSvg {
+  display: block;
+  overflow: visible;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--odpx) * 6) calc(var(--odpx) * 14);
+  font-size: calc(var(--odpx) * 11);
+  color: var(--od-ink-2);
+}
+.legendCol {
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--odpx) * 7);
+}
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+  min-width: 0;
+}
+.legendKey {
+  width: calc(var(--odpx) * 8);
+  height: calc(var(--odpx) * 8);
+  border-radius: calc(var(--odpx) * 2.5);
+  flex: none;
+}
+.legendLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.legendValue {
+  margin-left: auto;
+  padding-left: calc(var(--odpx) * 8);
+  font-weight: 600;
+  color: var(--od-ink);
+  white-space: nowrap;
+}
+.week {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: calc(var(--odpx) * 6);
+}
+.weekDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--odpx) * 2);
+  padding: calc(var(--odpx) * 7) 0 calc(var(--odpx) * 6);
+  border-radius: calc(var(--odpx) * 14);
+}
+.weekDow {
+  font-size: calc(var(--odpx) * 10.5);
+  color: var(--od-ink-3);
+}
+.weekDate {
+  font-size: calc(var(--odpx) * 15);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.weekDots {
+  display: flex;
+  gap: calc(var(--odpx) * 3);
+  height: calc(var(--odpx) * 5);
+}
+.weekDots i {
+  display: block;
+  width: calc(var(--odpx) * 4);
+  height: calc(var(--odpx) * 4);
+  border-radius: 50%;
+  background: var(--od-peri-500);
+}
+.weekToday {
+  box-shadow: inset 0 0 0 calc(var(--odpx) * 1.5) var(--od-ink);
+}
+.weekSel {
+  background: var(--od-periwinkle);
+  color: var(--od-charcoal);
+}
+.weekSel .weekDow {
+  color: var(--od-charcoal);
+}
+.weekClosed {
+  background: var(--od-slate-100);
+  color: var(--od-ink-3);
+}
+.odanta[data-theme="dark"] .weekClosed {
+  background: #333333;
+}
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 6);
+}
+.monthHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(var(--odpx) * 13);
+  font-weight: 600;
+}
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: calc(var(--odpx) * 2);
+}
+.monthDow {
+  padding-bottom: calc(var(--odpx) * 3);
+  text-align: center;
+  font-size: calc(var(--odpx) * 10);
+  font-weight: 500;
+  color: var(--od-ink-3);
+}
+.monthDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--odpx) * 1);
+  height: calc(var(--odpx) * 30);
+}
+.monthNum {
+  display: grid;
+  place-items: center;
+  width: calc(var(--odpx) * 22);
+  height: calc(var(--odpx) * 22);
+  border-radius: 50%;
+  font-size: calc(var(--odpx) * 11);
+  font-weight: 500;
+}
+.monthToday .monthNum {
+  background: var(--od-btn);
+  color: var(--od-on-btn);
+  font-weight: 600;
+}
+/* closed days: a grey disc, the number still AA (slate-650 on slate-100, 4.85:1) */
+.monthClosed .monthNum {
+  color: var(--od-ink-3);
+  background: var(--od-slate-100);
+}
+.odanta[data-theme="dark"] .monthClosed .monthNum {
+  background: #333333;
+}
+.monthDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--odpx) * 2);
+  height: calc(var(--odpx) * 7);
+}
+.monthDots i {
+  display: block;
+  border-radius: 50%;
+}
+.monthLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--odpx) * 4) calc(var(--odpx) * 10);
+  font-size: calc(var(--odpx) * 10.5);
+  color: var(--od-ink-2);
+}
+.monthLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 5);
+}
+.monthLegend i {
+  display: block;
+  width: calc(var(--odpx) * 7);
+  height: calc(var(--odpx) * 7);
+  border-radius: 50%;
+}
+.monthLegend .closedKey {
+  background: var(--od-slate-100);
+  box-shadow: inset 0 0 0 calc(var(--odpx) * 1) var(--od-slate-300);
+}
+
+/* KPI with an underline bar (ref-6) */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--odpx) * 4);
+  min-width: 0;
+}
+.statLabel {
+  font-size: calc(var(--odpx) * 11.5);
+  color: var(--od-ink-3);
+}
+.statValue {
+  font-size: calc(var(--odpx) * 30);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: proportional-nums;
+}
+.statBar {
+  position: relative;
+  height: calc(var(--odpx) * 4);
+  margin-top: calc(var(--odpx) * 4);
+  border-radius: 999px;
+  background: var(--od-line);
+  overflow: hidden;
+}
+.statBar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+}
+
+/* ———————————————— Teeth ———————————————— */
+
+.tooth {
+  display: block;
+  overflow: visible;
+}
+.toothLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--odpx) * 6) calc(var(--odpx) * 14);
+  font-size: calc(var(--odpx) * 11);
+  color: var(--od-ink-2);
+}
+.toothLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--odpx) * 6);
+}
+.toothLegend svg {
+  width: calc(var(--odpx) * 14);
+  height: calc(var(--odpx) * 14);
+}
+
+/* ———————————————— The tour's cursor, skeletons ———————————————— */
+
+.cursor {
+  position: absolute;
+  z-index: 60;
+  width: calc(var(--odpx) * 24);
+  height: calc(var(--odpx) * 24);
+  pointer-events: none;
+  transform-origin: 12% 8%;
+}
+.cursorDown {
+  transform: scale(0.88);
+}
+.skel {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: calc(var(--odpx) * 6);
+  background: rgb(42 42 42 / 0.08);
+}
+.odanta[data-theme="dark"] .skel {
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* ———————————————— Device frames ———————————————— */
+
+/* A desktop browser: a slate bar, three quiet dots and a title pill over a 1280 x 760 screen */
+.deskFrame {
+  width: 100%;
+  border-radius: calc(var(--fpx, 1px) * 14);
+  overflow: hidden;
+  background: #E9EFF7;
+  box-shadow: 0 0 0 1px rgb(39 49 62 / 0.12), 0 calc(var(--fpx, 1px) * 30) calc(var(--fpx, 1px) * 60) calc(var(--fpx, 1px) * -18) rgb(0 0 0 / 0.55);
+  container-type: inline-size;
+  font-family: var(--font-outfit, "Outfit"), ui-sans-serif, system-ui, sans-serif;
+}
+.deskBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(100cqw * 40 / 1280);
+  padding: 0 calc(100cqw * 16 / 1280);
+  background: #EEF2F8;
+  border-bottom: 1px solid #D8E2F0;
+}
+.deskDots {
+  display: flex;
+  gap: calc(100cqw * 8 / 1280);
+}
+.deskDots i {
+  width: calc(100cqw * 12 / 1280);
+  height: calc(100cqw * 12 / 1280);
+  border-radius: 50%;
+  background: #C3D2E7;
+}
+.deskAddr {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(100cqw * 8 / 1280);
+  min-width: calc(100cqw * 380 / 1280);
+  height: calc(100cqw * 26 / 1280);
+  padding: 0 calc(100cqw * 16 / 1280);
+  border-radius: calc(100cqw * 13 / 1280);
+  background: #FFFFFF;
+  color: #2A2A2A;
+  font-size: calc(100cqw * 12 / 1280);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.deskRoute {
+  color: #59697E;
+  font-weight: 400;
+}
+.deskScreen {
+  position: relative;
+  aspect-ratio: 1280 / 760;
+  container-type: inline-size;
+  background: #F4F7FC;
+}
+.flat.deskFrame {
+  box-shadow: 0 0 0 0.3mm #C3D2E7;
+}
+/* A phone: a charcoal body, rounded screen, a notch island; the screen is 390 x 844 */
+.phoneFrame {
+  position: relative;
+  aspect-ratio: 414 / 868;
+  container-type: inline-size;
+  font-family: var(--font-outfit, "Outfit"), ui-sans-serif, system-ui, sans-serif;
+}
+.phoneBody3d {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(100cqw * 64 / 414);
+  background: #232323;
+  padding: calc(100cqw * 12 / 414);
+  box-shadow: inset 0 0 0 calc(100cqw * 1.5 / 414) #3A3A3A, 0 calc(100cqw * 30 / 414) calc(100cqw * 60 / 414) calc(100cqw * -18 / 414) rgb(0 0 0 / 0.6);
+}
+.flat .phoneBody3d {
+  box-shadow: inset 0 0 0 calc(100cqw * 1.5 / 414) #3A3A3A;
+}
+.phoneScreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(100cqw * 52 / 414);
+  overflow: hidden;
+  container-type: inline-size;
+  background: #F4F7FC;
+}
+.island {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: calc(100cqw * 23 / 414);
+  width: calc(100cqw * 118 / 414);
+  height: calc(100cqw * 34 / 414);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #0B0B0B;
+}
+/* On paper the float shadow prints as a grey box: a hairline instead */
+.flat .toast,
+.flat .drawer {
+  box-shadow: 0 0 0 0.3mm #C3D2E7;
+}

@@ -12,8 +12,15 @@
  * lakh() for the copy's "₹2 lakh" form and fromLine() for a whole "from"
  * phrase. The formatters are plain functions; fromLine() reads prices.ts,
  * which imports nothing at runtime, so services.ts can use all of them.
+ *
+ * Open proposals (11 Oct 2026, the dental build manifest §5.2): seven
+ * markets in the proposals' house style ("INR 1,00,000", "AED 5,000",
+ * "KWD 400"): kwd(), omr(), bhd() and inrCode(), a row's figure in one
+ * currency (figureIn, fromIn), the currencies a row prints in (marketsFor),
+ * every market on one line (marketsLine) and a computed sum (sumIn). A
+ * proposal's content builds its figures with these, never typing a digit.
  */
-import { getPrice, type Price, type PriceId } from "@/content/prices";
+import { getPrice, type Currency, type Price, type PriceId } from "@/content/prices";
 
 /** Indian digit grouping: 10000 → "10,000", 150000 → "1,50,000" */
 function indian(n: number): string {
@@ -111,4 +118,92 @@ export function extraLine(id: PriceId): string | undefined {
   const p = getPrice(id);
   if (!p.extra) return undefined;
   return `${inr(p.extra.inr)} a ${p.extra.per}${per(p)} (${gulfFigure(p.extra.gulf)} in AED, QAR or SAR)`;
+}
+
+/* ———————————————— seven markets, the proposals' house style (dental build manifest §5.2) ———————————————— */
+
+/** "KWD 400", "OMR 500", "BHD 500": whole units for "from" prices (sample-screen amounts keep three decimals in the kit's format.ts) */
+export const kwd = (n: number): string => `KWD ${western(n)}`;
+export const omr = (n: number): string => `OMR ${western(n)}`;
+export const bhd = (n: number): string => `BHD ${western(n)}`;
+/** The proposals' house style for rupees: 100000 → "INR 1,00,000" */
+export const inrCode = (n: number): string => `INR ${indian(n)}`;
+
+/** Every market, in the order a page prints them: India, the three Gulf currencies of one figure, then the dinars */
+const ALL_MARKETS: readonly Currency[] = ["INR", "AED", "QAR", "SAR", "KWD", "OMR", "BHD"];
+const FOUR_MARKETS: readonly Currency[] = ["INR", "AED", "QAR", "SAR"];
+
+/** One amount in one currency, house style */
+const money: Record<Currency, (n: number) => string> = { INR: inrCode, AED: aed, QAR: qar, SAR: sar, KWD: kwd, OMR: omr, BHD: bhd };
+
+/** A row's figure in one currency: from.inr|aed|qar|sar or dinar.kwd|omr|bhd; undefined where the row has none */
+export function figureIn(id: PriceId, c: Currency): number | undefined {
+  const p = getPrice(id);
+  switch (c) {
+    case "INR":
+      return p.from.inr;
+    case "AED":
+      return p.from.aed;
+    case "QAR":
+      return p.from.qar;
+    case "SAR":
+      return p.from.sar;
+    case "KWD":
+      return p.dinar?.kwd;
+    case "OMR":
+      return p.dinar?.omr;
+    case "BHD":
+      return p.dinar?.bhd;
+  }
+}
+
+/** The figure, or a build-time error naming the row and the currency it lacks (a page never prints "undefined") */
+function mustFigure(id: PriceId, c: Currency): number {
+  const n = figureIn(id, c);
+  if (n === undefined) throw new Error(`src/content/prices.ts: "${id}" has no ${c} figure`);
+  return n;
+}
+
+/** One price in one currency, house style: "INR 1,00,000", "AED 5,000", "QAR 5,000", "KWD 400"; monthly rows end " a month" unless { unit: false } */
+export function fromIn(id: PriceId, c: Currency, { unit = true }: { unit?: boolean } = {}): string {
+  const p = getPrice(id);
+  return `${money[c](mustFigure(id, c))}${unit ? per(p) : ""}`;
+}
+
+/** The currencies a page prints the row in: `markets`, else INR, AED, QAR, SAR plus KWD, OMR, BHD when `dinar` is set */
+export function marketsFor(id: PriceId): readonly Currency[] {
+  const p = getPrice(id);
+  return p.markets ?? (p.dinar ? ALL_MARKETS : FOUR_MARKETS);
+}
+
+/** "AED", "AED or QAR", "AED, QAR or SAR" */
+const codeList = (codes: readonly string[]) => (codes.length <= 2 ? codes.join(" or ") : `${codes.slice(0, -1).join(", ")} or ${codes.at(-1)}`);
+
+/**
+ * Every market on one line, equal Gulf figures merged:
+ *  marketsLine("dental-core") → "INR 1,00,000 · AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500"
+ *  marketsLine("dental-care") → "INR 2,000 · AED, QAR or SAR 500 · KWD 40 · OMR or BHD 50 a month"
+ *  marketsLine("dental-arabic") → "AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500"
+ * `only` keeps those currencies (in the row's order); `unit: false` drops " a month".
+ */
+export function marketsLine(id: PriceId, { unit = true, only }: { unit?: boolean; only?: readonly Currency[] } = {}): string {
+  const p = getPrice(id);
+  const cs = marketsFor(id).filter((c) => !only || only.includes(c));
+  // India alone; each Gulf figure once, with every currency of its family that prints the same number (dirhams with
+  // the riyals, dinars with the rials; never across the two), in the row's order
+  const family = (c: Currency) => (c === "INR" ? "inr" : c === "KWD" || c === "OMR" || c === "BHD" ? "dinar" : "gulf");
+  const groups: { codes: Currency[]; n: number }[] = [];
+  for (const c of cs) {
+    const n = mustFigure(id, c);
+    const same = c === "INR" ? undefined : groups.find((g) => family(g.codes[0]) === family(c) && g.n === n);
+    if (same) same.codes.push(c);
+    else groups.push({ codes: [c], n });
+  }
+  const parts = groups.map((g) => (g.codes[0] === "INR" ? inrCode(g.n) : `${codeList(g.codes)} ${western(g.n)}`));
+  return `${parts.join(" · ")}${unit ? per(p) : ""}`;
+}
+
+/** The sum of rows in one currency, house style: sumIn(["dental-core", "ai-assistant"], "INR") → "INR 2,50,000" (a row may repeat) */
+export function sumIn(ids: readonly PriceId[], c: Currency): string {
+  return money[c](ids.reduce((total, id) => total + mustFigure(id, c), 0));
 }

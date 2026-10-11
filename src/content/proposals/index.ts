@@ -12,11 +12,44 @@
  *
  * The /proposals hub stays noindex and out of the sitemaps until it lists
  * PROPOSAL_HUB_MIN proposals (plan §1: never a thin page).
+ *
+ * Two kinds (types.ts): a client proposal (SafarDesk: one buyer's quote) and
+ * an open proposal (Odanta, 11 Oct 2026: a ready design offered to any
+ * clinic, priced "from" by prices.ts ids; Tailora, the pet care proposal,
+ * the same day); isOpenProposal tells them apart. With Tailora the registry
+ * holds three, so the hub turns indexable (PROPOSAL_HUB_MIN). Lintora, the
+ * construction ERP proposal, the same day, makes four.
  */
-import type { Proposal } from "./types";
+import type { OpenProposal, Proposal } from "./types";
 import * as schoolTransportKuwait from "./school-transport-management-system-kuwait";
+import * as dentalClinic from "./dental-clinic-management-software";
+import * as petCare from "./pet-care-management-software";
+import * as constructionErp from "./construction-erp-software";
 
-export type { Proposal, ProposalImage, ProposalLink } from "./types";
+export type {
+  ClientPrice,
+  ClientProposal,
+  ClientTour,
+  OpenHeadings,
+  OpenPrices,
+  OpenProposal,
+  OpenTour,
+  Proposal,
+  ProposalAi,
+  ProposalAiBlock,
+  ProposalBrand,
+  ProposalCoverage,
+  ProposalExtra,
+  ProposalImage,
+  ProposalKind,
+  ProposalLink,
+  ProposalMarketRow,
+  ProposalMarkets,
+  ProposalWork,
+} from "./types";
+
+/** An open proposal (a ready design priced "from" by prices.ts ids), not one buyer's quote */
+export const isOpenProposal = (p: Proposal): p is OpenProposal => p.kind === "open";
 
 /** The hub (/proposals) is indexable, and in the sitemaps, from this many proposals */
 export const PROPOSAL_HUB_MIN = 3;
@@ -37,9 +70,20 @@ function pick(mod: object, slug: string): Proposal {
 type ProposalExport<M> = { [K in keyof M]: M[K] extends Proposal ? K : never }[keyof M];
 type HasProposal<M> = [ProposalExport<M>] extends [never] ? false : true;
 type Assert<T extends true> = T;
-export type ContentChecks = [Assert<HasProposal<typeof schoolTransportKuwait>>];
+export type ContentChecks = [
+  Assert<HasProposal<typeof schoolTransportKuwait>>,
+  Assert<HasProposal<typeof dentalClinic>>,
+  Assert<HasProposal<typeof petCare>>,
+  Assert<HasProposal<typeof constructionErp>>,
+];
 
-const PROPOSALS: Proposal[] = [pick(schoolTransportKuwait, "school-transport-management-system-kuwait")];
+/** Newest first: Lintora, Tailora and Odanta (all 11 Oct 2026; each built after the one below it), then SafarDesk (10 Oct 2026) */
+const PROPOSALS: Proposal[] = [
+  pick(constructionErp, "construction-erp-software"),
+  pick(petCare, "pet-care-management-software"),
+  pick(dentalClinic, "dental-clinic-management-software"),
+  pick(schoolTransportKuwait, "school-transport-management-system-kuwait"),
+];
 
 export const proposals: readonly Proposal[] = PROPOSALS;
 

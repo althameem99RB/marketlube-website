@@ -16,12 +16,29 @@
  * price and offer (PRACTICES §3: never pitch markup). Never Product,
  * AggregateRating or Review.
  *
+ * Open proposals (11 Oct 2026, the dental build manifest §6.B item 4; plan
+ * §5.7): a Service named "<product>: <keywords[0]> (custom build)", serviceType
+ * "Custom software development", with one Offer per currency of its core
+ * price row (seven for Odanta), each a PriceSpecification `minPrice` (a
+ * "from" price, never `price`), its country, priceValidUntil the price
+ * review day and the page's #price as its url; areaServed the countries of
+ * its country table. Its VideoObject comes from the film (src/content/films.ts,
+ * found by `tour.filmId`, proposalFilm) and is undefined until that film
+ * exists, so the page, its JSON-LD and the video sitemap gain the tour by
+ * themselves the day the film lands. Never Product, SoftwareApplication,
+ * AggregateRating, Review or FAQPage.
+ *
  * Pure functions over the content (no "server-only"), so the tests load
  * them under node --experimental-strip-types.
  */
 import type { Metadata } from "next";
-import type { Proposal } from "@/content/proposals/types";
+import * as films from "@/content/films";
+import type { Film } from "@/content/films";
+import type { OpenProposal, Proposal } from "@/content/proposals/types";
 import { proposalPath } from "@/content/proposals";
+import { REVIEW_ON } from "@/content/prices";
+import { COUNTRY, priceOffer } from "@/lib/offers";
+import { marketsFor } from "@/lib/price";
 import { pageUrl } from "@/lib/page-url";
 import { buildMetadata, isoDate, isoDuration, ORG_ID } from "@/lib/seo";
 import type { VideoObjectNode } from "@/lib/video-objects";
@@ -109,12 +126,50 @@ export function proposalMetadata(p: Proposal): Metadata {
   };
 }
 
+/* ———————————————— the open proposal's film ———————————————— */
+
+/** A Film object among films.ts's exports (the module also exports photos and types) */
+const isFilm = (v: unknown): v is Film =>
+  typeof v === "object" && v !== null && typeof (v as Film).id === "string" && typeof (v as Film).seconds === "number" && typeof (v as Film).wide === "object";
+
+/**
+ * An open proposal's tour film: the Film exported by src/content/films.ts whose id is the content's
+ * `tour.filmId` (lane M adds odantaTour; nothing else changes). Undefined until it exists, and for a client
+ * proposal (its film is wired in kits.tsx and its files named in its own `tour`).
+ */
+export function proposalFilm(p: Proposal): Film | undefined {
+  if (p.kind !== "open") return undefined;
+  return Object.values(films).find((v): v is Film => isFilm(v) && v.id === p.tour.filmId);
+}
+
 /* ———————————————— JSON-LD ———————————————— */
 
 const abs = (path: string) => (/^https?:\/\//.test(path) ? path : pageUrl(path));
 
-/** The tour as a VideoObject (the page's JSON-LD and its video sitemap entry); undefined without a readable date */
+/** An open proposal's tour as a VideoObject, from its film (undefined until the film exists, or without a readable date) */
+function openVideoObject(p: OpenProposal): VideoObjectNode | undefined {
+  const film = proposalFilm(p);
+  const day = isoDay(p.date);
+  if (!film || !day) return undefined;
+  return {
+    "@context": CONTEXT,
+    "@type": "VideoObject",
+    "@id": `${pageUrl(proposalPath(p.slug))}#tour`,
+    name: p.tour.name,
+    description: p.tour.description,
+    transcript: p.tour.transcript,
+    thumbnailUrl: abs(film.wide.poster),
+    contentUrl: abs(film.wide.src),
+    uploadDate: isoDate(day),
+    duration: isoDuration(film.seconds),
+    inLanguage: "en",
+    creator: { "@id": ORG_ID },
+  };
+}
+
+/** The tour as a VideoObject (the page's JSON-LD and its video sitemap entry); undefined without a readable date (or, open, without its film) */
 export function proposalVideoObject(p: Proposal): VideoObjectNode | undefined {
+  if (p.kind === "open") return openVideoObject(p);
   const day = isoDay(p.date);
   if (!day || !p.tour?.src || !p.tour.poster) return undefined;
   const sec = durationSeconds(p.tour.duration);
@@ -135,8 +190,36 @@ export function proposalVideoObject(p: Proposal): VideoObjectNode | undefined {
   };
 }
 
-/** The proposal as a Service from Marketlube, with its total as one Offer (the visible #price block prints the same figure) */
+/**
+ * An open proposal as a Service from Marketlube: one Offer per currency of its core price row, each a "from"
+ * price (minPrice, never price) for its country, valid until the price review, pointing at the page's #price
+ */
+function openServiceJsonLd(p: OpenProposal) {
+  const url = pageUrl(proposalPath(p.slug));
+  const tour = openVideoObject(p);
+  const until = isoDay(p.validUntil) ?? REVIEW_ON;
+  return {
+    "@context": CONTEXT,
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: `${p.productName}: ${p.keywords[0]} (custom build)`,
+    serviceType: "Custom software development",
+    description: p.metaDescription,
+    url,
+    provider: { "@id": ORG_ID },
+    audience: { "@type": "BusinessAudience", audienceType: p.preparedFor },
+    areaServed: p.markets.rows.map((r) => COUNTRY[r.currency]),
+    ...(tour ? { subjectOf: { "@id": tour["@id"] } } : {}),
+    offers: marketsFor(p.prices.core).map((c) => ({
+      ...priceOffer(p.prices.core, c, url, undefined, `${url}#price`),
+      priceValidUntil: until,
+    })),
+  };
+}
+
+/** The proposal as a Service from Marketlube, with its total as one Offer (the visible #price block prints the same figure); an open proposal's offers its "from" prices */
 export function proposalServiceJsonLd(p: Proposal) {
+  if (p.kind === "open") return openServiceJsonLd(p);
   const url = pageUrl(proposalPath(p.slug));
   const price = parseAmount(p.price.total);
   const until = isoDay(p.validUntil);

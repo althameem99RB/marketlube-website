@@ -21,11 +21,42 @@
  *   block, the static screens) swap.
  * - Motion off: every element prints in its final state.
  * The @page margins match the PDF script's, so both print the same pages.
+ *
+ * An open proposal ([data-product], 11 Oct 2026; the dental build manifest
+ * §6.B): its sections land below the product bar (scroll-margin), its price
+ * table shows one market at a time below lg (MarketSwitch sets data-market;
+ * every market from lg and on paper), and on paper the product bar is
+ * hidden (pp-screen-only), the AI block and the country table stay whole,
+ * the coverage and country tables print as tables, and the product's
+ * colours print exactly (print-color-adjust, inherited from the wrapper).
+ * The PDF lays out at the A4 page's width (about 688 px), below md, so the
+ * print rules restore the wide layouts the phone layout would stack.
  */
 
 /* screen: the print-only blocks stay out */
 [data-proposal] .pp-print-only {
   display: none;
+}
+
+/* an open proposal: anchors land below the header and the product bar, not under them */
+[data-product] [id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--localnav-h) + 1rem);
+}
+
+/* the price table, below lg: only the market the switch shows (India until a pill is pressed) */
+@media (max-width: 1023.98px) {
+  [data-proposal] [data-market] [data-cur] {
+    display: none;
+  }
+  [data-proposal] [data-market="INR"] [data-cur="INR"],
+  [data-proposal] [data-market="AED"] [data-cur="AED"],
+  [data-proposal] [data-market="QAR"] [data-cur="QAR"],
+  [data-proposal] [data-market="SAR"] [data-cur="SAR"],
+  [data-proposal] [data-market="KWD"] [data-cur="KWD"],
+  [data-proposal] [data-market="OMR"] [data-cur="OMR"],
+  [data-proposal] [data-market="BHD"] [data-cur="BHD"] {
+    display: table-cell;
+  }
 }
 
 @media print {
@@ -230,5 +261,159 @@
   /* the cover's own "Start this project" and "Contact us" (print-only): a light outline on the ink cover */
   [data-proposal] .pp-cover .border-white\/28 {
     border-color: rgb(255 255 255 / 0.45);
+  }
+
+  /* ———— an open proposal on paper ———— */
+
+  /* the product's surfaces print their own colours exactly (the cover card, the AI headers, the chips) */
+  [data-product] .pp-product,
+  [data-product] .pp-addon {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* its H1 on the cover, a size down from the screen's */
+  [data-proposal] .pp-cover .pp-open-h1 {
+    font-size: 2.7rem;
+  }
+  /* every market on paper: the switch is screen-only, and the price table shows all seven, a little smaller */
+  [data-proposal] [data-market] [data-cur] {
+    display: table-cell !important;
+  }
+  [data-proposal] .pp-market-table {
+    font-size: 0.82rem;
+  }
+  [data-proposal] .pp-market-table :is(th, td)[data-cur] {
+    padding-inline: 1.5mm;
+  }
+  /* the AI front desk: two blocks across, the whole block kept on one page where it fits */
+  [data-proposal] .pp-ai ul:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4mm;
+  }
+  /* the coverage and country tables: tables on paper (the phone layout stacks them) */
+  [data-proposal] :is(.pp-coverage, .pp-markets table) {
+    display: table !important;
+    table-layout: auto;
+  }
+  [data-proposal] :is(.pp-coverage, .pp-markets table) :is(thead) {
+    display: table-header-group !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    clip: auto !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    margin: 0 !important;
+  }
+  [data-proposal] :is(.pp-coverage, .pp-markets table) tbody {
+    display: table-row-group !important;
+  }
+  [data-proposal] :is(.pp-coverage, .pp-markets table) tr {
+    display: table-row !important;
+  }
+  [data-proposal] :is(.pp-coverage, .pp-markets table) :is(th, td) {
+    display: table-cell !important;
+    padding: 2.2mm 3mm 2.2mm 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  [data-proposal] :is(.pp-coverage, .pp-markets table) [aria-hidden].uppercase {
+    display: none;
+  }
+  [data-proposal] .pp-markets table :is(th, td) {
+    font-size: 0.76rem;
+  }
+
+  /* denser on paper than a client's quote (plan §5.8: the PDF at most 24 A4 pages with the screens' five sheets):
+     a smaller root size, tighter sections, and two columns where a list runs long. Every line still prints */
+  :root:has([data-product]) {
+    font-size: 12px;
+  }
+  [data-product] .pp-section {
+    padding-block: 3.2mm;
+  }
+  [data-product] .pp-rule {
+    padding-top: 3.2mm;
+  }
+  [data-product] .text-h2 {
+    font-size: 1.6rem;
+  }
+  [data-product] .text-lead {
+    font-size: 1rem;
+  }
+  [data-product] .pp-section-grid > * + * {
+    margin-top: 3.5mm;
+  }
+  /* the needs: number, need and module beside two columns of what the clinic gets */
+  [data-product] .pp-need {
+    padding-block: 2.6mm;
+    grid-template-columns: 2rem minmax(0, 0.8fr) minmax(0, 1.5fr);
+    column-gap: 5mm;
+  }
+  [data-product] .pp-need-list {
+    display: block;
+    columns: 2;
+    column-gap: 5mm;
+  }
+  [data-product] .pp-need-list > li {
+    break-inside: avoid;
+    margin-bottom: 1mm;
+    font-size: 0.86rem;
+  }
+  /* the roles: tighter rows */
+  [data-product] .pp-role {
+    padding-block: 2.2mm;
+  }
+  /* the AI blocks: smaller type, tighter cards */
+  [data-product] .pp-ai :is(li, p) {
+    font-size: 0.84rem;
+  }
+  [data-product] .pp-ai [data-tone] {
+    padding: 3mm 4mm;
+  }
+  [data-product] .pp-ai ul:first-child > li > div:last-child {
+    padding: 3mm 4mm;
+    gap: 2.5mm;
+  }
+  /* a sample day in two columns */
+  [data-product] .pp-day {
+    columns: 2;
+    column-gap: 6mm;
+  }
+  [data-product] .pp-day > li {
+    break-inside: avoid;
+    padding-block: 1.6mm;
+    grid-template-columns: 4.8rem minmax(0, 1fr);
+  }
+  [data-product] .pp-day > li > span {
+    font-size: 0.86rem;
+  }
+  /* the coverage and country tables a size smaller */
+  [data-product] :is(.pp-coverage, .pp-markets table) :is(th, td) {
+    padding: 1.5mm 2.5mm 1.5mm 0;
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+  /* the extras: the name and scope beside the price and the note, as on a wide screen */
+  [data-product] .pp-extras > li {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    column-gap: 6mm;
+    padding-block: 2.4mm;
+  }
+  [data-product] .pp-extras :is(p, h3) {
+    font-size: 0.86rem;
+  }
+  /* the questions in two columns, each kept whole */
+  [data-product] .pp-faqs {
+    columns: 2;
+    column-gap: 7mm;
+  }
+  [data-product] .pp-faqs > div {
+    break-inside: avoid;
+    padding-block: 2.4mm;
+  }
+  [data-product] .pp-faqs :is(h3, p) {
+    font-size: 0.86rem;
   }
 }

@@ -1,0 +1,127 @@
+/*
+ * The construction kit's art (art.tsx): the camera feed's frame and its overlays. Lengths in design pixels
+ * (var(--cku), set by the kit's root). The overlays are white on night at 0.8 or more, so they read over any sky.
+ * Nothing here moves: the scan lines and the grain are drawn once, never animated.
+ */
+
+.cam {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border-radius: calc(var(--cku) * 12);
+  overflow: hidden;
+  background: #0e1726;
+  isolation: isolate;
+}
+.camSvg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.camTop,
+.camBottom {
+  position: absolute;
+  left: calc(var(--cku) * 8);
+  right: calc(var(--cku) * 8);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cku) * 5);
+  min-width: 0;
+  pointer-events: none;
+}
+.camTop {
+  top: calc(var(--cku) * 8);
+}
+.camBottom {
+  bottom: calc(var(--cku) * 8);
+  justify-content: space-between;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 5);
+  height: calc(var(--cku) * 20);
+  padding: 0 calc(var(--cku) * 7);
+  border-radius: calc(var(--cku) * 6);
+  background: rgb(14 23 38 / 0.82);
+  color: #ffffff;
+  font-size: calc(var(--cku) * 10.5);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.live {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  flex: none;
+}
+.live i {
+  width: calc(var(--cku) * 6);
+  height: calc(var(--cku) * 6);
+  border-radius: 50%;
+  background: #f0483a;
+  flex: none;
+}
+.liveTag i {
+  background: #ffb81c;
+}
+.name {
+  font-weight: 600;
+  display: block;
+  line-height: calc(var(--cku) * 20);
+}
+.sample {
+  margin-left: auto;
+  background: rgb(255 255 255 / 0.92);
+  color: #15181e;
+  font-weight: 600;
+  flex: none;
+}
+.time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.project {
+  display: block;
+  line-height: calc(var(--cku) * 20);
+}
+.small .pill {
+  height: calc(var(--cku) * 17);
+  padding: 0 calc(var(--cku) * 5);
+  font-size: calc(var(--cku) * 9.5);
+}
+.small .name,
+.small .project {
+  line-height: calc(var(--cku) * 17);
+}
+.small .camTop {
+  top: calc(var(--cku) * 6);
+  left: calc(var(--cku) * 6);
+  right: calc(var(--cku) * 6);
+}
+.small .camBottom {
+  bottom: calc(var(--cku) * 6);
+  left: calc(var(--cku) * 6);
+  right: calc(var(--cku) * 6);
+}
+.offline {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.offline .pill {
+  height: calc(var(--cku) * 24);
+  padding: 0 calc(var(--cku) * 10);
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 600;
+}

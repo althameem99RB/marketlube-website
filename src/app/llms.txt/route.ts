@@ -17,7 +17,10 @@
  * Proposals (10 Oct 2026, docs/research/proposals-2026-10-10/plan.md): each
  * published proposal in the registry (src/content/proposals) with its
  * product, the buyer as the page words it (never named) and its price; the
- * /proposals hub only once it is indexable (3 proposals).
+ * /proposals hub only once it is indexable (3 proposals). An open proposal
+ * (Odanta, 11 Oct 2026) is a ready design, not a buyer's quote: its line
+ * gives its "from" prices in every market (marketsLine, from prices.ts) and
+ * says no one runs it yet, never "in total" or "what the buyer asked for".
  */
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
@@ -35,7 +38,7 @@ import { getAllPosts } from "@/lib/blog";
 import { indexableUrls } from "@/lib/indexable";
 import { SITE_URL } from "@/lib/seo";
 import { pageUrl } from "@/lib/page-url";
-import { aed, countWord, fromLine, inr } from "@/lib/price";
+import { aed, countWord, fromLine, inr, marketsLine } from "@/lib/price";
 import { getPrice, LEAD_PRICE, TAX_LINE } from "@/content/prices";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -146,11 +149,18 @@ export function GET() {
     ...proposals
       .filter((p) => ok(proposalPath(p.slug)))
       .map((p) =>
-        link(
-          `${p.productName}: ${p.h1}`,
-          proposalPath(p.slug),
-          `${p.subtitle}: what the buyer asked for, sample screens with made-up data, the timeline and the price (${p.price.total} in total, prepared ${p.date}).`,
-        ),
+        p.kind === "open"
+          ? link(
+              p.h1.startsWith(`${p.productName}:`) ? p.h1 : `${p.productName}: ${p.h1}`,
+              proposalPath(p.slug),
+              // a ready design offered to any buyer: its "from" prices in every market, and who runs it (no one yet)
+              `${p.subtitle}: a ready design with sample screens on made-up data; ${lowerFirst(p.honesty.split(/(?<=\.)\s/)[0]).replace(/\.$/, "")}. From ${marketsLine(p.prices.core)}, ${TAX_LINE}.`,
+            )
+          : link(
+              `${p.productName}: ${p.h1}`,
+              proposalPath(p.slug),
+              `${p.subtitle}: what the buyer asked for, sample screens with made-up data, the timeline and the price (${p.price.total} in total, prepared ${p.date}).`,
+            ),
       ),
   ];
   const posts = getAllPosts().filter((p) => ok(`/blog/${p.slug}`));

@@ -94,6 +94,16 @@
  *   each carries at least 5 numbers, dates or names no sibling carries · the vendor posts (cut 2, item 8):
  *   B14, IT3, A6 and IT2, scheduled ones too, share no more than two H2s (h2-family) and at most 20%
  *   of the smaller post's 8-word sequences (overlap), push 23's limits.
+ *   · the proposals (11 Oct 2026, the dental build manifest §6.B item 8; the logic in scripts/lib/it-lint.mjs,
+ *   proven by scripts/it-services.test.mjs and scripts/proposals.test.mjs): an open proposal
+ *   (OPEN_PROPOSAL_PATHS) is a price page, read in seven currencies (a client's quote stays exempt) ·
+ *   proposal-ld: never Product, SoftwareApplication, AggregateRating, Review or FAQPage on a proposal; an
+ *   open proposal's Service offers one Offer per currency of its core price (seven for Odanta), each a
+ *   priceSpecification minPrice, never price; a VideoObject only with a dated uploadDate · proposal-family:
+ *   each proposal's visible main text (data-lint-template elements left out) shares at most 20% of the
+ *   smaller one's 8-word sequences with any other proposal and carries at least 5 numbers, dates or names
+ *   no other carries · dental-cluster: the same limits across the dental page, the other proposals and
+ *   every dental post on disk (read as markdown).
  *   · video sitemap (/sitemap-videos.xml, src/lib/sitemap.ts videoUrlset):
  *   its pages are exactly the indexable pages with VideoObject JSON-LD, all
  *   in the other sitemaps; each page's <video:video> entries equal its
@@ -1394,6 +1404,63 @@ for (const slug of scheduledSlugs) {
  * prices.ts (IT.pricePagePath excludes them by name, IT.isClientQuotePath; scripts/proposals.test.mjs
  * proves the service pages, /pricing and the Calicut page are still checked).
  */
+/**
+ * The dental software vendors' published prices DN8 and DN7 quote (plan §7.3, seo.md §3.2, §3.5; each read on
+ * 11 Oct 2026 at the vendor's own page, the post links and dates it), normalised: "INR 3990" matches "₹3,990" and
+ * "INR 3,990". The posts' re-reads (DN7 at 06:51 IST, DN8 at 07:38 to 07:49 IST, 11 Oct 2026) changed no figure here;
+ * four descriptions were corrected after them (Densmart, Qvickbill, Smile Ledger, Aumy: lane N, 11 Oct 2026). The
+ * posts also print MolarPlus's ₹3,830 and ₹9,590 a year, its Growth plan's ₹1,500 a month (₹14,400 a year), Dentomate
+ * Pro's ₹666 a month (₹7,990 a year), Dentospire Enterprise's ₹29,997 a year, Dentobees' further branches (₹5,000,
+ * ₹7,500, ₹10,000) and WhatsApp rates (₹0.19, ₹0.95), and heyAnaya's AED 2,000 and AED 2,500; none follows "from", so
+ * none is listed (a figure joins only when a post quotes it after "from")
+ */
+const DENTAL_VENDOR_FIGURES = [
+  // MolarPlus, https://www.molarplus.com/ : Plus from ₹399 a month, ₹319 a month billed yearly; plus GST (read 11 Oct 2026)
+  "INR 399",
+  "INR 319",
+  // Dentomate, https://dentomate.in/ : Starter ₹399 a month or ₹333 billed yearly, ₹3,990 a year (read 11 Oct 2026)
+  "INR 333",
+  "INR 3990",
+  // DentiSoft, https://dentisoft.in/ : ₹799 (Clinic) and ₹1,799 (Clinic Plus) a month, tax included; its ₹1,499 and
+  // ₹2,999 are struck-through "full prices" (read 11 Oct 2026)
+  "INR 799",
+  "INR 1799",
+  // Densmart, https://www.densmart.in/ : ₹1,499 a month for a clinic; ₹2,999 a month is its plan for dental colleges
+  // (read 11 Oct 2026)
+  "INR 1499",
+  "INR 2999",
+  // Dentospire, https://dentospire.com/ : free, ₹7,497 and ₹14,997 a year (read 11 Oct 2026)
+  "INR 7497",
+  "INR 14997",
+  // Dentobees, https://www.dentobees.com/ : ₹12,000, ₹20,000 and ₹38,000 a year plus GST (read 11 Oct 2026)
+  "INR 12000",
+  "INR 20000",
+  "INR 38000",
+  // Qvickbill, https://qvickbill.in/ : software for dental labs, not clinics: ₹800 a month or ₹8,000 a year
+  // (read 11 Oct 2026)
+  "INR 800",
+  "INR 8000",
+  // D-Dental (Trichy), https://www.ddental.in/ : ₹6,999 and ₹8,999 a year (read 11 Oct 2026)
+  "INR 6999",
+  "INR 8999",
+  // Smile Ledger, https://smileledger.in/ : an Excel billing and records file, ₹999 once as a founding price for its
+  // first 50 clinics (list ₹7,999); the same page asks ₹2,999 to pay at once by UPI (as Densmart's figure above)
+  // (read 11 Oct 2026)
+  "INR 999",
+  "INR 7999",
+  // Aumy, https://www.aumai.co.in/pricing : its Clinic OS from ₹5,000 a month, plus a one-time set-up and data move
+  // of ₹50,000 to ₹1,00,000; the AI receptionist and calls are priced on top (read 11 Oct 2026)
+  "INR 5000",
+  "INR 50000",
+  "INR 100000",
+  // Sphyx, https://sphyx.in/erp-for/dental-clinic/ : custom, from ₹50,000, "you own the code" (read 11 Oct 2026)
+  // (₹50,000, as Aumy's set-up floor above)
+  // heyAnaya, https://heyanaya.ai/ : "three plans from AED 1,500 a month" (read 11 Oct 2026)
+  "AED 1500",
+  // Mawidi, https://mawidi.com/en/ai-receptionist-for-dental-clinics : "from ~SAR 840/mo" (read 11 Oct 2026)
+  "SAR 840",
+];
+
 const PRICE_ALLOW = {
   // packaging's planning range for bilingual GCC packs ("typically start from AED 2,500 per SKU"): not an IT price
   // (it equals the AI step's Gulf figure today only by chance)
@@ -1407,14 +1474,27 @@ const PRICE_ALLOW = {
   // a year" (it equals the Shopify store's figure today only by chance). IT1, IT2 and A2's national section quote
   // their market figures as ranges, which the check skips, so they need no entry
   "/blog/odoo-pricing-india": ["₹1.2 lakh"],
+  // DN8 and DN7 (the dental posts, 11 Oct 2026): the dental software vendors' published prices, each linked and dated
+  // in the post, all read on 11 Oct 2026 (docs/research/dental-2026-10-11/plan.md §7.3, seo.md §3.2 and §3.5), in the
+  // normalised form (currency code, digits without commas: it matches "₹3,990" and "INR 3,990")
+  "/blog/dental-software-cost-india": DENTAL_VENDOR_FIGURES,
+  "/blog/custom-vs-monthly-dental-software": DENTAL_VENDOR_FIGURES,
+  // CN1 (the construction posts, 11 Oct 2026): the sellers' prices it quotes after "from", each named and dated in the
+  // post, read on 11 Oct 2026, most as search summaries, and re-read at the vendor's own page before its day
+  // (docs/research/construction-2026-10-11/seo.md §6, CN1): CloudHouse's custom ERP "from ₹2.5 lakh" (₹2,50,000 in its
+  // three-year table), Powerplay "from ₹71,999 a year" (Techjockey's listing), FirstBit's cloud ERP "from AED 475 a
+  // month"; normalised as for the dental posts
+  "/blog/construction-erp-cost-india": ["INR 250000", "INR 71999", "AED 475"],
 };
-const allowed = IT.allowedValues(itPrices, allServices.filter((s) => s.pricing).map((s) => s.pricing.from));
+/** Each DN post's packs (a service's own pack prices) and this page's own allowed set, per path (a proposal-only row counts only on its page and its posts) */
+const servicePacks = allServices.filter((s) => s.pricing).map((s) => s.pricing.from);
+const allowedOn = (path) => IT.allowedValues(itPrices, servicePacks, { path });
 let priceChecked = 0;
 for (const [p, pg] of pages) {
   if (!IT.pricePagePath(p)) continue;
   priceChecked++;
   const blocks = [...IT.mainBlocks(pg.html), pg.description ?? ""];
-  for (const m of IT.priceMismatches(blocks, allowed, PRICE_ALLOW[p] ?? []))
+  for (const m of IT.priceMismatches(blocks, allowedOn(p), PRICE_ALLOW[p] ?? []))
     fail("price-consistency", p, `"from ${m.figure}" is not a price in src/content/prices.ts (nor a listed quote): ${m.phrase}`);
 }
 for (const slug of IT.PRICE_POSTS) {
@@ -1426,7 +1506,7 @@ for (const slug of IT.PRICE_POSTS) {
   priceChecked++;
   const { frontmatter, strippedSource } = getFrontmatter(read(f));
   const blocks = [...IT.markdownBlocks(strippedSource), frontmatter?.description ?? ""];
-  for (const m of IT.priceMismatches(blocks, allowed, PRICE_ALLOW[`/blog/${slug}`] ?? []))
+  for (const m of IT.priceMismatches(blocks, allowedOn(`/blog/${slug}`), PRICE_ALLOW[`/blog/${slug}`] ?? []))
     fail("price-consistency", `/blog/${slug}`, `"from ${m.figure}" is not a price in src/content/prices.ts (nor a listed quote): ${m.phrase}`);
 }
 notes.push(`price consistency: ${priceChecked} pages and posts against ${itPrices.length} prices`);
@@ -1480,6 +1560,135 @@ for (let i = 0; i < itPostMembers.length; i++)
       fail("overlap", `${a.name} ~ ${b.name}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${(100 * r.share).toFixed(1)}%, max ${100 * BL.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
   }
 notes.push(`it-posts (B14, IT3, A6, IT2): h2-family worst pair shares ${itFam.worst}; overlap ${itPostOverlap.join("; ")}`);
+
+/* ———————————————— checks: the proposals (11 Oct 2026, the dental build manifest §6.B item 8) ———————————————— */
+
+const { proposals: allProposals } = await loadData("src/content/proposals/index.ts");
+const { marketsFor } = await loadData("src/lib/price.ts");
+const proposalPages = [...pages.keys()].filter((p) => /^\/proposals\/[^/]+$/.test(p));
+const ldBlocks = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].flatMap(([, raw]) => {
+    try {
+      return [JSON.parse(raw)];
+    } catch {
+      return []; // reported by the JSON-LD check
+    }
+  });
+
+// proposal-ld: the markup each proposal may carry (an open one: a Service with one minPrice Offer per currency)
+const openSlugs = allProposals.filter((x) => x.kind === "open").map((x) => `/proposals/${x.slug}`);
+if (openSlugs.join("|") !== [...IT.OPEN_PROPOSAL_PATHS].join("|"))
+  fail("proposal-ld", "scripts/lib/it-lint.mjs", `OPEN_PROPOSAL_PATHS (${IT.OPEN_PROPOSAL_PATHS.join(", ")}) ≠ the registry's open proposals (${openSlugs.join(", ") || "none"})`);
+for (const p of proposalPages) {
+  const content = allProposals.find((x) => `/proposals/${x.slug}` === p);
+  const open = content?.kind === "open";
+  for (const gap of IT.proposalLdGaps(ldBlocks(pages.get(p).html), { open, currencies: open ? [...marketsFor(content.prices.core)] : [] }))
+    fail("proposal-ld", p, gap);
+}
+
+// proposal-family: each proposal's own words (template elements left out) against every other proposal
+const famMembers = proposalPages.map((p) => ({ path: p, text: BL.visibleMainText(pages.get(p).html), blocks: IT.mainBlocks(pages.get(p).html) }));
+const fam = IT.familyGaps(famMembers);
+for (const r of fam.overlaps)
+  fail("proposal-family", `${r.a} ~ ${r.b}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${(100 * r.share).toFixed(1)}%, max ${100 * IT.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
+for (const r of fam.thin)
+  fail("proposal-family", r.path, `${r.unique.length} numbers, dates or names no other proposal carries (min ${IT.UNIQUE_MIN}): ${r.unique.join(", ") || "none"}`);
+if (proposalPages.length)
+  notes.push(
+    `proposal family: ${proposalPages.length} proposals; overlap ${fam.pairs.map((r) => `${r.a.slice(11)} ~ ${r.b.slice(11)} ${(100 * r.share).toFixed(1)}%`).join("; ") || "none to compare"}; unique facts ${fam.unique.map((r) => `${r.path.slice(11)} ${r.unique.length}`).join(", ") || "n/a"}`,
+  );
+
+// dental-cluster: the dental page, the other proposals and every dental post on disk (scheduled ones too, as markdown)
+const DENTAL_PAGE = "/proposals/dental-clinic-management-software";
+const DENTAL_POSTS = [
+  "custom-vs-monthly-dental-software",
+  "dental-clinic-software-kerala",
+  "dental-software-dubai-uae",
+  "dental-software-cost-india",
+  "dental-clinic-software-kuwait",
+  "dental-clinic-software-qatar",
+  "dental-recall-follow-up-automation",
+  "whatsapp-reminders-dental-clinic",
+  "dental-software-rules-india-gcc",
+  "dental-clinic-software-features-checklist",
+];
+if (pages.has(DENTAL_PAGE)) {
+  const cluster = [...famMembers];
+  for (const slug of DENTAL_POSTS) {
+    const md = postBody(slug);
+    if (md) cluster.push({ path: `/blog/${slug}`, text: BL.markdownText(md), blocks: IT.markdownBlocks(md) });
+  }
+  const cl = IT.familyGaps(cluster);
+  for (const r of cl.overlaps)
+    fail("dental-cluster", `${r.a} ~ ${r.b}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${(100 * r.share).toFixed(1)}%, max ${100 * IT.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
+  for (const r of cl.thin)
+    fail("dental-cluster", r.path, `${r.unique.length} numbers, dates or names no sibling in the dental cluster carries (min ${IT.UNIQUE_MIN}): ${r.unique.join(", ") || "none"}`);
+  notes.push(
+    `dental cluster: ${cluster.length} members, worst overlap ${cl.pairs
+      .slice(0, 2)
+      .map((r) => `${r.a} ~ ${r.b} ${(100 * r.share).toFixed(1)}%`)
+      .join("; ")}; fewest unique facts ${[...cl.unique].sort((a, b) => a.unique.length - b.unique.length).slice(0, 2).map((r) => `${r.path} ${r.unique.length}`).join(", ")}`,
+  );
+}
+
+// pets-cluster (Tailora, 11 Oct 2026; docs/research/pets-2026-10-11/plan.md §7): the pet care page, the other
+// proposals and every pet care post on disk (held ones too, as markdown), held to the same overlap and unique-fact
+// limits as the dental cluster
+const PETS_PAGE = "/proposals/pet-care-management-software";
+const PETS_POSTS = ["pet-dog-licence-kerala", "pet-registration-dubai", "pet-vaccine-reminder-calendar-india", "pet-grooming-software-cost-india"];
+if (pages.has(PETS_PAGE)) {
+  const cluster = [...famMembers];
+  for (const slug of PETS_POSTS) {
+    const md = postBody(slug);
+    if (md) cluster.push({ path: `/blog/${slug}`, text: BL.markdownText(md), blocks: IT.markdownBlocks(md) });
+  }
+  const cl = IT.familyGaps(cluster);
+  for (const r of cl.overlaps)
+    fail("pets-cluster", `${r.a} ~ ${r.b}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${(100 * r.share).toFixed(1)}%, max ${100 * IT.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
+  for (const r of cl.thin)
+    fail("pets-cluster", r.path, `${r.unique.length} numbers, dates or names no sibling in the pet care cluster carries (min ${IT.UNIQUE_MIN}): ${r.unique.join(", ") || "none"}`);
+  notes.push(
+    `pets cluster: ${cluster.length} members, worst overlap ${cl.pairs
+      .slice(0, 2)
+      .map((r) => `${r.a} ~ ${r.b} ${(100 * r.share).toFixed(1)}%`)
+      .join("; ")}; fewest unique facts ${[...cl.unique].sort((a, b) => a.unique.length - b.unique.length).slice(0, 2).map((r) => `${r.path} ${r.unique.length}`).join(", ")}`,
+  );
+}
+
+// construction-cluster (Lintora, 11 Oct 2026; docs/research/construction-2026-10-11/seo.md §6.3): the construction
+// ERP page, the other proposals and every construction post on disk (held ones too, as markdown), held to the same
+// overlap and unique-fact limits as the dental and pet care clusters
+const CONSTRUCTION_PAGE = "/proposals/construction-erp-software";
+const CONSTRUCTION_POSTS = [
+  "construction-erp-cost-india",
+  "construction-software-kerala",
+  "construction-software-uae",
+  "construction-software-saudi-arabia",
+  "ra-bill-retention-contractors",
+  "construction-payroll-wps-gcc",
+  "construction-erp-vs-site-app",
+  "construction-site-camera-privacy",
+  "construction-crm-contractors",
+  "construction-software-cost-gcc",
+];
+if (pages.has(CONSTRUCTION_PAGE)) {
+  const cluster = [...famMembers];
+  for (const slug of CONSTRUCTION_POSTS) {
+    const md = postBody(slug);
+    if (md) cluster.push({ path: `/blog/${slug}`, text: BL.markdownText(md), blocks: IT.markdownBlocks(md) });
+  }
+  const cl = IT.familyGaps(cluster);
+  for (const r of cl.overlaps)
+    fail("construction-cluster", `${r.a} ~ ${r.b}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${(100 * r.share).toFixed(1)}%, max ${100 * IT.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
+  for (const r of cl.thin)
+    fail("construction-cluster", r.path, `${r.unique.length} numbers, dates or names no sibling in the construction cluster carries (min ${IT.UNIQUE_MIN}): ${r.unique.join(", ") || "none"}`);
+  notes.push(
+    `construction cluster: ${cluster.length} members, worst overlap ${cl.pairs
+      .slice(0, 2)
+      .map((r) => `${r.a} ~ ${r.b} ${(100 * r.share).toFixed(1)}%`)
+      .join("; ")}; fewest unique facts ${[...cl.unique].sort((a, b) => a.unique.length - b.unique.length).slice(0, 2).map((r) => `${r.path} ${r.unique.length}`).join(", ")}`,
+  );
+}
 
 // reading lists may name a planned post before its file exists (src/lib/blog.ts): say which still wait
 const planned = new Set();

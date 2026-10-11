@@ -26,6 +26,15 @@
  *   fail (buyer-lint.mjs's overlap, over the IT siblings).
  * - unique facts: each IT page carries at least 5 numbers, dates or names
  *   that no sibling carries.
+ *
+ * Open proposals (11 Oct 2026, the dental build manifest §6.B item 8; plan
+ * §6.7, site.md §3.6): an open proposal (OPEN_PROPOSAL_PATHS) prints list
+ * prices, so it is a price page; only a client's quote (SafarDesk) stays
+ * exempt. The figures read in seven currencies (₹, Rs, INR, AED, QAR, SAR,
+ * KWD, OMR, BHD, and a merged "AED, QAR or SAR 5,000"), each held to its
+ * own currency's set (QAR and SAR the Gulf figure; KWD, OMR and BHD the
+ * rows' dinar figures); a row only a proposal prints is allowed only on its
+ * page and on the posts that sell it (PROPOSAL_ROW_POSTS).
  */
 import { decode, dropElements, mainOf, overlap, OVERLAP_MAX } from "./buyer-lint.mjs";
 
@@ -45,7 +54,42 @@ export const IT_SERVICE_SLUGS = [
 ];
 export const IT_PAGES = [...IT_SERVICE_SLUGS.map((s) => `/services/${s}`), "/pricing", "/web-design-company-calicut"];
 
-/** The posts whose "our price" lines the price check reads (IT plan §17.11, item 2): B11, N3, W9, A2, IT1 to IT3 */
+/**
+ * The dental posts that print Odanta's prices (dental plan §6.7, §7): DN1 to DN4 and DN6 to DN8, each with local
+ * prices. A post with no file yet is skipped with a note, as the IT posts were
+ */
+export const DENTAL_PRICE_POSTS = [
+  "dental-clinic-software-kerala",
+  "dental-software-dubai-uae",
+  "dental-clinic-software-qatar",
+  "dental-clinic-software-kuwait",
+  "dental-software-rules-india-gcc",
+  "custom-vs-monthly-dental-software",
+  "dental-software-cost-india",
+];
+
+/**
+ * The pet care posts that print Tailora's prices (docs/research/pets-2026-10-11/plan.md §7): held (dated 2099-01-01)
+ * until the lead releases them; a post with no page yet is skipped as the dental ones were
+ */
+export const PETS_PRICE_POSTS = ["pet-grooming-software-cost-india"];
+
+/**
+ * The construction posts that print Lintora's prices (docs/research/construction-2026-10-11/pricing.md §7): CN1 to CN4,
+ * CN6 and CN7 (CN5 and CN8 print no price of ours); a post with no page yet is skipped as the dental ones were
+ */
+export const CONSTRUCTION_PRICE_POSTS = [
+  "construction-erp-cost-india",
+  "construction-software-kerala",
+  "construction-software-uae",
+  "construction-software-saudi-arabia",
+  "construction-payroll-wps-gcc",
+  "construction-erp-vs-site-app",
+  "construction-crm-contractors",
+  "construction-software-cost-gcc",
+];
+
+/** The posts whose "our price" lines the price check reads (IT plan §17.11, item 2): B11, N3, W9, A2, IT1 to IT3, and the dental posts */
 export const PRICE_POSTS = [
   "custom-software-development-cost-india",
   "ai-automation-cost-india",
@@ -54,17 +98,38 @@ export const PRICE_POSTS = [
   "app-development-cost-india",
   "erp-implementation",
   "odoo-pricing-india",
+  ...DENTAL_PRICE_POSTS,
+  ...PETS_PRICE_POSTS,
+  ...CONSTRUCTION_PRICE_POSTS,
 ];
 
 /**
- * A proposal page (/proposals/<slug>, 10 Oct 2026): one client's quote for one scope, never a list price, so the
- * price check never reads it, whatever the list of price pages becomes. The exemption is for these pages only.
+ * The open proposals (11 Oct 2026): a ready design offered to any buyer, priced "from" by src/content/prices.ts, so
+ * each is a price page. scripts/proposals.test.mjs keeps this list equal to the registry's open slugs
  */
-export const isClientQuotePath = (p) => /^\/proposals(?:\/|$)/.test(p);
+export const OPEN_PROPOSAL_PATHS = [
+  "/proposals/construction-erp-software",
+  "/proposals/pet-care-management-software",
+  "/proposals/dental-clinic-management-software",
+];
 
-/** The pages whose "from" figures the price check reads: every service page, /pricing and the Calicut page (never a proposal) */
+/** Where a row only an open proposal prints (prices.ts listedOn "proposal") may be quoted: its page, and these posts */
+export const PROPOSAL_ROW_POSTS = {
+  "/proposals/dental-clinic-management-software": DENTAL_PRICE_POSTS.map((s) => `/blog/${s}`),
+  "/proposals/pet-care-management-software": PETS_PRICE_POSTS.map((s) => `/blog/${s}`),
+  "/proposals/construction-erp-software": CONSTRUCTION_PRICE_POSTS.map((s) => `/blog/${s}`),
+};
+
+/**
+ * A client's proposal (/proposals/<slug>, 10 Oct 2026): one client's quote for one scope, never a list price, so the
+ * price check never reads it, whatever the list of price pages becomes. The exemption is for these pages only: an
+ * open proposal (OPEN_PROPOSAL_PATHS) is a price page. (The hub, /proposals, prints no prices.)
+ */
+export const isClientQuotePath = (p) => /^\/proposals(?:\/|$)/.test(p) && !OPEN_PROPOSAL_PATHS.includes(p);
+
+/** The pages whose "from" figures the price check reads: every service page, /pricing, the Calicut page and every open proposal (never a client's quote) */
 export const pricePagePath = (p) =>
-  !isClientQuotePath(p) && (/^\/services\/[^/]+$/.test(p) || p === "/pricing" || p === "/web-design-company-calicut");
+  !isClientQuotePath(p) && (/^\/services\/[^/]+$/.test(p) || p === "/pricing" || p === "/web-design-company-calicut" || OPEN_PROPOSAL_PATHS.includes(p));
 
 /* ———————————————— text ———————————————— */
 
@@ -164,54 +229,76 @@ export function ownBrandHits(text) {
 
 /* ———————————————— price consistency ———————————————— */
 
-const FIGURE = String.raw`(₹|Rs\.?\s?|AED\s?)(\d[\d,]*(?:\.\d+)?)(\s?(?:lakh|lakhs|crore|crores|cr)\b)?`;
-/** "from ₹60,000", "starts from ₹2 lakh", "From AED 8,000" */
-export const FROM_FIGURE = new RegExp(String.raw`\b(?:starts?\s+from|from)\s+` + FIGURE, "gi");
+const FIGURE = String.raw`(₹|Rs\.?\s?|(?:INR|AED|QAR|SAR|KWD|OMR|BHD)\s?)(\d[\d,]*(?:\.\d+)?)(\s?(?:lakh|lakhs|crore|crores|cr)\b)?`;
+/** The currencies a merged figure lists before its last one ("AED, QAR or SAR 5,000", "OMR or BHD 500"): read as the last */
+const CURRENCY_LIST = String.raw`(?:(?:AED|QAR|SAR|KWD|OMR|BHD)(?:\s*,\s*|\s+or\s+))*`;
+/** "from ₹60,000", "starts from ₹2 lakh", "From AED 8,000", "from INR 1,00,000", "from KWD 400", "From AED, QAR or SAR 5,000" */
+export const FROM_FIGURE = new RegExp(String.raw`\b(?:starts?\s+from|from)\s+` + CURRENCY_LIST + FIGURE, "gi");
 /**
  * What follows a figure that makes it the start of a range: "… to ₹6 lakh", "… a workflow to ₹10 lakh", "–₹8,000".
  * Never "up to": "from ₹60,000 for up to 8 pages" and "from ₹8,000 a month for up to 10 users" are our own prices
  * with their scope, not a range, so they are checked (push 25 round 1: the lookbehind closed that hole)
  */
-const RANGE_TAIL = /^\s*(?:[a-z][a-z ,]{0,30}?\s)?(?<!\bup\s)(?:to|–|-)\s*(?:₹|Rs\.?|AED)?\s?\d/i;
+const RANGE_TAIL = /^\s*(?:[a-z][a-z ,]{0,30}?\s)?(?<!\bup\s)(?:to|–|-)\s*(?:₹|Rs\.?|INR|AED|QAR|SAR|KWD|OMR|BHD)?\s?\d/i;
 
-/** "₹1.2 lakh" → { cur: "INR", value: 120000 }; "AED 8,000" → { cur: "AED", value: 8000 } */
+/** Every currency a figure is read in (the allowed sets, one per currency) */
+export const CURRENCIES = ["INR", "AED", "QAR", "SAR", "KWD", "OMR", "BHD"];
+
+/** "₹1.2 lakh" → { cur: "INR", value: 120000 }; "AED 8,000" → { cur: "AED", value: 8000 }; "KWD 400" → { cur: "KWD", value: 400 } */
 export function parseFigure(sign, digits, unit) {
   const n = Number(digits.replace(/,/g, ""));
   const u = (unit ?? "").trim().toLowerCase();
   const mult = u.startsWith("lakh") ? 1e5 : u.startsWith("cr") ? 1e7 : 1;
-  return { cur: /aed/i.test(sign) ? "AED" : "INR", value: Math.round(n * mult) };
+  const code = /^(INR|AED|QAR|SAR|KWD|OMR|BHD)/i.exec(sign.trim())?.[1]?.toUpperCase();
+  return { cur: code ?? "INR", value: Math.round(n * mult) };
+}
+
+/** Whether a row only an open proposal prints may be quoted on `path`: its own page, or a post that sells it */
+export function proposalRowAllowed(p, path) {
+  if (p.listedOn !== "proposal") return true;
+  if (!path || !p.page) return false;
+  return path === p.page || (PROPOSAL_ROW_POSTS[p.page] ?? []).includes(path);
 }
 
 /**
- * Every value our prices allow: each price's INR and AED (QAR and SAR are the same figure), each add-on on
- * its own, and any service's own pack (the SaaS explainer videos' `pricing`). `combos`: a base plus k
- * add-ons (15 pages = ₹60,000 + 7 × ₹5,000 = ₹95,000), allowed only where the words before the figure name
- * a count of the add-on's unit ("15 pages start from ₹95,000"), so a seller's ₹35,000 never passes as 10 users
- * plus 45, and "our pricing page" before a figure never passes it as a page count.
+ * Every value our prices allow, one set per currency: each price's INR, its Gulf figure in AED, QAR and SAR, its
+ * KWD, OMR and BHD figures where it has them (`dinar`), each add-on on its own, and any service's own pack (the SaaS
+ * explainer videos' `pricing`, in INR and AED). A row only an open proposal prints (`listedOn: "proposal"`) counts
+ * only on `path` when that is its page or one of the posts that sell it (PROPOSAL_ROW_POSTS). `combos`: a base plus
+ * k add-ons (15 pages = ₹60,000 + 7 × ₹5,000 = ₹95,000), allowed only where the words before the figure name a count
+ * of the add-on's unit ("15 pages start from ₹95,000"), so a seller's ₹35,000 never passes as 10 users plus 45, and
+ * "our pricing page" before a figure never passes it as a page count.
  */
-export function allowedValues(prices, packs = []) {
-  const inr = new Set();
-  const aed = new Set();
+export function allowedValues(prices, packs = [], { path } = {}) {
+  const sets = Object.fromEntries(CURRENCIES.map((c) => [c, new Set()]));
   const combos = [];
   for (const p of prices) {
-    inr.add(p.from.inr);
-    aed.add(p.from.aed);
+    if (!proposalRowAllowed(p, path)) continue;
+    sets.INR.add(p.from.inr);
+    sets.AED.add(p.from.aed);
+    sets.QAR.add(p.from.qar ?? p.from.aed);
+    sets.SAR.add(p.from.sar ?? p.from.aed);
+    if (p.dinar) {
+      sets.KWD.add(p.dinar.kwd);
+      sets.OMR.add(p.dinar.omr);
+      sets.BHD.add(p.dinar.bhd);
+    }
     if (p.extra) {
-      inr.add(p.extra.inr);
-      aed.add(p.extra.gulf);
-      const c = { per: p.extra.per, INR: new Set(), AED: new Set() };
+      sets.INR.add(p.extra.inr);
+      for (const g of ["AED", "QAR", "SAR"]) sets[g].add(p.extra.gulf);
+      const c = { per: p.extra.per, INR: new Set(), AED: new Set(), QAR: new Set(), SAR: new Set(), KWD: new Set(), OMR: new Set(), BHD: new Set() };
       for (let k = 1; k <= 60; k++) {
         c.INR.add(p.from.inr + k * p.extra.inr);
-        c.AED.add(p.from.aed + k * p.extra.gulf);
+        for (const g of ["AED", "QAR", "SAR"]) c[g].add(p.from.aed + k * p.extra.gulf);
       }
       combos.push(c);
     }
   }
   for (const pk of packs) {
-    inr.add(pk.inr);
-    aed.add(pk.aed);
+    sets.INR.add(pk.inr);
+    sets.AED.add(pk.aed);
   }
-  return { INR: inr, AED: aed, combos };
+  return { ...sets, combos };
 }
 
 /**
@@ -302,7 +389,7 @@ export { OVERLAP_MAX };
 export const UNIQUE_MIN = 5;
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec";
 const DATE = new RegExp(String.raw`\b\d{1,2}\s+(?:${MONTHS})\.?\s+\d{4}\b|\b(?:${MONTHS})\.?\s+\d{4}\b|\b\d{4}-\d{2}-\d{2}\b`, "g");
-const MONEY = /(?:₹|Rs\.?\s?|AED\s?|QAR\s?|SAR\s?|USD\s?|\$)\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s?(?:lakh|crore|million|billion))?/gi;
+const MONEY = /(?:₹|Rs\.?\s?|INR\s?|AED\s?|QAR\s?|SAR\s?|KWD\s?|OMR\s?|BHD\s?|USD\s?|\$)\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s?(?:lakh|crore|million|billion))?/gi;
 const NUMBER = /\b\d{1,3}(?:,\d{2,3})+(?:\.\d+)?\b|\b\d+(?:\.\d+)?\s?%|\b\d{2,}(?:\.\d+)?\b/g;
 /** Capitalised words that start sentences or headings on any page: never a name by themselves */
 const COMMON = new Set(
@@ -392,4 +479,63 @@ export function uniqueFacts(pages) {
     const unique = [...s.facts].filter((f) => !others.has(f));
     return { path: s.path, unique, total: s.facts.size };
   });
+}
+
+/* ———————————————— proposals: their JSON-LD and their family (11 Oct 2026, the dental build manifest §6.B item 8) ———————————————— */
+
+/** Types never marked up on a proposal (plan §5.7; PRACTICES §5.4): no product, rating, review or pitch FAQ */
+export const PROPOSAL_LD_NEVER = ["Product", "SoftwareApplication", "AggregateRating", "Review", "FAQPage"];
+
+/** An ISO date-time with its time zone, as Google asks of a VideoObject's uploadDate ("2026-10-11T00:00:00+05:30") */
+const DATED = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/;
+
+/**
+ * What a proposal page's JSON-LD gets wrong (empty when right), from its parsed blocks: a forbidden type anywhere;
+ * a VideoObject without a dated uploadDate; and, on an open proposal (`open`), anything but one Service whose
+ * Offers are exactly one per currency of `currencies` (its core price's markets), each a "from" price
+ * (priceSpecification.minPrice, never `price`, on the Offer or its specification)
+ */
+export function proposalLdGaps(blocks, { open = false, currencies = [] } = {}) {
+  const nodes = [];
+  const walk = (n) => {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (!n || typeof n !== "object") return;
+    if (n["@type"]) nodes.push(n);
+    Object.values(n).forEach(walk);
+  };
+  walk(blocks);
+  const types = (n) => [].concat(n["@type"] ?? []);
+  const gaps = [];
+  for (const n of nodes) for (const t of types(n)) if (PROPOSAL_LD_NEVER.includes(t)) gaps.push(`${t} markup (never on a proposal)`);
+  for (const v of nodes.filter((n) => types(n).includes("VideoObject")))
+    if (!DATED.test(v.uploadDate ?? "")) gaps.push(`a VideoObject without a dated uploadDate ("${v.uploadDate ?? ""}")`);
+  if (open) {
+    const services = nodes.filter((n) => types(n).includes("Service"));
+    if (services.length !== 1) gaps.push(`${services.length} Service nodes (want 1)`);
+    const offers = services.flatMap((s) => [].concat(s.offers ?? []));
+    const got = offers.map((o) => o.priceCurrency).sort();
+    const want = [...currencies].sort();
+    if (got.join(",") !== want.join(",")) gaps.push(`Offers in ${got.join(", ") || "no currency"} (want one each in ${want.join(", ")})`);
+    for (const o of offers) {
+      if ("price" in o || (o.priceSpecification && "price" in o.priceSpecification)) gaps.push(`the ${o.priceCurrency} Offer states price (a "from" price is priceSpecification.minPrice)`);
+      if (typeof o.priceSpecification?.minPrice !== "number") gaps.push(`the ${o.priceCurrency} Offer has no priceSpecification.minPrice`);
+    }
+  }
+  return gaps;
+}
+
+/**
+ * A family of texts (proposals, or the dental cluster: the page, SafarDesk and the dental posts), each
+ * { path, text, blocks }: the pairs sharing more than OVERLAP_MAX of the smaller one's 8-word sequences, and the
+ * members carrying fewer than UNIQUE_MIN numbers, dates or names no other member carries
+ */
+export function familyGaps(members, { overlapMax = OVERLAP_MAX, uniqueMin = UNIQUE_MIN } = {}) {
+  const pairs = siblingOverlap(members.map((m) => ({ path: m.path, text: m.text })));
+  const unique = members.length > 1 ? uniqueFacts(members.map((m) => ({ path: m.path, blocks: m.blocks }))) : [];
+  return {
+    pairs,
+    overlaps: pairs.filter((r) => r.share > overlapMax),
+    unique,
+    thin: unique.filter((r) => r.unique.length < uniqueMin),
+  };
 }

@@ -1,0 +1,279 @@
+/*
+ * DentalTour's 1280 x 720 stage (plan §8.2): a solid charcoal ground (#2A2A2A:
+ * no gradient, no glow, no glass), the light Odanta app inside its frames, a
+ * mint label naming each scene (bottom left, charcoal Outfit 600), and a
+ * white "Sample data" pill with charcoal words in the top-right corner. The
+ * bottom middle and the bottom right stay clear for the film player's
+ * captions and controls. Every moving value is set inline from the time;
+ * nothing here animates, and nothing reacts to the pointer (pointer-events
+ * none: no hover state can reach a recorded frame).
+ */
+
+.stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #2a2a2a;
+  color: #ffffff;
+  font-family: var(--font-outfit, "Outfit"), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+}
+/* The tour is drawn from the time alone: no CSS transition or animation may run inside it */
+.stage *,
+.stage *::before,
+.stage *::after {
+  transition: none !important;
+  animation: none !important;
+}
+/* zero specificity in all, so each block's own margin below wins, and so does every screen's: ".stage :where(p)"
+   tied with a screen's one-class rule and, loading last, took the margins off the screens' paragraphs in the tour
+   only (the patient app's "By the clinic's UPI QR" sat on its button) */
+:where(.stage p) {
+  margin: 0;
+}
+
+/* Desktop frame: 1000 px wide (the app at 0.78125), centred, 24 px from the top. The camera
+   (translate and scale from the frame's top-left corner) is set inline; no will-change, so
+   text is drawn sharp at every zoom */
+.deskWrap {
+  position: absolute;
+  inset: 0;
+  transform-origin: 640px 353px;
+}
+.desk {
+  position: absolute;
+  left: 140px;
+  top: 24px;
+  width: 1000px;
+  transform-origin: 0 0;
+}
+/* One screen of the frame (a page; two or three while a page slides in) */
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* The tour's marks inside a screen, in its design pixels: the ring (ringStyle's charcoal
+   outline with an offset, never a glow), a tap's ripple, and the cursor's layer */
+.ring {
+  position: absolute;
+  z-index: 55;
+  pointer-events: none;
+}
+.ripple {
+  position: absolute;
+  z-index: 58;
+  border-radius: 50%;
+  border: calc(var(--odpx) * 2) solid #2a2a2a;
+  pointer-events: none;
+}
+.cursorLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* The phone scene: big words on the left, the phone on the right */
+.phoneScene {
+  position: absolute;
+  inset: 0;
+}
+.phoneText {
+  position: absolute;
+  left: 96px;
+  top: 214px;
+  width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.big {
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #ffffff;
+}
+.phone {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+/* Words that rise into place: each word clips its own line */
+.kWord,
+.labelWord {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.kWord > span,
+.labelWord > span {
+  display: inline-block;
+}
+
+/* Title and end cards */
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+/* The lockup's parts move by custom properties (logo.tsx marks them data-part) */
+.lockup {
+  display: block;
+  overflow: visible;
+}
+.lockup [data-part="crown"] {
+  transform: translateY(var(--crown-y, 0px));
+  opacity: var(--crown-o, 1);
+}
+.lockup [data-part="roots"] {
+  transform: translateY(var(--roots-y, 0px));
+  opacity: var(--roots-o, 1);
+}
+.lockup [data-part="wordmark"] {
+  translate: var(--word-x, 0px) 0;
+  opacity: var(--word-o, 1);
+}
+/* The tagline in periwinkle on charcoal (6.03:1), typed in step with the voice; the full line keeps its space */
+.tagline {
+  position: relative;
+  margin-top: 40px;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: #9ba0fc;
+  white-space: nowrap;
+}
+.taglineGhost {
+  visibility: hidden;
+}
+.taglineShown {
+  position: absolute;
+  inset: 0;
+  text-align: left;
+}
+.descriptor {
+  margin-top: 14px;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #d8e2f0;
+}
+.endTag {
+  margin-top: 34px;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #9ba0fc;
+}
+
+/* Marketlube's navy end card (as SafarDesk's), in Poppins */
+.navy {
+  position: absolute;
+  inset: 0;
+  background: #0b1024;
+}
+.endCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+.endBig {
+  max-width: 1000px;
+  font-size: 54px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: #f5f7ff;
+}
+.endCta {
+  margin-top: 34px;
+  padding: 12px 28px 13px;
+  border-radius: 999px;
+  background: #c6f432;
+  color: #0b0d12;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.endUrl {
+  margin-top: 18px;
+  font-size: 19px;
+  font-weight: 500;
+  color: #8fa8ff;
+}
+
+/* The scene's label: a solid mint block, bottom left, charcoal Outfit 600 (9.87:1) */
+.label {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  z-index: 30;
+  display: flex;
+  gap: 0.26em;
+  padding: 9px 18px 10px;
+  border-radius: 10px;
+  background: #a1e79f;
+  color: #2a2a2a;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+/* "Sample data": a white pill with charcoal words, top right, on every product frame. A slate-300 hairline
+   (a line, not a shadow) keeps its edge when a close shot puts the light app under it */
+.pills {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #c3d2e7;
+  color: #2a2a2a;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.pillDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2a2a2a;
+}
+
+/* The block wipe into the two AI moments (mint into Odanta Voice, periwinkle into Ask Odanta) */
+.wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+}

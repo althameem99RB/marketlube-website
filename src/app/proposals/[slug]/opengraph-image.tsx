@@ -6,16 +6,19 @@
  * Its path is in SEGMENT_OG (src/lib/seo.ts), so this file, not the
  * default card, is the og:image. No figures on the card: a revised price
  * never leaves a stale picture behind. Static params mirror the page.
+ * An open proposal's card is its own folder's (11 Oct 2026: Odanta's
+ * periwinkle tile with its lockup, src/app/proposals/dental-clinic-
+ * management-software/opengraph-image.tsx), as its page is.
  */
 import { renderPageCard } from "@/components/og/pageCard";
-import { getProposal, proposalPath, proposals } from "@/content/proposals";
+import { getProposal, isOpenProposal, proposalPath, proposals } from "@/content/proposals";
 
 export const alt = "A Marketlube proposal: its title beside a flat colour tile";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return proposals.map((p) => ({ slug: p.slug }));
+  return proposals.filter((p) => !isOpenProposal(p)).map((p) => ({ slug: p.slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {

@@ -1143,8 +1143,13 @@ export const services: Service[] = [
       // driver (roles and integrations), with the care plan at B11's own floor; a pitch answer, so no FAQPage markup
       {
         question: "What does custom software cost with you?",
-        answer: `The number of user roles and integrations sets the price more than the number of screens. A small internal tool that replaces one spreadsheet starts from ${rs("sw-tool")}, and a web app or customer portal with two user roles and one integration from ${rs("sw-portal")}. In the UAE they start from ${gulf("sw-tool")} and ${gulf("sw-portal")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and a care plan starts ${fromLine("care-sw")}. Our 2026 guide shows what lean Kerala teams charge and why.`,
+        // RELEASE_DAY (Odanta, dental plan §7.5): the proposals line closes this answer; never a proof note (a proposal is never proof)
+        answer: `The number of user roles and integrations sets the price more than the number of screens. A small internal tool that replaces one spreadsheet starts from ${rs("sw-tool")}, and a web app or customer portal with two user roles and one integration from ${rs("sw-portal")}. In the UAE they start from ${gulf("sw-tool")} and ${gulf("sw-portal")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and a care plan starts ${fromLine("care-sw")}. Our 2026 guide shows what lean Kerala teams charge and why. Proposals with prices and sample screens: SafarDesk for school transport, Odanta for dental clinics.`,
         link: { text: "Our 2026 guide", href: "/blog/custom-software-development-cost-india" },
+        links: [
+          { text: "SafarDesk for school transport", href: "/proposals/school-transport-management-system-kuwait" },
+          { text: "Odanta for dental clinics", href: "/proposals/dental-clinic-management-software" },
+        ],
       },
       // push 25 (keywords.md IT-15): the India bridge as an FAQ, never a Dubai service page on .in (rule 4)
       {

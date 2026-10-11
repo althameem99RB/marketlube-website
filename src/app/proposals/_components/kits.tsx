@@ -1,8 +1,8 @@
 /**
- * Each proposal's own components, by slug: its interactive sample screens
- * and their static copy for print and the PDF. Content files stay plain
- * data (src/content/proposals), so the components are wired here; a
- * future proposal brings its own screens and adds one line.
+ * Each client proposal's own components, by slug: its interactive sample
+ * screens and their static copy for print and the PDF. Content files stay
+ * plain data (src/content/proposals), so the components are wired here; a
+ * future client proposal brings its own screens and adds one line.
  *
  * A proposal with no kit, or a kit with no Screens, renders no sample
  * screens section at all. With Screens but no ScreensPrint, the interactive
@@ -17,23 +17,21 @@
  * FilmPlayer (muted in view, sound, captions, "Watch full screen"), as the
  * home page plays the brand film; with no film the page plays `tour.src`
  * in a plain player (TourPlayer).
+ *
+ * Only the [slug] route imports this file (11 Oct 2026). Every client
+ * component a route's modules import loads on every page that route renders,
+ * with its CSS, whether it is imported statically or through next/dynamic
+ * (measured on a LIVE build: both proposals loaded the same 16 scripts and
+ * 5 stylesheets while the dental entry sat here). So an open proposal's kit
+ * lives in its own route folder instead (Odanta's:
+ * src/app/proposals/dental-clinic-management-software/kit.tsx), and this
+ * file stays SafarDesk's, as it shipped. The types: ./kit-types.ts.
  */
-import type { ComponentType } from "react";
 import { TransportScreens, TransportScreensPrint } from "@/components/proposals/transport";
-import { safardeskTour, type Film } from "@/content/films";
-import type { Proposal } from "@/content/proposals/types";
+import { safardeskTour } from "@/content/films";
+import type { ProposalKit } from "./kit-types";
 
-/** What the page passes a proposal's screens: the content's screen list, in order, and the product's name */
-export type ProposalScreensProps = { screens: Proposal["screens"]; productName: string };
-
-export type ProposalKit = {
-  /** The interactive sample screens (a client component), each labelled "Sample screen with made-up data" */
-  Screens?: ComponentType<ProposalScreensProps>;
-  /** The same screens, static, for print and the PDF */
-  ScreensPrint?: ComponentType<ProposalScreensProps>;
-  /** The product tour as a film (its files are the content's tour.src and tour.poster) */
-  film?: Film;
-};
+export type { ProposalKit, ProposalLogoProps, ProposalScreensProps } from "./kit-types";
 
 const KITS: Record<string, ProposalKit> = {
   "school-transport-management-system-kuwait": { Screens: TransportScreens, ScreensPrint: TransportScreensPrint, film: safardeskTour },

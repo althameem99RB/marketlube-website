@@ -115,6 +115,56 @@ if [ "$s" = 200 ] && [[ "$meta" != *noindex* ]] && [ "$insm" = 1 ] && [ "$c" -ge
 else fail "Furnixr: /work/furnixr-ecommerce → $s ${meta:-no robots meta}, in sitemaps: $insm, llms.txt mentions: $c (want 200, index, 1, at least 1)"; fi
 c=$(body "$B/ai-videos" | grep -c 'lounge-chair-in-the-round'); [ "$c" -ge 1 ] && pass "lounge-chair film on /ai-videos" || fail "/ai-videos has no lounge-chair film (no film is held back)"
 
+# The dental proposal, Odanta, and its four wave A posts (released with feat/dental, 11 Oct 2026;
+# docs/research/dental-2026-10-11/plan.md §9.5 item 8 and §10.4, the build manifest §6.N): the page 200, indexable, its
+# canonical itself, linking the four posts and no held one; its JSON-LD one Service with seven "from" Offers (each a
+# priceSpecification.minPrice, never price) and the tour's VideoObject; the PDF 200 as application/pdf; the film's four
+# files 200 (HEAD requests: the MP4s are never downloaded); /pricing shows "Odanta Core" and links the page; the page in
+# sitemap-proposals.xml and its tour in sitemap-videos.xml; the four posts 200, indexable, in sitemap-blog.xml, each
+# linking the page. One release with the narrated film (decision C16): DENTAL_FILM=0 turns the film's checks into INFO
+# lines, only for a release the founder sends without it.
+DP=/proposals/dental-clinic-management-software
+DENTAL_FILM=${DENTAL_FILM:-1}
+DN_POSTS="custom-vs-monthly-dental-software dental-clinic-software-kerala dental-software-dubai-uae dental-software-cost-india"
+DN_HELD="dental-clinic-software-qatar dental-clinic-software-kuwait dental-software-rules-india-gcc dental-clinic-software-features-checklist whatsapp-reminders-dental-clinic dental-recall-follow-up-automation"
+film_fail() { if [ "$DENTAL_FILM" = 0 ]; then info "film not checked as required (DENTAL_FILM=0): $*"; else fail "$*"; fi; }
+blogsm=$(body "$B/sitemap-blog.xml")
+h=$(head1 "$B$DP"); s=$(status "$h"); x=$(header "$h" x-robots-tag); dp=$(body "$B$DP")
+meta=$(printf '%s' "$dp" | grep -o '<meta name="robots"[^>]*>' | head -1)
+canon=$(printf '%s' "$dp" | grep -o '<link rel="canonical"[^>]*>' | head -1)
+if [ "$s" = 200 ] && [ -z "$x" ] && [[ "$meta" != *noindex* ]] && [[ "$canon" == *"href=\"$B$DP\""* ]]; then pass "dental $DP → 200, indexable, canonical itself"
+else fail "dental $DP → $s ${x:+X-Robots-Tag: $x }${meta:-no robots meta}, canonical '${canon:-missing}' (want 200, no noindex, href=\"$B$DP\")"; fi
+miss=""; for p in $DN_POSTS; do printf '%s' "$dp" | grep -q "href=\"/blog/$p\"" || miss="$miss $p"; done
+held=""; for p in $DN_HELD; do printf '%s' "$dp" | grep -q "/blog/$p" && ! grep -q "<loc>$B/blog/$p</loc>" <<<"$blogsm" && held="$held $p"; done
+[ -z "$miss$held" ] && pass "dental page links the four wave A posts and no held post" || fail "dental page:${miss:+ no link to$miss;}${held:+ names held post(s) not in the blog sitemap:$held}"
+ld=$(printf '%s' "$dp" | tr -d '\n' | grep -o '<script type="application/ld+json">[^<]*</script>')
+svc=$(printf '%s\n' "$ld" | grep -c '"@type":"Service"')
+mins=$(printf '%s' "$ld" | grep -o '"minPrice":[0-9.]*' | wc -l | tr -d ' ')
+curs=$(printf '%s' "$ld" | grep -o '"priceSpecification":{[^}]*}' | grep -o '"priceCurrency":"[A-Z]*"' | sed 's/.*:"//;s/"$//' | sort | paste -sd' ' -)
+priced=$(printf '%s' "$ld" | grep -o '"price":' | wc -l | tr -d ' ')
+if [ "$svc" = 1 ] && [ "$mins" = 7 ] && [ "$curs" = "AED BHD INR KWD OMR QAR SAR" ] && [ "$priced" = 0 ]; then pass "dental JSON-LD: one Service, 7 minPrice Offers ($curs), no price"
+else fail "dental JSON-LD: $svc Service, $mins minPrice, currencies [$curs], $priced \"price\" (want 1, 7, AED BHD INR KWD OMR QAR SAR, 0)"; fi
+vo=$(printf '%s\n' "$ld" | grep '"@type":"VideoObject"' | grep -o '"uploadDate":"[^"]*"' | head -1)
+if [[ "$vo" =~ \"uploadDate\":\"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+\+05:30\" ]]; then pass "dental VideoObject with a dated uploadDate ($vo)"
+else film_fail "dental page has no VideoObject with a dated uploadDate (${vo:-none})"; fi
+h=$(head1 "$B$DP.pdf"); s=$(status "$h"); t=$(header "$h" content-type)
+[ "$s" = 200 ] && [[ "$t" == application/pdf* ]] && pass "dental PDF → 200 $t" || fail "dental PDF $DP.pdf → $s ${t:-no type} (want 200 application/pdf)"
+bad=""; for f in -tour-16x9.mp4 -tour-16x9-720.mp4 -tour-16x9.jpg -tour.en.vtt; do s=$(curl -sI -m 20 -A "$UA" -o /dev/null -w '%{http_code}' "$B$DP$f"); [ "$s" = 200 ] || bad="$bad ${DP}${f} → ${s}"; done
+[ -z "$bad" ] && pass "dental film files: 1080p, 720p, poster and captions 200" || film_fail "dental film files not 200:$bad"
+pr=$(body "$B/pricing"); c=$(printf '%s' "$pr" | grep -c 'Odanta Core'); l=$(printf '%s' "$pr" | grep -c "href=\"$DP\"")
+[ "$c" -ge 1 ] && [ "$l" -ge 1 ] && pass "/pricing shows Odanta Core and links $DP" || fail "/pricing: 'Odanta Core' $c time(s), links to $DP: $l (want at least 1 each)"
+c=$(body "$B/sitemap-proposals.xml" | grep -c "<loc>$B$DP</loc>")
+[ "$c" = 1 ] && pass "dental page in sitemap-proposals.xml" || fail "dental page in sitemap-proposals.xml $c time(s) (want 1)"
+c=$(body "$B/sitemap-videos.xml" | grep -c "<video:content_loc>$B$DP-tour-16x9.mp4</video:content_loc>")
+[ "$c" = 1 ] && pass "dental tour in sitemap-videos.xml" || film_fail "dental tour in sitemap-videos.xml $c time(s) (want 1)"
+for p in $DN_POSTS; do
+  s=$(curl -s -m 30 -A "$UA" -o /tmp/cutover-pg.$$ -w '%{http_code}' "$B/blog/$p")
+  meta=$(grep -o '<meta name="robots"[^>]*>' /tmp/cutover-pg.$$ | head -1); lk=$(grep -c "href=\"$DP\"" /tmp/cutover-pg.$$); rm -f /tmp/cutover-pg.$$
+  insm=$(grep -c "<loc>$B/blog/$p</loc>" <<<"$blogsm")
+  if [ "$s" = 200 ] && [[ "$meta" != *noindex* ]] && [ "$insm" = 1 ] && [ "$lk" -ge 1 ]; then pass "dental post /blog/$p → 200, indexable, in sitemap-blog.xml, links the page"
+  else fail "dental post /blog/$p → $s ${meta:-no robots meta}, in sitemap-blog.xml: $insm, links to the page: $lk (want 200, index, 1, at least 1)"; fi
+done
+
 # 13. contact route for the uptime monitor
 s=$(curl -sI -m 20 -A "$UA" -o /dev/null -w '%{http_code}' "$B/api/contact")
 case "$s" in 204) pass "#13 HEAD /api/contact → 204";; 405) info "#13 HEAD /api/contact → 405 (the function ran; add the HEAD handler)";; *) fail "#13 HEAD /api/contact → $s (want 204)";; esac

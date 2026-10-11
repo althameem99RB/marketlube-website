@@ -1,0 +1,220 @@
+/*
+ * Tailora's device frames (frames.tsx). Every frame is sized by its own width: each screen inside is a size
+ * container with the canvas's aspect ratio, so the screen's design pixels (--tlu, set by .tl) follow the frame.
+ * Quiet frames: ink and soft greys, a low shadow on the dark page, a hairline on paper. No glows, no reflections.
+ */
+
+.desk {
+  container-type: inline-size;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff9f2;
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.flat {
+  box-shadow: 0 0 0 1px #e6dccf;
+}
+.deskBar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: calc(100cqw * 40 / 1280);
+  padding: 0 calc(100cqw * 16 / 1280);
+  background: #efe7dc;
+  border-bottom: 1px solid #e3d9cc;
+}
+.dots {
+  display: inline-flex;
+  gap: calc(100cqw * 7 / 1280);
+}
+.dots i {
+  width: calc(100cqw * 11 / 1280);
+  height: calc(100cqw * 11 / 1280);
+  border-radius: 50%;
+  background: #d9cdbf;
+}
+.addr {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(100cqw * 8 / 1280);
+  height: calc(100cqw * 26 / 1280);
+  margin: 0 auto;
+  padding: 0 calc(100cqw * 18 / 1280);
+  border-radius: 999px;
+  background: #fff9f2;
+  color: #241c33;
+  font-family: var(--font-poppins, "Poppins"), ui-sans-serif, system-ui, sans-serif;
+  font-size: calc(100cqw * 12 / 1280);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.route {
+  color: #6b6378;
+  font-weight: 400;
+}
+.deskScreen {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 760;
+}
+
+/* ———————————————— laptop ———————————————— */
+
+.laptop {
+  container-type: inline-size;
+  width: 100%;
+}
+.lid {
+  position: relative;
+  padding: calc(100cqw * 2.6 / 100) calc(100cqw * 2.6 / 100) calc(100cqw * 2.2 / 100);
+  border-radius: calc(100cqw * 2.2 / 100) calc(100cqw * 2.2 / 100) calc(100cqw * 0.6 / 100) calc(100cqw * 0.6 / 100);
+  background: #241c33;
+  box-shadow: 0 0 0 1px #3a3150 inset;
+}
+.lid .deskScreen {
+  border-radius: calc(100cqw * 0.5 / 100);
+  overflow: hidden;
+}
+.cam {
+  position: absolute;
+  top: calc(100cqw * 1.05 / 100);
+  left: 50%;
+  width: calc(100cqw * 0.6 / 100);
+  height: calc(100cqw * 0.6 / 100);
+  border-radius: 50%;
+  background: #4a3f5e;
+  transform: translateX(-50%);
+}
+.base {
+  position: relative;
+  height: calc(100cqw * 2.4 / 100);
+  margin: 0 calc(100cqw * -5 / 100);
+  border-radius: 0 0 calc(100cqw * 2 / 100) calc(100cqw * 2 / 100);
+  background: #d9d1c6;
+  box-shadow: 0 calc(100cqw * 1.6 / 100) calc(100cqw * 3 / 100) calc(100cqw * -1.6 / 100) rgb(0 0 0 / 0.5);
+}
+.base i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(100cqw * 14 / 100);
+  height: calc(100cqw * 0.9 / 100);
+  border-radius: 0 0 calc(100cqw * 0.8 / 100) calc(100cqw * 0.8 / 100);
+  background: #bfb5a8;
+  transform: translateX(-50%);
+}
+
+/* ———————————————— tablet ———————————————— */
+
+.tablet {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  /* its own box: padding % is the parent's width (the frame's own width), radius % its own sides (40 units) */
+  padding: 1.8072%;
+  border-radius: 3.012% / 4.717%;
+  background: #241c33;
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55), 0 0 0 1px #3a3150 inset;
+}
+.tablet.flat {
+  box-shadow: 0 0 0 1px #3a3150 inset;
+}
+.tabletCam {
+  position: absolute;
+  top: 50%;
+  left: calc(100cqw * 10 / 1328);
+  width: calc(100cqw * 7 / 1328);
+  height: calc(100cqw * 7 / 1328);
+  border-radius: 50%;
+  background: #4a3f5e;
+  transform: translateY(-50%);
+}
+.tabletScreen {
+  container-type: inline-size;
+  border-radius: calc(100cqw * 18 / 1280);
+  overflow: hidden;
+  background: #fff9f2;
+}
+.tabletBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(100cqw * 40 / 1280);
+  padding: 0 calc(100cqw * 22 / 1280);
+  font-family: var(--font-poppins, "Poppins"), ui-sans-serif, system-ui, sans-serif;
+  font-size: calc(100cqw * 12.5 / 1280);
+  font-weight: 600;
+  color: #241c33;
+}
+.tabletIcons {
+  display: inline-flex;
+  gap: calc(100cqw * 6 / 1280);
+}
+.tabletIcons i {
+  width: calc(100cqw * 18 / 1280);
+  height: calc(100cqw * 10 / 1280);
+  border-radius: calc(100cqw * 3 / 1280);
+  background: #241c33;
+}
+.tabletCanvas {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 760;
+}
+
+/* ———————————————— phone ———————————————— */
+
+.phone {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  /* its own box: 12 units of padding, a 64-unit corner (the % of each side) */
+  padding: 2.8986%;
+  border-radius: 15.459% / 7.373%;
+  background: #241c33;
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.6), 0 0 0 1px #3a3150 inset;
+}
+.phone.flat {
+  box-shadow: 0 0 0 1px #3a3150 inset;
+}
+.phoneScreen {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  border-radius: calc(100cqw * 52 / 390);
+  overflow: hidden;
+  background: #fff9f2;
+}
+.notch {
+  position: absolute;
+  top: calc(100cqw * 22 / 414);
+  left: 50%;
+  width: calc(100cqw * 118 / 414);
+  height: calc(100cqw * 32 / 414);
+  border-radius: 999px;
+  background: #110d18;
+  transform: translateX(-50%);
+}
+
+/* ———————————————— the hero (laptop and phone) ———————————————— */
+
+.hero {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 calc(100cqw * 6 / 100);
+}
+.heroLaptop {
+  width: 84%;
+}
+.heroPhone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 21%;
+}

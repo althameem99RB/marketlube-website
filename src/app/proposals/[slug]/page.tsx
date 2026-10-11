@@ -26,11 +26,19 @@
  * page from the header, a light page with the colour blocks kept, major
  * sections on new pages, the tour as a block saying where to watch it
  * (the film plays on the page only), the screens as their static copy.
+ *
+ * Client proposals only (11 Oct 2026). An open proposal (Odanta, a ready
+ * design priced "from") has its own route folder, which renders
+ * ../_components/OpenProposalPage.tsx with its own kit: every client
+ * component this route's modules import loads on every page it renders,
+ * so a second kit here would put its screens, CSS and fonts on SafarDesk's
+ * page (measured on a LIVE build). Static params and the page below skip
+ * open proposals; their folders serve their paths.
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getProposal, proposalPath, proposals } from "@/content/proposals";
+import { getProposal, isOpenProposal, proposalPath, proposals } from "@/content/proposals";
 import { proposalMetadata, proposalServiceJsonLd, proposalVideoObject } from "../_lib/proposal-seo";
 import { kitFor } from "../_components/kits";
 import {
@@ -62,7 +70,8 @@ type Params = { slug: string };
 export const dynamicParams = false;
 
 export function generateStaticParams(): Params[] {
-  return proposals.map((p) => ({ slug: p.slug }));
+  // an open proposal's own folder serves its path (see above)
+  return proposals.filter((p) => !isOpenProposal(p)).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -72,7 +81,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function ProposalPage({ params }: { params: Promise<Params> }) {
   const p = getProposal((await params).slug);
-  if (!p) notFound();
+  if (!p || isOpenProposal(p)) notFound();
   const kit = kitFor(p.slug);
 
   return (

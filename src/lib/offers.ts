@@ -14,21 +14,51 @@
  * (a monthly plan as a UnitPriceSpecification per month) and no `price`,
  * which would read as the exact figure. Never Product, AggregateRating or
  * Review (SEO-PRACTICES §5.4). Pure: imports content and constants only.
+ *
+ * Open proposals (11 Oct 2026, the dental build manifest §5.2): seven
+ * currencies (Kuwait, Oman and Bahrain from a row's `dinar` figures); a row
+ * only a proposal prints (`listedOn: "proposal"`) points its Offer at that
+ * proposal's #price and is never in /pricing's catalogue; the proposal's
+ * own Service passes its page's #price as the Offer's `url`.
  */
 import { prices as allPrices, getPrice, type Currency, type Price, type PriceId } from "@/content/prices";
 import type { Service } from "@/content/types";
 import { pageUrl } from "@/lib/page-url";
 import { ORG_ID, SITE_URL, WEBSITE_ID } from "@/lib/seo";
 
-/** Where each currency's figure applies (IT plan §8.3) */
-const COUNTRY: Record<Currency, string> = {
+/** Where each currency's figure applies (IT plan §8.3; Kuwait, Oman and Bahrain for an open proposal's dinar figures) */
+export const COUNTRY: Record<Currency, string> = {
   INR: "India",
   AED: "United Arab Emirates",
   QAR: "Qatar",
   SAR: "Saudi Arabia",
+  KWD: "Kuwait",
+  OMR: "Oman",
+  BHD: "Bahrain",
 };
 
-const figure = (p: Price, c: Currency) => (c === "INR" ? p.from.inr : c === "AED" ? p.from.aed : c === "QAR" ? p.from.qar : p.from.sar);
+/** /pricing's four currencies (the dinars print only on a proposal) */
+const PRICING_CURRENCIES = ["INR", "AED", "QAR", "SAR"] as const;
+
+/** A row's figure in one currency (seven): a build-time error where the row has none, never an Offer without a price */
+function figure(p: Price, c: Currency): number {
+  const n =
+    c === "INR"
+      ? p.from.inr
+      : c === "AED"
+        ? p.from.aed
+        : c === "QAR"
+          ? p.from.qar
+          : c === "SAR"
+            ? p.from.sar
+            : c === "KWD"
+              ? p.dinar?.kwd
+              : c === "OMR"
+                ? p.dinar?.omr
+                : p.dinar?.bhd;
+  if (n === undefined) throw new Error(`src/content/prices.ts: "${p.id}" has no ${c} figure to offer`);
+  return n;
+}
 
 /** The /pricing section each price is listed in (its table's id): the Offers' `url` points there */
 export const PRICE_SECTION: Record<PriceId, string> = {
@@ -53,7 +83,40 @@ export const PRICE_SECTION: Record<PriceId, string> = {
   "care-web": "care-and-support",
   "care-sw": "care-and-support",
   "it-support": "care-and-support",
+  // the dental proposal's two rows /pricing lists (plan §6.7), then the five only the proposal prints: its #price
+  "dental-core": "crm-and-erp",
+  "dental-care": "crm-and-erp",
+  "dental-branch": "price",
+  "dental-voice-flow": "price",
+  "dental-arabic": "price",
+  "dental-paylink": "price",
+  "dental-apps": "price",
+  // the pet care proposal's seven rows (Tailora, 11 Oct 2026): all print on the proposal alone, so each points at its #price
+  "pets-core": "price",
+  "pets-branch": "price",
+  "pets-care": "price",
+  "pets-voice-flow": "price",
+  "pets-arabic": "price",
+  "pets-paylink": "price",
+  "pets-apps": "price",
+  // the construction ERP proposal's ten rows (Lintora, 11 Oct 2026): all print on the proposal alone, so each points at its #price
+  "construction-core": "price",
+  "construction-care": "price",
+  "construction-branch": "price",
+  "construction-company": "price",
+  "construction-site-view": "price",
+  "construction-payroll-gcc": "price",
+  "construction-arabic": "price",
+  "construction-sales": "price",
+  "construction-paylink": "price",
+  "construction-apps": "price",
 };
+
+/** Where an Offer for a row points by default: /pricing's table, or the proposal's #price for a row only it prints */
+function offerUrl(p: Price): string {
+  const where = p.listedOn === "proposal" && p.page ? p.page : "/pricing";
+  return `${pageUrl(where)}#${PRICE_SECTION[p.id]}`;
+}
 
 /**
  * An Offer's name is the price's name, once ("Business website", "ERP: each further module"), and its description
@@ -70,15 +133,15 @@ function priceSpecification(p: Price, c: Currency) {
     : { "@type": "PriceSpecification", ...base };
 }
 
-/** One Offer for one price in one currency, with an @id on `page` */
-export function priceOffer(id: PriceId, c: Currency, page: string, itemOffered?: Record<string, unknown>) {
+/** One Offer for one price in one currency, with an @id on `page`; `url` (optional) is where the price is printed (default: offerUrl) */
+export function priceOffer(id: PriceId, c: Currency, page: string, itemOffered?: Record<string, unknown>, url?: string) {
   const p = getPrice(id);
   return {
     "@type": "Offer",
     "@id": `${page}#offer-${p.id}-${c.toLowerCase()}`,
     name: offerName(p),
     ...offerDescription(p),
-    url: `${pageUrl("/pricing")}#${PRICE_SECTION[p.id]}`,
+    url: url ?? offerUrl(p),
     priceCurrency: c,
     priceSpecification: priceSpecification(p, c),
     areaServed: { "@type": "Country", name: COUNTRY[c] },
@@ -106,8 +169,10 @@ function offeredService(p: Price, listed: (slug: Service["slug"]) => { name: str
 }
 
 /**
- * /pricing's JSON-LD: the WebPage and its OfferCatalog, every price in
- * rupees, dirhams, Qatari riyals and Saudi riyals (IT plan §8.4). `listed`
+ * /pricing's JSON-LD: the WebPage and its OfferCatalog, every price it lists
+ * in rupees, dirhams, Qatari riyals and Saudi riyals (IT plan §8.4); a row
+ * only an open proposal prints (`listedOn: "proposal"`) is never offered
+ * here, so the markup never offers what the page doesn't print. `listed`
  * returns a service only when its page is indexable, so an Offer never
  * points at a page held out of search.
  */
@@ -118,7 +183,7 @@ export function pricingJsonLd(args: {
   prices?: readonly Price[];
 }) {
   const url = pageUrl("/pricing");
-  const list = args.prices ?? allPrices;
+  const list = (args.prices ?? allPrices).filter((p) => p.listedOn !== "proposal");
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -133,9 +198,7 @@ export function pricingJsonLd(args: {
       "@type": "OfferCatalog",
       "@id": `${url}#prices`,
       name: "Marketlube's starting prices",
-      itemListElement: list.flatMap((p) =>
-        (["INR", "AED", "QAR", "SAR"] as const).map((c) => priceOffer(p.id, c, url, offeredService(p, args.listed))),
-      ),
+      itemListElement: list.flatMap((p) => PRICING_CURRENCIES.map((c) => priceOffer(p.id, c, url, offeredService(p, args.listed)))),
     },
   };
 }

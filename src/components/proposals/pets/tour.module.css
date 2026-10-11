@@ -1,0 +1,131 @@
+/*
+ * Tailora's tour stage (TailoraTour.tsx): 1280 x 720 in plain pixels, the ink ground (Tailora's own, as on its
+ * product bar), the frames moved by the camera, "Sample data" top right, the scene's name bottom left (the bottom
+ * middle and right stay clear for the player's captions and controls). Nothing animates by itself: every value is
+ * set from t.
+ */
+.stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #241c33;
+  font-family: var(--font-poppins, "Poppins"), ui-sans-serif, system-ui, sans-serif;
+  color: #fff9f2;
+  -webkit-font-smoothing: antialiased;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.sample {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #fff9f2;
+  color: #241c33;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 10;
+}
+.sample::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff8a3d;
+}
+.label {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #ff8a3d;
+  color: #241c33;
+  font-size: 15px;
+  font-weight: 600;
+  z-index: 10;
+}
+.cursorLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+.cursorBox {
+  --tlu: 1px;
+  position: absolute;
+  inset: 0;
+}
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+}
+.titleLock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.titleMark {
+  display: inline-flex;
+}
+.tagline {
+  margin: 0;
+  min-height: 44px;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff9f2;
+}
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 34px;
+  margin-left: 4px;
+  vertical-align: -6px;
+  background: #ff8a3d;
+}
+.cardSub {
+  margin: 0;
+  font-size: 17px;
+  color: #d9d2e3;
+}
+.endLine {
+  margin: 4px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.cta {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #ff8a3d;
+  color: #241c33;
+  font-size: 19px;
+  font-weight: 600;
+}
+.honest {
+  margin: 0;
+  font-size: 14px;
+  color: #d9d2e3;
+}
