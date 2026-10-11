@@ -2,8 +2,10 @@
  * DentalScreens on Marketlube's dark page (SafarDesk's viewer pattern): role
  * chips, screen tabs, a solid charcoal panel (Odanta's own ground, as on its
  * product bar and tour stage) with the device frame, the caption and
- * Previous / Next. The panel's aspect ratio is fixed per width (container
- * query), so nothing below it moves when the screen changes. The chrome
+ * Previous / Next. The panel's size is fixed per width (container query), so
+ * nothing below it moves when the screen changes. Below 900 px (phones and
+ * tablets) a desktop screen is drawn at a readable size and pans sideways;
+ * from 900 px the whole screen shows. The chrome
  * around the panel is the site's (Poppins, its tokens); Odanta's colours
  * appear only on the panel, the "Add-on" chip and the caption's kicker.
  */
@@ -298,19 +300,15 @@
   color: var(--color-fg-3);
 }
 
-/* ———————— Narrow (phones): a portrait panel ———————— */
-@container odviewer (max-width: 639px) {
+/* ———————— Phones and tablets (below 900 px): a tall panel ————————
+   Review round 1: a desktop screen's words were 6.3 px at 390 (a 2:3 panel) and 5.6 px at 768 (the whole screen at
+   51%). The panel is now up to 700 px tall at every width below 900, so the 1280-pixel screen is drawn about 1,010 px
+   wide (words near 8.7 px) and pans sideways; a panel narrower than 350 px is twice as tall as it is wide */
+@container odviewer (max-width: 899px) {
   .stage {
-    aspect-ratio: 2 / 3;
+    aspect-ratio: auto;
+    height: min(200cqw, 700px);
     touch-action: auto;
-  }
-  .phoneLayout {
-    grid-template-columns: auto;
-    justify-content: center;
-    padding: 5% 0;
-  }
-  .note {
-    display: none;
   }
   /* A desktop screen at a readable size: as tall as the panel, panned sideways */
   .pan {
@@ -330,7 +328,8 @@
     display: flex;
     width: auto;
     height: 100%;
-    padding: 20px 20px 56px;
+    /* the foot keeps the "Swipe" pill (32 px, 12 px up) clear of the frame */
+    padding: 16px 16px 52px;
   }
   .deskBox > div {
     flex: none;
@@ -363,6 +362,18 @@
   .panHintIcon {
     width: 16px;
     height: 16px;
+  }
+}
+
+/* ———————— Phones: the patient app alone, without its side notes ———————— */
+@container odviewer (max-width: 639px) {
+  .phoneLayout {
+    grid-template-columns: auto;
+    justify-content: center;
+    padding: 5% 0;
+  }
+  .note {
+    display: none;
   }
 }
 

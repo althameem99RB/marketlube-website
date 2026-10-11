@@ -3,8 +3,8 @@
  * (plan §8.2 to §8.6).
  *
  * Deterministic: it draws the state at time `t` (ms) and keeps no clock of its
- * own, so a recorder steps it frame by frame (src/app/dev/proposal-tour
- * ?kit=dental&record=1, window.__tourSeek). Nothing in it animates by itself:
+ * own, so a recorder steps it frame by frame (src/app/dev/dental-tour
+ * ?record=1, window.__tourSeek). Nothing in it animates by itself:
  * every move, count, fade and typed letter below is a function of `t`, and
  * every time comes from tour-timeline.ts (the scenes on the bed's beat grid
  * and the voice's words), so lane M re-times the film by editing that file

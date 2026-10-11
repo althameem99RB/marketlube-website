@@ -104,6 +104,13 @@ const nextConfig: NextConfig = {
         source: "/:file(logo|noise|icon-192|icon-512|icon-maskable-512)\\.png",
         headers: [{ key: "Cache-Control", value: SMALL_CACHE }],
       },
+      // A proposal's PDF is a copy of its page's text (public/proposals/<slug>.pdf, linked from the page): the Link
+      // header names the page as its canonical, so a search engine files the PDF under the page, not beside it
+      // (review round 1, 11 Oct 2026). The files themselves are unchanged
+      {
+        source: "/proposals/:slug([a-z0-9-]+)\\.pdf",
+        headers: [{ key: "Link", value: `<https://${CANONICAL_HOST}/proposals/:slug>; rel="canonical"` }],
+      },
     ];
   },
   async rewrites() {

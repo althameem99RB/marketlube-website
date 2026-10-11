@@ -22,7 +22,13 @@
  * the page prints the "Sample screens" section (its lead from the content's
  * screensNote) and the product bar's Screens link. If the PDF passes 24
  * pages, drop extra sheets from the end in ./print-sheets.tsx
- * (<DentalScreensPrint … extras={1} />, or 0).
+ * (<DentalScreensPrint … extras={1} />, or 0); both print today.
+ *
+ * The dev stages follow the same rule: Odanta's tour, screens and print
+ * previews live at /dev/dental-tour, never on SafarDesk's stage
+ * (/dev/proposal-tour). One page importing both kits put both kits' CSS
+ * modules and Outfit's @font-face into a chunk both proposal pages loaded
+ * (review round 1: SafarDesk's CSS grew 8.5 KB gzipped).
  */
 import { OdantaLockup } from "@/components/proposals/dental/logo";
 import { DentalScreens } from "@/components/proposals/dental/DentalScreens";

@@ -501,8 +501,8 @@ export const FOLLOW_UPS_BY_TAB: Readonly<Record<"confirm" | "recalls" | "payment
     { id: "r-rinu", who: "Riya Mammen", reason: "Cleaning recall, due 8 Oct", chip: { tone: "warning", label: "Overdue" }, detail: "WhatsApp 8 and 15 Oct, no reply", action: "Call" },
     { id: "r-arun", who: "Arun Pillai", reason: "Cleaning recall, two weeks late", chip: { tone: "warning", label: "Overdue" }, detail: "WhatsApp 12 and 19 Oct, no reply", action: "Call" },
     { id: "r-anitha", who: "Anitha K", reason: "Cleaning recall, due 14 Oct", chip: { tone: "warning", label: "Overdue" }, detail: "WhatsApp 14 and 21 Oct, no reply", action: "Call" },
-    { id: "r-albin", who: "Albin Joy", reason: "Cleaning recall, due 17 Oct", chip: { tone: "warning", label: "Overdue" }, detail: "WhatsApp 17 and 24 Oct, no reply", action: "Call" },
-    { id: "r-nandana", who: "Nandana P", reason: "Cleaning recall, due 19 Oct", chip: { tone: "warning", label: "Overdue" }, detail: "WhatsApp 19 and 26 Oct, no reply", action: "Call" },
+    { id: "r-albin", who: "Albin Joy", reason: "Cleaning recall, due 16 Oct", chip: { tone: "warning", label: "Overdue" }, detail: "WhatsApp 16 and 23 Oct, no reply", action: "Call" },
+    { id: "r-nandana", who: "Nandana P", reason: "Cleaning recall, due 17 Oct", chip: { tone: "warning", label: "Overdue" }, detail: "WhatsApp 17 and 24 Oct, no reply", action: "Call" },
   ],
   payments: [
     { id: "p-athira", who: "Athira Varghese", reason: "Balance ₹7,500 on INV-2026-1043", chip: { tone: "info", label: "Due 3 Nov" }, detail: "At the crown fit, 3 Nov", action: "Payment reminder" },
@@ -523,7 +523,8 @@ export const FOLLOW_UPS_BY_TAB: Readonly<Record<"confirm" | "recalls" | "payment
   ],
 };
 
-/** The 18 cleaning recalls due 1 to 26 Oct and not booked: the 6 who didn't answer two WhatsApps, then "12 more" */
+/** The 18 cleaning recalls due 1 to 26 Oct and not booked: the 6 who didn't answer two WhatsApps, then "12 more".
+ *  Each of the 6 got the second reminder at least two days before the sample day (26 Oct), so "no reply" reads true */
 export const RECALLS = {
   due: 18,
   more: 12,
@@ -532,8 +533,8 @@ export const RECALLS = {
     { name: "Riya Mammen", due: "8 Oct", dueIso: "2026-10-08", lastCleaning: "8 Apr", whatsapp: "8 and 15 Oct, no reply", agreedToCalls: true },
     { name: "Arun Pillai", due: "12 Oct", dueIso: "2026-10-12", lastCleaning: "12 Apr", whatsapp: "12 and 19 Oct, no reply", agreedToCalls: true },
     { name: "Anitha K", due: "14 Oct", dueIso: "2026-10-14", lastCleaning: "14 Apr", whatsapp: "14 and 21 Oct, no reply", agreedToCalls: true },
-    { name: "Albin Joy", due: "17 Oct", dueIso: "2026-10-17", lastCleaning: "17 Apr", whatsapp: "17 and 24 Oct, no reply", agreedToCalls: true },
-    { name: "Nandana P", due: "19 Oct", dueIso: "2026-10-19", lastCleaning: "19 Apr", whatsapp: "19 and 26 Oct, no reply", agreedToCalls: true },
+    { name: "Albin Joy", due: "16 Oct", dueIso: "2026-10-16", lastCleaning: "16 Apr", whatsapp: "16 and 23 Oct, no reply", agreedToCalls: true },
+    { name: "Nandana P", due: "17 Oct", dueIso: "2026-10-17", lastCleaning: "17 Apr", whatsapp: "17 and 24 Oct, no reply", agreedToCalls: true },
   ],
 } as const;
 

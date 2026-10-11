@@ -6,7 +6,7 @@
  *   DashboardPage  /today     Owner               screen 1, tour scenes 2 and 3
  *   CalendarPage   /calendar  Front desk          screen 3, tour scene 5
  *   BillsPage      /bills     Accounts and stock  screen 7, tour scene 8
- *   BillSheet      a bill's sheet: the drawer body on /bills, or (mode "print") the printed bill for lane J's PDF sheet
+ *   BillSheet      a bill's sheet: the drawer body on /bills, or the printed bill (mode "print" on the canvas, mode "paper" in flow for the PDF sheet)
  *
  * Each page is pure and server-safe (no hooks). It renders the main column:
  * TopBar, then PageBody, then its own overlays (drawers, menus, toasts),
@@ -2098,8 +2098,9 @@ export type BillSheetProps = {
   /** the tour's cue: k.pay (see the file's head) */
   cue?: TourCue;
   /** "sheet": the bill and the record-a-payment panel (the drawer's body on /bills, 676 wide);
-   *  "print": the printed bill alone as paper on the 1280 x 760 canvas (lane J's PDF extra sheet; render it inside OdantaRoot) */
-  mode?: "sheet" | "print";
+   *  "print": the printed bill alone as paper on the 1280 x 760 canvas (the dev page; render it inside OdantaRoot);
+   *  "paper": that paper alone, 600 design pixels wide, in flow (the PDF's extra sheet draws it on its own board) */
+  mode?: "sheet" | "print" | "paper";
 };
 
 export function BillSheet({ uid, bill = BILLS_OPEN[0], p = 1, cue, mode = "sheet" }: BillSheetProps) {
@@ -2113,7 +2114,7 @@ export function BillSheet({ uid, bill = BILLS_OPEN[0], p = 1, cue, mode = "sheet
   const rowO = k === undefined ? 1 : span(k, 0.4, 0.55);
   const pressed = k !== undefined && k >= 0.3 && k < 0.4;
   const paper = (
-    <div className={cx(o.paper, mode === "print" && o.paperPrint)} id={`${uid}-paper`}>
+    <div className={cx(o.paper, mode !== "sheet" && o.paperPrint)} id={`${uid}-paper`}>
       <div className={o.letter}>
         <span className={o.clinicLogo} aria-hidden>
           <ClinicTooth />
@@ -2210,6 +2211,7 @@ export function BillSheet({ uid, bill = BILLS_OPEN[0], p = 1, cue, mode = "sheet
       </div>
     </div>
   );
+  if (mode === "paper") return paper;
   if (mode === "print") {
     return (
       <div className={o.printPage}>

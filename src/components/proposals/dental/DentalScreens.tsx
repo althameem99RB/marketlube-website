@@ -17,11 +17,12 @@
  *   caption, and the screen's proof line where the content gives one.
  *   Previous and Next sit right under the panel, so a long caption (screen
  *   4's proof) never pushes them away from it.
- * - Phones: the panel is portrait; the patient app fits its height, a
- *   desktop screen is shown at a readable size and pans sideways ("Swipe to
- *   see the whole screen"). Tablets and up: a sideways swipe on the panel goes
- *   to the next screen (never one that starts on a control or a calendar
- *   visit, which drags).
+ * - Phones and tablets (a panel under 900 px wide): the panel is tall; the
+ *   patient app fits its height, a desktop screen is shown at a readable size
+ *   and pans sideways ("Swipe to see the whole screen"; review round 1: the
+ *   whole screen at a tablet's width put its words at 5.6 px). From 900 px: a
+ *   sideways swipe on the panel goes to the next screen (never one that
+ *   starts on a control or a calendar visit, which drags).
  * - The screens are live (plan §4.4), each through its own state and reducer
  *   (registry.tsx): the follow-up tabs, Done and "Let AI call now"; Ask
  *   Odanta's chips and Confirm; the calendar's drag, the M key's list of free
@@ -62,6 +63,9 @@ type Item = ScreenMeta & { id: ScreenId };
 type Group = { role: string; items: Item[] };
 type Layer = { key: number; id: ScreenId; out: boolean };
 type OnAny = (a: ScreenActions[ScreenId]) => void;
+
+/** The panel width below which a desktop screen pans sideways (viewer.module.css's container query, max-width 899px) */
+const PAN_BELOW = 900;
 
 /** Where a sideways swipe must not start: a control, a form field, or a calendar visit (it drags) */
 const NO_SWIPE = "button, a, input, select, textarea, [role='tab'], [role='switch'], [role='dialog'], [data-visit]";
@@ -314,8 +318,8 @@ export function DentalScreens({
               const s0 = swipe.current;
               swipe.current = null;
               if (!s0 || s0.id !== e.pointerId) return;
-              // Phones pan the desktop screens sideways instead (see viewer.module.css)
-              if ((stageRef.current?.clientWidth ?? 0) < 640) return;
+              // Phones and tablets pan the desktop screens sideways instead (see viewer.module.css: below 900 px)
+              if ((stageRef.current?.clientWidth ?? 0) < PAN_BELOW) return;
               const dx = e.clientX - s0.x;
               const dy = e.clientY - s0.y;
               if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);

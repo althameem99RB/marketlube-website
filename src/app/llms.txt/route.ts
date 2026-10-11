@@ -21,6 +21,8 @@
  * (Odanta, 11 Oct 2026) is a ready design, not a buyer's quote: its line
  * gives its "from" prices in every market (marketsLine, from prices.ts) and
  * says no one runs it yet, never "in total" or "what the buyer asked for".
+ * Its public guides (the posts its page links under Related) follow its
+ * line, and leave the Insights list, which holds eight posts.
  */
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
@@ -141,6 +143,17 @@ export function GET() {
         ]
       : []),
   ];
+  const posts = getAllPosts().filter((p) => ok(`/blog/${p.slug}`));
+  // An open proposal's own guides (the posts its page links under Related), each while public: they are listed with
+  // the proposal, so none is lost to the Insights list's cap of 8 (the Dubai guide was: review round 1, plan §7.6)
+  const guideSlugs = new Set<string>();
+  const guidesOf = (related: readonly { href: string }[]) =>
+    related.flatMap((r) => {
+      const post = r.href.startsWith("/blog/") ? posts.find((x) => `/blog/${x.slug}` === r.href) : undefined;
+      if (!post) return [];
+      guideSlugs.add(post.slug);
+      return [link(post.title, `/blog/${post.slug}`, post.description)];
+    });
   // each proposal while its page is indexable: what it is, for whom, and its price as the page prints it
   const proposalLines = [
     ...(ok("/proposals")
@@ -148,23 +161,29 @@ export function GET() {
       : []),
     ...proposals
       .filter((p) => ok(proposalPath(p.slug)))
-      .map((p) =>
+      .flatMap((p) =>
         p.kind === "open"
-          ? link(
-              p.h1.startsWith(`${p.productName}:`) ? p.h1 : `${p.productName}: ${p.h1}`,
-              proposalPath(p.slug),
-              // a ready design offered to any buyer: its "from" prices in every market, and who runs it (no one yet)
-              `${p.subtitle}: a ready design with sample screens on made-up data; ${lowerFirst(p.honesty.split(/(?<=\.)\s/)[0]).replace(/\.$/, "")}. From ${marketsLine(p.prices.core)}, ${TAX_LINE}.`,
-            )
-          : link(
-              `${p.productName}: ${p.h1}`,
-              proposalPath(p.slug),
-              `${p.subtitle}: what the buyer asked for, sample screens with made-up data, the timeline and the price (${p.price.total} in total, prepared ${p.date}).`,
-            ),
+          ? [
+              link(
+                p.h1.startsWith(`${p.productName}:`) ? p.h1 : `${p.productName}: ${p.h1}`,
+                proposalPath(p.slug),
+                // a ready design offered to any buyer: its "from" prices in every market, and who runs it (no one yet)
+                `${p.subtitle}: a ready design with sample screens on made-up data; ${lowerFirst(p.honesty.split(/(?<=\.)\s/)[0]).replace(/\.$/, "")}. From ${marketsLine(p.prices.core)}, ${TAX_LINE}.`,
+              ),
+              ...guidesOf(p.related),
+            ]
+          : [
+              link(
+                `${p.productName}: ${p.h1}`,
+                proposalPath(p.slug),
+                `${p.subtitle}: what the buyer asked for, sample screens with made-up data, the timeline and the price (${p.price.total} in total, prepared ${p.date}).`,
+              ),
+            ],
       ),
   ];
-  const posts = getAllPosts().filter((p) => ok(`/blog/${p.slug}`));
-  const topPosts = [...posts.filter((p) => p.featured), ...posts.filter((p) => !p.featured)]
+  // Insights: eight posts, never one already listed under its proposal
+  const insightPosts = posts.filter((p) => !guideSlugs.has(p.slug));
+  const topPosts = [...insightPosts.filter((p) => p.featured), ...insightPosts.filter((p) => !p.featured)]
     .slice(0, 8)
     .map((p) => link(p.title, `/blog/${p.slug}`, p.description));
   const company = (

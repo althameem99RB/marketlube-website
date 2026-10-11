@@ -1209,8 +1209,9 @@ export const services: Service[] = [
     priceIds: ["sw-portal", "sw-tool", "care-sw"],
     // RELEASE_DAY (push 25): retitled "Custom Software & Web App Development in Calicut, Kerala" (nav "Custom Software &
     // Web Apps"), the question H2, the capsule and intro without the ERP list, the Web applications deliverable, ERP
-    // systems pointing to its page, the cost, UAE, product and Arabic FAQs, our prices, Xale's web app and Clarix's CMS as notes
-    updated: "2026-10-09",
+    // systems pointing to its page, the cost, UAE, product and Arabic FAQs, our prices, Xale's web app and Clarix's CMS as notes.
+    // RELEASE_DAY (Odanta, 11 Oct 2026): the product FAQ's answer gained the proposals line ("Odanta for dental clinics")
+    updated: "2026-10-11",
   },
   {
     // Push 25 (IT plan §5.7 and §17.4.7; D55): custom ERPs, a module at a time: the money page the ERP, Odoo and Zoho

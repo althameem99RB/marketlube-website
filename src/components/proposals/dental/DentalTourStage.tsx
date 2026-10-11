@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The stage for Odanta's tour (dev only, /dev/proposal-tour?kit=dental):
+ * The stage for Odanta's tour (dev only, /dev/dental-tour; /dev/proposal-tour?kit=dental redirects there):
  * DentalTour at 1280 x 720 for a recorder, or a preview that plays it.
  * SafarDesk's TourStage, for DentalTour (transport/ is never edited).
  *

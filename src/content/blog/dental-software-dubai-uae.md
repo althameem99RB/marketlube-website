@@ -36,7 +36,7 @@ NABIDH is DHA's health information exchange. DHA's [Manual for Licensing Health 
 
 [NABIDH's Technical and Operational Standards](https://www.dha.gov.ae/uploads/102022/NABIDH%20Policies%20&%20Standards%20-%20Technical%20and%20Operational%20Standards20221049100.pdf) (version 1.0, September 2020) apply to every DHA-licensed facility and list HL7 message types: ADT for patient details, MDM for documents, ORM and RDE for orders, ORU for results, VXU for vaccinations.
 
-Switching software? DHA's [guideline for EMR transition](https://dha.gov.ae/uploads/072024/EMR%20Transition%20Guidline2024727664.pdf) (in force since 25 September 2024) says the new system should sign in to NABIDH with single sign-on, keep an audit trail and merge duplicate patient files, and ideally carry an electronic consent module, with the vendor keeping CPT, ICD and SNOMED-CT codes current. A small facility's whole move should take no more than three months.
+DHA's [guideline for EMR transition](https://dha.gov.ae/uploads/072024/EMR%20Transition%20Guidline2024727664.pdf) (in force since 25 September 2024) says the new system should sign in to NABIDH with single sign-on, keep an audit trail and merge duplicate patient files, and ideally carry an electronic consent module, with the vendor keeping CPT, ICD and SNOMED-CT codes current. A small facility's whole move should take no more than three months.
 
 Our reading: DHA approves your clinic's tested connection, not a product on its own. Ask any vendor which clinics have passed that test on its system (we have none yet), and plan the test into your opening date.
 
@@ -94,11 +94,9 @@ One insurer's Dubai Essential Benefits Plan ([Cigna's table of benefits](https:/
 
 ## Can the system make reminder calls?
 
-The UAE's rules for marketing calls, Cabinet Resolutions No. 56 and 57 of 2024 as the [Ministry of Economy summarised them on 29 August 2024](https://www.moet.gov.ae/en/-/ministry-of-economy-and-telecommunications-and-digital-government-regulatory-authority-review-regulatory-legislations-in-organizing-operational-mechanisms-for-telemarketing-companies-in-the-uae-and-enhancing-consumer-protection-in-line-with-best-practices), allow calls from 9 am to 6 pm only, never to numbers on the Do Not Call Register, with the recording announced at the start. Automated systems may call but must ask before marketing; after a refusal there is no second call, and an unanswered number may be tried at most once a day and twice a week. Our reading: a call confirming a booked visit is a service call outside these rules. Odanta keeps every outgoing call inside those limits anyway, and its AI makes no marketing calls.
+The UAE's rules for marketing calls, Cabinet Resolutions No. 56 and 57 of 2024 as the [Ministry of Economy summarised them on 29 August 2024](https://www.moet.gov.ae/en/-/ministry-of-economy-and-telecommunications-and-digital-government-regulatory-authority-review-regulatory-legislations-in-organizing-operational-mechanisms-for-telemarketing-companies-in-the-uae-and-enhancing-consumer-protection-in-line-with-best-practices), allow calls from 9 am to 6 pm only, never to numbers on the Do Not Call Register, with the recording announced at the start. Automated systems may call but must ask before marketing; after a refusal there is no second call, and an unanswered number may be tried at most once a day and twice a week. Our reading: a call confirming a booked visit is a service call outside these rules. Odanta keeps every outgoing call inside those limits, and its AI makes no marketing calls.
 
 ## Where can the system be hosted in 2026?
-
-Inside the UAE:
 
 - **AWS** said on 30 April 2026 that its UAE region had "suffered damage as a result of the conflict in the Middle East", and on 15 September 2026 that it could not restore data held only in one of its zones ([AWS status feed](https://status.aws.amazon.com/rss/multipleservices-me-central-1.rss)).
 - **Microsoft Azure** runs UAE North in Dubai with three availability zones ([regions list](https://learn.microsoft.com/en-us/azure/reliability/regions-list), updated 23 September 2026), and **Oracle** runs regions in Dubai and Abu Dhabi ([Oracle](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm)).
@@ -107,8 +105,6 @@ Inside the UAE:
 Our default: app, database, backups and call recordings in Azure UAE North, with encrypted backups at a second UAE provider such as Oracle, so a UAE clinic gets its own deployment. AI add-ons wait until their voice and model services run inside the UAE, which we confirm before quoting.
 
 ## What goes on a UAE clinic's go-live checklist?
-
-Our checklist:
 
 | Step | What to settle | Who decides |
 |---|---|---|
@@ -122,7 +118,7 @@ Our checklist:
 
 ## What does it cost in AED?
 
-Odanta Core starts from AED 5,000, and Arabic for staff and patients from AED 5,000, so Core with Arabic is AED 10,000. A Dubai clinic also needs the UAE pack (UAE hosting, VAT lines, the Emirates ID, 25-year records, bilingual consent forms, the e-invoicing export) and the Dubai pack (NABIDH, timed after DHA's onboarding steps). Both are quoted, and a Dubai clinic can't open without them, because DHA wants a tested NABIDH connection before it activates the licence. E-claims on eClaimLink are quoted too, with the ADA's licence at cost. Care with hosting starts from AED 500 a month once a shared UAE deployment runs, and is quoted until then. Prices are before VAT where it applies; message fees, call minutes, AI usage and gateway fees are billed at cost, in your name. Prices are reviewed on 9 January 2027. For rupee prices, see [what dental software costs in India](/blog/dental-software-cost-india).
+Odanta Core starts from AED 5,000, and Arabic for staff and patients from AED 5,000, so Core with Arabic starts at AED 10,000. A Dubai clinic also needs the UAE pack (UAE hosting, VAT lines, the Emirates ID, 25-year records, bilingual consent forms, the e-invoicing export) and the Dubai pack (NABIDH, timed after DHA's onboarding steps). Both are quoted, and a Dubai clinic can't open without them, because DHA wants a tested NABIDH connection before it activates the licence. E-claims on eClaimLink are quoted too, with the ADA's licence at cost. Care with hosting starts from AED 500 a month once a shared UAE deployment runs, and is quoted until then. Prices are before VAT where it applies; message fees, call minutes, AI usage and gateway fees are billed at cost, in your name. Prices are reviewed on 9 January 2027. For rupee prices, see [what dental software costs in India](/blog/dental-software-cost-india).
 
 ## What have we done in the UAE, and what haven't we?
 
@@ -130,8 +126,8 @@ For ZAJEL, a courier in Dubai, we designed the portal its clients use for custom
 
 ## How does Odanta handle this?
 
-- Consent forms per procedure in Arabic and English with e-signatures, VAT per procedure line with your TRN, and the Emirates ID in every UAE file.
-- Records kept 25 years with no hard delete, an audit trail that keeps the original and the reason, one login per person, and hosting, backups and recordings inside the UAE.
+- Consent forms per procedure in Arabic and English with e-signatures (the Arabic extra), VAT per procedure line with your TRN, and the Emirates ID in every UAE file (the UAE pack).
+- Records kept 25 years with no hard delete, an audit trail that keeps the original and the reason, one login per person, and hosting, backups and recordings inside the UAE (the UAE pack).
 - Built to connect to NABIDH, Malaffi, eClaimLink, Shafafiya or NPHIES. Each connection is approved for your clinic by the authority, so we set it up with you and their onboarding team.
 
 [See Odanta's design, sample screens and prices](/proposals/dental-clinic-management-software).

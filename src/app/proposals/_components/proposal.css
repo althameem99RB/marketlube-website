@@ -26,8 +26,9 @@
  * §6.B): its sections land below the product bar (scroll-margin), its price
  * table shows one market at a time below lg (MarketSwitch sets data-market;
  * every market from lg and on paper), and on paper the product bar is
- * hidden (pp-screen-only), the AI block and the country table stay whole,
- * the coverage and country tables print as tables, and the product's
+ * hidden (pp-screen-only), each AI card and the country table stay whole,
+ * a section's heading keeps its lead, the coverage and country tables print
+ * as tables, and the product's
  * colours print exactly (print-color-adjust, inherited from the wrapper).
  * The PDF lays out at the A4 page's width (about 688 px), below md, so the
  * print rules restore the wide layouts the phone layout would stack.
@@ -265,6 +266,17 @@
 
   /* ———— an open proposal on paper ———— */
 
+  /* a section's heading and its lead stay together: without this the lead split mid-sentence across two pages
+     (the AI front desk on pages 4 and 5, "What changes by country" on pages 15 and 16; review round 1). Scoped to
+     an open proposal, so a client proposal's printed pages (SafarDesk's) stay as they shipped */
+  [data-product] .pp-section-head {
+    break-inside: avoid;
+  }
+  /* a lead runs wider on paper than on a phone (56ch there), so it takes a line less */
+  [data-product] .pp-section-head p {
+    max-width: 84ch;
+  }
+
   /* the product's surfaces print their own colours exactly (the cover card, the AI headers, the chips) */
   [data-product] .pp-product,
   [data-product] .pp-addon {
@@ -285,7 +297,7 @@
   [data-proposal] .pp-market-table :is(th, td)[data-cur] {
     padding-inline: 1.5mm;
   }
-  /* the AI front desk: two blocks across, the whole block kept on one page where it fits */
+  /* the AI front desk: two blocks across, each card kept whole (the block itself may break between cards) */
   [data-proposal] .pp-ai ul:first-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4mm;
@@ -365,16 +377,39 @@
   [data-product] .pp-role {
     padding-block: 2.2mm;
   }
-  /* the AI blocks: smaller type, tighter cards */
+  /* the AI blocks: smaller type, tighter cards. Sized so the heading, the lead and the first two cards share the
+     page the needs end on with room to spare (they fitted with under 3 mm left, so one more wrapped line above sent
+     all four cards to the next page and left half of this one blank; review round 1) */
   [data-product] .pp-ai :is(li, p) {
-    font-size: 0.84rem;
+    font-size: 0.8rem;
+  }
+  [data-product] .pp-ai .pp-section-head p {
+    font-size: 0.9rem;
   }
   [data-product] .pp-ai [data-tone] {
-    padding: 3mm 4mm;
+    padding: 2.6mm 4mm;
   }
   [data-product] .pp-ai ul:first-child > li > div:last-child {
-    padding: 3mm 4mm;
-    gap: 2.5mm;
+    padding: 2.6mm 4mm;
+    gap: 2.2mm;
+  }
+  /* the note under the country table: the table's width and a print size, so it takes two lines, not three */
+  [data-product] .pp-markets .pp-keep + p {
+    max-width: none;
+    margin-top: 3.5mm;
+    font-size: 0.9rem;
+  }
+  /* how it is built: the six cards in print-sized type, so a row of three follows the country table on its page */
+  [data-product] #tech li {
+    padding: 3.2mm 3.6mm;
+  }
+  [data-product] #tech li h3 {
+    font-size: 0.98rem;
+  }
+  [data-product] #tech li p {
+    margin-top: 1.4mm;
+    font-size: 0.84rem;
+    line-height: 1.45;
   }
   /* a sample day in two columns */
   [data-product] .pp-day {

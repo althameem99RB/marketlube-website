@@ -259,6 +259,14 @@
   height: 100%;
   padding: calc(var(--odpx) * 12);
 }
+/* On paper an explicit row holds the 760-pixel canvas. The implicit auto row grew about 18 design pixels when Chrome
+   paginated the proposal's PDF, so a screen's last line fell through the frame's bottom edge (Ask Odanta's standing
+   line, "Odanta does not give medical advice", was cut in half: review round 1). The screen layout is untouched */
+@media print {
+  .shell {
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
 .rail {
   display: flex;
   flex-direction: column;

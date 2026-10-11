@@ -178,6 +178,12 @@
   column-gap: calc(var(--odpx) * 20);
   height: 100%;
 }
+/* On paper: one explicit row, as the shell's (dental.module.css), so the composer's standing line prints whole */
+@media print {
+  .ask {
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
 .askLeft {
   display: flex;
   flex-direction: column;

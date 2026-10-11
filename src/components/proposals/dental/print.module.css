@@ -4,9 +4,9 @@
  * orders and the September report. Every sheet starts a new page, is headed
  * "Sample data", and needs about 186 x 270 mm (the proposal's print CSS fits
  * it on an A4 page: 16 and 14 mm margins and its 0.9 zoom). Sizes in mm and
- * pt, except inside Odanta's own boards (the lab orders and the report),
- * which are sized in its design pixels (var(--odpx)) like every screen, on a
- * 1000-pixel canvas so they print larger than a screen's words.
+ * pt, except inside Odanta's own boards (the printed bill, the lab orders and
+ * the report), which are sized in its design pixels (var(--odpx)) like every
+ * screen, on a narrower canvas so they print larger than a screen's words.
  */
 
 .root {
@@ -207,20 +207,29 @@
   break-inside: avoid;
 }
 
-/* A window onto part of the 1280 x 760 canvas (the printed bill's paper), at a readable size */
-.crop {
-  position: relative;
+/* The printed bill: its paper (600 design pixels) in flow on a 632-pixel board, so it prints at the size the old
+   cropped window showed it (--odpx redefined on .billBoard, as .doc does). No absolute box: one placed above the
+   page's top edge is what Chrome painted over the sheet's head */
+.billBox {
   width: 100%;
-  overflow: hidden;
   container-type: inline-size;
   border-radius: 2.5mm;
+  overflow: hidden;
   box-shadow: 0 0 0 0.3mm #c3d2e7;
-  background: #f4f7fc;
 }
-.cropCanvas {
-  position: absolute;
-  aspect-ratio: 1280 / 760;
-  container-type: inline-size;
+.billBoard {
+  --odpx: calc(100cqw / 632);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--odpx) * 10);
+  padding: calc(var(--odpx) * 14) calc(var(--odpx) * 16) calc(var(--odpx) * 16);
+  background: var(--od-ground);
+  font-size: calc(var(--odpx) * 13);
+}
+.billBadge {
+  align-self: flex-end;
+  display: flex;
 }
 
 /* The printed prescription: the phone canvas as a free-height board */
@@ -236,12 +245,14 @@
   padding: calc(var(--odpx) * 16);
 }
 
-/* Odanta's own boards (the lab orders, the report): the full sheet's width, drawn on a 1000-pixel canvas
-   (--odpx redefined on .doc) so their words print at about 8 pt */
+/* Odanta's own boards (the lab orders, the report): 168 mm wide, drawn on a 1000-pixel canvas (--odpx redefined on
+   .doc) so their words print at about 7.5 pt. At the sheet's full 186 mm the two boards and their captions came
+   to within 4 mm of the page's height, and one wrapped line sent the report to the next page without its sheet
+   head (fix round 1) */
 .extraDoc {
   margin: 0 auto;
   width: 100%;
-  max-width: 186mm;
+  max-width: 168mm;
   break-inside: avoid;
 }
 .docBox {

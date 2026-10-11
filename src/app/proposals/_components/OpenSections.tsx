@@ -26,9 +26,10 @@
  * wrapper ("proposal-<product>-<place>": header, price, questions,
  * next-steps), the site's GA4 link_location convention.
  *
- * Print (proposal.css): the bar hidden; the AI block and the country table
- * kept whole; the product's colours printed exactly; the price block on its
- * own page with every market showing (the switch is screen-only).
+ * Print (proposal.css): the bar hidden; each AI card and the country table
+ * kept whole, and a section's heading and lead kept together; the product's
+ * colours printed exactly; the price block on its own page with every market
+ * showing (the switch is screen-only).
  */
 import type { CSSProperties, ReactNode } from "react";
 import { Download, Play } from "lucide-react";
@@ -99,6 +100,20 @@ function AddOn({ className }: { className?: string }) {
     >
       Add-on
     </span>
+  );
+}
+
+/** A line with each run of Malayalam script marked lang="ml" (a screen reader and a browser's font pick both read it) */
+function withMalayalam(text: string): ReactNode[] {
+  // a run starts on a Malayalam letter and may hold joiners (U+200C, U+200D), which some conjuncts need
+  return text.split(/([\u0D00-\u0D7F][\u0D00-\u0D7F\u200C\u200D]*)/).map((part, i) =>
+    /^[\u0D00-\u0D7F]/.test(part) ? (
+      <span key={i} lang="ml">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
   );
 }
 
@@ -175,7 +190,7 @@ function OpenCoverCard({ p, kit }: { p: OpenProposal; kit: ProposalKit }) {
           </dd>
         </div>
       </dl>
-      {p.brand.nameStory && <p className="mt-5 border-t border-current/20 pt-4 text-[0.875rem] leading-relaxed">{p.brand.nameStory}</p>}
+      {p.brand.nameStory && <p className="mt-5 border-t border-current/20 pt-4 text-[0.875rem] leading-relaxed">{withMalayalam(p.brand.nameStory)}</p>}
     </aside>
   );
 }
@@ -470,8 +485,10 @@ export function AiSection({ p }: { p: OpenProposal }) {
   const linkCls = "text-[1rem] text-fg decoration-line-3 hover:text-blue-300 hover:decoration-blue-300";
   return (
     <Section id="ai" title={ai.title} lead={ai.lead} wide className="pp-ai">
-      {/* kept whole in print */}
-      <div className="pp-keep">
+      {/* not kept whole in print: the four cards and the notes are taller than an A4 page together, and a kept box that
+          cannot fit made Chrome cut the lead mid-sentence and leave half a page blank (PDF pages 4 to 6, review
+          round 1). Each card keeps itself whole (AiBlock's pp-keep); the notes may follow on the next page */}
+      <div>
         <ul className="grid gap-4 md:grid-cols-2">
           {ai.blocks.map((b) => (
             <AiBlock key={b.name} b={b} />
@@ -829,6 +846,11 @@ export function OpenExtrasSection({ p }: { p: OpenProposal }) {
                 {row && x.price ? (
                   <p className="text-[1rem] font-semibold leading-snug text-fg">
                     From {marketsLine(x.price)}
+                    {/* the timeline sits on its own line on screen; without CSS the two ran together ("BHD 8004 to 6
+                        weeks"), so the words between them are in the HTML for readers that ignore the layout */}
+                    <span className="sr-only" {...TPL}>
+                      . Takes{" "}
+                    </span>
                     <span className="mt-0.5 block text-[0.875rem] font-normal text-fg-3">{row.timeline}</span>
                   </p>
                 ) : (

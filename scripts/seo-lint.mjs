@@ -1408,7 +1408,10 @@ for (const slug of scheduledSlugs) {
  * The dental software vendors' published prices DN8 and DN7 quote (plan §7.3, seo.md §3.2, §3.5; each read on
  * 11 Oct 2026 at the vendor's own page, the post links and dates it), normalised: "INR 3990" matches "₹3,990" and
  * "INR 3,990". The posts' re-reads (DN7 at 06:51 IST, DN8 at 07:38 to 07:49 IST, 11 Oct 2026) changed no figure here;
- * four descriptions were corrected after them (Densmart, Qvickbill, Smile Ledger, Aumy: lane N, 11 Oct 2026). The
+ * four descriptions were corrected after them (Densmart, Qvickbill, Smile Ledger, Aumy: lane N, 11 Oct 2026). Aumy
+ * then changed its pricing page the same day: the review's re-read (19:40 IST) and the fix round's (20:20 IST, 11 Oct
+ * 2026) both found "starts from ₹3,000 / month" and no set-up fee, so its ₹5,000, ₹50,000 and ₹1,00,000 left this list
+ * and the posts (₹1,00,000 is now only our own Odanta Core, checked against prices.ts). The
  * posts also print MolarPlus's ₹3,830 and ₹9,590 a year, its Growth plan's ₹1,500 a month (₹14,400 a year), Dentomate
  * Pro's ₹666 a month (₹7,990 a year), Dentospire Enterprise's ₹29,997 a year, Dentobees' further branches (₹5,000,
  * ₹7,500, ₹10,000) and WhatsApp rates (₹0.19, ₹0.95), and heyAnaya's AED 2,000 and AED 2,500; none follows "from", so
@@ -1448,13 +1451,13 @@ const DENTAL_VENDOR_FIGURES = [
   // (read 11 Oct 2026)
   "INR 999",
   "INR 7999",
-  // Aumy, https://www.aumai.co.in/pricing : its Clinic OS from ₹5,000 a month, plus a one-time set-up and data move
-  // of ₹50,000 to ₹1,00,000; the AI receptionist and calls are priced on top (read 11 Oct 2026)
-  "INR 5000",
-  "INR 50000",
-  "INR 100000",
+  // Aumy, https://www.aumai.co.in/pricing : its Clinic OS "starts from ₹3,000 / month", "One monthly fee for the
+  // software your clinic runs on. That is the whole of it" (no set-up fee); the AI receptionist, AI calls and
+  // follow-up automation are priced on top; prices exclude GST (re-read 11 Oct 2026, 20:20 IST; that morning the page
+  // said ₹5,000 a month plus a one-time set-up of ₹50,000 to ₹1,00,000)
+  "INR 3000",
   // Sphyx, https://sphyx.in/erp-for/dental-clinic/ : custom, from ₹50,000, "you own the code" (read 11 Oct 2026)
-  // (₹50,000, as Aumy's set-up floor above)
+  "INR 50000",
   // heyAnaya, https://heyanaya.ai/ : "three plans from AED 1,500 a month" (read 11 Oct 2026)
   "AED 1500",
   // Mawidi, https://mawidi.com/en/ai-receptionist-for-dental-clinics : "from ~SAR 840/mo" (read 11 Oct 2026)

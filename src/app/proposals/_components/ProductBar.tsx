@@ -16,8 +16,9 @@
  * the sections the page renders (a link whose section isn't on the page,
  * the tour before its film exists, is left out by the server), white, the
  * current one in brand.colors.barCurrent (6.03:1 on charcoal). Phones and
- * tablets: the mark, then a sideways-scrolling row of 44 px chips. One
- * IntersectionObserver marks the section being read (no scroll listener);
+ * tablets: the mark, then a sideways-scrolling row of 44 px chips whose
+ * edges fade where there is more to see. One IntersectionObserver marks the
+ * section being read (no scroll listener on the page);
  * plain anchors, so the links work before hydration. Hidden in print
  * (pp-screen-only). Colours come from the page's --pp-* custom properties
  * (set from the content's brand on the proposal's wrapper), never from the
@@ -77,6 +78,33 @@ export function ProductBar({
     else if (el.scrollLeft < right) el.scrollTo({ left: right, behavior: "smooth" });
   }, [active]);
 
+  // phones and tablets: the row's edges fade only where there is more to see, as the blog's topic row does
+  // (ChipRail): data-scrolled (a chip is off the left edge) and data-end (nothing more on the right, or the row
+  // fits). Set on mount, on resize and at most once a frame while the row scrolls
+  useEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const max = el.scrollWidth - el.clientWidth;
+      el.toggleAttribute("data-scrolled", max > 2 && el.scrollLeft > 2);
+      el.toggleAttribute("data-end", el.scrollLeft >= max - 2);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    const ro = new ResizeObserver(paint);
+    ro.observe(el);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    paint();
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [ids]);
+
   return (
     <div
       data-product-bar=""
@@ -100,7 +128,12 @@ export function ProductBar({
           </div>
           <div
             ref={rail}
-            className="no-scrollbar -mr-4 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain pr-4 lg:mr-0 lg:justify-end lg:gap-6 lg:overflow-visible lg:pr-0"
+            className={cn(
+              "no-scrollbar -mr-4 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain pr-4 lg:mr-0 lg:justify-end lg:gap-6 lg:overflow-visible lg:pr-0",
+              // a chip cut by the edge fades out, so the row reads as one that scrolls (review round 1: "Questions" ended as "Qu")
+              "max-lg:[mask-image:linear-gradient(90deg,#000_calc(100%-2.5rem),transparent)] max-lg:data-[end]:[mask-image:none]",
+              "max-lg:data-[scrolled]:[mask-image:linear-gradient(90deg,transparent,#000_1.5rem,#000_calc(100%-2.5rem),transparent)] max-lg:data-[scrolled]:data-[end]:[mask-image:linear-gradient(90deg,transparent,#000_1.5rem)]",
+            )}
           >
             {items.map((it) => {
               const on = active === it.id;

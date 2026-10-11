@@ -157,10 +157,12 @@ const SECTIONS: Section[] = [
     id: "crm-and-erp",
     h2: "What are our CRM and ERP prices?",
     lead: { text: "A CRM starts with your lead sources; an ERP with the module that costs you most, then grows a module at a time." },
-    // Odanta, the dental clinic system in our proposal: a ready design that no clinic runs yet (the honesty line, C4)
+    // Odanta, the dental clinic system in our proposal: a ready design that no clinic runs yet (the honesty line, C4).
+    // Its Gulf figures carry the proposal's two conditions (plan §6.4 and C7: the care figure only once a shared
+    // deployment runs in the country; risk 36: the country's pack is quoted on top)
     notes: [
       {
-        text: "Odanta is the dental clinic software in our proposal: a ready design we build for your clinic. No clinic runs it yet.",
+        text: "Odanta is the dental clinic software in our proposal: a ready design we build for your clinic. No clinic runs it yet. In the Gulf, its care price applies once a shared deployment runs in your country (hosting is quoted until then), and your country's pack is quoted on top.",
         links: [{ text: "our proposal", href: "/proposals/dental-clinic-management-software" }],
       },
     ],

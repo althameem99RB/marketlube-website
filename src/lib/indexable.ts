@@ -67,8 +67,9 @@ export function indexableUrls(): IndexableUrl[] {
     // the consultant release: the one booking URL for the paid hour with either co-founder or both
     { path: "/business-consultation", group: "pages" },
     // push 25 (IT plan §5.11, D67): the IT price list, one page (never one per city or country); lastmod = the day
-    // its prices go public
-    { path: "/pricing", group: "pages", lastmod: "2026-10-09" }, // RELEASE_DAY (push 25)
+    // its prices last changed: 9 Oct 2026 (push 25), then 11 Oct 2026, when Odanta's two rows, their Offers and
+    // the note joined (the dental release; review round 1)
+    { path: "/pricing", group: "pages", lastmod: "2026-10-11" }, // RELEASE_DAY (Odanta)
     { path: "/careers", group: "pages" },
     { path: "/work", group: "pages" },
     { path: "/services", group: "pages" },

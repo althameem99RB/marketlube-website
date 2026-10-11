@@ -22,7 +22,7 @@
  * caption, addOn?, proof? }); ids it doesn't know are skipped, and with no
  * array the built-in DEFAULT_SCREENS (plan §4.2) are used. The tour's stage
  * (DentalTourStage, a client component) is imported by its dev page
- * directly: /dev/proposal-tour?kit=dental&record=1.
+ * directly: /dev/dental-tour?record=1 (/dev/proposal-tour?kit=dental redirects there).
  */
 export {
   AddOnChip,

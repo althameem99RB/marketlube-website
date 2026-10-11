@@ -46,9 +46,10 @@ export function OdantaScreensPrint({ screens, productName }: ProposalScreensProp
     };
   }, [drawn]);
 
-  // One extra sheet, not both (finalize, 11 Oct 2026): with both, the PDF came to 25 A4 pages, one past plan
-  // §5.8's limit of 24, so the last extra sheet (the lab orders and the September report) drops, as
-  // DentalScreensPrint's `extras` allows. Both can come back once the print layout saves a page: the AI front
-  // desk's wrapper (OpenSections.tsx, AiSection) is kept whole, which leaves page 4 half empty.
-  return drawn ? <DentalScreensPrint screens={screens} productName={productName} extras={1} /> : null;
+  // Both extra sheets (plan §4.5): the printed bill and prescription, then the lab orders and the September
+  // report. The finalize step had dropped the second (with both, the PDF came to 25 A4 pages, one past plan
+  // §5.8's limit of 24). Review round 1 freed a page: the AI front desk is no longer one kept box taller than a
+  // page, and the print layout runs tighter (proposal.css), so both fit in 24. If a later change takes the PDF
+  // past 24 pages again, drop the last sheet here (extras={1}), as DentalScreensPrint's `extras` allows.
+  return drawn ? <DentalScreensPrint screens={screens} productName={productName} extras={2} /> : null;
 }

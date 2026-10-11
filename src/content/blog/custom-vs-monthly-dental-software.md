@@ -11,9 +11,9 @@ services: ["custom-software-development"]
 industries: []
 ---
 
-> **Quick answer:** For most clinics with one to five chairs, a monthly plan is the cheaper buy. Over five years, seven of the eight Indian plans we re-read on 11 October 2026 cost about ₹19,000 to ₹1,08,000, against ₹2,14,000 before GST for Odanta Core with care, the custom system we build. Custom software earns its price on fit, not cost: visiting dentists' shares, treatment in sittings, patients in the Gulf, Malayalam or Arabic, AI that follows your rules, and a system you own.
+> **Quick answer:** For most clinics with one to five chairs, a monthly plan is the cheaper buy. Over five years, seven of the eight Indian plans we re-read on 11 October 2026 cost about ₹19,000 to ₹1,08,000, against at least ₹2,14,000 before GST for Odanta Core with care, the custom system we build. Custom software earns its price on fit, not cost: visiting dentists' shares, treatment in sittings, patients in the Gulf, Malayalam or Arabic, AI that follows your rules, and a system you own.
 
-We build custom dental clinic software (Odanta), and monthly plans compete with it. So read this knowing which side we sell. [Odanta, the dental clinic system we build for your clinic](/proposals/dental-clinic-management-software), shows its design, screens and prices on one page, and it is one of the [custom software projects we take on](/services/custom-software-development).
+We build custom dental clinic software (Odanta), and monthly plans compete with it. So read this knowing which side we sell. [Odanta, our custom dental clinic software](/proposals/dental-clinic-management-software), shows its design, screens and prices on one page, and it is one of the [custom software projects we take on](/services/custom-software-development).
 
 This guide weighs custom vs off-the-shelf dental software the way an owner pays for it: five years of cost, what you own at the end, and the daily work a plan may not fit. We re-read every vendor fact at the vendor's own page on 11 October 2026.
 
@@ -23,13 +23,13 @@ More often than builders admit. A dental software subscription is the better buy
 
 - **You run one clinic with up to five chairs,** and your day is the usual one: appointments, records, a tooth chart, prescriptions, bills and reminders.
 - **You want to start this week.** A plan works the day you sign up. DentiSoft offers a 14-day free trial, MolarPlus 7 days free, and Dentomate a free plan for up to 20 new patients a month. Odanta goes live within 6 weeks.
-- **Cash matters more than fit.** The cheapest paid plans we found cost under ₹4,000 a year before GST: MolarPlus's Plus at ₹3,830 and Dentomate's Starter at ₹3,990. Odanta asks for half its build price, ₹50,000, before work starts.
+- **Cash matters more than fit.** The cheapest paid plans we found cost under ₹4,000 a year before GST: MolarPlus's Plus at ₹3,830 and Dentomate's Starter at ₹3,990. Odanta's build starts from ₹1,00,000, half of it paid before work starts.
 - **Your work is simple.** No visiting specialists on a share, few long treatments paid in parts, patients who all live nearby, and English is enough.
 - **You may switch later.** Several plans let your records leave with you (see below).
 
 The benefits of dental practice management software are the same either way: one calendar for every chair, records found in seconds, bills that show what is paid and what is due, and reminders that go out on their own. A plan gives you those for less.
 
-So here is the importance of custom dental software, told honestly. Plans are not bad. Some clinics work in ways a plan was not built for, and for them a custom system pays back in time saved and mistakes avoided, not in a smaller bill.
+So here is the importance of custom dental software, told honestly. Some clinics work in ways a plan was not built for, and for them a custom system pays back in time saved and mistakes avoided, not in a smaller bill.
 
 ## What do five years cost at one, three and five chairs?
 
@@ -37,7 +37,7 @@ Our model runs each plan's published pricing rule for five years (60 months). We
 
 | Plan (read 11 Oct 2026) | How it is priced | 1 chair | 3 chairs | 5 chairs |
 |---|---|---|---|---|
-| [Aumy](https://www.aumai.co.in/pricing) Clinic OS | From ₹5,000 a month, plus a one-time set-up of ₹50,000 to ₹1,00,000; the AI receptionist costs extra | ₹3,50,000 or more | ₹3,50,000 or more | ₹3,50,000 or more |
+| [Aumy](https://www.aumai.co.in/pricing) Clinic OS | Starts from ₹3,000 a month, the exact figure set on a call; the AI receptionist, calls and follow-ups cost extra | ₹1,80,000 or more | ₹1,80,000 or more | ₹1,80,000 or more |
 | [D-Dental](https://www.ddental.in/) Pro | Per user: ₹8,999 a year with one doctor login, then ₹999 a year for each extra user | ₹44,995 | ₹54,985 | ₹64,975 |
 | [Densmart](https://www.densmart.in/) | ₹1,499 a month for clinics (₹2,999 is its dental college plan); no user limits published | ₹89,940 | ₹89,940 | ₹89,940 |
 | [DentiSoft](https://dentisoft.in/) Clinic, then Clinic Plus | By doctors: ₹799 a month for 1 doctor; ₹1,799 a month for up to 5 | ₹47,940 | ₹1,07,940 | ₹1,07,940 |
@@ -45,22 +45,22 @@ Our model runs each plan's published pricing rule for five years (60 months). We
 | [Dentomate](https://dentomate.in/pricing/) Starter | Per clinic, no charge per seat: ₹3,990 a year | ₹19,950 | ₹19,950 | ₹19,950 |
 | [Dentospire](https://dentospire.com/pricing) Starter, then Pro | Per clinic: Starter ₹7,497 a year for 3 team members; Pro ₹14,997 a year, any number of doctors | ₹37,485 | ₹74,985 | ₹74,985 |
 | [MolarPlus](https://www.molarplus.com/pricing) Plus, then Pro | Per clinic: Plus ₹3,830 a year for up to 5 staff logins; Pro ₹9,590 a year for up to 10 | ₹19,150 | ₹19,150 | ₹47,950 |
-| Odanta Core with care (ours) | ₹1,00,000 once, then care at ₹2,000 a month from month 4; any number of chairs and dentists | ₹2,14,000 | ₹2,14,000 | ₹2,14,000 |
+| Odanta Core with care (ours, starting prices) | From ₹1,00,000 once, then care from ₹2,000 a month from month 4; any number of chairs and dentists | ₹2,14,000 or more | ₹2,14,000 or more | ₹2,14,000 or more |
 
-How our line adds up: ₹1,00,000 for the build, which includes the first 3 months of hosting, then 57 months of care at ₹2,000 a month (₹1,14,000). That is ₹2,14,000 before GST, or ₹2,52,520 with 18% GST.
+How our line adds up, at our starting prices: from ₹1,00,000 for the build, with the first 3 months of hosting, then 57 months of care from ₹2,000 a month (₹1,14,000). That is at least ₹2,14,000 before GST, or ₹2,52,520 with 18% GST.
 
 Four things the table leaves out:
 
 - **Tax.** Aumy, D-Dental, Dentobees, Dentomate and MolarPlus quote prices before GST, DentiSoft's include tax, and Densmart's and Dentospire's pricing doesn't say.
 - **Caps.** MolarPlus's Plus plan stops at 500 new patients and 500 appointments a month, and DentiSoft's Clinic plan at 500 patients in all, so a busy clinic moves up a plan sooner. DentiSoft's yearly prices sit behind a switch we couldn't read, so its line uses the monthly price.
-- **Set-up.** Dentobees charges a one-time set-up fee it doesn't publish, and Aumy's depends on the data it moves and the branches and doctors it sets up. Odanta's set-up and one import of your old records are inside the ₹1,00,000.
+- **Set-up.** Dentobees charges a one-time set-up fee it doesn't publish. Aumy's pricing page lists none. Odanta's set-up and one import of your old records are inside its build price.
 - **Messages.** No line includes WhatsApp, SMS or call fees. Dentobees bills WhatsApp "as per META pricing" from a wallet you top up, at ₹0.19 a utility message and ₹0.95 a marketing message. With Odanta, Meta's fees are billed at cost, in your clinic's name. Our [guide to dental software costs in India](/blog/dental-software-cost-india) covers running costs.
 
 What the table shows:
 
 - **At one chair, a plan wins clearly.** Six of the eight plans cost at least ₹1,50,000 less than Odanta over five years.
 - **Rules per doctor or per login bite as you grow, but don't flip the answer.** DentiSoft more than doubles from one chair to three, and MolarPlus at five chairs costs 2.5 times its one-chair figure. Plans priced per clinic don't move.
-- **Our line doesn't move with chairs either,** but it stays the second-dearest at every size. Only Aumy, which also charges for set-up, costs more.
+- **Our line doesn't move with chairs either,** but it is the dearest line in the table at every size. Aumy comes closest, at ₹1,80,000 or more.
 
 A reminder of who made this table: we sell the custom option. Check each line at the vendor's page, because plans change their prices often.
 
@@ -72,8 +72,8 @@ Here is what a custom build adds, on Odanta's terms:
 
 - **Your data, whenever you want it.** You can download all of it as Excel files at any time.
 - **The source code.** Ask for it once the last payment is made, and we hand it over. If we ever stopped, another developer could carry on from it.
-- **Your own WhatsApp number and Meta account.** Reminders come from the number your patients already have saved, and Meta's message fees are billed at cost, in your clinic's name. On some plans this depends on the tier: MolarPlus's Plus plan sends from a "MolarPlus verified number", and only its Pro and Growth plans send from your own.
-- **No per-user fees.** One price covers any number of chairs, dentists and staff logins, and nothing in it counts patients or appointments. File storage above the allowance in your quote is billed at cost, because X-rays are large.
+- **Your own WhatsApp number and Meta account.** Reminders come from the number your patients already have saved. On some plans this depends on the tier: MolarPlus's Plus plan sends from a "MolarPlus verified number", and only its Pro and Growth plans send from your own.
+- **No per-user fees.** The build price, from ₹1,00,000, covers any number of chairs, dentists and staff logins, and nothing in it counts patients or appointments. File storage above the allowance in your quote is billed at cost, because X-rays are large.
 - **No licence to renew.** The software is paid for once. Fixes come with care, and new features are quoted before anyone starts.
 
 In return, you take on:
@@ -101,7 +101,7 @@ On 11 October 2026 we ran 37 searches a clinic owner in India or the Gulf might 
 | Words like "own your data", "export your data" or "source code" | 6 |
 | Malayalam | 3 |
 
-The rules behind the first four rows, each read on 11 October 2026: section 39 of Kerala's Clinical Establishments Act, 2018, which [LiveLaw quoted on 24 June 2025](https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-upholds-law-mandating-display-of-rates-outside-hospitals-clincial-establishments-registration-regulation-act-295635) ("in Malayalam as well as in English"); the UAE's zero rate for treatment by a licensed dentist, as [Gulf News reported it on 5 November 2018](https://gulfnews.com/business/economy/vat/clarified-vat-for-health-education-sectors-1.2154453); the [Saudi Ministry of Health's statement of 7 January 2018](https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2018-01-07-007.aspx) that the state pays the VAT on private care for citizens; and the [ISO 4217 currency list](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html), published by SIX on 17 September 2026.
+The rules behind the first four rows, each read on 11 October 2026: section 39 of Kerala's Clinical Establishments Act, 2018, which [LiveLaw quoted on 24 June 2025](https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-upholds-law-mandating-display-of-rates-outside-hospitals-clincial-establishments-registration-regulation-act-295635) ("in Malayalam as well as in English"); the UAE's zero rate for treatment by a licensed dentist, in [a Gulf News report last updated on 5 November 2018](https://gulfnews.com/business/economy/vat/clarified-vat-for-health-education-sectors-1.2154453); the [Saudi Ministry of Health's statement of 7 January 2018](https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2018-01-07-007.aspx) that the state pays the VAT on private care for citizens; and the [ISO 4217 currency list](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html), published by SIX on 17 September 2026.
 
 What it means for a clinic owner:
 
@@ -144,7 +144,7 @@ Ask a custom builder, us included:
 
 **How Odanta handles this**
 
-- **One price per clinic:** Odanta Core is ₹1,00,000 for any number of chairs and dentists, with the first 3 months of hosting, then care with hosting from ₹2,000 a month.
+- **One price per clinic:** Odanta Core is from ₹1,00,000 for any number of chairs and dentists, with the first 3 months of hosting, then care with hosting from ₹2,000 a month.
 - **Built around how you work:** visiting dentists' shares, treatment in sittings with advances, Malayalam for patients, Arabic as an extra, and AI add-ons that follow your rules.
 - **Yours to keep:** data export at any time, your own WhatsApp number and Meta account, and the source code on request after the final payment.
 

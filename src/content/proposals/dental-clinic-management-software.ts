@@ -185,7 +185,7 @@ export const proposal: Proposal = {
   // Plan §5.5.4: what it is, price and time, who builds it (Xale CRM and ReelsBuddy's ERP only: the AI block and the
   // work card carry Xale's AI), and where we are
   summary: [
-    "Odanta is a dental clinic system we build for your clinic from a ready design: the calendar, patients, the dental chart, billing and accounts, stock, a patient app, reminders and one list of follow-ups. An AI assistant and an AI receptionist can be added. No clinic runs it yet: the design, the screens and the price are ready, and we build it around how your clinic works.",
+    "Odanta is custom dental software that we build for your clinic from a ready design. It covers what dental practice management software should: the calendar, patients, the dental chart, billing and accounts, stock, a patient app, reminders and one list of follow-ups. An AI assistant and an AI receptionist can be added. No clinic runs it yet: the design, the screens and the price are ready, and we build it around how your clinic works.",
     `Odanta Core starts at ${fromIn("dental-core", "INR")} in India, with the first 3 months of hosting; in the Gulf, ${orList(gulfParts("dental-core"))}. It goes live within 6 weeks, with a first working draft in about 7 to 10 days. From month 4, care with hosting starts at ${fromIn("dental-care", "INR")}. You pay half to start and half after your team has tested it.`,
     "The team behind Marketlube built Xale CRM, and the ERP that runs ReelsBuddy, a Marketlube company. You can read about both, and about Xale's AI, below.",
     "We are in Calicut, Kerala. Clinics in Kochi and across Kerala can meet us in person. Gulf clinics work with us remotely, in their own hours, with patient data hosted in their own country where the law asks.",
@@ -909,7 +909,7 @@ export const proposal: Proposal = {
     },
     {
       name: "Each further call flow",
-      detail: "Confirmations, next sittings and recalls, balances due, after-surgery check-ins, missed-call returns: one flow each",
+      detail: "Confirmations, next sittings and recalls, balances due, after-surgery check-ins: one flow each, which with incoming reception makes the five dental flows. Missed-call returns can be a sixth, at the same price",
       price: "dental-voice-flow",
       note: "Outgoing calls go only to your own patients about their own visits and bills, inside your hours. Never offers by AI call.",
     },
@@ -1025,7 +1025,7 @@ export const proposal: Proposal = {
     },
     {
       q: "Does the AI receptionist say it is an AI? When does a person take over?",
-      a: "Yes, in its first sentence. It opens with your clinic's name, says it is the clinic's AI assistant and that the call is recorded. Saying “staff” or pressing 0 reaches a person at any time. It hands the call to your team when the caller asks, when it is unsure, when a caller mentions pain, swelling, bleeding or an injury, raises a complaint or a billing dispute, or speaks a language it isn't set up for. Its outgoing calls go only between 9 am and 6 pm local time; if a patient doesn't answer, it tries at most once a day and twice a week, and it never calls again after a “no”. It makes no offer or marketing calls. You keep your own phone number: calls go to the receptionist only when you choose.",
+      a: "Yes, at the start of every call. It opens with your clinic's name, says it is the clinic's AI assistant and that the call is recorded. Saying “staff” or pressing 0 reaches a person at any time. It hands the call to your team when the caller asks, when it is unsure, when a caller mentions pain, swelling, bleeding or an injury, raises a complaint or a billing dispute, or speaks a language it isn't set up for. Its outgoing calls go only between 9 am and 6 pm local time; if a patient doesn't answer, it tries at most once a day and twice a week, and it never calls again after a “no”. It makes no offer or marketing calls. You keep your own phone number: calls go to the receptionist only when you choose.",
     },
     {
       q: "Can the AI read X-rays or decide treatment?",
@@ -1057,7 +1057,7 @@ export const proposal: Proposal = {
     },
     {
       q: "How long does it take, and what support follows?",
-      a: "Odanta goes live within 6 weeks, with a first working draft in about 7 to 10 days. After that, care covers hosting, backups, security updates and fixes. Reach us on WhatsApp, by phone or by email, Monday to Saturday, 9:30 am to 6:30 pm India time (8:00 am to 5:00 pm in the UAE and Oman; 7:00 am to 4:00 pm in Qatar, Kuwait, Saudi Arabia and Bahrain). Sunday is a working day in Kuwait, Qatar, Saudi Arabia and Bahrain but not one of our support days, so a Gulf quote says how an outage on a Sunday is handled.",
+      a: "Odanta goes live within 6 weeks, with a first working draft in about 7 to 10 days. After that, care covers hosting, backups, security updates and fixes. Reach us on WhatsApp, by phone or by email, Monday to Saturday, 9:30 am to 6:30 pm India time (8:00 am to 5:00 pm in the UAE and Oman; 7:00 am to 4:00 pm in Qatar, Kuwait, Saudi Arabia and Bahrain). Sunday is a working day in Kuwait, Qatar, Saudi Arabia, Oman and Bahrain but not one of our support days, so a Gulf quote says how an outage on a Sunday is handled.",
     },
     {
       q: "Why trust a team with no dental client yet?",

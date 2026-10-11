@@ -15,7 +15,7 @@
  * (its 16 mm and 14 mm margins and 0.9 zoom).
  */
 import type { ReactNode } from "react";
-import { ATHIRA_RX, CLINIC, LAB_CASES, PRODUCT, SEPTEMBER, SEPT_REPORT, TODAY, sum } from "./data";
+import { ATHIRA_BILL, ATHIRA_RX, CLINIC, LAB_CASES, PRODUCT, SEPTEMBER, SEPT_REPORT, TODAY, sum } from "./data";
 import { DesktopFrame, PhoneFrame } from "./frames";
 import { inr, indian } from "./format";
 import { OdantaRoot, SampleBadge, StatusChip, Legend, cx } from "./kit";
@@ -91,29 +91,26 @@ function ExtraCaption({ title, children, beside }: { title: string; children: Re
 /* ———————————————— The extra sheets ———————————————— */
 
 /**
- * The printed bill: BillSheet's print paper (600 x 547 design pixels at x 340, y 107 on the 1280 x 760
- * canvas, measured in Chrome), cropped with a 16-pixel margin so it prints at a readable size.
+ * The printed bill: BillSheet's paper alone (600 design pixels wide), drawn in flow on a 632-pixel board (a
+ * 16-pixel margin) with its own "Sample data" badge, as the lab orders' board is drawn. It used to be a cropped
+ * window onto the 1280 x 760 canvas: that canvas, placed absolutely, began above the window and above the page's
+ * top edge, and Chrome painted the slice as a pale band over the sheet's head, hiding "Sample data" in the PDF
+ * (review round 1). Nothing here is positioned, so nothing can leave the page.
  */
-const BILL_CROP = { x: 324, y: 91, w: 632, h: 579 } as const;
-
 function BillAndPrescription() {
   return (
     <section className={pr.sheet}>
       <SheetHead>{PRODUCT} · the printed bill and prescription</SheetHead>
       <figure className={pr.extraBill}>
-        <div className={pr.crop} style={{ aspectRatio: `${BILL_CROP.w} / ${BILL_CROP.h}` }}>
-          <div
-            className={pr.cropCanvas}
-            style={{
-              width: `${(1280 / BILL_CROP.w) * 100}%`,
-              left: `${(-BILL_CROP.x / BILL_CROP.w) * 100}%`,
-              top: `${(-BILL_CROP.y / BILL_CROP.w) * 100}cqw`,
-            }}
-          >
-            <OdantaRoot label="Sample: Odanta printed bill INV-2026-1043 (sample data)" still>
-              <BillSheet uid="odp-bill" mode="print" />
-            </OdantaRoot>
-          </div>
+        <div className={pr.billBox}>
+          <OdantaRoot board still label={`Sample: Odanta printed bill ${ATHIRA_BILL.number} (sample data)`}>
+            <div className={pr.billBoard}>
+              <div className={pr.billBadge}>
+                <SampleBadge />
+              </div>
+              <BillSheet uid="odp-bill" mode="paper" />
+            </div>
+          </OdantaRoot>
         </div>
         <ExtraCaption title="The printed bill">
           Athira Varghese&apos;s bill: the root canal and the crown, the advance taken at the start, today&apos;s part payment by card, and the balance due at the crown fit.
