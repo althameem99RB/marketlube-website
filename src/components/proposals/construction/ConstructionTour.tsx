@@ -17,13 +17,15 @@
  *
  * The camera: each move a fast ease-out (MOVE, the kit's camEase) onto a box the screen names (its exported *_BOXES,
  * read by key, never by coordinates, so a screen's layout may move), then a hold with a slow 2% push; the two long
- * moves (the Gantt pan, following the hand-off) ease in and out. A zoomed screen covers the stage, but may stop at
- * the caption's top so a box at its foot is never under the caption. A change of state inside a scene (the board
- * after the hand-off, the time-lapse, the portal's tabs) dissolves in place on one shared camera. Rings are the
- * kit's (a blueprint outline, never a glow), the cursor the kit's plain ink arrow. "Sample data" sits top left on
- * every frame (the screens' own badge is top right, so the two never stack), the screen's name beside it, the
- * scene's line at the bottom (the content's TOUR_LINES, so the captions and the transcript cannot drift). No price
- * of ours anywhere.
+ * moves (the Gantt pan, following the hand-off) ease in and out. A zoomed screen covers the stage between the
+ * chips' band at the top and the caption: it may stop at the caption's top, so a box at its foot is never under the
+ * caption, and at the band's foot, so a screen's own top bar is never under the chips. A change of state inside a
+ * scene (the board after the hand-off, the time-lapse, the portal's tabs) dissolves in place on one shared camera.
+ * Rings are the kit's (a blueprint outline, never a glow), the cursor the kit's plain ink arrow. "Sample data" sits
+ * top left on every frame (the screens' own badge is top right, so the two never stack), the screen's name beside
+ * it, both on a night band once the camera has moved in (the review, TOUR-1: over a zoomed screen the two chips hid
+ * its greeting, its title or its figures, "G...orning, Anil"); the scene's line at the bottom (the content's
+ * TOUR_LINES, so the captions and the transcript cannot drift). No price of ours anywhere.
  */
 import type { CSSProperties, ReactNode } from "react";
 import { TOUR_LINES } from "@/content/proposals/construction-erp-software";
@@ -86,6 +88,17 @@ const FOCUS = { x: 640, y: 338 };
 const FIT = { w: 1120, h: 520 };
 /** The caption's top: a zoomed screen may stop here (night ground behind the caption) so its last row stays clear of it */
 const SAFE_BOTTOM = 636;
+/**
+ * The chips' band: the top 58 px, where "Sample data" and the screen's name sit (18 to 48). Once the camera has
+ * moved in, the band is night ground over the screen (tour.module.css .band), so the chips never lie on a screen's
+ * words; and a zoomed screen may stop at the band's foot, so its own top bar (the greeting, the title) shows whole
+ * under it, the way its last row shows whole above the caption.
+ */
+const SAFE_TOP = 58;
+/** The band comes in as the camera leaves wide: nothing at scale 1.04, all of it at 1.14 (every held shot is 1 or above 1.25) */
+const bandOpacity = (frame: Frame, cam: Cam) => (frame === "phone" ? 0 : clamp01((cam.s - 1.04) / 0.1));
+/** A device that fits the stage's height keeps this much night above and below it (the phone, scene 15: never flush to an edge) */
+const EDGE = 12;
 /** The most the camera zooms: about 1.75 stage px for each design px */
 const MAX_PX = 1.75;
 
@@ -104,8 +117,9 @@ function camOn(frame: Frame, b: Box, zoom?: number, focus = FOCUS): Cam {
   const cy = pl.sy + kk * (b.y + b.h / 2);
   let tx = focus.x - pl.x - s * cx;
   let ty = focus.y - pl.y - s * cy;
-  // no bare ground at a side: a screen bigger than the stage covers it (down to the caption's top, so a box at the
-  // screen's foot stays above the caption); else a frame bigger than the stage covers it; else the frame stays inside
+  // no bare ground at a side: a screen bigger than the stage covers it (from the chips' band down to the caption's
+  // top, so a box at the screen's head or foot stays clear of both); else a frame bigger than the stage covers it;
+  // else the frame stays inside
   const W = TOUR_SIZE.w;
   const H = TOUR_SIZE.h;
   const cwS = s * pl.cw;
@@ -115,8 +129,9 @@ function camOn(frame: Frame, b: Box, zoom?: number, focus = FOCUS): Cam {
   if (cwS >= W) tx = Math.min(-pl.x - s * pl.sx, Math.max(W - pl.x - s * pl.sx - cwS, tx));
   else if (fw >= W) tx = Math.min(-pl.x, Math.max(W - pl.x - fw, tx));
   else tx = Math.max(-pl.x, Math.min(W - pl.x - fw, tx));
-  if (chS >= H) ty = Math.min(-pl.y - s * pl.sy, Math.max(SAFE_BOTTOM - pl.y - s * pl.sy - chS, ty));
-  else if (fh >= H) ty = Math.min(-pl.y, Math.max(SAFE_BOTTOM - pl.y - fh, ty));
+  if (chS >= H) ty = Math.min(SAFE_TOP - pl.y - s * pl.sy, Math.max(SAFE_BOTTOM - pl.y - s * pl.sy - chS, ty));
+  else if (fh >= H) ty = Math.min(SAFE_TOP - pl.y, Math.max(SAFE_BOTTOM - pl.y - fh, ty));
+  else if (fh <= H - 2 * EDGE) ty = Math.max(EDGE - pl.y, Math.min(H - EDGE - pl.y - fh, ty));
   else ty = Math.max(-pl.y, Math.min(H - pl.y - fh, ty));
   return { s, tx, ty };
 }
@@ -234,7 +249,9 @@ const intro = (from: number) => (t: number) => span(t, from, from + INTRO);
 
 /* the states the scenes reach, through the screens' own reducers */
 const HANDED = boardsReduce(BOARDS_DEFAULT, { type: "handoff", id: HANDOFF.card });
-const LAPSE = camerasReduce(CAMERAS_DEFAULT, { type: "mode", mode: "timelapse" });
+// Time-lapse, then Play: the film is running (the tour steps its days by the "lapse" cue, so the player shows Pause
+// and no big Play glyph over the picture; the review, TOUR-3: the days ran under a Play glyph, as if paused)
+const LAPSE = camerasReduce(camerasReduce(CAMERAS_DEFAULT, { type: "mode", mode: "timelapse" }), { type: "play" });
 const portal = (...steps: Parameters<typeof clientPortalReduce>[1][]): ClientPortalState => steps.reduce(clientPortalReduce, CLIENT_PORTAL_DEFAULT);
 const PORTAL_LIVE = portal({ type: "tab", tab: "live" });
 const PORTAL_WHERE = portal({ type: "tab", tab: "money" }, { type: "money", view: "where" });
@@ -264,7 +281,8 @@ const CP = CLIENT_PORTAL_BOXES;
 
 /** The schedule's pan: from the chart's early months to the today line, level with the brickwork stage bill */
 const PAY5 = pick(G, "pay-5");
-const PAN_TO = around(PAY5, 620, 330, -40);
+// 14 units lower than the bill, so the row of figures above the chart is wholly under the chips' band, not cut by it
+const PAN_TO = around(PAY5, 620, 330, -40, 14);
 const PAN_FROM: Box = { ...PAN_TO, x: Math.max(pick(G, "chart").x, PAN_TO.x - 560) };
 
 /* the cameras shared by a scene's shots */
@@ -272,7 +290,8 @@ const BOARDS_CAM: CamPath = {
   keys: [
     { t: K.boardsCard, to: pick(BD, "handoff"), zoom: 2.05 },
     { t: K.boardsFlyFrom, to: join(pick(BD, "handoff"), pick(BD, "tab-mep")), dur: FOLLOW, ease: easeInOutCubic },
-    { t: K.boardsArrived, to: join(pick(BD, "arrived"), pick(BD, "toast")) },
+    // at 1.22 the band's foot falls between the board's tabs (under it) and its column heads (whole, below it)
+    { t: K.boardsArrived, to: join(pick(BD, "arrived"), pick(BD, "toast")), zoom: 1.22 },
   ],
 };
 const CAMERAS_CAM: CamPath = {
@@ -281,15 +300,21 @@ const CAMERAS_CAM: CamPath = {
     { t: K.camLapseFrom, to: join(pick(CM, "video"), pick(CM, "scrubber")) },
   ],
 };
-/** The phone: a little closer on each tab's main card, aimed at the right half (the words fill the left) */
+/**
+ * The phone, aimed at the right half (the words fill the left): the whole device in frame at every moment, at scale
+ * 1, leaning a few pixels toward each tab's main card. At 1.12 it was 765 px tall on the 720 px stage: its top
+ * bezel was cut and the frame's foot ran through the tab bar's labels (the review, TOUR-2). At scale 1 the camera
+ * keeps a frame inside the stage (camOn's last case), so no tab and no later box can push it out.
+ */
+const PORTAL_ZOOM = 1;
 const PORTAL_CAM: CamPath = {
-  open: { to: join(pick(CP, "progress"), pick(CP, "todo")), zoom: 1 },
+  open: { to: join(pick(CP, "progress"), pick(CP, "todo")), zoom: PORTAL_ZOOM },
   focus: { x: 985, y: 352 },
   keys: [
-    { t: K.portalHome, to: join(pick(CP, "progress"), pick(CP, "todo")), zoom: 1.12 },
-    { t: K.portalLive, to: pick(CP, "feed"), zoom: 1.12 },
-    { t: K.portalMoney, to: join(pick(CP, "where"), pick(CP, "packages")), zoom: 1.12 },
-    { t: K.portalApproved, to: pick(CP, "approval"), zoom: 1.12 },
+    { t: K.portalHome, to: join(pick(CP, "progress"), pick(CP, "todo")), zoom: PORTAL_ZOOM },
+    { t: K.portalLive, to: pick(CP, "feed"), zoom: PORTAL_ZOOM },
+    { t: K.portalMoney, to: join(pick(CP, "where"), pick(CP, "packages")), zoom: PORTAL_ZOOM },
+    { t: K.portalApproved, to: pick(CP, "approval"), zoom: PORTAL_ZOOM },
   ],
 };
 
@@ -411,7 +436,8 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
         cam: {
           keys: [
             { t: K.procCompare, to: pick(PR, "compare") },
-            { t: K.procCheck, to: pick(PR, "check"), zoom: 2 },
+            // 10 units lower than the card, so the screen's title is wholly under the chips' band, not cut by its foot
+            { t: K.procCheck, to: around(pick(PR, "check"), pick(PR, "check").w, pick(PR, "check").h, 0, 10), zoom: 2 },
           ],
         },
         cue: (t) => ({
@@ -517,7 +543,8 @@ const SCENES: Partial<Record<SceneId, ProductScene>> = {
         },
         cue: (t) => {
           const confirmed = t >= K.askTap + 60 ? 1 : 0;
-          const cursor = tapCursor(t, at(pick(AK, "confirmBtn"), 0.55, 0.6), K.askTap);
+          // the tip lands on the button's right end, so the arrow never lies on its word ("Confirm", then "Undo")
+          const cursor = tapCursor(t, at(pick(AK, "confirmBtn"), 0.86, 0.62), K.askTap);
           return {
             k: { typed: span(t, K.askTypedFrom, K.askTypedTo), answer: span(t, K.askAnswerFrom, K.askAnswerTo), confirmed },
             ring: [...ringBetween(t, K.askLooked + 300, K.askConfirm, "looked"), ...(confirmed ? [] : ringBetween(t, K.askConfirm + 300, K.askTap, "confirmBtn"))],
@@ -629,6 +656,8 @@ function ProductLayer({ id, sc, t, wide, captions }: { id: SceneId; sc: ProductS
   const prevT = shotPrev ? shotFrom(id, shotCur) - 1 : 0;
   const shared = !!shotPrev && shotPrev.cam === shotCur.cam;
   const sameLabel = !!shotPrev && shotPrev.screen === shotCur.screen;
+  // the chips' band, as far in as the camera of the shot on top
+  const band = wide ? 0 : bandOpacity(frameOf(shotCur.screen), shotGeometry(id, shotCur, t, wide).cam);
   return (
     <>
       {shotPrev && <ShotView id={id} i={prev!} sh={shotPrev} t={prevT} camT={shared ? t : prevT} wide={wide} />}
@@ -636,6 +665,7 @@ function ProductLayer({ id, sc, t, wide, captions }: { id: SceneId; sc: ProductS
         <ShotView id={id} i={cur} sh={shotCur} t={t} camT={t} wide={wide} />
       </div>
       {sc.side?.(t)}
+      {!wide && band > 0 && <span className={tr.band} style={band < 1 ? { opacity: Number(band.toFixed(3)) } : undefined} />}
       {!wide && (
         <>
           {shotPrev && !sameLabel && (

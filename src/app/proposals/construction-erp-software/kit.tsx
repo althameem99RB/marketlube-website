@@ -27,6 +27,8 @@ import { ConstructionHero } from "@/components/proposals/construction/Hero";
 import { ConstructionScreens } from "@/components/proposals/construction/ConstructionScreens";
 import type { ProposalKit, ProposalLogoProps } from "../_components/kit-types";
 import { LintoraPrintSheets } from "./print-sheets";
+// Lintora's own print rules (its cover and price panel on paper), scoped to its data-product; see the file's head
+import "./print.css";
 
 function LintoraLogo({ tone, height, mono, decorative }: ProposalLogoProps) {
   return <LintoraLockup tone={tone} height={height} mono={mono === "white" ? "white" : undefined} decorative={decorative} />;

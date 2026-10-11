@@ -8,7 +8,7 @@ Visual check: `/dev/construction-kit` on the dev server (404 in production) draw
 
 | File | What it holds |
 | --- | --- |
-| `brand.ts` | `PRODUCT` (the name, now `"Product"`) and `MARK` (the placeholder mark's shapes). Set the real name and mark here only. |
+| `brand.ts` | `PRODUCT` (the name, `"Lintora"`) and `MARK` (the lintel mark's shapes, from `logo-art.ts`). Set the name and mark here only. |
 | `kit.tsx` + `kit.module.css` | Types (`Box`, `TourCue`, `ScreenProps`, `Tone`), canvas constants, helpers, the root, the shell, every atom. |
 | `charts.tsx` | Plain SVG charts, including the Gantt, S-curve, cost charts and cash flow. |
 | `art.tsx` + `art.module.css` | `Avatar`, `AvatarStack`, `ProjectThumb`, `EquipmentGlyph`, `CameraFeed`. |
@@ -48,13 +48,14 @@ export function SiteReportPage({ p = 1, s = SITE_REPORT_DEFAULT, on, cue }: Scre
 ```
 
 - `ScreenProps<S, A> = { uid: string; p?: number; s?: S; on?: (a: A) => void; cue?: TourCue }`.
-  - `uid`: unique per mounted copy (use it to prefix any SVG ids you create).
+  - `uid`: unique per mounted copy (use it to prefix any SVG ids you create). The page draws a screen up to three times (the hero, the viewer, a print sheet), and on paper the first two are hidden: an id shared between copies makes a print sheet point at a hidden definition, and the browser then drops the clip or the fill (the review of 11 Oct 2026 found avatars printed as squares and camera pictures with a black sky). The kit's own art needs no `uid`: `Avatar`, `CameraFeed`, `StackedHBars` and `CostBreakdown` take their ids from React's `useId` (`useSvgId` in `art.tsx`).
   - `p`: intro progress 0 to 1. At 1 everything is settled (print, the hero, reduced motion). Use `rise(p, at)` on cards, `countUp(value, p)` on figures, and pass `p` to charts.
   - `s`: state; default to your `DEFAULT`.
   - `on`: dispatch. **Absent in print, the hero and the tour**: then every control must be inert. The kit does this for you: `Btn`, `IconBtn`, `Tabs`, `Segmented`, `Switch`, `Check`, `Table` rows, `KanbanCard` and `PhoneTabs` render real buttons only when they get a handler. Pass handlers as `on ? () => on({...}) : undefined`.
   - `cue`: the tour's instant. `ringFor(cue, "id")` gives the ring style for an element; `cueK(cue, "drag", 1)` reads a named move's progress (fallback when absent); `cue.cursor` is drawn by the registry, not by you.
 - The page component renders what goes inside `AppShell` (a `TopBar` and a `Page`); the registry (later) wraps it in `ScreenRoot` and `AppShell active="..."`. A phone screen renders a whole `PhoneShell`.
-- Pure and server-safe: no hooks, no effects, no `Date.now()`, no random without a seed (`rng(seed)` in `format.ts`). No network, no `tel:`, `mailto:` or WhatsApp links.
+- Pure and server-safe: no state, no effects, no `Date.now()`, no random without a seed (`rng(seed)` in `format.ts`). The one hook allowed is `useId`, for SVG ids (`useSvgId`). No network, no `tel:`, `mailto:` or WhatsApp links.
+- No heading tags inside a screen. `TopBar`'s title, `Card`'s title and `KanbanColumn`'s title are plain paragraphs with the same look: a screen is a picture inside the proposal page, and a real `<h2>` or `<h3>` in it becomes part of the page's own heading outline ("Good morning, Anil" was the page's first H2). The same holds for a screen's own card titles: a paragraph with the title's class (add `text-wrap: balance` if it may take two lines, as a heading has it). Six `<h3>` in the resting screens went into the PDF's outline as bookmarks under "Sample screens" ("Labour", "Work done", "Backhoe loader"). The one place a heading tag may stay is the title of a sheet or pop-up that opens on a click (its wrapper has `role="dialog"`): it is never in the page's HTML or on a print sheet. `scripts/construction-kit.test.mjs` checks all of this.
 - Boxes: name the parts the tour will zoom to. Mark the element with `id` (most primitives take `id` and write it to `data-box`) so the boxes can be checked against the DOM.
 - Every screen shows "Sample data": `TopBar` and the default `PhoneShell` header already include `SampleBadge`.
 
@@ -67,6 +68,7 @@ export function SiteReportPage({ p = 1, s = SITE_REPORT_DEFAULT, on, cue }: Scre
 - Chart colours, in order: `CHART = [#2457D6, #8C6200, #1A7A43, #C9372C, #6B4FBB, #0E7C86]`; each is 4.5 or more on white and paper, so white text on them passes.
 - The blueprint grid (`Card grid`) is for schedules and plans only.
 - Motion is subtle and all of it stops under `prefers-reduced-motion` and in `ScreenRoot still`.
+- On paper the three shadow tokens (`--shadow`, `--shadow-lift`, `--float`) are hairlines only (`kit.module.css`, `@media print`): a blurred shadow printed as a grey bar in Apple's PDF viewer. Use the tokens, never a blurred `box-shadow` of your own, or flatten yours in print too.
 - Copy: no em dashes and no spaced en dashes in any string (`node scripts/check-dashes.mjs src/components/proposals/construction`). Indian money as `inr()` (1,24,500) or `inrShort()` (34.5 L, 1.2 Cr). Areas as `area()` ("2,400 sq ft").
 
 ## kit.tsx

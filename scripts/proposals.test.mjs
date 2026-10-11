@@ -736,6 +736,9 @@ test("Tailora: the coverage counts add up, seven countries, twelve screens, and 
 
 /* ———————————————— Lintora, the construction ERP open proposal (11 Oct 2026; docs/research/construction-2026-10-11/) ———————————————— */
 
+// Lintora's own import (the review's check that every construction post is linked from the page), kept in its block
+import { readdirSync } from "node:fs";
+
 const CONSTRUCTION_PATH = `/proposals/${CONSTRUCTION}`;
 /** Every string of Lintora's content but the WhatsApp link's encoded message */
 const constructionStrings = () => strings(construction).filter(([at]) => at !== "cta.start.href");
@@ -931,21 +934,31 @@ test("Lintora: the coverage counts add up, seven countries with their posts, six
   const posts = new Set(construction.markets.rows.map((r) => r.post?.href));
   for (const slug of ["construction-software-kerala", "construction-software-uae", "construction-software-saudi-arabia", "construction-payroll-wps-gcc"])
     assert.ok(posts.has(`/blog/${slug}`), `the country table names /blog/${slug}`);
-  // every guide the page names is one of the eight construction posts, and each prints its link only once public
+  // every guide the page names is one of the ten construction posts (CN1 to CN10: the review found CN9 and CN10 linked
+  // from nowhere), and each prints its link only once public
   const named = [...construction.related, ...construction.markets.rows.flatMap((r) => (r.post ? [r.post] : []))].filter((l) => l.href.startsWith("/blog/construction") || l.href.startsWith("/blog/ra-bill"));
   assert.deepEqual(
     [...new Set(named.map((l) => l.href.slice(6)))].sort(),
     [
+      "construction-crm-contractors",
       "construction-erp-cost-india",
       "construction-erp-vs-site-app",
       "construction-payroll-wps-gcc",
       "construction-site-camera-privacy",
+      "construction-software-cost-gcc",
       "construction-software-kerala",
       "construction-software-saudi-arabia",
       "construction-software-uae",
       "ra-bill-retention-contractors",
     ],
   );
+  // the page names every construction post there is: none is an orphan
+  const held = readdirSync(new URL("../src/content/blog/", import.meta.url)).filter((f) => /^(construction-.*|ra-bill-retention-contractors)\.md$/.test(f)).map((f) => f.replace(/\.md$/, ""));
+  assert.deepEqual([...new Set(named.map((l) => l.href.slice(6)))].sort(), held.sort(), "every construction post is linked from the page");
+  // Oman's e-invoicing dates are Decision 189/2026's (1 April and 1 October 2027), never the replaced "phases from August 2026"
+  const oman = construction.markets.rows.find((r) => r.country === "Oman");
+  assert.match(oman.bill, /Fawtara e-invoicing from 1 April 2027 \(yearly supplies above OMR 5 million\) and from 1 October 2027/);
+  for (const [at, s] of constructionStrings()) assert.doesNotMatch(s, /phases from August 2026/, `${at}: the replaced Oman schedule`);
   for (const l of named) assert.ok(existsSync(new URL(`../src/content/blog/${l.href.slice(6)}.md`, import.meta.url)), `${l.href} has its post file`);
   assert.deepEqual(
     construction.screens.map((s) => [s.id, s.role, s.title]),

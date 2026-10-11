@@ -25,28 +25,17 @@
   color: var(--ink);
   font-weight: 600;
 }
+.note span {
+  text-wrap: balance;
+}
 .foot {
   margin-top: auto;
-  padding-top: calc(var(--cku) * 8);
+  padding-top: calc(var(--cku) * 6);
 }
 .swatch {
   width: calc(var(--cku) * 8);
   height: calc(var(--cku) * 8);
   border-radius: calc(var(--cku) * 2);
-  flex: none;
-}
-.code {
-  display: inline-grid;
-  place-items: center;
-  min-width: calc(var(--cku) * 46);
-  height: calc(var(--cku) * 20);
-  padding: 0 calc(var(--cku) * 5);
-  border-radius: calc(var(--cku) * 6);
-  background: var(--slate-t);
-  color: var(--ink-2);
-  font-size: calc(var(--cku) * 11);
-  font-weight: 600;
-  white-space: nowrap;
   flex: none;
 }
 
@@ -124,9 +113,13 @@
   min-height: 0;
   min-width: 0;
 }
+/* the tab panel: 300 units tall, and each of its six panels is laid out to fit inside it (measured, all eight weeks) */
 .topCard {
-  height: calc(var(--cku) * 292);
+  height: calc(var(--cku) * 300);
   flex: none;
+}
+.topCard > :first-child {
+  margin-bottom: calc(var(--cku) * 10);
 }
 .fill {
   flex: 1;
@@ -150,7 +143,7 @@
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--cku) * 10);
-  min-height: calc(var(--cku) * 26);
+  min-height: calc(var(--cku) * 25);
   border-bottom: var(--hair) solid var(--line);
   font-size: calc(var(--cku) * 11.5);
   color: var(--ink-2);
@@ -185,7 +178,7 @@
   align-items: center;
   gap: calc(var(--cku) * 12);
   margin-top: calc(var(--cku) * 4);
-  padding: calc(var(--cku) * 7) calc(var(--cku) * 10);
+  padding: calc(var(--cku) * 6) calc(var(--cku) * 10);
   border-radius: var(--r-tile);
   background: var(--paper);
   box-shadow: inset 0 0 0 var(--hair) var(--line);
@@ -236,23 +229,44 @@
   gap: calc(var(--cku) * 5);
 }
 
-/* small lists inside the panel */
+/* small lists inside the panel: the rows share the panel's height */
 .list {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 .li {
   display: flex;
   align-items: center;
   gap: calc(var(--cku) * 10);
-  min-height: calc(var(--cku) * 40);
+  flex: 1 1 auto;
   padding: calc(var(--cku) * 4) 0;
   border-bottom: var(--hair) solid var(--line);
 }
-.liTight {
-  min-height: calc(var(--cku) * 36);
+/* a row whose name takes the whole first line; the second line is its details and, on the right, the amount */
+.li2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: baseline;
+  column-gap: calc(var(--cku) * 10);
+  flex: 1 1 auto;
+  padding: calc(var(--cku) * 2) 0;
+  border-bottom: var(--hair) solid var(--line);
 }
-.li:last-child {
+.li2 > .liMain {
+  grid-column: 1 / -1;
+  line-height: 1.25;
+}
+.li2 > .liSub {
+  line-height: 1.25;
+}
+.li2 > .liAmt {
+  line-height: 1.15;
+}
+.li:last-child,
+.li2:last-child {
   border-bottom: 0;
 }
 .liText {
@@ -268,9 +282,6 @@
   line-height: 1.3;
   color: var(--ink);
   white-space: nowrap;
-}
-.wrap {
-  white-space: normal;
 }
 .liSub {
   font-size: calc(var(--cku) * 11);
@@ -291,12 +302,13 @@
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--cku) * 8);
-  margin-bottom: calc(var(--cku) * 8);
+  margin-bottom: calc(var(--cku) * 6);
 }
 .overFig {
   font-size: calc(var(--cku) * 22);
   font-weight: 600;
   letter-spacing: -0.015em;
+  line-height: 1.2;
   color: #a32a20;
   font-variant-numeric: tabular-nums;
 }
@@ -323,7 +335,7 @@
   align-items: center;
   column-gap: calc(var(--cku) * 8);
   row-gap: calc(var(--cku) * 1);
-  padding: calc(var(--cku) * 6) 0;
+  padding: calc(var(--cku) * 4) 0;
   border-bottom: var(--hair) solid var(--line);
 }
 .causes li:last-child {
@@ -337,26 +349,29 @@
 .cMain {
   font-size: calc(var(--cku) * 12);
   font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 .cSub {
   grid-column: 2 / span 2;
   font-size: calc(var(--cku) * 11);
   line-height: 1.35;
   color: var(--ink-3);
+  text-wrap: balance;
 }
 
 /* a cash week, in and out */
 .flowList {
   display: flex;
   flex-direction: column;
-  margin-bottom: calc(var(--cku) * 6);
+  margin-bottom: calc(var(--cku) * 4);
   font-variant-numeric: tabular-nums;
 }
 .flowHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: calc(var(--cku) * 24);
+  height: calc(var(--cku) * 22);
   border-bottom: var(--hair) solid var(--line);
   font-size: calc(var(--cku) * 12);
   font-weight: 600;
@@ -375,7 +390,7 @@
   display: flex;
   justify-content: space-between;
   gap: calc(var(--cku) * 8);
-  height: calc(var(--cku) * 19);
+  height: calc(var(--cku) * 16);
   align-items: center;
   font-size: calc(var(--cku) * 11.5);
   color: var(--ink-2);
@@ -406,7 +421,7 @@
   display: grid;
   grid-template-columns: calc(var(--cku) * 92) minmax(0, 1fr);
   gap: calc(var(--cku) * 10);
-  padding: calc(var(--cku) * 6) 0;
+  padding: calc(var(--cku) * 4.5) 0;
   border-bottom: var(--hair) solid var(--line);
   font-size: calc(var(--cku) * 11.5);
   line-height: 1.35;
@@ -421,6 +436,7 @@
   margin: 0;
   font-weight: 500;
   color: var(--ink);
+  text-wrap: balance;
   font-variant-numeric: tabular-nums;
 }
 
@@ -428,14 +444,14 @@
 .bands {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--cku) * 2);
+  gap: calc(var(--cku) * 1);
 }
 .band {
   display: grid;
   grid-template-columns: calc(var(--cku) * 80) minmax(0, 1fr) calc(var(--cku) * 72) calc(var(--cku) * 12);
   align-items: center;
   gap: calc(var(--cku) * 8);
-  height: calc(var(--cku) * 22);
+  height: calc(var(--cku) * 21);
   padding: 0 calc(var(--cku) * 6);
   margin: 0 calc(var(--cku) * -6);
   width: calc(100% + var(--cku) * 12);
@@ -486,7 +502,7 @@ button.bandOn:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: calc(var(--cku) * 8) 0 calc(var(--cku) * 1);
+  margin: calc(var(--cku) * 6) 0 calc(var(--cku) * 2);
   font-size: calc(var(--cku) * 11);
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
@@ -516,6 +532,10 @@ button.bandOn:hover {
 .bill:last-child {
   border-bottom: 0;
 }
+.bill .liMain,
+.bill .liSub {
+  line-height: 1.2;
+}
 .billHint {
   display: flex;
   align-items: center;
@@ -539,18 +559,21 @@ button.bandOn:hover {
 .costCard {
   min-height: 0;
 }
+.costCard > :first-child {
+  margin-bottom: calc(var(--cku) * 10);
+}
 .costStats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(var(--cku) * 8);
-  margin-bottom: calc(var(--cku) * 10);
+  margin-bottom: calc(var(--cku) * 8);
 }
 .cs {
   display: flex;
   flex-direction: column;
   gap: calc(var(--cku) * 1);
   min-width: 0;
-  padding: calc(var(--cku) * 8) calc(var(--cku) * 10);
+  padding: calc(var(--cku) * 7) calc(var(--cku) * 10);
   border-radius: var(--r-ctl);
   background: var(--paper);
   white-space: nowrap;
@@ -595,7 +618,7 @@ button.bandOn:hover {
   font-weight: 600;
 }
 .phead {
-  height: calc(var(--cku) * 24);
+  height: calc(var(--cku) * 23);
   margin-bottom: calc(var(--cku) * 2);
   background: var(--paper);
   font-size: calc(var(--cku) * 11);
@@ -633,7 +656,7 @@ button.bandOn:hover {
   box-shadow: inset calc(var(--cku) * 3) 0 0 var(--blueprint);
 }
 .ptotal {
-  height: calc(var(--cku) * 28);
+  height: calc(var(--cku) * 27);
   margin-top: calc(var(--cku) * 2);
   border-top: var(--hair) solid var(--line-2);
   border-radius: 0;
@@ -662,7 +685,7 @@ button.bandOn:hover {
 }
 .costFoot {
   margin-top: auto;
-  padding-top: calc(var(--cku) * 8);
+  padding-top: calc(var(--cku) * 6);
   border-top: var(--hair) solid var(--line);
 }
 .types {
@@ -865,16 +888,17 @@ button.wkOn:hover {
 }
 .cvNote {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: calc(var(--cku) * 6);
   margin-top: auto;
   font-size: calc(var(--cku) * 11);
+  line-height: 1.3;
   color: var(--ink-3);
-  white-space: nowrap;
 }
 .cvNote svg {
   width: calc(var(--cku) * 13);
   height: calc(var(--cku) * 13);
+  margin-top: calc(var(--cku) * 0.7);
   flex: none;
 }
 
@@ -941,14 +965,33 @@ button.grpOn:hover {
   overflow-y: auto;
   scrollbar-width: thin;
 }
+/*
+ * A long group (Staff and site, 11 rules) scrolls inside the card. The last item is a strip that stays at the list's
+ * bottom edge and fades the rows under it to white, so a cut row reads as "more below"; at the end of the list it
+ * sits under the last rule, where white on white shows nothing. A list that fits never shows it.
+ */
+.ruleList::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  flex: none;
+  height: calc(var(--cku) * 16);
+  margin: 0 calc(var(--cku) * -8);
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), #ffffff);
+  pointer-events: none;
+}
+/* marked in the viewer when it overflows (nestedScroll): the wheel moves the list, then hands on to the page */
+.rules .ruleList[data-lenis-prevent] {
+  overscroll-behavior: auto;
+}
 .rule {
   display: flex;
   align-items: center;
   gap: calc(var(--cku) * 8);
-  min-height: calc(var(--cku) * 46);
+  min-height: calc(var(--cku) * 44);
   flex: none;
   margin: 0 calc(var(--cku) * -8);
-  padding: calc(var(--cku) * 5) calc(var(--cku) * 8);
+  padding: calc(var(--cku) * 4) calc(var(--cku) * 8);
   border-radius: calc(var(--cku) * 10);
   border-bottom: var(--hair) solid var(--line);
 }
@@ -1057,11 +1100,21 @@ button.ruleMain {
   border-left: var(--hair) solid var(--line);
 }
 .stValue {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--cku) * 6);
   font-size: calc(var(--cku) * 20);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.15;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+.stValue small {
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-2);
 }
 .stLabel {
   display: flex;
@@ -1082,11 +1135,12 @@ button.ruleMain {
 .detail {
   overflow: hidden;
 }
+/* a long rule name (AR-39) takes two lines; the kit's card title would cut it */
 .dTitle {
   display: block;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  text-wrap: balance;
 }
 .dAction {
   display: inline-flex;
@@ -1098,7 +1152,7 @@ button.ruleMain {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--cku) * 6);
+  gap: calc(var(--cku) * 5);
 }
 .parts::before {
   content: "";
@@ -1168,7 +1222,7 @@ button.ruleMain {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: calc(var(--cku) * 10) 0 calc(var(--cku) * 6);
+  margin: calc(var(--cku) * 8) 0 calc(var(--cku) * 5);
   font-size: calc(var(--cku) * 11);
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1186,19 +1240,25 @@ button.ruleMain {
   flex-wrap: wrap;
   gap: calc(var(--cku) * 6);
 }
+/* one grid for the whole log, so each row's chips stand in the same three columns (a row is a subgrid) */
 .log {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  column-gap: calc(var(--cku) * 6);
 }
 .logRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
   align-items: center;
-  gap: calc(var(--cku) * 6);
-  height: calc(var(--cku) * 25);
+  justify-items: start;
+  height: calc(var(--cku) * 24);
   border-bottom: var(--hair) solid var(--line);
   font-size: calc(var(--cku) * 11.5);
   white-space: nowrap;
+}
+.log > .empty {
+  grid-column: 1 / -1;
 }
 .logRow:last-child {
   border-bottom: 0;
@@ -1350,9 +1410,9 @@ button.lang {
   font-size: calc(var(--cku) * 11);
   line-height: 1.3;
   color: var(--ink-2);
+}
+.waSub > span {
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .waBody {
   flex: 1;
@@ -1430,18 +1490,23 @@ button.lang {
   gap: calc(var(--cku) * 4);
   margin-bottom: calc(var(--cku) * 5);
 }
+/* the photos under the words, where the message says they are ("3 photos below") */
+.shotsAfter {
+  margin: calc(var(--cku) * 6) 0 calc(var(--cku) * 3);
+}
 .shot {
   position: relative;
   height: calc(var(--cku) * 58);
   border-radius: calc(var(--cku) * 7);
   overflow: hidden;
-  background: #dfe3ea;
+  background: #dcd6ca;
 }
-.shotArt {
+.shotSvg {
   position: absolute;
-  left: -40%;
-  top: -30%;
-  width: 180%;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .stampWho,
 .stampAt {
@@ -1499,26 +1564,44 @@ button.lang {
   color: var(--ink-3);
   flex: none;
 }
+/* one height for every template and language (the tallest line is the words and an add-on tag), so the phone above never moves */
 .pvFoot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--cku) * 8);
-  min-height: calc(var(--cku) * 28);
+  height: calc(var(--cku) * 40);
+  flex: none;
 }
+/* words that wrap, with an add-on tag that follows the last word on its line (two lines at most, inside the foot) */
 .footLine {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: calc(var(--cku) * 4) calc(var(--cku) * 6);
+  display: block;
   min-width: 0;
   font-size: calc(var(--cku) * 11);
-  line-height: 1.3;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 .footLine > svg {
   width: calc(var(--cku) * 13);
   height: calc(var(--cku) * 13);
+  margin-top: calc(var(--cku) * 0.7);
   flex: none;
   color: var(--ink-3);
+}
+/* an icon and its words: the words wrap beside the icon, never under it */
+.footIcon {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--cku) * 6);
+  line-height: 1.3;
+}
+
+/* ———————————————— on paper (the proposal's PDF) ———————————————— */
+
+/* a soft shadow prints as a grey block in Apple's PDF viewer: on paper the lit language chip keeps its hairline only
+   (the review's last pass, with kit.module.css) */
+@media print {
+  .langOn {
+    box-shadow: 0 0 0 var(--hair) var(--line);
+  }
 }

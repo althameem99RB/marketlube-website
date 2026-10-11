@@ -8,6 +8,11 @@
  * Pure and server-safe: no hooks, no clock, no randomness. The viewer passes `s` and `on`; print, the hero and the
  * tour pass neither, and every control is then inert. The leads board's drag reads the pointer only inside its
  * handlers (the viewer); the tour lifts Sameer T.'s card with `cue.k.lift` (0 to 1) instead.
+ *
+ * This file also holds the small viewer helpers the owner's and the delivery screens share (the kit is not theirs to
+ * change): `sheetRef` and `escapeTo` (a sheet takes the keyboard, Escape closes it, and on a phone it comes into
+ * view), `revealRef`, `inViewRef` and `edgePan` (the same care for pop-ups, toasts and dragged cards on a phone,
+ * where the viewer shows half of a desk screen and pans it). They touch the page only inside refs and handlers.
  */
 import type { KeyboardEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import {
@@ -70,7 +75,7 @@ import {
 } from "./data";
 import { Avatar } from "./art";
 import { area, countUp, days, easeOutCubic, indian, inr, span } from "./format";
-import { Btn, CHART, Card, Chip, IconBtn, Page, Segmented, TONES, Toast, TopBar, WhatsAppBubble, WhatsAppThread, cueK, cx, kitStyles, ringFor, rise, toneClass, u, type Box, type ScreenProps, type Tone } from "./kit";
+import { Btn, CHART, Card, Chip, IconBtn, Page, Segmented, TONES, TopBar, WhatsAppBubble, WhatsAppThread, cueK, cx, kitStyles, ringFor, rise, toneClass, u, type Box, type ScreenProps, type Tone } from "./kit";
 import sl from "./sales.module.css";
 
 /* ———————————————— shared ———————————————— */
@@ -84,11 +89,108 @@ const ANIL = STAFF.anil;
 /** The project a won Sameer T. becomes ("P-107"), read from the Confirm sheet's own words */
 const NEW_PROJECT = SAMEER.wonSheet.ask.match(/P-\d+/)?.[0] ?? "";
 
-/** A sheet takes the keyboard when it opens (the viewer only), and Escape closes it */
-const sheetFocus = (el: HTMLElement | null) => {
-  if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+/** The box around `el` that scrolls sideways: on a phone, the viewer's panned desk screen (none on wider panels) */
+function panOf(el: HTMLElement): HTMLElement | null {
+  for (let n = el.parentElement; n; n = n.parentElement) {
+    if (n.scrollWidth <= n.clientWidth + 1) continue;
+    const flow = getComputedStyle(n).overflowX;
+    if (flow === "auto" || flow === "scroll") return n;
+  }
+  return null;
+}
+
+/**
+ * On a phone the viewer shows about half of a desk screen and pans it sideways, so a sheet or a pop-up can open out
+ * of view. This slides the panned screen until `el` shows whole (its start, when it is wider than the panel), and
+ * returns the way back. A ref's job in the viewer only: print, the hero and the tour never call it.
+ */
+export function reveal(el: HTMLElement): () => void {
+  const pan = panOf(el);
+  if (!pan) return () => {};
+  const view = pan.getBoundingClientRect();
+  const box = el.getBoundingClientRect();
+  const pad = 10;
+  const d = box.width + pad * 2 >= view.width || box.left < view.left + pad ? box.left - view.left - pad : box.right > view.right - pad ? box.right - view.right + pad : 0;
+  if (Math.abs(d) < 2) return () => {};
+  const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const from = pan.scrollLeft;
+  pan.scrollTo({ left: from + d, behavior });
+  return () => pan.scrollTo({ left: from, behavior });
+}
+
+/**
+ * A card dragged by a finger on a phone: near the panel's left or right edge the viewer's panned screen slides that
+ * way, so the card can reach a column that was out of view. `at(x)` takes the finger's place on each move, `shift()`
+ * is how far the screen has slid since the drag began (CSS px: the card's own offset adds it) and `onSlide` runs
+ * after each slide. Nothing happens on wider panels, where the screen does not pan.
+ */
+export function edgePan(el: HTMLElement, onSlide: () => void) {
+  const pan = panOf(el);
+  const from = pan?.scrollLeft ?? 0;
+  const EDGE = 40;
+  const STEP = 8;
+  let x = 0;
+  let raf = 0;
+  let live = false;
+  const step = () => {
+    raf = 0;
+    if (!pan || !live) return;
+    const view = pan.getBoundingClientRect();
+    const d = x > view.right - EDGE ? STEP : x < view.left + EDGE ? -STEP : 0;
+    if (!d) return;
+    const was = pan.scrollLeft;
+    pan.scrollLeft = was + d;
+    if (pan.scrollLeft === was) return;
+    onSlide();
+    raf = window.requestAnimationFrame(step);
+  };
+  return {
+    shift: () => (pan ? pan.scrollLeft - from : 0),
+    at(px: number) {
+      x = px;
+      live = true;
+      if (pan && !raf) raf = window.requestAnimationFrame(step);
+    },
+    stop() {
+      live = false;
+      window.cancelAnimationFrame(raf);
+      raf = 0;
+    },
+  };
+}
+
+/**
+ * A toast's ref on a phone: a toast has its own place on the 1280 screen, which may be outside the half the viewer
+ * shows. Then it moves sideways into view for its few seconds (the screen itself stays where the reader left it).
+ */
+export const inViewRef = (el: HTMLElement | null) => {
+  const pan = el ? panOf(el) : null;
+  if (!el || !pan) return;
+  const view = pan.getBoundingClientRect();
+  const box = el.getBoundingClientRect();
+  const pad = 10;
+  const d = box.left < view.left + pad ? view.left + pad - box.left : box.right > view.right - pad ? view.right - pad - box.right : 0;
+  if (Math.abs(d) >= 1) el.style.marginLeft = `${d}px`;
 };
-const escapeTo = (fn?: () => void) => (fn ? (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), fn()) : undefined);
+
+/** A pop-up's ref: bring it into view on a phone, and take the screen back when it closes */
+export const revealRef = (el: HTMLElement | null) => (el ? reveal(el) : undefined);
+
+/**
+ * A sheet's ref (the viewer only): the sheet takes the keyboard when it opens and comes into view on a phone; when
+ * it closes, the keyboard goes back to what opened it and the screen slides back. Escape closes it (escapeTo).
+ */
+export const sheetRef = (el: HTMLElement | null) => {
+  if (!el) return undefined;
+  const opener = document.activeElement instanceof HTMLElement && !el.contains(document.activeElement) ? document.activeElement : null;
+  if (!el.contains(document.activeElement)) el.focus({ preventScroll: true });
+  const back = reveal(el);
+  return () => {
+    back();
+    if (opener?.isConnected && (document.activeElement === document.body || el.contains(document.activeElement))) opener.focus({ preventScroll: true });
+  };
+};
+export const escapeTo = (fn?: () => void) => (fn ? (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), e.stopPropagation(), fn()) : undefined);
 
 /** Enter or Space presses an element that acts as a button */
 const press = (fn: () => void) => (e: KeyboardEvent) => {
@@ -118,9 +220,11 @@ export type LeadsState = {
   /** the lead's panel: the timeline, or the AR-04 WhatsApp follow-up */
   panel: "timeline" | "whatsapp";
   sent: boolean;
-  note: string | null;
+  /** what the last move did (a short line that goes by itself); `n` counts the notes, so each one is drawn anew */
+  note: LeadsNote | null;
   go: SalesGo | null;
 };
+export type LeadsNote = { n: number; text: string; tone: "ok" | "wait" };
 export type LeadsAction =
   | { type: "source"; source: LeadSource | null }
   | { type: "finish"; finish: FinishId }
@@ -134,7 +238,9 @@ export type LeadsAction =
   | { type: "send" }
   | { type: "go"; screen: ScreenId; ref?: string }
   /** the viewer followed `go`: drop the request so the screen reads fresh on return */
-  | { type: "settle" };
+  | { type: "settle" }
+  /** note `n` has had its time on screen */
+  | { type: "dismiss"; n: number };
 
 export const LEADS_DEFAULT: LeadsState = { source: null, finish: SAMEER.quick.finish, moved: {}, drag: null, sheet: false, won: false, panel: "timeline", sent: false, note: null, go: null };
 
@@ -143,16 +249,19 @@ const STAGE_LABEL: Record<LeadsDrop, string> = { ...(Object.fromEntries(PIPELINE
 const cardOf = (id: string) => LEAD_CARDS.find((c) => c.id === id) ?? LEAD_CARDS[0];
 const stageOf = (s: LeadsState, c: LeadCard): LeadsDrop => (c.id === SAMEER.card && s.won ? "won" : (s.moved[c.id] ?? c.stage));
 
+/** A new note: every other action clears the one before it, so a note never outlives the move it tells of */
+const noteOf = (s: LeadsState, text: string, tone: LeadsNote["tone"] = "ok"): LeadsNote => ({ n: (s.note?.n ?? 0) + 1, text, tone });
+
 export function leadsReduce(s: LeadsState, a: LeadsAction): LeadsState {
   switch (a.type) {
     case "source":
-      return { ...s, source: a.source === s.source ? null : a.source };
+      return { ...s, source: a.source === s.source ? null : a.source, note: null };
     case "finish":
-      return a.finish === s.finish ? s : { ...s, finish: a.finish };
+      return a.finish === s.finish && !s.note ? s : { ...s, finish: a.finish, note: null };
     case "drag":
       return s.drag?.id === a.id && s.drag.to === a.to ? s : { ...s, drag: { id: a.id, to: a.to }, note: null };
     case "cancel":
-      return { ...s, drag: null };
+      return { ...s, drag: null, note: null };
     case "move": {
       const i = STAGE_ORDER.indexOf(stageOf(s, cardOf(a.id)));
       const n = Math.max(0, Math.min(STAGE_ORDER.length - 1, i + a.dir));
@@ -163,26 +272,29 @@ export function leadsReduce(s: LeadsState, a: LeadsAction): LeadsState {
       const { id, to } = s.drag;
       const c = cardOf(id);
       const from = stageOf(s, c);
-      if (!to || to === from || from === "won") return { ...s, drag: null };
-      if (to === "won") return id === SAMEER.card ? { ...s, drag: null, sheet: true, note: null } : { ...s, drag: null, note: `${c.name} needs an approved estimate first` };
+      if (!to || to === from || from === "won") return { ...s, drag: null, note: null };
+      if (to === "won") return id === SAMEER.card ? { ...s, drag: null, sheet: true, note: null } : { ...s, drag: null, note: noteOf(s, `${c.name} needs an approved estimate first`, "wait") };
       const moved = { ...s.moved };
       if (to === c.stage) delete moved[id];
       else moved[id] = to;
-      return { ...s, drag: null, moved, note: `${c.name} moved to ${STAGE_LABEL[to]}` };
+      return { ...s, drag: null, moved, note: noteOf(s, `${c.name} moved to ${STAGE_LABEL[to]}`) };
     }
     case "sheet":
-      return { ...s, sheet: a.open, drag: null, note: a.open ? null : s.note };
+      return { ...s, sheet: a.open, drag: null, note: null };
     case "confirm":
-      return s.won ? { ...s, sheet: false } : { ...s, sheet: false, won: true, note: SAMEER.wonSheet.done };
+      return s.won ? { ...s, sheet: false, note: null } : { ...s, sheet: false, won: true, note: noteOf(s, SAMEER.wonSheet.done) };
     case "panel":
-      return { ...s, panel: a.panel };
+      return { ...s, panel: a.panel, note: null };
     case "send":
-      return s.sent ? s : { ...s, sent: true, note: `Sent to ${SAMEER.name} on WhatsApp` };
+      // no note: the panel itself turns to "Sent" beside the message
+      return s.sent && !s.note ? s : { ...s, sent: true, note: null };
     case "go":
-      // no toast: the viewer opens the estimate at once, and a toast here would still show on the way back
+      // no note: the viewer opens the estimate at once, and a note here would still show on the way back
       return { ...s, go: { screen: a.screen, ref: a.ref }, note: null };
     case "settle":
       return s.go || s.note ? { ...s, go: null, note: null } : s;
+    case "dismiss":
+      return s.note?.n === a.n ? { ...s, note: null } : s;
   }
 }
 
@@ -202,7 +314,7 @@ export const LEADS_BOXES: Record<string, Box> = {
   whatsapp: { x: 1145, y: 716, w: 101, h: 28 },
   /** with `sheet` set */
   sheet: { x: 844, y: 84, w: 420, h: 664 },
-  createBtn: { x: 1122, y: 712, w: 120, h: 36 },
+  createBtn: { x: 1112, y: 696, w: 130, h: 36 },
 }
 
 /* ———————————————— Leads: pieces ———————————————— */
@@ -231,7 +343,15 @@ function dropAt(x: number, y: number): LeadsDrop | null {
   return null;
 }
 
-/** Drag a card with the pointer: it follows the pointer, the target lights, and the reducer moves it on release */
+/** How long a finger rests on a card before the card lifts (ms), and how far it may stray in that time (CSS px) */
+const PRESS_MS = 320;
+const PRESS_SLOP = 8;
+
+/**
+ * Drag a card with the pointer: it follows the pointer, the target lights, and the reducer moves it on release. A
+ * mouse lifts the card as soon as it moves. A finger lifts it after a short press, so a swipe that starts on a card
+ * still pans the screen and scrolls the page (the same pattern as the team boards).
+ */
 function startDrag(e: ReactPointerEvent<HTMLElement>, id: string, on: (a: LeadsAction) => void) {
   if (e.button !== 0) return;
   const el = e.currentTarget;
@@ -239,36 +359,60 @@ function startDrag(e: ReactPointerEvent<HTMLElement>, id: string, on: (a: LeadsA
   const y0 = e.clientY;
   const r = el.getBoundingClientRect();
   const scale = el.offsetWidth ? r.width / el.offsetWidth : 1;
-  let moved = false;
+  const touch = e.pointerType === "touch";
+  let lifted = false;
+  let timer = 0;
   let last: LeadsDrop | null | undefined;
-  const reset = () => {
-    el.style.transform = "";
-    el.style.zIndex = "";
-    el.style.pointerEvents = "";
-  };
-  const move = (ev: PointerEvent) => {
-    const dx = ev.clientX - x0;
-    const dy = ev.clientY - y0;
-    if (!moved && Math.hypot(dx, dy) < 6) return;
-    moved = true;
-    el.style.pointerEvents = "none";
-    el.style.zIndex = "30";
-    el.style.transform = `translate(${dx / scale}px, ${dy / scale}px) rotate(-1.5deg)`;
-    const to = dropAt(ev.clientX, ev.clientY);
+  let at = { x: x0, y: y0 };
+  const follow = (x: number, y: number) => {
+    at = { x, y };
+    el.style.transform = `translate(${(x - x0 + slide.shift()) / scale}px, ${(y - y0) / scale}px) rotate(-1.5deg)`;
+    const to = dropAt(x, y);
     if (to !== last) {
       last = to;
       on({ type: "drag", id, to });
     }
   };
-  const done = (drop: boolean) => () => {
+  // on a phone the panned screen slides when the card nears the panel's edge, so it can reach the next columns
+  const slide = edgePan(el, () => follow(at.x, at.y));
+  const lift = (x: number, y: number) => {
+    lifted = true;
+    el.style.pointerEvents = "none";
+    el.style.zIndex = "30";
+    follow(x, y);
+  };
+  // once the card is in the hand, the finger moves the card and not the page
+  const hold = (ev: TouchEvent) => {
+    if (lifted && ev.cancelable) ev.preventDefault();
+  };
+  const move = (ev: PointerEvent) => {
+    const far = Math.hypot(ev.clientX - x0, ev.clientY - y0);
+    if (lifted) {
+      follow(ev.clientX, ev.clientY);
+      slide.at(ev.clientX);
+    } else if (touch) {
+      // a swipe, not a press: leave it to the screen
+      if (far > PRESS_SLOP) end(false);
+    } else if (far >= 6) lift(ev.clientX, ev.clientY);
+  };
+  const end = (drop: boolean) => {
+    window.clearTimeout(timer);
+    slide.stop();
     window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", up);
     window.removeEventListener("pointercancel", cancel);
-    reset();
-    if (moved) on(drop ? { type: "drop" } : { type: "cancel" });
+    window.removeEventListener("touchmove", hold);
+    el.style.transform = "";
+    el.style.zIndex = "";
+    el.style.pointerEvents = "";
+    if (lifted) on(drop ? { type: "drop" } : { type: "cancel" });
   };
-  const up = done(true);
-  const cancel = done(false);
+  const up = () => end(true);
+  const cancel = () => end(false);
+  if (touch) {
+    timer = window.setTimeout(() => lift(x0, y0), PRESS_MS);
+    window.addEventListener("touchmove", hold, { passive: false });
+  }
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", up);
   window.addEventListener("pointercancel", cancel);
@@ -577,7 +721,8 @@ function TimelinePanel({ s, on, p, cue }: { s: LeadsState; on?: (a: LeadsAction)
         className={sl.tl}
         id="timeline"
         title="WhatsApp follow-up"
-        sub={AR04 ? `${AR04.id}, ${AR04.name.toLowerCase()}: ${AR04.when}` : undefined}
+        // today's message is the owner's own follow-up (day 2 after v2), written from the rule's template: not one of the rule's own runs
+        sub={AR04 ? `${HARIS.name}'s own follow-up, from the ${AR04.id} template` : undefined}
         action={
           <Btn kind="ghost" small icon={ChevronLeft} onClick={on ? () => on({ type: "panel", panel: "timeline" }) : undefined}>
             Timeline
@@ -655,7 +800,7 @@ function WonSheet({ s, on, cue }: { s: LeadsState; on?: (a: LeadsAction) => void
         aria-modal={on ? true : undefined}
         aria-label={on ? SAMEER.wonSheet.ask : undefined}
         tabIndex={on ? -1 : undefined}
-        ref={on ? sheetFocus : undefined}
+        ref={on ? sheetRef : undefined}
         onKeyDown={escapeTo(close)}
         style={ringFor(cue, "sheet")}
       >
@@ -762,6 +907,21 @@ function WonSheet({ s, on, cue }: { s: LeadsState; on?: (a: LeadsAction) => void
   );
 }
 
+/**
+ * What the last move did, in the kit's toast: it sits at the foot of the lead's card, where it covers nothing, and in
+ * the viewer it goes by itself after a few seconds (the CSS animation's end drops it from the state too, so it is
+ * not there on the way back from another screen). With reduced motion it stays until the next action.
+ */
+function LeadsNoteView({ note, on }: { note: LeadsNote; on?: (a: LeadsAction) => void }) {
+  const I = note.tone === "wait" ? Info : CircleCheck;
+  return (
+    <div className={cx(kitStyles.toast, kitStyles.toastOn, sl.note, on && sl.noteLive)} role="status" data-box="note" ref={on ? inViewRef : undefined} onAnimationEnd={on ? (e) => e.target === e.currentTarget && on({ type: "dismiss", n: note.n }) : undefined}>
+      <I aria-hidden strokeWidth={2} />
+      {note.text}
+    </div>
+  );
+}
+
 /* ———————————————— Leads: the page ———————————————— */
 
 export function LeadsPage({ uid, p = 1, s = LEADS_DEFAULT, on, cue }: ScreenProps<LeadsState, LeadsAction>) {
@@ -783,9 +943,11 @@ export function LeadsPage({ uid, p = 1, s = LEADS_DEFAULT, on, cue }: ScreenProp
       <Page className={sl.leads}>
         <div className={sl.toolbar}>
           <SourceChips s={s} on={on} cue={cue} />
+          {/* a mouse drags a card at once; a finger holds it first (startDrag), and the hint says which */}
           <span className={sl.hint}>
             <GripVertical aria-hidden strokeWidth={2} />
-            Drag a card to move it
+            <span className={sl.hintMouse}>Drag a card to move it</span>
+            <span className={sl.hintTouch}>Hold a card, then drag it</span>
           </span>
         </div>
         <div className={sl.board} data-box="board" data-board="" style={ringFor(cue, "board")}>
@@ -799,10 +961,7 @@ export function LeadsPage({ uid, p = 1, s = LEADS_DEFAULT, on, cue }: ScreenProp
           <TimelinePanel s={s} on={on} p={p} cue={cue} />
         </div>
         {s.sheet && <WonSheet s={s} on={on} cue={cue} />}
-        <Toast show={!!s.note && !s.sheet && !s.drag}>
-          <CircleCheck aria-hidden strokeWidth={2} />
-          {s.note}
-        </Toast>
+        {s.note && !s.sheet && !s.drag && <LeadsNoteView key={s.note.n} note={s.note} on={on} />}
       </Page>
     </>
   );
@@ -824,7 +983,6 @@ export type EstimateState = {
   /** the tried profit saved as v3, waiting for the MD */
   saved: boolean;
   sent: boolean;
-  note: string | null;
 };
 export type EstimateAction =
   | { type: "view"; view: EstimateView }
@@ -838,27 +996,28 @@ export type EstimateAction =
 /** The profit slider's steps, % */
 export const PROFIT_STEPS: readonly number[] = [6, 7, 8, 9, 10, 11, 12];
 
-export const ESTIMATE_DEFAULT: EstimateState = { view: "internal", profit: ESTIMATE.profitPct, version: 2, open: true, rate: false, saved: false, sent: false, note: null };
+export const ESTIMATE_DEFAULT: EstimateState = { view: "internal", profit: ESTIMATE.profitPct, version: 2, open: true, rate: false, saved: false, sent: false };
 
+/** Send and Save as v3 say what they did in the approval bar itself (no toast: this page has no free place for one) */
 export function estimateReduce(s: EstimateState, a: EstimateAction): EstimateState {
   switch (a.type) {
     case "view":
-      return a.view === s.view ? s : { ...s, view: a.view, rate: a.view === "client" ? false : s.rate, note: null };
+      return a.view === s.view ? s : { ...s, view: a.view, rate: a.view === "client" ? false : s.rate };
     case "profit": {
       if (s.version !== 2 || s.saved) return s;
       const pct = PROFIT_STEPS.includes(a.pct) ? a.pct : s.profit;
-      return pct === s.profit ? s : { ...s, profit: pct, note: null };
+      return pct === s.profit ? s : { ...s, profit: pct };
     }
     case "version":
-      return a.version === s.version ? s : { ...s, version: a.version, rate: false, note: null };
+      return a.version === s.version ? s : { ...s, version: a.version, rate: false };
     case "open":
       return { ...s, open: !s.open };
     case "rate":
       return { ...s, rate: a.open && s.view === "internal" };
     case "save":
-      return s.saved || s.profit === ESTIMATE.profitPct ? s : { ...s, saved: true, note: `v3 saved at ${s.profit}% profit and sent to ${ANIL.name} to approve` };
+      return s.saved || s.profit === ESTIMATE.profitPct ? s : { ...s, saved: true };
     case "send":
-      return s.sent ? s : { ...s, sent: true, note: `${ESTIMATE.id} v${ESTIMATE.version} sent to ${ESTIMATE.client} as a PDF` };
+      return s.sent ? s : { ...s, sent: true };
   }
 }
 
@@ -1263,9 +1422,11 @@ function Approval({ s, on, p, cue }: { s: EstimateState; on?: (a: EstimateAction
     </>
   );
   let line2 = `The MD approves every estimate over ${lakh}`;
+  // what the last press did, said here in the bar: a tint that fades, and the words
+  let done: "sent" | "saved" | undefined;
   let action: ReactNode = s.sent ? (
     <Chip tone="green" icon={CircleCheck}>
-      Sent again
+      {`Sent ${TODAY.time}`}
     </Chip>
   ) : (
     <Btn kind="primary" small icon={Send} onClick={on ? () => on({ type: "send" }) : undefined} id="sendBtn" style={ringFor(cue, "sendBtn")}>
@@ -1281,9 +1442,10 @@ function Approval({ s, on, p, cue }: { s: EstimateState; on?: (a: EstimateAction
     line2 = "Old versions stay for the record";
     action = <Chip tone="slate" icon={Lock}>Locked</Chip>;
   } else if (s.saved) {
+    done = "saved";
     line1 = (
       <>
-        v3 at {s.profit}% profit: <b>waiting for {ANIL.name}</b>
+        v3 saved at {s.profit}% profit: <b>waiting for {ANIL.name}</b>
       </>
     );
     line2 = `${ESTIMATE.client} gets it only after the MD approves`;
@@ -1300,14 +1462,25 @@ function Approval({ s, on, p, cue }: { s: EstimateState; on?: (a: EstimateAction
         Save as v3
       </Btn>
     );
+  } else if (s.sent) {
+    done = "sent";
+    line1 = (
+      <>
+        <b>
+          v{ESTIMATE.version} sent to {ESTIMATE.client}
+        </b>{" "}
+        as a PDF
+      </>
+    );
+    line2 = `Prepared by ${SREEJA.name}, approved by ${ANIL.name}`;
   }
   return (
-    <Card className={sl.appr} id="approval" style={{ ...rise(p, 0.2), ...ringFor(cue, "approval") }}>
+    <Card className={cx(sl.appr, done === "sent" && sl.apprSent, done === "saved" && sl.apprSaved)} id="approval" style={{ ...rise(p, 0.2), ...ringFor(cue, "approval") }}>
       <span className={sl.apprPeople} aria-hidden>
         <Avatar name={SREEJA.name} size={26} />
         <Avatar name={ANIL.name} size={26} />
       </span>
-      <span className={sl.apprText}>
+      <span className={sl.apprText} role={on ? "status" : undefined}>
         <span>{line1}</span>
         <em>{line2}</em>
       </span>
@@ -1334,7 +1507,7 @@ function RateSheet({ on, cue }: { on?: (a: EstimateAction) => void; cue?: Screen
         aria-modal={on ? true : undefined}
         aria-label={on ? `Rate analysis: ${RATE_M25.item}` : undefined}
         tabIndex={on ? -1 : undefined}
-        ref={on ? sheetFocus : undefined}
+        ref={on ? sheetRef : undefined}
         onKeyDown={escapeTo(close)}
         style={ringFor(cue, "rate")}
       >
@@ -1448,10 +1621,6 @@ export function EstimatePage({ p = 1, s = ESTIMATE_DEFAULT, on, cue }: ScreenPro
           <Approval s={s} on={on} p={p} cue={cue} />
         </div>
         {s.rate && s.view === "internal" && <RateSheet on={on} cue={cue} />}
-        <Toast show={!!s.note && !s.rate}>
-          <CircleCheck aria-hidden strokeWidth={2} />
-          {s.note}
-        </Toast>
       </Page>
     </>
   );

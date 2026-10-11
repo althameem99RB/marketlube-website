@@ -325,7 +325,10 @@ export function TopBar({
     <header className={k.top} data-box={id}>
       <div className={k.topText}>
         {kicker && <p className={k.kicker}>{kicker}</p>}
-        <h2 className={k.title}>{title}</h2>
+        {/* not a heading tag: a sample screen is a picture inside the page, and its title as an <h2> became the page's
+            first H2 ("Good morning, Anil", before "At a glance") and its card titles H3s (review, PAGE-3 and W10).
+            The screen is a labelled region already (the registry's aria-label) */}
+        <p className={k.title}>{title}</p>
       </div>
       <div className={k.topRight}>
         {actions}
@@ -407,7 +410,7 @@ export function Card({
       {(title || action) && (
         <div className={k.cardHead}>
           <div className={k.cardHeadText}>
-            {title && <h3 className={k.cardTitle}>{title}</h3>}
+            {title && <p className={k.cardTitle}>{title}</p>}
             {sub && <p className={k.cardSub}>{sub}</p>}
           </div>
           {action}
@@ -938,7 +941,7 @@ export function KanbanColumn({
     <section className={cx(k.kcol, toneClass(tone), drop && k.kcolDrop, className)} style={style} data-box={id}>
       <div className={k.kcolHead}>
         <i className={k.kcolDot} aria-hidden />
-        <h4 className={k.kcolTitle}>{title}</h4>
+        <p className={k.kcolTitle}>{title}</p>
         {count !== undefined && <Count n={count} />}
         {total && <span className={k.kcolTotal}>{total}</span>}
       </div>

@@ -14,12 +14,18 @@
  * Pure and server-safe: no hooks, no clock, no randomness. The viewer passes `s` and `on`; print, the hero and the
  * tour pass neither, and every control is then inert. The tour drives the sync bar with `cue.k.sync` (0 to 1); in
  * the viewer a CSS animation runs the same sync once, and print and reduced motion show its end.
+ *
+ * Nothing moves when a state changes: each screen's foot has fixed columns, the hold card and the open snag's card
+ * keep one height, and what just happened (the toast) takes a side line's place in the foot, where it covers
+ * nothing. Tab lists and radio groups take the arrow keys with one tab stop each (`arrows`). The snag list scrolls
+ * inside its own card and brings the chosen row into view (`showRow`, the viewer only).
  */
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import {
   Ban,
   Camera,
   Check,
+  ChevronDown,
   CircleCheck,
   Clock3,
   Cloud,
@@ -94,6 +100,29 @@ const minsOf = (t: string) => {
   return ((Number(m[1]) % 12) + (m[3] === "pm" ? 12 : 0)) * 60 + Number(m[2] ?? 0);
 };
 
+/** A clock time kept in one piece ("10:05 am" never breaks before its "am") */
+const nb = (t: string) => t.replace(/(\d) ([ap]m)\b/g, "$1\u00a0$2");
+/** A label whose short last word stays with the word before it ("bedroom 2", never a lone "2" on the next line) */
+const tidy = (t: string) => t.replace(/ (\S{1,2})$/, "\u00a0$1");
+
+/**
+ * Arrow keys move along a group of buttons and pick, as the kit's Tabs and Segmented do (its helper is private to
+ * kit.tsx): Left and Right, Up and Down in a radio group, Home and End in a tab list. Use with a roving tabIndex.
+ */
+function arrows<T>(ids: readonly T[], i: number, pick: (id: T) => void, tabs = false) {
+  return (e: KeyboardEvent<HTMLButtonElement>) => {
+    let n = -1;
+    if (e.key === "ArrowRight" || (!tabs && e.key === "ArrowDown")) n = (i + 1) % ids.length;
+    else if (e.key === "ArrowLeft" || (!tabs && e.key === "ArrowUp")) n = (i - 1 + ids.length) % ids.length;
+    else if (tabs && e.key === "Home") n = 0;
+    else if (tabs && e.key === "End") n = ids.length - 1;
+    if (n < 0) return;
+    e.preventDefault();
+    pick(ids[n]);
+    e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(":scope > button")[n]?.focus();
+  };
+}
+
 /** A control that is a real button only when the viewer gives it a handler (inert in print, the hero and the tour) */
 function Tap({
   onClick,
@@ -128,9 +157,9 @@ function Tap({
 }
 
 /** A − and + stepper with the value between (56 design px targets, for gloves) */
-function Stepper({ value, unit, name, onDec, onInc, atMin, atMax, lang }: { value: number; unit?: string; name: string; onDec?: () => void; onInc?: () => void; atMin?: boolean; atMax?: boolean; lang?: string }) {
+function Stepper({ value, unit, name, onDec, onInc, atMin, atMax, lang, slim }: { value: number; unit?: string; name: string; onDec?: () => void; onInc?: () => void; atMin?: boolean; atMax?: boolean; lang?: string; slim?: boolean }) {
   return (
-    <span className={st.stepper}>
+    <span className={cx(st.stepper, slim && st.stepperSlim)}>
       <Tap className={cx(st.stepBtn, atMin && st.stepOff)} onClick={atMin ? undefined : onDec} label={`Less ${name}`}>
         <Minus aria-hidden strokeWidth={2.4} />
       </Tap>
@@ -179,7 +208,7 @@ function Steps({ items, run, className }: { items: readonly ReactNode[]; run: bo
 
 /* ———————————————— photo art (drawn, never a real photo) ———————————————— */
 
-type PhotoKind = SitePhotoKind | "rebarIssue" | "rebarFixed" | "edge" | "edgeFixed" | "cabinet" | "ceiling" | "tile" | "switch" | "wall" | "door";
+type PhotoKind = SitePhotoKind | "rebarIssue" | "rebarFixed" | "edge" | "edgeFixed" | "cabinet" | "ceiling" | "tile" | "switch" | "paint" | "curtain" | "skirting" | "door";
 
 const BRICKS = (() => {
   const d: string[] = [];
@@ -361,13 +390,65 @@ function PhotoArt({ kind, alt, fixed }: { kind: PhotoKind; alt?: number; fixed?:
             <path d="M28 70H92" stroke="#8D99AE" strokeWidth="1.2" strokeDasharray="3 3" />
           </>
         );
-      default:
+      case "curtain":
+        // a window with its curtain rod: one bracket has let go and the rod hangs, or both hold and the rod is level
         return (
           <>
             <rect width="120" height="90" fill="#E8E2D6" />
-            <rect x="30" y="20" width="40" height="30" rx="4" fill={fixed ? "#E8E2D6" : "#D6CEC0"} />
-            <rect y="74" width="120" height="16" fill="#8E877C" />
-            <Ring cx={50} cy={36} r={20} fixed={fixed} />
+            <rect x="34" y="24" width="52" height="54" fill="#CFE0EE" stroke="#FFFFFF" strokeWidth="4" />
+            <path d="M60 24V78M34 50H86" stroke="#FFFFFF" strokeWidth="2.5" />
+            <rect y="82" width="120" height="8" fill="#C7BFB2" />
+            <rect x="19" y="10" width="6" height="9" rx="1.5" fill="#5B6270" />
+            <rect x="95" y="10" width="6" height="9" rx="1.5" fill="#5B6270" />
+            <g transform={fixed ? undefined : "rotate(5 22 15)"}>
+              <path d="M18 17C22 40 21 60 18 82H42C39 60 40 40 43 17Z" fill="#C7B299" />
+              <path d="M77 17C80 40 81 60 78 82H102C105 60 104 40 102 17Z" fill="#C7B299" />
+              <path d="M26 20C28 42 27 62 26 80M34 20C35 42 34 62 34 80M86 20C87 42 88 62 86 80M94 20C95 42 96 62 94 80" stroke="#A8927A" strokeWidth="1.2" fill="none" />
+              <rect x="12" y="13" width="96" height="4" rx="2" fill="#3A4150" />
+              <circle cx="12" cy="15" r="3.4" fill="#3A4150" />
+              <circle cx="108" cy="15" r="3.4" fill="#3A4150" />
+            </g>
+            <Ring cx={99} cy={17} r={15} fixed={fixed} />
+          </>
+        );
+      case "skirting":
+        // the foot of a wall: the skirting board on a timber floor, with a dark gap under it or sealed tight
+        return (
+          <>
+            <rect width="120" height="90" fill="#E8E2D6" />
+            <rect y="48" width="120" height="42" fill="#C9A77C" />
+            <path d="M0 59H120M0 70H120M0 81H120M34 48V59M82 59V70M18 70V81M64 70V81M100 48V59M46 81V90" stroke="#AE8C61" strokeWidth="1.1" />
+            <rect y="28" width="120" height="20" fill="#F8F5EF" />
+            <path d="M0 28H120" stroke="#CFC8BB" strokeWidth="1.4" />
+            <path d="M0 33H120" stroke="#E6E0D5" strokeWidth="1" />
+            {fixed ? <path d="M0 48H120" stroke="#DDD5C7" strokeWidth="1.2" /> : <path d="M30 47.5H92L88 52H36Z" fill="#3D352C" />}
+            <Ring cx={61} cy={48} r={19} fixed={fixed} />
+          </>
+        );
+      case "paint":
+      default:
+        // a plain wall over its skirting: a scuffed patch to touch up, or the fresh patch and the roller that did it
+        return (
+          <>
+            <rect width="120" height="90" fill="#E4DDCF" />
+            <rect y="70" width="120" height="8" fill="#F8F5EF" />
+            <path d="M0 70H120" stroke="#CFC8BB" strokeWidth="1.2" />
+            <rect y="78" width="120" height="12" fill="#B9A88F" />
+            {fixed ? (
+              <>
+                <rect x="28" y="16" width="48" height="38" rx="5" fill="#F1ECE2" />
+                <path d="M34 22H70M34 28H70M34 34H70M34 40H70M34 46H70" stroke="#F7F3EB" strokeWidth="2.4" strokeLinecap="round" />
+                <rect x="84" y="20" width="20" height="9" rx="3" fill="#FFFFFF" stroke="#8D99AE" strokeWidth="1.2" />
+                <path d="M104 24.5h5v10H94v8" stroke="#5B6270" strokeWidth="1.8" fill="none" strokeLinejoin="round" />
+                <rect x="91.5" y="42" width="5" height="16" rx="2" fill="#2457D6" />
+              </>
+            ) : (
+              <>
+                <path d="M38 26c8-6 20-5 26 1s7 14 1 19-19 6-26 1-9-15-1-21Z" fill="#CFC5B2" />
+                <path d="M42 30l16 12M48 27l14 13M40 38l12 9" stroke="#B3A791" strokeWidth="1.4" strokeLinecap="round" />
+              </>
+            )}
+            <Ring cx={52} cy={36} r={21} fixed={fixed} />
           </>
         );
     }
@@ -469,9 +550,13 @@ const JITHIN = STAFF.jithin;
 /** How far one tap moves a quantity (curing days are counted by the calendar, so they take no stepper) */
 const STEP: Record<string, number> = { "m²": 2, m: 2, frames: 1 };
 const LANGS: readonly ReportLang[] = ["en", "ml", "hi"];
+/** The network toggle's two sides, in the order drawn */
+const NET: readonly boolean[] = [false, true];
 const LANG_LABEL = (id: ReportLang) => SLIP_LANGS.find((l) => l.id === id)?.label ?? id;
+/** English counts one photo as one ("1 photo waiting. It will send..."); the other languages' labels wait for their native check */
+const one = (lang: ReportLang, n: number, t: string) => (lang === "en" && n === 1 ? t.replace(/\bphotos\b/, "photo").replace("They will", "It will") : t);
 /** "Offline: 7 photos waiting..." with the live count (each language's label carries one number) */
-const offlineText = (lang: ReportLang, n: number) => REPORT_LABELS[lang].offline.replace(/\d+/, String(n));
+const offlineText = (lang: ReportLang, n: number) => one(lang, n, REPORT_LABELS[lang].offline.replace(/\d+/, String(n)));
 /** The sync's photos, newest first (the grid's order) */
 const NEWEST = [...SITE_PHOTOS].reverse();
 const ADDED_KINDS: readonly SitePhotoKind[] = ["plaster", "frame", "conduit"];
@@ -519,26 +604,30 @@ export function siteReportReduce(s: SiteReportState, a: SiteReportAction): SiteR
         ...s,
         added: s.added + 1,
         waiting: s.online ? s.waiting : s.waiting + 1,
-        toast: `${s.online ? "Photo sent" : "Photo saved on this tablet"}: ${TODAY.time}, GPS, ${JITHIN.initials}`,
+        toast: `${s.online ? "Photo sent" : "Photo saved"}: ${TODAY.time}, GPS, ${JITHIN.initials}`,
       };
     case "bright":
       return { ...s, bright: !s.bright, toast: null };
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (measured on /dev/cx-site against each element's data-box) */
+/**
+ * Camera targets on the 1280 x 760 canvas. Each is its element's data-box rectangle, measured on the screens stage
+ * (/dev/proposal-tour?kit=construction&view=screens) on 11 Oct 2026, after the review's layout fixes; `sync` shows once the tablet is online.
+ * Measure again after any layout change: the tour aims its camera with these.
+ */
 export const SITE_REPORT_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
-  lang: { x: 828, y: 16, w: 252, h: 56 },
+  lang: { x: 764, y: 16, w: 234, h: 56 },
   banner: { x: 224, y: 84, w: 1040, h: 64 },
-  sync: { x: 724, y: 103, w: 300, h: 26 },
+  sync: { x: 762, y: 101, w: 260, h: 31 },
   toggle: { x: 1036, y: 88, w: 224, h: 56 },
   weather: { x: 224, y: 160, w: 312, h: 108 },
   labour: { x: 224, y: 280, w: 312, h: 400 },
   work: { x: 548, y: 160, w: 404, h: 368 },
-  "w-0": { x: 566, y: 218, w: 368, h: 76 },
+  "w-0": { x: 566, y: 223, w: 368, h: 72 },
   tiles: { x: 548, y: 540, w: 404, h: 140 },
-  photos: { x: 964, y: 384, w: 300, h: 296 },
+  photos: { x: 964, y: 392, w: 300, h: 288 },
   addPhoto: { x: 982, y: 608, w: 264, h: 56 },
   send: { x: 572, y: 692, w: 344, h: 56 },
 };
@@ -560,16 +649,27 @@ function syncOf(s: SiteReportState, k: number | undefined): Sync {
 
 function SyncBanner({ s, sync, total, on, cue }: { s: SiteReportState; sync: Sync; total: number; on?: (a: SiteReportAction) => void; cue?: ScreenProps["cue"] }) {
   const W = REPORT_WORDS[s.lang];
+  // keyed, so the same two buttons stay in the page (and keep the keyboard's focus) when the banner's other parts change
   const toggle = (
-    <span className={st.netSwitch} data-box="toggle" role={on ? "radiogroup" : undefined} aria-label={on ? "Network" : undefined} style={ringFor(cue, "toggle")}>
+    <span key="toggle" className={st.netSwitch} data-box="toggle" role={on ? "radiogroup" : undefined} aria-label={on ? "Network" : undefined} style={ringFor(cue, "toggle")}>
       {[
         { id: false, label: W.offline, icon: WifiOff },
         { id: true, label: W.online, icon: Wifi },
-      ].map((o) => {
+      ].map((o, i) => {
         const I = o.icon;
         const chosen = sync.online === o.id;
         return on ? (
-          <button key={String(o.id)} type="button" role="radio" aria-checked={chosen} className={cx(st.netItem, chosen && st.netOn)} onClick={() => on({ type: "online", on: o.id })} lang={s.lang}>
+          <button
+            key={String(o.id)}
+            type="button"
+            role="radio"
+            aria-checked={chosen}
+            tabIndex={chosen ? 0 : -1}
+            className={cx(st.netItem, chosen && st.netOn)}
+            onClick={() => on({ type: "online", on: o.id })}
+            onKeyDown={arrows(NET, i, (id) => on({ type: "online", on: id }))}
+            lang={s.lang}
+          >
             <I aria-hidden strokeWidth={2.1} />
             {o.label}
           </button>
@@ -586,53 +686,58 @@ function SyncBanner({ s, sync, total, on, cue }: { s: SiteReportState; sync: Syn
     const first = s.run === 0;
     return (
       <div className={cx(st.banner, st.bannerOff)} data-box="banner" role="status" style={ringFor(cue, "banner")}>
-        <span className={cx(st.bannerIcon, toneClass("amber"))} aria-hidden>
-          <WifiOff strokeWidth={2.1} />
-        </span>
-        <span className={st.bannerText} lang={s.lang}>
-          <b>{sync.waiting > 0 ? offlineText(s.lang, sync.waiting) : W.offlineNone}</b>
-          <span>{first ? fill(W.noNetwork, { at: SITE_NETWORK.lostAt }) : W.waitHere}</span>
-        </span>
+        <Fragment key="off">
+          <span className={cx(st.bannerIcon, toneClass("amber"))} aria-hidden>
+            <WifiOff strokeWidth={2.1} />
+          </span>
+          <span className={st.bannerText} lang={s.lang}>
+            <b>{sync.waiting > 0 ? offlineText(s.lang, sync.waiting) : W.offlineNone}</b>
+            <span>{first ? fill(W.noNetwork, { at: SITE_NETWORK.lostAt }) : W.waitHere}</span>
+          </span>
+        </Fragment>
         {toggle}
       </div>
     );
   }
-  // online: the bar fills as each photo lands, then "All sent". The viewer plays it once in CSS (the element is keyed
-  // by the run, so each sync starts it afresh); print and reduced motion show the end; the tour sets it with k.
+  // online: the bar fills as each photo lands, then "All sent". The viewer plays it once in CSS (the banner's parts are
+  // keyed by the run, so each sync starts them afresh; the banner itself takes its run class anew each time it comes
+  // back from offline); print and reduced motion show the end; the tour sets it with k.
   const before = total - sync.n;
   const counts = Array.from({ length: sync.n + 1 }, (_, i) => fill(W.ofPhotos, { n: before + i, of: total }));
-  const title = [fill(W.sending, { n: sync.n }), fill(W.allSent, { at: SITE_REPORT.syncedAt })];
+  const title = [one(s.lang, sync.n, fill(W.sending, { n: sync.n })), fill(W.allSent, { at: SITE_REPORT.syncedAt })];
   const blue = sync.touring && !sync.done;
   return (
-    <div key={`run${s.run}`} className={cx(st.banner, st.bannerOn, sync.run && st.bannerRun, blue && st.bannerBlue)} data-box="banner" role="status" style={ringFor(cue, "banner")}>
-      <span className={cx(st.bannerIcon, toneClass(blue ? "blue" : "green"))} aria-hidden>
-        {sync.run ? (
-          <>
-            <span className={cx(st.iconSwap, st.flipOut, toneClass("blue"))} style={{ "--f": 1, "--n": 1 } as CSSProperties}>
-              <CloudUpload strokeWidth={2.1} />
-            </span>
-            <span className={cx(st.iconSwap, st.flipIn)} style={{ "--f": 1, "--n": 1 } as CSSProperties}>
-              <CircleCheck strokeWidth={2.1} />
-            </span>
-          </>
-        ) : blue ? (
-          <CloudUpload strokeWidth={2.1} />
-        ) : (
-          <CircleCheck strokeWidth={2.1} />
-        )}
-      </span>
-      <span className={st.bannerText} lang={s.lang}>
-        {sync.touring ? <b>{sync.done ? title[1] : title[0]}</b> : <Steps className={st.bannerTitle} items={sync.n > 0 ? title : [title[1]]} run={sync.run} />}
-        <span>{W.backOnline}</span>
-      </span>
-      <span className={st.syncBox} data-box="sync" style={ringFor(cue, "sync")}>
-        <span className={st.syncTrack} role="img" aria-label={fill(REPORT_WORDS.en.ofPhotos, { n: before + sync.sentNow, of: total })}>
-          <i className={cx(st.syncFill, sync.run && st.syncRun, blue && st.syncBlue)} style={{ width: `${((sync.touring ? sync.k : 1) * 100).toFixed(1)}%` }} />
+    <div className={cx(st.banner, st.bannerOn, sync.run && st.bannerRun, blue && st.bannerBlue)} data-box="banner" role="status" style={ringFor(cue, "banner")}>
+      <Fragment key={`run${s.run}`}>
+        <span className={cx(st.bannerIcon, toneClass(blue ? "blue" : "green"))} aria-hidden>
+          {sync.run ? (
+            <>
+              <span className={cx(st.iconSwap, st.flipOut, toneClass("blue"))} style={{ "--f": 1, "--n": 1 } as CSSProperties}>
+                <CloudUpload strokeWidth={2.1} />
+              </span>
+              <span className={cx(st.iconSwap, st.flipIn)} style={{ "--f": 1, "--n": 1 } as CSSProperties}>
+                <CircleCheck strokeWidth={2.1} />
+              </span>
+            </>
+          ) : blue ? (
+            <CloudUpload strokeWidth={2.1} />
+          ) : (
+            <CircleCheck strokeWidth={2.1} />
+          )}
         </span>
-        <span className={st.syncCount} lang={s.lang}>
-          {sync.touring ? fill(W.ofPhotos, { n: before + sync.sentNow, of: total }) : <Steps items={counts} run={sync.run} />}
+        <span className={st.bannerText} lang={s.lang}>
+          {sync.touring ? <b>{sync.done ? title[1] : title[0]}</b> : <Steps className={st.bannerTitle} items={sync.n > 0 ? title : [title[1]]} run={sync.run} />}
+          <span>{W.backOnline}</span>
         </span>
-      </span>
+        <span className={st.syncBox} data-box="sync" style={ringFor(cue, "sync")}>
+          <span className={st.syncTrack} role="img" aria-label={fill(REPORT_WORDS.en.ofPhotos, { n: before + sync.sentNow, of: total })}>
+            <i className={cx(st.syncFill, sync.run && st.syncRun, blue && st.syncBlue)} style={{ width: `${((sync.touring ? sync.k : 1) * 100).toFixed(1)}%` }} />
+          </span>
+          <span className={st.syncCount} lang={s.lang}>
+            {sync.touring ? fill(W.ofPhotos, { n: before + sync.sentNow, of: total }) : <Steps items={counts} run={sync.run} />}
+          </span>
+        </span>
+      </Fragment>
       {toggle}
     </div>
   );
@@ -681,17 +786,19 @@ function WeatherTile({ s, p, cue }: { s: SiteReportState; p: number; cue?: Scree
           </span>
         )}
       </span>
-      <span className={st.wxBar} role="img" aria-label={`Site hours ${clock(from)} to ${clock(to)}, now ${TODAY.time}${rain ? `, ${low(w.note)}` : ""}`}>
-        <i className={st.wxPast} style={{ width: at(TODAY.now) }} />
-        {rain > 0 && <i className={st.wxRain} style={{ left: at(rain), right: 0 }} />}
-        <i className={st.wxNow} style={{ left: at(TODAY.now) }} />
-      </span>
-      <span className={st.wxEnds} aria-hidden>
-        <span>{clock(from)}</span>
-        <span className={st.wxNowLabel} style={{ left: at(TODAY.now) }}>
-          {TODAY.time}
+      {/* the site's day: its hours at the bar's two ends, and the time now under its own marker (alone on that line,
+          so it never runs into the start or the end, whatever the time) */}
+      <span className={st.wxDay} role="img" aria-label={`Site hours ${clock(from)} to ${clock(to)}, now ${TODAY.time}${rain ? `, ${low(w.note)}` : ""}`}>
+        <span aria-hidden>{clock(from)}</span>
+        <span className={st.wxBar} aria-hidden>
+          <i className={st.wxPast} style={{ width: at(TODAY.now) }} />
+          {rain > 0 && <i className={st.wxRain} style={{ left: at(rain), right: 0 }} />}
+          <i className={st.wxNow} style={{ left: at(TODAY.now) }} />
+          <b className={st.wxNowLabel} style={{ left: at(TODAY.now) }}>
+            {TODAY.time}
+          </b>
         </span>
-        <span>{clock(to)}</span>
+        <span aria-hidden>{clock(to)}</span>
       </span>
     </Fact>
   );
@@ -705,9 +812,9 @@ function LabourCard({ s, on, p, cue }: { s: SiteReportState; on?: (a: SiteReport
   return (
     <section className={cx(kitStyles.card, st.labour)} data-box="labour" style={{ ...rise(p, 0.1), ...ringFor(cue, "labour") }}>
       <div className={st.labHead}>
-        <h3 className={st.cardTitle} lang={s.lang}>
+        <p className={st.cardTitle} lang={s.lang}>
           {L.labour}
-        </h3>
+        </p>
         <span className={st.bigNum}>
           {countUp(total, p)}
           <small lang={s.lang}>{W.onSite}</small>
@@ -727,6 +834,7 @@ function LabourCard({ s, on, p, cue }: { s: SiteReportState; on?: (a: SiteReport
                 <span>{g?.lead ? fill(W.gangOf, { who: g.lead }) : W.ownWorkers}</span>
               </span>
               <Stepper
+                slim
                 value={n}
                 name={r.label.toLowerCase()}
                 atMin={n <= 0}
@@ -750,9 +858,9 @@ function WorkCard({ s, on, p, cue }: { s: SiteReportState; on?: (a: SiteReportAc
     <section className={cx(kitStyles.card, st.work)} data-box="work" style={{ ...rise(p, 0.13), ...ringFor(cue, "work") }}>
       <div className={st.cardHead}>
         <span>
-          <h3 className={st.cardTitle} lang={s.lang}>
+          <p className={st.cardTitle} lang={s.lang}>
             {L.work}
-          </h3>
+          </p>
           <span className={st.cardSub} lang={s.lang}>
             {fill(W.workSub, { n: SITE_REPORT.work.length })}
           </span>
@@ -768,7 +876,7 @@ function WorkCard({ s, on, p, cue }: { s: SiteReportState; on?: (a: SiteReportAc
           return (
             <li key={w.label} className={st.workRow} data-box={`w-${i}`} style={ringFor(cue, `w-${i}`)}>
               <span className={st.workText}>
-                <b>{w.label}</b>
+                <b>{tidy(w.label)}</b>
                 <span className={st.workMeta} lang={s.lang}>
                   {isDays ? (
                     fill(W.dayOf, { n, of: w.of ?? n })
@@ -831,9 +939,9 @@ function PhotosCard({ s, on, p, cue, sync, total }: { s: SiteReportState; on?: (
     <section className={cx(kitStyles.card, st.photos)} data-box="photos" style={{ ...rise(p, 0.22), ...ringFor(cue, "photos") }}>
       <div className={st.cardHead}>
         <span>
-          <h3 className={st.cardTitle} lang={s.lang}>
+          <p className={st.cardTitle} lang={s.lang}>
             {L.photos}
-          </h3>
+          </p>
           <span className={st.cardSub} lang={s.lang}>
             {fill(W.photosSub, { who: JITHIN.initials })}
           </span>
@@ -899,9 +1007,19 @@ export function SiteReportPage({ p = 1, s = SITE_REPORT_DEFAULT, on, cue }: Scre
         <Chip tone="amber">Translation to be checked</Chip>
       </span>
       <span className={st.langs} data-box="lang" role={on ? "radiogroup" : undefined} aria-label={on ? "Language" : undefined} style={ringFor(cue, "lang")}>
-        {LANGS.map((id) =>
+        {LANGS.map((id, i) =>
           on ? (
-            <button key={id} type="button" role="radio" aria-checked={s.lang === id} className={cx(st.lang, s.lang === id && st.langOn)} onClick={() => on({ type: "lang", lang: id })} lang={id}>
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={s.lang === id}
+              tabIndex={s.lang === id ? 0 : -1}
+              className={cx(st.lang, s.lang === id && st.langOn)}
+              onClick={() => on({ type: "lang", lang: id })}
+              onKeyDown={arrows(LANGS, i, (lang) => on({ type: "lang", lang }))}
+              lang={id}
+            >
               {LANG_LABEL(id)}
             </button>
           ) : (
@@ -937,7 +1055,7 @@ export function SiteReportPage({ p = 1, s = SITE_REPORT_DEFAULT, on, cue }: Scre
                     <small>{mIn.unit}</small>
                   </span>
                   <span className={st.factSub} lang={s.lang}>
-                    <b>{fill(W.inToday, { n: mIn.item })}</b> · {grn}, {grnAt}
+                    <b>{fill(W.inToday, { n: mIn.item })}</b> · {grn}, {nb(grnAt)}
                   </span>
                   <span className={st.factSub} lang={s.lang}>
                     {fill(W.usedToday, { n: `${mUsed.qty} ${mUsed.unit}` })}
@@ -981,25 +1099,32 @@ export function SiteReportPage({ p = 1, s = SITE_REPORT_DEFAULT, on, cue }: Scre
           </div>
 
           <div className={st.foot}>
-            <span className={st.footSide} lang={s.lang}>
-              {sync.online && sync.done ? <CircleCheck aria-hidden strokeWidth={2} /> : <Save aria-hidden strokeWidth={2} />}
-              {sync.online && sync.done ? fill(W.sentAt, { at: SITE_REPORT.syncedAt }) : fill(W.saved, { at: TODAY.time })}
-            </span>
+            {/* what just happened sits in the saved line's place: it covers nothing and stays until the next tap */}
+            {s.toast ? (
+              <span className={st.footToast} key={s.added}>
+                <Toast inline>
+                  <CircleCheck aria-hidden strokeWidth={2} />
+                  {s.toast}
+                </Toast>
+              </span>
+            ) : (
+              <span className={st.footSide} lang={s.lang}>
+                {sync.online && sync.done ? <CircleCheck aria-hidden strokeWidth={2} /> : <Save aria-hidden strokeWidth={2} />}
+                {sync.online && sync.done ? fill(W.sentAt, { at: SITE_REPORT.syncedAt }) : fill(W.saved, { at: TODAY.time })}
+              </span>
+            )}
             <span className={st.send} data-box="send" aria-disabled="true" style={ringFor(cue, "send")} lang={s.lang}>
               <Lock aria-hidden strokeWidth={2.2} />
-              <span>{L.send}</span>
-              <small>{fill(W.after, { at: SITE_REPORT.sendAfter })}</small>
+              <span className={st.sendText}>
+                <span>{L.send}</span>
+                <small>{fill(W.after, { at: SITE_REPORT.sendAfter })}</small>
+              </span>
             </span>
             <span className={cx(st.footSide, st.footRight)} lang={s.lang}>
               <Avatar name={P101.pm} size={26} />
               {fill(W.approves, { who: P101.pm })}
             </span>
           </div>
-
-          <Toast show={!!s.toast} style={{ bottom: u(80) }}>
-            <CircleCheck aria-hidden strokeWidth={2} />
-            {s.toast}
-          </Toast>
         </div>
       </Page>
     </>
@@ -1077,16 +1202,18 @@ export function qualityReduce(s: QualityState, a: QualityAction): QualityState {
       const ticked = [...s.ticked, a.id];
       const dropped = s.rfis.includes(a.id);
       const cleared = ticked.length === OPEN_CHECKS.length;
+      // the dock shows it in a narrow place: the check's place stands for its name, and the hold card says the rest
+      const place = tagOf(c.grid ?? c.label);
       return {
         ...s,
         ticked,
         rfis: dropped ? s.rfis.filter((x) => x !== a.id) : s.rfis,
-        toast: cleared ? INSPECTION.cleared : `${c.label}: passed, photo added ${TODAY.time}${dropped ? ". Its RFI draft is dropped" : ""}`,
+        toast: cleared ? INSPECTION.cleared.split(" · ")[0] : `${place}: passed, ${dropped ? "RFI draft dropped" : "photo added"}`,
       };
     }
     case "rfi":
       if (s.rfis.includes(a.id) || s.ticked.includes(a.id) || !OPEN_CHECKS.some((c) => c.id === a.id)) return s;
-      return { ...s, rfis: [...s.rfis, a.id], toast: `${rfiId(s.rfis.length)} drafted. ${P102.pm} sends it to the consultant` };
+      return { ...s, rfis: [...s.rfis, a.id], toast: `${rfiId(s.rfis.length)} drafted for ${P102.pm} to send` };
     case "rev":
       return a.rev === s.rev ? s : { ...s, rev: a.rev, toast: null };
     case "pin":
@@ -1101,19 +1228,19 @@ export function qualityReduce(s: QualityState, a: QualityAction): QualityState {
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (each tab's own; measured on /dev/cx-site against each element's data-box) */
+/** Camera targets on the 1280 x 760 canvas, each tab's own: every data-box rectangle, measured on the screens stage on 11 Oct 2026 */
 export const QUALITY_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
   tabs: { x: 224, y: 84, w: 1040, h: 64 },
   /** Quality */
   checklist: { x: 224, y: 160, w: 628, h: 520 },
-  "c-c06": { x: 242, y: 288, w: 592, h: 80 },
-  "c-c07": { x: 242, y: 376, w: 592, h: 80 },
-  "tick-c06": { x: 762, y: 300, w: 64, h: 56 },
+  "c-c06": { x: 242, y: 272, w: 592, h: 81 },
+  "c-c07": { x: 242, y: 361, w: 592, h: 81 },
+  "tick-c06": { x: 762, y: 285, w: 64, h: 56 },
   hold: { x: 864, y: 160, w: 400, h: 220 },
   register: { x: 864, y: 392, w: 400, h: 288 },
-  safetyToday: { x: 224, y: 692, w: 320, h: 56 },
-  send: { x: 562, y: 692, w: 364, h: 56 },
+  safetyToday: { x: 224, y: 692, w: 310, h: 56 },
+  send: { x: 572, y: 692, w: 344, h: 56 },
   /** Safety */
   toolbox: { x: 224, y: 160, w: 514, h: 256 },
   permit: { x: 750, y: 160, w: 514, h: 256 },
@@ -1121,18 +1248,19 @@ export const QUALITY_BOXES: Record<string, Box> = {
   /** Drawings and RFIs */
   drawing: { x: 224, y: 160, w: 628, h: 588 },
   revs: { x: 660, y: 176, w: 174, h: 56 },
-  rfiPin: { x: 380, y: 384, w: 100, h: 52 },
-  drawings: { x: 864, y: 160, w: 400, h: 152 },
-  rfis: { x: 864, y: 324, w: 400, h: 424 },
+  rfiPin: { x: 436, y: 430, w: 104, h: 52 },
+  drawings: { x: 864, y: 160, w: 400, h: 151 },
+  rfis: { x: 864, y: 323, w: 400, h: 425 },
   /** Snags */
   plan: { x: 224, y: 160, w: 628, h: 588 },
-  snag: { x: 864, y: 160, w: 400, h: 156 },
-  openSnags: { x: 864, y: 328, w: 400, h: 420 },
+  snag: { x: 864, y: 160, w: 400, h: 146 },
+  openSnags: { x: 864, y: 318, w: 400, h: 430 },
 };
 
 /* ———————————————— quality: pieces ———————————————— */
 
 const TAB_ICON: Record<QualityTab, LucideIcon> = { quality: ShieldCheck, safety: HardHat, drawings: Layers, snags: MapPin };
+const TAB_IDS = Object.keys(TAB_ICON) as QualityTab[];
 
 function BigTabs({ s, on, open, cue }: { s: QualityState; on?: (a: QualityAction) => void; open: number; cue?: ScreenProps["cue"] }) {
   const items: { id: QualityTab; label: string; n?: number; tone?: Tone; ok?: boolean }[] = [
@@ -1143,7 +1271,7 @@ function BigTabs({ s, on, open, cue }: { s: QualityState; on?: (a: QualityAction
   ];
   return (
     <div className={st.bigTabs} role={on ? "tablist" : undefined} aria-label={on ? "Sections" : undefined} data-box="tabs" style={ringFor(cue, "tabs")}>
-      {items.map((t) => {
+      {items.map((t, i) => {
         const I = TAB_ICON[t.id];
         const chosen = s.tab === t.id;
         const body = (
@@ -1162,7 +1290,16 @@ function BigTabs({ s, on, open, cue }: { s: QualityState; on?: (a: QualityAction
           </>
         );
         return on ? (
-          <button key={t.id} type="button" role="tab" aria-selected={chosen} className={cx(st.bigTab, chosen && st.bigTabOn)} onClick={() => on({ type: "tab", tab: t.id })}>
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={chosen}
+            tabIndex={chosen ? 0 : -1}
+            className={cx(st.bigTab, chosen && st.bigTabOn)}
+            onClick={() => on({ type: "tab", tab: t.id })}
+            onKeyDown={arrows(TAB_IDS, i, (tab) => on({ type: "tab", tab }), true)}
+          >
             {body}
           </button>
         ) : (
@@ -1201,9 +1338,9 @@ function Checklist({ s, on, p, cue }: { s: QualityState; on?: (a: QualityAction)
     <section className={cx(kitStyles.card, st.checklist)} data-box="checklist" style={{ ...rise(p, 0.04), ...ringFor(cue, "checklist") }}>
       <div className={st.cardHead}>
         <span>
-          <h3 className={st.cardTitle}>
+          <p className={st.cardTitle}>
             {INSPECTION.id} · {INSPECTION.what}
-          </h3>
+          </p>
           <span className={st.cardSub}>
             {INSPECTION.where} · against {INSPECTION.drawing} · {INSPECTION.by}
           </span>
@@ -1337,6 +1474,16 @@ function HoldCard({ s, p, cue }: { s: QualityState; p: number; cue?: ScreenProps
   );
 }
 
+/** The digits in one of data.ts's own names: the age in days of a cube test ("cubes28", "d28") */
+const daysIn = (key: string) => Number(key.replace(/\D/g, ""));
+/** The last pour's cube tests on the register, youngest first */
+const CUBE_TESTS = [
+  { days: daysIn("cubes7" satisfies keyof typeof POUR_REGISTER), ...POUR_REGISTER.cubes7 },
+  { days: daysIn("cubes28" satisfies keyof typeof POUR_REGISTER), ...POUR_REGISTER.cubes28 },
+];
+/** This pour's cubes by the age they are tested at: "6 for 7 days, 6 for 28" */
+const CUBES_TO_CAST = (["d7", "d28"] as const).map((k, i) => `${INSPECTION.cubes[k]} for ${daysIn(k)}${i ? "" : " days"}`).join(", ");
+
 function RegisterCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
   const r = POUR_REGISTER;
   const c = INSPECTION.cubes;
@@ -1352,26 +1499,25 @@ function RegisterCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
             {r.last.m3} m³ <small>{r.last.mix}</small>
           </b>
         </li>
-        <li>
-          <span className={st.regText}>
-            <b>7-day cubes</b>
-            Tested {r.cubes7.date}, average
-          </span>
-          <b className={st.regFig}>
-            {r.cubes7.avg} <small>{r.cubes7.unit}</small>
-          </b>
-        </li>
-        <li>
-          <span className={st.regText}>
-            <b>28-day cubes</b>
-            Last pour&apos;s, tested {r.cubes28.date}
-          </span>
-          <Chip tone="amber">{r.cubes28.note}</Chip>
-        </li>
+        {CUBE_TESTS.map((t) => (
+          <li key={t.days}>
+            <span className={st.regText}>
+              <b>{t.days}-day cubes</b>
+              {"avg" in t ? `Tested ${t.date}, average` : `Last pour's, tested ${t.date}`}
+            </span>
+            {"avg" in t ? (
+              <b className={st.regFig}>
+                {t.avg} <small>{t.unit}</small>
+              </b>
+            ) : (
+              <Chip tone="amber">{t.note}</Chip>
+            )}
+          </li>
+        ))}
         <li>
           <span className={st.regText}>
             <b>This pour&apos;s cubes</b>
-            To cast {INSPECTION.pour.when.split(",")[0]}: {c.d7} for 7 days, {c.d28} for 28
+            To cast {INSPECTION.pour.when.split(",")[0]}: {CUBES_TO_CAST}
           </span>
           <b className={st.regFig}>{c.total}</b>
         </li>
@@ -1397,9 +1543,11 @@ function QualityDock({ s, on, cue }: { s: QualityState; on?: (a: QualityAction) 
           <HardHat strokeWidth={2} />
         </span>
         <span className={st.safetyText}>
-          <b>Safety today</b>
           <span>
-            Talk {t.attended} of {t.of} · {SAFETY.permit.id} until {SAFETY.permit.to} · {SAFETY.nearMiss.id} {low(SAFETY.nearMiss.status)}
+            <b>Safety today</b> · Talk {t.attended} of {t.of}
+          </span>
+          <span>
+            {SAFETY.permit.id} until {nb(SAFETY.permit.to)} · {SAFETY.nearMiss.id} {low(SAFETY.nearMiss.status)}
           </span>
         </span>
       </Tap>
@@ -1420,18 +1568,30 @@ function QualityDock({ s, on, cue }: { s: QualityState; on?: (a: QualityAction) 
       ) : (
         <span className={st.send} data-box="send" aria-disabled="true" style={ringFor(cue, "send")}>
           <Lock aria-hidden strokeWidth={2.2} />
-          <span>
-            Send {INSPECTION.id} to {P102.pm}
+          <span className={st.sendText}>
+            <span>
+              Send {INSPECTION.id} to {P102.pm}
+            </span>
+            <small>
+              after {left} open {left === 1 ? "check passes" : "checks pass"}
+            </small>
           </span>
-          <small>
-            after {left} open {left === 1 ? "check passes" : "checks pass"}
-          </small>
         </span>
       )}
-      <span className={cx(st.footSide, st.footRight)}>
-        <Avatar name={P102.pm} size={26} />
-        {P102.pm} gets the checklist and its photos
-      </span>
+      {/* what just happened sits in the last place: it covers nothing and stays until the next tap */}
+      {s.toast ? (
+        <span className={cx(st.footToast, st.footRight)} key={`${s.ticked.length}${s.rfis.length}${s.sent}`}>
+          <Toast inline>
+            <CircleCheck aria-hidden strokeWidth={2} />
+            {s.toast}
+          </Toast>
+        </span>
+      ) : (
+        <span className={cx(st.footSide, st.footRight)}>
+          <Avatar name={P102.pm} size={26} />
+          {P102.pm} gets the checklist and its photos
+        </span>
+      )}
     </div>
   );
 }
@@ -1684,6 +1844,9 @@ function DeckDrawing({ rev }: { rev: "B" | "C" }) {
   );
 }
 
+/** STR-204's revision chips: the old one, then the current one */
+const REVS = [DRAWINGS.current.superseded, DRAWINGS.current.rev] as readonly ("B" | "C")[];
+
 function DrawingsTab({ s, on, p, cue }: { s: QualityState; on?: (a: QualityAction) => void; p: number; cue?: ScreenProps["cue"] }) {
   const d = DRAWINGS.current;
   const old = s.rev !== d.rev;
@@ -1694,13 +1857,13 @@ function DrawingsTab({ s, on, p, cue }: { s: QualityState; on?: (a: QualityActio
       <section className={cx(kitStyles.card, kitStyles.grid, st.drawing)} data-box="drawing" style={{ ...rise(p, 0.04), ...ringFor(cue, "drawing") }}>
         <div className={st.cardHead}>
           <span>
-            <h3 className={st.cardTitle}>
+            <p className={st.cardTitle}>
               {d.id} · {d.title}
-            </h3>
+            </p>
             <span className={st.cardSub}>{old ? `Rev ${d.superseded} · superseded by Rev ${d.rev} on ${d.date}` : `Rev ${d.rev} · ${low(d.status)} · ${d.date}`}</span>
           </span>
           <span className={st.revs} data-box="revs" role={on ? "radiogroup" : undefined} aria-label={on ? "Revision" : undefined} style={ringFor(cue, "revs")}>
-            {([d.superseded, d.rev] as ("B" | "C")[]).map((r) => {
+            {REVS.map((r, i) => {
               const chosen = s.rev === r;
               const cls = cx(st.rev, chosen && st.revOn);
               const body = (
@@ -1710,7 +1873,7 @@ function DrawingsTab({ s, on, p, cue }: { s: QualityState; on?: (a: QualityActio
                 </>
               );
               return on ? (
-                <button key={r} type="button" role="radio" aria-checked={chosen} className={cls} onClick={() => on({ type: "rev", rev: r })}>
+                <button key={r} type="button" role="radio" aria-checked={chosen} tabIndex={chosen ? 0 : -1} className={cls} onClick={() => on({ type: "rev", rev: r })} onKeyDown={arrows(REVS, i, (rev) => on({ type: "rev", rev }))}>
                   {body}
                 </button>
               ) : (
@@ -1754,21 +1917,27 @@ function DrawingsTab({ s, on, p, cue }: { s: QualityState; on?: (a: QualityActio
           </ul>
         </Card>
         <Card title="RFIs" sub="Questions to the consultant" id="rfis" className={st.rfis} style={{ ...rise(p, 0.1), ...ringFor(cue, "rfis") }}>
-          <ul className={st.rfiList}>
-            {drafts.map((x) => (
-              <li key={x.id} className={cx(st.rfiRow, st.rfiDraft)}>
+          <ul className={cx(st.rfiList, drafts.length > 0 && st.rfiListTight)}>
+            {drafts.length > 0 && (
+              <li className={cx(st.rfiRow, st.rfiDraft)} data-box="rfiDrafts">
                 <span className={st.rfiTop}>
-                  <b>{x.id}</b>
+                  <b>{drafts.length === 1 ? "1 draft" : `${drafts.length} drafts`}</b>
+                  <span className={st.rfiFrom}>
+                    from {INSPECTION.id} · {P102.pm} sends {drafts.length === 1 ? "it" : "them"}
+                  </span>
                   <Chip tone="slate">Draft</Chip>
                 </span>
-                <span className={st.rfiQ}>
-                  {x.check?.note}. {RFI_DRAFT.ask}
-                </span>
-                <span className={st.rfiMeta}>
-                  From {INSPECTION.id} · {P102.pm} sends it
+                <span className={st.rfiQ}>{RFI_DRAFT.ask}</span>
+                <span className={st.draftLines}>
+                  {drafts.map((x) => (
+                    <span key={x.id}>
+                      <b>{x.id}</b>
+                      {x.check?.note}
+                    </span>
+                  ))}
                 </span>
               </li>
-            ))}
+            )}
             {RFIS.map((r) => (
               <li key={r.id} className={st.rfiRow}>
                 <span className={st.rfiTop}>
@@ -1787,7 +1956,8 @@ function DrawingsTab({ s, on, p, cue }: { s: QualityState; on?: (a: QualityActio
                   {r.status === "Open" && (
                     <>
                       {" "}
-                      · answer due <b>{r.due}</b> · {low(r.impact).replace("cost or time impact", "cost or time")}
+                      · answer due <b>{r.due}</b>
+                      <span>{r.impact}</span>
                     </>
                   )}
                 </span>
@@ -1827,7 +1997,9 @@ const snagKind = (x: Snag): PhotoKind => {
   if (/switch/.test(t)) return "switch";
   if (/door/.test(t)) return "door";
   if (/silicone|grout|tap|mirror/.test(t)) return "tile";
-  if (/paint|skirting|curtain/.test(t)) return "wall";
+  if (/curtain/.test(t)) return "curtain";
+  if (/skirting/.test(t)) return "skirting";
+  if (/paint/.test(t)) return "paint";
   return "cabinet";
 };
 
@@ -1836,6 +2008,20 @@ const SNAG_CHIPS: { id: SnagFilter; label: string; n: number }[] = [
   { id: "closed", label: "Closed", n: CLOSED_SNAGS.length },
   { id: "all", label: "All", n: SNAGS.length },
 ];
+
+const SNAG_FILTERS = SNAG_CHIPS.map((c) => c.id);
+/** The snag list shows this many rows at once (64 design px each); a longer list scrolls and says so */
+const SNAG_ROWS = 5;
+/** Keeps the chosen snag's row in view inside its own list: the list scrolls, never the page (the viewer only) */
+const showRow = (el: HTMLElement | null) => {
+  const list = el?.parentElement;
+  if (!el || !list) return;
+  const hint = list.querySelector<HTMLElement>("[data-more]")?.offsetHeight ?? 0;
+  const top = el.offsetTop;
+  const bottom = top + el.offsetHeight;
+  if (top < list.scrollTop) list.scrollTop = top;
+  else if (bottom > list.scrollTop + list.clientHeight - hint) list.scrollTop = bottom - list.clientHeight + (bottom < list.scrollHeight ? hint : 0);
+};
 
 function SnagMark({ x, n }: { x: Snag; n: number }) {
   return x.open ? (
@@ -1853,13 +2039,14 @@ function SnagMark({ x, n }: { x: Snag; n: number }) {
 function SnagsTab({ s, on, p, cue }: { s: QualityState; on?: (a: QualityAction) => void; p: number; cue?: ScreenProps["cue"] }) {
   const sel = SNAGS.find((x) => x.id === s.pin);
   const list = s.snags === "open" ? OPEN_SNAGS : s.snags === "closed" ? CLOSED_SNAGS : SNAGS;
+  const more = list.length > SNAG_ROWS;
   const shot = sel ? SNAG_PHOTOS[sel.id] : undefined;
   return (
     <div className={st.split}>
       <section className={cx(kitStyles.card, st.planCard)} data-box="plan" style={{ ...rise(p, 0.04), ...ringFor(cue, "plan") }}>
         <div className={st.cardHead}>
           <span>
-            <h3 className={st.cardTitle}>Floor plan · {SNAGS.length} snags</h3>
+            <p className={st.cardTitle}>Floor plan · {SNAGS.length} snags</p>
             <span className={st.cardSub}>
               Snag walk {SNAG_WALK.date} by {SNAG_WALK.by} · handover {P103.endLabel}
             </span>
@@ -1946,11 +2133,20 @@ function SnagsTab({ s, on, p, cue }: { s: QualityState; on?: (a: QualityAction) 
         </section>
         <section className={cx(kitStyles.card, st.openSnags)} data-box="openSnags" style={{ ...rise(p, 0.1), ...ringFor(cue, "openSnags") }}>
           <div className={st.cardHead}>
-            <h3 className={st.cardTitle}>Snags</h3>
+            <p className={st.cardTitle}>Snags</p>
             <span className={st.chips} role={on ? "radiogroup" : undefined} aria-label={on ? "Show snags" : undefined}>
-              {SNAG_CHIPS.map((c) =>
+              {SNAG_CHIPS.map((c, i) =>
                 on ? (
-                  <button key={c.id} type="button" role="radio" aria-checked={s.snags === c.id} className={cx(st.fchip, s.snags === c.id && st.fchipOn)} onClick={() => on({ type: "snags", filter: c.id })}>
+                  <button
+                    key={c.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={s.snags === c.id}
+                    tabIndex={s.snags === c.id ? 0 : -1}
+                    className={cx(st.fchip, s.snags === c.id && st.fchipOn)}
+                    onClick={() => on({ type: "snags", filter: c.id })}
+                    onKeyDown={arrows(SNAG_FILTERS, i, (filter) => on({ type: "snags", filter }))}
+                  >
                     {c.label} <b>{c.n}</b>
                   </button>
                 ) : (
@@ -1961,11 +2157,13 @@ function SnagsTab({ s, on, p, cue }: { s: QualityState; on?: (a: QualityAction) 
               )}
             </span>
           </div>
-          <ul className={st.snagList}>
-            {list.map((x) => {
+          {/* keyed by the chip, so each list starts at its top; a list longer than the card scrolls under "More below" */}
+          <ul className={st.snagList} key={s.snags}>
+            {more && <li className={st.snagHead} aria-hidden />}
+            {list.map((x, i) => {
               const chosen = x.id === s.pin;
               return (
-                <li key={x.id}>
+                <li key={x.id} className={more && (i === 0 || i === list.length - 1) ? st.snagEnd : undefined} ref={on && chosen ? showRow : undefined}>
                   <Tap className={cx(st.snagRow, chosen && st.snagRowOn)} onClick={on ? () => on({ type: "pin", id: x.id }) : undefined} label={on ? `${x.id}: ${x.text}` : undefined} pressed={on ? chosen : undefined}>
                     <SnagMark x={x} n={SNAGS.indexOf(x) + 1} />
                     <span className={st.snagRowText}>
@@ -1978,6 +2176,14 @@ function SnagsTab({ s, on, p, cue }: { s: QualityState; on?: (a: QualityAction) 
                 </li>
               );
             })}
+            {more && (
+              <li className={st.snagMore} data-more aria-hidden>
+                <span>
+                  <ChevronDown strokeWidth={2.4} />
+                  More below
+                </span>
+              </li>
+            )}
           </ul>
         </section>
       </div>
@@ -2027,10 +2233,6 @@ export function QualityPage({ p = 1, s = QUALITY_DEFAULT, on, cue }: ScreenProps
           {s.tab === "safety" && <SafetyTab p={p} cue={cue} />}
           {s.tab === "drawings" && <DrawingsTab s={s} on={on} p={p} cue={cue} />}
           {snags && <SnagsTab s={s} on={on} p={p} cue={cue} />}
-          <Toast show={!!s.toast} style={s.tab === "quality" ? { bottom: u(80) } : undefined}>
-            <CircleCheck aria-hidden strokeWidth={2} />
-            {s.toast}
-          </Toast>
         </div>
       </Page>
     </>

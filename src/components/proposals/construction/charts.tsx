@@ -9,9 +9,12 @@
  * Every chart draws from the intro progress `p` (0 to 1): lines draw along their length, bars grow from the axis,
  * the donut and the gauge sweep; at p = 1 (print, the tour's rest, reduced motion) they are still. Deterministic
  * and server-safe. Colours: the kit's CHART (kit.tsx), each 4.5 or more on white, so white text on them passes.
+ * The two charts that clip their bars (StackedHBars, CostBreakdown's bar) take the clip's id from React's useId, one
+ * per drawn copy (art.tsx's useSvgId says why: the same chart is on the page in the viewer and on a print sheet).
  */
 import type { CSSProperties, ReactNode } from "react";
-import { addDays, dayMonth, easeOutCubic, hashSeed, parseDay, span } from "./format";
+import { useSvgId } from "./art";
+import { addDays, dayMonth, easeOutCubic, parseDay, span } from "./format";
 import { CHART, u } from "./kit";
 
 const LABEL = "#5B6270";
@@ -714,7 +717,7 @@ export function StackedHBars({
   const bw = w - labelW - valW;
   const h = rows.length * rowH;
   const grow = easeOutCubic(span(p, 0.1, 0.8));
-  const id = `sb${hashSeed(title).toString(36)}`;
+  const id = useSvgId("sb");
   const bh = 14;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} style={box(w, h)} role="img" aria-label={title}>
@@ -816,6 +819,7 @@ export type CostPart = { label: string; value: number; color?: string };
  * white on each tile big enough to hold them); `bar` draws one stacked bar with a two-column key under it.
  */
 export function CostBreakdown({ parts, w, h = 220, fmt, p = 1, title, mode = "tiles" }: { parts: readonly CostPart[]; w: number; h?: number; fmt: (n: number) => string; p?: number; title: string; mode?: "tiles" | "bar" }) {
+  const clipId = useSvgId("cb");
   const total = parts.reduce((a, b) => a + b.value, 0);
   const col = (i: number) => parts[i].color ?? CHART[i % CHART.length];
   const share = (v: number) => `${Math.round((100 * v) / total)}%`;
@@ -827,10 +831,10 @@ export function CostBreakdown({ parts, w, h = 220, fmt, p = 1, title, mode = "ti
     let x = 0;
     return (
       <svg viewBox={`0 0 ${w} ${hh}`} style={box(w, hh)} role="img" aria-label={title}>
-        <clipPath id={`cb${hashSeed(title).toString(36)}`}>
+        <clipPath id={clipId}>
           <rect x={0} y={0} width={r1(w * fade)} height={18} rx={5} />
         </clipPath>
-        <g clipPath={`url(#cb${hashSeed(title).toString(36)})`}>
+        <g clipPath={`url(#${clipId})`}>
           {parts.map((pt, i) => {
             const sw = (pt.value / total) * w;
             const el = <rect key={pt.label} x={r1(x)} y={0} width={r1(Math.max(0, sw - (i < parts.length - 1 ? 2 : 0)))} height={18} fill={col(i)} />;

@@ -1,11 +1,13 @@
 # Lintora (the construction ERP brief): build report
 
+> **Update, 11 Oct 2026 (late evening).** Lintora went live at 7:35 pm IST, and an independent review ran that evening on the founder's Mac. **Section 7 lists what the review found and fixed, and its final checks.** The branches and the steps to land the fixes are in `docs/PROPOSALS-STATUS-2026-10-11.md`. Lines below that the review corrected are marked "(corrected by the review)". Section 4's first three items are still the founder's open decisions.
+
 Written on 11 Oct 2026 by the cloud session that finished the build, on branch `claude/elegant-cori-gc85vl`. That branch is `claude/construction-erp` (tip `78391cb`) plus this session's commits, so `claude/construction-erp` can fast-forward to it. Nothing was merged into `main` or deployed.
 
 ## In short
 
 - **The page:** `/proposals/construction-erp-software`, the fourth open proposal, on Odanta's template like Tailora's.
-- **Sixteen interactive sample screens**, a viewer, sixteen print sheets, a hero, a 16-scene tour stage (75.36 s), and a 30-page PDF.
+- **Sixteen interactive sample screens**, a viewer, eight print sheets of two screens each (corrected by the review: this said sixteen sheets), a hero, a 16-scene tour stage (75.36 s), and a 30-page PDF (27 pages after the review's print fixes).
 - **The production build passes:** `VERCEL_ENV=production npm run build` ends "seo-lint: all checks passed".
 - **What this session did:** the plan's build fixes (`plan.md` §9, items 1 to 7), a new sample day, the missing stylesheet for the sales screens, a polish pass on every screen, the tour, the PDF and this report.
 - **Not done:** an independent review of the screens after their polish, and the film's voice and music (on the Mac). See section 6.
@@ -78,9 +80,10 @@ Written on 11 Oct 2026 by the cloud session that finished the build, on branch `
 
 ### The PDF
 
-- **The file:** `public/proposals/construction-erp-software.pdf`: 30 pages, A4, 3.9 MB, 101 links pointing at marketlube.in. It was printed from this branch's production build (`next start`).
+- **The file:** `public/proposals/construction-erp-software.pdf`: 30 pages, A4, 3.9 MB, 28 links, every same-site one pointing at marketlube.in (corrected by the review: this said 101, which is the number of links the script rewrote on the page, not the number in the PDF). It was printed from this branch's production build (`next start`).
 - **A temporary script copy:** the script launches Playwright's `channel: "chrome"`, and this container has no Google Chrome. So a temporary copy of the script was pointed at the bundled Chromium and deleted afterwards. `scripts/proposal-pdf.mjs` is unchanged.
 - **Reprint on the Mac** with Chrome (handoff §1.7) after any later change to the content.
+- **After the review:** reprinted on the Mac with Chrome, twice. It is now 27 pages, 3.2 MB, with 28 links and 92 bookmarks (section 7.3).
 - **Checked:** a contact sheet of all 30 pages and one screen-sheet page at full size. "Sample data" shows on each sheet, and nothing is cut at a page edge.
 
 ## 2. Checks (this branch, 11 Oct 2026)
@@ -131,8 +134,142 @@ These were all added beside the existing entries. Nothing of Odanta's or Tailora
 
 ## 6. Skipped or not done
 
-- **No independent review of the screens after their polish.** The budget ran low, so each builder's own pass was stopped on a time limit, and the fresh-eyes review and second fix round planned for every screen group were cancelled. Before release, open `/dev/proposal-tour?kit=construction&view=screens` and click through all 16 screens at 390, 768 and 1440 wide.
+- **No independent review of the screens after their polish (done since: section 7).** The budget ran low, so each builder's own pass was stopped on a time limit, and the fresh-eyes review and second fix round planned for every screen group were cancelled. Before release, open `/dev/proposal-tour?kit=construction&view=screens` and click through all 16 screens at 390, 768 and 1440 wide.
 - **The film:** the voice, the music, the recording and the encodes, on the Mac with SafarDesk's pipeline (handoff §1.6). Then add `lintoraTour` in `src/content/films.ts`.
 - **Re-read the outside facts at their sources** before release: `critic.md` §3, F1, F7, F8 and F12 first. Page fetches were blocked in the cloud.
 - **Each held post's "before its day" check** (Wave 7 in `docs/SEO-BLOG-PLAN.md`); CN8 needs a lawyer.
 - **Native speakers** for the Malayalam, Hindi and the other scripts on the screens. They are marked "translation to be checked".
+
+## 7. The independent review (11 Oct 2026, on the founder's Mac)
+
+Lintora was built by two cloud sessions and went live with no second look. On the evening of 11 Oct 2026 an independent review ran on the Mac, on the local branch `review/lintora`: the cloud tip `8c08092` plus the review's commits. Its final check ended at about 1:00 am on 12 Oct 2026. **Nothing was pushed, merged or deployed by the review.**
+
+**How it ran:**
+
+1. **Reviewers, read only.** The 16 screens in three groups at 390, 768 and 1440 wide, then the page, the PDF, the tour, the words and facts, the code, and the branches with Vercel's build logs.
+2. **Fixers,** one for each group of files, each checking its own fixes at the three widths.
+3. **A final check** of everything together, the builds and the PDF.
+
+Every look used one muted Chrome. Sizes were measured on the screen's own 1280 by 760 canvas (390 by 844 for the phone).
+
+### 7.1 What it found and fixed
+
+**The 16 screens**
+
+- **Today, Leads, Estimate, Schedule, Team boards and Ask Lintora:** 12 findings, all real.
+  - Notes ("toasts") covered rows and buttons and never went away. They now sit where nothing is under them and go after 5 seconds. On Estimate the approval bar itself answers.
+  - On a phone, a sheet or pop-up opened outside the part of the screen in view. It now slides into view and back.
+  - On a touch screen, a swipe that began on a lead card did not pan the screen. A swipe now pans or scrolls, and a short press lifts the card.
+  - The Today approval sheet takes the keyboard and closes on Escape. A board card moved with the arrow keys keeps the keyboard.
+  - Three boards (Finishing, Procurement, Design) had no due days, so their Calendar and Gantt views were empty. They have due days now.
+  - The boards' Gantt had day lines through its week labels, and long card names were cut in the List and Gantt views.
+  - After the roof bar moves, the painting bill's pop-up now shows its new day.
+  - 13 of the tour's camera boxes were off by up to 27 design pixels.
+- **Site report, Quality, Procurement, Subcontractors, Equipment and Workforce:** 26 findings, all real.
+  - Cut text: the RA-05 table's stepper and ticks, the PO card's last step, labour names in Malayalam, the wage slip on the phone (it now fits in all seven languages), the weather tile's time, the safety line, photo stamps.
+  - Cards that moved when a check was ticked, and lists that ran past their card.
+  - Three snag photos now show the wall they are about, and every machine's card is filled (the fleet's October hours).
+  - Figures typed into the screens now come from `data.ts` (the visa window, the fuel limit, cube ages, company names).
+  - Escape closes the payment advice and the wage sheet.
+- **Accounts, Automations, Site cameras and the Client portal:** all six Accounts tabs fit their panel; a long rule group scrolls with a fade; the weekly update shows the villa's own photos; a touch drag on before and after no longer swipes the viewer; the portal fits every tab in rupees and dirhams, and scrolls under its title where Malayalam runs longer.
+- **Links between screens:** a link from Today or Ask Lintora named a row, and the viewer dropped it ("Frame and slabs" opened Accounts on Bills). All 13 links now open the row they name.
+- **The sample data, one story:** the cement delivery (GRN-0612) on the site report and on Procurement; one set of times for the short delivery's photos; a Malayalam wage slip; the first quote dated so today's follow-up is day 7.
+
+**Print and the PDF**
+
+- The page draws each screen up to three times, with the same SVG ids. On paper two copies are hidden, so the sheets pointed at hidden definitions: avatars printed as squares and camera pictures lost their sky. Each drawn copy now has its own ids.
+- Soft shadows printed as grey bars and blocks in Apple's PDF viewer. In print every shadow is a hairline.
+- The cover card ran 1.6 mm past its panel, and the price panel was cut across two pages. Both fit now.
+- The screens on sheets 2 to 8 print 155 mm wide (126 before).
+- The PDF went from 30 pages to 27, with one page under 60% full (five before).
+
+**The page**
+
+- The sample screens put their own titles into the page's heading outline ("Good morning, Anil" was the page's first H2). Screen titles are plain paragraphs now.
+- The country table had an empty "More" column, because every Lintora guide is still held. The column shows only once a guide is public.
+- The hub's list printed each product's name twice ("Lintora: Lintora: ...").
+- Two held posts were linked from nowhere. The page's guide list names all ten.
+
+**The tour**
+
+- The "Sample data" and scene chips lay over a zoomed screen's own words. They sit on a clean band now.
+- The client's phone was taller than the frame. It stays whole.
+- The time-lapse shows as playing.
+
+**Facts**
+
+- Oman's e-invoicing dates were out of date. They are 1 April 2027 (yearly supplies above OMR 5 million) and 1 October 2027 (all others), from Tax Authority Decision 189/2026, read on 11 Oct 2026 in three reports of it.
+- Three facts in the held posts were corrected: the 2026 monsoon's first day in Kerala, Assam's share in the 2013 guest worker study, and Saudi Arabia's SMS hours.
+
+**Tests**
+
+- The kit test read only `data.ts`, so a fault in a screen file passed it. It now reads the screen files too: 30 cases, 23 before.
+
+**Branches and Vercel**
+
+- The status file told the reader to merge the cloud branch into `main`. That would have rolled back most of push 24b. It now says the opposite, with the reason.
+- The twelve failed Vercel builds of 11 Oct 2026 had five causes, all half-finished checkpoints, all fixed in the live tree. The list is in the status file, section 2.4.
+
+### 7.2 The final check
+
+**Looked at again, with the fixes in:**
+
+- each of the 16 screens at rest at 390, 768 and 1440 wide, then the states the fixes touched;
+- the page at the three widths, section by section;
+- the hero, 32 frames of the tour, and the eight print sheets as the PDF draws them (pages 9 to 16).
+
+**Measured again with the fixers' own scripts:**
+
+- no clipped, cut or outside text in any state checked;
+- every camera box of the 16 screens equals its place on the page;
+- 13 of 13 links open their row;
+- on a phone, every sheet and pop-up is whole in view;
+- no console error.
+
+**Five small leftovers found, and fixed** (commit `f1a19ad`):
+
+1. **Six screen titles were still in the PDF's bookmarks.** The earlier fix covered the kit's titles. Six card titles in the screens' own files were still `<h3>` ("Labour", "Work done", "Photos", the steel request, "Backhoe loader", the steel checklist). The page never served them, but the print sheets drew them, so the PDF listed them under "Sample screens". They are paragraphs now. A sheet or pop-up that opens on a click keeps its heading. The kit test checks all eight screen files for this.
+2. **Client portal:** the timeline's line was drawn over the lower edge of each dot, so on a phone the dots looked like ovals.
+3. **Team boards:** a done card's photo count was larger than its card number. It reads "3 photos", like the card beside it.
+4. **Automations:** "Template in Hindi and English and Malayalam" now reads "Hindi, English and Malayalam".
+5. **Snags plan:** pin 7's tick touched the K of "Kitchen".
+
+### 7.3 Checks on the final tree (12 Oct 2026, about 1:00 am)
+
+Run on a clean copy of the commit each time (`git archive`), on the Mac (Node 22.15.1).
+
+| Check | `review/lintora` alone (`0343060`) | Merged with `redesign/midnight` (`c1f5a3d`) |
+|---|---|---|
+| `npm ci --dry-run` | the lockfile and `package.json` agree | same files |
+| `node scripts/validate-posts.mjs` | pass (14 posts held at 2099-01-01) | pass |
+| `node scripts/check-dashes.mjs` | pass, 715 files | pass, 717 files |
+| `npx tsc --noEmit -p .` | pass | pass |
+| `npm test` | 261 pass, 0 fail, 1 skipped | 262 pass, 0 fail, 1 skipped |
+| `VERCEL_ENV=production npm run build` | pass, ends "seo-lint: all checks passed" | pass, ends "seo-lint: all checks passed" |
+| `VERCEL_ENV=preview npm run build` | pass (run on `f1a19ad`, the same tree but for the PDF file) | not run |
+
+- **The merged tree is the one that ships.** `redesign/midnight` is the live branch, and it has moved since the review began: Odanta's narrated tour went live at 12:12 am on 12 Oct 2026 (`172f013`). The merge is still clean.
+- **`npm ci` itself was not run.** The copies used the worktree's own `node_modules`; the dry run shows the lockfile is in step.
+- **seo-lint, production:** 213 pages; Lintora's page is 930 KB of HTML (the warning starts at 1,000 KB); the proposal family overlap is 8.4% with Tailora and 5.7% with Odanta (the limit is 20%); 42 pages and posts agree with 45 prices.
+- **The page as served:** title 54 characters, description 154, one H1, 21 H2, indexable, canonical on marketlube.in, a Service and a BreadcrumbList in its JSON-LD.
+
+**The PDF, reprinted** (commit `0343060`):
+
+- 27 A4 pages, 3.2 MB, printed with Chrome 154 by `scripts/proposal-pdf.mjs` from `next start` of the merged tree's production build.
+- It is printed from the merged tree, not the review branch alone, because the live branch has shared print rules that the review branch does not.
+- 28 links: 23 to marketlube.in, 3 to WhatsApp, the phone and the email.
+- 92 bookmarks (98 before: the six screen titles are gone).
+- All 27 pages were looked at as images drawn by Apple's PDF renderer. "Sample data" is on each of the 8 sheets, and nothing is cut at a page edge.
+
+### 7.4 Known and left as it is
+
+- **The founder's decisions** in section 4 (items 1 to 3) and section 5. The review did not change them.
+- **At 768 wide** the laptop and tablet screens are a small picture (text about 5 px), as on Odanta's and Tailora's viewer. A phone pans the screen at a readable size.
+- **"Opening ..." notes** on Today and Ask Lintora sit bottom centre for the 0.65 seconds before the viewer changes screen.
+- **The boards' amber box** ("Conduits are not done yet") covers the foot of one card while it is open. It has a Close button.
+- **With reduced motion** a note does not fade. It stays until the next action.
+- **Sheets** set `aria-modal` but do not trap the Tab key. Escape, Close and the return of focus all work.
+- **On a phone** the schedule's roof bar is too small to drag well with a finger. A tap makes the move.
+- **The weekly update's three photos** are drawn as rooms on Ask Lintora and as the house from outside on the portal and the WhatsApp preview.
+- **PDF page 22** (the timeline) is half empty, because the price panel is kept whole on page 23.
+- **The film, the held posts' checks and the native speakers:** section 6, unchanged.

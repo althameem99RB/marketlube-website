@@ -109,6 +109,18 @@ button.chipOn:hover {
   width: calc(var(--cku) * 14);
   height: calc(var(--cku) * 14);
 }
+/* a finger holds a card before it drags (touch screens); a mouse drags it at once */
+.hintTouch {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .hintMouse {
+    display: none;
+  }
+  .hintTouch {
+    display: inline;
+  }
+}
 
 /* the pipeline: six stages */
 .board {
@@ -187,12 +199,14 @@ button.chipOn:hover {
   line-height: 1;
 }
 
-/* a lead card */
+/* a lead card (a finger pans and scrolls across it; it lifts after a short press: screens-sales.tsx startDrag) */
 .lc {
   gap: 0;
   padding: calc(var(--cku) * 8) calc(var(--cku) * 9) calc(var(--cku) * 7) calc(var(--cku) * 10);
   user-select: none;
-  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-x pan-y;
 }
 button.lc {
   cursor: grab;
@@ -707,6 +721,39 @@ button.finishOn:hover {
   height: calc(var(--cku) * 14);
   color: var(--ink-3);
   flex: none;
+}
+
+/*
+ * What the last move did (the kit's toast, placed here): at the foot of the lead's card, under the requirement
+ * sheet and the plot pin, where it covers nothing. In the viewer it goes by itself (noteLive); the animation's end
+ * also drops it from the state.
+ */
+.leads .note {
+  left: calc(var(--cku) * 16);
+  bottom: calc(var(--cku) * 12);
+  padding: calc(var(--cku) * 8) calc(var(--cku) * 13) calc(var(--cku) * 8) calc(var(--cku) * 11);
+  transform: none;
+  transition: none;
+}
+.leads .noteLive {
+  animation: noteLife 5200ms ease both;
+}
+@keyframes noteLife {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--cku) * 8));
+  }
+  5% {
+    opacity: 1;
+    transform: none;
+  }
+  93% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 /* ———————————————— the sheets (over the page) ———————————————— */
@@ -1542,6 +1589,24 @@ button.stopOn:hover i {
   text-overflow: ellipsis;
 }
 
+/* Send and Save as v3 answer in the bar itself: a tint that fades as the words change */
+.apprSent {
+  animation: apprSent 1600ms ease-out both;
+}
+.apprSaved {
+  animation: apprSaved 1600ms ease-out both;
+}
+@keyframes apprSent {
+  from {
+    background-color: var(--green-t);
+  }
+}
+@keyframes apprSaved {
+  from {
+    background-color: var(--amber-t);
+  }
+}
+
 /* the rate analysis drawer (over the side column) */
 .rateSheet {
   width: calc(var(--cku) * 508);
@@ -1588,4 +1653,17 @@ button.stopOn:hover i {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #1b3f8f;
+}
+
+/* ———————————————— on paper (the proposal's PDF) ———————————————— */
+
+/* a soft shadow prints as a grey block in Apple's PDF viewer (it drew one behind Sameer T.'s card): on paper the two
+   marked lead cards keep their edge and their outline only (the review's last pass, with kit.module.css) */
+@media print {
+  .lcFresh {
+    box-shadow: inset calc(var(--cku) * 3) 0 0 var(--blueprint), 0 0 0 var(--hair) var(--line);
+  }
+  .lcSameer {
+    box-shadow: 0 0 0 calc(var(--cku) * 1.5) var(--blueprint);
+  }
 }

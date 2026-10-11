@@ -4,6 +4,8 @@ Written on 11 Oct 2026 by a cloud session on branch `claude/construction-erp`. I
 
 Every fact here comes from this repo's files and its git history, read on 11 Oct 2026. Nothing here was merged, pushed to `main` or deployed.
 
+> **Update, late on 11 Oct 2026 (Lintora's independent review).** This is now out of date in one way that matters. The three open proposals went live at 7:35 pm IST (deploy `885917d`), merged with push 24b on the Mac. **Do not merge any cloud branch into `main`:** section 5 says why, and what to do now. The current state is in `docs/PROPOSALS-STATUS-2026-10-11.md`.
+
 ## How to use this file
 
 1. Read section 1 once. It explains how an open proposal is put together on marketlube.in.
@@ -22,6 +24,8 @@ Every fact here comes from this repo's files and its git history, read on 11 Oct
 | On the Mac only | | | The live Odanta work. The build manifest (§1.3) names branch `feat/dental` in the worktree `.claude/worktrees/dental`. Check with `git branch` on the Mac |
 
 So the chain is: `main`, then the Odanta snapshot, then Tailora, then the construction ERP. Each cloud branch carries the one before it.
+
+**The chain is history now.** `main` moved on (`5459764`), and the snapshot under the chain was taken before push 24b, so the chain lacks it. All further work merges into `redesign/midnight` on the Mac.
 
 ### House rules every proposal keeps
 
@@ -99,6 +103,7 @@ All in `src/app/proposals/`:
 - The voice, the music, the recording and the encodes are done on the Mac, with SafarDesk's pipeline (build manifest §6.M).
 - The film then goes into `src/content/films.ts` under the content's `tour.filmId`. That one entry turns on the page's tour section, its VideoObject and its video sitemap entry.
 - A new kit adds one `kit === "<name>"` branch in `src/app/dev/proposal-tour/page.tsx`.
+- **Update, 11 Oct 2026 (the live tree):** each kit now has its own stage route, `/dev/dental-tour`, `/dev/pets-tour` and `/dev/construction-tour`, and `/dev/proposal-tour?kit=<name>` redirects there with its other parameters. One page that imported several kits put every kit's CSS into a chunk that every proposal page loaded. A new kit adds its own route, never a branch in the shared page.
 
 ### 1.7 The PDF
 
@@ -468,6 +473,8 @@ Still open:
 - the film on the Mac;
 - the release steps (item 11).
 
+**Status (update, late on 11 Oct 2026): live, and reviewed.** Lintora went live at 7:35 pm IST with Odanta and Tailora (deploy `885917d`). The founder chose to go live without the name's register search and without a noindex. An independent review ran that evening: its fixes are on the Mac's local branch `review/lintora` and land as section 5 says. `docs/PROPOSALS-STATUS-2026-10-11.md` §4.3 lists what the review changed, and §6 what is still open; `docs/research/construction-2026-10-11/BUILD-REPORT.md` §7 has the full account and the final checks.
+
 **Read the build report first.** The text below is the state when the first session paused.
 
 **Status then: part built, paused on 11 Oct 2026 when the cloud session's credits ran low.** Everything made is committed and pushed. Nothing is merged or deployed. This section says what exists, what is left, and how to finish it.
@@ -558,29 +565,39 @@ Not started: the tour (`ConstructionTour.tsx`, `ConstructionTourStage.tsx`, `tou
 
 ### 4.6 How to continue in VS Code
 
+**Update, 11 Oct 2026:** work on the Mac's `redesign/midnight` (or a branch cut from it), never on `claude/construction-erp`, which lacks push 24b and the review's fixes.
+
 ```bash
-git fetch origin
-git checkout claude/construction-erp
+git switch redesign/midnight      # on the Mac
 npm ci
 npm run dev            # then open the dev routes below
 ```
 
 - `/dev/construction-kit`: the kit gallery.
-- `/dev/cx-<group>`: each screen group's preview (owner, sales, projects, site, client, supply, resources, finance), where it exists.
-- `/dev/proposal-tour?kit=construction&view=screens` (and `view=print`, `view=hero`): the viewer, print and hero.
-- `/proposals/construction-erp-software`: the page (once everything compiles).
+- `/dev/construction-tour?view=screens` (and `view=print`, `view=hero`, `record=1`): the viewer, the print sheets, the hero and the tour's recording stage. `/dev/proposal-tour?kit=construction` redirects there.
+- `/proposals/construction-erp-software`: the page.
+- The temporary `/dev/cx-<group>` routes are deleted.
 
 A good first prompt for Claude Code: "Read docs/HANDOFF-PROPOSALS.md section 4 and docs/research/construction-2026-10-11/plan.md, then finish Lintora in the order of section 4.3, checking each screen at 390, 768 and 1440 wide."
 
 ---
 
-## 5. Merge order and checks
+## 5. Merging and checks
 
-### 5.1 The order
+### 5.1 What changed on 11 Oct 2026
 
-1. **Odanta** first. The live branch is on the Mac. Finish its reviews, fixes and film there, and release it as build manifest §10 (item 9) says.
-2. **Tailora** second. Its page links Odanta's page (W12), and its tests expect Odanta in the registry.
-3. **The construction ERP** third. Its branch starts from Tailora's tip (`2010eb7`).
+This section first said: merge Odanta, then Tailora's cloud branch, then the construction ERP's cloud branch, each into `main`. **Do not do that now.**
+
+- The three proposals are live (`885917d`, 7:35 pm IST). The release was made on the Mac: the cloud work was merged with `redesign/midnight`, which holds push 24b, and deployed as one snapshot commit.
+- The four GitHub branches `odanta-base`, `claude/wagly-pet-software`, `claude/construction-erp` and `claude/elegant-cori-gc85vl` sit on a snapshot taken before push 24b. Their work is already in the live tree.
+- A trial merge of `claude/elegant-cori-gc85vl` into today's `main` showed only 3 conflicts, all in documents, yet the merged tree changed 74 files and deleted 2. Sixty-eight of them went back to their content from before push 24b (the header, the footer, the FAQ fold, the services pages, `gates.ts`; `held-links.ts` and `LocalProof.tsx` were deleted). It would look like a safe merge and would roll the live site back.
+
+**The rule now:**
+
+1. All work merges into `redesign/midnight` on the Mac. A new branch is cut from it. A new cloud session starts from `main`.
+2. Never `git merge` or `git push` one of the four cloud branches into `main`. Ask the founder whether to delete them on GitHub.
+3. Deploy only with `scripts/agent-tools/deploy-git.sh` (one snapshot commit in the founder's name). The script's own note says Vercel builds only commits whose author is linked to its account. `odanta-base` was never built (0 ms, no log), most likely for that reason: its author is the Mac's own git name. The commit itself builds cleanly on the Mac.
+4. After a deploy, check with `vercel ls` that a build ran and is Ready.
 
 ### 5.2 The checks for every branch
 
@@ -597,78 +614,28 @@ VERCEL_ENV=production npm run build
 
 The last command must end with the line `seo-lint: all checks passed`. Any `fail` line above it stops the release.
 
-### 5.3 Odanta
+Run the build in a clean copy of the commit (`git archive <commit> | tar -x -C <folder>`, then copy `node_modules` in). The type check alone is not enough: a missing `.module.css` file passes `tsc` and fails only in `next build`. That is how four cloud checkpoints failed on Vercel (`sales.module.css`).
 
-On the Mac, on the live Odanta branch:
+Vercel builds on Node 24. The Mac runs Node 22.15.1 and the repo pins no version. Both pass today.
 
-```sh
-git status
-git log --oneline -5
-# then the six checks of 5.2
-```
+### 5.3 Landing a review's fixes (Lintora's, then Tailora's)
 
-Then release it as the build manifest says (§10, item 9): the production build, the deploy, the live audit with `scripts/agent-tools/cutover-check.sh`, and IndexNow for the page, `/pricing` and the posts.
-
-The manifest's release step also merges `redesign/midnight` into the Odanta branch first, once push 24b is live. `origin/main` now ends at push 24b (`7cb0bd5`), which says it was "Merged with the live branch".
-
-### 5.4 Tailora
-
-Tailora's branch carries the snapshot `58b86f9` under its own 8 commits. The snapshot holds an older copy of Odanta's files. So first check whether the branch you merge into already holds that snapshot:
+Lintora's review fixes are on the Mac's local branch `review/lintora`. It is the cloud tip `8c08092` plus the review's commits, and `8c08092` is already inside `redesign/midnight`, so this is a plain merge:
 
 ```sh
-git fetch origin
-git switch main                     # or the branch that now holds the released Odanta
-git switch -c release/tailora       # a name for example only
-git merge-base --is-ancestor 58b86f9 HEAD && echo "has the snapshot" || echo "no snapshot"
+git switch redesign/midnight
+git merge --no-ff review/lintora
 ```
 
-- **"has the snapshot":** a plain merge is safe.
+- A trial merge on 12 Oct 2026, after the review's final check, was clean (`redesign/midnight` at `c1f5a3d` with `review/lintora` at `0343060`): no conflict, and only Lintora's files, the hub page and one part of `OpenSections.tsx` changed. A clean copy of that merged tree passed every check of 5.2, the production build among them.
+- Then run the six checks of 5.2 on the merged tree, deploy, and check the build.
+- Lintora's PDF was reprinted by the review from a production build of that merged tree (27 pages). Reprint it again only if the page changes after the merge.
 
-  ```sh
-  git merge --no-ff origin/claude/wagly-pet-software
-  ```
+Tailora has not had its independent review yet. Cut its review branch from `redesign/midnight`. Its PDF was printed in the cloud and shows grey bars between cards in Apple's Preview, as Lintora's did: reprint it on the Mac with Chrome.
 
-- **"no snapshot":** this is likely if the Mac's Odanta branch grew on its own. A plain merge would bring the snapshot's older Odanta files in as changes. Take only Tailora's 8 commits (`ca5e87b` to `2010eb7`) instead:
+### 5.4 Shared files
 
-  ```sh
-  git cherry-pick 58b86f9..origin/claude/wagly-pet-software
-  ```
-
-**Conflicts.** They can only come in the 14 shared files of section 3.6. For each one, keep the live Odanta lines, then add Tailora's parts beside them. Then:
-
-- check the counts the tests expect: three proposals, Tailora first, and the hub indexable in `scripts/proposals.test.mjs`; 21 + 7 + 7 price rows and 5 + 7 + 7 dinar rows in `scripts/it-services.test.mjs`;
-- add any new Odanta tests the Mac wrote, as they are.
-
-After the merge:
-
-1. Run the six checks of 5.2.
-2. In the build's seo-lint notes, read the proposal-family and pets-cluster lines. Against the snapshot, Odanta and Tailora overlapped 11.1%, and Odanta's fixes can change that. The limit is 20%.
-3. Re-print Tailora's PDF from the final build with the real script. Start the production server (`npm run start`) in a second terminal, then run:
-
-   ```sh
-   node scripts/proposal-pdf.mjs pet-care-management-software
-   ```
-
-   Commit the new PDF, then build again (section 1.7).
-
-4. Work through section 3.9 before Tailora goes public.
-
-### 5.5 The construction ERP
-
-Do this when that build ends and section 4 is filled. It works the same way as Tailora, one step later in the chain:
-
-```sh
-git fetch origin
-git merge-base --is-ancestor 2010eb7 HEAD && echo "has Tailora's commits" || echo "Tailora was cherry-picked"
-# has Tailora's commits:
-git merge --no-ff origin/claude/construction-erp
-# Tailora was cherry-picked:
-git cherry-pick 2010eb7..origin/claude/construction-erp
-```
-
-- **The shared files:** section 4 will list the ones it touched.
-- **The counts:** the registry will hold four proposals, so the registry test and the price-row counts change again.
-- **Then:** run the six checks of 5.2.
+A merge can only conflict in the shared files (section 3.6 and section 4.4). For each one, keep every proposal's own lines and add the new part beside them. The registry test expects four proposals.
 
 ### 5.6 After each release
 

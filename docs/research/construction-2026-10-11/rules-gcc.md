@@ -34,7 +34,7 @@ Source IDs (G01 and so on) point to the source log in §16, which gives the publ
 ## The facts the planner most needs
 
 1. **VAT:** UAE 5%, Saudi Arabia 15%, Oman 5%, Bahrain 10%; none in force in Qatar and Kuwait as far as these sources go (§1.1, §2.1, §3.1, §4.1, §5.1, §6.1).
-2. **E-invoicing is coming in four countries, on different clocks.** UAE: business and government invoices only; revenue of AED 50 million or more goes live on 1 Jan 2027, with a provider that had to be appointed by 30 Oct 2026 (a deadline that will have passed by release, so pages and posts say it in the past); everyone else appoints one by 31 Mar 2027 and goes live on 1 Jul 2027; each e-invoice within 14 days; stored in the UAE (§1.2). Saudi Arabia, in the site's own words: "Saudi Arabia: tax invoices must be in Arabic, and VAT-registered businesses whose VAT-subject revenue passed SAR 187,500 in any year from 2022 to 2025 must connect to ZATCA's Fatoora platform by 1 February 2027 (ZATCA, read 9 Oct 2026)" (§2.2). Oman: Fawtara in phases from Aug 2026, Feb 2027 and Aug 2027 [search extract] (§5.2). Bahrain: no date (§6.1). Qatar: a draft law only (§3.1). Kuwait: nothing (§4.1). **[Name] hands invoices to the company's own accredited provider or Fatoora solution; it never claims its own engine.**
+2. **E-invoicing is coming in four countries, on different clocks.** UAE: business and government invoices only; revenue of AED 50 million or more goes live on 1 Jan 2027, with a provider that had to be appointed by 30 Oct 2026 (a deadline that will have passed by release, so pages and posts say it in the past); everyone else appoints one by 31 Mar 2027 and goes live on 1 Jul 2027; each e-invoice within 14 days; stored in the UAE (§1.2). Saudi Arabia, in the site's own words: "Saudi Arabia: tax invoices must be in Arabic, and VAT-registered businesses whose VAT-subject revenue passed SAR 187,500 in any year from 2022 to 2025 must connect to ZATCA's Fatoora platform by 1 February 2027 (ZATCA, read 9 Oct 2026)" (§2.2). Oman: Fawtara from 1 Apr 2027 for yearly supplies above OMR 5 million and from 1 Oct 2027 for all others (Tax Authority Decision 189/2026; corrected by the review on 11 Oct 2026, the four phases from Aug 2026 were replaced) (§5.2). Bahrain: no date (§6.1). Qatar: a draft law only (§3.1). Kuwait: nothing (§4.1). **[Name] hands invoices to the company's own accredited provider or Fatoora solution; it never claims its own engine.**
 3. **Arabic on tax invoices:** required in Saudi Arabia (§2.1); Kuwait's consumer law asks for invoices "written in Arabic" [search extract] (§4.2); the UAE Ministry of Finance says "some local Emirates might require invoices in Arabic" (§1.2). So every Gulf invoice template is bilingual by default [ours].
 4. **Wages go through a wage protection system in all six countries, and 2026 changed four of them:** UAE wages due by the 1st of the next month and 85% paid on time, from 1 Jun 2026 (§1.3); Qatar wages due on the 1st, through WPS within seven days, from 8 Sep 2026 (§3.3); Kuwait's new KWPS from late Sep 2026 (§4.3); Bahrain's LMRA WPS mandatory from Feb 2026 (§6.2). Oman: 90% of workers through WPS from Nov 2025 wages (§5.3). Saudi Arabia: Mudad, with a 30-day upload window since 1 Mar 2025 (§2.3). All [search extract].
 5. **Summer midday bans (2026 seasons, now over):** UAE 12:30 to 3:00 pm, 15 Jun to 15 Sep; Saudi Arabia 12:00 noon to 3:00 pm, 15 Jun to 15 Sep; Qatar 10:00 am to 3:30 pm, 1 Jun to 15 Sep; Kuwait 11:00 am to 4:00 pm, 1 Jun to 31 Aug; Oman 12:30 to 3:30 pm, 1 Jun to 31 Aug; Bahrain 12:00 noon to 4:00 pm, dates to verify. All [search extract]. Attendance, the daily progress report and team boards must stop outdoor work in the window (§7).
@@ -43,7 +43,7 @@ Source IDs (G01 and so on) point to the source log in §16, which gives the publ
 8. **Data laws:** UAE PDPL (Federal Decree-Law 45 of 2021), whose executive regulations were "yet to be issued" in March 2026; Saudi PDPL, with draft changes (consultation to 5 Nov 2026) that would make companies store personal data in the Kingdom; Qatar Law 13 of 2016; Bahrain Law 30 of 2018; Oman Royal Decree 6/2022, fully enforceable since 5 Feb 2026; Kuwait has no general law, only CITRA's regulation for telecom licensees (§10).
 9. **Live CCTV for clients:** Saudi Arabia bans transferring or publishing security camera recordings without approval (fine SR 20,000) and cameras in changing rooms and toilets (SR 10,000) [search extract], so **client live view on Saudi sites stays off until the company's lawyer confirms it**. Dubai keeps recordings at least 31 days under SIRA's rules [search extract]. Audio is off everywhere (§11).
 10. **Contract money:** retention is set by the contract, typically 5 to 10%, with no Saudi duty to ring-fence it [search extract]; VAT timing differs: UAE retention is taxed at the earliest of payment, the invoice for it, or 12 months after certified completion [search extract, 2018 source]; in Saudi Arabia VAT falls due when an approved completion certificate covers a phase [search extract] (§12).
-11. **Marketing:** UAE calls 9 am to 6 pm, no Do Not Call Register numbers, an unanswered person at most once a day and twice a week [primary]; UAE marketing SMS 7 am to 9 pm [primary, extract]; Saudi Arabia: prior consent, and no marketing SMS 8 pm to 8 am [secondary]; Kuwait 7 am to 10 pm [secondary]; Qatar prior consent [secondary]; Bahrain stops within 10 working days of an objection [primary] (§13).
+11. **Marketing:** UAE calls 9 am to 6 pm, no Do Not Call Register numbers, an unanswered person at most once a day and twice a week [primary]; UAE marketing SMS 7 am to 9 pm [primary, extract]; Saudi Arabia: prior consent, and no promotional SMS 10 pm to 9 am, or 1 am to 12 noon in Ramadan [secondary; corrected by the review on 11 Oct 2026, it read "8 pm to 8 am"]; Kuwait 7 am to 10 pm [secondary]; Qatar prior consent [secondary]; Bahrain stops within 10 working days of an objection [primary] (§13).
 12. **Contractor licences:** Saudi Arabia needs Saudi Contractors Authority membership through Muqawil, SAR 750 to 10,000 a year by size [search extract]. The Dubai, Abu Dhabi, Qatar, Kuwait, Oman and Bahrain licensing and grading bodies were not in any repo source [verify] (§1.9, §2.9 and each country).
 
 ---
@@ -55,7 +55,7 @@ Source IDs (G01 and so on) point to the source log in §16, which gives the publ
 | Need | UAE | Saudi Arabia | Qatar | Kuwait | Oman | Bahrain |
 |---|---|---|---|---|---|---|
 | VAT on bills (AC-19, Gulf core) | 5% | 15% | None in force | None | 5% | 10% |
-| E-invoicing (AC-25, quoted) | B2B and B2G; AED 50m+ live 1 Jan 2027, rest 1 Jul 2027 | Fatoora Phase 2 waves; Wave 25 (above SAR 187,500) by 1 Feb 2027 | Draft law (Cabinet, 6 May 2026) | None | Fawtara: Aug 2026, Feb 2027, Aug 2027 | No date |
+| E-invoicing (AC-25, quoted) | B2B and B2G; AED 50m+ live 1 Jan 2027, rest 1 Jul 2027 | Fatoora Phase 2 waves; Wave 25 (above SAR 187,500) by 1 Feb 2027 | Draft law (Cabinet, 6 May 2026) | None | Fawtara: 1 Apr 2027 (supplies above OMR 5m), 1 Oct 2027 (others) | No date |
 | Arabic on tax invoices (AC-19: the Gulf core's bilingual invoice) | "Some local Emirates might require" | Yes (VAT IR Art. 53) | Arabic language law covers documents [verify scope] | Consumer law: Arabic [verify for B2B] | [verify] | [verify] |
 | Salary file (HR-16, Gulf payroll pack) | WPS through MOHRE; due by the 1st; 85% on time | Mudad; 30-day upload window; GOSI | WPS; due the 1st, transfer within 7 days | KWPS (Central Bank, late Sep 2026); PAM | WPS for 90% of workers | All salaries through LMRA's WPS portal |
 | End of service | 21 days a year (first 5), then 30; cap 2 years | [verify] | [verify] | [verify] | [verify] | [verify] |
@@ -64,7 +64,7 @@ Source IDs (G01 and so on) point to the source log in §16, which gives the publ
 | Data law (client, worker, camera data) | PDPL 45/2021; DIFC and ADGM have their own | PDPL (SDAIA); draft: store in the Kingdom | PDPPL 13/2016 | No general law; CITRA rule for licensees | PDPL RD 6/2022, enforceable 5 Feb 2026 | PDPL 30/2018 |
 | CCTV (CV) | Dubai SIRA: keep 31 days at least; Abu Dhabi [verify] | Camera law: no sharing without approval; banned places | [verify] | [verify] | Not found | Not found |
 | Contractor licence (AD, SG) | [verify] | SCA membership (Muqawil) | [verify] | [verify] | [verify] | [verify] |
-| Marketing (WA, LD) | Calls 9 am to 6 pm; DNCR; SMS 7 am to 9 pm | Prior consent; no SMS 8 pm to 8 am | Prior consent | 7 am to 10 pm | Not confirmed | Stop within 10 working days |
+| Marketing (WA, LD) | Calls 9 am to 6 pm; DNCR; SMS 7 am to 9 pm | Prior consent; no promotional SMS 10 pm to 9 am | Prior consent | 7 am to 10 pm | Not confirmed | Stop within 10 working days |
 | Currency (AC-20, Gulf core) | AED, 2 decimals | SAR, 2 | QAR, 2 | KWD, 3 | OMR, 3 | BHD, 3 |
 
 ---
@@ -244,7 +244,8 @@ Reused from facts-AI §2.1 (read 9 Oct 2026) and the site's published posts, whi
 
 ### 2.12 Marketing messages
 
-- Promotional SMS: sender IDs ending "-AD", no marketing messages 8 pm to 8 am, registration with an Arabic delegation letter [secondary, SMS providers, via Odanta rules §3]. No CST rule on marketing or automated calls was found [verify].
+- Promotional SMS: sender IDs ending "-AD", registration with an Arabic delegation letter [secondary, SMS providers, via Odanta rules §3]. No CST rule on marketing or automated calls was found [verify].
+- **Hours, corrected by the review on 11 Oct 2026.** This line read "no marketing messages 8 pm to 8 am". The telecom regulator, the CST, adopted its Regulations for Curbing SPAM Messages and Calls by Decision 493/1444 of 17 Oct 2022 (cst.gov.sa, decision page read 11 Oct 2026; the regulation's own PDF did not open). Taqnyat, a Saudi SMS provider, lists a sender's duties under it: no promotional or awareness messages from 10 pm to 9 am, and from 1 am to 12 noon in Ramadan, Saudi time (its compliance PDF, read 11 Oct 2026). Twilio's Saudi guideline is tighter: promotional messages only from 9 am to 8 pm (read 11 Oct 2026). So the default quiet hours (9 pm to 8 am) are not enough in Saudi Arabia: a promotion must also wait until 9 am, and a country's own window has to override the default [secondary; read the CST's text before any Saudi go-live].
 
 ---
 
@@ -350,7 +351,8 @@ Reused from facts-AI §2.1 (read 9 Oct 2026) and the site's published posts, whi
 
 ### 5.2 E-invoicing (Fawtara)
 
-- Four phases: Phase 1 from August 2026, about 100 large VAT-registered companies chosen by the Oman Tax Authority; Phase 2 from February 2027, all large VAT-registered companies; Phase 3 from August 2027, all other VAT-registered taxpayers including SMEs; Phase 4, government, date to be announced (VATupdate, 27 Jul 2026, citing the OTA's FAQ; KPMG, Oct 2025, G70) [search extract, read 8 Oct 2026; not read on the OTA's site]. The OTA's Fawtara portal exists (fawtara.taxoman.gov.om, G70).
+- **Two dates, set by Tax Authority Decision 189/2026** (Official Gazette No. 1660 of 9 Aug 2026), which amends the VAT Executive Regulations: e-invoicing is mandatory from **1 April 2027** for taxable persons whose yearly supplies exceed OMR 5 million, and from **1 October 2027** for those whose supplies do not. Invoices go in XML through a provider the Oman Tax Authority accredits; a paper or PDF invoice will not count. About 100 companies were chosen for a voluntary pilot from the end of August 2026, and the authority's workshop of 11 Aug 2026 said pilot firms face no e-invoicing penalties until 31 March 2027. Read on 11 Oct 2026: Oman Observer, "Oman mandates electronic tax invoices from April 2027" (9 Aug 2026); KPMG Tax News Flash (13 Aug 2026); Comarch (20 Aug 2026); Sovos (13 Aug 2026). The Gazette's own text was not opened [secondary, four sources agree].
+- **Replaced on 11 Oct 2026 by the review.** This section said: four phases, Phase 1 from August 2026 (about 100 large companies), Phase 2 from February 2027, Phase 3 from August 2027, Phase 4 for government (VATupdate, 27 Jul 2026, citing the OTA's FAQ; KPMG, Oct 2025, G70). That plan predates the decision. The page's Oman row and the Gulf cost post (CN10) were corrected the same day. The OTA's Fawtara portal exists (fawtara.taxoman.gov.om, G70).
 
 **[Name] must:** the same "hand to the provider" design as the UAE and Saudi Arabia, quoted as they are (AC-25); OMR with three decimals (Gulf core).
 
@@ -540,7 +542,7 @@ Reused, not redone. The site already publishes the UAE call rules in `src/conten
 | Country | Calls | SMS and WhatsApp marketing | Source |
 |---|---|---|---|
 | UAE | 9 am to 6 pm; company local numbers; no DNCR numbers; ask before marketing on automated calls; announce recording; no call after a "no"; unanswered at most once a day, twice a week | 7 am to 9 pm; consent | G22, G23, G24 |
-| Saudi Arabia | No call rule found [verify] | Prior verifiable consent; easy stop; sender named; "-AD" senders; not 8 pm to 8 am [secondary] | G38, Odanta rules §3 |
+| Saudi Arabia | No call rule found [verify] | Prior verifiable consent; easy stop; sender named; "-AD" senders; not 10 pm to 9 am, nor 1 am to 12 noon in Ramadan [secondary, §2] | G38, Odanta rules §3, Taqnyat and Twilio (read 11 Oct 2026) |
 | Qatar | No call rule found | Prior consent (Art. 22) | G55 |
 | Kuwait | No call rule found | 7 am to 10 pm; do-not-spam lists (telecom licensees) | G61 |
 | Oman | No call rule found | Not confirmed | |
@@ -569,7 +571,7 @@ Rows with [verify] stay off until the rule is read at source, whatever their tag
 | VAT due at the certified phase; advance and retention on the e-invoice | Saudi Arabia | G34 [verify with ZATCA] | Invoice raised on certification; advance and retention lines | Core |
 | E-invoicing: B2B and B2G; dates; 14 days; stored in the UAE | UAE | G01 to G07 | Hand to the company's accredited provider; receive supplier e-invoices; day-10 warning; UAE hosting | Quoted (AC-25; UAE hosting AD-11) |
 | Fatoora Phase 2; Wave 25 by 1 Feb 2027; 24-hour reporting; QR | Saudi Arabia | G30, G31, `SAR_EINVOICE_NOTE` | Hand to the company's Fatoora solution; store status, UUID, QR; credit notes, never edits | Quoted (AC-25) |
-| Fawtara phases | Oman | G70 [verify on OTA] | Same provider design, off until the company's phase | Quoted (AC-25) |
+| Fawtara dates (1 Apr 2027 above OMR 5m of yearly supplies; 1 Oct 2027 others) | Oman | Decision 189/2026, §5.2 [the Gazette not opened] | Same provider design, off until the company's date | Quoted (AC-25) |
 | Arabic on tax invoices | Saudi Arabia; Kuwait [verify]; UAE where an emirate asks | G31, G32, G64, G07 | Bilingual templates; Arabic names checked by a native writer | Core (the invoice and receipt; other documents: Arabic) |
 | Wages by the 1st; 85% on time | UAE | G11 | WPS file; due-date warning; 85% meter; exempt flags | Payroll pack |
 | Mudad upload within 30 days; GOSI | Saudi Arabia | G35, G36 [verify rates] | Mudad file; window warning; GOSI by nationality and date; rates in settings | Payroll pack |
@@ -600,7 +602,7 @@ Rows with [verify] stay off until the rule is read at source, whatever their tag
 | Advance payment guarantee and recovery; IPC periods | All (FIDIC-style) | [verify against FIDIC] | Advance %, recovery %, guarantee register, certification and payment clocks | Core |
 | Withholding tax on payments to non-residents | Saudi Arabia | G47 | WHT field on foreign supplier bills | Core |
 | Marketing calls 9 am to 6 pm; DNCR; once a day, twice a week | UAE (floor everywhere) | G22, G23 | Call task rules as C22 | Core |
-| Marketing SMS windows | UAE 7 am to 9 pm; Saudi not 8 pm to 8 am; Kuwait 7 am to 10 pm | G24, Odanta rules §3, G61 | Send window per country | Core |
+| Marketing SMS windows | UAE 7 am to 9 pm; Saudi not 10 pm to 9 am (Ramadan: not 1 am to 12 noon); Kuwait 7 am to 10 pm | G24, Odanta rules §3, G61 | Send window per country | Core |
 | Three-decimal dinars and rials | Kuwait, Oman, Bahrain | G93 | KWD, OMR, BHD to 3 decimals in every amount, report and file | Core (AC-20) |
 
 ---

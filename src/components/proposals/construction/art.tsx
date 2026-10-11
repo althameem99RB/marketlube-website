@@ -10,14 +10,24 @@
  *   workers in hi-vis, materials), four angles chosen by a seed, built up to `progress` (0 to 1, a time-lapse steps
  *   it), with a static scan-line and grain overlay, a LIVE chip and a "Sample" label.
  *
- * Sizes are design pixels (var(--cku), set by the kit's root). Server-safe: no hooks, no handlers. This file does
- * not import kit.tsx (kit.tsx imports Avatar from here).
+ * Sizes are design pixels (var(--cku), set by the kit's root). Server-safe: no state, no effects, no handlers. This
+ * file does not import kit.tsx (kit.tsx imports Avatar from here).
+ *
+ * SVG ids (review, 11 Oct 2026): Avatar's clip and CameraFeed's fills get their ids from React's useId (svgId
+ * below), one per drawn copy, never from a hash of the name or the picture. The page draws the same person and the
+ * same camera several times (the hero, the viewer, the print sheets), and on paper the hero and the viewer are
+ * display: none: with a shared id, a print sheet's url(#id) pointed at the first copy's definition inside a hidden
+ * part, which a browser does not use, so avatars printed as square tiles with their accent outside and camera
+ * pictures lost their sky (the PDF's pages 10 to 17). useId is the one hook here: it runs on the server and the
+ * client alike and gives the same id on both.
  */
-import type { CSSProperties, ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import { clamp01, hashSeed, rng, span } from "./format";
 import a from "./art.module.css";
 
 const du = (n: number) => `calc(var(--cku) * ${n})`;
+/** An id for one drawn copy's SVG definitions (a clip, a gradient, a pattern): unique on the page, the same on the server and the client */
+export const useSvgId = (prefix: string) => `${prefix}${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 const f = (n: number) => Math.round(n * 100) / 100;
 const INK = "#15181E";
 
@@ -82,7 +92,7 @@ export function Avatar({
     <circle key="h" cx="20" cy="47" r="17" fill={t.shape} />,
     <path key="c" d="M24 -2h18v18Z" fill={t.shape} />,
   ][h % 4];
-  const clip = `av${h.toString(36)}`;
+  const clip = useSvgId("av");
   return (
     <svg
       viewBox="0 0 40 40"
@@ -948,7 +958,7 @@ export function CameraFeed({
   const ang = angle ?? angleOf(seed);
   const r = rng(`cam:${seed}:${ang}`);
   const sky = SKIES[Math.floor(r() * SKIES.length) % SKIES.length];
-  const uid = `cf${hashSeed(`${seed}|${ang}|${prog.toFixed(3)}|${name}`).toString(36)}`;
+  const uid = useSvgId("cf");
   const scene = ang === "elevation" ? sceneElevation(r, prog) : ang === "corner" ? sceneCorner(r, prog) : ang === "overhead" ? sceneOverhead(r, prog) : sceneYard(r, prog);
   const zoom = angle ? 1 : ZOOM[ang][Math.floor(seedIndex(seed) / 4) % 3];
   const [fx, fy] = FOCUS[ang];

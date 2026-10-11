@@ -173,7 +173,7 @@ No construction company runs Lintora yet: the design, the scope and the price ar
 
 ## Before you rely on this
 
-Our check was done on 11 October 2026. Most official pages would not load for our tools, so many facts rest on search summaries of the named sources: MirvoLegal and Mondaq on the DPDP timeline; MediaNama on CCTV and the DPDP Rules; LiveLaw and the NUJS journal on worker data; BSA and Hadef & Partners on Article 44; Al Tamimi on Dubai's camera rules; Gulf News, Saudi Gazette, Lexis Middle East and Arab News on Saudi Arabia's camera law; Clyde & Co, DLA Piper, Chambers, CMS and the official text of Bahrain's law on Gulf data laws; and Housing.com, MGS Architecture, Construction Placements and PropNewsTime on how builders use cameras. Chambers on the UAE law was read on 9 October 2026.
+Our check was done on 11 October 2026. We could not open most official pages that day, so many facts rest on search summaries of the named sources: MirvoLegal and Mondaq on the DPDP timeline; MediaNama on CCTV and the DPDP Rules; LiveLaw and the NUJS journal on worker data; BSA and Hadef & Partners on Article 44; Al Tamimi on Dubai's camera rules; Gulf News, Saudi Gazette, Lexis Middle East and Arab News on Saudi Arabia's camera law; Clyde & Co, DLA Piper, Chambers, CMS and the official text of Bahrain's law on Gulf data laws; and Housing.com, MGS Architecture, Construction Placements and PropNewsTime on how builders use cameras. Chambers on the UAE law was read on 9 October 2026.
 
 We left out a Saudi retention period and an Indian one because we could not confirm them. Rules on cameras are thin and change, so check the current text with your lawyer before you switch on a client view. This is our reading, not legal advice.
 

@@ -9,6 +9,9 @@
  * tour pass neither, and every control is then inert. Add-ons carry the kit's AddOn tag where they show: the Dubai
  * company (P-104, its scissor lift, the Dubai site chip and view), the Gulf payroll pack (the WPS file) and the wage
  * slip in Bengali, Assamese, Odia or Tamil.
+ *
+ * In the viewer the fuel chart shows the day under the pointer and keeps the one clicked, tapped or picked with
+ * Enter; the wage sheet takes the keyboard when it opens and Escape closes it.
  */
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import {
@@ -66,6 +69,7 @@ import {
   STARTING_SOON,
   TODAY,
   VEHICLE_PAPERS,
+  VISA_WINDOW_DAYS,
   WAGE_SHEET,
   WORKERS,
   sum,
@@ -97,6 +101,11 @@ const press = (fn: () => void) => (e: KeyboardEvent) => {
     fn();
   }
 };
+/** A sheet takes the keyboard when it opens (the viewer only), and Escape closes it */
+const sheetFocus = (el: HTMLElement | null) => {
+  if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+};
+const escapeTo = (fn?: () => void) => (fn ? (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), fn()) : undefined);
 const hrs = (n: number) => `${n.toFixed(1)} h`;
 /** Dirhams outside a table, as Today prints them (tables use money(), two decimals) */
 const aed = (n: number) => `AED ${western(n)}`;
@@ -146,8 +155,10 @@ export type EquipmentState = {
   open: string;
   /** the small card that opened it (only that card is marked) */
   from: string | null;
-  /** the fuel chart's day under the pointer (an index into FUEL_LOG) */
+  /** the fuel chart's day the readout shows: the one under the pointer or the focus, else `pin` (an index into FUEL_LOG) */
   day: number;
+  /** the day picked with a click, a tap or Enter: the readout rests on it when the pointer leaves the chart */
+  pin: number;
   /** the plate compactor has been sent from P-101 to P-105 */
   moved: boolean;
 };
@@ -155,6 +166,8 @@ export type EquipmentAction =
   | { type: "filter"; filter: EquipmentFilter }
   | { type: "open"; id: string; from?: string }
   | { type: "day"; i: number }
+  | { type: "pin"; i: number }
+  | { type: "rest" }
   | { type: "move" }
   | { type: "undoMove" };
 
@@ -164,7 +177,7 @@ const ALERT_DAY = Math.max(
   FUEL_LOG.findIndex((d) => d.perHour === BACKHOE.alert.perHour),
 );
 
-export const EQUIPMENT_DEFAULT: EquipmentState = { filter: "all", open: BACKHOE.id, from: null, day: ALERT_DAY, moved: false };
+export const EQUIPMENT_DEFAULT: EquipmentState = { filter: "all", open: BACKHOE.id, from: null, day: ALERT_DAY, pin: ALERT_DAY, moved: false };
 
 const inFilter = (m: Machine, f: EquipmentFilter) => f === "all" || (f === "owned") === m.owned;
 const machineOf = (id: string) => EQUIPMENT.find((m) => m.id === id) ?? EQUIPMENT[0];
@@ -202,6 +215,10 @@ export function equipmentReduce(s: EquipmentState, a: EquipmentAction): Equipmen
     }
     case "day":
       return a.i === s.day || a.i < 0 || a.i >= FUEL_LOG.length ? s : { ...s, day: a.i };
+    case "pin":
+      return (a.i === s.day && a.i === s.pin) || a.i < 0 || a.i >= FUEL_LOG.length ? s : { ...s, day: a.i, pin: a.i };
+    case "rest":
+      return s.day === s.pin ? s : { ...s, day: s.pin };
     case "move":
       return s.moved ? s : { ...s, moved: true, open: MOVE_TO_SITE.id, from: null };
     case "undoMove":
@@ -209,28 +226,32 @@ export function equipmentReduce(s: EquipmentState, a: EquipmentAction): Equipmen
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (the default state; checked against the DOM on /dev/cx-resources) */
+/**
+ * Camera targets on the 1280 x 760 canvas (the default state). Each is its element's data-box rectangle, measured on
+ * the screens stage (/dev/proposal-tour?kit=construction&view=screens) on 11 Oct 2026, after the review's layout fixes.
+ * Measure again after any layout change: the tour aims its camera with these.
+ */
 export const EQUIPMENT_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
   list: { x: 224, y: 84, w: 404, h: 664 },
-  filter: { x: 422, y: 100, w: 188, h: 28 },
-  "m-EQ-01": { x: 234, y: 349, w: 384, h: 34 },
-  "m-EQ-10": { x: 234, y: 247, w: 384, h: 34 },
+  filter: { x: 403, y: 104, w: 207, h: 28 },
+  "m-EQ-01": { x: 234, y: 320, w: 384, h: 33 },
+  "m-EQ-10": { x: 234, y: 265, w: 384, h: 33 },
   detail: { x: 640, y: 84, w: 624, h: 404 },
-  kpis: { x: 658, y: 170, w: 588, h: 96 },
-  hours: { x: 658, y: 170, w: 188, h: 96 },
-  service: { x: 858, y: 170, w: 188, h: 96 },
-  charge: { x: 1058, y: 170, w: 188, h: 96 },
-  fuel: { x: 658, y: 280, w: 588, h: 192 },
-  fuelAlert: { x: 921, y: 331, w: 26, h: 115 },
-  readout: { x: 1072, y: 280, w: 174, h: 192 },
+  kpis: { x: 658, y: 170, w: 588, h: 100 },
+  hours: { x: 658, y: 170, w: 188, h: 100 },
+  service: { x: 858, y: 170, w: 188, h: 100 },
+  charge: { x: 1058, y: 170, w: 188, h: 100 },
+  fuel: { x: 658, y: 284, w: 588, h: 188 },
+  fuelAlert: { x: 925, y: 332, w: 26, h: 113 },
+  readout: { x: 1072, y: 284, w: 174, h: 188 },
   cards: { x: 640, y: 500, w: 624, h: 248 },
   "c-service": { x: 640, y: 500, w: 306, h: 118 },
   "c-papers": { x: 958, y: 500, w: 306, h: 118 },
   "c-hire": { x: 640, y: 630, w: 306, h: 118 },
   "c-booking": { x: 958, y: 630, w: 306, h: 118 },
   /** with EQ-10 open */
-  moveBtn: { x: 1104, y: 400, w: 124, h: 36 },
+  moveBtn: { x: 1094, y: 333, w: 138, h: 36 },
 };
 
 /* ———————————————— equipment: pieces ———————————————— */
@@ -461,7 +482,7 @@ function FuelChart({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?
       style={{ width: u(FUEL_W), height: u(FUEL_H), display: "block", overflow: "visible" }}
       role={on ? "group" : "img"}
       aria-labelledby={`${uid}-fuel-t`}
-      onMouseLeave={on ? () => on({ type: "day", i: ALERT_DAY }) : undefined}
+      onMouseLeave={on ? () => on({ type: "rest" }) : undefined}
     >
       <title id={`${uid}-fuel-t`}>{title}</title>
       {FUEL_TICKS.map((v) => (
@@ -496,33 +517,45 @@ function FuelChart({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?
       })}
       <line x1={padL} x2={FUEL_W - padR} y1={Y(BACKHOE.normal)} y2={Y(BACKHOE.normal)} stroke="#15181E" strokeWidth="1.3" strokeDasharray="4 3" opacity="0.75" />
       {on &&
-        FUEL_LOG.map((d, i) => (
-          <rect
-            key={`hit-${d.day}`}
-            x={padL + slot * i}
-            y={0}
-            width={slot}
-            height={FUEL_H}
-            fill="transparent"
-            style={{ cursor: "pointer" }}
-            role="button"
-            tabIndex={0}
-            aria-label={`${d.day} Oct: ${d.perHour} litres an hour, ${d.litres} litres in ${d.hours} hours`}
-            aria-pressed={i === s.day}
-            onMouseEnter={() => on({ type: "day", i })}
-            onFocus={() => on({ type: "day", i })}
-            onClick={() => on({ type: "day", i })}
-          />
-        ))}
+        FUEL_LOG.map((d, i) => {
+          const bh = Math.max(0, (d.perHour / FUEL_TOP) * ih * grow);
+          const pick = () => on({ type: "pin", i });
+          return (
+            <g key={`hit-${d.day}`}>
+              <rect
+                className={r.fuelHit}
+                x={padL + slot * i}
+                y={0}
+                width={slot}
+                height={FUEL_H}
+                fill="transparent"
+                role="button"
+                tabIndex={0}
+                aria-label={`${d.day} Oct: ${d.perHour} litres an hour, ${d.litres} litres in ${d.hours} hours`}
+                aria-pressed={i === s.pin}
+                onMouseEnter={() => on({ type: "day", i })}
+                onFocus={() => on({ type: "day", i })}
+                onClick={pick}
+                onKeyDown={press(pick)}
+              />
+              {/* the keyboard's focus ring, round the bar only (the hit area is the whole column) */}
+              <rect className={r.fuelRing} x={padL + slot * i + (slot - bw) / 2 - 4} y={padT + ih - bh - 4} width={bw + 8} height={bh + 8} rx="8" fill="none" stroke="#2457D6" strokeWidth="2.5" />
+            </g>
+          );
+        })}
     </svg>
   );
 }
+
+/** The fuel alert's limit in %, read from rule AR-44's own words in data.ts ("Over 20% above normal") */
+const FUEL_LIMIT_PCT = Number(rule("AR-44")?.when.match(/(\d+)\s*%/)?.[1] ?? Number.NaN);
 
 function FuelReadout({ s, cue }: { s: EquipmentState; cue?: Cue }) {
   const d = FUEL_LOG[s.day] ?? FUEL_LOG[ALERT_DAY];
   const above = Math.round((d.perHour / BACKHOE.normal - 1) * 100);
   const ar44 = rule("AR-44");
-  const high = above > 20;
+  // without the rule's figure, only the day the alert fired counts as high
+  const high = Number.isFinite(FUEL_LIMIT_PCT) ? above > FUEL_LIMIT_PCT : d.perHour >= BACKHOE.alert.perHour;
   return (
     <div className={cx(r.readout, high && r.readoutHigh)} data-box="readout" style={ringFor(cue, "readout")} aria-live="polite">
       <span className={r.roDay}>{d.day} Oct</span>
@@ -681,7 +714,63 @@ function Rules({ m }: { m: Machine }) {
   );
 }
 
-function OtherBody({ m, s, on, cue }: { m: Machine; s: EquipmentState; on?: (a: EquipmentAction) => void; cue?: Cue }) {
+/** The fleet chart's height: under a one-line note, or under a service, papers or hire panel */
+const FLEET_H_TALL = 112;
+const FLEET_H = 62;
+
+/** October's hours for every machine on the register (the backhoe's are its working hours), in the register's order */
+const FLEET_HOURS = EQUIPMENT.map((m) => ({ id: m.id, name: nameOf(m), hours: m.id === BACKHOE.id ? BACKHOE.october.working : (MACHINE_OCTOBER_HOURS[m.id] ?? 0) }));
+const FLEET_W = 588;
+
+/** October so far, machine by machine: where the open machine stands in the fleet (its bar is lit) */
+function FleetHours({ m, h, p }: { m: Machine; h: number; p: number }) {
+  const padT = 15;
+  const padB = 17;
+  const ih = h - padT - padB;
+  const max = Math.max(...FLEET_HOURS.map((x) => x.hours));
+  const slot = FLEET_W / FLEET_HOURS.length;
+  const bw = 26;
+  const grow = easeOutCubic(span(p, 0.1, 0.8));
+  const mine = FLEET_HOURS.find((x) => x.id === m.id);
+  const more = FLEET_HOURS.filter((x) => x.hours > (mine?.hours ?? 0)).length;
+  return (
+    <div className={r.fleet}>
+      <p className={r.panelHead}>
+        <span className={r.panelTitle}>October hours across the fleet</span>
+        <span className={r.fleetKey}>
+          <i aria-hidden />
+          {m.id} · {more === 0 ? "the most hours" : `${more} of ${FLEET_HOURS.length} machines worked more`}
+        </span>
+      </p>
+      <svg
+        viewBox={`0 0 ${FLEET_W} ${h}`}
+        style={{ width: u(FLEET_W), height: u(h), display: "block" }}
+        role="img"
+        aria-label={`October hours by machine: ${FLEET_HOURS.map((x) => `${x.id} ${x.name} ${x.hours} h`).join(", ")} (sample)`}
+      >
+        <line x1={0} x2={FLEET_W} y1={padT + ih + 0.5} y2={padT + ih + 0.5} stroke="#D5D1C8" strokeWidth="1" />
+        {FLEET_HOURS.map((x, i) => {
+          const on_ = x.id === m.id;
+          const bh = Math.max(3, (x.hours / max) * ih) * grow;
+          const cx0 = slot * i + slot / 2;
+          return (
+            <g key={x.id}>
+              <rect x={cx0 - bw / 2} y={padT + ih - bh} width={bw} height={bh} rx="4" fill={on_ ? "#2457D6" : "#C3D3F6"} />
+              <text x={cx0} y={padT + ih - bh - 4} textAnchor="middle" fontSize="11" fontWeight={on_ ? 700 : 500} fill={on_ ? "#15181E" : "#5B6270"} opacity={grow}>
+                {x.hours}
+              </text>
+              <text x={cx0} y={h - 4} textAnchor="middle" fontSize="11" fontWeight={on_ ? 700 : 400} fill={on_ ? "#15181E" : "#5B6270"}>
+                {x.id}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+function OtherBody({ m, s, on, p, cue }: { m: Machine; s: EquipmentState; on?: (a: EquipmentAction) => void; p: number; cue?: Cue }) {
   const papers = VEHICLE_PAPERS.filter((x) => x.id === m.id && m.status !== "returned");
   const hire = HIRE_BILLS.find((x) => x.id === m.id);
   const service = m.id === GENERATOR_SERVICE.id;
@@ -762,6 +851,9 @@ function OtherBody({ m, s, on, cue }: { m: Machine; s: EquipmentState; on?: (a: 
         </div>
       )}
       {move && <MovePanel s={s} on={on} cue={cue} />}
+      {/* the hire bill and the move's route fill the card by themselves; every other machine (and the compactor once
+          it is on its way, under its gate pass) has room for the fleet's hours */}
+      {!hire && (!move || s.moved) && <FleetHours m={m} h={note ? FLEET_H_TALL : FLEET_H} p={p} />}
       <Rules m={m} />
     </div>
   );
@@ -847,7 +939,7 @@ function Detail({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?: (
             {m.id}
             {m.reg && ` · ${m.reg}`} · {m.owned ? "Owned" : "Hired"}
           </p>
-          <h3 className={r.dTitle}>{nameOf(m)}</h3>
+          <p className={r.dTitle}>{nameOf(m)}</p>
           <p className={r.dSub}>
             <MapPin aria-hidden strokeWidth={2} />
             <span className={r.ellipsis}>{where}</span>
@@ -861,7 +953,7 @@ function Detail({ uid, s, on, p, cue }: { uid: string; s: EquipmentState; on?: (
           </Chip>
         </span>
       </div>
-      {m.id === BACKHOE.id ? <BackhoeBody uid={uid} s={s} on={on} p={p} cue={cue} /> : <OtherBody m={m} s={s} on={on} cue={cue} />}
+      {m.id === BACKHOE.id ? <BackhoeBody uid={uid} s={s} on={on} p={p} cue={cue} /> : <OtherBody m={m} s={s} on={on} p={p} cue={cue} />}
     </Card>
   );
 }
@@ -1036,22 +1128,22 @@ export function workforceReduce(s: WorkforceState, a: WorkforceAction): Workforc
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (the default state; checked against the DOM on /dev/cx-resources) */
+/** Camera targets on the 1280 x 760 canvas (the default state): every data-box rectangle, measured on the screens stage on 11 Oct 2026 */
 export const WORKFORCE_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
-  sites: { x: 224, y: 84, w: 552, h: 28 },
+  sites: { x: 224, y: 84, w: 539, h: 28 },
   attendance: { x: 224, y: 124, w: 324, h: 372 },
-  proof: { x: 242, y: 188, w: 288, h: 60 },
-  gangs: { x: 242, y: 256, w: 288, h: 190 },
+  proof: { x: 242, y: 188, w: 288, h: 64 },
+  gangs: { x: 242, y: 258, w: 288, h: 194 },
   guest: { x: 224, y: 508, w: 324, h: 240 },
   slip: { x: 560, y: 124, w: 376, h: 624 },
-  roster: { x: 578, y: 188, w: 340, h: 74 },
-  langs: { x: 578, y: 276, w: 150, h: 288 },
-  phone: { x: 742, y: 276, w: 176, h: 344 },
+  roster: { x: 578, y: 188, w: 340, h: 91 },
+  langs: { x: 578, y: 291, w: 150, h: 292 },
+  phone: { x: 742, y: 291, w: 176, h: 392 },
   wps: { x: 948, y: 124, w: 316, h: 322 },
-  wpsBtn: { x: 1108, y: 394, w: 138, h: 36 },
+  wpsBtn: { x: 1101, y: 394, w: 145, h: 36 },
   wages: { x: 948, y: 458, w: 316, h: 290 },
-  approveBtn: { x: 1067, y: 694, w: 179, h: 36 },
+  approveBtn: { x: 1066, y: 696, w: 180, h: 36 },
   /** with `sheet` open */
   sheet: { x: 844, y: 84, w: 420, h: 664 },
 };
@@ -1184,7 +1276,7 @@ function AttendanceCard({ uid, s, p, cue }: { uid: string; s: WorkforceState; p:
       { label: "On leave", n: att.leave, tone: "amber" },
     ];
   } else if (s.site !== "dubai") {
-    head = { title: "All India", sub: `${ATTENDANCE.length} sites · own workers and subcontractors'`, present: ROSTER.present, of: ROSTER.total };
+    head = { title: "All India", sub: `${ATTENDANCE.length} sites · all workers`, present: ROSTER.present, of: ROSTER.total };
     proof = (
       <Proof
         uid={uid}
@@ -1231,7 +1323,7 @@ function AttendanceCard({ uid, s, p, cue }: { uid: string; s: WorkforceState; p:
     rows = (
       <>
         <li className={r.subHead}>
-          <span>Languages on the Dubai roster</span>
+          <span>Roster languages</span>
           <span>Dubai time {TODAY.dubaiTime}</span>
         </li>
         {DUBAI_WORKFORCE.languages.map((l) => (
@@ -1292,7 +1384,7 @@ function GuestCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceAct
             Visas ending soon <AddOn />
           </span>
         }
-        sub={`In the next 60 days${ar46 ? ` · rule ${ar46.id} reminds ${ar46.when.toLowerCase()}` : ""}`}
+        sub={`In the next ${VISA_WINDOW_DAYS} days${ar46 ? ` · rule ${ar46.id} reminds ${ar46.when.toLowerCase()}` : ""}`}
         action={<span className={r.attBig}>{countUp(DUBAI_WORKFORCE.visas.length, p)}</span>}
         id="guest"
         style={{ ...rise(p, 0.05), ...ringFor(cue, "guest") }}
@@ -1476,7 +1568,7 @@ function WpsCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceActio
             <li>
               <IdCard aria-hidden strokeWidth={2} />
               <span>
-                <b>{DUBAI_WORKFORCE.visas.length} visas</b> end in the next 60 days
+                <b>{DUBAI_WORKFORCE.visas.length} visas</b> end in the next {VISA_WINDOW_DAYS} days
               </span>
             </li>
             <li>
@@ -1557,6 +1649,7 @@ function LangList({ s, on, cue }: { s: WorkforceState; on?: (a: WorkforceAction)
       <ul>{SLIP_LANGS.filter((l) => CORE_LANGS.includes(l.id)).map(row)}</ul>
       <p className={r.lGroup}>
         <AddOn />
+        <span>per language</span>
       </p>
       <ul>{SLIP_LANGS.filter((l) => !CORE_LANGS.includes(l.id)).map(row)}</ul>
     </div>
@@ -1584,7 +1677,7 @@ function SlipPhone({ s, cue }: { s: WorkforceState; cue?: Cue }) {
           </span>
           <span>
             <b>{COMPANY.name}</b>
-            <small>Wage slip · {k.sent}</small>
+            <small>Sent {k.sent}</small>
           </span>
         </div>
         <div className={r.pBody}>
@@ -1596,21 +1689,17 @@ function SlipPhone({ s, cue }: { s: WorkforceState; cue?: Cue }) {
             </p>
             <div className={r.sRows}>
               <p>
-                <span>
-                  {L.days}
-                  <small>
-                    {k.days} × {inr(k.rate)}
-                  </small>
-                </span>
+                <span className={r.sWide}>{L.days}</span>
+                <small>
+                  {k.days} × {inr(k.rate)}
+                </small>
                 <b>{inr(k.wages)}</b>
               </p>
               <p>
-                <span>
-                  {L.overtime}
-                  <small>
-                    {k.otHours} h × ₹{indian(k.otRate, 2)}
-                  </small>
-                </span>
+                <span className={r.sWide}>{L.overtime}</span>
+                <small>
+                  {k.otHours} h × ₹{indian(k.otRate, 2)}
+                </small>
                 <b>{inr(k.ot)}</b>
               </p>
               <p>
@@ -1659,9 +1748,7 @@ function SlipCard({ s, on, p, cue }: { s: WorkforceState; on?: (a: WorkforceActi
       {lang.toCheck ? (
         <p className={cx(r.slipNote, toneClass("amber"))}>
           <Info aria-hidden strokeWidth={2} />
-          <span>
-            {LANG_NAME[s.lang]}: translation to be checked by a native speaker{addOn ? ". An add-on, quoted per language." : "."}
-          </span>
+          <span>{LANG_NAME[s.lang]}: to be checked by a native speaker</span>
         </p>
       ) : (
         <p className={cx(r.slipNote, toneClass("green"))}>
@@ -1681,7 +1768,17 @@ function ApproveSheet({ on, cue }: { on?: (a: WorkforceAction) => void; cue?: Cu
   return (
     <>
       <div className={r.scrim} onClick={close} aria-hidden />
-      <aside className={r.sheet} data-box="sheet" role={on ? "dialog" : undefined} aria-label={on ? "Approve wage sheet" : undefined} style={ringFor(cue, "sheet")}>
+      <aside
+        className={r.sheet}
+        data-box="sheet"
+        role={on ? "dialog" : undefined}
+        aria-modal={on ? true : undefined}
+        aria-label={on ? "Approve wage sheet" : undefined}
+        tabIndex={on ? -1 : undefined}
+        ref={on ? sheetFocus : undefined}
+        onKeyDown={escapeTo(close)}
+        style={ringFor(cue, "sheet")}
+      >
         <div className={r.sheetHead}>
           <div style={{ minWidth: 0 }}>
             <p className={r.sheetKicker}>

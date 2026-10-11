@@ -1,0 +1,107 @@
+/**
+ * Lintora on paper: the print rules only its page needs, beside the shared ones in ../_components/proposal.css
+ * (review, 11 Oct 2026). Imported by ./kit.tsx alone, so no other proposal's page loads it, and every rule is
+ * scoped to [data-product="construction-erp-software"]; nothing here changes Odanta's, Tailora's or SafarDesk's
+ * pages or PDFs. Each selector carries both of the wrapper's attributes, one more than the shared rule it
+ * adjusts, so it wins whichever stylesheet the build puts first.
+ *
+ * Why Lintora needs them: its cover text is longer than Odanta's and Tailora's (a three-line H1, a five-line
+ * dek, a three-line honesty line), so the amber card ran 1.6 mm past the cover panel; its price table has five
+ * rows, not three, so the cream panel was 286 mm tall on a 261 mm page and Chrome cut it across two pages.
+ * Sizes were measured in Chrome under print media at the paper's 182 mm column.
+ */
+@media print {
+  /* ———— the cover: the text block about 20 mm shorter, so the card ends on the panel's inner edge ———— */
+
+  /* the H1 on two lines, not three (the shared size is 2.7rem) */
+  [data-proposal][data-product="construction-erp-software"] .pp-cover .pp-open-h1 {
+    font-size: 2.4rem;
+  }
+  /* the dek and the honesty line use the cover's width (34ch and 52ch on a phone), a line or two fewer each */
+  [data-proposal][data-product="construction-erp-software"] .pp-cover h1 > .text-h3 {
+    max-width: 46ch;
+  }
+  [data-proposal][data-product="construction-erp-software"] .pp-cover .pp-honesty {
+    max-width: 68ch;
+  }
+
+  /* ———— the price panel: on one page ———— */
+
+  [data-proposal][data-product="construction-erp-software"] .pp-price {
+    padding: 6.5mm 8mm;
+  }
+  /* five rows: the table a touch smaller (0.82rem shared) and tighter rows (3.2 mm above and below each, shared) */
+  [data-proposal][data-product="construction-erp-software"] .pp-price .pp-market-table {
+    font-size: 0.8rem;
+  }
+  [data-proposal][data-product="construction-erp-software"] .pp-price .pp-market-table tbody :is(th, td) {
+    padding-block: 2mm;
+  }
+  [data-proposal][data-product="construction-erp-software"] .pp-price .pp-market-table tbody th > span + span {
+    margin-top: 0.5mm;
+    font-size: 0.76rem;
+    line-height: 1.36;
+  }
+  /* the blocks under the figure sit closer, and the lines run the panel's width */
+  [data-proposal][data-product="construction-erp-software"] .pp-price > * + * {
+    margin-top: 4mm;
+  }
+  [data-proposal][data-product="construction-erp-software"] .pp-price > p:nth-child(2) {
+    margin-top: 1mm;
+  }
+  [data-proposal][data-product="construction-erp-software"] .pp-price > p:nth-child(3) {
+    margin-top: 2mm;
+  }
+  [data-proposal][data-product="construction-erp-software"] .pp-price > :is(p, div) {
+    max-width: none;
+  }
+  [data-proposal][data-product="construction-erp-software"] .pp-price > div.flex {
+    gap: 2.2mm;
+  }
+  /* the lines of words (never the "From" label or the figure): a print size and a closer leading */
+  [data-proposal][data-product="construction-erp-software"] .pp-price > p:nth-child(n + 3),
+  [data-proposal][data-product="construction-erp-software"] .pp-price > div.flex > p {
+    font-size: 0.97rem;
+    line-height: 1.46;
+  }
+  /* the small print: the Gulf note, tax, fees at cost, the review date, the care footnote */
+  [data-proposal][data-product="construction-erp-software"] .pp-price > div.flex > p[class*="text-[0.875rem]"],
+  [data-proposal][data-product="construction-erp-software"] .pp-price #price-gulf-care {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  /* ———— work and the timeline: fewer half-empty pages ———— */
+
+  /* The two work cards lie flat, one under the other: the picture on the left, the words beside it. As two of three
+     columns each card was 170 mm tall, so "We build other software too" sat alone on a page, the cards filled the
+     next with the timeline's first two steps, and steps 3 to 5 sat alone on a third (35% full). Flat, both cards
+     follow the blue panel on its page */
+  [data-proposal][data-product="construction-erp-software"] #work .pp-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5mm;
+  }
+  [data-proposal][data-product="construction-erp-software"] #work .pp-grid-3 > li {
+    flex-direction: row;
+  }
+  [data-proposal][data-product="construction-erp-software"] #work .pp-grid-3 > li > div:first-child {
+    flex: none;
+    width: 58mm;
+    aspect-ratio: auto;
+  }
+  /* a screenshot shows whole on its mat (the tall box would crop its sides) */
+  [data-proposal][data-product="construction-erp-software"] #work .pp-grid-3 > li > div:first-child img {
+    object-fit: contain;
+    object-position: center;
+  }
+  [data-proposal][data-product="construction-erp-software"] #work .pp-grid-3 > li > div:last-child {
+    padding: 4mm 5mm;
+  }
+  /* the five steps three across, and all on one page */
+  [data-proposal][data-product="construction-erp-software"] #timeline ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-proposal][data-product="construction-erp-software"] #timeline {
+    break-inside: avoid;
+  }
+}

@@ -86,7 +86,7 @@ import {
   type ProjectId,
 } from "./data";
 import { Avatar, CameraFeed } from "./art";
-import { addDays, area, clamp01, clock, clock24, countUp, dayShort, daysBetween, easeOutCubic, hashSeed, inr, money, span, western } from "./format";
+import { addDays, area, clamp01, clock, clock24, countUp, dayShort, daysBetween, easeOutCubic, inr, money, span, western } from "./format";
 import { AddOn, Btn, Card, Chip, Page, PhoneShell, PhoneTabs, SampleBadge, Segmented, Switch, TONES, Toast, TopBar, cx, ringFor, rise, type Box, type ScreenProps } from "./kit";
 import c from "./client.module.css";
 
@@ -99,6 +99,15 @@ const YEAR = TODAY.iso.slice(0, 4);
 const NOW24 = clock24(TODAY.now);
 const DAYS = TIMELAPSE.days;
 const FAISAL = CLIENTS[PROJECTS[PORTAL.project as ProjectId].client];
+
+/**
+ * A part that scrolls inside the screen (its ref, in the viewer only). The site's smooth scroll takes the mouse wheel
+ * for the page, so a part that really runs past its box is marked data-lenis-prevent and the wheel moves it; one
+ * that fits is left alone and the page keeps its own scroll.
+ */
+const nestedScroll = (el: HTMLElement | null) => {
+  if (el) el.toggleAttribute("data-lenis-prevent", el.scrollHeight > el.clientHeight + 1);
+};
 
 /** Enter or Space presses an element that acts as a button */
 const press = (fn: () => void) => (e: KeyboardEvent) => {
@@ -385,10 +394,13 @@ function villaSite(d: number, inFront: boolean): { back: ReactNode[]; front: Rea
   return { back, front };
 }
 
-/** The villa's camera art: "front" (Front, east face) or "gate" (the gate camera, the house behind the compound wall) */
-function VillaArt({ view, day, zoom }: { view: "front" | "gate"; day: number; zoom?: { x: number; y: number; k: number } }) {
+/**
+ * The villa's camera art: "front" (Front, east face) or "gate" (the gate camera, the house behind the compound wall).
+ * `uid` is the screen's own uid plus this picture's place on it, so no two pictures on a page share an SVG id (the
+ * same screen is drawn in the hero, the viewer and the print sheets at once, and some of those copies are hidden).
+ */
+function VillaArt({ uid, view, day, zoom }: { uid: string; view: "front" | "gate"; day: number; zoom?: { x: number; y: number; k: number } }) {
   const d = Math.max(0, day - 1);
-  const uid = `vl${hashSeed(`${view}|${day}|${zoom ? `${zoom.x},${zoom.y},${zoom.k}` : ""}`).toString(36)}`;
   const site = villaSite(d, view === "front");
   const house = villaHouse(d, uid);
   const scene = (
@@ -462,9 +474,9 @@ const VILLA_VIEW: Readonly<Record<string, "front" | "gate">> = { "CAM-1": "gate"
 const ART: Record<ProjectId, number> = { "P-101": 0.87, "P-102": 0.5, "P-103": 0, "P-104": 0.66 };
 
 /** The camera's picture alone: the villa art for P-101's front cameras, the kit's art for the rest */
-function CamArt({ cam, day = DAYS, offline }: { cam: Camera; day?: number; offline?: boolean }) {
+function CamArt({ uid, cam, day = DAYS, offline }: { uid: string; cam: Camera; day?: number; offline?: boolean }) {
   const view = VILLA_VIEW[cam.id];
-  if (view) return <VillaArt view={view} day={day} />;
+  if (view) return <VillaArt uid={uid} view={view} day={day} />;
   return <CameraFeed name="" seed={cam.seed} progress={ART[pidOf(cam)]} live={false} sample={false} offline={offline} label="" />;
 }
 
@@ -475,6 +487,7 @@ type FeedSize = "big" | "tile" | "thumb";
  * site and a clock below. The overlays are drawn here (at 10.5 design px and up), so they stay readable when scaled.
  */
 function Feed({
+  uid,
   cam,
   day = DAYS,
   live = true,
@@ -487,6 +500,8 @@ function Feed({
   label,
   children,
 }: {
+  /** the screen's uid and this picture's place on it (the art's SVG ids) */
+  uid: string;
   cam: Camera;
   day?: number;
   live?: boolean | string;
@@ -501,7 +516,7 @@ function Feed({
 }) {
   return (
     <div className={cx(c.feed, size !== "big" && c.feedSmall)} role="img" aria-label={label}>
-      {children ?? <CamArt cam={cam} day={day} offline={offline} />}
+      {children ?? <CamArt uid={uid} cam={cam} day={day} offline={offline} />}
       {offline && VILLA_VIEW[cam.id] && <span className={c.dim} aria-hidden />}
       <span className={c.fTop} aria-hidden>
         {live && !offline && (
@@ -526,7 +541,7 @@ function Feed({
 /** The time-lapse film: 24 frames of the villa's front camera from day 1 to today, each shown in turn by CSS */
 const FILM_FRAMES = 24;
 const filmDay = (i: number) => Math.round(1 + (i * (DAYS - 1)) / (FILM_FRAMES - 1));
-function FilmFrames({ withTags = true }: { withTags?: boolean }) {
+function FilmFrames({ uid, withTags = true }: { uid: string; withTags?: boolean }) {
   const dur = TIMELAPSE.seconds;
   return (
     <span className={c.film} aria-hidden>
@@ -534,7 +549,7 @@ function FilmFrames({ withTags = true }: { withTags?: boolean }) {
         const day = filmDay(i);
         return (
           <span key={i} className={cx(c.frame, i === FILM_FRAMES - 1 && c.frameLast)} style={{ animationDuration: `${dur}s`, animationDelay: `${((i / FILM_FRAMES - 1) * dur).toFixed(3)}s` }}>
-            <VillaArt view="front" day={day} />
+            <VillaArt uid={`${uid}f${i}`} view="front" day={day} />
             {withTags && (
               <span className={c.fTop}>
                 <span className={cx(c.pill, c.pLive, c.pTag)}>
@@ -651,27 +666,27 @@ export function camerasReduce(s: CamerasState, a: CamerasAction): CamerasState {
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (measured against the DOM on /dev/cx-client) */
+/** Camera targets on the 1280 x 760 canvas (measured from the DOM in the viewer, 11 Oct 2026; the scrubber in time-lapse) */
 export const CAMERAS_BOXES: Record<string, Box> = {
-  page: { x: 224, y: 92, w: 1040, h: 656 },
-  viewSwitch: { x: 723, y: 29, w: 212, h: 34 },
-  wall: { x: 224, y: 92, w: 1040, h: 178 },
-  "t-CAM-1": { x: 242, y: 140, w: 131, h: 112 },
-  "t-CAM-2": { x: 381, y: 140, w: 131, h: 112 },
-  "t-CAM-3": { x: 520, y: 140, w: 131, h: 112 },
-  "t-CAM-4": { x: 679, y: 140, w: 131, h: 112 },
-  "t-CAM-5": { x: 817, y: 140, w: 131, h: 112 },
-  "t-CAM-6": { x: 956, y: 140, w: 131, h: 112 },
-  "t-CAM-7": { x: 1115, y: 140, w: 131, h: 112 },
-  player: { x: 224, y: 282, w: 630, h: 466 },
-  modes: { x: 545, y: 298, w: 291, h: 30 },
-  video: { x: 242, y: 340, w: 594, h: 334 },
-  controls: { x: 242, y: 686, w: 594, h: 44 },
-  scrubber: { x: 242, y: 686, w: 594, h: 44 },
-  mainBtn: { x: 700, y: 690, w: 136, h: 36 },
-  privacy: { x: 866, y: 282, w: 398, h: 466 },
-  access: { x: 884, y: 340, w: 362, h: 96 },
-  log: { x: 884, y: 610, w: 362, h: 122 },
+  page: { x: 224, y: 84, w: 1040, h: 664 },
+  viewSwitch: { x: 841, y: 27, w: 221, h: 34 },
+  wall: { x: 224, y: 84, w: 1040, h: 188 },
+  "t-CAM-1": { x: 242, y: 147, w: 131, h: 112 },
+  "t-CAM-2": { x: 381, y: 147, w: 131, h: 112 },
+  "t-CAM-3": { x: 520, y: 147, w: 131, h: 112 },
+  "t-CAM-4": { x: 679, y: 147, w: 131, h: 112 },
+  "t-CAM-5": { x: 817, y: 147, w: 131, h: 112 },
+  "t-CAM-6": { x: 956, y: 147, w: 131, h: 112 },
+  "t-CAM-7": { x: 1115, y: 147, w: 131, h: 112 },
+  player: { x: 224, y: 284, w: 630, h: 464 },
+  modes: { x: 529, y: 300, w: 307, h: 30 },
+  video: { x: 242, y: 348, w: 594, h: 334 },
+  controls: { x: 242, y: 694, w: 594, h: 44 },
+  scrubber: { x: 292, y: 694, w: 391, h: 46 },
+  mainBtn: { x: 726, y: 698, w: 110, h: 36 },
+  privacy: { x: 866, y: 284, w: 398, h: 464 },
+  access: { x: 884, y: 348, w: 362, h: 88 },
+  log: { x: 884, y: 609, w: 362, h: 127 },
 };
 
 /* ———————————————— cameras: the wall ———————————————— */
@@ -687,7 +702,7 @@ function clientSees(s: CamerasState, cam: Camera): ClientSees | "other" {
   return cam.project === PORTAL.project ? accessOf(s, cam) : "other";
 }
 
-function WallTile({ cam, s, on, cue, col }: { cam: Camera; s: CamerasState; on?: (a: CamerasAction) => void; cue?: ScreenProps["cue"]; col: number }) {
+function WallTile({ uid, cam, s, on, cue, col }: { uid: string; cam: Camera; s: CamerasState; on?: (a: CamerasAction) => void; cue?: ScreenProps["cue"]; col: number }) {
   const chosen = s.cam === cam.id;
   const acc = accessOf(s, cam);
   const vis = s.view === "client" ? clientSees(s, cam) : null;
@@ -697,7 +712,7 @@ function WallTile({ cam, s, on, cue, col }: { cam: Camera; s: CamerasState; on?:
   const body = (
     <>
       <span className={cx(c.tileFeed, chosen && c.tileFeedOn)}>
-        <Feed cam={cam} size="tile" offline={!cam.online} label={`Sample camera view, an illustration: ${cam.name}, ${cam.project}`} />
+        <Feed uid={`${uid}-t${cam.id}`} cam={cam} size="tile" offline={!cam.online} label={`Sample camera view, an illustration: ${cam.name}, ${cam.project}`} />
         {hidden && (
           <span className={c.veil}>
             <Lock aria-hidden strokeWidth={2} />
@@ -733,7 +748,7 @@ function WallTile({ cam, s, on, cue, col }: { cam: Camera; s: CamerasState; on?:
   );
 }
 
-function Wall({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function Wall({ uid, s, on, p, cue }: { uid: string; s: CamerasState; on?: (a: CamerasAction) => void; p: number; cue?: ScreenProps["cue"] }) {
   const sizes = GROUPS.map((gr) => CAMERAS.filter((x) => x.project === gr).length);
   const cols = sizes.map((n) => `repeat(${n}, minmax(0, 1fr))`).join(" calc(var(--cku) * 12) ");
   let col = 1;
@@ -769,7 +784,7 @@ function Wall({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction) => v
         </span>
       </div>,
     );
-    CAMERAS.filter((x) => x.project === gr).forEach((cam, i) => cells.push(<WallTile key={cam.id} cam={cam} s={s} on={on} cue={cue} col={col + i} />));
+    CAMERAS.filter((x) => x.project === gr).forEach((cam, i) => cells.push(<WallTile key={cam.id} uid={uid} cam={cam} s={s} on={on} cue={cue} col={col + i} />));
     col += n;
     if (gi < GROUPS.length - 1) {
       cells.push(<i key={`d-${gr}`} className={c.groupRule} style={{ gridColumn: col, gridRow: "1 / span 2" }} aria-hidden />);
@@ -895,7 +910,7 @@ function Scrubber({ day, playing, on }: { day: number; playing: boolean; on?: (a
   );
 }
 
-function Compare({ split, on, cue }: { split: number; on?: (a: CamerasAction) => void; cue?: ScreenProps["cue"] }) {
+function Compare({ uid, split, on, cue }: { uid: string; split: number; on?: (a: CamerasAction) => void; cue?: ScreenProps["cue"] }) {
   const at = cue?.k?.split ?? split;
   const keys = on
     ? (e: KeyboardEvent<HTMLDivElement>) => {
@@ -907,10 +922,11 @@ function Compare({ split, on, cue }: { split: number; on?: (a: CamerasAction) =>
     : undefined;
   const drag = on ? dragAt((x) => on({ type: "split", at: x })) : undefined;
   return (
-    <div className={cx(c.compare, on && c.compareLive)} {...drag}>
-      <Feed cam={LAPSE_CAM} live={false} sample={false} label={`Sample camera view, an illustration: ${LAPSE_CAM.name} today`} />
+    // data-drag: a drag that starts on the picture moves the line; the viewer's swipe to the next screen leaves it alone
+    <div className={cx(c.compare, on && c.compareLive)} data-drag="" {...drag}>
+      <Feed uid={`${uid}-now`} cam={LAPSE_CAM} live={false} sample={false} label={`Sample camera view, an illustration: ${LAPSE_CAM.name} today`} />
       <div className={c.before} style={{ clipPath: `inset(0 ${((1 - at) * 100).toFixed(1)}% 0 0)` }}>
-        <Feed cam={LAPSE_CAM} day={BEFORE.day} live={false} sample={false} label={`Sample camera view, an illustration: ${LAPSE_CAM.name} on ${TIMELAPSE.compare.before}`} />
+        <Feed uid={`${uid}-then`} cam={LAPSE_CAM} day={BEFORE.day} live={false} sample={false} label={`Sample camera view, an illustration: ${LAPSE_CAM.name} on ${TIMELAPSE.compare.before}`} />
       </div>
       <span className={cx(c.pill, c.cmpTag)} style={{ left: "calc(var(--cku) * 10)" }}>
         {TIMELAPSE.compare.before}
@@ -940,11 +956,14 @@ function Compare({ split, on, cue }: { split: number; on?: (a: CamerasAction) =>
 
 const AUDIO = CAMERA_PRIVACY.audio.replace(/\s*\(locked\)$/i, "");
 
-function Player({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function Player({ uid, s, on, p, cue }: { uid: string; s: CamerasState; on?: (a: CamerasAction) => void; p: number; cue?: ScreenProps["cue"] }) {
   const cam = s.mode === "live" ? camOf(s.cam) : LAPSE_CAM;
   const lapseCue = cue?.k?.lapse;
   const day = lapseCue !== undefined ? Math.round(1 + clamp01(lapseCue) * (DAYS - 1)) : s.day;
   const playing = s.playing && lapseCue === undefined;
+  // the tour steps the film's days itself (the "lapse" cue), so the picture is a day's frame; when its state is
+  // playing, the controls say so: no big Play glyph over the picture, and Pause on the button (the review, TOUR-3)
+  const stepped = s.playing && lapseCue !== undefined;
   const client = s.view === "client";
   const vis = client ? clientSees(s, cam) : null;
   const viewer = client ? `Viewed by ${FAISAL.name} · ${NOW24}` : CAMERA_PRIVACY.viewer;
@@ -977,6 +996,7 @@ function Player({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction) =>
   else if (s.mode === "live")
     stage = (
       <Feed
+        uid={`${uid}-live`}
         cam={cam}
         name={cam.name}
         project={where}
@@ -987,13 +1007,13 @@ function Player({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction) =>
     );
   else if (s.mode === "timelapse")
     stage = playing ? (
-      <Feed cam={cam} live={false} project={where} label={`Sample time-lapse, an illustration: ${cam.name}, ${TIMELAPSE.from} to today`}>
-        <FilmFrames />
+      <Feed uid={`${uid}-film`} cam={cam} live={false} project={where} label={`Sample time-lapse, an illustration: ${cam.name}, ${TIMELAPSE.from} to today`}>
+        <FilmFrames uid={`${uid}-film`} />
       </Feed>
     ) : (
       <>
-        <Feed cam={cam} day={day} live={`Day ${day}`} name={cam.name} project={where} time={dayLabel(day)} label={`Sample time-lapse, an illustration: ${cam.name} on ${dayLabel(day)}`} />
-        {on ? (
+        <Feed uid={`${uid}-lapse`} cam={cam} day={day} live={`Day ${day}`} name={cam.name} project={where} time={dayLabel(day)} label={`Sample time-lapse, an illustration: ${cam.name} on ${dayLabel(day)}`} />
+        {stepped ? null : on ? (
           <button type="button" className={c.bigPlay} onClick={() => on({ type: "play" })} aria-label={`Play the time-lapse, ${TIMELAPSE.label}`}>
             <Play aria-hidden strokeWidth={2} />
           </button>
@@ -1004,7 +1024,7 @@ function Player({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction) =>
         )}
       </>
     );
-  else stage = <Compare split={s.split} on={on} cue={cue} />;
+  else stage = <Compare uid={uid} split={s.split} on={on} cue={cue} />;
 
   // the footer: the mode's own controls on the left, the screen's one main action on the right
   let left: ReactNode;
@@ -1021,7 +1041,7 @@ function Player({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction) =>
   else if (s.mode === "timelapse")
     left = (
       <>
-        <Btn kind="dark" small icon={playing ? Pause : Play} onClick={on ? () => on({ type: "play" }) : undefined} id="play" label={playing ? "Pause" : `Play, ${TIMELAPSE.label}`} style={{ width: "calc(var(--cku) * 32)", padding: 0 }} />
+        <Btn kind="dark" small icon={playing || stepped ? Pause : Play} onClick={on ? () => on({ type: "play" }) : undefined} id="play" label={playing || stepped ? "Pause" : `Play, ${TIMELAPSE.label}`} style={{ width: "calc(var(--cku) * 32)", padding: 0 }} />
         <Scrubber day={day} playing={playing} on={on} />
       </>
     );
@@ -1120,10 +1140,21 @@ function roleOf(name: string): string {
   return cl ? cl.role.replace(/ \(.*\)$/, "") : "";
 }
 
+/** The viewing log always has room for this many rows (today's longest list), so the card never changes shape */
+const LOG_ROWS = VIEW_LOG.length;
+
+/**
+ * Today's viewing log for a camera's project. VIEW_LOG names people, not cameras: each viewer's role names their
+ * project (the PM and the client of P-101), so they are listed under that project's cameras only; the person at this
+ * screen ("Now") is watching the camera that is picked, and nobody watches a camera with no signal.
+ */
+const viewsOf = (cam: Camera) => VIEW_LOG.filter((v) => (v.mins ? roleOf(v.who).includes(cam.project) : cam.online));
+
 function SidePanel({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction) => void; p: number; cue?: ScreenProps["cue"] }) {
   const cam = s.mode === "live" ? camOf(s.cam) : LAPSE_CAM;
   const acc = accessOf(s, cam);
   const client = clientOf(cam);
+  const views = viewsOf(cam);
   const toggle = on ? () => on({ type: "access", id: cam.id, to: acc === "Off" ? (cam.reason ? "Time-lapse only" : "Live") : "Off" }) : undefined;
   const warn = !!cam.reason && acc === "Live";
   return (
@@ -1151,7 +1182,7 @@ function SidePanel({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction)
           <p className={cx(c.reason, warn && c.reasonWarn)}>
             <Info aria-hidden strokeWidth={2} />
             {cam.reason}
-            {warn ? ": time-lapse only is safer" : ""}
+            {warn ? ": time-lapse is safer" : ""}
           </p>
         )}
       </div>
@@ -1176,10 +1207,12 @@ function SidePanel({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction)
       <div className={c.logBox} data-box="log" style={ringFor(cue, "log")}>
         <p className={c.logHead}>
           <b>Viewing log</b>
-          <span>Today · about {CAMERA_PRIVACY.gbPerHour} GB an hour watched</span>
+          <span>
+            {cam.project} today · about {CAMERA_PRIVACY.gbPerHour} GB an hour watched
+          </span>
         </p>
-        <ul className={c.log}>
-          {VIEW_LOG.map((v) => (
+        <ul className={c.log} style={{ height: `calc(var(--cku) * ${LOG_ROWS * 32})` }}>
+          {views.map((v) => (
             <li key={v.who}>
               <Avatar name={v.who} size={26} />
               <span className={c.logWho}>
@@ -1199,6 +1232,12 @@ function SidePanel({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction)
               </span>
             </li>
           ))}
+          {views.length < LOG_ROWS && (
+            <li className={c.logNone}>
+              <Eye aria-hidden strokeWidth={2} />
+              No one {views.length ? "else " : ""}has watched {cam.project}&apos;s cameras today
+            </li>
+          )}
         </ul>
       </div>
     </Card>
@@ -1207,7 +1246,7 @@ function SidePanel({ s, on, p, cue }: { s: CamerasState; on?: (a: CamerasAction)
 
 /* ———————————————— cameras: the page ———————————————— */
 
-export function CamerasPage({ p = 1, s = CAMERAS_DEFAULT, on, cue }: ScreenProps<CamerasState, CamerasAction>) {
+export function CamerasPage({ uid, p = 1, s = CAMERAS_DEFAULT, on, cue }: ScreenProps<CamerasState, CamerasAction>) {
   const online = CAMERAS.filter((x) => x.online).length;
   const kicker =
     s.view === "client" ? (
@@ -1239,8 +1278,8 @@ export function CamerasPage({ p = 1, s = CAMERAS_DEFAULT, on, cue }: ScreenProps
       <TopBar kicker={kicker} title="Site cameras" user={ANIL.name} actions={sw} newLabel={null} search={null} />
       <Page>
         <div className={c.cams} data-box="page">
-          <Wall s={s} on={on} p={p} cue={cue} />
-          <Player s={s} on={on} p={p} cue={cue} />
+          <Wall uid={uid} s={s} on={on} p={p} cue={cue} />
+          <Player uid={uid} s={s} on={on} p={p} cue={cue} />
           <SidePanel s={s} on={on} p={p} cue={cue} />
         </div>
       </Page>
@@ -1338,11 +1377,23 @@ const OFFSET = TODAY.now - TODAY.dubaiNow;
 const [CAM_FROM, CAM_TO] = HOURS.cameras.split(" to ").map(minsOf);
 const YOUR_HOURS = `${clock(CAM_FROM - OFFSET)} to ${clock(CAM_TO - OFFSET)}`;
 const FAISAL_VIEW = VIEW_LOG.find((v) => v.who === FAISAL.name);
+/**
+ * A viewing log time ("9:05 to 9:12 am", site time) on the client's own clock: "7:35 to 7:42 am". The phone shows
+ * Dubai time, so the site's 9:05 would read as ten minutes from now.
+ */
+function yourTime(at: string): string {
+  const m = /(\d+:\d+)\s*(am|pm)?\s+to\s+(\d+:\d+)\s*(am|pm)/.exec(at);
+  if (!m) return at;
+  const from = clock(minsOf(`${m[1]} ${m[2] ?? m[4]}`) - OFFSET);
+  const to = clock(minsOf(`${m[3]} ${m[4]}`) - OFFSET);
+  return from.slice(-2) === to.slice(-2) ? `${from.slice(0, -3)} to ${to}` : `${from} to ${to}`;
+}
+const YOUR_VIEW = FAISAL_VIEW ? yourTime(FAISAL_VIEW.at) : "";
 
 const T = {
   en: {
     title: PORTAL.title,
-    times: `${PORTAL.times.local} · ${PORTAL.times.site}`,
+    times: [PORTAL.times.local, PORTAL.times.site],
     done: "done",
     now: "Now",
     nowWhat: PORTAL.now,
@@ -1370,12 +1421,12 @@ const T = {
     hoursTitle: "Viewing hours",
     hours: `${CAMERA_PRIVACY.clientHours} site time, ${YOUR_HOURS} your time`,
     stops: `Live view stops after ${CAMERA_PRIVACY.stopsAfter} minutes without a touch`,
-    yourView: FAISAL_VIEW ? `You watched today ${FAISAL_VIEW.at}, ${FAISAL_VIEW.mins} min` : "",
+    yourView: FAISAL_VIEW ? `You watched today ${YOUR_VIEW} your time, ${FAISAL_VIEW.mins} min` : "",
     summary: "Summary",
     dueBy: `Due by ${PORTAL.money.dueBy}`,
     stage: (st: string) => `${st} stage`,
     billedIn: `${inr(PORTAL.money.due)} with GST, billed in rupees`,
-    payNote: "Online payments are an add-on. The bill also has the bank details.",
+    payNote: "The bill also has the bank details.",
     contract: "Contract",
     contractSub: `${area(VILLA.sqft)}, fixed price`,
     changes: "Approved changes",
@@ -1386,6 +1437,7 @@ const T = {
     paidSub: (n: number) => `${n} receipts`,
     toBill: "Still to bill",
     stagesTitle: "Stage payments",
+    stages: "Stages",
     legend: { paid: "paid", due: "due", next: "next", planned: "to come" } as Record<string, string>,
     fx: `AED at ₹${FX.inrPerAed.toFixed(2)} for AED 1. ${FX.label}.`,
     lead: (paid: string, work: string) => (
@@ -1394,7 +1446,7 @@ const T = {
       </>
     ),
     bars: { billed: "Billed", work: "Work done", paid: "Paid" },
-    advance: (a: string, pct: number) => `Billed is ${a} ahead of work done because the first ${pct}% was an advance.`,
+    advance: (a: string, pct: number) => `Billed is ${a} ahead: the first ${pct}% was an advance.`,
     pkgTitle: "Value of work done, by package",
     pkgSub: "fixed price",
     pkgFoot: "Contract value × % done",
@@ -1410,7 +1462,7 @@ const T = {
     contractNow: "Contract now",
     afterChange: "After this change",
     billedWith: "Billed with",
-    otpNote: `You approve with a one-time code sent to ${PORTAL.approval.otpSentTo}`,
+    otpNote: `Approve with a one-time code sent to ${PORTAL.approval.otpSentTo}`,
     approvedBefore: "Approved before",
     approvedOn: (d: string) => `Approved ${d}`,
     otpTitle: `Enter the ${OTP}-digit code`,
@@ -1434,7 +1486,7 @@ const T = {
   },
   ml: {
     title: "ചേവായൂരിലെ നിങ്ങളുടെ വീട്",
-    times: `നിങ്ങളുടെ സമയം ${TODAY.dubaiTime} · സൈറ്റിൽ ${TODAY.time}`,
+    times: [`നിങ്ങളുടെ സമയം ${TODAY.dubaiTime}`, `സൈറ്റിൽ ${TODAY.time}`],
     done: "പൂർത്തിയായി",
     now: "ഇപ്പോൾ",
     nowWhat: "പ്ലാസ്റ്ററിംഗും വയറിംഗും",
@@ -1462,12 +1514,12 @@ const T = {
     hoursTitle: "കാണാവുന്ന സമയം",
     hours: `സൈറ്റ് സമയം ${CAMERA_PRIVACY.clientHours}, നിങ്ങളുടെ സമയം ${YOUR_HOURS}`,
     stops: `${CAMERA_PRIVACY.stopsAfter} മിനിറ്റ് തൊടാതിരുന്നാൽ ലൈവ് നിൽക്കും`,
-    yourView: FAISAL_VIEW ? `ഇന്ന് നിങ്ങൾ കണ്ടത് ${FAISAL_VIEW.at}, ${FAISAL_VIEW.mins} മിനിറ്റ്` : "",
+    yourView: FAISAL_VIEW ? `ഇന്ന് നിങ്ങൾ കണ്ടത് നിങ്ങളുടെ സമയം ${YOUR_VIEW}, ${FAISAL_VIEW.mins} മിനിറ്റ്` : "",
     summary: "ചുരുക്കം",
     dueBy: `${PORTAL.money.dueBy}-നകം അടയ്ക്കേണ്ടത്`,
     stage: (st: string) => `${ML_STAGE[st] ?? st} ഘട്ടം`,
     billedIn: `GST ഉൾപ്പെടെ ${inr(PORTAL.money.due)}, ബിൽ രൂപയിൽ`,
-    payNote: "ഓൺലൈൻ പേയ്മെന്റ് ഒരു ആഡ്-ഓൺ ആണ്. ബില്ലിൽ ബാങ്ക് വിവരങ്ങളും ഉണ്ട്.",
+    payNote: "ബില്ലിൽ ബാങ്ക് വിവരങ്ങളും ഉണ്ട്.",
     contract: "കരാർ തുക",
     contractSub: `${area(VILLA.sqft)}, നിശ്ചിത വില`,
     changes: "അംഗീകരിച്ച മാറ്റങ്ങൾ",
@@ -1478,6 +1530,7 @@ const T = {
     paidSub: (n: number) => `${n} രസീതുകൾ`,
     toBill: "ഇനി ബിൽ ചെയ്യാനുള്ളത്",
     stagesTitle: "ഘട്ടം തിരിച്ചുള്ള പേയ്മെന്റുകൾ",
+    stages: "ഘട്ടങ്ങൾ",
     legend: { paid: "അടച്ചു", due: "അടയ്ക്കാനുള്ളത്", next: "അടുത്തത്", planned: "വരാനുള്ളവ" } as Record<string, string>,
     fx: `AED 1-ന് ₹${FX.inrPerAed.toFixed(2)} നിരക്കിൽ. റഫറൻസിന് മാത്രം, ${COMPANY.name} നിശ്ചയിച്ചത്.`,
     lead: (paid: string, work: string) => (
@@ -1518,7 +1571,7 @@ const T = {
     receipt: (st: string) => `രസീത്: ${ML_STAGE[st] ?? st}`,
     paidOn: (note: string) => note.replace(/^Paid /, "അടച്ചത് "),
     billName: `ബിൽ: ${ML_STAGE[VILLA_BILLING.due.stage] ?? VILLA_BILLING.due.stage} ഘട്ടം`,
-    billSub: `GST ഉൾപ്പെടെ ${inr(VILLA_BILLING.due.total)} · അവസാന തീയതി ${VILLA_BILLING.due.dueOn}`,
+    billSub: `GST ഉൾപ്പെടെ ${inr(VILLA_BILLING.due.total)} · ${VILLA_BILLING.due.dueOn}-നകം`,
     shared: (k: string) => `${k} · ${COMPANY.name} പങ്കിട്ടത്`,
     ask: `നിങ്ങളുടെ ചോദ്യം ${DEEPA.name}-ന് അയച്ചു`,
     pay: "ഈ സാമ്പിളിൽ ഓൺലൈൻ പേയ്മെന്റ് ഒരു ആഡ്-ഓൺ ആണ്",
@@ -1561,24 +1614,24 @@ export function clientPortalReduce(s: ClientPortalState, a: ClientPortalAction):
   }
 }
 
-/** Camera targets on the 390 x 844 phone canvas (measured against the DOM on /dev/cx-client) */
+/** Camera targets on the 390 x 844 phone canvas (measured from the DOM in the viewer, 11 Oct 2026, each in the tab or step that shows it) */
 export const CLIENT_PORTAL_BOXES: Record<string, Box> = {
-  title: { x: 16, y: 102, w: 358, h: 62 },
-  switches: { x: 264, y: 102, w: 110, h: 62 },
-  progress: { x: 16, y: 174, w: 358, h: 190 },
-  todo: { x: 16, y: 374, w: 358, h: 128 },
-  updates: { x: 16, y: 512, w: 358, h: 242 },
-  feed: { x: 16, y: 174, w: 358, h: 201 },
-  lapse: { x: 16, y: 487, w: 358, h: 140 },
-  moneyTabs: { x: 16, y: 174, w: 358, h: 34 },
-  due: { x: 16, y: 218, w: 358, h: 178 },
-  money: { x: 16, y: 406, w: 358, h: 232 },
-  where: { x: 16, y: 218, w: 358, h: 150 },
-  packages: { x: 16, y: 378, w: 358, h: 376 },
-  approval: { x: 16, y: 200, w: 358, h: 432 },
-  approveBtn: { x: 196, y: 582, w: 164, h: 42 },
-  otp: { x: 16, y: 174, w: 358, h: 580 },
-  confirmBtn: { x: 118, y: 698, w: 242, h: 42 },
+  title: { x: 16, y: 102, w: 358, h: 65 },
+  switches: { x: 262, y: 102, w: 112, h: 65 },
+  progress: { x: 16, y: 177, w: 358, h: 165 },
+  todo: { x: 16, y: 352, w: 358, h: 145 },
+  updates: { x: 16, y: 507, w: 358, h: 241 },
+  feed: { x: 16, y: 177, w: 358, h: 201 },
+  lapse: { x: 16, y: 472, w: 358, h: 140 },
+  moneyTabs: { x: 16, y: 177, w: 358, h: 34 },
+  due: { x: 16, y: 221, w: 358, h: 186 },
+  money: { x: 16, y: 417, w: 358, h: 310 },
+  where: { x: 16, y: 221, w: 358, h: 161 },
+  packages: { x: 16, y: 392, w: 358, h: 348 },
+  approval: { x: 16, y: 177, w: 358, h: 389 },
+  approveBtn: { x: 184, y: 507, w: 176, h: 44 },
+  otp: { x: 16, y: 177, w: 358, h: 492 },
+  confirmBtn: { x: 99, y: 611, w: 261, h: 44 },
   tabs: { x: 0, y: 766, w: 390, h: 78 },
 };
 
@@ -1628,13 +1681,21 @@ const PHOTO_ZOOM = [
   { x: 214, y: 124, k: 2.6 },
 ];
 
-/** A stage photo: the villa's ground floor that day, then the stamp: GPS, the engineer's initials and the time (rule 8) */
-function StagePhoto({ n, date }: { n: number; date: string }) {
-  const ph = DRAFT_PHOTOS.photos[n];
+/**
+ * The picture alone of one of the update's stage photos: the villa's ground floor on that day. The Automations screen
+ * draws the same three in its WhatsApp draft, so the photos the client gets are the photos the portal shows.
+ */
+export function StagePhotoArt({ n, date, uid }: { n: number; date: string; uid: string }) {
   const day = daysBetween(GANTT.start, isoOf(date)) + 1;
+  return <VillaArt uid={uid} view="front" day={day} zoom={PHOTO_ZOOM[n % PHOTO_ZOOM.length]} />;
+}
+
+/** A stage photo: the villa's ground floor that day, then the stamp: GPS, the engineer's initials and the time (rule 8) */
+function StagePhoto({ n, date, uid }: { n: number; date: string; uid: string }) {
+  const ph = DRAFT_PHOTOS.photos[n];
   return (
     <span className={c.photo} role="img" aria-label={`Sample photo ${n + 1} of ${DRAFT_PHOTOS.photos.length}, an illustration: ${ph.what}, ${ph.at}, ${DRAFT_PHOTOS.gps}, ${DRAFT_PHOTOS.stamp}`}>
-      <VillaArt view="front" day={day} zoom={PHOTO_ZOOM[n % PHOTO_ZOOM.length]} />
+      <StagePhotoArt n={n} date={date} uid={uid} />
       <span className={c.photoStamp} aria-hidden>
         <MapPin strokeWidth={2.2} />
         {DRAFT_PHOTOS.stamp} · {ph.at}
@@ -1645,14 +1706,17 @@ function StagePhoto({ n, date }: { n: number; date: string }) {
 
 const STAGE_TONE = { paid: TONES.green.solid, due: TONES.amber.solid, next: "#9DB5EC", planned: "#E2E5EA" } as const;
 
-function MoneyRow({ label, sub, value, strong, tone, onClick }: { label: ReactNode; sub?: ReactNode; value: ReactNode; strong?: boolean; tone?: "green"; onClick?: () => void }) {
+function MoneyRow({ label, sub, value, under, strong, tone, onClick }: { label: ReactNode; sub?: ReactNode; value: ReactNode; under?: ReactNode; strong?: boolean; tone?: "green"; onClick?: () => void }) {
   const body = (
     <>
       <span className={c.mLabel}>
         {label}
         {sub && <span>{sub}</span>}
       </span>
-      <b style={tone ? { color: TONES[tone].ink } : undefined}>{value}</b>
+      <b style={tone ? { color: TONES[tone].ink } : undefined}>
+        {value}
+        {under}
+      </b>
       {onClick && <ChevronRight className={c.mChev} aria-hidden strokeWidth={2} />}
     </>
   );
@@ -1676,7 +1740,7 @@ function FxNote({ lang }: { lang: Lang }) {
 
 /* ———————————————— portal: the tabs ———————————————— */
 
-function HomeTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: ClientPortalAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function HomeTab({ uid, s, on, p, cue }: { uid: string; s: ClientPortalState; on?: (a: ClientPortalAction) => void; p: number; cue?: ScreenProps["cue"] }) {
   const t = T[s.lang];
   const approved = s.step === "done";
   const rows = [...(approved ? [{ date: t.today, what: t.youApproved, photos: 0, mine: true }] : []), ...PORTAL.timeline.map((x) => ({ ...x, what: t.item(x.what), mine: false }))];
@@ -1751,7 +1815,7 @@ function HomeTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: ClientPorta
               {r.photos > 0 && (
                 <span className={c.photos}>
                   {Array.from({ length: r.photos }, (_, k) => (
-                    <StagePhoto key={k} n={k} date={r.date} />
+                    <StagePhoto key={k} n={k} date={r.date} uid={`${uid}-ph${k}`} />
                   ))}
                 </span>
               )}
@@ -1763,14 +1827,14 @@ function HomeTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: ClientPorta
   );
 }
 
-function LiveTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: ClientPortalAction) => void; p: number; cue?: ScreenProps["cue"] }) {
+function LiveTab({ uid, s, on, p, cue }: { uid: string; s: ClientPortalState; on?: (a: ClientPortalAction) => void; p: number; cue?: ScreenProps["cue"] }) {
   const t = T[s.lang];
   const cam = camOf(s.cam);
   const play = on ? () => on({ type: "play" }) : undefined;
   return (
     <>
       <section className={c.pFeed} data-box="feed" style={{ ...rise(p, 0.04), ...ringFor(cue, "feed") }}>
-        <Feed cam={cam} name={cam.name} project={`${cam.project} · ${placeOf(cam)}`} time={`${FAISAL.name} · ${NOW24} site time`} label={`Sample camera view, an illustration: ${cam.name}, live`} />
+        <Feed uid={`${uid}-live`} cam={cam} name={cam.name} project={`${cam.project} · ${placeOf(cam)}`} time={`${FAISAL.name} · ${NOW24} site time`} label={`Sample camera view, an illustration: ${cam.name}, live`} />
       </section>
       <p className={c.liveFacts}>
         <span>
@@ -1789,7 +1853,7 @@ function LiveTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: ClientPorta
           const body = (
             <>
               <span className={c.camThumb}>
-                <Feed cam={x} size="thumb" live={false} label={`Sample camera view, an illustration: ${x.name}`} />
+                <Feed uid={`${uid}-th${id}`} cam={x} size="thumb" live={false} sample={false} label={`Sample camera view, an illustration: ${x.name}`} />
               </span>
               <span className={c.camText}>
                 <b>{x.name}</b>
@@ -1815,11 +1879,11 @@ function LiveTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: ClientPorta
         <div className={c.lapseTop}>
           <span className={c.lapseThumb}>
             {s.playing ? (
-              <Feed cam={LAPSE_CAM} size="thumb" live={false} label={`Sample time-lapse, an illustration: ${LAPSE_CAM.name}, ${TIMELAPSE.from} to today`}>
-                <FilmFrames withTags={false} />
+              <Feed uid={`${uid}-film`} cam={LAPSE_CAM} size="thumb" live={false} sample={false} label={`Sample time-lapse, an illustration: ${LAPSE_CAM.name}, ${TIMELAPSE.from} to today`}>
+                <FilmFrames uid={`${uid}-film`} withTags={false} />
               </Feed>
             ) : (
-              <Feed cam={LAPSE_CAM} size="thumb" live={`Day ${DAYS}`} label={`Sample time-lapse, an illustration: ${LAPSE_CAM.name}, today`} />
+              <Feed uid={`${uid}-lapse`} cam={LAPSE_CAM} size="thumb" live={`Day ${DAYS}`} sample={false} label={`Sample time-lapse, an illustration: ${LAPSE_CAM.name}, today`} />
             )}
           </span>
           <span className={c.lapseText}>
@@ -1894,7 +1958,6 @@ function MoneyTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: ClientPort
   return (
     <>
       <Segmented label="Money view" id="moneyTabs" value={s.money} items={views} onChange={on ? (view) => on({ type: "money", view }) : undefined} style={{ width: "100%", ...ringFor(cue, "moneyTabs") }} />
-      {cur === "AED" && <FxNote lang={s.lang} />}
       {s.money === "summary" ? (
         <>
           <section className={cx(c.pCard, c.due)} data-box="due" style={{ ...rise(p, 0.04), ...ringFor(cue, "due") }}>
@@ -1919,22 +1982,23 @@ function MoneyTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: ClientPort
             <MoneyRow label={t.billed} sub={t.billedSub(billedStages, STAGES.length)} value={amt(m.billed, cur)} onClick={toDocs} />
             <MoneyRow label={t.paid} sub={t.paidSub(VILLA_BILLING.receipts)} value={amt(m.paid, cur)} tone="green" onClick={toDocs} />
             <MoneyRow label={t.toBill} value={amt(total - m.billed, cur)} />
-          </section>
-          <section className={c.pCard} style={rise(p, 0.12)}>
-            <p className={c.cardTitle}>{t.stagesTitle}</p>
-            <div className={c.stages} role="img" aria-label={`${t.stagesTitle}: ${(["paid", "due", "next", "planned"] as const).map((k) => `${counts(k)} ${t.legend[k]}`).join(", ")}`}>
-              {STAGES.map((x) => (
-                <i key={x.n} style={{ flex: x.pct, background: STAGE_TONE[x.status] }} />
-              ))}
+            {/* the stage payments, as a strip at the card's foot: every stage a block as wide as its share of the contract */}
+            <div className={c.stageStrip}>
+              <p className={c.stagesNote}>
+                <b>{t.stages}</b>
+                {(["paid", "due", "next", "planned"] as const).map((k) => (
+                  <span key={k}>
+                    <i style={{ background: STAGE_TONE[k] }} />
+                    {counts(k)} {t.legend[k]}
+                  </span>
+                ))}
+              </p>
+              <div className={c.stages} role="img" aria-label={`${t.stagesTitle}: ${(["paid", "due", "next", "planned"] as const).map((k) => `${counts(k)} ${t.legend[k]}`).join(", ")}`}>
+                {STAGES.map((x) => (
+                  <i key={x.n} style={{ flex: x.pct, background: STAGE_TONE[x.status] }} />
+                ))}
+              </div>
             </div>
-            <p className={c.stagesNote}>
-              {(["paid", "due", "next", "planned"] as const).map((k) => (
-                <span key={k}>
-                  <i style={{ background: STAGE_TONE[k] }} />
-                  {counts(k)} {t.legend[k]}
-                </span>
-              ))}
-            </p>
           </section>
         </>
       ) : (
@@ -1962,7 +2026,7 @@ function WhereMoney({ s, p, cue }: { s: ClientPortalState; p: number; cue?: Scre
   ];
   return (
     <>
-      <section className={c.pCard} data-box="where" style={{ ...rise(p, 0.04), ...ringFor(cue, "where") }}>
+      <section className={cx(c.pCard, c.tight)} data-box="where" style={{ ...rise(p, 0.04), ...ringFor(cue, "where") }}>
         <p className={c.whereLead}>{t.lead(amt(m.paid, cur), amt(m.workDone, cur))}</p>
         <div className={c.cmpBars}>
           {bars.map((b) => (
@@ -1977,14 +2041,14 @@ function WhereMoney({ s, p, cue }: { s: ClientPortalState; p: number; cue?: Scre
         </div>
         <p className={c.whereNote}>{t.advance(amt(VILLA_BILLING.billedAheadOfWork, cur), STAGES[0].pct)}</p>
       </section>
-      <section className={c.pCard} data-box="packages" style={{ ...rise(p, 0.08), ...ringFor(cue, "packages") }}>
+      <section className={cx(c.pCard, c.tight)} data-box="packages" style={{ ...rise(p, 0.08), ...ringFor(cue, "packages") }}>
         <p className={c.cardTitle}>
           {t.pkgTitle} <span>· {t.pkgSub}</span>
         </p>
         <ul className={c.pkgs}>
           {started.map((x) => (
             <li key={x.id} className={c.pkg}>
-              <span className={c.pkgName}>{x.label}</span>
+              <span>{x.label}</span>
               <span className={c.pkgBar} aria-hidden>
                 <i style={{ width: `${(x.done * grow).toFixed(1)}%` }} />
               </span>
@@ -2008,7 +2072,7 @@ function WhereMoney({ s, p, cue }: { s: ClientPortalState; p: number; cue?: Scre
 /** The CO-03 drawing: the stair and the glass railing, in blueprint lines on a grid (no drawing number: data has none) */
 function RailingDrawing() {
   return (
-    <svg viewBox="0 0 160 96" className={c.drawSvg} aria-hidden focusable={false}>
+    <svg viewBox="0 0 160 96" preserveAspectRatio="xMidYMax slice" className={c.drawSvg} aria-hidden focusable={false}>
       <rect width="160" height="96" fill="#F4F7FE" />
       {Array.from({ length: 16 }, (_, i) => (
         <line key={`v${i}`} x1={i * 10} x2={i * 10} y1="0" y2="96" stroke="#2457D6" strokeOpacity="0.08" />
@@ -2029,7 +2093,7 @@ function RailingDrawing() {
 /** A sample photo of a glass railing (an illustration) */
 function RailingPhoto() {
   return (
-    <svg viewBox="0 0 160 96" className={c.drawSvg} aria-hidden focusable={false}>
+    <svg viewBox="0 0 160 96" preserveAspectRatio="xMidYMax slice" className={c.drawSvg} aria-hidden focusable={false}>
       <rect width="160" height="96" fill="#E8E3D9" />
       <rect y="64" width="160" height="32" fill="#CFC7B8" />
       <path d="M0 96 64 56h96v40Z" fill="#B9AF9E" />
@@ -2053,17 +2117,14 @@ function ApprovedList({ s, p }: { s: ClientPortalState; p: number }) {
       <p className={c.cardTitle}>
         {t.approvedBefore} <span>· {done.length}</span>
       </p>
+      {/* the change's name takes the whole first line (it wraps, it is never cut); its id, date and amount share the second */}
       <div className={c.docs}>
         {done.map((x) => (
           <div key={x.id} className={c.coRow}>
-            <span className={cx(c.docIcon, c.docReceipt)}>
-              <CircleCheck aria-hidden strokeWidth={2} />
-            </span>
-            <span className={c.docText}>
-              <b>
-                {x.id} · {t.co(x.title)}
-              </b>
-              <span>{t.approvedOn(x.id === CO3.id && s.step === "done" ? TODAY.short : x.date)}</span>
+            <b className={c.coTitle}>{t.co(x.title)}</b>
+            <span className={c.coSub}>
+              <CircleCheck aria-hidden strokeWidth={2.2} />
+              {x.id} · {t.approvedOn(x.id === CO3.id && s.step === "done" ? TODAY.short : x.date)}
             </span>
             <b className={c.coAmt}>+{inr(x.amount)}</b>
           </div>
@@ -2149,12 +2210,11 @@ function ApprovalsTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: Client
   }
   return (
     <>
-      <p className={c.secHead}>
-        {t.waiting}
-        <b>{WAITING}</b>
-      </p>
-      <section className={c.pCard} data-box="approval" style={{ ...rise(p, 0.04), ...ringFor(cue, "approval") }}>
+      <section className={cx(c.pCard, c.tight)} data-box="approval" style={{ ...rise(p, 0.04), ...ringFor(cue, "approval") }}>
         <div className={c.apTop}>
+          <Chip tone="amber">
+            <span className={ml ? c.ml : undefined}>{t.waiting}</span>
+          </Chip>
           <span className={c.apMeta}>
             {ap.id} · {t.from} · {CO3.date.replace(/^Sent /, "")}
           </span>
@@ -2188,8 +2248,7 @@ function ApprovalsTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: Client
           </span>
         </div>
         <div className={c.apFacts}>
-          <MoneyRow label={t.contractNow} value={inr(PORTAL.money.total)} sub={ref(PORTAL.money.total)} />
-          <MoneyRow label={t.afterChange} strong value={inr(ap.totalAfter)} sub={ref(ap.totalAfter)} />
+          <MoneyRow label={t.afterChange} strong value={inr(ap.totalAfter)} under={ref(ap.totalAfter)} sub={`${t.contractNow} ${inr(PORTAL.money.total)}`} />
           <MoneyRow label={t.billedWith} value={t.stage(CO3.billedWith)} />
         </div>
         <p className={c.apNote}>
@@ -2204,7 +2263,6 @@ function ApprovalsTab({ s, on, p, cue }: { s: ClientPortalState; on?: (a: Client
             <span className={ml ? c.ml : undefined}>{L.approve}</span>
           </Btn>
         </div>
-        {s.cur === "AED" && <FxNote lang={s.lang} />}
       </section>
       <ApprovedList s={s} p={p} />
     </>
@@ -2272,7 +2330,7 @@ function DocumentsTab({ s, on, p }: { s: ClientPortalState; on?: (a: ClientPorta
 
 /* ———————————————— portal: the page ———————————————— */
 
-export function ClientPortalPage({ p = 1, s = CLIENT_PORTAL_DEFAULT, on, cue }: ScreenProps<ClientPortalState, ClientPortalAction>) {
+export function ClientPortalPage({ uid, p = 1, s = CLIENT_PORTAL_DEFAULT, on, cue }: ScreenProps<ClientPortalState, ClientPortalAction>) {
   const L = PORTAL_LABELS[s.lang];
   const t = T[s.lang];
   const ml = s.lang === "ml";
@@ -2284,6 +2342,8 @@ export function ClientPortalPage({ p = 1, s = CLIENT_PORTAL_DEFAULT, on, cue }: 
     { id: "documents" as const, label: L.documents, icon: FileText },
   ];
   const waiting = s.step === "done" ? WAITING - 1 : WAITING;
+  /** the rate's label shows wherever a dirham figure does: money, approvals and documents */
+  const fx = s.cur === "AED" && (s.tab === "money" || s.tab === "approvals" || s.tab === "documents");
   const header = (
     <div className={c.pTop}>
       <span className={c.pBrand}>
@@ -2316,7 +2376,10 @@ export function ClientPortalPage({ p = 1, s = CLIENT_PORTAL_DEFAULT, on, cue }: 
             <b className={c.pTitle}>{t.title}</b>
             <span className={c.pTimes}>
               <Clock aria-hidden strokeWidth={2} />
-              {t.times}
+              {/* two parts that break only between them, so a long line (Malayalam) never runs into the switches */}
+              <span>
+                <span>{t.times[0]} ·</span> <span>{t.times[1]}</span>
+              </span>
             </span>
             {ml && (
               <span className={c.checkTag}>
@@ -2324,6 +2387,7 @@ export function ClientPortalPage({ p = 1, s = CLIENT_PORTAL_DEFAULT, on, cue }: 
                 Malayalam: to be checked
               </span>
             )}
+            {fx && <FxNote lang={s.lang} />}
           </span>
           <span className={c.pSwitches} data-box="switches" style={ringFor(cue, "switches")}>
             <Segmented
@@ -2350,11 +2414,18 @@ export function ClientPortalPage({ p = 1, s = CLIENT_PORTAL_DEFAULT, on, cue }: 
             />
           </span>
         </div>
-        {s.tab === "home" && <HomeTab s={s} on={on} p={p} cue={cue} />}
-        {s.tab === "live" && <LiveTab s={s} on={on} p={p} cue={cue} />}
-        {s.tab === "money" && <MoneyTab s={s} on={on} p={p} cue={cue} />}
-        {s.tab === "approvals" && <ApprovalsTab s={s} on={on} p={p} cue={cue} />}
-        {s.tab === "documents" && <DocumentsTab s={s} on={on} p={p} />}
+        {/*
+          The tab's content scrolls under the title when it is taller than the phone (the Malayalam words run longer,
+          and each phone has its own Malayalam font). English fits without a scroll in every tab and both currencies.
+          A new tab starts at its top (the key); the ref is the viewer's (see nestedScroll).
+        */}
+        <div key={`${s.tab} ${s.money} ${s.step}`} className={c.pScroll} ref={on ? (el) => nestedScroll(el) : undefined}>
+          {s.tab === "home" && <HomeTab uid={uid} s={s} on={on} p={p} cue={cue} />}
+          {s.tab === "live" && <LiveTab uid={uid} s={s} on={on} p={p} cue={cue} />}
+          {s.tab === "money" && <MoneyTab s={s} on={on} p={p} cue={cue} />}
+          {s.tab === "approvals" && <ApprovalsTab s={s} on={on} p={p} cue={cue} />}
+          {s.tab === "documents" && <DocumentsTab s={s} on={on} p={p} />}
+        </div>
       </div>
       <Toast show={!!s.toast}>
         {s.toast && <NoteIcon icon={s.toast.icon} />}

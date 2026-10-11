@@ -102,6 +102,7 @@ import {
   type ScreenProps,
   type Tone,
 } from "./kit";
+import { edgePan, inViewRef, revealRef, sheetRef } from "./screens-sales";
 import c from "./projects.module.css";
 
 /* ———————————————— shared ———————————————— */
@@ -126,10 +127,21 @@ function FilterChip({ on, onClick, children, id, style }: { on: boolean; onClick
   );
 }
 
-/** The kit's toast, drawn here so the tour can find it by its data-box */
-function ScreenToast({ show, cue, children }: { show: boolean; cue?: ScreenProps["cue"]; children: ReactNode }) {
+/**
+ * The kit's toast, drawn here so the tour can find it by its data-box. With `onDone` (the viewer) it is drawn only
+ * while it shows and goes by itself after a few seconds: the CSS animation's end calls `onDone`, which drops it from
+ * the state too, so it is not there on the way back from another screen (with reduced motion it stays until the next
+ * action). Without `onDone` (print, the hero, the tour) it is the kit's still toast, as the state says.
+ */
+function ScreenToast({ show, cue, children, className, onDone }: { show: boolean; cue?: ScreenProps["cue"]; children: ReactNode; className?: string; onDone?: () => void }) {
+  if (onDone)
+    return show ? (
+      <div className={cx(kitStyles.toast, kitStyles.toastOn, c.toastLive, className)} role="status" data-box="toast" ref={inViewRef} onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}>
+        {children}
+      </div>
+    ) : null;
   return (
-    <div className={cx(kitStyles.toast, show && kitStyles.toastOn)} role={show ? "status" : undefined} data-box="toast" style={ringFor(cue, "toast")}>
+    <div className={cx(kitStyles.toast, show && kitStyles.toastOn, className)} role={show ? "status" : undefined} data-box="toast" style={ringFor(cue, "toast")}>
       {children}
     </div>
   );
@@ -194,7 +206,10 @@ export type ScheduleState = {
   stage: number | null;
   /** the moved plan was saved */
   saved: boolean;
-  toast: string | null;
+  /** the two-week look-ahead was sent to the site */
+  sent: boolean;
+  /** the line after "Send to site" (it goes by itself); `n` counts the toasts, so each one is drawn anew */
+  toast: { n: number; title: string; sub?: string } | null;
 };
 export type ScheduleAction =
   | { type: "baseline" }
@@ -204,16 +219,19 @@ export type ScheduleAction =
   | { type: "move"; days: number }
   | { type: "stage"; n: number | null }
   | { type: "save" }
-  | { type: "send" };
+  | { type: "send" }
+  /** toast `n` has had its time on screen */
+  | { type: "dismiss"; n: number };
 
-export const SCHEDULE_DEFAULT: ScheduleState = { baseline: true, critical: false, shift: 0, dragging: false, stage: null, saved: false, toast: null };
+export const SCHEDULE_DEFAULT: ScheduleState = { baseline: true, critical: false, shift: 0, dragging: false, stage: null, saved: false, sent: false, toast: null };
 
+/** Every action clears the toast of the one before it, so a toast never outlives what it tells of */
 export function scheduleReduce(s: ScheduleState, a: ScheduleAction): ScheduleState {
   switch (a.type) {
     case "baseline":
-      return { ...s, baseline: !s.baseline };
+      return { ...s, baseline: !s.baseline, toast: null };
     case "critical":
-      return { ...s, critical: !s.critical, stage: null };
+      return { ...s, critical: !s.critical, stage: null, toast: null };
     case "drag": {
       const d = clampShift(a.days);
       return d === s.shift && s.dragging ? s : { ...s, shift: d, dragging: true, saved: d === s.shift && s.saved, stage: null, toast: null };
@@ -227,9 +245,14 @@ export function scheduleReduce(s: ScheduleState, a: ScheduleAction): ScheduleSta
     case "stage":
       return { ...s, stage: a.n === s.stage ? null : a.n, toast: null };
     case "save":
-      return s.shift ? { ...s, saved: true, toast: "New plan saved. The baseline stays as it was." } : s;
+      // no toast: the note on the chart turns to "Saved" and says the baseline stays
+      return s.shift ? { ...s, saved: true, toast: null } : s;
     case "send":
-      return { ...s, stage: null, toast: `Look-ahead sent to ${JITHIN.name}${MORNING_PLAN ? ` for the morning plan (${MORNING_PLAN.id})` : ""}` };
+      return s.sent
+        ? s
+        : { ...s, stage: null, sent: true, toast: { n: (s.toast?.n ?? 0) + 1, title: `Look-ahead sent to ${JITHIN.name}`, sub: MORNING_PLAN ? `For the morning plan (${MORNING_PLAN.id})` : undefined } };
+    case "dismiss":
+      return s.toast?.n === a.n ? { ...s, toast: null } : s;
   }
 }
 
@@ -315,8 +338,17 @@ function ScheduleKey() {
   );
 }
 
-/** A stage bill's pop-up: amount, status, dates, the change billed with it, the task it hangs on */
-function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h: number; on?: (a: ScheduleAction) => void; cue?: ScreenProps["cue"] }) {
+/** A stage's planned day after its task has moved `shift` days later, written the way data.ts writes it ("Mon 1 Mar 2027") */
+function movedDate(st: Stage, shift: number): string {
+  const iso = addDays(GANTT.start, st.day + shift);
+  return `${weekday(iso)} ${dayMonth(iso)}${/ \d{4}$/.test(st.date) ? ` ${parseDay(iso).getUTCFullYear()}` : ""}`;
+}
+
+/**
+ * A stage bill's pop-up: amount, status, dates, the change billed with it, the task it hangs on. `shift`: the days
+ * its task has moved later in this visit (the painting bill moves with the roof bar), so its planned day moves too.
+ */
+function StagePop({ st, x, y, h, shift = 0, on, cue }: { st: Stage; x: number; y: number; h: number; shift?: number; on?: (a: ScheduleAction) => void; cue?: ScreenProps["cue"] }) {
   const W = 284;
   const co = CHANGE_ORDERS.find((o) => o.billedWith === st.name && o.status === "Approved");
   const task = VILLA_GANTT.find((r) => r.id === STAGE_ROW[st.n]);
@@ -333,6 +365,9 @@ function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h
     rows.push({ k: `GST at ${Math.round(VILLA.gstRate * 100)}%`, v: inr(next.gst) });
     rows.push({ k: "Total", v: <b>{inr(next.total)}</b> });
     rows.push({ k: "Planned", v: next.planned });
+  } else if (st.status === "planned" && shift > 0) {
+    rows.push({ k: "Planned", v: <b>{movedDate(st, shift)}</b> });
+    rows.push({ k: "Moved", v: `${days(shift)} later, from ${st.date.replace(/ \d{4}$/, "")}` });
   } else {
     rows.push({ k: st.status === "paid" ? "Paid" : "Planned", v: st.date });
   }
@@ -343,12 +378,16 @@ function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h
   const left = x > G.w / 2 ? x - 16 - W : x + 16;
   const top = Math.max(6, Math.min(h - H - 6, y - 40));
   return (
+    // in the viewer the pop-up takes the keyboard (Escape closes it: the chart listens), comes into view on a phone,
+    // and gives the keyboard back to the mark that opened it (sheetRef)
     <aside
       className={c.pop}
       style={{ left: u(left), top: u(top), width: u(W), ...ringFor(cue, "pop") }}
       data-box="pop"
       role={on ? "dialog" : undefined}
       aria-label={on ? `Stage ${st.n}: ${st.name}` : undefined}
+      tabIndex={on ? -1 : undefined}
+      ref={on ? sheetRef : undefined}
     >
       <div className={c.popHead}>
         <div style={{ minWidth: 0 }}>
@@ -357,14 +396,7 @@ function StagePop({ st, x, y, h, on, cue }: { st: Stage; x: number; y: number; h
           </p>
           <h4 className={c.popTitle}>{st.name}</h4>
         </div>
-        {close ? (
-          // the kit's ghost icon button, here so it can take the focus when the pop-up opens
-          <button type="button" className={cx(kitStyles.iconBtn, kitStyles.iconGhost)} onClick={close} aria-label="Close" title="Close" autoFocus style={{ width: u(28), height: u(28) }}>
-            <X aria-hidden strokeWidth={1.9} />
-          </button>
-        ) : (
-          <IconBtn icon={X} label="Close" kind="ghost" style={{ width: u(28), height: u(28) }} />
-        )}
+        <IconBtn icon={X} label="Close" kind="ghost" onClick={close} style={{ width: u(28), height: u(28) }} />
       </div>
       <div className={c.popFig}>
         <b>{inr(st.amount)}</b>
@@ -466,15 +498,24 @@ function DelayCard({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
   );
 }
 
-function LookAheadCard({ p, on, cue, quiet }: { p: number; on?: (a: ScheduleAction) => void; cue?: ScreenProps["cue"]; quiet: boolean }) {
+function LookAheadCard({ p, on, cue, quiet, sent }: { p: number; on?: (a: ScheduleAction) => void; cue?: ScreenProps["cue"]; quiet: boolean; sent: boolean }) {
   const icon = [HardHat, Zap, ShieldCheck];
   return (
     <Card
       title="Next 2 weeks"
       action={
-        <Btn kind={quiet ? "soft" : "primary"} small icon={Send} onClick={on ? () => on({ type: "send" }) : undefined} id="sendBtn" style={ringFor(cue, "sendBtn")}>
-          Send to site
-        </Btn>
+        sent ? (
+          // as tall as the button it takes the place of, so the rows under it stay where they are
+          <span className={c.sentChip}>
+            <Chip tone="green" icon={CircleCheck}>
+              Sent to site
+            </Chip>
+          </span>
+        ) : (
+          <Btn kind={quiet ? "soft" : "primary"} small icon={Send} onClick={on ? () => on({ type: "send" }) : undefined} id="sendBtn" style={ringFor(cue, "sendBtn")}>
+            Send to site
+          </Btn>
+        )
       }
       id="lookahead"
       style={{ ...rise(p, 0.22), ...ringFor(cue, "lookahead") }}
@@ -538,6 +579,8 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
   const ri = idx.get(DRAG_ROW);
   const moved = Math.round(shift);
   const noteOn = shift > 0 && (dragK === undefined || dragK >= 1);
+  // a stage's pop-up opens over the same part of the chart: the note steps aside until it closes
+  const noteShown = noteOn && !stage;
   const floatLeft = GANTT.float - moved;
   const live = !!on;
   const todayX = gx(GANTT.today);
@@ -738,12 +781,14 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
             )}
 
             {/* what the move did */}
-            {noteOn && ROOF && (
+            {noteShown && ROOF && (
               <div
                 className={c.note}
                 style={{ left: u(G.labelW + 8), bottom: u(CHART_H - H + 6), width: u(Math.min(NOTE_W, todayX - G.labelW - 26)), opacity: dragK !== undefined ? span(dragK, 0.9, 1) : 1, ...ringFor(cue, "note") }}
                 data-box="note"
                 role="status"
+                // on a phone the note may be out of view to the left of the bar: once the bar is let go, the screen slides to show it
+                ref={on && !s.dragging ? revealRef : undefined}
               >
                 <span className={c.noteIcon} aria-hidden>
                   <CalendarClock strokeWidth={2} />
@@ -756,9 +801,12 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
                   <span>{moved === STEP ? VILLA_SCHEDULE.dragNote : floatLeft > 0 ? `Handover still ${GANTT.finish}: ${days(floatLeft)} of float left` : `Handover still ${GANTT.finish}, with no float left`}</span>
                   <div className={c.noteActs}>
                     {s.saved ? (
-                      <Chip tone="green" icon={CircleCheck}>
-                        Saved
-                      </Chip>
+                      <>
+                        <Chip tone="green" icon={CircleCheck}>
+                          New plan saved
+                        </Chip>
+                        <span className={c.noteSaved}>The baseline stays as it was.</span>
+                      </>
                     ) : (
                       <>
                         <Btn kind="primary" small icon={Save} onClick={on ? () => on({ type: "save" }) : undefined}>
@@ -777,7 +825,7 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
             {stage && stageRow !== undefined && (
               <>
                 {live && <span className={c.scrim} onClick={() => on?.({ type: "stage", n: null })} aria-hidden />}
-                <StagePop st={stage} x={billX(stage, shift)} y={gy(stageRow)} h={H} on={on} cue={cue} />
+                <StagePop key={stage.n} st={stage} x={billX(stage, shift)} y={gy(stageRow)} h={H} shift={MOVES_WITH.includes(STAGE_ROW[stage.n]) ? moved : 0} on={on} cue={cue} />
               </>
             )}
 
@@ -787,19 +835,23 @@ export function SchedulePage({ p = 1, s = SCHEDULE_DEFAULT, on, cue }: ScreenPro
                 {rows.length} of {VILLA_GANTT.length} tasks are on the critical path. A day lost on any of them moves the handover.
               </p>
             )}
+
+            {/* "Send to site" answers here, top right of the chart: over the grid right of the early tasks, where no bar, bill or label is */}
+            <ScreenToast key={s.toast?.n ?? 0} show={!!s.toast} cue={cue} className={c.schedToast} onDone={on ? () => s.toast && on({ type: "dismiss", n: s.toast.n }) : undefined}>
+              <CircleCheck aria-hidden strokeWidth={2} />
+              <span className={c.toastText}>
+                <b>{s.toast?.title}</b>
+                {s.toast?.sub && <span>{s.toast.sub}</span>}
+              </span>
+            </ScreenToast>
           </div>
         </Card>
 
         <div className={c.bottom}>
           <HealthCard p={p} on={on} cue={cue} />
           <DelayCard p={p} cue={cue} />
-          <LookAheadCard p={p} on={on} cue={cue} quiet={noteOn && !s.saved} />
+          <LookAheadCard p={p} on={on} cue={cue} quiet={noteOn && !s.saved} sent={s.sent} />
         </div>
-
-        <ScreenToast show={!!s.toast} cue={cue}>
-          <CircleCheck aria-hidden strokeWidth={2} />
-          {s.toast}
-        </ScreenToast>
       </div>
     </>
   );
@@ -986,7 +1038,7 @@ export function boardsReduce(s: BoardsState, a: BoardsAction): BoardsState {
     case "move":
       return moveCard(s, a.id, a.col);
     case "more":
-      return { ...s, open: s.open === a.col ? null : a.col };
+      return { ...s, open: s.open === a.col ? null : a.col, toast: null };
     case "handoff": {
       const at = placeOf(s, a.id);
       const to = at ? nextTeam(at.board) : null;
@@ -1027,7 +1079,7 @@ export const BOARDS_BOXES: Record<string, Box> = {
   "col-conduits": { x: 224, y: 130, w: 200, h: 618 },
   arrived: { x: 234, y: 174, w: 180, h: 187 },
   /** the amber box after the linked card is moved too early */
-  blockNote: { x: 434, y: 666, w: 620, h: 60 },
+  blockNote: { x: 474, y: 666, w: 540, h: 60 },
   /** the hand-off's toast, "Ajmal T. told, with 3 photos" */
   toast: { x: 605, y: 685, w: 278, h: 41 },
 };
@@ -1247,7 +1299,7 @@ function CardView({ id, board, col, s, colW, on, cue }: { id: string; board: Boa
   const meta = !ready && !done && k.due ? <Meta icon={CalendarClock}>{k.due}</Meta> : undefined;
   // the id shows once: at the top beside the chip when the foot holds a control, else in the foot
   const code = done || ready ? id : x.chip ? x.chip : undefined;
-  const chip = done || ready ? (x.chip ?? (done && k.photos ? <Meta icon={Camera}>{k.photos}</Meta> : undefined)) : undefined;
+  const chip = done || ready ? (x.chip ?? (done && k.photos ? <Meta icon={Camera}>{k.photos} photos</Meta> : undefined)) : undefined;
   return (
     <KanbanCard
       code={code}
@@ -1333,11 +1385,24 @@ function ListView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) {
       label: "Task",
       cell: (r) => {
         const k = CARDS[r.id];
-        const flag = k.blocked ? "Blocked" : k.linkedTo && !stepDone(s, k.linkedTo) ? `Waits for ${k.linkedTo}` : k.recurring ? "Repeats daily" : k.note && !workOf(r.id) ? k.note : undefined;
+        // the card's state as a chip that keeps its place; a long title takes a second line and never pushes it out
+        const flag: { text: string; tone: Tone; icon: typeof Ban } | undefined = k.blocked
+          ? { text: "Blocked", tone: "red", icon: Ban }
+          : k.linkedTo && !stepDone(s, k.linkedTo)
+            ? { text: `Waits for ${k.linkedTo}`, tone: "amber", icon: Link2 }
+            : k.recurring
+              ? { text: "Repeats daily", tone: "blue", icon: Repeat }
+              : undefined;
+        const note = !flag && k.note && !workOf(r.id) ? k.note : undefined;
         return (
           <span className={c.listTitle}>
-            <b>{k.title}</b>
-            {flag && <span>{flag}</span>}
+            <b title={k.title}>{k.title}</b>
+            {flag && (
+              <Chip tone={flag.tone} small icon={flag.icon} style={{ flex: "none" }}>
+                {flag.text}
+              </Chip>
+            )}
+            {note && <span className={c.listNote}>{note}</span>}
           </span>
         );
       },
@@ -1406,6 +1471,15 @@ function CalendarView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) 
   });
   const undated = rows.length - dated.length;
   const cells = Array.from({ length: CAL_DAYS }, (_, i) => addDays(WEEK0, i));
+  const shown = cells.reduce((n, d) => n + (byDay.get(d)?.length ?? 0), 0);
+  const outside = dated.length - shown;
+  const foot = [
+    shown ? `${shown} ${shown === 1 ? "card is" : "cards are"} due in these three weeks.` : dated.length ? "No card is due in these three weeks." : "No card on this board has a due date yet.",
+    outside ? `${outside} ${outside === 1 ? "is" : "are"} due outside them.` : "",
+    !dated.length ? "Give a card a due date to place it here." : undated ? `${undated} ${undated === 1 ? "has" : "have"} no due date: give a card a due date to place it here.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
     <Card pad={false} className={c.calCard} id="calendar" style={ringFor(cue, "calendar")}>
       <div className={c.calHead}>
@@ -1444,8 +1518,7 @@ function CalendarView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) 
       </div>
       <p className={c.calFoot}>
         <CalendarDays aria-hidden strokeWidth={1.9} />
-        {dated.length ? `${dated.length} cards with a due date in these three weeks.` : "No card on this board has a due date yet."}{" "}
-        {undated ? `${undated} more have none: give a card a due date to place it here.` : ""}
+        {foot}
       </p>
     </Card>
   );
@@ -1459,54 +1532,82 @@ function GanttView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) {
   const W = 1004;
   const DW = (W - LW) / CAL_DAYS;
   const X = (d: number) => LW + d * DW;
-  const HEAD = 44;
-  const RH = Math.min(46, Math.max(38, Math.floor(520 / Math.max(1, rows.length))));
+  // the head: a row for the weeks, then a row for the days (so no day line crosses a week's label)
+  const WEEK_H = 18;
+  const HEAD = 46;
+  // the rows share what the card leaves under the head (about 507, which keeps a clear gap over the foot line)
+  const RH = Math.min(52, Math.max(38, Math.floor(507 / Math.max(1, rows.length))));
   const H = HEAD + rows.length * RH;
-  const dated = rows.filter((r) => dueIso(CARDS[r.id].due)).length;
   const days21 = Array.from({ length: CAL_DAYS }, (_, i) => addDays(WEEK0, i));
+  const bars = rows.map((r) => {
+    const due = dueIso(CARDS[r.id].due);
+    const work = workOf(r.id);
+    // a card counted in days (curing, day 4 of 7) knows its own span; one with a due day runs from today to it
+    const byDays = work?.of && work.unit === "days" ? { from: today - (work.done - 1), to: today + (work.of - work.done) } : undefined;
+    const to = due ? daysBetween(WEEK0, due) : byDays?.to;
+    return { r, due, work, byDays, to };
+  });
+  const dated = bars.filter((x) => x.due).length;
+  const placed = bars.filter((x) => x.to !== undefined).length;
+  const none = rows.length - placed;
+  const foot = [
+    dated ? "Each bar runs from today to the card's due day." : placed ? "No open card on this board has a due date yet." : "No open card on this board has a due date yet. Give a card a due date to place it on the chart.",
+    placed && none ? `${none} ${none === 1 ? "card has" : "cards have"} no due date: give a card a due date to place it on the chart.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
     <Card className={c.tlCard} id="ganttView" style={ringFor(cue, "ganttView")}>
       <div className={c.tl} style={{ height: u(H) }} role="img" aria-label={`${BOARDS.find((b) => b.id === s.tab)?.label} board as a Gantt: ${dated} of ${rows.length} open cards have a due date (sample)`}>
         {days21.map((d, i) => (
-          <span key={d} className={cx(c.tlDay, parseDay(d).getUTCDay() === 0 && c.tlOff, i === today && c.tlToday)} style={{ left: u(X(i)), width: u(DW), height: u(H) }} aria-hidden>
-            {i % 7 === 0 && <b>{dayMonth(d)}</b>}
-            <i>{weekday(d).charAt(0)}</i>
+          <span key={d} className={cx(c.tlDay, parseDay(d).getUTCDay() === 0 && c.tlOff, i === today && c.tlToday)} style={{ left: u(X(i)), top: u(WEEK_H), width: u(DW), height: u(H - WEEK_H) }} aria-hidden>
             <em>{parseDay(d).getUTCDate()}</em>
           </span>
         ))}
-        <span className={c.tlCorner} style={{ top: u(HEAD - 18) }} aria-hidden>
+        {days21.map((d, i) =>
+          i % 7 === 0 ? (
+            <span key={`w${d}`} className={c.tlWeek} style={{ left: u(X(i)), width: u(DW * 7), height: u(H) }} aria-hidden>
+              {weekday(d)} {dayMonth(d)}
+            </span>
+          ) : null,
+        )}
+        <span className={c.tlCorner} style={{ top: u(HEAD - 20) }} aria-hidden>
           Card
         </span>
         <span className={c.tlHeadLine} style={{ top: u(HEAD) }} aria-hidden />
         <span className={c.tlNow} style={{ left: u(X(today)), top: u(HEAD - 6), height: u(H - HEAD + 6) }} aria-hidden />
-        {rows.map((r, i) => {
+        {bars.map(({ r, work, byDays, to }, i) => {
           const k = CARDS[r.id];
-          const due = dueIso(k.due);
           const y = HEAD + i * RH;
           const t = TONES[r.col.tone];
-          const work = workOf(r.id);
-          // a card counted in days (curing, day 4 of 7) knows its own span; one with a due day runs from today to it
-          const byDays = work?.of && work.unit === "days" ? { from: today - (work.done - 1), to: today + (work.of - work.done) } : undefined;
-          const dd = due ? daysBetween(WEEK0, due) : byDays?.to;
-          const x0 = X(Math.max(0, Math.min(byDays?.from ?? today, dd ?? today)));
-          const x1 = dd !== undefined ? X(Math.min(CAL_DAYS, dd + 1)) : x0;
-          const doneW = byDays && work?.of ? (X(today + 1) - x0) : 0;
+          const x0 = X(Math.max(0, Math.min(byDays?.from ?? today, to ?? today)));
+          const x1 = to !== undefined ? X(Math.min(CAL_DAYS, to + 1)) : x0;
+          const doneW = byDays && work?.of ? X(today + 1) - x0 : 0;
+          // a bar that ends in the chart's last days has no room after it: its words sit inside its end
+          const inside = to !== undefined && to >= CAL_DAYS - 4;
           return (
             <div key={r.id} className={c.tlRow} style={{ top: u(y), height: u(RH) }}>
+              {/* the card's number and column, then its name: the name takes a second line before it is cut */}
               <span className={c.tlLabel} style={{ width: u(LW - 16) }}>
-                <b>
+                <em>
                   <i style={{ background: t.dot }} aria-hidden />
-                  {r.id}
-                  <span>{k.title}</span>
-                </b>
-                <em>{r.col.label}</em>
+                  <b>{r.id}</b>
+                  {r.col.label}
+                  {k.blocked && (
+                    <span className={c.tlFlag} style={{ color: TONES.red.ink }}>
+                      <Ban aria-hidden strokeWidth={2.2} />
+                      Blocked
+                    </span>
+                  )}
+                </em>
+                <span title={k.title}>{k.title}</span>
               </span>
-              {dd !== undefined ? (
+              {to !== undefined ? (
                 <>
                   <span className={c.tlBar} style={{ left: u(x0), width: u(Math.max(DW * 0.6, x1 - x0)), background: t.bg, boxShadow: `inset 0 0 0 ${u(1)} ${t.dot}` }}>
                     {doneW > 0 && <i style={{ width: u(doneW), background: t.dot }} />}
                   </span>
-                  <span className={c.tlDue} style={{ left: u(x1 + 6), color: t.ink }}>
+                  <span className={c.tlDue} style={inside ? { right: u(W - x1 + 8), color: t.ink } : { left: u(x1 + 6), color: t.ink }}>
                     {k.due ? `Due ${k.due}` : byDays && work ? `Day ${work.done} of ${work.of}, ends ${weekday(addDays(WEEK0, byDays.to))} ${dayMonth(addDays(WEEK0, byDays.to))}` : ""}
                   </span>
                 </>
@@ -1521,8 +1622,7 @@ function GanttView({ s, cue }: { s: BoardsState; cue?: ScreenProps["cue"] }) {
       </div>
       <p className={c.calFoot}>
         <CalendarDays aria-hidden strokeWidth={1.9} />
-        {dated ? "Each bar runs from today to the card's due day." : "No open card on this board has a due date yet."}
-        {rows.length - dated ? ` ${rows.length - dated} have none: give a card a due date to place it on the chart.` : ""}
+        {foot}
       </p>
     </Card>
   );
@@ -1547,8 +1647,9 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
   const startDrag = (e: ReactPointerEvent<HTMLElement>, id: string) => {
     if (!on || e.button !== 0) return;
     if ((e.target as HTMLElement).closest("button")) return;
-    const board = (e.currentTarget.closest("[data-board]") as HTMLElement | null)?.getBoundingClientRect();
-    if (!board) return;
+    const boardEl = e.currentTarget.closest("[data-board]") as HTMLElement | null;
+    const board = boardEl?.getBoundingClientRect();
+    if (!boardEl || !board) return;
     const scale = board.width / BOARD_W;
     const x0 = e.clientX;
     const y0 = e.clientY;
@@ -1557,10 +1658,15 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
     let armed = !touch;
     let dragged = false;
     let timer = 0;
-    const colAt = (cx0: number) => {
-      const i = Math.floor(((cx0 - board.left) / board.width) * n);
-      return i >= 0 && i < n ? cols[i].id : null;
+    let at = { x: x0, y: y0 };
+    // the column under the pointer and the card's offset (the board's place is read again: on a phone it slides)
+    const tell = () => {
+      const r = boardEl.getBoundingClientRect();
+      const i = Math.floor(((at.x - r.left) / r.width) * n);
+      on({ type: "over", col: i >= 0 && i < n ? cols[i].id : null, dx: (at.x - x0 + slide.shift()) / scale, dy: (at.y - y0) / scale });
     };
+    // on a phone the panned screen slides when the card nears the panel's edge, so it can reach the next columns
+    const slide = edgePan(boardEl, tell);
     const block = (ev: TouchEvent) => {
       if (dragged && ev.cancelable) ev.preventDefault();
     };
@@ -1576,10 +1682,13 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
         dragged = true;
         on({ type: "lift", id });
       }
-      on({ type: "over", col: colAt(ev.clientX), dx, dy });
+      at = { x: ev.clientX, y: ev.clientY };
+      tell();
+      slide.at(ev.clientX);
     };
     const stop = (dropIt: boolean) => {
       window.clearTimeout(timer);
+      slide.stop();
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", cancel);
@@ -1600,12 +1709,16 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", cancel);
   };
-  const keyMove = (e: KeyboardEvent, id: string, ci: number) => {
-    if (!on) return;
+  const keyMove = (e: KeyboardEvent<HTMLElement>, id: string, ci: number) => {
+    // the card's own keys only: an arrow pressed on its button or its switch is theirs
+    if (!on || e.target !== e.currentTarget) return;
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!d || ci + d < 0 || ci + d >= cols.length) return;
     e.preventDefault();
+    // the card is drawn again in its new column: keep the keyboard on it, so the next arrow moves it again
+    const board = e.currentTarget.closest("[data-board]");
     on({ type: "move", id, col: cols[ci + d].id });
+    window.requestAnimationFrame(() => board?.querySelector<HTMLElement>(`[data-card="${id}"]`)?.focus());
   };
 
   const views = (
@@ -1710,6 +1823,7 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
                         className={cx(c.cw, c.cwLive, lifted && c.cwLift, s.fresh === id && c.cwFresh)}
                         style={style}
                         data-box={boxId}
+                        data-card={id}
                         data-drag=""
                         tabIndex={0}
                         role="group"
@@ -1756,7 +1870,7 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
         )}
 
         {s.note && (
-          <div className={c.blockNote} role="alert" data-box="blockNote" style={ringFor(cue, "blockNote")}>
+          <div className={c.blockNote} role="alert" data-box="blockNote" ref={on ? revealRef : undefined} style={ringFor(cue, "blockNote")}>
             <span className={c.blockIcon} aria-hidden>
               <Link2 strokeWidth={2} />
             </span>
@@ -1764,7 +1878,7 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
               <b>{s.note}</b>
               {linkCard && linkTo && (
                 <span>
-                  {linkCard.id} starts after {linkTo.id}, {linkTo.title} ({BOARDS.find((b) => b.id === HOME[linkTo.id].board)?.label}, due {linkTo.due})
+                  {linkCard.id} starts after {linkTo.id}, {linkTo.title.split(",")[0]} ({BOARDS.find((b) => b.id === HOME[linkTo.id].board)?.label}, due {linkTo.due})
                 </span>
               )}
             </div>
@@ -1772,7 +1886,7 @@ export function BoardsPage({ p = 1, s = BOARDS_DEFAULT, on, cue }: ScreenProps<B
           </div>
         )}
 
-        <ScreenToast show={!!s.toast && !s.note} cue={cue}>
+        <ScreenToast key={on ? s.moves.length : 0} show={!!s.toast && !s.note} cue={cue} onDone={on ? () => on({ type: "dismiss" }) : undefined}>
           <BadgeCheck aria-hidden strokeWidth={2} />
           {s.toast}
           {s.toast && s.fresh === HANDOFF.card && <span className={c.toastRule}>{HANDOFF.rule}</span>}

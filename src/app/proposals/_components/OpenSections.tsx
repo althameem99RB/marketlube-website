@@ -642,6 +642,10 @@ export function MarketsSection({ p }: { p: OpenProposal }) {
   const m = p.markets;
   const cell = "align-top text-[0.9375rem] leading-relaxed text-fg-2 lg:py-4 lg:pr-5";
   const heads = ["On a bill", "Records and connections", "Where the data lives", "AI at launch"] as const;
+  // the "More" column, only while at least one row's guide is public: with every guide still held, its heading sat
+  // over seven empty cells (Lintora's table, on the page and in the PDF; review, 11 Oct 2026). A table whose guides
+  // are public prints the column as before, a row without one keeping its cell empty
+  const more = m.rows.some((r) => r.post && printable(r.post.href));
   return (
     <Section id="countries" title={m.title} lead={m.lead} wide className="pp-markets">
       {/* one table, seven rows, no per-country headings; kept together in print */}
@@ -658,9 +662,11 @@ export function MarketsSection({ p }: { p: OpenProposal }) {
                   {h}
                 </th>
               ))}
-              <th role="columnheader" scope="col" className={TH}>
-                More
-              </th>
+              {more && (
+                <th role="columnheader" scope="col" className={TH}>
+                  More
+                </th>
+              )}
             </tr>
           </thead>
           <tbody role="rowgroup" className="max-lg:block">
@@ -679,13 +685,15 @@ export function MarketsSection({ p }: { p: OpenProposal }) {
                       {v}
                     </td>
                   ))}
-                  <td role="cell" className={cn(cell, "lg:pr-0", !post && "max-lg:hidden")}>
-                    {post && (
-                      <TextLink href={post.href} className="text-[0.9375rem] text-fg decoration-line-3 hover:text-blue-300 hover:decoration-blue-300">
-                        {post.label}
-                      </TextLink>
-                    )}
-                  </td>
+                  {more && (
+                    <td role="cell" className={cn(cell, "lg:pr-0", !post && "max-lg:hidden")}>
+                      {post && (
+                        <TextLink href={post.href} className="text-[0.9375rem] text-fg decoration-line-3 hover:text-blue-300 hover:decoration-blue-300">
+                          {post.label}
+                        </TextLink>
+                      )}
+                    </td>
+                  )}
                 </tr>
               );
             })}

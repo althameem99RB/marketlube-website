@@ -1,8 +1,9 @@
 /*
  * Lintora's tour stage (ConstructionTour.tsx): 1280 x 720 in plain pixels on Lintora's night ground (the rail's own
  * colour), the device frames moved by the camera, "Sample data" top left on every frame (the screens' own badge sits
- * top right, so the two never stack), the screen's name beside it, the scene's line as a caption at the bottom. Nothing animates by itself: every value is set from t, and the
- * screens inside draw "still" (no transitions, no CSS animations).
+ * top right, so the two never stack), the screen's name beside it, both on a band of the night ground once the
+ * camera has moved in, the scene's line as a caption at the bottom. Nothing animates by itself: every value is set
+ * from t, and the screens inside draw "still" (no transitions, no CSS animations).
  */
 .stage {
   position: relative;
@@ -25,6 +26,19 @@
 }
 
 /* ———————————————— the chips over every frame ———————————————— */
+
+/* The chips' band: the stage's own night over the top 58 px of a zoomed screen (ConstructionTour.tsx SAFE_TOP), so
+   the two chips never lie on a screen's words. A solid block, no line and no fade: it reads as the stage's ground */
+.band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58px;
+  background: #0e1726;
+  z-index: 11;
+  pointer-events: none;
+}
 
 .sample {
   position: absolute;

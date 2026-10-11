@@ -14,7 +14,8 @@
  *   shown at a readable size and pans sideways ("Swipe to see the whole screen"). Tablets and up: a sideways swipe
  *   on the panel goes to the next screen (never one that starts on a control or on something that drags).
  * - The screens are live, each through its own state and reducer (registry.tsx reduceScreens). No network, and no
- *   tel:, mailto: or WhatsApp links.
+ *   tel:, mailto: or WhatsApp links. A link from one screen to another (Today's cards, Ask's links) opens the screen
+ *   and the row it names (registry.tsx linkActions).
  * - On view and on each switch, counters count up and charts draw (about a second), once. Nothing animates under
  *   prefers-reduced-motion. Hidden in print: ConstructionScreensPrint shows all sixteen there.
  */
@@ -24,12 +25,14 @@ import { PRODUCT } from "./data";
 import { PhoneFrame } from "./frames";
 import {
   AREAS,
+  ASKING_SCREENS,
   DEFAULT_SCREENS,
   SCREEN_DEFAULTS,
   SCREEN_DEFS,
   SCREEN_ORDER,
   framed,
   isScreenId,
+  linkActions,
   reduceScreens,
   renderScreen,
   screenLabel,
@@ -214,23 +217,25 @@ export function ConstructionScreens({
   );
 
   // A screen can ask to open another one (its state's `go`, e.g. Today's project card opens the schedule): follow
-  // it once, after a beat, so its "Opening ..." toast is seen first
+  // it once, after a beat, so its "Opening ..." toast is seen first, and open the row the request names there (`ref`:
+  // "Frame and slabs" is Accounts' cost tab, the WPS file is Workforce's Dubai site; registry.tsx linkActions)
   const followed = useRef(new WeakSet<object>());
   useEffect(() => {
-    const g = (states[active] as unknown as { go?: { screen?: string } | null }).go;
+    const g = (states[active] as unknown as { go?: { screen?: string; ref?: string } | null }).go;
     if (!g || followed.current.has(g)) return;
     const to = g.screen;
-    if (typeof to !== "string" || !isScreenId(to) || to === active || !order.some((x) => x.id === to)) {
-      followed.current.add(g);
-      return;
-    }
     const from = active;
+    const open = typeof to === "string" && isScreenId(to) && to !== active && order.some((x) => x.id === to) ? to : null;
     const t = window.setTimeout(() => {
       followed.current.add(g);
-      go(to);
-      // the screens that ask (Today, Ask) then drop the request and its "Opening ..." toast, so they read fresh on return
-      if (from === "today") dispatch({ id: "today", a: { type: "settle" } });
-      else if (from === "ask") dispatch({ id: "ask", a: { type: "settle" } });
+      if (open) {
+        go(open);
+        for (const d of linkActions(open, g.ref, states)) dispatch(d);
+      }
+      // the screen that asked then drops the request and its "Opening ..." toast, so it reads fresh on return; it does
+      // so too when the screen asked for is not on this page, or the toast would stay for good
+      const asker = ASKING_SCREENS.find((id) => id === from);
+      if (asker) dispatch({ id: asker, a: { type: "settle" } });
     }, 650);
     return () => window.clearTimeout(t);
   }, [states, active, order, go]);

@@ -119,6 +119,7 @@ import {
   type ScreenProps,
   type Tone,
 } from "./kit";
+import { escapeTo, sheetRef } from "./screens-sales";
 import o from "./owner.module.css";
 
 /* ———————————————— shared ———————————————— */
@@ -274,13 +275,13 @@ export function todayReduce(s: TodayState, a: TodayAction): TodayState {
 }
 
 /**
- * Camera targets on the 1280 x 760 canvas, for the default (Group) view unless noted (checked against the DOM on
- * /dev/cx-owner). India view: P-101 to P-103, then `soon`. Dubai view: P-104 is the first card (x 224), then `wps`
- * and `crew`; its own bottom row is `ipc`, `advance` and `dubaiToday`.
+ * Camera targets on the 1280 x 760 canvas, for the default (Group) view unless noted (each is a data-box in the DOM;
+ * measured again in the viewer on 11 Oct 2026). India view: P-101 to P-103, then `soon`. Dubai view: P-104 is the
+ * first card (x 224), then `wps` and `crew`; its own bottom row is `ipc`, `advance` and `dubaiToday`.
  */
 export const TODAY_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
-  switch: { x: 573, y: 27, w: 245, h: 34 },
+  switch: { x: 553, y: 27, w: 265, h: 34 },
   head: { x: 224, y: 84, w: 1040, h: 22 },
   projects: { x: 224, y: 116, w: 1040, h: 172 },
   "p-P-101": { x: 224, y: 116, w: 251, h: 172 },
@@ -291,18 +292,18 @@ export const TODAY_BOXES: Record<string, Box> = {
   wps: { x: 487, y: 116, w: 514, h: 172 },
   crew: { x: 1013, y: 116, w: 251, h: 172 },
   money: { x: 224, y: 300, w: 1040, h: 82 },
-  received: { x: 224, y: 300, w: 187, h: 82 },
-  receive: { x: 423, y: 300, w: 212, h: 82 },
-  pay: { x: 647, y: 300, w: 170, h: 82 },
-  cash: { x: 829, y: 300, w: 245, h: 82 },
-  dubai: { x: 1086, y: 300, w: 178, h: 82 },
+  received: { x: 224, y: 300, w: 166, h: 82 },
+  receive: { x: 402, y: 300, w: 210, h: 82 },
+  pay: { x: 624, y: 300, w: 180, h: 82 },
+  cash: { x: 816, y: 300, w: 272, h: 82 },
+  dubai: { x: 1100, y: 300, w: 164, h: 82 },
   followUps: { x: 224, y: 394, w: 376, h: 354 },
   "f-f1": { x: 242, y: 486, w: 340, h: 40 },
   "f-f2": { x: 242, y: 526, w: 340, h: 40 },
   approvals: { x: 612, y: 394, w: 316, h: 354 },
   "ap-CO-03": { x: 630, y: 532, w: 280, h: 38 },
   alerts: { x: 940, y: 394, w: 324, h: 354 },
-  "al-pour": { x: 958, y: 456, w: 288, h: 44 },
+  "al-pour": { x: 958, y: 456, w: 288, h: 46 },
   ipc: { x: 224, y: 394, w: 376, h: 354 },
   advance: { x: 612, y: 394, w: 316, h: 354 },
   dubaiToday: { x: 940, y: 394, w: 324, h: 354 },
@@ -1168,7 +1169,18 @@ function ApprovalSheet({ a, s, on, cue }: { a: Approval; s: TodayState; on?: (x:
   return (
     <>
       <div className={o.scrim} onClick={close} aria-hidden />
-      <aside className={o.sheet} data-box="sheet" role={on ? "dialog" : undefined} aria-label={on ? `${a.kind} ${a.id}` : undefined} style={ringFor(cue, "sheet")}>
+      {/* in the viewer the sheet takes the keyboard, Escape closes it, and on a phone it slides into view (sheetRef) */}
+      <aside
+        className={o.sheet}
+        data-box="sheet"
+        role={on ? "dialog" : undefined}
+        aria-modal={on ? true : undefined}
+        aria-label={on ? `${a.kind}${DOC_ID.test(a.id) ? ` ${a.id}` : ""}: ${a.title}` : undefined}
+        tabIndex={on ? -1 : undefined}
+        ref={on ? sheetRef : undefined}
+        onKeyDown={escapeTo(close)}
+        style={ringFor(cue, "sheet")}
+      >
         <div className={o.sheetHead}>
           <div style={{ minWidth: 0 }}>
             <p className={o.sheetKicker}>
@@ -1453,15 +1465,15 @@ export function askReduce(s: AskState, a: AskAction): AskState {
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (the default answer, the draft; checked against the DOM on /dev/cx-owner) */
+/** Camera targets on the 1280 x 760 canvas (the default answer, the draft; measured again in the viewer on 11 Oct 2026) */
 export const ASK_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
   chat: { x: 224, y: 84, w: 680, h: 664 },
-  question: { x: 578, y: 104, w: 262, h: 38 },
-  answer: { x: 248, y: 156, w: 632, h: 431 },
-  looked: { x: 288, y: 235, w: 592, h: 48 },
-  confirm: { x: 288, y: 293, w: 592, h: 294 },
-  confirmBtn: { x: 779, y: 549, w: 87, h: 28 },
+  question: { x: 576, y: 104, w: 262, h: 38 },
+  answer: { x: 248, y: 156, w: 632, h: 440 },
+  looked: { x: 288, y: 235, w: 592, h: 46 },
+  confirm: { x: 288, y: 291, w: 592, h: 304 },
+  confirmBtn: { x: 779, y: 559, w: 87, h: 28 },
   input: { x: 244, y: 652, w: 640, h: 42 },
   side: { x: 916, y: 84, w: 348, h: 664 },
   chips: { x: 916, y: 84, w: 348, h: 268 },
@@ -1707,6 +1719,17 @@ const ACTION_GO: Record<string, ScreenId> = {
   "Open frame and slabs": "accounts",
 };
 
+/**
+ * The toast while the viewer opens a link: the screen, then the link's own words as they are written ("Opening
+ * Accounts: Frame and slabs"). A button that starts with "Open" drops that word ("Opening Schedule: the delay log"),
+ * and a link named like its screen says the screen once.
+ */
+function openingLine(go: Go): string {
+  const name = SCREEN_NAME[go.screen];
+  const what = go.ref?.replace(/^Open /, "") ?? "";
+  return what && what.toLowerCase() !== name.toLowerCase() ? `Opening ${name}: ${what}` : `Opening ${name}`;
+}
+
 export function AskPage({ p = 1, s = ASK_DEFAULT, on, cue }: ScreenProps<AskState, AskAction>) {
   const q = ASK_CHIPS.find((c) => c.id === s.chip)!;
   const ans = ASK_ANSWERS[s.chip];
@@ -1888,7 +1911,7 @@ export function AskPage({ p = 1, s = ASK_DEFAULT, on, cue }: ScreenProps<AskStat
         </div>
         <Toast show={!!s.go}>
           <ArrowRight aria-hidden strokeWidth={2} />
-          {s.go ? `Opening ${SCREEN_NAME[s.go.screen]}${s.go.ref ? `: ${s.go.ref.toLowerCase()}` : ""}` : ""}
+          {s.go ? openingLine(s.go) : ""}
         </Toast>
       </Page>
     </>

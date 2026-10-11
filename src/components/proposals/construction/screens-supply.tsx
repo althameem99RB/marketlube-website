@@ -8,8 +8,11 @@
  * tour pass neither, and every control is then inert. Tour moves: procurement's `amber` (0 to 1) reveals the cement
  * row of the material check (slate before, amber after); subcontractors' `stack` (0 to 1) brings RA-05's deductions
  * in one by one while the net counts down to its figure.
+ *
+ * In the viewer the payment advice sheet takes the keyboard when it opens and Escape closes it. A table column that
+ * holds a control (RA-05's stepper, the QS tick) is marked `ctl`, so its cells never clip.
  */
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -35,6 +38,8 @@ import {
 import {
   CEMENT_TREND,
   CLOSED_WORK_ORDERS,
+  COMPANY,
+  COMPANY_UAE,
   GRN0609_PHOTOS,
   GRNS,
   HOURS,
@@ -53,6 +58,7 @@ import {
   RA05_PHOTOS,
   RETURNABLES,
   RULES,
+  SHORT_DELIVERY_PHOTOS,
   SITE_PHOTOS,
   SITE_REPORT,
   STAFF,
@@ -114,8 +120,16 @@ const SITE_START = HOURS.sites.split(", ")[1].split(" to ")[0];
 
 /** A quantity in its unit: bags and metres whole with Indian grouping, tonnes and cubic metres to one decimal */
 const qty = (n: number, unit: string) => (unit === "bags" || unit === "m" || unit === "boxes" || unit === "m²" ? `${indian(n)} ${unit}` : `${n.toFixed(1)} ${unit}`);
-/** Rupees, or dirhams with two decimals (rule 3) */
+/** Rupees, or dirhams with two decimals (rule 3: tables) */
 const amt = (n: number, cur: "INR" | "AED") => money(n, cur);
+/** The same in a list or on a card, where dirhams go whole (as Today's cards print them) */
+const amtShort = (n: number, cur: "INR" | "AED") => (cur === "AED" ? `AED ${western(n)}` : inr(n));
+
+/** A sheet takes the keyboard when it opens (the viewer only), and Escape closes it */
+const sheetFocus = (el: HTMLElement | null) => {
+  if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true });
+};
+const escapeTo = (fn?: () => void) => (fn ? (e: KeyboardEvent) => e.key === "Escape" && (e.preventDefault(), fn()) : undefined);
 
 /** The page body as a box the tour can zoom to (Page takes no data attribute, so a quiet layer marks it) */
 function PageBox() {
@@ -185,6 +199,9 @@ function Filters<T extends string>({ items, value, onChange, label, id, style }:
   );
 }
 
+/** A column that holds a control (a stepper, a tick) and not text: its cells never clip and never draw an ellipsis */
+type BoxColumn<R> = Column<R> & { ctl?: boolean };
+
 /**
  * The kit's table, drawn with the kit's own classes, plus a box and a class per row (the kit Table takes neither):
  * the tour zooms to a row, and a status row carries its tint (the cement row in amber)
@@ -202,7 +219,7 @@ function BoxTable<R>({
   className,
   id,
 }: {
-  cols: readonly Column<R>[];
+  cols: readonly BoxColumn<R>[];
   rows: readonly R[];
   rowKey: (row: R, i: number) => string;
   active?: string;
@@ -214,7 +231,7 @@ function BoxTable<R>({
   className?: string;
   id?: string;
 }) {
-  const al = (c: Column<R>) => (c.align === "right" ? kitStyles.right : c.align === "center" ? kitStyles.center : undefined);
+  const al = (c: BoxColumn<R>) => cx(c.align === "right" ? kitStyles.right : c.align === "center" ? kitStyles.center : undefined, c.ctl && x.ctl);
   return (
     <table className={cx(kitStyles.table, dense && kitStyles.tableDense, className)} aria-label={label} data-box={id}>
       <colgroup>
@@ -341,20 +358,24 @@ export function procurementReduce(s: ProcurementState, a: ProcurementAction): Pr
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas, measured against the DOM on /dev/cx-supply (each element carries data-box) */
+/**
+ * Camera targets on the 1280 x 760 canvas. Each is its element's data-box rectangle, measured on the screens stage
+ * (/dev/proposal-tour?kit=construction&view=screens) on 11 Oct 2026, after the review's layout fixes. Measure again after any
+ * layout change: the tour aims its camera with these.
+ */
 export const PROCUREMENT_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
-  tabs: { x: 224, y: 92, w: 1040, h: 34 },
-  request: { x: 224, y: 138, w: 688, h: 124 },
-  compare: { x: 224, y: 274, w: 688, h: 474 },
-  "q-A": { x: 372, y: 337, w: 167, h: 294 },
-  "q-B": { x: 549, y: 337, w: 167, h: 294 },
-  "q-C": { x: 727, y: 337, w: 167, h: 294 },
-  reason: { x: 242, y: 643, w: 652, h: 87 },
-  check: { x: 928, y: 138, w: 336, h: 224 },
-  "chk-cement": { x: 936, y: 199, w: 320, h: 62 },
-  po: { x: 928, y: 374, w: 336, h: 374 },
-  sendBtn: { x: 1056, y: 696, w: 190, h: 36 },
+  tabs: { x: 224, y: 84, w: 1040, h: 34 },
+  request: { x: 224, y: 130, w: 688, h: 124 },
+  compare: { x: 224, y: 266, w: 688, h: 482 },
+  "q-A": { x: 372, y: 330, w: 167, h: 328 },
+  "q-B": { x: 549, y: 330, w: 167, h: 328 },
+  "q-C": { x: 727, y: 330, w: 167, h: 328 },
+  reason: { x: 242, y: 658, w: 652, h: 77 },
+  check: { x: 928, y: 130, w: 336, h: 238 },
+  "chk-cement": { x: 938, y: 194, w: 316, h: 65 },
+  po: { x: 928, y: 380, w: 336, h: 368 },
+  sendBtn: { x: 1055, y: 697, w: 191, h: 36 },
 };
 
 /* ———————————————— procurement: the comparison ———————————————— */
@@ -397,9 +418,9 @@ function RequestStrip({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
           {MR_0418.project}, {PROJECTS["P-102"].place} · {FASIL.name}, {MR_0418.date}
         </span>
         <div className={x.reqTitleRow}>
-          <h3 className={x.reqTitle}>
+          <p className={x.reqTitle}>
             {MR_0418.lines[0].item.split(", ")[0]}, {MR_0418.total} t
-          </h3>
+          </p>
           <Chip tone="amber">Needed by {MR_0418.needBy}</Chip>
         </div>
         <p className={x.reqFor}>For the {MR_0418.forWhat}</p>
@@ -558,7 +579,7 @@ function PoCard({ s, on, p, cue }: { s: ProcurementState; on?: (a: ProcurementAc
         <Step state="done" title={`Raised by ${MUNEER.name}`} sub={`From ${FASIL.name}'s request, ${MR_0418.date}`} />
         <Step state={s.sent ? "done" : blocked ? "todo" : "wait"} title={s.sent ? `Approved by ${ANIL.name}` : blocked ? `Your note, then ${ANIL.name}` : PO_1187.status} sub={`${LIMIT_NOTE}${s.sent ? " (sample: at once)" : ""}`} />
         <Step state={s.sent ? "done" : "todo"} title={s.sent ? `Sent to ${nameOf(po.q)} on WhatsApp` : "Send to the supplier on WhatsApp"} sub={s.sent ? `${TODAY.time} · rule AR-32 · PDF attached` : "Rule AR-32 sends it once approved"} />
-        <Step state="todo" title="Delivery and GRN" sub={`Due by ${MR_0418.needBy} · reminder the day before (AR-33)`} />
+        <Step state="todo" title="Delivery and GRN" sub={`Due by ${MR_0418.needBy} · AR-33 reminds the day before`} />
       </ol>
       <div className={x.poFoot}>
         <span className={x.hint}>{blocked ? "Add a note on the comparison first." : s.sent ? "Approved and on its way." : `${ANIL.name} approves on his phone.`}</span>
@@ -652,6 +673,9 @@ function DeliveriesMini({ on, p }: { on?: (a: ProcurementAction) => void; p: num
               </b>
               <span className={g.short ? x.warnInk : x.good}>{g.short ? `${qty(g.short, g.unit)} short` : `${g.received} of ${g.ordered} ${g.unit}`}</span>
             </div>
+            <span className={x.meter} role="img" aria-label={`${g.received} of ${g.ordered} ${g.unit} received`}>
+              <i style={{ width: `${((g.received / g.ordered) * 100 * easeOutCubic(span(p, 0.15, 0.85))).toFixed(1)}%`, background: g.short ? TONES.amber.solid : TONES.green.solid }} />
+            </span>
             <div className={x.mcFoot}>
               <span>{g.when}</span>
               <span>{g.short ? "Supplier told (AR-34)" : "Three-way match"}</span>
@@ -659,6 +683,7 @@ function DeliveriesMini({ on, p }: { on?: (a: ProcurementAction) => void; p: num
           </li>
         ))}
       </ul>
+      <p className={cx(x.hint, x.pushDown)}>Each delivery note updates the store&apos;s stock.</p>
     </Card>
   );
 }
@@ -815,6 +840,11 @@ function SlipArt() {
 }
 
 const GPS = RA05_PHOTOS.gps;
+/**
+ * GRN-0609's two photos of the short load. Their times and initials are the ones AR-34 sent the supplier
+ * (SHORT_DELIVERY_PHOTOS, which the Automations preview prints too), so the two screens say the same.
+ */
+const SHORT_PHOTOS = GRN0609_PHOTOS.photos.map((ph, i) => ({ what: ph.what, at: SHORT_DELIVERY_PHOTOS.photos[i]?.at ?? ph.at, by: SHORT_DELIVERY_PHOTOS.stamp }));
 
 /** A photo of the M-sand load or its heap, drawn (a sample picture) */
 function SandArt({ heap }: { heap?: boolean }) {
@@ -846,17 +876,18 @@ function SandArt({ heap }: { heap?: boolean }) {
 function GrnTab({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
   const [ok, short] = GRNS;
   const ar34 = PREVIEWS["AR-34"];
-  const slipPhoto = SITE_PHOTOS.find((ph) => ph.what.includes(ok.id));
+  /** when the slip was photographed: the site report's own photo of it, else the delivery's time ("Today, 10:05 am") */
+  const slipAt = SITE_PHOTOS.find((ph) => ph.what.includes(ok.id))?.at ?? ok.when.split(", ").pop() ?? ok.when;
   const store = P101_STORE.find((r) => r.item === ok.item);
   return (
     <div className={x.grnGrid}>
-      <Card title={ok.id} sub={`${ok.project} · ${ok.item} · ${ok.when}`} action={<Chip tone="green">{`${ok.received} of ${ok.ordered} ${ok.unit}`}</Chip>} id="grn-ok" style={{ ...rise(p, 0.02), ...ringFor(cue, "grn-ok") }}>
+      <Card title={ok.id} sub={`${ok.project} · ${ok.when}`} action={<Chip tone="green">{`${ok.received} of ${ok.ordered} ${ok.unit}`}</Chip>} id="grn-ok" style={{ ...rise(p, 0.02), ...ringFor(cue, "grn-ok") }}>
         <div className={cx(x.fill, x.grow)}>
           <div className={x.slip}>
             <SlipArt />
             <span className={x.stamp}>
               <MapPin aria-hidden strokeWidth={2} />
-              {slipPhoto?.at ?? ok.when} · {GPS} · {SITE_REPORT.initials}
+              {slipAt} · {GPS} · {SITE_REPORT.initials}
             </span>
             <span className={x.slipTag}>Delivery slip, photo</span>
           </div>
@@ -870,7 +901,7 @@ function GrnTab({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
             <div>
               <dt>Received by</dt>
               <dd>
-                {SITE_REPORT.by}, {slipPhoto?.at ?? ok.when} · synced {ok.synced}
+                {SITE_REPORT.by}, {slipAt} · synced {ok.synced}
               </dd>
             </div>
             <div>
@@ -917,13 +948,19 @@ function GrnTab({ p, cue }: { p: number; cue?: ScreenProps["cue"] }) {
             </span>
           </div>
           <div className={x.shots}>
-            {GRN0609_PHOTOS.photos.map((ph, i) => (
-              <span key={ph.at} className={x.shot}>
+            {SHORT_PHOTOS.map((ph, i) => (
+              <span key={ph.what} className={x.shot} role="img" aria-label={`Sample photo, a drawing: ${ph.what.toLowerCase()}, ${ph.at}, GPS, ${ph.by}`}>
                 <SandArt heap={i === 1} />
-                <span className={x.shotTag}>{ph.what}</span>
-                <span className={x.stamp}>
-                  <MapPin aria-hidden strokeWidth={2} />
-                  {ph.at} · {GPS} · {GRN0609_PHOTOS.by}
+                <span className={x.shotTag} aria-hidden>
+                  {ph.what}
+                </span>
+                <span className={x.stampBar} aria-hidden>
+                  <span>{ph.at}</span>
+                  <span>
+                    <MapPin strokeWidth={2.2} />
+                    GPS
+                  </span>
+                  <b>{ph.by}</b>
                 </span>
               </span>
             ))}
@@ -1312,26 +1349,26 @@ export function subcontractorsReduce(s: SubcontractorsState, a: SubcontractorsAc
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas, measured against the DOM on /dev/cx-supply (each element carries data-box) */
+/** Camera targets on the 1280 x 760 canvas: every data-box rectangle, measured on the screens stage on 11 Oct 2026 */
 export const SUBCONTRACTORS_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
-  tabs: { x: 224, y: 92, w: 1040, h: 34 },
-  list: { x: 224, y: 138, w: 296, h: 610 },
-  "sub-rasheed": { x: 234, y: 232, w: 276, h: 98 },
-  bill: { x: 536, y: 138, w: 728, h: 244 },
-  "m-block": { x: 554, y: 233, w: 692, h: 46 },
-  deductions: { x: 536, y: 394, w: 480, h: 248 },
-  "d-retention": { x: 554, y: 457, w: 444, h: 40 },
-  "d-advance": { x: 554, y: 497, w: 444, h: 40 },
-  "d-tds": { x: 554, y: 537, w: 444, h: 40 },
-  "d-backCharge": { x: 554, y: 577, w: 444, h: 40 },
-  advance: { x: 1028, y: 394, w: 236, h: 118 },
-  retention: { x: 1028, y: 524, w: 236, h: 118 },
-  approve: { x: 536, y: 654, w: 728, h: 94 },
-  net: { x: 554, y: 668, w: 190, h: 66 },
-  approveBtn: { x: 978, y: 698, w: 268, h: 36 },
+  tabs: { x: 224, y: 84, w: 1040, h: 34 },
+  list: { x: 224, y: 130, w: 296, h: 618 },
+  "sub-rasheed": { x: 232, y: 216, w: 280, h: 106 },
+  bill: { x: 536, y: 130, w: 728, h: 248 },
+  "m-block": { x: 554, y: 228, w: 692, h: 48 },
+  deductions: { x: 536, y: 390, w: 480, h: 260 },
+  "d-retention": { x: 554, y: 455, w: 444, h: 37 },
+  "d-advance": { x: 554, y: 491, w: 444, h: 37 },
+  "d-tds": { x: 554, y: 528, w: 444, h: 37 },
+  "d-backCharge": { x: 554, y: 565, w: 444, h: 37 },
+  advance: { x: 1028, y: 390, w: 236, h: 124 },
+  retention: { x: 1028, y: 526, w: 236, h: 124 },
+  approve: { x: 536, y: 663, w: 728, h: 85 },
+  net: { x: 554, y: 680, w: 130, h: 50 },
+  approveBtn: { x: 973, y: 698, w: 273, h: 36 },
   /** with `sheet` open */
-  sheet: { x: 864, y: 84, w: 400, h: 664 },
+  sheet: { x: 864, y: 76, w: 400, h: 672 },
 };
 
 /* ———————————————— subcontractors: the list ———————————————— */
@@ -1361,7 +1398,7 @@ function SubList({ s, on, base, p, cue }: { s: SubcontractorsState; on?: (a: Sub
       {s.who === "dubai" && (
         <p className={x.listGroup}>
           <Building2 aria-hidden strokeWidth={2} />
-          Sample Builders LLC, dirhams
+          {COMPANY_UAE.name}, dirhams
         </p>
       )}
       <ul className={x.subList}>
@@ -1388,12 +1425,12 @@ function SubList({ s, on, base, p, cue }: { s: SubcontractorsState; on?: (a: Sub
                       {sub.rating.toFixed(1)}
                     </span>
                   </span>
-                  <b className={x.subBilled}>{amt(live.billed, sub.currency)}</b>
+                  <b className={x.subBilled}>{amtShort(live.billed, sub.currency)}</b>
                 </span>
                 <span className={x.subLine}>
                   <span className={x.subTrade}>{tradeOf(sub)}</span>
                   <span className={x.subHeld} title="Retention held">
-                    {amt(live.retention, sub.currency)}
+                    {amtShort(live.retention, sub.currency)}
                   </span>
                 </span>
                 <span className={cx(x.subLine, long && x.subLineWrap)}>
@@ -1480,7 +1517,7 @@ function BillCard({ s, on, bill, p, cue }: { s: SubcontractorsState; on?: (a: Su
   const fmtQ = (n: number, unit: string) => (unit === "m³" ? n.toFixed(1) : indian(n));
   const live = !!on && !s.sent;
   const photo = (i: 0 | 1) => (i === 0 ? RA05_PHOTOS.block : RA05_PHOTOS.plaster);
-  const cols: Column<MRow>[] = [
+  const cols: BoxColumn<MRow>[] = [
     {
       key: "item",
       label: "Item and photo",
@@ -1515,6 +1552,7 @@ function BillCard({ s, on, bill, p, cue }: { s: SubcontractorsState; on?: (a: Su
       label: "This bill",
       w: 120,
       align: "right",
+      ctl: true,
       cell: (r) => {
         if (r.kind === "gross") return null;
         const l = RA05.lines[r.i];
@@ -1561,6 +1599,7 @@ function BillCard({ s, on, bill, p, cue }: { s: SubcontractorsState; on?: (a: Su
       label: "QS",
       w: 36,
       align: "center",
+      ctl: true,
       cell: (r) => (r.kind === "gross" ? null : <Check on label={`Checked by ${SREEJA.name}`} />),
     },
   ];
@@ -1763,7 +1802,17 @@ function AdviceSheet({ s, on, bill, cue }: { s: SubcontractorsState; on?: (a: Su
   return (
     <>
       <div className={x.scrim} onClick={close} aria-hidden />
-      <aside className={x.sheet} data-box="sheet" role={on ? "dialog" : undefined} aria-label={on ? `Payment advice for ${RA05.id}` : undefined} style={ringFor(cue, "sheet")}>
+      <aside
+        className={x.sheet}
+        data-box="sheet"
+        role={on ? "dialog" : undefined}
+        aria-modal={on ? true : undefined}
+        aria-label={on ? `Payment advice for ${RA05.id}` : undefined}
+        tabIndex={on ? -1 : undefined}
+        ref={on ? sheetFocus : undefined}
+        onKeyDown={escapeTo(close)}
+        style={ringFor(cue, "sheet")}
+      >
         <div className={x.sheetHead}>
           <div style={{ minWidth: 0 }}>
             <p className={x.sheetKicker}>
@@ -1806,7 +1855,7 @@ function AdviceSheet({ s, on, bill, cue }: { s: SubcontractorsState; on?: (a: Su
                   <b>{inr(bill.net)}</b>
                 </span>
                 <span style={{ marginTop: u(4) }}>
-                  Paid after {ANIL.name} approves. Your insurance ends {RA05.insuranceEnds}: please renew it, or payments hold that day. Sample Builders
+                  Paid after {ANIL.name} approves. Your insurance ends {RA05.insuranceEnds}: please renew it, or payments hold that day. {COMPANY.name}
                 </span>
               </span>
             </WhatsAppBubble>

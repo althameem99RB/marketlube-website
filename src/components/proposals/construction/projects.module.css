@@ -33,6 +33,29 @@ button.filterOn:hover {
   box-shadow: none;
 }
 
+/*
+ * A toast in the viewer (screens-projects.tsx ScreenToast with onDone): it goes by itself after a few seconds, and the
+ * animation's end drops it from the state. Print, the hero and the tour draw the kit's still toast instead.
+ */
+.toastLive {
+  animation: toastLife 5200ms ease both;
+}
+@keyframes toastLife {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* ═══════════════════════════════ schedule ═══════════════════════════════ */
 
 .controls {
@@ -291,6 +314,39 @@ button.dia:hover {
   gap: calc(var(--cku) * 8);
   margin-top: calc(var(--cku) * 7);
 }
+.noteSaved {
+  font-size: calc(var(--cku) * 11.5);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* "Send to site" answers top right of the chart, over the grid right of the early tasks (no bar, bill or label there) */
+.chart .schedToast {
+  left: auto;
+  right: calc(var(--cku) * 8);
+  top: calc(var(--cku) * 50);
+  bottom: auto;
+  align-items: flex-start;
+  padding: calc(var(--cku) * 10) calc(var(--cku) * 16) calc(var(--cku) * 10) calc(var(--cku) * 12);
+  transform: none;
+}
+.schedToast > svg {
+  margin-top: calc(var(--cku) * 1);
+}
+.toastText {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cku) * 1);
+  line-height: 1.35;
+}
+.toastText b {
+  font-weight: 600;
+}
+.toastText span {
+  font-size: calc(var(--cku) * 11.5);
+  font-weight: 400;
+  color: #aeb8c8;
+}
 .critNote {
   position: absolute;
   left: calc(var(--cku) * 220);
@@ -400,6 +456,11 @@ button.dia:hover {
   grid-template-columns: calc(var(--cku) * 344) calc(var(--cku) * 320) minmax(0, 1fr);
   gap: calc(var(--cku) * 12);
   min-height: 0;
+}
+.sentChip {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--cku) * 28);
 }
 .cardNote {
   font-size: calc(var(--cku) * 11);
@@ -866,7 +927,8 @@ button.more:hover {
   display: flex;
   align-items: center;
   gap: calc(var(--cku) * 12);
-  width: calc(var(--cku) * 620);
+  /* 540: it shows whole on a phone, where the viewer shows about 580 of the browser screen's 1280 at a time */
+  width: calc(var(--cku) * 540);
   padding: calc(var(--cku) * 12) calc(var(--cku) * 12) calc(var(--cku) * 12) calc(var(--cku) * 14);
   border-radius: var(--r-tile);
   background: var(--amber-t);
@@ -919,27 +981,32 @@ button.more:hover {
   color: var(--ink-3);
   letter-spacing: 0.02em;
 }
+/* the task cell: the name (two lines at most, then cut), its state chip (never cut), or its note (cut first) */
 .listTitle {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: calc(var(--cku) * 8);
   min-width: 0;
 }
 .listTitle b {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  flex: 0 1 auto;
+  min-width: 0;
   font-weight: 600;
-  white-space: nowrap;
+  line-height: calc(var(--cku) * 15);
+  white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
-  flex: none;
-  max-width: 100%;
 }
-.listTitle span {
+.listNote {
+  flex: 0 1000 auto;
+  min-width: 0;
   font-size: calc(var(--cku) * 11.5);
   color: var(--ink-3);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  min-width: 0;
 }
 .listWho {
   display: flex;
@@ -1094,29 +1161,17 @@ button.more:hover {
   position: relative;
   flex: none;
 }
+/* a day's column: its number in the head's second row, its line down the rows */
 .tlDay {
   position: absolute;
-  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: calc(var(--cku) * 15);
+  padding-top: calc(var(--cku) * 7);
   box-shadow: inset var(--hair) 0 0 var(--line);
   font-size: calc(var(--cku) * 11);
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
-}
-.tlDay b {
-  position: absolute;
-  top: calc(var(--cku) * -1);
-  left: calc(var(--cku) * 5);
-  font-size: calc(var(--cku) * 11);
-  font-weight: 600;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.tlDay i {
-  display: none;
 }
 .tlDay em {
   font-style: normal;
@@ -1128,6 +1183,19 @@ button.more:hover {
 .tlToday em {
   color: var(--ink);
   font-weight: 600;
+}
+/* a week: its Monday in the head's first row (over the day cells, so no day line crosses it) and its line down the chart */
+.tlWeek {
+  position: absolute;
+  top: 0;
+  padding-left: calc(var(--cku) * 6);
+  box-shadow: inset var(--hair) 0 0 var(--line-2);
+  font-size: calc(var(--cku) * 11);
+  font-weight: 600;
+  line-height: calc(var(--cku) * 16);
+  color: var(--ink-2);
+  white-space: nowrap;
+  pointer-events: none;
 }
 .tlHeadLine {
   position: absolute;
@@ -1148,6 +1216,7 @@ button.more:hover {
   right: 0;
   border-bottom: var(--hair) solid var(--line);
 }
+/* a row's label: the card's number and column, then its name on one or two lines */
 .tlLabel {
   position: absolute;
   left: 0;
@@ -1158,35 +1227,47 @@ button.more:hover {
   gap: calc(var(--cku) * 1);
   min-width: 0;
 }
-.tlLabel b {
+.tlLabel em {
   display: flex;
   align-items: center;
   gap: calc(var(--cku) * 6);
-  font-size: calc(var(--cku) * 11.5);
-  font-weight: 600;
+  font-style: normal;
+  font-size: calc(var(--cku) * 11);
+  line-height: calc(var(--cku) * 13);
   color: var(--ink-3);
   white-space: nowrap;
-  min-width: 0;
 }
-.tlLabel b i {
+.tlLabel em i {
   width: calc(var(--cku) * 7);
   height: calc(var(--cku) * 7);
   border-radius: calc(var(--cku) * 2);
   flex: none;
 }
-.tlLabel b span {
+.tlLabel em b {
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+.tlFlag {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 3);
+  font-weight: 600;
+}
+.tlFlag svg {
+  width: calc(var(--cku) * 11);
+  height: calc(var(--cku) * 11);
+}
+.tlLabel > span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  padding-left: calc(var(--cku) * 13);
   font-size: calc(var(--cku) * 12);
   font-weight: 500;
+  line-height: calc(var(--cku) * 14);
   color: var(--ink);
   overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-.tlLabel em {
-  padding-left: calc(var(--cku) * 13);
-  font-style: normal;
-  font-size: calc(var(--cku) * 11);
-  color: var(--ink-3);
 }
 .tlBar {
   position: absolute;

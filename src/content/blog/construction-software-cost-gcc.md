@@ -117,7 +117,7 @@ Four things move the bill from one Gulf country to the next: VAT and e-invoicing
 ### Oman
 
 - **VAT:** 5% since 16 April 2021 (PwC and CMS, read 8 October 2026).
-- **E-invoicing:** the Oman Tax Authority's Fawtara system starts in phases: about 100 large companies it chose from August 2026, all large VAT-registered companies from February 2027, and all other VAT-registered taxpayers from August 2027 (VATupdate, 27 July 2026, citing the authority's FAQ, and KPMG, October 2025, read 8 October 2026; not yet read on the authority's own site). We quote the Fawtara link.
+- **E-invoicing:** the Oman Tax Authority's Fawtara system becomes a duty on two dates. Companies with yearly supplies above OMR 5 million start on 1 April 2027, and all others on 1 October 2027. This is Tax Authority Decision 189/2026, in the Official Gazette of 9 August 2026, and it replaced an earlier plan of four phases from August 2026. About 100 companies chose to start early in a pilot from August 2026 (Oman Observer, 9 August 2026; KPMG, 13 August 2026; Comarch, 20 August 2026; all read 11 October 2026. We did not open the Gazette itself). We quote the Fawtara link.
 - **Wages:** at least 90% of workers must be paid through WPS from November 2025 wages, under Ministerial Resolution 729 of 2024 (Gulf News, search summary read 11 October 2026). The payroll pack (OMR 500) builds that file.
 - **Hosting:** Oman's data law (Royal Decree 6/2022) has been fully enforceable since 5 February 2026. Sending data abroad needs consent, and sensitive data may need approval (CMS, 11 February 2026, read 11 October 2026). Our earlier research found no large cloud region in Oman, so your contract with us records your consent to hosting outside it.
 
@@ -130,7 +130,7 @@ Four things move the bill from one Gulf country to the next: VAT and e-invoicing
 
 ## What other sellers publish
 
-We looked for published prices on 11 October 2026 through web search. It is a US index, not a Gulf view, and we read summaries, not the pages. The table is in alphabetical order. It is not a ranking.
+We looked for published prices on 11 October 2026 through web search. The search shows results as seen from outside the Gulf, so a buyer there may see other sellers, and we read summaries, not the pages. The table is in alphabetical order. It is not a ranking.
 
 | Product | What it is | Price as we saw it | Where we saw it |
 |---|---|---|---|
@@ -230,7 +230,7 @@ The rules came from these sources, with the dates our teams read them:
 - **Saudi Arabia:** ZATCA's roll-out page (8 and 9 October 2026), its VAT guidance (11 October 2026) and Article 53 of the VAT Implementing Regulations (9 October 2026); Deloitte and the ministry's Mudad page (search summaries, 11 October 2026); Clyde & Co on the draft data law changes (11 October 2026).
 - **Qatar:** the General Tax Authority, PwC and DLA Piper (11 October 2026); EY on e-invoicing and Université Laval's translation of the Arabic language law (8 October 2026); EY Tax News on wages (search summary, 11 October 2026).
 - **Kuwait:** PwC (11 October 2026), Kintsugi and InnovateTax (8 October 2026) on tax; Chambers on data (11 October 2026); Al Tamimi on Arabic invoices, Khaleej Times and Telangana Today on the wage system (search summaries, 11 October 2026).
-- **Oman:** PwC, CMS, VATupdate and KPMG on tax and Fawtara (8 October 2026); CMS on data (11 October 2026); Gulf News on wages (search summary, 11 October 2026).
+- **Oman:** PwC and CMS on tax (8 October 2026); Oman Observer, KPMG and Comarch on Fawtara's dates under Decision 189/2026 (11 October 2026); CMS on data (11 October 2026); Gulf News on wages (search summary, 11 October 2026).
 - **Bahrain:** the National Bureau for Revenue and the data law's official English text (11 October 2026); Flick Network and ClearTax on e-invoicing (8 October 2026); EY Tax News on wages (search summary, 11 October 2026).
 - **Everywhere:** currency decimals from the ISO 4217 list published by SIX on 17 September 2026, and WhatsApp's UAE rate from ChatMaxima's page (read 10 October 2026).
 

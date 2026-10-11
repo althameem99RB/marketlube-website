@@ -8,6 +8,10 @@
  * under them: on paper (the page prints the sheets at 0.9) the heading and the note take about 37 mm of the page's
  * 261, and a sheet of two desk screens about 220 mm. At 144 mm wide with 6 mm gaps it was 228 mm, so the first
  * sheet did not fit, and Chrome split the note across two pages (measured 11 Oct 2026).
+ *
+ * Sheets 2 to 8 have a whole page each, so their screens print wider (review, PDF-5: at 140 mm every sheet was
+ * 83% full and a desk screen's words were about 3.5 pt): 172 mm, about 155 mm on paper, which leaves a sheet of two
+ * desk screens with their captions about 12 mm short of the page's 261 mm. Only the first sheet keeps 140 mm.
  */
 
 .root {
@@ -26,9 +30,10 @@
     gap: 12mm;
     background: transparent;
   }
+  /* the dev preview: a sheet at the paper's size before the page's 0.9 zoom (182 x 261 mm on paper) */
   .root[data-on-screen] .sheet {
-    width: 186mm;
-    min-height: 270mm;
+    width: 218mm;
+    min-height: 290mm;
     padding: 8mm;
     margin-inline: auto;
     border-radius: 4px;
@@ -110,6 +115,23 @@
 .phoneBox {
   width: 48mm;
   flex: none;
+}
+
+/* Sheets 2 to 8: a whole page each, so the screens take the free height (the first sheet shares its page with the heading) */
+.sheet:not(:first-child) .desk {
+  width: 172mm;
+}
+.sheet:not(:first-child) .tablet {
+  width: 167mm;
+}
+.sheet:not(:first-child) .phoneBeside {
+  width: 172mm;
+}
+.sheet:not(:first-child) .phoneBox {
+  width: 56mm;
+}
+.sheet:not(:first-child) .capBeside {
+  max-width: 96mm;
 }
 
 .cap {

@@ -57,7 +57,10 @@ export default function ProposalsHub() {
           name: TITLE,
           description: DESCRIPTION,
           path: PATH,
-          items: proposals.map((p) => ({ name: `${p.productName}: ${p.h1}`, path: proposalPath(p.slug) })),
+          // an open proposal's H1 already starts with its product's name ("Lintora: construction ERP for ..."), so the
+          // name is the H1 alone there: the list read "Lintora: Lintora: ...", "Tailora: Tailora: ...", "Odanta:
+          // Odanta: ..." (review, 11 Oct 2026). A client proposal's H1 has no name in it, so it keeps the prefix
+          items: proposals.map((p) => ({ name: p.h1.startsWith(`${p.productName}:`) ? p.h1 : `${p.productName}: ${p.h1}`, path: proposalPath(p.slug) })),
         })}
       />
       <PageHero

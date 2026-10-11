@@ -73,10 +73,10 @@ import {
   type Rule,
   type RuleGroup,
 } from "./data";
-import { CameraFeed } from "./art";
 import { CostBreakdown, ticks } from "./charts";
 import { countUp, easeOutCubic, inr, inrAxis, inrShort, percent, span } from "./format";
 import { SampleQr } from "./qr";
+import { StagePhotoArt } from "./screens-client";
 import { AddOn, Btn, CHART, Card, Chip, Legend, Page, Segmented, Switch, TONES, Tabs, Toast, TopBar, cueK, cx, kitStyles, ringFor, rise, u, type Box, type ScreenProps, type Tone, type TourCue } from "./kit";
 import f from "./finance.module.css";
 
@@ -98,6 +98,15 @@ const AR13 = ruleOf("AR-13")!;
 /** Every clock time in a line of text ("7:00 pm and 8:30 pm") */
 const clocksIn = (t?: string): string[] => (t ? [...(t.match(/\d{1,2}:\d\d [ap]m/g) ?? [])] : []);
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/**
+ * A list that scrolls inside the screen (its ref, in the viewer only). The site's smooth scroll takes the mouse wheel
+ * for the page, so a list that really runs past its box is marked data-lenis-prevent and the wheel moves the list; a
+ * list that fits is left alone and the page keeps its own scroll.
+ */
+const nestedScroll = (el: HTMLElement | null) => {
+  if (el) el.toggleAttribute("data-lenis-prevent", el.scrollHeight > el.clientHeight + 1);
+};
 
 /** A live control (a button) with a handler, the same look inert without one */
 function Hit({ on, className, label, pressed, id, title, style, children }: { on?: () => void; className?: string; label?: string; pressed?: boolean; id?: string; title?: string; style?: CSSProperties; children: ReactNode }) {
@@ -160,21 +169,21 @@ export function accountsReduce(s: AccountsState, a: AccountsAction): AccountsSta
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (default state; measured from the DOM on /dev/cx-finance) */
+/** Camera targets on the 1280 x 760 canvas (default state; measured from the DOM in the viewer, 11 Oct 2026) */
 export const ACCOUNTS_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
   tabs: { x: 224, y: 84, w: 466, h: 34 },
-  tax: { x: 774, y: 88, w: 490, h: 26 },
-  bill: { x: 224, y: 128, w: 284, h: 292 },
-  remindBtn: { x: 384, y: 384, w: 112, h: 28 },
-  ageing: { x: 224, y: 432, w: 284, h: 316 },
-  "band-0 to 30 days": { x: 236, y: 494, w: 260, h: 24 },
+  tax: { x: 777, y: 86, w: 487, h: 26 },
+  bill: { x: 224, y: 128, w: 284, h: 300 },
+  remindBtn: { x: 406, y: 379, w: 84, h: 28 },
+  ageing: { x: 224, y: 440, w: 284, h: 308 },
+  "band-0 to 30 days": { x: 236, y: 504, w: 260, h: 21 },
   cost: { x: 520, y: 128, w: 444, h: 620 },
-  "pkg-frame": { x: 538, y: 311, w: 408, h: 23 },
-  costTotal: { x: 538, y: 678, w: 408, h: 26 },
-  cash: { x: 976, y: 128, w: 288, h: 312 },
-  "week-3": { x: 1041, y: 191, w: 26, h: 96 },
-  clientView: { x: 976, y: 452, w: 288, h: 296 },
+  "pkg-frame": { x: 538, y: 358, w: 408, h: 23 },
+  costTotal: { x: 538, y: 682, w: 408, h: 27 },
+  cash: { x: 976, y: 128, w: 288, h: 307 },
+  "week-3": { x: 1087, y: 192, w: 26, h: 98 },
+  clientView: { x: 976, y: 447, w: 288, h: 301 },
 };
 
 const BAND_LABEL = (b: AgeBand) => (b.endsWith("days") ? b : `${b} days`);
@@ -254,9 +263,10 @@ function ReceiptsCard({ p, cue }: { p: number; cue?: TourCue }) {
       <ul className={f.list}>
         {RECEIVED_OCT.rows.map((r) => (
           <li key={`${r.project}${r.what}`} className={f.li}>
-            <span className={f.code}>{r.project}</span>
             <span className={f.liText}>
-              <span className={f.liMain}>{r.what}</span>
+              <span className={f.liMain}>
+                <b className={f.proj}>{r.project}</b> {r.what}
+              </span>
               <span className={f.liSub}>
                 {r.date} · {r.how}
               </span>
@@ -274,12 +284,10 @@ function PayablesCard({ p, cue }: { p: number; cue?: TourCue }) {
     <Card className={f.topCard} title="To pay this week" sub={`${PAYABLES_WEEK.from} to ${PAYABLES_WEEK.to}`} action={<span className={f.headFig}>{inr(PAYABLES_WEEK.total)}</span>} id="bill" style={{ ...rise(p, 0.06), ...ringFor(cue, "bill") }}>
       <ul className={f.list}>
         {PAYABLES_WEEK.rows.map((r) => (
-          <li key={r.what} className={cx(f.li, f.liTight)}>
-            <span className={f.liText}>
-              <span className={cx(f.liMain, f.wrap)}>{r.what}</span>
-              <span className={f.liSub}>
-                {r.who} · {r.due}
-              </span>
+          <li key={r.what} className={f.li2}>
+            <span className={f.liMain}>{r.what}</span>
+            <span className={f.liSub}>
+              {r.who} · {r.due}
             </span>
             <span className={f.liAmt}>{inr(r.amount)}</span>
           </li>
@@ -440,10 +448,10 @@ function AgeingCard({ s, on, p, cue }: { s: AccountsState; on?: (a: AccountsActi
         ))}
         {bills.length < LIST_ROWS && <li className={f.billHint}>{s.band ? "Pick the band again to see every bill past 30 days." : ""}</li>}
       </ul>
-      <p className={cx(f.note, f.ageFoot)}>
+      <p className={cx(f.note, f.ageFoot)} title="Retention held by clients, not yet due">
         <Info aria-hidden strokeWidth={2} />
         <span>
-          Retention held by clients <b>{inr(OWED.retentionHeld)}</b>, not yet due
+          Retention held <b>{inr(OWED.retentionHeld)}</b>, not yet due
         </span>
       </p>
     </Card>
@@ -570,7 +578,7 @@ function CostCard({ s, on, p, cue }: { s: AccountsState; on?: (a: AccountsAction
       {s.view === "package" ? (
         <>
           <Legend
-            style={{ marginBottom: u(6) }}
+            style={{ marginBottom: u(5) }}
             items={[
               { label: "Spent", color: BLUE },
               { label: "Ordered, not billed", color: COMMITTED },
@@ -763,7 +771,7 @@ function ClientViewCard({ s, on, p, cue }: { s: AccountsState; on?: (a: Accounts
         </div>
         <p className={f.cvNote}>
           <EyeOff aria-hidden strokeWidth={2} />
-          {lump ? "Never shows cost, budget or margin" : "Real spend with bill photos, the fee on its own line"}
+          <span>{lump ? "Never shows cost, budget or margin" : "Shows real spend, bills and the fee"}</span>
         </p>
       </div>
     </Card>
@@ -886,25 +894,25 @@ export function automationsReduce(s: AutomationsState, a: AutomationsAction): Au
   }
 }
 
-/** Camera targets on the 1280 x 760 canvas (default state; measured from the DOM on /dev/cx-finance) */
+/** Camera targets on the 1280 x 760 canvas (default state; measured from the DOM in the viewer, 11 Oct 2026) */
 export const AUTOMATIONS_BOXES: Record<string, Box> = {
   page: { x: 224, y: 84, w: 1040, h: 664 },
   rules: { x: 224, y: 84, w: 344, h: 664 },
-  groups: { x: 242, y: 163, w: 308, h: 82 },
-  "r-AR-06": { x: 234, y: 253, w: 324, h: 46 },
+  groups: { x: 242, y: 148, w: 308, h: 111 },
+  "r-AR-06": { x: 234, y: 269, w: 324, h: 47 },
   strip: { x: 580, y: 84, w: 684, h: 64 },
   detail: { x: 580, y: 160, w: 380, h: 588 },
-  when: { x: 598, y: 223, w: 344, h: 38 },
-  if: { x: 598, y: 267, w: 344, h: 56 },
-  send: { x: 598, y: 329, w: 344, h: 56 },
-  at: { x: 598, y: 391, w: 344, h: 73 },
-  guards: { x: 598, y: 499, w: 344, h: 50 },
-  log: { x: 598, y: 584, w: 344, h: 100 },
+  when: { x: 598, y: 224, w: 344, h: 38 },
+  if: { x: 598, y: 267, w: 344, h: 54 },
+  send: { x: 598, y: 326, w: 344, h: 51 },
+  at: { x: 598, y: 381, w: 344, h: 67 },
+  guards: { x: 598, y: 477, w: 344, h: 78 },
+  log: { x: 598, y: 583, w: 344, h: 96 },
   preview: { x: 972, y: 160, w: 292, h: 588 },
   templates: { x: 972, y: 160, w: 292, h: 30 },
   langs: { x: 972, y: 198, w: 292, h: 32 },
-  phone: { x: 972, y: 238, w: 292, h: 448 },
-  testBtn: { x: 1137, y: 720, w: 127, h: 28 },
+  phone: { x: 972, y: 238, w: 292, h: 462 },
+  testBtn: { x: 1124, y: 714, w: 140, h: 28 },
 };
 
 /* ———————————————— a rule in four parts (features.md §6.1) ———————————————— */
@@ -1035,7 +1043,7 @@ function RulesCard({ s, on, p, cue }: { s: AutomationsState; on?: (a: Automation
           );
         })}
       </div>
-      <ul className={f.ruleList}>
+      <ul key={s.group} className={f.ruleList} ref={on ? nestedScroll : undefined}>
         {rows.map((r) => {
           const lit = isOn(s, r);
           const opened = r.id === s.open;
@@ -1096,11 +1104,11 @@ function WeekStrip({ p, cue }: { p: number; cue?: TourCue }) {
         <span key={c.label} className={f.st}>
           <span className={f.stValue} style={c.label === "Failed" ? { color: TONES.red.ink } : undefined}>
             {countUp(c.n, p)}
+            {c.of ? <small>{percent(c.n / c.of)}</small> : null}
           </span>
           <span className={f.stLabel}>
             <i style={{ background: c.dot }} aria-hidden />
             {c.label}
-            {c.of ? ` · ${percent(c.n / c.of)}` : ""}
           </span>
         </span>
       ))}
@@ -1275,15 +1283,43 @@ function Msg({ text }: { text: string }) {
   );
 }
 
-/** Photo tiles in a message, each stamped with its time, GPS and the taker's initials (rule 8) */
-function Shots({ shots, seeds, date, stamp }: { shots: readonly { at: string }[]; seeds: readonly number[]; date: string; stamp: string }) {
+/**
+ * A photo of the M-sand load or its heap, drawn: the same two pictures as on GRN-0609 in Procurement, which prints
+ * these photos with SHORT_DELIVERY_PHOTOS' times too, so the two screens say the same.
+ */
+function SandArt({ heap }: { heap?: boolean }) {
   return (
-    <div className={f.shots} style={{ gridTemplateColumns: `repeat(${shots.length}, minmax(0, 1fr))` }}>
+    <svg viewBox="0 0 160 96" preserveAspectRatio="xMidYMid slice" aria-hidden focusable={false} className={f.shotSvg}>
+      <rect width="160" height="96" fill="#DCD6CA" />
+      <rect y="66" width="160" height="30" fill="#CFC7B8" />
+      {heap ? (
+        <>
+          <path d="M18 78C40 40 70 30 92 34c24 4 40 26 52 44z" fill="#B49B78" />
+          <path d="M40 60c14-10 30-14 44-12" stroke="#C9B391" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <rect x="112" y="40" width="4" height="38" fill="#5B6270" />
+          <rect x="100" y="38" width="28" height="6" rx="2" fill="#FFB81C" />
+        </>
+      ) : (
+        <>
+          <rect x="22" y="34" width="96" height="34" rx="3" fill="#8D99AE" />
+          <path d="M26 36c16-14 52-18 88-2v4H26z" fill="#B49B78" />
+          <rect x="118" y="42" width="24" height="26" rx="3" fill="#6B7487" />
+          <circle cx="44" cy="72" r="8" fill="#2B3240" />
+          <circle cx="100" cy="72" r="8" fill="#2B3240" />
+          <circle cx="132" cy="72" r="8" fill="#2B3240" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** Photo tiles in a message, each stamped with its time, GPS and the taker's initials (rule 8) */
+function Shots({ shots, art, date, stamp, after }: { shots: readonly { at: string; what?: string }[]; art: (i: number) => ReactNode; date: string; stamp: string; after?: boolean }) {
+  return (
+    <div className={cx(f.shots, after && f.shotsAfter)} style={{ gridTemplateColumns: `repeat(${shots.length}, minmax(0, 1fr))` }}>
       {shots.map((x, i) => (
-        <div key={x.at} className={f.shot} role="img" aria-label={`Sample photo ${i + 1} of ${shots.length}, an illustration: ${date}, ${x.at}, GPS inside site, ${stamp}`}>
-          <div className={f.shotArt} aria-hidden>
-            <CameraFeed name="" seed={seeds[i] ?? i} progress={0.78} live={false} sample={false} small />
-          </div>
+        <div key={x.at} className={f.shot} role="img" aria-label={`Sample photo ${i + 1} of ${shots.length}, an illustration: ${x.what ? `${x.what}, ` : ""}${date}, ${x.at}, GPS inside site, ${stamp}`}>
+          {art(i)}
           <span className={f.stampWho}>
             <MapPin aria-hidden strokeWidth={2.2} />
             {stamp}
@@ -1295,7 +1331,7 @@ function Shots({ shots, seeds, date, stamp }: { shots: readonly { at: string }[]
   );
 }
 
-function PreviewCol({ s, on, p, cue }: { s: AutomationsState; on?: (a: AutomationsAction) => void; p: number; cue?: TourCue }) {
+function PreviewCol({ s, on, p, cue, uid }: { s: AutomationsState; on?: (a: AutomationsAction) => void; p: number; cue?: TourCue; uid: string }) {
   const pv = PREVIEWS[s.tpl];
   const rule = ruleOf(pv.rule)!;
   const text = textOf(s.tpl, s.lang);
@@ -1304,21 +1340,19 @@ function PreviewCol({ s, on, p, cue }: { s: AutomationsState; on?: (a: Automatio
   const info =
     s.lang === "ar" ? (
       <span className={f.footLine}>
-        Arabic screens and templates
-        <AddOn />
+        Arabic screens and templates <AddOn />
       </span>
     ) : text && toCheck(s.lang) ? (
-      <span className={f.footLine}>
+      <span className={cx(f.footLine, f.footIcon)}>
         <Languages aria-hidden strokeWidth={2} />
-        {LANG_NAME[s.lang]} translation to be checked
+        <span>{LANG_NAME[s.lang]} translation to be checked</span>
       </span>
     ) : s.tpl === "AR-13" ? (
       <span className={f.footLine}>
-        {WHATSAPP_WEEK.payReminders} sent this week, {WHATSAPP_WEEK.paidAfter} paid
-        <AddOn label="Pay link" />
+        {WHATSAPP_WEEK.payReminders} sent this week, {WHATSAPP_WEEK.paidAfter} paid <AddOn label="Pay link" />
       </span>
     ) : (
-      <span className={f.footLine}>Template in {langs.join(" and ")}</span>
+      <span className={f.footLine}>Template in {langs.length > 2 ? `${langs.slice(0, -1).join(", ")} and ${langs[langs.length - 1]}` : langs.join(" and ")}</span>
     );
   return (
     <div className={f.pv} data-box="preview" style={ringFor(cue, "preview")}>
@@ -1351,7 +1385,7 @@ function PreviewCol({ s, on, p, cue }: { s: AutomationsState; on?: (a: Automatio
         })}
       </div>
       <div className={f.phone} data-box="phone" style={{ opacity: Math.min(1, 0.2 + slide), transform: slide < 1 ? `translateY(${u(Number((40 * (1 - slide)).toFixed(2)))})` : undefined, ...ringFor(cue, "phone") }}>
-        <WhatsAppPhone s={s} text={text} />
+        <WhatsAppPhone s={s} text={text} uid={uid} />
       </div>
       <div className={f.pvFoot}>
         {info}
@@ -1363,7 +1397,7 @@ function PreviewCol({ s, on, p, cue }: { s: AutomationsState; on?: (a: Automatio
   );
 }
 
-function WhatsAppPhone({ s, text }: { s: AutomationsState; text?: string }) {
+function WhatsAppPhone({ s, text, uid }: { s: AutomationsState; text?: string; uid: string }) {
   const pv = PREVIEWS[s.tpl];
   const rule = ruleOf(pv.rule)!;
   const k = kitStyles;
@@ -1379,7 +1413,7 @@ function WhatsAppPhone({ s, text }: { s: AutomationsState; text?: string }) {
         <div style={{ minWidth: 0 }}>
           <p className={k.waName}>{pv.to}</p>
           <p className={f.waSub}>
-            {COMPANY.name} · {rule.name}
+            <span>{COMPANY.name} ·</span> <span>{rule.name}</span>
           </p>
         </div>
       </div>
@@ -1422,8 +1456,7 @@ function WhatsAppPhone({ s, text }: { s: AutomationsState; text?: string }) {
         </div>
         {text ? (
           <div className={cx(k.bubble, k.bubbleOut, f.bubble, !!pv.photos && f.bubbleWide)} lang={s.lang}>
-            {draft && <Shots shots={DRAFT_PHOTOS.photos} seeds={[0, 1, 2]} date={DRAFT_PHOTOS.date} stamp={DRAFT_PHOTOS.stamp} />}
-            {s.tpl === "AR-34" && <Shots shots={SHORT_DELIVERY_PHOTOS.photos} seeds={[3, 7]} date={SHORT_DELIVERY_PHOTOS.date} stamp={SHORT_DELIVERY_PHOTOS.stamp} />}
+            {s.tpl === "AR-34" && <Shots shots={SHORT_DELIVERY_PHOTOS.photos} art={(i) => <SandArt heap={i === 1} />} date={SHORT_DELIVERY_PHOTOS.date} stamp={SHORT_DELIVERY_PHOTOS.stamp} />}
             {s.tpl === "AR-45" && (
               <div className={k.attach}>
                 <span className={k.attachIcon}>PDF</span>
@@ -1438,6 +1471,8 @@ function WhatsAppPhone({ s, text }: { s: AutomationsState; text?: string }) {
               </div>
             )}
             <Msg text={text} />
+            {/* the weekly update's own words are "3 photos below", so its photos follow the text */}
+            {draft && <Shots after shots={DRAFT_PHOTOS.photos} art={(i) => <StagePhotoArt n={i} date={DRAFT_PHOTOS.date} uid={`${uid}-wa${i}`} />} date={DRAFT_PHOTOS.date} stamp={DRAFT_PHOTOS.stamp} />}
             <span className={f.meta}>
               {draft ? `${AR06_AT}, draft` : null}
               {!draft && <CheckCheck aria-label="Delivered" strokeWidth={2.2} />}
@@ -1456,7 +1491,7 @@ function WhatsAppPhone({ s, text }: { s: AutomationsState; text?: string }) {
 
 /* ———————————————— Automations: the page ———————————————— */
 
-export function AutomationsPage({ p = 1, s = AUTOMATIONS_DEFAULT, on, cue }: ScreenProps<AutomationsState, AutomationsAction>) {
+export function AutomationsPage({ uid, p = 1, s = AUTOMATIONS_DEFAULT, on, cue }: ScreenProps<AutomationsState, AutomationsAction>) {
   return (
     <>
       <TopBar kicker={`WhatsApp to clients, staff and suppliers · ${TODAY.short} ${YEAR}`} title="Automations" user={ANIL.name} newLabel="New rule" />
@@ -1465,7 +1500,7 @@ export function AutomationsPage({ p = 1, s = AUTOMATIONS_DEFAULT, on, cue }: Scr
           <RulesCard s={s} on={on} p={p} cue={cue} />
           <WeekStrip p={p} cue={cue} />
           <DetailCard s={s} on={on} p={p} cue={cue} />
-          <PreviewCol s={s} on={on} p={p} cue={cue} />
+          <PreviewCol s={s} on={on} p={p} cue={cue} uid={uid} />
         </div>
         <Toast show={!!s.toast} style={{ left: u(172) }}>
           <Zap aria-hidden strokeWidth={2} />

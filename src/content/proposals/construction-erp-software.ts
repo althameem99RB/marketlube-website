@@ -42,6 +42,16 @@
  *   [verify] items are left out or worded as "set by your accountant"): every
  *   cell is our reading, not legal or tax advice. Places appear only in the
  *   country table, the sample world and our own address (seo.md §5.3, §5.10).
+ *   Re-read by the review on 11 Oct 2026 (critic.md §3; the status file asked
+ *   for it before release). Read at the source itself: the UAE's e-invoicing
+ *   dates (Ministry of Finance, Ministerial Decision 66 of 2026), the 1%
+ *   cess (Gazette of India, S.O. 2322(E) of 8 May 2026), ZATCA's wave for
+ *   SAR 187,500 (zatca.gov.sa, 24 Jul 2026) and Nitaqat on Qiwa (hrsd.gov.sa).
+ *   Read in a law or tax firm's note, not the decision itself: the UAE's WPS
+ *   (Resolution 340 of 2026: Morgan Lewis), Qatar's (Decision 50 of 2026: EY)
+ *   and the midday hours. Still only search extracts: Oman's WPS, Bahrain's
+ *   WPS, K-RERA's seven days and the TDS section. One cell was out of date
+ *   and is corrected: Oman's e-invoicing (the Oman row's note has the source).
  */
 import { getPrice, REVIEW_ON, type Currency, type PriceId } from "@/content/prices";
 import { figureIn, fromIn, inrCode, marketsLine } from "@/lib/price";
@@ -108,8 +118,9 @@ const XALE_TELECALLER =
 const XALE_AI = "Xale AI, the assistant inside Xale CRM, answers by chat or on a live voice call, as xale.in describes it.";
 
 /**
- * The eight guides (seo.md §6, CN1 to CN8), all held today (dated 2099-01-01): the country table and the related
- * links name them, and the template prints each link only once its post is public
+ * The ten guides (seo.md §6, CN1 to CN8; CN9 and CN10 were written after them and no page linked either: review,
+ * 11 Oct 2026), all held today (dated 2099-01-01): the country table and the related links name them, and the
+ * template prints each link only once its post is public
  */
 const POSTS = {
   cost: { label: "Construction ERP Cost in India (2026): Apps, ERPs, Custom", href: "/blog/construction-erp-cost-india" },
@@ -120,6 +131,8 @@ const POSTS = {
   payroll: { label: "Construction Payroll in the GCC: WPS and Summer Work Hours", href: "/blog/construction-payroll-wps-gcc" },
   siteApp: { label: "Construction ERP or a Site App? How Contractors Choose", href: "/blog/construction-erp-vs-site-app" },
   cameras: { label: "Live Site Cameras for Clients: Privacy Rules for Builders", href: "/blog/construction-site-camera-privacy" },
+  crm: { label: "Construction CRM for Contractors: Enquiry to Signed Job", href: "/blog/construction-crm-contractors" },
+  costGcc: { label: "Construction Software Cost in the GCC: Six Countries, 2026", href: "/blog/construction-software-cost-gcc" },
 } as const;
 
 export const proposal: Proposal = {
@@ -587,7 +600,8 @@ export const proposal: Proposal = {
     { time: "7:58 am", what: "At the Kochi building, the site engineer takes attendance gang by gang: 46 people, with a group photo and the GPS point inside the site." },
     { time: "8:10 am", what: "Toolbox talk on working at the slab edge: 41 of 46 sign in." },
     { time: "9:05 am", what: "The villa's owner, who works in Dubai, watches the front camera for 7 minutes before his own day starts." },
-    { time: "10:05 am", what: "150 bags of cement reach the villa. The store keeper photographs the delivery slip, and the order, the delivery and the bill match." },
+    // the site engineer, as the screens show it: GRN-0612's slip photo is Jithin P.'s (data.ts SITE_PHOTOS), not a store keeper's
+    { time: "10:05 am", what: "150 bags of cement reach the villa. The site engineer photographs the delivery slip, and the order, the delivery and the bill match." },
     { time: "10:07 am", what: "The Kochi gate camera has been offline since 9:52, so the site in-charge gets an alert." },
     { time: "10:20 am", what: "The steel check before tomorrow's 4th floor pour is called. Two items are still open, so the pour waits until both pass." },
     {
@@ -798,8 +812,12 @@ export const proposal: Proposal = {
       {
         country: "Oman",
         currency: "OMR",
-        // rules-gcc.md §5.1, §5.2 (Fawtara phases), §5.3 (Resolution 729 of 2024), §5.5
-        bill: "5% VAT; bills in three decimals; Fawtara e-invoicing in phases from August 2026",
+        // rules-gcc.md §5.1, §5.2, §5.3 (Resolution 729 of 2024), §5.5. E-invoicing: Tax Authority Decision 189/2026
+        // (Official Gazette No. 1660, 9 Aug 2026) sets two dates by yearly supplies and replaced the four phases this
+        // cell first printed ("in phases from August 2026": August 2026 is now a voluntary pilot of 100 firms). Read on
+        // 11 Oct 2026 in the Oman Observer (9 Aug 2026), KPMG's Tax News Flash (13 Aug 2026) and Comarch (20 Aug 2026);
+        // the Gazette's own text was not opened
+        bill: "5% VAT; bills in three decimals; Fawtara e-invoicing from 1 April 2027 (yearly supplies above OMR 5 million) and from 1 October 2027 (all others)",
         records: "WPS for at least 90% of workers (from November 2025 wages); no outdoor work 12:30 to 3:30 pm, 1 June to 31 August",
         data: "A nearby region you agree to",
         ai: "Waits for your adviser's go-ahead",
@@ -1143,7 +1161,9 @@ export const proposal: Proposal = {
     { label: "AI automation", href: "/services/ai-automation" },
     { label: "Pricing", href: "/pricing" },
     POSTS.cost,
+    POSTS.costGcc,
     POSTS.siteApp,
+    POSTS.crm,
     POSTS.kerala,
     POSTS.uae,
     POSTS.saudi,

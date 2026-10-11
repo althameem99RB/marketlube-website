@@ -7,9 +7,10 @@
 
 /* ═══════════════════════════════ shared ═══════════════════════════════ */
 
+/* the page body as a box (the kit's BODY: under the page's own top padding) */
 .pageBox {
   position: absolute;
-  inset: 0;
+  inset: calc(var(--cku) * 8) 0 0;
   pointer-events: none;
 }
 .fill {
@@ -52,6 +53,13 @@
 }
 .tallRow td {
   height: calc(var(--cku) * 50);
+}
+/* a column of controls (a stepper, a tick), not text: the kit's cells clip with an ellipsis, these never do */
+.ctl {
+  padding-left: calc(var(--cku) * 6) !important;
+  padding-right: calc(var(--cku) * 6) !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }
 .empty {
   padding: calc(var(--cku) * 18) 0;
@@ -640,9 +648,11 @@ button.filterOn:hover {
   min-width: 0;
 }
 
-/* the material check, small (the side) */
+/* the material check, small (the side); the deliveries card that stands in for it on the Material check tab is the
+   same height, so the PO card under them never moves */
 .mc {
   flex: none;
+  height: calc(var(--cku) * 238);
 }
 .mcList {
   display: flex;
@@ -974,7 +984,7 @@ button.filterOn:hover {
   display: flex;
   flex-direction: column;
   gap: calc(var(--cku) * 2);
-  padding: calc(var(--cku) * 10) calc(var(--cku) * 12);
+  padding: calc(var(--cku) * 8) calc(var(--cku) * 12);
   border-radius: var(--r-tile);
   background: var(--paper);
   box-shadow: inset 0 0 0 var(--hair) var(--line);
@@ -1005,7 +1015,7 @@ button.filterOn:hover {
 }
 .shot {
   position: relative;
-  height: calc(var(--cku) * 96);
+  height: calc(var(--cku) * 86);
   border-radius: var(--r-tile);
   overflow: hidden;
   background: #dcd6ca;
@@ -1030,9 +1040,37 @@ button.filterOn:hover {
   font-weight: 500;
   color: var(--ink-2);
 }
-.shot .stamp {
-  left: calc(var(--cku) * 7);
-  bottom: calc(var(--cku) * 7);
+/* a small photo's stamp: a bar across its foot with the time, GPS and the initials (rule 8), as the site tablet draws it */
+.stampBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cku) * 6);
+  height: calc(var(--cku) * 22);
+  padding: 0 calc(var(--cku) * 9);
+  background: rgb(14 23 38 / 0.82);
+  color: #ffffff;
+  font-size: calc(var(--cku) * 11);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.stampBar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cku) * 4);
+}
+.stampBar svg {
+  width: calc(var(--cku) * 11);
+  height: calc(var(--cku) * 11);
+  color: var(--amber);
+}
+.stampBar b {
+  font-weight: 700;
 }
 
 /* stock */
@@ -1441,12 +1479,13 @@ button.stepBtn:hover {
   display: flex;
   flex-direction: column;
 }
+/* four rows and the total fit the card with its own padding under them */
 .dedRow {
   display: grid;
   grid-template-columns: calc(var(--cku) * 34) minmax(0, 1fr) auto;
   align-items: center;
   gap: calc(var(--cku) * 10);
-  min-height: calc(var(--cku) * 40);
+  min-height: calc(var(--cku) * 37);
   border-bottom: var(--hair) solid var(--line);
 }
 .dedRow:last-child {
@@ -1505,7 +1544,7 @@ button.stepBtn:hover {
   justify-content: space-between;
   gap: calc(var(--cku) * 10);
   margin-top: auto;
-  padding: calc(var(--cku) * 8) calc(var(--cku) * 10);
+  padding: calc(var(--cku) * 7) calc(var(--cku) * 10);
   border-radius: calc(var(--cku) * 8);
   background: var(--paper);
   font-size: calc(var(--cku) * 12);

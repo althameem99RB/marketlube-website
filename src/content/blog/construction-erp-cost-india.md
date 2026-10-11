@@ -175,7 +175,7 @@ The honest reading: a small firm that only needs attendance, materials and petty
 
 ## Gulf prices, briefly
 
-Few construction software sellers in the Gulf print a price. The one figure we saw on 11 October 2026 was FirstBit's cloud ERP, sold to UAE contractors, at "from AED 475 a month", with no word on whether that is per user or per company. Most others sell by demo and quote. Gulf rules also bring costs India does not have, such as wage files, VAT invoices, e-invoicing and Arabic. Read our guides to [construction software in the UAE](/blog/construction-software-uae), [construction software in Saudi Arabia](/blog/construction-software-saudi-arabia) and [construction payroll in the GCC](/blog/construction-payroll-wps-gcc). Lintora's Gulf prices are on the proposal page.
+Few construction software sellers in the Gulf print a price. The one figure we saw on 11 October 2026 was FirstBit's cloud ERP, sold to UAE contractors, at "from AED 475 a month", with no word on whether that is per user or per company. Most others sell by demo and quote. Gulf rules also bring costs India does not have, such as wage files, VAT invoices, e-invoicing and Arabic. Our guide to [construction software cost in the GCC](/blog/construction-software-cost-gcc) goes through all six countries, each in its own currency. Read also our guides to [construction software in the UAE](/blog/construction-software-uae), [construction software in Saudi Arabia](/blog/construction-software-saudi-arabia) and [construction payroll in the GCC](/blog/construction-payroll-wps-gcc). Lintora's Gulf prices are on the proposal page.
 
 ## How Lintora handles this
 

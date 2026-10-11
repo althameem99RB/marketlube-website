@@ -9,7 +9,7 @@
  */
 import type { ComponentType, ReactNode } from "react";
 import { Smartphone, type LucideIcon } from "lucide-react";
-import { CASH_WEEKS, CLIENTS, ESTIMATE, PRODUCT, TODAY, type ScreenId } from "./data";
+import { BACKHOE, CAMERA_OFFLINE, CASH_WEEKS, CLIENTS, EQUIPMENT, ESTIMATE, HIRE_BILLS, PRODUCT, TODAY, type ScreenId } from "./data";
 import { DesktopFrame, LaptopFrame, PhoneFrame, TabletFrame } from "./frames";
 import { AppShell, ScreenRoot, TourCursor, navOf, type NavKey, type ScreenProps, type TourCue } from "./kit";
 import {
@@ -414,6 +414,89 @@ export function reduceScreens(all: ScreenStates, { id, a }: ScreenDispatch): Scr
   const next = reduce(all[id], a);
   return next === all[id] ? all : { ...all, [id]: next };
 }
+
+/* ---------------- links between screens ---------------- */
+
+type TabOf<A> = A extends { type: "tab"; tab: infer T } ? T : never;
+
+/** Accounts' tab for each row another screen can name: Ask's link words, Today's money tiles and approvals */
+const ACCOUNTS_TAB: Record<string, TabOf<AccountsAction>> = {
+  "frame and slabs": "cost",
+  "open frame and slabs": "cost",
+  "project cost": "cost",
+  "p-101": "cost",
+  bills: "bills",
+  "balance above zero": "bills",
+  "by age": "bills",
+  receive: "bills",
+  "ipc-01": "bills",
+  received: "receipts",
+  pay: "payables",
+  "pc-p101": "payables",
+  "pc-p102": "payables",
+  cash: "cash",
+};
+/** Procurement's tab: the cement alert is the material check; Ask's "Bills, POs and hire logs" is the orders list */
+const PROCUREMENT_TAB: Record<string, TabOf<ProcurementAction>> = { cement: "check", "bills, pos and hire logs": "pos", "po-2026-1187": "compare" };
+const SUBCONTRACTORS_TAB: Record<string, TabOf<SubcontractorsAction>> = { insurance: "papers", "ra-05": "bills" };
+/** The machine each link means: the fuel alert's backhoe, the hire bill's pump, Dubai's scissor lift */
+const EQUIPMENT_OPEN: Record<string, string | undefined> = {
+  fuel: BACKHOE.id,
+  "hb-pump": HIRE_BILLS[0].id,
+  "scissor-lift": EQUIPMENT.find((m) => /scissor lift/i.test(m.name))?.id,
+};
+
+/**
+ * What a link from one screen to another opens there. Today's cards and rows and Ask's links ask the viewer for a
+ * screen and name the row they mean (the asking screen's `go.ref`: an alert, approval or tile id, or a link's own
+ * words). The viewer used to open the screen and drop the row, so "Frame and slabs" landed on Accounts' Bills tab,
+ * the WPS file on Workforce's Kochi site and the cement alert on Procurement's comparison (review, A7). These are the
+ * target screen's own actions, in order, that bring it to that row; a link with no row of its own gives none.
+ * Pure: the viewer dispatches them after it switches. `all` is read only where an action is a toggle.
+ */
+export function linkActions(to: ScreenId, ref: string | undefined, all: ScreenStates): ScreenDispatch[] {
+  const r = (ref ?? "").trim().toLowerCase();
+  if (!r) return [];
+  switch (to) {
+    case "accounts": {
+      const tab = ACCOUNTS_TAB[r];
+      if (!tab) return [];
+      // a package row (frame and slabs) is on the cost table "by package"
+      return tab === "cost" ? [{ id: to, a: { type: "tab", tab } }, { id: to, a: { type: "view", view: "package" } }] : [{ id: to, a: { type: "tab", tab } }];
+    }
+    case "procurement":
+      return PROCUREMENT_TAB[r] ? [{ id: to, a: { type: "tab", tab: PROCUREMENT_TAB[r] } }] : [];
+    case "subcontractors":
+      return SUBCONTRACTORS_TAB[r] ? [{ id: to, a: { type: "tab", tab: SUBCONTRACTORS_TAB[r] } }] : [];
+    case "workforce":
+      // the Dubai salary file (Today's button and its alert), or Ask's Saturday overtime at the Kochi site
+      if (r === "wps") return [{ id: to, a: { type: "site", site: "dubai" } }];
+      if (r === "plan saturday overtime at kochi") return [{ id: to, a: { type: "site", site: "P-102" } }];
+      return [];
+    case "equipment": {
+      const id = EQUIPMENT_OPEN[r];
+      return id ? [{ id: to, a: { type: "filter", filter: "all" } }, { id: to, a: { type: "open", id } }] : [];
+    }
+    case "cameras":
+      return r === "camera" ? [{ id: to, a: { type: "cam", id: CAMERA_OFFLINE.camera } }] : [];
+    case "quality":
+      return r === "pour" ? [{ id: to, a: { type: "tab", tab: "quality" } }] : [];
+    case "client-portal":
+      return r === "co-03" ? [{ id: to, a: { type: "tab", tab: "approvals" } }] : [];
+    case "schedule":
+      // "Baseline against forecast": the baseline bars on (the action is a switch, so only when they are off)
+      return r === "baseline against forecast" && !all.schedule.baseline ? [{ id: to, a: { type: "baseline" } }] : [];
+    case "boards":
+      return r === "photos shown to the client" ? [{ id: to, a: { type: "tab", tab: "civil" } }] : [];
+    case "estimate":
+      return r === ESTIMATE.id.toLowerCase() ? [{ id: to, a: { type: "version", version: ESTIMATE.version } }] : [];
+    default:
+      return [];
+  }
+}
+
+/** The screens that can ask the viewer for another screen (their state's `go`), each with a "settle" action */
+export const ASKING_SCREENS = ["today", "ask", "leads"] as const satisfies readonly ScreenId[];
 
 /* ---------------- drawing ---------------- */
 

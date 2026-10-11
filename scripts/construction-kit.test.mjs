@@ -5,11 +5,20 @@
  * 8-week cash line), the RA bills' deductions, payroll, stock in and out, attendance, the 50 rules, the Today tiles
  * against their detail rows, and the honesty rules (made-up people with masked phones, no banned name, no real brand
  * of material, machine, camera or bank, no web address, no em dash).
+ *
+ * Beyond data.ts (the review of 11 Oct 2026, CODE-9: these tests read only data.ts and format.ts, so a fault in a
+ * screen file passed them): the same honesty rules over every word the screen files, the kit, the viewer and the tour
+ * print (read from the source with the TypeScript parser, never run); every SVG definition's id comes from the
+ * screen's uid or useSvgId, never a fixed word or a hash (a shared id made the print sheets point at hidden
+ * definitions); the tour's clock (16 scenes, 157 beats, 75,360 ms, the "75-second" the page says); the page's sample
+ * day against the data; and figures written inside strings tied to the numbers they repeat.
  *   node --experimental-strip-types --no-warnings --test scripts/construction-kit.test.mjs
  */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 if (!process.features?.typescript) {
@@ -40,6 +49,19 @@ function strings(x, out = []) {
   return out;
 }
 const ALL = strings(Object.fromEntries(Object.entries(D).filter(([, v]) => typeof v !== "function")));
+
+/** Real brands of materials, machines, cameras, banks and rival software: none may show on a sample screen */
+const BRANDS = [
+  "ultratech", "ambuja", "acc cement", "dalmia", "ramco", "birla", "shree cement", "jk cement", "chettinad", "malabar cements",
+  "tata", "tiscon", "jsw", "sail", "vizag", "kamdhenu", "jindal", "kairali", "kajaria", "somany", "johnson", "nitco", "orientbell",
+  "asian paints", "berger", "nerolac", "dulux", "nippon", "finolex", "astral", "ashirvad", "supreme", "havells", "polycab",
+  "legrand", "schneider", "v-guard", "jaquar", "hindware", "kohler", "parryware", "jcb", "caterpillar", "komatsu", "volvo",
+  "hitachi", "hyundai", "l&t", "schwing", "stetter", "ajax", "mahindra", "ashok leyland", "bharatbenz", "escorts", "kirloskar",
+  "cummins", "eicher", "sany", "liugong", "hikvision", "cp plus", "dahua", "axis", "bosch", "honeywell", "uniview", "godrej",
+  "hanwha", "tp-link", "ezviz", "imou", "verkada", "evercam", "oxblue", "earthcam", "hdfc", "icici", "sbi", "state bank",
+  "federal bank", "south indian bank", "canara", "kotak", "yes bank", "indusind", "emirates nbd", "adcb", "first abu dhabi",
+  "mashreq", "rakbank", "dubai islamic", "procore", "buildertrend", "fieldwire", "powerplay", "kyro", "odoo", "zoho", "tally",
+];
 
 test("formats: Indian grouping for rupees, two decimals for dirhams, the two clocks", () => {
   assert.equal(F.inr(10710000), "₹1,07,10,000");
@@ -592,6 +614,23 @@ test("leads and the estimate: sources, the pipeline from its cards, quick rates,
   assert.equal(plan[0].amount, 739244);
 });
 
+test("the lead's follow-up today is AR-04's day 7 after the first quote", () => {
+  // review A11: the WhatsApp panel says "3 and 7 days after a quote" over a message sent today
+  const rule = D.RULES.find((r) => r.id === "AR-04");
+  assert.equal(rule.when, "3 and 7 days after a quote");
+  assert.equal(F.dayShort(F.addDays(T, -7)), D.ESTIMATE_V1.date);
+  const row = (what) => D.SAMEER.timeline.find((t) => t.what.startsWith(what));
+  assert.equal(row("Estimate v1").when, D.ESTIMATE_V1.date);
+  assert.equal(row("Estimate v2").when, D.ESTIMATE.date);
+  assert.match(row("Estimate v1").what, new RegExp(F.inr(D.ESTIMATE_V1.price)));
+  assert.match(row("Estimate v2").what, new RegExp(F.inr(D.ESTIMATE.price)));
+  // the timeline is in date order: the change request sits between the two versions
+  const day = (w) => Number(/ (\d{1,2}) Oct/.exec(w)?.[1] ?? T.slice(8));
+  const days = D.SAMEER.timeline.map((t) => day(t.when));
+  assert.deepEqual(days, [...days].sort((a, b) => a - b));
+  assert.ok(rule.runsToday >= 1 && rule.on);
+});
+
 test("procurement and stores: the request, the comparison, the PO, both GRNs, P-101's store, the material check", () => {
   const R = D.MR_0418;
   assert.equal(r1(sum(R.lines.map((l) => l.t))), R.total);
@@ -612,6 +651,19 @@ test("procurement and stores: the request, the comparison, the PO, both GRNs, P-
   assert.equal(r1(g609.ordered - g609.received), g609.short);
   assert.equal(g609.received * D.RATE_M25.lines[1].rate, g609.value);
   for (const g of D.GRNS) assert.equal(g.value > D.TAX.ewayLimit, g.ewayBill, g.id);
+  // GRN-0609's two photos: one set of times on procurement and on the Automations preview (review B-15), taken on the
+  // delivery's day before it synced, and as many as AR-34's message says it attached
+  const S = D.SHORT_DELIVERY_PHOTOS;
+  assert.deepEqual(D.GRN0609_PHOTOS.photos.map((ph) => ph.at), S.photos.map((ph) => ph.at));
+  assert.equal(D.GRN0609_PHOTOS.by, S.stamp);
+  assert.equal(S.date, g609.when);
+  assert.equal(S.photos.length, D.PREVIEWS["AR-34"].photos);
+  const pm = (t) => {
+    const m = /(\d{1,2}):(\d{2}) pm$/.exec(t);
+    return (Number(m[1]) % 12) * 60 + Number(m[2]) + 720;
+  };
+  assert.ok(g609.synced.startsWith(`${S.date}, `));
+  for (const ph of S.photos) assert.ok(pm(ph.at) < pm(g609.synced), `${ph.at} is before the sync`);
   assert.equal(D.POS.find((p) => p.id === g612.po).amount, g612.value);
   // the store: cement 100 at 8 am + 150 in − 38 used
   const cem = D.P101_STORE[0];
@@ -863,7 +915,13 @@ test("automations: 50 rules, 45 in the core, 5 with add-ons, 43 on, 42 runs toda
   for (const v of [s.rate, s.wages, s.ot, s.advance, s.net]) {
     assert.ok(P["AR-45"].texts.hi.includes(F.inr(v)), `Hindi slip has ${F.inr(v)}`);
     assert.ok(P["AR-45"].texts.en.includes(F.inr(v)), `English slip has ${F.inr(v)}`);
+    assert.ok(P["AR-45"].texts.ml.includes(F.inr(v)), `Malayalam slip has ${F.inr(v)}`);
   }
+  // the wage slip's template exists in the core's three worker languages (plan.md PL2), the worker's own first
+  // (review C-15: Malayalam was missing, though 15 of that Saturday's slips went in it)
+  assert.deepEqual(Object.keys(P["AR-45"].texts), [s.lang, "en", "ml"]);
+  assert.ok(D.SLIPS_SENT.byLang.find((l) => l.lang === "Malayalam").n > 0, "slips went in Malayalam");
+  assert.ok(P["AR-45"].texts.ml.includes(D.SLIP_LABELS.ml.bank));
   const g = D.GRNS[1];
   assert.match(P["AR-34"].texts.en, new RegExp(`ordered ${g.ordered.toFixed(1)} m³, received ${g.received.toFixed(1)} m³, short ${g.short.toFixed(1)} m³`));
 });
@@ -908,6 +966,27 @@ test("boards, the site report and the client portal agree with the rest", () => 
   assert.equal(new Set(all.map((c) => c.id)).size, all.length);
   for (const c of all) if (c.linkedTo) assert.ok(all.find((x) => x.id === c.linkedTo), `${c.id} waits for ${c.linkedTo}`);
   assert.ok(D.CIVIL_COLUMNS.find((c) => c.id === "ready").cards.find((c) => c.id === D.HANDOFF.card));
+  // the Calendar and Gantt views show three weeks from the Monday of today's week: every board has cards due inside them
+  // (review A3: Finishing, Procurement and Design had no due day at all, so six views were empty)
+  const week0 = F.addDays(T, -((new Date(`${T}T00:00:00Z`).getUTCDay() + 6) % 7));
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const dueDay = (card) => {
+    const m = /^[A-Z][a-z]{2} (\d{1,2}) ([A-Z][a-z]{2})$/.exec(card.due ?? "");
+    return m ? F.daysBetween(week0, `2026-${String(MON.indexOf(m[2]) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`) : null;
+  };
+  assert.equal(F.weekday(week0), "Mon");
+  for (const [k, cards] of Object.entries(D.OTHER_BOARDS)) {
+    const inside = cards.filter((c) => dueDay(c) !== null && dueDay(c) >= 0 && dueDay(c) < 21);
+    assert.ok(inside.length >= 2, `${k}: ${inside.length} cards due in the three weeks shown`);
+    for (const c of cards) if (c.due) assert.ok(dueDay(c) >= F.daysBetween(week0, T), `${c.id} is not due before today`);
+  }
+  // a card that names a day in its title is due that day (P-22's delivery, the one day outside the three weeks)
+  for (const c of all) {
+    const named = /delivery ([A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2})/.exec(c.title);
+    if (named) assert.equal(c.due, named[1], c.id);
+  }
+  // D-07 is due on the day the schedule's risk line and the weekly update name
+  assert.ok(D.VILLA_SCHEDULE.risk.includes(`Decide by ${D.OTHER_BOARDS.design.find((c) => c.id === "D-07").due}`));
   // the site report
   const R = D.SITE_REPORT;
   assert.equal(sum(R.labour.rows.map((r) => r.n)), R.labour.total);
@@ -950,6 +1029,18 @@ test("the day: everything done today happened before 10:25 am, and the clocks ag
   for (const v of D.VIEW_LOG) if (v.at !== "Now") before(v.at.split(" to ").at(-1).replace(/^(\d+:\d+)$/, "$1 am"), v.who);
   // the photos waiting are the ones taken after the network dropped
   for (const ph of D.SITE_PHOTOS) assert.equal(ph.sent, toMin(ph.at) < toMin(D.SITE_NETWORK.lostAt), ph.id);
+  // the photos are in the order taken, one time each
+  const taken = D.SITE_PHOTOS.map((ph) => toMin(ph.at));
+  assert.deepEqual(taken, [...new Set(taken)].sort((a, b) => a - b));
+  // GRN-0612 synced before the network dropped, and its slip photo is one of the sent ones: the site report and
+  // procurement tell one story (review B-14: the report had the slip waiting while procurement showed it synced)
+  assert.ok(toMin(D.GRNS[0].synced) < toMin(D.SITE_NETWORK.lostAt), "GRN-0612 synced while the tablet was online");
+  const slip = D.SITE_PHOTOS.filter((ph) => ph.what.includes(D.GRNS[0].id));
+  assert.equal(slip.length, 1);
+  assert.equal(slip[0].sent, true);
+  assert.equal(`Today, ${slip[0].at}`, D.GRNS[0].when);
+  assert.ok(toMin(slip[0].at) <= toMin(D.GRNS[0].synced));
+  assert.ok(D.SITE_REPORT.materialsIn[0].ref.endsWith(slip[0].at));
   assert.equal(D.SITE_PHOTOS.filter((x) => !x.sent).length, D.SITE_REPORT.photos.waiting);
   assert.equal(D.SITE_PHOTOS.length, D.SITE_REPORT.photos.total);
   // "All sent" a minute after now; the clocks the screens print
@@ -972,17 +1063,6 @@ test("honesty: made-up people with masked phones, no banned name, no brand, no w
   // names the founder asked never to show, and agencies we do not name
   assert.doesNotMatch(all, /reshma|odoo partner|zoho partner|zajel|panashi|healthy sugar/i);
   // no real brands of materials, machines, cameras, banks or rival software
-  const BRANDS = [
-    "ultratech", "ambuja", "acc cement", "dalmia", "ramco", "birla", "shree cement", "jk cement", "chettinad", "malabar cements",
-    "tata", "tiscon", "jsw", "sail", "vizag", "kamdhenu", "jindal", "kairali", "kajaria", "somany", "johnson", "nitco", "orientbell",
-    "asian paints", "berger", "nerolac", "dulux", "nippon", "finolex", "astral", "ashirvad", "supreme", "havells", "polycab",
-    "legrand", "schneider", "v-guard", "jaquar", "hindware", "kohler", "parryware", "jcb", "caterpillar", "komatsu", "volvo",
-    "hitachi", "hyundai", "l&t", "schwing", "stetter", "ajax", "mahindra", "ashok leyland", "bharatbenz", "escorts", "kirloskar",
-    "cummins", "eicher", "sany", "liugong", "hikvision", "cp plus", "dahua", "axis", "bosch", "honeywell", "uniview", "godrej",
-    "hanwha", "tp-link", "ezviz", "imou", "verkada", "evercam", "oxblue", "earthcam", "hdfc", "icici", "sbi", "state bank",
-    "federal bank", "south indian bank", "canara", "kotak", "yes bank", "indusind", "emirates nbd", "adcb", "first abu dhabi",
-    "mashreq", "rakbank", "dubai islamic", "procore", "buildertrend", "fieldwire", "powerplay", "kyro", "odoo", "zoho", "tally",
-  ];
   for (const b of BRANDS) assert.doesNotMatch(all, new RegExp(`\\b${b.replace(/[.*+?^${}()|[\]\\&]/g, "\\$&")}\\b`, "i"), b);
   // no web address for the product or anyone else
   assert.doesNotMatch(all, /https?:\/\/|www\.|\b[a-z0-9-]+\.(com|in|ae|io|app|net|org)\b/i);
@@ -1029,4 +1109,260 @@ test("resources: each machine's October hours", () => {
   for (const m of others) assert.ok(H[m.id] >= m.hoursToday, `${m.id}: October holds today`);
   for (const m of others) assert.ok(H[m.id] <= 29 * 10, `${m.id}: at most 10 h a day`);
   assert.equal(H[D.HIRE_BILLS[0].id], D.HIRE_BILLS[0].logged, "the pump's hours are its bill's logged hours");
+});
+
+/* ———————————————— beyond data.ts: the screens' own words, their SVG ids, the tour's clock, the page's day (review, CODE-9) ———————————————— */
+
+const ts = createRequire(import.meta.url)("typescript");
+const KIT_DIR = SRC + "components/proposals/construction/";
+const SCREEN_FILES = fs.readdirSync(KIT_DIR).filter((f) => /^screens-.*\.tsx$/.test(f)).sort();
+/** Every file whose words reach a screen, a sheet or a tour frame */
+const COPY_FILES = [...SCREEN_FILES, "kit.tsx", "art.tsx", "charts.tsx", "frames.tsx", "registry.tsx", "ConstructionScreens.tsx", "ConstructionScreensPrint.tsx", "ConstructionTour.tsx", "ConstructionTourStage.tsx", "Hero.tsx", "logo.tsx"];
+const parse = (file) => ts.createSourceFile(file, fs.readFileSync(KIT_DIR + file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+
+/** JSX attributes whose value is code, never copy */
+const CODE_ATTRS = /^(className|class|id|key|type|role|kind|tone|variant|size|d|points|viewBox|transform|fill|stroke|href|src|style|lang|dir|xmlns|preserveAspectRatio|textAnchor|fontWeight|strokeLinecap|strokeLinejoin|clipPath|mask|filter|canvas|frame|align|icon|mode|view|tab|name)$|^data-|^aria-(hidden|live|current|haspopup|controls|labelledby|describedby|orientation)$/;
+
+/**
+ * The words a file prints: JSX text and every string and template part that is not an import path, a type, a
+ * property key, a `case` label, a comparison's operand or a code attribute's value. Read from the source, never run.
+ */
+function copyOf(file) {
+  const out = [];
+  const sf = parse(file);
+  const push = (node, text) => {
+    const t = text.replace(/\s+/g, " ").trim();
+    if (t) out.push({ text: t, line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1 });
+  };
+  const visit = (node) => {
+    if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node) || ts.isTypeNode(node) || ts.isTypeAliasDeclaration(node) || ts.isInterfaceDeclaration(node)) return;
+    if (ts.isJsxText(node)) push(node, node.text);
+    else if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) {
+      const par = node.parent;
+      const code =
+        (ts.isJsxAttribute(par) && CODE_ATTRS.test(par.name.getText(sf))) ||
+        (ts.isPropertyAssignment(par) && par.name === node) ||
+        ts.isCaseClause(par) ||
+        (ts.isBinaryExpression(par) && /^(===|!==|==|!=)$/.test(par.operatorToken.getText(sf))) ||
+        ts.isElementAccessExpression(par);
+      if (!code) push(node, node.text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return out;
+}
+
+test("the screens' own words keep the honesty rules: no banned name, no brand, no web address, no dash, no unmasked phone", () => {
+  let read = 0;
+  for (const file of COPY_FILES) {
+    const words = copyOf(file);
+    read += words.length;
+    for (const { text, line } of words) {
+      const at = `${file}:${line} "${text.slice(0, 90)}"`;
+      assert.doesNotMatch(text, /reshma|odoo partner|zoho partner|zajel|panashi|healthy sugar|accounts\.marketlube|\.vercel\.app/i, at);
+      // a brand is a word of copy: a string with a space, or JSX text (a lone lower-case token is a code value, such as a chart's "axis")
+      if (/\s/.test(text) || /^[A-Z]/.test(text))
+        for (const b of BRANDS) assert.doesNotMatch(text, new RegExp(`(?<![\\w-])${b.replace(/[.*+?^${}()|[\]\\&]/g, "\\$&")}(?![\\w-])`, "i"), `${at}: ${b}`);
+      assert.doesNotMatch(text, /https?:\/\/|www\.|\b[a-z0-9-]+\.(com|ae|io|app|net|org)\b/i, at);
+      assert.doesNotMatch(text, /—/, at);
+      assert.doesNotMatch(text, /\s–\s/, at);
+      assert.doesNotMatch(text, /\bstudio\b/i, at);
+      // a promise or a legal claim; "bank guarantee" and "performance guarantee" are things a contractor tracks, never a promise of ours
+      assert.doesNotMatch(text, /(?<!\b(?:bank|performance|advance) )\bguarantee|\bcomplian/i, at);
+      assert.doesNotMatch(text, /\+\d{2,3} ?\d{4,}|\b\d{10}\b/, `${at}: an unmasked phone number`);
+    }
+  }
+  assert.ok(read > 3000, `${read} pieces of copy read`);
+  // the reader bites: a planted line is caught
+  assert.ok(copyOf("screens-owner.tsx").some((w) => /Opening/.test(w.text)), "reads template strings");
+  assert.ok(copyOf("kit.tsx").some((w) => w.text === "Sample data"), "reads JSX text");
+});
+
+test("every SVG definition's id is the drawn copy's own (uid or useSvgId), never a fixed word or a hash", () => {
+  // The page draws a screen up to three times (the hero, the viewer, a print sheet) and hides the first two on
+  // paper. With an id shared between copies, a sheet's url(#id) pointed at a hidden definition and the browser
+  // dropped the clip or the fill: avatars printed as squares, camera pictures lost their sky (review, CODE-2).
+  const DEFS = new Set(["clipPath", "linearGradient", "radialGradient", "pattern", "mask", "filter", "marker", "symbol"]);
+  // files drawn on the page (the tour's title card has one fixed clip: it is drawn once, on the stage alone)
+  const files = [...SCREEN_FILES, "kit.tsx", "art.tsx", "charts.tsx", "frames.tsx", "logo.tsx", "qr.tsx"];
+  let defs = 0;
+  for (const file of files) {
+    const sf = parse(file);
+    const src = sf.getFullText();
+    const visit = (node) => {
+      if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && DEFS.has(node.tagName.getText(sf))) {
+        const id = node.attributes.properties.find((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "id");
+        const at = `${file}:${sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1} <${node.tagName.getText(sf)}>`;
+        assert.ok(id, `${at} has an id`);
+        const init = id.initializer;
+        assert.ok(init && ts.isJsxExpression(init), `${at}: its id is a fixed word (${init?.getText(sf)})`);
+        const expr = init.expression.getText(sf);
+        assert.doesNotMatch(expr, /hash/i, `${at}: its id is a hash of what it draws (${expr}), the same on every copy`);
+        // the expression's root name is the screen's uid, or a name this file made from the uid or from useSvgId
+        const root = /[A-Za-z_$][\w$]*/.exec(expr.replace(/^`\$\{/, ""))?.[0];
+        const own = new RegExp(`\\bconst ${root} = (?:useSvgId\\(|[^;\\n]*\\buid\\b)`).test(src);
+        assert.ok(root === "uid" || own, `${at}: its id (${expr}) comes from neither uid nor useSvgId`);
+        // and a `uid` is the screen's prop, never a local name for a hash (CameraFeed's was `cf${hashSeed(...)}`)
+        for (const m of src.matchAll(/\b(?:const|let) uid = ([^;\n]*)/g)) assert.match(m[1], /^useSvgId\(|\buid\b/, `${file}: a local uid made from ${m[1].slice(0, 60)}`);
+        defs++;
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+    // and nothing points at a fixed id
+    for (const { text, line } of copyOf(file)) assert.doesNotMatch(text, /^url\(#[\w-]+\)$/, `${file}:${line} points at a fixed id`);
+  }
+  assert.ok(defs >= 8, `${defs} definitions checked`);
+  // the two kit files that draw definitions take their ids from useId, through one helper
+  assert.match(fs.readFileSync(KIT_DIR + "art.tsx", "utf8"), /export const useSvgId = \(prefix: string\) => `\$\{prefix\}\$\{useId\(\)/);
+});
+
+test("no heading tag inside a sample screen's kit: a screen is a picture in the page, not part of its outline", () => {
+  // TopBar's <h2> made "Good morning, Anil" the page's first H2, before "At a glance" (review, PAGE-3 and W10)
+  const files = fs.readdirSync(KIT_DIR).filter((f) => /^screens-.*\.tsx$/.test(f));
+  assert.equal(files.length, 8, "the eight screen files");
+  let inDialogs = 0;
+  for (const file of ["kit.tsx", "art.tsx", "charts.tsx", "frames.tsx", "registry.tsx", "ConstructionScreens.tsx", "ConstructionScreensPrint.tsx", "Hero.tsx", ...files]) {
+    const sf = parse(file);
+    const visit = (node) => {
+      if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+        const tag = node.tagName.getText(sf);
+        const at = `${file}:${sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1}`;
+        // everything the kit draws and every screen: no h1 or h2 anywhere
+        if (/^h[12]$/.test(tag)) assert.fail(`${at} draws <${tag}>`);
+        if (/^h[3-6]$/.test(tag)) {
+          if (!/^screens-/.test(file)) assert.fail(`${at} draws <${tag}>`);
+          // in a screen, an h3 or h4 only as the title of a sheet or pop-up that opens on a click (role "dialog"):
+          // never in a screen's resting state, which the page's HTML, the print sheets and the PDF's outline carry.
+          // The first PDF of the review listed "Labour", "Work done", "Photos", "Backhoe loader" and two more as
+          // bookmarks under "Sample screens" (the final check, 11 Oct 2026)
+          let dialog = false;
+          for (let up = node.parent; up && !dialog; up = up.parent)
+            if (ts.isJsxElement(up) && /\brole=(?:"dialog"|\{[^}]*"dialog"[^}]*\})/.test(up.openingElement.getText(sf))) dialog = true;
+          assert.ok(dialog, `${at} draws <${tag}> outside a dialog`);
+          inDialogs++;
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+  }
+  assert.equal(inDialogs, 6, "the six sheets and pop-ups that keep a heading for their title");
+});
+
+test("the tour's clock: 16 scenes, 157 beats, 75,360 ms, and the page's \"75-second\"", async () => {
+  const TL = await load("components/proposals/construction/tour-timeline.ts");
+  assert.equal(TL.SCENE_ORDER.length, 16);
+  assert.deepEqual(Object.values(TL.SCENE_BEATS), [8, 11, 11, 9, 11, 10, 11, 10, 9, 8, 10, 10, 10, 11, 10, 8], "screens.md §4");
+  assert.equal(sum(Object.values(TL.SCENE_BEATS)), 157);
+  assert.equal(TL.BEAT, 480, "125 BPM");
+  assert.equal(TL.TOTAL, 75360);
+  // the scenes tile the film: each starts where the one before ends
+  let at = 0;
+  for (const id of TL.SCENE_ORDER) {
+    const [a, b] = TL.sceneSpan(id);
+    assert.equal(a, at, id);
+    assert.equal(b - a, TL.SCENE_BEATS[id] * TL.BEAT, id);
+    assert.equal(TL.sceneAt(a), id);
+    assert.equal(TL.sceneAt(b - 1), id);
+    at = b;
+  }
+  assert.equal(at, TL.TOTAL);
+  // every key lies inside the film, and inside the scene its name begins with
+  const PREFIX = { tile: "title", posts: "title", beam: "title", word: "title", desc: "title", title: "title", today: "today", leads: "leads", estimate: "leads", sched: "schedule", boards: "boards", site: "site", cam: "cameras", proc: "procurement", subs: "subcontractors", equip: "equipment", work: "workforce", acc: "accounts", auto: "automations", ask: "ask", portal: "portal", end: "end" };
+  for (const [name, t] of Object.entries(TL.KEYS)) {
+    const prefix = Object.keys(PREFIX).filter((p) => name.startsWith(p)).sort((x, y) => y.length - x.length)[0];
+    assert.ok(prefix, `${name} names its scene`);
+    const [a, b] = TL.sceneSpan(PREFIX[prefix]);
+    assert.ok(t >= a && t <= b, `${name} (${t} ms) is inside ${PREFIX[prefix]} (${a} to ${b})`);
+  }
+  // a camera move, a fade and a slide all end before the shortest scene does
+  for (const d of [TL.FADE, TL.MOVE, TL.SLIDE, TL.CAPTION_IN, TL.INTRO, TL.PAN, TL.FOLLOW]) assert.ok(d > 0 && d < 8 * TL.BEAT);
+  // the page: one line a scene, and the length it prints
+  const C = await load("content/proposals/construction-erp-software.ts");
+  assert.equal(C.TOUR_LINES.length, TL.SCENE_ORDER.length, "one caption a scene");
+  const secs = Math.round(TL.TOTAL / 1000);
+  assert.equal(secs, 75);
+  assert.match(C.proposal.tour.description, new RegExp(`^A ${secs}-second tour of ${D.PRODUCT} on sample data`));
+});
+
+test("the page's sample day is the screens' day: each row's time and figures are data.ts's own", async () => {
+  const C = await load("content/proposals/construction-erp-software.ts");
+  const day = Object.fromEntries(C.proposal.day.map((d) => [d.time, d.what]));
+  const rule = (id) => D.RULES.find((r) => r.id === id);
+  const words = { 1: "One", 2: "Two", 3: "Three", 4: "Four" };
+  // 7:30 am, the morning plan (AR-19; its time is the founder's open decision 3, so the page follows the data whichever way it goes)
+  assert.ok(day[rule("AR-19").lastRun].includes(`reaches ${rule("AR-19").runsToday} people on WhatsApp`));
+  // attendance at the Kochi building
+  const kochi = D.ATTENDANCE.find((a) => a.project === "P-102");
+  assert.ok(day[kochi.at].includes(`${kochi.present} people`));
+  // the toolbox talk
+  const tb = D.SAFETY.toolbox;
+  assert.ok(day[tb.at].includes(`${tb.attended} of ${tb.of} sign in`));
+  assert.ok(day[tb.at].toLowerCase().includes(tb.topic.toLowerCase()));
+  // the client's view from Dubai
+  const faisal = D.VIEW_LOG.find((v) => v.who === D.CLIENTS.faisal.name);
+  assert.ok(day[`${faisal.at.split(" to ")[0]} am`].includes(`for ${faisal.mins} minutes`));
+  // the cement delivery, photographed by the site engineer whose stamp the screens print
+  const grn = D.GRNS[0];
+  const cement = day[grn.when.replace("Today, ", "")];
+  assert.ok(cement.includes(`${grn.received} bags of cement`));
+  assert.match(cement, /The site engineer photographs the delivery slip/);
+  assert.equal(D.SITE_REPORT.initials, D.STAFF.jithin.initials);
+  assert.match(D.STAFF.jithin.role, /^Site engineer/);
+  // the gate camera
+  assert.ok(day[D.CAMERA_OFFLINE.told].includes(`offline since ${D.CAMERA_OFFLINE.since.replace(" am", "")}`));
+  // the steel check: called by AR-24, with the open checks it still has
+  assert.ok(day[rule("AR-24").lastRun].startsWith("The steel check"));
+  assert.ok(day[rule("AR-24").lastRun].includes(`${words[D.INSPECTION.counts.open]} items are still open`));
+  // now: Today's tiles
+  const now = day[D.TODAY.time];
+  const TT = D.TODAY_TILES;
+  assert.ok(now.includes(`${TT.labourIndia} workers on the Kerala sites and ${TT.labourDubai} in Dubai, ${TT.alerts} alerts and ${TT.approvals} approvals`));
+  // the evening: the daily reports go after the screen's "Send for approval" time
+  assert.ok(day[D.SITE_REPORT.sendAfter].startsWith("Site engineers send their daily reports"));
+  // every row is one of these nine, in the order of the clock
+  assert.equal(C.proposal.day.length, 9);
+  const mins = (t) => {
+    const m = /^(\d{1,2}):(\d{2}) (am|pm)$/.exec(t);
+    return (Number(m[1]) % 12) * 60 + Number(m[2]) + (m[3] === "pm" ? 720 : 0);
+  };
+  const times = C.proposal.day.map((d) => mins(d.time));
+  assert.deepEqual(times, [...times].sort((a, b) => a - b));
+});
+
+test("figures written inside strings repeat the numbers beside them", () => {
+  const rule = (id) => D.RULES.find((r) => r.id === id);
+  const toMin = (t) => {
+    const m = /^(\d{1,2}):(\d{2}) (am|pm)$/.exec(t);
+    return (Number(m[1]) % 12) * 60 + Number(m[2]) + (m[3] === "pm" ? 720 : 0);
+  };
+  // AR-28 tells the site after 15 minutes offline: the gate camera's own two times
+  assert.equal(rule("AR-28").when, `${toMin(D.CAMERA_OFFLINE.told) - toMin(D.CAMERA_OFFLINE.since)} minutes offline in site hours`);
+  // AR-46's first reminder is the visa window the workforce screen counts
+  assert.ok(rule("AR-46").when.startsWith(`${D.VISA_WINDOW_DAYS}, `));
+  // AR-33 ran at the hour its rule names; AR-06 at the hour its opened card names
+  assert.ok(rule("AR-33").when.startsWith(rule("AR-33").lastRun));
+  assert.ok(rule("AR-06").when.endsWith(D.AR06.at.split(" Kozhikode")[0]));
+  // the weekly update's two clocks are 90 minutes apart, as the two companies' are
+  const [, koz, dxb] = /^(\d{1,2}:\d{2} [ap]m) Kozhikode time \((\d{1,2}:\d{2} [ap]m) in Dubai\)/.exec(D.AR06.at);
+  assert.equal(toMin(koz) - toMin(dxb), D.TODAY.now - D.TODAY.dubaiNow);
+  assert.ok(D.AR06.at.includes(`Never ${D.QUIET_HOURS.from} to ${D.QUIET_HOURS.to}`));
+  // the draft Ask writes has the photos the rule and its preview send
+  assert.ok(D.ASK_ANSWERS.draft.lead.endsWith(`with ${D.AR06.photos} photos.`));
+  assert.equal(D.PREVIEWS["AR-06"].photos, D.AR06.photos);
+  assert.ok(D.PREVIEWS["AR-06"].texts.en.includes(`${D.AR06.photos} photos below`));
+  // the client's camera hours are the cameras' own
+  const short = (t) => t.replace(/:00/g, "");
+  assert.equal(D.CAMERA_PRIVACY.clientHours, short(D.HOURS.cameras));
+  // RA-05's period ends before its photos were taken and before today
+  const last = Number(/^1 to (\d+) Oct$/.exec(D.RA05.period)[1]);
+  assert.ok(last < Number(T.slice(8)));
+  assert.ok(D.RA05_PHOTOS.block.at.startsWith(F.dayShort(`2026-10-${last}`)), "the block work photo is the period's last day");
+  // TDS on an individual is the rate RA-05 deducts
+  assert.equal(D.TAX.tdsIndividual, D.RA05.deductions.find((d) => d.id === "tds").rate);
+  // the door frames on the site report are the board's card
+  const frames = D.SITE_REPORT.work.find((w) => w.label === "FF door frames");
+  assert.equal(D.CIVIL_COLUMNS.flatMap((c) => c.cards).find((c) => c.title === "FF door frames").note, `${frames.done} of ${frames.of}`);
 });

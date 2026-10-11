@@ -1002,11 +1002,14 @@ export function rasheedBill(blockM3: number, plasterM2: number, off: Partial<Rec
   const plaster = Math.round(plasterM2 * RA05.lines[1].rate);
   const gross = block + plaster;
   const advanceLeft = RA05.advance.given - RA05.advance.recoveredBefore;
+  // each rate, and the back charge's amount, is the deduction row's own (RA05.deductions), never typed again here
+  const row = (id: DeductionId) => RA05.deductions.find((d) => d.id === id);
+  const share = (id: DeductionId) => Math.round(gross * (row(id)?.rate ?? 0));
   const amounts: Record<DeductionId, number> = {
-    retention: off.retention ? 0 : Math.round(gross * 0.05),
-    advance: off.advance ? 0 : Math.min(advanceLeft, Math.round(gross * 0.2)),
-    tds: off.tds ? 0 : Math.round(gross * 0.01),
-    backCharge: off.backCharge ? 0 : 4500,
+    retention: off.retention ? 0 : share("retention"),
+    advance: off.advance ? 0 : Math.min(advanceLeft, share("advance")),
+    tds: off.tds ? 0 : share("tds"),
+    backCharge: off.backCharge ? 0 : (row("backCharge")?.amount ?? 0),
   };
   const deductions = amounts.retention + amounts.advance + amounts.tds + amounts.backCharge;
   return { block, plaster, gross, amounts, deductions, net: gross - deductions };
@@ -1050,7 +1053,7 @@ export const SNAGS: readonly Snag[] = [
   { id: "SN-04", text: "Silicone gap in bath 2", room: "Bath 2", open: true, owner: "Rejin K.", due: "Mon 2 Nov", x: 0.86, y: 0.7 },
   { id: "SN-05", text: "A switch plate not level", room: "Bedroom 3", open: true, owner: "Ajmal T.", due: "Mon 2 Nov", x: 0.62, y: 0.84 },
   { id: "SN-06", text: "Door stopper missing", room: "Bedroom 3", open: false, owner: "Prakash C.", due: "Done Sat 24 Oct", x: 0.7, y: 0.78 },
-  { id: "SN-07", text: "Grout gap in the kitchen floor", room: "Kitchen", open: false, owner: "Rejin K.", due: "Done Fri 23 Oct", x: 0.24, y: 0.4 },
+  { id: "SN-07", text: "Grout gap in the kitchen floor", room: "Kitchen", open: false, owner: "Rejin K.", due: "Done Fri 23 Oct", x: 0.27, y: 0.36 },
   { id: "SN-08", text: "Wardrobe shelf loose", room: "Bedroom 2", open: false, owner: "Prakash C.", due: "Done Fri 23 Oct", x: 0.88, y: 0.42 },
   { id: "SN-09", text: "Paint touch-up on the living room wall", room: "Living", open: false, owner: "Biju P.", due: "Done Mon 26 Oct", x: 0.4, y: 0.66 },
   { id: "SN-10", text: "Tap dripping in bath 1", room: "Bath 1", open: false, owner: "Rejin K.", due: "Done Thu 22 Oct", x: 0.92, y: 0.14 },
@@ -1201,7 +1204,7 @@ export const SAMEER = {
     { when: "Sat 10 Oct, 10:15 am", what: "Call by Haris C." },
     { when: "Wed 14 Oct, 4:00 pm", what: "Site visit: GPS check-in, 9 plot photos" },
     { when: "Fri 16 Oct", what: "Requirement sheet and quick estimate: 2,850 sq ft × ₹2,600 = ₹74,10,000" },
-    { when: "Wed 21 Oct", what: "Estimate v1: ₹76,48,960" },
+    { when: "Thu 22 Oct", what: "Estimate v1: ₹76,48,960" },
     { when: "Fri 23 Oct", what: "Asked to drop the home theatre and use vitrified tiles, not marble, in the living room" },
     { when: "Tue 27 Oct", what: "Estimate v2: ₹73,92,440" },
     { when: "Today", what: "Follow-up call" },
@@ -1260,7 +1263,8 @@ export const ESTIMATE = {
 /** v1 against v2 */
 export const ESTIMATE_V1 = {
   version: 1,
-  date: "Wed 21 Oct",
+  /** 7 days before the sample day, so today's WhatsApp follow-up is AR-04's day-7 message ("3 and 7 days after a quote") */
+  date: "Thu 22 Oct",
   direct: 6560000,
   price: 7648960,
   perSqft: 2684,
@@ -1701,7 +1705,7 @@ export const INSPECTION = {
     { id: "c13", label: "Sleeves and openings for MEP", state: "pass" },
     { id: "c14", label: "Conduits in the slab tied down", state: "pass" },
     { id: "c15", label: "Deck clean, no debris", state: "pass" },
-    { id: "c16", label: "Construction joint (the deck is poured in one go)", state: "na" },
+    { id: "c16", label: "Construction joint (one pour)", state: "na" },
     { id: "c17", label: "Edge protection in place", state: "pass" },
     { id: "c18", label: "Pour plan and pump position", state: "pass" },
   ] as readonly Check[],
@@ -1942,6 +1946,8 @@ export const PREVIEWS: Record<"AR-06" | "AR-13" | "AR-45" | "AR-34", Preview> = 
     texts: {
       hi: "राकेश जी, 19 से 24 अक्टूबर की मज़दूरी: 6 दिन × ₹1,150 = ₹6,900; ओवरटाइम 4 घंटे ₹1,150; अग्रिम कटौती ₹1,000; कुल ₹7,050, आपके बैंक खाते में भेजा गया। Sample Builders",
       en: "Rakesh, your wages for 19 to 24 Oct: 6 days × ₹1,150 = ₹6,900; overtime 4 hours ₹1,150; advance taken back ₹1,000; total ₹7,050, sent to your bank account. Sample Builders",
+      // Malayalam is one of the core's three worker languages (plan.md PL2) and 15 of that Saturday's slips went in it (SLIPS_SENT); to be checked by a native speaker, as SLIP_LANGS marks it
+      ml: "രാകേഷ്, ഒക്ടോബർ 19 മുതൽ 24 വരെയുള്ള കൂലി: 6 ദിവസം × ₹1,150 = ₹6,900; ഓവർടൈം 4 മണിക്കൂർ ₹1,150; അഡ്വാൻസ് പിടിച്ചത് ₹1,000; ആകെ ₹7,050, നിങ്ങളുടെ ബാങ്ക് അക്കൗണ്ടിലേക്ക് അയച്ചു. Sample Builders",
     },
   },
   "AR-34": {
@@ -2135,26 +2141,32 @@ export const MEP_COLUMNS: readonly BoardColumn[] = [
   { id: "commissioning", label: "Commissioning", cards: [] },
 ];
 
+/**
+ * The other three boards. Their due days sit inside the three weeks the Calendar and Gantt views show (Mon 26 Oct to
+ * Sun 15 Nov), so those views are never empty (review, A3); P-22's delivery (Tue 1 Dec) is the one day outside them.
+ * D-07's day is the tile colour's "decide by" (VILLA_SCHEDULE.risk). Cards that wait on someone else (F-13, F-15,
+ * P-21, P-23) have no due day.
+ */
 export const OTHER_BOARDS: Record<"finishing" | "procurement" | "design", readonly BoardCard[]> = {
   finishing: [
-    { id: "F-11", title: "Kitchen tile layout drawing", who: "RK" },
-    { id: "F-12", title: "Paint shade card to the client", who: "RK" },
+    { id: "F-11", title: "Kitchen tile layout drawing", who: "RK", due: "Mon 2 Nov" },
+    { id: "F-12", title: "Paint shade card to the client", who: "RK", due: "Wed 4 Nov" },
     { id: "F-13", title: "Window grille design", who: "RK" },
-    { id: "F-14", title: "Bath 1 wall tile setting out", who: "RK" },
+    { id: "F-14", title: "Bath 1 wall tile setting out", who: "RK", due: "Fri 6 Nov" },
     { id: "F-15", title: "Staircase railing (CO-03 waiting)", who: "RK", flag: "amber" },
-    { id: "F-16", title: "False ceiling layout, living", who: "RK" },
+    { id: "F-16", title: "False ceiling layout, living", who: "RK", due: "Tue 10 Nov" },
   ],
   procurement: [
     { id: "P-21", title: "Bedroom floor tiles: waiting for the colour", who: "MK", flag: "amber" },
-    { id: "P-22", title: "uPVC windows: PO sent, delivery Tue 1 Dec", who: "MK" },
+    { id: "P-22", title: "uPVC windows: PO sent, delivery Tue 1 Dec", who: "MK", due: "Tue 1 Dec" },
     { id: "P-23", title: "Vitrified tiles: PO sent", who: "MK" },
-    { id: "P-24", title: "Sanitary fittings: get 3 quotes", who: "MK" },
-    { id: "P-25", title: "Paint: rate contract", who: "MK" },
+    { id: "P-24", title: "Sanitary fittings: get 3 quotes", who: "MK", due: "Tue 3 Nov" },
+    { id: "P-25", title: "Paint: rate contract", who: "MK", due: "Thu 12 Nov" },
   ],
   design: [
-    { id: "D-07", title: "Bedroom floor tile colour: waiting for the client since Wed 21 Oct (8 days)", who: "NS", blocked: true, flag: "red" },
-    { id: "D-08", title: "Kitchen elevation, Rev B", who: "NS" },
-    { id: "D-09", title: "Glass stair railing drawing for CO-03", who: "NS" },
+    { id: "D-07", title: "Bedroom floor tile colour: waiting for the client since Wed 21 Oct (8 days)", who: "NS", due: "Mon 2 Nov", blocked: true, flag: "red" },
+    { id: "D-08", title: "Kitchen elevation, Rev B", who: "NS", due: "Wed 4 Nov" },
+    { id: "D-09", title: "Glass stair railing drawing for CO-03", who: "NS", due: "Fri 6 Nov" },
   ],
 };
 
@@ -2259,24 +2271,28 @@ export const PORTAL_LABELS: Record<"en" | "ml", PortalLabels> = {
 
 export type SitePhotoKind = "plaster" | "conduit" | "frame" | "cement" | "curing" | "mixer";
 
-/** The 12 photos on today's P-101 report (5 sent before the network dropped at 9:55 am, 7 waiting); each stamped with time, GPS and JP */
+/**
+ * The 12 photos on today's P-101 report (5 sent before the network dropped at 10:13 am, 7 waiting); each stamped with
+ * time, GPS and JP. The slip photo of GRN-0612 (10:05 am) is among the sent ones: procurement shows that delivery as
+ * synced at 10:12 am (GRNS[0]), so the network went a minute after it (review, B-14).
+ */
 export const SITE_PHOTOS: readonly { id: string; at: string; what: string; kind: SitePhotoKind; sent: boolean }[] = [
   { id: "PH-01", at: "8:06 am", what: "Sunshade curing, day 4", kind: "curing", sent: true },
   { id: "PH-02", at: "8:31 am", what: "Plaster, bedroom 2, north wall", kind: "plaster", sent: true },
   { id: "PH-03", at: "9:02 am", what: "Conduit chasing, kitchen", kind: "conduit", sent: true },
   { id: "PH-04", at: "9:18 am", what: "Door frame, bedroom 3", kind: "frame", sent: true },
-  { id: "PH-05", at: "9:47 am", what: "Cement store before the delivery", kind: "cement", sent: true },
-  { id: "PH-06", at: "9:58 am", what: "Plaster, bedroom 2, east wall", kind: "plaster", sent: false },
-  { id: "PH-07", at: "10:01 am", what: "Conduit chasing, utility", kind: "conduit", sent: false },
-  { id: "PH-08", at: "10:05 am", what: "Cement in, GRN-0612", kind: "cement", sent: false },
-  { id: "PH-09", at: "10:09 am", what: "Cement bags counted", kind: "cement", sent: false },
-  { id: "PH-10", at: "10:14 am", what: "Door frame, bedroom 4", kind: "frame", sent: false },
-  { id: "PH-11", at: "10:19 am", what: "Mixer at the plaster mix", kind: "mixer", sent: false },
-  { id: "PH-12", at: "10:23 am", what: "Plaster, bedroom 2, west wall", kind: "plaster", sent: false },
+  { id: "PH-05", at: "10:05 am", what: "Cement in, GRN-0612", kind: "cement", sent: true },
+  { id: "PH-06", at: "10:14 am", what: "Cement bags counted", kind: "cement", sent: false },
+  { id: "PH-07", at: "10:16 am", what: "Cement stacked in the store", kind: "cement", sent: false },
+  { id: "PH-08", at: "10:17 am", what: "Plaster, bedroom 2, east wall", kind: "plaster", sent: false },
+  { id: "PH-09", at: "10:19 am", what: "Conduit chasing, utility", kind: "conduit", sent: false },
+  { id: "PH-10", at: "10:21 am", what: "Door frame, bedroom 4", kind: "frame", sent: false },
+  { id: "PH-11", at: "10:23 am", what: "Mixer at the plaster mix", kind: "mixer", sent: false },
+  { id: "PH-12", at: "10:24 am", what: "Plaster, bedroom 2, west wall", kind: "plaster", sent: false },
 ];
 
-/** When the site tablet lost the network today */
-export const SITE_NETWORK = { lostAt: "9:55 am", savedOn: "Saved on this tablet" } as const;
+/** When the site tablet lost the network today: a minute after GRN-0612 synced (GRNS[0].synced) */
+export const SITE_NETWORK = { lostAt: "10:13 am", savedOn: "Saved on this tablet" } as const;
 
 /* ———————————————— supply screens (procurement, subcontractors): small additions ———————————————— */
 
@@ -2601,11 +2617,15 @@ export const NEAR_MISS_PHOTOS = { after: "4:20 pm", by: "SO" } as const;
 
 /* ———————————————— supply group (screens-supply.tsx): GRN-0609's photos ———————————————— */
 
-/** GRN-0609's two photos of the short M-sand load (the ones AR-34 sent the supplier), by Jithin P. at P-101 */
+/**
+ * GRN-0609's two photos of the short M-sand load (the ones AR-34 sent the supplier), by Jithin P. at P-101. Their
+ * times and stamp are SHORT_DELIVERY_PHOTOS' own, so procurement and the Automations preview can never print two sets
+ * of times for the same two photos (review, B-15: this constant said 3:06 and 3:08 pm).
+ */
 export const GRN0609_PHOTOS = {
-  by: "JP",
+  by: SHORT_DELIVERY_PHOTOS.stamp,
   photos: [
-    { at: "3:06 pm", what: "The load" },
-    { at: "3:08 pm", what: "The heap" },
+    { at: SHORT_DELIVERY_PHOTOS.photos[0].at, what: "The load" },
+    { at: SHORT_DELIVERY_PHOTOS.photos[1].at, what: "The heap" },
   ],
 } as const;
