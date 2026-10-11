@@ -1471,6 +1471,12 @@ const PRICE_ALLOW = {
   // normalised form (currency code, digits without commas: it matches "₹3,990" and "INR 3,990")
   "/blog/dental-software-cost-india": DENTAL_VENDOR_FIGURES,
   "/blog/custom-vs-monthly-dental-software": DENTAL_VENDOR_FIGURES,
+  // CN1 (the construction posts, 11 Oct 2026): the sellers' prices it quotes after "from", each named and dated in the
+  // post, read on 11 Oct 2026, most as search summaries, and re-read at the vendor's own page before its day
+  // (docs/research/construction-2026-10-11/seo.md §6, CN1): CloudHouse's custom ERP "from ₹2.5 lakh" (₹2,50,000 in its
+  // three-year table), Powerplay "from ₹71,999 a year" (Techjockey's listing), FirstBit's cloud ERP "from AED 475 a
+  // month"; normalised as for the dental posts
+  "/blog/construction-erp-cost-india": ["INR 250000", "INR 71999", "AED 475"],
 };
 /** Each DN post's packs (a service's own pack prices) and this page's own allowed set, per path (a proposal-only row counts only on its page and its posts) */
 const servicePacks = allServices.filter((s) => s.pricing).map((s) => s.pricing.from);
@@ -1635,6 +1641,41 @@ if (pages.has(PETS_PAGE)) {
     fail("pets-cluster", r.path, `${r.unique.length} numbers, dates or names no sibling in the pet care cluster carries (min ${IT.UNIQUE_MIN}): ${r.unique.join(", ") || "none"}`);
   notes.push(
     `pets cluster: ${cluster.length} members, worst overlap ${cl.pairs
+      .slice(0, 2)
+      .map((r) => `${r.a} ~ ${r.b} ${(100 * r.share).toFixed(1)}%`)
+      .join("; ")}; fewest unique facts ${[...cl.unique].sort((a, b) => a.unique.length - b.unique.length).slice(0, 2).map((r) => `${r.path} ${r.unique.length}`).join(", ")}`,
+  );
+}
+
+// construction-cluster (Lintora, 11 Oct 2026; docs/research/construction-2026-10-11/seo.md §6.3): the construction
+// ERP page, the other proposals and every construction post on disk (held ones too, as markdown), held to the same
+// overlap and unique-fact limits as the dental and pet care clusters
+const CONSTRUCTION_PAGE = "/proposals/construction-erp-software";
+const CONSTRUCTION_POSTS = [
+  "construction-erp-cost-india",
+  "construction-software-kerala",
+  "construction-software-uae",
+  "construction-software-saudi-arabia",
+  "ra-bill-retention-contractors",
+  "construction-payroll-wps-gcc",
+  "construction-erp-vs-site-app",
+  "construction-site-camera-privacy",
+  "construction-crm-contractors",
+  "construction-software-cost-gcc",
+];
+if (pages.has(CONSTRUCTION_PAGE)) {
+  const cluster = [...famMembers];
+  for (const slug of CONSTRUCTION_POSTS) {
+    const md = postBody(slug);
+    if (md) cluster.push({ path: `/blog/${slug}`, text: BL.markdownText(md), blocks: IT.markdownBlocks(md) });
+  }
+  const cl = IT.familyGaps(cluster);
+  for (const r of cl.overlaps)
+    fail("construction-cluster", `${r.a} ~ ${r.b}`, `${r.shared} of ${r.of} ${BL.OVERLAP_N}-word sequences shared (${(100 * r.share).toFixed(1)}%, max ${100 * IT.OVERLAP_MAX}%), e.g. "${r.sample[0]}"`);
+  for (const r of cl.thin)
+    fail("construction-cluster", r.path, `${r.unique.length} numbers, dates or names no sibling in the construction cluster carries (min ${IT.UNIQUE_MIN}): ${r.unique.join(", ") || "none"}`);
+  notes.push(
+    `construction cluster: ${cluster.length} members, worst overlap ${cl.pairs
       .slice(0, 2)
       .map((r) => `${r.a} ~ ${r.b} ${(100 * r.share).toFixed(1)}%`)
       .join("; ")}; fewest unique facts ${[...cl.unique].sort((a, b) => a.unique.length - b.unique.length).slice(0, 2).map((r) => `${r.path} ${r.unique.length}`).join(", ")}`,

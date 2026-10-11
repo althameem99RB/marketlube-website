@@ -948,6 +948,8 @@ test("prices.ts: the construction ERP proposal's 10 rows (Lintora), all printed 
     "construction-software-saudi-arabia",
     "construction-payroll-wps-gcc",
     "construction-erp-vs-site-app",
+    "construction-crm-contractors",
+    "construction-software-cost-gcc",
   ]);
   for (const s of IT.CONSTRUCTION_PRICE_POSTS) assert.ok(IT.PRICE_POSTS.includes(s), `${s} in PRICE_POSTS`);
   assert.deepEqual(IT.PROPOSAL_ROW_POSTS[LINTORA], IT.CONSTRUCTION_PRICE_POSTS.map((s) => `/blog/${s}`));

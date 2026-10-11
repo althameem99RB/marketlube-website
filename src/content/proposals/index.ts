@@ -17,12 +17,14 @@
  * an open proposal (Odanta, 11 Oct 2026: a ready design offered to any
  * clinic, priced "from" by prices.ts ids; Tailora, the pet care proposal,
  * the same day); isOpenProposal tells them apart. With Tailora the registry
- * holds three, so the hub turns indexable (PROPOSAL_HUB_MIN).
+ * holds three, so the hub turns indexable (PROPOSAL_HUB_MIN). Lintora, the
+ * construction ERP proposal, the same day, makes four.
  */
 import type { OpenProposal, Proposal } from "./types";
 import * as schoolTransportKuwait from "./school-transport-management-system-kuwait";
 import * as dentalClinic from "./dental-clinic-management-software";
 import * as petCare from "./pet-care-management-software";
+import * as constructionErp from "./construction-erp-software";
 
 export type {
   ClientPrice,
@@ -72,10 +74,12 @@ export type ContentChecks = [
   Assert<HasProposal<typeof schoolTransportKuwait>>,
   Assert<HasProposal<typeof dentalClinic>>,
   Assert<HasProposal<typeof petCare>>,
+  Assert<HasProposal<typeof constructionErp>>,
 ];
 
-/** Newest first: Tailora and Odanta (both 11 Oct 2026; Tailora built after Odanta), then SafarDesk (10 Oct 2026) */
+/** Newest first: Lintora, Tailora and Odanta (all 11 Oct 2026; each built after the one below it), then SafarDesk (10 Oct 2026) */
 const PROPOSALS: Proposal[] = [
+  pick(constructionErp, "construction-erp-software"),
   pick(petCare, "pet-care-management-software"),
   pick(dentalClinic, "dental-clinic-management-software"),
   pick(schoolTransportKuwait, "school-transport-management-system-kuwait"),

@@ -9,6 +9,9 @@
  * (every figure from prices.ts: the "from" figures, the at-a-glance tile, the seven Offers with minPrice, the Gulf
  * band and DINAR_RULE), its coverage counts, its quoted extras, Xale's lines in their approved words, and its film
  * (the VideoObject appears only once src/content/films.ts holds it).
+ *
+ * Tailora (pet care) and Lintora (the construction ERP, docs/research/construction-2026-10-11/), the same day:
+ * a block each at the end, on the same lines as Odanta's.
  *   node scripts/proposals.test.mjs
  *   node --experimental-strip-types --test scripts/proposals.test.mjs
  * (On a Node that doesn't strip types by default, the first form runs itself again with the flag.)
@@ -44,6 +47,8 @@ const DENTAL = "dental-clinic-management-software";
 const dental = R.getProposal(DENTAL);
 const PETS = "pet-care-management-software";
 const pets = R.getProposal(PETS);
+const CONSTRUCTION = "construction-erp-software";
+const construction = R.getProposal(CONSTRUCTION);
 
 /* ———————————————— the registry ———————————————— */
 
@@ -65,14 +70,15 @@ test("registry: the hub stays noindex until it lists 3 proposals", () => {
   assert.equal(R.proposalHubIndexable(), R.proposals.length >= 3);
 });
 
-test("registry: three proposals, newest first (Tailora, Odanta, then SafarDesk); the hub now indexable", () => {
+test("registry: four proposals, newest first (Lintora, Tailora, Odanta, then SafarDesk); the hub indexable", () => {
   assert.deepEqual(
     R.proposals.map((p) => p.slug),
-    [PETS, DENTAL, SLUG],
+    [CONSTRUCTION, PETS, DENTAL, SLUG],
   );
-  assert.equal(R.proposalHubIndexable(), true, "three proposals: the hub is indexable and in the sitemaps (PROPOSAL_HUB_MIN)");
+  assert.equal(R.proposalHubIndexable(), true, "four proposals: the hub is indexable and in the sitemaps (PROPOSAL_HUB_MIN)");
   assert.equal(R.isOpenProposal(dental), true);
   assert.equal(R.isOpenProposal(pets), true);
+  assert.equal(R.isOpenProposal(construction), true);
   assert.equal(R.isOpenProposal(kuwait), false, "SafarDesk is a client proposal (no kind)");
   assert.equal(kuwait.kind, undefined);
   // the price lint's list of open proposals is the registry's
@@ -723,4 +729,230 @@ test("Tailora: the coverage counts add up, seven countries, twelve screens, and 
   );
   assert.ok(pets.needs.filter((n) => n.addOn).length === 2);
   if (!S.proposalFilm(pets)) assert.equal(S.proposalVideoObject(pets), undefined, "no VideoObject before the lead adds the film");
+});
+
+/* ———————————————— Lintora, the construction ERP open proposal (11 Oct 2026; docs/research/construction-2026-10-11/) ———————————————— */
+
+const CONSTRUCTION_PATH = `/proposals/${CONSTRUCTION}`;
+/** Every string of Lintora's content but the WhatsApp link's encoded message */
+const constructionStrings = () => strings(construction).filter(([at]) => at !== "cta.start.href");
+
+test("Lintora: the strings as seo.md §5.2 sets them (title 54, absolute; meta 140 to 160 with construction-core's figure; H1, kicker)", () => {
+  assert.ok(construction, `no proposal "${CONSTRUCTION}"`);
+  assert.equal(construction.kind, "open");
+  assert.equal(construction.productName, "Lintora");
+  assert.equal(construction.title, "Lintora: Construction ERP for Contractors and Builders");
+  assert.ok(construction.title.length <= 60, `title ${construction.title.length}`);
+  assert.ok(construction.metaDescription.length >= 140 && construction.metaDescription.length <= 160, `meta ${construction.metaDescription.length}`);
+  assert.equal(/from (INR [\d,]+)/.exec(construction.metaDescription)?.[1], F.fromIn("construction-core", "INR"), "the meta's figure is construction-core's, from prices.ts");
+  assert.equal(construction.h1, "Lintora: construction ERP for contractors, builders and interior fit-out firms");
+  assert.equal(construction.kicker, "Proposal · Custom construction ERP software");
+  assert.equal(construction.brand.tagline, "Every site, every rupee, every day.");
+  assert.doesNotMatch(`${construction.title} ${construction.h1}`, /\b(?:best|top)\b|#1/i);
+  const m = S.proposalMetadata(construction);
+  assert.equal(m.title.absolute, construction.title, "54 characters: the suffix would pass 60, so the title is absolute");
+  assert.equal(S.isoDay(construction.validUntil), P.REVIEW_ON, "validUntil is the price review day, printed \"Prices reviewed\"");
+  assert.equal(S.isoDay(construction.date), "2026-10-11");
+});
+
+test("Lintora: the honesty line word for word, and the open proposal's wording and calls to action", () => {
+  assert.equal(
+    construction.honesty,
+    "No construction company runs Lintora yet. This is the system we would build for yours: the design, the scope and the price are ready.",
+  );
+  for (const [at, s] of constructionStrings()) assert.doesNotMatch(s, /you asked for|in your words|in total|valid until/i, `${at}: "${s}"`);
+  assert.equal(construction.cta.start.label, "Start this project");
+  assert.match(construction.cta.start.href, /^https:\/\/wa\.me\//);
+  assert.deepEqual(construction.cta.contact, { label: "Contact us", href: "/contact?need=build" });
+});
+
+/** The never-list for Lintora's content: the honesty bans that fit a construction ERP, and this build's own */
+const CONSTRUCTION_NEVER = [
+  /(?<!\b(?:bank|performance|advance) )\bguarantee/i, // a promise, never the bank guarantees a contractor tracks (AC-16)
+  /\bused by\b/i,
+  /\btrusted by\b/i,
+  /\b(?:contractors|builders|companies|firms|clients) (?:use|love|trust) Lintora\b/i,
+  /\bcertified\b/i,
+  /\b(?:GST|VAT|ZATCA|FTA|MOHRE|WPS|RERA|K-RERA|CPWD|PWD|labour code|DPDP|government)[ -]?(?:approved|certified|compliant|accredited)\b/i,
+  /\bconnected to K-SMART\b/i,
+  /\bfiles? (?:your )?RERA (?:update |report )?for you\b/i,
+  /\b24\/7 surveillance\b/i,
+  /\bready-made software\b/i,
+  /\btrained on your data\b/i,
+  /\b(?:lintora|corbely)\.(?:com|in|app|ae|io)\b/i,
+  /\bcorbely\b/i,
+  /\bstudio\b/i,
+  /\bodoo partner|\bzoho partner/i,
+  /accounts\.marketlube|healthy sugar|panashi|\.vercel\.app|zajel/i,
+  /reshma/i,
+  /luxart|hiline/i,
+];
+
+test("Lintora: no string breaks the honesty rules or names what the page must never name", () => {
+  // the patterns bite: a sample of each kind fails, and innocent words pass
+  assert.ok(CONSTRUCTION_NEVER.some((re) => re.test("ZATCA-approved e-invoicing")));
+  assert.ok(CONSTRUCTION_NEVER.some((re) => re.test("Trusted by builders across Kerala")));
+  assert.ok(CONSTRUCTION_NEVER.some((re) => re.test("We guarantee go-live in 8 weeks")));
+  assert.ok(!CONSTRUCTION_NEVER.some((re) => re.test("Your adviser confirms it before go-live, and bank guarantees show their expiry")));
+  for (const [at, s] of constructionStrings()) for (const re of CONSTRUCTION_NEVER) assert.doesNotMatch(s, re, `${at}: "${s}"`);
+});
+
+test("Lintora: the AI desk keeps money and approvals with people, and makes no AI phone calls", () => {
+  const ask = construction.ai.blocks.find((b) => b.name === "Ask Lintora");
+  assert.ok(ask, "an Ask Lintora block");
+  assert.equal(ask.tone, "accent");
+  assert.match(ask.never.join(" "), /Approves a bill, moves money or messages a client by itself/);
+  assert.match(ask.never.join(" "), /without a Confirm/);
+  assert.deepEqual(
+    construction.ai.blocks.flatMap((b) => b.priceIds ?? []).sort(),
+    ["ai-assistant", "ai-step", "ai-whatsapp"],
+    "the AI rows pricing.md §5.10 puts on the page; the voice agent stays off it (PD14)",
+  );
+  assert.ok(!constructionStrings().some(([, s]) => s.includes(F.fromIn("ai-voice", "INR"))), "no AI voice agent price on the page");
+  assert.match(construction.ai.lead, /no AI phone calls/);
+  assert.match(construction.ai.gap, /Lintora makes no AI phone calls at all/);
+  const wa = construction.ai.blocks.find((b) => /WhatsApp/.test(b.name));
+  assert.match(wa.never.join(" "), /Pretends to be a person/);
+  const auto = construction.ai.blocks.find((b) => b.name === "Automations");
+  assert.equal(auto.tone, "plain");
+  assert.match(auto.never.join(" "), /before the PM approves it/);
+  assert.equal(construction.coverage.counts.rule, 1, "AI-08 is the one standing rule");
+});
+
+test("Lintora: Xale's lines only in xale.in's approved words, and AG-P14 never without AG-P15", () => {
+  const approvedXaleAi = new Set([AG.P1, AG.P8, AG.P20].map(q));
+  const telecaller = new Set([AG.P14, "Xale's telecaller is a call a person starts with one student."].map(q));
+  let p14 = 0;
+  for (const [at, raw] of constructionStrings()) {
+    const s = q(raw).replace(/"/g, "'");
+    if (s.includes(q(AG.P14))) {
+      p14++;
+      assert.ok(s.includes(q(AG.P15a)) && s.includes(q(AG.P15b).replace(/"/g, "'")), `${at}: AG-P14 without AG-P15 beside it`);
+    }
+    for (const sentence of sentences(raw)) {
+      if (/Xale AI\b/.test(sentence)) assert.ok(approvedXaleAi.has(q(sentence)), `${at}: a Xale AI line outside the approved words: "${sentence}"`);
+      if (/telecaller/i.test(sentence)) assert.ok(telecaller.has(q(sentence)), `${at}: a telecaller line outside the approved words: "${sentence}"`);
+    }
+    assert.doesNotMatch(s, /Xale's AI receptionist|Xale answers incoming calls|AI agents for construction/i, `${at}: never (AG-X3, AG-X11)`);
+  }
+  assert.ok(p14 >= 1, "the AI block carries the telecaller line");
+  assert.ok(construction.ai.proof.some((l) => q(l) === q(AG.P1)), "the AI block carries AG-P1");
+  assert.deepEqual(
+    construction.work.map((w) => [w.name, w.label, w.reused]),
+    [
+      ["Xale CRM", "Built by the team behind Marketlube", true],
+      ["ReelsBuddy's ERP", "ReelsBuddy, a Marketlube company", true],
+    ],
+    "proof only in the words marketlube.in already publishes",
+  );
+});
+
+test("Lintora: every \"from\" figure in its content is one of its prices, in its own currency", () => {
+  const allowed = IT.allowedValues(P.prices, [], { path: CONSTRUCTION_PATH });
+  const blocks = constructionStrings().map(([, s]) => s);
+  assert.deepEqual(IT.priceMismatches(blocks, allowed), [], "no \"from\" figure outside prices.ts");
+  let read = 0;
+  for (const s of blocks) read += [...s.matchAll(IT.FROM_FIGURE)].length;
+  assert.ok(read >= 10, `${read} "from" figures read`);
+  // a row only another proposal's page prints never passes here
+  assert.ok(!IT.proposalRowAllowed(P.getPrice("pets-branch"), CONSTRUCTION_PATH));
+  assert.ok(IT.proposalRowAllowed(P.getPrice("construction-site-view"), CONSTRUCTION_PATH));
+  assert.equal(construction.atAGlance.find((x) => x.label === "Price").value, `From ${F.marketsLine("construction-core")}`);
+  assert.equal(construction.atAGlance.find((x) => x.label === "Price").value, "From INR 1,40,000 · AED, QAR or SAR 5,500 · KWD 450 · OMR or BHD 550");
+  for (const b of construction.ai.blocks.filter((x) => x.priceIds))
+    for (const id of b.priceIds) assert.ok(b.price.includes(F.fromIn(id, "INR")), `${b.name}: its price line prints ${id}`);
+  assert.ok(construction.nextSteps.some((s) => s.includes(L.halfIn("construction-core"))), `an advance of ${L.halfIn("construction-core")}`);
+  assert.equal(L.halfIn("construction-core"), "INR 70,000");
+});
+
+test("Lintora: the price block's computed lines (the ladder, no call set) and the 50/50 terms", () => {
+  assert.equal(
+    L.ladderLine(construction.prices),
+    "Core INR 1,40,000 · with Ask Lintora INR 2,90,000 · with site reports by voice as well INR 3,40,000; in the Gulf AED, QAR or SAR 5,500 · 13,500 · 16,000; KWD 450 · 1,100 · 1,300; OMR or BHD 550 · 1,350 · 1,600",
+  );
+  assert.equal(L.callSetLine(construction.prices), undefined, "no call flows: Lintora makes no AI phone calls");
+  assert.equal(construction.prices.core, "construction-core");
+  assert.deepEqual(construction.prices.rows, ["construction-care", "construction-site-view", "construction-branch", "construction-company"]);
+  assert.deepEqual(L.tableMarkets([construction.prices.core, ...construction.prices.rows]), ["INR", "AED", "QAR", "SAR", "KWD", "OMR", "BHD"]);
+  assert.equal(L.gulfCareCell("construction-care", "AED"), true);
+  assert.equal(L.gulfCareCell("construction-site-view", "AED"), false);
+  assert.equal(construction.prices.payment, "Payment: 50% advance to start, and 50% on completion and testing approval.");
+  assert.ok(construction.terms.some((t) => t.startsWith("Payment: 50% advance to start, and 50% on completion and testing approval")));
+  for (const x of construction.extras) assert.ok(x.quoted || x.price, `${x.name}: priced or quoted`);
+  for (const x of construction.extras.filter((e) => e.quoted)) assert.equal(x.price, undefined, `${x.name} is quoted, so it has no "from" price`);
+  const priced = construction.extras.flatMap((x) => (x.price ? [x.price] : []));
+  for (const id of P.PRICE_IDS.filter((i) => i.startsWith("construction-") && i !== "construction-core" && i !== "construction-care"))
+    assert.ok(priced.includes(id), `${id} is offered as an extra`);
+  assert.deepEqual(F.marketsFor("construction-payroll-gcc"), ["AED", "QAR", "SAR", "KWD", "OMR", "BHD"], "the Gulf payroll pack never prints in rupees");
+  assert.deepEqual(F.marketsFor("construction-arabic"), ["AED", "QAR", "SAR", "KWD", "OMR", "BHD"], "Arabic never prints in rupees");
+  assert.match(construction.atAGlance.find((x) => x.label === "Go-live").value, /^Within 8 weeks; a first working draft in about 2 weeks$/);
+});
+
+test("Lintora: seven Offers with minPrice from prices.ts, never price", () => {
+  const svc = S.proposalServiceJsonLd(construction);
+  assert.equal(svc.name, "Lintora: construction ERP software (custom build)");
+  assert.equal(svc.offers.length, 7);
+  for (const o of svc.offers) {
+    assert.equal(o.price, undefined);
+    assert.equal(o.priceSpecification.minPrice, F.figureIn("construction-core", o.priceCurrency), o.priceCurrency);
+    assert.equal(o.url, `https://marketlube.in${CONSTRUCTION_PATH}#price`);
+  }
+  assert.deepEqual(IT.proposalLdGaps([svc], { open: true, currencies: [...F.marketsFor("construction-core")] }), []);
+  assert.doesNotMatch(JSON.stringify(svc), /FAQPage|AggregateRating|Review|"Product"|SoftwareApplication/);
+});
+
+test("Lintora: the coverage counts add up, seven countries with their posts, sixteen screens in screens.md's order, and no film yet", () => {
+  const c = construction.coverage.counts;
+  assert.equal(c.core + c.addOn + c.later + c.rule, c.total);
+  assert.deepEqual(c, { core: 267, addOn: 70, later: 29, rule: 1, total: 367 }, "features.md §5.26's 367, AI-08 counted as the rule");
+  assert.equal(L.coverageCountsLine(c), "267 of 367 features are in the core build; 70 are add-ons, 29 come later, and 1 is a standing rule.");
+  assert.equal(construction.markets.rows.length, 7);
+  assert.deepEqual(construction.markets.rows.map((r) => r.currency), ["INR", "AED", "SAR", "QAR", "KWD", "OMR", "BHD"]);
+  const posts = new Set(construction.markets.rows.map((r) => r.post?.href));
+  for (const slug of ["construction-software-kerala", "construction-software-uae", "construction-software-saudi-arabia", "construction-payroll-wps-gcc"])
+    assert.ok(posts.has(`/blog/${slug}`), `the country table names /blog/${slug}`);
+  // every guide the page names is one of the eight construction posts, and each prints its link only once public
+  const named = [...construction.related, ...construction.markets.rows.flatMap((r) => (r.post ? [r.post] : []))].filter((l) => l.href.startsWith("/blog/construction") || l.href.startsWith("/blog/ra-bill"));
+  assert.deepEqual(
+    [...new Set(named.map((l) => l.href.slice(6)))].sort(),
+    [
+      "construction-erp-cost-india",
+      "construction-erp-vs-site-app",
+      "construction-payroll-wps-gcc",
+      "construction-site-camera-privacy",
+      "construction-software-kerala",
+      "construction-software-saudi-arabia",
+      "construction-software-uae",
+      "ra-bill-retention-contractors",
+    ],
+  );
+  for (const l of named) assert.ok(existsSync(new URL(`../src/content/blog/${l.href.slice(6)}.md`, import.meta.url)), `${l.href} has its post file`);
+  assert.deepEqual(
+    construction.screens.map((s) => [s.id, s.role, s.title]),
+    [
+      ["today", "Owner", "Today"],
+      ["leads", "Sales", "Leads and sales"],
+      ["estimate", "QS and estimator", "Estimate and BOQ"],
+      ["schedule", "PM", "Project and schedule"],
+      ["boards", "Team lead", "Team boards"],
+      ["site-report", "Site engineer", "Daily site report"],
+      ["cameras", "Owner and PM", "Site cameras"],
+      ["procurement", "Purchase officer", "Procurement and stock"],
+      ["subcontractors", "QS", "Subcontractors"],
+      ["equipment", "Fleet manager", "Equipment and fleet"],
+      ["workforce", "HR and supervisor", "Workforce, attendance and payroll"],
+      ["accounts", "Accounts and owner", "Accounts and billing"],
+      ["automations", "Owner and PM", "Automations and WhatsApp"],
+      ["quality", "QA/QC and safety", "Quality, safety and drawings"],
+      ["ask", "Owner", "Ask Lintora"],
+      ["client-portal", "Client", "Client portal"],
+    ],
+    "screens.md §3",
+  );
+  assert.deepEqual(construction.screens.filter((s) => s.addOn).map((s) => s.id), ["ask"]);
+  assert.deepEqual(construction.needs.filter((n) => n.addOn).map((n) => n.module), ["Developer sales", "Ask Lintora"]);
+  assert.equal(construction.faqs.length, 15, "seo.md §5.6's fifteen questions");
+  assert.equal(construction.tour.filmId, "lintora-tour");
+  assert.ok(construction.tour.description.length <= 160, `tour description ${construction.tour.description.length}`);
+  if (!S.proposalFilm(construction)) assert.equal(S.proposalVideoObject(construction), undefined, "no VideoObject before the lead adds the film");
 });

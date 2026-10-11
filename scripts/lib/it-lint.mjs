@@ -85,6 +85,8 @@ export const CONSTRUCTION_PRICE_POSTS = [
   "construction-software-saudi-arabia",
   "construction-payroll-wps-gcc",
   "construction-erp-vs-site-app",
+  "construction-crm-contractors",
+  "construction-software-cost-gcc",
 ];
 
 /** The posts whose "our price" lines the price check reads (IT plan §17.11, item 2): B11, N3, W9, A2, IT1 to IT3, and the dental posts */
