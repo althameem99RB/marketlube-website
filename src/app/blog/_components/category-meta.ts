@@ -62,19 +62,24 @@ export const categoryMeta: Record<BlogCategory, CategoryMeta> = {
       "Practical notes on websites and online stores for brands selling across India and the GCC, from build costs and platforms to payments, speed and redesigns.",
     services: ["web-development", "ecommerce-development"],
   },
+  // Xale platform release (12 Oct 2026, docs/research/xale-platform-2026-10-12/narrative.md 3.12 and plan.md 4.5): the
+  // blurb no longer sets a custom CRM against a packaged one. It is the deck's sentence, with "for your team" added
+  // so it stays inside the lint's 140 to 160 characters (147); the fallback is the plan's
   "crm-and-automation": {
     kicker: "CRMs, WhatsApp and automation that stop leads leaking",
     description:
-      "CRM and automation guides for sales teams in India and the Gulf: WhatsApp CRM, lead routing, follow-up rules and when a custom CRM beats off-the-shelf.",
+      "CRM and automation guides for sales teams in India and the Gulf: WhatsApp CRM, lead routing, follow-up rules and how to choose a CRM for your team.",
     fallback:
-      "How sales teams in Kerala and the Gulf stop losing enquiries after the ad click, with WhatsApp CRMs, lead routing, follow-up rules and custom software.",
+      "How sales teams in Kerala and the Gulf stop losing enquiries after the ad click, with WhatsApp CRMs, lead routing, follow-up rules and systems built on Xale.",
     services: ["crm-development", "ai-automation"],
   },
-  // push 25 (IT plan §17.4.14): the description measured at 151
+  // push 25 (IT plan §17.4.14): the description measured at 151. Xale platform release (12 Oct 2026; plan.md 2.2
+  // rule 1): its last clause no longer sets a custom system against a packaged one ("when a custom system pays for
+  // itself"); it is neutral, and still 151 characters
   "software-erp-and-apps": {
     kicker: "Custom software, ERPs and apps, priced and compared",
     description:
-      "Software, ERP and app guides for India and Gulf businesses: build costs, Odoo and Zoho compared, e-invoicing, and when a custom system pays for itself.",
+      "Software, ERP and app guides for India and Gulf businesses: build costs, Odoo and Zoho compared, e-invoicing, and how to choose a system for your team.",
     fallback:
       "What custom software, ERPs and apps cost, how they compare with Odoo and Zoho, and the rules a system has to follow, for businesses in India and the Gulf.",
     services: ["custom-software-development", "erp-development", "app-development"],

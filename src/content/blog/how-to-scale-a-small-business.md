@@ -2,6 +2,7 @@
 title: "How to Scale a Small Business in India"
 description: "How to scale a small business in India: signs you're ready, the four limits to fix (demand, delivery, people, cash) and what to make systematic first."
 date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): the disclosure says what we build on (the Xale platform); xale.in links; Xale's figures as xale.in publishes them on 12 Oct 2026
 category: "playbooks"
 tags: ["scaling", "small-business", "msme", "operations", "cash-flow", "india"]
 keyword: "how to scale a small business"
@@ -12,7 +13,7 @@ services: ["crm-development", "custom-software-development"]
 
 > **Quick answer:** Scale only once one sale repeats at a profit, so that more customers bring more margin rather than more chaos. Then find the limit that stops you now (demand, delivery, people or cash) and fix that one first, putting leads, jobs and money into one system before you add spend or staff. In our experience, most small businesses stall on delivery or cash long before they run out of customers.
 
-We build [CRMs](/services/crm-development) and custom software, and we sell consultations on scaling, so read the systems parts knowing that. ReelsBuddy is a Marketlube company, our co-founders are two of Xale's three founders, and one brand below is part-owned by the author, as its paragraph says.
+We build [CRMs](/services/crm-development) and other business systems on [Xale's platform](https://www.xale.in/platform), as our team reports, and we sell consultations on scaling, so read the systems parts knowing that. ReelsBuddy is a Marketlube company, our co-founders are two of Xale's three founders, and one brand below is part-owned by the author, as its paragraph says.
 
 This is the hub of our scaling guides, for owners asking how to scale up a small business or grow one in India without the wheels coming off. Each limit gets a short answer here and a link to the deep version: services, product brands, CRM and AI each have their own guide. If you'd rather work through your own limits with us, our co-founders take [one-hour consultations](/business-consultation).
 
@@ -75,7 +76,7 @@ Four things shorten it:
 
 Making a business systematic means the work no longer depends on who remembers what: every lead, job and payment lives in one place, and everyone follows one way of working. Choose the first system by where things leak:
 
-- **A CRM first, if leads leak.** Enquiries that sit in staff phones and WhatsApp chats are the most common leak we see. Xale, the CRM built by the team behind Marketlube, has 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), and the [Xale case study](/case-studies/xale) shows how it was built. Our guide to [CRM implementation](/blog/crm-implementation) has the week-by-week plan.
+- **A CRM first, if leads leak.** Enquiries that sit in staff phones and WhatsApp chats are the most common leak we see. [Xale](https://www.xale.in/crm-for-small-business), the CRM built by the team behind Marketlube, reports 10,000+ new leads captured every month and 150+ user seats in its largest single workspace ([Xale's platform figures](https://www.xale.in/xale-facts), September 2026), and the [Xale case study](/case-studies/xale) shows how it was built. Our guide to [CRM implementation](/blog/crm-implementation) has the week-by-week plan.
 - **An ERP, if operations and money don't add up.** When stock, jobs, invoices and payments live in separate sheets, nobody can say what's owed or what's late. Compare [a custom ERP with Odoo, Zoho or Tally](/blog/custom-erp-vs-odoo-zoho) before you buy; the [ReelsBuddy case study](/case-studies/reelsbuddy) shows the ERP we built for our own brand.
 - **AI last, once the process is fixed.** AI drafts, answers and routes well inside a working system, and speeds up a broken one just as well. Our guide to [using AI in business operations](/blog/how-to-use-ai-in-business-operations) shows where it saves hours and what stays with a person.
 
@@ -110,3 +111,7 @@ When a decision is expensive and hard to undo, such as a new channel, a new syst
 ## Find the limit that stops you now
 
 Score yourself on the readiness table, pick the one limit that stops you now, and fix that first. If you'd like help choosing, [book a consultation on scaling](/business-consultation#topic-scaling) with Althameem Ali (Thameem), our co-founder: one paid hour, online or at our Calicut office, free for Marketlube clients, with a written action plan within 24 hours.
+
+## Changelog
+
+- 2026-10-12: The disclosure now says what we build on: CRMs and other business systems on the Xale platform (reported by our team), where it said "custom software". The line on Xale links xale.in's page for small businesses. Xale's figures now read as xale.in publishes them today (its fact sheet, read 12 October 2026): 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Platform figures, September 2026). The older user and lead totals are gone, because xale.in no longer publishes them. The link to xale.in's platform page has new wording. No other figure or advice changed.

@@ -24,7 +24,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { caseStudies, getCaseStudy, type CaseStudy } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { getService } from "@/content/services";
-import { SITE_URL, articleJsonLd, buildMetadata } from "@/lib/seo";
+import { SITE_URL, articleJsonLd, buildMetadata, caseStudySoftwareLd } from "@/lib/seo";
 import { caseStudyVideoObjects } from "@/lib/video-objects";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -139,6 +139,10 @@ export default async function CaseStudyPage({ params }: Params) {
 
   // whole films (Bosq) as VideoObjects: src/lib/video-objects.ts, which also feeds the video sitemap
   const films = caseStudyVideoObjects(cs, path);
+  // The product (Xale): its entity lives on xale.in, so the Article only points at it (`about`: the reference,
+  // by the @id xale.in declares) and the page emits no SoftwareApplication of its own for it. A product with
+  // another home keeps its full node (src/lib/seo.ts caseStudySoftwareLd)
+  const product = caseStudySoftwareLd({ software: cs.software, url: cs.url, description: cs.oneLiner, image });
   const jsonLd: object[] = [
     {
       ...articleJsonLd({
@@ -148,7 +152,7 @@ export default async function CaseStudyPage({ params }: Params) {
         datePublished: cs.published,
         dateModified: cs.modified,
         aboutName: cs.org,
-        about: clientNode(cs, path),
+        about: product.about ?? clientNode(cs, path),
         mentionServices: cs.services
           .map((s) => ({ name: getService(s)?.name ?? "", path: `/services/${s}` }))
           .filter((s) => s.name),
@@ -158,20 +162,7 @@ export default async function CaseStudyPage({ params }: Params) {
     },
     ...films,
   ];
-  if (cs.software) {
-    // Describes the product as published on its own site — no offers or ratings
-    jsonLd.push({
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: cs.software.name,
-      applicationCategory: cs.software.category,
-      operatingSystem: cs.software.os,
-      url: cs.url,
-      description: cs.oneLiner,
-      publisher: { "@type": "Organization", name: cs.software.publisher },
-      ...(image ? { image } : {}),
-    });
-  }
+  if (product.node) jsonLd.push(product.node);
 
   return (
     <>
@@ -188,11 +179,18 @@ export default async function CaseStudyPage({ params }: Params) {
         {cs.presence ? <CasePresence cs={cs} presence={cs.presence} /> : null}
         <CaseCredits cs={cs} next={next} />
       </div>
-      {/* the page's own client never shows in its closing card; ReelsBuddy never shows in any (CTABand, SITEWIDE_HIDDEN) */}
+      {/* the page's own client never shows in its closing card; ReelsBuddy never shows in any (CTABand, SITEWIDE_HIDDEN).
+          A study may send its buyers elsewhere (Xale: xale.in first, the platform chapter second, no Marketlube
+          promise line or asking tile; cta.href, label, secondaryHref, secondaryLabel, handoff in case-studies.ts). */}
       <CTABand
         eyebrow={cs.cta.eyebrow}
         title={cs.cta.title}
         lead={cs.cta.lead}
+        href={cs.cta.href}
+        label={cs.cta.label}
+        secondaryHref={cs.cta.secondaryHref}
+        secondaryLabel={cs.cta.secondaryLabel}
+        handoff={cs.cta.handoff}
         hideClients={[...new Set([cs.name, cs.org])]}
       />
     </>

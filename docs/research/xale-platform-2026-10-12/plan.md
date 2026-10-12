@@ -1,5 +1,11 @@
 # Xale as the platform: plan for marketlube.in (12 Oct 2026)
 
+> **Superseded on 12 Oct 2026, 13:05:** our subscription is from ₹1,000 a user a month, so every "per workspace, never per user" line in this file is void; and the unconfirmed "two weeks / four to six weeks" figures were not printed.
+>
+> **Also superseded that day:** Xale's usage figures are quoted only as `https://www.xale.in/xale-facts` states them on the day (12 Oct 2026: "10,000+ new leads captured every month" and "150+ user seats in our largest single workspace", Platform figures, September 2026), so every "1,000+ users and 5 lakh+ leads" line in this file is void too. The products are "a ready product on the Xale platform (reported by our team)", each with no customer yet, and no page promises a system's source code. What was built is in `evidence.md`.
+>
+> **Superseded on 13 Oct 2026:** the origin line in this file ("Skymark Education was the first team on what became the Xale platform ... that build became Xale ...") was replaced by the founder's wording of that day, and our per-user subscription price was withdrawn (a subscription is one of Xale's own plans, with no figure printed). The lines to use are in `docs/CONTENT-AUTHORING.md` §5a; his words are in `evidence.md`, section 10.
+
 **Status:** PLAN ONLY. Nothing on the site changed. The founder decides, then one release builds it.
 **Written:** 12 Oct 2026, 10:15 to 12:10 IST, from a full read of the repository at redesign/midnight (ab2a87c), the live site, xale.in (sitemap, robots, /platform, /pricing, /ai-crm, /ai-telecaller, the industry pages) and the founder's answers of 12 Oct. Revised after an independent fact-check (its findings are folded in; the raw report is in `fact-check.md`).
 **Goal (the founder, 12 Oct):** "We shouldn't be hurting the SEO of Xale. We use Xale as the bottom line for everything we do."

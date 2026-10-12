@@ -1,7 +1,9 @@
 /**
  * Lintora, the construction ERP proposal (11 October 2026): an open
- * proposal, a ready design offered to any contractor, builder, developer or
- * interior fit-out firm, priced "from" by src/content/prices.ts ids. The
+ * proposal, a ready product on the Xale platform (reported by our team; no
+ * construction company runs it yet), offered to any contractor, builder,
+ * developer or interior fit-out firm, priced "from" by src/content/prices.ts
+ * ids. The
  * research behind it: docs/research/construction-2026-10-11/ (features.md
  * for the modules and counts, seo.md §5 for the page plan, pricing.md for the
  * rows and terms, rules-india.md and rules-gcc.md for the country table,
@@ -13,9 +15,10 @@
  * SafarDesk).
  *
  * Calls made in this copy:
- * - Honesty first: no construction company runs Lintora yet. The page sells a
- *   build on a ready design, scope and price, never a product with users,
- *   results or ratings. The screens, the tour and the day are made-up data
+ * - Honesty first: no construction company runs Lintora yet. The page sells
+ *   the Xale platform set up for a construction company, with its scope and
+ *   price, never a product with users, results or ratings. The screens, the
+ *   tour and the day are made-up data
  *   (screens.md §2: Sample Builders, a made-up firm with a sister company in
  *   Dubai, on Thursday 29 October 2026 at 10:25 am; data.ts holds the day).
  * - The name (name.md, brand.md §1): Lintora, from lintel, is provisional and
@@ -65,18 +68,15 @@
  *   anchor its coverage row links (#ra-bills, #boq-estimating,
  *   #labour-management, #developer-sales).
  * - `fit` (section D) and `builder` (section E) sit straight after "In
- *   short"; E replaces the "Who builds it" paragraph there. E's "built
- *   before" lines are the case studies' and xale.in's published words, as
- *   the /proposals hub prints them; its "new for you" list is what we have
- *   never built. ReelsBuddy's dashboard counts are dated 28 September 2026,
- *   as its case study prints them.
+ *   short"; E replaces the "Who builds it" paragraph there. (Its two
+ *   columns were rewritten by the Xale platform release: see below.)
  * - Size: this is the site's heaviest page (938 KB before; the lint warns
  *   above 1,000 KB), and a line of markup costs it about twice its own
  *   bytes. So E has five rows and four lines, and "Related pages" gave up
  *   seven links the page carries higher up.
- * - What is new for us is said where the buyer meets it: the weak-signal
- *   answer no longer opens "Yes.", and the timeline's camera step says the
- *   relay would be our first.
+ * - What a build adds is said where the buyer meets it: the weak-signal
+ *   answer no longer opens "Yes.", and the timeline's camera step says where
+ *   the relay is tested (both reworded by the Xale platform release).
  * - The location line gives the true support hours, and one FAQ gives them
  *   in Gulf time with the Sunday gap, as Odanta's page does.
  * - One choosing question in the FAQ carries the buyer's "best" phrase and
@@ -84,6 +84,46 @@
  * - Nothing waits on a founder answer: no refund or advance term (PS15), no
  *   price-gap answer (PS19), and the walk-through shows the design only
  *   (PS20's default). The Gulf year-one totals (4.1.1 J) are release 2.
+ *
+ * Xale as the platform (12 Oct 2026; docs/research/xale-platform-2026-10-12/
+ * plan.md 2.2, 2.3 and 4.8, narrative.md 3.6 and section 6, links.md). No
+ * title, H1, description, anchor, price or screen changed.
+ * - What Lintora is: a ready product on the Xale platform, "reported by our
+ *   team" on its first use (the line under the H1) and again in section E,
+ *   the AI proof and the last question. The platform exists and runs today,
+ *   as xale.in describes it; Lintora's own modules are configured and added
+ *   for each company in the weeks to go-live; no construction company runs
+ *   it yet. No sentence says that only a design exists, and none says a
+ *   module of Lintora's runs anywhere.
+ * - Section E: the left column is what the platform already has (xale.in's
+ *   words, or the Xale case study's); the right column is Lintora's own
+ *   modules and what a build adds on top of the platform (the offline site
+ *   app, the camera relay, payroll, the Gulf files). ReelsBuddy's ERP is our
+ *   team's other work, never the platform, so it has no row on the left.
+ *   The weak-signal answer and the timeline's camera step say "added on top
+ *   of the platform for your build", and name the first draft and the first
+ *   site as the test. Since the review of 12 Oct 2026 each also says the
+ *   part would be our first (an offline-first app, a camera relay), and
+ *   section E's lead says the software our team built is not construction
+ *   software.
+ * - Ownership (rule 7): no source-code promise; the company's data and
+ *   configuration are its own, in a workspace in its name.
+ * - Two ways to pay: one sentence under the price, no figure.
+ * - Links to xale.in: two (the platform and its assistant's page). Lintora
+ *   makes no AI phone calls, so the voice agent's page is not linked.
+ * - Size: the page must not grow (992 KB of 1,000). Section E has four rows
+ *   and three lines where it had five and four, and five links fewer; the
+ *   words this release adds elsewhere are paid for there.
+ * - Hosting (the founder, 13 Oct 2026): the Xale platform is hosted on Amazon
+ *   Web Services (AWS), "reported by our team", in the hosting card, which
+ *   names no region and no city and promises no uptime. That a workspace is
+ *   kept apart, and that Xale's team comes into it only for support, are
+ *   xale.in/platform's words (read 13 Oct 2026). Hosting inside a country is
+ *   our promise for a build, never a place that exists today: "arranged for
+ *   your build and confirmed in your quote, in writing, before you sign",
+ *   and "We have set up none yet". The country table's cells say the same.
+ *   The card and the seven cells are about 400 characters longer than they
+ *   were: check the page's size after the next build.
  */
 import { getPrice, REVIEW_ON, type Currency, type PriceId } from "@/content/prices";
 import { figureIn, fromIn, inrCode, marketsLine } from "@/lib/price";
@@ -169,6 +209,10 @@ const POSTS = {
 
 /** Where a buyer can check what section E says our team built before: the two case studies (SEO release 1) */
 const XALE_STUDY = { label: "Xale case study", href: "/case-studies/xale" } as const;
+/** xale.in's own page on the platform (links.md: "the Xale platform" is its anchor; one link to it on the page) */
+const XALE_PLATFORM = { label: "the Xale platform", href: "https://www.xale.in/platform" } as const;
+/** The story's home on our own site: the Xale case study's chapter on the platform (xale-platform plan 4.1 and 9.3: each page that names Xale as its base links it once) */
+const XALE_CHAPTER = { label: "the platform's chapter in the Xale case study", href: "/case-studies/xale#built-on-xale" } as const;
 const REELSBUDDY_STUDY = { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" } as const;
 
 export const proposal: Proposal = {
@@ -187,7 +231,10 @@ export const proposal: Proposal = {
   // says what kind of page this is, and "construction ERP software" stays at four uses and no more (plan 4.1.1 B: the
   // title, the H1, the first paragraph of "In short" and the needs H2)
   kicker: "Proposal · Custom construction ERP",
-  honesty: "No construction company runs Lintora yet. This is the system we would build for yours: the design, the scope and the price are ready.",
+  // The first sentence is the status line, unchanged; the second says what Lintora is, with the label on this first
+  // use of the platform claim (the Xale platform release). One character longer than before: the cover's print rules
+  // are tuned to this line's length (./print.css)
+  honesty: "No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.",
   preparedFor: "Contractors, builders, developers and interior fit-out firms in India and the Gulf",
   preparedBy: "Althameem Ali, co-founder, Marketlube",
   date: "11 October 2026",
@@ -246,14 +293,14 @@ export const proposal: Proposal = {
     { label: "Go-live", value: "Within 8 weeks; a first working draft in about 2 weeks" },
     { label: "Care and hosting", value: `From ${fromIn("construction-care", "INR")}, from month 4` },
     { label: "AI", value: `Ask Lintora from ${fromIn("ai-assistant", "INR")} · site reports by voice from ${fromIn("ai-step", "INR")}` },
-    { label: "Status", value: "A ready design and scope. No construction company runs it yet" },
+    { label: "Status", value: "A ready product on the Xale platform. No construction company runs it yet" },
   ],
 
   // SEO release 1 (plan 4.1.1 B, E and G): the first paragraph carries the main phrase once; the "Who builds it"
   // paragraph moved into section E (`builder`), which says it in full; the last paragraph is the location and
   // support-hours line the three open pages share, with the true hours (the Sunday gap is in the FAQ)
   summary: [
-    "Lintora is custom construction ERP software: one system for a construction company, with leads and estimates, projects with a board for each team, daily site reports, purchases and stores, subcontractor bills, machines, labour and payroll, and accounts. Each client gets a portal with progress, the site's own cameras and a clear view of where the money went. We build it for your company from a ready design. No construction company runs it yet: the design, the screens and the price are ready.",
+    "Lintora is custom construction ERP software: one system for a construction company, with leads and estimates, projects with a board for each team, daily site reports, purchases and stores, subcontractor bills, machines, labour and payroll, and accounts. Each client gets a portal with progress, the site's own cameras and a clear view of where the money went. It is a ready product on the Xale platform, which runs today. Its own modules are configured and added for your company before go-live. No construction company runs it yet.",
     `Price: Lintora Core starts at ${fromIn("construction-core", "INR")} for an Indian company and at ${orList(gulfParts("construction-core"))} in the Gulf, with three months of hosting and live view at one site. You click through a first working draft in about 2 weeks, and the full build goes live within 8 weeks. From the fourth month, care with hosting starts at ${fromIn("construction-care", "INR")}. Half is paid to start, and half once your own team has tested it and signed off.`,
     "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time. A construction firm nearby can meet us at its office or on site.",
   ],
@@ -310,35 +357,29 @@ export const proposal: Proposal = {
     },
   },
 
-  // Section E (plan 4.1.1 E and H, 4.2.2; strengths.md 2.1 and 3.4): it replaces the "Who builds it" paragraph of "In
-  // short". Built before: only the parts Lintora shares with software our team built and runs, each in the published
-  // words of its case study or of xale.in (AG-P1 with AG-P6). Three rows are the /proposals hub's sentences word for
-  // word (`reused`: the family lint measures only what is new); the ReelsBuddy and Xale rows between them fold the
-  // hub's shorter rows together, because each row costs this heavy page about 2.5 KB (plan 4.1.1, "Size"). Xale's
-  // row is its case study's "Control & reporting" list, line for line. ReelsBuddy's hiring count is left out: hiring
-  // is not in Lintora's core. No ZAJEL line (this page has no ZAJEL card) and no voice agent row (Lintora makes no AI
-  // phone calls). New for you: what we have never built (strengths.md 3.4, "never done by us"). The checks: the
-  // plan's four; what protects the advance waits for the founder (PS15)
+  // Section E (plan 4.1.1 E and H, 4.2.2), as the Xale platform release tells it (xale-platform plan 4.8; narrative
+  // 3.6). The lead is the deck's paragraph, then whose software Xale and ReelsBuddy's ERP are. Left, "On the platform
+  // already": what the Xale platform brings, in xale.in's words (the workspace line: xale.in/platform, read 12 Oct
+  // 2026; AG-P1 with AG-P6) or the Xale case study's ("Control & reporting", line for line). Three rows are sentences
+  // Odanta's and Tailora's pages print too (`reused`). Right, "Set up and added for you": Lintora's own modules, and
+  // what a build adds on top of the platform. Nothing there is said to run today. ReelsBuddy's ERP is our team's
+  // other work, not the platform, so it backs one line on the right. Four rows and three lines: each row costs this
+  // heavy page about 2.5 KB (plan 4.1.1, "Size"). No ZAJEL line (no ZAJEL card here) and no voice agent row (Lintora
+  // makes no AI phone calls). The checks: the plan's four; what protects the advance waits for the founder (PS15).
+  // The review of 12 Oct 2026: the lead ends on the plain fact release 1's lead opened with (the software our team
+  // built is not construction software), inside this section's size cap. And the page says one thing about payroll:
+  // it is added on top of the platform for the build (the right column, and the payroll answer in the FAQ), so the
+  // lead no longer lists it among the parts configured on what runs Xale CRM (the deck's paragraph did)
   builder: {
-    lead: "We have not built construction software before. What our team has built and runs is an ERP and a CRM, and Lintora shares the parts below with them. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube. ReelsBuddy, a Marketlube company, runs on an ERP we built.",
+    lead: "Lintora is a ready product on the Xale platform (reported by our team): the company's sites, RA bills, retention and client view configured on the same workspaces, roles, automations and AI that run Xale CRM. That is why it goes live within 8 weeks. No construction company runs it yet. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube. ReelsBuddy, a Marketlube company, runs on an ERP we built. Neither system is construction software.",
     builtBefore: [
       {
-        part: "Leads, follow-ups and sales",
-        built: "ReelsBuddy's ERP: leads and sales. Its dashboard showed 5,408 leads handled on 28 September 2026. Xale CRM: each staff role has its own follow-ups.",
-        check: [REELSBUDDY_STUDY, XALE_STUDY],
+        part: "A workspace for your company alone",
+        built: "The Xale platform keeps each workspace to itself, with backups and exports, as xale.in describes it.",
+        check: [XALE_PLATFORM],
         reused: true,
       },
-      {
-        part: "A board that moves work between teams",
-        built: "ReelsBuddy's ERP: the production board, with 423 cards on it on 28 September 2026.",
-        check: [REELSBUDDY_STUDY],
-        reused: true,
-      },
-      {
-        part: "Accounts, staff and daily attendance",
-        built: "ReelsBuddy's ERP: accounts and auditing, staff roles and daily attendance, in one web app made for phones. The invoicing we have built so far runs in India.",
-        check: [REELSBUDDY_STUDY, { label: "ERP development", href: "/services/erp-development" }],
-      },
+      { part: "Leads and follow-ups", built: "Xale CRM: each staff role has its own follow-ups.", check: [XALE_STUDY], reused: true },
       {
         part: "Reports, roles, a client portal and rules with a log",
         built: "Xale CRM: a report builder where every number opens the leads behind it. Five-level access per stage, branch and field. A student portal to follow each application. 26 automation actions, retried and logged in plain English.",
@@ -352,22 +393,17 @@ export const proposal: Proposal = {
       },
     ],
     newForYou: [
-      "Every construction module: BOQ and estimating, RA bills and retention, equipment and daily site reports. We have no construction software client.",
-      "An offline-first site app, and a camera relay for the live view. Each would be our first, and every camera picture on this page is an illustration.",
-      "Payroll, as published past work. A Gulf salary file (WPS, Mudad or LMRA), an e-invoicing link outside India, and Arabic screens.",
-      "Lintora's own base. It is not built yet: the design is ready, and the working system is built when you order it.",
+      "Lintora's own modules, set up on the platform around your company: BOQ and estimating, RA bills and retention, team boards, purchases, equipment, site reports and accounts. No construction company runs them yet, and we have no construction software client.",
+      "Our team built boards, accounts and attendance once, in ReelsBuddy's ERP. The invoicing we have built so far runs in India.",
+      "Added on top of the platform for your build: the offline site app, the camera relay for the live view, payroll, a Gulf salary file (WPS, Mudad or LMRA), an e-invoicing link outside India, and Arabic screens. Every camera picture on this page is an illustration.",
     ],
     checks: [
       {
-        text: "Open xale.in, then read the Xale case study and the ReelsBuddy case study. ReelsBuddy's ERP is private: its case study shows screens from the live system with names blurred, and the system itself is not open to visitors.",
-        links: [
-          { label: "xale.in", href: "https://www.xale.in" },
-          { label: "Xale case study", href: XALE_STUDY.href },
-          { label: "ReelsBuddy case study", href: REELSBUDDY_STUDY.href },
-        ],
+        text: "Read the platform's chapter in the Xale case study, then the ReelsBuddy case study. ReelsBuddy's ERP is private: its case study shows screens from the live system with names blurred, and the system itself is not open to visitors.",
+        links: [XALE_CHAPTER, REELSBUDDY_STUDY],
       },
       {
-        text: "Click through the 16 sample screens on this page. They are a design with made-up data, not a running system.",
+        text: "Click through the 16 sample screens on this page. They are samples with made-up data, not a company's live system.",
         links: [{ label: "16 sample screens", href: "#screens" }],
       },
       {
@@ -644,9 +680,10 @@ export const proposal: Proposal = {
     rulesNote: {
       text: "AI follows each country's data rules. In India, Ask Lintora and the WhatsApp assistant can start at launch. In the UAE they run only on services hosted inside the UAE. In Saudi Arabia, Qatar, Kuwait, Oman and Bahrain they wait until your adviser confirms where your data may be processed. Rule-based WhatsApp updates work everywhere from the first day.",
     },
-    proof: ["Built by the team behind Xale CRM.", XALE_AI, XALE_TELECALLER],
+    // the register's line stays; the platform line beside it is the founder's report, so it carries the label
+    proof: ["Built by the team behind Xale CRM.", "On the Xale platform (reported by our team).", XALE_AI, XALE_TELECALLER],
     proofLink: { label: "See our AI work", href: "/services/ai-automation" },
-    gap: "Xale's telecaller is a call a person starts with one student. Lintora makes no AI phone calls at all. Ask Lintora would be new work on construction records, so we test it on your own projects before your team relies on it.",
+    gap: "Xale's telecaller is a call a person starts with one student. Lintora makes no AI phone calls at all. Ask Lintora is set up on construction records for your build, so we test it on your own projects before your team relies on it.",
   },
 
   roles: [
@@ -936,7 +973,9 @@ export const proposal: Proposal = {
     ],
   },
 
-  // rules-india.md and rules-gcc.md (facts seen 9 to 11 Oct 2026, mostly as search extracts; dated in the cells)
+  // rules-india.md and rules-gcc.md (facts seen 9 to 11 Oct 2026, mostly as search extracts; dated in the cells).
+  // "Where the data lives" (the founder, 13 Oct 2026): on the Xale platform, or inside the country once that is
+  // arranged for a build. No cell names a city or a data centre: we have set up no hosting inside a country yet
   markets: {
     title: "What changes by country",
     // SEO release 1 (plan 4.1.1 I): the true opening line, word for word, then where the reading comes from and who confirms it
@@ -949,7 +988,7 @@ export const proposal: Proposal = {
         bill: "A GST code on every bill line, set by your accountant; clients deduct TDS of 1% or 2% (Income-tax Act, 2025); retention and advance recovery on each RA bill; e-way bills for goods over ₹50,000",
         // rules-india.md §3.5 (cess, S.O. 2322(E) of 8 May 2026), §3.7 (Athidhi), §4 (K-RERA: 7 days after each quarter), §5 (K-SMART)
         records: "Kerala: the 1% workers' cess for each project, guest worker (Athidhi) IDs, the K-SMART permit and building number, and K-RERA updates within 7 days of each quarter's end for developers",
-        data: "Mumbai",
+        data: "On the Xale platform; its location in writing on request",
         ai: "Ask Lintora and the WhatsApp assistant at launch; no AI phone calls",
         post: POSTS.kerala,
       },
@@ -960,7 +999,7 @@ export const proposal: Proposal = {
         bill: "5% VAT on stage bills, and on retention when it falls due; e-invoices through your accredited provider from 2027",
         // rules-gcc.md §1.3 (Ministerial Resolution 340 of 2026, from 1 Jun 2026), §1.5 (midday break 2026)
         records: "Wages through WPS by the 1st of the next month, with 85% paid on time (from 1 June 2026); no outdoor work 12:30 to 3 pm, 15 June to 15 September",
-        data: "Inside the UAE",
+        data: "Inside the UAE, arranged for your build and confirmed in your quote",
         ai: "Only on services hosted inside the UAE",
         post: POSTS.uae,
       },
@@ -971,7 +1010,7 @@ export const proposal: Proposal = {
         bill: "15% VAT on Arabic tax invoices; firms past SAR 187,500 of VAT revenue in any year from 2022 to 2025 join ZATCA's Fatoora by 1 February 2027",
         // rules-gcc.md §2.3 (Mudad), §2.5 (midday ban), §2.6 (Nitaqat, 15 Apr 2026), §11 (camera law)
         records: "Wages through Mudad, and GOSI; Nitaqat counts only contracts on Qiwa (since 15 April 2026); no outdoor work 12 noon to 3 pm in summer; client live view off until your lawyer agrees",
-        data: "In the Kingdom",
+        data: "In the Kingdom, arranged for your build and confirmed in your quote",
         ai: "Waits for your adviser's go-ahead",
         post: POSTS.saudi,
       },
@@ -981,7 +1020,7 @@ export const proposal: Proposal = {
         // rules-gcc.md §3.1, §3.3 (Decision 50 of 2026, in force 8 Sep 2026), §3.5
         bill: "No VAT in force",
         records: "Wages due on the 1st and paid through WPS within 7 days (from 8 September 2026); no outdoor work 10 am to 3:30 pm, 1 June to 15 September",
-        data: "Doha",
+        data: "In Qatar, arranged for your build and confirmed in your quote",
         ai: "Waits for your adviser's go-ahead",
         post: POSTS.payroll,
       },
@@ -991,7 +1030,7 @@ export const proposal: Proposal = {
         // rules-gcc.md §4.1, §4.3 (KWPS, Central Bank of Kuwait, late Sep 2026), §4.5
         bill: "No VAT; bills in three decimals",
         records: "The Central Bank's new wage payment system, KWPS (late September 2026); no outdoor work 11 am to 4 pm, 1 June to 31 August",
-        data: "A nearby region you agree to, or a data centre in Kuwait",
+        data: "On the Xale platform with your agreement, or inside Kuwait, arranged for your build",
         ai: "Waits for your adviser's go-ahead",
         post: POSTS.payroll,
       },
@@ -1005,7 +1044,7 @@ export const proposal: Proposal = {
         // the Gazette's own text was not opened
         bill: "5% VAT; bills in three decimals; Fawtara e-invoicing from 1 April 2027 (yearly supplies above OMR 5 million) and from 1 October 2027 (all others)",
         records: "WPS for at least 90% of workers (from November 2025 wages); no outdoor work 12:30 to 3:30 pm, 1 June to 31 August",
-        data: "A nearby region you agree to",
+        data: "On the Xale platform, with your agreement",
         ai: "Waits for your adviser's go-ahead",
         post: POSTS.payroll,
       },
@@ -1015,7 +1054,7 @@ export const proposal: Proposal = {
         // rules-gcc.md §6.1, §6.2 (LMRA WPS mandatory from Feb 2026), §6.4 (dates to verify, so not printed)
         bill: "10% VAT; bills in three decimals",
         records: "Every salary through LMRA's WPS portal (from February 2026); the summer work hours checked with you before go-live",
-        data: "A nearby region, with the basis for the transfer recorded",
+        data: "On the Xale platform, with the basis for the transfer recorded",
         ai: "Waits for your adviser's go-ahead",
         post: POSTS.payroll,
       },
@@ -1038,7 +1077,9 @@ export const proposal: Proposal = {
     },
     {
       title: "Hosted where it should be",
-      body: "Indian companies on servers in Mumbai; UAE companies inside the UAE; Saudi companies inside the Kingdom; Qatar in Doha; Kuwait, Oman and Bahrain in a nearby region you agree to. A Gulf project's camera relay sits in the same country as its data.",
+      // the founder, 13 Oct 2026: the host by name with its label (no region, no city, no promise of uptime), xale.in's
+      // words on the workspace and on Xale's team, then our promise for hosting inside a country; the relay line stays
+      body: "Lintora runs on the Xale platform, hosted on Amazon Web Services (AWS) (reported by our team). Your workspace is kept apart from every other, and Xale's team helps inside your workspace when you ask for onboarding or support, as xale.in describes it. Hosting inside a Gulf country is arranged for your build and confirmed in your quote, in writing, before you sign. We have set up none yet. A Gulf project's camera relay sits in the same country as its data.",
     },
     {
       title: "Backups every night",
@@ -1050,7 +1091,7 @@ export const proposal: Proposal = {
     },
     {
       title: "Your data stays yours",
-      body: "Export any list to Excel at any time. Once the build is fully paid, ask for the source code and it is handed over.",
+      body: "Everything in Lintora is customisable: fields, pipelines, roles, modules, automations and reports. Your data and your configuration are yours, exportable any time, in a workspace in your company's name.",
     },
   ],
 
@@ -1114,8 +1155,10 @@ export const proposal: Proposal = {
     { when: "Within about 2 weeks", what: "A first working draft with your projects, cost codes, teams and one of your BOQs, for you to click through." },
     {
       when: "Weeks 3 to 5",
-      // SEO release 1 (plan 4.1.1 H): the camera relay is new for us, and the step says so
-      what: "The full core: office, site app and client portal, with every role's login. Message templates go to Meta for review, and the camera relay goes in at your first site. We have not built a camera relay before, so this part is new work in your build, and your first site is where you test it.",
+      // SEO release 1 (plan 4.1.1 H) said the relay is new; the Xale platform release says where it sits: on top of
+      // the platform, added for the build, tested at the first site. It is not said to exist today, and the review
+      // of 12 Oct 2026 put the honest line back: it would be our first camera relay
+      what: "The full core: office, site app and client portal, with every role's login. Message templates go to Meta for review, and the camera relay goes in at your first site. The relay is added on top of the platform for your build. It would be our first camera relay, and your first site is where you test it.",
     },
     { when: "Weeks 6 and 7", what: "Your projects, BOQs, suppliers, workers and opening balances come across from Excel, and your team runs real days on it." },
     { when: "By week 8", what: "Live, with each role trained on its own screens." },
@@ -1134,7 +1177,9 @@ export const proposal: Proposal = {
       { label: "with Ask Lintora", ids: ["construction-core", "ai-assistant"] },
       { label: "with site reports by voice as well", ids: ["construction-core", "ai-assistant", "ai-step"] },
     ],
-    why: "Lintora's design, screens and scope already exist. Your price pays for setting it up around your company, not for inventing it from a blank page.",
+    // 144 characters, as before (the price panel is tuned to one printed page, ./print.css). The second sentence is the
+    // founder's two ways to pay (12 Oct 2026): a product's subscription is quoted, so no figure
+    why: "Your price pays for setting Lintora up around your company on a ready platform. One fee as priced here, or as a subscription, quoted on request.",
     includes: {
       text: "Lintora Core includes every core part in the coverage table, for one company and one office, with live view at one active site.",
       link: { label: "the coverage table", href: "#coverage" },
@@ -1259,7 +1304,7 @@ export const proposal: Proposal = {
     `Our prices are next reviewed on ${REVIEWED}. Your signed quote fixes your own price.`,
     "Care, and each further live view site, are charged a month at a time.",
     "New requests after sign-off get a quote of their own before any work starts.",
-    "Your records belong to your company. After the last payment, ask for the source code and it is yours.",
+    "Your records and your configuration belong to your company, in a workspace in its name, exportable any time.",
     "Care from month 4 covers hosting, nightly backups, security updates and fixes; new features are priced separately.",
     "Message, AI, storage and gateway charges pass through at the providers' rates, in your own accounts.",
     "Your accountant sets GST, VAT and TDS, and your lawyer confirms the camera notices and consent wording, before go-live. Nothing on this page is legal or tax advice.",
@@ -1303,7 +1348,7 @@ export const proposal: Proposal = {
     },
     {
       q: "Does it handle labour attendance and payroll, including WPS in the Gulf?",
-      a: "Yes. Supervisors take attendance gang by gang with a photo and the GPS point, wages follow your daily and piece rates, and slips go out on WhatsApp in Malayalam, Hindi or English (other languages are quoted). Indian payroll with PF, ESI, professional tax and TDS is in the core. The Gulf payroll pack adds your country's salary file, such as the UAE's WPS file, which since 1 June 2026 is due by the 1st of the next month.",
+      a: "Yes. Supervisors take attendance gang by gang with a photo and the GPS point, wages follow your daily and piece rates, and slips go out on WhatsApp in Malayalam, Hindi or English (other languages are quoted). Indian payroll with PF, ESI, professional tax and TDS is in the core. The Gulf payroll pack adds your country's salary file, such as the UAE's WPS file, which since 1 June 2026 is due by the 1st of the next month. Payroll is added on top of the platform for your build, and no past payroll work of ours is published.",
     },
     {
       q: "Does it track equipment hours, fuel and servicing against each project?",
@@ -1319,12 +1364,14 @@ export const proposal: Proposal = {
     },
     {
       q: "Does it work on site with a weak signal?",
-      // SEO release 1 (plan 4.1.1 H): no "Yes." for something we have not built before
-      a: "That is how it is designed. Daily reports, attendance, photos, deliveries and petty cash are saved on the phone and sent once the signal is back, and a low-data mode makes photos smaller. The site app installs from the browser on low-cost Android phones. We have not built an offline-first app before, so this part is new work in your build, and your first draft is where you test it on your own site.",
+      // SEO release 1 (plan 4.1.1 H): no "Yes." for a part that is added for the build; the Xale platform release says
+      // where it sits (on top of the platform) and keeps the test on the buyer's own site. The review of 12 Oct 2026
+      // put the honest line back in the release's words: it would be our first offline-first app
+      a: "That is how it is designed. Daily reports, attendance, photos, deliveries and petty cash are saved on the phone and sent once the signal is back, and a low-data mode makes photos smaller. The site app installs from the browser on low-cost Android phones. The offline site app is added on top of the platform for your build. It would be our first offline-first app, so your first draft is where you test it on your own site.",
     },
     {
       q: "Who owns the code and the data? Can we export it?",
-      a: "Your company owns its data and can export any list to Excel at any time. Once the last payment is made, the source code is yours on request.",
+      a: "Your company owns its data and its configuration, in a workspace in its name, and can export any list to Excel at any time. The platform under Lintora is Xale, made by Xale Private Limited.",
     },
     {
       q: "Can we move our projects from Excel or another app?",
@@ -1342,9 +1389,11 @@ export const proposal: Proposal = {
     },
     {
       q: "Is Lintora a ready product?",
-      a: "Not yet. No construction company uses it today. What exists is the design, the sample screens on this page, a fixed scope and a price. We set it up around your projects, teams and rates; a working draft reaches you in about 2 weeks, and the second half is due only after your team has tested it and signed off.",
+      // The review of 12 Oct 2026: the answer opens as the line under the H1 does (a ready product on the Xale platform,
+      // reported by our team), not "Its platform is.", and still says in its second sentence that no one runs it yet
+      a: "Yes, as a product on the Xale platform (reported by our team): the platform runs today, and Lintora's own modules are configured and added for your company before go-live, within 8 weeks. No construction company runs it yet. What runs today is Xale's workspaces, roles, automations, reports and AI, as xale.in describes them.",
       // SEO release 1 (plan 4.1.1 E): the long answer to "who builds it" is section E, so this answer links it
-      link: { label: "Who builds it, and what is new for us", href: "#builder" },
+      link: { label: "Who builds it, and what is added for you", href: "#builder" },
     },
   ],
 

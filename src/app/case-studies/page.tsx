@@ -1,6 +1,6 @@
 /**
  * /case-studies — the index. H1 with the keyword, then two editorial groups:
- * products from the house of Marketlube (Xale CRM, ReelsBuddy) and client
+ * products our team built (Xale CRM, ReelsBuddy) and client
  * work (Clarix Education, DiYES, VONA, Skymark Education, Hiline Developers, Bosq, Luxart Builders, Yesjay, Big Deals Realtors, TasHeel, Willmount, and ZAJEL where it may
  * be linked; an odd count opens with one full-width feature so the 2-up rows
  * close even). ZAJEL is listed where it may be linked
@@ -22,7 +22,7 @@ import { buildMetadata, collectionPageJsonLd } from "@/lib/seo";
 /** SEO-KEYWORDS §1.1, verbatim (52 with " | Marketlube") */
 const TITLE = "Case Studies: Work That Ranked and Sold";
 const DESCRIPTION =
-  "Marketlube case studies: Xale CRM and ReelsBuddy from our own house, plus client work for Clarix, DiYES International and more, with real screens and sources.";
+  "Marketlube case studies: Xale CRM and ReelsBuddy, built by our team, plus client work for Clarix, DiYES International and more, with real screens and sources.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: "/case-studies" });
 
@@ -67,9 +67,11 @@ export default function CaseStudiesPage() {
       <div className="md:pt-[clamp(2.5rem,5vw,4.5rem)]">
         <CaseList
           id="house"
-          label="From the house of Marketlube"
+          label="Built by our team"
           title="Products our team built, then grew."
-          lead="Products built by the team behind Marketlube are where we test ideas before a client pays for them: the CRM, the search strategy and the operations software."
+          // the Xale platform release (12 Oct 2026): who makes each product, then our part in it. Xale is a product of a
+          // separate company, so no line here calls these products a place where we test ideas
+          lead="Xale CRM is made by Xale Private Limited, and ReelsBuddy is a Marketlube company. These stories show our part in each: the CRM, the search work and the operations software."
           color="#3cd282"
           items={house}
         />

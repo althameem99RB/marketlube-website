@@ -29,6 +29,7 @@ import type { ServiceSlug } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { captureFor, siteProps } from "@/lib/work-slides";
 import { Frame } from "./Frame";
+import { caseOriginLabel } from "./kind-label";
 import { LedeFold } from "./LedeFold";
 import { LiveControl, LiveLayer } from "./LiveLayer";
 
@@ -135,7 +136,8 @@ export function CaseHero({ cs, hasProof }: { cs: CaseStudy; hasProof: boolean })
             <p className="flex flex-wrap items-center gap-x-6 gap-y-1 overflow-x-clip text-[0.875rem] font-medium text-fg-3 max-md:order-1 max-md:mt-8">
               <span className="flex items-center gap-x-2.5">
                 <span aria-hidden className="size-2.5 shrink-0" style={{ background: cs.color }} />
-                <span className="text-fg-2">{cs.kind === "Product" ? "From the house of Marketlube" : "Client work"}</span>
+                {/* Xale: "Built by the team behind Marketlube"; ReelsBuddy: "From the house of Marketlube" (kind-label.ts) */}
+                <span className="text-fg-2">{caseOriginLabel(cs)}</span>
               </span>
               <KickerItem>{cs.status}</KickerItem>
               <KickerItem>{cs.industry.label}</KickerItem>

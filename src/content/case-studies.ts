@@ -20,9 +20,20 @@
  *   rows are never rendered.
  * - Stats carry a source and an as-of date. No traffic, lead, revenue or
  *   money figures are invented, and none is published without its source.
- * - Xale is made by Xale Private Limited (a separate company co-founded by
- *   Marketlube's two co-founders with Arjun CV): "from the house of / built
- *   by the team behind Marketlube", never "owned by Marketlube".
+ * - Xale is made by Xale Private Limited (a separate product company
+ *   co-founded by Marketlube's two co-founders with Arjun CV): "made by Xale
+ *   Private Limited and built by the team behind Marketlube", never "owned by
+ *   Marketlube". Since the Xale platform release (12 Oct 2026) its study helps
+ *   xale.in and never competes with it (docs/SEO-KEYWORDS.md §0 rules 7 and
+ *   8): the title, the H1 line, the description, the one-liner and the summary
+ *   are about our work and send product searchers to xale.in, and none uses
+ *   xale.in's product search phrases (who it is for is said once, plainly);
+ *   the H1 line no longer calls Xale a product of our house; Xale's usage
+ *   figures are only those on xale.in/xale-facts, quoted as "Xale's platform
+ *   figures, September 2026" (read 12 Oct 2026; "our largest single
+ *   workspace" there reads "its" here); the search chapters keep the
+ *   principle and the ranking rows, with no count of xale.in's pages, guides
+ *   or crawlers.
  * - Clarix Education (docs/research/clarix.json + clarix-360.md, founder's
  *   brief of 30 Sep 2026): the 360 scope (marketing, websites, sales, lead
  *   generation, videos, SEO rankings) is founder-reported; the brand identity
@@ -139,8 +150,21 @@
  * - Skymark Education (docs/research/skymark.md, founder's brief of 30 Sep
  *   2026): 60+ video creatives a month, over ₹15 lakh of Meta ad spend (no
  *   period: the founder gave none; media only, never our fee) and the CRM
- *   history (a CRM our team built for Skymark, which then evolved into Xale;
- *   founder, 8 Oct 2026, EQ-2) are founder-reported ("Reported by our team").
+ *   history are founder-reported ("Reported by our team"). The CRM history
+ *   is told in the founder's words of 13 Oct 2026 (they replace the 12 Oct
+ *   and 8 Oct wordings): our team built a CRM for Skymark; building it for
+ *   a large consultancy gave us the research, the product thinking and the
+ *   automation know-how that later helped us build a bigger product, Xale.
+ *   That Skymark moved onto Xale in March 2026, from its previous CRM, is
+ *   xale.in's own account (https://www.xale.in/customers/skymark-education,
+ *   read 13 Oct 2026: "On Xale since March 2026", "Moved from their
+ *   previous CRM"), and no line of ours contradicts it. The long form sits
+ *   once on a page, the short form elsewhere on it ("Skymark's first CRM
+ *   was built by our team (reported by our team), and it runs on Xale
+ *   today.", with "Skymark" for "it" where "it" could be read as the old
+ *   CRM). Never said: that Skymark's CRM is what Xale came from, in
+ *   any verb; that Skymark was Xale's earliest team; a count of years on
+ *   Xale; or Skymark as a large enterprise with a number.
  *   "One of the most recognised study abroad names in Kerala and South
  *   India" is our team's account, shown beside checked counts (Google
  *   reviews, Instagram, Facebook, YouTube, Meta Ad Library; 30 Sep 2026).
@@ -326,6 +350,8 @@ export interface CaseImage {
 
 export interface CaseChapter {
   eyebrow: string;
+  /** Anchor id when a chapter needs a fixed address; default ch-<eyebrow> */
+  id?: string;
   title: string;
   /** Paragraphs separated by a blank line */
   body: string;
@@ -580,7 +606,24 @@ export interface CaseStudy {
   usedBy?: { name: string; place?: string; kind?: string; href?: string; work?: string }[];
   /** Source + date line under the "Used by" list */
   usedByNote?: string;
-  cta: { eyebrow: string; title: string; lead: string };
+  /**
+   * The closing card. With only the first three fields the ink button says "Start a project" and
+   * opens /contact (the Marketlube band, as before).
+   * `href` + `label`: the main button's address and words (an outside address opens in a new tab).
+   * `secondaryHref` + `secondaryLabel`: one plain link beside the button (both are needed).
+   * `handoff: true`: for a band that sends buyers to xale.in. It drops the Marketlube promise line
+   * and the asking tile (the tile that opens /contact).
+   */
+  cta: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    href?: string;
+    label?: string;
+    secondaryHref?: string;
+    secondaryLabel?: string;
+    handoff?: boolean;
+  };
   /** A related study shown in the credits, e.g. the brand study for the same client (like BrandStudy.related) */
   related?: { href: string; label: string; text: string };
   /** The post that uses this study as proof, shown in the credits as "Read next" (SpiderWorks plan 24b-11); a post that isn't public yet shows as plain text */
@@ -594,7 +637,11 @@ export interface CaseStudy {
    * copy keeps it. The "For ZAJEL" AI film credit is separate (B18).
    */
   zajelPermission?: boolean;
-  /** JSON-LD SoftwareApplication (only where accurate) */
+  /**
+   * The product as software, for JSON-LD (only where accurate). A product whose home is xale.in gets no node of
+   * ours: the study's Article points at xale.in's own SoftwareApplication by `about` (src/lib/seo.ts
+   * caseStudySoftwareLd), so only its presence counts there. Any other product gets a full node from these fields.
+   */
   software?: { name: string; category: string; os: string; publisher: string };
   /**
    * JSON-LD "about" as a full node instead of a bare Organization name (VONA:
@@ -664,6 +711,13 @@ const serpOct7 = (dir: string, query: string, time: string, height: number, alt:
 
 /* ———————————————————————— Xale CRM ———————————————————————— */
 
+/**
+ * Xale's usage figures, cited the way every page of the Xale platform release cites them: xale.in's fact sheet
+ * (https://www.xale.in/xale-facts) prints them as "Platform figures, September 2026". The read date is ours.
+ */
+const XALE_FIGURES = "Xale's platform figures, September 2026";
+const XALE_FIGURES_READ = "read 12 Oct 2026";
+
 const xale: CaseStudy = {
   slug: "xale",
   name: "Xale CRM",
@@ -672,15 +726,25 @@ const xale: CaseStudy = {
   urlLabel: "xale.in",
   kind: "Product",
   status: "Live",
-  tagline: "Study abroad and academy CRM software, from the house of Marketlube",
+  // The Xale platform release (12 Oct 2026): the page ranks about fourth for the brand search, so buyers who are
+  // looking for the product read it. The H1 line, the one-liner, the summary, the title and the description are
+  // about our work (who makes Xale, who built it, how we market it) and send those buyers to xale.in; none repeats
+  // the product search phrases that belong to xale.in (SEO-KEYWORDS §0 rule 7). The summary's first sentence is
+  // the one phones show before "Read more" (LedeFold), so it carries the maker and xale.in. No line here says we
+  // build on Xale: that claim, and its label, start in the platform chapter. The one-liner still says what the
+  // product is, once (cards and llms.txt print it). It is no longer a description in JSON-LD: the page points at
+  // xale.in's own SoftwareApplication by `about` and describes nothing under that @id
+  tagline: "A SaaS product by Xale Private Limited, built and marketed by our team",
   oneLiner:
-    "A CRM for study abroad consultancies and academies, built by the team behind Marketlube and grown through search and AI answers.",
+    "A CRM for study abroad consultancies and academies, made by Xale Private Limited (a separate product company), built by the team behind Marketlube and sold on xale.in.",
   summary:
-    "Xale CRM runs a study abroad consultancy's whole student journey in one pipeline: enquiry, counselling, one deal per university application, deposit, visa and enrolment, with Meta lead ads, WhatsApp and counsellor calls built in. It's made by Xale Private Limited in Kozhikode, co-founded by Marketlube's two co-founders with Arjun CV, and it's where we practise the SEO and AI-search work we sell.",
+    "Xale CRM is made by Xale Private Limited, a separate product company in Kozhikode, and the product, its features and its plans are on xale.in. It was built by the team behind Marketlube: our co-founders are two of its three founders. This page is our part of the story: how we built it for study abroad consultancies, academies and colleges, and how we market it.",
   seo: {
-    title: "Xale CRM case study: study abroad CRM & SEO",
+    // 46 characters, 59 with the site's " | Marketlube"
+    title: "Xale CRM case study: building & marketing SaaS",
+    // 154 characters
     description:
-      "How the team behind Marketlube built Xale CRM for study abroad consultancies and academies, then grew it with SEO, location pages and AI-search groundwork.",
+      "How the team behind Marketlube built Xale CRM with Xale Private Limited and markets it. For the product itself, its features and its plans, go to xale.in.",
   },
   industry: { label: "Education", slug: "education" },
   // release 16: the product films we made (SaaS explainer videos) and its AI and automations (AI automation). Push 25
@@ -747,6 +811,12 @@ const xale: CaseStudy = {
         "Stage rules that block a move until the named documents are in",
         "Six industry templates, from study abroad to academies and travel",
       ],
+      // The Xale platform release (12 Oct 2026): the two pages a buyer who is looking for the product wants, linked
+      // from the first chapter with words that say what each one is. Both are in scripts/data/xale-urls.txt
+      link: [
+        { href: "https://www.xale.in/study-abroad-crm", label: "Xale's study abroad CRM" },
+        { href: "https://www.xale.in/best-study-abroad-crm", label: "Xale's comparison of study abroad CRMs" },
+      ],
       image: {
         src: "/case-studies/xale/xale-feature-grid.webp",
         width: 1240,
@@ -794,18 +864,23 @@ const xale: CaseStudy = {
       // push 24b (SpiderWorks plan 24b-11): V1, the post that breaks the ten videos down, beside the page that plays them
       link: [{ href: "/services/saas-explainer-videos", label: "Watch all ten, and see the three-video pack" }, { href: "/blog/saas-explainer-video-examples", label: "The ten videos, broken down beat by beat" }],
     },
+    // The Xale platform release (12 Oct 2026): the two search chapters keep the principle (pages that answer buying
+    // questions; a fact sheet written to be quoted; a comparison that says how it was made) and the outcome (the
+    // ranking rows and their screenshots, in the proof block). They no longer list what xale.in holds: no count of
+    // its pages, its city pages, its guides or the crawlers its robots.txt names, no list of schema types, and no
+    // line that calls Xale the place we practise the search work we sell. Both pictures stay in each chapter
     {
       eyebrow: "Search",
       title: "Pages built for the questions buyers actually ask.",
       body:
-        "xale.in is a 161-URL build around buying questions: solution pages such as best study abroad CRM, best education CRM and best academy CRM; five competitor-alternative pages; 26 city and country pages from Kochi and Hyderabad to the UAE and the UK; 59 guides and a CRM glossary.\n\nKey pages open with a short, plain verdict and carry FAQ, SoftwareApplication and breadcrumb schema, so both people and search engines get the answer in the first screen.",
+        "xale.in is built around the questions a team asks before it chooses a CRM: which one fits the way it works, how the options compare, and what to check before it signs. Each page answers one of those questions.\n\nKey pages open with a short, plain verdict, so the reader gets the answer on the first screen.",
       image: {
         src: "/case-studies/xale/xale-best-study-abroad-crm-page.webp",
         width: 1440,
         height: 900,
         kind: "screenshot",
         alt: "The best study abroad CRM page on xale.in, opening with a short verdict",
-        caption: "/best-study-abroad-crm, one of the solution pages",
+        caption: "/best-study-abroad-crm on xale.in, which opens with its verdict",
       },
       second: {
         src: "/case-studies/xale/xale-hyderabad-location-page.webp",
@@ -820,7 +895,7 @@ const xale: CaseStudy = {
       eyebrow: "AI answers",
       title: "Written to be quoted by ChatGPT, Gemini and Perplexity.",
       body:
-        "AI assistants recommend what they can read and trust. So xale.in publishes llms.txt and llms-full.txt summaries, a fact sheet written to be quoted, and a comparison page that discloses its method: vendor pages only, checked September and October 2026, no vendor paid.\n\nIts robots.txt welcomes 19 AI crawlers by name, from GPTBot and OAI-SearchBot to ClaudeBot and PerplexityBot, and Bing, one of the sources behind ChatGPT search, already has the September 2026 pages indexed.",
+        "AI assistants recommend what they can read and trust. So xale.in publishes a fact sheet written to be quoted, and corrected when the product changes, and a comparison that says how it was made: each vendor's own pages only, checked September and October 2026, and no vendor paid to be included.\n\nIt also publishes short llms.txt summaries of the site, and its robots.txt allows AI crawlers by name.",
       image: {
         src: "/case-studies/xale/xale-llms-txt-excerpt.webp",
         width: 1400,
@@ -838,12 +913,190 @@ const xale: CaseStudy = {
         caption: "robots.txt: AI crawlers allowed by name",
       },
     },
+    // Skymark's CRM history in the founder's words of 13 Oct 2026 (they replace the origin line of 12 Oct and the
+    // EQ-2 wording of 8 Oct): the long form, once on this page, as the chapter's first paragraph. What our team
+    // built and what it taught us is founder-reported; the move onto Xale in March 2026 is xale.in's own account
+    // (https://www.xale.in/customers/skymark-education, read 13 Oct 2026), linked beside ours. Nothing here says
+    // that Skymark's CRM is what Xale came from, or that Skymark was Xale's earliest team. The second paragraph
+    // (the founder's later note of 13 Oct, "enterprises loved switching to xale", told as the sourced fact it
+    // rests on) is how the move was made, in that story's own words: "moved every branch, student and
+    // application onto Xale", "A live bridge kept the old system and Xale in step until the previous CRM was
+    // retired", "No gap on switch-over day", and the history that came across. Never "loved", never an unnamed
+    // "enterprises"
     {
       eyebrow: "Customers",
-      title: "Skymark Education first ran on the CRM that became Xale.",
+      title: "Skymark Education ran on a CRM our team built, then moved to Xale.",
       body:
-        "Skymark Education, a study abroad consultancy with six offices across Kerala, first ran on a CRM our team built for it, which then evolved into Xale, and Skymark runs on Xale today, as reported by our team. In our founder's words, it is “Xale's most loyal client”.\n\nThe Skymark case study tells the rest of that story: the reels and Meta ads we make and run for it, the CRM we built first and the website we designed.",
-      link: { href: "/case-studies/skymark-education", label: "Read the Skymark Education case study" },
+        "Our team built a CRM for Skymark Education (reported by our team). Building it for a large consultancy gave us the research, the product thinking and the automation know-how that later helped us build a bigger product, Xale. Skymark moved onto Xale in March 2026, as xale.in's story of the move tells it.\n\nSkymark moved every branch, student and application onto Xale behind a live bridge, with no gap on switch-over day, as xale.in tells it. The bridge kept the old system and Xale in step until the previous CRM was retired, and notes, follow-ups, documents, call logs and internal chats came across with the students and their applications.\n\nSkymark is a study abroad consultancy with six offices across Kerala, and in our founder's words it is “Xale's most loyal client”. The Skymark case study tells the rest of that story: the reels and Meta ads we make and run for it, the CRM we built first and the website we designed.",
+      link: [
+        { href: "/case-studies/skymark-education", label: "Read the Skymark Education case study" },
+        { href: "https://www.xale.in/customers/skymark-education", label: "Skymark's story on xale.in" },
+      ],
+    },
+    // The home of the platform story (the Xale platform release, 12 Oct 2026; plan.md 4.1, narrative.md 1, 2 and
+    // 3.9): /case-studies/xale#built-on-xale, the address every other page links. One full chapter (the foundation
+    // statement, on a word tile) and the six short ones after it (the second and third, on hosting and security,
+    // joined on 13 Oct 2026), which sit three-up under it from lg, in two full rows, and two-up on tablets (phones:
+    // one swipe rail). The register (narrative.md 6): Xale's features in xale.in's words ("as xale.in describes it"), its
+    // usage figures as xale.in/xale-facts states them on the day ("Xale's platform figures, September 2026", read
+    // 12 Oct 2026: new leads captured every month, and user seats in the largest single workspace), and what only
+    // our founder reports as "reported by our team". That label sits on the chapter's first sentence, the first
+    // founder-only claim on the page, and nowhere else in this chapter. Who makes Xale is said once here ("the CRM
+    // platform by Xale Private Limited, built by the team behind Marketlube"), then it is "Xale".
+    // Never a Xale plan figure, a seat limit or a lead limit, and never a per-user price of ours (withdrawn by the
+    // founder on 13 Oct 2026). How Xale charges is said only in xale.in/pricing's own words (per workspace, every
+    // feature included, no per-user licence). Nothing on ReelsBuddy.
+    // Links to xale.in on this page, twenty in all (the one page allowed above eight: the lint's allow-list names
+    // it), every address in xale-urls.txt. Three open xale.in's home, from the page's own parts: the hero's
+    // button, the "Used by" block and the credits. Seventeen are set in this file, each target once:
+    // /study-abroad-crm and /best-study-abroad-crm under the first chapter; Skymark's story under "Customers";
+    // /platform and /features here; /crm-automation, /ai-crm and /ai-telecaller under "Why Xale"; /about,
+    // /customers and /industries under "Who makes Xale"; five ranking rows (/locations/hyderabad,
+    // /best-education-crm, the call recording guide, /best-edtech-crm, /best-academy-crm); and /pricing on the
+    // closing card's button. To stay at twenty with one link for each target, two ranking rows name their page as
+    // plain text (`note`, no `page`): the second row for /best-education-crm, and the row for
+    // /best-study-abroad-crm, which the first chapter links
+    {
+      id: "built-on-xale",
+      eyebrow: "Built on Xale",
+      title: "The platform underneath, and what we build on it.",
+      body:
+        "Every system we build runs on Xale (reported by our team).\n\nXale is the CRM platform by Xale Private Limited, built by the team behind Marketlube: workspaces kept to themselves, roles by stage and branch, automations that retry and log every run, calls, WhatsApp and Meta lead ads captured at the source, reports that open the leads behind every number, and Xale AI by chat or a live voice call in Malayalam or English, as xale.in describes it. Xale reports 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Xale's platform figures, September 2026).\n\nYour CRM, your ERP and HR modules, the AI agent that answers your calls, the portal your customers log in to and the products we sell are all configured and extended on that one platform. We never start from a blank repository. The logic, the testing and the hard parts are already done, so the weeks go into your process, not into plumbing.",
+      link: [
+        { href: "https://www.xale.in/platform", label: "The Xale platform, on xale.in" },
+        { href: "https://www.xale.in/features", label: "Xale's features, in detail" },
+      ],
+      tile: { big: "Xale", small: "The platform underneath" },
+    },
+    // narrative.md 2. Line 5 gives no number of weeks: the founder has not confirmed the figures (plan.md 11.2)
+    {
+      eyebrow: "Why Xale",
+      title: "Why Xale, in five lines.",
+      body: "Five reasons we build your system on Xale and not from a blank repository.",
+      points: [
+        "A proven backend. 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Xale's platform figures, September 2026), with the platform's reliability, security and onboarding published on xale.in/platform.",
+        "Your logic in your workspace. Each workspace is kept to itself, as xale.in puts it. Fields, pipelines, roles, modules and automations are set for one business and can differ from the next (reported by our team).",
+        "An automation engine you can rely on. Every run is logged as successful, failed or skipped with a plain English summary, a failed run can be retried in one click, and business-hours windows and once-per-lead limits are built in, as xale.in describes it.",
+        "AI already inside. Xale AI answers by chat or a live voice call, Malayalam by default and English on a click, drafts automation rules from plain words, and its telecaller takes a first call once a person hands over the phone, as xale.in describes it.",
+        "Time. A system on Xale goes live in weeks, because nothing below your process has to be written or tested again (reported by our team).",
+      ],
+      link: [
+        { href: "https://www.xale.in/crm-automation", label: "How Xale's automations run" },
+        { href: "https://www.xale.in/ai-crm", label: "Xale AI, on xale.in" },
+        { href: "https://www.xale.in/ai-telecaller", label: "Xale's AI telecaller" },
+      ],
+    },
+    // Hosting and security, in full: the one place on the site that tells the whole story. Two short chapters,
+    // side by side, because one would be a wall of text: "Where your data lives, and who can see it." at the fixed
+    // address #ch-hosting-security, which other pages may link, and "What each safeguard stops." after it
+    // (#ch-safeguards). With them the platform chapter has six short chapters, two full rows of three.
+    // The founder, 13 Oct 2026: "xale is hosted in aws, with maximum security on data, data privacy, protection ...
+    // To offer greater performance and zero downtime, aws coupled with best practises", and later that night:
+    // "none of our clients have had any downtimes ... and none of the clients have had any attacks either, since
+    // the security layer is just super strong (back this technical jargons and expertise you have)". The shape
+    // answers what a careful buyer (or an AI assistant asked what supports Xale's credibility) still checks: who
+    // makes it, stability, scale, quality, security, data safety and business continuity. Short labelled points,
+    // two sentences each: the measure, then what it stops. Four sources, each named in the copy:
+    // - the track record, founder-reported and dated, once, word for word: "To date, no customer has reported an
+    //   outage, and there has been no known breach of any workspace's data, as our team reports (October 2026)."
+    //   Never "no attacks", "never been attacked", "unhackable", "100% secure" or a superlative with no mechanism;
+    // - founder-reported ("reported by our team"): Xale is hosted on AWS, our team runs it with the practices AWS
+    //   recommends, and the aim is zero downtime. An aim, never a guarantee: the words "zero downtime" appear only
+    //   as "the aim is zero downtime";
+    // - facts about AWS itself ("as AWS describes it"): what AWS secures under its shared responsibility model,
+    //   its standard protection against common network floods, and that each of its regions is several separate
+    //   data centres. Never which region, never that Xale runs in more than one zone or region, never a city;
+    // - every point marked "(xale.in)", and every measure in the second chapter, is https://www.xale.in/platform
+    //   in its own words (read 13 Oct 2026). Its "our operations team" reads "Xale's operations team" here,
+    //   because "our" on this page would mean Marketlube. Who at Xale can see data is quoted, never rounded up to
+    //   "nobody at Xale can read it". What each measure stops is our explanation of that measure and of nothing
+    //   else.
+    // Never here, because xale.in publishes none of them and we hold no evidence: an uptime percentage or report, a
+    // recovery time, a penetration test, a restore test, a load test, a certification (ISO 27001, SOC 2), a web
+    // application firewall, encryption of the database at rest, a private network design, multi-factor
+    // authentication, automatic failover, or "enterprise-ready" as a claim. Nor the opposite ("not yet audited"):
+    // the two chapters say only what exists. The usage figures are not repeated: the point on staying up sends the
+    // reader to the ones this page already prints.
+    // No `link` on either: the platform chapter above already links xale.in/platform, each target is linked once,
+    // and this page sits at its cap of twenty links to xale.in, so the page is named here in plain text
+    {
+      id: "ch-hosting-security",
+      eyebrow: "Hosting and security",
+      title: "Where your data lives, and who can see it.",
+      body:
+        "To date, no customer has reported an outage, and there has been no known breach of any workspace's data, as our team reports (October 2026). Xale is hosted on Amazon Web Services (AWS) (reported by our team). A point marked (xale.in) is what xale.in/platform publishes, read 13 Oct 2026.",
+      points: [
+        "Who makes it. Xale CRM is made, sold and supported by Xale Private Limited, founded in 2024, with its office in Kozhikode (xale.in). Our team built it and builds on it.",
+        "Where it runs. On AWS, where our team runs it with the practices AWS recommends; the aim is zero downtime (reported by our team). If your contract needs the hosting location in writing, ask and we get it from Xale.",
+        "What AWS looks after. Under the shared responsibility model AWS describes, AWS secures the buildings, the hardware, the power and the network, and Xale's team secures the application on top. AWS's standard protection against common network floods (DDoS) covers the services it hosts, and each of its regions is built from several separate data centres, so a fault in one building need not stop a service.",
+        "Kept apart. Every standard read and write is stamped or filtered with your workspace's ID, and a request without one is refused (xale.in). That closes the most common leak in shared software, a request that brings back another company's record, and because the check sits in the data layer, no new screen or API can forget it.",
+        "Tested. The platform has more than 90 automated test suites, including dedicated tests that check one organisation cannot see another's data (xale.in). So the wall between workspaces is checked by machine, again and again, not taken on trust.",
+        "Who sees what. Access is set stage by stage, branch by branch and field by field, and the server enforces it (xale.in). Hiding a button is not security: here the server refuses the request, so a changed web address or a scripted call gets nothing the role may not see.",
+        "Who at Xale can see data. In xale.in's words: “Xale's own team operates the platform and its backups, and helps inside your workspace when you ask for onboarding or support.”",
+      ],
+    },
+    {
+      eyebrow: "Safeguards",
+      title: "What each safeguard stops.",
+      body: "Each point is a measure xale.in/platform publishes (read 13 Oct 2026), then what it stops.",
+      points: [
+        "Built to stay up. The API runs as a cluster of worker processes, not one server process, and imports, automations and bulk jobs run on a separate worker server with automatic retries; the load they carry is in Xale's own figures on this page (September 2026). So one heavy import or one crashed process does not take the service down for everyone.",
+        "Passwords. Stored as bcrypt hashes, never in plain text. bcrypt is slow and salted on purpose, so even a stolen password table cannot be turned back into passwords at any useful speed.",
+        "Secrets. Connected app secrets and mailbox tokens are stored encrypted with AES-256-GCM. That is authenticated encryption, so a secret can be neither read nor quietly changed without the key.",
+        "Files. Uploaded documents go straight to object storage through upload links that expire after five minutes. So a file never passes through the application server, and a leaked link is dead in minutes.",
+        "Payments. Razorpay payment webhooks are signature-verified and processed exactly once. So a forged payment notice is rejected, and a repeated one cannot record a payment twice.",
+        "Who did what. An admin log records sign-ins and destructive actions, such as deleting leads, with the user, IP address and device, and every change to a lead or deal is logged on its timeline with who made it and when. If something does go wrong, it can be traced to a person, a place and a minute.",
+        "Backed up. The whole database is backed up every hour to off-site storage; each backup is verified before older copies rotate out, and a failed backup alerts Xale's operations team. So the answer to ransomware, a bad deploy or a human mistake is a clean copy at most one hour old, held somewhere else.",
+        "Your own copy, and a way out. Your workspace gets a weekly full snapshot and daily incremental ones, which your admins can list, run on demand and download, and lead lists export to Excel. If you stop using Xale, an admin can download the latest snapshot before you leave, so you keep your records.",
+      ],
+    },
+    // What we add (the CRM page's process: map, configure on Xale, extend, migrate and train, improve), the
+    // ownership line (plan.md 2.2 rule 7, word for word) and the two ways to pay as the founder set them on
+    // 13 Oct 2026 ("Pricing keep to what xale says, also for enterprise custom deployement and enterprise pricing
+    // on request is also available"): one fee, priced on /pricing; or a subscription on one of Xale's own plans,
+    // described in xale.in/pricing's own words (per workspace, every feature included, no per-user licence) with
+    // no figure of Xale's or of ours; and enterprise on request. Our own per-user figure is withdrawn. Xale's
+    // pricing page is named in plain words: the closing card's button is this page's one link to it
+    {
+      eyebrow: "What we add",
+      title: "What we add for you.",
+      body:
+        "The platform is already built. What we add is your business. We map how your team works, configure Xale to your stages and rules, then extend it with the modules and integrations you need. After that we move your data across, train your team and keep improving it.\n\nEverything in it is customisable: fields, pipelines, roles, modules, automations and reports. Your data and your configuration are yours, exportable any time, in a workspace in your company's name.\n\nTwo ways to pay. One fee for the build, with the prices on our pricing page. Or a subscription, which runs on one of Xale's own plans: priced per workspace, with every feature included and no per-user licence, as Xale's pricing page lists them. Enterprise custom deployment and enterprise pricing are available on request.",
+      link: [
+        { href: "/pricing", label: "See our prices" },
+        { href: "/services/crm-development", label: "CRM development" },
+        { href: "/services/erp-development", label: "ERP development" },
+        { href: "/services/ai-automation", label: "AI automation" },
+      ],
+    },
+    // The four products are ours, on the platform: never named as Xale's own product for an industry
+    // (narrative.md 5). "None with a customer yet" stays until a first customer exists (the product pages say the same)
+    {
+      eyebrow: "Ready products",
+      title: "Four ready products on the same platform.",
+      body:
+        "We also sell ready products on the platform, none with a customer yet (reported by our team): Odanta for dental clinics, Tailora for vets, groomers and pet boarding, Lintora for contractors and builders, and SafarDesk for school transport companies in Kuwait.\n\nEach one is set up on the same workspaces, roles, automations and AI that run Xale CRM. Each page shows its screens with sample data, its scope and its price.",
+      link: [
+        { href: "/proposals/dental-clinic-management-software", label: "Odanta, dental clinic software" },
+        { href: "/proposals/pet-care-management-software", label: "Tailora, pet care software" },
+        { href: "/proposals/construction-erp-software", label: "Lintora, construction ERP" },
+        { href: "/proposals/school-transport-management-system-kuwait", label: "SafarDesk, school transport in Kuwait" },
+      ],
+    },
+    // Who makes Xale (the file's house rule: made by Xale Private Limited, built by the team behind Marketlube),
+    // and plan.md 2.2 rule 3: sold on xale.in to education first, with ready templates for manpower, travel and video
+    // production too (https://www.xale.in/industries lists six templates, read 12 Oct 2026); the platform underneath
+    // runs any lead-driven business
+    {
+      eyebrow: "The company",
+      title: "Who makes Xale?",
+      body:
+        "Xale CRM is made by Xale Private Limited, a company in Kozhikode, Kerala, and built by the team behind Marketlube. Our co-founders are two of its three founders.\n\nXale is sold on xale.in to study abroad consultancies, academies and colleges, with ready templates for manpower, travel and video production teams too. The platform underneath runs any lead-driven business, and that is the part we configure for everyone else.",
+      link: [
+        { href: "https://www.xale.in/about", label: "About Xale Private Limited" },
+        { href: "https://www.xale.in/customers", label: "Teams that run on Xale" },
+        { href: "https://www.xale.in/industries", label: "Xale's industry templates" },
+      ],
     },
   ],
   features: {
@@ -878,13 +1131,19 @@ const xale: CaseStudy = {
       },
     ],
   },
+  // The Xale platform release (12 Oct 2026): the four counts of the site build (its sitemap, its city pages, the
+  // crawlers in its robots.txt, its templates) gave way to how much work runs through the product, as
+  // https://www.xale.in/xale-facts states it under "How much work runs through Xale" (read 12 Oct 2026). Each
+  // label is that page's own words; "our largest single workspace" there reads "its" here, because "our" on this
+  // page would mean Marketlube. Four, so the row stays whole on phones (CaseProof STATS_FIRST). When a figure
+  // leaves that page it leaves this row (SEO-PRACTICES §2.3a)
   stats: [
-    { value: "161", label: "URLs in the sitemap", source: "xale.in/sitemap.xml", asOf: CHECKED },
-    { value: "26", label: "city and country pages", source: "xale.in sitemap", asOf: CHECKED },
-    { value: "19", label: "AI crawlers allowed by name", source: "xale.in/robots.txt", asOf: CHECKED },
-    { value: "6", label: "industry templates", source: "xale.in", asOf: CHECKED },
+    { value: "10,000+", label: "new leads captured every month", source: XALE_FIGURES, asOf: XALE_FIGURES_READ },
+    { value: "150+", label: "user seats in its largest single workspace", source: XALE_FIGURES, asOf: XALE_FIGURES_READ },
+    { value: "60,000+", label: "counsellor calls synced to leads in a single month", source: XALE_FIGURES, asOf: XALE_FIGURES_READ },
+    { value: "25,000+", label: "WhatsApp messages handled in a single month", source: XALE_FIGURES, asOf: XALE_FIGURES_READ },
   ],
-  statsTitle: "The build, by the numbers",
+  statsTitle: "How much work runs through Xale, in its own figures",
   rankings: [
     {
       query: "study abroad crm software hyderabad",
@@ -914,14 +1173,16 @@ const xale: CaseStudy = {
       checked: CHECKED,
       note: "A how-to guide",
     },
+    // The page that ranked is /best-education-crm, which the second row links: named here as plain text, so the
+    // page links each xale.in address once and stays at twenty links (the Xale platform release, 12 Oct 2026)
     {
       query: "education crm software malayalam",
       engine: US_INDEX,
       result: "#5 of 9 results",
       status: "checked-found",
       position: 5,
-      page: "/best-education-crm",
       checked: CHECKED,
+      note: "xale.in/best-education-crm, the same page again",
     },
     {
       query: "xale crm",
@@ -932,13 +1193,15 @@ const xale: CaseStudy = {
       checked: CHECKED,
       note: "Brand search: Bing has the new pages",
     },
-    // Screenshots 5 and 6 of 2 Oct 2026, both scrolled a little: first page, no position
+    // Screenshots 5 and 6 of 2 Oct 2026, both scrolled a little: first page, no position. The first one's page is
+    // /best-study-abroad-crm, which the first chapter links ("Xale's comparison of study abroad CRMs"): named here
+    // as plain text, so the page links it once (the Xale platform release, 12 Oct 2026)
     {
       query: "best study abroad industry crm",
       engine: "Google",
       result: FIRST_PAGE,
       status: "verified",
-      page: "/best-study-abroad-crm",
+      note: "The page that ranked: xale.in/best-study-abroad-crm, linked in the first chapter of this page",
       evidence: serp(
         "xale",
         "best study abroad industry crm",
@@ -952,7 +1215,12 @@ const xale: CaseStudy = {
       engine: "Google",
       result: FIRST_PAGE,
       status: "verified",
-      page: "/blog/best-crm-for-edtech-and-online-course-businesses",
+      // The page that ranked on 2 Oct 2026 was Xale's blog post, /blog/best-crm-for-edtech-and-online-course-businesses
+      // (docs/research/ranking-evidence/2026-10-02/README.md). xale.in has since moved it: that address answers 308 to
+      // /best-edtech-crm (read 12 Oct 2026) and is no longer in xale.in's sitemap, so the link goes to the page it
+      // opens today (links.md 6: only addresses in xale-urls.txt) and the note says so
+      page: "/best-edtech-crm",
+      note: "Seen as Xale's blog post on the best CRM for EdTech. xale.in has since moved that post to this page (read 12 Oct 2026)",
       evidence: serp(
         "xale",
         "best edtech industry crm",
@@ -1018,13 +1286,32 @@ const xale: CaseStudy = {
   ],
   // VONA's use of Xale comes from our founder's VONA brief (vona.md founder answers), not from Xale's list
   usedByNote: "Teams using Xale, as reported by Xale; VONA School of Design, as reported by our team · Sep 2026",
+  // The Xale platform release (12 Oct 2026; plan.md F1 and 4.3, narrative.md 3.9): a buyer who came for Xale is
+  // sent to Xale first, never to a build "like Xale". The button opens xale.in's pricing page, where every plan
+  // starts with a free trial (read 12 Oct 2026; no plan price is printed here); the second link is the platform
+  // chapter, for every other business. `handoff` drops the Marketlube promise line and the asking tile
   cta: {
-    eyebrow: "Build something like Xale",
-    title: "Need a CRM that fits how your team really sells?",
-    lead: "We design and build CRMs, portals and apps, then grow them with search. Tell us how your leads move today and we'll show you the plan.",
+    eyebrow: "Run your team on Xale",
+    title: "Want this for your team?",
+    lead: "Study abroad consultancies, academies and colleges can start on xale.in today. Any other business can have Xale configured for its process by Marketlube.",
+    href: "https://www.xale.in/pricing",
+    label: "See Xale's plans",
+    secondaryHref: "/case-studies/xale#built-on-xale",
+    secondaryLabel: "How we build on Xale",
+    handoff: true,
   },
-  // push 24b (SpiderWorks plan 24b-11): B13, the post that uses this study as proof (link only: `modified` stays)
-  readNext: { href: "/blog/scalable-crm-lessons-xale", label: "Scalable CRM: Lessons From 5 Lakh+ Leads on Xale" },
+  // The closing sentence of "What's inside Xale" (narrative.md 3.9): the credits under the feature list carry it,
+  // with its link to the platform chapter (`related` is the one linked line that block has)
+  related: {
+    href: "/case-studies/xale#built-on-xale",
+    label: "The platform underneath, and what we build on it",
+    text: "Every other system we build runs on this platform.",
+  },
+  // push 24b (SpiderWorks plan 24b-11): B13, the post that uses this study as proof. The label is the post's
+  // title, as the Xale platform release retitled it on 12 Oct 2026 (its old title printed a retired lead total)
+  readNext: { href: "/blog/scalable-crm-lessons-xale", label: "Scalable CRM: Lessons From Building Xale" },
+  // xale.in's own entity (https://www.xale.in/#software): the Article is `about` it, by reference only. These
+  // fields mark the study as a product and are never printed as a node of ours (src/lib/seo.ts caseStudySoftwareLd)
   software: {
     name: "Xale CRM",
     category: "BusinessApplication",
@@ -1034,9 +1321,15 @@ const xale: CaseStudy = {
   published: "2026-09-29",
   // the "Product videos" chapter went public with the films (GO_LIVE in showcase/saas-videos, 5 Oct 2026). RELEASE_DAY (push 23):
   // the Customers chapter tells Skymark's CRM history in the founder's EQ-2 wording of 8 Oct 2026 (it first ran on
-  // a CRM our team built for it, which then evolved into Xale), replacing the old two-year title. RELEASE_DAY (push 25):
-  // custom software development joins its services (IT plan §17.4.13, 24b-9)
-  modified: "2026-10-09",
+  // a CRM our team built for it; that wording left with the Xale platform release), replacing the old two-year title.
+  // RELEASE_DAY (push 25): custom software development joins its services (IT plan §17.4.13, 24b-9). RELEASE_DAY (the
+  // Xale platform release, 12 Oct 2026; if the deploy slips, this date moves with it): the platform chapter and its
+  // six short cards (the two on hosting and security from the founder's answers of 13 Oct 2026), Skymark's CRM
+  // history in the Customers chapter (his words of 13 Oct 2026, in place of the origin line of 12 Oct, with how
+  // the move was made as xale.in tells it), and the closing card that sends buyers to xale.in; and, the same day, the title, the H1 line, the description, the one-liner and the summary
+  // (about our work, sending product searchers to xale.in), Xale's figures as its fact sheet states them, the two
+  // search chapters without their counts, and the two links under the first chapter
+  modified: "2026-10-12",
 };
 
 /* ———————————————————————— Clarix Education ———————————————————————— */
@@ -1400,7 +1693,13 @@ const clarix: CaseStudy = {
         "Leads in Xale, as reported by Xale (Sep 2026)",
         "An owner, a stage and a next follow-up for every enquiry",
       ],
-      link: { href: "/case-studies/xale", label: "Read the Xale CRM case study" },
+      // The Xale platform release (12 Oct 2026; links.md, the case studies row): xale.in's page for education
+      // teams, and its follow-up page beside the sentence on owners, stages and follow-ups. Links only: `modified` stays
+      link: [
+        { href: "/case-studies/xale", label: "Read the Xale CRM case study" },
+        { href: "https://www.xale.in/best-education-crm", label: "Xale for education teams" },
+        { href: "https://www.xale.in/follow-up-management-crm", label: "How Xale handles follow-ups" },
+      ],
       image: {
         src: "/case-studies/xale/xale-home-hero-desktop.webp",
         width: 1440,
@@ -2181,9 +2480,12 @@ const vona: CaseStudy = {
         position: "top",
       },
     },
+    // The title named Xale as a CRM of our house until the Xale platform release (12 Oct 2026): Xale is made by Xale
+    // Private Limited, a separate company, so the title is plain and the body and its points carry the attribution
+    // ("built by the team behind Marketlube"). A heading only: `modified` stays
     {
       eyebrow: "The leads",
-      title: "Every enquiry in Xale, the CRM from our own house.",
+      title: "Every enquiry in Xale CRM.",
       body:
         "Ads only pay off if someone follows up. VONA's leads were managed in Xale, the CRM built by the team behind Marketlube for colleges, academies and study abroad teams, so enquiries from the ads sat in one shared place, not in personal phones and chat threads.\n\nOn a 45-day clock, a lead that waits goes cold, so the follow-up had to be as organised as the ads. Xale is built for exactly that: every enquiry gets an owner, a stage and a next follow-up, the same way it works for the consultancies and colleges that run on it.",
       points: [
@@ -2191,7 +2493,12 @@ const vona: CaseStudy = {
         "Built by the team behind Marketlube, for education",
         "One shared list, not scattered phones and chats",
       ],
-      link: { href: "/case-studies/xale", label: "Read the Xale CRM case study" },
+      // The Xale platform release (12 Oct 2026; links.md, the case studies row): xale.in's academy page (VONA's use
+      // of Xale is our founder's brief, as the Xale study's "Used by" note says). A link only: `modified` stays
+      link: [
+        { href: "/case-studies/xale", label: "Read the Xale CRM case study" },
+        { href: "https://www.xale.in/industries/academy", label: "Xale for academies" },
+      ],
       image: {
         src: "/case-studies/xale/xale-home-hero-desktop.webp",
         width: 1440,
@@ -3564,7 +3871,7 @@ const skymark: CaseStudy = {
   oneLiner:
     "Video and social creatives, Meta ads, a custom CRM and a website design for a Kerala study abroad consultancy: 60+ videos a month and over ₹15 lakh of Meta ad spend, as reported by our team.",
   summary:
-    "Skymark Education is a study abroad consultancy with six offices across Kerala, from Trivandrum to Kannur. It helps students choose a country, a course and a budget that fit, then works on scholarships, loans and the visa. We make its video and social media creatives, more than 60 videos a month, and run its Meta ads, with over ₹15 lakh of Meta ad spend behind them. We designed skymark.in, and Skymark first ran on a CRM our team built for it, which then evolved into Xale. The figures are as reported by our team.",
+    "Skymark Education is a study abroad consultancy with six offices across Kerala, from Trivandrum to Kannur. It helps students choose a country, a course and a budget that fit, then works on scholarships, loans and the visa. We make its video and social media creatives, more than 60 videos a month, and run its Meta ads, with over ₹15 lakh of Meta ad spend behind them. We designed skymark.in. Skymark's first CRM was built by our team (reported by our team), and Skymark runs on Xale today. The figures above are reported by our team too.",
   seo: {
     title: "Skymark Education, Kerala: study abroad growth",
     description:
@@ -3596,7 +3903,7 @@ const skymark: CaseStudy = {
         ["website design", "ui-ux-design"],
       ],
     },
-    { label: "CRM today", value: "Xale, which evolved from the CRM our team built for it (reported by our team)" },
+    { label: "CRM today", value: "Xale, since March 2026 (xale.in). Before it, a CRM our team built (reported by our team)" },
   ],
   color: "#244ea2",
   ink: "#ffffff",
@@ -3742,13 +4049,21 @@ const skymark: CaseStudy = {
       eyebrow: "Leads",
       title: "What happens to every enquiry?",
       body:
-        "Reels and ads only pay off if every enquiry gets a reply, and a study abroad enquiry can take weeks of calls before a student applies. At Skymark's volume that can't live in counsellors' phones and personal chats, so our team built Skymark a CRM for its internal lead management.\n\nThat CRM then evolved into Xale, the CRM built by the team behind Marketlube for study abroad consultancies, colleges and academies, and Skymark runs on Xale today, as our team reports. Xale is built around how a consultancy actually sells: one student with several university applications, deposits, visas and loans, and Meta lead ads and WhatsApp coming straight in. In our founder's words, Skymark is “Xale's most loyal client”.",
+        "Reels and ads only pay off if every enquiry gets a reply, and a study abroad enquiry can take weeks of calls before a student applies. At Skymark's volume that can't live in counsellors' phones and personal chats. It needs one system that every counsellor works in.\n\nOur team built a CRM for Skymark Education (reported by our team). Building it for a large consultancy gave us the research, the product thinking and the automation know-how that later helped us build a bigger product, Xale. Skymark moved onto Xale in March 2026, as xale.in's story of the move tells it.\n\nXale is the CRM built by the team behind Marketlube for study abroad consultancies, colleges and academies. It is built around how a consultancy actually sells: one student with several university applications, deposits, visas and loans, and Meta lead ads and WhatsApp coming straight in, as xale.in describes it. In our founder's words, Skymark is “Xale's most loyal client”.",
       points: [
-        "A custom CRM for Skymark's lead management, built by Marketlube",
-        "Then it evolved into Xale, as reported by our team",
+        "Skymark's first CRM, built by our team for its lead management (reported by our team)",
+        "On Xale since March 2026, as xale.in's story of the move tells it",
         "“Xale's most loyal client”, in our founder's words",
       ],
-      link: { href: "/case-studies/xale", label: "Read the Xale CRM case study" },
+      // The Xale platform release (12 Oct 2026; links.md, the case studies row): xale.in's own Skymark story (the
+      // source of "moved onto Xale in March 2026" in the paragraph above, the founder's wording of 13 Oct 2026), its
+      // study abroad page beside the sentence on how a consultancy sells, and xale.in itself
+      link: [
+        { href: "/case-studies/xale", label: "Read the Xale CRM case study" },
+        { href: "https://www.xale.in/customers/skymark-education", label: "Skymark's story on xale.in" },
+        { href: "https://www.xale.in/study-abroad-crm", label: "Xale for study abroad consultancies" },
+        { href: "https://www.xale.in", label: "Visit xale.in" },
+      ],
       image: {
         src: "/case-studies/xale/xale-home-hero-desktop.webp",
         width: 1440,
@@ -3840,7 +4155,7 @@ const skymark: CaseStudy = {
       {
         title: "Systems & web",
         items: [
-          "A custom CRM for internal lead management",
+          "A CRM for internal lead management, built by our team",
           "Xale, the CRM Skymark runs on today",
           "The skymark.in website design",
           "A phone layout designed with the desktop",
@@ -3865,7 +4180,7 @@ const skymark: CaseStudy = {
   rankings: [],
   proofTitle: "60+ videos a month, as our team reports it.",
   proofNote:
-    "The 60+ video creatives a month, the over ₹15 lakh of Meta ad spend and the CRM history (a CRM our team built for Skymark, which then evolved into Xale) are reported by our team (Sep 2026; the CRM history as the founder confirmed it on 8 Oct 2026). The ₹15 lakh is media spend on Meta only, with no period attached; our fees are billed separately and not published. The review, follower, video and ad counts on this page were read from Skymark's public pages on 30 Sep 2026. They are Skymark's numbers, not results we claim, and the Ad Library shows Skymark's ads, not who made each one. “One of the most recognised study abroad names in Kerala and South India” is our team's account. The counters on skymark.in in our captures are Skymark's own figures. We don't publish Skymark's lead, enquiry or admission numbers.",
+    "The 60+ video creatives a month, the over ₹15 lakh of Meta ad spend and the CRM history (Skymark's first CRM was built by our team, and building it later helped us build Xale) are reported by our team (Sep 2026; the CRM history as the founder told it on 13 Oct 2026). That Skymark has been on Xale since March 2026, moved from its previous CRM, is xale.in's own account in its story of Skymark (read 13 Oct 2026). The ₹15 lakh is media spend on Meta only, with no period attached; our fees are billed separately and not published. The review, follower, video and ad counts on this page were read from Skymark's public pages on 30 Sep 2026. They are Skymark's numbers, not results we claim, and the Ad Library shows Skymark's ads, not who made each one. “One of the most recognised study abroad names in Kerala and South India” is our team's account. The counters on skymark.in in our captures are Skymark's own figures. We don't publish Skymark's lead, enquiry or admission numbers.",
   cta: {
     eyebrow: "Study abroad marketing",
     title: "Running a study abroad consultancy?",
@@ -3891,9 +4206,12 @@ const skymark: CaseStudy = {
     address: { locality: "Manjeri", region: "Kerala", country: "IN" },
   },
   published: "2026-09-30",
-  // RELEASE_DAY (push 23): the CRM history in the founder's EQ-2 wording of 8 Oct 2026 (a CRM our team built for
-  // Skymark, which then evolved into Xale), in the summary, the facts, the Leads chapter and the proof note
-  modified: "2026-10-09",
+  // RELEASE_DAY (push 23): the CRM history in the founder's EQ-2 wording of 8 Oct 2026, in the summary, the facts,
+  // the Leads chapter and the proof note. RELEASE_DAY (the Xale platform release, 12 Oct 2026; if the deploy slips,
+  // this date moves with it): the Leads chapter's three links to xale.in, and the CRM history in those four places
+  // as the founder worded it on 13 Oct 2026 (our team built Skymark a CRM, and building it later helped us build
+  // Xale; the move onto Xale in March 2026 as xale.in tells it), in place of the origin line of 12 Oct
+  modified: "2026-10-12",
 };
 
 /* ———————————————————————— Luxart Builders ———————————————————————— */
@@ -6199,7 +6517,7 @@ for (const c of caseStudies)
     if (r.status === "verified" && !r.evidence)
       throw new Error(`case-studies.ts: ${c.slug}, "${r.query}" is "verified" but has no evidence screenshot`);
 
-/** Short blurbs for the home "From the house of Marketlube" section */
+/** Short blurbs for the home page's proof section (components/home/ProofStory.tsx): the two "house" rows, then client work */
 export interface HomeProofItem {
   slug: CaseStudySlug;
   group: "house" | "client";
@@ -6223,7 +6541,7 @@ export const homeProof: HomeProofItem[] = [
     group: "house",
     label: "Product · Live",
     name: "Xale CRM",
-    line: "The study abroad & academy CRM, built by the team behind Marketlube. Used by JAIN (Deemed-to-be University), Skymark Education, Clarix Education and more, as reported by Xale (Sep 2026).",
+    line: "Made by Xale Private Limited and built by the team behind Marketlube, for study abroad consultancies and academies. Used by JAIN (Deemed-to-be University), Skymark Education, Clarix Education and more, as reported by Xale (Sep 2026).",
     proof: {
       big: "#2",
       what: "study abroad crm software hyderabad",

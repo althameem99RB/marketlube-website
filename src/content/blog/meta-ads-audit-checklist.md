@@ -2,6 +2,7 @@
 title: "Meta Ads Audit Checklist for Indian Advertisers"
 description: "A Meta ads audit checklist in 30 checks: account ownership, tracking, structure, creatives, landing pages, lead follow-up and budget, with what to fix first."
 date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
+# 12 Oct 2026 (Xale platform release): the lead follow-up check links Xale's Meta lead ads page (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["meta-ads", "audit", "tracking", "conversions-api", "lead-ads", "india"]
 keyword: "meta ads audit checklist"
@@ -71,7 +72,7 @@ This is where much of the money leaks, and Ads Manager can't see it.
 - **When ads run.** The same page recommends running lead ads "during your business hours" when leads need a quick reply. In our experience, an enquiry left overnight has usually spoken to a competitor by morning.
 - **What happens next.** Trace 20 recent leads: reached or not, how fast, with what result. Our guide to [converting enquiries into admissions](/blog/convert-enquiries-into-admissions) sets out a WhatsApp-first routine and the connect rate to track.
 
-Add [tracking parameters](https://www.facebook.com/business/help/357992214682464) to every instant form, so each lead reaches your CRM with its campaign attached.
+Add [tracking parameters](https://www.facebook.com/business/help/357992214682464) to every instant form, so each lead reaches your CRM with its campaign attached. Xale, the CRM built by the team behind Marketlube, collects every submission from a connected form by itself, with its campaign, form, ad set and ad attached, as [xale.in describes it](https://www.xale.in/meta-lead-ads-crm).
 
 ## Is the budget paced to learn?
 

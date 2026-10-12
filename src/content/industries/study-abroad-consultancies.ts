@@ -11,6 +11,18 @@
  * workspace, Xale's customer strip, "built skymark.in", Clarix's
  * universities or programmes, Clarix beside Campusways, "two years on Xale".
  *
+ * 12 Oct 2026 (Xale as the platform, docs/research/xale-platform-2026-10-12:
+ * plan.md 2.2 rules 2 to 4, narrative.md 3.7 and 3.11, links.md "Industries"):
+ * three changes to the 8 Oct copy. The Skymark card tells its CRM history
+ * (since 13 Oct 2026 in the founder's words of that day, the long form,
+ * once on this page: our team built Skymark a CRM, building it later
+ * helped us build Xale, and Skymark moved onto Xale in March 2026, as
+ * xale.in's story of the move tells it; never that Skymark's CRM is what
+ * Xale came from). The CRM step names Xale first and links xale.in's study
+ * abroad template. The FAQ on moving leads closes with xale.in's own guide
+ * to choosing. Every xale.in address here is in that folder's xale-urls.txt,
+ * one link a target. The title, H1, H2s, slug and `updated` did not change.
+ *
  * Gate (src/lib/gates.ts segmentIndexable): Skymark and Clarix are the two
  * published client case studies tagged `study-abroad-consultancies`; Xale
  * is product proof only and never counts. Day 90 (`gate.day90`): a third
@@ -139,9 +151,12 @@ export const studyAbroadConsultancies: IndustrySegment = {
           service: "video-production",
         },
         {
+          // Xale platform release (docs/research/xale-platform-2026-10-12: plan.md 2.2 rule 2, narrative.md 3.7, links.md
+          // "Industries"): Xale first. Study abroad is sold on xale.in itself, so the step never says "a CRM built on Xale"
           title: "A counselling CRM",
-          body: "Every enquiry in one place with an owner and a next step, and one record per student with a track for each university application.",
+          body: "Every enquiry in one place with an owner and a next step, in Xale or the CRM you already use, and one record per student with a track for each university application.",
           service: "crm-development",
+          link: { text: "Xale", href: "https://www.xale.in/industries/study-abroad" },
         },
       ],
     },
@@ -197,8 +212,11 @@ export const studyAbroadConsultancies: IndustrySegment = {
     {
       caseStudy: "skymark-education",
       eyebrow: "Study abroad",
-      // the CRM history in the founder's EQ-2 wording (8 Oct 2026); the conclave pieces as the case study lists them
-      body: "Skymark Education is a study abroad consultancy with six offices across Kerala, from Trivandrum to Kannur. We make its video and social media creatives, more than 60 videos a month, and run its Meta ads, with over ₹15 lakh of Meta ad spend behind them, as our team reports. We made the promo reel and an event film for its Abroad Edu Conclave, and designed skymark.in. Skymark first ran on a CRM our team built for it, which then evolved into Xale, as our team reports.",
+      // the CRM history in the founder's words of 13 Oct 2026, the long form (they replace the origin line of 12 Oct
+      // and the EQ-2 wording of 8 Oct): what our team built and what it taught us is founder-reported; the move onto
+      // Xale in March 2026 is xale.in's own account (its customer story of Skymark, read 13 Oct 2026). The conclave
+      // pieces as the case study lists them
+      body: "Skymark Education is a study abroad consultancy with six offices across Kerala, from Trivandrum to Kannur. We make its video and social media creatives, more than 60 videos a month, and run its Meta ads, with over ₹15 lakh of Meta ad spend behind them, as our team reports. We made the promo reel and an event film for its Abroad Edu Conclave, and designed skymark.in. Our team built a CRM for Skymark Education (reported by our team). Building it for a large consultancy gave us the research, the product thinking and the automation know-how that later helped us build a bigger product, Xale. Skymark moved onto Xale in March 2026, as xale.in's story of the move tells it.",
       stats: [
         { value: "60+", label: "video creatives a month", source: "Reported by our team, Sep 2026" },
         // no period: the founder gave none
@@ -224,9 +242,10 @@ export const studyAbroadConsultancies: IndustrySegment = {
       links: [{ text: "Read the Clarix Education case study", href: "/case-studies/clarix" }],
     },
   ],
-  // Xale's figures in the fixed wording (FOUNDER-CHECKLIST R15-28); "best study abroad industry crm" is a verified row (2 Oct 2026)
+  // Xale's figures as xale.in's fact sheet states them (https://www.xale.in/xale-facts, read 12 Oct 2026), with that
+  // page's own date; "best study abroad industry crm" is a verified row (2 Oct 2026)
   xale: {
-    text: "Skymark runs on Xale today, and Clarix's team works its leads in it, as reported by Xale. Xale is the CRM built by the team behind Marketlube: 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026). On Google, searched from Kerala on 2 October 2026, xale.in was on the first page for “best study abroad industry crm” (our screenshot).",
+    text: "Skymark runs on Xale today, and Clarix's team works its leads in it, as reported by Xale. Xale is the CRM built by the team behind Marketlube: 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Xale's platform figures, September 2026). On Google, searched from Kerala on 2 October 2026, xale.in was on the first page for “best study abroad industry crm” (our screenshot).",
     links: [{ text: "Read the Xale case study", href: "/case-studies/xale" }],
   },
   faqTitle: "Questions consultancies ask us",
@@ -254,9 +273,12 @@ export const studyAbroadConsultancies: IndustrySegment = {
       link: { text: "its case study", href: "/case-studies/clarix" },
     },
     {
+      // Xale platform release (links.md "Industries"): the closing sentence and its link to xale.in's own guide
+      // ("How to Choose a Study Abroad CRM: 10-Step Guide", read 12 Oct 2026)
       question: "Do we have to move our leads to Xale?",
       answer:
-        "No. Xale is the CRM built by the team behind Marketlube, and Skymark and Clarix both work in it, but we can connect your ads and forms to the CRM you already use and report from there.",
+        "No. Xale is the CRM built by the team behind Marketlube, and Skymark and Clarix both work in it, but we can connect your ads and forms to the CRM you already use and report from there. If you are still choosing one, Xale's ten-step guide shows what to test before you sign.",
+      link: { text: "Xale's ten-step guide", href: "https://www.xale.in/how-to-choose-a-study-abroad-crm" },
     },
     {
       // the coaching guidelines bind anyone engaged in coaching, whatever its size (fact check, 8 Oct 2026, 22:00 IST)

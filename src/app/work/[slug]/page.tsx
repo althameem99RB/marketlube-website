@@ -24,6 +24,7 @@ import { MockSheet } from "@/components/art/mock/MockStyles";
 import { NameBlock } from "@/components/art/NameBlock";
 import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";
+import { LinkedText } from "@/components/ui/LinkedText";
 import fold from "@/components/case-studies/case.module.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CaseHero, MetaLinks, type CoverMode } from "@/app/work/_components/CaseHero";
@@ -366,7 +367,10 @@ export default async function ProjectPage({ params }: Params) {
               {project.approach.map((step) => (
                 <li key={step.title} className="grid gap-2 border-b border-line py-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-8 md:py-8">
                   <h3 className="text-[1.1875rem] font-medium leading-snug tracking-[-0.015em] text-fg">{step.title}</h3>
-                  <p className="text-fg-2">{step.body}</p>
+                  {/* a step may carry one in-body link (Step.link; another site opens in a new tab) */}
+                  <p className="text-fg-2">
+                    <LinkedText text={step.body} link={step.link} />
+                  </p>
                 </li>
               ))}
             </ol>

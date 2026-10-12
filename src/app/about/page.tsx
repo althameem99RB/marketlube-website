@@ -22,7 +22,7 @@ import { CTABand } from "@/components/sections/CTABand";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { C, INK } from "@/components/sections/places/markets";
-import { aboutStory, processSteps, timeline, values } from "@/content/company";
+import { aboutStory, aboutStoryLinks, processSteps, timeline, values } from "@/content/company";
 import { AUTHOR_KEYS, authors, site } from "@/content/site";
 import { projectsStat } from "@/content/stats";
 import { ORG_ID, SITE_URL, WEBSITE_ID, buildMetadata } from "@/lib/seo";
@@ -147,7 +147,7 @@ export default function AboutPage() {
       </PageHero>
 
       {/* 2 — Story + Marketlube's own numbers */}
-      <Story paragraphs={aboutStory} />
+      <Story paragraphs={aboutStory} links={aboutStoryLinks} />
 
       {/* 3 — Principles */}
       <Values values={values} />

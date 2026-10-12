@@ -2,6 +2,7 @@
 title: "DPDP Compliance Checklist for Leads and CRM Data"
 description: "A DPDP compliance checklist for leads and CRM data: what the Act and Rules require by May 2027, notices, requests, calls, WhatsApp, ad uploads and penalties."
 date: "2026-10-07"
+updated: "2026-10-12" # RELEASE_DAY (Xale platform release, post links): three examples from Xale (exports, call recording, the platform's safeguards), each linked to xale.in
 category: "crm-and-automation"
 tags: ["dpdp", "data-protection", "crm", "consent", "compliance", "india"]
 keyword: "dpdp compliance checklist"
@@ -66,11 +67,11 @@ The rights in sections 11 to 14 turn into CRM features:
 - **Grievances (section 13):** publish how people can complain and answer "within a reasonable period not exceeding ninety days" (Rule 14(3)). People must use your process before going to the Board.
 - **Who to ask (Rule 9):** publish the contact details of a person who can answer questions about your processing, and include them in every reply to a rights request.
 
-In practice: one place to search a person across leads, deals, chats and recordings; a logged erasure action; role-based access so not everyone can export everything; and an audit trail. Our post on [building a CRM that scales](/blog/scalable-crm-lessons-xale) covers role-based access and audit logs in more depth.
+In practice: one place to search a person across leads, deals, chats and recordings; a logged erasure action; role-based access so not everyone can export everything; and an audit trail. Xale, the CRM built by the team behind Marketlube, makes exporting leads a permission set for each role and keeps phone numbers out of exports for staff other than admins, as [xale.in describes it](https://www.xale.in/role-based-access-control-crm). Our post on [building a CRM that scales](/blog/scalable-crm-lessons-xale) covers role-based access and audit logs in more depth.
 
 ## What about call recordings, WhatsApp chats and audience uploads to Meta and Google?
 
-**Call recordings** are personal data with unusually rich content. Tell callers at the start that the call is recorded and why, limit playback by role, and set a retention period. Under section 8(7), data must be erased once the purpose is no longer served, unless the law requires otherwise. In the Gulf, take local legal advice before recording calls at all.
+**Call recordings** are personal data with unusually rich content. Tell callers at the start that the call is recorded and why, limit playback by role, and set a retention period. In Xale, [call logging and recording](https://www.xale.in/crm-with-call-recording) stay off for every role until an admin switches them on, as xale.in describes it. Under section 8(7), data must be erased once the purpose is no longer served, unless the law requires otherwise. In the Gulf, take local legal advice before recording calls at all.
 
 **WhatsApp chats** carry their own rules. The [WhatsApp Business Messaging Policy](https://whatsappbusiness.com/policy/) (updated 23 September 2026) lets you message only people who gave you their number and opt-in permission, requires you to honour opt-outs made on or off WhatsApp, and bans asking for full card, bank account or ID numbers in chat. If an [AI assistant](/services/ai-automation) handles the first reply, the notice applies to it too; our guide to [WhatsApp AI chatbots](/blog/whatsapp-ai-chatbot-business) covers consent inside chats, and the [WhatsApp CRM guide](/blog/whatsapp-crm-guide) covers broadcasts and the UAE's telemarketing rules.
 
@@ -91,7 +92,7 @@ Cold-calling a bought list from staff mobiles is exactly what these rules target
 
 ## What counts as reasonable security, what is a breach, and what are the penalties?
 
-Rule 6 lists the minimum safeguards: encryption, masking or tokens for personal data; access controls; logs and monitoring to detect unauthorised access, kept for a year; backups so work can continue after an incident; security clauses in contracts with processors; and organisational measures that make it all stick. The business stays responsible for what its vendors do on its behalf (section 8(1)). If your CRM, WhatsApp provider or call-tracking tool is custom or self-hosted, these become build requirements, which is where [custom software development](/services/custom-software-development) has to plan them from the first sprint.
+Rule 6 lists the minimum safeguards: encryption, masking or tokens for personal data; access controls; logs and monitoring to detect unauthorised access, kept for a year; backups so work can continue after an incident; security clauses in contracts with processors; and organisational measures that make it all stick. The business stays responsible for what its vendors do on its behalf (section 8(1)). If your CRM, WhatsApp provider or call-tracking tool is custom or self-hosted, these become build requirements, which is where [custom software development](/services/custom-software-development) has to plan them from the first sprint. The CRMs we set up run on Xale (reported by our team), and [xale.in's platform page](https://www.xale.in/platform) publishes its access controls, hourly backups and admin log.
 
 A personal data breach is "any unauthorised processing of personal data or accidental disclosure, acquisition, sharing, use, alteration, destruction or loss of access" that compromises its confidentiality, integrity or availability. A leaked lead export, a salesperson leaving with a downloaded list or a misconfigured shared drive can all count. Rule 7 then requires you to tell each affected person "without delay", and to tell the Board without delay and send it a detailed report "within seventy-two hours of becoming aware of the breach".
 
@@ -159,3 +160,7 @@ Only if the government notifies you as a significant data fiduciary. Every busin
 ## What to do next
 
 Take one recent lead and trace where its data went: the form, the CRM, WhatsApp, the call recording, any export and any ad upload. Each stop is a row in the checklist above. If your CRM can't answer "who has this person's data, and why?", that is the first fix. If you want help building those answers into the system, [tell us how your leads flow today](/contact); for the legal reading of your own case, involve a lawyer before May 2027.
+
+## Changelog
+
+- 2026-10-12: Added three examples from Xale, the CRM built by the team behind Marketlube, each linked to the xale.in page that describes it: exports as a per-role permission, call recording off until an admin switches it on, and the platform's published access controls, backups and admin log (the CRMs we set up run on it, reported by our team). The link to xale.in's platform page now sits on the words that name that page.

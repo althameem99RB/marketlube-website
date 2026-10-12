@@ -2,6 +2,7 @@
 title: "SaaS Explainer Video Examples: 10 We Made for Xale"
 description: "SaaS explainer video examples: ten short motion videos we made for Xale CRM, broken down by hook, length, format and the one job each video does."
 date: "2026-10-07"
+updated: "2026-10-12" # RELEASE_DAY (Xale platform release, post links): xale.in linked where the breakdown names the product, its AI, its call reports and its features; Xale's figures as xale.in publishes them on 12 Oct 2026
 category: "social-and-video"
 tags: ["saas-explainer-video", "explainer-video", "product-video", "motion-graphics", "product-tour", "xale"]
 keyword: "saas explainer video examples"
@@ -13,7 +14,7 @@ industries: ["education"]
 
 > **Quick answer:** The SaaS explainer videos that work are short, show the real product and give each video one job. Nine of the ten we made for Xale CRM run 15 to 33 seconds, open on the buyer's situation or a number, show one feature fixing it in the product's own interface and end on one step: booking a demo. The tenth is a one-minute product tour for buyers who already know the problem.
 
-We make SaaS explainer videos, so read this as a breakdown of our own work, not a neutral survey. All ten are short motion videos built around the product's own interface, and [the ten videos we made for Xale CRM](/services/saas-explainer-videos#videos) play in full, with sound, on our service page. Xale is a CRM for study abroad consultancies, colleges and academies, built by the team behind Marketlube and made by Xale Private Limited in Kozhikode, with 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026). So we are not neutral about the product either.
+We make SaaS explainer videos, so read this as a breakdown of our own work, not a neutral survey. All ten are short motion videos built around the product's own interface, and [the ten videos we made for Xale CRM](/services/saas-explainer-videos#videos) play in full, with sound, on our service page. [Xale](https://www.xale.in) is a CRM for study abroad consultancies, colleges and academies, built by the team behind Marketlube and made by Xale Private Limited in Kozhikode. It reports 10,000+ new leads captured every month and 150+ user seats in its largest single workspace ([Xale's platform figures](https://www.xale.in/xale-facts), September 2026). So we are not neutral about the product either.
 
 Below, each video is taken apart: the line it opens on, its length, its beats with timestamps and the job it was made to do. Lengths are measured from the files; beat times come from frames sampled once a second, so each is accurate to about a second. The names and numbers on screen are sample data, and any figure quoted inside a video is Xale's own.
 
@@ -85,11 +86,11 @@ Two details are worth copying. First, the situation is shown, not described: a r
 
 ## How do you show an AI feature on screen?
 
-AI features are the hardest to film, because a chat box with a paragraph of text tells the viewer nothing. The two AI films in the set treat the AI as the last step of a story about data the viewer already cares about.
+AI features are the hardest to film, because a chat box with a paragraph of text tells the viewer nothing. The two AI films in the set treat the AI as the last step of a story about data the viewer already cares about. The feature they show is on [Xale's AI page](https://www.xale.in/ai-crm).
 
 **06, "Numbers you can open" (15.0 seconds).** An overdue count climbs from 30 to 48: "Okay... which forty-eight?" At 4 seconds, "In Xale, just tap the number", and the list of overdue leads opens. At 6 seconds, "Or just ask Xale AI": a spoken question, "How many UK leads are overdue?", comes back as a bar chart, with a Malayalam and English switch on screen. The close, "Every number, one tap away", lands at 10 seconds.
 
-**09, "Call reports, then just ask Xale AI" (32.6 seconds).** The first eight seconds are an owner's questions: how many calls, how many connected, who made the most, and a team lead's WhatsApp promising the report by evening. From 8 seconds the call reports answer them: calls, connected calls, connect rate, talk time, the top caller and a recorded call. Only at 17 seconds does "Now, just ask" bring in Xale AI, which answers three questions in turn ("Who made the most calls this week?", "How many Canada leads are overdue?", "Compare branches this month"), each with a number or a short table, and Malayalam, English and Voice controls on screen.
+**09, "Call reports, then just ask Xale AI" (32.6 seconds).** The first eight seconds are an owner's questions: how many calls, how many connected, who made the most, and a team lead's WhatsApp promising the report by evening. From 8 seconds [Xale's call reports](https://www.xale.in/crm-with-call-recording) answer them: calls, connected calls, connect rate, talk time, the top caller and a recorded call. Only at 17 seconds does "Now, just ask" bring in Xale AI, which answers three questions in turn ("Who made the most calls this week?", "How many Canada leads are overdue?", "Compare branches this month"), each with a number or a short table, and Malayalam, English and Voice controls on screen.
 
 What carries over to any AI product:
 
@@ -102,7 +103,7 @@ What AI inside a CRM can and can't do is a subject of its own, which our guide t
 
 ## When does a product tour beat a short explainer?
 
-**10, "Xale product tour" (58.5 seconds).** It opens like the others, on a problem ("Every missed follow-up is a lost student") and a one-line introduction ("Meet Xale. The CRM built for study abroad teams."). From 7 to 48 seconds it walks through ten labelled screens of the real app on demo data, about four seconds each: the dashboard, follow-ups, leads, the pipeline, role follow-ups, WhatsApp, automations, call analytics, team performance and reports. It closes on "One CRM. Built for how your consultancy works." and "Stop losing students to missed follow-ups."
+**10, "Xale product tour" (58.5 seconds).** It opens like the others, on a problem ("Every missed follow-up is a lost student") and a one-line introduction ("Meet Xale. The CRM built for study abroad teams."). From 7 to 48 seconds it walks through ten labelled screens of the real app on demo data, about four seconds each: the dashboard, follow-ups, leads, the pipeline, role follow-ups, WhatsApp, automations, call analytics, team performance and reports (the features themselves are on [Xale's features page](https://www.xale.in/features)). It closes on "One CRM. Built for how your consultancy works." and "Stop losing students to missed follow-ups."
 
 A tour wins when the viewer already knows the problem and is asking "what else does it do?": on the website, in a reply to someone who asked for a demo, or in a sales deck. It loses as a cold ad, because nothing in it is built to stop a stranger's scroll. The label on each screen does the work a voice-over can't keep up with at four seconds a screen.
 
@@ -147,3 +148,7 @@ A voice-over helps where sound is on, such as YouTube, websites and WhatsApp, bu
 ## What to do next
 
 Pick the one job your next video has to do, write its first line as your buyer's problem, and choose the single screen that proves the fix. If you'd like a team to make them, the ten Xale videos are the standard we work to, and a pack of three starts at ₹10,000 (from AED 400 in the UAE and GCC), with the length, formats and rounds of changes agreed in the brief. Want three like these? See [SaaS explainer videos](/services/saas-explainer-videos), or read how Xale itself was built and grown in the [Xale case study](/case-studies/xale).
+
+## Changelog
+
+- 2026-10-12: Linked xale.in where the breakdown names the product and the features on screen: its home page, its AI page, its call recording and reports page, and its features page. Xale's figures now read as xale.in publishes them today (its fact sheet, read 12 October 2026): 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Platform figures, September 2026). The older user and lead totals are gone, because xale.in no longer publishes them.

@@ -44,8 +44,8 @@ export function SaasVideoShowcase({ id = "videos", priceLine }: { id?: string; p
         <div className="lg:col-span-6">
           <p className="max-w-[56ch] text-pretty text-lead text-fg-2">
             Ten we made for Xale CRM, the AI-powered CRM for study abroad teams built by the team behind
-            Marketlube: 1,000+ users and 5 lakh+ leads (Xale&apos;s own figures, October 2026). Tap any video to
-            watch it in full, with sound.
+            Marketlube: 10,000+ new leads captured every month and 150+ user seats in its largest single workspace
+            (Xale&apos;s platform figures, September 2026). Tap any video to watch it in full, with sound.
           </p>
           {priceLine ? <p className="mt-3 text-[0.9375rem] font-medium text-fg">{priceLine}</p> : null}
         </div>

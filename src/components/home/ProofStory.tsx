@@ -1,5 +1,8 @@
 /**
- * Home · "From the house of Marketlube" — proof, not promises.
+ * Home · "Built by our team" — proof, not promises. (The heading was
+ * "From the house of Marketlube." until 12 Oct 2026: its first card is Xale
+ * CRM, a product of a separate company, Xale Private Limited, so the heading
+ * says who built the work and never whose house it is.)
  * Two products built by the team behind Marketlube (Xale CRM, ReelsBuddy)
  * as big pairs: the real screen beside a flat colour tile carrying the
  * big-type proof (a checked ranking or a dashboard count, with its source).
@@ -40,6 +43,13 @@
  * and the rail's progress bar (SwipeRailControls, phones only).
  * Honesty: checked, verified (seen on Google, with a dated screenshot in the
  * case study) and reported rankings are labelled (content/case-studies).
+ *
+ * Xale as the platform (12 Oct 2026, docs/research/xale-platform-2026-10-12/
+ * links.md "Home"): the Xale tile's picture is xale.in's own home page, so a
+ * small "xale.in" chip on that picture links the site itself, in a new tab.
+ * It is a second link beside the card's link to the case study, never inside
+ * it: a sibling laid over the picture's lower left corner, so the card keeps
+ * its height at every width.
  */
 import Image from "next/image";
 import Link from "@/components/ui/IntentLink";
@@ -56,6 +66,7 @@ import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { realStores, type RealStore } from "@/content/showcase/ecommerce";
 import { captureFor, orderSlides, pageCapture, siteProps, type ClientSite } from "@/lib/work-slides";
 import { cn } from "@/lib/cn";
+import { XALE_HOME, outsideLinkProps } from "@/lib/xale-links";
 import s from "./ProofStory.module.css";
 import sc from "@/components/showcase/showcase.module.css";
 
@@ -81,6 +92,15 @@ const STORE_SIZES_WIDE: [string, string, string] = [
 const ITEM = "flex w-[calc(100%-4.75rem)] shrink-0 snap-start sm:w-[calc(55%-1rem)] md:w-auto";
 /** The picture row: 12 rem on phones (14 rem before the compact cards), then as before */
 const PIC_H = "h-48 sm:h-[clamp(14rem,21vw,20rem)]";
+/**
+ * The top of a chip laid over the picture's lower left corner (the Xale tile's "xale.in" link): the picture row's
+ * height (PIC_H, keep the two in step: 12 rem on phones, so 10 rem here) less the chip's own 1.5 rem and a 0.5 rem inset
+ */
+const PIC_CHIP_TOP = "top-40 sm:top-[calc(clamp(14rem,21vw,20rem)_-_2rem)]";
+/** The site a house card's picture shows, when the card links it as well as its case study: the chip's words and its address */
+const HOUSE_SITE: Partial<Record<CaseStudySlug, { text: string; href: string }>> = {
+  xale: { text: "xale.in", href: XALE_HOME },
+};
 /** The card's line: two lines on phones (the rest stays in the HTML), in full from sm */
 const LINE =
   "block text-pretty text-[0.875rem] leading-normal text-fg-2 max-sm:line-clamp-2 sm:text-[0.9375rem] sm:leading-relaxed";
@@ -180,12 +200,12 @@ export function ProofStory() {
           id="proof-story-title"
           className={cn(s.rise, "max-w-[12ch] text-balance text-display-l text-fg lg:col-span-7")}
         >
-          From the house of Marketlube.
+          Built by our team.
         </h2>
         <div className={cn(s.rise, "lg:col-span-5")} style={i(1)}>
           <p className="max-w-[46ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-2 sm:text-[1.0625rem]">
-            Our team builds and grows products of its own, then does the same for clients. The proof is right
-            here: real screens, and searches you can check.
+            Our team builds and grows products, then does the same for clients. The proof is right here: real
+            screens, and searches you can check.
           </p>
           <div className="mt-3 flex items-center justify-between gap-4">
             <Link
@@ -218,8 +238,9 @@ export function ProofStory() {
           )}
         >
           {house.map((p, n) => (
-            <li key={p.slug} className={cn(ITEM, "md:col-span-3")}>
+            <li key={p.slug} className={cn(ITEM, "relative md:col-span-3")}>
               <House p={p} n={n} site={houseLive.get(p.slug)} />
+              {HOUSE_SITE[p.slug] && <SiteChip n={n} {...HOUSE_SITE[p.slug]!} />}
             </li>
           ))}
           <li className="border-t border-line pt-7 max-md:hidden md:col-span-6 md:mt-16">
@@ -304,6 +325,31 @@ function Claims({ p }: { p: HomeProofItem }) {
       {p.verified && p.reported ? " " : null}
       {p.reported}
     </>
+  );
+}
+
+/**
+ * The link to the site a house card's picture shows ("xale.in ↗"), over the picture's lower left corner: the card's
+ * sibling (a link is never inside a link), rising with it. A flat ink chip, as the work tiles' caption chips; its
+ * ::after makes the target 44 px without growing the chip.
+ */
+function SiteChip({ text, href, n }: { text: string; href: string; n: number }) {
+  return (
+    <a
+      href={href}
+      {...outsideLinkProps(href)}
+      className={cn(
+        s.rise,
+        PIC_CHIP_TOP,
+        "absolute left-2 z-[5] inline-flex h-6 items-center gap-1 rounded-[4px] bg-[#0b0d12]/90 px-2 text-[0.6875rem] font-medium leading-none text-white",
+        "underline decoration-white/40 underline-offset-2 hover:decoration-white after:absolute after:-inset-2.5 after:content-['']",
+      )}
+      style={i(n)}
+    >
+      {text}
+      <span aria-hidden>↗</span>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }
 

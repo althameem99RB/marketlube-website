@@ -186,7 +186,7 @@ Lintora is the construction ERP in our proposal. These parts are in its core bui
 - **Client portal:** the client sees contract value, approved changes, billed, paid and the next amount due, and gets each approved bill on WhatsApp with the PDF.
 - **Gulf VAT (core):** VAT tax invoices in your company's own currency for the UAE, Saudi Arabia, Oman and Bahrain, each invoice and receipt in Arabic and English, and dinars to three decimals. Arabic screens are an add-on. Linking Lintora to your accredited e-invoicing provider in the UAE, or your Fatoora solution in Saudi Arabia, is quoted.
 
-No construction company runs Lintora yet: the design, the scope and the price are ready.
+No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.
 
 ## Common questions
 

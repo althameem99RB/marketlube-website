@@ -2,6 +2,7 @@
 title: "Education Marketing Calendar for Kerala's 2027 Admissions"
 description: "An education marketing calendar for Kerala's 2027 admissions: the official exam and result dates, what to run each month, and why early enquiries cost less."
 date: "2026-10-07"
+# 12 Oct 2026 (Xale platform release): VONA's line names and links Xale, and the budget rule links Xale's Meta lead ads page (two link sentences: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["education", "admissions", "calendar", "kerala", "meta-ads"]
 keyword: "education marketing calendar"
@@ -96,7 +97,7 @@ Because in our own data, enquiries cost more from February to May. In one admiss
 
 Part of the gap is creative, since different ads ran in different months, and June's launches cost less than May's. The cost of reach moved too: on the lead ads, a thousand impressions cost ₹85 for February launches, ₹163 for March, ₹209 for April and ₹185 for May. February's lead-form ads, at ₹120 an enquiry (₹132 counting the February lead-form ads that brought none), sit below both published ranges for education leads on Meta in our [cost per lead guide](/blog/cost-per-lead-benchmarks-india-uae) (₹150 to ₹400 and ₹200 to ₹600, both 2025).
 
-A late start can still work, but only with a sharp offer. [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Kozhikode, ran a 45-day Meta sprint with us from mid-July to the end of August 2026, after the main rush. It led with GCC placements for students who enrol, on screen in the first seven seconds, and every enquiry went into Xale. Our team reports 50+ admissions on ₹1.5 lakh of ad spend. The offer did the work the calendar couldn't.
+A late start can still work, but only with a sharp offer. [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Kozhikode, ran a 45-day Meta sprint with us from mid-July to the end of August 2026, after the main rush. It led with GCC placements for students who enrol, on screen in the first seven seconds, and every enquiry went into [Xale](https://www.xale.in/industries/academy), the CRM built by the team behind Marketlube. Our team reports 50+ admissions on ₹1.5 lakh of ad spend. The offer did the work the calendar couldn't.
 
 ## How should the budget move across the year?
 
@@ -109,7 +110,7 @@ Spend follows the families, but it should start before them. A planning split fo
 | May to July | 35 to 40% | Results-day and allotment campaigns, search on course and place, retargeting the audiences built earlier |
 | August and September | About 5% | Last seats, spot admissions and keeping the audience warm for next year |
 
-Two rules sit on top of the split. Hold back about a tenth of the May to July money for whichever course is filling slowest in the last three weeks. And move money between months by cost per admission, not by cost per enquiry: a cheap enquiry in February is only cheap if it becomes a student, which is why every enquiry should reach the CRM tagged with the campaign and month it came from. Our [90-day plan](/blog/education-admission-marketing-kerala) has the CRM stages that make that measurable.
+Two rules sit on top of the split. Hold back about a tenth of the May to July money for whichever course is filling slowest in the last three weeks. And move money between months by cost per admission, not by cost per enquiry: a cheap enquiry in February is only cheap if it becomes a student, which is why every enquiry should reach the CRM tagged with the campaign and month it came from. Xale attaches the campaign and form to each Meta lead as it arrives and turns daily ad spend into cost per lead, as [xale.in describes it](https://www.xale.in/meta-lead-ads-crm). Our [90-day plan](/blog/education-admission-marketing-kerala) has the CRM stages that make that measurable.
 
 ## What changed in 2026 that affects the 2027 plan?
 

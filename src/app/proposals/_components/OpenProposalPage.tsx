@@ -1,6 +1,7 @@
 /**
  * An open proposal's page (11 Oct 2026; the dental build manifest §6.B, plan
- * §5.4): a ready design offered to any buyer of a kind, priced "from" by
+ * §5.4): a ready product on the Xale platform (reported by our team; none
+ * has a customer yet) offered to any buyer of a kind, priced "from" by
  * src/content/prices.ts. Rendered by the proposal's own route folder (Odanta:
  * src/app/proposals/dental-clinic-management-software/page.tsx), which
  * passes its own kit, so no other proposal's screens, CSS or fonts load on

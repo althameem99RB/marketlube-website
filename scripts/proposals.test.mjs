@@ -19,6 +19,19 @@
  * blocks' headings and anchors, sections D and E, the jump row, the walk-through, the FAQ links), held for every
  * proposal that fills one, and the two lint warnings (proposal-reach and screen-heading), each proven to bite. Each
  * product's own pinned strings sit in its own block below.
+ *
+ * Xale as the platform (12 Oct 2026; docs/research/xale-platform-2026-10-12/plan.md 2.2, 2.3 and 4.8; narrative.md 3.6,
+ * 3.11 and section 6; links.md), in its own block after release 1's shared part: what each product is said to be (a
+ * ready product on the Xale platform, "reported by our team", that no customer runs yet), section E's two columns
+ * (what the platform already has; the product's own modules and what a build adds), ownership without a source-code
+ * promise, the founder's two ways to pay without a figure, the origin line, and the links to xale.in each page may
+ * carry. Each product's block below pins its own new strings; no title, H1, description, anchor or price changed.
+ *
+ * The founder's decisions of 13 Oct 2026 (the last block): hosting and security (the Xale platform is hosted on Amazon
+ * Web Services, "reported by our team" on its first use on a page; no region, no city, no promise of uptime; hosting
+ * inside a country is arranged for a build and confirmed in the quote, and none is set up yet), the Skymark origin
+ * line in his words (never "became Xale"), and the price (the per-user figure is withdrawn: no product page and no
+ * line of the hub prints a price for each user, and the hub says enterprise pricing is on request).
  *   node scripts/proposals.test.mjs
  *   node --experimental-strip-types --test scripts/proposals.test.mjs
  * (On a Node that doesn't strip types by default, the first form runs itself again with the flag.)
@@ -322,7 +335,7 @@ const BLINT = await import("./lib/buyer-lint.mjs");
 /** No rank word in a title or a heading (plan section 6): whole words, so "stop" and "laptop" pass */
 const RANK_WORDS = /\b(?:best|top|leading|award-winning)\b|#1|\bNo\. ?1\b/i;
 
-test("release 1, the hub: its title, description and H1 in the plan's exact words (55, absolute; 160), and the four designs it names", () => {
+test("release 1, the hub: its title and description in the plan's exact words (55, absolute; 160), its H1 (the lighter line as the Xale platform release set it), and the four designs it names", () => {
   assert.equal(HUB.HUB_TITLE, "Software We Design and Build: Screens, Scope and Prices");
   assert.equal(HUB.HUB_TITLE.length, 55);
   assert.ok(HUB.HUB_TITLE.length + " | Marketlube".length > 60, "55 characters: the suffix would pass 60, so the title is absolute");
@@ -331,7 +344,9 @@ test("release 1, the hub: its title, description and H1 in the plan's exact word
     "Four software designs from Marketlube, built to order: construction ERP, dental clinic, pet care and school transport. See the screens, scope and price of each.",
   );
   assert.equal(HUB.HUB_DESCRIPTION.length, 160);
-  assert.equal(`${HUB.HUB_H1} ${HUB.hubKicker(F.countWord(R.proposals.length))}`, "Software we design and build: four ready designs, each with its screens, scope and price");
+  // the H1's big line is the plan's; its lighter line was "four ready designs, ..." until the founder's decision of
+  // 12 Oct 2026 that the four are ready products on the Xale platform (hub-copy.ts says why)
+  assert.equal(`${HUB.HUB_H1} ${HUB.hubKicker(F.countWord(R.proposals.length))}`, "Software we design and build: four ready products on the Xale platform, each with its screens, scope and price");
   // the description names four trades: it is true only while the registry holds exactly these four designs
   assert.deepEqual(R.proposals.map((p) => p.slug).sort(), [CONSTRUCTION, DENTAL, PETS, SLUG].sort(), "a fifth design means a new description for the hub");
   for (const s of [HUB.HUB_TITLE, HUB.HUB_DESCRIPTION, HUB.HUB_H1, HUB.hubKicker("four")]) {
@@ -451,20 +466,29 @@ test("release 1, section D (fit): three to five situations, real screens, the ot
   }
 });
 
-test("release 1, section E (builder): built before with where to check, new for you, the checks; links sit on the words they name", () => {
+test("release 1, section E (builder): on the platform already with where to check, set up and added for you, the checks; links sit on the words they name", () => {
   for (const p of R.proposals.filter(R.isOpenProposal)) {
     const b = p.builder;
     if (!b) continue;
     const at = p.slug;
-    assert.ok(b.builtBefore.length >= 3, `${at}: ${b.builtBefore.length} "built before" rows`);
+    assert.ok(b.builtBefore.length >= 3, `${at}: ${b.builtBefore.length} "on the platform already" rows`);
     assert.equal(new Set(b.builtBefore.map((r) => r.part)).size, b.builtBefore.length, `${at}: a part twice`);
     for (const r of b.builtBefore) {
-      assert.ok(/\S/.test(r.part) && /\S/.test(r.built), `${at}: an empty "built before" row`);
-      assert.match(r.built, /Xale|ReelsBuddy|ZAJEL/, `${at}: "${r.built}" names none of the work it rests on`);
+      assert.ok(/\S/.test(r.part) && /\S/.test(r.built), `${at}: an empty "on the platform already" row`);
+      // the Xale platform release: the left column is what the platform has, so every row is Xale's. Our team's other
+      // work (ReelsBuddy's ERP, ZAJEL) is never called the platform
+      assert.match(r.built, /Xale/, `${at}: "${r.built}" does not name Xale`);
+      assert.doesNotMatch(r.built, /ReelsBuddy|ZAJEL/i, `${at}: "${r.built}" puts our team's other work under "On the platform already"`);
+      assert.ok(r.check?.length, `${at}: "${r.part}" has no place to check it`);
       for (const l of r.check ?? [])
-        assert.match(l.href, /^(?:\/case-studies\/[a-z0-9-]+|\/services\/[a-z0-9-]+|https:\/\/(?:www\.)?xale\.in(?:\/[a-z0-9-]*)?)$/, `${at}: "${l.label}" → ${l.href} (a case study, a service page or xale.in)`);
+        assert.match(l.href, /^(?:\/case-studies\/[a-z0-9-]+|\/services\/[a-z0-9-]+|https:\/\/www\.xale\.in(?:\/[a-z0-9-]*)?)$/, `${at}: "${l.label}" → ${l.href} (a case study, a service page or xale.in, as its sitemap writes it)`);
     }
-    assert.ok(b.newForYou.length >= 3 && b.newForYou.every((x) => /\S/.test(x)), `${at}: "new for you" says what we have never built`);
+    assert.ok(b.newForYou.length >= 3 && b.newForYou.every((x) => /\S/.test(x)), `${at}: "set up and added for you" has the product's own modules and what a build adds`);
+    // the first line names the product's own modules and says no customer runs them; none of the lines says a part is
+    // not built, or that we have never built one (the Xale platform release: plan 2.2, the products)
+    assert.match(b.newForYou[0], new RegExp(`^${p.productName}'s own modules, (?:set up|shaped) on the platform around your `), `${at}: "${b.newForYou[0]}"`);
+    assert.match(b.newForYou[0], /No [a-z ]+ runs them yet/, `${at}: the first line keeps the status`);
+    assert.ok(b.newForYou.some((x) => /^Added on top of the platform /.test(x)), `${at}: a line says what is added on top of the platform`);
     assert.ok(b.checks.length >= 3, `${at}: ${b.checks.length} checks`);
     for (const c of b.checks) {
       // the page throws at build time when a link's words are not in its sentence; so does this
@@ -679,27 +703,62 @@ test("Odanta, release 1: sections D and E, the jump row, the walk-through, where
   const page = dentalStrings().map(([, s]) => s).join(" ");
   assert.doesNotMatch(page, /Aumy|D-Dental|Densmart|DentiSoft|Dentobees|Dentomate|Dentospire|MolarPlus/i);
 
-  // E: what we built before, in the published words, and what is new for us
+  // E, as the Xale platform release tells it: what the platform already has, in the published words, then Odanta's own
+  // modules and what a build adds on top
   const b = dental.builder;
   assert.ok(b, "section E is filled");
   assert.equal(b.builtBefore.length, 7);
-  assert.match(b.lead, /^None of this is dental software\./);
+  // the lead is the deck's paragraph (narrative 3.6), with Odanta's own go-live line, then whose software it rests on
+  assert.ok(
+    b.lead.startsWith(
+      "Odanta is a ready product on the Xale platform (reported by our team): the clinic's calendar, billing, stock, reminders and patient app configured on the same workspaces, roles, automations and AI that run Xale CRM, by the team that built Xale CRM and the ERP ReelsBuddy runs on. That is why it goes live within 6 weeks. No clinic runs it yet.",
+    ),
+    b.lead,
+  );
   assert.match(b.lead, /Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube\./);
-  assert.match(b.lead, /ReelsBuddy is a Marketlube company\./);
-  // ZAJEL: designed, development supported, never "built" (CONSENT-REGISTER, section 1)
-  const zajel = b.builtBefore.filter((r) => /ZAJEL/.test(r.built));
-  assert.equal(zajel.length, 1);
-  assert.match(zajel[0].built, /For ZAJEL, a courier in Dubai, we designed the customs portal and the app and supported their development\./);
+  assert.match(b.lead, /ReelsBuddy is a Marketlube company\.$/);
+  assert.deepEqual(
+    b.builtBefore.map((r) => r.part),
+    [
+      "A workspace for your clinic alone",
+      "Roles: who sees what",
+      "Follow-ups, a list for each role",
+      "Reminders as rules, with a run log",
+      "A login for your patients",
+      "Ask Odanta, the AI assistant (an add-on)",
+      "Odanta Voice, the AI receptionist (an add-on)",
+    ],
+  );
+  assert.equal(b.builtBefore[0].built, "The Xale platform keeps each workspace to itself, with backups and exports, as xale.in describes it.");
+  assert.deepEqual(b.builtBefore[0].check, [{ label: "the Xale platform", href: "https://www.xale.in/platform" }]);
+  // every row on the left is a sentence Tailora's or Lintora's page prints too, so each is marked for the family lint
+  assert.ok(b.builtBefore.every((r) => r.reused), "each left row is `reused`");
+  // ZAJEL is our team's other work, never the platform: no line in section E, and its card keeps the approved words
+  // (designed, development supported, never "built": CONSENT-REGISTER, section 1)
+  assert.equal(b.builtBefore.filter((r) => /ZAJEL/i.test(r.built)).length, 0);
+  assert.doesNotMatch(JSON.stringify([b.lead, b.builtBefore, b.newForYou]), /zajel/i);
+  assert.match(dental.work.find((w) => w.name === "ZAJEL").what, /We designed the portal its clients use for customs documents with Dubai Customs, and supported its development\./);
   assert.doesNotMatch(JSON.stringify(b), /built (?:the|its|ZAJEL's) (?:customs )?(?:portal|app)/i);
-  for (const gap of [/We have no dental client/, /NABIDH, Malaffi, Riayati, NPHIES, eClaimLink or Shafafiya/, /Hosting inside the UAE or Saudi Arabia/, /Arabic/, /An AI call that a rule starts/, /The running system/])
-    assert.ok(b.newForYou.some((x) => gap.test(x)), `"new for you" says ${gap}`);
+  assert.deepEqual(b.checks[0].links.map((l) => l.href), [XALE_CHAPTER, "/case-studies/reelsbuddy", "/case-studies/zajel"]);
+  // the right column, line by line: the modules, the accounts our team built once, what a build adds, the rule-started call
+  assert.deepEqual(b.newForYou, [
+    "Odanta's own modules, set up on the platform around your clinic: the calendar, the tooth chart and treatment plans, billing and accounts, stock by batch and expiry date, and the patient app. No clinic runs them yet, and we have no dental client.",
+    "Bills and accounts: our team built accounts and auditing once, in ReelsBuddy's ERP. The invoicing we have built so far runs in India.",
+    "Added on top of the platform for your build, when you need them: a link to NABIDH, Malaffi, Riayati, NPHIES, eClaimLink or Shafafiya (we have connected to none yet), hosting inside the UAE or Saudi Arabia, Arabic screens and an Arabic voice.",
+    "An AI call that a rule starts, added on top for Odanta Voice. Xale's telecaller is a call a person starts on one student.",
+  ]);
   assert.equal(b.checks.length, 4, "the plan's fifth check waits on the founder (PS15): nothing about the advance is added");
+  assert.equal(b.checks[1].text, "Open the 10 sample screens on this page. They are samples with a made-up clinic, not a clinic's live system.");
   assert.doesNotMatch(JSON.stringify([fit, b, dental.faqs]), /refund|money back/i, "no refund term is invented");
-  // it replaced the \"Who builds it\" paragraph of \"In short\", and the FAQ's trust answer is one line and a link
+  // section E replaced the \"Who builds it\" paragraph of \"In short\"; \"In short\" names the platform once, in
+  // what Odanta is, and never who builds it
   assert.equal(dental.summary.length, 3);
-  assert.doesNotMatch(dental.summary.join(" "), /Xale|ReelsBuddy/);
+  assert.equal(dental.summary.join(" ").split("Xale").length - 1, 1, "\"In short\" names Xale once");
+  assert.ok(dental.summary[0].startsWith("Odanta is custom dental software: a ready product on the Xale platform, which we set up for your clinic."), dental.summary[0]);
+  assert.ok(dental.summary[0].endsWith("The platform runs today. Odanta's own modules are configured and added around how your clinic works before go-live, and no clinic runs it yet."), dental.summary[0]);
+  assert.doesNotMatch(dental.summary.join(" "), /ReelsBuddy|Xale CRM|^Who builds it/);
   const trust = dental.faqs.find((f) => /^Why trust a team/.test(f.q));
-  assert.deepEqual(trust.link, { label: "Who builds it: built before, and new for you", href: "#builder" });
+  assert.deepEqual(trust.link, { label: "Who builds it: on the platform already, and added for you", href: "#builder" });
   assert.equal(sentences(trust.a).length, 1, "one line");
 
   // F and L
@@ -742,7 +801,8 @@ test("Odanta, release 1: sections D and E, the jump row, the walk-through, where
 });
 
 test("Odanta: the honesty line (C4), word for word, and the open proposal's wording", () => {
-  assert.equal(dental.honesty, "No clinic runs Odanta yet. This is the system we would build for yours: the design, the scope and the price are ready.");
+  // the status sentence is C4's, unchanged; the second sentence is the Xale platform release's (what Odanta is, labelled)
+  assert.equal(dental.honesty, "No clinic runs Odanta yet. It is a ready product on the Xale platform (reported by our team), set up for your clinic.");
   for (const [at, s] of dentalStrings()) assert.doesNotMatch(s, /you asked for|in your words|in total|valid until/i, `${at}: "${s}"`);
   assert.equal(S.isoDay(dental.validUntil), P.REVIEW_ON, "validUntil is the price review day, printed \"Prices reviewed\"");
   assert.equal(S.isoDay(dental.date), "2026-10-11");
@@ -829,11 +889,27 @@ const AG = {
 };
 const sentences = (s) => q(s).replace(/"/g, "'").split(/(?<=[.!?]'?)\s+(?=[A-Z'])/);
 
+/**
+ * xale.in's own page on its voice agent (links.md, the Products row). Its address holds the word the approved-lines
+ * check reads, so it is the one string that may carry the word outside those lines: this exact address, only as the
+ * link of section E's voice row. Every sentence of copy is still held to the approved words.
+ */
+const XALE_VOICE_PAGE = "https://www.xale.in/ai-telecaller";
+/** The story's home on our own site: the Xale case study's chapter on the platform (xale-platform plan 4.1; each page that names Xale as its base links it once: plan 9.3) */
+const XALE_CHAPTER = "/case-studies/xale#built-on-xale";
+const voicePageAt = (p) => p.builder.builtBefore.findIndex((r) => /Voice, the AI receptionist/.test(r.part));
+
 test("Odanta: Xale's lines only in xale.in's approved words, and AG-P14 never without AG-P15", () => {
   const approvedXaleAi = new Set([AG.P1, AG.P8, AG.P20].map(q));
   const telecaller = new Set([AG.P14, "Xale's telecaller is a call a person starts on one student."].map(q));
   let p14 = 0;
+  let voicePage = 0;
   for (const [at, raw] of dentalStrings()) {
+    if (raw === XALE_VOICE_PAGE) {
+      assert.equal(at, `builder.builtBefore[${voicePageAt(dental)}].check[0].href`, "the voice agent's page is linked from its own row, and nowhere else");
+      voicePage++;
+      continue;
+    }
     const s = q(raw).replace(/"/g, "'");
     if (s.includes(q(AG.P14))) {
       p14++;
@@ -846,6 +922,7 @@ test("Odanta: Xale's lines only in xale.in's approved words, and AG-P14 never wi
     assert.doesNotMatch(s, /Xale's AI receptionist|Xale answers incoming calls|AI agents for clinics/i, `${at}: never (AG-X3, AG-X11)`);
   }
   assert.ok(p14 >= 1, "the AI block carries the telecaller line");
+  assert.equal(voicePage, 1, "one link to xale.in's page on its voice agent");
   assert.ok(dental.ai.proof.some((l) => q(l) === q(AG.P1)), "the AI block carries AG-P1");
 });
 
@@ -1031,7 +1108,8 @@ test("Tailora: the strings as the product SEO plan sets them (4.1.2, PP3: title 
 });
 
 test("Tailora: the honesty line word for word, and the open proposal's wording", () => {
-  assert.equal(pets.honesty, "No pet business runs Tailora yet. This is the system we would build for yours: the design, the scope and the price are ready.");
+  // the status sentence is unchanged; the second sentence is the Xale platform release's (what Tailora is, labelled)
+  assert.equal(pets.honesty, "No pet business runs Tailora yet. It is a ready product on the Xale platform (reported by our team), set up for your business.");
   for (const [at, s] of petsStrings()) assert.doesNotMatch(s, /you asked for|in your words|in total|valid until/i, `${at}: "${s}"`);
 });
 
@@ -1078,26 +1156,54 @@ test("Tailora, SEO release 1: the phrase four times, the four buyers' headings, 
   assert.equal(pets.summary.length, 3);
   assert.ok(pets.summary.every((s) => !/^Who builds it/.test(s)));
   assert.ok(pets.builder.builtBefore.length >= 6);
-  // whose software section E rests on, in the consent register's words (the paragraph "In short" carried said the same)
+  // the lead is the deck's paragraph (narrative 3.6) with Tailora's own go-live line; then whose software section E
+  // rests on, in the consent register's words (the paragraph "In short" carried said the same)
+  assert.ok(
+    pets.builder.lead.startsWith(
+      "Tailora is a ready product on the Xale platform (reported by our team): a pet business's bookings, boarding, grooming, reminders and pet records configured on the same workspaces, roles, automations and AI that run Xale CRM. That is why it goes live within 6 weeks. No pet business runs it yet.",
+    ),
+    pets.builder.lead,
+  );
   assert.match(pets.builder.lead, /Xale CRM, made by Xale Private Limited and built by the team behind Marketlube/);
   assert.match(pets.builder.lead, /ReelsBuddy, a Marketlube company/);
-  // the rows whose words Odanta's page prints too are marked, so the family lint counts only what is new here
+  // the left column is what the platform already has: every row is a sentence Odanta's page prints too, so each is
+  // marked and the family lint counts only what is new here
   assert.deepEqual(
-    pets.builder.builtBefore.filter((r) => r.reused).map((r) => r.part),
-    ["Bills, money and accounts", "Reminders as rules, each with a run log", "Ask Tailora, the AI assistant (an add-on)", "Tailora Voice, the AI receptionist (an add-on)"],
+    pets.builder.builtBefore.map((r) => r.part),
+    [
+      "A workspace for your business alone",
+      "Today's follow-ups, a list for each role",
+      "A login for each role",
+      "Reminders as rules, each with a run log",
+      "The pet parent app",
+      "Ask Tailora, the AI assistant (an add-on)",
+      "Tailora Voice, the AI receptionist (an add-on)",
+    ],
   );
+  assert.ok(pets.builder.builtBefore.every((r) => r.reused), "each left row is `reused`");
+  assert.deepEqual(pets.builder.builtBefore[0].check, [{ label: "the Xale platform", href: "https://www.xale.in/platform" }]);
   assert.deepEqual(
     pets.builder.builtBefore.slice(-2).map((r) => q(r.built)),
     [AG.P1, `${AG.P14} ${AG.P15a} ${AG.P15b}`].map(q),
     "the two AI rows are xale.in's approved sentences, as Odanta's page prints them",
   );
-  assert.ok(pets.builder.newForYou.some((l) => /^Tailora itself\. Its base is not built yet/.test(l)));
+  // the right column, line by line: the modules, what our team built once in ReelsBuddy's ERP (its board's count with
+  // its day; in plain words since the review of 12 Oct 2026, never "made their like"), what a build adds, and the
+  // rule-started call
+  assert.deepEqual(pets.builder.newForYou, [
+    "Tailora's own modules, shaped on the platform around your business: visit notes and the vaccine grid, the grooming board, the kennel map, bills, the shop counter and stock by batch. No pet business runs them yet, and none is our client.",
+    "The grooming board and the bills: our team built a board and billing like these once, in ReelsBuddy's ERP. Its production board, where every sold video is a card that moves across stages, held 423 cards on 28 September 2026. The invoicing we have built so far runs in India.",
+    "Added on top of the platform when your build needs them: a link to a lab machine (quoted for your machine's make and model), Arabic screens and an Arabic voice, and hosting inside the UAE, Saudi Arabia or another Gulf country.",
+    "An AI phone call that a rule starts, added on top for Tailora Voice. Xale's telecaller is a call a person starts with one student.",
+  ]);
+  assert.deepEqual(pets.builder.checks[0].links.map((l) => l.href), [XALE_CHAPTER, "/case-studies/reelsbuddy"]);
+  assert.equal(pets.builder.checks[1].text, "Click through the sample screens on this page. They are samples with made-up data, not a pet business's live system.");
   // what protects the advance waits for the founder (PS15), and so does the price-gap answer (PS19): nothing is invented
   // (the coverage table's Money row lists refunds on a pet parent's bill, which is a feature, not a term of ours)
   for (const [at, s] of petsStrings().filter(([where]) => !where.startsWith("coverage.rows")))
     assert.doesNotMatch(s, /\brefund|money back|returned in full|\bour price list|custom module/i, `${at}: "${s}"`);
   const trust = pets.faqs.find((f) => /^Why trust a team/.test(f.q));
-  assert.deepEqual(trust.link, { label: "Who builds it: built before, and new for you", href: "#builder" });
+  assert.deepEqual(trust.link, { label: "Who builds it: on the platform already, and added for you", href: "#builder" });
   assert.equal(sentences(trust.a).length, 1, "one line, then the link");
 
   // plan 4.1.1 G: the plan's line word for word, as Odanta's page opens its own, then where a pet business can meet us;
@@ -1245,7 +1351,14 @@ test("Tailora: Xale's lines only in xale.in's approved words, and AG-P14 never w
   const approvedXaleAi = new Set([AG.P1, AG.P8, AG.P20].map(q));
   const telecaller = new Set([AG.P14, "Xale's telecaller is a call a person starts with one student."].map(q));
   let p14 = 0;
+  let voicePage = 0;
   for (const [at, raw] of petsStrings()) {
+    // xale.in's own page on its voice agent: the one address that may carry the word, only as its row's link
+    if (raw === XALE_VOICE_PAGE) {
+      assert.equal(at, `builder.builtBefore[${voicePageAt(pets)}].check[0].href`, "the voice agent's page is linked from its own row, and nowhere else");
+      voicePage++;
+      continue;
+    }
     const s = q(raw).replace(/"/g, "'");
     if (s.includes(q(AG.P14))) {
       p14++;
@@ -1257,6 +1370,7 @@ test("Tailora: Xale's lines only in xale.in's approved words, and AG-P14 never w
     }
   }
   assert.ok(p14 >= 1, "the AI block carries the telecaller line");
+  assert.equal(voicePage, 1, "one link to xale.in's page on its voice agent");
   assert.ok(pets.ai.proof.some((l) => q(l) === q(AG.P1)), "the AI block carries AG-P1");
 });
 
@@ -1365,7 +1479,7 @@ test("Lintora, release 1: \"construction ERP software\" four times and no more (
   // the description says "custom construction ERP" (the near aim), not the head phrase a fifth time
   assert.match(construction.metaDescription, /custom construction ERP\b/);
   // the template's own H2s for this page carry no rank word and not the phrase
-  for (const h of ["Who Lintora is the right choice for", "Who builds it: built before, and new for you", "Lintora price, in your currency"]) assert.equal(count(h), 0);
+  for (const h of ["Who Lintora is the right choice for", "Who builds it: on the platform already, and added for you", "Lintora price, in your currency"]) assert.equal(count(h), 0);
 });
 
 test("Lintora, release 1: four module blocks in the buyer's words, each with its anchor, its \"part of\" line and its coverage row (plan 4.1.3)", () => {
@@ -1439,40 +1553,37 @@ test("Lintora, release 1: section D's situations rest on the sample company's ow
   for (const s of strings(fit).map(([, v]) => v)) assert.doesNotMatch(s, /\b(?:best|cheapest|cheaper than|no other)\b/i, s);
 });
 
-test("Lintora, release 1: section E says what was built before in the published words, and what is new for us (plan 4.1.1 E and H)", () => {
+test("Lintora, section E as the Xale platform release tells it: what the platform already has in the published words, then Lintora's own modules and what a build adds (plan 4.1.1 E and H; xale-platform plan 4.8)", () => {
   const b = construction.builder;
   assert.ok(b, "section E");
-  // it replaces the "Who builds it" paragraph of "In short"
+  // it replaces the "Who builds it" paragraph of "In short"; "In short" names the platform once, in what Lintora is
   assert.equal(construction.summary.length, 3);
-  for (const s of construction.summary) assert.doesNotMatch(s, /^Who builds it|Xale|ReelsBuddy/, `"In short" leaves who builds it to section E: "${s}"`);
-  assert.match(b.lead, /^We have not built construction software before\./);
-  assert.match(b.lead, /Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube\./);
-  assert.match(b.lead, /ReelsBuddy, a Marketlube company, runs on an ERP we built\./);
-  // five rows (each costs this heavy page about 2.5 KB, so the hub's shorter rows are folded together by system)
+  for (const s of construction.summary) assert.doesNotMatch(s, /^Who builds it|ReelsBuddy|Xale CRM/, `"In short" leaves who builds it to section E: "${s}"`);
+  assert.equal(construction.summary.join(" ").split("Xale").length - 1, 1, "\"In short\" names Xale once");
+  assert.ok(
+    construction.summary[0].endsWith(
+      "It is a ready product on the Xale platform, which runs today. Its own modules are configured and added for your company before go-live. No construction company runs it yet.",
+    ),
+    construction.summary[0],
+  );
+  // the lead is the deck's paragraph (narrative 3.6) with Lintora's own go-live line, then whose software it rests on,
+  // then the plain fact release 1's lead opened with ("We have not built construction software before"), as the review
+  // of 12 Oct 2026 put it back. The deck's list had "payroll" in it; the page says payroll is added on top of the
+  // platform, so the lead no longer lists it as configured on what runs Xale CRM
+  assert.equal(
+    b.lead,
+    "Lintora is a ready product on the Xale platform (reported by our team): the company's sites, RA bills, retention and client view configured on the same workspaces, roles, automations and AI that run Xale CRM. That is why it goes live within 8 weeks. No construction company runs it yet. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube. ReelsBuddy, a Marketlube company, runs on an ERP we built. Neither system is construction software.",
+  );
+  // four rows (each costs this heavy page about 2.5 KB; release 1 had five)
   assert.deepEqual(
     b.builtBefore.map((r) => r.part),
-    [
-      "Leads, follow-ups and sales",
-      "A board that moves work between teams",
-      "Accounts, staff and daily attendance",
-      "Reports, roles, a client portal and rules with a log",
-      "An assistant on your own records (Ask Lintora, an add-on)",
-    ],
+    ["A workspace for your company alone", "Leads and follow-ups", "Reports, roles, a client portal and rules with a log", "An assistant on your own records (Ask Lintora, an add-on)"],
   );
   const built = Object.fromEntries(b.builtBefore.map((r) => [r.part, r]));
-  // ReelsBuddy's dashboard counts only with their day, as its case study prints them
-  assert.match(built["Leads, follow-ups and sales"].built, /5,408 leads handled on 28 September 2026/);
-  assert.match(built["A board that moves work between teams"].built, /423 cards on it on 28 September 2026/);
-  // hiring is not in Lintora's core ("later" in the coverage table), so its count is not borrowed
-  assert.doesNotMatch(JSON.stringify(b), /706|job applications|hiring/i);
-  assert.match(construction.coverage.rows.find((r) => r.area === "Workforce, payroll and HR").later, /Hiring/);
-  // ReelsBuddy's ERP in the words of its card on this page; the invoicing line as the ERP page says it
-  const erp = built["Accounts, staff and daily attendance"];
-  assert.match(erp.built, /accounts and auditing, staff roles and daily attendance, in one web app made for phones/);
-  assert.match(erp.built, /The invoicing we have built so far runs in India\.$/);
-  assert.deepEqual(erp.check.map((l) => l.href), ["/case-studies/reelsbuddy", "/services/erp-development"]);
-  const card = construction.work.find((w) => w.name === "ReelsBuddy's ERP").what;
-  for (const re of [/accounts and auditing/, /Staff roles and daily attendance/, /one web app made for phones/]) assert.match(card, re, "the row says nothing the card on this page does not");
+  // the workspace line is xale.in/platform's (read 12 Oct 2026), and it carries the page's one link to that page
+  assert.equal(built["A workspace for your company alone"].built, "The Xale platform keeps each workspace to itself, with backups and exports, as xale.in describes it.");
+  assert.deepEqual(built["A workspace for your company alone"].check, [{ label: "the Xale platform", href: "https://www.xale.in/platform" }]);
+  assert.equal(built["Leads and follow-ups"].built, "Xale CRM: each staff role has its own follow-ups.");
   // Xale's row is its case study's "Control & reporting" list, line for line
   assert.equal(
     built["Reports, roles, a client portal and rules with a log"].built,
@@ -1486,31 +1597,53 @@ test("Lintora, release 1: section E says what was built before in the published 
   for (const r of b.builtBefore) assert.ok(r.check?.length, `"${r.part}" has no place to check it`);
   // no voice agent row: Lintora makes no AI phone calls
   assert.doesNotMatch(JSON.stringify(b), /telecaller|voice agent/i);
-  // the three rows that are the hub's sentences word for word are marked for the family lint; the two folded rows are this page's own
-  assert.deepEqual(b.builtBefore.filter((r) => r.reused).map((r) => r.part), ["Leads, follow-ups and sales", "A board that moves work between teams", "An assistant on your own records (Ask Lintora, an add-on)"]);
-  // new for you: what we have never built (strengths.md 3.4)
-  assert.equal(b.newForYou.length, 4);
-  const fresh = b.newForYou.join(" ");
-  for (const re of [/BOQ and estimating, RA bills and retention, equipment and daily site reports/, /no construction software client/, /offline-first site app/, /camera relay/, /Payroll/, /Gulf salary file/, /e-invoicing link outside India/, /Arabic screens/, /base\. It is not built yet/])
-    assert.match(fresh, re);
-  // the checks: the two case studies and xale.in, the sample screens, the walk-through, the second half; nothing on the advance (PS15)
+  // the three rows that are sentences Odanta's or Tailora's page prints too are marked for the family lint; the folded Xale row is this page's own
+  assert.deepEqual(b.builtBefore.filter((r) => r.reused).map((r) => r.part), ["A workspace for your company alone", "Leads and follow-ups", "An assistant on your own records (Ask Lintora, an add-on)"]);
+  // the right column, line by line: the modules, what our team built once in ReelsBuddy's ERP (never called the
+  // platform, and its hiring count is not borrowed: hiring is "later" in the coverage table), and what a build adds
+  // on top of the platform. Nothing there is said to run today, and nothing is said to be "not built"
+  assert.deepEqual(b.newForYou, [
+    "Lintora's own modules, set up on the platform around your company: BOQ and estimating, RA bills and retention, team boards, purchases, equipment, site reports and accounts. No construction company runs them yet, and we have no construction software client.",
+    "Our team built boards, accounts and attendance once, in ReelsBuddy's ERP. The invoicing we have built so far runs in India.",
+    "Added on top of the platform for your build: the offline site app, the camera relay for the live view, payroll, a Gulf salary file (WPS, Mudad or LMRA), an e-invoicing link outside India, and Arabic screens. Every camera picture on this page is an illustration.",
+  ]);
+  assert.doesNotMatch(JSON.stringify(b), /706|job applications|hiring/i);
+  assert.match(construction.coverage.rows.find((r) => r.area === "Workforce, payroll and HR").later, /Hiring/);
+  const card = construction.work.find((w) => w.name === "ReelsBuddy's ERP").what;
+  for (const re of [/accounts and auditing/, /Staff roles and daily attendance/, /production board/]) assert.match(card, re, "the ReelsBuddy line says nothing the card on this page does not");
+  // the checks: the two case studies, the sample screens, the walk-through, the second half; nothing on the advance (PS15)
   assert.equal(b.checks.length, 4);
-  assert.deepEqual(b.checks[0].links.map((l) => l.href), ["https://www.xale.in", "/case-studies/xale", "/case-studies/reelsbuddy"]);
+  assert.deepEqual(b.checks[0].links.map((l) => l.href), [XALE_CHAPTER, "/case-studies/reelsbuddy"]);
   assert.match(b.checks[0].text, /ReelsBuddy's ERP is private: its case study shows screens from the live system with names blurred/);
   assert.ok(b.checks[1].text.includes(`${construction.screens.length} sample screens`), "the count of sample screens is the page's own");
-  assert.match(b.checks[1].text, /made-up data, not a running system/);
+  assert.match(b.checks[1].text, /samples with made-up data, not a company's live system/);
   assert.deepEqual(b.checks[2].links, [{ label: "20-minute walk-through", href: "#next-steps" }]);
   assert.equal(b.checks[3].text, "Pay the second half only after your own team has tested your system and approved it.");
   for (const s of strings(b).map(([, v]) => v)) assert.doesNotMatch(s, /refund|money back|returned in full/i, `nothing about the advance until the founder sets it (PS15): "${s}"`);
+  // the page must not grow (992 KB of the lint's 1,000): section E is no bigger than release 1's (five rows, four lines,
+  // twelve links, 2,503 bytes of words)
+  const links = b.builtBefore.flatMap((r) => r.check ?? []).length + b.checks.flatMap((c) => c.links ?? []).length;
+  assert.ok(b.builtBefore.length <= 5 && b.newForYou.length <= 4 && links <= 12, `${b.builtBefore.length} rows, ${b.newForYou.length} lines, ${links} links`);
+  const bytes = strings(b).filter(([at]) => !/href$/.test(at)).reduce((n, [, v]) => n + Buffer.byteLength(v), 0);
+  assert.ok(bytes <= 2503, `section E's words are ${bytes} bytes (release 1: 2,503)`);
 });
 
-test("Lintora, release 1: what is new for us is said where the buyer meets it; the location line, the country line, the walk-through and the two new questions", () => {
-  // H: the weak-signal answer and the timeline's camera step
+test("Lintora, release 1: what a build adds is said where the buyer meets it; the location line, the country line, the walk-through and the two new questions", () => {
+  // H, as the Xale platform release words it: the weak-signal answer and the timeline's camera step say the part is
+  // added on top of the platform for the build, and where the buyer tests it. Neither says the part exists today, and
+  // since the review of 12 Oct 2026 each says again that it would be our first (release 1: "We have not built an
+  // offline-first app before", "We have not built a camera relay before")
   const weak = construction.faqs.find((f) => f.q === "Does it work on site with a weak signal?");
   assert.match(weak.a, /^That is how it is designed\. /);
-  assert.ok(weak.a.endsWith("We have not built an offline-first app before, so this part is new work in your build, and your first draft is where you test it on your own site."));
+  assert.ok(
+    weak.a.endsWith("The offline site app is added on top of the platform for your build. It would be our first offline-first app, so your first draft is where you test it on your own site."),
+    weak.a,
+  );
   const camera = construction.timeline.find((t) => /camera relay/.test(t.what));
-  assert.match(camera.what, /We have not built a camera relay before, so this part is new work in your build/);
+  assert.ok(
+    camera.what.endsWith("and the camera relay goes in at your first site. The relay is added on top of the platform for your build. It would be our first camera relay, and your first site is where you test it."),
+    camera.what,
+  );
   // G: the plan's location and support-hours line word for word (the hours site.ts holds), as Odanta's page opens its
   // own, then where a construction firm can meet us
   const WHERE = "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time.";
@@ -1539,11 +1672,18 @@ test("Lintora, release 1: what is new for us is said where the buyer meets it; t
   assert.deepEqual(choose[0].link, { label: "Who Lintora is the right choice for", href: "#fit" });
   for (const f of construction.faqs) assert.doesNotMatch(f.a, /\bbest\b/i, `"best" is never our own claim: "${f.a}"`);
   // E: the "ready product" answer points at section E
-  assert.deepEqual(construction.faqs.at(-1).link, { label: "Who builds it, and what is new for us", href: "#builder" });
+  assert.deepEqual(construction.faqs.at(-1).link, { label: "Who builds it, and what is added for you", href: "#builder" });
   assert.equal(construction.faqs.at(-1).q, "Is Lintora a ready product?");
+  assert.equal(
+    construction.faqs.at(-1).a,
+    "Yes, as a product on the Xale platform (reported by our team): the platform runs today, and Lintora's own modules are configured and added for your company before go-live, within 8 weeks. No construction company runs it yet. What runs today is Xale's workspaces, roles, automations, reports and AI, as xale.in describes them.",
+  );
   // nothing that waits on the founder: no refund or advance term (PS15), no price-gap answer (PS19)
   for (const [at, s] of constructionStrings()) assert.doesNotMatch(s, /\brefund|money back|priced below a custom module/i, `${at}: "${s}"`);
-  assert.equal(construction.prices.why, "Lintora's design, screens and scope already exist. Your price pays for setting it up around your company, not for inventing it from a blank page.", "today's one-line explanation, until PS19");
+  // the one-line explanation, until PS19, then the founder's two ways to pay (12 Oct 2026; no figure). 144 characters,
+  // as release 1's line was: the price panel is tuned to one printed page
+  assert.equal(construction.prices.why, "Your price pays for setting Lintora up around your company on a ready platform. One fee as priced here, or as a subscription, quoted on request.");
+  assert.equal(construction.prices.why.length, 144);
 });
 
 test("Lintora, release 1: the links out. The other three designs in \"other software\" and in Related pages; the seven links Related pages gave up are still on the page", () => {
@@ -1557,18 +1697,23 @@ test("Lintora, release 1: the links out. The other three designs in \"other soft
   const studies = ["/case-studies/xale", "/case-studies/reelsbuddy"];
   for (const href of [...services, ...studies]) assert.ok(!construction.related.some((l) => l.href === href), `Related pages no longer repeats ${href}`);
   for (const href of services) assert.ok(construction.otherSoftware.links.some((l) => l.href === href), `"We build other software too" still links ${href}`);
-  const checked = construction.builder.builtBefore.flatMap((r) => r.check ?? []).map((l) => l.href);
+  // section E links both: the Xale study from its rows' "Check it" lines, ReelsBuddy's from its first check (our
+  // team's other work has no row under "On the platform already")
+  const checked = [...construction.builder.builtBefore.flatMap((r) => r.check ?? []), ...construction.builder.checks.flatMap((c) => c.links ?? [])].map((l) => l.href);
   for (const href of studies) {
-    assert.ok(checked.includes(href), `section E's "Check it" links carry ${href}`);
+    assert.ok(checked.includes(href), `section E's links carry ${href}`);
     assert.ok(construction.work.some((w) => w.href === href), `and so does its work card`);
   }
 });
 
 test("Lintora: the honesty line word for word, and the open proposal's wording and calls to action", () => {
+  // the status sentence is unchanged; the second sentence is the Xale platform release's (what Lintora is, labelled),
+  // one character longer than before (the cover's print rules are tuned to this line)
   assert.equal(
     construction.honesty,
-    "No construction company runs Lintora yet. This is the system we would build for yours: the design, the scope and the price are ready.",
+    "No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.",
   );
+  assert.ok(construction.honesty.length <= 134, `the honesty line is ${construction.honesty.length} characters`);
   for (const [at, s] of constructionStrings()) assert.doesNotMatch(s, /you asked for|in your words|in total|valid until/i, `${at}: "${s}"`);
   assert.equal(construction.cta.start.label, "Start this project");
   assert.match(construction.cta.start.href, /^https:\/\/wa\.me\//);
@@ -1793,4 +1938,821 @@ test("Lintora: the coverage counts add up, seven countries with their posts, six
   assert.equal(construction.tour.filmId, "lintora-tour");
   assert.ok(construction.tour.description.length <= 160, `tour description ${construction.tour.description.length}`);
   if (!S.proposalFilm(construction)) assert.equal(S.proposalVideoObject(construction), undefined, "no VideoObject before the lead adds the film");
+});
+
+/* ———————————————— Xale as the platform (12 Oct 2026; docs/research/xale-platform-2026-10-12/plan.md 2.2, 2.3, 4.8; narrative.md 3.6, 3.11; links.md) ———————————————— */
+
+import { readFileSync } from "node:fs";
+
+/** The founder's two ways to pay, as a product page says it: no figure (a product's subscription is quoted on request) */
+const TWO_WAYS = "One fee as priced here, or as a subscription, quoted on request.";
+/**
+ * A price for each user (the founder, 13 Oct 2026: our own subscription figure, "INR 1,000 a user a month" and 50 in
+ * AED, QAR or SAR, is withdrawn everywhere): a figure beside "a user" or "per user", or the words "a user a month"
+ */
+const PER_USER_PRICE = /\d[\d,.]*\s+(?:a|per|each)\s+user\b|\ba user a month\b|\bper user,? (?:a|per) month\b/i;
+/** Each open product: who runs it (no one yet), and the word its page uses for the buyer's own business */
+const OPEN_PRODUCTS = [
+  { p: dental, who: "clinic", yours: "clinic" },
+  { p: pets, who: "pet business", yours: "business" },
+  { p: construction, who: "construction company", yours: "company" },
+];
+/** Every string of a proposal's content but the WhatsApp links' encoded messages */
+const copyOf = (p) => strings(p).filter(([at]) => !/^(?:cta\.start|walkthrough\.cta)\.href$/.test(at));
+/** The links to xale.in in a proposal's content, as written */
+const xaleLinks = (p) => strings(p).filter(([at, v]) => /href$/.test(at) && /xale\.in/i.test(v)).map(([, v]) => v);
+
+/**
+ * What no product page says once the products are made on the platform: a source-code promise (rule 7), the retired
+ * names and comparisons (narrative section 5), Xale named as a product for a trade (rule 3: the products are ours,
+ * made on the platform), a price per user (the subscription's figure never prints here), and the lines that said only
+ * a design exists or that a part was never built (the coordinator's notes, 12 Oct 2026)
+ */
+const PLATFORM_NEVER = [
+  /source code/i,
+  /ready designs?\b/i,
+  /from scratch/i,
+  /off[- ]the[- ]shelf/i,
+  /\bRust\b/,
+  /per workspace/i,
+  /per[- ]user licen[cs]e/i,
+  /a user a month|per user,? (?:a|per) month/i,
+  /(?:grew|grown|evolved) into (?:the )?Xale/i,
+  // the founder, 13 Oct 2026: Skymark's CRM is never said to have turned into Xale, in any wording
+  /\bbecame (?:the )?Xale\b/i,
+  /\bwhat became\b/i,
+  /\bfirst team on\b/i,
+  /two years on Xale/i,
+  /Xale for (?:dentists|dental|clinics|vets|pets?|groomers|builders|contractors|construction|transport)/i,
+  /\bnot built yet\b/i,
+  /we have (?:not|never) built/i,
+  /would be (?:our first|new work)/i,
+  /new work (?:for us|in your build)/i,
+  /what exists is the design/i,
+  /only (?:a|the) design/i,
+  /not a (?:running system|system that runs)/i,
+  /the working system is built when/i,
+  /None of this is [a-z ]+ software/i,
+];
+
+/**
+ * The honest "our first" lines the review of 12 Oct 2026 put back, word for word: an offline-first app and a camera
+ * relay (Lintora), an Arabic voice (Odanta twice, Tailora once). The release had reworded each to "added for your
+ * build" alone, which dropped the fact that we have not made one before. The gate above keeps "would be our first"
+ * and "would be new work" on its list, so no other line of that kind comes back: only these exact sentences pass it,
+ * and "the review, the honest lines" below pins each to its one place.
+ */
+const OUR_FIRSTS = [
+  "It would be our first offline-first app, so your first draft is where you test it on your own site.",
+  "It would be our first camera relay, and your first site is where you test it.",
+  "An Arabic voice would be our first: it is added for your build and tested on your own calls first.",
+  "An Arabic voice for Odanta Voice would be our first: it is added for your build and tested on your own calls before it goes live.",
+  "An Arabic voice would be our first: it is added when a build needs one and trialled on your own calls before going live.",
+];
+/** A string with the pinned "our first" sentences taken out, for the gate to read */
+const withoutOurFirsts = (s) => OUR_FIRSTS.reduce((rest, line) => rest.split(line).join(""), s);
+
+test("Xale platform: no proposal keeps a line the release retired", () => {
+  // the patterns bite, and the lines the pages do carry pass
+  for (const bad of [
+    "The source code is handed over on request after the final payment.",
+    "We build it for your company from a ready design.",
+    "Tailora itself. Its base is not built yet: what exists is the design.",
+    "We have not built a camera relay before, so this part is new work in your build.",
+    // "our first" passes only as one of the exact sentences in OUR_FIRSTS: any other wording still fails
+    "An offline-first site app, and a camera relay for the live view. Each would be our first.",
+    "It would be our first offline-first app.",
+    "Ask Lintora would be new work on construction records.",
+    "They show the design with a made-up clinic, not a system that runs.",
+    "Xale for dentists.",
+    "From INR 1,000 a user a month.",
+    // the origin lines the founder retired on 13 Oct 2026
+    "It was the first team on what became the Xale platform: our team built it a CRM, that build became Xale, and Skymark runs on Xale today.",
+    "Our team built Skymark a CRM, and that build became Xale.",
+    "That CRM then grew into Xale.",
+    "Skymark's CRM evolved into Xale.",
+    "Skymark Education was the first team on the platform.",
+  ])
+    assert.ok(PLATFORM_NEVER.some((re) => re.test(bad)), `"${bad}" would pass`);
+  for (const good of [TWO_WAYS, "No fee per user", "See the design on a 20-minute call, or at our office in HiLITE Business Park.", "We have connected to none yet."])
+    assert.ok(!PLATFORM_NEVER.some((re) => re.test(good)), `"${good}" would fail`);
+  for (const line of OUR_FIRSTS) {
+    assert.ok(PLATFORM_NEVER.some((re) => re.test(line)), `"${line}" is on the gate's list: it passes by name only`);
+    assert.ok(!PLATFORM_NEVER.some((re) => re.test(withoutOurFirsts(`Before. ${line} After.`))), `"${line}" would fail`);
+  }
+  for (const p of R.proposals) for (const [at, s] of copyOf(p)) for (const re of PLATFORM_NEVER) assert.doesNotMatch(withoutOurFirsts(s), re, `${p.slug} ${at}: "${s}"`);
+});
+
+test("Xale platform: each open product is a ready product on the Xale platform, labelled on its first use, that no customer runs yet", () => {
+  for (const { p, who, yours } of OPEN_PRODUCTS) {
+    const at = p.slug;
+    const name = p.productName;
+    // the line under the H1: the status sentence, then what the product is, with the label (the claim's first use on the page)
+    assert.equal(p.honesty, `No ${who} runs ${name} yet. It is a ready product on the Xale platform (reported by our team), set up for your ${yours}.`);
+    assert.equal(p.atAGlance.find((x) => x.label === "Status").value, `A ready product on the Xale platform. No ${who} runs it yet`);
+    // "In short": the platform runs today, the product's own modules are added before go-live, no one runs it yet
+    assert.match(p.summary[0], /a ready product on the Xale platform/, `${at}: "In short" says what it is`);
+    assert.match(p.summary[0], /(?:The platform|which) runs today\./, `${at}: the platform runs today`);
+    assert.match(p.summary[0], /own modules are configured and added (?:around|for) [a-z ]+ before go-live/, `${at}: the modules are added for each customer`);
+    assert.match(p.summary[0], new RegExp(`[Nn]o ${who} runs it yet\\.$`), `${at}: "In short" ends on the status`);
+    // section E's lead: the deck's paragraph, the product's own go-live line, the status
+    const weeks = /^Within (\d+) weeks/.exec(p.atAGlance.find((x) => x.label === "Go-live").value)?.[1];
+    assert.ok(weeks, `${at}: the go-live tile gives the weeks`);
+    assert.ok(p.builder.lead.startsWith(`${name} is a ready product on the Xale platform (reported by our team): `), p.builder.lead);
+    assert.ok(p.builder.lead.includes("configured on the same workspaces, roles, automations and AI that run Xale CRM"), p.builder.lead);
+    assert.ok(p.builder.lead.includes(` That is why it goes live within ${weeks} weeks. No ${who} runs it yet.`), `${at}: the lead keeps the page's own go-live line (${weeks} weeks) and the status`);
+    // the first question, or the last: the platform exists and runs (xale.in's words), the product is made on it (our
+    // report), its modules are added for each customer, and no one runs it yet. Never "Not yet" over a design
+    const ready = p.faqs.find((f) => f.q === `Is ${name} a ready product?`);
+    assert.ok(ready, `${at}: the question keeps its words`);
+    // (the review of 12 Oct 2026: the answer opens as the line under the H1 does, a ready product on the Xale platform
+    // with its label, where it opened "Its platform is." and named the product two sentences later; what runs today
+    // and what is added are in that first sentence, and the status is the second)
+    assert.match(
+      ready.a,
+      new RegExp(`^Yes, as a product on the Xale platform \\(reported by our team\\): the platform (?:runs|is live) today, and ${name}'s own modules are configured and added for your ${yours} before go-live(?:, within ${weeks} weeks)?\\. No ${who} (?:runs|uses) it yet\\. What (?:runs today|is live) is Xale`),
+      ready.a,
+    );
+    assert.doesNotMatch(ready.a, /^(?:Not yet|The platform under it is|Its platform is)\b/, `${at}: the answer agrees with the line under the H1`);
+    assert.match(ready.a, /as xale\.in describes them/, `${at}: the platform in xale.in's words`);
+    assert.match(ready.a, /^Yes, as a product on the Xale platform \(reported by our team\)/, `${at}: what the product is, labelled`);
+    assert.match(ready.a, /own modules are configured and added for your /, `${at}: the modules are added for each customer`);
+    assert.match(ready.a, new RegExp(`[Nn]o ${who} (?:runs|uses) it yet`), `${at}: the status`);
+    assert.match(ready.a, new RegExp(`\\b${weeks} weeks\\b`), `${at}: the page's own go-live weeks`);
+    // the AI proof: the register's line stays, the platform line sits beside it with its label, then xale.in's two lines
+    assert.deepEqual(p.ai.proof.map(q), ["Built by the team behind Xale CRM.", "On the Xale platform (reported by our team).", AG.P1, `${AG.P14} ${AG.P15a} ${AG.P15b}`].map(q), `${at}: the AI proof`);
+    // the label (plan 2.3: xale.in does not publish that products are made on it): on the claim's first use, the line
+    // under the H1, and again where a section states it on its own (section E's lead, the AI proof, the AI block's
+    // last line when it names the platform, the "ready product" answer)
+    for (const [where, s] of [["honesty", p.honesty], ["builder.lead", p.builder.lead], ["ai.proof", p.ai.proof[1]], ["the ready-product answer", ready.a]])
+      assert.match(s, /\(reported by our team\)/, `${at} ${where}: the platform claim without its label: "${s}"`);
+    if (/\bplatform\b/.test(p.ai.gap)) assert.match(p.ai.gap, /platform \(reported by our team\)/, `${at}: ${p.ai.gap}`);
+    assert.equal(strings(p).findIndex(([, s]) => /Xale platform/.test(s)), strings(p).findIndex(([w]) => w === "honesty"), `${at}: the first string that names the Xale platform is the labelled line under the H1`);
+  }
+});
+
+test("Xale platform: ownership without a source-code promise, and the two ways to pay without a figure", () => {
+  for (const { p, yours } of OPEN_PRODUCTS) {
+    const at = p.slug;
+    const name = p.productName;
+    // the tech card carries rule 7's sentence whole
+    assert.equal(
+      p.tech.at(-1).body,
+      `Everything in ${name} is customisable: fields, pipelines, roles, modules, automations and reports. Your data and your configuration are yours, exportable any time, in a workspace in your ${yours}'s name.`,
+      `${at}: the tech card`,
+    );
+    // the question about the data and the code keeps its words; its answer gives the data and the configuration to the
+    // buyer, in a workspace in its name, and says whose the platform is
+    const own = p.faqs.find((f) => /^Who owns /.test(f.q));
+    assert.match(own.q, /\bcode\b/, `${at}: "${own.q}" still asks about the code`);
+    assert.match(own.a, /\bits configuration\b|your configuration/, own.a);
+    assert.match(own.a, /in a workspace in (?:your [a-z]+'s|its(?: own)?) name/, own.a);
+    assert.match(own.a, /The platform under (?:it|Tailora|Lintora) is Xale, made by Xale Private Limited\.$/, own.a);
+    assert.ok(p.terms.some((t) => /configuration/.test(t) && /workspace in /.test(t)), `${at}: a term says whose the data and the configuration are`);
+    // the price block's note ends with the two ways to pay; the subscription's figure is never on a product page
+    assert.ok(p.prices.why.endsWith(` ${TWO_WAYS}`), p.prices.why);
+    assert.doesNotMatch(p.prices.why, /\d/, `${at}: no figure in the note`);
+    assert.equal(copyOf(p).filter(([, s]) => s.includes(TWO_WAYS)).length, 1, `${at}: the two ways to pay, once`);
+    // (the row "xale-saas" left prices.ts on 13 Oct 2026 with its figure, so the pin reads the figure's own words: a
+    // price for each user, in any currency of the list)
+    for (const [where, s] of copyOf(p)) assert.doesNotMatch(s, PER_USER_PRICE, `${at} ${where}: a price for each user`);
+  }
+  for (const [where, s] of copyOf(kuwait)) assert.doesNotMatch(s, PER_USER_PRICE, `SafarDesk ${where}: a price for each user`);
+  // the pattern bites on the withdrawn figure as each helper printed it, and passes the one-fee core's own words
+  for (const bad of ["INR 1,000 a user a month", "from ₹1,000 a user a month", "AED 50 a user a month", "QAR, SAR or AED 50 per user", "1,000 a user"]) assert.match(bad, PER_USER_PRICE);
+  for (const good of ["No fee per user", "any number of projects, sites, users, clients, subcontractors and suppliers", TWO_WAYS]) assert.doesNotMatch(good, PER_USER_PRICE);
+  // SafarDesk, one buyer's quote: the same three places, and the note under its price
+  assert.equal(
+    kuwait.tech.at(-1).body,
+    "Everything in SafarDesk is customisable: fields, pipelines, roles, modules, automations and reports. Your data and your configuration are yours, exportable any time, in a workspace in your company's name.",
+  );
+  assert.ok(kuwait.terms.includes("Your data and your configuration are always yours, in a workspace in your company's name, and you can export them at any time."));
+  const own = kuwait.faqs.find((f) => /^Who owns /.test(f.q));
+  assert.equal(own.q, "Who owns the data, and where is it kept?");
+  assert.ok(own.a.startsWith("You do. Your data and your configuration are always yours, in a workspace in your company's name, and you can export your data to Excel at any time."), own.a);
+  assert.equal(kuwait.price.currencyNote, `All prices are in Indian rupees (INR). We can invoice in KWD at the day's rate. ${TWO_WAYS}`);
+  assert.equal(copyOf(kuwait).filter(([, s]) => s.includes(TWO_WAYS)).length, 1);
+});
+
+test("Xale platform: SafarDesk says who builds it in the deck's paragraph, and the Skymark card carries the origin line in the founder's words of 13 Oct 2026 (narrative 3.6)", () => {
+  const who = kuwait.summary.at(-1);
+  assert.ok(
+    who.startsWith(
+      "Who builds it: SafarDesk is a ready product on the Xale platform (reported by our team): students, fees, trips, drivers, payroll and accounts configured on the same workspaces, roles, automations and AI that run Xale CRM, by the team that built Xale CRM and the ERP that runs ReelsBuddy, our own video production company.",
+    ),
+    who,
+  );
+  // its own delivery line (the "Delivery" tile), the platform running today, and that no one runs it yet
+  assert.equal(kuwait.atAGlance.find((x) => x.label === "Delivery").value, "Within 4 weeks");
+  assert.ok(who.includes("The platform runs today, which is why SafarDesk's own parts can be configured and added for your company within 4 weeks. No transport company runs it yet."), who);
+  // ZAJEL in the approved words (designed, development supported; never "built")
+  assert.ok(who.includes("For ZAJEL, a courier in Dubai, we designed its app and customs portal and supported their development."), who);
+  assert.equal(kuwait.summary.length, 4);
+  // the origin line (the founder, 13 Oct 2026), the long form, since this card is the page's only telling of it: our team
+  // built a CRM for Skymark (our report, labelled), what we learned there later helped us build Xale, and Skymark moved
+  // onto Xale in March 2026, as xale.in's own page says ("On Xale since March 2026", "Moved from their previous CRM")
+  const skymark = kuwait.work.find((w) => /Skymark/.test(w.name)).what;
+  assert.equal(
+    skymark,
+    "Skymark Education is a study abroad consultancy with six offices across Kerala. Our team built a CRM for it (reported by our team). Building that for a large consultancy gave us the research, the product thinking and the automation know-how that later helped us build a bigger product, Xale. Skymark moved onto Xale in March 2026, as xale.in's story of the move tells it.",
+  );
+  // the retired wordings, by name, on every string of every page (the gate above reads them too)
+  const RETIRED_ORIGIN = [/\bbecame (?:the )?Xale\b/i, /\bwhat became\b/i, /\bfirst team on\b/i, /\b(?:grew|grown|evolved) into\b/i];
+  for (const p of R.proposals) for (const [at, s] of copyOf(p)) for (const re of RETIRED_ORIGIN) assert.doesNotMatch(s, re, `${p.slug} ${at}: "${s}"`);
+  // Skymark is never sized with a number, and it is named on SafarDesk's page alone (Odanta's own test keeps it off)
+  assert.doesNotMatch(skymark, /large enterprise|\d+ (?:staff|users|counsellors|employees)/i);
+  for (const p of [pets, construction]) for (const [at, s] of copyOf(p)) assert.doesNotMatch(s, /skymark/i, `${p.slug} ${at}`);
+});
+
+test("Xale platform: the links to xale.in each page carries (links.md, the Products row: at most three, one per target, as the sitemap writes them)", () => {
+  const PLATFORM = "https://www.xale.in/platform";
+  const AI = "https://www.xale.in/ai-crm";
+  assert.deepEqual(xaleLinks(dental).sort(), [AI, XALE_VOICE_PAGE, PLATFORM].sort(), "Odanta: the platform, its assistant's page, its voice agent's page");
+  assert.deepEqual(xaleLinks(pets).sort(), [AI, XALE_VOICE_PAGE, PLATFORM].sort(), "Tailora: the same three");
+  assert.deepEqual(xaleLinks(construction).sort(), [AI, PLATFORM].sort(), "Lintora makes no AI phone calls: two");
+  assert.deepEqual(xaleLinks(kuwait), [PLATFORM], "SafarDesk has no AI: one");
+  for (const p of R.proposals) {
+    const links = xaleLinks(p);
+    assert.ok(links.length <= 3, `${p.slug}: ${links.length} links to xale.in`);
+    assert.equal(new Set(links).size, links.length, `${p.slug}: a target twice`);
+    for (const href of links) assert.match(href, /^https:\/\/www\.xale\.in\/[a-z-]+$/, `${p.slug}: ${href} (no query, no tag, the www host)`);
+  }
+  // the platform's link sits on the words "the Xale platform" (links.md, principle 3)
+  for (const { p } of OPEN_PRODUCTS) assert.deepEqual(p.builder.builtBefore[0].check, [{ label: "the Xale platform", href: PLATFORM }], p.slug);
+  assert.ok(kuwait.related.some((l) => l.label === "The Xale platform" && l.href === PLATFORM));
+});
+
+test("Xale platform, the hub: its first paragraph says all four are made on the Xale platform, with the label and the link; no retired line in its source", () => {
+  const src = readFileSync(new URL("../src/app/proposals/page.tsx", import.meta.url), "utf8");
+  // the copy (comments left out): JSX text and string literals
+  const copy = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  // (the space after a value in braces is written out since the review of 12 Oct 2026: the build had dropped one)
+  assert.match(copy, /All \{COUNT\}\{" "\}are made on\{" "\}\s*<a href=\{XALE_PLATFORM\} \{\.\.\.outsideLinkProps\(XALE_PLATFORM\)\} className=\{INLINE\}>\s*the Xale platform\s*<\/a>\{" "\}\s*\(reported by our team\)\./, "the hub's line, linked to xale.in/platform");
+  // the status stays in the first paragraph, in the H1's word: "the four", no longer "these four designs"
+  assert.match(copy, /\(reported by our team\)\. No customer runs any of the \{COUNT\}\{" "\}yet\. Each page shows what you would get\./, "the status stays in the first paragraph");
+  assert.match(copy, /exist and run today,\s+as xale\.in describes them/, "the platform exists and runs today, in xale.in's words");
+  assert.match(copy, /configured and added for each customer in its go-live weeks/);
+  for (const re of [/source code/i, /ready designs?\b/i, /what we have not built before/i, /would be new work/i, /not a running system/i, /None of these designs is a running system/i, /The working system is built when/i, /from scratch/i, /per workspace/i, /a user a month/i, /noreferrer"/, /\bbecame (?:the )?Xale\b/i, /\bwhat became\b/i, /\bfirst team on\b/i, /\b(?:grew|grown|evolved) into\b/i, PER_USER_PRICE])
+    assert.doesNotMatch(copy, re, `the hub's copy: ${re}`);
+  // its title and description are SEO release 1's, held; the H1's lighter line names the four as ready products on the
+  // Xale platform (the founder, 12 Oct 2026), never "ready designs", and the label follows in the first paragraph above
+  assert.equal(`${HUB.HUB_H1} ${HUB.hubKicker("four")}`, "Software we design and build: four ready products on the Xale platform, each with its screens, scope and price");
+  for (const s of [HUB.HUB_TITLE, HUB.HUB_DESCRIPTION, HUB.HUB_H1, HUB.hubKicker("four")]) assert.doesNotMatch(s, /ready designs?\b/i, s);
+});
+
+test("Xale platform, the template: section E's two columns are named for the platform story, and each product page links the platform's chapter once", () => {
+  const tpl = readFileSync(new URL("../src/app/proposals/_components/OpenSections.tsx", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  // the H2 names the two columns as they read (the review of 12 Oct 2026: it still said "built before, and new for
+  // you" over columns headed "On the platform already" and "Set up and added for you"); the section keeps its id,
+  // so every "#builder" link still lands
+  assert.match(tpl, /<Section id="builder" title="Who builds it: on the platform already, and added for you" lead=\{b\.lead\} wide tpl>/);
+  assert.doesNotMatch(tpl, /built before, and new for you"/, "release 1's H2 is not printed");
+  for (const words of ["On the platform already", "What the Xale platform brings, and where you can check it", "Set up and added for you", "The product&apos;s own modules, and what your build adds on top"])
+    assert.ok(tpl.includes(words), `the template prints "${words}"`);
+  for (const gone of [/>\s*Built before\s*</, /New for you\s*<\/h3>/, /What we have not built before/, /What our team has already built once/]) assert.doesNotMatch(tpl, gone);
+  // the story's home on our own site (plan 4.1 and 9.3): one link from each page that names Xale as its base
+  for (const p of R.proposals) {
+    const chapter = strings(p).filter(([at, v]) => /href$/.test(at) && v === XALE_CHAPTER);
+    assert.equal(chapter.length, 1, `${p.slug}: ${chapter.length} links to ${XALE_CHAPTER}`);
+  }
+});
+
+/* ———————————————— the founder's decisions of 13 Oct 2026: hosting and security, in place of the review's hosting line of 12 Oct 2026 ———————————————— */
+
+/**
+ * Hosting, as the founder decided it on 13 Oct 2026 (it replaces the review's line of 12 Oct 2026, "Where your workspace
+ * is hosted is confirmed in your quote."): the Xale platform is hosted on Amazon Web Services (AWS), which is our team's
+ * report (xale.in names no host and no region), so its first use on a page carries the label. No page names a region
+ * or a city for the platform; a buyer whose contract needs the location asks, and we get it from Xale. Hosting inside
+ * a country is our promise for a build, never a place that exists today: we have set up none yet.
+ */
+const AWS_NAMED = "Amazon Web Services (AWS)";
+const AWS_LABELLED = `${AWS_NAMED} (reported by our team)`;
+/** The sentence of 12 Oct 2026, retired: no page prints it now */
+const QUOTE_SAYS_WHERE = "Where your workspace is hosted is confirmed in your quote.";
+/** Where the platform is hosted, for a buyer whose contract asks */
+const ASK_WHERE = "If your contract needs the hosting location in writing, ask and we get it from Xale.";
+/** xale.in/platform's words (read 13 Oct 2026) on a workspace and on Xale's team, as the hosting cards say them */
+const KEPT_APART = "Your workspace is kept apart from every other, and Xale's team helps inside your workspace when you ask for onboarding or support, as xale.in describes it.";
+/** Our promise for hosting inside a country, in full and as a table cell says it; and that none exists yet */
+const IN_COUNTRY = "arranged for your build and confirmed in your quote, in writing, before you sign";
+const IN_COUNTRY_CELL = "arranged for your build and confirmed in your quote";
+const NONE_YET = "We have set up none yet.";
+/**
+ * A host, or a city of a host, that SafarDesk's first proposal named. Since 13 Oct 2026 the page names the platform's
+ * host, in the approved words alone: the pattern still reads every string, with that one phrase taken out first
+ */
+const NAMED_HOST = /Supabase|Amazon|\bAWS\b|Mumbai|Frankfurt|ap-south/i;
+const withoutAwsNamed = (s) => s.split(AWS_NAMED).join("");
+/** An AWS region, by its code ("ap-south-1", "me-central-1") or the way AWS writes one ("Asia Pacific (Mumbai)") */
+const AWS_REGION =
+  /\b(?:us|eu|ap|me|sa|ca|af|il|mx|cn)-(?:north|south|east|west|central|northeast|northwest|southeast|southwest)(?:-\d)?\b|\b(?:Asia Pacific|Middle East|Europe|US East|US West|South America|Africa|Canada|Israel|Mexico) \((?=[A-Z])/;
+/** A place: a sentence that names the platform's host names none of these beside it (no region, no city, no country) */
+const HOST_PLACE =
+  /\b(?:Mumbai|Hyderabad|Delhi|Chennai|Bengaluru|Bangalore|India|Kerala|Calicut|Kozhikode|Kochi|UAE|Emirates|Dubai|Abu Dhabi|Bahrain|Manama|Saudi|Kingdom|Riyadh|Jeddah|Dammam|Qatar|Doha|Kuwait|Oman|Muscat|Gulf|Singapore|Frankfurt|Ireland|London|Paris|Stockholm|Milan|Zurich|Spain|Virginia|Ohio|Oregon|California|Tokyo|Osaka|Seoul|Sydney|Melbourne|Jakarta|Malaysia|Thailand|Hong Kong|Cape Town|Tel Aviv|S[ãa]o Paulo|Montreal|Calgary)\b/i;
+/** A promise of uptime. "The aim is zero downtime" is the one way the words "zero downtime" may print (taken out first) */
+const THE_AIM = /\bthe aim is zero downtime\b/gi;
+const UPTIME_PROMISE = [
+  /\bzero[- ]downtime\b/i,
+  /\bno downtime\b/i,
+  /\bnever (?:goes|go|went|is) down\b/i,
+  /\b\d{2,3}(?:\.\d+)? ?% (?:uptime|availability|available|of the time)\b/i,
+  /\buptime (?:of|is|guarantee|promise|SLA)\b/i,
+  /\balways (?:up|online|available)\b/i,
+];
+/** Who at Xale can see data is said in xale.in's words alone: never that nobody there can */
+const NOBODY_AT_XALE = [
+  /\b(?:nobody|no one|no-one|none) at Xale\b/i,
+  /\bXale(?:'s (?:own )?team)? (?:can(?:not|'t)|never|does not|doesn't) (?:ever )?(?:sees?|reads?|opens?|access(?:es)?|looks? at)\b/i,
+  /\bcan(?:not|'t) (?:ever )?(?:see|read|open|access) your (?:data|records|workspace)\b/i,
+];
+/** The sentences of a block of copy (a split at each full stop, question mark or exclamation mark) */
+const sentencesOf = (s) => s.split(/(?<=[.!?]”?)\s+/);
+/** The hub's copy: its source with the comments left out, as the tests above read it */
+const hubCopy = () => readFileSync(new URL("../src/app/proposals/page.tsx", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+
+test("13 Oct, SafarDesk: it runs on the Xale platform, hosted on Amazon Web Services (reported by our team); no other host, no city and no region is named", () => {
+  assert.equal(
+    kuwait.tech.find((t) => t.title === "Cloud hosting").body,
+    `SafarDesk runs on the Xale platform, hosted on ${AWS_LABELLED}. ${KEPT_APART} ${ASK_WHERE}`,
+  );
+  assert.equal(
+    kuwait.faqs.find((f) => f.q === "Who owns the data, and where is it kept?").a,
+    `You do. Your data and your configuration are always yours, in a workspace in your company's name, and you can export your data to Excel at any time. It is kept on the Xale platform, hosted on ${AWS_LABELLED}, with an automatic backup every day. ${KEPT_APART} ${ASK_WHERE} Everything in SafarDesk can be customised.`,
+  );
+  // the pattern bites on the line the page first carried, and on the host's name in any other words; the approved
+  // phrase passes, and no string of the page names another host, a host's city or a region
+  assert.match("SafarDesk runs in the cloud on Supabase or Amazon Web Services (AWS), in Mumbai, India: the nearest region both services offer.", NAMED_HOST);
+  assert.match(withoutAwsNamed("SafarDesk runs in the cloud on Supabase or Amazon Web Services (AWS), in Mumbai, India: the nearest region both services offer."), NAMED_HOST);
+  for (const bad of ["hosted on AWS in Mumbai", "hosted on Amazon's cloud", "on AWS", `hosted on ${AWS_NAMED} in Frankfurt`, `hosted on ${AWS_NAMED}, in ap-south-1`])
+    assert.match(withoutAwsNamed(bad), NAMED_HOST, `"${bad}" would pass`);
+  assert.doesNotMatch(withoutAwsNamed(`hosted on ${AWS_LABELLED}`), NAMED_HOST);
+  for (const [at, s] of copyOf(kuwait)) assert.doesNotMatch(withoutAwsNamed(s), NAMED_HOST, `${at}: "${s}"`);
+  // the host is named twice, each time with its label: the tech card and the answer
+  assert.deepEqual(copyOf(kuwait).filter(([, s]) => s.includes(AWS_NAMED)).map(([at]) => at), [`tech[${kuwait.tech.findIndex((t) => t.title === "Cloud hosting")}].body`, `faqs[${kuwait.faqs.findIndex((f) => /^Who owns /.test(f.q))}].a`]);
+  for (const [at, s] of copyOf(kuwait)) assert.equal(s.split(AWS_NAMED).length, s.split(AWS_LABELLED).length, `${at}: the host without its label`);
+  // "your quote says where" is retired: the location is Xale's to give, on request
+  for (const [at, s] of copyOf(kuwait)) assert.doesNotMatch(s, /quote says where|confirmed in your quote/i, `${at}: "${s}"`);
+  assert.equal(copyOf(kuwait).filter(([, s]) => s.includes(ASK_WHERE)).length, 2);
+  // the page's own promises stay as they were: a backup every day (xale.in's hourly figure is not printed here)
+  assert.equal(kuwait.tech.find((t) => t.title === "Daily automatic backups").body, "Your data is backed up to the cloud automatically every day, so it can be restored if something goes wrong.");
+  assert.ok(kuwait.included.includes("Cloud hosting and server charges for the first 3 months"));
+  assert.ok(kuwait.included.includes("Daily automatic cloud backups"));
+  for (const [at, s] of copyOf(kuwait)) assert.doesNotMatch(s, /every hour|hourly/i, `${at}: the page promises a backup every day`);
+  // the platform claim keeps its label on its first use, which is still "In short" (the tech card comes after it)
+  const first = strings(kuwait).find(([, s]) => /Xale platform/.test(s));
+  assert.equal(first[0], "summary[3]");
+  assert.match(first[1], /a ready product on the Xale platform \(reported by our team\)/);
+});
+
+test("13 Oct, hosting: each open product runs on the Xale platform, hosted on Amazon Web Services (reported by our team), and hosting inside a country is arranged for a build and confirmed in the quote", () => {
+  const where = (p, words) => copyOf(p).filter(([, s]) => s.includes(words)).map(([at]) => at);
+  const card = (p, title) => p.tech.findIndex((t) => t.title === title);
+  // the sentence of 12 Oct 2026 is retired on every page
+  for (const p of R.proposals) assert.deepEqual(where(p, QUOTE_SAYS_WHERE), [], p.slug);
+  // Odanta: "In short" is the first place that says where data is hosted (its last paragraph), so the label is there.
+  // It says "the platform": "In short" still names Xale once, in its first paragraph
+  assert.ok(
+    dental.summary[2].endsWith(
+      `Clinics in Kochi and across Kerala can meet us in person. The platform is hosted on ${AWS_LABELLED}, and where the law asks for patient data to stay in your country, hosting there is ${IN_COUNTRY_CELL}.`,
+    ),
+    dental.summary[2],
+  );
+  // the hosting cards, word for word: the short form, then the law (Odanta) and our promise, then that none exists yet
+  const dcard = card(dental, "Hosted in your country where the law asks");
+  assert.equal(
+    dental.tech[dcard].body,
+    `Odanta runs on the Xale platform, hosted on ${AWS_LABELLED}. ${KEPT_APART} UAE law does not allow health data from care given in the UAE to be stored or processed abroad except in a few narrow cases. So where your country's law asks, hosting inside your country, with backups and call recordings there too, is ${IN_COUNTRY}. ${NONE_YET}`,
+  );
+  const pcard = card(pets, "Hosted where it should be");
+  const GULF = `Hosting inside a Gulf country is ${IN_COUNTRY}. ${NONE_YET}`;
+  assert.equal(pets.tech[pcard].body, `Tailora runs on the Xale platform, hosted on ${AWS_LABELLED}. ${KEPT_APART} ${GULF}`);
+  const ccard = card(construction, "Hosted where it should be");
+  assert.equal(construction.tech[ccard].body, `Lintora runs on the Xale platform, hosted on ${AWS_LABELLED}. ${KEPT_APART} ${GULF} A Gulf project's camera relay sits in the same country as its data.`);
+  // Odanta's answer: the fuller form. How a workspace is kept to itself and who at Xale works in it are xale.in's
+  // words (the second is quoted whole), the aim of zero downtime is an aim, and the law's rule comes with our promise
+  const kept = dental.faqs.findIndex((f) => f.q === "Where is our data kept?");
+  assert.equal(
+    dental.faqs[kept].a,
+    `On the Xale platform, hosted on ${AWS_LABELLED}; the aim is zero downtime. Your workspace is kept to itself, as xale.in describes it: every read and write carries your workspace's ID, and the database is backed up every hour to off-site storage. In xale.in's words, “Xale's own team operates the platform and its backups, and helps inside your workspace when you ask for onboarding or support.” Where the law keeps patient data in your country, as UAE law does for records, backups and call recordings, hosting there is ${IN_COUNTRY}. In Abu Dhabi, support must also come from inside the UAE or under an exemption from the Department of Health, and we plan that with you before we start. ${ASK_WHERE} This is our reading of each country's rules in October 2026, not legal advice; your adviser confirms it before go-live.`,
+  );
+  // where each line sits: the host by name, the promise in full, "none yet", and whom to ask for the location
+  assert.deepEqual(where(dental, AWS_NAMED), ["summary[2]", `tech[${dcard}].body`, `faqs[${kept}].a`]);
+  assert.deepEqual(where(pets, AWS_NAMED), [`tech[${pcard}].body`]);
+  assert.deepEqual(where(construction, AWS_NAMED), [`tech[${ccard}].body`]);
+  assert.deepEqual(where(dental, IN_COUNTRY), [`tech[${dcard}].body`, `faqs[${kept}].a`]);
+  assert.deepEqual(where(dental, NONE_YET), [`tech[${dcard}].body`]);
+  assert.deepEqual(where(dental, ASK_WHERE), [`faqs[${kept}].a`]);
+  for (const [p, i] of [[pets, pcard], [construction, ccard]]) {
+    assert.deepEqual(where(p, IN_COUNTRY), [`tech[${i}].body`], p.slug);
+    assert.deepEqual(where(p, NONE_YET), [`tech[${i}].body`], p.slug);
+  }
+  // every mention of the host carries its label, on all three pages
+  for (const { p } of OPEN_PRODUCTS) for (const [at, s] of copyOf(p)) assert.equal(s.split(AWS_NAMED).length, s.split(AWS_LABELLED).length, `${p.slug} ${at}: the host without its label`);
+  // the tables' "Where the data lives" cells, cell by cell: on the Xale platform, or inside the country once that is
+  // arranged for a build. The location of the platform itself is given in writing on request (the India row)
+  const cells = (p) => p.markets.rows.map((r) => [r.country, r.data]);
+  const ON = "On the Xale platform";
+  assert.deepEqual(cells(dental), [
+    ["India", `${ON}; its location in writing on request`],
+    ["UAE", `Inside the UAE, with backups and call recordings: ${IN_COUNTRY_CELL}`],
+    ["Saudi Arabia", `Inside the Kingdom, ${IN_COUNTRY_CELL}`],
+    ["Qatar", `Inside Qatar, ${IN_COUNTRY_CELL}`],
+    ["Kuwait", `${ON} with your agreement, or inside Kuwait, arranged for your build`],
+    ["Oman", `${ON}, with your agreement`],
+    ["Bahrain", "Agreed with you before the build"],
+  ]);
+  assert.deepEqual(cells(pets), [
+    ["India", `${ON}; its location in writing on request`],
+    ["UAE", `Inside the UAE as the safer default, ${IN_COUNTRY_CELL}`],
+    ["Saudi Arabia", `In the Kingdom, ${IN_COUNTRY_CELL}`],
+    ["Qatar", `In Qatar, ${IN_COUNTRY_CELL}`],
+    ["Kuwait", `${ON}, with your agreement`],
+    ["Oman", `${ON}, with your agreement`],
+    ["Bahrain", "Decided together before the build"],
+  ]);
+  assert.deepEqual(cells(construction), [
+    ["India", `${ON}; its location in writing on request`],
+    ["UAE", `Inside the UAE, ${IN_COUNTRY_CELL}`],
+    ["Saudi Arabia", `In the Kingdom, ${IN_COUNTRY_CELL}`],
+    ["Qatar", `In Qatar, ${IN_COUNTRY_CELL}`],
+    ["Kuwait", `${ON} with your agreement, or inside Kuwait, arranged for your build`],
+    ["Oman", `${ON}, with your agreement`],
+    ["Bahrain", `${ON}, with the basis for the transfer recorded`],
+  ]);
+  // no cell, and no other line about where data is kept, promises a named city, a data centre or a region as if it
+  // existed today, and none says which of the host's regions we would not use
+  const PLACE_PROMISE = /Mumbai|Dammam|Riyadh|Jeddah|Doha|Manama|Muscat|Kuwait City|\bdata cent(?:re|er)s?\b|\b(?:nearest|nearby|a) region\b|\bservers? in\b|Not AWS|AWS Bahrain|the shared one in your country/i;
+  for (const bad of ["Mumbai", "Dammam or Riyadh", "A Kuwaiti data centre, or the nearest region with your agreement", "Not AWS Bahrain; agreed with you", "A nearby region you agree to", "Indian companies on servers in Mumbai"])
+    assert.match(bad, PLACE_PROMISE, `"${bad}" would pass`);
+  for (const { p } of OPEN_PRODUCTS) {
+    for (const r of p.markets.rows) {
+      assert.doesNotMatch(r.data, PLACE_PROMISE, `${p.slug} ${r.country}: "${r.data}"`);
+      assert.doesNotMatch(r.data, /Amazon|\bAWS\b/, `${p.slug} ${r.country}: the cells name the platform, never its host`);
+    }
+    for (const [at, s] of copyOf(p)) assert.doesNotMatch(s, PLACE_PROMISE, `${p.slug} ${at}: "${s}"`);
+    assert.equal(p.markets.rows.length, 7, `${p.slug}: seven rows, as before`);
+  }
+  // what a build adds still says hosting inside a Gulf country is added, in the release's words
+  assert.match(dental.builder.newForYou[2], /\(we have connected to none yet\), hosting inside the UAE or Saudi Arabia, Arabic screens and an Arabic voice\.$/);
+  assert.match(pets.builder.newForYou[2], /and hosting inside the UAE, Saudi Arabia or another Gulf country\.$/);
+  // Odanta's quoted server no longer rests on a shared one "in your country", and the Kuwait extra names no data centre
+  const server = dental.extras.find((x) => x.name === "A dedicated server");
+  assert.equal(server.detail, "A server for your clinic alone, in place of the shared platform");
+  assert.ok(server.note.endsWith("and hosting inside Kuwait."), server.note);
+});
+
+test("13 Oct, all four pages and the hub: the host carries its label on its first use, no region or city is named for it, and uptime is an aim, never a promise", () => {
+  // the patterns bite, and the approved lines pass
+  for (const bad of ["Xale is built for zero downtime.", "Zero-downtime hosting on AWS.", "100% uptime", "99.9% uptime", "It never goes down.", "There is no downtime.", "Your system is always available."]) {
+    assert.ok(UPTIME_PROMISE.some((re) => re.test(bad.replace(THE_AIM, ""))), `"${bad}" would pass`);
+  }
+  for (const good of ["Our team runs Xale with the practices AWS recommends, and the aim is zero downtime.", "hosted on Amazon Web Services (AWS) (reported by our team); the aim is zero downtime.", "the web and phone app, hosting by country, uptime checks, daily backups"])
+    assert.ok(!UPTIME_PROMISE.some((re) => re.test(good.replace(THE_AIM, ""))), `"${good}" would fail`);
+  for (const bad of ["hosted on AWS in ap-south-1", "AWS's Asia Pacific (Mumbai) region", "Middle East (UAE)", "me-central-1"]) assert.match(bad, AWS_REGION, `"${bad}" would pass`);
+  for (const good of ["AWS builds each of its regions from several separate data centres", "the UAE and Oman (8:00 am to 5:00 pm)", "Europe (and the Gulf)"]) assert.doesNotMatch(good, AWS_REGION, `"${good}" would fail`);
+  for (const bad of ["Nobody at Xale can read your data.", "Xale's team cannot see your records.", "No one at Xale can ever open your workspace.", "Xale never reads your data."])
+    assert.ok(NOBODY_AT_XALE.some((re) => re.test(bad)), `"${bad}" would pass`);
+  assert.ok(!NOBODY_AT_XALE.some((re) => re.test("Xale's own team operates the platform and its backups, and helps inside your workspace when you ask for onboarding or support.")));
+  assert.ok(!NOBODY_AT_XALE.some((re) => re.test(KEPT_APART)));
+
+  /** The checks every block of copy takes: `at` says where it sits */
+  const check = (at, s) => {
+    for (const re of UPTIME_PROMISE) assert.doesNotMatch(s.replace(THE_AIM, ""), re, `${at}: a promise of uptime: "${s}"`);
+    assert.doesNotMatch(s, AWS_REGION, `${at}: an AWS region: "${s}"`);
+    for (const re of NOBODY_AT_XALE) assert.doesNotMatch(s, re, `${at}: "${s}"`);
+    for (const sentence of sentencesOf(s)) if (/Amazon|\bAWS\b/.test(sentence)) assert.doesNotMatch(sentence, HOST_PLACE, `${at}: a place beside the host's name: "${sentence}"`);
+  };
+  assert.throws(() => check("a sample", "Xale is hosted on Amazon Web Services (AWS) in Mumbai."), /a place beside the host's name/);
+  assert.throws(() => check("a sample", "Not AWS Bahrain; agreed with you"), /a place beside the host's name/);
+  assert.doesNotThrow(() => check("a sample", `It runs on the Xale platform, hosted on ${AWS_LABELLED}. UAE clinics keep their records inside the UAE.`));
+
+  // the four pages: every string; the host's first mention, in the order the page prints its strings, carries the label
+  const FIRST = { [DENTAL]: "summary[2]", [PETS]: `tech[${pets.tech.findIndex((t) => t.title === "Hosted where it should be")}].body`, [CONSTRUCTION]: `tech[${construction.tech.findIndex((t) => t.title === "Hosted where it should be")}].body`, [SLUG]: `tech[${kuwait.tech.findIndex((t) => t.title === "Cloud hosting")}].body` };
+  for (const p of R.proposals) {
+    for (const [at, s] of copyOf(p)) check(`${p.slug} ${at}`, s);
+    const first = copyOf(p).find(([, s]) => /Amazon|\bAWS\b/.test(s));
+    assert.ok(first, `${p.slug}: the page says where the platform is hosted`);
+    assert.equal(first[0], FIRST[p.slug], `${p.slug}: where the host is first named`);
+    const i = first[1].search(/Amazon|\bAWS\b/);
+    assert.ok(first[1].startsWith(AWS_LABELLED, i), `${p.slug} ${first[0]}: the host's first mention without "(reported by our team)" beside it: "${first[1]}"`);
+    // "the aim is zero downtime" is said at most once a page, and only where the page has an answer on where data is kept
+    assert.ok(copyOf(p).reduce((n, [, s]) => n + (s.match(THE_AIM) ?? []).length, 0) <= 1, `${p.slug}: the aim, at most once`);
+  }
+  assert.deepEqual(copyOf(dental).filter(([, s]) => /\bthe aim is zero downtime\b/i.test(s)).map(([at]) => at), [`faqs[${dental.faqs.findIndex((f) => f.q === "Where is our data kept?")}].a`], "Odanta's answer says the aim");
+
+  // the hub: its copy, sentence by sentence; one sentence in "Who builds it" names the host, with the label
+  const copy = hubCopy();
+  const flat = copy.replace(/\s+/g, " ");
+  check("the hub", flat);
+  const HUB_HOST = `The platform is hosted on ${AWS_LABELLED}; each workspace is kept apart from every other, and the database is backed up every hour to off-site storage, as xale.in describes it.`;
+  assert.ok(flat.includes(`<p className={P}> ${HUB_HOST} </p>`), "the hub's sentence on hosting");
+  assert.equal(flat.split("Amazon").length - 1, 1, "the hub names the host once");
+  assert.ok(flat.startsWith(AWS_LABELLED, flat.search(/Amazon|\bAWS\b/)), "the hub's first mention of the host carries the label");
+  const block = flat.slice(flat.indexOf('<Block id="built-before"'), flat.indexOf('<Block id="new-for-us"'));
+  assert.ok(block.includes(HUB_HOST), 'it sits in "Who builds it"');
+  assert.doesNotMatch(block.slice(block.indexOf(HUB_HOST), block.indexOf(HUB_HOST) + HUB_HOST.length), /<a |<Link /, "with no new link");
+  // what is added: hosting inside a Gulf country is added for a build, none is set up yet, and the quote confirms it
+  assert.ok(
+    copy.includes('"Hosting inside a Gulf country, and a link to any Gulf government or insurance system, added for your build. We have set up none and connected to none yet. Hosting inside your country is confirmed in your quote, in writing, before you sign."'),
+    "the hub's line on hosting inside a Gulf country",
+  );
+  assert.ok(!copy.includes(QUOTE_SAYS_WHERE), "the sentence of 12 Oct 2026 is retired on the hub");
+  assert.equal(copy.split("confirmed in your quote").length - 1, 1, "once on the hub");
+  // the price (decision A): the two ways to pay keep their words with no figure, and enterprise pricing is on request
+  assert.ok(flat.includes("Each is one fee as priced, or a subscription, quoted on request."), "the hub's two ways to pay");
+  assert.equal(flat.split("Enterprise custom deployment and enterprise pricing are available on request.").length - 1, 1, "the enterprise line, once");
+  for (const re of [PER_USER_PRICE, /\b(?:499|949|999|9,999)\b/]) assert.doesNotMatch(flat, re, `the hub's copy: ${re}`);
+});
+
+/* ———————————————— the review of the Xale platform release (12 Oct 2026): the honest "our first" lines, section E's heading, the hub's words ———————————————— */
+
+/**
+ * The honesty pins the Xale platform release took out of this file (git diff 3b54847..HEAD), each put back on the
+ * sentence that carries the same fact today, in its exact words. Where release 1's own words are on the retired list
+ * (PLATFORM_NEVER), the fact is pinned in the words the page uses now; where the page had stopped saying it, the review
+ * put a plain sentence back first (OUR_FIRSTS, and the last sentence of two leads).
+ */
+const ZAJEL_CARD =
+  "ZAJEL is a courier in Dubai. We designed the portal its clients use for customs documents with Dubai Customs, and supported its development. We designed the ZAJEL app, where people book a delivery, track it and follow the rider live on a map, and supported its build. We also designed and built its new website.";
+const PLATFORM_LINE = "The Xale platform keeps each workspace to itself, with backups and exports, as xale.in describes it.";
+const INVOICING = "The invoicing we have built so far runs in India.";
+
+test("the review, the honest lines: each \"our first\" sentence is on its page once, at the place a buyer meets the part", () => {
+  const [offline, relay, arabicNote, arabicFaq, arabicPets] = OUR_FIRSTS;
+  const where = (line) => R.proposals.flatMap((p) => copyOf(p).filter(([, s]) => s.includes(line)).map(([at]) => `${p.productName} ${at}`));
+  // Lintora (release 1: "We have not built an offline-first app before, so this part is new work in your build ...";
+  // "We have not built a camera relay before, so this part is new work in your build")
+  const weak = construction.faqs.findIndex((f) => f.q === "Does it work on site with a weak signal?");
+  const step = construction.timeline.findIndex((t) => /camera relay/.test(t.what));
+  assert.deepEqual(where(offline), [`Lintora faqs[${weak}].a`]);
+  assert.ok(construction.faqs[weak].a.endsWith(`The offline site app is added on top of the platform for your build. ${offline}`));
+  assert.deepEqual(where(relay), [`Lintora timeline[${step}].what`]);
+  assert.ok(construction.timeline[step].what.endsWith(`The relay is added on top of the platform for your build. ${relay}`));
+  // Odanta (release 1: "An Arabic voice is new work for us, tested on your own calls first"; "An Arabic voice for
+  // Odanta Voice would be new work for us, tested on your own calls before it goes live")
+  const voice = dental.extras.findIndex((x) => x.name === "Odanta Voice, the AI receptionist: first call flow");
+  const langs = dental.faqs.findIndex((f) => f.q === "Does it work in Malayalam and Arabic?");
+  assert.deepEqual(where(arabicNote), [`Odanta extras[${voice}].note`]);
+  assert.ok(dental.extras[voice].note.endsWith(`they start only after your telecom provider and adviser confirm. ${arabicNote}`));
+  assert.deepEqual(where(arabicFaq), [`Odanta faqs[${langs}].a`]);
+  assert.ok(dental.faqs[langs].a.endsWith(`written with a native Arabic writer and never machine-translated. ${arabicFaq}`));
+  assert.match(dental.extras.find((x) => x.name === "Arabic for staff and patients").note, /No Arabic voice in this price\.$/);
+  // Tailora (release 1: "We have not built an Arabic voice before, so one would be trialled on your own calls before
+  // going live"), in this page's own words
+  const pvoice = pets.extras.findIndex((x) => x.name === "Tailora Voice, the AI receptionist: first call flow");
+  assert.deepEqual(where(arabicPets), [`Tailora extras[${pvoice}].note`]);
+  assert.equal(pets.extras[pvoice].note, `In India, outgoing calls wait for your declaration to your telecom provider. ${arabicPets}`);
+  assert.match(pets.extras.find((x) => x.name === "Arabic for staff and pet parents").note, /The phone voice stays in English or Malayalam at this price\.$/);
+  // and no page says "our first" in any other sentence
+  for (const p of R.proposals) for (const [at, s] of copyOf(p)) assert.doesNotMatch(withoutOurFirsts(s), /\bour first\b/i, `${p.slug} ${at}: "${s}"`);
+});
+
+test("the review, the honest lines: section E's left column names the work each row rests on, in its published words (release 1: every \"built before\" row named Xale, ReelsBuddy or ZAJEL)", () => {
+  const rows = (p) => p.builder.builtBefore.map((r) => q(r.built));
+  const telecaller = q(`${AG.P14} ${AG.P15a} ${AG.P15b}`);
+  // Odanta: seven rows, each a line of xale.in or of the Xale case study
+  assert.deepEqual(rows(dental), [
+    PLATFORM_LINE,
+    "Xale CRM: five-level access per stage, branch and field.",
+    "Xale CRM: each staff role has its own follow-ups.",
+    "Xale CRM: 26 automation actions, retried and logged in plain English.",
+    "Xale CRM: a student portal to follow each application.",
+    q(`${AG.P1} ${AG.P6}`),
+    telecaller,
+  ]);
+  // Tailora: the same sentences, in its own order
+  assert.deepEqual(rows(pets), [
+    PLATFORM_LINE,
+    "Xale CRM: each staff role has its own follow-ups.",
+    "Xale CRM: five-level access per stage, branch and field.",
+    "Xale CRM: 26 automation actions, retried and logged in plain English.",
+    "Xale CRM: a student portal to follow each application.",
+    q(AG.P1),
+    telecaller,
+  ]);
+  // Lintora: four rows, the Xale case study's list folded into one
+  assert.deepEqual(rows(construction), [
+    PLATFORM_LINE,
+    "Xale CRM: each staff role has its own follow-ups.",
+    "Xale CRM: a report builder where every number opens the leads behind it. Five-level access per stage, branch and field. A student portal to follow each application. 26 automation actions, retried and logged in plain English.",
+    q(`${AG.P1} ${AG.P6}`),
+  ]);
+  // every row gives a place to check it, and none is called a part of the product that runs today
+  for (const { p } of OPEN_PRODUCTS)
+    for (const r of p.builder.builtBefore) {
+      assert.ok(r.check?.length, `${p.slug}: "${r.part}" has no place to check it`);
+      assert.match(r.built, /^(?:The Xale platform|Xale CRM|Xale AI|Xale's)/, `${p.slug}: "${r.built}" opens on whose work it is`);
+    }
+});
+
+test("the review, the honest lines: what our team built once elsewhere is said beside what is added, with its limit (release 1: the ReelsBuddy rows; \"new for you\" said what we had never built)", () => {
+  // the first line of the right column ends on the two facts no wording may drop: no one runs the modules, and we
+  // have no client in the trade (release 1: "We have no dental client", "No pet business is our client", "We have no
+  // construction software client")
+  assert.ok(dental.builder.newForYou[0].endsWith("No clinic runs them yet, and we have no dental client."), dental.builder.newForYou[0]);
+  assert.ok(pets.builder.newForYou[0].endsWith("No pet business runs them yet, and none is our client."), pets.builder.newForYou[0]);
+  assert.ok(construction.builder.newForYou[0].endsWith("No construction company runs them yet, and we have no construction software client."), construction.builder.newForYou[0]);
+  // ReelsBuddy's ERP is our team's other work: one line a page, with what it has and the limit of our invoicing
+  assert.equal(dental.builder.newForYou[1], `Bills and accounts: our team built accounts and auditing once, in ReelsBuddy's ERP. ${INVOICING}`);
+  assert.equal(
+    pets.builder.newForYou[1],
+    `The grooming board and the bills: our team built a board and billing like these once, in ReelsBuddy's ERP. Its production board, where every sold video is a card that moves across stages, held 423 cards on 28 September 2026. ${INVOICING}`,
+  );
+  assert.equal(construction.builder.newForYou[1], `Our team built boards, accounts and attendance once, in ReelsBuddy's ERP. ${INVOICING}`);
+  for (const { p } of OPEN_PRODUCTS) {
+    const erp = p.builder.newForYou.filter((x) => /ReelsBuddy/.test(x));
+    assert.equal(erp.length, 1, `${p.slug}: one line on ReelsBuddy's ERP`);
+    assert.match(erp[0], /[Oo]ur team built .+ once, in ReelsBuddy's ERP\./, erp[0]);
+    assert.ok(erp[0].endsWith(INVOICING), erp[0]);
+    assert.ok(p.builder.checks[0].text.includes("ReelsBuddy's ERP is private"), `${p.slug}: the first check says the ERP cannot be opened`);
+  }
+  // the software our team built is not the trade's software (release 1's leads opened "None of this is dental
+  // software." and "We have not built construction software before."), in the plain words the review put back
+  assert.ok(
+    dental.builder.lead.endsWith(
+      "No clinic runs it yet. Xale CRM and ReelsBuddy's ERP are not dental software. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube. ReelsBuddy is a Marketlube company.",
+    ),
+    dental.builder.lead,
+  );
+  assert.ok(construction.builder.lead.endsWith("ReelsBuddy, a Marketlube company, runs on an ERP we built. Neither system is construction software."), construction.builder.lead);
+  // what a build adds, and what we have not done yet (release 1's "new for you" lines, in today's words)
+  assert.match(dental.builder.newForYou[2], /a link to NABIDH, Malaffi, Riayati, NPHIES, eClaimLink or Shafafiya \(we have connected to none yet\)/);
+  assert.match(dental.builder.newForYou[2], /hosting inside the UAE or Saudi Arabia, Arabic screens and an Arabic voice\.$/);
+  assert.equal(dental.builder.newForYou[3], "An AI call that a rule starts, added on top for Odanta Voice. Xale's telecaller is a call a person starts on one student.");
+  assert.equal(dental.extras.find((x) => x.name === "Insurance e-claims").note, "Each platform onboards and tests the connection, and we have connected to none yet. The American Dental Association's code licence for Dubai claims is billed at cost.");
+  assert.ok(dental.faqs.find((f) => /^Are NABIDH/.test(f.q)).a.endsWith("We have not yet connected a system to NABIDH, Malaffi or NPHIES, and we plan the authority's testing into the timeline."));
+  assert.match(pets.builder.newForYou[2], /a link to a lab machine \(quoted for your machine's make and model\), Arabic screens and an Arabic voice, and hosting inside the UAE, Saudi Arabia or another Gulf country\.$/);
+  assert.equal(pets.builder.newForYou[3], "An AI phone call that a rule starts, added on top for Tailora Voice. Xale's telecaller is a call a person starts with one student.");
+  assert.ok(construction.builder.newForYou[2].endsWith("Every camera picture on this page is an illustration."), construction.builder.newForYou[2]);
+  for (const part of ["the offline site app", "the camera relay for the live view", "a Gulf salary file (WPS, Mudad or LMRA)", "an e-invoicing link outside India", "Arabic screens"])
+    assert.ok(construction.builder.newForYou[2].includes(part), `Lintora's added-for-your-build line names ${part}`);
+  // Lintora says twice more, where a buyer weighs it, that no one runs it
+  assert.ok(construction.fit.other.body[1].endsWith("And no construction company runs Lintora yet, so a firm that needs software working next week should buy something that runs today."));
+  assert.ok(construction.faqs.find((f) => /^How do you choose the best construction ERP/.test(f.q)).a.includes("Then ask who runs it today. No company runs Lintora yet, so weigh that too."));
+  assert.equal(
+    construction.ai.gap,
+    "Xale's telecaller is a call a person starts with one student. Lintora makes no AI phone calls at all. Ask Lintora is set up on construction records for your build, so we test it on your own projects before your team relies on it.",
+  );
+  // the questions that say it in the buyer's words
+  assert.ok(dental.faqs.some((f) => f.q === "Why trust a team with no dental client yet?"));
+  assert.ok(pets.faqs.some((f) => f.q === "Why trust a team with no pet business client yet?"));
+  assert.equal(dental.markets.lead.split(". ")[1], "No customer in any of these countries runs Odanta yet");
+});
+
+test("the review, the honest lines: ZAJEL is work we designed and supported, never work we built (release 1's row: \"we designed the customs portal and the app and supported their development\")", () => {
+  // the card, on the two pages that carry it, word for word
+  for (const p of [dental, kuwait]) assert.equal(p.work.find((w) => w.name === "ZAJEL").what, ZAJEL_CARD, p.slug);
+  assert.equal(dental.work.find((w) => w.name === "ZAJEL").href, "/case-studies/zajel");
+  // SafarDesk's "In short" names it in the same approved words
+  assert.ok(kuwait.summary.at(-1).includes("For ZAJEL, a courier in Dubai, we designed its app and customs portal and supported their development."));
+  // Tailora and Lintora have no ZAJEL card and no ZAJEL line
+  for (const p of [pets, construction]) for (const [at, s] of copyOf(p)) assert.doesNotMatch(s, /zajel/i, `${p.slug} ${at}`);
+  // no page says we built its portal or its app (its website, we did build)
+  const BUILT_IT = /\bbuilt (?:the|its|ZAJEL's) (?:customs )?(?:portal|app)\b|\bbuilt (?:the |its )?ZAJEL(?:'s)? (?:customs )?(?:portal|app)\b/i;
+  assert.match("For ZAJEL, we built the customs portal and the app.", BUILT_IT);
+  assert.match("We built ZAJEL's app.", BUILT_IT);
+  assert.doesNotMatch(ZAJEL_CARD, BUILT_IT);
+  for (const p of R.proposals) for (const [at, s] of copyOf(p)) if (/zajel/i.test(s)) assert.doesNotMatch(s, BUILT_IT, `${p.slug} ${at}: "${s}"`);
+});
+
+test("the review, the honest lines: the status line under each H1, and the samples said to be samples (release 1: \"No clinic runs Odanta yet. ...\"; \"not a running system\")", () => {
+  // the first sentence is release 1's, unchanged; the second is the Xale platform release's
+  assert.equal(dental.honesty, "No clinic runs Odanta yet. It is a ready product on the Xale platform (reported by our team), set up for your clinic.");
+  assert.equal(pets.honesty, "No pet business runs Tailora yet. It is a ready product on the Xale platform (reported by our team), set up for your business.");
+  assert.equal(construction.honesty, "No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.");
+  assert.ok(kuwait.summary.at(-1).includes("No transport company runs it yet."));
+  // the sample screens stay labelled as samples, in section E's second check
+  assert.equal(dental.builder.checks[1].text, "Open the 10 sample screens on this page. They are samples with a made-up clinic, not a clinic's live system.");
+  assert.equal(pets.builder.checks[1].text, "Click through the sample screens on this page. They are samples with made-up data, not a pet business's live system.");
+  assert.equal(construction.builder.checks[1].text, "Click through the 16 sample screens on this page. They are samples with made-up data, not a company's live system.");
+});
+
+test("the review, the hub: its body says what its H1 says (four ready products, set up for each company), and no value in braces loses its space", () => {
+  const src = readFileSync(new URL("../src/app/proposals/page.tsx", import.meta.url), "utf8");
+  // the copy (comments left out): JSX text and string literals
+  const copy = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const flat = copy.replace(/\s+/g, " ");
+  // the first paragraph: we set each product up for each company; it no longer says "build it to order"
+  assert.ok(flat.includes('publish its sample screens, its scope and its price, and set it up for each company. All {COUNT}{" "}are made on{" "}'), "the first paragraph");
+  assert.doesNotMatch(flat, /buil[dt] (?:it )?to order/i, "the body never says built to order (the held description still does)");
+  assert.match(HUB.HUB_DESCRIPTION, /built to order/, "the description is SEO release 1's, held for its 28 days");
+  // "products", as the H1 says. "design" stays only where it means what a buyer looks at, and in the section's id
+  const KEPT = ["We design software for one kind of business at a time", "Why we publish the design and the price before you pay", "See the design on a 20-minute call, or at our office in HiLITE Business Park, Calicut"];
+  for (const line of KEPT) assert.ok(flat.includes(line), `the hub prints "${line}"`);
+  const rest = KEPT.reduce((t, line) => t.split(line).join(""), flat).replace(/href="#designs"|id="designs"|aria-labelledby="designs-title"|id="designs-title"/g, "");
+  assert.doesNotMatch(rest, /\bdesigns?\b/i, "a product is called a design somewhere on the hub");
+  for (const words of [
+    'See the {COUNT}{" "}products',
+    '{Count}{" "}products, each on its own page',
+    "So each product has a page of its own",
+    'title: "The product", body: "Open a product\'s page.',
+    "We set the product up around them",
+    "Each product's page gives its own dates.",
+    "Each product&apos;s own modules are configured and added for each customer in its go-live weeks",
+    'title="What is added for each product, on top of the platform"',
+    'lines are true of all {COUNT}{" "}products.',
+    'eyebrow="See a product"',
+    'lead="Tell us which product fits your business.',
+  ])
+    assert.ok(flat.includes(words), `the hub prints "${words}"`);
+  // the anchors other pages may link keep their ids
+  for (const id of ['<section id="designs"', '<Block id="why"', '<Block id="how-it-works"', '<Block id="built-before"', '<Block id="new-for-us"']) assert.ok(copy.includes(id), id);
+  // what is added, line by line: the first says there is no customer yet, in the H1's count
+  assert.ok(copy.includes("`No customer yet. No company runs any of the ${COUNT}, so there are no users, results, ratings or reviews to show you.`"), "the first line of what is added");
+  assert.doesNotMatch(copy, /"A customer\. /, "the first line no longer reads as if a customer were added");
+  // who Xale is sold to, as xale.in/industries lists it (read 12 Oct 2026): its three buyers and its other templates
+  assert.ok(
+    copy.includes("Xale itself is sold on xale.in to study abroad consultancies, academies and colleges, with templates for manpower, travel and video production teams too."),
+    "Xale's own buyers",
+  );
+  assert.doesNotMatch(copy, /sold today to study abroad consultancies/);
+  // hosting: the line is the founder's of 13 Oct 2026 now (pinned word for word in "13 Oct, all four pages and the hub"):
+  // hosting inside a Gulf country is still added for a build, none is set up yet, and the quote confirms it in writing
+  assert.ok(copy.includes('"Hosting inside a Gulf country, and a link to any Gulf government or insurance system, added for your build. We have set up none and connected to none yet. '));
+  assert.ok(copy.includes('Hosting inside your country is confirmed in your quote, in writing, before you sign."'));
+  assert.ok(!copy.includes(QUOTE_SAYS_WHERE), "the sentence of 12 Oct 2026 is retired");
+  // payroll, where it is a module: added on top of the platform, with no published past work
+  assert.ok(copy.includes("payroll, added on top of the platform. No past payroll work of ours is published."));
+  // JSX text: a value in braces that words follow on the same line is followed by {" "} (the build dropped the space
+  // of "All {COUNT} are made" once, and the page printed "All fourare made")
+  const page = copy.slice(copy.indexOf("export default function ProposalsHub"));
+  const DROPPED = /\}[ ]+[A-Za-z(]/;
+  assert.match("            All {COUNT} are made on the Xale platform", DROPPED);
+  assert.doesNotMatch('            All {COUNT}{" "}are made on the Xale platform', DROPPED);
+  for (const line of page.split("\n")) {
+    // text lines only: not a tag, not an attribute, not a JavaScript string
+    if (!/^\s*[A-Za-z({]/.test(line) || /^\s*[A-Za-z-]+=/.test(line) || /[`]/.test(line)) continue;
+    assert.doesNotMatch(line, DROPPED, `a space after a value in braces is left to the compiler: "${line.trim()}"`);
+  }
+  assert.ok(page.includes('All {COUNT}{" "}are made on the Xale platform (reported by our team). Its workspaces, roles, automations, reports and AI'));
+  assert.ok(flat.includes('and no customer runs any of the{" "} {COUNT}{" "}yet.'));
+});
+
+test("the review, Lintora: payroll is said one way (added on top of the platform for the build), in the lead, the right column and the FAQ", () => {
+  const b = construction.builder;
+  // the lead's list of what is configured on the workspaces, roles, automations and AI that run Xale CRM has no payroll
+  assert.ok(b.lead.includes("the company's sites, RA bills, retention and client view configured on the same workspaces, roles, automations and AI that run Xale CRM."), b.lead);
+  assert.doesNotMatch(b.lead, /payroll/i);
+  // the right column lists it once, under what is added on top of the platform, and not among the modules set up on it
+  assert.doesNotMatch(b.newForYou[0], /payroll/i);
+  assert.match(b.newForYou[2], /^Added on top of the platform for your build: the offline site app, the camera relay for the live view, payroll, a Gulf salary file \(WPS, Mudad or LMRA\)/);
+  assert.equal(b.newForYou.filter((x) => /payroll/i.test(x)).length, 1);
+  // the answer a buyer reads about payroll says the same, with the fact release 1 printed under "new for you"
+  // ("Payroll, as published past work"), in the hub's words
+  const pay = construction.faqs.find((f) => f.q === "Does it handle labour attendance and payroll, including WPS in the Gulf?");
+  assert.ok(pay.a.endsWith("Payroll is added on top of the platform for your build, and no past payroll work of ours is published."), pay.a);
+  assert.match(pay.a, /Indian payroll with PF, ESI, professional tax and TDS is in the core\./, "it is in the core's scope and price, as before");
+  // no sentence of the page says payroll is already on the platform, or configured on what runs Xale CRM
+  for (const [at, s] of constructionStrings()) for (const sentence of s.split(/(?<=[.!?])\s+/)) if (/payroll/i.test(sentence)) assert.doesNotMatch(sentence, /configured on the same|on the platform already|that run Xale CRM/i, `${at}: "${sentence}"`);
+  // the hub says the same of the products with a payroll module
+  const hub = readFileSync(new URL("../src/app/proposals/page.tsx", import.meta.url), "utf8");
+  assert.ok(hub.includes("payroll, added on top of the platform. No past payroll work of ours is published."));
+});
+
+test("the review, links: each of the four pages still links the ERP service page from its own copy", () => {
+  const ERP = "/services/erp-development";
+  // "We build other software too" carries it on every page (its pills print on screen and on paper)
+  for (const p of R.proposals) assert.ok(p.otherSoftware.links.some((l) => l.href === ERP && l.label === "ERP development"), `${p.slug}: "${p.otherSoftware.title}" links ${ERP}`);
+  // Tailora lost its only link with section E's old "Check it" line; it sits beside the sentence that names ERPs
+  assert.match(pets.otherSoftware.body, /and ERPs for groups with several branches\.$/);
+  assert.deepEqual(
+    pets.otherSoftware.links.filter((l) => l.href.startsWith("/services/")).map((l) => l.href),
+    ["/services/custom-software-development", "/services/app-development", "/services/ecommerce-development", "/services/crm-development", ERP, "/services/ai-automation"],
+  );
+  // no page links it more than twice (the pills, and "Related pages" on the two pages that had it there)
+  for (const p of R.proposals) {
+    const n = strings(p).filter(([at, v]) => /href$/.test(at) && v === ERP).length;
+    assert.ok(n >= 1 && n <= 2, `${p.slug}: ${n} links to ${ERP}`);
+  }
+});
+
+test("the review, the first question: \"Is it a ready product?\" is answered as the line under the H1 says it, and the status follows at once", () => {
+  const answer = (p) => p.faqs.find((f) => f.q === `Is ${p.productName} a ready product?`).a;
+  assert.equal(
+    answer(dental),
+    "Yes, as a product on the Xale platform (reported by our team): the platform runs today, and Odanta's own modules are configured and added for your clinic before go-live. No clinic runs it yet. What runs today is Xale's workspaces, roles, automations, reports and AI, as xale.in describes them. Odanta's modules are set up on your chairs, dentists, price list and roles, and go-live is within 6 weeks. You see a first working draft in about 7 to 10 days, and you pay the second half only after your team has tested it and approved it.",
+  );
+  assert.equal(
+    answer(pets),
+    "Yes, as a product on the Xale platform (reported by our team): the platform is live today, and Tailora's own modules are configured and added for your business before go-live. No pet business uses it yet. What is live is Xale: its workspaces, roles, automations, reports and AI, as xale.in describes them. Tailora's modules are shaped around your services, staff, rooms and kennels, and go-live is inside 6 weeks. A working draft reaches you in about 7 to 10 days, and the second half is due only when your team has tried it and signed off.",
+  );
+  assert.equal(
+    answer(construction),
+    "Yes, as a product on the Xale platform (reported by our team): the platform runs today, and Lintora's own modules are configured and added for your company before go-live, within 8 weeks. No construction company runs it yet. What runs today is Xale's workspaces, roles, automations, reports and AI, as xale.in describes them.",
+  );
+  for (const { p, who } of OPEN_PRODUCTS) {
+    // the line under the H1 and the answer use the same words for what the product is, each with the label
+    const SAME = "product on the Xale platform (reported by our team)";
+    assert.ok(p.honesty.includes(`It is a ready ${SAME}`), p.honesty);
+    assert.ok(answer(p).startsWith(`Yes, as a ${SAME}: `), answer(p));
+    // a reader who stops after two sentences has the status too
+    const two = sentences(answer(p)).slice(0, 2).join(" ");
+    assert.match(two, new RegExp(`No ${who} (?:runs|uses) it yet\\.$`), two);
+    // the answer never says a module of the product runs today: what runs is named as Xale's
+    assert.match(answer(p), /What (?:runs today|is live) is Xale/);
+    assert.doesNotMatch(answer(p), new RegExp(`${p.productName}(?:'s own modules)? (?:runs|run|is live|are live) today`));
+  }
+  // SafarDesk's page asks no such question; its "In short" says it, with the label and the status
+  assert.ok(!kuwait.faqs.some((f) => /ready product/i.test(f.q)));
 });

@@ -3,6 +3,7 @@ title: "Jewellery Marketing for the Wedding Season"
 description: "Jewellery marketing ideas for the Kerala and Gulf wedding season: a 12-week plan, bridal films, WhatsApp viewings, NRI targeting, HUID trust and budgets."
 date: "2026-09-29"
 updated: "2026-10-10" # RELEASE_DAY (push 24a): the jewellery page no longer linked (link only: dated under the 24a brief's every-changed-post rule, not CONTENT-AUTHORING §6)
+# 12 Oct 2026 (Xale platform release): the visit log step names and links the platform our CRMs run on (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["jewellery", "wedding-season", "kerala", "uae", "video"]
 keyword: "jewellery marketing ideas"
@@ -117,7 +118,7 @@ This is not legal advice, but these points come up in every jewellery campaign w
 Almost every bridal sale closes at the counter, so ad platforms only ever see clicks and chats. Unless you connect the two, the loudest channel gets the credit.
 
 1. **Give every booking a source.** Click-to-WhatsApp chats carry the ad they came from; landing pages use tagged links; print and outdoor get their own number or QR code.
-2. **Log the visit and the bill against the booking.** A [WhatsApp CRM](/blog/whatsapp-crm-guide) records who booked, who showed up and what they bought, without staff typing it twice.
+2. **Log the visit and the bill against the booking.** A [WhatsApp CRM](/blog/whatsapp-crm-guide) records who booked, who showed up and what they bought, without staff typing it twice. When we set one up for a showroom, it is [built on Xale](https://www.xale.in/platform), the CRM platform by Xale Private Limited (reported by our team).
 3. **Send outcomes back to the ad platforms.** Meta and Google both accept offline conversion data, so campaigns learn which chats turned into buyers rather than which ones typed "price?".
 4. **Watch three numbers weekly:** first-reply time on WhatsApp (we plan for under ten minutes), the share of enquiries that book and keep a viewing, and revenue per kept viewing by source.
 

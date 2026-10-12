@@ -1,9 +1,10 @@
 /**
  * /proposals/construction-erp-software: Lintora, the construction ERP
  * proposal (11 Oct 2026; docs/research/construction-2026-10-11/). An open
- * proposal, a ready design offered to any contractor, builder, developer or
- * interior fit-out firm, priced "from" by src/content/prices.ts, rendered by
- * ../_components/OpenProposalPage.tsx from its content file
+ * proposal, a ready product on the Xale platform (reported by our team; no
+ * construction company runs it yet) offered to any contractor, builder,
+ * developer or interior fit-out firm, priced "from" by src/content/prices.ts,
+ * rendered by ../_components/OpenProposalPage.tsx from its content file
  * (src/content/proposals/construction-erp-software.ts).
  *
  * Its own route folder, as Odanta's and Tailora's (../dental-clinic-

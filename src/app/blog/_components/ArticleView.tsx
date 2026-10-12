@@ -27,12 +27,15 @@ import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PostGrid } from "@/app/blog/_components/PostGrid";
 import { blogPostingJsonLd, breadcrumbJsonLd, faqJsonLd, SITE_URL } from "@/lib/seo";
+import { xaleEntityOf } from "@/lib/xale-links";
 
 export function ArticleView({ post, related }: { post: BlogPost; related: BlogPost[] }) {
   const path = `/blog/${post.slug}`;
   const category = categoryName(post.category);
   const topic = topicOf(post.category);
   const faqs = extractFaqs(post.content);
+  // Xale's node on xale.in: `about` only when the title names Xale, else `mentions` (src/lib/xale-links.ts)
+  const xale = xaleEntityOf(post);
   const toc = tocItems(post.headings);
   const tone = { "--acc": topic.accent, "--acc-text": topic.text } as CSSProperties;
   // the cover's photos (real work or captioned stock) for the markup; a cover of words only keeps the share card
@@ -54,6 +57,12 @@ export function ArticleView({ post, related }: { post: BlogPost; related: BlogPo
             // post has them; the text card stays the og:image either way (opengraph-image.tsx)
             image: photos.length ? photos : `${SITE_URL}${path}/opengraph-image`,
             primaryImage: photos[0],
+            // Xale's own entity (xale.in declares it): a post whose title names Xale is about it; any other
+            // post that is tagged "xale" or links xale.in only mentions it (it has a subject of its own). One
+            // entity whose home is xale.in, so these posts send the search engines and AI answers to xale.in
+            // for "Xale", never to a second Xale declared here.
+            about: xale.about,
+            mentions: xale.mentions,
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

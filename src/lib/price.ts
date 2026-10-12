@@ -19,6 +19,12 @@
  * currency (figureIn, fromIn), the currencies a row prints in (marketsFor),
  * every market on one line (marketsLine) and a computed sum (sumIn). A
  * proposal's content builds its figures with these, never typing a digit.
+ *
+ * The subscription (the founder, 13 Oct 2026): it has no figure of ours, so
+ * no helper here prints a price for each user. A build taken as a
+ * subscription runs on one of Xale's own plans, said in words alone
+ * (SUBSCRIPTION_LINE and ENTERPRISE_LINE in src/content/prices.ts). The
+ * row, its "a user a month" unit and saasLine() of 12 Oct 2026 are gone.
  */
 import { getPrice, type Currency, type Price, type PriceId } from "@/content/prices";
 

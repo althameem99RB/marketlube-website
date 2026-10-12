@@ -2,6 +2,7 @@
 title: "Offline Conversion Tracking: Feed CRM Sales Back to Ads"
 description: "Offline conversion tracking for lead businesses: send CRM stages and sales back to Google Ads and Meta, with 2026's Data Manager change and the upload windows."
 date: "2026-10-07"
+# 12 Oct 2026 (Xale platform release): the two "custom CRM" sentences reworded (the CRMs we build are on Xale), with links to xale.in's platform and Meta lead ads pages (links and one-line corrections: no date change, CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["offline-conversions", "google-ads", "meta-ads", "conversions-api", "crm", "lead-generation"]
 keyword: "offline conversion tracking"
@@ -72,7 +73,7 @@ For the values, work backwards from a sale. If an average booking earns ₹3 lak
 The identifier has to survive from the ad to the CRM record. Each channel loses it differently:
 
 - **Website forms.** With auto-tagging on, Google adds a `gclid` parameter to the landing page address, and Meta adds `fbclid`, which its pixel stores in the `_fbc` cookie. Capture both into hidden form fields and save them on the lead, along with email and phone. Redirects and form plug-ins that strip URL parameters are the usual leak; test with a real ad click. Our [landing page checklist](/blog/landing-page-checklist) covers the rest of the page.
-- **Meta lead ads.** Save the lead ID that arrives with each lead. Meta's [lead ads guide](https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/retrieving) (updated 21 May 2026) delivers new leads by webhook in near real time, with a `leadgen_id` you can store. Xale, the CRM built by the team behind Marketlube, saves the campaign and form tags on every Meta lead and syncs ad spend daily, which is the data this whole loop depends on.
+- **Meta lead ads.** Save the lead ID that arrives with each lead. Meta's [lead ads guide](https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/retrieving) (updated 21 May 2026) delivers new leads by webhook in near real time, with a `leadgen_id` you can store. Xale, the CRM built by the team behind Marketlube, [saves the campaign and form tags on every Meta lead](https://www.xale.in/meta-lead-ads-crm) and syncs ad spend daily, which is the data this whole loop depends on.
 - **Calls.** Google's call reporting uses Google forwarding numbers, which are available in India, but its [call reporting page](https://support.google.com/google-ads/answer/2454052) notes that the caller's number isn't shown for Indian calls, and the UAE isn't on its list of countries. In practice, record the caller's mobile number and email against the lead, and let enhanced conversions match the hashed number later.
 - **Click-to-WhatsApp chats.** When a chat starts from an ad, the first message carries a referral object with a `ctwa_clid`, which Meta describes in its [Conversions API for business messaging](https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging) as "a personal identifier, unique per click" (updated 5 May 2026). Store it with the conversation and send it back with each stage. Our [click-to-WhatsApp guide](/blog/click-to-whatsapp-ads-guide) covers the chat side.
 - **WhatsApp buttons on your site.** A chat started from a website button carries no click ID. A pre-filled first message helps you match it: on our own site, every WhatsApp link opens a chat that names the page the visitor came from. Ask for an email or confirm the number in the chat, and record the source on the lead.
@@ -87,7 +88,7 @@ Pick the simplest route your volume allows:
 2. **Scheduled imports.** Google's Data Manager can read a Google Sheet, an SFTP folder or cloud storage on a schedule, and its connectors cover tools such as HubSpot and Salesforce. File-based sources re-read the last 90 days on every run, so a corrected row fixes itself. Google's FAQ even notes that a CRM isn't required: "A Google spreadsheet will also work."
 3. **An API.** The Data Manager API and Meta's Conversions API send each stage as it changes. The Data Manager API also treats a repeat upload with the same transaction ID as an adjustment rather than an error, according to Google's [upgrade guide](https://developers.google.com/data-manager/api/devguides/events/google-ads/offline/upgrade).
 
-A team with a few hundred leads a month can usually manage with a daily sheet or a partner connector. A custom CRM can push events by API directly, which is how we wire the CRMs we build.
+A team with a few hundred leads a month can usually manage with a daily sheet or a partner connector. A CRM that can call the platforms' APIs can push events directly, which is how we wire the CRMs we build on [Xale](https://www.xale.in/platform), as our team reports.
 
 ## How much volume does bidding need?
 
@@ -123,7 +124,7 @@ Yes. The first message of a chat that starts from a click-to-WhatsApp ad carries
 
 ### Do you need a developer to set up offline conversion tracking?
 
-Not always. Google's Data Manager can import from a Google Sheet or connected tools such as HubSpot and Salesforce, and Meta supports partner integrations such as Zapier. A developer is needed for direct API uploads from a custom CRM, or to capture click IDs reliably on a custom website.
+Not always. Google's Data Manager can import from a Google Sheet or connected tools such as HubSpot and Salesforce, and Meta supports partner integrations such as Zapier. A developer is needed for direct API uploads from a CRM with no ready connector, or to capture click IDs reliably on a custom website.
 
 ## What to do next
 

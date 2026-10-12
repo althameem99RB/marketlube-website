@@ -2,7 +2,7 @@
 title: "Education Consultancy Marketing Strategy for 2027 Intakes"
 description: "Education consultancy marketing strategy for the 2027 intakes: Kerala's destination shift, a video engine, Meta and Google ads, events and the rules on claims."
 date: "2026-10-07"
-updated: "2026-10-09" # RELEASE_DAY (push 23): EQ-2, the spend range now on the study abroad page, the coaching guidelines' reach corrected
+updated: "2026-10-13" # Skymark's CRM history retold in the founder's wording of 13 Oct 2026 (our team built Skymark a CRM; what we learned building it later helped us build Xale; Skymark moved onto Xale in March 2026, as xale.in says). 12 Oct 2026 (Xale platform release): links to xale.in's study abroad and Skymark pages (before: 2026-10-09, push 23: EQ-2, the spend range now on the study abroad page, the coaching guidelines' reach corrected)
 category: "playbooks"
 tags: ["education", "study-abroad", "consultancy", "meta-ads", "kerala"]
 keyword: "education consultancy marketing strategy"
@@ -14,7 +14,7 @@ industries: ["education"]
 
 > **Quick answer:** An education consultancy's marketing works as one system: a steady run of short videos that each answer one student question, Meta and Google ads that put those answers in front of students and parents separately, and a counsellor who calls every enquiry within minutes. For the 2027 intakes, re-weight your destinations first. In Kerala, Google searches for "study in canada" fell about 98% between 2022 and 2025 while Germany held up best, and every claim in your ads has to survive India's advertising rules.
 
-A disclosure: we market study abroad and college-guidance consultancies, including [Skymark Education](/case-studies/skymark-education) and Clarix Education, as part of our [marketing for study abroad and admission consultancies](/industries/education/study-abroad-consultancies), and the team behind Marketlube built Xale, a CRM for consultancies. So this is a playbook from inside that work. Every client figure carries a label saying who measured it.
+A disclosure: we market study abroad and college-guidance consultancies, including [Skymark Education](/case-studies/skymark-education) and Clarix Education, as part of our [marketing for study abroad and admission consultancies](/industries/education/study-abroad-consultancies), and the team behind Marketlube built [Xale](https://www.xale.in/industries/study-abroad), a CRM for consultancies. So this is a playbook from inside that work. Every client figure carries a label saying who measured it.
 
 Kerala is one of the busiest study abroad markets in the country. The state's student emigrants roughly doubled, from 1,29,763 in 2018 to about 2.5 lakh in 2023, and one in four went to the UK while one in five chose Canada, according to the [Kerala Migration Survey 2023](https://www.gift.res.in/wp-content/uploads/2024/07/GIFT-IIMAD-Report-to-CM.pdf) by GIFT and IIMAD. And over the last five years, of the Indian states where Google Trends had enough searches for "study abroad marketing" to report at all, Kerala had the highest share, by a distance. The national flow is large but no longer climbing: [Bureau of Immigration figures given to the Rajya Sabha](https://www.mea.gov.in/rajya-sabha.htm?dtl/39206/QUESTION+NO+2313+INDIAN+STUDENTS+PURSUING+HIGHER+EDUCATION+ABROAD) on 20 March 2025 show 7,52,111 Indians declaring study as their purpose of travel in 2022, 8,94,783 in 2023 and 7,60,073 in 2024. A consultancy planning for 2027 is competing harder for a flatter market, which is why the plan below starts with where students now want to go.
 
@@ -100,7 +100,7 @@ A family that sees your reel will check you before they call. Two things answer 
 
 ## What should happen after someone enquires?
 
-Everything above only pays off if the enquiry gets a fast, organised reply. Every enquiry needs an owner, a stage and a dated next step, and a student applying to four universities needs four applications tracked under one record. Skymark first ran on a CRM our team built for it, which then evolved into Xale, as our team reports. Xale's guides on [follow-up cadence for study abroad leads](https://www.xale.in/blog/follow-up-cadence-for-study-abroad-leads) and [re-engaging old leads](https://www.xale.in/blog/re-engage-old-study-abroad-leads) cover the follow-up in depth, so we won't repeat them here.
+Everything above only pays off if the enquiry gets a fast, organised reply. Every enquiry needs an owner, a stage and a dated next step, and a student applying to four universities needs four applications tracked under one record. Our team built a CRM for Skymark Education (reported by our team). Building it for a large consultancy gave us the research, the product thinking and the automation know-how that later helped us build a bigger product, Xale. Skymark moved onto Xale in March 2026, as [xale.in's story of the move](https://www.xale.in/customers/skymark-education) tells it. Xale's guides on [follow-up cadence for study abroad leads](https://www.xale.in/blog/follow-up-cadence-for-study-abroad-leads) and [re-engaging old leads](https://www.xale.in/blog/re-engage-old-study-abroad-leads) cover the follow-up in depth, so we won't repeat them here.
 
 ## What can a consultancy's ads promise?
 
@@ -153,3 +153,4 @@ The consultancies that fill their 2027 intakes will have chosen their destinatio
 ## Changelog
 
 - 2026-10-09: Skymark's CRM history as the founder confirmed it on 8 Oct 2026; the ad-spend range now points to our page for study abroad consultancies, where it moved; the closing note no longer gives a count of our education clients, since it changes as case studies are added; the coaching guidelines' reach corrected: they apply to anyone engaged in coaching, not only to centres with more than fifty students.
+- 2026-10-13: Skymark's CRM history is now told in the founder's wording of 13 October 2026: our team built a CRM for Skymark (reported by our team), building it for a large consultancy gave us the research, the product thinking and the automation know-how that later helped us build Xale, and Skymark moved onto Xale in March 2026, as xale.in's page on Skymark tells it. Links to xale.in's study abroad page and its page on Skymark were added on 12 October 2026. No figure or step changed.

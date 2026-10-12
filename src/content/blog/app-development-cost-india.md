@@ -2,6 +2,7 @@
 title: "App Development Cost in India (2026): A Price Guide"
 description: "App development cost in India for 2026: what an Android and iOS app costs by feature, from our own price list and dated market rates. Plan your budget."
 date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
+updated: "2026-10-12" # RELEASE_DAY (Xale platform release): the app's backend is a workspace on the Xale platform in your company's name (store accounts yours, data and configuration yours to export; no source-code promise); the care plan and the quote checklist follow; the quoted line about Xale's Android app links its source on xale.in
 category: "software-erp-and-apps"
 tags: ["pricing", "app-development", "mobile-apps", "android", "ios", "india", "kerala"]
 keyword: "app development cost in india"
@@ -49,13 +50,13 @@ The pattern in every row is the same: the visible screens are the small part. A 
 
 ## What does a ₹4 lakh first version include?
 
-Our starting price is built from about 4 person-months of work at ₹1 lakh each: design, the app, the admin dashboard and its back end, testing, and the launch on both stores. For that it includes:
+Our starting price is built from about 4 person-months of work at ₹1 lakh each: design, the app, the admin dashboard and its backend, testing, and the launch on both stores. The backend is not written new: every app we now build has its backend on the Xale platform, with its roles, data and automations (reported by our team), so that part of the work is setting it up for your app. For that price it includes:
 
 - **One app on Android and iOS** from one codebase in Flutter or React Native.
 - **The core flows** you and we agree in the written scope, with login and push notifications.
 - **An admin dashboard** for the office to manage users, orders, bookings or content.
 - **Testing on real phones**, then submission under your company's App Store and Play Store accounts.
-- **The source code, the store accounts and the cloud account** in your company's name.
+- **The store accounts in your company's name, and the app's backend in a workspace in your company's name**, with your data and your configuration yours to export any time.
 
 A focused first version takes 10 to 16 weeks from signed scope to store launch. In the UAE the same scope starts from AED 20,000, the same figure in QAR or SAR, a fixed price rather than a conversion of the rupee one. Prices are before GST, or VAT where it applies; hosting and the store fees are billed at cost, in your name.
 
@@ -68,7 +69,7 @@ What it leaves out is what most apps add next. Here is what each addition usuall
 | Maps and live location | Addresses on a map, check-ins, a rep's or driver's route | 1 to 1.5 | ₹1 to 1.5 lakh |
 | Offline mode | The app keeps working without signal and syncs later, without duplicates | 1 to 2 | ₹1 to 2 lakh |
 | Chat inside the app | Messages, attachments and notifications | 1 to 1.5 | ₹1 to 1.5 lakh |
-| A second app on the same back end | For drivers, vendors or field staff | 2 to 3 | ₹2 to 3 lakh |
+| A second app on the same backend | For drivers, vendors or field staff | 2 to 3 | ₹2 to 3 lakh |
 | A connection to your CRM, ERP or accounts | Per system, where it has an API | 0.5 to 1.5 | ₹50,000 to 1.5 lakh |
 | A second language | Malayalam labels and content | 0.5 to 1 | ₹50,000 to 1 lakh |
 
@@ -92,7 +93,7 @@ Look at who will hold the phone. In September 2026, Android ran 93.97% of India'
 
 Cross-platform is our default for business apps, because one codebase spares you building, testing and updating two apps. A fully native app earns its cost when a feature needs the operating system itself. A web app, installable as a progressive web app, is cheaper still when the job is mostly screens and forms.
 
-Two systems our team built show the split. ReelsBuddy, a Marketlube company, runs its team on a phone-first web app and a private mobile app on the same ERP (reported by our team; its modules are on our [ERP development page](/services/erp-development)). [Xale CRM](/case-studies/xale), built by the team behind Marketlube, has an Android app because one feature needs the phone itself: in xale.in's words, "The Xale Android app syncs each call from the counsellor's own phone to the right lead with direction, duration and outcome, no per-minute charges, and attaches the phone's own recording." That is a statement about scope, not about what either build cost. Our guide to [PWA vs native apps](/blog/pwa-vs-native-app) covers what each kind can and can't do in 2026.
+Two systems our team built show the split. ReelsBuddy, a Marketlube company, runs its team on a phone-first web app and a private mobile app on the same ERP (reported by our team; its modules are on our [ERP development page](/services/erp-development)). [Xale CRM](/case-studies/xale), built by the team behind Marketlube, has an Android app because one feature needs the phone itself: in [xale.in's words](https://www.xale.in/features), "The Xale Android app syncs each call from the counsellor's own phone to the right lead with direction, duration and outcome, no per-minute charges, and attaches the phone's own recording." That is a statement about scope, not about what either build cost. Our guide to [PWA vs native apps](/blog/pwa-vs-native-app) covers what each kind can and can't do in 2026.
 
 ## What does an app cost to run each year?
 
@@ -108,7 +109,7 @@ The build is the first bill. These continue for as long as the app is live:
 
 Upkeep is not optional. From 31 August 2026, Google Play requires new apps and updates to target Android 16 (API level 36), and an existing app that doesn't target at least Android 15 stops reaching new users on newer phones ([Google](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en)). The bar moves every year, so an app nobody updates slowly disappears from the store's reach.
 
-On the 15 to 20% rule, a ₹4 lakh app needs ₹60,000 to 80,000 a year. Our own care plan for software and apps starts from ₹10,000 a month before GST, covering OS updates, bug fixes, monitoring and small improvements; if your team would rather run the app, we hand over the documented code instead.
+On the 15 to 20% rule, a ₹4 lakh app needs ₹60,000 to 80,000 a year. Our own care plan for software and apps starts from ₹10,000 a month before GST, covering OS updates, bug fixes, monitoring and small improvements; if your own team will look after the app, we train them and give them the documentation.
 
 If the app sells digital goods or subscriptions through the stores' own billing, the stores take a share. Apple's [Small Business Program](https://developer.apple.com/app-store/small-business-program/) charges 15% to developers with up to 1 million USD in proceeds a year. In India, [Google Play](https://support.google.com/googleplay/android-developer/answer/112622?hl=en) charges 15% on the first $1 million of earnings a year for developers in its 15% tier, and 15% on auto-renewing subscriptions.
 
@@ -142,7 +143,7 @@ Put every quote in the same shape before you compare totals:
 1. **Write the first version down** as the jobs each kind of user must get done, and mark what can wait for version two.
 2. **Ask for person-months and the rate,** not just a total. Two equal totals can hide very different effort.
 3. **Ask what the admin dashboard does,** because that's where the office will live.
-4. **Ask whose accounts:** the store accounts, the code repository and the cloud account should be in your company's name.
+4. **Ask whose accounts:** the store accounts should be in your company's name, and so should the code repository and the cloud account where the app's code is written for you. On a platform, ask how your data and your configuration export.
 5. **Ask for the yearly running cost in writing:** store fees, hosting, upkeep, and who handles Android's yearly target update.
 6. **Open apps they've built** on your own phone, and ask what their part was.
 
@@ -173,3 +174,7 @@ It depends on who holds the phone. In September 2026, iOS ran 5.97% of India's m
 ## What to do next
 
 Write down who will use the app, the three jobs it must do first, and what can wait. Then compare the effort table above with any quote you hold. When you want a written scope and price, our [pricing page](/pricing) has every starting price, and you can [talk through your app's first version with Althameem Ali](/people/althameem-ali#topic-tech) in a one-hour consultation.
+
+## Changelog
+
+- 2026-10-12: The quoted line about the Xale Android app now links the xale.in page it comes from. What you hold changed with how we now build: every app's backend is a workspace on the Xale platform in your company's name (reported by our team), with your data and your configuration yours to export any time, and the store accounts stay in your company's name. So the first version no longer lists the source code or a cloud account, the ₹4 lakh section says the backend is set up on the platform and not written new, the care plan line says we train your team and give them the documentation if they will look after the app, and the quote checklist asks for the code repository only where an app's code is written for you. No price or week count changed.

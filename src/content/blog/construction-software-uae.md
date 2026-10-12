@@ -13,7 +13,7 @@ industries: ["construction-interiors"]
 
 > **Quick answer:** A UAE contractor's system must pay wages through the Wage Protection System (WPS) by the 1st of the next month, the rule since 1 June 2026, and keep work in direct sun out of 12:30 to 3 pm from 15 June to 15 September. It must add 5% VAT to stage bills and to retention when that falls due, and from 1 January 2027 or 1 July 2027 (by revenue) send business invoices through an accredited e-invoicing provider. It also works out end of service gratuity, guards worker and camera data, and prints invoices in Arabic where an emirate asks for it. Checked on 11 October 2026; this is not legal advice or tax advice.
 
-We are a growth partner in Calicut, and our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors and builders](/proposals/construction-erp-software). It would be built to order for each firm, so this guide also lists what to ask any vendor, us included.
+We are a growth partner in Calicut, and our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors and builders](/proposals/construction-erp-software). It is a ready product on the Xale platform (reported by our team), set up for each firm, so this guide also lists what to ask any vendor, us included.
 
 This guide is for owners, project managers and accounts teams at contractors, builders and fit-out firms in Dubai, Abu Dhabi and the other emirates. For each rule, it says what the rule is, where it comes from, and what your software has to do about it.
 
@@ -199,7 +199,7 @@ UAE vendors already sell construction ERP. FirstBit's guide for UAE contractors 
 - **Arabic:** each invoice and receipt in Arabic and English is in the core, checked by a native Arabic writer. Arabic screens and the site app in Arabic are an add-on, and Urdu for workers is quoted.
 - **Site cameras (core):** sound always off, privacy masks, each client sees only their own project in site hours, and every view is logged.
 
-No construction company runs Lintora yet: the design, the scope and the price are ready.
+No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.
 
 ## Common questions
 

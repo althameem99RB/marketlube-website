@@ -159,13 +159,13 @@ Put it into Malayalam, Hindi and the other languages your workers read. In the G
 - **A log of every view (core):** who watched which camera, when, and for how long. The viewer's name and the time show over the video. No face recognition on any client view.
 - **Saudi projects (core):** client live view stays off until you record your lawyer's sign-off in the project settings. Saving incident clips to the cloud for staff is an add-on.
 
-No construction company runs Lintora yet: the design, the scope and the price are ready.
+No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.
 
 ## Common questions
 
 **Do workers have to agree before a client watches?** In India, the Act lets an employer use staff data for employment without consent, but streaming to a client is, in our reading, a new purpose. At the least, tell workers in writing and post notices. Whether you also need consent is a question for your lawyer.
 
-**Can a client download a clip?** Not in our design. Clients get live view, snapshots and time-lapse. In Saudi Arabia, sharing recordings without approval is banned, so this matters even more there.
+**Can a client download a clip?** Not in Lintora. Clients get live view, snapshots and time-lapse. In Saudi Arabia, sharing recordings without approval is banned, so this matters even more there.
 
 **Do we need new cameras?** Usually not. Most sites already have a recorder from a common brand. Lintora works with cameras that give a standard RTSP or ONVIF stream, through a small relay box on site.
 

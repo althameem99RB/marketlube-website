@@ -3,6 +3,7 @@ title: "GEO Guide: Get Recommended by ChatGPT & Google AI"
 description: "What generative engine optimisation really involves: answer-first pages, consistent brand facts and third-party mentions that get you cited by AI search."
 date: "2026-09-29"
 updated: "2026-10-10" # RELEASE_DAY (push 24a): the Xale case study line and a consultation link
+# 12 Oct 2026 (Xale platform release): one sentence after the Xale case study line says what Xale is and links xale.in (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "seo-and-ai-search"
 tags: ["geo", "ai-search", "seo", "chatgpt", "google-ai-overviews"]
 keyword: "generative engine optimization"
@@ -79,7 +80,7 @@ The rebuild fixes that from the foundations up:
 - **An open door for crawlers.** A real XML sitemap, and a robots.txt that explicitly allows the main search and AI crawlers.
 - **An llms.txt file.** A plain summary of who we are and our key pages. Google says it doesn't need one; it costs nothing to publish.
 
-We won't claim results we haven't measured yet. We'll report what changes once there is enough data to say something honest. For a product we already have data on, see [the Xale CRM case study](/case-studies/xale): every ranking there carries its label, and every one we checked carries its date, from a checked first place on Bing India for its own name to a ChatGPT recommendation our team reports but hasn't checked yet.
+We won't claim results we haven't measured yet. We'll report what changes once there is enough data to say something honest. For a product we already have data on, see [the Xale CRM case study](/case-studies/xale): every ranking there carries its label, and every one we checked carries its date, from a checked first place on Bing India for its own name to a ChatGPT recommendation our team reports but hasn't checked yet. Xale is the CRM built by the team behind Marketlube, and its site, [xale.in](https://www.xale.in), publishes llms.txt and llms-full.txt summaries and a fact sheet written to be quoted.
 
 ## Should you allow AI crawlers or block them?
 

@@ -2,7 +2,7 @@
 title: "LLM Integration: How to Add AI to Business Software"
 description: "LLM integration for Indian businesses: three patterns, 2026 OpenAI, Claude, Gemini and Sarvam prices in rupees, India data rules and a build checklist."
 date: "2026-10-07"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the AI automation cost guide linked from the running-cost section (SpiderWorks plan 24b-13)
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): the AI-on-Xale paragraph, one xale.in quote in our own words (before: 2026-10-11, push 24b)
 category: "crm-and-automation"
 tags: ["ai", "llm", "llm-integration", "rag", "ai-costs", "custom-software", "dpdp"]
 keyword: "llm integration"
@@ -38,7 +38,9 @@ Almost every business AI feature is one of three patterns, or a combination:
 
 Start with the simplest pattern that works. A prompt is cheap, predictable and easy to test. Retrieval adds a search step and a store of documents to keep current. Tools give the most power and the most risk, because the model now chooses actions; every tool should do one narrow thing, check the user's permissions itself, and leave anything irreversible for a person to approve. The Model Context Protocol (MCP), an open standard for connecting AI models to tools and data, is becoming the common way to expose those tools, and ERPs such as Odoo 20 now ship MCP connections, as our ERP guide notes.
 
-Xale is our worked example. Its case study describes Xale AI as answering questions from a team's own CRM data, in Malayalam or English ([Xale case study](/case-studies/xale)). Xale's own [AI CRM page](https://www.xale.in/ai-crm) (updated 25 September 2026, read 4 October 2026) adds three details that matter to anyone building the same thing: lead, deal and follow-up answers "follow the asking user's visibility", while call counts and the top-caller ranking cover the whole workspace; "each answer shows what it looked up, with the filters it used, so a number can be checked"; and "models come from Anthropic, Google Gemini or OpenRouter, managed by Xale". From the outside, that is the tools pattern done carefully: the model asks the CRM for data through lookups the CRM controls, and the person asking can check the working. It is the pattern we start from for [AI assistants on a business's own data](/services/ai-automation).
+Xale is our worked example. Its case study describes Xale AI as answering questions from a team's own CRM data, in Malayalam or English ([Xale case study](/case-studies/xale)). Xale's own [AI CRM page](https://www.xale.in/ai-crm) (updated 25 September 2026, read 4 October 2026) adds three details that matter to anyone building the same thing: lead, deal and follow-up answers "follow the asking user's visibility", while call counts and the top-caller ranking cover the whole workspace; every answer lists what it looked up and which filters it applied, so anyone can check a number; and "models come from Anthropic, Google Gemini or OpenRouter, managed by Xale". From the outside, that is the tools pattern done carefully: the model asks the CRM for data through lookups the CRM controls, and the person asking can check the working. It is the pattern we start from for [AI assistants on a business's own data](/services/ai-automation).
+
+It is also where our own builds start. A model that can call tools still needs something to call: a place to save a call or a chat as a lead with its context, pass it to a person and count it in the next day's reports. We don't write that again for each client. We build on [the platform Xale runs on](https://www.xale.in/platform). It already has the leads, follow-ups and call records an assistant reads and writes, and the roles, automations and reports that govern them (reported by our team), so the work left is the model and the tools it may call. Besides the assistant, xale.in describes a voice layer on the same records: [Xale's telecaller](https://www.xale.in/ai-telecaller), a call a person starts on one student.
 
 ## Which model: OpenAI, Claude, Gemini or Sarvam?
 
@@ -182,3 +184,4 @@ Pick one workflow where your team retypes, summarises or searches every day, and
 ## Changelog
 
 - 2026-10-11: Linked our AI automation cost guide from "What does it cost to run?", for the build and upkeep prices of workflow and agent projects.
+- 2026-10-12: Added a paragraph on where our own builds start: AI as the top layer on the Xale platform, where leads, follow-ups, call records, roles, automations and reports already exist (reported by our team), with a link to xale.in's page on its telecaller. One sentence we had quoted from xale.in's AI CRM page is now in our own words, still credited to that page. The paragraph on where our builds start is in this guide's own words, about what a model's tools call, with the same facts.

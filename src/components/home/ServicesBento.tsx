@@ -29,13 +29,21 @@
  * automation to Build.
  * The brand block leads its band (not trailing) so the two colour words
  * "ai video" and "brand" never sit side by side and read as one phrase.
+ *
+ * Xale as the platform (12 Oct 2026, docs/research/xale-platform-2026-10-12/
+ * links.md "Home"): the CRM tile is still, Xale CRM's dashboard, and its
+ * credit links xale.in/platform. A link never sits inside a link, so that
+ * one tile is a block whose title carries the link to the service page,
+ * stretched over the whole tile (editorial.module.css .tile, .tileLink),
+ * with the credit's own link above it; every other tile is one link, as
+ * before.
  */
 import Link from "@/components/ui/IntentLink";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
-import { ServiceVisual, WordBlock, WORD_EM, serviceCredit, type TileFeed } from "@/components/home/ServiceVisual";
+import { ServiceVisual, WordBlock, WORD_EM, serviceCredit, serviceCreditHref, type TileFeed } from "@/components/home/ServiceVisual";
 import { ServicesPlayer } from "@/components/home/services/ServicesPlayer";
 import { MotionControl } from "@/components/work-slider/MotionGroup";
 import { FRESH_DAYS, daysBetween, freshLead, serviceSlides, siteProps, sites, slides, toClient, today, type WorkSlide } from "@/lib/work-slides";
@@ -47,6 +55,7 @@ import { pillars, type PillarKey } from "@/content/site";
 import type { ServiceSlug } from "@/content/types";
 import { numberWord } from "@/components/home/format";
 import { cn } from "@/lib/cn";
+import { outsideLinkProps } from "@/lib/xale-links";
 import s from "@/components/home/services/editorial.module.css";
 
 /** numberWord stops at twelve; the teens keep the heading spelled out */
@@ -123,7 +132,10 @@ function sizesFor(slug: ServiceSlug) {
 
 const delay = (k: number) => ({ "--d": `${k * 60}ms` }) as CSSProperties;
 
-/** Tiles that relay their service's real work (the rest stay still: word anchors, the app placeholder) */
+/**
+ * Tiles that relay their service's real work (the rest stay still: word anchors, the app placeholder, and since the
+ * Xale platform release the CRM tile, which shows Xale CRM alone: ServiceVisual SERVICE_LOOK)
+ */
 const RELAY: ServiceSlug[] = [
   "performance-marketing",
   "social-media-marketing",
@@ -131,7 +143,6 @@ const RELAY: ServiceSlug[] = [
   "packaging-design",
   "video-production",
   "ai-video-production",
-  "crm-development",
   "custom-software-development",
 ];
 
@@ -260,6 +271,35 @@ export function ServicesBento() {
                 {b.items.map((sv, k) => {
                   const feed = feeds[sv.slug];
                   const credit = serviceCredit(sv.slug, Boolean(feed));
+                  const creditHref = serviceCreditHref(sv.slug, Boolean(feed));
+                  // a tile whose credit is itself a link (the CRM tile's, to xale.in): a block, the title's link
+                  // stretched over it, and the credit's link above that (no link inside a link)
+                  if (credit && creditHref)
+                    return (
+                      <div key={sv.slug} data-sb-cell className={cn(s.cell, s.tile, spanOf(sv.slug).cls)} style={delay(k + 1)}>
+                        <span aria-hidden className={cn(s.media, spanOf(sv.slug).media)}>
+                          <ServiceVisual slug={sv.slug} sizes={sizesFor(sv.slug)} feed={feed} />
+                        </span>
+                        <div className={s.caption}>
+                          <h4 className={s.title}>
+                            <Link href={`/services/${sv.slug}`} className={s.tileLink}>
+                              {sv.name}
+                              {"\u00a0"}
+                              <span aria-hidden className={s.arrow}>
+                                →
+                              </span>
+                            </Link>
+                          </h4>
+                          <p className={s.desc}>{sv.short}</p>
+                          <p className={s.credit}>
+                            <a href={creditHref} {...outsideLinkProps(creditHref)} className={s.creditLink}>
+                              {credit}
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </p>
+                        </div>
+                      </div>
+                    );
                   return (
                     <Link
                       key={sv.slug}

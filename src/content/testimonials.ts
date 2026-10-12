@@ -74,7 +74,7 @@ export const placeholderTestimonials: Testimonial[] = [
   },
   {
     quote:
-      "Enquiries used to live on five counsellors' phones. Their CRM put every lead in one place, with follow-up reminders, and we own the code and the data outright.",
+      "Enquiries used to live on five counsellors' phones. Their CRM put every lead in one place, with follow-up reminders, and our data is ours to export whenever we want.",
     name: "Admissions Head",
     role: "Admissions Head",
     company: "Professional training institute, Kozhikode",

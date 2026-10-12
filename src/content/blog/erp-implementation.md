@@ -2,6 +2,7 @@
 title: "ERP Implementation in India: Steps, Timeline and Costs"
 description: "ERP implementation in India: steps, timelines and costs for moving off Tally or Excel in phases, with the modules of the ERP ReelsBuddy runs on. Plan yours."
 date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
+updated: "2026-10-12" # Xale platform release: our route is modules on Xale (one fee, or a subscription on Xale's own per-workspace plans; 13 Oct: the per-user subscription figure withdrawn); three routes; the from-scratch route named as other builders'
 category: "software-erp-and-apps"
 tags: ["erp", "erp-implementation", "tally", "data-migration", "e-invoicing", "india"]
 keyword: "erp implementation"
@@ -11,15 +12,15 @@ services: ["erp-development", "custom-software-development"]
 industries: []
 ---
 
-> **Quick answer:** ERP implementation is the work of replacing a firm's spreadsheets, Tally files and WhatsApp threads with one shared system: mapping how work moves, setting up or building the modules, moving the data, training people and switching over. For a growing Indian business it works best in phases, one module live before the next. Implementers publish ₹1.5 to 4 lakh for a near-standard Odoo go-live on top of licences, and a custom ERP's first module with its foundation starts from ₹4 lakh with us, before GST.
+> **Quick answer:** ERP implementation is the work of replacing a firm's spreadsheets, Tally files and WhatsApp threads with one shared system: mapping how work moves, setting up or building the modules, moving the data, training people and switching over. For a growing Indian business it works best in phases, one module live before the next. Implementers publish ₹1.5 to 4 lakh for a near-standard Odoo go-live on top of licences, and a custom ERP's first module, on the foundation the Xale platform already has (reported by our team), starts from ₹4 lakh with us, before GST.
 
-We build [custom ERPs](/services/erp-development); this guide covers packaged implementations too, with their partners' published prices, because for small teams they're often the better buy.
+We build [custom ERPs](/services/erp-development) as modules on the Xale platform (reported by our team), so we aren't neutral; this guide covers packaged implementations too, with their partners' published prices, because for small teams they're often the better buy.
 
 It's written for owners and finance heads in India whose sales, operations and accounts now live in separate places, and who want to know what an implementation involves before they choose a product or a builder. Every outside price and rule below was read on 9 October 2026.
 
 ## What is ERP implementation, in plain words?
 
-An ERP is one system for the records your teams now keep apart: leads and sales, jobs or production, stock, staff and the accounts, all sharing one database. Implementing it means getting from today's spreadsheets to that system without stopping the business. Whether you buy a product such as Odoo or Zoho or have one built, the same five jobs make up the project:
+An ERP is one system for the records your teams now keep apart: leads and sales, jobs or production, stock, staff and the accounts, all sharing one database. Implementing it means getting from today's spreadsheets to that system without stopping the business. Whether you buy a product such as Odoo or Zoho or have one configured or built, the same five jobs make up the project:
 
 1. **Mapping** how work and money move today, branch by branch and approval by approval.
 2. **Setting up or building** the modules, the users and their rights.
@@ -40,16 +41,18 @@ We build ERPs in phases, and a packaged roll-out goes through the same ones:
 | Phase | What happens | Who has to be in the room |
 |---|---|---|
 | 1. Map | Every branch, approval, report and spreadsheet in the process, written down with the people who run it | The owner, one person from each team, your accountant |
-| 2. Foundation and first module | Users, roles, branches, an audit log and backups, plus the module that hurts most today | The module's team lead, who signs off each screen |
+| 2. First module | The module that hurts most today, set up on the foundation every module needs: users, roles, branches, an audit log and backups | The module's team lead, who signs off each screen |
 | 3. Live and earning | That module runs on real work, with the team trained, before anything else is built | Everyone who uses it, daily |
 | 4. Next module | Each further module, on the same data, so nothing is typed twice | The next team lead |
 | 5. Improve | Reports, automations and AI added where the logs show time being lost | The owner and the managers who read the reports |
 
 Phase 3 is the easiest one to skip. A module that runs on real work for a few weeks shows which fields nobody fills, which approvals slow things down and which report the owner actually reads, and every later module is cheaper for it.
 
+Our own route is modules on Xale. The foundation every module needs (users, roles, branches, an audit log and backups) already exists on [the Xale platform](https://www.xale.in/platform), as xale.in describes it, so phase 2 puts one module live instead of laying groundwork, and the next module is configured or built beside it only once that one is earning its keep. Our team built Xale's CRM, and builds ERP and HR modules on the same platform (reported by our team), and the Xale case study sets out [the platform underneath, and what we build on it](/case-studies/xale#built-on-xale). A from-scratch ERP, which other builders sell and we don't, has to write that foundation first.
+
 ## How long does it take?
 
-For a custom ERP built with us, the first module with its foundation takes 8 to 12 weeks, each further module 4 to 8 weeks, and four to six linked modules 5 to 8 months in phases.
+For a custom ERP built with us on Xale, the first module, on the foundation the platform already has, takes 8 to 12 weeks, each further module 4 to 8 weeks, and four to six linked modules 5 to 8 months in phases.
 
 Packaged implementations publish similar spans. For Odoo in India, [Braincuber's guide of 8 July 2026](https://www.braincuber.com/blog/odoo-implementation-cost-india-2026-full-breakdown) gives about 2 to 3 months for 10 to 20 users on one or two core apps, 3 to 5 months for 20 to 50 users with several apps and integrations, and 6 to 9 months for larger, heavily customised roll-outs. UJSS, a Mumbai firm, lists the time per Odoo module ([UJSS](https://ujss.in/blog/odoo-erp-implementation-cost-india), 11 March 2026):
 
@@ -64,17 +67,20 @@ The calendar usually slips on data and decisions, not on software: a ledger that
 
 ## What does it cost in India, packaged or custom?
 
-A packaged ERP has three cost lines: licences, the implementation and support. A custom ERP has the build, support and hosting, and no licences.
+A packaged ERP has three cost lines: licences, the implementation and support. An ERP on Xale is paid as one fee for the build, in phases. Or, as a subscription, it runs on one of Xale's own plans: priced per workspace, with every feature included and no per-user licence, as [Xale's pricing page](https://www.xale.in/pricing) lists them. A from-scratch ERP, from another builder, has the build, support and hosting.
 
 | Route | What you pay | Published figures, read 9 October 2026 |
 |---|---|---|
 | Odoo | Licences per user, plus an implementation by Odoo or a partner, plus support | Licences of ₹725 a user a month on Standard or ₹1,350 on Custom, billed yearly ([Odoo](https://www.odoo.com/pricing)); implementations from Odoo's ₹18,580 four-hour pack to the ₹15 to 40 lakh and more [Braincuber](https://www.braincuber.com/blog/odoo-implementation-cost-india-2026-what-you-actually-pay) publishes for complex roll-outs |
 | Zoho ERP | Licences per user and per employee, plus set-up | ₹999 a user a month on Standard (five users at least) or ₹2,499 on Premium, billed yearly, plus ₹249 a month for each employee seat, Zoho's lighter licence for staff who work through its self-service portal, before GST ([Zoho](https://www.zoho.com/en-in/erp/pricing/)) |
-| A custom ERP with us | A build in phases, then support and hosting | A first module with its foundation from ₹4 lakh, each further module from ₹2 lakh, four to six linked modules with data migration from ₹12 lakh, before GST ([our pricing page](/pricing)) |
+| A custom ERP with us | Modules on Xale: one fee for the build in phases, then support, or a subscription on one of Xale's own plans | One fee: a first module, on the foundation the platform already has (users, roles, branches, an audit log and backups), from ₹4 lakh, each further module from ₹2 lakh, four to six linked modules with data migration from ₹12 lakh, all before GST ([our pricing page](/pricing)). As a subscription: priced per workspace, not per user (no figure here; Xale's pricing page lists the plans). Enterprise custom deployment and enterprise pricing are available on request |
+| A from-scratch ERP, from another builder | A build, then support and hosting | ₹12 to 48 lakh at a lean Kerala team's rate, in the planning model of our [custom software cost guide](/blog/custom-software-development-cost-india) |
 
 Odoo's implementation cost has its own guide: our [Odoo pricing and implementation cost guide](/blog/odoo-pricing-india) lists every plan, Odoo's Success Packs and four implementers' published ranges side by side.
 
-For the custom route, our care plan starts from ₹10,000 a month before GST, and on larger builds support typically runs at 15 to 20% of the build a year; hosting is billed at cost in your company's cloud account. In the UAE, our ERP prices start from AED 20,000 for the first module, AED 10,000 for each further one and AED 60,000 for four to six modules, the same figure in QAR or SAR, before VAT where it applies. Which route costs less over three years depends on your team size; our [custom ERP vs Odoo and Zoho comparison](/blog/custom-erp-vs-odoo-zoho) works out the break-even build at 10, 25 and 50 users, and our [custom software cost guide](/blog/custom-software-development-cost-india) shows how a build quote is put together.
+For the one-fee route, our care plan starts from ₹10,000 a month before GST, and on larger builds support typically runs at 15 to 20% of the build a year. In the UAE, our ERP prices start from AED 20,000 for the first module, AED 10,000 for each further one and AED 60,000 for four to six modules, the same figure in QAR or SAR, before VAT where it applies. Which route costs less depends on your team size and the plan you would otherwise buy; our [custom ERP vs Odoo and Zoho comparison](/blog/custom-erp-vs-odoo-zoho) sets these one-fee prices beside each Odoo and Zoho plan's licences at 10, 25 and 50 users, and works out where a build breaks even.
+
+**Three routes.** A packaged ERP such as Odoo or Zoho ERP suits a firm whose work already runs the way the product does, and for a small team it is often the cheaper answer. Modules on Xale suit a firm with an unusual core process, many staff, or heavy WhatsApp and portal work tied to the books: they are configured and extended on a platform that already exists, paid as one fee in phases or as a subscription on one of Xale's own per-workspace plans, and the first module is live in 8 to 12 weeks. A from-scratch ERP is the route other builders sell. We don't, because it has to write users, roles, an audit log and backups before its first module, and on the platform those are already there.
 
 ## What does a working ERP cover?
 
@@ -127,7 +133,7 @@ The problems repeat from project to project, and none of them is the software's 
 - **Too many fields.** Every mandatory field is a reason to go back to the spreadsheet. Launch with fewer than you think you need.
 - **Dirty masters.** Duplicate customers and mismatched GSTINs carry straight into the new system. Clean them first.
 - **Customising a product into custom software.** If most of a packaged ERP has to be rewritten to fit, you pay per user for software you're effectively building. Decide which route you're on.
-- **No exit plan.** Ask on day one for the database, the documentation and, for a custom build, the source code, in your company's name.
+- **No exit plan.** Ask on day one for the database, the documentation and, for a from-scratch build, the source code, in your company's name. On a platform, ask how your data and your configuration export.
 
 Many of these are the same habits a CRM roll-out needs; our [CRM implementation guide](/blog/crm-implementation) covers the week-by-week plan and the 30-day review.
 
@@ -143,7 +149,7 @@ Published Odoo ranges run from about ₹1.5 to 4 lakh for a near-standard go-liv
 
 ### Can we implement an ERP in phases?
 
-Yes, and for most growing firms it is the safer route: the foundation and the module that hurts most go live first, run on real work, and the next module is added on the same data. Each phase can be reviewed before the next is paid for.
+Yes, and for most growing firms it is the safer route: the module that hurts most goes live first, runs on real work, and the next module is added on the same data. Each phase can be reviewed before the next is paid for.
 
 ### Do we have to stop using Tally?
 
@@ -155,4 +161,8 @@ The masters first: customers, suppliers and items, without duplicates, with GSTI
 
 ## What to do next
 
-Write down the one process that hurts most today, the people who run it and the reports you wish you had. That's your first module. Then compare a packaged route and a phased custom build on the same scope. When you want ours priced, our [pricing page](/pricing) has every starting price, and you can [talk through your ERP plan with Althameem Ali](/people/althameem-ali#topic-crm-erp) in a one-hour consultation.
+Write down the one process that hurts most today, the people who run it and the reports you wish you had. That's your first module. Then compare a packaged route and a phased build on Xale on the same scope. When you want ours priced, our [pricing page](/pricing) has every starting price, and you can [talk through your ERP plan with Althameem Ali](/people/althameem-ali#topic-crm-erp) in a one-hour consultation. Schools, colleges and training institutes choosing between an ERP and a CRM can start with [xale.in's guide to ERP vs CRM for educational institutes](https://www.xale.in/blog/erp-vs-crm-for-educational-institutes).
+
+## Changelog
+
+- 2026-10-12: Our route is now stated as it is: modules configured and extended on Xale, paid as one fee in phases (unchanged: a first module from ₹4 lakh) or as a subscription on one of Xale's own plans, which are priced per workspace, with enterprise custom deployment and enterprise pricing on request. A from-scratch ERP has its own row in the cost table, as what other builders sell, and the pointer to a break-even build now leads to the break-even section of our custom ERP vs Odoo and Zoho post, which sets our one-fee prices beside each plan's licences. The first module is now described as it is priced: a module on the foundation the platform already has (users, roles, branches, an audit log and backups), not a foundation built for each client. The line on who built what now reads: our team built Xale's CRM, and builds ERP and HR modules on the same platform (reported by our team). The three-routes paragraph is in this guide's own words, and gives the first module's 8 to 12 weeks where it said only that a system on Xale is live in weeks. On 13 October the per-user subscription figure this update first carried was withdrawn: the subscription is now described as Xale's own per-workspace plans, as Xale's pricing page lists them, and no figure is printed for it.

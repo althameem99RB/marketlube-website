@@ -13,6 +13,14 @@
  * SERVICE_LOOK below is the still fallback for a tile whose feed is empty.
  * `credit` names the real client shown; stock photos and colour blocks
  * never get one.
+ *
+ * Xale as the platform (12 Oct 2026, docs/research/xale-platform-2026-10-12/
+ * narrative.md 3.1 and links.md "Home"): the CRM tile is Xale CRM, still:
+ * the dashboard as the product tour shows it (the film the Xale case study's
+ * video chapter leads with; demo data), credited "Xale CRM, by Xale Private
+ * Limited", and that credit links xale.in/platform (a file
+ * look's `href`; ServicesBento draws the link). Branch Accounts leaves the
+ * tile.
  */
 import Image from "next/image";
 import type { CSSProperties } from "react";
@@ -24,6 +32,7 @@ import { RelayCell } from "@/components/work-slider/RelayCell";
 import { SiteScrollSequence } from "@/components/work-slider/SiteScrollSequence";
 import type { LayerSlide } from "@/components/work-slider/relay";
 import { cn } from "@/lib/cn";
+import { XALE_PLATFORM } from "@/lib/xale-links";
 import s from "@/components/home/services/editorial.module.css";
 
 /** A tile's moving work, chosen on the server (ServicesBento) */
@@ -39,8 +48,8 @@ export type ServiceLook =
   | { kind: "image"; media: MediaKey; credit?: string; position?: string }
   | { kind: "video"; media: MediaKey; credit?: string }
   | { kind: "photo"; src: string; alt: string; position?: string }
-  /** A real screenshot in /public; `caption` is shown as-is under the tile */
-  | { kind: "file"; src: string; alt: string; caption: string; position?: string }
+  /** A real screenshot in /public; `caption` is shown as-is under the tile, and links `href` (another site) when it has one */
+  | { kind: "file"; src: string; alt: string; caption: string; position?: string; href?: string }
   | { kind: "word"; word: string; em: number; bg: string; bg2: string; fg: string };
 
 /** Rendered width of each word in em (Poppins 600, -0.06em tracking) */
@@ -76,7 +85,17 @@ export const SERVICE_LOOK: Record<ServiceSlug, ServiceLook> = {
   "web-development": { kind: "image", media: "hilineLaptop", credit: "Hiline" },
   "ecommerce-development": { kind: "image", media: "proteinTablet", credit: "Proteinuts" },
   "ui-ux-design": { kind: "word", word: "ui/ux", em: WORD_EM["ui/ux"], bg: "#f1ece2", bg2: "#f5f7ff", fg: "#0b0d12" },
-  "crm-development": { kind: "image", media: "accoundingsDash", credit: "Branch Accounts CRM" },
+  // Xale CRM's dashboard, the poster of the product tour our team made for it (content/showcase/saas-videos.ts:
+  // recorded on the app with demo data). The crop keeps the browser bar ("app.xale.in"), the four counts, the
+  // leads trend and the film's own caption, in a square tile and in the wider one from lg
+  "crm-development": {
+    kind: "file",
+    src: "/saas-videos/xale-product-tour.webp",
+    alt: "The Xale CRM dashboard on demo data: total leads, verified leads, conversions and a leads trend chart",
+    caption: "Xale CRM, by Xale Private Limited",
+    href: XALE_PLATFORM,
+    position: "50% 66%",
+  },
   "custom-software-development": {
     kind: "file",
     src: "/case-studies/reelsbuddy/projects-board.webp",
@@ -111,6 +130,13 @@ export function serviceCredit(slug: ServiceSlug, moving = false): string | undef
   const look = SERVICE_LOOK[slug];
   if (look.kind === "file") return look.caption;
   return (look.kind === "image" || look.kind === "video") && look.credit ? `Client: ${look.credit}` : undefined;
+}
+
+/** Where a still tile's credit links, when it does (the CRM tile's, to xale.in/platform): another site, in a new tab */
+export function serviceCreditHref(slug: ServiceSlug, moving = false): string | undefined {
+  if (moving) return undefined;
+  const look = SERVICE_LOOK[slug];
+  return look.kind === "file" ? look.href : undefined;
 }
 
 /** A flat colour block with one big lowercase word, sized to its box */

@@ -56,9 +56,12 @@ export const cityPages: CityPage[] = [
         title: "Show the work before the pitch",
         body: "Builders, interior firms, colleges and consultancies here are chosen on proof: finished projects, a real address, real people and clear fees. That proof belongs on the first screen and on every page a buyer reaches from Google, not in a gallery three clicks deep.",
       },
+      // Xale as the platform (12 Oct 2026; docs/research/xale-platform-2026-10-12/narrative.md 3.8, word for word): an
+      // offer, in "can"; nothing claims a client site on this page does it today. The one body link to xale.in here
       {
         title: "Make WhatsApp the front door",
-        body: "Most enquiries here end in a WhatsApp chat, so the button sits wherever people decide, with the first message written for them. Every tap is tracked in GA4, so you can see which page and which campaign brought each enquiry.",
+        body: "Most enquiries here end in a WhatsApp chat, so the button sits wherever people decide, with the first message written for them. Every tap is tracked in GA4, so you can see which page and which campaign brought each enquiry. Every enquiry a site or store we build brings in can land in Xale with its campaign attached, so the leads your ads win never leak after the click.",
+        link: { text: "Xale", href: "https://www.xale.in" },
       },
       {
         title: "Ready for buyers in the Gulf",

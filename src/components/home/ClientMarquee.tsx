@@ -5,6 +5,10 @@
  * PNG logo is used when we have one, otherwise a drawn wordmark in the
  * brand's own voice. Real clients only (company.ts). Motion and cost model:
  * marquee/engine.ts.
+ *
+ * A mark whose page is on another site (a Xale CRM customer's own page on
+ * xale.in: extra/clients.ts) is a plain link in a new tab, with the rel the
+ * site gives a Xale link (src/lib/xale-links.ts); its name says so.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -14,6 +18,7 @@ import type { ReactNode } from "react";
 import { clients } from "@/content/company";
 import { CLIENT_LOOK } from "@/components/home/extra/clients";
 import { VelocityMarquee } from "@/components/home/marquee/VelocityMarquee";
+import { outsideLinkProps } from "@/lib/xale-links";
 import s from "@/components/home/marquee/marquee.module.css";
 
 type Client = (typeof clients)[number];
@@ -209,17 +214,23 @@ function Copy({ dup }: { dup?: boolean }) {
             <Mark client={c} />
           </span>
         );
+        const name = look ? (look.label ? `${c.name}: ${look.label}` : `${c.name}: ${look.kind.toLowerCase()} case study`) : c.name;
         return (
           <li key={c.name} className={s.li}>
-            {look ? (
-              <Link
+            {look && /^https?:\/\//.test(look.href) ? (
+              // another site (a Xale customer's page on xale.in): a new tab, and the name says so
+              <a
                 href={look.href}
-                prefetch={false}
+                {...outsideLinkProps(look.href)}
                 data-i={i}
                 tabIndex={dup ? -1 : undefined}
                 className={s.item}
-                aria-label={look.label ? `${c.name}: ${look.label}` : `${c.name}: ${look.kind.toLowerCase()} case study`}
+                aria-label={`${name} (opens in a new tab)`}
               >
+                {mark}
+              </a>
+            ) : look ? (
+              <Link href={look.href} prefetch={false} data-i={i} tabIndex={dup ? -1 : undefined} className={s.item} aria-label={name}>
                 {mark}
               </Link>
             ) : (

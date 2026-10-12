@@ -16,9 +16,10 @@
  * SafarDesk's file stays valid as it is):
  * - ClientProposal (`kind` absent or "client"): one buyer's quote with typed
  *   totals (SafarDesk). Its `price` is the founder's block, word for word.
- * - OpenProposal (`kind: "open"`): a ready design offered to any buyer of a
- *   kind, priced "from" by src/content/prices.ts ids (Odanta), never a typed
- *   figure: the template builds every price from `prices`.
+ * - OpenProposal (`kind: "open"`): a ready product on the Xale platform
+ *   (reported by our team), offered to any buyer of a kind; none has a
+ *   customer yet. Priced "from" by src/content/prices.ts ids (Odanta), never
+ *   a typed figure: the template builds every price from `prices`.
  *
  * Formats the template reads:
  * - `date`, `validUntil`: a day as written for people, "10 October 2026"
@@ -43,7 +44,8 @@
  *   words, its link target and the line that says it is part of the product;
  *   coverage.rows[].anchor links a coverage row to its block.
  * - OpenProposal.fit (section D, "Who <product> is the right choice for") and
- *   .builder (section E, "Who builds it: built before, and new for you"):
+ *   .builder (section E, "Who builds it: on the platform already, and added
+ *   for you"; release 1's H2 was "... built before, and new for you"):
  *   typed blocks straight after "In short", so the pages cannot drift into
  *   free text. The template writes both H2s.
  * - OpenProposal.jump: the row of links under "At a glance".
@@ -51,13 +53,34 @@
  *   its call to action beside "Start this project".
  * - faqs[].link: a link printed after an answer (an open proposal).
  * - `subtitle` may be empty: the H1 then stands alone (SafarDesk).
+ *
+ * XALE AS THE PLATFORM (12 Oct 2026; docs/research/xale-platform-2026-10-12/
+ * plan.md 2.2, 2.3 and 4.8; narrative.md 3.6 and section 6). No field
+ * changed shape; what the fields say did.
+ * - What a product is: a ready product on the Xale platform, a claim the
+ *   founder reports and xale.in does not publish yet, so its first use on a
+ *   page carries "reported by our team". The platform exists and runs today,
+ *   as xale.in describes it; a product's own modules are configured and
+ *   added for each customer in its go-live weeks; no customer runs one yet.
+ *   A page never says that only a design exists, and never that a product's
+ *   own module runs anywhere.
+ * - Section E's two columns (`builder`): `builtBefore` is what the platform
+ *   already has; `newForYou` is the product's own modules and what a build
+ *   adds on top. The field names are release 1's and stay.
+ * - Ownership (rule 7): no content promises source code. Everything is
+ *   customisable, and the buyer's data and configuration are the buyer's, in
+ *   a workspace in its company's name. The platform is Xale Private
+ *   Limited's.
+ * - Xale is never "Xale for dentists": the products are named as made on the
+ *   platform. Xale's plan prices are never printed, and a product's
+ *   subscription is quoted on request (no figure).
  */
 import type { Currency, PriceId } from "@/content/prices";
 
 export type ProposalImage = { src: string; alt: string; width: number; height: number };
 export type ProposalLink = { label: string; href: string };
 
-/** "client" (the default when absent): one buyer's quote with typed totals (SafarDesk). "open": a ready design offered to any buyer of a kind, priced "from" by prices.ts ids (Odanta). */
+/** "client" (the default when absent): one buyer's quote with typed totals (SafarDesk). "open": a ready product on the Xale platform (reported by our team; none has a customer yet), offered to any buyer of a kind and priced "from" by prices.ts ids (Odanta). */
 export type ProposalKind = "client" | "open";
 
 export type ProposalWork = {
@@ -208,7 +231,7 @@ export type ProposalAi = {
   blocks: ProposalAiBlock[];
   /** Its link prints only while the target post is public (else the text alone) */
   rulesNote: { text: string; link?: ProposalLink };
-  /** Approved proof words only (AG-P1; AG-P14 always with AG-P15) */
+  /** Approved proof words only (AG-P1; AG-P14 always with AG-P15), after the register's line and the platform line with its label ("On the Xale platform (reported by our team).") */
   proof: string[];
   proofLink?: ProposalLink;
   /** The one honest gap, said on the page */
@@ -255,27 +278,32 @@ export type ProposalFit = {
 };
 
 /**
- * Section E (SEO release 1; plan 4.1.1 E and 4.2.2): "Who builds it: built before, and new for you", after D. The
- * left column is the parts of this product our team has already built once, each with where to check it; the right
- * column is what we have never built. It differs by product, so it is not template text. Each line uses the published
- * words of the case study or of xale.in and is checked against docs/CONSENT-REGISTER.md before it prints. Xale is made
- * by Xale Private Limited: never "our product".
+ * Section E (SEO release 1; plan 4.1.1 E and 4.2.2), after D. Since the Xale platform release (12 Oct 2026;
+ * xale-platform plan 4.8, narrative 3.6) its two columns read "On the platform already" and "Set up and added for you"
+ * (the template's headings), and since that release's review its H2 says the same: "Who builds it: on the platform
+ * already, and added for you" (release 1's was "Who builds it: built before, and new for you"). Its id is "builder". The left column is what the Xale platform brings
+ * to each part of this product, in the published words of xale.in or of the Xale case study, each with where to check
+ * it. The right column is the product's own modules and what a build adds on top of the platform: nothing there is
+ * said to run today, and a part the platform does not cover is said to be added for the build. Our team's other work
+ * (ReelsBuddy's ERP, ZAJEL) is never the platform, so it has no row on the left. It differs by product, so it is not
+ * template text. Each line is checked against docs/CONSENT-REGISTER.md before it prints. Xale is made by Xale Private
+ * Limited: never "our product".
  */
 export type ProposalBuilder = {
-  /** An optional line under the H2 */
+  /** The line under the H2: what the product is (a ready product on the Xale platform, reported by our team), its go-live line, that no customer runs it yet, and whose software Xale and ReelsBuddy's ERP are */
   lead?: string;
-  /** "Built before": a part of this product, what our team built that does it, and where a buyer can check */
+  /** "On the platform already": a part of this product, what the Xale platform has that does it, and where a buyer can check (the field's name is release 1's) */
   builtBefore: {
-    /** "Leads, follow-ups and sales" */
+    /** "Roles: who sees what" */
     part: string;
-    /** "ReelsBuddy's ERP: leads and sales (5,408 leads handled on its dashboard, read 28 Sep 2026)." */
+    /** "Xale CRM: five-level access per stage, branch and field." */
     built: string;
-    /** Where a buyer can check it: a case study or xale.in; an internal link prints only while the site may link it */
+    /** Where a buyer can check it: the Xale case study or xale.in; an internal link prints only while the site may link it */
     check?: ProposalLink[];
     /** `built` is copied word for word from another proposal: the template marks it data-lint-template (the family lint measures only what is new) */
     reused?: true;
   }[];
-  /** "New for you": what we have not built before, one plain line each */
+  /** "Set up and added for you": the product's own modules, and what a build adds on top of the platform, one plain line each (the field's name is release 1's) */
   newForYou: string[];
   /** Under the two columns: the checks a buyer can make. A link's label is the words of `text` it sits on (the build fails if they are not in it) */
   checks: { text: string; links?: ProposalLink[] }[];
@@ -323,7 +351,7 @@ export type OpenPrices = {
 
 export type OpenProposal = ProposalBase & {
   kind: "open";
-  /** Server-rendered directly under the H1 */
+  /** Server-rendered directly under the H1: first that no customer runs the product yet (the hub's card prints that sentence), then what it is, with "reported by our team" */
   honesty: string;
   /**
    * Optional (Tailora's review, 12 Oct 2026): the cover card's label for `validUntil` and the price block's last

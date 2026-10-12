@@ -16,12 +16,15 @@
  * hover curve (BUILD-GUIDE v3 rule 7); Tailwind's hover: only fires on
  * hover-capable pointers, touch gets the press scale instead.
  * Renders <Link> when `href` is internal, <a> for external/tel/mailto,
- * else <button>.
+ * else <button>. Another site opens in a new tab with rel="noopener
+ * noreferrer"; a link to xale.in keeps the referrer (rel="noopener" only,
+ * src/lib/xale-links.ts), so xale.in sees marketlube.in as the source.
  */
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { outsideLinkProps } from "@/lib/xale-links";
 
 type Variant = "lime" | "ink" | "white" | "ghost" | "link" | "primary" | "light" | "glass";
 type Size = "sm" | "md" | "lg";
@@ -95,7 +98,7 @@ export function Button({
         <a
           href={href}
           className={cls}
-          {...(offsite ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          {...(offsite ? outsideLinkProps(href) : {})}
           {...(rest as ComponentProps<"a">)}
         >
           {inner}

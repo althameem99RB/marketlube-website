@@ -43,9 +43,40 @@
  * Education; the ERP page ReelsBuddy's ERP, our accounting software's
  * modules and the quotation and invoice module; the app page the three app
  * builds; the software page ZAJEL's customs portal and Clarix's CMS).
+ * Xale as the platform (12 Oct 2026; docs/research/xale-platform-2026-10-12:
+ * plan.md 4.2 and 4.7, narrative.md 3.1 to 3.5 and 3.8, links.md): every
+ * CRM, ERP, AI build, portal and app is made on the Xale platform, so the
+ * CRM, ERP, software, app and AI pages say so in the deck's words. What
+ * xale.in publishes about Xale is said in its words, with a link ("as
+ * xale.in describes it"); what only the founder has said (we build on Xale;
+ * our team built Xale's CRM and builds ERP and HR modules on the same
+ * platform; portals and apps use it as the backend; the four products run
+ * on it) carries "reported by our team".
+ * Two ways to pay (the founder, 13 Oct 2026: "Pricing keep to what xale
+ * says"): one fee for the build (the prices as before), or a subscription
+ * on one of Xale's own plans, said in xale.in/pricing's words with no
+ * figure of ours or of Xale's (prices.ts SUBSCRIPTION_LINE, then
+ * ENTERPRISE_LINE: enterprise deployment and pricing on request). The
+ * per-user price of 12 Oct 2026 is withdrawn with every sum built on it.
+ * Hosting and security (the founder, 13 Oct 2026): Xale is hosted on Amazon
+ * Web Services (AWS), as our team reports; how it keeps a workspace is said
+ * in xale.in/platform's words (read 13 Oct 2026), each page in its own
+ * sentences, in the FAQ that already answers who owns the data. Never a
+ * guarantee ("the aim is zero downtime" at most), never a region or a city,
+ * and who at Xale can see data only as xale.in says it.
+ * Xale's own plan prices are never printed, nothing is promised about
+ * source code (rule 7: OWNERSHIP below), and no timeline is printed beyond
+ * the ones prices.ts holds (the founder has not confirmed shorter ones).
+ * Titles, H1s, question H2s, FAQ questions, slugs and `updated` dates did
+ * not change (rule 5).
+ * Links to xale.in: literal https://www.xale.in/... addresses from
+ * xale.in's sitemap (scripts/data/xale-urls.txt), one per target on a page
+ * and at most eight in a page's body (scripts/lib/xale-lint.mjs). Each page
+ * that names Xale as what we build on links the story's home once
+ * (PLATFORM_CHAPTER); an intro takes no link, so that link sits in an FAQ.
  */
 import type { PriceId } from "@/content/prices";
-import { getPrice, TAX_LINE } from "@/content/prices";
+import { ENTERPRISE_LINE, getPrice, SUBSCRIPTION_LINE, TAX_LINE } from "@/content/prices";
 import { getCaseStudy } from "@/content/case-studies";
 import type { SampleArt, Service, ServicePricing } from "@/content/types";
 import { aed, fromLine, gulfFigure, inr, lakh, priceIn } from "@/lib/price";
@@ -74,6 +105,33 @@ const rsWith = (id: PriceId, n: number) => {
  * shows"; prices.ts TAX_LINE): "Prices are before GST (18%) in India and before VAT where it applies in the Gulf."
  */
 const TAX = `Prices are ${TAX_LINE}.`;
+
+/* ———————— Xale as the platform (12 Oct 2026): the second way to pay, the ownership line, the story's home ———————— */
+
+/**
+ * The second way to pay for a build (the founder, 13 Oct 2026: "Pricing keep to what xale says, also for enterprise
+ * custom deployement and enterprise pricing on request is also available."), as two sentences from prices.ts: "As a
+ * subscription, it runs on one of Xale's own plans: priced per workspace, with every feature included and no
+ * per-user licence, as Xale's pricing page lists them. Enterprise custom deployment and enterprise pricing are
+ * available on request." No figure, ours or Xale's: xale.in/pricing is the one source of Xale's plan prices. The
+ * answer that prints it links "Xale's pricing page" to that page, once on its page (the CRM, ERP and AI cost answers).
+ */
+const SUBSCRIPTION_WAY = `${SUBSCRIPTION_LINE} ${ENTERPRISE_LINE}`;
+/** The one link that sentence carries, on the words it prints */
+const XALE_PRICING_LINK = { text: "Xale's pricing page", href: "https://www.xale.in/pricing" };
+/**
+ * Where a system's hosting location is asked for (the founder's decision C, 13 Oct 2026): never a city or a region
+ * for the Xale platform, word for word wherever a page answers it
+ */
+const HOSTING_LOCATION = "If your contract needs the hosting location in writing, ask and we get it from Xale.";
+/**
+ * Who owns what (plan.md rule 7, the founder's decision 2 of 12 Oct 2026), word for word wherever a page answers
+ * it. No promise about source code: the platform is Xale Private Limited's.
+ */
+const OWNERSHIP =
+  "Everything in it is customisable: fields, pipelines, roles, modules, automations and reports. Your data and your configuration are yours, exportable any time, in a workspace in your company's name.";
+/** The one home of the platform story (plan.md 4.1): the chapter on the Xale case study */
+const PLATFORM_CHAPTER = "/case-studies/xale#built-on-xale";
 
 /**
  * The caption every sample screen carries (IT plan §17.6; Critic, proof 1, 2 and 18), as
@@ -134,9 +192,20 @@ export const services: Service[] = [
     intro:
       "Your ads are live and the dashboard says reach is up. Sales are flat. If you can't say what a customer costs and what they're worth, you don't have a marketing channel. You have a monthly expense.\n\nWe fix measurement before we touch budget: pixel plus Conversions API, GA4 events and CRM feedback wired end to end. Then we run structured creative tests across Meta and Google Ads, kill losers inside a week and move money to what produces revenue. For businesses that sell in conversation, click-to-WhatsApp ads send buyers straight into a chat your team can track.\n\nThe same discipline works on both sides of the Arabian Sea. Kerala and Indian brands buy in rupees; Dubai and GCC brands buy in dirhams and riyals, around Ramadan and DSF peaks. Different auctions and different creative, but one numbers-first playbook.",
     deliverables: [
-      { title: "Meta ads", body: "Facebook and Instagram campaigns from prospecting to retargeting, across lead forms, catalogue ads and Reels placements." },
+      // Xale platform (links.md, the performance row): an offer, in "can"; Xale's part in xale.in's words ("credits each
+      // ad set and ad", xale.in/meta-lead-ads-crm, read 12 Oct 2026)
+      {
+        title: "Meta ads",
+        body: "Facebook and Instagram campaigns from prospecting to retargeting, across lead forms, catalogue ads and Reels placements. Leads from those forms can land in Xale with the campaign attached, each one credited to its ad set and ad, as Xale's Meta Lead Ads page describes it.",
+        link: { text: "Xale's Meta Lead Ads page", href: "https://www.xale.in/meta-lead-ads-crm" },
+      },
       { title: "Google & YouTube ads", body: "Search, Performance Max and YouTube built on intent keywords, clean negatives and conversion-based bidding." },
-      { title: "Click-to-WhatsApp funnels", body: "Ads that open a WhatsApp chat routed into your CRM, because WhatsApp is where Kerala and Gulf buyers actually reply." },
+      // "every chat on the lead": xale.in/whatsapp-crm's own H1, read 12 Oct 2026
+      {
+        title: "Click-to-WhatsApp funnels",
+        body: "Ads that open a WhatsApp chat routed into your CRM, because WhatsApp is where Kerala and Gulf buyers actually reply. In Xale's WhatsApp CRM, every chat sits on the lead it belongs to, as xale.in describes it.",
+        link: { text: "Xale's WhatsApp CRM", href: "https://www.xale.in/whatsapp-crm" },
+      },
       { title: "Tracking & reporting", body: "Pixel + Conversions API, GA4 events and offline conversions feeding one weekly view: spend, CPL, ROAS, revenue." },
       { title: "Creative testing", body: "New hooks, angles and formats every week: static, carousel and video, all made by our own design and video team." },
       { title: "Landing page CRO", body: "Speed, message match and form fixes on the page the click lands on. Doubling conversion halves your cost per lead." },
@@ -192,7 +261,13 @@ export const services: Service[] = [
       { title: "Monthly content calendar", body: "Posts, reels and stories planned 30 days ahead and approved by you in one sitting." },
       { title: "Reels production", body: "Scripted, shot and edited short-form video built for the first three seconds, which decide reach." },
       { title: "Design & copywriting", body: "Carousels, statics and captions in your brand system, in English or Malayalam." },
-      { title: "Community management", body: "Comments and DMs answered in business hours, with sales enquiries handed to your team or CRM." },
+      // Xale platform (links.md, the social row): an offer, in "can", and only for chats that move to WhatsApp (xale.in
+      // lists no Instagram or Facebook inbox, read 12 Oct 2026)
+      {
+        title: "Community management",
+        body: "Comments and DMs answered in business hours, with sales enquiries handed to your team or CRM. Once an enquiry moves to WhatsApp, the chat can sit on its lead in Xale's WhatsApp CRM.",
+        link: { text: "Xale's WhatsApp CRM", href: "https://www.xale.in/whatsapp-crm" },
+      },
       { title: "Influencer & creator collabs", body: "Kerala and Gulf creators shortlisted by audience fit, briefed, contracted and tracked by code or link." },
     ],
     process: [
@@ -258,7 +333,14 @@ export const services: Service[] = [
       { title: "Technical SEO audit", body: "A prioritised fix list covering crawl, indexation, Core Web Vitals, schema and redirects, then the fixes." },
       { title: "Local SEO & Google Business Profile", body: "Profile optimisation, categories, photos, a review flow and consistent NAP, so you win the map pack." },
       { title: "Keyword & content strategy", body: "Pages and articles mapped to buyer intent, with service, location and comparison queries first." },
-      { title: "GEO for AI answers", body: "Answer-first copy, structured data and entity signals that help ChatGPT, Gemini and AI Overviews cite you." },
+      // Xale platform (links.md, the SEO row): xale.in as our Xale case study describes it ("llms.txt and llms-full.txt
+      // summaries, a fact sheet written to be quoted"); the fact sheet is xale.in/xale-facts (in its sitemap). The
+      // map's second target, xale.in/llms.txt, is not a sitemap page, so it is not linked
+      {
+        title: "GEO for AI answers",
+        body: "Answer-first copy, structured data and entity signals that help ChatGPT, Gemini and AI Overviews cite you, as on xale.in, which publishes llms.txt summaries and a fact sheet written to be quoted.",
+        link: { text: "a fact sheet written to be quoted", href: "https://www.xale.in/xale-facts" },
+      },
       { title: "E-commerce SEO", body: "Category architecture, product schema, faceted-navigation control and feeds for Shopify and WooCommerce stores." },
       { title: "Links & digital PR", body: "Directory, partner and press mentions earned the clean way. No link farms, no private blog networks." },
     ],
@@ -634,8 +716,17 @@ export const services: Service[] = [
     deliverables: [
       { title: "Hook ads", body: "Short ads that open on your buyer's problem and show the fix inside your product, cut for Meta, YouTube and LinkedIn." },
       { title: "Feature explainers", body: "One feature per video, shown working in your real interface, so a buyer gets it in a single watch." },
-      { title: "AI feature demos", body: "A question asked and the answer on screen: what your AI does, shown on demo data, as in our two films on Xale AI." },
-      { title: "Product tours", body: "A walk through your app for your website, sales decks and demo follow-ups, like Xale's one-minute tour." },
+      // Xale platform (links.md, the SaaS videos row): the AI film pair links Xale's AI page, the tour links xale.in
+      {
+        title: "AI feature demos",
+        body: "A question asked and the answer on screen: what your AI does, shown on demo data, as in our two films on Xale AI.",
+        link: { text: "Xale AI", href: "https://www.xale.in/ai-crm" },
+      },
+      {
+        title: "Product tours",
+        body: "A walk through your app for your website, sales decks and demo follow-ups, like Xale's one-minute tour.",
+        link: { text: "Xale", href: "https://www.xale.in" },
+      },
       // shoots stay with video production ("motion graphics company kerala" too: SEO-KEYWORDS §1.2)
       {
         title: "Launch videos",
@@ -736,7 +827,14 @@ export const services: Service[] = [
       { title: "WordPress websites", body: "Custom WordPress builds with a clean editor, so your team can publish without breaking layouts." },
       { title: "Technical SEO built in", body: "Schema, metadata, sitemaps, Core Web Vitals and clean URLs from day one, not bolted on later." },
       { title: "Website redesign", body: "Redirect maps, content migration and ranking protection, so a new site doesn't reset your traffic." },
-      { title: "Analytics & lead capture", body: "GA4 events, call and WhatsApp tracking, and forms that route straight to email or your CRM." },
+      // Xale platform (narrative.md 3.8, word for word: an offer, in "can"; nothing claims a client site does this
+      // today). The link is the xale.in page that answers the sentence: its web forms, where "every enquiry lands in
+      // your CRM as a lead with its source" (xale.in/web-forms-crm, read 12 Oct 2026)
+      {
+        title: "Analytics & lead capture",
+        body: "GA4 events, call and WhatsApp tracking, and forms that route straight to email or your CRM. Every enquiry a site or store we build brings in can land in Xale with its campaign attached, so the leads your ads win never leak after the click.",
+        link: { text: "land in Xale with its campaign attached", href: "https://www.xale.in/web-forms-crm" },
+      },
       // wave 3 (plan §6.4 item 5; KEYWORDS §1.2 "website maintenance / AMC"); push 25: the care plan's price from
       // prices.ts (care-web). Its "hour of small edits" waits for G27o (Critic, proof 12)
       {
@@ -863,7 +961,14 @@ export const services: Service[] = [
       },
       { question: "Do you support COD and UPI?", answer: "Yes. Cash on delivery, UPI, cards, net banking and wallets through Razorpay or similar gateways, with COD verification rules to cut fake orders and returns-to-origin." },
       { question: "How long does it take to launch an online store?", answer: "Most stores launch 6–10 weeks after sign-off. Product data (photos, descriptions and variants) is usually the slowest part, so we start on it early.", informational: true },
-      { question: "Can you run the marketing after launch?", answer: "Yes. The same team runs performance marketing, SEO and social, so the tracking set up at launch feeds straight into campaigns. Or we hand over cleanly, with training and documentation." },
+      // Xale platform (narrative.md 3.8, word for word: an offer, in "can"). The link is the xale.in page that answers
+      // the sentence: its Meta Lead Ads page ("Source, campaign, form, Page and ad account on every lead", read 12 Oct 2026)
+      {
+        question: "Can you run the marketing after launch?",
+        answer:
+          "Yes. The same team runs performance marketing, SEO and social, so the tracking set up at launch feeds straight into campaigns. Every enquiry a site or store we build brings in can land in Xale with its campaign attached, so the leads your ads win never leak after the click. Or we hand over cleanly, with training and documentation.",
+        link: { text: "land in Xale with its campaign attached", href: "https://www.xale.in/meta-lead-ads-crm" },
+      },
     ],
     relatedIndustries: ["fmcg-food-brands", "retail-ecommerce"],
     art: { type: "media", key: "proteinMobile" },
@@ -902,7 +1007,13 @@ export const services: Service[] = [
         body: "iOS, Android and cross-platform screens designed with platform conventions, not against them. We designed the ZAJEL app's interface and the customs portal its clients use with Dubai Customs, and supported both builds.",
         link: { text: "the ZAJEL app's interface", href: "/case-studies/zajel" },
       },
-      { title: "Dashboard design", body: "Data-dense CRM, ERP and admin views that surface the next action, not just the numbers." },
+      // Xale platform (links.md, the UI/UX row): Xale's reports in xale.in's words ("every number opens its leads",
+      // xale.in/crm-reports-analytics, read 12 Oct 2026); an example of the idea, never a claim about who designed them
+      {
+        title: "Dashboard design",
+        body: "Data-dense CRM, ERP and admin views that surface the next action, not just the numbers. In Xale's reports, every number opens the leads behind it, as xale.in describes them.",
+        link: { text: "Xale's reports", href: "https://www.xale.in/crm-reports-analytics" },
+      },
       { title: "Prototypes & testing", body: "Clickable Figma prototypes tested with real users before development starts." },
       { title: "Design systems", body: "Components, tokens, states and handoff specs, so developers ship exactly what was approved." },
     ],
@@ -944,30 +1055,55 @@ export const services: Service[] = [
     pillar: "build",
     icon: "LayoutDashboard",
     tagline: "Pipeline.",
-    short: "Custom CRMs and WhatsApp inboxes that stop leads leaking.",
+    // Xale platform (narrative.md 3.1): the nav and home line, with "Custom" kept (it prints on the service cards,
+    // the home bento, and the location and industry pages)
+    short: "Custom CRMs built on Xale that stop leads leaking.",
     keyword: "custom CRM development Kerala",
     title: "Custom CRM Development in Calicut, Kerala",
+    // Xale platform (narrative.md 3.2): the deck's meta without its closing "Let's talk.", which took it to 172
+    // characters (the lint's limit is 160; this measures 160)
     metaDescription:
-      "Custom CRM development in Calicut, Kerala: lead, WhatsApp and AI-assisted CRMs built around how your team sells, from the team behind Xale CRM. Let's talk.",
+      "Custom CRM development in Calicut, Kerala: lead, WhatsApp and AI-assisted CRMs built around how your team sells, on the Xale platform, so they go live in weeks.",
     h1: "Custom CRM development in Calicut, Kerala",
     // push 25 (IT plan §5.5; Critic, SEO 2): keeps tracker K25's phrase, which the title lacks, in a shape no sibling uses
     includedTitle: "How does a CRM development company in Kerala stop your leads leaking?",
     // release 16 (critique §3): what is on file, Xale and the CRMs on this page, never a GCC track record; Xale's
-    // niche (study abroad, academies) stays on xale.in, which owns education "ai crm" (plan §1.4)
+    // niche (study abroad, academies) stays on xale.in, which owns education "ai crm" (plan §1.4).
+    // Xale platform (narrative.md 3.2): "custom" stays the first word after the name, and the platform line carries
+    // its label here, its first use on the page
     summary:
-      "Marketlube builds custom CRMs and lead management software in Calicut, Kerala, from the team behind Xale CRM. Every lead from Meta, Google, your website, portals and WhatsApp lands in one place, is assigned instantly and is followed up until it closes.",
+      "Marketlube builds custom CRMs and lead management software in Calicut, Kerala, on Xale, the CRM platform by Xale Private Limited (reported by our team). Every lead from Meta, Google, your website, portals and WhatsApp lands in one place, is assigned instantly and is followed up until it closes.",
+    // Xale platform (narrative.md 3.2): the three sentences after "actually sells". The deck's fourth, "Read how the
+    // platform works, and what we add on top.", needs its link and an intro takes none, so it closes the time and
+    // ownership FAQ below
     intro:
-      "Leads come in from Meta forms, Google, your website, property portals and half a dozen WhatsApp numbers. Some get called, some get forgotten, and when a salesperson leaves, their leads leave with their phone. You're paying for enquiries you never convert.\n\nWe build CRMs around how your team actually sells. Every lead lands in one pipeline with its source attached, is assigned by rules you set, and triggers follow-up reminders until it's won or lost. A WhatsApp CRM on the official WhatsApp Business API puts chats in a shared inbox with templates, broadcasts and full history, all owned by the business, not a phone. AI goes in where it pays: it drafts, your team approves.\n\nWe design for industries where speed to lead decides the sale: real estate CRMs for Kerala builders and Dubai brokerages, admissions pipelines for education, appointment flows for clinics. And we close the loop, sending won deals back to Meta and Google so your ad budget learns which leads become customers. Sometimes Zoho or HubSpot is the better answer, and we'll tell you when.",
+      "Leads come in from Meta forms, Google, your website, property portals and half a dozen WhatsApp numbers. Some get called, some get forgotten, and when a salesperson leaves, their leads leave with their phone. You're paying for enquiries you never convert.\n\nWe build CRMs around how your team actually sells. Custom means built around your process. On Xale it also means fast: the pipeline, roles, automations, call and WhatsApp capture and reports already exist and are tested, so we spend the weeks on your stages, your rules and your integrations, not on plumbing. Every lead lands in one pipeline with its source attached, is assigned by rules you set, and triggers follow-up reminders until it's won or lost. A WhatsApp CRM on the official WhatsApp Business API puts chats in a shared inbox with templates, broadcasts and full history, all owned by the business, not a phone. AI goes in where it pays: it drafts, your team approves.\n\nWe design for industries where speed to lead decides the sale: real estate CRMs for Kerala builders and Dubai brokerages, admissions pipelines for education, appointment flows for clinics. And we close the loop, sending won deals back to Meta and Google so your ad budget learns which leads become customers. Sometimes Zoho or HubSpot is the better answer, and we'll tell you when.",
     deliverables: [
-      { title: "Lead management software", body: "Leads from ads, your website, portals, calls and walk-ins land in one pipeline, de-duplicated and assigned by rule." },
-      { title: "WhatsApp CRM", body: "A WhatsApp Business API inbox with routing, templates, broadcasts and full chat history per lead." },
+      // Xale platform (links.md, the CRM row): three deliverables each gain one sentence on what the platform already
+      // does, in xale.in's own words with the page that says it (each read 12 Oct 2026): "a repeat enquiry becomes a
+      // re-enquiry on the original lead" (xale.in/lead-management-software), chats "answered from one role-scoped
+      // inbox" (xale.in/whatsapp-crm), "every number opens its leads" (xale.in/crm-reports-analytics)
+      {
+        title: "Lead management software",
+        body: "Leads from ads, your website, portals, calls and walk-ins land in one pipeline, de-duplicated and assigned by rule. On Xale, a repeat enquiry becomes a re-enquiry on the original lead, as Xale's lead management page describes it.",
+        link: { text: "Xale's lead management page", href: "https://www.xale.in/lead-management-software" },
+      },
+      {
+        title: "WhatsApp CRM",
+        body: "A WhatsApp Business API inbox with routing, templates, broadcasts and full chat history per lead. On Xale, chats are answered from one role-scoped inbox, as Xale's WhatsApp CRM page puts it.",
+        link: { text: "Xale's WhatsApp CRM page", href: "https://www.xale.in/whatsapp-crm" },
+      },
       { title: "Real estate CRM", body: "Projects, units, site visits, bookings and broker tracking, built for how builders and brokers sell." },
       {
         title: "Automations & reminders",
         body: "Instant assignment, response-time alerts, follow-up tasks and drip messages, so no lead goes cold. For automations beyond the CRM, see AI automation.",
         link: { text: "automations beyond the CRM", href: "/services/ai-automation" },
       },
-      { title: "Dashboards & reports", body: "Pipeline, source ROI and team performance, readable on a phone in under a minute." },
+      {
+        title: "Dashboards & reports",
+        body: "Pipeline, source ROI and team performance, readable on a phone in under a minute. On Xale, every number opens the leads behind it, as Xale's reports page describes it.",
+        link: { text: "Xale's reports page", href: "https://www.xale.in/crm-reports-analytics" },
+      },
       // push 25 (IT plan §17.4.4; Critic, proof 2 and SEO 2): quotations and invoices are a module of the ERP page,
       // their home, named here in one plain sentence (never beside "AI": G27e)
       {
@@ -978,18 +1114,21 @@ export const services: Service[] = [
       // release 16: Xale AI as the proof (founder, 4 Oct 2026), as xale.in/ai-crm describes it, linked there (the
       // page that owns education "ai crm"). "AI writes": Xale's telecaller speaks to students, disclosed as an AI.
       // Push 25 (Critic, SEO 2 and proof 3): the voice builds' home is the AI page, so they get one plain sentence
-      // here, with Skymark's receptionist in the founder's verb ("we have in place for"; D66, never "built")
+      // here, with Skymark's receptionist in the founder's verb ("we have in place for"; D66, never "built").
+      // Xale platform (plan.md 4.2): "on your Xale workspace"; the receptionist's words are as they were
       {
         title: "AI features",
-        body: "Assistants that answer questions from your own CRM data by voice or chat, as Xale AI does in Malayalam or English, with anything AI writes for a customer approved by a person. AI voice agents, and the AI receptionist we have in place for Skymark Education (reported by our team), are covered on our AI automation page.",
+        body: "Assistants that answer questions from your own CRM data by voice or chat on your Xale workspace, as Xale AI does in Malayalam or English, with anything AI writes for a customer approved by a person. AI voice agents, and the AI receptionist we have in place for Skymark Education (reported by our team), are covered on our AI automation page.",
         link: { text: "Xale AI", href: "https://www.xale.in/ai-crm" },
       },
     ],
+    // Xale platform (narrative.md 3.2): Map, Configure on Xale, Extend (your modules and integrations), Migrate and
+    // train, Improve. No sprint length or go-live figure in the two new steps (the founder has not confirmed them)
     process: [
       { title: "Map", body: "We sit with your sales team and map every lead source, stage, hand-off and report you need." },
-      { title: "Prototype", body: "Clickable screens of the pipeline and key flows, tested with the people who'll use them daily." },
-      { title: "Build", body: "Development in short sprints, with a working version to try every two weeks." },
-      { title: "Migrate & train", body: "Existing leads imported, integrations switched on and your team trained on real data." },
+      { title: "Configure on Xale", body: "Your pipeline, stages, roles, fields and automations set up in your own Xale workspace, then tested with the people who'll use it daily." },
+      { title: "Extend", body: "Your modules and integrations built on top, in short sprints that each end in a version your team can try." },
+      { title: "Migrate and train", body: "Existing leads imported, integrations switched on and your team trained on real data." },
       { title: "Improve", body: "Usage reviews after launch, and new automations as your process evolves." },
     ],
     outcomes: [
@@ -998,53 +1137,82 @@ export const services: Service[] = [
       { value: "100%", label: "of leads tagged with a source and an owner" },
     ],
     // push 25 (IT plan §5.5): Zoho CRM and HubSpot leave the list: no set-up of either is on file, and listing them could
-    // read as a partnership (we aren't partners of either). The rest wait for the founder's stacks (G27h)
-    tools: ["Laravel", "Next.js", "PostgreSQL", "WhatsApp Business API", "Meta Lead Ads", "Google Ads API", "AWS"],
+    // read as a partnership (we aren't partners of either).
+    // Xale platform (narrative.md 3.2): the platform first; Laravel, Next.js, PostgreSQL and AWS leave unless the
+    // founder wants the platform's stack shown (G27h)
+    tools: ["Xale platform", "WhatsApp Business API", "Meta Lead Ads", "Google Ads API"],
     faqs: [
-      // push 25 (Critic, proof 8 and SEO 5): Zoho's dated list price and the break-even build, never our floor price
-      // against Zoho's 25-user sum. Zoho CRM Professional ₹1,400 a user a month billed yearly (₹2,100 monthly):
-      // Zoho's own price data for INR (zohowebstatic crm-pricing-val.json, as zoho.com/crm/zohocrm-pricing.html shows it
-      // from India), read 9 Oct 2026, 08:20 IST. A6's tables, with our support at the care plan's floor (₹1.2 lakh a
-      // year) wherever 15 to 20% of the build is less (push 25 release fix, 9 Oct 2026; it was 15 to 20% of any build):
-      // break-even at 25 users ₹6.08 to 6.12 lakh (was 6.08 to 6.70), and at 10 users Zoho CRM Professional's ₹5.04 lakh
-      // against ₹7.40 lakh for our ₹2 lakh focused CRM over three years, so Zoho costs less, said plainly (it read "about
-      // the same as our smallest build"). A neutral, dated comparison, so it keeps FAQPage; "and we can set them up"
-      // goes (no set-up on file)
+      // Xale platform (narrative.md 3.2; plan.md 5.3; the founder's price of 12 Oct 2026): the question is the live
+      // one, word for word (a question heading on a service page never changes, so the deck's "A CRM on Xale or
+      // Zoho / HubSpot" was put back by the reviewers); only the answer is new. It had a break-even sum for a build
+      // from nothing. The sum is gone (it priced a route we no longer sell). The founder's decision of 13 Oct 2026
+      // withdrew our per-user price too, so the answer argues from how each is priced, with no sum: Zoho and
+      // HubSpot by the user or seat, with Zoho CRM Professional's ₹1,400 a user a month billed yearly as the dated
+      // example (Zoho's own price data for INR, zohowebstatic crm-pricing-val.json, as
+      // zoho.com/crm/zohocrm-pricing.html shows it from India, read 9 Oct 2026, 08:20 IST); Xale's own plans per
+      // workspace with no per-user licence, in xale.in/pricing's words (read 13 Oct 2026; no Xale figure, and no
+      // second link to that page: the cost answer below carries it); a one-fee build at our published prices.
+      // It states our route, so it is a pitch: no FAQPage markup (the flag left with the sum). "From scratch" stays
+      // only as the route we don't sell.
+      // Accepted consequence: `informational: true` is now on one answer of this page ("What is a WhatsApp CRM?"), and
+      // src/lib/seo.ts faqJsonLd needs two, so the CRM page no longer emits FAQPage JSON-LD. Never re-flag a pitch answer
       {
         question: "Custom CRM or Zoho / HubSpot: which should we choose?",
-        answer:
-          "If your process fits a standard pipeline and your team is small, Zoho or HubSpot is often the faster, cheaper answer. A custom CRM makes sense when you pay per seat for features you don't use, your process doesn't fit their model, or you need deep WhatsApp and portal integrations. On Zoho's India price list (read 9 Oct 2026), CRM Professional costs ₹1,400 a user a month, billed yearly; at 25 users a custom CRM costs less over three years only if it costs under about ₹6.1 lakh to build, with hosting and support, and at 10 users Zoho costs less than any CRM we build. Our comparison shows the working.",
+        answer: `If your process fits a standard pipeline and your team is small, Zoho or HubSpot is fine and we'll say so. A CRM on Xale fits a distinctive process, many users or heavy WhatsApp and portal work: it is configured and extended on a platform that already exists, and it goes live in weeks. They are priced in different ways. Zoho and HubSpot sell their paid plans by the user or seat: Zoho CRM Professional lists ₹1,400 a user a month, billed yearly, on Zoho's India price list (read 9 Oct 2026). Xale's own plans are priced per workspace, with no per-user licence, as xale.in puts it, and a one-fee build has our published prices. We don't build from scratch; the platform already covers what a from-scratch build spends its first year on. Our comparison sets the routes side by side.`,
         link: { text: "Our comparison", href: "/blog/zoho-crm-vs-custom-crm" },
-        informational: true,
+        links: [{ text: "a platform that already exists", href: "https://www.xale.in/platform" }],
       },
-      // push 25 (Critic, SEO 2 and proof 15): was "How much does custom CRM development cost?". Our prices, opened by this
-      // service's own cost driver (what you connect); a pitch answer, so no FAQPage markup
+      // push 25 (Critic, SEO 2 and proof 15): was "How much does custom CRM development cost?". Our prices, with this
+      // service's own cost driver (what you connect); a pitch answer, so no FAQPage markup.
+      // Xale platform (narrative.md 3.2): two ways to pay. The timelines are the ones prices.ts holds (crm-focused,
+      // crm-whatsapp); the closing line sends education teams to xale.in first (plan.md rule 2), with no Xale price.
+      // The founder, 13 Oct 2026: the subscription is one of Xale's own plans, in xale.in's words and with no figure
+      // (SUBSCRIPTION_WAY); the page's one link to xale.in/pricing moved from the closing line to that sentence
       {
         question: "What does a custom CRM cost with us?",
-        answer: `What you connect sets the price: each lead source, the WhatsApp Business API inbox and any portal or telephony integration adds work. A focused lead CRM starts from ${rs("crm-focused")}, and a CRM with a WhatsApp Business API inbox and automations from ${rs("crm-whatsapp")}. In the UAE they start from ${gulf("crm-focused")} and ${gulf("crm-whatsapp")} (the same figure in QAR or SAR). ${TAX} WhatsApp messages, telephony and hosting are billed at cost. A first working version takes 6 to 12 weeks, or 10 to 16 with the WhatsApp inbox.`,
+        answer: `Two ways to pay. One fee for the build: a focused lead CRM starts from ${rs("crm-focused")}, and a CRM with a WhatsApp Business API inbox and automations from ${rs("crm-whatsapp")}; in the UAE they start from ${gulf("crm-focused")} and ${gulf("crm-whatsapp")} (the same figure in QAR or SAR). ${SUBSCRIPTION_WAY} What you connect sets the fee: each lead source, the WhatsApp Business API inbox and any portal or telephony integration adds work. ${TAX} WhatsApp messages, telephony and hosting are billed at cost. A first working version takes 6 to 12 weeks, or 10 to 16 with the WhatsApp inbox. Study abroad consultancies, academies and colleges can start on xale.in directly.`,
         link: { text: `starts from ${rs("crm-focused")}`, href: "/pricing" },
+        links: [XALE_PRICING_LINK],
       },
       { question: "What is a WhatsApp CRM?", answer: "A CRM connected to the official WhatsApp Business API, so every chat from every number lands in a shared inbox, is assigned to a salesperson and stays with the business when staff change. It's the fastest way to stop leads leaking into personal phones.", informational: true },
       { question: "Do you build real estate CRMs in Kerala?", answer: "Yes. A real estate CRM needs project and unit inventory, site-visit scheduling, booking stages, broker attribution and portal integrations, which is exactly where generic CRMs get awkward. We design them around how Kerala builders and Dubai brokerages actually sell." },
       // release 16 (critique §3): a capability, said as one, beside what is on file. Push 25 (D64, D16-IT): the Arabic
-      // interface is scoped with a native writer, never promised
+      // interface is scoped with a native writer, never promised.
+      // Xale platform (plan.md 4.2 and rule 2; links.md): the Arabic interface waits for xale.in's own word (plan.md
+      // 11.6), plus xale.in's own UAE page for education buyers ("CRM for Education Consultants in Dubai, Abu Dhabi
+      // and the UAE", xale.in/locations/uae, read 12 Oct 2026).
+      // The founder's decision C (13 Oct 2026): it promised "hosting in the region where data rules require it", and
+      // no region is named for the Xale platform. This is the page's home for where a CRM is hosted and who can see
+      // it: AWS as our team reports, then how the platform keeps a workspace in xale.in/platform's words (read 13 Oct
+      // 2026: "Your workspace is kept to itself", "Hourly database backups stream to off-site object storage",
+      // "stage by stage, branch by branch and field by field", snapshots an admin can "run one on demand and
+      // download", and Xale's team "helps inside your workspace when you ask for onboarding or support"), then the
+      // location line. No link: the Zoho answer above carries this page's link to xale.in/platform
       {
         question: "Do you build CRM software for Dubai companies?",
         answer:
-          "Yes, we take on Gulf CRM builds, working UAE hours from Calicut, with multi-currency pipelines, WhatsApp routing across time zones and hosting in the region where data rules require it; an Arabic interface is scoped with a native Arabic writer before we quote. The CRMs on this page so far were built for teams in India.",
+          "Yes, we take on Gulf CRM builds, working UAE hours from Calicut, with multi-currency pipelines and WhatsApp routing across time zones; an Arabic interface is scoped with a native Arabic writer before we quote. Your CRM runs on the Xale platform, hosted on Amazon Web Services (AWS) (reported by our team). As xale.in describes it, your workspace is kept apart from every other, the database is backed up every hour to off-site storage, and Xale's team helps inside your workspace when you ask for onboarding or support. It also says who sees what is set stage by stage, branch by branch and field by field, and that your admins can download a snapshot whenever they like. " + HOSTING_LOCATION + " The CRMs on this page so far were built for teams in India. Education consultants in Dubai and the UAE have their own page on xale.in.",
+        link: { text: "their own page on xale.in", href: "https://www.xale.in/locations/uae" },
       },
-      // the one pillar that answers "add AI to what we already run" for CRMs (the software page does ERPs); C1 owns the informational intent
+      // the one pillar that answers "add AI to what we already run" for CRMs (the software page does ERPs); C1 owns the informational intent.
+      // Xale platform (narrative.md 3.2): the deck's answer, Xale AI in xale.in's words with the page that says "rules
+      // Xale AI drafts from plain words" (xale.in/crm-automation; its AI page is linked from the AI features
+      // deliverable, one link a target); the guide's sentence and link stay
       {
         question: "Can you add AI to our CRM, or to Zoho or HubSpot?",
-        answer: "Often, yes. If the AI built into Zoho or HubSpot covers what you need, we'll tell you; a custom layer pays when you need Malayalam, data kept in your own cloud or lower costs at volume. For study abroad teams and academies, Xale CRM already does this with Xale AI. Our guide to AI in CRM compares what each includes, what pays off and what to fix first.",
+        answer: "On Xale, Xale AI is already there: questions answered by chat or voice in Malayalam or English, reports you can ask for, rules drafted from plain words, as xale.in describes it. For Zoho or HubSpot we can add an AI layer that writes back into their records. Our guide to AI in CRM compares what each includes, what pays off and what to fix first.",
         link: { text: "Our guide to AI in CRM", href: "/blog/ai-in-crm" },
+        links: [{ text: "rules drafted from plain words", href: "https://www.xale.in/crm-automation" }],
       },
-      // push 25 (Critic, SEO 7): 24a-11's SaaS line, so the SaaS page keeps its two service-page links
+      // push 25 (Critic, SEO 7): 24a-11's SaaS line, so the SaaS page keeps its two service-page links.
+      // Xale platform (narrative.md 3.2; plan.md rule 7): the timeline is the one prices.ts holds (crm-focused: the
+      // deck's shorter figures wait for the founder), the ownership line is rule 7's, and the deck's "Read how the
+      // platform works" sentence sits here with its link to the story's home
       {
         question: "How long does it take, and who owns it?",
-        answer:
-          "A first working version usually takes 6 to 12 weeks, depending on scope, and we iterate from there. You own the source code and all your data, hosted in your own cloud account. Building a CRM to sell as a product? We also make SaaS explainer videos from a product's own screens, like the ten we made for Xale.",
+        answer: `A first working version usually takes 6 to 12 weeks, depending on scope, and we iterate from there. ${OWNERSHIP} Read how the platform works, and what we add on top. Building a CRM to sell as a product? We also make SaaS explainer videos from a product's own screens, like the ten we made for Xale.`,
         link: { text: "SaaS explainer videos", href: "/services/saas-explainer-videos" },
+        links: [{ text: "how the platform works, and what we add on top", href: PLATFORM_CHAPTER }],
       },
     ],
     relatedIndustries: ["education"],
@@ -1072,7 +1240,9 @@ export const services: Service[] = [
     pillar: "build",
     icon: "Blocks",
     tagline: "Portals.",
-    short: "Customer portals and internal tools built around your workflow.",
+    // Xale platform (narrative.md 3.1): the nav and home line, with "Customer portals and internal tools" kept from
+    // the line it replaced
+    short: "Customer portals and internal tools that open into Xale.",
     keyword: "custom software development company Kerala",
     // push 25 (IT plan §5.6; Critic, SEO 10 and proof 19): the ERP searches moved to /services/erp-development, so the
     // title names web apps; and with no Calicut software page (IT-4) the pillar carries "Calicut, Kerala" like the CRM,
@@ -1089,9 +1259,12 @@ export const services: Service[] = [
     summary:
       "Marketlube is a custom software development company in Calicut, Kerala, building web apps, customer and partner portals, internal tools and operations dashboards. Current work includes the Dubai Customs portal we designed for ZAJEL, a Dubai courier, and the web app of Xale CRM, built by the team behind Marketlube.",
     // push 25 (IT plan §17.4.5): the founder's "AI-based ERP and CRM solutions" and the ERP list moved to the ERP page
-    // (its one owner, Critic, SEO 14); the Arabic interface is no longer promised (D64, D16-IT)
+    // (its one owner, Critic, SEO 14); the Arabic interface is no longer promised (D64, D16-IT).
+    // Xale platform (narrative.md 3.4): the front-door sentences open the third paragraph, a paragraph away from
+    // ZAJEL's portal and ReelsBuddy's web app (nothing says either runs on Xale), with the label on this page's first
+    // platform claim; "the code and data are yours" became rule 7's "your data and your configuration are yours"
     intro:
-      "If your team spends the day answering “what's the status?” on WhatsApp, you need a portal, not more staff. Documents arrive by email, approvals happen in chats, and the real process lives in a spreadsheet and one person's head.\n\nWe design and build the software that fixes it: web applications and portals where customers and partners log in to submit requests, upload documents and follow progress; internal tools that replace spreadsheets for bookings, approvals and inventory; and dashboards that show managers what's happening today. For ZAJEL, a Dubai courier, we designed the portal its clients use to handle customs documents with Dubai Customs, and supported its development; it is live today. ReelsBuddy, a Marketlube company, runs its leads, production, accounts, hiring and reports on a phone-first web app we built.\n\nWe start from your workflow, not a feature list, and ship a focused first version in two-week sprints. Roles and permissions, audit trails and integrations with payments, WhatsApp, email and accounting are designed in from day one, and the code and data are yours. When the job is an ERP, with sales, projects, HR and accounts in one system, it has its own page.",
+      "If your team spends the day answering “what's the status?” on WhatsApp, you need a portal, not more staff. Documents arrive by email, approvals happen in chats, and the real process lives in a spreadsheet and one person's head.\n\nWe design and build the software that fixes it: web applications and portals where customers and partners log in to submit requests, upload documents and follow progress; internal tools that replace spreadsheets for bookings, approvals and inventory; and dashboards that show managers what's happening today. For ZAJEL, a Dubai courier, we designed the portal its clients use to handle customs documents with Dubai Customs, and supported its development; it is live today. ReelsBuddy, a Marketlube company, runs its leads, production, accounts, hiring and reports on a phone-first web app we built.\n\nA portal or a web app is a front door. What it opens into is Xale: customer logins, partner portals and internal tools we build read and write the same workspace your team already works in (reported by our team), so there is one record of every lead, job, invoice and file. We start from your workflow, not a feature list, and ship a focused first version in two-week sprints. Roles and permissions, audit trails and integrations with payments, WhatsApp, email and accounting are designed in from day one, and your data and your configuration are yours. When the job is an ERP, with sales, projects, HR and accounts in one system, it has its own page.",
     deliverables: [
       // push 25 (IT plan §17.4.5; Critic, SEO 2): "web application" on the page for the first time, with Xale's web app,
       // this page's own proof (not a third ReelsBuddy mention)
@@ -1100,11 +1273,29 @@ export const services: Service[] = [
         body: "Browser-based web apps your customers or staff log in to, installable on a phone where that helps, like the web app of Xale CRM, built by the team behind Marketlube.",
         link: { text: "the web app of Xale CRM", href: "/case-studies/xale" },
       },
-      { title: "Customer & partner portals", body: "Secure logins where customers, dealers or agents submit requests, upload documents, pay and track status." },
+      // Xale platform (links.md, the software row): three deliverables each gain one sentence on what the platform
+      // already does, in xale.in's own words with the page that says it (each read 12 Oct 2026): a form embedded "with
+      // one snippet, and every enquiry lands in your CRM as a lead with its source" (xale.in/web-forms-crm); "Every
+      // change to a lead or deal is logged on its activity timeline with who made it and when" (xale.in/platform);
+      // "Push CRM data to your ERP, LMS or finance system when it changes", "Every request queued, retried, paced and
+      // logged" (xale.in/crm-integrations)
+      {
+        title: "Customer & partner portals",
+        body: "Secure logins where customers, dealers or agents submit requests, upload documents, pay and track status. A request can also start from a form on any website: Xale's web forms embed with one snippet, and every enquiry lands as a lead with its source, as xale.in describes them.",
+        link: { text: "Xale's web forms", href: "https://www.xale.in/web-forms-crm" },
+      },
       { title: "Internal tools", body: "Bookings, approvals and inventory built as software, so the process stops living in spreadsheets." },
       { title: "Operations dashboards", body: "Live views of orders, jobs, payments and workload for managers, drawn from the same data your team uses." },
-      { title: "Roles & audit trails", body: "Who can see and change what, for staff, customers and partners, with a record of every action." },
-      { title: "Integrations", body: "Payment gateways, WhatsApp Business API, email and SMS, accounting software and your existing CRM, through clean APIs." },
+      {
+        title: "Roles & audit trails",
+        body: "Who can see and change what, for staff, customers and partners, with a record of every action. On Xale, every change to a lead or deal is logged with who made it and when, as Xale's platform page describes it.",
+        link: { text: "Xale's platform page", href: "https://www.xale.in/platform" },
+      },
+      {
+        title: "Integrations",
+        body: "Payment gateways, WhatsApp Business API, email and SMS, accounting software and your existing CRM, through clean APIs. Xale itself pushes data to an ERP, LMS or finance system when it changes, each request queued, retried and logged, as Xale's integrations page describes it.",
+        link: { text: "Xale's integrations page", href: "https://www.xale.in/crm-integrations" },
+      },
       // plan §6: lets the pillar answer "ai integration" searches; Xale AI's line as the repo words it. Release 16:
       // "draft replies" dropped (no example on file) and the work around it handed to the AI automation page. The
       // title stays "AI integrations": "ai in erp" and "ai in crm" are C7's and C1's (plan §1.4)
@@ -1127,12 +1318,15 @@ export const services: Service[] = [
       { title: "Launch", body: "Data migrated, users trained and a controlled roll-out, starting with one team or customer group." },
       { title: "Improve", body: "Usage reviews and new releases as your process changes." },
     ],
+    // Xale platform (plan.md rule 7): the third target promised the source code; it is the data and the configuration now
     outcomes: [
       { value: "2 weeks", label: "per sprint, each ending in a version you can log in to" },
       { value: "Role-based", label: "access for staff, customers and partners" },
-      { value: "100%", label: "of the source code and data in your name" },
+      { value: "100%", label: "of your data and configuration in your name" },
     ],
-    tools: ["Next.js", "React", "Node.js", "Laravel", "PostgreSQL", "Figma", "AWS", "WhatsApp Business API"],
+    // Xale platform: the platform first; Node.js, Laravel, PostgreSQL and AWS leave (a back-end stack of our own
+    // beside "runs on Xale" said two things), as they left the CRM page's list
+    tools: ["Xale platform", "Next.js", "React", "Figma", "WhatsApp Business API"],
     faqs: [
       { question: "What is a customer portal?", answer: "A secure website where your customers, dealers or agents log in to do what they'd otherwise phone or WhatsApp you for: submit a request, upload documents, pay, download invoices and check status. It cuts routine calls and gives everyone the same up-to-date answer.", informational: true },
       { question: "Portal, CRM or app: what's the difference?", answer: "A CRM is where your team manages leads and customers. A portal is the outside-facing side, where customers and partners log in. An app is the same idea on a phone. Many projects are one back-end with a CRM for staff, a portal for customers and, if needed, an app, designed together so data is entered once.", informational: true },
@@ -1144,7 +1338,9 @@ export const services: Service[] = [
       {
         question: "What does custom software cost with you?",
         // RELEASE_DAY (Odanta, dental plan §7.5): the proposals line closes this answer; never a proof note (a proposal is never proof)
-        answer: `The number of user roles and integrations sets the price more than the number of screens. A small internal tool that replaces one spreadsheet starts from ${rs("sw-tool")}, and a web app or customer portal with two user roles and one integration from ${rs("sw-portal")}. In the UAE they start from ${gulf("sw-tool")} and ${gulf("sw-portal")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and a care plan starts ${fromLine("care-sw")}. Our 2026 guide shows what lean Kerala teams charge and why. Proposals with prices and sample screens: SafarDesk for school transport, Odanta for dental clinics, Tailora for pet care and Lintora for construction companies. All four are on one page: the software we design and build.`,
+        // Xale platform (narrative.md 3.6, the founder's decision 4): the four are ready products on the Xale platform,
+        // with the label and "no customer yet"; the names, the link words and their targets are as they were
+        answer: `The number of user roles and integrations sets the price more than the number of screens. A small internal tool that replaces one spreadsheet starts from ${rs("sw-tool")}, and a web app or customer portal with two user roles and one integration from ${rs("sw-portal")}. In the UAE they start from ${gulf("sw-tool")} and ${gulf("sw-portal")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and a care plan starts ${fromLine("care-sw")}. Our 2026 guide shows what lean Kerala teams charge and why. Four ready products on the Xale platform (reported by our team), each with its prices and sample screens and no customer yet: SafarDesk for school transport, Odanta for dental clinics, Tailora for pet care and Lintora for construction companies. All four are on one page: the software we design and build.`,
         link: { text: "Our 2026 guide", href: "/blog/custom-software-development-cost-india" },
         // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6): Tailora and Lintora join the line
         // (their pages had no link from outside /proposals), and the line points at the hub
@@ -1176,10 +1372,18 @@ export const services: Service[] = [
         answer:
           "It connects to payment gateways, the WhatsApp Business API, email and SMS, accounting software and your existing CRM wherever those offer an API. An Arabic interface with a proper right-to-left layout is scoped with a native Arabic writer before we quote; the systems on this page so far run in English.",
       },
-      // push 25 (Critic, proof 15 and proof 11): it states our care price now, so no FAQPage markup
+      // push 25 (Critic, proof 15 and proof 11): it states our care price now, so no FAQPage markup.
+      // Xale platform (narrative.md 3.4; plan.md rule 7): the source-code promise is gone for rule 7's line, and the
+      // answer links the story's home once (the page names Xale as what we build on). The timelines are prices.ts's.
+      // The founder's decision C (13 Oct 2026): this page's home for where the system is hosted and who can see it:
+      // AWS as our team reports, then xale.in/platform's words (read 13 Oct 2026: "Your workspace is kept to
+      // itself", "Hourly database backups stream to off-site object storage", passwords "Stored as bcrypt hashes,
+      // never in plain text", access enforced on the server). No link here: the Roles deliverable carries the
+      // page's link to xale.in/platform
       {
         question: "How long does it take, and who owns it?",
-        answer: `A small internal tool usually takes 6 to 10 weeks and a portal about 12, from signed scope; larger systems ship in phases, with the timeline in writing before you commit. You own the source code and the data, hosted in your own cloud account, and a care plan from ${rsMonth("care-sw")} keeps it patched and backed up.`,
+        answer: `A small internal tool usually takes 6 to 10 weeks and a portal about 12, from signed scope; larger systems ship in phases, with the timeline in writing before you commit. ${OWNERSHIP} It runs on the Xale platform, hosted on Amazon Web Services (AWS), as our team reports. As Xale's platform page describes it, each workspace is kept to itself, the whole database is backed up every hour to off-site storage, and Xale's team helps inside your workspace when you ask for onboarding or support. Every login's password is stored as a hash, never in plain text, and access rules are enforced on the server, as the same page says. A care plan from ${rsMonth("care-sw")} keeps it patched and backed up. The platform underneath, and what we build on it, has its own chapter in our Xale case study.`,
+        link: { text: "our Xale case study", href: PLATFORM_CHAPTER },
       },
     ],
     relatedIndustries: ["education"],
@@ -1197,7 +1401,8 @@ export const services: Service[] = [
       {
         title: "Xale's web app",
         body: "Built by the team behind Marketlube: one pipeline for a study abroad team, with one deal per university application, five-level access by stage, branch and field, a document vault for each student and a student portal to follow every application.",
-        label: "our own venture",
+        // Xale platform: was "our own venture"; Xale is a product of a separate company, Xale Private Limited
+        label: "as xale.in describes it",
         kind: "own",
         href: "/case-studies/xale",
       },
@@ -1224,9 +1429,10 @@ export const services: Service[] = [
     // posts point to. Indexable only while gates.ts serviceProof() counts 3 distinct proof subjects (`proofGate`; D54:
     // our own builds count for service pages, never for city or market gates): ReelsBuddy's ERP (its case study and
     // its note, counted once), our accounting software (its module names only: it stays private, is never named,
-    // linked or shown, and the Branch Accounts system on /work is neither counted nor linked until G27c) and Xale's
-    // CRM, ERP and HR modules (as our team reports them; no link, because xale.in and our Xale case study don't mention
-    // them: G27n). Exit test (D55; Critic, SEO 10): 90 days after Google indexes the page, fewer than 20 impressions in
+    // linked or shown, and the Branch Accounts system on /work is neither counted nor linked until G27c) and the CRM,
+    // ERP and HR modules on Xale (our team built Xale's CRM and builds ERP and HR modules on the same platform, as our
+    // team reports; no link, because xale.in and our Xale case study don't mention ERP or HR modules: G27n).
+    // Exit test (D55; Critic, SEO 10): 90 days after Google indexes the page, fewer than 20 impressions in
     // 28 days on the ERP query group (page-filtered) merges it into the software page with a 301. Never "AI" beside the
     // quotation and invoice module (G27e); no Skymark claim on this page (G27d). At most 1,400 words (Critic, SEO 19)
     slug: "erp-development",
@@ -1234,6 +1440,9 @@ export const services: Service[] = [
     pillar: "build",
     icon: "Boxes",
     tagline: "One system.",
+    // Xale platform (narrative.md 3.1): the nav and home line, with "Custom" kept
+    // The live wording, word for word: with no hook on this page the Overview H2 prints `short`, and headings on a
+    // service page do not change with the Xale platform release (the platform claim sits in the intro, labelled)
     short: "Custom ERPs for sales, projects, HR and accounts, built a module at a time.",
     keyword: "custom ERP development company Kerala",
     // Critic (SEO 10, proof 19): rule 2, the title names the H1's place; measured 49, so it renders on its own
@@ -1244,13 +1453,20 @@ export const services: Service[] = [
     // Critic (SEO 2): the deliverables are the eight modules, and the intro says the first phase puts live the one that
     // hurts most
     includedTitle: "Which module should a custom ERP start with?",
-    summary: `Marketlube is a custom ERP development company in Calicut, Kerala, and a growth partner since 2022. We build ERPs a module at a time, from sales and projects to HR and accounts with branch-wise profit and loss, and a first module with its foundation starts from ${rs("erp-first")}. ReelsBuddy, a Marketlube company, runs its sales, production, HR and accounts on an ERP we built.`,
+    summary: `Marketlube is a custom ERP development company in Calicut, Kerala, and a growth partner since 2022. We build ERPs a module at a time, from sales and projects to HR and accounts with branch-wise profit and loss, and a first module starts from ${rs("erp-first")}. ReelsBuddy, a Marketlube company, runs its sales, production, HR and accounts on an ERP we built.`,
     // P2 is the one owner of the founder's "AI-powered ERP and CRM solutions" (Critic, SEO 14); P3 tells ReelsBuddy's
-    // module list, here and on its case study only (rule 1)
+    // module list, here and on its case study only (rule 1).
+    // Xale platform (narrative.md 3.3; the founder's decision 3: ERP and HR on Xale too): P2 opens with the deck's three
+    // sentences, the label on the page's first platform claim ("on the Xale platform"), once in the paragraph; its AI
+    // lines are as they were. P1's packaged-ERP sentence no longer says "charges for every user you add" (it left on
+    // 12 Oct 2026 and stays out). xale.in does not say Xale has ERP or HR modules (its guide calls it a
+    // CRM for the before-enrolment side), so P2, P3 and the third proof note say what our team does: it built Xale's
+    // CRM, and builds ERP and HR modules on the same platform. P3 says nothing new about ReelsBuddy's ERP (plan.md
+    // 4.9: only if the founder confirms it runs on the platform)
     intro: [
-      "Most growing firms run on Tally for the books, Excel for everything Tally doesn't do, and WhatsApp for the rest. Sales can't see what's been invoiced, accounts chase payments by phone, and each new branch adds another spreadsheet. A packaged ERP fixes some of that, then charges for every user you add and bends your process to fit its own.",
-      "We build the ERP around how your business already runs, a module at a time. The first phase lays the foundation every later module needs, users, roles, branches, an audit log and backups, and puts one module live; the next module is built only once that one is earning its keep. AI goes in where it saves real time: an assistant that answers questions from your own data, and voice agents that take a first call and hand over to a person, with a person approving anything that reaches a customer. That's what we mean by AI-powered ERP and CRM solutions.",
-      "The proof is software our own team built and runs. ReelsBuddy runs its leads and sales, production board, file sharing, HR and hiring, and accounts and auditing on our ERP, as a phone-first web app and a private mobile app for its team (reported by our team). Our team also built accounting software, whose modules you'll find below, and Xale CRM, built by the team behind Marketlube, has CRM, ERP and HR modules (as our team reports them). We aren't Odoo or Zoho partners: when a packaged ERP fits you better, we'll say so, and the questions below show when each one costs less.",
+      "Most growing firms run on Tally for the books, Excel for everything Tally doesn't do, and WhatsApp for the rest. Sales can't see what's been invoiced, accounts chase payments by phone, and each new branch adds another spreadsheet. A packaged ERP fixes some of that, then bends your process to fit its own.",
+      "We build the ERP around how your business already runs, a module at a time, on the Xale platform (reported by our team). The foundation every module needs, users, roles, branches, an audit log and backups, already exists there, so the first phase puts one module live instead of laying groundwork; the next module is built only once that one is earning its keep. Our team built Xale's CRM, and builds ERP and HR modules on the same platform; your modules are configured and extended beside them. AI goes in where it saves real time: an assistant that answers questions from your own data, and voice agents that take a first call and hand over to a person, with a person approving anything that reaches a customer. That's what we mean by AI-powered ERP and CRM solutions.",
+      "The proof is software our own team built and runs. ReelsBuddy runs its leads and sales, production board, file sharing, HR and hiring, and accounts and auditing on our ERP, as a phone-first web app and a private mobile app for its team (reported by our team). Our team also built accounting software, whose modules you'll find below. Our team built Xale CRM, made by Xale Private Limited, and builds ERP and HR modules on the same platform, as our team reports. We aren't Odoo or Zoho partners: when a packaged ERP fits you better, we'll say so, and the questions below show when each one costs less.",
     ].join("\n\n"),
     deliverables: [
       {
@@ -1263,9 +1479,14 @@ export const services: Service[] = [
         body: "Every won deal becomes a job with an owner, a deadline and its tasks. The ERP we built for ReelsBuddy gives every sold video a job ID and a deadline and flags what's overdue.",
         link: { text: "The ERP we built for ReelsBuddy", href: "/case-studies/reelsbuddy" },
       },
+      // Xale platform (links.md, the ERP row: roles and branches): the platform's access rules in xale.in's own words,
+      // with the page that says them (read 12 Oct 2026): "Xale CRM sets access stage by stage, branch by branch and
+      // field by field" (xale.in/platform, and its access control page, linked here); "managers see their branches'
+      // leads and applications" (linked from Accounts and audit trail, below)
       {
         title: "Files and documents",
-        body: "File sharing and management by role, so contracts, briefs and delivery files live with the customer or job they belong to, not on someone's phone.",
+        body: "File sharing and management by role, so contracts, briefs and delivery files live with the customer or job they belong to, not on someone's phone. The roles come with the platform: Xale sets access stage by stage, branch by branch and field by field, as Xale's access control page describes it.",
+        link: { text: "Xale's access control page", href: "https://www.xale.in/role-based-access-control-crm" },
       },
       // the count is the case study's dashboard read of 28 Sep 2026
       {
@@ -1276,7 +1497,8 @@ export const services: Service[] = [
       // link to /work/accounts-crm-dashboard until G27c; the audit log is ours to build, not a module he listed
       {
         title: "Accounts and audit trail",
-        body: "A daybook, ledgers, receivables with payment reminders, branch-wise profit and loss, assets, capital and liabilities, a budget planner and commission: the modules of the accounting software our team built, which stays private. In the ERPs we build, every entry also goes into an audit log you can read.",
+        body: "A daybook, ledgers, receivables with payment reminders, branch-wise profit and loss, assets, capital and liabilities, a budget planner and commission: the modules of the accounting software our team built, which stays private. In the ERPs we build, every entry also goes into an audit log you can read. Branch scope comes with the platform too: on Xale a manager sees their own branches, as Xale's multi-branch page describes it.",
+        link: { text: "Xale's multi-branch page", href: "https://www.xale.in/multi-branch-crm" },
       },
       // Critic (proof 2; G27e): never called AI until the founder confirms a model drafts them; this page is its home
       {
@@ -1298,62 +1520,81 @@ export const services: Service[] = [
     ],
     process: [
       { title: "Map", body: "Every branch, approval, report and spreadsheet in the process, mapped with the people who run it." },
-      { title: "Foundation and first module", body: "Users, roles, branches, the audit log and backups, plus the module that hurts most today, live in 8 to 12 weeks." },
+      // Xale platform: was "Foundation and first module", which sold as work the foundation the intro says the
+      // platform already has; the weeks are prices.ts's (erp-first)
+      { title: "First module", body: "The module that hurts most today, set up on the platform's users, roles, branches, audit log and backups, live in 8 to 12 weeks." },
       { title: "Live and earning", body: "That module runs on real work, with your team trained, before anything else is built." },
       { title: "Next module", body: "Each further module, 4 to 8 weeks, sharing the same data so nothing is entered twice." },
       { title: "Improve", body: "Reports, AI and automations added where the logs show time being lost." },
     ],
-    // targets we hold ourselves to, never client results
+    // targets we hold ourselves to, never client results.
+    // Xale platform (plan.md rule 7): the third target promised the code; it is the data and the configuration now
     outcomes: [
       { value: "1 module", label: "live and earning before the next is built" },
       { value: "Every entry", label: "in an audit log you can read" },
-      { value: "100%", label: "of the code and data in your name" },
+      { value: "100%", label: "of your data and configuration in your name" },
     ],
     // none until the founder confirms the stacks (G27h); no industry is claimed
     tools: [],
     faqs: [
       // Critic (SEO 2, proof 15): our prices, opened by this service's own cost driver; a pitch answer, no FAQPage.
       // Push 25 final pass: the care plan's own figures (the page's JSON-LD offers them), since "support at 15 to 20%
-      // of the build a year" alone sat below its ₹10,000-a-month floor on a small build
+      // of the build a year" alone sat below its ₹10,000-a-month floor on a small build.
+      // Xale platform (the founder, 13 Oct 2026: "Pricing keep to what xale says"): the figures above are the one
+      // fee for the build, and the second way to pay follows them in words alone: a subscription on one of Xale's
+      // own plans, then the enterprise line (SUBSCRIPTION_WAY), with this page's one link to xale.in/pricing
       {
         question: "What does a custom ERP cost with us?",
-        answer: `The number of modules and how much data moves in from Tally or Excel set the price. A first module with the foundation every later module needs, users, roles, branches, an audit log and backups, starts from ${rs("erp-first")}, each further module from ${rs("erp-module")}, and four to six linked modules with data migration from ${rs("erp-suite")}; quotations and automatic invoices on your data, as one module, start from ${rs("docs-auto")}. In the UAE: ${gulf("erp-first")}, ${gulf("erp-module")}, ${gulf("erp-suite")} and ${gulf("docs-auto")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and our care plan starts ${fromLine("care-sw")}; on larger builds it typically runs at 15 to 20% of the build a year. The first module takes 8 to 12 weeks; four to six modules, 5 to 8 months in phases.`,
+        answer: `The number of modules and how much data moves in from Tally or Excel set the price. A first module, on the foundation the platform already has (users, roles, branches, an audit log and backups), starts from ${rs("erp-first")}, each further module from ${rs("erp-module")}, and four to six linked modules with data migration from ${rs("erp-suite")}; quotations and automatic invoices on your data, as one module, start from ${rs("docs-auto")}. In the UAE: ${gulf("erp-first")}, ${gulf("erp-module")}, ${gulf("erp-suite")} and ${gulf("docs-auto")} (the same figure in QAR or SAR). Each is one fee for the build. ${SUBSCRIPTION_WAY} ${TAX} Hosting and usage are billed at cost, and our care plan starts ${fromLine("care-sw")}; on larger builds it typically runs at 15 to 20% of the build a year. The first module takes 8 to 12 weeks; four to six modules, 5 to 8 months in phases.`,
         link: { text: `starts from ${rs("erp-first")}`, href: "/pricing" },
+        links: [XALE_PRICING_LINK],
       },
       // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6 and 4.7): one short paragraph, a
       // sentence for each design we have scoped and priced, so each product page has a link from this page. Never an
-      // industry heading here, and never proof: a design nobody runs is not past work. The products are not named, as
-      // the plan's own example is not ("a construction ERP we have scoped, with a price"): their names stay the
-      // software page's, which lists them, so neither page's own facts thin out (the unique-facts lint). A pitch
-      // answer, so no FAQPage
+      // industry heading here, and never proof: a design nobody runs is not past work. A pitch answer, so no FAQPage.
+      // Xale platform (the coordinator, 12 Oct 2026; narrative.md 3.6, the founder's decision 4): the release's
+      // register, in the fewest words. Lintora and SafarDesk are named (it read "a construction ERP we have scoped"
+      // and "a school transport system we quoted"), the four are ready products on the Xale platform with the label
+      // once and "no customer yet" (it read "each is a design we build to order"); the link targets are as they
+      // were. The dental and pet care systems keep their plain names here: Odanta's and Tailora's stay the software
+      // page's, so that page keeps names no sibling carries (the unique-facts lint)
       {
         question: "Can we see a system you have already designed, with its price?",
         answer:
-          "Yes, four of them, each with its sample screens, its scope and a starting price. One is a construction ERP we have scoped for contractors and builders. One is a dental clinic system. One is a pet care system for clinics, groomers, boarding and shops. One is a school transport system we quoted for a transport company. No customer runs any of them yet: each is a design we build to order.",
+          "Yes, four of them, each with its sample screens, its scope and a starting price: Lintora, a construction ERP; a dental clinic system; a pet care system for clinics, groomers, boarding and shops; and SafarDesk, a school transport system. Each is a ready product on the Xale platform (reported by our team), with no customer yet.",
         links: [
           { text: "four of them", href: "/proposals" },
-          { text: "a construction ERP we have scoped", href: "/proposals/construction-erp-software" },
+          { text: "Lintora, a construction ERP", href: "/proposals/construction-erp-software" },
           { text: "a dental clinic system", href: "/proposals/dental-clinic-management-software" },
           { text: "a pet care system", href: "/proposals/pet-care-management-software" },
-          { text: "a school transport system we quoted", href: "/proposals/school-transport-management-system-kuwait" },
+          { text: "SafarDesk, a school transport system", href: "/proposals/school-transport-management-system-kuwait" },
         ],
       },
       // Critic (proof 8, SEO 5): the break-even build in one sentence; B14 has the sums. Odoo's India price list as
       // odoo.com/pricing shows it from India, read 9 Oct 2026, 08:16 IST: Standard ₹725 a user a month billed yearly
       // (₹580 for 12 months for initial users; ₹950 monthly), Custom ₹1,350 (₹1,080; ₹1,690 monthly). Break-even at 50
       // users ₹11.7 to 14 lakh (IT plan §15.3). At 10 users "most" plans (push 25 final pass): Zoho One Flexible breaks
-      // even at ₹6.75 to 7.45 lakh, above two modules with us (B14's table). A neutral, dated comparison: FAQPage
+      // even at ₹6.75 to 7.45 lakh, above two modules with us (B14's table).
+      // Xale platform (narrative.md 3.3; plan.md 5.3; the founder's decision of 13 Oct 2026): Odoo's dated figures
+      // stay; the break-even sums for a build from nothing are gone (they priced a route we no longer sell), and so
+      // is every line set against our per-user price (withdrawn). Our side is an ERP on Xale, argued from how each is
+      // priced: Odoo for each user; the one fee paid once; a subscription on one of Xale's own plans, per workspace
+      // with no per-user licence, in xale.in/pricing's words (no Xale figure, no sum). It states our route, so it is
+      // a pitch: no FAQPage markup (the flag left with the sums; the page keeps two marked answers, so its FAQPage
+      // block stays)
       {
         question: "Custom ERP or Odoo: which costs less?",
-        answer:
-          "It depends on your team size and on what the build costs. On Odoo's India price list (read 9 Oct 2026), Standard costs ₹725 a user a month and Custom ₹1,350, billed yearly, with a lower price in the first year for initial users. At 10 users most Odoo and Zoho plans cost less than any custom build. At 50 users a custom ERP costs less than Odoo Custom's three-year licences only if its build comes in under about ₹12 to 14 lakh, with hosting and support, and Odoo Standard stays cheaper on cost alone. Our comparison shows the working for Odoo, Zoho and Tally.",
+        answer: "It depends on your team size and on how you pay. Odoo charges for each user: on its India price list (read 9 Oct 2026), Standard costs ₹725 a user a month and Custom ₹1,350, billed yearly, with a lower price in the first year for initial users. With us it is an ERP on Xale. The one fee, at our published prices, is paid once for the build, so it doesn't rise with each user you add. As a subscription it runs on one of Xale's own plans, priced per workspace with no per-user licence, as xale.in puts it. For a small team on a standard process Odoo is often the cheaper answer, and we'll say so. Our comparison shows the working for Odoo, Zoho and Tally.",
         link: { text: "Our comparison", href: "/blog/custom-erp-vs-odoo-zoho" },
-        informational: true,
       },
+      // Xale platform (narrative.md 3.3; plan.md 4.7: "adds 'we build on Xale'"): the plain "No" and its first
+      // sentence stay; "We build custom systems" became the deck's sentence, linked to the story's home (the one
+      // link to it on this page)
       {
         question: "Are you an Odoo or Zoho partner?",
         answer:
-          "No. We aren't partners, resellers or certified implementers of Odoo or Zoho. We build custom systems, and when Odoo or Zoho fits your team better, we'll say so.",
+          "No. We aren't partners, resellers or certified implementers of Odoo or Zoho. We build on Xale, the CRM platform by Xale Private Limited (reported by our team), and when Odoo or Zoho fits your team better, we'll say so.",
+        link: { text: "Xale, the CRM platform by Xale Private Limited", href: PLATFORM_CHAPTER },
       },
       // Critic (SEO 13): replaces the glossary post IT30; neutral, so FAQPage
       {
@@ -1377,21 +1618,32 @@ export const services: Service[] = [
         link: { text: "Our UAE e-invoicing guide", href: "/blog/uae-e-invoicing" },
         informational: true,
       },
-      // moved from the software page (push 25), answer and link unchanged: a hiring question, so no markup, as before
+      // moved from the software page (push 25), answer and link unchanged: a hiring question, so no markup, as before.
+      // Xale platform (links.md, the ERP row): the same answer, with Xale AI linked to xale.in's own page for it
       {
         question: "Can you add AI to the ERP we already run?",
         answer: "Often, yes, if it has an API or an export we can read: an assistant that answers questions from its data, reports you can ask for in plain words, or rules drafted from plain language that a person checks and saves. Xale AI, which our team built, already does this inside a CRM, in Malayalam or English. Our guide to AI in ERP covers what Odoo, Zoho Books, Tally and Business Central now ship themselves.",
         link: { text: "Our guide to AI in ERP", href: "/blog/ai-in-erp" },
+        links: [{ text: "Xale AI", href: "https://www.xale.in/ai-crm" }],
       },
       {
         question: "Can you move us off Tally or Excel?",
         answer:
           "Yes. We map your ledgers, customers, items and open balances, import them into the new system and run both side by side for a closing period, so nothing is lost and your accountant can check the numbers before you switch. Migration from one source is part of the four-to-six-module build; more sources are scoped in your quote.",
       },
+      // Xale platform (plan.md rule 7; the founder's decisions 2 and 3): it promised the source code, the client's own
+      // cloud account and no fee for each user. An ERP on Xale runs in a workspace on a platform that is Xale Private
+      // Limited's, so the answer is rule 7's line, who the platform belongs to, and how it keeps a workspace.
+      // The founder's decision C (13 Oct 2026): this page's home for where the ERP is hosted and who can see it. AWS
+      // as our team reports; then xale.in/platform's own words (read 13 Oct 2026): "Your workspace is kept to
+      // itself", "Hourly database backups stream to off-site object storage" with "each backup is verified", the
+      // system log's "with the user, IP address and device", snapshots an admin can "run one on demand and
+      // download", and "Xale's own team operates the platform and its backups, and helps inside your workspace when
+      // you ask for onboarding or support"; then the location line (never a region)
       {
         question: "Who owns the ERP and the data?",
-        answer:
-          "You do. The source code and the data are yours, hosted in your company's own cloud account, with our access documented and removable at any time. There are no per-user licence fees to us.",
+        answer: `${OWNERSHIP} The platform underneath is Xale Private Limited's, and it is hosted on Amazon Web Services (AWS), as our team reports. As Xale's platform page describes it, each workspace is kept to itself, the whole database is backed up every hour to off-site storage with each backup verified, every sign-in and deletion is logged with the user, IP address and device, and your admins can download a snapshot of your workspace. In the same page's words, Xale's own team operates the platform and its backups, and helps inside your workspace when you ask for onboarding or support. ${HOSTING_LOCATION}`,
+        link: { text: "Xale's platform page", href: "https://www.xale.in/platform" },
       },
     ],
     relatedIndustries: [],
@@ -1417,8 +1669,8 @@ export const services: Service[] = [
       },
       // the founder, 8 Oct 2026, 23:50; G27n asks whether they are in the product Xale sells
       {
-        title: "Xale's CRM, ERP and HR modules",
-        body: "Xale CRM, made by Xale Private Limited and built by the team behind Marketlube, has CRM, ERP and HR modules, as our team reports them.",
+        title: "CRM, ERP and HR modules on Xale",
+        body: "Our team built Xale CRM, made by Xale Private Limited, and builds ERP and HR modules on the same platform, as our team reports.",
         label: "reported by our team",
         kind: "own",
       },
@@ -1448,7 +1700,8 @@ export const services: Service[] = [
     pillar: "build",
     icon: "Workflow",
     tagline: "Automated.",
-    short: "Workflows that do the routine work, with AI where it pays.",
+    // Xale platform (narrative.md 3.1): the nav and home line
+    short: "AI agents and workflows on Xale, with a person in control.",
     keyword: "AI automation company Kerala",
     title: "AI Automation Company in Calicut, Kerala",
     // push 25 (IT plan §5.8): this page is the home of the voice builds, so they lead the meta
@@ -1464,9 +1717,12 @@ export const services: Service[] = [
     // Xale AI as xale.in/ai-crm and xale.in/ai-telecaller describe it (re-read 5 Oct 2026): the voice call speaks
     // Malayalam by default with English a click away; the telecaller runs a call once a person opens it on one
     // student and hands the phone over (it never dials a list), says it is an AI (on by default) and hands the
-    // student to their own counsellor
+    // student to their own counsellor.
+    // Xale platform (narrative.md 3.5; the founder's decision 6: AI is the top layer, Xale the base layer): the third
+    // paragraph opens with the deck's four sentences, the label on the page's first platform claim; the proof lines
+    // that follow, Xale AI and its telecaller in xale.in's words, are as they were
     intro:
-      "Your team copies the same lead into three apps, and the follow-up still slips. Someone exports the day's report by hand, types the same WhatsApp update again and again, and chases the same overdue list every morning.\n\nWe build the automations that take that work off your team: enquiries moved from your ads, forms and sheets into your CRM with their campaign attached, WhatsApp updates sent on the official API with a person ready to take over, back-office queues that flag what's overdue, and reports you can simply ask. It's workflow automation first, with AI where it pays: rules do what rules can, AI goes in where reading, writing or answering in plain language saves real time, a person approves anything AI writes for a customer before it goes out, and an AI that talks to customers says up front that it is one and hands over to a person when asked.\n\nThe proof is software our own team built and runs. Xale CRM, made by Xale Private Limited and built by the team behind Marketlube, retries and logs every automated action in plain English. Its Xale AI takes questions about a team's reports by voice, in Malayalam or English, runs reports with charts and drafts automation rules from plain words for a person to save, and its telecaller mode takes a first call once a counsellor hands over the phone, says up front that it is an AI and hands the student to their own counsellor, as xale.in describes them (September 2026). ReelsBuddy, a Marketlube company, runs on an ERP we built, and the admissions page we built for DiYES International sends every enquiry to the school's CRM with the campaign it came from.",
+      "Your team copies the same lead into three apps, and the follow-up still slips. Someone exports the day's report by hand, types the same WhatsApp update again and again, and chases the same overdue list every morning.\n\nWe build the automations that take that work off your team: enquiries moved from your ads, forms and sheets into your CRM with their campaign attached, WhatsApp updates sent on the official API with a person ready to take over, back-office queues that flag what's overdue, and reports you can simply ask. It's workflow automation first, with AI where it pays: rules do what rules can, AI goes in where reading, writing or answering in plain language saves real time, a person approves anything AI writes for a customer before it goes out, and an AI that talks to customers says up front that it is one and hands over to a person when asked.\n\nAI is the top layer. A voice agent, a receptionist or a WhatsApp bot needs somewhere to put what it learns: every call and chat saved as a lead with its context, handed to a person when it should be, and in the reports the next morning. We build the AI on the Xale platform, so that floor already exists: leads, follow-ups, call records, roles, automations and reports (reported by our team). The AI only has to do the talking. The proof is software our own team built and runs. Xale CRM, made by Xale Private Limited and built by the team behind Marketlube, retries and logs every automated action in plain English. Its Xale AI takes questions about a team's reports by voice, in Malayalam or English, runs reports with charts and drafts automation rules from plain words for a person to save, and its telecaller mode takes a first call once a counsellor hands over the phone, says up front that it is an AI and hands the student to their own counsellor, as xale.in describes them (September 2026). ReelsBuddy, a Marketlube company, runs on an ERP we built, and the admissions page we built for DiYES International sends every enquiry to the school's CRM with the campaign it came from.",
     // AI, back-office and logging first (critique §7, release 16 review): what the CRM pillar doesn't sell. Leads
     // move between the tools a business already runs (DiYES, a published client flow); assigning and following
     // them up inside a CRM is the CRM page's (its "Lead management software"), linked from that deliverable
@@ -1477,10 +1733,13 @@ export const services: Service[] = [
         // opens the film in place (it plays on this page's hero wall too); the SaaS page is the no-JS fallback
         link: { text: "watch Xale AI answer by voice", href: "/services/saas-explainer-videos?film=xale-call-audit-ai", film: "xale-call-audit-ai" },
       },
+      // Xale platform (links.md, the AI row: reports): the same words; the link moved from "Xale AI" (xale.in/ai-crm,
+      // now linked from the Malayalam FAQ: one link a target on a page) to "Xale's reports" and the xale.in page that
+      // says it ("Every number opens the leads behind it", xale.in/crm-reports-analytics, read 12 Oct 2026)
       {
         title: "Reports that answer back",
         body: "Reports and day summaries from your own data, every number one tap from the records behind it, and an assistant that runs a report and draws the chart when you ask. Xale's reports open the exact leads behind every figure, and Xale AI reads them back on request.",
-        link: { text: "Xale AI", href: "https://www.xale.in/ai-crm" },
+        link: { text: "Xale's reports", href: "https://www.xale.in/crm-reports-analytics" },
       },
       {
         title: "Back-office workflows",
@@ -1489,7 +1748,13 @@ export const services: Service[] = [
         // linked to its home, the ERP page (the case study stays linked from this page's proof row)
         link: { text: "The ERP we built for ReelsBuddy", href: "/services/erp-development" },
       },
-      { title: "Logs, retries and approvals", body: "Every automated action logged in plain English and retried when it fails, as Xale's 26 automation actions are, and a person approving anything AI drafts before it runs or reaches a customer." },
+      // Xale platform (links.md): the same words, linked to the xale.in page that lists the actions ("26 automation
+      // actions, from Auto-distribute to Sync deals", xale.in/crm-automation, read 12 Oct 2026)
+      {
+        title: "Logs, retries and approvals",
+        body: "Every automated action logged in plain English and retried when it fails, as Xale's 26 automation actions are, and a person approving anything AI drafts before it runs or reaches a customer.",
+        link: { text: "Xale's 26 automation actions", href: "https://www.xale.in/crm-automation" },
+      },
       { title: "WhatsApp automations, with a person taking over", body: "Updates, reminders and replies sent on the official WhatsApp Business API, with a person stepping in from a shared inbox whenever a chat needs one. When a counsellor marks an offer letter received, Xale messages the student on WhatsApp and email by itself." },
       {
         title: "Leads between your tools",
@@ -1499,10 +1764,13 @@ export const services: Service[] = [
       // push 25 (IT plan §17.4.6; Critic, SEO 2: this page is the home of the voice builds). Xale's telecaller in
       // xale.in's own words ("an AI voice agent built into Xale CRM ... it runs the call in Malayalam or English",
       // xale.in/ai-telecaller, read 9 Oct 2026, 08:15 IST); Skymark's receptionist in the founder's verb ("we have in
-      // place for"; D66, Critic, proof 3: never "built for Skymark" until G27d); the rules line (Critic, proof 14)
+      // place for"; D66, Critic, proof 3: never "built for Skymark" until G27d); the rules line (Critic, proof 14).
+      // Xale platform (narrative.md 3.5): the deck's "on the Xale platform, every call saved as a lead with its context
+      // and reported", with the label straight after the platform ("reported (reported by our team)" would stumble).
+      // Nothing says where Skymark's receptionist runs: its words are as they were
       {
         title: "AI voice agents and receptionists",
-        body: "An AI that takes a first call or answers incoming ones, says up front that it is an AI, writes the note and the callback, and hands the caller to a person when asked. Xale's telecaller is an AI voice agent built into Xale CRM that runs the call in Malayalam or English, as xale.in describes it, and we have an AI receptionist in place for Skymark Education (reported by our team). AI calls to customers in India fall under TRAI's rules on commercial calls and the DPDP Act's consent rules, so each call flow's consent and recording settings are agreed with you before it goes live.",
+        body: "An AI that takes a first call or answers incoming ones, says up front that it is an AI, writes the note and the callback, and hands the caller to a person when asked. We build it on the Xale platform (reported by our team), every call saved as a lead with its context and reported. Xale's telecaller is an AI voice agent built into Xale CRM that runs the call in Malayalam or English, as xale.in describes it, and we have an AI receptionist in place for Skymark Education (reported by our team). AI calls to customers in India fall under TRAI's rules on commercial calls and the DPDP Act's consent rules, so each call flow's consent and recording settings are agreed with you before it goes live.",
         link: { text: "an AI voice agent built into Xale CRM", href: "https://www.xale.in/ai-telecaller" },
       },
     ],
@@ -1525,16 +1793,52 @@ export const services: Service[] = [
       // the agency twin of the AI video page's choosing question: our answers are the page's own promises
       { question: "What should you ask an AI automation agency before you hire one?", answer: "Ask to see a workflow running with its logs, not a demo; who approves what the AI writes for your customers; whose name the WhatsApp Business account, the CRM and the other tools are in; whether Malayalam is tested on your own messages and calls; and whether one workflow is piloted on real work before the rest are built. Our answers: every run is logged in plain English, a person approves anything AI writes for a customer, what we build runs in accounts in your company's name, every Malayalam workflow is tested on your own messages and calls, and one workflow goes live first." },
       // push 25 (IT plan §17.4.6; Critic, SEO 2 and proof 15): replaces 24a-11's "we don't publish our own fees". Our
-      // prices, opened by this service's own cost driver (whether a step needs AI at all); a pitch answer, no FAQPage
+      // prices, with this service's own cost driver (whether a step needs AI at all); a pitch answer, no FAQPage.
+      // Xale platform (narrative.md 3.5: "two ways to pay, as 3.2"; the founder's price of 12 Oct 2026): the five
+      // prices are the one fee, and the second way follows them. The closing line tells an education team what
+      // plan.md's finding F6 said the page never did (Xale AI comes with Xale itself): "Every feature is on every
+      // plan", Xale AI among them (xale.in/pricing, read 12 Oct 2026); no Xale price is printed.
+      // The founder, 13 Oct 2026: the subscription is one of Xale's own plans, in xale.in's words and with no figure
+      // (SUBSCRIPTION_WAY); the page's one link to xale.in/pricing moved from the closing line to that sentence,
+      // which the closing line points back to ("as that page says")
       {
         question: "What does AI automation cost with you?",
-        answer: `Whether a step needs AI at all sets the price: rules are cheap, and each AI step, voice flow or data source adds testing on your own messages and calls. A logged workflow starts from ${rs("ai-workflow")}, a workflow with an AI step and an approval screen from ${rs("ai-step")}, a WhatsApp chatbot from ${rs("ai-whatsapp")}, an assistant that answers from your own data from ${rs("ai-assistant")}, and an AI voice agent or receptionist, one call flow in English or Malayalam, from ${rs("ai-voice")} plus a 30-day pilot on real calls. In the UAE: ${gulf("ai-workflow")}, ${gulfNum("ai-step")}, ${gulfNum("ai-whatsapp")}, ${gulfNum("ai-assistant")} and ${gulfNum("ai-voice")}. ${TAX} Messages, call minutes and model usage are billed at cost, in your accounts. Our cost guide compares other sellers' published prices.`,
+        answer: `Two ways to pay. One fee for the build: a logged workflow starts from ${rs("ai-workflow")}, a workflow with an AI step and an approval screen from ${rs("ai-step")}, a WhatsApp chatbot from ${rs("ai-whatsapp")}, an assistant that answers from your own data from ${rs("ai-assistant")}, and an AI voice agent or receptionist, one call flow in English or Malayalam, from ${rs("ai-voice")} plus a 30-day pilot on real calls. In the UAE: ${gulf("ai-workflow")}, ${gulfNum("ai-step")}, ${gulfNum("ai-whatsapp")}, ${gulfNum("ai-assistant")} and ${gulfNum("ai-voice")}. ${SUBSCRIPTION_WAY} Whether a step needs AI at all sets the fee: rules are cheap, and each AI step, voice flow or data source adds testing on your own messages and calls. ${TAX} Messages, call minutes and model usage are billed at cost, in your accounts. Our cost guide compares other sellers' published prices. A study abroad consultancy, an academy or a college can start on xale.in itself, where Xale AI is part of every plan, as that page says.`,
         link: { text: "Our cost guide", href: "/blog/ai-automation-cost-india" },
+        links: [XALE_PRICING_LINK],
       },
-      { question: "Who owns the automations and the data?", answer: "You do. What we build for you runs in accounts in your company's name, from your WhatsApp Business account to your CRM and cloud, and you get the logs and a written note on how each workflow works. If you run Xale CRM, its automations and Xale AI come with Xale's own subscription, from Xale Private Limited." },
-      // an AI that talks to customers (Xale's telecaller) can't wait for approval line by line: it discloses and hands over
-      { question: "How does a person stay in control?", answer: "Rules run on their own and every run is logged in plain English, so anyone can see what ran and why. Anything AI writes for a customer, a reply, a message or a status change, waits for a person to approve it. An AI that speaks to customers, like Xale's telecaller, says up front that it is an AI and hands over to a person when asked, and an assistant answers only from data the person asking is allowed to see." },
-      { question: "Can the automations and the AI work in Malayalam?", answer: "Yes. Xale AI, which our team built, speaks Malayalam by default on a voice call, with English a click away, answers in either by chat, and drafts automation rules from Malayalam as well as English. We test every Malayalam workflow on your own messages and calls before it goes live." },
+      // Xale platform (narrative.md 3.5; plan.md rule 7 and decision 6): the deck's answer. What was an aside about
+      // Xale's own subscription is the main answer now; the workspace links xale.in's page on how a workspace is kept
+      // ("Your workspace is kept to itself", xale.in/platform), and the closing line links the story's home once.
+      // The founder's decision C (13 Oct 2026): this page's home for where the workflows are hosted and who can see
+      // the data. AWS and "the practices AWS recommends" as our team reports, with the aim (never a promise) of zero
+      // downtime; then xale.in/platform's words (read 13 Oct 2026): "Your workspace is kept to itself", automations on
+      // "a separate worker server" that retry, connected app secrets "stored encrypted with AES-256-GCM", and Xale's
+      // team "helps inside your workspace when you ask for onboarding or support"
+      {
+        question: "Who owns the automations and the data?",
+        answer:
+          "You do. Your workflows run in a Xale workspace in your company's name, your WhatsApp Business account is yours, and you get the logs and a written note on how each workflow works. Xale AI and the platform's automations come with the workspace, from Xale Private Limited. The platform is hosted on Amazon Web Services (AWS) (reported by our team), and our team runs it with the practices AWS recommends; the aim is zero downtime. As xale.in describes it, your workspace is kept apart from every other, automations run on a separate worker server and retry on their own, connected app secrets are encrypted with AES-256-GCM, and Xale's team helps inside your workspace when you ask for onboarding or support. The platform underneath, and what we build on it, has its own chapter in our Xale case study.",
+        link: { text: "a Xale workspace", href: "https://www.xale.in/platform" },
+        links: [{ text: "our Xale case study", href: PLATFORM_CHAPTER }],
+      },
+      // an AI that talks to customers (Xale's telecaller) can't wait for approval line by line: it discloses and hands over.
+      // Xale platform (links.md, the AI row): the same answer, with the telecaller linked to xale.in's page on how its
+      // AI call works ("It hands the student to their own counsellor", xale.in/best-ai-calling-crm, read 12 Oct 2026;
+      // xale.in/ai-telecaller is linked from the voice agents deliverable)
+      {
+        question: "How does a person stay in control?",
+        answer:
+          "Rules run on their own and every run is logged in plain English, so anyone can see what ran and why. Anything AI writes for a customer, a reply, a message or a status change, waits for a person to approve it. An AI that speaks to customers, like Xale's telecaller, says up front that it is an AI and hands over to a person when asked, and an assistant answers only from data the person asking is allowed to see.",
+        link: { text: "Xale's telecaller", href: "https://www.xale.in/best-ai-calling-crm" },
+      },
+      // Xale platform (links.md, the AI row): the same answer, with Xale AI linked to xale.in's own page for it
+      {
+        question: "Can the automations and the AI work in Malayalam?",
+        answer:
+          "Yes. Xale AI, which our team built, speaks Malayalam by default on a voice call, with English a click away, answers in either by chat, and drafts automation rules from Malayalam as well as English. We test every Malayalam workflow on your own messages and calls before it goes live.",
+        link: { text: "Xale AI", href: "https://www.xale.in/ai-crm" },
+      },
       { question: "How do we start?", answer: "With one workflow that costs your team time every day. We map it with the people who run it, build the simplest version that works and run it on real work, logged, before anything else is automated. A call or a WhatsApp voice note is enough to begin." },
       // consultant release (spec §7.6): the hiring FAQ for "ai consulting services / company"; pitch, so no informational flag
       {
@@ -1596,7 +1900,8 @@ export const services: Service[] = [
     pillar: "build",
     icon: "Smartphone",
     tagline: "Apps.",
-    short: "Web and mobile apps built around how your business runs.",
+    // Xale platform (narrative.md 3.1): the nav and home line
+    short: "Web and mobile apps with Xale as the backend.",
     // Kerala 100 to 1K; the Calicut wording is 10 to 100 (keywords.md), so the keyword names Kerala and the title both
     keyword: "mobile app development company Kerala",
     // measured 49: it renders on its own
@@ -1611,9 +1916,13 @@ export const services: Service[] = [
       "Marketlube designs and builds mobile and web apps in Calicut, Kerala, for businesses across India and the GCC. Our team built Xale's Android app for counsellors and ReelsBuddy's web app and private team app, and designed the ZAJEL app for a Dubai courier while supporting its development.",
     // P4 (Critic, proof 10): xale.in's own words for Xale's app (xale.in, read 9 Oct 2026, 08:15 IST: "The Xale Android
     // app syncs each call from the counsellor's own phone to the right lead with direction, duration and outcome");
-    // ReelsBuddy's module list stays on the ERP page (Critic, proof 13 and SEO 2)
+    // ReelsBuddy's module list stays on the ERP page (Critic, proof 13 and SEO 2).
+    // Xale platform (narrative.md 3.4): the deck's two sentences close the second paragraph, where the shared
+    // back-end is named, with the label on the page's first platform claim; the fourth paragraph's proof (Xale's
+    // Android app in xale.in's words, ReelsBuddy's apps, the ZAJEL app) is as it was, and nothing says ReelsBuddy's or
+    // ZAJEL's app runs on Xale
     intro:
-      "Most businesses don't need another app on the store. They need the job done with fewer calls, spreadsheets and WhatsApp forwards. Bookings taken by phone, field staff reporting by voice note, customers chasing order status: that's where software pays for itself.\n\nWe start from operations, not features. We map how work actually moves through your business, find the steps that waste the most time, and design the smallest app that removes them. Often that's a mobile app for customers or field teams plus a web dashboard for the office, sharing one back-end.\n\nFor iOS and Android we build cross-platform with Flutter or React Native, so one codebase serves both. When a web app or PWA does the job, we'll say so, because it's faster to ship and easier to update. As a custom software development partner in Kerala for teams from Calicut to Dubai, we keep scope honest: a focused first version, real-world use, then the next release.\n\nApps we've built run real businesses. Xale's Android app, built by the team behind Marketlube, “syncs each call from the counsellor's own phone to the right lead with direction, duration and outcome”, as xale.in describes it. ReelsBuddy, a Marketlube company, runs its team on a web app and a private mobile app our team built on its ERP; they aren't public, so we describe them rather than show them. For ZAJEL we designed the app its customers use for booking, tracking and delivery changes, and supported its development; it's public on Google Play.",
+      "Most businesses don't need another app on the store. They need the job done with fewer calls, spreadsheets and WhatsApp forwards. Bookings taken by phone, field staff reporting by voice note, customers chasing order status: that's where software pays for itself.\n\nWe start from operations, not features. We map how work actually moves through your business, find the steps that waste the most time, and design the smallest app that removes them. Often that's a mobile app for customers or field teams plus a web dashboard for the office, sharing one back-end. Every app we now build has a backend before the first screen is designed: the Xale platform, with its roles, data and automations (reported by our team). Xale's own Android app is the pattern, one workspace on a phone, with each call synced to the right lead, as xale.in describes it.\n\nFor iOS and Android we build cross-platform with Flutter or React Native, so one codebase serves both. When a web app or PWA does the job, we'll say so, because it's faster to ship and easier to update. As a custom software development partner in Kerala for teams from Calicut to Dubai, we keep scope honest: a focused first version, real-world use, then the next release.\n\nApps we've built run real businesses. Xale's Android app, built by the team behind Marketlube, “syncs each call from the counsellor's own phone to the right lead with direction, duration and outcome”, as xale.in describes it. ReelsBuddy, a Marketlube company, runs its team on a web app and a private mobile app our team built on its ERP; they aren't public, so we describe them rather than show them. For ZAJEL we designed the app its customers use for booking, tracking and delivery changes, and supported its development; it's public on Google Play.",
     deliverables: [
       { title: "Product scoping", body: "Workflow mapping, feature priorities and a costed first-version plan before any design starts." },
       { title: "Flutter & React Native apps", body: "One cross-platform codebase for iOS and Android, with native modules where performance counts." },
@@ -1639,7 +1948,8 @@ export const services: Service[] = [
       { value: "2 weeks", label: "per sprint, each ending in a build on your phone" },
       { value: "Day 1", label: "crash reporting and analytics live at launch" },
     ],
-    tools: ["Flutter", "React Native", "Next.js", "Firebase", "Node.js", "PostgreSQL", "App Store Connect", "Google Play Console"],
+    // Xale platform: the platform first (it is the app's backend); Next.js, Firebase, Node.js and PostgreSQL leave
+    tools: ["Xale platform", "Flutter", "React Native", "App Store Connect", "Google Play Console"],
     faqs: [
       // push 25 (IT plan §17.4.8; Critic, SEO 2, SEO 4 and proof 15): was "How much does app development cost in
       // Kerala?". Our price, opened by this service's own cost driver (what sits behind the screens); a pitch answer,
@@ -1652,18 +1962,39 @@ export const services: Service[] = [
       { question: "Flutter or React Native?", answer: "Both build iOS and Android apps from one codebase. Flutter gives very consistent UI and strong performance; React Native shares more with web code and suits teams already using React. We recommend one per project, based on features, integrations and who will maintain it.", informational: true },
       { question: "Do we need a native app, or would a web app work?", answer: "Often a web app or PWA is enough: it's faster to build, updated instantly and free of store approvals. You need a store app for heavy offline use, frequent push notifications or deep device features like Bluetooth or background location. We'll give you an honest recommendation.", informational: true },
       { question: "How long does it take to build an app?", answer: "A focused first version usually takes 10–16 weeks from signed scope to store launch, including design, testing and store review. Larger platforms are delivered in phases.", informational: true },
-      { question: "Who owns the app and the code?", answer: "You do. The source code, App Store and Play Store developer accounts, and cloud hosting are all set up in your company's name." },
-      // push 25 (Critic, proof 11): the software and AI care plan at B11's own floor
+      // Xale platform (plan.md rule 7; narrative.md 3.4): it promised the source code and cloud hosting in the client's
+      // name. An app's backend is a workspace on a platform that is Xale Private Limited's, so the answer says what is
+      // the client's (the store accounts, the workspace, the data and the configuration) and whose the platform is,
+      // and links the story's home once. Whether the client also takes the app's own code is the founder's to say.
+      // The founder's decision C (13 Oct 2026): this page's home for where an app's backend is hosted and who can
+      // see its data. AWS as our team reports; then xale.in/platform's words (read 13 Oct 2026): "Your workspace is
+      // kept to itself", "Hourly database backups stream to off-site object storage", access enforced on the server,
+      // passwords "Stored as bcrypt hashes, never in plain text", and Xale's team "helps inside your workspace when
+      // you ask for onboarding or support". This page had no link to xale.in/platform, so the answer carries one
+      {
+        question: "Who owns the app and the code?",
+        answer:
+          "The App Store and Play Store developer accounts are set up in your company's name, and so is the app's backend, a workspace on the Xale platform. Your data and your configuration are yours, exportable any time; the platform itself is Xale Private Limited's. It is hosted on Amazon Web Services (AWS) (reported by our team). As xale.in's platform page describes it, your workspace is kept apart from every other and the database is backed up every hour to off-site storage. The same page says access rules are enforced on the server, passwords are stored as hashes, never in plain text, and Xale's team helps inside your workspace when you ask for onboarding or support. The platform underneath, and what we build on it, has its own chapter in our Xale case study.",
+        link: { text: "its own chapter in our Xale case study", href: PLATFORM_CHAPTER },
+        links: [{ text: "xale.in's platform page", href: "https://www.xale.in/platform" }],
+      },
+      // push 25 (Critic, proof 11): the software and AI care plan at B11's own floor.
+      // Xale platform (plan.md rule 7): it ended "or we hand documented code over to your in-house team", a promise
+      // about code, then "or we hand over to your in-house team", which still read as one. Now it says what an
+      // in-house team gets from us: training and the documentation
       {
         question: "Do you maintain the app after launch?",
-        answer: `Yes, through a care plan ${fromLine("care-sw")}, covering OS updates, bug fixes, monitoring and small improvements, or we hand documented code over to your in-house team.`,
+        answer: `Yes, through a care plan ${fromLine("care-sw")}, covering OS updates, bug fixes, monitoring and small improvements. If your own team will look after the app, we train them and give them the documentation.`,
       },
-      // push 25 (Critic, proof 10 and SEO 19; Reviser): what can be seen, and what can't, with each app's label
+      // push 25 (Critic, proof 10 and SEO 19; Reviser): what can be seen, and what can't, with each app's label.
+      // Xale platform (links.md, the apps row): the same answer, with "as xale.in describes it" linked to the page
+      // that describes the Android app ("The Xale Android app: the CRM in a counsellor's pocket", xale.in/features)
       {
         question: "Can we see apps you've built?",
         answer:
           "Partly. Xale's Android app is part of Xale CRM, as xale.in describes it, and our Xale case study covers it. ReelsBuddy's apps are private to its team, so we describe them rather than show them. ZAJEL's app is public on Google Play; our part was its interface design and development support.",
         link: { text: "our Xale case study", href: "/case-studies/xale" },
+        links: [{ text: "as xale.in describes it", href: "https://www.xale.in/features" }],
       },
     ],
     relatedIndustries: ["education"],

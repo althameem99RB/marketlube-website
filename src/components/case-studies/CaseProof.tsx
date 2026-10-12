@@ -39,6 +39,11 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 /** Counts shown before the phone fold, and their grid (the same above and below the fold) */
 const STATS_FIRST = 4;
 const STATS_GRID = "grid grid-cols-2 gap-x-6 gap-y-7 md:gap-y-10 lg:grid-cols-4 lg:gap-x-8";
+// a row that holds a seven-character figure ("60,000+") sizes its figures to the quarter column from lg up: at
+// display-l such a figure is about 3.9 em wide and ran into its neighbour between 1024 and 1600 px (Xale's platform
+// figures, 12 Oct 2026). Every figure in the row takes the size, so the four still read as one line
+const LONG_VALUE = 7;
+const STAT_VALUE_FIT = "lg:text-[length:clamp(2.75rem,4.4vw,5.5rem)]";
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
 /** The ranked page as printed: host + path (a home page is just the host) */
 const pageLabel = (site: string, page: string) => `${host(site)}${page === "/" ? "" : page}`;
@@ -105,11 +110,12 @@ export function CaseProof({ cs }: { cs: CaseStudy }) {
   const stats = cs.stats ?? [];
   if (!found.length && !verified.length && !reported.length && !stats.length) return null;
 
+  const fit = stats.some((st) => st.value.length >= LONG_VALUE);
   const stat = (st: (typeof stats)[number], n: number) => (
     <div key={st.label} className={cn(s.rise, "border-t border-line pt-5")} style={i(n)}>
       <dt className="sr-only">{st.label}</dt>
       <dd>
-        <span className={cn(s.tnum, "block text-display-l text-fg")}>{st.value}</span>
+        <span className={cn(s.tnum, "block text-display-l text-fg", fit && STAT_VALUE_FIT)}>{st.value}</span>
         <span className="mt-3 block text-[0.9375rem] leading-snug text-fg-2 [overflow-wrap:anywhere]">
           {handleBreaks(st.label)}
         </span>

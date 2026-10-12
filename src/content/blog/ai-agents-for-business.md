@@ -2,7 +2,7 @@
 title: "AI Agents for Business: What to Automate First"
 description: "AI agents for business in 2026: what an agent is, which tasks are ready, a what-to-automate-first matrix, running costs, India's rules and a 30-day pilot plan."
 date: "2026-10-07"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the AI automation cost guide and the AI in business operations guide linked (SpiderWorks plan 24b-13)
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): the AI-on-Xale paragraph, one xale.in quote in our own words, the custom-build answer (before: 2026-10-11, push 24b)
 category: "crm-and-automation"
 tags: ["ai", "ai-agents", "automation", "small-business", "mcp", "custom-software"]
 keyword: "ai agents for business"
@@ -64,9 +64,9 @@ Ask three questions about any task: how often does it happen, how clear is the r
 
 The top row comes first, and it doesn't need AI at all. That is our strongest advice: **rules before agents**. Most of the time saved in a growing business comes from boring, reliable automations.
 
-Our own systems lean the same way:
+The systems our team has built lean the same way:
 
-- **Xale's automations.** Xale runs 26 automation actions, retried and logged in plain English ([Xale case study](/case-studies/xale)). Its [automation page](https://www.xale.in/crm-automation) (updated September 2026, read 4 October 2026) says a failed run "is tried again automatically, up to 3 attempts, with increasing delays", that "every hour, Xale CRM re-runs automations that failed in the last 24 hours", and that "every run is logged as successful, failed or skipped, with a plain-English summary". AI comes in at the drafting stage: describe a rule "in plain English or Malayalam and Xale AI drafts it in the automation builder", and a person previews it, test-runs it and saves it. The AI helps write the rule; the rule then runs predictably.
+- **Xale's automations.** Xale runs 26 automation actions, retried and logged in plain English ([Xale case study](/case-studies/xale)). Its [automation page](https://www.xale.in/crm-automation) (updated September 2026, read 4 October 2026) says a failed run "is tried again automatically, up to 3 attempts, with increasing delays", that "every hour, Xale CRM re-runs automations that failed in the last 24 hours", and that "every run is logged as successful, failed or skipped, with a plain-English summary". AI comes in at the drafting stage: as the same page describes it, you say what the rule should do, in English or Malayalam, Xale AI writes the draft into the builder, and a person previews it, test-runs it and saves it. The AI helps write the rule; the rule then runs predictably.
 - **ReelsBuddy's ERP.** The ERP we built for ReelsBuddy, a Marketlube company, has a needs-attention queue in its sales CRM, and share links and WhatsApp-ready summaries throughout ([ReelsBuddy case study](/case-studies/reelsbuddy)). Neither needs a model: the system surfaces what a person should look at, and the person acts.
 - **Our own website.** Since 4 October 2026, every WhatsApp link on marketlube.in opens a chat whose first message says it came from our site and, where the page knows it, what the visitor was looking at, so whoever answers knows the context. After each release, a script sends the changed pages to IndexNow so search engines hear about them. Small, deterministic and logged.
 
@@ -95,6 +95,8 @@ Behind those numbers sit five mistakes the studies and our own builds point to:
 **Its own permissions.** Give the agent an account with the least access its job needs. Microsoft's Business Central agent is a good model: it "operates within the permissions and profile (role) assigned to it by the administrator" ([Microsoft Learn](https://learn.microsoft.com/en-us/dynamics365/business-central/sales-order-agent), 21 July 2026).
 
 **A log of every step.** What it read, which tool it called, what came back and what it proposed. Xale's plain-English run log is the standard we hold ourselves to.
+
+**A base layer under it.** An agent that takes calls or answers chats has to leave a record a person can pick up: the lead with what was said, who it was handed to, and a line in the next morning's report. An agent with nowhere to write that is only a demo. We build our agents on [the platform Xale runs on](https://www.xale.in/platform), where leads, follow-ups, call records, roles, automations and reports already exist (reported by our team), so the agent's own job stays small: the conversation. xale.in describes its own AI on two pages: [Xale AI](https://www.xale.in/ai-crm), the assistant inside Xale CRM, and [Xale's telecaller](https://www.xale.in/ai-telecaller), a call a person starts on one student.
 
 **A person on anything external or irreversible.** Messages to customers, payments, deletions and anything legally binding wait for approval. Microsoft's agent, again, "always involves designated Business Central users to review and approve all outgoing messages".
 
@@ -149,7 +151,7 @@ It depends on the model and the volume. As an illustration at list prices read i
 
 ### Do AI agents need a custom build?
 
-Not always. CRMs and ERPs such as Zoho, HubSpot, Salesforce, Odoo and Business Central now ship agents of their own. A custom build makes sense when the job spans several systems, depends on your own data model, or needs Malayalam or Arabic handled well.
+Not always. CRMs and ERPs such as Zoho, HubSpot, Salesforce, Odoo and Business Central now ship agents of their own. A custom build makes sense when the job spans several systems, depends on your own data model, or needs Malayalam or Arabic handled well. Custom need not mean new code from a blank repository: an agent can be built on a platform that already holds the leads, the roles and the logs.
 
 ## What to do next
 
@@ -158,3 +160,4 @@ Write down the three tasks your team repeats most, and put each through the matr
 ## Changelog
 
 - 2026-10-11: Linked our AI automation cost guide from the running-cost section, and our guide to using AI in business operations from the function guides.
+- 2026-10-12: Added "A base layer under it" to the safety section: we build AI as the top layer on the Xale platform, where leads, follow-ups, call records, roles, automations and reports already exist (reported by our team), with links to xale.in's pages on Xale AI and its telecaller. One phrase we had quoted from xale.in's automation page is now in our own words, still credited to that page, and the answer on custom builds says a custom agent can sit on a platform that already exists. The base-layer paragraph is in this guide's own words, about the record an agent leaves, with the same facts, and the list of systems that put rules before agents is introduced as systems our team has built.

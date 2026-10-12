@@ -3,6 +3,7 @@ title: "Cost per Lead Benchmarks 2026: India vs UAE"
 description: "Cost per lead benchmarks for India and the UAE in 2026, from cited public sources: Meta and Google ranges by industry, why they differ and how to set a target."
 date: "2026-09-29"
 updated: "2026-10-11" # RELEASE_DAY (push 24b): two more first-party education accounts, Zealous Learning and Drillshore Academy, in Meta's count, and a link to the Dubai real estate guide
+# 12 Oct 2026 (Xale platform release): one sentence on the chain of numbers links Xale's reports page (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["cost-per-lead", "benchmarks", "meta-ads", "google-ads", "india", "uae"]
 keyword: "cost per lead India"
@@ -159,7 +160,7 @@ Benchmarks are averages across businesses that are not yours. They mislead in pr
 - **Offers matter more than platforms.** A strong offer can halve your CPL; a weak one can double it on the same audience.
 - **Follow-up speed changes quality.** Leads answered in minutes convert better than leads called the next day, so a slow team makes any CPL look expensive.
 
-Track a short chain in your CRM instead: cost per lead, contact rate, cost per qualified lead, cost per visit or appointment, and cost per sale. The last one is the only number that tells you whether advertising is working. When you [send those stages back to Google and Meta](/blog/offline-conversion-tracking), the platforms can bid for buyers rather than form-fills.
+Track a short chain in your CRM instead: cost per lead, contact rate, cost per qualified lead, cost per visit or appointment, and cost per sale. The last one is the only number that tells you whether advertising is working. Xale, the CRM built by the team behind Marketlube, puts leads, conversions, spend and cost per lead side by side for every source and campaign, as [xale.in describes it](https://www.xale.in/crm-reports-analytics). When you [send those stages back to Google and Meta](/blog/offline-conversion-tracking), the platforms can bid for buyers rather than form-fills.
 
 ## Frequently asked questions
 

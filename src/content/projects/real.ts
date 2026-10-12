@@ -1187,11 +1187,14 @@ export const realProjects: Project[] = [
     accent: "#c6f432",
   },
 
-  /* ——— Xale CRM — SEO & AI search (facts: /case-studies/xale, checked 28 Sep 2026) ——— */
+  /* ——— Xale CRM — SEO & AI search (facts: /case-studies/xale, checked 28 Sep 2026) ———
+     Xale platform release (12 Oct 2026, docs/research/xale-platform-2026-10-12/links.md "Work"): two approach steps
+     link xale.in, each once: its page for study abroad teams (the page on Google's first page in the outcome below,
+     as the case study's ranking row records) and its home page. Both addresses are in xale-urls.txt */
   {
     slug: "xale-crm-seo",
     title: "Xale CRM",
-    client: "Xale Private Limited", // a product from the house of Marketlube, co-founded by Marketlube's two co-founders with Arjun CV
+    client: "Xale Private Limited", // its product, built by the team behind Marketlube; co-founded by Marketlube's two co-founders with Arjun CV
     tagline: "A study abroad CRM built to be found in search and quoted in AI answers.",
     category: "seo",
     categories: ["seo"],
@@ -1209,13 +1212,21 @@ export const realProjects: Project[] = [
     cover: { type: "media", key: "xaleSeoPage" },
     gallery: [],
     summary:
-      "Xale CRM runs a study abroad consultancy's student journey in one pipeline. It's where we practise the SEO and AI-search work we sell: pages for the exact searches study abroad teams type, plus the groundwork that lets AI assistants read and quote it.",
+      "Xale CRM runs a study abroad consultancy's student journey in one pipeline. We do its SEO and AI-search work: pages for the exact searches study abroad teams type, plus the groundwork that lets AI assistants read and quote it.",
     challenge:
       "Study abroad teams compare CRMs on Google and, increasingly, by asking ChatGPT. A new product has to be findable in both.",
     approach: [
-      { title: "Pages for buyer searches", body: "Answers to the specific questions study abroad teams search for, including location pages." },
+      {
+        title: "Pages for buyer searches",
+        body: "Answers to the specific questions study abroad teams search for, such as Xale's comparison of study abroad CRMs, and location pages.",
+        link: { text: "Xale's comparison of study abroad CRMs", href: "https://www.xale.in/best-study-abroad-crm" },
+      },
       { title: "Written to be quoted", body: "llms.txt and llms-full.txt summaries, a fact sheet and a comparison page that states its method." },
-      { title: "Open to AI crawlers", body: "robots.txt welcomes AI crawlers by name, from GPTBot to ClaudeBot and PerplexityBot." },
+      {
+        title: "Open to AI crawlers",
+        body: "On xale.in, robots.txt welcomes AI crawlers by name, from GPTBot to ClaudeBot and PerplexityBot.",
+        link: { text: "xale.in", href: "https://www.xale.in" },
+      },
     ],
     outcome:
       "In our own check on 28 Sep 2026 (a US-based web index, not Google India), xale.in ranked #2 for \"study abroad crm software hyderabad\". On Google, searched from Kerala on 2 Oct 2026, it was on the first page for \"best study abroad industry crm\". Every ranking, checked, seen on Google or reported, is in the case study with its engine and date.",

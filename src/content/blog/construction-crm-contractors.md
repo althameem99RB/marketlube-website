@@ -13,7 +13,7 @@ industries: ["construction-interiors"]
 
 > **Quick answer:** A construction CRM for contractors follows each job from the first enquiry to a signed contract: who asked, what they want built, the site visit, each estimate or tender bid, every follow-up, and why the job was won or lost. A lead moves to the next stage on a fact, such as "visit done" or "estimate approved", never on a feeling. Offers on WhatsApp need opt-in, and India and the Gulf each set rules for promotional calls and messages. A CRM inside the ERP wins once the signed estimate must become the project budget. Checked on 11 October 2026; not legal advice.
 
-We are a growth partner in Calicut, and our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors and builders](/proposals/construction-erp-software), with a CRM inside it. So we sell one of the options in this guide. We also say when a separate CRM, or a shared sheet, does the job just as well.
+We are a growth partner in Calicut, and our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors and builders](/proposals/construction-erp-software), with a CRM inside it. Lintora is made on [the Xale platform](https://www.xale.in/platform) (reported by our team). So we sell one of the options in this guide. We also say when a separate CRM, or a shared sheet, does the job just as well.
 
 This guide is for contractors, design and build firms and interior fit-out firms in India and the GCC. It is about winning work to build. If you sell finished flats or villas to buyers, that is a different sale with its own tools: read our [real estate CRM guide for Kerala builders](/blog/real-estate-crm-kerala).
 
@@ -181,7 +181,7 @@ A CRM inside the ERP wins when the sale and the job share data:
 
 The fifth row is the one owners ask about. "How many leads did we win?" is easy in any tool. "Which kind of work makes us money, and are we winning more of it?" needs the estimate and the final cost in one place.
 
-If you want a CRM on its own, shaped around your sales steps, our [CRM development](/services/crm-development) team builds those too.
+If you want a CRM on its own, shaped around your sales steps, our [CRM development](/services/crm-development) team builds those too, on the same platform.
 
 ## How Lintora handles this
 
@@ -190,9 +190,9 @@ If you want a CRM on its own, shaped around your sales steps, our [CRM developme
 - **Won to project in one step (core):** the approved estimate becomes the budget, and the payment stages become the billing plan.
 - **Follow-ups (core):** the starting rules above, each with a log, consent for each channel, quiet hours and a stop when the person replies. Messages go out from your own WhatsApp number, and Meta's charges are billed to your company at cost, with nothing added by us.
 - **Add-ons:** a tender register (notice, dates, earnest money, papers and result); architects and consultants as referral partners; opt-in messages to cold leads.
-- **Price:** Lintora Core is from INR 1,40,000 once in India, or from AED, QAR or SAR 5,500, KWD 450, or OMR or BHD 550 in the Gulf, with the first 3 months of hosting. Care is INR 3,000 a month in India (500 a month in AED, QAR or SAR; KWD 40; OMR or BHD 50) from month 4. You pay 50% to start and 50% once the work is complete and your team has tested and approved it. Prices are before GST in India and before VAT where it applies in the Gulf; the whole ladder is in our [construction ERP cost guide](/blog/construction-erp-cost-india).
+- **Price:** Lintora Core is from INR 1,40,000 once in India, or from AED, QAR or SAR 5,500, KWD 450, or OMR or BHD 550 in the Gulf, with the first 3 months of hosting. Care is INR 3,000 a month in India (500 a month in AED, QAR or SAR; KWD 40; OMR or BHD 50) from month 4. You pay 50% to start and 50% once the work is complete and your team has tested and approved it, or you take Lintora as a subscription, quoted on request. Prices are before GST in India and before VAT where it applies in the Gulf; the whole ladder is in our [construction ERP cost guide](/blog/construction-erp-cost-india).
 
-No construction company runs Lintora yet: the design, the scope and the price are ready.
+No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.
 
 ## Common questions
 
@@ -206,7 +206,7 @@ No construction company runs Lintora yet: the design, the scope and the price ar
 
 **Can a CRM handle government tenders?** It can hold them, but tenders run on dates, papers and money on deposit more than on follow-ups. Use a tender register with a reminder for each date, and keep your registration class and its limit on file.
 
-**Does Lintora charge for each salesperson?** No. The core covers any number of staff logins, sales included.
+**Does Lintora charge for each salesperson?** Not on the one fee: the core covers any number of staff logins, sales included. As a subscription, Lintora is quoted on request.
 
 ## Before you rely on this
 

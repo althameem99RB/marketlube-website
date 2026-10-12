@@ -107,6 +107,12 @@ const CONSTRUCTION = {
   "construction-paylink": ["erp-development", 25000, 1500, "once", "1 to 2 weeks", { kwd: 120, omr: 150, bhd: 150 }, SEVEN, "proposal"],
   "construction-apps": ["app-development", 100000, 5000, "once", "3 to 5 weeks, with store review", { kwd: 400, omr: 500, bhd: 500 }, SEVEN, "proposal"],
 };
+/**
+ * The subscription row of 12 Oct 2026 (INR 1,000 a user a month, 50 in the Gulf), withdrawn by the founder on 13 Oct
+ * 2026 ("Pricing keep to what xale says, also for enterprise custom deployement and enterprise pricing on request is
+ * also available."): the id the list must never hold again
+ */
+const SAAS = "xale-saas";
 /** The existing rows that gain dinar figures only (plan §6.7): their four currencies unchanged */
 const DINAR_ON_LIST_ROWS = {
   "ai-assistant": { kwd: 650, omr: 800, bhd: 800 },
@@ -120,13 +126,14 @@ test("prices.ts: the plan's 21 prices, word for word; one Gulf figure in AED, QA
   assert.equal(
     P.prices.length,
     21 + 7 + 7 + 10,
-    "the IT plan's 21 rows, then the dental proposal's 7, then the pet care proposal's 7, then the construction proposal's 10",
+    "the IT plan's 21 rows, then the dental proposal's 7, then the pet care proposal's 7, then the construction proposal's 10; the subscription has no row (the founder, 13 Oct 2026)",
   );
   assert.deepEqual(
     [...P.PRICE_IDS],
     [...Object.keys(PLAN), ...Object.keys(DENTAL), ...Object.keys(PETS), ...Object.keys(CONSTRUCTION)],
     "the plans' ids, in their order",
   );
+  assert.ok(!P.PRICE_IDS.includes(SAAS), "the per-user subscription row is withdrawn");
   for (const p of P.prices.filter((x) => PLAN[x.id])) {
     const [service, inr, gulf, unit, timeline, extra] = PLAN[p.id];
     assert.equal(p.service, service, p.id);
@@ -169,7 +176,7 @@ test("prices.ts: the plan's 21 prices, word for word; one Gulf figure in AED, QA
   assert.deepEqual(
     P.listedPrices.map((x) => x.id),
     [...Object.keys(PLAN), "dental-core", "dental-care"],
-    "/pricing lists the 21 and Odanta's two rows, never the five proposal-only rows",
+    "/pricing lists the 21 and Odanta's two rows, never the five proposal-only rows, and no row for a subscription (the founder, 13 Oct 2026)",
   );
   // the line under each row's name on /pricing (push 25 round 1): short, and never the name again ("Shopify store" /
   // "A Shopify store, up to 50 products set up" read machine-made); `scope` stays whole for the Offers and llms.txt
@@ -575,8 +582,10 @@ test("pricingJsonLd: a WebPage whose OfferCatalog offers every listed price in I
   assert.equal(ld.url, "https://marketlube.in/pricing");
   const offers = ld.mainEntity.itemListElement;
   assert.equal(ld.mainEntity["@type"], "OfferCatalog");
-  // the 21 IT prices and Odanta's two listed rows (Core, care with hosting), never a row only the proposal prints
+  // the 21 IT prices and Odanta's two listed rows (Core, care with hosting): never a row only the proposal prints, and
+  // never the subscription (it has no row and no figure: the founder, 13 Oct 2026)
   assert.equal(offers.length, (21 + 2) * 4);
+  assert.ok(!offers.some((o) => /saas|subscription/i.test(`${o["@id"]} ${o.name}`)), "no Offer for a subscription");
   for (const id of ["dental-branch", "dental-voice-flow", "dental-arabic", "dental-paylink", "dental-apps"])
     assert.ok(!offers.some((o) => o["@id"].includes(`#offer-${id}-`)), `${id} is never offered on /pricing`);
   for (const id of ["dental-core", "dental-care"]) {
@@ -977,4 +986,170 @@ test("prices.ts: Lintora's core is the founder's USD 1,500, at the source line's
   // the one Gulf figure: 1,500 × 3.6725 = 5,508.75; the 1,000 step (5,000) is 9.2% below, the 500 step (5,500) 0.16%
   assert.deepEqual(byRule(usd * aedPerUsd, [1000, 500]), { v: 5500, step: 500 });
   assert.equal(core.from.aed, 5500);
+});
+
+/* ———————————————— the subscription (the founder, 13 Oct 2026): no row, no figure, no Offer ———————————————— */
+
+const XLG = await import("./lib/xale-lint.mjs");
+
+/** Every string a row or an Offer can print: no price for each user among them */
+const NO_PER_USER = /\ba user\b|\bper user\b|\beach user\b|\/\s*user\b/i;
+
+test("prices.ts: the subscription has no row and no figure; two sentences say it, in xale.in's words", () => {
+  // the row of 12 Oct 2026 and everything that existed only for it are gone
+  assert.ok(!P.PRICE_IDS.includes(SAAS));
+  assert.throws(() => P.getPrice(SAAS), /has no price "xale-saas"/);
+  for (const k of ["SAAS_PRICE_ID", "SAAS_OURS_LINE", "SAAS_PRICE_SOURCE"]) assert.equal(P[k], undefined, `prices.ts still exports ${k}`);
+  assert.equal(F.saasLine, undefined, "price.ts still exports saasLine");
+  assert.equal(P.prices.at(-1).id, "construction-apps", "the list ends where it did before the row: every row keeps its place");
+  // no row is charged for each user, and none is a subscription under another id
+  assert.deepEqual(P.prices.filter((x) => "per" in x).map((x) => x.id), [], "no row carries a per-user unit");
+  for (const p of P.prices) {
+    assert.doesNotMatch(`${p.id} ${p.name} ${p.scope} ${p.detail ?? ""}`, /subscription|saas|a user\b|per user|each user/i, p.id);
+    assert.ok(!(p.from.inr === 1000 && p.from.aed === 50), `${p.id}: the withdrawn pair of figures`);
+  }
+  assert.ok(!P.PRICE_IDS.some((id) => /enterprise|subscription|saas/.test(id)), "no enterprise or subscription row");
+  // the one per-user figure the list keeps is IT support's add-on, as before the release
+  assert.deepEqual(P.prices.filter((x) => x.extra?.per === "user").map((x) => x.id), ["it-support"]);
+  // the two approved sentences, word for word (docs/CONTENT-AUTHORING.md 5a)
+  assert.equal(
+    P.SUBSCRIPTION_LINE,
+    "As a subscription, it runs on one of Xale's own plans: priced per workspace, with every feature included and no per-user licence, as Xale's pricing page lists them.",
+  );
+  assert.equal(P.ENTERPRISE_LINE, "Enterprise custom deployment and enterprise pricing are available on request.");
+  for (const s of [P.SUBSCRIPTION_LINE, P.ENTERPRISE_LINE]) {
+    // never a figure, ours or Xale's
+    assert.doesNotMatch(s, /\d|₹|\bINR\b|\bAED\b|\bQAR\b|\bSAR\b|\bRs\b/, s);
+    assert.doesNotMatch(s, /—|\s–\s/, `a dash in "${s}"`);
+    assert.doesNotMatch(s, /\bstudio\b|\bbest\b|\btop\b|#1/i, s);
+    // and they pass the phrase gate, as copy in a page and in a post
+    assert.deepEqual(XLG.phraseHits("src/app/pricing/page.tsx", `export const a = ${JSON.stringify(s)};`).filter((h) => !h.allowed), [], s);
+    assert.deepEqual(XLG.phraseHits("src/content/blog/some-post.md", s).filter((h) => !h.allowed), [], s);
+  }
+  // the words a page links to xale.in/pricing are in the sentence, once
+  assert.equal(P.SUBSCRIPTION_LINE.split("Xale's pricing page").length - 1, 1);
+  // the CRM page's prices are its two builds again, and its one line names the smaller
+  assert.deepEqual(P.pricesFor("crm-development").map((x) => x.id), ["crm-focused", "crm-whatsapp"]);
+  assert.equal(P.LEAD_PRICE["crm-development"], "crm-focused");
+  // nothing in the three files prints the withdrawn figure as copy (their comments may name it to forbid it)
+  for (const f of ["src/content/prices.ts", "src/lib/price.ts", "src/lib/offers.ts"]) {
+    const text = readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+    assert.deepEqual(XLG.phraseHits(f, text).filter((h) => !h.allowed).map((h) => `${h.line} ${h.phrase}`), [], f);
+    assert.doesNotMatch(XLG.copyMap(f, text), /xale-saas|1,?000\s+(?:a|per)\s+user/i, f);
+  }
+});
+
+test("price.ts: no helper prints a price for each user, and every row prints as it did", () => {
+  for (const p of P.prices) {
+    const tail = p.unit === "month" ? " a month" : "";
+    assert.equal(F.priceIn(p.id, "in"), `${F.lakh(p.from.inr)}${tail}`, p.id);
+    assert.equal(F.priceIn(p.id, "ae"), `${F.aed(p.from.aed)}${tail}`, p.id);
+    assert.equal(F.priceIn(p.id, "qa"), `${F.qar(p.from.qar)}${tail}`, p.id);
+    assert.equal(F.priceIn(p.id, "sa"), `${F.sar(p.from.sar)}${tail}`, p.id);
+    assert.equal(F.fromIn(p.id, "QAR"), `${F.qar(p.from.qar)}${tail}`, p.id);
+    assert.equal(F.fromLine(p.id), `from ${F.lakh(p.from.inr)}${tail} (${F.aed(p.from.aed)}${tail} in the UAE)`, p.id);
+    const printed = [
+      ...["in", "ae", "qa", "sa"].map((m) => F.priceIn(p.id, m)),
+      F.fromLine(p.id),
+      F.fromLine(p.id, ["in", "ae", "qa", "sa"]),
+      F.fromLine(p.id, ["ae", "qa", "sa"]),
+      F.marketsLine(p.id),
+      ...F.marketsFor(p.id).map((c) => F.fromIn(p.id, c)),
+    ];
+    for (const s of printed) assert.doesNotMatch(s, NO_PER_USER, `${p.id}: "${s}"`);
+  }
+  // an add-on for each extra user is the one per-user wording a helper prints, as before the release
+  assert.equal(F.extraLine("it-support"), "₹600 a user a month (60 in AED, QAR or SAR)");
+  assert.deepEqual(P.PRICE_IDS.filter((id) => NO_PER_USER.test(F.extraLine(id) ?? "")), ["it-support"]);
+  assert.equal(F.extraLine("web-site"), "₹5,000 a page (500 in AED, QAR or SAR)");
+});
+
+test("Offers: none carries a per-user unit, on /pricing, on a service page or for any row in any currency", () => {
+  const url = "https://marketlube.in/pricing";
+  /** An Offer's specification is a build's PriceSpecification or a plan's per month: no user, no reference quantity */
+  const plain = (o, p, c, at) => {
+    const min = F.figureIn(p.id, c);
+    assert.deepEqual(
+      o.priceSpecification,
+      p.unit === "month"
+        ? { "@type": "UnitPriceSpecification", minPrice: min, priceCurrency: c, valueAddedTaxIncluded: false, unitCode: "MON", unitText: "month" }
+        : { "@type": "PriceSpecification", minPrice: min, priceCurrency: c, valueAddedTaxIncluded: false },
+      at,
+    );
+    assert.equal(o.priceSpecification.referenceQuantity, undefined, at);
+    assert.doesNotMatch(JSON.stringify(o), /"unitText":"user"|"unitCode":"C62"|referenceQuantity|\ba user\b|per user/i, at);
+    assert.doesNotMatch(`${o["@id"]} ${o.name}`, /saas|subscription/i, at);
+    assert.equal(o.price, undefined, at);
+  };
+  // every row, in every currency it has
+  let checked = 0;
+  for (const p of P.prices) {
+    for (const c of F.marketsFor(p.id)) {
+      plain(O.priceOffer(p.id, c, url), p, c, `${p.id} ${c}`);
+      checked++;
+    }
+  }
+  assert.ok(checked >= P.prices.length * 4 - 8, `${checked} Offers read`);
+  // the withdrawn row cannot be offered, and has no section on /pricing
+  assert.throws(() => O.priceOffer(SAAS, "INR", url), /has no price "xale-saas"/);
+  assert.equal(O.PRICE_SECTION[SAAS], undefined);
+  assert.deepEqual(Object.keys(O.PRICE_SECTION).sort(), [...P.PRICE_IDS].sort(), "a section for each row, and for nothing else");
+  // /pricing's catalogue, as the page builds it
+  const ld = O.pricingJsonLd({ name: "n", description: "d", listed: (slug) => ({ name: `Name of ${slug}` }) });
+  const offers = ld.mainEntity.itemListElement;
+  assert.equal(offers.length, P.listedPrices.length * 4);
+  for (const o of offers) {
+    const p = P.prices.find((x) => o["@id"].includes(`#offer-${x.id}-`));
+    assert.ok(p, o["@id"]);
+    plain(o, p, o.priceCurrency, o["@id"]);
+  }
+  assert.doesNotMatch(JSON.stringify(ld), /xale-saas|On subscription|"unitText":"user"/);
+  // every service page's Offers
+  for (const s of services) {
+    for (const o of O.serviceOffers(s)) plain(o, P.prices.find((x) => o["@id"].includes(`#offer-${x.id}-`)), o.priceCurrency, o["@id"]);
+    assert.ok(!(s.priceIds ?? []).includes(SAAS), `${s.slug} offers the withdrawn row`);
+  }
+});
+
+test("price lint: a per-user figure has no rule of its own; \"from ₹1,000 a user a month\" fails as any figure that is not ours", () => {
+  const packs = [{ inr: 10000, aed: 400 }];
+  const allowed = IT.allowedValues(P.prices, packs, { path: "/pricing" });
+  // the rule that passed the subscription's figure beside "a user" is gone with the row
+  assert.equal(IT.perUnitWords, undefined);
+  assert.deepEqual(Object.keys(allowed).sort(), [...IT.CURRENCIES, "combos"].sort(), "the plain sets and the add-on sums, nothing for a unit");
+  assert.ok(!allowed.INR.has(1000) && !allowed.AED.has(50) && !allowed.QAR.has(50) && !allowed.SAR.has(50));
+  // the withdrawn price, as the helpers printed it on /pricing, a service page, a proposal and a post: every form fails
+  const withdrawn = [
+    "from ₹1,000 a user a month",
+    "Or as SaaS on a Xale workspace, from ₹1,000 a user a month (AED, QAR or SAR 50 a user a month in the Gulf).",
+    "In the UAE from AED 50 a user a month; in Qatar from QAR 50 a user a month; in Saudi Arabia from SAR 50 a user a month.",
+    "On subscription from INR 1,000 a user a month.",
+    "The subscription starts from ₹1,000 per user per month.",
+    "On subscription from ₹1,000 a month for each user.",
+    "Priced per user: from ₹1,000 a month.",
+  ];
+  assert.deepEqual(
+    IT.priceMismatches(withdrawn, allowed).map((m) => `${m.cur} ${m.value}`),
+    ["INR 1000", "INR 1000", "AED 50", "QAR 50", "SAR 50", "INR 1000", "INR 1000", "INR 1000", "INR 1000"],
+  );
+  for (const path of [undefined, "/services/crm-development", "/web-design-company-calicut", ODANTA, TAILORA, "/blog/custom-software-development-cost-india"])
+    assert.equal(IT.priceMismatches(withdrawn, IT.allowedValues(P.prices, packs, { path })).length, 9, `on ${path}`);
+  // on Lintora's page INR 1,000 is its own row (live view at each further site, a month), so the price lint reads the
+  // rupee figure as that row's there; the phrase gate is what fails it as a per-user price, there and everywhere
+  assert.deepEqual(IT.priceMismatches(withdrawn, IT.allowedValues(P.prices, packs, { path: LINTORA })).map((m) => `${m.cur} ${m.value}`), ["AED 50", "QAR 50", "SAR 50"]);
+  for (const s of withdrawn) {
+    const hits = XLG.phraseHits("src/content/proposals/construction-erp-software.ts", `export const a = ${JSON.stringify(`A CRM on Xale as a subscription. ${s}`)};`).filter((h) => !h.allowed);
+    assert.ok(hits.some((h) => h.phrase === "₹1,000 a user a month" || h.phrase === "a user a month"), `the phrase gate lets through: ${s}`);
+  }
+  // a wrong figure fails too, in rupees and in the Gulf, with the unit beside it or not
+  assert.deepEqual(
+    IT.priceMismatches(["On subscription from ₹900 a user a month.", "from AED 45 a user a month", "A CRM on Xale from ₹1,000.", "Plans from AED 50 a month.", "A custom CRM from ₹1,000 for up to 10 users."], allowed).map((m) => `${m.cur} ${m.value}`),
+    ["INR 900", "AED 45", "INR 1000", "AED 50", "INR 1000"],
+  );
+  // Lintora's own INR 1,000 a month (live view at each further site) still passes on its page, and only there
+  const site = [`Live view at each further site from ${F.fromIn("construction-site-view", "INR")}.`];
+  assert.deepEqual(IT.priceMismatches(site, IT.allowedValues(P.prices, packs, { path: LINTORA })), []);
+  assert.deepEqual(IT.priceMismatches(site, allowed).map((m) => m.value), [1000]);
+  // the add-on rule is as it was: a count of users before the figure, IT support's base plus k users
+  assert.deepEqual(IT.priceMismatches(["IT support for 15 users from ₹11,000 a month.", "For 12 users, plans start from ₹9,200 a month."], allowed), []);
 });

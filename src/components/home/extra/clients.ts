@@ -3,6 +3,17 @@
  * made for them (used in the link's accessible name). `label`, when set,
  * replaces the "<kind> case study" part of that name. Names must match
  * `clients` in src/content/company.ts.
+ *
+ * Xale as the platform (12 Oct 2026, docs/research/xale-platform-2026-10-12/
+ * links.md "Home"): a Xale CRM customer's mark, with its "on Xale CRM"
+ * caption, links that customer's own page on xale.in (a new tab), where
+ * xale.in has one; each address is in xale-urls.txt. Three marks do, not
+ * all four that have a page: the row prints twice in the HTML (the copy that
+ * keeps it moving), the lint counts every link, and a page's body may carry
+ * eight to xale.in (xale-lint.mjs XALE_MAX_BODY: these six, the Xale tile
+ * and the CRM tile's credit). Grow Learn (xale.in/customers/growlearn) and
+ * Campusways (no page of its own) keep the Xale case study. If the lint
+ * comes to count a hidden copy once, Grow Learn takes its page too.
  */
 export const CLIENT_LOOK: Record<string, { href: string; kind: string; label?: string }> = {
   Kursii: { href: "/work/kursii-seating-brand-identity", kind: "Brand identity" },
@@ -27,11 +38,11 @@ export const CLIENT_LOOK: Record<string, { href: string; kind: string; label?: s
   "Kuruva Island Resort": { href: "/work/kuruva-island-resort-social", kind: "Social media" },
   "Shine On Cleaning": { href: "/work/shine-on-cleaning-social", kind: "Social media" },
   "Tailor on Wheels": { href: "/work/tailor-on-wheels-social", kind: "Social media" },
-  // Xale CRM customers: they run on the product, so the mark links to its case.
-  // The label says only that: Xale's case study is anonymised, not about them.
-  "JAIN (Deemed-to-be University)": { href: "/case-studies/xale", kind: "Xale CRM", label: "uses Xale CRM" },
-  "Sterling Study Abroad": { href: "/case-studies/xale", kind: "Xale CRM", label: "uses Xale CRM" },
+  // Xale CRM customers: they run on the product, so the mark links to xale.in's own page about them, or, without
+  // one here, to the product's case study. The label says only that: Xale's case study is anonymised, not about them.
+  "JAIN (Deemed-to-be University)": { href: "https://www.xale.in/customers/jain-university", kind: "Xale CRM", label: "uses Xale CRM" },
+  "Sterling Study Abroad": { href: "https://www.xale.in/customers/sterling-abroad", kind: "Xale CRM", label: "uses Xale CRM" },
   Campusways: { href: "/case-studies/xale", kind: "Xale CRM", label: "uses Xale CRM" },
-  "Adi Group of Institutions": { href: "/case-studies/xale", kind: "Xale CRM", label: "uses Xale CRM" },
+  "Adi Group of Institutions": { href: "https://www.xale.in/customers/adi-institute", kind: "Xale CRM", label: "uses Xale CRM" },
   "Grow Learn": { href: "/case-studies/xale", kind: "Xale CRM", label: "uses Xale CRM" },
 };

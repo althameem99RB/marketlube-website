@@ -2,6 +2,7 @@
 title: "Odoo Pricing and Implementation Cost in India (2026)"
 description: "Odoo pricing and implementation cost in India for 2026: Standard and Custom plans, partners' published set-up ranges and three-year totals. See the numbers."
 date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
+updated: "2026-10-12" # Xale platform release: our route is modules on Xale (one fee, or a subscription on Xale's own per-workspace plans), with the first module's fee set beside Odoo Standard's licences (13 Oct: the per-user subscription figure withdrawn)
 category: "software-erp-and-apps"
 tags: ["odoo", "erp", "pricing", "odoo-implementation", "software-costs", "india"]
 keyword: "odoo pricing"
@@ -13,7 +14,7 @@ industries: []
 
 > **Quick answer:** On Odoo's price list for India, read on 9 October 2026, one app is free for unlimited users, and every app costs ₹725 a user a month on the Standard plan or ₹1,350 on the Custom plan, billed yearly, with lower prices of ₹580 and ₹1,080 for the first 12 months for the users on a first order. The bigger bill is usually the implementation: Odoo's own Success Packs cost ₹18,580 for 4 hours of a consultant's time and ₹6,64,831 for 200, and the Indian implementers we compared publish everything between ₹1.12 lakh for a small fixed package and ₹15 to 40 lakh or more for a complex roll-out.
 
-We aren't an Odoo partner, and we build [custom ERPs](/services/erp-development), which Odoo competes with. Every Odoo figure here is from Odoo's own pricing pages for India, read on 9 October 2026, and every implementation range is the implementer's own, linked and dated; where Odoo is the better buy, we say so.
+We aren't an Odoo partner, and we build [custom ERPs](/services/erp-development) as modules on the Xale platform (reported by our team), which Odoo competes with. Every Odoo figure here is from Odoo's own pricing pages for India, read on 9 October 2026, and every implementation range is the implementer's own, linked and dated; where Odoo is the better buy, we say so.
 
 This guide is for owners and finance heads in India pricing Odoo before a sales call: what each plan costs, what Standard leaves out, what an implementation costs from Odoo and from implementers, and what three years add up to at 10, 25 and 50 users.
 
@@ -101,7 +102,9 @@ Add an implementation and support, and the totals change shape. With the ranges 
 
 *Our model, at list licence prices, before GST. A near-standard set-up on Odoo's own Success Packs can cost less: at 10 users, Standard licences plus a 50-hour pack come to about ₹4 to 4.5 lakh over three years.*
 
-The pattern: for a small team close to Odoo's standard processes, three years of Odoo cost less than most custom builds, and the free one-app plan costs nothing at all. Whether a custom ERP can beat these totals at your size is a different question, and our [custom ERP vs Odoo and Zoho comparison](/blog/custom-erp-vs-odoo-zoho) works it through with the break-even build at 10, 25 and 50 users.
+The pattern: for a small team close to Odoo's standard processes, Odoo Standard is very hard to beat on price, and the free one-app plan costs nothing at all.
+
+Our own route is modules on Xale. We configure and extend an ERP a module at a time on [the platform Xale runs on](https://www.xale.in/platform). Our team built Xale's CRM, and builds ERP and HR modules on the same platform (reported by our team); the Xale case study sets out [the platform underneath, and what we build on it](/case-studies/xale#built-on-xale). It is paid as one fee for the build, with a first module, on the foundation the platform already has (users, roles, branches, an audit log and backups), from ₹4 lakh and each further module from ₹2 lakh, before GST. Or it is taken as a subscription, which runs on one of Xale's own plans: priced per workspace, with every feature included and no per-user licence, as [Xale's pricing page](https://www.xale.in/pricing) lists them. Enterprise custom deployment and enterprise pricing are available on request. Set beside the licences above, the fee for a first module is more than three years of Odoo Standard at 10 users (₹2.61 lakh) and less than three years of it at 25 (₹6.53 lakh), before support and running costs on our side and an implementation on Odoo's. Where Standard's apps fit how you work, Odoo is the cheaper answer; our [custom ERP vs Odoo and Zoho comparison](/blog/custom-erp-vs-odoo-zoho) sets our one-fee prices beside every Odoo and Zoho plan at 10, 25 and 50 users, and works out where a build breaks even.
 
 ## What costs extra?
 
@@ -146,4 +149,8 @@ Implementers publish ranges by size: Braincuber's guide of 8 July 2026 gives abo
 
 ## What to do next
 
-Count your daily users and the staff who only need self-service, list the apps you would actually use, and price both plans from Odoo's page on the day you decide. If the Standard plan fits how you work, Odoo is very hard to beat at a small team size. If you're weighing it against a custom build, our [pricing page](/pricing) has our own starting prices, and you can [talk the choice through with Althameem Ali](/people/althameem-ali#topic-crm-erp) in a one-hour consultation.
+Count your daily users and the staff who only need self-service, list the apps you would actually use, and price both plans from Odoo's page on the day you decide. If the Standard plan fits how you work, Odoo is very hard to beat at a small team size. If you're weighing it against an ERP on Xale, our [pricing page](/pricing) has our own starting prices, and you can [talk the choice through with Althameem Ali](/people/althameem-ali#topic-crm-erp) in a one-hour consultation. Schools, colleges and training institutes choosing between an ERP and a CRM can start with [xale.in's guide to ERP vs CRM for educational institutes](https://www.xale.in/blog/erp-vs-crm-for-educational-institutes).
+
+## Changelog
+
+- 2026-10-12: Added our own route beside Odoo's totals: modules configured and extended on Xale, paid as one fee or as a subscription on one of Xale's own plans, which are priced per workspace, with enterprise custom deployment and enterprise pricing on request. The line that set three years of Odoo against most custom builds now sets Odoo Standard's licences at 10 and 25 users against the fee for a first module, and points to the break-even section of our custom ERP vs Odoo and Zoho comparison. The first module is described as it is priced, a module on the foundation the platform already has (users, roles, branches, an audit log and backups), and the line on who built what now reads: our team built Xale's CRM, and builds ERP and HR modules on the same platform (reported by our team). On 13 October the per-user subscription figure this update first carried was withdrawn, with the sums built on it: the subscription is now described as Xale's own per-workspace plans, as Xale's pricing page lists them, and no figure is printed for it.

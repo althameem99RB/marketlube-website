@@ -2,6 +2,8 @@
 
 **Written 30 Sep 2026 (Phase B, item B8).** This is for whoever writes or edits a blog post: a Claude session, a team member or the founder. The rules come from `SEO-PRACTICES.md` §3–4 and `SEO-BLOG-PLAN.md`; if this file and those two ever disagree, **they win**, and this file gets fixed. Query ownership comes from `SEO-KEYWORDS.md`.
 
+**Updated 12 Oct 2026 (the Xale platform release):** §5a, how to write about Xale and about what we build (with the rule for Xale's usage figures: only as xale.in/xale-facts states them on the day), and two more checks in §8. The rules are SEO-PRACTICES §2.3a and SEO-KEYWORDS §0 rule 8.
+
 The short version:
 
 1. The slug must be in the SEO-BLOG-PLAN registry.
@@ -107,6 +109,157 @@ industries: ["education"]           # slugs from src/content/industries.ts
 
 ---
 
+## 5a. Writing about Xale, and about what we build
+
+Since the Xale platform release (12 Oct 2026; `docs/research/xale-platform-2026-10-12/narrative.md` is the copy deck). The founder's decisions win where the deck differs: its "two weeks" and "four to six weeks" are not printed, and his four answers of 13 Oct 2026 (quoted in `evidence.md`, section "13 Oct 2026") set the rules below on **prices**, **the Skymark origin line**, **hosting and security** and **the track record**. Where a line here and the deck disagree, this section is right.
+
+**The narrative, in three sentences.** Every system we build runs on Xale, the CRM platform by Xale Private Limited: every CRM, ERP, AI agent, portal and product is configured and extended on it, and we never start from a blank repository. Custom means built around your process, and on Xale it also means fast, because the backend, automations, roles, reports and AI already exist and are tested. Xale CRM is made by Xale Private Limited, built by the team behind Marketlube, and sold on xale.in to study abroad consultancies, academies and colleges, with ready templates for manpower, travel and video production teams too.
+
+Write "every system", never "everything": the websites, stores, brands and videos we make are not on Xale.
+
+A post carries one sentence of this and a link, never the whole paragraph. The story's home is `/case-studies/xale#built-on-xale`.
+
+**Words to use:** built on Xale · the Xale platform (as words; as a link anchor to xale.in/platform vary it: "Xale's platform page", "the platform Xale runs on", "xale.in's platform page", "Xale", so one anchor and target pair does not repeat across dozens of pages) · configured and extended · your workspace · one fee or a subscription · live in weeks · the platform underneath · a ready product on the Xale platform (no customer yet).
+
+**Words the gate fails** (`scripts/lib/xale-lint.mjs`; a hyphen for a space, a plural or a few words in between do not get past it):
+
+| Never write | Write instead |
+|---|---|
+| "from scratch" as our offer | Name it only as the third route, what other builders sell, in a paragraph or table that says so |
+| "off-the-shelf" | "packaged", or the product's name |
+| "you own the source code", "the source code is yours", "the source code is handed over" | "Your data and your configuration are yours, exportable any time, in a workspace in your company's name." |
+| "custom CRM beats ..." | the three routes below |
+| "evolved into Xale", "grew into Xale", "two years on Xale" | the origin line below |
+| "became Xale": "that build became Xale", "the first team on what became the Xale platform", "what became Xale" (also "turned into Xale", "what is now Xale") | the origin line below, in the founder's words of 13 Oct 2026 |
+| "It is our price for a system we set up on Xale" | nothing: the price it explained is withdrawn. Print the two subscription sentences under **Prices** |
+
+"Per workspace", "no per-user licence" and "every feature included" are **not** on this list any more. They are xale.in's own words for its plans, and since 13 Oct 2026 they are the words we use for the subscription.
+
+More lines fail only where they are said of Xale: when "Xale" (also "Xale's", "xale.in" or a link to `/case-studies/xale`) sits within 120 characters of the words, in the same sentence, or in the same table. The same words about something else pass.
+
+| Never write of Xale | Write instead |
+|---|---|
+| "5 lakh+ leads" (a retired figure; also "5 lakh leads", "5,00,000 leads") | Xale's figure as `https://www.xale.in/xale-facts` states it on the day, word for word, with that page's own date |
+| "1,000+ users" (a retired figure; also "1,000 users", "over a thousand users") | the same: only a figure that page states today, with its date |
+| "the platform our team made" | "Xale CRM, made by Xale Private Limited and built by the team behind Marketlube" |
+| "from the house of Marketlube" | the same attribution line. Xale is a product of a separate company (ReelsBuddy, our own brand, may still be "from the house of Marketlube") |
+| "practise the SEO" (Xale as the place where we practise) | "We do this search work for Xale too", and what was measured |
+| "practise the search work" | the same: say what we did for Xale and what was measured |
+
+Thirteen lines fail beside "Xale" (the same nearness; the uptime, attack and superlative lines beside "AWS" or "Amazon Web Services" too). They are what nobody can prove about the platform:
+
+| Never write of Xale or its hosting | Write instead |
+|---|---|
+| "zero downtime" as a fact (also "no downtime") | "the aim is zero downtime" or "built to stay up". The gate passes the words only when "aim" or "aims" stands within 40 characters before them |
+| "100% uptime", "99.9% uptime", any uptime or availability percentage | no percentage at all. xale.in publishes none |
+| "never goes down" | "built to stay up", with the mechanism: a cluster of API processes and a separate worker server |
+| "nobody at Xale can ..." | xale.in's own sentence on who can see data, under **Hosting and security** |
+| "not even Xale's team ..." | the same sentence |
+| "cannot open or decode" (also "can't read or decrypt") | the same sentence. xale.in does not say data is encrypted at rest |
+| "never been attacked" (also "never hacked", "never been breached") | the track-record sentence, under **The track record** |
+| "no attacks" (also "zero attacks", "never had an attack") | the same sentence. Every public service is probed all day; what can be true is that none got in |
+| "unhackable" (also "hack-proof") | a measure xale.in documents, and what it stops |
+| "100% secure" (also "100% safe") | the same |
+| "bank-grade" | the same |
+| "military-grade" | the same |
+| "loved switching" | how a team moved, in xale.in's words, under **The track record** |
+
+Three more lines are about a price. They fail when the price is said of Xale or of a subscription, and pass when it is another seller's:
+
+| Never write | Write instead |
+|---|---|
+| "₹1,000 a user a month", "1,000 a user", "AED 50 a user" (our per-user price, withdrawn on 13 Oct 2026), in a sentence that names Xale, a subscription or SaaS, or within 120 characters of one | the two subscription sentences under **Prices**, with no figure |
+| "a user a month" (also "per user per month") with any figure or none, in a sentence about Xale or a subscription | "priced per workspace, with no per-user licence, as Xale's pricing page lists them" |
+| one of Xale's own plan prices beside Xale's name | no figure. Link `https://www.xale.in/pricing` |
+
+Another seller's per-user price still passes, in the same sentence as Xale too: "Zoho CRM Professional lists ₹1,400 a user a month, billed yearly, on Zoho's India price list (read 9 Oct 2026). Xale's own plans are priced per workspace." The gate reads whose price it is from the nearest name before the figure, or the seller named right after it ("₹725 a user a month on Odoo Standard"). When it fails a quoted price of a seller it does not know, add the seller's name to `OTHER_SELLERS` in `scripts/lib/xale-lint.mjs`. Never reword a real price to get past it.
+
+Also never: a Xale plan price or a seat or lead limit of a Xale plan as a number · "Xale for dentists" or "Xale for builders" (the products are ours, made on the platform) · Rust or any backend language · "Our own product" beside "Xale" (the own-brand lint) · "custom beats packaged" · a number of weeks for a first version or a go-live on Xale (the founder has not confirmed one) · the one exception: a timeline that is a row of `src/content/prices.ts`, quoted with its source, as in "6 to 12 weeks to a first working version; 10 to 16 with a WhatsApp inbox (our price list)" (since the 12 Oct 2026 review: a bare "Weeks" for our route beside another route's figure is a false contrast, so tables print the price-list figure).
+
+**A comparison has three routes.** Any post that compares ways to get a CRM, an ERP or other software sets out three routes, as a table or one paragraph, with the post's own dated numbers:
+
+1. **A packaged subscription** (Zoho, HubSpot, Odoo and the like): fits a standard process and a small team, and is often the cheaper answer for them. Say so.
+2. **A system on Xale** (our route): fits a distinctive process, many users, or heavy WhatsApp and portal work. Configured and extended on a platform that already exists, paid as one fee at our published prices or as a subscription on one of Xale's own plans, and live in weeks (in a table or beside another route's figure, print the price-list figure instead).
+3. **A from-scratch build:** what other builders sell. We don't, because the platform already covers what a from-scratch build spends its first year on.
+
+"Custom" in our mouth always means "on Xale". No comparison puts Xale on the losing side.
+
+A comparison argues from **how each route is priced**, never from a sum of ours for each user: Zoho, HubSpot and Odoo charge for each user, at their own dated list prices; Xale's plans are priced per workspace, with no per-user licence (xale.in's words); a one-fee build has our published prices. No table multiplies a per-user price of ours by a headcount, and no row puts a rupee or dirham figure on the subscription route.
+
+**Who the post sends where.**
+
+| Reader | First call | Second |
+|---|---|---|
+| A study abroad consultancy, academy, college or school | xale.in: its pricing, its trial or the matching solution page | "Need it configured further? Talk to Marketlube." |
+| Any other business | our contact page: "Have Xale configured for your process" | the chapter |
+| A clinic, pet business, contractor or transport company | "Start this project" on the product's page | the chapter |
+| An AI enquiry | our contact page: "An AI agent on Xale" | xale.in/ai-crm for education teams |
+
+**Two labels.**
+- **"reported by our team"** (or "as our team reports"): on every claim only our founder makes, on its first use on the page. That we build on Xale, that portals and apps use it as the backend, that a product is made on it, that our team built Xale's CRM, ERP and HR modules. xale.in does not publish these yet.
+- **"as xale.in describes it"**, with a link to the page that says it: on Xale's own features (workspaces, roles, automations, call and WhatsApp capture, reports, Xale AI, the telecaller).
+- **Xale's usage figures: only as `https://www.xale.in/xale-facts` states them on the day you write.** Open the page, copy the figure word for word, and give the page's own date beside it. Today (read 12 Oct 2026) that is "10,000+ new leads captured every month" and "150+ user seats in our largest single workspace" (Platform figures, September 2026). The old pair, "1,000+ users and 5 lakh+ leads", is retired: xale.in no longer publishes it, so no post prints it. Never round, add up or reword a figure. When a refresh finds that a figure has left that page, it leaves the post too.
+- The attribution line: "Xale CRM, made by Xale Private Limited and built by the team behind Marketlube".
+- **The origin line** (the founder, 13 Oct 2026: "Skymark was a crm we built, as a proof of our existence, need not say it evolved into xale ..."). The long form, once on a page: "Our team built a CRM for Skymark Education (reported by our team). Building it for a large consultancy gave us the research, the product thinking and the automation know-how that later helped us build a bigger product, Xale. Skymark moved onto Xale in March 2026, as xale.in's story of the move tells it." The short form, after the long one or where space is tight: "Skymark's first CRM was built by our team (reported by our team), and it runs on Xale today."
+  - Retired, never again: "Skymark Education was the first team on what became the Xale platform", "that build became Xale", "became Xale", "grew into Xale", "evolved into Xale". The gate fails each.
+  - Never contradict `https://www.xale.in/customers/skymark-education`, which says "On Xale since March 2026" and "Moved from their previous CRM" (read 13 Oct 2026).
+  - Skymark is "a large consultancy" or "a consultancy with six offices across Kerala". Never "a large enterprise" with a number.
+- A product (Odanta, Tailora, Lintora, SafarDesk) is "a ready product on the Xale platform (reported by our team)", and the post says no customer runs it yet.
+
+**Links to xale.in.**
+- The www host, always: `https://www.xale.in/...`.
+- Only a page in `scripts/data/xale-urls.txt` (xale.in's sitemap, refreshed every month). No query string, no UTM tag.
+- At most eight in a post, one for each target, each in a sentence that needs it. Link the page that answers the sentence, not the home page every time. (The Xale case study alone may carry 20.)
+- In markdown, write a plain link. The blog's link renderer gives a Xale link `rel="noopener"` only, so it is followed and keeps the referrer. Never add nofollow.
+
+**Prices** (the founder, 13 Oct 2026: "Pricing keep to what xale says, also for enterprise custom deployement and enterprise pricing on request is also available.").
+- A build has two ways to pay. **One fee:** the prices in `src/content/prices.ts`, unchanged, printed through `src/lib/price.ts`.
+- **Or a subscription, on one of Xale's own plans.** Two approved sentences, in this order (adapt the grammar, keep the facts): "As a subscription, it runs on one of Xale's own plans: priced per workspace, with every feature included and no per-user licence, as Xale's pricing page lists them." and "Enterprise custom deployment and enterprise pricing are available on request." In a content file (`.ts`), never type them: use `SUBSCRIPTION_LINE` and `ENTERPRISE_LINE` from `src/content/prices.ts`. Link "Xale's pricing page" to `https://www.xale.in/pricing`, once on the page.
+- **No figure for the subscription, ever.** Our own "from ₹1,000 a user a month" (50 in AED, QAR or SAR) is withdrawn: no sentence, table cell, sum or worked example is built on it. The price list holds no row for a subscription, and no Offer is emitted for one.
+- **Xale's own plan figures are never printed**, nor a plan's seat or lead limits as numbers. They change, and xale.in/pricing is their one source.
+- "Per workspace", "every feature included" and "no per-user licence" are allowed and wanted, as xale.in's words. xale.in/pricing says (read 13 Oct 2026): "CRM pricing per workspace, every feature included." and "Every plan starts with a free trial. Plans differ only in seats, leads, branches and limits. No per-user licence, no per-feature add-ons, no per-message markup."
+- A product page (Odanta, Tailora, Lintora, SafarDesk) keeps its own line: "One fee as priced here, or as a subscription, quoted on request."
+- Retired with the figure: "It is our price for a system we set up on Xale, not one of xale.in's own plans."
+
+**Hosting and security** (the founder, 13 Oct 2026: "xale is hosted in aws, with maximum security on data, data privacy, protection ..."). Three kinds of sentence, each with its source. Never mix them.
+- **What our team reports** (label it "reported by our team" on its first use on a page): Xale is hosted on Amazon Web Services (AWS); our team runs it with the practices AWS recommends; the aim is zero downtime. Print "the aim is zero downtime" or "built to stay up". Never a guarantee, and never an uptime percentage.
+- **A fact about AWS itself**, not about Xale's setup: AWS looks after the data centres, the power, the network and the hardware, and builds each of its regions from several separate data centres, so a fault in one building need not stop a service. Never say which AWS region Xale is in, and never claim Xale runs in several zones or regions.
+- **What xale.in/platform says**, in its words, with "as xale.in describes it" and a link to `https://www.xale.in/platform` where the page has room and does not already link it (read 13 Oct 2026): the API "runs as a cluster of worker processes, not one server process"; imports, automations and bulk updates run on "a separate worker server" and retry automatically; "Hourly database backups stream to off-site object storage" and "Each backup is verified before older copies rotate out"; "Your workspace is kept to itself" (every standard read and write is stamped or filtered with your workspace ID, and a request without one is refused); "more than 90 automated test suites, including dedicated tests that check one organisation cannot see another's data"; access is set "stage by stage, branch by branch and field by field" and enforced on the server; passwords are "Stored as bcrypt hashes, never in plain text"; app secrets and mailbox tokens are "stored encrypted with AES-256-GCM"; the admin system log records sign-ins and destructive actions "with the user, IP address and device"; admins can list workspace snapshots, "run one on demand and download them".
+- **Who at Xale can see data**, only in xale.in's own words: "Xale's own team operates the platform and its backups, and helps inside your workspace when you ask for onboarding or support." Never "nobody at Xale can read your data": xale.in says otherwise.
+- **Where it is hosted:** "If your contract needs the hosting location in writing, ask and we get it from Xale." Never a city or a region for the Xale platform.
+- **The short form** (a card, a table cell, a one-line answer): "It runs on the Xale platform, hosted on Amazon Web Services (AWS) (reported by our team). Your workspace is kept apart from every other, the database is backed up every hour to off-site storage, and Xale's team helps inside your workspace when you ask for onboarding or support, as xale.in describes it."
+- **The long form** (a page with room; vary the wording a little on each page, keep every fact and its source): "Where your data lives, and who can see it. Xale is hosted on Amazon Web Services (AWS), as our team reports. AWS looks after the data centres, the power, the network and the hardware, and builds each of its regions from several separate data centres, so a fault in one building need not stop a service. Our team runs Xale on that with the practices AWS recommends, and the aim is zero downtime. The platform is built so one heavy job cannot slow everyone else, as xale.in describes it: the API runs as a cluster of processes, not one server process; imports, automations and bulk updates run on a separate worker server and retry on their own; and the whole database is backed up every hour to off-site storage, with each backup verified. Your workspace is kept to itself: every read and write carries your workspace's ID, a request without one is refused, and more than 90 automated test suites check that one organisation cannot see another's data. Inside your workspace you decide who sees what, stage by stage, branch by branch and field by field. Passwords are stored as hashes, never in plain text, connected app secrets are encrypted with AES-256-GCM, and every sign-in and deletion is logged with the user, IP address and device. Xale's own team operates the platform and its backups, and helps inside your workspace when you ask for onboarding or support. Your admins can download a snapshot of your workspace whenever they like, so you always hold your own copy."
+- Two pages never share the paragraph word for word (the overlap lint). On a service page the answer that already says who owns the data is its home; no new FAQ question is added for it.
+
+**The track record, and the technical backing** (the founder, later on 13 Oct 2026: "none of our clients have had any downtimes, infact enterprises loved switching to xale, and none of the clients have had any attacks either, since the security layer is just super strong ...").
+- **The track record**, once on a page that tells the hosting and security story, word for word, with its label and its date: "To date, no customer has reported an outage, and there has been no known breach of any workspace's data, as our team reports (October 2026)." It is worded as what is known. Never "zero downtime" as a fact, "never been attacked", "no attacks", "unhackable", "100% secure", "super strong", or any superlative without a mechanism beside it.
+- **Switching**, in place of "enterprises loved switching": the fact xale.in publishes. `https://www.xale.in/customers/skymark-education` says Skymark "Moved from their previous CRM", and "A live bridge kept the old system and Xale in step until the previous CRM was retired" (read 13 Oct 2026; quote it exactly). xale.in's fact sheet gives "150+ user seats in our largest single workspace". Write it as: large teams have moved onto Xale without stopping work, and say how (the live bridge). Never "loved", and never an unnamed "enterprises".
+- **A measure, then what it stops.** Never a claim of strength on its own. Name a measure xale.in/platform documents, then the attack or the failure it stops. The measures, and nothing beyond them:
+
+| The measure xale.in documents | What it stops |
+|---|---|
+| A workspace ID stamped on every read and write; a request without one is refused | The most common leak in a product many customers share: a request for record 1001 returns another customer's record because nobody checked whose it was. The check is in the data layer, so a new screen or a new API cannot forget it |
+| More than 90 automated test suites, with dedicated cross-workspace tests | The isolation is proved again on every change before release, not assumed |
+| Access set stage by stage, branch by branch and field by field, enforced on the server | Hiding a button is not security. The server refuses the request, so a changed web address or a scripted call gets nothing the role may not see. Exports and scheduled report emails follow the same scope |
+| Passwords stored as bcrypt hashes | bcrypt is slow and salted on purpose, so even a stolen password table cannot be turned back into passwords at any useful speed |
+| App secrets and mailbox tokens encrypted with AES-256-GCM | Authenticated encryption: a secret can neither be read nor quietly altered without the key |
+| Files go straight to object storage through upload links that expire after five minutes | Files never pass through the application server, and a leaked link is dead in minutes |
+| Payment webhooks signature-verified and processed exactly once | A forged payment notice is rejected, and a replayed one cannot record a payment twice |
+| Website forms reach Xale through a webhook protected by an API key; live updates travel over WebSockets that are authenticated before they receive anything | A stranger cannot post leads into a workspace or listen to its screens |
+| An admin log of sign-ins and destructive actions with the user, IP address and device; every change to a lead or deal on its timeline with who and when | If something does go wrong, it can be traced to a person, a place and a minute |
+| Hourly full-database backups streamed to off-site object storage, each verified before older copies rotate out, a failed backup alerting Xale's operations team; weekly full and daily incremental workspace snapshots the customer's admins download | Ransomware, a bad deploy or a human mistake: there is a clean copy at most one hour old, held somewhere else |
+| A cluster of API processes and a separate worker server with automatic retries | One heavy import or one crashed process does not take the service down for everyone. That is the practical meaning of "built to stay up" |
+| AWS underneath (reported by our team that Xale is hosted there) | Under AWS's shared responsibility model, AWS secures the buildings, the hardware, the power and the network, and its standard protection against common network floods (DDoS) covers the services it hosts (AWS's own description of AWS Shield Standard). Xale's team secures the application on top. Say "AWS secures ..." only for those things |
+
+- **Never claim for Xale**, because xale.in documents none of them: a web application firewall, encryption of the database at rest, a private network or VPC design, multi-factor authentication, several availability zones or regions, automatic failover, a penetration test, a certification (ISO 27001, SOC 2), an uptime percentage, a recovery time. And no superlative without a mechanism.
+- When xale.in publishes more (a status page, a restore test, the hosting provider), quote it from there and drop the "reported by our team" label for that line. What the Xale team is asked to publish is in `docs/research/xale-platform-2026-10-12/xale-trust-evidence.md` and `for-xale-in.md`.
+
+**Ownership.** For a system we build: "Everything in it is customisable: fields, pipelines, roles, modules, automations and reports. Your data and your configuration are yours, exportable any time, in a workspace in your company's name." Never a promise of source code for a system. Advice to a reader about other vendors' from-scratch builds ("ask for the code in your company's name") is still good advice and stays. Ad accounts, domains, hosting and websites are in the client's name.
+
+**What does not change.** A post's title, H1, question H2s, slug and `date`. A post whose text changes takes `updated` and a changelog line (§6).
+
+---
+
 ## 6. Dates, updates and refreshes
 
 - **`date` = the first day the post is publicly visible on marketlube.in.** Not the day it was drafted, not a backdate. Posts are scheduled (§9): a post with `date: "2026-10-14"` can be merged days earlier and stays hidden until 09:00 IST on 14 October, so its date is always the day it really went public. Real dates only (PRACTICES §3). The 24 launch posts are the one exception: they carry 29 Sep 2026, the day the public review link first showed them.
@@ -118,6 +271,14 @@ industries: ["education"]           # slugs from src/content/industries.ts
   ```
 
   Fixing typos, links or formatting does **not** change `updated`. The sitemap `lastmod` and the article's `dateModified` read this field, so an empty edit becomes a false claim of freshness.
+
+  The Xale platform release (12 Oct 2026) kept this rule, so there is no exception to record. It set `updated: "2026-10-12"` only on the posts it changed in substance: 34 posts carried that date when the release was reviewed (one of them had it before the release). The 28 posts that gained only a link sentence or a one-line correction kept the `updated` they had (19 posts) or none (9 posts). Each of the 28 carries a YAML comment on its own line in the front matter, in this form:
+
+  ```md
+  # 12 Oct 2026 (Xale platform release): <what changed> (links only: no date change, CONTENT-AUTHORING §6)
+  ```
+
+  The words before "no date change" say what kind of small edit it was: "links only", "a link sentence", "a one-line correction". Write the same kind of line the next time a post gets only a link or a one-line fix, and leave `updated` alone.
 - **Refresh rules** (SEO-BLOG-PLAN):
 
 | Post type | Refresh | If missed |
@@ -150,6 +311,16 @@ industries: ["education"]           # slugs from src/content/industries.ts
 node scripts/validate-posts.mjs <slug>   # frontmatter, author key, ≥ 1,200 words, no H1, no HTML, internal links resolve
 ```
 
+**The Xale checks** run on the source, with no build, in a second or two:
+
+```bash
+node scripts/lib/xale-lint.mjs             # the phrase gate (§5a's table) and every xale.in address in src
+node scripts/lib/xale-lint.mjs --allowed   # also prints each line an allowance let through
+node scripts/check-dashes.mjs              # no em dash and no spaced en dash in copy
+```
+
+A failure names the file, the line and the phrase. Fix the sentence. Add a line to the allow-list (`PHRASE_ALLOW`) only for a post's keyword, a question H2 or a phrase that is not about a build, with its reason. Never loosen a pattern.
+
 **The SEO lint** (`scripts/seo-lint.mjs`) reads what a production build produced (the prerendered HTML, sitemaps and `llms.txt`), so it runs **after a build**. `npm run build` runs, in order: the post validator, `next build`, then the lint. **Any failure fails the deploy** (PRACTICES §13); never bypass it. For a post, the checks that matter are:
 - title ≤ 60 including the suffix;
 - description 140–160;
@@ -159,7 +330,9 @@ node scripts/validate-posts.mjs <slug>   # frontmatter, author key, ≥ 1,200 wo
 - no `@gmail`;
 - every JSON-LD block parses;
 - the slug has a row in `SEO-BLOG-PLAN.md`;
-- the sitemap and the robots meta agree.
+- the sitemap and the robots meta agree;
+- every link to xale.in is a page in its sitemap on the www host, with no nofollow, noreferrer or UTM tag, and at most eight in the body (`xale-url`, `xale-rel`, `xale-count`);
+- none of §5a's retired phrases (`xale-phrase`).
 
 On the 8 GB Mac, never build in the repo root. Build a snapshot in the background, as described in `SEO-BUILD-STATUS.md` §6, then run `npm run seo-lint -- --dir <snapshot>/.next` again after any fix. On Vercel, the deploy's own build runs it.
 
@@ -171,6 +344,8 @@ Then read the post on the dev server at `http://localhost:3111/blog/<slug>` (a p
 - [ ] No client name or metric without recorded approval
 - [ ] The first-party element is there and is actually ours
 - [ ] Nothing reads as a "[service] agency [place]" pitch; nothing calls Marketlube a studio
+- [ ] If it names Xale or what we build: the two labels are in place, a comparison has three routes, and an education reader is sent to xale.in first (§5a)
+- [ ] Any Xale usage figure is on xale.in/xale-facts today, word for word, with that page's date (§5a)
 - [ ] Readable at 390 px (tables scroll inside themselves, not the page)
 
 ---

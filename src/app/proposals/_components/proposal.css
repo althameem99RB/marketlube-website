@@ -472,6 +472,11 @@
     margin-top: 4mm;
     max-width: none;
   }
+  /* the roles: a little tighter, so the seventh row (Tailora Voice) ends the page with the other six (after the
+     Xale platform release's longer copy it fell alone onto the next sheet, which then stayed blank) */
+  [data-product="pet-care-management-software"] .pp-role {
+    padding-block: 1.4mm;
+  }
   /* a day: the heading, its line and the ten rows on one page (the heading and one row sat under the last sheet) */
   [data-product="pet-care-management-software"] #a-day {
     break-inside: avoid;

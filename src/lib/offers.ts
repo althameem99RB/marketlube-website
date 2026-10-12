@@ -20,6 +20,12 @@
  * only a proposal prints (`listedOn: "proposal"`) points its Offer at that
  * proposal's #price and is never in /pricing's catalogue; the proposal's
  * own Service passes its page's #price as the Offer's `url`.
+ *
+ * The subscription (the founder, 13 Oct 2026): never an Offer. A build
+ * taken as a subscription runs on one of Xale's own plans, whose prices
+ * are xale.in's to publish, so no Offer here carries a price for each user
+ * (scripts/it-services.test.mjs holds every Offer to a build's
+ * PriceSpecification or a plan's UnitPriceSpecification per month).
  */
 import { prices as allPrices, getPrice, type Currency, type Price, type PriceId } from "@/content/prices";
 import type { Service } from "@/content/types";

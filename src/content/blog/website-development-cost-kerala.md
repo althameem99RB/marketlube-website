@@ -3,6 +3,7 @@ title: "Website Development Cost in India and Kerala (2026)"
 description: "Website development cost in India and Kerala for 2026: WordPress, Shopify and custom Next.js compared line by line, with our own prices. Plan your budget."
 date: "2026-09-29"
 updated: "2026-10-11" # RELEASE_DAY (push 24b): the resort direct bookings guide linked from the integrations (SpiderWorks plan 24b-13)
+# 12 Oct 2026 (Xale platform release): the hidden cost of lost enquiries names and links the platform a site's enquiries can land in (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "websites-and-ecommerce"
 tags: ["pricing", "web-development", "kerala", "wordpress", "shopify", "nextjs"]
 keyword: "website development cost in india"
@@ -113,7 +114,7 @@ A low quote is not a problem on its own. These are the costs it tends to hide:
 - **Plugin sprawl.** Every extra plugin is another thing to update. Neglected WordPress sites are a common target for malware, and a clean-up can easily cost more than a year of maintenance.
 - **Ownership gaps.** Domain registered in the developer's name, hosting on their account, no admin login for you. Moving away later can take weeks.
 - **Lost rankings on relaunch.** Changing URLs without 301 redirects throws away the search visibility the old site had built.
-- **Enquiries that go nowhere.** A form that emails one inbox, with no CRM, no auto-reply and no WhatsApp routing, leaks leads quietly. If the site will take ad traffic, our [landing page checklist](/blog/landing-page-checklist) covers the forms, WhatsApp buttons and load times that decide whether a click becomes a lead.
+- **Enquiries that go nowhere.** A form that emails one inbox, with no CRM, no auto-reply and no WhatsApp routing, leaks leads quietly. Every enquiry a site we build brings in can land in Xale, [the CRM platform by Xale Private Limited](https://www.xale.in/platform) (reported by our team), with its campaign attached, so the leads your ads win don't leak after the click. If the site will take ad traffic, our [landing page checklist](/blog/landing-page-checklist) covers the forms, WhatsApp buttons and load times that decide whether a click becomes a lead.
 - **Privacy compliance added late.** India notified the [Digital Personal Data Protection Rules on 14 November 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014), with an 18-month phased compliance period. Lead forms that collect names and phone numbers need a clear notice and consent. Building that in now is cheaper than retrofitting it.
 - **Content that never arrives.** Many projects stall waiting for copy and photos. If the quote does not include them, budget time and money for them.
 

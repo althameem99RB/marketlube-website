@@ -85,6 +85,7 @@ import { captureFor, library, serviceSlides, toClient } from "@/lib/work-slides"
 import { liveImage, liveProject, type LiveStill } from "@/lib/live-stills";
 import { inSentence } from "@/lib/lower";
 import { industryIndexable } from "@/lib/gates";
+import { outsideLinkProps } from "@/lib/xale-links";
 import { caseStudiesFor, MORE_PROOF, SEE_ALL, workForService, workHref, type ProofLink } from "./service-meta";
 
 /** A project card's picture sizes (as ProjectCard's rail variant: a SwipeRail card on phones, the grid from sm) */
@@ -173,7 +174,7 @@ function ProofNotes({ notes, className }: { notes: ProofNote[]; className?: stri
               <h4 className="text-h4 font-semibold text-fg md:col-span-4">
                 {to ? (
                   to.external ? (
-                    <a href={to.href} target="_blank" rel="noopener noreferrer" className={`${inline} group/lk gap-1.5`}>
+                    <a href={to.href} {...outsideLinkProps(to.href)} className={`${inline} group/lk gap-1.5`}>
                       {n.title}
                       <span aria-hidden className={ARROW}>
                         ↗

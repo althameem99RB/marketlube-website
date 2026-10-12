@@ -223,6 +223,61 @@ a.cell:focus-visible {
   white-space: nowrap;
 }
 
+/* A tile with a second link in its caption (the CRM tile's credit, to xale.in; ServicesBento): the cell is a
+   block, its title's link is stretched over the whole tile, and the credit's link sits above it. The hovers
+   are the ones a.cell gets. */
+.tile {
+  /* the two layers below stay inside the tile */
+  isolation: isolate;
+}
+.tileLink {
+  color: inherit;
+}
+.tileLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .zoom {
+    transform: scale(1.03);
+  }
+  .tile:hover .word::before {
+    opacity: 1;
+  }
+  .tile:hover .arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+/* above the stretched link; a 44 px target that reaches down into the grid's row gap, never up over the tile's
+   own words (its ::after; 12 px type is otherwise a 17 px line) */
+.creditLink {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--color-fg-4);
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+.creditLink::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0 -24px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .creditLink:hover {
+    color: var(--color-fg);
+    text-decoration-color: currentColor;
+  }
+}
+
 /* Caption */
 .caption {
   padding-top: 0.9rem;

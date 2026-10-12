@@ -1,7 +1,8 @@
 ---
 title: "CRM Implementation: Steps, Timeline and Cost"
-description: "CRM implementation for Indian SMBs: a week-by-week plan, who does what, what each route costs and the 30-day review, from Xale's 5 lakh+ leads and our builds."
+description: "CRM implementation for Indian SMBs: a week-by-week plan, who does what, what each route costs and the 30-day review, drawn from Xale and the CRMs we build."
 date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
+updated: "2026-10-12" # Xale platform release: the Xale route joins the cost table (one fee, or a subscription on Xale's own per-workspace plans; 13 Oct: the per-user subscription figure withdrawn); the from-scratch route named as other builders'; Skymark's CRM history in the founder's wording of 13 Oct; Xale's figures as xale.in publishes them on 12 Oct 2026 (the description too)
 category: "crm-and-automation"
 tags: ["crm", "crm-implementation", "crm-migration", "zoho", "custom-crm", "xale"]
 keyword: "crm implementation"
@@ -11,11 +12,11 @@ services: ["crm-development"]
 industries: []
 ---
 
-> **Quick answer:** CRM implementation turns a CRM login into the place your team works: agree the stages, set up fields and roles, connect every lead source, move your data, train each role and review usage for 30 days. Indian firms that implement Zoho publish fees from about ₹15,000 to ₹5 lakh, on top of the licences, and timelines of one to fourteen weeks, while published custom builds start at about ₹3 lakh and take 8 to 16 weeks (read 8 October 2026). The data and habits you bring decide more than the software does.
+> **Quick answer:** CRM implementation turns a CRM login into the place your team works: agree the stages, set up fields and roles, connect every lead source, move your data, train each role and review usage for 30 days. Indian firms that implement Zoho publish fees from about ₹15,000 to ₹5 lakh, on top of the licences, and timelines of one to fourteen weeks, while published from-scratch builds start at about ₹3 lakh and take 8 to 16 weeks (read 8 October 2026). The data and habits you bring decide more than the software does.
 
-We build [custom CRMs](/services/crm-development), and our co-founders are two of Xale's three founders. So we aren't neutral between the routes below, and we don't publish our own fees: every price here is another seller's public price, dated, or a planning model we state.
+We build [custom CRMs](/services/crm-development): we set teams up on Xale and build what Xale doesn't cover (reported by our team), and our co-founders are two of Xale's three founders. So we aren't neutral between the routes below. Our own starting prices are in the cost table and on [our pricing page](/pricing); every other price here is another seller's public price, dated, or a planning model we state.
 
-This guide is the project plan. It draws on [Xale](/case-studies/xale), the CRM built by the team behind Marketlube, which runs with 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), and on CRMs our team has built. Still choosing one? Our [Zoho CRM vs custom CRM comparison](/blog/zoho-crm-vs-custom-crm) comes first.
+This guide is the project plan. It draws on [Xale](/case-studies/xale), the CRM built by the team behind Marketlube, which reports 10,000+ new leads captured every month and 150+ user seats in its largest single workspace ([Xale's platform figures](https://www.xale.in/xale-facts), September 2026), and on CRMs our team has built. Still choosing one? Our [Zoho CRM vs custom CRM comparison](/blog/zoho-crm-vs-custom-crm) comes first.
 
 ## What does CRM implementation involve?
 
@@ -27,7 +28,7 @@ Five pieces of work, whichever CRM you choose. Each has a technical side that ou
 - **Migration:** [old leads, open follow-ups and history moved across](/blog/scalable-crm-lessons-xale#how-do-you-move-to-a-new-crm-without-losing-history) without duplicates.
 - **Adoption:** [a team that works in the CRM instead of around it](/blog/scalable-crm-lessons-xale#what-makes-a-sales-team-actually-use-a-crm).
 
-Three routes get you there: a SaaS CRM you set up yourself, one a partner implements, or a custom build. The plan below fits all three; the costs and timelines differ.
+Four routes get you there: a SaaS CRM you set up yourself, one a partner implements, a CRM configured and extended on a platform such as Xale, or a from-scratch build. The plan below fits all four; the costs and timelines differ.
 
 ## What does the week-by-week plan look like?
 
@@ -47,7 +48,9 @@ Here is the implementation process as a week-by-week roadmap. For a team of 5 to
 
 Messy data and slow decisions stretch this more than anything else. For consultancies leaving Excel, xale.in's migration plan puts a single-branch team with tidy data at two to three weeks and says multi-branch teams with years of history take longer, "almost entirely on cleaning" ([xale.in](https://www.xale.in/blog/move-consultancy-from-excel-to-crm), updated 15 September 2026); study abroad and admissions teams should follow that plan. If your leads mostly arrive on WhatsApp, our [WhatsApp CRM guide's four-week rollout](/blog/whatsapp-crm-guide#how-do-you-roll-out-a-whatsapp-crm-without-the-sales-team-pushing-back) is a shorter version of the same idea.
 
-A custom build adds design and development before Week 2: 8 to 16 weeks to a first version in the published prices below, three to four months in [our own planning model](/blog/custom-software-development-cost-india#how-much-does-custom-software-cost-in-india-in-2026). Ask for a working version every two weeks, and pilot it on real leads before the rest is built.
+A from-scratch build adds design and development before Week 2: 8 to 16 weeks to a first version in the published prices below, three to four months in [our own planning model](/blog/custom-software-development-cost-india#how-much-does-custom-software-cost-in-india-in-2026). Ask for a working version every fortnight, and pilot it on real leads before the rest is built.
+
+On Xale most of that phase is already done. Roles by stage and branch, automations that retry and log every run, call and WhatsApp capture and reports that open the leads behind every number exist on [Xale's platform](https://www.xale.in/platform), as xale.in describes it, so the weeks go into Week 1's map, Week 2's configuration and any modules of your own. Our price list gives 6 to 12 weeks to a first working version, and 10 to 16 with a WhatsApp inbox.
 
 ## Who does what?
 
@@ -65,13 +68,14 @@ Two outside views say the same. Skynetiks writes that "every implementation that
 
 ## What does it cost in India?
 
-These are published prices from sellers in India, read on 8 October 2026. Licence prices are before GST; ask whether a partner's fee includes it. The first two rows use Zoho, whose partners in India publish their implementation prices:
+These are published prices from sellers in India, read on 8 October 2026. Licence prices are before GST; ask whether a partner's fee includes it. The first two rows use Zoho, whose partners in India publish their implementation prices; the third is our own route, at our starting prices; the fourth is what other builders publish:
 
 | Route | One-time cost | Every month | Time to go live |
 |---|---|---|---|
 | A SaaS CRM you set up yourself | No fee: your admin's time | Licences: Zoho CRM ₹800 to ₹2,600 a user, billed yearly | 3 to 6 months to a CRM the team consistently uses, in one Zoho partner's estimate |
 | A partner implements a SaaS CRM | About ₹15,000 for a small set-up to ₹5 lakh; ₹10 lakh or more for complex rollouts | Licences, plus a support retainer of ₹10,000 to ₹50,000 | 1 to 4 weeks for a simple or focused set-up; 4 to 14 weeks with migration and integrations |
-| A custom CRM build | ₹3 lakh to ₹8 lakh for a basic CRM; ₹8 lakh to ₹16 lakh with WhatsApp, automation and a mobile app | Hosting, maintenance and changes: ₹3 lakh to ₹5 lakh a year | 8 to 16 weeks for a first version |
+| A CRM on Xale, configured and extended by us | Paid as one fee: from ₹2 lakh for a focused lead CRM, from ₹5 lakh with a WhatsApp inbox, before GST | Or taken as a subscription instead: one of Xale's own plans, priced per workspace, not per user, as [Xale's pricing page](https://www.xale.in/pricing) lists them, with no figure printed here. Enterprise custom deployment and enterprise pricing are available on request | 6 to 12 weeks to a first working version; 10 to 16 with a WhatsApp inbox (our price list) |
+| A from-scratch CRM build, from another builder | ₹3 lakh to ₹8 lakh for a basic CRM; ₹8 lakh to ₹16 lakh with WhatsApp, automation and a mobile app | Hosting, maintenance and changes: ₹3 lakh to ₹5 lakh a year | 8 to 16 weeks for a first version |
 
 Where the numbers come from, in alphabetical order:
 
@@ -84,9 +88,11 @@ Where the numbers come from, in alphabetical order:
 - **Tech Magify,** which implements Zoho: ₹40,000 for a lean five-user rollout to ₹3 lakh or more; support retainers ₹10,000 to ₹50,000 a month ([Tech Magify](https://www.techmagify.com/blog/zoho-crm-implementation-cost/), 15 September 2026).
 - **Zoho:** licences from ₹800 a user a month (Standard) to ₹2,600 (Ultimate), local taxes extra ([Zoho](https://www.zoho.com/crm/zohocrm-pricing.html)).
 
-A worked example: for five users on Zoho's Standard edition with a simple pipeline, Tech Magify's published first-year budget is ₹88,000 to ₹1.18 lakh, made up of ₹48,000 of licences and ₹40,000 to ₹70,000 of implementation. For a custom build, our custom software cost guide models a CRM at 4 to 8 person-months, ₹4 lakh to ₹16 lakh at a lean Kerala team's rate, in line with the published prices.
+A worked example: for five users on Zoho's Standard edition with a simple pipeline, Tech Magify's published first-year budget is ₹88,000 to ₹1.18 lakh, made up of ₹48,000 of licences and ₹40,000 to ₹70,000 of implementation. For a from-scratch build, our custom software cost guide models a CRM at 4 to 8 person-months, ₹4 lakh to ₹16 lakh at a lean Kerala team's rate, in line with the published prices.
 
-Three costs hide in every route: cleaning the old data, connecting the lead sources and training. Licences also grow with every hire, and WhatsApp messages carry Meta's charges whichever CRM sends them; our WhatsApp CRM guide [explains the rates](/blog/whatsapp-crm-guide#how-does-whatsapp-business-api-pricing-work-in-2026).
+**Three routes.** A SaaS CRM such as Zoho or HubSpot, set up by you or by a partner, suits a standard pipeline and a small team, and often costs them less: the five-user example above comes to ₹88,000 to ₹1.18 lakh in its first year. A CRM on Xale suits a process with stages of its own, many users, or heavy WhatsApp and portal work. We configure and extend a platform that already exists, so Week 2 starts with the pipeline, roles and reports in place; you pay one fee, or take it as a subscription on one of Xale's own plans, which are priced per workspace, with every feature included and no per-user licence, and our price list gives 6 to 12 weeks to a first working version. A from-scratch CRM is what other builders sell. We don't, because the pipeline, roles, automations and reports it would write first are already on the platform.
+
+Three costs hide in every route: cleaning the old data, connecting the lead sources and training. Per-user licences also grow with every hire, where a one fee stays put and a per-workspace plan doesn't add a charge for each seat inside the plan. And WhatsApp messages carry Meta's charges whichever CRM sends them; our WhatsApp CRM guide [explains the rates](/blog/whatsapp-crm-guide#how-does-whatsapp-business-api-pricing-work-in-2026).
 
 ## Why do rollouts fail?
 
@@ -99,7 +105,7 @@ The biggest CRM implementation challenges are people and data, not software. xal
 5. **Managers still ask on WhatsApp.** When the weekly review runs from the CRM, the team keeps it current.
 6. **Follow-up stays optional.** In our experience running ads across industries, most leads that go cold were never properly followed up (our account, not a measured statistic; see [lead problem or follow-up problem?](/blog/convert-enquiries-into-admissions#is-it-a-lead-problem-or-a-follow-up-problem)). A CRM must put the next follow-up in front of someone.
 
-A rollout can also go well. [Skymark Education](/case-studies/skymark-education), a study abroad consultancy, first ran on a CRM our team built for it, which then evolved into Xale, as our team reports.
+A rollout can also go well. Our team built a CRM for [Skymark Education](/case-studies/skymark-education), a study abroad consultancy (reported by our team). Building it for a large consultancy gave us the research, the product thinking and the automation know-how that later helped us build a bigger product, Xale. Skymark moved onto Xale in March 2026, as [xale.in's story of the move](https://www.xale.in/customers/skymark-education) tells it.
 
 ## What goes on the go-live checklist?
 
@@ -135,11 +141,11 @@ The first three rows are the adoption signals in xale.in's migration plan; the l
 
 ### How long does CRM implementation take?
 
-For a small team on a SaaS CRM, published timelines from firms that implement Zoho run from one or two weeks for a simple set-up to four to fourteen weeks with migration and integrations; a custom CRM's first version takes 8 to 16 weeks. Add 30 days of usage review after go-live.
+For a small team on a SaaS CRM, published timelines from firms that implement Zoho run from one or two weeks for a simple set-up to four to fourteen weeks with migration and integrations; a from-scratch CRM's first version takes 8 to 16 weeks. On Xale, our price list gives 6 to 12 weeks to a first working CRM, and 10 to 16 with a WhatsApp inbox. Add 30 days of usage review after go-live.
 
 ### What does CRM implementation cost in India?
 
-Three parts: the licences (Zoho CRM lists ₹800 to ₹2,600 a user a month, billed yearly, before GST), the implementation (published Zoho partner fees run from about ₹15,000 for a small set-up to ₹5 lakh, and more for complex rollouts) and support afterwards (published retainers of ₹10,000 to ₹50,000 a month). A custom build swaps the licences for a one-time cost, ₹3 lakh to ₹16 lakh in published ranges, plus hosting and upkeep. All read on 8 October 2026.
+Three parts: the licences (Zoho CRM lists ₹800 to ₹2,600 a user a month, billed yearly, before GST), the implementation (published Zoho partner fees run from about ₹15,000 for a small set-up to ₹5 lakh, and more for complex rollouts) and support afterwards (published retainers of ₹10,000 to ₹50,000 a month). A from-scratch build swaps the licences for a one-time cost, ₹3 lakh to ₹16 lakh in published ranges, plus hosting and upkeep. All read on 8 October 2026.
 
 ### Why do CRM implementations fail?
 
@@ -147,4 +153,8 @@ Mostly on data and habits rather than software: nobody inside owns the rollout, 
 
 ## Plan the rollout before you buy
 
-Write down your stages, your lead sources and who will own the CRM before you choose one; that page shapes the timeline and the cost more than the software does. If you'd like a second opinion, [talk through your CRM or ERP rollout with Althameem Ali](/people/althameem-ali#topic-crm-erp), our co-founder, in a one-hour consultation, after which you get a written action plan within 24 hours. Study abroad and admissions teams can also start from [xale.in's migration plan](https://www.xale.in/blog/move-consultancy-from-excel-to-crm).
+Write down your stages, your lead sources and who will own the CRM before you choose one; that page shapes the timeline and the cost more than the software does. Study abroad and admissions teams should start on xale.in: its migration plan, linked above, is written for them, and Xale is sold to them directly, with [an Education template](https://www.xale.in/industries/education) for schools and institutes. For any other business, [talk through your CRM or ERP rollout with Althameem Ali](/people/althameem-ali#topic-crm-erp), our co-founder, in a one-hour consultation, after which you get a written action plan within 24 hours, or read [how the platform works and what we build on it](/case-studies/xale#built-on-xale).
+
+## Changelog
+
+- 2026-10-12: Our own route is now in the cost table: a CRM configured and extended on Xale, paid as one fee (from ₹2 lakh, or from ₹5 lakh with a WhatsApp inbox) or as a subscription on one of Xale's own plans, which are priced per workspace, with enterprise custom deployment and enterprise pricing on request. The route this post called a custom build is named as what it is, a from-scratch build that other builders sell. Skymark's CRM history reads as our team reports it: we built Skymark a CRM, what we learned building it later helped us build Xale, and Skymark moved onto Xale in March 2026, as xale.in's story of the move tells it. Xale's figures now read as xale.in publishes them today (its fact sheet, read 12 October 2026): 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Platform figures, September 2026). The older user and lead totals are gone, because xale.in no longer publishes them. The description no longer carries a lead total. The disclosure links our CRM page as custom CRMs again, and still says we set teams up on Xale. Our row's time to go live is now the figure on our price list, 6 to 12 weeks to a first working version and 10 to 16 with a WhatsApp inbox, where it said only "Weeks"; the plan section and the timing answer give the same figure, and the three-routes paragraph is in this guide's own words, around its five-user example. On 13 October the per-user subscription figure this update first carried was withdrawn, and the line on hidden costs no longer counts a per-user price of ours: the subscription is now described as Xale's own per-workspace plans, as Xale's pricing page lists them, with no figure printed. Skymark's history took the wording above the same day.

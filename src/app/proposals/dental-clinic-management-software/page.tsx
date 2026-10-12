@@ -1,7 +1,8 @@
 /**
  * /proposals/dental-clinic-management-software: Odanta, the dental clinic
  * software proposal (11 Oct 2026; docs/research/dental-2026-10-11/plan.md
- * §5, the build manifest §6.B). An open proposal, a ready design offered to
+ * §5, the build manifest §6.B). An open proposal, a ready product on the
+ * Xale platform (reported by our team; no clinic runs it yet) offered to
  * any clinic and priced "from" by src/content/prices.ts, rendered by
  * ../_components/OpenProposalPage.tsx from its content file
  * (src/content/proposals/dental-clinic-management-software.ts).

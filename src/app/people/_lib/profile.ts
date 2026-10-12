@@ -54,6 +54,7 @@ import "server-only";
 import { authors, site, type Author, type AuthorKey } from "@/content/site";
 import { caseStudyPath, getCaseStudy, type CaseStudy, type CaseStudySlug } from "@/content/case-studies";
 import { brandStudies, type BrandStudy } from "@/content/brand-studies";
+import { caseOriginLabel } from "@/components/case-studies/kind-label";
 import { consultContactLine } from "@/components/consult/contact-line";
 import { getAllPosts } from "@/lib/blog";
 import { brandStudyIndexable, caseStudyIndexable } from "@/lib/gates";
@@ -65,6 +66,12 @@ import type { BlogCategory, BlogPost, FAQ } from "@/content/types";
  * last described change (ProfilePage.dateModified). If R moves, move this.
  */
 const RELEASE_DAY = "2026-10-09";
+
+/**
+ * The Xale platform release's deploy day (docs/research/xale-platform-2026-10-12/plan.md): Thameem's page changed
+ * with it (the Zoho, Odoo or Tally answer), so it is that page's last described change. If the deploy moves, move this.
+ */
+const XALE_PLATFORM_DAY = "2026-10-12";
 
 /** Office line for the fact block (prose: "Calicut (Kozhikode)") */
 const OFFICE_SHORT = `HiLITE Business Park, ${site.address.city} (${site.address.locality})`;
@@ -202,7 +209,8 @@ function searchWork(): WorkItem[] {
       key: c.slug,
       href: caseStudyPath(c.slug),
       name: c.name,
-      label: c.kind === "Client" ? "Client work" : "From the house of Marketlube",
+      // Xale: "Built by the team behind Marketlube"; ReelsBuddy: "From the house of Marketlube" (kind-label.ts)
+      label: caseOriginLabel(c),
       line: c.oneLiner,
       rows: [
         // verified first: a dated screenshot of a real Google search, with where and when
@@ -282,7 +290,7 @@ function campaignWork(): WorkItem[] {
 const COPY: Partial<Record<AuthorKey, PersonCopy>> = {
   "althameem-ali": {
     shipped: "2026-09-30",
-    modified: RELEASE_DAY,
+    modified: XALE_PLATFORM_DAY,
     variants: [
       {
         needs: ["rankingProof", "aiProof"],
@@ -322,7 +330,7 @@ const COPY: Partial<Record<AuthorKey, PersonCopy>> = {
     ],
     topics: {
       heading: "What does Thameem consult on?",
-      intro: "Six areas, each with work of ours behind it. Where the proof is our own product, the line says so.",
+      intro: "Six areas, each with work of ours behind it. Where the proof is a product our team built, the line says so.",
       items: [
         {
           title: "Making your business systematic",
@@ -340,7 +348,7 @@ const COPY: Partial<Record<AuthorKey, PersonCopy>> = {
           title: "AI in your business",
           body: "As an AI consultant for small businesses, Thameem starts with the work your team repeats every day and asks where AI saves real hours: answers from your own data, routine messages and reports drafted for a person to check, and steps your team no longer has to copy by hand. What needs a person's judgement stays with a person.",
           proof:
-            "Marketlube's work, on our own products: Xale AI, which answers by chat or a live voice call in Malayalam or English from a team's own CRM data, as xale.in describes it.",
+            "Marketlube's work, on a product our team built: Xale AI, which answers by chat or a live voice call in Malayalam or English from a team's own CRM data, as xale.in describes it.",
           proofLink: { text: "Xale AI", href: "https://www.xale.in/ai-crm" },
           links: [
             { text: "AI automation", href: "/services/ai-automation" },
@@ -400,7 +408,7 @@ const COPY: Partial<Record<AuthorKey, PersonCopy>> = {
     work: {
       heading: "Search, AI and systems work at Marketlube.",
       intro:
-        "These are Marketlube projects, delivered by the team he co-founded, and the results belong to the work, not to one person. Rankings carry the labels our case studies use: a row seen on Google has a dated screenshot of our own search in its case study (and names the place where the screenshot shows it), a checked row is our own dated search check, and a row reported by our team is neither. Rankings move daily. Xale AI is shown as xale.in describes it, on our own product.",
+        "These are Marketlube projects, delivered by the team he co-founded, and the results belong to the work, not to one person. Rankings carry the labels our case studies use: a row seen on Google has a dated screenshot of our own search in its case study (and names the place where the screenshot shows it), a checked row is our own dated search check, and a row reported by our team is neither. Rankings move daily. Xale AI is shown as xale.in describes it, on a product our team built.",
       items: searchWork,
     },
     leadCategories: ["seo-and-ai-search", "crm-and-automation", "websites-and-ecommerce"],
@@ -423,10 +431,14 @@ const COPY: Partial<Record<AuthorKey, PersonCopy>> = {
           answer:
             "Marketlube can, from CRMs and ERPs to websites and AI automation, or your own team can. The plan works either way.",
         },
+        // Xale platform release (12 Oct 2026, narrative.md 3.13): we set you up on Xale, the founder's report, so it
+        // carries "reported by our team" (the page's first claim only our team can vouch for); the link is to the page
+        // of xale.in that says what the platform is (in xale-urls.txt)
         {
           question: "Can you help with Zoho, Odoo or Tally?",
           answer:
-            "We advise on the choice and on what to fix before you switch, and we build custom systems. We don't sell or implement Zoho, Odoo or Tally ourselves.",
+            "We advise on the choice and on what to fix before you switch. We set you up on Xale (reported by our team) and build what Xale doesn't cover. We don't sell or implement Zoho, Odoo or Tally ourselves.",
+          link: { text: "Xale", href: "https://www.xale.in/platform" },
         },
         FAQ_WHERE,
         FAQ_GULF,

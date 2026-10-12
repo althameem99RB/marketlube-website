@@ -175,7 +175,7 @@ Here is how a progress bill could be laid out. It is a made-up example with samp
 - **The midday window (an add-on):** each Gulf country's window by season on the site calendar, with a water and rest log.
 - **Worker records and live view (core):** each worker's iqama and bank details sit behind HR roles. On Saudi projects, the client's live view stays off until your lawyer confirms it.
 
-No construction company runs Lintora yet: the design, the scope and the price are ready.
+No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.
 
 ## Common questions
 

@@ -1,6 +1,7 @@
 /**
  * Tailora, the pet care business software proposal (11 October 2026): an
- * open proposal, a ready design offered to any vet clinic, grooming salon,
+ * open proposal, a ready product on the Xale platform (reported by our team;
+ * no pet business runs it yet), offered to any vet clinic, grooming salon,
  * boarding and daycare centre or pet shop, priced "from" by
  * src/content/prices.ts ids. Plan: docs/research/pets-2026-10-11/plan.md
  * (the copy, the facts and their sources); the sample day and its sums are
@@ -10,9 +11,10 @@
  * proposal-family lint measures what it shares with Odanta and SafarDesk).
  *
  * Calls made in this copy:
- * - Honesty first: no pet business runs Tailora yet. The page sells a build
- *   on a ready design, scope and price, never a product with users, results
- *   or ratings. The screens, the tour and the day are made-up data.
+ * - Honesty first: no pet business runs Tailora yet. The page sells the Xale
+ *   platform set up for a pet business, with its scope and price, never a
+ *   product with users, results or ratings. The screens, the tour and the
+ *   day are made-up data.
  * - The name (plan §1, decision W1): the brief's name, Wagly, is taken by pet
  *   software (wagly.in, an App Store pet health record app, a Google Play
  *   daycare app) and a registered US mark for pet boarding and grooming, so
@@ -73,6 +75,31 @@
  *   Nothing that waits on the founder is printed: no line on what protects
  *   the advance (PS15), no price-gap answer (PS19), no Gulf year-one totals
  *   (release 2), and the walk-through shows the design only (PS20).
+ * - Xale as the platform (12 Oct 2026; docs/research/xale-platform-2026-10-12/
+ *   plan.md 2.2, 2.3 and 4.8, narrative.md 3.6 and section 6, links.md). No
+ *   title, H1, description, anchor, price or screen changed. Tailora is a
+ *   ready product on the Xale platform, "reported by our team" on its first
+ *   use (the line under the H1) and again in section E, the AI proof and the
+ *   first question. The platform exists and runs today, as xale.in describes
+ *   it; Tailora's own modules are configured and added for each business in
+ *   the weeks to go-live; no pet business runs it yet. No sentence says that
+ *   only a design exists, and none says a module of Tailora's runs anywhere.
+ *   Section E's left column is what the platform already has (xale.in's
+ *   words, or the Xale case study's), and its right column is Tailora's own
+ *   modules and what a build adds on top; ReelsBuddy's ERP is our team's
+ *   other work, never the platform, so it backs two lines on the right.
+ *   Ownership (rule 7): no source-code promise; the business's data and
+ *   configuration are its own, in a workspace in its name. Two ways to pay:
+ *   one sentence under the price, no figure. Links to xale.in: three, one
+ *   per target, each in section E's "Check it" line.
+ * - Hosting (the founder, 13 Oct 2026): the Xale platform is hosted on Amazon
+ *   Web Services (AWS), "reported by our team", in the hosting card, which
+ *   names no region and no city and promises no uptime. That a workspace is
+ *   kept apart, and that Xale's team comes into it only for support, are
+ *   xale.in/platform's words (read 13 Oct 2026). Hosting inside a country is
+ *   our promise for a build, never a place that exists today: "arranged for
+ *   your build and confirmed in your quote, in writing, before you sign",
+ *   and "We have set up none yet". The country table's cells say the same.
  */
 import { REVIEW_ON, getPrice, type Currency, type PriceId } from "@/content/prices";
 import { figureIn, fromIn, inrCode, marketsLine } from "@/lib/price";
@@ -143,17 +170,20 @@ const XALE_TELECALLER =
 const XALE_AI = "Xale AI, the assistant inside Xale CRM, answers by chat or on a live voice call, as xale.in describes it.";
 
 /**
- * Where a buyer can check what section E says our team built, labelled as Odanta's page labels them: the two case
- * studies, the ERP page (whose words the invoicing line is), xale.in's page on its assistant, and, for the voice
- * agent, xale.in's home page and our AI page, which quotes xale.in on it and links xale.in's own page for it (that
- * page's address holds a word this file prints only inside the approved sentences, so the address is not written here)
+ * Where a buyer can check what section E says, labelled as Odanta's page labels them: the two case studies, and
+ * xale.in's own pages on the platform, on its assistant and on its voice agent (links.md, the Products row: three
+ * links to xale.in on the page, one per target). The voice agent's page has an address that holds a word this file
+ * prints only inside the approved sentences: the test names that one address as the exception, and its label here
+ * does not carry the word. Our AI page stays beside it
  */
 const CHECK = {
   xale: { label: "Xale case study", href: "/case-studies/xale" },
   reelsbuddy: { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" },
-  erpPage: { label: "ERP development", href: "/services/erp-development" },
+  platform: { label: "the Xale platform", href: "https://www.xale.in/platform" },
+  // the story's home on our own site (xale-platform plan 4.1 and 9.3: each page that names Xale as its base links it once)
+  chapter: { label: "the platform's chapter in the Xale case study", href: "/case-studies/xale#built-on-xale" },
   xaleAi: { label: "xale.in/ai-crm", href: "https://www.xale.in/ai-crm" },
-  xaleHome: { label: "xale.in", href: "https://www.xale.in" },
+  xaleVoice: { label: "Xale's page on its voice agent", href: "https://www.xale.in/ai-telecaller" },
   aiPage: { label: "AI automation", href: "/services/ai-automation" },
 } as const;
 
@@ -175,7 +205,9 @@ export const proposal: Proposal = {
   subtitle:
     "Bookings, pet records, vaccines, grooming, boarding stays, bills, stock and a pet parent app, with reminders and an AI assistant and receptionist, for India and the Gulf",
   kicker: "Proposal · Custom pet care business software",
-  honesty: "No pet business runs Tailora yet. This is the system we would build for yours: the design, the scope and the price are ready.",
+  // The first sentence is the status line, unchanged; the second says what Tailora is, with the label on this first
+  // use of the platform claim (the Xale platform release)
+  honesty: "No pet business runs Tailora yet. It is a ready product on the Xale platform (reported by our team), set up for your business.",
   preparedFor: "Vet clinics, grooming salons, boarding and daycare centres and pet shops in India and the Gulf",
   preparedBy: "Althameem Ali, co-founder, Marketlube",
   date: "11 October 2026",
@@ -233,11 +265,11 @@ export const proposal: Proposal = {
     { label: "Go-live", value: "Within 6 weeks; a first working draft in about 7 to 10 days" },
     { label: "Care and hosting", value: `From ${fromIn("pets-care", "INR")}, from month 4` },
     { label: "AI", value: `Assistant from ${fromIn("ai-assistant", "INR")} · receptionist from ${fromIn("ai-voice", "INR")}` },
-    { label: "Status", value: "A ready design and scope. No pet business runs it yet" },
+    { label: "Status", value: "A ready product on the Xale platform. No pet business runs it yet" },
   ],
 
   summary: [
-    "Tailora is pet care management software, one system for the whole business: vet visits and records, vaccines, grooming, boarding and daycare, bills, stock and the shop counter, a pet parent app, and reminders that run as rules. An AI assistant and an AI phone receptionist can be added. We build it for your business from a ready design. No pet business runs it yet: the design, the screens and the price are ready.",
+    "Tailora is pet care management software, one system for the whole business: vet visits and records, vaccines, grooming, boarding and daycare, bills, stock and the shop counter, a pet parent app, and reminders that run as rules. An AI assistant and an AI phone receptionist can be added. It is a ready product on the Xale platform, which runs today. Tailora's own modules are configured and added around your business before go-live, and no pet business runs it yet.",
     `Price: Tailora Core starts at ${fromIn("pets-core", "INR")} for an Indian business, three months of hosting included, and at ${orList(gulfParts("pets-core"))} in the Gulf. A draft you can click through arrives in about 7 to 10 days; the whole build is live inside 6 weeks. After the third month, hosting and care start at ${fromIn("pets-care", "INR")}. Half up front, half after your own staff have tested it.`,
     // "Who builds it" is section E now (`builder`), straight under section D. The hours are site.ts's ("Mo-Sa 09:30-18:30" IST)
     "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time. Pet businesses in Kozhikode, Kochi and across Kerala can meet us.",
@@ -293,66 +325,44 @@ export const proposal: Proposal = {
     },
   },
 
-  // Section E (plan 4.1.1 E, 4.2.2; strengths.md 2.1 and 3.3). Left: the parts of Tailora our team has built once, in
-  // the published words of the two case studies (ReelsBuddy's counts are its dashboard's, read 28 Sep 2026) and of
-  // xale.in (AG-P1; AG-P14 with AG-P15). A row whose words Odanta's page prints too is `reused` (the accounts line, the
-  // automation line and the two AI lines). The lead says whose software this is, as the consent register words it: Xale
-  // "built by the team behind Marketlube", ReelsBuddy "a Marketlube company" (the "Who builds it" paragraph that
-  // "In short" carried until this release said the same). Right: what we have never built. No ZAJEL line (this page
-  // has no ZAJEL card). Nothing on what protects the advance until PS15 is answered
+  // Section E (plan 4.1.1 E, 4.2.2), as the Xale platform release tells it (xale-platform plan 4.8; narrative 3.6).
+  // The lead is the deck's paragraph, then whose software Xale and ReelsBuddy's ERP are, as the consent register words
+  // it: Xale "built by the team behind Marketlube", ReelsBuddy "a Marketlube company". Left, "On the platform
+  // already": what the Xale platform brings to each part of Tailora, in xale.in's words (the workspace line:
+  // xale.in/platform, read 12 Oct 2026; AG-P1; AG-P14 with AG-P15) or the Xale case study's. Odanta's page prints the
+  // same sentences, so every row is `reused`. Right, "Set up and added for you": Tailora's own modules, and what a
+  // build adds on top of the platform. Nothing there is said to run today. ReelsBuddy's ERP is our team's other work,
+  // not the platform (its counts are its dashboard's, read 28 Sep 2026). No ZAJEL line (this page has no ZAJEL card).
+  // Nothing on what protects the advance until PS15 is answered
   builder: {
-    lead: "No pet business is our client, and Tailora is not built yet. What our team has built is other software: Xale CRM, made by Xale Private Limited and built by the team behind Marketlube, and the ERP that ReelsBuddy, a Marketlube company, runs on.",
+    lead: "Tailora is a ready product on the Xale platform (reported by our team): a pet business's bookings, boarding, grooming, reminders and pet records configured on the same workspaces, roles, automations and AI that run Xale CRM. That is why it goes live within 6 weeks. No pet business runs it yet. It rests on Xale CRM, made by Xale Private Limited and built by the team behind Marketlube. The same team built the ERP that ReelsBuddy, a Marketlube company, runs on.",
     builtBefore: [
       {
-        part: "Today's follow-ups, a list for each role",
-        built: "Xale CRM: each staff role has its own follow-ups. ReelsBuddy's ERP: leads and sales, with 5,408 leads handled on its dashboard on 28 September 2026.",
-        check: [CHECK.xale, CHECK.reelsbuddy],
-      },
-      {
-        part: "The grooming board, step by step",
-        built: "ReelsBuddy's ERP: the production board, where every sold video is a card that moves across stages. It held 423 cards on 28 September 2026.",
-        check: [CHECK.reelsbuddy],
-      },
-      {
-        part: "Bills, money and accounts",
-        built: "ReelsBuddy's ERP: accounts and auditing. The invoicing we have built so far runs in India.",
-        check: [CHECK.reelsbuddy, CHECK.erpPage],
+        part: "A workspace for your business alone",
+        built: "The Xale platform keeps each workspace to itself, with backups and exports, as xale.in describes it.",
+        check: [CHECK.platform],
         reused: true,
       },
-      {
-        part: "A login for each role",
-        built: "Xale CRM: five-level access per stage, branch and field. ReelsBuddy's ERP: staff roles and daily attendance.",
-        check: [CHECK.xale, CHECK.reelsbuddy],
-      },
-      {
-        part: "Reminders as rules, each with a run log",
-        built: "Xale CRM: 26 automation actions, retried and logged in plain English.",
-        check: [CHECK.xale],
-        reused: true,
-      },
-      {
-        part: "The pet parent app",
-        built: "Xale CRM: a student portal to follow each application. ReelsBuddy's ERP: one web app made for phones, which installs like an app.",
-        check: [CHECK.xale, CHECK.reelsbuddy],
-      },
+      { part: "Today's follow-ups, a list for each role", built: "Xale CRM: each staff role has its own follow-ups.", check: [CHECK.xale], reused: true },
+      { part: "A login for each role", built: "Xale CRM: five-level access per stage, branch and field.", check: [CHECK.xale], reused: true },
+      { part: "Reminders as rules, each with a run log", built: "Xale CRM: 26 automation actions, retried and logged in plain English.", check: [CHECK.xale], reused: true },
+      { part: "The pet parent app", built: "Xale CRM: a student portal to follow each application.", check: [CHECK.xale], reused: true },
       { part: "Ask Tailora, the AI assistant (an add-on)", built: XALE_AI, check: [CHECK.xaleAi], reused: true },
-      { part: "Tailora Voice, the AI receptionist (an add-on)", built: XALE_TELECALLER, check: [CHECK.xaleHome, CHECK.aiPage], reused: true },
+      { part: "Tailora Voice, the AI receptionist (an add-on)", built: XALE_TELECALLER, check: [CHECK.xaleVoice, CHECK.aiPage], reused: true },
     ],
     newForYou: [
-      "Tailora itself. Its base is not built yet: what exists is the design, the sample screens, the scope and the price.",
-      "Every pet care part: visit notes and the vaccine grid, the grooming board, the kennel map, the shop counter and stock by batch.",
-      "A link to a lab machine. It is quoted for your machine's make and model.",
-      "Arabic screens, and an Arabic voice.",
-      "Hosting inside the UAE, Saudi Arabia or another Gulf country.",
-      "An AI phone call that a rule starts. Xale's telecaller is a call a person starts with one student.",
+      "Tailora's own modules, shaped on the platform around your business: visit notes and the vaccine grid, the grooming board, the kennel map, bills, the shop counter and stock by batch. No pet business runs them yet, and none is our client.",
+      "The grooming board and the bills: our team built a board and billing like these once, in ReelsBuddy's ERP. Its production board, where every sold video is a card that moves across stages, held 423 cards on 28 September 2026. The invoicing we have built so far runs in India.",
+      "Added on top of the platform when your build needs them: a link to a lab machine (quoted for your machine's make and model), Arabic screens and an Arabic voice, and hosting inside the UAE, Saudi Arabia or another Gulf country.",
+      "An AI phone call that a rule starts, added on top for Tailora Voice. Xale's telecaller is a call a person starts with one student.",
     ],
     checks: [
       {
-        text: "Open xale.in, then read the Xale case study and the ReelsBuddy case study. ReelsBuddy's ERP is private: its case study shows screens from the live system with names blurred, and the system itself is not open to visitors.",
-        links: [CHECK.xaleHome, CHECK.xale, CHECK.reelsbuddy],
+        text: "Read the platform's chapter in the Xale case study, then the ReelsBuddy case study. ReelsBuddy's ERP is private: its case study shows screens from the live system with names blurred, and the system itself is not open to visitors.",
+        links: [CHECK.chapter, CHECK.reelsbuddy],
       },
       {
-        text: "Click through the sample screens on this page. They are a design with made-up data, not a running system.",
+        text: "Click through the sample screens on this page. They are samples with made-up data, not a pet business's live system.",
         links: [{ label: "sample screens", href: "#screens" }],
       },
       {
@@ -579,9 +589,11 @@ export const proposal: Proposal = {
       text: "Each country sets its own calling rules. Indian businesses tell their telecom provider about automated calls before Tailora Voice rings anyone (TRAI's rules of 18 September 2026). The UAE fixes the hours for marketing calls and messages, and Tailora Voice never makes those. In the other Gulf countries the AI parts wait for your adviser and phone provider; message reminders by WhatsApp, SMS and email work from the first day.",
       link: POSTS.vaccines,
     },
-    proof: ["Built by the team behind Xale CRM.", XALE_AI, XALE_TELECALLER],
+    // the register's line stays; the platform line beside it is the founder's report, so it carries the label
+    proof: ["Built by the team behind Xale CRM.", "On the Xale platform (reported by our team).", XALE_AI, XALE_TELECALLER],
     proofLink: { label: "See our AI work", href: "/services/ai-automation" },
-    gap: "Xale's telecaller is a call a person starts with one student. Tailora Voice's outgoing calls start from your rules, so we only describe them as calls to your own pet parents about their own pets' visits, reminders and bills, inside the hours you set.",
+    // the telecaller's sentence is the approved one, word for word; the platform sentence after it does not name it
+    gap: "Xale's telecaller is a call a person starts with one student. Tailora Voice's outgoing calls start from your rules, so we only describe them as calls to your own pet parents about their own pets' visits, reminders and bills, inside the hours you set. The two share one platform (reported by our team), and the rule-started call is added on top when you order it.",
   },
 
   roles: [
@@ -795,7 +807,9 @@ export const proposal: Proposal = {
     ],
   },
 
-  // rules.md §0 to §6 (seen 11 Oct 2026 as search extracts of official pages, unless the comment says otherwise)
+  // rules.md §0 to §6 (seen 11 Oct 2026 as search extracts of official pages, unless the comment says otherwise).
+  // "Where the data lives" (the founder, 13 Oct 2026): on the Xale platform, or inside the country once that is
+  // arranged for a build. No cell names a city or a data centre: we have set up no hosting inside a country yet
   markets: {
     title: "What changes by country",
     // plan 4.1.1 I, word for word: where we are, that no customer in these countries runs it, and whose reading this is
@@ -808,7 +822,7 @@ export const proposal: Proposal = {
         bill: "Vet treatment is GST-exempt; grooming, boarding, food and accessories carry the rates your accountant sets; our fee carries 18% GST",
         // Pet Shop Rules 2018 and Dog Breeding Rules 2017 (rules.md §1.1, §1.2); Kerala dog licences (rules.md §1.3)
         records: "Pet shops and breeders keep the records the 2018 and 2017 rules ask for; Kerala dog licences need a vet's rabies certificate",
-        data: "Mumbai",
+        data: "On the Xale platform; its location in writing on request",
         ai: "The assistant and incoming calls at launch; outgoing AI calls once you have declared automated calling to your telecom provider (TRAI)",
         post: POSTS.kerala,
       },
@@ -820,7 +834,7 @@ export const proposal: Proposal = {
         // clinics entering vaccines in the municipality's system is gone: its page (dm.gov.ae) could not be opened
         bill: "5% VAT, by our reading for vet care too",
         records: "Dubai: pets registered with the municipality, with an approved vaccine card; Abu Dhabi: registration through TAMM",
-        data: "Inside the UAE, as the safer default",
+        data: "Inside the UAE as the safer default, arranged for your build and confirmed in your quote",
         ai: "Assistant and calls on services hosted in the UAE; never marketing calls",
         post: POSTS.dubai,
       },
@@ -830,7 +844,7 @@ export const proposal: Proposal = {
         // ZATCA (rules.md §3); MEWA licences (rules.md §3)
         bill: "15% VAT; e-invoicing in the Saudi pack (quoted)",
         records: "Vets and clinics licensed by MEWA; microchip and rabies vaccine for travel",
-        data: "In the Kingdom",
+        data: "In the Kingdom, arranged for your build and confirmed in your quote",
         ai: "Waits for your adviser's go-ahead",
       },
       {
@@ -840,7 +854,7 @@ export const proposal: Proposal = {
         // so the cell says only that a licensing system exists (the portal's own summary) and that we check the steps
         bill: "No VAT",
         records: "Qatar has a licensing system for cats and dogs: we check its steps with you before we quote",
-        data: "Doha",
+        data: "In Qatar, arranged for your build and confirmed in your quote",
         ai: "Waits for your adviser's go-ahead",
       },
       {
@@ -850,7 +864,7 @@ export const proposal: Proposal = {
         // pet imports was found on 12 Oct 2026 (e.gov.kw lists no pet service), so the cell names no authority
         bill: "No VAT; bills in three decimals",
         records: "Pet rules not confirmed at an official source yet: we check them with you before we quote",
-        data: "A nearby region you agree to",
+        data: "On the Xale platform, with your agreement",
         ai: "Waits for your adviser's go-ahead",
       },
       {
@@ -858,7 +872,7 @@ export const proposal: Proposal = {
         currency: "OMR",
         bill: "Bills in three decimals; VAT as your accountant sets it",
         records: "Pet rules not researched yet: we check them with you before we quote",
-        data: "A nearby region you agree to",
+        data: "On the Xale platform, with your agreement",
         ai: "Waits for your adviser's go-ahead",
       },
       {
@@ -884,7 +898,9 @@ export const proposal: Proposal = {
     },
     {
       title: "Hosted where it should be",
-      body: "Indian businesses on servers in Mumbai; UAE businesses inside the UAE, the safer choice; Saudi businesses inside the Kingdom; Qatar in Doha; Kuwait, Oman and Bahrain in a nearby region you agree to, or a data centre in your country.",
+      // the founder, 13 Oct 2026: the host by name with its label (no region, no city, no promise of uptime), xale.in's
+      // words on the workspace and on Xale's team, then our promise for hosting inside a country
+      body: "Tailora runs on the Xale platform, hosted on Amazon Web Services (AWS) (reported by our team). Your workspace is kept apart from every other, and Xale's team helps inside your workspace when you ask for onboarding or support, as xale.in describes it. Hosting inside a Gulf country is arranged for your build and confirmed in your quote, in writing, before you sign. We have set up none yet.",
     },
     {
       title: "Backups every day",
@@ -896,7 +912,7 @@ export const proposal: Proposal = {
     },
     {
       title: "Your data stays yours",
-      body: "Download any list as a spreadsheet whenever you want. The source code comes to you on request once the build is fully paid.",
+      body: "Everything in Tailora is customisable: fields, pipelines, roles, modules, automations and reports. Your data and your configuration are yours, exportable any time, in a workspace in your business's name.",
     },
   ],
 
@@ -914,6 +930,8 @@ export const proposal: Proposal = {
     ],
   },
 
+  // The review of 12 Oct 2026: the ERP page is linked here, beside the sentence that names ERPs. The page's only link
+  // to it was section E's "Check it" line for the ReelsBuddy accounts row, which the Xale platform release removed
   otherSoftware: {
     title: "We build other software too",
     body: "Pet businesses often need more than one system. We also make booking websites, online shops for food and accessories, enquiry CRMs, apps, and ERPs for groups with several branches.",
@@ -922,6 +940,7 @@ export const proposal: Proposal = {
       { label: "App development", href: "/services/app-development" },
       { label: "Ecommerce development", href: "/services/ecommerce-development" },
       { label: "CRM development", href: "/services/crm-development" },
+      { label: "ERP development", href: "/services/erp-development" },
       { label: "AI automation", href: "/services/ai-automation" },
       { label: "Odanta, our proposal for dental clinics", href: "/proposals/dental-clinic-management-software" },
       { label: "Lintora, our proposal for construction companies", href: "/proposals/construction-erp-software" },
@@ -984,7 +1003,8 @@ export const proposal: Proposal = {
       label: `Tailora Voice with all five pet care flows (incoming calls, ${FURTHER_FLOWS})`,
       ids: ["ai-voice", "pets-voice-flow", "pets-voice-flow", "pets-voice-flow", "pets-voice-flow"],
     },
-    why: "The design, the screens and the scope are ready, so you pay for building Tailora around your business, not for designing it from nothing.",
+    // the second sentence is the founder's two ways to pay (12 Oct 2026): a product's subscription is quoted, so no figure
+    why: "The platform under Tailora is built, and its design and scope are fixed, so your price pays for shaping it around your business. One fee as priced here, or as a subscription, quoted on request.",
     includes: { text: "Tailora Core includes every core part in the coverage table, for one branch.", link: { label: "the coverage table", href: "#coverage" } },
     gulfPack: "In the Gulf, your country's pack is quoted on top: Arabic and English bills, VAT, hosting in your country where it is needed, and e-invoicing in Saudi Arabia.",
     gulfCare: "once a shared server runs in your country; quoted until then",
@@ -1002,7 +1022,7 @@ export const proposal: Proposal = {
       name: "Tailora Voice, the AI receptionist: first call flow",
       detail: "Its first job, usually taking incoming calls, in English or Malayalam on your existing number, followed by a month of trial calls",
       price: "ai-voice",
-      note: "In India, outgoing calls wait for your declaration to your telecom provider. We have not built an Arabic voice before, so one would be trialled on your own calls before going live.",
+      note: "In India, outgoing calls wait for your declaration to your telecom provider. An Arabic voice would be our first: it is added when a build needs one and trialled on your own calls before going live.",
     },
     {
       name: "Each further call flow",
@@ -1086,7 +1106,7 @@ export const proposal: Proposal = {
     "Payment: 50% advance to start, and 50% on completion and testing approval. The same split applies to every add-on.",
     `These prices hold until our next price review on ${REVIEWED}; the figure in your signed quote is the one that holds.`,
     "Anything new you ask for once the plan is signed off gets its own quote first.",
-    "Every record belongs to the business. Ask for the source code once the last payment is made, and it is yours.",
+    "Every record and every setting belongs to the business: your data and your configuration, in a workspace in the business's name, to export whenever you like.",
     "Care, from the fourth month, pays for the server, the daily backups, security patches and bug fixes; new work is priced on its own.",
     "Message, call, AI and gateway charges pass through at what the providers bill, under your own accounts.",
     "Your accountant sets the tax on each service and product, and your adviser confirms the consent wording, before go-live. Nothing on this page is legal or tax advice.",
@@ -1097,7 +1117,9 @@ export const proposal: Proposal = {
   faqs: [
     {
       q: "Is Tailora a ready product?",
-      a: "Not yet. No pet business uses it today. What exists is the design, the screens on this page, a fixed scope and a price. We shape it around your services, staff, rooms and kennels; a working draft reaches you in about 7 to 10 days, and the second half is due only when your team has tried it and signed off.",
+      // The review of 12 Oct 2026: the answer opens as the line under the H1 does (a ready product on the Xale platform,
+      // reported by our team), not "Its platform is.", and still says in its second sentence that no one runs it yet
+      a: "Yes, as a product on the Xale platform (reported by our team): the platform is live today, and Tailora's own modules are configured and added for your business before go-live. No pet business uses it yet. What is live is Xale: its workspaces, roles, automations, reports and AI, as xale.in describes them. Tailora's modules are shaped around your services, staff, rooms and kennels, and go-live is inside 6 weeks. A working draft reaches you in about 7 to 10 days, and the second half is due only when your team has tried it and signed off.",
     },
     {
       q: "Can one system run a vet clinic, a grooming salon, boarding and a shop together?",
@@ -1141,7 +1163,7 @@ export const proposal: Proposal = {
     },
     {
       q: "Who owns the data and the code?",
-      a: "The business does. Any record can be downloaded as a spreadsheet whenever you like, and the source code is yours to ask for once the last payment is made.",
+      a: "The business owns its data and its configuration, in a workspace in its own name, and any record can be downloaded as a spreadsheet whenever you like. Fields, pipelines, roles, modules, automations and reports can all be customised. The platform under Tailora is Xale, made by Xale Private Limited.",
     },
     // plan 4.1.1 G: support hours as site.ts has them ("Mo-Sa 09:30-18:30" IST; the UAE and Oman are 1.5 hours behind
     // India, the other four Gulf states 2.5), and the Sunday gap said plainly, as Odanta's page says it
@@ -1159,8 +1181,8 @@ export const proposal: Proposal = {
     // plan 4.1.1 E: one line, and a link to section E, which says it in full
     {
       q: "Why trust a team with no pet business client yet?",
-      a: "Judge us on software our team has already built and runs, and on your own first draft, which you try before the second half is due.",
-      link: { label: "Who builds it: built before, and new for you", href: "#builder" },
+      a: "Judge us on the platform Tailora is made on, which is live today, and on your own first draft, which you try before the second half is due.",
+      link: { label: "Who builds it: on the platform already, and added for you", href: "#builder" },
     },
   ],
 

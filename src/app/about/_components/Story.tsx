@@ -7,14 +7,20 @@
  * of the story fold under one "Read the full story" row (native <details>,
  * still in the HTML). From sm up the fold is always open and its row is
  * hidden, so tablet/desktop read exactly as before.
+ * `links` (the Xale platform release, 12 Oct 2026): each link sits on the
+ * first paragraph that holds its words (the story's line on Xale links
+ * xale.in, in a new tab); the lead statement stays plain.
  */
 import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";
+import { MultiLinkedText } from "@/components/ui/LinkedText";
 import { OwnNumbers } from "@/components/sections/places/OwnNumbers";
 import { PhotoTile } from "@/components/sections/places/PhotoTile";
 import type { Photo } from "@/components/sections/places/markets";
 import { onamPhotos } from "@/content/films";
 import { site } from "@/content/site";
+import type { InlineLink } from "@/content/types";
+import { linksByParagraph } from "@/lib/linked-text";
 import { HIDE_ROW_FROM_SM } from "./fold";
 
 // The whole team at Onam 2026 (founder's photos, 7 Oct 2026: "use real image there")
@@ -25,8 +31,10 @@ const TEAM: Photo = {
   pos: "50% 55%",
 };
 
-export function Story({ paragraphs }: { paragraphs: string[] }) {
+export function Story({ paragraphs, links }: { paragraphs: string[]; links?: readonly InlineLink[] }) {
   const [lead = site.description, ...rest] = paragraphs.filter((p) => p.trim());
+  // the build fails if no paragraph under the lead holds a link's words
+  const restLinks = linksByParagraph(rest, links ?? []);
 
   return (
     <section id="story" className="container-x section-y">
@@ -62,7 +70,7 @@ export function Story({ paragraphs }: { paragraphs: string[] }) {
               <div className="lg:col-span-6">
                 {rest.map((p, i) => (
                   <p key={i} className="mb-5 max-w-[60ch] leading-relaxed text-fg-2 last:mb-0">
-                    {p}
+                    <MultiLinkedText text={p} links={restLinks[i]} />
                   </p>
                 ))}
               </div>

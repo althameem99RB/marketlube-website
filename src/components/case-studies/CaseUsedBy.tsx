@@ -24,6 +24,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/content/case-studies";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
+import { XALE_REL, isXaleHref } from "@/lib/xale-links";
 import { InView } from "./InView";
 import s from "./case.module.css";
 
@@ -213,7 +214,9 @@ export function CaseUsedBy({ cs, orgs }: { cs: CaseStudy; orgs: NonNullable<Case
                   <a
                     href={o.href}
                     target="_blank"
-                    rel="nofollow noopener noreferrer"
+                    // an organisation's own site: nofollow, as ever. A xale.in page (its customer story) is
+                    // followed and keeps the referrer, like every Xale link (src/lib/xale-links.ts)
+                    rel={isXaleHref(o.href) ? XALE_REL : "nofollow noopener noreferrer"}
                     className="block min-h-11 transition-opacity duration-150 hover:opacity-70"
                   >
                     {body}

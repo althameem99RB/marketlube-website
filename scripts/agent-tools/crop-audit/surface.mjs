@@ -6,7 +6,7 @@ export function surface(x) {
   if (x.page === 'home') {
     if (d.includes('data-wall-plane')) return 'home wall (hero)';
     if (/^Selected work/.test(s)) return 'home: selected work rail';
-    if (/house of Marketlube/.test(s)) return 'home: case studies + stores (ProofStory)';
+    if (/house of Marketlube|Built by our team/.test(s)) return 'home: case studies + stores (ProofStory)';
     if (/Sixteen disciplines/.test(s)) return 'home: services bento';
     if (/Fluent in your industry/.test(s)) return 'home: industries proof';
     if (/Five steps/.test(s)) return 'home: process story';

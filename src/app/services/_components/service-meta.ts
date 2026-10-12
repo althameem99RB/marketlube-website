@@ -222,10 +222,13 @@ export const ENGAGE: {
     body: "An ongoing, written monthly scope for work that compounds. A flat fee, never a percentage of ad spend, with numbers every week.",
     bestFor: ["performance-marketing", "social-media-marketing", "seo"],
   },
+  // Xale platform release (12 Oct 2026; plan.md rule 7): it read "Every source file, account and line of code is yours
+  // at handover", a promise of code that a system on Xale cannot keep (the platform is Xale Private Limited's). A brand
+  // or a website is still handed over whole; a system sits in a workspace in the client's name
   {
     name: "Project",
     cadence: "Fixed scope",
-    body: "A fixed scope, quote and milestones for things that ship once and last. Every source file, account and line of code is yours at handover.",
+    body: "A fixed scope, quote and milestones for things that ship once and last. A brand or a website is yours at handover, with its files and code. A system we build on Xale (reported by our team) sits in a workspace in your company's name, with your data and your configuration yours to export.",
     bestFor: ["branding", "web-development", "crm-development"],
   },
   {

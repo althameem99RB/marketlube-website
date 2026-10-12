@@ -3,6 +3,7 @@ title: "SEO for Educational Institutions: Lessons From Clarix"
 description: "SEO for educational institutions: the pages, structured data and local listings that win course searches, and how Clarix reached #2 on Google in Kerala."
 date: "2026-10-07"
 updated: "2026-10-11" # RELEASE_DAY (push 24b): a course-page SEO consultation with Althameem Ali linked from the close
+# 12 Oct 2026 (Xale platform release): xale.in linked in the line on how its site is built, and the count of its pages taken out (a link and a one-line correction: no date change, CONTENT-AUTHORING §6)
 category: "seo-and-ai-search"
 tags: ["seo", "education", "colleges", "schools", "structured-data", "kerala"]
 keyword: "seo for educational institutions"
@@ -83,7 +84,7 @@ Here is what the [Clarix case study](/case-studies/clarix) records, with its lab
 
 In all, ten Clarix guides were in the top ten of that 28 September check. Signed-in results differ by person, place and day, and rankings move daily, so read the table as a dated record, not a promise.
 
-What carries over to any education site: the page grid follows what families type, not the org chart; every page answers its question with facts a parent can act on; the people who know the answers can publish without a developer; and every page ends in one enquiry path. [Xale](/case-studies/xale), the CRM built by the team behind Marketlube, uses the same pattern for software buyers: on 28 September 2026 xale.in had 161 URLs, including 26 city and country pages and 59 guides.
+What carries over to any education site: the page grid follows what families type, not the org chart; every page answers its question with facts a parent can act on; the people who know the answers can publish without a developer; and every page ends in one enquiry path. [Xale](/case-studies/xale), the CRM built by the team behind Marketlube, uses the same pattern for software buyers: [xale.in](https://www.xale.in) is built around the questions a team asks before it chooses a CRM, and each page answers one of them.
 
 One caution: Clarix is a college-guidance brand, so a large grid suits it. A single college should scale the idea down to one strong page per course, per campus and per question its counsellors hear every day.
 

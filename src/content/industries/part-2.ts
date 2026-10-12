@@ -42,7 +42,10 @@ export const industriesPart2: Industry[] = [
       { title: "Bridal and collection films", body: "Macro films of stonework and filigree, bride-and-family stories and 9:16 reels, lit so a 22-karat necklace looks as good on a phone as it does under showroom lights.", service: "video-production" },
       { title: "Instagram that feels like a showroom", body: "Collection drops, styling reels, gold-rate posts and creator try-ons on a calendar that follows the wedding season rather than a posting quota.", service: "social-media-marketing" },
       { title: "A brand beyond 916", body: "Positioning, naming and identity for showrooms and signature collections: the story that justifies your making charges before a customer asks for a discount.", service: "branding" },
-      { title: "WhatsApp viewing appointments", body: "Click-to-WhatsApp ads route enquiries to showroom staff who share catalogues, hold designs and book private bridal viewings, with every chat logged against the campaign that started it.", service: "crm-development" },
+      // Xale platform release (docs/research/xale-platform-2026-10-12: plan.md 4.7, narrative.md 3.7, links.md "Industries"):
+      // each CRM step says once that the CRM is built on Xale, a fact about our delivery, labelled "reported by our team"
+      // on its first use on the page, and links one xale.in page (in xale-urls.txt). Never "Xale for" this industry
+      { title: "WhatsApp viewing appointments", body: "Click-to-WhatsApp ads route enquiries to showroom staff who share catalogues, hold designs and book private bridal viewings, with every chat logged against the campaign that started it, in a CRM built on Xale (reported by our team).", service: "crm-development", link: { text: "a CRM built on Xale", href: "https://www.xale.in/crm-for-small-business" } },
       { title: "Found on 'jewellers near me'", body: "Google Business Profiles for every branch, a steady review programme and collection pages that rank for bridal, diamond and gold-rate searches in Kerala and the UAE.", service: "seo" },
     ],
     playbook: [
@@ -100,8 +103,11 @@ export const industriesPart2: Industry[] = [
       { title: "Walkthrough and handover films", body: "Cinematic walkthroughs, site time-lapses and homeowner handover stories: proof of finish quality that renders alone can never give.", service: "video-production" },
       { title: "A portfolio that books consultations", body: "Fast project pages filtered by style, budget and location, with cost guides and consultation booking, built to rank for searches like 'interior designers in Calicut'. See the sites on our Calicut web design page.", service: "web-development", link: { text: "our Calicut web design page", href: "/web-design-company-calicut" } },
       // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6): one sentence to Lintora, whose page had
-      // no link from outside /proposals. A design, never past work: nothing here says we built software for a builder
-      { title: "A CRM for long sales cycles", body: "Every enquiry tagged by stage, value and source, with follow-up reminders, quote tracking and WhatsApp nurture that keeps you front of mind for months. Need software, not marketing? See Lintora, a construction ERP we have designed and priced, which no firm runs yet.", service: "crm-development", link: { text: "Lintora, a construction ERP we have designed and priced", href: "/proposals/construction-erp-software" } },
+      // no link from outside /proposals. Never past work: nothing here says we built software for a builder
+      // Xale platform release (plan.md 4.7; plan.md 3 decision 4, narrative.md 3.6): the CRM clause and the page's one
+      // "reported by our team" label; Lintora is a ready product on the Xale platform with no customer yet. A step carries
+      // one link and this one's is Lintora's, so the page's Xale links are the footer's
+      { title: "A CRM for long sales cycles", body: "Every enquiry tagged by stage, value and source in a CRM built on Xale (reported by our team), with follow-up reminders, quote tracking and WhatsApp nurture that keeps you front of mind for months. Need software, not marketing? See Lintora, a construction ERP: a ready product on the Xale platform, with no customer yet.", service: "crm-development", link: { text: "Lintora, a construction ERP", href: "/proposals/construction-erp-software" } },
       { title: "Site-progress storytelling", body: "Weekly reels from live sites, material close-ups and design tips that build trust with homeowners in Kerala and NRI owners watching from the Gulf.", service: "social-media-marketing" },
       { title: "Profiles that win the pitch", body: "Identity, company profiles and proposal decks that look as well made as your projects, for homeowner pitches, institutional tenders and fit-out bids.", service: "branding" },
     ],
@@ -153,7 +159,8 @@ export const industriesPart2: Industry[] = [
     ],
     solutions: [
       { title: "Test-drive and finance lead ads", body: "Model-level Meta and Google campaigns with test-drive, EMI and exchange-value forms, built to OEM guidelines and geo-fenced to your territory.", service: "performance-marketing" },
-      { title: "One inbox for every lead", body: "Web, portal, call and WhatsApp enquiries land in one CRM with auto-assignment, response timers and follow-up tasks, so no test-drive request waits past lunch.", service: "crm-development" },
+      // Xale platform release (plan.md 4.7, links.md "Industries"): the clause, its label and one link to xale.in/platform
+      { title: "One inbox for every lead", body: "Web, portal, call and WhatsApp enquiries land in one CRM built on Xale (reported by our team), with auto-assignment, response timers and follow-up tasks, so no test-drive request waits past lunch.", service: "crm-development", link: { text: "Xale", href: "https://www.xale.in/platform" } },
       { title: "Walkaround and delivery films", body: "Walkaround reels, feature explainers in Malayalam and English, and delivery-day moments that turn happy owners into your best creative.", service: "video-production" },
       { title: "A local face for the showroom", body: "Launch countdowns, customer deliveries, service tips and team stories that give your dealership a personality the national brand page can't.", service: "social-media-marketing" },
       { title: "Identity for independent dealers", body: "For multi-brand, pre-owned, EV and bike showrooms without an OEM rulebook: naming, logo, facade signage and team merch that hold their own on the highway.", service: "branding" },
@@ -206,7 +213,8 @@ export const industriesPart2: Industry[] = [
       { title: "Lookbook and campaign films", body: "Festive and bridal films shot 9:16 first, with fabric in motion, zari in close-up and real customers alongside the models.", service: "video-production" },
       { title: "A store that ships to the Gulf", body: "Shopify or WooCommerce stores with size guides, WhatsApp support and GCC shipping, duties and cash-on-delivery rules set up before launch.", service: "ecommerce-development" },
       { title: "Catalogue and footfall ads", body: "Catalogue ads for online labels and store-visit campaigns for showrooms, split by festival, collection and market so budget follows what's selling.", service: "performance-marketing" },
-      { title: "Video-call bridal selection", body: "WhatsApp booking for video-call viewings, piece holds and payment links, with each bride's shortlist saved for the day she visits.", service: "crm-development" },
+      // Xale platform release (plan.md 4.7, links.md "Industries"): the clause, its label and one link to xale.in's small business page
+      { title: "Video-call bridal selection", body: "WhatsApp booking for video-call viewings, piece holds and payment links, with each bride's shortlist saved for the day she visits, in a CRM built on Xale (reported by our team).", service: "crm-development", link: { text: "a CRM built on Xale", href: "https://www.xale.in/crm-for-small-business" } },
       { title: "Labels with a point of view", body: "Naming, identity, swing tags and carry bags for new labels and showroom rebrands, so your bag is recognisable across the mall.", service: "branding" },
     ],
     playbook: [
@@ -305,7 +313,8 @@ export const industriesPart2: Industry[] = [
       { title: "Instagram that shows the craft", body: "Reels of technique, ambience, product rituals and the stylists behind the chair: creative that builds desire without breaking ad-platform rules.", service: "social-media-marketing" },
       { title: "Booking campaigns, not likes", body: "Local Meta and Google campaigns for bridal packages, memberships and off-peak slots, optimised to bookings in your salon software or WhatsApp, not to reach.", service: "performance-marketing" },
       { title: "First on 'salon near me'", body: "Google Business Profiles, a review programme and service pages that rank for local searches like 'bridal makeup in Calicut' or 'spa in JLT'.", service: "seo" },
-      { title: "Reminders and rebooking on WhatsApp", body: "Automatic confirmations, reminders, rebooking nudges and membership renewals on WhatsApp, connected to your booking system to cut no-shows.", service: "crm-development" },
+      // Xale platform release (plan.md 4.7, links.md "Industries"): the clause, its label and one link to xale.in's small business page
+      { title: "Reminders and rebooking on WhatsApp", body: "Automatic confirmations, reminders, rebooking nudges and membership renewals on WhatsApp, in a CRM built on Xale (reported by our team), connected to your booking system to cut no-shows.", service: "crm-development", link: { text: "CRM built on Xale", href: "https://www.xale.in/crm-for-small-business" } },
       { title: "A brand that feels like the visit", body: "Identity, signage, service menus and retail packaging for salons, spas and wellness brands, so the calm you sell is visible before the first appointment.", service: "branding" },
       { title: "Ambience and ritual films", body: "Short films of treatments, rituals and spaces (the steam, the oils, the quiet) that sell an Ayurveda retreat or a Dubai spa day better than any price list.", service: "video-production" },
     ],
@@ -325,7 +334,7 @@ export const industriesPart2: Industry[] = [
       { question: "Do skin and aesthetic clinics need approval for ads?", answer: "Clinics offering medical treatments sit under stricter rules than salons. In Dubai, health-related ads generally need Dubai Health Authority approval before they run; in India, doctors' self-promotion is restricted by National Medical Commission rules and treatment claims fall under ASCI's code. We plan clinic campaigns around education and booking, and route anything medical through your compliance lead.", informational: true },
       { question: "Do you market Ayurveda centres and wellness retreats?", answer: "Yes. It's one of Kerala's strongest categories. Karkidakam, the monsoon month, is the traditional season for Ayurvedic rejuvenation, so we build campaigns for Gulf and domestic guests months ahead, with films of treatments and spaces and booking flows that answer questions on duration, diet and doctors. We steer clear of cure claims." },
       { question: "Can you help gyms and fitness studios?", answer: "Yes. January and the run-up to the wedding season are the big sign-up windows in Kerala; in the GCC it's the September return from summer and the weeks after Ramadan. We run trial-pass and membership campaigns, track trials to paid sign-ups, and use WhatsApp to win back members who stop showing up." },
-      { question: "Which booking systems do you work with?", answer: "Whatever you already use, whether that's Fresha, Zenoti, a clinic system or a WhatsApp diary. We connect bookings to the ad platforms where the software allows it; where it doesn't, we build a lightweight CRM so every campaign is judged on appointments kept." },
+      { question: "Which booking systems do you work with?", answer: "Whatever you already use, whether that's Fresha, Zenoti, a clinic system or a WhatsApp diary. We connect bookings to the ad platforms where the software allows it; where it doesn't, we build a lightweight CRM on Xale so every campaign is judged on appointments kept." },
     ],
     services: ["social-media-marketing", "performance-marketing", "seo", "branding"],
     art: {

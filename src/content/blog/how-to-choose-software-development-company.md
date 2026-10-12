@@ -2,7 +2,7 @@
 title: "How to Choose a Software Development Company in Kerala"
 description: "How to choose a software development company in Kerala: 15 questions to ask, the proof to check, red flags, and contract clauses that keep your code yours."
 date: "2026-10-07"
-updated: "2026-10-07"
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): our own ownership term is the platform one (data and configuration, no source-code promise); a platform set apart from code written for you; Xale's figures as xale.in publishes them on 12 Oct 2026 (before: 2026-10-07, the ZAJEL portal line)
 category: "software-erp-and-apps"
 tags: ["vendor-selection", "custom-software", "kerala", "checklist", "contracts"]
 keyword: "how to choose a software development company"
@@ -12,7 +12,7 @@ services: ["custom-software-development", "crm-development"]
 industries: []
 ---
 
-> **Quick answer:** Choose a software development company on proof you can check: software it built that real people use today, the named people who will build yours, a written first version you can log in to within weeks, and a contract that assigns the code to you in writing. Walk away from vendors who show only mock-ups, won't name the team, quote a fixed price for a vague scope, or keep the code and cloud accounts in their own name.
+> **Quick answer:** Choose a software development company on proof you can check: software it built that real people use today, the named people who will build yours, a written first version you can log in to within weeks, and a contract that assigns the code to you in writing. Walk away from vendors who show only mock-ups, won't name the team, quote a fixed price for a vague scope, or keep code written for you, and your cloud accounts, in their own name.
 
 Full disclosure: we [build custom software, portals and CRMs](/services/custom-software-development), so we may be one of the companies on your shortlist. This guide ranks nobody, us included. It is the checklist we would want a buyer to use on any software vendor, and we are happy to be judged by it.
 
@@ -24,15 +24,15 @@ No official body ranks software companies in Kerala, and directories sort them b
 
 ### Software in production that you can see working
 
-Designs show what a team can draw. Software with real users shows what it can ship and keep running. Ask for live products, logged-in walkthroughs, app store listings and usage figures that say who counted them. Here are ours, labelled the way we would expect from anyone:
+Designs show what a team can draw. Software with real users shows what it can ship and keep running. Ask for live products, logged-in walkthroughs, app store listings and usage figures that say who counted them. Here are three our team worked on, labelled the way we would expect from anyone:
 
-- **Xale CRM**, made by Xale Private Limited in Kozhikode and built by the team behind Marketlube, reports 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026). The [Xale case study](/case-studies/xale) shows what is inside.
+- **[Xale CRM](https://www.xale.in)**, made by Xale Private Limited in Kozhikode and built by the team behind Marketlube, reports 10,000+ new leads captured every month and 150+ user seats in its largest single workspace ([Xale's platform figures](https://www.xale.in/xale-facts), September 2026). The [Xale case study](/case-studies/xale) shows what is inside.
 - **ReelsBuddy's ERP**, which we built for ReelsBuddy, a Marketlube company, showed 5,408 leads handled and 706 job applications on its dashboards when we read them on 28 September 2026 ([ReelsBuddy case study](/case-studies/reelsbuddy)).
 - **ZAJEL's customs portal**, where the Dubai courier's clients handle their customs documents, is live (checked 7 October 2026). We designed it and supported its development ([ZAJEL case study](/case-studies/zajel)).
 
 ### Ownership you get in writing
 
-The source code, the cloud accounts, the domain, the app store accounts and the data should all sit in your company's name, with the vendor added as a user. We state it as a term on our own service pages: the source code and the data are yours, hosted in your own cloud account. Ask every vendor to put the same sentence in the contract.
+The source code, the cloud accounts, the domain, the app store accounts and the data should all sit in your company's name, with the vendor added as a user. That is the rule for code a vendor writes for you. A system on a platform is different, whether the platform is Zoho, Odoo or [the Xale platform](https://www.xale.in/platform), on which our own builds are configured and extended (reported by our team): the platform's code stays its maker's, so get everything else in writing. Our own term is this: your data and your configuration are yours, exportable any time, in a workspace in your company's name. Ask every vendor to put its ownership sentence in the contract.
 
 ### A way of working you can watch
 
@@ -100,7 +100,7 @@ Most claims can be checked within a week:
 - **A fixed price for a scope nobody has written down.** Either the price is padded, or the arguments start later.
 - **No live work.** Only designs, or only "confidential" projects with nothing you can see.
 - **The vendor's name on your code or accounts.** Leaving becomes a negotiation.
-- **A closed platform.** If your software runs on the vendor's own builder, or a no-code tool you can't export from, you are renting it.
+- **A closed platform.** If your software runs on a builder or a no-code tool that you can't export your data and your configuration from, you are locked in.
 - **No staging or testing.** Every change goes straight to the system your team is working in.
 - **No questions about your process.** A vendor that quotes without asking how work moves today is quoting a guess.
 - **A deadline before the integrations are understood.** WhatsApp, payment, telephony and accounting links are where projects slip.
@@ -163,8 +163,9 @@ A freelancer can suit a small, well-defined tool. A company suits software that 
 
 ## Use the checklist on anyone, including us
 
-If you are shortlisting software companies, we are happy to be one of three and to answer all 15 questions in writing. [Tell us what the software needs to do](/contact) and we will reply with a first-version scope, the people who would build it and the terms above. Before that, you can read how we built [Xale](/case-studies/xale) and the [ReelsBuddy ERP](/case-studies/reelsbuddy).
+If you are shortlisting software companies, we are happy to be one of three and to answer all 15 questions in writing. [Tell us what the software needs to do](/contact) and we will reply with a first-version scope, the people who would build it and our answer on each of the terms above. Before that, you can read how we built [Xale](/case-studies/xale) and the [ReelsBuddy ERP](/case-studies/reelsbuddy).
 
 ## Changelog
 
 - 2026-10-07: The ZAJEL customs portal line no longer says the portal is linked from zajel.com, because the new zajel.com has no such link. The portal itself is live (checked 7 October 2026).
+- 2026-10-12: Our own ownership term changed, so this guide states the new one: our builds are configured and extended on the Xale platform (reported by our team), and your data and your configuration are yours, exportable any time, in a workspace in your company's name. The ownership section now sets a system on a platform apart from code a vendor writes for you, and the quick answer's red flag names code written for you. The law, the 15 questions and the contract table are unchanged. Xale's figures now read as xale.in publishes them today (its fact sheet, read 12 October 2026): 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Platform figures, September 2026). The older user and lead totals are gone, because xale.in no longer publishes them. The list of live software is introduced as three our team worked on, where it said "ours", and the red flag on a closed platform now turns on whether you can export your data and your configuration.

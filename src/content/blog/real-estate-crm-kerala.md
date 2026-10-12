@@ -2,7 +2,7 @@
 title: "Real Estate CRM for Kerala Builders (2026 Guide)"
 description: "Custom CRM, Zoho, Sell.Do or spreadsheets? How Kerala builders should track site visits, channel partner leads and NRI buyers in the Gulf, with a checklist."
 date: "2026-09-29"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): Hiline Developers' Instagram enquiries as reported by our team, and the Dubai lead generation guide linked
+updated: "2026-10-12" # Xale platform release: the custom row is a CRM on Xale, configured for real estate by Marketlube (one fee, or a subscription on Xale's own per-workspace plans; 13 Oct: the per-user subscription figure withdrawn); the from-scratch route named as other builders'
 category: "crm-and-automation"
 tags: ["crm", "real-estate", "kerala", "nri-buyers", "lead-management"]
 keyword: "real estate crm kerala"
@@ -12,11 +12,11 @@ services: ["crm-development", "performance-marketing"]
 industries: ["real-estate", "construction-interiors"]
 ---
 
-> **Quick answer:** Kerala builders need a CRM that follows every lead from portal or ad to site visit and booking, protects channel partner claims, and works across Gulf time zones for NRI buyers. Spreadsheets break first. Zoho suits small teams with a standard process, Sell.Do-type platforms suit established developers, and custom builds fit distinctive workflows.
+> **Quick answer:** Kerala builders need a CRM that follows every lead from portal or ad to site visit and booking, protects channel partner claims, and works across Gulf time zones for NRI buyers. Spreadsheets break first. Zoho suits small teams with a standard process, Sell.Do-type platforms suit established developers, and a CRM on Xale, configured for real estate, fits distinctive workflows.
 
 Kerala real estate is sold over WhatsApp, on video calls to Dubai and Doha, and at Sunday site visits, and most of that activity never reaches a system. Leads arrive from 99acres, MagicBricks, Housing.com, Meta lead forms, Click-to-WhatsApp ads, walk-ins and brokers, then scatter across spreadsheets and staff phones.
 
-This guide is for builders and developers in Kochi, Calicut, Thrissur and Thiruvananthapuram choosing a CRM in 2026; for the marketing side of the funnel, see our [real estate marketing page](/industries/real-estate). It compares a [custom real estate CRM](/services/crm-development) with Zoho, Sell.Do and spreadsheets, and covers the three things generic CRMs handle badly: site visits, channel partner leads and NRI buyers.
+This guide is for builders and developers in Kochi, Calicut, Thrissur and Thiruvananthapuram choosing a CRM in 2026; for the marketing side of the funnel, see our [real estate marketing page](/industries/real-estate). It compares a [custom real estate CRM](/services/crm-development), which for us means one configured on Xale (reported by our team), with Zoho, Sell.Do and spreadsheets, and covers the three things generic CRMs handle badly: site visits, channel partner leads and NRI buyers.
 
 ## Why do Kerala builders need a real estate CRM?
 
@@ -54,7 +54,7 @@ Two ratios tell you most of what you need: **enquiry to site visit** (a marketin
 The site visit is where Kerala real estate is won, and it is the stage most CRMs treat as a free-text note. Build it as a proper record:
 
 1. **Booking.** The executive books a slot from the lead's page; the buyer gets a WhatsApp confirmation with the location pin, and reminders the day before and two hours before.
-2. **Check-in.** A QR code at the site office or a one-time code sent to the buyer's phone confirms the visit actually happened and who attended. Sell.Do, for example, [offers OTP-based site visit check-ins](https://www.sell.do/real-estate-crm) alongside inventory and channel partner tools; a custom CRM can do the same.
+2. **Check-in.** A QR code at the site office or a one-time code sent to the buyer's phone confirms the visit actually happened and who attended. Sell.Do, for example, [offers OTP-based site visit check-ins](https://www.sell.do/real-estate-crm) alongside inventory and channel partner tools; a CRM configured for your projects can do the same.
 3. **Feedback within the hour.** Interest level, units shown, objections (price, floor, facing, parking, distance to school) and the agreed next step. Make the next step mandatory.
 4. **Revisits as their own stage.** A family that comes back with parents or an interior designer is telling you something. Track revisits separately.
 5. **Virtual visits count.** For NRI buyers, a live video walkthrough on WhatsApp or Google Meet should be logged as a visit, with the same feedback form.
@@ -96,14 +96,19 @@ For WhatsApp follow-up across countries, including message pricing and consent, 
 | Spreadsheet plus WhatsApp | One small project, one or two salespeople | None | Free | Lost leads, no history, no source reporting |
 | Zoho CRM, customised | Small to mid-sized teams with a standard process | Generic; units, visits and partners need custom modules | Per user per month, plus setup | Heavy customisation drifts into a custom project anyway |
 | Sell.Do and similar real estate platforms | Developers who want proven real estate workflows quickly | Site visits, inventory, cost sheets, channel partners, post-sales | Subscription, pricing on request | You adapt to its process; costs grow with seats and modules |
-| Custom-built CRM | Distinctive processes, many partners, heavy integrations | Whatever you specify | One-time build plus hosting and support | Needs a clear brief and a reliable build partner |
+| A CRM on Xale, configured for real estate by Marketlube | Distinctive processes, many partners, heavy integrations | Roles by stage and branch, automations, call and WhatsApp capture and reports already exist on [Xale](https://www.xale.in/platform), as xale.in describes it; units, site visits and partner claims are configured or built for you | One fee for the build, or a subscription on one of Xale's own plans, priced per workspace, not per user; enterprise custom deployment and enterprise pricing are available on request | Needs a clear brief. It is our offer, not one of the templates on xale.in |
+| A from-scratch CRM, from another builder | A case no platform or product covers, which is rare | Whatever you specify, once it is written | One-time build plus hosting and support | Everything is written and tested for the first time, and you depend on one builder |
+
+A disclosure on the fourth row: it is the route we sell. We build CRMs on Xale, as our team reports. Xale CRM is made by Xale Private Limited and built by the team behind Marketlube, and it is sold on xale.in to study abroad consultancies, academies and colleges, with templates for manpower, travel and video production teams too. Configuring it for real estate is our offer, not a product on xale.in; [how the platform works and what we build on it](/case-studies/xale#built-on-xale) is set out in the Xale case study.
 
 An honest reading:
 
 - **Stay on spreadsheets** only if one or two people sell one small project. The moment a second executive or a portal subscription arrives, you'll lose track.
 - **Choose Zoho** if your budget is tight and your process is close to a generic sales pipeline. Zoho's India list prices run from ₹800 to ₹2,600 per user per month by edition, with GST extra, per its [pricing page](https://www.zoho.com/crm/zohocrm-pricing.html).
 - **Choose a real estate platform** like Sell.Do if you are an established developer with several projects and want tested workflows (inventory, cost sheets, demand letters) without designing them yourself.
-- **Choose custom** when your process is distinctive, when dozens of partners need limited access, or when you need the CRM to talk to your ERP, telephony and portals exactly your way.
+- **Choose Xale configured for you** when your process is distinctive, when dozens of partners need limited access, or when you need the CRM to talk to your ERP, telephony and portals exactly your way. Xale sets a five-level access dial on every pipeline stage, with visibility by branch, as [its page on role-based access](https://www.xale.in/role-based-access-control-crm) describes it, which is what a partner network needs.
+
+**Three routes.** A packaged subscription, Zoho for a generic pipeline or Sell.Do for tested real estate workflows, fits a standard process, and for a small sales team Zoho is often the cheaper answer. A CRM on Xale fits a builder whose process is its own: dozens of channel partners with limited access, many users across projects, or heavy WhatsApp and portal work. It sits on a platform that already exists, configured and extended for your projects, for one fee or as a subscription on one of Xale's own per-workspace plans, and our price list puts a first working version at 6 to 12 weeks. A from-scratch CRM is what other builders sell. We don't: such a build writes lead capture, roles and reports before it reaches site visits and partner claims, and on Xale that base is already there.
 
 We compare the two most common options in more depth in [Zoho CRM vs a custom CRM](/blog/zoho-crm-vs-custom-crm), including three-year costs.
 
@@ -118,16 +123,17 @@ RERA does not require you to use a CRM, but a CRM is the easiest way to show you
 
 ## How long does it take, and what does it cost?
 
-Typical ranges in 2026 for a single builder or developer (confirm with quotes, since scope drives everything):
+Typical ranges in 2026 for a single builder or developer (confirm with quotes, since scope drives everything); the Xale row gives our own one-fee starting prices:
 
 | Option | Time to go live | Typical cost |
 |---|---|---|
 | Structured shared spreadsheet | A few days | Free |
 | Zoho CRM set up by a partner | 2–6 weeks | ₹800–₹2,600 per user per month list price, plus a one-time setup often in the ₹50,000–₹3 lakh range for real estate customisation |
 | Real estate platform such as Sell.Do | Vendor-led onboarding | On request |
-| Custom real estate CRM | 8–16 weeks for a first version | ₹5–15 lakh one-time, plus hosting and a support plan |
+| A CRM on Xale, configured for real estate by Marketlube | 6 to 12 weeks to a first working version; 10 to 16 with a WhatsApp inbox (our price list) | One fee from ₹2 lakh for a focused lead CRM and from ₹5 lakh with a WhatsApp inbox, before GST ([our pricing page](/pricing)). Or, as a subscription, it runs on one of Xale's own plans: priced per workspace, with every feature included and no per-user licence, as [Xale's pricing page](https://www.xale.in/pricing) lists them. Enterprise custom deployment, such as a partner portal with inventory, and enterprise pricing are available on request |
+| A from-scratch real estate CRM, from another builder | 8–16 weeks for a first version | ₹5–15 lakh one-time, plus hosting and a support plan |
 
-The hidden costs are the same for every option: cleaning and importing old leads, training the team, and connecting portals and ad accounts. Budget time for all three. To see how a custom build's price is worked out, read our [guide to custom software costs in India](/blog/custom-software-development-cost-india).
+The hidden costs are the same for every option: cleaning and importing old leads, training the team, and connecting portals and ad accounts. Budget time for all three. To see how a from-scratch build's price is worked out, read our [guide to custom software costs in India](/blog/custom-software-development-cost-india).
 
 ## Frequently asked questions
 
@@ -149,14 +155,15 @@ No, the same pipeline with extra fields: country, time zone, preferred call slot
 
 ### Is a custom CRM worth it for a mid-sized builder?
 
-It can be, if you have several projects, a large partner network, or integrations off-the-shelf tools can't handle. If your process is standard, start with Zoho or a real estate platform and revisit custom when the workarounds pile up. Interior and fit-out firms that sell to the same buyers face similar trade-offs; see our notes on [marketing for construction and interiors](/industries/construction-interiors).
+It can be, if you have several projects, a large partner network, or integrations packaged tools can't handle. A CRM on Xale goes live in weeks: our price list gives 6 to 12 for a first working version, and the pipeline, roles, automations and reports are already built. If your process is standard, start with Zoho or a real estate platform and revisit the choice when the workarounds pile up. Interior and fit-out firms that sell to the same buyers face similar trade-offs; see our notes on [marketing for construction and interiors](/industries/construction-interiors).
 
 ## Next step
 
-Before you pick software, write down your stages, your lead sources and who owns each hand-off. That one page makes any CRM decision easier. If you want help turning it into a system, [talk to us about your pipeline](/contact); we'll tell you honestly whether Zoho, a real estate platform or a [custom-built real estate CRM](/services/crm-development) suits your projects.
+Before you pick software, write down your stages, your lead sources and who owns each hand-off. That one page makes any CRM decision easier. If you want help turning it into a system, [talk to us about your pipeline](/contact); we'll tell you honestly whether Zoho, a real estate platform or a [custom-built real estate CRM](/services/crm-development), configured on Xale, suits your projects.
 
 ## Changelog
 
 - 2026-10-04: Added K-RERA's rule, in force since 1 September 2023, that every advert carries the project's QR code beside the registration number and the K-RERA website.
 - 2026-10-10: The link to our real estate marketing page moved earlier in the introduction; the advice is unchanged.
 - 2026-10-11: Added Hiline Developers, a Kozhikode builder, as an example of Instagram enquiries worth logging (2 million+ organic views and many organic enquiries, most of which converted, as our team reports), and linked our Dubai real estate lead generation guide from the NRI section.
+- 2026-10-12: The custom row is now stated as it is: a CRM on Xale, configured for real estate by Marketlube, paid as one fee or as a subscription on one of Xale's own plans, which are priced per workspace, with enterprise custom deployment and enterprise pricing on request. It is our offer, not a product on xale.in. A from-scratch build has its own row, as what other builders sell, and keeps the typical range the table gave before (₹5–15 lakh, 8–16 weeks). Our row's time to go live is now the figure on our price list, 6 to 12 weeks to a first working version and 10 to 16 with a WhatsApp inbox, where it said only "Weeks", and the answer on a mid-sized builder gives that figure and what is already built, with no comparison of speed. The disclosure says where Xale is sold as xale.in shows it: to study abroad consultancies, academies and colleges, with templates for manpower, travel and video production teams too. The three-routes paragraph is in this guide's own words, and the closing link reads "custom-built real estate CRM" again. On 13 October the per-user subscription figure this update first carried was withdrawn: the subscription is now described as Xale's own per-workspace plans, as Xale's pricing page lists them, and no figure is printed for it.

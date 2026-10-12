@@ -4,7 +4,7 @@
  * Prices and timelines match the service FAQs in services.ts; company
  * numbers come from ownStats (content/stats.ts) only (honesty rules, docs/BUILD-GUIDE.md).
  */
-import type { FAQ, Step } from "@/content/types";
+import type { FAQ, InlineLink, Step } from "@/content/types";
 import { legacyStats, SHOW_LEGACY_STATS } from "@/content/site";
 import { IS_LIVE } from "@/lib/env";
 
@@ -31,7 +31,7 @@ export const clients: { name: string; logo?: string; wordmark?: string }[] = [
   { name: "Kuruva Island Resort" },
   { name: "Shine On Cleaning" },
   { name: "Tailor on Wheels" },
-  // Xale CRM customers (Xale is from the house of Marketlube; listed on
+  // Xale CRM customers (Xale is built by the team behind Marketlube; listed on
   // xale.in). Official names here; the strip draws the short form.
   // Skymark Education and Clarix Education, above, are both.
   { name: "JAIN (Deemed-to-be University)", wordmark: "JAIN" },
@@ -84,20 +84,44 @@ export const homeFaqs: FAQ[] = [
       // Named examples only (content audit, 30 Sep): no Arabic copy until PENDING #22 names a reviewer, no unevidenced SAR/QAR ad budgets
       "Yes. From our Calicut office we've worked with Gulf businesses such as ZAJEL and Tailor on Wheels in the UAE, Blaze Electromechanical in Doha and Tagus Global in Saudi Arabia, on websites, branding, video and social media. Calls run in Gulf hours, and as we don't have a Gulf office, we travel for kick-offs and shoots when a project needs it.",
   },
+  // Xale platform release (12 Oct 2026; plan.md 2.2 rule 7, the founder's ownership decision): accounts, domains,
+  // hosting, design files and a website stay the client's, as before. A system is built on Xale, so what is the
+  // client's there is the workspace in its name, its data and its configuration; the platform is Xale Private
+  // Limited's, and no answer promises a system's source code. That we build on Xale is the founder's report, labelled
+  // here because the home page carries no label yet
   {
     question: "Who owns the ad accounts, website and code?",
     answer:
-      "You do. Ad accounts, pixels, analytics, domains, design files and source code are set up in your business's name or handed over on completion. If we ever part ways, you keep everything, including the campaign history your future marketing depends on.",
+      "You do. Ad accounts, pixels, analytics, domains, hosting and design files are set up in your business's name or handed over on completion, and a website we build is yours, with its code and content. A system we build on Xale (reported by our team) sits in a workspace in your company's name, with your data and your configuration yours to export at any time; the platform itself is Xale Private Limited's. If we ever part ways, you keep what is yours, including the campaign history your future marketing depends on.",
   },
 ];
+
+/**
+ * The entity line (Xale platform release, 12 Oct 2026; docs/research/xale-platform-2026-10-12/narrative.md 3.14): one
+ * sentence saying what Marketlube builds on, the same words on /about and in llms.txt, so people and AI answers read
+ * one description. That we build on Xale is the founder's report, so it carries "reported by our team" on its first
+ * use (narrative.md 6); the rest is the attribution line and whom xale.in sells to: its industries page lists six
+ * templates (study abroad, education, academy, manpower, travel and video production; https://www.xale.in/industries,
+ * read 12 Oct 2026), so the line no longer says it is sold to education teams only
+ */
+export const XALE_ENTITY_LINE =
+  "Marketlube builds every CRM, ERP, AI agent, portal and product on Xale (reported by our team), the CRM platform made by Xale Private Limited and built by the team behind Marketlube, and sold on xale.in to study abroad consultancies, academies and colleges, with templates for manpower, travel and video production teams too.";
 
 /** First paragraph renders as the scroll-lit manifesto — keep it short */
 export const aboutStory: string[] = [
   "Marketlube started in Calicut in 2022 with one idea: a business shouldn't need five agencies to grow; it needs one growth partner. Marketing, design, technology and operations belong under one roof, planned together, built together and measured by the same number.",
   "Most growing businesses juggle a social media freelancer, an ad agency, a web developer and a spreadsheet of leads nobody owns. Everyone does their part; nobody owns the result. So we put strategists, designers, film-makers, engineers and media buyers on one team, in one office at HiLITE Business Park, and design the campaign, the website it lands on and the CRM that catches the enquiry as one system.",
+  // Xale platform release (12 Oct 2026): the entity line, word for word as llms.txt prints it
+  XALE_ENTITY_LINE,
   "From Calicut we work with builders and realtors, furniture makers, education consultancies, food brands, resorts and Gulf service companies across Kerala, the rest of India and the GCC. Kerala's ties to the Gulf run deep, and so do ours: we schedule around Onam as easily as Ramadan and keep our calls in Gulf hours.",
   "What hasn't changed since day one is how we keep score: every rupee you spend with us has to earn its keep. So before we design anything, we agree the number that matters, whether that's enquiries, sales or cost per lead, and every report answers to it. Likes and impressions are context, not results. That habit is still the most useful thing we sell.",
 ];
+
+/**
+ * The story's links, each on the first paragraph that holds its words (linksByParagraph, src/lib/linked-text.ts; the
+ * build fails if a paragraph stops holding them). Xale platform release (links.md "about"): one link, to xale.in
+ */
+export const aboutStoryLinks: InlineLink[] = [{ text: "xale.in", href: "https://www.xale.in" }];
 
 export const values: Step[] = [
   {
@@ -112,9 +136,12 @@ export const values: Step[] = [
     title: "Straight talk",
     body: "Written scopes, flat fees and honest forecasts. If something won't work for your budget or market, we say so before you spend on it.",
   },
+  // Xale platform release (12 Oct 2026; rule 7): never a system's source code. /about prints it under the story, whose
+  // entity line is labelled already; /careers would print it too if it had no perks to show, with no other label on
+  // that page, so the founder's report keeps its own label here
   {
     title: "Yours to keep",
-    body: "Ad accounts, domains, designs and source code sit in your name from day one. You stay because it works, not because you're locked in.",
+    body: "Ad accounts, domains, hosting, designs and websites sit in your name from day one. A system we build on Xale (reported by our team) sits in a workspace in your company's name, with your data and configuration yours to export at any time. You stay because it works, not because you're locked in.",
   },
 ];
 
@@ -166,7 +193,10 @@ const draftTimeline: TimelineRow[] = [
   {
     year: "2024",
     title: "CRM & software practice launched",
-    body: "Custom CRMs and dashboards become part of what we build, so the leads our campaigns win stop leaking after the click.",
+    // Never "built on Xale" under a 2024 date (Xale platform release, plan.md 4.7), and since 13 Oct 2026 never that
+    // this work is what Xale came from: in the founder's words of that day, what we learned building CRMs later
+    // helped us build Xale
+    body: "Custom CRMs and dashboards become part of what we build, so the leads our campaigns win stop leaking after the click. The know-how from that work later helps us build Xale.",
   },
   ...(SHOW_LEGACY_STATS ? [legacyMilestone] : []),
   relaunchRow,
@@ -392,11 +422,13 @@ The guides walk through the decisions owners actually face: what a business webs
 
 It all connects to our web development and e-commerce development services, where in-house engineers design, build and maintain sites on modern stacks like Next.js and Shopify. Use the guides to plan your next build, compare quotes with confidence or check whether your current site is holding your marketing back.`,
 
+  // Xale platform release (12 Oct 2026, narrative.md 3.12 and plan.md 2.2 rule 1): the comparison is packaged tools
+  // against a CRM built on Xale, never "custom-built" against "off-the-shelf"; the founder's claim carries its label
   "crm-and-automation": `Most businesses don't have a lead problem; they have a follow-up problem. Enquiries arrive from Meta ads, Google, the website and WhatsApp, then scatter across personal phones, spreadsheets and memory. This category is about closing that gap with CRMs and automation that sales teams in Kerala and the Gulf will actually use.
 
-The guides cover lead routing and assignment, follow-up rules that fire before an enquiry goes cold, the WhatsApp Business API and shared inboxes, and dashboards that show owners where each lead came from and what happened to it. We compare off-the-shelf tools like Zoho and HubSpot with custom-built CRMs and explain when each makes sense. It usually comes down to how unusual your sales process is and how much you pay per seat. For real estate, education, clinics and service businesses, we share the pipelines, stages and reports that tend to work.
+The guides cover lead routing and assignment, follow-up rules that fire before an enquiry goes cold, the WhatsApp Business API and shared inboxes, and dashboards that show owners where each lead came from and what happened to it. We compare packaged tools like Zoho and HubSpot with a CRM built on Xale, the CRM platform by Xale Private Limited (reported by our team), and explain when each fits. It usually comes down to how unusual your sales process is and how much of the work runs on WhatsApp and portals. For real estate, education, clinics and service businesses, we share the pipelines, stages and reports that tend to work.
 
-This is the category closest to our CRM development service, where we build custom CRMs, portals and automations and connect them to the campaigns that fill them. It's the point where marketing becomes operations.`,
+This is the category closest to our CRM development service, where we build CRMs, portals and automations on Xale and connect them to the campaigns that fill them. It's the point where marketing becomes operations.`,
 
   // push 25 (IT plan §17.4.14): its own words, about 170; the pillar links under it are the category's services. It is
   // read only once IT1 (the app cost guide its first paragraph names) is public: the topic opens with IT1 (src/lib/blog.ts

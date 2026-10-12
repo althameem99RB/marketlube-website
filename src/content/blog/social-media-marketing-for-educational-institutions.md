@@ -2,6 +2,7 @@
 title: "Social Media Marketing for Educational Institutions"
 description: "Social media marketing for educational institutions in Kerala: reels that answer one question, in Malayalam and English, paid and organic, for any institution."
 date: "2026-10-10" # E11, push 23: RELEASE_DAY; it goes public with E7 to E10 (EQ-13): the 9 Oct Google read of its keyword showed mostly guides on page 1 (spec §3.5; docs/research/education-segments-2026-10-08/cowork-2026-10-09/DECISIONS.md)
+# 12 Oct 2026 (Xale platform release): the call-back routine links Xale's education template (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["education", "social-media", "instagram", "reels", "kerala"]
 keyword: "social media marketing for educational institutions"
@@ -61,7 +62,7 @@ So put money behind posts that have already proved themselves, not untested ones
 
 For school-age students, make parents the audience of your ads. Meta said in January 2023 that age and location "will be the only information about a teen that we'll use to show them ads" ([its announcement of 10 January 2023](https://about.fb.com/news/2023/01/age-appropriate-ads-for-teens/), read on 8 October 2026), and India's data protection law bars "targeted advertising directed at children" once its children's provisions apply; our [DPDP checklist](/blog/dpdp-compliance-checklist) has the dates. Parents in the Gulf scroll in their own evenings, so time those campaigns to Gulf hours; our guide to [reaching NRIs with Facebook and Instagram ads](/blog/how-to-target-nris-facebook-ads) covers the targeting.
 
-Then judge each side by what it is for. The paid side answers for enquiries and counselling sessions, and every enquiry needs someone who calls back the same day; our guide to [turning enquiries into admissions](/blog/convert-enquiries-into-admissions) covers that routine. The organic side answers for the reels you'd happily pay to show. Which channel should lead for your kind of institution is a separate question, answered type by type in our [digital marketing guide for educational institutions](/blog/digital-marketing-for-educational-institutions); online academies and course sellers have their own playbook in our [edtech marketing strategy](/blog/edtech-marketing-strategy-india).
+Then judge each side by what it is for. The paid side answers for enquiries and counselling sessions, and every enquiry needs someone who calls back the same day; our guide to [turning enquiries into admissions](/blog/convert-enquiries-into-admissions) covers that routine. The CRM side of it, for schools, colleges and coaching institutes, is on Xale's [education template page](https://www.xale.in/industries/education); Xale is the CRM built by the team behind Marketlube, so we are not neutral about it. The organic side answers for the reels you'd happily pay to show. Which channel should lead for your kind of institution is a separate question, answered type by type in our [digital marketing guide for educational institutions](/blog/digital-marketing-for-educational-institutions); online academies and course sellers have their own playbook in our [edtech marketing strategy](/blog/edtech-marketing-strategy-india).
 
 ## Who should be on camera?
 

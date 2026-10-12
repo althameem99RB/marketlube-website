@@ -3,6 +3,7 @@ title: "Click-to-WhatsApp Ads: The Complete 2026 Guide"
 description: "How click-to-WhatsApp ads work in 2026: set-up, creative, Meta's per-message pricing, the free window of up to 7 days, and what to do once the chat opens."
 date: "2026-09-29"
 updated: "2026-10-11" # RELEASE_DAY (push 24b): VONA School of Design's enquiries in one CRM, as our team reports, as proof of the follow-up rule
+# 12 Oct 2026 (Xale platform release): the closing says the CRM we build is on the platform Xale runs on, with a link, and the VONA line links Xale's academy page (links and one clause: no date change, CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["whatsapp", "click-to-whatsapp", "meta-ads", "lead-generation", "kerala", "uae"]
 keyword: "click to whatsapp ads"
@@ -128,7 +129,7 @@ If an AI assistant will send the first replies, read [what Meta allows for AI ch
 
 If your enquiries already scatter across staff phones, read our guide to [running sales through a WhatsApp CRM](/blog/whatsapp-crm-guide) before you scale spend.
 
-The same rule held in our 45-day Meta sprint for [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut: every enquiry from the ads went into Xale, the CRM built by the team behind Marketlube, with an owner, a stage and a next follow-up, and our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend.
+The same rule held in our 45-day Meta sprint for [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut: every enquiry from the ads went into [Xale](https://www.xale.in/industries/academy), the CRM built by the team behind Marketlube, with an owner, a stage and a next follow-up, and our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend.
 
 ## How do you measure click-to-WhatsApp ads properly?
 
@@ -175,7 +176,7 @@ Yes. Your ad account can target Gulf countries from India. Staff the chat for Gu
 
 ## Turn chats into a pipeline
 
-Click-to-WhatsApp ads work when the ad, the first reply and the CRM behind them are designed together. If you want help with any part of that chain, [talk to our team](/contact). We build the campaigns and the [custom CRM and WhatsApp routing](/services/crm-development) that keep every chat accounted for.
+Click-to-WhatsApp ads work when the ad, the first reply and the CRM behind them are designed together. If you want help with any part of that chain, [talk to our team](/contact). We build the campaigns and the [custom CRM and WhatsApp routing](/services/crm-development) that keep every chat accounted for, and we build that CRM on [the platform Xale runs on](https://www.xale.in/platform), as our team reports.
 
 ## Changelog
 

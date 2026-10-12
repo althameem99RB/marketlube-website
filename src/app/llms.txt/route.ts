@@ -18,11 +18,18 @@
  * published proposal in the registry (src/content/proposals) with its
  * product, the buyer as the page words it (never named) and its price; the
  * /proposals hub only once it is indexable (3 proposals). An open proposal
- * (Odanta, 11 Oct 2026) is a ready design, not a buyer's quote: its line
- * gives its "from" prices in every market (marketsLine, from prices.ts) and
- * says no one runs it yet, never "in total" or "what the buyer asked for".
+ * (Odanta, 11 Oct 2026) is a ready product on the Xale platform that no one
+ * runs yet (the Xale platform release, 12 Oct 2026: narrative.md 3.6), not a
+ * buyer's quote: its line gives its "from" prices in every market
+ * (marketsLine, from prices.ts) and says no one runs it yet, never "in
+ * total" or "what the buyer asked for".
  * Its public guides (the posts its page links under Related) follow its
  * line, and leave the Insights list, which holds eight posts.
+ *
+ * Xale as the platform (12 Oct 2026, docs/research/xale-platform-2026-10-12/
+ * narrative.md 3.14, links.md): the entity line among the facts, the same
+ * sentence /about prints (XALE_ENTITY_LINE), with its three links to
+ * xale.in: the home page, the platform page and Xale's own llms.txt.
  */
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
@@ -35,6 +42,7 @@ import { realProjects } from "@/content/projects/real";
 import { caseStudies } from "@/content/case-studies";
 import { brandStudies, brandStudyPath } from "@/content/brand-studies";
 import { realStores } from "@/content/showcase/ecommerce";
+import { XALE_ENTITY_LINE } from "@/content/company";
 import { proposalListName, proposalPath, proposals } from "@/content/proposals";
 import { getAllPosts } from "@/lib/blog";
 import { indexableUrls } from "@/lib/indexable";
@@ -42,6 +50,7 @@ import { SITE_URL } from "@/lib/seo";
 import { pageUrl } from "@/lib/page-url";
 import { aed, countWord, fromLine, inr, marketsLine } from "@/lib/price";
 import { getPrice, LEAD_PRICE, TAX_LINE } from "@/content/prices";
+import { XALE_HOME, XALE_ORIGIN, XALE_PLATFORM } from "@/lib/xale-links";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** "Digital marketing …" → "digital marketing …" mid-sentence; an acronym ("AI consultant …") keeps its capitals */
@@ -52,6 +61,17 @@ export const revalidate = 3600;
 
 const link = (name: string, path: string, note?: string) =>
   `- [${name}](${pageUrl(path)})${note ? `: ${note}` : ""}`;
+
+/**
+ * The entity line as a fact: its first "Xale" links xale.in, then the platform page and Xale's own llms.txt (the
+ * build fails if the sentence stops naming Xale that way, so the link is never dropped quietly)
+ */
+function xaleLine(): string {
+  const at = "on Xale";
+  if (!XALE_ENTITY_LINE.includes(at)) throw new Error(`llms.txt: the entity line no longer says "${at}"`);
+  const sentence = XALE_ENTITY_LINE.replace(at, `on [Xale](${XALE_HOME})`);
+  return `- Built on Xale: ${sentence} What the platform does: [xale.in/platform](${XALE_PLATFORM}). Xale's own summary for AI tools: [xale.in/llms.txt](${XALE_ORIGIN}/llms.txt).`;
+}
 
 export function GET() {
   const listed = new Set(indexableUrls().map((u) => u.path));
@@ -158,11 +178,13 @@ export function GET() {
   const proposalLines = [
     ...(ok("/proposals")
       ? [
-          // the hub as it reads since SEO release 1: the designs we build to order, none of them running yet
+          // the hub as it reads since the Xale platform release: ready products on the Xale platform (the founder's
+          // report, labelled), none of them running yet; never "designs built to order" (that read as a build from
+          // nothing)
           link(
             "Software we design and build",
             "/proposals",
-            `${countWord(proposals.length)} ready software designs, each with its sample screens, scope and price, built to order. No customer runs any of them yet, and buyers are never named.`.replace(/^./, (c) => c.toUpperCase()),
+            `${countWord(proposals.length)} ready products on the Xale platform (reported by our team), each with its sample screens, scope and price. No customer runs any of them yet, and buyers are never named.`.replace(/^./, (c) => c.toUpperCase()),
           ),
         ]
       : []),
@@ -174,8 +196,9 @@ export function GET() {
               link(
                 proposalListName(p),
                 proposalPath(p.slug),
-                // a ready design offered to any buyer: its "from" prices in every market, and who runs it (no one yet)
-                `${p.subtitle}: a ready design with sample screens on made-up data; ${lowerFirst(p.honesty.split(/(?<=\.)\s/)[0]).replace(/\.$/, "")}. From ${marketsLine(p.prices.core)}, ${TAX_LINE}.`,
+                // a ready product on the Xale platform, offered to any buyer (the label is on the hub's line and the
+                // entity line above): its "from" prices in every market, and who runs it (no one yet)
+                `${p.subtitle}: a ready product on the Xale platform, with sample screens on made-up data; ${lowerFirst(p.honesty.split(/(?<=\.)\s/)[0]).replace(/\.$/, "")}. From ${marketsLine(p.prices.core)}, ${TAX_LINE}.`,
               ),
               ...guidesOf(p.related),
             ]
@@ -225,7 +248,8 @@ export function GET() {
 - In numbers: ${stats}
 - Contact: ${site.email} · ${site.phone} · WhatsApp ${site.whatsapp}
 - Hours: Monday–Saturday, 9:30–18:30 IST
-- How we work: as a growth partner rather than a supplier. Strategy, design, video, web, CRM and media buying sit in one team, and every engagement is planned and reported against one agreed number (enquiries, sales or cost per lead). Forecasts are planning estimates, not guaranteed returns.${
+- How we work: as a growth partner rather than a supplier. Strategy, design, video, web, CRM and media buying sit in one team, and every engagement is planned and reported against one agreed number (enquiries, sales or cost per lead). Forecasts are planning estimates, not guaranteed returns.
+${xaleLine()}${
     ok("/business-consultation")
       ? `\n- Consultations: a paid one-hour session with one or both co-founders, online or at our ${site.address.city} office, with a written action plan within 24 hours; free for Marketlube clients: ${pageUrl("/business-consultation")}`
       : ""

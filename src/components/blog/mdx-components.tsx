@@ -6,7 +6,9 @@
  * - h2/h3: rehype-slug ids + a quiet hover "#" permalink (touch screens
  *   don't get it: it can't be hovered and would be a 15 px tap target —
  *   the link stays in the HTML)
- * - a: internal → next/link, external → new tab (noopener) with a ↗ cue
+ * - a: internal → next/link, external → new tab with a ↗ cue (rel="noopener
+ *   noreferrer"; a link to xale.in keeps the referrer, rel="noopener" only:
+ *   src/lib/xale-links.ts)
  * - table: hairline rows in a sideways-scrolling region (no page overflow at
  *   390px) with a small "swipe" hint on phones; below lg the first column
  *   is sticky (labels stay put while the numbers scroll) and the right
@@ -24,6 +26,7 @@ import Link from "next/link";
 import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
 import { SITE_URL } from "@/lib/seo";
+import { outsideLinkProps } from "@/lib/xale-links";
 import { TableScroll } from "@/components/blog/TableScroll";
 import { blogFigures } from "@/content/blog-figures";
 import { SAMPLE_ALT_PREFIX, SampleScreen } from "@/components/art/SampleScreen";
@@ -49,7 +52,7 @@ function Anchor({ href = "", children, ...rest }: ComponentProps<"a">) {
   }
   if (/^https?:\/\//.test(own)) {
     return (
-      <a href={own} target="_blank" rel="noopener noreferrer" {...rest}>
+      <a href={own} {...outsideLinkProps(own)} {...rest}>
         {children}
         <span aria-hidden className="ml-0.5 text-[0.85em] opacity-60">
           ↗

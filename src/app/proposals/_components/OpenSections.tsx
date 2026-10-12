@@ -1,6 +1,7 @@
 /**
  * An open proposal's own sections (11 Oct 2026; the dental build manifest
- * §6.B, plan §5.3 to §5.6): a ready design offered to any buyer of a kind
+ * §6.B, plan §5.3 to §5.6): a ready product on the Xale platform (reported by
+ * our team; none has a customer yet), offered to any buyer of a kind
  * (Odanta, the dental clinic system), priced "from" by src/content/prices.ts
  * ids, beside a client proposal's sections (./ProposalSections.tsx), which
  * stay SafarDesk's byte for byte. Server components, no client JavaScript
@@ -35,8 +36,9 @@
  * plan.md 4.1.1 and 4.2), each part printed only once the content fills its
  * field (src/content/proposals/types.ts), so a page that has not is as it was:
  * the jump row under "At a glance" (`jump`); section D, "Who <product> is the
- * right choice for" (`fit`, id "fit"), and section E, "Who builds it: built
- * before, and new for you" (`builder`, id "builder"), straight after "In
+ * right choice for" (`fit`, id "fit"), and section E, "Who builds it: on the
+ * platform already, and added for you" (`builder`, id "builder"; release 1's
+ * H2 was "Who builds it: built before, and new for you"), straight after "In
  * short"; a module block's H3 in the buyer's words with its own id
  * (`needs[].heading`, `.anchor`, `.partOf`) and the coverage table's link to
  * it (`coverage.rows[].anchor`); a link after an FAQ answer (`faqs[].link`);
@@ -62,6 +64,7 @@ import { AED_VAT_NOTE, AT_COST, AT_COST_USAGE, GULF_DINAR_NOTE, getPrice, TAX_LI
 import { fromIn, marketsFor, marketsLine } from "@/lib/price";
 import { linkRuns } from "@/lib/linked-text";
 import { cn } from "@/lib/cn";
+import { outsideLinkProps } from "@/lib/xale-links";
 import { callSetLine, coverageCountsLine, gulfCareCell, ladderLine, MARKET_NAMES, reviewedLine, tableMarkets } from "../_lib/proposal-prices";
 import type { ProposalKit } from "./kit-types";
 import { MarketSwitch } from "./MarketSwitch";
@@ -122,7 +125,7 @@ function AnyLink({ href, className, children }: { href: string; className?: stri
       {children}
     </Link>
   ) : (
-    <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+    <a href={href} className={className} {...outsideLinkProps(href)}>
       {children}
     </a>
   );
@@ -540,24 +543,31 @@ export function FitSection({ p, hasScreens }: { p: OpenProposal; hasScreens: boo
 }
 
 /**
- * Section E (plan 4.1.1 E, 4.2.2): the argument for "why us", said as two columns. "Built before": the parts of this
- * product our team has already built once, each with where a buyer can check it. "New for you": what we have never
- * built. Then the checks a buyer can make. The headings and labels are the template's; every line is the content's.
- * Nothing renders until the content has `builder`.
+ * Section E (plan 4.1.1 E, 4.2.2): the argument for "why us", said as two columns. Since the Xale platform release
+ * (12 Oct 2026; docs/research/xale-platform-2026-10-12/plan.md 4.8) they read "On the platform already": what the Xale
+ * platform brings to each part of this product, with where a buyer can check it; and "Set up and added for you": the
+ * product's own modules and what a build adds on top of the platform (nothing there is said to run today). Then the
+ * checks a buyer can make. The headings and labels are the template's; every line is the content's (`builtBefore` and
+ * `newForYou`, release 1's field names). Nothing renders until the content has `builder`.
+ *
+ * The review of 12 Oct 2026: the H2 names the two columns as they read now ("on the platform already, and added for
+ * you"; it still said "built before, and new for you"), and the section keeps its id, "builder", so no link to it
+ * breaks. From lg the two cards sit side by side and each is as tall as its own text (`lg:items-start`): stretched to
+ * one height, the shorter right card was half empty at 1440.
  */
 export function BuilderSection({ p }: { p: OpenProposal }) {
   const b = p.builder;
   if (!b) return null;
   const card = "pp-keep rounded-media border border-line bg-surface-1 p-5 sm:p-6";
   return (
-    <Section id="builder" title="Who builds it: built before, and new for you" lead={b.lead} wide tpl>
-      <div className="grid gap-4 lg:grid-cols-12">
+    <Section id="builder" title="Who builds it: on the platform already, and added for you" lead={b.lead} wide tpl>
+      <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
         <div className={cn(card, "lg:col-span-7")}>
           <h3 className="text-h4 font-semibold text-fg" {...TPL}>
-            Built before
+            On the platform already
           </h3>
           <p className={cn("mt-1", LABEL)} {...TPL}>
-            What our team has already built once, and where you can check it
+            What the Xale platform brings, and where you can check it
           </p>
           <ul className="mt-4 border-t border-line">
             {b.builtBefore.map((row) => {
@@ -594,10 +604,10 @@ export function BuilderSection({ p }: { p: OpenProposal }) {
         </div>
         <div className={cn(card, "lg:col-span-5")}>
           <h3 className="text-h4 font-semibold text-fg" {...TPL}>
-            New for you
+            Set up and added for you
           </h3>
           <p className={cn("mt-1", LABEL)} {...TPL}>
-            What we have not built before
+            The product&apos;s own modules, and what your build adds on top
           </p>
           <ul className="mt-4 flex flex-col gap-2.5 border-t border-line pt-4">
             {b.newForYou.map((line) => (
@@ -1068,7 +1078,7 @@ export function OpenPriceSection({ p }: { p: OpenProposal }) {
                   </th>
                   {markets.map((c) => (
                     <th key={c} role="columnheader" scope="col" data-cur={c} className="px-3 text-right lg:px-2">
-                      {MARKET_NAMES[c]} ({c})
+                      {MARKET_NAMES[c]}{" "}({c})
                     </th>
                   ))}
                 </tr>

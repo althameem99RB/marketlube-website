@@ -20,6 +20,11 @@
  * (#book: the steps, then the shared consultation form) → the FAQ (pitch,
  * no markup).
  *
+ * Xale as the platform (12 Oct 2026, docs/research/xale-platform-2026-10-12/
+ * links.md): the "Making the business systematic" block says what we build
+ * on, "systems on Xale", labelled as our team's report, with the page's one
+ * link to xale.in (its platform page, a new tab).
+ *
  * The Healthy Sugar Company's figures appear only in the e-commerce block,
  * in the consent register's wording, with the partner disclosure beside
  * them (seo-lint hsc-disclosure, hsc-wording).
@@ -37,6 +42,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { CopyLink } from "@/components/ui/CopyLink";
 import { FAQ } from "@/components/ui/FAQ";
+import { LinkedText } from "@/components/ui/LinkedText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { C, INK } from "@/components/sections/places/markets";
@@ -82,6 +88,8 @@ type Block = {
   owner: Owner;
   line: string;
   proof: string;
+  /** One link inside the proof line, on the first of its words (LinkedText; another site opens in a new tab) */
+  proofLink?: { text: string; href: string };
   links: { text: string; href: string }[];
   with: string;
 };
@@ -122,7 +130,7 @@ const BLOCKS: Block[] = [
     owner: "both",
     line: "Where enquiries go missing between the ad, the call and the sale, and the routine that stops it.",
     proof:
-      "Marketlube's work: Xale CRM, built by the team behind Marketlube, with 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026).",
+      "Marketlube's work: Xale CRM, built by the team behind Marketlube, with 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Xale's platform figures, September 2026).",
     links: [
       { text: "CRM development", href: "/services/crm-development" },
       { text: "Turning enquiries into admissions", href: "/blog/convert-enquiries-into-admissions" },
@@ -134,8 +142,12 @@ const BLOCKS: Block[] = [
     title: "Making the business systematic",
     owner: "althameem",
     line: "One way of working for the whole team: what goes into a CRM or ERP, what to automate and where AI saves real hours.",
+    // Xale platform release: the closing sentence, the founder's claim with its label (narrative.md 6), and its link.
+    // Xale is named as Xale CRM, the product our team built, and as the CRM platform by Xale Private Limited: never as
+    // a product or a platform of our own
     proof:
-      "Marketlube's work: the ERP our team built for ReelsBuddy, our video brand (5,408 leads and 423 production cards on its dashboards, 28 Sep 2026), and Xale AI on our own product, as xale.in describes it.",
+      "Marketlube's work: the ERP our team built for ReelsBuddy, our video brand (5,408 leads and 423 production cards on its dashboards, 28 Sep 2026), and Xale AI, as xale.in describes it, on Xale CRM, the product our team built. We build systems on Xale, the CRM platform by Xale Private Limited (reported by our team).",
+    proofLink: { text: "systems on Xale", href: "https://www.xale.in/platform" },
     links: [
       { text: "Custom software and ERP", href: "/services/custom-software-development" },
       { text: "AI automation", href: "/services/ai-automation" },
@@ -375,7 +387,9 @@ function TopicBlock({ block }: { block: Block }) {
     <li className="flex flex-col border-t-2 pt-5" style={{ borderColor: look.fill }}>
       <h3 className="text-h4 font-semibold text-fg">{block.title}</h3>
       <p className="mt-3 text-[0.9375rem] leading-relaxed text-fg-2">{block.line}</p>
-      <p className="mt-4 text-[0.8125rem] leading-relaxed text-fg-3">{block.proof}</p>
+      <p className="mt-4 text-[0.8125rem] leading-relaxed text-fg-3">
+        <LinkedText text={block.proof} link={block.proofLink} />
+      </p>
       <ul className="mt-3">
         {/* keyed by the words, never the href: React keys ride in the RSC payload, and a scheduled post's URL
             must not appear before its day (seo-lint "scheduled") */}

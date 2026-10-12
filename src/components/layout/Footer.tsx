@@ -13,7 +13,15 @@
  * C: the growth-partner line, then "marketlube." across the full width —
  *    flat white type and the brand's gradient full stop. Static: no blend
  *    modes, no marquees, no glows.
- * D: legal bar.
+ * D: legal bar. Its first row is the platform credit (the Xale platform
+ *    release, 12 Oct 2026; docs/research/xale-platform-2026-10-12/links.md,
+ *    the map's first row): "Every system we build runs on Xale, the CRM
+ *    platform by Xale Private Limited. See the platform." on every route
+ *    (Xale is a product of a separate company; "every system", since the
+ *    websites, stores, brands and videos we make are not on it), with two
+ *    followed links to xale.in (its home and /platform). They keep the referrer:
+ *    rel="noopener" only, never noreferrer, nofollow or a UTM tag
+ *    (src/lib/xale-links.ts; scripts/lib/xale-lint.mjs checks every page).
  * [data-site-footer] lets the WhatsApp button step aside over it.
  *
  * Phones (< 768, mobile plan §5.9) — same DOM, laid out shorter:
@@ -40,6 +48,7 @@ import { cityPageIndexable, industryIndexable, locationIndexable, serviceIndexab
 import { IS_LIVE } from "@/lib/env";
 import { FooterFoldFallback } from "./FooterFoldFallback";
 import { whatsappHref } from "@/lib/whatsapp";
+import { XALE_HOME, XALE_PLATFORM, XALE_REL } from "@/lib/xale-links";
 
 /** The logo's full stop as a flat gradient — same cut as the header's */
 const DOT = "linear-gradient(135deg, #8bddff 0%, #4cc9ff 20%, #1f48ff 55%, #280cf2 85%)";
@@ -63,6 +72,13 @@ function consentBannerOn(): boolean {
   const clarity = /^[a-z0-9]{6,20}$/i.test(process.env.NEXT_PUBLIC_CLARITY_ID?.trim() ?? "");
   return ga4 || clarity;
 }
+
+/**
+ * The platform credit's two links: quiet, underlined (never colour alone), and inline in their
+ * sentence, so the 44 px rule's inline exception applies on phones (WCAG 2.5.8)
+ */
+const CREDIT_LINK =
+  "text-fg-2 underline decoration-fg-4 underline-offset-4 transition-colors duration-150 hover:text-fg hover:decoration-fg";
 
 const GROUP = "footer-links";
 /**
@@ -252,6 +268,24 @@ export function Footer() {
 
       {/* D — legal bar */}
       <div className="container-wide mt-7 flex flex-col gap-2 border-t border-line pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 text-[0.8125rem] text-fg-3 md:mt-10 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-4 md:gap-y-1 md:py-6">
+        {/* the platform credit: a row of its own above the legal row at every width (first on phones too).
+            The lint reads [data-xale-credit] (xale-footer: exactly these two links, on every page). */}
+        <p data-xale-credit="" className="text-pretty leading-relaxed md:basis-full md:pb-2">
+          Every system we build runs on{" "}
+          <a href={XALE_HOME} target="_blank" rel={XALE_REL} aria-label="Xale (opens in a new tab)" className={CREDIT_LINK}>
+            Xale
+          </a>
+          , the CRM platform by Xale Private Limited.{" "}
+          <a
+            href={XALE_PLATFORM}
+            target="_blank"
+            rel={XALE_REL}
+            aria-label="See the platform on xale.in (opens in a new tab)"
+            className={CREDIT_LINK}
+          >
+            See the platform.
+          </a>
+        </p>
         {/* md: one line when it fits, else two clean rows (the © line, then icons + links) */}
         <p className="max-md:order-2 md:shrink-0 md:whitespace-nowrap">© {year} Marketlube · Made in Calicut, Kerala</p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:flex-nowrap md:gap-x-6">

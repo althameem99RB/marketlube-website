@@ -132,7 +132,7 @@ Put each answer in your payroll settings, not in code, and have your HR adviser 
 - **Gratuity (in the Gulf payroll pack) and dinars (core):** gratuity built up every month from a settings table your adviser fills in, a final settlement sheet, and KWD, OMR and BHD kept to three decimals.
 - **Wage slips (core):** each worker gets a wage slip on WhatsApp. The core has English, Malayalam and Hindi; other worker languages are an add-on.
 
-No construction company runs Lintora yet: the design, the scope and the price are ready.
+No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.
 
 ## Common questions
 

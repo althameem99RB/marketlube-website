@@ -20,6 +20,7 @@ import type { Metadata } from "next";
 import { AUTHOR_KEYS, authors, site, type Author } from "@/content/site";
 import type { Film, ServicePricing } from "@/content/types";
 import { HOME_URL, pageUrl } from "@/lib/page-url";
+import { isXaleHref, XALE_SOFTWARE_REF } from "@/lib/xale-links";
 
 export const SITE_URL = site.url;
 
@@ -477,6 +478,39 @@ export function articleJsonLd(args: {
   };
 }
 
+/**
+ * A product case study's software in JSON-LD (CaseStudy.software): what the study's Article is `about`, or a
+ * node of the page's own. Never both.
+ * - A product whose home is xale.in (Xale CRM): the entity is xale.in's own, declared there with its own
+ *   description, image and publisher. This page does not define it again: the Article points at it by `about`,
+ *   with the reference and nothing else (@type, @id, name, url, and the publisher by @id). No
+ *   SoftwareApplication node of ours, so marketlube.in never states a second description of Xale's entity.
+ * - Any other product: the full node, as published on the product's own site. No offers or ratings.
+ */
+export function caseStudySoftwareLd(args: {
+  software?: { name: string; category: string; os: string; publisher: string };
+  /** the product's own address (CaseStudy.url) */
+  url?: string;
+  description: string;
+  image?: string;
+}): { about?: Record<string, unknown>; node?: Record<string, unknown> } {
+  if (!args.software) return {};
+  if (isXaleHref(args.url)) return { about: { ...XALE_SOFTWARE_REF } };
+  return {
+    node: {
+      "@context": CONTEXT,
+      "@type": "SoftwareApplication",
+      name: args.software.name,
+      applicationCategory: args.software.category,
+      operatingSystem: args.software.os,
+      url: args.url,
+      description: args.description,
+      publisher: { "@type": "Organization", name: args.software.publisher },
+      ...(args.image ? { image: args.image } : {}),
+    },
+  };
+}
+
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": CONTEXT,
@@ -627,6 +661,10 @@ export function blogPostingJsonLd(args: {
   author: Pick<Author, "id" | "name" | "url" | "jobTitle"> & { alternateName?: string };
   image?: string | string[];
   primaryImage?: string;
+  /** The entity the post is about (a post whose subject is Xale points at Xale's own node on xale.in) */
+  about?: readonly object[];
+  /** Entities the post names and links (a post that links xale.in mentions Xale's node) */
+  mentions?: readonly object[];
 }) {
   const url = abs(args.path);
   return {
@@ -646,5 +684,7 @@ export function blogPostingJsonLd(args: {
     isPartOf: { "@id": WEBSITE_ID },
     inLanguage: LANG,
     ...(args.image?.length ? { image: args.image } : {}),
+    ...(args.about?.length ? { about: args.about } : {}),
+    ...(args.mentions?.length ? { mentions: args.mentions } : {}),
   };
 }

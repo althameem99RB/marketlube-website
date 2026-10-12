@@ -3,6 +3,7 @@ title: "Landing Page Checklist: Turn Ad Clicks Into Leads"
 description: "A 25-point landing page optimisation checklist for lead ads: message match, a 2.5-second load, WhatsApp and forms, K-RERA rules and India's dark pattern rules."
 date: "2026-10-07"
 updated: "2026-10-11" # RELEASE_DAY (push 24b): the resort direct bookings guide linked from the resorts and travel row (SpiderWorks plan 24b-13)
+# 12 Oct 2026 (Xale platform release): the tracking point links Xale's web form builder (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["landing-pages", "conversion-rate", "lead-generation", "core-web-vitals", "kerala"]
 keyword: "landing page optimization checklist"
@@ -146,7 +147,7 @@ Run every new landing page through these 25 checks before the ads go live, and a
 | 24 | No fake timers, false scarcity, pre-ticked boxes or hidden "free" conditions | The dark patterns now being fined |
 | 25 | UTM tags and click IDs are saved with the lead and reach your CRM | Lets you send real sales back to the ad platforms |
 
-Point 25 is where most campaigns leak. Without the click ID stored against each lead, you can't tell Google or Meta which clicks became customers. Our guide to [offline conversion tracking](/blog/offline-conversion-tracking) shows how to keep the ID on forms, calls and WhatsApp chats and send sales back.
+Point 25 is where most campaigns leak. Without the click ID stored against each lead, you can't tell Google or Meta which clicks became customers. Our guide to [offline conversion tracking](/blog/offline-conversion-tracking) shows how to keep the ID on forms, calls and WhatsApp chats and send sales back. For the form itself, Xale, the CRM built by the team behind Marketlube, has [a web form builder](https://www.xale.in/web-forms-crm): its forms embed on any website with one snippet, and every enquiry lands in the CRM as a lead with its source, as xale.in describes it.
 
 ## Frequently asked questions
 

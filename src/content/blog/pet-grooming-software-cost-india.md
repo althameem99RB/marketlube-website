@@ -13,7 +13,7 @@ industries: []
 
 > **Quick answer:** A grooming salon's software bill has four parts: the software itself, payment fees, message fees and the time it takes to run. Monthly plans listed for Indian pet businesses start at a few hundred rupees a month. A custom system costs more at the start: our Tailora Core starts from ₹1,00,000 once, then care with hosting from ₹2,000 a month from month 4, so ₹1,18,000 before GST in year one. WhatsApp reminders cost about ₹0.115 each plus GST. Prices as listed on 12 October 2026.
 
-We are a growth partner in Calicut, and our [custom software development](/services/custom-software-development) team has designed [Tailora, a system for vet clinics, groomers, boarding and pet shops](/proposals/pet-care-management-software). Monthly plans compete with a custom build, so this guide lays both out in rupees, and says when each one is the better buy.
+We are a growth partner in Calicut, and our [custom software development](/services/custom-software-development) team has designed [Tailora, a system for vet clinics, groomers, boarding and pet shops](/proposals/pet-care-management-software). Tailora is made on [the Xale platform](https://www.xale.in/platform) (reported by our team). Monthly plans compete with a custom build, so this guide lays both out in rupees, and says when each one is the better buy.
 
 ## The four costs of running a salon on software
 
@@ -39,14 +39,14 @@ What a monthly plan does well: you start this week, and you pay little up front.
 
 ## What a custom build costs
 
-A custom system costs more on day one and less in the years after, because you own it and pay only to keep it running. Our own figures, from our price list:
+A custom system costs more on day one and less in the years after, because the build is paid once and after that you pay only to keep it running. Tailora is custom in that sense: made on the Xale platform and set up around your salon, for one fee as priced below, or as a subscription, quoted on request. Our own figures, from our price list:
 
 - **Tailora Core:** from ₹1,00,000 once, for one branch, with the first 3 months of hosting.
 - **Care with hosting:** from ₹2,000 a month, from month 4.
 - **Year one:** ₹1,00,000 + 9 months × ₹2,000 = ₹1,18,000 before GST.
 - **Each year after:** 12 × ₹2,000 = ₹24,000 before GST, plus message and payment fees at cost.
 
-Payment is half to start and half once your team has tested it. A first working draft arrives in about 7 to 10 days, and the build is live within 6 weeks. No pet business runs Tailora yet: the design, the scope and the price are ready, and we build it around your salon.
+Payment is half to start and half once your team has tested it. A first working draft arrives in about 7 to 10 days, and the build is live within 6 weeks. No pet business runs Tailora yet. It is a ready product on the Xale platform (reported by our team), set up for your business.
 
 ## Payment fees
 
@@ -69,7 +69,7 @@ That is 1,000 utility messages, or about ₹115 a month, about ₹135.70 with GS
 
 **A monthly plan fits** a single salon that only grooms, takes card payments, and wants to start this week with little cash.
 
-**A custom build fits** when the salon is one part of a bigger pet business: a vet clinic, boarding, daycare or a shop on the same premises. Then one record per pet, one bill across services and one set of reminders save the most time. It also fits when you want UPI, GST, Malayalam and WhatsApp to work the Kerala way from day one, or when you want to own the system and its data.
+**A custom build fits** when the salon is one part of a bigger pet business: a vet clinic, boarding, daycare or a shop on the same premises. Then one record per pet, one bill across services and one set of reminders save the most time. It also fits when you want UPI, GST, Malayalam and WhatsApp to work the Kerala way from day one, or when you want your data and your configuration to be yours, exportable any time, in a workspace in your business's name.
 
 A simple test: count the hours your desk spends each week on bookings, reminders and payments, and price them. If software saves five hours a week at ₹150 an hour, that is about ₹39,000 a year, more than the care fee.
 

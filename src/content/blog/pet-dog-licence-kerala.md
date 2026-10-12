@@ -62,7 +62,7 @@ A licence needs a rabies certificate, and most families get that certificate fro
 
 ## How Tailora handles this
 
-Tailora is the pet care business system in our proposal. No pet business runs it yet: the design, the scope and the price are ready. For the dog licence, the design has one part in the core build and plans two more.
+Tailora is the pet care business system in our proposal. No pet business runs Tailora yet. It is a ready product on the Xale platform (reported by our team), set up for your business. For the dog licence, one part is in the core build and two more are planned.
 
 - **In the core build, a one-tap certificate:** the rabies certificate as a PDF with the vet's name, the vet's registration number, the vaccine batch, the date and the microchip number, sent to the parent for their K-SMART upload.
 - **Planned for later, a licence block on the dog's record:** the local body, the licence number and the date it ends, usually 31 March for a panchayat licence. The proposal's coverage table lists the local licence number under "Later".

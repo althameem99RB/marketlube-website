@@ -46,6 +46,7 @@ import type { Owner } from "@/components/consult/consult";
 import { site, type AuthorKey } from "@/content/site";
 import type { BlogPost } from "@/content/types";
 import { buildMetadata, profilePageJsonLd, type PersonKey } from "@/lib/seo";
+import { outsideLinkProps } from "@/lib/xale-links";
 import {
   POSTS_SHOWN,
   personContactLine,
@@ -347,8 +348,9 @@ function Facts({
             <dt className="text-[0.8125rem] text-[#0b0d12]/70">{f.label}</dt>
             <dd className="text-right text-[1rem] font-semibold leading-snug tracking-[-0.01em]">
               {f.href && /^https?:\/\//.test(f.href) ? (
-                // another site (xale.in's author page): a new tab, as the site's other outbound links
-                <a href={f.href} target="_blank" rel="noopener noreferrer" className={link}>
+                // another site (xale.in's author page): a new tab; a link to xale.in keeps the referrer (rel from
+                // src/lib/xale-links.ts, the Xale platform release), any other site gets noreferrer too
+                <a href={f.href} {...outsideLinkProps(f.href)} className={link}>
                   {f.value}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>

@@ -28,13 +28,24 @@
  * first two (FULL_IN_FLOW): each rides the rail as a card, capture on top,
  * title at h3 size. Desktop never changes. Every chapter carries an id
  * (chapterId) for the ChapterRail jump links.
+ *
+ * Below sm only (the Xale platform release, 12 Oct 2026; MOBILE-DESIGN-PLAN
+ * 3.3): a short chapter's list of links (two or more) in the rail folds with
+ * its copy, behind the same "Read more" (LINKS_FOLD); a tile named in
+ * PHONE_TILE_OFF is left out; a link label that wraps keeps its arrow after
+ * its last word (ChapterLink). All three stay in the HTML. On a study that
+ * other pages link by a chapter's address (/case-studies/xale#built-on-xale),
+ * the chapter the address names opens its "Read more" (STORY_ID,
+ * src/lib/open-on-hash.ts), on the first load and on every later jump.
  */
 import type { CSSProperties, ReactNode } from "react";
 import type { CaseChapter, CaseImage, CaseStudy, CaseStudySlug } from "@/content/case-studies";
 import { Disclosure } from "@/components/ui/Disclosure";
+import { OpenOnHash } from "@/components/ui/OpenOnHash";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
 import { isHeldPost } from "@/lib/blog";
+import { openOnHashScript } from "@/lib/open-on-hash";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "@/components/ui/IntentLink";
 import { MotionControl, MotionGroup } from "@/components/work-slider/MotionGroup";
@@ -95,8 +106,12 @@ export const inkOn = (bg: string) => {
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 const paras = (body: string) => body.split(/\n\n+/).filter(Boolean);
 
-/** Anchor id for a chapter (ChapterRail jump links) */
-export const chapterId = (c: Pick<CaseChapter, "eyebrow">) =>
+/**
+ * Anchor id for a chapter (ChapterRail jump links): its own `id` when the chapter needs a fixed
+ * address that other pages link (/case-studies/xale#built-on-xale), else "ch-" + its eyebrow
+ */
+export const chapterId = (c: Pick<CaseChapter, "eyebrow" | "id">) =>
+  c.id ??
   `ch-${c.eyebrow
     .toLowerCase()
     .replace(/&/g, "and")
@@ -114,6 +129,22 @@ const JUMP = "scroll-mt-[calc(var(--nav-h)+4.5rem)]";
 const RAIL =
   "relative no-scrollbar max-md:flex max-md:items-start max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:-ml-[var(--pad-l)] max-md:-mr-[var(--pad-r)] max-md:pl-[var(--pad-l)] max-md:pr-[var(--pad-r)] max-md:scroll-pl-[var(--pad-l)] max-md:scroll-pr-[var(--pad-r)]";
 const RAIL_ITEM = "max-md:w-[calc(100%-3.5rem)] max-md:shrink-0 max-md:snap-start";
+
+/** The story section's id: the scope in which the chapter an address names may open (src/lib/open-on-hash.ts) */
+const STORY_ID = "story";
+
+/**
+ * Chapters whose typographic tile is left off phones (below sm; it stays in the HTML and shows from sm up).
+ * Xale's platform chapter: the tile repeats the heading above it ("The platform underneath", "Xale") and cost
+ * 245 px at 390 on the one chapter every other page links for its copy. Every other tile shows on phones as before.
+ */
+const PHONE_TILE_OFF = new Set(["built-on-xale"]);
+
+/**
+ * Below sm: a link row that follows a closed "Read more" (the <details> straight before it) folds with it, and
+ * shows again when the fold opens. CSS only, the row never leaves the HTML; with no fold before it, it shows.
+ */
+const LINKS_FOLD = "max-sm:[details:not([open])+&]:hidden";
 
 function RailBlock({
   id,
@@ -373,7 +404,8 @@ export function CaseChapters({ cs }: { cs: CaseStudy }) {
                 color={palette[(b.n + j) % palette.length]}
                 pClassName="mt-4 max-w-[52ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-2"
               />
-              <ChapterLink c={c} />
+              {/* phones: a list of links folds with the copy, so the rail's cards stay close in height */}
+              <ChapterLink c={c} fold />
             </div>
           ))}
         </RailBlock>
@@ -406,17 +438,32 @@ export function CaseChapters({ cs }: { cs: CaseStudy }) {
     );
   };
 
+  // A study with a chapter that has a fixed address is one other pages link by that address (Xale's
+  // #built-on-xale, "the platform underneath, and what we build on it"). A reader who follows it on a phone
+  // would land on a heading, one sentence and "Read more": there, the chapter the address names (any chapter of
+  // the story, so the short ones after it too) opens its fold. Nothing opens on a plain visit.
+  const addressed = cs.chapters.some((c) => c.id);
+
   return (
-    <section aria-label={`The ${cs.name} story`} className="container-wide section-y">
-      <div className="flex flex-col gap-12 md:gap-[clamp(4.5rem,9vw,8.5rem)]">
-        {/* phones: on the first load each block lays out and loads as it nears the screen (CvDefer) */}
-        {blocks.map((b) => (
-          <div key={b.n} className="cv-defer cv-bleed" style={deferHeight(b)}>
-            {storyBlock(b)}
-          </div>
-        ))}
-      </div>
-    </section>
+    <>
+      <section id={STORY_ID} aria-label={`The ${cs.name} story`} className="container-wide section-y">
+        <div className="flex flex-col gap-12 md:gap-[clamp(4.5rem,9vw,8.5rem)]">
+          {/* phones: on the first load each block lays out and loads as it nears the screen (CvDefer) */}
+          {blocks.map((b) => (
+            <div key={b.n} className="cv-defer cv-bleed" style={deferHeight(b)}>
+              {storyBlock(b)}
+            </div>
+          ))}
+        </div>
+      </section>
+      {addressed ? (
+        <>
+          {/* first load: the fold opens as the HTML is parsed, before the first paint; after that, OpenOnHash */}
+          <script dangerouslySetInnerHTML={{ __html: openOnHashScript(STORY_ID) }} />
+          <OpenOnHash scope={STORY_ID} />
+        </>
+      ) : null}
+    </>
   );
 }
 
@@ -454,23 +501,38 @@ function SoloChapter({ c, color }: { c: CaseChapter; color: string }) {
  * the page that plays them and V1, push 24b), under its copy; an https link opens in a new tab. A link
  * to a blog post that is not public yet (isHeldPost) is left out until its day (the row is only its
  * link): the page's daily regeneration brings it in.
+ *
+ * `fold` (a short chapter's card in the phone rail): below sm a list of two or more links folds with the copy
+ * (LINKS_FOLD). One link is the card's next step and stays in view; a list of three or four cost 150 to 200 px
+ * and left the rail's cards uneven (Xale's four platform chapters, 197 px at 390).
+ *
+ * Below sm the words and the arrow share one line box (as the hub's "Read next" links do, BuyerSections), so
+ * a label that wraps in a 298 px rail card ("SafarDesk, school transport in Kuwait") keeps its arrow after
+ * its last word, not alone at the card's edge. The arrow can't drop to a line of its own either: the label
+ * ends in padding as wide as the gap and the arrow, and the arrow is pulled back over it, so it takes no
+ * room on the line. From sm up the wrapper is display: contents, so the label and the arrow are the link's
+ * two flex items exactly as before.
  */
-function ChapterLink({ c }: { c: CaseChapter }) {
+function ChapterLink({ c, fold = false }: { c: CaseChapter; fold?: boolean }) {
   const links = (c.link ? [c.link].flat() : []).filter((l) => !isHeldPost(l.href));
   if (!links.length) return null;
   const cls = cn(s.hover, "inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-fg");
+  const text = (label: string, Arrow: typeof ArrowRight) => (
+    <span className="sm:contents">
+      <span className={cn(s.name, "max-sm:pr-[1.375rem]")}>{label}</span>
+      <Arrow aria-hidden className={cn(s.nudge, "size-4 shrink-0 max-sm:-ml-4 max-sm:align-[-0.2em]")} />
+    </span>
+  );
   return (
-    <p className="mt-5 flex flex-wrap gap-x-6 md:mt-6">
+    <p className={cn("mt-5 flex flex-wrap gap-x-6 md:mt-6", fold && links.length > 1 && LINKS_FOLD)}>
       {links.map((l) =>
         /^https?:/.test(l.href) ? (
           <a key={l.href} href={l.href} target="_blank" rel="noopener" className={cls}>
-            <span className={s.name}>{l.label}</span>
-            <ArrowUpRight aria-hidden className={cn(s.nudge, "size-4 shrink-0")} />
+            {text(l.label, ArrowUpRight)}
           </a>
         ) : (
           <Link key={l.href} href={l.href} className={cls}>
-            <span className={s.name}>{l.label}</span>
-            <ArrowRight aria-hidden className={cn(s.nudge, "size-4 shrink-0")} />
+            {text(l.label, ArrowRight)}
           </Link>
         ),
       )}
@@ -521,7 +583,16 @@ function FullChapter({
         />
         <ChapterLink c={c} />
       </div>
-      <div className={cn(s.rise, "lg:col-span-7", railed && "max-md:order-first")} style={i(1)}>
+      {/* below sm a tile in PHONE_TILE_OFF is left out (the grid then has one item: no gap either) */}
+      <div
+        className={cn(
+          s.rise,
+          "lg:col-span-7",
+          railed && "max-md:order-first",
+          c.tile && PHONE_TILE_OFF.has(chapterId(c)) && "max-sm:hidden",
+        )}
+        style={i(1)}
+      >
         <Visual c={c} who={who} color={color} />
       </div>
     </InView>

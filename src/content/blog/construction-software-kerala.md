@@ -13,7 +13,7 @@ industries: ["construction-interiors"]
 
 > **Quick answer:** Construction software in Kerala must do more than track a BOQ. It should carry a 1% workers' cess line on each project, hold each guest worker's Athidhi ID and welfare board number, and keep a K-SMART permit register. For developers, it should warn about K-RERA's quarterly update, due within 7 days after each quarter ends, and plan the schedule around the monsoon. GST codes on works contracts are set by your accountant, because some rates changed in September 2025. Checked on 11 October 2026; not legal advice or tax advice.
 
-We are a growth partner in Calicut, and our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors and builders](/proposals/construction-erp-software). It is a custom build, not a monthly app, and it starts from Kerala's own rules. This guide is for contractors, builders and developers from Kochi to Calicut. It covers what makes a Kerala site different, and what your system should track because of it.
+We are a growth partner in Calicut, and our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors and builders](/proposals/construction-erp-software). It is made on [the Xale platform](https://www.xale.in/platform) (reported by our team) and set up around your firm, for one fee as priced, or as a subscription, quoted on request, and it starts from Kerala's own rules. This guide is for contractors, builders and developers from Kochi to Calicut. It covers what makes a Kerala site different, and what your system should track because of it.
 
 Every source in this guide was read on 11 October 2026. On that day, many pages could only be read as search summaries. Where that matters, we say what to check at the source.
 
@@ -109,7 +109,7 @@ The rules above apply across Kerala. A few things change from place to place.
 
 **Owners abroad.** From Kochi to Calicut, many homes are built for owners who live in the Gulf. They need to see progress and payments in their own time zone.
 
-Our own office is at HiLITE Business Park in Kozhikode. You are welcome to see the design there.
+Our own office is at HiLITE Business Park in Kozhikode. You are welcome to see Lintora's sample screens there.
 
 ## A Kerala site set-up checklist
 
@@ -137,7 +137,7 @@ This is our checklist for setting up a new Kerala project in any system. Fill it
 - **Monsoon and progress:** a project calendar that marks the monsoon, a daily report that records weather and lost hours and works offline, and a monthly progress report PDF. Developers can add the real estate sales add-on, which drafts the K-RERA quarterly update. It never files on the portal.
 - **GST:** a tax code on every BOQ, bill and purchase line, with a "from" date your accountant fills in.
 
-No construction company runs Lintora yet: the design, the scope and the price are ready.
+No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.
 
 ## Common questions
 

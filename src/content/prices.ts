@@ -30,8 +30,8 @@
  * 10 enquiries (IT plan §15.1, item 5).
  *
  * The dental proposal (11 Oct 2026, docs/research/dental-2026-10-11/plan.md
- * §6): seven rows after it-support for Odanta, the dental clinic system we
- * build on a ready design (dental-core, dental-branch, dental-care,
+ * §6): seven rows after it-support for Odanta, the dental clinic system, a
+ * ready product on the Xale platform (dental-core, dental-branch, dental-care,
  * dental-voice-flow, dental-arabic, dental-paylink, dental-apps), and fixed
  * Kuwaiti dinar, Omani rial and Bahraini dinar figures (`dinar`, set by
  * DINAR_RULE) on the rows the proposal prints in all seven markets. Only
@@ -41,7 +41,7 @@
  *
  * The pet care proposal (11 Oct 2026, docs/research/pets-2026-10-11/plan.md
  * §6): seven more rows after the dental ones for Tailora, the pet care
- * business system we build on a ready design (pets-core, pets-branch,
+ * business system, a ready product on the Xale platform (pets-core, pets-branch,
  * pets-care, pets-voice-flow, pets-arabic, pets-paylink, pets-apps), on
  * Odanta's ladder and with the same dinar figures. Every one prints on the
  * Tailora proposal alone (`listedOn: "proposal"`) until the founder lists
@@ -49,7 +49,7 @@
  *
  * The construction ERP proposal (11 Oct 2026, docs/research/construction-
  * 2026-10-11/pricing.md §7): ten more rows after the pet care ones for
- * Lintora, the construction ERP we build on a ready design
+ * Lintora, the construction ERP, a ready product on the Xale platform
  * (construction-core, construction-care, construction-branch,
  * construction-company, construction-site-view, construction-payroll-gcc,
  * construction-arabic, construction-sales, construction-paylink,
@@ -58,6 +58,22 @@
  * the list's own rungs, with dinar figures by DINAR_RULE. Every one prints
  * on the Lintora proposal alone (`listedOn: "proposal"`) until the founder
  * releases the page (pricing.md §8, PD13).
+ *
+ * Xale as the platform (the founder, 13 Oct 2026: "Pricing keep to what
+ * xale says, also for enterprise custom deployement and enterprise pricing
+ * on request is also available."): a build has two ways to pay. One fee:
+ * every row below, unchanged. Or a subscription, which runs on one of
+ * Xale's own plans: priced per workspace, with every feature included and
+ * no per-user licence, in xale.in/pricing's own words (read 13 Oct 2026:
+ * "CRM pricing per workspace, every feature included."; "No per-user
+ * licence, no per-feature add-ons, no per-message markup."). The
+ * subscription has NO row and NO figure here: Xale's plan prices change,
+ * and xale.in/pricing is their one source, so a page prints
+ * SUBSCRIPTION_LINE with a link to that page, and ENTERPRISE_LINE for an
+ * enterprise deployment. The row `xale-saas` of 12 Oct 2026 (INR 1,000 a
+ * user a month, 50 in the Gulf) is withdrawn with every sentence built on
+ * it; the list holds no price charged for each user, and none of Xale's
+ * plan figures is ever printed on this site.
  */
 import type { ServiceSlug } from "@/content/types";
 
@@ -239,16 +255,19 @@ export const prices: readonly Price[] = [
   row("crm-whatsapp", "crm-development", "CRM with a WhatsApp inbox", "a CRM with a WhatsApp API inbox and automations", 500000, 25000, "once", "10 to 16 weeks", {
     detail: "On the official API, with automations",
   }),
+  // Xale as the platform (the reviewer, 12 Oct 2026): the foundation is not built for each client, it is the
+  // platform's, as the ERP service page says ("A first module, on the foundation the platform already has ...").
+  // The scope and the detail say so; the id, the figures, the unit and the timeline are as they were
   row(
     "erp-first",
     "erp-development",
     "ERP: first module",
-    "the first module with the foundation (users, roles, branches, audit log, backups)",
+    "the first module, on the foundation the platform already has (users, roles, branches, audit log, backups)",
     400000,
     20000,
     "once",
     "8 to 12 weeks",
-    { detail: "Roles, branches, audit log and backups" },
+    { detail: "On the platform's roles, branches, audit log and backups" },
   ),
   row("erp-module", "erp-development", "ERP: each further module", "each further module", 200000, 10000, "once", "4 to 8 weeks"),
   row("erp-suite", "erp-development", "ERP: four to six modules", "four to six linked modules with data migration", 1200000, 60000, "once", "5 to 8 months, in phases", {
@@ -323,13 +342,13 @@ export const prices: readonly Price[] = [
     "dental-core",
     "custom-software-development",
     "Odanta Core",
-    "a dental clinic system on our ready design: one branch, the phone and desktop apps, 3 months of hosting",
+    "a dental clinic system, a ready product on the Xale platform: one branch, the phone and desktop apps, 3 months of hosting",
     100000,
     5000,
     "once",
     "within 6 weeks",
     {
-      detail: "One branch, on our ready design",
+      detail: "One branch, on the Xale platform",
       dinar: { kwd: 400, omr: 500, bhd: 500 },
       markets: SEVEN,
       listedOn: "pricing",
@@ -420,13 +439,13 @@ export const prices: readonly Price[] = [
     "pets-core",
     "custom-software-development",
     "Tailora Core",
-    "a pet care business system on our ready design: one branch, the staff web app and the pet parent app, 3 months of hosting",
+    "a pet care business system, a ready product on the Xale platform: one branch, the staff web app and the pet parent app, 3 months of hosting",
     100000,
     5000,
     "once",
     "within 6 weeks",
     {
-      detail: "One branch, on our ready design",
+      detail: "One branch, on the Xale platform",
       dinar: { kwd: 400, omr: 500, bhd: 500 },
       markets: SEVEN,
       listedOn: "proposal",
@@ -518,13 +537,13 @@ export const prices: readonly Price[] = [
     "construction-core",
     "erp-development",
     "Lintora Core",
-    "a construction ERP on our ready design: one company and office, any number of projects, sites and users, the staff, site and client web apps, live view at one site, 3 months of hosting",
+    "a construction ERP, a ready product on the Xale platform: one company and office, any number of projects, sites and users, the staff, site and client web apps, live view at one site, 3 months of hosting",
     140000,
     5500,
     "once",
     "within 8 weeks",
     {
-      detail: "One company, on our ready design",
+      detail: "One company, on the Xale platform",
       dinar: { kwd: 450, omr: 550, bhd: 550 },
       markets: SEVEN,
       listedOn: "proposal",
@@ -705,6 +724,20 @@ export const SAR_EINVOICE_NOTE =
 /** The one Gulf sentence under /pricing's first table (Critic, proof 12 and SEO 4) */
 export const GULF_PRICE_NOTE =
   "Gulf prices are fixed figures set for Gulf projects, the same number in dirhams, Qatari riyals and Saudi riyals, never a live conversion of the rupee price. Your quote lists what the project includes, such as meetings in UAE hours, the payment gateways it needs and the VAT fields on its invoices.";
+
+/* ———————————————— the two ways to pay (Xale as the platform; the founder, 13 Oct 2026) ———————————————— */
+
+/**
+ * The second way to pay, in words alone (the founder, 13 Oct 2026: "Pricing keep to what xale says"): a build taken
+ * as a subscription runs on one of Xale's own plans. "Per workspace", "every feature included" and "no per-user
+ * licence" are xale.in/pricing's own words (read 13 Oct 2026). Never a figure, of ours or of Xale's. The page that
+ * prints it links "Xale's pricing page" to https://www.xale.in/pricing, once (scripts/data/xale-urls.txt).
+ */
+export const SUBSCRIPTION_LINE =
+  "As a subscription, it runs on one of Xale's own plans: priced per workspace, with every feature included and no per-user licence, as Xale's pricing page lists them.";
+
+/** The founder's line for an enterprise deployment (13 Oct 2026): never a figure, printed after SUBSCRIPTION_LINE */
+export const ENTERPRISE_LINE = "Enterprise custom deployment and enterprise pricing are available on request.";
 
 /* ———————————————— the dental proposal's lines (11 Oct 2026, plan §6.1, §6.4, §6.7) ———————————————— */
 

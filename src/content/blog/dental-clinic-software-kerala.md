@@ -2,6 +2,7 @@
 title: "Dental Clinic Software in Kerala: Kochi to Calicut"
 description: "What dental clinic software must do in Kerala, from Kochi to Calicut: fee lists in Malayalam and English, records kept 3 years, DPDP from May 2027, and costs."
 date: "2026-10-11" # RELEASE_DAY (Odanta, DN1): public with the proposal page; if the release slips, the real publish day (build manifest §11, note 9)
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): Odanta is made on the Xale platform (reported by our team), one fee as priced or a subscription quoted on request; the plan-or-own-system answer without a source-code promise. No rule or price changed
 category: "software-erp-and-apps"
 tags: ["dental", "clinic-software", "kerala", "kochi", "calicut", "custom-software"]
 keyword: "dental software kerala"
@@ -13,7 +14,7 @@ industries: []
 
 > **Quick answer:** In Kerala, dental clinic software should print your fee and package rates in Malayalam and English from the same price list you bill from, keep a complaints register with reference numbers, and put each dentist's State Dental Council number on every prescription and receipt. Across India it should also keep records for at least 3 years, produce copies within 72 hours and be ready for the DPDP Act's duties from 13 May 2027. Kochi and Calicut follow the same state rules, so one checklist works in both.
 
-We build custom dental clinic software (Odanta), and monthly plans compete with it. This guide covers what any system must do in Kerala, whichever you choose. Our own option is the [dental clinic software we build for Kerala clinics](/proposals/dental-clinic-management-software), made by our [custom software development](/services/custom-software-development) team.
+We build custom dental clinic software (Odanta), and monthly plans compete with it. This guide covers what any system must do in Kerala, whichever you choose. Our own option is the [dental clinic software we build for Kerala clinics](/proposals/dental-clinic-management-software), made by our [custom software development](/services/custom-software-development) team on [the platform Xale runs on](https://www.xale.in/platform) (reported by our team).
 
 ## What does Kerala's clinic law ask of your software?
 
@@ -73,7 +74,7 @@ Yes, if your patients read Malayalam first, and Section 39 already needs your fe
 
 Malayalam earns its place in the fee list, in visit reminders, in medicine instructions written as words rather than "1-0-1", and in the patient app. A native speaker should write or check every Malayalam line before a patient sees it. Meta reviews each WhatsApp template, in Malayalam as in English, before you can send it.
 
-Our proof is our team's own work, not a dental client. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube. [Xale AI](https://xale.in/ai-crm), the assistant inside Xale CRM, answers by chat or on a live voice call, as xale.in describes it. Describe a rule in plain English or Malayalam and Xale AI drafts it in the automation builder for a person to check and save. [Xale's telecaller](https://xale.in/ai-telecaller) is an AI voice agent built into Xale CRM that runs the call in Malayalam or English, as xale.in describes it. Someone on the team opens it on one student and hands the phone over. In xale.in's words, "It is a call with that person, not a list being dialled."
+Our proof is our team's own work, not a dental client. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube, and Odanta is made on the same platform. [Xale AI](https://www.xale.in/ai-crm), the assistant inside Xale CRM, answers by chat or on a live voice call, as xale.in describes it. Describe a rule in plain English or Malayalam and Xale AI drafts it in the automation builder for a person to check and save. [Xale's telecaller](https://www.xale.in/ai-telecaller) is an AI voice agent built into Xale CRM that runs the call in Malayalam or English, as xale.in describes it. Someone on the team opens it on one student and hands the phone over. In xale.in's words, "It is a call with that person, not a list being dialled."
 
 ## How should the software serve patients in the Gulf?
 
@@ -109,11 +110,11 @@ Dentobees Innovations LLP, which sells dental clinic software on yearly plans, g
 
 ## A monthly plan or your own system?
 
-A monthly plan is often the cheaper buy for a single-chair clinic, and it is ready the day you sign. Your own system is worth its price when Kerala's fee rule, Malayalam for patients, Gulf patients and visiting dentists' shares must work your way, and when you want to own the code and the data. We set out five-year costs and the questions to ask in [custom dental software or a monthly plan](/blog/custom-vs-monthly-dental-software).
+A monthly plan is often the cheaper buy for a single-chair clinic, and it is ready the day you sign. Your own system is worth its price when Kerala's fee rule, Malayalam for patients, Gulf patients and visiting dentists' shares must work your way. With Odanta you no longer have to pick one or the other: it is shaped around your clinic, and you can take it for one fee as priced, or as a subscription, quoted on request. Either way, your data and your configuration are yours, exportable any time, in a workspace in your clinic's name. We set out five-year costs and the questions to ask in [custom dental software or a monthly plan](/blog/custom-vs-monthly-dental-software).
 
 ## What does dental software cost in Kerala?
 
-Odanta Core, our build for one clinic and one branch, starts at ₹1,00,000 and includes the first 3 months of hosting. From month 4, care with hosting is from ₹2,000 a month. Prices are before GST (18%), and Meta's message fees, SMS and email fees, call minutes, AI model usage and payment gateway fees are billed at cost, in your name. We next review these prices on 9 January 2027. For monthly plans and other builders' prices, see [what dental software costs in India](/blog/dental-software-cost-india).
+Odanta Core, our build for one clinic and one branch, starts at ₹1,00,000 and includes the first 3 months of hosting. From month 4, care with hosting is from ₹2,000 a month. That is the one-fee route; as a subscription, Odanta is quoted on request. Prices are before GST (18%), and Meta's message fees, SMS and email fees, call minutes, AI model usage and payment gateway fees are billed at cost, in your name. We next review these prices on 9 January 2027. For monthly plans and other builders' prices, see [what dental software costs in India](/blog/dental-software-cost-india).
 
 ## How does Odanta handle this?
 
@@ -124,3 +125,7 @@ Odanta Core, our build for one clinic and one branch, starts at ₹1,00,000 and 
 [See Odanta's scope, sample screens and prices](/proposals/dental-clinic-management-software).
 
 No clinic runs Odanta yet; this guide is written by the team that would build it.
+
+## Changelog
+
+- 2026-10-12: Said how Odanta is made: on the Xale platform (reported by our team), the platform Xale CRM runs on. The section on a monthly plan or your own system now says you can have both: Odanta for one fee as priced, or as a subscription, quoted on request, with your data and your configuration yours and exportable any time; it no longer mentions owning the code. The link to xale.in's platform page has new wording. No rule, date or price changed.

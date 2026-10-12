@@ -1,6 +1,7 @@
 /**
  * Odanta, the dental clinic software proposal (11 October 2026): an open
- * proposal, a ready design offered to any clinic and priced "from" by
+ * proposal, a ready product on the Xale platform (reported by our team; no
+ * clinic runs it yet), offered to any clinic and priced "from" by
  * src/content/prices.ts ids. Plan: docs/research/dental-2026-10-11/plan.md
  * §5.5 (the copy), with the build manifest's §6.D (the fields) and §9 (the
  * facts and their sources). The page, its PDF and the tests read this file,
@@ -8,9 +9,10 @@
  * on a phone.
  *
  * Calls made in this copy:
- * - Honesty first (C4): no clinic runs Odanta yet. The page sells a build on
- *   a ready design, scope and price, never a product with users, results or
- *   ratings. The screens, the tour and the day are made-up data.
+ * - Honesty first (C4): no clinic runs Odanta yet. The page sells the Xale
+ *   platform set up for a clinic, with its scope and price, never a product
+ *   with users, results or ratings. The screens, the tour and the day are
+ *   made-up data.
  * - Prices: every figure of ours comes from prices.ts through
  *   src/lib/price.ts (fromIn, marketsLine, figureIn, inrCode); none is typed.
  *   The only typed money is other firms' costs (Meta's message rates, call
@@ -64,18 +66,49 @@
  *   prices.ts (Core, then 57 months of care). The range for the monthly plans
  *   is other firms' prices, as DN7's table gives them (read 11 Oct 2026):
  *   never after "from", and no vendor is named on this page.
- * - E (`builder`): the parts of Odanta our team has built once, in the
- *   published words of the case studies and of xale.in (the hub's lines, so
- *   `reused`), with ZAJEL's line as strengths.md's P6 words it (designed,
- *   development supported; never "built"), and what is new for us (strengths
- *   3.2). It replaces the "Who builds it" paragraph of "In short", and the
- *   FAQ's trust answer is now one line and a link to it.
+ * - E (`builder`): it replaces the "Who builds it" paragraph of "In short",
+ *   and the FAQ's trust answer is one line and a link to it. (Its two
+ *   columns were rewritten by the Xale platform release: see below.)
  * - F, L: the jump row and the walk-through, as the plan words them.
  * - G, I: where we are and when support runs, in the plan's line (never "in
  *   their own hours": Sunday is a working day in much of the Gulf and not one
  *   of our support days); the country table opens with what is true.
  * - K waits on the founder (PS15, PS19): nothing new is said about the
  *   advance or the price gap. J (Gulf year-one totals) is release 2.
+ *
+ * Xale as the platform (12 Oct 2026; docs/research/xale-platform-2026-10-12/
+ * plan.md 2.2, 2.3 and 4.8, narrative.md 3.6 and section 6, links.md). No
+ * title, H1, description, anchor, price or screen changed.
+ * - What Odanta is: a ready product on the Xale platform, "reported by our
+ *   team" on its first use (the line under the H1) and again in section E,
+ *   the AI proof and the first question. The platform exists and runs today, as
+ *   xale.in describes it; Odanta's own modules are configured and added for
+ *   each clinic in the weeks to go-live; no clinic runs it yet. No sentence
+ *   says that only a design exists, and none says a module of Odanta's runs
+ *   anywhere.
+ * - Section E: the left column is what the platform already has, in the
+ *   words of xale.in or of the Xale case study, each with where to check it.
+ *   The right column is Odanta's own modules and what is added on top for a
+ *   build. ReelsBuddy's ERP and ZAJEL are our team's other work, never the
+ *   platform, so neither has a row on the left (ZAJEL keeps its card below).
+ * - Ownership (rule 7): no source-code promise. Everything is customisable,
+ *   and the clinic's data and configuration are its own, in a workspace in
+ *   its name. The platform is Xale Private Limited's.
+ * - Two ways to pay: one sentence under the price, with no figure (the
+ *   founder, 12 Oct 2026: a subscription for a product is quoted on request).
+ * - Links to xale.in: three, one per target (the platform, its assistant's
+ *   page and its voice agent's page), each in section E's "Check it" line.
+ * - Hosting (the founder, 13 Oct 2026): the Xale platform is hosted on Amazon
+ *   Web Services (AWS), "reported by our team" on its first use ("In short")
+ *   and again in the hosting card and the answer to "Where is our data
+ *   kept?". No region and no city is named for the platform, and nothing
+ *   promises uptime ("the aim is zero downtime", once, in that answer). How a
+ *   workspace is kept to itself, the hourly backup and who at Xale works in a
+ *   workspace are xale.in/platform's words (read 13 Oct 2026). Hosting inside
+ *   a country is our promise for a build, never a place that exists today:
+ *   "arranged for your build and confirmed in your quote, in writing, before
+ *   you sign", and "We have set up none yet". The country table's cells say
+ *   the same, and name no city and no data centre.
  */
 import { getPrice, REVIEW_ON, type Currency, type PriceId } from "@/content/prices";
 import { figureIn, fromIn, inrCode, marketsLine } from "@/lib/price";
@@ -139,6 +172,10 @@ const XALE_AI = "Xale AI, the assistant inside Xale CRM, answers by chat or on a
 
 /** Where a buyer can check the work section E names (the hub's labels) */
 const XALE_STUDY = { label: "Xale case study", href: "/case-studies/xale" } as const;
+/** xale.in's own page on the platform (links.md: "the Xale platform" is its anchor; one link to it on the page) */
+const XALE_PLATFORM = { label: "the Xale platform", href: "https://www.xale.in/platform" } as const;
+/** The story's home on our own site: the Xale case study's chapter on the platform and what we build on it (xale-platform plan 4.1 and 9.3: each page that names Xale as its base links it once) */
+const XALE_CHAPTER = { label: "the platform's chapter in the Xale case study", href: "/case-studies/xale#built-on-xale" } as const;
 const REELSBUDDY_STUDY = { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" } as const;
 const ZAJEL_STUDY = { label: "ZAJEL case study", href: "/case-studies/zajel" } as const;
 
@@ -171,7 +208,10 @@ export const proposal: Proposal = {
   subtitle:
     "Calendar, patients, billing and accounts, stock, a patient app, reminders, and an AI assistant and receptionist, for clinics in India and the Gulf",
   kicker: "Proposal · Custom dental clinic software",
-  honesty: "No clinic runs Odanta yet. This is the system we would build for yours: the design, the scope and the price are ready.",
+  // The first sentence is the status line, unchanged (the hub's card prints it). The second says what Odanta is, with
+  // the label on this first use of the platform claim (the Xale platform release); about as long as before, so the
+  // cover prints on the same lines
+  honesty: "No clinic runs Odanta yet. It is a ready product on the Xale platform (reported by our team), set up for your clinic.",
   preparedFor: "Dental clinics in India and the Gulf, one branch or several",
   preparedBy: "Althameem Ali, co-founder, Marketlube",
   date: "11 October 2026",
@@ -228,16 +268,20 @@ export const proposal: Proposal = {
     { label: "Go-live", value: "Within 6 weeks; a first working draft in about 7 to 10 days" },
     { label: "Care and hosting", value: `From ${fromIn("dental-care", "INR")}, from month 4` },
     { label: "AI", value: `Assistant from ${fromIn("ai-assistant", "INR")} · receptionist from ${fromIn("ai-voice", "INR")}` },
-    { label: "Status", value: "A ready design and scope. No clinic runs it yet" },
+    { label: "Status", value: "A ready product on the Xale platform. No clinic runs it yet" },
   ],
 
   // Plan §5.5.4: what it is, price and time, and where we are. SEO release 1: the first paragraph carries the page's
   // main phrase once (4.1.1 B); "who builds it" moved to its own section (`builder`, 4.1.1 E); the last paragraph is
-  // the plan's line on where we are and when support runs (4.1.1 G)
+  // the plan's line on where we are and when support runs (4.1.1 G). The Xale platform release: the first paragraph
+  // names the platform once (what Odanta is), and says what exists today and what is set up for each clinic. The
+  // founder, 13 Oct 2026: the last paragraph's last sentence is the page's first line on hosting. It names the host
+  // (Amazon Web Services, with its label) and says that hosting inside a country is arranged for a build. It says
+  // "the platform", not its name: "In short" names Xale once, in its first paragraph (the test holds it to that)
   summary: [
-    "Odanta is custom dental software that we build for your clinic from a ready design. It covers what dental clinic management software, also called dental practice management software, should: the calendar, patients, the dental chart, billing and accounts, stock, a patient app, reminders and one list of follow-ups. An AI assistant and an AI receptionist can be added. No clinic runs it yet: the design, the screens and the price are ready, and we build it around how your clinic works.",
+    "Odanta is custom dental software: a ready product on the Xale platform, which we set up for your clinic. It covers what dental clinic management software, also called dental practice management software, should: the calendar, patients, the dental chart, billing and accounts, stock, a patient app, reminders and one list of follow-ups. An AI assistant and an AI receptionist can be added. The platform runs today. Odanta's own modules are configured and added around how your clinic works before go-live, and no clinic runs it yet.",
     `Odanta Core starts at ${fromIn("dental-core", "INR")} in India, with the first 3 months of hosting; in the Gulf, ${orList(gulfParts("dental-core"))}. It goes live within 6 weeks, with a first working draft in about 7 to 10 days. From month 4, care with hosting starts at ${fromIn("dental-care", "INR")}. You pay half to start and half after your team has tested it.`,
-    "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time. Clinics in Kochi and across Kerala can meet us in person, and patient data is hosted in your own country where the law asks.",
+    "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time. Clinics in Kochi and across Kerala can meet us in person. The platform is hosted on Amazon Web Services (AWS) (reported by our team), and where the law asks for patient data to stay in your country, hosting there is arranged for your build and confirmed in your quote.",
   ],
 
   // The jump row under "At a glance" (plan 4.1.1 F): the five links, in the plan's order
@@ -295,33 +339,30 @@ export const proposal: Proposal = {
     },
   },
 
-  // Section E (plan 4.1.1 E, 4.2.2; strengths.md 2.1 and 3.2): the parts of Odanta our team has built once, and what
-  // is new for us. Each `built` line is the published words of the case study it links or of xale.in (AG-P1 with
-  // AG-P6; AG-P14 always with AG-P15), as the hub prints them, so `reused`. ZAJEL's line is strengths.md's P6, word
-  // for word (the consent register's claim: designed, development supported, never "built"). No Skymark line (C19).
-  // Nothing here waits on PS15
+  // Section E (plan 4.1.1 E, 4.2.2), as the Xale platform release tells it (xale-platform plan 4.8; narrative 3.6).
+  // The lead is the deck's paragraph, then whose software Xale and ReelsBuddy's ERP are (the consent register's words).
+  // Left, "On the platform already": what the Xale platform brings to each part of Odanta, in xale.in's words (the
+  // workspace line: xale.in/platform, read 12 Oct 2026; AG-P1 with AG-P6; AG-P14 always with AG-P15) or the Xale case
+  // study's ("Control & reporting", word for word). The same sentences print on Tailora's and Lintora's pages, so
+  // `reused`. Right, "Set up and added for you": Odanta's own modules, and the parts added on top of the platform for
+  // a build. Nothing there is said to run today. ReelsBuddy's ERP is our team's other work, not the platform: it
+  // backs the accounts line on the right. ZAJEL has no line here; its card is in "Work we have done". No Skymark line
+  // (C19). Nothing here waits on PS15. The review of 12 Oct 2026: the lead keeps the plain fact release 1's lead opened
+  // with (the software our team built is not dental software), and the two Arabic voice lines (the extras and the
+  // FAQ) say again that an Arabic voice would be our first
   builder: {
-    lead: "None of this is dental software. It is other software our team has built and that runs today. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube. ReelsBuddy is a Marketlube company.",
+    lead: "Odanta is a ready product on the Xale platform (reported by our team): the clinic's calendar, billing, stock, reminders and patient app configured on the same workspaces, roles, automations and AI that run Xale CRM, by the team that built Xale CRM and the ERP ReelsBuddy runs on. That is why it goes live within 6 weeks. No clinic runs it yet. Xale CRM and ReelsBuddy's ERP are not dental software. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube. ReelsBuddy is a Marketlube company.",
     builtBefore: [
       {
-        part: "Follow-ups and enquiries, in one list",
-        built: "ReelsBuddy's ERP: leads and sales. Its dashboard showed 5,408 leads handled on 28 September 2026. Xale CRM: each staff role has its own follow-ups.",
-        check: [REELSBUDDY_STUDY, XALE_STUDY],
-        reused: true,
-      },
-      {
-        part: "Bills, payments and accounts",
-        built: "ReelsBuddy's ERP: accounts and auditing. The invoicing we have built so far runs in India.",
-        check: [REELSBUDDY_STUDY, { label: "ERP development", href: "/services/erp-development" }],
+        part: "A workspace for your clinic alone",
+        built: "The Xale platform keeps each workspace to itself, with backups and exports, as xale.in describes it.",
+        check: [XALE_PLATFORM],
         reused: true,
       },
       { part: "Roles: who sees what", built: "Xale CRM: five-level access per stage, branch and field.", check: [XALE_STUDY], reused: true },
-      {
-        part: "A login for your patients",
-        built: "Xale CRM: a student portal to follow each application. For ZAJEL, a courier in Dubai, we designed the customs portal and the app and supported their development.",
-        check: [XALE_STUDY, ZAJEL_STUDY],
-      },
+      { part: "Follow-ups, a list for each role", built: "Xale CRM: each staff role has its own follow-ups.", check: [XALE_STUDY], reused: true },
       { part: "Reminders as rules, with a run log", built: "Xale CRM: 26 automation actions, retried and logged in plain English.", check: [XALE_STUDY], reused: true },
+      { part: "A login for your patients", built: "Xale CRM: a student portal to follow each application.", check: [XALE_STUDY], reused: true },
       {
         part: "Ask Odanta, the AI assistant (an add-on)",
         built: `${XALE_AI} Each answer shows what it looked up and the filters it used, so a number can be checked.`,
@@ -331,30 +372,28 @@ export const proposal: Proposal = {
       {
         part: "Odanta Voice, the AI receptionist (an add-on)",
         built: XALE_TELECALLER,
-        // xale.in's home page and our AI page, which links xale.in's own page on it: this content's test lets the
-        // voice agent's name appear only inside its approved lines, so neither a label nor an address carries it
+        // xale.in's own page on it, and our AI page. The page's address holds a word this content prints only inside
+        // its approved lines, so the test names this one address as the exception; the label does not carry the word
         check: [
-          { label: "xale.in", href: "https://www.xale.in" },
+          { label: "Xale's page on its voice agent", href: "https://www.xale.in/ai-telecaller" },
           { label: "AI automation", href: "/services/ai-automation" },
         ],
         reused: true,
       },
     ],
     newForYou: [
-      "Dental work itself: the tooth chart, treatment plans, and stock by batch and expiry date. We have no dental client.",
-      "A link to NABIDH, Malaffi, Riayati, NPHIES, eClaimLink or Shafafiya. We have connected to none yet.",
-      "Hosting inside the UAE or Saudi Arabia.",
-      "Arabic screens, and an Arabic voice.",
-      "An AI call that a rule starts. Xale's telecaller is a call a person starts on one student.",
-      "The running system. Odanta's design, screens and scope are ready, and the working system is built when a clinic orders it.",
+      "Odanta's own modules, set up on the platform around your clinic: the calendar, the tooth chart and treatment plans, billing and accounts, stock by batch and expiry date, and the patient app. No clinic runs them yet, and we have no dental client.",
+      "Bills and accounts: our team built accounts and auditing once, in ReelsBuddy's ERP. The invoicing we have built so far runs in India.",
+      "Added on top of the platform for your build, when you need them: a link to NABIDH, Malaffi, Riayati, NPHIES, eClaimLink or Shafafiya (we have connected to none yet), hosting inside the UAE or Saudi Arabia, Arabic screens and an Arabic voice.",
+      "An AI call that a rule starts, added on top for Odanta Voice. Xale's telecaller is a call a person starts on one student.",
     ],
     checks: [
       {
-        text: "Open xale.in, then read the Xale case study, the ReelsBuddy case study and the ZAJEL case study. ReelsBuddy's ERP is private: its case study shows screens from the live system with the names blurred, and you cannot open the system itself.",
-        links: [{ label: "xale.in", href: "https://www.xale.in" }, XALE_STUDY, REELSBUDDY_STUDY, ZAJEL_STUDY],
+        text: "Read the platform's chapter in the Xale case study, then the ReelsBuddy case study and the ZAJEL case study. ReelsBuddy's ERP is private: its case study shows screens from the live system with the names blurred, and you cannot open the system itself.",
+        links: [XALE_CHAPTER, REELSBUDDY_STUDY, ZAJEL_STUDY],
       },
       {
-        text: "Open the 10 sample screens on this page. They show the design with a made-up clinic, not a system that runs.",
+        text: "Open the 10 sample screens on this page. They are samples with a made-up clinic, not a clinic's live system.",
         links: [{ label: "10 sample screens", href: "#screens" }],
       },
       {
@@ -574,9 +613,12 @@ export const proposal: Proposal = {
       text: "Reminder and follow-up calls follow each country's rules. In India, your clinic declares automated calling to its telecom provider before the receptionist makes calls (TRAI's rules of 18 September 2026, from mid-November 2026 at the earliest). In the UAE, patient data and call recordings stay in the UAE, so the assistant and the receptionist go live there only on voice and model services hosted in the UAE. Elsewhere in the Gulf, the AI assistant and receptionist stay off until your adviser and telecom provider confirm the call and data rules; WhatsApp, SMS and email reminders can run from day one.",
       link: { label: "Dental recalls and follow-up calls: the rules", href: "/blog/dental-recall-follow-up-automation" },
     },
-    proof: ["Built by the team behind Xale CRM.", XALE_AI, XALE_TELECALLER],
+    // "Built by the team behind Xale CRM." is the register's line and stays; the platform line beside it is the
+    // founder's report, so it carries the label (xale-platform plan 2.3)
+    proof: ["Built by the team behind Xale CRM.", "On the Xale platform (reported by our team).", XALE_AI, XALE_TELECALLER],
     proofLink: { label: "See our AI work", href: "/services/ai-automation" },
-    gap: "Xale's telecaller is a call a person starts on one student. Odanta Voice's outgoing calls are started by your rules, so we describe them only as calls to your own patients about their own visits, bills and follow-ups, inside the hours you set.",
+    // the telecaller's sentence is the approved one, word for word; the platform sentence after it does not name it
+    gap: "Xale's telecaller is a call a person starts on one student. Odanta Voice's outgoing calls are started by your rules, so we describe them only as calls to your own patients about their own visits, bills and follow-ups, inside the hours you set. Both are on the same platform (reported by our team), and the call a rule starts is added on top for your build.",
   },
 
   // Plan §5.5.7: seven roles and the AI receptionist's limited role
@@ -860,7 +902,9 @@ export const proposal: Proposal = {
   },
 
   // Plan §5.5.11; facts and sources in the build manifest §9 (rules.md §0 to §9 and §11, read 9 to 11 Oct 2026). Each row
-  // links its guide only while that post is public (the template checks)
+  // links its guide only while that post is public (the template checks). "Where the data lives" (the founder, 13 Oct
+  // 2026): on the Xale platform, or inside the country once that is arranged for a build. No cell names a city or a
+  // data centre, because we have set up no hosting inside a country yet
   markets: {
     title: "What changes by country",
     // SEO release 1 (plan 4.1.1 I): where we are, that no customer in these countries runs it, and whose reading this is
@@ -873,7 +917,7 @@ export const proposal: Proposal = {
         bill: "Treatment is GST-exempt; cosmetic lines as your accountant sets them; our fee carries 18% GST",
         // Dentists' code of ethics, 2014 (primary); Kerala's Act, s. 39 (our post; the Act's text to verify)
         records: "Records kept at least 3 years, copies within 72 hours; Kerala: the fee list in Malayalam and English",
-        data: "Mumbai",
+        data: "On the Xale platform; its location in writing on request",
         // TRAI's Third Amendment, 18 Sep 2026 (ai-agents facts.md §1.3)
         ai: "The assistant and incoming calls at launch; outgoing calls once you have declared automated calling to your telecom provider (TRAI's rule, from mid-November 2026 at the earliest)",
         post: POSTS.kerala,
@@ -884,7 +928,7 @@ export const proposal: Proposal = {
         // Cabinet Decision 52 of 2017 (primary); Federal Law No. 2 of 2019, Arts. 13, 20, 21 (primary)
         bill: "0% VAT for treatment, 5% for cosmetic work",
         records: "Dubai: NABIDH; Abu Dhabi: Malaffi; northern emirates: Riayati (in the UAE packs, quoted); records kept 25 years; Emirates ID in every file",
-        data: "Inside the UAE, with backups and call recordings",
+        data: "Inside the UAE, with backups and call recordings: arranged for your build and confirmed in your quote",
         ai: "Only on voice and model services hosted in the UAE",
         post: POSTS.uae,
       },
@@ -895,7 +939,7 @@ export const proposal: Proposal = {
         // guideline returns 404: checks.md §4)
         bill: "15% VAT; Fatoora e-invoicing by 1 February 2027 for Wave 25",
         records: "NPHIES claims (quoted)",
-        data: "Dammam or Riyadh",
+        data: "Inside the Kingdom, arranged for your build and confirmed in your quote",
         ai: "Off until your adviser confirms",
         post: POSTS.rules,
       },
@@ -905,7 +949,7 @@ export const proposal: Proposal = {
         // PwC, 17 Sep 2026; DLA Piper on the PDPPL, Art. 16 (secondary)
         bill: "No VAT",
         records: "A permit before processing health data",
-        data: "Doha",
+        data: "Inside Qatar, arranged for your build and confirmed in your quote",
         ai: "Off until your adviser confirms",
         post: POSTS.qatar,
       },
@@ -917,7 +961,7 @@ export const proposal: Proposal = {
         // only]); Law No. 70 of 2020 (Chambers 2026, secondary); KNET gateways (facts-SD); ISO 4217, 17 Sep 2026 (primary)
         bill: "No VAT; bills in three decimals; KNET for online payments",
         records: "Written consent before sharing patient information",
-        data: "A Kuwaiti data centre, or the nearest region with your agreement",
+        data: "On the Xale platform with your agreement, or inside Kuwait, arranged for your build",
         ai: "Off until your adviser confirms",
         post: POSTS.kuwait,
       },
@@ -930,17 +974,18 @@ export const proposal: Proposal = {
         // the Ministry". rules.md §6 had both as [search only] (CMS, 11 Feb 2026, secondary). ISO 4217 (primary)
         bill: "Healthcare is exempt from VAT; bills in three decimals",
         records: "A permit before processing health data",
-        data: "The nearest region, with your agreement",
+        data: "On the Xale platform, with your agreement",
         ai: "Off until your adviser confirms",
         post: POSTS.rules,
       },
       {
         country: "Bahrain",
         currency: "BHD",
-        // NBR's healthcare VAT guide v1.2, 31 Mar 2026; Law No. 30 of 2018, Arts. 12, 13; AWS notice, 15 Sep 2026 (primary)
+        // NBR's healthcare VAT guide v1.2, 31 Mar 2026; Law No. 30 of 2018, Arts. 12, 13 (primary). The data cell names no
+        // host's region since 13 Oct 2026 (it said which one we would not use): where the data lives is agreed first
         bill: "0% VAT for treatment, 10% for whitening; bills in three decimals",
         records: "Sending data abroad needs a listed country, the authority's approval or the patient's consent",
-        data: "Not AWS Bahrain; agreed with you",
+        data: "Agreed with you before the build",
         ai: "Off until your adviser confirms",
         post: POSTS.rules,
       },
@@ -948,7 +993,8 @@ export const proposal: Proposal = {
     note: "In the Gulf, your price is Core plus your country's pack, quoted: in the UAE, hosting inside the UAE, and NABIDH in Dubai or Malaffi with ADHICS in Abu Dhabi; in Saudi Arabia, ZATCA e-invoicing and hosting in the Kingdom.",
   },
 
-  // Plan §5.5.12 (rules.md §9 and §12 for the hosting card)
+  // Plan §5.5.12 (rules.md §9 and §12 for the hosting card's sentence on UAE law). The hosting card since 13 Oct 2026:
+  // the host by name with its label, xale.in's words on the workspace and on Xale's team, then the law and our promise
   tech: [
     {
       title: "A phone app, no app store needed",
@@ -960,7 +1006,7 @@ export const proposal: Proposal = {
     },
     {
       title: "Hosted in your country where the law asks",
-      body: "India: Mumbai. The UAE: inside the UAE, with backups and call recordings there too, because UAE law does not allow health data from care given in the UAE to be stored or processed abroad except in a few narrow cases. Saudi Arabia: Dammam or Riyadh. Qatar: Doha. Kuwait, Oman and Bahrain: the nearest region with your agreement, or a local data centre.",
+      body: "Odanta runs on the Xale platform, hosted on Amazon Web Services (AWS) (reported by our team). Your workspace is kept apart from every other, and Xale's team helps inside your workspace when you ask for onboarding or support, as xale.in describes it. UAE law does not allow health data from care given in the UAE to be stored or processed abroad except in a few narrow cases. So where your country's law asks, hosting inside your country, with backups and call recordings there too, is arranged for your build and confirmed in your quote, in writing, before you sign. We have set up none yet.",
     },
     {
       title: "Daily backups of your data and your files",
@@ -972,7 +1018,7 @@ export const proposal: Proposal = {
     },
     {
       title: "Your data is always yours",
-      body: "Export your data to Excel at any time. The source code is handed over on request after the final payment.",
+      body: "Everything in Odanta is customisable: fields, pipelines, roles, modules, automations and reports. Your data and your configuration are yours, exportable any time, in a workspace in your clinic's name.",
     },
   ],
 
@@ -1078,7 +1124,8 @@ export const proposal: Proposal = {
       label: "Odanta Voice with all five dental flows (incoming calls, confirmations, next sittings and recalls, balances, after-surgery check-ins)",
       ids: ["ai-voice", "dental-voice-flow", "dental-voice-flow", "dental-voice-flow", "dental-voice-flow"],
     },
-    why: "The design, the screens and the scope are ready, so you pay for building Odanta around your clinic on that design, not for designing it from nothing.",
+    // the second sentence is the founder's two ways to pay (12 Oct 2026): a product's subscription is quoted, so no figure
+    why: "The platform, the design and the scope are ready, so you pay for setting Odanta up around your clinic. One fee as priced here, or as a subscription, quoted on request.",
     includes: { text: "Odanta Core includes every core area in the coverage table, for one branch.", link: { label: "the coverage table", href: "#coverage" } },
     gulfPack:
       "In the Gulf, your country's pack is quoted on top: hosting in your country where the law asks, and the exchange or e-invoicing your licence needs (NABIDH in Dubai, Malaffi in Abu Dhabi, ZATCA in Saudi Arabia).",
@@ -1098,7 +1145,7 @@ export const proposal: Proposal = {
       name: "Odanta Voice, the AI receptionist: first call flow",
       detail: "One call flow in one language (English or Malayalam), on your existing telephony, then a 30-day pilot; the default first flow is incoming reception",
       price: "ai-voice",
-      note: "In the UAE, AI calls run only on a voice service hosted in the UAE. Elsewhere in the Gulf, they start only after your telecom provider and adviser confirm. An Arabic voice is new work for us, tested on your own calls first.",
+      note: "In the UAE, AI calls run only on a voice service hosted in the UAE. Elsewhere in the Gulf, they start only after your telecom provider and adviser confirm. An Arabic voice would be our first: it is added for your build and tested on your own calls first.",
     },
     {
       name: "Each further call flow",
@@ -1156,8 +1203,8 @@ export const proposal: Proposal = {
     },
     {
       name: "A dedicated server",
-      detail: "A server for your clinic alone, in place of the shared one in your country",
-      note: "Also quoted: Abu Dhabi's set-up under ADHICS (hosting in the UAE, keys held by you, and support from inside the UAE or under an exemption from the Department of Health) and a local data centre in Kuwait.",
+      detail: "A server for your clinic alone, in place of the shared platform",
+      note: "Also quoted: Abu Dhabi's set-up under ADHICS (hosting in the UAE, keys held by you, and support from inside the UAE or under an exemption from the Department of Health) and hosting inside Kuwait.",
       quoted: true,
     },
   ],
@@ -1189,7 +1236,7 @@ export const proposal: Proposal = {
     "Payment: 50% advance to start, and 50% on completion and testing approval (each build and each add-on).",
     `Prices reviewed on ${REVIEWED}. Your written quote fixes your price.`,
     "Changes asked for after approval are quoted separately.",
-    "Your data is always yours. The source code is handed over on request after the final payment.",
+    "Your data and your configuration are yours, exportable any time, in a workspace in your clinic's name. Everything in Odanta is customisable.",
     "From month 4, care covers hosting, daily backups, security updates and fixes. New features are quoted separately.",
     "Usage is billed at cost, in your clinic's name.",
     "The AI parts go live country by country: in India at launch, with the receptionist's outgoing calls once your telecom provider has your declaration of automated calls; in the UAE only on voice and model services hosted in the UAE; elsewhere in the Gulf once your adviser and telecom provider confirm.",
@@ -1202,7 +1249,9 @@ export const proposal: Proposal = {
   faqs: [
     {
       q: "Is Odanta a ready product?",
-      a: "Not yet. No clinic runs Odanta today. The design, these screens, the scope and the price are ready, and we build Odanta around your chairs, dentists, price list and roles. You see a first working draft in about 7 to 10 days, and you pay the second half only after your team has tested it and approved it.",
+      // The review of 12 Oct 2026: the answer opens as the line under the H1 does (a ready product on the Xale platform,
+      // reported by our team), not "Its platform is.", and still says in its second sentence that no one runs it yet
+      a: "Yes, as a product on the Xale platform (reported by our team): the platform runs today, and Odanta's own modules are configured and added for your clinic before go-live. No clinic runs it yet. What runs today is Xale's workspaces, roles, automations, reports and AI, as xale.in describes them. Odanta's modules are set up on your chairs, dentists, price list and roles, and go-live is within 6 weeks. You see a first working draft in about 7 to 10 days, and you pay the second half only after your team has tested it and approved it.",
     },
     {
       q: "What does it cost in India and in the Gulf?",
@@ -1210,11 +1259,13 @@ export const proposal: Proposal = {
     },
     {
       q: "Who owns the data and the code?",
-      a: "You do. You can export your data to Excel at any time, and the source code is handed over on request after the final payment.",
+      a: "Your data and your configuration are yours, in a workspace in your clinic's name, and you can export your data to Excel at any time. Everything in Odanta is customisable: fields, pipelines, roles, modules, automations and reports. The platform under it is Xale, made by Xale Private Limited.",
     },
     {
       q: "Where is our data kept?",
-      a: "In your own country where the law asks, as “How it is built” explains: India in Mumbai; the UAE inside the UAE; Saudi Arabia in Dammam or Riyadh; Qatar in Doha; Kuwait, Oman and Bahrain in the nearest region with your agreement, or a local data centre. For UAE clinics, records, backups and call recordings all stay in the UAE. In Abu Dhabi, support must also come from inside the UAE or under an exemption from the Department of Health, and we plan that with you before we start. This is our reading of each country's rules in October 2026, not legal advice; your adviser confirms it before go-live.",
+      // the founder, 13 Oct 2026: where the platform is hosted (our team's report), how a workspace is kept to itself
+      // and who at Xale works in it (xale.in/platform's words, read 13 Oct 2026), then each country's rule and our promise
+      a: "On the Xale platform, hosted on Amazon Web Services (AWS) (reported by our team); the aim is zero downtime. Your workspace is kept to itself, as xale.in describes it: every read and write carries your workspace's ID, and the database is backed up every hour to off-site storage. In xale.in's words, “Xale's own team operates the platform and its backups, and helps inside your workspace when you ask for onboarding or support.” Where the law keeps patient data in your country, as UAE law does for records, backups and call recordings, hosting there is arranged for your build and confirmed in your quote, in writing, before you sign. In Abu Dhabi, support must also come from inside the UAE or under an exemption from the Department of Health, and we plan that with you before we start. If your contract needs the hosting location in writing, ask and we get it from Xale. This is our reading of each country's rules in October 2026, not legal advice; your adviser confirms it before go-live.",
     },
     {
       q: "Does the AI receptionist say it is an AI? When does a person take over?",
@@ -1230,7 +1281,7 @@ export const proposal: Proposal = {
     },
     {
       q: "Does it work in Malayalam and Arabic?",
-      a: "The patient app, patient messages and the printed fee list come in English and Malayalam with Odanta Core, and Ask Odanta takes questions in English or Malayalam. A native speaker checks every Malayalam line before it is printed. Arabic screens, prescriptions, invoices and consent forms are an extra, written with a native Arabic writer and never machine-translated. An Arabic voice for Odanta Voice would be new work for us, tested on your own calls before it goes live.",
+      a: "The patient app, patient messages and the printed fee list come in English and Malayalam with Odanta Core, and Ask Odanta takes questions in English or Malayalam. A native speaker checks every Malayalam line before it is printed. Arabic screens, prescriptions, invoices and consent forms are an extra, written with a native Arabic writer and never machine-translated. An Arabic voice for Odanta Voice would be our first: it is added for your build and tested on your own calls before it goes live.",
     },
     {
       q: "Are NABIDH, Malaffi, Riayati, NPHIES or ZATCA included?",
@@ -1262,8 +1313,8 @@ export const proposal: Proposal = {
     // SEO release 1 (plan 4.1.1 E): one line and a link; the section says it in full
     {
       q: "Why trust a team with no dental client yet?",
-      a: "Judge us on software our own team has built and that runs today, and on what we say would be new for us in your build.",
-      link: { label: "Who builds it: built before, and new for you", href: "#builder" },
+      a: "Judge us on the platform Odanta is made on, which runs today, and on what we say is added on top for your build.",
+      link: { label: "Who builds it: on the platform already, and added for you", href: "#builder" },
     },
     {
       q: "Can we change things later?",

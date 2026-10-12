@@ -2,7 +2,7 @@
 title: "AI in ERP: Practical Uses for Growing Firms"
 description: "AI in ERP for growing Indian firms: what Odoo, Zoho Books, Tally and Business Central ship in 2026, the tasks that pay back first and the data to fix first."
 date: "2026-10-07"
-updated: "2026-10-09" # RELEASE_DAY (push 25): the disclosure names the custom ERPs we build and links the ERP page (IT plan §17.5.5)
+updated: "2026-10-12" # Xale platform release: our route is modules on Xale with AI as the top layer; Xale AI in xale.in's words
 category: "software-erp-and-apps"
 tags: ["ai", "erp", "ai-in-erp", "odoo", "tally", "zoho-books", "custom-erp"]
 keyword: "ai in erp"
@@ -14,7 +14,7 @@ industries: ["retail-ecommerce", "fmcg-food-brands"]
 
 > **Quick answer:** In 2026, AI in an ERP does three useful jobs: it reads invoices and receipts into draft entries, answers questions about your data in plain language, and, in the newest releases, acts as an agent that creates or updates records with a person approving. Odoo 20, Zoho Books, Tally (through its new Docs by Ira service) and Business Central all ship some of this; ERPNext relies on add-ons. Start with document capture and plain-language reports, keep GST and e-invoicing logic in certified tools, and clean your master data first.
 
-Full disclosure: we build [custom ERPs](/services/erp-development) and other custom software, including the ERP that ReelsBuddy, a Marketlube company, runs on. So we are not neutral on build versus buy. Every vendor fact below comes from the vendor's own pages, read on 4 October 2026.
+Full disclosure: we build [custom ERPs](/services/erp-development) as modules on [the platform behind Xale CRM](https://www.xale.in/platform), as our team reports, and our team built the ERP that ReelsBuddy, a Marketlube company, runs on. So we are not neutral on build versus buy. Every vendor fact below comes from the vendor's own pages, read on 4 October 2026.
 
 This guide is for owners and finance heads in India and the Gulf who run on Tally, Zoho, Odoo or a custom system and want to know which AI features are real, which pay back, and what has to be true before switching them on.
 
@@ -124,9 +124,11 @@ Build when one of these is true:
 - **Your ERP is custom.** A system like ReelsBuddy's has no vendor shipping AI into it, so the AI is designed in, module by module, where the table above says it pays.
 - **The AI must work across systems.** A quote drafted from a WhatsApp chat, checked against stock in the ERP and logged in the CRM needs one [automated workflow](/services/ai-automation) designed across all three, not three vendors' assistants.
 - **Language matters.** Malayalam or Arabic documents and questions, tested on your own data.
-- **You want to choose the model and where data is processed.** Your own build can pick a model provider, and in some cases an Indian data region, and change it later.
+- **You want a say in the model and where data is processed.** Ask any builder or platform which model providers it uses, where the data is processed and whether either can change later.
 
-Building AI into business software means choosing a pattern (a single prompt, retrieval over your own data, or tools an agent can call), a model, and how answers stay inside each user's permissions. Our [guide to LLM integration](/blog/llm-integration-guide) walks through those choices and their running costs.
+Our own route is modules on Xale, with the AI added last. An AI that takes an enquiry on WhatsApp or answers a caller is useful only if what it hears lands in the system: kept as a lead with its context, handed to a person when it should be, and there in the reports the next morning. On Xale what it needs is already there, from leads, follow-ups and call records to roles, automations and reports, as our team reports. So the AI's own work is the conversation. Xale AI is already in the workspace: it answers by chat or a live voice call, Malayalam by default and English on a click, and drafts automation rules from plain words, as [Xale's AI CRM page](https://www.xale.in/ai-crm) describes it. For calls, the pattern we follow keeps a person in control. [Xale's AI telecaller](https://www.xale.in/ai-telecaller) takes a call only once a person opens it on one student and hands over the phone, and it writes the note and the agreed callback itself.
+
+Building AI into business software that has none means choosing a pattern (a single prompt, retrieval over your own data, or tools an agent can call), a model, and how answers stay inside each user's permissions. Our [guide to LLM integration](/blog/llm-integration-guide) walks through those choices and their running costs.
 
 ## Frequently asked questions
 
@@ -148,9 +150,10 @@ Some tools can be configured to act on their own, but the safer products are bui
 
 ## What to do next
 
-Pick one job from the payback list, usually supplier invoice capture, and run it for a month on real documents. Count the entries drafted, the corrections and the hours saved. If the AI in your current ERP covers it, you're done. If your ERP is custom, or the job spans your CRM, WhatsApp and accounts, [tell us how your operations run today](/contact) and we will sketch where AI would pay, and where it wouldn't.
+Pick one job from the payback list, usually supplier invoice capture, and run it for a month on real documents. Count the entries drafted, the corrections and the hours saved. If the AI in your current ERP covers it, you're done. If your ERP is custom, or the job spans your CRM, WhatsApp and accounts, [tell us how your operations run today](/contact) and we will sketch where AI would pay, and where it wouldn't. Our own route is set out in [the platform underneath, and what we build on it](/case-studies/xale#built-on-xale).
 
 ## Changelog
 
 - 2026-10-08: ReelsBuddy's output corrected to 3,000+ videos so far (reported by our team, October 2026).
 - 2026-10-09: The disclosure now names the custom ERPs we build and links our ERP development page, which went live that day.
+- 2026-10-12: Added our own route to "Should you buy the AI features or build them?": modules configured on Xale with AI as the top layer, as our team reports, and Xale AI and its telecaller described in xale.in's words. The line about choosing a model in your own build now asks the same question of any builder or platform. The paragraph on our own route is in this guide's own words, with the same facts.

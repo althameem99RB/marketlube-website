@@ -2,6 +2,7 @@
 title: "Dental Software Cost in India (2026): Plans and Custom"
 description: "What dental software costs in India in 2026: monthly plans compared, our custom build from ₹1,00,000, Gulf prices, and the running costs of messages and calls."
 date: "2026-10-11" # RELEASE_DAY (Odanta, DN8): public with the proposal page; if the release slips, the real publish day (build manifest §11, note 9); every vendor price re-read on 11 Oct 2026
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): Odanta is made on the Xale platform (reported by our team), one fee as priced or a subscription quoted on request; the cost line now names the platform as the reason. No price changed; the founder's decisions of 13 Oct 2026: hosting inside a Gulf country reads as arranged for a build and confirmed in the quote in writing, none set up yet
 category: "software-erp-and-apps"
 tags: ["dental", "clinic-software", "pricing", "india", "custom-software"]
 keyword: "dental software price in india"
@@ -13,7 +14,7 @@ industries: []
 
 > **Quick answer:** Most dental clinic software prices in India run ₹3,830 to ₹38,000 a year, and two vendors offer a free plan with limits (prices re-read on 11 October 2026). Custom systems cost more at the start: Sphyx prints custom builds from ₹50,000, and our Odanta Core is from ₹1,00,000 once, then care from ₹2,000 a month from month 4, which makes at least ₹1,18,000 before GST in year one. Messages and calls usually cost extra: ₹0.115 to ₹0.8631 per WhatsApp message plus GST at Meta's rates, and about ₹1.78 to ₹2.39 a minute for AI calls, by our estimate.
 
-We build custom dental clinic software (Odanta), and monthly plans compete with it. Our [custom software development](/services/custom-software-development) team designed [Odanta, a dental clinic system we build and price in the open](/proposals/dental-clinic-management-software).
+We build custom dental clinic software (Odanta), and monthly plans compete with it. Our [custom software development](/services/custom-software-development) team designed [Odanta, a dental clinic system we build and price in the open](/proposals/dental-clinic-management-software). Odanta is made on [the Xale platform](https://www.xale.in/platform) (reported by our team), and a clinic can take it for one fee as priced, or as a subscription, quoted on request.
 
 ## What do monthly and yearly dental software plans cost in India?
 
@@ -57,7 +58,7 @@ Odanta Core starts from ₹1,00,000, paid once. For that you get:
 - one import of your records from Excel or your old software;
 - testing, a walkthrough and the first 3 months of hosting.
 
-A first working draft comes in about 7 to 10 days, and the system goes live within 6 weeks. It costs less than a build from scratch because its design and scope already exist; the work is building it around your clinic on that design. The honest catch: no clinic runs Odanta yet.
+A first working draft comes in about 7 to 10 days, and the system goes live within 6 weeks. It costs less than a from-scratch build because it is made on the Xale platform: the workspaces, roles, automations and AI that run Xale CRM already exist, and so do Odanta's design and scope, so the work is setting it up around your clinic. The honest catch: no clinic runs Odanta yet.
 
 ## Which running costs do most price lists leave out?
 
@@ -96,7 +97,7 @@ Our Gulf prices are fixed figures we set for Gulf work, not a conversion of the 
 
 - **Care with hosting** is from AED, QAR or SAR 500 a month (KWD 40; OMR or BHD 50), once a shared deployment runs in your country. Until then, hosting is quoted.
 - **Arabic** for staff and patients, written with a native Arabic writer, is from AED, QAR or SAR 5,000 (KWD 400; OMR or BHD 500).
-- **Quoted on top:** insurance e-claims and your country's pack. A pack covers hosting inside your country if its law needs it, and the links your licence needs, such as NABIDH in Dubai, Malaffi in Abu Dhabi or ZATCA e-invoicing in Saudi Arabia. We have connected no system to NABIDH, Malaffi or NPHIES yet, so we quote once the authority's steps are known.
+- **Quoted on top:** insurance e-claims and your country's pack. A pack covers hosting inside your country if its law asks for it, arranged for your build and confirmed in your quote, in writing (we have set up none yet), and the links your licence needs, such as NABIDH in Dubai, Malaffi in Abu Dhabi or ZATCA e-invoicing in Saudi Arabia. We have connected no system to NABIDH, Malaffi or NPHIES yet, so we quote once the authority's steps are known.
 - **AI add-ons wait for the rules.** In the UAE they run only on services hosted in the UAE. In Saudi Arabia, Qatar, Kuwait, Oman and Bahrain they stay off until your adviser and telecom provider confirm.
 
 Messages cost differently too: a WhatsApp message to a UAE number costs AED 0.0576 for utility and AED 0.2115 for marketing, plus 5% VAT, at Meta's rates from 1 October 2026 as [ChatMaxima lists them](https://chatmaxima.com/whatsapp-api-pricing/uae/) (read 11 October 2026). For what UAE rules ask of the software, see our guide to [dental software in Dubai and the UAE](/blog/dental-software-dubai-uae).
@@ -134,7 +135,7 @@ So for most clinics the 18% GST on software is a cost, not a credit. Odanta's fi
 
 ## How is Odanta priced?
 
-Every Odanta price comes from one list, in seven currencies. These are starting prices before GST (18%) in India and before VAT where it applies in the Gulf, next reviewed on 9 January 2027. You pay 50% to start and 50% once your team has tested the work and approved it. Odanta Core and its care also sit on [our pricing page](/pricing).
+Every Odanta price comes from one list, in seven currencies. These are the one-fee prices; as a subscription, Odanta is quoted on request. They are starting prices before GST (18%) in India and before VAT where it applies in the Gulf, next reviewed on 9 January 2027. You pay 50% to start and 50% once your team has tested the work and approved it. Odanta Core and its care also sit on [our pricing page](/pricing).
 
 | Odanta price list | India | AED, QAR or SAR | KWD | OMR or BHD |
 |---|---|---|---|---|
@@ -159,3 +160,7 @@ With the AI assistant, the build starts at ₹2,50,000; add the AI receptionist'
 [See Odanta's design, sample screens and full price list](/proposals/dental-clinic-management-software).
 
 No clinic runs Odanta yet; this guide is written by the team that would build it.
+
+## Changelog
+
+- 2026-10-12: Said how Odanta is made: on the Xale platform (reported by our team), which is why it costs less than a from-scratch build, and that a clinic can take it for one fee as priced, or as a subscription, quoted on request. Hosting inside a Gulf country now reads as arranged for a clinic's build and confirmed in its quote, in writing, with none set up yet (the founder's decisions of 13 October 2026). No vendor price and no Odanta price changed.

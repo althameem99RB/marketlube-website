@@ -1,7 +1,8 @@
 /**
  * /proposals/pet-care-management-software: Tailora, the pet care business
  * software proposal (11 Oct 2026; docs/research/pets-2026-10-11/plan.md). An
- * open proposal, a ready design offered to any vet clinic, grooming salon,
+ * open proposal, a ready product on the Xale platform (reported by our team;
+ * no pet business runs it yet) offered to any vet clinic, grooming salon,
  * boarding and daycare centre or pet shop, priced "from" by
  * src/content/prices.ts, rendered by ../_components/OpenProposalPage.tsx from
  * its content file (src/content/proposals/pet-care-management-software.ts).

@@ -3,6 +3,7 @@ title: "UAE E-Invoicing 2026–27: Timeline and What Software Needs"
 description: "UAE e-invoicing timeline for 2026–27: when to appoint an Accredited Service Provider, the penalties, what your invoicing software must change, and a checklist."
 date: "2026-10-07"
 updated: "2026-10-09" # RELEASE_DAY (push 25): C23's air cargo exclusion corrected to Decision 243's own wording
+# 12 Oct 2026 (Xale platform release): one sentence reworded, "the operational core is custom" (the system we build is on the Xale platform), with a link (a one-line correction: no date change, CONTENT-AUTHORING §6)
 category: "software-erp-and-apps"
 tags: ["uae", "e-invoicing", "vat", "peppol", "erp", "custom-software"]
 keyword: "uae e invoicing timeline"
@@ -101,7 +102,7 @@ Most of the work behind the UAE e-invoicing requirements is data, not technology
 
 How much building that takes depends on where your invoices come from today.
 
-**Packaged accounting software or ERP.** Ask your vendor which providers it connects to, or whether it is one. Several names Indian businesses already use appear on the Ministry's [list of Accredited Service Providers](https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/), among them Tally, Zoho and ClearTax (read 4 October 2026). If you are still choosing the system itself, our comparison of [a custom ERP against Odoo, Zoho and Tally](/blog/custom-erp-vs-odoo-zoho) covers the trade-offs, including keeping accounts in a packaged product while the operational core is custom.
+**Packaged accounting software or ERP.** Ask your vendor which providers it connects to, or whether it is one. Several names Indian businesses already use appear on the Ministry's [list of Accredited Service Providers](https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/), among them Tally, Zoho and ClearTax (read 4 October 2026). If you are still choosing the system itself, our comparison of [a custom ERP against Odoo, Zoho and Tally](/blog/custom-erp-vs-odoo-zoho) covers the trade-offs, including keeping accounts in a packaged product while the operations run on a system shaped around your process, which we build on [the Xale platform](https://www.xale.in/platform) (reported by our team).
 
 **Custom software.** This is our world, and our position is simple: integrate with an Accredited Service Provider, and don't rebuild tax logic. The link between your system and your provider isn't regulated; the Ministry's FAQ says it is typically an API, a web interface or file transfer over SFTP. So the build is a connector: map your fields to the provider's format, queue and retry when the provider is unreachable, write every confirmation and error back to its invoice, and give a named person the job of clearing the error queue. Running your own Peppol access point isn't the route for a single business: Decision 243 says businesses meet their obligations by appointing an accredited provider.
 

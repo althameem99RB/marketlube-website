@@ -2,7 +2,7 @@
 title: "WhatsApp CRM: Stop Losing Leads in Staff Phones"
 description: "Why Indian and Gulf sales teams lose leads inside personal WhatsApp, and how a WhatsApp Business API CRM routes, tracks and follows up every enquiry."
 date: "2026-09-29"
-updated: "2026-10-10" # RELEASE_DAY (push 24a): Meta's free entry point window corrected to "up to 7 days" (read 10 Oct 2026)
+updated: "2026-10-12" # Xale platform release: the build route is a WhatsApp CRM on Xale (one fee, or a subscription on Xale's own per-workspace plans; 13 Oct: the per-user subscription figure withdrawn); three routes; education teams sent to xale.in
 category: "crm-and-automation"
 tags: ["whatsapp", "crm", "lead-management", "kerala", "uae"]
 keyword: "whatsapp crm"
@@ -17,7 +17,7 @@ featured: true
 
 In Kerala and across the Gulf, the sales conversation happens on WhatsApp. A buyer taps a Click-to-WhatsApp ad, types "price?" at 10:40 pm, and the chat lands on whichever phone the number is logged into. If that salesperson is on leave, busy with a site visit or has since resigned, the lead is gone, and nobody can prove it ever arrived.
 
-This guide explains what a WhatsApp CRM is, how Meta's per-message pricing works in 2026, and when a [custom CRM built around your sales process](/services/crm-development) beats an off-the-shelf tool. It is written for teams that sell through chat: [real estate developers and brokers](/industries/real-estate), [colleges running admissions](/industries/education), clinics and retailers selling across India and the GCC.
+This guide explains what a WhatsApp CRM is, how Meta's per-message pricing works in 2026, and when a [custom CRM built around your sales process](/services/crm-development) on Xale beats an off-the-shelf inbox. We build these on Xale (reported by our team), and [Xale's WhatsApp CRM page](https://www.xale.in/whatsapp-crm) sets out what Xale already does with WhatsApp. It is written for teams that sell through chat: [real estate developers and brokers](/industries/real-estate), [colleges running admissions](/industries/education), clinics and retailers selling across India and the GCC.
 
 ## Why do sales teams in India and the Gulf lose leads on WhatsApp?
 
@@ -102,15 +102,22 @@ A tool that fails the first three questions is a chat inbox, not a CRM. If an AI
 
 Ready-made options are good. WhatsApp-first inboxes from Indian providers such as Interakt, WATI, AiSensy and Gallabox are quick to set up, and general CRMs like Zoho CRM include WhatsApp. For many small teams, one of these is the right answer.
 
-| An off-the-shelf tool is enough if | A custom WhatsApp CRM pays off if |
-|---|---|
-| You have one or two numbers, one team and one product line | Several projects, branches or brands share numbers and teams |
-| Your stages are generic: new, contacted, won, lost | Your process has domain steps: site visits, unit holds, counselling sessions, doctor slots |
-| Per-seat pricing stays affordable for your team size | Per-seat fees across counsellors, brokers or franchisees keep climbing |
-| You don't need deep integrations | You want telephony, ERP, portal and payment data on one lead record |
-| You want to start this week | You want the business to own the code, the data model and the roadmap |
+A disclosure before the comparison: the CRMs we build are configured on Xale, and Xale CRM is made by Xale Private Limited and built by the team behind Marketlube. So we are not neutral about the middle column.
 
-We build custom CRMs, and we still tell teams with a standard process to use a standard tool. Our [Zoho CRM vs custom CRM comparison](/blog/zoho-crm-vs-custom-crm) walks through three-year costs and where each option wins. If you do build, our [lessons from scaling Xale](/blog/scalable-crm-lessons-xale), the CRM built by the team behind Marketlube, cover the data model, roles and call sync that decide whether a CRM holds up.
+| | An off-the-shelf inbox | A WhatsApp CRM on Xale | A from-scratch build |
+|---|---|---|---|
+| Fits if | You have one or two numbers, one team and one product line, and your stages are generic: new, contacted, won, lost | Several projects, branches or brands share numbers and teams, and your process has domain steps: site visits, unit holds, counselling sessions, doctor slots | No platform covers your process, which is rare |
+| Integrations | You don't need deep ones | You want telephony, ERP, portal and payment data on one lead record | Whatever you specify, each one written and maintained for you |
+| How you pay | A subscription per seat or per plan, affordable while the team is small | One fee for the build, which doesn't grow with counsellors, brokers or franchisees. Or, as a subscription, it runs on one of Xale's own plans: priced per workspace, with every feature included and no per-user licence, as [Xale's pricing page](https://www.xale.in/pricing) lists them. Enterprise custom deployment and enterprise pricing are available on request | A build fee, then hosting and support |
+| What is yours | Your contacts and chat history, exported the way the tool allows | Your fields, pipelines, roles, modules and automations, with your data exportable any time | The code, if the contract says so |
+| When you can start | This week | 10 to 16 weeks to a first working version with a WhatsApp inbox; 6 to 12 for a focused lead CRM (our price list) | When the builder's quote says: the inbox, the roles and the reports are written first |
+| Who sells it | The vendors and their partners | We do | Other builders. We don't |
+
+On Xale the WhatsApp side is already built: Cloud API, Wati and UrbanChat chats are answered from one role-scoped inbox, and Xale never bills WhatsApp messages, Meta or your provider does, as Xale's WhatsApp CRM page, linked in the introduction, describes it. What we add is your stages, your rules and your integrations.
+
+**Three routes.** A ready-made inbox such as WATI or Interakt, or a packaged CRM such as Zoho, fits one team with generic stages, and is often the cheaper answer for them. A WhatsApp CRM on Xale fits several projects or branches sharing numbers, many agents, a process with steps of its own, or chats that must sit beside calls, portals and payments. The platform under it already exists: we configure and extend it, you pay one fee or take it as a subscription on one of Xale's own per-workspace plans, and a first working version with a WhatsApp inbox takes 10 to 16 weeks on our price list. A from-scratch build is what other builders sell; we don't, because the inbox, the roles and the reports it would have to write first are already on Xale.
+
+We still tell teams with a standard process to use a standard tool, and our [Zoho CRM vs custom CRM comparison](/blog/zoho-crm-vs-custom-crm) sets Zoho's per-user prices beside our one-fee prices and shows where each option wins. If you run admissions for a college, an academy or a study abroad consultancy, start with [Xale's WhatsApp CRM for education](https://www.xale.in/whatsapp-crm-for-education), which is sold to you directly. Any other team can read [how the platform works and what we build on it](/case-studies/xale#built-on-xale). Our [lessons from scaling Xale](/blog/scalable-crm-lessons-xale), the CRM built by the team behind Marketlube, cover the data model, roles and call sync that decide whether a CRM holds up, and [xale.in's platform page](https://www.xale.in/platform) sets out its reliability, backups and security.
 
 ## How do you stop Click-to-WhatsApp ad leads from going cold?
 
@@ -153,7 +160,7 @@ Usually, yes. Meta's "coexistence" option [connects a number already on the What
 
 ### How much does a WhatsApp CRM cost?
 
-There are three parts: Meta's per-message charges, software fees and setup. As typical ranges in 2026 (confirm with quotes), WhatsApp inbox tools run from roughly ₹1,000 to ₹15,000 a month depending on seats and features, while a custom WhatsApp CRM is usually a one-time build of ₹3–12 lakh plus hosting and support. Message fees are small for most SMB volumes.
+There are three parts: Meta's per-message charges, software fees and setup. As typical ranges in 2026 (confirm with quotes), WhatsApp inbox tools run from roughly ₹1,000 to ₹15,000 a month depending on seats and features, while a from-scratch WhatsApp CRM is usually a one-time build of ₹3–12 lakh plus hosting and support. A CRM configured on an existing platform is paid as one fee, or as a subscription on the platform's own plans. Message fees are small for most SMB volumes.
 
 ### Does a WhatsApp CRM work with Gulf numbers?
 
@@ -169,9 +176,10 @@ Numbers get restricted when people block or report them, not simply for volume. 
 
 ## Where to start
 
-If your leads live in staff phones today, begin with the week-one mapping exercise. It costs nothing and shows exactly where enquiries leak. If you would like a second opinion, [tell us how your team sells today](/contact) and we'll suggest whether an off-the-shelf tool or a [custom WhatsApp CRM](/services/crm-development) fits, including when the honest answer is that you don't need us.
+If your leads live in staff phones today, begin with the week-one mapping exercise. It costs nothing and shows exactly where enquiries leak. If you would like a second opinion, [tell us how your team sells today](/contact) and we'll suggest whether an off-the-shelf inbox or a [custom WhatsApp CRM](/services/crm-development) on Xale fits, including when the honest answer is that you don't need us.
 
 ## Changelog
 
 - 2026-10-04: Pricing updated for Meta's changes, read on Meta's pages that day: since 1 October 2026 service replies are charged after 1,000 free a month per business number and utility templates inside the service window are charged; Meta Business Agent replies are billed by the token, even inside the free entry point window.
 - 2026-10-10: The free entry point window corrected: Meta's pricing page (updated 30 September 2026, read 10 October 2026) says it "may remain open for up to 7 days" from your reply, not 72 hours.
+- 2026-10-12: The build route is now stated as it is: a WhatsApp CRM configured and extended on Xale, paid as one fee or as a subscription on one of Xale's own plans, which are priced per workspace, with enterprise custom deployment and enterprise pricing on request. The two-column comparison became three routes (an off-the-shelf inbox, a WhatsApp CRM on Xale, a from-scratch build that other builders sell), and colleges, academies and study abroad consultancies are sent to Xale's WhatsApp CRM for education on xale.in. The introduction links our CRM page as a custom CRM built around your sales process again, says there that we build on Xale (reported by our team), and links Xale's WhatsApp CRM page there, where it was linked lower down. The comparison's start row gives the figure on our price list, 10 to 16 weeks to a first working version with a WhatsApp inbox and 6 to 12 for a focused lead CRM, where it said "In weeks" against "In months". The three-routes paragraph is in this guide's own words, and the closing link reads "custom WhatsApp CRM" again. On 13 October the per-user subscription figure this update first carried was withdrawn: the subscription is now described as Xale's own per-workspace plans, as Xale's pricing page lists them, and no figure is printed for it.

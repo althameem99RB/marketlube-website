@@ -14,8 +14,9 @@
  * PROPOSAL_HUB_MIN proposals (plan §1: never a thin page).
  *
  * Two kinds (types.ts): a client proposal (SafarDesk: one buyer's quote) and
- * an open proposal (Odanta, 11 Oct 2026: a ready design offered to any
- * clinic, priced "from" by prices.ts ids; Tailora, the pet care proposal,
+ * an open proposal (Odanta, 11 Oct 2026: a ready product on the Xale
+ * platform, reported by our team, offered to any clinic and priced "from"
+ * by prices.ts ids; Tailora, the pet care proposal,
  * the same day); isOpenProposal tells them apart. With Tailora the registry
  * holds three, so the hub turns indexable (PROPOSAL_HUB_MIN). Lintora, the
  * construction ERP proposal, the same day, makes four.
@@ -52,7 +53,7 @@ export type {
   ProposalWork,
 } from "./types";
 
-/** An open proposal (a ready design priced "from" by prices.ts ids), not one buyer's quote */
+/** An open proposal (a ready product on the Xale platform, priced "from" by prices.ts ids), not one buyer's quote */
 export const isOpenProposal = (p: Proposal): p is OpenProposal => p.kind === "open";
 
 /** The hub (/proposals) is indexable, and in the sitemaps, from this many proposals */

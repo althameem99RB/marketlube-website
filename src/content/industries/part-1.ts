@@ -41,10 +41,13 @@ export const industriesPart1: Industry[] = [
     solutions: [
       { title: "Lead campaigns that qualify", body: "Meta and Google campaigns with budget, location and possession-timeline questions built into the form, so sales spends the day on buyers, not browsers.", service: "performance-marketing" },
       { title: "Gulf-timed NRI campaigns", body: "Separate campaigns for Malayalis in all six GCC countries, scheduled for Gulf evenings and weekends, with creative that answers NRI questions: home loans, power of attorney, rental management.", service: "performance-marketing" },
-      { title: "WhatsApp + CRM speed to lead", body: "Click-to-WhatsApp and form leads land in one CRM, auto-assigned by project and language, with the brochure sent in seconds and a call reminder waiting for the rep.", service: "crm-development" },
+      // Xale platform release (docs/research/xale-platform-2026-10-12: plan.md 4.7, narrative.md 3.7, links.md "Industries"):
+      // each CRM step says once that the CRM is built on Xale, a fact about our delivery, labelled "reported by our team"
+      // on its first use on the page, and links one xale.in page (in xale-urls.txt). Never "Xale for" this industry
+      { title: "WhatsApp + CRM speed to lead", body: "Click-to-WhatsApp and form leads land in one CRM built on Xale (reported by our team), auto-assigned by project and language, with the brochure sent in seconds and a call reminder waiting for the rep.", service: "crm-development", link: { text: "CRM built on Xale", href: "https://www.xale.in/crm-for-small-business" } },
       { title: "Walkthrough films and reels", body: "Drone, sample-flat and neighbourhood films cut for Reels, YouTube and WhatsApp: the site visit a buyer in Dubai can take before booking the real one.", service: "video-production" },
       { title: "Project microsites", body: "Fast project pages with floor plans, an EMI calculator, brochure capture, call tracking and the RERA details in place, built to convert paid traffic, not just look expensive. Our page on web design for Calicut businesses shows the sites we've built.", service: "web-development", link: { text: "web design for Calicut businesses", href: "/web-design-company-calicut" } },
-      { title: "Offline conversions", body: "Site visits and bookings flow from the CRM back to Meta and Google, so the algorithms learn which enquiries become buyers and stop chasing cheap form fills.", service: "crm-development" },
+      { title: "Offline conversions", body: "Site visits and bookings flow from the CRM, built on Xale, back to Meta and Google, so the algorithms learn which enquiries become buyers and stop chasing cheap form fills.", service: "crm-development", link: { text: "built on Xale", href: "https://www.xale.in/platform" } },
     ],
     playbook: [
       { title: "Position the project", body: "Buyer persona, price anchor and the one reason to visit this month, written separately for the Kerala buyer and the Gulf NRI." },
@@ -64,7 +67,8 @@ export const industriesPart1: Industry[] = [
       { question: "Do our property ads need RERA details?", answer: "Yes. In Kerala, a project that needs K-RERA registration can't be advertised before it's registered, and every ad and landing page must show the registration number, the K-RERA website and, since 1 September 2023, the project's QR code. In Dubai, every property ad needs a Trakheesi permit from the Dubai Land Department, and print and video ads also carry a Madmoun QR code. We build both into our templates so no creative ships without them.", informational: true },
       { question: "Can you reach NRI buyers in the Gulf?", answer: "It's the core of the playbook. We run separate campaigns for Malayalis in the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain, timed to Gulf evenings and weekends, and push hardest before the summer-vacation and December trips home, when families book visits. NRIs can buy residential and commercial property in India (not agricultural land), so creative answers the practical questions: NRI home loans, power of attorney and rental management." },
       { question: "How much should a builder budget for a launch?", answer: "Most Kerala launches run ₹1.5–3 lakh a month in media for the first 60–90 days; a single-tower project in a smaller town can start nearer ₹75,000. Dubai off-plan campaigns usually start from AED 15,000 a month. Our management fee is a flat retainer, never a percentage of spend, and the ad accounts stay in your name.", informational: true },
-      { question: "Do you build the CRM, or work with ours?", answer: "Either. If you already run Zoho, LeadSquared, Salesforce or a property CRM, we connect every ad source and WhatsApp number to it. If leads live in phones and spreadsheets, we build a lightweight real estate CRM (typically ₹2–5 lakh) that assigns every enquiry, tracks the site visit and sends bookings back to the ad platforms." },
+      // Xale platform release: our build is on Xale (the label is on the page once, in the first CRM step); the figure is unchanged
+      { question: "Do you build the CRM, or work with ours?", answer: "Either. If you already run Zoho, LeadSquared, Salesforce or a property CRM, we connect every ad source and WhatsApp number to it. If leads live in phones and spreadsheets, we build a lightweight real estate CRM on Xale (typically ₹2–5 lakh) that assigns every enquiry, tracks the site visit and sends bookings back to the ad platforms." },
       { question: "Should we rely on property portals or run our own ads?", answer: "Both, measured separately. Portals such as 99acres and MagicBricks in India, or Property Finder and Bayut in Dubai, catch active searchers; your own Meta and Google campaigns build demand and keep the data. With source tracking in the CRM, you'll see cost per site visit by channel within two months and can move budget on evidence.", informational: true },
     ],
     services: ["performance-marketing", "crm-development", "video-production", "web-development"],
@@ -96,7 +100,8 @@ export const industriesPart1: Industry[] = [
       { title: "High-intent search campaigns", body: "Google Search for treatments people book now, such as implants, cataract, IVF consults and physiotherapy. Campaigns are built on services and locations, with every claim checked before it goes live.", service: "performance-marketing" },
       { title: "Awareness within the rules", body: "Meta campaigns for health camps, screening drives, new departments and Gulf Malayalis planning treatment at home, kept informative, approved and free of outcome promises.", service: "performance-marketing" },
       { title: "Booking-ready websites", body: "Doctor profiles, speciality pages, OPD timings and one-tap booking or WhatsApp on every page. Fast on a 4G phone and bilingual where the audience needs it.", service: "web-development" },
-      { title: "Patient CRM and reminders", body: "Calls, forms and WhatsApp in one inbox, routed by department, with appointment reminders that cut no-shows. Patient data stays minimal, consented and role-restricted.", service: "crm-development" },
+      // Xale platform release (plan.md 4.7, links.md "Industries"): the clause, its label and one link to xale.in/platform
+      { title: "Patient CRM and reminders", body: "Calls, forms and WhatsApp in one inbox, routed by department, with appointment reminders that cut no-shows, in a CRM built on Xale (reported by our team). Patient data stays minimal, consented and role-restricted.", service: "crm-development", link: { text: "built on Xale", href: "https://www.xale.in/platform" } },
       { title: "Doctor-led explainers", body: "Short, factual videos where your specialists answer what patients actually ask: recovery time, cost ranges, when to worry. Education builds trust that promotion can't.", service: "video-production" },
     ],
     playbook: [
@@ -115,7 +120,9 @@ export const industriesPart1: Industry[] = [
       { question: "What about clinics in Dubai, Abu Dhabi or Qatar?", answer: "Health advertising in the Gulf is approved before it runs. In Dubai, the DHA approves medical ads and sets standards for medical content on social media; Abu Dhabi's DoH and the federal MOHAP run their own approvals, and Qatar's Ministry of Public Health polices healthcare ads on social platforms. We build the approval step into the content calendar so campaigns don't stall.", informational: true },
       { question: "Which works better for a clinic, Google or Instagram?", answer: "Google first for most specialities: someone searching 'ENT doctor Calicut' or 'dental implant cost Kozhikode' wants an appointment now. Instagram and Facebook suit dental aesthetics, dermatology, health camps and Ayurveda, and reach Gulf Malayalis who plan treatment for trips home. Plan from about ₹50,000 a month in media in Kerala and AED 5,000+ in the UAE.", informational: true },
       { question: "Can you market Ayurveda treatments and wellness packages?", answer: "Yes, including the Karkidakam season from mid-July to mid-August, when Kerala's monsoon rejuvenation packages peak, and winter programmes for GCC and European guests. Ayurveda falls under the same remedy-advertising limits, so we sell the physicians, the programme and the experience, never cures." },
-      { question: "How do you handle patient data?", answer: "Minimally. Forms collect only what the front desk needs, data lives in a CRM you own with access by role, and we never upload patient lists to ad platforms without consent. India's DPDP Act and Gulf health-data rules make that the only safe default." },
+      // Xale platform release (plan.md 2.2 rule 7): no "a CRM you own". The data and its export are yours, in a workspace in
+      // your organisation's name; the platform is Xale Private Limited's
+      { question: "How do you handle patient data?", answer: "Minimally. Forms collect only what the front desk needs, the data sits in a workspace in your organisation's name, with access by role, and it is yours to export at any time. We never upload patient lists to ad platforms without consent. India's DPDP Act and Gulf health-data rules make that the only safe default." },
     ],
     services: ["seo", "performance-marketing", "web-development", "crm-development", "video-production"],
     art: {
@@ -174,9 +181,10 @@ export const industriesPart1: Industry[] = [
     solutions: [
       { title: "Result-timed admission campaigns", body: "Meta and Google campaigns that start before results day, with separate audiences for students, Kerala parents and Gulf parents, and forms that ask course, year and budget.", service: "performance-marketing" },
       { title: "Webinar and seminar funnels", body: "Free counselling webinars and city seminars in Calicut, Kochi and Thrissur, plus Gulf sessions for NRI families. They turn cold audiences into booked counselling slots.", service: "performance-marketing" },
-      // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6): one sentence to SafarDesk, the school
-      // transport design. A quote for one buyer, never past work
-      { title: "Counselling CRM", body: "Every enquiry lands in Xale, the CRM built by the team behind Marketlube, or in the CRM you already run: handed to a counsellor at the right centre, followed up on WhatsApp and calls, and tracked from enquiry to fee paid, so no lead is forgotten. Need software, not marketing? See SafarDesk, a school transport system we designed and priced for a transport company in Kuwait.", service: "crm-development", link: { text: "SafarDesk, a school transport system we designed and priced", href: "/proposals/school-transport-management-system-kuwait" } },
+      // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6): one sentence to SafarDesk. Never past work.
+      // Xale platform release (plan.md 3 decision 4, narrative.md 3.6): a ready product on the Xale platform with no customer
+      // yet, the page's one "reported by our team" label; the Xale-first line before it is unchanged
+      { title: "Counselling CRM", body: "Every enquiry lands in Xale, the CRM built by the team behind Marketlube, or in the CRM you already run: handed to a counsellor at the right centre, followed up on WhatsApp and calls, and tracked from enquiry to fee paid, so no lead is forgotten. Need software, not marketing? See SafarDesk, a school transport system: a ready product on the Xale platform (reported by our team), with no customer yet.", service: "crm-development", link: { text: "SafarDesk, a school transport system", href: "/proposals/school-transport-management-system-kuwait" } },
       { title: "Faculty-led reels", body: "Teachers and counsellors explain exam patterns, visa steps and OET scores in 45 seconds, in Malayalam and English. Video like this builds trust before the first call.", service: "social-media-marketing" },
       { title: "Search for course and country", body: "Pages that answer 'study in Germany from Kerala', 'OET coaching Calicut' or 'NEET repeat batch fees', keeping enquiries coming between paid campaigns.", service: "seo" },
       { title: "Admission-ready websites", body: "Course pages with fees, batch dates and an application flow that works on a parent's phone in Riyadh, plus a landing page for each course or batch that says what its ad promised, tracked from first visit to fee paid.", service: "web-development" },
@@ -187,6 +195,10 @@ export const industriesPart1: Industry[] = [
     // case studies print them, each with its label (CONSENT-REGISTER §1, §3, §10); the #consultancies card names
     // its clients only and shows while the study abroad page is indexable. Zealous is one-to-one tuition, never a
     // coaching centre; children are never shown (no images in the blocks).
+    // Xale platform release (docs/research/xale-platform-2026-10-12/links.md "Industries"): each block's "Read next" ends
+    // with the xale.in page that matches its buyer, one link a target (#training-institutes had its own since push 23):
+    // /industries/academy under coaching, /industries/education under schools, /whatsapp-crm-for-education under colleges.
+    // The fifth, /best-education-crm, is in the FAQ "What does one team handle". All five are in xale-urls.txt
     buyerSections: {
       label: "Who we market",
       h2: "Which kinds of institutions do you market?",
@@ -209,19 +221,19 @@ export const industriesPart1: Industry[] = [
           id: "coaching-and-tuition",
           h3: "Coaching centres and tuition",
           paragraphs: ["Parents choose for school-age students, including families in the Gulf who buy online tuition; students choose for themselves for entrance and PSC coaching. Coaching institute marketing, as we run it, follows the exam calendar and the school term: batch pages with fees and dates, parent-facing reels, demo-class offers and lead forms, and a topper's written consent taken only after the result, as the consumer authority's 2024 coaching guidelines require (they count tuition as coaching). Campaigns for younger students speak to their parents, never to the children.", "Zealous Learning, one-to-one tuition for classes 5 to 12: on 5 Sep 2026 three hook videos went live for its centres on almost the same budget, and by 4 Oct they had brought 227, 198 and 38 enquiries, at ₹36.74, ₹42.65 and ₹215.23 each (Meta's count). Our team reports scaling the winner up afterwards.", "Language academies for OET, IELTS and German run on the same batch logic, timed to test dates and overseas recruitment drives. Sports and activity academies, where parents pay and a demo class fills the batch, work the same way."],
-          readNext: [{ label: "Coaching centre marketing strategy", href: "/blog/coaching-centre-marketing-strategy" }, { label: "Zealous Learning case study", href: "/case-studies/zealous-learning" }],
+          readNext: [{ label: "Coaching centre marketing strategy", href: "/blog/coaching-centre-marketing-strategy" }, { label: "Zealous Learning case study", href: "/case-studies/zealous-learning" }, { label: "Xale's CRM template for coaching and skill academies", href: "https://www.xale.in/industries/academy" }],
         },
         {
           id: "schools",
           h3: "Schools and preschools",
           paragraphs: ["Parents decide, months before the school year starts; our 2027 admissions calendar has the months for each board. We build admission pages that open on the right grade for each campaign, run parent campaigns that reach Gulf-based parents in their evenings and count campus visits as well as enquiries: lead generation for schools judged by visits and admissions, not form fills. CBSE schools also have to show their fees on their website and the Appendix IX mandatory public disclosure in a prominent place, so we build those as proper pages. Preschool marketing works the same way, for parents of toddlers, with more weight on safety, the daily routine and a visit.", "DiYES International School, a Cambridge school in Trivandrum taking children from 18 months to Grade 6: the admissions page we built for it has three campaign-matched headlines, four places to enquire and 11 transport routes on a map, and its Google Search ads point to that page, as Google's Ads Transparency Center showed on 29 Sep 2026."],
-          readNext: [{ label: "Digital marketing for schools", href: "/blog/digital-marketing-for-schools" }, { label: "Our 2027 admissions calendar", href: "/blog/education-marketing-calendar-kerala" }, { label: "Landing page checklist", href: "/blog/landing-page-checklist" }, { label: "SEO for schools and colleges", href: "/blog/seo-for-educational-institutions" }, { label: "DiYES International case study", href: "/case-studies/diyes" }],
+          readNext: [{ label: "Digital marketing for schools", href: "/blog/digital-marketing-for-schools" }, { label: "Our 2027 admissions calendar", href: "/blog/education-marketing-calendar-kerala" }, { label: "Landing page checklist", href: "/blog/landing-page-checklist" }, { label: "SEO for schools and colleges", href: "/blog/seo-for-educational-institutions" }, { label: "DiYES International case study", href: "/case-studies/diyes" }, { label: "Xale's CRM template for schools and institutes", href: "https://www.xale.in/industries/education" }],
         },
         {
           id: "colleges",
           h3: "Colleges and universities",
           paragraphs: ["Students and parents decide together, from the Plus Two results through university registration. Our higher education marketing builds a page for each programme, runs campaigns from results day, offers help with the university's online application as the reason to enquire, and works higher education lead generation through a counselling CRM. Nursing and paramedical colleges get campaigns that name every approval exactly. Parents in the Gulf weigh NRI-quota seats too, so we reach them in their own evenings.", "We haven't published a college case study yet. The nearest proof is Clarix Education, a college-guidance brand: its guides reached #2 on Google for “best bca colleges in kerala” (our screenshot from Kerala, 2 Oct 2026), which shows what students search before they choose."],
-          readNext: [{ label: "Digital marketing for colleges and universities", href: "/blog/digital-marketing-for-colleges" }, { label: "SEO for colleges and schools", href: "/blog/seo-for-educational-institutions" }, { label: "Our 90-day admission plan", href: "/blog/education-admission-marketing-kerala" }, { label: "Targeting Gulf NRIs on Facebook and Instagram", href: "/blog/how-to-target-nris-facebook-ads" }, { label: "Clarix Education case study", href: "/case-studies/clarix" }],
+          readNext: [{ label: "Digital marketing for colleges and universities", href: "/blog/digital-marketing-for-colleges" }, { label: "SEO for colleges and schools", href: "/blog/seo-for-educational-institutions" }, { label: "Our 90-day admission plan", href: "/blog/education-admission-marketing-kerala" }, { label: "Targeting Gulf NRIs on Facebook and Instagram", href: "/blog/how-to-target-nris-facebook-ads" }, { label: "Clarix Education case study", href: "/case-studies/clarix" }, { label: "Xale's WhatsApp CRM for education teams", href: "https://www.xale.in/whatsapp-crm-for-education" }],
         },
         {
           id: "edtech",
@@ -255,11 +267,14 @@ export const industriesPart1: Industry[] = [
         ],
       },
       {
-        // Xale's figures in the fixed wording (FOUNDER-CHECKLIST R15-28); its Google result as the 7 Oct
+        // Xale's figures as xale.in's fact sheet states them (https://www.xale.in/xale-facts, read 12 Oct 2026), with
+        // that page's own date; its Google result as the 7 Oct
         // screenshot supports it (scrolled: no position, no place; docs/research/ranking-evidence/2026-10-07)
         question: "What does one team handle, and where do the enquiries go?",
-        answer: "Creatives and short videos, the website and a landing page for each course or batch, Meta and Google ads, SEO, and the CRM the enquiries land in. That CRM is usually Xale, built by the team behind Marketlube: 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), and VONA's leads were managed in it. In our founder's own Google search on 7 Oct 2026, Xale's academy CRM page was on the first page for “best academy crm”, the first result after the sponsored one. Already on another CRM? We connect your ads and forms to it.",
+        answer: "Creatives and short videos, the website and a landing page for each course or batch, Meta and Google ads, SEO, and the CRM the enquiries land in. That CRM is usually Xale, built by the team behind Marketlube: 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Xale's platform figures, September 2026), and VONA's leads were managed in it. In our founder's own Google search on 7 Oct 2026, Xale's academy CRM page was on the first page for “best academy crm”, the first result after the sponsored one. Already on another CRM? We connect your ads and forms to it.",
         link: { text: "on the first page for “best academy crm”", href: "/case-studies/xale" },
+        // Xale platform release (links.md "Industries"): the first "Xale" in the answer ("That CRM is usually Xale")
+        links: [{ text: "Xale", href: "https://www.xale.in/best-education-crm" }],
       },
       {
         question: "When should we start admission campaigns?",
@@ -406,7 +421,8 @@ export const industriesPart1: Industry[] = [
       { title: "Margin-aware paid growth", body: "Meta Advantage+ and Google Performance Max on clean Merchant Center feeds and server-side tracking, judged on contribution margin, not platform-reported ROAS.", service: "performance-marketing" },
       { title: "Marketplaces and quick commerce", body: "Amazon, Flipkart, Noon and quick-commerce listings with sponsored ads, run beside your own store so marketplaces add reach without eating the brand.", service: "performance-marketing" },
       { title: "Creator and UGC content", body: "A steady pipeline of creator videos, unboxings and product reels, tested hook by hook. It's the creative volume paid social now needs.", service: "social-media-marketing" },
-      { title: "Retention on WhatsApp and email", body: "Abandoned-cart, COD-confirmation, reorder and win-back flows on the WhatsApp Business API and email, so the second order costs a fraction of the first.", service: "crm-development" },
+      // Xale platform release (plan.md 4.7, links.md "Industries"): the clause, its label and one link to xale.in/platform
+      { title: "Retention on WhatsApp and email", body: "Abandoned-cart, COD-confirmation, reorder and win-back flows on the WhatsApp Business API and email, built on Xale (reported by our team), so the second order costs a fraction of the first.", service: "crm-development", link: { text: "Xale", href: "https://www.xale.in/platform" } },
       { title: "Packaging that sells on a screen", body: "Packs that read at thumbnail size on a product grid and look good in an unboxing, with Legal Metrology details and bilingual labels for the GCC.", service: "packaging-design" },
     ],
     playbook: [

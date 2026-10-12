@@ -2,7 +2,7 @@
 title: "Monthly Plan or Custom Dental Software? How to Decide"
 description: "Custom dental software or a monthly plan? A five-year cost model at 1, 3 and 5 chairs, what you own, and when a monthly plan is the better buy for your clinic."
 date: "2026-10-11" # DN7, with the Odanta proposal (docs/research/dental-2026-10-11/plan.md §7.3); every vendor price re-read on 11 Oct 2026
-updated: "2026-10-12" # RELEASE_DAY (SEO release 1; docs/research/product-seo-pages-2026-10-11/plan.md 4.1.2): retitled, 53 characters, so the comparison leads and "custom dental software" has one owner, Odanta's page
+updated: "2026-10-12" # RELEASE_DAY, twice on one day: SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.2) retitled it, 53 characters, so the comparison leads and "custom dental software" has one owner, Odanta's page; Xale as the platform (docs/research/xale-platform-2026-10-12/plan.md 4.6) made the verdict "both, on one platform" and took out the source-code promise. Title and keyword as SEO release 1 left them
 category: "software-erp-and-apps"
 tags: ["dental", "clinic-software", "custom-software", "saas", "pricing"]
 keyword: "custom vs off the shelf dental software"
@@ -12,11 +12,11 @@ services: ["custom-software-development"]
 industries: []
 ---
 
-> **Quick answer:** For most clinics with one to five chairs, a monthly plan is the cheaper buy. Over five years, seven of the eight Indian plans we re-read on 11 October 2026 cost about ₹19,000 to ₹1,08,000, against at least ₹2,14,000 before GST for Odanta Core with care, the custom system we build. Custom software earns its price on fit, not cost: visiting dentists' shares, treatment in sittings, patients in the Gulf, Malayalam or Arabic, AI that follows your rules, and a system you own.
+> **Quick answer:** For most clinics with one to five chairs, a monthly plan is the cheaper buy. Over five years, seven of the eight Indian plans we re-read on 11 October 2026 cost about ₹19,000 to ₹1,08,000, against at least ₹2,14,000 before GST for Odanta Core with care, the custom system we build. Custom software earns its price on fit, not cost: visiting dentists' shares, treatment in sittings, patients in the Gulf, Malayalam or Arabic, and AI that follows your rules. And the choice is no longer either-or: Odanta is made on the Xale platform (reported by our team), so a clinic can take it for one fee as priced, or as a subscription, quoted on request.
 
-We build custom dental clinic software (Odanta), and monthly plans compete with it. So read this knowing which side we sell. [Odanta, our custom dental clinic software](/proposals/dental-clinic-management-software), shows its design, screens and prices on one page, and it is one of the [custom software projects we take on](/services/custom-software-development).
+We build custom dental clinic software (Odanta), one of the [custom software projects we take on](/services/custom-software-development), and monthly plans compete with it. So read this knowing which side we sell. [Odanta, our custom dental clinic software](/proposals/dental-clinic-management-software), shows its design, screens and prices on one page. Custom, in Odanta's case, means made on [the platform behind Xale CRM](https://www.xale.in/platform) and set up around your clinic, not written from a blank repository.
 
-This guide weighs custom vs off-the-shelf dental software the way an owner pays for it: five years of cost, what you own at the end, and the daily work a plan may not fit. We re-read every vendor fact at the vendor's own page on 11 October 2026.
+This guide weighs custom vs off the shelf dental software the way an owner pays for it: five years of cost, what is yours at the end, and the daily work a plan may not fit. We re-read every vendor fact at the vendor's own page on 11 October 2026.
 
 ## When is a monthly plan the better buy?
 
@@ -24,7 +24,7 @@ More often than builders admit. A dental software subscription is the better buy
 
 - **You run one clinic with up to five chairs,** and your day is the usual one: appointments, records, a tooth chart, prescriptions, bills and reminders.
 - **You want to start this week.** A plan works the day you sign up. DentiSoft offers a 14-day free trial, MolarPlus 7 days free, and Dentomate a free plan for up to 20 new patients a month. Odanta goes live within 6 weeks.
-- **Cash matters more than fit.** The cheapest paid plans we found cost under ₹4,000 a year before GST: MolarPlus's Plus at ₹3,830 and Dentomate's Starter at ₹3,990. Odanta's build starts from ₹1,00,000, half of it paid before work starts.
+- **Cash matters more than fit.** The cheapest paid plans we found cost under ₹4,000 a year before GST: MolarPlus's Plus at ₹3,830 and Dentomate's Starter at ₹3,990. Odanta's one fee starts from ₹1,00,000, half of it paid before work starts; as a subscription it is quoted on request.
 - **Your work is simple.** No visiting specialists on a share, few long treatments paid in parts, patients who all live nearby, and English is enough.
 - **You may switch later.** Several plans let your records leave with you (see below).
 
@@ -48,7 +48,7 @@ Our model runs each plan's published pricing rule for five years (60 months). We
 | [MolarPlus](https://www.molarplus.com/pricing) Plus, then Pro | Per clinic: Plus ₹3,830 a year for up to 5 staff logins; Pro ₹9,590 a year for up to 10 | ₹19,150 | ₹19,150 | ₹47,950 |
 | Odanta Core with care (ours, starting prices) | From ₹1,00,000 once, then care from ₹2,000 a month from month 4; any number of chairs and dentists | ₹2,14,000 or more | ₹2,14,000 or more | ₹2,14,000 or more |
 
-How our line adds up, at our starting prices: from ₹1,00,000 for the build, with the first 3 months of hosting, then 57 months of care from ₹2,000 a month (₹1,14,000). That is at least ₹2,14,000 before GST, or ₹2,52,520 with 18% GST.
+How our line adds up, at our starting prices: from ₹1,00,000 for the build, with the first 3 months of hosting, then 57 months of care from ₹2,000 a month (₹1,14,000). That is at least ₹2,14,000 before GST, or ₹2,52,520 with 18% GST. This is the one-fee route. Odanta as a subscription is quoted on request, so it has no line in the table.
 
 Four things the table leaves out:
 
@@ -69,21 +69,20 @@ A reminder of who made this table: we sell the custom option. Check each line at
 
 With a plan, you rent the software. That is less risky than it sounds. Dentomate's pricing page says your data "stays intact and exportable" if you change or cancel your plan, and DentiSoft's site says your records "stay viewable and downloadable" if your plan ends. So getting your records out is not, by itself, a reason to go custom.
 
-Here is what a custom build adds, on Odanta's terms:
+Here is what a custom build adds, on Odanta's terms. Odanta is made on the Xale platform, so the platform stays Xale Private Limited's, and what you put into it is yours:
 
-- **Your data, whenever you want it.** You can download all of it as Excel files at any time.
-- **The source code.** Ask for it once the last payment is made, and we hand it over. If we ever stopped, another developer could carry on from it.
+- **Your data and your configuration.** Your data and your configuration are yours, exportable any time, in a workspace in your clinic's name. You can download all of your data as Excel files.
 - **Your own WhatsApp number and Meta account.** Reminders come from the number your patients already have saved. On some plans this depends on the tier: MolarPlus's Plus plan sends from a "MolarPlus verified number", and only its Pro and Growth plans send from your own.
-- **No per-user fees.** The build price, from ₹1,00,000, covers any number of chairs, dentists and staff logins, and nothing in it counts patients or appointments. File storage above the allowance in your quote is billed at cost, because X-rays are large.
-- **No licence to renew.** The software is paid for once. Fixes come with care, and new features are quoted before anyone starts.
+- **One fee for the whole clinic.** Taken for one fee, the price, from ₹1,00,000, covers any number of chairs, dentists and staff logins, and nothing in it counts patients or appointments. File storage above the allowance in your quote is billed at cost, because X-rays are large.
+- **Two ways to pay.** One fee as priced, or a subscription, quoted on request. Either way, fixes come with care, and new features are quoted before anyone starts.
 
 In return, you take on:
 
 - **Half the price up front,** and the second half only after your team has tested the system and approved it.
-- **A builder you depend on** for care: hosting, daily backups, security updates and fixes, from ₹2,000 a month after month 3.
+- **A builder and a platform you depend on.** Care covers hosting, daily backups, security updates and fixes, from ₹2,000 a month after month 3, and Odanta runs on Xale, which is made by Xale Private Limited and built by the team behind Marketlube.
 - **The risk of a new system.** No clinic runs Odanta yet. You see a first working draft in about 7 to 10 days, before you pay the rest, but you are still among the first.
 
-Our guides to [low-code vs custom software](/blog/low-code-vs-custom-software) and [Zoho CRM vs a custom CRM](/blog/zoho-crm-vs-custom-crm) reach the same answer: start with the packaged tool, and own the system once it runs your whole day.
+Our guides to [low-code vs custom software](/blog/low-code-vs-custom-software) and [Zoho CRM vs a custom CRM](/blog/zoho-crm-vs-custom-crm) reach the same answer: start with the packaged tool, and move to a system shaped around you once it runs your whole day.
 
 ## What did we find on 108 dental software pages?
 
@@ -135,7 +134,7 @@ Ask a plan's sales team:
 
 Ask a custom builder, us included:
 
-6. Who owns the code, and when do we get it?
+6. Who owns the code, and what is ours if we leave? For Odanta: the platform's code is Xale's, and your data and your configuration are yours, exportable any time.
 7. What does care cost after launch, and what exactly does it cover?
 8. What is billed on top: messages, calls, storage, a domain?
 9. When do we see a working draft, and how much do we pay before we see it?
@@ -145,9 +144,11 @@ Ask a custom builder, us included:
 
 **How Odanta handles this**
 
-- **One price per clinic:** Odanta Core is from ₹1,00,000 for any number of chairs and dentists, with the first 3 months of hosting, then care with hosting from ₹2,000 a month.
+- **One fee or a subscription:** Odanta Core is from ₹1,00,000 once for any number of chairs and dentists, with the first 3 months of hosting, then care with hosting from ₹2,000 a month. Or take it as a subscription, quoted on request.
 - **Built around how you work:** visiting dentists' shares, treatment in sittings with advances, Malayalam for patients, Arabic as an extra, and AI add-ons that follow your rules.
-- **Yours to keep:** data export at any time, your own WhatsApp number and Meta account, and the source code on request after the final payment.
+- **Yours to keep:** your data and your configuration are yours, exportable any time, in a workspace in your clinic's name, with your own WhatsApp number and Meta account.
+
+So our answer to "monthly plan or custom?" is both, on one platform. Odanta is shaped around your clinic, which is what custom means here, and you pay for it the way that suits you: one fee as priced, or a subscription, quoted on request.
 
 [See Odanta's design, sample screens and prices](/proposals/dental-clinic-management-software).
 
@@ -156,3 +157,4 @@ No clinic runs Odanta yet; this guide is written by the team that would build it
 ## Changelog
 
 - 2026-10-12: Retitled from "Custom Dental Software or a Monthly Plan? How to Decide" to "Monthly Plan or Custom Dental Software? How to Decide", so the title leads with the comparison this guide makes. No figure or advice in the guide changed.
+- 2026-10-12: The verdict changed with how Odanta is made. Odanta is made on the Xale platform (reported by our team), so the answer to "monthly plan or custom?" is both, on one platform: one fee as priced, or a subscription, quoted on request. We no longer offer the source code: the platform is Xale Private Limited's, and your data and your configuration are yours, exportable any time, in a workspace in your clinic's name. The link to xale.in's platform page has new wording. No vendor price and no figure in the five-year table changed, and Odanta's figures are still our starting prices.

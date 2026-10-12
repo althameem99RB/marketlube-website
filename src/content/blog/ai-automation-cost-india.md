@@ -2,7 +2,7 @@
 title: "AI Automation Cost in India: Building and Running It"
 description: "AI automation cost in India in 2026: published prices from ₹20,000 a workflow to ₹10 lakh an agent, a person-month model for builds and the monthly bills."
 date: "2026-10-07"
-updated: "2026-10-09" # RELEASE_DAY (push 25): the disclosure gives our starting prices from /pricing (IT plan §17.5.4)
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): the AI-on-Xale paragraph with the two ways to pay, xale.in's example rule in our own words; the founder's decisions of 13 Oct 2026: the subscription route is Xale's own plans, linked, and no subscription figure of ours is printed (before: 2026-10-09, push 25, the disclosure's starting prices)
 category: "crm-and-automation"
 tags: ["ai-automation", "automation", "ai-agents", "whatsapp-automation", "software-costs", "xale"]
 keyword: "ai automation cost in india"
@@ -59,7 +59,7 @@ The same way as any software: effort in person-months multiplied by the cost of 
 
 The published prices above sit inside or close to the lean-team column almost row for row, and the Clutch column shows what the same scope costs from a firm billing $25 to $49 an hour. The example in the first row is a real one: the admissions page we built for [DiYES International](/case-studies/diyes) sends every enquiry to the school's CRM tagged with the grade and the campaign it came from, a rules-based flow with no AI in it.
 
-A worked example makes the effort concrete. Xale's [automation page](https://www.xale.in/crm-automation) (updated September 2026) describes a rule in plain words: "When a new Meta lead arrives for the Kochi branch, give it to the least-loaded counsellor there, set their follow-up for tomorrow at 10 am and send our welcome WhatsApp template." Built for a business whose CRM accepts new leads through an API, that rule needs, by our estimate:
+A worked example makes the effort concrete. Xale's [automation page](https://www.xale.in/crm-automation) (updated September 2026) gives an example rule in plain words: a new Meta lead for the Kochi branch goes to the counsellor there with the lightest load, gets a follow-up at 10 am the next day and is sent the welcome WhatsApp template. Built for a business whose CRM accepts new leads through an API, that rule needs, by our estimate:
 
 - the Meta lead connection: about a day;
 - least-loaded assignment and the follow-up, read from and written to the CRM: about two days;
@@ -87,6 +87,8 @@ The demo of an automation is the happy path: the lead arrives, the message goes.
 Xale runs 26 automation actions on top of that layer, as the [Xale case study](/case-studies/xale) records, and Xale AI's answers about leads, deals and follow-ups follow what the asking user is allowed to see, each showing the filters it used, according to its [AI CRM page](https://www.xale.in/ai-crm) (updated 25 September 2026). Work like that is why the two assistant scopes in the estimate cost more than a chatbot demo.
 
 Use the table as a checklist. A quote that covers the trigger and the actions alone leaves these rows out, and they are what keeps an automation running after the person who built it has moved on.
+
+It is also why we don't write that layer again for each client. In an AI build, the part that talks is the small part. The costly part is what happens to each call and chat afterwards: saved as a lead with its context, passed to a person at the right moment, and counted in the next morning's reports. We build the AI on [the Xale platform](https://www.xale.in/platform), where the leads and follow-ups, the call records, the roles, the automations and the reports are already there (reported by our team), so our quote covers the conversation and your rules. That leaves two ways to pay: one fee for the build, at the starting prices in our disclosure above, or a subscription. As a subscription, your build runs on one of Xale's own plans: priced per workspace, with every feature included and no per-user licence, as [Xale's pricing page](https://www.xale.in/pricing) lists them. Enterprise custom deployment and enterprise pricing are available on request. Xale's own voice layer is its [telecaller](https://www.xale.in/ai-telecaller), a call a person starts on one student, as xale.in describes it.
 
 ## What does an AI automation cost to run each month?
 
@@ -151,3 +153,4 @@ List the three tasks your team repeats most and put each through the five scopes
 ## Changelog
 
 - 2026-10-09: our own starting prices are now public on marketlube.in/pricing, so this line gives them.
+- 2026-10-12: Added how we build and price our own AI work: as the top layer on the Xale platform, where leads, follow-ups, call records, roles, automations and reports already exist (reported by our team), paid as one fee for the build or as a subscription on one of Xale's own plans, which are priced per workspace with every feature included and no per-user licence, as Xale's pricing page lists them; enterprise custom deployment and enterprise pricing are available on request. Our own per-user subscription figure was withdrawn on 13 October 2026, so this guide prints no figure for the subscription route. Xale's example rule, which we had quoted from its automation page, is now in our own words and still credited to that page. The paragraph on how we build AI is in this guide's own words, about where the cost of a build sits, with the same facts. No seller's figure and no estimate changed.

@@ -3,6 +3,7 @@ title: "EdTech Marketing Strategy in India: Channels, Costs, Rules"
 description: "An edtech marketing strategy for India: channels that earn learners, what a lead costs, how search and AI answers help, and the rules on urgency and degrees."
 date: "2026-10-07"
 updated: "2026-10-09" # RELEASE_DAY (push 23): the coaching guidelines' reach corrected
+# 12 Oct 2026 (Xale platform release): Xale's education CRM and customers pages linked, the edtech CRM guide's link moved to its current address, the line on Xale's search work says we do this search work for Xale, and the counts of xale.in's pages and crawlers taken out (links and one-line corrections: no date change, CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["edtech", "online-courses", "education", "lead-generation", "india"]
 keyword: "edtech marketing strategy"
@@ -14,7 +15,7 @@ industries: ["education"]
 
 > **Quick answer:** Edtech marketing in India works when free teaching earns the audience, paid ads convert it with one clear offer per audience, and a CRM turns sign-ups into paying learners within days. Price, refund and trial terms have to be visible up front: the Central Consumer Protection Authority's dark-pattern guidelines of 30 November 2023 ban false urgency, drip pricing and subscription traps, and ASCI's education guidelines name edtech platforms explicitly.
 
-A disclosure: we market education businesses, from an online Quran and Arabic academy to a college-guidance platform, as part of our [marketing for education and edtech brands](/industries/education), and the team behind Marketlube built Xale, a CRM for consultancies, colleges and academies. The examples below come from that work, with every figure's source and date.
+A disclosure: we market education businesses, from an online Quran and Arabic academy to a college-guidance platform, as part of our [marketing for education and edtech brands](/industries/education), and the team behind Marketlube built [Xale](https://www.xale.in/best-education-crm), a CRM for consultancies, colleges and academies. The examples below come from that work, with every figure's source and date.
 
 "Edtech" covers very different businesses: a teacher selling a ₹999 course on Instagram, a coaching brand running live classes for NEET aspirants, an online academy with batches in three time zones, a software company selling to schools. The strategy changes with two questions: who pays, and how much.
 
@@ -64,7 +65,7 @@ Three lessons from that account carry over to course launches:
 
 ## How do search and AI answers bring learners?
 
-By answering the questions learners and buyers ask, on pages that state facts plainly. Xale, the CRM built by the team behind Marketlube, is where we practise this on our own product. Its site, xale.in, was built around buying questions: on 28 September 2026 it had 161 URLs, including 26 city and country pages and 59 guides, plus a comparison page that states its method. On Google, searched from Kerala on 2 October 2026, it was on the first page for "best edtech industry crm", with [a guide comparing CRMs for edtech and online course businesses](https://www.xale.in/blog/best-crm-for-edtech-and-online-course-businesses), and for "best study abroad industry crm" (our screenshots). For AI assistants it publishes llms.txt and llms-full.txt summaries and a fact sheet written to be quoted, and its robots.txt welcomes 19 AI crawlers by name. Our team reports seeing Xale recommended by ChatGPT for "best crm for study abroad consultancies"; that is a report, not a dated check.
+By answering the questions learners and buyers ask, on pages that state facts plainly. We do this search work for Xale, the CRM built by the team behind Marketlube. Its site, xale.in, was built around buying questions: each page answers one, and its comparison page states its method. On Google, searched from Kerala on 2 October 2026, it was on the first page for "best edtech industry crm", with [a guide comparing CRMs for edtech and online course businesses](https://www.xale.in/best-edtech-crm), and for "best study abroad industry crm" (our screenshots). For AI assistants it publishes llms.txt and llms-full.txt summaries and a fact sheet written to be quoted, and its robots.txt welcomes AI crawlers by name. Our team reports seeing Xale recommended by ChatGPT for "best crm for study abroad consultancies"; that is a report, not a dated check.
 
 For a course business, the same approach means a page for every course with its outcome, syllabus, duration, batch dates and fees in plain text, and guides for the questions that come before a purchase ("which course after Plus Two", "is a certificate enough for a job"). Google's [Course list structured data](https://developers.google.com/search/docs/appearance/structured-data/course) still works for real programmes: at least three courses on a summary page, each with a name, a short description and a provider. The richer "course info" result was retired in 2025, so a proposal promising it is out of date. Our guides to [llms.txt](/blog/llms-txt-guide) and [generative engine optimisation](/blog/generative-engine-optimization-guide) cover the AI side.
 
@@ -77,7 +78,7 @@ Selling to institutions is a different job from selling to learners: fewer buyer
 - **Offer a pilot, then show its result.** One department or one batch for a term, with an agreed measure, is easier to approve than a full roll-out.
 - **Build trust signals institutions check:** named customers who agreed to be named, a data protection page, and who to call when something breaks.
 
-This is how Xale, the CRM built by the team behind Marketlube for consultancies, colleges and academies, is sold. Its site carries location pages for the cities and countries its buyers work in, comparison pages that state their method and a fact sheet written to be quoted, and xale.in lists the institutions that use it. Those institutions are Xale's customers, not Marketlube's marketing clients.
+This is how Xale, the CRM built by the team behind Marketlube for consultancies, colleges and academies, is sold. Its site carries location pages for the cities and countries its buyers work in, comparison pages that state their method and a fact sheet written to be quoted, and xale.in [lists the institutions that use it](https://www.xale.in/customers). Those institutions are Xale's customers, not Marketlube's marketing clients.
 
 ## What does it cost to win a paying learner?
 

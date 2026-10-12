@@ -3,6 +3,7 @@ title: "Real Estate Lead Generation in Dubai: Off-Plan Guide"
 description: "How Dubai off-plan developers and brokers generate qualified leads: permitted ads, click-to-WhatsApp and instant forms, fast qualification and a proper CRM."
 date: "2026-09-29"
 updated: "2026-10-10" # RELEASE_DAY (push 24a): Meta's free entry point window corrected to "up to 7 days" (read 10 Oct 2026)
+# 12 Oct 2026 (Xale platform release): the form questions link Xale's Meta lead ads page, and the CRM section names and links the platform our CRMs run on (two link sentences: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["real-estate", "dubai", "lead-generation", "off-plan", "whatsapp"]
 keyword: "real estate lead generation Dubai"
@@ -55,7 +56,7 @@ Trust is also a message. Under [Dubai's Law No. 8 of 2007](https://dlp.dubai.gov
 | YouTube and Reels walkthroughs | Video tours and explainers that build retargeting audiences | Indirect; builds trust before the lead | Overseas investors |
 | Property portals | Listings on the main UAE portals | Good intent, but shared with competing brokers | Brokers with inventory to list |
 
-Meta describes the [instant form types](https://www.facebook.com/business/help/252352181957512) in its help centre; for off-plan, the "Higher intent" option plus two or three custom questions (budget band, timeline, purpose) usually beats a bare name-and-number form. Fewer leads that answer the phone are worth more than a long list that doesn't.
+Meta describes the [instant form types](https://www.facebook.com/business/help/252352181957512) in its help centre; for off-plan, the "Higher intent" option plus two or three custom questions (budget band, timeline, purpose) usually beats a bare name-and-number form. Fewer leads that answer the phone are worth more than a long list that doesn't. Xale, the CRM built by the team behind Marketlube, turns the answers to a form's qualifying questions into fields you can filter on, as [xale.in describes it](https://www.xale.in/meta-lead-ads-crm).
 
 Split campaigns by buyer type and country, not just by project. A Dubai resident and an investor in Kochi need different hooks, languages and call times, and mixing them hides what works.
 
@@ -100,7 +101,7 @@ A spreadsheet cannot tell you which ad produced the buyer who signed. A CRM can,
 | Booking or EOI | Deposit or expression of interest paid | Yes, with value |
 | Sale registered | Sales agreement signed and the off-plan sale registered with DLD | Yes, with value |
 
-Capture the campaign, ad and keyword on every lead, along with language, country, budget band, purpose, payment method, the assigned consultant and the next action date. Then send the qualified, viewing and booking events back to Meta and Google through their conversion APIs, so the platforms learn to find more people like your buyers rather than more people who fill in forms. This is where a CRM built around your own sales process earns its cost.
+Capture the campaign, ad and keyword on every lead, along with language, country, budget band, purpose, payment method, the assigned consultant and the next action date. Then send the qualified, viewing and booking events back to Meta and Google through their conversion APIs, so the platforms learn to find more people like your buyers rather than more people who fill in forms. This is where a CRM built around your own sales process earns its cost. For a property team, we build that CRM on Xale, the CRM platform by Xale Private Limited (reported by our team); the platform itself is set out on [xale.in's platform page](https://www.xale.in/platform).
 
 ## What does a Dubai off-plan lead cost?
 

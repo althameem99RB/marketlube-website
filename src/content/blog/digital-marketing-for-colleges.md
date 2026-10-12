@@ -12,6 +12,7 @@
 title: "Digital Marketing for Colleges and Universities in Kerala"
 description: "Digital marketing for colleges and universities in Kerala: what Plus Two students and parents search, results-day campaigns, programme pages and claims."
 date: "2026-10-10" # E10, push 23: RELEASE_DAY; E7 to E11 go public together on the release day (EQ-13); E11 cleared the 9 Oct Google read
+updated: "2026-10-12" # RELEASE_DAY (Xale platform release, post links): the WhatsApp templates and the closing link Xale's WhatsApp and education template pages
 category: "playbooks"
 tags: ["education", "colleges", "higher-education", "admissions", "kerala"]
 keyword: "digital marketing for colleges"
@@ -64,11 +65,11 @@ Start from the calendar, because the window is short. In 2026 the Plus Two resul
 
 So the work splits into three:
 
-- **Before the results, January to May: build the audience.** Programme videos, a guide to choosing between your courses, early lead campaigns while attention is cheaper (the calendar has the months), and the results-day ads, pages and WhatsApp templates written and approved.
+- **Before the results, January to May: build the audience.** Programme videos, a guide to choosing between your courses, early lead campaigns while attention is cheaper (the calendar has the months), and the results-day ads, pages and WhatsApp templates written and approved. Xale, the CRM built by the team behind Marketlube, lets a team create those templates inside the CRM and shows Meta's approval status as it changes, as [Xale's WhatsApp page for education teams](https://www.xale.in/whatsapp-crm-for-education) describes.
 - **From results day: the full enquiry push.** Campaigns by programme and place on Meta and Google, each pointing to its programme page, with help on the university's online registration as the reason to call. Our [90-day admission plan](/blog/education-admission-marketing-kerala) explains why that help can be a college's strongest offer. Reminders carry the real closing date, never a made-up deadline.
 - **After the first allotments: the long tail.** Management-quota seats and later rounds keep filling well after the main rush. Calicut's revised 2026 schedule allowed management-quota admissions from 6 July to its closing date for admission, 11 September.
 
-Many applicants are under 18, so let the form ask who is filling it in and take a parent's number for a minor; our [DPDP checklist](/blog/dpdp-compliance-checklist) covers the consent rules and their dates. And every enquiry needs a reply the same day: our guide to [converting enquiries into admissions](/blog/convert-enquiries-into-admissions) has the routine. For the software, Xale's [guide to admission CRMs for colleges and universities](https://www.xale.in/blog/best-admission-crm-for-colleges-and-universities-india) compares the options; Xale is the CRM built by the team behind Marketlube, so treat that guide as ours.
+Many applicants are under 18, so let the form ask who is filling it in and take a parent's number for a minor; our [DPDP checklist](/blog/dpdp-compliance-checklist) covers the consent rules and their dates. And every enquiry needs a reply the same day: our guide to [converting enquiries into admissions](/blog/convert-enquiries-into-admissions) has the routine. For the software, Xale's [guide to admission CRMs for colleges and universities](https://www.xale.in/blog/best-admission-crm-for-colleges-and-universities-india) compares the options; Xale is the CRM built by the team behind Marketlube, so we are not neutral about that guide.
 
 ## How should a nursing or paramedical college market itself?
 
@@ -125,4 +126,8 @@ They do different jobs. Meta reaches students and parents before they search, so
 
 ## Get on the option list before results day
 
-Pick the three programmes with the most seats to fill. Give each a page with its eligibility, fee, approvals and codes, plan the awareness for January to May, and have the results-day ads and replies approved before the results land. To have one team run the pages, the ads and the follow-up, see [how we market colleges and universities](/industries/education#colleges), or [tell us about your college](/contact).
+Pick the three programmes with the most seats to fill. Give each a page with its eligibility, fee, approvals and codes, plan the awareness for January to May, and have the results-day ads and replies approved before the results land. To have one team run the pages, the ads and the follow-up, see [how we market colleges and universities](/industries/education#colleges), or [tell us about your college](/contact). A college that wants to fix the follow-up first can start on Xale's [education template](https://www.xale.in/industries/education): a six-stage admissions pipeline and one deal per course choice, as xale.in describes it.
+
+## Changelog
+
+- 2026-10-12: Two sentences added, each with a link to xale.in: how Xale handles WhatsApp templates and Meta's approval, and Xale's education template as a place to start on the follow-up, both as xale.in describes them. The note beside xale.in's guide to admission CRMs now says we are not neutral about it, where it said to treat that guide as ours.

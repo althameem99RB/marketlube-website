@@ -2,6 +2,7 @@
 title: "Direct Bookings for Kerala Resorts: Beat OTA Fees"
 description: "How Kerala resorts and homestays can win more direct bookings: a real booking engine, Google free booking links and hotel ads, Instagram, WhatsApp and parity."
 date: "2026-09-29"
+updated: "2026-10-12" # RELEASE_DAY (Xale platform release, post links): the shared WhatsApp inbox links Xale's WhatsApp page
 category: "playbooks"
 tags: ["hotels", "resorts", "direct-bookings", "google-hotel-ads", "kerala"]
 keyword: "hotel direct booking"
@@ -86,7 +87,7 @@ Instagram is where many guests first see a resort, especially for weekend getawa
 
 For the fuller plan, from the content mix to creator rules and a season calendar, see our [social media playbook for Kerala resorts](/blog/hotel-social-media-marketing).
 
-WhatsApp then closes the booking. Guests ask about room sizes, extra beds, food for children and the road condition, and a fast, clear reply wins the booking. Moving those chats from the manager's phone to a shared, tracked inbox stops enquiries going cold; our guide to [running a WhatsApp CRM](/blog/whatsapp-crm-guide) explains how.
+WhatsApp then closes the booking. Guests ask about room sizes, extra beds, food for children and the road condition, and a fast, clear reply wins the booking. Moving those chats from the manager's phone to a shared, tracked inbox stops enquiries going cold; our guide to [running a WhatsApp CRM](/blog/whatsapp-crm-guide) explains how. Xale, the CRM built by the team behind Marketlube, is one such inbox: it turns each new WhatsApp enquiry into a lead and answers chats from one inbox scoped by role, as [xale.in describes it](https://www.xale.in/whatsapp-crm).
 
 ## Which Kerala seasons should you plan around?
 
@@ -146,3 +147,7 @@ There is no universal benchmark; it depends on location, size and guest mix. Tra
 ## Keep more of every booking
 
 Direct bookings grow when the direct route is the easiest one: a fast website with instant confirmation, your rates visible on Google, Instagram that leads to your own booking page, and WhatsApp replies that close the sale. If you want help building that system for your property, [speak to our team about your resort](/contact), or see how we build [booking-ready websites for hospitality](/services/web-development).
+
+## Changelog
+
+- 2026-10-12: One sentence added where the guide recommends a shared, tracked WhatsApp inbox: Xale as one example, as xale.in describes it, with a link to xale.in.

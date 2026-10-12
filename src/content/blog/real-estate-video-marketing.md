@@ -3,6 +3,7 @@ title: "Real Estate Video Marketing: Reels and Walkthroughs"
 description: "Real estate video marketing for Kerala builders: which reels and walkthroughs sell, a launch shot list, drone rules, K-RERA's QR code and labels for renders."
 date: "2026-10-07"
 updated: "2026-10-10" # RELEASE_DAY (push 24a): the opening names our work for interior and construction firms, with a link
+# 12 Oct 2026 (Xale platform release): the tracking step links Xale's Meta lead ads page (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "social-and-video"
 tags: ["real-estate", "video", "reels", "walkthroughs", "rera", "kerala"]
 keyword: "real estate video marketing"
@@ -108,7 +109,7 @@ A view is not a lead, and a lead is not a visit, so every video has to hand the 
 
 1. **Make the next step one tap.** Ads that open a WhatsApp chat suit property buyers who want to ask before they fill in a form; our [click-to-WhatsApp ads guide](/blog/click-to-whatsapp-ads-guide) covers the set-up. Luxart's live ads, as Meta's Ad Library showed them on 30 September 2026, take the other route: a "Sign up" form inside Facebook and Instagram, with the size of home it builds named in the first line, so the wrong enquiries scroll on.
 2. **Reply with the video's next chapter.** The first WhatsApp reply carries the brochure, the location pin and the full walkthrough, then asks one question: when would you like to visit?
-3. **Track every enquiry to the video that started it.** One CRM, every lead tagged with its ad or reel, stages for the call, the visit and the booking. Our [real estate CRM guide](/blog/real-estate-crm-kerala) covers what to track after the enquiry.
+3. **Track every enquiry to the video that started it.** One CRM, every lead tagged with its ad or reel, stages for the call, the visit and the booking. Xale, the CRM built by the team behind Marketlube, writes the campaign, ad set and ad on every Meta lead as it arrives, as [xale.in describes it](https://www.xale.in/meta-lead-ads-crm). Our [real estate CRM guide](/blog/real-estate-crm-kerala) covers what to track after the enquiry.
 4. **Judge videos by site visits, not views.** A reel with modest plays that fills Saturday's visit slots beats a viral one that brings only "price?" comments.
 5. **Run the ads on Meta's current rules.** Attribution and targeting changed in 2025 and 2026; our [guide to what changed in Meta ads](/blog/meta-ads-updates) covers what to expect before you compare this year's numbers with last year's.
 

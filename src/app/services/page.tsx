@@ -131,18 +131,21 @@ export default function ServicesPage() {
             pillar={g.key}
             items={g.items}
             // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6): one line under the software
-            // services, to the designs we have scoped and priced; only while that page is indexable (PRACTICES 5.2)
+            // services, to the products we have scoped and priced; only while that page is indexable (PRACTICES 5.2).
+            // Xale as the platform (12 Oct 2026; plan.md 2.1 and 2.3): they are ready products on the Xale platform, the
+            // founder's report with its label, and none has a customer yet
             after={
               g.key === "build" && proposalHubIndexable() ? (
                 <p className="mt-5 max-w-[62ch] text-[1rem] leading-relaxed text-fg-2 sm:mt-6">
-                  Want to see software before you ask for a quote? We publish ready designs with their sample screens, scope and price:{" "}
+                  Want to see software before you ask for a quote? We publish ready products on the Xale platform (reported by our team), with their
+                  sample screens, scope and prices:{" "}
                   <Link
                     href="/proposals"
                     className="font-medium text-fg underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:text-blue-300 hover:decoration-blue-300"
                   >
                     the software we design and build
                   </Link>
-                  .
+                  . None has a customer yet.
                 </p>
               ) : undefined
             }

@@ -3,6 +3,7 @@ title: "PWA vs Native App in 2026: What Should You Build?"
 description: "PWA vs native app in 2026 for Indian and Gulf businesses: what each can do, Google Play's call log rule, store fees, iPhone limits and two builds of ours."
 date: "2026-10-07"
 updated: "2026-10-10" # RELEASE_DAY (push 24a): the disclosure names the UI/UX design we do for both and links the UI/UX page
+# 12 Oct 2026 (Xale platform release): Xale's Android app and its call sync link the xale.in pages that describe them (links only: no date change, CONTENT-AUTHORING §6)
 category: "software-erp-and-apps"
 tags: ["pwa", "native-app", "mobile-apps", "android", "ios", "custom-software"]
 keyword: "pwa vs native app"
@@ -14,7 +15,7 @@ industries: []
 
 > **Quick answer:** For most business software in India, start with a progressive web app (PWA): one installable web app for Android, iPhone and desktop, with instant updates and no store reviews. Build a native app for what a browser can't reach: the phone's call log, reliable background work, Bluetooth or NFC on iPhones, or a store listing that customers expect. With Android on about 94% of India's mobile web traffic in September 2026 (StatCounter), design and test for Android first.
 
-Full disclosure: we design and build [custom software, portals and internal tools for businesses in Kerala and the GCC](/services/custom-software-development) and [mobile apps](/services/app-development), with the [UI/UX design](/services/ui-ux-design) for both, so we sell both answers. We have shipped both, too: ReelsBuddy's ERP runs as an installable web app, while Xale CRM has a native Android app because one feature needs it. Both are explained below, with every platform rule linked to its source and read on 4 October 2026.
+Full disclosure: we design and build [custom software, portals and internal tools for businesses in Kerala and the GCC](/services/custom-software-development) and [mobile apps](/services/app-development), with the [UI/UX design](/services/ui-ux-design) for both, so we sell both answers. We have shipped both, too: ReelsBuddy's ERP runs as an installable web app, while Xale CRM has [a native Android app](https://www.xale.in/features) because one feature needs it. Both are explained below, with every platform rule linked to its source and read on 4 October 2026.
 
 This guide is for owners and product leads deciding how their staff or customers will use software on a phone: what a PWA can do in 2026, what only a native app can do, how cost and upkeep compare, and how to keep both doors open.
 
@@ -54,7 +55,7 @@ Two products from the same team, two different answers, each decided by one ques
 
 **ReelsBuddy's ERP: an installable web app.** ReelsBuddy, a Marketlube company, has made 3,000+ videos so far (reported by our team) and runs its leads and sales CRM, production board, accounts, HR and hiring, and reports on one phone-first web app we built ([ReelsBuddy case study](/case-studies/reelsbuddy)). Everything the team does there, from updating a card to logging an expense or sharing a WhatsApp-ready summary, works through a browser. So there is no store listing to maintain and no review to wait for, and a fix reaches every phone the next time it opens the app.
 
-**Xale's counsellor app: native Android.** Xale CRM, built by the team behind Marketlube, is a web app with an Android counsellor app, and the reason is calls. The Android app syncs each counsellor's own call log and recordings to the right lead ([Xale case study](/case-studies/xale)), so nobody types up a call and a manager can hear what was said. A browser can't read the call log, so that one feature decided the platform. Everything else in Xale, from the pipeline to the reports, also works in the web app. Our post on [building a CRM that scales](/blog/scalable-crm-lessons-xale) explains why that phone app matters more to adoption than the dashboard.
+**Xale's counsellor app: native Android.** Xale CRM, built by the team behind Marketlube, is a web app with an Android counsellor app, and the reason is calls. The Android app syncs each counsellor's own [call log and recordings](https://www.xale.in/crm-with-call-recording) to the right lead ([Xale case study](/case-studies/xale)), so nobody types up a call and a manager can hear what was said. A browser can't read the call log, so that one feature decided the platform. Everything else in Xale, from the pipeline to the reports, also works in the web app. Our post on [building a CRM that scales](/blog/scalable-crm-lessons-xale) explains why that phone app matters more to adoption than the dashboard.
 
 The lesson is to decide feature by feature. Often the native part is small: a companion app for the one job that needs the phone's insides, beside a web app that does everything else.
 

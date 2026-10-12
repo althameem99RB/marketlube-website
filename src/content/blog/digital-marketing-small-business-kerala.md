@@ -2,6 +2,7 @@
 title: "Digital Marketing for Small Businesses in Kerala (2026)"
 description: "Digital marketing for small business in Kerala: a 90-day plan for shops, clinics, institutes, builders, cafés and D2C brands, with WhatsApp and 2026 data."
 date: "2026-10-07"
+# 12 Oct 2026 (Xale platform release): the tracking step links Xale's page for small teams (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["small-business", "kerala", "google-business-profile", "whatsapp", "instagram", "malayalam"]
 keyword: "digital marketing for small business"
@@ -93,7 +94,7 @@ Make every path end in a conversation, and make that conversation easy to start.
 - **Answer in Gulf hours too.** The UAE and Oman are 1.5 hours behind India; Saudi Arabia, Qatar, Kuwait and Bahrain are 2.5 hours behind. An enquiry sent after dinner in Dubai arrives late at night in Kerala. Set an away message that says when you will reply, then reply first thing.
 - **Send ad traffic to a page that matches the ad**, not your home page. Our [landing page checklist](/blog/landing-page-checklist) covers message match, speed and the form, and when it is better to skip the page and open WhatsApp straight from the ad.
 
-Then track what happens. On our own site, GA4 records taps on the WhatsApp, call and email links as key events, but only a chat, call or form that actually arrives counts as a lead. A small business can do the same with a notebook or a spreadsheet: date, name, how they found you, what they asked, and whether they bought.
+Then track what happens. On our own site, GA4 records taps on the WhatsApp, call and email links as key events, but only a chat, call or form that actually arrives counts as a lead. A small business can do the same with a notebook or a spreadsheet: date, name, how they found you, what they asked, and whether they bought. When the sheet stops keeping up, Xale, the CRM built by the team behind Marketlube, has a page on [what a 2 to 15 person team sets up in its first week](https://www.xale.in/crm-for-small-business).
 
 ## What do AI answers and Google's AI Mode in Malayalam change?
 

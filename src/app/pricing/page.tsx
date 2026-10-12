@@ -27,8 +27,31 @@
  * hosting", sit in the CRM and ERP table in the same four currencies, each
  * name linking the proposal (PriceTable links a row whose price has a
  * `page`); the proposal's other rows, and every dinar and rial figure,
- * print on the proposal alone. The section's proof line stays Xale and
- * ReelsBuddy: a proposal is never proof.
+ * print on the proposal alone.
+ *
+ * Xale as the platform (12 Oct 2026, docs/research/xale-platform-2026-10-12/
+ * narrative.md 3.10 and links.md; the founder's price decision of 13 Oct
+ * 2026: "Pricing keep to what xale says"): the CRM and ERP section says
+ * both are built on the Xale platform, labelled as our team's report on its
+ * first use, and that there are two ways to pay. "Two ways to pay" is a
+ * short block inside that section (#two-ways-to-pay): one fee, the table's
+ * prices, or a subscription on one of Xale's own plans, said in xale.in's
+ * words (per workspace, every feature included, no per-user licence:
+ * SUBSCRIPTION_LINE) with the block's one link, "Xale's pricing page", then
+ * the enterprise line (ENTERPRISE_LINE). No figure for the subscription,
+ * ours or Xale's: Xale's plan prices are xale.in's to publish, and none is
+ * ever printed here. The subscription is no table row and no Offer. Phones
+ * fold the block behind its own row (in the HTML; always open from sm), as
+ * the section is already the page's longest; the section's note on Odanta
+ * folds in the same row (the build probe of 12 Oct 2026: at 390 px the page
+ * stood at 11.54 screens against its 11.5), so on phones the section is the
+ * lead, that row and the table. From sm up the row is open and reads as
+ * before: the heading, the two ways, then the note. The section's proof
+ * line, under the table at every width: Xale CRM and the ERP ReelsBuddy
+ * runs on, then Odanta apart, as a product made on the Xale platform that
+ * no clinic runs yet (so that fact stays in view on phones, where the note
+ * is folded). Two links to xale.in: /platform from the lead, /pricing from
+ * the block.
  *
  * Schema: WebPage with an OfferCatalog of every price it lists in all four
  * currencies (src/lib/offers.ts), BreadcrumbList via the crumbs; FAQPage
@@ -43,10 +66,11 @@ import { CTABand } from "@/components/sections/CTABand";
 import { Button } from "@/components/ui/Button";
 import { SocialIcon } from "@/components/ui/Icon";
 import { FAQ } from "@/components/ui/FAQ";
+import { Disclosure } from "@/components/ui/Disclosure";
 import { MultiLinkedText } from "@/components/ui/LinkedText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PriceTable } from "@/components/pricing/PriceTable";
-import { AED_VAT_NOTE, AT_COST, GULF_PRICE_NOTE, LEAD_PRICE, TAX_LINE, type PriceId } from "@/content/prices";
+import { AED_VAT_NOTE, AT_COST, ENTERPRISE_LINE, GULF_PRICE_NOTE, LEAD_PRICE, SUBSCRIPTION_LINE, TAX_LINE, type PriceId } from "@/content/prices";
 import { getService } from "@/content/services";
 import type { FAQ as FAQItem, InlineLink, ServiceSlug } from "@/content/types";
 import { serviceIndexable } from "@/lib/gates";
@@ -74,7 +98,12 @@ interface Section {
   id: string;
   h2: string;
   lead: Copy;
-  /** Paragraphs under the lead (the first section's Gulf and VAT notes) */
+  /** The "Two ways to pay" block, between the lead and the notes (the CRM and ERP section alone) */
+  twoWays?: true;
+  /**
+   * Paragraphs under the lead (the first section's Gulf and VAT notes). In a section with `twoWays` they sit inside
+   * that block's row, after its paragraph: folded with it on phones, open from sm
+   */
   notes?: Copy[];
   ids?: PriceId[];
   caption?: string;
@@ -95,6 +124,19 @@ const B11 = "/blog/custom-software-development-cost-india";
 
 /** The words before each section's proof line: work of the kind the table prices, never what it was priced against */
 const PROOF_LEAD = "Work of this kind:";
+
+/**
+ * "Two ways to pay" (the Xale platform release; the founder, 13 Oct 2026: "Pricing keep to what xale says, also for
+ * enterprise custom deployement and enterprise pricing on request is also available."). One fee: the table's prices.
+ * Or a subscription, which runs on one of Xale's own plans, in xale.in/pricing's words (SUBSCRIPTION_LINE: per
+ * workspace, every feature included, no per-user licence), with the block's one link on "Xale's pricing page"
+ * (xale.in/pricing, in xale-urls.txt). Then the enterprise line. No figure for the subscription, ours or Xale's:
+ * the sentences come from src/content/prices.ts, which holds no row for it.
+ */
+const TWO_WAYS: Copy = {
+  text: `One fee for the build: the prices in the table below. ${SUBSCRIPTION_LINE} ${ENTERPRISE_LINE} Either way, everything is customisable and your data exports any time.`,
+  links: [{ text: "Xale's pricing page", href: "https://www.xale.in/pricing" }],
+};
 
 const SECTIONS: Section[] = [
   {
@@ -156,24 +198,38 @@ const SECTIONS: Section[] = [
   {
     id: "crm-and-erp",
     h2: "What are our CRM and ERP prices?",
-    lead: { text: "A CRM starts with your lead sources; an ERP with the module that costs you most, then grows a module at a time." },
-    // Odanta, the dental clinic system in our proposal: a ready design that no clinic runs yet (the honesty line, C4).
+    // Xale platform release (narrative.md 3.10, word for word): both are built on the Xale platform, the founder's
+    // report with its label on its first use on the page, linking xale.in's own page on the platform
+    lead: {
+      text: "A CRM starts with your lead sources; an ERP with the module that costs you most. Both are built on the Xale platform (reported by our team), and there are two ways to pay.",
+      links: [{ text: "the Xale platform", href: "https://www.xale.in/platform" }],
+    },
+    twoWays: true,
+    // Odanta, the dental clinic software in our proposal: a ready product on the Xale platform that no clinic runs
+    // yet (the honesty line, C4; plan.md 2.1's short form, the platform's label already on the lead above). With
+    // `twoWays` it renders inside that block's row: folded on phones, where the proof line under the table still
+    // says no clinic runs it yet.
     // Its Gulf figures carry the proposal's two conditions (plan §6.4 and C7: the care figure only once a shared
     // deployment runs in the country; risk 36: the country's pack is quoted on top)
     notes: [
       {
-        text: "Odanta is the dental clinic software in our proposal: a ready design we build for your clinic. No clinic runs it yet. In the Gulf, its care price applies once a shared deployment runs in your country (hosting is quoted until then), and your country's pack is quoted on top.",
+        text: "Odanta is the dental clinic software in our proposal: a ready product on the Xale platform, set up for your clinic. No clinic runs it yet. In the Gulf, its care price applies once a shared deployment runs in your country (hosting is quoted until then), and your country's pack is quoted on top.",
         links: [{ text: "our proposal", href: "/proposals/dental-clinic-management-software" }],
       },
     ],
     ids: ["crm-focused", "crm-whatsapp", "erp-first", "erp-module", "erp-suite", "docs-auto", "dental-core", "dental-care"],
     caption: "Starting prices for CRMs, ERPs, the quotation and invoice module and Odanta, our dental clinic software, before tax",
     saudiNote: ["crm-focused", "crm-whatsapp", "erp-first", "erp-module", "erp-suite", "docs-auto", "dental-core"],
+    // Two sentences (the reviewer, 12 Oct 2026): the two systems in use first, then Odanta apart, since no clinic
+    // runs it yet and "work of this kind" must not read as if one did. Its label is the platform claim's; "made on
+    // the Xale platform" opens the chapter that tells the platform's story (the lead's "the Xale platform" goes to
+    // xale.in, so the two links never share their words)
     proof: {
-      text: "Xale CRM, built by the team behind Marketlube, and the ERP ReelsBuddy runs on.",
+      text: "Xale CRM, built by the team behind Marketlube, and the ERP ReelsBuddy runs on. Odanta, our dental clinic software, is made on the Xale platform (reported by our team); no clinic runs it yet.",
       links: [
         { text: "Xale CRM", href: "/case-studies/xale" },
         { text: "the ERP ReelsBuddy runs on", href: "/case-studies/reelsbuddy" },
+        { text: "made on the Xale platform", href: "/case-studies/xale#built-on-xale" },
       ],
     },
     guide: {
@@ -316,6 +372,34 @@ function ServiceLinks({ slugs }: { slugs: readonly ServiceSlug[] }) {
 const SECTION = "container-x section-y-tight max-sm:py-6";
 const RULE = "border-t border-line pt-6 sm:pt-8 md:pt-10";
 
+/**
+ * The "Two ways to pay" block: an H3 and one paragraph, then the section's notes (the note on Odanta). Phones fold
+ * it all behind the block's own row (the words stay in the HTML, and find-in-page opens it); from sm it is always
+ * open and the row reads as a plain heading, the notes a paragraph apart as they were when they stood under it
+ */
+function TwoWays({ notes }: { notes?: Copy[] }) {
+  return (
+    <Disclosure
+      id="two-ways-to-pay"
+      summary="Two ways to pay"
+      headingAs="h3"
+      openFrom="sm"
+      className="scroll-mt-[calc(var(--nav-h)+1rem)] max-sm:border-t sm:border-b-0"
+      summaryClassName="text-h4 font-semibold sm:min-h-0 sm:py-0"
+      contentClassName="pb-4 sm:pb-0 sm:pt-2"
+    >
+      <p className={P}>
+        <MultiLinkedText text={TWO_WAYS.text} links={TWO_WAYS.links} />
+      </p>
+      {notes?.map((n) => (
+        <p key={n.text} className={`${P} mt-4`}>
+          <MultiLinkedText text={n.text} links={n.links} />
+        </p>
+      ))}
+    </Disclosure>
+  );
+}
+
 function PriceSection({ s }: { s: Section }) {
   return (
     <section id={s.id} aria-labelledby={`${s.id}-title`} className={`${SECTION} scroll-mt-[calc(var(--nav-h)+1rem)]`}>
@@ -328,11 +412,16 @@ function PriceSection({ s }: { s: Section }) {
             <p className="text-lead text-fg-2">
               <MultiLinkedText text={s.lead.text} links={s.lead.links} />
             </p>
-            {s.notes?.map((n) => (
-              <p key={n.text} className={P}>
-                <MultiLinkedText text={n.text} links={n.links} />
-              </p>
-            ))}
+            {/* with the block, the section's notes go inside its row (folded on phones); alone, they stand here */}
+            {s.twoWays ? (
+              <TwoWays notes={s.notes} />
+            ) : (
+              s.notes?.map((n) => (
+                <p key={n.text} className={P}>
+                  <MultiLinkedText text={n.text} links={n.links} />
+                </p>
+              ))
+            )}
           </div>
         </div>
         {s.ids && (

@@ -28,6 +28,18 @@
  *   a named UAE project (Tea Today, Tailor on Wheels).
  * - FAQ `informational: true` = FAQPage markup (regulations, budget
  *   planning ranges, neutral comparisons only).
+ *
+ * Xale as the platform (12 Oct 2026, docs/research/xale-platform-2026-10-12/
+ * links.md "Locations"): each market's page links the page xale.in has for
+ * the same place, once, from a "why us" note, in a sentence of its own (no
+ * sentence is shared between markets). Xale's place pages are written for
+ * study abroad consultancies and education teams (read 12 Oct 2026), so each
+ * sentence speaks to them and makes an offer in "can", never a claim about
+ * a client. Kerala links xale.in's Kerala and Kozhikode pages, Kochi its
+ * Kochi page, Dubai its UAE page, the GCC and Qatar its Gulf page (which
+ * covers Qatar, Oman, Kuwait and Bahrain) and Riyadh its Saudi Arabia page.
+ * Every address is in that folder's xale-urls.txt. The first mention of
+ * Xale CRM on a page says who builds it.
  */
 import type { Location } from "@/content/types";
 
@@ -78,7 +90,9 @@ export const locations: Location[] = [
       },
       {
         title: "Every discipline, one floor",
-        body: "Strategy, design, video, web development and media buying sit in the same office, so the person editing your reel is a few desks from the person spending your budget.",
+        body: "Strategy, design, video, web development and media buying sit in the same office, so the person editing your reel is a few desks from the person spending your budget. Xale CRM is made in the same city, by Xale Private Limited, and built by the team behind Marketlube: Xale's Kozhikode page is for study abroad and education teams in Malabar.",
+        // Xale platform release (links.md "Locations"): xale.in's own page for Kozhikode (Calicut)
+        link: { text: "Xale's Kozhikode page", href: "https://www.xale.in/locations/kozhikode" },
       },
       {
         title: "Numbers you can check",
@@ -86,7 +100,9 @@ export const locations: Location[] = [
       },
       {
         title: "Both sides of the Arabian Sea",
-        body: "We market to Keralites at home and across the GCC, with separate audiences, timing and creative for each. It all runs from one team, in one account you own.",
+        body: "We market to Keralites at home and across the GCC, with separate audiences, timing and creative for each. It all runs from one team, in one account you own. A study abroad consultancy that sells to both can keep every enquiry in Xale CRM with its campaign attached, and Xale's page for Kerala sets out what to look for in a CRM here.",
+        // Xale platform release (links.md "Locations"): xale.in's own page for Kerala
+        link: { text: "Xale's page for Kerala", href: "https://www.xale.in/locations/kerala" },
       },
     ],
     // Places with a named real project only (Big Deals, Calicut · Defzen and Shine On, Kochi · Kuruva, Wayanad)
@@ -149,7 +165,10 @@ export const locations: Location[] = [
     // the office address in the first FAQ answer: 1414, 4th Floor, Phase 1 (founder, 8 Oct 2026; live with push 20b, 12:30 IST)
     // RELEASE_DAY (push 24a, SpiderWorks plan 24a-3): the intro names Bosq, Clarix Education and Ynad Mount Resort beside their
     // places and carries the "company in Kerala" phrase once (tracker K111); the meta with Clarix and Bosq; the choosing FAQ (linking A12)
-    // and the cost guide in the budget FAQ; the why-us link to the Calicut web page; the rail leads with the client case studies
+    // and the cost guide in the budget FAQ; the why-us link to the Calicut web page; the rail leads with the client case studies.
+    // The Xale platform release (12 Oct 2026): two why-us notes link xale.in's Kozhikode and Kerala pages. `updated`
+    // stays where it was on all six market pages: a sentence written to carry a link is not a substantial change
+    // (Riyadh and Qatar got the same kind of sentence and carry no date at all)
     updated: "2026-10-10",
   },
 
@@ -195,11 +214,16 @@ export const locations: Location[] = [
       },
       {
         title: "Search and social, one plan",
-        body: "SEO, Google Ads and Meta run from a single plan, so a Kochi buyer who watches your reel on Monday finds you again when they search on Friday.",
+        body: "SEO, Google Ads and Meta run from a single plan, so a Kochi buyer who watches your reel on Monday finds you again when they search on Friday. Education consultants and study abroad teams in Kochi can keep those enquiries in Xale CRM, built by the team behind Marketlube: Xale's Kochi page is written for them.",
+        // Xale platform release (links.md "Locations"): xale.in's own page for Kochi
+        link: { text: "Xale's Kochi page", href: "https://www.xale.in/locations/kochi" },
       },
+      // Xale platform release (12 Oct 2026; rule 7): accounts, domains, hosting, files and a website stay the client's;
+      // a system sits in a Xale workspace in the client's name, and no line promises its source code. The founder's
+      // report carries its label: the page's first use
       {
         title: "Everything in your name",
-        body: "Ad accounts, pixels, domains, files and code stay registered to your business. If we ever part ways, you keep all of it.",
+        body: "Ad accounts, pixels, domains, hosting, files and your website stay registered to your business. A system we build on Xale (reported by our team) sits in a workspace in your company's name, with your data and configuration yours to export at any time. If we ever part ways, you keep what is yours.",
       },
     ],
     areas: [],
@@ -250,7 +274,9 @@ export const locations: Location[] = [
     hasOffice: false,
     // Needs 3 Kochi projects with a verified client location (3 tagged Kochi/Ernakulam today, unconfirmed)
     gate: "local-proof",
-    updated: "2026-10-10", // RELEASE_DAY (push 24a): the place lists out (SpiderWorks plan 24a-2; PRACTICES §1.2 and §12)
+    // RELEASE_DAY (push 24a): the place lists out (SpiderWorks plan 24a-2; PRACTICES §1.2 and §12).
+    // The Xale platform release (12 Oct 2026): a why-us note links xale.in's Kochi page; `updated` stays (see Kerala)
+    updated: "2026-10-10",
   },
 
   /* ———————————————————————— Dubai & the UAE ———————————————————————— */
@@ -308,7 +334,9 @@ export const locations: Location[] = [
       },
       {
         title: "The India–UAE bridge",
-        body: "For Indian brands entering the UAE, we already know your home audience, and the Indian diaspora customers in the UAE who'll be your first buyers.",
+        body: "For Indian brands entering the UAE, we already know your home audience, and the Indian diaspora customers in the UAE who'll be your first buyers. For education consultants and admissions teams in Dubai, Abu Dhabi and Sharjah, see Xale's UAE page: Xale CRM is built by the team behind Marketlube.",
+        // Xale platform release (links.md "Locations"): xale.in's own page for the UAE
+        link: { text: "Xale's UAE page", href: "https://www.xale.in/locations/uae" },
       },
     ],
     areas: [],
@@ -369,7 +397,8 @@ export const locations: Location[] = [
       },
     ],
     hasOffice: false,
-    // RELEASE_DAY (push 25): web, software, UI/UX and IT support in the services list; the UAE clients FAQ
+    // RELEASE_DAY (push 25): web, software, UI/UX and IT support in the services list; the UAE clients FAQ.
+    // The Xale platform release (12 Oct 2026): a why-us note links xale.in's UAE page; `updated` stays (see Kerala)
     updated: "2026-10-09",
   },
 
@@ -419,7 +448,9 @@ export const locations: Location[] = [
       },
       {
         title: "Reach in both directions",
-        body: "Gulf brands with South Asian customers, and Indian brands with Gulf customers, get both sides of the Arabian Sea planned in one account.",
+        body: "Gulf brands with South Asian customers, and Indian brands with Gulf customers, get both sides of the Arabian Sea planned in one account. Study abroad consultancies and admissions desks in Qatar, Oman, Kuwait and Bahrain can run their enquiries on Xale CRM, built by the team behind Marketlube: Xale's Gulf page covers all four.",
+        // Xale platform release (links.md "Locations"): xale.in's own page for the Gulf
+        link: { text: "Xale's Gulf page", href: "https://www.xale.in/locations/gulf" },
       },
     ],
     areas: [],
@@ -472,7 +503,8 @@ export const locations: Location[] = [
       },
     ],
     hasOffice: false,
-    // RELEASE_DAY (push 25): web design and development and custom software in the services list
+    // RELEASE_DAY (push 25): web design and development and custom software in the services list.
+    // The Xale platform release (12 Oct 2026): a why-us note links xale.in's Gulf page; `updated` stays (see Kerala)
     updated: "2026-10-09",
   },
 
@@ -514,7 +546,9 @@ export const locations: Location[] = [
       },
       {
         title: "No rented address",
-        body: "Our office is in Calicut, two and a half hours ahead of Riyadh. We run daily work remotely and can fly in for kick-offs, shoots and launches when a project needs it, rather than rent an address we'd never staff.",
+        body: "Our office is in Calicut, two and a half hours ahead of Riyadh. We run daily work remotely and can fly in for kick-offs, shoots and launches when a project needs it, rather than rent an address we'd never staff. Education consultants in Riyadh, Jeddah and Dammam have a page of their own on xale.in: Xale's Saudi Arabia page, for the CRM built by the team behind Marketlube.",
+        // Xale platform release (links.md "Locations"): xale.in's own page for Saudi Arabia
+        link: { text: "Xale's Saudi Arabia page", href: "https://www.xale.in/locations/saudi-arabia" },
       },
       {
         title: "Creative at Saudi speed",
@@ -619,7 +653,9 @@ export const locations: Location[] = [
       },
       {
         title: "Your Keralite audience",
-        body: "Many Qatar businesses sell to or employ Malayalis. Malayalam is our team's first language, so that audience gets copy that sounds like home, not a translation.",
+        body: "Many Qatar businesses sell to or employ Malayalis. Malayalam is our team's first language, so that audience gets copy that sounds like home, not a translation. A study abroad consultancy or an admissions desk in Doha can run on Xale CRM, built by the team behind Marketlube: Xale's page for Qatar and its neighbours has the detail.",
+        // Xale platform release (links.md "Locations"): xale.in's own page for the Gulf (Qatar, Oman, Kuwait, Bahrain)
+        link: { text: "Xale's page for Qatar and its neighbours", href: "https://www.xale.in/locations/gulf" },
       },
       {
         title: "Remote, with a return ticket",

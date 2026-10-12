@@ -2,6 +2,7 @@
 title: "How to Market a Training Institute: Sell the Outcome"
 description: "How to market a training institute: lead with the job each batch leads to, keep every claim honest, and track each enquiry until the fee is paid."
 date: "2026-10-10" # E9, push 23: RELEASE_DAY; E7 to E11 go public together on the release day (EQ-13); E11 cleared the 9 Oct Google read
+# 12 Oct 2026 (Xale platform release): the closing links Xale's academy template (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["education", "training-institutes", "job-oriented-courses", "meta-ads", "kerala"]
 keyword: "how to market a training institute"
@@ -128,4 +129,4 @@ One course, or one job track, per campaign. Each course then has its own cost pe
 
 ## Sell the next batch on its outcome
 
-Pick the next batch and write one sentence: the job it leads to, in the words a learner would type, the qualification and who awards it, the start date, the fee and the seats left to fill. Build the reel, the ad, the parent's version, the page and the follow-up around that sentence, and keep your placement drives in campaigns of their own. If you'd like one team to run all of it, see [how we market training institutes](/industries/education#training-institutes), or [tell us about your next batch](/contact).
+Pick the next batch and write one sentence: the job it leads to, in the words a learner would type, the qualification and who awards it, the start date, the fee and the seats left to fill. Build the reel, the ad, the parent's version, the page and the follow-up around that sentence, and keep your placement drives in campaigns of their own. If you'd like one team to run all of it, see [how we market training institutes](/industries/education#training-institutes), or [tell us about your next batch](/contact). For the follow-up alone, an institute can start on Xale's [academy template](https://www.xale.in/industries/academy), which opens with a pipeline from enquiry to enrolment and a follow-up for every role, as xale.in describes it.

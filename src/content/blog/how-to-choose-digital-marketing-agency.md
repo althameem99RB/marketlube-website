@@ -3,6 +3,7 @@ title: "How to Choose a Digital Marketing Agency in Kerala"
 description: "How to choose a digital marketing agency in Kerala: the proof to check behind any best agency claim, 12 questions to ask, red flags and what the contract needs."
 date: "2026-09-29"
 updated: "2026-10-10" # RELEASE_DAY (push 24a): two red flags quoting Google, and the case studies in the checking section's last line
+# 12 Oct 2026 (Xale platform release): Xale CRM's name links xale.in, and its figures read as xale.in's fact sheet states them, with a link to it (links and a one-line correction of Xale's figures: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["agency-selection", "digital-marketing", "kerala", "checklist", "hiring"]
 keyword: "how to choose a digital marketing agency in kerala"
@@ -26,7 +27,7 @@ No official body ranks Kerala's agencies, and directories such as Clutch order t
 
 ### Dated proof you can check
 
-Strong proof names the query, the platform and the date of a ranking, shows a screenshot, and says who measured each number. Our [case studies](/case-studies), for example, show a guide on Clarix Education's site second on Google for "best bca colleges in kerala", and ReelsBuddy, our own video brand, first for "best reel creation agency in kerala", both in signed-in searches from Kerala on 2 October 2026. A figure that belongs to someone else should say so: Xale CRM, built by the team behind Marketlube, has 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), and we label them that way. Rankings change by person, place and day, so a dated screenshot beats "we rank number one".
+Strong proof names the query, the platform and the date of a ranking, shows a screenshot, and says who measured each number. Our [case studies](/case-studies), for example, show a guide on Clarix Education's site second on Google for "best bca colleges in kerala", and ReelsBuddy, our own video brand, first for "best reel creation agency in kerala", both in signed-in searches from Kerala on 2 October 2026. A figure that belongs to someone else should say so: [Xale CRM](https://www.xale.in), built by the team behind Marketlube, reports 10,000+ new leads captured every month and 150+ user seats in its largest single workspace ([Xale's platform figures](https://www.xale.in/xale-facts), September 2026), and we label them that way. Rankings change by person, place and day, so a dated screenshot beats "we rank number one".
 
 ### Ownership of your accounts and data
 

@@ -57,6 +57,7 @@ import { heldPost } from "@/components/blog/scheduled-links";
 import { publicSlugs } from "@/lib/blog";
 import { serviceIndexable } from "@/lib/gates";
 import { cn } from "@/lib/cn";
+import { outsideLinkProps } from "@/lib/xale-links";
 import { durationSeconds, durationWords, isoDay } from "../_lib/proposal-seo";
 import { FilmPlayer } from "@/components/film/FilmPlayer";
 import { siteFilm } from "@/components/film/film-items";
@@ -100,7 +101,7 @@ export function TextLink({ href, children, className }: { href: string; children
       {arrow}
     </Link>
   ) : (
-    <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
+    <a href={href} className={cls} {...outsideLinkProps(href)}>
       {children}
       {arrow}
     </a>

@@ -3,6 +3,7 @@ title: "llms.txt: What It Is and Whether Your Site Needs One"
 description: "What llms.txt is, who reads it in 2026 and what Google says about it, with our dated check of 58 Indian and Gulf software sites and a template you can copy."
 date: "2026-10-07"
 updated: "2026-10-10" # RELEASE_DAY (push 24a): a consultation with Althameem Ali in the closing paragraph
+# 12 Oct 2026 (Xale platform release): the line on Xale's robots.txt no longer counts its AI crawlers, as the Xale case study no longer does (a one-line correction: no date change, CONTENT-AUTHORING §6)
 category: "seo-and-ai-search"
 tags: ["llms-txt", "ai-search", "geo", "seo", "robots-txt"]
 keyword: "llms.txt"
@@ -67,7 +68,7 @@ The same things an assistant would need to describe you correctly: who you are, 
 
 **Our file.** marketlube.in builds its [llms.txt](https://marketlube.in/llms.txt) from the site's own data on every release. The code reads the same list of indexable pages that feeds our sitemaps, so a page held back from search, such as an industry page without enough real projects behind it, never appears. When we checked on 4 October 2026 it ran to 121 lines and 81 links in nine sections: Services, Industries, Markets, Case studies, Brand identity studies, Work, Insights, Company and Optional. Above them, a blockquote gives our one-line description, followed by the facts we want repeated exactly: our only office, the founders, the year we started, where we serve, how to contact us and our hours. The office, founders, founding year and contact details come from the same source file as our footer and structured data, so they can't drift apart.
 
-**Xale's files.** Xale, a CRM product built by the team behind Marketlube, publishes both an [llms.txt](https://www.xale.in/llms.txt) (about 57 KB) and an [llms-full.txt](https://www.xale.in/llms-full.txt) (about 90 KB). Its llms.txt carries a "Last updated" line near the top and a section called "Common misconceptions", correcting outdated descriptions that summaries had repeated, each with a link to the page that shows the fact. Its robots.txt allows 19 AI crawlers by name, as our [Xale case study](/case-studies/xale) records.
+**Xale's files.** Xale, a CRM product built by the team behind Marketlube, publishes both an [llms.txt](https://www.xale.in/llms.txt) (about 57 KB) and an [llms-full.txt](https://www.xale.in/llms-full.txt) (about 90 KB). Its llms.txt carries a "Last updated" line near the top and a section called "Common misconceptions", correcting outdated descriptions that summaries had repeated, each with a link to the page that shows the fact. Its robots.txt allows AI crawlers by name, as our [Xale case study](/case-studies/xale) shows.
 
 ### What we found on 58 Indian and Gulf software sites
 

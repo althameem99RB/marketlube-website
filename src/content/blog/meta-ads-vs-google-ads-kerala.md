@@ -3,6 +3,7 @@ title: "Meta Ads vs Google Ads for Kerala Businesses"
 description: "Google Ads or Meta ads for your Kerala business? A decision guide by industry and budget, plus how Onam, weddings and Gulf holidays shift what you pay."
 date: "2026-09-29"
 updated: "2026-10-11" # RELEASE_DAY (push 24b): VONA School of Design as the case for starting on Meta, as our team reports, and the jewellery wedding-season guide linked
+# 12 Oct 2026 (Xale platform release): the measurement section links Xale's lead management page (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["google-ads", "meta-ads", "kerala", "ad-budget", "paid-media"]
 keyword: "google ads vs meta ads"
@@ -116,7 +117,7 @@ Mind the time difference. The UAE and Oman are 1.5 hours behind India; Saudi Ara
 
 ## How do you know which platform is actually working?
 
-Each platform reports its own conversions using its own attribution window, so the same customer can be claimed by both. Make your CRM or lead sheet the source of truth and judge each platform on what happens after the lead.
+Each platform reports its own conversions using its own attribution window, so the same customer can be claimed by both. Make your CRM or lead sheet the source of truth and judge each platform on what happens after the lead. Xale, the CRM built by the team behind Marketlube, feeds Meta, WhatsApp, website and phone enquiries into one lead list, each marked with its source, as [xale.in describes it](https://www.xale.in/lead-management-software).
 
 | Metric | What it tells you | Where to read it |
 |---|---|---|

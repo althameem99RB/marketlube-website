@@ -16,7 +16,11 @@
  *   IT pages and in the IT posts equals a price in src/content/prices.ts (or
  *   one of its add-ons, or a service's own pack); a "from X to Y" range is a
  *   market range, never a price of ours; the market figures a page quotes
- *   from others are listed per page in the lint's config.
+ *   from others are listed per page in the lint's config. The list holds
+ *   no price charged for each user (the subscription's figure of 12 Oct 2026
+ *   was withdrawn on 13 Oct 2026), so "from ₹1,000 a user a month" fails
+ *   here like any figure that is not ours, and the phrase gate
+ *   (scripts/lib/xale-lint.mjs) fails it beside Xale or a subscription.
  * - sample-screen labels: every <figure data-sample="true"> holds an <img>
  *   whose alt starts "Sample screen:" and a <figcaption> with "Sample
  *   screen"; a sample image never shows outside such a figure, nor on a
@@ -115,8 +119,8 @@ export const PRICE_POSTS = [
 ];
 
 /**
- * The open proposals (11 Oct 2026): a ready design offered to any buyer, priced "from" by src/content/prices.ts, so
- * each is a price page. scripts/proposals.test.mjs keeps this list equal to the registry's open slugs
+ * The open proposals (11 Oct 2026): a ready product on the Xale platform, offered to any buyer and priced "from" by
+ * src/content/prices.ts, so each is a price page. scripts/proposals.test.mjs keeps this list equal to the registry's open slugs
  */
 export const OPEN_PROPOSAL_PATHS = [
   "/proposals/construction-erp-software",

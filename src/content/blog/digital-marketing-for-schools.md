@@ -2,6 +2,7 @@
 title: "Digital Marketing for Schools: A Kerala Admissions Plan"
 description: "Digital marketing for schools and preschools in Kerala: what parents search, grade-matched admission pages, Meta and Google ads, campus visits and the rules."
 date: "2026-10-10" # E8, push 23: RELEASE_DAY; E7 to E11 go public together on the release day (EQ-13); E11 cleared the 9 Oct Google read
+# 12 Oct 2026 (Xale platform release): the closing links Xale's education template (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["education", "schools", "preschool", "admissions", "kerala"]
 keyword: "digital marketing for schools"
@@ -123,4 +124,4 @@ As little as the first call needs: the grade, the parent's name and a phone numb
 
 ## Plan next year's admissions this term
 
-CBSE and international school families start deciding in December, so the pages and ads for June 2027 need to be ready before then. Pick the grades you most need to fill, write down how many seats and what a seat is worth, and build those grades' pages first, then the ads and the visit calendar around them. If you'd like one team to build the pages, run the ads and count the visits, see how we work with [schools in Kerala](/industries/education#schools), or [tell us about your school](/contact).
+CBSE and international school families start deciding in December, so the pages and ads for June 2027 need to be ready before then. Pick the grades you most need to fill, write down how many seats and what a seat is worth, and build those grades' pages first, then the ads and the visit calendar around them. If you'd like one team to build the pages, run the ads and count the visits, see how we work with [schools in Kerala](/industries/education#schools), or [tell us about your school](/contact). A school that would rather sort out the follow-up first can start on Xale's [education template](https://www.xale.in/industries/education), which opens with an admissions pipeline from enquiry to enrolment, as xale.in describes it.

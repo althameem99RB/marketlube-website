@@ -3,6 +3,7 @@ title: "How to Target Gulf NRIs With Facebook and Instagram Ads"
 description: "How to target Gulf NRIs with Facebook and Instagram ads in 2026: where Keralites live by country, Meta's location and language settings, timing and creative."
 date: "2026-10-07"
 updated: "2026-10-11" # RELEASE_DAY (push 24b): Zealous Learning's Kerala and Gulf campaigns as a measured example, in Meta's count
+# 12 Oct 2026 (Xale platform release): the CRM rule names the platform our CRMs run on and links Xale's platform page (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["nri-marketing", "meta-ads", "facebook-ads", "instagram-ads", "gulf", "kerala"]
 keyword: "how to target nri on facebook ads"
@@ -122,7 +123,7 @@ If you send clicks to a page instead, make it load fast on a phone and repeat th
 By country, and over months rather than days.
 
 - **Keep countries apart.** Separate ad sets give you spend and cost per lead by country without guesswork, and show whether Qatar's Keralites respond better than Kuwait's.
-- **Record the country and the trip in the CRM.** The dialling code on the WhatsApp number gives the country; add the source campaign and the date of the next visit home.
+- **Record the country and the trip in the CRM.** The dialling code on the WhatsApp number gives the country; add the source campaign and the date of the next visit home. For NRI campaigns, we keep this record in a CRM on Xale, the CRM platform by Xale Private Limited (reported by our team), and [Xale's platform page](https://www.xale.in/platform) describes that platform.
 - **Judge on qualified conversations and visits.** A chat that books a site visit or a counselling call for December is worth more than ten that stop at "price?". Report cost per qualified conversation and cost per visit booked, not cost per click.
 - **Allow for the lag.** A lead from June may buy in December, on the trip home. Keep the original source on the record so the sale is credited to the right campaign months later.
 - **Send outcomes back to Meta.** Telling Meta which leads became visits and sales helps it find more people like them; our guide to [offline conversion tracking](/blog/offline-conversion-tracking) covers the set-up.

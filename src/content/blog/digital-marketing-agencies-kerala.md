@@ -2,6 +2,7 @@
 title: "Digital Marketing Agencies in Kerala: A 2026 Shortlist"
 description: "Eight digital marketing agencies in Kerala, listed A to Z with public facts checked on 4 October 2026: offices, founding years, services and Clutch reviews."
 date: "2026-10-07"
+# 12 Oct 2026 (Xale platform release): in Marketlube's own entry, Xale's figures as xale.in's fact sheet states them, with a link to it (a one-line correction of Xale's figures: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["agency-selection", "digital-marketing", "kerala", "shortlist"]
 keyword: "best digital marketing agencies in kerala"
@@ -69,7 +70,7 @@ The same three fields for every agency: the services it lists on its own site, a
 
 - **Services it lists:** performance marketing, social media marketing, SEO and AI search, branding, packaging design, video and AI video production, web design and development, e-commerce development, UI/UX design, CRM development, portals and custom software, app development, and IT support.
 - **Other offices it lists:** none. It has no Gulf office and travels for kick-offs and shoots.
-- **Proof it publishes:** a [case studies](/case-studies) section with a source and a date on each number. Two Google results there carry screenshots from signed-in searches in Kerala on 2 October 2026: a guide on the site of Clarix Education, a client, second for "best bca colleges in kerala", and ReelsBuddy, Marketlube's own video brand, first for "best reel creation agency in kerala". Xale CRM, built by the team behind Marketlube, reports 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026). Awards: none named.
+- **Proof it publishes:** a [case studies](/case-studies) section with a source and a date on each number. Two Google results there carry screenshots from signed-in searches in Kerala on 2 October 2026: a guide on the site of Clarix Education, a client, second for "best bca colleges in kerala", and ReelsBuddy, Marketlube's own video brand, first for "best reel creation agency in kerala". Xale CRM, built by the team behind Marketlube, reports 10,000+ new leads captured every month and 150+ user seats in its largest single workspace ([Xale's platform figures](https://www.xale.in/xale-facts), September 2026, read 12 October 2026). Awards: none named.
 
 ### Quadcubes
 

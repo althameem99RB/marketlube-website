@@ -2,6 +2,7 @@
 title: "Dental Software in Dubai and the UAE: What It Must Do"
 description: "What dental software must do in Dubai and the UAE: connect to NABIDH, keep patient data in the UAE for 25 years, bill VAT at 0% or 5%, and the cost in AED."
 date: "2026-10-11" # DN2 (Odanta, plan §7.3): public with the proposal page; every rule re-read at its source on 11 Oct 2026
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): Odanta is made on the Xale platform (reported by our team), one fee as priced or a subscription quoted on request. No rule or price changed; Odanta is named as our dental clinic software, set up for your clinic; the founder's decisions of 13 Oct 2026: our own hosting passage rewritten (the Xale platform on Amazon Web Services, as our team reports; hosting inside the UAE arranged for a build, none set up yet; where the workspace is hosted is confirmed in the quote, in writing)
 category: "software-erp-and-apps"
 tags: ["dental", "clinic-software", "dubai", "uae", "nabidh", "custom-software"]
 keyword: "dental software dubai"
@@ -13,7 +14,7 @@ industries: []
 
 > **Quick answer:** Before it activates a new clinic's licence, the Dubai Health Authority (DHA) asks for a medical record system that meets NABIDH's standards, and the email approving the clinic's tested NABIDH connection. Abu Dhabi asks for Malaffi and its ADHICS security standard, and across the UAE patient data must stay in the country and be kept at least 25 years. Dubai consent forms must be in Arabic and English, treatment by a licensed dentist carries 0% VAT and elective cosmetic work 5%, and invoices to patients sit outside e-invoicing for now.
 
-We build custom dental clinic software (Odanta), and monthly plans compete with it. This guide covers what any system must do in the UAE, whichever you buy. Our own option is [Odanta, the dental clinic system we would build for your clinic](/proposals/dental-clinic-management-software), from our [custom software development](/services/custom-software-development) team.
+We build custom dental clinic software (Odanta), and monthly plans compete with it. This guide covers what any system must do in the UAE, whichever you buy. Our own option is [Odanta, our dental clinic software, set up for your clinic](/proposals/dental-clinic-management-software), from our [custom software development](/services/custom-software-development) team. Custom here means made on [Xale's platform](https://www.xale.in/platform) and set up around your clinic (reported by our team).
 
 ## Who licenses your clinic, and why does that decide your software?
 
@@ -102,7 +103,7 @@ The UAE's rules for marketing calls, Cabinet Resolutions No. 56 and 57 of 2024 a
 - **Microsoft Azure** runs UAE North in Dubai with three availability zones ([regions list](https://learn.microsoft.com/en-us/azure/reliability/regions-list), updated 23 September 2026), and **Oracle** runs regions in Dubai and Abu Dhabi ([Oracle](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm)).
 - **Google Cloud's** nearest regions are Doha and Dammam ([Google](https://cloud.google.com/compute/docs/regions-zones), updated 8 October 2026), and [Vercel](https://vercel.com/docs/regions) (updated 11 August 2026) and [Supabase](https://supabase.com/docs/guides/platform/regions) have none in the Middle East.
 
-Our default: app, database, backups and call recordings in Azure UAE North, with encrypted backups at a second UAE provider such as Oracle, so a UAE clinic gets its own deployment. AI add-ons wait until their voice and model services run inside the UAE, which we confirm before quoting.
+Our part: Odanta runs on the Xale platform, hosted on Amazon Web Services (AWS) (reported by our team). Your workspace is kept apart from every other, the database is backed up every hour to off-site storage, and Xale's team helps inside your workspace when you ask for onboarding or support, as xale.in describes it. The health data law above keeps a UAE clinic's records in the UAE, so hosting inside the UAE, with backups and call recordings there too, is arranged for your build. We have set up none yet. Where your workspace is hosted is confirmed in your quote, in writing. AI add-ons wait until their voice and model services run inside the UAE, which we confirm before quoting.
 
 ## What goes on a UAE clinic's go-live checklist?
 
@@ -118,7 +119,7 @@ Our default: app, database, backups and call recordings in Azure UAE North, with
 
 ## What does it cost in AED?
 
-Odanta Core starts from AED 5,000, and Arabic for staff and patients from AED 5,000, so Core with Arabic starts at AED 10,000. A Dubai clinic also needs the UAE pack (UAE hosting, VAT lines, the Emirates ID, 25-year records, bilingual consent forms, the e-invoicing export) and the Dubai pack (NABIDH, timed after DHA's onboarding steps). Both are quoted, and a Dubai clinic can't open without them, because DHA wants a tested NABIDH connection before it activates the licence. E-claims on eClaimLink are quoted too, with the ADA's licence at cost. Care with hosting starts from AED 500 a month once a shared UAE deployment runs, and is quoted until then. Prices are before VAT where it applies; message fees, call minutes, AI usage and gateway fees are billed at cost, in your name. Prices are reviewed on 9 January 2027. For rupee prices, see [what dental software costs in India](/blog/dental-software-cost-india).
+Odanta Core starts from AED 5,000, and Arabic for staff and patients from AED 5,000, so Core with Arabic starts at AED 10,000. Those are one-fee prices; as a subscription, Odanta is quoted on request. A Dubai clinic also needs the UAE pack (VAT lines, the Emirates ID, 25-year records, bilingual consent forms, the e-invoicing export, and hosting inside the UAE, arranged for your build) and the Dubai pack (NABIDH, timed after DHA's onboarding steps). Both are quoted, and a Dubai clinic can't open without them, because DHA wants a tested NABIDH connection before it activates the licence. E-claims on eClaimLink are quoted too, with the ADA's licence at cost. Care with hosting starts from AED 500 a month once a shared UAE deployment runs, and is quoted until then. Prices are before VAT where it applies; message fees, call minutes, AI usage and gateway fees are billed at cost, in your name. Prices are reviewed on 9 January 2027. For rupee prices, see [what dental software costs in India](/blog/dental-software-cost-india).
 
 ## What have we done in the UAE, and what haven't we?
 
@@ -127,9 +128,13 @@ For ZAJEL, a courier in Dubai, we designed the portal its clients use for custom
 ## How does Odanta handle this?
 
 - Consent forms per procedure in Arabic and English with e-signatures (the Arabic extra), VAT per procedure line with your TRN, and the Emirates ID in every UAE file (the UAE pack).
-- Records kept 25 years with no hard delete, an audit trail that keeps the original and the reason, one login per person, and hosting, backups and recordings inside the UAE (the UAE pack).
+- Records kept 25 years with no hard delete, an audit trail that keeps the original and the reason, one login per person, and hosting, backups and recordings inside the UAE, arranged for your build and confirmed in your quote, in writing (the UAE pack).
 - Built to connect to NABIDH, Malaffi, eClaimLink, Shafafiya or NPHIES. Each connection is approved for your clinic by the authority, so we set it up with you and their onboarding team.
 
 [See Odanta's design, sample screens and prices](/proposals/dental-clinic-management-software).
 
 No clinic runs Odanta yet; this guide is written by the team that would build it.
+
+## Changelog
+
+- 2026-10-12: Said how Odanta is made: on the Xale platform and set up around your clinic (reported by our team), and that a clinic can take it for one fee as priced, or as a subscription, quoted on request. The introduction names Odanta as our dental clinic software, set up for your clinic. Our own hosting passage is rewritten, in line with the founder's decisions of 13 October 2026: Odanta runs on the Xale platform, hosted on Amazon Web Services (reported by our team); hosting inside the UAE is arranged for a clinic's build, and we have set up none yet; and where your workspace is hosted is confirmed in your quote, in writing. The passage no longer names a cloud provider's region as our default. No rule, source or price changed.

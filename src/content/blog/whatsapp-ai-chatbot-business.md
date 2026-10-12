@@ -2,7 +2,7 @@
 title: "WhatsApp AI Chatbots for Business: What Meta Allows"
 description: "What Meta allows for WhatsApp AI chatbots in 2026: the AI Providers rule, Meta's own agent, costs since 1 October, hand-offs and the India and Gulf data rules."
 date: "2026-10-07"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the AI automation cost guide linked from the cost section (SpiderWorks plan 24b-13)
+updated: "2026-10-12" # RELEASE_DAY (Xale platform release, post links): Xale's platform, AI, automation and WhatsApp pages linked where the guide already uses Xale as its example
 category: "crm-and-automation"
 tags: ["whatsapp", "ai-chatbot", "whatsapp-business-api", "meta", "crm", "kerala", "uae"]
 keyword: "whatsapp ai chatbot for business"
@@ -14,7 +14,7 @@ industries: ["real-estate", "education"]
 
 > **Quick answer:** Yes, a business can run its own AI assistant on WhatsApp in 2026, answering its own customers about its own products, bookings and orders. What Meta banned from 15 January 2026 is general-purpose AI assistants offered as the product itself, except where the law forces Meta to allow them, and India is not one of those places. Whatever you build must message only people who opted in, offer a quick route to a person, and keep chat data out of anyone else's model training.
 
-Full disclosure: we build [WhatsApp CRMs](/services/crm-development), and the team behind Marketlube built Xale, whose WhatsApp inbox this guide uses as an example, so we sell part of what this guide discusses. We also tell small businesses when Meta's own tools in the WhatsApp Business app will do the job without us.
+Full disclosure: we build [WhatsApp CRMs](/services/crm-development), and the team behind Marketlube built [Xale](https://www.xale.in/platform), whose WhatsApp inbox this guide uses as an example, so we sell part of what this guide discusses. We also tell small businesses when Meta's own tools in the WhatsApp Business app will do the job without us.
 
 This guide covers what Meta's 2026 rules say, the three ways to put AI on a WhatsApp number, which enquiries belong with a bot or a person, the cost since 1 October 2026, and the data rules in India and the Gulf. It is our reading of public documents, checked on 4 October 2026, not legal advice.
 
@@ -54,7 +54,7 @@ There are three practical routes to AI on a WhatsApp number.
 
 **2. A bot from your WhatsApp provider or Meta's agent platform.** On the API, many WhatsApp providers sell chatbot builders, and Meta's [Business Agent Platform](https://about.fb.com/news/2026/06/meta-business-agent/) "works alongside" the Business Platform for larger businesses (3 June 2026). Quick to set up, but the bot knows only what you load into it.
 
-**3. A custom assistant connected to your CRM.** It answers from your live data (unit availability, intake dates, application status), follows your qualification rules and hands off into your own pipeline. It takes a build, which our [guide to adding LLMs to business software](/blog/llm-integration-guide) explains, and it is the kind of build our [AI automation](/services/ai-automation) service covers, with a person taking over whenever a chat needs judgement.
+**3. A custom assistant connected to your CRM.** It answers from your live data (unit availability, intake dates, application status), follows your qualification rules and hands off into your own pipeline. It takes a build, which our [guide to adding LLMs to business software](/blog/llm-integration-guide) explains, and it is the kind of build our [AI automation](/services/ai-automation) service covers, with a person taking over whenever a chat needs judgement. On our builds the CRM underneath is Xale (reported by our team). Its own assistant, [Xale AI](https://www.xale.in/ai-crm), works on the team's side of the chat: staff ask it about their leads by chat or a live voice call in Malayalam or English, as xale.in describes it.
 
 | | Meta's agent in the app | Provider or platform bot | Custom assistant on your CRM |
 |---|---|---|---|
@@ -81,7 +81,7 @@ Not every chat needs AI. A menu bot (buttons and fixed answers) is cheaper and n
 | Symptoms or medical questions | Person, by call | Rules on health data; risk of harm |
 | An NRI writing at 1 am Gulf time | AI assistant, then a call at their hour | Captures the lead; the person follows up |
 
-The pattern: bots for facts, AI for routine questions that need your data, people for judgement, money and anything sensitive. For [real estate sales teams](/industries/real-estate) and admissions offices, the most valuable bot job is usually the boring one: answer fast at night and book the call.
+The pattern: bots for facts, AI for routine questions that need your data, people for judgement, money and anything sensitive. For [real estate sales teams](/industries/real-estate) and admissions offices, the most valuable bot job is usually the boring one: answer fast at night and book the call. Short of a bot, an after-hours template does part of that job: Xale's [automations](https://www.xale.in/crm-automation) can run a rule only outside business hours and once per lead, for example an after-hours WhatsApp reply to a new enquiry, as xale.in describes it.
 
 ## What does a WhatsApp AI chatbot cost?
 
@@ -100,7 +100,7 @@ The policy sets the floor: you "may use automation when responding during the 24
 
 1. **Escalate on clear triggers.** The customer asks for a person, repeats a question, mentions a complaint or payment, or matches a high-value profile you define.
 2. **Pass the whole conversation.** The person should see the transcript, the answers to the qualifying questions and the lead's source, so the customer never repeats themselves.
-3. **Assign to a named owner in the CRM,** with a follow-up time, not to "whoever sees it". Xale, the CRM built by the team behind Marketlube, runs WhatsApp through the official Cloud API in a shared inbox scoped by role, so a chat sits with the people allowed to work that lead rather than on one shared phone.
+3. **Assign to a named owner in the CRM,** with a follow-up time, not to "whoever sees it". Xale, the CRM built by the team behind Marketlube, runs WhatsApp through the official Cloud API in [a shared inbox scoped by role](https://www.xale.in/whatsapp-crm), so a chat sits with the people allowed to work that lead rather than on one shared phone.
 4. **Beat the 24-hour clock.** Free-form replies are allowed only within 24 hours of the customer's last message; after that, only approved templates. Escalations that land at 7 pm need someone, or a template, ready before the window closes.
 5. **Say it's an assistant.** Telling people they are chatting with an assistant, and how to reach a person, sets fair expectations from the first message.
 
@@ -158,3 +158,4 @@ List your last hundred WhatsApp enquiries by type and mark which ones a bot coul
 ## Changelog
 
 - 2026-10-11: Linked our AI automation cost guide from "What does a WhatsApp AI chatbot cost?", for what a custom assistant's build and upkeep cost.
+- 2026-10-12: Linked xale.in where this guide already uses Xale as its example: the platform page from the disclosure and the WhatsApp inbox page from the hand-off step. The custom assistant route gains two sentences: the CRM under our builds is Xale (reported by our team), and Xale AI works on the team's side of the chat, as xale.in describes it. The bot-or-person section gains one sentence on after-hours templates sent by Xale's automations, with a link to its automation page.

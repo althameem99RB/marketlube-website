@@ -3,6 +3,7 @@ title: "Meta Ads in 2026: What Changed and What Still Works"
 description: "Meta ads 2026 updates: Andromeda, Advantage+ on by default, link-click attribution from March and WhatsApp Status ads, dated from Meta, plus what to do now."
 date: "2026-10-07"
 updated: "2026-10-11" # RELEASE_DAY (push 24b): the Zealous Learning hook test, ReelsBuddy and the video page linked, and an ads-audit hour with Fidal P
+# 12 Oct 2026 (Xale platform release): the VONA paragraph links Xale's academy page (links only: no date change, CONTENT-AUTHORING §6)
 category: "performance-marketing"
 tags: ["meta-ads", "advantage-plus", "attribution", "lead-ads", "whatsapp", "kerala"]
 keyword: "meta ads 2026 updates"
@@ -119,7 +120,7 @@ Meta's system now finds people who are likely to do what you optimise for. If yo
 4. **Make the page after the click earn its place.** If the ad sends people to a website, the page decides your cost per lead. Our [landing page checklist](/blog/landing-page-checklist) covers message match, speed and the form.
 5. **Answer fast.** A lead from a reel goes cold within hours. Have a CRM ready before the ads scale.
 
-That last point is the pattern in our education work. For [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut, we ran a 45-day Meta sprint on video creatives that put the offer, GCC placements, on screen in the first seven seconds. Every enquiry went into Xale, the CRM built by the team behind Marketlube, and our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend. Clear offer, distinct creative, fast follow-up: none of the 2026 changes made those less important.
+That last point is the pattern in our education work. For [VONA School of Design](/case-studies/vona-school-of-design), a new design school in Calicut, we ran a 45-day Meta sprint on video creatives that put the offer, GCC placements, on screen in the first seven seconds. Every enquiry went into [Xale](https://www.xale.in/industries/academy), the CRM built by the team behind Marketlube, and our team reports 50+ admissions from ₹1.5 lakh of Meta ad spend. Clear offer, distinct creative, fast follow-up: none of the 2026 changes made those less important.
 
 ## Frequently asked questions
 

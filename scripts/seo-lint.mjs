@@ -110,6 +110,30 @@
  *   hub, is linked from the main content of at least 3 indexable pages outside /proposals (the footer links all
  *   five from every page, so it is not counted) · screen-heading (L16): no <h1> or <h2> inside a proposal's
  *   sample screens or its header's picture.
+ *   · the Xale platform release (12 Oct 2026; docs/research/xale-platform-2026-10-12/plan.md 9.3 and links.md
+ *   section 4; the logic in scripts/lib/xale-lint.mjs, proven by scripts/xale.test.mjs): xale-url: every link to
+ *   xale.in on a page is a page in xale.in's sitemap (scripts/data/xale-urls.txt), written as
+ *   https://www.xale.in/... (the bare host redirects, so it fails with the address to write) · xale-rel: no Xale
+ *   link carries nofollow, sponsored, ugc, noreferrer or a UTM tag · xale-count: at most 8 Xale links in a page's
+ *   body, the footer pair not counted (20 on /case-studies/xale, the one named exception) · xale-footer: every
+ *   page with the site footer carries the platform credit there, exactly two links (xale.in's home and
+ *   /platform), each rel="noopener" · a scheduled post's markdown gets the address, UTM and count checks, and
+ *   llms.txt the address and UTM checks ·
+ *   xale-phrase: the retired lines ("from scratch", "off-the-shelf", the source-code promises, "custom CRM
+ *   beats", "evolved into Xale", "grew into Xale", "two years on Xale", and from the founder's decisions of 13
+ *   Oct 2026 "our price for a system we set up on Xale" and "became Xale") are in no copy under src/content,
+ *   src/app, src/components or src/lib (GATE_DIRS; comments are not read), but for the named lines in
+ *   PHRASE_ALLOW and "from scratch" as the route other builders sell (ROUTE_CONTEXT). "Per workspace" and "no
+ *   per-user licence" left the list that day: they are xale.in's words for its plans. The same rule, in the
+ *   same four folders, fails the lines retired only where they are said of Xale (XALE_PHRASES: the old usage
+ *   figures "5 lakh+ leads" and "1,000+ users", "the platform our team made", "from the house of Marketlube",
+ *   "practise the SEO", "practise the search work"; and beside Xale or AWS what nobody can prove: "zero
+ *   downtime" unless it is an aim, an uptime percentage, "never goes down", "nobody at Xale can", "not even
+ *   Xale's team", "cannot open or decode", "never been attacked", "no attacks", "unhackable", "100% secure",
+ *   "bank-grade", "military-grade", "loved switching"; "Xale" within 120 characters, in the same sentence or in
+ *   the same table), and a price said of Xale or of a subscription (PRICE_PHRASES: our withdrawn per-user price,
+ *   "a user a month" in a sentence about Xale or a subscription, and Xale's own plan prices; another seller's
+ *   per-user price passes). The source half runs alone, with no build: node scripts/lib/xale-lint.mjs
  *   · video sitemap (/sitemap-videos.xml, src/lib/sitemap.ts videoUrlset):
  *   its pages are exactly the indexable pages with VideoObject JSON-LD, all
  *   in the other sitemaps; each page's <video:video> entries equal its
@@ -1721,6 +1745,56 @@ const planned = new Set();
 for (const list of [...Object.values(reading.services), ...Object.values(reading.industries), ...Object.values(reading.segments), reading.home])
   for (const slug of [...list.picks, ...(list.fallbacks ?? [])]) if (!exists(path.join(POSTS_DIR, `${slug}.md`))) planned.add(slug);
 if (planned.size) notes.push(`reading lists: planned picks with no file yet: ${[...planned].join(", ")}`);
+
+/* ———————————————— checks: Xale links and the retired lines (the Xale platform release, 12 Oct 2026; scripts/lib/xale-lint.mjs) ———————————————— */
+
+const XL = await import("./lib/xale-lint.mjs");
+/** xale.in's sitemap, the only pages we may link there (links.md principle 6); under scripts/, so every build snapshot carries it */
+const XALE_LIST = "scripts/data/xale-urls.txt";
+if (!exists(path.join(ROOT, XALE_LIST))) fail("xale-url", XALE_LIST, "xale.in's sitemap list is missing from this build, so no Xale link can be checked");
+else {
+  const xaleAllowed = XL.parseUrlList(src(XALE_LIST));
+  let credited = 0;
+  let bodyPages = 0;
+  let bodyLinks = 0;
+  const targets = new Map();
+  const bare = [];
+  for (const [p, pg] of pages) {
+    const { gaps, links } = XL.pageGaps(p, pg.html, xaleAllowed);
+    for (const g of gaps) fail(g.rule, p, g.msg);
+    if (!links.hasFooter) bare.push(p);
+    else if (links.credit?.length === XL.FOOTER_PAIR.length) credited++;
+    if (links.body.length) bodyPages++;
+    bodyLinks += links.body.length;
+    for (const l of links.body) {
+      const t = XL.readXale(l.href)?.path ?? l.href;
+      targets.set(t, (targets.get(t) ?? 0) + 1);
+    }
+  }
+  // a scheduled post has no page yet, and it can go public without a new build: its markdown gets the same checks
+  for (const slug of scheduledSlugs)
+    for (const g of XL.markdownLinkGaps(read(path.join(POSTS_DIR, `${slug}.md`)), xaleAllowed)) fail(g.rule, `/blog/${slug} (scheduled)`, `line ${g.line}: ${g.msg}`);
+  // llms.txt names xale.in for AI crawlers: the same addresses, by the same rule
+  for (const g of XL.sourceUrlGaps(llms, xaleAllowed)) fail(g.rule, "/llms.txt", `line ${g.line}: ${g.msg}`);
+  const top = [...targets].sort((a, b) => b[1] - a[1]);
+  notes.push(
+    `xale links: the footer credit on ${credited} of ${pages.size} pages (${credited * XL.FOOTER_PAIR.length} links); ${bodyLinks} body links on ${bodyPages} pages, to ${targets.size} xale.in pages` +
+      (top.length ? ` (most linked: ${top.slice(0, 6).map(([t, n]) => `${t} ×${n}`).join(", ")})` : "") +
+      (bare.length ? `; no site footer on: ${bare.slice(0, 8).join(", ")}${bare.length > 8 ? ` and ${bare.length - 8} more` : ""}` : ""),
+  );
+}
+
+// the phrase gate, on the source: the retired lines stay out of the copy (comments are not read)
+const phraseGate = XL.phraseGate(XL.readSource(ROOT));
+for (const h of phraseGate.fails) fail("xale-phrase", `${h.file}:${h.line}`, `"${h.phrase}" (${h.why}): …${h.excerpt}…`);
+{
+  const byName = new Map();
+  for (const h of phraseGate.allowed) byName.set(h.allowed, (byName.get(h.allowed) ?? 0) + 1);
+  notes.push(
+    `xale-phrase: ${phraseGate.allowed.length} lines let through by name (${[...byName].map(([n, c]) => `${n} ×${c}`).join("; ") || "none"})` +
+      (phraseGate.stale.length ? `; allow-list entries that let nothing through any more (they can go): ${phraseGate.stale.join("; ")}` : ""),
+  );
+}
 
 /* ———————————————— checks: client modules vs @/lib/env ———————————————— */
 

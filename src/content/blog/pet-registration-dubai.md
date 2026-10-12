@@ -58,7 +58,7 @@ Give the owner a copy of the list when the pet goes home. A careful handover is 
 
 ## How Tailora handles this
 
-Tailora is the pet care business system in our proposal. No pet business runs it yet: the design, the scope and the price are ready. In a UAE build, the core covers:
+Tailora is the pet care business system in our proposal. No pet business runs Tailora yet. It is a ready product on the Xale platform (reported by our team), set up for your business. In a UAE build, the core covers:
 
 - **The microchip number on every record**, with a search by chip.
 - **A vaccine check at booking and check-in:** if a vaccine your vets count runs out before the stay ends, the desk sees it before the pet goes in with others.

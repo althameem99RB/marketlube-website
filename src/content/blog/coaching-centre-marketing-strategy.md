@@ -2,7 +2,7 @@
 title: "Coaching Centre Marketing Strategy: One Plan, Every Channel"
 description: "A coaching centre marketing strategy for Kerala academies: what students search, faculty videos, Meta and Google ads, batch pages and a CRM, run as one plan."
 date: "2026-10-08"
-updated: "2026-10-08"
+updated: "2026-10-12" # RELEASE_DAY (Xale platform release, post links): the disclosure, the lead forms and the WhatsApp routine link Xale's academy, Meta lead ads and WhatsApp pages; Xale's figures as xale.in publishes them on 12 Oct 2026
 category: "playbooks"
 tags: ["education", "coaching", "academies", "admissions", "kerala"]
 keyword: "coaching centre marketing strategy"
@@ -14,7 +14,7 @@ industries: ["education"]
 
 > **Quick answer:** A coaching centre or academy fills its batches when every channel serves one plan: short faculty videos that each answer one exam question, Meta ads for students and parents, Google ads for "[exam] coaching in [town]" searches, a page for every batch with its fees and dates, and a CRM where every enquiry has an owner until the fee is paid. Judge the plan by cost per enrolment for each batch, not by leads.
 
-**Disclosure:** we sell this. Marketlube runs [marketing for academies and coaching centres](/industries/education) in Kerala as one team: the creatives and videos, the website and landing pages, Meta and Google ads, SEO, and the CRM the enquiries land in, Xale, built by the team behind Marketlube. Our one tuition case study so far is [Zealous Learning](/case-studies/zealous-learning), one-to-one tuition for classes 5 to 12 marketed to parents; we haven't published a coaching centre case study yet, so most examples below come from the academies and schools we have published.
+**Disclosure:** we sell this. Marketlube runs [marketing for academies and coaching centres](/industries/education) in Kerala as one team: the creatives and videos, the website and landing pages, Meta and Google ads, SEO, and the CRM the enquiries land in, [Xale](https://www.xale.in/industries/academy), built by the team behind Marketlube. Our one tuition case study so far is [Zealous Learning](/case-studies/zealous-learning), one-to-one tuition for classes 5 to 12 marketed to parents; we haven't published a coaching centre case study yet, so most examples below come from the academies and schools we have published.
 
 In Kerala, almost every ambition has an academy: entrance and PSC coaching, OET and German for nurses heading abroad, [ACCA, aviation and logistics courses](/blog/how-to-market-a-training-institute). Each sells a batch with a start date, and most buy their marketing in pieces: a designer for posters, a videographer for reels, an agency for Meta, a website built years ago, and enquiries in a spreadsheet. Every piece can be good and the batch can still start half empty, because nobody owns the hand-offs. This is the plan we use to close them.
 
@@ -75,7 +75,7 @@ Faculty-led video, mostly. A teacher who explains the exam pattern in 45 seconds
 
 Meta finds people before they search; Google catches them when they do.
 
-**Meta and Instagram** carry the faculty videos to students and, in separate ads, to parents, including parents in the Gulf, who often pay the fee. Lead forms should ask for the exam, the year, the centre, the batch and who is filling in the form, so the first call starts in the right place. In Clarix Education's 2026 season, its Meta lead ads brought 1,466 lead-form enquiries at ₹262 each on the ads that brought them in (Meta's count); our [education marketing case studies](/blog/education-marketing-case-studies) show what moved that number.
+**Meta and Instagram** carry the faculty videos to students and, in separate ads, to parents, including parents in the Gulf, who often pay the fee. Lead forms should ask for the exam, the year, the centre, the batch and who is filling in the form, so the first call starts in the right place. Xale turns each answer on the form into a field a counsellor can filter on, as [xale.in describes it](https://www.xale.in/meta-lead-ads-crm). In Clarix Education's 2026 season, its Meta lead ads brought 1,466 lead-form enquiries at ₹262 each on the ads that brought them in (Meta's count); our [education marketing case studies](/blog/education-marketing-case-studies) show what moved that number.
 
 For Zealous Learning, three hook videos launched for its tuition centres on 5 September 2026, on almost the same budget, brought 227, 198 and 38 enquiries in a month, at ₹36.74, ₹42.65 and ₹215.23 each (Meta's count): test the opening before you raise the budget. [Its case study](/case-studies/zealous-learning) shows the reels and the rest of the test.
 
@@ -101,9 +101,9 @@ Our [Calicut map pack guide](/blog/local-seo-calicut-google-map-pack) explains h
 
 ## Where should every enquiry go?
 
-Into one CRM, the moment it arrives, with an owner, a stage and a next step. Families ask several centres at once, so the first useful conversation often decides. Our guide to [converting enquiries into admissions](/blog/convert-enquiries-into-admissions) sets out a WhatsApp-first routine for students who don't answer unknown numbers.
+Into one CRM, the moment it arrives, with an owner, a stage and a next step. Families ask several centres at once, so the first useful conversation often decides. Our guide to [converting enquiries into admissions](/blog/convert-enquiries-into-admissions) sets out a WhatsApp-first routine for students who don't answer unknown numbers. Xale keeps those chats on the enquiry, in one inbox scoped to each counsellor's role, as [its WhatsApp page for education teams](https://www.xale.in/whatsapp-crm-for-education) describes.
 
-Several of our education clients have worked their enquiries in Xale, the CRM built by the team behind Marketlube: 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026). VONA's leads were managed in it, as our team reports, and Clarix's team works its leads in it, as reported by Xale. For academies, xale.in describes an Academy template (read on 7 October 2026): a pipeline from enquiry to enrolment, a fee for each level, format or timing of a programme, a separate follow-up for the telecaller, the counsellor and the trainer who takes the demo class, instalment reminders with payment links, and Xale AI, which answers questions about your own data in Malayalam or English.
+Several of our education clients have worked their enquiries in Xale, the CRM built by the team behind Marketlube. Xale reports 10,000+ new leads captured every month and 150+ user seats in its largest single workspace ([Xale's platform figures](https://www.xale.in/xale-facts), September 2026). VONA's leads were managed in it, as our team reports, and Clarix's team works its leads in it, as reported by Xale. For academies, xale.in describes an Academy template (read on 7 October 2026): a pipeline from enquiry to enrolment, a fee for each level, format or timing of a programme, a separate follow-up for the telecaller, the counsellor and the trainer who takes the demo class, instalment reminders with payment links, and Xale AI, which answers questions about your own data in Malayalam or English.
 
 In our founder's own Google search on 7 October 2026, Xale's [academy CRM page](https://www.xale.in/best-academy-crm) was on the first page for "best academy crm", the first result after the sponsored one.
 
@@ -145,3 +145,4 @@ Pick the next batch and write its numbers down: seats, fee, start date and what 
 ## Changelog
 
 - 2026-10-08: Added our first tuition case study, Zealous Learning: the disclosure now names it, and the Meta ads section quotes its hook test (227, 198 and 38 enquiries at ₹36.74, ₹42.65 and ₹215.23 each, Meta's count).
+- 2026-10-12: Linked xale.in from three places: Xale's academy page from the disclosure, and one sentence each on how Xale stores a lead form's answers and keeps WhatsApp chats on the enquiry, as xale.in describes it. Xale's figures now read as xale.in publishes them today (its fact sheet, read 12 October 2026): 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Platform figures, September 2026). The older user and lead totals are gone, because xale.in no longer publishes them.

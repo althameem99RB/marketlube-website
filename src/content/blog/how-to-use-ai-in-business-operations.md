@@ -2,6 +2,7 @@
 title: "How to Use AI in Business Operations"
 description: "How to use AI in business operations: inside WhatsApp, your CRM, Tally and Sheets, and what stays with a person, shown on Xale AI, which answers in Malayalam."
 date: "2026-10-11" # published with the whole queue on 11 Oct 2026 at 09:00 IST (founder, 11 Oct: "need not schedule anything for future, just publish all")
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): the AI-on-Xale paragraph, one xale.in quote in our own words, the disclosure's wording
 category: "crm-and-automation"
 tags: ["ai", "ai-automation", "operations", "whatsapp", "tally", "xale"]
 keyword: "how to use ai in business operations"
@@ -13,7 +14,7 @@ industries: []
 
 > **Quick answer:** Use AI in business operations where your team reads, retypes or answers the same things every day, and start inside the tools you already run: the WhatsApp Business app, CRMs such as Zoho and Xale, Tally and Google Sheets all offer AI features to eligible accounts. Let the AI draft and a person approve, and keep approvals, refunds and anything legal with a person. Xale AI shows the pattern in a real system: a manager asks by voice in Malayalam, the answer comes from the team's own CRM data within what that person may see, and any rule it drafts waits for someone to save it.
 
-Our co-founders are two of Xale's three founders, and we sell AI automation: we build [workflows with AI where it pays](/services/ai-automation) for businesses in Kerala and the Gulf. So we have a stake in this topic. Every outside fact below links to its source, read on 8 October 2026, and Xale AI is shown as xale.in describes it, on our own product, not a client's.
+Our co-founders are two of Xale's three founders, and we sell AI automation: we build [workflows with AI where it pays](/services/ai-automation) for businesses in Kerala and the Gulf. So we have a stake in this topic. Every outside fact below links to its source, read on 8 October 2026, and Xale AI is shown as xale.in describes it, on the product our team built, not on a client's system.
 
 This guide is for owners and operations heads who want AI to take work off their team without a big project. It covers what AI in operations looks like in a real system, how to add it to the tools you already pay for, and what should stay with a person. Three of our guides go deeper on the rest: [which tasks to automate first](/blog/ai-agents-for-business), [how to build AI into business software](/blog/llm-integration-guide) and [what AI automation costs in India](/blog/ai-automation-cost-india).
 
@@ -27,9 +28,9 @@ The example we know best is Xale AI, the assistant inside Xale CRM, which is mad
 
 1. **Switch it on, then ask.** An admin turns Xale AI on for the workspace in Settings. You then ask it by chat, from Ask AI in the header or Ctrl+K on any screen, or start a live voice call that speaks Malayalam by default and English on a click, can be interrupted mid-sentence and shows a running transcript.
 2. **Ask what a manager asks every morning.** xale.in's own example is a branch head in a Kozhikode counselling office who starts a voice call at 9.30 am and asks, in Malayalam, how many visa-team follow-ups are overdue and due today, then which belong to one counsellor, then who is working right now. The answers come from the same follow-ups, calls and reports the team already works in.
-3. **Check the working.** In xale.in's words, "each answer shows what it looked up, with the filters it used, so a number can be checked." Lead, deal and follow-up answers cover only what the person asking is allowed to see; call counts and the user list cover the whole workspace.
+3. **Check the working.** As xale.in describes it, every answer lists what it looked up and which filters it applied, so anyone can check a number. Lead, deal and follow-up answers cover only what the person asking is allowed to see; call counts and the user list cover the whole workspace.
 4. **Get the report without building it.** It runs reports with the CRM's own report measures, draws the chart and gives a day report per person, so "What did Priya do today?" is a question, not a spreadsheet.
-5. **Describe a rule; a person saves it.** Describe an automation in plain English or Malayalam and the draft opens in the automation builder, with its trigger, conditions and actions, for someone to preview, change and save. Once saved, every run is queued, retried and logged like any other automation.
+5. **Describe a rule; a person saves it.** Describe an automation in plain English or Malayalam and the draft opens in [the automation builder](https://www.xale.in/crm-automation), with its trigger, conditions and actions, for someone to preview, change and save. Once saved, every run is queued, retried and logged like any other automation.
 6. **Transcribe the call nobody wrote up.** A recorded call is transcribed on demand, tuned for calls that mix Malayalam and English, and the transcript is saved on the call.
 7. **Hand it the phone, not a list.** In telecaller mode someone on the team opens it on one student, chooses what the call is for and hands the phone over. By default it says up front that it is an AI; it writes the note and the agreed callback, and suggests a status for a counsellor to decide. xale.in puts it plainly: "It is a call with that person, not a list being dialled."
 8. **Use it from the AI app you already have.** Xale works as an MCP server (the Model Context Protocol, [an open-source standard](https://modelcontextprotocol.io/docs/getting-started/intro) for connecting AI applications to external systems), so Claude, ChatGPT, Gemini CLI, Cursor, VS Code or Codex can answer from the CRM "with the same access rules as inside Xale". They can add a note or update a status only when changes are switched on for that connection, and each connection can be revoked at any time.
@@ -53,6 +54,8 @@ Most businesses don't need a new system to start. These are the AI features alre
 The pattern repeats in every row: the AI drafts, sorts or answers, and a person keeps control of what goes into the books, the CRM or a customer's chat. Our guides to [AI in CRM](/blog/ai-in-crm) and [AI in ERP](/blog/ai-in-erp) compare the vendors' AI features and prices in more depth.
 
 You are past built-in features when the AI has to work across tools: a WhatsApp enquiry checked against stock in the ERP and logged in the CRM, say. That is AI integration work, a project of its own, and our [LLM integration guide](/blog/llm-integration-guide#which-pattern-fits-a-prompt-retrieval-over-your-own-data-or-tools-and-agents) explains the three patterns it can follow. If you want your own assistant on the WhatsApp Business Platform rather than Meta's agent in the app, read [what Meta allows for AI chatbots on WhatsApp](/blog/whatsapp-ai-chatbot-business) before anyone builds one.
+
+When we build that kind of AI ourselves, the model is the last thing we add. An assistant that answers a call or a WhatsApp chat has done its job only when the enquiry sits as a lead with its context, the right person has it, and it shows in the next morning's report. So we build it on [the platform behind Xale CRM](https://www.xale.in/platform), which already holds the leads, their follow-ups and call records, and the roles, automations and reports around them (reported by our team), and leave the AI one job: the conversation.
 
 ## What should stay with a person?
 
@@ -95,3 +98,7 @@ It depends on the plan and the set-up more than on the AI. Check where the data 
 ## Where to go from here
 
 Write down the three jobs your team repeats most, and for each, name the tool that already holds the work and the person who will approve what the AI drafts. Start with one. If you'd like a second pair of eyes on where AI fits in your operations, [talk it through with Althameem Ali](/people/althameem-ali#topic-ai), our co-founder, in a one-hour consultation, after which you get a written action plan within 24 hours. The answer may well be a setting in software you already pay for.
+
+## Changelog
+
+- 2026-10-12: Added a paragraph on how we build AI ourselves: as the top layer on the Xale platform, where leads, follow-ups, call records, roles, automations and reports already exist (reported by our team). One sentence we had quoted from xale.in is now in our own words, still credited to xale.in; the automation builder links xale.in's page on it; and the disclosure calls Xale the product our team built. The paragraph on how we build AI is now written for this guide, about AI that works across tools, with the same facts.

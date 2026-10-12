@@ -2,7 +2,7 @@
 title: "How to Convert Enquiries Into Admissions: Fix the Follow-Up"
 description: "How to convert enquiries into admissions: in our experience students screen unknown calls, and 95% of mobile users surveyed get spam calls daily. Try WhatsApp."
 date: "2026-10-06" # E5, Day 2: placed straight after E1 by scripts/reslot-posts.mjs (founder's standing decision for posts, 4 Oct 2026)
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the co-founder's name links his page (SpiderWorks plan 24b-10)
+updated: "2026-10-12" # RELEASE_DAY (Xale as the platform; docs/research/xale-platform-2026-10-12/plan.md 4.6): the CRM section sends education teams to xale.in first; we configure and extend Xale, and the line about a tool that does not fit is gone; Xale's figures as xale.in publishes them on 12 Oct 2026 (before: 2026-10-11, push 24b)
 category: "playbooks"
 tags: ["education", "admissions", "lead-management", "whatsapp", "follow-up"]
 keyword: "how to convert enquiry into admission"
@@ -130,12 +130,12 @@ Then price the leak. Cost per conversation is cost per enquiry divided by connec
 
 The routine needs every enquiry to have an owner, a stage and a next follow-up the whole team can see. A spreadsheet copes with a few hundred leads a season, as our admission plan notes; past that, a CRM keeps the routine running on results day.
 
-Disclosure again: [Xale](/case-studies/xale) is the CRM built by the team behind Marketlube and made by Xale Private Limited, with 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026). Two published examples, with more in [our education case studies](/blog/education-marketing-case-studies):
+Disclosure again: [Xale](/case-studies/xale) is the CRM built by the team behind Marketlube and made by Xale Private Limited. It reports 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Xale's platform figures, September 2026). Two published examples, with more in [our education case studies](/blog/education-marketing-case-studies):
 
 - [VONA's 45-day admissions sprint](/case-studies/vona-school-of-design): 50+ admissions from ₹1.5 lakh of Meta ad spend, as our team reports, with every lead managed in Xale.
 - [Clarix Education](/case-studies/clarix), a college-guidance brand in Kochi and Calicut, whose team works its leads in Xale, as reported by Xale.
 
-From Xale's published features, what matters here: Meta lead ads arrive tagged with their campaign and form, WhatsApp runs on the official Cloud API in a shared inbox scoped by role, calls are logged and recorded through the Xale Android app on the counsellor's phone or through TeleCMI cloud telephony on a business number (the choice decides which number students see: [SIM call recording or cloud telephony?](https://www.xale.in/blog/sim-call-recording-vs-cloud-telephony)), and each role on a lead keeps its own follow-up, with Overdue, Today and Later views ([follow-up management on xale.in](https://www.xale.in/follow-up-management-crm)). If an off-the-shelf tool doesn't fit how you admit students, we build [a CRM around your admissions process](/services/crm-development). Rolling out a CRM? See [CRM implementation: steps, timeline and cost](/blog/crm-implementation).
+From Xale's published features, what matters here: Meta lead ads arrive tagged with their campaign and form, WhatsApp runs on the official Cloud API in a shared inbox scoped by role, calls are logged and recorded through the Xale Android app on the counsellor's phone or through TeleCMI cloud telephony on a business number (the choice decides which number students see, as xale.in's guide linked above explains), and each role on a lead keeps its own follow-up, with Overdue, Today and Later views ([follow-up management on xale.in](https://www.xale.in/follow-up-management-crm)). Schools, colleges, academies and consultancies can start on [xale.in](https://www.xale.in/industries/education) today. If yours needs more than the standard set-up, we build [a CRM around your admissions process](/services/crm-development) by configuring and extending Xale, as our team reports. Rolling out a CRM? See [CRM implementation: steps, timeline and cost](/blog/crm-implementation).
 
 ## Frequently asked questions
 
@@ -170,3 +170,4 @@ More leads won't fix a routine that never reaches them. Measure your connect rat
 ## Changelog
 
 - 2026-10-11: Our co-founder Althameem Ali's name now links his page, where you can book a consultation with him.
+- 2026-10-12: The CRM section's last lines changed: education teams can start on xale.in, and where an admissions process needs more, we configure and extend Xale around it (reported by our team). The second link to xale.in's call recording guide became plain text, since the guide is linked earlier. Xale's figures now read as xale.in publishes them today (its fact sheet, read 12 October 2026): 10,000+ new leads captured every month and 150+ user seats in its largest single workspace (Platform figures, September 2026). The older user and lead totals are gone, because xale.in no longer publishes them. The link to our CRM page reads "a CRM around your admissions process" again, and the sentence still says we build it by configuring and extending Xale. No other figure, rule or routine changed.

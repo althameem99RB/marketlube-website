@@ -2,6 +2,7 @@
 title: "Outsourcing Software Work to India From the UAE"
 description: "Outsourcing software development to India from the UAE: the 90-minute time gap, contracts, data law, VAT reverse charge, 0% withholding tax and payment rules."
 date: "2026-10-07"
+updated: "2026-10-12" # RELEASE_DAY (Xale platform release, post links): our own defaults follow the founder's 12 Oct 2026 ownership decision (data and configuration yours and exportable, a Xale workspace in your company's name, a website's hosting and domain in your accounts; no source-code promise), with a link to xale.in's platform page
 category: "software-erp-and-apps"
 tags: ["outsourcing", "uae", "india", "custom-software", "vat", "contracts"]
 keyword: "outsource software development to india"
@@ -11,7 +12,7 @@ services: ["custom-software-development", "web-development"]
 industries: []
 ---
 
-> **Quick answer:** Outsourcing software work from the UAE to India works when you treat it as a product partnership, not a ticket queue: agree a daily overlap window (India is 90 minutes ahead), take the code, cloud accounts and data in your company's name, and write the contract for both countries' laws. On tax, a VAT-registered UAE buyer accounts for 5% VAT under the reverse charge and recovers it to the extent it is entitled, the UAE's withholding tax on such payments is 0%, and the Indian vendor zero-rates the export under GST.
+> **Quick answer:** Outsourcing software work from the UAE to India works when you treat it as a product partnership, not a ticket queue: agree a daily overlap window (India is 90 minutes ahead), take the code written for you, the cloud accounts and your data in your company's name, and write the contract for both countries' laws. On tax, a VAT-registered UAE buyer accounts for 5% VAT under the reverse charge and recovers it to the extent it is entitled, the UAE's withholding tax on such payments is 0%, and the Indian vendor zero-rates the export under GST.
 
 Full disclosure: we are an Indian team, based in Calicut, that builds [custom software, portals and websites for companies in India and the GCC](/services/custom-software-development), including UAE clients. So we are one of the vendors this guide is about. Everything below that isn't our own experience links to its source, a UAE or Indian government one wherever it exists, read on 4 October 2026. The tax and legal points are a checklist for your advisers, not advice.
 
@@ -91,7 +92,7 @@ The same way you would run a good local team, with more of it written down. Agre
 | Data | Hosting region, access and breach notice | A named hosting region, a short list of people with access to live data, and a breach notice to you within hours |
 | Support | Hours, response times and on-site needs | Response times in writing, and on-site work planned in advance |
 
-Our own defaults, for comparison: Monday to Saturday, 9:30 am to 6:30 pm in Calicut (8 am to 5 pm in the UAE); two-week sprints, each ending with a working version you can log in to, as set out on our [custom software page](/services/custom-software-development); weekly calls and WhatsApp for the day-to-day; visits for kick-offs and launches when a project needs them, because we have no Dubai office; the source code and data in your name, hosted in your own cloud account; and UAE-hours IT support from Calicut, where we already support a Dubai team, with anything that needs hands on site planned in advance.
+Our own defaults, for comparison: Monday to Saturday, 9:30 am to 6:30 pm in Calicut (8 am to 5 pm in the UAE); two-week sprints, each ending with a working version you can log in to, as set out on our [custom software page](/services/custom-software-development); weekly calls and WhatsApp for the day-to-day; visits for kick-offs and launches when a project needs them, because we have no Dubai office; your data and your configuration in your name and exportable at any time; a system we build on [Xale](https://www.xale.in/platform), the CRM platform by Xale Private Limited, sits in a workspace in your company's name (reported by our team); a website's hosting and domain stay in your own accounts; and UAE-hours IT support from Calicut, where we already support a Dubai team, with anything that needs hands on site planned in advance.
 
 A few habits make the difference:
 
@@ -138,4 +139,8 @@ UAE law allows cross-border transfers on conditions, but the PDPL's implementing
 
 ## Talk to the team before you sign
 
-The best test of an offshore partner is a small, paid first phase with the code in your name. If you're weighing an Indian team for a portal, an app or a website, [tell us what you want to build](/contact) and we'll reply with a first-version scope, the overlap hours and the terms above, or tell you honestly if the project should stay in the UAE. You can also read the full [ZAJEL case study](/case-studies/zajel) to see the model at work.
+The best test of an offshore partner is a small, paid first phase with the ownership terms in writing: the code in your name where code is written for you, or your data and your configuration in your name where the system sits on a platform. If you're weighing an Indian team for a portal, an app or a website, [tell us what you want to build](/contact) and we'll reply with a first-version scope, the overlap hours and the terms above, or tell you honestly if the project should stay in the UAE. You can also read the full [ZAJEL case study](/case-studies/zajel) to see the model at work.
+
+## Changelog
+
+- 2026-10-12: Our own defaults now say what is yours on every project: your data and your configuration, in your name and exportable at any time; a workspace in your company's name for a system we build on Xale, the CRM platform by Xale Private Limited (reported by our team); and a website's hosting and domain in your own accounts. The line no longer lists the code. The advice to ask any vendor for the code and accounts in your company's name is unchanged where code is written for you: the quick answer now says "the code written for you", and the closing line names both cases for a paid first phase, the code in your name where code is written for you, or your data and your configuration in your name where the system sits on a platform.

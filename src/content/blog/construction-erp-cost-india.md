@@ -13,7 +13,7 @@ industries: ["construction-interiors"]
 
 > **Quick answer:** Construction software in India is sold in a few ways, and the prices we saw on 11 October 2026 spread wide. Site apps were listed from about ₹1,500 a month to ₹1,99,999 a year. Packaged construction ERPs showed ₹2,00,000 to ₹3,50,000, and one Kerala firm starts custom ERPs at ₹2.5 lakh. Our Lintora Core is from ₹1,40,000 once with 3 months of hosting, then care at ₹3,000 a month, so year one comes to ₹1,67,000 before GST. Each WhatsApp update adds about ₹0.115 plus GST. Re-read the vendor's page before you decide.
 
-We are a growth partner in Calicut. Our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors, builders and developers](/proposals/construction-erp-software). That makes us a seller here: we build custom construction software, and monthly site apps compete with it. So this guide puts every option in rupees, ours included, and says plainly when a cheaper app is the smarter buy. Checked on 11 October 2026.
+We are a growth partner in Calicut. Our [ERP development](/services/erp-development) team has designed [Lintora, a construction ERP for contractors, builders and developers](/proposals/construction-erp-software). That makes us a seller here: we build custom construction software, made on [the Xale platform](https://www.xale.in/platform) (reported by our team), and monthly site apps compete with it. So this guide puts every option in rupees, ours included, and says plainly when a cheaper app is the smarter buy. Checked on 11 October 2026.
 
 ## Where the money goes
 
@@ -34,7 +34,7 @@ Buyers compare the first item most. The other five often decide the real bill.
 - **A packaged construction ERP.** Estimates, purchase, stores, subcontractors, billing and accounts in one system, sold as a licence or a subscription. You fit your process to its screens.
 - **Accounting with construction add-ons.** Many Indian contractors already keep books in Tally and add project tracking on top.
 - **A general ERP.** Systems made for every trade, set up for construction by a partner. Our guides to [Odoo pricing in India](/blog/odoo-pricing-india) and [custom ERP against Odoo and Zoho](/blog/custom-erp-vs-odoo-zoho) cover that route.
-- **A custom build.** Made around how your firm works. It costs more on day one; after that you own it and pay a smaller fee to keep it running.
+- **A custom build.** Made around how your firm works, by one of two routes. A from-scratch build is what other builders sell: it costs more on day one, and the contract should say who holds the code. A system on a platform that already exists is our route: Lintora, on the Xale platform, for one fee as priced, or as a subscription, quoted on request.
 
 Which route fits which firm is a question of its own, answered in [construction ERP or a site app](/blog/construction-erp-vs-site-app). This guide stays with the rupees.
 
@@ -89,20 +89,20 @@ Lintora is the construction ERP in our proposal. Every price below is a starting
 | Each further branch | ₹25,000 | Once |
 | Developer sales: units, bookings, payment plans and RERA report drafts | ₹2,00,000 | Once |
 
-How a build is paid: 50% to start, and 50% when the work is complete and your team has tested and approved it. On the core alone, that is ₹70,000 and then ₹70,000.
+How a build is paid: 50% to start, and 50% when the work is complete and your team has tested and approved it. On the core alone, that is ₹70,000 and then ₹70,000. The ladder is Lintora's one-fee route; as a subscription, Lintora is quoted on request.
 
 What the core covers:
 
-- **No fee per user.** Any number of projects, sites, staff logins, client logins, subcontractors and suppliers.
+- **One fee for the whole company.** Any number of projects, sites, staff logins, client logins, subcontractors and suppliers.
 - **Live view for one active site.** Each further site watched at the same time is ₹1,000 a month.
-- **Set-up on the ready design.** Your name, logo, number series, cost codes and rates, one import from Excel, and testing.
+- **Set-up around your company.** Your name, logo, number series, cost codes and rates, one import from Excel, and testing.
 - **Care from month 4.** Hosting, daily backups, security updates, fixes and uptime checks. Files up to an allowance set in your quote; storage above it is billed at cost.
 
 A branch is an office or a region with its own number series, stores, bank accounts and staff. A project is never a branch: the core runs any number of projects.
 
 The developer sales add-on is for builders who sell flats or villas. It drafts the quarterly RERA update from your site reports, and you still file it yourself. If you only need a sales tool, read our [real estate CRM guide](/blog/real-estate-crm-kerala).
 
-Why is an ERP priced this low? The design, the screens and the scope already exist. You pay to set Lintora up around your company on that design, not to have it designed from nothing.
+Why is an ERP priced this low? Lintora is made on the Xale platform, where the roles, automations, reports and AI already exist, as xale.in describes them, and its design, screens and scope are ready too. You pay for setting Lintora up around your company, instead of a from-scratch build.
 
 ## Year one and three years for a sample contractor
 
@@ -179,19 +179,19 @@ Few construction software sellers in the Gulf print a price. The one figure we s
 
 ## How Lintora handles this
 
-- **One build price, any number of users:** from ₹1,40,000 once for one company and one office, with no fee for each login, project or site.
+- **One fee, any number of users:** from ₹1,40,000 once for one company and one office, with no fee for each login, project or site; or as a subscription, quoted on request.
 - **Running costs you can see in advance:** care at ₹3,000 a month from month 4, and ₹1,000 a month only for each extra live site while it is connected.
 - **Usage at cost, in your name:** WhatsApp messages go out from your own number, and camera boxes and site internet are bought at cost.
 - **Add-ons priced up front:** each further branch at ₹25,000, and developer sales at ₹2,00,000.
 - **Paid in two halves:** 50% to start, 50% after your team tests and approves the work.
 
-No construction company runs Lintora yet: the design, the scope and the price are ready.
+No construction company runs Lintora yet. It is a ready product on the Xale platform (reported by our team), set up for your company.
 
 ## Common questions
 
 **Why do site apps look so much cheaper than an ERP?** They do less. A site app tracks attendance, materials and daily progress well, but estimates, subcontractor bills, accounts and client billing are often outside it. Compare what each option covers, then the price.
 
-**Does Lintora charge for each user?** No. The core covers any number of staff, workers on the site app and client logins. Live view is the one part that grows with your sites, at ₹1,000 a month for each extra active site.
+**Does Lintora charge for each user?** Not on the one fee: the core covers any number of staff, workers on the site app and client logins. Live view is the one part that grows with your sites, at ₹1,000 a month for each extra active site. As a subscription, Lintora is quoted on request.
 
 **What do we pay before the work starts?** Half of the build price. On the core alone, that is ₹70,000. The other half is due once the work is complete and your team has tested and approved it.
 

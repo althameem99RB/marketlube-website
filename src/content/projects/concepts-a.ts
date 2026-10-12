@@ -49,7 +49,7 @@ export const conceptProjectsA: Project[] = [
     summary:
       "Harbourline's sales team ran on personal WhatsApp and a shared spreadsheet. We built a lightweight CRM that captures every enquiry, assigns it in seconds and tracks it to the site visit.",
     challenge:
-      "Enquiries arrived from property portals, Meta lead forms and WhatsApp, and lived in eight different phones. Nobody knew response times, leads left with the salesperson who left, and management couldn't see which campaign produced bookings.\n\nThe team had tried an off-the-shelf CRM once. It asked for twenty fields per lead, nobody filled them in, and within a month everyone was back on WhatsApp.",
+      "Enquiries arrived from property portals, Meta lead forms and WhatsApp, and lived in eight different phones. Nobody knew response times, leads left with the salesperson who left, and management couldn't see which campaign produced bookings.\n\nThe team had tried a packaged CRM once. It asked for twenty fields per lead, nobody filled them in, and within a month everyone was back on WhatsApp.",
     approach: [
       { title: "Map the funnel", body: "Shadowed the sales team for a week to map every hand-off from first enquiry to token payment, then cut every field nobody would fill in." },
       { title: "One inbox", body: "Portal, form and WhatsApp leads land in one queue with auto-assignment by project, and replies go out from a shared business number." },

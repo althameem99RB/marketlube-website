@@ -7,11 +7,15 @@
  *
  * Calls made in this copy, from the step A facts and the proof plan
  * (scratchpad proposals-26/facts.md and proof-brand.md, read 10 Oct 2026):
- * - Hosting: Supabase or AWS in Mumbai (ap-south-1), Frankfurt second. Never
- *   "AWS (a Middle East region)": on 15 Sep 2026 AWS said it cannot restore
- *   data held only in Bahrain (me-south-1), one UAE zone (me-central-1) is
- *   lost, and Supabase has no Middle East region. "The nearest region both
- *   services offer" is true of Mumbai without naming anyone's outage.
+ * - Hosting (the founder, 13 Oct 2026): SafarDesk runs on the Xale platform,
+ *   and the platform is hosted on Amazon Web Services (AWS), which the page
+ *   says once in the tech card and once in the FAQ, each time "reported by
+ *   our team". xale.in states no hosting region, so the page names no region
+ *   and no city: "If your contract needs the hosting location in writing, ask
+ *   and we get it from Xale." That a workspace is kept apart, and that Xale's
+ *   team comes into it only for support, are xale.in/platform's words (read
+ *   13 Oct 2026). Never a promise of uptime. scripts/proposals.test.mjs
+ *   keeps every other host, every city and every AWS region off this page.
  * - "Safar" means a journey in Arabic and Urdu (verified); Malayalam is not
  *   verified, so it is left out. SafarDesk is a working name: never print
  *   safardesk.com or safardesk.in (someone else registered them).
@@ -23,8 +27,9 @@
  *   to 16,000 a year), so it is quoted separately.
  * - Live bus location from a web app works only while the driver's app is
  *   open on screen; screen-off tracking needs the store apps (both extras).
- * - Backups: "daily automatic cloud backups" of your data. Supabase's backups
- *   leave out uploaded files, so nothing here promises file backups.
+ * - Backups: "daily automatic cloud backups" of your data. Nothing here
+ *   promises backups of uploaded files (the first proposal's host left them
+ *   out of its backups, and no page of xale.in promises them for a workspace).
  * - Proof: only what marketlube.in publishes, with its labels. ZAJEL: we
  *   designed the portal and the app and supported their development, and
  *   designed and built the website. ReelsBuddy's private app is described,
@@ -38,6 +43,20 @@
  * - Sample data (the screens and the tour): students by ID and a fictional
  *   area, block and street only; staff by role and ID; KWD with three
  *   decimals; Sunday to Thursday.
+ * - Xale as the platform (12 Oct 2026; docs/research/xale-platform-2026-10-12/
+ *   plan.md 2.2, 2.3 and 4.8, narrative.md 3.6 and 3.11, links.md). The
+ *   title, the H1, the description and the price block's figures are
+ *   untouched. "In short" now says who builds it in the deck's paragraph:
+ *   SafarDesk is a ready product on the Xale platform ("reported by our
+ *   team"), its own parts are configured and added within the 4 weeks, and
+ *   no transport company runs it yet. Ownership (rule 7): no source-code
+ *   promise, in the tech card, the terms and the FAQ. The Skymark card
+ *   carries the origin line in the founder's words of 13 Oct 2026: our team
+ *   built a CRM for Skymark, what we learned there later helped us build
+ *   Xale, and Skymark moved onto Xale in March 2026 (xale.in's own story of
+ *   the move). The price block's note ends with the founder's two ways to
+ *   pay, with no figure. One link to xale.in (the platform), in "Related
+ *   pages". The hosting lines are the founder's of 13 Oct 2026 (above).
  */
 import { safardeskTour } from "@/content/films";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -92,7 +111,7 @@ export const proposal: Proposal = {
     "Total cost: INR 2,50,000, including the first 3 months of server charges. Time: the whole system within 4 weeks, and a first draft within 4 to 7 days of starting.",
     "Annual maintenance: from month 4, INR 2,000 to 4,000 a month, or less, depending on usage. That is INR 24,000 to 48,000 a year. Hosting fees: included in the maintenance, with no separate hosting bill. Only the domain is extra, about INR 1,000 to 2,000 a year.",
     "What you get: SafarDesk, one cloud system for all seven of your needs, from student registration to accounts. It works on a phone, as an app that installs from the browser, and on a desktop computer, from anywhere. “Safar” means a journey in Arabic and Urdu. SafarDesk is a working name, and we can put your company's name on it.",
-    "Similar software we have built: the ERP that runs ReelsBuddy, our own video production company. The team behind Marketlube also built Xale CRM. For ZAJEL, a courier in Dubai, we designed its app and customs portal and supported their development. You can read about each one below.",
+    "Who builds it: SafarDesk is a ready product on the Xale platform (reported by our team): students, fees, trips, drivers, payroll and accounts configured on the same workspaces, roles, automations and AI that run Xale CRM, by the team that built Xale CRM and the ERP that runs ReelsBuddy, our own video production company. The platform runs today, which is why SafarDesk's own parts can be configured and added for your company within 4 weeks. No transport company runs it yet. For ZAJEL, a courier in Dubai, we designed its app and customs portal and supported their development. You can read about each one below.",
   ],
 
   // The client's 7 needs in their own words, in their order
@@ -282,7 +301,8 @@ export const proposal: Proposal = {
     },
     {
       title: "Cloud hosting",
-      body: "SafarDesk runs in the cloud on Supabase or Amazon Web Services (AWS), in Mumbai, India: the nearest region both services offer. Frankfurt, Germany, is the second choice.",
+      // the founder, 13 Oct 2026: the host by name, with its label; no region, no city, no promise of uptime
+      body: "SafarDesk runs on the Xale platform, hosted on Amazon Web Services (AWS) (reported by our team). Your workspace is kept apart from every other, and Xale's team helps inside your workspace when you ask for onboarding or support, as xale.in describes it. If your contract needs the hosting location in writing, ask and we get it from Xale.",
     },
     {
       title: "Daily automatic backups",
@@ -294,7 +314,7 @@ export const proposal: Proposal = {
     },
     {
       title: "Your data is always yours",
-      body: "Export your data to Excel at any time. The source code is handed over on request after the final payment.",
+      body: "Everything in SafarDesk is customisable: fields, pipelines, roles, modules, automations and reports. Your data and your configuration are yours, exportable any time, in a workspace in your company's name.",
     },
   ],
 
@@ -358,7 +378,10 @@ export const proposal: Proposal = {
     {
       name: "Skymark Education's CRM",
       label: "Skymark Education, study abroad consultancy",
-      what: "Skymark Education is a study abroad consultancy with six offices across Kerala. Our team built Skymark a CRM to manage its enquiries. That CRM then grew into Xale, and Skymark runs on Xale today, as our team reports.",
+      // the origin line in the founder's words of 13 Oct 2026 (the long form: this card is the page's only telling of
+      // it). It never says that Skymark's CRM turned into Xale: xale.in's own page says Skymark moved from its
+      // previous CRM and has been on Xale since March 2026
+      what: "Skymark Education is a study abroad consultancy with six offices across Kerala. Our team built a CRM for it (reported by our team). Building that for a large consultancy gave us the research, the product thinking and the automation know-how that later helped us build a bigger product, Xale. Skymark moved onto Xale in March 2026, as xale.in's story of the move tells it.",
       href: "/case-studies/skymark-education",
     },
   ],
@@ -370,7 +393,8 @@ export const proposal: Proposal = {
     { when: "Within 4 weeks", what: "Delivery, and a walkthrough for your team." },
   ],
 
-  // The founder's price block, word for word (10 Oct 2026)
+  // The founder's price block, word for word (10 Oct 2026). The note's last sentence is his two ways to pay (12 Oct
+  // 2026): a subscription for a product is quoted on request, so it carries no figure
   price: {
     total: "INR 2,50,000",
     includes: "In total, including 3 months of server charges.",
@@ -382,7 +406,7 @@ export const proposal: Proposal = {
     maintenance:
       "This is the annual maintenance (INR 2,000 to 4,000 a month times 12, so INR 24,000 to 48,000 a year), and it includes the server and hosting.",
     domain: "Domain: extra, about INR 1,000 to 2,000 a year.",
-    currencyNote: "All prices are in Indian rupees (INR). We can invoice in KWD at the day's rate.",
+    currencyNote: "All prices are in Indian rupees (INR). We can invoice in KWD at the day's rate. One fee as priced here, or as a subscription, quoted on request.",
   },
 
   extras: [
@@ -429,7 +453,7 @@ export const proposal: Proposal = {
     "Payment: 50% advance (INR 1,25,000) to start, and 50% (INR 1,25,000) on completion and testing approval.",
     "This proposal is valid for 30 days from 10 October 2026, until 9 November 2026.",
     "Changes asked for after approval are quoted separately.",
-    "Your data is always yours. The source code is handed over on request after the final payment.",
+    "Your data and your configuration are always yours, in a workspace in your company's name, and you can export them at any time.",
     "From month 4, the monthly maintenance covers the server, hosting, daily backups, security updates and fixes. New features are quoted separately.",
   ],
 
@@ -449,7 +473,7 @@ export const proposal: Proposal = {
     },
     {
       q: "Who owns the data, and where is it kept?",
-      a: "You do. Your data is always yours, and you can export it to Excel at any time. It is kept in the cloud, on Supabase or AWS in Mumbai, India, with an automatic backup every day. The source code is handed over on request after the final payment.",
+      a: "You do. Your data and your configuration are always yours, in a workspace in your company's name, and you can export your data to Excel at any time. It is kept on the Xale platform, hosted on Amazon Web Services (AWS) (reported by our team), with an automatic backup every day. Your workspace is kept apart from every other, and Xale's team helps inside your workspace when you ask for onboarding or support, as xale.in describes it. If your contract needs the hosting location in writing, ask and we get it from Xale. Everything in SafarDesk can be customised.",
     },
     {
       q: "Will you train our team?",
@@ -485,7 +509,10 @@ export const proposal: Proposal = {
     { label: "App development", href: "/services/app-development" },
     { label: "ZAJEL case study", href: "/case-studies/zajel" },
     { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" },
-    { label: "Xale CRM case study", href: "/case-studies/xale" },
+    // the story's home on our own site: the case study's chapter on the platform (xale-platform plan 4.1 and 9.3)
+    { label: "Xale CRM case study: the platform", href: "/case-studies/xale#built-on-xale" },
+    // xale.in's own page on the platform SafarDesk is made on (links.md, the Products row): the page's one link to xale.in
+    { label: "The Xale platform", href: "https://www.xale.in/platform" },
     { label: "Skymark Education case study", href: "/case-studies/skymark-education" },
   ],
 

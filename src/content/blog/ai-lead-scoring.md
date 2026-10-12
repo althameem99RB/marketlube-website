@@ -3,6 +3,7 @@ title: "AI Lead Scoring: How It Works and When It Pays Off"
 description: "How AI lead scoring works, the data Dynamics, Salesforce, HubSpot, Zoho and Meta need before it pays off, and a scoring worksheet for Kerala and Gulf teams."
 date: "2026-10-07"
 updated: "2026-10-10" # RELEASE_DAY (push 24a): the source signal links our Xale case study
+# 12 Oct 2026 (Xale platform release): the disclosure names and links the platform our CRMs run on, the source signal links Xale's Meta lead ads page, and one sentence on routing links its automation page (links and one sentence: no date change, CONTENT-AUTHORING §6)
 category: "crm-and-automation"
 tags: ["lead-scoring", "ai", "crm", "predictive-lead-scoring", "lead-management", "real-estate"]
 keyword: "ai lead scoring"
@@ -14,7 +15,7 @@ industries: ["real-estate", "education"]
 
 > **Quick answer:** Lead scoring gives every enquiry a number so your team calls the likeliest buyers first. AI, or predictive, scoring learns those numbers from your own won and lost deals, but only once you have enough of them: Microsoft's model needs 40 qualified and 40 disqualified leads, Salesforce's 1,000 leads with 120 converted, and Meta's bidding on CRM stages 200 leads a month. Below those volumes, a simple rules-based score in a spreadsheet works better.
 
-Full disclosure: we build [CRMs with routing and follow-up rules](/services/crm-development), so we have a stake in this. Our position is still the cautious one: start with rules, and switch to a predictive model only when your volume clears the vendors' own minimums.
+Full disclosure: we build [CRMs with routing and follow-up rules](/services/crm-development) on [Xale](https://www.xale.in/platform), the CRM platform by Xale Private Limited (reported by our team), so we have a stake in this. Our position is still the cautious one: start with rules, and switch to a predictive model only when your volume clears the vendors' own minimums.
 
 This guide explains what scoring is, how much data each AI option needs, which signals matter for Kerala and Gulf leads, how to build and test a first model in a spreadsheet, and how scores can feed your Meta and Google bidding.
 
@@ -54,7 +55,7 @@ Our rule of thumb: if every new lead already gets a call on the day it arrives, 
 
 Many scoring guides are written for email-led B2B sales, where opens and webinar sign-ups count. When most conversations happen on WhatsApp and the phone, these are the signals worth recording:
 
-- **Source.** A referral, a walk-in or a Google search usually behaves differently from a Meta instant form filled in by accident. Store the campaign and form on every lead the moment it arrives; Xale, for instance, saves the campaign and form tags on each Meta lead and syncs ad spend daily, so cost per lead stays current. Our post on [building a CRM that scales](/blog/scalable-crm-lessons-xale) explains why the source can't be rebuilt later, and [our Xale case study](/case-studies/xale) shows the CRM the team behind Marketlube built.
+- **Source.** A referral, a walk-in or a Google search usually behaves differently from a Meta instant form filled in by accident. Store the campaign and form on every lead the moment it arrives; Xale, for instance, [saves the campaign and form tags on each Meta lead](https://www.xale.in/meta-lead-ads-crm) and syncs ad spend daily, so cost per lead stays current. Our post on [building a CRM that scales](/blog/scalable-crm-lessons-xale) explains why the source can't be rebuilt later, and [our Xale case study](/case-studies/xale) shows the CRM the team behind Marketlube built.
 - **Reply speed, theirs and yours.** A buyer who answers your first WhatsApp message within an hour is a different lead from one who never replies. And leads your team answered slowly will look "cold" in the data even if they weren't.
 - **Form answers.** Budget band, timeline, preferred location, course or intake. Two or three well-chosen questions on the form often tell you more than any behavioural signal.
 - **WhatsApp replies.** A two-way conversation, a request for a floor plan or a fee structure, a voice note: intent you can log.
@@ -135,7 +136,7 @@ It helps when enquiries outnumber the calls your team can make in a day, which h
 
 ## What to do next
 
-Export last quarter's closed leads with their source, budget, timeline and outcome, and score them with the worksheet above. If the top band holds most of your wins, put the score into your CRM and routing; if not, adjust the weights before anyone relies on it. If you want a second pair of eyes on the numbers, [share the export with us](/contact) and we will tell you whether a score, a better pipeline or simply faster first replies would help you most.
+Export last quarter's closed leads with their source, budget, timeline and outcome, and score them with the worksheet above. If the top band holds most of your wins, put the score into your CRM and routing; if not, adjust the weights before anyone relies on it. In Xale, routing is an automation: Auto-distribute hands each new lead to the least-loaded person in a role or branch, as [xale.in describes it](https://www.xale.in/crm-automation). If you want a second pair of eyes on the numbers, [share the export with us](/contact) and we will tell you whether a score, a better pipeline or simply faster first replies would help you most.
 
 ## Changelog
 

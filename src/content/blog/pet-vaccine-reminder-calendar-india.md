@@ -83,7 +83,7 @@ These numbers are the sample data in our proposal's screens, not a real clinic's
 
 ## How Tailora handles this
 
-Tailora is the pet care business system in our proposal. No pet business runs it yet: the design, the scope and the price are ready. For vaccines it gives a clinic:
+Tailora is the pet care business system in our proposal. No pet business runs Tailora yet. It is a ready product on the Xale platform (reported by our team), set up for your business. For vaccines it gives a clinic:
 
 - **A vaccine and deworming grid:** every pet's doses, with due and overdue in colour, set by the clinic's vets for each species.
 - **Rules you can read:** When, If, Send and At, with a log of every message that went out.

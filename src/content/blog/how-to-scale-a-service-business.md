@@ -2,6 +2,7 @@
 title: "How to Scale a Service Business in India"
 description: "How to scale a service business in India: a fixed menu, job IDs, one production board and follow-up, from ReelsBuddy, our video brand (3,000+ videos so far)."
 date: "2026-10-11"
+updated: "2026-10-12" # RELEASE_DAY (Xale platform release, post links): the follow-up rule and the one-system line link Xale's follow-up and platform pages
 category: "playbooks"
 tags: ["scaling", "service-business", "productised-service", "operations", "hiring", "india"]
 keyword: "how to scale a service business"
@@ -81,11 +82,11 @@ Headcount also changes your statutory costs. Under the [Code on Social Security,
 
 Volume breaks memory first. Two lists fix most of it.
 
-**Leads.** Every enquiry goes into one list with its source, its status, the package discussed and the date of the next follow-up, whoever took the call. ReelsBuddy's list held 5,408 leads by 28 September 2026, and leads from 1 to 28 September were up 32% on the same days of August. When enquiries grow that fast, the follow-up routine matters more than more ads: our guide to [converting enquiries into admissions](/blog/convert-enquiries-into-admissions) sets out a WhatsApp-first routine that works outside education too, and our [WhatsApp CRM guide](/blog/whatsapp-crm-guide) covers the tools.
+**Leads.** Every enquiry goes into one list with its source, its status, the package discussed and the date of the next follow-up, whoever took the call. ReelsBuddy's list held 5,408 leads by 28 September 2026, and leads from 1 to 28 September were up 32% on the same days of August. When enquiries grow that fast, the follow-up routine matters more than more ads: our guide to [converting enquiries into admissions](/blog/convert-enquiries-into-admissions) sets out a WhatsApp-first routine that works outside education too, and our [WhatsApp CRM guide](/blog/whatsapp-crm-guide) covers the tools. Xale CRM, built by the team behind Marketlube, is designed around that date: each role on a lead keeps its own follow-up and reminder, and a manager sees the whole team's, as [xale.in describes it](https://www.xale.in/follow-up-management-crm).
 
 **Payments.** Quote from the menu, log the advance as a receipt and log every balance payment the same way, each against its job. When every payment is a receipt against a job, "who owes us what?" becomes a report instead of a round of phone calls. At ReelsBuddy, advances and balances are logged as receipts against each deal, and the payment still due shows on the job's card.
 
-The owner's weekly view then needs four numbers: leads in, deals sold, jobs overdue and money owed. If your tools can't show those without an evening in a spreadsheet, it's time to move them into one system. Our lessons from [building a CRM that scales](/blog/scalable-crm-lessons-xale) cover what it needs to stay usable as the volume grows, and our [CRM development](/services/crm-development) page shows what we build.
+The owner's weekly view then needs four numbers: leads in, deals sold, jobs overdue and money owed. If your tools can't show those without an evening in a spreadsheet, it's time to move them into one system. Our lessons from [building a CRM that scales](/blog/scalable-crm-lessons-xale) cover what it needs to stay usable as the volume grows, and our [CRM development](/services/crm-development) page shows what we build. We set that system up on [Xale](https://www.xale.in/platform), the CRM platform by Xale Private Limited (reported by our team).
 
 ## Where does AI save hours?
 
@@ -130,3 +131,7 @@ Start from what one unit costs to deliver: the hours each role spends on it time
 ## Start with one menu item and one board
 
 Pick the job you sell most often, write it up as one menu item with its scope, price and turnaround, and put every open job on one board this week. The follow-up routine and the software come after. If you'd like to work through your own business with us, [book a consultation on scaling](/business-consultation#topic-scaling) with Althameem Ali (Thameem), our co-founder: one paid hour, online or at our Calicut office, free for Marketlube clients, with a written action plan within 24 hours.
+
+## Changelog
+
+- 2026-10-12: Two sentences added, each with a link to xale.in: how Xale gives each role on a lead its own follow-up, as xale.in describes it, and that the one system we set up runs on Xale, the CRM platform by Xale Private Limited (reported by our team).

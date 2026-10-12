@@ -2,6 +2,7 @@
 title: "Digital Marketing for Educational Institutions in Kerala"
 description: "Digital marketing for educational institutions in Kerala: what students search by type, what to build before ads, which ads bring enquiries and what to measure."
 date: "2026-10-10" # E7, push 23: RELEASE_DAY; E7 to E11 go public together on the release day (EQ-13); E11 cleared the 9 Oct Google read
+# 12 Oct 2026 (Xale platform release): the CRM step and the lead form rule link Xale's education CRM comparison and its Meta lead ads page (two link sentences: no date change, CONTENT-AUTHORING §6)
 category: "playbooks"
 tags: ["education", "admissions", "kerala", "lead-generation", "meta-ads"]
 keyword: "digital marketing for educational institutions"
@@ -69,7 +70,7 @@ Four things, in this order. Skip one and the ads pay to find out.
 1. **An offer worth an enquiry.** One line on what a student or parent gets: the course and what it leads to, the start date, the fee with its instalments, and a small first step such as a campus visit, a demo class, a counselling session or a free mock test. This is where branding for educational institutions earns its keep: a name and a look a family recognises in a feed, attached to an offer a student can repeat to a parent.
 2. **Proof you can back up.** Results from the latest completed academic year, with the batch total beside any placement figure; campus photos that are real and current, since ASCI's guidelines require an institution's infrastructure in an ad to be "real and existing at the time of the advertisement's release"; and a student's name, photo or words only with written consent. Children's faces stay out of the frame.
 3. **A page for every course, batch or grade.** Each ad needs a page that says what the ad said: the course or grade, who it suits, the dates, the fee or a fee range, the approvals named exactly and one way to enquire, with call and WhatsApp buttons in reach on a phone.
-4. **Tracking into a CRM.** Every enquiry should arrive with its campaign, course and source, and go to a named person with a next step. The follow-up itself is set out in our guide to [converting enquiries into admissions](/blog/convert-enquiries-into-admissions); the CRM is what lets you count cost per admission later.
+4. **Tracking into a CRM.** Every enquiry should arrive with its campaign, course and source, and go to a named person with a next step. The follow-up itself is set out in our guide to [converting enquiries into admissions](/blog/convert-enquiries-into-admissions); the CRM is what lets you count cost per admission later. Which CRM suits which kind of institution is the subject of [Xale's education CRM comparison](https://www.xale.in/best-education-crm); Xale is the CRM built by the team behind Marketlube, so we are not neutral about it.
 
 As for what an ad may claim, our [90-day admission plan](/blog/education-admission-marketing-kerala) lists the risky claims with safer versions; check every line of copy against it before the first ad goes live.
 
@@ -86,7 +87,7 @@ The career and the place cost a little over half as much per enquiry as the cour
 A few rules hold across the accounts we run:
 
 - **Students and parents get separate ads.** The student wants the outcome; the parent asks about fees, safety and results.
-- **The lead form asks what the first call needs:** the course or grade, the year, the town and who is filling it in.
+- **The lead form asks what the first call needs:** the course or grade, the year, the town and who is filling it in. Xale turns each answer into a field a counsellor can filter on, as [xale.in describes it](https://www.xale.in/meta-lead-ads-crm).
 - **On Google, the search does the hook's job.** Google ads for educational institutions belong on the course or board with the town, and on your own name, with each ad group sent to its own page.
 - **Video carries the trust.** How to keep students watching is in our [education consultancy marketing strategy](/blog/education-consultancy-marketing-strategy), which faculty videos fill a batch is in our [coaching centre guide](/blog/coaching-centre-marketing-strategy), and the organic side is in our guide to [social media marketing for educational institutions](/blog/social-media-marketing-for-educational-institutions).
 
