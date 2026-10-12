@@ -315,8 +315,10 @@ function OpenCoverCard({ p, kit }: { p: OpenProposal; kit: ProposalKit }) {
 }
 
 export function OpenHeader({ p, path, kit }: { p: OpenProposal; path: string; kit: ProposalKit }) {
+  // top padding: the site's header, then the product bar that overlays this hero's top (ProductBar, zero in-flow
+  // height), then the hero's own air; print sets its own padding (proposal.css)
   return (
-    <header className="pp-cover relative pt-[calc(var(--nav-h)+2.5rem)] md:pt-[calc(var(--nav-h)+4.5rem)]">
+    <header className="pp-cover relative pt-[calc(var(--nav-h)+var(--localnav-h)+2.5rem)] md:pt-[calc(var(--nav-h)+var(--localnav-h)+4.5rem)]">
       <div className="pp-cover-inner container-x">
         <div className="pp-screen-only">
           <Breadcrumbs

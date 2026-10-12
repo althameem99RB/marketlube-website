@@ -1,4 +1,4 @@
-# Marketlube: everything pending (updated 12 Oct 2026, 05:00 IST)
+# Marketlube: everything pending (updated 12 Oct 2026, 12:00 IST)
 
 One list of everything still open for marketlube.in. IDs never change and are never reused, so answer by ID, for example "D1: P1" or "D7: go". Every decision has a default that runs until you answer ("Now:" marks it where it differs from what we recommend), so the site never waits on you.
 
@@ -432,6 +432,7 @@ All ran on their defaults in push 25 (live 9 Oct, 21:03); answer any to change i
 
 ## 7. Done recently (newest first)
 
+- 12 Oct 11:52 · **SEO release 1 live** (cd9af00; [report](research/product-seo-pages-2026-10-11/RELEASE-1-REPORT.md)): the three product pages lead with the buyer's phrase in title, H1 and description, have "who it is right for" and "who builds it" sections, a jump row and truth fixes; /proposals is the partner page; no new address. Waiting on your answers: PS15 (what protects the advance), PS19 (price gap on /pricing), PS17, PS18, PS2, PS21, PS22. Next on these pages: the Xale platform release ([plan](research/xale-platform-2026-10-12/plan.md)), which rewrites the "who builds it" and ownership lines.
 - 12 Oct 04:57 · **Tailora's independent review live** (0592d0f): 100 fixes (screens readable and usable on phones and tablets, clipped lists, the PDF, the tour stage). All three new proposals are now independently reviewed and fixed; Odanta has its film. Cutover 40 of 40.
 - 12 Oct 01:22 · **Lintora's independent review live** (2f21142): the core was built correctly (prices, sums, interactions, rules); about 110 finish defects fixed on the screens, page, PDF (now 27 pages) and tour; Oman's e-invoicing dates corrected. One Vercel build failed on a font download and was redeployed clean. Cutover 40 of 40.
 - 12 Oct 00:12 · **Odanta's narrated tour live** (172f013) on [its page](https://marketlube.in/proposals/dental-clinic-management-software): 68 seconds, Puck's voice, music, effects and keyframe zooms, captions, in our film player. Cutover 40 of 40. Your one check: play it once with sound for the four joined lines (about 0:16, 0:35, 0:52 and 1:04).

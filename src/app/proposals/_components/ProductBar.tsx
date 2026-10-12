@@ -9,8 +9,10 @@
  * 52 px (--localnav-h), a solid bar in brand.colors.bar with a hairline
  * below, sticky at --chrome-top (it slides to the top when the header hides,
  * as ChapterRail and PillarIndex do, and WhatsAppPill sees it), z-30, and
- * zero in-flow height: the bar overlays the next section's top padding
- * until it sticks, so nothing shifts. Left: the lockup (the colour mark at
+ * zero in-flow height. It is the page's first block, so it sits straight
+ * under the site's header from the first paint and stays there (founder,
+ * 12 Oct 2026); it overlays the hero's top padding, which OpenHeader makes
+ * 52 px taller for it. Left: the lockup (the colour mark at
  * 24 px with the white wordmark; a text wordmark while the kit has no
  * logo) and "A Marketlube proposal"; right, from lg: plain anchor links to
  * the sections the page renders (a link whose section isn't on the page,

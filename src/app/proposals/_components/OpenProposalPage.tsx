@@ -82,8 +82,11 @@ export function OpenProposalPage({ p, kit }: { p: OpenProposal; kit: ProposalKit
   return (
     <div data-proposal="" data-proposal-name={p.productName} data-product={p.slug} className="pp" style={productStyle(p)}>
       <JsonLd data={[proposalServiceJsonLd(p), proposalVideoObject(p)]} />
-      <OpenHeader p={p} path={proposalPath(p.slug)} kit={kit} />
+      {/* the product bar sits straight under the site's header from the top of the page (founder, 12 Oct 2026: it
+          used to start under the hero, where it read as a stray line across the first screen); the hero's top
+          padding makes room for it (OpenHeader) */}
       <OpenProductBar p={p} kit={kit} items={barItems(p, rendered)} />
+      <OpenHeader p={p} path={proposalPath(p.slug)} kit={kit} />
       <OpenTourSection p={p} film={film} />
       <GlanceSection p={p} tpl after={<JumpRow p={p} rendered={rendered} />} />
       <SummarySection p={p} tpl />

@@ -68,6 +68,8 @@ So "a platform for any lead-driven business, sold today to education on xale.in"
 
 ### 2.1 The narrative (the founder's words, tightened; no em dashes)
 
+**The full copy deck, surface by surface, is `narrative.md` in this folder (12 Oct, after the founder's "xale is the foundation for everything"). It supersedes the paragraphs below where they differ.**
+
 > Everything we build runs on Xale, the platform our team built: a backend proven on 1,000+ users and 5 lakh+ leads (Xale's own figures, October 2026), workspaces kept to themselves, automations that retry and log every run, roles by stage and branch, reports, and Xale AI (as xale.in describes them). We configure and extend it for your business instead of starting from a blank repository, as our team reports. The gain is time: the logic, the testing and the hard parts are already done, so you get a working system in weeks.
 
 Two shorter forms for pages that get one sentence:
@@ -253,6 +255,8 @@ The sitewide WhatsApp message stays "Hi Marketlube" (it is Marketlube's number).
 ---
 
 ## 7. SEO effects to expect, and the watch list
+
+**Links:** the founder's "add maximum links to xale" (12 Oct) is planned in `links.md` in this folder: a footer credit on all 198 pages plus intent-matched body links on about 110 pages, about 680 followed links to about 40 xale.in pages, descriptive anchors, `noopener` only, a sitemap lint.
 
 **Expected gains for xale.in:** one description of Xale as a platform with workspaces, automations, roles, reports and AI across both domains and in LLM answers; the 48 followed links gain targets on xale.in/platform and /pricing from the chapter; brand-query clicks from marketlube.in that land on xale.in instead of a Marketlube form.
 
