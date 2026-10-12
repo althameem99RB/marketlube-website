@@ -43,6 +43,39 @@
  *   ദന്തചികിത്സ, spelling and meaning confirmed (checks.md §2), the plan's
  *   form exactly (11 code points). Fonts: Poppins has no Malayalam letters, so
  *   the template and the PDF must show the system font's letters, not boxes.
+ *
+ * SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/
+ * plan.md 4.1.1 A to M, 4.1.2, 4.1.3, 4.2 and section 6; strengths.md 2.1
+ * and 3.2). No price, screen, name or tagline changed.
+ * - A: the title, H1 and description are the plan's exact text (48, absolute;
+ *   160): the phrase first, the name last, "built to order", the "from"
+ *   figure from prices.ts and "No clinic runs it yet".
+ * - B: "dental clinic management software" prints four times and no more:
+ *   the title, the H1, the first paragraph of "In short" and one H2
+ *   (`headings.needs`). The choosing question (M) says "dental software".
+ * - C: three module blocks carry the buyer's words as their H3, with an
+ *   anchor and a "part of" line, each linked from its coverage row: Billing
+ *   (#dental-billing), Calendar and front desk (#appointments) and Stock
+ *   (#dental-inventory). `module` stays the short label.
+ * - D (`fit`): five situations, each with a number from the design or the
+ *   sample clinic (src/components/proposals/dental/data.ts) and its sample
+ *   screen; our own dated count of 108 pages, as the post DN7 prints it; then
+ *   when a monthly plan is the better buy. The five-year sum is computed from
+ *   prices.ts (Core, then 57 months of care). The range for the monthly plans
+ *   is other firms' prices, as DN7's table gives them (read 11 Oct 2026):
+ *   never after "from", and no vendor is named on this page.
+ * - E (`builder`): the parts of Odanta our team has built once, in the
+ *   published words of the case studies and of xale.in (the hub's lines, so
+ *   `reused`), with ZAJEL's line as strengths.md's P6 words it (designed,
+ *   development supported; never "built"), and what is new for us (strengths
+ *   3.2). It replaces the "Who builds it" paragraph of "In short", and the
+ *   FAQ's trust answer is now one line and a link to it.
+ * - F, L: the jump row and the walk-through, as the plan words them.
+ * - G, I: where we are and when support runs, in the plan's line (never "in
+ *   their own hours": Sunday is a working day in much of the Gulf and not one
+ *   of our support days); the country table opens with what is true.
+ * - K waits on the founder (PS15, PS19): nothing new is said about the
+ *   advance or the price gap. J (Gulf year-one totals) is release 2.
  */
 import { getPrice, REVIEW_ON, type Currency, type PriceId } from "@/content/prices";
 import { figureIn, fromIn, inrCode, marketsLine } from "@/lib/price";
@@ -104,6 +137,20 @@ const XALE_TELECALLER =
 /** Xale AI in xale.in's words (AG-P1) */
 const XALE_AI = "Xale AI, the assistant inside Xale CRM, answers by chat or on a live voice call, as xale.in describes it.";
 
+/** Where a buyer can check the work section E names (the hub's labels) */
+const XALE_STUDY = { label: "Xale case study", href: "/case-studies/xale" } as const;
+const REELSBUDDY_STUDY = { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" } as const;
+const ZAJEL_STUDY = { label: "ZAJEL case study", href: "/case-studies/zajel" } as const;
+
+/** The decision post (DN7), by its title since SEO release 1; linked only while it is public */
+const DECISION_POST = { label: "Monthly Plan or Custom Dental Software? How to Decide", href: "/blog/custom-vs-monthly-dental-software" } as const;
+
+/**
+ * Five years of Odanta Core with care, at our starting prices: the build, with its first 3 months of hosting, then
+ * care for months 4 to 60 (57 months). Summed from prices.ts, never typed; the post DN7 prints the same sum
+ */
+const FIVE_YEARS = inrCode(figureIn("dental-core", "INR")! + 57 * figureIn("dental-care", "INR")!);
+
 /** The guides the country table links (each only while its post is public; the template checks) */
 const POSTS = {
   kerala: { label: "Dental Clinic Software in Kerala: Kochi to Calicut", href: "/blog/dental-clinic-software-kerala" },
@@ -117,9 +164,10 @@ export const proposal: Proposal = {
   kind: "open",
   slug: SLUG,
   productName: "Odanta",
-  title: "Odanta: Dental Clinic Management Software",
-  metaDescription: `Odanta, custom dental clinic software from ${fromIn("dental-core", "INR")}: calendar, billing, stock, reminders and a patient app; AI as add-ons. By the team behind Xale CRM.`,
-  h1: "Odanta: dental clinic management software, built for your clinic",
+  // SEO release 1 (plan 4.1.2, PP2): the phrase first and the name last; 48 characters, so the title is absolute
+  title: "Custom Dental Clinic Management Software: Odanta",
+  metaDescription: `Odanta, dental clinic software we build to order, from ${fromIn("dental-core", "INR")}: calendar, billing, stock, reminders, a patient app. No clinic runs it yet. See the screens.`,
+  h1: "Custom dental clinic management software, built for your clinic: Odanta",
   subtitle:
     "Calendar, patients, billing and accounts, stock, a patient app, reminders, and an AI assistant and receptionist, for clinics in India and the Gulf",
   kicker: "Proposal · Custom dental clinic software",
@@ -149,8 +197,9 @@ export const proposal: Proposal = {
     ],
   },
 
+  // `needs` is the one H2 that carries the page's main phrase (plan 4.1.1 B)
   headings: {
-    needs: "What a clinic needs, and what Odanta does",
+    needs: "What a clinic needs from dental clinic management software, and what Odanta does",
     needsLead: "Each need a clinic told us about, and the part of Odanta that does it.",
     needLabel: "A clinic needs",
     faqs: "Questions clinics ask",
@@ -182,20 +231,151 @@ export const proposal: Proposal = {
     { label: "Status", value: "A ready design and scope. No clinic runs it yet" },
   ],
 
-  // Plan §5.5.4: what it is, price and time, who builds it (Xale CRM and ReelsBuddy's ERP only: the AI block and the
-  // work card carry Xale's AI), and where we are
+  // Plan §5.5.4: what it is, price and time, and where we are. SEO release 1: the first paragraph carries the page's
+  // main phrase once (4.1.1 B); "who builds it" moved to its own section (`builder`, 4.1.1 E); the last paragraph is
+  // the plan's line on where we are and when support runs (4.1.1 G)
   summary: [
-    "Odanta is custom dental software that we build for your clinic from a ready design. It covers what dental practice management software should: the calendar, patients, the dental chart, billing and accounts, stock, a patient app, reminders and one list of follow-ups. An AI assistant and an AI receptionist can be added. No clinic runs it yet: the design, the screens and the price are ready, and we build it around how your clinic works.",
+    "Odanta is custom dental software that we build for your clinic from a ready design. It covers what dental clinic management software, also called dental practice management software, should: the calendar, patients, the dental chart, billing and accounts, stock, a patient app, reminders and one list of follow-ups. An AI assistant and an AI receptionist can be added. No clinic runs it yet: the design, the screens and the price are ready, and we build it around how your clinic works.",
     `Odanta Core starts at ${fromIn("dental-core", "INR")} in India, with the first 3 months of hosting; in the Gulf, ${orList(gulfParts("dental-core"))}. It goes live within 6 weeks, with a first working draft in about 7 to 10 days. From month 4, care with hosting starts at ${fromIn("dental-care", "INR")}. You pay half to start and half after your team has tested it.`,
-    "The team behind Marketlube built Xale CRM, and the ERP that runs ReelsBuddy, a Marketlube company. You can read about both, and about Xale's AI, below.",
-    "We are in Calicut, Kerala. Clinics in Kochi and across Kerala can meet us in person. Gulf clinics work with us remotely, in their own hours, with patient data hosted in their own country where the law asks.",
+    "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time. Clinics in Kochi and across Kerala can meet us in person, and patient data is hosted in your own country where the law asks.",
   ],
 
-  // Plan §5.5.5: the founder's needs, lightly edited; 1 to 9 are in Odanta Core, 10 and 11 are add-ons
+  // The jump row under "At a glance" (plan 4.1.1 F): the five links, in the plan's order
+  jump: [
+    { label: "Who it is for", id: "fit" },
+    { label: "Features", id: "needs" },
+    { label: "Screens", id: "screens" },
+    { label: "Price", id: "price" },
+    { label: "Who builds it", id: "builder" },
+  ],
+
+  // Section D (plan 4.1.1 D, 4.2.1; strengths.md 3.2): who Odanta is right for, each with a number from the design or
+  // the sample clinic (data.ts: the three visiting dentists' shares, SHARES; Athira's plan in three payments,
+  // ATHIRA_PLAN; 64 open bills in four age bands, MONEY and AGEING; 4 chairs at Kakkanad and 6 dentists, BRANCHES and
+  // DENTISTS; the 27 starter rules), then when a monthly plan is the better buy. The count of 108 pages is the dental
+  // build's read of 11 Oct 2026, as DN7 prints it: what those pages say, never what a product can do
+  fit: {
+    lead: "A custom build costs more than a monthly plan, so it has to fit. These are the clinics Odanta is designed for.",
+    points: [
+      {
+        title: "A clinic with visiting dentists paid by share",
+        body: "Odanta works out each visiting dentist's share from the fees collected for their own work. The sample clinic has 3 visiting dentists, on 45%, 40% and 35%, and the Accounts screen shows what each one earned in the month.",
+        screens: ["accounts"],
+      },
+      {
+        title: "Treatment that runs over several sittings",
+        body: "Each treatment plan has one ledger: planned, done, billed, paid and still to receive. In the sample, a root canal and a crown are paid in 3 parts, and the Bills screen sorts 64 open bills into 4 age bands.",
+        screens: ["patient-chart", "bills"],
+      },
+      {
+        title: "Patients who read Malayalam",
+        body: "The patient app, the messages and the printed fee list come in 2 languages, English and Malayalam, in Odanta Core. A native speaker checks every Malayalam line before it is printed.",
+        screens: ["patient-app"],
+      },
+      {
+        title: "A clinic that wants its own WhatsApp number",
+        body: "Reminders go out from your clinic's own number and Meta account, and Meta's fees are billed at cost in your clinic's name. The 27 starter rules, from confirmations to recalls, each keep a log of what ran.",
+        screens: ["automations"],
+      },
+      {
+        title: "A clinic that will add chairs and dentists",
+        body: `Odanta Core, from ${fromIn("dental-core", "INR")}, is one price for one branch, with any number of chairs and dentists. The sample clinic has 6 dentists, and its main branch has 4 chairs. Each further branch is a priced add-on.`,
+        screens: ["calendar"],
+      },
+    ],
+    counts:
+      "Of 108 ranking pages about dental software that we read on 11 October 2026, 10 mention visiting dentists or a share, and 2 work an example. None mentions Kerala's rule on a fee list in two languages. That is what we found on those pages, not what any product can or cannot do.",
+    other: {
+      title: "When a monthly plan is the better buy",
+      body: [
+        `For most clinics with one to five chairs, a monthly plan costs less. Over five years, Odanta Core with care comes to at least ${FIVE_YEARS} before GST. Seven of the eight Indian plans we read cost about INR 19,000 to INR 1,08,000 over the same five years (the vendors' own pages, read on 11 October 2026).`,
+        "If you run one branch, pay no dentist by share, bill most treatment in one visit and want to start this week, a plan is the better buy. Our guide names the plans and shows the sums.",
+      ],
+      link: DECISION_POST,
+    },
+  },
+
+  // Section E (plan 4.1.1 E, 4.2.2; strengths.md 2.1 and 3.2): the parts of Odanta our team has built once, and what
+  // is new for us. Each `built` line is the published words of the case study it links or of xale.in (AG-P1 with
+  // AG-P6; AG-P14 always with AG-P15), as the hub prints them, so `reused`. ZAJEL's line is strengths.md's P6, word
+  // for word (the consent register's claim: designed, development supported, never "built"). No Skymark line (C19).
+  // Nothing here waits on PS15
+  builder: {
+    lead: "None of this is dental software. It is other software our team has built and that runs today. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube. ReelsBuddy is a Marketlube company.",
+    builtBefore: [
+      {
+        part: "Follow-ups and enquiries, in one list",
+        built: "ReelsBuddy's ERP: leads and sales. Its dashboard showed 5,408 leads handled on 28 September 2026. Xale CRM: each staff role has its own follow-ups.",
+        check: [REELSBUDDY_STUDY, XALE_STUDY],
+        reused: true,
+      },
+      {
+        part: "Bills, payments and accounts",
+        built: "ReelsBuddy's ERP: accounts and auditing. The invoicing we have built so far runs in India.",
+        check: [REELSBUDDY_STUDY, { label: "ERP development", href: "/services/erp-development" }],
+        reused: true,
+      },
+      { part: "Roles: who sees what", built: "Xale CRM: five-level access per stage, branch and field.", check: [XALE_STUDY], reused: true },
+      {
+        part: "A login for your patients",
+        built: "Xale CRM: a student portal to follow each application. For ZAJEL, a courier in Dubai, we designed the customs portal and the app and supported their development.",
+        check: [XALE_STUDY, ZAJEL_STUDY],
+      },
+      { part: "Reminders as rules, with a run log", built: "Xale CRM: 26 automation actions, retried and logged in plain English.", check: [XALE_STUDY], reused: true },
+      {
+        part: "Ask Odanta, the AI assistant (an add-on)",
+        built: `${XALE_AI} Each answer shows what it looked up and the filters it used, so a number can be checked.`,
+        check: [{ label: "xale.in/ai-crm", href: "https://www.xale.in/ai-crm" }],
+        reused: true,
+      },
+      {
+        part: "Odanta Voice, the AI receptionist (an add-on)",
+        built: XALE_TELECALLER,
+        // xale.in's home page and our AI page, which links xale.in's own page on it: this content's test lets the
+        // voice agent's name appear only inside its approved lines, so neither a label nor an address carries it
+        check: [
+          { label: "xale.in", href: "https://www.xale.in" },
+          { label: "AI automation", href: "/services/ai-automation" },
+        ],
+        reused: true,
+      },
+    ],
+    newForYou: [
+      "Dental work itself: the tooth chart, treatment plans, and stock by batch and expiry date. We have no dental client.",
+      "A link to NABIDH, Malaffi, Riayati, NPHIES, eClaimLink or Shafafiya. We have connected to none yet.",
+      "Hosting inside the UAE or Saudi Arabia.",
+      "Arabic screens, and an Arabic voice.",
+      "An AI call that a rule starts. Xale's telecaller is a call a person starts on one student.",
+      "The running system. Odanta's design, screens and scope are ready, and the working system is built when a clinic orders it.",
+    ],
+    checks: [
+      {
+        text: "Open xale.in, then read the Xale case study, the ReelsBuddy case study and the ZAJEL case study. ReelsBuddy's ERP is private: its case study shows screens from the live system with the names blurred, and you cannot open the system itself.",
+        links: [{ label: "xale.in", href: "https://www.xale.in" }, XALE_STUDY, REELSBUDDY_STUDY, ZAJEL_STUDY],
+      },
+      {
+        text: "Open the 10 sample screens on this page. They show the design with a made-up clinic, not a system that runs.",
+        links: [{ label: "10 sample screens", href: "#screens" }],
+      },
+      {
+        text: "Ask for a 20-minute walk-through of the design before you pay anything.",
+        links: [{ label: "20-minute walk-through", href: "#next-steps" }],
+      },
+      { text: "Pay the second half only after your own team has tested your Odanta and approved it." },
+    ],
+  },
+
+  // Plan §5.5.5: the founder's needs, lightly edited; 1 to 9 are in Odanta Core, 10 and 11 are add-ons. SEO release 1
+  // (plan 4.1.3, the buyer's words as headings): three blocks carry `heading` (the H3 in the words buyers search),
+  // `anchor` (the block's id, linked from its coverage row) and `partOf` (its first line: part of the core, and what
+  // beside it is an add-on, as the coverage table has it). `module` stays the short label the tests and screens know
   needs: [
     {
       need: "Today's visits and appointments, in a calendar view",
       module: "Calendar and front desk",
+      heading: "Dental appointment software: calendar and front desk",
+      anchor: "appointments",
+      partOf: "Part of Odanta Core. Booking by WhatsApp is an add-on.",
       youGet: [
         "The day by chair or by dentist, the week and the month",
         "Colours by visit type, with the type in words",
@@ -242,6 +422,9 @@ export const proposal: Proposal = {
     {
       need: "Part payment collections and advances",
       module: "Billing",
+      heading: "Dental billing software: sittings, advances and dues",
+      anchor: "dental-billing",
+      partOf: "Part of Odanta Core. Online pay links are an add-on, and insurance claims are quoted.",
       youGet: [
         "Bills from completed work and medicines",
         "Part payments by cash, card, UPI or bank transfer",
@@ -275,6 +458,9 @@ export const proposal: Proposal = {
     {
       need: "Stock for medicines and materials",
       module: "Stock",
+      heading: "Dental inventory and stock",
+      anchor: "dental-inventory",
+      partOf: "Part of Odanta Core. Stock for a further branch comes with that branch, an add-on.",
       youGet: [
         "Batches and expiry dates; the first to expire is used first",
         "Low-stock alerts and purchase orders",
@@ -510,7 +696,8 @@ export const proposal: Proposal = {
     { time: "8:30 pm", what: "The owner gets the day's summary on WhatsApp: collected, still to collect, tomorrow's visits, open follow-ups." },
   ],
 
-  // Plan §5.5.10 and §3.3: 26 areas from the 31 modules; the feature ids sit in the comments, never on the page
+  // Plan §5.5.10 and §3.3: 26 areas from the 31 modules; the feature ids sit in the comments, never on the page. Three
+  // rows link the module block that carries the buyer's words (`anchor`, SEO release 1)
   coverage: {
     title: "Every area of a dental clinic",
     lead: "What Odanta covers, and what the core build includes.",
@@ -525,6 +712,7 @@ export const proposal: Proposal = {
       // FD-01 to 19
       {
         area: "Calendar and front desk",
+        anchor: "appointments",
         core: "Day, week and month; chairs and dentists; visiting days; drag to move; walk-ins and tokens; confirmations; a waitlist and freed slots; treatment not yet booked; every sitting booked at once; recalls; repeat visits; booking requests from the app and a booking link",
         addOn: "Booking by WhatsApp (WhatsApp booking assistant)",
         later: "Rooms and machines as resources; video consultations",
@@ -587,6 +775,7 @@ export const proposal: Proposal = {
       // BL-01 to 08, BL-10 to 12, BL-16 to 19
       {
         area: "Billing",
+        anchor: "dental-billing",
         core: "Bills, part payments, advances, still to receive by age, payment plans, receipts, refunds, tax per country, day close, write-offs, statements, a UPI QR on every bill, no charge above the displayed fee without a reason",
         addOn: "Pay links and gateways (online payments); Gulf claims (e-claims, quoted)",
         later: "Memberships; company billing",
@@ -600,6 +789,7 @@ export const proposal: Proposal = {
       // IN-01 to 07, IN-10 to 12
       {
         area: "Stock",
+        anchor: "dental-inventory",
         core: "Batches and expiry, low stock, purchase orders, kits per procedure, medicines sold with tax, implant stock, stock value",
         addOn: "Stock per branch (branches)",
         later: "Barcode scanning",
@@ -673,7 +863,8 @@ export const proposal: Proposal = {
   // links its guide only while that post is public (the template checks)
   markets: {
     title: "What changes by country",
-    lead: "We are in Calicut, Kerala. Gulf clinics work with us remotely, in their hours. Not legal or tax advice: your adviser and accountant confirm these before go-live.",
+    // SEO release 1 (plan 4.1.1 I): where we are, that no customer in these countries runs it, and whose reading this is
+    lead: "We are in Calicut, Kerala, with no office in the Gulf. No customer in any of these countries runs Odanta yet. This is our reading of each country's rules in October 2026, not legal or tax advice. Your adviser and accountant confirm them before go-live.",
     rows: [
       {
         country: "India",
@@ -800,7 +991,7 @@ export const proposal: Proposal = {
     ],
   },
 
-  // Plan §5.5.14
+  // Plan §5.5.14; the other three designs since SEO release 1 (plan 4.1.6: this page linked only SafarDesk)
   otherSoftware: {
     title: "We can build other software too",
     body: "Based on your needs, we can build other software for your clinic or group: a website with online booking, a CRM for enquiries, an app, HR and payroll, or an ERP for a hospital group.",
@@ -810,6 +1001,8 @@ export const proposal: Proposal = {
       { label: "ERP development", href: "/services/erp-development" },
       { label: "App development", href: "/services/app-development" },
       { label: "AI automation", href: "/services/ai-automation" },
+      { label: "Tailora, our proposal for pet care businesses", href: "/proposals/pet-care-management-software" },
+      { label: "Lintora, our proposal for construction companies", href: "/proposals/construction-erp-software" },
       { label: "SafarDesk, our proposal for a school transport company in Kuwait", href: "/proposals/school-transport-management-system-kuwait" },
     ],
   },
@@ -1059,9 +1252,18 @@ export const proposal: Proposal = {
       q: "How long does it take, and what support follows?",
       a: "Odanta goes live within 6 weeks, with a first working draft in about 7 to 10 days. After that, care covers hosting, backups, security updates and fixes. Reach us on WhatsApp, by phone or by email, Monday to Saturday, 9:30 am to 6:30 pm India time (8:00 am to 5:00 pm in the UAE and Oman; 7:00 am to 4:00 pm in Qatar, Kuwait, Saudi Arabia and Bahrain). Sunday is a working day in Kuwait, Qatar, Saudi Arabia, Oman and Bahrain but not one of our support days, so a Gulf quote says how an outage on a Sunday is handled.",
     },
+    // SEO release 1 (plan section 6; 4.1.1 M): the one neutral choosing question, which carries the buyer's phrase
+    // (tracker row K251) and ranks nobody. Its India facts are this design's own: the bill lines and the fee list
+    {
+      q: "How do you choose the best dental software for a clinic in India?",
+      a: "Start from how your clinic works, not from a list. Check five things with any seller, us included. Bills: the GST lines your accountant sets, a UPI QR, and in Kerala the fee list in Malayalam and English. Dentists: whether a visiting dentist's share is worked out for you. Treatment: sittings, advances and part payments on one ledger. Patients: the languages they read. Money: what five years cost, and whether your data leaves with you. If you run one branch with one to five chairs and simple billing, a monthly plan is the better buy.",
+      link: { label: "Who Odanta is the right choice for", href: "#fit" },
+    },
+    // SEO release 1 (plan 4.1.1 E): one line and a link; the section says it in full
     {
       q: "Why trust a team with no dental client yet?",
-      a: "Check our work first: Xale CRM and its AI, the ERP that runs ReelsBuddy, and the customs portal and app we designed for ZAJEL. Then see the first draft of your own Odanta within 7 to 10 days, and pay the second half only after your team has tested it and approved it.",
+      a: "Judge us on software our own team has built and that runs today, and on what we say would be new for us in your build.",
+      link: { label: "Who builds it: built before, and new for you", href: "#builder" },
     },
     {
       q: "Can we change things later?",
@@ -1077,9 +1279,17 @@ export const proposal: Proposal = {
     "See the first draft within 7 to 10 days.",
   ],
 
+  // SEO release 1 (plan 4.1.1 L): the step before payment, printed as step 2, and the second call to action there.
+  // The design only, on a call or at our office (PS20's default)
+  walkthrough: {
+    step: "See the design on a 20-minute call, or at our office in HiLITE Business Park.",
+    cta: { label: "Ask for a walk-through", href: whatsappHref("a 20-minute walk-through of Odanta (the dental clinic software proposal)") },
+  },
+
   pdf: { href: `/proposals/${SLUG}.pdf`, label: "Download the proposal (PDF)" },
 
-  // Plan §5.5.23 (screen only): the four wave A posts by their titles
+  // Plan §5.5.23 (screen only): the four wave A posts by their titles (DN7's since its retitle of 12 Oct 2026), and
+  // the other three designs
   related: [
     { label: "Custom software development", href: "/services/custom-software-development" },
     { label: "CRM development", href: "/services/crm-development" },
@@ -1089,8 +1299,10 @@ export const proposal: Proposal = {
     { label: "Pricing", href: "/pricing" },
     { label: "Dental Clinic Software in Kerala: Kochi to Calicut", href: "/blog/dental-clinic-software-kerala" },
     { label: "Dental Software in Dubai and the UAE: What It Must Do", href: "/blog/dental-software-dubai-uae" },
-    { label: "Custom Dental Software or a Monthly Plan? How to Decide", href: "/blog/custom-vs-monthly-dental-software" },
+    DECISION_POST,
     { label: "Dental Software Cost in India (2026): Plans and Custom", href: "/blog/dental-software-cost-india" },
+    { label: "Tailora, our proposal for pet care businesses", href: "/proposals/pet-care-management-software" },
+    { label: "Lintora, our proposal for construction companies", href: "/proposals/construction-erp-software" },
     { label: "SafarDesk, our proposal for a school transport company in Kuwait", href: "/proposals/school-transport-management-system-kuwait" },
     { label: "Xale CRM case study", href: "/case-studies/xale" },
     { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" },

@@ -12,7 +12,8 @@
  * dental kit (./kit.tsx: its screens, CSS modules and the Outfit font)
  * loads here alone, and SafarDesk's kit stays on SafarDesk's page.
  *
- * SEO: the content's title (" | Marketlube" fits: 54), meta and canonical
+ * SEO: the content's title (absolute since SEO release 1, 12 Oct 2026: 48
+ * characters, so " | Marketlube" would pass 60), meta and canonical
  * through buildMetadata (proposalMetadata); its share card is
  * ./opengraph-image.tsx (the path is in seo.ts SEGMENT_OG). In the
  * "proposals" sitemap from the registry (src/lib/indexable.ts); its tour in

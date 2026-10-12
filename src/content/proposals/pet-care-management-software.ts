@@ -51,6 +51,28 @@
  *   The cover card and the price block say "Next price review" for the
  *   9 January 2027 date (the shared template's default, "Prices reviewed",
  *   reads as a day that has passed).
+ * - SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/
+ *   plan.md 4.1.1 A to M, 4.1.2, 4.1.3 and 4.2): the title, H1 and
+ *   description are the plan's exact text (59 and 152 characters), phrase
+ *   first and name last. "pet care management software" is printed four
+ *   times and no more: the title, the H1, the first paragraph of "In short"
+ *   and the H2 over the module blocks. Four module blocks carry the buyer's
+ *   words as their H3, each with an anchor the coverage table links
+ *   (#veterinary-clinic, #pet-grooming, #boarding-kennel, #pet-shop-billing).
+ *   The page is NOT re-aimed at "veterinary": that waits for the Planner run
+ *   (plan 4.1.4, PS24); the word is in one H3 and in the FAQ's one choosing
+ *   question (the tracker's "best veterinary software in india", K240).
+ *   Section D (`fit`): every number is the sample's own (data.ts) or
+ *   prices.ts; no vendor is named and no vendor price is printed, because
+ *   every pet care vendor fact on file is a search extract. Section E
+ *   (`builder`) takes the place of the "Who builds it" paragraph in "In
+ *   short" and of the FAQ's long trust answer: Xale and ReelsBuddy's ERP in
+ *   their case studies' published words, ReelsBuddy's dashboard counts dated
+ *   28 September 2026, never ZAJEL (this page has no ZAJEL card). The two AI
+ *   rows are the approved sentences Odanta's page prints too (`reused`).
+ *   Nothing that waits on the founder is printed: no line on what protects
+ *   the advance (PS15), no price-gap answer (PS19), no Gulf year-one totals
+ *   (release 2), and the walk-through shows the design only (PS20).
  */
 import { REVIEW_ON, getPrice, type Currency, type PriceId } from "@/content/prices";
 import { figureIn, fromIn, inrCode, marketsLine } from "@/lib/price";
@@ -120,6 +142,21 @@ const XALE_TELECALLER =
 /** Xale AI in xale.in's words (AG-P1) */
 const XALE_AI = "Xale AI, the assistant inside Xale CRM, answers by chat or on a live voice call, as xale.in describes it.";
 
+/**
+ * Where a buyer can check what section E says our team built, labelled as Odanta's page labels them: the two case
+ * studies, the ERP page (whose words the invoicing line is), xale.in's page on its assistant, and, for the voice
+ * agent, xale.in's home page and our AI page, which quotes xale.in on it and links xale.in's own page for it (that
+ * page's address holds a word this file prints only inside the approved sentences, so the address is not written here)
+ */
+const CHECK = {
+  xale: { label: "Xale case study", href: "/case-studies/xale" },
+  reelsbuddy: { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" },
+  erpPage: { label: "ERP development", href: "/services/erp-development" },
+  xaleAi: { label: "xale.in/ai-crm", href: "https://www.xale.in/ai-crm" },
+  xaleHome: { label: "xale.in", href: "https://www.xale.in" },
+  aiPage: { label: "AI automation", href: "/services/ai-automation" },
+} as const;
+
 /** The posts the country table and the related links name (each linked only while its post is public; the template checks) */
 const POSTS = {
   kerala: { label: "Pet Dog Licence in Kerala: Steps on K-SMART", href: "/blog/pet-dog-licence-kerala" },
@@ -132,9 +169,9 @@ export const proposal: Proposal = {
   kind: "open",
   slug: SLUG,
   productName: "Tailora",
-  title: "Tailora: Pet Care Management Software for Vets and Groomers",
-  metaDescription: `Tailora, pet care software from ${fromIn("pets-core", "INR")} for vet clinics, groomers, boarding and pet shops: bookings, vaccine reminders, billing, stock and AI add-ons.`,
-  h1: "Tailora: pet care management software, built for your business",
+  title: "Pet Care Management Software for Vets and Groomers: Tailora",
+  metaDescription: `Tailora, pet care software we build to order, from ${fromIn("pets-core", "INR")}: one pet record and one bill across clinic, grooming, boarding and shop. Not in use yet.`,
+  h1: "Pet care management software for vet clinics, groomers, boarding and pet shops: Tailora",
   subtitle:
     "Bookings, pet records, vaccines, grooming, boarding stays, bills, stock and a pet parent app, with reminders and an AI assistant and receptionist, for India and the Gulf",
   kicker: "Proposal · Custom pet care business software",
@@ -168,7 +205,7 @@ export const proposal: Proposal = {
   },
 
   headings: {
-    needs: "What a pet business needs, and where Tailora does it",
+    needs: "What pet care management software has to do, and where Tailora does it",
     needsLead: "The jobs a vet clinic, a grooming salon, a boarding centre and a pet shop do every day, and the part of Tailora that does each one.",
     needLabel: "The job",
     faqs: "Questions pet business owners ask",
@@ -200,12 +237,134 @@ export const proposal: Proposal = {
   ],
 
   summary: [
-    "Tailora is one system for a pet business: vet visits and records, vaccines, grooming, boarding and daycare, bills, stock and the shop counter, a pet parent app, and reminders that run as rules. An AI assistant and an AI phone receptionist can be added. We build it for your business from a ready design. No pet business runs it yet: the design, the screens and the price are ready.",
+    "Tailora is pet care management software, one system for the whole business: vet visits and records, vaccines, grooming, boarding and daycare, bills, stock and the shop counter, a pet parent app, and reminders that run as rules. An AI assistant and an AI phone receptionist can be added. We build it for your business from a ready design. No pet business runs it yet: the design, the screens and the price are ready.",
     `Price: Tailora Core starts at ${fromIn("pets-core", "INR")} for an Indian business, three months of hosting included, and at ${orList(gulfParts("pets-core"))} in the Gulf. A draft you can click through arrives in about 7 to 10 days; the whole build is live inside 6 weeks. After the third month, hosting and care start at ${fromIn("pets-care", "INR")}. Half up front, half after your own staff have tested it.`,
-    "Who builds it: the people behind Marketlube made Xale CRM and the ERP ReelsBuddy runs on (ReelsBuddy is a Marketlube company). Both are further down the page, with Xale's AI described the way xale.in describes it.",
-    "We are a growth partner in Calicut, Kerala. Pet businesses in Kozhikode, Kochi and across Kerala can meet us. Gulf businesses work with us online, in their own hours.",
+    // "Who builds it" is section E now (`builder`), straight under section D. The hours are site.ts's ("Mo-Sa 09:30-18:30" IST)
+    "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time. Pet businesses in Kozhikode, Kochi and across Kerala can meet us.",
   ],
 
+  // The jump row under "At a glance" (plan 4.1.1 F): the same five links on every open proposal
+  jump: [
+    { label: "Who it is for", id: "fit" },
+    { label: "Features", id: "needs" },
+    { label: "Screens", id: "screens" },
+    { label: "Price", id: "price" },
+    { label: "Who builds it", id: "builder" },
+  ],
+
+  // Section D (plan 4.1.1 D, 4.2.1). Every number is the sample's own (src/components/proposals/pets/data.ts: VET_TODAY,
+  // BOARDING_TODAY, DAYCARE_TODAY, SHIFT, DUE_THIS_WEEK, OPEN_BILLS, SIMBA_BILL; the 32 starter rules) or prices.ts.
+  // No vendor is named and no vendor price printed: every pet care vendor fact on file is a search extract (strengths.md
+  // 3.3), so there are no dated counts of ours yet either. The decision post (P5) is not written, so `other` has no link
+  fit: {
+    points: [
+      {
+        title: "A business with more than one service",
+        body: "A clinic that also has a salon, kennels or a shop keeps one record for each pet and sends one bill. On the sample day, 14 vet visits, 9 grooms, 16 boarding pets and 11 daycare dogs sit on the same records, and one sample bill carries a surgery and a cone collar from the shop.",
+        screens: ["pet-profile", "money"],
+      },
+      {
+        title: "A clinic with several vets, or a salon with several groomers",
+        body: `Tailora Core starts from ${fromIn("pets-core", "INR")} for one branch, however many vets, groomers, rooms and kennels it has. There is no fee per vet and no fee per login. The sample centre, with 10 staff and room for 20 boarding pets, is one branch.`,
+        screens: ["today"],
+      },
+      {
+        title: "A salon, kennels or daycare where pets mix",
+        body: "Tailora shows any overdue vaccine at booking and at check-in, and every pet's due and overdue doses sit in one grid. In the sample week, 17 vaccines fall due and 6 are overdue. Your own vets decide which vaccines count.",
+        screens: ["today", "consultation"],
+      },
+      {
+        title: "A business whose pet parents use WhatsApp, in English or Malayalam",
+        body: "Reminders are rules you can read: 32 starter rules, each with a run log, consent, quiet hours and a weekly limit. The pet parent app opens from a WhatsApp link, in English or Malayalam, with no app store needed.",
+        screens: ["automations", "parent-app"],
+      },
+      {
+        title: "A business that takes deposits and part payments",
+        body: "A boarding stay takes a deposit at booking and the rest at check-out, and a surgery can be paid in parts. Every bill prints a UPI QR with the amount. The sample shows 23 open bills, sorted by how old each one is.",
+        screens: ["money"],
+      },
+    ],
+    other: {
+      title: "When a monthly plan is the better buy",
+      body: [
+        "A business with one service, a salon only or a shop only, is well served by one app on a monthly plan. You pay by the month, and you do not pay for the joins between services that Tailora is built around.",
+        "Tailora makes sense once a second service shares the same pets and the same bill. We print no other seller's price here, because we have not yet read each one on the seller's own page.",
+      ],
+    },
+  },
+
+  // Section E (plan 4.1.1 E, 4.2.2; strengths.md 2.1 and 3.3). Left: the parts of Tailora our team has built once, in
+  // the published words of the two case studies (ReelsBuddy's counts are its dashboard's, read 28 Sep 2026) and of
+  // xale.in (AG-P1; AG-P14 with AG-P15). A row whose words Odanta's page prints too is `reused` (the accounts line, the
+  // automation line and the two AI lines). The lead says whose software this is, as the consent register words it: Xale
+  // "built by the team behind Marketlube", ReelsBuddy "a Marketlube company" (the "Who builds it" paragraph that
+  // "In short" carried until this release said the same). Right: what we have never built. No ZAJEL line (this page
+  // has no ZAJEL card). Nothing on what protects the advance until PS15 is answered
+  builder: {
+    lead: "No pet business is our client, and Tailora is not built yet. What our team has built is other software: Xale CRM, made by Xale Private Limited and built by the team behind Marketlube, and the ERP that ReelsBuddy, a Marketlube company, runs on.",
+    builtBefore: [
+      {
+        part: "Today's follow-ups, a list for each role",
+        built: "Xale CRM: each staff role has its own follow-ups. ReelsBuddy's ERP: leads and sales, with 5,408 leads handled on its dashboard on 28 September 2026.",
+        check: [CHECK.xale, CHECK.reelsbuddy],
+      },
+      {
+        part: "The grooming board, step by step",
+        built: "ReelsBuddy's ERP: the production board, where every sold video is a card that moves across stages. It held 423 cards on 28 September 2026.",
+        check: [CHECK.reelsbuddy],
+      },
+      {
+        part: "Bills, money and accounts",
+        built: "ReelsBuddy's ERP: accounts and auditing. The invoicing we have built so far runs in India.",
+        check: [CHECK.reelsbuddy, CHECK.erpPage],
+        reused: true,
+      },
+      {
+        part: "A login for each role",
+        built: "Xale CRM: five-level access per stage, branch and field. ReelsBuddy's ERP: staff roles and daily attendance.",
+        check: [CHECK.xale, CHECK.reelsbuddy],
+      },
+      {
+        part: "Reminders as rules, each with a run log",
+        built: "Xale CRM: 26 automation actions, retried and logged in plain English.",
+        check: [CHECK.xale],
+        reused: true,
+      },
+      {
+        part: "The pet parent app",
+        built: "Xale CRM: a student portal to follow each application. ReelsBuddy's ERP: one web app made for phones, which installs like an app.",
+        check: [CHECK.xale, CHECK.reelsbuddy],
+      },
+      { part: "Ask Tailora, the AI assistant (an add-on)", built: XALE_AI, check: [CHECK.xaleAi], reused: true },
+      { part: "Tailora Voice, the AI receptionist (an add-on)", built: XALE_TELECALLER, check: [CHECK.xaleHome, CHECK.aiPage], reused: true },
+    ],
+    newForYou: [
+      "Tailora itself. Its base is not built yet: what exists is the design, the sample screens, the scope and the price.",
+      "Every pet care part: visit notes and the vaccine grid, the grooming board, the kennel map, the shop counter and stock by batch.",
+      "A link to a lab machine. It is quoted for your machine's make and model.",
+      "Arabic screens, and an Arabic voice.",
+      "Hosting inside the UAE, Saudi Arabia or another Gulf country.",
+      "An AI phone call that a rule starts. Xale's telecaller is a call a person starts with one student.",
+    ],
+    checks: [
+      {
+        text: "Open xale.in, then read the Xale case study and the ReelsBuddy case study. ReelsBuddy's ERP is private: its case study shows screens from the live system with names blurred, and the system itself is not open to visitors.",
+        links: [CHECK.xaleHome, CHECK.xale, CHECK.reelsbuddy],
+      },
+      {
+        text: "Click through the sample screens on this page. They are a design with made-up data, not a running system.",
+        links: [{ label: "sample screens", href: "#screens" }],
+      },
+      {
+        text: "Ask for a 20-minute walk-through of the design, on a call or at our office, before you pay anything.",
+        links: [{ label: "a 20-minute walk-through", href: "#next-steps" }],
+      },
+      { text: "Pay the second half only after your own staff have tested your system and approved it." },
+    ],
+  },
+
+  // SEO release 1 (plan 4.1.3): four blocks carry the buyer's search words as their H3 (`heading`), with an anchor the
+  // coverage table links and a first line that says the block is part of Tailora Core. `module` stays the short label
   needs: [
     {
       need: "See the whole day at once: vet visits, grooms, boarding and money",
@@ -243,6 +402,9 @@ export const proposal: Proposal = {
     {
       need: "Write visit notes, plans and prescriptions",
       module: "Clinical",
+      heading: "Veterinary clinic software: visits, vaccines and prescriptions",
+      anchor: "veterinary-clinic",
+      partOf: "Part of Tailora Core, however many vets you have.",
       youGet: [
         "Visit notes in four parts (what the parent says, what the vet finds, the vet's assessment, the plan) with vitals",
         "Treatment plans with an estimate the parent approves",
@@ -254,6 +416,9 @@ export const proposal: Proposal = {
     {
       need: "Run the grooming salon",
       module: "Grooming",
+      heading: "Pet grooming software: the board from booked to picked up",
+      anchor: "pet-grooming",
+      partOf: "Part of Tailora Core, however many groomers you have.",
       youGet: [
         "A board from booked to picked up: checked in, bath, dry, style, ready",
         "A groomer for each pet, with each groomer's day",
@@ -265,6 +430,9 @@ export const proposal: Proposal = {
     {
       need: "Run boarding and daycare",
       module: "Boarding and daycare",
+      heading: "Pet boarding and kennel software",
+      anchor: "boarding-kennel",
+      partOf: "Part of Tailora Core, however many kennels you have.",
       youGet: [
         "A kennel map: who is where, who leaves today, who arrives",
         "Check-in with a vaccine check, belongings and the pickup person",
@@ -287,6 +455,9 @@ export const proposal: Proposal = {
     {
       need: "Keep medicines, vaccines and shop stock right",
       module: "Stock and shop",
+      heading: "Pet shop billing and stock",
+      anchor: "pet-shop-billing",
+      partOf: "Part of Tailora Core. A shop sale goes on the same bill as a visit, a groom or a stay.",
       youGet: [
         "Batches and expiry dates; the oldest batch is used first",
         "A shop counter that adds the sale to the pet's record",
@@ -551,18 +722,21 @@ export const proposal: Proposal = {
       },
       {
         area: "Clinical",
+        anchor: "veterinary-clinic",
         core: "Visit notes with templates and vitals; the vet's assessment typed by the vet; plans and estimates the parent approves; charges flow to the bill; prescriptions with an allergy check and dispensing from stock; lab and X-ray files; surgery, anaesthesia and ward sheets; consent forms; the vaccine grid; vaccine certificates; discharge notes in English or Malayalam; referral letters",
         addOn: "Voice notes drafted for the vet to check and sign; a form the parent fills before the visit",
         later: "Video consult notes, pet travel paperwork",
       },
       {
         area: "Grooming",
+        anchor: "pet-grooming",
         core: "The board, prices by size and coat, add-ons, packages, before and after photos, groom notes, a vaccine check at booking, groomer commissions and workload, a skin or ear concern sent to the vet in one tap",
         addOn: "A grooming report card",
         later: "Tips, grooming van jobs",
       },
       {
         area: "Boarding and daycare",
+        anchor: "boarding-kennel",
         core: "The kennel map, stays, deposits, check-in and check-out, feeding and medicine logs, daily report cards, daycare passes and attendance, kennel moves, kennel cards, extras during a stay, an incident log",
         addOn: "Festival and holiday pricing",
         later: "Live camera links, training sessions",
@@ -575,6 +749,7 @@ export const proposal: Proposal = {
       },
       {
         area: "Stock and shop",
+        anchor: "pet-shop-billing",
         core: "Medicines, vaccines, food and accessories; batches and expiry; low stock; purchase orders and suppliers; a barcode counter with a UPI QR; sales on the pet's record; stock counts; food reorder reminders",
         addOn: "Stock taken off for each service (shampoo per groom); transfers between branches",
         later: "A controlled medicines register, online orders from the app",
@@ -623,7 +798,8 @@ export const proposal: Proposal = {
   // rules.md §0 to §6 (seen 11 Oct 2026 as search extracts of official pages, unless the comment says otherwise)
   markets: {
     title: "What changes by country",
-    lead: "We are in Calicut, Kerala. Gulf businesses work with us online, in their own hours. This is our reading of each country's rules in October 2026, not legal or tax advice: your adviser and accountant confirm it before go-live.",
+    // plan 4.1.1 I, word for word: where we are, that no customer in these countries runs it, and whose reading this is
+    lead: "We are in Calicut, Kerala, with no office in the Gulf. No customer in any of these countries runs Tailora yet. This is our reading of each country's rules in October 2026, not legal or tax advice.",
     rows: [
       {
         country: "India",
@@ -748,6 +924,7 @@ export const proposal: Proposal = {
       { label: "CRM development", href: "/services/crm-development" },
       { label: "AI automation", href: "/services/ai-automation" },
       { label: "Odanta, our proposal for dental clinics", href: "/proposals/dental-clinic-management-software" },
+      { label: "Lintora, our proposal for construction companies", href: "/proposals/construction-erp-software" },
       { label: "SafarDesk, our proposal for a school transport company in Kuwait", href: "/proposals/school-transport-management-system-kuwait" },
     ],
   },
@@ -966,9 +1143,24 @@ export const proposal: Proposal = {
       q: "Who owns the data and the code?",
       a: "The business does. Any record can be downloaded as a spreadsheet whenever you like, and the source code is yours to ask for once the last payment is made.",
     },
+    // plan 4.1.1 G: support hours as site.ts has them ("Mo-Sa 09:30-18:30" IST; the UAE and Oman are 1.5 hours behind
+    // India, the other four Gulf states 2.5), and the Sunday gap said plainly, as Odanta's page says it
+    {
+      q: "When can we reach you after go-live?",
+      a: "On WhatsApp, by phone or by email, Monday to Saturday, 9:30 am to 6:30 pm India time. That is 8:00 am to 5:00 pm in the UAE and Oman, and 7:00 am to 4:00 pm in Saudi Arabia, Qatar, Kuwait and Bahrain. Sunday is a working day in the Gulf outside the UAE, and it is not one of our support days, so a Gulf quote says how a fault on a Sunday is handled.",
+    },
+    // plan 4.1.1 M and section 6: the one neutral choosing question (the tracker's K240 phrase). It ranks nobody, and
+    // its answer is a checklist that ends where section D ends: when one app on a monthly plan is the better buy
+    {
+      q: "How do you choose the best veterinary software in India for a clinic that also grooms and boards?",
+      a: "Ask the same five things of any system, ours included. Does one pet have one record across the clinic, the salon and the kennels? Is the price per vet, per branch or per business? Does it show overdue vaccines before a groom or a stay? Can it bill by UPI and send reminders from your own WhatsApp number? Can you take your data out whenever you want? If you run one service only, one app on a monthly plan will serve you well.",
+      link: { label: "Who Tailora is the right choice for", href: "#fit" },
+    },
+    // plan 4.1.1 E: one line, and a link to section E, which says it in full
     {
       q: "Why trust a team with no pet business client yet?",
-      a: "Judge us on what is already running: Xale CRM with its AI, and the ERP behind ReelsBuddy. Then use your own draft for a week or so; the second half is due only once your staff are happy with it.",
+      a: "Judge us on software our team has already built and runs, and on your own first draft, which you try before the second half is due.",
+      link: { label: "Who builds it: built before, and new for you", href: "#builder" },
     },
   ],
 
@@ -978,6 +1170,13 @@ export const proposal: Proposal = {
     "Join a kick-off call: your price list, roles, kennels and reminders.",
     "Try the first draft within 7 to 10 days.",
   ],
+
+  // The step before payment (plan 4.1.1 L): the template prints it as step 2 and its button beside "Start this project".
+  // It shows the design only, on a call or at our office (PS20's default)
+  walkthrough: {
+    step: "See the design on a 20-minute call, or at our office in HiLITE Business Park.",
+    cta: { label: "Ask for a walk-through", href: whatsappHref("a 20-minute walk-through of Tailora (the pet care software proposal)") },
+  },
 
   pdf: { href: `/proposals/${SLUG}.pdf`, label: "Download the proposal (PDF)" },
 
@@ -992,6 +1191,7 @@ export const proposal: Proposal = {
     POSTS.vaccines,
     POSTS.grooming,
     { label: "Odanta, our proposal for dental clinics", href: "/proposals/dental-clinic-management-software" },
+    { label: "Lintora, our proposal for construction companies", href: "/proposals/construction-erp-software" },
     { label: "SafarDesk, our proposal for a school transport company in Kuwait", href: "/proposals/school-transport-management-system-kuwait" },
     { label: "Xale CRM case study", href: "/case-studies/xale" },
     { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" },

@@ -1,7 +1,8 @@
 ---
-title: "Custom Dental Software or a Monthly Plan? How to Decide"
+title: "Monthly Plan or Custom Dental Software? How to Decide"
 description: "Custom dental software or a monthly plan? A five-year cost model at 1, 3 and 5 chairs, what you own, and when a monthly plan is the better buy for your clinic."
 date: "2026-10-11" # DN7, with the Odanta proposal (docs/research/dental-2026-10-11/plan.md §7.3); every vendor price re-read on 11 Oct 2026
+updated: "2026-10-12" # RELEASE_DAY (SEO release 1; docs/research/product-seo-pages-2026-10-11/plan.md 4.1.2): retitled, 53 characters, so the comparison leads and "custom dental software" has one owner, Odanta's page
 category: "software-erp-and-apps"
 tags: ["dental", "clinic-software", "custom-software", "saas", "pricing"]
 keyword: "custom vs off the shelf dental software"
@@ -151,3 +152,7 @@ Ask a custom builder, us included:
 [See Odanta's design, sample screens and prices](/proposals/dental-clinic-management-software).
 
 No clinic runs Odanta yet; this guide is written by the team that would build it.
+
+## Changelog
+
+- 2026-10-12: Retitled from "Custom Dental Software or a Monthly Plan? How to Decide" to "Monthly Plan or Custom Dental Software? How to Decide", so the title leads with the comparison this guide makes. No figure or advice in the guide changed.

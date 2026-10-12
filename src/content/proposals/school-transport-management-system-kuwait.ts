@@ -51,9 +51,12 @@ export const proposal: Proposal = {
   title: "School Transport Management System, Kuwait: Proposal",
   metaDescription:
     "A school transport management system for Kuwait: students, fees, trips, drivers, payroll and accounts in one app, by the team behind Xale CRM. See the price.",
-  h1: "Student and Driver Management Platform",
-  subtitle: "A transport management system for a student transport company in Kuwait",
-  kicker: "Proposal · School transport management system",
+  // SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/plan.md 4.1.2, PP4): the H1 carries the
+  // product's name and its phrase in one line. The old H1, "Student and Driver Management Platform", moved to the small
+  // line above it, and the old second line is now part of the H1, so there is none. Nothing else on this page changed
+  h1: "SafarDesk: a school transport management system for a student transport company in Kuwait",
+  subtitle: "",
+  kicker: "Proposal · Student and Driver Management Platform",
   preparedFor: "A student transport company in Kuwait (about 60 vehicles, 60 staff and 700 students)",
   preparedBy: "Althameem Ali, co-founder, Marketlube",
   date: "10 October 2026",

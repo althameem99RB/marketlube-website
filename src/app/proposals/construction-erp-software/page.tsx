@@ -12,8 +12,9 @@
  * screens and CSS modules) loads here alone, and no other proposal's kit
  * loads here.
  *
- * SEO: the content's title (54 characters, so an absolute title: the suffix
- * would pass 60), meta and canonical through buildMetadata
+ * SEO: the content's title (57 characters since SEO release 1, 12 Oct 2026,
+ * so an absolute title: the suffix would pass 60), meta and canonical through
+ * buildMetadata
  * (proposalMetadata); its share card is ./opengraph-image.tsx. In the
  * "proposals" sitemap from the registry (src/lib/indexable.ts); its tour in
  * the video sitemap once the lead adds the film. Hourly: a post the page

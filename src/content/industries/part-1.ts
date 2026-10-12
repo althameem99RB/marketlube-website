@@ -157,7 +157,9 @@ export const industriesPart1: Industry[] = [
     // 8 Oct 2026: an oil and gas training institute (Drillshore Academy) and our first tuition client
     // (Zealous Learning) join the academies FAQ (their case studies, push 21).
     // 7 Oct 2026: the academy rewrite above (title, H1, capsule, the fifth challenge, two FAQs, video production)
-    updated: "2026-10-09", // RELEASE_DAY
+    // RELEASE_DAY (push 23, 9 Oct 2026)
+    // RELEASE_DAY (SEO release 1, 12 Oct 2026): the CRM step's sentence to SafarDesk, the school transport design
+    updated: "2026-10-12",
     challenges: [
       { title: "Admissions happen in narrow windows", body: "Plus-two, NEET and KEAM results land between May and July, and study-abroad demand bunches months ahead of the September and January intakes. Miss the window and a year of leads goes to whoever was already running." },
       { title: "Two buyers, one decision", body: "The student scrolls Reels. The parent, often working in the Gulf, pays the fee and asks about results, hostels and refunds. Creative that speaks to only one of them stalls at the counselling desk." },
@@ -172,7 +174,9 @@ export const industriesPart1: Industry[] = [
     solutions: [
       { title: "Result-timed admission campaigns", body: "Meta and Google campaigns that start before results day, with separate audiences for students, Kerala parents and Gulf parents, and forms that ask course, year and budget.", service: "performance-marketing" },
       { title: "Webinar and seminar funnels", body: "Free counselling webinars and city seminars in Calicut, Kochi and Thrissur, plus Gulf sessions for NRI families. They turn cold audiences into booked counselling slots.", service: "performance-marketing" },
-      { title: "Counselling CRM", body: "Every enquiry lands in Xale, the CRM built by the team behind Marketlube, or in the CRM you already run: handed to a counsellor at the right centre, followed up on WhatsApp and calls, and tracked from enquiry to fee paid, so no lead is forgotten.", service: "crm-development" },
+      // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6): one sentence to SafarDesk, the school
+      // transport design. A quote for one buyer, never past work
+      { title: "Counselling CRM", body: "Every enquiry lands in Xale, the CRM built by the team behind Marketlube, or in the CRM you already run: handed to a counsellor at the right centre, followed up on WhatsApp and calls, and tracked from enquiry to fee paid, so no lead is forgotten. Need software, not marketing? See SafarDesk, a school transport system we designed and priced for a transport company in Kuwait.", service: "crm-development", link: { text: "SafarDesk, a school transport system we designed and priced", href: "/proposals/school-transport-management-system-kuwait" } },
       { title: "Faculty-led reels", body: "Teachers and counsellors explain exam patterns, visa steps and OET scores in 45 seconds, in Malayalam and English. Video like this builds trust before the first call.", service: "social-media-marketing" },
       { title: "Search for course and country", body: "Pages that answer 'study in Germany from Kerala', 'OET coaching Calicut' or 'NEET repeat batch fees', keeping enquiries coming between paid campaigns.", service: "seo" },
       { title: "Admission-ready websites", body: "Course pages with fees, batch dates and an application flow that works on a parent's phone in Riyadh, plus a landing page for each course or batch that says what its ad promised, tracked from first visit to fee paid.", service: "web-development" },

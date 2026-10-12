@@ -41,6 +41,7 @@ import { MotionControl } from "@/components/work-slider/MotionGroup";
 import { FRESH_DAYS, daysBetween, freshLead, serviceSlides, siteProps, sites, slides, toClient, today, type WorkSlide } from "@/lib/work-slides";
 import { Segmented } from "@/components/ui/Segmented";
 import { services } from "@/content/services";
+import { proposalHubIndexable } from "@/content/proposals";
 import { serviceIndexable } from "@/lib/gates";
 import { pillars, type PillarKey } from "@/content/site";
 import type { ServiceSlug } from "@/content/types";
@@ -244,6 +245,15 @@ export function ServicesBento() {
                   </div>
                   <div className={s.caption}>
                     <p className={s.pillarBlurb}>{pillars[b.key].blurb}</p>
+                    {/* SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6): one line where the
+                        software services are listed, to the designs we have scoped and priced (only while that page
+                        is indexable: PRACTICES 5.2) */}
+                    {b.key === "build" && proposalHubIndexable() && (
+                      <Link href="/proposals" className={cn(s.allLink, "mt-1")}>
+                        Software we build
+                        <ArrowRight aria-hidden strokeWidth={1.75} />
+                      </Link>
+                    )}
                   </div>
                 </div>
 

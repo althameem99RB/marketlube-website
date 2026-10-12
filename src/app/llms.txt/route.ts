@@ -35,7 +35,7 @@ import { realProjects } from "@/content/projects/real";
 import { caseStudies } from "@/content/case-studies";
 import { brandStudies, brandStudyPath } from "@/content/brand-studies";
 import { realStores } from "@/content/showcase/ecommerce";
-import { proposalPath, proposals } from "@/content/proposals";
+import { proposalListName, proposalPath, proposals } from "@/content/proposals";
 import { getAllPosts } from "@/lib/blog";
 import { indexableUrls } from "@/lib/indexable";
 import { SITE_URL } from "@/lib/seo";
@@ -157,7 +157,14 @@ export function GET() {
   // each proposal while its page is indexable: what it is, for whom, and its price as the page prints it
   const proposalLines = [
     ...(ok("/proposals")
-      ? [link("Proposals", "/proposals", "Software proposals with the scope, sample screens, timeline and price. Buyers are never named.")]
+      ? [
+          // the hub as it reads since SEO release 1: the designs we build to order, none of them running yet
+          link(
+            "Software we design and build",
+            "/proposals",
+            `${countWord(proposals.length)} ready software designs, each with its sample screens, scope and price, built to order. No customer runs any of them yet, and buyers are never named.`.replace(/^./, (c) => c.toUpperCase()),
+          ),
+        ]
       : []),
     ...proposals
       .filter((p) => ok(proposalPath(p.slug)))
@@ -165,7 +172,7 @@ export function GET() {
         p.kind === "open"
           ? [
               link(
-                p.h1.startsWith(`${p.productName}:`) ? p.h1 : `${p.productName}: ${p.h1}`,
+                proposalListName(p),
                 proposalPath(p.slug),
                 // a ready design offered to any buyer: its "from" prices in every market, and who runs it (no one yet)
                 `${p.subtitle}: a ready design with sample screens on made-up data; ${lowerFirst(p.honesty.split(/(?<=\.)\s/)[0]).replace(/\.$/, "")}. From ${marketsLine(p.prices.core)}, ${TAX_LINE}.`,
@@ -174,9 +181,10 @@ export function GET() {
             ]
           : [
               link(
-                `${p.productName}: ${p.h1}`,
+                proposalListName(p),
                 proposalPath(p.slug),
-                `${p.subtitle}: what the buyer asked for, sample screens with made-up data, the timeline and the price (${p.price.total} in total, prepared ${p.date}).`,
+                // a client proposal whose H1 already says what it is has no second line (SafarDesk, SEO release 1)
+                `${p.subtitle ? `${p.subtitle}: what` : "What"} the buyer asked for, sample screens with made-up data, the timeline and the price (${p.price.total} in total, prepared ${p.date}).`,
               ),
             ],
       ),

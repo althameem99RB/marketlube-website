@@ -35,6 +35,17 @@
  * own currency's set (QAR and SAR the Gulf figure; KWD, OMR and BHD the
  * rows' dinar figures); a row only a proposal prints is allowed only on its
  * page and on the posts that sell it (PROPOSAL_ROW_POSTS).
+ *
+ * SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/
+ * plan.md 8.2): two checks that land as WARNINGS and never fail a build
+ * (the lint prints them; scripts/proposals.test.mjs proves each one bites).
+ * - proposal-reach (L10): every indexable proposal, and the hub, is linked
+ *   from the main content of at least 3 indexable pages outside /proposals.
+ *   The footer links all five from every page, so a footer link is not
+ *   counted: it would make the check say nothing.
+ * - screen-heading (L16): no <h1> or <h2> inside a proposal's sample
+ *   screens or its header's picture. A sample screen is a picture inside the
+ *   page; its title is not a page heading.
  */
 import { decode, dropElements, mainOf, overlap, OVERLAP_MAX } from "./buyer-lint.mjs";
 
@@ -123,9 +134,14 @@ export const PROPOSAL_ROW_POSTS = {
 /**
  * A client's proposal (/proposals/<slug>, 10 Oct 2026): one client's quote for one scope, never a list price, so the
  * price check never reads it, whatever the list of price pages becomes. The exemption is for these pages only: an
- * open proposal (OPEN_PROPOSAL_PATHS) is a price page. (The hub, /proposals, prints no prices.)
+ * open proposal (OPEN_PROPOSAL_PATHS) is a price page. (The hub, /proposals, prints each design's "from" price since
+ * SEO release 1, built from prices.ts through marketsLine, never typed; it joins the price pages in release 2, as a
+ * warning first: plan 8.2, L13.)
  */
 export const isClientQuotePath = (p) => /^\/proposals(?:\/|$)/.test(p) && !OPEN_PROPOSAL_PATHS.includes(p);
+
+/** /proposals and everything under it */
+export const isProposalPath = (p) => /^\/proposals(?:\/|$)/.test(p);
 
 /** The pages whose "from" figures the price check reads: every service page, /pricing, the Calicut page and every open proposal (never a client's quote) */
 export const pricePagePath = (p) =>
@@ -538,4 +554,55 @@ export function familyGaps(members, { overlapMax = OVERLAP_MAX, uniqueMin = UNIQ
     unique,
     thin: unique.filter((r) => r.unique.length < uniqueMin),
   };
+}
+
+/* ———————————————— SEO release 1: two warnings (plan 8.2; they never fail a build) ———————————————— */
+
+/** proposal-reach (L10): the fewest indexable pages outside /proposals whose main content must link a proposal page or the hub */
+export const REACH_MIN = 3;
+
+/**
+ * For each target (an indexable proposal page, or the hub): the indexable pages outside /proposals whose main
+ * content links it. `sources`: { path, indexable, links } with `links` the page's main-content links as paths
+ * (buyer-lint.mjs mainLinks: <main> without the breadcrumb, so never the header or the footer). `short` is true
+ * below REACH_MIN.
+ */
+export function proposalReach(targets, sources, min = REACH_MIN) {
+  return targets.map((path) => {
+    const from = sources
+      .filter((s) => s.indexable && !isProposalPath(s.path) && s.links.has(path))
+      .map((s) => s.path)
+      .sort();
+    return { path, from, short: from.length < min };
+  });
+}
+
+const headingText = (inner) => decode(inner.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+
+/**
+ * screen-heading (L16): the <h1> and <h2> elements inside a proposal page's sample screens, as messages (empty when
+ * there are none). Read in two places: the "Sample screens" section (from its opening tag, id "screens", to the next
+ * of the page's sections, each marked by the class pp-section; its own heading, id "screens-title", is the section's
+ * and is left out), and the header (class pp-cover), where an open proposal may show its first screen again as a
+ * picture (there the page's own <h1> is the one heading allowed).
+ */
+export function screenHeadingHits(html) {
+  const hits = [];
+  const starts = [...html.matchAll(/<(?:section|div)\b[^>]*\sclass="[^"]*\bpp-section\b[^"]*"[^>]*>/gi)];
+  const at = starts.findIndex((m) => /\sid="screens"/.test(m[0]));
+  if (at >= 0) {
+    const end = starts[at + 1]?.index ?? (html.indexOf("</main>", starts[at].index) < 0 ? html.length : html.indexOf("</main>", starts[at].index));
+    const screens = html.slice(starts[at].index, end);
+    for (const m of screens.matchAll(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/gi)) {
+      if (m[1].toLowerCase() === "h2" && /\sid="screens-title"/.test(m[2])) continue;
+      hits.push(`an <${m[1].toLowerCase()}> inside the sample screens: "${headingText(m[3]).slice(0, 80)}"`);
+    }
+  }
+  const header = /<header\b[^>]*\sclass="[^"]*\bpp-cover\b[^"]*"[^>]*>[\s\S]*?<\/header>/i.exec(html)?.[0];
+  if (header) {
+    const h1s = [...header.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+    for (const m of h1s.slice(1)) hits.push(`a second <h1> in the header: "${headingText(m[1]).slice(0, 80)}"`);
+    for (const m of header.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)) hits.push(`an <h2> in the header (a sample screen's title?): "${headingText(m[1]).slice(0, 80)}"`);
+  }
+  return hits;
 }

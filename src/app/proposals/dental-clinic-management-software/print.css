@@ -1,0 +1,39 @@
+/**
+ * Odanta on paper: the print rules only its page needs, beside the shared ones in ../_components/proposal.css
+ * (SEO release 1, 12 Oct 2026). Imported by ./kit.tsx alone, so no other proposal's page loads it, and every rule is
+ * scoped to [data-product="dental-clinic-management-software"]; nothing here changes Lintora's, Tailora's or
+ * SafarDesk's pages or PDFs. Each selector carries both of the wrapper's attributes, one more than the shared rule
+ * it adjusts, so it wins whichever stylesheet the build puts first. The screen is untouched: print media only.
+ *
+ * Why Odanta needs them: release 1 added two sections after "In short" (section D, "Who Odanta is the right choice
+ * for", and section E, "Who builds it") and two links to "We can build other software too". With the shared rules
+ * alone the PDF had two pages that were mostly bare:
+ * - "When a monthly plan is the better buy" sat alone on a page (a quarter full). Section D ran about 17 mm past
+ *   its page, and section E's "Built before" card is kept whole, so it could not follow on the same page.
+ * - The blue panel sat alone on a page (about 40% full). With two more links it no longer fitted under the yellow
+ *   panel, as it did before.
+ * Sizes were read from the PDF itself (Chrome, print media, the paper's 182 mm column).
+ *
+ * Page count: 24 A4 pages before release 1; 29 with the two new sections and the shared rules alone; 27 with these
+ * rules. The dental plan's target of 24 pages (its section 5.8) no longer holds: sections D and E take about two
+ * and a half pages, by the product SEO plan (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.1 D and E).
+ */
+@media print {
+  /* ———— section D on one page ———— */
+
+  /* each situation's lines, the count under them and the "monthly plan" box run the paper's width (62ch on a
+     phone), as a section's lead does (84ch, shared): every block takes a line less, and the box follows the count
+     on the page section D starts on, with about 16 mm to spare */
+  [data-proposal][data-product="dental-clinic-management-software"] #fit ul > li p,
+  [data-proposal][data-product="dental-clinic-management-software"] #fit ul + p,
+  [data-proposal][data-product="dental-clinic-management-software"] #fit div.pp-keep p {
+    max-width: 84ch;
+  }
+
+  /* ———— the yellow and the blue panel on one page, under the last three "How it is built" cards ———— */
+
+  /* 9.5 mm above and below each at the paper's width; 7 mm leaves about 10 mm to spare under the blue panel */
+  [data-proposal][data-product="dental-clinic-management-software"] :is(#customise, #other-software) {
+    padding-block: 7mm;
+  }
+}

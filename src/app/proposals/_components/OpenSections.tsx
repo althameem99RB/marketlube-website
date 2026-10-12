@@ -30,10 +30,26 @@
  * kept whole, and a section's heading and lead kept together; the product's
  * colours printed exactly; the price block on its own page with every market
  * showing (the switch is screen-only).
+ *
+ * SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/
+ * plan.md 4.1.1 and 4.2), each part printed only once the content fills its
+ * field (src/content/proposals/types.ts), so a page that has not is as it was:
+ * the jump row under "At a glance" (`jump`); section D, "Who <product> is the
+ * right choice for" (`fit`, id "fit"), and section E, "Who builds it: built
+ * before, and new for you" (`builder`, id "builder"), straight after "In
+ * short"; a module block's H3 in the buyer's words with its own id
+ * (`needs[].heading`, `.anchor`, `.partOf`) and the coverage table's link to
+ * it (`coverage.rows[].anchor`); a link after an FAQ answer (`faqs[].link`);
+ * the walk-through as step 2 of "Next steps" with its call to action
+ * (`walkthrough`). One change needs no field: the price section's H2 is
+ * "<product> price, in your currency".
  */
-import type { CSSProperties, ReactNode } from "react";
-import { Download, Play } from "lucide-react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { CircleDashed, Download, Play } from "lucide-react";
+import Link from "@/components/ui/IntentLink";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Button } from "@/components/ui/Button";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { DisplayTitle } from "@/components/sections/PageHero";
 import { Logo } from "@/components/brand/Logo";
 import { FilmPlayer } from "@/components/film/FilmPlayer";
@@ -44,6 +60,7 @@ import { proposalPath } from "@/content/proposals";
 import type { OpenProposal, ProposalAiBlock, ProposalLink } from "@/content/proposals/types";
 import { AED_VAT_NOTE, AT_COST, AT_COST_USAGE, GULF_DINAR_NOTE, getPrice, TAX_LINE, type PriceId } from "@/content/prices";
 import { fromIn, marketsFor, marketsLine } from "@/lib/price";
+import { linkRuns } from "@/lib/linked-text";
 import { cn } from "@/lib/cn";
 import { callSetLine, coverageCountsLine, gulfCareCell, ladderLine, MARKET_NAMES, reviewedLine, tableMarkets } from "../_lib/proposal-prices";
 import type { ProposalKit } from "./kit-types";
@@ -89,6 +106,72 @@ const trackAt = (p: OpenProposal, place: "header" | "price" | "questions" | "nex
 /** A link the page may print: inside the site, linkable (a post only while it is public); outside it, always */
 const printable = (href: string) => !internal(href) || linkable(href);
 
+/** An in-body link on the dark page: the text's own colour, a quiet underline that firms up on hover */
+const INLINE_LINK = "text-fg underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:text-blue-300 hover:decoration-blue-300";
+
+/** One link by its kind: a section of this page (a plain anchor), a page of the site (on intent), or another site (a new tab) */
+function AnyLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  if (href.startsWith("#"))
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  return internal(href) ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
+/**
+ * A sentence with each link on the words of it that the link's label names (src/lib/linked-text.ts: the build fails
+ * when a label is not in the sentence, so a copy edit never loses a link quietly). A link the site may not print yet
+ * (a post that is not public) stays plain words.
+ */
+function InlineLinks({ text, links }: { text: string; links?: ProposalLink[] }) {
+  if (!links?.length) return <>{text}</>;
+  return (
+    <>
+      {linkRuns(
+        text,
+        links.map((l) => ({ text: l.label, href: l.href })),
+      ).map((run, i) =>
+        run.href && printable(run.href) ? (
+          <AnyLink key={i} href={run.href} className={INLINE_LINK}>
+            {run.text}
+          </AnyLink>
+        ) : (
+          <Fragment key={i}>{run.text}</Fragment>
+        ),
+      )}
+    </>
+  );
+}
+
+/** A link on its own line, with the site's arrow: a section of this page, or TextLink's two kinds */
+function LineLink({ link, className }: { link: ProposalLink; className?: string }) {
+  const cls = cn("text-[1rem] text-fg decoration-line-3 hover:text-blue-300 hover:decoration-blue-300", className);
+  if (!link.href.startsWith("#"))
+    return (
+      <TextLink href={link.href} className={cls}>
+        {link.label}
+      </TextLink>
+    );
+  return (
+    <a href={link.href} className={cn("group/lk inline-flex min-h-11 items-center gap-1.5 font-medium underline underline-offset-[5px] transition-colors duration-hover ease-hover", cls)}>
+      {link.label}
+      <span aria-hidden className="inline-block transition-transform duration-hover-move ease-hover group-hover/lk:translate-y-0.5">
+        ↓
+      </span>
+    </a>
+  );
+}
+
 /** The "Add-on" chip: the product's accent with its ink (never accent text on white, which fails on paper) */
 function AddOn({ className }: { className?: string }) {
   return (
@@ -117,11 +200,46 @@ function withMalayalam(text: string): ReactNode[] {
   );
 }
 
-/** "Start this project" and "Contact us" (and, where asked, the PDF): one tracked group */
-function Ctas({ p, place, onLight = false, pdf = false, className }: { p: OpenProposal; place: Parameters<typeof trackAt>[1]; onLight?: boolean; pdf?: boolean; className?: string }) {
+/** The walk-through's call to action (plan 4.1.1 L): a ghost pill, with WhatsApp's mark when it opens a chat */
+function WalkthroughButton({ link }: { link: ProposalLink }) {
+  const chat = /^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//.test(link.href);
+  return (
+    <Button href={link.href} variant="ghost" size="lg" className="h-auto min-h-13 max-w-full whitespace-normal py-3 text-center">
+      {chat ? (
+        <span className="flex items-center gap-2">
+          <SocialIcon name="whatsapp" className="size-4 shrink-0" />
+          {link.label}
+        </span>
+      ) : (
+        link.label
+      )}
+    </Button>
+  );
+}
+
+/**
+ * "Start this project" and "Contact us" (and, where asked, the PDF): one tracked group. `walkthrough` (the next
+ * steps): the walk-through's call to action as the second one, beside "Start this project", once the content has it
+ */
+function Ctas({
+  p,
+  place,
+  onLight = false,
+  pdf = false,
+  walkthrough = false,
+  className,
+}: {
+  p: OpenProposal;
+  place: Parameters<typeof trackAt>[1];
+  onLight?: boolean;
+  pdf?: boolean;
+  walkthrough?: boolean;
+  className?: string;
+}) {
   return (
     <div data-track-location={trackAt(p, place)} className={cn("pp-actions flex flex-wrap items-center gap-3", className)}>
       <StartButton link={p.cta.start} variant={onLight ? "ink" : "lime"} />
+      {walkthrough && p.walkthrough && <WalkthroughButton link={p.walkthrough.cta} />}
       <ContactButton link={p.cta.contact} onLight={onLight} />
       {pdf && (
         <a
@@ -334,6 +452,179 @@ export function OpenTourSection({ p, film }: { p: OpenProposal; film: Film | und
   );
 }
 
+/* ———————————————— 3b. the jump row, 4a. who it is right for, 4b. who builds it (SEO release 1) ———————————————— */
+
+/**
+ * The jump row under "At a glance" (plan 4.1.1 F): the content's `jump`, each link only while its section is on the
+ * page (`rendered`). Plain anchors, so they work before hydration; screen only (a PDF has its own pages). The same
+ * words on every open proposal, so the family lint skips them.
+ */
+export function JumpRow({ p, rendered }: { p: OpenProposal; rendered: ReadonlySet<string> }) {
+  const items = (p.jump ?? []).filter((j) => rendered.has(j.id));
+  if (!items.length) return null;
+  return (
+    <nav aria-label="Jump to a part of this page" className="pp-jump pp-screen-only mt-3 sm:mt-4" {...TPL}>
+      <ul className="flex flex-wrap gap-x-5 gap-y-0 sm:gap-x-6">
+        {items.map((j) => (
+          <li key={j.id}>
+            <a
+              href={`#${j.id}`}
+              className="group/lk inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium text-fg underline decoration-line-3 underline-offset-[5px] transition-colors duration-hover ease-hover hover:text-blue-300 hover:decoration-blue-300"
+            >
+              {j.label}
+              <span aria-hidden className="inline-block transition-transform duration-hover-move ease-hover group-hover/lk:translate-y-0.5">
+                ↓
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/**
+ * Section D (plan 4.1.1 D, 4.2.1): who the product is right for, then when the other option is the better buy. The H2
+ * is the template's ("Who <product> is the right choice for": no "best", no ranking of anyone); the situations, the
+ * dated counts and the second part are the content's. Nothing renders until the content has `fit`.
+ */
+export function FitSection({ p, hasScreens }: { p: OpenProposal; hasScreens: boolean }) {
+  const fit = p.fit;
+  if (!fit) return null;
+  const other = fit.other;
+  const more = other.link && printable(other.link.href) ? other.link : undefined;
+  const screenTitle = (id: string) => p.screens.find((s) => s.id === id)?.title;
+  return (
+    <Section id="fit" title={`Who ${p.productName} is the right choice for`} lead={fit.lead} tpl>
+      <ul className="border-t border-line">
+        {fit.points.map((pt) => {
+          // the sample screens that show it, by their titles; a wrong id prints nothing (the tests catch it)
+          const shown = (pt.screens ?? []).map(screenTitle).filter((t): t is string => Boolean(t));
+          return (
+            <li key={pt.title} className="pp-keep flex gap-3 border-b border-line py-4 sm:py-5">
+              <Tick className="mt-[0.3em]" />
+              <div className="min-w-0">
+                <p className="text-[1.0625rem] font-medium leading-snug text-fg md:text-[1.1875rem]">{pt.title}</p>
+                <p className={cn("mt-1.5 max-w-[62ch]", LINE)}>{pt.body}</p>
+                {shown.length > 0 && (
+                  <p className="mt-1.5 text-[0.875rem] leading-snug text-fg-3">
+                    <span {...TPL}>{shown.length > 1 ? "Sample screens: " : "Sample screen: "}</span>
+                    {hasScreens ? (
+                      <a href="#screens" className={INLINE_LINK}>
+                        {shown.join(", ")}
+                      </a>
+                    ) : (
+                      shown.join(", ")
+                    )}
+                  </p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {fit.counts && <p className="mt-5 max-w-[62ch] border-l-2 border-line-3 pl-4 text-[1rem] leading-relaxed text-fg-2">{fit.counts}</p>}
+      <div className="pp-keep mt-6 rounded-media border border-line bg-surface-1 p-5 sm:mt-7 sm:p-6">
+        <h3 className="text-h4 font-semibold text-fg">{other.title}</h3>
+        {other.body.map((line) => (
+          <p key={line} className="mt-2 max-w-[62ch] text-[1rem] leading-relaxed text-fg-2">
+            {line}
+          </p>
+        ))}
+        {more && <LineLink link={more} className="mt-1" />}
+      </div>
+    </Section>
+  );
+}
+
+/**
+ * Section E (plan 4.1.1 E, 4.2.2): the argument for "why us", said as two columns. "Built before": the parts of this
+ * product our team has already built once, each with where a buyer can check it. "New for you": what we have never
+ * built. Then the checks a buyer can make. The headings and labels are the template's; every line is the content's.
+ * Nothing renders until the content has `builder`.
+ */
+export function BuilderSection({ p }: { p: OpenProposal }) {
+  const b = p.builder;
+  if (!b) return null;
+  const card = "pp-keep rounded-media border border-line bg-surface-1 p-5 sm:p-6";
+  return (
+    <Section id="builder" title="Who builds it: built before, and new for you" lead={b.lead} wide tpl>
+      <div className="grid gap-4 lg:grid-cols-12">
+        <div className={cn(card, "lg:col-span-7")}>
+          <h3 className="text-h4 font-semibold text-fg" {...TPL}>
+            Built before
+          </h3>
+          <p className={cn("mt-1", LABEL)} {...TPL}>
+            What our team has already built once, and where you can check it
+          </p>
+          <ul className="mt-4 border-t border-line">
+            {b.builtBefore.map((row) => {
+              const checks = (row.check ?? []).filter((l) => printable(l.href));
+              return (
+                <li key={row.part} className="grid gap-1.5 border-b border-line py-4 last:border-b-0 last:pb-0 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-6">
+                  <p className="flex gap-2.5 text-[1rem] font-medium leading-snug text-fg">
+                    <Tick />
+                    <span>{row.part}</span>
+                  </p>
+                  <div className="min-w-0 max-sm:pl-[1.625rem]">
+                    {/* words copied from another proposal carry data-lint-template (the family check skips them) */}
+                    <p className={LINE} {...tplAttr(row.reused)}>
+                      {row.built}
+                    </p>
+                    {checks.length > 0 && (
+                      <p className="mt-1.5 text-[0.875rem] leading-snug text-fg-3" {...TPL}>
+                        Check it:{" "}
+                        {checks.map((l, i) => (
+                          <Fragment key={l.href}>
+                            {i > 0 && " · "}
+                            <AnyLink href={l.href} className={INLINE_LINK}>
+                              {l.label}
+                            </AnyLink>
+                          </Fragment>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className={cn(card, "lg:col-span-5")}>
+          <h3 className="text-h4 font-semibold text-fg" {...TPL}>
+            New for you
+          </h3>
+          <p className={cn("mt-1", LABEL)} {...TPL}>
+            What we have not built before
+          </p>
+          <ul className="mt-4 flex flex-col gap-2.5 border-t border-line pt-4">
+            {b.newForYou.map((line) => (
+              <li key={line} className={cn("flex gap-2.5", LINE)}>
+                <CircleDashed aria-hidden strokeWidth={2.25} className="pp-tick mt-[0.2em] size-4 shrink-0 text-fg-3" />
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {b.checks.length > 0 && (
+        <div className="mt-7 sm:mt-8">
+          <h3 className="text-h4 font-semibold text-fg" {...TPL}>
+            Checks you can make
+          </h3>
+          <ol className="mt-3 flex max-w-[78ch] list-decimal flex-col gap-2.5 pl-5 marker:font-semibold marker:text-fg-3">
+            {b.checks.map((c) => (
+              <li key={c.text} className={cn("pl-1", LINE)}>
+                <InlineLinks text={c.text} links={c.links} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </Section>
+  );
+}
+
 /* ———————————————— 4. the needs, 6. roles ———————————————— */
 
 export function OpenNeedsSection({ p }: { p: OpenProposal }) {
@@ -343,6 +634,8 @@ export function OpenNeedsSection({ p }: { p: OpenProposal }) {
         {p.needs.map((n, i) => (
           <li
             key={n.need}
+            // a renamed block's own id (plan 4.1.3): the coverage table links it, and so may a post or the tracker
+            id={n.anchor}
             className="pp-keep pp-need grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-line py-5 md:grid-cols-[2.5rem_minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-x-8 md:py-7"
           >
             {/* the module numbers in the product's accent squares */}
@@ -365,7 +658,9 @@ export function OpenNeedsSection({ p }: { p: OpenProposal }) {
               <p className={LABEL} {...TPL}>
                 You get
               </p>
-              <h3 className="mt-1 text-h4 font-semibold text-fg">{n.module}</h3>
+              {/* the buyer's words where the content gives them, else the short module label, as before */}
+              <h3 className="mt-1 text-h4 font-semibold text-fg">{n.heading ?? n.module}</h3>
+              {n.partOf && <p className={cn("mt-1.5", LINE)}>{n.partOf}</p>}
               <ul className="pp-need-list mt-2.5 flex flex-col gap-1.5">
                 {n.youGet.map((g) => (
                   <li key={g} className={cn("flex gap-2.5", LINE)}>
@@ -609,7 +904,14 @@ export function CoverageSection({ p }: { p: OpenProposal }) {
           {c.rows.map((r) => (
             <tr key={r.area} role="row" className="pp-keep border-t border-line max-md:flex max-md:flex-col max-md:gap-3 max-md:py-5">
               <th role="rowheader" scope="row" className="align-top text-[1rem] font-semibold leading-snug text-fg md:py-4 md:pr-5">
-                {r.area}
+                {/* a row whose module block has its own id links to it (plan 4.1.1 C) */}
+                {r.anchor ? (
+                  <a href={`#${r.anchor}`} className={INLINE_LINK}>
+                    {r.area}
+                  </a>
+                ) : (
+                  r.area
+                )}
               </th>
               <td role="cell" className={cell}>
                 <CellLabel from="md">In the core build</CellLabel>
@@ -740,7 +1042,8 @@ export function OpenPriceSection({ p }: { p: OpenProposal }) {
   const line = "text-[1rem] leading-relaxed sm:text-[1.0625rem]";
   const small = "text-[0.875rem] leading-relaxed text-[#0b0d12]/80";
   return (
-    <Section id="price" title="Price" wide breakBefore tpl>
+    // the H2 names the product and says the price is in the reader's own currency (plan 4.1.1 K)
+    <Section id="price" title={`${p.productName} price, in your currency`} wide breakBefore tpl>
       <div className="pp-keep pp-price rounded-panel bg-[#f1ece2] p-6 text-[#0b0d12] sm:p-9 lg:p-10">
         <p className="text-[0.8125rem] font-semibold leading-snug" {...TPL}>
           From
@@ -886,6 +1189,8 @@ export function OpenFaqSection({ p }: { p: OpenProposal }) {
           <div key={f.q} className="pp-keep border-b border-line py-5">
             <h3 className="text-[1.0625rem] font-medium leading-snug text-fg md:text-[1.1875rem]">{f.q}</h3>
             <p className="mt-2 max-w-[62ch] leading-relaxed text-fg-2">{f.a}</p>
+            {/* a short answer may point at the section that says it in full ("#builder") */}
+            {f.link && printable(f.link.href) && <LineLink link={f.link} className="mt-1" />}
           </div>
         ))}
       </div>
@@ -898,16 +1203,22 @@ export function OpenNextStepsSection({ p }: { p: OpenProposal }) {
   const host = site.url.replace(/^https?:\/\//, "");
   const contactLink =
     "inline-flex min-h-11 items-center text-[1rem] font-medium text-fg underline decoration-line-3 underline-offset-[5px] transition-colors duration-hover ease-hover hover:text-blue-300 hover:decoration-blue-300";
+  // the walk-through is step 2, before the step that asks for the advance (plan 4.1.1 L); without it the steps are the content's own
+  const walk = p.walkthrough?.step;
+  const steps = walk ? [...p.nextSteps.slice(0, 1), walk, ...p.nextSteps.slice(1)] : p.nextSteps;
   return (
     <Section id="next-steps" title="Next steps" wide tpl>
       <div className="pp-next grid gap-8 lg:grid-cols-12 lg:gap-16">
         <ol className="border-t border-line lg:col-span-7">
-          {p.nextSteps.map((s, i) => (
+          {steps.map((s, i) => (
             <li key={s} className="pp-keep flex items-start gap-4 border-b border-line py-4">
               <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[6px] bg-[#c6f432] text-[0.9375rem] font-semibold text-[#0b0d12] tnum">
                 {i + 1}
               </span>
-              <span className="pt-1.5 text-[1.0625rem] leading-snug text-fg">{s}</span>
+              {/* the walk-through's words are the same on every open proposal, so the family lint skips them */}
+              <span className="pt-1.5 text-[1.0625rem] leading-snug text-fg" {...tplAttr(Boolean(walk) && i === 1)}>
+                {s}
+              </span>
             </li>
           ))}
         </ol>
@@ -935,7 +1246,7 @@ export function OpenNextStepsSection({ p }: { p: OpenProposal }) {
             </ul>
             <p className="mt-3 text-[0.875rem] leading-snug text-fg-3">Prepared by {keepHyphenated(p.preparedBy)}</p>
           </div>
-          <Ctas p={p} place="next-steps" className="mt-6" />
+          <Ctas p={p} place="next-steps" walkthrough className="mt-6" />
         </div>
       </div>
     </Section>

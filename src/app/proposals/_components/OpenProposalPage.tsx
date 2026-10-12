@@ -7,7 +7,9 @@
  * it, and its kit loads on no other page (./kit-types.ts says why).
  *
  * Order: header, the product bar, the tour (only once its film exists in
- * src/content/films.ts), at a glance, in short, the needs, the AI front
+ * src/content/films.ts), at a glance with the jump row, in short, who it is
+ * right for and who builds it (SEO release 1, 12 Oct 2026: each only once
+ * the content has it), the needs, the AI front
  * desk, roles, sample screens (once the kit has them), a day, the coverage
  * table, the country table, tech, customise and other software, work,
  * timeline, the "From" price block, the priced extras, included, terms,
@@ -25,7 +27,10 @@ import type { ProposalKit } from "./kit-types";
 import {
   AiSection,
   barItems,
+  BuilderSection,
   CoverageSection,
+  FitSection,
+  JumpRow,
   MarketsSection,
   OpenDaySection,
   OpenExtrasSection,
@@ -55,16 +60,35 @@ import "./proposal.css";
 
 export function OpenProposalPage({ p, kit }: { p: OpenProposal; kit: ProposalKit }) {
   const film = proposalFilm(p);
-  // the sections the product bar may link: the tour once its film exists, the screens once the kit has them
-  const rendered = new Set(["ai", "countries", "price", "questions", ...(film ? ["tour"] : []), ...(kit.Screens ? ["screens"] : [])]);
+  // the sections the product bar and the jump row may link: the tour once its film exists, the screens once the kit
+  // has them, "who it is right for" and "who builds it" once the content has them
+  const rendered = new Set([
+    "at-a-glance",
+    "summary",
+    "needs",
+    "ai",
+    "roles",
+    "a-day",
+    "coverage",
+    "countries",
+    "price",
+    "questions",
+    "next-steps",
+    ...(film ? ["tour"] : []),
+    ...(kit.Screens ? ["screens"] : []),
+    ...(p.fit ? ["fit"] : []),
+    ...(p.builder ? ["builder"] : []),
+  ]);
   return (
     <div data-proposal="" data-proposal-name={p.productName} data-product={p.slug} className="pp" style={productStyle(p)}>
       <JsonLd data={[proposalServiceJsonLd(p), proposalVideoObject(p)]} />
       <OpenHeader p={p} path={proposalPath(p.slug)} kit={kit} />
       <OpenProductBar p={p} kit={kit} items={barItems(p, rendered)} />
       <OpenTourSection p={p} film={film} />
-      <GlanceSection p={p} tpl />
+      <GlanceSection p={p} tpl after={<JumpRow p={p} rendered={rendered} />} />
       <SummarySection p={p} tpl />
+      <FitSection p={p} hasScreens={Boolean(kit.Screens)} />
+      <BuilderSection p={p} />
       <OpenNeedsSection p={p} />
       <AiSection p={p} />
       <OpenRolesSection p={p} />

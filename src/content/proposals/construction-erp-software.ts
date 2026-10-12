@@ -52,6 +52,38 @@
  *   and the midday hours. Still only search extracts: Oman's WPS, Bahrain's
  *   WPS, K-RERA's seven days and the TDS section. One cell was out of date
  *   and is corrected: Oman's e-invoicing (the Oman row's note has the source).
+ *
+ * SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/
+ * plan.md 4.1.1 A to M, 4.1.2, 4.1.3, 4.2 and section 6; what we may claim:
+ * strengths.md 2.1, 3.4 and 4.1). No price, screen or sample figure changed.
+ * - The title, H1 and description are the plan's exact text: the buyer's
+ *   phrase first, the name last. "Construction ERP software" is on the page
+ *   four times and no more: the title, the H1, the first paragraph of "In
+ *   short" and the needs H2. So the small line above the H1 stops one word
+ *   short of it: "Proposal · Custom construction ERP".
+ * - Four module blocks carry the buyer's words as their H3, each with an
+ *   anchor its coverage row links (#ra-bills, #boq-estimating,
+ *   #labour-management, #developer-sales).
+ * - `fit` (section D) and `builder` (section E) sit straight after "In
+ *   short"; E replaces the "Who builds it" paragraph there. E's "built
+ *   before" lines are the case studies' and xale.in's published words, as
+ *   the /proposals hub prints them; its "new for you" list is what we have
+ *   never built. ReelsBuddy's dashboard counts are dated 28 September 2026,
+ *   as its case study prints them.
+ * - Size: this is the site's heaviest page (938 KB before; the lint warns
+ *   above 1,000 KB), and a line of markup costs it about twice its own
+ *   bytes. So E has five rows and four lines, and "Related pages" gave up
+ *   seven links the page carries higher up.
+ * - What is new for us is said where the buyer meets it: the weak-signal
+ *   answer no longer opens "Yes.", and the timeline's camera step says the
+ *   relay would be our first.
+ * - The location line gives the true support hours, and one FAQ gives them
+ *   in Gulf time with the Sunday gap, as Odanta's page does.
+ * - One choosing question in the FAQ carries the buyer's "best" phrase and
+ *   ranks nobody; "best" is in no title, heading or description of ours.
+ * - Nothing waits on a founder answer: no refund or advance term (PS15), no
+ *   price-gap answer (PS19), and the walk-through shows the design only
+ *   (PS20's default). The Gulf year-one totals (4.1.1 J) are release 2.
  */
 import { getPrice, REVIEW_ON, type Currency, type PriceId } from "@/content/prices";
 import { figureIn, fromIn, inrCode, marketsLine } from "@/lib/price";
@@ -135,17 +167,26 @@ const POSTS = {
   costGcc: { label: "Construction Software Cost in the GCC: Six Countries, 2026", href: "/blog/construction-software-cost-gcc" },
 } as const;
 
+/** Where a buyer can check what section E says our team built before: the two case studies (SEO release 1) */
+const XALE_STUDY = { label: "Xale case study", href: "/case-studies/xale" } as const;
+const REELSBUDDY_STUDY = { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" } as const;
+
 export const proposal: Proposal = {
   kind: "open",
   slug: SLUG,
   productName: "Lintora",
-  // seo.md §5.2: 54 characters, so an absolute title (the " | Marketlube" suffix would pass 60)
-  title: "Lintora: Construction ERP for Contractors and Builders",
-  metaDescription: `Lintora, construction ERP from ${fromIn("construction-core", "INR")}: leads, BOQ estimates, team boards, purchases, labour, equipment, accounts, a client portal, WhatsApp updates.`,
-  h1: "Lintora: construction ERP for contractors, builders and interior fit-out firms",
+  // SEO release 1 (product SEO plan 4.1.2, measured in its Appendix B): the buyer's phrase first and the name last.
+  // 57 characters, so an absolute title (the " | Marketlube" suffix would pass 60); the description is 159 with
+  // construction-core's rupee figure and says three things: built to order, the "from" price, nobody runs it yet
+  title: "Custom Construction ERP Software for Contractors: Lintora",
+  metaDescription: `Lintora, a custom construction ERP we build for your firm, from ${fromIn("construction-core", "INR")}: BOQ, RA bills, labour, purchases, accounts. No firm runs it yet. See the screens.`,
+  h1: "Custom construction ERP software for contractors, builders and interior fit-out firms: Lintora",
   subtitle:
     "Leads, estimates, projects with a board for every team, purchases, subcontractors, labour, equipment and accounts in one system, with a client portal and WhatsApp updates, for India and the Gulf",
-  kicker: "Proposal · Custom construction ERP software",
+  // The H1 opens with the main phrase, so the small line above it stops one word short of it: "custom construction ERP"
+  // says what kind of page this is, and "construction ERP software" stays at four uses and no more (plan 4.1.1 B: the
+  // title, the H1, the first paragraph of "In short" and the needs H2)
+  kicker: "Proposal · Custom construction ERP",
   honesty: "No construction company runs Lintora yet. This is the system we would build for yours: the design, the scope and the price are ready.",
   preparedFor: "Contractors, builders, developers and interior fit-out firms in India and the Gulf",
   preparedBy: "Althameem Ali, co-founder, Marketlube",
@@ -175,7 +216,8 @@ export const proposal: Proposal = {
   },
 
   headings: {
-    needs: "What a construction company does, and where Lintora does it",
+    // the one H2 that carries the main phrase (plan 4.1.1 B)
+    needs: "What construction ERP software has to do, and where Lintora does it",
     needsLead:
       "The work a contractor, builder or fit-out firm handles every week, from the first enquiry to the last snag, and the part of Lintora that handles each piece.",
     needLabel: "The job",
@@ -207,13 +249,138 @@ export const proposal: Proposal = {
     { label: "Status", value: "A ready design and scope. No construction company runs it yet" },
   ],
 
+  // SEO release 1 (plan 4.1.1 B, E and G): the first paragraph carries the main phrase once; the "Who builds it"
+  // paragraph moved into section E (`builder`), which says it in full; the last paragraph is the location and
+  // support-hours line the three open pages share, with the true hours (the Sunday gap is in the FAQ)
   summary: [
-    "Lintora is one system for a construction company: leads and estimates, projects with a board for each team, daily site reports, purchases and stores, subcontractor bills, machines, labour and payroll, and accounts. Each client gets a portal with progress, the site's own cameras and a clear view of where the money went. We build it for your company from a ready design. No construction company runs it yet: the design, the screens and the price are ready.",
+    "Lintora is custom construction ERP software: one system for a construction company, with leads and estimates, projects with a board for each team, daily site reports, purchases and stores, subcontractor bills, machines, labour and payroll, and accounts. Each client gets a portal with progress, the site's own cameras and a clear view of where the money went. We build it for your company from a ready design. No construction company runs it yet: the design, the screens and the price are ready.",
     `Price: Lintora Core starts at ${fromIn("construction-core", "INR")} for an Indian company and at ${orList(gulfParts("construction-core"))} in the Gulf, with three months of hosting and live view at one site. You click through a first working draft in about 2 weeks, and the full build goes live within 8 weeks. From the fourth month, care with hosting starts at ${fromIn("construction-care", "INR")}. Half is paid to start, and half once your own team has tested it and signed off.`,
-    "Who builds it: the team behind Marketlube made Xale CRM, and the ERP that ReelsBuddy runs on (ReelsBuddy is a Marketlube company). Both appear further down, with Xale's AI described the way xale.in describes it. SafarDesk, Odanta and Tailora are other systems we have scoped and priced on this site.",
-    "We are a growth partner in Calicut, Kerala, so a construction firm nearby can meet us at its office or on site. Gulf companies can work with us online, at times that suit them.",
+    "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time. A construction firm nearby can meet us at its office or on site.",
   ],
 
+  // The jump row under "At a glance" (plan 4.1.1 F): the five links, in the plan's order
+  jump: [
+    { label: "Who it is for", id: "fit" },
+    { label: "Features", id: "needs" },
+    { label: "Screens", id: "screens" },
+    { label: "Price", id: "price" },
+    { label: "Who builds it", id: "builder" },
+  ],
+
+  // Section D (plan 4.1.1 D and 4.2.1): who Lintora is right for, each situation with a number from the sample company
+  // (src/components/proposals/construction/data.ts: the villa's 5 boards and 39 cards, RA-05's deductions, the client
+  // portal's 54%, 3 projects in Kerala and 1 in Dubai) or from prices.ts, and the sample screen that shows it. No
+  // dated count of other products yet: almost every vendor fact on file is a search extract (strengths.md 3.4), so
+  // `counts` stays out until the vendors' own pages are read. Then the other option, said second: a site app
+  // (pricing.md's own finding). Its link is the held post CN7, printed only once that post is public
+  fit: {
+    points: [
+      {
+        title: "A firm where every team needs its own board on every project",
+        body: "Site, purchase and design each work from their own list inside a project, and you can add any team, accounts included. The sample villa has 5 boards with 39 cards on them. When civil marks a card ready, it lands on the MEP board with its photos.",
+        screens: ["boards"],
+      },
+      {
+        title: "A contractor who bills and pays by RA bill",
+        body: "Lintora works out each deduction and keeps the retention ledger. On the sample subcontractor bill, retention of 5%, advance recovery of 20%, TDS of 1% and a back-charge come off before the net. Your own bills to clients carry retention, advance recovery and the TDS they deduct.",
+        screens: ["subcontractors", "accounts"],
+      },
+      {
+        title: "A builder whose clients ask where the money went",
+        body: "The client portal answers by contract type: the real spend on a cost plus job, the value of work done by package on a lump sum job, and never your margins. The sample client follows a villa that is 54% done from his phone in Dubai.",
+        screens: ["client-portal"],
+      },
+      {
+        title: "A group with companies in two countries",
+        body: `One login switches between the companies, each with its own books and currency. The sample group runs 3 projects in Kerala in rupees and 1 fit-out in Dubai in dirhams. Each further company is an add-on, from ${fromIn("construction-company", "INR")}.`,
+        screens: ["today"],
+      },
+      {
+        title: "A company that does not want to pay for each user",
+        body: `Lintora Core is one price for one company, from ${fromIn("construction-core", "INR")}: any number of projects, sites, users, clients, subcontractors and suppliers. A new site engineer or a tenth project adds nothing to it.`,
+      },
+    ],
+    other: {
+      title: "When a site app is the better buy",
+      body: [
+        "A small firm that only needs attendance, materials and petty cash pays less for a site app. A site app covers the site, and for a firm with a few jobs and one person keeping the books, that can be enough.",
+        "Lintora is the larger buy. It earns its price when estimates, purchases, subcontractor bills, payroll, accounts and your clients' view all have to run on one set of numbers. And no construction company runs Lintora yet, so a firm that needs software working next week should buy something that runs today.",
+      ],
+      link: POSTS.siteApp,
+    },
+  },
+
+  // Section E (plan 4.1.1 E and H, 4.2.2; strengths.md 2.1 and 3.4): it replaces the "Who builds it" paragraph of "In
+  // short". Built before: only the parts Lintora shares with software our team built and runs, each in the published
+  // words of its case study or of xale.in (AG-P1 with AG-P6). Three rows are the /proposals hub's sentences word for
+  // word (`reused`: the family lint measures only what is new); the ReelsBuddy and Xale rows between them fold the
+  // hub's shorter rows together, because each row costs this heavy page about 2.5 KB (plan 4.1.1, "Size"). Xale's
+  // row is its case study's "Control & reporting" list, line for line. ReelsBuddy's hiring count is left out: hiring
+  // is not in Lintora's core. No ZAJEL line (this page has no ZAJEL card) and no voice agent row (Lintora makes no AI
+  // phone calls). New for you: what we have never built (strengths.md 3.4, "never done by us"). The checks: the
+  // plan's four; what protects the advance waits for the founder (PS15)
+  builder: {
+    lead: "We have not built construction software before. What our team has built and runs is an ERP and a CRM, and Lintora shares the parts below with them. Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube. ReelsBuddy, a Marketlube company, runs on an ERP we built.",
+    builtBefore: [
+      {
+        part: "Leads, follow-ups and sales",
+        built: "ReelsBuddy's ERP: leads and sales. Its dashboard showed 5,408 leads handled on 28 September 2026. Xale CRM: each staff role has its own follow-ups.",
+        check: [REELSBUDDY_STUDY, XALE_STUDY],
+        reused: true,
+      },
+      {
+        part: "A board that moves work between teams",
+        built: "ReelsBuddy's ERP: the production board, with 423 cards on it on 28 September 2026.",
+        check: [REELSBUDDY_STUDY],
+        reused: true,
+      },
+      {
+        part: "Accounts, staff and daily attendance",
+        built: "ReelsBuddy's ERP: accounts and auditing, staff roles and daily attendance, in one web app made for phones. The invoicing we have built so far runs in India.",
+        check: [REELSBUDDY_STUDY, { label: "ERP development", href: "/services/erp-development" }],
+      },
+      {
+        part: "Reports, roles, a client portal and rules with a log",
+        built: "Xale CRM: a report builder where every number opens the leads behind it. Five-level access per stage, branch and field. A student portal to follow each application. 26 automation actions, retried and logged in plain English.",
+        check: [XALE_STUDY],
+      },
+      {
+        part: "An assistant on your own records (Ask Lintora, an add-on)",
+        built: `${XALE_AI} Each answer shows what it looked up and the filters it used, so a number can be checked.`,
+        check: [{ label: "xale.in/ai-crm", href: "https://www.xale.in/ai-crm" }],
+        reused: true,
+      },
+    ],
+    newForYou: [
+      "Every construction module: BOQ and estimating, RA bills and retention, equipment and daily site reports. We have no construction software client.",
+      "An offline-first site app, and a camera relay for the live view. Each would be our first, and every camera picture on this page is an illustration.",
+      "Payroll, as published past work. A Gulf salary file (WPS, Mudad or LMRA), an e-invoicing link outside India, and Arabic screens.",
+      "Lintora's own base. It is not built yet: the design is ready, and the working system is built when you order it.",
+    ],
+    checks: [
+      {
+        text: "Open xale.in, then read the Xale case study and the ReelsBuddy case study. ReelsBuddy's ERP is private: its case study shows screens from the live system with names blurred, and the system itself is not open to visitors.",
+        links: [
+          { label: "xale.in", href: "https://www.xale.in" },
+          { label: "Xale case study", href: XALE_STUDY.href },
+          { label: "ReelsBuddy case study", href: REELSBUDDY_STUDY.href },
+        ],
+      },
+      {
+        text: "Click through the 16 sample screens on this page. They are a design with made-up data, not a running system.",
+        links: [{ label: "16 sample screens", href: "#screens" }],
+      },
+      {
+        text: "Ask for a 20-minute walk-through before you pay anything.",
+        links: [{ label: "20-minute walk-through", href: "#next-steps" }],
+      },
+      { text: "Pay the second half only after your own team has tested your system and approved it." },
+    ],
+  },
+
+  // SEO release 1 (plan 4.1.3, the buyer's words as headings): four blocks carry `heading` (the H3 in the words buyers
+  // search), `anchor` (the block's id, linked from its coverage row) and `partOf` (its first line: part of the core,
+  // or an add-on). `module` stays the short label the tests and the screens know
   needs: [
     {
       need: "Turn enquiries into signed jobs",
@@ -229,6 +396,9 @@ export const proposal: Proposal = {
     {
       need: "Price a job and send the quotation",
       module: "Estimating and BOQ",
+      heading: "BOQ and estimating software",
+      anchor: "boq-estimating",
+      partOf: "Part of Lintora Core.",
       youGet: [
         "A BOQ in packages and items, with rate analysis for materials, labour, machines, overhead and profit",
         "Your own cost library and rate list, each rate with its date and supplier",
@@ -298,6 +468,9 @@ export const proposal: Proposal = {
     {
       need: "Measure and pay subcontractors fairly",
       module: "Subcontractors and RA bills",
+      heading: "RA bill and contractor billing software",
+      anchor: "ra-bills",
+      partOf: "Part of Lintora Core: the RA bills your subcontractors raise. The RA bills you raise on clients are in accounts.",
       youGet: [
         "Work orders with the scope, rates, retention and any advance",
         "A measurement book with the engineer's photos and the QS's check",
@@ -320,6 +493,9 @@ export const proposal: Proposal = {
     {
       need: "Pay workers and staff correctly and on time",
       module: "Workforce, attendance and payroll",
+      heading: "Labour management, attendance and payroll",
+      anchor: "labour-management",
+      partOf: "Part of Lintora Core.",
       youGet: [
         "Attendance gang by gang on the site app, with a group photo, the GPS point and the time",
         "Daily and piece rates, overtime, advances and weekly wage sheets",
@@ -376,6 +552,11 @@ export const proposal: Proposal = {
     {
       need: "Sell flats, villas or plots if you also develop",
       module: "Developer sales",
+      heading: "Real estate ERP for builders and developers",
+      anchor: "developer-sales",
+      // no figure here: its price prints with the optional extras, from prices.ts (and a standing test keeps the AI
+      // voice agent's figure, which is the same number today, out of this file's strings)
+      partOf: "An add-on to Lintora Core, priced with the optional extras below.",
       youGet: [
         "A unit grid by tower and floor, bookings and allotment letters",
         "Payment plans, and demand letters raised only after the engineer signs off the stage",
@@ -636,6 +817,7 @@ export const proposal: Proposal = {
       },
       {
         area: "Estimating and preconstruction",
+        anchor: "boq-estimating",
         core: "BOQ builder, rate analysis, cost library, a dated rate list, templates, versions, the margin warning, finish options, the client quotation, the payment stage plan, tender pricing from Excel, estimate approval, the baseline budget, a preconstruction checklist, a permit tracker",
         addOn: "Supplier quotes inside the estimate; takeoff on PDF drawings; cost per sq ft from past projects",
         later: "AI-drafted takeoff, BIM quantities, value engineering",
@@ -677,6 +859,7 @@ export const proposal: Proposal = {
       },
       {
         area: "Subcontractors",
+        anchor: "ra-bills",
         core: "The subcontractor list with papers, work orders, labour-only and with-material contracts, the measurement book, RA bills with every deduction, back-charges, their workers' attendance, the retention ledger, ratings, payment holds on expired papers, bids, payment advice on WhatsApp",
         addOn: "A subcontractor app",
       },
@@ -687,6 +870,7 @@ export const proposal: Proposal = {
       },
       {
         area: "Workforce, payroll and HR",
+        anchor: "labour-management",
         core: "Worker register, gang attendance with photo and GPS, wage rules, advances, wage sheets, staff payroll, India's PF, ESI, professional tax and TDS on salary, labour cost to projects, leave, papers, guest worker IDs, welfare board numbers and the 1% cess per project, wage slips in English, Malayalam or Hindi",
         addOn: "Gulf payroll pack (salary files, gratuity, midday break); face attendance (quoted); labour camps; staff self-service",
         later: "Hiring, appraisals",
@@ -738,6 +922,7 @@ export const proposal: Proposal = {
       },
       {
         area: "Developer sales",
+        anchor: "developer-sales",
         core: "None: an add-on for developers",
         addOn: "Unit grid, bookings, payment plans, demand letters after each stage, the buyer ledger, home loans, brokers, RERA quarterly drafts and the 70% account in India, a buyer portal, possession, changes, cancellations",
         later: "Dubai off-plan fields; leasing",
@@ -754,7 +939,8 @@ export const proposal: Proposal = {
   // rules-india.md and rules-gcc.md (facts seen 9 to 11 Oct 2026, mostly as search extracts; dated in the cells)
   markets: {
     title: "What changes by country",
-    lead: "We are in Calicut, Kerala, and work with Gulf companies online. This is our reading of each country's rules in October 2026, taken from official notices and law firm notes; it is not legal or tax advice, and your adviser and accountant confirm it before go-live.",
+    // SEO release 1 (plan 4.1.1 I): the true opening line, word for word, then where the reading comes from and who confirms it
+    lead: "We are in Calicut, Kerala, with no office in the Gulf. No customer in any of these countries runs Lintora yet. This is our reading of each country's rules in October 2026, not legal or tax advice. It is taken from official notices and law firm notes, and your adviser and accountant confirm it before go-live.",
     rows: [
       {
         country: "India",
@@ -928,7 +1114,8 @@ export const proposal: Proposal = {
     { when: "Within about 2 weeks", what: "A first working draft with your projects, cost codes, teams and one of your BOQs, for you to click through." },
     {
       when: "Weeks 3 to 5",
-      what: "The full core: office, site app and client portal, with every role's login. Message templates go to Meta for review, and the camera relay goes in at your first site.",
+      // SEO release 1 (plan 4.1.1 H): the camera relay is new for us, and the step says so
+      what: "The full core: office, site app and client portal, with every role's login. Message templates go to Meta for review, and the camera relay goes in at your first site. We have not built a camera relay before, so this part is new work in your build, and your first site is where you test it.",
     },
     { when: "Weeks 6 and 7", what: "Your projects, BOQs, suppliers, workers and opening balances come across from Excel, and your team runs real days on it." },
     { when: "By week 8", what: "Live, with each role trained on its own screens." },
@@ -1078,13 +1265,21 @@ export const proposal: Proposal = {
     "Your accountant sets GST, VAT and TDS, and your lawyer confirms the camera notices and consent wording, before go-live. Nothing on this page is legal or tax advice.",
   ],
 
-  // seo.md §5.6's fifteen questions, answered for this offer. Dated outside facts: DPDP (rules-india.md §8.1), Meta's
+  // seo.md §5.6's fifteen questions, answered for this offer, and SEO release 1's two (the choosing question and the
+  // support hours). Dated outside facts: DPDP (rules-india.md §8.1), Meta's
   // rates from 1 Oct 2026 as resellers publish them (ai-agents facts.md §3.2), UAE WPS (rules-gcc.md §1.3), ZATCA (read
   // 9 Oct 2026, as the site already prints it)
   faqs: [
     {
       q: "What is a construction ERP, and how is it different from a site app?",
       a: "A site app covers the site: attendance, materials, photos and expenses. A construction ERP runs the whole company on one set of numbers: leads and estimates, projects and team boards, purchases, subcontractors, machines, payroll and accounts. Lintora is the second kind, with a site app and a client portal inside it.",
+    },
+    // SEO release 1 (plan 4.1.1 M and section 6): the one neutral choosing question. It carries the buyer's phrase,
+    // ranks nobody, and says when a site app is the better buy
+    {
+      q: "How do you choose the best construction ERP for a contracting company?",
+      a: "Ask five things of any system. Does it run the whole company, or only the site? Does it bill the way you do, by RA bill with retention, advance recovery and TDS? Do you pay for each user? Can a client see progress and money without calling you? Who owns the data and the code if you leave? Then ask who runs it today. No company runs Lintora yet, so weigh that too. And if you only need attendance, materials and petty cash, a site app is the better buy.",
+      link: { label: "Who Lintora is the right choice for", href: "#fit" },
     },
     {
       q: "Can every project have its own board for each team: site, purchase, accounts?",
@@ -1124,7 +1319,8 @@ export const proposal: Proposal = {
     },
     {
       q: "Does it work on site with a weak signal?",
-      a: "Yes. Daily reports, attendance, photos, deliveries and petty cash are saved on the phone and sent once the signal is back, and a low-data mode makes photos smaller. The site app installs from the browser on low-cost Android phones.",
+      // SEO release 1 (plan 4.1.1 H): no "Yes." for something we have not built before
+      a: "That is how it is designed. Daily reports, attendance, photos, deliveries and petty cash are saved on the phone and sent once the signal is back, and a low-data mode makes photos smaller. The site app installs from the browser on low-cost Android phones. We have not built an offline-first app before, so this part is new work in your build, and your first draft is where you test it on your own site.",
     },
     {
       q: "Who owns the code and the data? Can we export it?",
@@ -1138,9 +1334,17 @@ export const proposal: Proposal = {
       q: "What does it cost, and how long does it take?",
       a: `Lintora Core starts from ${fromIn("construction-core", "INR")} in India and from ${orList(gulfParts("construction-core"))} in the Gulf, before tax, with 3 months of hosting and live view at one site. After that, care with hosting starts from ${fromIn("construction-care", "INR")}. A first working draft takes about 2 weeks, and go-live is within 8 weeks.`,
     },
+    // SEO release 1 (plan 4.1.1 G): the true support hours (site.ts: Monday to Saturday, 9:30 am to 6:30 pm IST), in
+    // Gulf time, and the Sunday gap said plainly, as Odanta's page says it
+    {
+      q: "What support follows go-live, and when can we reach you?",
+      a: "The core price covers hosting for the first three months. From month 4, care covers hosting, nightly backups, security updates and fixes. Reach us on WhatsApp, by phone or by email, Monday to Saturday, 9:30 am to 6:30 pm India time. That is 8:00 am to 5:00 pm in the UAE and Oman, and 7:00 am to 4:00 pm in Qatar, Kuwait, Saudi Arabia and Bahrain. Sunday is a working day in Kuwait, Qatar, Saudi Arabia, Oman and Bahrain but not one of our support days, so a Gulf quote says how an outage on a Sunday is handled.",
+    },
     {
       q: "Is Lintora a ready product?",
       a: "Not yet. No construction company uses it today. What exists is the design, the sample screens on this page, a fixed scope and a price. We set it up around your projects, teams and rates; a working draft reaches you in about 2 weeks, and the second half is due only after your team has tested it and signed off.",
+      // SEO release 1 (plan 4.1.1 E): the long answer to "who builds it" is section E, so this answer links it
+      link: { label: "Who builds it, and what is new for us", href: "#builder" },
     },
   ],
 
@@ -1151,14 +1355,20 @@ export const proposal: Proposal = {
     "Click through the first draft within about 2 weeks.",
   ],
 
+  // SEO release 1 (plan 4.1.1 L): a step before payment. The design only, on a call or at our office (PS20's default)
+  walkthrough: {
+    step: "See the design on a 20-minute call, or at our office in HiLITE Business Park.",
+    // the hub's own label; short enough to stay on one line in the phone's card
+    cta: { label: "Ask for a walk-through", href: whatsappHref("a 20-minute walk-through of Lintora (the construction ERP design)") },
+  },
+
   pdf: { href: `/proposals/${SLUG}.pdf`, label: "Download the proposal (PDF)" },
 
+  // SEO release 1 (plan 4.1.1, "Size": move, do not add). This is the site's heaviest page, and sections D and E cost
+  // it about 48 KB, so seven links this list repeated from higher up the page are gone from it: the five service
+  // pages (all in "We build other software too") and the two case studies (now in section E's "Check it" links and
+  // on the work cards). Each is about 0.9 KB of page. The other three designs stay, as plan 4.1.6 asks
   related: [
-    { label: "ERP development", href: "/services/erp-development" },
-    { label: "Custom software development", href: "/services/custom-software-development" },
-    { label: "App development", href: "/services/app-development" },
-    { label: "CRM development", href: "/services/crm-development" },
-    { label: "AI automation", href: "/services/ai-automation" },
     { label: "Pricing", href: "/pricing" },
     POSTS.cost,
     POSTS.costGcc,
@@ -1175,8 +1385,6 @@ export const proposal: Proposal = {
     { label: "Odanta, our proposal for dental clinics", href: "/proposals/dental-clinic-management-software" },
     { label: "Tailora, our proposal for pet care businesses", href: "/proposals/pet-care-management-software" },
     { label: "SafarDesk, our proposal for a school transport company in Kuwait", href: "/proposals/school-transport-management-system-kuwait" },
-    { label: "Xale CRM case study", href: "/case-studies/xale" },
-    { label: "ReelsBuddy case study", href: "/case-studies/reelsbuddy" },
   ],
 
   // the first one names the Service ("Lintora: construction ERP software (custom build)") and, once it exists, the film

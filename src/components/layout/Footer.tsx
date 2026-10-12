@@ -4,7 +4,12 @@
  *    solid colour marks; beside it the Calicut head office, hours and the
  *    live Calicut / Dubai desk times.
  * B: the sitemap in plain columns (Grow · Brand · Build · Industries ·
- *    Markets · Company) — page names as anchors, no keyword stuffing.
+ *    Markets, with "Software we build" under it · Company) — page names as
+ *    anchors, no keyword stuffing. "Software we build" (SEO release 1,
+ *    12 Oct 2026; docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6):
+ *    the product pages in the buyer's words and "All designs" to the hub,
+ *    from the proposals registry (proposalNav). Three of those pages had no
+ *    link from anywhere but the hub, and the hub none from the footer.
  * C: the growth-partner line, then "marketlube." across the full width —
  *    flat white type and the brand's gradient full stop. Static: no blend
  *    modes, no marquees, no glows.
@@ -13,8 +18,8 @@
  *
  * Phones (< 768, mobile plan §5.9) — same DOM, laid out shorter:
  *   say hello (email as a 44 px row, WhatsApp + phone side by side) →
- *   the sitemap as four tap-to-open rows (Services · Industries · Markets ·
- *   Company; native <details name>, one open at a time — every link stays
+ *   the sitemap as five tap-to-open rows (Services · Industries · Markets ·
+ *   Software we build · Company; native <details name>, one open at a time — every link stays
  *   in the HTML) → head office + clocks → promise → a smaller wordmark →
  *   legal row. From md up the rows render open as the old plain columns
  *   (Disclosure openFrom="md"; FooterFoldFallback covers browsers without
@@ -30,6 +35,7 @@ import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
 import { cityPages } from "@/content/city-pages";
+import { PROPOSAL_NAV_TITLE, proposalNav } from "@/content/proposals";
 import { cityPageIndexable, industryIndexable, locationIndexable, serviceIndexable } from "@/lib/gates";
 import { IS_LIVE } from "@/lib/env";
 import { FooterFoldFallback } from "./FooterFoldFallback";
@@ -71,6 +77,8 @@ const SOCIAL_LABEL = { instagram: "Instagram", linkedin: "LinkedIn", facebook: "
 export function Footer() {
   const year = 2026;
   const pillarKeys = Object.keys(pillars) as PillarKey[];
+  // the software we design and build: each product page in the buyer's words, and the hub while it is indexable
+  const software = proposalNav();
 
   return (
     <footer data-site-footer className="relative overflow-hidden border-t border-line bg-void">
@@ -122,7 +130,7 @@ export function Footer() {
               Managed Services" and the like) */}
           <nav
             aria-label="Site"
-            className="mt-7 border-t border-line md:row-start-3 md:mt-14 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-12 md:py-14 lg:col-span-12 lg:row-start-2 min-[90rem]:grid-cols-[1fr_1fr_1.35fr_1.2fr_1fr_0.8fr]"
+            className="mt-7 border-t border-line md:row-start-3 md:mt-14 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-12 md:py-14 lg:col-span-12 lg:row-start-2 min-[90rem]:grid-cols-[1fr_1fr_1.3fr_1.15fr_1.15fr_0.75fr]"
           >
             <Disclosure
               name={GROUP}
@@ -156,16 +164,28 @@ export function Footer() {
                 .map((i) => ({ href: `/industries/${i.slug}`, label: i.name }))}
               more={{ href: "/industries", label: "All industries" }}
             />
-            <FooterGroup
-              title="Markets"
-              links={[
-                { href: "/", label: "Calicut (head office)" },
-                // market pages only while their gate holds (SpiderWorks plan 24b-2, D53k): Kochi, Qatar and Riyadh return by themselves
-                ...locations.filter(locationIndexable).map((l) => ({ href: `/${l.slug}`, label: l.city })),
-                // city-service pages (the Calicut web page), only while their proof gate holds
-                ...cityPages.filter(cityPageIndexable).map((c) => ({ href: `/${c.slug}`, label: c.navLabel })),
-              ]}
-            />
+            {/* one column from md: the markets, then the software we build under them (two rows of their own on phones) */}
+            <div className="md:flex md:flex-col md:gap-10">
+              <FooterGroup
+                title="Markets"
+                links={[
+                  { href: "/", label: "Calicut (head office)" },
+                  // market pages only while their gate holds (SpiderWorks plan 24b-2, D53k): Kochi, Qatar and Riyadh return by themselves
+                  ...locations.filter(locationIndexable).map((l) => ({ href: `/${l.slug}`, label: l.city })),
+                  // city-service pages (the Calicut web page), only while their proof gate holds
+                  ...cityPages.filter(cityPageIndexable).map((c) => ({ href: `/${c.slug}`, label: c.navLabel })),
+                ]}
+              />
+              {software.links.length > 0 && (
+                <FooterGroup
+                  title={PROPOSAL_NAV_TITLE}
+                  // one column on phones too: "Construction ERP software" is too long for half a phone's width
+                  cols={1}
+                  links={software.links.map((l) => ({ href: l.href, label: l.label }))}
+                  more={software.all && { href: software.all.href, label: software.all.label }}
+                />
+              )}
+            </div>
             <FooterGroup
               title="Company"
               links={[
@@ -280,7 +300,7 @@ export function Footer() {
 }
 
 /** One sitemap group: a tap-to-open row on phones, a plain column from md */
-function FooterGroup({ title, links, more }: { title: string; links: FLink[]; more?: FLink }) {
+function FooterGroup({ title, links, more, cols = 2 }: { title: string; links: FLink[]; more?: FLink; cols?: 1 | 2 }) {
   return (
     <Disclosure
       name={GROUP}
@@ -291,7 +311,7 @@ function FooterGroup({ title, links, more }: { title: string; links: FLink[]; mo
       contentClassName="md:pb-0"
     >
       <p className={TITLE_MD}>{title}</p>
-      <FooterList links={links} more={more} cols={2} />
+      <FooterList links={links} more={more} cols={cols} />
     </Disclosure>
   );
 }

@@ -29,6 +29,14 @@
  * These sections are a client proposal's (SafarDesk's), byte for byte as
  * they shipped; an open proposal (Odanta, 11 Oct 2026) renders its own
  * (./OpenSections.tsx), which share the pieces exported here.
+ *
+ * SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/
+ * plan.md 4.1.2, PP4): SafarDesk's H1 now carries the product's name and
+ * its phrase in one line, so the header sets an H1 that long in the open
+ * proposals' smaller size and leaves the second line out when the content's
+ * `subtitle` is empty. Nothing else on its page changed: the "At a glance"
+ * block takes an optional slot under it (an open proposal's jump row) and a
+ * need takes an optional id, and SafarDesk's content sets neither.
  */
 import Image from "next/image";
 import type { ReactNode } from "react";
@@ -235,6 +243,9 @@ export function Section({
 
 /* ———————————————— 1. header: the cover ———————————————— */
 
+/** An H1 longer than this is a whole line, not a name: it takes the smaller size ("Student and Driver Management Platform" was 38) */
+const LONG_H1 = 48;
+
 function CoverCard({ p }: { p: Proposal }) {
   const row = "border-t border-[#0b0d12]/20 pt-3";
   const dt = "text-[0.8125rem] leading-snug text-[#0b0d12]/70";
@@ -294,10 +305,24 @@ export function ProposalHeader({ p, path }: { p: Proposal; path: string }) {
               {p.kicker}
             </p>
             <h1 className="text-fg">
-              <DisplayTitle lines={[p.h1]} className="text-display-l mb-[calc(0.12em_+_1rem)]" />{" "}
-              <span className="hero-lift block max-w-[34ch] text-balance text-h3 font-normal tracking-[-0.02em] text-fg-2 [--d:0.3s]">
-                {p.subtitle}
-              </span>
+              {/* a short name keeps the display size; an H1 that is a whole line (the product's name with its phrase)
+                  takes the open proposals' size, on the page and on the PDF's cover (proposal.css .pp-open-h1) */}
+              <DisplayTitle
+                lines={[p.h1]}
+                className={
+                  p.h1.length > LONG_H1
+                    ? "pp-open-h1 text-[clamp(2.25rem,1.35rem+3.2vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
+                    : "text-display-l mb-[calc(0.12em_+_1rem)]"
+                }
+              />
+              {p.subtitle && (
+                <>
+                  {" "}
+                  <span className="hero-lift block max-w-[34ch] text-balance text-h3 font-normal tracking-[-0.02em] text-fg-2 [--d:0.3s]">
+                    {p.subtitle}
+                  </span>
+                </>
+              )}
             </h1>
             <div className="pp-screen-only hero-fade mt-8 flex flex-wrap items-center gap-3 [--d:0.4s] md:mt-9">
               <StartButton link={p.cta.start} />
@@ -393,7 +418,8 @@ export function TourSection({ p, kit }: { p: ClientProposal; kit: ProposalKit })
 
 /* ———————————————— 3. at a glance, 4. summary ———————————————— */
 
-export function GlanceSection({ p, tpl }: { p: Proposal; tpl?: boolean }) {
+/** `after`: a row under the block (an open proposal's jump row, SEO release 1); absent, the section is as it shipped */
+export function GlanceSection({ p, tpl, after }: { p: Proposal; tpl?: boolean; after?: ReactNode }) {
   return (
     <Section id="at-a-glance" title="At a glance" tpl={tpl}>
       <div className="pp-keep rounded-panel bg-[#f1ece2] px-5 py-3 text-[#0b0d12] sm:px-7 sm:py-4">
@@ -413,6 +439,7 @@ export function GlanceSection({ p, tpl }: { p: Proposal; tpl?: boolean }) {
           ))}
         </dl>
       </div>
+      {after}
     </Section>
   );
 }
@@ -440,6 +467,7 @@ export function NeedsSection({ p }: { p: Proposal }) {
         {p.needs.map((n, i) => (
           <li
             key={n.need}
+            id={n.anchor}
             className="pp-keep pp-need grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-line py-5 md:grid-cols-[2.5rem_minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-x-8 md:py-7"
           >
             <span aria-hidden className="grid size-9 place-items-center rounded-[6px] bg-[#c6f432] text-[0.9375rem] font-semibold text-[#0b0d12] tnum">

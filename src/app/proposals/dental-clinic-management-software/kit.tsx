@@ -34,5 +34,7 @@ import { OdantaLockup } from "@/components/proposals/dental/logo";
 import { DentalScreens } from "@/components/proposals/dental/DentalScreens";
 import type { ProposalKit } from "../_components/kit-types";
 import { OdantaScreensPrint } from "./print-sheets";
+// Odanta's own print rules (sections D and E, and the two colour panels, on paper), scoped to its data-product; see the file's head
+import "./print.css";
 
 export const kit: ProposalKit = { Logo: OdantaLockup, Screens: DentalScreens, ScreensPrint: OdantaScreensPrint };

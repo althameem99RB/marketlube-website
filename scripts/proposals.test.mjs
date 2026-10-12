@@ -12,6 +12,13 @@
  *
  * Tailora (pet care) and Lintora (the construction ERP, docs/research/construction-2026-10-11/), the same day:
  * a block each at the end, on the same lines as Odanta's.
+ *
+ * SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/plan.md 4.1 and 8.2), the shared part, in
+ * its own block after the price lint's: SafarDesk's H1 (PP4), the hub's title, description and H1 in the plan's exact
+ * words, the footer's "Software we build" list, the names a list prints, the shape of each optional field (the module
+ * blocks' headings and anchors, sections D and E, the jump row, the walk-through, the FAQ links), held for every
+ * proposal that fills one, and the two lint warnings (proposal-reach and screen-heading), each proven to bite. Each
+ * product's own pinned strings sit in its own block below.
  *   node scripts/proposals.test.mjs
  *   node --experimental-strip-types --test scripts/proposals.test.mjs
  * (On a Node that doesn't strip types by default, the first form runs itself again with the flag.)
@@ -94,8 +101,14 @@ test("Kuwait: names, title and the SafarDesk product", () => {
   assert.ok(kuwait, `no proposal "${SLUG}"`);
   assert.equal(kuwait.productName, "SafarDesk");
   assert.equal(kuwait.title, "School Transport Management System, Kuwait: Proposal");
-  assert.equal(kuwait.h1, "Student and Driver Management Platform");
-  assert.equal(kuwait.subtitle, "A transport management system for a student transport company in Kuwait");
+  assert.equal(kuwait.title.length, 52, "no change in SEO release 1 (plan 4.1.2, PP4)");
+  // SEO release 1 (plan 4.1.2, PP4): the H1 carries the product's name and its phrase in one line; the old H1 moved
+  // to the small line above it, and the old second line is now part of the H1, so there is none
+  assert.equal(kuwait.h1, "SafarDesk: a school transport management system for a student transport company in Kuwait");
+  assert.equal(kuwait.kicker, "Proposal · Student and Driver Management Platform");
+  assert.equal(kuwait.subtitle, "", "the H1 says it all: no second line");
+  assert.ok(kuwait.h1.toLowerCase().includes(kuwait.keywords[0]), `the H1 carries the page's main phrase, "${kuwait.keywords[0]}"`);
+  assert.equal(kuwait.metaDescription.length, 157, "no change in SEO release 1");
 });
 
 test("Kuwait: the 7 needs in their order, the 5 roles, the 9 sample screens", () => {
@@ -234,6 +247,10 @@ test("JSON-LD: a Service from Marketlube with one Offer, INR 250000, valid until
   assert.equal(svc.offers.url, `https://marketlube.in/proposals/${SLUG}#price`);
   assert.equal(svc.subjectOf["@id"], S.proposalVideoObject(kuwait)["@id"]);
   assert.doesNotMatch(JSON.stringify(svc), /FAQPage|AggregateRating|Review|"Product"/);
+  // SEO release 1: the H1 names the product, so the Service's name is the H1 alone (never "SafarDesk: SafarDesk: ...")
+  // and its type is that line without the name
+  assert.equal(svc.name, "SafarDesk: a school transport management system for a student transport company in Kuwait");
+  assert.equal(svc.serviceType, "A school transport management system for a student transport company in Kuwait");
 });
 
 test("JSON-LD: the tour's VideoObject (absolute files on marketlube.in, ISO duration, a dated upload)", () => {
@@ -296,24 +313,282 @@ test("price lint: a client's quote is never held to prices.ts; an open proposal 
   assert.equal(IT.isClientQuotePath("/services/proposals"), false);
 });
 
+/* ———————————————— SEO release 1, the shared part (12 Oct 2026; product SEO plan 4.1, 4.2 and 8.2) ———————————————— */
+
+const HUB = await load("app/proposals/_lib/hub-copy.ts");
+const LT = await load("lib/linked-text.ts");
+const BLINT = await import("./lib/buyer-lint.mjs");
+
+/** No rank word in a title or a heading (plan section 6): whole words, so "stop" and "laptop" pass */
+const RANK_WORDS = /\b(?:best|top|leading|award-winning)\b|#1|\bNo\. ?1\b/i;
+
+test("release 1, the hub: its title, description and H1 in the plan's exact words (55, absolute; 160), and the four designs it names", () => {
+  assert.equal(HUB.HUB_TITLE, "Software We Design and Build: Screens, Scope and Prices");
+  assert.equal(HUB.HUB_TITLE.length, 55);
+  assert.ok(HUB.HUB_TITLE.length + " | Marketlube".length > 60, "55 characters: the suffix would pass 60, so the title is absolute");
+  assert.equal(
+    HUB.HUB_DESCRIPTION,
+    "Four software designs from Marketlube, built to order: construction ERP, dental clinic, pet care and school transport. See the screens, scope and price of each.",
+  );
+  assert.equal(HUB.HUB_DESCRIPTION.length, 160);
+  assert.equal(`${HUB.HUB_H1} ${HUB.hubKicker(F.countWord(R.proposals.length))}`, "Software we design and build: four ready designs, each with its screens, scope and price");
+  // the description names four trades: it is true only while the registry holds exactly these four designs
+  assert.deepEqual(R.proposals.map((p) => p.slug).sort(), [CONSTRUCTION, DENTAL, PETS, SLUG].sort(), "a fifth design means a new description for the hub");
+  for (const s of [HUB.HUB_TITLE, HUB.HUB_DESCRIPTION, HUB.HUB_H1, HUB.hubKicker("four")]) {
+    assert.doesNotMatch(s, RANK_WORDS, s);
+    assert.doesNotMatch(s, /—|\s–\s|\bstudio\b/i, s);
+    assert.deepEqual(IT.ownBrandHits(s), [], `never "Marketlube products": ${s}`);
+  }
+  // the pattern bites, and innocent words pass
+  assert.match("The best dental software", RANK_WORDS);
+  assert.match("Top 10 ERPs", RANK_WORDS);
+  assert.doesNotMatch("A one-stop laptop set-up", RANK_WORDS);
+});
+
+test("release 1, the footer's list: \"Software we build\", the four pages in the buyer's words, then \"All designs\"", () => {
+  assert.equal(R.PROPOSAL_NAV_TITLE, "Software we build");
+  const nav = R.proposalNav();
+  assert.deepEqual(nav.links, [
+    { label: "Construction ERP software", href: `/proposals/${CONSTRUCTION}` },
+    { label: "Dental clinic software", href: `/proposals/${DENTAL}` },
+    { label: "Pet care software", href: `/proposals/${PETS}` },
+    { label: "School transport software", href: `/proposals/${SLUG}` },
+  ]);
+  assert.deepEqual(nav.all, { label: "All designs", href: "/proposals" }, "the hub, while it is indexable");
+  for (const l of [...nav.links, nav.all]) {
+    assert.doesNotMatch(l.label, /proposal/i, `no buyer looks for a "proposal": ${l.label}`);
+    assert.doesNotMatch(l.label, RANK_WORDS, l.label);
+  }
+  assert.deepEqual(IT.ownBrandHits(R.PROPOSAL_NAV_TITLE), [], "\"Marketlube products\" fails the own-brand lint, so it is never the heading");
+  assert.ok(IT.ownBrandHits("Marketlube products").length > 0, "and the lint does bite on it");
+});
+
+test("release 1, a proposal's name in a list: the product's name once, wherever the H1 carries it", () => {
+  const at = (h1) => ({ productName: "Lintora", h1 });
+  assert.equal(R.proposalListName(at("Lintora: construction ERP for contractors")), "Lintora: construction ERP for contractors");
+  // the open pages put the phrase first and the name last (plan 4.1.2): never "Lintora: Custom ... : Lintora"
+  assert.equal(R.proposalListName(at("Custom construction ERP software for contractors: Lintora")), "Custom construction ERP software for contractors: Lintora");
+  assert.equal(R.proposalListName(at("Student and Driver Management Platform")), "Lintora: Student and Driver Management Platform");
+  assert.equal(R.proposalPhrase(at("Lintora: construction ERP for contractors")), "Construction ERP for contractors");
+  assert.equal(R.proposalPhrase(at("Custom construction ERP software for contractors: Lintora")), "Custom construction ERP software for contractors");
+  assert.equal(R.proposalPhrase(at("pet care management software")), "Pet care management software");
+  for (const p of R.proposals) {
+    const name = R.proposalListName(p);
+    assert.equal(name.split(p.productName).length - 1, 1, `${p.slug}: "${name}" names ${p.productName} once`);
+    assert.ok(!R.proposalPhrase(p).includes(p.productName), `${p.slug}: the phrase "${R.proposalPhrase(p)}" has no product name`);
+  }
+});
+
+/** The ids a proposal page's own sections use: a module block's anchor is never one of them */
+const SECTION_IDS = [
+  "tour", "at-a-glance", "summary", "fit", "builder", "needs", "ai", "roles", "screens", "a-day", "coverage", "countries", "tech", "customise",
+  "other-software", "work", "timeline", "price", "price-gulf-care", "extras", "included", "terms", "questions", "next-steps", "related", "designs",
+];
+/** The jump row, as plan 4.1.1 F sets it: five links, in this order */
+const JUMP = [
+  { label: "Who it is for", id: "fit" },
+  { label: "Features", id: "needs" },
+  { label: "Screens", id: "screens" },
+  { label: "Price", id: "price" },
+  { label: "Who builds it", id: "builder" },
+];
+const words = (s) => s.trim().split(/\s+/).filter(Boolean).length;
+
+test("release 1, the module blocks: a renamed heading has its anchor and its \"part of\" line; at most four on a page; the coverage links resolve", () => {
+  for (const p of R.proposals) {
+    const at = p.slug;
+    const anchors = p.needs.flatMap((n) => (n.anchor ? [n.anchor] : []));
+    assert.equal(new Set(anchors).size, anchors.length, `${at}: an anchor used twice`);
+    for (const a of anchors) {
+      assert.match(a, /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/, `${at}: anchor "${a}" (lower case, digits and hyphens)`);
+      assert.ok(!SECTION_IDS.includes(a) && !a.endsWith("-title"), `${at}: anchor "${a}" is a section's own id`);
+    }
+    const renamed = p.needs.filter((n) => n.heading);
+    assert.ok(renamed.length <= 4, `${at}: ${renamed.length} renamed headings (plan 4.1.3: at most four on a page)`);
+    for (const n of renamed) {
+      assert.ok(n.anchor, `${at}: "${n.heading}" has no anchor (each renamed H3 gets one)`);
+      assert.ok(n.partOf && /\S/.test(n.partOf), `${at}: "${n.heading}" has no partOf line (its first sentence says it is part of the product)`);
+      assert.ok(n.partOf.includes(p.productName) || /\badd-on\b/i.test(n.partOf), `${at}: "${n.partOf}" names the product, or says it is an add-on`);
+      assert.doesNotMatch(n.heading, RANK_WORDS, `${at}: a rank word in "${n.heading}"`);
+      assert.ok(n.heading.length <= 70, `${at}: "${n.heading}" is ${n.heading.length} characters: a heading reads as a plain label`);
+      assert.notEqual(n.heading, n.module, `${at}: "${n.heading}" renames nothing`);
+      assert.ok(n.module, `${at}: the short module label stays`);
+    }
+    // a client proposal keeps its buyer's own headings (PP4: SafarDesk's seven needs are one buyer's words)
+    if (!R.isOpenProposal(p)) {
+      assert.equal(renamed.length, 0, `${at}: a client's quote keeps its headings`);
+      continue;
+    }
+    for (const r of p.coverage.rows) if (r.anchor) assert.ok(anchors.includes(r.anchor), `${at}: the coverage row "${r.area}" links #${r.anchor}, which no module block has`);
+    // each renamed block is linked from the coverage table (plan 4.1.1 C)
+    const linked = new Set(p.coverage.rows.flatMap((r) => (r.anchor ? [r.anchor] : [])));
+    for (const n of renamed) assert.ok(linked.has(n.anchor), `${at}: no coverage row links "${n.heading}" (#${n.anchor})`);
+  }
+});
+
+test("release 1, section D (fit): three to five situations, real screens, the other option second, 300 to 450 words, no rank word", () => {
+  for (const p of R.proposals.filter(R.isOpenProposal)) {
+    const fit = p.fit;
+    if (!fit) continue; // nothing renders until the product fills it
+    const at = p.slug;
+    assert.ok(fit.points.length >= 3 && fit.points.length <= 5, `${at}: ${fit.points.length} situations (three to five)`);
+    assert.equal(new Set(fit.points.map((x) => x.title)).size, fit.points.length, `${at}: a situation twice`);
+    const ids = new Set(p.screens.map((s) => s.id));
+    for (const pt of fit.points) {
+      assert.ok(/\S/.test(pt.title) && /\S/.test(pt.body), `${at}: an empty situation`);
+      for (const id of pt.screens ?? []) assert.ok(ids.has(id), `${at}: "${pt.title}" names the screen "${id}", which the page does not have`);
+      // each with a number from our own design or a sample screen (plan 4.1.1 D)
+      assert.ok(/\d/.test(pt.body) || (pt.screens ?? []).length > 0, `${at}: "${pt.title}" has neither a number nor a sample screen`);
+    }
+    assert.ok(/\S/.test(fit.other.title) && fit.other.body.length >= 1 && fit.other.body.every((b) => /\S/.test(b)), `${at}: the "other option" part is empty`);
+    assert.match(fit.other.title, /better buy/i, `${at}: "${fit.other.title}" (plan: "When a monthly plan is the better buy", or its like)`);
+    if (fit.other.link) assert.match(fit.other.link.href, /^\/blog\/[a-z0-9-]+$/, `${at}: the decision post, a /blog address`);
+    const all = [fit.lead ?? "", ...fit.points.flatMap((x) => [x.title, x.body]), fit.counts ?? "", fit.other.title, ...fit.other.body].join(" ");
+    assert.ok(words(all) >= 300 && words(all) <= 450, `${at}: section D is ${words(all)} words (300 to 450)`);
+    for (const h of [`Who ${p.productName} is the right choice for`, fit.other.title, ...fit.points.map((x) => x.title)]) assert.doesNotMatch(h, RANK_WORDS, `${at}: a rank word in "${h}"`);
+    // our own counts are what we found on the pages we read, never a claim about every product
+    if (fit.counts) assert.doesNotMatch(fit.counts, /no other (?:software|product|system)|the only/i, `${at}: "${fit.counts}"`);
+  }
+});
+
+test("release 1, section E (builder): built before with where to check, new for you, the checks; links sit on the words they name", () => {
+  for (const p of R.proposals.filter(R.isOpenProposal)) {
+    const b = p.builder;
+    if (!b) continue;
+    const at = p.slug;
+    assert.ok(b.builtBefore.length >= 3, `${at}: ${b.builtBefore.length} "built before" rows`);
+    assert.equal(new Set(b.builtBefore.map((r) => r.part)).size, b.builtBefore.length, `${at}: a part twice`);
+    for (const r of b.builtBefore) {
+      assert.ok(/\S/.test(r.part) && /\S/.test(r.built), `${at}: an empty "built before" row`);
+      assert.match(r.built, /Xale|ReelsBuddy|ZAJEL/, `${at}: "${r.built}" names none of the work it rests on`);
+      for (const l of r.check ?? [])
+        assert.match(l.href, /^(?:\/case-studies\/[a-z0-9-]+|\/services\/[a-z0-9-]+|https:\/\/(?:www\.)?xale\.in(?:\/[a-z0-9-]*)?)$/, `${at}: "${l.label}" → ${l.href} (a case study, a service page or xale.in)`);
+    }
+    assert.ok(b.newForYou.length >= 3 && b.newForYou.every((x) => /\S/.test(x)), `${at}: "new for you" says what we have never built`);
+    assert.ok(b.checks.length >= 3, `${at}: ${b.checks.length} checks`);
+    for (const c of b.checks) {
+      // the page throws at build time when a link's words are not in its sentence; so does this
+      const runs = LT.linkRuns(c.text, (c.links ?? []).map((l) => ({ text: l.label, href: l.href })));
+      assert.equal(runs.map((r) => r.text).join(""), c.text);
+    }
+    const all = JSON.stringify(b);
+    assert.doesNotMatch(all, /our (?:own )?product/i, `${at}: Xale is made by Xale Private Limited, never "our product"`);
+    assert.doesNotMatch(all, /we sell both kinds/i, `${at}: Marketlube does not sell Xale (plan 4.2.2)`);
+    assert.deepEqual(IT.ownBrandHits(strings(b).map(([, v]) => v).join("\n")), [], `${at}: the own-brand lint`);
+    // ZAJEL's line is for the pages that carry its card (Odanta's; never Tailora's or Lintora's)
+    if (!p.work.some((w) => /zajel/i.test(w.name))) assert.doesNotMatch(all, /zajel/i, `${at}: no ZAJEL card on this page, so no ZAJEL line`);
+  }
+});
+
+test("release 1, the jump row, the walk-through and the FAQ links, where a proposal has them", () => {
+  for (const p of R.proposals.filter(R.isOpenProposal)) {
+    const at = p.slug;
+    if (p.jump) assert.deepEqual(p.jump, JUMP, `${at}: the jump row is plan 4.1.1 F's five links, in order`);
+    // a row with links to sections the page does not have yet would print them missing: fill D and E with it
+    if (p.jump) assert.ok(p.fit && p.builder, `${at}: the jump row links "fit" and "builder", so both sections are filled`);
+    const w = p.walkthrough;
+    if (w) {
+      assert.match(w.step, /20-minute/, `${at}: "${w.step}"`);
+      assert.match(w.step, /HiLITE Business Park/, `${at}: the office, as the site writes it`);
+      assert.ok(/\S/.test(w.cta.label), `${at}: the walk-through's call to action has a label`);
+      assert.match(w.cta.href, /^(?:https:\/\/wa\.me\/|\/contact(?:\?|$))/, `${at}: WhatsApp or the contact page: ${w.cta.href}`);
+      assert.notEqual(w.cta.label, p.cta.start.label, `${at}: a second call to action, not "Start this project" twice`);
+      assert.ok(!p.nextSteps.includes(w.step), `${at}: the template prints the walk-through as step 2; it is not in nextSteps as well`);
+      // it comes before the step that asks for the advance (today's step 2)
+      assert.match(p.nextSteps[1], /advance/i, `${at}: the advance is the step after the walk-through`);
+      assert.doesNotMatch(p.nextSteps[0], /advance/i, `${at}: step 1 asks for no money`);
+    }
+    const targets = new Set([...SECTION_IDS, ...p.needs.flatMap((n) => (n.anchor ? [n.anchor] : []))]);
+    for (const f of p.faqs)
+      if (f.link) {
+        if (f.link.href.startsWith("#")) assert.ok(targets.has(f.link.href.slice(1)), `${at}: "${f.q}" links ${f.link.href}, which is no section of the page`);
+        else assert.match(f.link.href, /^\/[a-z]/, `${at}: "${f.q}" links ${f.link.href}`);
+      }
+    // one neutral choosing question may carry the buyer's "best" phrase (plan section 6); no other question, and no answer as our own claim
+    const best = p.faqs.filter((f) => /\bbest\b/i.test(f.q));
+    assert.ok(best.length <= 1, `${at}: "best" in ${best.length} questions (one at most)`);
+    for (const f of best) assert.match(f.q, /^How do you choose\b/i, `${at}: "${f.q}" (a neutral choosing question that ranks nobody)`);
+  }
+  // SafarDesk fills none of the new fields: only its H1 changed in release 1
+  assert.equal(kuwait.fit, undefined);
+  assert.equal(kuwait.builder, undefined);
+  assert.equal(kuwait.jump, undefined);
+  assert.equal(kuwait.walkthrough, undefined);
+  assert.ok(kuwait.needs.every((n) => !n.heading && !n.anchor && !n.partOf));
+  assert.ok(kuwait.faqs.every((f) => !f.link));
+});
+
+test("release 1, the screen-heading warning (L16): an <h1> or <h2> inside a sample screen is reported; the section's own heading is not", () => {
+  const page = (screens, header = "<h1>Custom construction ERP software: Lintora</h1>") =>
+    `<main><div data-proposal=""><header class="pp-cover relative">${header}</header>` +
+    `<section id="at-a-glance" class="pp-section container-x"><h2 id="at-a-glance-title">At a glance</h2></section>` +
+    `<section id="screens" aria-labelledby="screens-title" class="pp-section container-x"><h2 id="screens-title" class="text-h2">Sample screens</h2>${screens}</section>` +
+    `<section id="a-day" class="pp-section container-x"><h2 id="a-day-title">A day with Lintora</h2></section></div></main>`;
+  assert.deepEqual(IT.screenHeadingHits(page("<div><p>Good morning, Anil</p><h3>Projects</h3></div>")), [], "a title that is not a heading tag, and H3s, are fine");
+  const h2 = IT.screenHeadingHits(page("<div><h2 class=\"t\">Good morning, <b>Anil</b></h2></div>"));
+  assert.equal(h2.length, 1);
+  assert.match(h2[0], /<h2> inside the sample screens: "Good morning, Anil"/);
+  assert.match(IT.screenHeadingHits(page("<div><h1>Today at Sample Pet Care</h1></div>"))[0], /<h1> inside the sample screens/);
+  // the hero's picture repeats the first screen: a heading there is reported too, the page's own H1 is not
+  const hero = IT.screenHeadingHits(page("", "<h1>Lintora</h1><div><h2>Good morning, Anil</h2></div>"));
+  assert.equal(hero.length, 1);
+  assert.match(hero[0], /<h2> in the header/);
+  assert.match(IT.screenHeadingHits(page("", "<h1>Lintora</h1><h1>Today</h1>"))[0], /second <h1> in the header/);
+  // the next section's heading is not inside the screens
+  assert.deepEqual(IT.screenHeadingHits(page("")), []);
+  assert.deepEqual(IT.screenHeadingHits("<main><h1>No screens here</h1><h2>Nor here</h2></main>"), []);
+});
+
+test("release 1, the proposal-reach warning (L10): three indexable pages outside /proposals, counted from their main content", () => {
+  assert.equal(IT.REACH_MIN, 3);
+  const T = "/proposals/pet-care-management-software";
+  const src = (path, links, indexable = true) => ({ path, indexable, links: new Set(links) });
+  const sources = [
+    src("/services/erp-development", [T, "/proposals"]),
+    src("/services/custom-software-development", [T, "/proposals"]),
+    src("/pricing", [T], false), // noindex: never counted
+    src("/proposals/construction-erp-software", [T]), // inside /proposals: never counted
+    src("/proposals", [T]),
+    src("/", ["/proposals"]),
+    src("/services", ["/proposals"]),
+  ];
+  const [pet, hub] = IT.proposalReach([T, "/proposals"], sources);
+  assert.deepEqual(pet.from, ["/services/custom-software-development", "/services/erp-development"]);
+  assert.equal(pet.short, true, "two pages: below three, so the lint warns");
+  assert.deepEqual(hub.from, ["/", "/services", "/services/custom-software-development", "/services/erp-development"]);
+  assert.equal(hub.short, false);
+  assert.equal(IT.proposalReach([T], [...sources, src("/blog/pet-grooming-software-cost-india", [T])])[0].short, false, "a third page clears it");
+  assert.equal(IT.isProposalPath("/proposals"), true);
+  assert.equal(IT.isProposalPath(T), true);
+  assert.equal(IT.isProposalPath("/proposalsx"), false);
+  // a footer link is not a main-content link: the lint reads <main> only (buyer-lint.mjs mainLinks)
+  const html = `<body><main><nav aria-label="Breadcrumb"><a href="/proposals">Proposals</a></nav><p><a href="/services/erp-development">ERP</a></p></main><footer><a href="${T}">Pet care software</a></footer></body>`;
+  assert.deepEqual([...BLINT.mainLinks(html)], ["/services/erp-development"]);
+});
+
 /* ———————————————— Odanta, the open proposal (11 Oct 2026; plan §5.9, §9.5) ———————————————— */
 
 const ODANTA_PATH = `/proposals/${DENTAL}`;
 /** Every string of Odanta's content but the WhatsApp link's encoded message */
 const dentalStrings = () => strings(dental).filter(([at]) => at !== "cta.start.href");
 
-test("Odanta: the strings as the plan measured them (title 41, meta 140 to 160 with dental-core's figure, H1, kicker)", () => {
+test("Odanta: the strings as SEO release 1 sets them (plan 4.1.2, PP2: title 48 and absolute, meta 160 with dental-core's figure, H1, kicker)", () => {
   assert.ok(dental, `no proposal "${DENTAL}"`);
   assert.equal(dental.kind, "open");
   assert.equal(dental.slug, DENTAL);
   assert.equal(dental.productName, "Odanta");
-  assert.equal(dental.title, "Odanta: Dental Clinic Management Software");
-  assert.equal(dental.title.length, 41);
-  assert.equal(`${dental.title} | Marketlube`.length, 54, "the suffix fits (60 at most)");
-  assert.ok(dental.metaDescription.length >= 140 && dental.metaDescription.length <= 160, `meta ${dental.metaDescription.length}`);
+  // the phrase first and the product's name last, with "custom" (the search this page owns since DN7's retitle)
+  assert.equal(dental.title, "Custom Dental Clinic Management Software: Odanta");
+  assert.equal(dental.title.length, 48);
+  assert.equal(`${dental.title} | Marketlube`.length, 61, "one past 60 with the suffix, so the title is absolute");
+  assert.equal(
+    dental.metaDescription,
+    "Odanta, dental clinic software we build to order, from INR 1,00,000: calendar, billing, stock, reminders, a patient app. No clinic runs it yet. See the screens.",
+  );
+  assert.equal(dental.metaDescription.length, 160);
   const inr = /from (INR [\d,]+)/.exec(dental.metaDescription)?.[1];
   assert.equal(inr, F.fromIn("dental-core", "INR"), "the meta's figure is dental-core's, from prices.ts");
-  assert.equal(dental.h1, "Odanta: dental clinic management software, built for your clinic");
+  assert.equal(dental.h1, "Custom dental clinic management software, built for your clinic: Odanta");
   assert.equal(
     dental.subtitle,
     "Calendar, patients, billing and accounts, stock, a patient app, reminders, and an AI assistant and receptionist, for clinics in India and the Gulf",
@@ -321,8 +596,149 @@ test("Odanta: the strings as the plan measured them (title 41, meta 140 to 160 w
   assert.equal(dental.kicker, "Proposal · Custom dental clinic software");
   assert.doesNotMatch(`${dental.title} ${dental.h1}`, /\b(?:best|top)\b|#1/i);
   const m = S.proposalMetadata(dental);
-  assert.equal(m.title, dental.title, "54 with the suffix: no absolute title");
+  assert.deepEqual(m.title, { absolute: dental.title }, "61 with the suffix: the title prints as written");
+  assert.equal(m.description, dental.metaDescription);
   assert.equal(m.alternates.canonical, `https://marketlube.in${ODANTA_PATH}`);
+  // the lists that name the page (the hub, llms.txt) print the product's name once, and the phrase without it
+  assert.equal(R.proposalListName(dental), dental.h1);
+  assert.equal(R.proposalPhrase(dental), "Custom dental clinic management software, built for your clinic");
+});
+
+/** How many times `phrase` is in `text`, whatever its case */
+const dentalTimesIn = (text, phrase) => text.toLowerCase().split(phrase.toLowerCase()).length - 1;
+
+test("Odanta, release 1: the main phrase four times and no more (the title, the H1, In short's first paragraph, one H2)", () => {
+  const PHRASE = "dental clinic management software";
+  assert.equal(dental.keywords[0], PHRASE);
+  assert.equal(dentalTimesIn(dental.title, PHRASE), 1, "the title");
+  assert.equal(dentalTimesIn(dental.h1, PHRASE), 1, "the H1");
+  assert.equal(dentalTimesIn(dental.summary[0], PHRASE), 1, "the first paragraph of \"In short\"");
+  assert.equal(dentalTimesIn(dental.headings.needs, PHRASE), 1, "one H2, the module blocks'");
+  // nowhere else in what the page prints: the film's name and the keywords are markup (the VideoObject and the
+  // keywords meta), never page text
+  const MARKUP = /^(?:title|h1|summary\[0\]|headings\.needs|tour\.name|keywords\[\d+\])$/;
+  for (const [at, s] of dentalStrings()) if (!MARKUP.test(at)) assert.equal(dentalTimesIn(s, PHRASE), 0, `${at}: "${s}"`);
+  // and the page's other H2s do not carry it
+  for (const h of [dental.ai.title, dental.coverage.title, dental.markets.title, dental.customise.title, dental.otherSoftware.title, dental.headings.faqs])
+    assert.equal(dentalTimesIn(h, PHRASE), 0, h);
+});
+
+test("Odanta, release 1: three module blocks in the buyer's words, each with its anchor, its \"part of\" line and its coverage link (plan 4.1.3)", () => {
+  const renamed = dental.needs.filter((n) => n.heading).map((n) => [n.module, n.heading, n.anchor]);
+  assert.deepEqual(renamed, [
+    ["Calendar and front desk", "Dental appointment software: calendar and front desk", "appointments"],
+    ["Billing", "Dental billing software: sittings, advances and dues", "dental-billing"],
+    ["Stock", "Dental inventory and stock", "dental-inventory"],
+  ]);
+  for (const n of dental.needs.filter((x) => x.heading)) assert.match(n.partOf, /^Part of Odanta Core\./, `${n.module}: "${n.partOf}"`);
+  // each is linked from the coverage row of the same name
+  for (const [area, , anchor] of renamed) assert.equal(dental.coverage.rows.find((r) => r.area === area)?.anchor, anchor, area);
+  assert.equal(dental.coverage.rows.filter((r) => r.anchor).length, 3);
+  // the eleven needs are the founder's, in their order; no module was renamed or dropped
+  assert.deepEqual(
+    dental.needs.map((n) => n.module),
+    ["Calendar and front desk", "Patients", "Chart, plans and prescriptions", "Patient app", "Billing", "Accounts", "Automations", "Stock", "Today's follow-ups", "Ask Odanta", "Odanta Voice"],
+  );
+});
+
+test("Odanta, release 1: sections D and E, the jump row, the walk-through, where we are, and the one choosing question", async () => {
+  const D = await load("components/proposals/dental/data.ts");
+  // D: five situations, each showing a real sample screen and a number of the design's or the sample clinic's
+  const fit = dental.fit;
+  assert.ok(fit, "section D is filled");
+  assert.equal(fit.points.length, 5);
+  for (const pt of fit.points) {
+    assert.ok(/\d/.test(pt.body), `"${pt.title}" carries a number`);
+    assert.ok(pt.screens?.length, `"${pt.title}" names its sample screen`);
+  }
+  const body = (re) => fit.points.find((pt) => re.test(pt.title)).body;
+  // the shares are the sample clinic's three visiting dentists' (data.ts SHARES and DENTISTS)
+  const shares = D.SHARES.rows.map((r) => r.pct);
+  assert.deepEqual(shares, [45, 40, 35]);
+  assert.ok(body(/visiting dentists/).includes(`${shares.length} visiting dentists, on 45%, 40% and 35%`));
+  assert.equal(Object.values(D.DENTISTS).filter((d) => d.visiting).length, shares.length);
+  // one plan paid in three parts; 64 open bills in four age bands (ATHIRA_PLAN, MONEY, AGEING)
+  assert.equal(D.ATHIRA_PLAN.payments.length, 3);
+  assert.ok(body(/sittings/).includes("paid in 3 parts"));
+  assert.ok(body(/sittings/).includes(`${D.MONEY.openBills} open bills into ${D.AGEING.length} age bands`));
+  // the main branch's chairs and the clinic's dentists (BRANCHES, DENTISTS); the starter rules as the page counts them
+  const main = D.BRANCHES.find((b) => b.main);
+  assert.ok(body(/chairs and dentists/).includes(`The sample clinic has ${Object.keys(D.DENTISTS).length} dentists, and its main branch has ${main.chairs} chairs.`));
+  assert.ok(body(/chairs and dentists/).includes(F.fromIn("dental-core", "INR")), "the core's figure, from prices.ts");
+  assert.ok(body(/WhatsApp/).includes("27 starter rules"));
+  assert.ok(dental.included.some((x) => x.includes("27 starter rules")));
+  // our own count, as DN7 prints it: what the pages we read say
+  assert.match(fit.counts, /^Of 108 ranking pages .* read on 11 October 2026, 10 mention visiting dentists or a share, and 2 work an example\./);
+  // the other option second: five years of Core with care, summed from prices.ts (the build, then 57 months of care)
+  assert.equal(fit.other.title, "When a monthly plan is the better buy");
+  const fiveYears = F.inrCode(F.figureIn("dental-core", "INR") + 57 * F.figureIn("dental-care", "INR"));
+  assert.equal(fiveYears, "INR 2,14,000");
+  assert.ok(fit.other.body[0].includes(`at least ${fiveYears} before GST`), fit.other.body[0]);
+  assert.deepEqual(fit.other.link, { label: "Monthly Plan or Custom Dental Software? How to Decide", href: "/blog/custom-vs-monthly-dental-software" });
+  // no vendor is named on the page (the decision post names them)
+  const page = dentalStrings().map(([, s]) => s).join(" ");
+  assert.doesNotMatch(page, /Aumy|D-Dental|Densmart|DentiSoft|Dentobees|Dentomate|Dentospire|MolarPlus/i);
+
+  // E: what we built before, in the published words, and what is new for us
+  const b = dental.builder;
+  assert.ok(b, "section E is filled");
+  assert.equal(b.builtBefore.length, 7);
+  assert.match(b.lead, /^None of this is dental software\./);
+  assert.match(b.lead, /Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube\./);
+  assert.match(b.lead, /ReelsBuddy is a Marketlube company\./);
+  // ZAJEL: designed, development supported, never "built" (CONSENT-REGISTER, section 1)
+  const zajel = b.builtBefore.filter((r) => /ZAJEL/.test(r.built));
+  assert.equal(zajel.length, 1);
+  assert.match(zajel[0].built, /For ZAJEL, a courier in Dubai, we designed the customs portal and the app and supported their development\./);
+  assert.doesNotMatch(JSON.stringify(b), /built (?:the|its|ZAJEL's) (?:customs )?(?:portal|app)/i);
+  for (const gap of [/We have no dental client/, /NABIDH, Malaffi, Riayati, NPHIES, eClaimLink or Shafafiya/, /Hosting inside the UAE or Saudi Arabia/, /Arabic/, /An AI call that a rule starts/, /The running system/])
+    assert.ok(b.newForYou.some((x) => gap.test(x)), `"new for you" says ${gap}`);
+  assert.equal(b.checks.length, 4, "the plan's fifth check waits on the founder (PS15): nothing about the advance is added");
+  assert.doesNotMatch(JSON.stringify([fit, b, dental.faqs]), /refund|money back/i, "no refund term is invented");
+  // it replaced the \"Who builds it\" paragraph of \"In short\", and the FAQ's trust answer is one line and a link
+  assert.equal(dental.summary.length, 3);
+  assert.doesNotMatch(dental.summary.join(" "), /Xale|ReelsBuddy/);
+  const trust = dental.faqs.find((f) => /^Why trust a team/.test(f.q));
+  assert.deepEqual(trust.link, { label: "Who builds it: built before, and new for you", href: "#builder" });
+  assert.equal(sentences(trust.a).length, 1, "one line");
+
+  // F and L
+  assert.deepEqual(dental.jump.map((j) => j.id), ["fit", "needs", "screens", "price", "builder"]);
+  assert.equal(dental.walkthrough.step, "See the design on a 20-minute call, or at our office in HiLITE Business Park.");
+  const walk = new URL(dental.walkthrough.cta.href);
+  assert.equal(walk.host, "wa.me");
+  assert.match(walk.searchParams.get("text") ?? "", /20-minute walk-through of Odanta/);
+  assert.equal(dental.nextSteps.length, 4, "the template adds the walk-through as step 2: five steps on the page");
+
+  // G and I: where we are and when support runs; never \"in their (own) hours\"
+  const WHERE = "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time.";
+  assert.ok(dental.summary.at(-1).startsWith(WHERE), dental.summary.at(-1));
+  for (const [at, s] of dentalStrings()) assert.doesNotMatch(s, /in their (?:own )?hours|work with us remotely/i, `${at}: "${s}"`);
+  assert.ok(
+    dental.markets.lead.startsWith(
+      "We are in Calicut, Kerala, with no office in the Gulf. No customer in any of these countries runs Odanta yet. This is our reading of each country's rules in October 2026, not legal or tax advice.",
+    ),
+    dental.markets.lead,
+  );
+  // the Sunday gap stays explained in the FAQ
+  assert.ok(dental.faqs.some((f) => /Sunday is a working day/.test(f.a)));
+
+  // M: one neutral choosing question; \"best\" nowhere else in the content
+  const best = dentalStrings().filter(([, s]) => /\bbest\b/i.test(s));
+  assert.deepEqual(best.map(([at]) => at.replace(/\[\d+\]/, "[]")), ["faqs[].q"]);
+  assert.equal(best[0][1], "How do you choose the best dental software for a clinic in India?");
+  const choose = dental.faqs.find((f) => f.q === best[0][1]);
+  assert.match(choose.a, /a monthly plan is the better buy/);
+  assert.deepEqual(choose.link, { label: "Who Odanta is the right choice for", href: "#fit" });
+
+  // O: the page links the other three designs, and DN7 by its new title
+  for (const list of [dental.otherSoftware.links, dental.related])
+    assert.deepEqual(
+      list.filter((l) => l.href.startsWith("/proposals/")).map((l) => l.href),
+      [`/proposals/${PETS}`, `/proposals/${CONSTRUCTION}`, `/proposals/${SLUG}`],
+    );
+  assert.ok(dental.related.some((l) => l.label === "Monthly Plan or Custom Dental Software? How to Decide"));
+  assert.doesNotMatch(page, /Custom Dental Software or a Monthly Plan/, "DN7's old title");
 });
 
 test("Odanta: the honesty line (C4), word for word, and the open proposal's wording", () => {
@@ -539,7 +955,7 @@ test("Odanta: the coverage counts (199 core of 282) and the 26 areas; e-claims a
   assert.deepEqual(F.marketsFor("dental-arabic"), ["AED", "QAR", "SAR", "KWD", "OMR", "BHD"], "Arabic prints in the six Gulf markets only");
   assert.equal(dental.markets.rows.length, 7, "one country table, seven rows");
   assert.deepEqual(dental.markets.rows.map((r) => r.currency).sort(), ["AED", "BHD", "INR", "KWD", "OMR", "QAR", "SAR"]);
-  assert.equal(dental.faqs.length, 15);
+  assert.equal(dental.faqs.length, 16, "15, and the one choosing question of SEO release 1");
 });
 
 test("Odanta: the film turns the tour on (its files, the VideoObject's name, date and length); until then no VideoObject", () => {
@@ -586,15 +1002,22 @@ const PETS_PATH = `/proposals/${PETS}`;
 /** Every string of Tailora's content but the WhatsApp link's encoded message */
 const petsStrings = () => strings(pets).filter(([at]) => at !== "cta.start.href");
 
-test("Tailora: the strings as the plan sets them (title at most 60, meta 140 to 160 with pets-core's figure, H1, kicker)", () => {
+test("Tailora: the strings as the product SEO plan sets them (4.1.2, PP3: title 59, absolute; meta 152 with pets-core's figure; H1, kicker)", () => {
   assert.ok(pets, `no proposal "${PETS}"`);
   assert.equal(pets.kind, "open");
   assert.equal(pets.productName, "Tailora");
-  assert.equal(pets.title, "Tailora: Pet Care Management Software for Vets and Groomers");
+  // SEO release 1 (12 Oct 2026; plan 4.1.2 and Appendix B): the phrase first and the product's name last
+  assert.equal(pets.title, "Pet Care Management Software for Vets and Groomers: Tailora");
+  assert.equal(pets.title.length, 59);
   assert.ok(pets.title.length <= 60, `title ${pets.title.length}`);
+  assert.equal(
+    pets.metaDescription,
+    `Tailora, pet care software we build to order, from ${F.fromIn("pets-core", "INR")}: one pet record and one bill across clinic, grooming, boarding and shop. Not in use yet.`,
+  );
+  assert.equal(pets.metaDescription.length, 152);
   assert.ok(pets.metaDescription.length >= 140 && pets.metaDescription.length <= 160, `meta ${pets.metaDescription.length}`);
   assert.equal(/from (INR [\d,]+)/.exec(pets.metaDescription)?.[1], F.fromIn("pets-core", "INR"), "the meta's figure is pets-core's, from prices.ts");
-  assert.match(pets.h1, /^Tailora: pet care management software/);
+  assert.equal(pets.h1, "Pet care management software for vet clinics, groomers, boarding and pet shops: Tailora");
   assert.equal(pets.kicker, "Proposal · Custom pet care business software");
   assert.doesNotMatch(`${pets.title} ${pets.h1}`, /\b(?:best|top)\b|#1/i);
   const m = S.proposalMetadata(pets);
@@ -610,6 +1033,100 @@ test("Tailora: the strings as the plan sets them (title at most 60, meta 140 to 
 test("Tailora: the honesty line word for word, and the open proposal's wording", () => {
   assert.equal(pets.honesty, "No pet business runs Tailora yet. This is the system we would build for yours: the design, the scope and the price are ready.");
   for (const [at, s] of petsStrings()) assert.doesNotMatch(s, /you asked for|in your words|in total|valid until/i, `${at}: "${s}"`);
+});
+
+test("Tailora, SEO release 1: the phrase four times, the four buyers' headings, sections D and E, the true lines and the one choosing question", () => {
+  const PHRASE = /pet care management software/gi;
+  const count = (s) => (s.match(PHRASE) ?? []).length;
+  // plan 4.1.1 B: once each in the title, the H1, the first paragraph of "In short" and one H2 (the module blocks')
+  assert.equal(count(pets.title), 1);
+  assert.equal(count(pets.h1), 1);
+  assert.equal(count(pets.summary[0]), 1);
+  assert.equal(pets.headings.needs, "What pet care management software has to do, and where Tailora does it");
+  // nowhere else on the page: the tour's name and keywords[0] are markup (the VideoObject's and the Service's names)
+  const elsewhere = petsStrings().filter(([at]) => !["title", "h1", "summary[0]", "headings.needs", "tour.name", "keywords[0]"].includes(at));
+  for (const [at, s] of elsewhere) assert.equal(count(s), 0, `${at}: the main phrase a fifth time: "${s}"`);
+  assert.equal(count(pets.metaDescription), 0);
+
+  // plan 4.1.3: four module blocks in the buyer's words, each with its anchor, linked from its coverage row
+  const renamed = pets.needs.filter((n) => n.heading).map((n) => [n.module, n.heading, n.anchor]);
+  assert.deepEqual(renamed, [
+    ["Clinical", "Veterinary clinic software: visits, vaccines and prescriptions", "veterinary-clinic"],
+    ["Grooming", "Pet grooming software: the board from booked to picked up", "pet-grooming"],
+    ["Boarding and daycare", "Pet boarding and kennel software", "boarding-kennel"],
+    ["Stock and shop", "Pet shop billing and stock", "pet-shop-billing"],
+  ]);
+  for (const n of pets.needs.filter((x) => x.heading)) {
+    assert.match(n.partOf, /^Part of Tailora Core\b/, `${n.module}: its first line says it is part of the core`);
+    assert.equal(pets.coverage.rows.find((r) => r.area === n.module)?.anchor, n.anchor, `the coverage row "${n.module}" links #${n.anchor}`);
+  }
+  // the page is not re-aimed at vet clinics (plan 4.1.4 waits for the Planner run, PS24): the word stays out of
+  // the title, the H1, the description, the kicker and every H2 the content writes
+  for (const s of [pets.title, pets.h1, pets.metaDescription, pets.kicker, pets.subtitle, pets.headings.needs, pets.headings.faqs, pets.ai.title, pets.coverage.title, pets.markets.title])
+    assert.doesNotMatch(s, /veterinar/i, s);
+
+  // section D: the plan's H3, our own numbers, no vendor named and no vendor price (every vendor fact is a search extract)
+  assert.equal(pets.fit.points.length, 5);
+  assert.equal(pets.fit.other.title, "When a monthly plan is the better buy");
+  assert.equal(pets.fit.counts, undefined, "no dated counts of ours yet");
+  assert.equal(pets.fit.other.link, undefined, "the decision post (P5) is not written yet");
+  assert.ok(pets.fit.points.every((x) => /\d/.test(x.body) && (x.screens ?? []).length > 0), "each situation has a number and a sample screen");
+  assert.ok(pets.fit.points.some((x) => x.body.includes(`Tailora Core starts from ${F.fromIn("pets-core", "INR")} for one branch`)), "the core's figure, from prices.ts");
+  for (const [at, s] of strings(pets.fit)) assert.doesNotMatch(s, /₹|\bUSD\b|\$\d|a month\b/i, `${at}: no other seller's price is printed: "${s}"`);
+
+  // section E takes the place of the "Who builds it" paragraph in "In short" and of the FAQ's long answer
+  assert.equal(pets.summary.length, 3);
+  assert.ok(pets.summary.every((s) => !/^Who builds it/.test(s)));
+  assert.ok(pets.builder.builtBefore.length >= 6);
+  // whose software section E rests on, in the consent register's words (the paragraph "In short" carried said the same)
+  assert.match(pets.builder.lead, /Xale CRM, made by Xale Private Limited and built by the team behind Marketlube/);
+  assert.match(pets.builder.lead, /ReelsBuddy, a Marketlube company/);
+  // the rows whose words Odanta's page prints too are marked, so the family lint counts only what is new here
+  assert.deepEqual(
+    pets.builder.builtBefore.filter((r) => r.reused).map((r) => r.part),
+    ["Bills, money and accounts", "Reminders as rules, each with a run log", "Ask Tailora, the AI assistant (an add-on)", "Tailora Voice, the AI receptionist (an add-on)"],
+  );
+  assert.deepEqual(
+    pets.builder.builtBefore.slice(-2).map((r) => q(r.built)),
+    [AG.P1, `${AG.P14} ${AG.P15a} ${AG.P15b}`].map(q),
+    "the two AI rows are xale.in's approved sentences, as Odanta's page prints them",
+  );
+  assert.ok(pets.builder.newForYou.some((l) => /^Tailora itself\. Its base is not built yet/.test(l)));
+  // what protects the advance waits for the founder (PS15), and so does the price-gap answer (PS19): nothing is invented
+  // (the coverage table's Money row lists refunds on a pet parent's bill, which is a feature, not a term of ours)
+  for (const [at, s] of petsStrings().filter(([where]) => !where.startsWith("coverage.rows")))
+    assert.doesNotMatch(s, /\brefund|money back|returned in full|\bour price list|custom module/i, `${at}: "${s}"`);
+  const trust = pets.faqs.find((f) => /^Why trust a team/.test(f.q));
+  assert.deepEqual(trust.link, { label: "Who builds it: built before, and new for you", href: "#builder" });
+  assert.equal(sentences(trust.a).length, 1, "one line, then the link");
+
+  // plan 4.1.1 G: the plan's line word for word, as Odanta's page opens its own, then where a pet business can meet us;
+  // "in their own hours" is gone from both places
+  const WHERE = "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time.";
+  assert.equal(pets.summary.at(-1), `${WHERE} Pet businesses in Kozhikode, Kochi and across Kerala can meet us.`);
+  for (const [at, s] of petsStrings()) assert.doesNotMatch(s, /in their own hours/i, `${at}: "${s}"`);
+  assert.ok(pets.faqs.some((f) => /Sunday is a working day in the Gulf outside the UAE, and it is not one of our support days/.test(f.a)), "the Sunday gap, said plainly");
+  // plan 4.1.1 I: the country table's opening line, word for word
+  assert.equal(
+    pets.markets.lead,
+    "We are in Calicut, Kerala, with no office in the Gulf. No customer in any of these countries runs Tailora yet. This is our reading of each country's rules in October 2026, not legal or tax advice.",
+  );
+  // plan 4.1.1 L: the walk-through, as every open proposal words it
+  assert.equal(pets.walkthrough.step, "See the design on a 20-minute call, or at our office in HiLITE Business Park.");
+  assert.equal(pets.walkthrough.cta.label, "Ask for a walk-through");
+  assert.match(decodeURIComponent(pets.walkthrough.cta.href), /a 20-minute walk-through of Tailora/);
+  assert.equal(pets.nextSteps.length, 4, "the template adds the walk-through as step 2 of 5");
+  // plan 4.1.1 M and section 6: one neutral choosing question, with the tracker's phrase (K240), that ranks nobody
+  const choose = pets.faqs.filter((f) => /\bbest\b/i.test(`${f.q} ${f.a}`));
+  assert.equal(choose.length, 1);
+  assert.equal(choose[0].q, "How do you choose the best veterinary software in India for a clinic that also grooms and boards?");
+  assert.doesNotMatch(choose[0].a, /\bbest\b/i, "the answer is a checklist, not a claim");
+  assert.match(choose[0].a, /one app on a monthly plan will serve you well/);
+  // plan 4.1.6: the other three products, in the "other software" block and the related links
+  for (const slug of [DENTAL, CONSTRUCTION, SLUG]) {
+    assert.ok(pets.otherSoftware.links.some((l) => l.href === `/proposals/${slug}`), `"other software" links ${slug}`);
+    assert.ok(pets.related.some((l) => l.href === `/proposals/${slug}`), `the related links carry ${slug}`);
+  }
 });
 
 /** The never-list for Tailora's content: Odanta's patterns where they fit a pet business, and this build's own bans */
@@ -807,22 +1324,244 @@ const CONSTRUCTION_PATH = `/proposals/${CONSTRUCTION}`;
 /** Every string of Lintora's content but the WhatsApp link's encoded message */
 const constructionStrings = () => strings(construction).filter(([at]) => at !== "cta.start.href");
 
-test("Lintora: the strings as seo.md §5.2 sets them (title 54, absolute; meta 140 to 160 with construction-core's figure; H1, kicker)", () => {
+test("Lintora: the strings as SEO release 1 sets them (product SEO plan 4.1.2: title 57, absolute; meta 159 with construction-core's figure; the H1 with the name last; the kicker)", () => {
   assert.ok(construction, `no proposal "${CONSTRUCTION}"`);
   assert.equal(construction.kind, "open");
   assert.equal(construction.productName, "Lintora");
-  assert.equal(construction.title, "Lintora: Construction ERP for Contractors and Builders");
-  assert.ok(construction.title.length <= 60, `title ${construction.title.length}`);
-  assert.ok(construction.metaDescription.length >= 140 && construction.metaDescription.length <= 160, `meta ${construction.metaDescription.length}`);
+  assert.equal(construction.title, "Custom Construction ERP Software for Contractors: Lintora");
+  assert.equal(construction.title.length, 57, "as the plan's Appendix B measured it");
+  assert.equal(
+    construction.metaDescription,
+    `Lintora, a custom construction ERP we build for your firm, from ${F.fromIn("construction-core", "INR")}: BOQ, RA bills, labour, purchases, accounts. No firm runs it yet. See the screens.`,
+  );
+  assert.equal(construction.metaDescription.length, 159, "as the plan's Appendix B measured it, with today's figure");
   assert.equal(/from (INR [\d,]+)/.exec(construction.metaDescription)?.[1], F.fromIn("construction-core", "INR"), "the meta's figure is construction-core's, from prices.ts");
-  assert.equal(construction.h1, "Lintora: construction ERP for contractors, builders and interior fit-out firms");
-  assert.equal(construction.kicker, "Proposal · Custom construction ERP software");
+  assert.match(construction.metaDescription, /No firm runs it yet\./, "the description says nobody runs it yet");
+  assert.equal(construction.h1, "Custom construction ERP software for contractors, builders and interior fit-out firms: Lintora");
+  // the H1 opens with the main phrase, so the small line above it stops one word short of it (the phrase stays at four uses)
+  assert.equal(construction.kicker, "Proposal · Custom construction ERP");
+  assert.doesNotMatch(construction.kicker, /construction erp software/i);
   assert.equal(construction.brand.tagline, "Every site, every rupee, every day.");
-  assert.doesNotMatch(`${construction.title} ${construction.h1}`, /\b(?:best|top)\b|#1/i);
+  assert.doesNotMatch(`${construction.title} ${construction.h1} ${construction.metaDescription}`, /\b(?:best|top|leading)\b|#1/i);
   const m = S.proposalMetadata(construction);
-  assert.equal(m.title.absolute, construction.title, "54 characters: the suffix would pass 60, so the title is absolute");
+  assert.equal(m.title.absolute, construction.title, "57 characters: the suffix would pass 60, so the title is absolute");
   assert.equal(S.isoDay(construction.validUntil), P.REVIEW_ON, "validUntil is the price review day, printed \"Prices reviewed\"");
   assert.equal(S.isoDay(construction.date), "2026-10-11");
+});
+
+test("Lintora, release 1: \"construction ERP software\" four times and no more (the title, the H1, the first paragraph of \"In short\", one H2)", () => {
+  const PHRASE = /construction erp software/gi;
+  const count = (s) => (s.match(PHRASE) ?? []).length;
+  assert.equal(count(construction.title), 1, "the title");
+  assert.equal(count(construction.h1), 1, "the H1");
+  assert.equal(count(construction.summary[0]), 1, "the first paragraph of \"In short\"");
+  assert.equal(count(construction.headings.needs), 1, "one H2: the needs section's");
+  assert.equal(construction.headings.needs, "What construction ERP software has to do, and where Lintora does it");
+  // every other string the page prints is free of it. Not printed on the page: the tour's VideoObject name and the
+  // first keyword (the Service's name in the JSON-LD), and the WhatsApp link's encoded message
+  const markupOnly = new Set(["tour.name", "keywords[0]"]);
+  const four = new Set(["title", "h1", "summary[0]", "headings.needs"]);
+  for (const [at, s] of constructionStrings()) if (!markupOnly.has(at) && !four.has(at)) assert.equal(count(s), 0, `${at}: a fifth "construction ERP software": "${s}"`);
+  // the description says "custom construction ERP" (the near aim), not the head phrase a fifth time
+  assert.match(construction.metaDescription, /custom construction ERP\b/);
+  // the template's own H2s for this page carry no rank word and not the phrase
+  for (const h of ["Who Lintora is the right choice for", "Who builds it: built before, and new for you", "Lintora price, in your currency"]) assert.equal(count(h), 0);
+});
+
+test("Lintora, release 1: four module blocks in the buyer's words, each with its anchor, its \"part of\" line and its coverage row (plan 4.1.3)", () => {
+  const renamed = construction.needs.filter((n) => n.heading).map((n) => [n.module, n.heading, n.anchor]);
+  assert.deepEqual(renamed, [
+    ["Estimating and BOQ", "BOQ and estimating software", "boq-estimating"],
+    ["Subcontractors and RA bills", "RA bill and contractor billing software", "ra-bills"],
+    ["Workforce, attendance and payroll", "Labour management, attendance and payroll", "labour-management"],
+    ["Developer sales", "Real estate ERP for builders and developers", "developer-sales"],
+  ]);
+  const by = Object.fromEntries(construction.needs.filter((n) => n.anchor).map((n) => [n.anchor, n]));
+  for (const a of ["boq-estimating", "ra-bills", "labour-management"]) assert.match(by[a].partOf, /^Part of Lintora Core\b/, `#${a} is in the core`);
+  // the add-on's first line says so and points at its price, which the extras print from prices.ts. No figure in the
+  // line itself: construction-sales and the AI voice agent start at the same rupee figure today, and no string of this
+  // content may carry the voice agent's ("Lintora: the AI desk ..." below)
+  assert.equal(by["developer-sales"].partOf, "An add-on to Lintora Core, priced with the optional extras below.");
+  assert.equal(by["developer-sales"].addOn, true);
+  assert.ok(construction.extras.some((x) => x.price === "construction-sales"), "developer sales is priced in the extras");
+  // the heading says "contractor billing", and the block is the subcontractors' bills: its first line says where the client's bills are
+  assert.match(by["ra-bills"].partOf, /RA bills you raise on clients are in accounts/);
+  assert.deepEqual(
+    construction.coverage.rows.filter((r) => r.anchor).map((r) => [r.area, r.anchor]),
+    [
+      ["Estimating and preconstruction", "boq-estimating"],
+      ["Subcontractors", "ra-bills"],
+      ["Workforce, payroll and HR", "labour-management"],
+      ["Developer sales", "developer-sales"],
+    ],
+  );
+});
+
+test("Lintora, release 1: section D's situations rest on the sample company's own numbers and on prices.ts; the other option is a site app", async () => {
+  const D = await load("components/proposals/construction/data.ts");
+  const fit = construction.fit;
+  assert.ok(fit, "section D");
+  assert.equal(fit.points.length, 5);
+  assert.equal(fit.counts, undefined, "no dated count of other products yet: the vendors' own pages are not read (strengths.md 3.4)");
+  const [boards, ra, portal, group, users] = fit.points;
+  // the villa's boards and their cards
+  assert.deepEqual(boards.screens, ["boards"]);
+  assert.ok(boards.body.includes(`${D.BOARDS.length} boards with ${D.BOARD_TOTAL} cards`), boards.body);
+  assert.equal(D.BOARDS.reduce((a, b) => a + b.n, 0), D.BOARD_TOTAL);
+  // the sample subcontractor bill's deductions
+  assert.deepEqual(ra.screens, ["subcontractors", "accounts"]);
+  const rate = (id) => `${Math.round(100 * D.RA05.deductions.find((d) => d.id === id).rate)}%`;
+  assert.ok(ra.body.includes(`retention of ${rate("retention")}, advance recovery of ${rate("advance")}, TDS of ${rate("tds")} and a back-charge`), ra.body);
+  assert.ok(D.RA05.deductions.some((d) => d.id === "backCharge"));
+  // the client's phone: the villa's percent done, a lump sum job, a client abroad
+  assert.deepEqual(portal.screens, ["client-portal"]);
+  assert.ok(portal.body.includes(`${D.PORTAL.done}% done`), portal.body);
+  assert.match(D.PROJECTS[D.PORTAL.project].contract, /^Lump sum/);
+  assert.match(portal.body, /never your margins/);
+  // two companies: the projects in rupees and the one in dirhams
+  assert.deepEqual(group.screens, ["today"]);
+  const all = D.PROJECT_ORDER.map((id) => D.PROJECTS[id]);
+  const india = all.filter((x) => x.company === "india");
+  const dubai = all.filter((x) => x.company === "dubai");
+  assert.ok(group.body.includes(`${india.length} projects in Kerala in rupees and ${dubai.length} fit-out in Dubai in dirhams`), group.body);
+  assert.ok(india.every((x) => x.currency === "INR" && /Kozhikode|Kochi/.test(x.place)) && dubai.every((x) => x.currency === "AED" && /fit-out/.test(x.what)));
+  assert.ok(group.body.includes(`from ${F.fromIn("construction-company", "INR")}`), "each further company, from its own row");
+  // no fee per user: the core's own figure
+  assert.ok(users.body.includes(`from ${F.fromIn("construction-core", "INR")}`), users.body);
+  assert.match(users.body, /any number of projects, sites, users, clients, subcontractors and suppliers/);
+  assert.ok(construction.included.includes("No fee per user"));
+  // the other option, second, and its decision post (held: the page prints the link only once the post is public)
+  assert.equal(fit.other.title, "When a site app is the better buy");
+  assert.match(fit.other.body[0], /^A small firm that only needs attendance, materials and petty cash pays less for a site app\./);
+  assert.match(fit.other.body.join(" "), /no construction company runs Lintora yet/i);
+  assert.deepEqual(fit.other.link, { label: "Construction ERP or a Site App? How Contractors Choose", href: "/blog/construction-erp-vs-site-app" });
+  // no vendor is named on a product page, and nothing is ranked
+  for (const s of strings(fit).map(([, v]) => v)) assert.doesNotMatch(s, /\b(?:best|cheapest|cheaper than|no other)\b/i, s);
+});
+
+test("Lintora, release 1: section E says what was built before in the published words, and what is new for us (plan 4.1.1 E and H)", () => {
+  const b = construction.builder;
+  assert.ok(b, "section E");
+  // it replaces the "Who builds it" paragraph of "In short"
+  assert.equal(construction.summary.length, 3);
+  for (const s of construction.summary) assert.doesNotMatch(s, /^Who builds it|Xale|ReelsBuddy/, `"In short" leaves who builds it to section E: "${s}"`);
+  assert.match(b.lead, /^We have not built construction software before\./);
+  assert.match(b.lead, /Xale CRM, made by Xale Private Limited, is built by the team behind Marketlube\./);
+  assert.match(b.lead, /ReelsBuddy, a Marketlube company, runs on an ERP we built\./);
+  // five rows (each costs this heavy page about 2.5 KB, so the hub's shorter rows are folded together by system)
+  assert.deepEqual(
+    b.builtBefore.map((r) => r.part),
+    [
+      "Leads, follow-ups and sales",
+      "A board that moves work between teams",
+      "Accounts, staff and daily attendance",
+      "Reports, roles, a client portal and rules with a log",
+      "An assistant on your own records (Ask Lintora, an add-on)",
+    ],
+  );
+  const built = Object.fromEntries(b.builtBefore.map((r) => [r.part, r]));
+  // ReelsBuddy's dashboard counts only with their day, as its case study prints them
+  assert.match(built["Leads, follow-ups and sales"].built, /5,408 leads handled on 28 September 2026/);
+  assert.match(built["A board that moves work between teams"].built, /423 cards on it on 28 September 2026/);
+  // hiring is not in Lintora's core ("later" in the coverage table), so its count is not borrowed
+  assert.doesNotMatch(JSON.stringify(b), /706|job applications|hiring/i);
+  assert.match(construction.coverage.rows.find((r) => r.area === "Workforce, payroll and HR").later, /Hiring/);
+  // ReelsBuddy's ERP in the words of its card on this page; the invoicing line as the ERP page says it
+  const erp = built["Accounts, staff and daily attendance"];
+  assert.match(erp.built, /accounts and auditing, staff roles and daily attendance, in one web app made for phones/);
+  assert.match(erp.built, /The invoicing we have built so far runs in India\.$/);
+  assert.deepEqual(erp.check.map((l) => l.href), ["/case-studies/reelsbuddy", "/services/erp-development"]);
+  const card = construction.work.find((w) => w.name === "ReelsBuddy's ERP").what;
+  for (const re of [/accounts and auditing/, /Staff roles and daily attendance/, /one web app made for phones/]) assert.match(card, re, "the row says nothing the card on this page does not");
+  // Xale's row is its case study's "Control & reporting" list, line for line
+  assert.equal(
+    built["Reports, roles, a client portal and rules with a log"].built,
+    "Xale CRM: a report builder where every number opens the leads behind it. Five-level access per stage, branch and field. A student portal to follow each application. 26 automation actions, retried and logged in plain English.",
+  );
+  // the assistant: AG-P1 then AG-P6, word for word, checked on xale.in's own page
+  const ai = built["An assistant on your own records (Ask Lintora, an add-on)"];
+  assert.equal(q(ai.built), q(`${AG.P1} ${AG.P6}`));
+  assert.deepEqual(ai.check, [{ label: "xale.in/ai-crm", href: "https://www.xale.in/ai-crm" }]);
+  // every row says where to check it
+  for (const r of b.builtBefore) assert.ok(r.check?.length, `"${r.part}" has no place to check it`);
+  // no voice agent row: Lintora makes no AI phone calls
+  assert.doesNotMatch(JSON.stringify(b), /telecaller|voice agent/i);
+  // the three rows that are the hub's sentences word for word are marked for the family lint; the two folded rows are this page's own
+  assert.deepEqual(b.builtBefore.filter((r) => r.reused).map((r) => r.part), ["Leads, follow-ups and sales", "A board that moves work between teams", "An assistant on your own records (Ask Lintora, an add-on)"]);
+  // new for you: what we have never built (strengths.md 3.4)
+  assert.equal(b.newForYou.length, 4);
+  const fresh = b.newForYou.join(" ");
+  for (const re of [/BOQ and estimating, RA bills and retention, equipment and daily site reports/, /no construction software client/, /offline-first site app/, /camera relay/, /Payroll/, /Gulf salary file/, /e-invoicing link outside India/, /Arabic screens/, /base\. It is not built yet/])
+    assert.match(fresh, re);
+  // the checks: the two case studies and xale.in, the sample screens, the walk-through, the second half; nothing on the advance (PS15)
+  assert.equal(b.checks.length, 4);
+  assert.deepEqual(b.checks[0].links.map((l) => l.href), ["https://www.xale.in", "/case-studies/xale", "/case-studies/reelsbuddy"]);
+  assert.match(b.checks[0].text, /ReelsBuddy's ERP is private: its case study shows screens from the live system with names blurred/);
+  assert.ok(b.checks[1].text.includes(`${construction.screens.length} sample screens`), "the count of sample screens is the page's own");
+  assert.match(b.checks[1].text, /made-up data, not a running system/);
+  assert.deepEqual(b.checks[2].links, [{ label: "20-minute walk-through", href: "#next-steps" }]);
+  assert.equal(b.checks[3].text, "Pay the second half only after your own team has tested your system and approved it.");
+  for (const s of strings(b).map(([, v]) => v)) assert.doesNotMatch(s, /refund|money back|returned in full/i, `nothing about the advance until the founder sets it (PS15): "${s}"`);
+});
+
+test("Lintora, release 1: what is new for us is said where the buyer meets it; the location line, the country line, the walk-through and the two new questions", () => {
+  // H: the weak-signal answer and the timeline's camera step
+  const weak = construction.faqs.find((f) => f.q === "Does it work on site with a weak signal?");
+  assert.match(weak.a, /^That is how it is designed\. /);
+  assert.ok(weak.a.endsWith("We have not built an offline-first app before, so this part is new work in your build, and your first draft is where you test it on your own site."));
+  const camera = construction.timeline.find((t) => /camera relay/.test(t.what));
+  assert.match(camera.what, /We have not built a camera relay before, so this part is new work in your build/);
+  // G: the plan's location and support-hours line word for word (the hours site.ts holds), as Odanta's page opens its
+  // own, then where a construction firm can meet us
+  const WHERE = "We are in Calicut, Kerala. Gulf clients work with us online. Support runs Monday to Saturday, 9:30 am to 6:30 pm India time.";
+  assert.equal(construction.summary.at(-1), `${WHERE} A construction firm nearby can meet us at its office or on site.`);
+  for (const [at, s] of constructionStrings()) assert.doesNotMatch(s, /in their own hours|at times that suit them/i, `${at}: our support has hours: "${s}"`);
+  const support = construction.faqs.find((f) => /^What support follows go-live/.test(f.q));
+  assert.match(support.a, /Monday to Saturday, 9:30 am to 6:30 pm India time/);
+  assert.match(support.a, /8:00 am to 5:00 pm in the UAE and Oman, and 7:00 am to 4:00 pm in Qatar, Kuwait, Saudi Arabia and Bahrain/);
+  assert.match(support.a, /Sunday is a working day in Kuwait, Qatar, Saudi Arabia, Oman and Bahrain but not one of our support days/);
+  // I: the country table's opening line, word for word
+  assert.ok(
+    construction.markets.lead.startsWith(
+      "We are in Calicut, Kerala, with no office in the Gulf. No customer in any of these countries runs Lintora yet. This is our reading of each country's rules in October 2026, not legal or tax advice.",
+    ),
+  );
+  // L: the walk-through is the plan's sentence, and a second call to action on WhatsApp
+  assert.deepEqual(JUMP, construction.jump);
+  assert.equal(construction.walkthrough.step, "See the design on a 20-minute call, or at our office in HiLITE Business Park.");
+  assert.equal(construction.walkthrough.cta.label, "Ask for a walk-through");
+  assert.match(construction.walkthrough.cta.href, /^https:\/\/wa\.me\/\d+\?text=.*walk-through.*Lintora/);
+  // M: the one choosing question, as plan section 6 words it; its answer says when a site app is the better buy and that nobody runs Lintora yet
+  const choose = construction.faqs.filter((f) => /\bbest\b/i.test(f.q));
+  assert.deepEqual(choose.map((f) => f.q), ["How do you choose the best construction ERP for a contracting company?"]);
+  assert.match(choose[0].a, /a site app is the better buy\.$/);
+  assert.match(choose[0].a, /No company runs Lintora yet/);
+  assert.deepEqual(choose[0].link, { label: "Who Lintora is the right choice for", href: "#fit" });
+  for (const f of construction.faqs) assert.doesNotMatch(f.a, /\bbest\b/i, `"best" is never our own claim: "${f.a}"`);
+  // E: the "ready product" answer points at section E
+  assert.deepEqual(construction.faqs.at(-1).link, { label: "Who builds it, and what is new for us", href: "#builder" });
+  assert.equal(construction.faqs.at(-1).q, "Is Lintora a ready product?");
+  // nothing that waits on the founder: no refund or advance term (PS15), no price-gap answer (PS19)
+  for (const [at, s] of constructionStrings()) assert.doesNotMatch(s, /\brefund|money back|priced below a custom module/i, `${at}: "${s}"`);
+  assert.equal(construction.prices.why, "Lintora's design, screens and scope already exist. Your price pays for setting it up around your company, not for inventing it from a blank page.", "today's one-line explanation, until PS19");
+});
+
+test("Lintora, release 1: the links out. The other three designs in \"other software\" and in Related pages; the seven links Related pages gave up are still on the page", () => {
+  // plan 4.1.6: the other three products, in both lists
+  for (const slug of [DENTAL, PETS, SLUG])
+    for (const [name, list] of [["other software", construction.otherSoftware.links], ["Related pages", construction.related]])
+      assert.ok(list.some((l) => l.href === `/proposals/${slug}`), `${name} links ${slug}`);
+  assert.ok(construction.related.some((l) => l.href === "/pricing"), "the price list");
+  // the heaviest page of the site pays for sections D and E with links it printed twice (plan 4.1.1, "Size": move, do not add)
+  const services = ["erp-development", "custom-software-development", "app-development", "crm-development", "ai-automation"].map((s) => `/services/${s}`);
+  const studies = ["/case-studies/xale", "/case-studies/reelsbuddy"];
+  for (const href of [...services, ...studies]) assert.ok(!construction.related.some((l) => l.href === href), `Related pages no longer repeats ${href}`);
+  for (const href of services) assert.ok(construction.otherSoftware.links.some((l) => l.href === href), `"We build other software too" still links ${href}`);
+  const checked = construction.builder.builtBefore.flatMap((r) => r.check ?? []).map((l) => l.href);
+  for (const href of studies) {
+    assert.ok(checked.includes(href), `section E's "Check it" links carry ${href}`);
+    assert.ok(construction.work.some((w) => w.href === href), `and so does its work card`);
+  }
 });
 
 test("Lintora: the honesty line word for word, and the open proposal's wording and calls to action", () => {
@@ -1048,7 +1787,9 @@ test("Lintora: the coverage counts add up, seven countries with their posts, six
   );
   assert.deepEqual(construction.screens.filter((s) => s.addOn).map((s) => s.id), ["ask"]);
   assert.deepEqual(construction.needs.filter((n) => n.addOn).map((n) => n.module), ["Developer sales", "Ask Lintora"]);
-  assert.equal(construction.faqs.length, 15, "seo.md §5.6's fifteen questions");
+  // seo.md §5.6's fifteen questions, and SEO release 1's two: the choosing question (plan section 6) and the support hours (plan 4.1.1 G)
+  assert.equal(construction.faqs.length, 17, "fifteen questions, the choosing question and the support hours");
+  assert.equal(construction.faqs.filter((f) => !/^How do you choose\b|^What support follows go-live/.test(f.q)).length, 15, "seo.md §5.6's fifteen are all still there");
   assert.equal(construction.tour.filmId, "lintora-tour");
   assert.ok(construction.tour.description.length <= 160, `tour description ${construction.tour.description.length}`);
   if (!S.proposalFilm(construction)) assert.equal(S.proposalVideoObject(construction), undefined, "no VideoObject before the lead adds the film");

@@ -20,7 +20,7 @@
  * holds three, so the hub turns indexable (PROPOSAL_HUB_MIN). Lintora, the
  * construction ERP proposal, the same day, makes four.
  */
-import type { OpenProposal, Proposal } from "./types";
+import type { OpenProposal, Proposal, ProposalLink } from "./types";
 import * as schoolTransportKuwait from "./school-transport-management-system-kuwait";
 import * as dentalClinic from "./dental-clinic-management-software";
 import * as petCare from "./pet-care-management-software";
@@ -38,13 +38,17 @@ export type {
   ProposalAi,
   ProposalAiBlock,
   ProposalBrand,
+  ProposalBuilder,
   ProposalCoverage,
   ProposalExtra,
+  ProposalFit,
   ProposalImage,
   ProposalKind,
   ProposalLink,
   ProposalMarketRow,
   ProposalMarkets,
+  ProposalNeed,
+  ProposalWalkthrough,
   ProposalWork,
 } from "./types";
 
@@ -95,3 +99,47 @@ export const proposalPath = (slug: string) => `/proposals/${slug}`;
 
 /** The hub is a real page only once it holds enough proposals (until then: noindex, in no sitemap) */
 export const proposalHubIndexable = () => proposals.length >= PROPOSAL_HUB_MIN;
+
+/* ———————————————— SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/plan.md) ———————————————— */
+
+/** Whether a proposal's H1 already names its product: at its start ("SafarDesk: a school ...") or at its end ("...: Lintora") */
+const h1NamesProduct = (p: Proposal) => p.h1.startsWith(`${p.productName}:`) || p.h1.endsWith(`: ${p.productName}`);
+
+/**
+ * A proposal's name in a list (the hub's ItemList, llms.txt, a client proposal's Service): its H1 alone when the H1
+ * already names the product, else "<product>: <H1>". Release 1 puts the phrase first and the name last on the open
+ * pages, so a check on the start alone would print "Lintora: Custom construction ERP software ...: Lintora"
+ */
+export const proposalListName = (p: Proposal) => (h1NamesProduct(p) ? p.h1 : `${p.productName}: ${p.h1}`);
+
+/** A proposal's H1 without its product's name, as a sentence: "A school transport management system for a student transport company in Kuwait" */
+export function proposalPhrase(p: Proposal): string {
+  const name = p.productName;
+  const bare = p.h1.startsWith(`${name}:`) ? p.h1.slice(name.length + 1) : p.h1.endsWith(`: ${name}`) ? p.h1.slice(0, -(name.length + 2)) : p.h1;
+  const t = bare.trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/**
+ * The site-wide list "Software we build" (the footer; plan 4.1.6): each product page in the buyer's words, in the
+ * registry's order, then the hub. No buyer looks for a "proposal", so that word is never the link. A page joins the
+ * list only when its label is written here; the hub only while it is indexable (SEO-PRACTICES 5.2: a site-wide list
+ * shows only pages that pass their gate).
+ */
+const NAV_LABELS: Record<string, string> = {
+  "construction-erp-software": "Construction ERP software",
+  "dental-clinic-management-software": "Dental clinic software",
+  "pet-care-management-software": "Pet care software",
+  "school-transport-management-system-kuwait": "School transport software",
+};
+export const PROPOSAL_NAV_TITLE = "Software we build";
+export const PROPOSAL_NAV_ALL = "All designs";
+export function proposalNav(): { links: ProposalLink[]; all?: ProposalLink } {
+  return {
+    // in the order written above (the plan's), never a page the registry does not hold
+    links: Object.entries(NAV_LABELS)
+      .filter(([slug]) => Boolean(getProposal(slug)))
+      .map(([slug, label]) => ({ label, href: proposalPath(slug) })),
+    all: proposalHubIndexable() ? { label: PROPOSAL_NAV_ALL, href: "/proposals" } : undefined,
+  };
+}

@@ -1144,11 +1144,16 @@ export const services: Service[] = [
       {
         question: "What does custom software cost with you?",
         // RELEASE_DAY (Odanta, dental plan §7.5): the proposals line closes this answer; never a proof note (a proposal is never proof)
-        answer: `The number of user roles and integrations sets the price more than the number of screens. A small internal tool that replaces one spreadsheet starts from ${rs("sw-tool")}, and a web app or customer portal with two user roles and one integration from ${rs("sw-portal")}. In the UAE they start from ${gulf("sw-tool")} and ${gulf("sw-portal")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and a care plan starts ${fromLine("care-sw")}. Our 2026 guide shows what lean Kerala teams charge and why. Proposals with prices and sample screens: SafarDesk for school transport, Odanta for dental clinics.`,
+        answer: `The number of user roles and integrations sets the price more than the number of screens. A small internal tool that replaces one spreadsheet starts from ${rs("sw-tool")}, and a web app or customer portal with two user roles and one integration from ${rs("sw-portal")}. In the UAE they start from ${gulf("sw-tool")} and ${gulf("sw-portal")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and a care plan starts ${fromLine("care-sw")}. Our 2026 guide shows what lean Kerala teams charge and why. Proposals with prices and sample screens: SafarDesk for school transport, Odanta for dental clinics, Tailora for pet care and Lintora for construction companies. All four are on one page: the software we design and build.`,
         link: { text: "Our 2026 guide", href: "/blog/custom-software-development-cost-india" },
+        // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6): Tailora and Lintora join the line
+        // (their pages had no link from outside /proposals), and the line points at the hub
         links: [
           { text: "SafarDesk for school transport", href: "/proposals/school-transport-management-system-kuwait" },
           { text: "Odanta for dental clinics", href: "/proposals/dental-clinic-management-software" },
+          { text: "Tailora for pet care", href: "/proposals/pet-care-management-software" },
+          { text: "Lintora for construction companies", href: "/proposals/construction-erp-software" },
+          { text: "the software we design and build", href: "/proposals" },
         ],
       },
       // push 25 (keywords.md IT-15): the India bridge as an FAQ, never a Dubai service page on .in (rule 4)
@@ -1211,7 +1216,8 @@ export const services: Service[] = [
     // Web Apps"), the question H2, the capsule and intro without the ERP list, the Web applications deliverable, ERP
     // systems pointing to its page, the cost, UAE, product and Arabic FAQs, our prices, Xale's web app and Clarix's CMS as notes.
     // RELEASE_DAY (Odanta, 11 Oct 2026): the product FAQ's answer gained the proposals line ("Odanta for dental clinics")
-    updated: "2026-10-11",
+    // RELEASE_DAY (SEO release 1, 12 Oct 2026): that line names Tailora and Lintora too, and links the hub
+    updated: "2026-10-12",
   },
   {
     // Push 25 (IT plan §5.7 and §17.4.7; D55): custom ERPs, a module at a time: the money page the ERP, Odoo and Zoho
@@ -1314,6 +1320,24 @@ export const services: Service[] = [
         answer: `The number of modules and how much data moves in from Tally or Excel set the price. A first module with the foundation every later module needs, users, roles, branches, an audit log and backups, starts from ${rs("erp-first")}, each further module from ${rs("erp-module")}, and four to six linked modules with data migration from ${rs("erp-suite")}; quotations and automatic invoices on your data, as one module, start from ${rs("docs-auto")}. In the UAE: ${gulf("erp-first")}, ${gulf("erp-module")}, ${gulf("erp-suite")} and ${gulf("docs-auto")} (the same figure in QAR or SAR). ${TAX} Hosting and usage are billed at cost, and our care plan starts ${fromLine("care-sw")}; on larger builds it typically runs at 15 to 20% of the build a year. The first module takes 8 to 12 weeks; four to six modules, 5 to 8 months in phases.`,
         link: { text: `starts from ${rs("erp-first")}`, href: "/pricing" },
       },
+      // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6 and 4.7): one short paragraph, a
+      // sentence for each design we have scoped and priced, so each product page has a link from this page. Never an
+      // industry heading here, and never proof: a design nobody runs is not past work. The products are not named, as
+      // the plan's own example is not ("a construction ERP we have scoped, with a price"): their names stay the
+      // software page's, which lists them, so neither page's own facts thin out (the unique-facts lint). A pitch
+      // answer, so no FAQPage
+      {
+        question: "Can we see a system you have already designed, with its price?",
+        answer:
+          "Yes, four of them, each with its sample screens, its scope and a starting price. One is a construction ERP we have scoped for contractors and builders. One is a dental clinic system. One is a pet care system for clinics, groomers, boarding and shops. One is a school transport system we quoted for a transport company. No customer runs any of them yet: each is a design we build to order.",
+        links: [
+          { text: "four of them", href: "/proposals" },
+          { text: "a construction ERP we have scoped", href: "/proposals/construction-erp-software" },
+          { text: "a dental clinic system", href: "/proposals/dental-clinic-management-software" },
+          { text: "a pet care system", href: "/proposals/pet-care-management-software" },
+          { text: "a school transport system we quoted", href: "/proposals/school-transport-management-system-kuwait" },
+        ],
+      },
       // Critic (proof 8, SEO 5): the break-even build in one sentence; B14 has the sums. Odoo's India price list as
       // odoo.com/pricing shows it from India, read 9 Oct 2026, 08:16 IST: Standard ₹725 a user a month billed yearly
       // (₹580 for 12 months for initial users; ₹950 monthly), Custom ₹1,350 (₹1,080; ₹1,690 monthly). Break-even at 50
@@ -1407,7 +1431,9 @@ export const services: Service[] = [
       placement: "hero",
     }),
     priceIds: ["erp-first", "erp-module", "erp-suite", "docs-auto", "care-sw"],
-    updated: "2026-10-09", // RELEASE_DAY (push 25): the page goes live
+    // RELEASE_DAY (push 25, 9 Oct 2026): the page goes live
+    // RELEASE_DAY (SEO release 1, 12 Oct 2026): the FAQ that names the four designs we have scoped and priced, each linked
+    updated: "2026-10-12",
   },
   {
     // Release 16 (founder, 4 Oct 2026: "for ai workflow, we dont have any proof, but our xale is ai powered ...

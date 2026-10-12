@@ -71,6 +71,27 @@
     line-height: 1.45;
   }
 
+  /* ———— the AI desk's notes: whole, on one page (SEO release 1, 12 Oct 2026) ———— */
+
+  /* Sections D and E moved the AI desk down, so its heading and four cards now fill a page and the notes follow on
+     the next. With the shared rules the data note was cut after three lines, two lines carried over. Here the notes
+     are one block that stays together, the data note beside the proof lines (as Tailora's print), and the last
+     note runs the paper's width. That page stays short (about a quarter full): the roles need a page of their own */
+  [data-proposal][data-product="construction-erp-software"] .pp-ai ul:first-child + div {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 8mm;
+    margin-top: 4mm;
+    padding-top: 3.5mm;
+    break-inside: avoid;
+  }
+  [data-proposal][data-product="construction-erp-software"] .pp-ai p {
+    break-inside: avoid;
+  }
+  [data-proposal][data-product="construction-erp-software"] .pp-ai ul:first-child + div + p {
+    margin-top: 3.5mm;
+    max-width: none;
+  }
+
   /* ———— work and the timeline: fewer half-empty pages ———— */
 
   /* The two work cards lie flat, one under the other: the picture on the left, the words beside it. As two of three

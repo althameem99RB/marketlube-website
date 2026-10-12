@@ -37,7 +37,7 @@ import type { Metadata } from "next";
 import * as films from "@/content/films";
 import type { Film } from "@/content/films";
 import type { OpenProposal, Proposal } from "@/content/proposals/types";
-import { proposalPath } from "@/content/proposals";
+import { proposalListName, proposalPath, proposalPhrase } from "@/content/proposals";
 import { REVIEW_ON } from "@/content/prices";
 import { COUNTRY, priceOffer } from "@/lib/offers";
 import { marketsFor } from "@/lib/price";
@@ -234,8 +234,10 @@ export function proposalServiceJsonLd(p: Proposal) {
     "@context": CONTEXT,
     "@type": "Service",
     "@id": `${url}#service`,
-    name: `${p.productName}: ${p.h1}`,
-    serviceType: p.h1,
+    // the product's name once: an H1 that already carries it is the name (SafarDesk's since SEO release 1), and the
+    // service's type is that line without the name
+    name: proposalListName(p),
+    serviceType: proposalPhrase(p),
     description: p.metaDescription,
     url,
     provider: { "@id": ORG_ID },

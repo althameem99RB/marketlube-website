@@ -51,5 +51,8 @@ export function OdantaScreensPrint({ screens, productName }: ProposalScreensProp
   // §5.8's limit of 24). Review round 1 freed a page: the AI front desk is no longer one kept box taller than a
   // page, and the print layout runs tighter (proposal.css), so both fit in 24. If a later change takes the PDF
   // past 24 pages again, drop the last sheet here (extras={1}), as DentalScreensPrint's `extras` allows.
+  // SEO release 1 (12 Oct 2026) did: sections D and E add about two and a half pages, so the PDF is 27 pages with
+  // both sheets and would be about 25 with neither. Dropping them no longer reaches 24, so both stay until the lead
+  // decides (./print.css has the count).
   return drawn ? <DentalScreensPrint screens={screens} productName={productName} extras={2} /> : null;
 }

@@ -99,7 +99,9 @@ export const industriesPart2: Industry[] = [
       { title: "Lead ads that qualify first", body: "Meta and Google campaigns that ask about plot location, built-up area, budget band and start date before the form submits, so every sales call starts with the facts.", service: "performance-marketing" },
       { title: "Walkthrough and handover films", body: "Cinematic walkthroughs, site time-lapses and homeowner handover stories: proof of finish quality that renders alone can never give.", service: "video-production" },
       { title: "A portfolio that books consultations", body: "Fast project pages filtered by style, budget and location, with cost guides and consultation booking, built to rank for searches like 'interior designers in Calicut'. See the sites on our Calicut web design page.", service: "web-development", link: { text: "our Calicut web design page", href: "/web-design-company-calicut" } },
-      { title: "A CRM for long sales cycles", body: "Every enquiry tagged by stage, value and source, with follow-up reminders, quote tracking and WhatsApp nurture that keeps you front of mind for months.", service: "crm-development" },
+      // SEO release 1 (docs/research/product-seo-pages-2026-10-11/plan.md 4.1.6): one sentence to Lintora, whose page had
+      // no link from outside /proposals. A design, never past work: nothing here says we built software for a builder
+      { title: "A CRM for long sales cycles", body: "Every enquiry tagged by stage, value and source, with follow-up reminders, quote tracking and WhatsApp nurture that keeps you front of mind for months. Need software, not marketing? See Lintora, a construction ERP we have designed and priced, which no firm runs yet.", service: "crm-development", link: { text: "Lintora, a construction ERP we have designed and priced", href: "/proposals/construction-erp-software" } },
       { title: "Site-progress storytelling", body: "Weekly reels from live sites, material close-ups and design tips that build trust with homeowners in Kerala and NRI owners watching from the Gulf.", service: "social-media-marketing" },
       { title: "Profiles that win the pitch", body: "Identity, company profiles and proposal decks that look as well made as your projects, for homeowner pitches, institutional tenders and fit-out bids.", service: "branding" },
     ],
@@ -125,7 +127,8 @@ export const industriesPart2: Industry[] = [
     art: { type: "media", key: "evergreenSpread" },
     // RELEASE_DAY (push 24a, SpiderWorks plan 24a-10 and 24a-4): the capsule names the Luxart Builders site in its case
     // study's words; the portfolio step links the Calicut web design page; the meta with Luxart (24a-9)
-    updated: "2026-10-10",
+    // RELEASE_DAY (SEO release 1, 12 Oct 2026): the CRM step's sentence to Lintora, the construction ERP design
+    updated: "2026-10-12",
   },
 
   /* ———————————————————————— Automotive ———————————————————————— */

@@ -104,6 +104,12 @@
  *   smaller one's 8-word sequences with any other proposal and carries at least 5 numbers, dates or names
  *   no other carries · dental-cluster: the same limits across the dental page, the other proposals and
  *   every dental post on disk (read as markdown).
+ *   · SEO release 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/plan.md 8.2; the logic in
+ *   scripts/lib/it-lint.mjs, proven by scripts/proposals.test.mjs): two WARNINGS, printed under the notes and
+ *   never a failure, so neither can stop a deploy · proposal-reach (L10): every indexable proposal, and the
+ *   hub, is linked from the main content of at least 3 indexable pages outside /proposals (the footer links all
+ *   five from every page, so it is not counted) · screen-heading (L16): no <h1> or <h2> inside a proposal's
+ *   sample screens or its header's picture.
  *   · video sitemap (/sitemap-videos.xml, src/lib/sitemap.ts videoUrlset):
  *   its pages are exactly the indexable pages with VideoObject JSON-LD, all
  *   in the other sitemaps; each page's <video:video> entries equal its
@@ -135,7 +141,10 @@ const LIVE = computeIsLive(process.env);
 
 const failures = [];
 const notes = [];
+/** Checks that only warn (SEO release 1: a new check lands as a warning for one release): printed, never a failure */
+const warnings = [];
 const fail = (rule, where, msg) => failures.push({ rule, where, msg });
+const warn = (rule, where, msg) => warnings.push({ rule, where, msg });
 
 /* ———————————————— helpers ———————————————— */
 
@@ -1601,6 +1610,20 @@ if (proposalPages.length)
     `proposal family: ${proposalPages.length} proposals; overlap ${fam.pairs.map((r) => `${r.a.slice(11)} ~ ${r.b.slice(11)} ${(100 * r.share).toFixed(1)}%`).join("; ") || "none to compare"}; unique facts ${fam.unique.map((r) => `${r.path.slice(11)} ${r.unique.length}`).join(", ") || "n/a"}`,
   );
 
+// SEO release 1 (plan 8.2): two warnings only. Neither calls fail(), so neither can stop a build.
+// screen-heading (L16): a sample screen's title is not a page heading
+for (const p of proposalPages) for (const hit of IT.screenHeadingHits(pages.get(p).html)) warn("screen-heading", p, hit);
+// proposal-reach (L10): each indexable proposal and the hub, linked from the main content of at least REACH_MIN
+// indexable pages outside /proposals (three of these pages were islands on 11 Oct 2026: linked from the hub alone)
+const reachTargets = [...proposalPages, "/proposals"].filter((p) => pages.has(p) && !pageNoindex(pages.get(p).robots));
+const reach = IT.proposalReach(
+  reachTargets,
+  [...pages].filter(([p]) => !IT.isProposalPath(p)).map(([p, pg]) => ({ path: p, indexable: !pageNoindex(pg.robots), links: BL.mainLinks(pg.html) })),
+);
+for (const r of reach.filter((x) => x.short))
+  warn("proposal-reach", r.path, `linked from the main content of ${r.from.length} indexable page(s) outside /proposals (want ${IT.REACH_MIN}): ${r.from.join(", ") || "none"}`);
+if (reach.length) notes.push(`proposal reach (content links from outside /proposals): ${reach.map((r) => `${r.path === "/proposals" ? "hub" : r.path.slice(11)} ${r.from.length}`).join(", ")}`);
+
 // dental-cluster: the dental page, the other proposals and every dental post on disk (scheduled ones too, as markdown)
 const DENTAL_PAGE = "/proposals/dental-clinic-management-software";
 const DENTAL_POSTS = [
@@ -1759,6 +1782,8 @@ for (const [root, rule, why] of [
 const mode = LIVE ? "LIVE (marketlube.in)" : "REVIEW (noindex deployment)";
 console.log(`seo-lint: ${pages.size} pages, ${sitemap.size} sitemap URLs, mode ${mode}${LIVE ? "" : " — placeholder checks run only in LIVE builds"}`);
 for (const n of notes) console.log(`  · ${n}`);
+// warnings: printed in every build, counted in no failure
+for (const w of warnings) console.log(`  ! warning (${w.rule}) ${w.where}: ${w.msg}`);
 if (!failures.length) {
   console.log("seo-lint: all checks passed");
   process.exit(0);

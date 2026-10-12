@@ -35,6 +35,22 @@
  * - OpenTour: the film lives in src/content/films.ts under `filmId`; the
  *   tour section, its print line, its VideoObject and its video sitemap
  *   entry appear only once that film exists.
+ *
+ * SEO RELEASE 1 (12 Oct 2026; docs/research/product-seo-pages-2026-10-11/
+ * plan.md 4.1.1 and 4.2): optional fields, each with a safe empty default, so
+ * a proposal that has not filled one renders exactly as before.
+ * - needs[].heading, .anchor, .partOf: a module block's H3 in the buyer's
+ *   words, its link target and the line that says it is part of the product;
+ *   coverage.rows[].anchor links a coverage row to its block.
+ * - OpenProposal.fit (section D, "Who <product> is the right choice for") and
+ *   .builder (section E, "Who builds it: built before, and new for you"):
+ *   typed blocks straight after "In short", so the pages cannot drift into
+ *   free text. The template writes both H2s.
+ * - OpenProposal.jump: the row of links under "At a glance".
+ * - OpenProposal.walkthrough: the step before payment in "Next steps", and
+ *   its call to action beside "Start this project".
+ * - faqs[].link: a link printed after an answer (an open proposal).
+ * - `subtitle` may be empty: the H1 then stands alone (SafarDesk).
  */
 import type { Currency, PriceId } from "@/content/prices";
 
@@ -67,6 +83,26 @@ export type ProposalExtra = {
   quoted?: true;
 };
 
+/**
+ * One module block: the buyer's need, the short module label (the block's H3 unless `heading` is set; it also stays the
+ * name the tests and the screens know the module by) and what the buyer gets.
+ *
+ * SEO release 1 (plan 4.1.3, "the buyer's words as headings"): at most four blocks on a page are renamed.
+ */
+export type ProposalNeed = {
+  need: string;
+  module: string;
+  youGet: string[];
+  /** NEW: tagged "Add-on" */
+  addOn?: true;
+  /** The H3 in the buyer's search words ("RA bill and contractor billing software"); it must read as a plain label. Absent: `module` is the H3, as before */
+  heading?: string;
+  /** The block's id, a link target ("ra-bills": lower case, digits and hyphens; never a section's own id). The coverage table links it through coverage.rows[].anchor */
+  anchor?: string;
+  /** The first line under the H3: says the block is part of the product ("Part of Lintora Core." or "An add-on, from INR 2,00,000."), any figure built from prices.ts */
+  partOf?: string;
+};
+
 /** Every proposal's fields (today's contract; NEW marks the optional additions) */
 type ProposalBase = {
   slug: string;
@@ -74,7 +110,9 @@ type ProposalBase = {
   title: string;
   metaDescription: string;
   h1: string;
+  /** The lighter second line inside the H1. "" leaves it out: the H1 says it all (SafarDesk, SEO release 1) */
   subtitle: string;
+  /** The small line above the H1 */
   kicker: string;
   /** Printed "Prepared for" (client) or "Made for" (open) */
   preparedFor: string;
@@ -86,7 +124,7 @@ type ProposalBase = {
   cta: { start: ProposalLink; contact: ProposalLink };
   atAGlance: { label: string; value: string }[];
   summary: string[];
-  needs: { need: string; module: string; youGet: string[]; addOn?: true /* NEW: tagged "Add-on" */ }[];
+  needs: ProposalNeed[];
   roles: { role: string; login: string; sees: string[]; addOn?: true /* NEW */ }[];
   screens: {
     id: string;
@@ -106,7 +144,8 @@ type ProposalBase = {
   included: string[];
   notIncluded: string[];
   terms: string[];
-  faqs: { q: string; a: string }[];
+  /** `link` (SEO release 1, an open proposal): printed after the answer; a section of the page ("#builder") or a page the site may link */
+  faqs: { q: string; a: string; link?: ProposalLink }[];
   nextSteps: string[];
   pdf: { href: string; label: string };
   related: ProposalLink[];
@@ -180,7 +219,74 @@ export type ProposalCoverage = {
   title: string;
   lead: string;
   counts: { core: number; addOn: number; later: number; rule: number; total: number };
-  rows: { area: string; core: string; addOn?: string; later?: string }[];
+  /** `anchor` (SEO release 1): the `anchor` of the module block this row belongs to; the row's area then links to it */
+  rows: { area: string; core: string; addOn?: string; later?: string; anchor?: string }[];
+};
+
+/**
+ * Section D (SEO release 1; plan 4.1.1 D and 4.2.1): "Who <product> is the right choice for", straight after
+ * "In short". The template writes the H2 from the product's name. 300 to 450 words in all. First who it is for; the
+ * part about the other option comes second and stays: it is what makes the first part believable. Never "best", and
+ * no ranking of anyone; a vendor is never named here (the decision post names them).
+ */
+export type ProposalFit = {
+  /** An optional line under the H2 */
+  lead?: string;
+  /** Three to five situations the product is right for, each with a number from our own design or a sample screen */
+  points: {
+    /** The situation, in a few words ("A firm whose site, purchase and accounts teams each need their own board") */
+    title: string;
+    /** Why, with the number or the fact from the design (every price figure from prices.ts) */
+    body: string;
+    /** Ids of the sample screens that show it (`screens[].id`); the page names them and links the sample screens */
+    screens?: string[];
+  }[];
+  /** Our own dated counts, where we have them ("Of 108 ranking pages we read on 11 Oct 2026, ..."): what we found on the pages we read, never "no other software does" */
+  counts?: string;
+  /** The short H3 that comes second: when the other option is the better buy */
+  other: {
+    /** "When a monthly plan is the better buy" (Lintora: "When a site app is the better buy") */
+    title: string;
+    /** One or two short paragraphs */
+    body: string[];
+    /** The product's decision post; printed only while that post is public */
+    link?: ProposalLink;
+  };
+};
+
+/**
+ * Section E (SEO release 1; plan 4.1.1 E and 4.2.2): "Who builds it: built before, and new for you", after D. The
+ * left column is the parts of this product our team has already built once, each with where to check it; the right
+ * column is what we have never built. It differs by product, so it is not template text. Each line uses the published
+ * words of the case study or of xale.in and is checked against docs/CONSENT-REGISTER.md before it prints. Xale is made
+ * by Xale Private Limited: never "our product".
+ */
+export type ProposalBuilder = {
+  /** An optional line under the H2 */
+  lead?: string;
+  /** "Built before": a part of this product, what our team built that does it, and where a buyer can check */
+  builtBefore: {
+    /** "Leads, follow-ups and sales" */
+    part: string;
+    /** "ReelsBuddy's ERP: leads and sales (5,408 leads handled on its dashboard, read 28 Sep 2026)." */
+    built: string;
+    /** Where a buyer can check it: a case study or xale.in; an internal link prints only while the site may link it */
+    check?: ProposalLink[];
+    /** `built` is copied word for word from another proposal: the template marks it data-lint-template (the family lint measures only what is new) */
+    reused?: true;
+  }[];
+  /** "New for you": what we have not built before, one plain line each */
+  newForYou: string[];
+  /** Under the two columns: the checks a buyer can make. A link's label is the words of `text` it sits on (the build fails if they are not in it) */
+  checks: { text: string; links?: ProposalLink[] }[];
+};
+
+/** The step before payment in "Next steps" (SEO release 1; plan 4.1.1 L), printed as step 2, and its call to action, printed beside "Start this project" there */
+export type ProposalWalkthrough = {
+  /** "See the design on a 20-minute call, or at our office in HiLITE Business Park." */
+  step: string;
+  /** The second call to action: a WhatsApp link (whatsappHref) or /contact */
+  cta: ProposalLink;
 };
 
 export type ProposalMarketRow = {
@@ -193,6 +299,7 @@ export type ProposalMarketRow = {
   /** Its guide; linked only while that post is public, else the cell stays empty */
   post?: ProposalLink;
 };
+/** `lead` is the country table's opening line (plan 4.1.1 I): where we are, that no customer in these countries runs the product yet, and that this is our reading, not legal or tax advice */
 export type ProposalMarkets = { title: string; lead: string; rows: ProposalMarketRow[]; note: string };
 
 export type OpenPrices = {
@@ -234,6 +341,18 @@ export type OpenProposal = ProposalBase & {
   coverage: ProposalCoverage;
   markets: ProposalMarkets;
   prices: OpenPrices;
+  /* SEO release 1 (12 Oct 2026): each optional, and nothing renders until it is filled */
+  /** Section D, straight after "In short" (id "fit") */
+  fit?: ProposalFit;
+  /** Section E, after D (id "builder") */
+  builder?: ProposalBuilder;
+  /**
+   * The jump row under "At a glance": label and section id, in order (plan 4.1.1 F: Who it is for "fit", Features
+   * "needs", Screens "screens", Price "price", Who builds it "builder"). A link whose section is not on the page is left out
+   */
+  jump?: { label: string; id: string }[];
+  /** The walk-through: step 2 of "Next steps" and the second call to action there */
+  walkthrough?: ProposalWalkthrough;
 };
 
 export type Proposal = ClientProposal | OpenProposal;

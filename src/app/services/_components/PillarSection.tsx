@@ -16,7 +16,7 @@
  * still: a new project or study shows up here with no change. A service
  * with no real work (IT support) keeps looks.ts' cover.
  */
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Service } from "@/content/types";
 import { pillars, type PillarKey } from "@/content/site";
 import { ServiceCard, SERVICE_ROW_SIZES } from "@/components/cards/ServiceCard";
@@ -50,7 +50,8 @@ export const PILLAR_BLOCK: Record<PillarKey, string> = {
   build: "#4cc9ff",
 };
 
-export function PillarSection({ pillar, items }: { pillar: PillarKey; items: Service[] }) {
+/** `after`: one line under the pillar's services (the build pillar's link to the software we design and build) */
+export function PillarSection({ pillar, items, after }: { pillar: PillarKey; items: Service[]; after?: ReactNode }) {
   if (!items.length) return null;
   const copy = PILLAR_COPY[pillar];
   const p = pillars[pillar];
@@ -108,6 +109,7 @@ export function PillarSection({ pillar, items }: { pillar: PillarKey; items: Ser
           );
         })}
       </ul>
+      {after}
     </section>
   );
 }
