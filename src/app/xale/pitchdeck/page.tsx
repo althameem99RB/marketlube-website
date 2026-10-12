@@ -60,7 +60,7 @@ const TARGETS = [
 const TEAM = [
   { name: "Althameem Ali", initials: "AA", role: "Co-founder, Sales Head and Director. AI consultant and SEO expert" },
   { name: "Fidal P", initials: "FP", role: "Co-founder, Sales Head and Director. Digital marketing consultant" },
-  { name: "Arjun CV", initials: "AC", role: "Co-founder" },
+  { name: "Arjun CV", initials: "AC", role: "Co-founder and Director" },
 ] as const;
 
 const USE_CASES = [
