@@ -133,6 +133,10 @@ const nextConfig: NextConfig = {
       // The video editor service, its own Vercel project (see VIDEOEDITOR_ORIGIN)
       { source: "/videoeditor", destination: `${VIDEOEDITOR_ORIGIN}/videoeditor` },
       { source: "/videoeditor/:path*", destination: `${VIDEOEDITOR_ORIGIN}/videoeditor/:path*` },
+      // Client navigations to its root arrive here renamed to /videoeditor.rsc (or .prefetch.rsc), which neither
+      // rule above matches (measured 18 Oct: 404 through marketlube.in, 200 on the app itself with the RSC header)
+      { source: "/videoeditor.rsc", destination: `${VIDEOEDITOR_ORIGIN}/videoeditor` },
+      { source: "/videoeditor.prefetch.rsc", destination: `${VIDEOEDITOR_ORIGIN}/videoeditor` },
     ];
   },
   async redirects() {
