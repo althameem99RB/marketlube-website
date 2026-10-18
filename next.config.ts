@@ -45,6 +45,14 @@ const MEDIA_DIRS = "case-studies|work|clients|ai-videos|film|team|saas-videos|sa
 const MEDIA_EXT = "webp|png|jpg|jpeg|avif|gif|svg|mp4|webm|woff2|vtt";
 
 /*
+ * The video editor service (18 Oct 2026): marketlube.in/videoeditor is its own Vercel project,
+ * marketlube-videoeditor (~/marketlube-video/videoeditor/web, basePath "/videoeditor"), proxied here.
+ * It is password gated and sends its own noindex header; the header rule below repeats it so the
+ * path can never be indexed even if that app's header changes. No page on this site links to it.
+ */
+const VIDEOEDITOR_ORIGIN = "https://marketlube-videoeditor.vercel.app";
+
+/*
  * React Compiler: deliberately NOT enabled yet. ContactForm calls
  * react-hook-form's watch(), which the compiler memoises into stale values
  * (documented incompatibility). Once that form uses useWatch() or opts out
@@ -93,6 +101,9 @@ const nextConfig: NextConfig = {
       ...(IS_LIVE
         ? [{ source: "/:path*", missing: [{ type: "host" as const, value: CANONICAL_HOST }], headers: NOINDEX_HEADER }]
         : []),
+      // The video editor service (proxied below): never indexed, on any host
+      { source: "/videoeditor", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      { source: "/videoeditor/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       // Media folders: files only (the extension), never the /work or
       // /case-studies pages that share the folder names
       {
@@ -119,6 +130,9 @@ const nextConfig: NextConfig = {
       // a width with no generated file falls back to the original. afterFiles,
       // so real variants in public/_img are served first.
       { source: "/_img/:w(\\d+)/:path+", destination: "/:path+" },
+      // The video editor service, its own Vercel project (see VIDEOEDITOR_ORIGIN)
+      { source: "/videoeditor", destination: `${VIDEOEDITOR_ORIGIN}/videoeditor` },
+      { source: "/videoeditor/:path*", destination: `${VIDEOEDITOR_ORIGIN}/videoeditor/:path*` },
     ];
   },
   async redirects() {
