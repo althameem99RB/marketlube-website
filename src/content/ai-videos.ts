@@ -439,7 +439,7 @@ const allFilms: AiVideo[] = [
     src: "/ai-videos/ordinary-boxes-crush.mp4",
     poster: "/ai-videos/ordinary-boxes-crush.webp",
     film: hosted("ordinary-boxes-crush"),
-    length: 25,
+    length: 24,
     date: "2026-10-27",
     placeholder: false,
     campaign: "tagus",

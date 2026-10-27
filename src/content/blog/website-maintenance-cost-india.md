@@ -2,7 +2,7 @@
 title: "Website Maintenance Cost in India (2026 Guide)"
 description: "Website maintenance cost in India in 2026: 14 sellers' public prices, from ₹500 a month to ₹99,000 a year, the hosting and plugin bills on top, and GST and TDS."
 date: "2026-10-08"
-updated: "2026-10-10" # RELEASE_DAY (push 24a): the disclosure says we are a web team in Calicut and links the Calicut web design page
+updated: "2026-10-27" # images row: our images are served from the site itself since the 17 Oct Cloudinary outage
 category: "websites-and-ecommerce"
 tags: ["pricing", "website-maintenance", "web-development", "wordpress", "india", "gst"]
 keyword: "website maintenance cost in india"
@@ -81,7 +81,7 @@ marketlube.in is a custom Next.js site, relaunched on 2 October 2026. Here is ev
 | Hosting and deploys | Vercel, Pro plan | $20 a month, with one deploying seat and $20 of usage credit included; usage beyond the credit is billed on demand |
 | Domain | A .in domain, registered with GoDaddy to 27 February 2028 | GoDaddy's price page blocked our automated check; for comparison, [Hostinger](https://www.hostinger.com/in/tld/in-domain) renews a .in at ₹899 a year, without GST |
 | Business email | Google Workspace | [Business Starter](https://workspace.google.com/intl/en_in/pricing) is ₹270 per user a month on a one-year commitment, before tax |
-| Images and video | Cloudinary | Free plan with 25 monthly credits; paid plans from $89 a month, billed yearly |
+| Images and video | Served from the site itself on Vercel since 17 October 2026 (Cloudinary until then) | No separate bill: covered by the hosting plan above |
 | Code and version history | GitHub | The [free plan](https://github.com/pricing) includes unlimited private repositories |
 | Analytics | Google Analytics 4 and Microsoft Clarity | Both free: [Clarity](https://clarity.microsoft.com/) calls itself "Free forever" |
 | Search engines | Google Search Console, Bing Webmaster Tools and IndexNow | Search Console is, in [Google's words](https://support.google.com/webmasters/answer/9128668), "a free service"; Bing's tools take a verified site, and IndexNow a key file on the site |

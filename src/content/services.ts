@@ -224,6 +224,15 @@ export const services: Service[] = [
     ],
     tools: ["Meta Ads", "Google Ads", "YouTube Ads", "GA4", "Google Tag Manager", "Conversions API", "Looker Studio", "WhatsApp Business API"],
     faqs: [
+      // 27 Oct 2026: the AI marketing page and the AI campaign management post (AF wave G)
+      {
+        question: "Do you use AI to run campaigns?",
+        answer: "Yes, with people in charge. Meta's Advantage+ and Google's AI Max and Performance Max find buyers and test variations, our AI films keep the creative fresh, and our team owns the offer, the budget, the exclusions and the checks. How we split the work is in our post on AI campaign management, and the rest of our AI marketing is on its own page.",
+        links: [
+          { text: "our post on AI campaign management", href: "/blog/ai-campaign-management" },
+          { text: "AI marketing", href: "/ai-marketing-agency" },
+        ],
+      },
       { question: "How much should I spend on ads?", answer: "In India, plan at least ₹50,000 a month in media so the algorithm has enough data to optimise; in the UAE and wider GCC, AED 5,000+. Below that, campaigns rarely leave the learning phase and every result is noise.", informational: true },
       { question: "How do you charge?", answer: "A flat monthly retainer based on scope. It's never a percentage of spend, so we have no incentive to inflate your budget. Ad spend is billed to you directly, and the ad accounts, pixels and data stay in your own business manager." },
       { question: "How fast will I see results?", answer: "Tracking and first tests go live in week one or two. Expect a clear read on cost per lead within 30 days and stable, scalable numbers by day 60–90.", informational: true },
@@ -577,6 +586,15 @@ export const services: Service[] = [
     ],
     tools: ["DaVinci Resolve", "Adobe Premiere Pro", "After Effects", "Adobe Audition", "Frame.io", "Instagram Reels", "YouTube"],
     faqs: [
+      // 27 Oct 2026: motion graphics has its own page (it took "motion graphics company kerala" from this page's H3)
+      {
+        question: "Do you make motion graphics and explainer videos?",
+        answer: "Yes. Logo animations, explainers, product walkthroughs and ad motion graphics have their own page, motion graphics; explainers made from a software product's own screens are on our SaaS explainer videos page.",
+        links: [
+          { text: "motion graphics", href: "/motion-graphics-company" },
+          { text: "SaaS explainer videos", href: "/services/saas-explainer-videos" },
+        ],
+      },
       { question: "How much does video production cost in Kerala?", answer: "Monthly reel batches typically work out at ₹8,000–₹25,000 per finished reel. Product shoots start around ₹30,000 a day. Ad films usually range from ₹1.5 lakh to ₹6 lakh depending on cast, locations and post-production; Gulf productions are quoted per project in AED.", informational: true },
       { question: "Are you ad film makers or a reels agency?", answer: "Both, and the same team does both on purpose: ad films sharpen the craft, reels teach us what holds attention. Most Kerala brands need a hero film a year and a steady stream of reels, cut from the same shoots where possible." },
       { question: "Can you shoot in our factory, store or in Dubai?", answer: "We shoot on location in factories, showrooms, restaurants and resorts across Kerala, and in studio for tabletop product work. Dubai and GCC brands can ship products to Calicut for studio shoots; on-location Gulf shoots are scoped per project." },
@@ -876,8 +894,18 @@ export const services: Service[] = [
       // work is design, so this no longer promises Arabic (right-to-left) builds. Push 25: UAE hours and the Gulf price
       {
         question: "Do you build websites for Dubai and GCC companies?",
-        answer: `Yes. We designed and built zajel.com for ZAJEL, a Dubai courier, with a page for every service and shipment tracking in its first screen. The site is in English today. We work UAE hours from our Calicut office, 90 minutes ahead of the UAE, and websites for UAE companies start from ${gulf("web-site")}. Our Arabic work so far is design, such as Tea Today's bilingual identity, so if you need an Arabic version we'll scope the right-to-left layout and a native Arabic writer with you before we quote.`,
+        answer: `Yes. We designed and built zajel.com for ZAJEL, a Dubai courier, with a page for every service and shipment tracking in its first screen. The site is in English today. We work UAE hours from our Calicut office, 90 minutes ahead of the UAE, and websites for UAE companies start from ${gulf("web-site")}. Our Arabic work so far is design, such as Tea Today's bilingual identity, so if you need an Arabic version we'll scope the right-to-left layout and a native Arabic writer with you before we quote. What a site needs differs by country, so each has its own page: websites for the UAE, for Saudi Arabia, for Qatar, for Kuwait, for Bahrain and for Oman. Our concept builds are complete Gulf sites you can open live, including two in English and Arabic.`,
         link: { text: "We designed and built zajel.com", href: "/case-studies/zajel" },
+        // the Gulf country web pages and the concept builds (27 Oct 2026)
+        links: [
+          { text: "websites for the UAE", href: "/website-development-company-dubai" },
+          { text: "for Saudi Arabia", href: "/website-development-company-saudi-arabia" },
+          { text: "for Qatar", href: "/website-development-company-qatar" },
+          { text: "for Kuwait", href: "/website-development-company-kuwait" },
+          { text: "for Bahrain", href: "/website-development-company-bahrain" },
+          { text: "for Oman", href: "/website-development-company-oman" },
+          { text: "concept builds", href: "/projects" },
+        ],
       },
       // push 25: the care plan's price (care-web); a "Do you" question, so no markup. "Up to an hour of small edits a
       // month" waits for G27o (Critic, proof 12)
@@ -1848,11 +1876,13 @@ export const services: Service[] = [
       // consultant release (spec §7.6): the hiring FAQ for "ai consulting services / company"; pitch, so no informational flag
       {
         question: "Do you offer AI consulting before a build?",
-        answer: "Yes. Althameem Ali (Thameem), our co-founder, takes a paid one-hour consultation on AI in your business, free for Marketlube clients, and you get a written action plan within 24 hours. Book it on his page. How we work as an AI-first agency, for UAE and Kerala companies alike, is on our AI-first agency page.",
+        answer: "Yes. Althameem Ali (Thameem), our co-founder, takes a paid one-hour consultation on AI in your business, free for Marketlube clients, and you get a written action plan within 24 hours. Book it on his page. How we work as an AI-first agency, for UAE and Kerala companies alike, is on our AI-first agency page; for a whole company there's AI implementation, and for your people a full-day corporate AI training.",
         links: [
           { text: "Book it on his page", href: "/people/althameem-ali#topic-ai" },
-          // founder, 27 Oct 2026: the AI-first agency page's inbound links
+          // founder, 27 Oct 2026: the inbound links of the AI-first agency, AI implementation and AI training pages
           { text: "our AI-first agency page", href: "/ai-first-agency" },
+          { text: "AI implementation", href: "/ai-implementation" },
+          { text: "corporate AI training", href: "/corporate-ai-training" },
         ],
       },
       { question: "What do you need from us?", answer: "An hour with the people who do the work today, admin access to the tools involved (your WhatsApp Business account, CRM, sheets or ERP) and a few real examples of the messages, forms and reports the workflow handles. If your data is sensitive, we build on a test copy first." },

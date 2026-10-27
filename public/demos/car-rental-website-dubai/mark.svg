@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Leyl mark">
+  <rect width="64" height="64" rx="14" fill="#0E1A2B"/>
+  <path d="M19 34a13 13 0 0 1 26 0z" fill="#E8A33D"/>
+  <path d="M10 38h21l-9 16h-9a3 3 0 0 1-3-3zM33 38h21v13a3 3 0 0 1-3 3h-9z" fill="#E8A33D"/>
+  <path d="M31.2 43h1.6v4h-1.6zM30.8 49.5h2.4v3h-2.4z" fill="#E8A33D"/>
+</svg>

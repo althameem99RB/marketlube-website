@@ -1,0 +1,797 @@
+{
+ "country": "United Arab Emirates",
+ "cities": [
+  {
+   "name": "Dubai (lead)",
+   "notes": "Demand: WEB-DXB cluster (website development / web design company dubai) about 27,805 a month, CPC about Rs 1,965, our value rank 1 (Keyword Planner, India IP, Oct 2026). Hardest SERP in the country: Dubai agencies claiming 10 to 25 years, with street addresses (Sheikh Zayed Road, Business Bay, Al Qusais, Deira, Umm Hurair), +971 phone and WhatsApp, and Google rating widgets. Dubai-specific substance for the section: DIFC has its own data protection law (DIFC Law No. 5 of 2020, with a Commissioner of Data Protection and a public register of notifications). Online sellers can use Dubai's eTrader licence through Invest in Dubai (listed on u.ae). Concept builds to link: c01 Dubai car rental and c05 Dubai college or university. Aggregator data shows nonstop Calicut to Dubai (DXB) flights of about 4 h 20 min. Treat this as a fact only, not a promise to visit."
+  },
+  {
+   "name": "Abu Dhabi",
+   "notes": "Demand: WEB-AUH about 1,500 a month. SERP: Abu Dhabi versions of Dubai agency pages (RedBerries, Element8, RedSpider), local firms (Pentagon, est. 1996; Eighty Six Code; Amana; Doodle; HelloPixels), plus a TechBehemoths directory page and an IIH Global listicle. Abu Dhabi-specific substance: ADGM has its own Data Protection Regulations 2021 (enacted 14 Feb 2021, modelled on GDPR, with an Office of Data Protection). E-commerce licensing goes through Tajer Abu Dhabi (linked from u.ae). Element8 says Abu Dhabi buyers lean towards government, semi-government, energy and large enterprise, so compliance weighs more. That is a vendor claim we did not verify. Concept build to link: c11 Abu Dhabi international school. Aggregator data shows Calicut to Abu Dhabi as the busiest Calicut to UAE route."
+  },
+  {
+   "name": "Sharjah",
+   "notes": "Demand: WEB-SHJ about 550 a month, and results are mixed with web design courses and job listings, so commercial intent is thin. SERP: Sharjah versions of Dubai agency pages (RedBerries, CSS Founder, Dotline Web), Si3 (pushes bilingual English and Arabic), Digital Graphiks, and the GoodFirms and TechBehemoths directories. The low-price pitch is visible (CSS Founder advertises a starting price of AED 599, per a search snippet). Sharjah-specific substance: Sharjah's government works Monday to Thursday with a Friday-to-Sunday weekend, unlike the federal Saturday and Sunday weekend (u.ae, updated 12 Aug 2026). That matters for any project facing Sharjah government bodies. Sharjah e-commerce licence services are linked on u.ae. The roster has no Sharjah concept build, so the section must not invent one. Aggregator data shows nonstop Calicut to Sharjah flights of about 3 h 45 min."
+  }
+ ],
+ "keywords": [
+  {
+   "term": "website development company dubai",
+   "demand": "Part of the WEB-DXB cluster: about 27,805 a month, CPC about Rs 1,965, value rank 1",
+   "intent": "Commercial: hire a team to build a website for a Dubai business",
+   "source": "Google Keyword Planner notes, India IP, Oct 2026 (task brief)"
+  },
+  {
+   "term": "web design company dubai",
+   "demand": "Same WEB-DXB cluster (about 27,805 a month combined)",
+   "intent": "Commercial: shortlist web design agencies",
+   "source": "Google Keyword Planner notes, India IP, Oct 2026 (task brief)"
+  },
+  {
+   "term": "website design dubai",
+   "demand": "Not measured separately; probably inside the WEB-DXB cluster",
+   "intent": "Commercial, mixed with comparison (a Clutch directory page ranks)",
+   "source": "SERP observation 27 Oct 2026 (clutch.co/ae/web-designers/dubai ranks)"
+  },
+  {
+   "term": "web design agency dubai",
+   "demand": "Not measured separately",
+   "intent": "Commercial",
+   "source": "SERP titles (Global Media Insight page titled 'Web Design Agency in Dubai')"
+  },
+  {
+   "term": "website development company uae",
+   "demand": "WEB-HEAD@UAE about 16,850 a month",
+   "intent": "Commercial: country-level search, won by the same Dubai agency pages",
+   "source": "Google Keyword Planner notes, India IP, Oct 2026 (task brief)"
+  },
+  {
+   "term": "web design company uae",
+   "demand": "Inside WEB-HEAD@UAE (about 16,850 a month combined)",
+   "intent": "Commercial",
+   "source": "Google Keyword Planner notes, India IP, Oct 2026 (task brief)"
+  },
+  {
+   "term": "web design company abu dhabi",
+   "demand": "WEB-AUH about 1,500 a month",
+   "intent": "Commercial, local",
+   "source": "Google Keyword Planner notes, India IP, Oct 2026 (task brief)"
+  },
+  {
+   "term": "web development company abu dhabi",
+   "demand": "Not measured separately; probably inside WEB-AUH",
+   "intent": "Commercial",
+   "source": "SERP titles (pentame.com and doodletech.ae pages use this phrase)"
+  },
+  {
+   "term": "web design sharjah",
+   "demand": "WEB-SHJ about 550 a month",
+   "intent": "Mixed: agencies, training courses and jobs",
+   "source": "Google Keyword Planner notes, India IP, Oct 2026 (task brief); SERP 27 Oct 2026"
+  },
+  {
+   "term": "website design cost dubai / how much does a website cost in dubai",
+   "demand": "Not measured",
+   "intent": "Commercial investigation (budgeting before hiring)",
+   "source": "SERP evidence: several 2026 cost guides rank (Nexa, Smart Screen DXB, The Web Makers, Control Shift, Infowaves)"
+  },
+  {
+   "term": "ecommerce website development dubai",
+   "demand": "Not measured",
+   "intent": "Commercial (store build with UAE payment gateways)",
+   "source": "SERP observation: agency pages lead with e-commerce and name Telr, PayTabs and PayFort (zazz.io)"
+  },
+  {
+   "term": "arabic english website design dubai / bilingual website uae",
+   "demand": "Not measured",
+   "intent": "Commercial, supporting",
+   "source": "SERP observation: Si3 and RedSpider pitch bilingual sites; Smart Screen DXB says bilingual adds about 20 to 30% to cost"
+  },
+  {
+   "term": "\u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u062f\u0628\u064a (Arabic: website design Dubai)",
+   "demand": "Low: our notes put about 93% of Arabic IT demand in Saudi Arabia",
+   "intent": "Commercial",
+   "source": "Google Keyword Planner notes (task brief); not measured for the UAE"
+  },
+  {
+   "term": "web design company near me (searched inside the UAE)",
+   "demand": "Not measured",
+   "intent": "Local; likely served by the map pack, which we cannot enter without a UAE office",
+   "source": "Google Business Profile guidelines; query not run because the shared search budget ran out"
+  },
+  {
+   "term": "wordpress website design dubai",
+   "demand": "Not measured",
+   "intent": "Commercial, platform-specific",
+   "source": "SERP observation: RedSpider has a 'Custom WordPress Website Design in Dubai' page"
+  },
+  {
+   "term": "payment gateway integration dubai",
+   "demand": "Not measured",
+   "intent": "Commercial or informational (store owners choosing a gateway)",
+   "source": "Seen in results for a CBUAE licence query (a 2026 nxfold.com guide)"
+  }
+ ],
+ "serp": [
+  {
+   "query": "website development company dubai",
+   "results": [
+    {
+     "title": "Web Design Dubai and Website Development Company",
+     "url": "https://www.digitalgravity.ae/",
+     "kind": "agency homepage",
+     "notes": "Address on Sheikh Zayed Road (The Curve), +971 phone and WhatsApp, Google rating 4.4 (46), about 20 FAQs with AED ranges (web design from about AED 8,000; custom AED 20,000 to 80,000+), 4-step process, client logos, claims 200+ staff, 6 to 10 week timelines. Says it builds Arabic and RTL sites, but the page shows only 'EN' and has no Arabic version. Metrics in case studies are not shown."
+    },
+    {
+     "title": "Web Development Company In Dubai",
+     "url": "https://www.zazz.io/web-development-company-dubai",
+     "kind": "agency service page",
+     "notes": "5-stage process, 13 FAQs, long tech stack, names Telr, PayTabs and PayFort, mentions 'UAE data laws' and TRA guidelines without naming any statute. No pricing, no street address or phone, an empty portfolio heading, placeholder '0%' metrics, no Arabic. Ranks without showing an address."
+    },
+    {
+     "title": "Top Web Design & Development Company in Dubai, UAE",
+     "url": "https://webcastle.ae/",
+     "kind": "agency homepage",
+     "notes": "Business Bay address (DAMAC Executive Bay), phone and WhatsApp, about 25 FAQs, claims 18+ years and 2,000+ projects, branches in India, USA and Qatar, directory and award badges. No AED pricing, no Arabic, counters render '0+', promises guaranteed rankings."
+    },
+    {
+     "title": "Expert-Picked Top 10 Web Development Companies in Dubai",
+     "url": "https://www.sparxitsolutions.com/website/web-development-companies-in-dubai",
+     "kind": "listicle published by an agency",
+     "notes": "Self-promotional ranking that includes the publisher."
+    },
+    {
+     "title": "Web Development Company in Dubai",
+     "url": "https://websenor.com/web-development-company-in-dubai/",
+     "kind": "agency service page",
+     "notes": "Search snippet claims a Dubai World Trade Centre office and 250+ UAE projects (page not opened)."
+    },
+    {
+     "title": "Website Design Company in Dubai",
+     "url": "https://www.cssfounder.com/website-design-company-in-dubai/",
+     "kind": "agency service page",
+     "notes": "Full AED price table (for example static 4 to 8 pages AED 1,023 to 1,221). Lists two Dubai addresses (Al Qusais, Bur Dubai) plus a Noida, India office, so it is an India-linked firm that presents Dubai addresses."
+    },
+    {
+     "title": "Dubai Web Design",
+     "url": "https://www.tomsher.com/",
+     "kind": "agency homepage",
+     "notes": "Umm Hurair address, phone and WhatsApp, long generic FAQ, unsourced '#1 in UAE' claim. No pricing, no reviews, no Arabic."
+    },
+    {
+     "title": "Web Development Company in Dubai",
+     "url": "https://fivefour54.com/web-development-company-dubai",
+     "kind": "agency service page",
+     "notes": "Search snippet shows leftover placeholder 'lorem ipsum' text."
+    },
+    {
+     "title": "top website development company in dubai",
+     "url": "https://neonquest.gumroad.com/l/top-website-development-company-in-dubai",
+     "kind": "marketplace spam",
+     "notes": "A $999 Gumroad sales page, probably a quirk of the search tool. We did not check whether it shows on google.ae."
+    }
+   ],
+   "whatWins": "Agency homepages or service pages with the exact phrase in the title. Most show a UAE street address with +971 phone and WhatsApp (7 of the 9 agency pages we opened across these queries), Google rating widgets, long FAQ blocks (10 to 25 questions, often covering cost and timeline), 4 to 6 step process sections, platform lists (WordPress, Shopify, WooCommerce, Magento, Laravel, React), client logos and large experience counts. What they lack: a real Arabic version (only Global Media Insight links one); named compliance content (none names the PDPL, the Arabic rule in the Consumer Protection regulations, the e-commerce law's disclosure rules, VAT-inclusive pricing or e-invoicing); case studies with measured results; live demos. Several have placeholders, broken counters and unsourced '#1' or 'award-winning' claims. On local address: Zazz and RedSpider rank with no street address on the page, so organic ranking does not strictly need one. But nearly all competitors show one, and the map pack needs a Google Business Profile, which we cannot have. Caveat: this search tool is US-based, not google.ae, so we could not see the map pack."
+  },
+  {
+   "query": "web design company dubai",
+   "results": [
+    {
+     "title": "Web Design Dubai",
+     "url": "https://www.redspider.ae/",
+     "kind": "agency homepage",
+     "notes": "Google rating 4.9 (review count given as both 125 and '100+'), 10 FAQs, 4 to 12 week timelines, unnamed client logos. Says the team speaks Arabic and English, but there is no Arabic page. No street address (service area only) and no pricing ('custom quote')."
+    },
+    {
+     "title": "Website Design Company Dubai",
+     "url": "https://redberries.ae/services/web-design-company-dubai-uae/",
+     "kind": "agency service page",
+     "notes": "USD packages ($3,000 basic up to 5 pages, $6,000, $9,000), while the FAQ quotes an $800 basic site. Port Saeed (Deira) address, Google Partner badge, 6-step process, 120-day support. No Arabic, no WhatsApp. Also runs Abu Dhabi and Sharjah versions of the page."
+    },
+    {
+     "title": "Web Design Dubai and Website Development Company",
+     "url": "https://www.digitalgravity.ae/",
+     "kind": "agency homepage",
+     "notes": "See the first query: AED ranges in the FAQ, Google rating, Dubai address."
+    },
+    {
+     "title": "Web Design Company Dubai",
+     "url": "https://www.gligx.com/web-design-dubai/",
+     "kind": "agency service page",
+     "notes": "Al Qusais address, phone and WhatsApp, 6-step process, about 15 FAQs, claims 1,000+ projects since 2017. No pricing, no reviews, no Arabic, mock-up metrics with no context."
+    },
+    {
+     "title": "Web Design Agency in Dubai",
+     "url": "https://www.globalmediainsight.com/web-design-services/",
+     "kind": "agency service page",
+     "notes": "Offices in Dubai (DAFZA), Abu Dhabi and Sharjah (SAIF Zone). 8 named case studies (for example Spinneys and Sobha Realty), 6-step process, about 12 FAQs including 'basic websites from around AED 10,000', and a link to an Arabic page. Weak spots: the 'Who we work with' row shows media logos rather than clients, there are no ratings, and its history is inconsistent ('since 2001' alongside '26 years')."
+    },
+    {
+     "title": "Website Design Company in Dubai",
+     "url": "https://www.cssfounder.com/website-design-company-in-dubai/",
+     "kind": "agency service page",
+     "notes": "See the first query: AED price table, Dubai addresses plus an Indian office."
+    },
+    {
+     "title": "Dubai Web Design",
+     "url": "https://www.tomsher.com/",
+     "kind": "agency homepage",
+     "notes": "See the first query."
+    },
+    {
+     "title": "Web Design Dubai",
+     "url": "https://uaewebdesigner.com/",
+     "kind": "agency homepage",
+     "notes": "Search snippet claims founded 2006, 200+ projects and 'award-winning'; none of it verified."
+    },
+    {
+     "title": "Top 20 Web Design & Development Companies in Dubai",
+     "url": "https://www.squillion.tech/top-leading-web-design-and-development-companies-in-dubai/",
+     "kind": "listicle published by an agency",
+     "notes": "Self-promotional list that includes the publisher."
+    }
+   ],
+   "whatWins": "The same pattern: older Dubai agencies with addresses, review stars, FAQs and process sections. Review stars and the 'Google Partner' badge are trust signals here. Agency-published 'Top 20' listicles also rank. Gaps: no page shows a working Arabic version except GMI's linked page, pricing is mostly hidden or in USD, there is no named UAE compliance content, and no live, inspectable builds."
+  },
+  {
+   "query": "website design dubai",
+   "results": [
+    {
+     "title": "Web Design Dubai and Website Development Company",
+     "url": "https://www.digitalgravity.ae/",
+     "kind": "agency homepage",
+     "notes": "Ranks for all three Dubai variants."
+    },
+    {
+     "title": "Website Design Company Dubai",
+     "url": "https://redberries.ae/services/web-design-company-dubai-uae/",
+     "kind": "agency service page",
+     "notes": "See the previous query."
+    },
+    {
+     "title": "Top Web Design Companies in Dubai - Oct 2026 Rankings",
+     "url": "https://clutch.co/ae/web-designers/dubai",
+     "kind": "directory",
+     "notes": "Ratings updated 27 Oct 2026. Element8 5.0 (4 reviews), Branex 4.8 (22), Shakuro 5.0 (63), Designocracy 5.0 (30), Web Tonic 5.0 (54), ExpandX 5.0 (75). Minimum project $5,000+ (ExpandX $10,000+), hourly $25 to $149."
+    },
+    {
+     "title": "Web Design Company Dubai",
+     "url": "https://www.gligx.com/web-design-dubai/",
+     "kind": "agency service page",
+     "notes": "See the previous query."
+    },
+    {
+     "title": "Dubai Design District",
+     "url": "https://en.wikipedia.org/wiki/Dubai_Design_District",
+     "kind": "irrelevant (encyclopedia)",
+     "notes": "Off-topic match on 'design' plus 'Dubai'."
+    },
+    {
+     "title": "Top Web Design & Development Company in Dubai, UAE",
+     "url": "https://webcastle.ae/",
+     "kind": "agency homepage",
+     "notes": "See the first query."
+    },
+    {
+     "title": "Web Design Company Dubai",
+     "url": "https://www.evox.ae/web-design/",
+     "kind": "agency service page",
+     "notes": "Pitches affordable WordPress and e-commerce sites (snippet only)."
+    },
+    {
+     "title": "Web Design Dubai",
+     "url": "https://www.penieltech.com/web-design-and-development-company-dubai-uae.php",
+     "kind": "agency service page",
+     "notes": "Snippet only."
+    },
+    {
+     "title": "Web Design Dubai",
+     "url": "https://uaewebdesigner.com/",
+     "kind": "agency homepage",
+     "notes": "Snippet only."
+    }
+   ],
+   "whatWins": "Agency pages plus the Clutch directory, so some searchers want to compare verified reviews, minimum budgets and hourly rates. A Clutch profile is a possible entry point, but Marketlube has no UAE reviews and must not seed any."
+  },
+  {
+   "query": "website development company uae",
+   "results": [
+    {
+     "title": "Web Development Company in Dubai & UAE",
+     "url": "https://www.branex.ae/custom-web-development/",
+     "kind": "agency service page",
+     "notes": "Names Dubai, Abu Dhabi and the wider UAE; also listed on Clutch (4.8 from 22 reviews)."
+    },
+    {
+     "title": "Web Development Company In Dubai",
+     "url": "https://www.zazz.io/web-development-company-dubai",
+     "kind": "agency service page",
+     "notes": "See the first query."
+    },
+    {
+     "title": "Website Development Agency & Services in Dubai, UAE",
+     "url": "https://www.globalmediainsight.com/web-development-services/",
+     "kind": "agency service page",
+     "notes": "Offices in three emirates; claims 1,250+ projects."
+    },
+    {
+     "title": "Top Web Design & Development Company in Dubai, UAE",
+     "url": "https://webcastle.ae/",
+     "kind": "agency homepage",
+     "notes": "See the first query."
+    },
+    {
+     "title": "Dubai Web Design",
+     "url": "https://www.tomsher.com/",
+     "kind": "agency homepage",
+     "notes": "See the first query."
+    },
+    {
+     "title": "Web Design & Development Company in Dubai, UAE",
+     "url": "https://pixbitsolutions.com/web-design-development",
+     "kind": "agency service page",
+     "notes": "Snippet: one team for strategy, UX, build, SEO setup and hosting in Dubai and Abu Dhabi."
+    },
+    {
+     "title": "Website Development Company Dubai",
+     "url": "https://www.integrateitsolutions.com/website-development-company-dubai.php",
+     "kind": "agency service page",
+     "notes": "Snippet: since 2008, 500+ websites across the UAE."
+    },
+    {
+     "title": "Web Development Company in UAE",
+     "url": "https://www.wdcstechnology.ae/website-development-services-uae",
+     "kind": "agency service page",
+     "notes": "Snippet: offices in Dubai and Abu Dhabi."
+    },
+    {
+     "title": "web development uae",
+     "url": "https://wearearch.com/united-arab-emirates/web-development-uae",
+     "kind": "foreign agency location page",
+     "notes": "A UK-based agency with UAE and Sharjah location pages, so foreign firms do rank here (seen in standard mode)."
+    },
+    {
+     "title": "Top Web Development Companies in UAE & Dubai 2026",
+     "url": "https://www.classicinformatics.com/blog/web-development-companies-in-uae",
+     "kind": "listicle published by a foreign agency",
+     "notes": "Seen in standard mode."
+    },
+    {
+     "title": "UAE web development companies (DesignRush)",
+     "url": "https://www.designrush.com/agency/web-development-companies/ae",
+     "kind": "directory",
+     "notes": "653 companies, rankings updated 27 Oct 2026. Sponsored placements are labelled and sit above organic ones. Budget filters run from under $1,000 to $50,000+."
+    }
+   ],
+   "whatWins": "The UAE head term goes to the same Dubai agency pages (their Dubai pages rank for 'UAE'), plus directories and listicles. Firms with offices in two emirates stress 'Dubai and Abu Dhabi'. Foreign firms (a UK agency's location pages, Indian and Bangladeshi listicles) also appear, so a firm without a UAE office can rank organically for the country term. A country-level page fits this query better than a city page."
+  },
+  {
+   "query": "web design company abu dhabi",
+   "results": [
+    {
+     "title": "Creative Web Design Company in Abu Dhabi, UAE",
+     "url": "https://redberries.ae/services/web-design-company-abudhabi-uae/",
+     "kind": "agency location page",
+     "notes": "The Dubai agency's Abu Dhabi copy of its page."
+    },
+    {
+     "title": "Web Design & Development Company in Abu Dhabi",
+     "url": "https://www.pentame.com/web-development-company-abu-dhabi/",
+     "kind": "agency service page",
+     "notes": "Snippet: established 1996; corporate, WordPress, e-commerce and web apps."
+    },
+    {
+     "title": "Top 20+ Web Development Companies in Abu Dhabi (2026) - TechBehemoths",
+     "url": "https://techbehemoths.com/companies/web-development/abu-dhabi",
+     "kind": "directory",
+     "notes": "Directory listing."
+    },
+    {
+     "title": "Web Design & Development Company in Abu Dhabi",
+     "url": "https://www.integrateitsolutions.com/",
+     "kind": "agency homepage",
+     "notes": "Snippet: claims 750+ projects."
+    },
+    {
+     "title": "Website Design and Development Company in Abu Dhabi, UAE",
+     "url": "https://www.eightysixcode.ae/",
+     "kind": "agency homepage",
+     "notes": "Snippet only."
+    },
+    {
+     "title": "Best 10 Web Design Companies in Abu Dhabi",
+     "url": "https://www.iihglobal.com/blog/web-design-companies-in-abu-dhabi/",
+     "kind": "listicle published by an agency",
+     "notes": "Includes the publisher."
+    },
+    {
+     "title": "Amana Web Design & Website Development Company Abu Dhabi",
+     "url": "https://www.aaaa.ae/web-design-abudhabi.html",
+     "kind": "agency service page",
+     "notes": "Snippet only."
+    },
+    {
+     "title": "Web development company Abu Dhabi",
+     "url": "https://doodletech.ae/web-development-company-abu-dhabi/",
+     "kind": "agency service page",
+     "notes": "Snippet only."
+    },
+    {
+     "title": "Web Design Firm Abu Dhabi",
+     "url": "https://www.hellopixels.com/",
+     "kind": "agency homepage",
+     "notes": "Snippet: 1,300+ projects, Google Partner."
+    },
+    {
+     "title": "web design abu dhabi (Element8)",
+     "url": "https://www.element8.ae/web-design-abu-dhabi",
+     "kind": "agency location page",
+     "notes": "Seen in standard mode. Element8's guide says Abu Dhabi buyers lean to government, semi-government and energy (vendor claim)."
+    }
+   ],
+   "whatWins": "Abu Dhabi copies of Dubai agency pages plus Abu Dhabi firms, one directory and one listicle. Lower volume and fewer heavyweight pages than Dubai. An Abu Dhabi section inside the UAE page (ADGM rules, Tajer Abu Dhabi, the c11 school build) adds substance these copies lack."
+  },
+  {
+   "query": "web design sharjah",
+   "results": [
+    {
+     "title": "Creative Web Design Company in Sharjah",
+     "url": "https://redberries.ae/services/web-design-company-sharjah-uae/",
+     "kind": "agency location page",
+     "notes": "City copy of the Dubai page."
+    },
+    {
+     "title": "Best Web Design Sharjah Company",
+     "url": "https://www.si3.ae/web-design-sharjah/",
+     "kind": "agency service page",
+     "notes": "Snippet: pushes multilingual English and Arabic, claims 16+ years."
+    },
+    {
+     "title": "Web Design Company in Sharjah - Digital Graphiks",
+     "url": "https://digitalgraphiks.ae/web-design-in-sharjah",
+     "kind": "agency service page",
+     "notes": "Snippet only."
+    },
+    {
+     "title": "Top Web Development Companies in Sharjah - 2026 Reviews",
+     "url": "https://www.goodfirms.co/companies/web-development-agency/sharjah",
+     "kind": "directory",
+     "notes": "Snippet: 71 companies, median hourly rate $25. Page blocked our fetch."
+    },
+    {
+     "title": "Top Web Design Company in Sharjah",
+     "url": "https://www.cssfounder.com/website-design-company-in-sharjah/",
+     "kind": "agency location page",
+     "notes": "Snippet: starting price AED 599."
+    },
+    {
+     "title": "Web Design Company Sharjah",
+     "url": "https://www.dotlineweb.ae/web-design-company-sharjah.html",
+     "kind": "agency service page",
+     "notes": "Has a second page with a '#1' title for the same query."
+    },
+    {
+     "title": "List of Top 10 Best Web Design Companies in Sharjah 2026",
+     "url": "https://www.redspider.ae/blog/best-web-design-companies-in-sharjah/",
+     "kind": "listicle published by an agency",
+     "notes": "Seen in standard mode; includes the publisher."
+    },
+    {
+     "title": "web development sharjah",
+     "url": "https://wearearch.com/united-arab-emirates/web-development-sharjah",
+     "kind": "foreign agency location page",
+     "notes": "UK-based agency; seen in standard mode."
+    },
+    {
+     "title": "Overview of Web Design Training in Sharjah",
+     "url": "https://edoxi.com/sharjah/web-design-course",
+     "kind": "training course",
+     "notes": "Shows mixed intent (courses and jobs also rank)."
+    }
+   ],
+   "whatWins": "City copies of Dubai pages, low-price pitches, directories and listicles, mixed with courses and jobs. Thin commercial demand (about 550 a month). A short, factual Sharjah section beats a page of its own."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "Payments: Network International (N-Genius Online)",
+   "fact": "N-Genius Online offers hosted payment pages, a web SDK, a direct API, mobile SDKs, platform plugins (an official WooCommerce extension) and pay-by-link. It accepts Visa, Mastercard and Amex plus Apple Pay, Samsung Pay and Google Pay, and states PCI DSS compliance and 3-D Secure support.",
+   "sourceUrl": "https://woocommerce.com/document/ngenius",
+   "sourceDate": "Read 2026-10-27 (page undated; network.ae returned 403)",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: Telr",
+   "fact": "Telr says in its footer that it is licensed and regulated by the Central Bank of the UAE. It lists Apple Pay, Visa, Mastercard, Amex, mada and PayPal, offers payment links and QR codes for social and delivery sales, and offers 4 monthly instalments through Tabby. A 2024 release had announced only in-principle CBUAE approval (zawya.com), so treat the licence line as Telr's own claim.",
+   "sourceUrl": "https://telr.com/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: Checkout.com",
+   "fact": "Checkout MENA FZ-LLC is licensed by the Central Bank of the UAE as a Retail Payment Services provider (ID 08.01.02.008.2023.02).",
+   "sourceUrl": "https://www.checkout.com/legal/certificates",
+   "sourceDate": "Read 2026-10-27; page modified 2026-09-28",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: PayTabs",
+   "fact": "PayTabs runs a UAE regional site and shows Apple Pay, mada, Tabby and Tamara among its methods, but notes that products vary by country, and its homepage makes no CBUAE licence statement. Confirm UAE merchant acquiring with PayTabs before naming it as a UAE option.",
+   "sourceUrl": "https://paytabs.com/en/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "low"
+  },
+  {
+   "topic": "Payments: Apple Pay",
+   "fact": "Apple lists the United Arab Emirates as an Apple Pay country (Saudi Arabia, Qatar, Kuwait, Bahrain and Oman are listed too).",
+   "sourceUrl": "https://support.apple.com/en-us/102775",
+   "sourceDate": "Read 2026-10-27; page dated 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Tabby (buy now, pay later)",
+   "fact": "Tabby offers UAE shoppers 4 interest-free payments, with longer plans of up to 12. It pays merchants the full amount upfront and connects through platform plugins, payment links and POS. Its cash services entity (Tabby Payments LLC) is licensed by the CBUAE.",
+   "sourceUrl": "https://tabby.ai/en-AE/business",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Tamara (buy now, pay later)",
+   "fact": "Tamara received a restricted finance licence from the Central Bank of the UAE, announced 20 October 2025.",
+   "sourceUrl": "https://tamara.co/en-ae/blog-post/tamara-secures-central-bank-uae-approval",
+   "sourceDate": "Read 2026-10-27; release dated 2025-10-20",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Jaywan national card scheme",
+   "fact": "Jaywan is the UAE's domestic card scheme, run by Al Etihad Payments, a subsidiary of the Central Bank of the UAE. Nationwide card issuance began in July 2026, starting with FAB debit and CBD prepaid cards. Network International added Jaywan to its e-commerce gateway with no extra merchant fee, so whether a site accepts Jaywan depends on its gateway (also reported by WAM via zawya.com).",
+   "sourceUrl": "https://gulfnews.com/business/banking/uae-rolls-out-jaywan-the-first-national-payment-card-banks-launch-new-schemes-1.500614102",
+   "sourceDate": "Read 2026-10-27; article dated 2026-07-20",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: UAE PDPL basics",
+   "fact": "Federal Decree-Law No. 45 of 2021 on Personal Data Protection has been in force since 2 January 2022. It covers processing by electronic systems inside or outside the UAE. Processing without the data owner's consent is prohibited except in listed cases, and owners can ask for correction and for processing to be restricted or stopped.",
+   "sourceUrl": "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
+   "sourceDate": "Read 2026-10-27; page updated 2025-12-04",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: PDPL reach and exclusions",
+   "fact": "The PDPL also reaches controllers outside the UAE that process data of people in the UAE. It leaves in place the DIFC, ADGM and Dubai Healthcare City regimes and the onshore health and banking or credit data laws. A data protection officer is needed only for high-risk or large-scale sensitive processing and need not be based in the UAE. Breaches go to the regulator 'immediately upon becoming aware', with details left to the Executive Regulations.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/countries/uae-general/law.html",
+   "sourceDate": "Read 2026-10-27; page updated 2025-01-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: PDPL Executive Regulations status",
+   "fact": "An August 2026 review citing Chambers' Data Protection and Privacy 2026 guide reports that the PDPL Executive Regulations still had not been issued. Penalties and breach deadlines are therefore not yet set. DLA Piper notes businesses get 6 months to comply once the regulations are issued. Pages claiming the regulations were issued cite instruments that could not be verified.",
+   "sourceUrl": "https://www.businessdubai.ae/blogs/uae-pdpl-data-protection",
+   "sourceDate": "Read 2026-10-27; article dated 2026-08-10",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: DIFC (Dubai)",
+   "fact": "DIFC has its own Data Protection Law (DIFC Law No. 5 of 2020, amended by DIFC Laws Amendment Law No. 1 of 2025). Controllers and processors file a notification with the Commissioner of Data Protection via the DIFC portal (Art. 14(7)), and these appear on a public register. Administrative fines run from USD 10,000 to 100,000 per breach. A required DPO must generally live in the UAE (also see difc.com legal database).",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/countries/uae-dubai-difc/law.html",
+   "sourceDate": "Read 2026-10-27; page updated 2025-01-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: ADGM (Abu Dhabi)",
+   "fact": "ADGM enacted its Data Protection Regulations 2021 on 14 February 2021. They are benchmarked against the EU GDPR and overseen by an independent Office of Data Protection headed by a Commissioner. Existing firms got 12 months to comply and new firms 6 months.",
+   "sourceUrl": "https://gulfnews.com/business/markets/adgm-enacts-its-new-data-protection-regulations-2021-1.77198232",
+   "sourceDate": "Read 2026-10-27; article dated 2021-02-14",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data localisation: health and payment data",
+   "fact": "Health information may not be transferred outside the UAE except in cases set by the health authorities (Federal Law No. 2 of 2019 on ICT in health fields, also listed on u.ae). CBUAE rules require stored-value and retail payment data to be kept in the UAE. In practice (our inference), clinic sites with patient forms or portals need UAE hosting or an approved exception, and card data should stay with a licensed gateway's hosted page or SDK.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/countries/uae-general/law.html",
+   "sourceDate": "Read 2026-10-27; page updated 2025-01-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Cookie consent",
+   "fact": "No onshore UAE rule names cookies. DLA Piper says the PDPL 'does not expressly cover online privacy' but applies to online processing, so consent for non-essential cookies flows from its general consent rule. The DIFC law (Art. 14(4)) asks for privacy-protective defaults and easy preference settings. Common practice is an opt-in banner for analytics and ad tags.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/countries/uae-general/law.html",
+   "sourceDate": "Read 2026-10-27; page updated 2025-01-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Marketing consent and opt-out",
+   "fact": "Under the e-commerce law (Federal Decree-Law No. 14 of 2023), consumers have a statutory right to opt out of marketing, and online merchants may not share or disclose consumer data without prior consent unless another legal basis applies. DLA Piper describes the opt-out as covering phone, email and social media.",
+   "sourceUrl": "https://www.bdolegal.ae/en-gb/insights/e-commerce-in-the-uae-understanding-the-impact-of-trading-by-modern-technological-means-law",
+   "sourceDate": "Read 2026-10-27; article dated 2026-07-20",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-commerce law and penalties",
+   "fact": "Federal Decree-Law No. 14 of 2023 on Trading by Modern Technological Means has been in force since September 2023. It covers sales through websites, apps, social media and marketplaces, for physical and digital products. Cabinet Decision No. 200 of 2025 (in force 28 November 2025) sets the penalties: a first breach usually gets a written warning and 15 days to fix it, later breaches carry fines from AED 500 to AED 100,000, and closure is possible from the third offence. Both instruments are listed on moet.gov.ae/en/laws.",
+   "sourceUrl": "https://www.bdolegal.ae/en-gb/insights/e-commerce-in-the-uae-understanding-the-impact-of-trading-by-modern-technological-means-law",
+   "sourceDate": "Read 2026-10-27; article dated 2026-07-20",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-commerce: what the website must show",
+   "fact": "Online merchants must publish their licence, address, contact and website details. They must disclose terms, prices, delivery fees and digital payment charges before the transaction (anything not disclosed cannot be charged later), issue a detailed invoice for every purchase, and run an accessible complaints channel with complaint tracking. u.ae adds that sellers must give 'a clear digital invoice' for every transaction.",
+   "sourceUrl": "https://www.bdolegal.ae/en-gb/insights/e-commerce-in-the-uae-understanding-the-impact-of-trading-by-modern-technological-means-law",
+   "sourceDate": "Read 2026-10-27; article dated 2026-07-20",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-commerce licensing",
+   "fact": "Mainland online sellers need a commercial licence that includes e-commerce activity from their emirate's economic department. u.ae links Tajer Abu Dhabi, Dubai's eTrader licence through Invest in Dubai, and services in Sharjah and Ajman. E-commerce licences also need a TDRA no-objection certificate. Free zone companies may need a local distributor or extra approvals to sell directly to the mainland.",
+   "sourceUrl": "https://u.ae/en/information-and-services/business/Managing-and-growing-your-business/ecommerce",
+   "sourceDate": "Read 2026-10-27; page updated 2026-09-28",
+   "confidence": "high"
+  },
+  {
+   "topic": "Consumer protection: Arabic",
+   "fact": "The Consumer Protection Executive Regulations (Cabinet Resolution No. 66 of 2023, in force 14 October 2023) require data, advertising, contracts, website information and invoices to be in Arabic at a minimum, with other languages allowed alongside. Hogan Lovells cites an AED 100,000 fine for failing to issue an invoice in Arabic (hlc.com, 21 May 2024). The Ministry of Economy lists Cabinet Resolution No. 166 of 2026 amending parts of Resolution 66/2023 (moet.gov.ae/en/laws). We did not check what it changes.",
+   "sourceUrl": "https://www.pinsentmasons.com/out-law/analysis/uae-consumer-protection-regime-revamped",
+   "sourceDate": "Read 2026-10-27; article dated 2023-10-06",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Consumer protection: prices, invoices, after-sales",
+   "fact": "Prices and discounts must be shown clearly and legibly, and a supplier may not charge more than the advertised price. Invoices must show the supplier's name, address and contacts and the price in local currency. Discounts need prior approval. The spare parts and maintenance policy should be published on the supplier's website. Hogan Lovells says the regime covers e-commerce providers registered in the UAE.",
+   "sourceUrl": "https://www.hlc.com/en/publications/understanding-the-uaes-enhanced-consumer-protection-law",
+   "sourceDate": "Read 2026-10-27; article dated 2024-05-21",
+   "confidence": "medium"
+  },
+  {
+   "topic": "VAT rate",
+   "fact": "The UAE standard VAT rate is 5%, administered by the Federal Tax Authority (VAT under Federal Decree-Law No. 8 of 2017).",
+   "sourceUrl": "https://tax.gov.ae/en/taxes/vat.aspx",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "VAT-inclusive prices on websites",
+   "fact": "Prices published or advertised for taxable supplies must include VAT (Art. 38 of Federal Decree-Law No. 8 of 2017; Art. 27 of Cabinet Decision No. 52 of 2017). VAT-exclusive prices are allowed, clearly labelled, only for exports and for sales to VAT-registered customers. The penalty for not showing VAT-inclusive prices is AED 5,000, cut from AED 15,000 by Cabinet Decision No. 49 of 2021. For a website: consumer storefronts show VAT-inclusive AED prices, and B2B portals may show 'excl. VAT' if it is labelled.",
+   "sourceUrl": "https://habibalmulla.com/articles/vat-inclusive-displayed-prices-rule-exceptions-and-implications/",
+   "sourceDate": "Read 2026-10-27; article dated 2025-08-07",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-invoicing: timeline and scope",
+   "fact": "Ministerial Decisions No. 243 and 244 of 2025 (issued 29 September 2025) set up the UAE e-invoicing system. The pilot starts 1 July 2026, when voluntary adoption also opens. Businesses with revenue of AED 50 million or more go live by 1 January 2027. Businesses under AED 50 million go live by 1 July 2027 (appointing an Accredited Service Provider by 31 March 2027). Government entities go live by 1 October 2027 (ASP by 31 March 2027). B2B and B2G are in scope and B2C is excluded (KPMG UAE). Source: EY, 30 Sep 2025.",
+   "sourceUrl": "https://taxnews.ey.com/news/2025-1964-uae-ministry-of-finance-publishes-ministerial-decisions-on-e-invoicing",
+   "sourceDate": "Read 2026-10-27; alert dated 2025-09-30",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-invoicing: May 2026 amendment",
+   "fact": "The Ministry of Finance moved the Accredited Service Provider appointment deadline for businesses with revenue above AED 50 million from 31 July 2026 to 30 October 2026. Their 1 January 2027 go-live date did not change. 32 providers were approved at that point.",
+   "sourceUrl": "https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/",
+   "sourceDate": "Read 2026-10-27; announcement dated 2026-05-10",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-invoicing: October 2026 amendment",
+   "fact": "A 19 October 2026 amendment removed the requirement to store e-invoice and credit note data inside the UAE (records must still be kept for the Tax Procedures Law period). It treats transactions within a VAT tax group as excluded for 24 months from 1 January 2027, and drops the 2-business-day rule for reporting system failures to the FTA.",
+   "sourceUrl": "https://www.thenationalnews.com/business/2026/10/19/uae-amends-e-invoicing-regulations-as-implementation-deadline-draws-closer/",
+   "sourceDate": "Read 2026-10-27; article dated 2026-10-19",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Domains: .ae",
+   "fact": "The .ae domain is run by the .ae Domain Administration of TDRA. Plain second-level .ae names are unrestricted: any legal person, local or foreign, can register through one of the accredited registrars (23 at the time), with no general local-presence rule. The restricted zones (co.ae, net.ae, org.ae, sch.ae, ac.ae, gov.ae, mil.ae) have extra eligibility rules and must go through a UAE-based accredited registrar. The official TDRA policy file would not load, so we could not confirm the exact documents those zones need.",
+   "sourceUrl": "https://www.morganlewis.com/blogs/sourcingatmorganlewis/2022/10/guide-to-uae-domains-and-domain-names",
+   "sourceDate": "Read 2026-10-27; article dated 2022-10-19",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Working week and weekend",
+   "fact": "Since 1 January 2022 the federal government has worked a 4.5-day week: Monday to Thursday 7:30 to 15:30 and Friday until 12:00, with Saturday and Sunday as the weekend. Sharjah's government works Monday to Thursday, with Friday, Saturday and Sunday off.",
+   "sourceUrl": "https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector",
+   "sourceDate": "Read 2026-10-27; page updated 2026-08-12",
+   "confidence": "high"
+  },
+  {
+   "topic": "Ramadan working hours",
+   "fact": "MOHRE cut private-sector working hours by 2 hours a day during Ramadan 2026 (announced 12 February 2026) and allowed flexible or remote schedules. Project calendars should plan review rounds and launches around Ramadan and Eid.",
+   "sourceUrl": "https://www.khaleejtimes.com/uae/ramadan-2026-private-sector-work-hours",
+   "sourceDate": "Read 2026-10-27; article dated 2026-02-12",
+   "confidence": "high"
+  },
+  {
+   "topic": "Mobile and social media usage",
+   "fact": "From Digital 2026 UAE: population 11.4 million, 11.3 million internet users (99.0%), 12.5 million social media user identities (110% of population), 23.0 million mobile connections (202%). Median mobile download speed is 614.42 Mbps and fixed is 327.56 Mbps. Ad reach: Facebook 9.70 million, YouTube 8.37 million, Instagram 8.05 million, TikTok 12.5 million (18+), Snapchat 5.13 million, LinkedIn 10.0 million members, X 2.85 million. These are late-2025 figures.",
+   "sourceUrl": "https://datareportal.com/reports/digital-2026-united-arab-emirates",
+   "sourceDate": "Read 2026-10-27; report published 2025-11-05",
+   "confidence": "high"
+  },
+  {
+   "topic": "Bilingual (English and Arabic) SEO",
+   "fact": "Google reads language versions through hreflang in HTML tags, HTTP headers or sitemaps, using language-region codes (for example en-AE and ar-AE). Each version must link back to the others, and x-default serves as the fallback.",
+   "sourceUrl": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+   "sourceDate": "Read 2026-10-27; page updated 2026-09-21",
+   "confidence": "high"
+  },
+  {
+   "topic": "Local search listing (map pack)",
+   "fact": "A Google Business Profile needs a physical location customers can visit, or a business that travels to its customers. Rented mailing addresses (virtual offices) are not eligible, and co-working spaces qualify only with signage and the business's own staff present during business hours. A Calicut team with no UAE office cannot hold a Dubai, Abu Dhabi or Sharjah profile.",
+   "sourceUrl": "https://support.google.com/business/answer/3038177",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  }
+ ],
+ "uniqueAngles": [
+  "Say it plainly: designed and built in Calicut, Kerala, and delivered remotely. No office, trade licence or staff in the UAE, and meetings happen on video calls. 7 of the 9 UAE agency pages we opened lead with a UAE street address, so being honest stands out. It is also the only option that fits Google's Business Profile rules.",
+  "Working hours overlap: the UAE runs on UTC+4 with no daylight saving (timeanddate.com), and Calicut runs on IST (UTC+5:30), so the gap is a steady 1 hour 30 minutes (9:00 in Dubai is 10:30 in Calicut). With the UAE's Saturday and Sunday weekend since 2022, the working weeks line up Monday to Friday. Confirm Marketlube's own working days and response times before promising them.",
+  "Malayalam and English: the UAE is the top destination for Kerala's roughly 2.2 million emigrants (38.6%, Kerala Migration Survey 2023, iimad.org; figures read via a search excerpt). Many UAE owners and managers are Malayali, and a Calicut team can brief and review in Malayalam. Do not claim Arabic-speaking staff unless that is true.",
+  "Live builds instead of logo walls: link the UAE concept builds (c01 Dubai car rental, c05 Dubai college or university, c11 Abu Dhabi international school), each showing the complete homepage in desktop and mobile frames with a live preview and labelled 'Concept build by Marketlube'. Link the Arabic RTL builds for Saudi Arabia (c02, c08) as proof of RTL work. Ranking pages show screenshots, logos and counts we could not verify, and one has an empty portfolio heading.",
+  "A sourced, dated UAE build checklist, which no page we opened offers: Arabic for consumer-facing information and invoices, VAT-inclusive AED prices, licence, address and fee disclosures before checkout, a marketing opt-out, cookie consent, notes for DIFC and ADGM businesses, UAE hosting for health data, and where e-invoicing fits (B2B and B2G from 2027, B2C excluded, handled by Accredited Service Providers rather than the website). The closest a competitor comes is a vague mention of 'UAE data laws'.",
+  "An honest guide to UAE payment options: N-Genius, Telr, Checkout.com, Apple Pay, Tabby, Tamara, Jaywan through the gateway, and PayTabs once its UAE acquiring is confirmed. Explain how each plugs into a build. Claim past integrations or partnerships only if the founder confirms them.",
+  "Publish speed numbers for our own builds: the concept builds target mobile LCP under 2.5 s, and Marketlube can publish measured Core Web Vitals for them, because they are its own sites, not client results. Competitors make untested claims like 'loads in under 3 seconds'. UAE mobile networks are fast (median 614 Mbps, DataReportal), so a slow site comes down to its build, not the network.",
+  "Clear pricing, if the founder approves: most ranking pages say 'custom quote', and only a few give AED ranges in an FAQ. Marketlube can publish its own ranges and state the currency clearly. Never reuse competitor figures.",
+  "Emirate sections with real substance instead of city copies: Dubai (DIFC data law, eTrader licence), Abu Dhabi (ADGM Data Protection Regulations 2021, Tajer Abu Dhabi, the c11 school build), Sharjah (government Friday-to-Sunday weekend, Sharjah e-commerce services). Competitors' Abu Dhabi and Sharjah pages are mostly the Dubai page with the city name changed.",
+  "Ramadan-aware scheduling: UAE private-sector hours drop by 2 hours a day in Ramadan, and a remote team can plan reviews and launches around that and Eid. This is a practical promise that doesn't depend on a local office.",
+  "Direct flights as a plain fact: aggregator data shows nonstop flights from Calicut to Dubai, Abu Dhabi, Sharjah, Ras Al Khaimah and Al Ain (about 4 hours). Whether to offer in-person visits is the founder's decision, so do not imply it."
+ ],
+ "pricingSignals": [
+  {
+   "fact": "Digital Gravity's FAQ: web design usually starts from about AED 8,000; template sites AED 5,000 to 15,000; custom sites AED 20,000 to 80,000+; development AED 15,000 to 100,000+. Its form offers budgets from AED 5K to 100K+, and it says most sites take 6 to 10 weeks.",
+   "sourceUrl": "https://www.digitalgravity.ae/"
+  },
+  {
+   "fact": "Global Media Insight: basic websites typically start around AED 10,000 and complex designs can exceed AED 50,000; medium sites take 2 to 4 months. No package tiers.",
+   "sourceUrl": "https://www.globalmediainsight.com/web-design-services/"
+  },
+  {
+   "fact": "Nexa (Dubai agency blog, updated July 2026): basic business site AED 15,000 to 25,000; corporate AED 25,000 to 60,000; lead generation AED 30,000 to 70,000; e-commerce AED 30,000 to 200,000+; custom web app AED 100,000+.",
+   "sourceUrl": "https://blog.digitalnexa.com/how-much-does-a-new-website-cost"
+  },
+  {
+   "fact": "Smart Screen DXB 2026 guide: landing page AED 3,000 to 6,000 (1 to 2 weeks); small business AED 6,000 to 15,000; corporate AED 15,000 to 35,000 (4 to 8 weeks); e-commerce AED 18,000 to 50,000+. A bilingual Arabic and English site adds about 20 to 30%. Maintenance AED 300 to 1,500 a month; hosting AED 300 to 3,000 a year.",
+   "sourceUrl": "https://www.smartscreendxb.com/en/website-design-cost-dubai"
+  },
+  {
+   "fact": "CSS Founder (India-linked, lists Dubai addresses): static 4 to 8 pages AED 1,023 to 1,221; dynamic 4 to 8 pages AED 2,189 to 3,146; corporate 12 to 20 pages AED 3,872 to 7,755; Shopify AED 4,840 to 19,371; WooCommerce AED 3,883 to 19,850.",
+   "sourceUrl": "https://www.cssfounder.com/website-design-company-in-dubai/"
+  },
+  {
+   "fact": "RedBerries prices in USD: Basic $3,000 (up to 5 pages), Standard $6,000, Advanced $9,000; its FAQ separately quotes an $800 basic site. 4 to 8 week timelines and 120 days of support.",
+   "sourceUrl": "https://redberries.ae/services/web-design-company-dubai-uae/"
+  },
+  {
+   "fact": "Clutch Dubai web designers (ratings updated 27 Oct 2026): the leading listed firms show minimum projects of $5,000+ (ExpandX $10,000+) and hourly rates from $25 to 49 up to $100 to 149.",
+   "sourceUrl": "https://clutch.co/ae/web-designers/dubai"
+  },
+  {
+   "fact": "Low end, from search snippets (pages not opened): The Web Makers lists a 5-page starter at AED 999, a business site at AED 2,500 and stores from AED 3,999, with hosting and domain extra.",
+   "sourceUrl": "https://thewebmakers.ae/resources/website-design-cost-dubai/"
+  },
+  {
+   "fact": "Low end, from a search snippet (page not opened): Control Shift lists starter sites from AED 499, business sites from AED 1,499 and e-commerce from AED 2,999, and mentions 5% VAT.",
+   "sourceUrl": "https://www.controlshift.ae/website-development-cost-dubai"
+  },
+  {
+   "fact": "GoodFirms Sharjah (search snippet; page blocked our fetch): 71 web development companies, median hourly rate $25.",
+   "sourceUrl": "https://www.goodfirms.co/companies/web-development-agency/sharjah"
+  },
+  {
+   "fact": "DesignRush UAE: 653 web development companies; budget filters run from under $1,000 to $50,000+; sponsored placements are labelled and sit above organic ones.",
+   "sourceUrl": "https://www.designrush.com/agency/web-development-companies/ae"
+  }
+ ],
+ "risks": [
+  "Doorway risk: Google's spam policies (updated 28 Aug 2026) list pages 'targeted at specific regions or cities that funnel users to one page' as doorway abuse. Scaled content abuse covers many low-value pages made from templates or AI. Six country pages sharing one template with swapped names would fit both. Each page needs its own laws, payments, calendar, domains, FAQs and concept builds, and Abu Dhabi and Sharjah must stay sections, not pages. Source: https://developers.google.com/search/docs/essentials/spam-policies",
+  "India domain signal: Google calls a ccTLD 'a strong signal' that a site targets one country, and lists local address, phone, currency and local links as other signals (https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites, updated 10 Dec 2025). marketlube.in signals India and has none of the UAE signals, so expect slower UAE rankings than .ae or local competitors. Record the reversal path: move the Dubai intent to marketlube.ae with a 301 if SEO-KEYWORDS rule 4 is restored.",
+  "Map pack is closed to us: Business Profile rules need a location customers can visit, or a business that travels to them, and virtual offices are not eligible. Never create a UAE profile or rent a virtual address. Never add a UAE address, a +971 number or LocalBusiness schema with a UAE address. Use Organization or ProfessionalService schema with the Calicut address and areaServed set to the UAE.",
+  "Implied presence: avoid 'Dubai-based', 'our Dubai team', 'local agency', 'visit our office' and any H1 wording that reads as a location claim. Use 'for businesses in Dubai, Abu Dhabi and Sharjah' with a line nearby saying the team works from Calicut. Also don't claim a UAE trade licence, TDRA approval or registration with any UAE body.",
+  "Compliance claims: don't call sites 'PDPL compliant', 'consumer protection compliant' or 'e-invoicing ready'. Marketlube can build the features (Arabic, VAT-inclusive prices, consent, disclosures), but compliance belongs to the business. Add 'not legal or tax advice' and a last-checked date. The PDPL Executive Regulations were still unpublished in August 2026 reports, Cabinet Resolution 166 of 2026 amended the Consumer Protection regulations (contents not checked), and e-invoicing rules changed in May and October 2026.",
+  "E-invoicing: B2C is excluded and e-invoices run through Accredited Service Providers. Never imply Marketlube is an ASP, or that a website makes a business e-invoicing compliant.",
+  "Payment brands: don't imply partnership, certification or endorsement by Network International, Telr, Checkout.com, PayTabs, Apple, Tabby or Tamara, and follow each brand's logo rules. PayTabs UAE acquiring is not confirmed. Jaywan acceptance depends on the gateway and is still rolling out.",
+  "No UAE proof: Marketlube has no UAE clients. Concept builds must never read as client work: no metrics, testimonials, ratings, awards, 'trusted by UAE businesses' lines or aggregateRating schema. Check concept brand names against real UAE businesses, especially Dubai car rental, a crowded category.",
+  "Banned wording: no 'best', '#1', 'top', 'leading', 'award-winning' or 'guaranteed first page'. Competitors use these freely and Marketlube must not.",
+  "Arabic credibility: the consumer protection rules make Arabic a client need. If the page promises Arabic or RTL sites, show real RTL work (c02, c08) and name the Arabic copy process (a professional translator or reviewer); machine-only Arabic would hurt trust. Our notes put about 93% of Arabic IT demand in Saudi Arabia, so an Arabic version of this UAE page is low priority.",
+  "Demand and competition: the Keyword Planner figures came from an India IP and may not match UAE-located demand. The WEB-DXB CPC of about Rs 1,965 signals heavy paid competition, and organic rivals claim 10 to 25 years with review counts up to 125 on Google and 75 on Clutch. Expect slow gains on the head terms and use long-tail intents (cost, Arabic and RTL, payment gateways, industry builds) as entry points.",
+  "Pricing language: if Marketlube shows prices to UAE buyers, don't say 'VAT included' without tax advice. Services bought from a supplier outside the UAE are usually reverse-charged, and Habib Al Mulla notes reverse-charge supplies are priced VAT-exclusive. State the currency.",
+  "Research limits: the SERP observations come from a US-based search tool, not google.ae, so map pack and 'near me' behaviour could not be seen. The shared web-search budget ran out before the 'near me' query, and the GoodFirms, TDRA policy, MOHRE and Ministry of Finance decision PDF pages blocked or failed our fetches. Check against UAE results (VPN or Search Console) after launch, and re-run the 'near me' and directory queries in a follow-up.",
+  "Fact freshness: Jaywan, e-invoicing and the PDPL regulator are all moving targets. Put a last-checked date and source links on the page, and review it every quarter.",
+  "Sharjah demand is thin (about 550 a month, with courses and jobs in the results). Keep that section short and factual rather than padded."
+ ]
+}

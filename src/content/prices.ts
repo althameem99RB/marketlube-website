@@ -232,9 +232,12 @@ export const prices: readonly Price[] = [
   row("web-site", "web-development", "Business website", "a custom-designed business website, up to 8 pages", 60000, 8000, "once", "4 to 8 weeks", {
     detail: "Custom design, up to 8 pages",
     extra: { per: "page", inr: 5000, gulf: 500 },
+    // dinar figures by DINAR_RULE (27 Oct 2026), for the Kuwait, Bahrain and Oman web pages (src/content/gcc-web)
+    dinar: { kwd: 650, omr: 800, bhd: 800 },
   }),
   row("web-nextjs", "web-development", "Next.js website with a CMS", "a custom Next.js site with a headless CMS, up to 15 pages", 200000, 15000, "once", "8 to 14 weeks", {
     detail: "Headless CMS, up to 15 pages",
+    dinar: { kwd: 1250, omr: 1550, bhd: 1500 }, // DINAR_RULE, 27 Oct 2026 (the Gulf web pages)
   }),
   row("store-shopify", "ecommerce-development", "Shopify store", "a Shopify store, up to 50 products set up", 120000, 12000, "once", "6 to 10 weeks", {
     detail: "Up to 50 products set up",
@@ -315,6 +318,7 @@ export const prices: readonly Price[] = [
   ),
   row("care-web", "web-development", "Website care plan", "the website care plan, billed yearly", 3000, 500, "month", "starts within a week", {
     detail: "Billed yearly",
+    dinar: { kwd: 40, omr: 50, bhd: 50 }, // DINAR_RULE, 27 Oct 2026 (the Gulf web pages)
   }),
   // Critic (proof 11): ₹10,000, B11's own planning floor for keeping a CRM or ERP stable (was ₹5,000 in pricing.md).
   // Push 25 final pass: "typically 15 to 20% of the build a year" belongs to larger builds only, since the floor is 30 to

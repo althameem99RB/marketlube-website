@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-concept="car-rental-website-riyadh" data-concept-brand="Rawahil" data-concept-brand-ar="رواحل">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/demos/_kit/concept.css">
+<script src="/demos/_kit/concept.js"></script>
+<title>رواحل | تأجير السيارات والتأجير الشهري والسائق الخاص في الرياض (نموذج تصميم من Marketlube)</title>
+<meta name="description" content="نموذج تصميم من Marketlube: موقع رواحل، شركة خيالية لتأجير السيارات في الرياض تقدم التأجير اليومي والشهري والسائق الخاص والتوصيل للمطار.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5EEE2">
+<link rel="icon" href="/demos/car-rental-website-riyadh/mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/demos/car-rental-website-riyadh/index.html">
+<link rel="alternate" hreflang="ar" href="/demos/car-rental-website-riyadh/ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Readex+Pro:wght@400;500;700&display=swap">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/demos/car-rental-website-riyadh/img/hero-640.avif 640w, /demos/car-rental-website-riyadh/img/hero-1024.avif 1024w, /demos/car-rental-website-riyadh/img/hero-1600.avif 1600w" imagesizes="(min-width: 960px) 46vw, 100vw">
+<link rel="stylesheet" href="/demos/_vendor/lenis.css">
+<link rel="stylesheet" href="/demos/car-rental-website-riyadh/styles.css">
+<script>(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches){d.classList.add("js-motion");setTimeout(function(){if(!d.classList.contains("motion-ready"))d.classList.remove("js-motion")},3500)}})();</script>
+<script src="/demos/_vendor/gsap.min.js" defer></script>
+<script src="/demos/_vendor/ScrollTrigger.min.js" defer></script>
+<script src="/demos/_vendor/SplitText.min.js" defer></script>
+<script src="/demos/_vendor/Flip.min.js" defer></script>
+<script src="/demos/_vendor/lenis.min.js" defer></script>
+<script src="/demos/car-rental-website-riyadh/main.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="#top" aria-label="رواحل لتأجير السيارات، العودة إلى الأعلى">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#A9482A"/><path fill="#F5EEE2" d="M9 51H55V43H49V35H43V27H38V17H26V27H21V35H15V43H9Z"/><path fill="#A9482A" d="M28.6 51H35.4L32.7 27H31.3Z"/></svg>
+      <span class="brand-ar">رواحل</span>
+      <span class="brand-en" lang="en">Rawahil</span>
+    </a>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="#fleet">الأسطول</a></li>
+        <li><a href="#ways" data-period="day">يومي</a></li>
+        <li><a href="#leasing">شهري</a></li>
+        <li><a href="#chauffeur">سائق خاص</a></li>
+        <li><a href="#branches">الفروع</a></li>
+        <li><a href="#faq">الأسئلة</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-actions">
+      <a class="lang" href="/demos/car-rental-website-riyadh/index.html" lang="en" hreflang="en">English</a>
+      <a class="btn btn-sm" href="#book">احجز سيارة</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="menu-label">القائمة</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="wrap">
+    <nav aria-label="قائمة الجوال">
+      <ul>
+        <li><a class="m-link" href="#fleet">الأسطول <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#ways">التأجير اليومي <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#leasing">التأجير الشهري <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#chauffeur">سائق خاص <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#airport">التوصيل للمطار <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#branches">الفروع <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#faq">الأسئلة الشائعة <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="menu-foot">
+      <a class="btn" href="#book">احجز سيارة</a>
+      <a class="btn btn-line" href="/demos/car-rental-website-riyadh/index.html" lang="en" hreflang="en">English</a>
+      <p>يوميًا من 7 صباحًا حتى منتصف الليل. <span dir="ltr">+966 11 000 0000</span></p>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="eyebrow" data-fade>تأجير سيارات في الرياض منذ 2011</p>
+    <h1 id="hero-title" data-split>الرياض مدينة سيارة. ابدأ بالسيارة المناسبة.</h1>
+    <p class="lead" data-fade>تأجير يومي، وتأجير شهري، وسائق خاص، من خمسة فروع في أنحاء الرياض. نوصل السيارة إلى بابك أو إلى صالة الوصول في مطار الملك خالد الدولي، وكل أسعارنا شاملة ضريبة القيمة المضافة.</p>
+  </div>
+
+  <div class="hero-media">
+    <picture>
+      <source type="image/avif" srcset="/demos/car-rental-website-riyadh/img/hero-640.avif 640w, /demos/car-rental-website-riyadh/img/hero-1024.avif 1024w, /demos/car-rental-website-riyadh/img/hero-1600.avif 1600w" sizes="(min-width: 960px) 46vw, 100vw">
+      <img src="/demos/car-rental-website-riyadh/img/hero-1024.webp" srcset="/demos/car-rental-website-riyadh/img/hero-640.webp 640w, /demos/car-rental-website-riyadh/img/hero-1024.webp 1024w, /demos/car-rental-website-riyadh/img/hero-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 100vw" width="1600" height="1986" fetchpriority="high" alt="رجل سعودي بثوب أبيض وشماغ أحمر يمسك مفتاح سيارة بجانب سيارة دفع رباعي بيضاء في فناء بجدران بلون الطين وتحت نخلة.">
+    </picture>
+  </div>
+
+  <div class="hero-book" data-fade>
+    <div class="book" id="book" role="region" aria-labelledby="book-title" tabindex="-1">
+      <div class="book-top">
+        <h2 class="book-title" id="book-title">احجز سيارة</h2>
+        <div class="tabs" role="tablist" aria-label="نوع التأجير" data-tabs>
+          <button class="tab" type="button" role="tab" id="bt-daily" aria-selected="true" aria-controls="bp-daily">يومي</button>
+          <button class="tab" type="button" role="tab" id="bt-monthly" aria-selected="false" aria-controls="bp-monthly" tabindex="-1">شهري</button>
+          <button class="tab" type="button" role="tab" id="bt-chauffeur" aria-selected="false" aria-controls="bp-chauffeur" tabindex="-1">سائق خاص</button>
+        </div>
+      </div>
+      <form class="book-form" novalidate>
+        <div class="fields" role="tabpanel" id="bp-daily" aria-labelledby="bt-daily">
+          <div class="field">
+            <label for="d-pick">مكان الاستلام</label>
+            <select id="d-pick" name="pickup">
+              <option value="olaya">فرع العليا</option>
+              <option value="malqa">فرع الملقا</option>
+              <option value="rawdah">فرع الروضة</option>
+              <option value="suwaidi">فرع السويدي</option>
+              <option value="aziziyah">فرع العزيزية</option>
+              <option value="airport">صالة الوصول في مطار الملك خالد الدولي</option>
+              <option value="address">توصيل إلى عنواني</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="d-class">فئة السيارة</label>
+            <select id="d-class" name="class" data-class-select>
+              <option value="">أي فئة</option>
+              <option value="city-sedan">سيدان صغيرة</option>
+              <option value="compact-suv">دفع رباعي صغيرة</option>
+              <option value="midsize-sedan">سيدان متوسطة</option>
+              <option value="family-suv">دفع رباعي عائلية</option>
+              <option value="mpv">عائلية سبعة ركاب</option>
+              <option value="pickup">بيك أب غمارتين</option>
+              <option value="large-4x4">دفع رباعي كبيرة</option>
+              <option value="executive">سيدان تنفيذية</option>
+            </select>
+          </div>
+          <div class="field f-half">
+            <label for="d-from">تاريخ الاستلام</label>
+            <input type="date" id="d-from" name="from">
+          </div>
+          <div class="field f-half">
+            <label for="d-to">تاريخ الإرجاع</label>
+            <input type="date" id="d-to" name="to">
+          </div>
+          <fieldset class="field f-wide">
+            <legend>السائق</legend>
+            <div class="seg">
+              <label><input type="radio" name="driver" value="citizen" checked><span>مواطن</span></label>
+              <label><input type="radio" name="driver" value="resident"><span>مقيم</span></label>
+              <label><input type="radio" name="driver" value="visitor"><span>زائر</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="fields" role="tabpanel" id="bp-monthly" aria-labelledby="bt-monthly" hidden>
+          <div class="field">
+            <label for="m-class">فئة السيارة</label>
+            <select id="m-class" name="mclass" data-class-select>
+              <option value="city-sedan">سيدان صغيرة</option>
+              <option value="compact-suv">دفع رباعي صغيرة</option>
+              <option value="midsize-sedan" selected>سيدان متوسطة</option>
+              <option value="family-suv">دفع رباعي عائلية</option>
+              <option value="mpv">عائلية سبعة ركاب</option>
+              <option value="pickup">بيك أب غمارتين</option>
+              <option value="large-4x4">دفع رباعي كبيرة</option>
+              <option value="executive">سيدان تنفيذية</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="m-term">المدة</label>
+            <select id="m-term" name="term">
+              <option value="1">شهر واحد</option>
+              <option value="3">3 أشهر</option>
+              <option value="6">6 أشهر</option>
+              <option value="12" selected>12 شهرًا</option>
+            </select>
+          </div>
+          <fieldset class="field f-wide">
+            <legend>الحجز باسم</legend>
+            <div class="seg">
+              <label><input type="radio" name="for" value="me" checked><span>أنا</span></label>
+              <label><input type="radio" name="for" value="company"><span>شركتي</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="fields" role="tabpanel" id="bp-chauffeur" aria-labelledby="bt-chauffeur" hidden>
+          <div class="field">
+            <label for="c-service">الخدمة</label>
+            <select id="c-service" name="service">
+              <option value="hourly">بالساعة، أربع ساعات كحد أدنى</option>
+              <option value="day">يوم كامل، عشر ساعات</option>
+              <option value="airport">توصيل من المطار أو إليه</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-date">التاريخ</label>
+            <input type="date" id="c-date" name="cdate">
+          </div>
+          <div class="field f-wide">
+            <label for="c-pax">عدد الركاب</label>
+            <select id="c-pax" name="pax">
+              <option value="1-3">من 1 إلى 3، سيدان تنفيذية</option>
+              <option value="4-6">من 4 إلى 6، عائلية سبعة ركاب</option>
+              <option value="7+">7 أو أكثر، سيارتان أو أكثر</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="book-foot">
+          <button class="btn" type="button" id="book-go">اعرض السيارات والأسعار <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <p>لا دفع الآن. الإلغاء مجاني حتى 24 ساعة قبل الاستلام.</p>
+        </div>
+        <p class="book-status" id="book-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="band-merlon" aria-hidden="true"></div>
+<section class="facts" aria-label="رواحل باختصار">
+  <div class="wrap">
+    <ul data-stagger>
+      <li><strong>من 119 ر.س</strong><span>لليوم، شامل الضريبة</span></li>
+      <li><strong>من 2,450 ر.س</strong><span>للشهر، شامل الصيانة</span></li>
+      <li><strong>توصيل</strong><span>في كل الرياض وإلى المطار</span></li>
+      <li><strong>يوميًا</strong><span>من 7 صباحًا حتى منتصف الليل</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fleet sec" id="fleet" aria-labelledby="fleet-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">الأسطول</p>
+      <h2 id="fleet-title" data-split>ثماني فئات، وسعر واضح لكل واحدة.</h2>
+      <p class="lead">كل سياراتنا أوتوماتيك، وعمرها أقل من ثلاث سنوات، وتُنظَّف بعد كل تأجير. الأسعار تشمل ضريبة القيمة المضافة 15% وتأمينًا شاملًا بقيمة تحمّل معلنة. والتأجير اليومي يشمل 300 كم في اليوم.</p>
+    </div>
+
+    <div class="fleet-photo">
+      <div class="frame">
+        <span class="curtain" aria-hidden="true"></span>
+        <img src="/demos/car-rental-website-riyadh/img/fleet-1600.webp" srcset="/demos/car-rental-website-riyadh/img/fleet-640.webp 640w, /demos/car-rental-website-riyadh/img/fleet-1024.webp 1024w, /demos/car-rental-website-riyadh/img/fleet-1600.webp 1600w, /demos/car-rental-website-riyadh/img/fleet-2400.webp 2400w" sizes="(min-width: 1360px) 1300px, 94vw" width="2400" height="1340" loading="lazy" decoding="async" alt="سيارة سيدان بيضاء وسيارة دفع رباعي فضية وسيارة عائلية رمادية داكنة متوقفة أمام جدار بلون الرمل تعلوه شرفات نجدية متدرجة.">
+      </div>
+    </div>
+
+    <div class="fleet-tools">
+      <div class="tool-row">
+        <div class="period" role="group" aria-label="عرض السعر حسب">
+          <button type="button" data-p="day" aria-pressed="true">اليوم</button>
+          <button type="button" data-p="week" aria-pressed="false">الأسبوع</button>
+          <button type="button" data-p="month" aria-pressed="false">الشهر</button>
+        </div>
+        <label class="sort field"><span>الترتيب</span>
+          <select id="sort">
+            <option value="price">الأقل سعرًا</option>
+            <option value="seats">الأكثر مقاعد</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" role="group" aria-label="تصفية حسب الفئة">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">الكل</button>
+        <button class="chip" type="button" data-f="economy" aria-pressed="false">اقتصادية</button>
+        <button class="chip" type="button" data-f="sedan" aria-pressed="false">سيدان</button>
+        <button class="chip" type="button" data-f="suv" aria-pressed="false">دفع رباعي</button>
+        <button class="chip" type="button" data-f="family" aria-pressed="false">عائلية</button>
+        <button class="chip" type="button" data-f="executive" aria-pressed="false">تنفيذية</button>
+        <button class="chip" type="button" data-f="work" aria-pressed="false">للعمل</button>
+      </div>
+    </div>
+    <div class="fleet-meta">
+      <p class="count" id="car-count" role="status" aria-live="polite">تُعرض 8 فئات</p>
+      <p>نعرض السيارات حسب الفئة، والطراز الفعلي يعتمد على الفرع في يوم الاستلام.</p>
+    </div>
+
+    <ul class="cars" id="cars" data-stagger>
+      <li class="car" data-class="city-sedan" data-cats="economy" data-seats="5" data-day="119" data-week="720" data-month="2450">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">اقتصادية</p><h3 class="car-name">سيدان صغيرة</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M20 70L20 58Q20 52 28 51L62 47Q80 32 100 31L140 31Q156 31 170 46L204 50Q214 52 214 60L214 70L188 70A16 16 0 0 0 156 70L78 70A16 16 0 0 0 46 70Z"/><path class="w" d="M84 46L100 35L136 35L150 46Z"/><path class="p" d="M118 34V47"/><circle class="t" cx="62" cy="70" r="12"/><circle class="h" cx="62" cy="70" r="5"/><circle class="t" cx="172" cy="70" r="12"/><circle class="h" cx="172" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 مقاعد</li><li>حقيبتان</li><li>أوتوماتيك</li><li class="km">300 كم يوميًا</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">119 ر.س</span></span><span class="pper">لليوم</span></p><p class="deposit">مبلغ الضمان 1,000 ر.س</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="city-sedan">اختر<span class="sr"> سيدان صغيرة</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="compact-suv" data-cats="suv" data-seats="5" data-day="165" data-week="990" data-month="3200">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">دفع رباعي</p><h3 class="car-name">دفع رباعي صغيرة</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M22 70L22 52Q22 46 30 45L66 42L88 24Q92 22 98 22L196 22Q204 22 206 30L214 46Q216 50 216 56L216 70L190 70A16 16 0 0 0 158 70L80 70A16 16 0 0 0 48 70Z"/><path class="w" d="M92 40L104 27L196 27L202 40Z"/><path class="p" d="M146 26V41"/><circle class="t" cx="64" cy="70" r="12"/><circle class="h" cx="64" cy="70" r="5"/><circle class="t" cx="174" cy="70" r="12"/><circle class="h" cx="174" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 مقاعد</li><li>3 حقائب</li><li>أوتوماتيك</li><li class="km">300 كم يوميًا</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">165 ر.س</span></span><span class="pper">لليوم</span></p><p class="deposit">مبلغ الضمان 1,500 ر.س</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="compact-suv">اختر<span class="sr"> دفع رباعي صغيرة</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="midsize-sedan" data-cats="sedan" data-seats="5" data-day="179" data-week="1080" data-month="3450">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">سيدان</p><h3 class="car-name">سيدان متوسطة</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M14 70L14 58Q14 51 24 50L64 46Q84 30 106 29L150 29Q168 29 184 45L216 49Q226 51 226 60L226 70L200 70A16 16 0 0 0 168 70L74 70A16 16 0 0 0 42 70Z"/><path class="w" d="M86 45L106 33L148 33L166 45Z"/><path class="p" d="M126 32V46"/><circle class="t" cx="58" cy="70" r="12"/><circle class="h" cx="58" cy="70" r="5"/><circle class="t" cx="184" cy="70" r="12"/><circle class="h" cx="184" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 مقاعد</li><li>3 حقائب</li><li>أوتوماتيك</li><li class="km">300 كم يوميًا</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">179 ر.س</span></span><span class="pper">لليوم</span></p><p class="deposit">مبلغ الضمان 1,500 ر.س</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="midsize-sedan">اختر<span class="sr"> سيدان متوسطة</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="family-suv" data-cats="suv family" data-seats="5" data-day="239" data-week="1450" data-month="4600">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">دفع رباعي، عائلية</p><h3 class="car-name">دفع رباعي عائلية</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M14 70L14 50Q14 44 22 43L62 40L86 20Q90 18 96 18L210 18Q218 18 220 26L224 44Q226 48 226 54L226 70L200 70A16 16 0 0 0 168 70L76 70A16 16 0 0 0 44 70Z"/><path class="w" d="M90 38L102 23L208 23L214 38Z"/><path class="p" d="M140 22V39M178 22V39"/><circle class="t" cx="60" cy="70" r="12"/><circle class="h" cx="60" cy="70" r="5"/><circle class="t" cx="184" cy="70" r="12"/><circle class="h" cx="184" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 مقاعد</li><li>4 حقائب</li><li>أوتوماتيك</li><li class="km">300 كم يوميًا</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">239 ر.س</span></span><span class="pper">لليوم</span></p><p class="deposit">مبلغ الضمان 2,000 ر.س</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="family-suv">اختر<span class="sr"> دفع رباعي عائلية</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="mpv" data-cats="family" data-seats="7" data-day="269" data-week="1620" data-month="5100">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">عائلية</p><h3 class="car-name">عائلية سبعة ركاب</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M14 70L14 52Q14 46 22 44L44 40L80 16Q84 14 90 14L212 14Q222 14 223 24L226 50L226 70L202 70A16 16 0 0 0 170 70L74 70A16 16 0 0 0 42 70Z"/><path class="w" d="M70 36L88 19L214 19L216 36Z"/><path class="p" d="M120 18V37M168 18V37"/><path class="l" d="M120 38V62"/><circle class="t" cx="58" cy="70" r="12"/><circle class="h" cx="58" cy="70" r="5"/><circle class="t" cx="186" cy="70" r="12"/><circle class="h" cx="186" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>7 مقاعد</li><li>4 حقائب</li><li>أوتوماتيك</li><li class="km">300 كم يوميًا</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">269 ر.س</span></span><span class="pper">لليوم</span></p><p class="deposit">مبلغ الضمان 2,000 ر.س</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="mpv">اختر<span class="sr"> عائلية سبعة ركاب</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="pickup" data-cats="work" data-seats="5" data-day="219" data-week="1320" data-month="4100">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">للعمل</p><h3 class="car-name">بيك أب غمارتين</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M12 70L12 52Q12 46 20 45L56 42L78 20Q82 18 88 18L148 18Q154 18 154 24L154 44L228 44L228 70L202 70A16 16 0 0 0 170 70L74 70A16 16 0 0 0 42 70Z"/><path class="w" d="M82 38L94 23L148 23L148 38Z"/><path class="p" d="M118 22V39"/><path class="l" d="M160 51H222"/><circle class="t" cx="58" cy="70" r="12"/><circle class="h" cx="58" cy="70" r="5"/><circle class="t" cx="186" cy="70" r="12"/><circle class="h" cx="186" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 مقاعد</li><li>صندوق مكشوف</li><li>أوتوماتيك</li><li class="km">300 كم يوميًا</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">219 ر.س</span></span><span class="pper">لليوم</span></p><p class="deposit">مبلغ الضمان 2,000 ر.س</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="pickup">اختر<span class="sr"> بيك أب غمارتين</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="large-4x4" data-cats="suv family" data-seats="7" data-day="389" data-week="2350" data-month="7400">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">دفع رباعي، عائلية</p><h3 class="car-name">دفع رباعي كبيرة</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="l" d="M96 9H200"/><path class="b" d="M12 70L12 46Q12 40 20 39L56 37L74 16Q76 13 82 13L214 13Q222 13 222 20L226 40Q228 44 228 50L228 70L204 70A17 17 0 0 0 170 70L76 70A17 17 0 0 0 42 70Z"/><path class="w" d="M78 34L88 18L216 18L219 34Z"/><path class="p" d="M134 17V35M178 17V35"/><circle class="t" cx="59" cy="70" r="13"/><circle class="h" cx="59" cy="70" r="5"/><circle class="t" cx="187" cy="70" r="13"/><circle class="h" cx="187" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>7 مقاعد</li><li>5 حقائب</li><li>أوتوماتيك</li><li class="km">300 كم يوميًا</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">389 ر.س</span></span><span class="pper">لليوم</span></p><p class="deposit">مبلغ الضمان 3,000 ر.س</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="large-4x4">اختر<span class="sr"> دفع رباعي كبيرة</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="executive" data-cats="executive" data-seats="5" data-day="449" data-week="2700" data-month="8900">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">تنفيذية</p><h3 class="car-name">سيدان تنفيذية</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M8 70L8 59Q8 52 18 51L66 47Q88 31 112 30L158 30Q178 30 194 46L222 49Q232 51 232 60L232 70L208 70A16 16 0 0 0 176 70L72 70A16 16 0 0 0 40 70Z"/><path class="w" d="M90 46L112 34L156 34L176 46Z"/><path class="p" d="M132 33V47"/><circle class="t" cx="56" cy="70" r="12"/><circle class="h" cx="56" cy="70" r="5"/><circle class="t" cx="192" cy="70" r="12"/><circle class="h" cx="192" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 مقاعد</li><li>3 حقائب</li><li>أوتوماتيك</li><li class="km">300 كم يوميًا</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">449 ر.س</span></span><span class="pper">لليوم</span></p><p class="deposit">مبلغ الضمان 3,000 ر.س</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="executive">اختر<span class="sr"> سيدان تنفيذية</span></button>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="ways" aria-labelledby="ways-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">ثلاث طرق للاستئجار</p>
+      <h2 id="ways-title" data-split>باليوم، بالشهر، أو مع سائق.</h2>
+    </div>
+    <div class="ways-grid" data-stagger>
+      <article class="way way-terra on-terra">
+        <p class="num">01</p>
+        <h3>تأجير يومي</h3>
+        <p>من يوم واحد إلى أربعة أسابيع. يشمل 300 كم في اليوم، وبعدها 0.60 ر.س لكل كيلومتر. أضف سائقًا ثانيًا مجانًا إذا كان زوجك أو زوجتك أو أحد أفراد العائلة في الحجز نفسه. وأرجع السيارة إلى أي فرع في الرياض بدون رسوم.</p>
+        <a class="link-arrow" href="#fleet" data-period="day">اعرض الأسعار اليومية <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </article>
+      <article class="way way-palm on-dark">
+        <p class="num">02</p>
+        <h3>تأجير شهري</h3>
+        <p>من شهر إلى اثني عشر شهرًا، للأفراد والشركات. الصيانة والإطارات والتأمين والسيارة البديلة كلها داخل القسط الشهري، وتقدر تغيّر الفئة مرة كل ثلاثة أشهر.</p>
+        <a class="link-arrow" href="#leasing">احسب السعر الشهري <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </article>
+      <article class="way way-sand">
+        <p class="num">03</p>
+        <h3>سائق خاص</h3>
+        <p>سائق يعرف المدينة، ويتكلم العربية أو الإنجليزية أو الأردية. بالساعة من 120 ر.س (أربع ساعات كحد أدنى)، ويوم كامل من عشر ساعات بـ 950 ر.س، والتوصيل من المطار أو إليه من 260 ر.س.</p>
+        <a class="link-arrow" href="#book" data-tab="bt-chauffeur">احجز سائقًا <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="leasing" aria-labelledby="leasing-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">التأجير الشهري للأفراد والشركات</p>
+      <h2 id="leasing-title" data-split>سيارة بقسط شهري، بدون ما تشتريها.</h2>
+    </div>
+    <div class="leasing-grid">
+      <div class="leasing-copy">
+        <div class="frame c-cream">
+          <span class="curtain" aria-hidden="true"></span>
+          <img src="/demos/car-rental-website-riyadh/img/leasing-1024.webp" srcset="/demos/car-rental-website-riyadh/img/leasing-640.webp 640w, /demos/car-rental-website-riyadh/img/leasing-1024.webp 1024w, /demos/car-rental-website-riyadh/img/leasing-1600.webp 1600w" sizes="(min-width: 1000px) 56vw, 94vw" width="1600" height="1073" loading="lazy" decoding="async" alt="امرأة بعباءة سوداء وحجاب بلون الرمل تحمل حقيبة حاسوب وتمشي نحو سيارة دفع رباعي بيضاء أمام فيلا بلون كريمي.">
+        </div>
+        <div class="audiences" data-stagger>
+          <div class="aud">
+            <h3>للأفراد والمقيمين</h3>
+            <p>عندك إقامة، أو بين سيارتين؟ خذ أي فئة من شهر إلى اثني عشر شهرًا. كلما طالت المدة نزل القسط: خصم 6% لثلاثة أشهر، و12% لستة أشهر، و18% لاثني عشر شهرًا. ونجري صيانة السيارة عند بابك كل 10,000 كم.</p>
+          </div>
+          <div class="aud">
+            <h3>للشركات</h3>
+            <p>من ثلاث سيارات إلى ثلاثمئة. عقد واحد، وفاتورة شهرية واحدة بالضريبة، ومدير حساب واحد يرد على اتصالك. أضف سائقين لأي سيارة، وانقل السيارات بين الموظفين، واطّلع على كيلومترات كل سيارة ومواعيد صيانتها في تقرير شهري.</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="calc" id="calc" aria-labelledby="calc-title" novalidate data-reveal>
+        <h3 id="calc-title">احسب السعر الشهري</h3>
+        <div class="field">
+          <label for="k-class">فئة السيارة</label>
+          <select id="k-class" name="kclass" data-class-select>
+            <option value="city-sedan">سيدان صغيرة</option>
+            <option value="compact-suv">دفع رباعي صغيرة</option>
+            <option value="midsize-sedan" selected>سيدان متوسطة</option>
+            <option value="family-suv">دفع رباعي عائلية</option>
+            <option value="mpv">عائلية سبعة ركاب</option>
+            <option value="pickup">بيك أب غمارتين</option>
+            <option value="large-4x4">دفع رباعي كبيرة</option>
+            <option value="executive">سيدان تنفيذية</option>
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>المدة</legend>
+          <div class="seg seg-4">
+            <label><input type="radio" name="kterm" value="1"><span>شهر</span></label>
+            <label><input type="radio" name="kterm" value="3"><span>3 أشهر<small>خصم 6%</small></span></label>
+            <label><input type="radio" name="kterm" value="6"><span>6 أشهر<small>خصم 12%</small></span></label>
+            <label><input type="radio" name="kterm" value="12" checked><span>12 شهرًا<small>خصم 18%</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>الكيلومترات شهريًا</legend>
+          <div class="seg seg-3">
+            <label><input type="radio" name="kkm" value="0" checked><span>3,000 كم<small>مشمولة</small></span></label>
+            <label><input type="radio" name="kkm" value="250"><span>4,500 كم<small>+ 250 ر.س</small></span></label>
+            <label><input type="radio" name="kkm" value="600"><span>مفتوحة<small>+ 600 ر.س</small></span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="k-cars">عدد السيارات</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="سيارة أقل">&minus;</button>
+            <input id="k-cars" type="number" min="1" max="50" value="1" inputmode="numeric">
+            <button type="button" data-step="1" aria-label="سيارة أكثر">+</button>
+          </div>
+        </div>
+        <div class="calc-out" role="status" aria-live="polite" aria-atomic="true">
+          <p class="calc-big"><strong id="k-month">2,829 ر.س</strong><span>شهريًا لكل سيارة</span></p>
+          <p class="calc-total" id="k-term">33,948 ر.س لكامل المدة (12 شهرًا)، شامل الضريبة.</p>
+          <p id="k-fleet">سيارة واحدة.</p>
+        </div>
+        <p class="calc-note">عرض الشركات يشمل أيضًا خصم أسطول من خمس سيارات فأكثر.</p>
+        <button class="btn" type="submit">اطلب هذا العرض <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="chauffeur sec on-dark" id="chauffeur" aria-labelledby="ch-title">
+  <div class="wrap ch-grid">
+    <div class="frame c-palm">
+      <span class="curtain" aria-hidden="true"></span>
+      <img src="/demos/car-rental-website-riyadh/img/chauffeur-1024.webp" srcset="/demos/car-rental-website-riyadh/img/chauffeur-640.webp 640w, /demos/car-rental-website-riyadh/img/chauffeur-1024.webp 1024w, /demos/car-rental-website-riyadh/img/chauffeur-1600.webp 1600w" sizes="(min-width: 960px) 80vw, 94vw" width="1600" height="1073" loading="lazy" decoding="async" alt="سائق ببدلة كحلية يقف عند الباب الخلفي لسيارة سيدان سوداء في شارع تصطف فيه الأشجار في الرياض وقت الغروب.">
+    </div>
+    <div class="ch-copy">
+      <p class="eyebrow">خدمة السائق الخاص</p>
+      <h2 id="ch-title" data-split>اجلس في الخلف، الطرق علينا.</h2>
+      <p>لأسبوع اجتماعات في المركز المالي، أو لحفل زواج، أو لأهل قادمين من الخارج. كل سائقينا عندهم خمس سنوات على الأقل في شوارع الرياض، ويلبسون بدلة رسمية، وينتظرونك أول 30 دقيقة بدون احتساب.</p>
+      <dl class="prices" data-stagger>
+        <div><dt>بالساعة<small>أربع ساعات كحد أدنى، سيدان تنفيذية</small></dt><dd>120 ر.س للساعة</dd></div>
+        <div><dt>يوم كامل<small>عشر ساعات</small></dt><dd>950 ر.س</dd></div>
+        <div><dt>توصيل المطار<small>اتجاه واحد</small></dt><dd>من 260 ر.س</dd></div>
+        <div><dt>مناسبة أو وفد<small>ثلاث سيارات أو أكثر</small></dt><dd class="req">بسعر يومي حسب الطلب</dd></div>
+      </dl>
+      <div><a class="btn btn-cream" href="#book" data-tab="bt-chauffeur">احجز سائقًا <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="airport" aria-labelledby="ap-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">التوصيل للمطار</p>
+      <h2 id="ap-title" data-split>واصل مطار الملك خالد الدولي؟ سيارتك تنتظرك.</h2>
+    </div>
+    <div class="ap-grid">
+      <div class="ap-copy">
+        <p>أرسل رقم رحلتك وقت الحجز. مندوب رواحل ينتظرك في صالة الوصول ومعه السيارة، ويتحقق من رخصتك هناك، وخلال ربع ساعة تقريبًا تكون على طريق المطار. وإذا تأخرت رحلتك، ننتظرك.</p>
+        <p class="fine">نوصل السيارة إلى منطقة الوصول العامة. رواحل ليست جهة تشغيل للمطار ولا تملك امتيازًا فيه.</p>
+      </div>
+      <div class="frame">
+        <span class="curtain" aria-hidden="true"></span>
+        <img src="/demos/car-rental-website-riyadh/img/airport-1600.webp" srcset="/demos/car-rental-website-riyadh/img/airport-640.webp 640w, /demos/car-rental-website-riyadh/img/airport-1024.webp 1024w, /demos/car-rental-website-riyadh/img/airport-1600.webp 1600w, /demos/car-rental-website-riyadh/img/airport-2400.webp 2400w" sizes="(min-width: 960px) 56vw, 94vw" width="2400" height="1340" loading="lazy" decoding="async" alt="مندوب بقميص بولو بلون الرمل يسلّم مفتاح سيارة لمسافر معه حقيبة بجانب سيارة سيدان بيضاء تحت مظلة المطار.">
+      </div>
+    </div>
+    <ul class="ap-facts" data-stagger>
+      <li><strong>75 ر.س لكل اتجاه</strong><span>ومجانًا عند التأجير سبعة أيام أو أكثر.</span></li>
+      <li><strong>كل الصالات</strong><span>كل يوم، وعلى مدار الساعة.</span></li>
+      <li><strong>أرجعها أينما تريد</strong><span>في المطار أو في أي فرع.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="branches sec" id="branches" aria-labelledby="br-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">فروعنا في الرياض</p>
+      <h2 id="br-title" data-split>خمسة فروع، وسيارة توصل لين عندك.</h2>
+    </div>
+    <div class="br-grid">
+      <figure class="map" data-reveal>
+        <svg viewBox="0 0 420 400" role="img" aria-labelledby="map-t" direction="ltr">
+          <title id="map-t">خريطة مبسطة للرياض تُظهر الطريق الدائري، ووادي حنيفة في الغرب، والمطار في الشمال، وفروع رواحل الخمسة.</title>
+          <path class="wadi" d="M96 0C80 60 128 110 100 170C78 220 120 280 92 340C80 370 88 390 84 400"/>
+          <path class="axis" d="M216 104L214 400M40 228H392M226 96C232 72 240 58 250 50"/>
+          <path class="ring" d="M214 92C298 94 342 140 344 214C346 292 296 338 214 340C132 342 84 296 82 216C80 138 130 90 214 92Z"/>
+          <path class="ring2" d="M214 60C318 62 376 124 378 214"/>
+          <text class="lbl" x="384" y="26" text-anchor="middle">ش</text>
+          <path d="M384 34L378 50H390Z" fill="#1C1A17"/>
+          <g class="pin" data-pin="airport"><rect x="237" y="24" width="26" height="26" rx="4"/><text x="250" y="37">6</text></g>
+          <g class="pin" data-pin="malqa"><circle cx="178" cy="132" r="13"/><text x="178" y="132">2</text></g>
+          <g class="pin" data-pin="olaya"><circle cx="208" cy="204" r="13"/><text x="208" y="204">1</text></g>
+          <g class="pin" data-pin="rawdah"><circle cx="294" cy="194" r="13"/><text x="294" y="194">3</text></g>
+          <g class="pin" data-pin="suwaidi"><circle cx="124" cy="252" r="13"/><text x="124" y="252">4</text></g>
+          <g class="pin" data-pin="aziziyah"><circle cx="224" cy="304" r="13"/><text x="224" y="304">5</text></g>
+        </svg>
+        <figcaption class="map-key">
+          <span><i style="background:#A9482A"></i>الطريق الدائري</span>
+          <span><i style="background:#24463A"></i>وادي حنيفة</span>
+          <span><i class="dot" style="background:#C98B3C"></i>الفروع</span>
+        </figcaption>
+      </figure>
+      <div>
+        <ol class="br-list">
+          <li class="br" data-branch="olaya"><span class="br-n" aria-hidden="true">1</span><h3>العليا</h3><p class="br-meta">وسط الرياض. يوميًا من 7 صباحًا حتى منتصف الليل.</p><p class="br-note">أول فروعنا، على بعد شارعين من حي الأعمال.</p><button class="br-pick" type="button" data-pick="olaya">استلم من هنا<span class="sr">: العليا</span></button></li>
+          <li class="br" data-branch="malqa"><span class="br-n" aria-hidden="true">2</span><h3>الملقا</h3><p class="br-meta">شمال الرياض. يوميًا من 7 صباحًا حتى منتصف الليل.</p><p class="br-note">الأقرب إلى طريق المطار.</p><button class="br-pick" type="button" data-pick="malqa">استلم من هنا<span class="sr">: الملقا</span></button></li>
+          <li class="br" data-branch="rawdah"><span class="br-n" aria-hidden="true">3</span><h3>الروضة</h3><p class="br-meta">شرق الرياض. يوميًا من 8 صباحًا حتى 11 مساءً.</p><button class="br-pick" type="button" data-pick="rawdah">استلم من هنا<span class="sr">: الروضة</span></button></li>
+          <li class="br" data-branch="suwaidi"><span class="br-n" aria-hidden="true">4</span><h3>السويدي</h3><p class="br-meta">غرب الرياض. يوميًا من 8 صباحًا حتى 11 مساءً.</p><button class="br-pick" type="button" data-pick="suwaidi">استلم من هنا<span class="sr">: السويدي</span></button></li>
+          <li class="br" data-branch="aziziyah"><span class="br-n" aria-hidden="true">5</span><h3>العزيزية</h3><p class="br-meta">جنوب الرياض. يوميًا من 8 صباحًا حتى 11 مساءً.</p><p class="br-note">وفيه ساحة مركبات العمل.</p><button class="br-pick" type="button" data-pick="aziziyah">استلم من هنا<span class="sr">: العزيزية</span></button></li>
+          <li class="br" data-branch="airport"><span class="br-n sq" aria-hidden="true">6</span><h3>مطار الملك خالد الدولي</h3><p class="br-meta">نقطة تسليم في صالة الوصول على مدار الساعة. ليست فرعًا.</p><button class="br-pick" type="button" data-pick="airport">قابلني في صالة الوصول</button></li>
+        </ol>
+        <p class="br-foot">التوصيل إلى الباب في أي مكان داخل الطرق الدائرية للرياض: 50 ر.س، ومجانًا للتأجير الشهري.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reqs sec on-dark" id="requirements" aria-labelledby="req-title">
+  <div class="wrap req-grid">
+    <div class="sec-head">
+      <p class="eyebrow">متطلبات الاستئجار</p>
+      <h2 id="req-title" data-split>وش تحتاج للاستئجار، مهما كنت.</h2>
+    </div>
+    <div data-reveal>
+      <div class="tabs" role="tablist" aria-label="من المستأجر" data-tabs>
+        <button class="tab" type="button" role="tab" id="rt-cit" aria-selected="true" aria-controls="rp-cit">المواطنون</button>
+        <button class="tab" type="button" role="tab" id="rt-res" aria-selected="false" aria-controls="rp-res" tabindex="-1">المقيمون</button>
+        <button class="tab" type="button" role="tab" id="rt-vis" aria-selected="false" aria-controls="rp-vis" tabindex="-1">الزوار</button>
+      </div>
+      <div class="req-panel" role="tabpanel" id="rp-cit" aria-labelledby="rt-cit">
+        <ul class="req-list">
+          <li>هويتك الوطنية.</li>
+          <li>رخصة قيادة سعودية سارية.</li>
+          <li>بطاقة باسمك لمبلغ الضمان: بطاقة ائتمانية، أو بطاقة مدى للفئات من الاقتصادية حتى الدفع الرباعي.</li>
+          <li>الحد الأدنى للعمر 21 سنة، و25 سنة لفئتي السيدان التنفيذية والدفع الرباعي الكبيرة.</li>
+        </ul>
+      </div>
+      <div class="req-panel" role="tabpanel" id="rp-res" aria-labelledby="rt-res" hidden>
+        <ul class="req-list">
+          <li>إقامتك السارية.</li>
+          <li>رخصة قيادة سعودية سارية.</li>
+          <li>بطاقة باسمك لمبلغ الضمان.</li>
+          <li>الحد الأدنى للعمر 21 سنة، و25 سنة لفئتي السيدان التنفيذية والدفع الرباعي الكبيرة.</li>
+          <li>التأجير للشركات: شركتك توقّع العقد، ونحتاج فقط إقامة ورخصة كل سائق.</li>
+        </ul>
+      </div>
+      <div class="req-panel" role="tabpanel" id="rp-vis" aria-labelledby="rt-vis" hidden>
+        <ul class="req-list">
+          <li>جواز سفرك مع تأشيرة سارية أو ختم دخول.</li>
+          <li>رخصة القيادة من بلدك، مع رخصة قيادة دولية إذا لم تكن رخصتك بالعربية أو الإنجليزية. رخص دول الخليج مقبولة كما هي.</li>
+          <li>بطاقة ائتمانية باسمك لمبلغ الضمان.</li>
+          <li>الحد الأدنى للعمر 21 سنة.</li>
+        </ul>
+      </div>
+      <p class="req-foot">نتحقق من كل المستندات عند التسليم، ونسجّل عقد التأجير في نظام المرور الرسمي قبل أن تتحرك. ويُفرج عن مبلغ الضمان خلال خمسة أيام عمل من إرجاع السيارة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="insurance" aria-labelledby="ins-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">خيارات التأمين</p>
+      <h2 id="ins-title" data-split>اختر تغطيتك، واعرف قيمة التحمل قبل التوقيع.</h2>
+      <p class="lead">كل تأجير يشمل التأمين الإلزامي المطلوب في المملكة وتغطية شاملة. الفرق هو المبلغ الذي تتحمله إذا حصل شيء.</p>
+    </div>
+    <div class="ins-wrap" data-reveal>
+      <table class="ins-table">
+        <caption class="sr">مقارنة التغطيات: أساسي، وبلس، وكامل</caption>
+        <thead>
+          <tr><td></td><th scope="col">أساسي<small>مشمول</small></th><th scope="col" class="hl">بلس<small>تحمّل أقل</small></th><th scope="col">كامل<small>بدون تحمّل</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">السعر</th><td>0 ر.س</td><td class="hl">+ 35 ر.س يوميًا</td><td>+ 59 ر.س يوميًا</td></tr>
+          <tr><th scope="row">قيمة التحمل لكل حادث</th><td>2,500 ر.س</td><td class="hl">750 ر.س</td><td>0 ر.س</td></tr>
+          <tr><th scope="row">الإطارات والزجاج الأمامي</th><td>غير مشمولة</td><td class="hl">مشمولة</td><td>مشمولة</td></tr>
+          <tr><th scope="row">سيارة بديلة داخل الرياض</th><td>خلال 4 ساعات</td><td class="hl">خلال 4 ساعات</td><td>خلال ساعتين</td></tr>
+          <tr><th scope="row">الحوادث الشخصية للسائق والركاب</th><td>لا</td><td class="hl">لا</td><td>نعم</td></tr>
+          <tr><th scope="row">التأجير الشهري</th><td>مشمول</td><td class="hl">مشمول</td><td>+ 690 ر.س شهريًا</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ins-hint">اسحب للمقارنة بين التغطيات الثلاث.</p>
+    <div class="ins-cards" tabindex="0" role="group" aria-label="خيارات التأمين، مرّر جانبيًا للمقارنة" data-lenis-prevent-horizontal>
+      <article class="ins-card">
+        <h3>أساسي <span>مشمول</span></h3>
+        <dl>
+          <div><dt>السعر</dt><dd>0 ر.س</dd></div>
+          <div><dt>قيمة التحمل لكل حادث</dt><dd>2,500 ر.س</dd></div>
+          <div><dt>الإطارات والزجاج الأمامي</dt><dd>غير مشمولة</dd></div>
+          <div><dt>سيارة بديلة داخل الرياض</dt><dd>خلال 4 ساعات</dd></div>
+          <div><dt>الحوادث الشخصية</dt><dd>لا</dd></div>
+          <div><dt>التأجير الشهري</dt><dd>مشمول</dd></div>
+        </dl>
+      </article>
+      <article class="ins-card hl on-terra">
+        <h3>بلس <span>تحمّل أقل</span></h3>
+        <dl>
+          <div><dt>السعر</dt><dd>+ 35 ر.س يوميًا</dd></div>
+          <div><dt>قيمة التحمل لكل حادث</dt><dd>750 ر.س</dd></div>
+          <div><dt>الإطارات والزجاج الأمامي</dt><dd>مشمولة</dd></div>
+          <div><dt>سيارة بديلة داخل الرياض</dt><dd>خلال 4 ساعات</dd></div>
+          <div><dt>الحوادث الشخصية</dt><dd>لا</dd></div>
+          <div><dt>التأجير الشهري</dt><dd>مشمول</dd></div>
+        </dl>
+      </article>
+      <article class="ins-card">
+        <h3>كامل <span>بدون تحمّل</span></h3>
+        <dl>
+          <div><dt>السعر</dt><dd>+ 59 ر.س يوميًا</dd></div>
+          <div><dt>قيمة التحمل لكل حادث</dt><dd>0 ر.س</dd></div>
+          <div><dt>الإطارات والزجاج الأمامي</dt><dd>مشمولة</dd></div>
+          <div><dt>سيارة بديلة داخل الرياض</dt><dd>خلال ساعتين</dd></div>
+          <div><dt>الحوادث الشخصية</dt><dd>نعم، للسائق والركاب</dd></div>
+          <div><dt>التأجير الشهري</dt><dd>+ 690 ر.س شهريًا</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="fine ins-note">التغطية مرتّبة مع شركات تأمين مرخّصة في المملكة. في الموقع الفعلي، تُذكر هنا شركة التأمين ووثائق التأمين.</p>
+  </div>
+</section>
+
+<section class="steps-sec sec" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">كيف تحجز</p>
+      <h2 id="how-title" data-split>احجز في دقيقتين، وانطلق خلال ربع ساعة.</h2>
+    </div>
+    <ol class="steps" data-stagger>
+      <li class="step"><span class="n" aria-hidden="true">1</span><h3>احجز</h3><p>احجز أونلاين أو بالهاتف. اختر الفئة والتاريخ والمكان اللي تبي السيارة فيه.</p></li>
+      <li class="step"><span class="n" aria-hidden="true">2</span><h3>الاستلام</h3><p>اعرض مستنداتك عند التسليم، ونتحقق منها ونسجّل العقد.</p></li>
+      <li class="step"><span class="n" aria-hidden="true">3</span><h3>انطلق</h3><p>رقم واحد لأي شيء، ليلًا أو نهارًا.</p></li>
+    </ol>
+    <div class="promises" data-stagger>
+      <h3 class="promises-title">ثلاثة وعود في كل تأجير</h3>
+      <div class="promise"><h4>السعر اللي تشوفه هو السعر اللي توقّع عليه.</h4><p>الضريبة والكيلومترات ومبلغ الضمان وقيمة التحمل مكتوبة على كل بطاقة سيارة، وفي عقدك.</p></div>
+      <div class="promise"><h4>نوصل السيارة لك.</h4><p>إلى بابك في أي مكان في الرياض، أو إلى صالة الوصول في مطار الملك خالد الدولي.</p></div>
+      <div class="promise"><h4>اتصال واحد يحل المشكلة.</h4><p>سيارة بديلة خلال أربع ساعات داخل المدينة إذا صار أي شيء.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="sec-head">
+      <p class="eyebrow">الأسئلة الشائعة</p>
+      <h2 id="faq-title" data-split>أسئلة نسمعها كل أسبوع.</h2>
+      <p class="lead">لأي سؤال آخر، اتصل على <span dir="ltr">+966 11 000 0000</span> من 7 صباحًا حتى منتصف الليل.</p>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details><summary>هل أسعاركم شاملة الضريبة؟<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">نعم. كل سعر في هذا الموقع شامل ضريبة القيمة المضافة 15%. المبلغ في حجزك هو نفسه المبلغ في عقدك.</p></details>
+      <details><summary>وش يصير إذا تجاوزت الكيلومترات؟<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">التأجير اليومي يشمل 300 كم في اليوم، والشهري 3,000 كم في الشهر. الكيلومتر الإضافي بـ 0.60 ر.س، أو تقدر تختار باقة شهرية أعلى مقدمًا.</p></details>
+      <details><summary>هل أقدر أطلع بالسيارة خارج الرياض؟<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">نعم، لأي مكان في المملكة. بلّغنا قبل ما تطلع ونكتبها في العقد. السفر إلى دولة أخرى يحتاج موافقة مكتوبة وتغطية إضافية.</p></details>
+      <details><summary>هل يقدر شخص ثاني يسوق؟<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">أضف أي سائق تنطبق عليه الشروط. الزوج أو الزوجة أو أحد أفراد العائلة في الحجز نفسه مجانًا، وغيرهم بـ 20 ر.س يوميًا.</p></details>
+      <details><summary>كيف يعمل مبلغ الضمان؟<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">نحجز مبلغًا على بطاقتك عند التسليم، من 1,000 إلى 3,000 ر.س حسب الفئة. تُسدَّد منه المخالفات والوقود، ويُفرج عن الباقي خلال خمسة أيام عمل.</p></details>
+      <details><summary>وماذا عن المخالفات المرورية؟<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">المخالفات المسجلة خلال مدة التأجير تُحمَّل عليك بقيمتها فقط، مع إشعار المخالفة. لا نضيف أي رسوم إدارية.</p></details>
+      <details><summary>هل أقدر ألغي الحجز؟<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">مجانًا حتى 24 ساعة قبل الاستلام. بعد ذلك نحتسب يومًا واحدًا.</p></details>
+      <details><summary>هل يتوفر كرسي أطفال؟<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">نعم، بـ 15 ر.س يوميًا، ونركّبه قبل ما توصلك السيارة.</p></details>
+      <details><summary>هل يمكن توصيل السيارة وتسليمها في بيتي؟<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">نعم. أي حجز يمكن توصيله وتسليمه عند بابك، ويمكن للسائقات طلب موظفة للتسليم في أحياء العليا والملقا.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="road">
+  <img src="/demos/car-rental-website-riyadh/img/road-1600.webp" srcset="/demos/car-rental-website-riyadh/img/road-640.webp 640w, /demos/car-rental-website-riyadh/img/road-1024.webp 1024w, /demos/car-rental-website-riyadh/img/road-1600.webp 1600w, /demos/car-rental-website-riyadh/img/road-2400.webp 2400w" sizes="100vw" width="2400" height="1018" loading="lazy" decoding="async" alt="طريق صحراوي مستقيم يمتد نحو منحدرات جبال طويق وقت الغروب، وسيارة دفع رباعي بيضاء واحدة في البعيد.">
+</div>
+<section class="cta on-terra" id="cta" aria-labelledby="cta-title">
+  <div class="wrap cta-grid">
+    <h2 id="cta-title" data-split>سيارتك ممكن تكون بانتظارك قبل ما تهبط طيارتك.</h2>
+    <div class="cta-side" data-reveal>
+      <p>احجز الآن، وادفع عند الاستلام، وألغِ مجانًا حتى قبل الموعد بيوم.</p>
+      <div class="cta-btns">
+        <a class="btn btn-cream" href="#book">احجز سيارة <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <a class="btn btn-ghost-cream" href="#leasing">تأجير الشركات</a>
+      </div>
+      <p class="cta-phone"><b dir="ltr">+966 11 000 0000</b>، من 7 صباحًا حتى منتصف الليل</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="brand" href="#top" aria-label="رواحل لتأجير السيارات، العودة إلى الأعلى">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#A9482A"/><path fill="#F5EEE2" d="M9 51H55V43H49V35H43V27H38V17H26V27H21V35H15V43H9Z"/><path fill="#A9482A" d="M28.6 51H35.4L32.7 27H31.3Z"/></svg>
+          <span class="brand-ar">رواحل</span>
+          <span class="brand-en" lang="en">Rawahil</span>
+        </a>
+        <p class="ft-tag">مفتاحك جاهز، والرياض أمامك.</p>
+      </div>
+      <div class="ft-cols">
+        <div>
+          <h2>التأجير</h2>
+          <ul>
+            <li><a href="#ways" data-period="day">تأجير يومي</a></li>
+            <li><a href="#leasing">تأجير شهري</a></li>
+            <li><a href="#chauffeur">سائق خاص</a></li>
+            <li><a href="#airport">التوصيل للمطار</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>المساعدة</h2>
+          <ul>
+            <li><a href="#requirements">المتطلبات</a></li>
+            <li><a href="#insurance">التأمين</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>الفروع</h2>
+          <ul>
+            <li><a href="#branches">العليا</a></li>
+            <li><a href="#branches">الملقا</a></li>
+            <li><a href="#branches">الروضة</a></li>
+            <li><a href="#branches">السويدي</a></li>
+            <li><a href="#branches">العزيزية</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>تواصل معنا</h2>
+          <ul>
+            <li><a href="tel:+966110000000"><span class="ltr">+966 11 000 0000</span></a></li>
+            <li><a href="mailto:hello@rawahil.example"><span class="ltr">hello@rawahil.example</span></a></li>
+            <li><a href="mailto:business@rawahil.example"><span class="ltr">business@rawahil.example</span></a></li>
+            <li><a href="https://wa.me/966110000000">واتساب</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ft-mid">
+      <div class="slot"><b>التراخيص والسجلات</b><span>تُعرض هنا في الموقع الفعلي.</span></div>
+      <a class="ft-lang" href="/demos/car-rental-website-riyadh/index.html" lang="en" hreflang="en">English</a>
+    </div>
+    <div class="ft-honest">
+      <p>نموذج تصميم من Marketlube. رواحل علامة خيالية: الأشخاص والأسعار والتفاصيل فيها غير حقيقية. <a href="/projects/car-rental-website-riyadh" target="_top">عن هذا النموذج</a></p>
+      <p lang="en" dir="ltr">Concept build by Marketlube. Rawahil is a fictional brand: its people, prices and details are made up for this demo. <a href="/projects/car-rental-website-riyadh" target="_top">About this concept build</a></p>
+      <p>&copy; 2026 رواحل (علامة خيالية). الأسعار بالريال السعودي وشاملة الضريبة.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

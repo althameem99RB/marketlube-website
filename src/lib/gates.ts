@@ -49,6 +49,7 @@ import { realProjects } from "@/content/projects/real";
 import { caseStudies, type CaseStudy } from "@/content/case-studies";
 import { brandStudies, brandStudyPath, type BrandStudy } from "@/content/brand-studies";
 import { getSegment, segmentOfPath } from "@/content/industries/segments";
+import type { GccWebPage } from "@/content/gcc-web";
 
 /* ———————————————— thresholds ———————————————— */
 
@@ -295,4 +296,17 @@ export function isHeldSegmentPath(href: string): boolean {
       `page copy links ${href}, but /industries/${at.industry}/${at.slug} is not a buyer page in src/content/industries/segments.ts`,
     );
   return !segmentIndexable(seg);
+}
+
+/**
+ * The Gulf country web development pages (src/content/gcc-web/; founder, 27 Oct 2026). Indexable by his decision,
+ * which set aside for these six pages the local-proof rule the market and city pages keep (LOCAL_MIN_REAL; SEO-KEYWORDS
+ * rules 4 and 5). What stays a gate is substance, so a thin twin never ships: at least five needs with a dated source,
+ * at least one note per place it names, and either real work or a concept build to show. Concept builds still never
+ * count as proof: they are shown as concept builds, and no other gate reads them.
+ */
+export function gccWebPageIndexable(page: GccWebPage): boolean {
+  const sourced = page.needs.filter((n) => n.source && n.source.url.startsWith("https://")).length;
+  const shows = page.concepts.length > 0 || (page.work?.length ?? 0) > 0;
+  return sourced >= 5 && page.placeNotes.length >= Math.min(page.places.length, 3) && shows;
 }

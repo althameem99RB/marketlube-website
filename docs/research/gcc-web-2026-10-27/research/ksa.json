@@ -1,0 +1,789 @@
+{
+ "country": "Saudi Arabia",
+ "cities": [
+  {
+   "name": "Riyadh (lead)",
+   "notes": "Capital (Constitute Project's note on Basic Law Article 1 says 'Capital: Riyadh'). Most English directory listings for Saudi web development carry a Riyadh label. DesignRush shows 87 companies for Saudi Arabia and all of its first 10 list Riyadh, though some of them describe offices in India, the US or Dubai. Clutch shows Riyadh locations but does not state headquarters. The local Arabic agencies that rank show Riyadh district addresses (Al Olaya, Al Hamra, Al Khaleej, Al Yasmin, Malaz) and +966 numbers. Marketlube cannot match these and must not imitate them. Keyword Planner (India IP) returned 0 for 'web design company in riyadh', so treat Riyadh demand as unmeasured, not absent. True content for this section: the c02 Riyadh car rental concept build (English and Arabic RTL); call windows in Riyadh time (UTC+3, 2 hours 30 minutes behind Calicut); how a Riyadh business works with a remote team (video calls, shared staging links, handover). Start the H1 with Saudi Arabia, not Riyadh, so it does not suggest a Riyadh base."
+  },
+  {
+   "name": "Jeddah",
+   "notes": "The English results for 'web design company jeddah' are led by directories (GoodFirms list and profiles, Sortlist with about 43 agencies, TechBehemoths with about 76 companies, The Manifest's Saudi list) and job boards, with few agency pages. The Arabic query '\u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u062c\u062f\u0629' returned job boards, classifieds and spam in our US-index view, so organic quality is weak. A Saudi Google results page probably shows a local pack we cannot enter. One firm in the results gives a Jeddah street address (EDESIGN, Khatib Al-Tabreezi Street, from a GoodFirms snippet). True content for this section: the c08 Jeddah construction concept build (English and Arabic RTL). Avoid unsourced claims about Jeddah's economy."
+  },
+  {
+   "name": "Dammam",
+   "notes": "Eastern Province. Creole Studios, Arch and Rekaz Soft name Dammam only as a keyword. Clutch lists one Dammam-based firm (Vebtual). Useful true content: Google Cloud's Dammam region (me-central2) is the main in-Kingdom hosting option. It runs under a CST Class C licence, and Saudi customers buy it through CNTXT. This matters for clients who want data kept in the Kingdom. No concept build is set in Dammam, so keep this section short and combine it with Khobar."
+  },
+  {
+   "name": "Khobar",
+   "notes": "No Khobar search or demand data was gathered: the shared WebSearch budget ran out before those queries. None of the competitor pages we read mentions Khobar. Put Khobar in one Eastern Province section with Dammam (and Dhahran if needed) rather than giving it its own section, which would be thin. Mention it in passing only."
+  }
+ ],
+ "keywords": [
+  {
+   "term": "website development company saudi arabia",
+   "demand": "WEB-KSA cluster about 1,200 a month (Keyword Planner, India IP, Oct 2026)",
+   "intent": "Commercial: hire an agency for a Saudi business",
+   "source": "Marketlube Keyword Planner notes Oct 2026; results checked 27 Oct 2026 (US search index)"
+  },
+  {
+   "term": "web development company in saudi arabia / web design company saudi arabia",
+   "demand": "WEB-HEAD@KSA about 1,650 a month",
+   "intent": "Commercial",
+   "source": "Marketlube Keyword Planner notes Oct 2026"
+  },
+  {
+   "term": "Saudi web cluster (all English website, web design and web development terms with Saudi or KSA)",
+   "demand": "About 1,300 plus 2,210 a month combined; our earlier research rated Saudi demand medium",
+   "intent": "Commercial",
+   "source": "Marketlube Keyword Planner notes Oct 2026"
+  },
+  {
+   "term": "website development company riyadh",
+   "demand": "Not measured separately; 'web design company in riyadh' returned 0 from an Indian IP, probably under-reported",
+   "intent": "Commercial, local (map-pack prone)",
+   "source": "Keyword Planner notes; WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "web design company riyadh",
+   "demand": "Not measured (see above)",
+   "intent": "Commercial, local",
+   "source": "WebSearch extended 27 Oct 2026"
+  },
+  {
+   "term": "web design company jeddah",
+   "demand": "Not measured",
+   "intent": "Commercial, local; results led by directories",
+   "source": "WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "website design dammam / web design khobar",
+   "demand": "Not measured; assume low",
+   "intent": "Commercial, local",
+   "source": "None (search budget used up before these queries)"
+  },
+  {
+   "term": "\u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0627\u0644\u0631\u064a\u0627\u0636",
+   "demand": "Not measured individually; about 93% of Arabic IT demand is Saudi",
+   "intent": "Mixed: hire, jobs, cheap freelance",
+   "source": "Keyword Planner notes; WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "\u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0641\u064a \u0627\u0644\u0631\u064a\u0627\u0636",
+   "demand": "Not measured",
+   "intent": "Commercial, local agency",
+   "source": "WebSearch extended 27 Oct 2026"
+  },
+  {
+   "term": "\u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u062c\u062f\u0629",
+   "demand": "Not measured",
+   "intent": "Commercial, local; weak organic results",
+   "source": "WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "\u0634\u0631\u0643\u0629 \u0628\u0631\u0645\u062c\u0629 \u0645\u0648\u0627\u0642\u0639",
+   "demand": "Not measured; pan-Arab term",
+   "intent": "Commercial, freelance-heavy, price-driven",
+   "source": "WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "\u062a\u0643\u0644\u0641\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0642\u0639 \u0627\u0644\u0643\u062a\u0631\u0648\u0646\u064a / \u0627\u0633\u0639\u0627\u0631 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639",
+   "demand": "Not measured",
+   "intent": "Price research before hiring",
+   "source": "Competitor targeting seen on method.sa (read 27 Oct 2026)"
+  },
+  {
+   "term": "ecommerce website mada apple pay saudi",
+   "demand": "Not measured",
+   "intent": "Commercial and informational",
+   "source": "Competitor pages list these methods (Apptunix, AUN Digital, AL Master, art4muslim)"
+  },
+  {
+   "term": "zatca e-invoicing website integration / fatoora ecommerce",
+   "demand": "Not measured",
+   "intent": "Informational and commercial; timely because Wave 25 (SAR 187,500 revenue) must integrate by 1 Feb 2027",
+   "source": "ZATCA Wave 25 news (24 Jul 2026)"
+  },
+  {
+   "term": "pdpl privacy policy website saudi arabia",
+   "demand": "Not measured",
+   "intent": "Informational, compliance-driven",
+   "source": "SDAIA guideline summaries (CMS, Sep 2024)"
+  },
+  {
+   "term": "remote web development team for saudi business / arabic rtl website developer india",
+   "demand": "Not measured; untested long-tail idea",
+   "intent": "Commercial long tail that matches Marketlube's true position",
+   "source": "Idea from this research, not validated"
+  }
+ ],
+ "serp": [
+  {
+   "query": "website development company saudi arabia",
+   "results": [
+    {
+     "title": "Website Development Company in Saudi Arabia (Creole Studios KSA)",
+     "url": "https://www.creolestudios.com/ksa/?p=7563",
+     "kind": "agency country page (non-Saudi agency)",
+     "notes": "Targets Riyadh, Jeddah, Dammam. No prices, vague timelines, six-step process, seven FAQs, Arabic toggle but English body. No Saudi address, phone or map. No PDPL, ZATCA or named gateways. Testimonials without ratings."
+    },
+    {
+     "title": "Web Development Company in Saudi Arabia (Apptunix, .ae domain)",
+     "url": "https://www.apptunix.ae/sa/web-development-company-saudi-arabia/",
+     "kind": "agency country page (UAE domain)",
+     "notes": "Says 'Based in Riyadh' but shows only +971 numbers. Prices from around SAR 10,000 (basic) and SAR 25,000 to 100,000+ (advanced). Six-step process, about 17 FAQs, Clutch 4.5 from 92 reviews. Long list of compliance names (PDPL, SDAIA, ZATCA Phase 2, NCA, DGA, SAMA, Nafath, mada, STC Pay, SADAD, HyperPay, Tamara, Tabby). No Arabic page; case studies mostly non-Saudi."
+    },
+    {
+     "title": "Web Development Company Saudi Arabia (Apptunix, .com domain)",
+     "url": "https://www.apptunix.com/web-development-company-saudi-arabia/",
+     "kind": "agency country page (same company, second domain)",
+     "notes": "The same firm holds a second result through another domain."
+    },
+    {
+     "title": "Web Development Company Saudi Arabia (AUN Digital)",
+     "url": "https://aundigital.ae/ksa/en/services/web-development-company-saudi-arabia",
+     "kind": "agency country page (Dubai-based)",
+     "notes": "Only a Dubai Business Bay address and +971 numbers. FAQ prices from SAR 5,000 to SAR 150,000+, while the form uses AED budgets. 3 to 6 weeks. Names mada, STC Pay, HyperPay, Apple Pay and ZATCA but not PDPL. AR toggle with English content."
+    },
+    {
+     "title": "Web development Saudi Arabia (Arch)",
+     "url": "https://wearearch.com/saudi-arabia/web-development-saudi-arabia",
+     "kind": "agency country page (UK agency, remote)",
+     "notes": "Claims no Saudi office (UK offices) and calls its process 'remote-friendly'. 6 to 12 weeks, no prices, no Arabic, no Saudi projects. Template slip: an FAQ heading reads 'Sharjah Web Development'."
+    },
+    {
+     "title": "Navigating The Future OF A Web Development Company In Saudi Arabia (SoftCircles)",
+     "url": "https://softcircles.com/blog/navigating-the-future-of-a-web-development-company-in-saudi-arabia",
+     "kind": "vendor blog article",
+     "notes": "Also duplicated on an autoconfig subdomain. Market-context article, not a service page."
+    },
+    {
+     "title": "Forum 'discuss' post on a SaaS help site (Kyshi docs)",
+     "url": "https://docs.kyshi.co/discuss/6986efc45585b57017852be2",
+     "kind": "UGC spam on a third-party site",
+     "notes": "Unrelated site's forum post ranking for the query. Sign of weak result quality."
+    },
+    {
+     "title": "Forum 'discuss' post on a SaaS help site (Billsby support)",
+     "url": "https://support.billsby.com/discuss/691c1c971f825f158cc837e0",
+     "kind": "UGC spam on a third-party site",
+     "notes": "Also ranks for the Riyadh query."
+    }
+   ],
+   "whatWins": "English country pages from agencies outside Saudi Arabia (UAE, UK and others) with long FAQs, SAR price ranges, client logos and lists of compliance acronyms. Apptunix holds two results through two domains. None of the pages we opened shows a verifiable Saudi street address, and several suggest a local presence they do not prove (+971 numbers under 'Based in Riyadh'). Gaps: real Arabic content, Saudi case studies, a plain statement of where the team works, and an explanation of what PDPL, the E-Commerce Law and Fatoora mean for the site. Forum spam also ranks, so the top results are beatable on quality. Caveat: this is a US-based search index, not a Saudi Google results page, and no map pack was visible."
+  },
+  {
+   "query": "website development company riyadh",
+   "results": [
+    {
+     "title": "Your Trusted Web Development Company in Riyadh (PerfectionGeeks)",
+     "url": "https://www.perfectiongeeks.com/web-development/web-development-locations/web-development-company-in-riyadh",
+     "kind": "agency city page",
+     "notes": "Per the search summary, says custom projects may start from 'a few thousand Riyals' and gives no independent proof."
+    },
+    {
+     "title": "Best Saudi Arabia Website Development Agency Rankings (DesignRush)",
+     "url": "https://www.designrush.com/agency/web-development-companies/sa",
+     "kind": "directory",
+     "notes": "'87 Companies'. All of the first 10 list Riyadh, but some describe offices elsewhere (Probey Services: India, US, UK, Canada, Dubai, Australia; Tech Reforms markets to California). Minimum budgets from under $1,000 to $25,000 to $50,000; $10 to $55 an hour. Discloses 'Some agencies pay for sponsored placement'."
+    },
+    {
+     "title": "Digital Gravity KSA profile (GoodFirms)",
+     "url": "https://www.goodfirms.co/company/digital-gravity-ksa",
+     "kind": "directory profile",
+     "notes": "Per the search snippet: Al Murabba, Riyadh; $25 to $49 an hour; 50 to 249 staff; founded 2018. Not opened."
+    },
+    {
+     "title": "Web Development Company in Saudi Arabia (Apptunix)",
+     "url": "https://www.apptunix.ae/sa/web-development-company-saudi-arabia/",
+     "kind": "agency country page",
+     "notes": "See the Saudi Arabia query."
+    },
+    {
+     "title": "Website Development Company in Saudi Arabia (Creole Studios)",
+     "url": "https://www.creolestudios.com/ksa/?p=7563",
+     "kind": "agency country page",
+     "notes": "See the Saudi Arabia query."
+    },
+    {
+     "title": "Web development agencies in Riyadh (Semrush Agency Partners)",
+     "url": "https://agencies.semrush.com/list/web-development/riyadh/",
+     "kind": "directory",
+     "notes": "Only one agency is based in Riyadh. Six are labelled 'Active in Saudi Arabia', which Semrush explains as agencies that 'don't have a physical office in the area but work and have clients there'. Starting prices from $0 to $5,000 up to 'Starting from $5,000'."
+    },
+    {
+     "title": "Saudi Arabia web developers (Clutch), found through a separate directory query",
+     "url": "https://clutch.co/sa/web-developers",
+     "kind": "directory",
+     "notes": "Ratings updated 27 Oct 2026. Listings show Riyadh, Makkah and Dammam locations without stating headquarters. Minimum projects from $1,000+ to $50,000+. Discloses 'We may earn a fee for some placements'."
+    }
+   ],
+   "whatWins": "Directories and listicles (DesignRush, GoodFirms, Semrush Agency Partners, Clutch, TechBehemoths) plus agency city pages. Directory entries labelled Riyadh are often firms that describe offices elsewhere, and both DesignRush and Clutch disclose paid placement. Semrush's 'Active in Saudi Arabia' label shows that a recognised category exists for agencies that serve the market without an office. Google's local ranking uses distance, so any map pack for this query belongs to businesses with a verified Riyadh presence. Our tool could not show it. Gaps: verifiable Saudi proof, real Arabic pages, and compliance explained rather than just named."
+  },
+  {
+   "query": "web design company riyadh",
+   "results": [
+    {
+     "title": "Web Design Company In Riyadh (GO-Globe)",
+     "url": "https://www.go-globe.com/saudi-arabia/riyadh/web-design/",
+     "kind": "agency city page",
+     "notes": "In Riyadh 'since 2005'. SAR 22,500 to 130,000; 3 to 8 weeks in the intro but 4 to 8 weeks in the FAQ (complex projects 10 to 16+). Client logos, '700 completed projects', four or five FAQs. Arabic in the language menu but English body. No address, phone or map. Mentions WCAG, Nafath or Absher SSO and hosting in the Kingdom; no PDPL, ZATCA or mada."
+    },
+    {
+     "title": "Top 10 Web Design Companies in Riyadh, Aug 2026 (TechBehemoths)",
+     "url": "https://techbehemoths.com/top-companies/web-design/riyadh",
+     "kind": "directory listicle",
+     "notes": "Not opened (403)."
+    },
+    {
+     "title": "Top Web Design and Development Company in Riyadh, Jeddah, KSA (AL Master)",
+     "url": "https://almaster.tech/sa-en/web-development",
+     "kind": "agency service page",
+     "notes": "Riyadh street address (Al Yasmin) plus a Cairo office, +966 number, Saudi Business Center verification link. SAR packages 8,900 to 45,500. Timelines 10 days to 2 months. Names mada and Apple Pay; no ZATCA. Arabic version linked. Promises 'Rank #1 on Google Saudi Arabia' without evidence."
+    },
+    {
+     "title": "Saudi Web Design, Graphic Design in Jeddah, Riyadh (Prolines)",
+     "url": "https://prolines.sa/",
+     "kind": "local agency homepage",
+     "notes": "English-only body. Contact block reads 'Saudi Arabia: Online Remote Work', with no address. 1 to 4 weeks, no prices, 920 and +966 numbers, no CR or VAT. Inconsistent years of experience."
+    },
+    {
+     "title": "Web Designing Company in Riyadh (Bridcodes)",
+     "url": "https://bridcodes.com/expertise/web-designing-company-in-riyadh/",
+     "kind": "agency city page",
+     "notes": "Not opened; snippet claims 'most trusted'."
+    },
+    {
+     "title": "Web Designing and Development Company In Riyadh (Bytes Future)",
+     "url": "https://bytesfuture.com/en/web-development/",
+     "kind": "agency service page",
+     "notes": "Not opened; multi-language claims."
+    },
+    {
+     "title": "Website Design And Development Riyadh (edirect)",
+     "url": "https://edirect.sa/website-design-development/",
+     "kind": "local agency service page",
+     "notes": "Not opened."
+    },
+    {
+     "title": "Website Design and Development Company Saudi Arabia (Alanwebs)",
+     "url": "https://www.alanwebs.com/website-design-development-company-saudi-arabia",
+     "kind": "agency service page",
+     "notes": "Snippet lists a Malaz office in Riyadh."
+    },
+    {
+     "title": "Best Web Design Company in Riyadh (Musemind)",
+     "url": "https://musemind.agency/locations/web-design-agency-in-riyadh",
+     "kind": "agency location page",
+     "notes": "Search tool dated it about 622 days old."
+    }
+   ],
+   "whatWins": "Agency city pages with long copy, FAQs and client logos, and in a few cases SAR price ranges or packages, plus a top-10 listicle. Local signals vary a lot: AL Master shows a Riyadh street address, a +966 number and a Saudi Business Center link; Prolines admits remote work; GO-Globe shows no address or phone. Common gaps: verifiable Saudi proof, real Arabic body text, and PDPL or ZATCA detail. Common faults: keyword stuffing, inconsistent timelines and stats, and ranking guarantees."
+  },
+  {
+   "query": "\u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0641\u064a \u0627\u0644\u0631\u064a\u0627\u0636",
+   "results": [
+    {
+     "title": "\u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0627\u062d\u062a\u0631\u0627\u0641\u064a\u0629 \u0641\u064a \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 (art4muslim)",
+     "url": "https://www.art4muslim.com/",
+     "kind": "local Saudi agency homepage (Arabic)",
+     "notes": "Arabic. Three packages at SAR 2,500, 4,500 and 7,500. Entry tier in 12 working days. 60+ portfolio. Al Khaleej district, Riyadh, with a +966 phone. Claims CR, VAT certificate and CITC licence without numbers. Google rating 3.8 with a broken review link. Names mada, STC Pay, Apple Pay and Tabby."
+    },
+    {
+     "title": "\u0634\u0631\u0643\u0627\u062a \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0641\u064a \u0627\u0644\u0631\u064a\u0627\u0636 (Method)",
+     "url": "https://method.sa/Blog/art_ar?art_ar=889078547_78",
+     "kind": "agency blog, listicle style",
+     "notes": "Arabic, +966 phones. No prices, timelines, address, CR or on-page FAQ. Heavy keyword repetition."
+    },
+    {
+     "title": "\u0623\u0641\u0636\u0644 \u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0627\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629 \u0641\u064a \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 (Method)",
+     "url": "https://method.sa/Blog/art_ar?art_ar=1041792047_91",
+     "kind": "agency blog",
+     "notes": "A second ranking article from the same agency."
+    },
+    {
+     "title": "\u0627\u0641\u0636\u0644 \u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0641\u064a \u0627\u0644\u0631\u064a\u0627\u0636 (Rekaz Soft)",
+     "url": "https://rekazsoft.sa/%D8%A7%D9%81%D8%B6%D9%84-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/",
+     "kind": "local agency page (Arabic RTL)",
+     "notes": "Shows a CR number, an Al Hamra district address, +966, a Google Maps link, mada, Apple Pay, STC Pay and cash on delivery, plus Aramex, SMSA and Saudi Post. Timelines 10 to 15 working days for brochure sites and 20 to 40 for stores. No prices or reviews. The H1 keyword is repeated heavily."
+    },
+    {
+     "title": "\u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0627\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629 \u0641\u064a \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 (United SEO)",
+     "url": "https://unitedseo.sa/website-design",
+     "kind": "local agency service page (Arabic, English version)",
+     "notes": "Al Olaya, Al Faisaliah Tower floor 18, plus a Dubai JLT office. +966 11 and +971 numbers. Portfolio mostly UAE. No service prices, CR, VAT or reviews."
+    },
+    {
+     "title": "\u062e\u062f\u0645\u0627\u062a \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629 \u0627\u062d\u062a\u0631\u0627\u0641\u064a\u0629 \u0644\u0644\u0634\u0631\u0643\u0627\u062a \u0641\u064a \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 (KMT)",
+     "url": "https://kmtco.sa/services/website-design-services/",
+     "kind": "local agency service page",
+     "notes": "Not opened."
+    },
+    {
+     "title": "\u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0641\u064a \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629 (Smart Contract)",
+     "url": "https://smartcontract.sa/en/services/web-design/",
+     "kind": "local agency service page",
+     "notes": "Not opened."
+    },
+    {
+     "title": "\u0623\u0641\u0636\u0644 \u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0628\u0627\u0644\u0631\u064a\u0627\u0636 (CTS)",
+     "url": "https://cts-egy.com/blogs/best-website-design-company-in-riyadh/",
+     "kind": "foreign (Egyptian domain) agency blog",
+     "notes": "Self-promotional article aimed at Riyadh."
+    }
+   ],
+   "whatWins": "Arabic RTL pages on .sa or Saudi-run domains with +966 numbers, Riyadh district addresses, Saudi payment names and sometimes a CR number or SAR packages. Titles lean on '\u0623\u0641\u0636\u0644' superlatives and repeat the keyword. Gaps: named Saudi case studies with outcomes, verifiable CR and VAT numbers (often claimed without numbers), real reviews, and any PDPL or Fatoora explanation. A remote Calicut team cannot win this local-intent query head-on. An Arabic page could compete only on depth and honesty, not on being local."
+  },
+  {
+   "query": "\u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0627\u0644\u0631\u064a\u0627\u0636",
+   "results": [
+    {
+     "title": "Job ad (Sabbar)",
+     "url": "https://sabbar.com/ar/jobs/c-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-r-landscape-engineer/id-141cbe92-a481-425f-9314-420e6e168508",
+     "kind": "job board",
+     "notes": "Irrelevant: a site/BIM engineering job."
+    },
+    {
+     "title": "Website design jobs in Riyadh (Naukrigulf Arabic)",
+     "url": "https://arabic.naukrigulf.com/website-design-jobs-in-riyadh",
+     "kind": "job board",
+     "notes": "Hiring intent."
+    },
+    {
+     "title": "Arabic design category (Seahawk Media)",
+     "url": "https://seahawkmedia.com/ar/\u0641\u0626\u0629/\u062a\u0635\u0645\u064a\u0645/\u0635\u0641\u062d\u0629/9/",
+     "kind": "foreign agency blog category",
+     "notes": "Thin category page."
+    },
+    {
+     "title": "Website design classified (mstaml)",
+     "url": "https://www.mstaml.com/sa/product/%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/%D9%85%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%85%D8%A9/%D8%A7%D9%84%D9%82%D9%86%D9%81%D8%B0%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A3%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA",
+     "kind": "classifieds",
+     "notes": "Search summary: website and store ads from SAR 999; a Riyadh ad shows a SAR 1 placeholder. Not opened (403)."
+    },
+    {
+     "title": "Project pages (Mostaql)",
+     "url": "https://mostaql.com/project/474504",
+     "kind": "freelance marketplace",
+     "notes": "Freelance briefs."
+    }
+   ],
+   "whatWins": "Job boards, classifieds and freelance marketplaces, with no agency landing page in the visible set. Intent is mixed (hiring a designer, finding a job, cheap freelance work). In Saudi Google this head term probably triggers a local pack, which we could not see. Low value for Marketlube beyond an Arabic page aimed at company-intent wording."
+  },
+  {
+   "query": "\u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u062c\u062f\u0629",
+   "results": [
+    {
+     "title": "Graphic designer jobs in Jeddah (Sabbar)",
+     "url": "https://sabbar.com/ar/jobs/c-\u062c\u062f\u0629-r-\u0645\u0635\u0645\u0645-\u062c\u0631\u0627\u0641\u064a\u0643/id-f9a11e8b-0717-441e-9688-0c1ed307bafa",
+     "kind": "job board",
+     "notes": "Hiring intent."
+    },
+    {
+     "title": "Eye of Riyadh article (22 Jul 2026)",
+     "url": "https://www.eyeofriyadh.com/ar/news/details/1734845910-",
+     "kind": "promotional news article",
+     "notes": "Promotes one firm (Dynamic); self-promotional."
+    },
+    {
+     "title": "Mourjan Jeddah services classifieds",
+     "url": "https://www.mourjan.com/sa/jeddah/offered-services/27/",
+     "kind": "classifieds",
+     "notes": "No relevant web design listings."
+    },
+    {
+     "title": "MyAnimeList profile advertising web design",
+     "url": "https://myanimelist.net/profile/estsolutionseg",
+     "kind": "UGC spam",
+     "notes": "Spam profile, no clear Jeddah link."
+    },
+    {
+     "title": "Harvard wiki talk page with agency spam",
+     "url": "https://cyber.harvard.edu/copyrightforlibrarians/edit/Talk:How_to_prepare_a_Rotisserie_session?section=8",
+     "kind": "UGC spam",
+     "notes": "Unrelated page carrying an agency mention (Serve Five)."
+    }
+   ],
+   "whatWins": "Weak, spam-prone results: job listings, a promotional article, classifieds and unrelated pages carrying web design spam. Organic competition for the Arabic Jeddah company query looks thin, though a Saudi-located results page and its local pack may look different."
+  },
+  {
+   "query": "\u0634\u0631\u0643\u0629 \u0628\u0631\u0645\u062c\u0629 \u0645\u0648\u0627\u0642\u0639",
+   "results": [
+    {
+     "title": "Corporate website programming service (Khamsat)",
+     "url": "https://khamsat.com/programming/custom-website-development/4350627-%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D9%85%D9%88%D9%82%D8%B9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A-%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA",
+     "kind": "freelance marketplace",
+     "notes": "Pan-Arab gig listing; price not retrieved (503)."
+    },
+    {
+     "title": "Project page (Mostaql)",
+     "url": "https://mostaql.com/project/1211145",
+     "kind": "freelance marketplace",
+     "notes": "Freelance brief."
+    },
+    {
+     "title": "Custom programming for corporate websites (Haraj)",
+     "url": "https://haraj.com.sa/11173282105/Custom_Programming_for_Corporate_and_Activity_Websites/",
+     "kind": "Saudi classifieds",
+     "notes": "A Riyadh firm's listing (Yamama Technical Solutions)."
+    },
+    {
+     "title": "Saudi website and store design company (Haraj)",
+     "url": "https://haraj.com.sa/en/11170668677/Saudi_Website_and_Store_Design_CompanyProfessional_Website/",
+     "kind": "Saudi classifieds",
+     "notes": "Agency ad on classifieds."
+    },
+    {
+     "title": "Codinglords (LinkedIn)",
+     "url": "https://ae.linkedin.com/company/coding-lords",
+     "kind": "company profile (UAE)",
+     "notes": "Sharjah firm."
+    }
+   ],
+   "whatWins": "Pan-Arab freelance marketplaces and Saudi classifieds (Haraj), plus a UAE firm's LinkedIn page and BuiltWith lists. Not Saudi-specific and driven by price. Not a priority target."
+  },
+  {
+   "query": "web design company jeddah",
+   "results": [
+    {
+     "title": "Designers-Den.com profile (GoodFirms)",
+     "url": "https://www.goodfirms.co/company/designers-den-com",
+     "kind": "directory profile",
+     "notes": "Jeddah web design and SEO firm, founded 2007 per the snippet."
+    },
+    {
+     "title": "Web development agencies in Jeddah (GoodFirms)",
+     "url": "https://www.goodfirms.co/companies/web-development-agency/jeddah",
+     "kind": "directory",
+     "notes": "Not opened (403)."
+    },
+    {
+     "title": "EDESIGN profile (GoodFirms)",
+     "url": "https://www.goodfirms.co/company/edesign-agency",
+     "kind": "directory profile",
+     "notes": "Khatib Al-Tabreezi Street, Jeddah; 50 to 249 staff (snippet)."
+    },
+    {
+     "title": "Prolines (Krowdbase)",
+     "url": "https://www.krowdbase.com/service/prolines",
+     "kind": "directory profile",
+     "notes": "Says it was established in 2008."
+    },
+    {
+     "title": "Top Web Design Agencies in Jeddah (Sortlist)",
+     "url": "https://www.sortlist.com/web-design/jeddah-makkah-province-sa",
+     "kind": "directory",
+     "notes": "About 43 agencies per the snippet; not opened (403)."
+    },
+    {
+     "title": "Companies in Jeddah (TechBehemoths)",
+     "url": "https://techbehemoths.com/companies/jeddah",
+     "kind": "directory",
+     "notes": "About 76 companies per the snippet."
+    },
+    {
+     "title": "Top 100 Web Development Companies in Saudi Arabia (The Manifest)",
+     "url": "https://themanifest.com/sa/web-development/companies",
+     "kind": "directory listicle",
+     "notes": "Country-level list."
+    },
+    {
+     "title": "Web designer in KSA Jeddah (Qureos)",
+     "url": "https://app.qureos.com/hire/web-designer-in-ksa-jeddah",
+     "kind": "hiring platform",
+     "notes": "Hiring intent."
+    }
+   ],
+   "whatWins": "Directories dominate (GoodFirms, Krowdbase, Sortlist, TechBehemoths, The Manifest), plus hiring pages, with few agency pages. A specific, honest Jeddah section with the c08 concept build can be useful, but the head term belongs to directories and local firms."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "Data protection (PDPL): status",
+   "fact": "The Personal Data Protection Law (Royal Decree M/19 of 16 Sep 2021, amended by Royal Decree M/148 of 27 Mar 2023) took effect on 14 Sep 2023, and most controllers had until 14 Sep 2024 to comply. SDAIA is the regulator; SAMA and CST regulate their own sectors. DLA Piper says SDAIA is actively enforcing the law as of February 2026.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/?c=SA",
+   "sourceDate": "Read 2026-10-27; page updated 2026-02-11",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection (PDPL): reach",
+   "fact": "The PDPL covers processing in the Kingdom and processing by entities outside it of data about individuals residing in the Kingdom. A site built in Calicut that collects Saudi visitors' data falls within scope. Our inference: the Saudi client is normally the controller and Marketlube acts for it as a processor.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/?c=SA",
+   "sourceDate": "Read 2026-10-27; page updated 2026-02-11",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection (PDPL): privacy policy",
+   "fact": "Article 12 requires a privacy policy to be available before personal data is collected (per the article tracker at https://myctrl.tools/frameworks/sa-pdpl/article-12). CMS summarises SDAIA's privacy policy guideline as expecting: the entity's name, activity and services; contact details (plus the DPO's where one is required); categories of data, and whether each is mandatory or optional, including 'cookies data'; purposes and how data is collected; processing and sharing; storage location, retention and destruction; data subject rights (access, correction, destruction, consent withdrawal, complaints, compensation); a complaints mechanism; and accessible presentation with periodic review.",
+   "sourceUrl": "https://cms.law/en/omn/legal-updates/new-sdaia-rules-and-guidelines-published-as-ksa-s-personal-data-protection-framework-is-now-enforceable",
+   "sourceDate": "Read 2026-10-27; article 2024-09-26",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: cookies",
+   "fact": "DLA Piper says Saudi Arabia has no specific cookie law. However, SDAIA's privacy policy guideline lists cookies data as a category to disclose, and CMS reports that location tracking through cookies is cited as an example of regular and systematic monitoring. Our inference: a plain cookie notice plus a policy that names analytics cookies is the safe default for builds.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/?c=SA",
+   "sourceDate": "Read 2026-10-27; page updated 2026-02-11",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: breach notification",
+   "fact": "Controllers must notify SDAIA through the National Data Governance Platform within 72 hours of becoming aware of a breach. They must also notify affected individuals without undue delay where required.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/?c=SA",
+   "sourceDate": "Read 2026-10-27; page updated 2026-02-11",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: national register",
+   "fact": "These must register on SDAIA's National Data Governance Platform: public entities, controllers whose main activity is processing personal data, controllers processing sensitive data, and individuals processing beyond personal or family use. The certificate lasts up to five years and must be made public. DLA Piper says that in practice most controllers must register.",
+   "sourceUrl": "https://cms.law/en/omn/legal-updates/new-sdaia-rules-and-guidelines-published-as-ksa-s-personal-data-protection-framework-is-now-enforceable",
+   "sourceDate": "Read 2026-10-27; article 2024-09-26",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: transfers outside the Kingdom",
+   "fact": "The amended Regulation on Personal Data Transfer outside the Kingdom took effect in September 2024. SDAIA is to publish a list of adequate jurisdictions; Clyde & Co said none was available as of February 2025. Otherwise, transfers rely on SDAIA standard contractual clauses, binding common rules or accreditation. A risk assessment is needed before relying on these safeguards and before continuous or large-scale transfers of sensitive data. This matters when a Saudi site's forms, analytics or hosting send data outside the Kingdom.",
+   "sourceUrl": "https://www.clydeco.com/en/insights/2025/02/10-legal-updates-ksa-tech-and-data-laws",
+   "sourceDate": "Read 2026-10-27; article 2025-02-19 (safeguard detail from CMS, 2024-09-26)",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: penalties",
+   "fact": "Violations can bring a warning or a fine of up to SAR 5 million, and repeat offences can be doubled. Disclosing sensitive data with intent to harm or for personal benefit can bring up to two years in prison and a fine of up to SAR 3 million. Individuals can also claim compensation.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/?c=SA",
+   "sourceDate": "Read 2026-10-27; page updated 2026-02-11",
+   "confidence": "high"
+  },
+  {
+   "topic": "Tax: VAT rate",
+   "fact": "Standard VAT has been 15% since 1 Jul 2020, up from 5%. VAT itself started on 1 Jan 2018. Prices, checkout and invoices on Saudi sites must handle 15% VAT.",
+   "sourceUrl": "https://taxsummaries.pwc.com/saudi-arabia/corporate/other-taxes",
+   "sourceDate": "Read 2026-10-27; last reviewed 2026-07-29",
+   "confidence": "high"
+  },
+  {
+   "topic": "Tax: VAT registration thresholds",
+   "fact": "ZATCA's FAQ says VAT registration is mandatory once annual taxable supplies exceed SAR 375,000 and voluntary above SAR 187,500. The FAQ text appeared in the search index, but the live page showed only 'Loading...' to our fetch tool.",
+   "sourceUrl": "https://zatca.gov.sa/en/HelpCenter/FAQs/Pages/FAQ_024.aspx",
+   "sourceDate": "Read 2026-10-27 (via search index)",
+   "confidence": "medium"
+  },
+  {
+   "topic": "E-invoicing (Fatoora): phases",
+   "fact": "Phase 1 (Generation) applied from 4 Dec 2021 and ended handwritten and spreadsheet or text-editor invoices. Phase 2 (Integration) requires connecting invoicing solutions to ZATCA's Fatoora platform, using a set format and adding fields. It has rolled out in waves since 1 Jan 2023, with at least six months' notice for each wave.",
+   "sourceUrl": "https://zatca.gov.sa/en/MediaCenter/News/Pages/Wave25-E-invoicing.aspx",
+   "sourceDate": "Read 2026-10-27; news dated 2026-07-24",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-invoicing: current waves",
+   "fact": "Wave 25 covers taxpayers whose VAT-subject revenue exceeded SAR 187,500 in any of 2022, 2023, 2024 or 2025. They must integrate with Fatoora by 1 Feb 2027. Wave 24 (revenue above SAR 375,000 in 2022 to 2024) had a 30 Jun 2026 deadline, according to fiscal-requirements.com citing ZATCA (https://www.fiscal-requirements.com/news/5753-saudi-arabia-zatca-announces-24th-wave-for-e-invoicing-integration-phase-deadline-30-june-2026). Many small Saudi online sellers therefore join Phase 2 within months.",
+   "sourceUrl": "https://zatca.gov.sa/en/MediaCenter/News/Pages/Wave25-E-invoicing.aspx",
+   "sourceDate": "Read 2026-10-27; news dated 2026-07-24",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-invoicing: B2C invoices from a website",
+   "fact": "ZATCA's guide to simplified (B2C) invoices says the seller generates the e-invoice with the required fields, shares and stores it, and reports it to ZATCA within 24 hours through a Fatoora-integrated solution. The QR code can be scanned with ZATCA's VAT app. Our inference: e-commerce checkouts should pass orders to a Fatoora-compliant invoicing system instead of emailing self-made PDFs.",
+   "sourceUrl": "https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Documents/Simplified%20guide_En.pdf",
+   "sourceDate": "Read 2026-10-27 via search index (our fetch tool could not read the PDF text; file last modified 2022-06-30)",
+   "confidence": "medium"
+  },
+  {
+   "topic": "E-Commerce Law: store disclosures (Article 6) and foreign sellers",
+   "fact": "The E-Commerce Law (Royal Decree M/126 of 7/11/1440H, published in Umm Al-Qura on 26 Jul 2019, in force since October 2019) requires an online store to show: the provider's name or distinguishing mark and address, unless it is registered with an e-store authentication body; means of contact; the name and number of its commercial register entry if it has one; and other data set by the regulations. CMS notes that providers may sell online with or without a Saudi CR. Implementing Regulations Article 3 uses the store's stated address, or the provider's registered national address if it has no place of business in the Kingdom.",
+   "sourceUrl": "https://qanoniah.com/File/EdJG8m4pa1LVbxPLgr2bq5W60",
+   "sourceDate": "Read 2026-10-27 (law text on a legal database; BOE official site refused our connection)",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-Commerce Law: Implementing Regulations disclosures",
+   "fact": "The Implementing Regulations (Ministerial Decision 200, Umm Al-Qura 31 Jan 2020), Article 6, add three items: a privacy policy covering consumer data protection and any user profiling; the procedures and channels for consumer complaints; and the provider's tax number if it has one. All must be reachable through a link on the store, with changes clearly shown. Article 9 requires providers in licensed professions to show the licence number, expiry date and issuing body.",
+   "sourceUrl": "https://qanoniah.com/File/mJy4DGw9da7v6kV78Qv65RrKX-Implementing-Regulations-of-the-E-commerce-Law",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-Commerce Law: order invoice (Implementing Regulations Article 8)",
+   "fact": "After a sale, the provider must issue an invoice the customer can keep. It must show: the name or trade name and a description; confirmation and date of the contract; the total price, tax amounts and price breakdown; shipping or delivery fees; the tax number if any; the delivery or service date; the carrier and tracking where available; a summary of exchange and return rules; and the payment method and proof of payment.",
+   "sourceUrl": "https://qanoniah.com/File/mJy4DGw9da7v6kV78Qv65RrKX-Implementing-Regulations-of-the-E-commerce-Law",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-Commerce Law: consumer rights and penalties",
+   "fact": "Stores must show the total price including all fees and taxes and provide online terms of use. Consumers may return unused goods, or end service contracts they have not used, within seven days of receipt (with exceptions), and may cancel if delivery is more than 15 days late. Penalties range from a warning to fines of up to SAR 1 million, suspension, closure or blocking of the site.",
+   "sourceUrl": "https://cms.law/en/sau/legal-updates/saudi-arabia-implements-its-new-e-commerce-law",
+   "sourceDate": "Read 2026-10-27; article 2019-10-09",
+   "confidence": "high"
+  },
+  {
+   "topic": "Commercial registration: 2025 laws",
+   "fact": "New Commercial Register and Trade Names Laws took effect on 3 Apr 2025. There is now one national CR with no expiry date, but its data must be confirmed every year. The CR number becomes the establishment's unified number and begins with 7. Trade names can now be registered in English, letters and numbers included. Our inference: a client site that shows a CR should use the new number starting with 7.",
+   "sourceUrl": "https://www.arabnews.com/node/2595553",
+   "sourceDate": "Read 2026-10-27; article 2025-04-01",
+   "confidence": "high"
+  },
+  {
+   "topic": "Commercial registration: display duties",
+   "fact": "The Implementing Regulations (Ministerial Decision 288, 30 Mar 2025) set fines of SAR 500 to 10,000 for CR violations, including failing to display the unified electronic symbol. Trade-name violations, including failing to display the trade name, carry fines of SAR 1,000 to 10,000. English trade names need an Arabic transliteration. The sources do not say whether these display duties apply to websites; the website duty to show CR details comes from E-Commerce Law Article 6.",
+   "sourceUrl": "https://www.clydeco.com/en/insights/2025/09/ksa-commercial-registration-law-and-trade-name-law",
+   "sourceDate": "Read 2026-10-27; article 2025-09-17",
+   "confidence": "medium"
+  },
+  {
+   "topic": ".sa domains (SaudiNIC)",
+   "fact": "SaudiNIC, part of CST, runs .sa, and non-government registrants go through licensed registrars. Under Regulation v5.0 (Feb 2024) s.4-1, eligibility is limited to: entities physically in the Kingdom; Saudi nationals or Premium Residency holders; entities licensed by a Saudi authority; and owners of a trademark or trade name registered in the Kingdom. .com.sa needs a valid CR or a locally registered trade name or trademark. The administrative contact must be in Saudi Arabia, and Arabic names register under .\u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629. Registration runs one to ten years, and reserved or special names get SaudiNIC review within two working days. The registrant must show a relationship to the name and give a national address. So the client, not Marketlube, must be the registrant.",
+   "sourceUrl": "https://nic.sa/en/help/regulation",
+   "sourceDate": "Read 2026-10-27; regulation version 5.0 (February 2024); procedures at https://nic.sa/en/help/procedures-for-registering-via-registrars",
+   "confidence": "high"
+  },
+  {
+   "topic": "Cybersecurity and hosting: NCA ECC-2",
+   "fact": "NCA's Essential Cybersecurity Controls 2024 (ECC-2) apply to Saudi government entities, including subsidiaries inside or outside the Kingdom, and to private organisations that own, operate or host Critical National Infrastructure. ECC-2 removed the explicit rules on hosting inside the Kingdom. Data localisation now sits with SDAIA's National Data Management Office, and the 2019 ICT Regulations remain the main reference for hosting government data. ECC-2 also requires every cybersecurity role to be held by a full-time Saudi professional. Ordinary private business websites are not named in scope.",
+   "sourceUrl": "https://www.clydeco.com/en/insights/2025/01/saudi-arabia-essential-cybersecurity-controls",
+   "sourceDate": "Read 2026-10-27; article 2025-01-16 (NCA's own site refused our connection)",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Hosting inside the Kingdom",
+   "fact": "Google Cloud's Dammam region (me-central2) runs under a CST Class C licence. Saudi-based customers must buy it through CNTXT, described as Google's 'exclusive reseller in the region'. AWS's infrastructure page lists Saudi Arabia regions as announced but gives no launch date (https://aws.amazon.com/about-aws/global-infrastructure/regions_az/).",
+   "sourceUrl": "https://docs.cloud.google.com/docs/dammam-region-access",
+   "sourceDate": "Read 2026-10-27; page updated 2026-10-26",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Apple Pay and wallets",
+   "fact": "Apple lists Saudi Arabia for Apple Pay. Its Saudi issuers include Al Rajhi Bank, Saudi National Bank, Riyad Bank, Alinma Bank, Arab National Bank, SAB, Bank Albilad, Bank Aljazira, Banque Saudi Fransi and The Saudi Investment Bank, plus stc pay, Tabby, Tamara, Hyper Pay, URPay, Mobily Pay, Tiqmo and others.",
+   "sourceUrl": "https://support.apple.com/en-us/109516",
+   "sourceDate": "Read 2026-10-27; page dated 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: gateways and mada",
+   "fact": "Moyasar says it operates 'Under the Control and Supervision of the Saudi Central Bank' with a Major EMI licence. It accepts mada, Visa, Mastercard, American Express, Apple Pay, Samsung Pay and STC Pay. HyperPay says it obtained a Saudi Central Bank licence and mentions mada card pre-authorisation. Our inference: mada at checkout is the baseline, since every Saudi gateway we read lists it. We could not reach mada's or SAMA's own sites. STC Bank's site says it is supervised by the Saudi Central Bank under Council of Ministers decision 671 (22 Jun 2021) and shows a transformation notice, while Apple and Moyasar still say 'stc pay'. Check the current naming before writing copy.",
+   "sourceUrl": "https://moyasar.com/en/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: buy now, pay later",
+   "fact": "Tamara's Saudi site says it operates 'Under the supervision and control of The Saudi Central Bank (SAMA)' (licence 95/A Sh/202502) and links merchant integrations for Salla, Shopify, WooCommerce and Zid. Tabby appears among Apple Pay's Saudi issuers, but the pages our tool received showed only UAE Central Bank wording, so its Saudi licence is not confirmed here.",
+   "sourceUrl": "https://tamara.co/en-SA",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Usage: internet, mobile and social",
+   "fact": "DataReportal, Digital 2026 Saudi Arabia (published 8 Nov 2025, late-2025 data): 34.4 million internet users (99.0% penetration); 48.7 million cellular connections (140% of the population); 38.6 million social media user identities (111%); median mobile download speed 194.49 Mbps (Ookla); population 34.7 million, 85.4% urban. Platform ad reach: YouTube 27.5 million (79.2%), Snapchat 25.3 million (72.9%), TikTok 38.6 million adults 18+ (154.3% of adults, so inflated), Instagram 18.2 million (52.4%), Facebook 17.7 million (50.8%), X 15.0 million (43.1%), LinkedIn 12.0 million members. Our inference: mobile-first builds, plus Snapchat and TikTok pixels and share previews, matter here.",
+   "sourceUrl": "https://datareportal.com/reports/digital-2026-saudi-arabia",
+   "sourceDate": "Read 2026-10-27; report published 2025-11-08",
+   "confidence": "high"
+  },
+  {
+   "topic": "Language: Arabic",
+   "fact": "Arabic is the Kingdom's language: Constitute Project's note on Basic Law Article 1 reads 'Language: Arabic'. English trade names need an Arabic transliteration (Clyde & Co, 2025). Arabic-first is a market expectation. We found no Arabic-language requirement for store pages in the E-Commerce Implementing Regulations text we read.",
+   "sourceUrl": "https://www.constituteproject.org/constitution/Saudi_Arabia_2013",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Arabic RTL build",
+   "fact": "W3C advises setting dir='rtl' on the html element for right-to-left pages and declaring lang separately. Base direction should not be set with CSS. Use start and end logical values instead of left and right, add dir only where a block's direction differs, and use dir='auto' plus dirname for user-entered text in forms.",
+   "sourceUrl": "https://www.w3.org/International/questions/qa-html-dir",
+   "sourceDate": "Read 2026-10-27 (no date on page)",
+   "confidence": "high"
+  },
+  {
+   "topic": "Language versions: hreflang",
+   "fact": "Google accepts localized versions declared through link rel=alternate hreflang tags, HTTP headers or sitemaps. Codes use ISO 639-1 language plus an optional ISO 3166-1 region, so ar-SA and en fit. Each version must list itself and every other version, or the tags are ignored, and x-default marks a fallback. Google 'doesn't use hreflang or the HTML lang attribute to detect the language', so the Arabic text itself must be genuine Arabic.",
+   "sourceUrl": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+   "sourceDate": "Read 2026-10-27; page updated 2026-09-21",
+   "confidence": "high"
+  },
+  {
+   "topic": "Business norms: time and work week",
+   "fact": "Saudi Arabia uses UTC+3 with no daylight saving, and India uses UTC+5:30 with none (https://en.wikipedia.org/wiki/Indian_Standard_Time), so Calicut is 2 hours 30 minutes ahead of Riyadh all year. The Saudi working week is Sunday to Thursday, with a Friday and Saturday weekend since 2013 (https://en.wikipedia.org/wiki/Workweek_and_weekend).",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Time_in_Saudi_Arabia",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  }
+ ],
+ "uniqueAngles": [
+  "State plainly what competitors blur: Marketlube is a team in Calicut (Kozhikode), Kerala, with no office, licence or staff in Saudi Arabia, and it builds for Saudi businesses remotely. Ranking foreign pages suggest a presence they do not prove: Apptunix's Saudi page says 'Based in Riyadh' but lists only +971 numbers, and AUN Digital's KSA page lists only a Dubai address. Even Prolines, a Saudi firm, lists 'Online Remote Work'. Semrush's directory already labels agencies 'Active in Saudi Arabia' that 'don't have a physical office in the area', so an honest remote label is a known category, not a weakness.",
+  "Riyadh-time working hours: Calicut is 2 hours 30 minutes ahead of Riyadh all year (UTC+5:30 against UTC+3; neither uses daylight saving). A 9:00 to 17:00 Riyadh day is 11:30 to 19:30 in Calicut. The Saudi week runs Sunday to Thursday, so the page should say which of those days Marketlube takes calls. The founder must confirm this, including whether Sunday calls are offered.",
+  "Show Arabic RTL instead of claiming it. Link the two Saudi concept builds (c02 Riyadh car rental, c08 Jeddah construction): both run in English and Arabic RTL, work live on desktop and mobile, and carry the 'Concept build by Marketlube' label. Ranking competitors claim 'Arabic-first' without Arabic body text (Apptunix, AUN Digital, Creole Studios' English page, Prolines). Name the method: dir='rtl' on html, logical CSS properties, Arabic web fonts, and hreflang for ar-SA and en.",
+  "A dated, sourced checklist of what a Saudi business website must show and do: E-Commerce Law Article 6 (name or mark, address, contact, CR register and number); Implementing Regulations Article 6 (privacy policy, complaints channel, tax number) and Article 8 (invoice fields); the PDPL privacy policy contents from SDAIA's guideline; the 72-hour breach duty; 15% VAT; and ZATCA Wave 25 (SAR 187,500 revenue, 1 Feb 2027). No ranking page we read explains these. Apptunix only lists the acronyms, and GO-Globe and Creole Studios leave them out. Present them as build features linked to official sources, marked 'not legal advice'.",
+  "Payments explained, not just shown as logos: mada and Apple Pay through SAMA-supervised gateways such as Moyasar or HyperPay, STC Pay, and instalments through Tamara or Tabby. Note that Salla and Zid are common Saudi store platforms (Tamara has integrations for both) and explain honestly when a custom build is worth it and when it is not. Claim only the gateway integrations Marketlube has actually built or will test.",
+  ".sa domains without overpromising: SaudiNIC needs a Saudi-based administrative contact and, for .com.sa, a CR or a trademark registered in the Kingdom. So the client registers the domain in its own name through a licensed registrar, and Marketlube handles DNS and launch. None of the local pages we read explains this.",
+  "Honest hosting advice: ECC-2 dropped explicit in-Kingdom hosting rules for the entities it covers, and ordinary business sites are not named in its scope. For clients who still want data kept in the Kingdom, Google Cloud's Dammam region is sold through CNTXT. Claim only hosting Marketlube can actually set up (founder to confirm), and keep government and critical-infrastructure work out of scope.",
+  "Briefs in Malayalam: Saudi Arabia counted about 1.38 million Indian residents in its 2022 census (Wikipedia, citing GASTAT; India's MEA put it near 1.49 million in 2023), and Kerala is among the main home states (https://en.wikipedia.org/wiki/Indians_in_Saudi_Arabia). Malayalam-speaking owners and managers in Riyadh, Jeddah and the Eastern Province can brief a Calicut team in Malayalam or English. No competitor page offers this.",
+  "Clear pricing in SAR, if the founder approves his own figures. Local pages split between published packages (art4muslim SAR 2,500 to 7,500, AL Master SAR 8,900 to 45,500) and quote-only pages (method.sa, Rekaz Soft, Creole Studios, Prolines). A plain Marketlube starting range in SAR, with what it includes, would stand out. Never mirror competitor numbers.",
+  "Proof without pretending: the concept builds are real websites anyone can inspect, labelled as concept builds, with no metrics, ratings or testimonials. The directory 'rankings' competing for these queries disclose paid placement (DesignRush: 'Some agencies pay for sponsored placement'; Clutch: 'We may earn a fee for some placements'). A page that shows real, working builds and says exactly what they are can earn trust from readers and AI answers."
+ ],
+ "pricingSignals": [
+  {
+   "fact": "art4muslim (Riyadh, Arabic): Introductory, Professional and Luxury packages at SAR 2,500, 4,500 and 7,500. Entry tier delivered in 12 working days, higher tiers in 20 to 40 days.",
+   "sourceUrl": "https://www.art4muslim.com/"
+  },
+  {
+   "fact": "GO-Globe Riyadh page: projects from SAR 22,500 to 130,000, taking 3 to 8 weeks. Itemised quote after a discovery call.",
+   "sourceUrl": "https://www.go-globe.com/saudi-arabia/riyadh/web-design/"
+  },
+  {
+   "fact": "Apptunix Saudi page: basic sites from around SAR 10,000, advanced builds SAR 25,000 to 100,000 or more. Simple sites in 3 to 4 weeks, complex apps in 2 to 4 months.",
+   "sourceUrl": "https://www.apptunix.ae/sa/web-development-company-saudi-arabia/"
+  },
+  {
+   "fact": "AUN Digital KSA page (Dubai-based): the FAQ says SAR 5,000 for basic sites up to SAR 150,000+ for custom platforms. The lead form uses AED budget bands from AED 2K to AED 25K+.",
+   "sourceUrl": "https://aundigital.ae/ksa/en/services/web-development-company-saudi-arabia"
+  },
+  {
+   "fact": "AL Master (Riyadh, with a Cairo office): Basic SAR 8,900, Plus 17,400, Pro 29,600 and VIP 45,500, each next to a higher struck-through figure (10,300 to 50,000). The scraped labels read 'per month', so the meaning is unclear. Timelines run from 10 days to 2 months.",
+   "sourceUrl": "https://almaster.tech/sa-en/web-development"
+  },
+  {
+   "fact": "Rekaz Soft (Riyadh): no prices published. Brochure sites take about 10 to 15 working days, stores 20 to 40, and custom builds two months or more.",
+   "sourceUrl": "https://rekazsoft.sa/%D8%A7%D9%81%D8%B6%D9%84-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/"
+  },
+  {
+   "fact": "United SEO (Riyadh and Dubai): no service prices. Offers a free 30-minute session it values at SAR 1,000.",
+   "sourceUrl": "https://unitedseo.sa/website-design"
+  },
+  {
+   "fact": "Prolines: no prices. Offers 'FREE 3 months of support' and says most business sites take 1 to 4 weeks.",
+   "sourceUrl": "https://prolines.sa/"
+  },
+  {
+   "fact": "Clutch, Saudi web developers (ratings updated 27 Oct 2026): minimum projects from $1,000+ to $50,000+. Of the 14 firms visible, hourly bands are $25 to $49 (4 firms), $50 to $99 (8), $100 to $149 (1) and $150 to $199 (1).",
+   "sourceUrl": "https://clutch.co/sa/web-developers"
+  },
+  {
+   "fact": "DesignRush, Saudi Arabia (87 companies): the first 10 show minimum budgets from under $1,000 to $25,000 to $50,000, and hourly rates from $10 to $55.",
+   "sourceUrl": "https://www.designrush.com/agency/web-development-companies/sa"
+  },
+  {
+   "fact": "Semrush Agency Partners, Riyadh: starting prices listed as '$0 - $5,000', 'Starting from $1,000', '$2,500 - $5,000', 'Starting from $2,500' and 'Starting from $5,000'.",
+   "sourceUrl": "https://agencies.semrush.com/list/web-development/riyadh/"
+  },
+  {
+   "fact": "Low end (search summary only; page not opened): Arabic classifieds on mstaml advertise website and store design from SAR 999, and one Riyadh ad shows a SAR 1 placeholder price. Low confidence.",
+   "sourceUrl": "https://www.mstaml.com/sa/product/%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/%D9%85%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%85%D8%A9/%D8%A7%D9%84%D9%82%D9%86%D9%81%D8%B0%D8%A9/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A8%D8%B1%D8%A7%D9%85%D8%AC/%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A8%D8%A3%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA"
+  }
+ ],
+ "risks": [
+  "Doorway risk: Google defines doorway abuse as sites or pages 'created to rank for specific, similar search queries', with the example 'pages targeted at specific regions or cities that funnel users to one page' (https://developers.google.com/search/docs/essentials/spam-policies, updated 2026-08-28). Keep one Saudi page, with city sections only where there is distinct content (Riyadh with c02, Jeddah with c08, the Eastern Province with in-Kingdom hosting). Never clone the Dubai page with names swapped: Arch's Saudi page has an FAQ heading reading 'Sharjah Web Development', which is exactly that slip. The scaled content abuse policy applies to the six-country set as a whole.",
+  "Local pack: Google ranks local results by relevance, distance and prominence (https://support.google.com/business/answer/7091). Business Profiles need a staffed physical location or a service area within about two hours' drive, and virtual offices and mailboxes do not qualify (https://support.google.com/business/answer/3038177). So: no Saudi Business Profile, no Saudi address, no +966 number, and no LocalBusiness schema with a Saudi address. Use Organization or ProfessionalService with the Calicut address and areaServed set to Saudi Arabia. Expect no map-pack visibility for city-plus-service or 'near me' searches.",
+  "Claims to avoid: 'based in Riyadh', 'Saudi office', 'local team', any +966 number, 'SDAIA-certified', 'PDPL certified', 'NCA approved', 'ZATCA approved or certified provider', 'CST or CITC licensed', 'Vision 2030 partner', Saudi client counts, logos, testimonials, ratings or directory badges, ranking guarantees (AL Master's 'Rank #1 on Google Saudi Arabia' is the anti-pattern), 'best', 'top' or '#1', and government work (GO-Globe-style '100+ government entities').",
+  "Legal facts go out of date: Fatoora waves change every year, SDAIA keeps issuing guidance, and the CR and Trade Names Laws changed in April 2025. Date-stamp the compliance section, link primary or law-firm sources, mark it 'not legal advice', and review it every quarter. SDAIA, NCA, SAMA and the Bureau of Experts sites refused or failed our fetch tool, so several facts rest on law-firm summaries and a legal database (qanoniah) rather than official text.",
+  "Marketlube's own tax position: do not say how Saudi VAT, reverse charge or withholding tax applies to Marketlube's invoices to Saudi clients until a tax adviser confirms it. Not researched or verified.",
+  "Arabic quality: about 93% of Arabic IT demand is Saudi, but Google detects language from the content, not from hreflang. A machine-translated Arabic page would read as spam. Either publish an Arabic version reviewed by a native Saudi Arabic writer, or keep the page in English and say that Arabic copy is supplied by the client or professionally translated. Do not promise Arabic copywriting unless Marketlube actually has that capability.",
+  "Thin proof: there are no Saudi clients, only two Saudi concept builds. Concept builds must never be counted or described as clients, results or proof. Lean on process, checklists and builds people can inspect.",
+  "Saudi concept-build hygiene: check brand names against real Saudi businesses and trade names (registration is now Kingdom-wide and English names are allowed, which raises collision risk). Show no CR numbers (real ones now start with 7), no VAT numbers, no real-looking +966 numbers and no real street addresses. Show payment brands as text labels marked 'demo, no payments taken', and make sure forms send nothing.",
+  "Keyword stuffing: ranking pages repeat 'web design company in Riyadh' heavily (GO-Globe, Rekaz Soft, method.sa). Do not copy this; one natural mention per city section is enough.",
+  "Consistency: use SAR throughout for Saudi visitors (AUN Digital mixes SAR in its FAQ with AED in its form), and keep timelines and stats consistent (GO-Globe gives both 3 to 8 weeks and 4 to 8 weeks).",
+  "Starting points that were dropped or left unconfirmed: we found no evidence on whether Maroof was replaced by a Saudi Business Center service, so it is dropped. Tabby's and PayTabs' Saudi licences, mada's operator details, NCA Cloud Cybersecurity Controls detail and stc pay's current name were also not confirmed. Name payment methods, not licences, and do not mention Maroof.",
+  "Research limits: WebSearch is US-based, and the shared search budget ran out mid-task. The results here approximate Saudi Google rather than reproduce it; map packs and Saudi-located Arabic results were not seen; no Dammam or Khobar queries ran. The Keyword Planner data came from an Indian IP and returned 0 for 'web design company in riyadh'. Before launch, check results from a Saudi location (gl=sa, in Arabic and English) if a tool for that exists.",
+  "Reversal path: this page overrides 'proof before page' and the IT plan's rule of no Gulf country pages without clients, by founder decision. Record when to reverse it: for example, noindex the page or fold it into a GCC page if it brings no qualified Saudi enquiries within an agreed period, or if Search Console or a manual action points to a quality problem.",
+  "Expectations: directories (DesignRush, Clutch, GoodFirms, TechBehemoths, Sortlist) and long-established local agencies hold the head terms. Realistic wins are long-tail English queries and AI answers that reward honest, specific, well-sourced content."
+ ]
+}

@@ -86,6 +86,7 @@ const BLOCKS: Block[] = [
       "Marketlube's work: ZAJEL's courier film for Dubai, Tailor on Wheels' Eid film for the UAE, and three films for Tagus Global, an international mover in Saudi Arabia, with a Saudi cast and the client's logo on every carton and truck.",
     links: [
       { text: "AI video production", href: "/services/ai-video-production" },
+      { text: "Motion graphics", href: "/motion-graphics-company" },
       { text: "Watch the AI films", href: "/ai-videos" },
       { text: "How we made the Tagus films", href: "/blog/ai-video-production-process" },
     ],
@@ -97,8 +98,8 @@ const BLOCKS: Block[] = [
       "Marketlube's work: Xale CRM, built by the team behind Marketlube, whose Xale AI answers lead and follow-up questions in Malayalam or English, and whose 26 automation actions are retried and logged in plain English.",
     links: [
       { text: "AI automation", href: "/services/ai-automation" },
+      { text: "AI implementation", href: "/ai-implementation" },
       { text: "The Xale case study", href: "/case-studies/xale" },
-      { text: "AI agents for business", href: "/blog/ai-agents-for-business" },
     ],
   },
   {
@@ -130,7 +131,17 @@ const BLOCKS: Block[] = [
       "Marketlube's work in ads: Clarix Education, 1,466 lead-form enquiries at ₹262 each on the 87 ads that brought them in (Meta's count).",
     links: [
       { text: "Performance marketing", href: "/services/performance-marketing" },
+      { text: "AI marketing agency", href: "/ai-marketing-agency" },
       { text: "The Clarix Education case study", href: "/case-studies/clarix" },
+    ],
+  },
+  {
+    title: "Corporate AI training",
+    line: "A full-day, hands-on workshop where your employees bring the tasks they repeat every week and solve them with AI, live.",
+    proof: "Led by Althameem Ali (Thameem), an AI consultant in Calicut and a co-founder of Marketlube and Xale, at your office in Kerala or the UAE, at ours, or online.",
+    links: [
+      { text: "Corporate AI training", href: "/corporate-ai-training" },
+      { text: "Thameem's page", href: "/people/althameem-ali" },
     ],
   },
 ];

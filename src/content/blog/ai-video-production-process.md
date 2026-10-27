@@ -14,7 +14,7 @@ services: ["ai-video-production", "video-production"]
 
 We make AI films for brands in Kerala, across India and in the Gulf as an [AI video production](/services/ai-video-production) team in Calicut. This post walks through one real job from start to finish: three films for Tagus Global, a freight and logistics group in Saudi Arabia whose relocation team moves homes, pets, vehicles and offices abroad. All three play in full, with sound, on our [AI videos page](/ai-videos).
 
-The films are a 46-second vertical reel that follows a family from one enquiry to a new home, a 46-second cinematic version in 16:9 for YouTube and the website, and a 25-second reel built from the client's own storyboard about why stronger boxes matter. Each was made within a working day, and the last one went from storyboard to finished cut in under two hours of production time.
+The films are a 46-second vertical reel that follows a family from one enquiry to a new home, a 46-second cinematic version in 16:9 for YouTube and the website, and a 24-second reel built from the client's own storyboard about why stronger boxes matter. Each was made within a working day, and the last one went from storyboard to finished cut in under two hours of production time.
 
 ## What did the client ask for?
 

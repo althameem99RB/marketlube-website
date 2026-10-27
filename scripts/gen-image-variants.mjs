@@ -54,12 +54,15 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
 const OUT = join(PUBLIC, "_img");
 const CONCURRENCY = 4;
+// The concept builds' static demos (public/demos, 27 Oct 2026) ship their own srcset files and are never drawn by
+// next/image, so their pictures get no variants
+const SKIP_DIRS = new Set([join(PUBLIC, "demos")]);
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (path === OUT) continue;
+      if (path === OUT || SKIP_DIRS.has(path)) continue;
       yield* walk(path);
     } else if (EXT.test(entry.name) && dir !== PUBLIC && !WHOLE_ONLY.test(entry.name)) {
       yield path;

@@ -1,0 +1,691 @@
+{
+ "country": "Qatar",
+ "cities": [
+  {
+   "name": "Doha",
+   "notes": "Lead city, and the market clusters here: 48 of 50 Clutch Qatar web developers and 25 of 27 DesignRush Qatar agencies give a Doha location. Results for 'web design company doha' are directories, listicles and agencies with Doha addresses, +974 numbers and Google review counts. A remote team should aim at organic results, not the map pack. Azure Qatar Central and Google Cloud me-central1 are both in Doha if a client needs in-country hosting. Lead the H1 and title with Doha while the page covers all of Qatar."
+  },
+  {
+   "name": "Lusail",
+   "notes": "A few agencies list Lusail addresses: TEQ Booster on Clutch; Artisans and Artisans Digital on DesignRush; Artisans at Marina Twin Tower B per Leadstal; M&M Marketing and Q-Marketer on The Manifest. Results for 'web design company Lusail Qatar' are only directories and profiles, with no Lusail landing pages, which points to very small demand. A short section or FAQ inside the Qatar page is enough."
+  },
+  {
+   "name": "Al Wakrah",
+   "notes": "No agency targets it. Results are freelancer marketplace templates (Qureos), Qatar Living, and national pages that mention Al Wakrah in a list (IRPR per snippet, Sapphire). The only local trace is a Sortlist review from an Al Wakrah company (per search snippet). One sentence or an FAQ is enough; a separate page would be a textbook doorway."
+  }
+ ],
+ "keywords": [
+  {
+   "term": "website development company qatar",
+   "demand": "Part of Qatar web demand of about 1,300 plus 910 a month across our two Qatar web clusters (GKP, India IP, Oct 2026). Term-level split not recorded. Rated low to medium.",
+   "intent": "Commercial: hire a vendor",
+   "source": "Marketlube GKP notes Oct 2026; WebSearch SERP read 27 Oct 2026"
+  },
+  {
+   "term": "web development company in qatar",
+   "demand": "Inside the same clusters; CPC about Rs 1,104, the highest-value Qatar term in our notes (cluster CPC about Rs 479)",
+   "intent": "Commercial, high value",
+   "source": "Marketlube GKP notes Oct 2026; WebSearch SERP read 27 Oct 2026"
+  },
+  {
+   "term": "web design company doha",
+   "demand": "Inside the Qatar web clusters; split not recorded",
+   "intent": "Commercial with local intent (map pack likely on Google.qa, not observable with our tools)",
+   "source": "Marketlube GKP notes Oct 2026; WebSearch SERP read 27 Oct 2026"
+  },
+  {
+   "term": "website design qatar",
+   "demand": "Inside the Qatar web clusters; split not recorded",
+   "intent": "Mixed commercial and informational (feature articles rank next to agency pages)",
+   "source": "Marketlube GKP notes Oct 2026; WebSearch SERP read 27 Oct 2026"
+  },
+  {
+   "term": "web design company in qatar / web design qatar",
+   "demand": "Inside the Qatar web clusters; split not recorded",
+   "intent": "Commercial",
+   "source": "Marketlube GKP notes Oct 2026"
+  },
+  {
+   "term": "website development company doha",
+   "demand": "Inside the Qatar web clusters; split not recorded",
+   "intent": "Commercial with local intent",
+   "source": "Marketlube GKP notes Oct 2026"
+  },
+  {
+   "term": "ecommerce website development qatar",
+   "demand": "Not measured",
+   "intent": "Commercial, feature-specific (checkout, NAPS/QPay, Apple Pay)",
+   "source": "Not in our GKP notes; inferred from SERP content"
+  },
+  {
+   "term": "arabic english (bilingual) website design qatar",
+   "demand": "Not measured",
+   "intent": "Commercial, feature-specific (RTL)",
+   "source": "Not in our GKP notes; every ranking page mentions bilingual sites"
+  },
+  {
+   "term": "website cost in qatar / website price qatar",
+   "demand": "Not measured. Our WebSearch for 'how much does a website cost in Qatar 2026 QAR' returned no relevant page.",
+   "intent": "Informational with purchase intent; content gap a pricing section can fill",
+   "source": "WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "payment gateway integration qatar / qpay integration",
+   "demand": "Not measured",
+   "intent": "Technical and commercial",
+   "source": "Not in our GKP notes"
+  },
+  {
+   "term": "web design lusail",
+   "demand": "Not measured; SERP shows only directories, so likely very low",
+   "intent": "Local",
+   "source": "WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "web design al wakrah",
+   "demand": "Not measured; SERP shows only freelancer marketplace pages",
+   "intent": "Local",
+   "source": "WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "\u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0642\u0637\u0631",
+   "demand": "Not measured for Qatar. Our notes put about 93% of Arabic IT demand in Saudi Arabia, so it is small here.",
+   "intent": "Commercial (Arabic)",
+   "source": "Marketlube GKP notes Oct 2026; WebSearch 27 Oct 2026"
+  }
+ ],
+ "serp": [
+  {
+   "query": "website development company qatar",
+   "results": [
+    {
+     "title": "Web Development Company in Qatar (Apptunix)",
+     "url": "https://www.apptunix.com/web-development-company-qatar/",
+     "kind": "Agency landing page (foreign: Dubai, New York, London, Punjab offices)",
+     "notes": "Listed first by our tool. Roughly 3,000 to 3,500 words: 7-step process, tech stack, 16 FAQs (cost questions but no prices), 9 case studies none in Qatar, Clutch and GoodFirms testimonials. No Qatar address or +974 phone, no Arabic version, no Qatari regulation named. Offers a 'Qatar-Based Project Consultant' although no Qatar office is listed."
+    },
+    {
+     "title": "website development company in qatar (AppSierra blog)",
+     "url": "https://www.appsierra.com/blog/website-development-company-in-qatar",
+     "kind": "Agency blog post (self-promotional)",
+     "notes": "Ranks with a blog post. A sister post publishes QR price bands (May 2024)."
+    },
+    {
+     "title": "website development company qatar (IRPR Agency)",
+     "url": "https://irpr.agency/website-development-company-qatar",
+     "kind": "Agency landing page",
+     "notes": "Returned 404 when fetched on 27 Oct 2026. Snippet: e-commerce, CMS builds, SEO and maintenance in Doha; mentions Al Wakrah."
+    },
+    {
+     "title": "Website design and development in Qatar (Liana Technologies)",
+     "url": "https://lianatech.com/website-development-in-qatar.html",
+     "kind": "Software vendor landing page (Finland)",
+     "notes": "About 700 words. Names Doha Bank and Qatar National Library and promises a 'Personal Account Manager in Qatar'. No address, Arabic, FAQs, prices or process."
+    },
+    {
+     "title": "Top Web Development Companies in Qatar (Clutch)",
+     "url": "https://clutch.co/qa/web-developers",
+     "kind": "Directory",
+     "notes": "50 firms, all with a Qatari location, including firms with only 1 to 4% of staff in Qatar. Says it 'may earn a fee for some placements'. Shows hourly rates and minimum project sizes."
+    },
+    {
+     "title": "web design and development company in qatar (PerfectionGeeks)",
+     "url": "https://www.perfectiongeeks.com/web-design-and-development-company-in-qatar",
+     "kind": "Agency page (India-based)",
+     "notes": "The Qatar URL now serves a Delhi-targeted page with no Qatar content. Publishes USD price ranges."
+    },
+    {
+     "title": "web development company in quatar (Talentelgia blog)",
+     "url": "https://talentelgia.com/blog/?p=1543",
+     "kind": "Agency blog (India-based)",
+     "notes": "Not fetched. Misspelled 'quatar' slug, which suggests weak competition."
+    },
+    {
+     "title": "AlSharq Technology (Sortlist)",
+     "url": "https://www.sortlist.fr/agency/alsharq-technology",
+     "kind": "Marketplace profile",
+     "notes": "Profile of a Qatar firm with no client or project detail."
+    }
+   ],
+   "whatWins": "Long-form country landing pages from foreign agencies (mostly India-based) plus directories. The winners stack keyword H2s, a process, a tech stack, testimonials and 8 to 16 FAQs. None names NAPS/QPay, the PDPPL, Law 16 of 2010, .qa rules or withholding tax; few show prices; none has a real Arabic version. Organic ranking here does not seem to need a Qatar address: Apptunix ranks with none. Our search tool is US-based, so Google.qa may differ."
+  },
+  {
+   "query": "web development company in qatar",
+   "results": [
+    {
+     "title": "Top Web Development Company in Qatar (Sapphire Software Solutions)",
+     "url": "https://www.sapphiresolutions.net/top-web-development-company-in-qatar",
+     "kind": "Agency landing page (Ahmedabad HQ; US, Canada, Australia, UK, UAE offices)",
+     "notes": "Lists seven Qatar cities in one line (Doha, Lusail, Mesaieed, Al Wakrah, Al Rayyan, Madinat ash Shamal, Al Khor). 8 FAQs, no prices, no Qatar case study, address or phone, English only. Its Clutch review counts are inconsistent (250 vs 320+)."
+    },
+    {
+     "title": "Top Web Development Companies in Qatar | 2026 (DesignRush)",
+     "url": "https://www.designrush.com/agency/web-development-companies/qa",
+     "kind": "Directory",
+     "notes": "27 agencies; rankings updated 27 Oct 2026; default sort is 'Sponsored'. All list Doha or Lusail."
+    },
+    {
+     "title": "Top Web Development Companies in Qatar (Clutch)",
+     "url": "https://clutch.co/qa/web-developers",
+     "kind": "Directory",
+     "notes": "Same list as above."
+    },
+    {
+     "title": "Web Development Company in Qatar (Apptunix)",
+     "url": "https://www.apptunix.com/web-development-company-qatar/",
+     "kind": "Agency landing page",
+     "notes": "Same page as above."
+    },
+    {
+     "title": "Web Design Company in Qatar (Feedbax profile of Carmatec Qatar)",
+     "url": "https://feedbax.ai/profile/web-design-company-in-qatar-carmatec-qatar",
+     "kind": "Directory profile",
+     "notes": "Not fetched. Carmatec is India-headquartered with a Qatar subdomain."
+    }
+   ],
+   "whatWins": "The same pattern at a higher CPC: directories and India-based landing pages that list Qatar cities in a single line. Directories reward a stated Qatar location: every Clutch and DesignRush entry shows one, even firms with little staff there."
+  },
+  {
+   "query": "web design company doha",
+   "results": [
+    {
+     "title": "Best Web Design Company in Qatar - Doha (AppSierra)",
+     "url": "https://appsierra.com/blog/web-design-company-in-qatar",
+     "kind": "Agency blog post",
+     "notes": "Dated 14 May 2024. Publishes QR price bands; office location not stated."
+    },
+    {
+     "title": "beON Qatar (DesignRush)",
+     "url": "https://www.designrush.com/agency/profile/beon-qatar",
+     "kind": "Directory profile",
+     "notes": "Founding year conflicts (2018 vs 2010); about $25 an hour."
+    },
+    {
+     "title": "Eleven Doha Web Design and UX Agencies Building for Mobile-First Qatar in 2026 (Web Tonic)",
+     "url": "https://www.webtonic.io/blog/best-web-design-ui-ux-agencies-doha",
+     "kind": "Listicle by a competing agency",
+     "notes": "Published 25 Sep 2026, updated 9 Oct 2026; ranks itself first. Advises Doha buyers to check RTL design vs translation, itemised quotes, ownership of domain, hosting and files, and a local team for workshops. Only one of 11 agencies publishes a price."
+    },
+    {
+     "title": "Orange Web Design Qatar (GoodFirms)",
+     "url": "https://www.goodfirms.co/company/orange-web-design-qatar",
+     "kind": "Directory profile",
+     "notes": "Per snippet: Qatar team, offshore development, 600+ websites since 2002 (self-reported)."
+    },
+    {
+     "title": "Carmatec Qatar (GoodFirms)",
+     "url": "https://www.goodfirms.co/company/carmatec-qatar",
+     "kind": "Directory profile",
+     "notes": "'Smart Web packages' with no prices shown."
+    },
+    {
+     "title": "Sitemap Web Design & Web Hosting (SoftwareSuggest)",
+     "url": "https://www.softwaresuggest.com/services/sitemap-web-design-web-hosting",
+     "kind": "Directory profile",
+     "notes": "Doha HQ since 2011."
+    },
+    {
+     "title": "Website Designer Doha (university job board)",
+     "url": "https://jobboerse.aau.at/company/website-designer-doha/",
+     "kind": "Parasite page on a job board",
+     "notes": "Generic marketing copy. That spam ranks shows how thin this SERP is."
+    }
+   ],
+   "whatWins": "Directories, listicles and profiles of agencies with Doha addresses. Local signals dominate: Doha addresses, +974 numbers, Google review counts. Our tool cannot show a map pack, but this is local-intent phrasing, and Google Business Profile rules make a remote team ineligible for the pack. Realistic targets are the organic listicles and directories, listed honestly as an India-based team serving Qatar."
+  },
+  {
+   "query": "website design qatar",
+   "results": [
+    {
+     "title": "Website design and development in Qatar (Liana Technologies)",
+     "url": "https://lianatech.com/website-development-in-qatar.html",
+     "kind": "Software vendor landing page",
+     "notes": "See above."
+    },
+    {
+     "title": "Web Design & Web Development In Qatar (Creative 4 All)",
+     "url": "https://qatar.creative4all.com/services/web-design-and-web-development-in-qatar/",
+     "kind": "Agency country subdomain (Beirut HQ)",
+     "notes": "Has an Arabic switcher and a 6-step process. No FAQs, prices or Qatar address; only a +961 regional phone. Claims 'Regional Reach' and 'Local Support'. Blog posts are generic (2023 to 2024)."
+    },
+    {
+     "title": "Web Design in Qatar: A Gateway to Digital Excellence (TechBullion)",
+     "url": "https://techbullion.com/web-design-in-qatar-a-gateway-to-digital-excellence/",
+     "kind": "Business news, sponsored-style article",
+     "notes": "Context on national vision and smartphone use."
+    },
+    {
+     "title": "web designer in qatar al wakrah (Qureos)",
+     "url": "https://app.qureos.com/hire/web-designer-in-qatar-al wakrah",
+     "kind": "Freelancer hiring marketplace",
+     "notes": "City-modifier template pages."
+    },
+    {
+     "title": "Carmatec Qatar",
+     "url": "https://qatar.carmatec.com/?p=5730",
+     "kind": "Agency country subdomain (India HQ)",
+     "notes": "Claims 13+ years with large Qatari companies (self-reported)."
+    },
+    {
+     "title": "10 Features Every Business Website in Qatar Must Have in 2026 (Redberries)",
+     "url": "https://redberries.ae/10-features-every-business-website-in-qatar-must-have-in-2026/",
+     "kind": "Dubai agency blog",
+     "notes": "Generic features (mobile-first, speed, SEO, bilingual RTL, WhatsApp). No NAPS/QPay, PDPPL, .qa or hosting."
+    },
+    {
+     "title": "web design and development company in qatar (PerfectionGeeks dynamic page)",
+     "url": "https://www.perfectiongeeks.com/dynamic-pages/web-design-and-development-company-in-qatar",
+     "kind": "Programmatic agency page",
+     "notes": "A second, templated path for the same location page."
+    }
+   ],
+   "whatWins": "Feature and 'must have' articles rank beside agency pages even when generic. A page with real Qatar specifics (payments, privacy law, e-commerce law, Arabic rules, domains, tax, hosting) would be more useful than anything ranking."
+  },
+  {
+   "query": "web design company Lusail Qatar",
+   "results": [
+    {
+     "title": "Artisans Digital - Web Design Company in Qatar (Leadstal)",
+     "url": "https://www.leadstal.com/sb/artisans-digital-web-design-company-in-qatar",
+     "kind": "Directory",
+     "notes": "Marina Twin Tower B, Lusail; +974 number. Opening hours conflict across listings."
+    },
+    {
+     "title": "Top 100 Full-Service Digital Agencies in Qatar (The Manifest)",
+     "url": "https://themanifest.com/qa/digital/agencies",
+     "kind": "Directory",
+     "notes": "Includes M&M Marketing Agency and Q-Marketer in Lusail."
+    },
+    {
+     "title": "Design companies in Qatar (TechBehemoths)",
+     "url": "https://techbehemoths.com/companies/design/qatar",
+     "kind": "Directory",
+     "notes": "Not fetched."
+    },
+    {
+     "title": "Web Development & Designing Services in Qatar (Qatar Living)",
+     "url": "https://www.qatarliving.com/en/services/search/category/tech-services-670/web-development-and-designing-677",
+     "kind": "Local classifieds and services directory",
+     "notes": "Returned 404 to our fetcher. Snippets show a pricing and buyer guide."
+    }
+   ],
+   "whatWins": "Only directories and agency profiles with a Lusail address; no Lusail landing pages. Tiny demand, so a section inside the Qatar page is enough."
+  },
+  {
+   "query": "website development Al Wakrah Qatar",
+   "results": [
+    {
+     "title": "web developer in qatar al wakrah (Qureos)",
+     "url": "https://app.qureos.com/hire/web-developer-in-qatar-al wakrah",
+     "kind": "Freelancer marketplace",
+     "notes": "Template pages per job title and city."
+    },
+    {
+     "title": "Top Web Development Firms in Qatar (Sortlist)",
+     "url": "https://www.sortlist.com/web-development/qatar-qa",
+     "kind": "Marketplace",
+     "notes": "Per snippet, includes a review from an Al Wakrah company about making its site mobile-friendly."
+    },
+    {
+     "title": "website development company qatar (IRPR Agency)",
+     "url": "https://irpr.agency/website-development-company-qatar",
+     "kind": "Agency page",
+     "notes": "404 on fetch; snippet mentions Al Wakrah."
+    }
+   ],
+   "whatWins": "No agency targets Al Wakrah; national pages mention it in passing. Cover it in a sentence or FAQ."
+  },
+  {
+   "query": "web design agency near me Doha (and Arabic: \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0642\u0637\u0631 \u0634\u0631\u0643\u0629)",
+   "results": [
+    {
+     "title": "Sitemap Web Design Company & Hosting Qatar Reviews (Trustpilot)",
+     "url": "https://uk.trustpilot.com/review/sitemap.qa",
+     "kind": "Review platform",
+     "notes": "4.1 from 5 reviews."
+    },
+    {
+     "title": "Award-Winning Web Design & Development Company in Qatar (Sitemap)",
+     "url": "https://sitemap.qa/",
+     "kind": "Local agency homepage (example of a local winner)",
+     "notes": "Office 32, Al Mana Twin Towers, Al Sadd, Doha; two +974 numbers; badge for 93 Google reviews; about 28 Qatar case studies with live links (KIA, BYD, Nakilat); 6-phase process; 7 FAQs; web design 'starting at just QAR 1500'; hosting bundled; WhatsApp. No Arabic switcher."
+    },
+    {
+     "title": "Web development agencies in Doha (GoodFirms)",
+     "url": "https://www.goodfirms.co/companies/web-development-agency/doha",
+     "kind": "Directory",
+     "notes": "City-filtered directory."
+    },
+    {
+     "title": "\u0648\u0638\u064a\u0641\u0629 \u062a\u0635\u0645\u064a\u0645 \u0627\u0644\u0645\u0648\u0642\u0639 \u0641\u064a \u0642\u0637\u0631 (Naukrigulf Arabic)",
+     "url": "https://arabic.naukrigulf.com/website-design-jobs-in-qatar",
+     "kind": "Job board",
+     "notes": "The Arabic query returns job boards first."
+    },
+    {
+     "title": "\u062e\u062f\u0645\u0627\u062a \u062a\u0637\u0648\u064a\u0631 \u0648\u062a\u0635\u0645\u064a\u0645 \u0627\u0644\u0645\u0648\u0627\u0642\u0639 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629 \u0641\u064a \u0642\u0637\u0631 (Qatar Living Arabic)",
+     "url": "https://www.qatarliving.com/ar/services/search/category/tech-services-670/web-development-and-designing-677",
+     "kind": "Local services directory",
+     "notes": "404 to our fetcher. Snippet mentions basic packages from about QAR 1,800 and advises checking for a trade licence and live local examples."
+    }
+   ],
+   "whatWins": "'Near me' phrasing returns review platforms and agencies with Doha addresses and review counts: local proof wins, and a remote team cannot honestly compete for it. Arabic results are job boards and Qatar Living, with no strong Arabic agency page. An Arabic version is low priority for traffic but useful as proof of RTL quality."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "Payments: NAPS and QPay",
+   "fact": "NAPS is Qatar's national network for ATM and point-of-sale card transactions. QPay is the e-commerce gateway for paying by card online. In April 2025 Qatar Central Bank (QCB) made Sadad Payment Solutions the first fintech to connect directly to both, which QCB said would lower costs for merchants and fintechs.",
+   "sourceUrl": "https://qna.org.qa/en/News-Area/News/2025-4/14/qatar-central-bank-enables-first-fintech-direct-integration-with-naps-qpay",
+   "sourceDate": "Published 14 Apr 2025 (year from URL); read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: QPay checkout flow",
+   "fact": "Tap Payments' developer docs call NAPS/QPay a local option, usually debit cards, that works in QAR only. The shopper types card details and a one-time code on the QPay page, and that page must open as a full browser redirect, not inside an iframe. Checkout and booking flows need a clean hand-off and a return page.",
+   "sourceUrl": "https://developers.tap.company/docs/qpay",
+   "sourceDate": "Undated docs; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: local debit card use",
+   "fact": "Gulf Times (11 Jul 2023) reported figures from QCB's 13th Financial Stability Review: NAPS processed 148 million debit card transactions worth QR92.1 billion in 2021 (up 23%), and QPay e-commerce transactions grew 53% that year. The data is old, but it shows a Qatar checkout should take local debit cards, not only Visa and Mastercard.",
+   "sourceUrl": "https://www.gulf-times.com/article/664317/business/naps-processes-148mn-debit-card-transactions-worth-qr921bn-in-2021-qcb",
+   "sourceDate": "Published 11 Jul 2023; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: Himyan national card",
+   "fact": "QCB launched Himyan on 31 Mar 2024. It is the first national card under a Qatari brand, and QCB owns that brand. It works at points of sale and ATMs across Qatar and on local online shops through the QPAY portal; transactions run over NAPS.",
+   "sourceUrl": "https://gulf-times.com/article/679818/qatar/qcb-launches-himyan-debit-card-sunday",
+   "sourceDate": "Published 30 Mar 2024; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Apple Pay and Google Wallet",
+   "fact": "Apple Pay launched in Qatar around 17 Aug 2021 with QNB and Dukhan Bank (MacRumors). In June 2025 QCB added Apple Pay for Himyan cardholders, covering contactless, in-app and web payments. Google Wallet launched on 23 Aug 2022 with Dukhan Bank, QIB, QIIB, QNB and Commercial Bank (Google blog).",
+   "sourceUrl": "https://www.gulf-times.com/article/706709/business/qcb-brings-apple-pay-to-its-himyan-cardholders",
+   "sourceDate": "Published 29 Jun 2025; MacRumors 17 Aug 2021; Google blog 23 Aug 2022; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Fawran instant transfers",
+   "fact": "QCB's Fawran instant payment service launched on 7 Mar 2024. It moves money between bank accounts in Qatar 24/7 using a mobile number or alias instead of an IBAN, and QCB caps it at QR 50,000 per transaction. QNA describes transfers within the country, so it suits local deposits or bookings, not paying a provider abroad.",
+   "sourceUrl": "https://www.qna.org.qa/en/News-Area/News/2024-03/07/0036-qcb-launches-'fawran'-instant-payment-service",
+   "sourceDate": "Published 7 Mar 2024; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: QCB-licensed gateway (Dibsy)",
+   "fact": "QCB licensed Paywise (Dibsy) for digital payment services in June 2023, when it supervised nine fintechs. Dibsy's own site says it is licensed by QCB. It lists Visa, Mastercard, Amex, NAPS, Apple Pay, Google Pay, and payment links that can be shared on WhatsApp.",
+   "sourceUrl": "https://thepeninsulaqatar.com/article/05/06/2023/qcb-grants-paywise-license",
+   "sourceDate": "Published 5 Jun 2023; dibsy.one read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: QCB-licensed gateway (Sadad)",
+   "fact": "Sadad says it is licensed by QCB, connected directly to NAPS QPay, and a principal member of Visa and Mastercard. It offers a hosted payment page, an embedded checkout, a direct API, a Shopify gateway and payment links. Its site does not mention Apple Pay or Google Pay for online checkout.",
+   "sourceUrl": "https://sadad.qa/en",
+   "sourceDate": "Read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: QCB-licensed gateway (SkipCash)",
+   "fact": "The Peninsula calls SkipCash and Sadad Qatar-based payment service providers licensed by QCB. Both signed MoUs with Dukhan Bank at Web Summit Qatar 2026 covering merchant acquiring and SME banking. SkipCash's own site did not render for us, so its product list is unverified.",
+   "sourceUrl": "https://thepeninsulaqatar.com/article/04/02/2026/dukhan-bank-signs-mou-with-sadad-and-skip-cash",
+   "sourceDate": "Published 4 Feb 2026; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: PDPPL scope and notice",
+   "fact": "Law No. 13 of 2016 on personal data protection covers personal data processed electronically. Processing needs consent or a listed lawful purpose. Before processing, the controller must tell people who it is, why the data is processed, what processing happens and who the data is disclosed to. Every enquiry, booking or admissions form needs a linked privacy notice.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/index.html?t=law&c=QA",
+   "sourceDate": "Guide last modified 17 Jan 2024; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: regulator name",
+   "fact": "Baker McKenzie (15 Apr 2025) names the National Data Privacy Office (NDPO), part of the National Cyber Security Agency (NCSA), as the body enforcing the PDPPL. DLA Piper names the NCSA's National Cyber Governance and Assurance Affairs instead. NCSA's own PDPPL page (ncsa.gov.qa/en/pages/personal-data-privacy-personal-data-privacy-protection-law) renders client-side and could not be read. The safe wording in copy is 'Qatar's National Cyber Security Agency'.",
+   "sourceUrl": "https://connectontech.bakermckenzie.com/data-protection-enforcement-update-qatar/",
+   "sourceDate": "Published 15 Apr 2025; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: marketing consent",
+   "fact": "The PDPPL guidelines require explicit, unambiguous consent for direct marketing, given through a clear affirmative action and easy to withdraw. Pre-ticked boxes and implied consent may not count. DLA Piper adds that each message must identify the sender and offer a simple opt-out. Newsletter, SMS and WhatsApp opt-ins should be unticked and separate from the enquiry submit.",
+   "sourceUrl": "https://www.clydeco.com/en/insights/2021/03/new-regulatory-guidelines-on-the-qatar-persona-1",
+   "sourceDate": "Published 15 Mar 2021; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: children's data",
+   "fact": "Websites aimed at children must post a notice on how children's data is used and disclosed, and get parental approval before processing it (DLA Piper). Clyde & Co reports that the guidelines class children's data as special-nature data needing regulator authorisation. This matters for school, college and academy sites.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/index.html?t=law&c=QA",
+   "sourceDate": "Last modified 17 Jan 2024; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: breaches, requests and records",
+   "fact": "Clyde & Co's summary of the guidelines: tell the regulator and the people affected about a breach within 72 hours; answer requests to withdraw consent, correct or erase data within 30 days; keep a record of processing; run a privacy impact assessment before new processing (skipping it can cost QAR 1,000,000). Total fines can reach QAR 5,000,000.",
+   "sourceUrl": "https://www.clydeco.com/en/insights/2021/03/new-regulatory-guidelines-on-the-qatar-persona-1",
+   "sourceDate": "Published 15 Mar 2021; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: enforcement record",
+   "fact": "NDPO decisions so far include an ICT provider (Dec 2024), an e-commerce company after a data breach (Mar 2025), and a contracting company (Apr 2025, given 60 days to tighten controls). The failures covered consent, safeguards, data accuracy and oversight of third-party processors.",
+   "sourceUrl": "https://connectontech.bakermckenzie.com/data-protection-enforcement-update-qatar/",
+   "sourceDate": "Published 15 Apr 2025; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: hosting abroad",
+   "fact": "DLA Piper says transfers out of Qatar need a lawful purpose, and that controllers should not restrict cross-border flows unless the processing breaks the law or seriously harms the person. The sources we read set no general rule that an ordinary business website must be hosted in Qatar. Sector regulators (banking, health, government) may differ.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/index.html?t=law&c=QA",
+   "sourceDate": "Last modified 17 Jan 2024; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: QFC firms",
+   "fact": "Firms in the Qatar Financial Centre follow separate QFC Data Protection Regulations (Regulation No. 6 of 2005 and its Rules, updated 6 Dec 2023), run by the QFC Authority's Data Protection Office. They must report breaches within 72 hours where possible. Secondary sources say the national PDPPL excludes the QFC.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/index.html?t=law&c=QA2",
+   "sourceDate": "Last modified 17 Jan 2024; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "E-commerce law: identify the business",
+   "fact": "Under Art. 51 of Law No. 16 of 2010 on Electronic Commerce and Transactions, a provider must keep certain details 'easily, directly and continuously accessible': its name, address, contact details including email, commercial register details, and any licensing authority. Art. 52 adds the professional body and title for regulated professions.",
+   "sourceUrl": "https://www.wipo.int/wipolex/en/text/236945",
+   "sourceDate": "Unofficial English translation (the Arabic text is definitive); read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-commerce law: before and after the order",
+   "fact": "Art. 55: before an order, state the contract terms clearly, including main features, price and whether tax and delivery are included, payment and delivery arrangements, offer validity and any right to cancel. Art. 56: let users correct input errors, and acknowledge orders without undue delay. Art. 57: unless agreed otherwise, a consumer may cancel within 3 days. Art. 58: if delivery is more than 30 days late, the consumer may terminate and get a refund. UNESCWA's 2023 profile confirms Arts. 55 and 57.",
+   "sourceUrl": "https://www.wipo.int/wipolex/en/text/236945",
+   "sourceDate": "Unofficial translation; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-commerce law: marketing messages and penalties",
+   "fact": "Art. 53: commercial communications must be clearly identifiable and name the sender, and promotions must not mislead. Art. 54: unsolicited commercial messages need the consumer's explicit consent and an opt-out. Art. 59: say why personal data is collected, and keep it reasonably secure. Breaking Arts. 51 to 55 or 59 can bring up to 2 years in prison and/or a fine of up to QAR 300,000 (Art. 67).",
+   "sourceUrl": "https://www.wipo.int/wipolex/en/text/236945",
+   "sourceDate": "Unofficial translation; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-commerce guidelines (MOTC)",
+   "fact": "MOTC's 2018/2019 e-commerce terms and conditions guideline recommends:\n- an 'about us' or 'contact' page linked from every page, giving company name, register number, address and licence;\n- prices in QAR, with the final price including charges shown before the order;\n- a list of accepted payment methods, such as cards, debit, online transfer and cash on delivery;\n- a cookie table in the privacy policy, for example Google Analytics _ga.\nIt also says physical-shop discount rules (Trading Regulation Law 2006 art. 132 onward, Ministerial Order 5 of 1984) do not apply online, where Art. 53 governs.",
+   "sourceUrl": "https://ecommerce.gov.qa/wp-content/uploads/2019/07/5.-eCommerce-Guidlines-Terms-Conditions.pdf",
+   "sourceDate": "Guideline dated 2018/2019 (PDF created 2 Jun 2019); read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Consumer Protection Law",
+   "fact": "Law No. 8 of 2008 on Consumer Protection sets supplier duties in Arts. 5 to 17, including labelling goods with accurate price and specifications. Under Art. 5, a supplier must take back defective or non-compliant goods and refund, replace or repair them free of charge (per UNESCWA's 2023 Qatar profile).",
+   "sourceUrl": "https://unescwa.org/sites/default/files/inline-files/ABLF-2023-consumer-CP-Qatar-english.pdf",
+   "sourceDate": "Published 2023; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Arabic: consumer-facing information",
+   "fact": "The Ministry of Economy and Commerce's Circular No. 5 of 2016 made Arabic the main language for invoices, service lists, product information, prices, labels, adverts and warranty statements, with another language allowed alongside. It cites Arts. 7, 8, 11 and 17 of Law No. 8 of 2008, and compliance was due by 31 Mar 2017. Websites are not named, so for consumer sites the safe reading is Arabic prices, terms and product details. We could not confirm the circular is still enforced.",
+   "sourceUrl": "https://www.gulf-times.com/story/516916/mec-makes-arabic-mandatory-for-businesses",
+   "sourceDate": "Published 10 Oct 2016; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Arabic: Law No. 7 of 2019",
+   "fact": "Law No. 7 of 2019 on protecting the Arabic language was issued in January 2019. A Shura Council note (15 Nov 2021) says it requires ministries, government agencies, and educational and public bodies to use Arabic in decisions, contracts, official documents, publications, and visual, audio or printed adverts. Schools, colleges and government suppliers should plan Arabic-first or fully bilingual sites. The QR50,000 fine figure appears only in secondary sources.",
+   "sourceUrl": "https://shura.qa/en/Pages/MediaCenter/News/15112021",
+   "sourceDate": "Published 15 Nov 2021; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Tax: no VAT in force",
+   "fact": "Qatar has no VAT or sales tax in force. PwC expects a 5% VAT under the GCC framework, with no date set. The General Tax Authority's site lists income, capital gains, withholding, excise and global minimum tax, but not VAT. Excise tax (since 1 Jan 2019) covers tobacco, energy drinks, carbonated drinks and special-purpose goods. Qatar price displays need no VAT line.",
+   "sourceUrl": "https://taxsummaries.pwc.com/qatar/corporate/other-taxes",
+   "sourceDate": "Last reviewed 17 Sep 2026; gta.gov.qa read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Tax: e-invoicing law pending",
+   "fact": "On 6 May 2026, Qatar's Council of Ministers approved a draft e-invoicing law and its implementing regulations, prepared by the Ministry of Finance with the General Tax Authority. It still needs the Shura Council and the Amir. A phased start on 1 Jan 2027, beginning with large businesses, is an industry expectation, not an official date. KPMG (20 May 2026) says scope and timeline details are still to come.",
+   "sourceUrl": "https://www.ey.com/en_gl/technical/tax-alerts/qatar-approves-draft-e-invoicing-law-and-implementing-regulations",
+   "sourceDate": "Published 7 May 2026; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Tax: withholding on payments to non-residents",
+   "fact": "Qatar applies 5% withholding tax to service fees paid to non-residents with no Qatari permanent establishment. This includes services performed outside Qatar when they are used or benefited in Qatar. The payer remits by the 16th of the next month. Treaty relief is normally pay-and-reclaim; since 16 Mar 2026, approved 'Trusted Entity' payers can apply it at source. A Qatari client paying a Calicut team may need to withhold.",
+   "sourceUrl": "https://taxsummaries.pwc.com/qatar/corporate/withholding-taxes",
+   "sourceDate": "Last reviewed 17 Sep 2026; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": ".qa domains: eligibility and registrars",
+   "fact": "CRA's registrant page sets these rules:\n- .qa: open to anyone, through a CRA-accredited registrar;\n- .com.qa: companies and businesses registered in Qatar;\n- .net.qa: ICT firms registered in Qatar;\n- .name.qa: citizens or residents of Qatar;\n- .gov.qa, .mil.qa, .edu.qa and .sch.qa: restricted to government, education, school and official bodies, handled by CRA.\nCRA also promotes the Arabic .\u0642\u0637\u0631. Its accredited registrar list has nine names, including Q Host, Ooredoo and Sadad Payment Solutions. A 2021 notice (AGIP, 29 Sep 2021) required company-related .qa names to move to .com.qa by 19 Oct 2021. That conflicts with today's 'open for all' wording, so check with the registrar.",
+   "sourceUrl": "https://www.cra.gov.qa/en/Services/Domains/Registrants",
+   "sourceDate": "Read 27 Oct 2026; registrar list at cra.gov.qa/en/Services/Domains/Accredited-Registrars; AGIP notice 29 Sep 2021",
+   "confidence": "high"
+  },
+  {
+   "topic": "Hosting: in-country options",
+   "fact": "Microsoft Azure's Qatar Central region is in Doha, with 3 availability zones. Google Cloud's me-central1 region is in Doha. AWS lists no Qatar region; its nearest are Bahrain (me-south-1) and the UAE (me-central-1). Local host QHost advertises shared hosting on servers in Doha.",
+   "sourceUrl": "https://learn.microsoft.com/en-us/azure/reliability/regions-list",
+   "sourceDate": "Page updated 27 Oct 2026; Google Cloud regions doc and AWS regions doc read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Digital usage",
+   "fact": "DataReportal Digital 2026 Qatar (data to Oct 2025): 3.13 million people; 3.10 million internet users (99%); 2.95 million social media identities (94.3%); 4.75 million mobile connections (152% of the population). Ad reach: Facebook 2.40 million, YouTube 2.31 million, LinkedIn 1.80 million members, Instagram 1.70 million, Snapchat 1.24 million, X 650 thousand, TikTok 2.95 million adults. Ad reach does not equal unique users.",
+   "sourceUrl": "https://datareportal.com/reports/digital-2026-qatar",
+   "sourceDate": "Published 8 Nov 2025; read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Time zone",
+   "fact": "Qatar uses Arabia Standard Time (UTC+3) and has no daylight saving. India is UTC+5:30, so Calicut is 2 hours 30 minutes ahead of Doha all year: a 9:00 Doha meeting is 11:30 in Calicut.",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Arabia_Standard_Time",
+   "sourceDate": "Read 27 Oct 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Audience: Indian community",
+   "fact": "At his farewell in July 2026, India's outgoing ambassador put the Indian community in Qatar at more than 830,000. We found no figure for Keralites.",
+   "sourceUrl": "https://www.thepeninsulaqatar.com/article/23/07/2026/indian-community-bids-emotional-farewell-to-ambassador-vipul",
+   "sourceDate": "Published 23 Jul 2026; read 27 Oct 2026",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Content: photos of people and homes",
+   "fact": "MOTC's e-commerce guideline warns that publishing news, pictures or video about people's private or family life can be punished under Cybercrime Prevention Law No. 14 of 2014 and the data protection law, even when accurate. Project galleries for fit-out and construction firms should use consent-cleared photos of people and private homes.",
+   "sourceUrl": "https://ecommerce.gov.qa/wp-content/uploads/2019/07/5.-eCommerce-Guidlines-Terms-Conditions.pdf",
+   "sourceDate": "Guideline 2018/2019; read 27 Oct 2026",
+   "confidence": "medium"
+  }
+ ],
+ "uniqueAngles": [
+  "Say where we are, plainly: a Calicut team that builds for Qatar remotely, with no Doha office, no +974 number and no Qatari licence. Ranking pages blur this. Apptunix offers a 'Qatar-Based Project Consultant' but lists offices only in Dubai, New York, London and Punjab. Creative 4 All promises 'Local Support' from Beirut. Stating it up front sets us apart.",
+  "A Qatar build checklist that no ranking page covers:\n- NAPS/QPay debit checkout, with its full-page redirect, through a QCB-licensed gateway such as Sadad, Dibsy or SkipCash, plus Apple Pay and Google Pay;\n- PDPPL privacy notices and unticked marketing consent;\n- the Law 16 of 2010 Art. 51 'who we are' block with the client's CR number;\n- Art. 55 price and delivery clarity;\n- 3-day cancellation and 30-day delivery terms.\nApptunix, Liana, Creative 4 All, Sapphire and Redberries name none of these.",
+  "Arabic built in, not translated afterwards: RTL layouts, Arabic type and mirrored navigation from the first draft. Web Tonic tells Doha buyers to check exactly this, whether pages are 'designed right to left or simply translated'. The Riyadh and Jeddah concept builds show the RTL work. Claim Arabic copywriting only if a native writer is actually in the loop.",
+  "Live concept builds anyone can open on a phone or desktop, starting with the Doha contracting and fit-out concept (c09). Each one is labelled 'Concept build by Marketlube. Not a real company.' Local winners show client logos; this page shows working sites and says exactly what they are.",
+  "Prices in the open. Most ranking pages are quote-only (Apptunix, Liana, Creative 4 All, Vibes). Sitemap shows 'from QAR 1500', and Expert Website Design Qatar shows QAR 5,000 and 8,000 packages. Marketlube's own indicative QAR ranges, with what each includes, would answer 'website cost in Qatar', which returned nothing useful in our search. Use only real Marketlube prices.",
+  "Tax handled honestly. A Qatari client paying a non-resident team may need to withhold 5% (PwC). Saying who bears that, and supplying the papers the client's accountant asks for (for example an Indian tax residency certificate for treaty claims, if the founder confirms), is practical. No competitor page mentions it.",
+  "Working hours that line up. Calicut is 2 hours 30 minutes ahead of Doha all year, with no daylight saving shifts, so a 9:00 Doha call is 11:30 in Calicut. Promise only the call windows the team will keep.",
+  "Malayalam and English for Kerala-origin owners. India's ambassador put the Indian community in Qatar above 830,000 (July 2026). A Calicut team can brief, review and support in Malayalam, which no Doha agency page offers. Confirm who covers it before claiming it.",
+  "The client owns everything by default. Register the .qa or .com.qa in the client's own name through a CRA-accredited registrar (a .com.qa needs the client's Qatar CR anyway), and keep hosting, analytics and code in the client's accounts. Web Tonic lists clear ownership of domain, hosting and design files as a check Doha buyers make.",
+  "Say plainly where each site is hosted. Azure (Qatar Central) and Google Cloud (me-central1) both have Doha regions for clients who want in-country hosting. A fast static site can run on a global CDN instead. AWS has no Qatar region. State which option each project uses.",
+  "Show the remote workshops openly. Web Tonic says Doha buyers want a team that can attend workshops, so show how the remote version runs: video discovery call, a shared design or staging link tested on the client's own phone, written sign-offs, WhatsApp updates. List only steps the team actually runs.",
+  "One honest page for Doha, Lusail and Al Wakrah. The same national rules apply across Qatar, so the city sections can stay short and practical: site photos through the client's own team, delivery and service areas, Arabic signage for physical branches. No name-swapped pages."
+ ],
+ "pricingSignals": [
+  {
+   "fact": "Sitemap (Doha, Al Sadd): its FAQ says web design starts 'at just QAR 1500'. Hosting, domains and email are sold alongside.",
+   "sourceUrl": "https://sitemap.qa/"
+  },
+  {
+   "fact": "Unitech (Doha) Startup package, QAR 3,000: mobile-responsive corporate site up to 10 pages, one year of a .qa, .com.qa, .net.qa or .com domain, basic hosting, and email for 10 users (WHTop listing added 28 Jun 2025).",
+   "sourceUrl": "https://www.whtop.com/plans/unitech.qa/129946"
+  },
+  {
+   "fact": "Unitech's other web design plans per WHTop listing titles: Small Business QAR 5,000; eCommerce Website QAR 10,000.",
+   "sourceUrl": "https://www.whtop.com/plans/unitech.qa/129948"
+  },
+  {
+   "fact": "Expert Website Design Qatar, per Web Tonic's Doha roundup (25 Sep 2026, updated 9 Oct 2026): basic package from QAR 5,000 (about USD 1,375), delivered in one week; premium QAR 8,000 (about USD 2,200). It was the only one of 11 agencies there with a public price.",
+   "sourceUrl": "https://www.webtonic.io/blog/best-web-design-ui-ux-agencies-doha"
+  },
+  {
+   "fact": "AppSierra blog (14 May 2024): basic corporate site QR 5,000 to 12,000; medium QR 9,000 to 25,000; large QR 25,000 and up; e-commerce QR 10,000 to 35,000.",
+   "sourceUrl": "https://www.appsierra.com/blog/web-design-company-in-qatar"
+  },
+  {
+   "fact": "Qatar Living services guide, seen only in search snippets (the page returned 404 to our fetcher): simple brochure site about QAR 3,000 to 6,000; e-commerce from about QAR 10,000 to 15,000; custom platforms above QAR 30,000. The Arabic page mentions basic packages from about QAR 1,800. Low confidence.",
+   "sourceUrl": "https://www.qatarliving.com/en/services/search/category/tech-services-670/web-development-and-designing-677"
+  },
+  {
+   "fact": "Clutch Qatar web developers (50 firms): hourly rates mostly from under $25 to $99, several at $100 to $149, one at $300+. Minimum projects run from $1,000+ to $250,000+.",
+   "sourceUrl": "https://clutch.co/qa/web-developers"
+  },
+  {
+   "fact": "DesignRush Qatar (27 agencies, updated 27 Oct 2026): average hourly rates from $10 to $275; minimum budgets from under $1,000 up to $25,000 to $50,000.",
+   "sourceUrl": "https://www.designrush.com/agency/web-development-companies/qa"
+  },
+  {
+   "fact": "QHost (Doha): .qa domain QAR 59 a year, .com QAR 57.5; hosting plans QAR 29, 59 and 89 a month on servers in Doha; annual plans include a free .qa.",
+   "sourceUrl": "https://qhost.qa/"
+  },
+  {
+   "fact": "Unitech per WHTop: .qa domain QAR 60 a year, .com QAR 65.63; basic shared hosting QAR 200 a year, premium QAR 450.",
+   "sourceUrl": "https://www.whtop.com/plans/unitech.qa/129928"
+  },
+  {
+   "fact": "PerfectionGeeks (India-based; its Qatar URL now serves a Delhi page) publishes indicative USD ranges: business website $2,000 to $8,000 (3 to 6 weeks); custom marketing site $3,000 to $12,000; custom e-commerce $8,000 to $30,000+.",
+   "sourceUrl": "https://www.perfectiongeeks.com/web-design-and-development-company-in-qatar"
+  },
+  {
+   "fact": "Apptunix's Qatar page publishes no prices. Its lead form offers budget bands from under $10K to $200K+.",
+   "sourceUrl": "https://www.apptunix.com/web-development-company-qatar/"
+  }
+ ],
+ "risks": [
+  "Doorway risk. Google's spam policy (updated 28 Aug 2026) lists 'pages targeted at specific regions or cities that funnel users to one page'. Six country pages on one template with swapped names would match that. The Qatar page needs substance found only here: NAPS/QPay and QCB-licensed gateways, PDPPL and the NDPO, Law 16 of 2010 duties, Arabic rules, .qa vs .com.qa, no VAT but e-invoicing pending, 5% withholding, the Doha cloud regions, and its own concept build (c09).",
+  "No separate Lusail or Al Wakrah pages. Their results are only directories and freelancer pages, which means tiny demand. Keep the city sections short and practical, not paragraphs with the city name swapped in.",
+  "Local signals we cannot honestly use: no Qatar address, no +974 number, no LocalBusiness schema with a Qatar address, and no Google Business Profile in Qatar. Google's rules make virtual offices and rented mailing addresses ineligible. Use Organization or ProfessionalService schema with the Calicut address and areaServed Qatar.",
+  "Directories: do not add a Doha location on Clutch, DesignRush or GoodFirms to get into their Qatar lists. List Calicut, with Qatar as a market served.",
+  "Claims to avoid: 'Qatar-based consultant', 'local support', 'award-winning', 'leading', years spent serving Qatar, Qatari client logos or client counts, and any best, top or #1 wording. Qatar Living's guide (seen in search snippets) treats 'no physical address' as a warning sign, so the honest framing must be visible on the page, not buried.",
+  "Concept builds. Label c09 and the others 'Concept build by Marketlube. Not a real company.' in page copy, alt text and schema (CreativeWork by Marketlube). Never call them clients, never count them as proof, and never give them metrics, testimonials, ratings or results. Check that the fictional Doha brand name and logo do not match a real Qatari company or trademark.",
+  "Legal accuracy. DLA Piper notes Qatar issues no official English translations of its laws, so our English sources are unofficial. Sources also disagree on the regulator's name (NDPO vs NCGAA) and on some details. Frame this section as a build checklist, not legal advice; date-stamp it; link primary sources; recheck before publishing.",
+  "Tax wording. Do not write 'VAT-ready' as if VAT exists, and do not give 1 Jan 2027 as the e-invoicing date. Put withholding as 'your accountant may need to withhold 5%', and get the founder's decision on who bears it before pricing in QAR.",
+  "Payments. Marketlube integrates gateways, but the merchant contracts with a QCB-licensed provider or a bank, which likely needs a Qatar CR and KYC (not verified). Never imply Marketlube processes payments. Bank-run card gateways (QNB, CBQ, Doha Bank) were not verified in this pass, and QNB's QPay page returned 403, so do not name them without checking.",
+  "Arabic. Claim RTL design and build only, unless a native Arabic writer really reviews the copy. Machine-translated Arabic would undercut the Arabic-first expectations of MEC Circular 5 of 2016 and Law 7 of 2019.",
+  "Hosting. Say 'hosted in Qatar' only if the project actually runs on Azure Qatar Central or Google Cloud me-central1. AWS has no Qatar region.",
+  "Images. Use no identifiable people or private homes without consent (Cybercrime Law 14 of 2014 and PDPPL risk, per the MOTC guidance). Generated images for the Doha concept must not pass off real Qatari buildings or landmarks as the fictional brand's work.",
+  "Demand is modest: low to medium, about 1,300 plus 910 a month from an India IP, and Arabic demand in Qatar is small. Our search tool is US-based and shows no map pack, so Google.qa results may differ. Set modest lead expectations and track impressions and queries in Search Console.",
+  "Reversal path. The page is indexable by founder decision, overriding the 'proof before page' gate, SEO-KEYWORDS rule 4 and the IT plan's 'no Gulf country pages without clients'. If after an agreed window it shows thin engagement or Google treats it as low value: set it to noindex, fold its content into a GCC hub with a 301, and log the change in docs/SEO-V2.md.",
+  "Freshness. Payments and tax keep changing (Himyan's spread to Kuwait and Bahrain, the e-invoicing law, the Trusted Entity withholding route since Mar 2026). Review the page every quarter.",
+  "Volatile SERP. Several ranking URLs are dead or retargeted: IRPR returns 404, and PerfectionGeeks' Qatar URL now serves a Delhi page. Do not copy their structure.",
+  "Research gap. The shared web search budget ran out mid-pass, so these were not verified: Qatar's working week, BNPL rules, MOCI licensing for online stores, bank gateway requirements, and current SkipCash features. Do not state any of them on the page without checking first."
+ ]
+}

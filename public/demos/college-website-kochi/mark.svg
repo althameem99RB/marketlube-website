@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ilanchira College mark">
+  <rect width="64" height="64" rx="12" fill="#12352B"/>
+  <path d="M21 12h22l11 11H10Z" fill="#F4EEDF"/>
+  <path d="M14 26h36v19h-4V33a4 4 0 0 0-8 0v12h-2V33a4 4 0 0 0-8 0v12h-2V33a4 4 0 0 0-8 0v12h-4Z" fill="#F4EEDF"/>
+  <rect x="12" y="49" width="40" height="3" rx="1.5" fill="#F4EEDF"/>
+  <rect x="20" y="55" width="24" height="3" rx="1.5" fill="#F4EEDF"/>
+</svg>

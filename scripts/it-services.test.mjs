@@ -120,6 +120,10 @@ const DINAR_ON_LIST_ROWS = {
   "ai-whatsapp": { kwd: 330, omr: 400, bhd: 400 },
   "ai-step": { kwd: 200, omr: 250, bhd: 250 },
   "care-sw": { kwd: 40, omr: 50, bhd: 50 },
+  // the Gulf country web pages (27 Oct 2026): the three web rows, by the same rule
+  "web-site": { kwd: 650, omr: 800, bhd: 800 },
+  "web-nextjs": { kwd: 1250, omr: 1550, bhd: 1500 },
+  "care-web": { kwd: 40, omr: 50, bhd: 50 },
 };
 
 test("prices.ts: the plan's 21 prices, word for word; one Gulf figure in AED, QAR and SAR", () => {
@@ -142,7 +146,7 @@ test("prices.ts: the plan's 21 prices, word for word; one Gulf figure in AED, QA
     assert.equal(p.timeline, timeline, p.id);
     assert.deepEqual(p.extra, extra, p.id);
     assert.equal(p.source, "Marketlube IT price list, 9 Oct 2026 (pricing delegated by the founder, 8 Oct 2026)");
-    // the 21 rows print exactly as before: no proposal field, and dinar figures only on the five the proposal prints
+    // the 21 rows print exactly as before: no proposal field, and dinar figures only on the five the proposal prints and the three web rows (27 Oct 2026)
     assert.deepEqual(p.dinar, DINAR_ON_LIST_ROWS[p.id], `${p.id}: dinar figures`);
     for (const k of ["markets", "listedOn", "page", "includesHosting"]) assert.equal(p[k], undefined, `${p.id}.${k}`);
     for (const s of [p.name, p.scope, p.timeline]) {
@@ -224,8 +228,8 @@ test("DINAR_RULE: every dinar and rial figure is reproduced from its AED figure,
   const rows = P.prices.filter((p) => p.dinar);
   assert.equal(
     rows.length,
-    5 + 7 + 7 + 10,
-    "the five list rows the proposal prints, the seven dental rows, the seven pet care rows and the ten construction rows",
+    5 + 3 + 7 + 7 + 10,
+    "the five list rows the proposal prints, the three web rows of the Gulf country pages (27 Oct 2026), the seven dental rows, the seven pet care rows and the ten construction rows",
   );
   for (const p of rows) {
     const usd = p.from.aed / AED_PER_USD;
@@ -307,7 +311,7 @@ test("price.ts: seven markets in the proposals' house style (dental build manife
   assert.equal(F.figureIn("dental-core", "SAR"), 5000);
   assert.equal(F.figureIn("dental-core", "KWD"), 400);
   assert.equal(F.figureIn("dental-care", "BHD"), 50);
-  assert.equal(F.figureIn("web-site", "KWD"), undefined, "a row without dinar figures has none");
+  assert.equal(F.figureIn("store-shopify", "KWD"), undefined, "a row without dinar figures has none");
   assert.equal(F.fromIn("dental-core", "INR"), "INR 1,00,000");
   assert.equal(F.fromIn("dental-core", "QAR"), "QAR 5,000");
   assert.equal(F.fromIn("dental-core", "KWD"), "KWD 400");
@@ -315,11 +319,11 @@ test("price.ts: seven markets in the proposals' house style (dental build manife
   assert.equal(F.fromIn("dental-care", "OMR", { unit: false }), "OMR 50");
   assert.equal(F.fromIn("ai-assistant", "INR"), "INR 1,50,000");
   assert.equal(F.fromIn("ai-voice", "BHD"), "BHD 1,000");
-  assert.throws(() => F.fromIn("web-site", "KWD"), /has no KWD figure/);
+  assert.throws(() => F.fromIn("store-shopify", "KWD"), /has no KWD figure/);
   assert.deepEqual([...F.marketsFor("dental-core")], SEVEN);
   assert.deepEqual([...F.marketsFor("dental-arabic")], GULF6);
   assert.deepEqual([...F.marketsFor("ai-assistant")], SEVEN, "dinar figures set: seven markets");
-  assert.deepEqual([...F.marketsFor("web-site")], ["INR", "AED", "QAR", "SAR"]);
+  assert.deepEqual([...F.marketsFor("store-shopify")], ["INR", "AED", "QAR", "SAR"]);
   assert.equal(F.marketsLine("dental-core"), "INR 1,00,000 · AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500");
   assert.equal(F.marketsLine("dental-care"), "INR 2,000 · AED, QAR or SAR 500 · KWD 40 · OMR or BHD 50 a month");
   assert.equal(F.marketsLine("dental-arabic"), "AED, QAR or SAR 5,000 · KWD 400 · OMR or BHD 500");
@@ -635,7 +639,7 @@ test("Offers in seven currencies: Kuwait, Oman and Bahrain from dinar figures; a
   assert.equal(O.PRICE_SECTION["dental-core"], "crm-and-erp");
   assert.equal(O.PRICE_SECTION["dental-care"], "crm-and-erp");
   for (const id of ["dental-branch", "dental-voice-flow", "dental-arabic", "dental-paylink", "dental-apps"]) assert.equal(O.PRICE_SECTION[id], "price", id);
-  assert.throws(() => O.priceOffer("web-site", "KWD", page), /has no KWD figure/);
+  assert.throws(() => O.priceOffer("store-shopify", "KWD", page), /has no KWD figure/);
 });
 
 /* ———————————————— the lint's IT checks (scripts/lib/it-lint.mjs; IT plan §17.11) ———————————————— */
@@ -738,7 +742,8 @@ test("overlap among the IT siblings: over 20% of the smaller page's 8-word seque
   assert.equal(rows[0].b, "/services/ai-automation");
   assert.ok(rows[0].share > IT.OVERLAP_MAX, `${rows[0].share}`);
   assert.ok(rows.slice(1).every((r) => r.share <= IT.OVERLAP_MAX));
-  assert.equal(IT.IT_PAGES.length, 11, "the nine IT service pages, /pricing and the Calicut page");
+  assert.equal(IT.IT_PAGES.length, 17, "the nine IT service pages, /pricing, the Calicut page and the six Gulf country web pages (27 Oct 2026)");
+  assert.deepEqual(IT.GCC_WEB_PAGES, ["dubai", "saudi-arabia", "qatar", "kuwait", "bahrain", "oman"].map((k) => `/website-development-company-${k}`));
 });
 
 test("unique facts: numbers, dates and names no sibling carries; a page under five fails", () => {

@@ -40,8 +40,8 @@ const MEDIA_CACHE = "public, max-age=604800, stale-while-revalidate=2592000";
 const SMALL_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
 // film: the brand film (+ its .vtt captions); team: the Onam 2026 reel and photos;
 // saas-videos: the ten Xale product films, their previews, posters and captions (release 16);
-// samples: the labelled sample screens of the IT pages (push 25)
-const MEDIA_DIRS = "case-studies|work|clients|ai-videos|film|team|saas-videos|samples|_img";
+// samples: the labelled sample screens of the IT pages (push 25); demos and concept-builds: the concept builds' static sites and their write-up screenshots (27 Oct 2026)
+const MEDIA_DIRS = "case-studies|work|clients|ai-videos|film|team|saas-videos|samples|demos|concept-builds|_img";
 const MEDIA_EXT = "webp|png|jpg|jpeg|avif|gif|svg|mp4|webm|woff2|vtt";
 
 /*
@@ -104,6 +104,10 @@ const nextConfig: NextConfig = {
       // The video editor service (proxied below): never indexed, on any host
       { source: "/videoeditor", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/videoeditor/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      // The concept builds' live demos (27 Oct 2026): static sites for fictional brands, labelled on every page and
+      // never indexed on any host; only their write-ups at /projects/<slug> are (docs/research/gcc-web-2026-10-27)
+      { source: "/demos/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/projects/:slug([a-z0-9-]+)/live", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Media folders: files only (the extension), never the /work or
       // /case-studies pages that share the folder names
       {
@@ -130,6 +134,8 @@ const nextConfig: NextConfig = {
       // a width with no generated file falls back to the original. afterFiles,
       // so real variants in public/_img are served first.
       { source: "/_img/:w(\\d+)/:path+", destination: "/:path+" },
+      // A concept build's live demo: public/demos/<slug>/index.html, shown at /projects/<slug>/live (27 Oct 2026)
+      { source: "/projects/:slug([a-z0-9-]+)/live", destination: "/demos/:slug/index.html" },
       // The video editor service, its own Vercel project (see VIDEOEDITOR_ORIGIN)
       { source: "/videoeditor", destination: `${VIDEOEDITOR_ORIGIN}/videoeditor` },
       { source: "/videoeditor/:path*", destination: `${VIDEOEDITOR_ORIGIN}/videoeditor/:path*` },
@@ -167,7 +173,7 @@ const nextConfig: NextConfig = {
       { source: "/portfolio", destination: "/work", permanent: true },
       { source: "/portfolio/:path*", destination: "/work", permanent: true },
       { source: "/works", destination: "/work", permanent: true },
-      { source: "/projects", destination: "/work", permanent: true },
+      // "/projects" no longer redirects to /work: it is the concept builds' hub since 27 Oct 2026
       { source: "/results", destination: "/work", permanent: true },
       { source: "/blogs", destination: "/blog", permanent: true },
       // Phase-1 URLs retired in the redesign

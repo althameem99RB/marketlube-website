@@ -27,6 +27,7 @@ import { getService } from "@/content/services";
 import { getIndustry } from "@/content/industries";
 import { getLocation } from "@/content/locations";
 import { getCityPage } from "@/content/city-pages";
+import { getGccWebPage } from "@/content/gcc-web";
 import { getSegment, segmentPath } from "@/content/industries/segments";
 import { pillars, site } from "@/content/site";
 import type { IndustrySlug } from "@/content/types";
@@ -431,4 +432,25 @@ export function cityCard(slug: string) {
 export function cityAlt(slug: string) {
   const page = getCityPage(slug);
   return page ? `${page.title}: Marketlube, growth partner at HiLITE Business Park, Calicut` : "Marketlube city page";
+}
+
+/** The Gulf country web pages (/website-development-company-dubai ...; 27 Oct 2026): the web pillar's tone, the country as the word */
+export function gccCard(slug: string) {
+  const page = getGccWebPage(slug);
+  const service = getService("web-development");
+  if (!page || !service) return notFound();
+  const tone = TONES[lookFor(service).tone];
+  return renderPageCard({
+    title: page.title,
+    label: `Web development · ${page.countryShort}`,
+    word: page.countryShort.toLowerCase(),
+    tile: { bg: tone.c, fg: tone.ink },
+    path: `/${page.slug}`,
+  });
+}
+
+/** og:image:alt for a Gulf country web page */
+export function gccAlt(slug: string) {
+  const page = getGccWebPage(slug);
+  return page ? `${page.title}: Marketlube, a web team in Calicut, Kerala` : "Marketlube web development page";
 }

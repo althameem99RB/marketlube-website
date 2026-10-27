@@ -43,8 +43,10 @@ import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { locations } from "@/content/locations";
 import { cityPages } from "@/content/city-pages";
+import { gccWebPages } from "@/content/gcc-web";
+import { conceptBuilds } from "@/content/concept-builds";
 import { PROPOSAL_NAV_TITLE, proposalNav } from "@/content/proposals";
-import { cityPageIndexable, industryIndexable, locationIndexable, serviceIndexable } from "@/lib/gates";
+import { cityPageIndexable, gccWebPageIndexable, industryIndexable, locationIndexable, serviceIndexable } from "@/lib/gates";
 import { IS_LIVE } from "@/lib/env";
 import { FooterFoldFallback } from "./FooterFoldFallback";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -199,6 +201,14 @@ export function Footer() {
                   cols={1}
                   links={software.links.map((l) => ({ href: l.href, label: l.label }))}
                   more={software.all && { href: software.all.href, label: software.all.label }}
+                />
+              )}
+              {/* the Gulf country web pages behind their gate, then the concept builds' hub (27 Oct 2026) */}
+              {gccWebPages.some(gccWebPageIndexable) && (
+                <FooterGroup
+                  title="Websites in the Gulf"
+                  links={gccWebPages.filter(gccWebPageIndexable).map((g) => ({ href: `/${g.slug}`, label: g.countryShort }))}
+                  more={conceptBuilds.length > 0 ? { href: "/projects", label: "Concept builds, live" } : undefined}
                 />
               )}
             </div>

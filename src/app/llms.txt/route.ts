@@ -31,6 +31,8 @@
  * sentence /about prints (XALE_ENTITY_LINE), with its three links to
  * xale.in: the home page, the platform page and Xale's own llms.txt.
  */
+import { conceptBuilds } from "@/content/concept-builds";
+import { gccWebPages } from "@/content/gcc-web";
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
 import { services } from "@/content/services";
@@ -130,11 +132,17 @@ export function GET() {
     ...locations.filter((l) => ok(`/${l.slug}`)).map((l) => link(l.city, `/${l.slug}`, l.summary)),
     // city-service pages (the Calicut web page): listed only while their proof gate holds
     ...cityPages.filter((c) => ok(`/${c.slug}`)).map((c) => link(c.navLabel, `/${c.slug}`, c.summary)),
+    // the Gulf country web pages (27 Oct 2026): one per country, built from Calicut, no Gulf office
+    ...gccWebPages.filter((g) => ok(`/${g.slug}`)).map((g) => link(g.navLabel, `/${g.slug}`, g.summary)),
   ];
   const workLines = realProjects
     .filter((p) => ok(`/work/${p.slug}`))
     .slice(0, 12)
     .map((p) => link(p.title, `/work/${p.slug}`, p.tagline));
+  // the concept builds (27 Oct 2026): websites for fictional brands, said plainly so no reader takes them for clients
+  const conceptLines = conceptBuilds
+    .filter((c) => ok(`/projects/${c.slug}`))
+    .map((c) => link(`${c.brand} (concept build)`, `/projects/${c.slug}`, `A ${c.kind} we designed and built for a fictional brand in ${c.city}, ${c.country}. Not a client project.`));
   const caseLines = caseStudies
     .filter((c) => ok(`/case-studies/${c.slug}`))
     .map((c) => link(c.name, `/case-studies/${c.slug}`, c.oneLiner));
@@ -257,6 +265,22 @@ ${xaleLine()}${
     ok("/ai-first-agency")
       ? `\n- AI-first: we use AI in every part of the work (AI films, AI agents and automations, CRMs and ERPs on the Xale platform, SEO for AI search, ads with AI creative), with a person checking every output, for companies in the UAE, the Gulf and Kerala: ${pageUrl("/ai-first-agency")}`
       : ""
+  }${
+    ok("/ai-implementation")
+      ? `\n- AI implementation: an audit, one workflow live at a time (a logged workflow in 1 to 2 weeks on our price list), connected to your CRM, ERP, WhatsApp and sheets, and your team trained, for companies in the UAE and Kerala: ${pageUrl("/ai-implementation")}`
+      : ""
+  }${
+    ok("/corporate-ai-training")
+      ? `\n- Corporate AI training: a full-day, hands-on workshop led by Althameem Ali where employees solve their own tasks with AI, at the client's office in Kerala or the UAE, ours in Calicut, or online; the fee is shared on WhatsApp: ${pageUrl("/corporate-ai-training")}`
+      : ""
+  }${
+    ok("/ai-marketing-agency")
+      ? `\n- AI marketing: Meta and Google campaigns run with the platforms' AI and people in charge, AI films for creative, SEO for Google and AI search, social and content, for brands in India, the UAE and the Gulf: ${pageUrl("/ai-marketing-agency")}`
+      : ""
+  }${
+    ok("/motion-graphics-company")
+      ? `\n- Motion graphics: explainers, logo animation, product and app walkthroughs, ad motion graphics, kinetic captions and 3D product films, made in-house: ${pageUrl("/motion-graphics-company")}`
+      : ""
   }
 
 ## Services
@@ -293,6 +317,16 @@ ${brandLines.join("\n")}
 
 ${link("Portfolio", "/work", "Websites, CRMs, brands, packaging, social and video work for clients in India and the Gulf.")}
 ${[...showcaseLines, ...workLines].join("\n")}
+${
+  conceptLines.length && ok("/projects")
+    ? `
+## Concept builds
+
+${link("Concept builds", "/projects", "Complete, working websites we designed and built for fictional brands, to show our web work by industry and market. They are not client projects: the brands, people and prices are made up.")}
+${conceptLines.join("\n")}
+`
+    : ""
+}
 
 ${
   proposalLines.length

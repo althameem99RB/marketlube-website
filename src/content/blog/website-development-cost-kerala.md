@@ -2,7 +2,7 @@
 title: "Website Development Cost in India and Kerala (2026)"
 description: "Website development cost in India and Kerala for 2026: WordPress, Shopify and custom Next.js compared line by line, with our own prices. Plan your budget."
 date: "2026-09-29"
-updated: "2026-10-11" # RELEASE_DAY (push 24b): the resort direct bookings guide linked from the integrations (SpiderWorks plan 24b-13)
+updated: "2026-10-27" # the quote checklist moved to G10 (website-development-quotation); this H2 now points there
 # 12 Oct 2026 (Xale platform release): the hidden cost of lost enquiries names and links the platform a site's enquiries can land in (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "websites-and-ecommerce"
 tags: ["pricing", "web-development", "kerala", "wordpress", "shopify", "nextjs"]
@@ -129,17 +129,7 @@ Timelines slip for the same reasons almost every time:
 
 ## What should a website quote include?
 
-Before you sign, check that the proposal states:
-
-- **Number of page templates and pages**, and how many design revision rounds.
-- **Who writes the copy** and in which languages.
-- **The CMS**, what your team can edit themselves, and whether training is included.
-- **SEO set-up**: titles, schema markup, sitemap and redirects from the old site. For a redesign, our [website redesign SEO checklist](/blog/website-redesign-seo-checklist) lists every step.
-- **Speed targets** and how they will be measured.
-- **Integrations**: forms, CRM, WhatsApp, payments, analytics and consent.
-- **Hosting and accounts**: that the domain, hosting, analytics and code repository are in your name.
-- **Maintenance terms**: what a yearly plan covers, response times, and the hourly rate for extra work.
-- **GST**: whether prices include it. IT and design services usually carry 18%.
+A good quote names the pages and templates, who writes the copy, the CMS, the SEO set-up, speed targets, integrations, hosting and accounts in your name, maintenance terms and whether GST is included, so you can compare one quote with another line by line. Our guide to a [website development quotation](/blog/website-development-quotation) goes through each line with a sample priced from our own packages.
 
 ## Do you need an online store or a Gulf version?
 

@@ -1,0 +1,551 @@
+{
+ "country": "Kuwait",
+ "cities": [
+  {
+   "name": "Kuwait City",
+   "notes": "In the Capital (Al Asimah) Governorate, which Wikipedia says holds most of Kuwait's financial and business centres, including the stock exchange. About 630,000 people (2025 estimate). Districts include Sharq, Mirqab, Jibla, Dasman and Shuwaikh. Many Clutch-listed web firms give 'Al Kuwayt' or 'Kuwait City' addresses (clutch.co/kw/web-developers, ratings updated 26 Oct 2026). Page treatment: one short factual line in an 'areas we serve remotely' note. Never give a Kuwait City address or imply an office."
+  },
+  {
+   "name": "Hawalli",
+   "notes": "The Hawalli Governorate covers 85 km2 and had 967,823 people (2023); the Hawalli area itself has 128,549. Directories spell it 'Hawally' as well, so the page can mention both spellings once. It is a local agency cluster: DATA (Kuwait Website Design) has its HQ at Bassam Tower, Qutaiba St, Hawally, and WAVAI, eCubes, Keifac, Dary Web Designs and techzonelabs all list Hawally. A remote team cannot honestly compete on 'near me' here, so the page should mention Hawalli as a served area only."
+  },
+  {
+   "name": "Salmiya",
+   "notes": "Sits inside the Hawalli Governorate and is its most populous area at 196,153 (Wikipedia). It is the other agency cluster: TechsGate, Design Master, D'Vista, Westoweb and a DATA office all list Salmiya on Clutch, and a Sortlist profile in the results is Salmiya-based. Page treatment: mention as a served area, with no separate section of swapped text and no Salmiya page."
+  },
+  {
+   "name": "Farwaniya",
+   "notes": "The most populous of the six governorates, with 1,231,225 people (June 2024, Wikipedia). It contains Kuwait International Airport and the areas of Farwaniya (299,964), Jleeb Al-Shuyoukh (266,883), Khaitan (109,901) and Ardiya. DEVLOGIC Solutions lists Jleeb Al-Shuyoukh on Clutch. Page treatment: a served area only. Do not state demographic claims about who lives there unless sourced."
+  }
+ ],
+ "keywords": [
+  {
+   "term": "website development company kuwait",
+   "demand": "Low. This term sits in our WEB-KWT cluster at about 550 a month (Google Keyword Planner, India IP, Oct 2026). The term's own volume was not given.",
+   "intent": "Commercial: a business looking to hire a web agency",
+   "source": "Marketlube Keyword Planner notes in the brief; results from a WebSearch run 27 Oct 2026 (US-indexed)"
+  },
+  {
+   "term": "web design kuwait",
+   "demand": "Low. It is in the WEB-KWT cluster; its own volume was not given.",
+   "intent": "Commercial but mixed. The results include agencies, freelancer marketplaces (Qureos) and directories (Sortlist).",
+   "source": "Keyword Planner notes in the brief; WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "website design company in kuwait",
+   "demand": "Low. It is in the WEB-KWT cluster; its own volume was not given.",
+   "intent": "Commercial: hiring an agency",
+   "source": "Keyword Planner notes in the brief; WebSearch 27 Oct 2026"
+  },
+  {
+   "term": "Oman, Bahrain and Kuwait web cluster (combined)",
+   "demand": "About 2,300 plus 905 a month combined: WEB-KWT about 550, WEB-OMN about 1,050, WEB-BHR about 700. Earlier research rated Kuwait low.",
+   "intent": "Commercial",
+   "source": "Keyword Planner notes in the brief (India IP, Oct 2026)"
+  },
+  {
+   "term": "web development company in kuwait city",
+   "demand": "Not measured separately; probably part of WEB-KWT. Treat it as very low.",
+   "intent": "Commercial, local",
+   "source": "Not measured. PerfectionGeeks runs a dedicated 'Kuwait City' page, a sign competitors target it."
+  },
+  {
+   "term": "website cost in kuwait / how much does a website cost in kuwait",
+   "demand": "Not measured",
+   "intent": "Informational, close to purchase",
+   "source": "Not measured. The Apptunix and Sapphire Kuwait FAQs both answer cost, and Codingclave publishes a 'Website Design Cost in Kuwait 2026' guide, so the question is clearly being targeted."
+  },
+  {
+   "term": "ecommerce website development kuwait",
+   "demand": "Not measured",
+   "intent": "Commercial: online store builds",
+   "source": "Not measured. PerfectionGeeks has a dedicated Kuwait e-commerce design page in the results."
+  },
+  {
+   "term": "knet payment gateway integration",
+   "demand": "Not measured",
+   "intent": "Commercial and technical: store owners and developers",
+   "source": "Not measured. Integration guides from Tap, PayTabs, Checkout.com and Amazon Payment Services show the topic is real."
+  },
+  {
+   "term": "web design salmiya / web design hawally",
+   "demand": "Not measured. Expect very low volume and a local-pack bias.",
+   "intent": "Local commercial ('near me' style)",
+   "source": "Not measured. Clutch shows local firms clustered in Salmiya and Hawally."
+  },
+  {
+   "term": "\u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0627\u0644\u0643\u0648\u064a\u062a (Arabic: website design Kuwait)",
+   "demand": "Not measured for Kuwait. Our notes say about 93% of Arabic IT demand is Saudi, so Kuwait's Arabic volume is likely small.",
+   "intent": "Commercial",
+   "source": "Keyword Planner notes in the brief. An Arabic WebSearch on 27 Oct 2026 returned marketplaces (Khamsat), classifieds (Mourjan) and Trustpilot rather than strong agency pages."
+  }
+ ],
+ "serp": [
+  {
+   "query": "website development company kuwait",
+   "results": [
+    {
+     "title": "Top Web Development Company in Kuwait (Apptunix)",
+     "url": "https://www.apptunix.com/web-development-company-kuwait/",
+     "kind": "Agency landing page (foreign firm: offices in Dubai, New York, London, Punjab)",
+     "notes": "A long page with 10 service cards, a 7-step process, a tech stack, 12 FAQs (cost, timeline, WordPress, e-commerce, bilingual), client logos, 6 testimonials and a Clutch badge. It is the only agency page fetched that gives a KWD price range: basic sites 'may start around KWD 300', advanced over KWD 3,000. It has no Kuwait address or phone and no Arabic version, though it claims bilingual builds. It names no KNET, MyFatoorah or Tap integrations, and its figures conflict (700+ engineers versus 300+)."
+    },
+    {
+     "title": "List top 10 web design companies Kuwait (FATbit)",
+     "url": "https://www.fatbit.com/fab/list-top-10-web-design-companies-kuwait/",
+     "kind": "Listicle that ranks its own publisher (an Indian software firm)",
+     "notes": "Undated; the comments go back to Dec 2019. FATbit ranks itself first, then lists KWD, WebTech, Ochobase, WSI Kuwait, Anathoth, Design Master, Emstell, Chrisans, Domains4gulf and Dary Web Designs. It gives no prices. It shows that old, self-serving listicles still rank."
+    },
+    {
+     "title": "Website development Kuwait (IRPR Agency)",
+     "url": "https://irpr.agency/website-development-kuwait",
+     "kind": "Agency page",
+     "notes": "It appeared in the results but returned 404 when fetched on 27 Oct 2026. The search snippet claimed 200+ local brands and 98% satisfaction; these claims are unverified."
+    },
+    {
+     "title": "Web development company in Kuwait City (PerfectionGeeks)",
+     "url": "https://www.perfectiongeeks.com/web-development/web-development-locations/web-development-company-in-kuwait-city",
+     "kind": "Templated city page from an Indian agency (Gurugram, with US, Singapore and NL addresses)",
+     "notes": "Its title and FAQs refer to Delhi, so it is a templated location page: the doorway pattern to avoid. It gives indicative USD ranges (business site USD 2,000 to 8,000). It has no Kuwait office, no Arabic and no KNET."
+    },
+    {
+     "title": "Top Web Development Company in Kuwait (Sapphire Software Solutions)",
+     "url": "https://sapphiresolutions.net/top-web-development-company-in-kuwait",
+     "kind": "Agency landing page (HQ Ahmedabad, India; Dubai office)",
+     "notes": "8 FAQs, including cost and timeline in Kuwait. It claims bilingual support but the page is English only. It shows no Kuwait address or clients and no KNET, and its Clutch review counts conflict (320+ versus 250)."
+    },
+    {
+     "title": "CliqTechno profile (enggpro.com)",
+     "url": "https://enggpro.com/company/cliqtechno",
+     "kind": "Directory profile",
+     "notes": "A thin profile with little verifiable detail."
+    },
+    {
+     "title": "Semrush Agency Partners: web development, Kuwait City",
+     "url": "https://agencies.semrush.com/list/web-development/kuwait-city/",
+     "kind": "Directory",
+     "notes": "Lists one agency: DSRPT, Kuwait City, 'Starting from $5,000'."
+    },
+    {
+     "title": "Chrisans Solutions (GoodFirms)",
+     "url": "https://www.goodfirms.co/company/chrisans-web-solutions",
+     "kind": "Directory profile",
+     "notes": "The fetch was blocked (403). Search summaries describe a Kuwait firm active since 2009 with e-commerce and KNET integration work."
+    }
+   ],
+   "whatWins": "Our search tool returns US-indexed results, so we could not see Google Kuwait, its map pack or any 'near me' behaviour. In this index, foreign agencies' Kuwait landing pages and directories win. The winning pages are long English service pages with 'Kuwait' in the title and H1, service grids, numbered process steps, tech stacks, 8 to 12 FAQs (cost and timeline 'in Kuwait'), client logos, testimonials and review badges, with repeated CTAs. They rank without a Kuwait street address (Apptunix, Sapphire, PerfectionGeeks, FATbit), so organic results here do not appear to require local presence. None of the agency pages we fetched shows named Kuwait clients, a real Arabic version, KNET, MyFatoorah or Tap specifics, Apple Pay via KNET, KWD three-decimal pricing, or any Kuwait law (Decree-Law 10 of 2026, consumer law, CITRA rules, .com.kw rules). That gap is the opening for an honest, deeply Kuwait-specific page."
+  },
+  {
+   "query": "web design kuwait",
+   "results": [
+    {
+     "title": "Web design and web development in Kuwait (Creative 4 All)",
+     "url": "https://kuwait.creative4all.com/services/web-design-and-web-development-in-kuwait/",
+     "kind": "Agency page on a Kuwait subdomain (head office in Beirut, Lebanon; +961 phone)",
+     "notes": "The only ranking page with a real Arabic version (an '\u0627\u0644\u0639\u0631\u0628\u064a\u0629' link and RTL design). It has a 6-stage process but no prices, FAQs, testimonials, Kuwait address or KNET, and its Google review widget is empty."
+    },
+    {
+     "title": "Kuwait Website Design (Sortlist, Spanish site)",
+     "url": "https://www.sortlist.es/agency/kuwait-website-design-company",
+     "kind": "Directory profile",
+     "notes": "Fetch blocked. The search snippet describes an agency in Salmiya doing e-commerce, landing pages and Magento or WordPress builds."
+    },
+    {
+     "title": "Web designer in Kuwait, Kuwait City (Qureos)",
+     "url": "https://app.qureos.com/hire/web-designer-in-kuwait-kuwait%20city",
+     "kind": "Freelancer marketplace city page",
+     "notes": "Templated city pages (Kuwait City, Al Ahmadi) listing individual freelancers."
+    },
+    {
+     "title": "List top 10 web design companies Kuwait (FATbit)",
+     "url": "https://www.fatbit.com/fab/list-top-10-web-design-companies-kuwait/",
+     "kind": "Self-ranking listicle",
+     "notes": "Same page as in the first query."
+    },
+    {
+     "title": "Web development company Kuwait (Apptunix)",
+     "url": "https://www.apptunix.com/web-development-company-kuwait/",
+     "kind": "Agency landing page",
+     "notes": "Same page as in the first query."
+    },
+    {
+     "title": "Importance of creative web design in Kuwait (YourStory)",
+     "url": "https://yourstory.com/mystory/importance-of-creative-web-design-in-kuwait",
+     "kind": "User-generated blog post",
+     "notes": "A contributor post on a large domain, probably placed by a vendor."
+    },
+    {
+     "title": "Kuwait Website Design, Salmiya (Sortlist UK)",
+     "url": "https://sortlist.co.uk/agency/kuwait-website-design-3",
+     "kind": "Directory profile",
+     "notes": "A Salmiya address shown in the title."
+    },
+    {
+     "title": "Digital marketing agency in Kuwait (RedBerries)",
+     "url": "https://redberries.ae/kuwait/",
+     "kind": "Country subfolder of a Dubai agency",
+     "notes": "Shows a +965 phone but no Kuwait street address. It has no prices, FAQs, Arabic, KNET or named Kuwait clients, and links out to its Qatar and Dubai pages."
+    }
+   ],
+   "whatWins": "Exact-match 'Kuwait' in the subdomain, path or title (kuwait.creative4all.com, redberries.ae/kuwait/), plus directories and freelancer marketplaces. Local presence shows up as a +965 phone or a Salmiya directory address rather than content depth. Only Creative 4 All offers an Arabic version. Content quality is generally thin, with no prices, FAQs or Kuwait-specific technical detail."
+  },
+  {
+   "query": "website design company in kuwait",
+   "results": [
+    {
+     "title": "Web development company Kuwait (Apptunix)",
+     "url": "https://www.apptunix.com/web-development-company-kuwait/",
+     "kind": "Agency landing page",
+     "notes": "Ranks first again; content as above."
+    },
+    {
+     "title": "List top 10 web design companies Kuwait (FATbit)",
+     "url": "https://www.fatbit.com/fab/list-top-10-web-design-companies-kuwait/",
+     "kind": "Self-ranking listicle",
+     "notes": "Appears twice (also as fatbit.com/fab/?p=3447)."
+    },
+    {
+     "title": "Ecommerce Website Design Company in Kuwait (PerfectionGeeks)",
+     "url": "https://perfectiongeeks.com/ecommerce-website-design-company-in-kuwait",
+     "kind": "Agency service and location page",
+     "notes": "Not fetched. It is the same Indian agency as the templated Kuwait City page, showing a pattern of one page per service per city."
+    },
+    {
+     "title": "Kuwait Website Design (Sortlist, Spanish site)",
+     "url": "https://www.sortlist.es/agency/kuwait-website-design-company",
+     "kind": "Directory profile",
+     "notes": "Salmiya agency."
+    },
+    {
+     "title": "RedBerries Kuwait",
+     "url": "https://redberries.ae/kuwait/",
+     "kind": "Country subfolder of a Dubai agency",
+     "notes": "As above."
+    },
+    {
+     "title": "Kuwait Next reviews (Trustpilot)",
+     "url": "https://ie.trustpilot.com/review/kuwaitnext.com",
+     "kind": "Review platform profile",
+     "notes": "0 reviews. Review-site pages rank for this query."
+    },
+    {
+     "title": "Chrisans Solutions (GoodFirms)",
+     "url": "https://www.goodfirms.co/company/chrisans-web-solutions",
+     "kind": "Directory profile",
+     "notes": "Fetch blocked."
+    }
+   ],
+   "whatWins": "The same pattern as the first query: foreign agencies' Kuwait pages, self-ranking listicles, directories and review profiles. No page that ranks shows Kuwait-specific technical or legal depth, published KWD packages (except Apptunix's FAQ range), or a real portfolio of Kuwait sites."
+  },
+  {
+   "query": "clutch top web developers kuwait (supporting check)",
+   "results": [
+    {
+     "title": "Top web developers in Kuwait (Clutch)",
+     "url": "https://clutch.co/kw/web-developers",
+     "kind": "Directory",
+     "notes": "Ratings updated 26 Oct 2026. Of 50 firms, 49 list Kuwait locations, clustered in Al Kuwayt and Kuwait City, Hawally, Salmiya, Shuwaikh, Kaifan, Jleeb Al-Shuyoukh and Ahmadi. Minimum project sizes run from $1,000+ to $25,000+, and hourly rates from under $25 to $100-149. Synergy Labs is first (4.9 from 45 reviews) but is mostly an app developer."
+    },
+    {
+     "title": "Web development agencies in Kuwait (GoodFirms)",
+     "url": "https://www.goodfirms.co/companies/web-development-agency/kuwait",
+     "kind": "Directory",
+     "notes": "Fetch blocked (403). The search summary said 32 firms with a $25 median hourly rate, and that sponsored listings pay for placement. Unverified."
+    }
+   ],
+   "whatWins": "Directories that reward real local addresses and reviews. This is the clearest local-presence signal we could observe. Marketlube cannot honestly get listed with a Kuwait address, so it should not try to compete for local or 'near me' placement."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "Payments: regulated providers",
+   "fact": "The Central Bank of Kuwait (CBK) added The Shared Electronic Banking Services Co. (KNET) to its register as an e-Payment Systems Operator. It added My Fatoorah E-Payment Services, Tap Payments, Payzah Payments Systems and Casheer as e-Payment Services Providers.",
+   "sourceUrl": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2024/04/202404071100-cbk-adds-5-new-companies-to-e-payment-services-providers-e-money-services",
+   "sourceDate": "Read 2026-10-27; CBK press statement dated 2024-04-07",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: legal framework",
+   "fact": "The CBK oversees electronic payments under Law No. 20 of 2014 on Electronic Transactions. Its 'Instructions for Regulating the Electronic Payment of Funds' were updated in May 2023, replacing the 2018 version, and set five licence types across e-payment service providers, e-money providers and e-payment operators. For a site build, this means using only a CBK-registered gateway or a local bank.",
+   "sourceUrl": "https://www.cbk.gov.kw/en/supervision/e-payment-services",
+   "sourceDate": "Read 2026-10-27; page cites May 2023 update",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: UPayments",
+   "fact": "UPayments' developer documentation says it is 'fully licensed by the Central Bank of Kuwait' and certified PCI-DSS Level 1 (validated for PCI DSS 4.0 by ControlCase). This is the company's own statement. UPayments is not named in the April 2024 CBK release, which listed only new additions.",
+   "sourceUrl": "https://developers.upayments.com/reference/pcidss-level-1-compliance",
+   "sourceDate": "Read 2026-10-27; undated doc page",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: KNET checkout flow",
+   "fact": "Tap Payments' docs describe KNET as a Kuwaiti domestic payment option used with debit cards. It accepts KWD only, and redirecting the shopper to the KNET payment page to enter card details is mandatory. The checkout therefore needs a hosted-redirect flow with return and webhook URLs, not an on-page card form.",
+   "sourceUrl": "https://developers.tap.company/docs/knet",
+   "sourceDate": "Read 2026-10-27; undated doc page",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: KNET limits",
+   "fact": "PayTabs says KNET is available only for merchants on its Kuwait instance and is hosted by KNET (redirect). Sales and refunds are supported; authorisation and capture and recurring payments are not. It says KNET cards can be 'both debit and credit', which conflicts with Tap's debit description. Avoid stating either on the page.",
+   "sourceUrl": "https://support.paytabs.com/en/support/solutions/articles/60000692059-knet-activation-and-workflow",
+   "sourceDate": "Read 2026-10-27; article modified 2025-05-26",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: what a bank requires of the merchant website",
+   "fact": "Commercial Bank of Kuwait's 2026 KNET Hosted Payment Gateway Agreement (Annex 1) says the merchant website must accept debit cards and clearly state the merchant's contact details. It must also give full shipping or delivery details and the returns and refund policy where applicable. The bank collects card number, expiry, billing address and phone per transaction and settles funds to the merchant account the next day. Other banks' terms were not checked.",
+   "sourceUrl": "https://www.cbk.com/media/46b11ab0-4388-47ca-90a4-c7e3f1d36546/12D3dg/Knet%20Hosted%20Payment%20Gateway%20Agreement%202026.pdf",
+   "sourceDate": "Read 2026-10-27; agreement titled 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Apple Pay merchant obligations",
+   "fact": "The same agreement's Apple Pay annex requires the merchant site to use HTTPS with TLS 1.2 and to keep an active Apple merchant identifier and payment processing certificate. Apple Pay must be shown with 'equal prominence' to other payment methods, and Apple's acceptable-use rules apply.",
+   "sourceUrl": "https://www.cbk.com/media/46b11ab0-4388-47ca-90a4-c7e3f1d36546/12D3dg/Knet%20Hosted%20Payment%20Gateway%20Agreement%202026.pdf",
+   "sourceDate": "Read 2026-10-27; agreement titled 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Apple Pay availability",
+   "fact": "The CBK said several Kuwaiti banks launched Apple Pay from 6 December 2022, with the rest to follow, after K-Net ran security and privacy tests with the banks. Samsung Pay and Fitbit Pay were already operating. Apple's own Apple Pay country list, published 2026-10-27, includes Kuwait (https://support.apple.com/en-us/102775).",
+   "sourceUrl": "https://www.cbk.gov.kw/en/cbk-news/announcements-and-press-releases/press-releases/2022/12/202212080902-launching-apple-pay-service-having-met-all-the-legal-and-regulatory-requirements",
+   "sourceDate": "Read 2026-10-27; CBK release dated 2022-12-08",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Apple Pay runs through KNET",
+   "fact": "Checkout.com's docs state: 'To process Apple Pay payments in Kuwait, you must use the KNET network.' Merchants add the Apple Pay processing certificate in the KNET portal using KNET credentials from their acquirer. Amazon Payment Services calls Apple Pay through KNET a 'mandate' for Kuwait, needing a separate KWD sub-account, with no authorisation-only or recurring payments (https://paymentservices.amazon.com/docs/payment-methods/wallets/applepay/apple-pay-knet).",
+   "sourceUrl": "https://www.checkout.com/docs/payments/add-payment-methods/apple-pay/apple-pay-via-knet",
+   "sourceDate": "Read 2026-10-27; undated doc pages",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Apple Pay on the web via MyFatoorah",
+   "fact": "MyFatoorah's Apple Pay embedded payment says 'you must verify your domain' for every web domain that shows the Apple Pay button. Its live JavaScript libraries cover Kuwait (one portal shared with Bahrain, Jordan and Oman), the UAE, Saudi Arabia, Qatar and Egypt, and its sample config uses countryCode KWT and currencyCode KWD.",
+   "sourceUrl": "https://docs.myfatoorah.com/docs/apple-pay",
+   "sourceDate": "Read 2026-10-27; undated doc page",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-commerce law: Decree-Law No. 10 of 2026 (registration, consumer rights, payments)",
+   "fact": "Amiri Decree-Law No. 10 of 2026 on digital commerce (45 articles in 10 chapters) puts the Ministry of Commerce and Industry in charge. No one may operate in digital commerce without being registered in the ministry's records. Online stores must disclose clear prices, specifications and contact details. Consumers may withdraw within 14 days of receiving a product, with a refund at no extra charge if it is in its original condition, except in specified cases. Only CBK-licensed e-payment providers may be used, and any extra fee for paying electronically needs prior CBK approval.",
+   "sourceUrl": "https://kuwaittimes.com/article/40244/kuwait/other-news/kuwait-issues-law-regulating-e-commerce/",
+   "sourceDate": "Read 2026-10-27; article dated 2026-02-23",
+   "confidence": "medium"
+  },
+  {
+   "topic": "E-commerce law: disclosures and penalties",
+   "fact": "Al Rai reports that providers must disclose their name or trade name, commercial register details and contact methods. Contract terms must state the product or service description, final price, accepted payment methods, offer duration and return policy. Influencer agreements and records must be kept at least 5 years. Article 39 sets up to 1 year in prison and/or a KD 1,000 to 10,000 fine, doubled for repeat offences, and courts may close a violating store. Advertising on social media or selling apps needs a ministry licence.",
+   "sourceUrl": "https://www.alraimedia.com/article/1757657/\u0627\u0642\u062a\u0635\u0627\u062f/\u062d\u0638\u0631-\u0627\u0644\u0628\u064a\u0639-\u0648\u0627\u0644\u062a\u0631\u0648\u064a\u062c-\u0623\u0648\u0646-\u0644\u0627\u064a\u0646-\u062f\u0648\u0646-\u062a\u0631\u062e\u064a\u0635-\u0648\u0639\u0642\u0648\u0628\u0627\u062a-\u062a\u0634\u0645\u0644-\u0627\u0644\u062d\u0628\u0633",
+   "sourceDate": "Read 2026-10-27; article dated 2026-02-23 (Arabic)",
+   "confidence": "medium"
+  },
+  {
+   "topic": "E-commerce law: effective date",
+   "fact": "Zawya, Kuwait Times and Al Rai all report that the decree-law takes effect six months after publication in the Official Gazette; Al Rai calls that date tentative. We could not retrieve the gazette date or confirm whether executive regulations have been issued. Search summaries of law-firm notes (pages not retrievable) disagreed, one tying the start to the executive regulations. Write 'plan for it' rather than 'in force since a given date'.",
+   "sourceUrl": "https://www.zawya.com/en/economy/gcc/online-sellers-must-now-secure-a-license-in-kuwait-qr3y1kh5",
+   "sourceDate": "Read 2026-10-27; article from 2026, exact date not shown",
+   "confidence": "low"
+  },
+  {
+   "topic": "Consumer law: Arabic, prices, receipts",
+   "fact": "UNESCWA's 2023 review of Consumer Protection Law No. 39 of 2014 says Article 12 of the law and Article 41 of Executive Regulation No. 27 of 2015 require suppliers to give clear product information 'in Arabic', state prices clearly and issue accurate receipts. Article 1(10) of the regulation brings advertising and selling over the internet under the law. Shop builds should therefore support Arabic product information and clear KWD prices.",
+   "sourceUrl": "https://unescwa.org/sites/default/files/inline-files/ABLF-2023-consumer-CP-Kuwait-english.pdf",
+   "sourceDate": "Read 2026-10-27; UNESCWA ABLF 2023 country profile",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Language",
+   "fact": "Article 3 of Kuwait's Constitution (1962, reinstated 1992): 'Arabic is the official language of the State.' Of the ranking pages we fetched, only Creative 4 All offers a real Arabic version; Apptunix and Sapphire claim bilingual builds on English-only pages.",
+   "sourceUrl": "https://www.constituteproject.org/constitution/Kuwait_1992",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: overall picture and CITRA scope",
+   "fact": "DLA Piper says Kuwait has no dedicated personal data protection law covering all persons. The relevant rules sit in Law No. 20 of 2014 (Electronic Transactions), Law No. 63 of 2015 (Cybercrime) and CITRA's Decision No. 26 of 2024. It says the CITRA regulation applies to licensed service providers in the telecoms sector, but its wide 'service provider' definition can include anyone running a website, smart app or cloud service that processes personal data. Breaches go to CITRA and affected people within 24 hours, unless effective protections were in place, and foreign transfers must be recorded with the country names.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/index.html?c=KW&t=law",
+   "sourceDate": "Read 2026-10-27; page last modified 2025-02-04",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: CITRA Regulation No. 26 of 2024 obligations",
+   "fact": "Access Partnership reports that Regulation No. 26/2024 replaced No. 42/2021 and applies to CITRA-licensed providers 'irrespective of data processing locations'. It requires explicit consent before collecting data, terms in clear English and Arabic, a breach report to CITRA within 24 hours and deletion after the contract ends (with exceptions). It also repealed the 2021 Data Classification Policy. A compliance vendor summary (Clym) instead says 72 hours and all entities, so sources conflict; build to the stricter reading.",
+   "sourceUrl": "https://accesspartnership.com/access-alert-kuwaiti-regulator-introduces-new-data-protection-regulation",
+   "sourceDate": "Read 2026-10-27; alert dated 2024-03-19",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: CITRA's 2021 text",
+   "fact": "CITRA's own text of Resolution No. (42) of 2021 says the Data Privacy Protection Regulation applies 'to the public and private sectors in the State of Kuwait'. It was approved at the CITRA board meeting of 28 March 2021 and took effect on publication in the Official Gazette and on CITRA's website. Secondary sources say it has since been replaced by No. 26/2024.",
+   "sourceUrl": "https://www.citra.gov.kw/sites/en/LegalReferences/Resolution-No-42-On-Data-Privacy-Protection-Regulation.pdf",
+   "sourceDate": "Read 2026-10-27; resolution of 2021",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: Electronic Transactions Law",
+   "fact": "Law No. 20 of 2014 took effect on 4 January 2015 with its executive regulations (Ministerial Resolution No. 48 of 2014). Covered entities must tell people why their data is collected, get consent before sharing it with third parties, not disclose personal data without approval, use it only for the stated purpose, keep it accurate and protect it from loss or disclosure. A site therefore needs a clear privacy notice and consent capture on its forms.",
+   "sourceUrl": "https://www.globalcompliancenews.com/2015/12/11/kuwait-law-regarding-electronic-transactions-in-force-introduction-of-a-concept-akin-to-data-privacy/",
+   "sourceDate": "Read 2026-10-27; article dated 2015-12-11",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Tax: VAT",
+   "fact": "PwC says VAT is not in force in Kuwait. The GCC framework agreement is 'currently under discussion in the Parliament' while the government prepares a draft law. There are no excise taxes, and the GCC unified customs tariff is 5% of CIF value. Shop builds need no VAT lines for Kuwait, but should be able to add tax later.",
+   "sourceUrl": "https://taxsummaries.pwc.com/kuwait/corporate/other-taxes",
+   "sourceDate": "Read 2026-10-27; page last reviewed 2026-07-22",
+   "confidence": "high"
+  },
+  {
+   "topic": "Tax: VAT outlook",
+   "fact": "VATupdate reports that Kuwait's 2026-2030 fiscal plan makes 'no provision for implementation' of VAT, so adoption before 2028 is unlikely. Kuwait and Qatar are the only GCC states without VAT. This is based on secondary reporting, not the plan text.",
+   "sourceUrl": "https://www.vatupdate.com/2026/07/24/kuwait-keeps-vat-off-the-table-no-adoption-in-the-2026-2030-fiscal-plan/",
+   "sourceDate": "Read 2026-10-27; article dated 2026-07-24",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Domains: .kw zones and registrars",
+   "fact": "CITRA runs .kw. Its zones are: .com.kw for registered commercial entities, .edu.kw for registered private and public educational institutions, .org.kw for locally registered non-profits, .net.kw for ICT companies, .gov.kw for government, and .ind.kw for Kuwaiti nationals and resident expatriates. The bare .kw is shown as 'Coming soon'. Accredited registrars: Solutions by STC, FastTelco, Beonline, KEMS and MADA. The service is for residents and registered entities in Kuwait.",
+   "sourceUrl": "https://citra.gov.kw/sites/en/Pages/KuwaitDomainKw.aspx",
+   "sourceDate": "Read 2026-10-27; page footer 2026, no update date",
+   "confidence": "high"
+  },
+  {
+   "topic": "Domains: .com.kw eligibility and fee",
+   "fact": ".com.kw requires a valid commercial licence from the Ministry of Commerce and Industry, and registration is limited to Kuwaiti citizens, residents, companies and organisations. Registration goes through accredited registrars at 15 KD a year, for one- or two-year terms. The client must therefore be the registrant; an Indian agency cannot hold the domain for them.",
+   "sourceUrl": "https://en.wikipedia.org/wiki/.kw",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Domains: second-level .kw",
+   "fact": "Domain Incite reported that CITRA opened second-level registrations directly under .kw. A six-month sunrise was open to government entities, registered trademark owners and holders of .com.kw, .net.kw and .org.kw names, and local-presence rules appear to apply; price about KWD 15 a year. CITRA's own page still lists .kw as 'Coming soon', so general availability is unclear.",
+   "sourceUrl": "https://domainincite.com/30360-another-cctld-opens-up-its-second-level",
+   "sourceDate": "Read 2026-10-27; article dated 2024-09-30",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Domains: foreign applicants and trademarks",
+   "fact": "AGIP reports that CITRA requires a foreign .com.kw applicant whose requested name matches a trademark to own that trademark registered in Kuwait, or to prove the right to use an international mark.",
+   "sourceUrl": "https://www.agip.com/news/en/news/21830",
+   "sourceDate": "Read 2026-10-27; article dated 2022-10-20",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Currency formatting",
+   "fact": "The ISO 4217 list gives Kuwaiti Dinar, code KWD, numeric 414, with 3 minor units (1 dinar = 1,000 fils). Prices, carts, invoices and gateway amounts need three decimals (KWD 12.500 is 12500 fils), not the two decimals most templates assume. Bahrain (BHD) and Oman (OMR) also use 3.",
+   "sourceUrl": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
+   "sourceDate": "Read 2026-10-27; list published 2026-09-17",
+   "confidence": "high"
+  },
+  {
+   "topic": "Phone numbers",
+   "fact": "Kuwait's country code is +965, with eight-digit national numbers and no area codes since 17 October 2008. Mobile prefixes are 5 (stc), 6 (Ooredoo), 9 (Zain) and 41 (Virgin Mobile); landlines start with 2. Forms should validate +965 plus 8 digits, and click-to-WhatsApp links need the full international format.",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Telephone_numbers_in_Kuwait",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Addresses",
+   "fact": "The Universal Postal Union's Kuwait guide gives home delivery addresses as: name, district (area), then block plus street plus building number, then a 5-digit postcode before the town name, then KUWAIT. Checkout and delivery forms should use area, block, street and building fields rather than Western address lines. The guide is old (2002 text), so check current courier practice.",
+   "sourceUrl": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/kwtEn.pdf",
+   "sourceDate": "Read 2026-10-27; guide marked 07/2002, file dated 2020",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Working week and time zone",
+   "fact": "Kuwait uses Arabia Standard Time (UTC+3) and 'does not currently observe daylight saving time'. Its weekend has been Friday and Saturday since 2007, with work Sunday to Thursday (https://en.wikipedia.org/wiki/Workweek_and_weekend). India is UTC+5:30 with no DST (https://en.wikipedia.org/wiki/Indian_Standard_Time), so Kuwait is 2 hours 30 minutes behind Calicut all year.",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Time_in_Kuwait",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Digital usage (headline)",
+   "fact": "DataReportal Digital 2026 Kuwait: population 5.05 million; internet users 5.00 million (99.0%); social media user identities 4.44 million (87.9%; identities, not unique people); cellular connections 7.72 million (153%). Ookla median download speeds at end 2025 were 414.56 Mbps on mobile and 227.06 Mbps fixed. Most figures are October 2025 data.",
+   "sourceUrl": "https://datareportal.com/reports/digital-2026-kuwait",
+   "sourceDate": "Read 2026-10-27; report published 2025-11-08",
+   "confidence": "high"
+  },
+  {
+   "topic": "Digital usage (platforms)",
+   "fact": "DataReportal ad reach in late 2025: YouTube 3.31 million (65.6% of population), Instagram 3.00 million (59.4%), Facebook 2.45 million (48.5%), Snapchat 2.43 million (48.2%), X 1.42 million (28.1%), LinkedIn 1.30 million members (25.8%), TikTok 4.44 million adults 18+. Ad reach is not monthly active users. Sites should link cleanly with Instagram, Snapchat and TikTok traffic and pixels.",
+   "sourceUrl": "https://datareportal.com/reports/digital-2026-kuwait",
+   "sourceDate": "Read 2026-10-27; report published 2025-11-08",
+   "confidence": "high"
+  },
+  {
+   "topic": "Population mix",
+   "fact": "Public Authority for Civil Information (PACI) data for end June 2026, as reported: about 5.31 million residents; Kuwaitis 1.56 million (30%); Indians about 1.06 million (20%), the largest expatriate community; Egyptians 670,000. An earlier PACI count for 31 Dec 2024 put Indians at 1,007,961 (https://gulfnews.com/world/gulf/kuwait/kuwait-home-to-over-1-million-indians-20-of-population-1.500208754).",
+   "sourceUrl": "https://madhyamamonline.com/amp/middle-east/kuwait/indians-remain-kuwaits-largest-expatriate-community-as-population-reaches-531-million-1539519",
+   "sourceDate": "Read 2026-10-27; article dated 2026-07-22",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: scale of digital adoption (context)",
+   "fact": "Kuwait Times, citing the CBK, reported that digital financial transactions via phones rose 645% since 2016, in-branch transactions fell 37%, and KNET handled an estimated 558 million online transactions in 2021. These figures are dated and should be used as background only, if at all.",
+   "sourceUrl": "https://kuwaittimes.com/kuwaits-central-bank-digital-transactions-increased-645-pct-since-2016",
+   "sourceDate": "Read 2026-10-27; article dated 2022-09-12",
+   "confidence": "medium"
+  }
+ ],
+ "uniqueAngles": [
+  "Say where we are, plainly: a Calicut (Kozhikode), Kerala team that builds for Kuwait businesses remotely, with no office, licence or staff in Kuwait. Every ranking agency page we fetched either implies local presence (a +965 number, a 'Kuwait City' title) or says nothing about location. Being upfront is both honest and different.",
+  "Real time overlap, stated exactly. Kuwait is UTC+3 and Calicut UTC+5:30, so Kuwait is 2 hours 30 minutes behind all year; for example, 10:00 to 19:00 in Calicut is 07:30 to 16:30 in Kuwait. Kuwait works Sunday to Thursday, so Monday to Thursday overlap fully. Say how Sunday messages and Friday work are handled, and publish only hours the team really keeps.",
+  "Show Kuwait-specific build knowledge that no ranking page we fetched shows: a KNET hosted-redirect checkout (KWD only); Apple Pay through KNET (certificate set up in the KNET portal, domain verification); only CBK-registered gateways such as MyFatoorah, Tap or UPayments, or a local bank; KWD at three decimals (KWD 12.500); +965 eight-digit phone validation; area, block, street and building address fields; and Arabic RTL with a mirrored layout.",
+  "A 'Kuwait-ready' checklist tied to sources, presented as planning help, not legal advice. It covers the Decree-Law 10 of 2026 disclosures (trade name, commercial register details, contact methods, final price, payment methods, return policy, 14-day withdrawal), the contact, delivery and refund pages a bank's KNET agreement asks for, Arabic product information under the consumer law, and consent and privacy wording in English and Arabic. Each item links to its source with a 'last reviewed' date.",
+  "You own everything. The .com.kw domain needs a Kuwait commercial licence and is registered in the client's own name through a CITRA-accredited registrar (STC, FastTelco, Beonline, KEMS or MADA). The KNET or gateway merchant account sits under the client's commercial registration. Marketlube builds, integrates and hands over code, hosting and admin access. This is honest because we cannot hold those for the client.",
+  "Instagram and Snapchat sellers: Instagram reaches about 3.00 million people in Kuwait and Snapchat about 2.43 million (DataReportal, late 2025). The new digital commerce law requires registration and seller disclosures, so a website can be the registered home for a social seller's policies, prices and contact details. This angle is true without implying any Kuwait presence.",
+  "Proof you can open instead of logos: link the Kuwait City car rental concept build (c03), clearly labelled 'Concept build by Marketlube. Not a real company.', with the full homepage viewable on mobile and desktop. It is never presented as a client, and carries no metrics or testimonials.",
+  "Published starting prices in KWD, only if the founder sets them. Among the pages we fetched, only Apptunix's FAQ (from about KWD 300) gives a range, plus DATA's packages on Clutch (from KWD 450). A clear, scoped starting price with what is included (Arabic, KNET, policy pages) would stand out. Never copy competitor figures.",
+  "The team's own languages, stated truthfully. A Calicut team can work in English and Malayalam, which is relevant because Indians are Kuwait's largest expatriate community (about 1.06 million, 20% of residents, PACI June 2026). Do not claim native Arabic copywriting unless true. Offer RTL builds using the client's Arabic copy or a native Arabic reviewer.",
+  "Existing Gulf work done remotely, for example the Saudi client Tagus Global's films. Use it only with the founder's OK, never as Kuwait proof or web proof, and never imply Kuwait clients."
+ ],
+ "pricingSignals": [
+  {
+   "fact": "Apptunix's Kuwait page publishes no packages, but its FAQ says basic websites 'may start around KWD 300' and advanced platforms can exceed KWD 3,000.",
+   "sourceUrl": "https://www.apptunix.com/web-development-company-kuwait/"
+  },
+  {
+   "fact": "Kuwait Website Design (DATA), HQ in Hawally with an office in Salmiya, founded 2007: Basic from KWD 450, Premium from KWD 650, Professional from KWD 950, custom platforms quoted on scope. Clutch lists a $1,000+ minimum and under $25 an hour; it builds bilingual Arabic and English sites.",
+   "sourceUrl": "https://clutch.co/profile/kuwait-website-design-data-0"
+  },
+  {
+   "fact": "Clutch's Kuwait web developer list (50 firms, ratings updated 26 Oct 2026) shows minimum project sizes from $1,000+ to $25,000+ and hourly rates from under $25 to $100-149. Examples: Synergy Labs $25,000+ at $50-99/hr; Design Master (Salmiya) $5,000+ at $100-149/hr; Chrisans $1,000+ at under $25/hr.",
+   "sourceUrl": "https://clutch.co/kw/web-developers"
+  },
+  {
+   "fact": "Semrush Agency Partners lists DSRPT (Kuwait City) 'Starting from $5,000' for web development.",
+   "sourceUrl": "https://agencies.semrush.com/list/web-development/kuwait-city/"
+  },
+  {
+   "fact": "Codingclave (Lucknow, India), 27 Sep 2026, USD bands with approximate KWD conversions: business site of 5-10 pages USD 700-3,300 (about KWD 215-1,020); WordPress USD 400-2,200; e-commerce USD 1,400-9,500 (about KWD 430-2,940). One KNET gateway adds USD 200-600, and Arabic/RTL adds 25-40% to a brochure site. It cites the .com.kw registry fee as KWD 15 a year.",
+   "sourceUrl": "https://codingclave.com/blog/website-design-cost-kuwait-2026"
+  },
+  {
+   "fact": "Prateeksha Web Design (Mumbai), 6 Dec 2025, a promotional piece: local Kuwait agencies KD 800-3,000+, Indian agencies KD 400-1,500, and an uncited claim that India saves 30-60%.",
+   "sourceUrl": "https://prateeksha.com/blog/web-design-kuwait-indian-agencies-prateeksha"
+  },
+  {
+   "fact": "PerfectionGeeks (Gurugram), on its Kuwait City page, gives 'indicative planning ranges': business website USD 2,000-8,000, custom marketing site USD 3,000-12,000, custom e-commerce USD 8,000-30,000+.",
+   "sourceUrl": "https://www.perfectiongeeks.com/web-development/web-development-locations/web-development-company-in-kuwait-city"
+  },
+  {
+   "fact": "Sapphire Software Solutions gives no price; its FAQ says larger projects 'may cost tens or hundreds of thousands of dollars'.",
+   "sourceUrl": "https://sapphiresolutions.net/top-web-development-company-in-kuwait"
+  }
+ ],
+ "risks": [
+  "Doorway risk. Google's spam policies (updated 2026-08-28, https://developers.google.com/search/docs/essentials/spam-policies) give 'multiple domain names or pages targeted at specific regions or cities that funnel users to one page' as a doorway example. The six country pages must not share a template with swapped names. The Kuwait page needs Kuwait-only substance: KNET, Apple Pay via KNET, CBK-registered gateways, Decree-Law 10 of 2026, consumer-law Arabic duties, .com.kw rules, three-decimal KWD, +965 and block-style addresses. Kuwait City, Hawalli, Salmiya and Farwaniya should be one short 'areas we serve remotely' note, not four sections of swapped text, and never separate pages. PerfectionGeeks' 'Kuwait City' page with Delhi titles shows the pattern to avoid.",
+  "Domain signal. Google says ccTLDs 'provide a strong signal' of country intent, and .in is not on its generic list (.tv, .me, .co, .io, .ai) (https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites, updated 2025-12-10). A Kuwait page on marketlube.in may rank weakly in Google Kuwait, and demand is small (WEB-KWT about 550 a month, India IP). Set expectations, track it with the Search Console country filter, and record the reversal path: this page overrides 'proof before page', SEO-KEYWORDS rule 4 and the IT plan's 'no Gulf country pages without clients'. The fallback is to noindex it, or fold it into a GCC page, if it stays thin or unranked.",
+  "No map pack. Google Business Profile requires a physical location customers can visit, or a business that travels to customers; virtual offices and remote mailboxes are not eligible (https://support.google.com/business/answer/3038177). LocalBusiness markup's address is 'the physical location of the business' (https://developers.google.com/search/docs/appearance/structured-data/local-business, updated 2026-09-08). So: no Kuwait address, no virtual office, no +965 number unless a real staffed line exists, and no LocalBusiness schema with a Kuwait address. Use Organization or ProfessionalService with the Calicut address and areaServed Kuwait, and do not chase 'near me' or Salmiya/Hawally local queries.",
+  "Claims to avoid: 'Kuwait-based', 'local team', 'our Kuwait office', 'Kuwaiti clients', client logos or testimonials from Kuwait (none exist), 'licensed by CITRA/CBK', 'KNET certified partner', 'official MyFatoorah or Tap partner' (unless contractually true), 'PCI compliant' (Marketlube is not a payment provider), 'we make you compliant', 'native Arabic copywriting' (unless true), and 'best', 'top', '#1' or 'leading'. Also avoid unverified statistics, such as a vendor's claim that KNET carries about 80% of online payments, and the conflicting 'KNET is debit only' or 'debit and credit' statements.",
+  "Laws are moving. The Decree-Law 10 of 2026 start date and its executive regulations are not confirmed (reported as six months after the gazette). Sources disagree on CITRA Regulation 26/2024's scope and breach window (24 hours per DLA Piper and Access Partnership, 72 hours per Clym). A general data protection law could still come, and VAT is reported unlikely before 2028. Present legal points as 'what to plan for', each with a source and a 'last reviewed' date, plus a not-legal-advice line, and re-check them before every deploy.",
+  "Concept build hygiene for the Kuwait car rental concept (c03). Check the brand name against real Kuwait car rental firms. Use no real-looking +965 numbers, real Kuwait addresses or civil IDs. Do not show KNET, Apple Pay or bank logos in a way that implies a live merchant account; these are trademarks, so use plain-text labels such as 'KNET checkout (demo, no payment taken)'. Forms must send nothing, the 'Concept build by Marketlube. Not a real company.' bar must stay, and the build must never be counted as Kuwait proof.",
+  "Pricing comparisons. Published KWD figures will be compared with Apptunix's 'from about KWD 300' and DATA's KWD 450, 650 and 950 packages. If prices are published, define scope (pages, Arabic, KNET, policy pages, hosting) and never copy competitor figures. Also confirm how Marketlube's own Indian GST applies to export invoices before saying anything about tax; Kuwait has no VAT, but do not promise 'tax-free'.",
+  "Arabic quality. An Arabic version or Arabic sections must be human-written or reviewed, not thin machine translation. Add hreflang (ar-KW and en-KW) only when a real Arabic URL exists, use separate URLs per language, and never auto-redirect by browser language (Google guidance). If there is no Arabic page, say 'we build Arabic RTL sites with your Arabic copy' rather than implying in-house Arabic writers.",
+  "Data limits behind this brief. The WebSearch tool is US-indexed, so Google Kuwait results, the map pack and 'near me' behaviour were not observed. Keyword volumes come from an India IP and are directional. Several sources (GoodFirms, Sortlist, HFW, Al Tamimi, KNET's own site, PACI) blocked fetching. The shared web search budget ran out during this task, so later checks used direct page fetches only.",
+  "Copy rules: no em dashes, never 'studio', no superlatives about Marketlube, and nothing about Xale or CRM. Do not name or criticise competitors on the page; the competitor details here are research only.",
+  "Stale numbers. The DataReportal figures are October 2025 data (published 8 Nov 2025), PACI population is end June 2026, and the Kuwait Times payment figures are from 2022. Quote every figure with its date and refresh before launch."
+ ]
+}

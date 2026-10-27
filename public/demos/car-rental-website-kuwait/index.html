@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en" data-concept="car-rental-website-kuwait" data-concept-brand="Sanbouk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/demos/_kit/concept.css">
+<script src="/demos/_kit/concept.js"></script>
+<title>Sanbouk | Car leasing and rental in Kuwait City (concept build by Marketlube)</title>
+<meta name="description" content="A concept build by Marketlube: the website of Sanbouk, a fictional car leasing and rental company in Kuwait City, with fixed monthly prices, a live lease calculator and delivery across Kuwait.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A4D8C">
+<link rel="icon" href="/demos/car-rental-website-kuwait/mark.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var h = document.documentElement;
+    h.classList.add("js");
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      h.classList.add("js-motion");
+      setTimeout(function () { if (!window.__sanboukReady) h.classList.remove("js-motion"); }, 4000);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Urbanist:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@600&display=swap&text=%D8%B3%D9%86%D8%A8%D9%88%D9%83%20%D9%84%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+  imagesrcset="/demos/car-rental-website-kuwait/img/hero-640.avif 640w, /demos/car-rental-website-kuwait/img/hero-1024.avif 1024w, /demos/car-rental-website-kuwait/img/hero-1600.avif 1600w, /demos/car-rental-website-kuwait/img/hero-2400.avif 2400w"
+  imagesizes="(min-width: 960px) 58vw, 100vw">
+<link rel="stylesheet" href="/demos/_vendor/lenis.css">
+<link rel="stylesheet" href="/demos/car-rental-website-kuwait/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Sanbouk car leasing, back to the start">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#0A4D8C"/><path d="M38 11 C29 17 21 27 17 39 H38 Z" fill="#FFFFFF"/><rect x="40" y="13" width="3" height="26" rx="1.5" fill="#FFFFFF"/><path d="M8 40 L53 44 C51 50 46 53 40 53 H25 C18 53 12 48 8 40 Z" fill="#FFFFFF"/></svg>
+      <span class="brand-word">Sanbouk</span>
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span class="brand-ar" lang="ar" dir="rtl">سنبوك</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#leasing">Monthly leasing</a></li>
+        <li><a href="#daily">Daily rental</a></li>
+        <li><a href="#companies">Companies</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-coral header-cta" href="#calculator">Get my quote</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuSheet">
+      <span class="menu-btn-label">Menu</span>
+      <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+  <div class="menu-sheet" id="menuSheet" hidden>
+    <nav class="wrap" aria-label="Mobile">
+      <ul class="sheet-links">
+        <li><a href="#leasing">Monthly leasing</a></li>
+        <li><a href="#daily">Daily rental</a></li>
+        <li><a href="#companies">Companies</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn-coral btn-lg" href="#calculator">Get my quote</a>
+      <p class="sheet-note">Open Saturday to Thursday, 8&nbsp;am to 9&nbsp;pm. Roadside help 24&nbsp;hours.</p>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 7.1 Hero -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-hero-fade>Car leasing in Kuwait, since 2012</p>
+        <h1 id="heroTitle" class="hero-title" data-split>One monthly price. The car, the service, the spare.</h1>
+        <p class="hero-lede" data-hero-fade>Lease a car for a month, a year or three. Servicing, insurance, registration and a replacement car are in the price, and we deliver it to your door anywhere in Kuwait.</p>
+        <div class="hero-actions" data-hero-fade>
+          <a class="btn btn-coral btn-lg" href="#calculator">Build my lease</a>
+          <a class="btn btn-line btn-lg" href="#daily">Rent by the day</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-frame">
+          <picture>
+            <source type="image/avif" srcset="/demos/car-rental-website-kuwait/img/hero-640.avif 640w, /demos/car-rental-website-kuwait/img/hero-1024.avif 1024w, /demos/car-rental-website-kuwait/img/hero-1600.avif 1600w, /demos/car-rental-website-kuwait/img/hero-2400.avif 2400w" sizes="(min-width: 960px) 58vw, 100vw">
+            <img class="hero-img" src="/demos/car-rental-website-kuwait/img/hero-1600.webp" srcset="/demos/car-rental-website-kuwait/img/hero-640.webp 640w, /demos/car-rental-website-kuwait/img/hero-1024.webp 1024w, /demos/car-rental-website-kuwait/img/hero-1600.webp 1600w, /demos/car-rental-website-kuwait/img/hero-2400.webp 2400w" sizes="(min-width: 960px) 58vw, 100vw" width="2400" height="1340" fetchpriority="high" alt="A white SUV parked on an empty seaside road in Kuwait City in soft morning light, with a stone sea wall, calm turquoise water and date palms.">
+          </picture>
+        </div>
+        <div class="price-block" data-hero-fade>
+          <p class="pb-label">Saloon from</p>
+          <p class="pb-price"><span class="pb-cur">KWD</span> <span class="pb-num">110</span></p>
+          <p class="pb-note">a month on a 12-month lease, all in</p>
+        </div>
+      </div>
+    </div>
+    <ul class="hero-facts wrap" aria-label="Quick facts">
+      <li><span class="hf-num">24 h</span><span class="hf-txt">From documents to your door</span></li>
+      <li><span class="hf-num">4 h</span><span class="hf-txt">To a replacement car</span></li>
+      <li><span class="hf-num">3,000 km</span><span class="hf-txt">A month, in every lease</span></li>
+    </ul>
+  </section>
+
+  <!-- 7.2 Price board -->
+  <section class="section board" id="leasing" aria-labelledby="boardTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Monthly leasing</p>
+        <h2 id="boardTitle" class="h2" data-reveal>Pick a car. The number is the number.</h2>
+        <p class="section-lede" data-reveal>Prices for a 12-month lease, per month, with everything on the list below included. Shorter terms cost a little more; longer terms a little less.</p>
+      </div>
+      <ul class="tiles" role="list">
+        <li class="tile" data-stagger>
+          <figure class="tile-media"><img src="/demos/car-rental-website-kuwait/img/car-city-800.webp" srcset="/demos/car-rental-website-kuwait/img/car-city-480.webp 480w, /demos/car-rental-website-kuwait/img/car-city-800.webp 800w" sizes="(min-width: 1100px) 310px, (min-width: 640px) 45vw, 82vw" width="800" height="533" loading="lazy" decoding="async" alt="A small white five-door hatchback photographed in a pale blue studio."></figure>
+          <div class="tile-top">
+            <h3 class="tile-name">City</h3>
+            <p class="tile-class">5-door hatchback or similar</p>
+          </div>
+          <p class="tile-price"><span class="cur">KWD</span><span class="num" data-count="85">85</span><span class="per">/ month</span></p>
+          <ul class="tile-specs">
+            <li>4 seats</li><li>2 bags</li><li>Automatic</li>
+          </ul>
+          <p class="tile-daily">Daily from <strong>KWD 7</strong></p>
+          <a class="tile-link" href="#calculator" data-car="city">Price this car <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="tile" data-stagger>
+          <figure class="tile-media"><img src="/demos/car-rental-website-kuwait/img/car-saloon-800.webp" srcset="/demos/car-rental-website-kuwait/img/car-saloon-480.webp 480w, /demos/car-rental-website-kuwait/img/car-saloon-800.webp 800w" sizes="(min-width: 1100px) 310px, (min-width: 640px) 45vw, 82vw" width="800" height="533" loading="lazy" decoding="async" alt="A white mid-size saloon photographed in a pale blue studio."></figure>
+          <div class="tile-top">
+            <h3 class="tile-name">Saloon</h3>
+            <p class="tile-class">Mid-size saloon or similar</p>
+          </div>
+          <p class="tile-price"><span class="cur">KWD</span><span class="num" data-count="110">110</span><span class="per">/ month</span></p>
+          <ul class="tile-specs">
+            <li>5 seats</li><li>3 bags</li><li>Automatic</li>
+          </ul>
+          <p class="tile-daily">Daily from <strong>KWD 9</strong></p>
+          <a class="tile-link" href="#calculator" data-car="saloon">Price this car <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="tile" data-stagger>
+          <figure class="tile-media"><img src="/demos/car-rental-website-kuwait/img/car-pickup-800.webp" srcset="/demos/car-rental-website-kuwait/img/car-pickup-480.webp 480w, /demos/car-rental-website-kuwait/img/car-pickup-800.webp 800w" sizes="(min-width: 1100px) 310px, (min-width: 640px) 45vw, 82vw" width="800" height="533" loading="lazy" decoding="async" alt="A white double-cab pickup with an empty load bed, photographed in a pale blue studio."></figure>
+          <div class="tile-top">
+            <h3 class="tile-name">Pickup</h3>
+            <p class="tile-class">Double-cab pickup or similar</p>
+          </div>
+          <p class="tile-price"><span class="cur">KWD</span><span class="num" data-count="155">155</span><span class="per">/ month</span></p>
+          <ul class="tile-specs">
+            <li>5 seats</li><li>Open load bed</li><li>Automatic</li>
+          </ul>
+          <p class="tile-daily">Daily from <strong>KWD 14</strong></p>
+          <a class="tile-link" href="#calculator" data-car="pickup">Price this car <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="tile" data-stagger>
+          <figure class="tile-media"><img src="/demos/car-rental-website-kuwait/img/car-suv-800.webp" srcset="/demos/car-rental-website-kuwait/img/car-suv-480.webp 480w, /demos/car-rental-website-kuwait/img/car-suv-800.webp 800w" sizes="(min-width: 1100px) 310px, (min-width: 640px) 45vw, 82vw" width="800" height="533" loading="lazy" decoding="async" alt="A white seven-seat SUV photographed in a pale blue studio."></figure>
+          <div class="tile-top">
+            <h3 class="tile-name">Family SUV</h3>
+            <p class="tile-class">7-seat SUV or similar</p>
+          </div>
+          <p class="tile-price"><span class="cur">KWD</span><span class="num" data-count="230">230</span><span class="per">/ month</span></p>
+          <ul class="tile-specs">
+            <li>7 seats</li><li>4 bags</li><li>Automatic</li>
+          </ul>
+          <p class="tile-daily">Daily from <strong>KWD 22</strong></p>
+          <a class="tile-link" href="#calculator" data-car="suv">Price this car <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+      <p class="tiles-hint" aria-hidden="true">Swipe to see all four cars <span>→</span></p>
+      <p class="fine">Prices exclude fuel and traffic fines. Refundable deposit KWD 100 for personal leases.</p>
+    </div>
+  </section>
+
+  <!-- 7.3 What's included -->
+  <section class="section included" id="included" aria-labelledby="incTitle">
+    <div class="wrap inc-grid">
+      <div class="inc-head">
+        <p class="kicker">What's included</p>
+        <h2 id="incTitle" class="h2" data-reveal>Everything a car needs, already paid for.</h2>
+        <p class="section-lede" data-reveal>One monthly figure covers the car and everything that keeps it on the road. You add fuel. We handle the rest.</p>
+      </div>
+      <ol class="inc-list" role="list">
+        <li data-stagger><span class="inc-n" aria-hidden="true">01</span><div><h3>Scheduled servicing.</h3><p>Oil, filters, brakes and tyres on schedule. We collect the car and bring it back, or swap it for the day.</p></div></li>
+        <li data-stagger><span class="inc-n" aria-hidden="true">02</span><div><h3>A replacement car in 4&nbsp;hours.</h3><p>Breakdown, accident or service: a car of the same class reaches you within 4 hours in Kuwait City, Hawalli, Salmiya, Farwaniya and <span class="nw">Mubarak Al-Kabeer</span>, and the same day everywhere else.</p></div></li>
+        <li data-stagger><span class="inc-n" aria-hidden="true">03</span><div><h3>Comprehensive insurance.</h3><p>Third-party and own damage cover, with a KWD 150 excess you can reduce to zero for KWD 9 a month.</p></div></li>
+        <li data-stagger><span class="inc-n" aria-hidden="true">04</span><div><h3>Registration and renewals.</h3><p>The annual registration, inspection and paperwork are ours to handle.</p></div></li>
+        <li data-stagger><span class="inc-n" aria-hidden="true">05</span><div><h3>24-hour roadside help.</h3><p>Flat tyre at midnight on the Sixth Ring Road: one call and a truck is on its way.</p></div></li>
+        <li data-stagger><span class="inc-n" aria-hidden="true">06</span><div><h3>A summer AC check.</h3><p>Every car gets an air-conditioning check before June, because July in Kuwait is not the month to find out.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7.4 Calculator -->
+  <section class="section calc" id="calculator" aria-labelledby="calcTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Lease calculator</p>
+        <h2 id="calcTitle" class="h2" data-reveal>Build your lease.</h2>
+        <p class="section-lede" data-reveal>Move the options. The price updates as you go, and the price you see is the price on your contract.</p>
+      </div>
+      <div class="calc-panel" data-reveal>
+        <form class="calc-form" id="calcForm" aria-label="Lease options">
+          <p class="calc-mini" aria-hidden="true">KWD <span id="miniNum">110</span> <small>a month</small></p>
+          <fieldset class="calc-field">
+            <legend>Car</legend>
+            <div class="car-cards">
+              <label class="car-card"><input type="radio" name="car" value="city"><span class="cc-name">City</span><span class="cc-sub">Hatchback, 4 seats</span><span class="cc-price">KWD 85</span></label>
+              <label class="car-card"><input type="radio" name="car" value="saloon" checked><span class="cc-name">Saloon</span><span class="cc-sub">Mid-size, 5 seats</span><span class="cc-price">KWD 110</span></label>
+              <label class="car-card"><input type="radio" name="car" value="pickup"><span class="cc-name">Pickup</span><span class="cc-sub">Double cab, 5 seats</span><span class="cc-price">KWD 155</span></label>
+              <label class="car-card"><input type="radio" name="car" value="suv"><span class="cc-name">Family SUV</span><span class="cc-sub">7 seats</span><span class="cc-price">KWD 230</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="calc-field">
+            <legend>Term</legend>
+            <div class="seg">
+              <label><input type="radio" name="term" value="1"><span>1<small> month</small></span></label>
+              <label><input type="radio" name="term" value="3"><span>3<small> months</small></span></label>
+              <label><input type="radio" name="term" value="6"><span>6<small> months</small></span></label>
+              <label><input type="radio" name="term" value="12" checked><span>12<small> months</small></span></label>
+              <label><input type="radio" name="term" value="24"><span>24<small> months</small></span></label>
+              <label><input type="radio" name="term" value="36"><span>36<small> months</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="calc-field">
+            <legend>Kilometres a month</legend>
+            <div class="seg seg-2">
+              <label><input type="radio" name="km" value="3000" checked><span>3,000 km <small>included</small></span></label>
+              <label><input type="radio" name="km" value="5000"><span>5,000 km <small>+KWD 12</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="calc-field">
+            <legend>Extras</legend>
+            <div class="extras">
+              <label class="check"><input type="checkbox" name="extra" value="excess"><span class="box" aria-hidden="true"></span><span>Zero-excess cover <small>+KWD 9</small></span></label>
+              <label class="check"><input type="checkbox" name="extra" value="driver"><span class="box" aria-hidden="true"></span><span>Second driver <small>+KWD 5</small></span></label>
+              <label class="check"><input type="checkbox" name="extra" value="seat"><span class="box" aria-hidden="true"></span><span>Child seat <small>+KWD 4</small></span></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="calc-out" role="group" aria-labelledby="outTitle">
+          <p class="out-label" id="outTitle">Your monthly price</p>
+          <p class="out-price" aria-hidden="true"><span class="out-cur">KWD</span><span class="out-num" id="outNum">110</span><span class="out-per">a month</span></p>
+          <p class="sr-only" id="outLive" aria-live="polite">KWD 110 a month. Total KWD 1,320 over 12 months.</p>
+          <dl class="out-rows">
+            <div><dt id="outTotalLabel">Total over 12 months</dt><dd id="outTotal">KWD 1,320</dd></div>
+            <div><dt>Deposit, refundable</dt><dd>KWD 100</dd></div>
+          </dl>
+          <p class="out-summary" id="outSummary">Saloon, 12 months, 3,000 km a month, standard cover.</p>
+          <button class="btn btn-coral btn-lg btn-block" type="button" data-open="quoteDialog">Send me this quote</button>
+          <p class="out-fine">Servicing, insurance, registration, roadside help and a replacement car are in every figure above.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.5 Daily rental -->
+  <section class="section daily" id="daily" aria-labelledby="dailyTitle">
+    <div class="wrap daily-grid">
+      <figure class="daily-media reveal-img">
+        <img src="/demos/car-rental-website-kuwait/img/daily-1024.webp" srcset="/demos/car-rental-website-kuwait/img/daily-640.webp 640w, /demos/car-rental-website-kuwait/img/daily-1024.webp 1024w, /demos/car-rental-website-kuwait/img/daily-1600.webp 1600w" sizes="(min-width: 960px) 54vw, 100vw" width="1600" height="1073" loading="lazy" decoding="async" alt="A small white hatchback parked on a quiet street beside a sand-coloured villa wall with pink bougainvillea, under a clear blue late-afternoon sky.">
+        <span class="curtain" aria-hidden="true"></span>
+      </figure>
+      <div class="daily-copy">
+        <p class="kicker">Daily rental</p>
+        <h2 id="dailyTitle" class="h2" data-reveal>Need it for the weekend?</h2>
+        <p class="section-lede" data-reveal>Daily and weekly rental for visitors, family in town, or the week your own car is at the garage. Minimum one day, and the seventh day is free.</p>
+        <ul class="daily-list" role="list">
+          <li data-stagger><span>City, from</span><strong>KWD 7 a day</strong></li>
+          <li data-stagger><span>Saloon, from</span><strong>KWD 9 a day</strong></li>
+          <li data-stagger><span>Family SUV, from</span><strong>KWD 22 a day</strong></li>
+          <li data-stagger><span>Weekly price</span><strong>Pay for six days</strong></li>
+        </ul>
+        <p class="daily-note">Visitors drive on an international driving permit with their home licence. Delivery to the airport arrivals car park on request.</p>
+        <a class="text-link" href="#requirements" data-tab="visitors">See what you need to bring <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.6 Delivery -->
+  <section class="section delivery" id="delivery" aria-labelledby="delTitle">
+    <div class="wrap del-grid">
+      <div class="del-copy">
+        <p class="kicker kicker-light">Delivery across Kuwait</p>
+        <h2 id="delTitle" class="h2" data-reveal>We bring it to your building.</h2>
+        <p class="section-lede" data-reveal>Tell us the area and the time. A driver brings the car, walks you round it, and takes the paperwork back with him. No office visit needed.</p>
+        <table class="areas">
+          <caption class="sr-only">Delivery areas, fees and times</caption>
+          <thead><tr><th scope="col">Area</th><th scope="col">Fee</th><th scope="col">Arrives</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Kuwait City and Sharq</th><td>Free</td><td>Same day</td></tr>
+            <tr><th scope="row">Hawalli</th><td>Free</td><td>Same day</td></tr>
+            <tr><th scope="row">Salmiya</th><td>Free</td><td>Same day</td></tr>
+            <tr><th scope="row">Farwaniya</th><td>Free</td><td>Same day</td></tr>
+            <tr><th scope="row">Mubarak Al-Kabeer</th><td>Free</td><td>Same day</td></tr>
+            <tr><th scope="row">Jahra</th><td>Free</td><td>Next morning</td></tr>
+            <tr><th scope="row">Ahmadi and Fahaheel</th><td>KWD 5</td><td>Next morning</td></tr>
+            <tr><th scope="row">Kuwait International Airport</th><td>KWD 5</td><td>At your flight time</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="del-visual">
+        <figure class="map">
+          <svg class="map-svg" viewBox="0 0 400 420" role="img" aria-labelledby="mapTitle">
+            <title id="mapTitle">Stylised map of Kuwait Bay and the coast, with pins for the delivery areas</title>
+            <rect class="map-land" width="400" height="420" fill="#1E5D97"/>
+            <path class="map-sea" d="M246 0 H400 V420 H356 C348 396 340 372 333 350 C326 326 320 304 315 282 C311 262 306 242 300 224 C296 210 292 198 286 189 C281 181 274 175 266 172 C252 168 236 170 220 172 C196 175 170 176 146 172 C122 168 102 162 88 154 C82 150 84 142 94 138 C116 130 142 126 168 120 C196 114 222 106 240 96 C254 88 260 74 258 56 C256 36 250 18 246 0 Z" fill="#072A4A"/>
+            <path class="map-island" d="M298 50 C306 40 324 34 342 36 C356 38 364 44 360 52 C354 62 334 70 314 70 C302 70 294 62 298 50 Z" fill="#1E5D97"/>
+            <path d="M262 178 C250 200 246 222 250 244 C254 262 266 276 282 284" fill="none" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="2"/>
+            <path d="M252 176 C232 204 224 236 232 266 C240 294 262 312 290 318" fill="none" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="2"/>
+            <g class="map-labels" fill="#FFFFFF" font-family="Figtree, sans-serif" font-size="11" font-weight="600">
+              <text x="306" y="118" fill-opacity=".6" font-size="10" letter-spacing="1.5">ARABIAN GULF</text>
+              <text x="312" y="88" fill-opacity=".6" font-size="10" letter-spacing="1.5">FAILAKA</text>
+              <text x="132" y="146" fill-opacity=".6" font-size="10" letter-spacing="1.5">KUWAIT BAY</text>
+            </g>
+            <g class="pins">
+              <g class="pin" data-pin><circle cx="252" cy="180" r="7" fill="#FF6F59"/><circle cx="252" cy="180" r="2.6" fill="#0E1B26"/><text x="244" y="168" class="pin-t" text-anchor="end">Kuwait City</text></g>
+              <g class="pin" data-pin><circle cx="276" cy="194" r="6" fill="#FF6F59"/><circle cx="276" cy="194" r="2.2" fill="#0E1B26"/><text x="268" y="211" class="pin-t" text-anchor="end">Hawalli</text></g>
+              <g class="pin" data-pin><circle cx="294" cy="202" r="6" fill="#FF6F59"/><circle cx="294" cy="202" r="2.2" fill="#0E1B26"/><text x="304" y="206" class="pin-t">Salmiya</text></g>
+              <g class="pin" data-pin><circle cx="222" cy="222" r="6" fill="#FF6F59"/><circle cx="222" cy="222" r="2.2" fill="#0E1B26"/><text x="213" y="226" class="pin-t" text-anchor="end">Farwaniya</text></g>
+              <g class="pin" data-pin><circle cx="96" cy="170" r="6" fill="#FF6F59"/><circle cx="96" cy="170" r="2.2" fill="#0E1B26"/><text x="96" y="192" class="pin-t" text-anchor="middle">Jahra</text></g>
+              <g class="pin" data-pin><circle cx="286" cy="240" r="6" fill="#FF6F59"/><circle cx="286" cy="240" r="2.2" fill="#0E1B26"/><text x="277" y="244" class="pin-t" text-anchor="end">Mubarak Al-Kabeer</text></g>
+              <g class="pin" data-pin><circle cx="232" cy="256" r="6" fill="#FF6F59"/><circle cx="232" cy="256" r="2.2" fill="#0E1B26"/><text x="224" y="275" class="pin-t" text-anchor="end">Airport</text></g>
+              <g class="pin" data-pin><circle cx="302" cy="318" r="6" fill="#FF6F59"/><circle cx="302" cy="318" r="2.2" fill="#0E1B26"/><text x="312" y="314" class="pin-t">Ahmadi</text><text x="312" y="330" class="pin-t">Fahaheel</text></g>
+            </g>
+          </svg>
+        </figure>
+        <figure class="handover reveal-img">
+          <img src="/demos/car-rental-website-kuwait/img/handover-800.webp" srcset="/demos/car-rental-website-kuwait/img/handover-480.webp 480w, /demos/car-rental-website-kuwait/img/handover-800.webp 800w, /demos/car-rental-website-kuwait/img/handover-1200.webp 1200w" sizes="(min-width: 960px) 22vw, 60vw" width="1200" height="1490" loading="lazy" decoding="async" alt="A delivery driver in a navy polo shirt hands a car key to a smiling man in a white dishdasha beside a white saloon on a residential street of sand-coloured apartment buildings.">
+          <span class="curtain curtain-coral" aria-hidden="true"></span>
+        </figure>
+        <p class="map-cap">Delivery areas, drawn to show the idea, not to scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.7 Corporate fleet -->
+  <section class="section corporate" id="companies" aria-labelledby="corpTitle">
+    <div class="wrap corp-grid">
+      <div class="corp-copy">
+        <p class="kicker kicker-light">Companies</p>
+        <h2 id="corpTitle" class="h2" data-reveal>One invoice for the whole fleet.</h2>
+        <p class="section-lede" data-reveal>Saloons for your sales team, pickups for site crews, SUVs for managers. Lease 5 cars or 200 on one contract, with one monthly invoice and a named fleet desk.</p>
+        <ul class="corp-points" role="list">
+          <li data-stagger>Fleet from 5 vehicles, terms of 12 to 48 months</li>
+          <li data-stagger>Replacement within 4 hours so crews keep working</li>
+          <li data-stagger>Monthly usage and fines report for your admin team</li>
+          <li data-stagger>Branding wraps and tracking on request</li>
+        </ul>
+        <div class="corp-actions">
+          <button class="btn btn-coral btn-lg" type="button" data-open="fleetDialog">Ask for a fleet quote</button>
+          <p class="corp-who">We lease to contractors, clinics, schools and trading firms across Kuwait.</p>
+        </div>
+      </div>
+      <div class="corp-side">
+        <figure class="corp-media reveal-img">
+          <img src="/demos/car-rental-website-kuwait/img/fleet-1024.webp" srcset="/demos/car-rental-website-kuwait/img/fleet-640.webp 640w, /demos/car-rental-website-kuwait/img/fleet-1024.webp 1024w, /demos/car-rental-website-kuwait/img/fleet-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 100vw" width="1600" height="1073" loading="lazy" decoding="async" alt="A woman in a navy blazer and hijab walks along a row of identical white saloons and pickups in a bright covered company car park, holding a tablet.">
+          <span class="curtain" aria-hidden="true"></span>
+        </figure>
+        <div class="quote-card">
+          <p class="qc-label">Typical fleet quote</p>
+          <table class="qc-table">
+            <caption class="sr-only">A typical fleet quote</caption>
+            <tbody>
+              <tr><th scope="row">Cars</th><td>10 saloons</td></tr>
+              <tr><th scope="row">Term</th><td>24 months</td></tr>
+              <tr><th scope="row">Per car, per month</th><td><strong>from KWD 99</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="slot slot-dark">
+          <p class="slot-label">Commercial registration and insurance details</p>
+          <p class="slot-note">listed here on a live site</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.8 Requirements -->
+  <section class="section reqs" id="requirements" aria-labelledby="reqTitle">
+    <div class="wrap req-grid">
+      <div class="req-head">
+        <p class="kicker">Requirements</p>
+        <h2 id="reqTitle" class="h2" data-reveal>What you need to bring.</h2>
+        <p class="section-lede" data-reveal>Photos of your documents are enough to start. The driver checks the originals at handover.</p>
+      </div>
+      <div class="req-tabs">
+        <div class="tablist" role="tablist" aria-label="Who is leasing">
+          <button class="tab" role="tab" type="button" id="tab-residents" aria-controls="panel-residents" aria-selected="true">Residents</button>
+          <button class="tab" role="tab" type="button" id="tab-companies" aria-controls="panel-companies" aria-selected="false" tabindex="-1">Companies</button>
+          <button class="tab" role="tab" type="button" id="tab-visitors" aria-controls="panel-visitors" aria-selected="false" tabindex="-1">Visitors</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-residents" aria-labelledby="tab-residents" tabindex="0">
+          <ul class="req-list" role="list">
+            <li>Civil ID, both sides</li>
+            <li>A valid Kuwaiti driving licence</li>
+            <li>Minimum age 21, with one year of driving</li>
+            <li>Salary certificate or bank statement for leases of 12 months or longer</li>
+            <li>Refundable deposit KWD 100 by card or K-Net</li>
+          </ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-companies" aria-labelledby="tab-companies" tabindex="0" hidden>
+          <ul class="req-list" role="list">
+            <li>A copy of the company commercial licence</li>
+            <li>The authorised signatory's Civil ID</li>
+            <li>A purchase order or signed quote</li>
+            <li>Driver list with licence copies (we check each one)</li>
+          </ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-visitors" aria-labelledby="tab-visitors" tabindex="0" hidden>
+          <ul class="req-list" role="list">
+            <li>Passport with entry visa</li>
+            <li>Home driving licence plus an international driving permit</li>
+            <li>Minimum age 23</li>
+            <li>A card hold of KWD 150, released on return</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.9 How it works -->
+  <section class="section steps" id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="howTitle" class="h2" data-reveal>From quote to keys in four steps.</h2>
+      </div>
+      <div class="steps-track" aria-hidden="true"><span class="steps-bar"></span></div>
+      <ol class="steps-list" role="list">
+        <li data-stagger><span class="st-n">1</span><h3>Build your lease or call us.</h3><p>Pick the car, the term and the extras. The figure you see is the figure we quote.</p></li>
+        <li data-stagger><span class="st-n">2</span><h3>Send your documents by photo.</h3><p>Civil ID and licence from your phone. We confirm the same working day.</p></li>
+        <li data-stagger><span class="st-n">3</span><h3>Pick a delivery time.</h3><p>Morning, afternoon or evening, at home or at work, in any governorate.</p></li>
+        <li data-stagger><span class="st-n">4</span><h3>Sign on handover and drive.</h3><p>The driver walks you round the car, you sign, and the keys are yours.</p></li>
+      </ol>
+      <p class="steps-note" data-reveal>Most personal leases are on the road within 24 hours of the documents arriving.</p>
+    </div>
+  </section>
+
+  <!-- 7.10 Maintenance -->
+  <section class="section care" id="care" aria-labelledby="careTitle">
+    <div class="wrap care-grid">
+      <figure class="care-media reveal-img">
+        <img src="/demos/car-rental-website-kuwait/img/service-1024.webp" srcset="/demos/car-rental-website-kuwait/img/service-640.webp 640w, /demos/car-rental-website-kuwait/img/service-1024.webp 1024w, /demos/car-rental-website-kuwait/img/service-1600.webp 1600w" sizes="(min-width: 960px) 56vw, 100vw" width="1600" height="1195" loading="lazy" decoding="async" alt="A technician in navy coveralls kneels to check the front tyre of a white saloon in a clean, bright workshop with tools on the wall and an open roller door.">
+        <span class="curtain" aria-hidden="true"></span>
+      </figure>
+      <div class="care-copy">
+        <p class="kicker">The Shuwaikh service yard</p>
+        <h2 id="careTitle" class="h2 h2-sm" data-reveal>Checked before it leaves. Every time.</h2>
+        <p class="section-lede" data-reveal>Every car is checked in our Shuwaikh service yard before it leaves: tyres, brakes, fluids, AC and a full clean.</p>
+        <ul class="practices" role="list">
+          <li data-stagger><span class="pr-k">Age</span><span class="pr-v">Cars under 3 years old</span></li>
+          <li data-stagger><span class="pr-k">Handover</span><span class="pr-v">Checked before every handover</span></li>
+          <li data-stagger><span class="pr-k">Dashboard</span><span class="pr-v">No car leaves with a warning light</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.11 Lifestyle band -->
+  <section class="band" aria-labelledby="bandTitle">
+    <div class="band-grid">
+      <figure class="band-media">
+        <img class="band-img" src="/demos/car-rental-website-kuwait/img/family-800.webp" srcset="/demos/car-rental-website-kuwait/img/family-480.webp 480w, /demos/car-rental-website-kuwait/img/family-800.webp 800w, /demos/car-rental-website-kuwait/img/family-1200.webp 1200w" sizes="(min-width: 960px) 62vw, 100vw" width="1200" height="1490" loading="lazy" decoding="async" alt="A family on a palm-lined street at golden hour: the father lifts a cool box into the open boot of a white SUV while the mother holds the hand of a small child with a beach ball, the sea at the end of the road.">
+      </figure>
+      <div class="band-panel" data-reveal>
+        <p class="kicker">For families</p>
+        <h2 id="bandTitle" class="h2 h2-sm">The second car, for as long as you need it.</h2>
+        <p>A second car for the school run, the Friday beach, the trip to Jahra to see family. Lease it for the months you need it.</p>
+        <a class="text-link" href="#calculator" data-car="suv">Price a Family SUV <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.12 FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq-grid">
+      <div class="faq-head">
+        <p class="kicker">FAQ</p>
+        <h2 id="faqTitle" class="h2" data-reveal>Questions people ask before they sign.</h2>
+        <p class="section-lede">Anything else, call the leasing desk on +965&nbsp;0000&nbsp;0000, Saturday to Thursday, 8&nbsp;am to 9&nbsp;pm.</p>
+      </div>
+      <div class="faq-list">
+        <details class="qa"><summary><span>Can I end the lease early?</span><span class="qa-ic" aria-hidden="true"></span></summary><div class="qa-a"><p>Yes, with 30 days' notice. If you leave before the term ends, we recalculate at the rate for the time you kept the car. No other penalty.</p></div></details>
+        <details class="qa"><summary><span>What happens if I have an accident?</span><span class="qa-ic" aria-hidden="true"></span></summary><div class="qa-a"><p>Call us first, then the police as usual. We handle the insurance claim and bring a replacement car within 4 hours in the main areas. You pay the excess only if you were at fault, and nothing at all with zero-excess cover.</p></div></details>
+        <details class="qa"><summary><span>Who pays for traffic fines?</span><span class="qa-ic" aria-hidden="true"></span></summary><div class="qa-a"><p>You do. We send each fine to you as it is registered, with the date and place, so there are no surprises when you hand the car back.</p></div></details>
+        <details class="qa"><summary><span>Can I drive to Saudi Arabia or another GCC country?</span><span class="qa-ic" aria-hidden="true"></span></summary><div class="qa-a"><p>Yes, with 7 days' notice and a cross-border insurance add-on. We prepare the authorisation letter.</p></div></details>
+        <details class="qa"><summary><span>Can I change the car during the lease?</span><span class="qa-ic" aria-hidden="true"></span></summary><div class="qa-a"><p>Yes, once a year at no fee, to any class. The monthly price changes to match.</p></div></details>
+        <details class="qa"><summary><span>What if I go above my kilometres?</span><span class="qa-ic" aria-hidden="true"></span></summary><div class="qa-a"><p>Each extra kilometre costs 25 fils. We tell you halfway through the month if you are on track to go over.</p></div></details>
+        <details class="qa"><summary><span>Do you lease to new arrivals before the Civil ID is ready?</span><span class="qa-ic" aria-hidden="true"></span></summary><div class="qa-a"><p>We can start a monthly rental on your passport and residence visa, then move it to a lease when the Civil ID arrives.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.13 CTA -->
+  <section class="cta" aria-labelledby="ctaTitle">
+    <div class="wrap cta-inner">
+      <h2 id="ctaTitle" class="cta-title" data-reveal>Your car, at your door, tomorrow morning.</h2>
+      <div class="cta-side">
+        <p data-reveal>Send us your area and the car you want. We reply with a fixed price and a delivery time.</p>
+        <div class="cta-actions" data-reveal>
+          <a class="btn btn-ink btn-lg" href="#calculator">Build my lease</a>
+          <a class="btn btn-ink-line btn-lg" href="tel:+96500000000">Call +965&nbsp;0000&nbsp;0000</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 7.14 Footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand brand-light" href="#top" aria-label="Sanbouk car leasing, back to the start">
+          <svg class="brand-mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#0A4D8C"/><path d="M38 11 C29 17 21 27 17 39 H38 Z" fill="#FFFFFF"/><rect x="40" y="13" width="3" height="26" rx="1.5" fill="#FFFFFF"/><path d="M8 40 L53 44 C51 50 46 53 40 53 H25 C18 53 12 48 8 40 Z" fill="#FFFFFF"/></svg>
+          <span class="brand-word">Sanbouk</span>
+        </a>
+        <p class="foot-ar" lang="ar" dir="rtl">سنبوك لتأجير السيارات</p>
+        <p class="foot-tag">Lease it monthly. We look after the rest.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h2 class="foot-h">Leasing</h2>
+          <ul>
+            <li><a href="#leasing">Monthly</a></li>
+            <li><a href="#calculator" data-term="12">Yearly</a></li>
+            <li><a href="#companies">Companies</a></li>
+            <li><a href="#calculator">Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Rental</h2>
+          <ul>
+            <li><a href="#daily">Daily</a></li>
+            <li><a href="#daily">Weekly</a></li>
+            <li><a href="#delivery">Airport delivery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Help</h2>
+          <ul>
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#delivery">Delivery areas</a></li>
+          </ul>
+        </div>
+        <div class="foot-contact">
+          <h2 class="foot-h">Contact</h2>
+          <ul>
+            <li>Sharq, Kuwait City</li>
+            <li><a href="tel:+96500000000">+965&nbsp;0000&nbsp;0000</a></li>
+            <li><a href="mailto:hello@sanbouk.example">hello@sanbouk.example</a></li>
+            <li><a href="mailto:fleet@sanbouk.example">fleet@sanbouk.example</a></li>
+            <li class="foot-hours">Open Saturday to Thursday, 8&nbsp;am to 9&nbsp;pm. Roadside help 24&nbsp;hours.</li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="slot slot-foot">
+      <p class="slot-label">Licences and insurance</p>
+      <p class="slot-note">listed here on a live site</p>
+    </div>
+    <div class="foot-base">
+      <p class="foot-concept">Concept build by Marketlube. Sanbouk is a fictional brand: its people, prices and details are made up for this demo. <a href="/projects/car-rental-website-kuwait" target="_top">About this concept build</a></p>
+      <p class="foot-small">Prices in Kuwaiti dinars. Service yard in Shuwaikh.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Quote dialog -->
+<dialog class="dlg" id="quoteDialog" aria-labelledby="qdTitle">
+  <div class="dlg-inner">
+    <div class="dlg-head">
+      <h2 id="qdTitle" class="dlg-title">Send me this quote</h2>
+      <button class="dlg-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="dlg-sum" id="qdSummary">Saloon, 12 months, 3,000 km a month. KWD 110 a month.</p>
+    <form class="dlg-form" novalidate>
+      <label class="fld"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="fld"><span>Mobile</span><input type="tel" name="mobile" inputmode="tel" autocomplete="tel" placeholder="+965" required></label>
+      <label class="fld"><span>Area</span>
+        <select name="area">
+          <option>Kuwait City and Sharq</option><option>Hawalli</option><option>Salmiya</option><option>Farwaniya</option><option>Mubarak Al-Kabeer</option><option>Jahra</option><option>Ahmadi and Fahaheel</option><option>Kuwait International Airport</option>
+        </select>
+      </label>
+      <fieldset class="fld fld-radio">
+        <legend>Do you hold a Kuwaiti Civil ID?</legend>
+        <label><input type="radio" name="civil" value="yes" checked> Yes</label>
+        <label><input type="radio" name="civil" value="no"> Not yet</label>
+      </fieldset>
+      <button class="btn btn-coral btn-lg btn-block" type="submit">Send my quote</button>
+      <p class="dlg-fine">We reply with a fixed price and a delivery time.</p>
+    </form>
+  </div>
+</dialog>
+
+<!-- Fleet dialog -->
+<dialog class="dlg" id="fleetDialog" aria-labelledby="fdTitle">
+  <div class="dlg-inner">
+    <div class="dlg-head">
+      <h2 id="fdTitle" class="dlg-title">Ask for a fleet quote</h2>
+      <button class="dlg-close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="dlg-sum">The fleet desk replies within one working day with a fixed per-car price.</p>
+    <form class="dlg-form" novalidate>
+      <label class="fld"><span>Company name</span><input type="text" name="company" autocomplete="organization"></label>
+      <label class="fld"><span>Contact name</span><input type="text" name="contact" autocomplete="name"></label>
+      <label class="fld"><span>Number of cars</span><input type="number" name="cars" min="5" max="500" value="10" inputmode="numeric"></label>
+      <fieldset class="fld fld-radio">
+        <legend>Car types</legend>
+        <label><input type="checkbox" name="types" value="saloon" checked> Saloons</label>
+        <label><input type="checkbox" name="types" value="pickup"> Pickups</label>
+        <label><input type="checkbox" name="types" value="suv"> SUVs</label>
+        <label><input type="checkbox" name="types" value="city"> City cars</label>
+      </fieldset>
+      <label class="fld"><span>Start month</span>
+        <select name="start">
+          <option>November 2026</option><option>December 2026</option><option>January 2027</option><option>February 2027</option><option>March 2027</option>
+        </select>
+      </label>
+      <button class="btn btn-coral btn-lg btn-block" type="submit">Send to the fleet desk</button>
+    </form>
+  </div>
+</dialog>
+
+<script src="/demos/_vendor/gsap.min.js"></script>
+<script src="/demos/_vendor/ScrollTrigger.min.js"></script>
+<script src="/demos/_vendor/SplitText.min.js"></script>
+<script src="/demos/_vendor/lenis.min.js"></script>
+<script src="/demos/car-rental-website-kuwait/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+{
+ "country": "Oman",
+ "cities": [
+  {
+   "name": "Muscat",
+   "notes": "Capital, and where nearly all competitors are. Clutch's Oman web developer list (read 2026-10-27) has 37 firms: 28 are headquartered in Oman, almost all in Muscat or Seeb (Sib), and 9 are foreign firms with a Muscat office, four of them Indian (Flairtek, Olive, Codenzic, EVOQINS). Mercury Oman and Fonex give Al Khuwair addresses, and Gazelle gives Bousher. The organic results for 'web design company muscat' are mostly directories. In Oman this query probably also shows a map pack, but the US-located search tool could not see it, and Marketlube cannot legitimately appear in one (no office there, and Google Business Profile does not accept virtual offices). Page angle: English and Arabic sites for corporate, contracting and professional-services firms; checkout through OmanNet, Thawani or AmwalPay; PDPL-ready forms. Link the Muscat engineering and construction concept build (c10), labelled as a concept."
+  },
+  {
+   "name": "Sohar",
+   "notes": "Capital of Al Batinah North. It is an industrial hub built around Sohar Industrial Port: established 2002, over USD 12 billion invested, with steel and Sohar Aluminium among its industries. 2016 population 221,605 (Wikipedia, read 2026-10-27; medium confidence). No Sohar-based web firm ranked for 'web design company Sohar Oman'. The results were freelancer marketplaces (Qureos in English and Arabic, DesignCrowd), Muscat firms and directories. Competition is very low and demand is unmeasured. Section angle: B2B sites for manufacturers, logistics firms and contractors serving the port and industrial zone, such as company profiles for tenders and prequalification, certification and HSE pages, bilingual layouts and pages that load fast on site teams' phones. Keep this as a section of the Oman page, never a separate URL."
+  },
+  {
+   "name": "Salalah",
+   "notes": "Capital of Dhofar and Oman's third-largest city. The Port of Salalah is a major transshipment hub and the Salalah Free Zone is growing. The khareef monsoon season (about June to September) drives tourism: more than 600,000 visitors in 2017 (Wikipedia, read 2026-10-27; medium confidence). Clutch lists one Salalah web firm (Logicorp Technologies). The English results for 'web design company Salalah' were mostly irrelevant (Dar es Salaam agencies) plus directories (D&B, Qureos, DesignCrowd), so the query is effectively uncontested and its demand is unmeasured. Section angle: seasonal hotel, tour, apartment and car-rental booking sites that must hold up at khareef peaks, Arabic for GCC visitors, mobile-first checkout with Apple Pay and local gateways, and B2B sites for logistics firms near the port and free zone."
+  }
+ ],
+ "keywords": [
+  {
+   "term": "website development company oman",
+   "demand": "Part of the WEB-OMN cluster, about 1,050 searches a month for Oman web terms combined (Google Keyword Planner, India IP, October 2026). No per-term split.",
+   "intent": "Commercial: shortlisting a vendor",
+   "source": "Marketlube GKP notes in the brief; search results checked 2026-10-27"
+  },
+  {
+   "term": "web development company in oman",
+   "demand": "Inside the same WEB-OMN cluster (about 1,050 a month combined)",
+   "intent": "Commercial: shortlisting a vendor",
+   "source": "Marketlube GKP notes; search results checked 2026-10-27"
+  },
+  {
+   "term": "web design company muscat",
+   "demand": "Inside the WEB-OMN cluster; per-term volume not measured",
+   "intent": "Commercial and local. A map pack is likely in Oman, which a remote team cannot enter",
+   "source": "Marketlube GKP notes; search results checked 2026-10-27 (US-located tool, map pack not visible)"
+  },
+  {
+   "term": "website design oman",
+   "demand": "Inside the WEB-OMN cluster; per-term volume not measured",
+   "intent": "Commercial",
+   "source": "Marketlube GKP notes; search results checked 2026-10-27"
+  },
+  {
+   "term": "website design muscat",
+   "demand": "Inside the WEB-OMN cluster; not searched separately",
+   "intent": "Commercial and local",
+   "source": "Marketlube GKP notes"
+  },
+  {
+   "term": "ecommerce website development oman",
+   "demand": "Not measured",
+   "intent": "Commercial: an online store with local payments. Pairs with the OmanNet, Thawani, AmwalPay and MoCIIP e-commerce licence content",
+   "source": "Inferred from ranking pages' FAQs (RedBerries, Apptunix); not in GKP notes"
+  },
+  {
+   "term": "website design cost oman / website price oman (OMR)",
+   "demand": "Not measured",
+   "intent": "Commercial investigation: budgeting",
+   "source": "OMR cost guides rank for price queries (Mercury Oman, Gazelle, Tatbiqi, EMAR, Fonex), 2026-10-27"
+  },
+  {
+   "term": "arabic website design oman / bilingual website oman",
+   "demand": "Not measured",
+   "intent": "Commercial",
+   "source": "Arabic and RTL questions appear in ranking pages' FAQs (RedBerries, Apptunix)"
+  },
+  {
+   "term": "web design company sohar",
+   "demand": "Not measured; likely very low",
+   "intent": "Commercial and local",
+   "source": "Search results checked 2026-10-27: no Sohar-based agency ranks"
+  },
+  {
+   "term": "web design company salalah",
+   "demand": "Not measured; likely very low",
+   "intent": "Commercial and local",
+   "source": "Search results checked 2026-10-27: results mostly irrelevant (Dar es Salaam)"
+  },
+  {
+   "term": "\u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0645\u0633\u0642\u0637 / \u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0641\u064a \u0639\u0645\u0627\u0646",
+   "demand": "Not measured. Earlier research found about 93% of Arabic IT demand in the Gulf is Saudi, so Omani Arabic demand is probably small",
+   "intent": "Commercial, Arabic-language",
+   "source": "Arabic search checked 2026-10-27: thin results (Sortlist, Khamsat, job boards)"
+  },
+  {
+   "term": "thawani payment gateway integration",
+   "demand": "Not measured",
+   "intent": "Implementation: a developer for a checkout",
+   "source": "Thawani's gateway page lists a REST API, SDKs and webhooks (read 2026-10-27)"
+  },
+  {
+   "term": "pdpl website compliance oman",
+   "demand": "Not measured",
+   "intent": "Informational, from businesses checking their forms and cookies",
+   "source": "PDPL fully enforced from 5 February 2026 (SearchInform, 2026-02-18)"
+  },
+  {
+   "term": "fawtara e-invoicing integration oman",
+   "demand": "Not measured",
+   "intent": "Informational B2B; rising before the 1 April 2027 start",
+   "source": "Oman Observer, 2026-08-09"
+  }
+ ],
+ "serp": [
+  {
+   "query": "website development company oman",
+   "results": [
+    {
+     "title": "Web Development Company Oman (Apptunix)",
+     "url": "https://www.apptunix.com/web-development-company-oman/",
+     "kind": "Agency landing page from a firm outside Oman (offices in Dubai, New York, London and Punjab; no Oman office listed)",
+     "notes": "Its H1 claims 'Top' status in Oman. It has a 6-step process and a long FAQ in four groups: cost and timelines, legal and compliance (PDPL, local gateways, MTCIT standards, code ownership), support, and hosting. It names Muscat, Sohar and Salalah, OmanNet and Thawani. Timelines: 4 to 6 weeks for a corporate site, 8 to 12+ weeks for complex builds. The portfolio is non-Omani (ISUZU, MAF, Namshi). It lacks prices, an Omani address, an Arabic version and Omani case studies, and its client counts are inconsistent."
+    },
+    {
+     "title": "Website Design Services Company in Muscat, Oman (RedBerries)",
+     "url": "https://redberries.ae/oman/services/website-design-services/",
+     "kind": "Agency service page in an /oman/ folder on a .ae domain (Dubai numbers marked 'Head Office')",
+     "notes": "Has USD packages ($3,000, $6,000 and $9,000 for CMS sites; $6,500 for e-commerce), a 4-step process and 10 FAQs (cost, time, custom or template, mobile, Arabic RTL, SEO, redesign, e-commerce, maintenance). The portfolio is 22 client names with no case detail. Also a Google reviews widget, a 120-day warranty and an Oman-format call button. It lacks an Omani address, a map, an Arabic page, OMR prices, Sohar and Salalah, named Omani gateways and visible schema."
+    },
+    {
+     "title": "Gulf web design oman (ThemeForest user afaijas)",
+     "url": "https://themeforest.net/user/afaijas",
+     "kind": "Marketplace profile",
+     "notes": "Template author profile for Gulf Web Designs. Not a service page."
+    },
+    {
+     "title": "GULFCYBERTECH E-Solutions Careers",
+     "url": "https://www.gulftalent.com/companies/gulfcybertech-e-solutions",
+     "kind": "Job-site company page",
+     "notes": "Says the firm has operated in Oman since 2003."
+    },
+    {
+     "title": "Masirat Technology",
+     "url": "https://peerlist.io/company/masirat",
+     "kind": "Company profile",
+     "notes": "Muscat firm offering web, app and UI/UX work."
+    },
+    {
+     "title": "Web developers in Oman (Clutch)",
+     "url": "https://clutch.co/om/web-developers",
+     "kind": "Directory",
+     "notes": "37 firms: 28 headquartered in Oman (mostly Muscat), 9 foreign with an Oman office, including Indian firms. Common listing: $1,000+ minimum and $25 to $49 an hour. Says 'We may earn a fee for some placements'."
+    },
+    {
+     "title": "Digital agencies in Oman (Clutch)",
+     "url": "https://clutch.co/om/agencies/digital",
+     "kind": "Directory",
+     "notes": "Second Clutch listing on the same results page."
+    },
+    {
+     "title": "AbuData Creative Studio (Clutch profile)",
+     "url": "https://clutch.co/profile/abudata-creative-studio",
+     "kind": "Directory profile",
+     "notes": "Muscat, $1,000+ minimum, $25 to $49 an hour, markets bilingual Arabic and English (RTL) work."
+    },
+    {
+     "title": "Web development agencies in Oman (GoodFirms)",
+     "url": "https://www.goodfirms.co/companies/web-development-agency/oman",
+     "kind": "Directory",
+     "notes": "Our fetch was blocked (403). The search snippet said 24 firms were reviewed as of August 2026, with a median rate of $37 an hour. Unverified."
+    }
+   ],
+   "whatWins": "Long Oman landing pages from agencies outside Oman (Apptunix, RedBerries) plus directories (three Clutch URLs and GoodFirms). The winning pages put Oman in the URL and H1 and have a process section, 10 or more FAQs (cost, timeline, Arabic RTL, PDPL, gateways, maintenance) and a portfolio. RedBerries also shows USD packages and Google reviews. Neither top agency page shows an Omani street address, a map or an Arabic version, so a local address is not needed to rank organically for this query. What they lack: prices in OMR, named Omani case studies, real Sohar and Salalah content, and any mention of the Stripe gap, Ma'roof Oman, Fawtara e-invoicing or VAT-inclusive pricing. They also show no complete, viewable builds. Caveat: the search tool runs from the US, so a Muscat searcher may see a map pack and different local results."
+  },
+  {
+   "query": "web design company muscat",
+   "results": [
+    {
+     "title": "Website Design Services Company in Muscat, Oman (RedBerries)",
+     "url": "https://redberries.ae/oman/services/website-design-services/",
+     "kind": "Agency service page (Dubai-based)",
+     "notes": "Same page as above. It is the only agency landing page in this organic list."
+    },
+    {
+     "title": "Gulf Web Design Oman (GoodFirms profile)",
+     "url": "https://www.goodfirms.co/company/gulf-web-design-oman",
+     "kind": "Directory profile",
+     "notes": "Muscat firm, building sites since 2001 and in Oman since 2004, $25 to $49 an hour. Mostly WordPress."
+    },
+    {
+     "title": "GULFCYBERTECH E-Solutions Careers",
+     "url": "https://www.gulftalent.com/companies/gulfcybertech-e-solutions",
+     "kind": "Job-site company page",
+     "notes": "Incorporated in Oman since 2003. Reports an Oman Web Awards win (2009/2010)."
+    },
+    {
+     "title": "Unveiling the essence of Muscat web design (Arabic blog)",
+     "url": "https://muscat.odoo.com/ar/blog/lsfr-1/unveiling-the-essence-of-muscat-web-design-1",
+     "kind": "Arabic blog post on an Odoo-hosted site",
+     "notes": "Not fetched. Generic content that ranks on keyword match."
+    },
+    {
+     "title": "Digital agencies in Oman (Clutch)",
+     "url": "https://clutch.co/om/agencies/digital",
+     "kind": "Directory",
+     "notes": "Lists Muscat firms such as Osprey Digital (2 to 9 staff, $1,000+ minimum)."
+    },
+    {
+     "title": "Design services in Oman (Coresignal)",
+     "url": "https://coresignal.com/discover/design-services/oman/",
+     "kind": "Company data listing",
+     "notes": "Raw company data (for example Tuhur, founded 2011). Thin."
+    },
+    {
+     "title": "Digital marketing agencies in Oman (Clutch)",
+     "url": "https://clutch.co/om/agencies/digital-marketing",
+     "kind": "Directory",
+     "notes": "Directory listing."
+    },
+    {
+     "title": "Web development agencies in Muscat (GoodFirms)",
+     "url": "https://www.goodfirms.co/companies/web-development-agency/muscat",
+     "kind": "Directory",
+     "notes": "Lists Pinky Bell Technologies, Concept Solutions and Masirat."
+    },
+    {
+     "title": "Hire a web designer in Muscat (Qureos, Arabic)",
+     "url": "https://app.qureos.com/ar/hire/web-designer-in-oman-muscat",
+     "kind": "Hiring marketplace location page",
+     "notes": "Freelancer and job marketplace."
+    }
+   ],
+   "whatWins": "Directories and marketplaces dominate (two GoodFirms, two Clutch, Coresignal, Qureos), with one agency page (RedBerries) and one generic Arabic blog. In Oman a Muscat query is likely to show a map pack (not visible from the US-located tool). Google ranks local results by relevance, distance and prominence and needs a real, staffed location, so Marketlube cannot appear in that pack and should aim for the organic results. The organic pages here are thin and generic, which leaves room for an Oman-specific page with real sources."
+  },
+  {
+   "query": "website design oman",
+   "results": [
+    {
+     "title": "Website Design Services Company in Muscat, Oman (RedBerries)",
+     "url": "https://redberries.ae/oman/services/website-design-services/",
+     "kind": "Agency service page (Dubai-based)",
+     "notes": "Ranks first for all three main queries."
+    },
+    {
+     "title": "Gulf web design oman (ThemeForest)",
+     "url": "https://themeforest.net/user/afaijas",
+     "kind": "Marketplace profile",
+     "notes": "Template author profile."
+    },
+    {
+     "title": "Unveiling the essence of Muscat web design (Arabic blog)",
+     "url": "https://muscat.odoo.com/ar/blog/lsfr-1/unveiling-the-essence-of-muscat-web-design-1",
+     "kind": "Arabic blog post",
+     "notes": "Generic content."
+    },
+    {
+     "title": "Web design companies in the Sultanate of Oman (TechBehemoths)",
+     "url": "https://techbehemoths.com/companies/web-design/sultanate-of-oman",
+     "kind": "Directory",
+     "notes": "Lists only 2 companies."
+    },
+    {
+     "title": "Website design in Oman (WebCity)",
+     "url": "https://webcityco.com/en/?p=9594",
+     "kind": "Article from a non-Omani firm (Business Bay, Dubai; founded in Iran)",
+     "notes": "No prices and no Oman specifics (no gateways, PDPL, VAT or .om), yet it ranks."
+    },
+    {
+     "title": "Web designers in Oman (Clutch)",
+     "url": "https://clutch.co/om/web-designers",
+     "kind": "Directory",
+     "notes": "20 profiles, all in Muscat or Sib. Haweya is first with 7 reviews. None in Sohar or Salalah."
+    },
+    {
+     "title": "Hire a web designer in Sohar (Qureos)",
+     "url": "https://app.qureos.com/hire/web-designer-in-oman-sohar",
+     "kind": "Hiring marketplace location page",
+     "notes": "An English and an Arabic version both rank."
+    },
+    {
+     "title": "Design services in Oman (Coresignal)",
+     "url": "https://coresignal.com/discover/design-services/oman/",
+     "kind": "Company data listing",
+     "notes": "Thin."
+    }
+   ],
+   "whatWins": "The same pattern: one agency page, several directories and a generic article from a firm outside Oman. Content depth is low, so a specific, sourced and useful Oman page can compete organically. Marketplace pages named after Sohar fill the gap where no local agency exists."
+  },
+  {
+   "query": "web design company Sohar Oman",
+   "results": [
+    {
+     "title": "Hire a web designer in Sohar (Qureos)",
+     "url": "https://app.qureos.com/hire/web-designer-in-oman-sohar",
+     "kind": "Hiring marketplace",
+     "notes": "Freelancers, not agencies."
+    },
+    {
+     "title": "Hire web designers from Sohar (DesignCrowd)",
+     "url": "https://www.designcrowd.com/designers/web/oman/sohar",
+     "kind": "Freelance marketplace",
+     "notes": "Location page."
+    },
+    {
+     "title": "Web designers in Oman (Clutch)",
+     "url": "https://clutch.co/om/web-designers",
+     "kind": "Directory",
+     "notes": "No Sohar firms listed."
+    },
+    {
+     "title": "Gulf Web Design Oman (GoodFirms)",
+     "url": "https://www.goodfirms.co/company/gulf-web-design-oman",
+     "kind": "Directory profile",
+     "notes": "Muscat firm, not Sohar."
+    }
+   ],
+   "whatWins": "No Sohar-based agency ranks. Demand is very low and unmeasured, and so is competition. A real Sohar section on the Oman page can pick up this long tail without a separate city page."
+  },
+  {
+   "query": "web design company Salalah",
+   "results": [
+    {
+     "title": "Designers Den (GoodFirms profile)",
+     "url": "https://www.goodfirms.co/company/designers-den-com",
+     "kind": "Directory profile",
+     "notes": "Its relevance to Salalah is unclear."
+    },
+    {
+     "title": "Computer systems design companies in Dhofar (D&B)",
+     "url": "https://www.dnb.com/business-directory/company-information.computer_systems_design_and_related_services.om.dhofar_governorate.html?page=2",
+     "kind": "Business directory",
+     "notes": "Unnamed small firms in Dhofar."
+    },
+    {
+     "title": "Hire a UX designer in Salalah (Qureos, Arabic)",
+     "url": "https://app.qureos.com/ar/hire/ux-designer-in-oman-salalah",
+     "kind": "Hiring marketplace",
+     "notes": "Freelancers."
+    },
+    {
+     "title": "Dar es Salaam web design pages",
+     "url": "https://achisystems.co.ke/dar-es-salaam-web-design-service-providers/",
+     "kind": "Irrelevant result",
+     "notes": "The search engine confuses Salalah with Dar es Salaam."
+    }
+   ],
+   "whatWins": "Effectively uncontested and mostly irrelevant. Clutch lists one Salalah firm (Logicorp Technologies). A Salalah section built on khareef-season and port or free-zone needs would be the most relevant content available."
+  },
+  {
+   "query": "\u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0641\u064a \u0639\u0645\u0627\u0646 \u0645\u0633\u0642\u0637 \u0634\u0631\u0643\u0629",
+   "results": [
+    {
+     "title": "Muscat Marketing Hub (Sortlist)",
+     "url": "https://www.sortlist.co.uk/agency/muscat-marketing-hub",
+     "kind": "Agency listing on a marketplace",
+     "notes": "The only clear Muscat web design agency in the Arabic results. Custom, responsive sites, booking systems and stores."
+    },
+    {
+     "title": "Muscat services (Khamsat)",
+     "url": "https://khamsat.com/services/\u0645\u0633\u0642\u0637",
+     "kind": "Arabic freelance marketplace",
+     "notes": "Freelancers."
+    },
+    {
+     "title": "Design jobs in Oman (Naukrigulf Arabic)",
+     "url": "https://arabic.naukrigulf.com/design-jobs-in-oman",
+     "kind": "Job board",
+     "notes": "Irrelevant (job ads)."
+    }
+   ],
+   "whatWins": "The Arabic results are thin: one marketplace agency listing, a freelancer marketplace and job boards. A properly translated Arabic version of the Oman page (its own URL, with hreflang) could compete; an English-only page cannot."
+  },
+  {
+   "query": "OMR website design package Oman basic business website price",
+   "results": [
+    {
+     "title": "Cost of Website Design in Oman: Full Pricing Guide (2026) (Mercury Oman)",
+     "url": "https://mercuryoman.com/articles/cost-of-website-design-oman/",
+     "kind": "Agency cost guide (Al Khuwair, Muscat), published 2026-02-14",
+     "notes": "Ranges in OMR by site type, plus hosting, domain, maintenance and content costs. Names Thawani."
+    },
+    {
+     "title": "The Cost of Website Design in Oman (Gazelle Business Solutions)",
+     "url": "https://www.gazelletec.com/the-cost-of-website-design-in-oman/",
+     "kind": "Agency cost guide (Muscat address; footer also lists a company in Nagercoil, India)",
+     "notes": "Ranges in OMR, comparing freelancers and agencies."
+    },
+    {
+     "title": "Pricing Plans (Tatbiqi)",
+     "url": "https://tatbiqi.om/en/pricing/",
+     "kind": "Omani store-builder pricing page",
+     "notes": "Monthly OMR plans, bilingual."
+    },
+    {
+     "title": "Web Development in Oman (EMAR)",
+     "url": "https://emar.marketing/web-development-in-oman/",
+     "kind": "Agency page (Muscat)",
+     "notes": "Basic corporate sites from OMR 80 to 200."
+    },
+    {
+     "title": "Website Development Oman (Fonex)",
+     "url": "https://fonex.fairoz.in/",
+     "kind": "Agency page on an Indian subdomain with an Al Khuwair, Muscat address",
+     "notes": "OMR packages from 100. Names Muscat, Sohar and Salalah."
+    },
+    {
+     "title": "Top Rated Website Design Company in Oman (Digital Marketing Oman)",
+     "url": "https://digitalmarketingoman.com/website-development/",
+     "kind": "Agency page",
+     "notes": "States two different starting prices (OMR 59 and OMR 150). No address."
+    }
+   ],
+   "whatWins": "Cost guides and price-led pages in OMR win price queries. That supports a costs section in OMR on the Oman page, if the founder approves printing an OMR figure."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "Payments: OmanNet debit cards",
+   "fact": "Every debit card issued in Oman carries the OmanNet brand, and Checkout.com puts OmanNet debit cards at about 95% of all cards in Oman. Online acceptance is gateway-only and needs a direct agreement with a local acquiring bank. Processing and settlement are in OMR, and only full refunds are supported (no partial refunds or recurring payments). The Central Bank of Oman built the OmanNet e-payment gateway with FSS (announced May 2015) to process national debit transactions so merchants in Oman can sell online.",
+   "sourceUrl": "https://www.checkout.com/payment-methods/omannet ; https://www.atmmarketplace.com/news/central-bank-of-oman-fss-partner-to-develop-national-payment-gateway/",
+   "sourceDate": "Checkout.com page undated, read 2026-10-27; ATM Marketplace published 2015-05-26, read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: Stripe is not available to Omani businesses",
+   "fact": "Oman is not among the 51 countries on Stripe's availability list, and Stripe Tax's Oman page marks 'Your business location' as not supported. An Omani merchant's website therefore needs a local payment provider or a bank gateway, not Stripe.",
+   "sourceUrl": "https://stripe.com/global ; https://docs.stripe.com/tax/supported-countries/asia-pacific/oman",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Thawani Pay",
+   "fact": "In May 2020 the Central Bank of Oman gave Thawani Technologies the first payment service provider licence granted to a non-bank fintech, and Thawani's site states it is 'Licensed by the Central Bank of Oman'. Its payment gateway page lists a REST API, iOS and Android SDKs, React/Next.js, Python/Laravel and Node.js/PHP libraries, and webhooks. Merchants register on the Thawani Pay Business Portal and complete verification.",
+   "sourceUrl": "https://timesofoman.com/article/88584-cbo-grants-first-payment-service-provider-license-to-thawani ; https://thawani.om/payment-gateway",
+   "sourceDate": "Times of Oman published 2020-05-30; Thawani pages read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: AmwalPay",
+   "fact": "AmwalPay (AMWAL ALRAQAMIA LLC, Muscat) is described as an Omani PSP licensed by the Central Bank of Oman. It offers a payment gateway for websites and apps with APIs and Shopify and WooCommerce connections, plus Pay by Link through WhatsApp, email or SMS. Its Shopify app was launched on 16 May 2025.",
+   "sourceUrl": "https://www.omanobserver.om/article/1196495/business/economy/oman-payment-platforms-move-towards-integrated-services ; https://apps.shopify.com/amwalpay",
+   "sourceDate": "Oman Observer published 2026-09-20; Shopify listing read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: Apple Pay",
+   "fact": "Apple lists Oman as an Apple Pay country. Apple Pay launched in Oman in September 2024; Gulf News named Bank Muscat, Sohar International, Sohar Islamic, Bank Dhofar, NBO, Dhofar Islamic and Al Muzn at launch, and Bank Nizwa added it later. Sohar International's launch is dated 25 September 2024.",
+   "sourceUrl": "https://support.apple.com/en-us/102775 ; https://gulfnews.com/business/markets/apple-pay-launches-in-oman-1.1727171867275 ; https://timesofoman.com/article/150214-sohar-international-brings-apple-pay-to-customers-in-oman",
+   "sourceDate": "Apple page read 2026-10-27; Gulf News updated 2024-09-24; Times of Oman published 2024-09-25",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: online payment growth",
+   "fact": "According to Ministry of Commerce figures reported by the Oman Observer, transactions through local electronic payment gateways came to about RO 3.2 billion in 2025, up 76.3% on 2024. The article treats this as an indicator, not the total size of e-commerce.",
+   "sourceUrl": "https://www.omanobserver.om/article/1194254/business/e-commerce-in-oman-from-an-emerging-sales-channel-to-a-driver-of-the-digital-economy",
+   "sourceDate": "Published 2026-08-10; read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: pay into the business, details that match the CR",
+   "fact": "The Ministry of Commerce, Industry and Investment Promotion (MoCIIP) warned in March 2025 about fake e-stores misusing commercial registrations. It told buyers to use licensed stores verified on Ma'roof Oman, to check that a store's contact details match its commercial registration, and never to pay into personal accounts. A store's site should therefore take payment to the business's own merchant account and show contact details that match its CR.",
+   "sourceUrl": "https://www.omanobserver.om/ampArticle/1167764",
+   "sourceDate": "Published 2025-03-17; read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: PDPL basics and penalties",
+   "fact": "The Personal Data Protection Law was issued by Royal Decree 6/2022 on 9 February 2022 and came into force one year later (February 2023). Criminal fines go up to OMR 500,000 for unlawful cross-border transfers (Art. 29) and up to OMR 100,000 for legal persons in some cases (Art. 30). The Ministry can also impose administrative fines up to OMR 2,000 and suspend permits.",
+   "sourceUrl": "https://decree.om/2022/rd20220006/ ; https://www.pinsentmasons.com/out-law/news/oman-data-protection-regulation-now-in-force",
+   "sourceDate": "decree.om read 2026-10-27; Pinsent Masons published 2024-02-15",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: explicit consent on forms",
+   "fact": "Processing personal data needs the person's explicit consent, and the controller must be able to prove that consent in writing (PDPL Art. 10). Consent can be withdrawn (Art. 11). In practice, enquiry and booking forms need an unticked consent box, a stored consent record and a way to withdraw.",
+   "sourceUrl": "https://decree.om/2022/rd20220006/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: privacy notice and DPO",
+   "fact": "Before processing, the controller must tell the person in writing who the controller and processor are, give the data protection officer's contact details, and state the purpose, the source, how the data is processed and disclosed, and the person's rights (PDPL Art. 14). Controllers must appoint a DPO (Art. 20), and the Executive Regulation requires the DPO's contact details to be published.",
+   "sourceUrl": "https://decree.om/2022/rd20220006/ ; https://www.dlapiper.com/en/insights/publications/2024/03/omans-leap-towards-data-protection-unveiling-the-new-implementing-regulation",
+   "sourceDate": "decree.om read 2026-10-27; DLA Piper published 2024-03-13",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: permit for sensitive data",
+   "fact": "Sensitive data (genetic, biometric and health data, racial origin, sex life, political or religious opinions, philosophical beliefs, criminal convictions) cannot be processed without a permit from the Ministry of Transport, Communications and IT (PDPL Art. 5). Under the Executive Regulation, the application includes the data protection policy and breach measures, the Ministry decides within 45 days and silence counts as refusal, and a permit lasts at most five years. This matters for clinic booking, patient forms, biometric attendance and some school features.",
+   "sourceUrl": "https://decree.om/2022/rd20220006/ ; https://www.pinsentmasons.com/out-law/news/oman-data-protection-regulation-now-in-force",
+   "sourceDate": "decree.om read 2026-10-27; Pinsent Masons published 2024-02-15",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: children",
+   "fact": "Processing a child's data needs a guardian's approval unless it serves the child's best interest under the regulation (PDPL Art. 6). This affects school, academy and tuition enquiry forms.",
+   "sourceUrl": "https://decree.om/2022/rd20220006/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: marketing messages",
+   "fact": "Written consent is required before sending commercial or marketing material (PDPL Art. 22), and the Executive Regulation requires a way to opt out. Newsletter, SMS and WhatsApp marketing sign-ups need their own opt-in and an unsubscribe route.",
+   "sourceUrl": "https://decree.om/2022/rd20220006/ ; https://www.dlapiper.com/en/insights/publications/2024/03/omans-leap-towards-data-protection-unveiling-the-new-implementing-regulation",
+   "sourceDate": "decree.om read 2026-10-27; DLA Piper published 2024-03-13",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: breach notice",
+   "fact": "Under the Executive Regulation, controllers must notify the Ministry within 72 hours of a breach that threatens people's rights, and must tell affected people when there is serious harm or high risk.",
+   "sourceUrl": "https://www.pinsentmasons.com/out-law/news/oman-data-protection-regulation-now-in-force",
+   "sourceDate": "Published 2024-02-15; read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: hosting and tools outside Oman",
+   "fact": "Transfers outside Oman are allowed only under the regulation's controls (PDPL Art. 23). The Executive Regulation generally requires the person's express consent, with exceptions for transfers under an international agreement Oman has signed and for anonymised data. There are no adequacy decisions or standard contracts, so the controller must assess each foreign processor itself. Hosting, analytics or form tools outside Oman therefore need consent wording and a vendor assessment.",
+   "sourceUrl": "https://www.pinsentmasons.com/out-law/news/oman-data-protection-regulation-now-in-force ; https://decree.om/2022/rd20220006/",
+   "sourceDate": "Pinsent Masons published 2024-02-15; decree.om read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: Executive Regulation dates and enforcement",
+   "fact": "The Executive Regulation (Ministerial Decision 34/2024) took effect in early February 2024 (sources give 29 January or 5 February) with a one-year grace period to 5 February 2025. MTCIT Decision 6/2025 extended that to February 2026. A vendor report says the grace period ended on 5 February 2026 and enforcement has begun.",
+   "sourceUrl": "https://www.pinsentmasons.com/out-law/news/oman-data-protection-regulation-now-in-force ; https://blog.decree.om/2025/extension-of-the-grace-period-to-comply-with-data-protection-regulation/ ; https://searchinform.com/blog/2026/2/18/oman-pdpl-2026-full-enforcement-dlp-compliance/",
+   "sourceDate": "Published 2024-02-15, 2025-01-19 and 2026-02-18; read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Tax: VAT rate and registration",
+   "fact": "Oman's standard VAT rate has been 5% since 16 April 2021. Registration is mandatory above OMR 38,500 of annual supplies and voluntary above OMR 19,250. The VAT Law is Royal Decree 121/2020, issued on 12 October 2020.",
+   "sourceUrl": "https://taxsummaries.pwc.com/oman/corporate/other-taxes ; https://decree.om/2020/rd20200121/",
+   "sourceDate": "PwC last reviewed 2026-07-07; both read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Tax: VAT-inclusive prices",
+   "fact": "The VAT Executive Regulations (Ministerial Decision 53/2021, published 14 March 2021) list failing to show prices of goods and services inclusive of VAT as an offence, in the OMR 1,000 to 10,000 penalty range. Prices on product, menu and booking pages should therefore be shown VAT-inclusive.",
+   "sourceUrl": "https://www.deloitte.com/middle-east/en/services/tax/perspectives/oman-issues-its-vat-executive-regulations.html",
+   "sourceDate": "Published 2021-03-16; read 2026-10-27 (the penalty schedule may have been updated since)",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Tax: e-invoicing (Fawtara)",
+   "fact": "Tax Authority Decision 189/2026 amends the VAT Executive Regulations. Electronic tax invoices become mandatory on 1 April 2027 for businesses with annual supplies above RO 5 million and on 1 October 2027 for all other VAT-registered businesses. Invoices must be XML, exchanged through e-invoicing service providers accredited by the Tax Authority, and paper, PDF or emailed images will not count. About 100 companies joined a voluntary pilot from late August 2026. A store or booking site for a VAT-registered business must pass its invoice data to an accredited provider or ERP, not just email a PDF.",
+   "sourceUrl": "https://www.omanobserver.om/article/1194184/business/oman-mandates-electronic-tax-invoices-from-april-2027 ; https://www.fonoa.com/resources/blog/oman-e-invoicing",
+   "sourceDate": "Oman Observer published 2026-08-09; Fonoa updated 2026-08-10; read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Tax: non-resident sellers of digital services",
+   "fact": "Remote sellers of digital or electronically supplied services to consumers in Oman have no registration threshold and must register for Omani VAT from the first sale. Sales to business customers in Oman do not trigger registration for the non-resident seller. One vendor guide adds that a buyer with a valid Omani VAT number accounts for the VAT itself (reverse charge).",
+   "sourceUrl": "https://docs.stripe.com/tax/supported-countries/asia-pacific/oman ; https://payproglobal.com/saas-sales-tax/oman/",
+   "sourceDate": "Read 2026-10-27 (vendor documentation, not the Tax Authority)",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Domains: the .om registry",
+   "fact": "The Telecommunications Regulatory Authority (TRA) manages and regulates .om and the Arabic .\u0639\u0645\u0627\u0646: it runs the registry and DNS and accredits registrars. It lists .om, .me.om, .com.om, .net.om, .co.om, .org.om, .edu.om, .museum.om and .gov.om. The rules are TRA Decision 1152/2/3/2022-5 on regulating domain names.",
+   "sourceUrl": "https://tra.gov.om/telecom?tab=domain ; https://tra.gov.om/telecom/domain/domain-name-regulations",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Domains: foreign companies and .om",
+   "fact": "Since a December 2025 TRA change, foreign companies can register .om, .com.om and .co.om without a trademark. They supply a commercial registration or equivalent company documents, and the name need not match the company name as long as it does not conflict with a trademark registered in Oman. One registrar says individuals cannot register .om, Omani companies need an Omani CR, private registration is not offered and processing takes about two months.",
+   "sourceUrl": "https://www.agip.com/news/en/news/23510 ; https://www.101domain.com/om.htm",
+   "sourceDate": "AGIP published 2025-12-11; 101domain read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "E-commerce: licence and seller duties",
+   "fact": "MoCIIP Ministerial Decision 499/2023 (September 2023, effective 90 days after publication) requires individuals and businesses to apply electronically for an e-commerce licence before selling online. Sellers must keep consumer data confidential and say how they protect it, report breaches to the authorities at once, and provide a complaints process, an exchange and return policy and contact details.",
+   "sourceUrl": "https://www.omanobserver.om/article/1142617/business/oman-unveils-new-e-commerce-regulatory-framework ; https://timesofoman.com/article/135856-mociip-issues-resolution-on-e-commerce-practise-in-oman",
+   "sourceDate": "Both published 2023-09-10; read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "E-commerce: Ma'roof Oman verification",
+   "fact": "Ma'roof Oman is MoCIIP's free platform where buyers can check that an online store is licensed. It had 340 stores registered in February 2026, and 416 stores with 794 verification requests by August 2026. As of August 2026, 19,366 e-commerce licences had been issued (10,454 active), plus 3,243 licences for marketing through social media. The Consumer Protection Authority, which logged 1,851 e-commerce complaints in the first eight months of 2025, tells sellers to get licensed through the Oman Business Platform and verify on Ma'roof. A licensed store's site can show its licence and link its Ma'roof listing.",
+   "sourceUrl": "https://tejarah.gov.om/media/news/ced1y174djgng3puktwwi9c9 ; https://www.omanobserver.om/article/1194254/business/e-commerce-in-oman-from-an-emerging-sales-channel-to-a-driver-of-the-digital-economy ; https://www.omanobserver.om/article/1177054/oman/community/1851-complaints-related-to-e-commerce-received-in-2025-cpa",
+   "sourceDate": "Published 2026-02-21, 2026-08-10 and 2025-09-24; read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Consumer protection: distance selling",
+   "fact": "MoCIIP amended the regulations on remote contracts under Article 33 of the Consumer Protection Law (Royal Decree 66/2014, issued 30 November 2014). Online sellers need approval from the authority, must show products accurately, must state where, when and how items are delivered, and need a clear exchange and return policy.",
+   "sourceUrl": "https://www.lexis.ae/2024/10/31/oman-new-ecommerce-regulations-to-protect-consumer-rights/ ; https://decree.om/2014/rd20140066/",
+   "sourceDate": "LexisNexis ME published 2024-10-31; decree.om read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Consumer protection: price display and Arabic",
+   "fact": "A law-firm founder's summary of the Consumer Protection Law and its Executive Regulation (as amended up to CPA Decision 1/2023) says prices must be displayed clearly, with Arabic required and other languages allowed. Restaurant, caf\u00e9 and accommodation price lists must include any applicable tax, and charging more than the advertised price carries OMR 2,000 to 50,000 fines or prison. The summary covers physical sales and does not say how this applies online.",
+   "sourceUrl": "https://timesofoman.com/article/173264-how-omans-consumer-protection-law-regulates-price-display",
+   "sourceDate": "Published 2026-06-20 (opinion piece); read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Language: Arabic",
+   "fact": "Arabic is the official language of the state (Basic Statute of the State, Royal Decree 6/2021, Art. 3). Consumer rules require Arabic for price display and invoices, but we found no rule requiring a private business website to have an Arabic version. Treat Arabic as a strong expectation, not a confirmed legal requirement.",
+   "sourceUrl": "https://decree.om/2021/rd20210006/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Language: Arabic version, technical setup",
+   "fact": "Google's guidance for language versions: give each language its own URL, have every version list itself and all the others with hreflang (ISO 639-1 language with an optional ISO 3166-1 region, such as ar-OM or en-OM), use full URLs, and add x-default for a fallback. Google does not use hreflang or the lang attribute to detect a page's language.",
+   "sourceUrl": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+   "sourceDate": "Last updated 2026-09-21; read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Recent law changes to check",
+   "fact": "Royal Decree 39/2025 (9 April 2025, Gazette 1591) issued a new Electronic Transactions Law and repealed Royal Decree 69/2008. Royal Decree 61/2026 (1 June 2026, Gazette 1651 on 7 June 2026) issued a new Cybercrime Law and repealed Royal Decree 12/2011. Their full texts were behind a login, so we did not review what they say. Any page copy about e-signatures, online contracts or content rules should be checked against them.",
+   "sourceUrl": "https://decree.om/2025/rd20250039/ ; https://decree.om/2026/rd20260061/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Currency and price format",
+   "fact": "The Omani rial (OMR) divides into 1,000 baisa, so prices have three decimals, and it is pegged at 1 OMR = 2.6008 USD. The Central Bank of Oman launched an official rial symbol on 19 November 2025 for financial, commercial and digital platforms. We could not confirm that it is in Unicode yet (the Unicode 18.0 page is a preliminary draft), so sites should keep 'OMR' or 'RO' as text. Omani media commonly write 'RO'.",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Omani_rial ; https://www.omanobserver.om/article/1179940/business/economy/symbol-for-omani-rial-launched",
+   "sourceDate": "Wikipedia read 2026-10-27; Oman Observer published 2025-11-19",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Usage: internet and mobile",
+   "fact": "DataReportal Digital 2026 Oman: population 5.54 million; 5.28 million internet users (95.3%); 6.93 million mobile connections (125% of the population), 98.2% of them broadband (3G, 4G or 5G). Median mobile download speed is 133.84 Mbps against 89.70 Mbps on fixed lines, so most visits will come from phones on fast networks.",
+   "sourceUrl": "https://datareportal.com/reports/digital-2026-oman",
+   "sourceDate": "Published 2025-11-08 (Simon Kemp, Kepios); figures for late 2025; read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Usage: social platforms",
+   "fact": "DataReportal Digital 2026 Oman: 3.44 million social media user identities (62.1% of the population). Ad reach: YouTube 3.44 million, Instagram 2.80 million, TikTok 2.73 million adults (68.4% of those 18+), Snapchat 2.35 million, Facebook 1.75 million, LinkedIn 1.30 million registered members, Messenger 925,000 and X 910,000.",
+   "sourceUrl": "https://datareportal.com/reports/digital-2026-oman",
+   "sourceDate": "Published 2025-11-08; read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Business norms: week and time zone",
+   "fact": "Oman's public and private sectors share a Friday and Saturday weekend, in place since May 2013. Oman uses Gulf Standard Time (UTC+4) with no daylight saving, so Calicut (IST, UTC+5:30) is 90 minutes ahead.",
+   "sourceUrl": "https://gulfnews.com/world/gulf/oman/oman-to-follow-uniform-friday-saturday-weekend-1.1167447 ; https://en.wikipedia.org/wiki/Time_in_Oman",
+   "sourceDate": "Gulf News last updated 2018-09-15 (original 2013 report); Wikipedia read 2026-10-27",
+   "confidence": "medium"
+  }
+ ],
+ "uniqueAngles": [
+  "Say plainly where the work happens: one office in Calicut, no office or staff in Oman, and travel for kick-offs or shoots when a project needs it. This matches the wording already on the GCC page (src/content/locations.ts). Calicut is 90 minutes ahead of Muscat (IST UTC+5:30, GST UTC+4), so most of the Omani working day overlaps ours. Also say plainly that Marketlube is not in Google Maps for Muscat because it has no office there. The two agency pages from outside Oman that rank highest (RedBerries in Dubai, Apptunix with offices in four countries) never say where their teams sit.",
+  "Show complete, working builds instead of a logo wall. Show the Muscat engineering and construction concept build (c10) with its full homepage in desktop and mobile frames, labelled 'Concept build by Marketlube', and link the Arabic right-to-left concept builds (c02 Riyadh, c08 Jeddah) as examples of RTL work. Ranking pages show client names or logos only: RedBerries lists 22 names with no case detail, and Mercury Oman shows a logo strip.",
+  "Publish an Oman launch checklist, which none of the ranking pages covers in full and most do not cover at all (EMAR, Digital Marketing Oman, Mercury's homepage). Items: OmanNet needs a bank acquirer; Stripe is not available to Omani businesses, so plan Thawani, AmwalPay or a bank gateway; Apple Pay has been live since September 2024; prices go in OMR with three decimals and include VAT; use the new rial symbol with an 'OMR' text fallback; PDPL needs consent boxes, a privacy notice, DPO contact, a sensitive-data permit where needed and consent for hosting outside Oman; stores need a MoCIIP e-commerce licence and a Ma'roof Oman link; invoice data must be ready for Fawtara from 1 April 2027.",
+  "Give each city a section with real differences, not swapped names. Muscat: corporate and government-facing firms, where nearly every competitor sits. Sohar: port and heavy-industry B2B (company profiles for tenders, certification and HSE pages, bilingual layouts, fast on site teams' phones). Salalah: khareef-season booking peaks from June to September, Arabic for GCC visitors, and port and free-zone logistics.",
+  "Be honest about Arabic. Right-to-left layouts are designed from the first wireframe, on separate Arabic URLs with hreflang. Arabic copy is written or approved by the client or their translator, matching the site's existing FAQ line 'Our Arabic work so far is design', unless the founder confirms an Arabic writer.",
+  "Offer English and Malayalam for Kerala-run trading, contracting, clinic and education businesses in Oman. The Indian community there is around 675,000, per an Indian government statement reported on 5 December 2025 (https://www.tribuneindia.com/news/world/india-oman-hold-14th-strategic-consultative-group-meeting/amp). The site already offers English and Malayalam versions for expat audiences.",
+  "One team handles the site, SEO, ads and video, so an Omani client's site is built to be found and to bring in enquiries without a second vendor. This is consistent with Marketlube's existing growth-partner positioning.",
+  "Fixed Gulf prices, never a live conversion of the rupee price (GULF_DINAR_NOTE in src/content/prices.ts). If the founder sets an OMR figure, state it as a 'from' price with what it buys. Apptunix and Mercury Oman's homepage show no prices at all, and the agency pages that do show prices mostly give bare starting figures."
+ ],
+ "pricingSignals": [
+  {
+   "fact": "RedBerries' Oman page (Dubai head office) prices in USD, not OMR: CMS sites at $3,000 (up to 5 pages), $6,000 (up to 10) and $9,000 (up to 15); WordPress or OpenCart e-commerce at $6,500; Magento and Core PHP quoted per scope. It includes a 120-day post-launch warranty.",
+   "sourceUrl": "https://redberries.ae/oman/services/website-design-services/"
+  },
+  {
+   "fact": "Mercury Oman (Al Khuwair, Muscat) cost guide, published 14 February 2026: landing page OMR 100 to 300; basic 5 to 7 page site OMR 300 to 800; professional 8 to 15 page site OMR 800 to 1,500; e-commerce (WooCommerce or Shopify) OMR 1,000 to 3,000; custom web app OMR 3,000 to 10,000+; domain OMR 5 to 15 a year; shared hosting OMR 15 to 50 a year; maintenance OMR 15 to 50 a month; content writing OMR 100 to 500.",
+   "sourceUrl": "https://mercuryoman.com/articles/cost-of-website-design-oman/"
+  },
+  {
+   "fact": "Gazelle Business Solutions (Muscat address; the footer also names an Indian company in Nagercoil) cost guide: basic OMR 100 to 400 (up to about 10 pages); business OMR 500 to 1,500; e-commerce OMR 1,000 to 5,000; custom web apps OMR 2,000 to 10,000; maintenance OMR 10 to 50 a month; freelancers OMR 100 to 3,000; agencies OMR 500 to 10,000+.",
+   "sourceUrl": "https://www.gazelletec.com/the-cost-of-website-design-in-oman/"
+  },
+  {
+   "fact": "EMAR Digital Solutions (Muscat): basic corporate sites from OMR 80 to 200; Laravel or ASP.NET projects quoted per scope.",
+   "sourceUrl": "https://emar.marketing/web-development-in-oman/"
+  },
+  {
+   "fact": "Digital Marketing Oman gives two different starting prices on the same page: 'Starts from OMR 59' in the header and 'Starting at OMR 150' in the FAQ.",
+   "sourceUrl": "https://digitalmarketingoman.com/website-development/"
+  },
+  {
+   "fact": "Fonex (Al Khuwair, Muscat address on an Indian subdomain): business website from OMR 100; packages at OMR 100, 150 and 250 (Arabic and English in the top package); e-commerce from OMR 250; redesign from OMR 120; SEO from OMR 80; hosting and maintenance from OMR 15 a month.",
+   "sourceUrl": "https://fonex.fairoz.in/"
+  },
+  {
+   "fact": "Tatbiqi, an Omani store-builder subscription: OMR 15, 25 or 30 a month, with 25% off for yearly billing. Add-ons: POS OMR 8, WhatsApp order alerts OMR 5 and loyalty OMR 3 a month. The Plus plan lists Visa, Mastercard, PayPal, Apple Pay and cash on delivery. This is a low-cost DIY alternative our page competes with.",
+   "sourceUrl": "https://tatbiqi.om/en/pricing/"
+  },
+  {
+   "fact": "Clutch's Oman web developer listings: most show a $1,000+ minimum project and $25 to $49 an hour; Synergy Labs and Foxcode list $25,000+ minimums, and EVOQINS and Codilar $10,000+. On the web designer list, Haweya's reviewed projects range from under $10,000 to $50,000 to $199,999.",
+   "sourceUrl": "https://clutch.co/om/web-developers"
+  },
+  {
+   "fact": "Apptunix publishes no prices ('customized pricing' on request) and quotes timelines instead: about 4 to 6 weeks for a standard corporate site and 8 to 12+ weeks for complex web apps or e-commerce.",
+   "sourceUrl": "https://www.apptunix.com/web-development-company-oman/"
+  },
+  {
+   "fact": "GoodFirms Oman web development category: a search snippet said 24 firms reviewed as of August 2026 with a median rate of $37 an hour. Our fetch was blocked (403), so this is unverified.",
+   "sourceUrl": "https://www.goodfirms.co/companies/web-development-agency/oman"
+  },
+  {
+   "fact": "Internal context, not for copying: Marketlube's 'Business website' row is from INR 60,000 or a Gulf figure of 8,000 (AED, QAR or SAR, up to 8 pages, 4 to 8 weeks), with no OMR figure set. Its comments say OMR figures print only on open proposals. At the USD pegs, 8,000 is about OMR 820 to 845 before DINAR_RULE rounding. That sits at or above the top of local 'basic site' ranges (OMR 80 to 800) and inside Mercury's professional tier.",
+   "sourceUrl": "/Users/althameem/Marketlube website/src/content/prices.ts"
+  }
+ ],
+ "risks": [
+  "Doorway risk: Google's spam policies list 'pages targeted at specific regions or cities that funnel users to one page' and 'substantially similar pages' as doorway abuse (https://developers.google.com/search/docs/essentials/spam-policies, updated 2026-08-28). The six country pages must differ in substance. On the Oman page, the Muscat, Sohar and Salalah sections must carry facts specific to each city, and there should be no city URLs or city-swapped paragraphs.",
+  "No Omani proof: Marketlube's Gulf work is in the UAE, Saudi Arabia and Qatar, with no Omani client. Do not imply Omani clients, local results or 'trusted by Omani businesses'. The only Oman project in the repo is the placeholder 'Tilecraft' dealer portal (src/content/projects/concepts-a.ts; real: false, noindex). Its copy reads like client work ('more than 120 dealers', an outcome line) and it is in the CRM category, which is out of scope tonight. Do not link or cite it from the Oman page, and flag it for relabelling later.",
+  "No local-presence signals: no Omani address, +968 number, map embed, 'Muscat office', LocalBusiness schema with an Omani address, or Google Business Profile in Oman. Google treats virtual offices as ineligible and caps service areas at about 2 hours' drive (https://support.google.com/business/answer/3038177), and ranks local results by distance among other factors (https://support.google.com/business/answer/7091). Use Service schema with areaServed for Oman and the three cities.",
+  "Claims to avoid: 'PDPL-compliant' or guaranteed compliance; 'MTCIT-approved'; 'Thawani or AmwalPay partner' (we know of no partnership); 'accredited e-invoicing provider'; 'Stripe for Oman'; 'local team'; best, top, number one or leading; ratings or review markup; testimonials; and any metrics or results for concept builds. Never copy competitors' prices or text.",
+  "Legal accuracy and freshness: several rules changed recently. The PDPL has been enforced since 5 February 2026, a new Electronic Transactions Law came in with Royal Decree 39/2025, a new Cybercrime Law with Royal Decree 61/2026, and e-invoicing under Decision 189/2026. Word legal points as what a site must handle, advise the client's lawyer or tax adviser to confirm them, show a 'last reviewed' date, and re-check before 1 April 2027.",
+  "Conflict with the pricing policy: src/content/prices.ts says Kuwait, Oman and Bahrain figures print only on open proposals, and the business website row has no OMR figure. Printing an OMR price on the Oman page needs the founder's figure and a policy decision. The Gulf figure works out to about OMR 820 to 845, above most local 'basic site' ranges (OMR 80 to 800), so lead with what the price buys and do not try to undercut.",
+  "Marketlube's own VAT position: selling electronically supplied services (for example hosting or a care plan) to Omani consumers or to businesses not registered for VAT may require Marketlube, as a non-resident, to register for Omani VAT from the first sale (Stripe Tax documentation). Sales to VAT-registered buyers fall under the reverse charge. Check with a tax adviser before billing hosting or care plans to Omani clients.",
+  "Thin demand and an uncertain view of the results: WEB-OMN is about 1,050 searches a month (India IP), and demand for Sohar, Salalah and Arabic terms is unmeasured. Our search checks used a US-located tool, so Muscat results (map pack, local agencies) may differ. Check Search Console after launch and record the reversal path: noindex the page or fold it into the GCC page if it earns no Omani impressions or enquiries within an agreed window.",
+  "Arabic: without a properly translated Arabic version, Arabic queries are out of reach, and machine-translated Arabic would hurt trust. Add Arabic only with native review.",
+  "Directories hold the results: Clutch has three of the nine results for the main query, and GoodFirms and marketplaces fill much of the rest. Clutch notes it 'may earn a fee for some placements'. Expect slow ranking movement.",
+  "Concept build safety (c10, Muscat): check the fictional brand name against Omani companies and trademarks, keep demo contact details non-working (any +968 number could belong to a real person), keep the demo noindexed, and keep the 'Concept build by Marketlube. Not a real company.' bar.",
+  "Rial symbol: the Central Bank of Oman's new symbol (launched 19 November 2025) may not render yet because its Unicode inclusion is unconfirmed. Always show 'OMR' or 'RO' as text.",
+  "Research gaps: the shared WebSearch budget ran out mid-task, so the following were not verified and are not used as facts: the India-Oman CEPA status, a reported rule that social media sellers must show licence numbers, GoodFirms' Oman figures (page blocked) and Central Bank of Oman pages (TLS error). Bank gateway terms (Bank Muscat, NBO, Sohar International) were not checked."
+ ]
+}

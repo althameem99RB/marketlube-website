@@ -55,7 +55,7 @@ export const DEFAULT_OG_IMAGE = {
  * lint fails any page without one.
  */
 const SEGMENT_OG =
-  /^\/(?:blog|services|industries|proposals)\/[^/]+$|^\/industries\/[^/]+\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$|^\/web-design-company-calicut$|^\/pricing$/;
+  /^\/(?:blog|services|industries|proposals|projects)\/[^/]+$|^\/industries\/[^/]+\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$|^\/web-design-company-calicut$|^\/website-development-company-(?:dubai|saudi-arabia|qatar|kuwait|bahrain|oman)$|^\/pricing$/;
 
 export function hasSegmentOgImage(path: string) {
   return SEGMENT_OG.test(path);

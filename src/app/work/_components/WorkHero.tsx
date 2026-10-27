@@ -11,6 +11,7 @@ import Link from "@/components/ui/IntentLink";
 import { HeroTitle } from "@/components/motion/HeroTitle";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { SiteStat } from "@/content/site";
+import { conceptBuilds } from "@/content/concept-builds";
 
 export function WorkHero({
   projects,
@@ -74,6 +75,19 @@ export function WorkHero({
               >
                 Read the case studies
               </Link>
+            </p>
+          )}
+          {/* the concept builds (27 Oct 2026): websites for fictional brands, on their own page, never mixed into this grid */}
+          {conceptBuilds.length > 0 && (
+            <p className="mt-4 text-[0.8125rem] leading-relaxed text-fg-3">
+              Websites we built for fictional brands, to show the craft by industry, are on{" "}
+              <Link
+                href="/projects"
+                className="text-fg-2 underline decoration-line-3 underline-offset-4 transition-colors duration-hover ease-hover hover:text-fg hover:decoration-fg/60"
+              >
+                our concept builds page
+              </Link>
+              .
             </p>
           )}
         </div>

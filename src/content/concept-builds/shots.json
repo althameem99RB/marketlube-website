@@ -1,0 +1,278 @@
+{
+ "training-academy-website-bahrain": {
+  "cover": {
+   "src": "/concept-builds/training-academy-website-bahrain/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/training-academy-website-bahrain/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/training-academy-website-bahrain/desktop.webp",
+   "width": 1440,
+   "height": 12184
+  },
+  "mobile": {
+   "src": "/concept-builds/training-academy-website-bahrain/mobile.webp",
+   "width": 390,
+   "height": 15906
+  },
+  "mobileTop": {
+   "src": "/concept-builds/training-academy-website-bahrain/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "construction-company-website-jeddah": {
+  "cover": {
+   "src": "/concept-builds/construction-company-website-jeddah/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/construction-company-website-jeddah/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/construction-company-website-jeddah/desktop.webp",
+   "width": 1440,
+   "height": 14214
+  },
+  "mobile": {
+   "src": "/concept-builds/construction-company-website-jeddah/mobile.jpg",
+   "width": 390,
+   "height": 16448
+  },
+  "mobileTop": {
+   "src": "/concept-builds/construction-company-website-jeddah/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "contracting-company-website-doha": {
+  "cover": {
+   "src": "/concept-builds/contracting-company-website-doha/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/contracting-company-website-doha/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/contracting-company-website-doha/desktop.webp",
+   "width": 1440,
+   "height": 13760
+  },
+  "mobile": {
+   "src": "/concept-builds/contracting-company-website-doha/mobile.webp",
+   "width": 390,
+   "height": 16309
+  },
+  "mobileTop": {
+   "src": "/concept-builds/contracting-company-website-doha/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "construction-company-website-muscat": {
+  "cover": {
+   "src": "/concept-builds/construction-company-website-muscat/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/construction-company-website-muscat/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/construction-company-website-muscat/desktop.webp",
+   "width": 1440,
+   "height": 11618
+  },
+  "mobile": {
+   "src": "/concept-builds/construction-company-website-muscat/mobile.jpg",
+   "width": 390,
+   "height": 16398
+  },
+  "mobileTop": {
+   "src": "/concept-builds/construction-company-website-muscat/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "school-website-abu-dhabi": {
+  "cover": {
+   "src": "/concept-builds/school-website-abu-dhabi/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/school-website-abu-dhabi/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/school-website-abu-dhabi/desktop.webp",
+   "width": 1440,
+   "height": 13389
+  },
+  "mobile": {
+   "src": "/concept-builds/school-website-abu-dhabi/mobile.webp",
+   "width": 390,
+   "height": 16132
+  },
+  "mobileTop": {
+   "src": "/concept-builds/school-website-abu-dhabi/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "builders-website-calicut": {
+  "cover": {
+   "src": "/concept-builds/builders-website-calicut/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/builders-website-calicut/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/builders-website-calicut/desktop.webp",
+   "width": 1440,
+   "height": 13531
+  },
+  "mobile": {
+   "src": "/concept-builds/builders-website-calicut/mobile.jpg",
+   "width": 390,
+   "height": 21922
+  },
+  "mobileTop": {
+   "src": "/concept-builds/builders-website-calicut/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "car-rental-website-dubai": {
+  "cover": {
+   "src": "/concept-builds/car-rental-website-dubai/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/car-rental-website-dubai/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/car-rental-website-dubai/desktop.webp",
+   "width": 1440,
+   "height": 12250
+  },
+  "mobile": {
+   "src": "/concept-builds/car-rental-website-dubai/mobile.webp",
+   "width": 390,
+   "height": 16042
+  },
+  "mobileTop": {
+   "src": "/concept-builds/car-rental-website-dubai/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "car-rental-website-kuwait": {
+  "cover": {
+   "src": "/concept-builds/car-rental-website-kuwait/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/car-rental-website-kuwait/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/car-rental-website-kuwait/desktop.webp",
+   "width": 1440,
+   "height": 12010
+  },
+  "mobile": {
+   "src": "/concept-builds/car-rental-website-kuwait/mobile.webp",
+   "width": 390,
+   "height": 15347
+  },
+  "mobileTop": {
+   "src": "/concept-builds/car-rental-website-kuwait/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "college-website-kochi": {
+  "cover": {
+   "src": "/concept-builds/college-website-kochi/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/college-website-kochi/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/college-website-kochi/desktop.webp",
+   "width": 1440,
+   "height": 14128
+  },
+  "mobile": {
+   "src": "/concept-builds/college-website-kochi/mobile.jpg",
+   "width": 390,
+   "height": 18578
+  },
+  "mobileTop": {
+   "src": "/concept-builds/college-website-kochi/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "college-website-dubai": {
+  "cover": {
+   "src": "/concept-builds/college-website-dubai/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/college-website-dubai/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/college-website-dubai/desktop.webp",
+   "width": 1440,
+   "height": 13703
+  },
+  "mobile": {
+   "src": "/concept-builds/college-website-dubai/mobile.webp",
+   "width": 390,
+   "height": 16271
+  },
+  "mobileTop": {
+   "src": "/concept-builds/college-website-dubai/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "coaching-academy-website-calicut": {
+  "cover": {
+   "src": "/concept-builds/coaching-academy-website-calicut/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/coaching-academy-website-calicut/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/coaching-academy-website-calicut/desktop.webp",
+   "width": 1440,
+   "height": 14708
+  },
+  "mobile": {
+   "src": "/concept-builds/coaching-academy-website-calicut/mobile.webp",
+   "width": 390,
+   "height": 16268
+  },
+  "mobileTop": {
+   "src": "/concept-builds/coaching-academy-website-calicut/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ },
+ "car-rental-website-riyadh": {
+  "cover": {
+   "src": "/concept-builds/car-rental-website-riyadh/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/car-rental-website-riyadh/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/car-rental-website-riyadh/desktop.webp",
+   "width": 1440,
+   "height": 14574
+  },
+  "mobile": {
+   "src": "/concept-builds/car-rental-website-riyadh/mobile.webp",
+   "width": 390,
+   "height": 16157
+  },
+  "mobileTop": {
+   "src": "/concept-builds/car-rental-website-riyadh/mobile-top.webp",
+   "width": 780,
+   "height": 1688
+  }
+ }
+}

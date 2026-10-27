@@ -1,0 +1,549 @@
+{
+ "country": "Bahrain",
+ "cities": [
+  {
+   "name": "Manama",
+   "notes": "Capital and largest city, in the Capital Governorate. Wikipedia calls it a Gulf financial hub and a centre of Islamic banking: most financial services sit in the Central Business District and the Diplomatic Area, and Seef is known for malls and retail (read 2026-10-27). This is where Bahrain's web agencies cluster. On Clutch's list of 27 Bahrain digital agencies (ratings updated 24 Oct 2026), most are in Manama or Seef. InfoBahrain's 12 web design listings break down as 7 Manama, 3 Seef and 1 Exhibition Road, so Manama is the most contested of the three places. Honest section angle: bilingual sites for professional services, finance, trading and hospitality firms; the CR number and policy pages for any e-store; PDPL-aware enquiry forms. Never name a street, tower or district in a way that implies Marketlube is there."
+  },
+  {
+   "name": "Muharraq",
+   "notes": "In Muharraq Governorate. It was Bahrain's capital until 1932, lies beside Bahrain International Airport, is home to Gulf Air's headquarters, and is part of the UNESCO-listed Pearling Path, with pearling history at its core (Wikipedia, read 2026-10-27; UNESCO's own page blocked the fetch). Section angle: Arabic-first sites for heritage hospitality, cafes and souq retail, with maps, opening hours and Instagram-led traffic; quote and tracking pages for airport-linked logistics and travel firms. A competitor's Muharraq page (bahrainwebsitedesign.com/web-design-muharraq/) already lists the souq, Pearling Path, airport corridor, Busaiteen, Hidd and Arad, so ours needs its own substance rather than the same landmark list."
+  },
+  {
+   "name": "Riffa",
+   "notes": "In the Southern Governorate. Bahrain's second-largest city by area, in three parts (East, West and North Riffa), with Riffa Fort in West Riffa. Largely residential: West Riffa is mainly residential, and East Riffa is described as one of the more affordable places to live, partly because of government housing (Wikipedia, read 2026-10-27). Section angle: sites for family-facing businesses such as clinics, schools and tutoring, restaurants and home services, where online booking, WhatsApp enquiries, Arabic-first content and fast mobile pages matter. The competitor's Riffa page is mostly generic copy with the names of East Riffa, West Riffa, Riffa Views and Bu Quwah dropped in; avoid that pattern."
+  }
+ ],
+ "keywords": [
+  {
+   "term": "website development company bahrain",
+   "demand": "Part of the Bahrain web cluster WEB-BHR, about 700 a month (Google Keyword Planner, India IP, Oct 2026). Term-level split not measured.",
+   "intent": "Commercial: hire an agency to build a site",
+   "source": "Marketlube GKP notes Oct 2026; SERP check 27 Oct 2026 (US-based search tool)"
+  },
+  {
+   "term": "web design bahrain",
+   "demand": "WEB-BHR cluster, about 700 a month combined (India IP). Likely the head term: an exact-match domain ranks for it.",
+   "intent": "Commercial: compare agencies and packages",
+   "source": "Marketlube GKP notes Oct 2026; SERP check 27 Oct 2026"
+  },
+  {
+   "term": "web design company in bahrain",
+   "demand": "WEB-BHR cluster (share not measured)",
+   "intent": "Commercial: shortlist agencies",
+   "source": "Marketlube GKP notes Oct 2026; SERP check 27 Oct 2026"
+  },
+  {
+   "term": "web development company in bahrain",
+   "demand": "WEB-BHR cluster (share not measured)",
+   "intent": "Commercial: custom builds and web apps",
+   "source": "Marketlube GKP notes Oct 2026"
+  },
+  {
+   "term": "website design company manama",
+   "demand": "Small share of WEB-BHR; not measured on its own",
+   "intent": "Commercial with local intent; directories dominate and a map pack is likely",
+   "source": "SERP check 27 Oct 2026"
+  },
+  {
+   "term": "ecommerce website development bahrain",
+   "demand": "Not measured",
+   "intent": "Commercial: an online store with BenefitPay or card checkout",
+   "source": "Inferred from SERP pages that lead with BenefitPay and e-commerce; needs a GKP check"
+  },
+  {
+   "term": "website design cost bahrain / website price in bahrain",
+   "demand": "Not measured",
+   "intent": "Price research before an enquiry. Ranking FAQs answer cost in BHD (199 and up).",
+   "source": "bahrainwebsitedesign.com FAQ; needs a GKP check"
+  },
+  {
+   "term": "bilingual arabic english website bahrain",
+   "demand": "Not measured",
+   "intent": "Commercial and specific: RTL Arabic plus English build",
+   "source": "Competitor pages pitch RTL as standard; needs a GKP check"
+  },
+  {
+   "term": "benefitpay payment gateway integration",
+   "demand": "Not measured; likely very low",
+   "intent": "Technical or commercial: add BenefitPay to a site",
+   "source": "Tap and CrediMax docs; competitor FAQs mention BenefitPay"
+  },
+  {
+   "term": "web design muharraq / web design riffa",
+   "demand": "Not measured; likely tiny",
+   "intent": "Local",
+   "source": "A competitor runs nine Bahrain area pages; cover these places inside the one page, never as separate pages"
+  },
+  {
+   "term": "\u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0627\u0644\u0628\u062d\u0631\u064a\u0646",
+   "demand": "Not measured. Our notes put about 93% of Arabic IT demand in Saudi Arabia, so Bahrain's Arabic share is small.",
+   "intent": "Commercial (Arabic): website design Bahrain",
+   "source": "Marketlube GKP notes Oct 2026 (Arabic IT split)"
+  },
+  {
+   "term": "\u0634\u0631\u0643\u0629 \u062a\u0635\u0645\u064a\u0645 \u0645\u0648\u0627\u0642\u0639 \u0641\u064a \u0627\u0644\u0628\u062d\u0631\u064a\u0646",
+   "demand": "Not measured",
+   "intent": "Commercial (Arabic): website design company in Bahrain",
+   "source": "Needs a GKP check from a Bahrain location"
+  }
+ ],
+ "serp": [
+  {
+   "query": "website development company bahrain",
+   "results": [
+    {
+     "title": "Web Development Company in Bahrain (Apptunix)",
+     "url": "https://www.apptunix.com/web-development-company-in-bahrain/",
+     "kind": "offshore agency page",
+     "notes": "Offices in Dubai, New York, London and Punjab; no Bahrain address, yet claims 'deep-rooted Bahraini market experience'. Long copy and FAQ covering BenefitPay, Bahrain PDPL, bilingual RTL, 'VAT-ready' e-commerce and 'Sijilat-compliant banking portals' (a meaningless claim). Case studies (ISUZU, MAF, Namshi and others) are not Bahrain work. No prices."
+    },
+    {
+     "title": "Top Web Development Companies in Bahrain - 2026 Reviews (GoodFirms)",
+     "url": "https://www.goodfirms.co/companies/web-development-agency/bahrain",
+     "kind": "directory",
+     "notes": "Blocked the fetch (403). The search summary lists Crayo Tech, Cloudme, Fabric Digital, Whale Digital (Tubli) and Spark Digitus, with rates from under USD 25 to USD 50 to 99 an hour."
+    },
+    {
+     "title": "Web Design Companies in Bahrain (InfoBahrain)",
+     "url": "https://www.infobahrain.com/companies/web-design-companies-in-bahrain/",
+     "kind": "local directory",
+     "notes": "12 firms: Manama 7, Seef 3, Exhibition Road 1. Cards show address with a map link, a phone-reveal button, opening status and chat. Promo banner for '10% Off Web Design' with packages from USD 99. Local-address signals throughout."
+    },
+    {
+     "title": "Web Design & Development Company in Bahrain, Saudi Arabia (Crayo Tech)",
+     "url": "https://crayotech.com/web-development?lang=en",
+     "kind": "local agency",
+     "notes": "Manama firm (InfoBahrain lists Exhibition Road) that also targets Saudi Arabia; has a language parameter. Page body was not readable."
+    },
+    {
+     "title": "Web Development Company in Bahrain (Diode Info Solutions)",
+     "url": "https://www.diodeinfosolutions.com/website-development",
+     "kind": "local agency with a Kerala office",
+     "notes": "Offices in Adliya, Manama and in Kozhikode, Kerala. Three FAQs; claims to be 'the best'. No prices, portfolio, Arabic version or payment gateway details."
+    },
+    {
+     "title": "Professional Web Development Services in Bahrain (Creativo Market)",
+     "url": "https://www.creativomarket.com/bh/services/web-development/",
+     "kind": "local agency",
+     "notes": "Seef address. Bilingual RTL; BenefitPay and Sadad integration; PDPL support; hosting on the AWS Bahrain Region or Batelco cloud; builds take 4 to 8 weeks. Anonymous percentage-based case studies; no prices. Finsoul (fin-soul.com) gives the same Seef office address."
+    },
+    {
+     "title": "Website Development (Finsoul)",
+     "url": "https://fin-soul.com/digitalization-and-automation/website-development/",
+     "kind": "local consultancy",
+     "notes": "Seven-step process and five FAQs; English only; no prices, portfolio or named gateways."
+    },
+    {
+     "title": "Web Designers in Bahrain (Aman Corp)",
+     "url": "https://amancorp.com/",
+     "kind": "local-claim agency",
+     "notes": "Bahrain phone but no street address; claims 20+ years and 500+ clients; hosting options. No prices, portfolio, FAQ or Arabic."
+    },
+    {
+     "title": "Assorted thin posts (Appsierra blog, Fueler/CETPA, issuu, usama.dev)",
+     "url": "https://appsierra.com/blog/website-development-company-in-bahrain",
+     "kind": "thin third-party posts",
+     "notes": "Generic advice pages ranking for the term: a sign of weak competition."
+    }
+   ],
+   "whatWins": "Page one is mixed. Offshore agency pages with long, entity-rich copy (BenefitPay, PDPL, RTL, VAT) and big FAQs rank next to directories and local firms with Manama, Seef or Adliya addresses. Almost no winning page shows prices, a verifiable Bahrain portfolio or a working Arabic version, and thin parasite posts also rank. These organic slots don't require a Bahrain address (Apptunix ranks without one). They reward depth on Bahrain specifics, and an honest page with real Bahrain detail and live proof can compete."
+  },
+  {
+   "query": "web design bahrain (and the variant 'web design company in bahrain')",
+   "results": [
+    {
+     "title": "Web Design Bahrain: Bilingual Website Design Company (Bahrain Website Design, NetSoft)",
+     "url": "https://www.bahrainwebsitedesign.com/",
+     "kind": "exact-match domain, Dubai-based agency",
+     "notes": "Only a Dubai address (Boulevard Plaza Tower 1) and a +971 phone. Packages at BHD 199, 299 and 499+. Eight FAQs: cost, timeline of 2 to 10 weeks, RTL, BenefitPay and card checkout, hosting, redesign without ranking loss. Has an /ar/ Arabic switch and names BenefitPay, the Benefit debit gateway, Credimax and Apple Pay; promises 10% VAT invoices and three-decimal BHD. Portfolio is mostly UAE; testimonials (including a '40% more appointments' claim) are unverified. Nine area pages (/web-design-riffa/ and so on) are largely templated and price differently (250 and 499 BHD)."
+    },
+    {
+     "title": "Bahrain Website Design profile (DesignRush)",
+     "url": "https://www.designrush.com/agency/profile/bahrain-website-design",
+     "kind": "directory profile",
+     "notes": "Lists a Bahrain address that contradicts the firm's own site (which shows Dubai only). Minimum budget USD 1,000 to 10,000; USD 35 an hour; untitled screenshots."
+    },
+    {
+     "title": "Top 15+ web design and development agencies in Bahrain (iBOS)",
+     "url": "https://ibos.io/top-15-web-design-and-development-agencies-in-bahrain/",
+     "kind": "self-ranked listicle",
+     "notes": "Published on iBOS's own site with iBOS at number 1; appears Bangladesh-based (+880 phone). No prices; the 2025 body and 'updated 11 Oct 2026' date conflict."
+    },
+    {
+     "title": "Digital Marketing Agency in Manama, Bahrain (RedBerries)",
+     "url": "https://redberries.ae/bahrain/",
+     "kind": "offshore country page",
+     "notes": "Run from its Dubai head office, with +971 numbers and no Bahrain address. Templated: copy still says 'experts in Kuwait'. Logo wall, no prices, no Arabic."
+    },
+    {
+     "title": "Digital agencies in Bahrain (Clutch)",
+     "url": "https://clutch.co/bh/agencies/digital",
+     "kind": "directory",
+     "notes": "27 firms in Manama, Seef, Amwaj, Sitra and elsewhere. Most minimums are USD 1,000+; hourly rates run from under USD 25 to USD 50 to 99. Clutch says it may earn a fee for placements. Ratings updated 24 Oct 2026."
+    },
+    {
+     "title": "Bahrain Web Design & Hosting. 20% OFF Call 6500 8844 (Explore Bahrain)",
+     "url": "https://www.explorebahrain.com/",
+     "kind": "local agency",
+     "notes": "Local phone number and a discount in the title tag. Blocked the fetch (403)."
+    },
+    {
+     "title": "Web Design and Development company in Bahrain (Coders & Designers)",
+     "url": "https://codersdesigners.com/",
+     "kind": "local agency",
+     "notes": "Bahrain phone and WhatsApp; five projects, mostly jewellers and a medical centre. Maintenance plans at USD 80, 120 and 180 a month. Stat counters show 0 (unfinished page). No Arabic, FAQ or street address."
+    },
+    {
+     "title": "Web Design in Bahrain (Arrow Finch)",
+     "url": "https://arrowfinch.com/webdesignbahrain/",
+     "kind": "local agency",
+     "notes": "Manama street address and +973 phone. Three package tiers with no prices; no portfolio, FAQ or Arabic; dead social links."
+    },
+    {
+     "title": "Website Design Bahrain",
+     "url": "https://websitedesignbahrain.com/",
+     "kind": "local agency",
+     "notes": "'Seef Area', with no street address. Four-step process and logo strip; no prices, FAQ or Arabic."
+    }
+   ],
+   "whatWins": "An exact-match domain and title win. bahrainwebsitedesign.com is run from Dubai with no Bahrain address, yet ranks on visible BHD packages, cost and timeline FAQs, an Arabic switch and named local payment methods. Its weak spots are ones an honest page can beat: no verifiable Bahrain work, unverified testimonials, prices that differ between its home and area pages, and templated city pages. Directories and a self-ranked listicle take other slots, and thin local agency pages rank largely on 'Bahrain' in the title and a local phone number."
+  },
+  {
+   "query": "website design company manama",
+   "results": [
+    {
+     "title": "Manama Information Technology (AvePoint partner listing)",
+     "url": "https://avepoint.com/de/partners/list/manama-information-technology",
+     "kind": "partner directory",
+     "notes": "Describes a Bahrain-based web design and development firm with GCC branches."
+    },
+    {
+     "title": "UI/UX agencies in Bahrain (Clutch)",
+     "url": "https://clutch.co/bh/agencies/ui-ux",
+     "kind": "directory",
+     "notes": "Manama and Seef firms. ORIGIN: USD 50,000+ minimum, 26 reviews. Limefish: USD 5,000+. BizTackle lists headquarters in both Manama and Kochi, India; Foxcode's headquarters is in Oman. Ratings updated 26 Oct 2026."
+    },
+    {
+     "title": "Website Development, Manama, Bahrain (Mayank Digital Labs)",
+     "url": "https://www.mayankdigitallabs.in/website-development/bahrain-manama",
+     "kind": "offshore city page (India)",
+     "notes": "Gurugram address and +91 phone; serves Manama 'remotely'. From USD 300; 3 to 4 weeks; Razorpay checkout; no Arabic. Templated: its 'other Bahrain cities' block links to New York, London and Toronto."
+    },
+    {
+     "title": "Companies in Manama (TechBehemoths)",
+     "url": "https://techbehemoths.com/companies/manama",
+     "kind": "directory",
+     "notes": "Blocked the fetch (403). The search summary names The Digital Engineers (2020) and Insibe Technologies (2014)."
+    },
+    {
+     "title": "Hire Web Designers from Manama (DesignCrowd)",
+     "url": "https://www.designcrowd.com/designers/web/bahrain/manama",
+     "kind": "freelance marketplace",
+     "notes": "Freelancer profiles; no agency content."
+    },
+    {
+     "title": "Bahrain Website Design (DesignRush), RedBerries and the iBOS listicle",
+     "url": "https://www.designrush.com/agency/profile/bahrain-website-design",
+     "kind": "repeats from the queries above",
+     "notes": "The same three pages appear for the Manama query."
+    }
+   ],
+   "whatWins": "Directories and marketplaces dominate, and their cards lead with Manama or Seef addresses. The agency city pages that rank are thin or templated. The search tool is US-based, so no Bahrain map pack was visible. Still, directory cards carry addresses, map links and opening status, and Google's local ranking weighs relevance, distance and prominence, so expect a local pack on 'near me' and Manama queries. Marketlube can't enter that pack without a staffed address; target the organic results below it."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "Payments: BENEFIT payment gateway",
+   "fact": "BENEFIT's gateway takes locally issued Bahraini debit cards in BHD. Checkout.com lists it as gateway-only with a 0.01 BHD minimum. BENEFIT's own gateway page, seen only as a search snippet because benefit.bh blocked fetches, says a merchant first signs with one of the authorised banks or acquirers, and credit cards need a separate card acquirer.",
+   "sourceUrl": "https://www.checkout.com/payment-methods/benefit-payment-gateway ; https://devui.benefit.bh/business/payment-gateway/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: BenefitPay usage",
+   "fact": "BenefitPay, BENEFIT's wallet app, carried about 246 million transfer transactions worth BD 5.4 billion in H1 2026, up 7.2% on H1 2025 (229.4 million, BD 5.1 billion). That is most of the 261.2 million transactions across BENEFIT's transfer system in the period.",
+   "sourceUrl": "https://tradearabia.com/News/467411/BENEFIT-s-transaction-value-for-H1-surges-6.1pc-to-%2451.2bn",
+   "sourceDate": "Read 2026-10-27; article dated 2026-09-01",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: BenefitPay and Benefit debit via Tap",
+   "fact": "In Tap's developer docs, BenefitPay accepts BHD only and supports neither authorise-only payments nor saved cards. Benefit debit is also BHD-only: it sends the shopper to a page to enter their PIN and supports no authorisation transactions. Checkouts must therefore capture payment immediately.",
+   "sourceUrl": "https://developers.tap.company/docs/benefitpay ; https://developers.tap.company/docs/benefit",
+   "sourceDate": "Read 2026-10-27; docs updated 2025-11-26 and 2025-06-11",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Tap in Bahrain",
+   "fact": "Tap's Bahrain page lists Apple Pay, Visa, Mastercard, Benefit and BenefitPay, and says Tap is 'licensed in Bahrain and across all GCC markets'. That is a company claim; the Central Bank of Bahrain register was not checked. Tap's docs list Apple Pay as supported in Bahrain in BHD.",
+   "sourceUrl": "https://www.tap.company/en-bh ; https://developers.tap.company/docs/apple-pay",
+   "sourceDate": "Read 2026-10-27; Apple Pay doc updated 2025-06-11",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Payments: CrediMax gateway",
+   "fact": "CrediMax's online gateway takes Visa, Mastercard, American Express, Discover, Diners Club, JCB, Benefit and Mada (Saudi) cards, plus Apple Pay, Google Pay and Samsung Pay. It works either as a hosted checkout (redirect) or as a hosted session embedded in the site, and supports recurring payments, refunds and dynamic currency conversion.",
+   "sourceUrl": "https://credimax.com.bh/?p=2595",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: who opens the merchant account",
+   "fact": "To sign up, CrediMax needs signed gateway agreements, a valid website domain, a valid CR copy, CPR copies (plus passport and residence permit for expatriates), the Articles of Association and a board resolution. So the Bahraini business opens the gateway account with its own CR; an outside developer can only integrate it.",
+   "sourceUrl": "https://credimax.com.bh/?p=2595",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Payments: Apple Pay",
+   "fact": "Apple lists Bahrain as an Apple Pay country and names 18 Bahrain issuers, among them National Bank of Bahrain, Bank of Bahrain and Kuwait, Credimax, ila Bank, Bahrain Islamic Bank, Beyon Money and STC Pay Bahrain. Apple Pay launched in Bahrain on 5 October 2021.",
+   "sourceUrl": "https://support.apple.com/HT206637 ; https://support.apple.com/en-us/102775 ; https://9to5mac.com/2021/10/05/apple-pay-arrives-in-bahrain-with-support-from-major-banks/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: PDPL in force",
+   "fact": "Law No. 30 of 2018 on Personal Data Protection was issued on 12 July 2018 and took effect on 1 August 2019, one year after the month following its Gazette publication. It overrides conflicting laws.",
+   "sourceUrl": "https://bahrainbusinesslaws.com/laws/Personal-Data-Protection-Law ; https://www.dlapiperdataprotection.com/index.html?t=law&c=BH",
+   "sourceDate": "Read 2026-10-27; EDB-published law text; DLA Piper page modified 2026-02-02",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: the Authority",
+   "fact": "Under Decree No. 78 of 2019, the Ministry of Justice, Islamic Affairs and Endowments carries out the Personal Data Protection Authority's functions on a temporary basis. Ten implementing ministerial resolutions were issued on 17 March 2022. The Authority's own site (pdp.gov.bh) blocked fetches.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/index.html?t=law&c=BH",
+   "sourceDate": "Read 2026-10-27; page modified 2026-02-02",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: transfers outside Bahrain",
+   "fact": "Article 12 bars transferring personal data outside the Kingdom, except to countries the Authority lists as adequately protective, or with Authority permission, the data subject's consent, or a listed necessity such as performing a contract. DLA Piper reproduces the 83-country adequacy list, which includes India, the UAE, Saudi Arabia, the UK and the US. Verify India against the official resolution before stating it on a page.",
+   "sourceUrl": "https://bahrainbusinesslaws.com/laws/Personal-Data-Protection-Law ; https://www.dlapiperdataprotection.com/index.html?t=transfer&c=BH",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Data protection: prior notice to the Authority",
+   "fact": "Article 14(1) requires a controller to notify the Authority before any wholly or partly automated processing, subject to exemptions. The exemptions in the 2022 resolutions were not checked.",
+   "sourceUrl": "https://bahrainbusinesslaws.com/laws/Personal-Data-Protection-Law",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: direct marketing",
+   "fact": "If a data subject asks, the controller must stop (or not start) using their data for direct marketing within 10 working days (Article 20(1)). DLA Piper adds that people must be told at collection whether their data will be used for direct marketing. So newsletter and WhatsApp opt-ins need a notice and an opt-out that works.",
+   "sourceUrl": "https://bahrainbusinesslaws.com/laws/Personal-Data-Protection-Law ; https://www.dlapiperdataprotection.com/index.html?t=collection-and-processing&c=BH",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: penalties",
+   "fact": "Listed breaches, such as unlawful transfers or failing to notify the Authority, carry up to one year's imprisonment and/or a fine of BD 1,000 to BD 20,000 (Article 58(1)).",
+   "sourceUrl": "https://bahrainbusinesslaws.com/laws/Personal-Data-Protection-Law",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Data protection: breaches, cookies, processors",
+   "fact": "Per DLA Piper: controllers must notify the Authority within 72 hours of discovering a breach that affects data subjects' rights. Bahrain has no specific cookie or online-privacy regulation. Controllers must use processors that give sufficient technical and organisational guarantees, and take reasonable steps to check they comply. The last point applies to an outside web team that handles form data.",
+   "sourceUrl": "https://www.dlapiperdataprotection.com/index.html?t=law&c=BH",
+   "sourceDate": "Read 2026-10-27; page modified 2026-02-02",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Tax: VAT rate",
+   "fact": "The standard VAT rate has been 10% since 1 January 2022, up from 5% at the 2019 launch. Most goods and services are taxed at 10% unless zero-rated, exempt or out of scope.",
+   "sourceUrl": "https://www.bh.kfh.com/vat/ ; https://taxsummaries.pwc.com/bahrain/corporate/other-taxes",
+   "sourceDate": "Read 2026-10-27; PwC last reviewed 2026-07-26",
+   "confidence": "high"
+  },
+  {
+   "topic": "Tax: VAT-inclusive prices and invoice number",
+   "fact": "Under the VAT law, the price displayed in the local market must include the VAT due (Article 3), so a Bahrain web shop shows VAT-inclusive prices. NBR's retail guide (seen via search; its PDF couldn't be read) applies this to online prices too, and allows net prices only for exports that are clearly marked. Registered businesses must print their tax registration number on every tax invoice (Article 70).",
+   "sourceUrl": "https://bahrainbusinesslaws.com/laws/Value-Added-Tax-Law ; https://s3-me-south-1.amazonaws.com/nbrproduserdata-bh/media/iSEc2JU8NaNKMwggqtL7DNV7aWC4d0ZZ3CuRZt6a.pdf",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Tax: services bought from abroad",
+   "fact": "A VAT-taxable customer in Bahrain that buys services from a non-resident supplier accounts for the VAT itself on its own return (Article 4, reverse charge). PwC notes that most non-resident businesses must register for VAT on their first taxable supply in Bahrain. Where a remote web agency stands when selling to small, unregistered firms needs an accountant's view.",
+   "sourceUrl": "https://bahrainbusinesslaws.com/laws/Value-Added-Tax-Law ; https://taxsummaries.pwc.com/bahrain/corporate/other-taxes",
+   "sourceDate": "Read 2026-10-27; PwC last reviewed 2026-07-26",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Tax: registration thresholds",
+   "fact": "For resident businesses, VAT registration is mandatory above BHD 37,500 of annual taxable revenue and voluntary from BHD 18,750.",
+   "sourceUrl": "https://taxsummaries.pwc.com/bahrain/corporate/other-taxes",
+   "sourceDate": "Read 2026-10-27; last reviewed 2026-07-26",
+   "confidence": "high"
+  },
+  {
+   "topic": "Tax: e-invoicing",
+   "fact": "No Bahrain e-invoicing mandate was found. PwC (reviewed 26 July 2026) says the market expects a Saudi-style e-invoicing framework 'coming soon', with no timeline given. A Bahrain page should not borrow Saudi e-invoicing requirements.",
+   "sourceUrl": "https://taxsummaries.pwc.com/bahrain/corporate/other-taxes",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "E-commerce: CR number, contact details and policies",
+   "fact": "The national portal says every eStore operating in Bahrain must provide business contact information and 'display the Commercial Registration number on the eStore'. It must hold the required licences before selling online, and should publish exchange and return, terms of use and data protection policies. Under the Commercial Register law (Decree-Law 27 of 2015, amended 2018), every trader must be registered (Article 4); the regulations set when the CR number must be stated (Article 15); and stating a false CR number in correspondence or publications is an offence (Article 27(2)).",
+   "sourceUrl": "https://www.bahrain.bh/wps/portal/en/!ut/p/z1/tZJPU8IwEMW_Si4cO9n-J0eQ0eKMgGApzYUJbYBom5Y0oPjpDTd0hOLB3Dbze8nue4spXmAq2UFsmBaVZIWpUxos7aEPUfcOIBpNBhCMo27ohH0XiIuT74D9EgM8z4e96fh-YINnY3qLHi6cHtymvwR4QZt-jimmdSZynBLwbRd4bgWEc8sLXbBI6K8t3w3WGfHtgITOic6krvUWpytZL7nswLHaK1SINUdCohXbKibMbVbJZl9yhWpVaZ6d_ERM5khxzUTRdEDxgmmeI13VImvOBEpstrppmcy0Tq8bl5x6PX9hMvAckw2ZBv0n2zDeT-CX8No-oVf9NfanZorwIjBxcHIQ_B3HslKl2bfZH-OIAD-2RWx2WLzudrRnoquk5h8aL_45uxmXuC7jOC677tF6m0af_ZH1kFhfgqMmDA!!/?1dmy=&current=true&urile=wcm%3Apath%3A%2Fbnp_en%2Fyour+life+in+bahrain%2Fconsumer+protection+and+retails%2Frelated+topics%2Fretail+shops ; https://bahrainbusinesslaws.com/laws/Commercial-Register-Law",
+   "sourceDate": "Read 2026-10-27; portal content updated 2026-08-23",
+   "confidence": "high"
+  },
+  {
+   "topic": "Registration: Sijilat and the virtual CR",
+   "fact": "The Ministry of Industry and Commerce issues CRs through Sijilat, its online registration portal. A virtual CR (Sijili) lets Bahrainis trade online, including through social media, without a physical office. It is limited to Bahraini nationals operating as sole proprietors, and to listed activities. A 2024 MOIC regulation, reported by News of Bahrain, bars 12 categories such as food and beverages and medicines. Sources disagree on how many activities are permitted (the portal says 39; the news report says 71 categories).",
+   "sourceUrl": "https://www.bahrain.bh/wps/portal/en/BNP/HomeNationalPortal/ContentDetailsPage/!ut/p/z1/tVRNc9owEP0rvjDTHmytv2RzNCUYMiGkgNOgS0a2BaixZcUWkP77CtJpBwz5OFQXW9Z7u2_frowIekBE0C1fUcUrQQu9XxD8aI98GIbfAO76ngPf77tT3BvbMI5d9OMYYM8T0IBRNJ0M-jZ4NiIf4cOFFcHH-H8B3QQD4DixbftaKwmdY_7Q9T3AztXNuD_03Rlu8_E40oAujPBNbGsFx_x2-BN-OwFplRdBb-r0XIB4Bq388y7WfCfynFnswuSz9bcB5G177xFBRGY8Rwuf5SHOHWpi2w9ML2CZScNgadoBc1PXCz3PxXt0JpRUa7RIhXxkogM0rTbKUGtmPHGxyquyA-mm4YI1jUFFbnCxZY0qmVAdqFlBFcsNVUmeNR3IqrJkdcZpYdRsxRtVHybP-JLVX_e5GnV2Qo4sJG8beP2ehXrG-c_nZxLp0iqh2ItCD_-9thNVw9u7PuDJMAycoOd6Y-eiKlqfVVVSsVnSTG1q_eUgTVC9OeRuqk2dsaatsOLFAbqijbaZHEs6c5XfGyZyeluSAeAwHngeDqeBH5yN8K-XEwctdLODi80a6XnfcrZDiajqUv-eZp-c3iH8yXBBQnTjvMbUTupWocVONpasalUw1VgFF0_7w_2TSrnPqnts8bS0dtKiecmFtWaFfpXS2rFCHzJLd6lkYyroitVoxgSSZfK6ytAVv0yS-sVWXk3D3Xy5lttb8zcOlywY/ ; https://www.sijilat.bh/ ; https://www.newsofbahrain.com/en/article/online-registration-rules-not-for-home-based-businesses-wk_post-102196",
+   "sourceDate": "Read 2026-10-27; portal content updated 2026-08-31; news dated 2024-08-16",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Consumer protection",
+   "fact": "Consumer Protection Law No. 35 of 2012 requires suppliers to show business identity details on all correspondence, documents and contracts (Article 4), to advertise product prices and warranty periods (Article 5), and to avoid giving 'a false or misleading impression' in ads (Article 6). Consumers may ask for a dated invoice showing the product, price and warranty.",
+   "sourceUrl": "https://bahrainbusinesslaws.com/laws/Consumer-Protection-Law",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Electronic transactions: checkout correction step",
+   "fact": "Decree-Law 54 of 2018 gives electronic records, signatures and contracts legal effect (Sections 5, 6 and 11) and validates contracts formed through automated systems (Section 14(a)). Where an automated system gave the person no chance to correct an input error, they may withdraw that part (Section 14(b)). Checkouts and booking forms therefore need a review-and-edit step before submission.",
+   "sourceUrl": "https://bahrainbusinesslaws.com/laws/electronic-communications-and-transactions-law",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  },
+  {
+   "topic": "Domains: .bh",
+   "fact": "The TRA runs .bh and the Arabic \u0627\u0644\u0628\u062d\u0631\u064a\u0646. domain through register.bh, which says anyone may register a second-level .bh name. Restricted extensions include .com.bh (businesses or individuals) and .edu.bh (educational institutions); registration goes through register.bh's retailers. Wikipedia adds that second-level names opened to international registrants in May 2022 and that third-level names need local presence and a local trade licence.",
+   "sourceUrl": "https://register.bh/about-bh/ ; https://en.wikipedia.org/wiki/.bh",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Language",
+   "fact": "Arabic is the official language (Constitution, Article 2). No rule was found that requires a private business website to be in Arabic; neither the consumer law nor the eStore guidance mentions language. But ranking Bahrain agencies sell bilingual Arabic and English sites with right-to-left layouts as standard.",
+   "sourceUrl": "https://www.constituteproject.org/constitution/Bahrain_2017 ; https://www.bahrainwebsitedesign.com/ ; https://www.creativomarket.com/bh/services/web-development/",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Audience: population",
+   "fact": "Bahrain's 2024 census counted 1,588,670 people: 46.6% Bahraini and 53.4% non-Bahraini (Wikipedia, citing the official bahrain.bh figures). Indians are the largest expatriate group at about 350,000, per the Indian Embassy figure Wikipedia cites; the Bahrain Keraleeya Samajam dates from 1947.",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Demographics_of_Bahrain ; https://en.wikipedia.org/wiki/Indians_in_Bahrain",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Audience: internet and social media",
+   "fact": "DataReportal's Digital 2026: Bahrain (published 8 Nov 2025, October 2025 data): 1.64 million internet users (99.0%), 1.31 million social media user identities (79.4% of the population) and 2.61 million cellular connections (158%). Ad reach: YouTube 1.23 million (74.5%), Instagram 1.10 million (66.6%), Snapchat 1.10 million (66.3%), Facebook 773,000 (46.8%), LinkedIn 720,000 members (43.6%), X 450,000 (27.2%). TikTok's ad reach is larger than the adult population, and DataReportal flags the figure.",
+   "sourceUrl": "https://datareportal.com/reports/digital-2026-bahrain",
+   "sourceDate": "Read 2026-10-27; published 2025-11-08",
+   "confidence": "high"
+  },
+  {
+   "topic": "Audience: devices and search engines",
+   "fact": "In September 2026, 66.46% of Bahrain's web traffic came from mobiles (desktop 32.62%, tablet 0.92%). iOS ran on 53.42% of mobiles (Android 46.58%). Google had 97.1% of search and Bing 2.23%.",
+   "sourceUrl": "https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet/bahrain ; https://gs.statcounter.com/os-market-share/mobile/bahrain ; https://gs.statcounter.com/search-engine-market-share/all/bahrain",
+   "sourceDate": "Read 2026-10-27; data for September 2026",
+   "confidence": "high"
+  },
+  {
+   "topic": "Locale: currency, time and working week",
+   "fact": "Prices are in Bahraini dinars (BHD) of 1,000 fils, so amounts show three decimals (BHD 12.500); the dinar holds at about 0.376 per US dollar. Bahrain runs on Arabia Standard Time (UTC+3, no daylight saving), 2.5 hours behind India. The weekend is Friday and Saturday (since 2006) and the working week runs Sunday to Thursday, which booking calendars and opening hours must reflect.",
+   "sourceUrl": "https://en.wikipedia.org/wiki/Bahraini_dinar ; https://en.wikipedia.org/wiki/Time_in_Bahrain ; https://en.wikipedia.org/wiki/Workweek_and_weekend",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "medium"
+  },
+  {
+   "topic": "Hosting: in-country option",
+   "fact": "AWS runs a Middle East (Bahrain) Region, me-south-1, with three Availability Zones. It is an opt-in Region that must be enabled per account.",
+   "sourceUrl": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+   "sourceDate": "Read 2026-10-27",
+   "confidence": "high"
+  }
+ ],
+ "uniqueAngles": [
+  "Say where we are, plainly. Marketlube works from its office at HiLITE Business Park, Calicut, with no office, licence or staff in Bahrain, and runs projects over Google Meet and WhatsApp (as the Kochi page already says). Several organic winners are also run from abroad (a Dubai firm behind bahrainwebsitedesign.com, Apptunix, RedBerries, a Gurugram agency), but they say so only in the footer or not at all. Stating it up front, with a step-by-step remote process, is a differentiator.",
+  "Working hours that overlap. Calicut is 2.5 hours ahead of Bahrain, so a 9:30 am to 6:30 pm Calicut day covers about 7:00 am to 4:00 pm in Manama, and Monday to Thursday are shared working days. Bahrain works Sundays and rests Friday and Saturday, so the page should say exactly how Sunday messages are handled. That needs the founder's decision before it is written.",
+  "Show, don't claim. The page can open live concept builds in phone and desktop frames: the Manama professional training academy concept (c07), plus the bilingual RTL builds for Riyadh (c02) and Jeddah (c08), each labelled 'Concept build by Marketlube'. Ranking Bahrain pages mostly show logo walls, UAE projects or anonymous percentage case studies.",
+  "Prices in the open. marketlube.in/pricing already prints a Business website from AED, QAR or SAR 8,000 (INR 60,000), up to 8 pages, in 4 to 8 weeks, and a Shopify store from 12,000. Most Bahrain agency pages print no price. BHD figures currently appear only on proposals (DINAR_RULE). At the 0.376 peg, 8,000 dirhams is about BHD 819 before rounding, so whether the Bahrain page prints a BHD figure is the founder's call.",
+  "A Bahrain build checklist that no ranking page lays out in full: CR number and contact details in the footer, plus exchange and return, terms and data-protection pages for any e-store (national portal); VAT-inclusive prices in three-decimal BHD (VAT law Article 3); an order review step so buyers can fix input errors (e-transactions law Section 14(b)); a direct-marketing notice with an opt-out honoured within 10 working days (PDPL Article 20); and a 72-hour breach plan.",
+  "Your gateway, your account. CrediMax wants the merchant's own CR copy and live domain; BENEFIT's gateway is opened through an acquiring bank; Tap adds BenefitPay (BHD only, no saved cards). Marketlube integrates and tests the gateway the client opens, settlement stays in the client's name, and Marketlube never touches the money. Confirm which gateways the team has actually integrated before naming any as experience.",
+  "Built and tested for iPhone. iOS runs on 53% of Bahrain's mobiles and 66% of web traffic is mobile (StatCounter, September 2026), and 18 Bahrain issuers support Apple Pay. The page can commit to testing on iPhone Safari and offering Apple Pay at checkout through the chosen gateway. The concept builds target a mobile LCP under 2.5 seconds, which a buyer can check for themselves.",
+  "Where the data lives. DLA Piper's copy of the PDPL adequacy list includes India, so a Calicut team handling enquiry data can rely on an adequacy basis (verify the official resolution first). For clients who want data kept in Bahrain, sites can be hosted in the AWS Middle East (Bahrain) Region. Offer this as an option, and only once the founder confirms the team will run AWS hosting for client sites.",
+  "Malayalam, English, and Arabic done properly. Indians are Bahrain's largest expatriate group (about 350,000) and Kerala associations there date from 1947, so a Calicut team that can brief and review in Malayalam suits Malayali-owned Bahrain firms. Arabic copy must be written or checked by a native speaker: say who does it (founder to confirm) rather than claiming 'native Arabic'.",
+  "One country page that treats Manama, Muharraq and Riffa as different places, instead of nine city-swap pages: Manama's finance, trading and professional firms; Muharraq's heritage (the Pearling Path), airport and logistics businesses; Riffa's family-facing clinics, schools and home services.",
+  "Kerala and Bahrain in one team. Some Bahrain businesses also sell to Kerala families or NRIs; Marketlube already runs Gulf-to-Kerala campaigns, so the site and the campaigns behind it can be planned together. Link the existing GCC page, and keep this page about websites.",
+  "Fly in only if it's true. Air India Express flies direct from Calicut to Bahrain, and the Dubai page already says Marketlube can fly in for kick-offs. The Bahrain page should say the same only if the founder confirms it."
+ ],
+ "pricingSignals": [
+  {
+   "fact": "Bahrain Website Design (NetSoft, which lists only a Dubai address): Starter BHD 199 one-time (5 pages, 1 month of support); Professional BHD 299 (10 pages, 3 months); Enterprise from BHD 499 (12 months of priority support). Hosting and maintenance are not priced. Its FAQ gives about 2 to 10 weeks to deliver.",
+   "sourceUrl": "https://www.bahrainwebsitedesign.com/"
+  },
+  {
+   "fact": "The same firm's area pages print different tiers: SME Business Presence 250 BHD, Turnkey E-Commerce Store 499 BHD, Custom Business Portal on quote.",
+   "sourceUrl": "https://www.bahrainwebsitedesign.com/web-design-riffa/"
+  },
+  {
+   "fact": "InfoBahrain directory: Info Bahrain Web Marketing advertises web design packages from USD 99 with 10% off; the 'Bahrain Website' listing shows USD 100.",
+   "sourceUrl": "https://www.infobahrain.com/companies/web-design-companies-in-bahrain/"
+  },
+  {
+   "fact": "Clutch, Bahrain digital agencies (ratings updated 24 Oct 2026): most list a USD 1,000+ minimum project; AMG Digital, Spark and SayG list USD 10,000+ and BizTackle USD 5,000+. Hourly rates run from under USD 25 to USD 50 to 99.",
+   "sourceUrl": "https://clutch.co/bh/agencies/digital"
+  },
+  {
+   "fact": "Clutch, Bahrain UI/UX agencies (updated 26 Oct 2026): ORIGIN lists a USD 50,000+ minimum at USD 100 to 149 an hour; Foxcode USD 25,000+; Limefish USD 5,000+, with reviewed projects at USD 10,000 to 49,000.",
+   "sourceUrl": "https://clutch.co/bh/agencies/ui-ux"
+  },
+  {
+   "fact": "DesignRush profile of Bahrain Website Design: minimum budget USD 1,000 to 10,000, average rate USD 35 an hour.",
+   "sourceUrl": "https://www.designrush.com/agency/profile/bahrain-website-design"
+  },
+  {
+   "fact": "Mayank Digital Labs (Gurugram, India, working remotely): website plans from USD 300 per project, typically 3 to 4 weeks, paid through Razorpay.",
+   "sourceUrl": "https://www.mayankdigitallabs.in/website-development/bahrain-manama"
+  },
+  {
+   "fact": "Coders & Designers (Manama): monthly maintenance at USD 80 (Basic), USD 120 (Business Pro) and USD 180 (E-commerce store); build prices are not published.",
+   "sourceUrl": "https://codersdesigners.com/"
+  },
+  {
+   "fact": "Creativo Market (Seef): no prices; its FAQ says builds take 4 to 8 weeks and mentions 'flexible packages' for startups and SMEs.",
+   "sourceUrl": "https://www.creativomarket.com/bh/services/web-development/"
+  },
+  {
+   "fact": "Quote-only is the norm: Arrow Finch lists 5, 10 and 15-page packages with no figures, and Finsoul, Diode Info Solutions, Aman Corp and Website Design Bahrain publish no prices at all.",
+   "sourceUrl": "https://arrowfinch.com/webdesignbahrain/"
+  },
+  {
+   "fact": "GoodFirms, Bahrain web development (search summary only; the page blocked the fetch): hourly rates from under USD 25 to USD 50 to 99.",
+   "sourceUrl": "https://www.goodfirms.co/companies/web-development-agency/bahrain"
+  },
+  {
+   "fact": "Context, Marketlube's own published prices: Business website from AED, QAR or SAR 8,000 (INR 60,000), up to 8 pages, 4 to 8 weeks, extra page 500; Shopify store 12,000; custom online store 15,000. The page prints no BHD figure; BHD prints only on proposals, under DINAR_RULE at the 0.376 peg.",
+   "sourceUrl": "https://marketlube.in/pricing"
+  }
+ ],
+ "risks": [
+  "Doorway and scaled content. Google's spam policies (updated 28 Aug 2026) define doorway abuse and give as an example pages 'targeted at specific regions or cities that funnel users to one page'. Keep one Bahrain page. Its Manama, Muharraq and Riffa sections must say different, useful things, unlike competitors' templated area pages (NetSoft's nine) or RedBerries' Bahrain page, which still says 'experts in Kuwait'. The six GCC country pages must not be near-duplicates of each other either.",
+  "No map pack. Google Business Profile needs a staffed location: virtual offices are ineligible, and a service area should reach no more than about 2 hours' drive from the base. Never create a Bahrain profile, never list a business-centre address, and never use LocalBusiness or PostalAddress schema with a Bahrain address. Use Organization with the Calicut address and areaServed Bahrain, and expect 'near me' and Manama-specific queries to stay out of reach.",
+  "Domain signal. Google treats ccTLDs as 'a strong signal' that a site targets one country (multi-regional guide, updated 10 Dec 2025), and .in is not on Google's generic list, so a Bahrain page on marketlube.in starts at a disadvantage. That is one reason SEO-KEYWORDS rule 4 had reserved Gulf intents for marketlube.ae. Record this in the reversal note. (register.bh shows that anyone may register a second-level .bh name, if a future domain move is ever considered.)",
+  "Low demand. WEB-BHR is about 700 a month from an Indian IP, and real Bahrain volume may differ. Judge the page by enquiries and AI citations, not traffic.",
+  "Claims to avoid: an office, team or address in Bahrain, 'local', 'Bahrain-registered', 'licensed in Bahrain', any Central Bank of Bahrain or BENEFIT partner or certification, 'PDPL compliant' or 'certified', 'Sijilat-compliant' (a meaningless phrase seen on Apptunix), 'VAT invoices in BHD' (Marketlube is not registered for VAT in Bahrain), guaranteed page-one rankings, best, number one or top, 'trusted by Bahrain businesses', any Bahrain client logo or testimonial, and any metric on a concept build.",
+  "Concept builds. c07 must carry 'Concept build by Marketlube' and never count as Bahrain experience. The older placeholder Cartwise (src/content/projects/concepts-b.ts, real: false, noindex) is written as if it were client work: 'runs five neighbourhood supermarkets across Manama and Muharraq. We built its customer app'. Never link or cite it from the Bahrain page, and consider relabelling or retiring it under decision 1.",
+  "Legal and tax advice. Present PDPL, VAT and CR points as what the site is built to support, followed by 'confirm with your lawyer or accountant'. The VAT position is not settled: Article 4's reverse charge covers VAT-taxable customers, but PwC says most non-residents register on their first taxable supply. Marketlube's own Bahrain VAT position needs an accountant before the page says anything about invoices.",
+  "Facts that are easy to mix up between markets. Bahrain VAT is 10% (older guides still say 5%; Saudi is 15%). Bahrain has no e-invoicing mandate, unlike Saudi Arabia. Mada is Saudi's card scheme, accepted through CrediMax but not Bahraini. Bahrain has four governorates (Wikipedia's Manama article wrongly says five). The PDPL Authority is still the Ministry of Justice, acting temporarily, per DLA Piper (Feb 2026).",
+  "Arabic. Don't publish an Arabic version or Arabic hreflang until a native speaker has reviewed it; machine Arabic would undercut the whole page.",
+  "Data freshness. Date-stamp every statistic (DataReportal is October 2025 data; StatCounter is September 2026) and refresh them yearly.",
+  "Kerala-linked competitors already have Bahrain offices: Diode Info Solutions (Adliya and Kozhikode) and BizTackle (Manama and Kochi). 'A Kerala team' alone is not a differentiator; lead with honesty, published prices and live builds. Never name competitors or compare against them on the page.",
+  "Licensing advice. Sources conflict on the virtual CR (Sijili): the portal says 39 activities, while 2024 news reports 71 categories allowed and 12 banned, food among them. Don't advise clients on licences; link to Sijilat and the Ministry instead.",
+  "Pending law. The Shura Council endorsed consumer protection amendments in May 2026 (promotions licensing, penalties for missed deliveries), but whether they are in force is unconfirmed. Don't cite them as law.",
+  "Unverified industry rules: healthcare advertising approvals, real estate licence numbers in ads, and whether Tamkeen support covers foreign suppliers (tamkeen.bh blocked the fetch). Don't write industry sections that depend on these until they are checked.",
+  "Research gaps. The shared WebSearch budget (200 calls per turn) ran out mid-task, and pdp.gov.bh, nbr.gov.bh, benefit.bh, tra.org.bh, mola.gov.bh, tamkeen.bh and GoodFirms all returned 403. As a result: Bahrain-located results and the map pack were never seen (the search tool is US-based); the BENEFIT gateway onboarding detail comes from a search snippet; India's adequacy listing rests on DLA Piper alone; and the 'Resolution No. 43' business bank account rule mentioned on Tap's site is unverified. A follow-up pass, and a check from a Bahrain location or via Search Console, can close these.",
+  "Pricing. Don't copy competitor BHD packages. Marketlube's from-price (about BHD 819 equivalent) sits well above local starter packages (BHD 199 to 499), so explain what the price includes rather than compete on it."
+ ]
+}

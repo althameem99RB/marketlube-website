@@ -67,7 +67,9 @@ export const IT_SERVICE_SLUGS = [
   "app-development",
   "it-support",
 ];
-export const IT_PAGES = [...IT_SERVICE_SLUGS.map((s) => `/services/${s}`), "/pricing", "/web-design-company-calicut"];
+// the Gulf country web pages (27 Oct 2026) join as siblings: the overlap and unique-facts checks keep them from becoming twins
+export const GCC_WEB_PAGES = ["dubai", "saudi-arabia", "qatar", "kuwait", "bahrain", "oman"].map((k) => `/website-development-company-${k}`);
+export const IT_PAGES = [...IT_SERVICE_SLUGS.map((s) => `/services/${s}`), "/pricing", "/web-design-company-calicut", ...GCC_WEB_PAGES];
 
 /**
  * The dental posts that print Odanta's prices (dental plan §6.7, §7): DN1 to DN4 and DN6 to DN8, each with local
@@ -104,7 +106,7 @@ export const CONSTRUCTION_PRICE_POSTS = [
   "construction-software-cost-gcc",
 ];
 
-/** The posts whose "our price" lines the price check reads (IT plan §17.11, item 2): B11, N3, W9, A2, IT1 to IT3, and the dental posts */
+/** The posts whose "our price" lines the price check reads (IT plan §17.11, item 2): B11, N3, W9, A2, IT1 to IT3, G8 to G10 (growth plan, 27 Oct 2026), and the dental posts */
 export const PRICE_POSTS = [
   "custom-software-development-cost-india",
   "ai-automation-cost-india",
@@ -113,6 +115,9 @@ export const PRICE_POSTS = [
   "app-development-cost-india",
   "erp-implementation",
   "odoo-pricing-india",
+  "nextjs-vs-wordpress-kerala-business",
+  "ai-website-builder-vs-agency",
+  "website-development-quotation",
   ...DENTAL_PRICE_POSTS,
   ...PETS_PRICE_POSTS,
   ...CONSTRUCTION_PRICE_POSTS,

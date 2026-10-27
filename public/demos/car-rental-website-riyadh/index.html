@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-concept="car-rental-website-riyadh" data-concept-brand="Rawahil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/demos/_kit/concept.css">
+<script src="/demos/_kit/concept.js"></script>
+<title>Rawahil | Car rental, monthly leasing and chauffeurs in Riyadh (concept build by Marketlube)</title>
+<meta name="description" content="A concept build by Marketlube: the website of Rawahil, a fictional car rental firm in Riyadh offering daily rental, monthly leasing, chauffeurs and airport delivery.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5EEE2">
+<link rel="icon" href="/demos/car-rental-website-riyadh/mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="/demos/car-rental-website-riyadh/index.html">
+<link rel="alternate" hreflang="ar" href="/demos/car-rental-website-riyadh/ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Readex+Pro:wght@500;700&display=swap">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/demos/car-rental-website-riyadh/img/hero-640.avif 640w, /demos/car-rental-website-riyadh/img/hero-1024.avif 1024w, /demos/car-rental-website-riyadh/img/hero-1600.avif 1600w" imagesizes="(min-width: 960px) 46vw, 100vw">
+<link rel="stylesheet" href="/demos/_vendor/lenis.css">
+<link rel="stylesheet" href="/demos/car-rental-website-riyadh/styles.css">
+<script>(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches){d.classList.add("js-motion");setTimeout(function(){if(!d.classList.contains("motion-ready"))d.classList.remove("js-motion")},3500)}})();</script>
+<script src="/demos/_vendor/gsap.min.js" defer></script>
+<script src="/demos/_vendor/ScrollTrigger.min.js" defer></script>
+<script src="/demos/_vendor/SplitText.min.js" defer></script>
+<script src="/demos/_vendor/Flip.min.js" defer></script>
+<script src="/demos/_vendor/lenis.min.js" defer></script>
+<script src="/demos/car-rental-website-riyadh/main.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="#top" aria-label="Rawahil Car Rental, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#A9482A"/><path fill="#F5EEE2" d="M9 51H55V43H49V35H43V27H38V17H26V27H21V35H15V43H9Z"/><path fill="#A9482A" d="M28.6 51H35.4L32.7 27H31.3Z"/></svg>
+      <span class="brand-en">Rawahil</span>
+      <span class="brand-ar" lang="ar">رواحل</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#ways" data-period="day">Daily</a></li>
+        <li><a href="#leasing">Monthly</a></li>
+        <li><a href="#chauffeur">Chauffeur</a></li>
+        <li><a href="#branches">Branches</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-actions">
+      <a class="lang" href="/demos/car-rental-website-riyadh/ar.html" lang="ar" hreflang="ar">العربية</a>
+      <a class="btn btn-sm" href="#book">Book a car</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="wrap">
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a class="m-link" href="#fleet">Fleet <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#ways">Daily rental <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#leasing">Monthly leasing <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#chauffeur">Chauffeur <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#airport">Airport delivery <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#branches">Branches <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+        <li><a class="m-link" href="#faq">FAQ <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="menu-foot">
+      <a class="btn" href="#book">Book a car</a>
+      <a class="btn btn-line" href="/demos/car-rental-website-riyadh/ar.html" lang="ar" hreflang="ar">العربية</a>
+      <p>Open daily, 7 am to midnight. +966 11 000 0000</p>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="eyebrow" data-fade>Car rental in Riyadh, since 2011</p>
+    <h1 id="hero-title" data-split>Riyadh is a driving city. Start with the right car.</h1>
+    <p class="lead" data-fade>Daily rental, monthly leasing and chauffeurs from five branches across Riyadh. We deliver to your door or to arrivals at King Khalid International Airport, and every price includes VAT.</p>
+  </div>
+
+  <div class="hero-media">
+    <picture>
+      <source type="image/avif" srcset="/demos/car-rental-website-riyadh/img/hero-640.avif 640w, /demos/car-rental-website-riyadh/img/hero-1024.avif 1024w, /demos/car-rental-website-riyadh/img/hero-1600.avif 1600w" sizes="(min-width: 960px) 46vw, 100vw">
+      <img src="/demos/car-rental-website-riyadh/img/hero-1024.webp" srcset="/demos/car-rental-website-riyadh/img/hero-640.webp 640w, /demos/car-rental-website-riyadh/img/hero-1024.webp 1024w, /demos/car-rental-website-riyadh/img/hero-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 100vw" width="1600" height="1986" fetchpriority="high" alt="A Saudi man in a white thobe and red checked shemagh holds a car key beside a white SUV in a terracotta-walled courtyard under a date palm.">
+    </picture>
+  </div>
+
+  <div class="hero-book" data-fade>
+    <div class="book" id="book" role="region" aria-labelledby="book-title" tabindex="-1">
+      <div class="book-top">
+        <h2 class="book-title" id="book-title">Book a car</h2>
+        <div class="tabs" role="tablist" aria-label="Rental type" data-tabs>
+          <button class="tab" type="button" role="tab" id="bt-daily" aria-selected="true" aria-controls="bp-daily">Daily</button>
+          <button class="tab" type="button" role="tab" id="bt-monthly" aria-selected="false" aria-controls="bp-monthly" tabindex="-1">Monthly</button>
+          <button class="tab" type="button" role="tab" id="bt-chauffeur" aria-selected="false" aria-controls="bp-chauffeur" tabindex="-1">Chauffeur</button>
+        </div>
+      </div>
+      <form class="book-form" novalidate>
+        <div class="fields" role="tabpanel" id="bp-daily" aria-labelledby="bt-daily">
+          <div class="field">
+            <label for="d-pick">Pick-up</label>
+            <select id="d-pick" name="pickup">
+              <option value="olaya">Al Olaya branch</option>
+              <option value="malqa">Al Malqa branch</option>
+              <option value="rawdah">Al Rawdah branch</option>
+              <option value="suwaidi">Al Suwaidi branch</option>
+              <option value="aziziyah">Al Aziziyah branch</option>
+              <option value="airport">King Khalid International Airport arrivals</option>
+              <option value="address">Deliver to my address</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="d-class">Car class</label>
+            <select id="d-class" name="class" data-class-select>
+              <option value="">Any class</option>
+              <option value="city-sedan">City sedan</option>
+              <option value="compact-suv">Compact SUV</option>
+              <option value="midsize-sedan">Midsize sedan</option>
+              <option value="family-suv">Family SUV</option>
+              <option value="mpv">Seven-seat MPV</option>
+              <option value="pickup">Double-cab pickup</option>
+              <option value="large-4x4">Large 4x4</option>
+              <option value="executive">Executive saloon</option>
+            </select>
+          </div>
+          <div class="field f-half">
+            <label for="d-from">Pick-up date</label>
+            <input type="date" id="d-from" name="from">
+          </div>
+          <div class="field f-half">
+            <label for="d-to">Return date</label>
+            <input type="date" id="d-to" name="to">
+          </div>
+          <fieldset class="field f-wide">
+            <legend>Driver</legend>
+            <div class="seg">
+              <label><input type="radio" name="driver" value="citizen" checked><span>Citizen</span></label>
+              <label><input type="radio" name="driver" value="resident"><span>Resident</span></label>
+              <label><input type="radio" name="driver" value="visitor"><span>Visitor</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="fields" role="tabpanel" id="bp-monthly" aria-labelledby="bt-monthly" hidden>
+          <div class="field">
+            <label for="m-class">Car class</label>
+            <select id="m-class" name="mclass" data-class-select>
+              <option value="city-sedan">City sedan</option>
+              <option value="compact-suv">Compact SUV</option>
+              <option value="midsize-sedan" selected>Midsize sedan</option>
+              <option value="family-suv">Family SUV</option>
+              <option value="mpv">Seven-seat MPV</option>
+              <option value="pickup">Double-cab pickup</option>
+              <option value="large-4x4">Large 4x4</option>
+              <option value="executive">Executive saloon</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="m-term">Term</label>
+            <select id="m-term" name="term">
+              <option value="1">1 month</option>
+              <option value="3">3 months</option>
+              <option value="6">6 months</option>
+              <option value="12" selected>12 months</option>
+            </select>
+          </div>
+          <fieldset class="field f-wide">
+            <legend>For</legend>
+            <div class="seg">
+              <label><input type="radio" name="for" value="me" checked><span>Me</span></label>
+              <label><input type="radio" name="for" value="company"><span>My company</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="fields" role="tabpanel" id="bp-chauffeur" aria-labelledby="bt-chauffeur" hidden>
+          <div class="field">
+            <label for="c-service">Service</label>
+            <select id="c-service" name="service">
+              <option value="hourly">Hourly, four hours minimum</option>
+              <option value="day">Full day, ten hours</option>
+              <option value="airport">Airport transfer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-date">Date</label>
+            <input type="date" id="c-date" name="cdate">
+          </div>
+          <div class="field f-wide">
+            <label for="c-pax">Passengers</label>
+            <select id="c-pax" name="pax">
+              <option value="1-3">1 to 3, executive saloon</option>
+              <option value="4-6">4 to 6, seven-seat MPV</option>
+              <option value="7+">7 or more, two cars or more</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="book-foot">
+          <button class="btn" type="button" id="book-go">Show cars and prices <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <p>No payment now. Free cancellation up to 24 hours before pick-up.</p>
+        </div>
+        <p class="book-status" id="book-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="band-merlon" aria-hidden="true"></div>
+<section class="facts" aria-label="Rawahil at a glance">
+  <div class="wrap">
+    <ul data-stagger>
+      <li><strong>From SAR 119</strong><span>a day, VAT included</span></li>
+      <li><strong>From SAR 2,450</strong><span>a month, maintenance included</span></li>
+      <li><strong>Delivery</strong><span>across Riyadh and to the airport</span></li>
+      <li><strong>Open daily</strong><span>7 am to midnight</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fleet sec" id="fleet" aria-labelledby="fleet-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The fleet</p>
+      <h2 id="fleet-title" data-split>Eight classes. One honest price on each.</h2>
+      <p class="lead">Every car is automatic, under three years old and cleaned between every rental. Prices include 15% VAT and comprehensive insurance with a stated excess. Daily rentals include 300 km a day.</p>
+    </div>
+
+    <div class="fleet-photo">
+      <div class="frame">
+        <span class="curtain" aria-hidden="true"></span>
+        <img src="/demos/car-rental-website-riyadh/img/fleet-1600.webp" srcset="/demos/car-rental-website-riyadh/img/fleet-640.webp 640w, /demos/car-rental-website-riyadh/img/fleet-1024.webp 1024w, /demos/car-rental-website-riyadh/img/fleet-1600.webp 1600w, /demos/car-rental-website-riyadh/img/fleet-2400.webp 2400w" sizes="(min-width: 1360px) 1300px, 94vw" width="2400" height="1340" loading="lazy" decoding="async" alt="A white sedan, a silver SUV and a dark grey minivan parked in front of a sand-coloured wall with stepped Najdi crenellations.">
+      </div>
+    </div>
+
+    <div class="fleet-tools">
+      <div class="tool-row">
+        <div class="period" role="group" aria-label="Show prices per">
+          <button type="button" data-p="day" aria-pressed="true">Day</button>
+          <button type="button" data-p="week" aria-pressed="false">Week</button>
+          <button type="button" data-p="month" aria-pressed="false">Month</button>
+        </div>
+        <label class="sort field"><span>Sort by</span>
+          <select id="sort">
+            <option value="price">Lowest price</option>
+            <option value="seats">Most seats</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-f="economy" aria-pressed="false">Economy</button>
+        <button class="chip" type="button" data-f="sedan" aria-pressed="false">Sedan</button>
+        <button class="chip" type="button" data-f="suv" aria-pressed="false">SUV</button>
+        <button class="chip" type="button" data-f="family" aria-pressed="false">Family</button>
+        <button class="chip" type="button" data-f="executive" aria-pressed="false">Executive</button>
+        <button class="chip" type="button" data-f="work" aria-pressed="false">Work</button>
+      </div>
+    </div>
+    <div class="fleet-meta">
+      <p class="count" id="car-count" role="status" aria-live="polite">Showing 8 classes</p>
+      <p>Cars are shown by class. The exact model depends on the branch on the day.</p>
+    </div>
+
+    <ul class="cars" id="cars" data-stagger>
+      <li class="car" data-class="city-sedan" data-cats="economy" data-seats="5" data-day="119" data-week="720" data-month="2450">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">Economy</p><h3 class="car-name">City sedan</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M20 70L20 58Q20 52 28 51L62 47Q80 32 100 31L140 31Q156 31 170 46L204 50Q214 52 214 60L214 70L188 70A16 16 0 0 0 156 70L78 70A16 16 0 0 0 46 70Z"/><path class="w" d="M84 46L100 35L136 35L150 46Z"/><path class="p" d="M118 34V47"/><circle class="t" cx="62" cy="70" r="12"/><circle class="h" cx="62" cy="70" r="5"/><circle class="t" cx="172" cy="70" r="12"/><circle class="h" cx="172" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 seats</li><li>2 bags</li><li>Automatic</li><li class="km">300 km a day</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">SAR 119</span></span><span class="pper">a day</span></p><p class="deposit">Deposit SAR 1,000</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="city-sedan">Choose<span class="sr"> the city sedan</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="compact-suv" data-cats="suv" data-seats="5" data-day="165" data-week="990" data-month="3200">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">SUV</p><h3 class="car-name">Compact SUV</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M22 70L22 52Q22 46 30 45L66 42L88 24Q92 22 98 22L196 22Q204 22 206 30L214 46Q216 50 216 56L216 70L190 70A16 16 0 0 0 158 70L80 70A16 16 0 0 0 48 70Z"/><path class="w" d="M92 40L104 27L196 27L202 40Z"/><path class="p" d="M146 26V41"/><circle class="t" cx="64" cy="70" r="12"/><circle class="h" cx="64" cy="70" r="5"/><circle class="t" cx="174" cy="70" r="12"/><circle class="h" cx="174" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 seats</li><li>3 bags</li><li>Automatic</li><li class="km">300 km a day</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">SAR 165</span></span><span class="pper">a day</span></p><p class="deposit">Deposit SAR 1,500</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="compact-suv">Choose<span class="sr"> the compact SUV</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="midsize-sedan" data-cats="sedan" data-seats="5" data-day="179" data-week="1080" data-month="3450">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">Sedan</p><h3 class="car-name">Midsize sedan</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M14 70L14 58Q14 51 24 50L64 46Q84 30 106 29L150 29Q168 29 184 45L216 49Q226 51 226 60L226 70L200 70A16 16 0 0 0 168 70L74 70A16 16 0 0 0 42 70Z"/><path class="w" d="M86 45L106 33L148 33L166 45Z"/><path class="p" d="M126 32V46"/><circle class="t" cx="58" cy="70" r="12"/><circle class="h" cx="58" cy="70" r="5"/><circle class="t" cx="184" cy="70" r="12"/><circle class="h" cx="184" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 seats</li><li>3 bags</li><li>Automatic</li><li class="km">300 km a day</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">SAR 179</span></span><span class="pper">a day</span></p><p class="deposit">Deposit SAR 1,500</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="midsize-sedan">Choose<span class="sr"> the midsize sedan</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="family-suv" data-cats="suv family" data-seats="5" data-day="239" data-week="1450" data-month="4600">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">SUV, Family</p><h3 class="car-name">Family SUV</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M14 70L14 50Q14 44 22 43L62 40L86 20Q90 18 96 18L210 18Q218 18 220 26L224 44Q226 48 226 54L226 70L200 70A16 16 0 0 0 168 70L76 70A16 16 0 0 0 44 70Z"/><path class="w" d="M90 38L102 23L208 23L214 38Z"/><path class="p" d="M140 22V39M178 22V39"/><circle class="t" cx="60" cy="70" r="12"/><circle class="h" cx="60" cy="70" r="5"/><circle class="t" cx="184" cy="70" r="12"/><circle class="h" cx="184" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 seats</li><li>4 bags</li><li>Automatic</li><li class="km">300 km a day</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">SAR 239</span></span><span class="pper">a day</span></p><p class="deposit">Deposit SAR 2,000</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="family-suv">Choose<span class="sr"> the family SUV</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="mpv" data-cats="family" data-seats="7" data-day="269" data-week="1620" data-month="5100">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">Family</p><h3 class="car-name">Seven-seat MPV</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M14 70L14 52Q14 46 22 44L44 40L80 16Q84 14 90 14L212 14Q222 14 223 24L226 50L226 70L202 70A16 16 0 0 0 170 70L74 70A16 16 0 0 0 42 70Z"/><path class="w" d="M70 36L88 19L214 19L216 36Z"/><path class="p" d="M120 18V37M168 18V37"/><path class="l" d="M120 38V62"/><circle class="t" cx="58" cy="70" r="12"/><circle class="h" cx="58" cy="70" r="5"/><circle class="t" cx="186" cy="70" r="12"/><circle class="h" cx="186" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>7 seats</li><li>4 bags</li><li>Automatic</li><li class="km">300 km a day</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">SAR 269</span></span><span class="pper">a day</span></p><p class="deposit">Deposit SAR 2,000</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="mpv">Choose<span class="sr"> the seven-seat MPV</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="pickup" data-cats="work" data-seats="5" data-day="219" data-week="1320" data-month="4100">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">Work</p><h3 class="car-name">Double-cab pickup</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M12 70L12 52Q12 46 20 45L56 42L78 20Q82 18 88 18L148 18Q154 18 154 24L154 44L228 44L228 70L202 70A16 16 0 0 0 170 70L74 70A16 16 0 0 0 42 70Z"/><path class="w" d="M82 38L94 23L148 23L148 38Z"/><path class="p" d="M118 22V39"/><path class="l" d="M160 51H222"/><circle class="t" cx="58" cy="70" r="12"/><circle class="h" cx="58" cy="70" r="5"/><circle class="t" cx="186" cy="70" r="12"/><circle class="h" cx="186" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 seats</li><li>Open bed</li><li>Automatic</li><li class="km">300 km a day</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">SAR 219</span></span><span class="pper">a day</span></p><p class="deposit">Deposit SAR 2,000</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="pickup">Choose<span class="sr"> the double-cab pickup</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="large-4x4" data-cats="suv family" data-seats="7" data-day="389" data-week="2350" data-month="7400">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">SUV, Family</p><h3 class="car-name">Large 4x4</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="l" d="M96 9H200"/><path class="b" d="M12 70L12 46Q12 40 20 39L56 37L74 16Q76 13 82 13L214 13Q222 13 222 20L226 40Q228 44 228 50L228 70L204 70A17 17 0 0 0 170 70L76 70A17 17 0 0 0 42 70Z"/><path class="w" d="M78 34L88 18L216 18L219 34Z"/><path class="p" d="M134 17V35M178 17V35"/><circle class="t" cx="59" cy="70" r="13"/><circle class="h" cx="59" cy="70" r="5"/><circle class="t" cx="187" cy="70" r="13"/><circle class="h" cx="187" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>7 seats</li><li>5 bags</li><li>Automatic</li><li class="km">300 km a day</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">SAR 389</span></span><span class="pper">a day</span></p><p class="deposit">Deposit SAR 3,000</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="large-4x4">Choose<span class="sr"> the large 4x4</span></button>
+        </article>
+      </li>
+      <li class="car" data-class="executive" data-cats="executive" data-seats="5" data-day="449" data-week="2700" data-month="8900">
+        <article class="car-in">
+          <div class="car-top"><p class="car-cat">Executive</p><h3 class="car-name">Executive saloon</h3></div>
+          <div class="car-art"><svg class="car-svg" viewBox="0 0 240 90" aria-hidden="true"><path class="g" d="M4 83H236"/><path class="b" d="M8 70L8 59Q8 52 18 51L66 47Q88 31 112 30L158 30Q178 30 194 46L222 49Q232 51 232 60L232 70L208 70A16 16 0 0 0 176 70L72 70A16 16 0 0 0 40 70Z"/><path class="w" d="M90 46L112 34L156 34L176 46Z"/><path class="p" d="M132 33V47"/><circle class="t" cx="56" cy="70" r="12"/><circle class="h" cx="56" cy="70" r="5"/><circle class="t" cx="192" cy="70" r="12"/><circle class="h" cx="192" cy="70" r="5"/></svg></div>
+          <ul class="car-specs"><li>5 seats</li><li>3 bags</li><li>Automatic</li><li class="km">300 km a day</li></ul>
+          <div class="car-price"><p class="price"><span class="pmask"><span class="pnum">SAR 449</span></span><span class="pper">a day</span></p><p class="deposit">Deposit SAR 3,000</p></div>
+          <button class="btn btn-line car-choose" type="button" data-choose="executive">Choose<span class="sr"> the executive saloon</span></button>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="ways" aria-labelledby="ways-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Three ways to rent</p>
+      <h2 id="ways-title" data-split>By the day, by the month, or with a driver.</h2>
+    </div>
+    <div class="ways-grid" data-stagger>
+      <article class="way way-terra on-terra">
+        <p class="num">01</p>
+        <h3>Daily rental</h3>
+        <p>From one day to four weeks. 300 km a day included, then SAR 0.60 a km. Add a second driver free if they are your spouse or a family member on the same booking. Return to any branch in Riyadh at no charge.</p>
+        <a class="link-arrow" href="#fleet" data-period="day">See daily prices <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </article>
+      <article class="way way-palm on-dark">
+        <p class="num">02</p>
+        <h3>Monthly leasing</h3>
+        <p>One to twelve months, for residents and companies. Maintenance, tyres, insurance and a replacement car are in the monthly price. Swap to another class once a quarter.</p>
+        <a class="link-arrow" href="#leasing">Work out a monthly price <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </article>
+      <article class="way way-sand">
+        <p class="num">03</p>
+        <h3>Chauffeur service</h3>
+        <p>A driver who knows the city, in Arabic, English or Urdu. Hourly from SAR 120 an hour (four hour minimum), a full ten-hour day for SAR 950, and airport transfers from SAR 260.</p>
+        <a class="link-arrow" href="#book" data-tab="bt-chauffeur">Book a chauffeur <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="leasing" aria-labelledby="leasing-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Monthly leasing, for residents and companies</p>
+      <h2 id="leasing-title" data-split>A car on a monthly price, without buying one.</h2>
+    </div>
+    <div class="leasing-grid">
+      <div class="leasing-copy">
+        <div class="frame c-cream">
+          <span class="curtain" aria-hidden="true"></span>
+          <img src="/demos/car-rental-website-riyadh/img/leasing-1024.webp" srcset="/demos/car-rental-website-riyadh/img/leasing-640.webp 640w, /demos/car-rental-website-riyadh/img/leasing-1024.webp 1024w, /demos/car-rental-website-riyadh/img/leasing-1600.webp 1600w" sizes="(min-width: 1000px) 56vw, 94vw" width="1600" height="1073" loading="lazy" decoding="async" alt="A woman in a black abaya and sand hijab walks with a laptop bag toward a white SUV parked outside a cream villa.">
+        </div>
+        <div class="audiences" data-stagger>
+          <div class="aud">
+            <h3>For residents</h3>
+            <p>On an iqama, or between cars? Take any class for one to twelve months. The longer the term, the lower the month: 6% off for three months, 12% off for six, 18% off for twelve. We service the car at your door every 10,000 km.</p>
+          </div>
+          <div class="aud">
+            <h3>For companies</h3>
+            <p>For three to three hundred cars. One contract, one monthly invoice with VAT, and one account manager who answers the phone. Add drivers to any car, move cars between staff, and see every car's kilometres and service dates in a monthly report.</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="calc" id="calc" aria-labelledby="calc-title" novalidate data-reveal>
+        <h3 id="calc-title">Work out a monthly price</h3>
+        <div class="field">
+          <label for="k-class">Car class</label>
+          <select id="k-class" name="kclass" data-class-select>
+            <option value="city-sedan">City sedan</option>
+            <option value="compact-suv">Compact SUV</option>
+            <option value="midsize-sedan" selected>Midsize sedan</option>
+            <option value="family-suv">Family SUV</option>
+            <option value="mpv">Seven-seat MPV</option>
+            <option value="pickup">Double-cab pickup</option>
+            <option value="large-4x4">Large 4x4</option>
+            <option value="executive">Executive saloon</option>
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>Term</legend>
+          <div class="seg seg-4">
+            <label><input type="radio" name="kterm" value="1"><span>1 month</span></label>
+            <label><input type="radio" name="kterm" value="3"><span>3 months<small>6% off</small></span></label>
+            <label><input type="radio" name="kterm" value="6"><span>6 months<small>12% off</small></span></label>
+            <label><input type="radio" name="kterm" value="12" checked><span>12 months<small>18% off</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Kilometres a month</legend>
+          <div class="seg seg-3">
+            <label><input type="radio" name="kkm" value="0" checked><span>3,000 km<small>included</small></span></label>
+            <label><input type="radio" name="kkm" value="250"><span>4,500 km<small>+ SAR 250</small></span></label>
+            <label><input type="radio" name="kkm" value="600"><span>Unlimited<small>+ SAR 600</small></span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="k-cars">Number of cars</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="One car fewer">&minus;</button>
+            <input id="k-cars" type="number" min="1" max="50" value="1" inputmode="numeric">
+            <button type="button" data-step="1" aria-label="One car more">+</button>
+          </div>
+        </div>
+        <div class="calc-out" role="status" aria-live="polite" aria-atomic="true">
+          <p class="calc-big"><strong id="k-month">SAR 2,829</strong><span>a month per car</span></p>
+          <p class="calc-total" id="k-term">SAR 33,948 for the term (12 months), VAT included.</p>
+          <p id="k-fleet">1 car.</p>
+        </div>
+        <p class="calc-note">A company quote also includes a fleet discount from five cars.</p>
+        <button class="btn" type="submit">Ask for this quote <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="chauffeur sec on-dark" id="chauffeur" aria-labelledby="ch-title">
+  <div class="wrap ch-grid">
+    <div class="frame c-palm">
+      <span class="curtain" aria-hidden="true"></span>
+      <img src="/demos/car-rental-website-riyadh/img/chauffeur-1024.webp" srcset="/demos/car-rental-website-riyadh/img/chauffeur-640.webp 640w, /demos/car-rental-website-riyadh/img/chauffeur-1024.webp 1024w, /demos/car-rental-website-riyadh/img/chauffeur-1600.webp 1600w" sizes="(min-width: 960px) 80vw, 94vw" width="1600" height="1073" loading="lazy" decoding="async" alt="A chauffeur in a navy suit stands at the rear door of a black sedan on a tree-lined Riyadh street at dusk.">
+    </div>
+    <div class="ch-copy">
+      <p class="eyebrow">Chauffeur service</p>
+      <h2 id="ch-title" data-split>Sit in the back. We know the roads.</h2>
+      <p>For a week of meetings in the financial district, a wedding, or family visiting from abroad. Every driver has at least five years on Riyadh roads, wears a suit, and waits without the meter running for the first 30 minutes.</p>
+      <dl class="prices" data-stagger>
+        <div><dt>Hourly<small>Four hours minimum, executive saloon</small></dt><dd>SAR 120 an hour</dd></div>
+        <div><dt>Full day<small>Ten hours</small></dt><dd>SAR 950</dd></div>
+        <div><dt>Airport transfer<small>One way</small></dt><dd>From SAR 260</dd></div>
+        <div><dt>Event or delegation<small>Three cars or more</small></dt><dd class="req">Priced per day on request</dd></div>
+      </dl>
+      <div><a class="btn btn-cream" href="#book" data-tab="bt-chauffeur">Book a chauffeur <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="airport" aria-labelledby="ap-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Airport delivery</p>
+      <h2 id="ap-title" data-split>Landing at King Khalid International? Your car meets you.</h2>
+    </div>
+    <div class="ap-grid">
+      <div class="ap-copy">
+        <p>Send your flight number when you book. A Rawahil agent waits at arrivals at your terminal with the car, checks your licence there, and you are on the airport road in about fifteen minutes. If your flight is late, we wait.</p>
+        <p class="fine">We deliver to the public arrivals area. Rawahil is not an airport operator or concession.</p>
+      </div>
+      <div class="frame">
+        <span class="curtain" aria-hidden="true"></span>
+        <img src="/demos/car-rental-website-riyadh/img/airport-1600.webp" srcset="/demos/car-rental-website-riyadh/img/airport-640.webp 640w, /demos/car-rental-website-riyadh/img/airport-1024.webp 1024w, /demos/car-rental-website-riyadh/img/airport-1600.webp 1600w, /demos/car-rental-website-riyadh/img/airport-2400.webp 2400w" sizes="(min-width: 960px) 56vw, 94vw" width="2400" height="1340" loading="lazy" decoding="async" alt="An agent in a sand-coloured polo hands a car key to a traveller with a suitcase beside a white sedan under an airport canopy.">
+      </div>
+    </div>
+    <ul class="ap-facts" data-stagger>
+      <li><strong>SAR 75 each way</strong><span>Free on rentals of seven days or more.</span></li>
+      <li><strong>All terminals</strong><span>Every day, every hour.</span></li>
+      <li><strong>Return anywhere</strong><span>At the airport or at any branch.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="branches sec" id="branches" aria-labelledby="br-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Branches across Riyadh</p>
+      <h2 id="br-title" data-split>Five branches, and a car that comes to you.</h2>
+    </div>
+    <div class="br-grid">
+      <figure class="map" data-reveal>
+        <svg viewBox="0 0 420 400" role="img" aria-labelledby="map-t">
+          <title id="map-t">Stylised map of Riyadh showing the ring road, Wadi Hanifa to the west, the airport to the north and five Rawahil branches.</title>
+          <path class="wadi" d="M96 0C80 60 128 110 100 170C78 220 120 280 92 340C80 370 88 390 84 400"/>
+          <path class="axis" d="M216 104L214 400M40 228H392M226 96C232 72 240 58 250 50"/>
+          <path class="ring" d="M214 92C298 94 342 140 344 214C346 292 296 338 214 340C132 342 84 296 82 216C80 138 130 90 214 92Z"/>
+          <path class="ring2" d="M214 60C318 62 376 124 378 214"/>
+          <text class="lbl" x="384" y="26" text-anchor="middle">N</text>
+          <path d="M384 34L378 50H390Z" fill="#1C1A17"/>
+          <g class="pin" data-pin="airport"><rect x="237" y="24" width="26" height="26" rx="4"/><text x="250" y="37">6</text></g>
+          <g class="pin" data-pin="malqa"><circle cx="178" cy="132" r="13"/><text x="178" y="132">2</text></g>
+          <g class="pin" data-pin="olaya"><circle cx="208" cy="204" r="13"/><text x="208" y="204">1</text></g>
+          <g class="pin" data-pin="rawdah"><circle cx="294" cy="194" r="13"/><text x="294" y="194">3</text></g>
+          <g class="pin" data-pin="suwaidi"><circle cx="124" cy="252" r="13"/><text x="124" y="252">4</text></g>
+          <g class="pin" data-pin="aziziyah"><circle cx="224" cy="304" r="13"/><text x="224" y="304">5</text></g>
+        </svg>
+        <figcaption class="map-key">
+          <span><i style="background:#A9482A"></i>Ring road</span>
+          <span><i style="background:#24463A"></i>Wadi Hanifa</span>
+          <span><i class="dot" style="background:#C98B3C"></i>Branches</span>
+        </figcaption>
+      </figure>
+      <div>
+        <ol class="br-list">
+          <li class="br" data-branch="olaya"><span class="br-n" aria-hidden="true">1</span><h3>Al Olaya</h3><p class="br-meta">Central Riyadh. Daily 7 am to midnight.</p><p class="br-note">Our first branch, two streets from the business district.</p><button class="br-pick" type="button" data-pick="olaya">Pick up here<span class="sr">: Al Olaya</span></button></li>
+          <li class="br" data-branch="malqa"><span class="br-n" aria-hidden="true">2</span><h3>Al Malqa</h3><p class="br-meta">North Riyadh. Daily 7 am to midnight.</p><p class="br-note">Closest to the airport road.</p><button class="br-pick" type="button" data-pick="malqa">Pick up here<span class="sr">: Al Malqa</span></button></li>
+          <li class="br" data-branch="rawdah"><span class="br-n" aria-hidden="true">3</span><h3>Al Rawdah</h3><p class="br-meta">East Riyadh. Daily 8 am to 11 pm.</p><button class="br-pick" type="button" data-pick="rawdah">Pick up here<span class="sr">: Al Rawdah</span></button></li>
+          <li class="br" data-branch="suwaidi"><span class="br-n" aria-hidden="true">4</span><h3>Al Suwaidi</h3><p class="br-meta">West Riyadh. Daily 8 am to 11 pm.</p><button class="br-pick" type="button" data-pick="suwaidi">Pick up here<span class="sr">: Al Suwaidi</span></button></li>
+          <li class="br" data-branch="aziziyah"><span class="br-n" aria-hidden="true">5</span><h3>Al Aziziyah</h3><p class="br-meta">South Riyadh. Daily 8 am to 11 pm.</p><p class="br-note">Home of the work vehicle yard.</p><button class="br-pick" type="button" data-pick="aziziyah">Pick up here<span class="sr">: Al Aziziyah</span></button></li>
+          <li class="br" data-branch="airport"><span class="br-n sq" aria-hidden="true">6</span><h3>King Khalid International Airport</h3><p class="br-meta">Delivery point at arrivals, around the clock. Not a branch.</p><button class="br-pick" type="button" data-pick="airport">Meet me at arrivals</button></li>
+        </ol>
+        <p class="br-foot">Door delivery anywhere inside the Riyadh ring roads: SAR 50, free on monthly rentals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reqs sec on-dark" id="requirements" aria-labelledby="req-title">
+  <div class="wrap req-grid">
+    <div class="sec-head">
+      <p class="eyebrow">What you need to rent</p>
+      <h2 id="req-title" data-split>What to bring, whoever you are.</h2>
+    </div>
+    <div data-reveal>
+      <div class="tabs" role="tablist" aria-label="Who is renting" data-tabs>
+        <button class="tab" type="button" role="tab" id="rt-cit" aria-selected="true" aria-controls="rp-cit">Citizens</button>
+        <button class="tab" type="button" role="tab" id="rt-res" aria-selected="false" aria-controls="rp-res" tabindex="-1">Residents</button>
+        <button class="tab" type="button" role="tab" id="rt-vis" aria-selected="false" aria-controls="rp-vis" tabindex="-1">Visitors</button>
+      </div>
+      <div class="req-panel" role="tabpanel" id="rp-cit" aria-labelledby="rt-cit">
+        <ul class="req-list">
+          <li>Your national ID.</li>
+          <li>A valid Saudi driving licence.</li>
+          <li>A card in your name for the deposit: credit card, or mada debit card for economy to SUV classes.</li>
+          <li>Minimum age 21, or 25 for the executive saloon and large 4x4.</li>
+        </ul>
+      </div>
+      <div class="req-panel" role="tabpanel" id="rp-res" aria-labelledby="rt-res" hidden>
+        <ul class="req-list">
+          <li>Your valid iqama.</li>
+          <li>A valid Saudi driving licence.</li>
+          <li>A card in your name for the deposit.</li>
+          <li>Minimum age 21, or 25 for the executive saloon and large 4x4.</li>
+          <li>Company leasing: your company signs. We only need each driver's iqama and licence.</li>
+        </ul>
+      </div>
+      <div class="req-panel" role="tabpanel" id="rp-vis" aria-labelledby="rt-vis" hidden>
+        <ul class="req-list">
+          <li>Your passport with a valid visa or entry stamp.</li>
+          <li>Your home country driving licence, with an International Driving Permit if your licence is not in Arabic or English. GCC licences are accepted as they are.</li>
+          <li>A credit card in your name for the deposit.</li>
+          <li>Minimum age 21.</li>
+        </ul>
+      </div>
+      <p class="req-foot">We check every document at hand-over and register the rental on the official traffic system before you drive. Deposits are released within five working days of return.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="insurance" aria-labelledby="ins-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Insurance options</p>
+      <h2 id="ins-title" data-split>Choose your cover. See the excess before you sign.</h2>
+      <p class="lead">Every rental includes the compulsory insurance required in the Kingdom and comprehensive cover. What changes is how much you pay if something happens.</p>
+    </div>
+    <div class="ins-wrap" data-reveal>
+      <table class="ins-table">
+        <caption class="sr">Insurance cover compared: Standard, Plus and Full</caption>
+        <thead>
+          <tr><td></td><th scope="col">Standard<small>Included</small></th><th scope="col" class="hl">Plus<small>Lower excess</small></th><th scope="col">Full<small>No excess</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>SAR 0</td><td class="hl">+ SAR 35 a day</td><td>+ SAR 59 a day</td></tr>
+          <tr><th scope="row">Your excess per incident</th><td>SAR 2,500</td><td class="hl">SAR 750</td><td>SAR 0</td></tr>
+          <tr><th scope="row">Tyres and windscreen</th><td>Not covered</td><td class="hl">Covered</td><td>Covered</td></tr>
+          <tr><th scope="row">Replacement car in Riyadh</th><td>Within 4 hours</td><td class="hl">Within 4 hours</td><td>Within 2 hours</td></tr>
+          <tr><th scope="row">Personal accident for driver and passengers</th><td>No</td><td class="hl">No</td><td>Yes</td></tr>
+          <tr><th scope="row">Monthly leasing</th><td>Included</td><td class="hl">Included</td><td>+ SAR 690 a month</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ins-hint">Swipe to compare the three covers.</p>
+    <div class="ins-cards" tabindex="0" role="group" aria-label="Insurance covers, scroll sideways to compare" data-lenis-prevent-horizontal>
+      <article class="ins-card">
+        <h3>Standard <span>Included</span></h3>
+        <dl>
+          <div><dt>Price</dt><dd>SAR 0</dd></div>
+          <div><dt>Your excess per incident</dt><dd>SAR 2,500</dd></div>
+          <div><dt>Tyres and windscreen</dt><dd>Not covered</dd></div>
+          <div><dt>Replacement car in Riyadh</dt><dd>Within 4 hours</dd></div>
+          <div><dt>Personal accident</dt><dd>No</dd></div>
+          <div><dt>Monthly leasing</dt><dd>Included</dd></div>
+        </dl>
+      </article>
+      <article class="ins-card hl on-terra">
+        <h3>Plus <span>Lower excess</span></h3>
+        <dl>
+          <div><dt>Price</dt><dd>+ SAR 35 a day</dd></div>
+          <div><dt>Your excess per incident</dt><dd>SAR 750</dd></div>
+          <div><dt>Tyres and windscreen</dt><dd>Covered</dd></div>
+          <div><dt>Replacement car in Riyadh</dt><dd>Within 4 hours</dd></div>
+          <div><dt>Personal accident</dt><dd>No</dd></div>
+          <div><dt>Monthly leasing</dt><dd>Included</dd></div>
+        </dl>
+      </article>
+      <article class="ins-card">
+        <h3>Full <span>No excess</span></h3>
+        <dl>
+          <div><dt>Price</dt><dd>+ SAR 59 a day</dd></div>
+          <div><dt>Your excess per incident</dt><dd>SAR 0</dd></div>
+          <div><dt>Tyres and windscreen</dt><dd>Covered</dd></div>
+          <div><dt>Replacement car in Riyadh</dt><dd>Within 2 hours</dd></div>
+          <div><dt>Personal accident</dt><dd>Yes, driver and passengers</dd></div>
+          <div><dt>Monthly leasing</dt><dd>+ SAR 690 a month</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="fine ins-note">Cover is arranged with licensed insurers in the Kingdom. On a live site, the insurer and policy documents are listed here.</p>
+  </div>
+</section>
+
+<section class="steps-sec sec" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title" data-split>Booked in two minutes. Driving in fifteen.</h2>
+    </div>
+    <ol class="steps" data-stagger>
+      <li class="step"><span class="n" aria-hidden="true">1</span><h3>Book</h3><p>Book online or by phone. Pick a class, dates and where you want the car.</p></li>
+      <li class="step"><span class="n" aria-hidden="true">2</span><h3>Hand-over</h3><p>Show your documents at hand-over. We check them and register the rental.</p></li>
+      <li class="step"><span class="n" aria-hidden="true">3</span><h3>Drive</h3><p>Call one number for anything, day or night.</p></li>
+    </ol>
+    <div class="promises" data-stagger>
+      <h3 class="promises-title">Three promises on every rental</h3>
+      <div class="promise"><h4>The price you see is the price you sign.</h4><p>VAT, kilometres, deposit and excess are on every car card, and on your contract.</p></div>
+      <div class="promise"><h4>We bring the car.</h4><p>To your door anywhere in Riyadh, or to arrivals at King Khalid International Airport.</p></div>
+      <div class="promise"><h4>One call fixes it.</h4><p>A replacement car within four hours inside the city if anything goes wrong.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title" data-split>Questions we hear every week.</h2>
+      <p class="lead">Anything else, call +966 11 000 0000 from 7 am to midnight.</p>
+    </div>
+    <div class="faq-list" data-reveal>
+      <details><summary>Do your prices include VAT?<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">Yes. Every price on this site includes 15% VAT. The total on your booking is the total on your contract.</p></details>
+      <details><summary>What happens if I go over the kilometres?<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">Daily rentals include 300 km a day and monthly rentals 3,000 km a month. Extra kilometres are SAR 0.60 each, or you can choose a higher monthly band in advance.</p></details>
+      <details><summary>Can I drive the car outside Riyadh?<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">Yes, anywhere in the Kingdom. Tell us before you leave and we note it on the contract. Crossing into another country needs written approval and extra cover.</p></details>
+      <details><summary>Can someone else drive?<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">Add any driver who meets the requirements. A spouse or family member on the same booking is free, other drivers are SAR 20 a day.</p></details>
+      <details><summary>How does the deposit work?<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">We hold an amount on your card at hand-over, from SAR 1,000 to SAR 3,000 by class. Traffic fines and fuel are settled from it, and the rest is released within five working days.</p></details>
+      <details><summary>What about traffic fines?<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">Fines registered during your rental are passed on at cost, with the fine notice attached. We add no handling fee.</p></details>
+      <details><summary>Can I cancel?<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">Free up to 24 hours before pick-up. Later than that, we charge one day.</p></details>
+      <details><summary>Is a child seat available?<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">Yes, SAR 15 a day, fitted before the car reaches you.</p></details>
+      <details><summary>Can the car be delivered and handed over at my home?<span class="pm" aria-hidden="true"></span></summary><p class="faq-a">Yes. Any booking can be delivered and handed over at your door, and women drivers can ask for a female agent for the hand-over in the Al Olaya and Al Malqa areas.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="road">
+  <img src="/demos/car-rental-website-riyadh/img/road-1600.webp" srcset="/demos/car-rental-website-riyadh/img/road-640.webp 640w, /demos/car-rental-website-riyadh/img/road-1024.webp 1024w, /demos/car-rental-website-riyadh/img/road-1600.webp 1600w, /demos/car-rental-website-riyadh/img/road-2400.webp 2400w" sizes="100vw" width="2400" height="1018" loading="lazy" decoding="async" alt="A straight desert highway runs toward the layered cliffs of the Tuwaiq escarpment at golden hour, one white SUV in the distance.">
+</div>
+<section class="cta on-terra" id="cta" aria-labelledby="cta-title">
+  <div class="wrap cta-grid">
+    <h2 id="cta-title" data-split>Your car can be waiting before your flight lands.</h2>
+    <div class="cta-side" data-reveal>
+      <p>Book now, pay at hand-over, cancel free up to a day before.</p>
+      <div class="cta-btns">
+        <a class="btn btn-cream" href="#book">Book a car <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <a class="btn btn-ghost-cream" href="#leasing">Company leasing</a>
+      </div>
+      <p class="cta-phone"><b dir="ltr">+966 11 000 0000</b>, 7 am to midnight</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="brand" href="#top" aria-label="Rawahil Car Rental, back to top">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#A9482A"/><path fill="#F5EEE2" d="M9 51H55V43H49V35H43V27H38V17H26V27H21V35H15V43H9Z"/><path fill="#A9482A" d="M28.6 51H35.4L32.7 27H31.3Z"/></svg>
+          <span class="brand-en">Rawahil</span>
+          <span class="brand-ar" lang="ar">رواحل</span>
+        </a>
+        <p class="ft-tag">Keys ready. Riyadh ahead.</p>
+      </div>
+      <div class="ft-cols">
+        <div>
+          <h2>Rent</h2>
+          <ul>
+            <li><a href="#ways" data-period="day">Daily rental</a></li>
+            <li><a href="#leasing">Monthly leasing</a></li>
+            <li><a href="#chauffeur">Chauffeur</a></li>
+            <li><a href="#airport">Airport delivery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <ul>
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#insurance">Insurance</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Branches</h2>
+          <ul>
+            <li><a href="#branches">Al Olaya</a></li>
+            <li><a href="#branches">Al Malqa</a></li>
+            <li><a href="#branches">Al Rawdah</a></li>
+            <li><a href="#branches">Al Suwaidi</a></li>
+            <li><a href="#branches">Al Aziziyah</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="tel:+966110000000"><span class="ltr">+966 11 000 0000</span></a></li>
+            <li><a href="mailto:hello@rawahil.example">hello@rawahil.example</a></li>
+            <li><a href="mailto:business@rawahil.example">business@rawahil.example</a></li>
+            <li><a href="https://wa.me/966110000000">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ft-mid">
+      <div class="slot"><b>Licences and registrations</b><span>Listed here on a live site.</span></div>
+      <a class="ft-lang" href="/demos/car-rental-website-riyadh/ar.html" lang="ar" hreflang="ar">العربية</a>
+    </div>
+    <div class="ft-honest">
+      <p>Concept build by Marketlube. Rawahil is a fictional brand: its people, prices and details are made up for this demo. <a href="/projects/car-rental-website-riyadh" target="_top">About this concept build</a></p>
+      <p>&copy; 2026 Rawahil (fictional). Prices in Saudi riyals and include VAT.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

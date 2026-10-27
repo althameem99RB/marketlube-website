@@ -13,10 +13,12 @@ import { industries } from "@/content/industries";
 import { segmentPath, segments } from "@/content/industries/segments";
 import { locations } from "@/content/locations";
 import { cityPages } from "@/content/city-pages";
+import { gccWebPages } from "@/content/gcc-web";
 import { realProjects } from "@/content/projects/real";
 import { caseStudies } from "@/content/case-studies";
 import { brandStudies, brandStudyPath } from "@/content/brand-studies";
 import { aiVideosLive } from "@/content/ai-videos";
+import { conceptBuilds } from "@/content/concept-builds";
 import { authors, blogCategories } from "@/content/site";
 import { proposalHubIndexable, proposalPath, proposals } from "@/content/proposals";
 import { getAllPosts } from "@/lib/blog";
@@ -24,6 +26,7 @@ import {
   brandStudyIndexable,
   caseStudyIndexable,
   cityPageIndexable,
+  gccWebPageIndexable,
   industryIndexable,
   locationIndexable,
   projectIndexable,
@@ -68,6 +71,20 @@ export function indexableUrls(): IndexableUrl[] {
     { path: "/business-consultation", group: "pages" },
     // founder, 27 Oct 2026: Marketlube as an AI-first agency for UAE and Kerala companies (one page, no city pages)
     { path: "/ai-first-agency", group: "pages", lastmod: "2026-10-27" },
+    // founder, 27 Oct 2026: corporate AI training (Thameem's full-day workshop) and AI implementation, one page each
+    { path: "/corporate-ai-training", group: "pages", lastmod: "2026-10-27" },
+    { path: "/ai-implementation", group: "pages", lastmod: "2026-10-27" },
+    // founder, 27 Oct 2026 (growth keywords plan): the AI marketing and motion graphics pages
+    { path: "/ai-marketing-agency", group: "pages", lastmod: "2026-10-27" },
+    { path: "/motion-graphics-company", group: "pages", lastmod: "2026-10-27" },
+    // founder, 27 Oct 2026: the concept builds' hub and write-ups (src/content/concept-builds.ts). The live demos
+    // under /projects/<slug>/live are noindex and never listed
+    ...(conceptBuilds.length
+      ? [
+          { path: "/projects", group: "pages" as const, lastmod: newest(conceptBuilds.map((c) => c.added)) },
+          ...conceptBuilds.map((c) => ({ path: `/projects/${c.slug}`, group: "pages" as const, lastmod: c.added })),
+        ]
+      : []),
     // push 25 (IT plan §5.11, D67): the IT price list, one page (never one per city or country); lastmod = the day
     // its prices last changed: 9 Oct 2026 (push 25), then 11 Oct 2026, when Odanta's two rows, their Offers and
     // the note joined (the dental release; review round 1)
@@ -104,6 +121,8 @@ export function indexableUrls(): IndexableUrl[] {
   const locationUrls: IndexableUrl[] = [
     ...locations.filter(locationIndexable).map((l) => ({ path: `/${l.slug}`, group: "locations" as const, lastmod: updatedOf(l) })),
     ...cityPages.filter(cityPageIndexable).map((c) => ({ path: `/${c.slug}`, group: "locations" as const, lastmod: updatedOf(c) })),
+    // the Gulf country web pages (founder, 27 Oct 2026), indexable while their content holds (gates.ts gccWebPageIndexable)
+    ...gccWebPages.filter(gccWebPageIndexable).map((g) => ({ path: `/${g.slug}`, group: "locations" as const, lastmod: g.updated ?? "2026-10-27" })),
   ];
 
   const workUrls: IndexableUrl[] = realProjects

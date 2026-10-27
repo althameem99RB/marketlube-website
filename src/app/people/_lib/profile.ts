@@ -352,6 +352,9 @@ const COPY: Partial<Record<AuthorKey, PersonCopy>> = {
           proofLink: { text: "Xale AI", href: "https://www.xale.in/ai-crm" },
           links: [
             { text: "AI automation", href: "/services/ai-automation" },
+            // founder, 27 Oct 2026: Thameem leads every corporate AI training session
+            { text: "Corporate AI training", href: "/corporate-ai-training" },
+            { text: "AI implementation", href: "/ai-implementation" },
             { text: "AI agents for business", href: "/blog/ai-agents-for-business" },
             { text: "LLM integration", href: "/blog/llm-integration-guide" },
             { text: "AI automation cost in India", href: "/blog/ai-automation-cost-india" },
