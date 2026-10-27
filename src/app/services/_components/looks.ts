@@ -390,7 +390,8 @@ export const LOOKS: Partial<Record<Service["slug"], Look>> = {
       film("maveli-comes-home", "AI Onam film", "Selvi Furniture", "50% 45%"),
     ],
     gallery: [
-      film("time-changes-comfort-remains", "AI brand film", "Selvi Furniture", "50% 45%"),
+      // 27 Oct 2026: Tagus Global's brand film (Saudi Arabia) in place of Selvi's third (Selvi has two on the wall)
+      film("every-move-begins-with-a-question", "AI moving film", "Tagus Global", "50% 50%"),
       film("escape-to-the-hills", "AI resort film", "Ynad Mount Resort", "50% 62%"),
       film("once-she-stitched", "AI Eid film", "Tailor on Wheels", "50% 55%"),
     ],

@@ -1,5 +1,5 @@
 /**
- * #videos on /services/saas-explainer-videos: the ten short motion videos
+ * #videos on /services/saas-explainer-videos: the 13 short motion videos
  * we made for Xale CRM (content/showcase/saas-videos.ts), proof before the
  * price (mobile plan rule 2). One flat green mat (Xale's own mint, ink
  * type), each film a ReelTile from the case-study reels: its poster, a
@@ -12,7 +12,8 @@
  * a peek from 768 px), with progress and a counter. Phones load no preview
  * at all (the tile's only preview source is for 768 px and up): the poster
  * stays, and a press opens the film, so a full scroll costs no video bytes
- * (MOBILE-DESIGN-PLAN budget). From 1024 px: a 5 × 2 grid, at most two
+ * (MOBILE-DESIGN-PLAN budget). From 1024 px: a 5 × 2 grid of the 4:5 films,
+ * then the three 4:3 films (colleges, academies, schools) as one row, at most two
  * previews playing at once, in view only; nothing plays on its own under
  * reduced motion or Save-Data (ReelPlayer).
  *
@@ -24,15 +25,17 @@ import type { CSSProperties } from "react";
 import { ReelTile } from "@/components/case-studies/CaseReels";
 import { ReelPlayer } from "@/components/case-studies/ReelPlayer";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
-import { SAAS_VIDEO_CLIENT, saasVideos } from "@/content/showcase/saas-videos";
+import { SAAS_VIDEO_CLIENT, isWideFilm, saasVideos } from "@/content/showcase/saas-videos";
 import { SERVICE_FILMS } from "@/app/services/_components/pic";
 import { TONES } from "@/app/services/_components/looks";
 import { cn } from "@/lib/cn";
 
 const MAT = TONES.green;
 const SIZES = "(min-width: 1280px) 220px, (min-width: 1024px) 18vw, (min-width: 768px) 38vw, 76vw";
+/** A 4:3 film: a third of the row from 1024 px */
+const WIDE_SIZES = "(min-width: 1280px) 380px, (min-width: 1024px) 30vw, (min-width: 768px) 38vw, 76vw";
 const LIST_ID = "saas-videos-list";
-const LABEL = "The ten videos we made for Xale CRM";
+const LABEL = "The 13 videos we made for Xale CRM";
 
 export function SaasVideoShowcase({ id = "videos", priceLine }: { id?: string; priceLine?: string }) {
   return (
@@ -43,8 +46,8 @@ export function SaasVideoShowcase({ id = "videos", priceLine }: { id?: string; p
         </h2>
         <div className="lg:col-span-6">
           <p className="max-w-[56ch] text-pretty text-lead text-fg-2">
-            Ten we made for Xale CRM, the AI-powered CRM for study abroad teams built by the team behind
-            Marketlube: 10,000+ new leads captured every month and 150+ user seats in its largest single workspace
+            Thirteen we made for Xale CRM, the AI-powered CRM for study abroad teams, colleges and academies, built by
+            the team behind Marketlube: 10,000+ new leads captured every month and 150+ user seats in its largest single workspace
             (Xale&apos;s platform figures, September 2026). Tap any video to watch it in full, with sound.
           </p>
           {priceLine ? <p className="mt-3 text-[0.9375rem] font-medium text-fg">{priceLine}</p> : null}
@@ -62,7 +65,7 @@ export function SaasVideoShowcase({ id = "videos", priceLine }: { id?: string; p
             aria-label={LABEL}
             className={cn(
               "no-scrollbar relative max-lg:flex max-lg:gap-3 max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto max-lg:overflow-y-hidden max-lg:overscroll-x-contain max-lg:px-[var(--pad-l)] max-lg:scroll-pl-[var(--pad-l)]",
-              "lg:mx-auto lg:grid lg:max-w-[76rem] lg:grid-cols-5 lg:gap-x-[clamp(0.75rem,1.4vw,1.5rem)] lg:gap-y-10",
+              "lg:mx-auto lg:grid lg:max-w-[76rem] lg:grid-cols-15 lg:gap-x-[clamp(0.75rem,1.4vw,1.5rem)] lg:gap-y-10",
             )}
           >
             {saasVideos.map((v, n) => (
@@ -75,8 +78,11 @@ export function SaasVideoShowcase({ id = "videos", priceLine }: { id?: string; p
                 set={SERVICE_FILMS}
                 phonePreview={false}
                 fullLink={false}
-                sizes={SIZES}
-                className="max-lg:w-[76%] max-lg:shrink-0 max-lg:snap-start md:max-lg:w-[38%]"
+                sizes={isWideFilm(v) ? WIDE_SIZES : SIZES}
+                className={cn(
+                  "max-lg:w-[76%] max-lg:shrink-0 max-lg:snap-start md:max-lg:w-[38%]",
+                  isWideFilm(v) ? "lg:col-span-5" : "lg:col-span-3",
+                )}
                 style={{ "--i": n } as CSSProperties}
               />
             ))}

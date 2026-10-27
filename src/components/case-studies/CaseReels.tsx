@@ -25,6 +25,7 @@ import { filmLink } from "@/components/film/film-link";
 import { caseReelFilm } from "@/components/film/film-items";
 import { SwipeRailControls } from "@/components/ui/SwipeRailControls";
 import { cn } from "@/lib/cn";
+import { isGone } from "@/lib/gone-media";
 import { FullFilm } from "./FullFilm";
 import s from "./reels.module.css";
 
@@ -81,14 +82,17 @@ export function ReelTile({
   style?: CSSProperties;
 }) {
   const H = heading;
-  const film = caseReelFilm(r, who);
-  const link = filmLink(film, set);
+  // a reel whose file went with Cloudinary (src/lib/gone-media.ts): its poster block, no preview, nothing to watch
+  const gone = isGone(r.src);
+  const film = gone ? undefined : caseReelFilm(r, who);
+  const link = film ? filmLink(film, set) : undefined;
   // phones: the lighter cut when there is one; none at all when phonePreview is off; else the preview itself
   const wideOnly = !phonePreview && !r.phone;
   return (
     <figure data-reel className={cn(s.reel, className)} style={style}>
       <div className={s.media} style={{ aspectRatio: `${r.width} / ${r.height}` }}>
         <Image src={r.poster} alt={r.alt} fill sizes={sizes} className={s.cover} />
+        {gone ? null : (
         <video
           className={cn(s.cover, s.video)}
           src={r.phone || wideOnly ? undefined : r.src}
@@ -111,17 +115,20 @@ export function ReelTile({
             <source src={r.src} type="video/mp4" media="(min-width: 48rem)" />
           ) : null}
         </video>
+        )}
+        {link && film ? (
         <a {...link} className={s.toggle} aria-label={`Watch ${r.title}${film.sound === false ? "" : ", with sound"}`}>
           <span aria-hidden className={s.chip}>
             <Play fill="currentColor" strokeWidth={0} />
           </span>
         </a>
+        ) : null}
       </div>
       <figcaption className={cn(s.caption, onMat && s.onMat)}>
         <H className={s.title}>{r.title}</H>
         <p className={s.line}>{r.caption}</p>
         <p className={s.meta}>{r.meta.replace(/(\d)-second/g, "$1\u2011second")}</p>
-        {r.full && fullLink ? <FullFilm link={link} title={r.title} length={clock(r.full.seconds)} /> : null}
+        {r.full && fullLink && link ? <FullFilm link={link} title={r.title} length={clock(r.full.seconds)} /> : null}
       </figcaption>
     </figure>
   );

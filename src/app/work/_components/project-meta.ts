@@ -10,7 +10,7 @@ import type {
   ProjectCategory,
   ServiceSlug,
 } from "@/content/types";
-import { media, cldSrc, cldVideo, isLocal, type MediaKey } from "@/content/media";
+import { media, cldPoster, cldSrc, cldVideo, hasFilm, isLocal, type MediaKey } from "@/content/media";
 import { mediaFit } from "@/content/media-fit";
 import { ANY_FIT, type Fit, type Mat } from "@/lib/fit";
 import { matOf } from "@/lib/mats";
@@ -238,9 +238,9 @@ export function toTileData(p: Project): ProjectTileData {
     shape: tileShape(p.cover),
     // a line every card of the project prints (HSC's partner disclosure, 24b-6)
     line: p.disclosure,
-    // a film cover rests on its poster; the reel plays only on request
+    // a film cover rests on its poster; the reel plays only on request (a lost film's still never plays)
     reel:
-      item?.kind === "video"
+      item && hasFilm(item)
         ? { src: cldVideo(item, 720, 8), poster: posterSrc(item), alt: item.alt }
         : undefined,
   };
@@ -267,9 +267,12 @@ export function coverMat(p: Project): Mat | undefined {
   return matOf(item.kind === "video" ? posterSrc(item) : cldSrc(item));
 }
 
-/** Loader-friendly first-frame still of a video (the image loader adds format/width) */
+/**
+ * Loader-friendly poster of a film for <Image src> (the image loader sizes it): a lost film's still in /public
+ * (media.ts filmStill), else its colour block (a key that went with Cloudinary, src/lib/gone-media.ts)
+ */
 export function posterSrc(item: (typeof media)[MediaKey]): string {
-  return `https://res.cloudinary.com/dihhxzfq3/video/upload/so_1/${item.path.replace(/\.mp4$/, ".jpg")}`;
+  return isLocal(item) ? item.path : cldPoster(item);
 }
 
 /** Vertical reels among a project's cover + gallery (for the reel triptych) */
@@ -283,20 +286,17 @@ export function projectReels(p: Project): MediaKey[] {
 /* ———————————————— Art helpers ———————————————— */
 
 /** Absolute image URL for JSON-LD / Open Graph (real media only) */
-export function artImageUrl(art: Art, width = 1200): string | undefined {
+export function artImageUrl(art: Art): string | undefined {
   if (art.type !== "media") return undefined;
   const item = media[art.key];
-  if (isLocal(item)) return `${SITE_URL}${item.path}`; // /public still (live-store screenshots)
-  const base = "https://res.cloudinary.com/dihhxzfq3";
-  return item.kind === "video"
-    ? `${base}/video/upload/so_1,f_jpg,q_auto,w_${width}/${item.path.replace(/\.mp4$/, ".jpg")}`
-    : `${base}/image/upload/f_jpg,q_auto,w_${width}/${item.path}`;
+  // a /public still (a picture, or a lost film's still); a key that went with Cloudinary (gone-media.ts) gives none
+  return isLocal(item) ? `${SITE_URL}${item.path}` : undefined;
 }
 
 /**
  * The page's share card (og:image): a WebP still's JPEG card when it has one
  * (media.ts `share`; LinkedIn and WhatsApp show no WebP), else the cover as
- * artImageUrl gives it (Cloudinary covers come as JPEG already)
+ * artImageUrl gives it
  */
 export function artShareImage(art: Art): { url: string; width: number; height?: number; type?: string } | undefined {
   if (art.type !== "media") return undefined;

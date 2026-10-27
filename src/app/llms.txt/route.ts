@@ -253,6 +253,10 @@ ${xaleLine()}${
     ok("/business-consultation")
       ? `\n- Consultations: a paid one-hour session with one or both co-founders, online or at our ${site.address.city} office, with a written action plan within 24 hours; free for Marketlube clients: ${pageUrl("/business-consultation")}`
       : ""
+  }${
+    ok("/ai-first-agency")
+      ? `\n- AI-first: we use AI in every part of the work (AI films, AI agents and automations, CRMs and ERPs on the Xale platform, SEO for AI search, ads with AI creative), with a person checking every output, for companies in the UAE, the Gulf and Kerala: ${pageUrl("/ai-first-agency")}`
+      : ""
   }
 
 ## Services

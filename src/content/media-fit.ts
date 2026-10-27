@@ -43,7 +43,10 @@ export type PictureKind = keyof typeof KIND_KEEP | "device";
 /** Where a kind is drawn from when its picture names no anchor (media.ts `position`) */
 const KIND_ANCHOR: Partial<Record<PictureKind, string>> = { site: "left top", phoneCapture: "50% 0%" };
 
-/** The phone on our 2025 Instagram profile mockups (1080 × 1080, purple canvas): the audit's measured box */
+/**
+ * The phone on our Instagram profile mockups (square, a violet canvas): the audit's measured box on the 2025
+ * mockups (Big Deals' is still one), and the box the stand-ins of 27 Oct 2026 were set into
+ */
 const IG_PHONE: Keep = [0.29, 0.07, 0.71, 0.92];
 
 /**
@@ -51,7 +54,7 @@ const IG_PHONE: Keep = [0.29, 0.07, 0.71, 0.92];
  * busy scene). A key here is a device or a picture whose kind default would cut what matters.
  */
 export const KEEP: Partial<Record<MediaKey, Keep>> = {
-  // Instagram profiles on a phone, purple canvas (the founder's /work?type=social screenshot)
+  // Instagram profiles on a phone, violet canvas (the founder's /work?type=social screenshot)
   socialBigDeals: IG_PHONE,
   socialBlazeemco: IG_PHONE,
   socialDefzen: IG_PHONE,
@@ -65,27 +68,28 @@ export const KEEP: Partial<Record<MediaKey, Keep>> = {
   drillshoreIgReels: [0.39, 0.07, 0.61, 0.94],
   // the Branch Accounts CRM laptop on a glass shelf: the laptop, screen to base
   accoundingsDash: [0.16, 0.24, 0.92, 0.77],
-  // laptops, tablets and phones on rock and concrete (the audit's hand-set boxes, sheet-mockups)
+  // laptops, tablets and phones on rock, concrete, stone and tiles: the device and its screen (Skymark's laptop and
+  // Hiline's: the audit's hand-set boxes, sheet-mockups; the rest by eye on a 10% grid on the stand-ins of 27 Oct 2026)
   skymarkLaptop: [0.08, 0.22, 0.92, 0.87],
-  skymarkMobile: [0.18, 0.3, 0.83, 0.85],
+  skymarkMobile: [0.32, 0.09, 0.68, 0.84],
   hilineLaptop: [0.2, 0.24, 0.8, 0.85],
   hilineMobile: [0.34, 0.19, 0.62, 0.81],
-  proteinMobile: [0.26, 0.15, 0.66, 0.8],
-  proteinMobileAlt: [0.26, 0.15, 0.66, 0.8],
-  proteinTablet: [0.1, 0.2, 0.86, 0.82],
-  motoWeb: [0.15, 0.19, 0.85, 0.86],
+  proteinMobile: [0.31, 0.09, 0.69, 0.83],
+  proteinMobileAlt: [0.31, 0.09, 0.69, 0.83],
+  proteinTablet: [0.08, 0.18, 0.92, 0.81],
+  motoWeb: [0.08, 0.17, 0.92, 0.76],
   // the 3D chair films' first frames: the whole chair, headrest to castors (rule 9). The lime chair runs from
   // 0.09 to 0.95 of its frame (measured on the poster): kept to 0.93, so the 3-column large slot (up to
   // 0.65) takes it whole, trimming at most the castors' lowest rim around 1300 px
   bosqFilmLime: [0.07, 0.07, 0.94, 0.93],
   bosqFilmRed: [0.16, 0.17, 0.88, 0.81],
-  // identity covers: the mark and its object (Kursii's logo and chair; the flame over the cup; the sign; the tub)
+  // identity covers: the mark and its object (Kursii's logo and chair), and by eye on a 10% grid on the stand-ins of
+  // 27 Oct 2026, the object and its light (the steaming glass and its spices; the jar in its falling peanuts)
   kursiiHero: [0.22, 0.38, 0.88, 0.88],
-  teaHero: [0.25, 0.3, 0.75, 0.8],
-  motoSignage: [0.28, 0.36, 0.94, 0.74],
-  proteinJar: [0.28, 0.18, 0.8, 0.82],
-  // a reel poster whose Malayalam title runs nearly edge to edge (Brand Reels)
-  reelFestival: [0.02, 0.14, 0.92, 0.9],
+  teaHero: [0.3, 0.3, 0.78, 0.85],
+  proteinJar: [0.3, 0.2, 0.72, 0.88],
+  // a festival film's poster (Brand Reels): the four drummers head to foot and the brass lamp beside them
+  reelFestival: [0.1, 0.12, 0.88, 0.94],
   // a store's home page whose headline runs past the site default's left 62%: Furnixr's logo, its menu and the whole
   // "COMFORT" (0.17 to 0.83) with its line (to 0.58), from the left top, with the 3% a fit may give (FIT_TOL) to
   // spare (re-measured 8 Oct 2026: the default left "COMFOR")

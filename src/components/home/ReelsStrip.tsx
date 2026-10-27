@@ -1,5 +1,5 @@
 /**
- * Reels strip — real vertical work from the Cloudinary library (two are 3D
+ * Reels strip — real vertical work from the media library (two are 3D
  * product films, Bosq's and Evergreen's, so the copy says "made", not "shot"), shown as
  * plain 9:16 frames with a one-line caption, with two flat colour word
  * tiles in the run (the hero wall's language). No phone chrome, no fake
@@ -15,7 +15,7 @@ import { ArrowRight, Play } from "lucide-react";
 import { DriftRow } from "@/components/home/DriftRow";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { ReelsPlayer } from "@/components/home/extra/ReelsPlayer";
-import { media, cldPoster, cldVideo, type MediaKey } from "@/content/media";
+import { media, cldPoster, cldVideo, hasFilm, type MediaKey } from "@/content/media";
 import { slides } from "@/lib/work-slides";
 import { filmLink } from "@/components/film/film-link";
 import { mediaFilm } from "@/components/film/film-items";
@@ -155,23 +155,26 @@ export function ReelsStrip({ tabbed = false }: { tabbed?: boolean }) {
                         poster attribute: a <video poster> is fetched at page load
                         wherever it sits (9 reels, ~185 KB on a phone before any
                         scroll). The video stays transparent until it has a frame. */}
-                    {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary poster at a fixed width */}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- the poster at a fixed width (cldPoster sizes it through the site's loader) */}
                     <img
                       src={cldPoster(media[it.id], 432)}
-                      alt=""
+                      alt={hasFilm(media[it.id]) ? "" : media[it.id].alt}
                       loading="lazy"
                       decoding="async"
                       className="absolute inset-0 size-full object-cover transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
                     />
-                    <video
-                      data-reel
-                      data-src={cldVideo(media[it.id], 432)}
-                      muted
-                      playsInline
-                      preload="none"
-                      aria-label={media[it.id].alt}
-                      className="absolute inset-0 size-full object-cover transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
-                    />
+                    {/* a lost film's still (media.ts filmStill) has no video: the player never picks it */}
+                    {hasFilm(media[it.id]) ? (
+                      <video
+                        data-reel
+                        data-src={cldVideo(media[it.id], 432)}
+                        muted
+                        playsInline
+                        preload="none"
+                        aria-label={media[it.id].alt}
+                        className="absolute inset-0 size-full object-cover transition-transform duration-[250ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.03]"
+                      />
+                    ) : null}
                     {/* progress: only on the playing reel; scaleX written at ~4 Hz by ReelsPlayer */}
                     <span
                       aria-hidden

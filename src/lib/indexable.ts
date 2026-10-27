@@ -66,6 +66,8 @@ export function indexableUrls(): IndexableUrl[] {
     { path: "/contact", group: "pages" },
     // the consultant release: the one booking URL for the paid hour with either co-founder or both
     { path: "/business-consultation", group: "pages" },
+    // founder, 27 Oct 2026: Marketlube as an AI-first agency for UAE and Kerala companies (one page, no city pages)
+    { path: "/ai-first-agency", group: "pages", lastmod: "2026-10-27" },
     // push 25 (IT plan §5.11, D67): the IT price list, one page (never one per city or country); lastmod = the day
     // its prices last changed: 9 Oct 2026 (push 25), then 11 Oct 2026, when Odanta's two rows, their Offers and
     // the note joined (the dental release; review round 1)

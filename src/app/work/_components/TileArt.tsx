@@ -21,7 +21,7 @@
  */
 import Image from "next/image";
 import type { Project } from "@/content/types";
-import { cldSrc, media } from "@/content/media";
+import { cldSrc, isGoneItem, media } from "@/content/media";
 import { anchorFor } from "@/content/media-fit";
 import { MockArt } from "@/components/art/MockArt";
 import { NameBlock } from "@/components/art/NameBlock";
@@ -34,6 +34,8 @@ export function TileArt({ project, sizes, priority }: { project: Project; sizes:
   // concept mockups get the tile's real `sizes` so the photos inside stay sharp but small
   if (cover.type === "mock") return <MockArt art={cover} sizes={sizes} priority={priority} />;
   const item = media[cover.key];
+  // a cover whose file went with Cloudinary (src/lib/gone-media.ts): the project's flat block with its name
+  if (isGoneItem(item)) return <NameBlock name={project.title} color={project.accent} />;
   if (item.kind === "video") {
     return (
       <Image

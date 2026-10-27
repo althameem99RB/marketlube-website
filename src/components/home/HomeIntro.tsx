@@ -23,6 +23,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { SHOW_LEGACY_STATS, site } from "@/content/site";
 import { ownStats, projectsStat } from "@/content/stats";
+import { cldSrc, media } from "@/content/media";
 import { slides, type Craft } from "@/lib/work-slides";
 import { cn } from "@/lib/cn";
 import s from "./HomeIntro.module.css";
@@ -65,9 +66,10 @@ function pickPill(salt: string, crafts: Craft[], fallback: string) {
 
 function pills(): Record<string, ReactNode> {
   return {
-    brand: pickPill("brand", ["identity"], "https://res.cloudinary.com/dihhxzfq3/image/upload/v1738053227/tea2_g58lw3.png"),
-    web: pickPill("web", ["website", "store"], "https://res.cloudinary.com/dihhxzfq3/image/upload/v1738043357/hilineLap_ricxmm.jpg"),
-    crm: pickPill("crm", ["crm", "software"], "https://res.cloudinary.com/dihhxzfq3/image/upload/v1738043356/accoundings2_j5m31v.jpg"),
+    // the fallbacks, should a craft have no slide: Tea Today's orange, Hiline's first website, the Branch Accounts CRM
+    brand: pickPill("brand", ["identity"], cldSrc(media.teaLogoOrange)),
+    web: pickPill("web", ["website", "store"], cldSrc(media.hilineLaptop)),
+    crm: pickPill("crm", ["crm", "software"], cldSrc(media.accoundingsDash)),
     // revenue: a flat lime block with the rupee, like the hero's word tiles
     rev: (
       <span className={`${pill} bg-[#c6f432]`}>

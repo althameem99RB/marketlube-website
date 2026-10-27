@@ -15,6 +15,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FILM_VIEWER_EVENT, filmViewerOpen } from "@/components/film/viewer-state";
 import { cn } from "@/lib/cn";
+import { isGone } from "@/lib/gone-media";
 
 export type Clip = { src: string; srcLg: string; poster: string; alt: string };
 
@@ -68,7 +69,10 @@ export function ReelStack({
     vids.current.forEach((v, i) => {
       if (!v) return;
       if (i === s.active && s.inView && !s.reduce) {
-        if (!v.getAttribute("src")) v.setAttribute("src", s.lg ? clips[i].srcLg : clips[i].src);
+        const src = s.lg ? clips[i].srcLg : clips[i].src;
+        // a film whose file went with Cloudinary (src/lib/gone-media.ts) stays on its poster block
+        if (isGone(src)) return;
+        if (!v.getAttribute("src")) v.setAttribute("src", src);
         v.play().catch(() => {});
       } else if (!v.paused) {
         v.pause();

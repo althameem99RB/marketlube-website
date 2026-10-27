@@ -50,7 +50,10 @@ const STILLS: Record<string, StillOf> = {
   "/work/ecommerce/site-furnixr-mobile.webp": { project: "furnixr-ecommerce", device: "mobile" },
 };
 
-/** Cloudinary mockups of a captured home page (our design mockups; the live site is that design) */
+/**
+ * Device mockups of a captured home page (our design; the live site is that design). Since Cloudinary went
+ * (27 Oct 2026) they are generated stand-ins in /public on the same devices, so they pair only as a `swap`
+ */
 const MOCKUPS: Partial<Record<MediaKey, StillOf>> = {
   skymarkLaptop: { project: "skymark-education-website", device: "desktop", swap: true },
   skymarkMobile: { project: "skymark-education-website", device: "mobile", swap: true },
@@ -95,7 +98,7 @@ function resolve(of: StillOf | undefined): LiveStill | undefined {
   return cap ? { site: siteProps(cap, of.device), ...(of.swap ? { swap: true } : {}) } : undefined;
 }
 
-/** The mockups by their delivered address (a feed piece carries the Cloudinary URL, not the key) */
+/** The mockups by their delivered address (a feed piece carries the picture's src, not the key) */
 let mockups: Map<string, StillOf> | null = null;
 function mockupAt(src: string): StillOf | undefined {
   mockups ??= new Map(Object.entries(MOCKUPS).map(([k, of]) => [cldSrc(media[k as MediaKey]), of as StillOf]));
@@ -103,7 +106,7 @@ function mockupAt(src: string): StillOf | undefined {
 }
 
 /**
- * A still by its address: a /public path, a mockup's Cloudinary URL, or a work slide's packed src
+ * A still by its address: a /public path (a mockup's among them), or a work slide's packed src
  * (toClient). Undefined when it shows no page we captured.
  */
 export function liveStill(src: string): LiveStill | undefined {
@@ -111,7 +114,7 @@ export function liveStill(src: string): LiveStill | undefined {
   return resolve(STILLS[at] ?? studyStills().get(at) ?? mockupAt(at));
 }
 
-/** A media item (a local still by its path, or a Cloudinary mockup of a captured site) */
+/** A media item (a local still by its path, a mockup of a captured site among them) */
 export function liveMedia(key: MediaKey): LiveStill | undefined {
   const item = media[key];
   if (item.kind !== "image") return undefined;

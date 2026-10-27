@@ -504,7 +504,7 @@ function SoloChapter({ c, color }: { c: CaseChapter; color: string }) {
  *
  * `fold` (a short chapter's card in the phone rail): below sm a list of two or more links folds with the copy
  * (LINKS_FOLD). One link is the card's next step and stays in view; a list of three or four cost 150 to 200 px
- * and left the rail's cards uneven (Xale's four platform chapters, 197 px at 390).
+ * and left the rail's cards uneven (Xale's platform chapters, four on 12 Oct 2026 and six since the 13th; 197 px at 390).
  *
  * Below sm the words and the arrow share one line box (as the hub's "Read next" links do, BuyerSections), so
  * a label that wraps in a 298 px rail card ("SafarDesk, school transport in Kuwait") keeps its arrow after

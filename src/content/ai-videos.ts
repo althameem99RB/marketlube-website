@@ -78,7 +78,24 @@ export interface AiVideo {
   word?: string;
   /** true = sample slot with no film yet; never shown as real work */
   placeholder: boolean;
+  /**
+   * A client campaign (a key of `aiVideoCampaigns`): its films show together in
+   * their own justified row above the grid, so the grid's curated rows stay as
+   * they are. They still count, play and carry VideoObjects like every film.
+   */
+  campaign?: AiVideoCampaign;
 }
+
+export type AiVideoCampaign = "tagus";
+
+/** Campaign rows on /ai-videos, in display order */
+export const aiVideoCampaigns: Record<AiVideoCampaign, { title: string; lead: string }> = {
+  // founder, 27 Oct 2026: "post these ai videos to our website"
+  tagus: {
+    title: "Tagus Global: three films for a Saudi international mover",
+    lead: "A fast reel from enquiry to new home, a cinematic brand film, and a reel on why stronger 5-ply boxes matter, built from the client's own storyboard. One Saudi cast, the client's logo on every carton and truck.",
+  },
+};
 
 /**
  * Categories in filter order. Each carries its flat colour (ink or cream
@@ -117,6 +134,7 @@ const drive = (id: string) => `https://drive.google.com/file/d/${id}/view`;
 /** The film viewer's copy of a film (see `film`) */
 const hosted = (id: string) => `/ai-videos/full/${id}.mp4`;
 const SELVI = "Selvi Furniture";
+const TAGUS = "Tagus Global";
 
 /*
  * The films in the founder's "AI Videos by marketlube" Drive folder. Each
@@ -375,6 +393,56 @@ const allFilms: AiVideo[] = [
     length: 15,
     date: "2026-06-30",
     placeholder: false,
+  },
+  // Tagus Global's campaign (founder, 27 Oct 2026): its own row above the grid (`campaign`), so the rows above
+  // keep their curated order. Made on Higgsfield; `date` is each final's export date.
+  {
+    id: "moving-abroad-made-easy",
+    title: "Moving abroad, made easy",
+    brief: "From one enquiry to a new home abroad, in 46 fast seconds.",
+    format: "9:16",
+    category: "scroll-stopper",
+    client: TAGUS,
+    tools: ["Higgsfield", "Nano Banana Pro", "Kling 4.0", "ElevenLabs", "Sonilo"],
+    src: "/ai-videos/moving-abroad-made-easy.mp4",
+    poster: "/ai-videos/moving-abroad-made-easy.webp",
+    film: hosted("moving-abroad-made-easy"),
+    length: 46,
+    date: "2026-10-26",
+    placeholder: false,
+    campaign: "tagus",
+  },
+  {
+    id: "every-move-begins-with-a-question",
+    title: "Every move begins with a question",
+    brief: "A cinematic film: the survey, the packing, then road, sea and air.",
+    format: "16:9",
+    category: "brand-film",
+    client: TAGUS,
+    tools: ["Higgsfield", "Nano Banana Pro", "Kling 4.0", "ElevenLabs", "Sonilo", "Mirelo"],
+    src: "/ai-videos/every-move-begins-with-a-question.mp4",
+    poster: "/ai-videos/every-move-begins-with-a-question.webp",
+    film: hosted("every-move-begins-with-a-question"),
+    length: 46,
+    date: "2026-10-26",
+    placeholder: false,
+    campaign: "tagus",
+  },
+  {
+    id: "ordinary-boxes-crush",
+    title: "Ordinary boxes crush",
+    brief: "Why Tagus packs in 5-ply board, not standard 3-ply.",
+    format: "9:16",
+    category: "explainer",
+    client: TAGUS,
+    tools: ["Higgsfield", "Nano Banana Pro", "GPT Image 2.5", "Kling 4.0", "ElevenLabs", "Sonilo", "Mirelo"],
+    src: "/ai-videos/ordinary-boxes-crush.mp4",
+    poster: "/ai-videos/ordinary-boxes-crush.webp",
+    film: hosted("ordinary-boxes-crush"),
+    length: 25,
+    date: "2026-10-27",
+    placeholder: false,
+    campaign: "tagus",
   },
 ];
 

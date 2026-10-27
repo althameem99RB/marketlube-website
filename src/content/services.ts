@@ -592,7 +592,7 @@ export const services: Service[] = [
       lead: "We're a video production company in Kerala with our office in Calicut. These are the Calicut and Malabar brands we've made video work for, each shown the way its case study shows it.",
       items: [
         { caseStudy: "bosq", place: "Kozhikode and Bengaluru", line: "Three vertical 3D product films for its office chairs, each playing in full with sound on the case study." },
-        { caseStudy: "skymark-education", place: "head office in Manjeri, Malappuram", line: "Reels as muted previews and one conclave event film in full; 60+ video creatives a month, as reported by our team." },
+        { caseStudy: "skymark-education", place: "head office in Manjeri, Malappuram", line: "Study-abroad reels and a conclave event film, shown as stills since the outage; 60+ video creatives a month, as reported by our team." },
         { caseStudy: "vona-school-of-design", place: "Kozhikode", line: "The two video ads of its 45-day Meta sprint, shown as muted cuts; our video work as reported by our team." },
         { caseStudy: "luxart-builders", place: "Calicut", line: "Walkthrough reels as muted previews; the video work as reported by our team." },
         { caseStudy: "big-deals-realtors", place: "Kozhikode (Calicut)", line: "Location shoots at the projects it sells, as reported by our team; its reels shown only as its own public posts." },
@@ -615,18 +615,21 @@ export const services: Service[] = [
     // only our own showcase is checked (every film labelled AI-made); clients' own posts are not (FOUNDER-CHECKLIST
     // R16-19), so the copy speaks for the showcase. Ynad Mount Resort's film plays in the gallery and its name is
     // in the meta description, but the intro doesn't use it until R16-18 (is the resort shown the real property?)
+    // 27 Oct 2026 (founder: "post these ai videos to our website"): Tagus Global's three films for Saudi Arabia are
+    // the first GCC work beyond the UAE, so the intro, a FAQ and the tools now name them and what they were made with
     short: "AI ad, festive and product films, directed by people.",
     keyword: "AI video production company Kerala",
     title: "AI Video Production Company in Kerala & UAE",
+    // 27 Oct 2026: Tagus Global (Saudi Arabia) in the meta in place of Ynad Mount Resort (its film stays in the gallery)
     metaDescription:
-      "AI video production company in Kerala: AI films for ZAJEL in Dubai, Selvi Furniture and Ynad Mount Resort, scripted and edited in Calicut. Let's talk.",
+      "AI video production company in Kerala: AI films for ZAJEL in Dubai, Tagus Global in Saudi Arabia and Selvi Furniture, written and edited in Calicut. Let's talk.",
     h1: "AI video production company in Kerala & UAE",
     // push 24b (SpiderWorks plan 24b-1): the buyer question over the deliverables (Included.tsx)
     includedTitle: "Which films can an AI video production company in Kerala make for you?",
     summary:
       "Marketlube is an AI video production company in Calicut, Kerala, making ad films, festive and product films and reels with generative AI for brands across India and the UAE. Our video team writes, directs and edits every film, using AI for the scenes that would be slow or costly to shoot, and every film on our showcase is labelled AI-made.",
     intro:
-      "Some films are too expensive to shoot and too important to skip. A sofa flown over the city by helicopter, a launch ad set in the monsoon, a story about a place you can't fly a crew to: that's where AI video earns its place.\n\nWe treat AI as a production tool, not a shortcut. Every film starts with a script and style frames you approve. Scenes are generated, reviewed and regenerated until they hold together, then our editors add voice, music, captions and your real brand assets. When your actual product, premises or people need to be on screen, we film them, or mix that footage with generated scenes.\n\nAmong the films on this page are ZAJEL's Dubai courier film “Every city has its rhythm”, Tailor on Wheels' Eid film “Once, she stitched” for the UAE, and festive and product films for Selvi Furniture. We're open about how they're made: every film on our showcase is labelled AI-made, and we follow each platform's rules on AI disclosure. You get the speed of AI video creation with the judgement of the team that makes our ad films and reels.",
+      "Some films are too expensive to shoot and too important to skip. A sofa flown over the city by helicopter, a launch ad set in the monsoon, a story about a place you can't fly a crew to: that's where AI video earns its place.\n\nWe treat AI as a production tool, not a shortcut. Every film starts with a script and style frames you approve. Scenes are generated, reviewed and regenerated until they hold together, then our editors add voice, music, captions and your real brand assets. When your actual product, premises or people need to be on screen, we film them, or mix that footage with generated scenes.\n\nAmong the films on this page are ZAJEL's Dubai courier film “Every city has its rhythm”, Tailor on Wheels' Eid film “Once, she stitched” for the UAE, festive and product films for Selvi Furniture, and three films for Tagus Global, an international mover in Saudi Arabia, built from the client's own storyboard with a Saudi cast and its logo on every carton and truck. We're open about how they're made: every film on our showcase is labelled AI-made, and we follow each platform's rules on AI disclosure. You get the speed of AI video creation with the judgement of the team that makes our ad films and reels.",
     deliverables: [
       { title: "AI ad films", body: "15–60 second ads built scene by scene from an approved script, cut for every placement they'll run in." },
       // release 16: designed motion from a product's own screens is the SaaS videos page's, not this one's
@@ -654,8 +657,8 @@ export const services: Service[] = [
       { value: "24 hours", label: "to your AI video, polished for your brand" },
       { value: "3 formats", label: "vertical, square and wide from every film" },
     ],
-    // Tool categories, not brands — swap in the exact AI tools the team uses
-    tools: ["Text-to-video", "Image-to-video", "AI voice & dubbing", "AI upscaling", "Adobe Premiere Pro", "After Effects", "DaVinci Resolve", "Frame.io"],
+    // the AI tools named are the ones on our Tagus Global films (credits on /ai-videos); the rest are categories
+    tools: ["Higgsfield", "Kling", "Nano Banana Pro", "ElevenLabs", "Text-to-video", "Image-to-video", "AI upscaling", "Adobe Premiere Pro", "After Effects", "DaVinci Resolve"],
     // Release 16 (critique §2): the FAQs answer questions about hiring us. The informational intents (AI or a
     // shoot, labelling rules, AI video costs) are C26's (ai-video-ads-vs-shoot), so the answers here are short
     // and link down to it; only the definition keeps FAQPage markup (one item: no FAQPage block is emitted).
@@ -680,6 +683,8 @@ export const services: Service[] = [
       // The buyer's "best" phrase (critique §11) in a neutral checklist that ranks nobody: FAQ questions render as
       // summary text, never as a title or heading. "AI video agency" once, in the answer (no tool claim until Q5)
       { question: "How do you choose the best AI video production company in Kerala?", answer: "Whichever AI video agency you talk to, us included, ask to watch whole films with sound, not a reel of highlights; whether AI footage is labelled; whether faces and voices are used only with written consent; who owns the files and prompts; and which scenes are filmed and which are generated. Our answers: every film on this page plays in full and is labelled AI-made, we never recreate a face or voice without written consent, you own the films we deliver, and the scene list you approve says what is generated." },
+      // 27 Oct 2026: the UAE and Saudi question (a FAQ question is summary text, never a heading: the one-sentence rule holds)
+      { question: "Do you make AI videos for companies in the UAE and Saudi Arabia?", answer: "Yes. ZAJEL's courier film for Dubai, Tailor on Wheels' Eid film for the UAE and Tagus Global's three films for Saudi Arabia were made by our team in Calicut, from a brief, a storyboard and the brand's own logo and assets, with reviews over WhatsApp and calls. Each film is cast and set for its market, so a Saudi brand's film shows Saudi people and places. How we run AI work for Gulf companies is on our AI-first agency page.", link: { text: "our AI-first agency page", href: "/ai-first-agency" } },
       { question: "How do you price an AI video?", answer: "Per brief. The price follows the film's length, the number of scenes, how many versions and formats you need, and whether real footage or a voice-over goes in. You get a written quote before anything starts." },
       { question: "Who owns the finished AI videos?", answer: "You own the final films we deliver. Music and fonts are licensed for the platforms and period agreed in the brief. Copyright law on AI-generated material is still evolving, so we keep scripts, prompts and project files on record." },
     ],
@@ -691,7 +696,7 @@ export const services: Service[] = [
       palette: ["#0b0d12", "#ffd23f", "#f1ece2"],
       headline: "Labelled as AI-made",
     },
-    updated: "2026-10-11", // RELEASE_DAY (push 24b, 24b-1)
+    updated: "2026-10-27", // Tagus Global's films (push 24b, 24b-1 before)
   },
   {
     // Release 16 (founder, 4 Oct 2026: "make this a page too ... prices for 3 video packages starts at just
@@ -706,13 +711,13 @@ export const services: Service[] = [
     short: "Short motion videos that show your software doing its job.",
     keyword: "SaaS explainer video company",
     title: "SaaS Explainer Video Company in Calicut, Kerala",
-    metaDescription: `SaaS explainer videos, three from ${PACK_INR}: short motion videos made in Calicut, Kerala from your product's own screens. Watch the ten we made for Xale CRM.`,
+    metaDescription: `SaaS explainer videos, three from ${PACK_INR}: short motion videos made in Calicut, Kerala from your product's own screens. Watch the 13 we made for Xale CRM.`,
     h1: "SaaS explainer video company in Calicut, Kerala",
     // push 24b (SpiderWorks plan 24b-1): the buyer question over the deliverables (Included.tsx)
     includedTitle: "What do you get from a SaaS explainer video company?",
-    summary: `Marketlube is a SaaS explainer video company in Calicut, Kerala, making short motion videos from your software's own screens for ads, websites, sales decks and WhatsApp. A pack of three videos starts at ${PACK_INR}, or from ${PACK_AED} for companies in the UAE and GCC. The ten videos we made for Xale CRM, built by the team behind Marketlube, play in full on this page.`,
+    summary: `Marketlube is a SaaS explainer video company in Calicut, Kerala, making short motion videos from your software's own screens for ads, websites, sales decks and WhatsApp. A pack of three videos starts at ${PACK_INR}, or from ${PACK_AED} for companies in the UAE and GCC. The 13 videos we made for Xale CRM, built by the team behind Marketlube, play in full on this page.`,
     intro:
-      "People don't buy software from a feature list. They buy it when they see it working, and a feed gives you a few seconds to show them.\n\nWe make short motion graphics videos from your product's own screens: animated explainer videos, product demo videos and launch videos for SaaS products, apps and AI tools. Each one takes a problem your buyer has, shows the feature that fixes it in your real interface, and ends on one step, such as booking a demo, starting a trial or messaging you on WhatsApp. Scripts, motion, voice-over and music are handled by one team in Calicut, and every video is cut for the place it will run, from a Meta feed to a sales follow-up.\n\nWe learned this on a product our own team built. Xale CRM, made for study abroad consultancies by the team behind Marketlube, needed videos a busy owner would watch to the end, so we made the ten on this page: hook ads, feature explainers, two films on Xale AI and a one-minute product tour. As a growth partner, we judge a video by what happens after it's posted, which is why each one gets a single job and a single call to action. Software companies anywhere in India or the Gulf can run the whole job with us on calls and WhatsApp.",
+      "People don't buy software from a feature list. They buy it when they see it working, and a feed gives you a few seconds to show them.\n\nWe make short motion graphics videos from your product's own screens: animated explainer videos, product demo videos and launch videos for SaaS products, apps and AI tools. Each one takes a problem your buyer has, shows the feature that fixes it in your real interface, and ends on one step, such as booking a demo, starting a trial or messaging you on WhatsApp. Scripts, motion, voice-over and music are handled by one team in Calicut, and every video is cut for the place it will run, from a Meta feed to a sales follow-up.\n\nWe learned this on a product our own team built. Xale CRM, made for study abroad consultancies by the team behind Marketlube, needed videos a busy owner would watch to the end, so we made the 13 on this page: hook ads, feature explainers, two films on Xale AI, a one-minute product tour, and three films for colleges, upskilling academies and schools. As a growth partner, we judge a video by what happens after it's posted, which is why each one gets a single job and a single call to action. Software companies anywhere in India or the Gulf can run the whole job with us on calls and WhatsApp.",
     deliverables: [
       { title: "Hook ads", body: "Short ads that open on your buyer's problem and show the fix inside your product, cut for Meta, YouTube and LinkedIn." },
       { title: "Feature explainers", body: "One feature per video, shown working in your real interface, so a buyer gets it in a single watch." },
@@ -762,7 +767,7 @@ export const services: Service[] = [
       { question: "How does the pack compare with market prices?", answer: `Published prices vary widely. On IndiaMART, sellers list explainer and motion videos at ₹1,000 to ₹78,999 a minute; MotionCube's India guide (March 2026) puts a 30-second 2D motion graphics video at ₹25,000 to ₹50,000; in Dubai, published packages start around AED 1,500 (Dubaiceberg), and a simple 60-second explainer from about AED 4,000 (Skimbox). All were read on 4 October 2026. Our pack is three videos from ${PACK_INR}, or from ${PACK_AED} in the UAE and GCC.` },
       {
         question: "How long will our videos be?",
-        answer: "Each video's length is agreed in your brief before we start. For feeds and ads, 15 to 30 seconds usually works, and nine of the ten Xale videos on this page run 15 to 33 seconds. Our SaaS explainer video examples show which length suits which placement.",
+        answer: "Each video's length is agreed in your brief before we start. For feeds and ads, 15 to 30 seconds usually works, and nine of the 13 Xale videos on this page run 15 to 33 seconds; the three for colleges, academies and schools run 40 to 43 seconds. Our SaaS explainer video examples show which length suits which placement.",
         link: { text: "SaaS explainer video examples", href: "/blog/saas-explainer-video-examples" },
       },
       { question: "Who writes the scripts?", answer: "We can write them from a short call and a look at your product, or tighten yours to time; your brief says which. Either way, you approve every script before anything is animated." },
@@ -1843,8 +1848,12 @@ export const services: Service[] = [
       // consultant release (spec §7.6): the hiring FAQ for "ai consulting services / company"; pitch, so no informational flag
       {
         question: "Do you offer AI consulting before a build?",
-        answer: "Yes. Althameem Ali (Thameem), our co-founder, takes a paid one-hour consultation on AI in your business, free for Marketlube clients, and you get a written action plan within 24 hours. Book it on his page.",
-        link: { text: "Book it on his page", href: "/people/althameem-ali#topic-ai" },
+        answer: "Yes. Althameem Ali (Thameem), our co-founder, takes a paid one-hour consultation on AI in your business, free for Marketlube clients, and you get a written action plan within 24 hours. Book it on his page. How we work as an AI-first agency, for UAE and Kerala companies alike, is on our AI-first agency page.",
+        links: [
+          { text: "Book it on his page", href: "/people/althameem-ali#topic-ai" },
+          // founder, 27 Oct 2026: the AI-first agency page's inbound links
+          { text: "our AI-first agency page", href: "/ai-first-agency" },
+        ],
       },
       { question: "What do you need from us?", answer: "An hour with the people who do the work today, admin access to the tools involved (your WhatsApp Business account, CRM, sheets or ERP) and a few real examples of the messages, forms and reports the workflow handles. If your data is sensitive, we build on a test copy first." },
       // push 25 (IT plan §17.4.6): names the voice agent and the AI receptionist, this page's own builds

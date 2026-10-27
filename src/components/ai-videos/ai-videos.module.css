@@ -385,6 +385,55 @@
   }
 }
 
+/* ———————————————— Campaign row ———————————————— */
+/* A client campaign above the grid (AiVideoGallery): phones get the same
+   playlist as the grid; from md up its films share one justified row, each
+   tile's flex-grow proportional to its aspect ratio, so any mix of formats
+   (Tagus: 9:16, 16:9, 9:16) fills the row at one height. */
+.campaign {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.campaign > .item {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: start;
+}
+.campaign > .item > .caption {
+  padding-top: 0;
+}
+.campaign > .item[data-format="16:9"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.campaign > .item[data-format="16:9"] > .caption {
+  padding-top: 0.85rem;
+}
+@media (min-width: 768px) {
+  .campaign {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0 0.75rem;
+  }
+  .campaign > .item,
+  .campaign > .item[data-format="16:9"] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: var(--r) 1 0;
+  }
+  .campaign > .item > .caption,
+  .campaign > .item[data-format="16:9"] > .caption {
+    padding-top: 0.85rem;
+  }
+}
+@media (min-width: 1024px) {
+  .campaign {
+    gap: 0 1rem;
+  }
+}
+
 /* ———————————————— Page intro fold ———————————————— */
 /* /ai-videos intro: phones read the first sentence and the rest sits behind
    "Read more" (still in the HTML); from md up the global data-open-from

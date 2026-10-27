@@ -272,7 +272,7 @@
  */
 import type { IndustrySlug, Market, ProjectCategory, SegmentSlug, ServiceSlug } from "@/content/types";
 import type { Keep } from "@/lib/fit";
-import { cldFilm, cldVideo, media, type MediaKey } from "@/content/media";
+import { cldFilm, cldPoster, cldSrc, cldVideo, hasFilm, media, type MediaKey } from "@/content/media";
 import { aiVideos, FILM_SIZE } from "@/content/ai-videos";
 import { saasVideo } from "@/content/showcase/saas-videos";
 
@@ -851,18 +851,18 @@ const xale: CaseStudy = {
     // phone video budget (about 1.4 MB over a full scroll, under 1.5 MB)
     {
       eyebrow: "Product videos",
-      title: "Ten short motion videos that show Xale at work.",
+      title: "Thirteen short motion videos that show Xale at work.",
       body:
-        "To show Xale to busy consultancy owners, we made ten short motion videos from its own interface: hook ads about missed leads and slow replies, feature explainers for role follow-ups, team chat, applications and WhatsApp updates, two films on Xale AI answering report questions by voice, and a one-minute tour of the app on demo data.\n\nEvery video ends on one step, booking a demo on xale.in, and all ten play in full, with sound, on our SaaS explainer videos page.",
+        "To show Xale to busy consultancy owners, we made short motion videos from its own interface: hook ads about missed leads and slow replies, feature explainers for role follow-ups, team chat, applications and WhatsApp updates, two films on Xale AI answering report questions by voice, and a one-minute tour of the app on demo data. Three more show it to colleges, upskilling academies and schools.\n\nEvery video ends on one step on xale.in, and all 13 play in full, with sound, on our SaaS explainer videos page.",
       reels: {
         lead: [saasVideo("xale-product-tour"), saasVideo("xale-call-audit-ai")],
         more: [saasVideo("xale-whatsapp-automation"), saasVideo("xale-numbers-you-can-open"), saasVideo("xale-ads-never-the-problem")],
-        moreTitle: "More of the ten",
-        moreMarker: "3 more of the ten",
+        moreTitle: "More of the 13",
+        moreMarker: "3 more of the 13",
         note: "Made by Marketlube for Xale CRM. Names and numbers on screen are demo data, and figures inside the videos are Xale's own.",
       },
       // push 24b (SpiderWorks plan 24b-11): V1, the post that breaks the ten videos down, beside the page that plays them
-      link: [{ href: "/services/saas-explainer-videos", label: "Watch all ten, and see the three-video pack" }, { href: "/blog/saas-explainer-video-examples", label: "The ten videos, broken down beat by beat" }],
+      link: [{ href: "/services/saas-explainer-videos", label: "Watch all 13, and see the three-video pack" }, { href: "/blog/saas-explainer-video-examples", label: "The first ten, broken down beat by beat" }],
     },
     // The Xale platform release (12 Oct 2026): the two search chapters keep the principle (pages that answer buying
     // questions; a fact sheet written to be quoted; a comparison that says how it was made) and the outcome (the
@@ -3502,10 +3502,6 @@ const zealous: CaseStudy = {
 /** Date of the bosq.in reads and captures, and of the checks on the delivered files */
 const BOSQ_CHECKED = "30 Sep 2026";
 const BOSQ_DIR = "/case-studies/bosq";
-/** The whole films with sound, 1080 × 1920, from our Cloudinary (the 2160 × 3840 masters are 55–71 MB) */
-const BOSQ_FULL = "https://res.cloudinary.com/dihhxzfq3/video/upload/w_1080,q_auto";
-/** First public upload of all three films (Cloudinary version stamps v17380433xx = 28 Jan 2025) */
-const BOSQ_PUBLIC = "2025-01-28";
 const FROM_FILES = "Read from the delivered files";
 
 /** A 900 × 1600 still from one of our films (never a photo or a shoot) */
@@ -3519,18 +3515,19 @@ const bosqFrame = (file: string, alt: string, caption: string, position = "cente
   position,
 });
 
-/** A 13-second muted 540 × 960 preview (its first 8 seconds on phones) + poster, and the whole film with sound */
-const bosqFilm = (
-  file: string,
-  full: { path: string; seconds: number },
-  r: Omit<CaseReel, "src" | "poster" | "width" | "height" | "full">,
-): CaseReel => ({
+/**
+ * A 13-second muted 540 × 960 preview (its first 8 seconds on phones) + poster. The whole films with sound
+ * (1080 × 1920, first public 28 Jan 2025) went with our Cloudinary on 17 Oct 2026 (src/lib/gone-media.ts): a
+ * press opens the preview, with no "Watch the full film" line, no VideoObject and no video sitemap entry.
+ * Should a whole film come back to /public, it takes a `full` here (src, seconds, 1080 × 1920, uploadDate
+ * "2025-01-28")
+ */
+const bosqFilm = (file: string, r: Omit<CaseReel, "src" | "poster" | "width" | "height" | "full">): CaseReel => ({
   src: `${BOSQ_DIR}/bosq-${file}.mp4`,
   phone: `${BOSQ_DIR}/bosq-${file}-phone.mp4`,
   poster: `${BOSQ_DIR}/bosq-${file}.webp`,
   width: 540,
   height: 960,
-  full: { src: `${BOSQ_FULL}/${full.path}`, seconds: full.seconds, width: 1080, height: 1920, uploadDate: BOSQ_PUBLIC },
   ...r,
 });
 
@@ -3661,12 +3658,11 @@ const bosq: CaseStudy = {
       eyebrow: "The films",
       title: "Three chairs, three films.",
       body:
-        "One chair to a film, each with its own set and pace, and each ending on the Bosq logo card. Open any film to watch it whole, with sound.\n\nThe previews play muted. All three are vertical 9:16 masters, 2160\u00a0×\u00a03840 pixels at 60 frames a second, so there's room to crop for a feed, a story or a product page.",
+        "One chair to a film, each with its own set and pace, and each ending on the Bosq logo card. Open any film to watch it larger.\n\nThe previews play muted. All three are vertical 9:16 masters, 2160\u00a0×\u00a03840 pixels at 60 frames a second, so there's room to crop for a feed, a story or a product page.",
       films: {
         items: [
           bosqFilm(
             "red-mesh-chair",
-            { path: "v1738043306/v-11_lh5t06.mp4", seconds: 22 },
             {
               title: "Red mesh task chair",
               caption: "A slow turn on a seamless white set, the armrest and the curve of the back, then a rear view on a grey floor.",
@@ -3676,7 +3672,6 @@ const bosq: CaseStudy = {
           ),
           bosqFilm(
             "lime-mesh-chair",
-            { path: "v1738043345/v-1_zqpsrn.mp4", seconds: 28 },
             {
               title: "Lime mesh high-back",
               caption: "Window light and leaf shadows: the base and castors, the profile, the armrest and the headrest.",
@@ -3686,7 +3681,6 @@ const bosq: CaseStudy = {
           ),
           bosqFilm(
             "grey-mesh-chair",
-            { path: "v1738043340/v-4_abpbvo.mp4", seconds: 39 },
             {
               title: "Grey mesh high-back",
               caption: "A dark concrete room: the chair on a stone plinth, seen from several angles at once, then its details up close.",
@@ -3830,17 +3824,16 @@ const SKY_CHECKED = "30 Sep 2026";
 /** When our team reported the engagement figures */
 const SKY_REPORTED = "Sep 2026";
 const SKY_DIR = "/case-studies/skymark";
-const CLD_VIDEO = "https://res.cloudinary.com/dihhxzfq3/video/upload";
 
 /**
- * A muted preview of one of our Skymark reels, served from our Cloudinary
- * like every other reel on the site: the first 10 seconds, eco quality, no
- * sound (0.5 to 1.3 MB), with the frame at one second as its poster (the
- * image loader adds format and width). Width 540 for the 9:16 reels.
- * Phones get the first 5 seconds at no more than 540 wide (`phone`), so a
- * full scroll stays within 1.5 MB of video (MOBILE-DESIGN-PLAN §7) in the
- * MP4 Safari gets as well as the WebM Chrome gets. Opened, the film viewer
- * plays the whole reel with its sound (`watch`: the original upload).
+ * One of our Skymark reels. The reels were served from our Cloudinary, which
+ * went dark on 17 Oct 2026 with every file on it (src/lib/gone-media.ts), so
+ * each rests on a still in /public (media.ts filmStill, generated 27 Oct
+ * 2026) with that still's own alt: no preview, no play control, nothing to
+ * watch (its `src` is the flat block CaseReels recognises and skips). The
+ * caption, title and meta still name the reel we made. Should a reel's file
+ * come back to /public, it plays again here as a muted preview and opens
+ * whole in the film viewer (`watch`). Width 540 for the 9:16 reels.
  */
 const skyReel = (
   key: MediaKey,
@@ -3848,10 +3841,22 @@ const skyReel = (
   width = 540,
 ): CaseReel => {
   const item = media[key];
+  if (!hasFilm(item)) {
+    const { watch: _watch, ...rest } = r;
+    return {
+      ...rest,
+      meta: rest.meta.replace(/ · muted preview$/, ""),
+      src: cldVideo(item),
+      poster: cldSrc(item),
+      width,
+      height: Math.round(width / item.ratio),
+      alt: item.alt,
+    };
+  }
   return {
     src: cldVideo(item, width),
     phone: cldVideo(item, Math.min(width, 540), 5),
-    poster: `${CLD_VIDEO}/so_1/${item.path.replace(/\.mp4$/, ".jpg")}`,
+    poster: cldPoster(item),
     width,
     height: Math.round(width / item.ratio),
     watch: cldFilm(item),
@@ -4008,7 +4013,7 @@ const skymark: CaseStudy = {
             alt: "A presenter in a garden with the Skymark logo and the Abroad Edu Conclave logo, in a Skymark Education promo reel",
           }),
         ],
-        note: "Muted previews of reels we made for Skymark, all in our portfolio by January 2025. The offers, marks and intakes on screen are Skymark's own messages to students, not claims we make.",
+        note: "Reels we made for Skymark, all in our portfolio by January 2025. The offers, marks and intakes in them are Skymark's own messages to students, not claims we make.",
       },
     },
     {
@@ -4026,6 +4031,7 @@ const skymark: CaseStudy = {
           title: "The conclave film",
           caption: "Students in a hotel ballroom, university banners along the walls and a speaker on stage.",
           meta: "Event film · muted preview",
+          // the film's file went with Cloudinary: skyReel drops this until it is back in /public
           watch: { ...cldFilm(media.reelEvent), line: "Event film" },
           alt: "A study abroad conclave in a hotel ballroom: rows of students facing a speaker on stage, with university banners along the walls and a Skymark watermark",
         },
@@ -4095,7 +4101,8 @@ const skymark: CaseStudy = {
       ],
       link: { href: "/work/skymark-education-website", label: "See the Skymark website project" },
       image: {
-        src: "https://res.cloudinary.com/dihhxzfq3/image/upload/v1738043363/skymarkLap_sigdsf.jpg",
+        // our mockup, back from a copy made before Cloudinary went (media.ts skymarkLaptop)
+        src: media.skymarkLaptop.path,
         width: 1280,
         height: 1279,
         kind: "screenshot",

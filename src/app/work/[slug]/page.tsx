@@ -59,7 +59,7 @@ import { getProject, projectIndustry, projects, projectYear, relatedProjects } f
 import { getCaseStudy } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
 import { cn } from "@/lib/cn";
-import { media } from "@/content/media";
+import { hasFilm, isGoneItem, media } from "@/content/media";
 import { buildMetadata, creativeWorkJsonLd } from "@/lib/seo";
 import { industryIndexable, projectIndexable } from "@/lib/gates";
 
@@ -162,8 +162,11 @@ export default async function ProjectPage({ params }: Params) {
   // a film cover (and the reels beside it) opens whole, with its sound, in the film viewer: the page's films are one set
   const coverFilm = !clientSite && cover.type === "media" && coverItem?.kind === "video" ? mediaFilm(cover.key) : undefined;
   if (clientSite) coverNode = <NameBlock name={project.title} color={project.accent} label={clientSite.label} />;
+  // a cover whose file went with Cloudinary (src/lib/gone-media.ts): the flat block every card of the project shows
+  else if (cover.type === "media" && coverItem && isGoneItem(coverItem)) coverNode = <NameBlock name={project.title} color={project.accent} />;
   else if (cover.type === "mock") coverNode = <MockArt art={cover} sizes="(min-width: 1600px) 1600px, 100vw" priority />;
-  else if (coverItem?.kind === "video")
+  // a film that plays (a lost film's still draws below as a picture, through <Media>)
+  else if (coverItem && hasFilm(coverItem))
     coverNode = (
       <>
         <InViewVideo id={cover.key} width={mode === "wide" ? 1080 : 540} className="absolute inset-0 size-full object-cover" />
@@ -263,7 +266,9 @@ export default async function ProjectPage({ params }: Params) {
           clientSite
             ? undefined
             : coverItem
-              ? coverItem.alt
+              ? isGoneItem(coverItem)
+                ? undefined
+                : coverItem.alt
               : "Concept visual: a code-drawn mockup for an illustrative project, not client work."
         }
       />

@@ -29,8 +29,10 @@
  * Nothing in the budget plays while the film viewer is open (viewer-state).
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import Image from "next/image";
 import { Pause, Play } from "lucide-react";
-import { media, cldPoster, cldVideo, type MediaKey } from "@/content/media";
+import { media, cldPoster, cldVideo, hasFilm, isGoneItem, type MediaKey } from "@/content/media";
+import { blockColour } from "@/lib/gone-media";
 import { isPerfLite } from "@/components/motion/perf";
 import { FILM_VIEWER_EVENT, filmViewerOpen } from "@/components/film/viewer-state";
 
@@ -187,6 +189,11 @@ export function InViewVideo({
     noAutoServer,
   );
   const [playing, setPlaying] = useState(false);
+
+  // its file went with Cloudinary (src/lib/gone-media.ts): the film's flat colour block, no player
+  if (isGoneItem(item)) return <span aria-hidden className={`block ${className ?? ""}`} style={{ background: blockColour(item.path) }} />;
+  // a lost film's still (media.ts filmStill): the picture, about as wide as the film would draw, no player
+  if (!hasFilm(item)) return <Image src={item.path} alt={item.alt} fill sizes={`${width}px`} className={className ?? "object-cover"} />;
 
   const video = (
     <video

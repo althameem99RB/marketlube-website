@@ -20,4 +20,7 @@ export const blogFigures: Readonly<Record<string, { width: number; height: numbe
   // /samples/ image renders as SampleScreen in a flat Mac frame, its alt starting "Sample screen:" and its caption
   // saying "Sample screen" (mdx-components.tsx and scripts/validate-posts.mjs check both)
   "/samples/erp-ai-accounting.webp": { width: 2880, height: 1800 },
+  // the post ai-video-production-process (27 Oct 2026): frames from our Tagus Global reel "Ordinary boxes crush"
+  "/blog/ai-video-production-process/ply-split.webp": { width: 720, height: 1280 },
+  "/blog/ai-video-production-process/press-and-lens.webp": { width: 720, height: 1280 },
 };

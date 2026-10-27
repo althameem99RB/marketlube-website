@@ -10,6 +10,8 @@
  * Dev keeps the plain original (the dev server never runs the prebuild).
  */
 
+import { blockSrc, isGone } from "./gone-media";
+
 /**
  * Keep in sync with WIDTHS in scripts/gen-image-variants.mjs. 256, not 320: next/image never
  * asks for 320 (its widths are imageSizes ... 256, 384, 480 and deviceSizes), so every request
@@ -28,6 +30,8 @@ export default function imageLoader({
   width: number;
   quality?: number;
 }): string {
+  // the dead Cloudinary cloud (gone-media.ts): its flat colour block, never a request
+  if (isGone(src)) return blockSrc(src);
   if (src.startsWith("https://res.cloudinary.com/")) {
     const q = quality ? `q_${quality}` : "q_auto";
     return src.replace("/upload/", `/upload/f_auto,${q},w_${width},c_limit/`);

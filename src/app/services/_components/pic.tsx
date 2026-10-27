@@ -10,7 +10,7 @@
  */
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { media, cldSrc, type MediaKey } from "@/content/media";
+import { media, cldSrc, hasFilm, isGoneItem, type MediaKey } from "@/content/media";
 import { InViewVideo } from "@/components/ui/InViewVideo";
 import { posterFor, previewSrc } from "@/components/ai-videos/media";
 import { aiVideos } from "@/content/ai-videos";
@@ -33,11 +33,12 @@ export function picFilm(pic: Pic): FilmItem | undefined {
   return undefined;
 }
 
-const CLOUD = "https://res.cloudinary.com/dihhxzfq3";
-
-/** First frame of a reel as an image; the global loader adds f_auto/q_auto/w_ */
+/**
+ * A reel as a still for <Image src> (the global loader sizes it): a lost film's still in /public (media.ts
+ * filmStill), else its flat colour block (a key that went with Cloudinary, src/lib/gone-media.ts)
+ */
 function stillSrc(id: MediaKey): string {
-  return `${CLOUD}/video/upload/so_1/${media[id].path.replace(/\.mp4$/, ".jpg")}`;
+  return cldSrc(media[id]);
 }
 
 /* Poppins 600 advance widths (em), for sizing a word to its tile */
@@ -94,11 +95,11 @@ export function PicFill({
     }
     case "media": {
       const item = media[pic.id];
-      if (item.kind === "video") return <InViewVideo id={pic.id} width={videoWidth} className={fill} />;
+      if (hasFilm(item)) return <InViewVideo id={pic.id} width={videoWidth} className={fill} />;
       return (
         <Image
           src={cldSrc(item)}
-          alt={decorative ? "" : item.alt}
+          alt={decorative || isGoneItem(item) ? "" : item.alt}
           fill
           sizes={sizes}
           className={fill}
@@ -110,7 +111,8 @@ export function PicFill({
       return (
         <Image
           src={stillSrc(pic.id)}
-          alt={decorative ? "" : `${media[pic.id].alt} (still)`}
+          // a lost film's still is a picture of its own, not a frame of the film: its alt as it is
+          alt={decorative || isGoneItem(media[pic.id]) ? "" : media[pic.id].still ? media[pic.id].alt : `${media[pic.id].alt} (still)`}
           fill
           sizes={sizes}
           className={fill}

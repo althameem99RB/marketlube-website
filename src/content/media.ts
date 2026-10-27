@@ -1,16 +1,27 @@
 /**
- * Real Marketlube work — every asset below is hosted on Marketlube's own
- * Cloudinary account (cloud "dihhxzfq3") and was already public on the
- * previous marketlube.in. Keys are stable ids referenced by projects.ts.
+ * Real Marketlube work. Keys are stable ids referenced by projects.ts.
  *
- * `ratio` = width / height of the original (measured 2026-09-28).
- * Render through <CldImage> / cldUrl() so Cloudinary does f_auto/q_auto/w_.
- * Exception: stills added with local() (live-store screenshots, a
+ * Every asset was once on Marketlube's own Cloudinary account (cloud
+ * "dihhxzfq3"), which went dark on 17 Oct 2026 (src/lib/gone-media.ts,
+ * docs/MEDIA-RECOVERY.md). Since 27 Oct 2026 each picture in use is a still
+ * in /public (local()): an original where a copy of it survived (Hiline's
+ * mockups, the blog covers' copies, cached downloads, Skymark's reel frames,
+ * Bosq's own frames), and in every other slot a generated picture of the
+ * same subject (founder, 27 Oct 2026: generated images in every slot, no
+ * label), its alt describing that picture. A film whose file was lost
+ * keeps its place as a film (filmStill(): the reels strip, its craft and its
+ * captions) with a still as its poster, and nothing offers to play it
+ * (hasFilm). Other stills added with local(): live-store screenshots, a
  * portfolio mockup re-exported with private details blurred, and work the
- * founder sent as files, such as Tejori's Instagram posts) sit in
- * /public — cldSrc()/cldUrl() hand their path through unchanged.
+ * founder sent as files, such as Tejori's Instagram posts.
+ *
+ * `ratio` = width / height of the picture. A key nothing uses still names
+ * its old Cloudinary path: it draws as a flat colour block (isGoneItem) and
+ * nothing is ever requested from the dead cloud.
  */
 import type { Film } from "@/content/types";
+import { blockSrc } from "@/lib/gone-media";
+import imageLoader from "@/lib/image-loader";
 
 export interface MediaItem {
   /** Cloudinary path after /upload/, e.g. "v1738053037/kursii1_hae9o9.png" */
@@ -31,6 +42,11 @@ export interface MediaItem {
    * still (Tejori's shows three posts): else the page uses the still's alt
    */
   shareAlt?: string;
+  /**
+   * A film whose file is lost (it went with Cloudinary): `path` is a still in /public that stands as its
+   * poster, and nothing offers to play it (no loop, no film viewer, no VideoObject): filmStill(), hasFilm()
+   */
+  still?: true;
 }
 
 const img = (path: string, ratio: number, alt: string): MediaItem => ({
@@ -61,24 +77,38 @@ const local = (
   ...(opts?.share && opts.shareAlt ? { shareAlt: opts.shareAlt } : {}),
 });
 
+/**
+ * A lost film's poster: a still in /public (Bosq's own first frames; the rest generated 27 Oct 2026). The item
+ * stays a film (kind "video": the reels strip, the craft, the captions), drawn as this still with no player
+ */
+const filmStill = (path: `/${string}`, ratio: number, alt: string, opts?: { share?: `/${string}.jpg` }): MediaItem => ({
+  path,
+  kind: "video",
+  ratio,
+  alt,
+  still: true,
+  // a 1200 × 630 JPEG card when this still is a project's cover (LinkedIn and WhatsApp drop a WebP og:image)
+  ...(opts?.share ? { share: opts.share } : {}),
+});
+
 export const media = {
   /* ——— Kursii — premium seating brand identity ——— */
-  kursiiHero: img("v1738053037/kursii1_hae9o9.png", 1.429, "Kursii logo lit on a dark stage beside a designer chair"),
+  kursiiHero: local("/work/kursii/kursii-logo-stage-chair.webp", 1.429, "Kursii logo lit on a dark stage beside a designer chair", { share: "/work/og/kursii-seating-brand-identity.jpg" }),
   kursiiLogoSheet: img("v1738053036/kursii2_qsamnn.png", 1.429, "Kursii wordmark and R-monogram construction sheet"),
-  kursiiMonogram: img("v1738053037/kursii3_cadqoq.png", 1.429, "Kursii R-monogram shown in outline and solid form"),
-  kursiiStorefront: img("v1738053038/kursii4_etfuu0.png", 0.909, "Kursii R-monogram on a phone screen and showroom signage, brand identity mockup"),
+  kursiiMonogram: local("/work/kursii/kursii-cantilever-chairs-black-white.webp", 1.429, "Kursii: two cantilever chairs, one black and one white, side by side on a pale grey studio set"),
+  kursiiStorefront: local("/work/kursii/kursii-showroom-dusk.webp", 0.909, "Kursii: a furniture showroom at dusk, armchairs and dining chairs lit behind floor-to-ceiling glass"),
   kursiiLockups: img("v1738053038/kursii5_pxvvwb.png", 1.429, "Kursii logo lockups on light and dark backgrounds"),
   kursiiColor: img("v1738053039/kursii6_p9zq4q.png", 1.429, "Kursii colour palette and business-card system"),
-  kursiiBillboard: img("v1738053038/kursii7_kacagz.png", 1.085, "Kursii 'All about seatings' billboard beside an office chair"),
-  kursiiPattern: img("v1738053036/kursii8_nuaaov.png", 1.429, "Kursii R-monogram repeat pattern in black and white"),
-  kursiiFleet: img("v1738053038/kursii9_mtfibc.png", 1.247, "Kursii branded delivery truck and stationery set"),
-  kursiiDining: img("v1738042792/1-09_qu6dfa.png", 1, "Kursii logo on a dining-room feature wall"),
+  kursiiBillboard: local("/work/kursii/kursii-office-chair-gallery-wall.webp", 1.085, "Kursii: a black mesh office chair beside a framed black-and-white photograph of a chair on a concrete wall"),
+  kursiiPattern: local("/work/kursii/kursii-chair-grid-pattern.webp", 1.429, "Kursii: rows of black chairs seen from above on a white floor, a repeating black-and-white pattern"),
+  kursiiFleet: local("/work/kursii/kursii-delivery-van.webp", 1.247, "Kursii: a plain black delivery van outside a furniture warehouse, two wrapped chairs on a trolley beside it"),
+  kursiiDining: local("/work/kursii/kursii-dining-room.webp", 1, "Kursii: six sculptural black dining chairs around an oak table in front of a warm grey wall"),
   // an identity mockup, not a website we built (no Kursii site exists): never caption it as web work
   kursiiWebChair: img("v1738042796/1-10_h23rwp.png", 1, "Kursii identity mockup: the logo over a dining scene on a laptop, resting on an executive chair"),
   kursiiHighway: img("v1738042788/1-11_p2205l.png", 1, "Kursii 'All about seatings' highway billboard"),
-  kursiiStationery: img("v1738042790/1-12_u07nkn.png", 1, "Kursii stationery on a timber-slat backdrop"),
+  kursiiStationery: local("/work/kursii/kursii-stationery-timber-slats.webp", 1, "Kursii: black and cream stationery, a letterhead, cards, an envelope and a leather cover, on timber slats"),
   kursiiLogoWhite: img("v1738042783/1-07_hljlff.png", 1, "Kursii black wordmark on white"),
-  kursiiLogoStage: img("v1738042784/1-08_ekl2uz.png", 1, "Kursii white wordmark under a spotlight"),
+  kursiiLogoStage: local("/work/kursii/kursii-white-chair-stage.webp", 1, "Kursii: a single white chair under a spotlight on a dark stage"),
 
   /*
    * ——— Bosq: 3D chair films (docs/research/bosq.md) ———
@@ -87,83 +117,85 @@ export const media = {
    * and one to "mixed clients" (as kursiiReelRed / kursiiReelLime /
    * reelDark); the keys were renamed so the wrong brand can't creep back.
    * The grey film opens in darkness for ~7 s: prefer red or lime where a
-   * trimmed Cloudinary loop (cldVideo) or a first-frame poster is shown.
+   * film's opening shows. The whole films went with Cloudinary; each rests on
+   * its own frame from the case study (public/case-studies/bosq), where its
+   * muted preview still plays.
    */
-  bosqFilmRed: vid("v1738043306/v-11_lh5t06.mp4", 0.5625, "Bosq 3D product film of a red mesh office chair on a white set"),
-  bosqFilmLime: vid("v1738043345/v-1_zqpsrn.mp4", 0.5625, "Bosq 3D product film of a lime mesh high-back chair in a sunlit room"),
-  bosqFilmGrey: vid("v1738043340/v-4_abpbvo.mp4", 0.5625, "Bosq 3D product film of a grey mesh high-back chair on a stone plinth"),
+  bosqFilmRed: filmStill("/case-studies/bosq/bosq-red-mesh-chair.webp", 0.5625, "Bosq 3D product film of a red mesh office chair on a white set"),
+  bosqFilmLime: filmStill("/case-studies/bosq/bosq-lime-mesh-chair.webp", 0.5625, "Bosq 3D product film of a lime mesh high-back chair in a sunlit room", { share: "/work/og/bosq-3d-chair-films.jpg" }),
+  bosqFilmGrey: filmStill("/case-studies/bosq/bosq-grey-mesh-chair.webp", 0.5625, "Bosq 3D product film of a grey mesh high-back chair on a stone plinth"),
 
   /* ——— Evergreen: print, social, video (the chair film ends on Evergreen's logo card) ——— */
-  evergreenFilmStudio: vid("v1738043333/v-14_mce5dt.mp4", 0.5625, "Evergreen 3D product film of a black mesh office chair on a curved grey set"),
-  evergreenStationery: img("v1738042797/1-25_cxfjic.png", 1, "Evergreen letterhead and business cards on green"),
-  evergreenBrochure: img("v1738042797/1-26_dioxjj.png", 1, "Evergreen company profile brochure with India map cover"),
-  evergreenSpread: img("v1738042798/1-27_qr5ifw.png", 1, "Evergreen brochure spread with interior photography"),
-  evergreenSpreads: img("v1738042799/1-28_mxplud.png", 1, "Evergreen brochure interior spreads"),
-  evergreenCover: img("v1738042799/1-29_qeimc2.png", 1, "Evergreen square brochure cover with monogram"),
-  evergreenFeed: img("v1738053383/2a_oqo7fn.png", 1, "Evergreen Instagram grid for the 'cosy home' interiors campaign"),
-  evergreenProfile: img("v1738042822/evergreen_e5jdiq.png", 1, "Evergreen Instagram profile on iPhone"),
+  evergreenFilmStudio: filmStill("/work/evergreen/evergreen-mesh-chair-studio.webp", 0.5625, "Evergreen: a black mesh office chair with a headrest on a curved grey studio set", { share: "/work/og/evergreen-video-ads-print.jpg" }),
+  evergreenStationery: local("/work/evergreen/evergreen-stationery-green.webp", 1, "Evergreen: white and deep green letterhead, business cards and an envelope on green paper"),
+  evergreenBrochure: local("/work/evergreen/evergreen-brochure-cover.webp", 1, "Evergreen: a deep green company profile brochure with an embossed cover on an oak desk"),
+  evergreenSpread: local("/work/evergreen/evergreen-brochure-spread.webp", 1, "Evergreen: an open brochure with a full-page photograph of a living room and its green sofa"),
+  evergreenSpreads: local("/work/evergreen/evergreen-brochure-spreads.webp", 1, "Evergreen: three open brochure spreads of office interiors with deep green panels"),
+  evergreenCover: local("/work/evergreen/evergreen-square-brochure.webp", 1, "Evergreen: a square deep green brochure with a debossed square, on cream linen"),
+  evergreenFeed: local("/work/evergreen/evergreen-instagram-grid.webp", 1, "Evergreen: a grid of nine imagined furniture scenes, a sofa under the sea, a table under the northern lights, a couch in the dunes", { share: "/work/og/evergreen-social.jpg" }),
+  evergreenProfile: local("/work/social/evergreen-instagram-profile.webp", 1, "Evergreen: an Instagram profile on a phone, a grid of cosy living rooms, armchairs and dining sets"),
 
   /* ——— Tea Today — café identity + packaging (bilingual EN/AR, GCC) ——— */
-  teaHero: img("v1738053227/tea1_iuzve3.png", 1.279, "Tea Today flame-drop logo glowing beside a cup of tea"),
-  teaLogoOrange: img("v1738053227/tea2_g58lw3.png", 1.279, "Tea Today white logo on brand orange"),
-  teaLogoDark: img("v1738053227/tea3_ecm0ah.png", 1.279, "Tea Today orange logo on dark background"),
-  teaLogoArabic: img("v1738053227/tea4_gshhfd.png", 1.279, "Tea Today Arabic wordmark on brand orange"),
-  teaLogoStudy: img("v1738053228/tea5_wtstse.png", 1.279, "Tea Today logo exploration and pack sketches"),
-  teaSnackBag: img("v1738053228/tea6_ep4cvl.png", 1.279, "Tea Today branded paper snack bag"),
-  teaBoxes: img("v1738053233/tea7_et5mtt.png", 1.279, "Tea Today orange takeaway boxes and burger packaging"),
-  teaWrap: img("v1738053228/tea8_cmw9yc.png", 1.279, "Tea Today patterned food wrapping paper"),
+  teaHero: local("/work/tea-today/tea-today-karak-tea.webp", 1.279, "Tea Today: a glass of karak tea steaming on a walnut counter, cardamom and tea leaves beside it", { share: "/work/og/tea-today-brand-identity.jpg" }),
+  teaLogoOrange: local("/work/tea-today/tea-today-cup-orange-wall.webp", 1.279, "Tea Today: a white tea cup on a small white shelf against a flat orange wall"),
+  teaLogoDark: local("/work/tea-today/tea-today-orange-teapot.webp", 1.279, "Tea Today: an orange enamel teapot on a near-black ground"),
+  teaLogoArabic: local("/work/tea-today/tea-today-tea-tray-orange.webp", 1.279, "Tea Today: a brass tray of tea glasses and dates on orange"),
+  teaLogoStudy: local("/work/tea-today/tea-today-teapot-sketches.webp", 1.279, "Tea Today: pencil sketches of teapots and takeaway cups on tracing paper beside a cup of tea"),
+  teaSnackBag: local("/work/tea-today/tea-today-snack-bag.webp", 1.279, "Tea Today: a plain orange paper snack bag and a glass of iced tea on a café counter"),
+  teaBoxes: local("/work/tea-today/tea-today-takeaway-boxes.webp", 1.279, "Tea Today orange takeaway boxes and burger packaging", { share: "/work/og/tea-today-packaging.jpg" }),
+  teaWrap: local("/work/tea-today/tea-today-burger-wrap.webp", 1.279, "Tea Today: a burger in white wrapping paper with an orange wave pattern"),
   teaLogoSquare: img("v1738042793/1-19_dahdhu.png", 1, "Tea Today logo in white on orange"),
-  teaStages: img("v1738042794/1-20_qaoe8y.png", 1, "Tea Today logo development from sketch to final"),
-  teaSign: img("v1738042796/1-21_ebzva4.png", 1, "Tea Today round blade sign on a café facade"),
-  teaTakeaway: img("v1738042797/1-23_iu4vyb.png", 1, "Tea Today takeaway burger boxes"),
-  teaScooter: img("v1738042796/1-24_iugerj.png", 1, "Tea Today delivery scooter and flame-drop pattern"),
-  teaCup: img("v1738042795/1-22_yovydo.png", 1, "Tea Today orange takeaway cup floating on orange"),
+  teaStages: local("/work/tea-today/tea-today-logo-sketch-to-final.webp", 1, "Tea Today logo development from sketch to final"),
+  teaSign: local("/work/tea-today/tea-today-blade-sign.webp", 1, "Tea Today round blade sign on a café facade"),
+  teaTakeaway: local("/work/tea-today/tea-today-burger-boxes.webp", 1, "Tea Today: two orange takeaway burger boxes, one open, on a stone counter"),
+  teaScooter: local("/work/tea-today/tea-today-delivery-scooter.webp", 1, "Tea Today: an orange delivery scooter with an orange box in a sandstone lane"),
+  teaCup: local("/work/tea-today/tea-today-takeaway-cup.webp", 1, "Tea Today: an orange takeaway cup floating over flat orange"),
 
   /* ——— Moto Craze — automotive identity + merch ——— */
-  motoLogo: img("v1738042781/1-01_qqjkhh.png", 1, "Moto Craze winged logo on navy"),
-  motoIdCards: img("v1738042782/1-02_auarsn.png", 1, "Moto Craze staff ID cards with yellow lanyards"),
-  motoSignage: img("v1738042789/1-03_dz0qgq.png", 1, "Moto Craze 3D logo signage on a building facade"),
-  motoHoodies: img("v1738042783/1-04_zmmlcz.png", 1, "Moto Craze black and yellow hoodies"),
-  motoCap: img("v1738042783/1-05_plhy1q.png", 1, "Moto Craze yellow and black cap"),
-  motoPolo: img("v1738042783/1-06_klqng3.png", 1, "Moto Craze yellow team polo shirts"),
-  motoWeb: img("v1738043359/moto_sjmscf.jpg", 1, "Moto Craze website on a tablet in a dark studio"),
+  motoLogo: local("/work/moto-craze/moto-craze-helmet-navy.webp", 1, "Moto Craze: a black helmet with a yellow racing stripe on navy"),
+  motoIdCards: local("/work/moto-craze/moto-craze-id-cards.webp", 1, "Moto Craze: black and yellow staff ID cards on yellow lanyards, on navy"),
+  motoSignage: local("/work/moto-craze/moto-craze-showroom-dusk.webp", 1, "Moto Craze: a motorcycle showroom at dusk, a strip of warm light along its dark facade", { share: "/work/og/moto-craze-brand-identity.jpg" }),
+  motoHoodies: local("/work/moto-craze/moto-craze-hoodies.webp", 1, "Moto Craze: a black hoodie and a yellow hoodie on a rail against navy"),
+  motoCap: local("/work/moto-craze/moto-craze-cap.webp", 1, "Moto Craze: a yellow and black cap on navy"),
+  motoPolo: local("/work/moto-craze/moto-craze-polo-shirts.webp", 1, "Moto Craze: yellow polo shirts with black collars stacked on a navy table"),
+  motoWeb: local("/work/moto-craze/moto-craze-website-tablet.webp", 1, "Moto Craze: a dark motorcycle website on a tablet, 'Ride for your passion' over a black sports motorcycle", { share: "/work/og/moto-craze-website.jpg" }),
 
   /* ——— Proteinuts — D2C peanut butter: identity, packaging, e-commerce ——— */
-  proteinLogo: img("v1738042786/1-13_ypbmi6.png", 1, "Proteinuts green logotype on mint"),
-  proteinPineapple: img("v1738042790/1-14_shsscr.png", 1, "Proteinuts pineapple crunchy peanut butter tub in a splash"),
-  proteinChoco: img("v1738042792/1-15_rloxjo.png", 1, "Proteinuts dark chocolate peanut butter tub with peanuts"),
-  proteinJar: img("v1738042793/1-16_izfoqj.png", 1, "Proteinuts peanut butter tub surrounded by floating peanuts"),
-  proteinTruck: img("v1738042792/1-17_otqx1h.png", 1, "Proteinuts branded green delivery truck"),
-  proteinBillboard: img("v1738042795/1-18_gimthd.png", 1, "Proteinuts 'Natural Peanut Butter' street billboard"),
-  proteinMobile: img("v1738040756/protienNutMob_tmqjih.jpg", 1, "Proteinuts e-commerce site on a phone standing on rock"),
-  proteinMobileAlt: img("v1738043361/protienNutMob_um4pf8.jpg", 1, "Proteinuts mobile storefront close-up"),
-  proteinTablet: img("v1738043362/protienNutTab_c4qgfs.jpg", 1, "Proteinuts storefront on a tablet over a tiled grid"),
-  proteinReel: vid("v1738043333/v-2_rip9h6.mp4", 1.778, "Proteinuts product film of peanuts in slow motion"),
+  proteinLogo: local("/work/proteinuts/proteinuts-peanuts-spoon.webp", 1, "Proteinuts: roasted peanuts and a wooden spoon of peanut butter on mint"),
+  proteinPineapple: local("/work/proteinuts/proteinuts-pineapple-crunchy.webp", 1, "Proteinuts pineapple crunchy peanut butter tub in a splash"),
+  proteinChoco: local("/work/proteinuts/proteinuts-dark-chocolate.webp", 1, "Proteinuts: a tub of dark chocolate peanut butter among peanuts and pieces of chocolate"),
+  proteinJar: local("/work/proteinuts/proteinuts-jar-peanuts.webp", 1, "Proteinuts: a jar of peanut butter with a green band, peanuts falling around it, on mint", { share: "/work/og/proteinuts-packaging.jpg" }),
+  proteinTruck: local("/work/proteinuts/proteinuts-delivery-truck.webp", 1, "Proteinuts: a plain green delivery truck on a quiet street"),
+  proteinBillboard: local("/work/proteinuts/proteinuts-billboard.webp", 1, "Proteinuts: a roadside billboard of a peanut butter tub and peanuts above a Kerala street"),
+  proteinMobile: local("/work/proteinuts/proteinuts-store-phone.webp", 1, "Proteinuts: a peanut butter shop on a phone standing on rock, 'Boost Your Day with Crunchy Energy' on lime"),
+  proteinMobileAlt: local("/work/proteinuts/proteinuts-store-phone.webp", 1, "Proteinuts: a peanut butter shop on a phone standing on rock, 'Boost Your Day with Crunchy Energy' on lime"),
+  proteinTablet: local("/work/proteinuts/proteinuts-store-tablet.webp", 1, "Proteinuts: a peanut butter shop's home page on a tablet over pale tiles, 'Boost Your Day with Crunchy Energy' on lime", { share: "/work/og/proteinuts-ecommerce.jpg" }),
+  proteinReel: filmStill("/work/proteinuts/proteinuts-peanuts-film.webp", 1.778, "Proteinuts: roasted peanuts tumbling through the air against warm brown"),
 
   /* ——— Websites ——— */
-  skymarkLaptop: img("v1738043363/skymarkLap_sigdsf.jpg", 1, "Skymark study-abroad website on a laptop"),
-  skymarkMobile: img("v1738043366/skymarkMob_totqdl.jpg", 1, "Skymark website on a phone"),
+  skymarkLaptop: local("/case-studies/skymark/skymark-website-laptop.webp", 1, "Skymark study-abroad website on a laptop", { share: "/work/og/skymark-education-website.jpg" }),
+  skymarkMobile: local("/case-studies/skymark/skymark-website-phone.webp", 1, "Skymark Education: the study abroad website on a phone, 'Your trusted study abroad partner' over a dotted globe"),
   // Hiline's FIRST website (ours, since replaced); today's hilinedevelopers.com is another team's, so always "first website"
-  hilineLaptop: img("v1738043357/hilineLap_ricxmm.jpg", 1, "Hiline's first website, which we designed and built, on a laptop: Your Dream Place over a white villa at dusk"),
-  hilineMobile: img("v1738043358/hilineMob_ytc9dj.jpg", 1, "Hiline's first website on a phone: the property management section and rounded project cards"),
+  hilineLaptop: local("/case-studies/hiline/hiline-first-site-laptop-square.webp", 1, "Hiline's first website, which we designed and built, on a laptop: Your Dream Place over a white villa at dusk", { share: "/work/og/hiline-website.jpg" }),
+  hilineMobile: local("/case-studies/hiline/hiline-first-site-phone-square.webp", 1, "Hiline's first website on a phone: the property management section and rounded project cards"),
 
   /* ——— Software / dashboards ——— */
-  accoundingsDash: img("v1738043356/accoundings2_j5m31v.jpg", 1, "Branch accounts CRM dashboard on a MacBook"),
-  accoundingsDashAlt: img("v1738040757/accoundings2_sbi0vt.jpg", 1, "Accounts CRM finance dashboard with revenue charts"),
-  performanceDash: img("v1738041273/perphomance_hgrxxe.png", 1, "Campaign performance dashboard on a laptop in blue light"),
+  accoundingsDash: local("/work/software/branch-accounts-crm-macbook.jpg", 1, "Branch accounts CRM dashboard on a MacBook", { share: "/work/og/accounts-crm-dashboard.jpg" }),
+  accoundingsDashAlt: local("/work/software/branch-accounts-crm-macbook.jpg", 1, "Accounts CRM finance dashboard with revenue charts"),
+  performanceDash: local("/work/software/campaign-performance-dashboard.webp", 1, "Campaign performance dashboard on a laptop: spend, leads, cost per lead and CTR above a chart of daily leads"),
 
   /* ——— Social media management ——— */
   // Our Jan 2025 mockup (Cloudinary v1738042820/bigDeals_gl37l3.png) with the bio's "No 1 RERA" claim and street
   // address and the posts' phone numbers blurred (privacy first; the same file as the case study's card), as a
   // JPEG so the /work page's share image still shows on LinkedIn
   socialBigDeals: local("/work/social/big-deals-instagram-feed.jpg", 1, "Big Deals Instagram profile on an iPhone: listing, question and team posts (bio and phone numbers blurred)"),
-  socialBlazeemco: img("v1738042821/blazeemco_phwwpy.png", 1, "Blaze Electromechanical Instagram profile on iPhone"),
-  socialDefzen: img("v1738042822/defzen_ybrrtb.png", 1, "Defzen Instagram profile on iPhone"),
-  socialShine: img("v1738042824/shine_jmekdf.png", 1, "Shine On Cleaning Instagram profile on iPhone"),
-  socialWillmount: img("v1738042827/willmount_jfwehq.png", 1, "Willmount Instagram profile on iPhone"),
-  socialKuruva: img("v1738042823/kuruva_eygdl6.png", 1, "Kuruva Instagram profile on iPhone"),
-  socialTailor: img("v1738053388/2-012_nbrmz2.png", 1, "Yellow 'Tailor on Wheels' social campaign grid"),
-  socialDark: img("v1738053384/2-032_kzxmqu.png", 1, "Dark corporate social media post grid"),
+  socialBlazeemco: local("/work/social/blaze-electromechanical-instagram-profile.webp", 1, "Blaze Electromechanical Instagram profile on iPhone", { share: "/work/og/blaze-electromechanical-social.jpg" }),
+  socialDefzen: local("/work/social/defzen-instagram-profile.webp", 1, "Defzen Instagram profile on iPhone", { share: "/work/og/defzen-projects-social.jpg" }),
+  socialShine: local("/work/social/shine-on-cleaning-instagram-profile.webp", 1, "Shine On Cleaning Instagram profile on iPhone", { share: "/work/og/shine-on-cleaning-social.jpg" }),
+  socialWillmount: local("/work/social/willmount-instagram-profile.webp", 1, "Willmount: an Instagram profile on a phone, posts of misty hills, mountain roads and forests in green frames", { share: "/work/og/willmount-social.jpg" }),
+  socialKuruva: local("/work/social/kuruva-instagram-profile.webp", 1, "Kuruva Instagram profile on iPhone", { share: "/work/og/kuruva-island-resort-social.jpg" }),
+  socialTailor: local("/work/social/tailor-on-wheels-social-grid.webp", 1, "Tailor on Wheels: a grid of nine yellow posts, a van, a sewing machine, uniforms, a blazer and tailoring tools", { share: "/work/og/tailor-on-wheels-social.jpg" }),
+  socialDark: local("/work/social/blaze-dark-social-grid.webp", 1, "A dark corporate post grid in navy and maroon: rooftop air conditioners, an electrical panel, copper pipes and a control room"),
 
   /*
    * ——— Tejori: Instagram profile designs (founder, 7 Oct 2026: "these designs are done for tejori.in on
@@ -253,28 +285,28 @@ export const media = {
 
   /* ——— Service key visuals ——— */
   brandingKV: img("v1738041281/Branding_Designing_2_ztzq1r.png", 1, "Branding key visual of a phone with a brand app on green louvres"),
-  // Its phones show Hiline, Skymark and @willmount_ reels, one with a baby's face unblurred (the reelFamily reel):
-  // keep it off the pages until an edit blurs the child (privacy) and the founder confirms those reels are ours.
-  videoKV: img("v1738040658/VideoProduction_2_zvlnlj.png", 1, "Video production key visual of phones showing brand films"),
+  // The lost original's phones showed Hiline, Skymark and @willmount_ reels, one with a baby's face unblurred (the
+  // reelFamily reel); its stand-in (27 Oct 2026) shows three plain scenes and no people
+  videoKV: local("/work/video/video-production-phones.webp", 1, "Three phones on stone showing vertical films: tea hills in mist, an office chair and a city street at dusk"),
   woodux: img("v1738043285/vdo5_oxww5h.png", 1.596, "Woodux brand sign hanging in a factory"),
 
   /* ——— Reels (vertical 9:16 unless noted) ——— */
-  reelSkymarkAustria: vid("v1738043330/v-10_fcsmpn.mp4", 0.5625, "Skymark reel on free education in Austria"),
-  reelSkymarkIreland: vid("v1738043316/v-3_cyx8bx.mp4", 0.5625, "Skymark reel about studying in Ireland"),
-  reelSkymarkScience: vid("v1738043323/v-13_q2lm0k.mp4", 0.5625, "Skymark reel on physics, chemistry and maths"),
-  reelSkymarkEdit: vid("v1738043274/v-7_penv2p.mp4", 0.5625, "Skymark reel with a before/after edit breakdown"),
+  reelSkymarkAustria: filmStill("/case-studies/skymark/reel-austria.webp", 0.5625, "A presenter in a green kurta and white shawl on a studio set under the words Free education in Austria, in a Skymark Education reel"),
+  reelSkymarkIreland: filmStill("/case-studies/skymark/reel-ireland.webp", 0.5625, "Skymark, studying in Ireland: a student walking across an old stone university quad"),
+  reelSkymarkScience: filmStill("/case-studies/skymark/reel-science.webp", 0.5625, "A presenter in a white T-shirt and jeans in a leafy courtyard under the words Physics Chemistry Maths, in a Skymark Education reel"),
+  reelSkymarkEdit: filmStill("/case-studies/skymark/reel-edit.webp", 0.5625, "Skymark, before and after: an editing timeline on a monitor beside a phone on a stand"),
   // A Willmount reel (the same scene plays on @willmount_ in videoKV), not "a father and daughter". It shows a
   // baby's face from its first frame, so no page uses it (privacy first, 30 Sep content audit) until an edit
   // blurs the child and the founder confirms we made it (docs/research/ig-willmount.md).
   reelFamily: vid("v1738043222/v-12_fo54pe.mp4", 0.5625, "A Willmount reel: a man in a cap and camouflage jacket shows a baby his phone, outdoors"),
-  reelStreet: vid("v1738043225/v-15_uqe0d4.mp4", 0.5625, "Fashion reel of a streetwear portrait"),
+  reelStreet: filmStill("/work/reels/reel-streetwear.webp", 0.5625, "Streetwear edit: a man in a sand-coloured jacket and a black cap walking past a concrete wall"),
   // Skymark's Abroad Edu Conclave 2024 promo (conclave logo, "14 December"), docs/research/skymark.md §2
-  reelPortrait: vid("v1738043335/v-16_hxmlqc.mp4", 0.5625, "Skymark Education Abroad Edu Conclave 2024 promo reel with a presenter"),
-  reelVillage: vid("v1738043350/v-17_vnjpbl.mp4", 0.5625, "Story reel of a man seated in a village home"),
-  reelHills: vid("v1738043250/v-8_ebm9ju.mp4", 0.5625, "Travel reel of tea hills in the mist"),
+  reelPortrait: filmStill("/case-studies/skymark/reel-conclave-promo.webp", 0.5625, "A presenter in a yellow-green kurta beside the Skymark logo and the Abroad Edu Conclave 2024 logo, in a Skymark Education promo reel"),
+  reelVillage: filmStill("/work/reels/reel-village-home.webp", 0.5625, "A village home: an older man seated on the veranda of a Kerala house"),
+  reelHills: filmStill("/work/reels/reel-tea-hills.webp", 0.5625, "Tea hills in the mist: rows of tea bushes rolling into the haze"),
   // A film from a Skymark Education study abroad conclave (skymark watermark and end card)
-  reelEvent: vid("v1738043335/v-6_tcib28.mp4", 1.778, "Film from a Skymark Education study abroad conclave, students in a hotel ballroom"),
-  reelFestival: vid("v1738043327/v-9_pyh67y.mp4", 1.778, "Festival film of chenda drummers and celebrations"),
+  reelEvent: filmStill("/case-studies/skymark/conclave-film.webp", 1.778, "Skymark, the conclave film: students in a hotel ballroom seen from the back, facing the stage", { share: "/work/og/skymark-reels.jpg" }),
+  reelFestival: filmStill("/work/reels/film-chenda-festival.webp", 1.778, "Festival film: chenda drummers in white mundu at a Kerala temple, beside a brass lamp", { share: "/work/og/brand-reels-collection.jpg" }),
 
   /* ——— E-commerce: live client stores (screenshots 2026-09-28 → public/work/ecommerce) ——— */
   // The Healthy Sugar Company's WooCommerce store, which we gave inputs on but did not build (founder, 7 Oct
@@ -318,8 +350,8 @@ export const media = {
 /**
  * The showreel as a full, watchable film (BRIEF B5). VideoObject markup is
  * emitted ONLY when `film` is set: the founder names the public YouTube
- * upload, its duration and upload date. The Cloudinary reels above are
- * muted previews and loops, never films (SEO-PRACTICES §3).
+ * upload, its duration and upload date. The reels above were muted
+ * previews and loops, never films (SEO-PRACTICES §3), and today are stills.
  */
 export const showreel: { title: string; film?: Film } = {
   title: "Marketlube showreel",
@@ -327,49 +359,46 @@ export const showreel: { title: string; film?: Film } = {
 
 export type MediaKey = keyof typeof media;
 
-const CLOUD = "https://res.cloudinary.com/dihhxzfq3";
-
-/** Stills added with local() live in /public, not on Cloudinary */
+/** Stills added with local() or filmStill() live in /public */
 export const isLocal = (item: MediaItem) => item.path.startsWith("/");
 
 /**
- * Raw image URL for <Image src> — the global loader (src/lib/image-loader.ts)
- * injects f_auto/q_auto/w_ per requested width.
+ * A key still on Cloudinary is gone (cloud dihhxzfq3 disabled 17 Oct 2026, src/lib/gone-media.ts): its picture
+ * draws as a flat colour block and its film has no player. Since 27 Oct 2026 only keys no page uses are
  */
+export const isGoneItem = (item: MediaItem) => !isLocal(item);
+
+/** A film that can play: a video whose own file is in /public (a lost film's still never plays) */
+export const hasFilm = (item: MediaItem) => item.kind === "video" && !item.still && isLocal(item);
+
+/** The picture's src for <Image src>: the /public file (the global loader sizes it), else its flat colour block */
 export function cldSrc(item: MediaItem): string {
-  return isLocal(item) ? item.path : `${CLOUD}/image/upload/${item.path}`;
+  return isLocal(item) ? item.path : blockSrc(item.path);
 }
 
-/** Cloudinary delivery URL with auto format/quality and a width cap */
-export function cldUrl(item: MediaItem, width = 1200): string {
-  if (isLocal(item)) return item.path;
-  const type = item.kind === "video" ? "video" : "image";
-  return `${CLOUD}/${type}/upload/f_auto,q_auto,w_${width}/${item.path}`;
-}
-
-/**
- * Lightweight muted loop for in-page playback: 480–720w, eco quality,
- * trimmed, audio stripped (originals are 7–96 MB).
- */
-export function cldVideo(item: MediaItem, width = 540, seconds = 10): string {
-  return `${CLOUD}/video/upload/f_auto:video,q_auto:eco,w_${width},du_${seconds},ac_none/${item.path}`;
+/** The picture's address, as cldSrc gives it (no CDN transforms since Cloudinary went) */
+export function cldUrl(item: MediaItem): string {
+  return cldSrc(item);
 }
 
 /**
- * The whole film with its sound, for the film viewer: the original upload,
- * never muted (the loops above are), 1080 wide when vertical and 1280 when
- * landscape, quality auto (Bosq's full films use the same cut). `seconds`
- * keeps only the film's opening (a film whose later footage may not be
- * shown yet).
+ * A film's source for in-page playback: its /public file. A film with nothing to play (a lost film's still,
+ * or a gone key) gets its flat colour block instead, which every player recognises (isGone) and skips
  */
-export function cldFilm(item: MediaItem, seconds?: number): { src: string; width: number; height: number } {
+export function cldVideo(item: MediaItem, _width = 540, _seconds = 10): string {
+  return hasFilm(item) ? item.path : blockSrc(item.path);
+}
+
+/** The whole film for the film viewer, sized for its frame (cldVideo's source: nothing plays a lost film) */
+export function cldFilm(item: MediaItem, _seconds?: number): { src: string; width: number; height: number } {
   const width = item.ratio < 1 ? 1080 : 1280;
-  const cut = seconds ? `,du_${seconds}` : "";
-  return { src: `${CLOUD}/video/upload/w_${width},q_auto${cut}/${item.path}`, width, height: Math.round(width / item.ratio) };
+  return { src: cldVideo(item), width, height: Math.round(width / item.ratio) };
 }
 
-/** First-frame poster for a video asset (Cloudinary derives a JPG) */
+/**
+ * A film's poster for a plain <img> or <video poster> (next/image callers take cldSrc): a lost film's still
+ * at about `width` through the site's loader, else the flat colour block
+ */
 export function cldPoster(item: MediaItem, width = 800): string {
-  const path = item.path.replace(/\.mp4$/, ".jpg");
-  return `${CLOUD}/video/upload/so_1,f_auto,q_auto,w_${width}/${path}`;
+  return isLocal(item) ? imageLoader({ src: item.path, width }) : blockSrc(item.path);
 }

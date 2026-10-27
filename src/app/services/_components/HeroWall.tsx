@@ -49,7 +49,7 @@
  * still), and no link while another piece is; every film on the page is
  * one set (SERVICE_FILMS).
  */
-import { media } from "@/content/media";
+import { hasFilm, media } from "@/content/media";
 import type { ServiceSlug } from "@/content/types";
 import { LiveStillIsland, RelayIsland } from "@/components/work-slider/RelayIsland";
 import { ChipText, RelayFrame, StaticControl } from "@/components/work-slider/static";
@@ -88,10 +88,10 @@ const suits = (shape: Shape, r: number) => (shape === "tall" ? r <= 1.35 : r >= 
  */
 const CURATED: ServiceSlug[] = ["it-support", "app-development", "saas-explainer-videos", "ai-automation"];
 
-/** The look's own reel or film that plays in place: it keeps its tile (the wall's one video) */
+/** The look's own reel or film that plays in place: it keeps its tile (the wall's one video; a lost film's still never plays) */
 function plays(pic: Pic): boolean {
   if (pic.kind === "film") return Boolean(pic.play);
-  return pic.kind === "media" && media[pic.id].kind === "video";
+  return pic.kind === "media" && hasFilm(media[pic.id]);
 }
 
 /** The feed id of a curated picture, so the relay never shows it beside itself */

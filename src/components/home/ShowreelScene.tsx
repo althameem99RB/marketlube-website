@@ -23,7 +23,7 @@
 import { useCallback, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { gsap, useGSAPAfterPaint, MOTION_OK } from "@/lib/gsap";
-import { media, cldPoster, cldVideo, type MediaKey } from "@/content/media";
+import { media, cldPoster, cldVideo } from "@/content/media";
 import { ReelStack, type Clip } from "@/components/home/extra/ReelStack";
 import { SHOWREEL } from "@/components/home/showreel-films";
 import { filmListLink, type FilmItem } from "@/components/film/film-link";
@@ -32,13 +32,13 @@ import { cn } from "@/lib/cn";
 
 const FILMS = SHOWREEL;
 
-/** Sharper cut than the default eco loop: q:good, capped (never upscaled) */
-const sharp = (id: MediaKey, w: number) =>
-  cldVideo(media[id], w, 12).replace("q_auto:eco", "q_auto:good").replace(`w_${w}`, `c_limit,w_${w}`);
-
+/**
+ * Each film's file and its poster. A lost film (media.ts filmStill: all three since Cloudinary went) gets a
+ * flat block for its source, which ReelStack never plays (isGone), so it rests on its still
+ */
 const CLIPS: Clip[] = FILMS.map((f) => ({
-  src: sharp(f.id, 960),
-  srcLg: sharp(f.id, 1600),
+  src: cldVideo(media[f.id], 960, 12),
+  srcLg: cldVideo(media[f.id], 1600, 12),
   poster: cldPoster(media[f.id], 1280),
   alt: media[f.id].alt,
 }));

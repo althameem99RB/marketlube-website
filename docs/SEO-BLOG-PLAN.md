@@ -238,6 +238,14 @@ Founder, 7 Oct 2026: rank both co-founders as consultants, with evidence-based p
 
 B3 runs on Wed 14 Oct, between CP2 and CP1, under its new title; its row stays in Wave 1 above. The dates assume the consultant pages deploy on Fri 9 Oct 2026 (R); if R moves, every post moves with it, in the same order. `scripts/reslot-posts.mjs` reads one-letter row IDs only, so it skips the CP rows: set these dates by hand (CONTENT-AUTHORING §9).
 
+### The AI-first release (27 Oct 2026)
+
+Founder, 27 Oct 2026: "post these ai videos to our website, also, based on ai video production, make sure you can plan ai first agency for uae companies, ai video production agency, ai video production in kerala, etc keywords". He chose the AI video pillar upgrade plus `/ai-first-agency` and this post, with no city pages.
+
+| # | Slug | Title (≤60) | Target query | Links to | First-party element | Need from you |
+|---|---|---|---|---|---|---|
+| AF1 · published 27 Oct | `ai-video-production-process` | AI Video Production Process: How We Made 3 Tagus Films | ai video production process · how ai videos are made · ai video workflow · ai ad film process (the hire intent stays on the AI video page) | AI video page (in the first 150 words), `/ai-videos`, `/ai-first-agency`, C26, the video production page, the Tagus Global brand study, contact | Our own job, step by step: the three Tagus Global films, the recast for a Saudi market, the logo checks, the 3-ply and 5-ply layer counts the models got wrong (two frames from the reel), the checks before delivery, the credits the packing reel used | none: no client figure is used |
+
 ## D. First-party data track (the link-earning assets)
 
 | Study | What | When |

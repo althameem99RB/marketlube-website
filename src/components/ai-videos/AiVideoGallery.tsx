@@ -13,10 +13,15 @@
  * server HTML and still a direct child of the grid, so the justified rows
  * from md up (where the row is display: none) don't change. The filter
  * opens the row when it narrows the list.
+ *
+ * A client campaign (`campaign` on its films, e.g. Tagus Global's three)
+ * shows first, as its own justified row with a short heading: any mix of
+ * formats fills one row, so the grid below keeps its curated rows. The
+ * filter and the phone fold work on the grid's films only.
  */
 import { Fragment } from "react";
 import { Disclosure } from "@/components/ui/Disclosure";
-import { aiVideoCategoriesIn, sortAiVideos, type AiVideo } from "@/content/ai-videos";
+import { aiVideoCampaigns, aiVideoCategoriesIn, sortAiVideos, type AiVideo, type AiVideoCampaign } from "@/content/ai-videos";
 import { AiVideoFilter } from "./AiVideoFilter";
 import { AiVideoPlayer } from "./AiVideoPlayer";
 import { AiVideoTile } from "./AiVideoTile";
@@ -29,7 +34,11 @@ const GRID_ID = "ai-video-grid";
 const PHONE_SHOWN = 4;
 
 export function AiVideoGallery({ videos, samplesOnly }: { videos: AiVideo[]; samplesOnly: boolean }) {
-  const list = sortAiVideos(videos);
+  const all = sortAiVideos(videos);
+  const campaigns = (Object.keys(aiVideoCampaigns) as AiVideoCampaign[])
+    .map((key) => ({ key, films: all.filter((v) => v.campaign === key) }))
+    .filter((c) => c.films.length > 0);
+  const list = all.filter((v) => !v.campaign);
   const categories = aiVideoCategoriesIn(list);
   const foldAt = list.length >= PHONE_SHOWN + 3 ? PHONE_SHOWN : -1;
 
@@ -45,6 +54,18 @@ export function AiVideoGallery({ videos, samplesOnly }: { videos: AiVideo[]; sam
             : "Every film here was made with AI and finished by our team. Previews play muted and short; open any film to watch it in full, with sound."}
         </p>
       </div>
+
+      {campaigns.map(({ key, films }) => (
+        <div key={key} className="mt-8 lg:mt-10">
+          <h3 className="text-h4 text-fg">{aiVideoCampaigns[key].title}</h3>
+          <p className="mt-2 max-w-[62ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-3">{aiVideoCampaigns[key].lead}</p>
+          <AiVideoPlayer id={`ai-campaign-${key}`} className={`${s.campaign} mt-5 lg:mt-6`}>
+            {films.map((v, i) => (
+              <AiVideoTile key={v.id} v={v} set="ai-videos" index={i} />
+            ))}
+          </AiVideoPlayer>
+        </div>
+      ))}
 
       {list.length === 0 ? (
         <p className="mt-8 text-lead text-fg-2">Our first AI films go up here soon.</p>

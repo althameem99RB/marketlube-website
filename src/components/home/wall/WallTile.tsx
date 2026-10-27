@@ -18,6 +18,7 @@ import { preload } from "react-dom";
 import Link from "next/link";
 import type { WallCard, WallPiece, WallWord } from "@/content/wall";
 import { reelSources } from "./cld";
+import { isGone } from "@/lib/gone-media";
 import { faceImg, shapeWidth } from "./face";
 import type { WallBox } from "./layout";
 import { WallReel } from "./WallReel";
@@ -149,19 +150,19 @@ function MediaFace({ piece, w, eager, lead, live }: { piece: WallPiece; w: numbe
   const img = faceImg(piece, w, eager ? "eager" : "lazy");
   // laptops: the first card's picture starts from the page's head (a media-scoped preload, so a
   // phone never fetches it early). Server render only: by the time the page runs, it is loading.
-  if (lead && typeof window === "undefined") preload(img.src, { as: "image", imageSrcSet: img.srcSet, imageSizes: img.sizes, media: LEAD_MEDIA });
+  if (lead && typeof window === "undefined" && !img.src.startsWith("data:")) preload(img.src, { as: "image", imageSrcSet: img.srcSet, imageSizes: img.sizes, media: LEAD_MEDIA });
   return (
     <>
       {/* a film rests on its first frame (the reel takes this picture's own file as its poster) */}
       {/* eslint-disable-next-line @next/next/no-img-element -- getImageProps: next/image's files, one srcset entry per file (face.ts) */}
       <img
         {...img}
-        alt={piece.alt}
+        alt={img.src.startsWith("data:") ? "" : piece.alt}
         draggable={false}
         className={styles.img}
         style={piece.f ? { objectPosition: piece.f } : undefined}
       />
-      {piece.v && <WallReel sources={reelSources(piece.v)} ratio={piece.r} label={piece.alt} live={live} />}
+      {piece.v && !isGone(piece.v) && <WallReel sources={reelSources(piece.v)} ratio={piece.r} label={piece.alt} live={live} />}
     </>
   );
 }

@@ -15,8 +15,8 @@
  * WHAT IT SAMPLES
  *   Every slide of the work library (src/lib/work-slides.ts library(), review mode), every picture of a
  *   real project (cover and gallery), every case study's cover and every brand study's cover page. The
- *   picture is the one a tile shows: Cloudinary at w_640 through the site's loader, local files from
- *   public/ resized to 640 px wide. Per edge: the outer 1% of rows or columns (2 at least).
+ *   picture is the one a tile shows: local files from public/ resized to 640 px wide (Cloudinary went on
+ *   17 Oct 2026; its old entries are dropped). Per edge: the outer 1% of rows or columns (2 at least).
  *
  * RUN (after adding work; under two minutes)
  *   node scripts/agent-tools/mat-colors.mjs           samples pictures with no entry, and local files that changed
@@ -93,9 +93,13 @@ const { caseStudies } = await import(pathToFileURL(SRC + "content/case-studies.t
 const { brandStudies, coverOf } = await import(pathToFileURL(SRC + "content/brand-studies.ts").href);
 const { default: imageLoader } = await import(pathToFileURL(SRC + "lib/image-loader.ts").href);
 
-/** A film's first frame, as the tiles draw it (project-meta posterSrc) */
-const poster = (p) => `https://res.cloudinary.com/dihhxzfq3/video/upload/so_1/${p.replace(/\.mp4$/, ".jpg")}`;
-const mediaSrc = (key) => (media[key].kind === "video" ? poster(media[key].path) : cldSrc(media[key]));
+/**
+ * A picture as the tiles draw it: its /public file, a lost film's still among them (project-meta posterSrc), or
+ * the colour block of a key that went with Cloudinary
+ */
+const mediaSrc = (key) => cldSrc(media[key]);
+/** The dead cloud's files (src/lib/gone-media.ts): their old entries are dropped, nothing draws them again */
+const GONE = "https://res.cloudinary.com/dihhxzfq3/";
 
 const srcs = new Map(); // src → where it comes from (for the log)
 const add = (src, from) => {
@@ -211,6 +215,8 @@ await Promise.all(
   }),
 );
 
+for (const k of Object.keys(mats)) if (k.startsWith(GONE) && !srcs.has(k)) delete mats[k];
+for (const k of Object.keys(files)) if (k.startsWith(GONE) && !srcs.has(k)) delete files[k];
 const sorted = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
 const out = {
   about:

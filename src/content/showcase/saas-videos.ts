@@ -1,5 +1,5 @@
 /**
- * SaaS explainer videos: the ten short motion videos Marketlube made for
+ * SaaS explainer videos: the 13 short motion videos Marketlube made for
  * Xale CRM (built by the team behind Marketlube; made by Xale Private
  * Limited), the portfolio of /services/saas-explainer-videos (founder,
  * 4 Oct 2026). One list feeds that page's showcase (#videos) and its
@@ -27,6 +27,14 @@
  * the same frame for VideoObject thumbnailUrl, <id>.en.vtt the captions,
  * and full/<id>.mp4 the whole film with sound at 720 × 900 (the film
  * viewer's copy and VideoObject contentUrl). Lengths measured with ffprobe.
+ *
+ * The three films for colleges, upskilling academies and schools (founder,
+ * 18 Oct 2026, from docs/drafts/Xale_11 to Xale_13) are 4:3 landscape: an
+ * 8-second muted 720 × 540 preview starting on the poster frame (the opening
+ * question, as the other posters are hook lines), a 1440 × 1080 poster and
+ * the whole film at 960 × 720 with sound. Same rules: designed motion
+ * graphics from Xale's screens, demo data, no face; captions from the
+ * voice-over (Parakeet, checked against the words on screen).
  */
 import type { CaseReel } from "@/content/case-studies";
 
@@ -37,6 +45,9 @@ import type { CaseReel } from "@/content/case-studies";
  * change this one constant before it ships.
  */
 export const GO_LIVE = "2026-10-05";
+
+/** The same, for the three films for colleges, academies and schools: their deploy day (change it if they ship later) */
+export const SEGMENTS_GO_LIVE = "2026-10-18";
 
 /** Who the films were made for: first in the film viewer's line ("Xale CRM · AI feature demo · 0:33") */
 export const SAAS_VIDEO_CLIENT = "Xale CRM";
@@ -55,6 +66,9 @@ export interface SaasVideo extends CaseReel {
 const PREVIEW = { width: 544, height: 680 } as const;
 /** The whole film's pixel size (720 on the short side, as every film the viewer plays) */
 const FULL = { width: 720, height: 900 } as const;
+/** The 4:3 films' preview and whole film (720 on the short side too); their posters are 1440 × 1080 */
+const PREVIEW_WIDE = { width: 720, height: 540 } as const;
+const FULL_WIDE = { width: 960, height: 720 } as const;
 
 const DIR = "/saas-videos";
 const BY = "A SaaS explainer video by Marketlube for Xale CRM.";
@@ -67,20 +81,30 @@ function film(
   seconds: number,
   kind: string,
   rest: Pick<SaasVideo, "title" | "caption" | "alt" | "description">,
+  opts: { wide?: boolean; uploadDate?: string } = {},
 ): SaasVideo {
   return {
     id,
     src: `${DIR}/${id}.mp4`,
     poster: `${DIR}/${id}.webp`,
     thumb: `${DIR}/${id}.jpg`,
-    ...PREVIEW,
+    ...(opts.wide ? PREVIEW_WIDE : PREVIEW),
     meta: `${kind} · ${clock(seconds)}`,
-    full: { src: `${DIR}/full/${id}.mp4`, seconds, ...FULL, uploadDate: GO_LIVE, captions: `${DIR}/${id}.en.vtt` },
+    full: {
+      src: `${DIR}/full/${id}.mp4`,
+      seconds,
+      ...(opts.wide ? FULL_WIDE : FULL),
+      uploadDate: opts.uploadDate ?? GO_LIVE,
+      captions: `${DIR}/${id}.en.vtt`,
+    },
     ...rest,
   };
 }
 
-/** Display order: an AI film first, the hook ads and feature explainers mixed, the positioning film and the tour last */
+/**
+ * Display order: an AI film first, the hook ads and feature explainers mixed, the positioning film and the tour,
+ * then the three 4:3 films for colleges, academies and schools (their own row on wide screens)
+ */
 export const saasVideos: SaasVideo[] = [
   film("xale-call-audit-ai", 32.6, "AI feature demo", {
     title: "Call reports, then just ask Xale AI",
@@ -144,7 +168,46 @@ export const saasVideos: SaasVideo[] = [
     description:
       "A one-minute tour of Xale CRM, recorded on the app with demo data: dashboard, follow-ups, the leads pipeline, role follow-ups, the WhatsApp inbox, automations, call analytics, team performance and reports. A product tour by Marketlube for Xale CRM.",
   }),
+  film(
+    "xale-college-admissions",
+    42.433,
+    "Explainer for colleges",
+    {
+      title: "One student, every course",
+      caption: "A college with dozens of courses: every course a student picks becomes its own application, with documents and campuses tracked.",
+      alt: "“Running admissions for a college with dozens of courses?” on a white background",
+      description: `Xale CRM for colleges: each course a student applies for becomes its own application with its own stage, counsellors, admissions and finance work the same lead with their own access, required documents are tracked at every stage, and branch-wise views show where every campus stands. ${BY}`,
+    },
+    { wide: true, uploadDate: SEGMENTS_GO_LIVE },
+  ),
+  film(
+    "xale-upskilling-academies",
+    42.567,
+    "Explainer for academies",
+    {
+      title: "Fuller batches, less chasing",
+      caption: "Meta leads tagged and assigned, demo attendees followed up, Xale AI calling in Malayalam or English, and what every admission cost.",
+      alt: "“Your ads bring in hundreds of leads. So why are batches half empty?” on a white background",
+      description: `Xale CRM for upskilling academies: Meta leads land tagged by campaign and assigned, demo classes and webinars get their own pipeline, courses run in batches as seats fill, Xale AI calls new leads in Malayalam or English, WhatsApp follow-ups go out on their own, and campaign reports show what every admission cost. ${BY}`,
+    },
+    { wide: true, uploadDate: SEGMENTS_GO_LIVE },
+  ),
+  film(
+    "xale-schools-admissions",
+    40.533,
+    "Explainer for schools",
+    {
+      title: "Every enquiry answered",
+      caption: "Admission season at a school: enquiries from every channel assigned, follow-ups on one screen, calls recorded, admissions live.",
+      alt: "“Hundreds of parents are calling. Who's calling them back?” on a white background",
+      description: `Xale CRM for schools in admission season: enquiries from WhatsApp, calls, walk-ins and the website land in one place, assigned to the right branch and counsellor, with follow-ups on one screen, recorded calls, and admissions by branch, counsellor and source, live. ${BY}`,
+    },
+    { wide: true, uploadDate: SEGMENTS_GO_LIVE },
+  ),
 ];
+
+/** A 4:3 film (its own row of three on wide screens) */
+export const isWideFilm = (v: SaasVideo) => v.width > v.height;
 
 /** One film by id (the build fails on an unknown id) */
 export function saasVideo(id: string): SaasVideo {

@@ -15,7 +15,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Media } from "@/components/ui/Media";
 import { SiteScroll } from "@/components/work-slider/SiteScroll";
-import { cldSrc, media } from "@/content/media";
+import { cldSrc, isGoneItem, media } from "@/content/media";
 import type { RealStore, StoreShot } from "@/content/showcase/ecommerce";
 import type { ClientSite } from "@/lib/work-slides";
 import { cn } from "@/lib/cn";
@@ -131,7 +131,7 @@ export function StoreStage({
           {item.kind === "image" ? (
             <Image
               src={cldSrc(item)}
-              alt={decorative ? "" : item.alt}
+              alt={decorative || isGoneItem(item) ? "" : item.alt}
               fill
               sizes={sizes[2]}
               className="object-cover"

@@ -89,7 +89,8 @@ export const reading: {
       fallbacks: ["jewellery-wedding-season-marketing"],
     },
     "ai-video-production": {
-      picks: ["ai-video-ads-vs-shoot", "short-form-video-formats-gulf", "corporate-video-ideas-kerala-businesses", "ramadan-marketing-strategy"],
+      // 27 Oct 2026: the Tagus process post (AF1) second, after the AI-or-shoot guide
+      picks: ["ai-video-ads-vs-shoot", "ai-video-production-process", "short-form-video-formats-gulf", "corporate-video-ideas-kerala-businesses"],
       fallbacks: ["indian-brands-launch-uae"],
     },
     // wave 3 (plan §6.4 item 6): the redesign checklist and the maintenance guide join the cost guide; W7 and

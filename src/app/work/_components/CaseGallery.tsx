@@ -17,7 +17,7 @@
  */
 import type { CSSProperties } from "react";
 import type { Art as ArtValue, MockVariant } from "@/content/types";
-import { cldVideo, media } from "@/content/media";
+import { cldVideo, hasFilm, isGoneItem, media } from "@/content/media";
 import { Media } from "@/components/ui/Media";
 import { MockArt } from "@/components/art/MockArt";
 import { ReelPlayer } from "@/app/work/_components/Reel";
@@ -172,13 +172,16 @@ function Frame({
   const vw = Math.max(Math.round(share * 96), 30);
   const sizes = `(min-width: 1400px) ${Math.round(share * 1360)}px, (min-width: 768px) ${vw}vw, ${span === "full" ? 100 : 50}vw`;
   const caption = item
-    ? item.alt
+    ? isGoneItem(item)
+      ? undefined
+      : item.alt
     : `${title}: concept ${art.type === "mock" ? MOCK_LABEL[art.variant] : "visual"}${concept ? ", illustrative" : ""}`;
 
   return (
     <figure className={cn("min-w-0 md:basis-0 md:[flex-grow:var(--r)]", PHONE_SPAN[span])} style={{ "--r": r } as CSSProperties}>
       <div className="group/g relative overflow-hidden rounded-[4px] bg-[#11141c]" style={{ aspectRatio: r }}>
-        {item?.kind === "video" && art.type === "media" ? (
+        {/* a film with nothing to play (a lost film's still, media.ts filmStill) draws through <Media> as a picture */}
+        {item && hasFilm(item) && art.type === "media" ? (
           <ReelPlayer src={cldVideo(item, 720, 12)} poster={posterSrc(item)} alt={item.alt} sizes={sizes} film={mediaFilm(art.key)} />
         ) : art.type === "media" ? (
           <div className="absolute inset-0 transition-transform duration-hover-move ease-hover group-hover/g:scale-[1.02]">
@@ -188,7 +191,7 @@ function Frame({
           <MockArt art={art} sizes={sizes} />
         )}
       </div>
-      <figcaption className="mt-2.5 max-w-[60ch] text-[0.8125rem] leading-snug text-fg-3">{caption}</figcaption>
+      {caption && <figcaption className="mt-2.5 max-w-[60ch] text-[0.8125rem] leading-snug text-fg-3">{caption}</figcaption>}
     </figure>
   );
 }

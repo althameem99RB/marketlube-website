@@ -376,7 +376,9 @@ export const locations: Location[] = [
       {
         question: "Why work with a Kerala agency instead of a Dubai agency?",
         answer:
-          "Three practical reasons: one team handles strategy, creative, video, web and ads without hand-offs; our retainers reflect Kerala costs rather than Dubai overheads; and we understand the Indian and Malayali customers who make up a large share of UAE buyers. What we don't offer is a local office. If daily face-to-face meetings matter most to you, we'll say so honestly.",
+          "Three practical reasons: one team handles strategy, creative, video, web and ads without hand-offs; our retainers reflect Kerala costs rather than Dubai overheads; and we understand the Indian and Malayali customers who make up a large share of UAE buyers. What we don't offer is a local office. If daily face-to-face meetings matter most to you, we'll say so honestly. For AI work, from AI films to agents and CRMs, see our AI-first agency page.",
+        // founder, 27 Oct 2026: the AI-first agency page's inbound links
+        link: { text: "our AI-first agency page", href: "/ai-first-agency" },
       },
       {
         question: "Do you handle Arabic design?",

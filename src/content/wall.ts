@@ -30,7 +30,7 @@
 import { library, orderSlides, sameClient, captureFor, siteLabel, today, fnv, CRAFT_LABEL, type WorkSlide } from "@/lib/work-slides";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import { isCaseStudyLinkable } from "@/components/case-studies/linkable";
-import { media, type MediaKey } from "@/content/media";
+import { hasFilm, media, type MediaKey } from "@/content/media";
 import { aiVideos } from "@/content/ai-videos";
 import { packSrc } from "@/components/work-slider/pack";
 import { CLASS_ASPECT, CLASS_JITTER, classOf, wallHeight } from "@/components/home/wall/layout";
@@ -71,7 +71,7 @@ export interface WallPiece {
   d: number;
   /** CSS object-position */
   f?: string;
-  /** a moving piece: a Cloudinary path ("v…/x.mp4": sized loops) or a file ("/ai-videos/x.mp4") */
+  /** a moving piece: its file in /public ("/ai-videos/x.mp4"), played as it is */
   v?: string;
   /** a site we built: its living capture (tall image), scrolled while the tile is hovered */
   l?: { s: string; w: number; h: number; bg: string };
@@ -371,7 +371,8 @@ function pool(day: string): Item[] {
     const [t, c] = labelOf(s);
     const item = s.mediaKey ? media[s.mediaKey] : undefined;
     const film = films.get(s.id);
-    const v = item?.kind === "video" ? item.path : film?.src;
+    // a film that plays: its file (a lost film's still, media.ts filmStill, is a picture with no reel)
+    const v = item && hasFilm(item) ? item.path : film?.src;
     // the living capture: a still the case study pairs with one, or a project's home page
     const stillLive = live.get(s.src)?.live;
     const project = s.href.startsWith("/work/") ? s.href.slice(6) : undefined;
@@ -391,7 +392,7 @@ function pool(day: string): Item[] {
       href: s.href,
       d: (s.mediaKey && DIM[s.mediaKey]) || CRAFT_DIM[s.craft],
       ...(s.focus && s.focus !== "50% 50%" ? { f: s.focus } : {}),
-      ...(v ? { v: v.startsWith("https://res.cloudinary.com/") ? v.replace(/^.*\/upload\//, "") : v } : {}),
+      ...(v ? { v } : {}),
       ...(capture && !v ? { l: liveOf(capture, s.ratio) } : {}),
     };
     const fresh = studyDate(s.client);

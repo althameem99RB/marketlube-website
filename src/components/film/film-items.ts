@@ -10,7 +10,7 @@
  * Server components only: it reads the content modules.
  */
 import { aiVideoCategories, aiVideos, FILM_SIZE, isLiveAiVideo, type AiVideo } from "@/content/ai-videos";
-import { cldFilm, cldPoster, media, type MediaKey } from "@/content/media";
+import { cldFilm, cldPoster, hasFilm, media, type MediaKey } from "@/content/media";
 import type { CaseReel } from "@/content/case-studies";
 import type { Film } from "@/content/films";
 import { SAAS_VIDEO_CLIENT, type SaasVideo } from "@/content/showcase/saas-videos";
@@ -73,11 +73,15 @@ const MEDIA_FILMS: Partial<Record<MediaKey, { title: string; line: string; sound
 /** "reelSkymarkAustria" → "reel-skymark-austria" */
 const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
-/** One of our Cloudinary films, whole and with its sound (undefined for an image or an unnamed film) */
+/**
+ * One of our own films, whole and with its sound (undefined for an image, an unnamed film or a film whose file
+ * is lost: its file went with Cloudinary, src/lib/gone-media.ts, and a still stands in its place, media.ts
+ * filmStill; nothing offers to play it)
+ */
 export function mediaFilm(key: MediaKey): FilmItem | undefined {
   const item = media[key];
   const name = MEDIA_FILMS[key];
-  if (item.kind !== "video" || !name) return undefined;
+  if (!hasFilm(item) || !name) return undefined;
   const f = cldFilm(item, name.cut);
   return {
     id: kebab(key),

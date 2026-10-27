@@ -26,7 +26,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { ServiceSlug } from "@/content/types";
 import type { ClientSite } from "@/lib/work-slides";
-import { media, cldSrc, type MediaKey } from "@/content/media";
+import { media, cldSrc, isGoneItem, type MediaKey } from "@/content/media";
 import { InViewVideo } from "@/components/ui/InViewVideo";
 import { RelayCell } from "@/components/work-slider/RelayCell";
 import { SiteScrollSequence } from "@/components/work-slider/SiteScrollSequence";
@@ -209,7 +209,7 @@ export function ServiceVisual({ slug, sizes, feed }: { slug: ServiceSlug; sizes:
       const item = media[look.media];
       return (
         <span className={s.zoom}>
-          <Image src={cldSrc(item)} alt={item.alt} fill sizes={sizes} style={{ objectPosition: look.position }} />
+          <Image src={cldSrc(item)} alt={isGoneItem(item) ? "" : item.alt} fill sizes={sizes} style={{ objectPosition: look.position }} />
         </span>
       );
     }
