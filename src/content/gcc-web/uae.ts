@@ -60,7 +60,7 @@ const page: GccWebPage = {
     {
       title: "What the e-commerce law makes a shop show",
       body:
-        "Federal Decree-Law No. 14 of 2023 covers selling through websites, apps and social media, including orders taken on Instagram, TikTok and WhatsApp. The site must show your licence, address and contact details, and set out terms, prices, delivery fees and any payment charge before the customer pays; a charge not disclosed cannot be added later. Every order needs a detailed invoice, there must be a complaints channel with tracking, and customers can opt out of marketing. Since 28 November 2025 a first breach usually brings a warning and 15 days to fix it, and later ones fines of between AED 500 and AED 100,000.",
+        "Federal Decree-Law No. 14 of 2023 covers selling through websites, apps and social media, including orders taken on Instagram, TikTok and WhatsApp. Your licence, address and contact details must be publicly available, and terms, prices, delivery fees and any payment charge must be set out before the customer pays; a charge not disclosed cannot be added later. Every order needs a detailed invoice, there must be a complaints channel with tracking, and customers can opt out of marketing. Since 28 November 2025 a first breach usually brings a warning and 15 days to fix it, and later ones fines of between AED 500 and AED 100,000.",
       source: {
         name: "BDO Legal, E-commerce in the UAE (Decree-Law No. 14 of 2023)",
         url: "https://www.bdolegal.ae/en-gb/insights/e-commerce-in-the-uae-understanding-the-impact-of-trading-by-modern-technological-means-law",

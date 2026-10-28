@@ -106,7 +106,7 @@ export const CONSTRUCTION_PRICE_POSTS = [
   "construction-software-cost-gcc",
 ];
 
-/** The posts whose "our price" lines the price check reads (IT plan §17.11, item 2): B11, N3, W9, A2, IT1 to IT3, G8 to G10 (growth plan, 27 Oct 2026), and the dental posts */
+/** The posts whose "our price" lines the price check reads (IT plan §17.11, item 2): B11, N3, W9, A2, IT1 to IT3, G8 to G10 (growth plan, 27 Oct 2026), the wave 2 posts that print our prices (28 Oct 2026), and the dental posts */
 export const PRICE_POSTS = [
   "custom-software-development-cost-india",
   "ai-automation-cost-india",
@@ -118,6 +118,18 @@ export const PRICE_POSTS = [
   "nextjs-vs-wordpress-kerala-business",
   "ai-website-builder-vs-agency",
   "website-development-quotation",
+  "website-design-cost-dubai",
+  "saudi-ecommerce-law",
+  "uae-ecommerce-law",
+  "payment-gateway-uae-saudi-kuwait",
+  "ae-domain-registration",
+  "salla-vs-shopify",
+  "how-to-choose-web-design-company-dubai",
+  "car-rental-website-features",
+  "school-website-requirements-uae",
+  "ugc-public-self-disclosure-guidelines",
+  "coaching-centre-guidelines-2024",
+  "website-for-construction-companies",
   ...DENTAL_PRICE_POSTS,
   ...PETS_PRICE_POSTS,
   ...CONSTRUCTION_PRICE_POSTS,

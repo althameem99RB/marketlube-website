@@ -2,7 +2,7 @@
 title: "Website Development Cost in India and Kerala (2026)"
 description: "Website development cost in India and Kerala for 2026: WordPress, Shopify and custom Next.js compared line by line, with our own prices. Plan your budget."
 date: "2026-09-29"
-updated: "2026-10-27" # the quote checklist moved to G10 (website-development-quotation); this H2 now points there
+updated: "2026-10-28" # the Gulf line now quotes our price list and links the Dubai cost guide (wave 2); the quote checklist moved to G10 on 27 Oct
 # 12 Oct 2026 (Xale platform release): the hidden cost of lost enquiries names and links the platform a site's enquiries can land in (a link sentence: no date change, CONTENT-AUTHORING §6)
 category: "websites-and-ecommerce"
 tags: ["pricing", "web-development", "kerala", "wordpress", "shopify", "nextjs"]
@@ -135,7 +135,7 @@ A good quote names the pages and templates, who writes the copy, the CMS, the SE
 
 If you sell products online, the build becomes a store, and conversion depends on product pages, delivery costs, cash on delivery and checkout steps. Our [e-commerce development](/services/ecommerce-development) work starts from that buying journey rather than from a theme.
 
-If you serve customers in the UAE, Saudi Arabia or Qatar, plan for an Arabic version from the start. Right-to-left layouts, Arabic typography and translated copy add design and development time, and a second currency affects pricing and checkout. For Gulf clients, most business websites fall between AED 8,000 and AED 30,000 depending on scope.
+If you serve customers in the UAE, Saudi Arabia or Qatar, plan for an Arabic version from the start. Right-to-left layouts, Arabic typography and translated copy add design and development time, and a second currency affects pricing and checkout. For Gulf clients, our business websites start from AED 8,000 before VAT, and our [Dubai website cost guide](/blog/website-design-cost-dubai) sets that against two Dubai agencies' published ranges and the UAE rules that move the price.
 
 ## Frequently asked questions
 
