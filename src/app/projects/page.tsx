@@ -14,7 +14,7 @@ import { CTABand } from "@/components/sections/CTABand";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { conceptBuilds, livePath, MARKET_IN, MARKET_NAMES, type ConceptMarket } from "@/content/concept-builds";
+import { article, conceptBuilds, livePath, MARKET_IN, MARKET_NAMES, type ConceptMarket } from "@/content/concept-builds";
 import { getGccWebPage } from "@/content/gcc-web";
 import { buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 
@@ -22,7 +22,7 @@ const PATH = "/projects";
 /* SEO-KEYWORDS §1.1 row for /projects, verbatim */
 const TITLE = "Website Concept Builds for Gulf and Kerala Businesses";
 const DESCRIPTION =
-  "Twelve live concept websites for fictional car rental, education and construction brands in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and Kerala.";
+  "Live concept websites for fictional brands, from car rental to clinics, in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and Kerala. Open any on a phone.";
 
 // noindex while there is nothing to show (it joins the sitemap with its first build: src/lib/indexable.ts)
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, absoluteTitle: true, noindex: conceptBuilds.length === 0 });
@@ -39,7 +39,6 @@ function marketPage(path: string | undefined, market: ConceptMarket): { href: st
 
 export default function ProjectsPage() {
   const groups = ORDER.map((m) => ({ market: m, items: conceptBuilds.filter((c) => c.market === m) })).filter((g) => g.items.length);
-  const industries = [...new Set(conceptBuilds.map((c) => c.industry.toLowerCase()))];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -53,7 +52,7 @@ export default function ProjectsPage() {
     hasPart: conceptBuilds.map((c) => ({
       "@type": "CreativeWork",
       "@id": `${SITE_URL}/projects/${c.slug}#work`,
-      name: `${c.brand}: a ${c.kind} concept for ${c.city}`,
+      name: `${c.brand}: ${article(c.kind)} ${c.kind} concept for ${c.city}`,
       genre: "Concept website",
       url: `${SITE_URL}/projects/${c.slug}`,
       creator: { "@id": ORG_ID },
@@ -73,8 +72,8 @@ export default function ProjectsPage() {
           <>
             <p>
               {conceptBuilds.length ? `${conceptBuilds.length} complete, working homepages` : "Complete, working homepages"} we
-              designed and built for {industries.length ? industries.join(", ").replace(/, ([^,]*)$/, " and $1") : "car rental, education and construction"}{" "}
-              firms across the Gulf and Kerala. Open any of them live, on a desktop or a phone.
+              designed and built for fictional brands across the Gulf and Kerala: car rental firms, colleges and schools,
+              contractors, restaurants, clinics, resorts, shops and more. Open any of them live, on a desktop or a phone.
             </p>
             <p className="mt-4 text-[0.9375rem] text-fg-3">
               These are concept builds: the brands are fictional, made up to show the work, and none of them is a client.
@@ -124,7 +123,7 @@ export default function ProjectsPage() {
                           width={c.shots.cover.width}
                           height={c.shots.cover.height}
                           sizes="(min-width: 1280px) 22vw, (min-width: 768px) 45vw, 92vw"
-                          alt={`The ${c.brand} homepage, a ${c.kind} concept for ${c.city} (concept build by Marketlube; a fictional brand)`}
+                          alt={`The ${c.brand} homepage, ${article(c.kind)} ${c.kind} concept for ${c.city} (concept build by Marketlube; a fictional brand)`}
                           className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
                         />
                       </div>

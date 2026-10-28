@@ -110,8 +110,8 @@
   },
   "mobileTop": {
    "src": "/concept-builds/school-website-abu-dhabi/mobile-top.webp",
-   "width": 780,
-   "height": 1688
+   "width": 390,
+   "height": 844
   }
  },
  "builders-website-calicut": {
@@ -133,8 +133,8 @@
   },
   "mobileTop": {
    "src": "/concept-builds/builders-website-calicut/mobile-top.webp",
-   "width": 780,
-   "height": 1688
+   "width": 390,
+   "height": 844
   }
  },
  "car-rental-website-dubai": {
@@ -156,8 +156,8 @@
   },
   "mobileTop": {
    "src": "/concept-builds/car-rental-website-dubai/mobile-top.webp",
-   "width": 780,
-   "height": 1688
+   "width": 390,
+   "height": 844
   }
  },
  "car-rental-website-kuwait": {
@@ -179,8 +179,8 @@
   },
   "mobileTop": {
    "src": "/concept-builds/car-rental-website-kuwait/mobile-top.webp",
-   "width": 780,
-   "height": 1688
+   "width": 390,
+   "height": 844
   }
  },
  "college-website-kochi": {
@@ -202,8 +202,8 @@
   },
   "mobileTop": {
    "src": "/concept-builds/college-website-kochi/mobile-top.webp",
-   "width": 780,
-   "height": 1688
+   "width": 390,
+   "height": 844
   }
  },
  "college-website-dubai": {
@@ -225,8 +225,8 @@
   },
   "mobileTop": {
    "src": "/concept-builds/college-website-dubai/mobile-top.webp",
-   "width": 780,
-   "height": 1688
+   "width": 390,
+   "height": 844
   }
  },
  "coaching-academy-website-calicut": {
@@ -248,8 +248,8 @@
   },
   "mobileTop": {
    "src": "/concept-builds/coaching-academy-website-calicut/mobile-top.webp",
-   "width": 780,
-   "height": 1688
+   "width": 390,
+   "height": 844
   }
  },
  "car-rental-website-riyadh": {
@@ -273,6 +273,236 @@
    "src": "/concept-builds/car-rental-website-riyadh/mobile-top.webp",
    "width": 780,
    "height": 1688
+  }
+ },
+ "restaurant-website-dubai": {
+  "cover": {
+   "src": "/concept-builds/restaurant-website-dubai/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/restaurant-website-dubai/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/restaurant-website-dubai/desktop.webp",
+   "width": 1440,
+   "height": 12918
+  },
+  "mobile": {
+   "src": "/concept-builds/restaurant-website-dubai/mobile.webp",
+   "width": 390,
+   "height": 16298
+  },
+  "mobileTop": {
+   "src": "/concept-builds/restaurant-website-dubai/mobile-top.webp",
+   "width": 390,
+   "height": 844
+  }
+ },
+ "real-estate-website-dubai": {
+  "cover": {
+   "src": "/concept-builds/real-estate-website-dubai/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/real-estate-website-dubai/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/real-estate-website-dubai/desktop.jpg",
+   "width": 1440,
+   "height": 18000
+  },
+  "mobile": {
+   "src": "/concept-builds/real-estate-website-dubai/mobile.jpg",
+   "width": 390,
+   "height": 25142
+  },
+  "mobileTop": {
+   "src": "/concept-builds/real-estate-website-dubai/mobile-top.webp",
+   "width": 390,
+   "height": 844
+  }
+ },
+ "abaya-store-website-riyadh": {
+  "cover": {
+   "src": "/concept-builds/abaya-store-website-riyadh/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/abaya-store-website-riyadh/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/abaya-store-website-riyadh/desktop.webp",
+   "width": 1440,
+   "height": 15867
+  },
+  "mobile": {
+   "src": "/concept-builds/abaya-store-website-riyadh/mobile.jpg",
+   "width": 390,
+   "height": 25189
+  },
+  "mobileTop": {
+   "src": "/concept-builds/abaya-store-website-riyadh/mobile-top.webp",
+   "width": 390,
+   "height": 844
+  }
+ },
+ "law-firm-website-doha": {
+  "cover": {
+   "src": "/concept-builds/law-firm-website-doha/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/law-firm-website-doha/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/law-firm-website-doha/desktop.webp",
+   "width": 1440,
+   "height": 16259
+  },
+  "mobile": {
+   "src": "/concept-builds/law-firm-website-doha/mobile.jpg",
+   "width": 390,
+   "height": 21116
+  },
+  "mobileTop": {
+   "src": "/concept-builds/law-firm-website-doha/mobile-top.webp",
+   "width": 390,
+   "height": 844
+  }
+ },
+ "gym-website-kuwait": {
+  "cover": {
+   "src": "/concept-builds/gym-website-kuwait/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/gym-website-kuwait/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/gym-website-kuwait/desktop.webp",
+   "width": 1440,
+   "height": 13690
+  },
+  "mobile": {
+   "src": "/concept-builds/gym-website-kuwait/mobile.jpg",
+   "width": 390,
+   "height": 17638
+  },
+  "mobileTop": {
+   "src": "/concept-builds/gym-website-kuwait/mobile-top.webp",
+   "width": 390,
+   "height": 844
+  }
+ },
+ "jewellery-website-bahrain": {
+  "cover": {
+   "src": "/concept-builds/jewellery-website-bahrain/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/jewellery-website-bahrain/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/jewellery-website-bahrain/desktop.webp",
+   "width": 1440,
+   "height": 13133
+  },
+  "mobile": {
+   "src": "/concept-builds/jewellery-website-bahrain/mobile.webp",
+   "width": 390,
+   "height": 16222
+  },
+  "mobileTop": {
+   "src": "/concept-builds/jewellery-website-bahrain/mobile-top.webp",
+   "width": 390,
+   "height": 844
+  }
+ },
+ "resort-website-salalah": {
+  "cover": {
+   "src": "/concept-builds/resort-website-salalah/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/resort-website-salalah/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/resort-website-salalah/desktop.webp",
+   "width": 1440,
+   "height": 15521
+  },
+  "mobile": {
+   "src": "/concept-builds/resort-website-salalah/mobile.jpg",
+   "width": 390,
+   "height": 18474
+  },
+  "mobileTop": {
+   "src": "/concept-builds/resort-website-salalah/mobile-top.webp",
+   "width": 390,
+   "height": 844
+  }
+ },
+ "clinic-website-kochi": {
+  "cover": {
+   "src": "/concept-builds/clinic-website-kochi/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/clinic-website-kochi/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/clinic-website-kochi/desktop.webp",
+   "width": 1440,
+   "height": 15601
+  },
+  "mobile": {
+   "src": "/concept-builds/clinic-website-kochi/mobile.webp",
+   "width": 390,
+   "height": 16042
+  },
+  "mobileTop": {
+   "src": "/concept-builds/clinic-website-kochi/mobile-top.webp",
+   "width": 390,
+   "height": 844
+  }
+ },
+ "travel-agency-website-kerala": {
+  "cover": {
+   "src": "/concept-builds/travel-agency-website-kerala/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/travel-agency-website-kerala/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/travel-agency-website-kerala/desktop.jpg",
+   "width": 1440,
+   "height": 17527
+  },
+  "mobile": {
+   "src": "/concept-builds/travel-agency-website-kerala/mobile.jpg",
+   "width": 390,
+   "height": 24942
+  },
+  "mobileTop": {
+   "src": "/concept-builds/travel-agency-website-kerala/mobile-top.webp",
+   "width": 390,
+   "height": 844
+  }
+ },
+ "ayurveda-centre-website-kerala": {
+  "cover": {
+   "src": "/concept-builds/ayurveda-centre-website-kerala/cover.webp",
+   "width": 1440,
+   "height": 900
+  },
+  "coverJpg": "/concept-builds/ayurveda-centre-website-kerala/cover.jpg",
+  "desktop": {
+   "src": "/concept-builds/ayurveda-centre-website-kerala/desktop.jpg",
+   "width": 1440,
+   "height": 17926
+  },
+  "mobile": {
+   "src": "/concept-builds/ayurveda-centre-website-kerala/mobile.jpg",
+   "width": 390,
+   "height": 24155
+  },
+  "mobileTop": {
+   "src": "/concept-builds/ayurveda-centre-website-kerala/mobile-top.webp",
+   "width": 390,
+   "height": 844
   }
  }
 }

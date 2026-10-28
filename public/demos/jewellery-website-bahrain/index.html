@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en" data-concept="jewellery-website-bahrain" data-concept-brand="Dayyin Jewellers">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/demos/_kit/concept.css">
+<script src="/demos/_kit/concept.js"></script>
+<title>Dayyin Jewellers | Gold and pearl jeweller in Manama (concept build by Marketlube)</title>
+<meta name="description" content="A concept build by Marketlube: the website of Dayyin Jewellers, a fictional gold and pearl jeweller in Manama Souq, Bahrain, where every piece prints its karat, weight, making charge and VAT from the day's rate.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121011">
+<link rel="icon" href="/demos/jewellery-website-bahrain/mark.svg" type="image/svg+xml">
+<script>try{if(window.matchMedia("(prefers-reduced-motion: no-preference)").matches)document.documentElement.classList.add("js-motion")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap&text=%D8%A3%D8%A7%D8%AF%D8%B2%D9%83%D9%85%D9%86%D9%88%D9%8A%D9%8F%D9%91">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/demos/jewellery-website-bahrain/img/hero-640.avif 640w, /demos/jewellery-website-bahrain/img/hero-1024.avif 1024w, /demos/jewellery-website-bahrain/img/hero-1600.avif 1600w, /demos/jewellery-website-bahrain/img/hero-1856.avif 1856w" imagesizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 84vw">
+<link rel="stylesheet" href="/demos/_vendor/lenis.css">
+<link rel="stylesheet" href="/demos/jewellery-website-bahrain/styles.css">
+<script defer src="/demos/_vendor/gsap.min.js"></script>
+<script defer src="/demos/_vendor/ScrollTrigger.min.js"></script>
+<script defer src="/demos/_vendor/SplitText.min.js"></script>
+<script defer src="/demos/_vendor/lenis.min.js"></script>
+<script defer src="/demos/jewellery-website-bahrain/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="top">
+  <div class="hdr__in wrap">
+    <a class="logo" href="#top" aria-label="Dayyin Jewellers, back to top">
+      <svg class="logo__mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#121011"/><circle cx="32" cy="21" r="7.5" fill="#B7826B"/><path d="M13 33h38a19 19 0 0 1-38 0z" fill="#B7826B"/><rect x="13" y="38.5" width="38" height="2.5" fill="#121011"/><rect x="13" y="44.5" width="38" height="2.5" fill="#121011"/></svg>
+      <span class="logo__en">Dayyin</span>
+      <span class="logo__ar" lang="ar" dir="rtl">ديّين</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#rate">Today's rate</a></li>
+        <li><a href="#pieces">Pieces</a></li>
+        <li><a href="#bridal">Bridal</a></li>
+        <li><a href="#pearls">Pearls</a></li>
+        <li><a href="#exchange">Exchange</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--velvet hdr__cta" href="#visit">Book a visit</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__label">Menu</span><span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+  <a class="strip" href="#rate"><span class="wrap strip__in"><span>21K today: <b class="num" data-rate="21">BHD 42.400</b> per gram.</span> <span class="strip__note">Sample rate, set <span data-set-short>28 Oct 2026, 09:30</span>.</span></span></a>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <ol class="menu__list">
+        <li><a href="#rate">Today's rate</a></li>
+        <li><a href="#pieces">Pieces</a></li>
+        <li><a href="#bridal">Bridal</a></li>
+        <li><a href="#pearls">Pearls</a></li>
+        <li><a href="#exchange">Exchange</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ol>
+    </nav>
+    <div class="menu__foot">
+      <p>21K today: <b class="num" data-rate="21">BHD 42.400</b> per gram. Sample rate.</p>
+      <a class="btn btn--velvet" href="#visit">Book a visit</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero -->
+<section class="hero blk blk--velvet" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero__head">
+      <div>
+        <p class="eyebrow" data-hero>Gold and pearls, Manama Souq</p>
+        <h1 class="hero__title" id="hero-title">Gold and pearls, weighed <em>in front <span class="nw">of you.</span></em></h1>
+      </div>
+      <dl class="hero__facts" data-hero>
+        <div><dt>21K per gram</dt><dd class="num" data-rate="21">BHD 42.400</dd></div>
+        <div><dt>Sample rate set</dt><dd class="num" data-set-short>28 Oct 2026, 09:30</dd></div>
+        <div><dt>VAT</dt><dd class="num">10%, on its own line</dd></div>
+      </dl>
+    </div>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="lede" data-hero>Every piece in our showroom carries its karat, its weight in grams and its making charge on separate lines, with VAT added before you reach the counter. No asking, no rounding.</p>
+        <div class="btns" data-hero>
+          <a class="btn btn--rose" href="#rate">See today's rate</a>
+          <a class="btn btn--line" href="#visit">Book a showroom visit</a>
+        </div>
+        <p class="hero__note" data-hero>Prices follow the sample rate below. On a live site they update when the rate is set each morning.</p>
+      </div>
+      <div class="hero__piece">
+        <figure class="frame frame--oyster hero__photo">
+          <div class="frame__img" data-hero-img>
+            <picture>
+              <source type="image/avif" srcset="/demos/jewellery-website-bahrain/img/hero-640.avif 640w, /demos/jewellery-website-bahrain/img/hero-1024.avif 1024w, /demos/jewellery-website-bahrain/img/hero-1600.avif 1600w, /demos/jewellery-website-bahrain/img/hero-1856.avif 1856w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 84vw">
+              <img src="/demos/jewellery-website-bahrain/img/hero-1024.webp" srcset="/demos/jewellery-website-bahrain/img/hero-640.webp 640w, /demos/jewellery-website-bahrain/img/hero-1024.webp 1024w, /demos/jewellery-website-bahrain/img/hero-1600.webp 1600w, /demos/jewellery-website-bahrain/img/hero-1856.webp 1856w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 84vw" width="1856" height="2304" alt="A wide yellow gold bangle with hand-engraved flowers and fine dotted borders, standing on black velvet in soft window light." fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <figcaption><span class="code">DY-2104</span> Shamsa bangle, 21K, hand-chased</figcaption>
+        </figure>
+
+        <article class="slip" data-piece="DY-2104" data-name="Shamsa bangle" data-k="21" data-mk="4.5" aria-labelledby="slip-2104">
+          <header class="slip__head">
+            <p class="slip__code num">DY-2104</p>
+            <h2 class="slip__name" id="slip-2104">Shamsa bangle</h2>
+          </header>
+          <div class="slip__opts">
+            <fieldset class="chips chips--sm">
+              <legend>Karat</legend>
+              <label><input type="radio" name="k-2104" value="21" checked><span>21K</span></label>
+              <label><input type="radio" name="k-2104" value="22"><span>22K</span></label>
+            </fieldset>
+            <label class="field field--sm"><span>Bangle size</span>
+              <select data-w>
+                <option value="23.10">2.4, small (23.10 g)</option>
+                <option value="24.80" selected>2.6, medium (24.80 g)</option>
+                <option value="26.60">2.8, large (26.60 g)</option>
+              </select>
+            </label>
+          </div>
+          <dl class="slip__rows">
+            <div><dt>Karat</dt><dd data-f="k">21K</dd></div>
+            <div><dt>Weight</dt><dd data-f="w">24.80 g</dd></div>
+            <div><dt>Gold value at today's rate</dt><dd data-f="gold">BHD 1,051.520</dd></div>
+            <div><dt>Making charge <small data-f="mkr">(BHD 4.500 per g)</small></dt><dd data-f="mk">BHD 111.600</dd></div>
+            <div class="slip__sub"><dt>Subtotal</dt><dd data-f="sub">BHD 1,163.120</dd></div>
+            <div><dt>VAT 10%</dt><dd data-f="vat">BHD 116.312</dd></div>
+            <div class="slip__total"><dt>Total</dt><dd data-f="total">BHD 1,279.432</dd></div>
+          </dl>
+          <p class="slip__rate">Rate set <span data-set-short>28 Oct 2026, 09:30</span>. Sample rate. <span class="slip__ppg">All in: <b data-f="ppg">BHD 51.590</b> per gram.</span></p>
+          <p class="sr-only" aria-live="polite" data-live></p>
+          <div class="slip__acts">
+            <button class="btn btn--sm btn--ink" type="button" data-compare aria-pressed="false">Add to compare</button>
+            <a class="lnk" href="https://wa.me/97300000000?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20piece%20DY-2104">Ask about DY-2104 on WhatsApp</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Today's rate -->
+<section class="rate blk blk--bone" id="rate" aria-labelledby="rate-title">
+  <div class="wrap rate__grid">
+    <div class="rate__table">
+      <p class="eyebrow" data-r>Set each morning, printed with the time</p>
+      <h2 class="h2" id="rate-title" data-split>Today's rate, per gram</h2>
+      <p class="badge" data-r>Sample rate for this demo. Not live market data.</p>
+      <table class="rates" data-r>
+        <caption class="sr-only">Selling rate per gram of gold, by karat, in Bahraini dinars</caption>
+        <thead><tr><th scope="col">Karat</th><th scope="col">Purity</th><th scope="col">Selling rate per gram</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">24K</th><td class="num">999</td><td class="rates__fig"><span class="cur">BHD</span> <span class="num" data-rate-fig="24">48.200</span></td></tr>
+          <tr><th scope="row">22K</th><td class="num">916</td><td class="rates__fig"><span class="cur">BHD</span> <span class="num" data-rate-fig="22">44.300</span></td></tr>
+          <tr><th scope="row">21K</th><td class="num">875</td><td class="rates__fig"><span class="cur">BHD</span> <span class="num" data-rate-fig="21">42.400</span></td></tr>
+          <tr><th scope="row">18K</th><td class="num">750</td><td class="rates__fig"><span class="cur">BHD</span> <span class="num" data-rate-fig="18">36.300</span></td></tr>
+        </tbody>
+      </table>
+      <p class="rate__set" data-r>Set on <b data-set-long>Wednesday 28 October 2026 at 09:30</b> Bahrain time. We set the rate once each morning from the international gold price, converted to dinars, and it holds until we close. If the market moves sharply in the day, we reprint it here and in the shop with the new time.</p>
+      <p class="small" data-r>Rates and prices in Bahraini dinars (BHD). 1 dinar = 1,000 fils.</p>
+    </div>
+
+    <div class="calc" data-r>
+      <h3 class="h3" id="calc-title">Work out a piece before you come in.</h3>
+      <p class="calc__intro">Pick the karat, enter the weight from any tag or receipt, and the making charge per gram. The slip below prints the rest.</p>
+      <form class="calc__form" id="calc" aria-labelledby="calc-title" novalidate>
+        <fieldset class="chips">
+          <legend>Karat</legend>
+          <label><input type="radio" name="calc-k" value="24"><span>24K</span></label>
+          <label><input type="radio" name="calc-k" value="22"><span>22K</span></label>
+          <label><input type="radio" name="calc-k" value="21" checked><span>21K</span></label>
+          <label><input type="radio" name="calc-k" value="18"><span>18K</span></label>
+        </fieldset>
+        <div class="calc__inputs">
+          <label class="field"><span>Weight in grams</span><input id="calc-w" type="text" inputmode="decimal" value="10.00" autocomplete="off" aria-describedby="calc-hint"></label>
+          <label class="field"><span>Making charge, BHD per gram</span><input id="calc-mk" type="text" inputmode="decimal" value="4.500" autocomplete="off" aria-describedby="calc-hint"></label>
+        </div>
+        <p class="small" id="calc-hint">Use a full stop for decimals, for example 12.35.</p>
+      </form>
+      <article class="slip slip--calc" data-piece="CALC" data-name="Your piece" data-k="21" data-mk="4.5" aria-label="Your piece, worked out">
+        <dl class="slip__rows">
+          <div><dt>Karat</dt><dd data-f="k">21K</dd></div>
+          <div><dt>Weight</dt><dd data-f="w">10.00 g</dd></div>
+          <div><dt>Gold value at today's rate</dt><dd data-f="gold">BHD 424.000</dd></div>
+          <div><dt>Making charge <small data-f="mkr">(BHD 4.500 per g)</small></dt><dd data-f="mk">BHD 45.000</dd></div>
+          <div class="slip__sub"><dt>Subtotal</dt><dd data-f="sub">BHD 469.000</dd></div>
+          <div><dt>VAT 10%</dt><dd data-f="vat">BHD 46.900</dd></div>
+          <div class="slip__total"><dt>Total</dt><dd data-f="total">BHD 515.900</dd></div>
+        </dl>
+        <p class="slip__rate">Rate set <span data-set-short>28 Oct 2026, 09:30</span>. Sample rate. <span class="slip__ppg">All in: <b data-f="ppg">BHD 51.590</b> per gram.</span></p>
+        <p class="sr-only" aria-live="polite" data-live></p>
+        <div class="slip__acts">
+          <button class="btn btn--sm btn--ink" type="button" data-compare aria-pressed="false">Add to compare</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. How a price is built -->
+<section class="build blk blk--oyster" aria-labelledby="build-title">
+  <div class="wrap">
+    <p class="eyebrow" data-r>How a price is built</p>
+    <h2 class="h2" id="build-title" data-split>Three lines, then the total.</h2>
+    <ol class="build__cols">
+      <li data-r>
+        <span class="build__n" aria-hidden="true">1</span>
+        <h3 class="h3">Gold value.</h3>
+        <p>Weight in grams times today's rate for that karat. A 24.80 g bangle in 21K at BHD 42.400 is BHD 1,051.520.</p>
+      </li>
+      <li data-r>
+        <span class="build__n" aria-hidden="true">2</span>
+        <h3 class="h3">Making charge.</h3>
+        <p>The work: casting, chasing, setting, polishing. We print it per gram and as a total, on its own line, so you can compare it with any shop in the souk.</p>
+      </li>
+      <li data-r>
+        <span class="build__n" aria-hidden="true">3</span>
+        <h3 class="h3">VAT.</h3>
+        <p>Bahrain's standard VAT rate is 10%, from 1 January 2022. The slips on this page show it on the gold and the making charge together. Gold, jewellery, loose pearls and investment bars each follow the National Bureau for Revenue's rules, and your receipt shows exactly which lines were taxed.</p>
+      </li>
+    </ol>
+    <p class="source" data-r>VAT rate: National Bureau for Revenue, nbr.gov.bh. The sample slips are worked examples, not tax advice.</p>
+  </div>
+</section>
+
+<!-- Pieces: the signature interaction -->
+<section class="pieces blk blk--velvet" id="pieces" aria-labelledby="pieces-title">
+  <div class="wrap">
+    <div class="pieces__head">
+      <div>
+        <p class="eyebrow" data-r>On the velvet this week</p>
+        <h2 class="h2" id="pieces-title" data-split>Pieces, with the sums showing.</h2>
+      </div>
+      <p class="pieces__lede" data-r>Change the karat or the size and each slip reworks itself from this morning's rate, line by line. Add up to three pieces to the compare drawer and see what you pay per gram, all in.</p>
+    </div>
+
+    <p class="pieces__swipe" aria-hidden="true">Three pieces. Swipe across.</p>
+    <ul class="pieces__grid" role="list">
+      <li class="pc">
+        <figure class="frame frame--oyster pc__photo">
+          <div class="frame__img" data-img>
+            <img src="/demos/jewellery-website-bahrain/img/band-1024.webp" srcset="/demos/jewellery-website-bahrain/img/band-640.webp 640w, /demos/jewellery-website-bahrain/img/band-1024.webp 1024w, /demos/jewellery-website-bahrain/img/band-1600.webp 1600w" sizes="(min-width: 1100px) 28vw, (min-width: 700px) 44vw, 88vw" width="1856" height="2304" alt="Two plain polished gold wedding bands, one wide and one slim, resting together on grey linen by a window." loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <article class="slip" data-piece="DY-1307" data-name="Rafeef court bands, pair" data-k="22" data-mk="3.2" aria-labelledby="slip-1307">
+          <header class="slip__head">
+            <p class="slip__code num">DY-1307</p>
+            <h3 class="slip__name" id="slip-1307">Rafeef court bands, pair</h3>
+          </header>
+          <div class="slip__opts">
+            <fieldset class="chips chips--sm">
+              <legend>Karat</legend>
+              <label><input type="radio" name="k-1307" value="18"><span>18K</span></label>
+              <label><input type="radio" name="k-1307" value="21"><span>21K</span></label>
+              <label><input type="radio" name="k-1307" value="22" checked><span>22K</span></label>
+            </fieldset>
+            <label class="field field--sm"><span>Ring sizes, hers and his</span>
+              <select data-w>
+                <option value="9.60">J and Q (9.60 g)</option>
+                <option value="10.20" selected>L and S (10.20 g)</option>
+                <option value="10.80">N and U (10.80 g)</option>
+              </select>
+            </label>
+          </div>
+          <dl class="slip__rows">
+            <div><dt>Karat</dt><dd data-f="k">22K</dd></div>
+            <div><dt>Weight</dt><dd data-f="w">10.20 g</dd></div>
+            <div><dt>Gold value at today's rate</dt><dd data-f="gold">BHD 451.860</dd></div>
+            <div><dt>Making charge <small data-f="mkr">(BHD 3.200 per g)</small></dt><dd data-f="mk">BHD 32.640</dd></div>
+            <div class="slip__sub"><dt>Subtotal</dt><dd data-f="sub">BHD 484.500</dd></div>
+            <div><dt>VAT 10%</dt><dd data-f="vat">BHD 48.450</dd></div>
+            <div class="slip__total"><dt>Total</dt><dd data-f="total">BHD 532.950</dd></div>
+          </dl>
+          <p class="slip__rate">Rate set <span data-set-short>28 Oct 2026, 09:30</span>. Sample rate. <span class="slip__ppg">All in: <b data-f="ppg">BHD 52.250</b> per gram.</span></p>
+          <p class="sr-only" aria-live="polite" data-live></p>
+          <div class="slip__acts">
+            <button class="btn btn--sm btn--ink" type="button" data-compare aria-pressed="false">Add to compare</button>
+            <a class="lnk" href="https://wa.me/97300000000?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20piece%20DY-1307">Ask on WhatsApp</a>
+          </div>
+        </article>
+      </li>
+
+      <li class="pc">
+        <figure class="frame frame--oyster pc__photo">
+          <div class="frame__img" data-img>
+            <img src="/demos/jewellery-website-bahrain/img/pendant-1024.webp" srcset="/demos/jewellery-website-bahrain/img/pendant-640.webp 640w, /demos/jewellery-website-bahrain/img/pendant-1024.webp 1024w, /demos/jewellery-website-bahrain/img/pendant-1600.webp 1600w" sizes="(min-width: 1100px) 28vw, (min-width: 700px) 44vw, 88vw" width="1856" height="2304" alt="A round gold pendant chased with a sunburst and a dotted border, on a fine gold chain curving across black velvet." loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <article class="slip" data-piece="DY-1522" data-name="Shams disc pendant and chain" data-k="21" data-mk="5" aria-labelledby="slip-1522">
+          <header class="slip__head">
+            <p class="slip__code num">DY-1522</p>
+            <h3 class="slip__name" id="slip-1522">Shams disc pendant and chain</h3>
+          </header>
+          <div class="slip__opts">
+            <fieldset class="chips chips--sm">
+              <legend>Karat</legend>
+              <label><input type="radio" name="k-1522" value="21" checked><span>21K</span></label>
+              <label><input type="radio" name="k-1522" value="22"><span>22K</span></label>
+            </fieldset>
+            <label class="field field--sm"><span>Chain length</span>
+              <select data-w>
+                <option value="8.60">40 cm (8.60 g)</option>
+                <option value="9.30" selected>45 cm (9.30 g)</option>
+                <option value="10.00">50 cm (10.00 g)</option>
+              </select>
+            </label>
+          </div>
+          <dl class="slip__rows">
+            <div><dt>Karat</dt><dd data-f="k">21K</dd></div>
+            <div><dt>Weight</dt><dd data-f="w">9.30 g</dd></div>
+            <div><dt>Gold value at today's rate</dt><dd data-f="gold">BHD 394.320</dd></div>
+            <div><dt>Making charge <small data-f="mkr">(BHD 5.000 per g)</small></dt><dd data-f="mk">BHD 46.500</dd></div>
+            <div class="slip__sub"><dt>Subtotal</dt><dd data-f="sub">BHD 440.820</dd></div>
+            <div><dt>VAT 10%</dt><dd data-f="vat">BHD 44.082</dd></div>
+            <div class="slip__total"><dt>Total</dt><dd data-f="total">BHD 484.902</dd></div>
+          </dl>
+          <p class="slip__rate">Rate set <span data-set-short>28 Oct 2026, 09:30</span>. Sample rate. <span class="slip__ppg">All in: <b data-f="ppg">BHD 52.140</b> per gram.</span></p>
+          <p class="sr-only" aria-live="polite" data-live></p>
+          <div class="slip__acts">
+            <button class="btn btn--sm btn--ink" type="button" data-compare aria-pressed="false">Add to compare</button>
+            <a class="lnk" href="https://wa.me/97300000000?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20piece%20DY-1522">Ask on WhatsApp</a>
+          </div>
+        </article>
+      </li>
+
+      <li class="pc">
+        <figure class="frame frame--oyster pc__photo">
+          <div class="frame__img" data-img>
+            <img src="/demos/jewellery-website-bahrain/img/bracelet-1024.webp" srcset="/demos/jewellery-website-bahrain/img/bracelet-640.webp 640w, /demos/jewellery-website-bahrain/img/bracelet-1024.webp 1024w, /demos/jewellery-website-bahrain/img/bracelet-1600.webp 1600w" sizes="(min-width: 1100px) 28vw, (min-width: 700px) 44vw, 88vw" width="1856" height="2304" alt="A gold bracelet of small square links with a dotted, granulated surface, laid in an open loop over folded grey linen." loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <article class="slip" data-piece="DY-1611" data-name="Habbat link bracelet" data-k="21" data-mk="4.8" aria-labelledby="slip-1611">
+          <header class="slip__head">
+            <p class="slip__code num">DY-1611</p>
+            <h3 class="slip__name" id="slip-1611">Habbat link bracelet</h3>
+          </header>
+          <div class="slip__opts">
+            <fieldset class="chips chips--sm">
+              <legend>Karat</legend>
+              <label><input type="radio" name="k-1611" value="21" checked><span>21K</span></label>
+              <label><input type="radio" name="k-1611" value="22"><span>22K</span></label>
+            </fieldset>
+            <label class="field field--sm"><span>Wrist size</span>
+              <select data-w>
+                <option value="18.40">16 cm (18.40 g)</option>
+                <option value="19.50" selected>17 cm (19.50 g)</option>
+                <option value="20.60">18 cm (20.60 g)</option>
+              </select>
+            </label>
+          </div>
+          <dl class="slip__rows">
+            <div><dt>Karat</dt><dd data-f="k">21K</dd></div>
+            <div><dt>Weight</dt><dd data-f="w">19.50 g</dd></div>
+            <div><dt>Gold value at today's rate</dt><dd data-f="gold">BHD 826.800</dd></div>
+            <div><dt>Making charge <small data-f="mkr">(BHD 4.800 per g)</small></dt><dd data-f="mk">BHD 93.600</dd></div>
+            <div class="slip__sub"><dt>Subtotal</dt><dd data-f="sub">BHD 920.400</dd></div>
+            <div><dt>VAT 10%</dt><dd data-f="vat">BHD 92.040</dd></div>
+            <div class="slip__total"><dt>Total</dt><dd data-f="total">BHD 1,012.440</dd></div>
+          </dl>
+          <p class="slip__rate">Rate set <span data-set-short>28 Oct 2026, 09:30</span>. Sample rate. <span class="slip__ppg">All in: <b data-f="ppg">BHD 51.920</b> per gram.</span></p>
+          <p class="sr-only" aria-live="polite" data-live></p>
+          <div class="slip__acts">
+            <button class="btn btn--sm btn--ink" type="button" data-compare aria-pressed="false">Add to compare</button>
+            <a class="lnk" href="https://wa.me/97300000000?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20piece%20DY-1611">Ask on WhatsApp</a>
+          </div>
+        </article>
+      </li>
+    </ul>
+    <p class="pieces__foot" data-r>Weights are the shop's own scale readings for each size. Larger or smaller sizes are made to order and weighed with you on collection.</p>
+  </div>
+</section>
+
+<!-- 4. Bridal -->
+<section class="bridal blk blk--lapis" id="bridal" aria-labelledby="bridal-title">
+  <div class="wrap bridal__grid">
+    <div class="bridal__copy">
+      <p class="eyebrow" data-r>For the wedding and the dazza</p>
+      <h2 class="h2" id="bridal-title" data-split>Bridal sets, priced piece by piece.</h2>
+      <p class="lede" data-r>A full set is a big decision, usually made by three generations at once. We lay every piece of the set on the velvet, weigh each one separately and give you a receipt per piece, so the family can take the collar and earrings and leave the ring, or the other way round.</p>
+      <ul class="practice" role="list">
+        <li data-r><b>Rate lock.</b> Pay 20% and we fix that morning's rate on the set for 30 days.</li>
+        <li data-r><b>Private room.</b> Bridal appointments are in a separate room with seating for eight, Saturday to Thursday.</li>
+        <li data-r><b>Dazza planning.</b> Tell us the budget in dinars and the pieces you need, and we prepare two or three sets at different weights to compare.</li>
+      </ul>
+      <a class="btn btn--bone" href="#visit" data-purpose="bridal" data-r>Book a bridal appointment</a>
+    </div>
+    <div class="bridal__piece">
+      <figure class="frame frame--velvet">
+        <div class="frame__img" data-img>
+          <img src="/demos/jewellery-website-bahrain/img/bridal-1024.webp" srcset="/demos/jewellery-website-bahrain/img/bridal-640.webp 640w, /demos/jewellery-website-bahrain/img/bridal-1024.webp 1024w, /demos/jewellery-website-bahrain/img/bridal-1600.webp 1600w, /demos/jewellery-website-bahrain/img/bridal-1760.webp 1760w" sizes="(min-width: 1100px) 26vw, (min-width: 700px) 44vw, 84vw" width="1760" height="2185" alt="A gold bridal collar of hammered square plaques with gold drops and tiny pearls, laid on blue velvet with matching drop earrings and a ring." loading="lazy" decoding="async">
+        </div>
+        <figcaption><span class="code">DY-2211</span> Ghalya bridal collar set</figcaption>
+      </figure>
+      <article class="slip" data-piece="DY-2211" data-name="Ghalya bridal collar set" data-k="22" data-mk="6.8" aria-labelledby="slip-2211">
+        <header class="slip__head">
+          <p class="slip__code num">DY-2211</p>
+          <h3 class="slip__name" id="slip-2211">Ghalya bridal collar set</h3>
+        </header>
+        <fieldset class="slip__parts">
+          <legend>Pieces in the set</legend>
+          <label><input type="checkbox" data-part value="68.10" checked><span>Collar <b class="num">68.10 g</b></span></label>
+          <label><input type="checkbox" data-part value="12.90" checked><span>Drop earrings <b class="num">12.90 g</b></span></label>
+          <label><input type="checkbox" data-part value="5.40" checked><span>Ring <b class="num">5.40 g</b></span></label>
+        </fieldset>
+        <dl class="slip__rows">
+          <div><dt>Karat</dt><dd data-f="k">22K</dd></div>
+          <div><dt>Weight</dt><dd data-f="w">86.40 g</dd></div>
+          <div><dt>Gold value at today's rate</dt><dd data-f="gold">BHD 3,827.520</dd></div>
+          <div><dt>Making charge <small data-f="mkr">(BHD 6.800 per g)</small></dt><dd data-f="mk">BHD 587.520</dd></div>
+          <div class="slip__sub"><dt>Subtotal</dt><dd data-f="sub">BHD 4,415.040</dd></div>
+          <div><dt>VAT 10%</dt><dd data-f="vat">BHD 441.504</dd></div>
+          <div class="slip__total"><dt>Total</dt><dd data-f="total">BHD 4,856.544</dd></div>
+        </dl>
+        <p class="slip__rate">Rate set <span data-set-short>28 Oct 2026, 09:30</span>. Sample rate. <span class="slip__ppg">All in: <b data-f="ppg">BHD 56.210</b> per gram.</span></p>
+        <p class="sr-only" aria-live="polite" data-live></p>
+        <div class="slip__acts">
+          <button class="btn btn--sm btn--ink" type="button" data-compare aria-pressed="false">Add to compare</button>
+          <a class="lnk" href="https://wa.me/97300000000?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20piece%20DY-2211">Ask on WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Pearls -->
+<section class="pearls blk blk--bone" id="pearls" aria-labelledby="pearls-title">
+  <div class="wrap">
+    <div class="pearls__top">
+      <div class="pearls__copy">
+        <p class="eyebrow" data-r>Pearls</p>
+        <h2 class="h2" id="pearls-title" data-split>Natural and cultured, said plainly.</h2>
+        <p class="lede" data-r>Bahrain's pearl banks were fished for centuries, and pearls are still at the heart of the souk. Both kinds are real pearls made by an oyster. The difference is how they started.</p>
+      </div>
+      <figure class="frame frame--oyster pearls__photo">
+        <div class="frame__img" data-img>
+          <img src="/demos/jewellery-website-bahrain/img/pearls-1024.webp" srcset="/demos/jewellery-website-bahrain/img/pearls-640.webp 640w, /demos/jewellery-website-bahrain/img/pearls-1024.webp 1024w, /demos/jewellery-website-bahrain/img/pearls-1600.webp 1600w, /demos/jewellery-website-bahrain/img/pearls-2048.webp 2048w" sizes="(min-width: 1100px) 38vw, 88vw" width="2048" height="2048" alt="A small group of loose cream pearls with rosy tones on grey linen, beside an opened oyster shell holding one pearl." loading="lazy" decoding="async">
+        </div>
+      </figure>
+    </div>
+
+    <div class="pearls__table" data-r>
+      <table class="cmp">
+        <caption class="sr-only">Natural and cultured pearls compared</caption>
+        <thead><tr><td></td><th scope="col">Natural pearl</th><th scope="col">Cultured pearl</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">How it starts</th><td>An irritant enters the oyster by chance and the oyster coats it in nacre over years.</td><td>A person places a bead or tissue in the oyster, which then coats it in nacre.</td></tr>
+          <tr><th scope="row">Shape</th><td>Often slightly irregular; perfectly round ones are rare.</td><td>Can be very round and even, since the bead sets the shape.</td></tr>
+          <tr><th scope="row">How to tell</th><td>Not reliably by eye. Telling them apart needs laboratory X-ray examination.</td><td>The same: a laboratory test, not a look or a bite.</td></tr>
+          <tr><th scope="row">Price</th><td>Higher, set pearl by pearl.</td><td>Lower, often priced by the strand or the pair.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pearls__bottom">
+      <div class="pearls__practice" data-r>
+        <h3 class="h3">Our practice.</h3>
+        <p>We label every pearl piece as natural or cultured as we bought it, and we say which on the receipt. We do not issue certificates on this site. If you want an independent report, take any pearl from us to a gem laboratory of your choice before you decide, and we will hold the piece for you for 7 days.</p>
+      </div>
+      <article class="slip" data-piece="DY-1803" data-name="Pearl drop earrings" data-k="18" data-mk="5.2" data-extra="145" aria-labelledby="slip-1803">
+        <header class="slip__head">
+          <p class="slip__code num">DY-1803</p>
+          <h3 class="slip__name" id="slip-1803">Pearl drop earrings</h3>
+        </header>
+        <dl class="slip__rows">
+          <div><dt>Karat</dt><dd data-f="k">18K</dd></div>
+          <div><dt>Weight</dt><dd data-f="w">6.20 g</dd></div>
+          <div><dt>Gold value at today's rate</dt><dd data-f="gold">BHD 225.060</dd></div>
+          <div><dt>Making charge <small data-f="mkr">(BHD 5.200 per g)</small></dt><dd data-f="mk">BHD 32.240</dd></div>
+          <div><dt>Pearls, cultured, priced as a pair</dt><dd data-f="extra">BHD 145.000</dd></div>
+          <div class="slip__sub"><dt>Subtotal</dt><dd data-f="sub">BHD 402.300</dd></div>
+          <div><dt>VAT 10%</dt><dd data-f="vat">BHD 40.230</dd></div>
+          <div class="slip__total"><dt>Total</dt><dd data-f="total">BHD 442.530</dd></div>
+        </dl>
+        <p class="slip__rate">Rate set <span data-set-short>28 Oct 2026, 09:30</span>. Sample rate. <span class="slip__ppg">All in: <b data-f="ppg">BHD 71.376</b> per gram of gold.</span></p>
+        <input type="hidden" data-w value="6.20">
+        <div class="slip__acts">
+          <button class="btn btn--sm btn--ink" type="button" data-compare aria-pressed="false">Add to compare</button>
+          <a class="lnk" href="https://wa.me/97300000000?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20piece%20DY-1803">Ask on WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Exchange -->
+<section class="exchange blk blk--velvet" id="exchange" aria-labelledby="exchange-title">
+  <div class="wrap">
+    <p class="eyebrow" data-r>Exchange and buy-back</p>
+    <h2 class="h2 exchange__title" id="exchange-title" data-split>Bring your old gold. We weigh it with you.</h2>
+    <ul class="exchange__cols" role="list">
+      <li data-r><h3 class="h3">Exchange within 7 days.</h3><p>Unworn, with the receipt: exchange for any piece at the original gold value and making charge.</p></li>
+      <li data-r><h3 class="h3">Old gold for new.</h3><p>Any gold, from any shop. We test the karat and weigh it on the counter in front of you, then credit it at that morning's buying rate against a new piece.</p></li>
+      <li data-r><h3 class="h3">Buy-back.</h3><p>Dayyin pieces with the receipt: we buy back at that morning's buying rate for the karat. The making charge and VAT are not refunded, since the work and the tax were real.</p></li>
+    </ul>
+    <p class="exchange__note" data-r>Buying rates are set with the selling rates each morning and printed beside them in the shop. Bring a photo ID for any sale of gold to us.</p>
+  </div>
+</section>
+
+<!-- 7. Custom orders -->
+<section class="custom blk blk--oyster" id="custom" aria-labelledby="custom-title">
+  <div class="wrap custom__grid">
+    <div class="custom__left">
+      <figure class="frame frame--velvet frame--wide">
+        <div class="frame__img" data-img>
+          <img src="/demos/jewellery-website-bahrain/img/bench-1024.webp" srcset="/demos/jewellery-website-bahrain/img/bench-640.webp 640w, /demos/jewellery-website-bahrain/img/bench-1024.webp 1024w, /demos/jewellery-website-bahrain/img/bench-1600.webp 1600w, /demos/jewellery-website-bahrain/img/bench-2400.webp 2400w" sizes="(min-width: 1100px) 46vw, 92vw" width="2400" height="1610" alt="A goldsmith in a grey work shirt files a gold ring against a worn wooden bench pin, with pliers, coiled gold wire and gold filings on a leather apron below." loading="lazy" decoding="async">
+        </div>
+      </figure>
+      <p class="eyebrow" data-r>Custom orders</p>
+      <h2 class="h2" id="custom-title" data-split>Made at our bench, from your sketch.</h2>
+      <p class="lede" data-r>A name pendant, a ring to match your mother's, a bangle widened for a grown wrist. Our goldsmiths work in the workshop behind the showroom.</p>
+      <ol class="steps" role="list">
+        <li data-r><span class="steps__n">1</span><p>Tell us the piece, the karat and a budget.</p></li>
+        <li data-r><span class="steps__n">2</span><p>We draw it and quote the weight range and making charge.</p></li>
+        <li data-r><span class="steps__n">3</span><p>You approve and pay a 30% deposit.</p></li>
+        <li data-r><span class="steps__n">4</span><p>Ready in 10 to 21 days, weighed with you on collection; you pay for the actual weight at the rate on the day you approved.</p></li>
+      </ol>
+    </div>
+    <form class="form custom__form" aria-labelledby="custom-form-title" data-r>
+      <h3 class="h3" id="custom-form-title">Request a custom piece</h3>
+      <div class="form__row form__row--pair">
+        <label class="field"><span>Piece type</span>
+          <select name="piece">
+            <option>Ring</option><option>Bangle</option><option>Pendant</option><option>Earrings</option><option>Set</option><option>Other</option>
+          </select>
+        </label>
+        <label class="field"><span>Karat</span>
+          <select name="karat"><option>18K</option><option selected>21K</option><option>22K</option></select>
+        </label>
+      </div>
+      <label class="field"><span>Budget in BHD</span><input name="budget" type="text" inputmode="decimal" placeholder="For example 600"></label>
+      <label class="field"><span>Describe it</span><textarea name="desc" rows="4" placeholder="A name pendant in Arabic script, about 3 cm wide"></textarea></label>
+      <div class="form__row">
+        <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name"></label>
+        <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="+973 0000 0000"></label>
+      </div>
+      <button class="btn btn--velvet" type="submit">Send the request</button>
+      <p class="small">Or <a class="lnk" href="https://wa.me/97300000000?text=Hello%2C%20here%20is%20a%20sketch%20for%20a%20custom%20piece">send a photo of your sketch on WhatsApp</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- 8. Visit -->
+<section class="visit blk blk--bone" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <div class="visit__head">
+      <p class="eyebrow" data-r>Visit the showroom</p>
+      <h2 class="h2" id="visit-title" data-split>Come to the counter.</h2>
+    </div>
+    <div class="visit__grid">
+      <div class="visit__info">
+        <figure class="frame frame--oyster frame--wide">
+          <div class="frame__img" data-img>
+            <img src="/demos/jewellery-website-bahrain/img/counter-1024.webp" srcset="/demos/jewellery-website-bahrain/img/counter-640.webp 640w, /demos/jewellery-website-bahrain/img/counter-1024.webp 1024w, /demos/jewellery-website-bahrain/img/counter-1600.webp 1600w, /demos/jewellery-website-bahrain/img/counter-2400.webp 2400w" sizes="(min-width: 1100px) 46vw, 92vw" width="2400" height="1610" alt="Across a wooden shop counter, a jeweller in a white thobe slides a thin gold band onto the hand of a woman in a black abaya, with two gold bangles resting on a velvet tray." loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <div class="visit__cols">
+          <div data-r>
+            <h3 class="label">Address</h3>
+            <p>Manama Souq, near Bab Al Bahrain, Manama.</p>
+            <p class="visit__contact"><a class="lnk" href="tel:+97300000000">+973 0000 0000</a><br><a class="lnk" href="mailto:hello@dayyin.example">hello@dayyin.example</a><br><a class="lnk" href="https://wa.me/97300000000?text=Hello%2C%20I%20have%20a%20piece%20code">WhatsApp with a piece code</a></p>
+          </div>
+          <div data-r>
+            <h3 class="label">Hours</h3>
+            <table class="hours">
+              <caption class="sr-only">Opening hours</caption>
+              <tbody>
+                <tr><th scope="row">Saturday to Thursday</th><td class="num">9:30 to 13:00 and 16:30 to 21:30</td></tr>
+                <tr><th scope="row">Friday</th><td class="num">16:30 to 21:30</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="map" data-r>
+            <svg viewBox="0 0 320 150" role="img" aria-labelledby="map-cap">
+              <rect width="320" height="150" fill="#D9D4CC"/>
+              <g fill="none" stroke="#EFE9DF" stroke-linecap="round">
+                <path d="M-10 44 L330 38" stroke-width="12"/>
+                <path d="M152 44 L140 160" stroke-width="8"/>
+                <path d="M60 44 L72 160" stroke-width="5"/>
+                <path d="M282 39 L292 160" stroke-width="5"/>
+                <path d="M146 96 L286 92" stroke-width="5"/>
+                <path d="M68 124 L144 122" stroke-width="4"/>
+                <path d="M205 94 L210 160" stroke-width="3"/>
+              </g>
+              <rect x="141" y="31" width="22" height="22" fill="#121011"/>
+              <circle cx="205" cy="94" r="8" fill="#B7826B"/>
+              <circle cx="205" cy="94" r="13" fill="none" stroke="#8A5843" stroke-width="1"/>
+              <g font-family="Mulish, sans-serif" font-size="11" font-weight="700" fill="#121011">
+                <text x="170" y="24">Bab Al Bahrain</text>
+                <text x="222" y="84">Dayyin</text>
+              </g>
+              <text x="80" y="78" font-family="Mulish, sans-serif" font-size="10" fill="#5C5450">Souq lanes</text>
+            </svg>
+            <figcaption id="map-cap" class="small">A sketch, not to scale: walk in through Bab Al Bahrain, take the first lane on your left, and Dayyin is a few doors along.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <form class="form book" id="book" aria-labelledby="book-title" data-r>
+        <h3 class="h3" id="book-title">Book an appointment</h3>
+        <fieldset class="chips">
+          <legend>What is the visit for?</legend>
+          <label><input type="radio" name="purpose" value="bridal"><span>Bridal set</span></label>
+          <label><input type="radio" name="purpose" value="pearls"><span>Pearls</span></label>
+          <label><input type="radio" name="purpose" value="custom"><span>Custom order</span></label>
+          <label><input type="radio" name="purpose" value="exchange"><span>Exchange or buy-back</span></label>
+          <label><input type="radio" name="purpose" value="looking" checked><span>Just looking</span></label>
+        </fieldset>
+        <label class="field"><span>Date</span><input id="book-date" name="date" type="date"></label>
+        <fieldset class="chips chips--time" id="book-times">
+          <legend>Time <span class="small" id="book-day">Choose a date to see the times.</span></legend>
+          <div class="chips__wrap" id="book-slots"></div>
+        </fieldset>
+        <div class="form__row">
+          <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name"></label>
+          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="+973 0000 0000"></label>
+        </div>
+        <label class="field"><span>Piece code (optional)</span><input id="book-code" name="code" type="text" placeholder="For example DY-2104" autocomplete="off" aria-describedby="book-help"></label>
+        <button class="btn btn--velvet" type="submit">Request the appointment</button>
+        <p class="small" id="book-help">We hold the pieces you name on the velvet for your visit.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section class="faq blk blk--oyster" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <div>
+      <p class="eyebrow" data-r>Questions at the counter</p>
+      <h2 class="h2" id="faq-title" data-split>Before you come in.</h2>
+    </div>
+    <div class="faq__list">
+      <details data-r><summary>Is the rate on this page the rate in the shop?</summary><p>Yes on a live site: the same rate, printed at the same time. In this demo it is a fixed sample.</p></details>
+      <details data-r><summary>Can I see the weight myself?</summary><p>Every piece is weighed on the counter scale, facing you.</p></details>
+      <details data-r><summary>Do you price by the gram or by the piece?</summary><p>Gold by the gram plus a making charge. Pearls by the piece, the pair or the strand.</p></details>
+      <details data-r><summary>Can I pay in instalments?</summary><p>For bridal sets: a 20% deposit locks the rate for 30 days, with the balance by the end of it.</p></details>
+      <details data-r><summary>Do you deliver?</summary><p>Within Bahrain, insured, for orders over BHD 300. Most families prefer to collect.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CTA -->
+<section class="cta blk blk--rose" aria-labelledby="cta-title">
+  <div class="wrap cta__in">
+    <h2 class="h2 cta__title" id="cta-title" data-split>Bring the piece code. We will have it on the velvet.</h2>
+    <div class="btns" data-r>
+      <a class="btn btn--velvet" href="#visit">Book a showroom visit</a>
+      <a class="btn btn--line-dark" href="https://wa.me/97300000000?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20a%20piece">Ask on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 11. Footer -->
+<footer class="ftr blk--velvet">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a class="logo logo--dark" href="#top" aria-label="Dayyin Jewellers, back to top">
+          <svg class="logo__mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#EFE9DF"/><circle cx="32" cy="21" r="7.5" fill="#B7826B"/><path d="M13 33h38a19 19 0 0 1-38 0z" fill="#B7826B"/><rect x="13" y="38.5" width="38" height="2.5" fill="#EFE9DF"/><rect x="13" y="44.5" width="38" height="2.5" fill="#EFE9DF"/></svg>
+          <span class="logo__en">Dayyin</span>
+          <span class="logo__ar" lang="ar" dir="rtl">ديّين</span>
+        </a>
+        <p class="ftr__tag">Weighed in front of you. <span lang="ar" dir="rtl" class="ftr__ar">يُوزن أمامك</span></p>
+        <p class="ftr__meaning">The dayyin was the rope bag a pearl diver wore around his neck. It was opened on deck, in front of everyone.</p>
+      </div>
+      <nav class="ftr__cols" aria-label="Footer">
+        <div>
+          <h2 class="label">Shop</h2>
+          <ul role="list"><li><a href="#rate">Today's rate</a></li><li><a href="#pieces">Pieces</a></li><li><a href="#bridal">Bridal</a></li><li><a href="#pearls">Pearls</a></li></ul>
+        </div>
+        <div>
+          <h2 class="label">Services</h2>
+          <ul role="list"><li><a href="#exchange">Exchange and buy-back</a></li><li><a href="#custom">Custom orders</a></li><li><a href="#visit">Book a visit</a></li></ul>
+        </div>
+        <div>
+          <h2 class="label">Visit</h2>
+          <ul role="list">
+            <li>Manama Souq, near Bab Al Bahrain, Manama</li>
+            <li>Saturday to Thursday: 9:30 to 13:00 and 16:30 to 21:30</li>
+            <li>Friday: 16:30 to 21:30</li>
+            <li><a href="tel:+97300000000">+973 0000 0000</a></li>
+            <li><a href="mailto:hello@dayyin.example">hello@dayyin.example</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="ftr__base">
+      <p class="ftr__slot"><span class="label">Trade registration</span> listed here on a live site.</p>
+      <p class="ftr__rate">All prices use a sample rate set <span data-set-short>28 Oct 2026, 09:30</span>. Not live market data.</p>
+      <p class="ftr__concept">Concept build by Marketlube. Dayyin Jewellers is a fictional brand: its people, prices and details are made up for this demo. <a href="/projects/jewellery-website-bahrain" target="_top">About this concept build</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Compare drawer -->
+<aside class="cmpd" id="cmpd" aria-label="Compare pieces by price per gram" hidden>
+  <div class="cmpd__bar">
+    <p class="cmpd__count"><b id="cmpd-n">0</b> of 3 pieces <span class="cmpd__hint">compared by price per gram</span></p>
+    <button class="btn btn--sm btn--rose" type="button" id="cmpd-toggle" aria-expanded="false" aria-controls="cmpd-panel">Open compare</button>
+  </div>
+  <div class="cmpd__panel" id="cmpd-panel" hidden>
+    <p class="cmpd__explain">All in per gram: the total with making charge and VAT, divided by the gold weight. Rate set <span data-set-short>28 Oct 2026, 09:30</span> (sample).</p>
+    <ul class="cmpd__list" id="cmpd-list" role="list"></ul>
+    <p class="cmpd__msg" id="cmpd-msg" role="status" aria-live="polite"></p>
+  </div>
+</aside>
+
+</body>
+</html>

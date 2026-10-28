@@ -43,7 +43,7 @@ const page: GccWebPage = {
 
   introTitle: "Who builds your Saudi website, and from where?",
   intro:
-    "Some pages that rank for this search suggest a Saudi presence they never show, such as \"based in Riyadh\" above UAE phone numbers. We'd rather be plain: Marketlube is a web and marketing team in Calicut, Kerala, with no office, licence, staff or +966 number in Saudi Arabia. We build for businesses in the Kingdom from Calicut, two and a half hours ahead of Riyadh all year, over video calls, shared links and WhatsApp.\n\nA Saudi site has its own rules to meet. ZATCA's Fatoora e-invoicing reaches smaller sellers on 1 February 2027, the Personal Data Protection Law sets what a privacy policy must tell your visitors, and the E-Commerce Law sets what an online store must show and what its invoice must say. Buyers arrive on phones: DataReportal counts 99% of people online and 48.7 million mobile connections for 34.7 million people, with YouTube ads reaching 27.5 million people and Snapchat ads 25.3 million. So we design for the phone first and set up the Snapchat and TikTok tags your ads will need.\n\nOur Saudi work so far is brand and film: the master brand guidelines for Tagus Global, a Saudi group, and three AI films for it. Our Arabic client work so far is design too, so we show Arabic rather than claim it: our two Saudi concept builds are working English and Arabic layouts for fictional brands, right to left, that you can open on your phone. Their Arabic is there to show the layout; on a client site the Arabic words come from a native Arabic writer, scoped with you before we quote.",
+    "Some pages that rank for this search suggest a Saudi presence they never show, such as \"based in Riyadh\" above UAE phone numbers. We'd rather be plain: Marketlube is a web and marketing team in Calicut, Kerala, with no office, licence, staff or +966 number in Saudi Arabia. We build for businesses in the Kingdom from Calicut, two and a half hours ahead of Riyadh all year, over video calls, shared links and WhatsApp.\n\nA Saudi site has its own rules to meet. ZATCA's Fatoora e-invoicing reaches smaller sellers on 1 February 2027, the Personal Data Protection Law sets what a privacy policy must tell your visitors, and the E-Commerce Law sets what an online store must show and what its invoice must say. Buyers arrive on phones: DataReportal counts 99% of people online and 48.7 million mobile connections for 34.7 million people, with YouTube ads reaching 27.5 million people and Snapchat ads 25.3 million. So we design for the phone first and set up the Snapchat and TikTok tags your ads will need.\n\nOur Saudi work so far is brand and film: the master brand guidelines for Tagus Global, a Saudi group, and three AI films for it. Our Arabic client work so far is design too, so we show Arabic rather than claim it: our three Saudi concept builds are working English and Arabic layouts for fictional brands, right to left, that you can open on your phone. Their Arabic is there to show the layout; on a client site the Arabic words come from a native Arabic writer, scoped with you before we quote.",
 
   needsTitle: "What a Saudi business website has to handle.",
   needs: [
@@ -122,8 +122,8 @@ const page: GccWebPage = {
     },
   ],
 
-  conceptsTitle: "Two Saudi concept builds, in English and Arabic.",
-  concepts: ["car-rental-website-riyadh", "construction-company-website-jeddah"],
+  conceptsTitle: "Three Saudi concept builds, in English and Arabic.",
+  concepts: ["car-rental-website-riyadh", "construction-company-website-jeddah", "abaya-store-website-riyadh"],
 
   pricesTitle: "Prices in Saudi riyals.",
   prices: ["web-site", "web-nextjs", "care-web"],
@@ -166,7 +166,7 @@ const page: GccWebPage = {
     },
     {
       title: "Right-to-left layouts you can open",
-      body: "Our two Saudi concept builds show English and Arabic layouts, right to left, on any phone. Our Arabic client work so far is design, and we don't write Arabic copy ourselves; a native writer does, and our guide to Arabic-English website design explains how we work together.",
+      body: "Our three Saudi concept builds show English and Arabic layouts, right to left, on any phone. Our Arabic client work so far is design, and we don't write Arabic copy ourselves; a native writer does, and our guide to Arabic-English website design explains how we work together.",
       link: { text: "Arabic-English website design", href: "/blog/arabic-english-website-design" },
     },
     {

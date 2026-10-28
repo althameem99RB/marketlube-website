@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en" data-concept="restaurant-website-dubai" data-concept-brand="Fustuq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/demos/_kit/concept.css">
+<script src="/demos/_kit/concept.js"></script>
+<title>Fustuq | Grill, mezze and delivery kitchens in Dubai (concept build by Marketlube)</title>
+<meta name="description" content="A concept build by Marketlube: the website of Fustuq, a fictional group of three grill and mezze kitchens in Jumeirah, Business Bay and JLT, Dubai, with delivery, pickup, table booking and catering.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1C1917">
+<link rel="icon" href="/demos/restaurant-website-dubai/mark.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var h = document.documentElement;
+    h.classList.add("js");
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      h.classList.add("motion");
+      setTimeout(function () { if (!window.__fqMotion) h.classList.remove("motion"); }, 4000);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500&text=%D8%A3%D8%A7%D8%A8%D8%A9%D8%AA%D8%AC%D8%AD%D8%AE%D8%AF%D8%B1%D8%B2%D8%B3%D8%B4%D8%B5%D8%B7%D8%B9%D9%81%D9%82%D9%83%D9%84%D9%85%D9%86%D9%87%D9%88%D9%8A&display=swap">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+  imagesrcset="/demos/restaurant-website-dubai/img/hero-640.avif 640w, /demos/restaurant-website-dubai/img/hero-1024.avif 1024w, /demos/restaurant-website-dubai/img/hero-1600.avif 1600w, /demos/restaurant-website-dubai/img/hero-2400.avif 2400w"
+  imagesizes="100vw">
+<link rel="stylesheet" href="/demos/_vendor/lenis.css">
+<link rel="stylesheet" href="/demos/restaurant-website-dubai/styles.css">
+</head>
+<body id="page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#page" aria-label="Fustuq, home">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#A8B57A"/><g transform="rotate(35 32 32)"><path d="M32 7A26.7 26.7 0 0 1 32 57A26.7 26.7 0 0 1 32 7Z" fill="#1C1917"/><path d="M32 12.5A22.4 22.4 0 0 1 32 51.5A22.4 22.4 0 0 1 32 12.5Z" fill="#A8B57A"/><path d="M28.6 3h6.8L32 16Z" fill="#A8B57A"/><path d="M32 19A20.5 20.5 0 0 1 32 48A20.5 20.5 0 0 1 32 19Z" fill="#1C1917"/></g></svg>
+      <span class="brand-word">Fustuq</span>
+      <span class="brand-ar" lang="ar" dir="rtl">فستق</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#branches">Branches</a></li>
+        <li><a href="#ramadan">Ramadan</a></li>
+        <li><a href="#catering">Catering</a></li>
+        <li><a href="#book">Book a table</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="order-chip" href="#ticket" id="hdrChip"><span class="chip-label">Order</span><span class="chip-dot" aria-hidden="true"></span><span data-count>0 items</span><span class="chip-dot" aria-hidden="true"></span><span data-total>AED 0</span></a>
+      <a class="btn btn-tomato btn-sm hdr-order" href="#menu">Order now</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuSheet"><span class="menu-btn-label">Menu</span><span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span></button>
+    </div>
+  </div>
+  <div class="menu-sheet" id="menuSheet" hidden>
+    <nav aria-label="Mobile">
+      <ul class="sheet-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#branches">Branches</a></li>
+        <li><a href="#ramadan">Ramadan</a></li>
+        <li><a href="#catering">Catering</a></li>
+        <li><a href="#book">Book a table</a></li>
+      </ul>
+    </nav>
+    <div class="sheet-phones">
+      <p class="sheet-label">Call a kitchen</p>
+      <ul>
+        <li><a href="tel:+97140000000"><span>Jumeirah</span><span>+971 4 000 0000</span></a></li>
+        <li><a href="tel:+97140000000"><span>Business Bay</span><span>+971 4 000 0000</span></a></li>
+        <li><a href="tel:+97140000000"><span>JLT</span><span>+971 4 000 0000</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-media">
+      <picture>
+        <source type="image/avif" sizes="100vw" srcset="/demos/restaurant-website-dubai/img/hero-640.avif 640w, /demos/restaurant-website-dubai/img/hero-1024.avif 1024w, /demos/restaurant-website-dubai/img/hero-1600.avif 1600w, /demos/restaurant-website-dubai/img/hero-2400.avif 2400w">
+        <img class="hero-img" src="/demos/restaurant-website-dubai/img/hero-1600.webp" srcset="/demos/restaurant-website-dubai/img/hero-640.webp 640w, /demos/restaurant-website-dubai/img/hero-1024.webp 1024w, /demos/restaurant-website-dubai/img/hero-1600.webp 1600w, /demos/restaurant-website-dubai/img/hero-2400.webp 2400w" sizes="100vw" width="2400" height="1340" fetchpriority="high" alt="Overhead view of a shared meal on a sage green table: chicken and lamb kofta skewers on a steel tray, flatbread, hummus, tabbouleh, pink pickles and nutty rice, with two hands tearing bread and lifting a skewer">
+      </picture>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow" data-hero><span>Three kitchens: <span class="nw">Jumeirah, Business Bay, JLT</span></span></p>
+        <h1 class="hero-title" id="heroTitle">Hot off the charcoal, round the corner from you.</h1>
+        <p class="hero-sub" data-hero>Mezze, charcoal grills, rice and pistachio sweets, cooked to order in three Dubai neighbourhoods. Order delivery or pickup here, book a table, or send us the headcount for the office lunch.</p>
+        <div class="hero-ctas" data-hero>
+          <a class="btn btn-tomato" href="#menu">Start an order</a>
+          <a class="btn btn-line" href="#book">Book a table</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="facts" aria-label="At a glance">
+    <ul class="wrap facts-list">
+      <li><span class="fact-k">Delivery from</span><span class="fact-v">AED 7</span></li>
+      <li><span class="fact-k">Every price includes</span><span class="fact-v">5% VAT</span></li>
+      <li><span class="fact-k">Business Bay, Friday and Saturday</span><span class="fact-v">Open till 1 am</span></li>
+    </ul>
+  </div>
+
+  <!-- 2. Menu board and the order ticket -->
+  <section class="board" id="menu" aria-labelledby="menuTitle">
+    <div class="wrap">
+      <div class="board-head">
+        <div>
+          <p class="eyebrow">The menu board</p>
+          <h2 class="h2 split" id="menuTitle">Pick from the board. We fire the grill.</h2>
+        </div>
+        <p class="board-intro">Every price includes 5% VAT. Allergens are listed on each dish. Calorie figures on this concept are sample placeholders.</p>
+      </div>
+
+      <div class="board-grid">
+        <div class="board-main">
+
+          <div class="service rv" id="service">
+            <div class="svc-row">
+              <fieldset class="seg">
+                <legend class="vh">Delivery or pickup</legend>
+                <label class="seg-opt"><input type="radio" name="mode" value="delivery" checked><span>Delivery</span></label>
+                <label class="seg-opt"><input type="radio" name="mode" value="pickup"><span>Pickup</span></label>
+              </fieldset>
+              <div class="svc-field svc-delivery" id="svcDelivery">
+                <label class="svc-label" for="areaIn">Deliver to</label>
+                <div class="area-wrap">
+                  <input class="area-in" id="areaIn" type="text" list="areaList" autocomplete="off" spellcheck="false" placeholder="Your area, for example JLT" aria-describedby="svcStatus">
+                  <datalist id="areaList"></datalist>
+                </div>
+              </div>
+              <fieldset class="svc-field svc-pickup" id="svcPickup" hidden>
+                <legend class="svc-label">Pick up from</legend>
+                <div class="kitchen-pick">
+                  <label><input type="radio" name="kitchen" value="jum"><span>Jumeirah</span></label>
+                  <label><input type="radio" name="kitchen" value="bb"><span>Business Bay</span></label>
+                  <label><input type="radio" name="kitchen" value="jlt"><span>JLT</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="svc-quick" id="svcQuick">
+              <span class="svc-quick-k">Quick pick:</span>
+              <button type="button" data-area="Downtown">Downtown</button>
+              <button type="button" data-area="Dubai Marina">Dubai Marina</button>
+              <button type="button" data-area="Al Wasl">Al Wasl</button>
+              <button type="button" data-area="JVC">JVC</button>
+            </div>
+            <p class="svc-status" id="svcStatus" aria-live="polite">Type your area and the board shows what your nearest kitchen makes, with its fee and minimum.</p>
+          </div>
+
+          <div class="cats" role="tablist" aria-label="Menu categories" id="cats">
+            <button role="tab" type="button" aria-selected="true" aria-controls="dishes" data-cat="all">All</button>
+            <button role="tab" type="button" aria-selected="false" aria-controls="dishes" data-cat="mezze" tabindex="-1">Mezze</button>
+            <button role="tab" type="button" aria-selected="false" aria-controls="dishes" data-cat="grill" tabindex="-1">Grill</button>
+            <button role="tab" type="button" aria-selected="false" aria-controls="dishes" data-cat="rice" tabindex="-1">Rice and wraps</button>
+            <button role="tab" type="button" aria-selected="false" aria-controls="dishes" data-cat="sweets" tabindex="-1">Sweets</button>
+          </div>
+
+          <div class="dishes-wrap">
+            <div class="dishes" id="dishes" role="tabpanel" aria-label="Dishes">
+    <article class="dish rv" data-id="hummus" data-cat="mezze" data-price="26" data-name="Hummus, house style">
+      <div class="dish-ph dish-ph-cream"><img src="/demos/restaurant-website-dubai/img/hummus-480.webp" srcset="/demos/restaurant-website-dubai/img/hummus-480.webp 480w, /demos/restaurant-website-dubai/img/hummus-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="Hummus in a pale ceramic bowl with a pool of olive oil, whole chickpeas and paprika, seen from above on cream"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Hummus, house style</h3><p class="dish-ar" lang="ar" dir="rtl">حمص</p></div>
+        <p class="dish-desc">Whipped chickpeas, tahini, lemon, a pool of olive oil and paprika.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Sesame</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 26<span class="dish-kcal">410 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Hummus, house style, AED 26">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="moutabal" data-cat="mezze" data-price="28" data-name="Moutabal">
+      <div class="dish-ph dish-ph-cream"><img src="/demos/restaurant-website-dubai/img/moutabal-480.webp" srcset="/demos/restaurant-website-dubai/img/moutabal-480.webp 480w, /demos/restaurant-website-dubai/img/moutabal-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="Smoky aubergine moutabal on a charcoal plate, topped with pomegranate seeds, parsley and olive oil"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Moutabal</h3><p class="dish-ar" lang="ar" dir="rtl">متبل</p></div>
+        <p class="dish-desc">Charcoal-smoked aubergine with tahini and pomegranate seeds.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Sesame</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 28<span class="dish-kcal">290 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Moutabal, AED 28">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="fattoush" data-cat="mezze" data-price="29" data-name="Fattoush">
+      <div class="dish-ph dish-ph-cream"><img src="/demos/restaurant-website-dubai/img/fattoush-480.webp" srcset="/demos/restaurant-website-dubai/img/fattoush-480.webp 480w, /demos/restaurant-website-dubai/img/fattoush-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="Fattoush salad with tomato, cucumber, lettuce and crisp fried bread dusted with sumac in a white bowl"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Fattoush</h3><p class="dish-ar" lang="ar" dir="rtl">فتوش</p></div>
+        <p class="dish-desc">Cucumber, tomato, radish, purslane, sumac and crisp fried bread.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Gluten</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 29<span class="dish-kcal">330 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Fattoush, AED 29">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="falafel" data-cat="mezze" data-price="19" data-name="Falafel, three large">
+      <div class="dish-ph dish-ph-cream"><img src="/demos/restaurant-website-dubai/img/falafel-480.webp" srcset="/demos/restaurant-website-dubai/img/falafel-480.webp 480w, /demos/restaurant-website-dubai/img/falafel-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="Three falafel drizzled with tahini sauce and scattered parsley on a grey-rimmed plate"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Falafel, three large</h3><p class="dish-ar" lang="ar" dir="rtl">فلافل</p></div>
+        <p class="dish-desc">Fried to order, with tahini sauce and parsley.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Sesame</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 19<span class="dish-kcal">340 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Falafel, three large, AED 19">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="manousheh" data-cat="mezze" data-price="18" data-name="Za'atar manousheh">
+      <div class="dish-ph dish-ph-cream"><img src="/demos/restaurant-website-dubai/img/manousheh-480.webp" srcset="/demos/restaurant-website-dubai/img/manousheh-480.webp 480w, /demos/restaurant-website-dubai/img/manousheh-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="A round flatbread spread with za'atar and olive oil on a white plate"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Za'atar manousheh</h3><p class="dish-ar" lang="ar" dir="rtl">منقوشة زعتر</p></div>
+        <p class="dish-desc">Our flatbread from the oven, za'atar and olive oil.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Gluten</span><span>Sesame</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 18<span class="dish-kcal">520 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Za'atar manousheh, AED 18">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="rolls" data-cat="mezze" data-price="24" data-name="Cheese rolls, three">
+      <div class="dish-ph dish-ph-cream"><img src="/demos/restaurant-website-dubai/img/rolls-480.webp" srcset="/demos/restaurant-website-dubai/img/rolls-480.webp 480w, /demos/restaurant-website-dubai/img/rolls-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="Three golden fried cheese rolls on a small plate set on a charcoal plate"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Cheese rolls, three</h3><p class="dish-ar" lang="ar" dir="rtl">رقاقات بالجبن</p></div>
+        <p class="dish-desc">Akkawi and halloumi in crisp pastry.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Gluten</span><span>Milk</span><span>Egg</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 24<span class="dish-kcal">390 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Cheese rolls, three, AED 24">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="mixedgrill" data-cat="grill" data-price="72" data-name="Mixed grill for one">
+      <div class="dish-ph dish-ph-sage"><img src="/demos/restaurant-website-dubai/img/mixedgrill-480.webp" srcset="/demos/restaurant-website-dubai/img/mixedgrill-480.webp 480w, /demos/restaurant-website-dubai/img/mixedgrill-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="A small steel tray of mixed grill: lamb kofta, lamb cubes and chicken skewers with a charred tomato and green chilli, on pistachio green"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Mixed grill for one</h3><p class="dish-ar" lang="ar" dir="rtl">مشاوي مشكلة</p></div>
+        <p class="dish-desc">Shish tawook, lamb kofta, charred tomato, toum and bread.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Gluten</span><span>Milk</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 72<span class="dish-kcal">980 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Mixed grill for one, AED 72">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="tawook" data-cat="grill" data-price="49" data-name="Shish tawook">
+      <div class="dish-ph dish-ph-sage"><img src="/demos/restaurant-website-dubai/img/tawook-480.webp" srcset="/demos/restaurant-website-dubai/img/tawook-480.webp 480w, /demos/restaurant-website-dubai/img/tawook-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="Two skewers of grill-marked chicken shish tawook beside thin fries and a small bowl of white garlic toum on an off-white plate"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Shish tawook</h3><p class="dish-ar" lang="ar" dir="rtl">شيش طاووق</p></div>
+        <p class="dish-desc">Chicken in yoghurt and garlic, two skewers, fries, toum.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Milk</span><span>Gluten</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 49<span class="dish-kcal">760 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Shish tawook, AED 49">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="kofta" data-cat="grill" data-price="56" data-name="Lamb kofta">
+      <div class="dish-ph dish-ph-sage"><img src="/demos/restaurant-website-dubai/img/kofta-480.webp" srcset="/demos/restaurant-website-dubai/img/kofta-480.webp 480w, /demos/restaurant-website-dubai/img/kofta-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="Two long lamb kofta skewers on a round of flatbread with chopped parsley, sumac red onion and a charred tomato, on a charcoal plate"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Lamb kofta</h3><p class="dish-ar" lang="ar" dir="rtl">كفتة لحم</p></div>
+        <p class="dish-desc">Hand-pressed lamb, two skewers, on bread with sumac onion and a charred tomato.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Gluten</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 56<span class="dish-kcal">690 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Lamb kofta, AED 56">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="seabream" data-cat="grill" data-price="84" data-name="Grilled sea bream">
+      <div class="dish-ph dish-ph-sage"><img src="/demos/restaurant-website-dubai/img/seabream-480.webp" srcset="/demos/restaurant-website-dubai/img/seabream-480.webp 480w, /demos/restaurant-website-dubai/img/seabream-720.webp 720w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="720" height="720" loading="lazy" decoding="async" alt="A grilled white fish fillet with herbs, olive oil and lemon slices on a white plate"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Grilled sea bream</h3><p class="dish-ar" lang="ar" dir="rtl">دنيس مشوي</p></div>
+        <p class="dish-desc">Whole fillet, lemon, garlic and coriander, with rice.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Fish</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 84<span class="dish-kcal">610 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Grilled sea bream, AED 84">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="machboos" data-cat="rice" data-price="46" data-name="Chicken machboos">
+      <div class="dish-ph dish-ph-sage"><img src="/demos/restaurant-website-dubai/img/machboos-480.webp" srcset="/demos/restaurant-website-dubai/img/machboos-480.webp 480w, /demos/restaurant-website-dubai/img/machboos-708.webp 708w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="708" height="708" loading="lazy" decoding="async" alt="Chicken machboos: orange spiced rice with chicken pieces, toasted almonds and raisins in a white bowl"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Chicken machboos</h3><p class="dish-ar" lang="ar" dir="rtl">مجبوس دجاج</p></div>
+        <p class="dish-desc">Spiced rice, loomi and baharat, toasted almonds and raisins.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Tree nuts</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 46<span class="dish-kcal">840 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Chicken machboos, AED 46">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="shawarma" data-cat="rice" data-price="22" data-name="Chicken shawarma wrap">
+      <div class="dish-ph dish-ph-sage"><img src="/demos/restaurant-website-dubai/img/shawarma-480.webp" srcset="/demos/restaurant-website-dubai/img/shawarma-480.webp 480w, /demos/restaurant-website-dubai/img/shawarma-708.webp 708w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="708" height="708" loading="lazy" decoding="async" alt="A grilled chicken shawarma wrap cut in half showing garlic sauce and pickles, on a charcoal plate"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Chicken shawarma wrap</h3><p class="dish-ar" lang="ar" dir="rtl">شاورما دجاج</p></div>
+        <p class="dish-desc">Garlic sauce, pickles and fries in thin saj bread.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Gluten</span><span>Egg</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 22<span class="dish-kcal">590 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Chicken shawarma wrap, AED 22">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="kunafa" data-cat="sweets" data-price="32" data-name="Kunafa with pistachio">
+      <div class="dish-ph dish-ph-sage"><img src="/demos/restaurant-website-dubai/img/kunafa-480.webp" srcset="/demos/restaurant-website-dubai/img/kunafa-480.webp 480w, /demos/restaurant-website-dubai/img/kunafa-708.webp 708w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="708" height="708" loading="lazy" decoding="async" alt="A square of golden kunafa in syrup topped with crushed green pistachio on a charcoal plate"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Kunafa with pistachio</h3><p class="dish-ar" lang="ar" dir="rtl">كنافة بالفستق</p></div>
+        <p class="dish-desc">Warm, stretchy cheese under crisp shredded pastry and syrup.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Gluten</span><span>Milk</span><span>Tree nuts</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 32<span class="dish-kcal">640 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Kunafa with pistachio, AED 32">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish rv" data-id="muhallabia" data-cat="sweets" data-price="21" data-name="Pistachio muhallabia">
+      <div class="dish-ph dish-ph-sage"><img src="/demos/restaurant-website-dubai/img/muhallabia-480.webp" srcset="/demos/restaurant-website-dubai/img/muhallabia-480.webp 480w, /demos/restaurant-website-dubai/img/muhallabia-708.webp 708w" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" width="708" height="708" loading="lazy" decoding="async" alt="Milk pudding in a glass bowl topped with ground pistachio and dried rose petals"></div>
+      <div class="dish-body">
+        <div class="dish-head"><h3 class="dish-name">Pistachio muhallabia</h3><p class="dish-ar" lang="ar" dir="rtl">مهلبية بالفستق</p></div>
+        <p class="dish-desc">Cool milk pudding, rose water, ground pistachio.</p>
+        <p class="dish-alg"><span class="vh">Allergens: </span><span>Milk</span><span>Tree nuts</span></p>
+        <div class="dish-foot">
+          <p class="dish-price">AED 21<span class="dish-kcal">310 kcal, sample</span></p>
+          <div class="dish-act" data-act><button class="add" type="button" data-add aria-label="Add Pistachio muhallabia, AED 21">Add</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="dish dish-promo rv" data-cat="promo">
+      <p class="promo-k">Ten people or more</p>
+      <p class="promo-t">Order trays, not plates.</p>
+      <p class="promo-d">Mezze, grill and iftar tables from AED 65 per person, set out and collected the next day.</p>
+      <a class="promo-link" href="#catering">See catering</a>
+    </article>
+            </div>
+          </div>
+        </div>
+
+        <aside class="ticket" id="ticket" aria-labelledby="ticketTitle">
+          <div class="ticket-paper" data-lenis-prevent>
+            <div class="tk-top">
+              <h2 class="tk-title" id="ticketTitle">Your order</h2>
+              <button class="tk-close" id="tkClose" type="button">Close</button>
+            </div>
+            <p class="tk-from" id="tkFrom">Choose delivery or pickup on the board to see which kitchen cooks it.</p>
+
+            <ul class="tk-lines" id="tkLines" aria-label="Dishes on your order"></ul>
+            <p class="tk-empty" id="tkEmpty">Nothing on the ticket yet. Add a dish from the board.</p>
+
+            <div class="tk-block tk-when">
+              <p class="tk-label" id="whenLabel">When</p>
+              <div class="tk-days" role="radiogroup" aria-labelledby="whenLabel" id="tkDays">
+                <button type="button" role="radio" aria-checked="true" data-day="0">Today</button>
+                <button type="button" role="radio" aria-checked="false" data-day="1" tabindex="-1">Tomorrow</button>
+              </div>
+              <div class="slots" id="tkSlots" role="radiogroup" aria-label="Time" data-lenis-prevent></div>
+              <p class="tk-eta" id="tkEta"></p>
+            </div>
+
+            <dl class="tk-sums">
+              <div><dt>Subtotal</dt><dd id="tkSub">AED 0</dd></div>
+              <div><dt id="tkFeeK">Delivery fee</dt><dd id="tkFee">Choose an area</dd></div>
+              <div class="tk-total"><dt>Total</dt><dd id="tkTotal">AED 0</dd></div>
+              <div class="tk-vat"><dt>Includes VAT of</dt><dd id="tkVat">AED 0.00</dd></div>
+            </dl>
+            <p class="tk-min" id="tkMin" hidden></p>
+
+            <fieldset class="tk-block tk-pay">
+              <legend class="tk-label">Pay by</legend>
+              <label><input type="radio" name="pay" value="card" checked><span>Card</span></label>
+              <label><input type="radio" name="pay" value="apple"><span>Apple Pay</span></label>
+              <label><input type="radio" name="pay" value="cash"><span id="payCash">Cash on delivery</span></label>
+            </fieldset>
+
+            <button class="btn btn-tomato btn-block" id="placeBtn" type="button">Place order</button>
+            <a class="tk-wa" id="waLink" href="https://wa.me/97140000000">Rather send it on WhatsApp?</a>
+            <p class="tk-note">Demo ordering on a concept build: nothing is charged and no kitchen receives it.</p>
+            <p class="vh" id="tkLive" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Delivery and pickup -->
+  <section class="delivery" id="delivery" aria-labelledby="deliveryTitle">
+    <div class="wrap delivery-grid">
+      <div class="delivery-copy">
+        <p class="eyebrow">Delivery and pickup</p>
+        <h2 class="h2 split" id="deliveryTitle">From the nearest kitchen, in about 35 minutes.</h2>
+        <p class="lede">Each area is served by one kitchen, so your food travels the shortest way. Delivery runs during kitchen hours. Free delivery on orders over AED 150. Pickup is free and ready in about 20 minutes.</p>
+        <div class="table-wrap rv">
+          <table class="areas">
+            <caption class="vh">Delivery areas, minimum order and fee by kitchen</caption>
+            <thead><tr><th scope="col">Kitchen</th><th scope="col">Areas</th><th scope="col">Minimum</th><th scope="col">Fee</th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Jumeirah</th><td>Jumeirah 1, 2 and 3, Al Wasl, Al Safa, City Walk, Al Satwa</td><td>AED 50</td><td>AED 7</td></tr>
+              <tr><td>Umm Suqeim, Al Quoz</td><td>AED 80</td><td>AED 12</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Business Bay</th><td>Business Bay, Downtown</td><td>AED 50</td><td>AED 7</td></tr>
+              <tr><td>DIFC, Za'abeel, Al Jaddaf</td><td>AED 70</td><td>AED 10</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">JLT</th><td>JLT, Dubai Marina, JBR</td><td>AED 50</td><td>AED 7</td></tr>
+              <tr><td>Barsha Heights, Al Sufouh, JVC</td><td>AED 80</td><td>AED 12</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figure class="photo photo-tall delivery-photo">
+        <div class="photo-frame">
+          <img src="/demos/restaurant-website-dubai/img/counter-1024.webp" srcset="/demos/restaurant-website-dubai/img/counter-640.webp 640w, /demos/restaurant-website-dubai/img/counter-1024.webp 1024w, /demos/restaurant-website-dubai/img/counter-1600.webp 1600w" sizes="(min-width: 960px) 38vw, 92vw" width="1600" height="1986" loading="lazy" decoding="async" alt="Across a cream stone counter, a staff member in a green apron and black headscarf hands a plain brown paper takeaway bag to a delivery rider holding a helmet">
+          <span class="curtain" aria-hidden="true"></span>
+        </div>
+        <figcaption>Pickup counter: ready in about 20 minutes, and free.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. Why order direct -->
+  <section class="direct" aria-labelledby="directTitle">
+    <div class="wrap direct-grid">
+      <figure class="photo direct-photo">
+        <div class="photo-frame">
+          <img src="/demos/restaurant-website-dubai/img/grill-1024.webp" srcset="/demos/restaurant-website-dubai/img/grill-640.webp 640w, /demos/restaurant-website-dubai/img/grill-1024.webp 1024w, /demos/restaurant-website-dubai/img/grill-1600.webp 1600w" sizes="(min-width: 960px) 34vw, 92vw" width="1600" height="1986" loading="lazy" decoding="async" alt="A cook in a black apron turns chicken and kofta skewers over glowing charcoal in a small restaurant kitchen, smoke rising by the window">
+          <span class="curtain" aria-hidden="true"></span>
+        </div>
+      </figure>
+      <div class="direct-copy">
+        <p class="eyebrow eyebrow-light">Why order direct</p>
+        <h2 class="h2 split" id="directTitle">Order here, and the whole bill stays with the kitchen.</h2>
+        <p class="lede">When you order on this site or on WhatsApp, no platform sits between you and the people cooking. That is how we keep our delivery fees low and the portions the same as at the table.</p>
+        <p class="direct-small">You still get the same food on the apps, if that suits you better.</p>
+        <ul class="direct-points rv">
+          <li><span class="dp-k">Fee</span><span class="dp-v">AED 7 to 12, free over AED 150</span></li>
+          <li><span class="dp-k">Phone</span><span class="dp-v">The kitchen picks up, not a call centre</span></li>
+          <li><span class="dp-k">Notes</span><span class="dp-v">The grill cook reads them before firing</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Branches -->
+  <section class="branches" id="branches" aria-labelledby="branchesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Branches</p>
+        <h2 class="h2 split" id="branchesTitle">Three kitchens, three neighbourhoods.</h2>
+      </div>
+      <div class="branch-grid">
+        <div class="map-card rv">
+          <svg class="map" viewBox="0 0 640 440" role="img" aria-labelledby="mapTitle mapDesc">
+            <title id="mapTitle">Stylised map of the three Fustuq kitchens</title>
+            <desc id="mapDesc">A drawn map, not to scale: the coast runs from the south west to the north east, Sheikh Zayed Road runs beside it, JLT sits in the south west, Jumeirah near the coast in the north east, and Business Bay inland of the road.</desc>
+            <rect width="640" height="440" fill="#F1E7D6"/>
+            <path d="M0 0H640V18C560 40 520 70 470 92C420 112 392 118 350 150C300 186 262 200 214 236C168 270 120 300 70 336C44 354 20 372 0 390Z" fill="#B9C7B1"/>
+            <path d="M640 18C560 40 520 70 470 92C420 112 392 118 350 150C300 186 262 200 214 236C168 270 120 300 70 336C44 354 20 372 0 390" fill="none" stroke="#A8B57A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M40 440C120 380 210 320 300 262C380 210 470 164 640 104" fill="none" stroke="#1C1917" stroke-width="9" stroke-linecap="round"/>
+            <text x="290" y="74" class="map-sea">Arabian Gulf</text>
+            <text x="236" y="322" class="map-road" transform="rotate(-31 236 322)">Sheikh Zayed Road</text>
+            <text x="36" y="404" class="map-area" transform="rotate(-36 36 404)">Dubai Marina</text>
+            <text x="520" y="318" class="map-area">Downtown</text>
+            <text x="300" y="380" class="map-area">Al Quoz</text>
+            <g class="pin" data-pin="jum" transform="translate(440 140)"><circle r="20" class="pin-halo"/><circle r="9" class="pin-dot"/><text x="17" y="6" transform="rotate(-24)" class="pin-label">Jumeirah</text></g>
+            <g class="pin" data-pin="bb" transform="translate(440 236)"><circle r="20" class="pin-halo"/><circle r="9" class="pin-dot"/><text x="18" y="34" class="pin-label">Business Bay</text></g>
+            <g class="pin" data-pin="jlt" transform="translate(176 374)"><circle r="20" class="pin-halo"/><circle r="9" class="pin-dot"/><text x="22" y="10" class="pin-label">JLT</text></g>
+          </svg>
+          <p class="map-note">Drawn map, not to scale. Directions are drawn here only: a live site would link each kitchen to a map.</p>
+        </div>
+        <div class="branch-list">
+          <article class="branch rv" data-branch="jum">
+            <div class="branch-top">
+              <h3 class="branch-name">Fustuq Jumeirah</h3>
+              <p class="branch-ar" lang="ar" dir="rtl">فستق جميرا</p>
+            </div>
+            <p class="branch-area">Al Wasl, Jumeirah 1</p>
+            <dl class="branch-facts">
+              <div><dt>Hours</dt><dd>Daily 8 am to 11:30 pm, breakfast from the bread oven until noon</dd></div>
+              <div><dt>Parking</dt><dd>Paid street parking on the side roads, and four customer bays behind the kitchen</dd></div>
+            </dl>
+            <div class="branch-act">
+              <button type="button" class="link-btn" data-show="jum" aria-pressed="false">Show on the map</button>
+              <a class="link-call" href="tel:+97140000000">Call +971 4 000 0000</a>
+            </div>
+          </article>
+          <article class="branch rv" data-branch="bb">
+            <div class="branch-top">
+              <h3 class="branch-name">Fustuq Business Bay</h3>
+              <p class="branch-ar" lang="ar" dir="rtl">فستق الخليج التجاري</p>
+            </div>
+            <p class="branch-area">Business Bay</p>
+            <dl class="branch-facts">
+              <div><dt>Hours</dt><dd>Sunday to Thursday 11 am to midnight, Friday and Saturday 11 am to 1 am</dd></div>
+              <div><dt>Parking</dt><dd>Building basement, first two hours free with a stamped ticket</dd></div>
+            </dl>
+            <div class="branch-act">
+              <button type="button" class="link-btn" data-show="bb" aria-pressed="false">Show on the map</button>
+              <a class="link-call" href="tel:+97140000000">Call +971 4 000 0000</a>
+            </div>
+          </article>
+          <article class="branch rv" data-branch="jlt">
+            <div class="branch-top">
+              <h3 class="branch-name">Fustuq JLT</h3>
+              <p class="branch-ar" lang="ar" dir="rtl">فستق أبراج بحيرات جميرا</p>
+            </div>
+            <p class="branch-area">Jumeirah Lake Towers</p>
+            <dl class="branch-facts">
+              <div><dt>Hours</dt><dd>Daily noon to midnight</dd></div>
+              <div><dt>Parking</dt><dd>Paid podium parking in the cluster, five minutes' walk from the metro</dd></div>
+            </dl>
+            <div class="branch-act">
+              <button type="button" class="link-btn" data-show="jlt" aria-pressed="false">Show on the map</button>
+              <a class="link-call" href="tel:+97140000000">Call +971 4 000 0000</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Ramadan -->
+  <section class="ramadan" id="ramadan" aria-labelledby="ramadanTitle">
+    <figure class="ramadan-photo">
+      <div class="photo-frame">
+        <img class="parallax" src="/demos/restaurant-website-dubai/img/iftar-1600.webp" srcset="/demos/restaurant-website-dubai/img/iftar-640.webp 640w, /demos/restaurant-website-dubai/img/iftar-1024.webp 1024w, /demos/restaurant-website-dubai/img/iftar-1600.webp 1600w" sizes="(min-width: 960px) 50vw, 100vw" width="1600" height="1073" loading="lazy" decoding="async" alt="Overhead view of a family iftar table: a platter of rice with lamb and toasted nuts, lentil soups, dates, salads, hummus, bread, laban and jallab, with many hands reaching in">
+        <span class="curtain" aria-hidden="true"></span>
+      </div>
+    </figure>
+    <div class="ramadan-copy">
+      <p class="eyebrow eyebrow-olive">Ramadan</p>
+      <h2 class="h2 split" id="ramadanTitle">Iftar at sunset. Suhoor until late.</h2>
+      <p class="lede">In Ramadan the kitchens open for dine-in at sunset with the iftar tray: lentil soup, dates, fattoush, hummus, a main from the grill and laban or jallab. Suhoor runs until 3 am in Business Bay and 2 am in Jumeirah and JLT. Delivery and pickup start at noon.</p>
+      <dl class="hours-table rv">
+        <div><dt>Iftar, dine-in</dt><dd>Sunset to 10 pm</dd></div>
+        <div><dt>Suhoor</dt><dd>10 pm to 2 am, Business Bay to 3 am</dd></div>
+        <div><dt>Delivery and pickup</dt><dd>Noon to closing</dd></div>
+      </dl>
+      <div class="iftar-tray rv">
+        <p class="tray-price"><span class="tray-k">Iftar tray</span><span class="tray-v">AED 75 <small>per person</small></span></p>
+        <p class="tray-note">Minimum two. Order by 3 pm for delivery at sunset. Exact times follow the moon sighting, and we post them here the day before Ramadan starts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Catering -->
+  <section class="catering" id="catering" aria-labelledby="cateringTitle">
+    <div class="wrap">
+      <div class="sec-head sec-head-split">
+        <div>
+          <p class="eyebrow eyebrow-light">Catering and groups</p>
+          <h2 class="h2 split" id="cateringTitle">Trays for the office, the majlis and the whole family.</h2>
+        </div>
+        <p class="lede">From 10 to 200 people. We deliver hot in insulated boxes, set out the trays, and collect them the next day. Lead time: 48 hours for up to 50 people, 5 days above that.</p>
+      </div>
+      <div class="packs">
+        <article class="pack rv">
+          <p class="pack-n">01</p>
+          <h3 class="pack-name">Mezze table</h3>
+          <p class="pack-price"><span>AED 65</span> per person</p>
+          <p class="pack-desc">Five mezze, bread, a grill skewer each, one sweet.</p>
+        </article>
+        <article class="pack pack-feature rv">
+          <p class="pack-n">02</p>
+          <h3 class="pack-name">Grill table</h3>
+          <p class="pack-price"><span>AED 95</span> per person</p>
+          <p class="pack-desc">Four mezze, mixed grill, machboos rice, kunafa.</p>
+        </article>
+        <article class="pack rv">
+          <p class="pack-n">03</p>
+          <h3 class="pack-name">Iftar table</h3>
+          <p class="pack-price"><span>AED 85</span> per person</p>
+          <p class="pack-desc">In Ramadan: soup, dates, mezze, lamb ouzi rice, muhallabia, jallab.</p>
+        </article>
+      </div>
+
+      <form class="form cater-form rv" id="caterForm" novalidate>
+        <div class="form-head">
+          <h3 class="form-title">Send us the headcount</h3>
+          <p class="form-sub">We reply within one working day.</p>
+        </div>
+        <div class="fgrid">
+          <div class="f"><label for="cName">Your name</label><input id="cName" name="name" type="text" autocomplete="name" required></div>
+          <div class="f"><label for="cOcc">Company or occasion</label><input id="cOcc" name="occasion" type="text" placeholder="Team lunch, majlis, birthday"></div>
+          <div class="f f-half"><label for="cDate">Date</label><input id="cDate" name="date" type="date" required></div>
+          <div class="f f-half"><label for="cTime">Time</label><input id="cTime" name="time" type="time" value="13:00"></div>
+          <div class="f"><label for="cGuests">Guests</label><input id="cGuests" name="guests" type="number" min="10" max="200" step="1" value="25" inputmode="numeric"></div>
+          <div class="f f-pack"><label for="cPack">Package</label>
+            <select id="cPack" name="package">
+              <option value="65">Mezze table, AED 65 per person</option>
+              <option value="95" selected>Grill table, AED 95 per person</option>
+              <option value="85">Iftar table, AED 85 per person (Ramadan)</option>
+            </select>
+          </div>
+          <div class="f"><label for="cArea">Area</label><input id="cArea" name="area" type="text" placeholder="Business Bay, DIFC, JLT"></div>
+          <div class="f f-wide"><label for="cDiet">Dietary notes</label><textarea id="cDiet" name="diet" rows="3" placeholder="Nut allergy at one desk, ten vegetarian"></textarea></div>
+        </div>
+        <div class="form-foot">
+          <p class="estimate" id="cEst" aria-live="polite">Estimate: 25 guests at AED 95 is AED 2,375, VAT included.</p>
+          <button class="btn btn-tomato" type="submit">Send the enquiry</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 9. Book a table -->
+  <section class="book" id="book" aria-labelledby="bookTitle">
+    <div class="wrap book-grid">
+      <div class="book-copy">
+        <p class="eyebrow">Book a table</p>
+        <h2 class="h2 split" id="bookTitle">Keep a table for you.</h2>
+        <p class="lede">Tables for up to 10 can be booked here. For more, use the catering form and we will set up a long table. We hold a booking for 15 minutes.</p>
+        <p class="book-note">We confirm by message within 30 minutes during opening hours.</p>
+      </div>
+      <form class="form book-form rv" id="bookForm" novalidate>
+        <div class="fgrid">
+          <div class="f"><label for="bBranch">Branch</label>
+            <select id="bBranch" name="branch">
+              <option value="jum">Jumeirah, Al Wasl</option>
+              <option value="bb" selected>Business Bay</option>
+              <option value="jlt">JLT</option>
+            </select>
+          </div>
+          <div class="f f-half"><label for="bDate">Date</label><input id="bDate" name="date" type="date"></div>
+          <div class="f f-half"><label for="bTime">Time</label><select id="bTime" name="time"></select></div>
+          <div class="f"><span class="flabel" id="gLabel">Guests</span>
+            <div class="stepper" role="group" aria-labelledby="gLabel">
+              <button type="button" data-step="-1" aria-label="One guest fewer">&minus;</button>
+              <output id="bGuests" aria-live="polite">2</output>
+              <button type="button" data-step="1" aria-label="One guest more">+</button>
+            </div>
+          </div>
+          <div class="f"><label for="bName">Name</label><input id="bName" name="name" type="text" autocomplete="name"></div>
+          <div class="f"><label for="bPhone">Mobile</label><input id="bPhone" name="mobile" type="tel" autocomplete="tel" placeholder="+971 50 000 0000"></div>
+          <div class="f f-wide"><label for="bNotes">Notes</label><input id="bNotes" name="notes" type="text" placeholder="High chair, a birthday, a quiet corner"></div>
+        </div>
+        <button class="btn btn-tomato btn-block" type="submit">Request a table</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 10. What's in it -->
+  <section class="plain" aria-labelledby="plainTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Allergens, calories and VAT</p>
+        <h2 class="h2 split" id="plainTitle">What's in it, said plainly.</h2>
+      </div>
+      <div class="plain-grid">
+        <article class="plain-col rv">
+          <h3 class="plain-h">Allergens</h3>
+          <p>Every dish lists the allergens it contains: gluten, milk, egg, sesame, tree nuts, peanuts, fish, crustaceans, soy and mustard. Our kitchens handle all of them, so traces are possible in any dish. Tell us about an allergy when you order and the cook will read it before firing.</p>
+        </article>
+        <article class="plain-col rv">
+          <h3 class="plain-h">Calories</h3>
+          <p>The calorie field on each dish is a placeholder on this concept, with sample figures. On a live site the figures come from the restaurant's own recipe calculation, as Dubai Municipality's guide for calorie declaration describes.</p>
+        </article>
+        <article class="plain-col rv">
+          <h3 class="plain-h">Prices and VAT</h3>
+          <p>Every price on this site includes UAE VAT at 5%. The Federal Tax Authority requires prices shown to consumers to include VAT, and your receipt shows the VAT amount.</p>
+        </article>
+      </div>
+      <p class="slot"><span class="slot-k">Food safety and halal documents</span><span class="slot-v">Listed here on a live site</span></p>
+    </div>
+  </section>
+
+  <!-- 11. Questions -->
+  <section class="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq-grid">
+      <div class="faq-head">
+        <p class="eyebrow">Questions</p>
+        <h2 class="h2 split" id="faqTitle">Questions people ask at the counter.</h2>
+      </div>
+      <div class="faq-list rv">
+        <details>
+          <summary>How long does delivery take?</summary>
+          <p>About 35 minutes in the nearest areas, up to 50 at dinner peaks. The ticket shows which kitchen is cooking and the earliest time it can reach you.</p>
+        </details>
+        <details>
+          <summary>Can I pay cash?</summary>
+          <p>Yes, cash on delivery, or card and Apple Pay online. At pickup, pay at the counter.</p>
+        </details>
+        <details>
+          <summary>Is the menu the same at every branch?</summary>
+          <p>Nearly, and the prices are the same everywhere. Za'atar manousheh comes from the bread oven in Jumeirah, so only Jumeirah makes it, and grilled sea bream is served in Jumeirah and Business Bay. Once you choose an area or a kitchen, the board greys out anything that kitchen does not make.</p>
+        </details>
+        <details>
+          <summary>Can you make it without nuts?</summary>
+          <p>Most dishes, yes. The machboos and the sweets contain nuts. Add a note and the cook will check every item.</p>
+        </details>
+        <details>
+          <summary>Do you cater on the same day?</summary>
+          <p>For up to 20 people, often yes. Call the nearest kitchen before 11 am.</p>
+        </details>
+        <details>
+          <summary>Where do I park?</summary>
+          <p>See each branch above. Business Bay validates two hours in the building basement.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. CTA -->
+  <section class="cta" aria-labelledby="ctaTitle">
+    <div class="wrap cta-inner">
+      <h2 class="cta-title split" id="ctaTitle">The grill is already lit.</h2>
+      <div class="cta-side">
+        <p class="cta-sub">Order for delivery or pickup, or send your order on WhatsApp.</p>
+        <div class="cta-btns">
+          <a class="btn btn-tomato" href="#menu">Start an order</a>
+          <a class="btn btn-line" href="https://wa.me/97140000000">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <p class="foot-word"><svg class="brand-mark" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#1C1917"/><g transform="rotate(35 32 32)"><path d="M32 7A26.7 26.7 0 0 1 32 57A26.7 26.7 0 0 1 32 7Z" fill="#A8B57A"/><path d="M32 12.5A22.4 22.4 0 0 1 32 51.5A22.4 22.4 0 0 1 32 12.5Z" fill="#1C1917"/><path d="M28.6 3h6.8L32 16Z" fill="#1C1917"/><path d="M32 19A20.5 20.5 0 0 1 32 48A20.5 20.5 0 0 1 32 19Z" fill="#A8B57A"/></g></svg><span>Fustuq</span><span class="brand-ar" lang="ar" dir="rtl">فستق</span></p>
+        <p class="foot-tag">Grill, bread and mezze, made round the corner.</p>
+        <p class="foot-pay">We take card, Apple Pay and cash on delivery.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h2 class="foot-h">Eat</h2>
+          <ul><li><a href="#menu">Menu</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#ramadan">Ramadan</a></li><li><a href="#catering">Catering</a></li></ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Visit</h2>
+          <ul><li><a href="#branches">Branches</a></li><li><a href="#book">Book a table</a></li><li><a href="#branches">Parking</a></li></ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Contact</h2>
+          <ul>
+            <li><a href="tel:+97140000000">+971 4 000 0000</a></li>
+            <li><a href="mailto:hello@fustuq.example">hello@fustuq.example</a></li>
+            <li><a href="https://wa.me/97140000000">WhatsApp +971 4 000 0000</a></li>
+            <li class="foot-plain">Kitchens in Jumeirah, Business Bay and JLT, Dubai</li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-slot">Trade licence, food safety and halal documents: listed here on a live site.</p>
+    <div class="foot-base">
+      <p class="foot-concept">Concept build by Marketlube. Fustuq is a fictional brand: its people, prices and details are made up for this demo. <a href="/projects/restaurant-website-dubai" target="_top">About this concept build</a></p>
+      <p class="foot-copy">Fustuq, Dubai. Prices in AED, VAT included.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="obar" id="obar">
+  <button class="obar-btn" id="obarBtn" type="button" aria-controls="ticket" aria-expanded="false">
+    <span class="obar-info"><span data-count>0 items</span><span class="chip-dot" aria-hidden="true"></span><span data-total>AED 0</span></span>
+    <span class="obar-cta">View order</span>
+  </button>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<dialog class="dlg" id="orderDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-paper">
+    <p class="eyebrow">Demo order</p>
+    <h2 class="dlg-title" id="dlgTitle">Demo order <span id="dlgId">FQ-2817</span></h2>
+    <p id="dlgSummary" class="dlg-summary"></p>
+    <p>Nothing was charged and no kitchen received it. On a live site this is where the order goes to the kitchen screen.</p>
+    <button class="btn btn-dark" type="button" id="dlgClose">Close</button>
+  </div>
+</dialog>
+
+<script src="/demos/_vendor/gsap.min.js" defer></script>
+<script src="/demos/_vendor/ScrollTrigger.min.js" defer></script>
+<script src="/demos/_vendor/SplitText.min.js" defer></script>
+<script src="/demos/_vendor/Flip.min.js" defer></script>
+<script src="/demos/_vendor/lenis.min.js" defer></script>
+<script src="/demos/restaurant-website-dubai/main.js" defer></script>
+</body>
+</html>

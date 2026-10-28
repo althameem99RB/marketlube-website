@@ -133,7 +133,7 @@ const page: GccWebPage = {
     {
       place: "Dubai",
       body:
-        "Dubai is where trade, logistics, property, tourism and finance meet, so its sites often serve visitors, residents and companies at once, and a firm in the DIFC follows its own Data Protection Law (DIFC Law No. 5 of 2020) rather than the federal one. Under it, a firm files a notification with the Commissioner of Data Protection that is published on a public register, so its privacy page and forms are written to that law. Mainland online sellers can use Dubai's eTrader licence through Invest in Dubai. The Dubai work we can show is ZAJEL's website, and two of our concept builds are set here.",
+        "Dubai is where trade, logistics, property, tourism and finance meet, so its sites often serve visitors, residents and companies at once, and a firm in the DIFC follows its own Data Protection Law (DIFC Law No. 5 of 2020) rather than the federal one. Under it, a firm files a notification with the Commissioner of Data Protection that is published on a public register, so its privacy page and forms are written to that law. Mainland online sellers can use Dubai's eTrader licence through Invest in Dubai. The Dubai work we can show is ZAJEL's website, and four of our concept builds are set here.",
     },
     {
       place: "Abu Dhabi",
@@ -147,7 +147,7 @@ const page: GccWebPage = {
     },
   ],
   conceptsTitle: "Sites you can open, and the Dubai work.",
-  concepts: ["car-rental-website-dubai", "college-website-dubai", "school-website-abu-dhabi"],
+  concepts: ["car-rental-website-dubai", "college-website-dubai", "school-website-abu-dhabi", "restaurant-website-dubai", "real-estate-website-dubai"],
   workTitle: "Client work for a Dubai business",
   work: [
     {
@@ -210,7 +210,7 @@ const page: GccWebPage = {
     {
       title: "Sites you can click through",
       body:
-        "Our UAE concept builds are complete, working websites for fictional brands: a Dubai car rental, a Dubai college and an Abu Dhabi school. Open them on your phone and judge the speed and the details yourself. Every page says it is a concept build.",
+        "Our UAE concept builds are complete, working websites for fictional brands: a Dubai car rental, a Dubai college, a Dubai restaurant group, a Dubai property brokerage and an Abu Dhabi school. Open them on your phone and judge the speed and the details yourself. Every page says it is a concept build.",
       link: { text: "concept builds", href: "/projects" },
     },
     {

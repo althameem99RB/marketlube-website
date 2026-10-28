@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en" data-concept="clinic-website-kochi" data-concept-brand="Thelima Polyclinic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/demos/_kit/concept.css">
+<script src="/demos/_kit/concept.js"></script>
+<title>Thelima Polyclinic | Multi-specialty polyclinic in Kochi (concept build by Marketlube)</title>
+<meta name="description" content="A concept build by Marketlube: the website for Thelima Polyclinic, a fictional multi-specialty outpatient clinic in Kadavanthra, Kochi, with every doctor's OP hours, every consultation fee and an appointment request in English and Malayalam.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EEF0E6">
+<link rel="icon" type="image/svg+xml" href="/demos/clinic-website-kochi/mark.svg">
+<script>
+ (function () {
+  try {
+   if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    var r = document.documentElement;
+    r.classList.add("motion");
+    setTimeout(function () { if (!window.__thMotion) r.classList.remove("motion"); }, 4000);
+   }
+   if (localStorage.getItem("thelima-lang") === "ml") document.documentElement.classList.add("ml-first");
+  } catch (e) {}
+ })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&amp;family=Manjari:wght@400;700&amp;display=swap">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/demos/clinic-website-kochi/img/hero-640.avif 640w, /demos/clinic-website-kochi/img/hero-1024.avif 1024w, /demos/clinic-website-kochi/img/hero-1600.avif 1600w, /demos/clinic-website-kochi/img/hero-2400.avif 2400w" imagesizes="(min-width: 1080px) 58vw, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="/demos/_vendor/lenis.css">
+<link rel="stylesheet" href="/demos/clinic-website-kochi/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="util" id="top">
+ <div class="wrap util-row">
+  <p class="pill" id="status-pill"><span class="dot" aria-hidden="true"></span><span class="pill-text">OP 8 am to 8 pm, Monday to Saturday</span></p>
+  <p class="util-desk">Front desk <a href="tel:+910000000000">+91 00000 00000</a></p>
+  <div class="lang" role="group" aria-label="Which language leads in timings and notes">
+   <button type="button" data-lang="en" aria-pressed="true">English</button>
+   <button type="button" data-lang="ml" aria-pressed="false" lang="ml">മലയാളം</button>
+  </div>
+ </div>
+</div>
+
+<header class="site-head">
+ <div class="wrap head-row">
+  <a class="brand" href="#top" aria-label="Thelima Polyclinic, back to the start of the page">
+   <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#23285A"/><rect x="14" y="14" width="15" height="15" rx="2.5" fill="#EEF0E6"/><path d="M35 29V14a15 15 0 0 1 15 15Z" fill="#EEF0E6"/><rect x="14" y="35" width="15" height="15" rx="2.5" fill="#EEF0E6"/><rect x="35" y="35" width="15" height="15" rx="2.5" fill="#EEF0E6"/></svg>
+   <span class="brand-words">
+    <span class="brand-name">Thelima</span>
+    <span class="brand-sub">Polyclinic, Kochi</span>
+   </span>
+   <span class="brand-ml" lang="ml">തെളിമ</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+   <ul>
+    <li><a href="#departments">Departments</a></li>
+    <li><a href="#op">OP timings</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#lab">Lab and pharmacy</a></li>
+    <li><a href="#visit">Your visit</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul>
+  </nav>
+  <a class="btn btn-solid head-cta" href="#request">Request an appointment</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+ </div>
+ <div class="menu" id="menu" hidden>
+  <nav class="menu-inner wrap" aria-label="Mobile">
+   <ul class="menu-links">
+    <li><a href="#departments">Departments <span lang="ml">വിഭാഗങ്ങൾ</span></a></li>
+    <li><a href="#op">OP timings <span lang="ml">ഒ.പി. സമയം</span></a></li>
+    <li><a href="#doctors">Doctors <span lang="ml">ഡോക്ടർമാർ</span></a></li>
+    <li><a href="#lab">Lab and pharmacy <span lang="ml">ലാബ്, ഫാർമസി</span></a></li>
+    <li><a href="#visit">Your visit <span lang="ml">ആദ്യ സന്ദർശനം</span></a></li>
+    <li><a href="#contact">Contact <span lang="ml">എങ്ങനെ എത്താം</span></a></li>
+   </ul>
+   <div class="menu-foot">
+    <p class="menu-status" data-status="op">OP 8 am to 8 pm, Monday to Saturday</p>
+    <p>Front desk <a href="tel:+910000000000">+91 00000 00000</a>, 8 am to 8 pm</p>
+    <a class="btn btn-clay" href="#request">Request an appointment</a>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+
+ <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+   <p class="kicker">Kadavanthra, Kochi <span aria-hidden="true">·</span> <span lang="ml">തെളിമ പോളിക്ലിനിക്</span></p>
+   <h1 class="hero-title" id="hero-title">Clear care, close to home.</h1>
+   <p class="hero-ml" lang="ml">തെളിമയുള്ള പരിചരണം, വീടിനരികെ.</p>
+   <p class="hero-lead">Ten outpatient departments, a lab, a pharmacy and X-ray under one roof in Kadavanthra. Every doctor's OP hours are on this page, in English and Malayalam, so you know who is in before you leave home.</p>
+   <div class="hero-btns">
+    <a class="btn btn-solid" href="#op" data-today>See today's OP board</a>
+    <a class="btn btn-line" href="#request">Request an appointment</a>
+   </div>
+  </div>
+  <div class="hero-media">
+   <figure class="hero-fig">
+    <div class="hero-frame">
+     <picture>
+      <source type="image/avif" srcset="/demos/clinic-website-kochi/img/hero-640.avif 640w, /demos/clinic-website-kochi/img/hero-1024.avif 1024w, /demos/clinic-website-kochi/img/hero-1600.avif 1600w, /demos/clinic-website-kochi/img/hero-2400.avif 2400w" sizes="(min-width: 1080px) 58vw, 100vw">
+      <img class="hero-img" src="/demos/clinic-website-kochi/img/hero-1600.webp" srcset="/demos/clinic-website-kochi/img/hero-640.webp 640w, /demos/clinic-website-kochi/img/hero-1024.webp 1024w, /demos/clinic-website-kochi/img/hero-1600.webp 1600w, /demos/clinic-website-kochi/img/hero-2400.webp 2400w" sizes="(min-width: 1080px) 58vw, 100vw" width="2752" height="1536" fetchpriority="high" alt="A lime-washed three-storey clinic building with teak louvres and a laterite planter after rain in Kochi, an older man in a white mundu walking towards the porch">
+     </picture>
+    </div>
+    <figcaption class="hero-cap">The front porch on a June morning, just after rain. Drop-off is at the steps.</figcaption>
+   </figure>
+   <div class="today" aria-label="Today at Thelima, by Kochi time">
+    <div class="today-cell">
+     <p class="today-k"><span>OP</span> <span lang="ml">ഒ.പി.</span></p>
+     <p class="today-h" data-hours="op">8 am to 8 pm</p>
+     <p class="today-s" data-status="op">Monday to Saturday</p>
+    </div>
+    <div class="today-cell">
+     <p class="today-k"><span>Lab</span> <span lang="ml">ലാബ്</span></p>
+     <p class="today-h" data-hours="lab">7 am to 8 pm</p>
+     <p class="today-s" data-status="lab">Monday to Saturday</p>
+    </div>
+    <div class="today-cell">
+     <p class="today-k"><span>Pharmacy</span> <span lang="ml">ഫാർമസി</span></p>
+     <p class="today-h" data-hours="pharmacy">7.30 am to 10 pm</p>
+     <p class="today-s" data-status="pharmacy">Every day</p>
+    </div>
+    <div class="today-cell">
+     <p class="today-k"><span>X-ray and ECG</span> <span lang="ml">എക്സ്-റേ, ഇ.സി.ജി.</span></p>
+     <p class="today-h" data-hours="xray">8 am to 8 pm</p>
+     <p class="today-s" data-status="xray">Monday to Saturday</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec depts" id="departments" aria-labelledby="dep-title">
+  <div class="wrap">
+   <div class="sec-head" data-rv>
+    <p class="kicker"><span class="num">01</span> Departments <span lang="ml">വിഭാഗങ്ങൾ</span></p>
+    <h2 id="dep-title">Ten departments, A to J</h2>
+    <p class="sec-intro">Each department lists what it usually sees, so you can choose where to start. If you are not sure, start with General Medicine. The doctor will refer you within the clinic if needed.</p>
+   </div>
+   <div class="dep-grid">
+    <figure class="dep-fig" data-clip>
+     <img src="/demos/clinic-website-kochi/img/consult-960.webp" srcset="/demos/clinic-website-kochi/img/consult-640.webp 640w, /demos/clinic-website-kochi/img/consult-960.webp 960w, /demos/clinic-website-kochi/img/consult-1280.webp 1280w, /demos/clinic-website-kochi/img/consult-1600.webp 1600w" sizes="(min-width: 1080px) 32vw, 100vw" width="1856" height="2304" loading="lazy" decoding="async" alt="An empty consultation room with a wooden desk, a stethoscope, a wall blood pressure monitor, an examination couch with a paper roll and a clay-coloured curtain beside a louvred window">
+     <figcaption>Room 4, first floor. Every consultation room has a basin, a couch and a curtain that closes all the way.</figcaption>
+    </figure>
+    <ol class="dep-list" id="dep-list">
+     <li class="dep" data-dept="A">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">A</span><div class="dep-names"><h3>General Medicine</h3><p class="ml" lang="ml">ജനറൽ മെഡിസിൻ</p><p class="dep-next" data-next="A"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-a">What we see</button><a class="dep-req" href="#request" data-req-dept="A">Request here</a></div>
+      <ul class="dep-sees" id="dep-a" hidden><li>Fever and infections</li><li>Blood pressure and cholesterol</li><li>Breathing complaints</li><li>Tiredness</li><li>General check-ups</li><li>Fitness certificates and medical forms for work or study</li></ul>
+     </li>
+     <li class="dep" data-dept="B">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">B</span><div class="dep-names"><h3>Paediatrics</h3><p class="ml" lang="ml">കുട്ടികളുടെ വിഭാഗം</p><p class="dep-next" data-next="B"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-b">What we see</button><a class="dep-req" href="#request" data-req-dept="B">Request here</a></div>
+      <ul class="dep-sees" id="dep-b" hidden><li>Newborn and child check-ups</li><li>Growth and feeding questions</li><li>Fevers, coughs and rashes</li><li>The national immunisation schedule</li></ul>
+     </li>
+     <li class="dep" data-dept="C">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">C</span><div class="dep-names"><h3>Obstetrics and Gynaecology</h3><p class="ml" lang="ml">പ്രസവ, സ്ത്രീരോഗ വിഭാഗം</p><p class="dep-next" data-next="C"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-c">What we see</button><a class="dep-req" href="#request" data-req-dept="C">Request here</a></div>
+      <ul class="dep-sees" id="dep-c" hidden><li>Antenatal OP visits</li><li>Period problems</li><li>Menopause</li><li>Family planning advice</li><li>Routine screening</li></ul>
+     </li>
+     <li class="dep" data-dept="D">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">D</span><div class="dep-names"><h3>Orthopaedics</h3><p class="ml" lang="ml">അസ്ഥിരോഗ വിഭാഗം</p><p class="dep-next" data-next="D"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-d">What we see</button><a class="dep-req" href="#request" data-req-dept="D">Request here</a></div>
+      <ul class="dep-sees" id="dep-d" hidden><li>Joint and back pain</li><li>Sprains and minor fractures, with X-ray on site</li><li>Sports injuries</li><li>Follow-up after surgery done elsewhere</li></ul>
+     </li>
+     <li class="dep" data-dept="E">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">E</span><div class="dep-names"><h3>ENT</h3><p class="ml" lang="ml">ഇ.എൻ.ടി.</p><p class="dep-next" data-next="E"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-e">What we see</button><a class="dep-req" href="#request" data-req-dept="E">Request here</a></div>
+      <ul class="dep-sees" id="dep-e" hidden><li>Ear pain and wax</li><li>Hearing concerns</li><li>Sinus trouble</li><li>Throat and voice complaints</li><li>Dizziness</li></ul>
+     </li>
+     <li class="dep" data-dept="F">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">F</span><div class="dep-names"><h3>Dermatology</h3><p class="ml" lang="ml">ത്വക്‌രോഗ വിഭാഗം</p><p class="dep-next" data-next="F"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-f">What we see</button><a class="dep-req" href="#request" data-req-dept="F">Request here</a></div>
+      <ul class="dep-sees" id="dep-f" hidden><li>Rashes and allergies</li><li>Acne</li><li>Fungal infections common in the monsoon</li><li>Hair and nail concerns</li></ul>
+     </li>
+     <li class="dep" data-dept="G">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">G</span><div class="dep-names"><h3>Diabetes and Thyroid</h3><p class="ml" lang="ml">പ്രമേഹം, തൈറോയ്ഡ്</p><p class="dep-next" data-next="G"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-g">What we see</button><a class="dep-req" href="#request" data-req-dept="G">Request here</a></div>
+      <ul class="dep-sees" id="dep-g" hidden><li>Diabetes reviews with same-morning fasting tests</li><li>Thyroid checks</li><li>Diet guidance with our dietitian on Saturdays</li></ul>
+     </li>
+     <li class="dep" data-dept="H">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">H</span><div class="dep-names"><h3>Cardiology</h3><p class="ml" lang="ml">ഹൃദ്രോഗ വിഭാഗം</p><p class="dep-next" data-next="H"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-h">What we see</button><a class="dep-req" href="#request" data-req-dept="H">Request here</a></div>
+      <ul class="dep-sees" id="dep-h" hidden><li>OP review for chest discomfort and palpitations</li><li>Blood pressure that will not settle</li><li>ECG and echo on site</li><li>Follow-up after a hospital stay</li></ul>
+     </li>
+     <li class="dep" data-dept="I">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">I</span><div class="dep-names"><h3>Dental</h3><p class="ml" lang="ml">ദന്തരോഗ വിഭാഗം</p><p class="dep-next" data-next="I"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-i">What we see</button><a class="dep-req" href="#request" data-req-dept="I">Request here</a></div>
+      <ul class="dep-sees" id="dep-i" hidden><li>Check-ups and cleaning</li><li>Fillings</li><li>Children's dental visits</li><li>Tooth pain</li></ul>
+     </li>
+     <li class="dep" data-dept="J">
+      <div class="dep-top"><span class="dep-letter" aria-hidden="true">J</span><div class="dep-names"><h3>Physiotherapy</h3><p class="ml" lang="ml">ഫിസിയോതെറാപ്പി</p><p class="dep-next" data-next="J"></p></div></div>
+      <div class="dep-acts"><button class="dep-toggle" type="button" aria-expanded="false" aria-controls="dep-j">What we see</button><a class="dep-req" href="#request" data-req-dept="J">Request here</a></div>
+      <ul class="dep-sees" id="dep-j" hidden><li>Back and neck pain</li><li>Recovery after injury or surgery</li><li>Exercises for older patients</li><li>All by doctor's referral or a first assessment</li></ul>
+     </li>
+    </ol>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec op" id="op" aria-labelledby="op-title">
+  <div class="wrap">
+   <div class="sec-head sec-head-row" data-rv>
+    <div>
+     <p class="kicker"><span class="num">02</span> OP timings <span lang="ml">ഒ.പി. സമയം</span></p>
+     <h2 id="op-title">Who is in, day by day</h2>
+    </div>
+    <p class="sec-intro">The regular OP timings, with the next seven days below. Timings can change when a doctor is on leave, so the desk confirms your time when you request a slot.</p>
+   </div>
+
+   <div class="finder" id="finder">
+    <div class="finder-ctl">
+     <div class="ctl">
+      <p class="ctl-label" id="lbl-dept"><span class="step">1</span> Department <span lang="ml">വിഭാഗം</span></p>
+      <div class="chips" id="dept-chips" role="group" aria-labelledby="lbl-dept"></div>
+     </div>
+     <div class="ctl">
+      <p class="ctl-label" id="lbl-day"><span class="step">2</span> Day <span lang="ml">ദിവസം</span></p>
+      <div class="days" id="day-radios" role="radiogroup" aria-labelledby="lbl-day"></div>
+     </div>
+    </div>
+
+    <div class="board-wrap" id="board-wrap">
+     <div class="board" id="board">
+      <div class="board-hl" id="board-hl" aria-hidden="true"></div>
+      <table class="board-t" id="board-t">
+       <caption class="sr">OP timetable, departments by day of the week. Times are Kochi time.</caption>
+       <thead><tr id="board-head"><th scope="col" class="b-dept">Department</th></tr></thead>
+       <tbody id="board-body"></tbody>
+      </table>
+     </div>
+    </div>
+
+    <div class="results">
+     <div class="results-head" aria-live="polite">
+      <h3 id="res-title">Sessions today</h3>
+      <p class="res-meta" id="res-meta"></p>
+     </div>
+     <div class="half" id="half" role="group" aria-label="Morning or evening sessions"><button type="button" data-h="m" aria-pressed="true">Morning <b></b></button><button type="button" data-h="e" aria-pressed="false">Evening <b></b></button></div>
+     <ul class="res-list" id="res-list"></ul>
+    </div>
+    <noscript><p class="nojs">General Medicine: Monday to Saturday 8 am to 1 pm and 4 pm to 8 pm, Sunday 8 am to 1 pm. Paediatrics: Monday to Saturday 9 am to 1 pm; Monday, Wednesday, Friday 5 pm to 7 pm; Sunday 9 am to 12 noon. Other departments: please call the desk.</p></noscript>
+   </div>
+
+   <div class="op-notes">
+    <p class="note bi" data-rv><span class="en">Sunday: General Medicine and Paediatrics only, mornings.</span><span class="ml" lang="ml">ഞായറാഴ്ച രാവിലെ ജനറൽ മെഡിസിനും കുട്ടികളുടെ വിഭാഗവും മാത്രം.</span></p>
+    <div class="fees" data-rv>
+     <p class="fees-k">Consultation fees <span lang="ml">കൺസൾട്ടേഷൻ ഫീസ്</span></p>
+     <dl class="fees-list">
+      <div><dt>General Medicine</dt><dd>₹350</dd></div>
+      <div><dt>Specialist departments</dt><dd>₹500</dd></div>
+      <div><dt>Dental and physiotherapy first assessment</dt><dd>₹400</dd></div>
+     </dl>
+     <p class="fees-note">A review for the same concern within 7 days has no consultation fee. Tests, scans and medicines are billed separately at the counter, with a printed bill.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec docs" id="doctors" aria-labelledby="doc-title">
+  <div class="wrap">
+   <div class="sec-head sec-head-row" data-rv>
+    <div>
+     <p class="kicker"><span class="num">03</span> Doctors <span lang="ml">ഡോക്ടർമാർ</span></p>
+     <h2 id="doc-title">The doctors, and when to find them</h2>
+    </div>
+    <p class="sec-intro">A directory, not an advertisement: names, departments and OP days. Qualifications and registration details are shown in full on a live site.</p>
+   </div>
+   <p class="swipe-hint">Swipe sideways for all eleven.</p>
+   <ul class="doc-grid" id="doc-grid">
+    <li class="doc" data-doc="tessa" data-dept="A"><div class="doc-top"><span class="doc-letter" aria-hidden="true">A</span><p class="doc-dept">General Medicine<span lang="ml">ജനറൽ മെഡിസിൻ</span></p></div><h3>Dr Tessa M.</h3><ul class="doc-hours" data-hours-doc="tessa"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Hindi</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="tessa">Request with this doctor</a></li>
+    <li class="doc" data-doc="ajmal" data-dept="A"><div class="doc-top"><span class="doc-letter" aria-hidden="true">A</span><p class="doc-dept">General Medicine<span lang="ml">ജനറൽ മെഡിസിൻ</span></p></div><h3>Dr Ajmal P.</h3><ul class="doc-hours" data-hours-doc="ajmal"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Tamil</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="ajmal">Request with this doctor</a></li>
+    <li class="doc" data-doc="arjun" data-dept="B"><div class="doc-top"><span class="doc-letter" aria-hidden="true">B</span><p class="doc-dept">Paediatrics<span lang="ml">കുട്ടികളുടെ വിഭാഗം</span></p></div><h3>Dr Arjun P.</h3><ul class="doc-hours" data-hours-doc="arjun"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Hindi</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="arjun">Request with this doctor</a></li>
+    <li class="doc" data-doc="rehana" data-dept="C"><div class="doc-top"><span class="doc-letter" aria-hidden="true">C</span><p class="doc-dept">Obstetrics and Gynaecology<span lang="ml">പ്രസവ, സ്ത്രീരോഗ വിഭാഗം</span></p></div><h3>Dr Rehana K.</h3><ul class="doc-hours" data-hours-doc="rehana"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Hindi</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="rehana">Request with this doctor</a></li>
+    <li class="doc" data-doc="vivek" data-dept="D"><div class="doc-top"><span class="doc-letter" aria-hidden="true">D</span><p class="doc-dept">Orthopaedics<span lang="ml">അസ്ഥിരോഗ വിഭാഗം</span></p></div><h3>Dr Vivek E.</h3><ul class="doc-hours" data-hours-doc="vivek"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Tamil</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="vivek">Request with this doctor</a></li>
+    <li class="doc" data-doc="liya" data-dept="E"><div class="doc-top"><span class="doc-letter" aria-hidden="true">E</span><p class="doc-dept">ENT<span lang="ml">ഇ.എൻ.ടി.</span></p></div><h3>Dr Liya C.</h3><ul class="doc-hours" data-hours-doc="liya"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="liya">Request with this doctor</a></li>
+    <li class="doc" data-doc="fathima" data-dept="F"><div class="doc-top"><span class="doc-letter" aria-hidden="true">F</span><p class="doc-dept">Dermatology<span lang="ml">ത്വക്‌രോഗ വിഭാഗം</span></p></div><h3>Dr Fathima N.</h3><ul class="doc-hours" data-hours-doc="fathima"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Hindi</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="fathima">Request with this doctor</a></li>
+    <li class="doc" data-doc="joel" data-dept="G"><div class="doc-top"><span class="doc-letter" aria-hidden="true">G</span><p class="doc-dept">Diabetes and Thyroid<span lang="ml">പ്രമേഹം, തൈറോയ്ഡ്</span></p></div><h3>Dr Joel K.</h3><ul class="doc-hours" data-hours-doc="joel"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Tamil</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="joel">Request with this doctor</a></li>
+    <li class="doc" data-doc="hari" data-dept="H"><div class="doc-top"><span class="doc-letter" aria-hidden="true">H</span><p class="doc-dept">Cardiology<span lang="ml">ഹൃദ്രോഗ വിഭാഗം</span></p></div><h3>Dr Hari M.</h3><ul class="doc-hours" data-hours-doc="hari"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Hindi</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="hari">Request with this doctor</a></li>
+    <li class="doc" data-doc="anjali" data-dept="I"><div class="doc-top"><span class="doc-letter" aria-hidden="true">I</span><p class="doc-dept">Dental<span lang="ml">ദന്തരോഗ വിഭാഗം</span></p></div><h3>Dr Anjali V.</h3><ul class="doc-hours" data-hours-doc="anjali"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Kannada</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="anjali">Request with this doctor</a></li>
+    <li class="doc" data-doc="nimmy" data-dept="J"><div class="doc-top"><span class="doc-letter" aria-hidden="true">J</span><p class="doc-dept">Physiotherapy<span lang="ml">ഫിസിയോതെറാപ്പി</span></p></div><h3>Nimmy K. <span class="doc-role">Physiotherapist</span></h3><ul class="doc-hours" data-hours-doc="nimmy"></ul><p class="doc-lang"><span>Speaks</span> Malayalam, English, Hindi</p><p class="gap"><b>Qualifications and registration number</b> listed here on a live site</p><a class="doc-btn" href="#request" data-req-doc="nimmy">Request with this physiotherapist</a></li>
+    <li class="doc doc-note"><p class="doc-note-k">Sundays</p><p>A duty doctor sees General Medicine patients on Sunday mornings, 8 am to 1 pm. The desk tells you who is on duty when you request a slot.</p><p class="ml" lang="ml">ഞായറാഴ്ച രാവിലെ ഡ്യൂട്ടി ഡോക്ടർ.</p></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="sec lab" id="lab" aria-labelledby="lab-title">
+  <div class="wrap">
+   <div class="sec-head" data-rv>
+    <p class="kicker"><span class="num">04</span> Lab, pharmacy and imaging <span lang="ml">ലാബ്, ഫാർമസി, സ്കാനിംഗ്</span></p>
+    <h2 id="lab-title">Tests and medicines, on the ground floor</h2>
+   </div>
+   <p class="swipe-hint swipe-lab">Swipe sideways for the pharmacy and imaging.</p>
+   <div class="svc-grid">
+    <article class="svc">
+     <div class="svc-media" data-clip>
+      <img src="/demos/clinic-website-kochi/img/lab-1024.webp" srcset="/demos/clinic-website-kochi/img/lab-640.webp 640w, /demos/clinic-website-kochi/img/lab-1024.webp 1024w, /demos/clinic-website-kochi/img/lab-1600.webp 1600w, /demos/clinic-website-kochi/img/lab-2400.webp 2400w" sizes="(min-width: 960px) 32vw, 100vw" width="2528" height="1696" loading="lazy" decoding="async" alt="Gloved hands of a lab technician placing a blood sample tube into a rack beside an open centrifuge and a microscope">
+     </div>
+     <div class="svc-body">
+      <h3>Lab <span lang="ml">ലാബ്</span></h3>
+      <p class="live" data-status="lab">Mon to Sat 7 am to 8 pm</p>
+      <p>Mon to Sat 7 am to 8 pm. Sun 7 am to 12 noon. Fasting samples from 7 am. Most routine reports the same evening, on paper and by WhatsApp if you ask for it.</p>
+      <p class="ml" lang="ml">ഉപവാസം ആവശ്യമുള്ള പരിശോധനകൾക്ക് ലാബ് മുൻകൂട്ടി അറിയിക്കും.</p>
+     </div>
+    </article>
+    <article class="svc">
+     <div class="svc-media" data-clip>
+      <img src="/demos/clinic-website-kochi/img/pharmacy-1024.webp" srcset="/demos/clinic-website-kochi/img/pharmacy-640.webp 640w, /demos/clinic-website-kochi/img/pharmacy-1024.webp 1024w, /demos/clinic-website-kochi/img/pharmacy-1600.webp 1600w, /demos/clinic-website-kochi/img/pharmacy-2400.webp 2400w" sizes="(min-width: 960px) 32vw, 100vw" width="2400" height="1512" loading="lazy" decoding="async" alt="A pharmacist in a white coat over a sage kurta hands a small paper medicine packet across a worn wooden counter to an older man">
+     </div>
+     <div class="svc-body">
+      <h3>Pharmacy <span lang="ml">ഫാർമസി</span></h3>
+      <p class="live" data-status="pharmacy">Every day 7.30 am to 10 pm</p>
+      <p>Every day 7.30 am to 10 pm, Sundays included. Bring your prescription from any doctor. We give a printed bill with every purchase.</p>
+      <p class="ml" lang="ml">ഫാർമസി എല്ലാ ദിവസവും രാവിലെ 7.30 മുതൽ രാത്രി 10 വരെ.</p>
+     </div>
+    </article>
+    <article class="svc">
+     <div class="svc-media svc-type" aria-hidden="true">
+      <span class="t1">X-ray</span><span class="t2">ECG</span><span class="t3">Ultrasound</span><span class="t4">Echo</span>
+     </div>
+     <div class="svc-body">
+      <h3>Imaging and heart tests <span lang="ml">സ്കാനിംഗ്</span></h3>
+      <p class="live" data-status="xray">Mon to Sat 8 am to 8 pm</p>
+      <p>X-ray and ECG: Mon to Sat 8 am to 8 pm. Ultrasound and echo: by appointment, Mon to Sat 9 am to 5 pm. A doctor's request is needed for any scan.</p>
+      <p class="ml" lang="ml">അൾട്രാസൗണ്ട്, എക്കോ: മുൻകൂട്ടി സമയം എടുക്കണം.</p>
+     </div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec req" id="request" aria-labelledby="req-title">
+  <div class="wrap">
+   <div class="sec-head" data-rv>
+    <p class="kicker"><span class="num">05</span> Request an appointment <span lang="ml">അപ്പോയിന്റ്മെന്റ് അപേക്ഷ</span></p>
+    <h2 id="req-title">Ask for a slot. We call you back to confirm.</h2>
+   </div>
+   <div class="req-grid">
+    <form class="form" id="req-form" novalidate>
+     <div class="form-lead bi">
+      <span class="en">This is a request, not a confirmed booking. The desk calls or WhatsApps you within OP hours, usually within two hours, to give you a time.</span>
+      <span class="ml" lang="ml">ഇതൊരു അപേക്ഷ മാത്രമാണ്. സമയം ഉറപ്പിക്കാൻ ഞങ്ങൾ ഫോണിലോ വാട്സ്ആപ്പിലോ ബന്ധപ്പെടും.</span>
+     </div>
+     <div class="f-row f-2">
+      <div class="field">
+       <label for="f-name">Patient's name</label>
+       <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+       <p class="err" id="e-name"></p>
+      </div>
+      <div class="field">
+       <label for="f-mobile">Mobile number</label>
+       <input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required aria-describedby="e-mobile">
+       <p class="err" id="e-mobile"></p>
+      </div>
+     </div>
+     <fieldset class="field">
+      <legend>Reach me on</legend>
+      <div class="seg"><label><input type="radio" name="reach" value="Phone call" checked><span>Phone call</span></label><label><input type="radio" name="reach" value="WhatsApp"><span>WhatsApp</span></label></div>
+     </fieldset>
+     <div class="f-row f-2">
+      <div class="field">
+       <label for="f-dept">Department</label>
+       <select id="f-dept" name="dept" required aria-describedby="e-dept"><option value="">Choose a department</option></select>
+       <p class="err" id="e-dept"></p>
+      </div>
+      <div class="field">
+       <label for="f-doc">Doctor <span class="opt">(optional)</span></label>
+       <select id="f-doc" name="doctor"><option value="">Any doctor in this department</option></select>
+      </div>
+     </div>
+     <div class="f-row f-2">
+      <div class="field">
+       <label for="f-day">Preferred day</label>
+       <select id="f-day" name="day" required aria-describedby="e-day h-day"><option value="">Choose a department first</option></select>
+       <p class="hint" id="h-day">Days with no OP for this department are greyed out.</p>
+       <p class="err" id="e-day"></p>
+      </div>
+      <fieldset class="field">
+       <legend>Session</legend>
+       <div class="seg"><label><input type="radio" name="session" value="Morning" checked><span>Morning</span></label><label><input type="radio" name="session" value="Evening"><span>Evening</span></label></div>
+       <p class="err" id="e-session"></p>
+      </fieldset>
+     </div>
+     <div class="f-row f-2 f-seg">
+      <fieldset class="field">
+       <legend>First visit here?</legend>
+       <div class="seg"><label><input type="radio" name="first" value="Yes" checked><span>Yes</span></label><label><input type="radio" name="first" value="No"><span>No</span></label></div>
+      </fieldset>
+      <fieldset class="field">
+       <legend>For someone else?</legend>
+       <div class="seg"><label><input type="radio" name="other" value="No" checked><span>No</span></label><label><input type="radio" name="other" value="Yes"><span>Yes</span></label></div>
+      </fieldset>
+     </div>
+     <div class="field" id="other-wrap" hidden>
+      <label for="f-rel">Your name and relationship</label>
+      <input id="f-rel" name="relation" type="text" placeholder="For example: Meera, daughter" aria-describedby="e-rel">
+      <p class="err" id="e-rel"></p>
+     </div>
+     <div class="field">
+      <label for="f-reason">Short reason <span class="opt">(optional)</span></label>
+      <textarea id="f-reason" name="reason" rows="2" aria-describedby="h-reason"></textarea>
+      <p class="hint" id="h-reason">A few words is enough. Please do not share detailed medical history here.</p>
+     </div>
+     <div class="field consent">
+      <label class="check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent"><span>I agree that Thelima may use these details only to arrange this appointment and contact me about it. <a href="#privacy">How we handle your details</a></span></label>
+      <p class="err" id="e-consent"></p>
+     </div>
+     <div class="form-foot">
+      <button class="btn btn-solid" type="submit">Send request</button>
+      <p class="form-small">Nothing is booked until the desk confirms a time with you.</p>
+     </div>
+     <div class="done" id="req-done" hidden tabindex="-1">
+      <p class="done-k">Request received. We will call or WhatsApp you to confirm.</p>
+      <p class="done-s" id="done-sum"></p>
+      <p class="done-x">Concept build: nothing was sent and nobody will call.</p>
+     </div>
+    </form>
+
+    <aside class="req-side" aria-label="Your chosen slot and the front desk">
+     <div class="slot" id="slot-card">
+      <p class="slot-k">Your chosen slot <span lang="ml">തിരഞ്ഞെടുത്ത സമയം</span></p>
+      <p class="slot-main" id="slot-main">No slot chosen yet.</p>
+      <p class="slot-sub" id="slot-sub">Pick one on the OP board above, or fill in the form. The desk confirms the exact time.</p>
+      <p class="slot-bk">What to bring</p>
+      <ul class="slot-bring" id="slot-bring">
+       <li>A photo ID</li>
+       <li>Earlier prescriptions and reports</li>
+       <li>The medicines you take now, in their strips or bottles</li>
+      </ul>
+      <a class="btn btn-clay slot-wa" id="slot-wa" href="https://wa.me/910000000000">Send this on WhatsApp instead</a>
+     </div>
+     <div class="desk">
+      <p class="desk-k">Prefer to call?</p>
+      <p class="desk-n"><a href="tel:+910000000000">+91 00000 00000</a></p>
+      <p>8 am to 8 pm. WhatsApp the same number.</p>
+      <p class="ml" lang="ml">രാവിലെ 8 മുതൽ രാത്രി 8 വരെ.</p>
+     </div>
+    </aside>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec visit" id="visit" aria-labelledby="visit-title">
+  <div class="wrap visit-grid">
+   <div class="visit-text">
+    <div class="sec-head" data-rv>
+     <p class="kicker"><span class="num">06</span> Your first visit <span lang="ml">ആദ്യ സന്ദർശനം</span></p>
+     <h2 id="visit-title">What to bring on your first visit</h2>
+    </div>
+    <div class="prog" data-rv>
+     <p class="prog-t" id="prog-t" aria-live="polite">0 of 7 ready</p>
+     <div class="prog-bar" aria-hidden="true"><span id="prog-fill"></span></div>
+    </div>
+    <ul class="check-list" id="checklist">
+     <li><label><input type="checkbox" data-k="id"><span class="cb" aria-hidden="true"></span><span class="ct">A photo ID: Aadhaar, passport, driving licence or any government ID.<span class="ml" lang="ml">ആധാർ, പാസ്പോർട്ട് അല്ലെങ്കിൽ മറ്റേതെങ്കിലും തിരിച്ചറിയൽ രേഖ</span></span></label></li>
+     <li><label><input type="checkbox" data-k="rx"><span class="cb" aria-hidden="true"></span><span class="ct">Earlier prescriptions and reports, including those from hospitals abroad, in any language.<span class="ml" lang="ml">മുൻ കുറിപ്പടികളും റിപ്പോർട്ടുകളും, വിദേശത്തുനിന്നുള്ളവയും</span></span></label></li>
+     <li><label><input type="checkbox" data-k="meds"><span class="cb" aria-hidden="true"></span><span class="ct">The medicines you take now, in their strips or bottles.<span class="ml" lang="ml">ഇപ്പോൾ കഴിക്കുന്ന മരുന്നുകൾ, സ്ട്രിപ്പോടെ</span></span></label></li>
+     <li><label><input type="checkbox" data-k="ins"><span class="cb" aria-hidden="true"></span><span class="ct">Your insurance card or policy details, if you plan to claim.<span class="ml" lang="ml">ഇൻഷുറൻസ് കാർഡ് അല്ലെങ്കിൽ പോളിസി വിവരങ്ങൾ</span></span></label></li>
+     <li><label><input type="checkbox" data-k="imm"><span class="cb" aria-hidden="true"></span><span class="ct">For children: the immunisation card.<span class="ml" lang="ml">കുട്ടികൾക്ക്: പ്രതിരോധ കുത്തിവയ്പ് കാർഡ്</span></span></label></li>
+     <li><label><input type="checkbox" data-k="anc"><span class="cb" aria-hidden="true"></span><span class="ct">For antenatal visits: earlier scan reports and the antenatal card.<span class="ml" lang="ml">ഗർഭകാല പരിശോധനയ്ക്ക്: മുൻ സ്കാൻ റിപ്പോർട്ടുകളും കാർഡും</span></span></label></li>
+     <li><label><input type="checkbox" data-k="early"><span class="cb" aria-hidden="true"></span><span class="ct">Arrive 15 minutes early to register at the desk.<span class="ml" lang="ml">രജിസ്ട്രേഷന് 15 മിനിറ്റ് മുൻപ് എത്തുക</span></span></label></li>
+    </ul>
+   </div>
+   <figure class="visit-fig" data-clip>
+    <img src="/demos/clinic-website-kochi/img/reception-1024.webp" srcset="/demos/clinic-website-kochi/img/reception-640.webp 640w, /demos/clinic-website-kochi/img/reception-1024.webp 1024w, /demos/clinic-website-kochi/img/reception-1600.webp 1600w, /demos/clinic-website-kochi/img/reception-2400.webp 2400w" sizes="(min-width: 960px) 48vw, 100vw" width="2440" height="1696" loading="lazy" decoding="async" alt="A receptionist in a sage green kurta writes in an appointment register at an ash wood and indigo counter, with people waiting on wooden benches behind">
+    <figcaption>The front desk. Registration takes about five minutes.</figcaption>
+   </figure>
+  </div>
+ </section>
+
+ <section class="sec langs" aria-labelledby="lang-title">
+  <div class="wrap">
+   <div class="sec-head sec-head-row" data-rv>
+    <div>
+     <p class="kicker"><span class="num">07</span> Languages at the desk <span lang="ml">ഭാഷകൾ</span></p>
+     <h2 id="lang-title">Talk to us in your language</h2>
+    </div>
+    <p class="sec-intro">Our front desk team speaks Malayalam, English, Hindi, Tamil and Bengali. One of us reads Arabic, which helps when you bring reports from a hospital in the Gulf. If you need someone for another language, tell us when you request a slot and we will try to arrange it.</p>
+   </div>
+   <ul class="tiles">
+    <li class="tile" data-tile><span class="tw" lang="ml">നമസ്കാരം</span><span class="tn">Malayalam</span><span class="tx">speaks</span></li>
+    <li class="tile" data-tile><span class="tw">Hello</span><span class="tn">English</span><span class="tx">speaks</span></li>
+    <li class="tile" data-tile><span class="tw" lang="hi">नमस्ते</span><span class="tn">Hindi</span><span class="tx">speaks</span></li>
+    <li class="tile" data-tile><span class="tw" lang="ta">வணக்கம்</span><span class="tn">Tamil</span><span class="tx">speaks</span></li>
+    <li class="tile" data-tile><span class="tw" lang="bn">নমস্কার</span><span class="tn">Bengali</span><span class="tx">speaks</span></li>
+    <li class="tile tile-ar" data-tile><span class="tw" lang="ar" dir="rtl">مرحبا</span><span class="tn">Arabic</span><span class="tx">reads reports</span></li>
+   </ul>
+   <p class="gulf" data-rv><strong>Back from the Gulf?</strong> Bring your reports and the last prescription. The doctor will continue from there.</p>
+  </div>
+ </section>
+
+ <section class="sec ins" aria-labelledby="ins-title">
+  <div class="wrap ins-grid">
+   <div data-rv>
+    <p class="kicker"><span class="num">08</span> Insurance <span lang="ml">ഇൻഷുറൻസ്</span></p>
+    <h2 id="ins-title">Insurance and TPA</h2>
+    <p class="ins-copy">Most outpatient visits are paid at the counter and claimed afterwards. Our billing desk gives you an itemised bill and fills in the clinic's part of your claim form on the same day. Ask at the desk before your visit if you are not sure your policy covers outpatient care.</p>
+   </div>
+   <div class="slot-box" data-rv>
+    <p class="slot-box-k">Insurers and TPAs we work with</p>
+    <dl>
+     <div><dt>Insurance companies</dt><dd>Listed here on a live site</dd></div>
+     <div><dt>Third-party administrators (TPA)</dt><dd>Listed here on a live site</dd></div>
+     <div><dt>Government health schemes</dt><dd>Listed here on a live site</dd></div>
+    </dl>
+    <p class="slot-box-n">On a real clinic site this list comes from the clinic's current agreements and is kept up to date.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec emer" id="emergency" aria-labelledby="em-title">
+  <div class="wrap em-grid">
+   <div class="em-block" data-rv>
+    <p class="kicker kicker-ink">Emergency and after hours <span lang="ml">അടിയന്തര സാഹചര്യം</span></p>
+    <h2 id="em-title">In an emergency, do not wait for us</h2>
+    <p class="em-en">Thelima is an outpatient clinic, not an emergency hospital. For chest pain, breathing difficulty, a serious injury, sudden weakness or loss of consciousness, call <strong class="em-num">112</strong> or go straight to the nearest hospital casualty.</p>
+    <p class="em-ml" lang="ml">തെളിമ ഒരു ഒ.പി. ക്ലിനിക്കാണ്, അത്യാഹിത വിഭാഗമുള്ള ആശുപത്രിയല്ല. അടിയന്തര സാഹചര്യത്തിൽ 112-ൽ വിളിക്കുക, അല്ലെങ്കിൽ അടുത്തുള്ള ആശുപത്രിയുടെ കാഷ്വാലിറ്റിയിൽ എത്തുക.</p>
+   </div>
+   <div class="em-after" data-rv>
+    <p class="em-after-k">After 8 pm</p>
+    <p>For our own patients with a question about a report or a prescription after 8 pm, the duty nurse answers <a href="tel:+910000000000">+91 00000 00000</a> until 10 pm. After 10 pm, please call again from 8 am, or use 112 in an emergency.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec dir" id="contact" aria-labelledby="dir-title">
+  <div class="wrap dir-grid">
+   <div class="map" data-rv>
+    <svg viewBox="0 0 600 520" role="img" aria-labelledby="map-t map-d">
+     <title id="map-t">Stylised map of Kadavanthra</title>
+     <desc id="map-d">A simple drawing, not to scale: the backwater to the west, Sahodaran Ayyappan Road with the metro running along it from Kadavanthra station through Elamkulam to Vyttila hub, and Thelima a short walk north of Kadavanthra station.</desc>
+     <rect width="600" height="520" fill="#F8F9F3"/>
+     <path d="M0 0H130C110 90 150 160 118 250C96 320 128 410 104 520H0Z" fill="#D7DDC4"/>
+     <path d="M200 0V520M330 0V520M470 0V520M118 100H600M118 300H600M118 430H600" fill="none" stroke="#E2E4D8" stroke-width="2"/>
+     <g fill="none" stroke-linecap="round">
+      <path d="M118 170C220 180 300 210 380 280S500 400 600 440M300 0C296 90 290 160 283 214C278 300 268 400 262 520" stroke="#C9CCBC" stroke-width="18"/>
+      <path d="M118 170C220 180 300 210 380 280S500 400 600 440M300 0C296 90 290 160 283 214C278 300 268 400 262 520" stroke="#FFFFFF" stroke-width="14"/>
+      <path d="M130 171C220 180 300 210 380 280S500 400 535 408" stroke="#23285A" stroke-width="4" stroke-dasharray="2 9"/>
+      <path d="M283 214C300 190 318 168 336 150" stroke="#8A5A3F" stroke-width="3" stroke-dasharray="6 6"/>
+     </g>
+     <g fill="#23285A"><circle cx="283" cy="214" r="10"/><circle cx="380" cy="280" r="8"/><circle cx="535" cy="408" r="10"/></g>
+     <g fill="#EEF0E6"><circle cx="283" cy="214" r="4"/><circle cx="380" cy="280" r="3"/><circle cx="535" cy="408" r="4"/></g>
+     <path d="M336 84C320 84 310 96 310 110C310 128 336 150 336 150S362 128 362 110C362 96 352 84 336 84Z" fill="#D9B8A3" stroke="#23285A" stroke-width="3"/>
+     <circle cx="336" cy="109" r="8" fill="#23285A"/>
+     <g font-family="Albert Sans, sans-serif" font-size="15" fill="#1B1D21">
+      <text x="372" y="114" font-weight="700" font-size="18" fill="#23285A">Thelima</text>
+      <text x="372" y="134" font-size="12" fill="#8A5A3F">6 min walk</text>
+      <text x="262" y="248" text-anchor="end" font-weight="600">Kadavanthra metro</text>
+      <text x="394" y="272" font-size="13" fill="#5A5E66">Elamkulam</text>
+      <text x="520" y="452" text-anchor="end" font-weight="600">Vyttila hub</text>
+      <text x="140" y="156" font-size="12" fill="#5A5E66">Sahodaran Ayyappan Rd</text>
+      <text x="146" y="340" font-size="13" fill="#5A5E66">Panampilly Nagar</text>
+      <text x="20" y="470" font-size="14" fill="#5A5E66">Backwater</text>
+     </g>
+     <text x="580" y="506" text-anchor="end" font-family="Albert Sans, sans-serif" font-size="11" fill="#5A5E66">Not to scale</text>
+    </svg>
+   </div>
+   <div class="dir-text">
+    <div data-rv>
+     <p class="kicker"><span class="num">09</span> Directions and parking <span lang="ml">എങ്ങനെ എത്താം</span></p>
+     <h2 id="dir-title">Finding us in Kadavanthra</h2>
+     <p class="addr">Kadavanthra, Kochi, Kerala.</p>
+    </div>
+    <ul class="routes" data-rv>
+     <li><span class="r-k">By metro</span><span>Kadavanthra station, then about 6 minutes on foot.</span></li>
+     <li><span class="r-k">From Vyttila Mobility Hub</span><span>About 10 minutes by auto or taxi.</span></li>
+     <li><span class="r-k">From Ernakulam South railway station</span><span>About 10 minutes by road.</span></li>
+     <li><span class="r-k">From Cochin International Airport</span><span>Allow 75 minutes, more at peak hours.</span></li>
+    </ul>
+    <div class="park" data-rv>
+     <p class="park-k">Parking and access</p>
+     <p>Basement parking for 16 cars, free for patients. Two-wheeler parking along the side. A drop-off bay at the porch, a ramp at the side entrance and a wheelchair at the door: ask the security desk.</p>
+     <p class="ml" lang="ml">രോഗികൾക്ക് പാർക്കിംഗ് സൗജന്യം. റാമ്പും വീൽചെയറും ലഭ്യമാണ്.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec priv" id="privacy" aria-labelledby="priv-title">
+  <div class="wrap">
+   <div class="sec-head" data-rv>
+    <p class="kicker"><span class="num">10</span> Your details <span lang="ml">സ്വകാര്യത</span></p>
+    <h2 id="priv-title">Your booking details stay with us</h2>
+   </div>
+   <div class="priv-grid">
+    <ol class="priv-list" id="priv-list" data-rv>
+     <li>When you request an appointment, we collect your name, mobile number, the department and day you chose, and any short reason you type. We use them only to arrange and confirm this appointment and to contact you about it.</li>
+     <li>India's Digital Personal Data Protection Act, 2023 (No. 22 of 2023) says consent must be "free, specific, informed, unconditional and unambiguous with a clear affirmative action" (section 6(1)), so the consent box is never ticked for you.</li>
+     <li>You can withdraw your consent at any time, as easily as you gave it (section 6(4)). Tell the desk or reply to our message, and we stop using your request details.</li>
+     <li class="pm">We protect what we hold with "reasonable security safeguards to prevent personal data breach" (section 8(5)): booking details sit in a staff-only system, not in personal phones or group chats.</li>
+     <li class="pm">We erase request details once they are no longer needed for the appointment, unless a law requires us to keep them (section 8(7)). Medical records made during your visit are kept as medical record rules require.</li>
+     <li class="pm">You can ask for a summary of the personal data we hold about you (section 11) and ask us to correct or erase it (section 12). Our grievance contact, as section 13 provides: <a href="mailto:privacy@thelima.example">privacy@thelima.example</a>.</li>
+     <li class="pm">This notice is available in English and Malayalam, as section 5(3) allows.</li>
+    </ol>
+    <button class="btn btn-line priv-more" type="button" aria-expanded="false" aria-controls="priv-list">Read the full note</button>
+    <div class="priv-side" data-rv>
+     <p class="priv-ml" lang="ml">നിങ്ങൾ നൽകുന്ന വിവരങ്ങൾ ഈ അപ്പോയിന്റ്മെന്റിന് മാത്രമേ ഉപയോഗിക്കൂ. എപ്പോൾ വേണമെങ്കിലും സമ്മതം പിൻവലിക്കാം.</p>
+     <a class="priv-link" href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf" target="_blank" rel="noopener noreferrer">Read the Act (official text, Ministry of Electronics and Information Technology)</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="cta" aria-labelledby="cta-title">
+  <div class="wrap cta-grid">
+   <div>
+    <h2 id="cta-title">Need to see a doctor this week?</h2>
+    <p class="cta-live" id="cta-live">OP runs 8 am to 8 pm, Monday to Saturday.</p>
+    <p class="cta-ml" lang="ml">ഈ ആഴ്ച ഡോക്ടറെ കാണണോ? അപേക്ഷ അയയ്ക്കൂ, ഞങ്ങൾ വിളിക്കാം.</p>
+   </div>
+   <div class="cta-btns">
+    <a class="btn btn-clay" href="#request">Request an appointment</a>
+    <a class="btn btn-line-lt" href="#op" data-today>See the OP board</a>
+   </div>
+  </div>
+ </section>
+
+ <aside class="care" aria-label="How we talk about care">
+  <div class="wrap">
+   <p>This website gives practical information about the clinic: departments, timings, fees and how to visit. Nothing on it is medical advice. Please speak to a doctor about your own health. We do not publish success rates, patient testimonials or before-and-after pictures.</p>
+  </div>
+ </aside>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="foot-top">
+   <div class="foot-brand">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#EEF0E6"/><rect x="14" y="14" width="15" height="15" rx="2.5" fill="#171B40"/><path d="M35 29V14a15 15 0 0 1 15 15Z" fill="#171B40"/><rect x="14" y="35" width="15" height="15" rx="2.5" fill="#171B40"/><rect x="35" y="35" width="15" height="15" rx="2.5" fill="#171B40"/></svg>
+    <p class="foot-name">Thelima Polyclinic <span lang="ml">തെളിമ പോളിക്ലിനിക്</span></p>
+    <p class="foot-tag">Clear care, close to home.<span lang="ml">തെളിമയുള്ള പരിചരണം, വീടിനരികെ.</span></p>
+   </div>
+   <nav class="foot-cols" aria-label="Footer">
+    <div><p class="foot-k">Clinic</p><ul><li><a href="#departments">Departments</a></li><li><a href="#op">OP timings</a></li><li><a href="#doctors">Doctors</a></li></ul></div>
+    <div><p class="foot-k">Visit</p><ul><li><a href="#visit">First visit</a></li><li><a href="#contact">Directions</a></li><li><a href="#lab">Lab and pharmacy</a></li></ul></div>
+    <div><p class="foot-k">Help</p><ul><li><a href="#emergency">Emergency</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#request">Contact</a></li></ul></div>
+   </nav>
+   <div class="foot-contact">
+    <p class="foot-k">Contact</p>
+    <p>Kadavanthra, Kochi, Kerala</p>
+    <p><a href="tel:+910000000000">+91 00000 00000</a></p>
+    <p><a href="mailto:desk@thelima.example">desk@thelima.example</a></p>
+    <p class="foot-hours">OP Mon to Sat 8 am to 8 pm. Sun 8 am to 1 pm (General Medicine and Paediatrics). Pharmacy every day 7.30 am to 10 pm.</p>
+   </div>
+  </div>
+  <div class="foot-base">
+   <p>Thelima Polyclinic is an outpatient clinic. In an emergency call 112.</p>
+   <p class="foot-honest">Concept build by Marketlube. Thelima Polyclinic is a fictional brand: its people, prices and details are made up for this demo. <a href="/projects/clinic-website-kochi" target="_top">About this build</a></p>
+  </div>
+ </div>
+</footer>
+
+<script src="/demos/_vendor/gsap.min.js" defer></script>
+<script src="/demos/_vendor/ScrollTrigger.min.js" defer></script>
+<script src="/demos/_vendor/SplitText.min.js" defer></script>
+<script src="/demos/_vendor/lenis.min.js" defer></script>
+<script src="/demos/clinic-website-kochi/main.js" defer></script>
+</body>
+</html>

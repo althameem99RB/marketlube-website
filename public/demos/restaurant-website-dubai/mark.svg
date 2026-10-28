@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fustuq mark">
+  <rect width="64" height="64" rx="14" fill="#1C1917"/>
+  <g transform="rotate(35 32 32)">
+    <path d="M32 7A26.7 26.7 0 0 1 32 57A26.7 26.7 0 0 1 32 7Z" fill="#A8B57A"/>
+    <path d="M32 12.5A22.4 22.4 0 0 1 32 51.5A22.4 22.4 0 0 1 32 12.5Z" fill="#1C1917"/>
+    <path d="M28.6 3h6.8L32 16Z" fill="#1C1917"/>
+    <path d="M32 19A20.5 20.5 0 0 1 32 48A20.5 20.5 0 0 1 32 19Z" fill="#A8B57A"/>
+  </g>
+</svg>

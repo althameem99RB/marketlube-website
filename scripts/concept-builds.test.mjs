@@ -34,8 +34,8 @@ const routes = JSON.parse(readFileSync(path.join(ROOT, "scripts/routes.json"), "
 
 const demoPages = (c) => ["index.html", ...(c.extraPages ?? []).map((p) => p.href.split("/").pop())];
 
-test("twelve concept builds, each with a write-up route, a demo and its pictures", () => {
-  assert.equal(conceptBuilds.length, 12, "the twelve builds of 27 Oct 2026 (an entry shows only once shots.json has its pictures)");
+test("twenty-two concept builds, each with a write-up route, a demo and its pictures", () => {
+  assert.equal(conceptBuilds.length, 22, "the twelve builds of 27 Oct 2026 and the ten of wave 2, 28 Oct (an entry shows only once shots.json has its pictures)");
   assert.ok(routes.includes("/projects"), "the hub is a known route");
   for (const c of conceptBuilds) {
     assert.ok(routes.includes(`/projects/${c.slug}`), `${c.slug}: in scripts/routes.json`);
@@ -43,7 +43,7 @@ test("twelve concept builds, each with a write-up route, a demo and its pictures
     for (const s of [c.shots.cover, c.shots.desktop, c.shots.mobile, c.shots.mobileTop]) assert.ok(existsSync(path.join(PUB, s.src)), `${c.slug}: ${s.src}`);
     assert.ok(existsSync(path.join(PUB, c.shots.coverJpg)), `${c.slug}: ${c.shots.coverJpg}`);
   }
-  assert.equal(new Set(conceptBuilds.map((c) => c.brand.toLowerCase())).size, 12, "twelve different brands");
+  assert.equal(new Set(conceptBuilds.map((c) => c.brand.toLowerCase())).size, 22, "twenty-two different brands");
 });
 
 test("every write-up says it is a concept build and claims nothing a concept cannot", () => {

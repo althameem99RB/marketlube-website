@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Shadd mark</title>
+  <rect width="64" height="64" rx="8" fill="#C33A2C"/>
+  <path d="M15.5 12 V30 a8 8 0 0 0 8 8 H40.5 a8 8 0 0 0 8 -8 V12" fill="none" stroke="#F4F2EC" stroke-width="7.5"/>
+  <path d="M32 18 V38" fill="none" stroke="#F4F2EC" stroke-width="7.5"/>
+  <rect x="9" y="46" width="46" height="7.5" fill="#F4F2EC"/>
+</svg>

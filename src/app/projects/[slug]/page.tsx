@@ -24,7 +24,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { DevicePreview } from "@/components/projects/DevicePreview";
 import { C, INK } from "@/components/sections/places/markets";
-import { conceptBuilds, getConceptBuild, livePath, MARKET_IN, type ConceptBuild } from "@/content/concept-builds";
+import { article, conceptBuilds, getConceptBuild, livePath, MARKET_IN, type ConceptBuild } from "@/content/concept-builds";
 import { buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -83,7 +83,7 @@ export default async function ConceptBuildPage({ params }: { params: Promise<{ s
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "@id": `${SITE_URL}${path}#work`,
-    name: `${c.brand}: a ${c.kind} concept for ${c.city}`,
+    name: `${c.brand}: ${article(c.kind)} ${c.kind} concept for ${c.city}`,
     genre: "Concept website",
     description: c.summary,
     url: `${SITE_URL}${path}`,
@@ -116,7 +116,7 @@ export default async function ConceptBuildPage({ params }: { params: Promise<{ s
           <>
             <p>{c.summary}</p>
             <p className="mt-4 text-[0.9375rem] text-fg-3">
-              A concept build: {c.brand} is a fictional brand we created to show how we design and build a {c.kind} for{" "}
+              A concept build: {c.brand} is a fictional brand we created to show how we design and build {article(c.kind)} {c.kind} for{" "}
               {c.city}. It is not a client and not a real company; our client work is on the{" "}
               <Link href="/work" className={link}>
                 work page
@@ -170,7 +170,7 @@ export default async function ConceptBuildPage({ params }: { params: Promise<{ s
       {/* 3. Design decisions */}
       <section aria-label="Design decisions" className="container-x section-y border-t border-line">
         <SplitHeading className="max-w-[20ch] text-display-l text-fg">
-          {`How we designed a ${c.kind} for ${c.city}`}
+          {`How we designed ${article(c.kind)} ${c.kind} for ${c.city}`}
         </SplitHeading>
         <ul className="mt-10 grid gap-x-10 gap-y-8 border-t border-line pt-8 md:mt-14 md:grid-cols-2">
           {c.decisions.map((d) => (
@@ -297,7 +297,7 @@ export default async function ConceptBuildPage({ params }: { params: Promise<{ s
       <section aria-label="A site like this for your business" className="container-x section-y border-t border-line">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           <SplitHeading className="max-w-[18ch] text-display-l text-fg lg:col-span-5">
-            {`Need a ${c.kind} like this?`}
+            {`Need ${article(c.kind)} ${c.kind} like this?`}
           </SplitHeading>
           <div className="max-w-[62ch] space-y-5 text-lead text-fg-2 lg:col-span-7">
             <p>

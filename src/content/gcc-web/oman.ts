@@ -2,7 +2,7 @@ import type { GccWebPage } from "./index";
 
 /*
  * Oman (27 Oct 2026). Facts from the sourced research of the same day; every legal or tax point is one the research
- * confirmed with high or medium confidence. No Omani client yet: no `work`, and the one concept build is labelled.
+ * confirmed with high or medium confidence. No Omani client yet: no `work`, and the concept builds are labelled.
  */
 const READ = "27 Oct 2026";
 
@@ -118,8 +118,8 @@ const page: GccWebPage = {
       body: "Salalah, the capital of Dhofar, runs on two calendars: the Port of Salalah and the Salalah Free Zone all year, and the khareef monsoon season from about June to September, when visitors arrive in large numbers. Hotels, tour operators, apartment and car-rental firms need booking sites that hold up at the khareef peak, with Arabic for visitors from the rest of the Gulf and a phone checkout with Apple Pay. Logistics firms near the port need the same tender-ready profile as Sohar's.",
     },
   ],
-  conceptsTitle: "A concept build for Muscat.",
-  concepts: ["construction-company-website-muscat"],
+  conceptsTitle: "Concept builds for Muscat and Salalah.",
+  concepts: ["construction-company-website-muscat", "resort-website-salalah"],
   pricesTitle: "What a website for Oman costs.",
   prices: ["web-site", "web-nextjs", "care-web"],
   currency: "OMR",
@@ -159,7 +159,7 @@ const page: GccWebPage = {
     },
     {
       title: "A working site you can open",
-      body: "Hasik Engineering and Contracting is a concept build: a complete contractor website we built for a fictional Muscat brand, live for you to click through. It is not a client. We have not yet built a website for a client in Oman, so we show you how we work instead of a list of names.",
+      body: "Hasik Engineering and Contracting and Fazayah are concept builds: a complete contractor website for a fictional Muscat brand and a resort website for a fictional Salalah one, live for you to click through. Neither is a client. We have not yet built a website for a client in Oman, so we show you how we work instead of a list of names.",
     },
     {
       title: "One team after launch",

@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en" data-concept="gym-website-kuwait" data-concept-brand="Shadd Athletic Club">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/demos/_kit/concept.css">
+<script src="/demos/_kit/concept.js"></script>
+<title>Shadd Athletic Club | Strength and fitness club in Salmiya (concept build by Marketlube)</title>
+<meta name="description" content="A concept build by Marketlube: the website of Shadd Athletic Club, a fictional strength and fitness club in Salmiya, Kuwait, with separate men's and ladies' floors, a live weekly timetable, a Ramadan week and prices in KWD.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#C33A2C">
+<link rel="icon" href="/demos/gym-website-kuwait/mark.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var h = document.documentElement;
+    h.classList.add("js");
+    try { if (localStorage.getItem("shadd-ramadan") === "1") h.classList.add("is-ramadan-boot"); } catch (e) {}
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      h.classList.add("js-motion");
+      setTimeout(function () { if (!window.__shaddReady) h.classList.remove("js-motion"); }, 4000);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap&text=%D8%B4%D9%8E%D8%AF%D9%91%D9%86%D8%A7%D8%AF%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%20%D8%B4%D8%AF%20%D8%AD%D9%8A%D9%84%D9%83">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+  imagesrcset="/demos/gym-website-kuwait/img/hero-640.avif 640w, /demos/gym-website-kuwait/img/hero-1024.avif 1024w, /demos/gym-website-kuwait/img/hero-1600.avif 1600w, /demos/gym-website-kuwait/img/hero-2400.avif 2400w"
+  imagesizes="(min-width: 1000px) 46vw, 100vw">
+<link rel="stylesheet" href="/demos/_vendor/lenis.css">
+<link rel="stylesheet" href="/demos/gym-website-kuwait/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Shadd Athletic Club, back to the start">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="8" fill="#C33A2C"/><path d="M15.5 12 V30 a8 8 0 0 0 8 8 H40.5 a8 8 0 0 0 8 -8 V12" fill="none" stroke="#F4F2EC" stroke-width="7.5"/><path d="M32 18 V38" fill="none" stroke="#F4F2EC" stroke-width="7.5"/><rect x="9" y="46" width="46" height="7.5" fill="#F4F2EC"/></svg>
+      <span class="brand-word">Shadd</span>
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span class="brand-ar" lang="ar" dir="rtl">شَدّ</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#timetable">Timetable</a></li>
+        <li><a href="#floors">Two floors</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#trial">Free trial</a></li>
+        <li><a href="#training">Personal training</a></li>
+        <li><a href="#ramadan">Ramadan</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-red header-cta" href="#trial">Book a free trial</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuSheet">
+      <span class="menu-btn-label">Menu</span>
+      <span class="menu-btn-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+  <div class="menu-sheet" id="menuSheet" hidden>
+    <nav class="wrap" aria-label="Mobile">
+      <ul class="menu-list">
+        <li><a href="#timetable">Timetable</a></li>
+        <li><a href="#floors">Two floors</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#trial">Free trial</a></li>
+        <li><a href="#training">Personal training</a></li>
+        <li><a href="#ramadan">Ramadan</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+      <a class="btn btn-red menu-cta" href="#trial">Book a free trial</a>
+      <p class="menu-foot">Salmiya, Kuwait. Men's floor on the ground floor, ladies' floor upstairs with its own door.</p>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="hero-band">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-chalk">Salmiya, Kuwait <span aria-hidden="true">·</span> Strength and conditioning club since 2017</p>
+          <h1 id="heroTitle" class="hero-title" data-split>This week at Shadd.</h1>
+          <p class="hero-lede">Two floors, two entrances, one timetable. Pick a class, check the places left, and book it in a minute. Your first visit is free.</p>
+          <div class="btn-row">
+            <a class="btn btn-chalk" href="#trial">Book a free trial</a>
+            <a class="btn btn-outline-chalk" href="#membership">See membership prices</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <div class="hero-photo-in">
+            <picture>
+              <source type="image/avif" sizes="(min-width: 1000px) 46vw, 100vw" srcset="/demos/gym-website-kuwait/img/hero-640.avif 640w, /demos/gym-website-kuwait/img/hero-1024.avif 1024w, /demos/gym-website-kuwait/img/hero-1600.avif 1600w, /demos/gym-website-kuwait/img/hero-2400.avif 2400w">
+              <img src="/demos/gym-website-kuwait/img/hero-1600.webp" srcset="/demos/gym-website-kuwait/img/hero-640.webp 640w, /demos/gym-website-kuwait/img/hero-1024.webp 1024w, /demos/gym-website-kuwait/img/hero-1600.webp 1600w, /demos/gym-website-kuwait/img/hero-2400.webp 2400w" sizes="(min-width: 1000px) 46vw, 100vw" width="2400" height="1340" fetchpriority="high" alt="A quiet strength floor in morning daylight: a row of black power racks under tall windows, a chalked concrete pillar, and a man seen from behind chalking his hands beside a loaded barbell.">
+            </picture>
+          </div>
+          <figcaption>The men's floor on Saturday, just before Strength Basics at 7 am.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="tt" id="timetable" aria-labelledby="ttTitle">
+      <div class="wrap">
+        <div class="tt-top">
+          <div class="tt-head-copy">
+            <h2 class="tt-title" id="ttTitle"><span id="ttWeekName">The regular week</span>, Saturday to Friday</h2>
+            <p class="ramadan-line" id="ramadanLine" aria-live="polite"><span class="ramadan-line-on">Ramadan hours: classes from 9:30 pm, floors open until 3 am.</span><span class="ramadan-line-off">Regular week: men's floor from 5:30 am, ladies' floor from 6 am.</span></p>
+          </div>
+          <ul class="legend" aria-label="Floor colours">
+            <li><span class="sq sq-m" aria-hidden="true"></span>Men's floor, ground</li>
+            <li><span class="sq sq-l" aria-hidden="true"></span>Ladies' floor, first floor</li>
+            <li><span class="sq sq-k" aria-hidden="true"></span>Kids and family</li>
+          </ul>
+          <button class="switch" id="ramadanSwitch" type="button" role="switch" aria-checked="false">
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <span class="switch-label">Ramadan timetable</span>
+          </button>
+        </div>
+        <details class="tt-filters" id="ttFilters" open>
+        <summary>Filter classes <span id="fCount"></span></summary>
+        <div class="tt-controls">
+          <div class="ctl" role="group" aria-labelledby="fFloorLbl">
+            <span class="ctl-label" id="fFloorLbl">Floor</span>
+            <div class="seg" data-filter="floor">
+              <button type="button" aria-pressed="true" data-value="all">All</button>
+              <button type="button" aria-pressed="false" data-value="M"><span class="sq sq-m" aria-hidden="true"></span>Men's floor</button>
+              <button type="button" aria-pressed="false" data-value="L"><span class="sq sq-l" aria-hidden="true"></span>Ladies' floor</button>
+              <button type="button" aria-pressed="false" data-value="K"><span class="sq sq-k" aria-hidden="true"></span>Kids and family</button>
+            </div>
+          </div>
+          <div class="ctl" role="group" aria-labelledby="fTimeLbl">
+            <span class="ctl-label" id="fTimeLbl">Time of day</span>
+            <div class="seg" data-filter="tod">
+              <button type="button" aria-pressed="true" data-value="all">Any time</button>
+              <button type="button" aria-pressed="false" data-value="morning">Morning</button>
+              <button type="button" aria-pressed="false" data-value="afternoon">Afternoon</button>
+              <button type="button" aria-pressed="false" data-value="evening">Evening</button>
+              <button type="button" aria-pressed="false" data-value="late">After 9 pm</button>
+            </div>
+          </div>
+          <div class="ctl ctl-sel">
+            <label class="ctl-label" for="fType">Class type</label>
+            <select id="fType" data-filter="type">
+              <option value="all">All classes</option>
+              <option value="strength">Strength</option>
+              <option value="conditioning">Conditioning</option>
+              <option value="mobility">Mobility and Pilates</option>
+            </select>
+          </div>
+          <div class="ctl ctl-sel">
+            <label class="ctl-label" for="fLevel">Level</label>
+            <select id="fLevel" data-filter="level">
+              <option value="all">All levels</option>
+              <option value="beg">Beginner friendly</option>
+              <option value="int">Intermediate</option>
+              <option value="adv">Advanced</option>
+            </select>
+          </div>
+        </div>
+        </details>
+        <p class="tt-status" id="ttStatus" role="status" aria-live="polite">Showing 32 classes on all floors this week.</p>
+
+        <div class="tt-tabs" id="ttTabs" aria-label="Choose a day">
+          <button class="tt-tab" type="button" id="tab-0" data-day="0" aria-controls="day-0" tabindex="-1"><span class="tt-tab-num">01</span><span class="tt-tab-day">Sat</span></button><button class="tt-tab" type="button" id="tab-1" data-day="1" aria-controls="day-1" tabindex="-1"><span class="tt-tab-num">02</span><span class="tt-tab-day">Sun</span></button><button class="tt-tab" type="button" id="tab-2" data-day="2" aria-controls="day-2" tabindex="-1"><span class="tt-tab-num">03</span><span class="tt-tab-day">Mon</span></button><button class="tt-tab" type="button" id="tab-3" data-day="3" aria-controls="day-3" tabindex="-1"><span class="tt-tab-num">04</span><span class="tt-tab-day">Tue</span></button><button class="tt-tab" type="button" id="tab-4" data-day="4" aria-controls="day-4" tabindex="-1"><span class="tt-tab-num">05</span><span class="tt-tab-day">Wed</span></button><button class="tt-tab" type="button" id="tab-5" data-day="5" aria-controls="day-5" tabindex="-1"><span class="tt-tab-num">06</span><span class="tt-tab-day">Thu</span></button><button class="tt-tab" type="button" id="tab-6" data-day="6" aria-controls="day-6" tabindex="-1"><span class="tt-tab-num">07</span><span class="tt-tab-day">Fri</span></button>
+        </div>
+        <div class="tt-week" id="ttWeek">
+          <div class="tt-day" id="day-0" data-day="0"><h3 class="tt-head"><span class="tt-num" aria-hidden="true">01</span><span class="tt-name">Sat<span class="vh">urday 01</span></span><span class="tt-today">Today</span></h3><ol class="tt-list"><li class="cls cls-M" data-id="w0"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>7:00</b><i>am</i></span><span class="cls-name">Strength Basics</span><span class="cls-meta"><span class="vh">Men's floor, </span>Faisal, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.25"></i></span><span class="cls-left">9 of 12 places left</span></span></button></li><li class="cls cls-K" data-id="w1"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>9:30</b><i>am</i></span><span class="cls-name">Family Saturday</span><span class="cls-meta"><span class="vh">Kids and family, </span>Yousef and Dana, All levels</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.63"></i></span><span class="cls-left">6 of 16 places left</span></span></button></li><li class="cls cls-L" data-id="w2"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>10:00</b><i>am</i></span><span class="cls-name">Ladies' Strength</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Noura, Intermediate</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.5"></i></span><span class="cls-left">6 of 12 places left</span></span></button></li><li class="cls cls-M" data-id="w3"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>5:30</b><i>pm</i></span><span class="cls-name">Row and Ride Intervals</span><span class="cls-meta"><span class="vh">Men's floor, </span>Omar, Intermediate</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.6"></i></span><span class="cls-left">4 of 10 places left</span></span></button></li><li class="cls cls-L" data-id="w4"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>7:00</b><i>pm</i></span><span class="cls-name">Mat Pilates</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Maryam, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.36"></i></span><span class="cls-left">9 of 14 places left</span></span></button></li></ol><p class="tt-empty" hidden>No classes match on Saturday. Try another filter.</p></div><div class="tt-day" id="day-1" data-day="1"><h3 class="tt-head"><span class="tt-num" aria-hidden="true">02</span><span class="tt-name">Sun<span class="vh">day 02</span></span><span class="tt-today">Today</span></h3><ol class="tt-list"><li class="cls cls-M" data-id="w5"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>6:15</b><i>am</i></span><span class="cls-name">Barbell Club</span><span class="cls-meta"><span class="vh">Men's floor, </span>Faisal, Advanced</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.7"></i></span><span class="cls-left is-low">3 of 10 places left</span></span></button></li><li class="cls cls-L" data-id="w6"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>9:30</b><i>am</i></span><span class="cls-name">Kettlebell Flow</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Hessa, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.5"></i></span><span class="cls-left">6 of 12 places left</span></span></button></li><li class="cls cls-K" data-id="w7"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>4:30</b><i>pm</i></span><span class="cls-name">Kids Movement</span><span class="cls-meta"><span class="vh">Kids and family, </span>Yousef, Ages 7 to 12</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.17"></i></span><span class="cls-left">10 of 12 places left</span></span></button></li><li class="cls cls-M" data-id="w8"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>6:30</b><i>pm</i></span><span class="cls-name">Boxing Conditioning</span><span class="cls-meta"><span class="vh">Men's floor, </span>Omar, Intermediate</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.86"></i></span><span class="cls-left is-low">2 of 14 places left</span></span></button></li><li class="cls cls-L" data-id="w9"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>8:00</b><i>pm</i></span><span class="cls-name">Ladies' Strength</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Noura, Intermediate</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.42"></i></span><span class="cls-left">7 of 12 places left</span></span></button></li></ol><p class="tt-empty" hidden>No classes match on Sunday. Try another filter.</p></div><div class="tt-day" id="day-2" data-day="2"><h3 class="tt-head"><span class="tt-num" aria-hidden="true">03</span><span class="tt-name">Mon<span class="vh">day 03</span></span><span class="tt-today">Today</span></h3><ol class="tt-list"><li class="cls cls-M" data-id="w10"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>6:15</b><i>am</i></span><span class="cls-name">Strength Basics</span><span class="cls-meta"><span class="vh">Men's floor, </span>Faisal, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.5"></i></span><span class="cls-left">6 of 12 places left</span></span></button></li><li class="cls cls-L" data-id="w11"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>10:00</b><i>am</i></span><span class="cls-name">Mobility and Core</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Maryam, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.86"></i></span><span class="cls-left is-low">2 of 14 places left</span></span></button></li><li class="cls cls-K" data-id="w12"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>5:00</b><i>pm</i></span><span class="cls-name">Teen Strength</span><span class="cls-meta"><span class="vh">Kids and family, </span>Yousef, Ages 13 to 16</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.7"></i></span><span class="cls-left is-low">3 of 10 places left</span></span></button></li><li class="cls cls-M" data-id="w13"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>7:00</b><i>pm</i></span><span class="cls-name">Hybrid Engine</span><span class="cls-meta"><span class="vh">Men's floor, </span>Omar, Advanced</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.42"></i></span><span class="cls-left">7 of 12 places left</span></span></button></li><li class="cls cls-L" data-id="w14"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>7:30</b><i>pm</i></span><span class="cls-name">Row and Ride Intervals</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Dana, Intermediate</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.3"></i></span><span class="cls-left">7 of 10 places left</span></span></button></li></ol><p class="tt-empty" hidden>No classes match on Monday. Try another filter.</p></div><div class="tt-day" id="day-3" data-day="3"><h3 class="tt-head"><span class="tt-num" aria-hidden="true">04</span><span class="tt-name">Tue<span class="vh">sday 04</span></span><span class="tt-today">Today</span></h3><ol class="tt-list"><li class="cls cls-M" data-id="w15"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>6:15</b><i>am</i></span><span class="cls-name">Row and Ride Intervals</span><span class="cls-meta"><span class="vh">Men's floor, </span>Omar, Intermediate</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.6"></i></span><span class="cls-left">4 of 10 places left</span></span></button></li><li class="cls cls-L" data-id="w16"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>9:30</b><i>am</i></span><span class="cls-name">Ladies' Strength</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Noura, Intermediate</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.75"></i></span><span class="cls-left is-low">3 of 12 places left</span></span></button></li><li class="cls cls-K" data-id="w17"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>4:30</b><i>pm</i></span><span class="cls-name">Kids Movement</span><span class="cls-meta"><span class="vh">Kids and family, </span>Yousef, Ages 7 to 12</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.42"></i></span><span class="cls-left">7 of 12 places left</span></span></button></li><li class="cls cls-M" data-id="w18"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>6:30</b><i>pm</i></span><span class="cls-name">Barbell Club</span><span class="cls-meta"><span class="vh">Men's floor, </span>Faisal, Advanced</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0"></i></span><span class="cls-left">10 of 10 places left</span></span></button></li><li class="cls cls-L" data-id="w19"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>8:00</b><i>pm</i></span><span class="cls-name">Kettlebell Flow</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Hessa, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.67"></i></span><span class="cls-left">4 of 12 places left</span></span></button></li></ol><p class="tt-empty" hidden>No classes match on Tuesday. Try another filter.</p></div><div class="tt-day" id="day-4" data-day="4"><h3 class="tt-head"><span class="tt-num" aria-hidden="true">05</span><span class="tt-name">Wed<span class="vh">nesday 05</span></span><span class="tt-today">Today</span></h3><ol class="tt-list"><li class="cls cls-M" data-id="w20"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>6:15</b><i>am</i></span><span class="cls-name">Mobility and Core</span><span class="cls-meta"><span class="vh">Men's floor, </span>Omar, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.5"></i></span><span class="cls-left">7 of 14 places left</span></span></button></li><li class="cls cls-L" data-id="w21"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>10:00</b><i>am</i></span><span class="cls-name">Mat Pilates</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Maryam, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.07"></i></span><span class="cls-left">13 of 14 places left</span></span></button></li><li class="cls cls-K" data-id="w22"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>5:00</b><i>pm</i></span><span class="cls-name">Teen Strength</span><span class="cls-meta"><span class="vh">Kids and family, </span>Dana, Ages 13 to 16</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.6"></i></span><span class="cls-left">4 of 10 places left</span></span></button></li><li class="cls cls-M" data-id="w23"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>7:00</b><i>pm</i></span><span class="cls-name">Strength Basics</span><span class="cls-meta"><span class="vh">Men's floor, </span>Faisal, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.67"></i></span><span class="cls-left">4 of 12 places left</span></span></button></li><li class="cls cls-L" data-id="w24"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>7:30</b><i>pm</i></span><span class="cls-name">Hybrid Engine</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Dana, Advanced</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.33"></i></span><span class="cls-left">8 of 12 places left</span></span></button></li></ol><p class="tt-empty" hidden>No classes match on Wednesday. Try another filter.</p></div><div class="tt-day" id="day-5" data-day="5"><h3 class="tt-head"><span class="tt-num" aria-hidden="true">06</span><span class="tt-name">Thu<span class="vh">rsday 06</span></span><span class="tt-today">Today</span></h3><ol class="tt-list"><li class="cls cls-M" data-id="w25"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>6:15</b><i>am</i></span><span class="cls-name">Barbell Club</span><span class="cls-meta"><span class="vh">Men's floor, </span>Faisal, Advanced</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.5"></i></span><span class="cls-left">5 of 10 places left</span></span></button></li><li class="cls cls-L" data-id="w26"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>9:30</b><i>am</i></span><span class="cls-name">Mobility and Core</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Hessa, Beginner friendly</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.14"></i></span><span class="cls-left">12 of 14 places left</span></span></button></li><li class="cls cls-M" data-id="w27"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>6:00</b><i>pm</i></span><span class="cls-name">Boxing Conditioning</span><span class="cls-meta"><span class="vh">Men's floor, </span>Omar, Intermediate</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.64"></i></span><span class="cls-left">5 of 14 places left</span></span></button></li><li class="cls cls-L" data-id="w28"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>7:00</b><i>pm</i></span><span class="cls-name">Ladies' Strength</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Noura, Intermediate</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.33"></i></span><span class="cls-left">8 of 12 places left</span></span></button></li></ol><p class="tt-empty" hidden>No classes match on Thursday. Try another filter.</p></div><div class="tt-day" id="day-6" data-day="6"><h3 class="tt-head"><span class="tt-num" aria-hidden="true">07</span><span class="tt-name">Fri<span class="vh">day 07</span></span><span class="tt-today">Today</span></h3><ol class="tt-list"><li class="cls cls-M" data-id="w29"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>3:30</b><i>pm</i></span><span class="cls-name">Open Floor Strength</span><span class="cls-meta"><span class="vh">Men's floor, </span>Faisal, All levels</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.69"></i></span><span class="cls-left">5 of 16 places left</span></span></button></li><li class="cls cls-L" data-id="w30"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>4:00</b><i>pm</i></span><span class="cls-name">Ladies' Open Floor</span><span class="cls-meta"><span class="vh">Ladies' floor, </span>Noura, All levels</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.64"></i></span><span class="cls-left">5 of 14 places left</span></span></button></li><li class="cls cls-K" data-id="w31"><button class="cls-btn" type="button" aria-haspopup="dialog"><span class="cls-time"><b>5:00</b><i>pm</i></span><span class="cls-name">Family Friday Rowing</span><span class="cls-meta"><span class="vh">Kids and family, </span>Yousef and Hessa, All levels</span><span class="cls-cap"><span class="cls-bar" aria-hidden="true"><i style="--f:0.67"></i></span><span class="cls-left">4 of 12 places left</span></span></button></li></ol><p class="tt-empty" hidden>No classes match on Friday. Try another filter.</p></div>
+        </div>
+        <p class="tt-note">Places are held for 10 minutes after the class starts. Can't make it? Cancel up to 2 hours before and the place goes to the next person.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="floors section" id="floors" aria-labelledby="floorsTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">One building, two floors</p>
+        <h2 id="floorsTitle" class="h2" data-split>Two floors. Two doors.</h2>
+      </header>
+      <div class="floors-grid">
+        <article class="floor floor-m rv" aria-labelledby="floorMTitle">
+          <div class="floor-copy">
+            <p class="floor-tag">Ground floor</p>
+            <h3 id="floorMTitle" class="h3">Men's floor</h3>
+            <p class="floor-lede">Racks, platforms, rowers and a 20-metre turf lane. Coaches on the floor from opening to close.</p>
+            <ul class="tick-list">
+              <li>Main entrance on the front street</li>
+              <li>Open Saturday to Thursday 5:30 am to midnight, Friday 1 pm to midnight</li>
+              <li>Changing rooms with lockers and showers</li>
+              <li>Coaches: Faisal, Omar, Yousef</li>
+            </ul>
+          </div>
+          <div class="floor-photo img-reveal">
+            <img src="/demos/gym-website-kuwait/img/turf-1024.webp" srcset="/demos/gym-website-kuwait/img/turf-640.webp 640w, /demos/gym-website-kuwait/img/turf-1024.webp 1024w, /demos/gym-website-kuwait/img/turf-1600.webp 1600w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="1195" loading="lazy" decoding="async" alt="A man in a grey t-shirt, seen from behind, pushing a loaded sled down a green turf lane, with power racks and wooden lifting platforms along the wall.">
+            <span class="shade" aria-hidden="true"></span>
+          </div>
+        </article>
+        <article class="floor floor-l rv" aria-labelledby="floorLTitle">
+          <div class="floor-copy">
+            <p class="floor-tag">First floor</p>
+            <h3 id="floorLTitle" class="h3">Ladies' floor</h3>
+            <p class="floor-lede">A full floor of its own, with its own door, its own lift and women coaches only.</p>
+            <ul class="tick-list">
+              <li>Separate entrance and drop-off bay on the side street</li>
+              <li>Open Saturday to Thursday 6 am to 11 pm, Friday 3 pm to 10 pm</li>
+              <li>Frosted windows, no view in from the street or the men's floor</li>
+              <li>Coaches: Noura, Maryam, Hessa, Dana</li>
+            </ul>
+          </div>
+          <div class="floor-photo floor-photo-tall img-reveal">
+            <img src="/demos/gym-website-kuwait/img/ladies-window-600.webp" srcset="/demos/gym-website-kuwait/img/ladies-window-480.webp 480w, /demos/gym-website-kuwait/img/ladies-window-600.webp 600w" sizes="(min-width: 900px) 40vw, 100vw" width="600" height="450" loading="lazy" decoding="async" alt="A woman in a sports hijab and a loose long-sleeved top, seen from behind, stands by a frosted window in a studio with a steel-blue wall.">
+            <span class="shade" aria-hidden="true"></span>
+          </div>
+        </article>
+      </div>
+      <p class="floors-note">Men and women never share a floor, a staircase or a changing room. Kids classes run in Studio B on the ground floor, with its own door.</p>
+    </div>
+  </section>
+
+  <section class="ladies" id="ladies" aria-labelledby="ladiesTitle">
+    <div class="wrap ladies-grid">
+      <div class="ladies-copy">
+        <p class="eyebrow eyebrow-chalk">The ladies' floor</p>
+        <h2 id="ladiesTitle" class="h2" data-split>Run by women, for women.</h2>
+        <p class="ladies-lede">Everyone who works on the first floor is a woman: coaches, front desk and cleaning team. Book, train, shower and leave without seeing the men's floor.</p>
+      </div>
+      <figure class="ladies-photo img-reveal">
+        <img src="/demos/gym-website-kuwait/img/changing-1024.webp" srcset="/demos/gym-website-kuwait/img/changing-640.webp 640w, /demos/gym-website-kuwait/img/changing-1024.webp 1024w, /demos/gym-website-kuwait/img/changing-1600.webp 1600w" sizes="(min-width: 1000px) 48vw, 100vw" width="1600" height="1073" loading="lazy" decoding="async" alt="An empty ladies' changing room with steel-blue lockers with round wooden knobs, a long oak bench, stacked white towels and frosted shower doors in soft daylight.">
+        <span class="shade" aria-hidden="true"></span>
+      </figure>
+      <ol class="practices">
+        <li class="practice rv-card">
+          <span class="practice-num" aria-hidden="true">01</span>
+          <h3 class="h4">Women coaches only.</h3>
+          <p>Every class and every personal training hour on the ladies' floor is coached by a woman.</p>
+        </li>
+        <li class="practice rv-card">
+          <span class="practice-num" aria-hidden="true">02</span>
+          <h3 class="h4">Private changing rooms.</h3>
+          <p>Lockers with your own code, private shower cubicles, hair dryers and a quiet prayer corner.</p>
+        </li>
+        <li class="practice rv-card">
+          <span class="practice-num" aria-hidden="true">03</span>
+          <h3 class="h4">No cameras inside.</h3>
+          <p>Cameras cover the outside doors only. None on the floor, none in the changing rooms.</p>
+        </li>
+        <li class="practice rv-card">
+          <span class="practice-num" aria-hidden="true">04</span>
+          <h3 class="h4">Your own way in.</h3>
+          <p>A side-street entrance with a covered drop-off bay, so drivers and family can wait in the shade.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="membership section" id="membership" aria-labelledby="memTitle">
+    <div class="wrap">
+      <header class="sec-head sec-head-split">
+        <div>
+          <p class="eyebrow">Membership, in Kuwaiti dinar</p>
+          <h2 id="memTitle" class="h2" data-split>Pay for the months you train.</h2>
+        </div>
+        <p class="sec-lede">Pick a term, add coaching or freeze days if you want them, and the total adds itself up. Same price on both floors.</p>
+      </header>
+
+      <form class="builder" id="builder" aria-label="Membership builder" novalidate>
+        <div class="plans-col">
+          <fieldset class="plans">
+            <legend class="vh">Choose your term</legend>
+            <label class="plan rv-card">
+              <input type="radio" name="term" value="1">
+              <span class="plan-term">1 month</span>
+              <span class="plan-price"><small>KWD</small>35</span>
+              <span class="plan-rows">
+                <span><b>Per month</b> KWD 35</span>
+                <span><b>Joining fee</b> KWD 10</span>
+                <span><b>Freeze days</b> None</span>
+              </span>
+            </label>
+            <label class="plan rv-card">
+              <input type="radio" name="term" value="3">
+              <span class="plan-term">3 months</span>
+              <span class="plan-price"><small>KWD</small>95</span>
+              <span class="plan-rows">
+                <span><b>Per month</b> KWD 31.7</span>
+                <span><b>Joining fee</b> KWD 10</span>
+                <span><b>Freeze days</b> 7 days</span>
+              </span>
+            </label>
+            <label class="plan rv-card">
+              <input type="radio" name="term" value="6">
+              <span class="plan-term">6 months</span>
+              <span class="plan-price"><small>KWD</small>175</span>
+              <span class="plan-rows">
+                <span><b>Per month</b> KWD 29.2</span>
+                <span><b>Joining fee</b> Waived</span>
+                <span><b>Freeze days</b> 15 days</span>
+              </span>
+            </label>
+            <label class="plan plan-best rv-card">
+              <input type="radio" name="term" value="12" checked>
+              <span class="plan-flag">Most days for your dinar</span>
+              <span class="plan-term">12 months</span>
+              <span class="plan-price"><small>KWD</small>310</span>
+              <span class="plan-rows">
+                <span><b>Per month</b> KWD 25.8</span>
+                <span><b>Joining fee</b> Waived</span>
+                <span><b>Freeze days</b> 30 days</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="includes">
+            <h3 class="h4">Every plan includes</h3>
+            <ul class="tick-list tick-ink">
+              <li>All classes on your floor</li>
+              <li>Open floor at any opening hour</li>
+              <li>One coached induction</li>
+              <li>Towel and locker</li>
+            </ul>
+          </div>
+          <div class="addons">
+            <h3 class="h4">Also at the desk</h3>
+            <ul class="addon-list">
+              <li><span>Kids class pass</span><b>KWD 22 a month for one child, KWD 38 for two</b></li>
+              <li><span>Day pass</span><b>KWD 5</b></li>
+              <li><span>10-visit card</span><b>KWD 40, valid 3 months</b></li>
+            </ul>
+          </div>
+          <div class="mem-notes">
+            <p>Pay at the desk or online by KNET, Visa or Mastercard. Instalments on 6 and 12-month plans: pay in two parts, a month apart.</p>
+            <p>Travelling or unwell? Freeze your plan from the app or at the desk, in blocks of 7 days or more, up to your plan's freeze days.</p>
+            <p>Bring your Civil ID (or passport for visitors) when you join.</p>
+          </div>
+        </div>
+
+        <aside class="build" aria-labelledby="buildTitle" data-floor="M">
+          <div class="build-head">
+            <h3 class="build-title" id="buildTitle">Build your membership</h3>
+            <div class="seg seg-ink" role="radiogroup" aria-label="Your floor" id="buildFloor">
+              <button type="button" role="radio" aria-checked="true" data-value="M"><span class="sq sq-m" aria-hidden="true"></span>Men's floor</button>
+              <button type="button" role="radio" aria-checked="false" data-value="L" tabindex="-1"><span class="sq sq-l" aria-hidden="true"></span>Ladies' floor</button>
+            </div>
+            <p class="build-same">Same price on both floors.</p>
+          </div>
+
+          <fieldset class="build-field">
+            <legend>Personal training</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="pt" value="0" checked><span>None</span></label>
+              <label class="chip"><input type="radio" name="pt" value="8"><span>8 sessions</span></label>
+              <label class="chip"><input type="radio" name="pt" value="16"><span>16 sessions</span></label>
+              <label class="chip"><input type="radio" name="pt" value="24"><span>24 sessions</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="build-field">
+            <legend>Extra freeze days</legend>
+            <div class="stepper">
+              <button type="button" class="step-btn" id="freezeMinus" aria-label="Fewer freeze days">&minus;</button>
+              <output id="freezeOut" for="freezeMinus freezePlus" aria-live="polite">0 extra days</output>
+              <button type="button" class="step-btn" id="freezePlus" aria-label="More freeze days">+</button>
+            </div>
+            <p class="build-hint">In 7-day blocks, KWD 5 a block, on top of the days in your plan.</p>
+          </fieldset>
+
+          <fieldset class="build-field">
+            <legend>Kids class pass</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="kids" value="0" checked><span>None</span></label>
+              <label class="chip"><input type="radio" name="kids" value="1"><span>1 child</span></label>
+              <label class="chip"><input type="radio" name="kids" value="2"><span>2 children</span></label>
+            </div>
+          </fieldset>
+
+          <dl class="sum" id="sum"></dl>
+          <div class="total">
+            <span class="total-label">Total</span>
+            <span class="total-num"><small>KWD</small><span id="totalNum">310</span></span>
+          </div>
+          <p class="total-sub" id="totalSub">About KWD 25.8 a month, before coaching.</p>
+          <div class="build-live" id="buildLive">
+            <p id="buildHours">Your floor: Saturday to Thursday 5:30 am to midnight, Friday 1 pm to midnight.</p>
+            <p id="buildCount">16 classes on the men's floor this week.</p>
+            <p id="buildTrial" class="build-trial" hidden></p>
+          </div>
+          <button type="submit" class="btn btn-red btn-block">Reserve this plan</button>
+          <p class="build-done" id="buildDone" role="status" hidden></p>
+        </aside>
+      </form>
+
+      <div class="btn-row mem-ctas">
+        <a class="btn btn-ink" href="#trial">Start with a free trial</a>
+        <button class="btn btn-outline-ink" type="button" data-open="corpDlg">Ask about corporate plans</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="trial section" id="trial" aria-labelledby="trialTitle">
+    <div class="wrap trial-grid">
+      <div class="trial-copy">
+        <p class="eyebrow">Free trial and day pass</p>
+        <h2 id="trialTitle" class="h2" data-split>Your first visit is on us.</h2>
+        <p class="sec-lede">One free class or one free open-floor visit for anyone who has not trained with us before. After that, a day pass is KWD 5.</p>
+        <ol class="trial-steps-list" aria-hidden="true">
+          <li class="is-on"><span>01</span>What you want</li>
+          <li><span>02</span>Your floor</li>
+          <li><span>03</span>Day and time</li>
+          <li><span>04</span>Your details</li>
+        </ol>
+      </div>
+
+      <div class="stepper-panel" id="trialPanel">
+        <form id="trialForm" class="trial-form" novalidate>
+          <div class="trial-progress" aria-hidden="true"><span id="trialBar"></span></div>
+
+          <fieldset class="tstep" data-step="1">
+            <legend class="tstep-title" tabindex="-1"><span class="tstep-n">Step 1 of 4</span>What would you like?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="kind" value="class" checked><span class="opt-in"><b>Free trial class</b><small>One coached class on your floor</small></span></label>
+              <label class="opt"><input type="radio" name="kind" value="open"><span class="opt-in"><b>Free open floor visit</b><small>Train on your own, a coach shows you round</small></span></label>
+              <label class="opt"><input type="radio" name="kind" value="day"><span class="opt-in"><b>Day pass (KWD 5)</b><small>Paid at the desk by KNET or card</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="tstep" data-step="2">
+            <legend class="tstep-title" tabindex="-1"><span class="tstep-n">Step 2 of 4</span>Which floor?</legend>
+            <div class="opts opts-2">
+              <label class="opt opt-m"><input type="radio" name="tfloor" value="M" checked><span class="opt-in"><b>Men's floor</b><small>Ground floor, main entrance</small></span></label>
+              <label class="opt opt-l"><input type="radio" name="tfloor" value="L"><span class="opt-in"><b>Ladies' floor</b><small>First floor, side-street entrance</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="tstep" data-step="3">
+            <legend class="tstep-title" tabindex="-1"><span class="tstep-n">Step 3 of 4</span>Pick a day and a time</legend>
+            <div class="days" id="trialDays" role="radiogroup" aria-label="Day"></div>
+            <div class="times" id="trialTimes" role="radiogroup" aria-label="Time"><p class="times-empty">Times appear here once you pick a day.</p></div>
+          </fieldset>
+
+          <fieldset class="tstep" data-step="4">
+            <legend class="tstep-title" tabindex="-1"><span class="tstep-n">Step 4 of 4</span>Your details</legend>
+            <div class="fields">
+              <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+              <label class="field"><span>Mobile</span><span class="phone"><span class="phone-cc">+965</span><input type="tel" name="mobile" inputmode="numeric" autocomplete="tel-national" placeholder="0000 0000" required></span></label>
+              <label class="field"><span>Age group</span>
+                <select name="age" required>
+                  <option value="">Choose one</option>
+                  <option>18 and over</option>
+                  <option>16 to 17, with a guardian</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" name="health" required><span>I have read the <a href="#health">health note</a> and will tell my coach about anything that affects how I move.</span></label>
+            </div>
+          </fieldset>
+
+          <p class="tstep-error" id="trialError" role="alert"></p>
+          <div class="tnav">
+            <button type="button" class="btn btn-outline-ink" id="trialBack">Back</button>
+            <button type="button" class="btn btn-ink" id="trialNext">Next</button>
+            <button type="submit" class="btn btn-red" id="trialSubmit">Book it</button>
+          </div>
+        </form>
+        <div class="confirm" id="trialConfirm" hidden tabindex="-1">
+          <p class="confirm-tag">Booked (demo)</p>
+          <p class="confirm-what" id="trialWhat"></p>
+          <p>On a live site you would get a WhatsApp confirmation now. This is a concept build, so nothing was sent.</p>
+          <button type="button" class="btn btn-outline-ink" id="trialAgain">Book another visit</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt" id="training" aria-labelledby="ptTitle">
+    <div class="wrap pt-grid">
+      <figure class="pt-photo img-reveal">
+        <img src="/demos/gym-website-kuwait/img/coach-1024.webp" srcset="/demos/gym-website-kuwait/img/coach-640.webp 640w, /demos/gym-website-kuwait/img/coach-1024.webp 1024w, /demos/gym-website-kuwait/img/coach-1600.webp 1600w" sizes="(min-width: 1000px) 46vw, 100vw" width="1600" height="1041" loading="lazy" decoding="async" alt="A coach in a black t-shirt, seen from behind, guiding a member's hip position as he sets up a deadlift with a loaded barbell on a black rubber floor.">
+        <span class="shade shade-ink" aria-hidden="true"></span>
+      </figure>
+      <div class="pt-copy">
+        <p class="eyebrow eyebrow-chalk">Personal training</p>
+        <h2 id="ptTitle" class="h2" data-split>One coach. Your hour.</h2>
+        <p class="pt-lede">Sixty minutes with one coach and a plan written for you: technique first, then load. Women train with women coaches on the ladies' floor.</p>
+      </div>
+      <ul class="packs">
+        <li class="pack rv-card">
+          <span class="pack-n">8 sessions</span>
+          <span class="pack-price"><small>KWD</small>120</span>
+          <span class="pack-meta">KWD 15 a session, valid 6 weeks</span>
+        </li>
+        <li class="pack rv-card">
+          <span class="pack-n">16 sessions</span>
+          <span class="pack-price"><small>KWD</small>224</span>
+          <span class="pack-meta">KWD 14 a session, valid 10 weeks</span>
+        </li>
+        <li class="pack rv-card">
+          <span class="pack-n">24 sessions</span>
+          <span class="pack-price"><small>KWD</small>312</span>
+          <span class="pack-meta">KWD 13 a session, valid 14 weeks</span>
+        </li>
+      </ul>
+      <div class="pt-more">
+        <ul class="pt-extras">
+          <li><b>Train with a friend.</b> Two people, one coach, KWD 20 a session for both.</li>
+          <li><b>First consultation.</b> 30 minutes, free, with a movement check.</li>
+        </ul>
+        <p class="pt-note">Packages need an active membership. Sessions are booked at least 12 hours ahead and can be moved once without charge.</p>
+        <button class="btn btn-chalk" type="button" data-open="coachDlg">Ask for a coach</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit" id="the-floor" aria-labelledby="kitTitle">
+    <div class="kit-photo img-reveal">
+      <img src="/demos/gym-website-kuwait/img/rowers-1600.webp" srcset="/demos/gym-website-kuwait/img/rowers-640.webp 640w, /demos/gym-website-kuwait/img/rowers-1024.webp 1024w, /demos/gym-website-kuwait/img/rowers-1600.webp 1600w" sizes="100vw" width="1600" height="1073" loading="lazy" decoding="async" alt="A row of black rowing machines beside a long window in late-afternoon sun, with one man in a navy t-shirt rowing on the nearest machine, seen from behind.">
+      <span class="shade" aria-hidden="true"></span>
+    </div>
+    <div class="wrap kit-wrap">
+      <div class="kit-panel rv">
+        <p class="eyebrow">The floor</p>
+        <h2 id="kitTitle" class="h2" data-split>What is on the floor.</h2>
+        <p>Kit we use every day, kept in order and wiped down between sessions.</p>
+        <ul class="kit-list">
+          <li><b>8</b><span>power racks with platforms</span></li>
+          <li><b>10</b><span>rowing machines</span></li>
+          <li><b>6</b><span>air bikes</span></li>
+          <li><b>20 m</b><span>turf lane with sleds</span></li>
+          <li><b>2 to 50 kg</b><span>dumbbells</span></li>
+          <li><b>4 to 32 kg</b><span>kettlebells</span></li>
+        </ul>
+        <p class="kit-ladies"><span class="sq sq-l" aria-hidden="true"></span>Ladies' floor: 4 racks, 6 rowers, 4 air bikes, full dumbbell range.</p>
+        <p class="kit-clean">Floors mopped twice a day, equipment wiped after every class, towels changed for every member.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ramadan" id="ramadan" aria-labelledby="ramTitle">
+    <div class="wrap ram-grid">
+      <div class="ram-copy">
+        <p class="eyebrow eyebrow-chalk">Ramadan</p>
+        <h2 id="ramTitle" class="h2" data-split>Ramadan nights.<br> We open after iftar.</h2>
+        <p class="ram-lede">In Ramadan the club follows the city. Short sessions before iftar, then the floors open again at 8:30 pm and stay open late.</p>
+        <ul class="ram-extras">
+          <li>Dates and water at the desk from iftar to suhoor.</li>
+          <li>Kids classes pause for the month and resume after Eid.</li>
+        </ul>
+        <button class="btn btn-chalk" type="button" id="ramJump">Switch the timetable to Ramadan</button>
+      </div>
+      <dl class="ram-hours">
+        <div class="rh rv-card"><dt>Before iftar</dt><dd><span>1:00 <small>pm</small></span> <span><i>to</i> 4:30 <small>pm</small></span></dd></div>
+        <div class="rh rv-card"><dt><span class="sq sq-m" aria-hidden="true"></span>Men's floor</dt><dd><span>8:30 <small>pm</small></span> <span><i>to</i> 3:00 <small>am</small></span></dd></div>
+        <div class="rh rv-card"><dt><span class="sq sq-l" aria-hidden="true"></span>Ladies' floor</dt><dd><span>8:30 <small>pm</small></span> <span><i>to</i> 1:30 <small>am</small></span></dd></div>
+        <div class="rh rv-card"><dt>Last class</dt><dd><span>12:30 <small>am</small></span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="kids section" id="kids" aria-labelledby="kidsTitle">
+    <div class="wrap">
+      <header class="sec-head sec-head-split">
+        <div>
+          <p class="eyebrow">Kids and family, Studio B</p>
+          <h2 id="kidsTitle" class="h2" data-split>Kids train too.</h2>
+        </div>
+        <p class="sec-lede">Coached classes for children in Studio B, which has its own entrance and never shares space with the adult floors.</p>
+      </header>
+      <ul class="kids-grid">
+        <li class="kid rv-card">
+          <span class="kid-age">7<i>to</i>12</span>
+          <h3 class="h3">Kids Movement</h3>
+          <p>Running, jumping, crawling and balance games that build strength without weights.</p>
+          <p class="kid-when">Sunday and Tuesday, 4:30 pm</p>
+        </li>
+        <li class="kid rv-card">
+          <span class="kid-age">13<i>to</i>16</span>
+          <h3 class="h3">Teen Strength</h3>
+          <p>Learn the squat, the hinge and the press with light bars and a coach watching every rep. A parent signs the consent form.</p>
+          <p class="kid-when">Monday and Wednesday, 5:00 pm</p>
+        </li>
+        <li class="kid kid-family rv-card">
+          <span class="kid-age">1<i class="kid-plus">+</i>1</span>
+          <h3 class="h3">Family sessions</h3>
+          <p>One adult, one child, one coach for the group.</p>
+          <p class="kid-when">Saturday 9:30 am, Friday 5:00 pm</p>
+        </li>
+      </ul>
+      <p class="kids-note">A parent or guardian stays in the building for every kids class. Pick-up is from the Studio B door only.</p>
+    </div>
+  </section>
+
+  <section class="visit section" id="visit" aria-labelledby="visitTitle">
+    <div class="wrap visit-grid">
+      <div class="visit-copy">
+        <p class="eyebrow">Visit</p>
+        <h2 id="visitTitle" class="h2" data-split>Find us in Salmiya.</h2>
+        <p class="visit-where">Salmiya, Kuwait, two streets back from the Gulf Road.</p>
+        <table class="hours">
+          <caption class="vh">Regular opening hours</caption>
+          <thead><tr><th scope="col">Where</th><th scope="col">Saturday to Thursday</th><th scope="col">Friday</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="sq sq-m" aria-hidden="true"></span>Men's floor</th><td>5:30 am to midnight</td><td>1 pm to midnight</td></tr>
+            <tr><th scope="row"><span class="sq sq-l" aria-hidden="true"></span>Ladies' floor</th><td>6 am to 11 pm</td><td>3 pm to 10 pm</td></tr>
+            <tr><th scope="row"><span class="sq sq-k" aria-hidden="true"></span>Front desk</th><td>7 am to 10 pm</td><td>7 am to 10 pm</td></tr>
+          </tbody>
+        </table>
+        <h3 class="h4">Parking</h3>
+        <p>Covered parking under the building for members: scan your card at the barrier, free for 2 hours. The ladies' entrance has its own drop-off bay on the side street. Street parking is easy before 5 pm and busy after 8 pm.</p>
+        <h3 class="h4">Contact</h3>
+        <ul class="contact">
+          <li><a href="https://wa.me/96500000000">WhatsApp +965&nbsp;0000&nbsp;0000</a></li>
+          <li><a href="tel:+96500000000">Call +965&nbsp;0000&nbsp;0000</a></li>
+          <li><a href="mailto:hello@shadd.example">hello@shadd.example</a></li>
+          <li><a href="mailto:ladies@shadd.example">ladies@shadd.example</a> <span>answered by the ladies' floor team</span></li>
+        </ul>
+      </div>
+      <figure class="map rv">
+        <svg viewBox="0 0 600 520" aria-hidden="true" focusable="false">
+          <rect width="600" height="520" fill="#F4F2EC"/>
+          <path d="M600 0 H330 C360 70 420 110 430 180 C440 250 400 300 430 370 C455 430 520 470 600 500 Z" fill="#4D6B82"/>
+          <path d="M318 0 C350 72 408 112 418 182 C428 252 388 302 418 372 C443 432 508 472 600 508" fill="none" stroke="#191919" stroke-width="9"/>
+          <g stroke="#C9C7C1" stroke-width="6" fill="none">
+            <path d="M40 120 H388"/><path d="M40 250 H404"/><path d="M40 390 H420"/>
+            <path d="M110 30 V500"/><path d="M230 30 V500"/><path d="M330 150 V470"/>
+          </g>
+          <g stroke="#C9C7C1" stroke-width="3" fill="none"><path d="M40 185 H412"/><path d="M40 320 H400"/><path d="M170 60 V480"/><path d="M285 60 V480"/></g>
+          <rect x="262" y="262" width="44" height="44" fill="#C33A2C"/>
+          <path d="M276 272 v10 a4 4 0 0 0 4 4 h8 a4 4 0 0 0 4 -4 v-10 M284 276 v10 M272 294 h24" stroke="#F4F2EC" stroke-width="3.5" fill="none"/>
+          <g font-family="Barlow, sans-serif" font-weight="600" font-size="15" fill="#191919">
+            <text x="282" y="330" text-anchor="middle">Shadd</text>
+            <text x="56" y="232" letter-spacing="3" font-size="14" fill="#55534E">SALMIYA</text>
+          </g>
+          <text x="300" y="22" font-family="Barlow, sans-serif" font-size="14" font-weight="600" letter-spacing="1" fill="#191919" transform="rotate(61 300 22)">GULF ROAD</text>
+          <text x="500" y="250" font-family="Barlow, sans-serif" font-size="14" font-weight="600" letter-spacing="2" fill="#F4F2EC" transform="rotate(90 500 250)">ARABIAN GULF</text>
+        </svg>
+        <figcaption>Stylised map, not to scale: the club sits two streets back from the Gulf Road, inland from the sea, in Salmiya.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="faq section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq-grid">
+      <aside class="health" id="health" aria-labelledby="healthTitle">
+        <h2 id="healthTitle" class="h3">Before you start</h2>
+        <p>Please check with your doctor before starting a new training programme, especially if you are pregnant, recovering from an injury or operation, or live with a heart condition, high blood pressure or diabetes. Tell your coach about anything that affects how you move. Our coaches teach exercise; they do not give medical advice.</p>
+      </aside>
+      <div class="faq-main">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faqTitle" class="h2" data-split>Questions we hear at the desk.</h2>
+        <div class="faq-list">
+          <details><summary>Do I need to be fit to join a class?</summary><p>No. Classes marked Beginner friendly start from zero, and your coach scales every exercise to you. Advanced classes ask for three months of regular training first.</p></details>
+          <details><summary>Can I see the ladies' floor before I join?</summary><p>Yes. Book a free open floor visit for the ladies' floor and a woman coach will walk you round. Men's staff do not go upstairs during opening hours.</p></details>
+          <details><summary>How does freezing work?</summary><p>Freeze in blocks of 7 days or more, up to your plan's freeze days. Tell us at the desk or on WhatsApp the day before. Your end date moves by the same number of days.</p></details>
+          <details><summary>What do I bring?</summary><p>Clean indoor shoes, a water bottle and your membership card or app. Towels and lockers are free. Modest training wear is welcome on both floors.</p></details>
+          <details><summary>Can I bring my child while I train?</summary><p>Only into a booked kids class in Studio B. Children cannot wait on the adult floors.</p></details>
+          <details><summary>What changes in Ramadan?</summary><p>The timetable switches to late nights: floors open 8:30 pm and close at 3 am (men) and 1:30 am (ladies), with a short session before iftar. Turn on the Ramadan switch on the timetable to see the classes.</p></details>
+          <details><summary>Can I pay in instalments?</summary><p>Yes, on 6 and 12-month plans: two payments, a month apart, by KNET or card.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="ctaTitle">
+    <div class="wrap cta-grid">
+      <h2 id="ctaTitle" class="cta-title" data-split>Saturday, 7&nbsp;am.<br> There is a place with your name on&nbsp;it.</h2>
+      <div class="cta-side">
+        <p>Book a free trial on your floor. Bring indoor shoes. We will do the rest.</p>
+        <div class="btn-row">
+          <a class="btn btn-chalk" href="#trial">Book a free trial</a>
+          <a class="btn btn-outline-chalk" href="https://wa.me/96500000000">WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand brand-foot" href="#top" aria-label="Shadd Athletic Club, back to the start">
+          <svg class="brand-mark" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="8" fill="#C33A2C"/><path d="M15.5 12 V30 a8 8 0 0 0 8 8 H40.5 a8 8 0 0 0 8 -8 V12" fill="none" stroke="#F4F2EC" stroke-width="7.5"/><path d="M32 18 V38" fill="none" stroke="#F4F2EC" stroke-width="7.5"/><rect x="9" y="46" width="46" height="7.5" fill="#F4F2EC"/></svg>
+          <span class="brand-word">Shadd</span>
+          <span class="brand-rule" aria-hidden="true"></span>
+          <span class="brand-ar" lang="ar" dir="rtl">نادي شَدّ الرياضي</span>
+        </a>
+        <p class="foot-tag">Put your strength into it. <span lang="ar" dir="rtl">شد حيلك</span></p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h2 class="foot-h">Train</h2>
+          <ul>
+            <li><a href="#timetable">Timetable</a></li>
+            <li><a href="#ramadan">Ramadan timetable</a></li>
+            <li><a href="#training">Personal training</a></li>
+            <li><a href="#kids">Kids and family</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Club</h2>
+          <ul>
+            <li><a href="#floors">Two floors</a></li>
+            <li><a href="#the-floor">The floor</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#trial">Free trial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Visit</h2>
+          <ul>
+            <li>Salmiya, Kuwait</li>
+            <li><a href="#visit">Hours</a></li>
+            <li><a href="#visit">Parking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Contact</h2>
+          <ul>
+            <li><a href="https://wa.me/96500000000">WhatsApp +965&nbsp;0000&nbsp;0000</a></li>
+            <li><a href="mailto:hello@shadd.example">hello@shadd.example</a></li>
+            <li><a href="mailto:ladies@shadd.example">ladies@shadd.example</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <p class="foot-slot"><span>Club licence and registration</span> listed here on a live site.</p>
+      <p class="foot-pay">KNET, Visa and Mastercard accepted at the desk and online.</p>
+      <p class="foot-honest">Concept build by Marketlube. Shadd is a fictional brand: its people, prices and details are made up for this demo. <a href="/projects/gym-website-kuwait" target="_top">About this concept build</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="dlg" id="bookDlg" aria-labelledby="bookTitle">
+  <div class="dlg-in">
+    <button class="dlg-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="dlg-form-wrap" id="bookFormWrap">
+      <p class="dlg-tag" id="bookFloor">Men's floor</p>
+      <h2 class="dlg-title" id="bookTitle">Hold a trial place</h2>
+      <p class="dlg-class" id="bookClass"></p>
+      <form id="bookForm" class="fields" novalidate>
+        <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="field"><span>Mobile</span><span class="phone"><span class="phone-cc">+965</span><input type="tel" name="mobile" inputmode="numeric" autocomplete="tel-national" placeholder="0000 0000" required></span></label>
+        <label class="check"><input type="checkbox" name="health" required><span>I have read the health note: I will check with my doctor if I need to and tell my coach about anything that affects how I move.</span></label>
+        <p class="tstep-error" id="bookError" role="alert"></p>
+        <button class="btn btn-red btn-block" type="submit">Hold my place</button>
+      </form>
+    </div>
+    <div class="confirm" id="bookConfirm" hidden tabindex="-1">
+      <p class="confirm-tag">Held (demo)</p>
+      <p class="confirm-what" id="bookWhat"></p>
+      <p>On a live site you would get a WhatsApp confirmation now. This is a concept build, so nothing was sent.</p>
+      <button class="btn btn-outline-ink" type="button" data-close>Back to the timetable</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="coachDlg" aria-labelledby="coachTitle">
+  <div class="dlg-in">
+    <button class="dlg-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="dlg-form-wrap">
+      <p class="dlg-tag">Personal training</p>
+      <h2 class="dlg-title" id="coachTitle">Ask for a coach</h2>
+      <form class="fields demo-form" novalidate>
+        <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="field"><span>Mobile</span><span class="phone"><span class="phone-cc">+965</span><input type="tel" name="mobile" inputmode="numeric" autocomplete="tel-national" placeholder="0000 0000" required></span></label>
+        <label class="field"><span>Floor</span><select name="floor" required><option value="">Choose one</option><option>Men's floor</option><option>Ladies' floor</option></select></label>
+        <label class="field"><span>Your goal</span><select name="goal" required><option value="">Choose one</option><option>Learn the lifts</option><option>Get back to training</option><option>Sport-specific</option><option>Move without pain</option><option>Something else</option></select></label>
+        <p class="tstep-error" role="alert"></p>
+        <button class="btn btn-red btn-block" type="submit">Send to the coaches</button>
+      </form>
+    </div>
+    <div class="confirm" hidden tabindex="-1">
+      <p class="confirm-tag">Sent (demo)</p>
+      <p>On a live site a coach from your floor would message you within a day to set up the free 30-minute consultation. This is a concept build, so nothing was sent.</p>
+      <button class="btn btn-outline-ink" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="corpDlg" aria-labelledby="corpTitle">
+  <div class="dlg-in">
+    <button class="dlg-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="dlg-form-wrap">
+      <p class="dlg-tag">Membership</p>
+      <h2 class="dlg-title" id="corpTitle">Corporate plans</h2>
+      <form class="fields demo-form" novalidate>
+        <label class="field"><span>Company</span><input type="text" name="company" autocomplete="organization" required></label>
+        <label class="field"><span>Contact name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="field"><span>Number of people</span><input type="number" name="people" min="2" max="500" inputmode="numeric" required></label>
+        <p class="tstep-error" role="alert"></p>
+        <button class="btn btn-red btn-block" type="submit">Ask for a price</button>
+      </form>
+    </div>
+    <div class="confirm" hidden tabindex="-1">
+      <p class="confirm-tag">Sent (demo)</p>
+      <p>On a live site the front desk would reply with a group price for your team. This is a concept build, so nothing was sent.</p>
+      <button class="btn btn-outline-ink" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="/demos/_vendor/gsap.min.js" defer></script>
+<script src="/demos/_vendor/ScrollTrigger.min.js" defer></script>
+<script src="/demos/_vendor/SplitText.min.js" defer></script>
+<script src="/demos/_vendor/Flip.min.js" defer></script>
+<script src="/demos/_vendor/lenis.min.js" defer></script>
+<script src="/demos/gym-website-kuwait/main.js" defer></script>
+</body>
+</html>

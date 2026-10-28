@@ -114,8 +114,8 @@ const page: GccWebPage = {
     },
   ],
 
-  conceptsTitle: "A concept build for Doha.",
-  concepts: ["contracting-company-website-doha"],
+  conceptsTitle: "Concept builds for Doha.",
+  concepts: ["contracting-company-website-doha", "law-firm-website-doha"],
 
   pricesTitle: "Prices in Qatari riyals.",
   prices: ["web-site", "web-nextjs", "care-web"],
@@ -150,7 +150,7 @@ const page: GccWebPage = {
   whyUs: [
     {
       title: "No Doha address to borrow",
-      body: "We have no office, +974 number or licence in Qatar, and our Calicut address sits beside the questions below. If a team across the table matters most, Doha has many; if work you can open matters more, start with our Doha concept build.",
+      body: "We have no office, +974 number or licence in Qatar, and our Calicut address sits beside the questions below. If a team across the table matters most, Doha has many; if work you can open matters more, start with our Doha concept builds.",
     },
     {
       title: "Qatar's rules in the quote",

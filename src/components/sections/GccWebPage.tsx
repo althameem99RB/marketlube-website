@@ -38,7 +38,7 @@ import { ProcessBand } from "@/app/services/_components/ProcessBand";
 import { lookFor, type Look, type Pic } from "@/app/services/_components/looks";
 import { C, INK } from "@/components/sections/places/markets";
 import { getGccWebPage, type GccSource, type GccWebPage } from "@/content/gcc-web";
-import { conceptBuilds, livePath, type ConceptBuild } from "@/content/concept-builds";
+import { article, conceptBuilds, livePath, type ConceptBuild } from "@/content/concept-builds";
 import { getService } from "@/content/services";
 import { getCaseStudy } from "@/content/case-studies";
 import { getPrice, type PriceId } from "@/content/prices";
@@ -116,7 +116,7 @@ function gccLook(page: GccWebPage, base: Look): Look {
     src: c.shots.cover.src,
     alt: `The ${c.brand} homepage on a desktop screen, a concept build by Marketlube (${c.brand} is a fictional brand)`,
     client: "Concept build",
-    what: `${c.brand}, a ${c.kind} for ${c.city}`,
+    what: `${c.brand}, ${article(c.kind)} ${c.kind} for ${c.city}`,
     position: "0% 0%",
   });
   const lower = (c: ConceptBuild): Pic => ({
@@ -305,7 +305,7 @@ export function GccWebPageView({ page }: { page: GccWebPage }) {
               <>
                 <p className="mt-5 max-w-[62ch] leading-relaxed text-fg-2">
                   {`Concept builds are complete, working websites we designed and built for fictional brands. For ${countryIn(page)}: ${listOf(
-                    concepts.map((c) => `${c.brand}, a ${c.kind} for ${c.city}`),
+                    concepts.map((c) => `${c.brand}, ${article(c.kind)} ${c.kind} for ${c.city}`),
                   )}. None of them is a client, and every page of every demo says so. `}
                   <Link href="/projects" className={INLINE}>
                     See every concept build
@@ -510,7 +510,7 @@ function ConceptCard({ c }: { c: ConceptBuild }) {
         <div className="relative isolate aspect-[16/10] overflow-hidden rounded-[8px] bg-surface-1">
           <Image
             src={c.shots.cover.src}
-            alt={`The ${c.brand} homepage, a ${c.kind} concept for ${c.city} (concept build by Marketlube; a fictional brand)`}
+            alt={`The ${c.brand} homepage, ${article(c.kind)} ${c.kind} concept for ${c.city} (concept build by Marketlube; a fictional brand)`}
             fill
             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
             className="object-cover object-top transition-transform duration-hover-move ease-hover group-hover:scale-[1.03]"
@@ -541,7 +541,7 @@ function ConceptFeature({ c }: { c: ConceptBuild }) {
         <div className="relative isolate aspect-[16/10] overflow-hidden rounded-[8px] bg-surface-1">
           <Image
             src={c.shots.cover.src}
-            alt={`The ${c.brand} homepage, a ${c.kind} concept for ${c.city} (concept build by Marketlube; a fictional brand)`}
+            alt={`The ${c.brand} homepage, ${article(c.kind)} ${c.kind} concept for ${c.city} (concept build by Marketlube; a fictional brand)`}
             fill
             sizes="(min-width: 768px) 56vw, 100vw"
             className="object-cover object-top transition-transform duration-hover-move ease-hover group-hover:scale-[1.03]"

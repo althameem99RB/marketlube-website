@@ -74,3 +74,28 @@ Every page says plainly that the team is in Calicut with no office in the Gulf. 
 5. The geo-page ledger now holds 10 of 12: the Calicut wave 1b pages (branding, SEO, software) need a slot decision before they ship.
 6. Refresh the country pages' legal and tax facts every six months (cost and regulation class); the UAE e-invoicing dates (1 Jan and 1 Jul 2027) and Oman's Fawtara dates (1 Apr and 1 Oct 2027) are the next to change.
 7. Watch Search Console for the six pages and the write-ups from day 30; if a country page earns nothing by day 90, consider noindexing it rather than keeping a thin page.
+
+## 6. Wave 2 (28 Oct 2026, overnight)
+
+The founder, 28 Oct, 00:30: "plan more blogs and contents and real projects and execute them, im going to sleep, do the needful, dont ask me any questions", then "once done, verify it youtself, and publish". Planned by a workflow (a posts planner and a concept roster planner; the critic timed out, so the lead ran the overlap check against the 118 existing posts by hand), then built.
+
+**Ten more concept builds** (same pipeline: name checks, brief, Higgsfield photographs, build with QA, adversarial review; same honesty rules and kit), so every country page shows at least two:
+
+| Write-up | Brand | Market | Notes |
+|---|---|---|---|
+| `/projects/restaurant-website-dubai` | Fustuq (فستق) | Dubai | Branch-aware menu and basket |
+| `/projects/real-estate-website-dubai` | Lintel | Dubai | Cost-to-own calculator; permit, ORN and BRN fields are labelled gaps |
+| `/projects/abaya-store-website-riyadh` | Sudul (سُدول) | Riyadh | Arabic and English; fit finder |
+| `/projects/law-firm-website-doha` | Bunood Legal (بنود للمحاماة) | Doha | English and Arabic; matter triage; "general information, not legal advice" |
+| `/projects/gym-website-kuwait` | Shadd Athletic Club | Salmiya, Kuwait | Men's and ladies' floors; timetable and membership builder |
+| `/projects/jewellery-website-bahrain` | Dayyin Jewellers | Manama | Gold price calculator on a labelled sample rate |
+| `/projects/resort-website-salalah` | Fazayah | Salalah, Oman | Season-aware booking calendar |
+| `/projects/clinic-website-kochi` | Thelima Polyclinic | Kochi | OP finder; no outcomes, ratings or accreditation |
+| `/projects/travel-agency-website-kerala` | Marhala Travels | Malappuram | Umrah and holiday package comparer; no sacred places generated |
+| `/projects/ayurveda-centre-website-kerala` | Pathila Ayurveda House | Thiruvananthapuram | Programme planner; says plainly it does not treat or cure disease |
+
+**Twelve posts** (one writer and one adversarial fact-checker each; every cited source re-read): website-design-cost-dubai, saudi-ecommerce-law, uae-ecommerce-law, payment-gateway-uae-saudi-kuwait, ae-domain-registration, salla-vs-shopify, how-to-choose-web-design-company-dubai, car-rental-website-features, school-website-requirements-uae, ugc-public-self-disclosure-guidelines, coaching-centre-guidelines-2024, website-for-construction-companies (renamed from construction-company-website-tenders so it stays out of the held construction ERP family). All print our prices only from prices.ts and sit in PRICE_POSTS. Published 28 Oct (983a53e), public at 09:00 IST.
+
+**Credits:** Higgsfield went from 184 to about 17 (the ten builds used about 167, over the 12-per-build cap through retries). Top up before more photography.
+
+**Open items from wave 2:** a native read of the Arabic on the abaya store and the law firm demos and the Malayalam on the Kerala demos; the jeweller's name on Sijilat (the clinic's and the brokerage's fictional staff now use a first name and an initial, after the wave 2 review, so no full name can match a real practitioner or broker); the clinic hero photo shows a weathered wall (a cleaner one failed when credits ran out).

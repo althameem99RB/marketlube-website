@@ -59,6 +59,9 @@ for (const slug of slugs) {
   const desktop = await write(path.join(shotDir, "desktop.jpg"), path.join(out, "desktop"), { width: 1440 });
   const mobile = await write(path.join(shotDir, "mobile.jpg"), path.join(out, "mobile"), { width: 780 });
   const mobileTop = await write(path.join(shotDir, "mobile-top.jpg"), path.join(out, "mobile-top"), { width: 780 });
+  // re-read the manifest just before writing, so two capture runs in parallel never drop each other's entries
+  const fresh = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {};
+  Object.assign(manifest, fresh);
   manifest[slug] = {
     cover: { src: pub(cover.file), width: cover.width, height: cover.height },
     coverJpg: pub(coverJpg.file),

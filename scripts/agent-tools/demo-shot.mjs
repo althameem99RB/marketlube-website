@@ -45,7 +45,7 @@ if (!fs.existsSync(path.join(PUB, pagePath))) {
   process.exit(1);
 }
 
-const watchdog = setTimeout(() => { console.error("WATCHDOG: capture took over 6 minutes; giving up"); cleanup(); process.exit(3); }, 6 * 60 * 1000);
+const watchdog = setTimeout(() => { console.error("WATCHDOG: capture took too long; giving up"); cleanup(); process.exit(3); }, (process.env.DEMO_SHOT_FINAL === "1" ? 12 : 6) * 60 * 1000);
 
 function freePct() {
   try {
@@ -195,9 +195,33 @@ async function loadAll(page) {
   await page.waitForTimeout(700);
 }
 
+/**
+ * Chrome repeats the page from the top past about 16,384 px in one full-page capture. For a taller page (FINAL mode)
+ * capture 4,000 px slices with a clip and stitch them with sharp, so the write-up picture holds the whole page.
+ */
+async function stitched(page, file, H) {
+  const sharp = createRequire(path.join(REPO, "noop.js"))("sharp");
+  const vw = await page.evaluate(() => document.documentElement.clientWidth);
+  const dpr = await page.evaluate(() => window.devicePixelRatio || 1);
+  const SLICE = 4000;
+  const parts = [];
+  for (let y = 0; y < H; y += SLICE) {
+    const h = Math.min(SLICE, H - y);
+    const buf = await page.screenshot({ type: "png", fullPage: true, clip: { x: 0, y, width: vw, height: h } });
+    parts.push({ input: buf, top: Math.round(y * dpr), left: 0 });
+  }
+  await sharp({ create: { width: Math.round(vw * dpr), height: Math.round(H * dpr), channels: 3, background: "#ffffff" } })
+    .composite(parts)
+    .jpeg({ quality: 80, mozjpeg: true })
+    .toFile(file);
+}
+
 async function run(name, ctxOpts, { full = true, top = true, scroll = true } = {}) {
   if (FINAL) ctxOpts = { ...ctxOpts, reducedMotion: "reduce" };
   const ctx = await browser.newContext(ctxOpts);
+  // FINAL: a fixed weekday morning (Wed 28 Oct 2026, 10:30 in Kerala, 09:00 in Dubai), so a demo's live clock never
+  // shows "closed" or a midnight state in its write-up picture just because of when the capture ran
+  if (FINAL && ctx.clock) await ctx.clock.setFixedTime(new Date("2026-10-28T05:00:00Z"));
   await ctx.addInitScript(INIT);
   const page = await ctx.newPage();
   const errors = [], failed = [], foreign = [];
@@ -222,7 +246,11 @@ async function run(name, ctxOpts, { full = true, top = true, scroll = true } = {
   if (scroll && !FINAL) await scrollThrough(page);
   const hidden = await hiddenCheck(page);
   const facts = await pageFacts(page);
-  if (full) await page.screenshot({ path: path.join(outdir, `${name}.jpg`), type: "jpeg", quality: 80, fullPage: true });
+  if (full) {
+    const H = await page.evaluate(() => document.documentElement.scrollHeight);
+    if (FINAL && H > 15000) await stitched(page, path.join(outdir, `${name}.jpg`), H);
+    else await page.screenshot({ path: path.join(outdir, `${name}.jpg`), type: "jpeg", quality: 80, fullPage: true });
+  }
   report.runs[name] = { loadMs, bytes: served - before, errors, failed, foreign, hidden, hiddenBefore, ...facts };
   await ctx.close();
 }
@@ -234,15 +262,17 @@ try {
     args: ["--mute-audio", "--disable-background-timer-throttling", "--disable-renderer-backgrounding"],
   });
   await run("desktop", { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
-  const mobileDpr = 2;
+  // FINAL (the write-up pictures): the phone at 1x straight away; QA: 2x, then 1x when the page is too tall
+  const mobileDpr = FINAL ? 1 : 2;
   await run("mobile", { viewport: { width: 390, height: 844 }, deviceScaleFactor: mobileDpr, isMobile: true, hasTouch: true });
-  if ((report.runs.mobile.height || 0) * mobileDpr > 16000) {
+  if (!FINAL && (report.runs.mobile.height || 0) * mobileDpr > 16000) {
     await run("mobile", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }, { top: false });
     report.runs.mobile.note = "full page captured at DPR 1 (page taller than 8000 px)";
   }
-  await run("reduced", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, reducedMotion: "reduce" }, { top: false, scroll: false });
+  if (!FINAL) await run("reduced", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, reducedMotion: "reduce" }, { top: false, scroll: false });
 
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  if (!FINAL) {
   const page = await ctx.newPage();
   await page.goto(URL0, { waitUntil: "load", timeout: 90000 });
   for (const w of [360, 390, 414, 768, 1024, 1440]) {
@@ -256,6 +286,7 @@ try {
         .slice(0, 6)
         .map((el) => `${el.tagName.toLowerCase()}${typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : ""} right=${Math.round(el.getBoundingClientRect().right)}`);
     });
+  }
   }
   await ctx.close();
 } catch (e) {

@@ -21,15 +21,25 @@ import shots from "./concept-builds/shots.json";
 import carRentalDubai from "./concept-builds/car-rental-website-dubai";
 import collegeDubai from "./concept-builds/college-website-dubai";
 import schoolAbuDhabi from "./concept-builds/school-website-abu-dhabi";
+import restaurantDubai from "./concept-builds/restaurant-website-dubai";
+import realEstateDubai from "./concept-builds/real-estate-website-dubai";
 import carRentalRiyadh from "./concept-builds/car-rental-website-riyadh";
 import buildJeddah from "./concept-builds/construction-company-website-jeddah";
+import abayaRiyadh from "./concept-builds/abaya-store-website-riyadh";
 import fitoutDoha from "./concept-builds/contracting-company-website-doha";
+import lawDoha from "./concept-builds/law-firm-website-doha";
 import carRentalKuwait from "./concept-builds/car-rental-website-kuwait";
+import gymKuwait from "./concept-builds/gym-website-kuwait";
 import trainingBahrain from "./concept-builds/training-academy-website-bahrain";
+import jewelleryBahrain from "./concept-builds/jewellery-website-bahrain";
 import buildMuscat from "./concept-builds/construction-company-website-muscat";
+import resortSalalah from "./concept-builds/resort-website-salalah";
 import collegeKochi from "./concept-builds/college-website-kochi";
 import coachingCalicut from "./concept-builds/coaching-academy-website-calicut";
 import buildersCalicut from "./concept-builds/builders-website-calicut";
+import clinicKochi from "./concept-builds/clinic-website-kochi";
+import travelKerala from "./concept-builds/travel-agency-website-kerala";
+import ayurvedaKerala from "./concept-builds/ayurveda-centre-website-kerala";
 
 export type ConceptMarket = "uae" | "ksa" | "qatar" | "kuwait" | "bahrain" | "oman" | "kerala";
 
@@ -103,15 +113,25 @@ const ENTRIES: ConceptEntry[] = [
   carRentalDubai,
   collegeDubai,
   schoolAbuDhabi,
+  restaurantDubai,
+  realEstateDubai,
   carRentalRiyadh,
   buildJeddah,
+  abayaRiyadh,
   fitoutDoha,
+  lawDoha,
   carRentalKuwait,
+  gymKuwait,
   trainingBahrain,
+  jewelleryBahrain,
   buildMuscat,
+  resortSalalah,
   collegeKochi,
   coachingCalicut,
   buildersCalicut,
+  clinicKochi,
+  travelKerala,
+  ayurvedaKerala,
 ];
 
 const SHOTS = shots as Record<string, ConceptBuild["shots"] | undefined>;
@@ -137,6 +157,11 @@ export const MARKET_IN: Record<ConceptMarket, string> = { ...MARKET_NAMES, uae: 
 export function getConceptBuild(slug: string): ConceptBuild | undefined {
   return conceptBuilds.find((c) => c.slug === slug);
 }
+
+/** "a" or "an" before a build's kind ("an abaya store website", "a car rental website"); every kind starts with a plain letter */
+export const article = (word: string) => (/^[aeiou]/i.test(word.trim()) ? "an" : "a");
+/** The same, capitalised, to open a sentence */
+export const Article = (word: string) => (article(word) === "an" ? "An" : "A");
 
 /** The live demo's public path */
 export const livePath = (slug: string) => `/projects/${slug}/live`;

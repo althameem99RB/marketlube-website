@@ -31,7 +31,7 @@
  * sentence /about prints (XALE_ENTITY_LINE), with its three links to
  * xale.in: the home page, the platform page and Xale's own llms.txt.
  */
-import { conceptBuilds } from "@/content/concept-builds";
+import { Article, conceptBuilds } from "@/content/concept-builds";
 import { gccWebPages } from "@/content/gcc-web";
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
@@ -142,7 +142,7 @@ export function GET() {
   // the concept builds (27 Oct 2026): websites for fictional brands, said plainly so no reader takes them for clients
   const conceptLines = conceptBuilds
     .filter((c) => ok(`/projects/${c.slug}`))
-    .map((c) => link(`${c.brand} (concept build)`, `/projects/${c.slug}`, `A ${c.kind} we designed and built for a fictional brand in ${c.city}, ${c.country}. Not a client project.`));
+    .map((c) => link(`${c.brand} (concept build)`, `/projects/${c.slug}`, `${Article(c.kind)} ${c.kind} we designed and built for a fictional brand in ${c.city}, ${c.country}. Not a client project.`));
   const caseLines = caseStudies
     .filter((c) => ok(`/case-studies/${c.slug}`))
     .map((c) => link(c.name, `/case-studies/${c.slug}`, c.oneLiner));
