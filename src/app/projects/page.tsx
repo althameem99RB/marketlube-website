@@ -16,6 +16,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { article, conceptBuilds, livePath, MARKET_IN, MARKET_NAMES, type ConceptMarket } from "@/content/concept-builds";
 import { getGccWebPage } from "@/content/gcc-web";
+import { industryWebPages } from "@/content/industry-web";
+import { industryWebPageIndexable } from "@/lib/gates";
 import { buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 
 const PATH = "/projects";
@@ -29,6 +31,8 @@ export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, 
 
 const ORDER: ConceptMarket[] = ["uae", "ksa", "qatar", "kuwait", "bahrain", "oman", "kerala"];
 const link = "text-fg underline decoration-fg-4 underline-offset-4 transition-colors duration-hover hover:decoration-fg";
+/** A link on its own line: a 44 px tap height on phones (WCAG 2.5.8; the device audit flags anything smaller) */
+const tapLink = `${link} inline-flex min-h-11 items-center`;
 
 /** The market's web development page and its link text (a Gulf country page, or the Calicut page for Kerala) */
 function marketPage(path: string | undefined, market: ConceptMarket): { href: string; text: string } | undefined {
@@ -39,6 +43,9 @@ function marketPage(path: string | undefined, market: ConceptMarket): { href: st
 
 export default function ProjectsPage() {
   const groups = ORDER.map((m) => ({ market: m, items: conceptBuilds.filter((c) => c.market === m) })).filter((g) => g.items.length);
+  // the industry website pages (28 Oct 2026): what we build for each industry, with these builds as its samples
+  // in alphabetical order, reading down the columns
+  const byIndustry = industryWebPages.filter(industryWebPageIndexable).sort((a, b) => a.navLabel.localeCompare(b.navLabel, "en-GB"));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -85,6 +92,8 @@ export default function ProjectsPage() {
             </p>
           </>
         }
+        // the first market section opens on a hairline: the same tight section space above it as below it, not the buttons' edge
+        className="pb-(--space-section-tight)"
         actions={
           <>
             <Button href="/services/web-development" size="lg" arrow>
@@ -106,8 +115,8 @@ export default function ProjectsPage() {
               <div className="lg:col-span-3">
                 <SplitHeading className="text-h2 text-fg">{MARKET_NAMES[g.market]}</SplitHeading>
                 {page && (
-                  <p className="mt-3 text-[0.9375rem]">
-                    <Link href={page.href} className={link}>
+                  <p className="mt-1.5 text-[0.9375rem]">
+                    <Link href={page.href} className={tapLink}>
                       {page.text}
                     </Link>
                   </p>
@@ -127,18 +136,20 @@ export default function ProjectsPage() {
                           className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
                         />
                       </div>
+                      {/* a line only ever breaks between the parts, so it never starts with a separator */}
                       <p className="mt-4 text-[0.8125rem] text-fg-3">
-                        Concept build · {c.industry} · {c.city}
+                        <span className="whitespace-nowrap">Concept build ·</span> <span className="whitespace-nowrap">{c.industry} ·</span>{" "}
+                        <span className="whitespace-nowrap">{c.city}</span>
                       </p>
                       <h3 className="mt-1 text-h4 font-semibold text-fg">{c.brand}</h3>
                       <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-2">{c.tagline}</p>
                     </Link>
-                    <p className="mt-3 text-[0.875rem]">
-                      <Link href={`/projects/${c.slug}`} className={link}>
+                    <p className="mt-1.5 text-[0.875rem]">
+                      <Link href={`/projects/${c.slug}`} className={tapLink}>
                         How we built it
                       </Link>
                       <span className="text-fg-4"> · </span>
-                      <a href={livePath(c.slug)} target="_blank" rel="noopener" className={link}>
+                      <a href={livePath(c.slug)} target="_blank" rel="noopener" className={tapLink}>
                         Open the live site
                       </a>
                     </p>
@@ -149,6 +160,29 @@ export default function ProjectsPage() {
           </section>
         );
       })}
+
+      {byIndustry.length > 0 && (
+        <section aria-label="Websites by industry" className="container-x section-y border-t border-line">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-3">
+              {/* one word: "By industry" left "By" alone in the narrow side column */}
+              <SplitHeading className="text-h2 text-fg">Industries</SplitHeading>
+              <p className="mt-3 max-w-[30ch] text-[0.9375rem] leading-relaxed text-fg-2">
+                What each kind of business needs from its website, what we build for it and what it costs.
+              </p>
+            </div>
+            <ul className="gap-x-8 self-start sm:columns-2 lg:col-span-9 xl:columns-3">
+              {byIndustry.map((p) => (
+                <li key={p.slug} className="break-inside-avoid text-[1.0625rem]">
+                  <Link href={`/${p.slug}`} className={tapLink}>
+                    {p.navLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section aria-label="Why concept builds" className="container-x section-y border-t border-line">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">

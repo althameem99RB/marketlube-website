@@ -94,8 +94,51 @@ The founder, 28 Oct, 00:30: "plan more blogs and contents and real projects and 
 | `/projects/travel-agency-website-kerala` | Marhala Travels | Malappuram | Umrah and holiday package comparer; no sacred places generated |
 | `/projects/ayurveda-centre-website-kerala` | Pathila Ayurveda House | Thiruvananthapuram | Programme planner; says plainly it does not treat or cure disease |
 
-**Twelve posts** (one writer and one adversarial fact-checker each; every cited source re-read): website-design-cost-dubai, saudi-ecommerce-law, uae-ecommerce-law, payment-gateway-uae-saudi-kuwait, ae-domain-registration, salla-vs-shopify, how-to-choose-web-design-company-dubai, car-rental-website-features, school-website-requirements-uae, ugc-public-self-disclosure-guidelines, coaching-centre-guidelines-2024, website-for-construction-companies (renamed from construction-company-website-tenders so it stays out of the held construction ERP family). All print our prices only from prices.ts and sit in PRICE_POSTS. Published 28 Oct (983a53e), public at 09:00 IST.
+**Twelve posts** (one writer and one adversarial fact-checker each; every cited source re-read): website-design-cost-dubai, saudi-ecommerce-law, uae-ecommerce-law, payment-gateway-uae-saudi-kuwait, ae-domain-registration, salla-vs-shopify, how-to-choose-web-design-company-dubai, car-rental-website-features, school-website-requirements-uae, ugc-public-self-disclosure-guidelines, coaching-centre-guidelines-2024, website-for-construction-companies (renamed from construction-company-website-tenders so it stays out of the held construction ERP family). All print our prices only from prices.ts and sit in PRICE_POSTS. Published 28 Oct (983a53e); they go public with the daily publish tick (vercel.json cron, 04:00 UTC, about 09:30 IST), not at 09:00 sharp.
 
 **Credits:** Higgsfield went from 184 to about 17 (the ten builds used about 167, over the 12-per-build cap through retries). Top up before more photography.
 
 **Open items from wave 2:** a native read of the Arabic on the abaya store and the law firm demos and the Malayalam on the Kerala demos; the jeweller's name on Sijilat (the clinic's and the brokerage's fictional staff now use a first name and an initial, after the wave 2 review, so no full name can match a real practitioner or broker); the clinic hero photo shows a weathered wall (a cleaner one failed when credits ran out).
+
+## 7. Industry website pages (28 Oct 2026)
+
+The founder, 28 Oct, morning: "based on these websites, plan seo pages like how we did for crm, then make that live too". The software proposals (`/proposals/<slug>`) sell one product per industry; these pages are their website counterpart: one page per industry that sells a website for that kind of business, with the concept builds as live samples.
+
+**The fourteen pages**, at the root like the country pages (no "-company-" in the slug, so the geo-cap rule never reads them as location pages):
+
+| Page | Head term | Samples (concept builds) |
+|---|---|---|
+| `/car-rental-website-design` | car rental website design | Leyl (Dubai), Rawahil (Riyadh), Sanbouk (Kuwait) |
+| `/college-website-design` | college website design | Ilanchira College (Kochi), Corvale College Dubai |
+| `/school-website-design` | school website design | Lanternfield International School (Abu Dhabi) |
+| `/coaching-centre-website-design` | coaching centre website design | Padavu Entrance Academy (Calicut), Fasht Institute (Bahrain) |
+| `/construction-website-design` | construction company website design | Matanah (Jeddah), Qirmiz (Doha), Hasik Engineering (Muscat), Mukhappu Homes (Calicut) |
+| `/real-estate-website-design` | real estate website design | Lintel (Dubai), Mukhappu Homes (Calicut) |
+| `/restaurant-website-design` | restaurant website design | Fustuq (Dubai) |
+| `/hotel-website-design` | hotel website design | Fazayah (Salalah) |
+| `/clinic-website-design` | clinic website design | Thelima Polyclinic (Kochi) |
+| `/jewellery-website-design` | jewellery website design | Dayyin Jewellers (Manama) |
+| `/law-firm-website-design` | law firm website design | Bunood Legal (Doha) |
+| `/gym-website-design` | gym website design | Shadd Athletic Club (Kuwait) |
+| `/travel-agency-website-design` | travel agency website design | Marhala Travels (Kerala) |
+| `/ayurveda-website-design` | ayurveda website design | Pathila Ayurveda House (Kerala) |
+
+**What each page carries** (`src/content/industry-web/<key>.ts`, type in `index.ts`, layout `IndustryWebPage.tsx`): the buyer's question and an intro; six to eight needs, each with the feature we build and what the owner gets, sourced where it is a rule; the site map we usually build; notes for the UAE, Saudi Arabia, the other Gulf markets and Kerala where they differ, sourced; the concept builds as labelled samples (never clients) and real client work only where it exists, in its case study's words; prices from `prices.ts` in every currency the row sets (the dinar figures included), with the tax and quote note; included and not included; five process steps; informational FAQs beside the Calicut team block; further reading and dated sources. Schema: Service (areaServed India and the six Gulf countries), BreadcrumbList, FAQPage for informational answers only.
+
+**Gate** (`gates.ts` `industryWebPageIndexable`): six needs or more, three dated https sources or more, a site map of six pages or more, four FAQs or more, a price row, and a concept build or real work to show. These are not location pages, so no local-proof rule applies.
+
+**Twin guard:** the fourteen join `IT_PAGES` (`scripts/lib/it-lint.mjs` `INDUSTRY_WEB_PAGES`), so seo-lint runs the sibling overlap (max 20% shared 8-word sequences) and unique-facts (5 or more) checks across them, the IT pages and the country pages; the price rows, the team block and the samples note are marked `data-lint-template`. Their copy is price-linted like a service page (`pricePagePath`).
+
+**Links in:** sitemap-services.xml, llms.txt ("Websites by industry"), a "By industry" list on `/projects`, each concept write-up ("what goes into car rental websites"), and a new FAQ on `/services/web-development` ("Do you build websites for my industry?") linking all fourteen.
+
+**How it was run:** two workflows of seven pages each (writer, then an adversarial reviewer who re-read at least four cited sources and two sister pages and rewrote anything templated), then the lead's build, lint, tests, a desktop and phone check and a release review before the push.
+
+**Release checks (28 Oct, 10:40 to 11:50):**
+- A release review: seven fact checkers (two pages each, the six highest-stakes claims per page re-read at source), an SEO and doorway lens and a code lens, every high or medium finding put to a skeptic. 44 confirmed, 3 refuted.
+- A device audit of the production build (Chrome, Galaxy S24 at 360 px and a 1366 px laptop): no overflow, overlap, console error, broken image or layout shift; only phone tap targets under 44 px (fixed). Then a design review of the full-page shots by six reviewers with skeptics: 88 confirmed, 3 refuted.
+- A fix pass by ten fixers with strict file ownership (seven page pairs, the template, the shared components and the hub, the posts and docs), an integrator, and a completeness critic that found all 48 high and medium findings resolved; its few regressions were fixed by the lead.
+- What changed, in short: needs became a short headline plus a `why` (the fact-checked wording moved word for word); price rows hold each currency with its figure on phones; one At a glance layout (Samples and Team rows on every page); grids sized by count; a single client project gets the feature layout; source dates never break; the hero title spans both columns (PageHero `wideTitle`); several claims narrowed to what their sources say; the construction post moved to "contractor website prequalification" so it no longer competes with /construction-website-design; the car rental and school posts link their industry pages; "complete website" overclaims about concept builds removed site-wide (they are working homepages). A new scripts/industry-web.test.mjs keeps the registry, the lint lists and the content rules in step.
+- Lead decisions: the KHDA school advertisement fee stays AED 120 (AED 100 application plus the AED 20 knowledge and innovation fee, KHDA's service page, last updated 3 July 2026; a reviewer's "AED 100" was wrong); no new prices (store rows keep their four currencies, with a note on pages that also print dinars).
+
+**Follow-ups, outside this release:** the footer wordmark dot's glow and the CTA collage crops (site-wide; the founder's no-AI-look rule); the hero wall's colour tile (inset, caption, colour per page); the Sanbouk cover cropped through its stats strip; a different phone screen for single-build walls; a picture aside for the /projects hero; dinar figures for the store rows (a pricing decision for the founder); shorter hero summaries on phones.
+

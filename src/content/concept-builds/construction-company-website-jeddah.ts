@@ -15,7 +15,7 @@ const entry: ConceptEntry = {
     "A concept build: a working website for a fictional Jeddah contractor, with a filterable project index, a tender pack picker and a full Arabic version.",
   kicker: "Construction company website design for Jeddah, a concept build",
   summary:
-    "We designed and built a complete website for Matanah, a fictional main contractor in Jeddah working across commercial, residential, infrastructure and industrial sites. Its readers are the people who commission and price buildings: developers, tender teams and engineers looking for site roles. Matanah is invented; the English and Arabic pages are built and running, interactions included.",
+    "We designed and built a working homepage for Matanah, a fictional main contractor in Jeddah working across commercial, residential, infrastructure and industrial sites. Its readers are the people who commission and price buildings: developers, tender teams and engineers looking for site roles. Matanah is invented; the English and Arabic versions are built and running, interactions included.",
   decisions: [
     {
       title: "Laid out like drawings",

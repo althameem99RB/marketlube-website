@@ -69,7 +69,24 @@ export const IT_SERVICE_SLUGS = [
 ];
 // the Gulf country web pages (27 Oct 2026) join as siblings: the overlap and unique-facts checks keep them from becoming twins
 export const GCC_WEB_PAGES = ["dubai", "saudi-arabia", "qatar", "kuwait", "bahrain", "oman"].map((k) => `/website-development-company-${k}`);
-export const IT_PAGES = [...IT_SERVICE_SLUGS.map((s) => `/services/${s}`), "/pricing", "/web-design-company-calicut", ...GCC_WEB_PAGES];
+// the industry website pages (28 Oct 2026) join them too: fourteen sister pages written at once are the likeliest twins
+export const INDUSTRY_WEB_PAGES = [
+  "car-rental",
+  "college",
+  "school",
+  "coaching-centre",
+  "construction",
+  "real-estate",
+  "restaurant",
+  "hotel",
+  "clinic",
+  "jewellery",
+  "law-firm",
+  "gym",
+  "travel-agency",
+  "ayurveda",
+].map((k) => `/${k}-website-design`);
+export const IT_PAGES = [...IT_SERVICE_SLUGS.map((s) => `/services/${s}`), "/pricing", "/web-design-company-calicut", ...GCC_WEB_PAGES, ...INDUSTRY_WEB_PAGES];
 
 /**
  * The dental posts that print Odanta's prices (dental plan §6.7, §7): DN1 to DN4 and DN6 to DN8, each with local
@@ -166,7 +183,8 @@ export const isProposalPath = (p) => /^\/proposals(?:\/|$)/.test(p);
 
 /** The pages whose "from" figures the price check reads: every service page, /pricing, the Calicut page and every open proposal (never a client's quote) */
 export const pricePagePath = (p) =>
-  !isClientQuotePath(p) && (/^\/services\/[^/]+$/.test(p) || p === "/pricing" || p === "/web-design-company-calicut" || OPEN_PROPOSAL_PATHS.includes(p));
+  !isClientQuotePath(p) &&
+  (/^\/services\/[^/]+$/.test(p) || p === "/pricing" || p === "/web-design-company-calicut" || OPEN_PROPOSAL_PATHS.includes(p) || INDUSTRY_WEB_PAGES.includes(p));
 
 /* ———————————————— text ———————————————— */
 

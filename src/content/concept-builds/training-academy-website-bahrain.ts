@@ -15,7 +15,7 @@ const entry: ConceptEntry = {
     "A concept build: a training institute website for a fictional Manama institute, with a start date timetable, course filter and team fee estimate in dinars.",
   kicker: "Training institute website design for Manama, a concept build",
   summary:
-    "Fasht Institute is a fictional professional training academy in Seef, Manama, and this is the complete website we designed and built for it: a homepage set like a printed course prospectus, with a live timetable, a course filter and a team fee estimate in Bahraini dinars. It is written for working professionals who need a certification that fits around a Sunday to Thursday job, and for the HR managers who buy training for their teams. Fasht is invented for this concept; the timetable, the filter and the estimate can all be tried on the page.",
+    "Fasht Institute is a fictional professional training academy in Seef, Manama, and this is the working homepage we designed and built for it, set like a printed course prospectus, with a live timetable, a course filter and a team fee estimate in Bahraini dinars. It is written for working professionals who need a certification that fits around a Sunday to Thursday job, and for the HR managers who buy training for their teams. Fasht is invented for this concept; the timetable, the filter and the estimate can all be tried on the page.",
   decisions: [
     {
       title: "A timetable, not a brochure",

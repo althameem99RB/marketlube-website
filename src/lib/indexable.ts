@@ -14,6 +14,7 @@ import { segmentPath, segments } from "@/content/industries/segments";
 import { locations } from "@/content/locations";
 import { cityPages } from "@/content/city-pages";
 import { gccWebPages } from "@/content/gcc-web";
+import { industryWebPages } from "@/content/industry-web";
 import { realProjects } from "@/content/projects/real";
 import { caseStudies } from "@/content/case-studies";
 import { brandStudies, brandStudyPath } from "@/content/brand-studies";
@@ -27,6 +28,7 @@ import {
   caseStudyIndexable,
   cityPageIndexable,
   gccWebPageIndexable,
+  industryWebPageIndexable,
   industryIndexable,
   locationIndexable,
   projectIndexable,
@@ -102,9 +104,13 @@ export function indexableUrls(): IndexableUrl[] {
     { path: "/terms", group: "pages" },
   ];
 
-  const serviceUrls: IndexableUrl[] = services
-    .filter(serviceIndexable)
-    .map((s) => ({ path: `/services/${s.slug}`, group: "services", lastmod: updatedOf(s) }));
+  const serviceUrls: IndexableUrl[] = [
+    ...services.filter(serviceIndexable).map((s) => ({ path: `/services/${s.slug}`, group: "services" as const, lastmod: updatedOf(s) })),
+    // the industry website pages (founder, 28 Oct 2026), indexable while their content holds (gates.ts industryWebPageIndexable)
+    ...industryWebPages
+      .filter(industryWebPageIndexable)
+      .map((p) => ({ path: `/${p.slug}`, group: "services" as const, lastmod: p.updated ?? "2026-10-28" })),
+  ];
 
   // each industry, then its buyer pages that pass their gate (gates.ts segmentIndexable; push 23)
   const industryUrls: IndexableUrl[] = industries

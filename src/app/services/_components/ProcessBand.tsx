@@ -3,6 +3,8 @@
  * with ink type: a plain heading, the sign-off promise, then the steps as
  * an ordered row of columns split by ink hairlines — title and what
  * happens. Order is carried by the list itself, not decorative numbers.
+ * From sm each step is a two-row subgrid: the titles share one row, so the
+ * bodies under them start on one line however the titles wrap.
  * Phones: the same list with tighter gaps (≈ 1.3 screens for five steps).
  */
 import Link from "@/components/ui/IntentLink";
@@ -59,7 +61,12 @@ export function ProcessBand({ steps, look }: { steps: Step[]; look: Look }) {
           className={cn("mt-12 grid gap-x-8 gap-y-9 max-sm:mt-8 max-sm:gap-y-6 md:mt-16", COLS[Math.min(steps.length, 6)] ?? COLS[6])}
         >
           {steps.map((s) => (
-            <li key={s.title} className={cn("min-w-0 border-t-[1.5px] pt-5 max-sm:pt-4", HAIR)}>
+            // sm+: each step is a two-row subgrid, so every title shares one row height and every body starts on one line
+            // (gap-y-0: the list's row gap stays between rows of steps, not between a title and its body; h3 is balanced in globals.css)
+            <li
+              key={s.title}
+              className={cn("min-w-0 border-t-[1.5px] pt-5 max-sm:pt-4 sm:row-span-2 sm:grid sm:grid-rows-subgrid sm:gap-y-0", HAIR)}
+            >
               <h3 className="text-h3">{s.title.replace(/ & /g, " &\u00a0")}</h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed opacity-80 max-sm:mt-2">{s.body}</p>
             </li>

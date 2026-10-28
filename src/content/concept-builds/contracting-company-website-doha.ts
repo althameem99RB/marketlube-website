@@ -15,7 +15,7 @@ const entry: ConceptEntry = {
     "A concept build by Marketlube: a contracting company website for a fictional Doha fit-out firm, with a before and after slider and a fit-out estimator.",
   kicker: "Contracting company website design for Doha, a concept build",
   summary:
-    "Qirmiz is a fictional interior fit-out and joinery contractor in Doha, and we gave it a complete website as a concept build. It is made for the people who hire a fit-out firm in Qatar: companies moving into office floors in West Bay and Lusail, hotel and restaurant operators, mall tenants with an opening date, and families finishing a villa. Qirmiz exists only for this concept, but the slider, the estimator and the process rail all run in the browser.",
+    "Qirmiz is a fictional interior fit-out and joinery contractor in Doha, and we gave it a working homepage as a concept build. It is made for the people who hire a fit-out firm in Qatar: companies moving into office floors in West Bay and Lusail, hotel and restaurant operators, mall tenants with an opening date, and families finishing a villa. Qirmiz exists only for this concept, but the slider, the estimator and the process rail all run in the browser.",
   decisions: [
     {
       title: "Maroon, lacquer and stone",

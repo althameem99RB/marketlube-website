@@ -33,6 +33,7 @@
  */
 import { Article, conceptBuilds } from "@/content/concept-builds";
 import { gccWebPages } from "@/content/gcc-web";
+import { industryWebPages } from "@/content/industry-web";
 import { site, pillars, authors, AUTHOR_KEYS } from "@/content/site";
 import { ownStats } from "@/content/stats";
 import { services } from "@/content/services";
@@ -127,6 +128,8 @@ export function GET() {
         .filter((s) => s.industry === i.slug && ok(segmentPath(s)))
         .map((s) => link(s.linkName, segmentPath(s), s.short)),
     ]);
+  // the industry website pages (28 Oct 2026): one per industry, samples are labelled concept builds
+  const industryWebLines = industryWebPages.filter((p) => ok(`/${p.slug}`)).map((p) => link(p.navLabel, `/${p.slug}`, p.summary));
   const marketLines = [
     link(`${site.address.city} (${site.address.locality}) head office`, "/", "Digital marketing agency in Calicut; our office is at HiLITE Business Park."),
     ...locations.filter((l) => ok(`/${l.slug}`)).map((l) => link(l.city, `/${l.slug}`, l.summary)),
@@ -298,7 +301,15 @@ ${itPriceLines.join("\n")}
 ## Industries
 
 ${industryLines.join("\n")}
+${
+  industryWebLines.length
+    ? `
+## Websites by industry
 
+${industryWebLines.join("\n")}
+`
+    : ""
+}
 ## Markets
 
 ${marketLines.join("\n")}
@@ -322,7 +333,7 @@ ${
     ? `
 ## Concept builds
 
-${link("Concept builds", "/projects", "Complete, working websites we designed and built for fictional brands, to show our web work by industry and market. They are not client projects: the brands, people and prices are made up.")}
+${link("Concept builds", "/projects", "Working homepages we designed and built for fictional brands, to show our web work by industry and market. They are not client projects: the brands, people and prices are made up.")}
 ${conceptLines.join("\n")}
 `
     : ""

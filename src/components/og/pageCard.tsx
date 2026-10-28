@@ -28,6 +28,7 @@ import { getIndustry } from "@/content/industries";
 import { getLocation } from "@/content/locations";
 import { getCityPage } from "@/content/city-pages";
 import { getGccWebPage } from "@/content/gcc-web";
+import { getIndustryWebPage, industryWord } from "@/content/industry-web";
 import { getSegment, segmentPath } from "@/content/industries/segments";
 import { pillars, site } from "@/content/site";
 import type { IndustrySlug } from "@/content/types";
@@ -453,4 +454,25 @@ export function gccCard(slug: string) {
 export function gccAlt(slug: string) {
   const page = getGccWebPage(slug);
   return page ? `${page.title}: Marketlube, a web team in Calicut, Kerala` : "Marketlube web development page";
+}
+
+/** /<industry>-website-design (src/content/industry-web/): the page's title beside a tile in the web pillar's colour, the industry as its word */
+export function industryWebCard(slug: string) {
+  const page = getIndustryWebPage(slug);
+  const service = getService("web-development");
+  if (!page || !service) return notFound();
+  const tone = TONES[lookFor(service).tone];
+  return renderPageCard({
+    title: page.title,
+    label: `Web development · ${page.navLabel}`,
+    word: industryWord(page),
+    tile: { bg: tone.c, fg: tone.ink },
+    path: `/${page.slug}`,
+  });
+}
+
+/** og:image:alt for an industry website page */
+export function industryWebAlt(slug: string) {
+  const page = getIndustryWebPage(slug);
+  return page ? `${page.title}: Marketlube, a web team in Calicut, Kerala` : "Marketlube website design page";
 }

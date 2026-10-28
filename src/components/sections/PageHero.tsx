@@ -31,6 +31,11 @@
  * laptop's first screen carries the price and the call to action rather
  * than the capsule alone. Phones are unchanged: `order` already puts the
  * actions first there.
+ *
+ * `wideTitle` (opt-in, with a right column only; the industry website
+ * pages, 28 Oct 2026): from lg the eyebrow and the H1 span both columns,
+ * so a tagline written as 2 or 3 lines keeps them; only the summary and
+ * the actions sit beside the aside. Phones and tablets read as before.
  */
 import Image from "next/image";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
@@ -84,6 +89,7 @@ export function PageHero({
   size = "xl",
   className,
   actionsFirst = false,
+  wideTitle = false,
 }: {
   crumbs?: { name: string; path: string }[];
   eyebrow?: string;
@@ -103,6 +109,8 @@ export function PageHero({
   className?: string;
   /** From md, the actions before the summary too (phones always show them first) */
   actionsFirst?: boolean;
+  /** lg+: eyebrow and H1 span both columns; only summary and actions sit beside the aside */
+  wideTitle?: boolean;
 }) {
   const s = SIZE[size];
   const lines = title.map((line) => line.replace(/\*/g, ""));
@@ -133,6 +141,49 @@ export function PageHero({
       {actions}
     </div>
   );
+  const head = (
+    <>
+      {eyebrow && (
+        <p
+          className={cn(
+            // the square sits on the first line when the eyebrow wraps (0.38em = half of the 1.375 line less the 8 px square, at 13 px)
+            "hero-fade mb-4 flex items-start gap-2.5 text-[0.8125rem] font-medium leading-snug text-fg-2 md:mb-6",
+            PAD,
+          )}
+          style={d("0.05s")}
+        >
+          <span aria-hidden className="mt-[0.38em] size-2 shrink-0 bg-[#c6f432]" />
+          {eyebrow}
+        </p>
+      )}
+      <h1 className={cn("text-fg", PAD, s.fit && "@container")}>
+        <DisplayTitle lines={lines} className={cn(s.type, kicker && s.gap)} fit={s.fit} />
+        {kicker && (
+          <>
+            {" "}
+            <span
+              className="hero-lift block max-w-[32ch] text-balance text-h3 font-normal tracking-[-0.02em] text-fg-2"
+              style={d("0.3s")}
+            >
+              {kicker}
+            </span>
+          </>
+        )}
+      </h1>
+    </>
+  );
+  const body = actionsFirst ? (
+    <>
+      {actionsEl}
+      {summaryEl}
+    </>
+  ) : (
+    <>
+      {summaryEl}
+      {actionsEl}
+    </>
+  );
+  const wide = wideTitle && Boolean(side);
 
   return (
     <section
@@ -149,52 +200,28 @@ export function PageHero({
           className={cn(
             "grid gap-10 max-md:contents md:gap-12",
             side && "lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-16",
+            // wideTitle: no row gap, so the H1 row runs straight into the summary row (the aside keeps its own top margin on tablets)
+            wide && "gap-y-0 md:gap-y-0 lg:gap-y-0",
           )}
         >
-          <div className="min-w-0 max-md:contents">
-            {eyebrow && (
-              <p
-                className={cn(
-                  "hero-fade mb-4 flex items-center gap-2.5 text-[0.8125rem] font-medium leading-snug text-fg-2 md:mb-6",
-                  PAD,
-                )}
-                style={d("0.05s")}
-              >
-                <span aria-hidden className="size-2 shrink-0 bg-[#c6f432]" />
-                {eyebrow}
-              </p>
-            )}
-            <h1 className={cn("text-fg", PAD, s.fit && "@container")}>
-              <DisplayTitle lines={lines} className={cn(s.type, kicker && s.gap)} fit={s.fit} />
-              {kicker && (
-                <>
-                  {" "}
-                  <span
-                    className="hero-lift block max-w-[32ch] text-balance text-h3 font-normal tracking-[-0.02em] text-fg-2"
-                    style={d("0.3s")}
-                  >
-                    {kicker}
-                  </span>
-                </>
-              )}
-            </h1>
-            {actionsFirst ? (
-              <>
-                {actionsEl}
-                {summaryEl}
-              </>
-            ) : (
-              <>
-                {summaryEl}
-                {actionsEl}
-              </>
-            )}
-          </div>
+          {wide ? (
+            <>
+              <div className="min-w-0 max-md:contents lg:col-span-2">{head}</div>
+              <div className="min-w-0 max-md:contents">{body}</div>
+            </>
+          ) : (
+            <div className="min-w-0 max-md:contents">
+              {head}
+              {body}
+            </div>
+          )}
           {side && (
             <div
               className={cn(
                 "hero-fade relative min-w-0 [--d:0.45s] max-md:mt-10",
                 sideIsStrip ? "max-md:order-1 max-md:mt-8" : "max-md:order-3",
+                // wideTitle: the grid has no row gap, so tablets (one column) keep the 48 px above the aside
+                wide && "md:max-lg:mt-12",
                 PAD,
               )}
             >

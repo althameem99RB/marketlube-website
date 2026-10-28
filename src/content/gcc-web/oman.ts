@@ -159,7 +159,7 @@ const page: GccWebPage = {
     },
     {
       title: "A working site you can open",
-      body: "Hasik Engineering and Contracting and Fazayah are concept builds: a complete contractor website for a fictional Muscat brand and a resort website for a fictional Salalah one, live for you to click through. Neither is a client. We have not yet built a website for a client in Oman, so we show you how we work instead of a list of names.",
+      body: "Hasik Engineering and Contracting and Fazayah are concept builds: a working contractor homepage for a fictional Muscat brand and a resort homepage for a fictional Salalah one, live for you to click through. Neither is a client. We have not yet built a website for a client in Oman, so we show you how we work instead of a list of names.",
     },
     {
       title: "One team after launch",

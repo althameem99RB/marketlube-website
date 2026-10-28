@@ -47,9 +47,11 @@
 import type { CityPage, CityProof, IndustrySegment, IndustrySlug, Location, Market, Project, Service } from "@/content/types";
 import { realProjects } from "@/content/projects/real";
 import { caseStudies, type CaseStudy } from "@/content/case-studies";
+import { conceptBuilds } from "@/content/concept-builds";
 import { brandStudies, brandStudyPath, type BrandStudy } from "@/content/brand-studies";
 import { getSegment, segmentOfPath } from "@/content/industries/segments";
 import type { GccWebPage } from "@/content/gcc-web";
+import type { IndustryWebPage } from "@/content/industry-web";
 
 /* ———————————————— thresholds ———————————————— */
 
@@ -309,4 +311,21 @@ export function gccWebPageIndexable(page: GccWebPage): boolean {
   const sourced = page.needs.filter((n) => n.source && n.source.url.startsWith("https://")).length;
   const shows = page.concepts.length > 0 || (page.work?.length ?? 0) > 0;
   return sourced >= 5 && page.placeNotes.length >= Math.min(page.places.length, 3) && shows;
+}
+
+/**
+ * The industry website pages (src/content/industry-web/; founder, 28 Oct 2026). Not location pages, so no local-proof
+ * rule applies; the gate is substance, so a thin twin never ships: at least six needs, at least three facts with a dated
+ * https source (needs, market notes and further sources together), a site map of six pages or more, four FAQs or more,
+ * a price row, and either real work or a concept build to show. Concept builds still never count as proof. Only what
+ * the page can render counts as something to show: a concept slug with a build in src/content/concept-builds.ts, and
+ * work whose case study exists (the template drops the rest).
+ */
+export function industryWebPageIndexable(page: IndustryWebPage): boolean {
+  const sources = [...page.needs.map((n) => n.source), ...page.markets.map((m) => m.source), ...page.sources];
+  const sourced = sources.filter((s) => s && s.url.startsWith("https://")).length;
+  const concepts = page.concepts.filter((slug) => conceptBuilds.some((c) => c.slug === slug)).length;
+  const work = (page.work ?? []).filter((w) => caseStudies.some((c) => c.slug === w.caseStudy)).length;
+  const shows = concepts > 0 || work > 0;
+  return page.needs.length >= 6 && sourced >= 3 && page.pages.length >= 6 && page.faqs.length >= 4 && page.prices.length > 0 && shows;
 }

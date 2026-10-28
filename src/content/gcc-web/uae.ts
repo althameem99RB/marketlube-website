@@ -210,7 +210,7 @@ const page: GccWebPage = {
     {
       title: "Sites you can click through",
       body:
-        "Our UAE concept builds are complete, working websites for fictional brands: a Dubai car rental, a Dubai college, a Dubai restaurant group, a Dubai property brokerage and an Abu Dhabi school. Open them on your phone and judge the speed and the details yourself. Every page says it is a concept build.",
+        "Our UAE concept builds are working homepages for fictional brands: a Dubai car rental, a Dubai college, a Dubai restaurant group, a Dubai property brokerage and an Abu Dhabi school. Open them on your phone and judge the speed and the details yourself. Every page says it is a concept build.",
       link: { text: "concept builds", href: "/projects" },
     },
     {

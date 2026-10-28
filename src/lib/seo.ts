@@ -51,11 +51,13 @@ export const DEFAULT_OG_IMAGE = {
  * push 23), app/digital-marketing-agency-{kerala,kochi,dubai,gcc,riyadh,
  * qatar}, app/web-design-company-calicut (the city-service page, 7 Oct
  * 2026), app/pricing (push 25), app/proposals/[slug] (the proposals, 10 Oct
- * 2026). A path matched here without a file would lose og:image; the SEO
+ * 2026), app/website-development-company-{dubai,saudi-arabia,qatar,kuwait,
+ * bahrain,oman} (27 Oct 2026) and the fourteen app/<industry>-website-design
+ * pages (28 Oct 2026). A path matched here without a file would lose og:image; the SEO
  * lint fails any page without one.
  */
 const SEGMENT_OG =
-  /^\/(?:blog|services|industries|proposals|projects)\/[^/]+$|^\/industries\/[^/]+\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$|^\/web-design-company-calicut$|^\/website-development-company-(?:dubai|saudi-arabia|qatar|kuwait|bahrain|oman)$|^\/pricing$/;
+  /^\/(?:blog|services|industries|proposals|projects)\/[^/]+$|^\/industries\/[^/]+\/[^/]+$|^\/digital-marketing-agency-(?:kerala|kochi|dubai|gcc|riyadh|qatar)$|^\/web-design-company-calicut$|^\/website-development-company-(?:dubai|saudi-arabia|qatar|kuwait|bahrain|oman)$|^\/(?:car-rental|college|school|coaching-centre|construction|real-estate|restaurant|hotel|clinic|jewellery|law-firm|gym|travel-agency|ayurveda)-website-design$|^\/pricing$/;
 
 export function hasSegmentOgImage(path: string) {
   return SEGMENT_OG.test(path);

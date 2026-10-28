@@ -29,7 +29,7 @@ function FaqRow({ f }: { f: FAQItem }) {
   return (
     <details className="group/faq border-b border-line">
       <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-6 py-4 outline-offset-4 md:py-6 md:gap-10 [&::-webkit-details-marker]:hidden">
-        <span className="min-w-0 flex-1 text-[clamp(1.0625rem,0.95rem+0.5vw,1.375rem)] font-medium leading-snug tracking-[-0.015em] text-fg">
+        <span className="min-w-0 flex-1 text-pretty text-[clamp(1.0625rem,0.95rem+0.5vw,1.375rem)] font-medium leading-snug tracking-[-0.015em] text-fg">
           {f.question}
         </span>
         <span

@@ -25,6 +25,8 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { DevicePreview } from "@/components/projects/DevicePreview";
 import { C, INK } from "@/components/sections/places/markets";
 import { article, conceptBuilds, getConceptBuild, livePath, MARKET_IN, type ConceptBuild } from "@/content/concept-builds";
+import { industryWebPages } from "@/content/industry-web";
+import { industryWebPageIndexable } from "@/lib/gates";
 import { buildMetadata, ORG_ID, SITE_URL } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -42,6 +44,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const link = "text-fg underline decoration-fg-4 underline-offset-4 transition-colors duration-hover hover:decoration-fg";
+/** A label inside a sentence: "Car rental websites" → "car rental websites"; "Ayurveda websites" keeps its capital */
+const inSentence = (label: string) => (/^Ayurveda\b/.test(label) ? label : label.charAt(0).toLowerCase() + label.slice(1));
 
 /** Related industries share a group, so a Doha fit-out build sits with the Jeddah and Muscat construction builds */
 const GROUP: Record<string, string> = {
@@ -78,6 +82,8 @@ export default async function ConceptBuildPage({ params }: { params: Promise<{ s
   const live = livePath(c.slug);
   const where = `${c.city}, ${c.country}`;
   const others = othersFor(c);
+  // the industry website page that shows this build as a sample (28 Oct 2026), while it is indexable
+  const industryPage = industryWebPages.find((p) => p.concepts.includes(c.slug) && industryWebPageIndexable(p));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -253,7 +259,8 @@ export default async function ConceptBuildPage({ params }: { params: Promise<{ s
                 className="h-auto w-full"
               />
             </div>
-            <figcaption className="mt-3 text-center text-[0.8125rem] text-fg-3">
+            {/* left-aligned at the phone shot's width, like every other caption on the page */}
+            <figcaption className="mx-auto mt-3 max-w-[320px] text-[0.8125rem] text-fg-3">
               Phone at 390 px, the full homepage.{" "}
               <a href={c.shots.mobile.src} target="_blank" rel="noopener" className={link}>
                 Open the full screenshot
@@ -302,7 +309,16 @@ export default async function ConceptBuildPage({ params }: { params: Promise<{ s
           <div className="max-w-[62ch] space-y-5 text-lead text-fg-2 lg:col-span-7">
             <p>
               We design and build sites like this one for real businesses, with your brand, your photographs, your
-              prices and the forms wired to your team. See our{" "}
+              prices and the forms wired to your team. See{" "}
+              {industryPage ? (
+                <>
+                  <Link href={`/${industryPage.slug}`} className={link}>
+                    {`what goes into ${inSentence(industryPage.navLabel)}`}
+                  </Link>
+                  ,{" "}
+                </>
+              ) : null}
+              our{" "}
               <Link href="/services/web-development" className={link}>
                 web development service
               </Link>
@@ -391,7 +407,7 @@ function Facts({ c }: { c: ConceptBuild }) {
         {rows.map((f) => (
           <div key={f.label} className="flex min-h-12 items-baseline justify-between gap-4 border-b border-[#0b0d12]/20 py-3">
             <dt className="shrink-0 whitespace-nowrap text-[0.8125rem] text-[#0b0d12]/70">{f.label}</dt>
-            <dd className="text-right text-[1rem] font-semibold leading-snug tracking-[-0.01em]">{f.value}</dd>
+            <dd className="text-right text-[1rem] font-semibold leading-snug tracking-[-0.01em] text-balance">{f.value}</dd>
           </div>
         ))}
       </dl>

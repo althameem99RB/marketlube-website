@@ -304,7 +304,7 @@ export function GccWebPageView({ page }: { page: GccWebPage }) {
             {concepts.length > 0 && (
               <>
                 <p className="mt-5 max-w-[62ch] leading-relaxed text-fg-2">
-                  {`Concept builds are complete, working websites we designed and built for fictional brands. For ${countryIn(page)}: ${listOf(
+                  {`Concept builds are working homepages we designed and built for fictional brands. For ${countryIn(page)}: ${listOf(
                     concepts.map((c) => `${c.brand}, ${article(c.kind)} ${c.kind} for ${c.city}`),
                   )}. None of them is a client, and every page of every demo says so. `}
                   <Link href="/projects" className={INLINE}>
@@ -317,10 +317,10 @@ export function GccWebPageView({ page }: { page: GccWebPage }) {
                     <ConceptFeature c={concepts[0]} />
                   </Reveal>
                 ) : (
-                  <Reveal as="ul" stagger={0.06} className="mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 lg:grid-cols-3">
+                  <Reveal as="ul" stagger={0.06} className={cn("mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12", conceptGrid(concepts.length).cols)}>
                     {concepts.map((c) => (
                       <li key={c.slug} className="min-w-0">
-                        <ConceptCard c={c} />
+                        <ConceptCard c={c} sizes={conceptGrid(concepts.length).sizes} />
                       </li>
                     ))}
                   </Reveal>
@@ -492,9 +492,9 @@ function Facts({ page }: { page: GccWebPage }) {
       <p className="text-[0.8125rem] font-semibold">At a glance</p>
       <dl className="mt-5 border-t border-[#0b0d12]/20">
         {page.facts.map((f) => (
-          <div key={f.label} className="flex min-h-12 items-baseline justify-between gap-4 border-b border-[#0b0d12]/20 py-3">
-            <dt className="shrink-0 whitespace-nowrap text-[0.8125rem] text-[#0b0d12]/70">{f.label}</dt>
-            <dd className="text-right text-[1rem] font-semibold leading-snug tracking-[-0.01em]">{f.value}</dd>
+          <div key={f.label} className={FACT_ROW}>
+            <dt className={FACT_LABEL}>{f.label}</dt>
+            <dd className={FACT_VALUE}>{f.value}</dd>
           </div>
         ))}
       </dl>
@@ -502,8 +502,31 @@ function Facts({ page }: { page: GccWebPage }) {
   );
 }
 
-/** One concept build in the 3-column grid */
-function ConceptCard({ c }: { c: ConceptBuild }) {
+/**
+ * The "At a glance" rows, shared with the industry pages (IndustryWebPage.tsx): on phones the label sits above its value,
+ * both left-aligned at the panel's full width; from sm a 9rem label column with the value beside it. Values are
+ * balanced, so a two-line value splits evenly and never leaves one word on its own line.
+ */
+export const FACT_ROW = "grid gap-1 border-b border-[#0b0d12]/20 py-3 sm:min-h-12 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-5";
+export const FACT_LABEL = "text-[0.8125rem] leading-snug text-[#0b0d12]/70 text-balance";
+export const FACT_VALUE = "text-[1rem] font-semibold leading-snug tracking-[-0.01em] text-balance";
+
+/**
+ * The concept-card grid by count, so no row is left one card short: 2 → two columns, 4 → 2 x 2, 3 → three, 5 or more →
+ * three (the last row short); with `sizes` to match the column the card sits in
+ */
+export function conceptGrid(n: number): { cols: string | undefined; sizes: string } {
+  const three = n === 3 || n >= 5;
+  return {
+    cols: three ? "lg:grid-cols-3" : undefined,
+    sizes: three ? "(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" : "(min-width: 640px) 46vw, 100vw",
+  };
+}
+
+/** One concept build in a grid of two or three columns (`sizes` from conceptGrid) */
+export function ConceptCard({ c, sizes = "(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" }: { c: ConceptBuild; sizes?: string }) {
+  // a wrapped name keeps its arrow after the last word: the last word and the arrow never part
+  const cut = c.brand.lastIndexOf(" ");
   return (
     <>
       <Link href={`/projects/${c.slug}`} className="group block">
@@ -512,20 +535,23 @@ function ConceptCard({ c }: { c: ConceptBuild }) {
             src={c.shots.cover.src}
             alt={`The ${c.brand} homepage, ${article(c.kind)} ${c.kind} concept for ${c.city} (concept build by Marketlube; a fictional brand)`}
             fill
-            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+            sizes={sizes}
             className="object-cover object-top transition-transform duration-hover-move ease-hover group-hover:scale-[1.03]"
           />
         </div>
         <p className="mt-4 text-[0.8125rem] text-fg-3">
           Concept build · {c.industry} · {c.city}
         </p>
-        <h3 className="mt-1 flex items-center gap-1.5 text-[1.25rem] font-semibold tracking-[-0.02em] text-fg transition-colors duration-hover ease-hover group-hover:text-[#c6f432]">
-          {c.brand}
-          <ArrowRight aria-hidden strokeWidth={2} className="size-4 shrink-0 text-fg-3" />
+        <h3 className="mt-1 text-balance text-[1.25rem] font-semibold leading-snug tracking-[-0.02em] text-fg transition-colors duration-hover ease-hover group-hover:text-[#c6f432]">
+          {cut > 0 ? `${c.brand.slice(0, cut)} ` : null}
+          <span className="whitespace-nowrap">
+            {c.brand.slice(cut + 1)}
+            <ArrowRight aria-hidden strokeWidth={2} className="ml-1.5 inline-block size-4 align-[-0.125em] text-fg-3" />
+          </span>
         </h3>
       </Link>
-      <p className="mt-1.5 text-[0.875rem]">
-        <a href={livePath(c.slug)} target="_blank" rel="noopener" className={INLINE}>
+      <p className="mt-0.5 text-[0.875rem]">
+        <a href={livePath(c.slug)} target="_blank" rel="noopener" className={cn(INLINE, "inline-flex min-h-11 items-center")}>
           Open the live site
         </a>
       </p>
@@ -534,7 +560,7 @@ function ConceptCard({ c }: { c: ConceptBuild }) {
 }
 
 /** A page's only concept build, large: the picture beside its summary, not one card in a third of the row */
-function ConceptFeature({ c }: { c: ConceptBuild }) {
+export function ConceptFeature({ c }: { c: ConceptBuild }) {
   return (
     <div className="grid gap-6 md:grid-cols-12 md:items-center md:gap-10">
       <Link href={`/projects/${c.slug}`} className="group block min-w-0 md:col-span-7">

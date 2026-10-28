@@ -1039,8 +1039,10 @@ notes.push(
     (scheduledPosts.length ? ` (next: ${scheduledPosts[0].slug}, ${istLabel(scheduledPosts[0].at)})` : ""),
 );
 
-// ≤ 12 indexed commercial city / market pages (root-level /{service}-{company|agency}-{place})
-const geo = [...sitemap.keys()].filter((u) => /^\/[a-z0-9-]+-(company|agency)-[a-z0-9-]+$/.test(u));
+// ≤ 12 indexed commercial city / market pages (root-level /{service}-{company|agency}-{place}). The industry website
+// pages (28 Oct 2026) are not places: /travel-agency-website-design only looks like one, so the fourteen are left out by name
+const { INDUSTRY_WEB_PAGES } = await import("./lib/it-lint.mjs");
+const geo = [...sitemap.keys()].filter((u) => /^\/[a-z0-9-]+-(company|agency)-[a-z0-9-]+$/.test(u) && !INDUSTRY_WEB_PAGES.includes(u));
 if (geo.length > 12) fail("geo-cap", "sitemaps", `${geo.length} indexed city/market pages (max 12): ${geo.join(", ")}`);
 notes.push(`geo pages indexed: ${geo.length}/12`);
 

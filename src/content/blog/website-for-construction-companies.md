@@ -1,17 +1,17 @@
 ---
-title: "Construction Company Website: What Tender Teams Check"
-description: "What procurement teams look for on a construction company website: registration and classification, project sheets, HSE, a prequalification pack and careers."
+title: "Contractor Website Prequalification: What Tender Teams Check"
+description: "What procurement teams check on a contractor's website for prequalification: registration and classification, project sheets, HSE, a document pack and careers."
 date: "2026-10-28"
 category: "playbooks"
 tags: ["construction-website", "contractor-website", "prequalification", "gcc", "web-design"]
-keyword: "construction company website"
+keyword: "contractor website prequalification"
 author: "althameem-ali"
 cover: { from: "#1f48ff", to: "#0a1873", motif: "grid" }
 services: ["web-development", "ui-ux-design"]
 industries: []
 ---
 
-> **Quick answer:** A construction company website is read first by procurement teams, consultants and tender committees checking whether you can be invited to bid, and second by engineers deciding whether to apply. It should show your registration and classification as current facts, give each project a sheet with sector, scope, value band and duration, explain your HSE practice, and offer a prequalification pack with the public items to download and the sensitive ones on request. It is the structure we propose for a [contractor website in Saudi Arabia](/website-development-company-saudi-arabia) or elsewhere in the Gulf, as part of our [website design and development work](/services/web-development).
+> **Quick answer:** A contractor's website is read first by procurement teams, consultants and tender committees checking whether you can be invited to bid, and second by engineers deciding whether to apply. It should show your registration and classification as current facts, give each project a sheet with sector, scope, value band and duration, explain your HSE practice, and offer a prequalification pack with the public items to download and the sensitive ones on request. It is the structure we propose for a [contractor website in Saudi Arabia](/website-development-company-saudi-arabia) or elsewhere in the Gulf, as part of our [website design and development work](/services/web-development). How we build one is set out on our [construction company website design](/construction-website-design) page.
 
 Many contractor websites read like brochures: a drone shot, a mission statement and a gallery. The people who decide whether you get on a tender list read them with a prequalification form open in the next tab. This guide is for a contractor or fit-out firm in the Gulf or Kerala planning a new site.
 

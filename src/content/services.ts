@@ -894,7 +894,7 @@ export const services: Service[] = [
       // work is design, so this no longer promises Arabic (right-to-left) builds. Push 25: UAE hours and the Gulf price
       {
         question: "Do you build websites for Dubai and GCC companies?",
-        answer: `Yes. We designed and built zajel.com for ZAJEL, a Dubai courier, with a page for every service and shipment tracking in its first screen. The site is in English today. We work UAE hours from our Calicut office, 90 minutes ahead of the UAE, and websites for UAE companies start from ${gulf("web-site")}. Our Arabic work so far is design, such as Tea Today's bilingual identity, so if you need an Arabic version we'll scope the right-to-left layout and a native Arabic writer with you before we quote. What a site needs differs by country, so each has its own page: websites for the UAE, for Saudi Arabia, for Qatar, for Kuwait, for Bahrain and for Oman. Our concept builds are complete Gulf sites you can open live, including two in English and Arabic.`,
+        answer: `Yes. We designed and built zajel.com for ZAJEL, a Dubai courier, with a page for every service and shipment tracking in its first screen. The site is in English today. We work UAE hours from our Calicut office, 90 minutes ahead of the UAE, and websites for UAE companies start from ${gulf("web-site")}. Our Arabic work so far is design, such as Tea Today's bilingual identity, so if you need an Arabic version we'll scope the right-to-left layout and a native Arabic writer with you before we quote. What a site needs differs by country, so each has its own page: websites for the UAE, for Saudi Arabia, for Qatar, for Kuwait, for Bahrain and for Oman. Our concept builds are working homepages for fictional Gulf brands that you can open live, and some have an Arabic version too.`,
         link: { text: "We designed and built zajel.com", href: "/case-studies/zajel" },
         // the Gulf country web pages and the concept builds (27 Oct 2026)
         links: [
@@ -905,6 +905,28 @@ export const services: Service[] = [
           { text: "for Bahrain", href: "/website-development-company-bahrain" },
           { text: "for Oman", href: "/website-development-company-oman" },
           { text: "concept builds", href: "/projects" },
+        ],
+      },
+      // the industry website pages (28 Oct 2026); a "Do you" question, so no markup
+      {
+        question: "Do you build websites for my industry?",
+        answer:
+          "Very likely. Each of these industries has its own page, with what the site has to do, the pages we usually build, a concept build you can open live and the starting price: car rental firms, colleges, schools, coaching centres, construction companies, real estate developers and brokers, restaurants and cafés, hotels and resorts, clinics, jewellers, law firms, gyms, travel agencies and Ayurveda centres. If yours is not on the list, we start the same way: with what your customers need to find, book or ask before they call.",
+        links: [
+          { text: "car rental firms", href: "/car-rental-website-design" },
+          { text: "colleges", href: "/college-website-design" },
+          { text: "schools", href: "/school-website-design" },
+          { text: "coaching centres", href: "/coaching-centre-website-design" },
+          { text: "construction companies", href: "/construction-website-design" },
+          { text: "real estate developers and brokers", href: "/real-estate-website-design" },
+          { text: "restaurants and cafés", href: "/restaurant-website-design" },
+          { text: "hotels and resorts", href: "/hotel-website-design" },
+          { text: "clinics", href: "/clinic-website-design" },
+          { text: "jewellers", href: "/jewellery-website-design" },
+          { text: "law firms", href: "/law-firm-website-design" },
+          { text: "gyms", href: "/gym-website-design" },
+          { text: "travel agencies", href: "/travel-agency-website-design" },
+          { text: "Ayurveda centres", href: "/ayurveda-website-design" },
         ],
       },
       // push 25: the care plan's price (care-web); a "Do you" question, so no markup. "Up to an hour of small edits a

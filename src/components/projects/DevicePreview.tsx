@@ -88,7 +88,7 @@ export function DevicePreview({
         </figcaption>
       </figure>
 
-      <figure className="mx-auto w-full max-w-[260px] max-lg:order-first sm:max-w-[300px] lg:col-span-4 lg:max-w-[320px]">
+      <figure className="mx-auto w-full max-w-[260px] max-lg:order-first sm:max-w-[300px] lg:col-span-4 lg:mr-0 lg:max-w-[320px]">
         <div className="rounded-[34px] border border-line-3 bg-surface-1 p-2.5">
           <div
             ref={phone.ref}
@@ -115,7 +115,8 @@ export function DevicePreview({
             )}
           </div>
         </div>
-        <figcaption className="mt-3 text-center text-[0.8125rem] text-fg-3">Phone, 390 px wide. Live and scrollable.</figcaption>
+        {/* left-aligned at the frame's width, like the desktop caption (the figure is the frame's width) */}
+        <figcaption className="mt-3 text-[0.8125rem] text-fg-3">Phone, 390 px wide. Live and scrollable.</figcaption>
       </figure>
     </div>
   );

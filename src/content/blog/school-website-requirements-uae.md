@@ -107,4 +107,4 @@ On [our price list](/pricing), a custom business website of up to 8 pages is fro
 
 With an audit: list every line above, mark where your site shows it and name who owns each document. The gaps we check first are dull ones, such as last year's fee schedule or a policy only in English, and quick to fix once someone owns them.
 
-If you want a second pair of eyes, send us your site and your emirate. We will map it against these lines and send back a page plan and a fixed quote in dirhams. Start on our [UAE website development page](/website-development-company-dubai), or read how we [build websites](/services/web-development) first.
+If you want a second pair of eyes, send us your site and your emirate. We will map it against these lines and send back a page plan and a fixed quote in dirhams. Start on our [school website design page](/school-website-design) or our [UAE website development page](/website-development-company-dubai), or read how we [build websites](/services/web-development) first.

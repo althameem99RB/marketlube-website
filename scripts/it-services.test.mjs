@@ -742,7 +742,11 @@ test("overlap among the IT siblings: over 20% of the smaller page's 8-word seque
   assert.equal(rows[0].b, "/services/ai-automation");
   assert.ok(rows[0].share > IT.OVERLAP_MAX, `${rows[0].share}`);
   assert.ok(rows.slice(1).every((r) => r.share <= IT.OVERLAP_MAX));
-  assert.equal(IT.IT_PAGES.length, 17, "the nine IT service pages, /pricing, the Calicut page and the six Gulf country web pages (27 Oct 2026)");
+  assert.equal(
+    IT.IT_PAGES.length,
+    31,
+    "the nine IT service pages, /pricing, the Calicut page, the six Gulf country web pages (27 Oct 2026) and the fourteen industry website pages (28 Oct 2026)",
+  );
   assert.deepEqual(IT.GCC_WEB_PAGES, ["dubai", "saudi-arabia", "qatar", "kuwait", "bahrain", "oman"].map((k) => `/website-development-company-${k}`));
 });
 
