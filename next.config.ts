@@ -77,6 +77,9 @@ const nextConfig: NextConfig = {
   // filesystem cache instead of growing past ~4 GB and pushing the Mac into swap)
   experimental: { turbopackMemoryLimit: 1536 * 1024 * 1024 },
   poweredByHeader: false,
+  // The ZAJEL deck's downloads are read from private/ (not public/: only signed-in visitors get them),
+  // so the download route's function must carry the folder
+  outputFileTracingIncludes: { "/proposal/zajel/files/[file]": ["./private/proposals/zajel/**"] },
   // Strip console.log/info/debug from production bundles (keep error + warn)
   compiler: {
     removeConsole: PROD ? { exclude: ["error", "warn"] } : false,
@@ -104,6 +107,9 @@ const nextConfig: NextConfig = {
       // The video editor service (proxied below): never indexed, on any host
       { source: "/videoeditor", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/videoeditor/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      // Client proposals (src/app/proposal): password gated, never indexed on any host, linked from no page
+      { source: "/proposal", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      { source: "/proposal/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       // The concept builds' live demos (27 Oct 2026): static sites for fictional brands, labelled on every page and
       // never indexed on any host; only their write-ups at /projects/<slug> are (docs/research/gcc-web-2026-10-27)
       { source: "/demos/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
@@ -156,6 +162,9 @@ const nextConfig: NextConfig = {
         destination: `https://${CANONICAL_HOST}/:path*`,
         permanent: true,
       },
+      // marketlube.in/proposal opens the current client deck (ZAJEL, 6 Nov 2026). Temporary: the next client's
+      // deck will sit beside it at /proposal/<client>
+      { source: "/proposal", destination: "/proposal/zajel", permanent: false },
       // Page 1 of the blog is the /blog index itself (A14)
       { source: "/blog/page/1", destination: "/blog", permanent: true },
       // Software pillar renamed before launch (BRIEF A10). Never indexed, but
