@@ -77,8 +77,8 @@ const nextConfig: NextConfig = {
   // filesystem cache instead of growing past ~4 GB and pushing the Mac into swap)
   experimental: { turbopackMemoryLimit: 1536 * 1024 * 1024 },
   poweredByHeader: false,
-  // The ZAJEL deck's downloads are read from private/ (not public/: only signed-in visitors get them),
-  // so the download route's function must carry the folder
+  // The ZAJEL deck's downloads are read from private/ (served only through its download route, with noindex),
+  // so that route's function must carry the folder
   outputFileTracingIncludes: { "/proposal/zajel/files/[file]": ["./private/proposals/zajel/**"] },
   // Strip console.log/info/debug from production bundles (keep error + warn)
   compiler: {
@@ -107,7 +107,7 @@ const nextConfig: NextConfig = {
       // The video editor service (proxied below): never indexed, on any host
       { source: "/videoeditor", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/videoeditor/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
-      // Client proposals (src/app/proposal): password gated, never indexed on any host, linked from no page
+      // Client proposals (src/app/proposal): open to anyone with the link, never indexed on any host, linked from no page
       { source: "/proposal", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/proposal/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       // The concept builds' live demos (27 Oct 2026): static sites for fictional brands, labelled on every page and

@@ -391,24 +391,7 @@ html:has([data-zdeck])
   padding-block: max(0.55rem, calc(var(--u) * 0.85));
 }
 
-/* hosts */
-.zd-hosts {
-  margin-top: max(1.5rem, calc(var(--u) * 3.4));
-  display: grid;
-  gap: max(0.6rem, calc(var(--u) * 1));
-  max-width: 72rem;
-}
-.zd-hosts li {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: max(0.5rem, calc(var(--u) * 2));
-  align-items: center;
-  padding-bottom: max(0.6rem, calc(var(--u) * 1));
-  border-bottom: 1.5px solid var(--line);
-  font-size: max(0.95rem, calc(var(--u) * 1.35));
-  font-weight: 600;
-  color: var(--muted);
-}
+/* chips */
 .zd-chips {
   display: flex;
   flex-wrap: wrap;
@@ -423,14 +406,6 @@ html:has([data-zdeck])
   color: var(--fg);
   font-weight: 700;
   font-size: max(0.9rem, calc(var(--u) * 1.25));
-}
-.zd-hosts li[data-keep] .zd-chip {
-  background: var(--zd-green);
-  color: var(--zd-night);
-  box-shadow: none;
-}
-.zd-hosts li[data-keep] {
-  color: var(--fg);
 }
 .zd-chips-lg {
   margin-top: max(1.25rem, calc(var(--u) * 2.4));
@@ -1000,8 +975,7 @@ html:has([data-zdeck])
   bottom: 0;
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + max(0.75rem, calc(var(--u) * 1.5)));
 }
-.zd-brand,
-.zd-gate-brand {
+.zd-brand {
   display: flex;
   align-items: baseline;
   gap: 0.55em;
@@ -1009,8 +983,7 @@ html:has([data-zdeck])
   font-weight: 800;
   letter-spacing: 0.02em;
 }
-.zd-brand > span:nth-child(2),
-.zd-gate-brand > span:nth-child(2) {
+.zd-brand > span:nth-child(2) {
   font-weight: 500;
   opacity: 0.6;
 }
@@ -1178,98 +1151,6 @@ html:has([data-zdeck])
   transition: transform 0.45s var(--zd-ease);
 }
 
-/* ---------- the password screen ---------- */
-
-.zd-gate {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) var(--side) calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
-  overflow-y: auto;
-  background: var(--zd-green);
-  color: var(--zd-night);
-}
-.zd-gate .zd-ml-dot {
-  color: inherit;
-}
-.zd-gate-form {
-  width: 100%;
-  max-width: 40rem;
-}
-.zd-gate-title {
-  font-size: max(2.25rem, calc(var(--u) * 6));
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.zd-gate-lead {
-  margin-top: 1rem;
-  font-size: max(1.05rem, calc(var(--u) * 1.6));
-  font-weight: 600;
-  color: rgb(11 31 16 / 0.8);
-}
-.zd-gate-row {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1.75rem;
-}
-.zd-gate-input {
-  flex: 1;
-  min-width: 0;
-  min-height: 3.5rem;
-  padding: 0 1.25rem;
-  border-radius: 999px;
-  border: 0;
-  background: #ffffff;
-  color: var(--zd-ink);
-  font: inherit;
-  font-size: 1.0625rem;
-  font-weight: 700;
-}
-.zd-gate-input::placeholder {
-  color: #7a837d;
-}
-.zd-gate-input:focus-visible {
-  outline: 3px solid var(--zd-night);
-  outline-offset: 2px;
-}
-.zd-gate-btn {
-  min-height: 3.5rem;
-  padding: 0 1.75rem;
-  border-radius: 999px;
-  background: var(--zd-night);
-  color: #ffffff;
-  font: inherit;
-  font-size: 1.0625rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: transform 0.15s var(--zd-ease), opacity 0.15s;
-}
-.zd-gate-btn:active:not(:disabled) {
-  transform: scale(0.96);
-}
-.zd-gate-btn:disabled {
-  opacity: 0.6;
-}
-.zd-gate-btn:focus-visible {
-  outline: 3px solid var(--zd-night);
-  outline-offset: 2px;
-}
-.zd-gate-error {
-  min-height: 1.5em;
-  margin-top: 0.9rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-.zd-gate-foot {
-  font-size: 0.85rem;
-  font-weight: 700;
-  opacity: 0.75;
-}
-
 /* ---------- smaller screens ---------- */
 
 @media screen and (max-width: 1100px), screen and (max-aspect-ratio: 1/1) {
@@ -1293,10 +1174,6 @@ html:has([data-zdeck])
   }
   .zd-steps {
     gap: 1.1rem;
-  }
-  .zd-hosts li {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
   }
   .zd-wave li {
     grid-template-columns: 2.5rem minmax(0, 1fr);
@@ -1350,9 +1227,6 @@ html:has([data-zdeck])
   }
   .zd-hint {
     display: none;
-  }
-  .zd-gate-row {
-    flex-direction: column;
   }
 }
 

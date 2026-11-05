@@ -1,13 +1,13 @@
 import type { CSSProperties, ElementType, ReactNode } from "react";
 import { CANONICAL_HOST } from "@/lib/env";
-import type { DeckDownload } from "../_lib/access";
+import type { DeckDownload } from "../_lib/downloads";
 import type { DeckSlide, SlideTheme } from "./Deck";
 
 /*
- * The 21 slides of the ZAJEL deck. Every figure is from the 3 Nov 2026 plan
+ * The 20 slides of the ZAJEL deck. Every figure is from the 3 Nov 2026 plan
  * (private/proposals/zajel: the PDF and its Excel file): Search Console 22 to 31 Oct 2026,
  * Keyword Planner UAE (Oct 2025 to Sep 2026), the 117-page plan and its course of action.
- * Server only: the slides reach the browser as the deck's RSC payload, after the password.
+ * Server only: the slides reach the browser as the deck's RSC payload.
  */
 
 /** An element that rises in when its slide opens; i orders the stagger */
@@ -452,82 +452,6 @@ export function slides(downloads: DeckDownload[]): DeckSlide[] {
     ),
 
     s(
-      "leaks",
-      "Six leaks to fix first",
-      "light",
-      <>
-        <Kicker i={0}>Fix first · Weeks 1–3</Kicker>
-        <R i={1} as="h2" className="zd-h">
-          Six leaks to close before we build.
-        </R>
-        <ol className="zd-grid3">
-          {[
-            ["Two main addresses", "Zajel’s pages name www.zajel.com, but Google picked zajel.com. We point everything at zajel.com."],
-            ["Test and app sites in Google", "A staging site and app logins show up in search. We hide them."],
-            ["No sitemap", "Google has no list of Zajel’s pages. We add one and submit it."],
-            ["31 dead addresses", "Links to the old site lead nowhere. Each one moves to its new page."],
-            ["5 broken site links", "Addresses like /faqFAQ. We fix them and check every link on each release."],
-            ["Pages that jump on phones", "29 mobile pages shift while they load. We stop the shift."],
-          ].map(([t, d], n) => (
-            <R key={t} i={2 + n} as="li" className="zd-cell">
-              <span className="zd-step-n">{String(n + 1).padStart(2, "0")}</span>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </R>
-          ))}
-        </ol>
-      </>,
-    ),
-
-    s(
-      "address",
-      "One site, one address",
-      "ink",
-      <>
-        <Kicker i={0}>One site, one address</Kicker>
-        <R i={1} as="h2" className="zd-h">
-          Google sees Zajel at ten addresses. It should see one.
-        </R>
-        <R i={2} as="ul" className="zd-hosts">
-          <li data-keep="">
-            <span className="zd-chips">
-              <span className="zd-chip">zajel.com</span>
-            </span>
-            <span>Keep. The one address Google lists</span>
-          </li>
-          <li>
-            <span className="zd-chips">
-              <span className="zd-chip">www.</span>
-              <span className="zd-chip">dashboard.</span>
-              <span className="zd-chip">mcentral.</span>
-            </span>
-            <span>Send every page to the same page on zajel.com</span>
-          </li>
-          <li>
-            <span className="zd-chips">
-              <span className="zd-chip">stg-book.</span>
-            </span>
-            <span>Test site: password, then out of Google</span>
-          </li>
-          <li>
-            <span className="zd-chips">
-              <span className="zd-chip">zfze.</span>
-              <span className="zd-chip">zlite.</span>
-              <span className="zd-chip">book.</span>
-              <span className="zd-chip">bk.</span>
-              <span className="zd-chip">shipper.</span>
-            </span>
-            <span>Apps and logins: hidden from Google</span>
-          </li>
-        </R>
-        <R i={3} as="p" className="zd-lead">
-          Why zajel.com: Google already prefers it, 90% of visits land there, and www already sends people to it.
-          Switching to www now would be a second move.
-        </R>
-      </>,
-    ),
-
-    s(
       "pages",
       "The pages we’ll add",
       "light",
@@ -756,6 +680,34 @@ export function slides(downloads: DeckDownload[]): DeckSlide[] {
           </R>
         </div>
       </div>,
+    ),
+
+    s(
+      "leaks",
+      "Six leaks to fix first",
+      "light",
+      <>
+        <Kicker i={0}>Also in weeks 1–3</Kicker>
+        <R i={1} as="h2" className="zd-h">
+          Six leaks to close before we build.
+        </R>
+        <ol className="zd-grid3">
+          {[
+            ["Two main addresses", "Zajel’s pages name www.zajel.com, but Google picked zajel.com. We point everything at zajel.com."],
+            ["Test and app sites in Google", "A staging site and app logins show up in search. We hide them."],
+            ["No sitemap", "Google has no list of Zajel’s pages. We add one and submit it."],
+            ["31 dead addresses", "Links to the old site lead nowhere. Each one moves to its new page."],
+            ["5 broken site links", "Addresses like /faqFAQ. We fix them and check every link on each release."],
+            ["Pages that jump on phones", "29 mobile pages shift while they load. We stop the shift."],
+          ].map(([t, d], n) => (
+            <R key={t} i={2 + n} as="li" className="zd-cell">
+              <span className="zd-step-n">{String(n + 1).padStart(2, "0")}</span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </R>
+          ))}
+        </ol>
+      </>,
     ),
 
     s(
