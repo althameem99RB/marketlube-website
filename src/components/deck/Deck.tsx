@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
-export type SlideTheme = "light" | "green" | "deep" | "ink";
-export type DeckSlide = { id: string; title: string; theme: SlideTheme; content: ReactNode };
-type Download = { href: string; label: string; meta: string };
+/** A slide's theme names a colour set the deck's own stylesheet defines (data-theme on the slide and the controls) */
+export type DeckSlide = { id: string; title: string; theme: string; content: ReactNode };
+export type DeckDownload = { href: string; label: string; meta: string };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -19,9 +19,24 @@ function canScroll(target: EventTarget | null, dy: number) {
 /**
  * One slide at a time: arrows, Page Up/Down, space, Home/End, swipe, the wheel and the two buttons.
  * The address keeps the slide (#7), so a refresh or a shared link opens the same one. Every slide
- * stays in the document (print shows them all, one per page: the slides PDF is printed from here).
+ * stays in the document (print shows them all, one per page). Styles: ./deck.css plus the deck's own
+ * stylesheet (font, the colour tokens of each theme, the slides' content). Used by /proposal/zajel
+ * and /xale/pitchdeck.
+ *
+ * brand: the mark in the top left · label: the deck's name (screen readers, the printed footer)
+ * downloads: optional; with none there is no Download button
  */
-export function Deck({ slides, downloads }: { slides: DeckSlide[]; downloads: Download[] }) {
+export function Deck({
+  slides,
+  brand,
+  label,
+  downloads = [],
+}: {
+  slides: DeckSlide[];
+  brand: ReactNode;
+  label: string;
+  downloads?: DeckDownload[];
+}) {
   const total = slides.length;
   const [index, setIndex] = useState(0);
   const [menu, setMenu] = useState(false);
@@ -161,7 +176,7 @@ export function Deck({ slides, downloads }: { slides: DeckSlide[]; downloads: Do
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <div className="zd-slides" role="region" aria-roledescription="slide deck" aria-label="SEO page plan for ZAJEL">
+      <div className="zd-slides" role="region" aria-roledescription="slide deck" aria-label={label}>
         {slides.map((s, i) => (
           <section
             key={s.id}
@@ -177,7 +192,7 @@ export function Deck({ slides, downloads }: { slides: DeckSlide[]; downloads: Do
               <div className="zd-body">{s.content}</div>
             </div>
             <p className="zd-printnum" aria-hidden>
-              <span>SEO page plan for ZAJEL · Marketlube · 3 November 2026</span>
+              <span>{label}</span>
               <span>
                 {pad(i + 1)} / {pad(total)}
               </span>
@@ -187,34 +202,30 @@ export function Deck({ slides, downloads }: { slides: DeckSlide[]; downloads: Do
       </div>
 
       <header className="zd-top">
-        <p className="zd-brand">
-          <span>ZAJEL</span>
-          <span aria-hidden>×</span>
-          <span className="zd-ml">
-            marketlube<span className="zd-ml-dot">.</span>
-          </span>
-        </p>
+        <div className="zd-brand">{brand}</div>
         <div className="zd-tools">
-          <div className="zd-dl" ref={menuRef}>
-            <button
-              type="button"
-              className="zd-btn zd-btn-solid"
-              aria-expanded={menu}
-              aria-controls="zd-dl-menu"
-              onClick={() => setMenu((m) => !m)}
-            >
-              <DownloadIcon />
-              <span>Download</span>
-            </button>
-            <div id="zd-dl-menu" className="zd-dl-menu" hidden={!menu}>
-              {downloads.map((d) => (
-                <a key={d.href} href={d.href} download className="zd-dl-item" onClick={() => setMenu(false)}>
-                  <span className="zd-dl-label">{d.label}</span>
-                  <span className="zd-dl-meta">{d.meta}</span>
-                </a>
-              ))}
+          {downloads.length > 0 && (
+            <div className="zd-dl" ref={menuRef}>
+              <button
+                type="button"
+                className="zd-btn zd-btn-solid"
+                aria-expanded={menu}
+                aria-controls="zd-dl-menu"
+                onClick={() => setMenu((m) => !m)}
+              >
+                <DownloadIcon />
+                <span>Download</span>
+              </button>
+              <div id="zd-dl-menu" className="zd-dl-menu" hidden={!menu}>
+                {downloads.map((d) => (
+                  <a key={d.href} href={d.href} download className="zd-dl-item" onClick={() => setMenu(false)}>
+                    <span className="zd-dl-label">{d.label}</span>
+                    <span className="zd-dl-meta">{d.meta}</span>
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
           {canFull && (
             <button
               type="button"

@@ -1,7 +1,9 @@
 import type { CSSProperties, ElementType, ReactNode } from "react";
 import { CANONICAL_HOST } from "@/lib/env";
 import type { DeckDownload } from "../_lib/downloads";
-import type { DeckSlide, SlideTheme } from "./Deck";
+import type { DeckSlide } from "@/components/deck/Deck";
+
+type SlideTheme = "light" | "green" | "deep" | "ink";
 
 /*
  * The 20 slides of the ZAJEL deck. Every figure is from the 3 Nov 2026 plan

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { Deck } from "@/components/deck/Deck";
 import { downloadLinks } from "./_lib/downloads";
-import { Deck } from "./_components/Deck";
 import { slides } from "./_components/slides";
+import "@/components/deck/deck.css";
 import "./deck.css";
 
 /*
@@ -32,8 +33,21 @@ export const metadata: Metadata = {
 export default function ZajelProposalPage() {
   const downloads = downloadLinks();
   return (
-    <div className={`${manrope.variable} zd-root`} data-zdeck="">
-      <Deck slides={slides(downloads)} downloads={downloads} />
+    <div className={`${manrope.variable} zd-root zj`} data-zdeck="">
+      <Deck
+        slides={slides(downloads)}
+        downloads={downloads}
+        label="SEO page plan for ZAJEL · Marketlube · 3 November 2026"
+        brand={
+          <>
+            <span>ZAJEL</span>
+            <span aria-hidden>×</span>
+            <span className="zd-ml">
+              marketlube<span className="zd-ml-dot">.</span>
+            </span>
+          </>
+        }
+      />
     </div>
   );
 }

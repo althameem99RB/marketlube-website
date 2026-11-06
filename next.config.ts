@@ -107,6 +107,8 @@ const nextConfig: NextConfig = {
       // The video editor service (proxied below): never indexed, on any host
       { source: "/videoeditor", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/videoeditor/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      // The private Xale investor deck (/xale/pitchdeck, password gated): never indexed, on every host
+      { source: "/xale/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       // Client proposals (src/app/proposal): open to anyone with the link, never indexed on any host, linked from no page
       { source: "/proposal", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/proposal/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
