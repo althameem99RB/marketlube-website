@@ -412,6 +412,9 @@
 }
 @media (min-width: 768px) {
   .campaign {
+    /* the row's tallest tile height: a one- or two-film campaign (Selvi's Deepavali film) stays tile sized
+       instead of stretching across the page; Tagus's four films fill their row well below it */
+    --cap-h: 24rem;
     flex-direction: row;
     align-items: flex-start;
     gap: 0 0.75rem;
@@ -422,10 +425,29 @@
     flex-direction: column;
     align-items: stretch;
     flex: var(--r) 1 0;
+    max-width: calc(var(--r) * var(--cap-h));
   }
   .campaign > .item > .caption,
   .campaign > .item[data-format="16:9"] > .caption {
     padding-top: 0.85rem;
+  }
+}
+/* Tablets: four films in one row left 110 px 9:16 tiles whose captions overflowed (Tagus, 10 Nov 2026), so
+   from 768 to 1023 a campaign wraps like the grid: basis and grow by aspect ratio at the grid's row height, the
+   ::after spacer keeping a short last row at natural size. From 1024 up the one row fits. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .campaign {
+    --cr: calc((100% - 3 * 0.75rem) / 2.9);
+    flex-wrap: wrap;
+    row-gap: 1.75rem;
+  }
+  .campaign::after {
+    content: "";
+    flex: 1000000 1 calc(var(--cr) * 0.5);
+  }
+  .campaign > .item,
+  .campaign > .item[data-format="16:9"] {
+    flex: var(--r) 1 calc(var(--r) * var(--cr));
   }
 }
 @media (min-width: 1024px) {

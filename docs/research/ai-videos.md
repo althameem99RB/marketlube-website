@@ -106,3 +106,21 @@ Export dates run from 2025-06-02 (the Eid film) to 2026-09-22 (the ZAJEL film).
   "Veo, Premiere Pro") per film and they'll show under the caption.
 - **Page:** `/ai-videos` is now indexable (`aiVideosLive` = true). It is in
   sitemap-pages.xml and carries 15 VideoObject JSON-LD blocks.
+
+## 10 Nov 2026: Tagus Global's fourth film and Selvi Furniture's modern Deepavali film
+
+Founder: "post the tagus and selvi videos on our website". Both made by our team on Higgsfield (projects
+~/marketlube-video/tagus-car and ~/marketlube-video/selvi-deepavali-modern; finals in docs/editing reference image and
+videos/edited/). Each shows in a campaign row above the grid, so the grid's curated rows are unchanged.
+
+| id | Title | Format | Length | Date (export) | Campaign | Preview cut | Poster frame |
+|----|-------|--------|--------|---------------|----------|-------------|--------------|
+| your-vehicles-journey-made-easier | Your vehicle's journey, made easier | 9:16 | 41 s | 2026-11-07 | tagus | 20.0 to 32.0 s | 27.4 s (truck in the desert, "Saudi Arabia → GCC") |
+| room-for-everyone | Room for everyone | 9:16 | 45 s | 2026-11-07 | selvi-deepavali | 25.55 to 37.55 s | 27.9 s (the full room, fireworks) |
+
+- Encoded with ffmpeg (no Drive original: the finals are ours). Preview: 540 x 960, 12 s, muted, CRF 26 capped at
+  1.6 Mbit/s, fast-start (1.4 MB and 0.8 MB). Film: the recipe above, 720 x 1280, keyframe every 2 s at 24 fps
+  (8.9 MB and 5.6 MB). Poster: WebP q80, 540 x 960 (72 KB and 37 KB).
+- The traditional Selvi cut ("Thalai Deepavali") is not shown: the client turned it down for this modern film.
+- Campaign rows: a height cap (24rem) keeps a one-film row tile sized; from 768 to 1023 px a campaign wraps like the
+  grid, because four films in one row left 110 px 9:16 tiles whose captions overflowed.

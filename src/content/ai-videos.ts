@@ -86,14 +86,22 @@ export interface AiVideo {
   campaign?: AiVideoCampaign;
 }
 
-export type AiVideoCampaign = "tagus";
+export type AiVideoCampaign = "tagus" | "selvi-deepavali";
 
 /** Campaign rows on /ai-videos, in display order */
 export const aiVideoCampaigns: Record<AiVideoCampaign, { title: string; lead: string }> = {
   // founder, 27 Oct 2026: "post these ai videos to our website"
+  // 10 Nov 2026 (founder: "post the tagus and selvi videos on our website"): the fourth film, a car moved from
+  // Riyadh to Dubai, from the client's own script
   tagus: {
-    title: "Tagus Global: three films for a Saudi international mover",
-    lead: "A fast reel from enquiry to new home, a cinematic brand film, and a reel on why stronger 5-ply boxes matter, built from the client's own storyboard. One Saudi cast, the client's logo on every carton and truck.",
+    title: "Tagus Global: four films for a Saudi international mover",
+    lead: "A fast reel from enquiry to new home, a cinematic brand film, a reel on why stronger 5-ply boxes matter, and a car moved door to door from Riyadh to Dubai, built from the client's own scripts and storyboard. One Saudi cast, the client's logo on every carton, truck and uniform.",
+  },
+  // 10 Nov 2026 (same request): the client asked for a modern, contemporary Deepavali film; storyboarded first,
+  // approved, then made. The store is never shown (client's wish); Selvi arrives with the delivery.
+  "selvi-deepavali": {
+    title: "Selvi Furniture: a modern Deepavali film",
+    lead: "Their first Deepavali in their own flat, twelve family members coming, and one very small sofa. A curved sofa from Selvi grows with the guest list. Storyboarded first, approved by the client, then made with AI and finished by our team.",
   },
 };
 
@@ -443,6 +451,41 @@ const allFilms: AiVideo[] = [
     date: "2026-10-27",
     placeholder: false,
     campaign: "tagus",
+  },
+  {
+    id: "your-vehicles-journey-made-easier",
+    title: "Your vehicle's journey, made easier",
+    brief: "A car moved door to door, from Riyadh to Dubai.",
+    format: "9:16",
+    category: "explainer",
+    client: TAGUS,
+    tools: ["Higgsfield", "GPT Image 2.6", "Kling 4.0", "ElevenLabs", "Sonilo"],
+    src: "/ai-videos/your-vehicles-journey-made-easier.mp4",
+    poster: "/ai-videos/your-vehicles-journey-made-easier.webp",
+    film: hosted("your-vehicles-journey-made-easier"),
+    length: 41,
+    date: "2026-11-07",
+    placeholder: false,
+    campaign: "tagus",
+  },
+  // Selvi Furniture's modern Deepavali film (10 Nov 2026): its own campaign row, so the grid's curated rows stay
+  // as they are. `date` is the final's export date. The earlier traditional cut the client turned down is not shown.
+  {
+    id: "room-for-everyone",
+    title: "Room for everyone",
+    brief: "Twelve guests, one tiny sofa, and a first Deepavali in a new flat.",
+    format: "9:16",
+    category: "festive",
+    client: SELVI,
+    industry: "retail-ecommerce",
+    tools: ["Higgsfield", "GPT Image 2.6", "Kling 4.0", "ElevenLabs", "Mirelo"],
+    src: "/ai-videos/room-for-everyone.mp4",
+    poster: "/ai-videos/room-for-everyone.webp",
+    film: hosted("room-for-everyone"),
+    length: 45,
+    date: "2026-11-07",
+    placeholder: false,
+    campaign: "selvi-deepavali",
   },
 ];
 
