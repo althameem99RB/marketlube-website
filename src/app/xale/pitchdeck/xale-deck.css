@@ -334,31 +334,46 @@
   font-weight: 600;
   color: var(--muted);
 }
-.xd-shot {
-  position: relative;
-  border-radius: max(16px, calc(var(--u) * 1.6));
-  overflow: hidden;
-  background: #ffffff;
+/* the clients on the cover: a white card, tilted like the posts' mock-ups */
+.xd-clients {
+  transform: rotate(1.2deg);
+  padding: max(1.1rem, calc(var(--u) * 1.8)) max(1.1rem, calc(var(--u) * 2));
   box-shadow: 0 30px 60px -30px rgb(18 22 20 / 0.55);
-  transform: rotate(1.5deg);
 }
-.xd-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
+.xd-clients .xd-clients-total {
+  margin-top: 0.35em;
+  color: var(--x-ink);
+  font-size: max(1.35rem, calc(var(--u) * 2.4));
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
-.xd-shot-bar {
+.xd-clients-total b {
+  padding: 0 0.15em;
+  border-radius: 0.12em;
+  background: var(--x-mint);
+}
+.xd-clients ul {
+  display: grid;
+  margin-top: max(0.8rem, calc(var(--u) * 1.2));
+}
+.xd-clients li {
   display: flex;
-  gap: 6px;
-  padding: 10px 12px;
-  background: #ffffff;
-  border-bottom: 1px solid #e6ebe8;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: max(0.4rem, calc(var(--u) * 0.55));
+  border-top: 1px solid #e6ebe8;
+  font-size: max(0.88rem, calc(var(--u) * 1.1));
+  font-weight: 600;
 }
-.xd-shot-bar i {
-  width: 9px;
-  height: 9px;
+.xd-clients li b {
+  flex: none;
+  padding: 0.2em 0.7em;
   border-radius: 999px;
-  background: #dde5e0;
+  background: var(--x-mint-tint);
+  font-size: 0.88em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* stats */
@@ -753,7 +768,7 @@ li:nth-child(2) > .xd-video {
   .xd-videos {
     grid-template-columns: 1fr;
   }
-  .xd-shot {
+  .xd-clients {
     transform: none;
   }
   .xd-compare tbody th {

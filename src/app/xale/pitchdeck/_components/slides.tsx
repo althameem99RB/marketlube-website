@@ -1,32 +1,35 @@
 import type { CSSProperties, ElementType, ReactNode } from "react";
-import Image from "next/image";
 import type { DeckSlide } from "@/components/deck/Deck";
 
 /*
  * The Xale investor deck's 15 slides, in the look of Xale's own Instagram (xale-deck.css).
- * Sources: the founders' own figures (11 Oct 2026: users by customer, price, history, switches, the AI calling
- * agent in production; three partners, founder, 6 Nov 2026); Xale facts marketlube.in already publishes (the Xale
+ * Sources: the founders' own figures (clients and users, 10 Nov 2026; price, history, switches, the AI calling
+ * agent in production, 11 Oct 2026; three partners, 6 Nov 2026); Xale facts marketlube.in already publishes (the Xale
  * case study, xale.in); market figures with their source and date on the slide. Plans and targets are marked
  * "draft" for the founders to confirm. Server only: the slides reach the browser after the password.
  */
 
 type Theme = "mint" | "ink" | "light";
 
-const IMG = "/case-studies/xale";
+/* ---------- the founders' figures ---------- */
 
-/* ---------- the founders' figures (11 Oct 2026) ---------- */
-
-const PRICE = 1000; // ₹ per user a month
+const PRICE = 1000; // ₹ per user a month (11 Oct 2026)
+/** Xale's clients and their users today (the founder's list, 10 Nov 2026), most users first */
 const CUSTOMERS = [
-  { name: "Skymark Education", users: 80 },
-  { name: "Sterling Study Abroad", users: 50 },
-  { name: "Adi Group of Institutions", users: 50 },
-  { name: "JAIN University, SOF", users: 20 },
+  { name: "Skymark Education", users: 75 },
+  { name: "Sterling Study Abroad", users: 45 },
+  { name: "Adi Group of Institutions", users: 45 },
+  { name: "Speakeazy", users: 35 },
+  { name: "Growlearn", users: 10 },
+  { name: "Broken English", users: 10 },
+  { name: "JAIN University", users: 10 },
+  { name: "Sterling Travels", users: 5 },
+  { name: "VONA School of Design", users: 5 },
 ] as const;
-const USERS = 200; // "200+ users"
-const NAMED = CUSTOMERS.reduce((n, c) => n + c.users, 0); // 200
-const MRR = USERS * PRICE; // ₹2,00,000 at list price
-const ARR = MRR * 12; // ₹24,00,000
+const USERS = CUSTOMERS.reduce((n, c) => n + c.users, 0); // 240
+const CLIENTS = CUSTOMERS.length; // 9
+const MRR = USERS * PRICE; // ₹2,40,000 at list price
+const ARR = MRR * 12; // ₹28,80,000
 
 /** Draft plan for the ₹10 Cr (for the founders to confirm) */
 const FUNDS = [
@@ -127,20 +130,19 @@ export function slides(): DeckSlide[] {
             Xale Private Limited · Kozhikode, Kerala · building since 2024
           </R>
         </div>
-        <R i={5} className="xd-shot">
-          <span className="xd-shot-bar" aria-hidden>
-            <i />
-            <i />
-            <i />
-          </span>
-          <Image
-            src={`${IMG}/xale-home-hero-desktop.webp`}
-            alt="Xale's home page, October 2026"
-            width={1440}
-            height={900}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            priority
-          />
+        <R i={5} className="xd-card xd-clients">
+          <p className="xd-label">Running on Xale today</p>
+          <p className="xd-clients-total">
+            <b>{USERS}</b> users · <b>{CLIENTS}</b> clients
+          </p>
+          <ul>
+            {CUSTOMERS.map((c) => (
+              <li key={c.name}>
+                <span>{c.name}</span>
+                <b>{c.users} users</b>
+              </li>
+            ))}
+          </ul>
         </R>
       </div>,
     ),
@@ -159,8 +161,8 @@ export function slides(): DeckSlide[] {
         </R>
         <div className="xd-grid4">
           <R i={2} className="xd-card xd-card-soft xd-stat xd-stat-lime">
-            <b>{USERS}+</b>
-            <span>paying users today</span>
+            <b>{USERS}</b>
+            <span>users today, across {CLIENTS} clients</span>
           </R>
           <R i={3} className="xd-card xd-card-soft xd-stat xd-stat-lime">
             <b>₹{inr(PRICE)}</b>
@@ -312,7 +314,7 @@ export function slides(): DeckSlide[] {
         <div>
           <Pill i={0}>Traction</Pill>
           <R i={1} as="h2" className="xd-h xd-h-md">
-            {USERS}+ paying users, from brands that <span className="xd-hl-box">switched to us.</span>
+            {USERS} users. {CLIENTS} clients. <span className="xd-hl-box">And growing.</span>
           </R>
           <R i={2} as="ul" className="xd-feats">
             <li>
@@ -329,27 +331,20 @@ export function slides(): DeckSlide[] {
           </R>
         </div>
         <R i={3} as="figure" className="xd-card">
-          <figcaption className="xd-label">Users by customer, Oct 2026</figcaption>
+          <figcaption className="xd-label">Users by client, Nov 2026</figcaption>
           <div className="xd-bars" style={{ marginTop: "1rem" }}>
             {CUSTOMERS.map((c) => (
               <div key={c.name} className="xd-bar">
                 <span>{c.name}</span>
                 <span className="xd-bar-track">
                   <i style={{ "--v": c.users / maxUsers } as CSSProperties} />
-                  <b>{c.users}+</b>
+                  <b>{c.users}</b>
                 </span>
               </div>
             ))}
-            <div className="xd-bar">
-              <span>Smaller teams</span>
-              <span className="xd-bar-track">
-                <i data-soft="" style={{ "--v": 0.08 } as CSSProperties} />
-                <b>the rest</b>
-              </span>
-            </div>
           </div>
           <p className="xd-note" style={{ color: "#5c6b64" }}>
-            The four named customers alone are {NAMED}+ users. Building and testing with them since 2024. Figures: Xale’s founders, Oct 2026.
+            Building and testing with big brands since 2024. Clients and users: Xale’s founders, 10 Nov 2026.
           </p>
         </R>
       </div>,
@@ -459,7 +454,7 @@ export function slides(): DeckSlide[] {
         <div className="xd-grid3">
           {[
             ["Built lean", "A small team built the CRM, the mobile app and the AI agents. Every rupee raised goes to growth."],
-            ["Proven with big brands", `Tested since 2024 with Skymark, Sterling, Adi Group and JAIN, who pay for ${USERS}+ users.`],
+            ["Proven with big brands", `Skymark, Sterling, Adi Group, Speakeazy, JAIN and more: ${USERS} users across ${CLIENTS} clients.`],
             ["Wins against incumbents", "Teams left LeadSquared, Meritto and Zoho for Xale at a similar price."],
             ["A window in voice AI", "A live Malayalam calling agent, before others localise. Speed decides who owns the category."],
             ["Languages open South India", "Tamil and Kannada turn one state into three, with the same product."],
@@ -624,7 +619,7 @@ export function slides(): DeckSlide[] {
         </R>
         <R i={2} as="ul" className="xd-feats" style={{ maxWidth: "60rem" }}>
           <li>
-            <span>Users by customer, price, history, switches and the AI agent: Xale’s founders, 11 Oct 2026</span>
+            <span>Clients and users: Xale’s founders, 10 Nov 2026. Price, history, switches and the AI agent: Xale’s founders, 11 Oct 2026</span>
           </li>
           <li>
             <span>Ministry of External Affairs, Indian students abroad, tabled in Parliament, December 2025 (mea.gov.in)</span>
