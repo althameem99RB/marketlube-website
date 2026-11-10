@@ -64,7 +64,7 @@ const USE_CASES = [
   { title: "Payment reminders", text: "Polite reminders for EMIs, fees and bills, with a link to pay." },
   { title: "Hotels and resorts", text: "Handles booking enquiries after the front desk closes." },
   { title: "Vehicle service centres", text: "Reminds owners when service is due and books the slot." },
-  { title: "Online stores", text: "Confirms cash-on-delivery orders before dispatch." },
+  { title: "Travel agencies", text: "Calls back holiday and visa enquiries, shares packages, books a consultation." },
 ] as const;
 
 /** Xale's own videos on Instagram (founder, 6 Nov 2026) */
