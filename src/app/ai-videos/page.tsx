@@ -127,7 +127,11 @@ export default function AiVideosPage() {
                 <CopyLink href="/blog/ai-video-ads-vs-shoot" className={link}>
                   AI video ads and a real shoot
                 </CopyLink>
-                ? Start with what the viewer needs to trust.
+                ? Start with what the viewer needs to trust. Reels we cut from our clients&apos; own shoots are on our{" "}
+                <Link href="/video-edits" className={link}>
+                  video edits
+                </Link>{" "}
+                page.
               </Disclosure>
             </div>
           </div>

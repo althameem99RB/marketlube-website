@@ -17,6 +17,7 @@
 import "server-only";
 import { posterFor } from "@/components/ai-videos/media";
 import { aiVideos, FILM_SIZE, isLiveAiVideo, type AiVideo, type AiVideoCategory } from "@/content/ai-videos";
+import { videoEdits } from "@/content/video-edits";
 import { caseStudies, type CaseStudy } from "@/content/case-studies";
 import { services } from "@/content/services";
 import { saasVideos } from "@/content/showcase/saas-videos";
@@ -44,6 +45,8 @@ export interface VideoObjectNode {
 const AI_FULL_FILMS_ON_PAGE = true;
 
 const AI_PATH = "/ai-videos";
+/** the client reels we edited from their own shoots (founder, 12 Nov 2026) */
+export const VIDEO_EDITS_PATH = "/video-edits";
 
 const absAi = (url: string) => (url.startsWith("/") ? `${SITE_URL}${url}` : url);
 
@@ -62,6 +65,7 @@ const KIND: Record<AiVideoCategory, string> = {
   "scroll-stopper": "scroll-stopper",
   "real-estate": "real-estate walkthrough",
   explainer: "explainer",
+  "reel-edit": "reel edit",
 };
 
 /**
@@ -76,7 +80,7 @@ const KIND: Record<AiVideoCategory, string> = {
  * viewer's label does. A muted preview or a film without its whole copy
  * gets none (PRACTICES §3).
  */
-export function aiVideoObjects(list: AiVideo[] = aiVideos): VideoObjectNode[] {
+export function aiVideoObjects(list: AiVideo[] = aiVideos, path: string = AI_PATH): VideoObjectNode[] {
   if (!AI_FULL_FILMS_ON_PAGE) return [];
   return list.filter(isLiveAiVideo).flatMap((v) => {
     const poster = posterFor(v);
@@ -85,9 +89,12 @@ export function aiVideoObjects(list: AiVideo[] = aiVideos): VideoObjectNode[] {
       {
         "@context": "https://schema.org",
         "@type": "VideoObject",
-        "@id": `${SITE_URL}${AI_PATH}#film-${v.id}`,
+        "@id": `${SITE_URL}${path}#film-${v.id}`,
         name: v.title,
-        description: `${v.brief} An AI-made ${KIND[v.category]} by Marketlube${v.client ? ` for ${v.client}` : ""}.`,
+        // an edit of the client's own shoot says so; every other film here is AI-made (video-edits.ts, ai-videos.ts)
+        description: v.edit
+          ? `${v.brief} A ${KIND[v.category]} by Marketlube${v.client ? ` for ${v.client}` : ""}, cut from the client's own shoot.`
+          : `${v.brief} An AI-made ${KIND[v.category]} by Marketlube${v.client ? ` for ${v.client}` : ""}.`,
         thumbnailUrl: absAi(poster.src),
         contentUrl: absAi(v.film),
         uploadDate: isoDate(v.date),
@@ -177,6 +184,7 @@ export interface VideoPage {
 export function videoPages(): VideoPage[] {
   return [
     { path: AI_PATH, videos: aiVideoObjects() },
+    { path: VIDEO_EDITS_PATH, videos: aiVideoObjects(videoEdits, VIDEO_EDITS_PATH) },
     ...services.map((s) => ({ path: `/services/${s.slug}`, videos: serviceVideoObjects(s.slug) })),
     ...caseStudies.map((cs) => {
       const path = `/case-studies/${cs.slug}`;

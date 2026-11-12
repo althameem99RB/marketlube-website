@@ -41,7 +41,9 @@ export type AiVideoCategory =
   | "brand-film"
   | "scroll-stopper"
   | "real-estate"
-  | "explainer";
+  | "explainer"
+  /** a client's own shoot, edited by us (not AI-made): /video-edits only (src/content/video-edits.ts) */
+  | "reel-edit";
 
 export interface AiVideo {
   /** stable kebab-case id (also the /public/ai-videos file name) */
@@ -55,6 +57,11 @@ export interface AiVideo {
   client?: string;
   /** our own spec work, not made for a client */
   concept?: boolean;
+  /**
+   * A real shoot of the client's, edited by our team (not made with AI): /video-edits only. The film viewer then
+   * carries no "AI-made" label and its VideoObject says it was cut from the client's own shoot.
+   */
+  edit?: boolean;
   /** links the caption to /industries/[slug] */
   industry?: IndustrySlug;
   /** tools really used on this film, e.g. ["Veo", "Premiere Pro"] */
@@ -120,6 +127,7 @@ export const aiVideoCategories: Record<
   "scroll-stopper": { label: "Scroll-stopper", word: "stop", bg: "#ff5b4a", fg: "#0b0d12" },
   "real-estate": { label: "Real-estate walkthrough", word: "tour", bg: "#f1ece2", fg: "#0b0d12" },
   explainer: { label: "Explainer", word: "how", bg: "#4cc9ff", fg: "#0b0d12" },
+  "reel-edit": { label: "Reel edit", word: "edit", bg: "#c6f432", fg: "#0b0d12" },
 };
 
 /** Pixel size of the viewer's copy (`film`) per format: 720 on the short side */

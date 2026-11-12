@@ -34,7 +34,25 @@ const GRID_ID = "ai-video-grid";
  *  (4 → 1.85 screens, 5 → 2.18, 8 → 3.21) and still shows all three formats. */
 const PHONE_SHOWN = 4;
 
-export function AiVideoGallery({ videos, samplesOnly }: { videos: AiVideo[]; samplesOnly: boolean }) {
+export function AiVideoGallery({
+  videos,
+  samplesOnly,
+  heading,
+  note,
+  set = "ai-videos",
+  gridId = GRID_ID,
+}: {
+  videos: AiVideo[];
+  samplesOnly: boolean;
+  /** the H2 (default: the AI films' wording) */
+  heading?: string;
+  /** the note beside it (default: the AI films' wording) */
+  note?: string;
+  /** the film viewer's set for every tile */
+  set?: string;
+  /** the grid's id (the filter's target) */
+  gridId?: string;
+}) {
   const all = sortAiVideos(videos);
   const campaigns = (Object.keys(aiVideoCampaigns) as AiVideoCampaign[])
     .map((key) => ({ key, films: all.filter((v) => v.campaign === key) }))
@@ -47,12 +65,13 @@ export function AiVideoGallery({ videos, samplesOnly }: { videos: AiVideo[]; sam
     <section aria-labelledby="ai-films" className="container-wide section-y-tight">
       <div className="grid gap-3 border-t border-line pt-6 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pt-8">
         <h2 id="ai-films" className="text-h2 text-fg lg:col-span-7">
-          {samplesOnly ? "Films we make with AI" : "Films we've made with AI"}
+          {heading ?? (samplesOnly ? "Films we make with AI" : "Films we've made with AI")}
         </h2>
         <p className="max-w-[46ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-3 lg:col-span-5">
-          {samplesOnly
+          {note ??
+            (samplesOnly
             ? "These are sample slots for now: each shows a kind of film we make. Our first AI films go up here soon, and only real, finished work will replace them."
-            : "Every film here was made with AI and finished by our team. Previews play muted and short; open any film to watch it in full, with sound."}
+            : "Every film here was made with AI and finished by our team. Previews play muted and short; open any film to watch it in full, with sound.")}
         </p>
       </div>
 
@@ -62,7 +81,7 @@ export function AiVideoGallery({ videos, samplesOnly }: { videos: AiVideo[]; sam
           <p className="mt-2 max-w-[62ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-3">{aiVideoCampaigns[key].lead}</p>
           <AiVideoPlayer id={`ai-campaign-${key}`} className={`${s.campaign} mt-5 lg:mt-6`}>
             {films.map((v, i) => (
-              <AiVideoTile key={v.id} v={v} set="ai-videos" index={i} />
+              <AiVideoTile key={v.id} v={v} set={set} index={i} />
             ))}
           </AiVideoPlayer>
         </div>
@@ -74,10 +93,10 @@ export function AiVideoGallery({ videos, samplesOnly }: { videos: AiVideo[]; sam
         <>
           {categories.length > 1 && (
             <div className="mt-5 lg:mt-6">
-              <AiVideoFilter target={GRID_ID} categories={categories} total={list.length} />
+              <AiVideoFilter target={gridId} categories={categories} total={list.length} />
             </div>
           )}
-          <AiVideoPlayer id={GRID_ID} className={`${s.grid} mt-6 lg:mt-8`}>
+          <AiVideoPlayer id={gridId} className={`${s.grid} mt-6 lg:mt-8`}>
             {list.map((v, i) => (
               <Fragment key={v.id}>
                 {i === foldAt && (
@@ -94,7 +113,7 @@ export function AiVideoGallery({ videos, samplesOnly }: { videos: AiVideo[]; sam
                     {null}
                   </Disclosure>
                 )}
-                <AiVideoTile v={v} set="ai-videos" index={i} />
+                <AiVideoTile v={v} set={set} index={i} />
               </Fragment>
             ))}
           </AiVideoPlayer>

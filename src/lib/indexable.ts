@@ -98,6 +98,8 @@ export function indexableUrls(): IndexableUrl[] {
     { path: "/blog", group: "pages", lastmod: newest(posts.map(postDate)) },
     // indexable once at least one real film is up (content/ai-videos.ts)
     ...(aiVideosLive ? [{ path: "/ai-videos", group: "pages" as const }] : []),
+    // the client reels we edited from their own shoots (founder, 12 Nov 2026: "take best videos and post on our website")
+    { path: "/video-edits", group: "pages" },
     ...peopleWithPages().map((key) => ({ path: `/people/${key}`, group: "pages" as const })),
     { path: "/editorial-policy", group: "pages" },
     { path: "/privacy-policy", group: "pages" },
