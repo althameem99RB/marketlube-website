@@ -14,7 +14,7 @@
  * from md up (where the row is display: none) don't change. The filter
  * opens the row when it narrows the list.
  *
- * A client campaign (`campaign` on its films, e.g. Tagus Global's four, or
+ * A client campaign (`campaign` on its films, e.g. Tagus Global's five, or
  * Selvi's modern Deepavali film) shows first, as its own justified row with a
  * short heading: any mix of formats fills one row, so the grid below keeps its
  * curated rows; a row's height is capped, so a one-film campaign stays tile

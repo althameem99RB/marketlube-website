@@ -413,7 +413,7 @@
 @media (min-width: 768px) {
   .campaign {
     /* the row's tallest tile height: a one- or two-film campaign (Selvi's Deepavali film) stays tile sized
-       instead of stretching across the page; Tagus's four films fill their row well below it */
+       instead of stretching across the page; Tagus's five films fill their row well below it */
     --cap-h: 24rem;
     flex-direction: row;
     align-items: flex-start;
@@ -432,10 +432,11 @@
     padding-top: 0.85rem;
   }
 }
-/* Tablets: four films in one row left 110 px 9:16 tiles whose captions overflowed (Tagus, 10 Nov 2026), so
-   from 768 to 1023 a campaign wraps like the grid: basis and grow by aspect ratio at the grid's row height, the
-   ::after spacer keeping a short last row at natural size. From 1024 up the one row fits. */
-@media (min-width: 768px) and (max-width: 1023.98px) {
+/* Tablets and small laptops: four films in one row left 110 px 9:16 tiles whose captions overflowed (Tagus,
+   10 Nov 2026), and five (12 Nov) leave about 125 px at 1024, so from 768 to 1279 a campaign wraps like the grid:
+   basis and grow by aspect ratio at the grid's row height, the ::after spacer keeping a short last row at natural
+   size. From 1280 up the one row fits. */
+@media (min-width: 768px) and (max-width: 1279.98px) {
   .campaign {
     --cr: calc((100% - 3 * 0.75rem) / 2.9);
     flex-wrap: wrap;

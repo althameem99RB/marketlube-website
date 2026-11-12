@@ -124,3 +124,17 @@ videos/edited/). Each shows in a campaign row above the grid, so the grid's cura
 - The traditional Selvi cut ("Thalai Deepavali") is not shown: the client turned it down for this modern film.
 - Campaign rows: a height cap (24rem) keeps a one-film row tile sized; from 768 to 1023 px a campaign wraps like the
   grid, because four films in one row left 110 px 9:16 tiles whose captions overflowed.
+
+## 12 Nov 2026: Tagus Global's fifth film, "From Saudi Arabia, to the world"
+
+Founder: "make new video for tagus. once done, both should be added on our website" (the client selected the "Saudi Arabia
+to the World" storyboard; the GCC film "Your vehicle's journey, made easier" has been live since 10 Nov). Project
+~/marketlube-video/tagus-world; final in docs/editing reference image and videos/edited/.
+
+| id | Format | Length | Date (export) | Campaign | Preview cut | Poster frame |
+|----|--------|--------|---------------|----------|-------------|--------------|
+| from-saudi-arabia-to-the-world | 9:16 | 43 s | 2026-11-12 | tagus | 24.3 to 36.3 s (port, container, crane, ship, globe, London) | 30.9 s (the globe, "SAUDI ARABIA → THE WORLD") |
+
+Same recipe as 10 Nov: preview 540 x 960, 12 s, muted (0.9 MB); film 720 x 1280 (5.8 MB); poster WebP q80 (19 KB). The
+Tagus row now holds five films, so campaign rows wrap like the grid from 768 to 1279 px (five in one row left about
+125 px 9:16 tiles at 1024); from 1280 they share one row (159 px tiles, captions fit).

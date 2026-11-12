@@ -451,8 +451,9 @@ test("a new real project appears first in its category and in `all` with no slid
   // two weeks after the launch day: the founder adds one project (kursiiHighway is a real key no gallery uses).
   // Not 7 Oct 2026: Tejori, a real project, went on the site that day, so the fixture would share the lead
   // with it; by 14 Oct Tejori is past NEW_DAYS and the fixture is the only brand-new work. Moved to 14 Nov on
-  // 27 Oct 2026: Tagus Global's films (26 and 27 Oct) are brand-new work on any day before then
-  const LATER = "2026-11-14";
+  // 27 Oct 2026: Tagus Global's films (26 and 27 Oct) are brand-new work on any day before then. Moved to 20 Nov on
+  // 12 Nov 2026: Tagus's "From Saudi Arabia, to the world" (dated 12 Nov) is brand-new work until 15 Nov (NEW_DAYS 3)
+  const LATER = "2026-11-20";
   const fake = {
     ...realProjects[0],
     slug: "fixture-new-brand",
@@ -483,7 +484,7 @@ test("a new real project appears first in its category and in `all` with no slid
     assert.equal(s.href, "/work/fixture-new-brand");
     assert.deepEqual(s.services, ["branding"]);
     // it leaves the lead after NEW_DAYS and joins the rotating fresh tier
-    const later = F.slides({ services: ["branding"] }, { salt: "svc:branding", head: 1, max: 30, perClient: 3 }, "2026-11-28");
+    const later = F.slides({ services: ["branding"] }, { salt: "svc:branding", head: 1, max: 30, perClient: 3 }, "2026-12-04");
     assert.ok(later.some((x) => x.id === ID), "gone from its feed after a fortnight");
     // no other feed changes: a web feed never shows it
     assert.ok(!F.slides({ services: ["web-development"] }, { salt: "w", head: 1, max: 30, perClient: 3 }, LATER).some((x) => x.id === ID));

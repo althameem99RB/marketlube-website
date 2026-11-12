@@ -37,9 +37,10 @@ const PATH = "/ai-videos";
 const TITLE = "AI Videos: Brand, Product and Festive Films";
 /* Release 16 (AI plan §1.1): the showcase owns "ai video ads examples" (the pillar owns the hiring query) */
 // 27 Oct 2026: Tagus Global's three films (a Saudi mover) joined the showcase; 10 Nov 2026: its fourth (a car moved
-// from Riyadh to Dubai) and Selvi Furniture's modern Deepavali film (founder: "post the tagus and selvi videos")
+// from Riyadh to Dubai) and Selvi Furniture's modern Deepavali film (founder: "post the tagus and selvi videos");
+// 12 Nov 2026: its fifth (a car shipped from Jeddah to London)
 const DESCRIPTION =
-  "AI video ad examples for India, the UAE and Saudi Arabia: festive campaigns, furniture product films, a Dubai courier film and a Saudi mover's four films.";
+  "AI video ad examples for India, the UAE and Saudi Arabia: festive campaigns, furniture product films, a Dubai courier film and a Saudi mover's five films.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, noindex: !aiVideosLive });
 
@@ -101,7 +102,7 @@ export default function AiVideosPage() {
             <div className="max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-5">
               Every AI video example on this page is our own work: festive films for Onam, Diwali, Eid and Raksha
               Bandhan, product films for a furniture retailer, a courier film on Dubai&apos;s roads, a resort film set
-              in the hills and four films for Tagus Global, an international mover in Saudi Arabia.{" "}
+              in the hills and five films for Tagus Global, an international mover in Saudi Arabia.{" "}
               <Disclosure
                 variant="more"
                 openFrom="md"

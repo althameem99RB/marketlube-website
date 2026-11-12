@@ -101,8 +101,10 @@ export const aiVideoCampaigns: Record<AiVideoCampaign, { title: string; lead: st
   // 10 Nov 2026 (founder: "post the tagus and selvi videos on our website"): the fourth film, a car moved from
   // Riyadh to Dubai, from the client's own script
   tagus: {
-    title: "Tagus Global: four films for a Saudi international mover",
-    lead: "A fast reel from enquiry to new home, a cinematic brand film, a reel on why stronger 5-ply boxes matter, and a car moved door to door from Riyadh to Dubai, built from the client's own scripts and storyboard. One Saudi cast, the client's logo on every carton, truck and uniform.",
+    // 12 Nov 2026 (founder: "make new video for tagus. once done, both should be added on our website"): the fifth film,
+    // a car shipped from Jeddah to London, from the storyboard the client selected
+    title: "Tagus Global: five films for a Saudi international mover",
+    lead: "A fast reel from enquiry to new home, a cinematic brand film, a reel on why stronger 5-ply boxes matter, a car moved door to door from Riyadh to Dubai, and one shipped from Jeddah to London. Built from the client's own scripts and storyboards, with one Saudi cast and the client's logo on every carton, truck, container and uniform.",
   },
   // 10 Nov 2026 (same request): the client asked for a modern, contemporary Deepavali film; storyboarded first,
   // approved, then made. The store is never shown (client's wish); Selvi arrives with the delivery.
@@ -473,6 +475,22 @@ const allFilms: AiVideo[] = [
     film: hosted("your-vehicles-journey-made-easier"),
     length: 41,
     date: "2026-11-07",
+    placeholder: false,
+    campaign: "tagus",
+  },
+  {
+    id: "from-saudi-arabia-to-the-world",
+    title: "From Saudi Arabia, to the world",
+    brief: "A car shipped from Jeddah to a new doorstep in London.",
+    format: "9:16",
+    category: "explainer",
+    client: TAGUS,
+    tools: ["Higgsfield", "GPT Image 2.6", "Kling 4.0", "ElevenLabs", "Sonilo"],
+    src: "/ai-videos/from-saudi-arabia-to-the-world.mp4",
+    poster: "/ai-videos/from-saudi-arabia-to-the-world.webp",
+    film: hosted("from-saudi-arabia-to-the-world"),
+    length: 43,
+    date: "2026-11-12",
     placeholder: false,
     campaign: "tagus",
   },
