@@ -28,6 +28,16 @@ function edit(v: Omit<AiVideo, "format" | "category" | "placeholder" | "edit" | 
 }
 
 export const videoEdits: AiVideo[] = [
+  // Founder, 13 Nov 2026: Ishqat Events' final cut (the 4K film without the
+  // corner logo, exported 12 Nov) published here as its archive copy.
+  edit({
+    id: "ishqat-events-dream-event",
+    title: "Your dream event in Dubai",
+    brief: "Weddings, corporate events and entertainment in Dubai, with decor, AV, photography and catering.",
+    client: "Ishqat Events",
+    length: 62,
+    date: "2026-11-12",
+  }),
   edit({
     id: "eye-pupil-property-care",
     title: "Your home, looked after",

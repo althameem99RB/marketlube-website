@@ -2,7 +2,7 @@
  * /video-edits — reels we edited from our clients' own shoots (founder, 12 Nov
  * 2026: "take best videos and post on our website"). H1 "Video edits" + a
  * line on what the edits are, a short intro that links to video production
- * and the AI films, the eight films (the AI films' gallery, tiles and film
+ * and the AI films, the films (the AI films' gallery, tiles and film
  * viewer, src/content/video-edits.ts), and the closing CTA.
  *
  * Every film plays in full, with sound, in the site-wide film viewer; each
