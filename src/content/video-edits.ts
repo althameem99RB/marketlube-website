@@ -28,6 +28,17 @@ function edit(v: Omit<AiVideo, "format" | "category" | "placeholder" | "edit" | 
 }
 
 export const videoEdits: AiVideo[] = [
+  // Founder, 14 Nov 2026: LEADS Networking Academy's Plus Two film (v3, the
+  // grade he picked, exported 12 Nov) published here as its archive copy.
+  edit({
+    id: "leads-plus-two-network-engineering",
+    title: "Plus Two done. What next?",
+    brief: "After Plus Two, start an IT career in network engineering in a few months, with no coding, in Malayalam.",
+    client: "LEADS Networking Academy",
+    industry: "education",
+    length: 41,
+    date: "2026-11-12",
+  }),
   // Founder, 13 Nov 2026: Ishqat Events' final cut (the 4K film without the
   // corner logo, exported 12 Nov) published here as its archive copy.
   edit({
