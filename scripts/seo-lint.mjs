@@ -1243,7 +1243,7 @@ if (siteData.SHOW_LEGACY_STATS !== true) {
     // the "Real work" section links no noindex page (the proposal sits in its own row)
     const gridStart = work.html.indexOf('aria-label="Real work, ');
     const gridEnd = (() => {
-      const ends = ['aria-label="Proposals, ', 'aria-label="Case studies, brand studies and AI films"', 'aria-label="Concept lab, ']
+      const ends = ['aria-label="Proposals, ', 'aria-label="Case studies, brand studies and videos"', 'aria-label="Concept lab, ']
         .map((m) => work.html.indexOf(m, gridStart + 1))
         .filter((i) => i > gridStart);
       return ends.length ? Math.min(...ends) : work.html.length;

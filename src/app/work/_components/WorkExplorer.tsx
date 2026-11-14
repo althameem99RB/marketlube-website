@@ -379,19 +379,22 @@ function ExplorerView({ items, categories, industries, state }: ExplorerProps & 
 }
 
 /**
- * The three hubs, one quiet line under the grid (work plan D10, in place of the Deep dives band): the long
- * stories, the brand books and the films each have a page of their own
+ * The hubs, one quiet line under the grid (work plan D10, in place of the Deep dives band): the long
+ * stories, the brand books and the films each have a page of their own; since 14 Nov 2026 the client reels
+ * we edited and every video on one page too (founder: "we dont have view all button in works pages")
  */
 const HUBS = [
   { href: "/case-studies", label: "All case studies" },
   { href: "/case-studies/branding", label: "Brand studies" },
   { href: "/ai-videos", label: "AI films" },
+  { href: "/video-edits", label: "Video edits" },
+  { href: "/videos", label: "All videos" },
 ];
 function HubsLine({ className }: { className?: string }) {
   return (
-    <nav aria-label="Case studies, brand studies and AI films" className={cn("border-t border-line pt-4", className)}>
+    <nav aria-label="Case studies, brand studies and videos" className={cn("border-t border-line pt-4", className)}>
       <p className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-[0.9375rem] text-fg-3">
-        <span>The stories behind the work, in full:</span>
+        <span>The stories and films behind the work, in full:</span>
         {HUBS.map((h) => (
           <Link
             key={h.href}

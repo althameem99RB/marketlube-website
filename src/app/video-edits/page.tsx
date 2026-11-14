@@ -3,7 +3,9 @@
  * 2026: "take best videos and post on our website"). H1 "Video edits" + a
  * line on what the edits are, a short intro that links to video production
  * and the AI films, the films (the AI films' gallery, tiles and film
- * viewer, src/content/video-edits.ts), and the closing CTA.
+ * viewer, src/content/video-edits.ts), and the closing CTA. Since 14 Nov
+ * 2026 the pills under the intro switch between all videos (/videos), the AI
+ * films and these, and a "View all N videos" band closes the reels.
  *
  * Every film plays in full, with sound, in the site-wide film viewer; each
  * has a VideoObject (src/lib/video-objects.ts) that says it was cut from the
@@ -13,6 +15,7 @@
  */
 import Link from "next/link";
 import { AiVideoGallery } from "@/components/ai-videos/AiVideoGallery";
+import { VideoPagesNav, ViewAllVideos } from "@/components/ai-videos/VideoPages";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -80,6 +83,8 @@ export default function VideoEditsPage() {
               page.
             </p>
           </div>
+          {/* the video pages as one portfolio: every film and reel (/videos), the AI films, these */}
+          <VideoPagesNav current="edits" className="mt-8 lg:mt-10" />
         </div>
       </section>
 
@@ -90,6 +95,7 @@ export default function VideoEditsPage() {
         note="Each reel is a real client shoot, edited by our team. Previews play muted and short; open any reel to watch it in full, with sound."
         set="video-edits"
         gridId="video-edit-grid"
+        footer={<ViewAllVideos from="edits" />}
       />
 
       <CTABand

@@ -19,8 +19,11 @@
  * short heading: any mix of formats fills one row, so the grid below keeps its
  * curated rows; a row's height is capped, so a one-film campaign stays tile
  * sized. The filter and the phone fold work on the grid's films only.
+ *
+ * `footer` closes the section (the "View all videos" band on /ai-videos and
+ * /video-edits, a link to the full showcase on /videos).
  */
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { aiVideoCampaigns, aiVideoCategoriesIn, sortAiVideos, type AiVideo, type AiVideoCampaign } from "@/content/ai-videos";
 import { AiVideoFilter } from "./AiVideoFilter";
@@ -41,6 +44,8 @@ export function AiVideoGallery({
   note,
   set = "ai-videos",
   gridId = GRID_ID,
+  headingId = "ai-films",
+  footer,
 }: {
   videos: AiVideo[];
   samplesOnly: boolean;
@@ -52,6 +57,10 @@ export function AiVideoGallery({
   set?: string;
   /** the grid's id (the filter's target) */
   gridId?: string;
+  /** the H2's id (unique per page: /videos holds two galleries) */
+  headingId?: string;
+  /** a band after the films (the "View all videos" row, VideoPages.tsx) */
+  footer?: ReactNode;
 }) {
   const all = sortAiVideos(videos);
   const campaigns = (Object.keys(aiVideoCampaigns) as AiVideoCampaign[])
@@ -62,9 +71,9 @@ export function AiVideoGallery({
   const foldAt = list.length >= PHONE_SHOWN + 3 ? PHONE_SHOWN : -1;
 
   return (
-    <section aria-labelledby="ai-films" className="container-wide section-y-tight">
+    <section aria-labelledby={headingId} className="container-wide section-y-tight">
       <div className="grid gap-3 border-t border-line pt-6 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pt-8">
-        <h2 id="ai-films" className="text-h2 text-fg lg:col-span-7">
+        <h2 id={headingId} className="text-h2 text-fg lg:col-span-7">
           {heading ?? (samplesOnly ? "Films we make with AI" : "Films we've made with AI")}
         </h2>
         <p className="max-w-[46ch] text-pretty text-[0.9375rem] leading-relaxed text-fg-3 lg:col-span-5">
@@ -119,6 +128,8 @@ export function AiVideoGallery({
           </AiVideoPlayer>
         </>
       )}
+
+      {footer && <div className="mt-12 lg:mt-16">{footer}</div>}
     </section>
   );
 }

@@ -6,7 +6,9 @@
  * AI-or-shoot guide, a plain-text mention until that post is public; on
  * phones its first sentence, the rest behind "Read more"), the filterable
  * films, how we make them (and where a real shoot still wins), and the
- * closing CTA.
+ * closing CTA. Since 14 Nov 2026 (founder: "we dont have view all button")
+ * the pills under the intro switch between all videos (/videos), these and
+ * the client edits, and a "View all N videos" band closes the films.
  *
  * Everything comes from src/content/ai-videos.ts: adding a film is one
  * entry there. The page is noindex only while every entry is a sample slot
@@ -21,6 +23,7 @@
 import Link from "next/link";
 import { AiVideoGallery } from "@/components/ai-videos/AiVideoGallery";
 import { HowWeMake } from "@/components/ai-videos/HowWeMake";
+import { VideoPagesNav, ViewAllVideos } from "@/components/ai-videos/VideoPages";
 import s from "@/components/ai-videos/ai-videos.module.css";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -136,11 +139,17 @@ export default function AiVideosPage() {
               </Disclosure>
             </div>
           </div>
+          {/* the video pages as one portfolio: every film and reel (/videos), these, the client edits */}
+          <VideoPagesNav current="ai" className="mt-8 lg:mt-10" />
         </div>
       </section>
 
       {/* no spacer above the films: the gallery's own section padding is the gap, so they start sooner */}
-      <AiVideoGallery videos={aiVideos} samplesOnly={!aiVideosLive} />
+      <AiVideoGallery
+        videos={aiVideos}
+        samplesOnly={!aiVideosLive}
+        footer={aiVideosLive ? <ViewAllVideos from="ai" /> : undefined}
+      />
 
       <HowWeMake />
 

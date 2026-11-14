@@ -218,6 +218,8 @@ export function Footer() {
                 { href: "/work", label: "Work" },
                 { href: "/case-studies", label: "Case studies" },
                 { href: "/ai-videos", label: "AI videos" },
+                // the client reels we edited (founder, 14 Nov 2026: a link to every video edit)
+                { href: "/video-edits", label: "Video edits" },
                 { href: "/about", label: "About" },
                 // the paid hour with either co-founder or both (consultant release)
                 { href: "/business-consultation", label: "Consultations" },
