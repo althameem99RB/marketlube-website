@@ -4,9 +4,10 @@
  * (every film and reel on one page, the link to share), /ai-videos and
  * /video-edits.
  *
- * <VideoPagesNav>: one row of three pills under each page's intro, each with
- * its count (from sm up; at phone width the three labels alone fit one row),
- * the page you are on filled and marked aria-current.
+ * <VideoPagesNav>: one row of pills under each page's intro, each with its
+ * count (from sm up), the page you are on filled and marked aria-current.
+ * "Motion videos" (founder, 16 Nov 2026: "sortable under motion videos") has
+ * no page of its own: its pill opens /videos at the motion gallery.
  * <ViewAllVideos>: the band after a showcase's films (inside its gallery
  * section, AiVideoGallery `footer`): a solid "View all N videos" pill to
  * /videos and a plain link to the other showcase.
@@ -16,24 +17,30 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { aiVideos, isLiveAiVideo } from "@/content/ai-videos";
+import { motionVideos } from "@/content/motion-videos";
 import { videoEdits } from "@/content/video-edits";
 import { cn } from "@/lib/cn";
 
 export const VIDEOS_PATH = "/videos";
 
-/** Live films on each showcase, and on /videos (both) */
+/** The motion gallery's heading on /videos (its pill's anchor) */
+export const MOTION_ID = "videos-motion";
+
+/** Live films on each showcase, and on /videos (all of them) */
 export function videoCounts() {
   const ai = aiVideos.filter(isLiveAiVideo).length;
   const edits = videoEdits.filter(isLiveAiVideo).length;
-  return { all: ai + edits, ai, edits };
+  const motion = motionVideos.filter(isLiveAiVideo).length;
+  return { all: ai + edits + motion, ai, edits, motion };
 }
 
-type VideoPage = "all" | "ai" | "edits";
+type VideoPage = "all" | "ai" | "edits" | "motion";
 
 const PAGES: { key: VideoPage; href: string; label: string }[] = [
   { key: "all", href: VIDEOS_PATH, label: "All videos" },
   { key: "ai", href: "/ai-videos", label: "AI films" },
   { key: "edits", href: "/video-edits", label: "Video edits" },
+  { key: "motion", href: `${VIDEOS_PATH}#${MOTION_ID}`, label: "Motion videos" },
 ];
 
 const pill =

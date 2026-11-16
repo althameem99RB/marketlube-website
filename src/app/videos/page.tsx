@@ -2,13 +2,17 @@
  * /videos — every film and reel we've made, on one page: the portfolio link
  * to share (founder, 14 Nov 2026: "we dont have view all button ... to view
  * all video as in like a portfolio link"). H1 "Videos" + a line, a short
- * intro, the three pills (VideoPages.tsx), then the AI films (campaign rows,
- * filter and grid, as on /ai-videos) and the client reels (as on
- * /video-edits), each closed by a link to its own page, and the closing CTA.
+ * intro, the pills (VideoPages.tsx), then the AI films (campaign rows,
+ * filter and grid, as on /ai-videos), the client reels (as on /video-edits),
+ * each closed by a link to its own page, the motion videos (founder, 16 Nov
+ * 2026: "publish these video to our all video page, and in which sortable
+ * under motion videos": its own gallery, the "Motion videos" pill jumps to
+ * it), and the closing CTA.
  *
  * Every film plays in full, with sound, in the site-wide film viewer; the
  * two galleries are one viewer set, so next and previous run through all of
- * them. The AI films keep their "AI-made" label; the edits never carry one.
+ * them. The AI films keep their "AI-made" label; the edits and the motion
+ * videos never carry one.
  *
  * noindex, follow: the page repeats the two showcases, which are the
  * indexed pages and the only ones that state each film as a VideoObject
@@ -18,16 +22,17 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AiVideoGallery } from "@/components/ai-videos/AiVideoGallery";
-import { VideoPagesNav, VIDEOS_PATH, videoCounts } from "@/components/ai-videos/VideoPages";
+import { MOTION_ID, VideoPagesNav, VIDEOS_PATH, videoCounts } from "@/components/ai-videos/VideoPages";
 import { CTABand } from "@/components/sections/CTABand";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { aiVideos } from "@/content/ai-videos";
+import { motionVideos } from "@/content/motion-videos";
 import { videoEdits } from "@/content/video-edits";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 
-const TITLE = "Videos: AI Films and Client Reels";
+const TITLE = "Videos: AI Films, Client Reels, Motion Videos";
 const DESCRIPTION =
-  "Every film and reel Marketlube has made, on one page: AI brand, product and festive films, and reels edited from our clients' own shoots. Watch each in full.";
+  "Every film and reel Marketlube has made, on one page: AI films, reels edited from our clients' own shoots and motion videos. Watch each in full.";
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: VIDEOS_PATH, noindex: true });
 
@@ -74,8 +79,8 @@ export default function VideosPage() {
             </h1>
             <p className="max-w-[52ch] text-pretty text-[1.0625rem] leading-relaxed text-fg-2 lg:col-span-5">
               {/* phones: the counts only, so the films start sooner (the pills hide their counts there) */}
-              <span className="tnum">{n.ai}</span> films we made with AI and <span className="tnum">{n.edits}</span>{" "}
-              reels we edited from our clients&apos; own shoots
+              <span className="tnum">{n.ai}</span> films we made with AI, <span className="tnum">{n.edits}</span> reels we
+              edited from our clients&apos; own shoots and <span className="tnum">{n.motion}</span> motion videos
               <span className="max-md:hidden">
                 , for brands in India, the UAE and Saudi Arabia. Open any of them to watch it in full, with sound
               </span>
@@ -105,6 +110,16 @@ export default function VideosPage() {
         gridId="video-edit-grid"
         headingId="videos-edits"
         footer={<PageLink href="/video-edits">The video edits page</PageLink>}
+      />
+
+      <AiVideoGallery
+        videos={motionVideos}
+        samplesOnly={false}
+        heading="Motion videos"
+        note="Motion graphics we animate in code, frame by frame, in bold colour blocks: no stock footage. Previews play muted and short."
+        set={SET}
+        gridId="motion-video-grid"
+        headingId={MOTION_ID}
       />
 
       <CTABand

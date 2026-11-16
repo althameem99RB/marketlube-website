@@ -43,7 +43,9 @@ export type AiVideoCategory =
   | "real-estate"
   | "explainer"
   /** a client's own shoot, edited by us (not AI-made): /video-edits only (src/content/video-edits.ts) */
-  | "reel-edit";
+  | "reel-edit"
+  /** motion graphics our team animates in code, no footage (not AI-made): /videos only (src/content/motion-videos.ts) */
+  | "motion";
 
 export interface AiVideo {
   /** stable kebab-case id (also the /public/ai-videos file name) */
@@ -62,6 +64,11 @@ export interface AiVideo {
    * carries no "AI-made" label and its VideoObject says it was cut from the client's own shoot.
    */
   edit?: boolean;
+  /**
+   * Motion graphics our team animated in code (type, colour blocks, our sites' screens; no footage, not AI-generated):
+   * src/content/motion-videos.ts. The film viewer carries no "AI-made" label.
+   */
+  motion?: boolean;
   /** links the caption to /industries/[slug] */
   industry?: IndustrySlug;
   /** tools really used on this film, e.g. ["Veo", "Premiere Pro"] */
@@ -130,6 +137,7 @@ export const aiVideoCategories: Record<
   "real-estate": { label: "Real-estate walkthrough", word: "tour", bg: "#f1ece2", fg: "#0b0d12" },
   explainer: { label: "Explainer", word: "how", bg: "#4cc9ff", fg: "#0b0d12" },
   "reel-edit": { label: "Reel edit", word: "edit", bg: "#c6f432", fg: "#0b0d12" },
+  motion: { label: "Motion video", word: "motion", bg: "#ff6b2c", fg: "#0b0d12" },
 };
 
 /** Pixel size of the viewer's copy (`film`) per format: 720 on the short side */

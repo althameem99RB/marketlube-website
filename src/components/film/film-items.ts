@@ -28,8 +28,8 @@ export function aiFilm(v: AiVideo): FilmItem | undefined {
     id: v.id,
     title: v.title,
     line: [who, aiVideoCategories[v.category].label].filter(Boolean).join(" · "),
-    // an edit of the client's own shoot is not AI-made: no label (video-edits.ts)
-    ...(v.edit ? {} : { ai: AI_MADE }),
+    // an edit of the client's own shoot, or motion graphics we animated, is not AI-made: no label (video-edits.ts, motion-videos.ts)
+    ...(v.edit || v.motion ? {} : { ai: AI_MADE }),
     src: v.film,
     poster: v.poster,
     ...FILM_SIZE[v.format],

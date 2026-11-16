@@ -66,6 +66,7 @@ const KIND: Record<AiVideoCategory, string> = {
   "real-estate": "real-estate walkthrough",
   explainer: "explainer",
   "reel-edit": "reel edit",
+  motion: "motion video",
 };
 
 /**
@@ -91,10 +92,12 @@ export function aiVideoObjects(list: AiVideo[] = aiVideos, path: string = AI_PAT
         "@type": "VideoObject",
         "@id": `${SITE_URL}${path}#film-${v.id}`,
         name: v.title,
-        // an edit of the client's own shoot says so; every other film here is AI-made (video-edits.ts, ai-videos.ts)
+        // an edit of the client's own shoot says so, motion graphics say they were animated; every other film here is AI-made
         description: v.edit
           ? `${v.brief} A ${KIND[v.category]} by Marketlube${v.client ? ` for ${v.client}` : ""}, cut from the client's own shoot.`
-          : `${v.brief} An AI-made ${KIND[v.category]} by Marketlube${v.client ? ` for ${v.client}` : ""}.`,
+          : v.motion
+            ? `${v.brief} A ${KIND[v.category]} animated by Marketlube${v.client ? ` for ${v.client}` : ""}.`
+            : `${v.brief} An AI-made ${KIND[v.category]} by Marketlube${v.client ? ` for ${v.client}` : ""}.`,
         thumbnailUrl: absAi(poster.src),
         contentUrl: absAi(v.film),
         uploadDate: isoDate(v.date),

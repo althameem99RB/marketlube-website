@@ -138,3 +138,22 @@ to the World" storyboard; the GCC film "Your vehicle's journey, made easier" has
 Same recipe as 10 Nov: preview 540 x 960, 12 s, muted (0.9 MB); film 720 x 1280 (5.8 MB); poster WebP q80 (19 KB). The
 Tagus row now holds five films, so campaign rows wrap like the grid from 768 to 1279 px (five in one row left about
 125 px 9:16 tiles at 1024); from 1280 they share one row (159 px tiles, captions fit).
+
+## 16 Nov 2026: motion videos on /videos
+
+Founder: "can you also publish these video to our all video page, and in which sortable under motion videos." Marketlube's
+own four ads from 16 Nov (motion graphics animated in code: type, colour blocks and our sites' screens; no footage, not
+AI-generated) are in `src/content/motion-videos.ts` (category `motion`, flag `motion: true`: no "AI-made" label in the
+viewer). They show on /videos only, as a third gallery ("Motion videos", heading id `videos-motion`), and the pill row
+(VideoPages.tsx) gains a "Motion videos" pill that opens /videos at that gallery. /videos stays noindex with no VideoObjects.
+
+| id | Title | Length | Source project |
+|----|-------|--------|----------------|
+| get-your-website-done | Get your website done | 17.4 s | ~/marketlube-video/ml-website-reel |
+| website-on-page-one | Need a website on page one? | 9.6 s | ~/marketlube-video/ml-question-reels (google) |
+| website-ai-notices | Want a website AI notices? | 9.7 s | ~/marketlube-video/ml-question-reels (ai) |
+| page-one-or-ai | Page one, or noticed by AI? | 9.85 s | ~/marketlube-video/ml-question-reels (both) |
+
+- Film: the recipe above, 720 x 1280, 60 fps halved to 30, keyframe every 2 s (0.5 to 3.2 MB). Preview: 540 x 960, muted,
+  the first 12 s or the whole film when shorter, CRF 26 capped at 1.6 Mbit/s (0.2 to 1.4 MB). Poster: frame 0 (the hook),
+  WebP q80 via Pillow (this ffmpeg has no libwebp), 12 to 33 KB.
