@@ -28,6 +28,86 @@ function edit(v: Omit<AiVideo, "format" | "category" | "placeholder" | "edit" | 
 }
 
 export const videoEdits: AiVideo[] = [
+  // Founder, 17 Nov 2026: "publish all latest version video our website".
+  // The latest cut of each film (Drill Shore held back for more edits,
+  // Poratta's funding call held back for its open compliance question).
+  edit({
+    id: "iod-graphic-design-portfolio",
+    title: "No portfolio, no job",
+    brief: "Why a graphic designer needs real projects and a portfolio, and a 3-month hands-on course in Kasaragod with mentors, internship and placement support.",
+    client: "IOD",
+    industry: "education",
+    length: 53,
+    date: "2026-11-17",
+  }),
+  edit({
+    id: "am-car-rentals-nri-self-drive",
+    title: "Coming home this vacation?",
+    brief: "Self-drive monthly rentals for NRIs home on vacation, from hatchbacks to 7-seaters, with delivery and pickup at the airport.",
+    client: "AM Car Rentals",
+    industry: "automotive",
+    length: 63,
+    date: "2026-11-17",
+  }),
+  edit({
+    id: "ats-solar-pm-surya-ghar",
+    title: "Solar at home",
+    brief: "Rooftop solar with a subsidy of up to ₹78,000, EMI options and Waaree, Adani and TATA Power panels.",
+    client: "ATS Technologies",
+    length: 46,
+    date: "2026-11-16",
+  }),
+  edit({
+    id: "aaryavikshana-hr-services",
+    title: "We manage HR, you grow",
+    brief: "HR management for businesses: payroll, leave and attendance, employee records, PF, ESI, TDS and professional tax.",
+    client: "Aaryavikshana",
+    length: 71,
+    date: "2026-11-16",
+  }),
+  edit({
+    id: "bexfolio-online-batch",
+    title: "A new online batch",
+    brief: "A trading course's new online batch, with mentors of 7+ years' experience, in Malayalam.",
+    client: "BexFolio",
+    industry: "education",
+    length: 59,
+    date: "2026-11-16",
+  }),
+  edit({
+    id: "sts-safari-travel-tours",
+    title: "Your trusted travel partner",
+    brief: "Air tickets, visas, hotels, holiday packages and Umrah at the best B2B and B2C rates, from Kuthuparamba, Kannur.",
+    client: "STS Safari Travel and Tours",
+    industry: "hotels-tourism",
+    length: 52,
+    date: "2026-11-14",
+  }),
+  edit({
+    id: "actionclub-voice-note",
+    title: "Post a voice note, get a worker",
+    brief: "An app to find skilled workers nearby: post a voice note and they call you. Install free.",
+    client: "ActionClub",
+    length: 53,
+    date: "2026-11-14",
+  }),
+  edit({
+    id: "career-guru-guidance-session",
+    title: "The right course, the right career",
+    brief: "Career guidance sessions with Jalil M.S: a scientific assessment, 27 years of experience and 1 million beneficiaries.",
+    client: "Career Guru",
+    industry: "education",
+    length: 53,
+    date: "2026-11-14",
+  }),
+  edit({
+    id: "hdfc-life-saksham",
+    title: "Finished Plus Two? There's an opportunity",
+    brief: "HDFC Life's Saksham opportunity: a professional work environment and performance-linked incentives for eligible performers, recruiting in Kochi.",
+    client: "HDFC Life",
+    length: 54,
+    date: "2026-11-14",
+  }),
   // Founder, 14 Nov 2026: LEADS Networking Academy's Plus Two film (v3, the
   // grade he picked, exported 12 Nov) published here as its archive copy.
   edit({

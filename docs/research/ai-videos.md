@@ -157,3 +157,26 @@ viewer). They show on /videos only, as a third gallery ("Motion videos", heading
 - Film: the recipe above, 720 x 1280, 60 fps halved to 30, keyframe every 2 s (0.5 to 3.2 MB). Preview: 540 x 960, muted,
   the first 12 s or the whole film when shorter, CRF 26 capped at 1.6 Mbit/s (0.2 to 1.4 MB). Poster: frame 0 (the hook),
   WebP q80 via Pillow (this ffmpeg has no libwebp), 12 to 33 KB.
+
+## 17 Nov 2026: the latest cut of nine client edits on /video-edits
+
+Founder: "publish all latest version video our website", then "except for drillshore, which is having more edits, also dont delete
+work files, until i say so". Poratta's funding call is held back too: its compliance question (a public ad for money with a proposed
+return) is still unanswered. Sources: the latest file of each film in docs/editing reference image and videos/edited/; encoded by
+~/marketlube-video/publish-1117/publish.py. Local work files are kept (no trashing this time).
+
+| id | Source file | Length | Date (export) | Preview cut | Poster frame |
+|----|-------------|--------|---------------|-------------|--------------|
+| iod-graphic-design-portfolio | IOD - Script 8 Portfolio - Kasaragod - final | 53 s | 2026-11-17 | 0 to 12 s (black-and-white hook into colour) | 17 s ("Strong Portfolio") |
+| am-car-rentals-nri-self-drive | AM Car Rentals - NRI Vacation Self Drive - edited | 63 s | 2026-11-17 | 0 to 12 s | 33 s (the car collection) |
+| ats-solar-pm-surya-ghar | ATS Technologies - Solar offer - edited v2 (the main, her spoken figure muted) | 46 s | 2026-11-16 | 7 to 19 s | 17 s (₹78,000) |
+| aaryavikshana-hr-services | Aaryavikshana - HR Management Services - edited v2 | 71 s | 2026-11-16 | 27 to 39 s | 37 s (the services stack) |
+| bexfolio-online-batch | Bexfolio - Online batch - edited v2 | 59 s | 2026-11-16 | 0 to 12 s | 33 s ("ONLINE") |
+| sts-safari-travel-tours | STS Safari - Travel and Tours - edited v2 (with subtitles) | 52 s | 2026-11-14 | 13.3 to 25.3 s | 27.9 s (Best B2B & B2C Rates) |
+| actionclub-voice-note | ActionClub - Voice Note - edited v2 | 53 s | 2026-11-14 | 27 to 39 s | 45 s ("Skilled Workers") |
+| career-guru-guidance-session | Career Guru - Career Guidance Session - edited v2 | 53 s | 2026-11-14 | 17 to 29 s | 21 s (27 years, 1 million) |
+| hdfc-life-saksham | HDFC Life - Saksham Opportunity - edited v2 | 54 s | 2026-11-14 | 7 to 19 s | 45 s (recruiting in Kochi) |
+
+Same recipe as 14 Nov: film 720 x 1280 (6.3 to 11.0 MB), preview 540 x 960, 12 s, muted (0.6 to 1.7 MB), poster WebP q80
+(25 to 57 KB). IOD's Kanhangad version and STS's clean version stay off the site (same films). The HDFC Life brief keeps the client
+brief's wording: incentives for eligible performers, nothing promised.
