@@ -69,6 +69,8 @@ Anything that commits money, makes a promise or can't be undone. In practice:
 
 The tools above already work this way, which is a good sign the pattern is right. Tally's AI drafts vouchers but posts nothing on its own. Xale AI's rule drafts wait for someone to press Save, and its telecaller leaves the status to the counsellor: "A counsellor decides what the student's status becomes," as xale.in's telecaller page puts it, and a student's "do not call" is recorded and honoured on the next call. Meta lets the owner take over any WhatsApp chat from its Business AI.
 
+Rules like these hold only when people know them. [How to train employees on AI](/blog/how-to-train-employees-on-ai) covers agreeing them on the first day, alongside practice on each team's own tasks.
+
 Keep a log as well. If nobody can see what the AI read and what it changed, nobody can fix it when it is wrong. Preview, then save, then log: if you take one rule from this guide, take that one.
 
 ## What does it cost, and what rules apply?

@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PERF_LITE_SCRIPT } from "@/components/motion/perf";
+import { IMG_GUARD_SCRIPT } from "@/lib/img-guard";
 import { OffscreenPause } from "@/components/motion/OffscreenPause";
 import { FilmViewerHost } from "@/components/film/FilmViewerHost";
 import { Header, type NavIndustry, type NavMarket, type NavService } from "@/components/layout/Header";
@@ -108,6 +109,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Flag low-end devices before first paint (see components/motion/perf.ts) */}
         <script dangerouslySetInnerHTML={{ __html: PERF_LITE_SCRIPT }} />
+        {/* A failed picture of ours gets one fresh try, then its tile's colour, never a broken icon (lib/img-guard.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: IMG_GUARD_SCRIPT }} />
         <noscript>
           <style>{`[data-split],[data-reveal]{visibility:visible!important;opacity:1!important}`}</style>
         </noscript>

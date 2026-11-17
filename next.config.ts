@@ -29,14 +29,18 @@ const SOFTWARE_RENAMED = (() => {
 /*
  * Browser caching for /public media (Vercel's default is max-age=0,
  * must-revalidate: every repeat view re-checked every screenshot, logo and
- * MP4). These paths carry no content hash, so no `immutable`: a week fresh,
- * then up to a month served stale while it revalidates in the background.
- * A file replaced under the same name reaches returning visitors within a
- * week; rename it (e.g. hero-v2.webp) when it must show at once.
+ * MP4). These paths carry no content hash, so no `immutable`: a day fresh,
+ * then up to a month served stale while it revalidates in the background
+ * (the stale copy shows at once; the check is a cheap 304). A file replaced
+ * under the same name reaches returning visitors within a day.
+ * A day, not a week (18 Nov 2026): the rule matches by path, so a 404 for a
+ * media path carries it too, and a browser that once got a 404 for a picture
+ * kept the broken picture for a week. lib/img-guard.ts retries such a
+ * picture once under a fresh URL as well.
  * Hashed assets (/_next/static: JS, CSS, next/font files) are already
  * `max-age=31536000, immutable` from Next and can't be overridden.
  */
-const MEDIA_CACHE = "public, max-age=604800, stale-while-revalidate=2592000";
+const MEDIA_CACHE = "public, max-age=86400, stale-while-revalidate=2592000";
 const SMALL_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
 // film: the brand film (+ its .vtt captions); team: the Onam 2026 reel and photos;
 // saas-videos: the ten Xale product films, their previews, posters and captions (release 16);
@@ -105,6 +109,12 @@ const nextConfig: NextConfig = {
         ? [{ source: "/:path*", missing: [{ type: "host" as const, value: CANONICAL_HOST }], headers: NOINDEX_HEADER }]
         : []),
       // The video editor service (proxied below): never indexed, on any host
+      // Search Console (18 Nov 2026): 153 build files (/_next/static: JS, CSS and fonts, many with ?dpl=) and 30
+      // share images (opengraph-image) were listed under "Crawled - currently not indexed". They are not pages:
+      // the header files them as excluded. robots.txt must NOT block /_next/: Googlebot needs those files to render
+      // every page, and noindex never stops a crawler (or a WhatsApp or LinkedIn preview) from fetching a file
+      { source: "/_next/static/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/:path*/:file(opengraph-image|twitter-image)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/videoeditor", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       { source: "/videoeditor/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
       // The private Xale investor deck (/xale/pitchdeck, password gated): never indexed, on every host

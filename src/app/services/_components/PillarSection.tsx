@@ -14,7 +14,9 @@
  * Each row's picture is the service's newest real work (its work feed's
  * first piece, src/lib/work-slides.ts: the fresh head rotates daily), a
  * still: a new project or study shows up here with no change. A service
- * with no real work (IT support) keeps looks.ts' cover.
+ * with no real work (IT support) keeps looks.ts' cover. Under each row, a
+ * strip of the service's next newest pieces and a "See all" tile to its
+ * category (WorkStrip, founder, 18 Nov 2026).
  */
 import type { CSSProperties, ReactNode } from "react";
 import type { Service } from "@/content/types";
@@ -24,6 +26,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { PILLAR_COPY } from "./service-meta";
 import { INK, TONES, lookFor } from "./looks";
 import { PicFill, SlideFill, WordTile } from "./pic";
+import { WorkStrip } from "./WorkStrip";
 import { serviceSlides } from "@/lib/work-slides";
 import css from "./pillar.module.css";
 
@@ -104,6 +107,12 @@ export function PillarSection({ pillar, items, after }: { pillar: PillarKey; ite
                     <PicFill pic={look.cover} look={look} sizes={SERVICE_ROW_SIZES} decorative />
                   )
                 }
+              />
+              {/* founder, 18 Nov 2026: every category's newest work, under its row (WorkStrip) */}
+              <WorkStrip
+                service={service}
+                exclude={[lead?.src, !lead && (look.cover.kind === "motion" || look.cover.kind === "film") ? look.cover.id : undefined]}
+                tone={TONES[look.tone]}
               />
             </li>
           );

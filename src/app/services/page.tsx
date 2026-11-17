@@ -13,6 +13,7 @@
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABand } from "@/components/sections/CTABand";
 import { Button } from "@/components/ui/Button";
+import { HeroMoreLinks } from "@/components/sections/HeroMoreLinks";
 import { SocialIcon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PillarSection } from "@/app/services/_components/PillarSection";
@@ -114,6 +115,7 @@ export default function ServicesPage() {
                 <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
               </span>
             </Button>
+            <HeroMoreLinks videos />
           </>
         }
         aside={<PillarIndex groups={groups} />}

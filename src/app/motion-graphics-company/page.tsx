@@ -18,6 +18,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { CTABand } from "@/components/sections/CTABand";
 import { Button } from "@/components/ui/Button";
+import { HeroMoreLinks } from "@/components/sections/HeroMoreLinks";
 import { FAQ } from "@/components/ui/FAQ";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -178,6 +179,7 @@ export default function MotionGraphicsCompanyPage() {
             <Button href={whatsappHref("a motion graphics video")} variant="glass" size="lg">
               Message us on WhatsApp
             </Button>
+            <HeroMoreLinks videos />
           </>
         }
         aside={<Facts />}
@@ -202,6 +204,10 @@ export default function MotionGraphicsCompanyPage() {
           . Need a shoot instead? See{" "}
           <Link href="/services/video-production" className={link}>
             video production
+          </Link>
+          , and the reels we have cut from clients&apos; own shoots on{" "}
+          <Link href="/video-edits" className={link}>
+            video edits
           </Link>
           .
         </p>

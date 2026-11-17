@@ -118,7 +118,11 @@ const BLOCKS: Block[] = [
     title: "Your team's daily work",
     line: "The tasks no system will ever cover, done faster by people who know how to use AI well and safely.",
     proof: "Our training: a full-day workshop on your employees' real tasks, led by Althameem Ali, at your office in Kerala or the UAE.",
-    links: [{ text: "Corporate AI training", href: "/corporate-ai-training" }],
+    links: [
+      { text: "Corporate AI training", href: "/corporate-ai-training" },
+      // 18 Nov 2026 (Search Console): the one-day plan had a single content page linking it
+      { text: "How to train employees on AI", href: "/blog/how-to-train-employees-on-ai" },
+    ],
   },
 ];
 

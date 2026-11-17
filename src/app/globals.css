@@ -990,3 +990,13 @@ a[data-film-open][aria-busy="true"] {
   content: none;
 }
 
+
+/*
+ * A picture still waiting for its source (img[data-src] without src: the relay's deferred first
+ * frames, filled after the first paint) or one that failed twice (data-broken, lib/img-guard.ts):
+ * its tile's own colour shows, never the browser's broken-image icon (18 Nov 2026)
+ */
+img[data-src]:not([src]),
+img[data-broken] {
+  visibility: hidden;
+}

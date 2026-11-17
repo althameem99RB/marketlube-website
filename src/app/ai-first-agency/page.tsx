@@ -133,6 +133,8 @@ const BLOCKS: Block[] = [
       { text: "Performance marketing", href: "/services/performance-marketing" },
       { text: "AI marketing agency", href: "/ai-marketing-agency" },
       { text: "The Clarix Education case study", href: "/case-studies/clarix" },
+      // 18 Nov 2026 (Search Console: crawled, not indexed): more pages pointing at the explainer
+      { text: "What an AI marketing agency does", href: "/blog/what-does-an-ai-marketing-agency-do" },
     ],
   },
   {
@@ -141,6 +143,7 @@ const BLOCKS: Block[] = [
     proof: "Led by Althameem Ali (Thameem), an AI consultant in Calicut and a co-founder of Marketlube and Xale, at your office in Kerala or the UAE, at ours, or online.",
     links: [
       { text: "Corporate AI training", href: "/corporate-ai-training" },
+      { text: "How to train employees on AI", href: "/blog/how-to-train-employees-on-ai" },
       { text: "Thameem's page", href: "/people/althameem-ali" },
     ],
   },

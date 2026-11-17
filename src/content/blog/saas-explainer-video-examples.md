@@ -99,7 +99,7 @@ What carries over to any AI product:
 - **Show the controls that back the claim.** If the product answers in two languages or by voice, put that switch on screen rather than saying it.
 - **Use demo data.** Real customer names in an AI demo invite the question of where the data went.
 
-What AI inside a CRM can and can't do is a subject of its own, which our guide to [AI in CRM](/blog/ai-in-crm) covers. These films are designed motion graphics, not AI-generated footage; when generated video is the right tool is a separate question, answered in our guide to [AI-generated video ads or a real shoot](/blog/ai-video-ads-vs-shoot).
+What AI inside a CRM can and can't do is a subject of its own, which our guide to [AI in CRM](/blog/ai-in-crm) covers. These films are designed motion graphics, not AI-generated footage; when generated video is the right tool is a separate question, answered in our guide to [AI-generated video ads or a real shoot](/blog/ai-video-ads-vs-shoot). The same craft for products that aren't software, such as logo animations and animated ads, is on our [motion graphics](/motion-graphics-company) page.
 
 ## When does a product tour beat a short explainer?
 

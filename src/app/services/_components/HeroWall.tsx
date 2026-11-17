@@ -272,9 +272,11 @@ const WALL_MAX = 6;
  * comes), so they never compete with the hero copy, and are in well before the wall fades in.
  * Animation frames alone are not enough: the first frames can paint nothing yet (fonts), and
  * pictures fetched then still finished before the copy painted. Inline on purpose: it needs no
- * bundle and runs before hydration. The wall is the <ul> just before it.
+ * bundle and runs before hydration. The wall is the <ul> just before it. A 3 s timer is the backstop
+ * (18 Nov 2026: two wall tiles showed the broken-image icon on the live site): a load event held up
+ * by a slow file, or no paint entry, never leaves a tile without its picture.
  */
-const AFTER_PAINT = `(()=>{var w=document.currentScript&&document.currentScript.previousElementSibling;if(!w)return;var done=0;function go(){if(done)return;done=1;w.querySelectorAll("img[data-src]").forEach(function(i){var d=i.dataset;if(d.sizes)i.sizes=d.sizes;if(d.srcset)i.srcset=d.srcset;i.src=d.src||"";i.removeAttribute("data-src");i.removeAttribute("data-srcset");i.removeAttribute("data-sizes")})}function later(){requestAnimationFrame(function(){requestAnimationFrame(go)})}try{var o=new PerformanceObserver(function(l){if(l.getEntriesByName("first-contentful-paint").length){o.disconnect();later()}});o.observe({type:"paint",buffered:true})}catch(e){}addEventListener("load",go,{once:true})})()`;
+const AFTER_PAINT = `(()=>{var w=document.currentScript&&document.currentScript.previousElementSibling;if(!w)return;var done=0;function go(){if(done)return;done=1;w.querySelectorAll("img[data-src]").forEach(function(i){var d=i.dataset;if(d.sizes)i.sizes=d.sizes;if(d.srcset)i.srcset=d.srcset;i.src=d.src||"";i.removeAttribute("data-src");i.removeAttribute("data-srcset");i.removeAttribute("data-sizes")})}function later(){requestAnimationFrame(function(){requestAnimationFrame(go)})}try{var o=new PerformanceObserver(function(l){if(l.getEntriesByName("first-contentful-paint").length){o.disconnect();later()}});o.observe({type:"paint",buffered:true})}catch(e){}addEventListener("load",go,{once:true});setTimeout(go,3000)})()`;
 
 export function HeroWall({ look }: { look: Look }) {
   const slug = look.slug;

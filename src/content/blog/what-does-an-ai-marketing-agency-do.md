@@ -27,7 +27,7 @@ Six kinds of work, each split between AI and people. This is how the split looks
 | SEO for AI search (GEO) | Helps structure answers and spot gaps | Makes pages crawlable, quotable and true, and measures AI visits |
 | Reporting | Pulls the numbers and drafts a summary | Explains what changed and decides what happens next |
 
-The tools change by task. We use ChatGPT, Claude and Gemini for research and drafts; Higgsfield, Kling and Nano Banana Pro for AI video; and the ad platforms' own AI, Meta's Advantage+ and Google's AI Max and Performance Max, for delivery. No tool publishes anything without a person checking it.
+The tools change by task. We use ChatGPT, Claude and Gemini for research and drafts; Higgsfield, Kling and Nano Banana Pro for AI video; and the ad platforms' own AI, Meta's Advantage+ and Google's AI Max and Performance Max, for delivery. No tool publishes anything without a person checking it. If your own team is starting with these tools, [how to train employees on AI](/blog/how-to-train-employees-on-ai) sets out the one-day plan behind our [corporate AI training](/corporate-ai-training).
 
 ## How does each task work in practice?
 

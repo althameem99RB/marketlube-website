@@ -157,6 +157,8 @@ For longer company films, such as a founder's story, a facility tour or a custom
 - **Keep it native.** Phone-shot footage often beats polished footage in the feed, but sound and light still need to be clean.
 - **Use licensed music.** For ads, pick tracks from TikTok's Commercial Music Library or Meta's Sound Collection, not whatever is trending.
 
+To see what one shoot becomes once it is cut, graded and captioned, watch the [reels we've edited from clients' own footage](/video-edits).
+
 Not every cut needs a camera, as the [AI films we've made for UAE brands](/services/ai-video-production) show. Our guide to [AI-generated video ads or a real shoot](/blog/ai-video-ads-vs-shoot) covers when each makes sense and how to label the AI ones.
 
 ## What rules and sensitivities should you check before posting?

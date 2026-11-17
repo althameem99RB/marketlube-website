@@ -180,3 +180,5 @@ return) is still unanswered. Sources: the latest file of each film in docs/editi
 Same recipe as 14 Nov: film 720 x 1280 (6.3 to 11.0 MB), preview 540 x 960, 12 s, muted (0.6 to 1.7 MB), poster WebP q80
 (25 to 57 KB). IOD's Kanhangad version and STS's clean version stay off the site (same films). The HDFC Life brief keeps the client
 brief's wording: incentives for eligible performers, nothing promised.
+
+**Live 17 Nov 2026 23:21 IST** (deploy ae30219, tree of ba65694): all 27 files md5-match marketlube.in; /video-edits and /videos list all nine titles; Vercel took about 8 minutes.

@@ -595,6 +595,12 @@ export const services: Service[] = [
           { text: "SaaS explainer videos", href: "/services/saas-explainer-videos" },
         ],
       },
+      // 18 Nov 2026 (Search Console: /video-edits crawled, not indexed, linked from few pages): the client edits
+      {
+        question: "Can we see reels you've edited from a client's own footage?",
+        answer: "Yes. Our video edits page plays client reels we cut from their own shoots, each graded, captioned and mixed, in full with sound.",
+        link: { text: "video edits", href: "/video-edits" },
+      },
       { question: "How much does video production cost in Kerala?", answer: "Monthly reel batches typically work out at ₹8,000–₹25,000 per finished reel. Product shoots start around ₹30,000 a day. Ad films usually range from ₹1.5 lakh to ₹6 lakh depending on cast, locations and post-production; Gulf productions are quoted per project in AED.", informational: true },
       { question: "Are you ad film makers or a reels agency?", answer: "Both, and the same team does both on purpose: ad films sharpen the craft, reels teach us what holds attention. Most Kerala brands need a hero film a year and a steady stream of reels, cut from the same shoots where possible." },
       { question: "Can you shoot in our factory, store or in Dubai?", answer: "We shoot on location in factories, showrooms, restaurants and resorts across Kerala, and in studio for tabletop product work. Dubai and GCC brands can ship products to Calicut for studio shoots; on-location Gulf shoots are scoped per project." },
@@ -707,6 +713,15 @@ export const services: Service[] = [
       { question: "Do you make AI videos for companies in the UAE and Saudi Arabia?", answer: "Yes. ZAJEL's courier film for Dubai, Tailor on Wheels' Eid film for the UAE and Tagus Global's five films for Saudi Arabia were made by our team in Calicut, from a brief, a storyboard and the brand's own logo and assets, with reviews over WhatsApp and calls. Each film is cast and set for its market, so a Saudi brand's film shows Saudi people and places. How we run AI work for Gulf companies is on our AI-first agency page.", link: { text: "our AI-first agency page", href: "/ai-first-agency" } },
       { question: "How do you price an AI video?", answer: "Per brief. The price follows the film's length, the number of scenes, how many versions and formats you need, and whether real footage or a voice-over goes in. You get a written quote before anything starts." },
       { question: "Who owns the finished AI videos?", answer: "You own the final films we deliver. Music and fonts are licensed for the platforms and period agreed in the brief. Copyright law on AI-generated material is still evolving, so we keep scripts, prompts and project files on record." },
+      // 18 Nov 2026 (Search Console): the two video pages beside this one, from the page their buyers start on
+      {
+        question: "Can you also edit footage we've shot, or make motion graphics?",
+        answer: "Yes. Reels we cut from clients' own shoots are on our video edits page, and our motion graphics page covers logo animations, explainers and animated ads.",
+        links: [
+          { text: "video edits", href: "/video-edits" },
+          { text: "motion graphics", href: "/motion-graphics-company" },
+        ],
+      },
     ],
     relatedIndustries: ["retail-ecommerce", "hotels-tourism", "fashion-textiles"],
     art: {
@@ -800,6 +815,12 @@ export const services: Service[] = [
         question: "Is any of it made with AI?",
         answer: "The motion is designed from your product's real screens, with no generated footage. Whether the voice-over is a human or an AI voice is agreed in your brief. For films with generated scenes, see our AI video production.",
         link: { text: "AI video production", href: "/services/ai-video-production" },
+      },
+      // 18 Nov 2026 (Search Console: /motion-graphics-company linked from few pages)
+      {
+        question: "Do you make motion graphics for anything other than software?",
+        answer: "Yes. Our motion graphics page covers logo animations, animated ads and explainers for products that aren't software.",
+        link: { text: "motion graphics", href: "/motion-graphics-company" },
       },
       { question: "Do you work with companies in the UAE and GCC?", answer: `Yes. The pack starts from ${PACK_AED} for companies in the UAE and the wider GCC, and briefs, reviews and changes run on video calls and WhatsApp from our office in Calicut.` },
     ],

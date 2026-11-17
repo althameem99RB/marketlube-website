@@ -14,7 +14,7 @@ services: ["performance-marketing", "seo"]
 
 We plan and run [paid campaigns on Google and Meta for businesses in Kerala and the Gulf](/services/performance-marketing), so we have a stake in where ad money goes. Every ChatGPT fact below links to OpenAI or to dated press, read on 27 October 2026; where sources disagree, we say so.
 
-This guide covers what launched and when, what it costs, how to set up a first campaign, how it differs from Google and Meta, how to measure it, and who should test now or wait. It is one of the channels our [AI marketing work](/ai-marketing-agency) weighs for clients, and the test rules at the end are the ones we apply to any new channel.
+This guide covers what launched and when, what it costs, how to set up a first campaign, how it differs from Google and Meta, how to measure it, and who should test now or wait. It is one of the channels our [AI marketing work](/ai-marketing-agency) weighs for clients, and the test rules at the end are the ones we apply to any new channel. The rest of that work is set out in [what an AI marketing agency does](/blog/what-does-an-ai-marketing-agency-do).
 
 ## When did ChatGPT ads launch in India?
 

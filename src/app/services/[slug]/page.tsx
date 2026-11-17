@@ -38,6 +38,10 @@ import { SocialIcon } from "@/components/ui/Icon";
 import { PostGrid } from "@/app/blog/_components/PostGrid";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroWall } from "@/app/services/_components/HeroWall";
+import { HeroMoreLinks } from "@/components/sections/HeroMoreLinks";
+
+/** The video services: their heroes link every video too (/videos), beside All works (founder, 18 Nov 2026) */
+const VIDEO_SERVICES = new Set<string>(["video-production", "ai-video-production", "saas-explainer-videos"]);
 import { lookFor } from "@/app/services/_components/looks";
 import { ServiceOverview } from "@/app/services/_components/ServiceOverview";
 import { Included } from "@/app/services/_components/Included";
@@ -225,6 +229,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                   Start a project
                 </Button>
               )}
+              <HeroMoreLinks videos={VIDEO_SERVICES.has(service.slug)} />
             </>
           ) : (
             <>
@@ -236,6 +241,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                   <SocialIcon name="whatsapp" className="size-4" /> WhatsApp us
                 </span>
               </Button>
+              <HeroMoreLinks videos={VIDEO_SERVICES.has(service.slug)} />
             </>
           )
         }
