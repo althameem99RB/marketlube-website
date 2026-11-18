@@ -10,7 +10,7 @@
  * screen file passed them): the same honesty rules over every word the screen files, the kit, the viewer and the tour
  * print (read from the source with the TypeScript parser, never run); every SVG definition's id comes from the
  * screen's uid or useSvgId, never a fixed word or a hash (a shared id made the print sheets point at hidden
- * definitions); the tour's clock (16 scenes, 157 beats, 75,360 ms, the "75-second" the page says); the page's sample
+ * definitions); the tour's clock (16 scenes, 162 beats, 77,760 ms, the "78-second" the page says; re-timed to the voice-over 18 Nov 2026); the page's sample
  * day against the data; and figures written inside strings tied to the numbers they repeat.
  *   node --experimental-strip-types --no-warnings --test scripts/construction-kit.test.mjs
  */
@@ -1251,13 +1251,17 @@ test("no heading tag inside a sample screen's kit: a screen is a picture in the 
   assert.equal(inDialogs, 6, "the six sheets and pop-ups that keep a heading for their title");
 });
 
-test("the tour's clock: 16 scenes, 157 beats, 75,360 ms, and the page's \"75-second\"", async () => {
+test("the tour's clock: 16 scenes, 162 beats, 77,760 ms, and the page's \"78-second\"", async () => {
   const TL = await load("components/proposals/construction/tour-timeline.ts");
   assert.equal(TL.SCENE_ORDER.length, 16);
-  assert.deepEqual(Object.values(TL.SCENE_BEATS), [8, 11, 11, 9, 11, 10, 11, 10, 9, 8, 10, 10, 10, 11, 10, 8], "screens.md §4");
-  assert.equal(sum(Object.values(TL.SCENE_BEATS)), 157);
+  assert.deepEqual(Object.values(TL.SCENE_BEATS), [10, 11, 11, 9, 11, 11, 11, 10, 10, 8, 10, 10, 10, 11, 11, 8], "screens.md §4, re-timed to the voice-over");
+  assert.equal(sum(Object.values(TL.SCENE_BEATS)), 162);
   assert.equal(TL.BEAT, 480, "125 BPM");
-  assert.equal(TL.TOTAL, 75360);
+  assert.equal(TL.TOTAL, 77760);
+  // the music's downbeats (beats 2, 6, 10 ...): scene 2, the procurement scene and the end card each start on one
+  for (const id of ["today", "procurement", "end"]) assert.equal((TL.sceneSpan(id)[0] / TL.BEAT - 2) % 4, 0, `${id} on a downbeat`);
+  // each scene's voice line starts inside its scene
+  for (const id of TL.SCENE_ORDER) { const [a, b] = TL.sceneSpan(id); assert.ok(TL.LINE_AT[id] >= a && TL.LINE_AT[id] < b, `${id}'s line`); }
   // the scenes tile the film: each starts where the one before ends
   let at = 0;
   for (const id of TL.SCENE_ORDER) {
@@ -1283,7 +1287,7 @@ test("the tour's clock: 16 scenes, 157 beats, 75,360 ms, and the page's \"75-sec
   const C = await load("content/proposals/construction-erp-software.ts");
   assert.equal(C.TOUR_LINES.length, TL.SCENE_ORDER.length, "one caption a scene");
   const secs = Math.round(TL.TOTAL / 1000);
-  assert.equal(secs, 75);
+  assert.equal(secs, 78);
   assert.match(C.proposal.tour.description, new RegExp(`^A ${secs}-second tour of ${D.PRODUCT} on sample data`));
 });
 

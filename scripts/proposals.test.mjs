@@ -1062,6 +1062,28 @@ test("Odanta: the film turns the tour on (its files, the VideoObject's name, dat
   assert.equal(svc.subjectOf["@id"], v["@id"]);
 });
 
+test("Lintora: the film turns the tour on (its files, the VideoObject's name, date and length)", () => {
+  const film = S.proposalFilm(construction);
+  assert.ok(film, "lintoraTour is in src/content/films.ts (18 Nov 2026)");
+  const v = S.proposalVideoObject(construction);
+  const svc = S.proposalServiceJsonLd(construction);
+  for (const f of [film.wide.src, film.wideLite, film.wide.poster, film.captions]) {
+    assert.ok(f, "the film names its four files");
+    assert.ok(existsSync(new URL(`../public${f}`, import.meta.url)), `${f} is in public/`);
+  }
+  assert.equal(v.name, "Lintora product tour: construction ERP software");
+  assert.equal(v.name, construction.tour.name);
+  assert.equal(v.description, construction.tour.description);
+  // the page went live on 11 Oct 2026 without the film: the VideoObject carries the film's own first day
+  assert.equal(v.uploadDate, isoDate(film.published), "the film's first public day at 00:00 +05:30");
+  assert.equal(v.uploadDate, "2026-11-18T00:00:00+05:30");
+  assert.equal(film.seconds, 78, "both encodes read 77.76 s (ffprobe)");
+  assert.equal(v.duration, "PT1M18S");
+  assert.match(construction.tour.description, /^A 78-second tour/);
+  assert.equal(v.contentUrl, `https://marketlube.in${film.wide.src}`);
+  assert.equal(svc.subjectOf["@id"], v["@id"]);
+});
+
 test("Odanta: the film lookup reads films.ts by tour.filmId, and a client proposal has none", () => {
   assert.equal(S.proposalFilm(kuwait), undefined, "SafarDesk's film is wired in kits.tsx, not looked up");
   assert.equal(S.proposalFilm({ ...dental, tour: { ...dental.tour, filmId: "safardesk-tour" } })?.id, "safardesk-tour", "a Film export with that id is found");

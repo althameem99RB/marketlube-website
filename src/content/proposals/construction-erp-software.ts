@@ -283,7 +283,7 @@ export const proposal: Proposal = {
     caption:
       "A short tour of Lintora's sample screens across one working day: the owner's home, a lead and its estimate, the schedule, the team boards, a daily site report, the site cameras, purchases, a subcontractor bill, machines, payroll, accounts, the automations, Ask Lintora and the client's phone, all with made-up data.",
     description:
-      "A 75-second tour of Lintora on sample data: owner's home, leads, estimates, schedule, team boards, site reports, cameras, purchases, payroll and client portal.",
+      "A 78-second tour of Lintora on sample data: owner's home, leads, estimates, schedule, team boards, site reports, cameras, purchases, payroll and client portal.",
     transcript: TOUR_LINES.join(" "),
   },
 

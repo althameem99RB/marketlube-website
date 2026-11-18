@@ -1,5 +1,5 @@
 /**
- * ConstructionTour: Lintora's product tour, 75.36 seconds on a 1280 x 720 stage, 16 scenes on a 125 BPM grid
+ * ConstructionTour: Lintora's product tour, 77.76 seconds on a 1280 x 720 stage, 16 scenes on a 125 BPM grid, timed to the voice-over
  * (docs/research/construction-2026-10-11/screens.md §4).
  *
  * Deterministic: it draws the state at time `t` (ms) and keeps no clock of its own, so a recorder steps it frame by

@@ -8,7 +8,7 @@
  *   t = 0. A recorder calls `await window.__tourSeek(ms)` for each frame (it renders synchronously, then resolves
  *   after the next paint) and reads `window.__tourDuration`; `window.__tourReady` turns true once Poppins has
  *   loaded, `window.__tourEvents` lists the moments the sound effects land on, `window.__tourScenes` each scene's
- *   span, and `window.__tourMissing` any box key a screen no longer exports (empty when the camera's targets hold).
+ *   span, `window.__tourLines` where each scene's voice-over line starts (the mix's placement), and `window.__tourMissing` any box key a screen no longer exports (empty when the camera's targets hold).
  * - `&wide=1`: the camera held wide, no screen name and no caption (the poster: seek `window.__tourPoster`).
  * - `&captions=0`: no captions (for a recording whose player shows the voice-over's own captions).
  * - Preview (default): plays in a loop, scaled to the window, with a play button and a scrubber. Any __tourSeek
@@ -17,6 +17,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ConstructionTour, TOUR_DURATION, TOUR_EVENTS, TOUR_MISSING_BOXES, TOUR_POSTER, TOUR_SCENES, TOUR_SIZE, sceneAt, type TourEvent } from "./ConstructionTour";
+import { LINE_AT } from "./tour-timeline";
 
 declare global {
   interface Window {
@@ -27,6 +28,7 @@ declare global {
     __tourScenes?: Record<string, readonly [number, number]>;
     __tourMissing?: readonly string[];
     __tourPoster?: number;
+    __tourLines?: Readonly<Record<string, number>>;
   }
 }
 
@@ -52,6 +54,7 @@ export function ConstructionTourStage({ record = false, wide = false, captions =
     window.__tourScenes = TOUR_SCENES;
     window.__tourMissing = TOUR_MISSING_BOXES;
     window.__tourPoster = TOUR_POSTER;
+    window.__tourLines = LINE_AT;
     window.__tourReady = false;
     window.__tourSeek = (ms: number) => {
       flushSync(() => {
@@ -77,6 +80,7 @@ export function ConstructionTourStage({ record = false, wide = false, captions =
       delete window.__tourScenes;
       delete window.__tourMissing;
       delete window.__tourPoster;
+      delete window.__tourLines;
     };
   }, []);
 

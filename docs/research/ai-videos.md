@@ -200,3 +200,6 @@ Bajaj EMI options, stores in Calicut, Kochi, Trivandrum, Bangalore and Mangalore
 iGads joins `clients` in src/content/company.ts (second, after Kursii), so its mark runs in the home page's "Trusted by" strip and links
 to /video-edits ("iGads: reels we edited"). The logo (public/clients/igads.png, 392 x 90, white on transparent) is the mark and wordmark
 from V3's own end card, set side by side as on the store wall.
+
+**Live 18 Nov 2026 (deploy 7f8f9a9, tree of 69742b4):** all 10 files (3 films, 3 previews, 3 posters, the logo) md5-match marketlube.in;
+/, /video-edits and /videos carry iGads; the home strip's mark reads "iGads: reels we edited". Vercel took about 8 minutes.

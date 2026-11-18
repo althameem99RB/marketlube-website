@@ -113,6 +113,33 @@ export const odantaTour: Film = {
   published: "2026-10-12",
 };
 
+/**
+ * Lintora's product tour (the construction ERP proposal): the sample screens
+ * with made-up data, motion designed in code (ConstructionTour, recorded
+ * frame by frame at 60 fps on 18 Nov 2026), a voice-over by AI (Gemini TTS,
+ * voice Puck) over a licensed music bed ("Take this Higher", Mixkit Stock
+ * Music Free License). 77.76 s by ffprobe. 16:9 only, like Odanta's. Poster:
+ * the owner's Today at rest (6.1 s, the camera wide). The proposal page finds
+ * it by this id (the content's tour.filmId), so the tour section, its
+ * VideoObject and its video sitemap entry exist because this object does.
+ * The page went public on 11 Oct 2026 without it: `published` is the day the
+ * film goes live, the VideoObject's uploadDate.
+ */
+export const lintoraTour: Film = {
+  id: "lintora-tour",
+  title: "Lintora product tour",
+  seconds: 78,
+  wide: {
+    src: "/proposals/construction-erp-software-tour-16x9.mp4",
+    width: 1920,
+    height: 1080,
+    poster: "/proposals/construction-erp-software-tour-16x9.jpg",
+  },
+  wideLite: "/proposals/construction-erp-software-tour-16x9-720.mp4",
+  captions: "/proposals/construction-erp-software-tour.en.vtt",
+  published: "2026-11-18",
+};
+
 /** The team's Onam 2026 reel (vertical, with its own music) */
 export const onamReel: Film = {
   id: "onam-2026",

@@ -1,5 +1,5 @@
 /**
- * Dev stage for Lintora's product tour (the construction ERP proposal; 16 scenes, 75.36 s), on a route of its
+ * Dev stage for Lintora's product tour (the construction ERP proposal; 16 scenes, 77.76 s), on a route of its
  * own: no page imports two proposals' kits (Next's CSS chunking merges the CSS modules a page imports side by
  * side; see /dev/dental-tour). /dev/proposal-tour?kit=construction… redirects here. 404 in production (the
  * /dev layout, and this page on Vercel production).
