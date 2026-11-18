@@ -16,6 +16,9 @@ const brandsLabel = `${brandsStat.value}${brandsStat.suffix}`;
 /** Real clients (from the previous site). `logo` = white PNG in /public/clients */
 export const clients: { name: string; logo?: string; wordmark?: string }[] = [
   { name: "Kursii" },
+  // Apple premium reseller in Kerala and Karnataka; we edit its reels (founder, 18 Nov 2026: "brands we worked
+  // with iGads, since igads is a great brand"). Logo: the mark and wordmark from its own end card, in white
+  { name: "iGads", logo: "/clients/igads.png" },
   { name: "Proteinuts", logo: "/clients/proteinuts.png" },
   { name: "Big Deals", logo: "/clients/big-deals.png" },
   { name: "Hiline", logo: "/clients/hiline.png" },

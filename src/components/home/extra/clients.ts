@@ -17,6 +17,8 @@
  */
 export const CLIENT_LOOK: Record<string, { href: string; kind: string; label?: string }> = {
   Kursii: { href: "/work/kursii-seating-brand-identity", kind: "Brand identity" },
+  // Its three reels lead /video-edits (founder, 18 Nov 2026)
+  iGads: { href: "/video-edits", kind: "Video edits", label: "reels we edited" },
   Proteinuts: { href: "/work/proteinuts-packaging", kind: "Packaging" },
   // The case study tells the video and ads work (location shoots at the projects it sells); /work/big-deals-social links to it
   "Big Deals": { href: "/case-studies/big-deals-realtors", kind: "Video & ads", label: "location video and ads case study" },

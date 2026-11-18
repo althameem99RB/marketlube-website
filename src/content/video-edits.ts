@@ -28,6 +28,38 @@ function edit(v: Omit<AiVideo, "format" | "category" | "placeholder" | "edit" | 
 }
 
 export const videoEdits: AiVideo[] = [
+  // Founder, 18 Nov 2026: "post these video to marketlube, saying brands we
+  // worked with iGads, since igads is a great brand". Three iGads reels with
+  // the presenter Niha (files "igads - Niha V1/V2/V3", exported 18 Nov): V3
+  // in English, V2 in Malayalam, V1 the short unboxing. iGads also joins the
+  // home page's client strip (src/content/company.ts `clients`).
+  edit({
+    id: "igads-visit-before-your-next-iphone",
+    title: "Visit iGads before your next iPhone",
+    brief: "Up to 20% off the iPhone Duo and iPhone 18 Pro series, plus MacBooks, Apple Watches and AirPods, with Bajaj EMI options, at iGads stores in Calicut, Kochi, Trivandrum, Bangalore and Mangalore.",
+    client: "iGads",
+    industry: "retail-ecommerce",
+    length: 59,
+    date: "2026-11-18",
+  }),
+  edit({
+    id: "igads-iphone-offer-malayalam",
+    title: "Up to 20% off the new iPhones",
+    brief: "The iPhone Duo and iPhone 18 Pro at up to 20% off, with Bajaj EMI options, at iGads stores, in Malayalam.",
+    client: "iGads",
+    industry: "retail-ecommerce",
+    length: 53,
+    date: "2026-11-18",
+  }),
+  edit({
+    id: "igads-iphone-18-unboxing",
+    title: "Just got my new iPhone 18",
+    brief: "A short unboxing: a new iPhone 18 from iGads, out of the bag and the box.",
+    client: "iGads",
+    industry: "retail-ecommerce",
+    length: 34,
+    date: "2026-11-18",
+  }),
   // Founder, 17 Nov 2026: "publish all latest version video our website".
   // The latest cut of each film (Drill Shore held back for more edits,
   // Poratta's funding call held back for its open compliance question).

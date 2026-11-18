@@ -182,3 +182,21 @@ Same recipe as 14 Nov: film 720 x 1280 (6.3 to 11.0 MB), preview 540 x 960, 12 s
 brief's wording: incentives for eligible performers, nothing promised.
 
 **Live 17 Nov 2026 23:21 IST** (deploy ae30219, tree of ba65694): all 27 files md5-match marketlube.in; /video-edits and /videos list all nine titles; Vercel took about 8 minutes.
+
+## 18 Nov 2026: three iGads reels on /video-edits, and iGads on the home client strip
+
+Founder: "post these video to marketlube, saying brands we worked with iGads, since igads is a great brand". Sources: `new work/igads -
+Niha V1/V2/V3.mp4` (1080 x 1920, 30 fps, exported 18 Nov); encoded by ~/marketlube-video/publish-1118/publish.py (the 17 Nov recipe).
+Work files kept.
+
+| id | Source file | Length | Language | Preview cut | Poster frame |
+|----|-------------|--------|----------|-------------|--------------|
+| igads-visit-before-your-next-iphone | igads - Niha V3 | 59 s | English | 0 to 12 s | 2 s ("Don't buy your next iPhone before visiting iGads!") |
+| igads-iphone-offer-malayalam | igads - Niha V2 | 53 s | Malayalam | 0 to 12 s | 10 s ("Up to 20% discount") |
+| igads-iphone-18-unboxing | igads - Niha V1 | 34 s | English | 0 to 12 s | 4.5 s (the iGads bag) |
+
+Briefs say only what the films say or show: up to 20% off the iPhone Duo and iPhone 18 Pro series, MacBooks, Apple Watches, AirPods,
+Bajaj EMI options, stores in Calicut, Kochi, Trivandrum, Bangalore and Mangalore (V3's voice and end card). "Brands we worked with":
+iGads joins `clients` in src/content/company.ts (second, after Kursii), so its mark runs in the home page's "Trusted by" strip and links
+to /video-edits ("iGads: reels we edited"). The logo (public/clients/igads.png, 392 x 90, white on transparent) is the mark and wordmark
+from V3's own end card, set side by side as on the store wall.
