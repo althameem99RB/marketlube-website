@@ -81,9 +81,12 @@ const nextConfig: NextConfig = {
   // filesystem cache instead of growing past ~4 GB and pushing the Mac into swap)
   experimental: { turbopackMemoryLimit: 1536 * 1024 * 1024 },
   poweredByHeader: false,
-  // The ZAJEL deck's downloads are read from private/ (served only through its download route, with noindex),
+  // A client deck's downloads are read from private/ (served only through its download route, with noindex),
   // so that route's function must carry the folder
-  outputFileTracingIncludes: { "/proposal/zajel/files/[file]": ["./private/proposals/zajel/**"] },
+  outputFileTracingIncludes: {
+    "/proposal/zajel/files/[file]": ["./private/proposals/zajel/**"],
+    "/proposal/jaibharath/files/[file]": ["./private/proposals/jaibharath/**"],
+  },
   // Strip console.log/info/debug from production bundles (keep error + warn)
   compiler: {
     removeConsole: PROD ? { exclude: ["error", "warn"] } : false,
