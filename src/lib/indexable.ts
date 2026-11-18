@@ -100,6 +100,8 @@ export function indexableUrls(): IndexableUrl[] {
     ...(aiVideosLive ? [{ path: "/ai-videos", group: "pages" as const }] : []),
     // the client reels we edited from their own shoots (founder, 12 Nov 2026: "take best videos and post on our website")
     { path: "/video-edits", group: "pages" },
+    // the website portfolio, a landing page and slides (founder, 18 Nov 2026); lastmod = when its copy last changed
+    { path: "/website-portfolio", group: "pages", lastmod: "2026-11-18" },
     ...peopleWithPages().map((key) => ({ path: `/people/${key}`, group: "pages" as const })),
     { path: "/editorial-policy", group: "pages" },
     { path: "/privacy-policy", group: "pages" },

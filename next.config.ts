@@ -128,6 +128,8 @@ const nextConfig: NextConfig = {
       // The concept builds' live demos (27 Oct 2026): static sites for fictional brands, labelled on every page and
       // never indexed on any host; only their write-ups at /projects/<slug> are (docs/research/gcc-web-2026-10-27)
       { source: "/demos/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // the website portfolio's PDF: a download for the page's visitors, not a search result of its own
+      { source: "/website-portfolio/marketlube-website-portfolio.pdf", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/projects/:slug([a-z0-9-]+)/live", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Media folders: files only (the extension), never the /work or
       // /case-studies pages that share the folder names

@@ -1,12 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 /** A slide's theme names a colour set the deck's own stylesheet defines (data-theme on the slide and the controls) */
 export type DeckSlide = { id: string; title: string; theme: string; content: ReactNode };
 export type DeckDownload = { href: string; label: string; meta: string };
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+/** The deck's place, for a slide or a tool that needs it (a frame that runs only on its own slide, a contents grid) */
+export type DeckState = { index: number; total: number; go: (to: number) => void };
+const DeckContext = createContext<DeckState | null>(null);
+export const useDeck = () => useContext(DeckContext);
 
 /** True when the element (or an ancestor up to the slide) can still scroll in that direction */
 function canScroll(target: EventTarget | null, dy: number) {
@@ -25,20 +30,33 @@ function canScroll(target: EventTarget | null, dy: number) {
  *
  * brand: the mark in the top left · label: the deck's name (screen readers, the printed footer)
  * downloads: optional; with none there is no Download button
+ * tools: optional controls before the Download button (the website portfolio's view switch)
+ * The root carries data-dir (1 forward, -1 back: the last move) for a deck's own transitions, and
+ * useDeck() gives slides and tools the current index and go().
  */
 export function Deck({
   slides,
   brand,
   label,
   downloads = [],
+  tools,
 }: {
   slides: DeckSlide[];
   brand: ReactNode;
   label: string;
   downloads?: DeckDownload[];
+  tools?: ReactNode;
 }) {
   const total = slides.length;
-  const [index, setIndex] = useState(0);
+  // the slide and the direction of the move that brought it (data-dir), in one state
+  const [pos, setPos] = useState({ index: 0, dir: 1 });
+  const { index, dir } = pos;
+  const setIndex = useCallback((next: number | ((i: number) => number)) => {
+    setPos((p) => {
+      const n = typeof next === "function" ? next(p.index) : next;
+      return n === p.index ? p : { index: n, dir: n > p.index ? 1 : -1 };
+    });
+  }, []);
   const [menu, setMenu] = useState(false);
   const [canFull, setCanFull] = useState(false);
   const [isFull, setIsFull] = useState(false);
@@ -46,8 +64,8 @@ export function Deck({
   const wheel = useRef<{ acc: number; locked: boolean; t?: ReturnType<typeof setTimeout> }>({ acc: 0, locked: false });
   const touch = useRef<{ x: number; y: number } | null>(null);
 
-  const go = useCallback((to: number) => setIndex(Math.min(total - 1, Math.max(0, to))), [total]);
-  const step = useCallback((d: number) => setIndex((i) => Math.min(total - 1, Math.max(0, i + d))), [total]);
+  const go = useCallback((to: number) => setIndex(Math.min(total - 1, Math.max(0, to))), [total, setIndex]);
+  const step = useCallback((d: number) => setIndex((i) => Math.min(total - 1, Math.max(0, i + d))), [total, setIndex]);
 
   // Open on the slide in the address (#7) before the first paint, and follow it when it changes
   useLayoutEffect(() => {
@@ -58,7 +76,7 @@ export function Deck({
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
-  }, [total]);
+  }, [total, setIndex]);
 
   useEffect(() => {
     const want = index === 0 ? location.pathname + location.search : `#${index + 1}`;
@@ -166,11 +184,14 @@ export function Deck({
   };
 
   const current = slides[index];
+  const state = useMemo<DeckState>(() => ({ index, total, go }), [index, total, go]);
 
   return (
+    <DeckContext.Provider value={state}>
     <div
       className="zd"
       data-theme={current.theme}
+      data-dir={dir}
       data-lenis-prevent=""
       onWheel={onWheel}
       onTouchStart={onTouchStart}
@@ -204,6 +225,7 @@ export function Deck({
       <header className="zd-top">
         <div className="zd-brand">{brand}</div>
         <div className="zd-tools">
+          {tools}
           {downloads.length > 0 && (
             <div className="zd-dl" ref={menuRef}>
               <button
@@ -275,6 +297,7 @@ export function Deck({
         {`Slide ${index + 1} of ${total}: ${current.title}`}
       </p>
     </div>
+    </DeckContext.Provider>
   );
 }
 
