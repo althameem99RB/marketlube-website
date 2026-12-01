@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Mounts the slides over the landing page when the address says ?view=slides (view.ts), keeps the page's smooth
+ * Mounts the slides over the landing page unless the address says ?view=page (view.ts), keeps the page's smooth
  * scroll still under them, and lands the page on the slide's section when they close (Back included). The slides'
  * code loads only when they open (or when a switch is hovered: ViewDock preloadSlides).
  */
@@ -21,7 +21,7 @@ export function SlidesHost({ data }: { data: PfData }) {
   const view = useView();
   const lenis = useLenis();
 
-  // a shared ?view=slides link opens on its slide
+  // the slides are the default view: a portfolio link opens on them, on the slide its #n names
   useLayoutEffect(() => {
     if (wantsSlides()) openFromAddress();
     else document.documentElement.removeAttribute("data-pf-boot");

@@ -1,0 +1,635 @@
+/*
+ * The category portfolios' additions to the website portfolio's look (src/app/website-portfolio/portfolio.css, loaded
+ * first): tall and near-square walls, name tiles for the brands, a brand book's turning pages, rows of films, grids of
+ * posts, the links to the other portfolios. Same rules: flat signal-colour blocks, ink or white type, the work itself
+ * as the pictures. No glows, no glass, no blurred shadows. Slides size in --u (deck.css); the landing page in rem.
+ */
+
+/* ———————— the wall, for films (tall) and posts (square) ———————— */
+.pk-wall[data-shape="tall"] {
+  --tw: clamp(120px, 12.5vw, 210px);
+}
+.pk-wall[data-shape="square"] {
+  --tw: clamp(130px, 14vw, 230px);
+}
+.pk-wall[data-shape="tall"] .pf-wall-tile:not(.pf-wall-word) {
+  aspect-ratio: 9 / 16;
+}
+.pk-wall[data-shape="square"] .pf-wall-tile:not(.pf-wall-word) {
+  aspect-ratio: 4 / 5;
+}
+.pk-wall[data-shape="tall"] .pf-wall-tile img,
+.pk-wall[data-shape="square"] .pf-wall-tile img {
+  object-position: center;
+}
+.pk-wall[data-shape="tall"] .pf-wall-word,
+.pk-wall[data-shape="square"] .pf-wall-word {
+  aspect-ratio: 1 / 1;
+  padding: 9cqi 9cqi;
+}
+.pk-wall[data-shape="tall"] .pf-wall-word span,
+.pk-wall[data-shape="square"] .pf-wall-word span {
+  font-size: 21cqi;
+}
+.pk-wall[data-shape="tall"].pfl-contact-wall,
+.pk-wall[data-shape="square"].pfl-contact-wall {
+  --tw: clamp(100px, 10.5vw, 180px);
+}
+.pk-deck .pk-wall[data-shape="tall"].pfs-cover-wall {
+  --tw: calc(var(--u) * 11);
+}
+.pk-deck .pk-wall[data-shape="square"].pfs-cover-wall {
+  --tw: calc(var(--u) * 12.5);
+}
+.pk-deck .pk-wall[data-shape="tall"].pfs-contact-wall,
+.pk-deck .pk-wall[data-shape="square"].pfs-contact-wall {
+  --tw: calc(var(--u) * 9);
+}
+@media (max-width: 899.98px) {
+  .pk-wall[data-shape="tall"].pfl-hero-wall {
+    --tw: 124px;
+  }
+  .pk-wall[data-shape="square"].pfl-hero-wall {
+    --tw: 150px;
+  }
+}
+
+/* a long word in the cover's headline */
+.pk .pfl-h1[data-long] {
+  font-size: clamp(2.7rem, 1.3rem + 4.3vw, 5.4rem);
+}
+.pk-deck .pfs-cover-h[data-long] {
+  font-size: max(2.3rem, calc(var(--u) * 5.4));
+}
+.pk .pfl-pdf svg {
+  transition: transform 200ms var(--ease-out-quint);
+}
+.pk .pfl-pdf:hover svg {
+  transform: translateX(3px);
+}
+
+/* ———————— the brands, as name tiles ———————— */
+.pk-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pf-g);
+}
+@media (min-width: 768px) {
+  .pk-names {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .pk-names {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pk-names[data-many] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.pk-name {
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: clamp(14px, 1.5vw, 24px);
+  border-radius: clamp(16px, 1.6vw, 24px);
+  text-align: left;
+  font: inherit;
+  transition: transform 220ms var(--ease-out-quint);
+}
+.pk-name > span {
+  font-size: clamp(1.05rem, 10.5cqi, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.pk-names[data-many] .pk-name {
+  aspect-ratio: 16 / 8.4;
+}
+.pk-names[data-many] .pk-name > span {
+  font-size: clamp(1rem, 9.2cqi, 1.7rem);
+}
+a.pk-name,
+button.pk-name {
+  cursor: pointer;
+}
+a.pk-name:focus-visible,
+button.pk-name:focus-visible,
+.pk-other:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  a.pk-name:hover,
+  button.pk-name:hover {
+    transform: translateY(-4px);
+  }
+}
+/* on the electric section the dark tile reads as ink, not as the page's night */
+.pk-names .pf-t-surf {
+  background: var(--pf-ink);
+}
+.pk-names-note {
+  margin-top: 1.25rem;
+  max-width: 70ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+/* ———————— the media block ———————— */
+.pk-media {
+  align-items: center;
+}
+.pk-media > * {
+  width: 100%;
+}
+.pk-media > .pf-caption {
+  width: auto;
+}
+.pk-media[data-kind="pages"],
+.pk-media[data-kind="films"],
+.pk-media[data-kind="grid"] {
+  padding: clamp(18px, 2.6vw, 44px);
+}
+.pk-media:has(> .pf-caption) {
+  padding-top: clamp(40px, 3.6vw, 60px);
+}
+
+/* pages: one at a time, with a strip of the rest */
+.pk-pages {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.1vw, 16px);
+  margin-inline: auto;
+}
+.pk-pages-frame {
+  border-radius: clamp(10px, 1vw, 16px);
+  overflow: hidden;
+  background: #0b1024;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.pk-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: clamp(22px, 2vw, 30px);
+  padding-inline: clamp(10px, 1vw, 14px);
+  background: #e9ecf5;
+}
+.pk-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c3c9da;
+}
+.pk-pages-stage {
+  position: relative;
+  width: 100%;
+  background: #0b1024;
+}
+.pk-page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 700ms var(--pf-ease);
+}
+.pk-pages-stage[data-fit="contain"] .pk-page {
+  object-fit: contain;
+  object-position: center;
+}
+.pk-page[data-on] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-page {
+    transition: none;
+  }
+}
+.pk-strip {
+  --sg: clamp(5px, 0.6vw, 10px);
+  display: flex;
+  justify-content: center;
+  gap: var(--sg);
+}
+/* always an eighth of the row, so a short book's thumbs are no bigger than a long one's */
+.pk-strip li {
+  flex: 0 0 calc((100% - var(--sg) * 7) / 8);
+}
+.pk-strip li:nth-child(n + 9) {
+  display: none;
+}
+.pk-thumb {
+  display: block;
+  width: 100%;
+  border-radius: clamp(4px, 0.45vw, 7px);
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.07);
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    opacity 200ms,
+    box-shadow 200ms;
+}
+.pk-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.pk-thumb[aria-current] {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--pf-sun);
+}
+.pk-thumb:focus-visible {
+  opacity: 1;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .pk-thumb:hover {
+    opacity: 1;
+  }
+}
+
+/* films: one row (two when they are many), every film at its own ratio and the same height */
+.pk-films {
+  --fg: clamp(8px, 1vw, 16px);
+  --fh: min(60vh, 540px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 24px);
+  max-width: calc(var(--fh) * var(--sum) + 3rem);
+  margin-inline: auto;
+}
+.pk-films[data-rows="2"] {
+  --fh: min(38vh, 340px);
+}
+.pk-films-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--fg);
+  width: calc(100% * var(--row) / var(--sum));
+  margin-inline: auto;
+}
+.pk-film {
+  flex: var(--r) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+.pk-film-link {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--r);
+  border-radius: clamp(10px, 1vw, 16px);
+  overflow: hidden;
+  background: #0b1024;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.pk-film-link:focus-visible {
+  outline: 2px solid var(--pf-sun);
+  outline-offset: 3px;
+}
+.pk-film-poster,
+.pk-film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pk-film-poster {
+  transition: transform 400ms var(--ease-out-quint);
+}
+.pk-film-video {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+.pk-film-video[data-playing] {
+  opacity: 1;
+}
+.pk-film-play {
+  position: absolute;
+  left: clamp(8px, 0.8vw, 12px);
+  bottom: clamp(8px, 0.8vw, 12px);
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 2.6vw, 40px);
+  height: clamp(30px, 2.6vw, 40px);
+  border-radius: 50%;
+  background: var(--pf-sun);
+  color: var(--pf-ink);
+  transition: transform 220ms var(--ease-out-quint);
+}
+.pk-film-play svg {
+  width: 42%;
+  height: 42%;
+  translate: 6% 0;
+}
+.pk-film-len {
+  position: absolute;
+  right: clamp(8px, 0.8vw, 12px);
+  bottom: clamp(8px, 0.8vw, 12px);
+  padding: 0.2em 0.55em;
+  border-radius: 999px;
+  background: rgb(4 6 14 / 0.78);
+  color: #f5f7ff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .pk-film-link:hover .pk-film-poster {
+    transform: scale(1.03);
+  }
+  .pk-film-link:hover .pk-film-play {
+    transform: scale(1.1);
+  }
+}
+.pk-film-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.65rem;
+}
+.pk-film-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pk-film-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+@media (max-width: 639.98px) {
+  .pk-films {
+    max-width: none;
+  }
+  .pk-films-row {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .pk-film {
+    flex: 0 0 calc(50% - var(--fg) / 2);
+  }
+  .pk-film[data-wide] {
+    flex-basis: 100%;
+  }
+}
+
+/* a grid of pictures */
+.pk-grid {
+  --gg: clamp(6px, 0.8vw, 12px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gg);
+  margin-inline: auto;
+}
+.pk-grid[data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pk-grid li {
+  aspect-ratio: var(--ratio, 4 / 5);
+  border-radius: clamp(8px, 0.8vw, 12px);
+  overflow: hidden;
+  background: #0b1024;
+}
+.pk-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.pk .pk-grid {
+  max-width: calc(min(72vh, 660px) / var(--rows) * var(--rn) * var(--cols));
+}
+
+/* the landing page: a project's two blocks */
+@media (min-width: 1024px) {
+  .pk .pfl-proj {
+    min-height: min(80vh, 720px);
+  }
+}
+
+/* ———————— the other portfolios ———————— */
+.pk-others-sec {
+  padding-top: 0;
+}
+.pk-others {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pf-g);
+}
+@media (min-width: 900px) {
+  .pk-others {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.pk-other {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: clamp(96px, 9vw, 140px);
+  padding: clamp(14px, 1.5vw, 22px);
+  border-radius: clamp(16px, 1.6vw, 24px);
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  transition: transform 220ms var(--ease-out-quint);
+}
+.pk-other svg {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  transition: transform 220ms var(--ease-out-quint);
+}
+@media (hover: hover) {
+  .pk-other:hover {
+    transform: translateY(-4px);
+  }
+  .pk-other:hover svg {
+    transform: translateX(4px);
+  }
+}
+.pk-points {
+  margin-top: 1.75rem;
+  max-width: 34rem;
+}
+
+/* ———————— slides ———————— */
+.pk-deck .pk-names {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--u) * 1.5);
+}
+.pk-deck .pk-names[data-many] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(var(--u) * 1.2);
+}
+.pk-deck .pk-name {
+  aspect-ratio: 16 / 8.2;
+  padding: calc(var(--u) * 1.5);
+  border-radius: calc(var(--u) * 1.6);
+}
+.pk-deck .pk-name > span {
+  font-size: max(1rem, 10.5cqi);
+}
+.pk-deck .pk-names[data-many] .pk-name {
+  aspect-ratio: 16 / 6.9;
+  padding: calc(var(--u) * 1.1);
+  border-radius: calc(var(--u) * 1.3);
+}
+.pk-deck .pk-names[data-many] .pk-name > span {
+  font-size: max(0.9rem, 9cqi);
+}
+.pk-deck .pk-names-note {
+  margin-top: calc(var(--u) * 1.4);
+  font-size: max(0.72rem, calc(var(--u) * 0.85));
+}
+
+.pk-deck .pk-media[data-kind="pages"],
+.pk-deck .pk-media[data-kind="films"],
+.pk-deck .pk-media[data-kind="grid"] {
+  padding: calc(var(--u) * 2.4);
+}
+.pk-deck .pk-media:has(> .pf-caption) {
+  padding-top: calc(var(--u) * 3.6);
+}
+/* the page, the gap and the strip (an eighth of the page's height) must fit the block: 9/8 of the page + the rest */
+.pk-deck .pk-pages {
+  gap: calc(var(--u) * 1.1);
+  max-width: calc((var(--avail) - var(--u) * 8.4) * var(--pr) * 8 / 9);
+}
+.pk-deck .pk-pages-frame {
+  border-radius: calc(var(--u) * 1);
+}
+.pk-deck .pk-bar {
+  height: calc(var(--u) * 1.9);
+}
+.pk-deck .pk-strip {
+  --sg: calc(var(--u) * 0.6);
+}
+.pk-deck .pk-films {
+  --fg: calc(var(--u) * 1);
+  --fh: calc(var(--avail) - var(--u) * 11);
+  gap: calc(var(--u) * 1.4);
+  max-width: calc(var(--fh) * var(--sum) + var(--u) * 3);
+}
+.pk-deck .pk-films[data-rows="2"] {
+  --fh: calc((var(--avail) - var(--u) * 17) / 2);
+}
+.pk-deck .pk-film-link {
+  border-radius: calc(var(--u) * 1);
+}
+.pk-deck .pk-film-cap {
+  margin-top: calc(var(--u) * 0.6);
+}
+.pk-deck .pk-film-sub {
+  font-size: max(0.62rem, calc(var(--u) * 0.72));
+}
+.pk-deck .pk-film-title {
+  font-size: max(0.78rem, calc(var(--u) * 0.95));
+}
+.pk-deck .pk-film-len {
+  font-size: max(0.62rem, calc(var(--u) * 0.72));
+}
+.pk-deck .pk-grid {
+  --gg: calc(var(--u) * 0.9);
+  max-width: calc((var(--avail) - var(--u) * 5.8 - var(--gg) * (var(--rows) - 1)) / var(--rows) * var(--rn) * var(--cols) + var(--gg) * (var(--cols) - 1));
+}
+.pk-deck .pk-points {
+  margin-top: calc(var(--u) * 1.8);
+  max-width: calc(var(--u) * 38);
+}
+.pk-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1em;
+  margin-top: calc(var(--u) * 1.2);
+  font-size: max(0.75rem, calc(var(--u) * 0.85));
+}
+.pk-more span {
+  font-weight: 600;
+  opacity: 0.7;
+}
+.pk-more a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(255 255 255 / 0.45);
+  transition: text-decoration-color 150ms;
+}
+.pk-more a:hover {
+  text-decoration-color: #ffffff;
+}
+
+/* slides on a portrait screen: one column, the slide scrolls */
+@media screen and (max-aspect-ratio: 4/5) {
+  .pk-deck .pk-names,
+  .pk-deck .pk-names[data-many] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pk-deck .pk-name,
+  .pk-deck .pk-names[data-many] .pk-name {
+    aspect-ratio: 16 / 8;
+    padding: 0.8rem;
+    border-radius: 16px;
+  }
+  .pk-deck .pk-media[data-kind="pages"],
+  .pk-deck .pk-media[data-kind="films"],
+  .pk-deck .pk-media[data-kind="grid"] {
+    padding: 1rem;
+  }
+  .pk-deck .pk-media:has(> .pf-caption) {
+    padding-top: 1rem;
+  }
+  .pk-deck .pk-pages,
+  .pk-deck .pk-films,
+  .pk-deck .pk-grid {
+    max-width: none;
+  }
+  /* on a phone the work comes first, its details under it */
+  .pk-deck .pfs-proj .pk-media {
+    order: -1;
+  }
+  .pk-deck .pk-films-row {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .pk-deck .pk-film {
+    flex: 0 0 calc(50% - var(--fg) / 2);
+  }
+  .pk-deck .pk-film[data-wide] {
+    flex-basis: 100%;
+  }
+  .pk-deck .pk-wall[data-shape="tall"].pfs-cover-wall {
+    --tw: 22vw;
+  }
+  .pk-deck .pk-wall[data-shape="square"].pfs-cover-wall {
+    --tw: 26vw;
+  }
+  .pk-deck .pk-wall[data-shape="tall"].pfs-contact-wall,
+  .pk-deck .pk-wall[data-shape="square"].pfs-contact-wall {
+    --tw: 20vw;
+  }
+}

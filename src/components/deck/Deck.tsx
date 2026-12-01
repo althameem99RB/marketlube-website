@@ -98,6 +98,8 @@ export function Deck({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      // a film is open over the deck (the site's film viewer, a portfolio's reels): its keys are its own
+      if (document.documentElement.hasAttribute("data-film-viewer")) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       if (e.key === "Escape" && menu) {

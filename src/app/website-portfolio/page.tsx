@@ -4,7 +4,8 @@
  * views"). The client PDF's story (docs/portfolio, the same copy: src/content/website-portfolio.ts) shown two ways:
  *   - the landing page (this server render, the page Google and AI crawlers read): a hero wall of the sites we
  *     built, the work as chapters with each site scrolling in a browser and on a phone, results, how we work;
- *   - the slides (?view=slides#n): the same 18 slides as the PDF, one at a time, over the page (SlidesHost).
+ *   - the slides (the default view since 1 Dec 2026; #n = a slide; the page alone is ?view=page): the same 18 slides
+ *     as the PDF, one at a time, over the page (SlidesHost).
  * The Page | Slides switch moves between them and each opens on the other's place. /portfolio stays the old
  * redirect to /work (next.config.ts); this page has its own address.
  *
@@ -33,8 +34,8 @@ const DESCRIPTION =
 
 export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PF_PATH });
 
-/** A shared ?view=slides link: cover the page before it paints, until the slides are in (portfolio.css, pf-boot) */
-const BOOT = `if(/[?&]view=slides(&|$)/.test(location.search))document.documentElement.setAttribute("data-pf-boot","")`;
+/** The slides are the default view: cover the page before it paints, until they are in (portfolio.css, pf-boot); not on ?view=page */
+const BOOT = `if(!/[?&]view=page(&|$)/.test(location.search))document.documentElement.setAttribute("data-pf-boot","")`;
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

@@ -4,11 +4,13 @@
  * Which view of the website portfolio shows: the landing page (always in the document, the page Google reads) or
  * the slides over it. One small store the dock, the hero's button and the slides share.
  *
- * The address says which: /website-portfolio?view=slides#7 opens slide 7, so a shared link opens the same view and
- * slide. Opening from the page pushes one history entry (Back returns to the page); closing goes back to it, or,
- * when the slides were the first thing opened, replaces the address. The two views follow each other: the slides
+ * The address says which. The slides are the default (founder, 1 Dec 2026: "keep default view in all portfolio
+ * links as slides"): /website-portfolio opens them, /website-portfolio#7 on slide 7, and the page view has its own
+ * address, /website-portfolio?view=page. An old ?view=slides link still opens the slides. Opening the slides from the
+ * page pushes one history entry (Back returns to the page); switching to the page from slides that were the first
+ * thing opened pushes the page's entry (Back returns to the slides). The two views follow each other: the slides
  * open on the section in the middle of the screen ([data-pf-slide] on each landing section) and the page comes back
- * scrolled to the slide you left.
+ * scrolled to the slide you left. Shared by every category portfolio (src/components/portfolio).
  */
 import { useSyncExternalStore } from "react";
 
@@ -35,7 +37,17 @@ export function useView(): ViewState {
   );
 }
 
-export const wantsSlides = () => /[?&]view=slides(?:&|$)/.test(location.search);
+/** Everything but the page view's own address (?view=page) is the slides */
+export const wantsSlides = () => !/[?&]view=page(?:&|$)/.test(location.search);
+
+/** This portfolio's address for a view, any other query (a film's ?film=) kept */
+function address(view: "slides" | "page", at = 0) {
+  const q = new URLSearchParams(location.search);
+  if (view === "page") q.set("view", "page");
+  else q.delete("view");
+  const query = q.toString();
+  return `${location.pathname}${query ? `?${query}` : ""}${view === "slides" && at > 0 ? `#${at + 1}` : ""}`;
+}
 
 /** The slide whose landing section holds the middle of the screen (the hero's, 0, at the top) */
 export function slideAtScreen(): number {
@@ -51,13 +63,12 @@ export function slideAtScreen(): number {
 
 export function openSlides(at = slideAtScreen()) {
   if (state.slides) return;
-  const url = `${location.pathname}?view=slides${at > 0 ? `#${at + 1}` : ""}`;
-  history.pushState(history.state, "", url);
+  history.pushState(history.state, "", address("slides", at));
   pushed = true;
   set({ slides: true, at, closing: false });
 }
 
-/** Open from the address (a shared ?view=slides link, or Forward) */
+/** Open from the address (a portfolio link, a shared slide's #n, or Back / Forward) */
 export function openFromAddress() {
   if (state.slides) return;
   const n = parseInt(location.hash.slice(1), 10);
@@ -81,10 +92,17 @@ export function closeSlides(index: number) {
       // back to the page's own entry; SlidesHost's popstate finishes the close
       history.back();
     } else {
-      history.replaceState(history.state, "", location.pathname);
+      // the slides were the first thing opened: the page view gets its own entry, so Back returns to the slides
+      history.pushState(history.state, "", address("page"));
       finishClose();
     }
   }, quick ? 0 : 420);
+}
+
+/** The page is going away (a link out of a portfolio): the next one opens on its page view, not on the last one's slides */
+export function resetView() {
+  pushed = false;
+  set({ slides: false, at: 0, closing: false });
 }
 
 /** How the page scrolls to a section: SlidesHost registers Lenis's scrollTo (the page's smooth scroll) */
@@ -93,7 +111,7 @@ export function setScroller(fn: typeof scroller) {
   scroller = fn;
 }
 
-/** The address left ?view=slides (Back, or closeSlides): drop the slides and land on their section */
+/** The address became the page view's (Back, or closeSlides): drop the slides and land on their section */
 export function finishClose() {
   // a Back between two places on the page (an anchor) is not ours
   if (!state.slides) return;
