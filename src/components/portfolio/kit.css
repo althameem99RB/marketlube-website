@@ -561,12 +561,33 @@ button.pk-name:focus-visible,
   margin-top: calc(var(--u) * 1.8);
   max-width: calc(var(--u) * 38);
 }
+/* the closing card carries more here than on the website deck (a price or points, then the other portfolios) */
+.pk-deck .pfs-contact-in {
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 3.4);
+}
+.pk-deck .pfs-contact-h {
+  margin-top: calc(var(--u) * 1.1);
+  font-size: max(2.1rem, calc(var(--u) * 4.3));
+}
+.pk-deck .pf-price {
+  margin-top: calc(var(--u) * 1.4);
+  padding: calc(var(--u) * 1.1) calc(var(--u) * 1.6);
+}
+.pk-deck .pf-price-v {
+  font-size: max(1.9rem, calc(var(--u) * 2.9));
+}
+.pk-deck .pfs-contact-actions {
+  margin-top: calc(var(--u) * 1.4);
+}
+.pk-deck .pfs-addr {
+  margin-top: calc(var(--u) * 1.1);
+}
 .pk-more {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2em 1em;
-  margin-top: calc(var(--u) * 1.2);
-  font-size: max(0.75rem, calc(var(--u) * 0.85));
+  margin-top: calc(var(--u) * 0.9);
+  font-size: max(0.72rem, calc(var(--u) * 0.82));
 }
 .pk-more span {
   font-weight: 600;

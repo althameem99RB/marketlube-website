@@ -106,7 +106,7 @@ export const videoPortfolio: Portfolio = {
       name: "Courses and academies",
       kind: "Education · Kerala",
       tone: "lime",
-      line: "Admission reels for a design institute, a networking academy, a design school and a tuition brand.",
+      line: "Admission reels for a graphic design course, a networking academy, a design school and a tuition brand.",
       made: MADE,
       highlights: [
         "IOD: a 3-month graphic design course",
@@ -150,7 +150,7 @@ export const videoPortfolio: Portfolio = {
       made: MADE,
       highlights: [
         "ATS Technologies: rooftop solar at home",
-        "Eye Pupil: a home looked after while you are away",
+        "Eye Pupil: weekly inspections and monthly cleaning for a home",
         "AM Car Rentals: self-drive rentals for NRIs",
         "Aaryavikshana: HR management for businesses",
       ],

@@ -65,7 +65,7 @@ function caseReel(id: string): PkFilm | null {
   return {
     id: file,
     title: r.title,
-    sub: r.meta.split(" · ").slice(-1)[0],
+    sub: study.name,
     ratio: r.width / r.height,
     preview: r.src,
     poster: r.poster,

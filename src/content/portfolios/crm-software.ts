@@ -17,8 +17,11 @@
  *   - left out: the Branch Accounts dashboard (nothing new shows it until G27c, CONSENT-REGISTER:46), Skymark's
  *     first CRM (never named or shown, CS:150-178), our accounting software (private, SV:1743-1747).
  */
-import { WHO_STATS } from "./shared";
+import { caseStat, WHO_STATS } from "./shared";
 import type { Portfolio } from "./types";
+
+// read from the Clarix case study, never typed (CS:1870)
+const CLARIX_PAGES = caseStat("clarix", /^URLs in the sitemap$/);
 
 export const crmSoftwarePortfolio: Portfolio = {
   slug: "crm-software-portfolio",
@@ -174,9 +177,9 @@ export const crmSoftwarePortfolio: Portfolio = {
       line: "A college discovery website, with everything on it managed in Clarix's own CMS and admin panel (reported by our team).",
       made: ["CMS and admin panel", "OTP login", "College comparison"],
       result: {
-        value: "4,013",
+        value: CLARIX_PAGES.value,
         label: "pages in its sitemap: college profiles, guides and course pages",
-        note: "clarixeducation.com sitemap, read 28 Sep 2026.",
+        note: `${CLARIX_PAGES.source}, read ${CLARIX_PAGES.asOf}.`,
       },
       links: [
         { href: "https://www.clarixeducation.com", label: "clarixeducation.com", external: true },
